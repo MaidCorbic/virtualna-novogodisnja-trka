@@ -91,7 +91,10 @@
     "Zakon o zaštiti ličnih podataka BiH (Službeni glasnik 12/25)":["BiH Personal Data Protection Law (Official Gazette 12/25)","Datenschutzgesetz von Bosnien und Herzegowina (Amtsblatt 12/25)"],
     "Izvor: Turistička zajednica grada Tuzla":["Source: Tuzla Tourist Board","Quelle: Tourismusverband Tuzla"],
 "Foto: Plenum.ba ·":["Photo: Plenum.ba ·","Foto: Plenum.ba ·"],
-    "Možeš zatražiti pristup svojim podacima, ispravku netačnih podataka ili brisanje kada za njihovo čuvanje više ne postoji opravdan razlog. Kontakt e-mail organizatora za ostvarivanje ovih prava bit će objavljen prije otvaranja prijava.":["You may request access to your information, correction of inaccurate information or deletion when there is no longer a justified reason to retain it. The organiser’s contact email for exercising these rights will be published before registration opens.","Du kannst Auskunft über deine Daten, die Berichtigung unrichtiger Angaben oder die Löschung verlangen, wenn kein berechtigter Grund für die weitere Speicherung besteht. Die Kontakt-E-Mail des Veranstalters zur Ausübung dieser Rechte wird vor Beginn der Anmeldung veröffentlicht."]
+    "Možeš zatražiti pristup svojim podacima, ispravku netačnih podataka ili brisanje kada za njihovo čuvanje više ne postoji opravdan razlog. Kontakt e-mail organizatora za ostvarivanje ovih prava bit će objavljen prije otvaranja prijava.":["You may request access to your information, correction of inaccurate information or deletion when there is no longer a justified reason to retain it. The organiser’s contact email for exercising these rights will be published before registration opens.","Du kannst Auskunft über deine Daten, die Berichtigung unrichtiger Angaben oder die Löschung verlangen, wenn kein berechtigter Grund für die weitere Speicherung besteht. Die Kontakt-E-Mail des Veranstalters zur Ausübung dieser Rechte wird vor Beginn der Anmeldung veröffentlicht."],
+"Gračanica Trail · 22,5 km":["Gračanica Trail · 22.5 km","Gračanica Trail · 22,5 km"],
+    "Prvi maratonski izazov":["First marathon-distance challenge","Erste Marathon-Distanz-Herausforderung"],
+    "Tuzlanski maraton 2026.":["Tuzla Marathon 2026","Tuzla-Marathon 2026"]
   };
 
   const langNames = {bs:"Bosanski",en:"English",de:"Deutsch"};
