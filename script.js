@@ -221,32 +221,52 @@
     scheduleAutoplay();
   }
 
-  // Registration countdown: uses the published Tuzla-local opening time.
+  // Registration countdown: live to the published Tuzla-local opening time.
   const countdown = document.querySelector("#registration-countdown");
   if (countdown) {
     const target = new Date(countdown.dataset.target).getTime();
     const days = countdown.querySelector("[data-countdown-days]");
     const hours = countdown.querySelector("[data-countdown-hours]");
     const minutes = countdown.querySelector("[data-countdown-minutes]");
+    const seconds = countdown.querySelector("[data-countdown-seconds]");
+    const label = countdown.parentElement.querySelector(".countdown-label");
     let countdownTimer = null;
+    let countdownEnded = false;
+    const openLabels = {
+      bs: "PRIJAVE SU OTVORENE",
+      en: "REGISTRATION IS OPEN",
+      de: "DIE ANMELDUNG IST GEÖFFNET"
+    };
+    const refreshOpenLabel = () => {
+      if (countdownEnded && label) {
+        label.textContent = openLabels[document.documentElement.lang] || openLabels.bs;
+      }
+    };
     const updateCountdown = () => {
+      if (!Number.isFinite(target)) return;
       const remaining = Math.max(0, target - Date.now());
-      const totalMinutes = Math.floor(remaining / 60000);
-      const d = Math.floor(totalMinutes / 1440);
-      const h = Math.floor((totalMinutes % 1440) / 60);
-      const m = totalMinutes % 60;
+      const totalSeconds = Math.floor(remaining / 1000);
+      const d = Math.floor(totalSeconds / 86400);
+      const h = Math.floor((totalSeconds % 86400) / 3600);
+      const m = Math.floor((totalSeconds % 3600) / 60);
+      const s = totalSeconds % 60;
       if (days) days.textContent = String(d).padStart(2, "0");
       if (hours) hours.textContent = String(h).padStart(2, "0");
       if (minutes) minutes.textContent = String(m).padStart(2, "0");
+      if (seconds) seconds.textContent = String(s).padStart(2, "0");
       if (remaining <= 0) {
-        const label = countdown.parentElement.querySelector(".countdown-label");
-        if (label) label.textContent = document.documentElement.lang === "en" ? "REGISTRATION PERIOD HAS STARTED" : document.documentElement.lang === "de" ? "DER ANMELDEZEITRAUM HAT BEGONNEN" : "PERIOD PRIJAVA JE POČEO";
+        countdownEnded = true;
+        refreshOpenLabel();
         window.clearInterval(countdownTimer);
       }
     };
     updateCountdown();
-    countdownTimer = window.setInterval(updateCountdown, 30000);
-    window.addEventListener("beforeunload", () => window.clearInterval(countdownTimer), { once: true });
+    countdownTimer = window.setInterval(updateCountdown, 1000);
+    window.addEventListener("race-language-change", refreshOpenLabel);
+    window.addEventListener("beforeunload", () => {
+      window.clearInterval(countdownTimer);
+      window.removeEventListener("race-language-change", refreshOpenLabel);
+    }, { once: true });
   }
 
   const menuButton = document.querySelector(".menu-toggle");
