@@ -1,6 +1,32 @@
 (() => {
   "use strict";
 
+  const preloader = document.querySelector("#winter-preloader");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (preloader) {
+    let dismissed = false;
+    const startedAt = performance.now();
+    const dismissPreloader = () => {
+      if (dismissed) return;
+      dismissed = true;
+      const minimumDisplay = prefersReducedMotion ? 0 : 650;
+      const remaining = Math.max(0, minimumDisplay - (performance.now() - startedAt));
+      window.setTimeout(() => {
+        preloader.classList.add("is-hidden");
+        document.documentElement.classList.add("loader-timeout");
+        window.setTimeout(() => preloader.remove(), 600);
+      }, remaining);
+    };
+
+    if (document.readyState === "complete") {
+      dismissPreloader();
+    } else {
+      window.addEventListener("load", dismissPreloader, { once: true });
+    }
+    window.setTimeout(dismissPreloader, 2600);
+  }
+
   const menuButton = document.querySelector(".menu-toggle");
   const navigation = document.querySelector("#glavna-navigacija");
 
@@ -28,12 +54,12 @@
   }
 
   const snowLayer = document.querySelector(".snow-layer");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion = prefersReducedMotion;
   const smallScreen = window.matchMedia("(max-width: 600px)").matches;
   const saveData = navigator.connection && navigator.connection.saveData;
 
   if (snowLayer && !reduceMotion && !saveData) {
-    const count = smallScreen ? 16 :  thirtyFour();
+    const count = smallScreen ? 14 : 28;
     const fragment = document.createDocumentFragment();
     for (let i = 0; i < count; i += 1) {
       const flake = document.createElement("span");
@@ -50,6 +76,4 @@
     }
     snowLayer.appendChild(fragment);
   }
-
-  function thirtyFour() { return 34; }
 })();
