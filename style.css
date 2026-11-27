@@ -1038,3 +1038,7 @@ html.js .winter-preloader{
   .preloader-snow,.preloader-emblem:before,.preloader-content{animation:none!important}
   .hero-carousel-slide,.hero-carousel-slide img,.hero-carousel-arrow,.hero-carousel-toggle{transition:none!important}
 }
+
+@media(max-width:700px){
+  .hero-content{padding-bottom:132px}
+}
