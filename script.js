@@ -12,27 +12,20 @@
     };
 
     menuButton.addEventListener("click", () => {
-      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-      menuButton.setAttribute("aria-expanded", String(!isOpen));
-      menuButton.setAttribute("aria-label", isOpen ? "Otvori meni" : "Zatvori meni");
-      navigation.classList.toggle("is-open", !isOpen);
+      const open = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!open));
+      menuButton.setAttribute("aria-label", open ? "Otvori meni" : "Zatvori meni");
+      navigation.classList.toggle("is-open", !open);
     });
 
-    navigation.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", closeMenu);
-    });
-
+    navigation.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") closeMenu();
     });
-
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 680) closeMenu();
+      if (window.innerWidth > 700) closeMenu();
     }, { passive: true });
   }
-
-  const year = document.querySelector("#footer-year");
-  if (year) year.textContent = "2026";
 
   const snowLayer = document.querySelector(".snow-layer");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -40,9 +33,8 @@
   const saveData = navigator.connection && navigator.connection.saveData;
 
   if (snowLayer && !reduceMotion && !saveData) {
-    const count = smallScreen ? 18 : 34;
+    const count = smallScreen ? 16 :  thirtyFour();
     const fragment = document.createDocumentFragment();
-
     for (let i = 0; i < count; i += 1) {
       const flake = document.createElement("span");
       const size = 2 + Math.random() * 3;
@@ -50,13 +42,14 @@
       flake.style.left = Math.random() * 100 + "%";
       flake.style.width = size + "px";
       flake.style.height = size + "px";
-      flake.style.opacity = String(0.25 + Math.random() * 0.65);
-      flake.style.setProperty("--drift", (Math.random() * 100 - 50) + "px");
-      flake.style.animationDuration = (9 + Math.random() * 13) + "s";
-      flake.style.animationDelay = (-Math.random() * 20) + "s";
+      flake.style.opacity = String(.25 + Math.random() * .65);
+      flake.style.setProperty("--drift", (Math.random() * 90 - 45) + "px");
+      flake.style.animationDuration = (10 + Math.random() * 14) + "s";
+      flake.style.animationDelay = (-Math.random() * 22) + "s";
       fragment.appendChild(flake);
     }
-
     snowLayer.appendChild(fragment);
   }
+
+  function thirtyFour() { return 34; }
 })();
