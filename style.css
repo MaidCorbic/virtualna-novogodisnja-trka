@@ -2268,3 +2268,10 @@ html[data-theme="dark"] .organizer-portrait figcaption .organizer-caption-kicker
     margin: 0;
   }
 }
+
+
+/* Timeline cards now own their markers; no offset border line remains behind them. */
+.date-timeline {
+  border-left: 0;
+  padding-left: 0;
+}
