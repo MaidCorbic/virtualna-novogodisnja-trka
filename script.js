@@ -11,8 +11,8 @@
     const statusLabel = preloader.querySelector("#preloader-status");
     const skipButton = preloader.querySelector("#preloader-skip");
     const startedAt = performance.now();
-    const minimumDisplay = prefersReducedMotion ? 0 : 450;
-    const maximumDisplay = prefersReducedMotion ? 700 : 3200;
+    const minimumDisplay = prefersReducedMotion ? 0 : 1650;
+    const maximumDisplay = prefersReducedMotion ? 700 : 5600;
     let pageReady = document.readyState === "complete";
     let dismissed = false;
     let progressTimer = null;
@@ -20,7 +20,8 @@
     const statusSteps = [
       [0, "Pripremamo zimsku atmosferu"],
       [850, "Slažemo detalje novogodišnje trke"],
-      [1750, "Još samo trenutak..."]
+      [1750, "Još samo trenutak..."],
+      [3200, "Još malo i spremni smo..."]
     ];
 
     const setProgress = (value) => {
@@ -312,6 +313,49 @@
     window.addEventListener("resize", () => {
       if (window.innerWidth > 1180) closeMenu();
     }, { passive: true });
+  }
+
+  // Ice-styled back-to-top control: hidden near the top, shown after meaningful scrolling.
+  const backToTop = document.querySelector("#back-to-top");
+  if (backToTop) {
+    const updateBackToTop = () => {
+      backToTop.classList.toggle("is-visible", window.scrollY > 520);
+    };
+    const updateBackToTopLabel = () => {
+      const lang = document.documentElement.lang || "bs";
+      const labels = {
+        bs: "Vrati se na vrh stranice",
+        en: "Back to top",
+        de: "Zurück nach oben"
+      };
+      backToTop.setAttribute("aria-label", labels[lang] || labels.bs);
+      backToTop.setAttribute("title", labels[lang] || labels.bs);
+    };
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    window.addEventListener("race-language-change", updateBackToTopLabel);
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+    });
+    updateBackToTop();
+    updateBackToTopLabel();
+  }
+
+  // Reveal selected content once as it enters view; no continuous scroll calculations.
+  if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    const revealTargets = document.querySelectorAll(
+      ".countdown-shell, .organizer-portrait, .organizer-copy, .section-heading, .step-card, .activity-tile, .rule-card, .award-card, .faq-item, .contact-card"
+    );
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-revealed");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+    revealTargets.forEach((element) => {
+      element.classList.add("reveal-ready");
+      revealObserver.observe(element);
+    });
   }
 
   const snowLayer = document.querySelector(".snow-layer");
