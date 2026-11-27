@@ -1254,3 +1254,13 @@ html[data-theme="dark"] .award-label{color:#e8c477}
 @media(prefers-reduced-motion:reduce){
   .activity-symbol svg{transition:none}
 }
+
+
+/* Dark theme contrast for the new organiser section. */
+html[data-theme="dark"] .organizer-copy h2{color:#f1f5fa}
+html[data-theme="dark"] .organizer-copy .section-lead{color:#d2dbe7}
+html[data-theme="dark"] .organizer-copy>p:not(.section-lead){color:#aebed0}
+html[data-theme="dark"] .organizer-link{color:#e8c477}
+html[data-theme="dark"] .organizer-mark{background:radial-gradient(circle at 50% 45%,#1b2c43 0%,#14243a 70%,#0e1d31 100%);border-color:rgba(232,196,119,.45)}
+html[data-theme="dark"] .organizer-mark span{color:#f4f6fa}
+html[data-theme="dark"] .organizer-mark:before,html[data-theme="dark"] .organizer-mark:after{border-color:rgba(232,196,119,.2)}
