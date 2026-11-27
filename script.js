@@ -133,7 +133,12 @@
       const language = document.documentElement.lang || "bs";
       const titleKey = language === "en" ? "titleEn" : language === "de" ? "titleDe" : "title";
       const creditKey = language === "en" ? "creditEn" : language === "de" ? "creditDe" : "credit";
-      if (title) title.textContent = activeSlide.dataset[titleKey] || activeSlide.dataset.title || "Zimska Panonika";
+      if (title) title.textContent = activeSlide.dataset[titleKey] || activeSlide.dataset.title || "Zimska Tuzla";
+      const activeImage = activeSlide.querySelector("img");
+      if (activeImage) {
+        const altKey = language === "en" ? "altEn" : language === "de" ? "altDe" : "alt";
+        activeImage.alt = activeSlide.dataset[altKey] || activeImage.alt;
+      }
       if (credit) {
         let creditText = activeSlide.dataset[creditKey] || activeSlide.dataset.credit || "";
         if (language === "en") creditText = creditText.replaceAll("Fotografija:", "Photo:");
