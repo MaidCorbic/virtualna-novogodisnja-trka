@@ -121,7 +121,8 @@
     "Da li se dodjeljuje fizička medalja?":["Will a physical medal be awarded?","Wird eine physische Medaille vergeben?"],
     "Ne. Priznanja su digitalna: učesnici koji ispune uslove dobijaju digitalnu medalju i personalizovanu diplomu. Fizička medalja i štampana diploma nisu uključene.":["No. Awards are digital: participants who meet the requirements receive a digital medal and a personalised certificate. A physical medal and printed certificate are not included.","Nein. Die Auszeichnungen sind digital: Teilnehmende, die die Anforderungen erfüllen, erhalten eine digitale Medaille und eine personalisierte Urkunde. Eine physische Medaille und eine gedruckte Urkunde sind nicht enthalten."],
     "Da li moram doći u Tuzlu?":["Do I have to come to Tuzla?","Muss ich nach Tuzla kommen?"],
-    "Ne. Trka je virtualna i možeš učestvovati odakle god se nalaziš, uz poštovanje pravila i rokova događaja.":["No. The race is virtual, and you can participate from wherever you are, as long as you follow the event rules and deadlines.","Nein. Der Lauf ist virtuell und du kannst von überall teilnehmen, sofern du die Veranstaltungsregeln und Fristen einhältst."]
+    "Ne. Trka je virtualna i možeš učestvovati odakle god se nalaziš, uz poštovanje pravila i rokova događaja.":["No. The race is virtual, and you can participate from wherever you are, as long as you follow the event rules and deadlines.","Nein. Der Lauf ist virtuell und du kannst von überall teilnehmen, sofern du die Veranstaltungsregeln und Fristen einhältst."],
+    "Prijave od 01.12.2026.":["Registration from 1 Dec 2026","Anmeldung ab 01.12.2026."],
   };
 
 
