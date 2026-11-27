@@ -262,7 +262,7 @@
   
   Object.assign(translations, {
     "NOVOGODIŠNJE ODBROJAVANJE":["NEW YEAR COUNTDOWN","NEUJAHRS-COUNTDOWN"],
-    "Još malo do ":["Just a little longer until ","Nur noch ein wenig bis zum "],
+    "Još malo do":["Just a little longer until","Nur noch ein wenig bis zum"],
     "starta.":["the start.","Start."],
     "Prijave se otvaraju 1. decembra 2026.":["Registration opens on 1 December 2026.","Die Anmeldung beginnt am 1. Dezember 2026."]
   });
