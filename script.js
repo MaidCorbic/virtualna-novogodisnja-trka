@@ -1,43 +1,197 @@
 (() => {
   "use strict";
 
-  const preloader = document.querySelector("#winter-preloader");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Winter preloader: deliberate short intro, progress feedback and a skip control.
+  const preloader = document.querySelector("#winter-preloader");
   if (preloader) {
-    let dismissed = false;
+    const progressBar = preloader.querySelector("#preloader-progress");
+    const progressFill = progressBar && progressBar.querySelector("span");
+    const progressLabel = preloader.querySelector("#preloader-percent");
+    const statusLabel = preloader.querySelector("#preloader-status");
+    const skipButton = preloader.querySelector("#preloader-skip");
     const startedAt = performance.now();
-    const dismissPreloader = () => {
+    const minimumDisplay = prefersReducedMotion ? 950 : 2650;
+    const maximumDisplay = prefersReducedMotion ? 2100 : 4700;
+    let pageReady = document.readyState === "complete";
+    let dismissed = false;
+    let progressTimer = null;
+
+    const statusSteps = [
+      [0, "Pripremamo zimsku atmosferu"],
+      [850, "Slažemo detalje novogodišnje trke"],
+      [1750, "Još samo trenutak..."]
+    ];
+
+    const setProgress = (value) => {
+      const safeValue = Math.max(0, Math.min(100, Math.round(value)));
+      preloader.style.setProperty("--load-progress", String(safeValue / 100));
+      if (progressLabel) progressLabel.textContent = safeValue + "%";
+      if (progressBar) progressBar.setAttribute("aria-valuenow", String(safeValue));
+    };
+
+    const closePreloader = (immediate = false) => {
       if (dismissed) return;
       dismissed = true;
-      const minimumDisplay = prefersReducedMotion ? 0 : 650;
-      const remaining = Math.max(0, minimumDisplay - (performance.now() - startedAt));
-      window.setTimeout(() => {
-        preloader.classList.add("is-hidden");
-        document.documentElement.classList.add("loader-timeout");
-        window.setTimeout(() => preloader.remove(), 600);
-      }, remaining);
+      if (progressTimer) window.clearInterval(progressTimer);
+      setProgress(100);
+      preloader.classList.add("is-hidden");
+      document.documentElement.classList.add("loader-timeout");
+      const removeDelay = immediate || prefersReducedMotion ? 0 : 720;
+      window.setTimeout(() => preloader.remove(), removeDelay);
     };
 
-    if (document.readyState === "complete") {
-      dismissPreloader();
-    } else {
-      window.addEventListener("load", dismissPreloader, { once: true });
-    }
-    window.setTimeout(dismissPreloader, 2600);
-  }
+    const updatePreloader = () => {
+      if (dismissed) return;
+      const elapsed = performance.now() - startedAt;
+      const timeRatio = Math.min(0.94, elapsed / minimumDisplay * 0.94);
+      const readyBonus = pageReady ? Math.min(6, Math.max(0, (elapsed - minimumDisplay) / 45)) : 0;
+      setProgress(timeRatio * 100 + readyBonus);
 
-  const heroImage = document.querySelector(".hero-art img[data-fallback]");
-  if (heroImage) {
-    const useFallbackImage = () => {
-      const fallback = heroImage.dataset.fallback;
-      if (fallback && heroImage.src !== fallback) {
-        heroImage.dataset.fallback = "";
-        heroImage.src = fallback;
+      const status = [...statusSteps].reverse().find(([time]) => elapsed >= time);
+      if (status && statusLabel) statusLabel.textContent = status[1];
+
+      if ((pageReady && elapsed >= minimumDisplay) || elapsed >= maximumDisplay) {
+        closePreloader();
       }
     };
-    heroImage.addEventListener("error", useFallbackImage, { once: true });
-    if (heroImage.complete && heroImage.naturalWidth === 0) useFallbackImage();
+
+    if (pageReady) {
+      updatePreloader();
+    } else {
+      window.addEventListener("load", () => {
+        pageReady = true;
+        updatePreloader();
+      }, { once: true });
+    }
+
+    progressTimer = window.setInterval(updatePreloader, 50);
+    window.setTimeout(() => closePreloader(), maximumDisplay + 150);
+
+    if (skipButton) {
+      skipButton.addEventListener("click", () => closePreloader(true));
+    }
+  }
+
+  // Panonika hero carousel: autoplay, manual navigation, pause, keyboard and swipe.
+  const carousel = document.querySelector("#hero-carousel");
+  if (carousel) {
+    const slides = Array.from(carousel.querySelectorAll(".hero-carousel-slide"));
+    const dots = Array.from(document.querySelectorAll("[data-carousel-dot]"));
+    const previousButton = carousel.parentElement.querySelector("[data-carousel-prev]");
+    const nextButton = carousel.parentElement.querySelector("[data-carousel-next]");
+    const toggleButton = carousel.parentElement.querySelector("[data-carousel-toggle]");
+    const title = document.querySelector("#hero-slide-title");
+    const credit = document.querySelector("#hero-photo-credit");
+    let activeIndex = 0;
+    let userPaused = prefersReducedMotion;
+    let interactionPaused = false;
+    let autoplayTimer = null;
+    let touchStartX = null;
+
+    const updatePauseButton = () => {
+      if (!toggleButton) return;
+      const paused = userPaused;
+      toggleButton.setAttribute("aria-pressed", String(paused));
+      toggleButton.setAttribute("aria-label", paused ? "Pokreni automatsku promjenu" : "Pauziraj automatsku promjenu");
+      const symbol = toggleButton.querySelector("span");
+      if (symbol) symbol.textContent = paused ? "▶" : "Ⅱ";
+    };
+
+    const stopAutoplay = () => {
+      if (autoplayTimer) window.clearTimeout(autoplayTimer);
+      autoplayTimer = null;
+    };
+
+    const scheduleAutoplay = () => {
+      stopAutoplay();
+      if (userPaused || interactionPaused || document.hidden || slides.length < 2) return;
+      autoplayTimer = window.setTimeout(() => {
+        showSlide(activeIndex + 1);
+        scheduleAutoplay();
+      }, 7200);
+    };
+
+    const showSlide = (requestedIndex) => {
+      if (!slides.length) return;
+      activeIndex = (requestedIndex + slides.length) % slides.length;
+
+      slides.forEach((slide, index) => {
+        const active = index === activeIndex;
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", String(!active));
+      });
+
+      dots.forEach((dot, index) => {
+        const active = index === activeIndex;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-current", String(active));
+      });
+
+      const activeSlide = slides[activeIndex];
+      if (title) title.textContent = activeSlide.dataset.title || "Zimska Panonika";
+      if (credit) credit.innerHTML = activeSlide.dataset.credit || "";
+    };
+
+    const goTo = (index) => {
+      showSlide(index);
+      scheduleAutoplay();
+    };
+
+    if (previousButton) previousButton.addEventListener("click", () => goTo(activeIndex - 1));
+    if (nextButton) nextButton.addEventListener("click", () => goTo(activeIndex + 1));
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const nextIndex = Number(dot.dataset.carouselDot);
+        if (Number.isInteger(nextIndex)) goTo(nextIndex);
+      });
+    });
+
+    if (toggleButton) {
+      toggleButton.addEventListener("click", () => {
+        userPaused = !userPaused;
+        updatePauseButton();
+        scheduleAutoplay();
+      });
+    }
+
+    carousel.addEventListener("mouseenter", () => {
+      interactionPaused = true;
+      stopAutoplay();
+    });
+    carousel.addEventListener("mouseleave", () => {
+      interactionPaused = false;
+      scheduleAutoplay();
+    });
+    carousel.addEventListener("focusin", () => {
+      interactionPaused = true;
+      stopAutoplay();
+    });
+    carousel.addEventListener("focusout", (event) => {
+      if (!carousel.contains(event.relatedTarget)) {
+        interactionPaused = false;
+        scheduleAutoplay();
+      }
+    });
+    carousel.addEventListener("touchstart", (event) => {
+      touchStartX = event.changedTouches[0].clientX;
+    }, { passive: true });
+    carousel.addEventListener("touchend", (event) => {
+      if (touchStartX === null) return;
+      const delta = event.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(delta) > 45) goTo(activeIndex + (delta < 0 ? 1 : -1));
+    }, { passive: true });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopAutoplay();
+      else scheduleAutoplay();
+    });
+
+    updatePauseButton();
+    showSlide(0);
+    scheduleAutoplay();
   }
 
   const menuButton = document.querySelector(".menu-toggle");
