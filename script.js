@@ -11,8 +11,8 @@
     const statusLabel = preloader.querySelector("#preloader-status");
     const skipButton = preloader.querySelector("#preloader-skip");
     const startedAt = performance.now();
-    const minimumDisplay = prefersReducedMotion ? 950 : 2650;
-    const maximumDisplay = prefersReducedMotion ? 2100 : 4700;
+    const minimumDisplay = prefersReducedMotion ? 0 : 450;
+    const maximumDisplay = prefersReducedMotion ? 700 : 3200;
     let pageReady = document.readyState === "complete";
     let dismissed = false;
     let progressTimer = null;
@@ -219,6 +219,33 @@
     updatePauseButton();
     showSlide(0);
     scheduleAutoplay();
+  }
+
+  // Registration countdown: uses the published Tuzla-local opening time.
+  const countdown = document.querySelector("#registration-countdown");
+  if (countdown) {
+    const target = new Date(countdown.dataset.target).getTime();
+    const days = countdown.querySelector("[data-countdown-days]");
+    const hours = countdown.querySelector("[data-countdown-hours]");
+    const minutes = countdown.querySelector("[data-countdown-minutes]");
+    const updateCountdown = () => {
+      const remaining = Math.max(0, target - Date.now());
+      const totalMinutes = Math.floor(remaining / 60000);
+      const d = Math.floor(totalMinutes / 1440);
+      const h = Math.floor((totalMinutes % 1440) / 60);
+      const m = totalMinutes % 60;
+      if (days) days.textContent = String(d).padStart(2, "0");
+      if (hours) hours.textContent = String(h).padStart(2, "0");
+      if (minutes) minutes.textContent = String(m).padStart(2, "0");
+      if (remaining <= 0) {
+        const label = countdown.parentElement.querySelector(".countdown-label");
+        if (label) label.textContent = document.documentElement.lang === "en" ? "REGISTRATION PERIOD HAS STARTED" : document.documentElement.lang === "de" ? "DER ANMELDEZEITRAUM HAT BEGONNEN" : "PERIOD PRIJAVA JE POČEO";
+        window.clearInterval(countdownTimer);
+      }
+    };
+    updateCountdown();
+    const countdownTimer = window.setInterval(updateCountdown, 30000);
+    window.addEventListener("beforeunload", () => window.clearInterval(countdownTimer), { once: true });
   }
 
   const menuButton = document.querySelector(".menu-toggle");
