@@ -654,3 +654,21 @@ html.loader-timeout .winter-preloader{
 @media(prefers-reduced-motion:reduce){
   .award-art-link img,.award-zoom{transition:none}
 }
+
+/* Intro visual: editorial event message instead of repeating the same facts */
+.intro-message-card .feature-card-main{padding:38px 0 34px}
+.intro-message-card .feature-card-main>strong{
+  font-size:clamp(58px,7vw,88px);
+  line-height:.98;
+  letter-spacing:-.055em;
+  color:#fff;
+}
+.intro-message-card .feature-card-main p{max-width:310px;font-size:15px;line-height:1.75}
+.intro-message-card .feature-card-foot{font-size:9px;gap:10px}
+.intro-message-card .feature-card-foot span{font-weight:600;letter-spacing:.08em}
+@media(max-width:700px){
+  .intro-message-card .feature-card-main{padding:34px 0 28px}
+  .intro-message-card .feature-card-main>strong{font-size:clamp(57px,13vw,78px)}
+  .intro-message-card .feature-card-main p{font-size:13px}
+  .intro-message-card .feature-card-foot{line-height:1.7}
+}
