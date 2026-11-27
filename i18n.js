@@ -89,7 +89,9 @@
     "Kontakt e-mail organizatora za ostvarivanje ovih prava bit će objavljen prije otvaranja prijava.":["The organiser’s contact email for exercising these rights will be published before registration opens.","Die Kontakt-E-Mail des Veranstalters zur Ausübung dieser Rechte wird vor Beginn der Anmeldung veröffentlicht."],
     "Prijavni obrazac još nije aktivan. Prije otvaranja prijava bit će dopunjeni kontakt podaci organizatora, tačan pravni osnov za pojedine obrade i naziv vanjskog servisa ako se bude koristio.":["The registration form is not active yet. Before registration opens, the organiser’s contact details, the exact legal basis for each processing activity and the name of any external service used will be added.","Das Anmeldeformular ist noch nicht aktiv. Vor Beginn der Anmeldung werden die Kontaktdaten des Veranstalters, die genaue Rechtsgrundlage der einzelnen Verarbeitungsvorgänge und gegebenenfalls der Name eines externen Dienstes ergänzt."],
     "Zakon o zaštiti ličnih podataka BiH (Službeni glasnik 12/25)":["BiH Personal Data Protection Law (Official Gazette 12/25)","Datenschutzgesetz von Bosnien und Herzegowina (Amtsblatt 12/25)"],
-    "Izvor: Turistička zajednica grada Tuzla":["Source: Tuzla Tourist Board","Quelle: Tourismusverband Tuzla"]
+    "Izvor: Turistička zajednica grada Tuzla":["Source: Tuzla Tourist Board","Quelle: Tourismusverband Tuzla"],
+"Foto: Plenum.ba ·":["Photo: Plenum.ba ·","Foto: Plenum.ba ·"],
+    "Možeš zatražiti pristup svojim podacima, ispravku netačnih podataka ili brisanje kada za njihovo čuvanje više ne postoji opravdan razlog. Kontakt e-mail organizatora za ostvarivanje ovih prava bit će objavljen prije otvaranja prijava.":["You may request access to your information, correction of inaccurate information or deletion when there is no longer a justified reason to retain it. The organiser’s contact email for exercising these rights will be published before registration opens.","Du kannst Auskunft über deine Daten, die Berichtigung unrichtiger Angaben oder die Löschung verlangen, wenn kein berechtigter Grund für die weitere Speicherung besteht. Die Kontakt-E-Mail des Veranstalters zur Ausübung dieser Rechte wird vor Beginn der Anmeldung veröffentlicht."]
   };
 
   const langNames = {bs:"Bosanski",en:"English",de:"Deutsch"};
@@ -129,7 +131,10 @@
     const prev=document.querySelector("[data-carousel-prev]"),next=document.querySelector("[data-carousel-next]"),pause=document.querySelector("[data-carousel-toggle]");
     if(prev) prev.setAttribute("aria-label",selected==="en"?"Previous image":selected==="de"?"Vorheriges Bild":"Prethodni prizor");
     if(next) next.setAttribute("aria-label",selected==="en"?"Next image":selected==="de"?"Nächstes Bild":"Sljedeći prizor");
-    if(pause) pause.setAttribute("aria-label",selected==="en"?"Pause automatic slideshow":selected==="de"?"Automatischen Wechsel pausieren":"Pauziraj automatsku promjenu");
+    if(pause) {
+      const paused = pause.getAttribute("aria-pressed") === "true";
+      pause.setAttribute("aria-label", selected === "en" ? (paused ? "Resume automatic slideshow" : "Pause automatic slideshow") : selected === "de" ? (paused ? "Automatischen Wechsel fortsetzen" : "Automatischen Wechsel pausieren") : (paused ? "Nastavi automatsku promjenu" : "Pauziraj automatsku promjenu"));
+    }
     window.dispatchEvent(new Event("race-language-change"));
   }
   if(selector) { selector.addEventListener("change",()=>applyLanguage(selector.value)); }
