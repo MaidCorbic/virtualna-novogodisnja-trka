@@ -94,7 +94,9 @@
       if (!toggleButton) return;
       const paused = userPaused;
       toggleButton.setAttribute("aria-pressed", String(paused));
-      toggleButton.setAttribute("aria-label", paused ? "Pokreni automatsku promjenu" : "Pauziraj automatsku promjenu");
+      const lang = document.documentElement.lang || "bs";
+      const labels = lang === "en" ? ["Resume automatic slideshow", "Pause automatic slideshow"] : lang === "de" ? ["Automatischen Wechsel fortsetzen", "Automatischen Wechsel pausieren"] : ["Nastavi automatsku promjenu", "Pauziraj automatsku promjenu"];
+      toggleButton.setAttribute("aria-label", paused ? labels[0] : labels[1]);
       const symbol = toggleButton.querySelector("span");
       if (symbol) symbol.textContent = paused ? "▶" : "Ⅱ";
     };
