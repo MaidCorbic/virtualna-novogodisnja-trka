@@ -6,48 +6,25 @@
   <meta name="theme-color" content="#101d35">
   <meta name="description" content="Prva Virtualna novogodišnja trka u Tuzli — besplatni sportski izazov otvoren za učesnike iz cijelog svijeta.">
   <title>Prva Virtualna novogodišnja trka u Tuzli</title>
-  <style>
-    :root{--navy:#101d35;--navy2:#192b4b;--gold:#e7bd69;--ice:#eef4fb;--muted:#aab8cc;--red:#c94c55}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f6fa;color:#17243a;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
-    a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-    .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 82% 15%,#344c70 0,transparent 30%),linear-gradient(135deg,var(--navy),#172a49 70%,#223b60);color:white;padding:26px 0 92px}
-    .hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff16;border-radius:50%;width:430px;height:430px;right:-130px;bottom:-260px}.hero:after{width:300px;height:300px;right:50px;bottom:-225px}
-    header{display:flex;justify-content:space-between;align-items:center;gap:20px;position:relative;z-index:1}
-    .brand{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#e9eef7}.brand span{color:var(--gold)}
-    nav{display:flex;gap:24px;font-size:13px;color:#d6deea}nav a{text-decoration:none}nav a:hover{color:var(--gold)}
-    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center;padding-top:84px;position:relative;z-index:1}
-    .eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
-    h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-.045em;margin:18px 0 22px;max-width:720px}
-    h1 em{font-style:normal;color:var(--gold)}.lead{font-size:18px;color:#d5dfed;max-width:620px}
-    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 21px;border-radius:7px;font-weight:800;text-decoration:none;font-size:14px}
-    .btn-gold{background:var(--gold);color:#17243a}.btn-outline{border:1px solid #ffffff55;color:white}
-    .event-card{border:1px solid #ffffff2b;background:#ffffff0d;backdrop-filter:blur(8px);padding:28px;border-radius:16px;box-shadow:0 20px 60px #0002}
-    .event-card small{display:block;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;font-weight:800;font-size:10px}
-    .event-date{font-size:27px;font-weight:850;line-height:1.25;margin:9px 0 24px}.event-card hr{border:0;border-top:1px solid #ffffff26;margin:18px 0}
-    .statline{display:flex;justify-content:space-between;gap:12px;color:#d8e1ee;font-size:14px}.statline strong{color:white}
-    main{padding:0 0 70px}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-38px;position:relative;z-index:2}
-    .quick article{background:white;padding:22px;border-radius:12px;box-shadow:0 10px 35px #152b4a12}.quick strong{display:block;font-size:23px;color:var(--navy)}.quick span{font-size:12px;color:#69788e}
-    section{padding:76px 0 0}.section-head{max-width:680px;margin-bottom:28px}.kicker{font-size:11px;color:#a77c32;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
-    h2{font-size:clamp(29px,4vw,42px);line-height:1.15;letter-spacing:-.03em;color:var(--navy);margin:8px 0 13px}.section-head p{color:#617087;margin:0}
-    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:white;border:1px solid #e5eaf1;border-radius:13px;padding:25px}.panel h3{margin:0 0 9px;color:var(--navy);font-size:17px}.panel p{margin:0;color:#65748a;font-size:14px}
-    .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.rule{background:white;padding:22px;border-radius:12px;border:1px solid #e5eaf1}.num{font-size:12px;font-weight:900;color:#b2873d;letter-spacing:.12em}.rule h3{font-size:16px;color:var(--navy);margin:9px 0 6px}.rule p{font-size:13px;color:#68778d;margin:0}
-    .timeline{border-left:2px solid #d9c18f;margin:10px 0 0 8px;padding-left:25px;display:grid;gap:22px}.phase{position:relative}.phase:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--gold);left:-31px;top:7px}.phase strong{display:block;color:var(--navy)}.phase span{font-size:13px;color:#68778d}
-    .register{background:var(--navy);color:white;border-radius:16px;padding:38px;display:flex;justify-content:space-between;align-items:center;gap:28px}.register h2{color:white;margin-top:0}.register p{color:#c3cfdf;margin-bottom:0;max-width:610px}.register .btn{white-space:nowrap}
-    .notice{font-size:12px;color:#718096;margin-top:13px}
-    footer{background:#0c172a;color:#aebbd0;padding:28px 0;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:white}
-    @media(max-width:760px){nav{display:none}.hero-grid{grid-template-columns:1fr;gap:28px;padding-top:55px}.event-card{max-width:480px}.quick{grid-template-columns:repeat(2,1fr)}.about-grid,.rules{grid-template-columns:1fr}.register{display:block;padding:28px}.register .btn{margin-top:22px}.hero{padding-bottom:76px}}
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+  <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
   <div class="hero">
+    <div class="snow-layer" aria-hidden="true"></div>
     <div class="wrap">
       <header>
         <div class="brand">TUZLA <span>•</span> VIRTUAL RACE</div>
-        <nav aria-label="Glavna navigacija"><a href="#o-trci">O trci</a><a href="#pravila">Pravila</a><a href="#rokovi">Rokovi</a><a href="#prijava">Prijava</a></nav>
+        <button class="menu-toggle" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="glavna-navigacija"><span></span><span></span><span></span></button>
+        <nav id="glavna-navigacija" aria-label="Glavna navigacija"><a href="#o-trci">O trci</a><a href="#pravila">Pravila</a><a href="#rokovi">Rokovi</a><a href="#prijava">Prijava</a></nav>
       </header>
       <div class="hero-grid">
         <div>
           <div class="eyebrow">Prvo izdanje · 2026/2027</div>
+          <div class="location-tag"><span class="location-dot"></span> TUZLA, BOSNA I HERCEGOVINA</div>
           <h1>Prva Virtualna <em>novogodišnja</em> trka u Tuzli</h1>
           <p class="lead">Pokreni se gdje god da se nalaziš. Zabilježi svoju aktivnost, skupi najmanje 4 kilometra i uđi u novu godinu uz kretanje i dobru energiju.</p>
           <div class="actions"><a class="btn btn-gold" href="#prijava">Kako se prijaviti</a><a class="btn btn-outline" href="#pravila">Pogledaj pravila</a></div>
@@ -62,7 +39,7 @@
       </div>
     </div>
   </div>
-  <main>
+  <main id="glavni-sadrzaj">
     <div class="wrap">
       <div class="quick">
         <article><strong>4 km</strong><span>Minimalno za završetak</span></article>
@@ -111,6 +88,24 @@
       </section>
     </div>
   </main>
-  <footer><div class="wrap foot"><div><strong>Prva Virtualna novogodišnja trka u Tuzli</strong><br>2026 / 2027</div><div>Pokreni se. Gdje god da si.</div></div></footer>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-mark">T<span>•</span></div>
+          <div><strong>VIRTUALNA NOVOGODIŠNJA TRKA</strong><small>TUZLA · 2026 / 2027</small></div>
+        </div>
+        <p>Jedan izazov. Mnogo načina da se pokreneš.<br><span>Iz Tuzle, otvoreno za cijeli svijet.</span></p>
+      </div>
+      <div class="footer-links">
+        <a href="#o-trci">O trci</a><a href="#pravila">Pravila učešća</a><a href="#rokovi">Važni datumi</a><a href="#prijava">Prijava</a>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="footer-year">2026</span> Prva Virtualna novogodišnja trka u Tuzli</span>
+        <span class="footer-motto">Pokreni se. Gdje god da si.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="./script.js" defer></script>
 </body>
 </html>
