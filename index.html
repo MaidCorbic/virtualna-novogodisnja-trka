@@ -3,9 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101d35">
-  <meta name="description" content="Prva Virtualna novogodišnja trka u Tuzli — besplatni sportski izazov otvoren za učesnike iz cijelog svijeta.">
-  <title>Prva Virtualna novogodišnja trka u Tuzli</title>
+  <meta name="theme-color" content="#0b1930">
+  <meta name="description" content="Prva Virtualna novogodišnja trka u Tuzli. Besplatni sportski izazov otvoren za učesnike iz cijelog svijeta. Ostvari najmanje 4 kilometra i pokreni se u novu godinu.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Prva Virtualna novogodišnja trka u Tuzli">
+  <meta property="og:description" content="Iz Tuzle, pokret za cijeli svijet. Pridruži se besplatnom novogodišnjem sportskom izazovu.">
+  <meta property="og:image" content="assets/tuzla-winter.svg">
+  <title>Prva Virtualna novogodišnja trka u Tuzli | 2026/2027</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
@@ -13,99 +18,212 @@
 </head>
 <body>
   <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
-  <div class="hero">
-    <div class="snow-layer" aria-hidden="true"></div>
-    <div class="wrap">
-      <header>
-        <div class="brand">TUZLA <span>•</span> VIRTUAL RACE</div>
-        <button class="menu-toggle" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="glavna-navigacija"><span></span><span></span><span></span></button>
-        <nav id="glavna-navigacija" aria-label="Glavna navigacija"><a href="#o-trci">O trci</a><a href="#pravila">Pravila</a><a href="#rokovi">Rokovi</a><a href="#prijava">Prijava</a></nav>
-      </header>
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Prvo izdanje · 2026/2027</div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#pocetak" aria-label="Virtualna novogodišnja trka – početna">
+        <span class="brand-mark">T<span>•</span></span>
+        <span class="brand-copy"><strong>TUZLA</strong><small>VIRTUALNA TRKA</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="glavna-navigacija">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="glavna-navigacija" aria-label="Glavna navigacija">
+        <a href="#o-trci">O trci</a>
+        <a href="#ucesce">Kako učestvovati</a>
+        <a href="#pravila">Pravila</a>
+        <a href="#rokovi">Rokovi</a>
+        <a class="nav-cta" href="#prijava">Prijava <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="glavni-sadrzaj">
+    <section class="hero" id="pocetak">
+      <div class="hero-art" aria-hidden="true">
+        <img src="./assets/tuzla-winter.svg" alt="" fetchpriority="high">
+        <div class="hero-shade"></div>
+      </div>
+      <div class="snow-layer" aria-hidden="true"></div>
+      <div class="wrap hero-content">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> PRVO IZDANJE · 2026 / 2027</div>
           <div class="location-tag"><span class="location-dot"></span> TUZLA, BOSNA I HERCEGOVINA</div>
-          <h1>Prva Virtualna <em>novogodišnja</em> trka u Tuzli</h1>
-          <p class="lead">Pokreni se gdje god da se nalaziš. Zabilježi svoju aktivnost, skupi najmanje 4 kilometra i uđi u novu godinu uz kretanje i dobru energiju.</p>
-          <div class="actions"><a class="btn btn-gold" href="#prijava">Kako se prijaviti</a><a class="btn btn-outline" href="#pravila">Pogledaj pravila</a></div>
+          <h1>Pokreni se.<br><em>U novu godinu.</em></h1>
+          <p class="hero-lead">Prva Virtualna novogodišnja trka u Tuzli okuplja ljude iz cijelog svijeta. Trči, hodaj, plivaj ili odaberi svoju aktivnost — i ostvari najmanje 4 kilometra.</p>
+          <div class="hero-actions">
+            <a class="button button-gold" href="#prijava">Pridruži se izazovu <span aria-hidden="true">→</span></a>
+            <a class="button button-glass" href="#ucesce">Kako učestvovati</a>
+          </div>
+          <div class="hero-note"><span class="note-star">✳</span> Iz Tuzle, pokret za cijeli svijet.</div>
         </div>
-        <aside class="event-card">
-          <small>Zvanični period aktivnosti</small>
-          <div class="event-date">15.12.2026<br>— 03.01.2027.</div>
-          <div class="statline"><span>Učešće</span><strong>Besplatno</strong></div><hr>
-          <div class="statline"><span>Minimalna udaljenost</span><strong>4 km</strong></div><hr>
-          <div class="statline"><span>Lokacija učesnika</span><strong>Bilo gdje u svijetu</strong></div>
+        <aside class="hero-event-card" aria-label="Osnovne informacije o trci">
+          <div class="card-topline"><span>VIRTUALNI SPORTSKI IZAZOV</span><span class="live-dot"></span></div>
+          <p class="card-label">ZVANIČNI PERIOD AKTIVNOSTI</p>
+          <div class="hero-dates">15.12.2026.<br><span>—</span> 03.01.2027.</div>
+          <div class="card-divider"></div>
+          <div class="card-fact"><span>Minimalna udaljenost</span><strong>4 km</strong></div>
+          <div class="card-fact"><span>Kotizacija</span><strong>Besplatno</strong></div>
+          <div class="card-fact"><span>Učešće</span><strong>Bez granica</strong></div>
+          <div class="card-foot">Jedan izazov. Tvoj način. Tvoj tempo.</div>
         </aside>
       </div>
-    </div>
-  </div>
-  <main id="glavni-sadrzaj">
-    <div class="wrap">
-      <div class="quick">
-        <article><strong>4 km</strong><span>Minimalno za završetak</span></article>
-        <article><strong>0 KM</strong><span>Bez kotizacije</span></article>
-        <article><strong>Svijet</strong><span>Otvoreno za sve lokacije</span></article>
-        <article><strong>Digitalno</strong><span>Diploma i medalja za finishere</span></article>
+      <div class="hero-bottomline"><div class="wrap"><span>POKRET · ZAJEDNIŠTVO · NOVI POČETAK</span><span class="hero-coordinates">44°32′ N&nbsp;&nbsp; 18°40′ E</span></div></div>
+    </section>
+
+    <section class="quick-facts wrap" aria-label="Brze informacije">
+      <article class="fact-item"><span class="fact-icon">01</span><div><strong>4 kilometra</strong><small>Minimalno za završetak</small></div></article>
+      <article class="fact-item"><span class="fact-icon">02</span><div><strong>0 KM</strong><small>Učešće bez kotizacije</small></div></article>
+      <article class="fact-item"><span class="fact-icon">03</span><div><strong>Cijeli svijet</strong><small>Učestvuj odakle god želiš</small></div></article>
+      <article class="fact-item"><span class="fact-icon">04</span><div><strong>Digitalne nagrade</strong><small>Medalja i diploma za finishere</small></div></article>
+    </section>
+
+    <section class="intro-section section wrap" id="o-trci">
+      <div class="intro-visual">
+        <div class="intro-image-frame">
+          <img src="./assets/tuzla-winter.svg" alt="Ilustracija zimskog gradskog pejzaža inspirisana Tuzlom" loading="lazy">
+          <div class="image-caption"><span>44°32′ N · 18°40′ E</span><strong>Tuzla, Bosna i Hercegovina</strong></div>
+        </div>
+        <div class="intro-stamp"><span>PRVO</span><strong>IZDANJE</strong><small>2026 / 2027</small></div>
       </div>
+      <div class="intro-copy">
+        <div class="section-kicker">DOBRO DOŠAO / DOŠLA</div>
+        <h2>Nova godina počinje <em>pokretom.</em></h2>
+        <p class="section-lead">Nije važno gdje se nalaziš, koliko brzo ideš ili koju aktivnost biraš. Važno je da napraviš prvi korak.</p>
+        <p>Prva Virtualna novogodišnja trka u Tuzli zamišljena je kao otvoreni sportski izazov koji povezuje ljude kroz kretanje, zdravije navike i zajednički cilj. Iz Tuzle šaljemo poziv svima — bez obzira na grad, državu ili iskustvo.</p>
+        <div class="intro-signature"><span class="signature-line"></span><span>Vidimo se na startu.</span></div>
+      </div>
+    </section>
 
-      <section id="o-trci">
-        <div class="section-head"><div class="kicker">O događaju</div><h2>Jedan izazov. Mnogo načina da učestvuješ.</h2><p>Virtualna novogodišnja trka povezuje ljude kroz kretanje i sport. Nije važno gdje živiš niti kojim tempom ideš — važno je da učestvuješ i ostvariš zadani minimum.</p></div>
-        <div class="about-grid">
-          <div class="panel"><h3>Ko može učestvovati?</h3><p>Svi zainteresovani, bez obzira na mjesto boravka, iskustvo ili nivo fizičke spreme. Učešće je potpuno besplatno.</p></div>
-          <div class="panel"><h3>Koje aktivnosti se priznaju?</h3><p>Trčanje, hodanje, trail, planinarenje, biciklizam, ferata i druge sportske ili fizičke aktivnosti kod kojih se može evidentirati pređena udaljenost.</p></div>
+    <section class="steps-section section" id="ucesce">
+      <div class="wrap">
+        <div class="section-heading centered">
+          <div class="section-kicker">JEDNOSTAVNO ZA SVE</div>
+          <h2>Kako učestvovati?</h2>
+          <p>Četiri jednostavna koraka dijele te od završetka novogodišnjeg izazova.</p>
         </div>
-      </section>
+        <div class="steps-grid">
+          <article class="step-card"><div class="step-number">01</div><div class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="7" width="26" height="34" rx="4"/><path d="M18 7.5h12M18 19h12M18 26h8M18 33h12"/></svg></div><h3>Prijavi se</h3><p>Popuni online prijavu tokom perioda registracije i sačuvaj svoj startni broj.</p></article>
+          <article class="step-card"><div class="step-number">02</div><div class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 31c6-12 11-12 16 0s10 12 16 0"/><path d="M9 19h30M15 12l-6 7 6 7M33 12l6 7-6 7"/></svg></div><h3>Pokreni se</h3><p>Odaberi trčanje, hodanje, biciklizam, plivanje ili drugu prihvatljivu aktivnost.</p></article>
+          <article class="step-card"><div class="step-number">03</div><div class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 36h30M13 31l7-8 6 4 10-14"/><path d="M29 13h7v7"/></svg></div><h3>Skupi 4 kilometra</h3><p>Minimum možeš ostvariti jednom aktivnošću ili zbirom više aktivnosti u svom roku.</p></article>
+          <article class="step-card"><div class="step-number">04</div><div class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l5 10 11 2-8 8 2 12-10-5-10 5 2-12-8-8 11-2z"/></svg></div><h3>Pošalji dokaz</h3><p>Dostavi vjerodostojan dokaz aktivnosti i ostvari pravo na digitalnu medalju i diplomu.</p></article>
+        </div>
+      </div>
+    </section>
 
-      <section id="pravila">
-        <div class="section-head"><div class="kicker">Pravila učešća</div><h2>Kako završiti izazov?</h2><p>Pravila su jednostavna i jednaka za učesnike iz svih dijelova svijeta.</p></div>
-        <div class="rules">
-          <article class="rule"><div class="num">01 / UDALJENOST</div><h3>Najmanje 4 kilometra</h3><p>Potrebno je ostvariti ukupno najmanje 4 km. Udaljenost možeš skupiti kroz jednu ili više aktivnosti.</p></article>
-          <article class="rule"><div class="num">02 / AKTIVNOST</div><h3>Izaberi svoj način</h3><p>Trči, hodaj, vozi bicikl, planinari ili odaberi drugu sportsku aktivnost koja se može iskazati udaljenošću.</p></article>
-          <article class="rule"><div class="num">03 / DOKAZ</div><h3>Pošalji vjerodostojan dokaz</h3><p>Prihvata se snimak ekrana aplikacije, fotografija ili drugi vjerodostojan dokaz aktivnosti i ostvarene udaljenosti.</p></article>
-          <article class="rule"><div class="num">04 / ROK</div><h3>Poštuj svoj rok</h3><p>Rok za završetak zavisi od datuma prijave. Pogledaj vremenski raspored ispod.</p></article>
-          <article class="rule"><div class="num">05 / NAGRADA</div><h3>Digitalna diploma i medalja</h3><p>Svaki učesnik koji ispuni uslove dobija digitalnu diplomu i digitalnu medalju.</p></article>
-          <article class="rule"><div class="num">06 / FER IGRA</div><h3>Pošteno učešće</h3><p>Prijavljene aktivnosti trebaju biti stvarno odrađene u predviđenom periodu i potkrijepljene dostavljenim dokazom.</p></article>
-        </div>
-      </section>
+    <section class="activities-section section wrap">
+      <div class="section-heading">
+        <div class="section-kicker">TVOJ IZBOR</div>
+        <h2>Pokret nema samo jedan oblik.</h2>
+        <p>Odaberi aktivnost koja ti odgovara. Važno je da se udaljenost može vjerodostojno evidentirati.</p>
+      </div>
+      <div class="activity-grid">
+        <article class="activity-tile"><span class="activity-symbol">↗</span><strong>Trčanje</strong><small>Road · trail</small></article>
+        <article class="activity-tile"><span class="activity-symbol">⌁</span><strong>Hodanje</strong><small>Šetnja · hiking</small></article>
+        <article class="activity-tile"><span class="activity-symbol">◉</span><strong>Biciklizam</strong><small>Road · MTB</small></article>
+        <article class="activity-tile"><span class="activity-symbol">≈</span><strong>Plivanje</strong><small>Bazen · otvorena voda</small></article>
+        <article class="activity-tile"><span class="activity-symbol">△</span><strong>Planinarenje</strong><small>Staze · usponi</small></article>
+        <article class="activity-tile"><span class="activity-symbol">✳</span><strong>Ostale aktivnosti</strong><small>U skladu s pravilima</small></article>
+      </div>
+      <p class="activity-note">Napomena: priznaju se i druge sportske ili fizičke aktivnosti kod kojih se može prikazati ostvarena udaljenost. Za feratu i slične aktivnosti dostavi vjerodostojan dokaz pređene rute.</p>
+    </section>
 
-      <section id="rokovi">
-        <div class="section-head"><div class="kicker">Važni datumi</div><h2>Prati raspored</h2><p>Postoji redovni period događaja i produženi rok za one koji se prijave nakon njegovog završetka.</p></div>
-        <div class="panel">
-          <div class="timeline">
-            <div class="phase"><strong>01.12.2026 – 14.12.2026.</strong><span>Redovne prijave prije početka događaja.</span></div>
-            <div class="phase"><strong>15.12.2026 – 03.01.2027.</strong><span>Zvanični period aktivnosti. Učesnici prijavljeni najkasnije do 03.01.2027. završavaju izazov do ovog datuma.</span></div>
-            <div class="phase"><strong>04.01.2027 – 15.01.2027.</strong><span>Produžene prijave. Učesnici koji se prijave u ovom periodu mogu ostvariti i prijaviti minimum od 4 km najkasnije do 15.01.2027.</span></div>
-          </div>
+    <section class="rules-section section" id="pravila">
+      <div class="wrap">
+        <div class="section-heading centered">
+          <div class="section-kicker">JASNO I JEDNAKO ZA SVE</div>
+          <h2>Pravila izazova</h2>
+          <p>Pročitaj osnovne uslove prije prijave. Učešće je besplatno i otvoreno za sve zainteresovane.</p>
         </div>
-      </section>
+        <div class="rules-grid">
+          <article class="rule-card"><span>01</span><div><h3>Minimalno 4 km</h3><p>Potrebno je ostvariti ukupno najmanje 4 kilometra. Udaljenost se može skupiti kroz jednu ili više aktivnosti.</p></div></article>
+          <article class="rule-card"><span>02</span><div><h3>Više vrsta aktivnosti</h3><p>Trčanje, hodanje, trail, biciklizam, planinarenje, plivanje, ferata i druge aktivnosti s mjerljivom udaljenošću.</p></div></article>
+          <article class="rule-card"><span>03</span><div><h3>Vjerodostojan dokaz</h3><p>Prihvata se snimak ekrana sportske aplikacije, fotografija ili drugi vjerodostojan dokaz aktivnosti i udaljenosti.</p></div></article>
+          <article class="rule-card"><span>04</span><div><h3>Poštuj rok</h3><p>Rok za ostvarenje minimuma zavisi od datuma prijave. Pogledaj raspored u nastavku.</p></div></article>
+          <article class="rule-card"><span>05</span><div><h3>Digitalno priznanje</h3><p>Svaki učesnik koji ispuni uslove dobija digitalnu diplomu i digitalnu medalju.</p></div></article>
+          <article class="rule-card"><span>06</span><div><h3>Fer učešće</h3><p>Prijavljene aktivnosti moraju biti stvarno odrađene u odgovarajućem periodu i potkrijepljene dokazom.</p></div></article>
+        </div>
+        <div class="fair-play"><span class="fair-icon">✳</span><p><strong>Sigurnost je na prvom mjestu.</strong> Aktivnosti obavljaj u skladu sa svojim mogućnostima, vremenskim uslovima i pravilima sigurnosti za odabranu disciplinu.</p></div>
+      </div>
+    </section>
 
-      <section id="prijava">
-        <div class="register">
-          <div><div class="kicker">Pridruži se</div><h2>Spreman/na za novogodišnji izazov?</h2><p>Prijave počinju 1. decembra 2026. godine. Link za online prijavu i uputstvo za dostavljanje rezultata bit će objavljeni ovdje.</p></div>
-          <span class="btn btn-gold">Prijave od 01.12.2026.</span>
+    <section class="dates-section section wrap" id="rokovi">
+      <div class="dates-intro">
+        <div class="section-kicker">ZABILJEŽI DATUME</div>
+        <h2>Tri datuma.<br><em>Jedan izazov.</em></h2>
+        <p>Prijave imaju redovni i produženi period. Rok za završetak zavisi od toga kada se prijaviš.</p>
+      </div>
+      <div class="date-timeline">
+        <article class="date-row"><div class="date-marker">01</div><div><span class="date-type">REDOVNE PRIJAVE</span><h3>01.12. – 14.12.2026.</h3><p>Prijavi se prije početka zvaničnog perioda aktivnosti.</p></div></article>
+        <article class="date-row featured"><div class="date-marker">02</div><div><span class="date-type">ZVANIČNI PERIOD AKTIVNOSTI</span><h3>15.12.2026. – 03.01.2027.</h3><p>Učesnici prijavljeni najkasnije do 03.01.2027. završavaju minimum od 4 km do ovog datuma.</p></div></article>
+        <article class="date-row"><div class="date-marker">03</div><div><span class="date-type">PRODUŽENE PRIJAVE I ROK</span><h3>04.01. – 15.01.2027.</h3><p>Učesnici koji se prijave u ovom periodu mogu ostvariti i dostaviti minimum od 4 km najkasnije do 15.01.2027.</p></div></article>
+      </div>
+    </section>
+
+    <section class="awards-section section">
+      <div class="wrap">
+        <div class="section-heading centered">
+          <div class="section-kicker">USPJEH KOJI SE PAMTI</div>
+          <h2>Svaki završeni izazov zaslužuje priznanje.</h2>
+          <p>Svi učesnici koji ispune uslove dobijaju digitalnu medalju i personalizovanu diplomu.</p>
         </div>
-        <p class="notice">Napomena: Prijavni obrazac i kontakt-organizatora još nisu dodani na stranicu. Ovaj dio će biti ažuriran prije otvaranja prijava.</p>
-      </section>
-    </div>
+        <div class="awards-grid">
+          <article class="award-card medal-card">
+            <div class="award-art"><img src="./assets/medalja.svg" alt="Ilustracija digitalne medalje Virtualne novogodišnje trke" loading="lazy"></div>
+            <div class="award-copy"><span class="award-label">PRIZNANJE ZA FINIŠERA</span><h3>Digitalna medalja</h3><p>Uspomena na tvoj novogodišnji sportski izazov — bez obzira na lokaciju i disciplinu.</p></div>
+          </article>
+          <article class="award-card diploma-card">
+            <div class="award-art"><img src="./assets/diploma.svg" alt="Ilustracija digitalne diplome Virtualne novogodišnje trke" loading="lazy"></div>
+            <div class="award-copy"><span class="award-label">POTVRDA UČEŠĆA</span><h3>Digitalna diploma</h3><p>Personalizovano priznanje za svakog učesnika koji uspješno završi izazov.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="register-section section wrap" id="prijava">
+      <div class="register-panel">
+        <div class="register-snow" aria-hidden="true">✳　❄　✳</div>
+        <div class="section-kicker">TVOJ NOVI POČETAK</div>
+        <h2>Jesi li spreman/spremna<br>da se pokreneš?</h2>
+        <p>Prijave se otvaraju 1. decembra 2026. godine. Pripremi se, odaberi svoju aktivnost i pridruži se učesnicima iz cijelog svijeta.</p>
+        <div class="register-actions">
+          <a class="button button-gold" href="#kontakt">Informacije o prijavi <span aria-hidden="true">→</span></a>
+          <a class="button button-glass" href="#pravila">Pročitaj pravila</a>
+        </div>
+        <small class="register-note">Učešće je potpuno besplatno · Minimalna udaljenost 4 km</small>
+      </div>
+    </section>
+
+    <section class="contact-section section wrap" id="kontakt">
+      <div class="contact-copy">
+        <div class="section-kicker">OSTANIMO POVEZANI</div>
+        <h2>Vidimo se na startu.</h2>
+        <p>Informacije o prijavnom obrascu, dostavljanju aktivnosti i kontaktu organizatora bit će objavljene prije otvaranja prijava.</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-line"><span class="contact-icon">✉</span><div><small>PRIJAVE</small><strong>Obrazac uskoro</strong></div></div>
+        <div class="contact-line"><span class="contact-icon">◎</span><div><small>DRUŠTVENE MREŽE</small><strong>Linkovi će biti objavljeni</strong></div></div>
+        <div class="contact-line"><span class="contact-icon">⌖</span><div><small>ORGANIZACIJA</small><strong>Tuzla, Bosna i Hercegovina</strong></div></div>
+      </div>
+    </section>
   </main>
+
   <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <div class="footer-mark">T<span>•</span></div>
-          <div><strong>VIRTUALNA NOVOGODIŠNJA TRKA</strong><small>TUZLA · 2026 / 2027</small></div>
-        </div>
-        <p>Jedan izazov. Mnogo načina da se pokreneš.<br><span>Iz Tuzle, otvoreno za cijeli svijet.</span></p>
+    <div class="footer-main wrap">
+      <div class="footer-brand-block">
+        <a class="brand footer-brand" href="#pocetak" aria-label="Povratak na početak">
+          <span class="brand-mark">T<span>•</span></span>
+          <span class="brand-copy"><strong>TUZLA</strong><small>VIRTUALNA TRKA</small></span>
+        </a>
+        <p>Jedan izazov. Mnogo načina da se pokreneš. Iz Tuzle, otvoreno za cijeli svijet.</p>
       </div>
-      <div class="footer-links">
-        <a href="#o-trci">O trci</a><a href="#pravila">Pravila učešća</a><a href="#rokovi">Važni datumi</a><a href="#prijava">Prijava</a>
-      </div>
-      <div class="footer-bottom">
-        <span>© <span id="footer-year">2026</span> Prva Virtualna novogodišnja trka u Tuzli</span>
-        <span class="footer-motto">Pokreni se. Gdje god da si.</span>
-      </div>
+      <div class="footer-column"><h3>ISTRAŽI</h3><a href="#o-trci">O trci</a><a href="#ucesce">Kako učestvovati</a><a href="#pravila">Pravila</a><a href="#rokovi">Važni datumi</a></div>
+      <div class="footer-column"><h3>UČESTVUJ</h3><a href="#prijava">Prijava</a><a href="#kontakt">Kontakt</a><a href="#nagrade">Nagrade</a></div>
+      <div class="footer-message"><span>✳</span><strong>POKRENI SE.<br>GDJE GOD DA SI.</strong><small>15.12.2026. — 03.01.2027.</small></div>
     </div>
+    <div class="footer-bottom wrap"><span>© 2026/2027 Prva Virtualna novogodišnja trka u Tuzli</span><span>Iz Tuzle, pokret za cijeli svijet.</span></div>
   </footer>
+
   <script src="./script.js" defer></script>
 </body>
 </html>
