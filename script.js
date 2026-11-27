@@ -228,6 +228,7 @@
     const days = countdown.querySelector("[data-countdown-days]");
     const hours = countdown.querySelector("[data-countdown-hours]");
     const minutes = countdown.querySelector("[data-countdown-minutes]");
+    let countdownTimer = null;
     const updateCountdown = () => {
       const remaining = Math.max(0, target - Date.now());
       const totalMinutes = Math.floor(remaining / 60000);
@@ -244,7 +245,7 @@
       }
     };
     updateCountdown();
-    const countdownTimer = window.setInterval(updateCountdown, 30000);
+    countdownTimer = window.setInterval(updateCountdown, 30000);
     window.addEventListener("beforeunload", () => window.clearInterval(countdownTimer), { once: true });
   }
 
