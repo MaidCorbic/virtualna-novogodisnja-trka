@@ -27,6 +27,19 @@
     window.setTimeout(dismissPreloader, 2600);
   }
 
+  const heroImage = document.querySelector(".hero-art img[data-fallback]");
+  if (heroImage) {
+    const useFallbackImage = () => {
+      const fallback = heroImage.dataset.fallback;
+      if (fallback && heroImage.src !== fallback) {
+        heroImage.dataset.fallback = "";
+        heroImage.src = fallback;
+      }
+    };
+    heroImage.addEventListener("error", useFallbackImage, { once: true });
+    if (heroImage.complete && heroImage.naturalWidth === 0) useFallbackImage();
+  }
+
   const menuButton = document.querySelector(".menu-toggle");
   const navigation = document.querySelector("#glavna-navigacija");
 
@@ -48,8 +61,13 @@
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") closeMenu();
     });
+    document.addEventListener("click", (event) => {
+      if (!navigation.contains(event.target) && !menuButton.contains(event.target)) {
+        closeMenu();
+      }
+    });
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 700) closeMenu();
+      if (window.innerWidth > 1020) closeMenu();
     }, { passive: true });
   }
 
