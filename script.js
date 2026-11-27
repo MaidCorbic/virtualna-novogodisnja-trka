@@ -7,7 +7,6 @@
   const preloader = document.querySelector("#winter-preloader");
   if (preloader) {
     const progressBar = preloader.querySelector("#preloader-progress");
-    const progressFill = progressBar && progressBar.querySelector("span");
     const progressLabel = preloader.querySelector("#preloader-percent");
     const statusLabel = preloader.querySelector("#preloader-status");
     const skipButton = preloader.querySelector("#preloader-skip");
@@ -82,6 +81,7 @@
     const previousButton = carousel.parentElement.querySelector("[data-carousel-prev]");
     const nextButton = carousel.parentElement.querySelector("[data-carousel-next]");
     const toggleButton = carousel.parentElement.querySelector("[data-carousel-toggle]");
+    const controls = carousel.parentElement.querySelector(".hero-carousel-controls");
     const title = document.querySelector("#hero-slide-title");
     const credit = document.querySelector("#hero-photo-credit");
     let activeIndex = 0;
@@ -164,16 +164,27 @@
       interactionPaused = false;
       scheduleAutoplay();
     });
-    carousel.addEventListener("focusin", () => {
+    const pauseForInteraction = () => {
       interactionPaused = true;
       stopAutoplay();
-    });
+    };
+    const resumeAfterInteraction = () => {
+      interactionPaused = false;
+      scheduleAutoplay();
+    };
+
+    carousel.addEventListener("focusin", pauseForInteraction);
     carousel.addEventListener("focusout", (event) => {
-      if (!carousel.contains(event.relatedTarget)) {
-        interactionPaused = false;
-        scheduleAutoplay();
-      }
+      if (!carousel.contains(event.relatedTarget)) resumeAfterInteraction();
     });
+    if (controls) {
+      controls.addEventListener("mouseenter", pauseForInteraction);
+      controls.addEventListener("mouseleave", resumeAfterInteraction);
+      controls.addEventListener("focusin", pauseForInteraction);
+      controls.addEventListener("focusout", (event) => {
+        if (!controls.contains(event.relatedTarget)) resumeAfterInteraction();
+      });
+    }
     carousel.addEventListener("touchstart", (event) => {
       touchStartX = event.changedTouches[0].clientX;
     }, { passive: true });
