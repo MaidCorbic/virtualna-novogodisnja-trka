@@ -2206,3 +2206,65 @@ html[data-theme="dark"] .countdown-unit small { color: #d5e0eb; }
   .organizer-highlight { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
   .organizer-highlight span { text-align: right; }
 }
+
+
+/* Final layout safeguards for legacy rules that predate the refreshed design. */
+.intro-stamp {
+  position: relative;
+  inset: auto;
+  width: min(100%, 360px);
+  height: auto;
+  min-height: 104px;
+  z-index: 2;
+  transform: none;
+}
+.organizer-portrait {
+  overflow: visible;
+  border-radius: 0;
+}
+.organizer-portrait figcaption .organizer-caption-kicker {
+  color: #9b722e;
+  font-size: 9px;
+  line-height: 1.35;
+}
+.date-marker,
+.date-row.featured .date-marker,
+.date-registration .date-marker,
+.date-late .date-marker {
+  position: static;
+  inset: auto;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  align-self: start;
+  display: grid;
+  place-items: center;
+}
+.registration-countdown.is-open .countdown-units {
+  display: none;
+}
+.registration-countdown.is-open .countdown-label {
+  max-width: none;
+  color: #e8c985;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .15em;
+}
+html[data-theme="dark"] .organizer-portrait figcaption .organizer-caption-kicker {
+  color: #efcc83;
+}
+@media (max-width: 700px) {
+  .intro-stamp {
+    width: min(100%, 330px);
+    height: auto;
+    min-height: 96px;
+  }
+  .date-marker,
+  .date-row.featured .date-marker,
+  .date-registration .date-marker,
+  .date-late .date-marker {
+    width: 32px;
+    height: 32px;
+    margin: 0;
+  }
+}

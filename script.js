@@ -256,12 +256,13 @@
       if (seconds) seconds.textContent = String(s).padStart(2, "0");
       if (remaining <= 0) {
         countdownEnded = true;
+        if (countdown.parentElement) countdown.parentElement.classList.add("is-open");
         refreshOpenLabel();
         window.clearInterval(countdownTimer);
       }
     };
     updateCountdown();
-    countdownTimer = window.setInterval(updateCountdown, 1000);
+    if (!countdownEnded) countdownTimer = window.setInterval(updateCountdown, 1000);
     window.addEventListener("race-language-change", refreshOpenLabel);
     window.addEventListener("beforeunload", () => {
       window.clearInterval(countdownTimer);
