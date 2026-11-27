@@ -7,6 +7,9 @@
   <script>document.documentElement.classList.add("js");window.setTimeout(function(){document.documentElement.classList.add("loader-timeout");},5200);</script>
   <meta name="description" content="Prva virtualna novogodišnja trka u Tuzli. Besplatan sportski izazov za sve, uz najmanje 4 kilometra aktivnosti. Iz Tuzle, pokret za cijeli svijet.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://maidcorbic.github.io/virtualna-novogodisnja-trka/">
+  <meta property="og:locale" content="bs_BA">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:title" content="Prva virtualna novogodišnja trka u Tuzli">
   <meta property="og:description" content="Iz Tuzle, pokret za cijeli svijet. Pridruži se besplatnom novogodišnjem sportskom izazovu.">
   <meta property="og:image" content="https://tztz.ba/ba/wp-content/uploads/2023/11/400539292_307342342148241_2612580435091219563_n.jpg">
@@ -17,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=20261127-16">
+  <link rel="stylesheet" href="./style.css?v=20261127-17">
 </head>
 <body>
   <div class="winter-preloader" id="winter-preloader" role="status" aria-label="Priprema stranice">
@@ -45,14 +48,11 @@
         <span></span><span></span><span></span>
       </button>
       <nav id="glavna-navigacija" aria-label="Glavna navigacija">
-        <a href="#o-organizatoru">O organizatoru</a>
         <a href="#o-trci">O trci</a>
         <a href="#ucesce">Učešće</a>
         <a href="#aktivnosti">Aktivnosti</a>
-        <a href="#pravila">Pravila</a>
-        <a href="#rokovi">Rokovi</a>
-        <a href="#nagrade">Nagrade</a>
-        <a href="#privatnost">Privatnost</a>
+        <a href="#pravila">Pravila i rokovi</a>
+        <a href="#o-organizatoru">Organizator</a>
         <a class="nav-cta" href="#prijava">Prijava <span aria-hidden="true">↗</span></a>
         <div class="nav-tools" aria-label="Postavke prikaza">
           <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Uključi tamnu temu" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Tema</span></button>
@@ -90,8 +90,18 @@
           <h1>Pokreni se.<br><em>U novu godinu.</em></h1>
           <p class="hero-lead">Prva virtualna novogodišnja trka u Tuzli okuplja ljude iz cijelog svijeta. Trči, hodaj, plivaj ili odaberi svoju aktivnost — i ostvari najmanje 4 kilometra.</p>
           <div class="hero-actions">
-            <a class="button button-gold" href="#prijava">Pridruži se izazovu <span aria-hidden="true">→</span></a>
+            <a class="button button-gold" href="#prijava">Prijave od 01.12.2026. <span aria-hidden="true">→</span></a>
             <a class="button button-glass" href="#ucesce">Kako učestvovati</a>
+          </div>
+          <div class="registration-countdown" aria-label="Odbrojavanje do otvaranja prijava">
+            <span class="countdown-label">DO OTVARANJA PRIJAVA</span>
+            <div class="countdown-units" id="registration-countdown" data-target="2026-12-01T00:00:00+01:00">
+              <span class="countdown-unit"><strong data-countdown-days>--</strong><small>DANA</small></span>
+              <span class="countdown-separator">:</span>
+              <span class="countdown-unit"><strong data-countdown-hours>--</strong><small>SATI</small></span>
+              <span class="countdown-separator">:</span>
+              <span class="countdown-unit"><strong data-countdown-minutes>--</strong><small>MINUTA</small></span>
+            </div>
           </div>
           <div class="hero-note"><span class="note-star">✳</span> Iz Tuzle, pokret za cijeli svijet.</div>
         </div>
@@ -110,7 +120,7 @@
       <div class="hero-bottomline">
         <div class="wrap hero-carousel-bar">
           <div class="hero-slide-copy">
-            <span class="hero-slide-kicker">ZIMSKA PANONIKA</span>
+            <span class="hero-slide-kicker">PRAZNIČNA TUZLA</span>
             <strong id="hero-slide-title">Praznični sjaj Gradskog parka</strong>
             <span class="hero-photo-credit" id="hero-photo-credit"><a href="https://tztz.ba/ba/tuzla-uskoro-u-novodisnjem-ruhu-pocelo-ukrasavanje-grada/" target="_blank" rel="noopener">Foto: BH Reporter / Mersiha Bajrić-Bešić</a> · <a href="https://tztz.ba/ba/tuzla-uskoro-u-novodisnjem-ruhu-pocelo-ukrasavanje-grada/" target="_blank" rel="noopener">Izvor: Turistička zajednica grada Tuzla</a></span>
           </div>
@@ -283,6 +293,46 @@
       </div>
     </section>
 
+    <section class="faq-section section" id="pitanja">
+      <div class="wrap">
+        <div class="section-heading centered">
+          <div class="section-kicker">DOBRO JE ZNATI</div>
+          <h2>Česta pitanja</h2>
+          <p>Najvažnije informacije prije prijave i početka aktivnosti.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Da li moram biti trkač/trkačica?</summary>
+            <p>Ne. Možeš učestvovati hodanjem, planinarenjem, biciklizmom, plivanjem ili drugom prihvatljivom aktivnošću kod koje se udaljenost može vjerodostojno evidentirati.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Mogu li 4 kilometra ostvariti kroz više aktivnosti?</summary>
+            <p>Da. Minimalnu udaljenost od 4 km možeš ostvariti jednom aktivnošću ili sabiranjem više aktivnosti unutar perioda koji važi za tvoju prijavu.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Koji rok važi za moj rezultat?</summary>
+            <p>Za prijave od 1. decembra 2026. do zaključno 3. januara 2027. važi glavni rok 3. januar. Za prijave od 4. do 15. januara 2027. važi produženi rok 15. januar.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Šta treba sadržavati dokaz aktivnosti?</summary>
+            <p>Dokaz treba biti čitljiv i omogućiti provjeru datuma i ostvarene udaljenosti. Detaljne upute i način slanja bit će objavljeni uz obrazac za rezultate.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Mogu li učestvovati osobe mlađe od 18 godina?</summary>
+            <p>Da, uz prethodnu saglasnost roditelja ili zakonskog staratelja. Roditelj/staratelj potvrđuje saglasnost u prijavnom obrascu i odgovoran je za primjerenost aktivnosti i nadzor.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Da li se dodjeljuje fizička medalja?</summary>
+            <p>Ne. Priznanja su digitalna: učesnici koji ispune uslove dobijaju digitalnu medalju i personalizovanu diplomu. Fizička medalja i štampana diploma nisu uključene.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Da li moram doći u Tuzlu?</summary>
+            <p>Ne. Trka je virtualna i možeš učestvovati odakle god se nalaziš, uz poštovanje pravila i rokova događaja.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <section class="awards-section section" id="nagrade">
       <div class="wrap">
         <div class="section-heading centered">
@@ -366,7 +416,7 @@
         </a>
         <p>Jedan izazov. Mnogo načina da se pokreneš. Iz Tuzle, otvoreno za cijeli svijet.</p>
       </div>
-      <div class="footer-column"><h3>ISTRAŽI</h3><a href="#o-organizatoru">O organizatoru</a><a href="#o-trci">O trci</a><a href="#ucesce">Kako učestvovati</a><a href="#aktivnosti">Aktivnosti</a><a href="#pravila">Pravila</a><a href="#rokovi">Važni datumi</a></div>
+      <div class="footer-column"><h3>ISTRAŽI</h3><a href="#o-organizatoru">O organizatoru</a><a href="#o-trci">O trci</a><a href="#ucesce">Kako učestvovati</a><a href="#aktivnosti">Aktivnosti</a><a href="#pravila">Pravila</a><a href="#rokovi">Važni datumi</a><a href="#pitanja">Česta pitanja</a></div>
       <div class="footer-column"><h3>UČESTVUJ</h3><a href="#prijava">Prijava</a><a href="#kontakt">Kontakt</a><a href="#nagrade">Nagrade</a><a href="#privatnost">Politika privatnosti</a></div>
       <div class="footer-message"><strong>POKRENI SE.<br>GDJE GOD DA SI.</strong><small>15.12.2026. — 03.01.2027.</small></div>
     </div>
