@@ -137,7 +137,7 @@
       const activeImage = activeSlide.querySelector("img");
       if (activeImage) {
         const altKey = language === "en" ? "altEn" : language === "de" ? "altDe" : "alt";
-        activeImage.alt = activeSlide.dataset[altKey] || activeImage.alt;
+        activeImage.alt = activeImage.dataset[altKey] || activeImage.alt;
       }
       if (credit) {
         let creditText = activeSlide.dataset[creditKey] || activeSlide.dataset.credit || "";
@@ -225,14 +225,16 @@
   if (menuButton && navigation) {
     const closeMenu = () => {
       menuButton.setAttribute("aria-expanded", "false");
-      menuButton.setAttribute("aria-label", "Otvori meni");
+      const lang = document.documentElement.lang || "bs";
+      menuButton.setAttribute("aria-label", lang === "en" ? "Open menu" : lang === "de" ? "Menü öffnen" : "Otvori meni");
       navigation.classList.remove("is-open");
     };
 
     menuButton.addEventListener("click", () => {
       const open = menuButton.getAttribute("aria-expanded") === "true";
       menuButton.setAttribute("aria-expanded", String(!open));
-      menuButton.setAttribute("aria-label", open ? "Otvori meni" : "Zatvori meni");
+      const lang = document.documentElement.lang || "bs";
+      menuButton.setAttribute("aria-label", open ? (lang === "en" ? "Open menu" : lang === "de" ? "Menü öffnen" : "Otvori meni") : (lang === "en" ? "Close menu" : lang === "de" ? "Menü schließen" : "Zatvori meni"));
       navigation.classList.toggle("is-open", !open);
     });
 
@@ -246,7 +248,7 @@
       }
     });
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 1020) closeMenu();
+      if (window.innerWidth > 1180) closeMenu();
     }, { passive: true });
   }
 
