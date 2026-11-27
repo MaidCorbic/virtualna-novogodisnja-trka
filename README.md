@@ -63,3 +63,12 @@ Prijavni obrazac i obrazac za slanje rezultata nisu dio trenutne statičke verzi
 ## Organizator
 
 Maid Čorbić · Tuzla, Bosna i Hercegovina
+
+
+## Javna statistika
+
+Brojači čitaju `stats.json` i prikazuju samo potvrđene prijave i kilometre nakon provjere rezultata. Ažurirati polja `participants`, `kilometres` i `updated` nakon administrativne provjere. Početne vrijednosti su nula; brojke se ne generišu automatski.
+
+## Kontakt-forma
+
+Kontakt-forma koristi FormSubmit AJAX endpoint i šalje poruke na privremenu adresu `detrix233@gmail.com`. Pri prvom slanju FormSubmit može poslati aktivacijsku poruku; forma neće isporučivati poruke dok adresa ne bude potvrđena. FormSubmit je vanjski pružalac usluge i treba ga navesti u konačnoj politici privatnosti.

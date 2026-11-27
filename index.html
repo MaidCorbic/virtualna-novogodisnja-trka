@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=20261127-18">
+  <link rel="stylesheet" href="./style.css?v=20261127-19">
 </head>
 <body>
   <div class="winter-preloader" id="winter-preloader" role="status" aria-label="Priprema stranice">
@@ -52,7 +52,7 @@
         <a href="#ucesce">Učešće</a>
         <a href="#aktivnosti">Aktivnosti</a>
         <a href="#pravila">Pravila i rokovi</a>
-        <a href="#o-organizatoru">Organizator</a>
+        <a href="#o-organizatoru">Organizator</a><a href="#kontakt">Kontakt</a>
         <a class="nav-cta" href="#prijava">Prijava <span aria-hidden="true">↗</span></a>
         <div class="nav-tools" aria-label="Postavke prikaza">
           <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Uključi tamnu temu" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Tema</span></button>
@@ -154,6 +154,7 @@
       </div>
     </section>
 
+<section class="community-section section" id="zajednica"><div class="wrap community-wrap"><div class="community-heading"><span class="section-kicker">ZAJEDNO SMO JAČI</span><h2>Jedan pokret. <em>Hiljade priča.</em></h2><p>Svaki potvrđeni učesnik i svaki pređeni kilometar dio su zajedničke novogodišnje priče.</p></div><div class="community-stats"><article class="community-stat"><span class="community-stat-label">POTVRĐENI UČESNICI</span><strong data-stat="participants">0</strong><small>ljudi na istoj stazi</small></article><article class="community-stat community-stat-featured"><span class="community-stat-label">ZAJEDNIČKI KILOMETRI</span><strong><span data-stat="kilometres">0</span><i> km</i></strong><small>kilometara koje smo zajedno ostvarili</small></article></div><div class="community-foot"><span data-stats-updated>Statistika se ažurira nakon provjere prijava i rezultata.</span><a href="#kontakt">Pridruži se zajednici →</a></div></div></section>
     <section class="organizer-section section wrap" id="o-organizatoru">
       <figure class="organizer-portrait">
         <div class="organizer-photo-frame">
@@ -400,18 +401,7 @@
       </div>
     </section>
 
-    <section class="contact-section section wrap" id="kontakt">
-      <div class="contact-copy">
-        <div class="section-kicker">OSTANIMO POVEZANI</div>
-        <h2>Vidimo se na stazi.</h2>
-        <p>Prijavni obrazac bit će dostupan od 01.12.2026. Obrazac za slanje rezultata bit će objavljen prije početka aktivnosti. Zvanični linkovi i kontakt organizatora bit će postavljeni ovdje čim budu potvrđeni.</p>
-      </div>
-      <div class="contact-card">
-        <div class="contact-line"><span class="contact-icon">✉</span><div><small>PRIJAVE</small><strong>Obrazac uskoro</strong></div></div>
-        <div class="contact-line"><span class="contact-icon">↗</span><div><small>SLANJE REZULTATA</small><strong>Obrazac će biti objavljen</strong></div></div>
-        <div class="contact-line"><span class="contact-icon">⌖</span><div><small>ORGANIZACIJA</small><strong>Tuzla, Bosna i Hercegovina</strong></div></div>
-      </div>
-    </section>
+<section class="contact-section section wrap" id="kontakt"><div class="contact-copy"><div class="section-kicker">OSTANIMO POVEZANI</div><h2>Imamo li nešto <em>za dogovoriti?</em></h2><p>Pošalji pitanje, prijedlog ili poruku organizatoru. Odgovorit ćemo ti na e-mail adresu koju ostaviš u obrascu.</p><a class="contact-direct" href="mailto:detrix233@gmail.com"><span>✉</span><span><small>DIREKTNI KONTAKT</small><strong>detrix233@gmail.com</strong></span><b>↗</b></a><div class="contact-assurance">◇ Tvoji podaci koriste se samo za odgovor na upit.</div></div><div class="contact-form-card"><div class="contact-form-top">POŠALJI PORUKU <span>✳</span></div><form id="contact-form" action="https://formsubmit.co/ajax/detrix233@gmail.com" method="POST"><input type="hidden" name="_subject" value="Upit sa stranice – Virtualna novogodišnja trka Tuzla"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" tabindex="-1" autocomplete="off" class="contact-honey" aria-hidden="true"><div class="contact-fields-row"><label class="contact-field"><span>IME I PREZIME</span><input name="name" type="text" autocomplete="name" placeholder="Kako se zoveš?" minlength="2" maxlength="90" required></label><label class="contact-field"><span>E-MAIL ADRESA</span><input name="email" type="email" autocomplete="email" placeholder="ime@email.com" maxlength="160" required></label></div><label class="contact-field"><span>TEMA PORUKE</span><input name="subject" type="text" placeholder="O čemu želiš razgovarati?" minlength="3" maxlength="120" required></label><label class="contact-field"><span>PORUKA</span><textarea name="message" rows="5" minlength="10" maxlength="4000" placeholder="Napiši svoju poruku..." required></textarea></label><label class="contact-consent"><input type="checkbox" name="privacy_consent" value="Da" required><span>Pročitao/la sam <a href="#privatnost">politiku privatnosti</a> i saglasan/na sam da se podaci koriste radi odgovora na moj upit.</span></label><button class="contact-submit" type="submit">POŠALJI PORUKU <b>↗</b></button><p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite">Obrazac šalje poruku na e-mail organizatora.</p></form></div></section>
     <section class="privacy-section section" id="privatnost">
       <div class="wrap privacy-inner">
         <div class="section-heading">
@@ -447,7 +437,7 @@
         <p>Jedan izazov. Mnogo načina da se pokreneš. Iz Tuzle, otvoreno za cijeli svijet.</p>
       </div>
       <div class="footer-column"><h3>ISTRAŽI</h3><a href="#o-organizatoru">O organizatoru</a><a href="#o-trci">O trci</a><a href="#ucesce">Kako učestvovati</a><a href="#aktivnosti">Aktivnosti</a><a href="#pravila">Pravila</a><a href="#rokovi">Važni datumi</a><a href="#pitanja">Česta pitanja</a></div>
-      <div class="footer-column"><h3>UČESTVUJ</h3><a href="#prijava">Prijava</a><a href="#kontakt">Kontakt</a><a href="#nagrade">Nagrade</a><a href="#privatnost">Politika privatnosti</a></div>
+      <div class="footer-column"><h3>UČESTVUJ</h3><a href="#prijava">Prijava</a><a href="#zajednica">Statistika zajednice</a><a href="#kontakt">Kontakt</a><a href="#nagrade">Nagrade</a><a href="#privatnost">Politika privatnosti</a></div>
       <div class="footer-message"><strong>POKRENI SE.<br>GDJE GOD DA SI.</strong><small>15.12.2026. — 03.01.2027.</small></div>
     </div>
     <div class="footer-bottom wrap">
@@ -457,7 +447,7 @@
   </footer>
 
 
-  <script src="./script.js?v=20261127-18" defer></script>
-  <script src="./i18n.js?v=20261127-16" defer></script>
+  <script src="./script.js?v=20261127-19" defer></script>
+  <script src="./i18n.js?v=20261127-17" defer></script>
 </body>
 </html>
