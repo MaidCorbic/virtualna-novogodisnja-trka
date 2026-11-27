@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1000" role="img" aria-labelledby="title desc">
+<title id="title">Zimska ilustracija grada Tuzle</title><desc id="desc">Stilizovani zimski gradski pejzaž sa brdima, gradskim krovovima, minaretima, svjetlima i snijegom.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#18395d"/><stop offset=".58" stop-color="#6c87a2"/><stop offset="1" stop-color="#d9e5ed"/></linearGradient>
+ <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#8faec0"/><stop offset="1" stop-color="#304f6b"/></linearGradient>
+ <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#5f7890"/><stop offset="1" stop-color="#182f4b"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="12"/></filter>
+ <pattern id="stars" width="130" height="110" patternUnits="userSpaceOnUse"><circle cx="13" cy="21" r="2" fill="#fff" opacity=".6"/><circle cx="87" cy="70" r="1.5" fill="#fff" opacity=".5"/><circle cx="119" cy="13" r="1" fill="#fff" opacity=".5"/></pattern>
+</defs>
+<rect width="1800" height="1000" fill="url(#sky)"/><rect width="1800" height="570" fill="url(#stars)"/>
+<circle cx="1430" cy="185" r="85" fill="#f4dfb1" opacity=".35" filter="url(#glow)"/><circle cx="1430" cy="185" r="42" fill="#f4dfb1" opacity=".8"/>
+<path d="M0 550L170 385 300 475 510 300 710 470 900 330 1090 465 1300 300 1510 465 1660 355 1800 470V1000H0Z" fill="url(#hill)" opacity=".88"/>
+<path d="M0 650Q250 510 480 615T950 600T1400 585T1800 620V1000H0Z" fill="#253e59"/>
+<path d="M0 735Q250 650 500 700T1000 685T1450 690T1800 670V1000H0Z" fill="url(#lake)" opacity=".65"/>
+<!-- city silhouettes -->
+<g fill="#0c2039">
+ <path d="M0 665h90v-85h65v85h42v-125h82v125h50v-90h85v90h44v-150h95v150h42v-100h85v100h48v-125h98v125h40v-80h80v80h60v-135h96v135h46v-100h88v100h40v-165h100v165h40v-105h80v105h50v-135h90v135h70v-90h95v90h70v335H0Z"/>
+</g>
+<g fill="#172f4d">
+ <path d="M90 580v-65h14v-25h8v25h14v65zM340 575v-88h13v-32h8v32h13v88zM780 570v-92h14v-34h8v34h14v92zM1210 560v-105h14v-36h8v36h14v105zM1510 560v-90h14v-30h8v30h14v90z"/>
+</g>
+<!-- landmark-like skyline accents, decorative rather than a literal map -->
+<g stroke="#d8c18f" stroke-width="5" fill="none" opacity=".8">
+ <path d="M510 540V395m-14 145h28m-24-145h20l-10-28z"/>
+ <path d="M1295 535V370m-15 165h30m-25-165h20l-10-31z"/>
+ <path d="M920 565V435m-12 130h24m-20-130h16l-8-24z"/>
+</g>
+<g fill="#f1dba7" opacity=".9">
+ <rect x="120" y="615" width="9" height="14" rx="2"/><rect x="250" y="590" width="9" height="14" rx="2"/><rect x="405" y="620" width="9" height="14" rx="2"/>
+ <rect x="620" y="590" width="9" height="14" rx="2"/><rect x="710" y="615" width="9" height="14" rx="2"/><rect x="1030" y="605" width="9" height="14" rx="2"/>
+ <rect x="1160" y="585" width="9" height="14" rx="2"/><rect x="1390" y="600" width="9" height="14" rx="2"/><rect x="1600" y="580" width="9" height="14" rx="2"/>
+</g>
+<!-- snowy rooftops -->
+<g fill="#e7eef2" opacity=".85"><path d="M0 665l90-30 90 30zM180 665l55-27 75 27zM340 665l95-35 95 35zM570 665l85-30 80 30zM780 665l80-29 80 29zM990 665l100-35 90 35zM1220 665l80-29 90 29zM1440 665l90-32 100 32zM1650 665l75-28 75 28z"/></g>
+<!-- winter foreground -->
+<path d="M0 820Q270 760 520 825T1040 820T1540 795T1800 815V1000H0Z" fill="#e6edf1" opacity=".92"/>
+<path d="M0 875Q350 820 650 880T1250 865T1800 875" fill="none" stroke="#fff" stroke-width="7" opacity=".5"/>
+<g fill="#fff" opacity=".8"><circle cx="170" cy="150" r="4"/><circle cx="320" cy="250" r="3"/><circle cx="600" cy="125" r="3"/><circle cx="850" cy="210" r="4"/><circle cx="1080" cy="105" r="3"/><circle cx="1630" cy="275" r="4"/><circle cx="1500" cy="390" r="3"/><circle cx="420" cy="400" r="3"/></g>
+</svg>
