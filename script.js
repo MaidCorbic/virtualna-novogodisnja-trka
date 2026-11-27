@@ -229,6 +229,8 @@
     const hours = countdown.querySelector("[data-countdown-hours]");
     const minutes = countdown.querySelector("[data-countdown-minutes]");
     const seconds = countdown.querySelector("[data-countdown-seconds]");
+    const secondUnit = seconds ? seconds.closest(".countdown-unit") : null;
+    let previousSecond = null;
     const label = countdown.parentElement.querySelector(".countdown-label");
     let countdownTimer = null;
     let countdownEnded = false;
@@ -253,7 +255,16 @@
       if (days) days.textContent = String(d).padStart(2, "0");
       if (hours) hours.textContent = String(h).padStart(2, "0");
       if (minutes) minutes.textContent = String(m).padStart(2, "0");
-      if (seconds) seconds.textContent = String(s).padStart(2, "0");
+      const secondText = String(s).padStart(2, "0");
+      if (seconds && seconds.textContent !== secondText) {
+        seconds.textContent = secondText;
+        if (previousSecond !== null && secondUnit) {
+          secondUnit.classList.remove("is-ticking");
+          void secondUnit.offsetWidth;
+          secondUnit.classList.add("is-ticking");
+        }
+        previousSecond = secondText;
+      }
       if (remaining <= 0) {
         countdownEnded = true;
         if (countdown.parentElement) countdown.parentElement.classList.add("is-open");

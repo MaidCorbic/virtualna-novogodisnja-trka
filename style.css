@@ -2275,3 +2275,378 @@ html[data-theme="dark"] .organizer-portrait figcaption .organizer-caption-kicker
   border-left: 0;
   padding-left: 0;
 }
+
+
+/* =====================================================================
+   WINTER REFINEMENT — compact effects, no external assets or libraries
+   ===================================================================== */
+
+/* Countdown sits directly under the quick facts and uses a restrained ice-glass treatment. */
+.countdown-section {
+  position: relative;
+  z-index: 2;
+  margin-top: 25px;
+  margin-bottom: 32px;
+}
+.countdown-shell {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 52px);
+  box-sizing: border-box;
+  padding: clamp(25px, 4vw, 42px);
+  overflow: hidden;
+  border: 1px solid rgba(173, 215, 246, .35);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 6% 0%, rgba(177, 224, 255, .20), transparent 39%),
+    radial-gradient(ellipse at 100% 100%, rgba(111, 168, 210, .18), transparent 43%),
+    linear-gradient(125deg, #0a1d32 0%, #123653 54%, #0a2139 100%);
+  box-shadow: 0 22px 54px rgba(8, 28, 49, .17), inset 0 1px rgba(255,255,255,.15);
+}
+.countdown-shell::before,
+.countdown-shell::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+}
+.countdown-shell::before {
+  width: 280px;
+  height: 280px;
+  top: -200px;
+  right: -60px;
+  border: 1px solid rgba(217, 240, 255, .15);
+  box-shadow: 0 0 0 16px rgba(202,232,255,.025), 0 0 0 35px rgba(202,232,255,.02);
+}
+.countdown-shell::after {
+  width: 190px;
+  height: 190px;
+  bottom: -160px;
+  left: 31%;
+  background: radial-gradient(circle, rgba(156,212,245,.14), transparent 69%);
+}
+.countdown-intro { min-width: 0; }
+.countdown-eyebrow {
+  display: block;
+  margin-bottom: 11px;
+  color: #b9dcf4;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .19em;
+}
+.countdown-intro h2 {
+  margin: 0 0 10px;
+  color: #f5faff;
+  font-size: clamp(28px, 3vw, 39px);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+.countdown-intro h2 em {
+  color: #e8c985;
+  font-style: normal;
+}
+.countdown-intro p {
+  margin: 0;
+  color: #c8dced;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.countdown-intro p strong { color: #fff; }
+.countdown-shell .registration-countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 13px;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+.countdown-shell .countdown-label {
+  max-width: none;
+  color: #d8eaf8;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .16em;
+}
+.countdown-shell .countdown-units {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  width: 100%;
+}
+.countdown-shell .countdown-separator { display: none; }
+.countdown-shell .countdown-unit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 91px;
+  padding: 14px 6px 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid rgba(201, 230, 250, .30);
+  border-radius: 15px;
+  background:
+    linear-gradient(145deg, rgba(229,246,255,.15), rgba(106,163,201,.07)),
+    rgba(235,248,255,.055);
+  box-shadow: inset 0 1px rgba(255,255,255,.17), 0 8px 20px rgba(0,0,0,.12);
+}
+.countdown-shell .countdown-unit::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 13px;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255,255,255,.12), transparent 42%);
+}
+.countdown-shell .countdown-unit strong {
+  position: relative;
+  z-index: 1;
+  color: #f7fcff;
+  font-size: clamp(23px, 3.1vw, 38px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -.045em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 15px rgba(165, 219, 255, .28);
+}
+.countdown-shell .countdown-unit small {
+  position: relative;
+  z-index: 1;
+  color: #c4d9e9;
+  font-size: 8px;
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: .13em;
+}
+.countdown-shell .countdown-unit.is-ticking {
+  border-color: rgba(224, 245, 255, .78);
+  box-shadow: inset 0 1px rgba(255,255,255,.32), 0 0 0 1px rgba(183,226,255,.12), 0 0 22px rgba(158,213,249,.23);
+}
+.countdown-shell .countdown-unit.is-ticking strong {
+  animation: frozen-number-tick .46s cubic-bezier(.2,.75,.2,1) both;
+}
+@keyframes frozen-number-tick {
+  0% { transform: translateY(-4px) scale(1.08); filter: brightness(1.65); text-shadow: 0 0 18px rgba(196,235,255,.95); }
+  45% { transform: translateY(1px) scale(.98); filter: brightness(1.22); }
+  100% { transform: translateY(0) scale(1); filter: brightness(1); text-shadow: 0 0 15px rgba(165,219,255,.28); }
+}
+.countdown-shell .registration-countdown.is-open .countdown-units { display: none; }
+.countdown-shell .registration-countdown.is-open .countdown-label {
+  color: #e8c985;
+  font-size: 12px;
+}
+
+/* The organiser's date facts form one compact, aligned vertical group. */
+.dates-stats {
+  display: grid;
+  gap: 11px;
+  width: 100%;
+  max-width: 390px;
+  margin-top: 24px;
+}
+.dates-stats .dates-minimum {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  max-width: none;
+  min-height: 78px;
+  margin: 0;
+  padding: 13px 17px;
+  box-sizing: border-box;
+  border: 1px solid #e5d5b3;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #fff, #f7f3e9);
+  box-shadow: 0 8px 20px rgba(11,25,48,.035);
+}
+.dates-stats .dates-minimum > strong {
+  display: inline-flex;
+  align-items: baseline;
+  flex: 0 0 86px;
+  gap: 4px;
+  white-space: nowrap;
+  color: #a77c32;
+  font-family: var(--serif);
+  font-size: 31px;
+  line-height: 1;
+  letter-spacing: -.045em;
+  font-variant-numeric: tabular-nums;
+}
+.dates-stats .dates-minimum > strong small {
+  font-family: var(--sans);
+  font-size: .52em;
+  font-weight: 900;
+  letter-spacing: -.01em;
+}
+.dates-stats .dates-minimum > strong.dates-infinity {
+  font-size: 38px;
+}
+.dates-stats .dates-minimum > span {
+  display: block;
+  min-width: 0;
+  color: #68788d;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 650;
+}
+
+/* A festive medal for the first edition, made from CSS only (no added image request). */
+.intro-message-card {
+  min-height: 330px;
+  justify-content: center;
+}
+.intro-message-card .feature-card-main {
+  margin-block: auto;
+  padding: 18px 0;
+}
+.intro-message-card .feature-card-main > span {
+  margin-bottom: 22px;
+  font-size: 10px;
+  letter-spacing: .19em;
+}
+.intro-message-card .feature-card-main > strong {
+  font-size: clamp(66px, 7.2vw, 88px);
+  line-height: .88;
+}
+.intro-stamp {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: clamp(190px, 22vw, 238px);
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1;
+  margin: 24px auto 0;
+  padding: 22px;
+  box-sizing: border-box;
+  overflow: visible;
+  border: 1px solid rgba(232,198,128,.7);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(240,216,167,.20), transparent 36%),
+    radial-gradient(circle, #1e3a55 0%, #10263e 60%, #08182a 100%);
+  box-shadow: 0 16px 38px rgba(9,26,45,.24), inset 0 0 0 5px rgba(232,198,128,.08), inset 0 0 32px rgba(232,198,128,.08);
+  text-align: center;
+  transform: none;
+}
+.intro-stamp::before,
+.intro-stamp::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -9px;
+  border: 1px solid rgba(202,164,94,.62);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.intro-stamp::after {
+  inset: 8px;
+  border-color: rgba(244,224,183,.22);
+  box-shadow: 0 0 0 6px rgba(232,198,128,.045);
+}
+.intro-stamp .edition-kicker {
+  color: #f1d7a1;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .19em;
+}
+.intro-stamp > strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #fff7e8;
+  font-family: var(--serif);
+  font-size: clamp(27px, 3vw, 35px);
+  line-height: 1;
+  letter-spacing: -.05em;
+  white-space: nowrap;
+  text-shadow: 0 2px 16px rgba(255,224,165,.25);
+}
+.intro-stamp > strong i {
+  color: #d6b26f;
+  font-style: normal;
+  font-size: .8em;
+}
+.intro-stamp > small {
+  color: #d8e5ef;
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: .20em;
+}
+.intro-stamp > b {
+  color: #e8c985;
+  font-size: 9px;
+  line-height: 1.3;
+  font-weight: 900;
+  letter-spacing: .13em;
+}
+.intro-stamp .edition-kicker::before,
+.intro-stamp .edition-kicker::after {
+  content: "✦";
+  display: inline-block;
+  margin: 0 8px;
+  color: #e8c985;
+  font-size: 9px;
+}
+
+/* Dark-theme contrast and mobile fit. */
+html[data-theme="dark"] .dates-stats .dates-minimum {
+  border-color: rgba(174,194,216,.18);
+  background: linear-gradient(135deg, #17283d, #132238);
+  box-shadow: 0 8px 20px rgba(0,0,0,.16);
+}
+html[data-theme="dark"] .dates-stats .dates-minimum > span { color: #c4d1df; }
+html[data-theme="dark"] .dates-stats .dates-minimum > strong { color: #efcc83; }
+html[data-theme="dark"] .countdown-shell {
+  border-color: rgba(176,216,246,.24);
+  box-shadow: 0 22px 54px rgba(0,0,0,.26), inset 0 1px rgba(255,255,255,.10);
+}
+html[data-theme="dark"] .intro-stamp {
+  border-color: rgba(232,198,128,.62);
+  box-shadow: 0 16px 38px rgba(0,0,0,.34), inset 0 0 0 5px rgba(232,198,128,.08), inset 0 0 32px rgba(232,198,128,.08);
+}
+@media (max-width: 900px) {
+  .countdown-shell { grid-template-columns: 1fr; gap: 21px; }
+  .countdown-shell .countdown-units { max-width: 560px; }
+  .intro-stamp { width: 220px; }
+}
+@media (max-width: 700px) {
+  .countdown-section { margin-top: 18px; margin-bottom: 26px; }
+  .countdown-shell { padding: 23px 19px; border-radius: 19px; }
+  .countdown-intro h2 { font-size: 29px; }
+  .countdown-intro p { font-size: 12px; }
+  .countdown-shell .countdown-units { gap: 6px; }
+  .countdown-shell .countdown-unit { min-height: 76px; padding: 11px 3px; border-radius: 11px; }
+  .countdown-shell .countdown-unit strong { font-size: clamp(20px, 6vw, 27px); }
+  .countdown-shell .countdown-unit small { font-size: 7px; letter-spacing: .08em; }
+  .dates-stats { max-width: none; margin-top: 21px; }
+  .dates-stats .dates-minimum { min-height: 70px; padding: 12px 15px; }
+  .intro-message-card { min-height: 300px; }
+  .intro-message-card .feature-card-main > strong { font-size: clamp(60px, 15vw, 76px); }
+  .intro-stamp { width: 206px; margin-top: 21px; }
+}
+@media (max-width: 380px) {
+  .countdown-shell .countdown-units { gap: 4px; }
+  .countdown-shell .countdown-unit strong { font-size: 19px; }
+  .countdown-shell .countdown-unit small { font-size: 6px; letter-spacing: .05em; }
+  .dates-stats .dates-minimum { gap: 11px; }
+  .dates-stats .dates-minimum > strong { flex-basis: 76px; font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .countdown-shell .countdown-unit.is-ticking strong { animation: none; }
+  .organizer-photo-frame:hover .organizer-photo { transform: none; }
+}

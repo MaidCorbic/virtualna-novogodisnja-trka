@@ -93,18 +93,7 @@
             <a class="button button-gold" href="#prijava">Prijave od 01.12.2026. <span aria-hidden="true">→</span></a>
             <a class="button button-glass" href="#ucesce">Kako učestvovati</a>
           </div>
-          <div class="registration-countdown" aria-label="Odbrojavanje do otvaranja prijava">
-            <span class="countdown-label">DO OTVARANJA PRIJAVA</span>
-            <div class="countdown-units" id="registration-countdown" data-target="2026-12-01T00:00:00+01:00">
-              <span class="countdown-unit"><strong data-countdown-days>--</strong><small>DANA</small></span>
-              <span class="countdown-separator">:</span>
-              <span class="countdown-unit"><strong data-countdown-hours>--</strong><small>SATI</small></span>
-              <span class="countdown-separator">:</span>
-              <span class="countdown-unit"><strong data-countdown-minutes>--</strong><small>MINUTA</small></span>
-              <span class="countdown-separator">:</span>
-              <span class="countdown-unit"><strong data-countdown-seconds>--</strong><small>SEKUNDI</small></span>
-            </div>
-          </div>
+
         </div>
         <aside class="hero-event-card" aria-label="Osnovne informacije o trci">
           <div class="card-topline"><span>VIRTUALNI SPORTSKI IZAZOV</span><span class="live-dot"></span></div>
@@ -146,10 +135,29 @@
       <article class="fact-item"><span class="fact-icon">04</span><div><strong>Digitalne nagrade</strong><small>Digitalna priznanja za sve koji završe izazov</small></div></article>
     </section>
 
+    <section class="countdown-section wrap" aria-label="Odbrojavanje do otvaranja prijava">
+      <div class="countdown-shell">
+        <div class="countdown-intro">
+          <span class="countdown-eyebrow">NOVOGODIŠNJE ODBROJAVANJE</span>
+          <h2>Još malo do <em>starta.</em></h2>
+          <p>Prijave se otvaraju 1. decembra 2026.</p>
+        </div>
+        <div class="registration-countdown">
+          <span class="countdown-label">DO OTVARANJA PRIJAVA</span>
+          <div class="countdown-units" id="registration-countdown" data-target="2026-12-01T00:00:00+01:00" aria-live="off">
+            <span class="countdown-unit"><strong data-countdown-days>--</strong><small>DANA</small></span>
+            <span class="countdown-unit"><strong data-countdown-hours>--</strong><small>SATI</small></span>
+            <span class="countdown-unit"><strong data-countdown-minutes>--</strong><small>MINUTA</small></span>
+            <span class="countdown-unit"><strong data-countdown-seconds>--</strong><small>SEKUNDI</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="organizer-section section wrap" id="o-organizatoru">
       <figure class="organizer-portrait">
         <div class="organizer-photo-frame">
-          <img class="organizer-photo" src="./assets/organizer-maid.webp" alt="Maid Čorbić, rekreativni trkač iz Tuzle" data-alt-en="Maid Čorbić, recreational runner from Tuzla" data-alt-de="Maid Čorbić, Freizeitläufer aus Tuzla" width="256" height="320" loading="lazy" decoding="async">
+          <img class="organizer-photo" src="./assets/organizer-maid.webp" alt="Maid Čorbić, rekreativni trkač iz Tuzle" data-alt-en="Maid Čorbić, recreational runner from Tuzla" data-alt-de="Maid Čorbić, Freizeitläufer aus Tuzla" width="420" height="525" loading="lazy" decoding="async">
           <span class="organizer-photo-badge">ARK GRAČANICA · TUZLA</span>
         </div>
         <figcaption>
@@ -181,18 +189,16 @@
     <section class="intro-section section wrap" id="o-trci">
       <div class="intro-visual">
         <div class="intro-feature-card intro-message-card">
-          <div class="feature-card-top"><span>IZ TUZLE, POKRET ZA CIJELI SVIJET</span><span aria-hidden="true">❄</span></div>
           <div class="feature-card-main">
             <span>PRVA VIRTUALNA NOVOGODIŠNJA TRKA</span>
             <strong>Pokret<br>spaja.</strong>
-            <p>Jedna zajednička ideja — da novu godinu dočekamo aktivno, povezani i bez granica.</p>
           </div>
-          <div class="feature-card-foot">TRČANJE <span>HODANJE · PLANINARENJE · PLIVANJE · BICIKLIZAM</span></div>
         </div>
         <div class="intro-stamp" aria-label="Prvo izdanje 2026/2027">
-          <span>PRVO IZDANJE</span>
-          <strong>2026 <i aria-hidden="true">/</i> 2027</strong>
-          <small>VIRTUALNA NOVOGODIŠNJA TRKA</small>
+          <span class="edition-kicker">PRVO IZDANJE</span>
+          <strong><span>2026</span><i aria-hidden="true">/</i><span>2027</span></strong>
+          <small>VIRTUALNA</small>
+          <b>NOVOGODIŠNJA TRKA</b>
         </div>
       </div>
       <div class="intro-copy">
@@ -299,7 +305,11 @@
         <div class="section-kicker">ZABILJEŽI DATUME</div>
         <h2>Jasni rokovi.<br><em>Bez nedoumica.</em></h2>
         <p>Prijava i završetak izazova imaju odvojene rokove. Datum tvoje prijave određuje do kada moraš ostvariti i poslati najmanje 4 km.</p>
-        <div class="dates-minimum"><strong>4 km</strong><span>Ukupna minimalna udaljenost za svakog učesnika</span></div>
+        <div class="dates-stats" aria-label="Osnovni uslovi učešća">
+          <div class="dates-minimum"><strong><span>4</span><small>km</small></strong><span>Minimalno za završetak</span></div>
+          <div class="dates-minimum"><strong><span>0</span><small>KM</small></strong><span>Učešće bez kotizacije</span></div>
+          <div class="dates-minimum"><strong class="dates-infinity">∞</strong><span>Učestvuj odakle god želiš</span></div>
+        </div>
       </div>
       <div class="date-timeline">
         <article class="date-row date-registration"><div class="date-marker">01</div><div><span class="date-type">PRIJAVE ZA SVE UČESNIKE</span><h3>01.12.2026. – 15.01.2027.</h3><p>Prijava je besplatna. Možeš se prijaviti bilo kojeg dana u ovom periodu, ali obrati pažnju na rok koji važi za tvoj datum prijave.</p></div></article>
