@@ -1346,3 +1346,15 @@ html[data-theme="dark"] .hero-late-deadline{color:#d8e8f7}
 .organizer-sources a:hover{background:#edf3fa;border-color:#b9cbe0;transform:translateY(-1px)}
 html[data-theme="dark"] .organizer-sources a{background:#172b43;border-color:#40536c;color:#b8d8f6}
 html[data-theme="dark"] .organizer-sources a:hover{background:#203852;border-color:#6c91b7}
+
+
+/* Accessibility and interaction polish */
+html{scroll-behavior:smooth}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+button,select{font:inherit}
+button{touch-action:manipulation}
+section[id]{scroll-margin-top:18px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
