@@ -130,8 +130,11 @@
       });
 
       const activeSlide = slides[activeIndex];
-      if (title) title.textContent = activeSlide.dataset.title || "Zimska Panonika";
-      if (credit) credit.innerHTML = activeSlide.dataset.credit || "";
+      const language = document.documentElement.lang || "bs";
+      const titleKey = language === "en" ? "titleEn" : language === "de" ? "titleDe" : "title";
+      const creditKey = language === "en" ? "creditEn" : language === "de" ? "creditDe" : "credit";
+      if (title) title.textContent = activeSlide.dataset[titleKey] || activeSlide.dataset.title || "Zimska Panonika";
+      if (credit) credit.innerHTML = activeSlide.dataset[creditKey] || activeSlide.dataset.credit || "";
     };
 
     const goTo = (index) => {
@@ -200,6 +203,7 @@
       else scheduleAutoplay();
     });
 
+    window.addEventListener("race-language-change", () => showSlide(activeIndex));
     updatePauseButton();
     showSlide(0);
     scheduleAutoplay();
