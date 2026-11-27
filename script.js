@@ -134,7 +134,12 @@
       const titleKey = language === "en" ? "titleEn" : language === "de" ? "titleDe" : "title";
       const creditKey = language === "en" ? "creditEn" : language === "de" ? "creditDe" : "credit";
       if (title) title.textContent = activeSlide.dataset[titleKey] || activeSlide.dataset.title || "Zimska Panonika";
-      if (credit) credit.innerHTML = activeSlide.dataset[creditKey] || activeSlide.dataset.credit || "";
+      if (credit) {
+        let creditText = activeSlide.dataset[creditKey] || activeSlide.dataset.credit || "";
+        if (language === "en") creditText = creditText.replaceAll("Fotografija:", "Photo:");
+        if (language === "de") creditText = creditText.replaceAll("Fotografija:", "Foto:");
+        credit.innerHTML = creditText;
+      }
     };
 
     const goTo = (index) => {
