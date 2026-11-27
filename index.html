@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=20261127-7">
+  <link rel="stylesheet" href="./style.css?v=20261127-8">
 </head>
 <body>
   <div class="winter-preloader" id="winter-preloader" role="status" aria-label="Priprema stranice">
@@ -51,6 +51,16 @@
         <a href="#rokovi">Rokovi</a>
         <a href="#nagrade">Nagrade</a>
         <a class="nav-cta" href="#prijava">Prijava <span aria-hidden="true">↗</span></a>
+        <div class="nav-tools" aria-label="Postavke prikaza">
+          <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Uključi tamnu temu" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Tema</span></button>
+          <label class="language-picker"><span class="visually-hidden">Odaberi jezik</span>
+            <select id="language-select" aria-label="Odaberi jezik">
+              <option value="bs">🇧🇦 BS</option>
+              <option value="en">🇬🇧 ENG</option>
+              <option value="de">🇩🇪 DE</option>
+            </select>
+          </label>
+        </div>
       </nav>
     </div>
   </header>
@@ -58,11 +68,14 @@
   <main id="glavni-sadrzaj">
     <section class="hero" id="pocetak">
       <div class="hero-carousel" id="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Zimski prizori Panonskih jezera">
-        <div class="hero-carousel-slide is-active" data-title="Zimski mir na Panonskim jezerima" data-credit='<a href="https://commons.wikimedia.org/wiki/File:Pannonian_Lakes,_Winter.jpg" target="_blank" rel="noopener">Fotografija: KalyEV</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>' aria-hidden="false">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Pannonian_Lakes%2C_Winter.jpg/1280px-Pannonian_Lakes%2C_Winter.jpg" alt="Snijegom prekrivena obala i zaleđena površina Panonskih jezera u Tuzli" fetchpriority="high">
+        <div class="hero-carousel-slide is-active" data-title="Zimska panorama Panonskih jezera" data-credit='<a href="https://commons.wikimedia.org/wiki/File:Pannonian_Lakes,_Winter.jpg" target="_blank" rel="noopener">Fotografija: KalyEV</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>' aria-hidden="false">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Pannonian_Lakes%2C_Winter.jpg/1280px-Pannonian_Lakes%2C_Winter.jpg" alt="Snijegom prekrivena Panonska jezera u Tuzli" fetchpriority="high">
         </div>
-        <div class="hero-carousel-slide" data-title="Zimska ilustracija Panonike" data-credit="Originalna ilustracija za Virtualnu novogodišnju trku" aria-hidden="true">
-          <img src="./assets/panonika-winter-illustration.svg" alt="" loading="lazy">
+        <div class="hero-carousel-slide" data-title="Panonsko jezero u zimskom ruhu" data-credit='<a href="https://commons.wikimedia.org/wiki/File:Empty_Lake_in_Winter_-_panoramio.jpg" target="_blank" rel="noopener">Fotografija: El Barto</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>' aria-hidden="true">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Empty_Lake_in_Winter_-_panoramio.jpg/1280px-Empty_Lake_in_Winter_-_panoramio.jpg" alt="Zimski prizor praznog Panonskog jezera u Tuzli" loading="lazy">
+        </div>
+        <div class="hero-carousel-slide" data-title="Trg slobode u Tuzli" data-credit='<a href="https://commons.wikimedia.org/wiki/File:TrgSlobode2IP.jpg" target="_blank" rel="noopener">Fotografija: KalyEV</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>' aria-hidden="true">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/TrgSlobode2IP.jpg/1280px-TrgSlobode2IP.jpg" alt="Večernji prizor Trga slobode u Tuzli" loading="lazy">
         </div>
       </div>
       <div class="hero-shade"></div>
@@ -94,7 +107,7 @@
         <div class="wrap hero-carousel-bar">
           <div class="hero-slide-copy">
             <span class="hero-slide-kicker">ZIMSKA PANONIKA</span>
-            <strong id="hero-slide-title">Zimski mir na Panonskim jezerima</strong>
+            <strong id="hero-slide-title">Zimska panorama Panonskih jezera</strong>
             <span class="hero-photo-credit" id="hero-photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Pannonian_Lakes,_Winter.jpg" target="_blank" rel="noopener">Fotografija: KalyEV</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></span>
           </div>
           <div class="hero-carousel-controls" role="group" aria-label="Kontrole zimskog prikaza">
@@ -102,6 +115,7 @@
             <div class="hero-carousel-dots" role="group" aria-label="Odaberi prizor">
               <button class="hero-carousel-dot is-active" type="button" data-carousel-dot="0" aria-label="Prvi prizor" aria-current="true"></button>
               <button class="hero-carousel-dot" type="button" data-carousel-dot="1" aria-label="Drugi prizor" aria-current="false"></button>
+              <button class="hero-carousel-dot" type="button" data-carousel-dot="2" aria-label="Treći prizor" aria-current="false"></button>
             </div>
             <button class="hero-carousel-toggle" type="button" data-carousel-toggle aria-label="Pauziraj automatsku promjenu" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
             <button class="hero-carousel-arrow" type="button" data-carousel-next aria-label="Sljedeći prizor"><span aria-hidden="true">→</span></button>
@@ -315,6 +329,7 @@
     </div>
   </footer>
 
-  <script src="./script.js?v=20261127-7" defer></script>
+  <script src="./script.js?v=20261127-8" defer></script>
+  <script src="./i18n.js?v=20261127-1" defer></script>
 </body>
 </html>
