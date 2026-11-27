@@ -94,7 +94,11 @@
     "Možeš zatražiti pristup svojim podacima, ispravku netačnih podataka ili brisanje kada za njihovo čuvanje više ne postoji opravdan razlog. Kontakt e-mail organizatora za ostvarivanje ovih prava bit će objavljen prije otvaranja prijava.":["You may request access to your information, correction of inaccurate information or deletion when there is no longer a justified reason to retain it. The organiser’s contact email for exercising these rights will be published before registration opens.","Du kannst Auskunft über deine Daten, die Berichtigung unrichtiger Angaben oder die Löschung verlangen, wenn kein berechtigter Grund für die weitere Speicherung besteht. Die Kontakt-E-Mail des Veranstalters zur Ausübung dieser Rechte wird vor Beginn der Anmeldung veröffentlicht."],
 "Gračanica Trail · 22,5 km":["Gračanica Trail · 22.5 km","Gračanica Trail · 22,5 km"],
     "Prvi maratonski izazov":["First marathon-distance challenge","Erste Marathon-Distanz-Herausforderung"],
-    "Tuzlanski maraton 2026.":["Tuzla Marathon 2026","Tuzla-Marathon 2026"]
+    "Tuzlanski maraton 2026.":["Tuzla Marathon 2026","Tuzla-Marathon 2026"],
+"Možeš zatražiti pristup svojim podacima, ispravku, brisanje ili ograničenje obrade, kao i ostvariti pravo na prenosivost i prigovor kada su za to ispunjeni zakonski uslovi.":["You may request access to your information, rectification, erasure or restriction of processing, and exercise the rights to data portability and objection where the legal conditions are met.","Du kannst Auskunft, Berichtigung, Löschung oder Einschränkung der Verarbeitung verlangen sowie das Recht auf Datenübertragbarkeit und Widerspruch ausüben, sofern die gesetzlichen Voraussetzungen erfüllt sind."],
+    "Možeš se obratiti i":["You may also contact the","Du kannst dich auch an die"],
+    "Agenciji za zaštitu ličnih podataka u BiH":["Personal Data Protection Agency in BiH","Agentur für den Schutz personenbezogener Daten in Bosnien und Herzegowina"],
+    "ili nadležnom sudu. Kontakt e-mail organizatora za ostvarivanje prava bit će objavljen prije otvaranja prijava.":["or the competent court. The organiser’s contact email for exercising your rights will be published before registration opens.","oder an das zuständige Gericht wenden. Die Kontakt-E-Mail des Veranstalters zur Ausübung deiner Rechte wird vor Beginn der Anmeldung veröffentlicht."]
   };
 
   const langNames = {bs:"Bosanski",en:"English",de:"Deutsch"};
