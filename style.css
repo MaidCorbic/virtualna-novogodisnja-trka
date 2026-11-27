@@ -1264,3 +1264,76 @@ html[data-theme="dark"] .organizer-link{color:#e8c477}
 html[data-theme="dark"] .organizer-mark{background:radial-gradient(circle at 50% 45%,#1b2c43 0%,#14243a 70%,#0e1d31 100%);border-color:rgba(232,196,119,.45)}
 html[data-theme="dark"] .organizer-mark span{color:#f4f6fa}
 html[data-theme="dark"] .organizer-mark:before,html[data-theme="dark"] .organizer-mark:after{border-color:rgba(232,196,119,.2)}
+
+
+/* Organiser profile, clearer deadline guidance, privacy and complete dark theme. */
+.organizer-portrait{width:min(100%,330px);justify-self:center;margin:0;overflow:hidden;border-radius:18px;background:#fff;border:1px solid #e1e8f0;box-shadow:0 22px 55px rgba(11,25,48,.13)}
+.organizer-portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 28%}
+.organizer-portrait figcaption{display:flex;flex-direction:column;gap:4px;padding:13px 16px}
+.organizer-portrait figcaption strong{font-family:var(--serif);font-size:18px;color:var(--navy)}
+.organizer-portrait figcaption span{font-size:10px;color:#77849a}
+.organizer-portrait figcaption a{color:inherit;text-underline-offset:3px}
+.organizer-name{font-family:var(--serif);font-size:21px;color:#17365a;margin:-5px 0 13px}
+.organizer-name span{font-family:Inter,sans-serif;font-size:11px;font-weight:700;color:#9a712f;letter-spacing:.04em}
+.dates-minimum{display:flex;align-items:center;gap:14px;max-width:330px;margin-top:25px;padding:15px 18px;border:1px solid #e5d5b3;border-radius:10px;background:linear-gradient(135deg,#fff,#f7f3e9)}
+.dates-minimum strong{font-family:var(--serif);font-size:32px;color:#a77c32}
+.dates-minimum span{font-size:11px;line-height:1.5;color:#68788d}
+.date-timeline{gap:17px}
+.date-row{padding:17px 19px 18px;border:1px solid #e3e9f1;border-radius:11px;background:#fff;box-shadow:0 8px 24px rgba(11,25,48,.035)}
+.date-row.featured{margin-left:0;border-color:#d7c18f;background:linear-gradient(135deg,#fbf8f0,#f3f6fa)}
+.date-row.featured .date-marker{left:-40px;top:18px}
+.date-row p{font-size:13px;line-height:1.75}
+.date-row p strong{color:#233d5d}
+.date-registration .date-marker,.date-late .date-marker{top:17px}
+.date-explainer{padding:17px 19px;border-left:4px solid #c29a52;border-radius:8px;background:#edf3fa;color:#334a66;font-size:13px;line-height:1.7}
+.date-explainer strong{color:#9a712f}
+.minor-rule{border-color:rgba(232,196,119,.35)}
+.privacy-section{padding:88px 0 96px;background:#f3f6fa}
+.privacy-inner{max-width:1120px}
+.privacy-section .section-heading{max-width:760px;margin-bottom:30px}
+.privacy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.privacy-card{padding:22px 23px;border:1px solid #e1e8f0;border-radius:11px;background:#fff;box-shadow:0 8px 26px rgba(11,25,48,.035)}
+.privacy-card>span{display:inline-grid;place-items:center;width:27px;height:27px;margin-bottom:12px;border-radius:50%;background:#edf2f8;color:#9a712f;font-size:10px;font-weight:800}
+.privacy-card h3{font-family:var(--serif);font-size:19px;color:#17365a;margin:0 0 9px}
+.privacy-card p{font-size:12px;line-height:1.8;color:#68788d;margin:0}
+.privacy-note{margin:18px 0 0;padding:15px 18px;border:1px solid #e3d7bd;border-radius:9px;background:#faf7f0;color:#647187;font-size:11px;line-height:1.75}
+.privacy-note strong{color:#9a712f}
+html[data-theme="dark"] h1{color:#e3f1ff}
+html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] .section-heading h2,html[data-theme="dark"] .intro-copy h2,html[data-theme="dark"] .dates-intro h2,html[data-theme="dark"] .contact-copy h2,html[data-theme="dark"] .organizer-copy h2,html[data-theme="dark"] .privacy-card h3,html[data-theme="dark"] .step-card h3,html[data-theme="dark"] .activity-tile strong,html[data-theme="dark"] .date-row h3,html[data-theme="dark"] .award-copy h3{color:#91c7ff}
+html[data-theme="dark"] h1 em,html[data-theme="dark"] h2 em,html[data-theme="dark"] .dates-intro h2 em{color:#e8c477}
+html[data-theme="dark"] .organizer-portrait{background:#14243a;border-color:#30445e}
+html[data-theme="dark"] .organizer-portrait figcaption strong,html[data-theme="dark"] .organizer-name{color:#91c7ff}
+html[data-theme="dark"] .organizer-portrait figcaption span{color:#b4c3d5}
+html[data-theme="dark"] .organizer-name span{color:#e8c477}
+html[data-theme="dark"] .dates-minimum{background:#14243a;border-color:#40536c}
+html[data-theme="dark"] .dates-minimum strong{color:#e8c477}
+html[data-theme="dark"] .dates-minimum span{color:#c2d0e0}
+html[data-theme="dark"] .date-row,html[data-theme="dark"] .date-row.featured{background:#14243a;border-color:#344b66}
+html[data-theme="dark"] .date-row p,html[data-theme="dark"] .date-row p strong{color:#c3d0df}
+html[data-theme="dark"] .date-explainer{background:#172b43;border-color:#e8c477;color:#d5e0ec}
+html[data-theme="dark"] .date-explainer strong{color:#e8c477}
+html[data-theme="dark"] .privacy-section{background:#0c1727}
+html[data-theme="dark"] .privacy-card{background:#14243a;border-color:#30445e}
+html[data-theme="dark"] .privacy-card p{color:#c0cede}
+html[data-theme="dark"] .privacy-card>span{background:#203852;color:#e8c477}
+html[data-theme="dark"] .privacy-note{background:#172b43;border-color:#465a72;color:#c3d0df}
+html[data-theme="dark"] .privacy-note strong{color:#e8c477}
+@media(max-width:900px){
+  .organizer-section{grid-template-columns:minmax(170px,.65fr) minmax(0,1.35fr);gap:28px}
+  .organizer-portrait{width:min(100%,280px)}
+  .dates-section{grid-template-columns:1fr;gap:26px}
+  .dates-intro p{max-width:650px}
+  .dates-minimum{margin-top:17px}
+}
+@media(max-width:700px){
+  .organizer-section{grid-template-columns:1fr;gap:24px;padding-top:54px}
+  .organizer-portrait{width:min(78%,300px)}
+  .organizer-copy h2{font-size:36px}
+  .date-timeline{padding-left:0;border-left:0}
+  .date-row{padding:17px}
+  .date-marker,.date-row.featured .date-marker,.date-registration .date-marker,.date-late .date-marker{position:static;margin-bottom:7px}
+  .date-row.featured{margin-left:0}
+  .date-row h3{font-size:21px}
+  .privacy-section{padding:64px 0}
+  .privacy-grid{grid-template-columns:1fr}
+}
