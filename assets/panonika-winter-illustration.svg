@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Zimska ilustracija Panonskih jezera u Tuzli</title>
+<desc id="d">Originalna ilustracija zimskog pejzaža sa zaleđenim jezerima, snježnim obalama, borovima i svjetlima grada u sumrak.</desc>
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#06172d"/><stop offset=".52" stop-color="#16375a"/><stop offset="1" stop-color="#527494"/></linearGradient>
+  <linearGradient id="horizon" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#6b829b" stop-opacity=".1"/><stop offset=".5" stop-color="#c3d8e8" stop-opacity=".52"/><stop offset="1" stop-color="#718ca4" stop-opacity=".08"/></linearGradient>
+  <linearGradient id="ice" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#d8edf8"/><stop offset=".45" stop-color="#8eb4cf"/><stop offset="1" stop-color="#3c6d91"/></linearGradient>
+  <linearGradient id="shore" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f5fbff"/><stop offset="1" stop-color="#b9d1e2"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f6d9a2" stop-opacity=".9"/><stop offset="1" stop-color="#f6d9a2" stop-opacity="0"/></radialGradient>
+  <filter id="blur"><feGaussianBlur stdDeviation="24"/></filter>
+  <pattern id="ice-lines" width="160" height="90" patternUnits="userSpaceOnUse"><path d="M12 57l24-9 19 4 20-17M98 12l12 17-8 14M127 78l13-20" fill="none" stroke="#fff" stroke-opacity=".27" stroke-width="2"/></pattern>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="1210" cy="190" r="125" fill="url(#glow)" filter="url(#blur)"/>
+<circle cx="1210" cy="190" r="51" fill="#f3e7c9" opacity=".93"/>
+<circle cx="1228" cy="174" r="49" fill="#1b3e60"/>
+<g fill="#f4f8ff" opacity=".8">
+  <circle cx="128" cy="105" r="2"/><circle cx="248" cy="218" r="2"/><circle cx="380" cy="95" r="1.8"/><circle cx="548" cy="176" r="2"/><circle cx="680" cy="91" r="2"/><circle cx="832" cy="205" r="1.7"/><circle cx="964" cy="88" r="2"/><circle cx="1435" cy="116" r="2"/><circle cx="1510" cy="245" r="1.6"/>
+</g>
+<path d="M0 440Q145 350 270 400T540 386T825 407T1100 367T1370 396T1600 350V650H0Z" fill="#1c3b5d"/>
+<path d="M0 494Q160 408 300 454T600 434T910 464T1190 425T1600 445V690H0Z" fill="#284e70"/>
+<path d="M0 540Q160 472 310 505T600 489T900 510T1220 480T1600 512V900H0Z" fill="#d7e6ef"/>
+<g opacity=".9" fill="#e8f2f8">
+  <path d="M0 529Q180 466 335 509Q480 546 610 499Q750 451 900 509Q1050 558 1215 488Q1380 421 1600 504V548Q1380 472 1220 536Q1035 604 890 548Q730 494 615 542Q455 589 324 548Q170 500 0 568Z"/>
+</g>
+<g fill="#e9f3f9" opacity=".96">
+  <path d="M110 435l28-44 38 44zM190 444l22-34 30 34zM430 444l31-51 42 51zM720 452l22-36 31 36zM1010 445l26-43 40 43zM1370 443l28-46 38 46z"/>
+</g>
+<g opacity=".75">
+  <g fill="#091d33"><path d="M250 463l20-40 20 40h-13l18 31h-50l18-31zM310 469l15-31 16 31h-10l14 25h-39l14-25zM1260 465l22-44 22 44h-14l18 33h-52l18-33zM1330 469l16-33 16 33h-10l15 27h-42l15-27z"/></g>
+  <g fill="#0b233d"><path d="M0 474h160v30H0zM370 476h135v24H370zM980 471h130v30H980zM1430 475h170v30h-170z"/></g>
+  <g fill="#f1d49b"><rect x="38" y="483" width="7" height="7"/><rect x="66" y="483" width="7" height="7"/><rect x="390" y="484" width="6" height="6"/><rect x="420" y="484" width="6" height="6"/><rect x="1020" y="481" width="7" height="7"/><rect x="1060" y="481" width="7" height="7"/><rect x="1460" y="484" width="7" height="7"/><rect x="1495" y="484" width="7" height="7"/></g>
+</g>
+<!-- frozen lake basins and snowy banks -->
+<path d="M0 630Q200 555 380 604Q530 646 685 608Q845 564 1010 610Q1190 660 1380 595Q1510 550 1600 585V900H0Z" fill="url(#shore)"/>
+<path d="M-30 690Q150 622 328 675Q475 720 622 675Q770 625 920 682Q1070 735 1245 666Q1430 595 1630 656L1630 815Q1430 766 1250 817Q1060 870 900 813Q750 761 620 820Q460 873 310 812Q145 752 -30 823Z" fill="url(#ice)" stroke="#f9fdff" stroke-width="9"/>
+<path d="M-30 690Q150 622 328 675Q475 720 622 675Q770 625 920 682Q1070 735 1245 666Q1430 595 1630 656L1630 815Q1430 766 1250 817Q1060 870 900 813Q750 761 620 820Q460 873 310 812Q145 752 -30 823Z" fill="url(#ice-lines)" opacity=".75"/>
+<path d="M180 760Q330 720 450 755T690 748M890 760Q1010 790 1130 744T1370 728" fill="none" stroke="#f9fdff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+<path d="M0 842Q160 785 330 840T660 843T990 838T1320 830T1600 844V900H0Z" fill="#f6fbff"/>
+<g fill="#f7fbff">
+  <path d="M110 790l55-110 55 110h-35l52 68H93l52-68zM300 815l43-83 44 83h-27l41 54H286l41-54zM1360 803l52-104 52 104h-32l48 63h-136l48-63zM1500 822l39-77 40 77h-24l37 49h-105l37-49z"/>
+</g>
+<g fill="#163a5b">
+  <path d="M162 683l4-68 4 68zM342 726l3-51 4 51zM1410 706l4-74 4 74zM1542 741l3-56 4 56z"/>
+</g>
+<g fill="#f1d9a9" opacity=".75">
+  <circle cx="175" cy="645" r="4"/><circle cx="355" cy="694" r="3"/><circle cx="1425" cy="655" r="4"/><circle cx="1555" cy="708" r="3"/>
+</g>
+<g fill="#fff" opacity=".78">
+  <circle cx="140" cy="330" r="5"/><circle cx="490" cy="265" r="4"/><circle cx="760" cy="315" r="5"/><circle cx="1055" cy="280" r="4"/><circle cx="1380" cy="355" r="4"/>
+</g>
+<g fill="none" stroke="#fff" stroke-opacity=".45" stroke-linecap="round">
+  <path d="M136 318l8 8m-8 0 8-8M484 255l10 10m-10 0 10-10M754 304l10 10m-10 0 10-10M1049 270l10 10m-10 0 10-10M1374 345l10 10m-10 0 10-10" stroke-width="2"/>
+</g>
+</svg>
