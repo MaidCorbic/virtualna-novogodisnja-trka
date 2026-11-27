@@ -27,7 +27,7 @@
   while (walker.nextNode()) {
     const node = walker.currentNode;
     const original = node.nodeValue.trim();
-    if (original && translations[original]) originalNodes.push({node, original, prefix:node.nodeValue.match(/^\\s*/)?.[0] || "", suffix:node.nodeValue.match(/\\s*$/)?.[0] || ""});
+    if (original && translations[original]) originalNodes.push({node, original, prefix:node.nodeValue.match(/^\s*/)?.[0] || "", suffix:node.nodeValue.match(/\s*$/)?.[0] || ""});
   }
   function applyLanguage(lang) {
     const selected = translations && (lang === "en" || lang === "de") ? lang : "bs";
