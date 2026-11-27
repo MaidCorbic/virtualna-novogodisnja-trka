@@ -1,6 +1,20 @@
 (() => {
   "use strict";
   const translations = {
+    "O organizatoru":["About the organiser","Über den Veranstalter"],
+    "IDEJA IZ TUZLE":["AN IDEA FROM TUZLA","EINE IDEE AUS TUZLA"],
+    "O organizatoru":["About the organiser","Über den Veranstalter"],
+    "Virtualna novogodišnja trka nastala je kao inicijativa iz Tuzle — s idejom da sport, kretanje i praznični duh povežu ljude bez obzira na to gdje žive.":["The virtual New Year’s race began as an initiative from Tuzla, with the aim of bringing people together through sport, movement and the festive spirit, wherever they live.","Der virtuelle Neujahrslauf entstand als Initiative aus Tuzla mit dem Ziel, Menschen durch Sport, Bewegung und festliche Stimmung unabhängig von ihrem Wohnort zu verbinden."],
+    "Organizacija događaja obuhvata pripremu pravila i rokova, prijave učesnika, prijem i provjeru dostavljenih rezultata te dodjelu digitalnih priznanja. Sve važne informacije i eventualne izmjene objavljuju se na ovoj zvaničnoj stranici.":["Event organisation includes preparing the rules and schedule, participant registration, receiving and checking submitted results, and issuing digital awards. All important information and any updates are published on this official website.","Die Organisation umfasst die Vorbereitung der Regeln und Fristen, die Anmeldung der Teilnehmenden, die Entgegennahme und Prüfung der Ergebnisse sowie die Vergabe digitaler Auszeichnungen. Alle wichtigen Informationen und Änderungen werden auf dieser offiziellen Website veröffentlicht."],
+    "Informacije i kontakt":["Information and contact","Informationen und Kontakt"],
+    "Osvijetljeni praznični snješko u Gradskom parku u Tuzli":["Illuminated festive snowman in Tuzla City Park","Beleuchteter Weihnachtsschneemann im Stadtpark Tuzla"],
+    "Praznična svjetlosna dekoracija i natpis Tuzla u Gradskom parku":["Festive light installation and Tuzla sign in the City Park","Festliche Lichtdekoration und Tuzla-Schriftzug im Stadtpark"],
+    "Zimski pejzaž Panonskih jezera u Tuzli":["Winter scenery at the Pannonian Lakes in Tuzla","Winterlandschaft an den Pannonischen Seen in Tuzla"],
+    "Praznični sjaj Gradskog parka":["Festive glow of the City Park","Festlicher Glanz des Stadtparks"],
+    "Svjetlosna instalacija I love Tuzla":["I love Tuzla light installation","Lichtinstallation I love Tuzla"],
+    "Zimska panorama Panonskih jezera":["Winter panorama of the Pannonian Lakes","Winterpanorama der Pannonischen Seen"],
+    "Foto: BH Reporter / Mersiha Bajrić-Bešić":["Photo: BH Reporter / Mersiha Bajrić-Bešić","Foto: BH Reporter / Mersiha Bajrić-Bešić"],
+    "Izvor: TZ Tuzla":["Source: Tuzla Tourist Board","Quelle: Tourismusverband Tuzla"],
     "O trci":["About","Über das Rennen"],"Učešće":["Participation","Teilnahme"],"Pravila":["Rules","Regeln"],"Rokovi":["Dates","Termine"],"Nagrade":["Awards","Auszeichnungen"],"Prijava":["Register","Anmeldung"],
     "Preskoči na sadržaj":["Skip to content","Zum Inhalt springen"],"TUZLA · ZIMSKA PRIČA":["TUZLA · A WINTER STORY","TUZLA · EINE WINTERGESCHICHTE"],"Zimska čarolija počinje.":["The winter magic begins.","Der Winterzauber beginnt."],"Pripremamo stazu za novi početak.":["Getting everything ready for a fresh start.","Wir bereiten alles für einen neuen Anfang vor."],"Pripremamo zimsku atmosferu":["Preparing the winter atmosphere","Die Winterstimmung wird vorbereitet"],"Preskoči uvod":["Skip intro","Intro überspringen"],
     "PRVO IZDANJE · 2026 / 2027":["FIRST EDITION · 2026 / 2027","ERSTE AUSGABE · 2026 / 2027"],"TUZLA, BOSNA I HERCEGOVINA":["TUZLA, BOSNIA AND HERZEGOVINA","TUZLA, BOSNIEN UND HERZEGOWINA"],"Pokreni se.":["Get moving.","Beweg dich."],"U novu godinu.":["Into the new year.","Ins neue Jahr."],
@@ -55,6 +69,7 @@
     if(prev) prev.setAttribute("aria-label",selected==="en"?"Previous image":selected==="de"?"Vorheriges Bild":"Prethodni prizor");
     if(next) next.setAttribute("aria-label",selected==="en"?"Next image":selected==="de"?"Nächstes Bild":"Sljedeći prizor");
     if(pause) pause.setAttribute("aria-label",selected==="en"?"Pause automatic slideshow":selected==="de"?"Automatischen Wechsel pausieren":"Pauziraj automatsku promjenu");
+    window.dispatchEvent(new Event("race-language-change"));
   }
   if(selector) { selector.addEventListener("change",()=>applyLanguage(selector.value)); }
   const savedLang = (()=>{try{return localStorage.getItem("race-language")||"bs"}catch{return "bs"}})();
