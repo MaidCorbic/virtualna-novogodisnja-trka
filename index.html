@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1930">
+  <script>document.documentElement.classList.add("js");window.setTimeout(function(){document.documentElement.classList.add("loader-timeout");},3200);</script>
   <meta name="description" content="Prva Virtualna novogodišnja trka u Tuzli. Besplatni sportski izazov otvoren za učesnike iz cijelog svijeta. Ostvari najmanje 4 kilometra i pokreni se u novu godinu.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Prva Virtualna novogodišnja trka u Tuzli">
@@ -14,9 +15,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=20261127-2">
+  <link rel="stylesheet" href="./style.css?v=20261127-3">
 </head>
 <body>
+  <div class="winter-preloader" id="winter-preloader" role="status" aria-live="polite" aria-label="Učitavanje stranice">
+    <div class="preloader-snow" aria-hidden="true"><span>✳</span><span>❄</span><span>✳</span><span>❄</span><span>✳</span></div>
+    <div class="preloader-content">
+      <div class="preloader-emblem" aria-hidden="true"><span>❄</span></div>
+      <p class="preloader-kicker">IZ TUZLE, POKRET ZA CIJELI SVIJET</p>
+      <strong class="preloader-title">Virtualna novogodišnja trka</strong>
+      <div class="preloader-progress" aria-hidden="true"><span></span></div>
+      <p class="preloader-caption">Pripremamo zimsku stazu...</p>
+      <small class="preloader-year">TUZLA · 2026 / 2027</small>
+    </div>
+  </div>
   <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
 
   <header class="site-header">
@@ -80,9 +92,19 @@
 
     <section class="intro-section section wrap" id="o-trci">
       <div class="intro-visual">
-        <div class="intro-image-frame">
-          <img src="./assets/tuzla-winter.svg" alt="Ilustracija zimskog gradskog pejzaža inspirisana Tuzlom" loading="lazy">
-          <div class="image-caption"><span>44°32′ N · 18°40′ E</span><strong>Tuzla, Bosna i Hercegovina</strong></div>
+        <div class="intro-feature-card">
+          <div class="feature-card-top"><span>VIRTUALNI SPORTSKI IZAZOV</span><span aria-hidden="true">❄</span></div>
+          <div class="feature-card-main">
+            <span>MINIMALNA UDALJENOST</span>
+            <strong>4<small>km</small></strong>
+            <p>Jedan cilj koji možeš ostvariti kroz jednu ili više aktivnosti.</p>
+          </div>
+          <div class="feature-card-facts">
+            <div><strong>0 KM</strong><small>Bez kotizacije</small></div>
+            <div><strong>SVIJET</strong><small>Učešće bez granica</small></div>
+            <div><strong>2</strong><small>Digitalne nagrade</small></div>
+          </div>
+          <div class="feature-card-foot">TUZLA, BOSNA I HERCEGOVINA <span>44°32′ N · 18°40′ E</span></div>
         </div>
         <div class="intro-stamp"><span>PRVO</span><strong>IZDANJE</strong><small>2026 / 2027</small></div>
       </div>
@@ -224,6 +246,6 @@
     <div class="footer-bottom wrap"><span>© 2026/2027 Prva Virtualna novogodišnja trka u Tuzli</span><span>Iz Tuzle, pokret za cijeli svijet.</span></div>
   </footer>
 
-  <script src="./script.js?v=20261127-2" defer></script>
+  <script src="./script.js?v=20261127-3" defer></script>
 </body>
 </html>
