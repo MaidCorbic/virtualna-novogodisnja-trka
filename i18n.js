@@ -37,7 +37,6 @@
 "Aktivnosti":["Activities","Aktivitäten"],
     "Privatnost":["Privacy","Datenschutz"],
     "Politika privatnosti":["Privacy policy","Datenschutzerklärung"],
-    "IDEJA IZ TUZLE":["AN IDEA FROM TUZLA","EINE IDEE AUS TUZLA"],
     "Maid Čorbić · Organizator":["Maid Čorbić · Organiser","Maid Čorbić · Veranstalter"],
     "Rekreativni trkač iz Tuzle i član ARK Gračanica, koji kroz cestovne i trail trke gradi svoju sportsku priču i promoviše upornost, zajedništvo i aktivan način života.":["A recreational runner from Tuzla and member of ARK Gračanica, building his sporting journey through road and trail races while promoting perseverance, community and an active lifestyle.","Ein Freizeitläufer aus Tuzla und Mitglied von ARK Gračanica, der seine sportliche Laufbahn bei Straßen- und Trailläufen gestaltet und Ausdauer, Gemeinschaft und einen aktiven Lebensstil fördert."],
     "Među njegovim značajnijim nastupima su Gračanica Trail na 22,5 km, završen za 3:23:17 uz 13. mjesto u ukupnom poretku, maratonski izazov u Tuzli 2025. i polumaratonski nastup na Tuzlanskom maratonu 2026. s rezultatom 2:14:59. Njegov pristup trčanju ne svodi se samo na vrijeme i plasman, već i na podršku drugim trkačima i povezivanje ljudi kroz sport.":["Notable appearances include the 22.5 km Gračanica Trail, completed in 3:23:17 for 13th overall, a marathon-distance challenge in Tuzla in 2025, and the 2026 Tuzla Marathon half marathon in 2:14:59. His approach to running is about more than times and rankings; it also values supporting other runners and connecting people through sport.","Zu seinen bemerkenswerten Teilnahmen gehören der 22,5-km-Lauf Gračanica Trail, den er in 3:23:17 Stunden auf dem 13. Gesamtrang beendete, eine Marathon-Distanz-Herausforderung in Tuzla 2025 und der Halbmarathon beim Tuzla-Marathon 2026 in 2:14:59. Beim Laufen geht es ihm nicht nur um Zeiten und Platzierungen, sondern auch um gegenseitige Unterstützung und darum, Menschen durch Sport zu verbinden."],
@@ -100,6 +99,7 @@
     "Agenciji za zaštitu ličnih podataka u BiH":["Personal Data Protection Agency in BiH","Agentur für den Schutz personenbezogener Daten in Bosnien und Herzegowina"],
     "ili nadležnom sudu. Kontakt e-mail organizatora za ostvarivanje prava bit će objavljen prije otvaranja prijava.":["or the competent court. The organiser’s contact email for exercising your rights will be published before registration opens.","oder an das zuständige Gericht wenden. Die Kontakt-E-Mail des Veranstalters zur Ausübung deiner Rechte wird vor Beginn der Anmeldung veröffentlicht."]
   };
+
 
   const langNames = {bs:"Bosanski",en:"English",de:"Deutsch"};
   const root = document.documentElement;
