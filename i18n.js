@@ -10,6 +10,7 @@
     "Praznična svjetlosna dekoracija i natpis Tuzla u Gradskom parku":["Festive light installation and Tuzla sign in the City Park","Festliche Lichtdekoration und Tuzla-Schriftzug im Stadtpark"],
     "Zimski pejzaž Panonskih jezera u Tuzli":["Winter scenery at the Pannonian Lakes in Tuzla","Winterlandschaft an den Pannonischen Seen in Tuzla"],
     "Praznični sjaj Gradskog parka":["Festive glow of the City Park","Festlicher Glanz des Stadtparks"],
+    "Praznični svjetleći vozić u Gradskom parku":["Festive illuminated train in the City Park","Festlich beleuchteter Zug im Stadtpark"],
     "Svjetlosna instalacija I love Tuzla":["I love Tuzla light installation","Lichtinstallation I love Tuzla"],
     "Zimska panorama Panonskih jezera":["Winter panorama of the Pannonian Lakes","Winterpanorama der Pannonischen Seen"],
     "Foto: BH Reporter / Mersiha Bajrić-Bešić":["Photo: BH Reporter / Mersiha Bajrić-Bešić","Foto: BH Reporter / Mersiha Bajrić-Bešić"],
