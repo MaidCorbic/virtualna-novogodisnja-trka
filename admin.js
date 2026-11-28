@@ -316,6 +316,33 @@ async function reviewActivity(activity, nextStatus) {
   await loadDashboard();
 }
 
+
+function exportParticipantsCsv() {
+  if (!participants.length) {
+    setMessage(dashboardMessage, "Nema prijava za izvoz.", "error");
+    return;
+  }
+  const headers = ["Kod učesnika","Ime i prezime","E-mail","Grad","Država","Status prijave","Datum prijave"];
+  const rows = participants.map((item) => [
+    item.participant_code, item.full_name, item.email, item.city, item.country,
+    labels[item.registration_status] || item.registration_status, formatDate(item.created_at, true)
+  ]);
+  const quote = (value) => '"' + String(value ?? "").replaceAll('"', '""') + '"';
+  const csv = "\uFEFF" + [headers, ...rows].map((row) => row.map(quote).join(";")).join("\r\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "virtualna-novogodisnja-trka-prijave.csv";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  setMessage(dashboardMessage, "CSV evidencija je pripremljena za preuzimanje.", "success");
+}
+
+$("#export-csv-button").addEventListener("click", exportParticipantsCsv);
+
 loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = $("#login-button");
