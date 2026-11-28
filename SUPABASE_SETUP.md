@@ -68,3 +68,14 @@ Nakon primjene migracija, objavi ažuriranu funkciju `submit-activity` iz folder
 ## 6. Šta ostaje isključeno
 
 Frontend zastavice `REGISTRATION_ENABLED` i `ACTIVITY_SUBMISSIONS_ENABLED` ostaju `false`. Migracije i Edge Function pripremaju backend, ali ne otvaraju javne obrasce. Prije aktiviranja potrebno je završiti politiku privatnosti, kontakt-podatke, provjeru konfiguracije Supabase projekta i probne slučajeve za oba perioda.
+
+
+## 7. Administratorski panel
+
+Nakon što GitHub Pages objavi izmjene, administratorski panel je dostupan na:
+
+https://maidcorbic.github.io/virtualna-novogodisnja-trka/admin.html
+
+Prijava koristi postojeći Supabase Auth nalog. Nakon prijave, panel poziva `public.is_event_admin()` i prikazuje podatke samo ako je korisnik član `public.event_admins`. Pregled i izmjene podataka i dalje su zaštićeni RLS pravilima. Dokazi aktivnosti otvaraju se preko potpisanih linkova koji ističu nakon pet minuta. Panel ne koristi niti izlaže `service_role` ključ.
+
+Nije potrebna nova SQL migracija za administratorski panel jer koristi postojeće tabele, funkciju `is_event_admin()`, RLS politike i privatni Storage bucket iz ranijih migracija.
