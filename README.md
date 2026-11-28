@@ -81,7 +81,7 @@ Maid Čorbić · Tuzla, Bosna i Hercegovina
 
 ## Javna statistika
 
-Brojači čitaju `stats.json` i prikazuju samo potvrđene prijave i kilometre nakon provjere rezultata. Ažurirati polja `participants`, `kilometres` i `updated` nakon administrativne provjere. Početne vrijednosti su nula; brojke se ne generišu automatski.
+Brojači se učitavaju iz Supabase RPC funkcije `get_public_event_stats`. Prikazuju samo zbirni broj odobrenih učesnika i kilometre iz odobrenih aktivnosti; lični podaci nisu javno izloženi. Ako Supabase nije dostupan, stranica zadržava početni statički prikaz.
 
 ## Kontakt-forma
 
