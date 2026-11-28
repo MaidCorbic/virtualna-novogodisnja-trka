@@ -6,73 +6,48 @@
   // Winter preloader: deliberate short intro, progress feedback and a skip control.
   const preloader = document.querySelector("#winter-preloader");
   if (preloader) {
-    const progressBar = preloader.querySelector("#preloader-progress");
-    const progressLabel = preloader.querySelector("#preloader-percent");
-    const statusLabel = preloader.querySelector("#preloader-status");
+    const fillRect = preloader.querySelector("#preloader-flake-fill-rect");
     const skipButton = preloader.querySelector("#preloader-skip");
     const startedAt = performance.now();
-    const minimumDisplay = prefersReducedMotion ? 0 : 1650;
-    const maximumDisplay = prefersReducedMotion ? 700 : 5600;
+    const minimumDisplay = prefersReducedMotion ? 0 : 720;
+    const maximumDisplay = prefersReducedMotion ? 1100 : 3200;
     let pageReady = document.readyState === "complete";
     let dismissed = false;
     let progressTimer = null;
 
-    const statusSteps = [
-      [0, "Pripremamo zimsku atmosferu"],
-      [850, "Slažemo detalje novogodišnje trke"],
-      [1750, "Još samo trenutak..."],
-      [3200, "Još malo i spremni smo..."]
-    ];
-
-    const setProgress = (value) => {
-      const safeValue = Math.max(0, Math.min(100, Math.round(value)));
-      preloader.style.setProperty("--load-progress", String(safeValue / 100));
-      if (progressLabel) progressLabel.textContent = safeValue + "%";
-      if (progressBar) progressBar.setAttribute("aria-valuenow", String(safeValue));
+    const setSnowFill = (ratio) => {
+      if (!fillRect) return;
+      const amount = Math.max(0, Math.min(1, ratio));
+      const height = 107 * amount;
+      fillRect.setAttribute("y", String(107 - height));
+      fillRect.setAttribute("height", String(height));
     };
 
     const closePreloader = (immediate = false) => {
       if (dismissed) return;
       dismissed = true;
       if (progressTimer) window.clearInterval(progressTimer);
-      setProgress(100);
+      setSnowFill(1);
       preloader.classList.add("is-hidden");
       document.documentElement.classList.add("loader-timeout");
       document.documentElement.classList.remove("is-preloading");
-      const removeDelay = immediate || prefersReducedMotion ? 0 : 720;
-      window.setTimeout(() => preloader.remove(), removeDelay);
+      window.setTimeout(() => preloader.remove(), immediate || prefersReducedMotion ? 0 : 680);
     };
 
     const updatePreloader = () => {
       if (dismissed) return;
       const elapsed = performance.now() - startedAt;
-      const timeRatio = Math.min(0.94, elapsed / minimumDisplay * 0.94);
-      const readyBonus = pageReady ? Math.min(6, Math.max(0, (elapsed - minimumDisplay) / 45)) : 0;
-      setProgress(timeRatio * 100 + readyBonus);
-
-      const status = [...statusSteps].reverse().find(([time]) => elapsed >= time);
-      if (status && statusLabel) statusLabel.textContent = status[1];
-
-      if ((pageReady && elapsed >= minimumDisplay) || elapsed >= maximumDisplay) {
-        closePreloader();
-      }
+      const visualFill = Math.min(.88, elapsed / Math.max(minimumDisplay, 1) * .88);
+      setSnowFill(visualFill);
+      if ((pageReady && elapsed >= minimumDisplay) || elapsed >= maximumDisplay) closePreloader();
     };
 
-    if (pageReady) {
-      updatePreloader();
-    } else {
-      window.addEventListener("load", () => {
-        pageReady = true;
-        updatePreloader();
-      }, { once: true });
-    }
+    if (pageReady) updatePreloader();
+    else window.addEventListener("load", () => { pageReady = true; updatePreloader(); }, { once: true });
 
-    progressTimer = window.setInterval(updatePreloader, 50);
-    window.setTimeout(() => closePreloader(), maximumDisplay + 150);
-
-    if (skipButton) {
-      skipButton.addEventListener("click", () => closePreloader(true));
-    }
+    progressTimer = window.setInterval(updatePreloader, 45);
+    window.setTimeout(() => closePreloader(), maximumDisplay + 100);
+    if (skipButton) skipButton.addEventListener("click", () => closePreloader(true));
   }
 
   // Panonika hero carousel: autoplay, manual navigation, pause, keyboard and swipe.
