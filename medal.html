@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b1930">
+  <title>Digitalna medalja | Virtualna novogodišnja trka</title>
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./medal.css?v=20261128-01">
+</head>
+<body>
+  <header><a href="./" class="brand"><img src="./assets/logo.svg" alt=""><span><strong>TUZLA</strong><small>VIRTUALNA TRKA</small></span></a><a href="./">Javna stranica ↗</a></header>
+  <main>
+    <section class="intro">
+      <span class="eyebrow">PRIZNANJE ZA TVOJ POKRET</span>
+      <h1>Preuzmi svoju <em>digitalnu medalju.</em></h1>
+      <p>Unesi kod učesnika i privatni pristupni token koji si dobio/la nakon registracije. Medalja se prikazuje tek kada je prijava odobrena i evidentirano najmanje 4 km odobrenih aktivnosti.</p>
+    </section>
+    <form id="medal-form" class="verify-form">
+      <label>Kod učesnika<input name="code" required maxlength="24" placeholder="VNT27-000001" autocomplete="off"></label>
+      <label>Pristupni token<input name="token" required minlength="32" maxlength="128" placeholder="Token iz potvrde prijave" autocomplete="off"></label>
+      <label>Ime za prikaz na medalji<input name="display_name" required minlength="2" maxlength="60" placeholder="Ime ili nadimak"></label>
+      <button type="submit" id="verify-button">Provjeri rezultat</button>
+      <p id="medal-status" role="status" aria-live="polite"></p>
+    </form>
+    <section id="medal-result" class="medal-result" hidden>
+      <div class="medal-art" id="medal-art">
+        <div class="medal-top">TUZLA · 2026 / 2027</div>
+        <div class="medal-star">✦</div>
+        <div class="medal-kicker">VIRTUALNA NOVOGODIŠNJA TRKA</div>
+        <h2>FINISHER</h2>
+        <p class="medal-name" id="medal-name"></p>
+        <div class="medal-distance"><strong id="medal-distance">4.00</strong><span>ODOBRENI KILOMETRI</span></div>
+        <div class="medal-code" id="medal-code"></div>
+        <div class="medal-bottom">IZ TUZLE · ZA CIJELI SVIJET</div>
+      </div>
+      <div class="medal-actions"><button type="button" id="download-medal">Preuzmi medalju (SVG)</button><button type="button" id="share-medal" class="secondary">Podijeli</button></div>
+      <p class="privacy-note">Medalja prikazuje ime koje si sam/a unio/la i kod učesnika. Pristupni token se ne prikazuje niti dodaje u link.</p>
+    </section>
+  </main>
+  <script type="module" src="./medal.js?v=20261128-01"></script>
+</body>
+</html>
