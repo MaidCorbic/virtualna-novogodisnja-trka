@@ -744,3 +744,150 @@ html[data-theme="dark"] .registration-closed strong,
 html[data-theme="dark"] .activity-submit-closed strong {
   color: #f0d59e;
 }
+
+
+/* ==========================================================
+   FESTIVE SECTION END-CAPS — subtle New Year signature
+   Keeps existing section transitions and interaction layers.
+   ========================================================== */
+:root {
+  --winter-ice: #a9c8e2;
+  --winter-line: rgba(196, 154, 80, .42);
+}
+.intro-section,
+.community-section,
+.steps-section,
+.activities-section,
+.rules-section,
+.dates-section,
+.faq-section,
+.awards-section,
+.organizer-section,
+.register-section,
+.contact-section,
+.privacy-section {
+  position: relative;
+  isolation: isolate;
+}
+.intro-section,
+.activities-section,
+.dates-section,
+.organizer-section {
+  padding-bottom: clamp(76px, 8vw, 104px);
+}
+.community-section,
+.steps-section,
+.rules-section,
+.faq-section,
+.awards-section,
+.register-section,
+.contact-section,
+.privacy-section {
+  padding-bottom: clamp(88px, 9vw, 116px);
+}
+.intro-section::after,
+.community-section::after,
+.steps-section::after,
+.activities-section::after,
+.rules-section::after,
+.dates-section::after,
+.faq-section::after,
+.awards-section::after,
+.organizer-section::after,
+.register-section::after,
+.contact-section::after,
+.privacy-section::after {
+  content: "✧   ❄   ✧";
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 23px;
+  left: 0;
+  width: min(340px, calc(100% - 56px));
+  margin-inline: auto;
+  padding: 0 18px;
+  color: #b18a4a;
+  background: linear-gradient(90deg, transparent, var(--winter-line) 18%, var(--winter-line) 82%, transparent) center / 100% 1px no-repeat;
+  font-family: "Sora", sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: .42em;
+  line-height: 1.5;
+  text-align: center;
+  text-shadow: 0 0 14px rgba(196, 154, 80, .22);
+  pointer-events: none;
+  opacity: .88;
+}
+.community-section::after,
+.rules-section::after,
+.register-section::after {
+  color: #d7e8f6;
+  background: linear-gradient(90deg, transparent, rgba(169, 200, 226, .48) 18%, rgba(169, 200, 226, .48) 82%, transparent) center / 100% 1px no-repeat;
+  text-shadow: 0 0 16px rgba(169, 200, 226, .34);
+}
+html[data-theme="dark"] .intro-section::after,
+html[data-theme="dark"] .steps-section::after,
+html[data-theme="dark"] .activities-section::after,
+html[data-theme="dark"] .dates-section::after,
+html[data-theme="dark"] .faq-section::after,
+html[data-theme="dark"] .awards-section::after,
+html[data-theme="dark"] .organizer-section::after,
+html[data-theme="dark"] .contact-section::after,
+html[data-theme="dark"] .privacy-section::after {
+  color: #e2c98f;
+  background: linear-gradient(90deg, transparent, rgba(226, 201, 143, .38) 18%, rgba(226, 201, 143, .38) 82%, transparent) center / 100% 1px no-repeat;
+}
+html[data-theme="dark"] .community-section::after,
+html[data-theme="dark"] .rules-section::after,
+html[data-theme="dark"] .register-section::after {
+  color: #d5e9f8;
+  background: linear-gradient(90deg, transparent, rgba(169, 200, 226, .42) 18%, rgba(169, 200, 226, .42) 82%, transparent) center / 100% 1px no-repeat;
+}
+@media (max-width: 760px) {
+  .intro-section,
+  .community-section,
+  .steps-section,
+  .activities-section,
+  .rules-section,
+  .dates-section,
+  .faq-section,
+  .awards-section,
+  .organizer-section,
+  .register-section,
+  .contact-section,
+  .privacy-section {
+    padding-bottom: 82px;
+  }
+  .intro-section::after,
+  .community-section::after,
+  .steps-section::after,
+  .activities-section::after,
+  .rules-section::after,
+  .dates-section::after,
+  .faq-section::after,
+  .awards-section::after,
+  .organizer-section::after,
+  .register-section::after,
+  .contact-section::after,
+  .privacy-section::after {
+    bottom: 19px;
+    font-size: 15px;
+    letter-spacing: .32em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-section::after,
+  .community-section::after,
+  .steps-section::after,
+  .activities-section::after,
+  .rules-section::after,
+  .dates-section::after,
+  .faq-section::after,
+  .awards-section::after,
+  .organizer-section::after,
+  .register-section::after,
+  .contact-section::after,
+  .privacy-section::after {
+    text-shadow: none;
+  }
+}
