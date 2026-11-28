@@ -1965,3 +1965,9 @@ html[data-theme="dark"] .winter-transition .goldline { filter: drop-shadow(0 0 7
   .winter-transition { filter: none; }
   .winter-transition svg { transform: none !important; }
 }
+
+/* Keep the snow hills' ice gradient above the shared base fill. */
+.wt-hills .fill { fill: url(#hill-ice) !important; }
+.wt-sleigh .sleigh { fill: #b64049 !important; }
+.wt-gift .gift { filter: drop-shadow(0 7px 10px rgba(110,55,48,.18)); }
+.wt-globe .globe { filter: drop-shadow(0 8px 13px rgba(74,113,145,.2)); }
