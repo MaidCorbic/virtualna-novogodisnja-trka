@@ -311,3 +311,99 @@ html[data-theme="dark"] .menu-toggle span { background: #f1f5fa; }
   .date-row:hover,
   .hero-actions .button:hover { transform: none !important; }
 }
+
+
+/* LIGHT THEME — contrast correction for text on pale surfaces.
+   Keep intentionally dark photographic/brand sections unchanged. */
+html:not([data-theme="dark"]) {
+  --polish-ink: #17263d;
+  --polish-muted: #536579;
+}
+html:not([data-theme="dark"]) .section-heading h2,
+html:not([data-theme="dark"]) .section-heading h2 *,
+html:not([data-theme="dark"]) .countdown-intro h2,
+html:not([data-theme="dark"]) .registration-card-heading h2,
+html:not([data-theme="dark"]) .participant-status-card h2,
+html:not([data-theme="dark"]) .activity-submit-card h2 {
+  color: #172b43;
+}
+html:not([data-theme="dark"]) .section-heading p,
+html:not([data-theme="dark"]) .countdown-intro p,
+html:not([data-theme="dark"]) .registration-card-heading p,
+html:not([data-theme="dark"]) .registration-check,
+html:not([data-theme="dark"]) .participant-status-note,
+html:not([data-theme="dark"]) .contact-copy > p {
+  color: #536579;
+}
+html:not([data-theme="dark"]) .update-card,
+html:not([data-theme="dark"]) .step-card,
+html:not([data-theme="dark"]) .activity-tile,
+html:not([data-theme="dark"]) .rule-card,
+html:not([data-theme="dark"]) .award-card,
+html:not([data-theme="dark"]) .faq-item,
+html:not([data-theme="dark"]) .date-row,
+html:not([data-theme="dark"]) .stories-placeholder,
+html:not([data-theme="dark"]) .registration-card,
+html:not([data-theme="dark"]) .participant-status-card,
+html:not([data-theme="dark"]) .activity-submit-card,
+html:not([data-theme="dark"]) .contact-form-card {
+  color: #24384f;
+}
+html:not([data-theme="dark"]) .update-card h3,
+html:not([data-theme="dark"]) .step-card h3,
+html:not([data-theme="dark"]) .activity-tile h3,
+html:not([data-theme="dark"]) .rule-card h3,
+html:not([data-theme="dark"]) .award-card h3,
+html:not([data-theme="dark"]) .faq-item h3,
+html:not([data-theme="dark"]) .date-row h3,
+html:not([data-theme="dark"]) .stories-placeholder strong,
+html:not([data-theme="dark"]) .participant-status-result h3 {
+  color: #1b3048;
+}
+html:not([data-theme="dark"]) .update-card p,
+html:not([data-theme="dark"]) .step-card p,
+html:not([data-theme="dark"]) .activity-tile p,
+html:not([data-theme="dark"]) .rule-card p,
+html:not([data-theme="dark"]) .award-card p,
+html:not([data-theme="dark"]) .faq-item p,
+html:not([data-theme="dark"]) .date-row p,
+html:not([data-theme="dark"]) .stories-placeholder p,
+html:not([data-theme="dark"]) .updates-footnote,
+html:not([data-theme="dark"]) .event-results-note {
+  color: #536579;
+}
+html:not([data-theme="dark"]) .update-card a,
+html:not([data-theme="dark"]) .stories-link,
+html:not([data-theme="dark"]) .contact-direct strong {
+  color: #244c70;
+}
+html:not([data-theme="dark"]) .registration-field > span,
+html:not([data-theme="dark"]) .contact-field > span {
+  color: #40566d;
+}
+html:not([data-theme="dark"]) .registration-field input,
+html:not([data-theme="dark"]) .registration-field select,
+html:not([data-theme="dark"]) .registration-field textarea,
+html:not([data-theme="dark"]) .contact-field input,
+html:not([data-theme="dark"]) .contact-field textarea,
+html:not([data-theme="dark"]) .activity-submit-form select,
+html:not([data-theme="dark"]) .activity-submit-form textarea {
+  color: #172b40;
+  background-color: #fff;
+}
+html:not([data-theme="dark"]) .participant-status-result,
+html:not([data-theme="dark"]) .participant-status-metric {
+  color: #233d56;
+}
+html:not([data-theme="dark"]) .participant-status-metric span,
+html:not([data-theme="dark"]) .participant-status-note {
+  color: #536579;
+}
+html:not([data-theme="dark"]) .participant-status-metric strong {
+  color: #173653;
+}
+html:not([data-theme="dark"]) .contact-consent,
+html:not([data-theme="dark"]) .contact-assurance,
+html:not([data-theme="dark"]) .registration-form-status {
+  color: #536579;
+}
