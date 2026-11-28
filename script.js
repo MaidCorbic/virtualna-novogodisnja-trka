@@ -9,8 +9,8 @@
     const fillRect = preloader.querySelector("#preloader-flake-fill-rect");
     const skipButton = preloader.querySelector("#preloader-skip");
     const startedAt = performance.now();
-    const minimumDisplay = prefersReducedMotion ? 0 : 720;
-    const maximumDisplay = prefersReducedMotion ? 1100 : 3200;
+    const minimumDisplay = prefersReducedMotion ? 0 : 1900;
+    const maximumDisplay = prefersReducedMotion ? 1100 : 4300;
     let pageReady = document.readyState === "complete";
     let dismissed = false;
     let progressTimer = null;
