@@ -2,6 +2,7 @@
 import { raceSupabase } from "./supabase-client.js";
 
 const ACTIVITY_SUBMISSIONS_ENABLED = false;
+const t = (value) => window.raceTranslate ? window.raceTranslate(value) : value;
 const form = document.querySelector("#activity-submit-form");
 if (form) {
   const fieldset = form.querySelector("fieldset");
@@ -12,7 +13,7 @@ if (form) {
   if (ACTIVITY_SUBMISSIONS_ENABLED) {
     fieldset.disabled = false;
     document.querySelector("#activity-submit-closed")?.setAttribute("hidden", "");
-    message.textContent = "Unesi podatke aktivnosti i priloži dokaz. Prijava mora biti prethodno odobrena.";
+    message.textContent = t("Unesi podatke aktivnosti i priloži dokaz. Prijava mora biti prethodno odobrena.");
   }
 
   form.addEventListener("submit", async (event) => {
@@ -21,7 +22,7 @@ if (form) {
     const data = new FormData(form);
     const file = data.get("proof");
     if (!(file instanceof File) || file.size > 10 * 1024 * 1024) {
-      message.textContent = "Odaberi fajl veličine do 10 MB.";
+      message.textContent = t("Odaberi fajl veličine do 10 MB.");
       message.classList.add("activity-submit-error");
       return;
     }
@@ -30,21 +31,21 @@ if (form) {
     data.delete("activity_declaration");
     button.disabled = true;
     message.classList.remove("activity-submit-error");
-    message.textContent = "Sigurno šaljemo aktivnost i dokaz…";
+    message.textContent = t("Sigurno šaljemo aktivnost i dokaz…");
     result.hidden = true;
     result.textContent = "";
 
     try {
       const { data: response, error } = await raceSupabase.functions.invoke("submit-activity", { body: data });
       if (error) throw error;
-      if (!response?.success) throw new Error(response?.error || "Aktivnost nije poslata.");
-      result.textContent = response.message || "Aktivnost je dostavljena na pregled.";
+      if (!response?.success) throw new Error(response?.error || t("Aktivnost nije poslata."));
+      result.textContent = response.message || t("Aktivnost je dostavljena na pregled.");
       result.hidden = false;
-      message.textContent = "Uspješno poslano.";
+      message.textContent = t("Uspješno poslano.");
       form.reset();
     } catch (error) {
       message.classList.add("activity-submit-error");
-      message.textContent = error?.context?.error || error?.message || "Slanje nije uspjelo. Pokušaj ponovo.";
+      message.textContent = error?.context?.error || error?.message || t("Slanje nije uspjelo. Pokušaj ponovo.");
     } finally {
       button.disabled = false;
     }

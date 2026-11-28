@@ -1,6 +1,7 @@
 // Private participant status lookup. Credentials are used only for this RPC call.
 import { raceSupabase } from "./supabase-client.js";
 
+const t = (value) => window.raceTranslate ? window.raceTranslate(value) : value;
 const form = document.querySelector("#participant-status-form");
 if (form) {
   const message = document.querySelector("#participant-status-message");
@@ -8,12 +9,12 @@ if (form) {
   const button = form.querySelector('button[type="submit"]');
 
   const statusLabel = (value) => ({
-    pending: "Na čekanju",
-    approved: "Odobrena",
-    rejected: "Odbijena",
-    active: "Aktivna",
-    completed: "Završena"
-  }[String(value || "").toLowerCase()] || String(value || "Nije dostupno"));
+    pending: t("Na čekanju"),
+    approved: t("Odobrena"),
+    rejected: t("Odbijena"),
+    active: t("Aktivna"),
+    completed: t("Završena")
+  }[String(value || "").toLowerCase()] || String(value || t("Nije dostupno")));
 
   const addMetric = (container, label, value) => {
     const metric = document.createElement("div");
@@ -37,7 +38,7 @@ if (form) {
 
     button.disabled = true;
     message.classList.remove("participant-status-error");
-    message.textContent = "Provjeravamo podatke…";
+    message.textContent = t("Provjeravamo podatke…");
     result.hidden = true;
     result.replaceChildren();
 
@@ -50,27 +51,27 @@ if (form) {
 
       const record = Array.isArray(data) ? data[0] : data;
       if (!record || !record.participant_code) {
-        throw new Error("Podaci nisu pronađeni. Provjeri kod i token.");
+        throw new Error(t("Podaci nisu pronađeni. Provjeri kod i token."));
       }
 
       const heading = document.createElement("h3");
-      heading.textContent = "Status učesnika: " + record.participant_code;
+      heading.textContent = t("Status učesnika: ") + record.participant_code;
       const grid = document.createElement("div");
       grid.className = "participant-status-grid";
-      addMetric(grid, "STATUS PRIJAVE", statusLabel(record.registration_status));
-      addMetric(grid, "ODOBRENE AKTIVNOSTI", String(Number(record.approved_activities) || 0));
-      addMetric(grid, "AKTIVNOSTI NA ČEKANJU", String(Number(record.pending_activities) || 0));
-      addMetric(grid, "ODOBRENI KILOMETRI", new Intl.NumberFormat("bs-BA", { maximumFractionDigits: 2 }).format(Number(record.approved_kilometres) || 0) + " km");
+      addMetric(grid, t("STATUS PRIJAVE"), statusLabel(record.registration_status));
+      addMetric(grid, t("ODOBRENE AKTIVNOSTI"), String(Number(record.approved_activities) || 0));
+      addMetric(grid, t("AKTIVNOSTI NA ČEKANJU"), String(Number(record.pending_activities) || 0));
+      addMetric(grid, t("ODOBRENI KILOMETRI"), new Intl.NumberFormat("bs-BA", { maximumFractionDigits: 2 }).format(Number(record.approved_kilometres) || 0) + " km");
       const note = document.createElement("p");
       note.className = "participant-status-note";
-      note.textContent = "Prikazani su samo podaci povezani s unesenim kodom i tokenom. Ako status nije ispravan ili imaš pitanje, kontaktiraj organizatora.";
+      note.textContent = t("Prikazani su samo podaci povezani s unesenim kodom i tokenom. Ako status nije ispravan ili imaš pitanje, kontaktiraj organizatora.");
       result.append(heading, grid, note);
       result.hidden = false;
-      message.textContent = "Podaci su uspješno učitani.";
+      message.textContent = t("Podaci su uspješno učitani.");
       form.elements.namedItem("access_token").value = "";
     } catch (error) {
       message.classList.add("participant-status-error");
-      message.textContent = error?.message || "Provjera trenutno nije moguća. Pokušaj ponovo.";
+      message.textContent = error?.message || t("Provjera trenutno nije moguća. Pokušaj ponovo.");
     } finally {
       button.disabled = false;
     }

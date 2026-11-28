@@ -290,6 +290,121 @@
     "Nemoj slati netačne podatke. Ako si već poslao/la aktivnost, obrati se organizatoru i navedi jedinstveni kod učesnika te šta treba ispraviti. Ne šalji pristupni token u poruci.":["Do not submit incorrect information. If you have already submitted the activity, contact the organiser, provide your participant code and explain what needs correcting. Do not send your access token in the message.","Übermittle keine falschen Angaben. Wenn du die Aktivität bereits eingereicht hast, wende dich an den Veranstalter, nenne deinen Teilnahmecode und beschreibe die notwendige Korrektur. Sende deinen Zugangstoken nicht in der Nachricht."],
     "Gdje mogu pronaći svoj kod i pristupni token?":["Where can I find my code and access token?","Wo finde ich meinen Code und Zugangstoken?"],
     "Sačuvaj podatke prikazane nakon registracije. Potrebni su za privatnu provjeru statusa i slanje aktivnosti. Pristupni token nemoj dijeliti s drugim osobama.":["Keep the details shown after registration. They are needed to check your status privately and submit activities. Do not share your access token with anyone.","Bewahre die nach der Anmeldung angezeigten Daten auf. Du benötigst sie zur privaten Statusabfrage und zum Einreichen von Aktivitäten. Teile deinen Zugangstoken mit niemandem."],
+    "Prijavi se na":["Register for the","Melde dich für die"],
+    "novogodišnji izazov.":["New Year challenge.","Neujahrs-Challenge an."],
+    "Registracijski sistem je pripremljen. Prijave će biti aktivirane nakon završne provjere informacija o zaštiti ličnih podataka.":["The registration system is ready. Registration will be enabled after the final review of the personal data protection information.","Das Anmeldesystem ist vorbereitet. Die Anmeldung wird nach der abschließenden Prüfung der Datenschutzinformationen freigeschaltet."],
+    "Registracijski obrazac":["Registration form","Anmeldeformular"],
+    "Besplatno učešće · Minimalna udaljenost 4 km":["Free participation · Minimum distance 4 km","Kostenlose Teilnahme · Mindestdistanz 4 km"],
+    "PRIJAVA UČESNIKA · 2026/2027":["PARTICIPANT REGISTRATION · 2026/2027","ANMELDUNG · 2026/2027"],
+    "Podaci za registraciju":["Registration details","Anmeldedaten"],
+    "Ovo je pripremljeni prikaz budućeg obrasca. Slanje prijava trenutno nije aktivno i podaci se ne šalju u bazu.":["This is a preview of the upcoming form. Registration submission is currently disabled and no data is sent to the database.","Dies ist eine Vorschau des zukünftigen Formulars. Die Anmeldung ist derzeit deaktiviert und es werden keine Daten an die Datenbank gesendet."],
+    "Registracija još nije aktivirana.":["Registration is not yet enabled.","Die Anmeldung ist noch nicht freigeschaltet."],
+    "Obrazac će biti omogućen nakon završetka provjere politike privatnosti i pratećih informacija.":["The form will be enabled after the privacy policy and related information have been reviewed.","Das Formular wird freigeschaltet, sobald die Datenschutzerklärung und die zugehörigen Informationen geprüft wurden."],
+    "IME I PREZIME *":["FULL NAME *","VOR- UND NACHNAME *"],
+    "Ime i prezime":["Full name","Vor- und Nachname"],
+    "E-MAIL ADRESA *":["EMAIL ADDRESS *","E-MAIL-ADRESSE *"],
+    "GRAD / MJESTO":["CITY / PLACE","STADT / ORT"],
+    "Npr. Tuzla":["e.g. Tuzla","z. B. Tuzla"],
+    "DRŽAVA":["COUNTRY","LAND"],
+    "Npr. Bosna i Hercegovina":["e.g. Bosnia and Herzegovina","z. B. Bosnien und Herzegowina"],
+    "Učesnik/ca je mlađi/a od 18 godina.":["The participant is under 18 years old.","Die teilnehmende Person ist unter 18 Jahre alt."],
+    "IME I PREZIME RODITELJA / STARATELJA *":["PARENT / GUARDIAN FULL NAME *","VOLLSTÄNDIGER NAME DES ELTERNTEILS / ERZIEHUNGSBERECHTIGTEN *"],
+    "E-MAIL RODITELJA / STARATELJA *":["PARENT / GUARDIAN EMAIL *","E-MAIL DES ELTERNTEILS / ERZIEHUNGSBERECHTIGTEN *"],
+    "Potvrđujem da sam roditelj/staratelj i dajem saglasnost za učešće maloljetne osobe.":["I confirm that I am the parent/guardian and consent to the minor’s participation.","Ich bestätige, dass ich Elternteil/Erziehungsberechtigte:r bin und der Teilnahme der minderjährigen Person zustimme."],
+    "i saglasan/na sam s obradom podataka za organizaciju događaja. *":["and agree to the processing of my data for event organisation. *","und stimme der Verarbeitung meiner Daten zur Organisation der Veranstaltung zu. *"],
+    "i prihvatam":["and accept the","und akzeptiere die"],
+    ". *":[". *",". *"],
+    "POŠALJI PRIJAVU":["SUBMIT REGISTRATION","ANMELDUNG ABSENDEN"],
+    "Prijave još nisu otvorene.":["Registration is not open yet.","Die Anmeldung ist noch nicht geöffnet."],
+    "TVOJ REZULTAT · DOKAZ AKTIVNOSTI":["YOUR RESULT · ACTIVITY EVIDENCE","DEIN ERGEBNIS · AKTIVITÄTSNACHWEIS"],
+    "Pošalji svoju aktivnost":["Submit your activity","Reiche deine Aktivität ein"],
+    "Nakon odobrene registracije, ovdje ćeš moći prijaviti trčanje, hodanje, planinarenje, biciklizam, plivanje ili drugu aktivnost i dostaviti dokaz.":["After your registration is approved, you will be able to submit running, walking, hiking, cycling, swimming or another activity here, together with its evidence.","Nach Genehmigung deiner Anmeldung kannst du hier Laufen, Gehen, Wandern, Radfahren, Schwimmen oder eine andere Aktivität samt Nachweis einreichen."],
+    "Slanje aktivnosti još nije aktivirano.":["Activity submission is not yet enabled.","Das Einreichen von Aktivitäten ist noch nicht freigeschaltet."],
+    "JEDINSTVENI KOD UČESNIKA *":["UNIQUE PARTICIPANT CODE *","EINDEUTIGER TEILNEHMERCODE *"],
+    "Npr. VNT27-000001":["e.g. VNT27-000001","z. B. VNT27-000001"],
+    "PRISTUPNI TOKEN *":["ACCESS TOKEN *","ZUGANGSTOKEN *"],
+    "Token dobijen prilikom registracije":["Token received during registration","Bei der Anmeldung erhaltener Token"],
+    "VRSTA AKTIVNOSTI *":["ACTIVITY TYPE *","AKTIVITÄTSART *"],
+    "Druga aktivnost":["Other activity","Andere Aktivität"],
+    "PREĐENA UDALJENOST (KM) *":["DISTANCE COMPLETED (KM) *","ZURÜCKGELEGTE DISTANZ (KM) *"],
+    "Npr. 2.50":["e.g. 2.50","z. B. 2,50"],
+    "DATUM AKTIVNOSTI *":["ACTIVITY DATE *","DATUM DER AKTIVITÄT *"],
+    "DOKAZ AKTIVNOSTI * (JPG, PNG, WEBP ILI PDF · MAX 10 MB)":["ACTIVITY EVIDENCE * (JPG, PNG, WEBP OR PDF · MAX 10 MB)","AKTIVITÄTSNACHWEIS * (JPG, PNG, WEBP ODER PDF · MAX. 10 MB)"],
+    "NAPOMENA (OPCIONALNO)":["NOTE (OPTIONAL)","ANMERKUNG (OPTIONAL)"],
+    "Kratka napomena za organizatora":["A short note for the organiser","Eine kurze Nachricht an den Veranstalter"],
+    "Potvrđujem da su uneseni podaci tačni i da dostavljeni dokaz pripada prijavljenoj aktivnosti. *":["I confirm that the information entered is accurate and that the submitted evidence belongs to the activity reported. *","Ich bestätige, dass die eingegebenen Angaben korrekt sind und der eingereichte Nachweis zur angegebenen Aktivität gehört. *"],
+    "POŠALJI AKTIVNOST NA PROVJERU":["SUBMIT ACTIVITY FOR REVIEW","AKTIVITÄT ZUR PRÜFUNG EINREICHEN"],
+    "Obrazac je trenutno u pripremi.":["The form is currently being prepared.","Das Formular wird derzeit vorbereitet."],
+    "OD DOKAZA DO PRIZNANJA":["FROM EVIDENCE TO RECOGNITION","VOM NACHWEIS ZUR AUSZEICHNUNG"],
+    "Šta se dešava nakon slanja aktivnosti?":["What happens after submitting an activity?","Was geschieht nach dem Einreichen einer Aktivität?"],
+    "Svaki rezultat prolazi kroz pregled kako bi evidencija bila jasna i jednaka za sve učesnike.":["Every result is reviewed to ensure records are clear and consistent for all participants.","Jedes Ergebnis wird geprüft, damit die Aufzeichnungen für alle Teilnehmenden klar und einheitlich sind."],
+    "Pošalješ aktivnost":["Submit your activity","Reiche deine Aktivität ein"],
+    "Uneseš vrstu aktivnosti, datum i udaljenost te priložiš čitljiv dokaz.":["Enter the activity type, date and distance, then attach readable evidence.","Gib die Aktivitätsart, das Datum und die Distanz ein und füge einen gut lesbaren Nachweis hinzu."],
+    "Organizator pregleda dokaz":["The organiser reviews the evidence","Der Veranstalter prüft den Nachweis"],
+    "Provjeravaju se podaci i usklađenost aktivnosti s pravilima i rokovima.":["The details are checked against the event rules and deadlines.","Die Angaben und die Übereinstimmung der Aktivität mit den Regeln und Fristen werden geprüft."],
+    "Dobiješ status":["Receive a status","Du erhältst einen Status"],
+    "Nakon pregleda aktivnost se označava kao odobrena ili odbijena. Status možeš provjeriti na ovoj stranici.":["After review, the activity is marked as approved or rejected. You can check its status on this page.","Nach der Prüfung wird die Aktivität als genehmigt oder abgelehnt markiert. Deinen Status kannst du auf dieser Seite überprüfen."],
+    "Skupljaš kilometre":["Accumulate kilometres","Sammle Kilometer"],
+    "Odobrene udaljenosti se sabiraju. Nakon najmanje 4 km u važećem roku ispunjavaš uslov za digitalno priznanje.":["Approved distances are added together. Once you reach at least 4 km within your applicable period, you qualify for a digital award.","Genehmigte Distanzen werden addiert. Sobald du innerhalb deines gültigen Zeitraums mindestens 4 km erreichst, erfüllst du die Voraussetzung für eine digitale Auszeichnung."],
+    "Pregled se obavlja prema pravilima događaja. Slanje aktivnosti samo po sebi ne znači da je rezultat već odobren.":["Reviews are conducted according to the event rules. Submitting an activity does not mean the result has already been approved.","Die Prüfung erfolgt gemäß den Veranstaltungsregeln. Das Einreichen einer Aktivität bedeutet nicht, dass das Ergebnis bereits genehmigt wurde."],
+    "Provjeri svoju digitalnu medalju":["Check your digital medal","Prüfe deine digitale Medaille"],
+    "VIRTUALNA":["VIRTUAL","VIRTUELLER"],
+    "NOVOGODIŠNJA TRKA":["NEW YEAR’S RACE","NEUJAHRSLAUF"],
+    "MINIMALNA DISTANCA":["MINIMUM DISTANCE","MINDESTDISTANZ"],
+    "Ostvari svojim tempom.":["Complete it at your own pace.","Erreiche sie in deinem Tempo."],
+    "Trčanjem, hodanjem ili drugom prihvaćenom aktivnošću.":["By running, walking or another accepted activity.","Durch Laufen, Gehen oder eine andere zugelassene Aktivität."],
+    "PRODUŽENI PERIOD":["EXTENDED PERIOD","VERLÄNGERTER ZEITRAUM"],
+    "Za učesnike koji se prijave u produženom roku.":["For participants who register during the extended registration period.","Für Teilnehmende, die sich im verlängerten Anmeldezeitraum registrieren."],
+    "Odakle god želiš":["From wherever you are","Ganz egal, wo du bist"],
+    "Imamo li nešto":["Is there something","Gibt es etwas"],
+    "za dogovoriti?":["we should discuss?","zu besprechen?"],
+    "Pošalji pitanje, prijedlog ili poruku organizatoru. Odgovorit ćemo ti na e-mail adresu koju ostaviš u obrascu.":["Send the organiser a question, suggestion or message. We will reply to the email address you provide in the form.","Sende dem Veranstalter eine Frage, einen Vorschlag oder eine Nachricht. Wir antworten an die E-Mail-Adresse, die du im Formular angibst."],
+    "DIREKTNI KONTAKT":["DIRECT CONTACT","DIREKTER KONTAKT"],
+    "◇ Tvoji podaci koriste se samo za odgovor na upit.":["◇ Your data is used only to respond to your enquiry.","◇ Deine Daten werden ausschließlich zur Beantwortung deiner Anfrage verwendet."],
+    "POŠALJI PORUKU":["SEND MESSAGE","NACHRICHT SENDEN"],
+    "IME I PREZIME":["FULL NAME","VOR- UND NACHNAME"],
+    "Kako se zoveš?":["What is your name?","Wie heißt du?"],
+    "TEMA PORUKE":["MESSAGE SUBJECT","BETREFF"],
+    "O čemu želiš razgovarati?":["What would you like to discuss?","Worüber möchtest du sprechen?"],
+    "PORUKA":["MESSAGE","NACHRICHT"],
+    "Napiši svoju poruku...":["Write your message...","Schreibe deine Nachricht..."],
+    "i saglasan/na sam da se podaci koriste radi odgovora na moj upit.":["and agree to the use of my data to respond to my enquiry.","und stimme der Verwendung meiner Daten zur Beantwortung meiner Anfrage zu."],
+    "Obrazac šalje poruku na e-mail organizatora.":["The form sends your message to the organiser’s email address.","Das Formular sendet deine Nachricht an die E-Mail-Adresse des Veranstalters."],
+    "Prijave su otvorene. Popuni sva obavezna polja.":["Registration is open. Complete all required fields.","Die Anmeldung ist geöffnet. Fülle alle Pflichtfelder aus."],
+    "Prijave još nisu aktivirane. Podaci se ne prikupljaju.":["Registration is not yet enabled. No data is being collected.","Die Anmeldung ist noch nicht freigeschaltet. Es werden keine Daten erhoben."],
+    "Obrađujemo prijavu…":["Processing your registration…","Deine Anmeldung wird verarbeitet…"],
+    "Sistem nije vratio potvrdu prijave. Obrati se organizatoru.":["The system did not return a registration confirmation. Contact the organiser.","Das System hat keine Anmeldebestätigung zurückgegeben. Wende dich an den Veranstalter."],
+    "Prijava je zaprimljena":["Registration received","Anmeldung eingegangen"],
+    "Tvoj jedinstveni kod: ":["Your unique code: ","Dein persönlicher Code: "],
+    "Pristupni token: ":["Access token: ","Zugangstoken: "],
+    "Sačuvaj kod i token na sigurnom mjestu. Token se prikazuje samo jednom i organizator ga ne može ponovo prikazati.":["Keep your code and token in a safe place. The token is shown only once and the organiser cannot display it again.","Bewahre deinen Code und Token sicher auf. Der Token wird nur einmal angezeigt und kann vom Veranstalter nicht erneut angezeigt werden."],
+    "Kopiraj kod i token":["Copy code and token","Code und Token kopieren"],
+    "Kopirano":["Copied","Kopiert"],
+    "Prijavu trenutno nije moguće obraditi. Pokušaj ponovo.":["Your registration could not be processed. Please try again.","Deine Anmeldung konnte nicht verarbeitet werden. Bitte versuche es erneut."],
+    "Unesi podatke aktivnosti i priloži dokaz. Prijava mora biti prethodno odobrena.":["Enter your activity details and attach evidence. Your registration must already be approved.","Gib deine Aktivitätsdaten ein und füge einen Nachweis bei. Deine Anmeldung muss zuvor genehmigt worden sein."],
+    "Odaberi fajl veličine do 10 MB.":["Choose a file up to 10 MB in size.","Wähle eine Datei mit einer Größe von höchstens 10 MB."],
+    "Sigurno šaljemo aktivnost i dokaz…":["Securely submitting your activity and evidence…","Deine Aktivität und dein Nachweis werden sicher übermittelt…"],
+    "Aktivnost nije poslata.":["The activity was not submitted.","Die Aktivität wurde nicht übermittelt."],
+    "Aktivnost je dostavljena na pregled.":["Your activity has been submitted for review.","Deine Aktivität wurde zur Prüfung eingereicht."],
+    "Uspješno poslano.":["Submitted successfully.","Erfolgreich übermittelt."],
+    "Slanje nije uspjelo. Pokušaj ponovo.":["Submission failed. Please try again.","Die Übermittlung ist fehlgeschlagen. Bitte versuche es erneut."],
+    "Provjeravamo podatke…":["Checking your details…","Deine Angaben werden überprüft…"],
+    "Podaci nisu pronađeni. Provjeri kod i token.":["No matching details were found. Check your code and token.","Es wurden keine passenden Angaben gefunden. Überprüfe deinen Code und Token."],
+    "Status učesnika: ":["Participant status: ","Teilnahmestatus: "],
+    "STATUS PRIJAVE":["REGISTRATION STATUS","ANMELDESTATUS"],
+    "ODOBRENE AKTIVNOSTI":["APPROVED ACTIVITIES","GENEHMIGTE AKTIVITÄTEN"],
+    "AKTIVNOSTI NA ČEKANJU":["PENDING ACTIVITIES","AUSSTEHENDE AKTIVITÄTEN"],
+    "ODOBRENI KILOMETRI":["APPROVED KILOMETRES","GENEHMIGTE KILOMETER"],
+    "Prikazani su samo podaci povezani s unesenim kodom i tokenom. Ako status nije ispravan ili imaš pitanje, kontaktiraj organizatora.":["Only information associated with the entered code and token is shown. If the status is incorrect or you have a question, contact the organiser.","Es werden nur Informationen angezeigt, die mit dem eingegebenen Code und Token verknüpft sind. Wenn der Status nicht stimmt oder du eine Frage hast, kontaktiere den Veranstalter."],
+    "Podaci su uspješno učitani.":["Details loaded successfully.","Angaben erfolgreich geladen."],
+    "Provjera trenutno nije moguća. Pokušaj ponovo.":["Verification is currently unavailable. Please try again.","Die Überprüfung ist derzeit nicht möglich. Bitte versuche es erneut."],
+    "Nije dostupno":["Not available","Nicht verfügbar"],
+    "Na čekanju":["Pending","Ausstehend"],
+    "Odobrena":["Approved","Genehmigt"],
+    "Odbijena":["Rejected","Abgelehnt"],
+    "Aktivna":["Active","Aktiv"],
+    "Završena":["Completed","Abgeschlossen"],
+    "Zbirna statistika trenutno nije dostupna.":["Summary statistics are currently unavailable.","Die Gesamtstatistik ist derzeit nicht verfügbar."],
   });
   
   Object.assign(translations, {
@@ -433,7 +548,13 @@
     "Digitalna medalja":["Digital medal","Digitale Medaille"]
   });
 
+  Object.assign(translations, {"Pročitao/la sam":["I have read the","Ich habe die"],"politiku privatnosti":["privacy policy","Datenschutzerklärung"],"Pročitao/la sam i prihvatam":["I have read and accept the","Ich habe die gelesen und akzeptiere die"],"pravila trke":["race rules","Wettkampfregeln"],"E-MAIL ADRESA":["EMAIL ADDRESS","E-MAIL-ADRESSE"],"Unesi svoj pristupni token":["Enter your access token","Gib deinen Zugangstoken ein"],"ili nadležnom sudu. Za pitanja i ostvarivanje prava obrati se organizatoru na":["or the competent court. For questions and to exercise your rights, contact the organiser at","oder an das zuständige Gericht. Bei Fragen und zur Ausübung deiner Rechte wende dich an den Veranstalter unter"],"Prije aktiviranja registracije bit će jasno navedeni pravni osnovi za pojedine svrhe obrade i podaci koji su obavezni za učešće. Saglasnost za javnu objavu fotografija ili ličnih priča tražit će se odvojeno i nije uslov za učešće. Za ovaj događaj saglasnost roditelja ili zakonskog staratelja obavezna je za sve učesnike mlađe od 18 godina. Zakon BiH posebno uređuje saglasnost djece mlađe od 16 godina pri neposrednom nuđenju usluga informacionog društva.":["Before registration is enabled, the legal bases for each processing purpose and the data required for participation will be clearly stated. Consent to publish photographs or personal stories will be requested separately and is not a condition of participation. For this event, prior consent from a parent or legal guardian is required for all participants under 18. Bosnia and Herzegovina law specifically regulates consent for children under 16 when information society services are offered directly to them.","Vor Freischaltung der Anmeldung werden die Rechtsgrundlagen für die jeweiligen Verarbeitungszwecke und die für die Teilnahme erforderlichen Daten klar angegeben. Die Einwilligung zur Veröffentlichung von Fotos oder persönlichen Geschichten wird gesondert eingeholt und ist keine Teilnahmebedingung. Für diese Veranstaltung ist die vorherige Zustimmung eines Elternteils oder gesetzlichen Vormunds für alle Teilnehmenden unter 18 Jahren erforderlich. Das Recht von Bosnien und Herzegowina regelt die Einwilligung von Kindern unter 16 Jahren bei direkt an sie gerichteten Diensten der Informationsgesellschaft besonders."]});
   const root = document.documentElement;
+  window.raceTranslate = (source) => {
+    const entry = translations[source];
+    const lang = root.lang || "bs";
+    return entry ? (lang === "en" ? entry[0] : lang === "de" ? entry[1] : source) : source;
+  };
   const selector = document.querySelector("#language-select");
   const themeButton = document.querySelector("#theme-toggle");
   const originalNodes = [];
@@ -448,6 +569,12 @@
     originalNodes.forEach(({node,original,prefix,suffix}) => {
       const translated = selected === "bs" ? original : translations[original][selected === "en" ? 0 : 1];
       node.nodeValue = prefix + translated + suffix;
+    });
+    document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((field) => {
+      const source = field.dataset.originalPlaceholder || field.getAttribute("placeholder");
+      if (!field.dataset.originalPlaceholder) field.dataset.originalPlaceholder = source;
+      const entry = translations[source];
+      if (entry) field.setAttribute("placeholder", selected === "bs" ? source : entry[selected === "en" ? 0 : 1]);
     });
     root.lang = selected;
     if (selector) selector.value = selected;
