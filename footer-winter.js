@@ -8,6 +8,7 @@
   const ctx = canvas.getContext("2d", { alpha: true });
   if (!ctx) return;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isSmallScreen = window.matchMedia("(max-width: 760px)").matches;
   const saveData = Boolean(navigator.connection && navigator.connection.saveData);
   const starField = document.querySelector("#footer-winter-stars");
   const snowField = document.querySelector("#footer-winter-snow");
@@ -59,7 +60,7 @@
     const rect = scene.getBoundingClientRect();
     width = Math.max(1, rect.width);
     height = Math.max(1, rect.height);
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.5 : 2);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -83,7 +84,17 @@
 
   function roundedRect(x,y,w,h,r) {
     ctx.beginPath();
-    ctx.roundRect(x,y,w,h,r);
+    if (typeof ctx.roundRect === "function") {
+      ctx.roundRect(x,y,w,h,r);
+    } else {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
   }
   function drawPine(x,y,scale,shade) {
     ctx.save(); ctx.translate(x,y); ctx.scale(scale,scale);
