@@ -363,13 +363,30 @@
     });
   }
 
+  // User-controlled hero snowfall. Respect reduced-motion preferences and
+  // remember the visitor's choice locally without sending it to the server.
   const snowLayer = document.querySelector(".snow-layer");
-  const reduceMotion = prefersReducedMotion;
+  const snowToggle = document.querySelector("#snow-toggle");
+  const snowToggleLabel = document.querySelector("#snow-toggle-label");
   const smallScreen = window.matchMedia("(max-width: 600px)").matches;
-  const saveData = navigator.connection && navigator.connection.saveData;
+  const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+  const snowLabels = {
+    bs: { on: "Snijeg: uključen", off: "Snijeg: isključen", enable: "Uključi snijeg", disable: "Isključi snijeg" },
+    en: { on: "Snow: on", off: "Snow: off", enable: "Turn snow on", disable: "Turn snow off" },
+    de: { on: "Schnee: an", off: "Schnee: aus", enable: "Schnee einschalten", disable: "Schnee ausschalten" }
+  };
+  let snowEnabled = !prefersReducedMotion && !saveData;
+  try {
+    const savedSnow = localStorage.getItem("race-snow");
+    if (savedSnow === "on" || savedSnow === "off") snowEnabled = savedSnow === "on";
+  } catch {}
+  if (prefersReducedMotion) snowEnabled = false;
 
-  if (snowLayer && !reduceMotion && !saveData) {
-    const count = smallScreen ? 14 : 28;
+  const renderSnow = () => {
+    if (!snowLayer) return;
+    snowLayer.replaceChildren();
+    if (!snowEnabled || prefersReducedMotion) return;
+    const count = smallScreen ? 12 : 24;
     const fragment = document.createDocumentFragment();
     for (let i = 0; i < count; i += 1) {
       const flake = document.createElement("span");
@@ -385,7 +402,31 @@
       fragment.appendChild(flake);
     }
     snowLayer.appendChild(fragment);
+  };
+
+  const updateSnowControl = () => {
+    if (!snowToggle) return;
+    const lang = document.documentElement.lang || "bs";
+    const labels = snowLabels[lang] || snowLabels.bs;
+    if (snowToggleLabel) snowToggleLabel.textContent = snowEnabled ? labels.on : labels.off;
+    snowToggle.setAttribute("aria-pressed", String(snowEnabled));
+    snowToggle.setAttribute("aria-label", snowEnabled ? labels.disable : labels.enable);
+    snowToggle.title = snowEnabled ? labels.disable : labels.enable;
+    snowToggle.disabled = prefersReducedMotion;
+  };
+
+  if (snowToggle) {
+    snowToggle.addEventListener("click", () => {
+      if (prefersReducedMotion) return;
+      snowEnabled = !snowEnabled;
+      try { localStorage.setItem("race-snow", snowEnabled ? "on" : "off"); } catch {}
+      renderSnow();
+      updateSnowControl();
+    });
   }
+  window.addEventListener("race-language-change", updateSnowControl);
+  renderSnow();
+  updateSnowControl();
 
 
   const contactForm=document.querySelector("#contact-form");if(contactForm){const status=document.querySelector("#contact-form-status"),submit=contactForm.querySelector('button[type="submit"]');contactForm.addEventListener("submit",async e=>{e.preventDefault();if(!contactForm.reportValidity())return;if(contactForm.querySelector('[name="_honey"]').value)return;if(submit)submit.disabled=true;if(status){status.className="contact-form-status";status.textContent="Slanje poruke...";}try{const r=await fetch(contactForm.action,{method:"POST",body:new FormData(contactForm),headers:{Accept:"application/json"}}),j=await r.json();if(!r.ok||j.success===false||j.success==="false")throw new Error();contactForm.reset();if(status){status.className="contact-form-status is-success";status.textContent="Poruka je poslana. Hvala na javljanju!";}}catch{if(status){status.className="contact-form-status is-error";status.textContent="Poruku nije bilo moguće poslati. Pokušaj ponovo ili piši direktno na detrix233@gmail.com.";}}finally{if(submit)submit.disabled=false;}});}
