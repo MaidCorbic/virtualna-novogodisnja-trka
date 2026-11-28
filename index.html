@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css?v=20261127-19">
-  <link rel="stylesheet" href="./visual-refinement.css?v=20261128-09">
+  <link rel="stylesheet" href="./visual-refinement.css?v=20261128-10">
 </head>
 <body>
   <div class="winter-preloader" id="winter-preloader" role="status" aria-label="Priprema stranice">
@@ -129,7 +129,24 @@
       </div>
     </section>
 
-    <div class="winter-transition wt-hills" aria-hidden="true" data-winter-transition="1"><svg viewBox="0 0 1200 100" focusable="false"><path class="fill" d="M0 82 Q130 20 270 62T550 56T850 48T1200 65V100H0Z"/><path class="snowline" d="M0 82 Q130 20 270 62T550 56T850 48T1200 65"/><path class="fill soft" d="M0 94Q200 48 390 84T780 75T1200 88V100H0Z"/><g class="snow"><circle cx="155" cy="25" r="3"/><circle cx="345" cy="46" r="2"/><circle cx="730" cy="23" r="3"/><circle cx="1015" cy="38" r="2.5"/></g><path class="gold" d="M520 17v14m-7-7h14M910 20v10m-5-5h10"/></svg></div>
+    <div class="winter-transition wt-hills" aria-hidden="true" data-winter-transition="1"><svg viewBox="0 0 1200 160" focusable="false">
+<defs>
+ <linearGradient id="hill-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c9e5f5"/><stop offset="1" stop-color="#8db7d7"/></linearGradient>
+ <linearGradient id="hill-ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#dceef9"/><stop offset="1" stop-color="#8eb8d7"/></linearGradient>
+ <linearGradient id="hill-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1bd"/><stop offset=".45" stop-color="#e1bd77"/><stop offset="1" stop-color="#a97838"/></linearGradient>
+ <radialGradient id="hill-glow"><stop stop-color="#fff8d9" stop-opacity=".9"/><stop offset="1" stop-color="#fff8d9" stop-opacity="0"/></radialGradient>
+ <filter id="hill-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="605" cy="103" rx="420" ry="52" fill="url(#hill-glow)" opacity=".7"/>
+<path d="M0 119 112 80 213 107 333 50 455 112 584 65 724 111 855 52 1003 109 1111 78 1200 112V160H0Z" fill="#abc8df" opacity=".72"/>
+<path d="m255 82 78-32 70 36-42-12-29 17-26-15-25 12zM778 86l77-34 73 38-44-13-28 17-28-15-24 12z" fill="#f9fdff" opacity=".95"/>
+<path class="fill" d="M0 133q160-75 315-20t294-8 305 7 286-10v58H0Z" fill="url(#hill-ice)"/>
+<path d="M0 132q160-75 315-20t294-8 305 7 286-10" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>
+<path d="M0 147q190-39 370-9t365-5 465 7v20H0Z" fill="#eef8ff" opacity=".9"/>
+<g fill="#527e9b" opacity=".9"><path d="m120 130 20-43 20 43zm8-16h24m-27 5h30m-22-28v39M992 133l24-52 24 52zm10-20h28m-31 7h34m-24-32v45M1070 135l17-36 17 36zm-9-16h22m-21 6h24"/></g>
+<g class="snow" fill="#fff"><circle cx="180" cy="40" r="3"/><circle cx="288" cy="24" r="2"/><circle cx="545" cy="42" r="2.6"/><circle cx="701" cy="19" r="2.4"/><circle cx="923" cy="28" r="3"/><circle cx="1112" cy="45" r="2.2"/></g>
+<path d="M478 33v16m-8-8h16m-13-5 10 10m0-10-10 10M740 49v12m-6-6h12" stroke="url(#hill-gold)" stroke-width="2.4" stroke-linecap="round"/>
+</svg></div>
 <section class="quick-facts wrap" aria-label="Brze informacije">
       <article class="fact-item"><span class="fact-icon">01</span><div><strong>4 kilometra</strong><small>Minimalno za završetak</small></div></article>
       <article class="fact-item"><span class="fact-icon">02</span><div><strong>0 KM</strong><small>Učešće bez kotizacije</small></div></article>
@@ -137,7 +154,25 @@
       <article class="fact-item"><span class="fact-icon">04</span><div><strong>Digitalne nagrade</strong><small>Digitalna priznanja za sve koji završe izazov</small></div></article>
     </section>
 
-    <div class="winter-transition wt-starscape" aria-hidden="true" data-winter-transition="2"><svg viewBox="0 0 1200 100" focusable="false"><path class="goldline" d="M120 66h350m260 0h350"/><g class="twinkle"><path d="M600 12v76m-38-38h76m-65-27 54 54m0-54-54 54M390 30v18m-9-9h18M820 26v20m-10-10h20M965 61v14m-7-7h14"/></g><g class="snow"><circle cx="250" cy="32" r="3"/><circle cx="450" cy="74" r="2"/><circle cx="740" cy="22" r="2.5"/><circle cx="1085" cy="40" r="3"/></g></svg></div>
+    <div class="winter-transition wt-starscape" aria-hidden="true" data-winter-transition="2"><svg viewBox="0 0 1200 160" focusable="false">
+<defs>
+ <linearGradient id="stars-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9eaf7"/><stop offset="1" stop-color="#86afd0"/></linearGradient>
+ <linearGradient id="stars-ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#f5fbff"/><stop offset="1" stop-color="#b5d7ec"/></linearGradient>
+ <linearGradient id="stars-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1bd"/><stop offset=".45" stop-color="#e1bd77"/><stop offset="1" stop-color="#a97838"/></linearGradient>
+ <radialGradient id="stars-glow"><stop stop-color="#fff8d9" stop-opacity=".9"/><stop offset="1" stop-color="#fff8d9" stop-opacity="0"/></radialGradient>
+ <filter id="stars-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="600" cy="76" rx="400" ry="74" fill="url(#stars-glow)" opacity=".76"/>
+<path d="M115 112Q310 52 485 91T820 82 1090 105" fill="none" stroke="#8fb9d6" stroke-width="2" opacity=".42"/>
+<path d="M170 119Q380 72 600 104T1030 113" fill="none" stroke="url(#stars-gold)" stroke-width="2.2" opacity=".85"/>
+<g class="twinkle" fill="none" stroke="url(#stars-gold)" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M600 20v91m-45-45h90m-77-32 64 64m0-64-64 64" stroke-width="3"/>
+ <path d="M325 40v22m-11-11h22m-19-8 16 16m0-16-16 16M876 33v26m-13-13h26m-19-9 12 18m0-18-12 18M1010 76v17m-8-8h16" stroke-width="2"/>
+</g>
+<g fill="#fff"><circle cx="208" cy="71" r="3"/><circle cx="264" cy="29" r="2"/><circle cx="429" cy="43" r="2.5"/><circle cx="733" cy="29" r="2.5"/><circle cx="796" cy="91" r="2"/><circle cx="948" cy="49" r="3"/><circle cx="1080" cy="35" r="2.5"/><circle cx="1121" cy="91" r="2"/></g>
+<g fill="none" stroke="#bdd9ec" stroke-width="1.5" opacity=".8"><path d="M208 71 264 29 325 51 429 43"/><path d="M796 91 876 46 948 49 1010 84"/></g>
+<path d="M0 140q250-28 500 0t700 0" fill="none" stroke="#c3d9e9" stroke-width="2" opacity=".55"/>
+</svg></div>
 <section class="countdown-section wrap" aria-label="Odbrojavanje do otvaranja prijava">
       <div class="countdown-shell">
         <div class="countdown-intro">
@@ -157,11 +192,50 @@
       </div>
     </section>
 
-<div class="winter-transition wt-mountains" aria-hidden="true" data-winter-transition="3"><svg viewBox="0 0 1200 100" focusable="false"><path class="mountain" d="M0 86 150 24 260 80 410 8 585 83 725 30 875 82 1025 19 1200 86"/><path class="snowline" d="m106 43 44-19 39 19-25-6-14 11-15-11zm249-9 55-26 48 27-30-8-18 13-17-12zm326 15 44-19 42 22-25-7-17 11-14-10zm295-9 49-21 52 27-33-9-19 13-16-12"/><path class="ground" d="M0 92q140-30 260 0t260-3 270 2 260-5 150 6"/><g class="pines"><path d="M85 83l16-30 16 30zm9-15h14m-16 8h18M1080 85l20-38 20 38zm11-19h18m-21 9h24M1135 87l13-27 13 27z"/></g></svg></div>
+<div class="winter-transition wt-mountains" aria-hidden="true" data-winter-transition="3"><svg viewBox="0 0 1200 160" focusable="false">
+<defs>
+ <linearGradient id="alpine-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d7eafa"/><stop offset="1" stop-color="#83aeca"/></linearGradient>
+ <linearGradient id="alpine-ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#edf8ff"/><stop offset="1" stop-color="#a9cde4"/></linearGradient>
+ <linearGradient id="alpine-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1bd"/><stop offset=".45" stop-color="#e1bd77"/><stop offset="1" stop-color="#a97838"/></linearGradient>
+ <radialGradient id="alpine-glow"><stop stop-color="#fff8d9" stop-opacity=".9"/><stop offset="1" stop-color="#fff8d9" stop-opacity="0"/></radialGradient>
+ <filter id="alpine-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path d="M0 139 135 54 222 111 365 18 510 127 665 46 801 124 948 26 1092 118 1200 56v104H0Z" fill="#8daeca" opacity=".72"/>
+<path class="mountain" d="M0 139 135 54 222 111 365 18 510 127 665 46 801 124 948 26 1092 118 1200 56" fill="none" stroke="#5f86a7" stroke-width="3"/>
+<path d="m135 54 27 34-27-9-23 15z m230-36 39 49-39-14-32 17z m300 28 37 40-37-13-32 16z m283-20 43 48-43-14-34 16z" fill="#fff" opacity=".98"/>
+<path d="M0 145q190-44 360 0t350-3 490 4v14H0Z" fill="url(#alpine-ice)"/>
+<g class="pines" fill="#426b83" stroke="#e5f4ff" stroke-width="1.3"><path d="m74 143 23-60 23 60zm8-21h30m-34 10h38m-25-49v60M1040 144l27-68 27 68zm9-24h36m-40 12h44m-27-56v68M1110 144l20-49 20 49zm-1-18h42m-3 9h-36"/></g>
+<g fill="#d3e9f7" opacity=".9"><circle cx="310" cy="88" r="2.4"/><circle cx="583" cy="82" r="2"/><circle cx="850" cy="72" r="2.6"/></g>
+<g fill="#fff"><circle cx="180" cy="35" r="2.3"/><circle cx="760" cy="22" r="2.2"/><circle cx="1020" cy="38" r="2.5"/></g>
+</svg></div>
 <section class="community-section section" id="zajednica"><div class="wrap community-wrap"><div class="community-heading"><span class="section-kicker">ZAJEDNO SMO JAČI</span><h2>Jedan pokret. <em>Hiljade priča.</em></h2><p>Svaki potvrđeni učesnik i svaki pređeni kilometar dio su zajedničke novogodišnje priče.</p></div><div class="community-stats"><article class="community-stat"><span class="community-stat-label">POTVRĐENI UČESNICI</span><strong data-stat="participants">0</strong><small>ljudi na istoj stazi</small></article><article class="community-stat community-stat-featured"><span class="community-stat-label">ZAJEDNIČKI KILOMETRI</span><strong><span data-stat="kilometres">0</span><i> km</i></strong><small>kilometara koje smo zajedno ostvarili</small></article></div><div class="community-foot"><span data-stats-updated>Statistika se ažurira nakon provjere prijava i rezultata.</span><a href="#kontakt">Pridruži se zajednici →</a></div></div></section>
 
 
-    <div class="winter-transition wt-deer" aria-hidden="true" data-winter-transition="4"><svg viewBox="0 0 1200 100" focusable="false"><path class="ground" d="M0 88q220-14 440 0t440 0 320 0"/><g class="deer"><path d="M445 48q-15-16-37-6l-15 13-25-2-8 8 15 5 20-4q12 16 40 8l21-7 18 6 5-5-14-11-20-5z"/><path d="m378 54-8-12m4 8-13-5m13 1 7-9m41 19 2 26m-19-23-5 23m51-20 8 20m-23-17-2 17m-71-42-7-11m7 4-1-12m1 10-9-8m12 8 8-10m-8 7 1-12"/></g><path class="gold" d="M780 28v14m-7-7h14M820 52v10m-5-5h10"/></svg></div>
+    <div class="winter-transition wt-deer" aria-hidden="true" data-winter-transition="4"><svg viewBox="0 0 1200 160" focusable="false">
+<defs>
+ <linearGradient id="deer-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eadbc8"/><stop offset="1" stop-color="#a77c55"/></linearGradient>
+ <linearGradient id="deer-ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#fff1d8"/><stop offset="1" stop-color="#d8b98e"/></linearGradient>
+ <linearGradient id="deer-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1bd"/><stop offset=".45" stop-color="#e1bd77"/><stop offset="1" stop-color="#a97838"/></linearGradient>
+ <radialGradient id="deer-glow"><stop stop-color="#fff8d9" stop-opacity=".9"/><stop offset="1" stop-color="#fff8d9" stop-opacity="0"/></radialGradient>
+ <filter id="deer-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="606" cy="134" rx="290" ry="14" fill="#a9c8df" opacity=".25"/>
+<path d="M0 140q200-24 400 0t400 0 400 0" fill="none" stroke="#c5dbea" stroke-width="3"/>
+<g class="deer" filter="url(#deer-shadow)">
+ <path d="M474 76q26-26 79-20l95 12q32 4 46 27l-19 18-57 8-17 25h-12l5-34-63-4-22 38h-13l11-43q-34-1-53-15z" fill="url(#deer-ice)" stroke="#806143" stroke-width="2.5" stroke-linejoin="round"/>
+ <path d="M485 76q-22-16-40-6l-27 18q-12 7-24-3l-10 7q17 24 41 9l29-14" fill="#b68b61" stroke="#806143" stroke-width="2"/>
+ <path d="M418 80q-18-23-12-35 10-7 17 7l9 20" fill="#b68b61" stroke="#806143" stroke-width="2"/>
+ <path d="M412 48q-13-25-5-34m7 31q-2-29 12-39m-6 35q7-24 26-27m-24 28q23-17 34-11" fill="none" stroke="#92704d" stroke-width="4" stroke-linecap="round"/>
+ <path d="M535 106 524 143m65-32 0 34m71-41 10 38m-29-36 26 38" fill="none" stroke="#76583f" stroke-width="8" stroke-linecap="round"/>
+ <path d="M508 83q50 17 105 10" fill="none" stroke="#fff1d8" stroke-width="8" opacity=".7"/>
+ <path d="M466 74q18-13 26-1l-8 15-17-2" fill="#fff1d8" opacity=".7"/>
+ <circle cx="411" cy="76" r="2.8" fill="#392d27"/><path d="m392 87-8 3" stroke="#392d27" stroke-width="3" stroke-linecap="round"/>
+ <path d="M461 91q17 6 27 0l5 12q-18 13-32-1z" fill="#b44f4f" stroke="#8f3838" stroke-width="1.5"/>
+ <path d="M482 97l-5 19 12-7" fill="#df7770"/>
+</g>
+<g fill="#fff"><circle cx="360" cy="48" r="3"/><circle cx="770" cy="39" r="2.4"/><circle cx="825" cy="92" r="2"/></g>
+<path d="M796 32v13m-6-6h12m-9-4 6 8m0-8-6 8" stroke="url(#deer-gold)" stroke-width="2.2" stroke-linecap="round"/>
+</svg></div>
 <section class="intro-section section wrap" id="o-trci">
       <div class="intro-visual">
         <div class="intro-feature-card intro-message-card">
@@ -186,7 +260,28 @@
       </div>
     </section>
 
-    <div class="winter-transition wt-clouds" aria-hidden="true" data-winter-transition="5"><svg viewBox="0 0 1200 100" focusable="false"><g class="cloud left"><path d="M130 68c-22 0-32-13-28-27 4-13 18-18 31-15 9-22 43-23 54-2 18-6 37 7 35 25-1 12-12 19-27 19z"/></g><g class="cloud right"><path d="M900 67c-20 0-29-12-25-25 3-12 17-17 29-14 8-20 39-21 49-2 17-6 34 7 32 23-1 11-11 18-25 18z"/></g><path class="line" d="M310 77q120-22 240 0t240 0"/><path class="flake" d="M600 20v22m-11-11h22m-19-8 16 16m0-16-16 16M720 42v16m-8-8h16m-14-6 12 12m0-12-12 12"/></svg></div>
+    <div class="winter-transition wt-clouds" aria-hidden="true" data-winter-transition="5"><svg viewBox="0 0 1200 160" focusable="false">
+<defs>
+ <linearGradient id="cloud-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eef8ff"/><stop offset="1" stop-color="#9fc4df"/></linearGradient>
+ <linearGradient id="cloud-ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#ffffff"/><stop offset="1" stop-color="#d3e8f6"/></linearGradient>
+ <linearGradient id="cloud-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1bd"/><stop offset=".45" stop-color="#e1bd77"/><stop offset="1" stop-color="#a97838"/></linearGradient>
+ <radialGradient id="cloud-glow"><stop stop-color="#fff8d9" stop-opacity=".9"/><stop offset="1" stop-color="#fff8d9" stop-opacity="0"/></radialGradient>
+ <filter id="cloud-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="600" cy="130" rx="460" ry="22" fill="#c4dced" opacity=".24"/>
+<g class="cloud left" filter="url(#cloud-shadow)">
+ <path d="M145 110c-35 0-55-21-49-48 5-23 28-37 52-31 14-37 67-44 91-9 33-12 69 12 65 46-3 25-25 42-54 42z" fill="url(#cloud-ice)" stroke="#9dbdd5" stroke-width="2"/>
+ <path d="M167 90q31-31 61 0" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/>
+ <path d="M130 114q65 15 126-3" fill="none" stroke="#fff" stroke-width="3" opacity=".65"/>
+</g>
+<g class="cloud right" filter="url(#cloud-shadow)">
+ <path d="M855 112c-31 0-49-19-44-43 4-21 25-34 47-29 13-34 61-39 83-8 30-11 63 10 60 42-2 23-23 38-49 38z" fill="url(#cloud-ice)" stroke="#9dbdd5" stroke-width="2"/>
+ <path d="M877 92q28-28 54 0" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/>
+</g>
+<g fill="#fff" stroke="#b5d2e6" stroke-width="1"><circle cx="600" cy="52" r="4"/><circle cx="710" cy="98" r="3"/><circle cx="490" cy="94" r="2.5"/></g>
+<path d="M580 26v23m-11-11h22m-19-8 16 16m0-16-16 16M718 58v17m-8-8h16m-14-6 12 12" fill="none" stroke="url(#cloud-gold)" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M330 126q270-25 540 0" fill="none" stroke="#bad5e8" stroke-width="2" stroke-dasharray="4 9"/>
+</svg></div>
 <section class="steps-section section" id="ucesce">
       <div class="wrap">
         <div class="section-heading centered">
@@ -203,7 +298,26 @@
       </div>
     </section>
 
-    <div class="winter-transition wt-footprints" aria-hidden="true" data-winter-transition="6"><svg viewBox="0 0 1200 100" focusable="false"><path class="track" d="M170 73q130-45 260 0t260 0 260 0"/><g class="footsteps"><g transform="translate(280 44) rotate(-26)"><ellipse rx="5" ry="9"/><circle cy="-10" cx="-4" r="2"/><circle cy="-12" r="2"/><circle cy="-9" cx="4" r="2"/></g><g transform="translate(340 65) rotate(24)"><ellipse rx="5" ry="9"/><circle cy="-10" cx="-4" r="2"/><circle cy="-12" r="2"/><circle cy="-9" cx="4" r="2"/></g><g transform="translate(430 43) rotate(-26)"><ellipse rx="5" ry="9"/><circle cy="-10" cx="-4" r="2"/><circle cy="-12" r="2"/><circle cy="-9" cx="4" r="2"/></g><g transform="translate(490 66) rotate(24)"><ellipse rx="5" ry="9"/><circle cy="-10" cx="-4" r="2"/><circle cy="-12" r="2"/><circle cy="-9" cx="4" r="2"/></g><g transform="translate(580 42) rotate(-26)"><ellipse rx="5" ry="9"/><circle cy="-10" cx="-4" r="2"/><circle cy="-12" r="2"/><circle cy="-9" cx="4" r="2"/></g></g></svg></div>
+    <div class="winter-transition wt-footprints" aria-hidden="true" data-winter-transition="6"><svg viewBox="0 0 1200 160" focusable="false">
+<defs>
+ <linearGradient id="tracks-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9ecf9"/><stop offset="1" stop-color="#91b9d8"/></linearGradient>
+ <linearGradient id="tracks-ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#ffffff"/><stop offset="1" stop-color="#c8e1f2"/></linearGradient>
+ <linearGradient id="tracks-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1bd"/><stop offset=".45" stop-color="#e1bd77"/><stop offset="1" stop-color="#a97838"/></linearGradient>
+ <radialGradient id="tracks-glow"><stop stop-color="#fff8d9" stop-opacity=".9"/><stop offset="1" stop-color="#fff8d9" stop-opacity="0"/></radialGradient>
+ <filter id="tracks-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path d="M135 121q210-87 414-12t410-10 240 3" fill="none" stroke="#9dbed8" stroke-width="13" opacity=".2" stroke-linecap="round"/>
+<path class="track" d="M135 121q210-87 414-12t410-10 240 3" fill="none" stroke="url(#tracks-gold)" stroke-width="2.5" stroke-dasharray="4 10"/>
+<g class="footsteps" fill="url(#tracks-ice)" stroke="#7fa8c9" stroke-width="1.7">
+ <g transform="translate(250 82) rotate(-25)"><path d="M0-11q-9 8-7 20 3 12 10 9 8-3 7-15Q9-8 0-11z"/><circle cx="-7" cy="-17" r="3"/><circle cx="0" cy="-20" r="3"/><circle cx="7" cy="-16" r="3"/></g>
+ <g transform="translate(325 108) rotate(24)"><path d="M0-11q-9 8-7 20 3 12 10 9 8-3 7-15Q9-8 0-11z"/><circle cx="-7" cy="-17" r="3"/><circle cx="0" cy="-20" r="3"/><circle cx="7" cy="-16" r="3"/></g>
+ <g transform="translate(430 70) rotate(-25)"><path d="M0-11q-9 8-7 20 3 12 10 9 8-3 7-15Q9-8 0-11z"/><circle cx="-7" cy="-17" r="3"/><circle cx="0" cy="-20" r="3"/><circle cx="7" cy="-16" r="3"/></g>
+ <g transform="translate(510 92) rotate(24)"><path d="M0-11q-9 8-7 20 3 12 10 9 8-3 7-15Q9-8 0-11z"/><circle cx="-7" cy="-17" r="3"/><circle cx="0" cy="-20" r="3"/><circle cx="7" cy="-16" r="3"/></g>
+ <g transform="translate(620 72) rotate(-25)"><path d="M0-11q-9 8-7 20 3 12 10 9 8-3 7-15Q9-8 0-11z"/><circle cx="-7" cy="-17" r="3"/><circle cx="0" cy="-20" r="3"/><circle cx="7" cy="-16" r="3"/></g>
+ <g transform="translate(705 93) rotate(24)"><path d="M0-11q-9 8-7 20 3 12 10 9 8-3 7-15Q9-8 0-11z"/><circle cx="-7" cy="-17" r="3"/><circle cx="0" cy="-20" r="3"/><circle cx="7" cy="-16" r="3"/></g>
+</g>
+<g fill="#fff"><circle cx="838" cy="51" r="3"/><circle cx="900" cy="108" r="2.4"/><circle cx="1040" cy="56" r="3"/></g>
+</svg></div>
 <section class="activities-section section wrap" id="aktivnosti">
       <div class="section-heading">
         <div class="section-kicker">TVOJ IZBOR</div>
@@ -239,7 +353,28 @@
       <p class="activity-note">Napomena: priznaju se i druge sportske ili fizičke aktivnosti kod kojih se može prikazati ostvarena udaljenost. Za feratu i slične aktivnosti dostavi vjerodostojan dokaz pređene rute.</p>
     </section>
 
-    <div class="winter-transition wt-signpost" aria-hidden="true" data-winter-transition="7"><svg viewBox="0 0 1200 100" focusable="false"><path class="signpost" d="M590 18v68m-7-1h14"/><path class="sign" d="M590 29h130l-13 15 13 15H590z"/><path class="sign alt" d="M590 54H485l13 14-13 14h105z"/><path class="sign-detail" d="M610 43h78m-188 25h64"/><g class="snow"><circle cx="400" cy="24" r="2.5"/><circle cx="760" cy="26" r="3"/><circle cx="812" cy="68" r="2"/></g></svg></div>
+    <div class="winter-transition wt-signpost" aria-hidden="true" data-winter-transition="7"><svg viewBox="0 0 1200 160" focusable="false">
+<defs>
+ <linearGradient id="sign-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9e9f5"/><stop offset="1" stop-color="#88acc8"/></linearGradient>
+ <linearGradient id="sign-ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#e5f2fb"/><stop offset="1" stop-color="#a4c5dd"/></linearGradient>
+ <linearGradient id="sign-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1bd"/><stop offset=".45" stop-color="#e1bd77"/><stop offset="1" stop-color="#a97838"/></linearGradient>
+ <radialGradient id="sign-glow"><stop stop-color="#fff8d9" stop-opacity=".9"/><stop offset="1" stop-color="#fff8d9" stop-opacity="0"/></radialGradient>
+ <filter id="sign-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="600" cy="140" rx="150" ry="10" fill="#a8c8df" opacity=".28"/>
+<path class="signpost" d="M600 26v111" stroke="#79593d" stroke-width="13" stroke-linecap="round"/>
+<path d="M588 133h24" stroke="#79593d" stroke-width="4" stroke-linecap="round"/>
+<g class="sign" filter="url(#sign-shadow)">
+ <path d="M595 38h190l-22 27 22 27H595z" fill="url(#sign-gold)" stroke="#8c633c" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M605 47h157l-14 18 14 18H605z" fill="#fff4dc" opacity=".32"/>
+ <path d="M605 103H420l20 22-20 22h185z" fill="url(#sign-ice)" stroke="#6488a8" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M435 114h155" stroke="#fff" stroke-width="2" opacity=".7"/>
+ <path d="m745 60 14 5-14 6M441 124l-13 1 13 6" fill="none" stroke="#755332" stroke-width="2.5" stroke-linecap="round"/>
+ <circle cx="619" cy="65" r="4" fill="#fff4d8"/><circle cx="619" cy="125" r="4" fill="#fff"/>
+</g>
+<g fill="#fff"><circle cx="350" cy="42" r="3"/><circle cx="814" cy="40" r="2.5"/><circle cx="875" cy="119" r="2"/></g>
+<path d="M330 88v18m-9-9h18m-15-6 12 12m0-12-12 12M850 65v16m-8-8h16" fill="none" stroke="url(#sign-gold)" stroke-width="2.5" stroke-linecap="round"/>
+</svg></div>
 <section class="rules-section section" id="pravila">
       <div class="wrap">
         <div class="section-heading centered">
@@ -279,7 +414,29 @@
       </div>
     </section>
 
-    <div class="winter-transition wt-branches" aria-hidden="true" data-winter-transition="8"><svg viewBox="0 0 1200 100" focusable="false"><g class="branches"><path d="M140 14q85 24 165 70M180 25l-30-15m48 24-3-25m22 33 20-24m-3 38 32-13m-12 21 34 3m-110-31-30 4m72 18-5 25m-28-36-18 22M1060 14q-85 24-165 70m125-59 30-15m-48 24 3-25m-22 33-20-24m3 38-32-13m12 21-34 3m110-31 30 4m-72 18 5 25m28-36 18 22"/></g><path class="ice" d="M600 20v54m-24-27h48m-41-17 34 34m0-34-34 34"/></svg></div>
+    <div class="winter-transition wt-branches" aria-hidden="true" data-winter-transition="8"><svg viewBox="0 0 1200 160" focusable="false">
+<defs>
+ <linearGradient id="pine-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d5e8f5"/><stop offset="1" stop-color="#86acc8"/></linearGradient>
+ <linearGradient id="pine-ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#eef8ff"/><stop offset="1" stop-color="#bad6e8"/></linearGradient>
+ <linearGradient id="pine-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1bd"/><stop offset=".45" stop-color="#e1bd77"/><stop offset="1" stop-color="#a97838"/></linearGradient>
+ <radialGradient id="pine-glow"><stop stop-color="#fff8d9" stop-opacity=".9"/><stop offset="1" stop-color="#fff8d9" stop-opacity="0"/></radialGradient>
+ <filter id="pine-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g class="branches" filter="url(#pine-shadow)">
+ <path d="M90 18Q265 65 465 136M1110 18Q935 65 735 136" fill="none" stroke="#725e48" stroke-width="8" stroke-linecap="round"/>
+ <g fill="#276b62" stroke="#164e4a" stroke-width="1.5">
+  <path d="m150 38-70-27 42 48-71-7 83 33-39 11 97 7-14-25 47 28-27-47-43-7 28-23z"/>
+  <path d="m260 75-56-43 28 54-67-14 79 42-38 7 97 2-22-28 39 24-26-47-38-8 29-20z"/>
+  <path d="m1050 38 70-27-42 48 71-7-83 33 39 11-97 7 14-25-47 28 27-47 43-7-28-23z"/>
+  <path d="m940 75 56-43-28 54 67-14-79 42 38 7-97 2 22-28-39 24 26-47 38-8-29-20z"/>
+ </g>
+ <g fill="#e9f6ff" opacity=".95"><path d="m82 20 40 26-30-8 30 26-53-24zM205 48l35 24-32-7 38 28-55-24zM1118 20l-40 26 30-8-30 26 53-24zM995 48l-35 24 32-7-38 28 55-24z"/></g>
+ <g fill="#c74f4b" stroke="#f5d28a" stroke-width="2"><circle cx="211" cy="83" r="9"/><circle cx="1010" cy="87" r="9"/></g>
+ <g fill="url(#pine-gold)" stroke="#9e793f" stroke-width="1.5"><path d="M335 102q-17-25 0-40 17 15 0 40zm530 0q-17-25 0-40 17 15 0 40z"/></g>
+</g>
+<path d="M495 125q105-18 210 0" fill="none" stroke="#b8d5e9" stroke-width="2" stroke-dasharray="3 7"/>
+<g fill="#fff"><circle cx="500" cy="35" r="3"/><circle cx="700" cy="24" r="2.5"/><circle cx="600" cy="14" r="2"/></g>
+</svg></div>
 <section class="dates-section section wrap" id="rokovi">
       <div class="dates-intro">
         <div class="section-kicker">ZABILJEŽI DATUME</div>
@@ -299,7 +456,28 @@
       </div>
     </section>
 
-    <div class="winter-transition wt-clock" aria-hidden="true" data-winter-transition="9"><svg viewBox="0 0 1200 100" focusable="false"><g class="clock"><circle cx="600" cy="50" r="35"/><circle cx="600" cy="50" r="29"/><path d="M600 27v23l17 11M600 13v5m0 64v5m-37-37h5m64 0h5m-63-26 4 4m45 45 4 4m0-53-4 4m-45 45-4 4"/></g><path class="line" d="M210 84h300m180 0h300"/><path class="gold" d="M510 30v12m-6-6h12M690 30v12m-6-6h12"/></svg></div>
+    <div class="winter-transition wt-clock" aria-hidden="true" data-winter-transition="9"><svg viewBox="0 0 1200 160" focusable="false">
+<defs>
+ <linearGradient id="time-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9eafa"/><stop offset="1" stop-color="#94b8d6"/></linearGradient>
+ <linearGradient id="time-ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#fff4db"/><stop offset="1" stop-color="#b2d0e5"/></linearGradient>
+ <linearGradient id="time-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1bd"/><stop offset=".45" stop-color="#e1bd77"/><stop offset="1" stop-color="#a97838"/></linearGradient>
+ <radialGradient id="time-glow"><stop stop-color="#fff8d9" stop-opacity=".9"/><stop offset="1" stop-color="#fff8d9" stop-opacity="0"/></radialGradient>
+ <filter id="time-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="600" cy="136" rx="80" ry="9" fill="#9dbad2" opacity=".25"/>
+<g class="clock" filter="url(#time-shadow)">
+ <circle cx="600" cy="74" r="57" fill="url(#time-gold)" stroke="#916c3f" stroke-width="3"/>
+ <circle cx="600" cy="74" r="49" fill="#173953" stroke="#fff0ca" stroke-width="2.5"/>
+ <circle cx="600" cy="74" r="42" fill="url(#time-sky)" stroke="#8cb1cf" stroke-width="1.4"/>
+ <circle cx="600" cy="74" r="34" fill="none" stroke="#fff" stroke-width="1" opacity=".38"/>
+ <g stroke="#a47a42" stroke-width="2.5" stroke-linecap="round"><path d="M600 36v7m0 62v7m-38-38h7m62 0h7m-65-27 5 5m44 44 5 5m0-54-5 5m-44 44-5 5"/></g>
+ <path d="M600 74 600 43M600 74l27 18" stroke="#fff4db" stroke-width="4" stroke-linecap="round"/>
+ <circle cx="600" cy="74" r="5" fill="url(#time-gold)" stroke="#825e37" stroke-width="1.5"/>
+ <path d="M578 23q22-18 44 0" fill="none" stroke="#fff3d4" stroke-width="3" stroke-linecap="round"/>
+</g>
+<path d="M466 125h130m208 0h-130" stroke="#95b9d6" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+<g fill="#fff"><circle cx="485" cy="48" r="3"/><circle cx="715" cy="41" r="3"/><circle cx="741" cy="100" r="2"/></g>
+</svg></div>
 <section class="faq-section section" id="pitanja">
       <div class="wrap">
         <div class="section-heading centered">
@@ -340,7 +518,28 @@
       </div>
     </section>
 
-    <div class="winter-transition wt-globe" aria-hidden="true" data-winter-transition="10"><svg viewBox="0 0 1200 100" focusable="false"><g class="globe"><circle cx="600" cy="48" r="39"/><path d="M561 48h78M600 9c-17 18-17 60 0 78m0-78c17 18 17 60 0 78"/><path class="tree" d="m600 26-10 16h7l-11 15h9l-7 10h24l-7-10h9l-11-15h7z"/><path class="base" d="M580 91h40m-33 0 4-5h18l4 5"/></g><g class="snow"><circle cx="522" cy="25" r="2.5"/><circle cx="678" cy="33" r="3"/><circle cx="540" cy="74" r="2"/></g></svg></div>
+    <div class="winter-transition wt-globe" aria-hidden="true" data-winter-transition="10"><svg viewBox="0 0 1200 160" focusable="false">
+<defs>
+ <linearGradient id="globe-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dceefa"/><stop offset="1" stop-color="#91bad9"/></linearGradient>
+ <linearGradient id="globe-ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#fff"/><stop offset="1" stop-color="#b8d8eb"/></linearGradient>
+ <linearGradient id="globe-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1bd"/><stop offset=".45" stop-color="#e1bd77"/><stop offset="1" stop-color="#a97838"/></linearGradient>
+ <radialGradient id="globe-glow"><stop stop-color="#fff8d9" stop-opacity=".9"/><stop offset="1" stop-color="#fff8d9" stop-opacity="0"/></radialGradient>
+ <filter id="globe-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="600" cy="139" rx="100" ry="10" fill="#8eabc4" opacity=".25"/>
+<g class="globe" filter="url(#globe-shadow)">
+ <circle cx="600" cy="69" r="61" fill="url(#globe-ice)" stroke="#8aafcb" stroke-width="3"/>
+ <circle cx="600" cy="69" r="53" fill="#bad7ea" opacity=".4"/>
+ <path d="M558 91q39-27 83-4 14 8 22 15H540z" fill="#fff" opacity=".85"/>
+ <path d="M554 99q46-18 91 0" fill="none" stroke="#8db4d1" stroke-width="2"/>
+ <g class="globe-tree"><path d="m600 39-16 24h11l-18 21h15l-13 16h42l-13-16h15l-18-21h11z" fill="#397969" stroke="#225a4d" stroke-width="1.8"/><path d="M599 98v9" stroke="#805d40" stroke-width="4"/></g>
+ <path d="M570 108h60l10 16h-80z" fill="url(#globe-gold)" stroke="#8a693e" stroke-width="2"/>
+ <path d="M580 116h40" stroke="#fff1c9" stroke-width="2"/>
+ <path d="M564 38q18-23 42-18" fill="none" stroke="#fff" stroke-width="7" opacity=".7" stroke-linecap="round"/>
+</g>
+<g class="snow" fill="#fff"><circle cx="561" cy="59" r="3"/><circle cx="633" cy="46" r="2.4"/><circle cx="642" cy="84" r="3"/><circle cx="578" cy="86" r="2"/><circle cx="615" cy="30" r="2"/></g>
+<path d="M491 48v15m-7-7h14m-12-5 10 10m0-10-10 10M710 64v14m-7-7h14" fill="none" stroke="url(#globe-gold)" stroke-width="2.3" stroke-linecap="round"/>
+</svg></div>
 <section class="awards-section section" id="nagrade">
       <div class="wrap">
         <div class="section-heading centered">
@@ -368,7 +567,28 @@
       </div>
     </section>
 
-    <div class="winter-transition wt-gift" aria-hidden="true" data-winter-transition="11"><svg viewBox="0 0 1200 100" focusable="false"><g class="gift"><path d="M548 42h104v43H548zM540 32h120v16H540zM594 32v53m12-53v53"/><path d="M600 32c-36-1-41-27-22-27 13 0 22 27 22 27zm0 0c36-1 41-27 22-27-13 0-22 27-22 27z"/></g><g class="twinkle"><path d="M478 34v14m-7-7h14M710 34v14m-7-7h14"/></g><g class="snow"><circle cx="520" cy="73" r="2.5"/><circle cx="685" cy="75" r="2.5"/></g></svg></div>
+    <div class="winter-transition wt-gift" aria-hidden="true" data-winter-transition="11"><svg viewBox="0 0 1200 160" focusable="false">
+<defs>
+ <linearGradient id="present-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e8d9cc"/><stop offset="1" stop-color="#a95b56"/></linearGradient>
+ <linearGradient id="present-ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#fff1db"/><stop offset="1" stop-color="#dcb978"/></linearGradient>
+ <linearGradient id="present-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1bd"/><stop offset=".45" stop-color="#e1bd77"/><stop offset="1" stop-color="#a97838"/></linearGradient>
+ <radialGradient id="present-glow"><stop stop-color="#fff8d9" stop-opacity=".9"/><stop offset="1" stop-color="#fff8d9" stop-opacity="0"/></radialGradient>
+ <filter id="present-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="600" cy="137" rx="120" ry="10" fill="#9db7cb" opacity=".22"/>
+<g class="gift" filter="url(#present-shadow)">
+ <path d="M520 55h160v77H520z" fill="#9f4145" stroke="#6f3038" stroke-width="3"/>
+ <path d="M530 62h140v62H530z" fill="#b94f51"/>
+ <path d="M515 43h170v23H515z" fill="url(#present-gold)" stroke="#8c633c" stroke-width="2.5"/>
+ <path d="M589 43h22v89h-22z" fill="#f9e4ad" stroke="#ad874c" stroke-width="1.5"/>
+ <path d="M520 78h160" stroke="#d57b6e" stroke-width="2" opacity=".6"/>
+ <path d="M600 43q-55-6-44-30 18-20 44 30 26-50 44-30 11 24-44 30z" fill="url(#present-gold)" stroke="#916b3c" stroke-width="2.5"/>
+ <path d="M600 42q-19-25-29-20m29 20q19-25 29-20" fill="none" stroke="#fff3d1" stroke-width="2.4" stroke-linecap="round"/>
+ <circle cx="600" cy="44" r="7" fill="#f9e4ad" stroke="#9b7543" stroke-width="1.5"/>
+</g>
+<g class="twinkle" fill="none" stroke="url(#present-gold)" stroke-width="2.3" stroke-linecap="round"><path d="M461 47v22m-11-11h22m-19-8 16 16m0-16-16 16M739 47v22m-11-11h22m-19-8 16 16m0-16-16 16"/></g>
+<g fill="#fff"><circle cx="486" cy="112" r="3"/><circle cx="714" cy="112" r="3"/></g>
+</svg></div>
 <section class="organizer-section section wrap" id="o-organizatoru">
       <figure class="organizer-portrait">
         <div class="organizer-photo-frame">
@@ -401,7 +621,39 @@
       </div>
     </section>
 
-    <div class="winter-transition wt-sleigh" aria-hidden="true" data-winter-transition="12"><svg viewBox="0 0 1200 100" focusable="false"><g class="flight"><path class="sleigh" d="M580 45h70l-8 15h-57l-8-15m8 20q-10 10-25 2m38-2q12 10 25 2"/><g class="deer"><path d="M690 42q-12-12-27-4l-12 10-18-2-7 6 12 5 15-3q10 12 29 6l17-6 15 4 4-4-12-8-16-4zM647 47l-5-12m4 8-10-5m10 1 6-8m-8 8-1-10m17 30 2 16m-19-17-4 15m36-16 7 14"/></g><g class="deer second"><path d="M770 47q-10-10-23-3l-10 9-15-1-6 5 10 4 13-2q8 10 24 5l14-5 12 3 4-4-10-7-13-4zM731 51l-5-10m4 7-8-4m8 1 5-7m-7 7-1-9m14 26 1 12m-16-12-3 12m30-14 5 12"/></g></g><path class="trail" d="M410 75q90-44 180-21t170-10"/></svg></div>
+    <div class="winter-transition wt-sleigh" aria-hidden="true" data-winter-transition="12"><svg viewBox="0 0 1200 160" focusable="false">
+<defs>
+ <linearGradient id="sleigh-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e8d8c8"/><stop offset="1" stop-color="#a74b4b"/></linearGradient>
+ <linearGradient id="sleigh-ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#fff0d5"/><stop offset="1" stop-color="#d2aa6d"/></linearGradient>
+ <linearGradient id="sleigh-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1bd"/><stop offset=".45" stop-color="#e1bd77"/><stop offset="1" stop-color="#a97838"/></linearGradient>
+ <radialGradient id="sleigh-glow"><stop stop-color="#fff8d9" stop-opacity=".9"/><stop offset="1" stop-color="#fff8d9" stop-opacity="0"/></radialGradient>
+ <filter id="sleigh-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path d="M265 118q220-65 444-7t225-4" fill="none" stroke="url(#sleigh-gold)" stroke-width="2.5" stroke-dasharray="3 12" opacity=".75"/>
+<g class="flight" filter="url(#sleigh-shadow)">
+ <g class="deer">
+  <g transform="translate(0 0)">
+   <path d="M735 66q-13-21-43-15l-27 17-35-3-12 12 21 8 29-8q20 19 52 6l23-12 26 9 7-9-22-15z" fill="#9c7050" stroke="#624a39" stroke-width="2.2"/>
+   <path d="M675 60q-14-28-8-39m6 32q-5-32 11-44m-9 36q12-28 35-29m-30 33q27-22 44-15" fill="none" stroke="#92704f" stroke-width="4" stroke-linecap="round"/>
+   <path d="m699 83 2 32m-30-26-8 27m71-27 12 28" stroke="#624a39" stroke-width="7" stroke-linecap="round"/>
+   <circle cx="648" cy="74" r="3" fill="#2b2621"/>
+  </g>
+  <g transform="translate(-108 13) scale(.88)">
+   <path d="M735 66q-13-21-43-15l-27 17-35-3-12 12 21 8 29-8q20 19 52 6l23-12 26 9 7-9-22-15z" fill="#b78b63" stroke="#76553e" stroke-width="2.2"/>
+   <path d="M675 60q-14-28-8-39m6 32q-5-32 11-44m-9 36q12-28 35-29m-30 33q27-22 44-15" fill="none" stroke="#9a764e" stroke-width="4" stroke-linecap="round"/>
+   <path d="m699 83 2 32m-30-26-8 27m71-27 12 28" stroke="#76553e" stroke-width="7" stroke-linecap="round"/>
+  </g>
+ </g>
+ <path d="M460 75h160l-13 38H480z" fill="#9e303d" stroke="#612b34" stroke-width="3"/>
+ <path d="M480 75q60 15 140 0l-14 38H490z" fill="#c04b4e"/>
+ <path d="M454 113q20 25 60 15m85 0q-14 19-42 12" fill="none" stroke="url(#sleigh-gold)" stroke-width="7" stroke-linecap="round"/>
+ <path d="M475 75q-12-25 10-34h90q25 5 30 34" fill="none" stroke="url(#sleigh-gold)" stroke-width="4"/>
+ <path d="M515 51h35v22h-35z" fill="#f3d79e" opacity=".85"/>
+ <path d="M560 51h27v22h-27z" fill="#f5e8c8"/>
+ <path d="M445 84q-35-21-70-5" fill="none" stroke="#c69d5e" stroke-width="2.5"/>
+</g>
+<g fill="#fff"><circle cx="375" cy="49" r="3"/><circle cx="850" cy="40" r="2.5"/><circle cx="925" cy="88" r="2.5"/><circle cx="340" cy="98" r="2"/></g>
+</svg></div>
 <section class="register-section section wrap" id="prijava">
       <div class="register-panel">
         <div class="register-snow" aria-hidden="true">✳　❄　✳</div>
@@ -492,9 +744,54 @@
       </div>
     </section>
 
-<div class="winter-transition wt-aurora" aria-hidden="true" data-winter-transition="13"><svg viewBox="0 0 1200 100" focusable="false"><path class="aurora one" d="M160 85Q320 0 480 60T800 42 1040 66"/><path class="aurora two" d="M210 89Q360 28 520 70T850 30 1100 57"/><path class="line" d="M0 92q200-14 400 0t400 0 400 0"/><g class="twinkle"><path d="M600 14v14m-7-7h14M350 34v10m-5-5h10M900 28v12m-6-6h12"/></g></svg></div>
+<div class="winter-transition wt-aurora" aria-hidden="true" data-winter-transition="13"><svg viewBox="0 0 1200 160" focusable="false">
+<defs>
+ <linearGradient id="aurora-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d6e9f7"/><stop offset="1" stop-color="#81a9ce"/></linearGradient>
+ <linearGradient id="aurora-ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#baf2dc"/><stop offset="1" stop-color="#82cdbb"/></linearGradient>
+ <linearGradient id="aurora-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1bd"/><stop offset=".45" stop-color="#e1bd77"/><stop offset="1" stop-color="#a97838"/></linearGradient>
+ <radialGradient id="aurora-glow"><stop stop-color="#fff8d9" stop-opacity=".9"/><stop offset="1" stop-color="#fff8d9" stop-opacity="0"/></radialGradient>
+ <filter id="aurora-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="600" cy="95" rx="450" ry="65" fill="url(#aurora-glow)" opacity=".48"/>
+<path class="aurora one" d="M90 118Q240 6 420 60T750 47 1110 84" fill="none" stroke="#58ae9c" stroke-width="15" stroke-linecap="round" opacity=".58"/>
+<path class="aurora two" d="M120 125Q300 35 475 83T825 54 1090 103" fill="none" stroke="#72a9dd" stroke-width="8" stroke-linecap="round" opacity=".72"/>
+<path d="M0 133 140 96l87 28 133-52 113 57 133-41 126 45 110-61 126 58 105-33 127 42v18H0Z" fill="#375e7c" opacity=".7"/>
+<path d="M0 143q175-23 355 0t355-2 490 2v17H0Z" fill="#1d405c" opacity=".88"/>
+<g fill="#fff"><circle cx="183" cy="36" r="2.6"/><circle cx="335" cy="25" r="2"/><circle cx="560" cy="31" r="2.5"/><circle cx="735" cy="20" r="2.2"/><circle cx="930" cy="41" r="2.5"/><circle cx="1080" cy="25" r="2"/></g>
+<g class="twinkle" fill="none" stroke="url(#aurora-gold)" stroke-width="2"><path d="M600 22v18m-9-9h18m-15-6 12 12m0-12-12 12M830 27v12m-6-6h12"/></g>
+<g fill="#294d69"><path d="m85 149 20-43 20 43zm8-15h24m-27 7h30M1020 150l25-52 25 52zm10-18h30m-34 9h38"/></g>
+</svg></div>
 <section class="contact-section section wrap" id="kontakt"><div class="contact-copy"><div class="section-kicker">OSTANIMO POVEZANI</div><h2>Imamo li nešto <em>za dogovoriti?</em></h2><p>Pošalji pitanje, prijedlog ili poruku organizatoru. Odgovorit ćemo ti na e-mail adresu koju ostaviš u obrascu.</p><a class="contact-direct" href="mailto:detrix233@gmail.com"><span>✉</span><span><small>DIREKTNI KONTAKT</small><strong>detrix233@gmail.com</strong></span><b>↗</b></a><div class="contact-assurance">◇ Tvoji podaci koriste se samo za odgovor na upit.</div></div><div class="contact-form-card"><div class="contact-form-top">POŠALJI PORUKU <span>✳</span></div><form id="contact-form" action="https://formsubmit.co/ajax/detrix233@gmail.com" method="POST"><input type="hidden" name="_subject" value="Upit sa stranice – Virtualna novogodišnja trka Tuzla"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" tabindex="-1" autocomplete="off" class="contact-honey" aria-hidden="true"><div class="contact-fields-row"><label class="contact-field"><span>IME I PREZIME</span><input name="name" type="text" autocomplete="name" placeholder="Kako se zoveš?" minlength="2" maxlength="90" required></label><label class="contact-field"><span>E-MAIL ADRESA</span><input name="email" type="email" autocomplete="email" placeholder="ime@email.com" maxlength="160" required></label></div><label class="contact-field"><span>TEMA PORUKE</span><input name="subject" type="text" placeholder="O čemu želiš razgovarati?" minlength="3" maxlength="120" required></label><label class="contact-field"><span>PORUKA</span><textarea name="message" rows="5" minlength="10" maxlength="4000" placeholder="Napiši svoju poruku..." required></textarea></label><label class="contact-consent"><input type="checkbox" name="privacy_consent" value="Da" required><span>Pročitao/la sam <a href="#privatnost">politiku privatnosti</a> i saglasan/na sam da se podaci koriste radi odgovora na moj upit.</span></label><button class="contact-submit" type="submit">POŠALJI PORUKU <b>↗</b></button><p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite">Obrazac šalje poruku na e-mail organizatora.</p></form></div></section>
-    <div class="winter-transition wt-cabin" aria-hidden="true" data-winter-transition="14"><svg viewBox="0 0 1200 100" focusable="false"><g class="cabin"><path d="m550 49 50-34 50 34v35H550zM539 50h122L600 9zM586 84V59h28v25m-20-17h12M566 55h14v13h-14zM620 55h14v13h-14z"/><path class="glow" d="M568 57h10v9h-10zm54 0h10v9h-10z"/></g><g class="lantern"><path d="M715 45h22v36h-22z m-4 0h30m-20-8h10m-5 0v8"/><circle cx="726" cy="62" r="7"/></g><path class="ground" d="M450 86h300"/></svg></div>
+    <div class="winter-transition wt-cabin" aria-hidden="true" data-winter-transition="14"><svg viewBox="0 0 1200 160" focusable="false">
+<defs>
+ <linearGradient id="cabin-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d8e9f6"/><stop offset="1" stop-color="#8fb5d2"/></linearGradient>
+ <linearGradient id="cabin-ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#fff2d9"/><stop offset="1" stop-color="#d6b274"/></linearGradient>
+ <linearGradient id="cabin-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1bd"/><stop offset=".45" stop-color="#e1bd77"/><stop offset="1" stop-color="#a97838"/></linearGradient>
+ <radialGradient id="cabin-glow"><stop stop-color="#fff8d9" stop-opacity=".9"/><stop offset="1" stop-color="#fff8d9" stop-opacity="0"/></radialGradient>
+ <filter id="cabin-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path d="M370 137q230-31 460 0" fill="none" stroke="#a8c9df" stroke-width="3"/>
+<g class="cabin" filter="url(#cabin-shadow)">
+ <path d="m515 70 85-60 85 60v68H515z" fill="#7d9eb4" stroke="#496a80" stroke-width="3"/>
+ <path d="M495 72 600 0 705 72" fill="none" stroke="#5c788c" stroke-width="13" stroke-linejoin="round"/>
+ <path d="M502 67 600 6 698 67" fill="none" stroke="#f7fcff" stroke-width="8" stroke-linecap="round" opacity=".95"/>
+ <path d="M531 74h138v64H531z" fill="#a9c8d9"/>
+ <path d="M570 138V91h60v47" fill="#5c7485" stroke="#456276" stroke-width="2"/>
+ <path d="M579 101h42v37h-42z" fill="#e8b96b"/>
+ <path d="M540 84h24v29h-24zM636 84h24v29h-24z" fill="#f4cf8e" stroke="#66879c" stroke-width="2"/>
+ <path class="glow" d="M544 89h16v20h-16zM640 89h16v20h-16z" fill="#ffe4a6"/>
+ <path d="M579 72q22-10 42 0" fill="none" stroke="#f4faff" stroke-width="4" stroke-linecap="round"/>
+ <path d="M653 13h22V0" fill="none" stroke="#496a80" stroke-width="8" stroke-linecap="round"/>
+</g>
+<g class="lantern" filter="url(#cabin-shadow)">
+ <path d="M755 88h28v43h-28z" fill="url(#cabin-gold)" stroke="#8b693f" stroke-width="2"/>
+ <path d="M751 88h36m-22-9h9m-5 0v9" stroke="#8b693f" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <path d="M761 96h16v25h-16z" fill="#fff0b8" opacity=".8"/>
+ <path d="M769 121v10" stroke="#8b693f" stroke-width="3"/>
+</g>
+<g fill="#3e7969"><path d="m430 138 23-57 23 57zm8-19h30m-34 9h38M700 139l25-62 25 62zm9-22h32m-36 11h40"/></g>
+<g fill="#fff"><circle cx="475" cy="41" r="2.5"/><circle cx="740" cy="30" r="2.5"/><circle cx="795" cy="57" r="2"/></g>
+</svg></div>
 <section class="privacy-section section" id="privatnost">
       <div class="wrap privacy-inner">
         <div class="section-heading">
@@ -520,7 +817,23 @@
     <span aria-hidden="true">↑</span>
   </button>
 
-  <div class="winter-transition wt-night" aria-hidden="true" data-winter-transition="15"><svg viewBox="0 0 1200 100" focusable="false"><path class="moon" d="M640 15a34 34 0 1 0 34 54 27 27 0 0 1-34-54z"/><g class="twinkle"><path d="M500 28v14m-7-7h14M740 25v12m-6-6h12M815 62v10m-5-5h10M410 65v12m-6-6h12"/></g><g class="snow"><circle cx="570" cy="23" r="2"/><circle cx="705" cy="79" r="2.5"/><circle cx="870" cy="37" r="2"/></g><path class="hill" d="M0 88q180-32 360 0t360 0 360 0 360 0v12H0z"/></svg></div>
+  <div class="winter-transition wt-night" aria-hidden="true" data-winter-transition="15"><svg viewBox="0 0 1200 160" focusable="false">
+<defs>
+ <linearGradient id="night-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dbe8f3"/><stop offset="1" stop-color="#819fbd"/></linearGradient>
+ <linearGradient id="night-ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#fff1cf"/><stop offset="1" stop-color="#d0deeb"/></linearGradient>
+ <linearGradient id="night-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1bd"/><stop offset=".45" stop-color="#e1bd77"/><stop offset="1" stop-color="#a97838"/></linearGradient>
+ <radialGradient id="night-glow"><stop stop-color="#fff8d9" stop-opacity=".9"/><stop offset="1" stop-color="#fff8d9" stop-opacity="0"/></radialGradient>
+ <filter id="night-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="790" cy="63" rx="140" ry="70" fill="url(#night-glow)" opacity=".66"/>
+<path class="moon" d="M790 22a43 43 0 1 0 42 70 35 35 0 0 1-42-70z" fill="url(#night-gold)" stroke="#b18e56" stroke-width="2"/>
+<g class="twinkle" fill="none" stroke="url(#night-gold)" stroke-width="2.5" stroke-linecap="round"><path d="M510 30v23m-11-11h22m-19-8 16 16m0-16-16 16M950 28v17m-8-8h16m-14-6 12 12M1040 78v14m-7-7h14"/></g>
+<g fill="#fff"><circle cx="405" cy="48" r="3"/><circle cx="460" cy="84" r="2"/><circle cx="650" cy="33" r="2.5"/><circle cx="900" cy="109" r="2.3"/><circle cx="1095" cy="36" r="2.4"/></g>
+<path d="M0 130q180-39 360 0t360 0 360 0 360 0v30H0Z" fill="#7c9fbc" opacity=".55"/>
+<path d="M0 145q220-33 420 0t390-2 390 2v15H0Z" fill="#d9e9f5"/>
+<g fill="#52798f"><path d="m110 147 23-58 23 58zm8-20h30m-33 9h36M240 148l18-44 18 44zm-2-14h40m740 13 25-65 25 65zm9-22h32m-36 11h40M1080 148l19-48 19 48zm-4-16h46"/></g>
+<path d="M0 148q200-10 400 0t400 0 400 0" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/>
+</svg></div>
 <footer class="site-footer">
     <div class="footer-main wrap">
       <div class="footer-brand-block">

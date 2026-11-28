@@ -1909,3 +1909,59 @@ html[data-theme="dark"] .winter-transition .hill{fill:rgba(100,149,187,.24)}
   .winter-transition.is-active svg { opacity: 1; transform: none; animation: none !important; }
   .winter-transition * { animation: none !important; transition: none !important; }
 }
+
+
+/* PREMIUM WINTER ARTWORK — richer layered SVG scenes, soft light and jewel-toned accents. */
+.winter-transition {
+  height: 126px;
+  margin: -74px auto -66px;
+  filter: drop-shadow(0 9px 14px rgba(40,77,108,.07));
+}
+.winter-transition svg { overflow: visible; }
+.winter-transition .fill,
+.winter-transition .mountain,
+.winter-transition .cloud,
+.winter-transition .deer,
+.winter-transition .sign,
+.winter-transition .branches,
+.winter-transition .clock,
+.winter-transition .globe,
+.winter-transition .gift,
+.winter-transition .flight,
+.winter-transition .cabin {
+  transform-box: fill-box;
+}
+.winter-transition .snow { filter: drop-shadow(0 0 4px rgba(255,255,255,.82)); }
+.winter-transition .gold,
+.winter-transition .goldline,
+.winter-transition .twinkle { filter: drop-shadow(0 0 5px rgba(230,190,118,.55)); }
+.winter-transition .cloud { filter: drop-shadow(0 7px 8px rgba(91,127,157,.12)); }
+.winter-transition .moon { filter: drop-shadow(0 0 12px rgba(242,207,136,.5)); }
+.winter-transition .aurora { filter: drop-shadow(0 0 10px rgba(106,201,177,.4)); }
+.winter-transition .sign { transform-box: fill-box; }
+.winter-transition .gift { transform-box: fill-box; }
+.winter-transition .clock { transform-box: fill-box; }
+.winter-transition .globe { transform-box: fill-box; }
+.winter-transition .deer { transform-box: fill-box; }
+.winter-transition .flight { transform-box: fill-box; }
+.winter-transition .cabin { transform-box: fill-box; }
+
+html[data-theme="dark"] .winter-transition {
+  filter: drop-shadow(0 10px 16px rgba(0,0,0,.2));
+}
+html[data-theme="dark"] .winter-transition .snow { filter: drop-shadow(0 0 5px rgba(174,215,247,.55)); }
+html[data-theme="dark"] .winter-transition .cloud { filter: drop-shadow(0 7px 10px rgba(0,0,0,.2)); }
+html[data-theme="dark"] .winter-transition .moon,
+html[data-theme="dark"] .winter-transition .gold,
+html[data-theme="dark"] .winter-transition .goldline { filter: drop-shadow(0 0 7px rgba(232,196,119,.38)); }
+
+@media (max-width: 760px) {
+  .winter-transition { height: 92px; margin-top: -54px; margin-bottom: -48px; }
+}
+@media (max-width: 420px) {
+  .winter-transition { height: 76px; margin-top: -45px; margin-bottom: -40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .winter-transition { filter: none; }
+  .winter-transition svg { transform: none !important; }
+}
