@@ -2032,3 +2032,76 @@ html[data-theme="dark"] .winter-transition .snow { filter: drop-shadow(0 0 5px r
 @media (prefers-reduced-motion: reduce) {
   .winter-transition::before { filter: none; }
 }
+
+
+/* HERO REGISTRATION CTA — refined finish for both display themes. */
+.hero-actions .button-gold {
+  min-height: 56px;
+  padding: 9px 10px 9px 23px;
+  gap: 18px;
+  border: 1px solid rgba(255, 244, 215, .82);
+  border-radius: 999px;
+  background: linear-gradient(112deg, #fff3d2 0%, #ecd09a 48%, #d4ad69 100%);
+  color: #17263a;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .025em;
+  box-shadow:
+    0 12px 30px rgba(4, 15, 29, .28),
+    0 4px 14px rgba(205, 166, 99, .24),
+    inset 0 1px 0 rgba(255, 255, 255, .9),
+    inset 0 -1px 0 rgba(139, 99, 42, .18);
+  transition: transform .24s ease, box-shadow .24s ease, filter .24s ease;
+}
+.hero-actions .button-gold > span {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #243b57, #10233b);
+  color: #f4d99f;
+  font-size: 18px;
+  line-height: 1;
+  box-shadow: 0 3px 9px rgba(13, 31, 52, .22), inset 0 1px 0 rgba(255,255,255,.12);
+  transition: transform .24s ease, background .24s ease;
+}
+.hero-actions .button-gold:hover {
+  transform: translateY(-3px);
+  filter: saturate(1.06) brightness(1.025);
+  box-shadow:
+    0 17px 36px rgba(4, 15, 29, .34),
+    0 7px 20px rgba(205, 166, 99, .3),
+    inset 0 1px 0 rgba(255, 255, 255, .95);
+}
+.hero-actions .button-gold:hover > span {
+  transform: translateX(2px);
+  background: linear-gradient(145deg, #304b69, #172d49);
+}
+.hero-actions .button-gold:focus-visible {
+  outline: 3px solid rgba(255, 239, 199, .95);
+  outline-offset: 4px;
+}
+html[data-theme="dark"] .hero-actions .button-gold {
+  border-color: rgba(255, 235, 191, .9);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, .38),
+    0 4px 18px rgba(220, 180, 105, .25),
+    inset 0 1px 0 rgba(255, 255, 255, .92),
+    inset 0 -1px 0 rgba(139, 99, 42, .2);
+}
+html[data-theme="dark"] .hero-actions .button-gold:hover {
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, .46),
+    0 7px 22px rgba(220, 180, 105, .32),
+    inset 0 1px 0 rgba(255, 255, 255, .96);
+}
+@media (max-width: 700px) {
+  .hero-actions .button-gold { min-height: 54px; padding-left: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-actions .button-gold,
+  .hero-actions .button-gold > span { transition: none; }
+}
