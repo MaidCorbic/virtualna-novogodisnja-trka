@@ -2504,3 +2504,31 @@ html[data-theme="dark"] .steps-assurance a { border-color: rgba(211,181,124,.32)
   .steps-section .step-card,
   .steps-assurance a { transition: none; }
 }
+
+
+/* Premium participant journey: review steps and private status legend. */
+.activity-review-guide,.participant-status-legend{position:relative;margin:22px 0;padding:clamp(20px,2.8vw,30px);overflow:hidden;border:1px solid rgba(190,161,108,.3);border-radius:20px;background:radial-gradient(ellipse at 100% 0%,rgba(225,205,166,.22),transparent 48%),linear-gradient(145deg,#fbfcfd 0%,#f0f4f8 100%);box-shadow:0 14px 36px rgba(22,42,65,.055)}
+.activity-review-heading,.status-legend-heading{max-width:680px;margin-bottom:20px}
+.activity-review-heading h3,.status-legend-heading h3{margin:7px 0;color:#1b3048;font:700 clamp(19px,2.2vw,25px)/1.2 "Sora",sans-serif;letter-spacing:-.035em}
+.activity-review-heading>p,.status-legend-heading>p{margin:0;color:#647589;font-size:12px;line-height:1.75}
+.activity-review-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.activity-review-steps article{display:flex;gap:11px;align-items:flex-start;min-width:0;padding:15px 13px;border:1px solid rgba(176,192,207,.34);border-radius:14px;background:rgba(255,255,255,.78)}
+.review-step-number{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:10px;background:linear-gradient(145deg,#f4e8cc,#e7d4ad);color:#87632e;font:800 10px/1 "Sora",sans-serif}
+.activity-review-steps strong,.status-legend-grid strong{display:block;margin:2px 0 5px;color:#253b51;font-size:12px;line-height:1.4}
+.activity-review-steps p,.status-legend-grid p{margin:0;color:#68798b;font-size:11px;line-height:1.7}
+.activity-review-note{display:flex;gap:9px;align-items:flex-start;margin:16px 0 0;padding:12px 14px;border-radius:12px;background:rgba(224,205,166,.2);color:#6b5735;font-size:11px;line-height:1.65}
+.activity-review-note span{color:#a47b3d}
+.status-legend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.status-legend-grid article{display:flex;align-items:flex-start;gap:11px;padding:12px 13px;border:1px solid rgba(176,192,207,.3);border-radius:12px;background:rgba(255,255,255,.72)}
+.status-dot{flex:0 0 9px;width:9px;height:9px;margin:5px 0 0;border-radius:50%;box-shadow:0 0 0 4px rgba(120,140,160,.1)}
+.status-pending{background:#c28b35}.status-approved{background:#3f9b72}.status-rejected{background:#c45c5c}.status-active{background:#4f8fc4}.status-completed{background:#9873b8}
+.status-privacy-note{margin:14px 0 0;padding-top:13px;border-top:1px solid rgba(176,192,207,.28);color:#6a7a8b;font-size:10px;line-height:1.7}
+html[data-theme="dark"] .activity-review-guide,html[data-theme="dark"] .participant-status-legend{border-color:rgba(211,181,124,.22);background:radial-gradient(ellipse at 100% 0%,rgba(195,157,91,.1),transparent 48%),linear-gradient(145deg,#192b40,#14243a);box-shadow:0 14px 36px rgba(0,0,0,.14)}
+html[data-theme="dark"] .activity-review-heading h3,html[data-theme="dark"] .status-legend-heading h3,html[data-theme="dark"] .activity-review-steps strong,html[data-theme="dark"] .status-legend-grid strong{color:#edf4fa}
+html[data-theme="dark"] .activity-review-heading>p,html[data-theme="dark"] .status-legend-heading>p,html[data-theme="dark"] .activity-review-steps p,html[data-theme="dark"] .status-legend-grid p,html[data-theme="dark"] .status-privacy-note{color:#b7c8d8}
+html[data-theme="dark"] .activity-review-steps article,html[data-theme="dark"] .status-legend-grid article{border-color:rgba(151,183,207,.18);background:rgba(255,255,255,.045)}
+html[data-theme="dark"] .activity-review-note{background:rgba(211,181,124,.1);color:#e5d2aa}
+html[data-theme="dark"] .status-privacy-note{border-color:rgba(151,183,207,.18)}
+@media(max-width:900px){.activity-review-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.activity-review-guide,.participant-status-legend{padding:18px 15px;border-radius:16px}.activity-review-steps,.status-legend-grid{grid-template-columns:1fr}.activity-review-steps article{padding:12px}.activity-review-heading,.status-legend-heading{margin-bottom:15px}}
+@media(prefers-reduced-motion:reduce){.activity-review-guide,.participant-status-legend{scroll-behavior:auto}}
