@@ -3,7 +3,7 @@
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Winter preloader: deliberate short intro, progress feedback and a skip control.
+  // Winter preloader: short branded intro with an animated snowflake fill.
   const preloader = document.querySelector("#winter-preloader");
   if (preloader) {
     const fillRect = preloader.querySelector("#preloader-flake-fill-rect");
