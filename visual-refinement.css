@@ -1646,3 +1646,88 @@ textarea {
     font-size: 40px;
   }
 }
+
+
+/* UNIQUE WINTER TRANSITIONS — a different illustrated scene between every major section. */
+.intro-section::after,.community-section::after,.steps-section::after,.activities-section::after,
+.rules-section::after,.dates-section::after,.faq-section::after,.awards-section::after,
+.organizer-section::after,.register-section::after,.contact-section::after,.privacy-section::after{
+  content:none!important;display:none!important;
+}
+.winter-transition{
+  --wt-blue:#7da8c8;--wt-gold:#c7a164;
+  position:relative;z-index:4;width:min(100%,1200px);height:92px;
+  margin:-58px auto -54px;overflow:visible;pointer-events:none;isolation:isolate;
+}
+.winter-transition svg{display:block;width:100%;height:100%;overflow:visible}
+.winter-transition path,.winter-transition circle,.winter-transition ellipse{vector-effect:non-scaling-stroke}
+.winter-transition .line,.winter-transition .track,.winter-transition .ground,
+.winter-transition .mountain,.winter-transition .mountain-back,.winter-transition .signpost,
+.winter-transition .sign-detail,.winter-transition .clock,.winter-transition .globe,
+.winter-transition .gift,.winter-transition .cabin,.winter-transition .lantern,
+.winter-transition .ice{fill:none;stroke:var(--wt-blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.winter-transition .fill{fill:rgba(185,211,231,.36);stroke:none}
+.winter-transition .fill.soft{fill:rgba(217,231,242,.64)}
+.winter-transition .snowline{fill:none;stroke:rgba(255,255,255,.96);stroke-width:3;stroke-linecap:round}
+.winter-transition .gold,.winter-transition .goldline,.winter-transition .twinkle,
+.winter-transition .flake{fill:none;stroke:var(--wt-gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.winter-transition .snow{fill:#fff;stroke:rgba(125,168,200,.55);stroke-width:.8}
+.winter-transition .pines{fill:rgba(82,126,155,.34);stroke:var(--wt-blue);stroke-width:1.5;stroke-linejoin:round}
+.winter-transition .deer{fill:rgba(177,137,83,.22);stroke:#9b7d56;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.winter-transition .cloud{fill:rgba(255,255,255,.76);stroke:#b7d0e4;stroke-width:1.8}
+.winter-transition .footsteps{fill:rgba(112,157,190,.32);stroke:#7da8c8;stroke-width:1.1}
+.winter-transition .sign{fill:rgba(191,157,102,.2);stroke:#ad8953;stroke-width:2.2;stroke-linejoin:round}
+.winter-transition .sign.alt{fill:rgba(167,202,226,.26);stroke:#7da8c8}
+.winter-transition .clock{stroke:#bd985d;stroke-width:2.5}
+.winter-transition .globe{stroke:#8eb4d1;stroke-width:2}
+.winter-transition .tree{fill:#6d9b88;stroke:#6d9b88;stroke-width:1}
+.winter-transition .base{stroke:#bd985d;stroke-width:2.5}
+.winter-transition .gift{fill:rgba(202,165,105,.2);stroke:#bd985d;stroke-width:2.2}
+.winter-transition .sleigh{fill:rgba(180,77,66,.14);stroke:#a66a58;stroke-width:2.5}
+.winter-transition .trail{fill:none;stroke:#c7a164;stroke-width:1.4;stroke-dasharray:3 9}
+.winter-transition .aurora{fill:none;stroke-width:9;stroke-linecap:round;opacity:.48;stroke-dasharray:130 35}
+.winter-transition .aurora.one{stroke:#91bcae}.winter-transition .aurora.two{stroke:#96b7dc;stroke-width:5;opacity:.58}
+.winter-transition .cabin{fill:rgba(174,197,213,.16);stroke:#718fa8}
+.winter-transition .glow{fill:rgba(231,194,123,.72);stroke:none}
+.winter-transition .lantern{fill:rgba(226,190,118,.18);stroke:#b38c50}
+.winter-transition .moon{fill:rgba(232,205,151,.72);stroke:#c5a66f;stroke-width:1.5}
+.winter-transition .hill{fill:rgba(86,125,157,.2);stroke:none}
+.wt-hills .fill{animation:wt-hill-drift 11s ease-in-out infinite alternate}
+.wt-starscape .twinkle,.wt-gift .twinkle,.wt-night .twinkle{animation:wt-twinkle 3.8s ease-in-out infinite alternate;transform-origin:center}
+.wt-mountains .pines{animation:wt-pine-sway 7s ease-in-out infinite alternate;transform-origin:50% 100%}
+.wt-deer .deer{animation:wt-deer-step 3.8s ease-in-out infinite;transform-origin:50% 70%}
+.wt-clouds .left{animation:wt-cloud-drift 14s ease-in-out infinite alternate}
+.wt-clouds .right{animation:wt-cloud-drift 17s ease-in-out infinite alternate-reverse}
+.wt-footprints .footsteps{animation:wt-footstep-trace 5.5s ease-in-out infinite alternate}
+.wt-signpost .sign{animation:wt-sign-sway 6s ease-in-out infinite alternate;transform-origin:590px 52px}
+.wt-branches .branches{animation:wt-branch-sway 8s ease-in-out infinite alternate;transform-origin:50% 15%}
+.wt-clock .clock{animation:wt-clock-tick 12s linear infinite;transform-origin:600px 50px}
+.wt-globe .snow{animation:wt-globe-snow 5s ease-in-out infinite alternate}
+.wt-sleigh .flight{animation:wt-sleigh-flight 8s ease-in-out infinite alternate}
+.wt-aurora .one{animation:wt-aurora-wave 12s ease-in-out infinite alternate}
+.wt-aurora .two{animation:wt-aurora-wave 15s ease-in-out infinite alternate-reverse}
+.wt-cabin .glow{animation:wt-lantern-glow 3.6s ease-in-out infinite alternate}
+@keyframes wt-hill-drift{from{transform:translateX(-4px)}to{transform:translateX(5px)}}
+@keyframes wt-twinkle{from{opacity:.48}to{opacity:1}}
+@keyframes wt-pine-sway{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}
+@keyframes wt-deer-step{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes wt-cloud-drift{from{transform:translateX(-9px)}to{transform:translateX(10px)}}
+@keyframes wt-footstep-trace{from{opacity:.5}to{opacity:1}}
+@keyframes wt-sign-sway{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}
+@keyframes wt-branch-sway{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
+@keyframes wt-clock-tick{to{transform:rotate(360deg)}}
+@keyframes wt-globe-snow{from{transform:translateY(-2px);opacity:.65}to{transform:translateY(4px);opacity:1}}
+@keyframes wt-sleigh-flight{from{transform:translate(-7px,3px)}to{transform:translate(9px,-4px)}}
+@keyframes wt-aurora-wave{from{transform:translateY(3px);opacity:.32}to{transform:translateY(-4px);opacity:.66}}
+@keyframes wt-lantern-glow{from{opacity:.55}to{opacity:1}}
+html[data-theme="dark"] .winter-transition{--wt-blue:#8eb8d8;--wt-gold:#e1bd79}
+html[data-theme="dark"] .winter-transition .fill{fill:rgba(87,127,159,.34)}
+html[data-theme="dark"] .winter-transition .fill.soft{fill:rgba(111,151,184,.26)}
+html[data-theme="dark"] .winter-transition .snowline{stroke:rgba(222,238,250,.72)}
+html[data-theme="dark"] .winter-transition .cloud{fill:rgba(163,194,218,.16);stroke:#789ab7}
+html[data-theme="dark"] .winter-transition .footsteps{fill:rgba(139,185,218,.22)}
+html[data-theme="dark"] .winter-transition .sign{fill:rgba(193,157,98,.17)}
+html[data-theme="dark"] .winter-transition .hill{fill:rgba(100,149,187,.24)}
+@media(max-width:760px){.winter-transition{height:68px;margin-top:-43px;margin-bottom:-40px}.winter-transition .right,.winter-transition .second{display:none}}
+@media(max-width:420px){.winter-transition{height:56px;margin-top:-34px;margin-bottom:-32px}}
+@media(prefers-reduced-motion:reduce){.winter-transition,.winter-transition *{animation:none!important;transition:none!important}}
