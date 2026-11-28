@@ -1,0 +1,359 @@
+import { raceSupabase } from "./supabase-client.js";
+
+const $ = (selector) => document.querySelector(selector);
+const loginPanel = $("#login-panel");
+const dashboard = $("#dashboard");
+const loginForm = $("#login-form");
+const loginMessage = $("#login-message");
+const dashboardMessage = $("#dashboard-message");
+const participantsBody = $("#participants-body");
+const activitiesBody = $("#activities-body");
+
+let currentUser = null;
+let participants = [];
+let activities = [];
+
+const labels = {
+  pending: "Na čekanju",
+  approved: "Odobreno",
+  rejected: "Odbijeno"
+};
+const activityLabels = {
+  running: "Trčanje",
+  walking: "Hodanje",
+  hiking: "Planinarenje",
+  cycling: "Biciklizam",
+  swimming: "Plivanje",
+  other: "Druga aktivnost"
+};
+
+function setMessage(node, message = "", kind = "") {
+  node.textContent = message;
+  node.className = "status-message" + (kind ? " " + kind : "");
+}
+
+function element(tag, className, value) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (value !== undefined && value !== null) node.textContent = String(value);
+  return node;
+}
+
+function cell(content, className = "") {
+  const td = element("td", className);
+  if (content instanceof Node) td.append(content);
+  else td.textContent = content ?? "—";
+  return td;
+}
+
+function statusPill(status) {
+  return element("span", "status-pill status-" + status, labels[status] || status);
+}
+
+function formatDate(value, withTime = false) {
+  if (!value) return "—";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value);
+  return new Intl.DateTimeFormat("bs-BA", withTime
+    ? { dateStyle: "medium", timeStyle: "short" }
+    : { dateStyle: "medium", timeZone: "Europe/Sarajevo" }
+  ).format(date);
+}
+
+function setDashboardVisible(visible) {
+  loginPanel.hidden = visible;
+  dashboard.hidden = !visible;
+}
+
+async function verifyAdministrator(user) {
+  const { data, error } = await raceSupabase.rpc("is_event_admin");
+  if (error) throw error;
+  if (data !== true) throw new Error("Ovaj korisnički račun nema administratorske ovlasti za događaj.");
+  currentUser = user;
+  $("#admin-identity").textContent = user.email || "Prijavljeni administrator";
+  setDashboardVisible(true);
+  await loadDashboard();
+}
+
+async function loadDashboard() {
+  setMessage(dashboardMessage, "Učitavanje podataka…");
+  const [participantsResult, activitiesResult] = await Promise.all([
+    raceSupabase.from("participants")
+      .select("id,participant_code,full_name,email,city,country,is_minor,guardian_name,guardian_email,registration_status,created_at")
+      .order("created_at", { ascending: false }),
+    raceSupabase.from("activity_submissions")
+      .select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,participant_note,review_status,review_note,reviewed_at,created_at")
+      .order("created_at", { ascending: false })
+  ]);
+
+  if (participantsResult.error) throw participantsResult.error;
+  if (activitiesResult.error) throw activitiesResult.error;
+
+  participants = participantsResult.data || [];
+  activities = activitiesResult.data || [];
+  renderStats();
+  renderParticipants();
+  renderActivities();
+  setMessage(dashboardMessage, "Podaci su uspješno učitani.", "success");
+}
+
+function renderStats() {
+  const pendingParticipants = participants.filter((item) => item.registration_status === "pending").length;
+  const pendingActivities = activities.filter((item) => item.review_status === "pending").length;
+  const approvedKm = activities
+    .filter((item) => item.review_status === "approved")
+    .reduce((sum, item) => sum + Number(item.distance_km || 0), 0);
+
+  $("#stat-participants").textContent = String(participants.length);
+  $("#stat-pending-participants").textContent = String(pendingParticipants);
+  $("#stat-pending-activities").textContent = String(pendingActivities);
+  $("#stat-kilometres").textContent = new Intl.NumberFormat("bs-BA", { maximumFractionDigits: 2 }).format(approvedKm);
+  $("#activity-count").textContent = activities.length + (activities.length === 1 ? " aktivnost" : " aktivnosti");
+}
+
+function renderParticipants() {
+  const query = $("#participant-search").value.trim().toLocaleLowerCase("bs");
+  const filter = $("#participant-filter").value;
+  const rows = participants.filter((item) => {
+    const matchesStatus = filter === "all" || item.registration_status === filter;
+    const haystack = [item.full_name, item.email, item.participant_code, item.city, item.country]
+      .filter(Boolean).join(" ").toLocaleLowerCase("bs");
+    return matchesStatus && haystack.includes(query);
+  });
+
+  participantsBody.replaceChildren();
+  if (!rows.length) {
+    participantsBody.append(cell("Nema učesnika koji odgovaraju odabranim kriterijima.", "empty-cell"));
+    participantsBody.lastElementChild.colSpan = 6;
+    return;
+  }
+
+  for (const participant of rows) {
+    const tr = document.createElement("tr");
+    const name = element("span", "primary-cell", participant.full_name);
+    const code = element("span", "secondary-cell", participant.participant_code);
+    name.append(code);
+    tr.append(cell(name));
+
+    const contact = document.createElement("div");
+    contact.append(
+      element("span", "primary-cell", participant.email),
+      element("span", "secondary-cell", participant.is_minor ? "Maloljetni učesnik" : "Punoljetni učesnik")
+    );
+    if (participant.is_minor && participant.guardian_name) {
+      contact.append(element("span", "secondary-cell", "Staratelj: " + participant.guardian_name));
+    }
+    tr.append(cell(contact));
+
+    const location = [participant.city, participant.country].filter(Boolean).join(", ") || "—";
+    tr.append(cell(location));
+    tr.append(cell(formatDate(participant.created_at, true)));
+    tr.append(cell(statusPill(participant.registration_status)));
+
+    const actions = element("div", "row-actions");
+    if (participant.registration_status !== "approved") {
+      actions.append(actionButton("Odobri", "approve", () => updateParticipant(participant, "approved")));
+    }
+    if (participant.registration_status !== "rejected") {
+      actions.append(actionButton("Odbij", "reject", () => updateParticipant(participant, "rejected")));
+    }
+    if (participant.registration_status !== "pending") {
+      actions.append(actionButton("Vrati na čekanje", "", () => updateParticipant(participant, "pending")));
+    }
+    tr.append(cell(actions));
+    participantsBody.append(tr);
+  }
+}
+
+function actionButton(label, kind, handler) {
+  const button = element("button", "action-button" + (kind ? " " + kind : ""), label);
+  button.type = "button";
+  button.addEventListener("click", handler);
+  return button;
+}
+
+async function updateParticipant(participant, nextStatus) {
+  const verb = nextStatus === "approved" ? "odobriti" : nextStatus === "rejected" ? "odbiti" : "vratiti na čekanje";
+  if (!window.confirm("Želiš li " + verb + " prijavu učesnika " + participant.full_name + "?")) return;
+
+  const buttons = [...participantsBody.querySelectorAll("button")];
+  buttons.forEach((button) => { button.disabled = true; });
+  setMessage(dashboardMessage, "Čuvanje odluke…");
+  const { error } = await raceSupabase.from("participants")
+    .update({ registration_status: nextStatus })
+    .eq("id", participant.id);
+  if (error) {
+    setMessage(dashboardMessage, "Promjena nije sačuvana: " + error.message, "error");
+    buttons.forEach((button) => { button.disabled = false; });
+    return;
+  }
+  await loadDashboard();
+}
+
+function renderActivities() {
+  const query = $("#activity-search").value.trim().toLocaleLowerCase("bs");
+  const filter = $("#activity-filter").value;
+  const participantById = new Map(participants.map((item) => [item.id, item]));
+  const rows = activities.filter((activity) => {
+    const participant = participantById.get(activity.participant_id);
+    const haystack = [
+      participant?.full_name, participant?.participant_code,
+      activityLabels[activity.activity_type], activity.participant_note
+    ].filter(Boolean).join(" ").toLocaleLowerCase("bs");
+    return (filter === "all" || activity.review_status === filter) && haystack.includes(query);
+  });
+
+  activitiesBody.replaceChildren();
+  if (!rows.length) {
+    activitiesBody.append(cell("Nema aktivnosti koje odgovaraju odabranim kriterijima.", "empty-cell"));
+    activitiesBody.lastElementChild.colSpan = 6;
+    return;
+  }
+
+  for (const activity of rows) {
+    const participant = participantById.get(activity.participant_id);
+    const tr = document.createElement("tr");
+    const person = document.createElement("div");
+    person.append(
+      element("span", "primary-cell", participant?.full_name || "Nepoznat učesnik"),
+      element("span", "secondary-cell", participant?.participant_code || "")
+    );
+    tr.append(cell(person));
+
+    const type = document.createElement("div");
+    type.append(
+      element("span", "primary-cell", activityLabels[activity.activity_type] || activity.activity_type),
+      element("span", "secondary-cell", activity.participant_note || "")
+    );
+    tr.append(cell(type));
+    tr.append(cell(formatDate(activity.activity_date)));
+    tr.append(cell(new Intl.NumberFormat("bs-BA", { maximumFractionDigits: 2 }).format(Number(activity.distance_km)) + " km"));
+
+    const proofCell = document.createElement("td");
+    const proofButton = actionButton("Pripremi link dokaza", "", () => createProofLink(activity, proofCell, proofButton));
+    proofCell.append(proofButton);
+    tr.append(proofCell);
+
+    const review = document.createElement("div");
+    review.append(statusPill(activity.review_status));
+    if (activity.review_note) review.append(element("span", "secondary-cell", "Napomena: " + activity.review_note));
+    const actions = element("div", "row-actions");
+    if (activity.review_status !== "approved") {
+      actions.append(actionButton("Odobri", "approve", () => reviewActivity(activity, "approved")));
+    }
+    if (activity.review_status !== "rejected") {
+      actions.append(actionButton("Odbij", "reject", () => reviewActivity(activity, "rejected")));
+    }
+    review.append(actions);
+    tr.append(cell(review));
+    activitiesBody.append(tr);
+  }
+}
+
+async function createProofLink(activity, targetCell, button) {
+  button.disabled = true;
+  button.textContent = "Priprema…";
+  const { data, error } = await raceSupabase.storage
+    .from("activity-proofs")
+    .createSignedUrl(activity.proof_object_path, 300);
+  if (error || !data?.signedUrl) {
+    setMessage(dashboardMessage, "Dokaz nije moguće otvoriti: " + (error?.message || "nepoznata greška"), "error");
+    button.disabled = false;
+    button.textContent = "Pokušaj ponovo";
+    return;
+  }
+  const link = element("a", "proof-link", "Otvori dokaz (link vrijedi 5 min)");
+  link.href = data.signedUrl;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  targetCell.replaceChildren(link);
+}
+
+async function reviewActivity(activity, nextStatus) {
+  const verb = nextStatus === "approved" ? "odobriti" : "odbiti";
+  if (!window.confirm("Želiš li " + verb + " ovu aktivnost (" + activity.distance_km + " km)?")) return;
+  const reviewNote = window.prompt("Napomena organizatora (opcionalno):", activity.review_note || "");
+  if (reviewNote === null) return;
+  if (reviewNote.length > 500) {
+    setMessage(dashboardMessage, "Napomena može imati najviše 500 znakova.", "error");
+    return;
+  }
+
+  setMessage(dashboardMessage, "Čuvanje odluke o aktivnosti…");
+  const { error } = await raceSupabase.from("activity_submissions")
+    .update({
+      review_status: nextStatus,
+      reviewed_by: currentUser.id,
+      reviewed_at: new Date().toISOString(),
+      review_note: reviewNote.trim() || null
+    })
+    .eq("id", activity.id);
+  if (error) {
+    setMessage(dashboardMessage, "Promjena nije sačuvana: " + error.message, "error");
+    return;
+  }
+  await loadDashboard();
+}
+
+loginForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = $("#login-button");
+  button.disabled = true;
+  setMessage(loginMessage, "Provjera pristupa…");
+  const formData = new FormData(loginForm);
+  const { data, error } = await raceSupabase.auth.signInWithPassword({
+    email: String(formData.get("email") || "").trim(),
+    password: String(formData.get("password") || "")
+  });
+  if (error) {
+    setMessage(loginMessage, "Prijava nije uspjela. Provjeri e-mail i lozinku.", "error");
+    button.disabled = false;
+    return;
+  }
+  try {
+    await verifyAdministrator(data.user);
+    setMessage(loginMessage, "");
+  } catch (adminError) {
+    await raceSupabase.auth.signOut();
+    setMessage(loginMessage, adminError.message || "Ovaj račun nema administratorski pristup.", "error");
+    button.disabled = false;
+  }
+});
+
+$("#logout-button").addEventListener("click", async () => {
+  await raceSupabase.auth.signOut();
+  currentUser = null;
+  participants = [];
+  activities = [];
+  setDashboardVisible(false);
+  loginForm.reset();
+  setMessage(loginMessage, "Uspješno si odjavljen.", "success");
+});
+
+$("#refresh-button").addEventListener("click", async () => {
+  try { await loadDashboard(); }
+  catch (error) { setMessage(dashboardMessage, "Podaci nisu učitani: " + error.message, "error"); }
+});
+
+$("#participant-search").addEventListener("input", renderParticipants);
+$("#participant-filter").addEventListener("change", renderParticipants);
+$("#activity-search").addEventListener("input", renderActivities);
+$("#activity-filter").addEventListener("change", renderActivities);
+
+raceSupabase.auth.getSession().then(async ({ data, error }) => {
+  if (error || !data.session?.user) return;
+  try {
+    await verifyAdministrator(data.session.user);
+  } catch (adminError) {
+    await raceSupabase.auth.signOut();
+    setDashboardVisible(false);
+    setMessage(loginMessage, adminError.message || "Ovaj račun nema administratorski pristup.", "error");
+  }
+});
+
+raceSupabase.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_OUT") {
+    currentUser = null;
+    setDashboardVisible(false);
+  }
+});
