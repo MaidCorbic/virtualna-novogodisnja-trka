@@ -5,6 +5,7 @@ import { raceSupabase } from "./supabase-client.js";
 // have been reviewed and the organiser explicitly authorises collection.
 const REGISTRATION_ENABLED = false;
 
+const t = (value) => window.raceTranslate ? window.raceTranslate(value) : value;
 const form = document.querySelector("#registration-form");
 if (form) {
   const fieldset = form.querySelector("fieldset");
@@ -29,10 +30,10 @@ if (form) {
 
   if (REGISTRATION_ENABLED) {
     fieldset.disabled = false;
-    status.textContent = "Prijave su otvorene. Popuni sva obavezna polja.";
+    status.textContent = t("Prijave su otvorene. Popuni sva obavezna polja.");
   } else {
     fieldset.disabled = true;
-    status.textContent = "Prijave još nisu aktivirane. Podaci se ne prikupljaju.";
+    status.textContent = t("Prijave još nisu aktivirane. Podaci se ne prikupljaju.");
   }
 
   form.addEventListener("submit", async (event) => {
@@ -43,7 +44,7 @@ if (form) {
     const isMinor = values.get("is_minor") === "on";
     const button = form.querySelector('button[type="submit"]');
     button.disabled = true;
-    status.textContent = "Obrađujemo prijavu…";
+    status.textContent = t("Obrađujemo prijavu…");
 
     try {
       const { data, error } = await raceSupabase.functions.invoke("register-participant", {
@@ -64,32 +65,32 @@ if (form) {
 
       const registration = Array.isArray(data) ? data[0] : data;
       if (!registration?.participant_code || !registration?.access_token) {
-        throw new Error("Sistem nije vratio potvrdu prijave. Obrati se organizatoru.");
+        throw new Error(t("Sistem nije vratio potvrdu prijave. Obrati se organizatoru."));
       }
 
       form.hidden = true;
       result.hidden = false;
       result.innerHTML = "";
       const heading = document.createElement("h3");
-      heading.textContent = "Prijava je zaprimljena";
+      heading.textContent = t("Prijava je zaprimljena");
       const code = document.createElement("p");
-      code.textContent = "Tvoj jedinstveni kod: " + registration.participant_code;
+      code.textContent = t("Tvoj jedinstveni kod: ") + registration.participant_code;
       const token = document.createElement("p");
-      token.textContent = "Pristupni token: " + registration.access_token;
+      token.textContent = t("Pristupni token: ") + registration.access_token;
       const warning = document.createElement("p");
-      warning.textContent = "Sačuvaj kod i token na sigurnom mjestu. Token se prikazuje samo jednom i organizator ga ne može ponovo prikazati.";
+      warning.textContent = t("Sačuvaj kod i token na sigurnom mjestu. Token se prikazuje samo jednom i organizator ga ne može ponovo prikazati.");
       const copy = document.createElement("button");
       copy.type = "button";
-      copy.textContent = "Kopiraj kod i token";
+      copy.textContent = t("Kopiraj kod i token");
       copy.addEventListener("click", async () => {
         await navigator.clipboard.writeText(
           "Kod: " + registration.participant_code + "\nToken: " + registration.access_token
         );
-        copy.textContent = "Kopirano";
+        copy.textContent = t("Kopirano");
       });
       result.append(heading, code, token, warning, copy);
     } catch (error) {
-      status.textContent = error?.message || "Prijavu trenutno nije moguće obraditi. Pokušaj ponovo.";
+      status.textContent = error?.message || t("Prijavu trenutno nije moguće obraditi. Pokušaj ponovo.");
       button.disabled = false;
     }
   });
