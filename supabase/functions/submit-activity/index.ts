@@ -60,17 +60,16 @@ Deno.serve(async (req) => {
     if (!["running","walking","hiking","cycling","swimming","other"].includes(type)) {
       return json(400, { error: "Odabrana vrsta aktivnosti nije podržana." });
     }
-    if (!Number.isFinite(distance) || distance < 4 || distance > 1000) {
-      return json(400, { error: "Minimalna udaljenost za prijavu je 4 km." });
+    if (!Number.isFinite(distance) || distance < 0.01 || distance > 1000) {
+      return json(400, { error: "Udaljenost pojedinačne aktivnosti mora biti veća od 0 km i najviše 1.000 km." });
     }
-    if (!/^202[6-7]-\d{2}-\d{2}$/.test(date)) return json(400, { error: "Datum aktivnosti nije ispravan." });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return json(400, { error: "Datum aktivnosti nije ispravan." });
+    const parsedDate = new Date(`${date}T00:00:00.000Z`);
+    if (!Number.isFinite(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) {
+      return json(400, { error: "Datum aktivnosti nije ispravan." });
+    }
     const today = localSarajevoDate();
     if (today < "2026-12-15" || today > "2027-01-15") return json(403, { error: "Period dostave aktivnosti nije otvoren." });
-    if (date < "2026-12-15" || date > "2027-01-15" || date > today) {
-      return json(400, { error: "Aktivnost mora biti iz perioda 15.12.2026–15.01.2027 i ne može biti iz budućnosti." });
-    }
-    const deadline = date <= "2027-01-03" ? "2027-01-03" : "2027-01-15";
-    if (today > deadline) return json(403, { error: "Rok za dostavu dokaza za odabrani period je istekao." });
     if (note.length > 500) return json(400, { error: "Napomena može sadržavati najviše 500 znakova." });
     if (!(proof instanceof File) || proof.size < 1 || proof.size > 10 * 1024 * 1024) {
       return json(400, { error: "Dodaj dokaz u dozvoljenom formatu, veličine do 10 MB." });
@@ -83,7 +82,7 @@ Deno.serve(async (req) => {
     const admin = createClient(supabaseUrl, serviceKey, {
       auth: { persistSession: false, autoRefreshToken: false }
     });
-    const { data: verified, error: verifyError } = await admin.rpc("verify_participant_for_activity", {
+    const { data: verified, error: verifyError } = await admin.rpc("verify_participant_for_activity_v2", {
       p_participant_code: code,
       p_access_token: token
     });
@@ -95,6 +94,25 @@ Deno.serve(async (req) => {
     if (!participant?.participant_id) return json(401, { error: "Kod ili pristupni token nisu ispravni." });
     if (participant.registration_status !== "approved") {
       return json(403, { error: "Prijava mora biti odobrena prije dostave aktivnosti." });
+    }
+    const registrationDate = String(participant.registration_date || "");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(registrationDate) ||
+        registrationDate < "2026-12-01" || registrationDate > "2027-01-15") {
+      return json(403, { error: "Datum registracije nije u dozvoljenom periodu događaja." });
+    }
+    const mainPeriod = registrationDate <= "2027-01-03";
+    const activityStart = mainPeriod ? "2026-12-15" : "2027-01-04";
+    const activityDeadline = mainPeriod ? "2027-01-03" : "2027-01-15";
+    if (date < activityStart || date > activityDeadline) {
+      return json(400, { error: mainPeriod
+        ? "Za tvoju prijavu priznaju se aktivnosti od 15.12.2026. do 03.01.2027."
+        : "Za tvoju prijavu priznaju se aktivnosti od 04.01.2027. do 15.01.2027." });
+    }
+    if (today < activityStart || today > activityDeadline) {
+      return json(403, { error: "Rok za dostavu aktivnosti koji važi za tvoju prijavu nije otvoren ili je istekao." });
+    }
+    if (date > today) {
+      return json(400, { error: "Datum aktivnosti ne može biti u budućnosti." });
     }
 
     const extension = ({ "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp", "application/pdf":"pdf" } as Record<string,string>)[proof.type];
