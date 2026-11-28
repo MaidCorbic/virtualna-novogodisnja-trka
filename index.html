@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css?v=20261128-24">
-  <link rel="stylesheet" href="./visual-refinement.css?v=20261128-20">
+  <link rel="stylesheet" href="./visual-refinement.css?v=20261128-21">
 </head>
 <body>
   <div class="winter-preloader" id="winter-preloader" role="status" aria-label="Priprema stranice">
@@ -867,15 +867,13 @@
           <div class="participant-status-result" id="participant-status-result" hidden aria-live="polite"></div>
 
           <div class="participant-status-legend" aria-label="Objašnjenje statusa prijave">
-            <div class="status-legend-heading"><span class="section-kicker">MALI VODIČ</span><h3>Šta znače statusi?</h3><p>Status ti pomaže da znaš u kojoj je fazi tvoja prijava i izazov.</p></div>
+            <div class="status-legend-heading"><span class="section-kicker">MALI VODIČ</span><h3>Šta znače statusi prijave?</h3><p>Ovdje se prikazuje status tvoje registracije. Napredak aktivnosti i kilometri prikazani su odvojeno u rezultatu provjere.</p></div>
             <div class="status-legend-grid">
-              <article><span class="status-dot status-pending"></span><div><strong>Na čekanju</strong><p>Prijava je zaprimljena i čeka pregled.</p></div></article>
-              <article><span class="status-dot status-approved"></span><div><strong>Odobrena</strong><p>Prijava je prihvaćena i možeš učestvovati prema dodijeljenom roku.</p></div></article>
+              <article><span class="status-dot status-pending"></span><div><strong>Na čekanju</strong><p>Prijava je zaprimljena i čeka pregled organizatora.</p></div></article>
+              <article><span class="status-dot status-approved"></span><div><strong>Odobrena</strong><p>Prijava je prihvaćena. Možeš učestvovati u skladu s rokom koji važi za tvoju prijavu.</p></div></article>
               <article><span class="status-dot status-rejected"></span><div><strong>Odbijena</strong><p>Prijava nije prihvaćena. Ako smatraš da je došlo do greške, obrati se organizatoru.</p></div></article>
-              <article><span class="status-dot status-active"></span><div><strong>Aktivna</strong><p>Učešće je u toku i možeš evidentirati aktivnosti u važećem periodu.</p></div></article>
-              <article><span class="status-dot status-completed"></span><div><strong>Završena</strong><p>Uslov od najmanje 4 km je ispunjen kroz odobrene aktivnosti.</p></div></article>
             </div>
-            <p class="status-privacy-note">Tvoj status i detalji aktivnosti nisu javni. Za provjeru su potrebni tvoj jedinstveni kod i pristupni token.</p>
+            <p class="status-privacy-note">Status registracije nije isto što i status pojedinačne aktivnosti. Svaka poslata aktivnost zasebno čeka pregled, a kilometri se računaju tek nakon odobrenja.</p>
           </div>
         </div>
       </div>
