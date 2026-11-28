@@ -77,8 +77,8 @@
 
     const progress = Math.min(1, (now - startTime) / duration);
     const x = -12 + progress * 124;
-    const y = 19 + progress * 59 - Math.sin(Math.PI * progress) * 12;
-    const slope = (59 - 12 * Math.PI * Math.cos(Math.PI * progress)) / 124;
+    const y = 31 + progress * 53 - Math.sin(Math.PI * progress) * 10;
+    const slope = (53 - 10 * Math.PI * Math.cos(Math.PI * progress)) / 124;
     const angle = Math.atan(slope) * (180 / Math.PI);
     sled.style.left = x + "%";
     sled.style.top = y + "%";
