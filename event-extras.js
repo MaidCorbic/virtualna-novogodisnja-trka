@@ -1,5 +1,6 @@
 import { raceSupabase } from "./supabase-client.js";
 
+const t = (value) => window.raceTranslate ? window.raceTranslate(value) : value;
 const participantsNode = document.querySelector("[data-final-participants]");
 const kilometresNode = document.querySelector("[data-final-kilometres]");
 const countriesNode = document.querySelector("[data-final-countries]");
@@ -28,7 +29,7 @@ async function loadFinalResults() {
         : "Podaci uživo iz odobrenih prijava i potvrđenih aktivnosti.";
   } catch (error) {
     console.warn("Final event totals are currently unavailable.", error);
-    if (statusNode) statusNode.textContent = "Zbirna statistika trenutno nije dostupna.";
+    if (statusNode) statusNode.textContent = t("Zbirna statistika trenutno nije dostupna.");
   }
 }
 loadFinalResults();
