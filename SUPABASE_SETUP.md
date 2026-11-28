@@ -79,3 +79,16 @@ https://maidcorbic.github.io/virtualna-novogodisnja-trka/admin.html
 Prijava koristi postojeći Supabase Auth nalog. Nakon prijave, panel poziva `public.is_event_admin()` i prikazuje podatke samo ako je korisnik član `public.event_admins`. Pregled i izmjene podataka i dalje su zaštićeni RLS pravilima. Dokazi aktivnosti otvaraju se preko potpisanih linkova koji ističu nakon pet minuta. Panel ne koristi niti izlaže `service_role` ključ.
 
 Nije potrebna nova SQL migracija za administratorski panel jer koristi postojeće tabele, funkciju `is_event_admin()`, RLS politike i privatni Storage bucket iz ranijih migracija.
+
+## 8. Zaštita registracijskog endpointa (prije otvaranja prijava)
+
+Registracija se obrađuje preko Edge Function `register-participant`, a ne direktnim pozivom javnog RPC-a iz preglednika. Endpoint primjenjuje ograničenje od najviše 5 pokušaja po IP adresi u jednom satu i 3 pokušaja po e-mail adresi u jednom danu. Identifikatori se u tabeli čuvaju kao HMAC-SHA-256 sažeci; sirove IP adrese i e-mail adrese ne upisuju se u tabelu ograničenja.
+
+Prije objave endpointa:
+1. Primijeni migraciju `202611280003_registration_rate_limits.sql` u Supabase SQL Editoru.
+2. Objavi `supabase/functions/register-participant/index.ts` kao Edge Function `register-participant`.
+3. U postavkama funkcije isključi **Verify JWT** (javna registracija koristi publishable/anon ključ; funkcija sama provjerava Origin, validaciju i ograničenja).
+4. Provjeri da su serverske varijable `SUPABASE_URL` i `SUPABASE_SERVICE_ROLE_KEY` postavljene u Edge Functions secrets. Service-role ključ se ne smije unositi u GitHub niti frontend.
+5. Testiraj dozvoljen zahtjev, prekoračenje IP limita, prekoračenje email limita, dupli e-mail i pokušaj direktnog poziva `register_participant` iz anon klijenta (mora biti odbijen).
+
+Ograničenja su zaštitni sloj, a ne potpuna zaštita od botova ili distribuiranih napada. Prije javnog otvaranja razmotri CAPTCHA/Turnstile i provjeru e-maila. Migracija i funkcija ne otvaraju registraciju; `REGISTRATION_ENABLED` ostaje `false`.
