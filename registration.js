@@ -46,17 +46,19 @@ if (form) {
     status.textContent = "Obrađujemo prijavu…";
 
     try {
-      const { data, error } = await raceSupabase.rpc("register_participant", {
-        p_full_name: String(values.get("full_name") || "").trim(),
-        p_email: String(values.get("email") || "").trim(),
-        p_city: String(values.get("city") || "").trim(),
-        p_country: String(values.get("country") || "").trim(),
-        p_is_minor: isMinor,
-        p_guardian_name: isMinor ? String(values.get("guardian_name") || "").trim() : null,
-        p_guardian_email: isMinor ? String(values.get("guardian_email") || "").trim() : null,
-        p_guardian_consent: isMinor && values.get("guardian_consent") === "on",
-        p_privacy_consent: values.get("privacy_consent") === "on",
-        p_rules_consent: values.get("rules_consent") === "on"
+      const { data, error } = await raceSupabase.functions.invoke("register-participant", {
+        body: {
+          full_name: String(values.get("full_name") || "").trim(),
+          email: String(values.get("email") || "").trim(),
+          city: String(values.get("city") || "").trim(),
+          country: String(values.get("country") || "").trim(),
+          is_minor: isMinor,
+          guardian_name: isMinor ? String(values.get("guardian_name") || "").trim() : null,
+          guardian_email: isMinor ? String(values.get("guardian_email") || "").trim() : null,
+          guardian_consent: isMinor && values.get("guardian_consent") === "on",
+          privacy_consent: values.get("privacy_consent") === "on",
+          rules_consent: values.get("rules_consent") === "on"
+        }
       });
       if (error) throw error;
 
