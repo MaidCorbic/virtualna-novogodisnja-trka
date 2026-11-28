@@ -303,6 +303,10 @@
   Object.assign(translations, {
     "Sistem za sigurnu dostavu dokaza je pripremljen. Obrazac će biti omogućen posebnom objavom organizatora.":["The secure activity-evidence submission system is prepared. The form will be enabled in a separate announcement by the organiser.","Das sichere System zur Einreichung von Aktivitätsnachweisen ist vorbereitet. Das Formular wird mit einer gesonderten Mitteilung des Veranstalters freigeschaltet."]
   });
+  Object.assign(translations, {
+    "Snijeg: uključen":["Snow: on","Schnee: an"],
+    "Snijeg: isključen":["Snow: off","Schnee: aus"]
+  });
   const root = document.documentElement;
   const selector = document.querySelector("#language-select");
   const themeButton = document.querySelector("#theme-toggle");
