@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1930">
-  <script>document.documentElement.classList.add("js","is-preloading");window.setTimeout(function(){document.documentElement.classList.add("loader-timeout");document.documentElement.classList.remove("is-preloading");},5900);</script>
+  <script>document.documentElement.classList.add("js","is-preloading");window.setTimeout(function(){document.documentElement.classList.add("loader-timeout");document.documentElement.classList.remove("is-preloading");},3900);</script>
   <meta name="description" content="Prva virtualna novogodišnja trka u Tuzli. Besplatan sportski izazov za sve, uz najmanje 4 kilometra aktivnosti. Iz Tuzle, pokret za cijeli svijet.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://maidcorbic.github.io/virtualna-novogodisnja-trka/">
@@ -21,19 +21,42 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css?v=20261127-19">
-  <link rel="stylesheet" href="./visual-refinement.css?v=20261128-13">
+  <link rel="stylesheet" href="./visual-refinement.css?v=20261128-14">
 </head>
 <body>
   <div class="winter-preloader" id="winter-preloader" role="status" aria-label="Priprema stranice">
-    <div class="preloader-backdrop" aria-hidden="true"></div>
-    <div class="preloader-snow" aria-hidden="true"></div>
+    <div class="preloader-aurora" aria-hidden="true"></div>
+    <div class="preloader-snowfield" aria-hidden="true">
+      <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span>
+    </div>
     <div class="preloader-content">
-      <div class="preloader-emblem" aria-hidden="true"><img src="./assets/logo.svg" alt=""></div>
-      <p class="preloader-kicker">TUZLA · ZIMSKA PRIČA</p>
-      <h2 class="preloader-title">Zimska čarolija počinje.</h2>
-      <p class="preloader-caption" id="preloader-caption">Pripremamo stazu za novi početak.</p>
-      <div class="preloader-progress" id="preloader-progress" role="progressbar" aria-label="Učitavanje stranice" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-      <div class="preloader-status"><span class="preloader-status-dot" aria-hidden="true"></span><span id="preloader-status">Pripremamo zimsku atmosferu</span><strong id="preloader-percent">0%</strong></div>
+      <img class="preloader-logo" src="./assets/logo.svg" alt="" aria-hidden="true">
+      <p class="preloader-kicker">TUZLA · VIRTUALNA TRKA · 2026 / 2027</p>
+      <h2 class="preloader-title">Nova godina. <em>Novi pokret.</em></h2>
+      <div class="preloader-flake-wrap" aria-hidden="true">
+        <span class="preloader-flake-halo"></span>
+        <svg class="preloader-flake" viewBox="0 0 160 120" role="presentation">
+          <defs>
+            <clipPath id="preloader-flake-clip"><path d="M80 8 92 29 114 21 107 44 130 57 107 70 114 93 92 85 80 107 68 85 46 93 53 70 30 57 53 44 46 21 68 29Z"/></clipPath>
+            <linearGradient id="preloader-flake-fill" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b98a45"/><stop offset=".48" stop-color="#e5c47f"/><stop offset="1" stop-color="#fff5d9"/></linearGradient>
+            <linearGradient id="preloader-flake-edge" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#b7d5eb"/><stop offset=".52" stop-color="#fff"/><stop offset="1" stop-color="#e9d29e"/></linearGradient>
+          </defs>
+          <path class="flake-underlay" d="M80 8 92 29 114 21 107 44 130 57 107 70 114 93 92 85 80 107 68 85 46 93 53 70 30 57 53 44 46 21 68 29Z"/>
+          <rect id="preloader-flake-fill-rect" x="0" y="107" width="160" height="0" fill="url(#preloader-flake-fill)" clip-path="url(#preloader-flake-clip)"/>
+          <path class="flake-outline" d="M80 8 92 29 114 21 107 44 130 57 107 70 114 93 92 85 80 107 68 85 46 93 53 70 30 57 53 44 46 21 68 29Z"/>
+          <g class="flake-detail">
+            <path d="M80 19V96 M42 35 118 79 M42 79 118 35"/>
+            <path d="m80 30-8 9m8-9 8 9m-8 48-8-9m8 9 8-9M52 41l12 1m-12-1 4 11m40 26-12-1m12 1-4-11M52 73l12-1m-12 1 4-11m40-20-12 1m12-1-4 11"/>
+          </g>
+          <circle class="flake-core" cx="80" cy="57" r="5"/>
+        </svg>
+        <span class="preloader-orbit preloader-orbit-one"></span>
+        <span class="preloader-orbit preloader-orbit-two"></span>
+      </div>
+      <p class="preloader-tagline">Jedan izazov. Tvoj način. Tvoj tempo.</p>
+    </div>
+    <div class="preloader-footer">
+      <div class="preloader-loading"><span class="preloader-loading-dot"></span><span>Učitavanje...</span></div>
       <button class="preloader-skip" id="preloader-skip" type="button">Preskoči uvod <span aria-hidden="true">→</span></button>
     </div>
   </div>
