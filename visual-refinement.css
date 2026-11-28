@@ -1079,3 +1079,371 @@ html[data-theme="dark"] .date-marker {
   border-color: #80683d;
   background: #1d2d41;
 }
+
+
+/* =====================================================================
+   FINAL VISUAL PASS — consistent surfaces, hierarchy and responsive polish
+   ===================================================================== */
+
+:root {
+  --polish-ink: #172b42;
+  --polish-muted: #60748a;
+  --polish-line: #dce6ef;
+  --polish-paper: #ffffff;
+  --polish-soft: #f2f6fa;
+  --polish-gold: #a77c32;
+  --polish-shadow: 0 14px 36px rgba(17, 43, 67, .075);
+}
+
+/* Consistent light-surface hierarchy across every content section. */
+html:not([data-theme="dark"]) .section-heading h2,
+html:not([data-theme="dark"]) .intro-copy h2,
+html:not([data-theme="dark"]) .dates-intro h2,
+html:not([data-theme="dark"]) .organizer-copy h2,
+html:not([data-theme="dark"]) .contact-copy h2,
+html:not([data-theme="dark"]) .privacy-section h2 {
+  color: var(--polish-ink);
+}
+html:not([data-theme="dark"]) .section-heading > p,
+html:not([data-theme="dark"]) .intro-copy > p,
+html:not([data-theme="dark"]) .dates-intro > p,
+html:not([data-theme="dark"]) .organizer-copy > p,
+html:not([data-theme="dark"]) .contact-copy > p,
+html:not([data-theme="dark"]) .privacy-section .section-heading > p {
+  color: var(--polish-muted);
+}
+.section-kicker { text-wrap: balance; }
+.section-heading h2,
+.intro-copy h2,
+.dates-intro h2,
+.organizer-copy h2,
+.contact-copy h2 { text-wrap: balance; }
+.section-heading > p,
+.section-lead { text-wrap: pretty; }
+
+/* Hero: improve readability over photography without obscuring the image. */
+.hero-carousel-slide::after {
+  background: linear-gradient(90deg, rgba(7, 20, 35, .62), rgba(7, 20, 35, .20) 58%, rgba(7, 20, 35, .04)),
+              linear-gradient(0deg, rgba(7, 20, 35, .24), transparent 38%);
+}
+.hero-content,
+.hero-copy { isolation: isolate; }
+.hero h1 { text-wrap: balance; }
+.hero p { max-width: 58ch; text-wrap: pretty; }
+.hero .button,
+.register-actions .button,
+.organizer-link { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; }
+.hero .button:hover,
+.register-actions .button:hover,
+.organizer-link:hover { transform: translateY(-2px); }
+
+/* Shared card language: crisp edges, restrained depth and stable hover. */
+.step-card,
+.activity-tile,
+.award-card,
+.privacy-card,
+.registration-card,
+.participant-status-card,
+.activity-submit-card,
+.contact-form-card {
+  border-radius: 18px;
+}
+.step-card,
+.award-card,
+.privacy-card,
+.registration-card,
+.participant-status-card,
+.activity-submit-card {
+  box-shadow: var(--polish-shadow);
+}
+html:not([data-theme="dark"]) .step-card,
+html:not([data-theme="dark"]) .activity-tile,
+html:not([data-theme="dark"]) .award-card,
+html:not([data-theme="dark"]) .privacy-card {
+  border-color: var(--polish-line);
+}
+.step-card,
+.activity-tile,
+.award-card,
+.privacy-card,
+.rules-group,
+.rule-card,
+.date-row,
+.community-stat {
+  min-width: 0;
+}
+.step-card h3,
+.activity-tile strong,
+.award-copy h3,
+.privacy-card h3,
+.rule-card h3 { text-wrap: balance; }
+.step-card p,
+.award-copy p,
+.privacy-card p,
+.rule-card p { text-wrap: pretty; }
+
+/* Activity tiles: make the icon and label read as one deliberate unit. */
+.activity-tile {
+  gap: 12px;
+  padding: 25px 20px;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.activity-symbol {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(167,124,50,.22);
+  border-radius: 17px;
+  background: linear-gradient(145deg, #fff, #f0f5fa);
+}
+.activity-symbol svg { width: 34px; height: 34px; }
+html:not([data-theme="dark"]) .activity-tile {
+  border: 1px solid var(--polish-line);
+  background: linear-gradient(150deg, #fff, #f7f9fc);
+}
+html:not([data-theme="dark"]) .activity-tile strong { color: var(--polish-ink); }
+html:not([data-theme="dark"]) .activity-tile small { color: var(--polish-muted); }
+html[data-theme="dark"] .activity-symbol {
+  border-color: rgba(232,198,128,.24);
+  background: linear-gradient(145deg, #1b344d, #14283d);
+}
+.activity-tile:hover { transform: translateY(-3px); }
+
+/* Community metrics: stable number alignment and legible supporting text. */
+.community-stat {
+  border-radius: 20px;
+  overflow: hidden;
+}
+.community-stat strong {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.035em;
+  line-height: 1.08;
+}
+.community-stat-label { line-height: 1.5; }
+.community-foot { line-height: 1.65; text-align: center; }
+
+/* Timeline: improve scanability and distinguish the main/extended periods. */
+.date-row {
+  position: relative;
+  border-radius: 16px;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+html:not([data-theme="dark"]) .date-row {
+  border: 1px solid #dce6ef;
+  background: rgba(255,255,255,.82);
+}
+html:not([data-theme="dark"]) .date-row.featured {
+  border-color: #d7bd87;
+  background: linear-gradient(125deg, #fffdf8, #f8f2e6);
+  box-shadow: 0 12px 30px rgba(113,82,32,.08);
+}
+html:not([data-theme="dark"]) .date-row h3 { color: #172b42; }
+html:not([data-theme="dark"]) .date-row p { color: #60748a; }
+html:not([data-theme="dark"]) .date-row strong { color: #344c64; }
+.date-row h3 { text-wrap: balance; font-variant-numeric: tabular-nums; }
+.date-row p { text-wrap: pretty; }
+.date-marker { flex: 0 0 auto; }
+
+/* FAQ: accessible, clear accordion affordance. */
+.faq-item {
+  border: 1px solid var(--polish-line);
+  border-radius: 13px;
+  background: #fff;
+  overflow: clip;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.faq-item + .faq-item { margin-top: 11px; }
+.faq-item summary {
+  position: relative;
+  padding: 19px 54px 19px 20px;
+  color: #172b42;
+  font-weight: 700;
+  line-height: 1.55;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+";
+  position: absolute;
+  top: 50%;
+  right: 19px;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border: 1px solid #d8e3ed;
+  border-radius: 50%;
+  color: #8b672d;
+  background: #f7f9fc;
+  font-size: 19px;
+  font-weight: 500;
+  transform: translateY(-50%);
+  transition: transform .2s ease, background .2s ease;
+}
+.faq-item[open] { border-color: #d7bd87; box-shadow: 0 9px 24px rgba(17,43,67,.06); }
+.faq-item[open] summary::after { content: "−"; background: #fbf5e9; transform: translateY(-50%) rotate(180deg); }
+.faq-item > p {
+  margin: 0;
+  padding: 0 20px 20px;
+  color: #60748a;
+  line-height: 1.8;
+  font-size: 13px;
+}
+html[data-theme="dark"] .faq-item { border-color: #2b4058; background: #14263b; }
+html[data-theme="dark"] .faq-item summary { color: #f0f5fa; }
+html[data-theme="dark"] .faq-item summary::after { border-color: #3a526b; color: #e8c477; background: #1c344d; }
+html[data-theme="dark"] .faq-item[open] { border-color: #80683d; }
+html[data-theme="dark"] .faq-item > p { color: #bdcada; }
+
+/* Awards: give the actual medal/diploma artwork priority. */
+.award-card { overflow: hidden; }
+.award-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 245px;
+  padding: 24px;
+  overflow: hidden;
+}
+html:not([data-theme="dark"]) .award-art {
+  background:
+    radial-gradient(circle at 50% 38%, rgba(232,198,128,.22), transparent 54%),
+    linear-gradient(145deg, #f8fbfe, #eaf1f7);
+}
+.award-art img {
+  display: block;
+  max-width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  filter: drop-shadow(0 13px 18px rgba(12,34,57,.15));
+  transition: transform .3s ease, filter .3s ease;
+}
+.award-art-link:hover img { transform: translateY(-3px) scale(1.025); }
+.award-zoom {
+  border: 1px solid rgba(167,124,50,.35);
+  border-radius: 999px;
+  padding: 8px 13px;
+  color: #76551f;
+  background: rgba(255,255,255,.9);
+  font-size: 10px;
+  font-weight: 800;
+}
+.award-copy { padding: 23px 25px 26px; }
+.awards-note { text-align: center; line-height: 1.7; }
+
+/* Organizer and contact: align portrait, copy and form surfaces. */
+.organizer-photo-frame { overflow: hidden; border-radius: 20px; }
+.organizer-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.organizer-highlights > div { min-width: 0; }
+.organizer-highlights strong { font-variant-numeric: tabular-nums; }
+.contact-direct,
+.contact-form-card { box-shadow: var(--polish-shadow); }
+.contact-field input,
+.contact-field textarea {
+  min-height: 46px;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.contact-field input:focus,
+.contact-field textarea:focus {
+  outline: none;
+  border-color: #8fb4d0;
+  box-shadow: 0 0 0 3px rgba(111,159,194,.16);
+}
+.contact-submit:hover { filter: brightness(1.025); transform: translateY(-1px); }
+
+/* Registration panels remain visibly closed while keeping the prepared UI tidy. */
+.registration-closed,
+.activity-submit-closed { line-height: 1.7; }
+.registration-card-heading p { line-height: 1.75; }
+.registration-closed strong,
+.activity-submit-closed strong { display: block; }
+
+/* Privacy cards: improve reading measure and consistent numbering. */
+.privacy-card { padding: 23px; }
+.privacy-card p { line-height: 1.78; }
+.privacy-card > span { font-variant-numeric: tabular-nums; }
+
+/* Footer: improve hierarchy, spacing and touch targets. */
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  text-underline-offset: 4px;
+  transition: color .18s ease, transform .18s ease;
+}
+.site-footer a:hover { transform: translateX(2px); }
+.site-footer h3 { letter-spacing: .14em; }
+.site-footer { line-height: 1.7; }
+
+/* Consistent keyboard focus for links, controls and interactive cards. */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #b58a42;
+  outline-offset: 3px;
+}
+html[data-theme="dark"] a:focus-visible,
+html[data-theme="dark"] button:focus-visible,
+html[data-theme="dark"] summary:focus-visible,
+html[data-theme="dark"] select:focus-visible,
+html[data-theme="dark"] input:focus-visible,
+html[data-theme="dark"] textarea:focus-visible {
+  outline-color: #e8c477;
+}
+
+/* Mobile finishing: preserve breathing room and prevent narrow-screen overflow. */
+@media (max-width: 700px) {
+  .section-heading { margin-bottom: 25px; }
+  .section-heading h2,
+  .intro-copy h2,
+  .dates-intro h2,
+  .organizer-copy h2,
+  .contact-copy h2 { line-height: 1.13; }
+  .step-card { padding: 23px 19px; }
+  .activity-tile { min-height: 145px; padding: 19px 14px; }
+  .date-row { gap: 13px; padding: 17px 14px; }
+  .date-row h3 { font-size: clamp(16px, 4.4vw, 20px); line-height: 1.35; }
+  .date-row p { font-size: 12px; line-height: 1.72; }
+  .date-marker { width: 36px; height: 36px; font-size: 13px; }
+  .faq-item summary { padding: 16px 48px 16px 15px; font-size: 13px; }
+  .faq-item summary::after { right: 13px; }
+  .faq-item > p { padding: 0 15px 17px; font-size: 12px; }
+  .award-art { min-height: 210px; padding: 19px; }
+  .award-art img { max-height: 245px; }
+  .award-copy { padding: 20px; }
+  .privacy-card { padding: 19px; }
+  .community-stat { min-height: 165px; padding: 23px 18px; }
+  .site-footer a { min-height: 36px; }
+}
+@media (max-width: 380px) {
+  .countdown-shell { padding-inline: 14px; }
+  .countdown-shell .countdown-units { gap: 4px; }
+  .countdown-shell .countdown-unit { min-width: 0; }
+  .date-row { grid-template-columns: 34px minmax(0,1fr); }
+  .date-marker { width: 32px; height: 32px; }
+  .award-art { min-height: 185px; }
+  .contact-form-card { padding: 18px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .activity-tile,
+  .hero .button,
+  .register-actions .button,
+  .organizer-link,
+  .award-art img,
+  .contact-submit,
+  .site-footer a,
+  .faq-item,
+  .date-row { transition: none !important; }
+  .activity-tile:hover,
+  .hero .button:hover,
+  .register-actions .button:hover,
+  .organizer-link:hover,
+  .award-art-link:hover img,
+  .contact-submit:hover,
+  .site-footer a:hover { transform: none !important; }
+}
