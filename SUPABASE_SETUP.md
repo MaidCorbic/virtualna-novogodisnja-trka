@@ -13,9 +13,12 @@ Ovaj projekat koristi Supabase kao privatni backend, dok GitHub Pages ostaje jav
 ## 2. Kreiranje baze i pravila pristupa
 
 1. U Supabase projektu otvori **SQL Editor**.
-2. Otvori datoteku `supabase/migrations/202611270001_initial_schema.sql` iz ovog repozitorija.
-3. Kopiraj cijeli SQL sadržaj u SQL Editor i pokreni ga.
-4. Ako Supabase prijavi grešku, nemoj pokretati izmijenjene upite naslijepo; sačuvaj poruku greške i prvo je provjeri.
+2. Pokreni sve migracije iz foldera `supabase/migrations/` redom prema nazivu datoteke:
+   - `202611270001_initial_schema.sql`
+   - `202611270002_public_stats_fix.sql`
+   - `202611280001_activity_submission_auth.sql`
+   - `202611280002_registration_cohort_and_distance_logic.sql`
+3. Pokreni svaku migraciju jednom, redom. Ako Supabase prijavi grešku, nemoj nastavljati s narednim migracijama; sačuvaj poruku greške i prvo je provjeri.
 
 Migracija kreira:
 - privatnu evidenciju učesnika i njihovih prijava;
@@ -25,7 +28,7 @@ Migracija kreira:
 - privatni Storage bucket `activity-proofs` za dokaze aktivnosti;
 - Row Level Security pravila.
 
-Javni korisnici nemaju direktan SELECT pristup ličnim podacima ni dokazima. Registracija i provjera statusa idu kroz ograničene RPC funkcije. Slanje dokaza će ići kroz server-side Edge Function koja će validirati pristupni token.
+Javni korisnici nemaju direktan SELECT pristup ličnim podacima ni dokazima. Registracija i provjera statusa idu kroz ograničene RPC funkcije. Slanje dokaza ide kroz server-side Edge Function koja validira pristupni token, provjerava datum registracije i primjenjuje odgovarajući period aktivnosti.
 
 ## 3. Kreiranje administratorskog naloga
 
@@ -58,14 +61,10 @@ Ove dvije vrijednosti su nam potrebne za povezivanje javne stranice. Pošalji ih
 
 Ako slučajno otkriješ neku od tih tajni, odmah je rotiraj u Supabase kontrolnoj tabli.
 
-## 5. Šta još nije aktivirano
+## 5. Objavljivanje Edge Function
 
-Ova početna migracija postavlja sigurnu osnovu baze. Ona sama po sebi još ne aktivira javne obrasce. Sljedeći koraci implementacije su:
-1. server-side Edge Function za prijem i validaciju dokaza;
-2. frontend obrazac prijave na postojećoj stranici;
-3. sigurna provjera statusa pomoću koda učesnika i tajnog pristupnog tokena;
-4. administratorski panel za odobravanje prijava i aktivnosti;
-5. generisanje diploma i medalja;
-6. povezivanje javne statistike s potvrđenim rezultatima.
+Nakon primjene migracija, objavi ažuriranu funkciju `submit-activity` iz foldera `supabase/functions/submit-activity/` pomoću Supabase CLI-ja ili Dashboarda. Funkcija koristi `SUPABASE_URL` i `SUPABASE_SERVICE_ROLE_KEY` serverske varijable; service-role ključ nikada ne smije biti u frontend kodu.
 
-Prije otvaranja prijava treba dopuniti politiku privatnosti stvarnim nazivima pružalaca usluga, rokovima čuvanja i kontaktom za zahtjeve u vezi s ličnim podacima. Trenutna kontakt-forma je odvojena od sistema prijava.
+## 6. Šta ostaje isključeno
+
+Frontend zastavice `REGISTRATION_ENABLED` i `ACTIVITY_SUBMISSIONS_ENABLED` ostaju `false`. Migracije i Edge Function pripremaju backend, ali ne otvaraju javne obrasce. Prije aktiviranja potrebno je završiti politiku privatnosti, kontakt-podatke, provjeru konfiguracije Supabase projekta i probne slučajeve za oba perioda.
