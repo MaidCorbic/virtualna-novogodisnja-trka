@@ -114,6 +114,14 @@ function renderStats() {
 function renderParticipants() {
   const query = $("#participant-search").value.trim().toLocaleLowerCase("bs");
   const filter = $("#participant-filter").value;
+  const approvedDistanceByParticipant = new Map();
+  for (const activity of activities) {
+    if (activity.review_status !== "approved") continue;
+    approvedDistanceByParticipant.set(
+      activity.participant_id,
+      (approvedDistanceByParticipant.get(activity.participant_id) || 0) + Number(activity.distance_km || 0)
+    );
+  }
   const rows = participants.filter((item) => {
     const matchesStatus = filter === "all" || item.registration_status === filter;
     const haystack = [item.full_name, item.email, item.participant_code, item.city, item.country]
@@ -125,7 +133,7 @@ function renderParticipants() {
   if (!rows.length) {
     const tr = document.createElement("tr");
     const td = cell("Nema učesnika koji odgovaraju odabranim kriterijima.", "empty-cell");
-    td.colSpan = 6;
+    td.colSpan = 7;
     tr.append(td);
     participantsBody.append(tr);
     return;
@@ -151,6 +159,13 @@ function renderParticipants() {
     const location = [participant.city, participant.country].filter(Boolean).join(", ") || "—";
     tr.append(cell(location));
     tr.append(cell(formatDate(participant.created_at, true)));
+    const approvedKm = approvedDistanceByParticipant.get(participant.id) || 0;
+    const distanceCell = document.createElement("div");
+    distanceCell.append(
+      element("span", "primary-cell", new Intl.NumberFormat("bs-BA", { maximumFractionDigits: 2 }).format(approvedKm) + " / 4 km"),
+      element("span", "secondary-cell", approvedKm >= 4 ? "Minimum ostvaren" : "Preostalo: " + new Intl.NumberFormat("bs-BA", { maximumFractionDigits: 2 }).format(Math.max(0, 4 - approvedKm)) + " km")
+    );
+    tr.append(cell(distanceCell));
     tr.append(cell(statusPill(participant.registration_status)));
 
     const actions = element("div", "row-actions");
