@@ -291,24 +291,25 @@ h1 {
   background: #f5f7fa;
 }
 
-/* Community numbers */
+/* Community numbers — retain the intended light palette outside dark mode. */
 .community-section {
   background:
-    radial-gradient(ellipse at 80% 20%, rgba(232,196,119,.11), transparent 28rem),
-    linear-gradient(135deg, #0a1b31, #142d4b 58%, #0a1b31);
+    radial-gradient(ellipse at 14% 0%, rgba(177,211,234,.36), transparent 42%),
+    linear-gradient(135deg, #f5f9fd, #eaf2f9);
+  border-block-color: #dce8f1;
 }
 .community-stat {
-  border: 1px solid rgba(255,255,255,.14);
+  border: 1px solid #fff;
   border-radius: 16px;
-  background: rgba(255,255,255,.055);
-  backdrop-filter: blur(8px);
+  background: linear-gradient(145deg, #fff, #e8f3fb);
+  backdrop-filter: none;
 }
 .community-stat-featured {
-  border-color: rgba(232,196,119,.48);
-  background: linear-gradient(145deg, rgba(232,196,119,.14), rgba(255,255,255,.045));
+  border-color: rgba(255,255,255,.18);
+  background: linear-gradient(145deg, #102b49, #0a1b31);
 }
 .community-stat strong { font-variant-numeric: tabular-nums; }
-.community-foot { border-top-color: rgba(255,255,255,.17); }
+.community-foot { border-top-color: #dce8f1; }
 
 /* Rules and dates: clearer information hierarchy */
 .rules-groups { gap: 34px; }
@@ -890,4 +891,54 @@ html[data-theme="dark"] .register-section::after {
   .privacy-section::after {
     text-shadow: none;
   }
+}
+
+
+/* Full-bleed light section backgrounds.
+   Several content sections also use .wrap, so their own backgrounds were
+   constrained to the text column instead of spanning the viewport. */
+.intro-section::before,
+.activities-section::before,
+.dates-section::before,
+.organizer-section::before,
+.contact-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.intro-section::before {
+  background: linear-gradient(135deg, #fbfcfe 0%, #f5f8fc 100%);
+}
+.activities-section::before {
+  background: linear-gradient(135deg, #f7f9fc 0%, #eef4f9 100%);
+}
+.dates-section::before {
+  background: linear-gradient(135deg, #fbfcfe 0%, #f2f6fa 100%);
+}
+.organizer-section::before {
+  background: linear-gradient(135deg, #f3f7fb 0%, #fbfcfe 100%);
+}
+.contact-section::before {
+  background: linear-gradient(135deg, #f1f6fa 0%, #f8fafc 100%);
+}
+
+/* Explicit dark counterparts keep the light bands from leaking into dark mode. */
+html[data-theme="dark"] .community-section {
+  background: linear-gradient(135deg, #0c1929, #10253a, #0b1727);
+  border-block-color: #263d53;
+}
+html[data-theme="dark"] .intro-section::before,
+html[data-theme="dark"] .dates-section::before {
+  background: linear-gradient(135deg, #0c1727, #101f32);
+}
+html[data-theme="dark"] .activities-section::before,
+html[data-theme="dark"] .organizer-section::before,
+html[data-theme="dark"] .contact-section::before {
+  background: linear-gradient(135deg, #0d1929, #101f32);
 }
