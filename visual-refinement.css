@@ -2133,3 +2133,127 @@ html[data-theme="dark"] .organizer-motivation .section-kicker{color:#e7c783}
 html[data-theme="dark"] .organizer-motivation p{color:#d7e1e9}
 html[data-theme="dark"] .organizer-motivation:before{color:rgba(232,199,131,.12)}
 @media(max-width:760px){.activity-proof-points,.award-process{grid-template-columns:1fr}.award-process{gap:7px}.award-process>div{padding:10px 12px}.organizer-motivation{padding:17px 18px}}
+
+
+/* Navigation controls added for the visitor's snow preference and admin entry. */
+.nav-admin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 11px !important;
+  border: 1px solid rgba(196,154,80,.34);
+  border-radius: 999px;
+  color: #718096 !important;
+  font-size: 10px !important;
+  font-weight: 750;
+  letter-spacing: .04em;
+  text-decoration: none;
+  transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+.nav-admin::after { display: none !important; }
+.nav-admin:hover {
+  border-color: var(--vr-gold);
+  color: var(--vr-navy) !important;
+  background: rgba(196,154,80,.07);
+}
+.snow-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 39px;
+  padding: 0 10px;
+  border: 1px solid var(--vr-border);
+  border-radius: 9px;
+  background: var(--vr-surface-soft);
+  color: var(--vr-text);
+  font: 700 11px/1 var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.snow-toggle:hover { border-color: var(--vr-gold); }
+.snow-toggle[aria-pressed="false"] { color: var(--vr-muted); }
+.snow-toggle:disabled { opacity: .58; cursor: not-allowed; }
+.snow-toggle-icon { color: #6f9fc2; font-size: 15px; line-height: 1; }
+html[data-theme="dark"] .nav-admin { color: #b9c8d8 !important; border-color: rgba(196,154,80,.32); }
+html[data-theme="dark"] .nav-admin:hover { color: #f2f6fb !important; background: rgba(196,154,80,.12); }
+html[data-theme="dark"] .snow-toggle { background: #14243a; border-color: #40536c; color: #eef4fa; }
+html[data-theme="dark"] .snow-toggle[aria-pressed="false"] { color: #aab9c9; }
+
+@media (max-width: 1180px) {
+  .snow-toggle { padding-inline: 8px; }
+}
+@media (max-width: 760px) {
+  .site-header { min-height: 68px; }
+  .header-inner { min-height: 68px; }
+  #glavna-navigacija {
+    max-height: min(78vh, 620px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px;
+  }
+  #glavna-navigacija > a:not(.nav-cta) {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+  }
+  #glavna-navigacija .nav-admin {
+    align-self: flex-start;
+    min-height: 36px;
+    margin: 3px 10px 4px;
+    padding-inline: 13px !important;
+  }
+  #glavna-navigacija .nav-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 8px 4px;
+  }
+  #glavna-navigacija .snow-toggle,
+  #glavna-navigacija .theme-toggle,
+  #glavna-navigacija .language-picker select {
+    min-height: 42px;
+  }
+  .hero { min-height: 0; }
+  .hero-content {
+    padding-top: clamp(42px, 8vw, 58px);
+    padding-bottom: 145px;
+  }
+  .hero-event-card { width: min(100%, 470px); }
+  .hero-carousel-bar { align-items: center; }
+  .hero-slide-copy { min-width: 0; overflow-wrap: anywhere; }
+  .countdown-shell,
+  .registration-card,
+  .contact-form-card { min-width: 0; }
+  .registration-fields,
+  .contact-fields-row { grid-template-columns: minmax(0, 1fr); }
+  .steps-grid,
+  .activity-grid,
+  .quick-facts,
+  .community-stats { min-width: 0; }
+  .step-card,
+  .activity-tile,
+  .fact-item,
+  .community-stat { min-width: 0; }
+  .section { scroll-margin-top: 76px; }
+}
+@media (max-width: 430px) {
+  .wrap,
+  .hero-content { width: calc(100% - 28px); }
+  #glavna-navigacija { left: 14px; right: 14px; }
+  .hero-content { padding-bottom: 148px; }
+  .hero-event-card { padding: 19px 16px; }
+  .hero-bottomline .wrap { gap: 8px; }
+  .hero-slide-copy { max-width: calc(100% - 112px); }
+  .hero-photo-credit { font-size: 8px; }
+  .countdown-unit { min-width: 0; }
+  .registration-card,
+  .contact-form-card { padding-inline: 16px; }
+  .back-to-top { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow-toggle { transition: none; }
+}
