@@ -124,7 +124,9 @@
     "Ne. Trka je virtualna i možeš učestvovati odakle god se nalaziš, uz poštovanje pravila i rokova događaja.":["No. The race is virtual, and you can participate from wherever you are, as long as you follow the event rules and deadlines.","Nein. Der Lauf ist virtuell und du kannst von überall teilnehmen, sofern du die Veranstaltungsregeln und Fristen einhältst."],
     "Prijave od 01.12.2026.":["Registration from 1 Dec 2026","Anmeldung ab 01.12.2026."],
 
-    "ZAJEDNICA BEZ GRANICA":["A COMMUNITY WITHOUT BORDERS","GEMEINSCHAFT OHNE GRENZEN"],
+        "Svijet":["World","Welt"],
+    "FROM TUZLA · TO THE WORLD":["FROM TUZLA · TO THE WORLD","VON TUZLA IN DIE WELT"],
+"ZAJEDNICA BEZ GRANICA":["A COMMUNITY WITHOUT BORDERS","GEMEINSCHAFT OHNE GRENZEN"],
     "Jedan izazov. Cijeli svijet.":["One challenge. The whole world.","Eine Herausforderung. Die ganze Welt."],
     "Iz Tuzle šaljemo poziv ljudima svuda u svijetu. Svaka potvrđena prijava širi našu zajedničku sportsku priču.":["From Tuzla, we invite people around the world. Every approved registration expands our shared sporting story.","Von Tuzla aus laden wir Menschen auf der ganzen Welt ein. Jede bestätigte Anmeldung erweitert unsere gemeinsame Sportgeschichte."],
     "TUZLA · 2026 / 2027":["TUZLA · 2026 / 2027","TUZLA · 2026 / 2027"],
@@ -420,6 +422,7 @@
     const nav = document.querySelector("#glavna-navigacija"); if(nav) nav.setAttribute("aria-label",labels.menu);
     const countdown = document.querySelector(".registration-countdown"); if(countdown) countdown.setAttribute("aria-label",labels.countdown);
     const organizerImage = document.querySelector("[data-alt-en][data-alt-de]"); if(organizerImage) organizerImage.alt = selected === "en" ? organizerImage.dataset.altEn : selected === "de" ? organizerImage.dataset.altDe : "Maid Čorbić, rekreativni trkač iz Tuzle";
+    const worldMap = document.querySelector(".world-map-art"); if(worldMap) worldMap.setAttribute("aria-label", selected === "en" ? "Stylised world map highlighting Tuzla" : selected === "de" ? "Stilisierte Weltkarte mit markiertem Tuzla" : "Stilizirana mapa svijeta s označenom Tuzlom");
     const menuButton = document.querySelector(".menu-toggle");
     if(menuButton) {
       const open = menuButton.getAttribute("aria-expanded") === "true";
