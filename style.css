@@ -2822,3 +2822,25 @@ html[data-theme="dark"] .registration-field>span{color:#b1c4d6}
 html[data-theme="dark"] .registration-field input{background:#102238;border-color:#38516a;color:#eef5fb}
 html[data-theme="dark"] .registration-closed{background:#342d20;border-color:#78633b;color:#f0dcae}
 @media(max-width:620px){.registration-fields{grid-template-columns:1fr}.registration-card{padding:22px 18px}}
+
+
+/* Private participant status lookup. */
+.participant-status-card{max-width:900px;margin:22px auto 0;padding:clamp(22px,4vw,38px);border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#fff,#f3f8fc);box-shadow:0 20px 55px rgba(12,34,57,.07)}
+.participant-status-card .registration-card-heading h2{font-size:clamp(25px,3vw,32px)}
+.participant-status-form{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:end;margin-top:20px}
+.participant-status-form .registration-submit{grid-column:1/-1;cursor:pointer}
+.participant-status-form button:disabled{opacity:.6;cursor:wait}
+.participant-status-result{margin-top:18px;padding:18px;border:1px solid #c9d9e7;border-radius:10px;background:#f5f9fc;color:#233d56}
+.participant-status-result h3{margin:0 0 14px;font-size:17px}
+.participant-status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.participant-status-metric{padding:13px;border:1px solid #dce6ee;border-radius:9px;background:#fff}
+.participant-status-metric span{display:block;color:#718096;font-size:9px;font-weight:800;letter-spacing:.1em}
+.participant-status-metric strong{display:block;margin-top:6px;color:#173653;font-size:20px;font-variant-numeric:tabular-nums}
+.participant-status-note{margin:13px 0 0;color:#718096;font-size:11px;line-height:1.65}
+.participant-status-error{color:#a34444}
+html[data-theme="dark"] .participant-status-card{background:#182d43;border-color:#2a4056}
+html[data-theme="dark"] .participant-status-result{background:#102238;border-color:#38516a;color:#eaf2f9}
+html[data-theme="dark"] .participant-status-metric{background:#182d43;border-color:#38516a}
+html[data-theme="dark"] .participant-status-metric span,html[data-theme="dark"] .participant-status-note{color:#b1c4d6}
+html[data-theme="dark"] .participant-status-metric strong{color:#f2f6fb}
+@media(max-width:620px){.participant-status-form{grid-template-columns:1fr}.participant-status-form .registration-submit{grid-column:auto}.participant-status-grid{grid-template-columns:1fr}}

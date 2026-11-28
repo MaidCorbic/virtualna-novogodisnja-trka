@@ -432,6 +432,20 @@
           <p class="registration-form-status" id="registration-form-status" aria-live="polite">Prijave još nisu otvorene.</p>
         </form>
         <div class="registration-result" id="registration-result" hidden aria-live="polite"></div>
+        <div class="participant-status-card" id="provjera-statusa">
+          <div class="registration-card-heading">
+            <div class="section-kicker">PODRŠKA UČESNICIMA</div>
+            <h2>Provjeri svoju prijavu</h2>
+            <p>Unesi jedinstveni kod i pristupni token koje si dobio/la nakon registracije. Ovi podaci omogućavaju samo tebi uvid u status tvoje prijave i aktivnosti.</p>
+          </div>
+          <form id="participant-status-form" class="participant-status-form">
+            <label class="registration-field"><span>JEDINSTVENI KOD *</span><input name="participant_code" type="text" maxlength="32" required autocomplete="off" autocapitalize="characters" placeholder="Npr. TVN-XXXXXXXX"></label>
+            <label class="registration-field"><span>PRISTUPNI TOKEN *</span><input name="access_token" type="password" minlength="20" maxlength="200" required autocomplete="off" spellcheck="false" placeholder="Unesi svoj pristupni token"></label>
+            <button class="registration-submit" type="submit">PROVJERI STATUS <span aria-hidden="true">↗</span></button>
+          </form>
+          <p class="registration-form-status" id="participant-status-message" aria-live="polite">Kod i token čuvaj na sigurnom mjestu. Token se ne pohranjuje u pregledniku.</p>
+          <div class="participant-status-result" id="participant-status-result" hidden aria-live="polite"></div>
+        </div>
       </div>
     </section>
 
@@ -485,5 +499,6 @@
   <script src="./i18n.js?v=20261127-17" defer></script>
   <script type="module" src="./supabase-client.js?v=20261127-01"></script>
   <script type="module" src="./registration.js?v=20261128-01"></script>
+  <script type="module" src="./participant-status.js?v=20261128-01"></script>
 </body>
 </html>
