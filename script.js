@@ -341,6 +341,25 @@
     updateBackToTopLabel();
   }
 
+  // Activate each winter transition only when it enters the viewport.
+  // Each transition plays once; no scroll polling or continuous background animation.
+  const winterTransitionTargets = document.querySelectorAll(".winter-transition");
+  if (winterTransitionTargets.length && !prefersReducedMotion && "IntersectionObserver" in window) {
+    const winterTransitionObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.remove("wt-pending");
+        entry.target.classList.add("is-active");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.16, rootMargin: "0px 0px -8% 0px" });
+
+    winterTransitionTargets.forEach((element) => {
+      element.classList.add("wt-pending");
+      winterTransitionObserver.observe(element);
+    });
+  }
+
   // Reveal selected content once as it enters view; no continuous scroll calculations.
   if (!prefersReducedMotion && "IntersectionObserver" in window) {
     const revealTargets = document.querySelectorAll(

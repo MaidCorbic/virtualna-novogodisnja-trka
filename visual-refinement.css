@@ -1731,3 +1731,181 @@ html[data-theme="dark"] .winter-transition .hill{fill:rgba(100,149,187,.24)}
 @media(max-width:760px){.winter-transition{height:68px;margin-top:-43px;margin-bottom:-40px}.winter-transition .right,.winter-transition .second{display:none}}
 @media(max-width:420px){.winter-transition{height:56px;margin-top:-34px;margin-bottom:-32px}}
 @media(prefers-reduced-motion:reduce){.winter-transition,.winter-transition *{animation:none!important;transition:none!important}}
+
+
+/* SCROLL-TRIGGERED WINTER TRANSITIONS
+   Scenes stay still until their own divider enters the viewport. */
+.winter-transition:not(.is-active) * {
+  animation: none !important;
+}
+.winter-transition.wt-pending svg {
+  opacity: .22;
+  transform: translateY(14px) scale(.985);
+}
+.winter-transition.is-active svg {
+  animation: wt-scroll-enter .82s cubic-bezier(.2,.72,.22,1) both !important;
+}
+@keyframes wt-scroll-enter {
+  from { opacity: .18; transform: translateY(17px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Every transition has its own one-shot movement when it reaches the screen. */
+.wt-hills.is-active .fill {
+  animation: wt-scroll-hills 1.35s cubic-bezier(.2,.7,.2,1) both !important;
+}
+@keyframes wt-scroll-hills {
+  from { transform: translateY(18px) scaleY(.72); opacity: .2; }
+  to { transform: translateY(0) scaleY(1); opacity: 1; }
+}
+
+.wt-starscape.is-active .twinkle {
+  animation: wt-scroll-stars 1.35s ease-out both !important;
+}
+@keyframes wt-scroll-stars {
+  0% { opacity: 0; transform: scale(.55) rotate(-24deg); }
+  65% { opacity: 1; transform: scale(1.12) rotate(8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.wt-mountains.is-active .mountain {
+  stroke-dasharray: 1800;
+  stroke-dashoffset: 1800;
+  animation: wt-scroll-mountain 1.5s ease-out both !important;
+}
+@keyframes wt-scroll-mountain { to { stroke-dashoffset: 0; } }
+
+.wt-deer.is-active .deer {
+  animation: wt-scroll-deer 1.25s cubic-bezier(.18,.72,.25,1) both !important;
+}
+@keyframes wt-scroll-deer {
+  from { opacity: 0; transform: translateX(-95px) translateY(7px); }
+  72% { opacity: 1; transform: translateX(9px) translateY(-2px); }
+  to { opacity: 1; transform: translateX(0) translateY(0); }
+}
+
+.wt-clouds.is-active .left {
+  animation: wt-scroll-cloud-left 1.2s ease-out both !important;
+}
+.wt-clouds.is-active .right {
+  animation: wt-scroll-cloud-right 1.35s ease-out both !important;
+}
+@keyframes wt-scroll-cloud-left {
+  from { opacity: 0; transform: translateX(-100px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes wt-scroll-cloud-right {
+  from { opacity: 0; transform: translateX(100px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.wt-footprints.is-active .footsteps {
+  animation: wt-scroll-footsteps 1.65s cubic-bezier(.2,.7,.2,1) both !important;
+  transform-origin: center;
+}
+@keyframes wt-scroll-footsteps {
+  from { opacity: 0; transform: translateY(-12px) scale(.72); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.wt-signpost.is-active .sign {
+  animation: wt-scroll-sign 1.1s cubic-bezier(.2,.7,.2,1) both !important;
+}
+@keyframes wt-scroll-sign {
+  from { opacity: .25; transform: rotate(-28deg); }
+  72% { opacity: 1; transform: rotate(5deg); }
+  to { opacity: 1; transform: rotate(0); }
+}
+
+.wt-branches.is-active .branches {
+  animation: wt-scroll-branches 1.5s ease-out both !important;
+}
+@keyframes wt-scroll-branches {
+  from { opacity: .35; transform: rotate(-4deg); }
+  70% { opacity: 1; transform: rotate(1.5deg); }
+  to { opacity: 1; transform: rotate(0); }
+}
+
+.wt-clock.is-active .clock {
+  animation: wt-scroll-clock .95s cubic-bezier(.3,.8,.3,1) both !important;
+}
+@keyframes wt-scroll-clock {
+  from { transform: rotate(-48deg); opacity: .35; }
+  to { transform: rotate(0); opacity: 1; }
+}
+
+.wt-globe.is-active .globe {
+  animation: wt-scroll-globe 1.1s cubic-bezier(.18,.8,.25,1) both !important;
+}
+.wt-globe.is-active .snow {
+  animation: wt-scroll-globe-snow 1.5s ease-out both !important;
+}
+@keyframes wt-scroll-globe {
+  from { opacity: 0; transform: scale(.62) rotate(-16deg); }
+  75% { opacity: 1; transform: scale(1.08) rotate(3deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes wt-scroll-globe-snow {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.wt-gift.is-active .gift {
+  animation: wt-scroll-gift 1.05s cubic-bezier(.2,.8,.25,1) both !important;
+}
+@keyframes wt-scroll-gift {
+  from { opacity: 0; transform: translateY(24px) scale(.72); }
+  75% { opacity: 1; transform: translateY(-5px) scale(1.06); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.wt-sleigh.is-active .flight {
+  animation: wt-scroll-sleigh 1.65s cubic-bezier(.2,.7,.2,1) both !important;
+}
+@keyframes wt-scroll-sleigh {
+  from { opacity: .1; transform: translateX(-145px) translateY(16px); }
+  75% { opacity: 1; transform: translateX(12px) translateY(-5px); }
+  to { opacity: 1; transform: translate(0,0); }
+}
+
+.wt-aurora.is-active .aurora {
+  animation: wt-scroll-aurora 1.8s ease-out both !important;
+}
+.wt-aurora.is-active .two { animation-delay: .16s !important; }
+@keyframes wt-scroll-aurora {
+  from { opacity: 0; stroke-dashoffset: 160; transform: translateY(12px); }
+  to { opacity: .62; stroke-dashoffset: 0; transform: translateY(0); }
+}
+
+.wt-cabin.is-active .cabin {
+  animation: wt-scroll-cabin 1.2s cubic-bezier(.2,.7,.2,1) both !important;
+}
+.wt-cabin.is-active .glow {
+  animation: wt-scroll-glow .9s ease-out .45s both !important;
+}
+@keyframes wt-scroll-cabin {
+  from { opacity: 0; transform: translateY(16px) scale(.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes wt-scroll-glow {
+  from { opacity: .1; }
+  55% { opacity: 1; }
+  to { opacity: .78; }
+}
+
+.wt-night.is-active .moon {
+  animation: wt-scroll-moon 1.25s cubic-bezier(.2,.7,.2,1) both !important;
+}
+.wt-night.is-active .twinkle {
+  animation: wt-scroll-stars 1.4s ease-out .18s both !important;
+}
+@keyframes wt-scroll-moon {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winter-transition.wt-pending svg,
+  .winter-transition.is-active svg { opacity: 1; transform: none; animation: none !important; }
+  .winter-transition * { animation: none !important; transition: none !important; }
+}
