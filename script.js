@@ -3,7 +3,7 @@
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Winter preloader: short branded intro with an animated snowflake fill.
+  // Winter preloader: bounded intro, smooth fill and safe cleanup.
   const preloader = document.querySelector("#winter-preloader");
   if (preloader) {
     const fillRect = preloader.querySelector("#preloader-flake-fill-rect");
@@ -14,6 +14,7 @@
     let pageReady = document.readyState === "complete";
     let dismissed = false;
     let progressTimer = null;
+    let hardStopTimer = null;
 
     const setSnowFill = (ratio) => {
       if (!fillRect) return;
@@ -26,7 +27,8 @@
     const closePreloader = (immediate = false) => {
       if (dismissed) return;
       dismissed = true;
-      if (progressTimer) window.clearInterval(progressTimer);
+      if (progressTimer !== null) window.clearInterval(progressTimer);
+      if (hardStopTimer !== null) window.clearTimeout(hardStopTimer);
       setSnowFill(1);
       preloader.classList.add("is-hidden");
       document.documentElement.classList.add("loader-timeout");
@@ -37,16 +39,24 @@
     const updatePreloader = () => {
       if (dismissed) return;
       const elapsed = performance.now() - startedAt;
-      const visualFill = Math.min(.88, elapsed / Math.max(minimumDisplay, 1) * .88);
-      setSnowFill(visualFill);
+      const progress = Math.min(1, elapsed / Math.max(minimumDisplay, 1));
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+      setSnowFill(prefersReducedMotion ? 1 : Math.min(.96, easedProgress * .96));
       if ((pageReady && elapsed >= minimumDisplay) || elapsed >= maximumDisplay) closePreloader();
     };
 
-    if (pageReady) updatePreloader();
-    else window.addEventListener("load", () => { pageReady = true; updatePreloader(); }, { once: true });
+    progressTimer = window.setInterval(updatePreloader, 40);
+    hardStopTimer = window.setTimeout(() => closePreloader(), maximumDisplay + 100);
 
-    progressTimer = window.setInterval(updatePreloader, 45);
-    window.setTimeout(() => closePreloader(), maximumDisplay + 100);
+    if (pageReady) {
+      updatePreloader();
+    } else {
+      window.addEventListener("load", () => {
+        pageReady = true;
+        updatePreloader();
+      }, { once: true });
+    }
+
     if (skipButton) skipButton.addEventListener("click", () => closePreloader(true));
   }
 
