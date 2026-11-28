@@ -532,6 +532,22 @@
             <summary>Da li moram doći u Tuzlu?</summary>
             <p>Ne. Trka je virtualna i možeš učestvovati odakle god se nalaziš, uz poštovanje pravila i rokova događaja.</p>
           </details>
+          <details class="faq-item">
+            <summary>Moram li koristiti sportski sat ili određenu aplikaciju?</summary>
+            <p>Ne. Možeš koristiti aplikaciju ili uređaj koji vjerodostojno bilježi aktivnost. Važno je da dokaz jasno prikazuje datum i ostvarenu udaljenost.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Šta ako ne mogu poslati dokaz ili je fajl prevelik?</summary>
+            <p>Provjeri da je fajl u JPG, PNG, WEBP ili PDF formatu i da ne prelazi 10 MB. Ako problem ostane, javi se organizatoru putem kontakt-forme i opiši poteškoću.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Šta ako sam pogrešno unio/la udaljenost ili datum?</summary>
+            <p>Nemoj slati netačne podatke. Ako si već poslao/la aktivnost, obrati se organizatoru i navedi jedinstveni kod učesnika te šta treba ispraviti. Ne šalji pristupni token u poruci.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Gdje mogu pronaći svoj kod i pristupni token?</summary>
+            <p>Sačuvaj podatke prikazane nakon registracije. Potrebni su za privatnu provjeru statusa i slanje aktivnosti. Pristupni token nemoj dijeliti s drugim osobama.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -773,6 +789,21 @@
             <div class="activity-submit-result" id="activity-submit-result" hidden aria-live="polite"></div>
           </form>
         </div>
+
+        <section class="activity-review-guide" aria-labelledby="activity-review-title">
+          <div class="activity-review-heading">
+            <span class="section-kicker">OD DOKAZA DO PRIZNANJA</span>
+            <h3 id="activity-review-title">Šta se dešava nakon slanja aktivnosti?</h3>
+            <p>Svaki rezultat prolazi kroz pregled kako bi evidencija bila jasna i jednaka za sve učesnike.</p>
+          </div>
+          <div class="activity-review-steps">
+            <article><span class="review-step-number">01</span><div><strong>Pošalješ aktivnost</strong><p>Uneseš vrstu aktivnosti, datum i udaljenost te priložiš čitljiv dokaz.</p></div></article>
+            <article><span class="review-step-number">02</span><div><strong>Organizator pregleda dokaz</strong><p>Provjeravaju se podaci i usklađenost aktivnosti s pravilima i rokovima.</p></div></article>
+            <article><span class="review-step-number">03</span><div><strong>Dobiješ status</strong><p>Nakon pregleda aktivnost se označava kao odobrena ili odbijena. Status možeš provjeriti na ovoj stranici.</p></div></article>
+            <article><span class="review-step-number">04</span><div><strong>Skupljaš kilometre</strong><p>Odobrene udaljenosti se sabiraju. Nakon najmanje 4 km u važećem roku ispunjavaš uslov za digitalno priznanje.</p></div></article>
+          </div>
+          <p class="activity-review-note"><span aria-hidden="true">✦</span> Pregled se obavlja prema pravilima događaja. Slanje aktivnosti samo po sebi ne znači da je rezultat već odobren.</p>
+        </section>
         <div class="participant-status-card" id="provjera-statusa">
           <div class="registration-card-heading">
             <div class="section-kicker">PODRŠKA UČESNICIMA</div>
@@ -786,6 +817,18 @@
           </form>
           <p class="registration-form-status" id="participant-status-message" aria-live="polite">Kod i token čuvaj na sigurnom mjestu. Token se ne pohranjuje u pregledniku.</p>
           <div class="participant-status-result" id="participant-status-result" hidden aria-live="polite"></div>
+
+          <div class="participant-status-legend" aria-label="Objašnjenje statusa prijave">
+            <div class="status-legend-heading"><span class="section-kicker">MALI VODIČ</span><h3>Šta znače statusi?</h3><p>Status ti pomaže da znaš u kojoj je fazi tvoja prijava i izazov.</p></div>
+            <div class="status-legend-grid">
+              <article><span class="status-dot status-pending"></span><div><strong>Na čekanju</strong><p>Prijava je zaprimljena i čeka pregled.</p></div></article>
+              <article><span class="status-dot status-approved"></span><div><strong>Odobrena</strong><p>Prijava je prihvaćena i možeš učestvovati prema dodijeljenom roku.</p></div></article>
+              <article><span class="status-dot status-rejected"></span><div><strong>Odbijena</strong><p>Prijava nije prihvaćena. Ako smatraš da je došlo do greške, obrati se organizatoru.</p></div></article>
+              <article><span class="status-dot status-active"></span><div><strong>Aktivna</strong><p>Učešće je u toku i možeš evidentirati aktivnosti u važećem periodu.</p></div></article>
+              <article><span class="status-dot status-completed"></span><div><strong>Završena</strong><p>Uslov od najmanje 4 km je ispunjen kroz odobrene aktivnosti.</p></div></article>
+            </div>
+            <p class="status-privacy-note">Tvoj status i detalji aktivnosti nisu javni. Za provjeru su potrebni tvoj jedinstveni kod i pristupni token.</p>
+          </div>
         </div>
       </div>
     </section>
