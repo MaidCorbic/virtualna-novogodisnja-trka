@@ -1,0 +1,32 @@
+/* Elite New Year scroll progress — fixed exclusively to the top edge */
+:root{--ny-progress-height:48px;--ny-progress-gold:#e8c778;--ny-progress-ice:#9bdcf5}
+body{padding-top:var(--ny-progress-height)}
+.site-header{top:var(--ny-progress-height)!important}
+.ny-progress{position:fixed;z-index:3000;inset:0 0 auto;height:var(--ny-progress-height);box-sizing:border-box;overflow:hidden;color:#edf6ff;background:linear-gradient(105deg,rgba(4,13,26,.985),rgba(8,27,47,.985) 52%,rgba(5,17,31,.985));border-bottom:1px solid rgba(224,192,122,.32);box-shadow:0 8px 28px rgba(1,9,19,.2);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.ny-progress:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% -90%,rgba(105,190,230,.2),transparent 65%),linear-gradient(90deg,transparent,rgba(231,199,125,.045),transparent);pointer-events:none}
+.ny-progress__ambient{position:absolute;inset:0;opacity:.42;background-image:radial-gradient(circle at 14% 35%,rgba(255,255,255,.65) 0 1px,transparent 1.7px),radial-gradient(circle at 82% 70%,rgba(164,220,246,.8) 0 1px,transparent 1.8px);background-size:73px 37px,113px 43px;pointer-events:none}
+.ny-progress__inner{position:relative;z-index:1;width:min(1500px,calc(100% - 44px));height:100%;margin:auto;display:grid;grid-template-columns:minmax(170px,1fr) minmax(120px,2.8fr) minmax(170px,1fr);align-items:center;gap:clamp(12px,2vw,30px)}
+.ny-progress__identity{display:flex;align-items:center;gap:9px;min-width:0}
+.ny-progress__emblem{display:grid;place-items:center;width:25px;height:25px;flex:none;border:1px solid rgba(232,199,120,.5);border-radius:8px;color:#f3d995;font-size:14px;text-shadow:0 0 12px rgba(232,199,120,.8);box-shadow:inset 0 0 12px rgba(232,199,120,.08),0 0 15px rgba(232,199,120,.08)}
+.ny-progress__brand{white-space:nowrap;color:#dce8f3;font:800 9px/1 "Sora",Inter,sans-serif;letter-spacing:.16em}
+.ny-progress__brand i{color:var(--ny-progress-gold);font-style:normal;padding:0 3px}
+.ny-progress__track{position:relative;height:5px;border-radius:99px;background:linear-gradient(90deg,rgba(93,143,177,.2),rgba(164,193,213,.2));box-shadow:inset 0 1px 3px rgba(0,0,0,.65),0 0 0 1px rgba(175,211,233,.09)}
+.ny-progress__track-glow{position:absolute;inset:-5px 0;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(114,204,245,.12),rgba(235,199,119,.1));filter:blur(7px)}
+.ny-progress__fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:99px;background:linear-gradient(90deg,#438fbe 0%,#9bdcf5 48%,#f0d28e 82%,#f6dfa8 100%);box-shadow:0 0 9px rgba(126,207,243,.65),0 0 20px rgba(232,199,120,.28);transition:width .12s linear}
+.ny-progress__runner{position:absolute;top:50%;left:0;width:22px;height:22px;display:grid;place-items:center;border:1px solid rgba(255,239,194,.9);border-radius:50%;color:#fff5d9;background:radial-gradient(circle at 35% 25%,#fff4ce,#d2a34f 60%,#855b2d);box-shadow:0 0 0 4px rgba(232,199,120,.12),0 0 17px rgba(245,202,116,.8);transform:translate(-50%,-50%);transition:left .12s linear}
+.ny-progress__runner span{font-size:11px;text-shadow:0 0 8px #fff}
+.ny-progress__spark{position:absolute;top:50%;left:0;width:38px;height:18px;transform:translate(-100%,-50%);background:radial-gradient(ellipse,rgba(232,199,120,.45),transparent 68%);filter:blur(5px);pointer-events:none}
+.ny-progress__readout{display:flex;align-items:center;justify-content:flex-end;gap:11px;min-width:0}
+.ny-progress__readout strong{color:#f1d28e;font:800 20px/.9 "Sora",Inter,sans-serif;letter-spacing:-.06em;text-shadow:0 0 18px rgba(232,199,120,.25);font-variant-numeric:tabular-nums}
+.ny-progress__readout strong span{font-size:11px;margin-left:1px;color:#b6c9d9}
+.ny-progress__readout small{max-width:125px;color:#9bb3c8;font:700 8px/1.25 Inter,sans-serif;letter-spacing:.12em;text-align:right}
+.ny-progress__bottomline{position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(155,220,245,.08)}
+.ny-progress__bottomline span{display:block;width:0;height:100%;background:linear-gradient(90deg,#70c7ef,#f0d28e);box-shadow:0 0 9px #9bdcf5}
+.ny-progress__finish{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-evenly;color:#ffe5a4;font-size:15px;opacity:0;pointer-events:none;text-shadow:0 0 12px #f4ce7c}
+.ny-progress.is-complete .ny-progress__finish{animation:ny-finish-flash 1.4s ease-out both}
+.ny-progress.is-complete .ny-progress__runner{box-shadow:0 0 0 6px rgba(232,199,120,.18),0 0 28px 8px rgba(245,202,116,.85)}
+.ny-progress.is-complete .ny-progress__readout strong{color:#fff0bd;text-shadow:0 0 22px rgba(255,218,140,.8)}
+@keyframes ny-finish-flash{0%{opacity:0;transform:scale(.96)}18%{opacity:.9}100%{opacity:0;transform:scale(1.04)}}
+@media(max-width:640px){:root{--ny-progress-height:43px}.ny-progress__inner{width:calc(100% - 24px);grid-template-columns:auto minmax(60px,1fr) auto;gap:10px}.ny-progress__emblem{width:22px;height:22px}.ny-progress__brand{font-size:7px;letter-spacing:.1em}.ny-progress__readout{gap:0}.ny-progress__readout strong{font-size:17px}.ny-progress__readout small{display:none}.ny-progress__runner{width:19px;height:19px;font-size:10px}}
+@media(max-width:360px){.ny-progress__inner{width:calc(100% - 18px);gap:7px}.ny-progress__brand{font-size:6px}.ny-progress__emblem{width:20px;height:20px}}
+@media(prefers-reduced-motion:reduce){.ny-progress__fill,.ny-progress__runner{transition:none!important}.ny-progress.is-complete .ny-progress__finish{animation:none;opacity:0}}
