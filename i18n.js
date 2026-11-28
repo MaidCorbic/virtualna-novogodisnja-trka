@@ -421,7 +421,8 @@
     "Kilometri koji nas povezuju.":["Kilometres that connect us.","Kilometer, die uns verbinden."],
     "Završni rezultati":["Final results","Endergebnisse"],
     "Rezultati":["Results","Ergebnisse"],
-    "Partneri":["Partners","Partner"]
+    "Partneri":["Partners","Partner"],
+    "Digitalna medalja":["Digital medal","Digitale Medaille"]
   });
 
   const root = document.documentElement;
