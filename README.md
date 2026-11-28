@@ -8,7 +8,8 @@ Zvanična informativna stranica prvog izdanja virtualne novogodišnje trke u Tuz
 
 - **Registracija:** 1. decembar 2026. – 15. januar 2027.
 - **Glavni period aktivnosti:** 15. decembar 2026. – 3. januar 2027. za učesnike prijavljene najkasnije 3. januara.
-- **Produženi period:** 4–15. januar 2027. za učesnike koji se prijave u tom periodu.
+- **Produženi period:** 4–15. januar 2027. za učesnike koji se prijave od 4. januara.
+- **Minimum:** 4 km ukupno, ostvarivo jednom ili sabiranjem više prihvaćenih aktivnosti u odgovarajućem periodu.
 - **Minimalna udaljenost:** 4 km.
 - **Kotizacija:** besplatno.
 - **Aktivnosti:** trčanje, hodanje, planinarenje, biciklizam, plivanje i druge prihvatljive aktivnosti uz vjerodostojan dokaz udaljenosti.
@@ -47,7 +48,14 @@ Podržani jezici su bosanski, engleski i njemački. Dostupni su svijetli i tamni
 ├── style.css
 ├── script.js
 ├── i18n.js
-└── README.md
+├── registration.js
+├── activity-submit.js
+├── participant-status.js
+├── supabase-client.js
+├── visual-refinement.css
+└── supabase/
+    ├── functions/submit-activity/index.ts
+    └── migrations/
 ```
 
 ## Lokalni pregled
@@ -56,9 +64,15 @@ Podržani jezici su bosanski, engleski i njemački. Dostupni su svijetli i tamni
 2. Otvori `index.html` u pregledniku ili pokreni lokalni statički server.
 3. Izmjene objavi na GitHub Pages kroz granu `main`.
 
-## Važno o prijavama
+## Status obrazaca
 
-Prijavni obrazac i obrazac za slanje rezultata nisu dio trenutne statičke verzije stranice. Njihovi linkovi i kontakt podaci trebaju biti dodani i provjereni prije početka prikupljanja ličnih podataka. Politika privatnosti na stranici mora biti dopunjena stvarnim kontaktom organizatora, odabranim servisima i konačnim informacijama o obradi podataka prije otvaranja prijava.
+Prijava učesnika i slanje aktivnosti implementirani su, ali su namjerno isključeni u frontend kodu (`REGISTRATION_ENABLED=false` i `ACTIVITY_SUBMISSIONS_ENABLED=false`). Njihovo aktiviranje zahtijeva zasebnu objavu organizatora nakon završne provjere politike privatnosti, kontakt-podataka i backend konfiguracije. Nemoj ručno mijenjati ove zastavice prije te objave.
+
+Minimalnih 4 km predstavlja zbir prihvaćenih aktivnosti u periodu koji važi za datum registracije. Svaka aktivnost se šalje zasebno, a dokaz mora prikazivati datum i udaljenost.
+
+## Kontakt-forma
+
+Kontakt-forma koristi FormSubmit AJAX endpoint i šalje poruke na adresu `detrix233@gmail.com`. FormSubmit može zahtijevati jednokratnu aktivaciju adrese. Ovaj servis je vanjski pružalac usluge i mora biti naveden u konačnoj politici privatnosti.
 
 ## Organizator
 
