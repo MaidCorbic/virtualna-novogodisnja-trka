@@ -1,0 +1,2 @@
+[functions.submit-activity]
+verify_jwt = false

@@ -2844,3 +2844,23 @@ html[data-theme="dark"] .participant-status-metric{background:#182d43;border-col
 html[data-theme="dark"] .participant-status-metric span,html[data-theme="dark"] .participant-status-note{color:#b1c4d6}
 html[data-theme="dark"] .participant-status-metric strong{color:#f2f6fb}
 @media(max-width:620px){.participant-status-form{grid-template-columns:1fr}.participant-status-form .registration-submit{grid-column:auto}.participant-status-grid{grid-template-columns:1fr}}
+
+
+/* Activity evidence submission — secure endpoint prepared, UI disabled until release. */
+.activity-submit-card{max-width:900px;margin:22px auto 0;padding:clamp(22px,4vw,38px);border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#fff,#f3f8fc);box-shadow:0 20px 55px rgba(12,34,57,.07)}
+.activity-submit-card .registration-card-heading h2{font-size:clamp(25px,3vw,32px)}
+.activity-submit-closed{display:grid;gap:5px;margin:20px 0;padding:15px 17px;border:1px solid #e6d5ad;border-radius:10px;background:#fff9eb;color:#725b32;font-size:12px;line-height:1.65}
+.activity-submit-closed strong{font-size:13px}
+.activity-submit-form fieldset{border:0;padding:0;margin:0;min-width:0}
+.activity-submit-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.activity-submit-form select,.activity-submit-form textarea,.activity-submit-form input[type="file"]{width:100%;min-height:44px;padding:11px 13px;border:1px solid #dce6ee;border-radius:8px;background:#fff;color:#172b40;font:inherit;font-size:12px}
+.activity-submit-form textarea{resize:vertical}
+.activity-submit-form input[type="file"]{padding:9px}
+.activity-submit-form .registration-submit{cursor:pointer}
+.activity-submit-form .registration-submit:disabled{opacity:.6;cursor:wait}
+.activity-submit-result{margin-top:14px;padding:14px;border:1px solid #b9d9c4;border-radius:10px;background:#f0faf3;color:#245b38;font-size:12px;line-height:1.6}
+.activity-submit-error{color:#a34444}
+html[data-theme="dark"] .activity-submit-card{background:#182d43;border-color:#2a4056}
+html[data-theme="dark"] .activity-submit-closed{background:#342d20;border-color:#78633b;color:#f0dcae}
+html[data-theme="dark"] .activity-submit-form select,html[data-theme="dark"] .activity-submit-form textarea,html[data-theme="dark"] .activity-submit-form input[type="file"]{background:#102238;border-color:#38516a;color:#eef5fb}
+@media(max-width:620px){.activity-submit-fields{grid-template-columns:1fr}}

@@ -1,0 +1,52 @@
+// Activity evidence submission. Keep disabled until the organiser completes privacy and release checks.
+import { raceSupabase } from "./supabase-client.js";
+
+const ACTIVITY_SUBMISSIONS_ENABLED = false;
+const form = document.querySelector("#activity-submit-form");
+if (form) {
+  const fieldset = form.querySelector("fieldset");
+  const message = document.querySelector("#activity-submit-message");
+  const result = document.querySelector("#activity-submit-result");
+  const button = form.querySelector('button[type="submit"]');
+
+  if (ACTIVITY_SUBMISSIONS_ENABLED) {
+    fieldset.disabled = false;
+    document.querySelector("#activity-submit-closed")?.setAttribute("hidden", "");
+    message.textContent = "Unesi podatke aktivnosti i priloži dokaz. Prijava mora biti prethodno odobrena.";
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!ACTIVITY_SUBMISSIONS_ENABLED || !form.reportValidity()) return;
+    const data = new FormData(form);
+    const file = data.get("proof");
+    if (!(file instanceof File) || file.size > 10 * 1024 * 1024) {
+      message.textContent = "Odaberi fajl veličine do 10 MB.";
+      message.classList.add("activity-submit-error");
+      return;
+    }
+    if (!data.get("activity_declaration")) return;
+
+    data.delete("activity_declaration");
+    button.disabled = true;
+    message.classList.remove("activity-submit-error");
+    message.textContent = "Sigurno šaljemo aktivnost i dokaz…";
+    result.hidden = true;
+    result.textContent = "";
+
+    try {
+      const { data: response, error } = await raceSupabase.functions.invoke("submit-activity", { body: data });
+      if (error) throw error;
+      if (!response?.success) throw new Error(response?.error || "Aktivnost nije poslata.");
+      result.textContent = response.message || "Aktivnost je dostavljena na pregled.";
+      result.hidden = false;
+      message.textContent = "Uspješno poslano.";
+      form.reset();
+    } catch (error) {
+      message.classList.add("activity-submit-error");
+      message.textContent = error?.context?.error || error?.message || "Slanje nije uspjelo. Pokušaj ponovo.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+}

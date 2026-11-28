@@ -432,6 +432,34 @@
           <p class="registration-form-status" id="registration-form-status" aria-live="polite">Prijave još nisu otvorene.</p>
         </form>
         <div class="registration-result" id="registration-result" hidden aria-live="polite"></div>
+        <div class="activity-submit-card" id="dostava-aktivnosti">
+          <div class="registration-card-heading">
+            <div class="section-kicker">TVOJ REZULTAT · DOKAZ AKTIVNOSTI</div>
+            <h2>Pošalji svoju aktivnost</h2>
+            <p>Nakon odobrene registracije, ovdje ćeš moći prijaviti trčanje, hodanje, planinarenje, biciklizam, plivanje ili drugu aktivnost i dostaviti dokaz.</p>
+          </div>
+          <div class="activity-submit-closed" id="activity-submit-closed" role="status">
+            <strong>Slanje aktivnosti još nije aktivirano.</strong>
+            <span>Sistem za sigurnu dostavu dokaza je pripremljen. Biće omogućen nakon završne provjere pravila, privatnosti i serverske funkcije.</span>
+          </div>
+          <form id="activity-submit-form" class="activity-submit-form" novalidate>
+            <fieldset disabled>
+              <label class="registration-field"><span>JEDINSTVENI KOD UČESNIKA *</span><input name="participant_code" type="text" maxlength="32" required autocomplete="off" placeholder="Npr. VNT27-000001"></label>
+              <label class="registration-field"><span>PRISTUPNI TOKEN *</span><input name="access_token" type="password" minlength="20" maxlength="200" required autocomplete="off" spellcheck="false" placeholder="Token dobijen prilikom registracije"></label>
+              <div class="activity-submit-fields">
+                <label class="registration-field"><span>VRSTA AKTIVNOSTI *</span><select name="activity_type" required><option value="">Odaberi aktivnost</option><option value="running">Trčanje</option><option value="walking">Hodanje</option><option value="hiking">Planinarenje</option><option value="cycling">Biciklizam</option><option value="swimming">Plivanje</option><option value="other">Druga aktivnost</option></select></label>
+                <label class="registration-field"><span>PREĐENA UDALJENOST (KM) *</span><input name="distance_km" type="number" min="4" max="1000" step="0.01" required inputmode="decimal" placeholder="Npr. 5.25"></label>
+                <label class="registration-field"><span>DATUM AKTIVNOSTI *</span><input name="activity_date" type="date" min="2026-12-15" max="2027-01-15" required></label>
+              </div>
+              <label class="registration-field"><span>DOKAZ AKTIVNOSTI * (JPG, PNG, WEBP ILI PDF · MAX 10 MB)</span><input name="proof" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required></label>
+              <label class="registration-field"><span>NAPOMENA (OPCIONALNO)</span><textarea name="participant_note" rows="3" maxlength="500" placeholder="Kratka napomena za organizatora"></textarea></label>
+              <label class="registration-check"><input name="activity_declaration" type="checkbox" required><span>Potvrđujem da su uneseni podaci tačni i da dostavljeni dokaz pripada prijavljenoj aktivnosti. *</span></label>
+              <button class="registration-submit" type="submit">POŠALJI AKTIVNOST NA PROVJERU <span aria-hidden="true">↗</span></button>
+            </fieldset>
+            <p class="registration-form-status" id="activity-submit-message" aria-live="polite">Obrazac je trenutno u pripremi.</p>
+            <div class="activity-submit-result" id="activity-submit-result" hidden aria-live="polite"></div>
+          </form>
+        </div>
         <div class="participant-status-card" id="provjera-statusa">
           <div class="registration-card-heading">
             <div class="section-kicker">PODRŠKA UČESNICIMA</div>
@@ -500,5 +528,6 @@
   <script type="module" src="./supabase-client.js?v=20261127-01"></script>
   <script type="module" src="./registration.js?v=20261128-01"></script>
   <script type="module" src="./participant-status.js?v=20261128-01"></script>
+  <script type="module" src="./activity-submit.js?v=20261128-01"></script>
 </body>
 </html>

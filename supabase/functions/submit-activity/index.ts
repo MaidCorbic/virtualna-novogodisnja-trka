@@ -1,0 +1,130 @@
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "https://maidcorbic.github.io",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Vary": "Origin"
+};
+
+const json = (status: number, payload: Record<string, unknown>) =>
+  new Response(JSON.stringify(payload), {
+    status,
+    headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
+  });
+
+function localSarajevoDate(): string {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Sarajevo", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(new Date());
+  const part = (type: string) => parts.find((item) => item.type === type)?.value ?? "";
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}
+
+function validFileSignature(bytes: Uint8Array, mime: string): boolean {
+  if (mime === "image/jpeg") return bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  if (mime === "image/png") return bytes.length >= 8 && [137,80,78,71,13,10,26,10].every((v,i) => bytes[i] === v);
+  if (mime === "image/webp") return bytes.length >= 12 && String.fromCharCode(...bytes.slice(0,4)) === "RIFF" && String.fromCharCode(...bytes.slice(8,12)) === "WEBP";
+  if (mime === "application/pdf") return bytes.length >= 5 && String.fromCharCode(...bytes.slice(0,5)) === "%PDF-";
+  return false;
+}
+
+Deno.serve(async (req) => {
+  const origin = req.headers.get("origin");
+  if (req.method === "OPTIONS") {
+    if (origin !== "https://maidcorbic.github.io") return new Response("Forbidden", { status: 403 });
+    return new Response("ok", { headers: corsHeaders });
+  }
+  if (origin !== "https://maidcorbic.github.io") return json(403, { error: "Nedozvoljen izvor zahtjeva." });
+  if (req.method !== "POST") return json(405, { error: "Metoda nije dozvoljena." });
+  const declaredLength = Number(req.headers.get("content-length") || 0);
+  if (declaredLength > 11 * 1024 * 1024) return json(413, { error: "Zahtjev je prevelik." });
+
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!supabaseUrl || !serviceKey) return json(500, { error: "Serverska konfiguracija nije potpuna." });
+
+  try {
+    const form = await req.formData();
+    const code = String(form.get("participant_code") || "").trim().toUpperCase();
+    const token = String(form.get("access_token") || "").trim();
+    const type = String(form.get("activity_type") || "");
+    const distance = Number(form.get("distance_km"));
+    const date = String(form.get("activity_date") || "");
+    const note = String(form.get("participant_note") || "").trim();
+    const proof = form.get("proof");
+
+    if (!/^VNT27-[0-9]{6}$/.test(code) || token.length < 32 || token.length > 200) {
+      return json(400, { error: "Unesi ispravan učesnički kod i pristupni token." });
+    }
+    if (!["running","walking","hiking","cycling","swimming","other"].includes(type)) {
+      return json(400, { error: "Odabrana vrsta aktivnosti nije podržana." });
+    }
+    if (!Number.isFinite(distance) || distance < 4 || distance > 1000) {
+      return json(400, { error: "Minimalna udaljenost za prijavu je 4 km." });
+    }
+    if (!/^202[6-7]-\d{2}-\d{2}$/.test(date)) return json(400, { error: "Datum aktivnosti nije ispravan." });
+    const today = localSarajevoDate();
+    if (today < "2026-12-15" || today > "2027-01-15") return json(403, { error: "Period dostave aktivnosti nije otvoren." });
+    if (date < "2026-12-15" || date > "2027-01-15" || date > today) {
+      return json(400, { error: "Aktivnost mora biti iz perioda 15.12.2026–15.01.2027 i ne može biti iz budućnosti." });
+    }
+    const deadline = date <= "2027-01-03" ? "2027-01-03" : "2027-01-15";
+    if (today > deadline) return json(403, { error: "Rok za dostavu dokaza za odabrani period je istekao." });
+    if (note.length > 500) return json(400, { error: "Napomena može sadržavati najviše 500 znakova." });
+    if (!(proof instanceof File) || proof.size < 1 || proof.size > 10 * 1024 * 1024) {
+      return json(400, { error: "Dodaj dokaz u dozvoljenom formatu, veličine do 10 MB." });
+    }
+    const allowed = ["image/jpeg","image/png","image/webp","application/pdf"];
+    if (!allowed.includes(proof.type)) return json(400, { error: "Dozvoljeni su JPG, PNG, WEBP ili PDF fajlovi." });
+    const bytes = new Uint8Array(await proof.arrayBuffer());
+    if (!validFileSignature(bytes, proof.type)) return json(400, { error: "Sadržaj fajla ne odgovara odabranom formatu." });
+
+    const admin = createClient(supabaseUrl, serviceKey, {
+      auth: { persistSession: false, autoRefreshToken: false }
+    });
+    const { data: verified, error: verifyError } = await admin.rpc("verify_participant_for_activity", {
+      p_participant_code: code,
+      p_access_token: token
+    });
+    if (verifyError) {
+      console.error("Participant verification RPC failed:", verifyError.message);
+      return json(500, { error: "Provjera učesnika trenutno nije moguća." });
+    }
+    const participant = Array.isArray(verified) ? verified[0] : verified;
+    if (!participant?.participant_id) return json(401, { error: "Kod ili pristupni token nisu ispravni." });
+    if (participant.registration_status !== "approved") {
+      return json(403, { error: "Prijava mora biti odobrena prije dostave aktivnosti." });
+    }
+
+    const extension = ({ "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp", "application/pdf":"pdf" } as Record<string,string>)[proof.type];
+    const objectPath = `${participant.participant_id}/${crypto.randomUUID()}.${extension}`;
+    const { error: uploadError } = await admin.storage.from("activity-proofs").upload(objectPath, bytes, {
+      contentType: proof.type, upsert: false
+    });
+    if (uploadError) {
+      console.error("Private evidence upload failed:", uploadError.message);
+      return json(500, { error: "Dokaz nije moguće sačuvati. Pokušaj ponovo." });
+    }
+
+    const { error: insertError } = await admin.from("activity_submissions").insert({
+      participant_id: participant.participant_id,
+      activity_type: type,
+      distance_km: distance,
+      activity_date: date,
+      proof_object_path: objectPath,
+      participant_note: note || null,
+      review_status: "pending"
+    });
+    if (insertError) {
+      await admin.storage.from("activity-proofs").remove([objectPath]);
+      console.error("Activity record insert failed:", insertError.message);
+      return json(500, { error: "Prijava aktivnosti nije sačuvana. Pokušaj ponovo." });
+    }
+
+    return json(201, { success: true, message: "Aktivnost je uspješno dostavljena i čeka pregled organizatora." });
+  } catch (error) {
+    console.error("Activity submission failed:", error instanceof Error ? error.message : "unknown error");
+    return json(400, { error: "Podaci nisu mogli biti obrađeni. Provjeri obrazac i pokušaj ponovo." });
+  }
+});
