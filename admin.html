@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#0b1930">
+  <title>Administracija | Virtualna novogodišnja trka</title>
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./admin.css?v=20261128-01">
+</head>
+<body>
+  <header class="admin-header">
+    <a class="admin-brand" href="./" aria-label="Povratak na javnu stranicu">
+      <img src="./assets/logo.svg" alt="">
+      <span><strong>TUZLA</strong><small>VIRTUALNA TRKA · ADMIN</small></span>
+    </a>
+    <a class="back-link" href="./">Javna stranica <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="admin-shell">
+    <section class="login-panel panel" id="login-panel">
+      <p class="eyebrow">ZAŠTIĆENI PRISTUP</p>
+      <h1>Administracija <em>trke.</em></h1>
+      <p class="intro">Prijavi se administratorskim Supabase računom. Pristup se dodatno provjerava prema administratorskoj listi događaja.</p>
+      <form id="login-form">
+        <label for="admin-email">E-mail adresa</label>
+        <input id="admin-email" name="email" type="email" autocomplete="username" required>
+        <label for="admin-password">Lozinka</label>
+        <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+        <button class="button button-primary" id="login-button" type="submit">Prijavi se</button>
+      </form>
+      <p class="status-message" id="login-message" role="status" aria-live="polite"></p>
+      <p class="security-note">Ova stranica ne omogućava registraciju novih administratora. Pristup imaju samo računi upisani u administratorsku listu događaja.</p>
+    </section>
+
+    <section class="dashboard" id="dashboard" hidden>
+      <div class="dashboard-heading">
+        <div>
+          <p class="eyebrow">KONTROLNI CENTAR</p>
+          <h1>Pregled <em>događaja.</em></h1>
+          <p class="intro" id="admin-identity"></p>
+        </div>
+        <button class="button button-quiet" id="logout-button" type="button">Odjavi se</button>
+      </div>
+
+      <p class="status-message global-message" id="dashboard-message" role="status" aria-live="polite"></p>
+
+      <div class="stats-grid" aria-label="Sažetak događaja">
+        <article class="stat-card"><span>UKUPNO PRIJAVA</span><strong id="stat-participants">—</strong><small>Svi evidentirani učesnici</small></article>
+        <article class="stat-card"><span>ČEKA ODOBRENJE</span><strong id="stat-pending-participants">—</strong><small>Registracije na čekanju</small></article>
+        <article class="stat-card"><span>AKTIVNOSTI NA PREGLEDU</span><strong id="stat-pending-activities">—</strong><small>Dokazi koji čekaju odluku</small></article>
+        <article class="stat-card"><span>ODOBRENI KILOMETRI</span><strong id="stat-kilometres">—</strong><small>Zbir odobrenih aktivnosti</small></article>
+      </div>
+
+      <section class="panel data-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">UČESNICI</p><h2>Registracije</h2></div>
+          <button class="button button-quiet" id="refresh-button" type="button">Osvježi podatke</button>
+        </div>
+        <div class="toolbar">
+          <label class="search-label" for="participant-search">Pretraga učesnika</label>
+          <input id="participant-search" type="search" placeholder="Ime, e-mail ili kod učesnika">
+          <label class="filter-label" for="participant-filter">Status</label>
+          <select id="participant-filter">
+            <option value="all">Svi statusi</option>
+            <option value="pending">Na čekanju</option>
+            <option value="approved">Odobreni</option>
+            <option value="rejected">Odbijeni</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Učesnik</th><th>Kontakt</th><th>Lokacija</th><th>Prijavljen</th><th>Status</th><th>Odluka</th></tr></thead>
+            <tbody id="participants-body"><tr><td colspan="6" class="empty-cell">Podaci još nisu učitani.</td></tr></tbody>
+          </table>
+        </div>
+        <p class="table-footnote">Prikazuju se samo podaci dostupni ovlaštenom administratoru. Pristupni tokeni učesnika nisu dostupni u ovom panelu.</p>
+      </section>
+
+      <section class="panel data-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">DOKAZI I REZULTATI</p><h2>Prijavljene aktivnosti</h2></div>
+          <span class="section-meta" id="activity-count">— aktivnosti</span>
+        </div>
+        <div class="toolbar">
+          <label class="search-label" for="activity-search">Pretraga aktivnosti</label>
+          <input id="activity-search" type="search" placeholder="Ime, kod učesnika ili vrsta aktivnosti">
+          <label class="filter-label" for="activity-filter">Status</label>
+          <select id="activity-filter">
+            <option value="all">Svi statusi</option>
+            <option value="pending">Na čekanju</option>
+            <option value="approved">Odobrene</option>
+            <option value="rejected">Odbijene</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Učesnik</th><th>Aktivnost</th><th>Datum</th><th>Udaljenost</th><th>Dokaz</th><th>Status / odluka</th></tr></thead>
+            <tbody id="activities-body"><tr><td colspan="6" class="empty-cell">Podaci još nisu učitani.</td></tr></tbody>
+          </table>
+        </div>
+        <p class="table-footnote">Link za dokaz generiše se na zahtjev i vrijedi pet minuta. Dokazi se nalaze u privatnom Storage bucketu.</p>
+      </section>
+    </section>
+  </main>
+  <footer class="admin-footer">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</footer>
+  <script type="module" src="./admin.js?v=20261128-01"></script>
+</body>
+</html>
