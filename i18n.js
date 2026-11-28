@@ -305,7 +305,12 @@
   });
   Object.assign(translations, {
     "Snijeg: uključen":["Snow: on","Schnee: an"],
-    "Snijeg: isključen":["Snow: off","Schnee: aus"]
+    "Snijeg: isključen":["Snow: off","Schnee: aus"],
+    "JEDNOSTAVNO ZA SVE · 4 KORAKA":["SIMPLE FOR EVERYONE · 4 STEPS","EINFACH FÜR ALLE · 4 SCHRITTE"],
+    "Četiri jednostavna koraka dijele te od završetka novogodišnjeg izazova. Bez obzira gdje se nalaziš, cijeli izazov završavaš na svojoj stazi.":["Four simple steps take you through the New Year challenge. Wherever you are, you complete the challenge on your own route.","Vier einfache Schritte führen dich durch die Neujahrs-Challenge. Egal, wo du bist – du absolvierst sie auf deiner eigenen Strecke."],
+    "Jedan cilj. Tvoj tempo. Tvoja staza.":["One goal. Your pace. Your route.","Ein Ziel. Dein Tempo. Deine Strecke."],
+    "Nema zajedničkog starta ni obavezne lokacije — važno je da ispuniš uslove i pošalješ dokaz u predviđenom roku.":["There is no shared start or required location — simply meet the requirements and submit your proof by the deadline.","Es gibt keinen gemeinsamen Start und keinen vorgeschriebenen Ort – erfülle einfach die Bedingungen und reiche deinen Nachweis fristgerecht ein."],
+    "Upoznaj pravila":["Explore the rules","Lerne die Regeln kennen"]
   });
   const root = document.documentElement;
   const selector = document.querySelector("#language-select");
