@@ -38,6 +38,7 @@
       setProgress(100);
       preloader.classList.add("is-hidden");
       document.documentElement.classList.add("loader-timeout");
+      document.documentElement.classList.remove("is-preloading");
       const removeDelay = immediate || prefersReducedMotion ? 0 : 720;
       window.setTimeout(() => preloader.remove(), removeDelay);
     };
