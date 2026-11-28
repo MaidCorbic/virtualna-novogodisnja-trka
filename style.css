@@ -2829,3 +2829,51 @@ html.js .winter-preloader .preloader-skip{min-height:36px}
   html.js .winter-preloader .preloader-loading{font-size:9px}
   html.js .winter-preloader .preloader-skip{min-height:30px;padding:5px 10px;font-size:9px}
 }
+
+
+/* World community section */
+.world-section{position:relative;overflow:hidden;padding:clamp(76px,9vw,116px) 0;background:linear-gradient(135deg,#0b1930 0%,#102744 58%,#173653 100%);color:#f7f9fc}
+.world-section:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 82% 16%,rgba(232,196,119,.13),transparent 30%),radial-gradient(circle at 8% 88%,rgba(115,165,199,.12),transparent 34%)}
+.world-shell{position:relative;z-index:1}
+.world-heading{max-width:700px;margin:0 auto 42px;text-align:center}
+.world-heading .section-kicker{color:#e8c477}
+.world-heading h2{margin:15px 0;font-family:var(--serif);font-size:clamp(32px,4.5vw,52px);line-height:1.12;letter-spacing:-.04em;color:#fff}
+.world-heading p{max-width:620px;margin:0 auto;color:#c4d0df;font-size:15px;line-height:1.8}
+.world-content{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.8fr);gap:24px;align-items:stretch}
+.world-map-panel,.world-stats-panel{border:1px solid rgba(224,236,248,.14);border-radius:20px;background:rgba(255,255,255,.055);backdrop-filter:blur(12px)}
+.world-map-panel{padding:22px 22px 15px;min-width:0}
+.world-map-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#d5dfeb;font-size:9px;font-weight:800;letter-spacing:.16em}
+.world-map-label{color:#e8c477}
+.world-map-live{display:inline-flex;align-items:center;gap:8px;color:#b9d6c9}
+.world-map-live i{width:7px;height:7px;border-radius:50%;background:#76c99b;box-shadow:0 0 0 4px rgba(118,201,155,.12)}
+.world-map-art{display:block;width:100%;height:auto;max-height:370px;margin:12px auto 0;overflow:visible}
+.world-map-art .world-land{filter:drop-shadow(0 8px 15px rgba(0,0,0,.16))}
+.world-tuzla-halo{fill:#e8c477;opacity:.28;filter:url(#world-glow)}
+.world-tuzla-dot{fill:#fff;stroke:#e8c477;stroke-width:4}
+.world-tuzla-line{fill:none;stroke:#e8c477;stroke-width:2}
+.world-tuzla-text{fill:#fff;font:800 15px Inter,sans-serif;letter-spacing:3px}
+.world-map-caption{fill:rgba(220,231,243,.42);font:700 10px Inter,sans-serif;letter-spacing:4px}
+.world-map-note{margin:0;color:#9fb0c4;font-size:10px;line-height:1.6;text-align:center}
+.world-stats-panel{padding:22px;display:flex;flex-direction:column;min-width:0}
+.world-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.world-stat{min-width:0;padding:17px 15px;border:1px solid rgba(224,236,248,.12);border-radius:13px;background:rgba(4,16,32,.22)}
+.world-stat span,.world-stat small{display:block;color:#b8c6d6}
+.world-stat span{font-size:9px;font-weight:800;letter-spacing:.14em}
+.world-stat strong{display:block;margin:7px 0 2px;color:#fff;font-family:var(--serif);font-size:clamp(27px,3vw,38px);line-height:1.1}
+.world-stat small{font-size:10px;line-height:1.5}
+.world-stat-highlight{background:rgba(232,196,119,.1);border-color:rgba(232,196,119,.24)}
+.world-stat-highlight strong{color:#f0d69d}
+.world-country-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:25px 0 10px}
+.world-country-heading h3{margin:0;color:#fff;font-family:var(--serif);font-size:17px}
+.world-country-heading>span{color:#9fb0c4;font-size:9px}
+.world-country-list{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.world-country-item{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(224,236,248,.1)}
+.world-country-rank{color:#d8b66f;font-size:10px;font-weight:800}
+.world-country-name{overflow:hidden;color:#e7edf5;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+.world-country-count{color:#fff;font-size:12px;font-variant-numeric:tabular-nums}
+.world-country-empty{padding:16px 0;color:#b9c7d7;font-size:12px;line-height:1.65}
+.world-data-note{margin:12px 0 0;color:#8fa2b9;font-size:10px;line-height:1.6}
+@media(max-width:820px){.world-content{grid-template-columns:1fr}.world-map-art{max-height:320px}}
+@media(max-width:520px){.world-section{padding:68px 0}.world-map-panel,.world-stats-panel{padding:16px;border-radius:15px}.world-map-topline{font-size:8px}.world-map-art{margin-top:18px}.world-stat{padding:14px 12px}.world-country-heading{align-items:flex-start;flex-direction:column;gap:4px}}
+[data-theme="dark"] .world-section{background:linear-gradient(135deg,#071323 0%,#0b1d32 58%,#102b43 100%)}
+@media(prefers-reduced-motion:reduce){.world-section *{scroll-behavior:auto}}
