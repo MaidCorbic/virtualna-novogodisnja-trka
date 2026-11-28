@@ -222,9 +222,9 @@
     let countdownTimer = null;
     let countdownEnded = false;
     const openLabels = {
-      bs: "PRIJAVE SU OTVORENE",
-      en: "REGISTRATION IS OPEN",
-      de: "DIE ANMELDUNG IST GEÖFFNET"
+      bs: "PLANIRANI POČETAK: 1. DECEMBAR 2026.",
+      en: "PLANNED START: 1 DECEMBER 2026",
+      de: "GEPLANTER START: 1. DEZEMBER 2026"
     };
     const refreshOpenLabel = () => {
       if (countdownEnded && label) {
