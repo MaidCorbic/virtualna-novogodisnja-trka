@@ -564,7 +564,6 @@ html.js .winter-preloader{
   .feature-card-facts small{font-size:10px}
   .feature-card-foot{font-size:8px;flex-wrap:wrap}
   .intro-stamp{width:105px;height:105px;right:-7px;bottom:-8px}
-  .preloader-emblem{width:76px;height:76px}
 }
 @media(max-width:390px){
   :root{--wrap:calc(100% - 28px)}
@@ -585,7 +584,6 @@ html.js .winter-preloader{
   .feature-card-foot{font-size:7px}
 }
 @media(prefers-reduced-motion:reduce){
-  .preloader-emblem:before,.preloader-progress span,.preloader-snow span{animation:none!important}
   html.js .winter-preloader{transition:none}
 }
 
@@ -949,91 +947,6 @@ nav a{font-size:13px}
 .hero-carousel-dot.is-active{width:23px;background:var(--gold)}
 .hero-carousel-arrow:focus-visible,.hero-carousel-toggle:focus-visible,.hero-carousel-dot:focus-visible{outline:2px solid var(--gold-light);outline-offset:4px}
 
-/* Refined, interactive preloader */
-html.js .winter-preloader{
-  background:#07192e;
-  transition:opacity .65s ease,visibility .65s ease;
-}
-.preloader-backdrop{
-  position:absolute;inset:0;overflow:hidden;
-  background:
-    linear-gradient(145deg,rgba(5,19,37,.87),rgba(8,32,56,.72)),
-    url("./assets/panonika-winter-illustration.svg") center/cover no-repeat;
-  transform:scale(1.035);
-}
-.preloader-backdrop:after{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(ellipse at 50% 46%,rgba(148,192,222,.2),transparent 48%);
-}
-.preloader-snow{
-  position:absolute;inset:0;overflow:hidden;pointer-events:none;
-  opacity:.7;
-  background-image:
-    radial-gradient(2px 2px at 8% 18%,rgba(255,255,255,.85) 50%,transparent 60%),
-    radial-gradient(2px 2px at 26% 77%,rgba(255,255,255,.7) 50%,transparent 60%),
-    radial-gradient(3px 3px at 43% 31%,rgba(255,255,255,.8) 50%,transparent 60%),
-    radial-gradient(2px 2px at 68% 68%,rgba(255,255,255,.75) 50%,transparent 60%),
-    radial-gradient(3px 3px at 89% 23%,rgba(255,255,255,.75) 50%,transparent 60%);
-  background-size:360px 360px;
-  animation:preloader-snow-drift 18s linear infinite;
-}
-.preloader-content{
-  width:min(100%,440px);
-  padding:35px 36px 27px;
-  border:1px solid rgba(224,239,250,.22);
-  border-radius:22px;
-  background:linear-gradient(145deg,rgba(9,31,54,.78),rgba(6,22,41,.65));
-  box-shadow:0 28px 90px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.08);
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-  animation:preloader-card-in .8s cubic-bezier(.2,.7,.25,1) both;
-}
-.preloader-emblem{
-  width:78px;height:78px;margin-bottom:21px;
-  border:1px solid rgba(232,196,119,.7);
-  background:rgba(255,255,255,.055);
-  box-shadow:0 0 0 8px rgba(255,255,255,.025),0 0 34px rgba(115,177,218,.18);
-}
-.preloader-emblem:before{inset:-5px;border-top-color:#f3d99f;animation:preloader-spin 5s linear infinite}
-.preloader-emblem img{width:58px;height:58px;object-fit:contain}
-.preloader-kicker{margin:0 0 10px;color:#d1dfec;font-family:var(--sans);font-size:10px;font-weight:800;letter-spacing:.2em}
-.preloader-title{
-  margin:0;color:#fff;font-size:clamp(27px,5vw,37px);line-height:1.18;
-  letter-spacing:-.04em;
-}
-.preloader-caption{margin:12px 0 0;color:#c6d6e5;font-size:14px;line-height:1.55}
-.preloader-progress{
-  width:100%;height:5px;margin-top:27px;overflow:hidden;
-  border-radius:20px;background:rgba(255,255,255,.14);
-  box-shadow:inset 0 1px 2px rgba(0,0,0,.15);
-}
-.preloader-progress span{
-  display:block;width:100%;height:100%;border-radius:inherit;
-  background:linear-gradient(90deg,#a8c8df,#f0d79f);
-  transform:scaleX(var(--load-progress,0));
-  transform-origin:left center;
-  transition:transform .18s linear;
-  animation:none;
-}
-.preloader-status{
-  width:100%;display:flex;align-items:center;gap:9px;margin-top:10px;
-  color:#aebfd0;font-size:11px;text-align:left;
-}
-.preloader-status-dot{
-  width:6px;height:6px;flex:0 0 6px;border-radius:50%;
-  background:#e8c477;box-shadow:0 0 0 4px rgba(232,196,119,.13);
-}
-.preloader-status strong{margin-left:auto;color:#e5d4ae;font-size:11px;font-variant-numeric:tabular-nums}
-.preloader-skip{
-  margin-top:23px;padding:9px 14px;border:1px solid rgba(255,255,255,.22);
-  border-radius:30px;background:rgba(255,255,255,.045);color:#e8f0f7;
-  font-family:var(--sans);font-size:12px;font-weight:700;cursor:pointer;
-  transition:background .2s,border-color .2s,color .2s;
-}
-.preloader-skip:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.48);color:#fff}
-.preloader-skip:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-@keyframes preloader-snow-drift{from{transform:translateY(-30px)}to{transform:translateY(120px)}}
-@keyframes preloader-card-in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:700px){
   .hero-carousel-slide img{object-position:58% center}
   .hero-bottomline .hero-carousel-bar{min-height:96px;gap:14px;padding:11px 0}
@@ -1044,11 +957,6 @@ html.js .winter-preloader{
   .hero-carousel-controls{gap:6px}
   .hero-carousel-arrow,.hero-carousel-toggle{width:32px;height:32px}
   .hero-carousel-dot.is-active{width:19px}
-  .preloader-content{padding:30px 23px 23px;border-radius:18px}
-  .preloader-emblem{width:70px;height:70px;margin-bottom:18px}
-  .preloader-emblem img{width:52px;height:52px}
-  .preloader-caption{font-size:13px}
-  .preloader-skip{margin-top:20px}
   h1{font-size:clamp(44px,11vw,66px)}
   h2{font-size:clamp(32px,8vw,40px)}
   .intro-copy>p:not(.section-lead),.section-heading p,.step-card p,.date-row p,.award-copy p,.register-panel>p,.contact-copy p{font-size:14px}
@@ -1060,7 +968,6 @@ html.js .winter-preloader{
   .hero-carousel-arrow,.hero-carousel-toggle{width:29px;height:29px}
 }
 @media(prefers-reduced-motion:reduce){
-  .preloader-snow,.preloader-emblem:before,.preloader-content{animation:none!important}
   .hero-carousel-slide,.hero-carousel-slide img,.hero-carousel-arrow,.hero-carousel-toggle{transition:none!important}
 }
 
