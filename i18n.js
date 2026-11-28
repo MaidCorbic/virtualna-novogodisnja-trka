@@ -370,6 +370,41 @@
     "Napiši svoju poruku...":["Write your message...","Schreibe deine Nachricht..."],
     "i saglasan/na sam da se podaci koriste radi odgovora na moj upit.":["and agree to the use of my data to respond to my enquiry.","und stimme der Verwendung meiner Daten zur Beantwortung meiner Anfrage zu."],
     "Obrazac šalje poruku na e-mail organizatora.":["The form sends your message to the organiser’s email address.","Das Formular sendet deine Nachricht an die E-Mail-Adresse des Veranstalters."],
+    "Prijave su otvorene. Popuni sva obavezna polja.":["Registration is open. Complete all required fields.","Die Anmeldung ist geöffnet. Fülle alle Pflichtfelder aus."],
+    "Prijave još nisu aktivirane. Podaci se ne prikupljaju.":["Registration is not yet enabled. No data is being collected.","Die Anmeldung ist noch nicht freigeschaltet. Es werden keine Daten erhoben."],
+    "Obrađujemo prijavu…":["Processing your registration…","Deine Anmeldung wird verarbeitet…"],
+    "Sistem nije vratio potvrdu prijave. Obrati se organizatoru.":["The system did not return a registration confirmation. Contact the organiser.","Das System hat keine Anmeldebestätigung zurückgegeben. Wende dich an den Veranstalter."],
+    "Prijava je zaprimljena":["Registration received","Anmeldung eingegangen"],
+    "Tvoj jedinstveni kod: ":["Your unique code: ","Dein persönlicher Code: "],
+    "Pristupni token: ":["Access token: ","Zugangstoken: "],
+    "Sačuvaj kod i token na sigurnom mjestu. Token se prikazuje samo jednom i organizator ga ne može ponovo prikazati.":["Keep your code and token in a safe place. The token is shown only once and the organiser cannot display it again.","Bewahre deinen Code und Token sicher auf. Der Token wird nur einmal angezeigt und kann vom Veranstalter nicht erneut angezeigt werden."],
+    "Kopiraj kod i token":["Copy code and token","Code und Token kopieren"],
+    "Kopirano":["Copied","Kopiert"],
+    "Prijavu trenutno nije moguće obraditi. Pokušaj ponovo.":["Your registration could not be processed. Please try again.","Deine Anmeldung konnte nicht verarbeitet werden. Bitte versuche es erneut."],
+    "Unesi podatke aktivnosti i priloži dokaz. Prijava mora biti prethodno odobrena.":["Enter your activity details and attach evidence. Your registration must already be approved.","Gib deine Aktivitätsdaten ein und füge einen Nachweis bei. Deine Anmeldung muss zuvor genehmigt worden sein."],
+    "Odaberi fajl veličine do 10 MB.":["Choose a file up to 10 MB in size.","Wähle eine Datei mit einer Größe von höchstens 10 MB."],
+    "Sigurno šaljemo aktivnost i dokaz…":["Securely submitting your activity and evidence…","Deine Aktivität und dein Nachweis werden sicher übermittelt…"],
+    "Aktivnost nije poslata.":["The activity was not submitted.","Die Aktivität wurde nicht übermittelt."],
+    "Aktivnost je dostavljena na pregled.":["Your activity has been submitted for review.","Deine Aktivität wurde zur Prüfung eingereicht."],
+    "Uspješno poslano.":["Submitted successfully.","Erfolgreich übermittelt."],
+    "Slanje nije uspjelo. Pokušaj ponovo.":["Submission failed. Please try again.","Die Übermittlung ist fehlgeschlagen. Bitte versuche es erneut."],
+    "Provjeravamo podatke…":["Checking your details…","Deine Angaben werden überprüft…"],
+    "Podaci nisu pronađeni. Provjeri kod i token.":["No matching details were found. Check your code and token.","Es wurden keine passenden Angaben gefunden. Überprüfe deinen Code und Token."],
+    "Status učesnika: ":["Participant status: ","Teilnahmestatus: "],
+    "STATUS PRIJAVE":["REGISTRATION STATUS","ANMELDESTATUS"],
+    "ODOBRENE AKTIVNOSTI":["APPROVED ACTIVITIES","GENEHMIGTE AKTIVITÄTEN"],
+    "AKTIVNOSTI NA ČEKANJU":["PENDING ACTIVITIES","AUSSTEHENDE AKTIVITÄTEN"],
+    "ODOBRENI KILOMETRI":["APPROVED KILOMETRES","GENEHMIGTE KILOMETER"],
+    "Prikazani su samo podaci povezani s unesenim kodom i tokenom. Ako status nije ispravan ili imaš pitanje, kontaktiraj organizatora.":["Only information associated with the entered code and token is shown. If the status is incorrect or you have a question, contact the organiser.","Es werden nur Informationen angezeigt, die mit dem eingegebenen Code und Token verknüpft sind. Wenn der Status nicht stimmt oder du eine Frage hast, kontaktiere den Veranstalter."],
+    "Podaci su uspješno učitani.":["Details loaded successfully.","Angaben erfolgreich geladen."],
+    "Provjera trenutno nije moguća. Pokušaj ponovo.":["Verification is currently unavailable. Please try again.","Die Überprüfung ist derzeit nicht möglich. Bitte versuche es erneut."],
+    "Nije dostupno":["Not available","Nicht verfügbar"],
+    "Na čekanju":["Pending","Ausstehend"],
+    "Odobrena":["Approved","Genehmigt"],
+    "Odbijena":["Rejected","Abgelehnt"],
+    "Aktivna":["Active","Aktiv"],
+    "Završena":["Completed","Abgeschlossen"],
+    "Zbirna statistika trenutno nije dostupna.":["Summary statistics are currently unavailable.","Die Gesamtstatistik ist derzeit nicht verfügbar."],
   });
   
   Object.assign(translations, {
@@ -514,6 +549,11 @@
   });
 
   const root = document.documentElement;
+  window.raceTranslate = (source) => {
+    const entry = translations[source];
+    const lang = root.lang || "bs";
+    return entry ? (lang === "en" ? entry[0] : lang === "de" ? entry[1] : source) : source;
+  };
   const selector = document.querySelector("#language-select");
   const themeButton = document.querySelector("#theme-toggle");
   const originalNodes = [];
