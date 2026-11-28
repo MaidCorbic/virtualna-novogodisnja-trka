@@ -1447,3 +1447,173 @@ html[data-theme="dark"] textarea:focus-visible {
   .contact-submit:hover,
   .site-footer a:hover { transform: none !important; }
 }
+
+
+/* =====================================================================
+   FINISHING PASS — one page scrollbar, consistent typography and contrast
+   ===================================================================== */
+
+/* Keep the document as the only vertical scroll container.
+   The intro overlay itself must never create a second scrollbar. */
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+html.is-preloading {
+  overflow: hidden;
+  scrollbar-width: none;
+}
+html.is-preloading::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+html::-webkit-scrollbar:horizontal {
+  display: none;
+  height: 0;
+}
+html::-webkit-scrollbar:vertical {
+  width: 10px;
+}
+html::-webkit-scrollbar-corner {
+  display: none;
+}
+
+/* One clear type system: Inter for interface/body copy, Sora for headings
+   and the few large numeric display elements. */
+body,
+button,
+input,
+select,
+textarea {
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-synthesis: none;
+}
+button,
+input,
+select,
+textarea {
+  font-size: inherit;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.preloader-title,
+.community-stat strong,
+.countdown-unit strong,
+.dates-minimum > strong,
+.organizer-highlight strong {
+  font-family: "Sora", "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+}
+p,
+li,
+summary,
+label,
+small,
+figcaption {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+body {
+  font-size: 16px;
+  line-height: 1.72;
+  letter-spacing: -.006em;
+}
+@media (max-width: 700px) {
+  body { font-size: 15px; }
+}
+
+/* Light theme countdown: a visibly tinted surface and clearly separated
+   number tiles, without sacrificing the page's restrained winter palette. */
+html:not([data-theme="dark"]) .countdown-shell {
+  border: 1px solid #b8cadb;
+  background:
+    radial-gradient(circle at 94% 4%, rgba(188, 151, 82, .20), transparent 19rem),
+    linear-gradient(118deg, #e2edf6 0%, #f1f6fa 52%, #f5eddd 100%);
+  box-shadow:
+    0 18px 42px rgba(25, 57, 86, .12),
+    inset 0 1px rgba(255,255,255,.92);
+}
+html:not([data-theme="dark"]) .countdown-shell::before {
+  border-color: rgba(62, 102, 139, .23);
+  box-shadow:
+    0 0 0 15px rgba(62, 102, 139, .045),
+    0 0 0 32px rgba(62, 102, 139, .025);
+}
+html:not([data-theme="dark"]) .countdown-shell .countdown-unit {
+  border: 1px solid #b5c8da;
+  background: linear-gradient(150deg, #ffffff 0%, #e5eef6 100%);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.98),
+    0 7px 18px rgba(20, 49, 76, .10);
+}
+html:not([data-theme="dark"]) .countdown-shell .countdown-unit strong {
+  color: #102b49;
+}
+html:not([data-theme="dark"]) .countdown-shell .countdown-unit small {
+  color: #425d78;
+}
+html:not([data-theme="dark"]) .countdown-shell .countdown-label {
+  color: #294661;
+}
+html:not([data-theme="dark"]) .countdown-shell .countdown-unit.is-ticking {
+  border-color: #a77c32;
+  box-shadow: 0 0 0 3px rgba(167,124,50,.12), 0 7px 18px rgba(20,49,76,.10);
+}
+
+/* Small consistency improvements across the whole page. */
+.section-heading p,
+.community-heading p,
+.contact-copy > p,
+.organizer-copy > p,
+.privacy-card p,
+.faq-item > p {
+  line-height: 1.78;
+}
+.step-card,
+.activity-tile,
+.rule-card,
+.award-card,
+.privacy-card,
+.registration-card,
+.participant-status-card,
+.activity-submit-card,
+.contact-form-card {
+  overflow-wrap: anywhere;
+}
+a,
+button,
+summary,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+@media (max-width: 700px) {
+  .countdown-shell { padding: 24px 17px; }
+  .countdown-units { gap: 7px; }
+  .countdown-unit { min-height: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
