@@ -717,3 +717,30 @@ html[data-theme="dark"] .rules-group-heading > span {
     transition: none !important;
   }
 }
+
+
+/* Closed forms stay informative without showing disabled input controls. */
+#registration-form fieldset:disabled,
+#activity-submit-form fieldset:disabled {
+  display: none;
+}
+#registration-form .registration-form-status,
+#activity-submit-form .registration-form-status {
+  margin-top: 14px;
+}
+.registration-closed,
+.activity-submit-closed {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 17px 19px;
+  line-height: 1.6;
+}
+.registration-closed strong,
+.activity-submit-closed strong {
+  color: #795b28;
+}
+html[data-theme="dark"] .registration-closed strong,
+html[data-theme="dark"] .activity-submit-closed strong {
+  color: #f0d59e;
+}
