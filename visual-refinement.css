@@ -1971,3 +1971,64 @@ html[data-theme="dark"] .winter-transition .goldline { filter: drop-shadow(0 0 7
 .wt-sleigh .sleigh { fill: #b64049 !important; }
 .wt-gift .gift { filter: drop-shadow(0 7px 10px rgba(110,55,48,.18)); }
 .wt-globe .globe { filter: drop-shadow(0 8px 13px rgba(74,113,145,.2)); }
+
+
+/* PREMIUM ART DIRECTION — layered winter scenes with more scale and atmosphere. */
+.winter-transition {
+  height: 150px;
+  margin: -83px auto -76px;
+  filter: drop-shadow(0 11px 18px rgba(40,77,108,.09));
+}
+.winter-transition::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 14% 3%;
+  border-radius: 999px;
+  background:
+    radial-gradient(ellipse at 50% 52%, rgba(202,225,242,.36), transparent 68%),
+    linear-gradient(90deg, transparent, rgba(235,244,251,.28) 22%, rgba(255,255,255,.34) 50%, rgba(235,244,251,.28) 78%, transparent);
+  filter: blur(14px);
+  opacity: .92;
+  pointer-events: none;
+}
+.winter-transition .premium-backdrop { opacity: .92; }
+.winter-transition .premium-foreground { opacity: .98; }
+.winter-transition .premium-backdrop path,
+.winter-transition .premium-backdrop circle,
+.winter-transition .premium-foreground path,
+.winter-transition .premium-foreground circle {
+  vector-effect: non-scaling-stroke;
+}
+.winter-transition .premium-foreground { filter: drop-shadow(0 1px 2px rgba(57,91,119,.12)); }
+.winter-transition .snow,
+.winter-transition .premium-foreground circle {
+  filter: drop-shadow(0 0 5px rgba(255,255,255,.72));
+}
+.winter-transition .premium-backdrop ellipse { filter: blur(1px); }
+.winter-transition .mountain,
+.winter-transition .signpost,
+.winter-transition .clock,
+.winter-transition .globe {
+  filter: drop-shadow(0 3px 4px rgba(56,91,120,.12));
+}
+html[data-theme="dark"] .winter-transition::before {
+  background:
+    radial-gradient(ellipse at 50% 52%, rgba(89,133,168,.25), transparent 70%),
+    linear-gradient(90deg, transparent, rgba(18,42,64,.3) 22%, rgba(29,58,82,.42) 50%, rgba(18,42,64,.3) 78%, transparent);
+  opacity: .95;
+}
+html[data-theme="dark"] .winter-transition .premium-backdrop { opacity: .78; }
+html[data-theme="dark"] .winter-transition .premium-foreground { opacity: .95; }
+html[data-theme="dark"] .winter-transition .premium-foreground,
+html[data-theme="dark"] .winter-transition .snow { filter: drop-shadow(0 0 5px rgba(125,177,212,.28)); }
+@media (max-width: 760px) {
+  .winter-transition { height: 96px; margin-top: -56px; margin-bottom: -48px; }
+  .winter-transition::before { inset: 18% 1%; filter: blur(9px); }
+}
+@media (max-width: 420px) {
+  .winter-transition { height: 78px; margin-top: -46px; margin-bottom: -39px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .winter-transition::before { filter: none; }
+}
