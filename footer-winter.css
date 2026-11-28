@@ -188,3 +188,32 @@
   .footer-winter-star,.footer-winter-flake { animation:none !important; }
   .footer-sled-runner { left:48% !important; top:59% !important; transform:translate(-50%,-50%) !important; }
 }
+
+/* Small CSS pine silhouettes give the downhill scene depth. */
+.footer-winter-pines {
+  position:absolute; z-index:4; left:4%; right:5%; bottom:17%;
+  height:92px; pointer-events:none;
+}
+.footer-winter-pines span {
+  position:absolute; bottom:0; width:0; height:0;
+  border-left:13px solid transparent; border-right:13px solid transparent;
+  border-bottom:38px solid #173750;
+  filter:drop-shadow(0 4px 3px rgba(10,27,45,.16));
+}
+.footer-winter-pines span:before {
+  content:""; position:absolute; left:-10px; top:12px; width:0; height:0;
+  border-left:10px solid transparent; border-right:10px solid transparent;
+  border-bottom:29px solid #21465f;
+}
+.footer-winter-pines span:after {
+  content:""; position:absolute; left:-2px; top:36px; width:4px; height:9px;
+  background:#9a7951;
+}
+.footer-winter-pines span:nth-child(1) { left:4%; transform:scale(.78); }
+.footer-winter-pines span:nth-child(2) { left:15%; transform:scale(1.12); }
+.footer-winter-pines span:nth-child(3) { left:77%; transform:scale(.82); }
+.footer-winter-pines span:nth-child(4) { left:87%; transform:scale(1.15); }
+.footer-winter-pines span:nth-child(5) { left:96%; transform:scale(.7); }
+@media(max-width:760px) {
+  .footer-winter-pines { bottom:14%; transform:scale(.8); transform-origin:bottom left; }
+}
