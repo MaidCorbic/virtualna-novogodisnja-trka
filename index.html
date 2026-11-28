@@ -391,13 +391,47 @@
       <div class="register-panel">
         <div class="register-snow" aria-hidden="true">✳　❄　✳</div>
         <div class="section-kicker">TVOJ NOVI POČETAK</div>
-        <h2>Jesi li spreman/spremna<br>da se pokreneš?</h2>
-        <p>Prijave se otvaraju 1. decembra 2026. godine. Pripremi se, odaberi svoju aktivnost i pridruži se učesnicima iz cijelog svijeta.</p>
+        <h2>Prijavi se na<br>novogodišnji izazov.</h2>
+        <p>Registracijski sistem je pripremljen. Prijave će biti aktivirane nakon završne provjere informacija o zaštiti ličnih podataka.</p>
         <div class="register-actions">
-          <a class="button button-gold" href="#kontakt">Prijava od 01.12.2026. <span aria-hidden="true">→</span></a>
+          <a class="button button-gold" href="#registracijski-obrazac">Registracijski obrazac <span aria-hidden="true">→</span></a>
           <a class="button button-glass" href="#pravila">Pročitaj pravila</a>
         </div>
-        <small class="register-note">Učešće je potpuno besplatno · Minimalna udaljenost 4 km</small>
+        <small class="register-note">Besplatno učešće · Minimalna udaljenost 4 km</small>
+      </div>
+      <div class="registration-card" id="registracijski-obrazac">
+        <div class="registration-card-heading">
+          <div class="section-kicker">PRIJAVA UČESNIKA · 2026/2027</div>
+          <h2>Podaci za registraciju</h2>
+          <p>Ovo je pripremljeni prikaz budućeg obrasca. Slanje prijava trenutno nije aktivno i podaci se ne šalju u bazu.</p>
+        </div>
+        <div class="registration-closed" role="status">
+          <strong>Registracija još nije aktivirana.</strong>
+          <span>Obrazac će biti omogućen nakon završetka provjere politike privatnosti i pratećih informacija.</span>
+        </div>
+        <form id="registration-form" novalidate>
+          <fieldset disabled>
+            <div class="registration-fields">
+              <label class="registration-field"><span>IME I PREZIME *</span><input name="full_name" type="text" minlength="2" maxlength="120" autocomplete="name" required placeholder="Ime i prezime"></label>
+              <label class="registration-field"><span>E-MAIL ADRESA *</span><input name="email" type="email" maxlength="254" autocomplete="email" required placeholder="ime@email.com"></label>
+              <label class="registration-field"><span>GRAD / MJESTO</span><input name="city" type="text" maxlength="100" autocomplete="address-level2" placeholder="Npr. Tuzla"></label>
+              <label class="registration-field"><span>DRŽAVA</span><input name="country" type="text" maxlength="100" autocomplete="country-name" placeholder="Npr. Bosna i Hercegovina"></label>
+            </div>
+            <label class="registration-check"><input type="checkbox" name="is_minor"><span>Učesnik/ca je mlađi/a od 18 godina.</span></label>
+            <div class="guardian-fields" hidden>
+              <label class="registration-field"><span>IME I PREZIME RODITELJA / STARATELJA *</span><input name="guardian_name" type="text" maxlength="120" autocomplete="name"></label>
+              <label class="registration-field"><span>E-MAIL RODITELJA / STARATELJA *</span><input name="guardian_email" type="email" maxlength="254" autocomplete="email"></label>
+              <label class="registration-check"><input type="checkbox" name="guardian_consent"><span>Potvrđujem da sam roditelj/staratelj i dajem saglasnost za učešće maloljetne osobe.</span></label>
+            </div>
+            <div class="registration-consents">
+              <label class="registration-check"><input type="checkbox" name="privacy_consent" required><span>Pročitao/la sam <a href="#privatnost">politiku privatnosti</a> i saglasan/na sam s obradom podataka za organizaciju događaja. *</span></label>
+              <label class="registration-check"><input type="checkbox" name="rules_consent" required><span>Pročitao/la sam i prihvatam <a href="#pravila">pravila trke</a>. *</span></label>
+            </div>
+            <button class="registration-submit" type="submit">POŠALJI PRIJAVU <span aria-hidden="true">↗</span></button>
+          </fieldset>
+          <p class="registration-form-status" id="registration-form-status" aria-live="polite">Prijave još nisu otvorene.</p>
+        </form>
+        <div class="registration-result" id="registration-result" hidden aria-live="polite"></div>
       </div>
     </section>
 
@@ -450,5 +484,6 @@
   <script src="./script.js?v=20261127-19" defer></script>
   <script src="./i18n.js?v=20261127-17" defer></script>
   <script type="module" src="./supabase-client.js?v=20261127-01"></script>
+  <script type="module" src="./registration.js?v=20261128-01"></script>
 </body>
 </html>
