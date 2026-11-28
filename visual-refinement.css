@@ -2654,3 +2654,30 @@ html[data-theme="dark"] .hero-event-card.challenge-glow-card{border-color:rgba(2
 @media(max-width:900px){.hero-event-card.challenge-glow-card{width:min(100%,390px);padding:21px 21px 18px}.challenge-glow-card .challenge-dates{font-size:clamp(18px,3vw,24px)}}
 @media(max-width:620px){.hero-event-card.challenge-glow-card{width:100%;max-width:420px;padding:19px 18px 17px;border-radius:18px}.challenge-card-brand{font-size:8px}.challenge-open{font-size:6px;padding:5px 7px}.challenge-distance-panel{min-height:91px;margin-top:15px}.challenge-distance-copy>strong{font-size:47px}.challenge-card-facts{gap:7px}.challenge-fact{padding:9px 8px}.challenge-glow-card .challenge-card-foot{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.hero-event-card.challenge-glow-card,.challenge-glow-card::after,.challenge-distance-panel::before,.challenge-distance-art span{animation:none!important}}
+
+
+/* Simplified hero challenge card: remove gold accents, decorative icons and frame. */
+.hero-event-card.challenge-glow-card{
+  border:0!important;
+  background:
+    radial-gradient(ellipse at 88% 8%,rgba(73,160,255,.15),transparent 36%),
+    linear-gradient(145deg,rgba(7,21,43,.96),rgba(11,35,62,.94) 52%,rgba(5,19,38,.98))!important;
+  box-shadow:0 22px 58px rgba(0,0,0,.32)!important;
+  animation:none!important;
+}
+.challenge-glow-card::before,.challenge-glow-card::after,
+.challenge-card-orbit,.challenge-brand-icon,.challenge-distance-art,
+.challenge-fact-icon,.challenge-foot-spark{display:none!important}
+.challenge-glow-card .challenge-date-separator,
+.challenge-distance-copy small,
+.challenge-glow-card .hero-late-deadline strong,
+.challenge-glow-card .challenge-card-foot{color:#b9d9f5!important;text-shadow:none!important}
+.challenge-distance-panel{
+  border:1px solid rgba(117,180,246,.18)!important;
+  background:rgba(39,101,160,.16)!important;
+  box-shadow:none!important;
+}
+.challenge-distance-panel::before{display:none!important}
+.challenge-fact{border:0!important;border-radius:9px!important;background:rgba(255,255,255,.055)!important}
+.challenge-glow-card .challenge-card-foot{border-color:rgba(255,255,255,.1)!important}
+html[data-theme="dark"] .hero-event-card.challenge-glow-card{border:0!important}
