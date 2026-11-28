@@ -1,6 +1,11 @@
 (() => {
   "use strict";
   const translations = {
+    "MALA NOVOGODIŠNJA AVANTURA":["A LITTLE NEW YEAR ADVENTURE","EIN KLEINES NEUJAHRSABENTEUER"],
+    "Vidimo se na sljedećem ":[ "See you on the next ", "Wir sehen uns beim nächsten "],
+    "kilometru!":["kilometre!","Kilometer!"],
+    "Iz Tuzle, s osmijehom u novu godinu.":["From Tuzla, with a smile into the new year.","Aus Tuzla, mit einem Lächeln ins neue Jahr."],
+
     "O organizatoru":["About the organiser","Über den Veranstalter"],
     "IDEJA IZ TUZLE":["AN IDEA FROM TUZLA","EINE IDEE AUS TUZLA"],
     "Virtualna novogodišnja trka nastala je kao inicijativa iz Tuzle — s idejom da sport, kretanje i praznični duh povežu ljude bez obzira na to gdje žive.":["The virtual New Year’s race began as an initiative from Tuzla, with the aim of bringing people together through sport, movement and the festive spirit, wherever they live.","Der virtuelle Neujahrslauf entstand als Initiative aus Tuzla mit dem Ziel, Menschen durch Sport, Bewegung und festliche Stimmung unabhängig von ihrem Wohnort zu verbinden."],
