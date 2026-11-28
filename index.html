@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css?v=20261128-24">
-  <link rel="stylesheet" href="./visual-refinement.css?v=20261128-15">
+  <link rel="stylesheet" href="./visual-refinement.css?v=20261128-16">
 </head>
 <body>
   <div class="winter-preloader" id="winter-preloader" role="status" aria-label="Priprema stranice">
@@ -256,18 +256,46 @@
 
 <g class="premium-foreground" fill="none" stroke="#8bb6d5" stroke-width="2" stroke-linecap="round"><path d="M250 106v16m-7-8h14m-12-6 10 12m0-12-10 12M950 101v16m-7-8h14m-12-6 10 12m0-12-10 12" opacity=".82"/><path d="M530 137v10m-5-5h10m-7-4 4 8m0-8-4 8" stroke="#d2b276"/></g>
 </svg></div>
-<section class="steps-section section" id="ucesce">
+<section class="steps-section section" id="ucesce" aria-labelledby="steps-title">
       <div class="wrap">
-        <div class="section-heading centered">
-          <div class="section-kicker">JEDNOSTAVNO ZA SVE</div>
-          <h2>Kako učestvovati?</h2>
-          <p>Četiri jednostavna koraka dijele te od završetka novogodišnjeg izazova.</p>
+        <div class="section-heading centered steps-heading">
+          <div class="section-kicker">JEDNOSTAVNO ZA SVE · 4 KORAKA</div>
+          <h2 id="steps-title">Kako učestvovati?</h2>
+          <p>Četiri jednostavna koraka dijele te od završetka novogodišnjeg izazova. Bez obzira gdje se nalaziš, cijeli izazov završavaš na svojoj stazi.</p>
         </div>
         <div class="steps-grid">
-          <article class="step-card"><div class="step-number">01</div><div class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="7" width="26" height="34" rx="4"/><path d="M18 7.5h12M18 19h12M18 26h8M18 33h12"/></svg></div><h3>Prijavi se</h3><p>Popuni online prijavu tokom perioda registracije i sačuvaj potvrdu prijave.</p></article>
-          <article class="step-card"><div class="step-number">02</div><div class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 31c6-12 11-12 16 0s10 12 16 0"/><path d="M9 19h30M15 12l-6 7 6 7M33 12l6 7-6 7"/></svg></div><h3>Pokreni se</h3><p>Odaberi trčanje, hodanje, biciklizam, plivanje ili drugu prihvatljivu aktivnost.</p></article>
-          <article class="step-card"><div class="step-number">03</div><div class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 36h30M13 31l7-8 6 4 10-14"/><path d="M29 13h7v7"/></svg></div><h3>Skupi 4 kilometra</h3><p>Minimum možeš ostvariti jednom aktivnošću ili zbirom više aktivnosti u svom roku.</p></article>
-          <article class="step-card"><div class="step-number">04</div><div class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l5 10 11 2-8 8 2 12-10-5-10 5 2-12-8-8 11-2z"/></svg></div><h3>Pošalji dokaz</h3><p>Dostavi vjerodostojan dokaz aktivnosti i ostvari pravo na digitalnu medalju i diplomu.</p></article>
+          <article class="step-card">
+            <div class="step-number" aria-hidden="true">01</div>
+            <div class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="7" width="26" height="34" rx="4"/><path d="M18 7.5h12M18 19h12M18 26h8M18 33h12"/></svg></div>
+            <h3>Prijavi se</h3>
+            <p>Popuni online prijavu tokom perioda registracije i sačuvaj potvrdu prijave.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-number" aria-hidden="true">02</div>
+            <div class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 31c6-12 11-12 16 0s10 12 16 0"/><path d="M9 19h30M15 12l-6 7 6 7M33 12l6 7-6 7"/></svg></div>
+            <h3>Pokreni se</h3>
+            <p>Odaberi trčanje, hodanje, biciklizam, plivanje ili drugu prihvatljivu aktivnost.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-number" aria-hidden="true">03</div>
+            <div class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 36h30M13 31l7-8 6 4 10-14"/><path d="M29 13h7v7"/></svg></div>
+            <h3>Skupi 4 kilometra</h3>
+            <p>Minimum možeš ostvariti jednom aktivnošću ili zbirom više aktivnosti u svom roku.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-number" aria-hidden="true">04</div>
+            <div class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l5 10 11 2-8 8 2 12-10-5-10 5 2-12-8-8 11-2z"/></svg></div>
+            <h3>Pošalji dokaz</h3>
+            <p>Dostavi vjerodostojan dokaz aktivnosti i ostvari pravo na digitalnu medalju i diplomu.</p>
+          </article>
+        </div>
+        <div class="steps-assurance">
+          <span class="steps-assurance-mark" aria-hidden="true">✦</span>
+          <div>
+            <strong>Jedan cilj. Tvoj tempo. Tvoja staza.</strong>
+            <p>Nema zajedničkog starta ni obavezne lokacije — važno je da ispuniš uslove i pošalješ dokaz u predviđenom roku.</p>
+          </div>
+          <a href="#pravila">Upoznaj pravila <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -865,7 +893,7 @@
 
 
   <script src="./script.js?v=20261128-05" defer></script>
-  <script src="./i18n.js?v=20261128-21" defer></script>
+  <script src="./i18n.js?v=20261128-22" defer></script>
   <script type="module" src="./supabase-client.js?v=20261127-01"></script>
   <script type="module" src="./registration.js?v=20261128-01"></script>
   <script type="module" src="./participant-status.js?v=20261128-01"></script>
