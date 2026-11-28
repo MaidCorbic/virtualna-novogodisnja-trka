@@ -942,3 +942,140 @@ html[data-theme="dark"] .organizer-section::before,
 html[data-theme="dark"] .contact-section::before {
   background: linear-gradient(135deg, #0d1929, #101f32);
 }
+
+
+/* Final light-theme contrast pass: countdown, rules and date markers. */
+.countdown-shell {
+  border-color: #cbd9e7;
+  background:
+    radial-gradient(circle at 95% 0%, rgba(196,154,80,.13), transparent 18rem),
+    linear-gradient(120deg, #f2f6fb 0%, #ffffff 54%, #f7f3e9 100%);
+  box-shadow: 0 18px 42px rgba(11,28,51,.10), inset 0 1px rgba(255,255,255,.95);
+}
+.countdown-shell::before {
+  border-color: rgba(49,84,119,.16);
+  box-shadow: 0 0 0 16px rgba(49,84,119,.025), 0 0 0 35px rgba(49,84,119,.018);
+}
+.countdown-shell .countdown-eyebrow { color: #8b672d; }
+.countdown-shell .countdown-intro h2 { color: #17263d; }
+.countdown-shell .countdown-intro h2 em { color: #a77c32; }
+.countdown-shell .countdown-intro p { color: #5d6f84; }
+.countdown-shell .countdown-intro p strong { color: #17263d; }
+.countdown-shell .countdown-label { color: #415872; }
+.countdown-shell .countdown-unit {
+  border-color: #cbd8e5;
+  background: linear-gradient(145deg, #fff, #edf3f8);
+  box-shadow: inset 0 1px rgba(255,255,255,.98), 0 7px 17px rgba(11,28,51,.075);
+}
+.countdown-shell .countdown-unit::before {
+  background: linear-gradient(135deg, rgba(255,255,255,.9), transparent 52%);
+}
+.countdown-shell .countdown-unit strong {
+  color: #102b49;
+  text-shadow: none;
+}
+.countdown-shell .countdown-unit small { color: #5d7188; }
+.countdown-shell .countdown-unit.is-ticking { border-color: #a77c32; }
+
+/* The rules section now uses the same readable light palette as the rest
+   of the page; no inherited white-on-white text remains. */
+.rules-section {
+  color: #17263d;
+  background: linear-gradient(135deg, #f1f5fa 0%, #eaf1f7 100%);
+}
+.rules-section .section-heading h2 { color: #102b49; }
+.rules-section .section-heading p { color: #5f7085; }
+.rules-section .section-kicker { color: #946d2e; }
+.rules-group {
+  border-color: #dce5ee;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 10px 28px rgba(11,28,51,.055);
+}
+.rules-group-heading { border-bottom-color: #e1e8ef; }
+.rules-group-heading h3 { color: #102b49; }
+.rules-group-heading p { color: #64758b; }
+.rules-group-heading > span {
+  border-color: rgba(167,124,50,.35);
+  color: #946d2e;
+  background: #fbf7ee;
+}
+.rule-card {
+  border-color: #e0e7ef;
+  background: linear-gradient(145deg, #fff, #f7f9fc);
+}
+.rule-card > span {
+  border-color: rgba(167,124,50,.35);
+  color: #946d2e;
+  background: #fbf7ee;
+}
+.rule-card h3 { color: #172d49; }
+.rule-card p { color: #5f7085; }
+.fair-play {
+  border-color: #e5d5b3;
+  background: linear-gradient(135deg, #fffaf0, #f8f2e6);
+}
+.fair-play p { color: #5e6876; }
+.fair-play strong { color: #76551f; }
+
+/* Timeline markers use the same warm gold tone as the 4 km / 0 KM figures. */
+.date-marker {
+  color: #a77c32;
+  border-color: #dfc58d;
+  background: #f8f2e6;
+  box-shadow: 0 3px 9px rgba(11,28,51,.06);
+}
+.date-row.featured .date-marker { color: #a77c32; }
+
+/* Dark theme keeps its original deep-blue contrast. */
+html[data-theme="dark"] .countdown-shell {
+  border-color: #3b4b5d;
+  background: linear-gradient(120deg, #14243a, #182c45 55%, #2b2b2a);
+}
+html[data-theme="dark"] .countdown-shell .countdown-eyebrow { color: #b9dcf4; }
+html[data-theme="dark"] .countdown-shell .countdown-intro h2 { color: #f5faff; }
+html[data-theme="dark"] .countdown-shell .countdown-intro h2 em { color: #e8c985; }
+html[data-theme="dark"] .countdown-shell .countdown-intro p { color: #c8dced; }
+html[data-theme="dark"] .countdown-shell .countdown-label { color: #d8eaf8; }
+html[data-theme="dark"] .countdown-shell .countdown-unit {
+  border-color: rgba(201,230,250,.3);
+  background: linear-gradient(145deg, rgba(229,246,255,.15), rgba(106,163,201,.07)), rgba(235,248,255,.055);
+}
+html[data-theme="dark"] .countdown-shell .countdown-unit strong { color: #f7fcff; text-shadow: 0 0 15px rgba(165,219,255,.28); }
+html[data-theme="dark"] .countdown-shell .countdown-unit small { color: #c4d9e9; }
+html[data-theme="dark"] .rules-section {
+  color: #e8eef6;
+  background: linear-gradient(135deg, #0c1929, #10253a, #0b1727);
+}
+html[data-theme="dark"] .rules-section .section-heading h2 { color: #fff; }
+html[data-theme="dark"] .rules-section .section-heading p { color: #bdcada; }
+html[data-theme="dark"] .rules-section .section-kicker { color: #e0bd7b; }
+html[data-theme="dark"] .rules-group {
+  border-color: #2b405a;
+  background: #14243a;
+}
+html[data-theme="dark"] .rules-group-heading { border-bottom-color: rgba(255,255,255,.13); }
+html[data-theme="dark"] .rules-group-heading h3 { color: #fff; }
+html[data-theme="dark"] .rules-group-heading p { color: #aebed0; }
+html[data-theme="dark"] .rules-group-heading > span,
+html[data-theme="dark"] .rule-card > span {
+  border-color: #80683d;
+  color: #f0d59e;
+  background: transparent;
+}
+html[data-theme="dark"] .rule-card {
+  border-color: #2b405a;
+  background: #172b43;
+}
+html[data-theme="dark"] .rule-card h3 { color: #fff; }
+html[data-theme="dark"] .rule-card p { color: #c4d0de; }
+html[data-theme="dark"] .fair-play {
+  border-color: #5a4b31;
+  background: #202c3c;
+}
+html[data-theme="dark"] .fair-play p { color: #d6e0eb; }
+html[data-theme="dark"] .fair-play strong { color: #f0d59e; }
+html[data-theme="dark"] .date-marker {
+  color: #efcc83;
+  border-color: #80683d;
+  background: #1d2d41;
+}

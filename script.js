@@ -319,7 +319,7 @@
   const backToTop = document.querySelector("#back-to-top");
   if (backToTop) {
     const updateBackToTop = () => {
-      backToTop.classList.toggle("is-visible", window.scrollY > 520);
+      backToTop.classList.toggle("is-visible", window.scrollY > 300);
     };
     const updateBackToTopLabel = () => {
       const lang = document.documentElement.lang || "bs";
