@@ -1,6 +1,8 @@
 (() => {
   "use strict";
   const translations = {
+    "↻ Ponovi spust":["↻ Replay the ride","↻ Abfahrt wiederholen"],
+
     "MALA NOVOGODIŠNJA AVANTURA":["A LITTLE NEW YEAR ADVENTURE","EIN KLEINES NEUJAHRSABENTEUER"],
     "Vidimo se na sljedećem":["See you on the next","Wir sehen uns beim nächsten"],
     "kilometru!":["kilometre!","Kilometer!"],

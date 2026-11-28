@@ -1,25 +1,33 @@
 (() => {
   "use strict";
   const scene = document.querySelector("#footer-winter-scene");
-  const sled = document.querySelector("#footer-sled-runner");
-  if (!scene || !sled) return;
+  const legacySled = document.querySelector("#footer-sled-runner");
+  const canvas = document.querySelector("#footer-sled-canvas");
+  if (!scene || !legacySled || !canvas) return;
 
+  const ctx = canvas.getContext("2d", { alpha: true });
+  if (!ctx) return;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const saveData = Boolean(navigator.connection && navigator.connection.saveData);
   const starField = document.querySelector("#footer-winter-stars");
   const snowField = document.querySelector("#footer-winter-snow");
+  const replayButton = document.querySelector("#footer-sled-replay");
+  const labels = {
+    bs: "Mala novogodišnja zimska avantura",
+    en: "A little New Year winter adventure",
+    de: "Ein kleines winterliches Neujahrsabenteuer"
+  };
   const updateSceneLabel = () => {
     const lang = document.documentElement.lang || "bs";
-    const labels = { bs: "Mala novogodišnja zimska avantura", en: "A little New Year winter adventure", de: "Ein kleines winterliches Neujahrsabenteuer" };
     scene.setAttribute("aria-label", labels[lang] || labels.bs);
   };
   window.addEventListener("race-language-change", updateSceneLabel);
   updateSceneLabel();
 
-  if (starField) {
+  if (starField && !starField.children.length) {
     const fragment = document.createDocumentFragment();
-    const starCount = window.matchMedia("(max-width: 600px)").matches ? 22 : 42;
-    for (let i = 0; i < starCount; i += 1) {
+    const count = window.matchMedia("(max-width: 600px)").matches ? 22 : 42;
+    for (let i = 0; i < count; i += 1) {
       const star = document.createElement("i");
       star.className = "footer-winter-star";
       star.style.left = (2 + Math.random() * 96) + "%";
@@ -29,14 +37,13 @@
     }
     starField.appendChild(fragment);
   }
-
-  if (snowField && !reducedMotion && !saveData) {
+  if (snowField && !reducedMotion && !saveData && !snowField.children.length) {
     const fragment = document.createDocumentFragment();
-    const flakeCount = window.matchMedia("(max-width: 600px)").matches ? 9 : 17;
-    for (let i = 0; i < flakeCount; i += 1) {
+    const count = window.matchMedia("(max-width: 600px)").matches ? 10 : 19;
+    for (let i = 0; i < count; i += 1) {
       const flake = document.createElement("i");
       flake.className = "footer-winter-flake";
-      flake.textContent = i % 3 === 0 ? "✦" : "·";
+      flake.textContent = i % 4 === 0 ? "✦" : "·";
       flake.style.left = (Math.random() * 100) + "%";
       flake.style.animationDuration = (8 + Math.random() * 10) + "s";
       flake.style.animationDelay = (-Math.random() * 16) + "s";
@@ -47,72 +54,191 @@
     snowField.appendChild(fragment);
   }
 
-  if (reducedMotion) {
-    sled.style.left = "48%";
-    sled.style.top = "59%";
-    return;
-  }
+  let width = 0, height = 0, dpr = 1;
+  const resize = () => {
+    const rect = scene.getBoundingClientRect();
+    width = Math.max(1, rect.width);
+    height = Math.max(1, rect.height);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(scene);
+  else window.addEventListener("resize", resize, { passive: true });
+  scene.classList.add("canvas-ready");
 
-  let visible = false;
-  let frame = 0;
+  const sparks = [];
+  let progress = reducedMotion ? 0.62 : 0;
   let startTime = 0;
   let pauseUntil = 0;
-  const duration = 10800;
-  const pauseDuration = 1100;
+  let frame = 0;
+  let visible = false;
+  let lastSpark = 0;
+  let lastFrame = 0;
+  const duration = 11200;
+  const pauseDuration = 950;
+  const ease = (t) => t * t * (3 - 2 * t);
 
-  const animate = (now) => {
-    if (!visible || document.hidden) {
-      frame = 0;
-      return;
-    }
-    if (!startTime) startTime = now;
-    if (pauseUntil && now < pauseUntil) {
-      frame = window.requestAnimationFrame(animate);
-      return;
-    }
-    if (pauseUntil && now >= pauseUntil) {
-      pauseUntil = 0;
-      startTime = now;
-    }
-
-    const progress = Math.min(1, (now - startTime) / duration);
-    const x = -12 + progress * 124;
-    const y = 31 + progress * 53 - Math.sin(Math.PI * progress) * 10;
-    const slope = (53 - 10 * Math.PI * Math.cos(Math.PI * progress)) / 124;
-    const angle = Math.atan(slope) * (180 / Math.PI);
-    sled.style.left = x + "%";
-    sled.style.top = y + "%";
-    sled.style.transform = "translate(-50%, -50%) rotate(" + angle + "deg)";
-
-    if (progress >= 1) {
-      pauseUntil = now + pauseDuration;
-      startTime = 0;
-    }
-    frame = window.requestAnimationFrame(animate);
-  };
-
-  const start = () => {
-    if (visible && !document.hidden && !frame) frame = window.requestAnimationFrame(animate);
-  };
-  const stop = () => {
-    if (frame) window.cancelAnimationFrame(frame);
-    frame = 0;
-  };
-
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      visible = entries.some((entry) => entry.isIntersecting);
-      if (visible) start();
-      else stop();
-    }, { threshold: 0.08 });
-    observer.observe(scene);
-  } else {
-    visible = true;
-    start();
+  function roundedRect(x,y,w,h,r) {
+    ctx.beginPath();
+    ctx.roundRect(x,y,w,h,r);
   }
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) stop();
-    else start();
-  });
-  window.addEventListener("pagehide", stop, { once: true });
+  function drawPine(x,y,scale,shade) {
+    ctx.save(); ctx.translate(x,y); ctx.scale(scale,scale);
+    ctx.fillStyle="#75583f"; ctx.fillRect(-2,18,4,12);
+    ctx.fillStyle=shade;
+    for(let k=0;k<3;k++){
+      ctx.beginPath(); ctx.moveTo(0,-27+k*13); ctx.lineTo(-14+k*3,4+k*13); ctx.lineTo(14-k*3,4+k*13); ctx.closePath(); ctx.fill();
+    }
+    ctx.strokeStyle="rgba(238,248,255,.85)"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(-8,-5); ctx.lineTo(0,-20); ctx.lineTo(8,-5); ctx.stroke();
+    ctx.restore();
+  }
+  function drawCharacter(x,y,angle,t,jump) {
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(angle);
+    const bob = Math.sin(t*13)*1.6 + jump;
+    ctx.translate(0,bob);
+
+    // Soft contact shadow and kicked-up powder.
+    ctx.fillStyle="rgba(23,48,72,.18)";
+    ctx.beginPath(); ctx.ellipse(-2,25,43,7,0,0,Math.PI*2); ctx.fill();
+
+    // Sled runners and curved tips.
+    ctx.lineCap="round"; ctx.lineJoin="round";
+    ctx.strokeStyle="#d9ad62"; ctx.lineWidth=4;
+    ctx.beginPath(); ctx.moveTo(-43,17); ctx.quadraticCurveTo(-38,29,-22,27); ctx.lineTo(36,27); ctx.quadraticCurveTo(48,26,48,17); ctx.stroke();
+    ctx.strokeStyle="#fff0cf"; ctx.lineWidth=1.2;
+    ctx.beginPath(); ctx.moveTo(-39,20); ctx.lineTo(38,20); ctx.stroke();
+
+    // Sled body, wood slats and front curl.
+    ctx.fillStyle="#a52d35"; roundedRect(-35,5,68,11,5); ctx.fill();
+    ctx.fillStyle="#e25a4c"; roundedRect(-31,3,61,7,3); ctx.fill();
+    ctx.strokeStyle="#f2c77b"; ctx.lineWidth=2;
+    for(let k=-20;k<=20;k+=13){ctx.beginPath();ctx.moveTo(k,5);ctx.lineTo(k+3,14);ctx.stroke();}
+    ctx.beginPath();ctx.moveTo(31,7);ctx.quadraticCurveTo(46,7,43,-3);ctx.stroke();
+
+    // Boots and legs.
+    ctx.fillStyle="#263d5a";
+    ctx.save();ctx.translate(9,1);ctx.rotate(.18+Math.sin(t*10)*.07);
+    roundedRect(-2,-3,17,7,3);ctx.fill();ctx.restore();
+    ctx.save();ctx.translate(-3,1);ctx.rotate(-.08-Math.sin(t*10)*.05);
+    roundedRect(-3,-3,17,7,3);ctx.fill();ctx.restore();
+    ctx.fillStyle="#e7bd75";roundedRect(20,-1,12,7,3);ctx.fill();
+    roundedRect(7,-1,12,7,3);ctx.fill();
+
+    // Body and coat with highlights.
+    ctx.save();ctx.translate(0,-13);ctx.rotate(-.18);
+    ctx.fillStyle="#a92834";ctx.beginPath();ctx.moveTo(-13,9);ctx.quadraticCurveTo(-16,-5,-6,-12);ctx.quadraticCurveTo(8,-17,15,-5);ctx.lineTo(13,12);ctx.quadraticCurveTo(0,17,-13,9);ctx.fill();
+    ctx.fillStyle="#e65a4d";ctx.beginPath();ctx.moveTo(-7,-9);ctx.quadraticCurveTo(1,-14,8,-7);ctx.lineTo(4,8);ctx.lineTo(-5,8);ctx.fill();
+    ctx.strokeStyle="#f2c77b";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-8,0);ctx.lineTo(8,4);ctx.stroke();
+    // Arm reaching forward.
+    ctx.strokeStyle="#a92834";ctx.lineWidth=7;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(-8,-5);ctx.quadraticCurveTo(-22,-11,-29,-5);ctx.stroke();
+    ctx.fillStyle="#efbd96";ctx.beginPath();ctx.arc(-30,-5,4,0,Math.PI*2);ctx.fill();
+    // Trailing scarf flutters in the wind.
+    ctx.strokeStyle="#e8c477";ctx.lineWidth=5;
+    ctx.beginPath();ctx.moveTo(7,-10);ctx.quadraticCurveTo(20,-19+Math.sin(t*12)*5,31,-12+Math.sin(t*12)*7);ctx.stroke();
+    ctx.restore();
+
+    // Head, ear, face, hair and knitted hat.
+    ctx.fillStyle="#efbd96";ctx.beginPath();ctx.arc(2,-34,12,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#d99573";ctx.beginPath();ctx.arc(12,-34,3,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#5b4035";ctx.beginPath();ctx.arc(-3,-41,10,Math.PI,Math.PI*1.92);ctx.lineTo(8,-38);ctx.fill();
+    ctx.fillStyle="#e7bd75";ctx.beginPath();ctx.moveTo(-12,-43);ctx.quadraticCurveTo(-10,-56,2,-55);ctx.quadraticCurveTo(14,-54,14,-43);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#fff4dd";roundedRect(-12,-45,27,5,3);ctx.fill();
+    ctx.fillStyle="#fff8e9";ctx.beginPath();ctx.arc(2,-56,4,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#5a4038";ctx.beginPath();ctx.arc(7,-35,1.2,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle="#b56d5c";ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(9,-30,3,.2,1.5);ctx.stroke();
+    ctx.restore();
+  }
+  function burst(x,y,now) {
+    for(let i=0;i<22;i++){
+      const a=(Math.PI*2*i)/22, speed=22+Math.random()*40;
+      sparks.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:1,age:0,hue:Math.random()>.5?42:195});
+    }
+  }
+  function drawSparks(dt) {
+    for(let i=sparks.length-1;i>=0;i--){
+      const p=sparks[i];p.age+=dt;p.life=Math.max(0,1-p.age/1.1);
+      p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=24*dt;
+      if(!p.life){sparks.splice(i,1);continue;}
+      ctx.globalAlpha=p.life;ctx.fillStyle=p.hue===42?"#f3ce7e":"#c9eaff";
+      ctx.beginPath();ctx.arc(p.x,p.y,1.7,0,Math.PI*2);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+  function render(now,dt) {
+    ctx.clearRect(0,0,width,height);
+    // Tiny distant village lights and foreground pines.
+    const baseY=height*.79;
+    drawPine(width*.075,baseY-17,.65,"#24465a");
+    drawPine(width*.17,baseY-25,.92,"#1c3b53");
+    drawPine(width*.84,baseY-18,.72,"#24465a");
+    drawPine(width*.93,baseY-28,1.02,"#1c3b53");
+    for(let i=0;i<7;i++){
+      const hx=width*(.28+i*.065), hy=height*(.48+(i%3)*.035);
+      ctx.fillStyle="rgba(11,28,47,.48)";roundedRect(hx,hy,15,13,2);ctx.fill();
+      ctx.fillStyle=i%2?"rgba(244,204,122,.78)":"rgba(255,230,170,.58)";
+      ctx.fillRect(hx+4,hy+4,3,4);ctx.fillRect(hx+9,hy+4,3,4);
+    }
+
+    const p=ease(progress);
+    const x=width*(-.12+p*1.24);
+    const pathY=height*(.49+p*.31-Math.sin(Math.PI*p)*.075);
+    const dx=width*1.24, dy=height*(.31-.075*Math.PI*Math.cos(Math.PI*p));
+    const angle=Math.atan2(dy,dx);
+    const jump=Math.pow(Math.max(0,Math.sin(p* Math.PI*8)),18)*-10;
+    drawCharacter(x,pathY,angle,now/1000,jump);
+
+    // Powder puffs follow the sled and fade quickly.
+    if(!reducedMotion && Math.random()<.42){
+      sparks.push({x:x-28,y:pathY+17,vx:-12-Math.random()*18,vy:-8-Math.random()*12,life:.7,age:0,hue:195});
+    }
+    drawSparks(dt);
+
+    // Small, occasional celebratory burst near the far side of the sky.
+    if(!reducedMotion && now-lastSpark>8500 && progress>.38 && progress<.88){
+      burst(width*(.72+Math.random()*.12),height*(.28+Math.random()*.12),now);
+      lastSpark=now;
+    }
+  }
+  function resetRide() {
+    progress=0;startTime=0;pauseUntil=0;sparks.length=0;lastSpark=0;
+    if(visible && !document.hidden) start();
+  }
+  function animate(now) {
+    if(!visible || document.hidden){frame=0;return;}
+    const dt=lastFrame?Math.min(.04,(now-lastFrame)/1000):.016;lastFrame=now;
+    if(!startTime)startTime=now;
+    if(pauseUntil && now>=pauseUntil){pauseUntil=0;startTime=now;}
+    if(!pauseUntil){
+      progress=Math.min(1,(now-startTime)/duration);
+      if(progress>=1)pauseUntil=now+pauseDuration;
+    }
+    render(now,dt);
+    frame=window.requestAnimationFrame(animate);
+  }
+  function start(){
+    if(reducedMotion){render(0,0);return;}
+    if(visible&&!document.hidden&&!frame)frame=window.requestAnimationFrame(animate);
+  }
+  function stop(){
+    if(frame)window.cancelAnimationFrame(frame);
+    frame=0;lastFrame=0;
+  }
+  if(replayButton)replayButton.addEventListener("click",resetRide);
+  if(reducedMotion){progress=.62;render(0,0);}
+  else if("IntersectionObserver" in window){
+    const observer=new IntersectionObserver(entries=>{
+      visible=entries.some(entry=>entry.isIntersecting);
+      if(visible)start();else stop();
+    },{threshold:.08});
+    observer.observe(scene);
+  }else{visible=true;start();}
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start();});
+  window.addEventListener("pagehide",stop,{once:true});
 })();
