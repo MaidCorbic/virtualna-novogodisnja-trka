@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=20261128-24">
+  <link rel="stylesheet" href="./style.css?v=20261128-25">
   <link rel="stylesheet" href="./visual-refinement.css?v=20261128-21">
 </head>
 <body>
@@ -77,6 +77,7 @@
         <a href="#aktivnosti">Aktivnosti</a>
         <a href="#pravila">Pravila i rokovi</a>
         <a href="#obavjestenja">Obavještenja</a>
+        <a href="#svijet">Svijet</a>
         <a href="#o-organizatoru">Organizator</a><a href="#kontakt">Kontakt</a>
         <a class="nav-cta" href="#prijava">Prijava <span aria-hidden="true">↗</span></a>
         <a class="nav-admin" href="./admin.html" aria-label="Administratorska prijava">Admin</a>
@@ -203,6 +204,62 @@
 
     <section class="community-section section" id="zajednica"><div class="wrap community-wrap"><div class="community-heading"><span class="section-kicker">ZAJEDNO SMO JAČI</span><h2>Jedan pokret. <em>Hiljade priča.</em></h2><p>Svaki potvrđeni učesnik i svaki pređeni kilometar dio su zajedničke novogodišnje priče.</p></div><div class="community-stats"><article class="community-stat"><span class="community-stat-label">POTVRĐENI UČESNICI</span><strong data-stat="participants">0</strong><small>ljudi na istoj stazi</small></article><article class="community-stat community-stat-featured"><span class="community-stat-label">ZAJEDNIČKI KILOMETRI</span><strong><span data-stat="kilometres">0</span><i> km</i></strong><small>kilometara koje smo zajedno ostvarili</small></article></div><div class="community-foot"><span data-stats-updated>Statistika se ažurira nakon provjere prijava i rezultata.</span><a href="#kontakt">Pridruži se zajednici →</a></div></div></section>
 
+    <section class="world-section section" id="svijet" aria-labelledby="world-title">
+      <div class="wrap world-shell">
+        <div class="world-heading">
+          <span class="section-kicker">ZAJEDNICA BEZ GRANICA</span>
+          <h2 id="world-title">Jedan izazov. Cijeli svijet.</h2>
+          <p>Iz Tuzle šaljemo poziv ljudima svuda u svijetu. Svaka potvrđena prijava širi našu zajedničku sportsku priču.</p>
+        </div>
+        <div class="world-content">
+          <div class="world-map-panel">
+            <div class="world-map-topline"><span class="world-map-label">TUZLA · 2026 / 2027</span><span class="world-map-live"><i aria-hidden="true"></i> ZAJEDNICA U POKRETU</span></div>
+            <svg class="world-map-art" viewBox="0 0 900 430" role="img" aria-label="Stilizirana mapa svijeta s označenom Tuzlom">
+              <defs>
+                <linearGradient id="world-land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9d09a"/><stop offset="1" stop-color="#b88d4e"/></linearGradient>
+                <pattern id="world-dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#f7e8c5" opacity=".62"/></pattern>
+                <filter id="world-glow"><feGaussianBlur stdDeviation="5"/></filter>
+              </defs>
+              <g class="world-land" fill="url(#world-land)" stroke="#f6e8c8" stroke-width="2" stroke-linejoin="round">
+                <path d="M77 91 112 62 162 49 195 64 226 61 251 83 239 111 212 120 201 150 176 159 166 190 142 201 119 177 98 171 86 142 63 126Z"/>
+                <path d="M211 211 239 220 256 250 246 284 231 315 219 353 200 379 185 352 190 322 174 292 183 263 171 239Z"/>
+                <path d="m380 92 31-22 42 4 23 17-9 23-34 7-13 23-30-7-18-22Z"/>
+                <path d="m423 156 31-17 41 9 30 31-7 41-21 32-12 52-28 45-24-24-8-49-24-34 4-44-20-24Z"/>
+                <path d="m485 93 45-34 74-8 51 19 46-2 56 34-17 30-49 2-24 26-50-10-25 20-34-21-31 13-26-25-35-2Z"/>
+                <path d="m697 253 40-16 39 12 18 29-28 28-47-4-31-22Z"/>
+                <path d="m805 329 21-10 22 13-8 23-25 5-17-14Z"/>
+                <path d="m330 68 14-9 17 5-5 16-18 4Z"/>
+              </g>
+              <g fill="url(#world-dots)" opacity=".7">
+                <path d="M77 91 112 62 162 49 195 64 226 61 251 83 239 111 212 120 201 150 176 159 166 190 142 201 119 177 98 171 86 142 63 126Z"/>
+                <path d="M211 211 239 220 256 250 246 284 231 315 219 353 200 379 185 352 190 322 174 292 183 263 171 239Z"/>
+                <path d="m380 92 31-22 42 4 23 17-9 23-34 7-13 23-30-7-18-22Z"/>
+                <path d="m423 156 31-17 41 9 30 31-7 41-21 32-12 52-28 45-24-24-8-49-24-34 4-44-20-24Z"/>
+                <path d="m485 93 45-34 74-8 51 19 46-2 56 34-17 30-49 2-24 26-50-10-25 20-34-21-31 13-26-25-35-2Z"/>
+                <path d="m697 253 40-16 39 12 18 29-28 28-47-4-31-22Z"/>
+              </g>
+              <circle class="world-tuzla-halo" cx="474" cy="111" r="19"/>
+              <circle class="world-tuzla-dot" cx="474" cy="111" r="6"/>
+              <path class="world-tuzla-line" d="M481 105 520 75"/>
+              <text class="world-tuzla-text" x="526" y="72">TUZLA</text>
+              <text class="world-map-caption" x="450" y="405" text-anchor="middle">FROM TUZLA · TO THE WORLD</text>
+            </svg>
+            <p class="world-map-note">Mapa je ilustrativna. Države se prikazuju u listi na osnovu potvrđenih prijava.</p>
+          </div>
+          <div class="world-stats-panel">
+            <div class="world-stat-grid">
+              <article class="world-stat"><span>DRŽAVE</span><strong data-country-count>—</strong><small>zastupljene u zajednici</small></article>
+              <article class="world-stat world-stat-highlight"><span>UČESNICI</span><strong data-country-participants>—</strong><small>s navedenom državom</small></article>
+            </div>
+            <div class="world-country-heading"><h3>Odakle se pokrećemo?</h3><span>Potvrđene prijave</span></div>
+            <ul class="world-country-list" data-country-list aria-live="polite">
+              <li class="world-country-empty">Lista država bit će prikazana nakon potvrde prvih prijava.</li>
+            </ul>
+            <p class="world-data-note" data-country-status>Podaci se automatski osvježavaju iz evidencije potvrđenih učesnika.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section class="stories-section section" id="price-ucenika" aria-labelledby="stories-title">
       <div class="wrap stories-shell">
@@ -970,7 +1027,7 @@
         </a>
         <p>Jedan izazov. Mnogo načina da se pokreneš. Iz Tuzle, otvoreno za cijeli svijet.</p>
       </div>
-      <div class="footer-column"><h3>ISTRAŽI</h3><a href="#o-organizatoru">O organizatoru</a><a href="#obavjestenja">Novosti i obavještenja</a><a href="#price-ucenika">Priče učesnika</a><a href="#o-trci">O trci</a><a href="#ucesce">Kako učestvovati</a><a href="#aktivnosti">Aktivnosti</a><a href="#pravila">Pravila</a><a href="#rokovi">Važni datumi</a><a href="#pitanja">Česta pitanja</a></div>
+      <div class="footer-column"><h3>ISTRAŽI</h3><a href="#o-organizatoru">O organizatoru</a><a href="#obavjestenja">Novosti i obavještenja</a><a href="#price-ucenika">Priče učesnika</a><a href="#svijet">Zajednica širom svijeta</a><a href="#o-trci">O trci</a><a href="#ucesce">Kako učestvovati</a><a href="#aktivnosti">Aktivnosti</a><a href="#pravila">Pravila</a><a href="#rokovi">Važni datumi</a><a href="#pitanja">Česta pitanja</a></div>
       <div class="footer-column"><h3>UČESTVUJ</h3><a href="#prijava">Prijava</a><a href="#zajednica">Statistika zajednice</a><a href="#kontakt">Kontakt</a><a href="#nagrade">Nagrade</a><a href="#privatnost">Politika privatnosti</a></div>
       <div class="footer-message"><strong>POKRENI SE.<br>GDJE GOD DA SI.</strong><small>15.12.2026. — 03.01.2027.</small></div>
     </div>

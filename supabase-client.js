@@ -64,3 +64,76 @@ async function loadLiveStats() {
 
 loadLiveStats();
 window.addEventListener("race-language-change", loadLiveStats);
+
+const countryListRoot = document.querySelector("[data-country-list]");
+
+async function loadCountryStats() {
+  if (!countryListRoot) return;
+  const countNode = document.querySelector("[data-country-count]");
+  const participantsNode = document.querySelector("[data-country-participants]");
+  const statusNode = document.querySelector("[data-country-status]");
+  const locale = document.documentElement.lang || "bs";
+  try {
+    const { data, error } = await raceSupabase.rpc("get_public_country_stats");
+    if (error) throw error;
+    if (!Array.isArray(data)) throw new Error("Supabase returned an invalid country statistics payload.");
+
+    const countries = data
+      .filter((item) => item && typeof item.country === "string" && item.country.trim())
+      .map((item) => ({ country: item.country.trim(), participants: Number(item.participants) }))
+      .filter((item) => Number.isFinite(item.participants) && item.participants > 0)
+      .sort((a, b) => b.participants - a.participants || a.country.localeCompare(b.country, locale));
+
+    const total = countries.reduce((sum, item) => sum + item.participants, 0);
+    if (countNode) countNode.textContent = new Intl.NumberFormat(locale).format(countries.length);
+    if (participantsNode) participantsNode.textContent = new Intl.NumberFormat(locale).format(total);
+
+    countryListRoot.replaceChildren();
+    if (!countries.length) {
+      const empty = document.createElement("li");
+      empty.className = "world-country-empty";
+      empty.textContent = locale === "en"
+        ? "The first countries will appear after registrations are approved."
+        : locale === "de"
+          ? "Die ersten Länder erscheinen, sobald Anmeldungen bestätigt wurden."
+          : "Lista država bit će prikazana nakon potvrde prvih prijava.";
+      countryListRoot.append(empty);
+    } else {
+      countries.slice(0, 10).forEach((item, index) => {
+        const li = document.createElement("li");
+        li.className = "world-country-item";
+        const rank = document.createElement("span");
+        rank.className = "world-country-rank";
+        rank.textContent = String(index + 1).padStart(2, "0");
+        const name = document.createElement("span");
+        name.className = "world-country-name";
+        name.textContent = item.country;
+        const count = document.createElement("strong");
+        count.className = "world-country-count";
+        count.textContent = new Intl.NumberFormat(locale).format(item.participants);
+        li.append(rank, name, count);
+        countryListRoot.append(li);
+      });
+    }
+    if (statusNode) {
+      statusNode.textContent = locale === "en"
+        ? "Live data from approved participant records."
+        : locale === "de"
+          ? "Live-Daten aus bestätigten Teilnehmendendatensätzen."
+          : "Ažurirani podaci iz evidencije potvrđenih učesnika.";
+    }
+  } catch (error) {
+    console.warn("Live country statistics are currently unavailable.", error);
+    if (statusNode) {
+      statusNode.textContent = locale === "en"
+        ? "Country statistics are temporarily unavailable."
+        : locale === "de"
+          ? "Die Länderstatistik ist vorübergehend nicht verfügbar."
+          : "Statistika država trenutno nije dostupna.";
+    }
+  }
+}
+
+loadCountryStats();
+window.addEventListener("race-language-change", loadCountryStats);
+
