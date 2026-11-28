@@ -292,6 +292,14 @@
     "Priznanja se dostavljaju u digitalnom obliku nakon provjere aktivnosti. Fizička medalja i štampana diploma nisu uključene.":["Awards are delivered digitally after activity verification. A physical medal and printed certificate are not included.","Die Auszeichnungen werden nach Prüfung der Aktivitäten digital bereitgestellt. Eine physische Medaille und eine gedruckte Urkunde sind nicht enthalten."]
   });
 
+  Object.assign(translations, {
+    "PRIJE SLANJA REZULTATA":["BEFORE SUBMITTING RESULTS","VOR DEM EINREICHEN DER ERGEBNISSE"],
+    "Obrazac će biti omogućen posebnom objavom organizatora.":["The form will be enabled in a separate announcement by the organiser.","Das Formular wird mit einer gesonderten Mitteilung des Veranstalters freigeschaltet."],
+    "13. mjesto":["13th place","13. Platz"],
+    "Rekreativni trkač iz Tuzle i član ARK Gračanica. Kroz cestovne i trail trke gradi vlastito iskustvo, a sport vidi kao priliku za upornost, nova poznanstva i aktivniji život.":["A recreational runner from Tuzla and member of ARK Gračanica. Through road and trail races, he continues to build experience and sees sport as a way to develop perseverance, make connections and lead a more active life.","Ein Freizeitläufer aus Tuzla und Mitglied von ARK Gračanica. Bei Straßen- und Trailläufen sammelt er Erfahrungen und sieht Sport als Möglichkeit, Ausdauer zu entwickeln, neue Menschen kennenzulernen und aktiver zu leben."],
+    "Na Gračanica Trailu prešao je 22,5 kilometara za 3:23:17 i završio na 13. mjestu u ukupnom poretku. Iza njega je i maratonski izazov iz 2025. godine, dok je na Tuzlanskom maratonu 2026. završio polumaraton od 21,095 km za 2:14:59. Svaki nastup donio je novo iskustvo — ali i podsjetnik da trčanje nije samo rezultat na satu, nego i podrška, disciplina i ljudi koje upoznajemo na putu.":["At the Gračanica Trail, he covered 22.5 kilometres in 3:23:17 and finished 13th overall. He also completed a marathon-distance challenge in 2025, then ran the 21.095 km half marathon at the 2026 Tuzla Marathon in 2:14:59. Each event brought new experience and reinforced that running is about more than the time on a watch: it is also about support, discipline and the people we meet along the way.","Beim Gračanica Trail legte er 22,5 Kilometer in 3:23:17 Stunden zurück und belegte den 13. Gesamtrang. 2025 absolvierte er außerdem eine Marathon-Herausforderung; beim Tuzla-Marathon 2026 lief er den Halbmarathon über 21,095 km in 2:14:59. Jeder Wettkampf brachte neue Erfahrungen und zeigte erneut, dass Laufen mehr ist als die Zeit auf der Uhr: Es geht auch um Unterstützung, Disziplin und die Menschen, denen wir unterwegs begegnen."]
+  });
+
   const root = document.documentElement;
   const selector = document.querySelector("#language-select");
   const themeButton = document.querySelector("#theme-toggle");
