@@ -2796,3 +2796,36 @@ html[data-theme="dark"] .activity-submit-card{background:#182d43;border-color:#2
 html[data-theme="dark"] .activity-submit-closed{background:#342d20;border-color:#78633b;color:#f0dcae}
 html[data-theme="dark"] .activity-submit-form select,html[data-theme="dark"] .activity-submit-form textarea,html[data-theme="dark"] .activity-submit-form input[type="file"]{background:#102238;border-color:#38516a;color:#eef5fb}
 @media(max-width:620px){.activity-submit-fields{grid-template-columns:1fr}}
+
+
+/* PRELOADER FINAL PASS — scoped layout, crisp snowflake fill and compact screens */
+html.js .winter-preloader .preloader-content{width:min(100%,540px);padding-inline:12px}
+html.js .winter-preloader .preloader-title{
+  font-family:"Sora","Inter",sans-serif;
+  font-size:clamp(29px,4.8vw,42px);
+  line-height:1.14;
+  text-wrap:balance;
+}
+html.js .winter-preloader .preloader-flake{width:174px;height:130.5px}
+html.js .winter-preloader #preloader-flake-fill-rect{transition:none}
+html.js .winter-preloader .preloader-tagline{max-width:100%;text-wrap:balance}
+html.js .winter-preloader .preloader-footer{padding-bottom:env(safe-area-inset-bottom)}
+html.js .winter-preloader .preloader-skip{min-height:36px}
+@media(max-width:600px){
+  html.js .winter-preloader .preloader-title{font-size:clamp(25px,7.2vw,34px)}
+  html.js .winter-preloader .preloader-flake{width:154px;height:115.5px}
+}
+@media(max-height:560px){
+  html.js .winter-preloader{padding:12px 16px 78px}
+  html.js .winter-preloader .preloader-logo{width:30px;height:30px;margin-bottom:8px}
+  html.js .winter-preloader .preloader-kicker{font-size:7px;margin-bottom:6px;letter-spacing:.15em}
+  html.js .winter-preloader .preloader-title{font-size:clamp(21px,4vw,29px)}
+  html.js .winter-preloader .preloader-flake-wrap{width:145px;height:120px;margin:8px 0 0}
+  html.js .winter-preloader .preloader-flake{width:142px;height:106.5px}
+  html.js .winter-preloader .preloader-orbit-one{width:128px;height:128px}
+  html.js .winter-preloader .preloader-orbit-two{width:142px;height:142px}
+  html.js .winter-preloader .preloader-tagline{font-size:9px;margin-top:0}
+  html.js .winter-preloader .preloader-footer{bottom:max(8px,env(safe-area-inset-bottom));gap:7px}
+  html.js .winter-preloader .preloader-loading{font-size:9px}
+  html.js .winter-preloader .preloader-skip{min-height:30px;padding:5px 10px;font-size:9px}
+}
