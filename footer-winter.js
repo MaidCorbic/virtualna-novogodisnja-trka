@@ -7,7 +7,7 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const saveData = Boolean(navigator.connection && navigator.connection.saveData);
   const starField = document.querySelector("#footer-winter-stars");
-  const snowField = document.querySelector("#footer-winter-snow");
+  const snowField = document.querySelector("#footer-winter-snow");\n  const updateSceneLabel = () => {\n    const lang = document.documentElement.lang || "bs";\n    const labels = { bs: "Mala novogodišnja zimska avantura", en: "A little New Year winter adventure", de: "Ein kleines winterliches Neujahrsabenteuer" };\n    scene.setAttribute("aria-label", labels[lang] || labels.bs);\n  };\n  window.addEventListener("race-language-change", updateSceneLabel);\n  updateSceneLabel();
 
   if (starField) {
     const fragment = document.createDocumentFragment();
