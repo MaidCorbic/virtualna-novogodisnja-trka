@@ -45,6 +45,9 @@ Podržani jezici su bosanski, engleski i njemački. Dostupni su svijetli i tamni
 │   ├── panonika-winter-illustration.svg
 │   └── tuzla-winter.svg
 ├── index.html
+├── admin.html
+├── admin.css
+├── admin.js
 ├── style.css
 ├── script.js
 ├── i18n.js
@@ -86,3 +89,12 @@ Brojači se učitavaju iz Supabase RPC funkcije `get_public_event_stats`. Prikaz
 ## Kontakt-forma
 
 Kontakt-forma koristi FormSubmit AJAX endpoint i šalje poruke na privremenu adresu `detrix233@gmail.com`. Pri prvom slanju FormSubmit može poslati aktivacijsku poruku; forma neće isporučivati poruke dok adresa ne bude potvrđena. FormSubmit je vanjski pružalac usluge i treba ga navesti u konačnoj politici privatnosti.
+
+
+## Administratorski panel
+
+- Administratorski panel: https://maidcorbic.github.io/virtualna-novogodisnja-trka/admin.html
+- Pristup je moguć samo postojećim Supabase Auth korisnicima koji su upisani u public.event_admins.
+- Panel omogućava pregled registracija, odobravanje/odbijanje učesnika, pregled prijavljenih aktivnosti, donošenje odluka o dokazima i generisanje vremenski ograničenih linkova za privatne dokaze.
+- Panel ne prikazuje niti čita pristupne tokene učesnika. Lični podaci i dokazi dostupni su samo kroz Supabase RLS pravila.
+- Registracije i slanje aktivnosti ostaju isključeni dok ih organizator izričito ne aktivira.
