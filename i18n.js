@@ -2,7 +2,7 @@
   "use strict";
   const translations = {
     "MALA NOVOGODIŠNJA AVANTURA":["A LITTLE NEW YEAR ADVENTURE","EIN KLEINES NEUJAHRSABENTEUER"],
-    "Vidimo se na sljedećem ":[ "See you on the next ", "Wir sehen uns beim nächsten "],
+    "Vidimo se na sljedećem":["See you on the next","Wir sehen uns beim nächsten"],
     "kilometru!":["kilometre!","Kilometer!"],
     "Iz Tuzle, s osmijehom u novu godinu.":["From Tuzla, with a smile into the new year.","Aus Tuzla, mit einem Lächeln ins neue Jahr."],
 
