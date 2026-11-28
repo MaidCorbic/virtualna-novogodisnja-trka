@@ -123,8 +123,11 @@ function renderParticipants() {
 
   participantsBody.replaceChildren();
   if (!rows.length) {
-    participantsBody.append(cell("Nema učesnika koji odgovaraju odabranim kriterijima.", "empty-cell"));
-    participantsBody.lastElementChild.colSpan = 6;
+    const tr = document.createElement("tr");
+    const td = cell("Nema učesnika koji odgovaraju odabranim kriterijima.", "empty-cell");
+    td.colSpan = 6;
+    tr.append(td);
+    participantsBody.append(tr);
     return;
   }
 
@@ -205,8 +208,11 @@ function renderActivities() {
 
   activitiesBody.replaceChildren();
   if (!rows.length) {
-    activitiesBody.append(cell("Nema aktivnosti koje odgovaraju odabranim kriterijima.", "empty-cell"));
-    activitiesBody.lastElementChild.colSpan = 6;
+    const tr = document.createElement("tr");
+    const td = cell("Nema aktivnosti koje odgovaraju odabranim kriterijima.", "empty-cell");
+    td.colSpan = 6;
+    tr.append(td);
+    activitiesBody.append(tr);
     return;
   }
 
