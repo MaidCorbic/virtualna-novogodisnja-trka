@@ -224,7 +224,23 @@
     }
   }
   function resetRide() {
-    progress=0;startTime=0;pauseUntil=0;sparks.length=0;lastSpark=0;
+    // Cancel the current frame first so the reset always starts a fresh ride,
+    // including on mobile where a frame may still be queued.
+    stop();
+    progress=0;
+    startTime=0;
+    pauseUntil=0;
+    sparks.length=0;
+    lastSpark=0;
+
+    if (reducedMotion) {
+      progress=0.62;
+      render(0,0);
+      return;
+    }
+
+    const bounds=scene.getBoundingClientRect();
+    visible=bounds.bottom>0 && bounds.top<window.innerHeight;
     if(visible && !document.hidden) start();
   }
   function animate(now) {
