@@ -1,0 +1,198 @@
+/* ==========================================================
+   MOBILE OPTIMIZATION 1.0
+   Last-loaded responsive layer. Presentation only: preserves
+   existing section IDs, form names, data hooks and JS behaviour.
+   ========================================================== */
+
+:root { --mobile-gutter: clamp(16px, 4.5vw, 24px); }
+html { scroll-padding-top: 84px; }
+body { overflow-x: clip; }
+main, section, article, aside, figure, form, fieldset { min-width: 0; }
+img, svg, video, canvas { max-width: 100%; }
+input, select, textarea, button { max-width: 100%; }
+.wrap { width: min(1200px, calc(100% - 48px)); }
+
+/* Header: switch to a predictable drawer before desktop links become crowded. */
+@media (max-width: 1180px) {
+  .site-header { position: sticky; top: 0; height: 70px; z-index: 120; }
+  .header-inner { min-height: 70px; gap: 12px; }
+  .menu-toggle {
+    display: flex; flex: 0 0 44px; width: 44px; height: 44px;
+    align-items: center; justify-content: center; flex-direction: column; gap: 5px;
+    border: 1px solid #dce4ed; border-radius: 11px; background: #fff;
+  }
+  .menu-toggle span { width: 18px; height: 2px; border-radius: 2px; background: #0b1930; transition: transform .2s, opacity .2s; }
+  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+  #glavna-navigacija {
+    display: none; position: absolute; top: calc(100% + 7px); left: 12px; right: 12px;
+    max-height: min(76dvh, 650px); overflow: auto; overscroll-behavior: contain;
+    padding: 12px; border: 1px solid #dce4ed; border-radius: 16px;
+    background: #fff; box-shadow: 0 18px 48px rgba(8, 25, 48, .2);
+    flex-direction: column; align-items: stretch; gap: 3px;
+  }
+  #glavna-navigacija.is-open { display: flex; }
+  #glavna-navigacija > a { min-height: 43px; display: flex; align-items: center; padding: 10px 13px; border-radius: 9px; font-size: 13px; }
+  #glavna-navigacija > a:hover { background: #f2f6fa; }
+  #glavna-navigacija .nav-cta { justify-content: center; margin-top: 5px; }
+  #glavna-navigacija .nav-tools {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    padding: 12px 2px 2px; margin-top: 8px; border-top: 1px solid #e5ebf2;
+  }
+  #glavna-navigacija .nav-tools > button,
+  #glavna-navigacija .nav-tools .language-picker { width: 100%; min-width: 0; min-height: 42px; justify-content: center; }
+  #glavna-navigacija .nav-tools .language-picker select { width: 100%; min-height: 42px; }
+}
+@media (min-width: 1101px) {
+  .menu-toggle { display: none !important; }
+  #glavna-navigacija { display: flex !important; }
+}
+
+/* Tablet and mobile content rhythm. */
+@media (max-width: 760px) {
+  :root { --wrap: calc(100% - 36px); }
+  html { scroll-padding-top: 78px; }
+  .wrap { width: calc(100% - 36px); }
+  .section { scroll-margin-top: 82px; }
+  .section, .event-results-section, .partners-section { padding-top: 64px; padding-bottom: 64px; }
+  .section-heading { margin-bottom: 25px; }
+  .section-heading h2, .countdown-intro h2 { font-size: clamp(29px, 7.4vw, 40px); line-height: 1.13; }
+  .section-heading p, .section-lead { font-size: 13px; line-height: 1.75; }
+  .hero { min-height: 0; }
+  .hero-content {
+    width: calc(100% - 36px); grid-template-columns: minmax(0, 1fr);
+    gap: 25px; padding-top: clamp(42px, 8vw, 62px); padding-bottom: 108px;
+  }
+  .hero-copy { max-width: 100%; }
+  .hero h1 { max-width: 12ch; font-size: clamp(42px, 10.5vw, 62px); line-height: .99; letter-spacing: -.055em; overflow-wrap: anywhere; }
+  .hero-lead { max-width: 58ch; font-size: 14px; line-height: 1.7; }
+  .hero-actions { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 22px; }
+  .hero-actions .button { width: 100%; min-height: 49px; justify-content: center; }
+  .hero-event-card.challenge-glow-card { width: 100%; max-width: 520px; margin-inline: auto; }
+  .hero-bottomline { padding-inline: 0; }
+  .hero-carousel-bar { width: calc(100% - 36px); align-items: flex-start; gap: 12px; }
+  .hero-slide-copy { max-width: calc(100% - 112px); min-width: 0; }
+  .hero-slide-copy strong { overflow-wrap: anywhere; }
+  .hero-photo-credit { display: block; overflow-wrap: anywhere; }
+  .hero-carousel-controls { flex: 0 0 auto; }
+  .countdown-section { width: calc(100% - 36px); margin-top: 20px; }
+  .countdown-shell { grid-template-columns: 1fr; gap: 22px; padding: 25px 20px; }
+  .countdown-intro { max-width: 100%; }
+  .registration-countdown { width: 100%; }
+  .countdown-units { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); width: 100%; gap: 7px; }
+  .countdown-unit { min-width: 0; padding: 10px 4px; }
+  .countdown-unit strong { font-size: clamp(19px, 5.5vw, 27px); font-variant-numeric: tabular-nums; }
+  .countdown-unit small { font-size: 8px; letter-spacing: .07em; }
+  .steps-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 11px; }
+  .step-card { min-height: 0; padding: 19px 16px; }
+  .step-card h3 { font-size: 16px; }
+  .step-card p { font-size: 12px; line-height: 1.65; }
+  .activity-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+  .activity-tile { min-width: 0; min-height: 125px; padding: 16px 13px; }
+  .activity-tile h3 { font-size: 14px; overflow-wrap: anywhere; }
+  .activity-tile p { font-size: 11px; }
+  .rules-grid, .privacy-grid { grid-template-columns: minmax(0,1fr); gap: 11px; }
+  .rule-card, .privacy-card { padding: 19px; }
+  .dates-section { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .dates-stats { max-width: none; }
+  .awards-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+  .award-card { min-width: 0; padding: 16px; }
+  .award-process { grid-template-columns: 1fr; gap: 9px; }
+  .event-results-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 24px; }
+  .event-result-card { min-height: 126px; padding: 20px; }
+  .partners-shell { grid-template-columns: minmax(0,1fr); gap: 22px; }
+  .partners-note { margin: 0; text-align: left; }
+  .organizer-section, .organizer-premium { grid-template-columns: minmax(0,1fr); gap: 25px; }
+  .organizer-portrait { width: min(100%, 330px); margin-inline: auto; }
+  .organizer-copy, .organizer-premium-copy { width: 100%; min-width: 0; }
+  .organizer-highlights, .organizer-premium-stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .organizer-highlight { min-width: 0; padding: 13px 10px; }
+  .organizer-highlight strong { font-size: clamp(17px, 5vw, 23px); }
+  .organizer-highlight span { font-size: 9px; line-height: 1.5; }
+  .register-section { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .register-panel { padding: 30px 22px; }
+  .register-panel h2 { font-size: clamp(30px, 8vw, 42px); }
+  .register-actions { display: grid; grid-template-columns: 1fr; gap: 9px; }
+  .register-actions .button { width: 100%; justify-content: center; }
+  .registration-card, .activity-submit-card { margin-top: 16px; padding: 22px 18px; }
+  .registration-fields, .activity-submit-fields { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .registration-field { min-width: 0; }
+  .registration-field input, .registration-field select, .registration-field textarea,
+  .activity-submit-form input, .activity-submit-form select, .activity-submit-form textarea,
+  .contact-field input, .contact-field textarea { width: 100%; min-width: 0; min-height: 48px; font-size: 16px; }
+  .registration-field input[type="file"], .activity-submit-form input[type="file"] { min-height: 54px; padding: 12px 8px; font-size: 13px; }
+  .registration-check, .contact-consent { align-items: flex-start; gap: 11px; line-height: 1.6; }
+  .registration-check input, .contact-consent input { flex: 0 0 20px; width: 20px; height: 20px; margin-top: 2px; }
+  .registration-submit, .contact-submit { width: 100%; min-height: 50px; justify-content: center; }
+  .activity-proof-points, .activity-review-steps { grid-template-columns: minmax(0,1fr); }
+  .activity-proof-points article, .activity-review-steps article { min-width: 0; }
+  .contact-section { grid-template-columns: minmax(0,1fr); gap: 22px; padding-top: 60px; padding-bottom: 65px; }
+  .contact-copy { min-width: 0; }
+  .contact-direct { width: 100%; min-width: 0; }
+  .contact-direct strong { overflow-wrap: anywhere; }
+  .contact-form-card { min-width: 0; padding: 21px 17px; }
+  .contact-fields-row { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .faq-item summary { min-height: 56px; padding: 16px 48px 16px 16px; font-size: 14px; }
+  .faq-item p { padding: 0 16px 17px; font-size: 13px; }
+  .footer-main { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 16px; }
+  .footer-brand-block, .footer-message { grid-column: 1/-1; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .footer-main a { overflow-wrap: anywhere; }
+  .back-to-top { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  .ny-progress__identity, .ny-progress__readout small { display: none; }
+  .ny-progress__inner { grid-template-columns: minmax(0,1fr) auto; gap: 9px; }
+  .ny-progress__readout strong { font-size: 11px; }
+  .ny-progress__track { min-width: 0; }
+  .section-kicker { font-size: 9px; letter-spacing: .14em; }
+  .contact-section, .register-section, .organizer-section { min-width: 0; }
+}
+
+/* Small phones: prevent narrow-column overflow and retain readable tap targets. */
+@media (max-width: 390px) {
+  .wrap, .hero-content, .hero-carousel-bar, .countdown-section { width: calc(100% - 28px); }
+  .hero h1 { font-size: clamp(37px, 10vw, 45px); }
+  .hero-content { padding-top: 38px; padding-bottom: 94px; }
+  .hero-event-card.challenge-glow-card { padding: 18px 15px !important; }
+  .challenge-glow-card .challenge-dates { font-size: clamp(17px, 4.9vw, 21px) !important; }
+  .challenge-distance-copy > strong { font-size: 46px !important; }
+  .challenge-distance-panel > p { max-width: 125px; font-size: 8px !important; }
+  .challenge-late-period { grid-template-columns: minmax(0,1fr); gap: 5px; }
+  .challenge-late-period > strong { white-space: normal; }
+  .countdown-shell { padding: 21px 15px; }
+  .countdown-units { gap: 5px; }
+  .countdown-unit { padding-inline: 2px; }
+  .countdown-unit small { font-size: 7px; }
+  .steps-grid, .activity-grid { gap: 8px; }
+  .step-card { padding: 16px 12px; }
+  .activity-tile { padding: 13px 10px; }
+  .awards-grid { grid-template-columns: minmax(0,1fr); }
+  .organizer-highlights, .organizer-premium-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .registration-card, .activity-submit-card { padding: 19px 14px; }
+  .registration-card-heading h2, .activity-submit-card h2 { font-size: 25px; }
+  .registration-check, .contact-consent { font-size: 11px; }
+  .footer-main { grid-template-columns: minmax(0,1fr); }
+  .footer-brand-block, .footer-message { grid-column: auto; }
+}
+@media (max-width: 340px) {
+  .brand-copy strong { font-size: 9px; }
+  .brand-copy small { font-size: 8px; }
+  .brand-logo { width: 36px; height: 36px; }
+  .hero h1 { font-size: 36px; }
+  .countdown-unit strong { font-size: 18px; }
+  .steps-grid { grid-template-columns: minmax(0,1fr); }
+}
+
+/* Touch, accessibility and safe-area refinements. */
+@media (hover: none), (pointer: coarse) {
+  .button, .registration-submit, .contact-submit, .menu-toggle,
+  .hero-carousel-arrow, .hero-carousel-dot, .hero-carousel-toggle,
+  .back-to-top, .theme-toggle, .snow-toggle, .music-toggle {
+    touch-action: manipulation;
+  }
+  .button:hover, .step-card:hover, .activity-tile:hover, .award-card:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
