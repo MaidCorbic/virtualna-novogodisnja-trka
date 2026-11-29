@@ -3,62 +3,6 @@
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Winter preloader: bounded intro, smooth fill and safe cleanup.
-  const preloader = document.querySelector("#winter-preloader");
-  if (preloader) {
-    const progressFill = preloader.querySelector("#preloader-progress-fill");
-    const progressBar = preloader.querySelector("#preloader-progress");
-    const skipButton = preloader.querySelector("#preloader-skip");
-    const startedAt = performance.now();
-    const minimumDisplay = prefersReducedMotion ? 0 : 1900;
-    const maximumDisplay = prefersReducedMotion ? 1100 : 4300;
-    let pageReady = document.readyState === "complete";
-    let dismissed = false;
-    let progressTimer = null;
-    let hardStopTimer = null;
-
-    const setLoaderProgress = (ratio) => {
-      const amount = Math.max(0, Math.min(1, ratio));
-      if (progressFill) progressFill.style.width = (amount * 100) + "%";
-      if (progressBar) progressBar.setAttribute("aria-valuenow", String(Math.round(amount * 100)));
-    };
-
-    const closePreloader = (immediate = false) => {
-      if (dismissed) return;
-      dismissed = true;
-      if (progressTimer !== null) window.clearInterval(progressTimer);
-      if (hardStopTimer !== null) window.clearTimeout(hardStopTimer);
-      setLoaderProgress(1);
-      preloader.classList.add("is-hidden");
-      document.documentElement.classList.add("loader-timeout");
-      document.documentElement.classList.remove("is-preloading");
-      window.setTimeout(() => preloader.remove(), immediate || prefersReducedMotion ? 0 : 680);
-    };
-
-    const updatePreloader = () => {
-      if (dismissed) return;
-      const elapsed = performance.now() - startedAt;
-      const progress = pageReady ? 1 : Math.min(.94, elapsed / Math.max(maximumDisplay, 1));
-      const easedProgress = 1 - Math.pow(1 - progress, 3);
-      setLoaderProgress(prefersReducedMotion ? 1 : easedProgress);
-      if ((pageReady && elapsed >= minimumDisplay) || elapsed >= maximumDisplay) closePreloader();
-    };
-
-    progressTimer = window.setInterval(updatePreloader, 40);
-    hardStopTimer = window.setTimeout(() => closePreloader(), maximumDisplay + 100);
-
-    if (pageReady) {
-      updatePreloader();
-    } else {
-      window.addEventListener("load", () => {
-        pageReady = true;
-        updatePreloader();
-      }, { once: true });
-    }
-
-    if (skipButton) skipButton.addEventListener("click", () => closePreloader(true));
-  }
-
   // Panonika hero carousel: autoplay, manual navigation, pause, keyboard and swipe.
   const carousel = document.querySelector("#hero-carousel");
   if (carousel) {
