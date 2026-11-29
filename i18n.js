@@ -2,6 +2,16 @@
   "use strict";
   const translations = {
     "↻ Ponovi spust":["↻ Replay the ride","↻ Abfahrt wiederholen"],
+    "Izaberi aktivnost koja ti odgovara. Priznajemo različite načine kretanja, uz jedan važan uslov: ostvarena udaljenost mora biti jasno i vjerodostojno dokaziva.":["Choose the activity that suits you. We recognise different ways of moving, with one important condition: the distance achieved must be clearly and credibly verifiable.","Wähle die Aktivität, die zu dir passt. Wir erkennen verschiedene Bewegungsformen an – vorausgesetzt, die zurückgelegte Distanz lässt sich eindeutig und glaubwürdig nachweisen."],
+    "Cestovno · trail staze":["Road · trail running","Straße · Trailrunning"],
+    "Šetnja · rekreativno":["Walks · recreational","Spaziergänge · Freizeit"],
+    "Planinarske staze · usponi":["Hiking trails · ascents","Wanderwege · Aufstiege"],
+    "Cestovni · brdski bicikl":["Road · mountain biking","Rennrad · Mountainbike"],
+    "Bazen · otvorena voda":["Pool · open water","Schwimmbad · Freiwasser"],
+    "Osigurana penjačka ruta":["Protected climbing route","Gesicherte Kletterroute"],
+    "Uz dokazivu udaljenost":["With verifiable distance","Mit nachweisbarer Distanz"],
+    "Važno je da se udaljenost može provjeriti.":["The distance must be verifiable.","Die Distanz muss überprüfbar sein."],
+    "Za svaku aktivnost dostavi dokaz s datumom i pređenom udaljenošću. Za feratu i druge aktivnosti bez standardnog zapisa distance potreban je vjerodostojan GPS trag ili drugi dokaz dužine rute.":["For every activity, submit evidence showing the date and distance covered. For via ferrata and other activities without a standard distance record, provide a credible GPS track or other proof of route length.","Reiche für jede Aktivität einen Nachweis mit Datum und zurückgelegter Distanz ein. Für Klettersteige und andere Aktivitäten ohne standardisierte Distanzaufzeichnung ist ein glaubwürdiger GPS-Track oder ein anderer Nachweis der Streckenlänge erforderlich."],
     "ORGANIZATOR · REKREATIVNI TRKAČ":["ORGANISER · RECREATIONAL RUNNER","ORGANISATOR · HOBBYLÄUFER"],
     "Tuzla, Bosna i Hercegovina · ARK Gračanica":["Tuzla, Bosnia and Herzegovina · ARK Gračanica","Tuzla, Bosnien und Herzegowina · ARK Gračanica"],
     "SPORT · ZAJEDNICA · POKRET":["SPORT · COMMUNITY · MOVEMENT","SPORT · GEMEINSCHAFT · BEWEGUNG"],
