@@ -624,6 +624,7 @@
     "Tuzla, Bosna i Hercegovina":["Tuzla, Bosnia and Herzegovina","Tuzla, Bosnien und Herzegowina"],
     "Jedan izazov. Mnogo načina da se pokreneš. Iz Tuzle, otvoreno za cijeli svijet.":["One event. Many ways to get moving. From Tuzla to the whole world.","Eine Veranstaltung. Viele Wege, aktiv zu werden. Aus Tuzla in die ganze Welt."],
     "Otvoreno za učesnike iz cijelog svijeta":["Open to participants worldwide","Offen für Teilnehmende aus aller Welt"],
+    "do":["to","bis"],
 });
   const root = document.documentElement;
   window.raceTranslate = (source) => {
