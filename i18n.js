@@ -611,7 +611,7 @@
     "UPOZNAJ PRIČU":["DISCOVER THE STORY","ENTDECKE DIE GESCHICHTE"],
     "SVE SMO BLIŽE CILJU":["GETTING CLOSER TO THE FINISH","DEM ZIEL IMMER NÄHER"],
     "NOVOGODIŠNJA ZAVRŠNICA":["NEW YEAR FINALE","NEUJAHRSFINALE"],
-    "PUTOVANJE ZAVRŠENO":["JOURNEY COMPLETE","REISE ABGESCHLOSSEN"],,
+    "PUTOVANJE ZAVRŠENO":["JOURNEY COMPLETE","REISE ABGESCHLOSSEN"],
 
     "MINIMALNA DISTANCA":["MINIMUM DISTANCE","MINDESTDISTANZ"],
     "Ostvari svojim tempom.":["Move at your own pace.","Bewege dich in deinem eigenen Tempo."],
@@ -639,14 +639,14 @@
   while (walker.nextNode()) {
     const node = walker.currentNode;
     const original = node.nodeValue.trim();
-    if (original && (translations[original] || /\\s[—–]\\s/.test(original))) originalNodes.push({node, original, prefix:node.nodeValue.match(/^\s*/)?.[0] || "", suffix:node.nodeValue.match(/\s*$/)?.[0] || ""});
+    if (original && (translations[original] || original.includes(" — ") || original.includes(" – "))) originalNodes.push({node, original, prefix:node.nodeValue.match(/^\s*/)?.[0] || "", suffix:node.nodeValue.match(/\s*$/)?.[0] || ""});
   }
   function applyLanguage(lang) {
     const selected = translations && (lang === "en" || lang === "de") ? lang : "bs";
     originalNodes.forEach(({node,original,prefix,suffix}) => {
       const entry = translations[original];
       const translated = selected === "bs" || !entry ? original : entry[selected === "en" ? 0 : 1];
-      const polished = translated.replace(/\\s—\\s/g, ", ").replace(/\\s–\\s/g, " - ");
+      const polished = translated.split(" — ").join(", ").split(" – ").join(" - ");
       node.nodeValue = prefix + polished + suffix;
     });
     document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((field) => {
