@@ -185,12 +185,9 @@ html[data-theme="dark"] .activity-proof-panel p { color: #c3cfdd; }
 /* Distinct, recognizable activity pictograms and section markers. */
 .section-kicker { display:inline-flex; align-items:center; gap:8px; }
 .section-kicker::before { content:"✦"; display:inline-grid; place-items:center; width:22px; height:22px; flex:none; border:1px solid rgba(190,151,85,.34); border-radius:7px; color:#a77c38; font-size:12px; line-height:1; background:rgba(255,253,247,.72); }
-#o-trci .section-kicker::before { content:"⌂"; }
 #ucesce .section-kicker::before { content:"◎"; }
 #aktivnosti .section-kicker::before { content:"↗"; }
 #pravila .section-kicker::before { content:"▤"; }
-#obavjestenja .section-kicker::before { content:"◷"; }
-#svijet .section-kicker::before { content:"⌖"; }
 #rezultati .section-kicker::before { content:"▥"; }
 #partneri .section-kicker::before { content:"◇"; }
 #o-organizatoru .section-kicker::before { content:"♙"; }
