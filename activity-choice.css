@@ -198,3 +198,10 @@ html[data-theme="dark"] .activity-proof-panel p { color: #c3cfdd; }
 #kontakt .section-kicker::before { content:"✉"; }
 #privatnost .section-kicker::before { content:"▣"; }
 html[data-theme="dark"] .section-kicker::before { color:#e8c778; background:rgba(26,45,65,.8); border-color:rgba(232,199,120,.35); }
+
+
+/* Keep the activity choices clean: remove the pale outer panel. */
+.activities-premium::before {
+  content: none;
+  display: none;
+}
