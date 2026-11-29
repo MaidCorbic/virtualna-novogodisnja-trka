@@ -18,6 +18,9 @@ Ovaj projekat koristi Supabase kao privatni backend, dok GitHub Pages ostaje jav
    - `202611270002_public_stats_fix.sql`
    - `202611280001_activity_submission_auth.sql`
    - `202611280002_registration_cohort_and_distance_logic.sql`
+   - `202611280003_registration_rate_limits.sql`
+   - `202611280004_public_country_stats.sql`
+   - `202611290001_add_ferata_activity.sql`
 3. Pokreni svaku migraciju jednom, redom. Ako Supabase prijavi grešku, nemoj nastavljati s narednim migracijama; sačuvaj poruku greške i prvo je provjeri.
 
 Migracija kreira:
@@ -67,7 +70,7 @@ Nakon primjene migracija, objavi ažuriranu funkciju `submit-activity` iz folder
 
 ## 6. Šta ostaje isključeno
 
-Frontend zastavice `REGISTRATION_ENABLED` i `ACTIVITY_SUBMISSIONS_ENABLED` ostaju `false`. Migracije i Edge Function pripremaju backend, ali ne otvaraju javne obrasce. Prije aktiviranja potrebno je završiti politiku privatnosti, kontakt-podatke, provjeru konfiguracije Supabase projekta i probne slučajeve za oba perioda.
+Frontend zastavice `REGISTRATION_ENABLED` i `ACTIVITY_SUBMISSIONS_ENABLED` namjerno ostaju `false` dok se ne potvrde pravni osnovi i rokovi čuvanja, ne primijene sve migracije na stvarnoj Supabase bazi i ne objave obje Edge Function verzije. Samo izmjena GitHub repozitorija ne ažurira Supabase bazu niti Edge Functions. Prije otvaranja obavezno izvrši probni tok: registracija → kod i token → administratorsko odobrenje → slanje dokaza (uključujući Feratu) → pregled/odobrenje aktivnosti → status učesnika → digitalna medalja. Testiraj i odbijanje neispravnog tokena, dupli e-mail, nedozvoljeni format/veličinu fajla, pogrešan datum i oba perioda aktivnosti. Ne otvaraj forme dok svaki korak ne prođe na stvarnom projektu.
 
 
 ## 7. Administratorski panel
@@ -90,5 +93,6 @@ Prije objave endpointa:
 3. U postavkama funkcije isključi **Verify JWT** (javna registracija koristi publishable/anon ključ; funkcija sama provjerava Origin, validaciju i ograničenja).
 4. Provjeri da su serverske varijable `SUPABASE_URL` i `SUPABASE_SERVICE_ROLE_KEY` postavljene u Edge Functions secrets. Service-role ključ se ne smije unositi u GitHub niti frontend.
 5. Testiraj dozvoljen zahtjev, prekoračenje IP limita, prekoračenje email limita, dupli e-mail i pokušaj direktnog poziva `register_participant` iz anon klijenta (mora biti odbijen).
+6. Objavi i provjeri `submit-activity` nakon primjene svih migracija; Ferata je podržana tek kada je migracija `202611290001_add_ferata_activity.sql` primijenjena.
 
 Ograničenja su zaštitni sloj, a ne potpuna zaštita od botova ili distribuiranih napada. Prije javnog otvaranja razmotri CAPTCHA/Turnstile i provjeru e-maila. Migracija i funkcija ne otvaraju registraciju; `REGISTRATION_ENABLED` ostaje `false`.

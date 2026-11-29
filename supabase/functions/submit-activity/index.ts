@@ -57,7 +57,7 @@ Deno.serve(async (req) => {
     if (!/^VNT27-[0-9]{6}$/.test(code) || token.length < 32 || token.length > 200) {
       return json(400, { error: "Unesi ispravan učesnički kod i pristupni token." });
     }
-    if (!["running","walking","hiking","cycling","swimming","other"].includes(type)) {
+    if (!["running","walking","hiking","cycling","swimming","ferata","other"].includes(type)) {
       return json(400, { error: "Odabrana vrsta aktivnosti nije podržana." });
     }
     if (!Number.isFinite(distance) || distance < 0.01 || distance > 1000) {
