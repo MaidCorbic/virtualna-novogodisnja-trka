@@ -71,6 +71,7 @@
   scene.classList.add("canvas-ready");
 
   const sparks = [];
+  const snowParticles = [];
   let progress = reducedMotion ? 0.62 : 0;
   let startTime = 0;
   let pauseUntil = 0;
@@ -184,8 +185,45 @@
     }
     ctx.globalAlpha=1;
   }
+  function drawAnimatedSnow(dt, now) {
+    const targetCount = width < 600 ? 30 : 58;
+    while (snowParticles.length < targetCount) {
+      snowParticles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: .7 + Math.random() * 2,
+        speed: 18 + Math.random() * 38,
+        drift: -10 + Math.random() * 20,
+        phase: Math.random() * Math.PI * 2,
+        alpha: .28 + Math.random() * .62
+      });
+    }
+    ctx.save();
+    for (const flake of snowParticles) {
+      flake.y += flake.speed * dt;
+      flake.x += (flake.drift + Math.sin(now / 1200 + flake.phase) * 9) * dt;
+      if (flake.y > height + 5) {
+        flake.y = -6;
+        flake.x = Math.random() * width;
+      }
+      if (flake.x < -5) flake.x = width + 5;
+      if (flake.x > width + 5) flake.x = -5;
+      ctx.globalAlpha = flake.alpha;
+      ctx.fillStyle = "#f4fbff";
+      ctx.shadowColor = "#d9efff";
+      ctx.shadowBlur = flake.radius > 1.8 ? 8 : 3;
+      ctx.beginPath();
+      ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+  }
+
   function render(now,dt) {
     ctx.clearRect(0,0,width,height);
+    if (!reducedMotion) drawAnimatedSnow(dt, now);
     // Tiny distant village lights and foreground pines.
     const baseY=height*.79;
     drawPine(width*.075,baseY-17,.65,"#24465a");
@@ -197,10 +235,13 @@
       ctx.fillStyle="rgba(11,28,47,.72)";
       ctx.beginPath();ctx.moveTo(hx-3,hy+5);ctx.lineTo(hx+houseW/2,hy-5);ctx.lineTo(hx+houseW+3,hy+5);ctx.closePath();ctx.fill();
       ctx.fillStyle="rgba(18,43,65,.88)";roundedRect(hx,hy+4,houseW,12,2);ctx.fill();
+      const glow = .72 + .28 * Math.sin(now / 520 + i * 1.7);
+      ctx.globalAlpha = glow;
       ctx.fillStyle=i%2?"rgba(255,215,135,.92)":"rgba(255,235,183,.82)";
-      ctx.shadowColor="rgba(255,205,112,.5)";ctx.shadowBlur=7;
+      ctx.shadowColor="rgba(255,205,112,.7)";ctx.shadowBlur=9 + glow * 5;
       ctx.fillRect(hx+3,hy+8,3,5);ctx.fillRect(hx+houseW-6,hy+8,3,5);
       ctx.shadowBlur=0;
+      ctx.globalAlpha=1;
     }
 
     const p=ease(progress);
@@ -208,7 +249,15 @@
     const pathY=height*(.49+p*.31-Math.sin(Math.PI*p)*.075);
     const dx=width*1.24, dy=height*(.31-.075*Math.PI*Math.cos(Math.PI*p));
     const angle=Math.atan2(dy,dx);
-    const jump=Math.pow(Math.max(0,Math.sin(p* Math.PI*8)),18)*-10;
+    const jump=Math.pow(Math.max(0,Math.sin(p* Math.PI*8)),18)*-13;
+    // A soft blue-white speed trail makes the sled feel connected to the slope.
+    if (!reducedMotion) {
+      const trail = ctx.createLinearGradient(x-95,pathY+19,x-5,pathY+19);
+      trail.addColorStop(0,"rgba(196,231,255,0)");
+      trail.addColorStop(1,"rgba(230,246,255,.7)");
+      ctx.strokeStyle=trail;ctx.lineWidth=3;ctx.lineCap="round";
+      ctx.beginPath();ctx.moveTo(x-95,pathY+19);ctx.quadraticCurveTo(x-48,pathY+27,x-5,pathY+19);ctx.stroke();
+    }
     drawCharacter(x,pathY,angle,now/1000,jump);
 
     // Powder puffs follow the sled and fade quickly.
