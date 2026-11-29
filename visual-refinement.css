@@ -2801,3 +2801,39 @@ html[data-theme="dark"] .hero-event-card.challenge-glow-card{border:0!important}
   .date-explainer { font-size: 15px; line-height: 1.75; }
   .award-process strong { font-size: 14px; }
 }
+
+
+/* Discreet top information strip: visitor count and live Tuzla weather. */
+.site-meta-bar{
+  position:relative;z-index:31;
+  min-height:30px;
+  background:#f6f8fb;
+  border-bottom:1px solid rgba(13,34,60,.07);
+  color:#718096;
+  font-family:Inter,system-ui,sans-serif;
+}
+.site-meta-inner{
+  min-height:30px;
+  display:flex;align-items:center;justify-content:flex-end;
+  gap:22px;
+}
+.site-meta-visits,.site-meta-weather{
+  display:inline-flex;align-items:center;gap:7px;
+  min-height:30px;
+  font-size:10px;font-weight:600;letter-spacing:.035em;
+  white-space:nowrap;
+}
+.site-meta-label{color:#8290a2}
+.site-meta-visits img{display:block;width:88px;height:18px;object-fit:contain}
+.site-meta-weather{color:#64748b}
+.site-meta-weather-icon{font-size:13px;line-height:1;color:#b68a3e}
+html[data-theme="dark"] .site-meta-bar{
+  background:#0c1b2d;border-bottom-color:rgba(255,255,255,.08);color:#aab8ca;
+}
+html[data-theme="dark"] .site-meta-label,
+html[data-theme="dark"] .site-meta-weather{color:#aab8ca}
+@media(max-width:620px){
+  .site-meta-inner{min-height:27px;gap:14px}
+  .site-meta-visits,.site-meta-weather{min-height:27px;font-size:9px;gap:5px}
+  .site-meta-visits img{width:78px;height:16px}
+}
