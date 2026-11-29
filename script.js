@@ -260,6 +260,8 @@
     };
     updateCountdown();
     if (!countdownEnded) countdownTimer = window.setInterval(updateCountdown, 1000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) updateCountdown(); });
+    window.addEventListener("pageshow", updateCountdown);
     window.addEventListener("race-language-change", refreshOpenLabel);
     window.addEventListener("beforeunload", () => {
       window.clearInterval(countdownTimer);
@@ -304,6 +306,8 @@
     };
     update();
     if (Date.now() < target) timer = window.setInterval(update, 1000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) update(); });
+    window.addEventListener("pageshow", update);
     window.addEventListener("race-language-change", refreshLabel);
     window.addEventListener("beforeunload", () => {
       window.clearInterval(timer);
