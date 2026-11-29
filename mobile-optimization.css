@@ -13,7 +13,7 @@ input, select, textarea, button { max-width: 100%; }
 .wrap { width: min(1200px, calc(100% - 48px)); }
 
 /* Header: switch to a predictable drawer before desktop links become crowded. */
-@media (max-width: 1100px) {
+@media (max-width: 1180px) {
   .site-header { position: sticky; top: 0; height: 70px; z-index: 120; }
   .header-inner { min-height: 70px; gap: 12px; }
   .menu-toggle {
