@@ -24,6 +24,7 @@ const activityLabels = {
   hiking: "Planinarenje",
   cycling: "Biciklizam",
   swimming: "Plivanje",
+  ferata: "Ferata",
   other: "Druga aktivnost"
 };
 
