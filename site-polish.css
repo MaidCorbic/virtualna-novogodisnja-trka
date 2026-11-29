@@ -407,3 +407,69 @@ html:not([data-theme="dark"]) .contact-assurance,
 html:not([data-theme="dark"]) .registration-form-status {
   color: #536579;
 }
+
+
+/* HOMEPAGE REFINEMENT — clear single-column introduction and consistent paragraph rhythm. */
+.intro-section {
+  display: block;
+  width: min(100% - 52px, 1040px);
+  margin-inline: auto;
+}
+.intro-copy {
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+}
+.intro-copy h2 {
+  max-width: 780px;
+  margin-bottom: 22px;
+}
+.intro-copy > p,
+main p {
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+  letter-spacing: 0;
+}
+main p {
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+main p:last-child { margin-bottom: 0; }
+.intro-copy > .section-lead {
+  max-width: 820px;
+  margin-bottom: 16px;
+  font-size: 16px;
+  line-height: 1.8;
+  font-weight: 600;
+}
+.intro-copy > p:not(.section-lead) {
+  max-width: 820px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.intro-signature { margin-top: 26px; }
+.section-heading p,
+.world-heading p,
+.organizer-copy p,
+.contact-copy > p,
+.partners-copy > p,
+.stories-copy > p {
+  max-width: 760px;
+}
+@media (max-width: 700px) {
+  .intro-section { width: calc(100% - 34px); }
+  main p {
+    font-size: 13px;
+    line-height: 1.78;
+    margin-bottom: 12px;
+  }
+  .intro-copy > .section-lead {
+    font-size: 14px;
+    line-height: 1.78;
+  }
+  .intro-copy > p:not(.section-lead) {
+    font-size: 13px;
+    line-height: 1.78;
+  }
+}
