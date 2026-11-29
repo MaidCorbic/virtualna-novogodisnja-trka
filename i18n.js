@@ -574,7 +574,7 @@
     "nas povezuju.":["connect us.","uns verbinden."],
     "ZAJEDNIČKI REZULTAT":["OUR SHARED RESULT","UNSER GEMEINSAMES ERGEBNIS"],
     "Ukupna statistika potvrđenih učesnika i odobrenih aktivnosti. Podaci se ažuriraju iz evidencije organizatora.":["Overall statistics for approved participants and activities. Data is updated from the organiser’s records.","Gesamtstatistik der bestätigten Teilnehmenden und Aktivitäten. Die Daten werden anhand der Aufzeichnungen des Veranstalters aktualisiert."],
-    "POTVRĐENI UČESNICI S ODOBRENOM AKTIVNOŠĆU":["APPROVED PARTICIPANTS WITH AN APPROVED ACTIVITY","BESTÄTIGTE TEILNEHMENDE MIT BESTÄTIGTER AKTIVITÄT"],
+    "ODOBRENI UČESNICI":["APPROVED PARTICIPANTS","BESTÄTIGTE TEILNEHMENDE"],
     "učesnika":["participants","Teilnehmende"],
     "UKUPNO ODOBRENIH KILOMETARA":["TOTAL APPROVED KILOMETRES","GENEHMIGTE GESAMTKILOMETER"],
     "kilometara zajedničkog izazova":["kilometres in the shared challenge","Kilometer der gemeinsamen Herausforderung"],
