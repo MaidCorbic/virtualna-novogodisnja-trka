@@ -267,6 +267,50 @@
     }, { once: true });
   }
 
+  // Countdown to the final deadline of the extended activity period (15 January 2027).
+  const extendedCountdown = document.querySelector("#extended-period-countdown");
+  if (extendedCountdown) {
+    const target = new Date(extendedCountdown.dataset.target).getTime();
+    const days = extendedCountdown.querySelector("[data-extended-days]");
+    const hours = extendedCountdown.querySelector("[data-extended-hours]");
+    const minutes = extendedCountdown.querySelector("[data-extended-minutes]");
+    const seconds = extendedCountdown.querySelector("[data-extended-seconds]");
+    const label = extendedCountdown.parentElement.querySelector(".countdown-label");
+    const shell = extendedCountdown.closest(".countdown-shell");
+    const endedLabels = {
+      bs: "PRODUŽENI PERIOD JE ZAVRŠEN",
+      en: "THE EXTENDED PERIOD HAS ENDED",
+      de: "DER VERLÄNGERTE ZEITRAUM IST BEENDET"
+    };
+    let timer = null;
+    const refreshLabel = () => {
+      if (Date.now() >= target && label) {
+        label.textContent = endedLabels[document.documentElement.lang] || endedLabels.bs;
+      }
+    };
+    const update = () => {
+      if (!Number.isFinite(target)) return;
+      const remaining = Math.max(0, target - Date.now());
+      const total = Math.floor(remaining / 1000);
+      if (days) days.textContent = String(Math.floor(total / 86400)).padStart(2, "0");
+      if (hours) hours.textContent = String(Math.floor((total % 86400) / 3600)).padStart(2, "0");
+      if (minutes) minutes.textContent = String(Math.floor((total % 3600) / 60)).padStart(2, "0");
+      if (seconds) seconds.textContent = String(total % 60).padStart(2, "0");
+      if (remaining <= 0) {
+        if (shell) shell.classList.add("is-open");
+        refreshLabel();
+        window.clearInterval(timer);
+      }
+    };
+    update();
+    if (Date.now() < target) timer = window.setInterval(update, 1000);
+    window.addEventListener("race-language-change", refreshLabel);
+    window.addEventListener("beforeunload", () => {
+      window.clearInterval(timer);
+      window.removeEventListener("race-language-change", refreshLabel);
+    }, { once: true });
+  }
+
   const menuButton = document.querySelector(".menu-toggle");
   const navigation = document.querySelector("#glavna-navigacija");
 
