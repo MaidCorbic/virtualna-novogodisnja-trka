@@ -30,3 +30,29 @@ body{padding-top:var(--ny-progress-height)}
 @media(max-width:640px){:root{--ny-progress-height:43px}.ny-progress__inner{width:calc(100% - 24px);grid-template-columns:auto minmax(60px,1fr) auto;gap:10px}.ny-progress__emblem{width:22px;height:22px}.ny-progress__brand{font-size:7px;letter-spacing:.1em}.ny-progress__readout{gap:0}.ny-progress__readout strong{font-size:17px}.ny-progress__readout small{display:none}.ny-progress__runner{width:19px;height:19px;font-size:10px}}
 @media(max-width:360px){.ny-progress__inner{width:calc(100% - 18px);gap:7px}.ny-progress__brand{font-size:6px}.ny-progress__emblem{width:20px;height:20px}}
 @media(prefers-reduced-motion:reduce){.ny-progress__fill,.ny-progress__runner{transition:none!important}.ny-progress.is-complete .ny-progress__finish{animation:none;opacity:0}}
+
+/* Arctic details: iceberg landmark and one-shot snowflake finale */
+.ny-progress__track{isolation:isolate}
+.ny-progress__iceberg{position:absolute;z-index:2;left:78%;top:50%;width:27px;height:25px;transform:translate(-50%,-57%);pointer-events:none;filter:drop-shadow(0 0 7px rgba(134,218,250,.55))}
+.ny-progress__iceberg:before{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;border-radius:50%;background:linear-gradient(90deg,rgba(68,157,203,.18),rgba(183,239,255,.7),rgba(74,155,201,.25));filter:blur(1px)}
+.ny-progress__iceberg i{position:absolute;left:4px;top:1px;width:20px;height:18px;clip-path:polygon(0 100%,22% 28%,43% 54%,66% 0,100% 100%);background:linear-gradient(135deg,#fff 0%,#d9f5ff 38%,#70c4e8 100%);box-shadow:0 0 10px rgba(155,220,245,.8)}
+.ny-progress__iceberg b{position:absolute;left:12px;top:10px;width:10px;height:9px;clip-path:polygon(0 0,100% 100%,0 75%);background:rgba(255,255,255,.82)}
+.ny-progress__runner{z-index:3}
+.ny-progress__finish{z-index:5;justify-content:center;gap:0;overflow:visible}
+.ny-progress__burst-core{position:absolute;left:50%;top:50%;font-size:25px;line-height:1;color:#f5fdff;opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-35deg);filter:drop-shadow(0 0 5px #a9eaff) drop-shadow(0 0 15px #e9c879)}
+.ny-progress__finish i{position:absolute;left:50%;top:50%;font-style:normal;font-size:12px;color:#e8f9ff;opacity:0;text-shadow:0 0 8px #a9eaff,0 0 15px #e8c778}
+.ny-progress.is-complete .ny-progress__burst-core{animation:ny-snowflake-bloom 1.15s cubic-bezier(.16,.8,.25,1) both}
+.ny-progress.is-complete .ny-progress__finish i{animation:ny-snowflake-particles 1.05s ease-out both}
+.ny-progress.is-complete .ny-progress__finish i:nth-of-type(1){--dx:-92px;--dy:-11px;--rot:-70deg}
+.ny-progress.is-complete .ny-progress__finish i:nth-of-type(2){--dx:82px;--dy:-18px;--rot:85deg}
+.ny-progress.is-complete .ny-progress__finish i:nth-of-type(3){--dx:-56px;--dy:13px;--rot:130deg}
+.ny-progress.is-complete .ny-progress__finish i:nth-of-type(4){--dx:55px;--dy:16px;--rot:-110deg}
+.ny-progress.is-complete .ny-progress__finish i:nth-of-type(5){--dx:-125px;--dy:17px;--rot:45deg}
+.ny-progress.is-complete .ny-progress__finish i:nth-of-type(6){--dx:121px;--dy:12px;--rot:150deg}
+.ny-progress.is-complete .ny-progress__finish i:nth-of-type(7){--dx:-26px;--dy:-20px;--rot:-45deg}
+.ny-progress.is-complete .ny-progress__finish i:nth-of-type(8){--dx:28px;--dy:21px;--rot:95deg}
+.ny-progress.is-complete .ny-progress__finish i:nth-of-type(9){--dx:0px;--dy:-27px;--rot:180deg}
+@keyframes ny-snowflake-bloom{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-35deg)}22%{opacity:1;transform:translate(-50%,-50%) scale(1.35) rotate(15deg)}48%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.8) rotate(25deg)}}
+@keyframes ny-snowflake-particles{0%{opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(0)}18%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.15) rotate(var(--rot))}}
+@media(max-width:640px){.ny-progress__iceberg{left:76%;width:22px;height:21px}.ny-progress__iceberg i{left:3px;width:17px;height:15px}.ny-progress__iceberg b{left:10px;top:8px;width:8px;height:8px}.ny-progress__burst-core{font-size:21px}.ny-progress__finish i{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.ny-progress.is-complete .ny-progress__burst-core,.ny-progress.is-complete .ny-progress__finish i{animation:none!important;opacity:0!important}}
