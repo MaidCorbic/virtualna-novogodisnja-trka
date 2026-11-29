@@ -511,3 +511,23 @@ main p:last-child { margin-bottom: 0; }
   .section-heading { margin-bottom: 26px; }
   .section-kicker { font-size: 9px; letter-spacing: .12em; }
 }
+
+
+/* Center the key section introductions while preserving the date timeline layout. */
+.dates-intro {
+  text-align: center;
+  margin-inline: auto;
+}
+.dates-intro .dates-stats {
+  justify-content: center;
+}
+.contact-copy {
+  text-align: center;
+}
+.contact-copy .contact-direct {
+  margin-inline: auto;
+  text-align: left;
+}
+.contact-copy .contact-assurance {
+  justify-content: center;
+}
