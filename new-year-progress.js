@@ -8,7 +8,7 @@
   const stage=document.getElementById("ny-progress-stage");
   const bottom=document.getElementById("ny-progress-bottom");
   const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
-  let frame=0,lastStage="";
+  let frame=0,lastStage="";\n  let completionSeen=false;
   const stages=[
     {at:0,key:"POČETAK PUTOVANJA"},
     {at:25,key:"UPOZNAJ PRIČU"},
