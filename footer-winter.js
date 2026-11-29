@@ -312,7 +312,15 @@
     if(frame)window.cancelAnimationFrame(frame);
     frame=0;lastFrame=0;
   }
-  if(replayButton)replayButton.addEventListener("click",resetRide);
+  if(replayButton) {
+    // This is an animation control, never a navigation or form action.
+    replayButton.type = "button";
+    replayButton.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      resetRide();
+    });
+  }
   if(reducedMotion){progress=.62;render(0,0);}
   else if("IntersectionObserver" in window){
     const observer=new IntersectionObserver(entries=>{
