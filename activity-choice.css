@@ -1,0 +1,184 @@
+/* Clearer activity choices: accurate pictograms, readable categories and proof guidance. */
+.activities-premium {
+  position: relative;
+  isolation: isolate;
+  padding-top: clamp(62px, 7vw, 88px);
+  padding-bottom: clamp(65px, 7vw, 92px);
+}
+.activities-premium::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 18px -18px;
+  border: 1px solid rgba(190, 211, 229, .5);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 8% 8%, rgba(218, 235, 248, .5), transparent 38%),
+    radial-gradient(ellipse at 94% 92%, rgba(233, 216, 178, .16), transparent 35%),
+    linear-gradient(145deg, rgba(255,255,255,.75), rgba(247,250,253,.48));
+  pointer-events: none;
+}
+.activity-heading-premium { max-width: 760px; margin-bottom: 31px; }
+.activity-heading-premium h2 {
+  color: #142f4e;
+  font-family: Sora, Inter, sans-serif;
+  font-size: clamp(32px, 4vw, 45px);
+  letter-spacing: -.05em;
+}
+.activity-heading-premium p {
+  max-width: 670px;
+  color: #63768c;
+  font-size: 13px;
+  line-height: 1.85;
+}
+.activity-grid-premium {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+.activity-tile-premium {
+  position: relative;
+  min-height: 160px;
+  padding: 21px 19px 18px;
+  overflow: hidden;
+  align-items: flex-start;
+  justify-content: flex-start;
+  border: 1px solid #e0e8f0;
+  border-radius: 14px;
+  background: linear-gradient(150deg, rgba(255,255,255,.98), rgba(246,249,252,.96));
+  box-shadow: 0 9px 25px rgba(13, 35, 59, .045);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.activity-tile-premium::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  right: -42px;
+  top: -48px;
+  border: 1px solid rgba(190, 151, 85, .17);
+  border-radius: 50%;
+  box-shadow: 0 0 0 9px rgba(190, 151, 85, .035), 0 0 0 19px rgba(190, 151, 85, .025);
+  pointer-events: none;
+}
+.activity-tile-premium:hover {
+  transform: translateY(-4px);
+  border-color: rgba(185, 145, 75, .62);
+  box-shadow: 0 16px 34px rgba(13, 35, 59, .09);
+}
+.activity-tile-premium .activity-symbol {
+  display: grid;
+  place-items: center;
+  width: 49px;
+  height: 49px;
+  margin: 0 0 17px;
+  border: 1px solid rgba(190, 151, 85, .3);
+  border-radius: 13px;
+  background: linear-gradient(145deg, #fffdf8, #f2f6fa);
+  color: #a77c38;
+  font-size: initial;
+}
+.activity-tile-premium .activity-symbol svg {
+  display: block;
+  width: 31px;
+  height: 31px;
+  overflow: visible;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.activity-tile-premium strong {
+  color: #173653;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+.activity-tile-premium small {
+  margin-top: 5px;
+  color: #74869a;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.activity-proof-panel {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 17px 19px;
+  border: 1px solid rgba(190, 151, 85, .34);
+  border-radius: 13px;
+  background: linear-gradient(120deg, rgba(255,253,247,.96), rgba(245,248,251,.96));
+}
+.activity-proof-mark {
+  flex: 0 0 37px;
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border: 1px solid rgba(190, 151, 85, .4);
+  border-radius: 11px;
+  background: #fff;
+  color: #a77c38;
+}
+.activity-proof-mark svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.activity-proof-panel strong {
+  display: block;
+  margin: 1px 0 4px;
+  color: #29415d;
+  font-size: 12px;
+  font-weight: 800;
+}
+.activity-proof-panel p {
+  margin: 0;
+  color: #687b90;
+  font-size: 11px;
+  line-height: 1.75;
+}
+html[data-theme="dark"] .activities-premium::before {
+  border-color: rgba(82, 111, 143, .48);
+  background:
+    radial-gradient(ellipse at 8% 8%, rgba(40, 72, 105, .34), transparent 38%),
+    radial-gradient(ellipse at 94% 92%, rgba(139, 107, 57, .12), transparent 35%),
+    linear-gradient(145deg, rgba(16, 34, 55, .82), rgba(11, 25, 42, .7));
+}
+html[data-theme="dark"] .activity-heading-premium h2 { color: #c4def7; }
+html[data-theme="dark"] .activity-heading-premium p { color: #bdcada; }
+html[data-theme="dark"] .activity-tile-premium {
+  border-color: #354d67;
+  background: linear-gradient(150deg, #1a3049, #13273e);
+  box-shadow: 0 9px 25px rgba(0,0,0,.14);
+}
+html[data-theme="dark"] .activity-tile-premium .activity-symbol {
+  border-color: rgba(232,196,119,.3);
+  background: linear-gradient(145deg, #2a3c50, #1a2c42);
+  color: #e8c477;
+}
+html[data-theme="dark"] .activity-tile-premium strong { color: #d3e4f5; }
+html[data-theme="dark"] .activity-tile-premium small { color: #b3c2d2; }
+html[data-theme="dark"] .activity-proof-panel {
+  border-color: rgba(232,196,119,.3);
+  background: linear-gradient(120deg, #1d2d40, #17263a);
+}
+html[data-theme="dark"] .activity-proof-mark { background: #263a50; color: #e8c477; border-color: rgba(232,196,119,.35); }
+html[data-theme="dark"] .activity-proof-panel strong { color: #e5d2a8; }
+html[data-theme="dark"] .activity-proof-panel p { color: #c3cfdd; }
+@media (max-width: 900px) {
+  .activity-grid-premium { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .activities-premium { padding-top: 55px; padding-bottom: 62px; }
+  .activities-premium::before { inset: 14px -8px; border-radius: 19px; }
+  .activity-grid-premium { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .activity-tile-premium { min-height: 145px; padding: 16px 14px; }
+  .activity-tile-premium .activity-symbol { width: 44px; height: 44px; margin-bottom: 13px; }
+  .activity-tile-premium .activity-symbol svg { width: 28px; height: 28px; }
+  .activity-proof-panel { padding: 14px; gap: 11px; }
+}
+@media (max-width: 350px) {
+  .activity-grid-premium { grid-template-columns: 1fr; }
+  .activity-tile-premium { min-height: 125px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .activity-tile-premium { transition: none; }
+  .activity-tile-premium:hover { transform: none; }
+}
