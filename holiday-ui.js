@@ -12,7 +12,6 @@
   // Original, royalty-free New Year bell motif composed for this site.
   const melody = [659.25, 783.99, 880, 783.99, 587.33, 659.25, 523.25, 587.33,
                   698.46, 880, 783.99, 659.25, 587.33, 523.25, 587.33, 659.25];
-  const beatMs = 330;
 
   function language() {
     return document.getElementById("language-select")?.value || "bs";
