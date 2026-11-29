@@ -272,24 +272,42 @@
   const navigation = document.querySelector("#glavna-navigacija");
 
   if (menuButton && navigation) {
-    const closeMenu = () => {
-      menuButton.setAttribute("aria-expanded", "false");
+    const isMobileNavigation = () => window.matchMedia("(max-width: 1180px)").matches;
+    const setMenuLabel = (open) => {
       const lang = document.documentElement.lang || "bs";
-      menuButton.setAttribute("aria-label", lang === "en" ? "Open menu" : lang === "de" ? "Menü öffnen" : "Otvori meni");
+      const labels = {
+        bs: open ? "Zatvori meni" : "Otvori meni",
+        en: open ? "Close menu" : "Open menu",
+        de: open ? "Menü schließen" : "Menü öffnen"
+      };
+      menuButton.setAttribute("aria-label", labels[lang] || labels.bs);
+    };
+    const closeMenu = ({ returnFocus = false } = {}) => {
+      menuButton.setAttribute("aria-expanded", "false");
       navigation.classList.remove("is-open");
+      setMenuLabel(false);
+      if (returnFocus) menuButton.focus();
     };
 
     menuButton.addEventListener("click", () => {
       const open = menuButton.getAttribute("aria-expanded") === "true";
-      menuButton.setAttribute("aria-expanded", String(!open));
-      const lang = document.documentElement.lang || "bs";
-      menuButton.setAttribute("aria-label", open ? (lang === "en" ? "Open menu" : lang === "de" ? "Menü öffnen" : "Otvori meni") : (lang === "en" ? "Close menu" : lang === "de" ? "Menü schließen" : "Zatvori meni"));
-      navigation.classList.toggle("is-open", !open);
+      const nextOpen = !open && isMobileNavigation();
+      menuButton.setAttribute("aria-expanded", String(nextOpen));
+      navigation.classList.toggle("is-open", nextOpen);
+      setMenuLabel(nextOpen);
+      if (nextOpen) {
+        const firstLink = navigation.querySelector("a");
+        if (firstLink) firstLink.focus({ preventScroll: true });
+      }
     });
 
-    navigation.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+    navigation.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => closeMenu());
+    });
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeMenu();
+      if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+        closeMenu({ returnFocus: true });
+      }
     });
     document.addEventListener("click", (event) => {
       if (!navigation.contains(event.target) && !menuButton.contains(event.target)) {
@@ -297,8 +315,11 @@
       }
     });
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 1180) closeMenu();
+      if (!isMobileNavigation()) closeMenu();
     }, { passive: true });
+    window.addEventListener("race-language-change", () => {
+      setMenuLabel(menuButton.getAttribute("aria-expanded") === "true");
+    });
   }
 
   // Ice-styled back-to-top control: hidden near the top, shown after meaningful scrolling.
