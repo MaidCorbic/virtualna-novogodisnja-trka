@@ -78,3 +78,62 @@ html[data-theme="dark"] .extended-countdown-shell {
 @media (prefers-reduced-motion: reduce) {
   .extended-countdown-shell::after { display: none; }
 }
+
+
+/* Mobile reliability: reserve stable digits and keep all countdown values visible. */
+.countdown-units {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  justify-items: stretch;
+}
+.countdown-unit {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+}
+.countdown-unit strong {
+  display: block;
+  min-width: 2ch;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  white-space: nowrap;
+}
+.countdown-unit small { display: block; text-align: center; }
+.countdown-intro,
+.extended-countdown-shell .countdown-intro,
+.section-heading,
+.community-heading,
+.registration-card-heading,
+.updates-section .section-heading,
+.prestart-section .section-heading {
+  width: 100%;
+  margin-inline: auto;
+  text-align: center;
+}
+.countdown-intro h2,
+.countdown-intro p,
+.section-heading h2,
+.section-heading > p,
+.community-heading h2,
+.community-heading p,
+.registration-card-heading h2,
+.registration-card-heading p {
+  margin-inline: auto;
+  text-align: center;
+}
+.registration-countdown {
+  justify-items: center;
+  text-align: center;
+}
+.countdown-label { display: block; text-align: center; }
+.countdown-units { width: 100%; max-width: 420px; margin-inline: auto; }
+@media (max-width: 600px) {
+  .countdown-units { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .countdown-unit { padding-inline: 3px; }
+  .countdown-unit strong { font-size: clamp(19px, 5.7vw, 26px); }
+  .countdown-unit small { font-size: 8px; letter-spacing: .06em; }
+}
