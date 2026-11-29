@@ -33,33 +33,22 @@ Stranica je statički web-projekat izrađen pomoću:
 
 Podržani jezici su bosanski, engleski i njemački. Dostupni su svijetli i tamni prikaz, responzivna navigacija, uvodni zimski ekran i kontrolisani carousel fotografija.
 
-## Struktura projekta
+## Ključni fajlovi
 
-```text
-.
-├── assets/
-│   ├── diploma.svg
-│   ├── favicon.svg
-│   ├── logo.svg
-│   ├── medalja.svg
-│   ├── panonika-winter-illustration.svg
-│   └── tuzla-winter.svg
-├── index.html
-├── admin.html
-├── admin.css
-├── admin.js
-├── style.css
-├── script.js
-├── i18n.js
-├── registration.js
-├── activity-submit.js
-├── participant-status.js
-├── supabase-client.js
-├── visual-refinement.css
-└── supabase/
-    ├── functions/submit-activity/index.ts
-    └── migrations/
-```
+- `index.html` – javna početna stranica i sadržaj događaja.
+- `style.css` i `visual-refinement.css` – osnovni izgled i ranije vizuelne dorade.
+- `site-polish.css`, `activity-choice.css`, `organizer-premium.css` – ciljane dorade sekcija.
+- `footer-winter.css/js` – animirana zimska scena u footeru.
+- `footer-brand.css` – raspored i tipografija footera.
+- `new-year-progress.css/js` – traka napretka kroz stranicu.
+- `holiday-ui.css/js` – kontrola originalne novogodišnje melodije i kursor za uređaje s mišem.
+- `script.js` – navigacija, carousel, odbrojavanje i uvodni ekran.
+- `i18n.js` – prevodi na bosanski, engleski i njemački.
+- `registration.js`, `activity-submit.js`, `participant-status.js` – korisnički tokovi prijave, dostave aktivnosti i provjere statusa.
+- `admin.html/js/css` – administratorski panel.
+- `medal.html/js/css` i `assets/` – digitalna medalja, diploma i grafički resursi.
+- `supabase-client.js` – javni Supabase klijent.
+- `supabase/functions/` i `supabase/migrations/` – serverske funkcije i SQL migracije.
 
 ## Lokalni pregled
 
@@ -84,17 +73,4 @@ Maid Čorbić · Tuzla, Bosna i Hercegovina
 
 ## Javna statistika
 
-Brojači se učitavaju iz Supabase RPC funkcije `get_public_event_stats`. Prikazuju samo zbirni broj odobrenih učesnika i kilometre iz odobrenih aktivnosti; lični podaci nisu javno izloženi. Ako Supabase nije dostupan, stranica zadržava početni statički prikaz.
-
-## Kontakt-forma
-
-Kontakt-forma koristi FormSubmit AJAX endpoint i šalje poruke na privremenu adresu `detrix233@gmail.com`. Pri prvom slanju FormSubmit može poslati aktivacijsku poruku; forma neće isporučivati poruke dok adresa ne bude potvrđena. FormSubmit je vanjski pružalac usluge i treba ga navesti u konačnoj politici privatnosti.
-
-
-## Administratorski panel
-
-- Administratorski panel: https://maidcorbic.github.io/virtualna-novogodisnja-trka/admin.html
-- Pristup je moguć samo postojećim Supabase Auth korisnicima koji su upisani u public.event_admins.
-- Panel omogućava pregled registracija, odobravanje/odbijanje učesnika, pregled prijavljenih aktivnosti, donošenje odluka o dokazima i generisanje vremenski ograničenih linkova za privatne dokaze.
-- Panel ne prikazuje niti čita pristupne tokene učesnika. Lični podaci i dokazi dostupni su samo kroz Supabase RLS pravila.
-- Registracije i slanje aktivnosti ostaju isključeni dok ih organizator izričito ne aktivira.
+Zbirni rezultati na početnoj stranici učitavaju se kroz `event-extras.js` iz Supabase RPC funkcija `get_public_event_stats` i `get_public_country_stats`. Prikazuju se samo agregirani podaci o odobrenim učesnicima, kilometrima i državama; lični podaci nisu javno izloženi. Ako Supabase nije dostupan, ostaje početni statički prikaz.
