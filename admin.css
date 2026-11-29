@@ -23,9 +23,8 @@
 }
 .table-wrap th:first-child { z-index: 3; background: #f7f9fc; }
 .row-actions { min-width: 150px; }
-.action-button { min-height: 36px; padding: 8px 10px; }
-.admin-shell input, .admin-shell select, .admin-shell button { font-size: 16px; }
-@media (max-width: 800px) {
+.action-button { min-height: 36px; padding: 8px 10px; }@media (max-width: 800px) {
+  .admin-shell input, .admin-shell select, .admin-shell button { font-size: 16px; }
   .admin-header { padding-inline: 18px; }
   .admin-shell { width: calc(100% - 32px); margin: 26px auto 48px; }
   .dashboard-heading { align-items: center; }
