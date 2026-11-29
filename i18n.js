@@ -674,6 +674,15 @@
     if (themeButton) { themeButton.setAttribute("aria-label", isDark ? labels.light : labels.dark); const t=themeButton.querySelector(".theme-label"); if(t)t.textContent=labels.theme; }
     const nav = document.querySelector("#glavna-navigacija"); if(nav) nav.setAttribute("aria-label",labels.menu);
     const countdown = document.querySelector(".registration-countdown"); if(countdown) countdown.setAttribute("aria-label",labels.countdown);
+
+    const challengeCard = document.querySelector(".hero-event-card.challenge-glow-card");
+    if (challengeCard) challengeCard.setAttribute("aria-label", selected === "en" ? "Virtual sports challenge information" : selected === "de" ? "Informationen zur virtuellen Sportherausforderung" : "Osnovne informacije o virtualnom sportskom izazovu");
+    const distanceCopy = document.querySelector(".challenge-distance-copy");
+    if (distanceCopy) distanceCopy.setAttribute("aria-label", selected === "en" ? "Minimum distance: 4 kilometres" : selected === "de" ? "Mindestdistanz: 4 Kilometer" : "Minimalna distanca: 4 kilometra");
+    const loader = document.querySelector("#winter-preloader");
+    if (loader) loader.setAttribute("aria-label", selected === "en" ? "Preparing the page" : selected === "de" ? "Seite wird vorbereitet" : "Priprema stranice");
+    const loaderProgress = document.querySelector("#preloader-progress");
+    if (loaderProgress) loaderProgress.setAttribute("aria-label", selected === "en" ? "Page loading" : selected === "de" ? "Seite wird geladen" : "Učitavanje stranice");
     const organizerImage = document.querySelector("[data-alt-en][data-alt-de]"); if(organizerImage) organizerImage.alt = selected === "en" ? organizerImage.dataset.altEn : selected === "de" ? organizerImage.dataset.altDe : "Maid Čorbić, rekreativni trkač iz Tuzle";
     const worldMap = document.querySelector(".world-map-art"); if(worldMap) worldMap.setAttribute("aria-label", selected === "en" ? "Stylised world map highlighting Tuzla" : selected === "de" ? "Stilisierte Weltkarte mit markiertem Tuzla" : "Stilizirana mapa svijeta s označenom Tuzlom");
     const menuButton = document.querySelector(".menu-toggle");
