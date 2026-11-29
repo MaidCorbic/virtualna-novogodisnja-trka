@@ -625,6 +625,12 @@
     "Jedan izazov. Mnogo načina da se pokreneš. Iz Tuzle, otvoreno za cijeli svijet.":["One event. Many ways to get moving. From Tuzla to the whole world.","Eine Veranstaltung. Viele Wege, aktiv zu werden. Aus Tuzla in die ganze Welt."],
     "Otvoreno za učesnike iz cijelog svijeta":["Open to participants worldwide","Offen für Teilnehmende aus aller Welt"],
     "do":["to","bis"],
+
+    "Prva virtualna novogodišnja trka u Tuzli okuplja ljude iz cijelog svijeta. Trči, hodaj, plivaj ili odaberi svoju aktivnost i ostvari najmanje 4 kilometra.":["The first virtual New Year's race in Tuzla brings people together from around the world. Run, walk, swim or choose your activity and complete at least 4 kilometres.","Der erste virtuelle Neujahrslauf in Tuzla bringt Menschen aus aller Welt zusammen. Laufe, gehe, schwimme oder wähle deine Aktivität und absolviere mindestens 4 Kilometer."],
+    "Virtualnu novogodišnju trku pokrećem iz Tuzle kako bih taj poziv učinio dostupnim svima, bez obzira na iskustvo, tempo ili mjesto iz kojeg učestvuju. Dovoljno je odabrati aktivnost, napraviti prvi korak i biti dio zajedničke priče.":["I am launching the Virtual New Year's Race from Tuzla to make this invitation accessible to everyone, regardless of experience, pace or location. Choose an activity, take the first step and become part of a shared story.","Ich veranstalte den virtuellen Neujahrslauf von Tuzla aus, damit alle teilnehmen können, unabhängig von Erfahrung, Tempo oder Wohnort. Wähle eine Aktivität, mach den ersten Schritt und werde Teil einer gemeinsamen Geschichte."],
+    "01.12.2026. do 15.01.2027.":["1 Dec 2026 to 15 Jan 2027","01.12.2026. bis 15.01.2027."],
+    "15.12.2026. do 03.01.2027.":["15 Dec 2026 to 3 Jan 2027","15.12.2026. bis 03.01.2027."],
+    "04.01.2027. do 15.01.2027.":["4 Jan 2027 to 15 Jan 2027","04.01.2027. bis 15.01.2027."],
 });
   const root = document.documentElement;
   window.raceTranslate = (source) => {
