@@ -2923,7 +2923,6 @@ html[data-theme="dark"] .participant-zone .activity-review-guide{background:rgba
   color:#fff;font-size:10px;font-weight:800;line-height:1.2;text-decoration:none;
   white-space:nowrap;transition:filter .18s ease,transform .18s ease;
 }
-#glavna-navigacija .nav-workflow span{font-size:12px;font-weight:900}
 #glavna-navigacija .nav-workflow-activity{background:#16856c;border-color:#16856c}
 #glavna-navigacija .nav-workflow-status{background:#7653b5;border-color:#7653b5}
 #glavna-navigacija .nav-workflow:hover{color:#fff;filter:brightness(1.1);transform:translateY(-1px)}
@@ -2944,10 +2943,9 @@ html[data-theme="dark"] .participant-zone .activity-review-guide{background:rgba
 }
 @media(max-width:1180px){
   #glavna-navigacija .nav-workflow{
-    display:flex;width:100%;min-height:46px;justify-content:flex-start;
+    display:flex;width:100%;min-height:46px;justify-content:center;text-align:center;
     padding:12px 14px;margin-top:3px;font-size:13px;border-radius:10px;
   }
-  #glavna-navigacija .nav-workflow span{font-size:14px}
   #glavna-navigacija .nav-cta{min-height:46px}
 }
 @media(max-width:370px){
