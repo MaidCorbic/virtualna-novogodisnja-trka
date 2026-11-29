@@ -2774,3 +2774,9 @@ html[data-theme="dark"] .hero-event-card.challenge-glow-card{border:0!important}
 @media(prefers-reduced-motion:reduce){
   .hero-event-card.challenge-glow-card,.challenge-glow-card::after{animation:none!important}
 }
+
+/* Keep the two key figures (4 and 0) identical in size and colour. */
+.dates-stats .dates-minimum > strong > span {
+  color: inherit;
+  font: inherit;
+}
