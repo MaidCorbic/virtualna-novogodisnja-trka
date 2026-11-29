@@ -612,3 +612,51 @@ html[data-theme="dark"] .footer-bottom { color:#b7c8d9; }
 }
 .footer-winter-copy { pointer-events: none; }
 .footer-winter-copy .footer-sled-replay { pointer-events: auto; }
+
+
+/* Livelier New Year scene: moonlight breathes, snow drifts, and the winter sky glows. */
+.footer-winter-scene {
+  background-size: 150% 150%;
+  animation: footer-sky-breathe 18s ease-in-out infinite alternate;
+}
+.footer-winter-moon {
+  animation: footer-moon-glow 4.8s ease-in-out infinite;
+}
+.footer-winter-hill-back {
+  animation: footer-hill-drift 13s ease-in-out infinite alternate;
+}
+.footer-winter-hill-front {
+  animation: footer-hill-drift 16s ease-in-out infinite alternate-reverse;
+}
+.footer-winter-snowline {
+  animation: footer-snowline-glimmer 3.2s ease-in-out infinite;
+}
+.footer-sled-replay {
+  animation: footer-replay-pulse 3.8s ease-in-out infinite;
+}
+@keyframes footer-sky-breathe {
+  from { background-position: 0% 0%; filter: saturate(.96); }
+  to { background-position: 100% 80%; filter: saturate(1.12); }
+}
+@keyframes footer-moon-glow {
+  0%,100% { box-shadow: 0 0 24px rgba(240,211,157,.32),0 0 75px rgba(240,211,157,.12); }
+  50% { box-shadow: 0 0 34px rgba(255,226,169,.55),0 0 105px rgba(240,211,157,.24); }
+}
+@keyframes footer-hill-drift {
+  from { translate: 0 0; }
+  to { translate: 0 -7px; }
+}
+@keyframes footer-snowline-glimmer {
+  0%,100% { opacity: .58; text-shadow: 0 0 0 rgba(255,255,255,0); }
+  50% { opacity: 1; text-shadow: 0 0 14px rgba(255,255,255,.72); }
+}
+@keyframes footer-replay-pulse {
+  0%,85%,100% { box-shadow: 0 8px 25px rgba(4,16,30,.2),inset 0 1px rgba(255,255,255,.12); }
+  92% { box-shadow: 0 0 0 5px rgba(232,196,119,.12),0 8px 28px rgba(4,16,30,.3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-winter-scene,.footer-winter-moon,.footer-winter-hill-back,
+  .footer-winter-hill-front,.footer-winter-snowline,.footer-sled-replay {
+    animation: none !important;
+  }
+}
