@@ -2780,3 +2780,24 @@ html[data-theme="dark"] .hero-event-card.challenge-glow-card{border:0!important}
   color: inherit;
   font: inherit;
 }
+
+
+/* Improve legibility of the deadline reminder and award completion steps. */
+.date-explainer {
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.8;
+}
+.award-process > div > span {
+  flex-basis: 32px;
+  width: 32px;
+  height: 32px;
+  font-size: 11px;
+}
+.award-process strong {
+  font-size: clamp(13px, 1vw, 15px);
+  line-height: 1.45;
+}
+@media (max-width: 760px) {
+  .date-explainer { font-size: 15px; line-height: 1.75; }
+  .award-process strong { font-size: 14px; }
+}
