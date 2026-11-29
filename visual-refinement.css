@@ -2837,3 +2837,27 @@ html[data-theme="dark"] .site-meta-weather{color:#aab8ca}
   .site-meta-visits,.site-meta-weather{min-height:27px;font-size:9px;gap:5px}
   .site-meta-visits img{width:78px;height:16px}
 }
+
+
+/* Compact local clock, visitor counter and Tuzla weather strip. */
+.site-meta-clock{
+  display:inline-flex;align-items:center;gap:6px;min-height:30px;
+  color:#64748b;font-size:10px;font-weight:650;letter-spacing:.035em;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.site-meta-clock-icon{font-size:13px;line-height:1;color:#b68a3e}
+.site-meta-clock time{font-variant-numeric:tabular-nums;letter-spacing:.06em}
+@media(max-width:620px){
+  .site-meta-inner{justify-content:space-between;gap:8px}
+  .site-meta-clock{min-height:27px;font-size:9px;gap:4px}
+  .site-meta-clock-icon{font-size:12px}
+}
+@media(max-width:360px){
+  .site-meta-inner{gap:5px}
+  .site-meta-visits{gap:3px}
+  .site-meta-label{display:none}
+  .site-meta-visits img{width:72px}
+  .site-meta-weather{font-size:8px}
+  .site-meta-clock{font-size:8px}
+}
+html[data-theme="dark"] .site-meta-clock{color:#aab8ca}
