@@ -57,6 +57,12 @@
     "kilometru!":["kilometre!","Kilometer!"],
     "Iz Tuzle, s osmijehom u novu godinu.":["From Tuzla, with a smile into the new year.","Aus Tuzla, mit einem Lächeln ins neue Jahr."],
 
+    "PRODUŽENI ROK · 04.01. - 15.01.2027.":["EXTENDED PERIOD · 04 JAN - 15 JAN 2027","VERLÄNGERTER ZEITRAUM · 04.01. - 15.01.2027"],
+    "Još vremena za":["More time for","Mehr Zeit für"],
+    "tvoj izazov.":["your challenge.","deine Herausforderung."],
+    "Za učesnike koji se prijave od 4. do 15. januara, produženi period aktivnosti traje do 15. januara 2027. godine.":["For participants who register between 4 and 15 January, the extended activity period runs until 15 January 2027.","Für Teilnehmende, die sich zwischen dem 4. und 15. Januar anmelden, läuft der verlängerte Aktivitätszeitraum bis zum 15. Januar 2027."],
+    "DO ZAVRŠETKA PRODUŽENOG PERIODA":["UNTIL THE EXTENDED PERIOD ENDS","BIS ZUM ENDE DES VERLÄNGERTEN ZEITRAUMS"],
+    "PRODUŽENI PERIOD JE ZAVRŠEN":["THE EXTENDED PERIOD HAS ENDED","DER VERLÄNGERTE ZEITRAUM IST BEENDET"],
     "O organizatoru":["About the organiser","Über den Veranstalter"],
     "IDEJA IZ TUZLE":["AN IDEA FROM TUZLA","EINE IDEE AUS TUZLA"],
     "Virtualna novogodišnja trka nastala je kao inicijativa iz Tuzle — s idejom da sport, kretanje i praznični duh povežu ljude bez obzira na to gdje žive.":["The virtual New Year’s race began as an initiative from Tuzla, with the aim of bringing people together through sport, movement and the festive spirit, wherever they live.","Der virtuelle Neujahrslauf entstand als Initiative aus Tuzla mit dem Ziel, Menschen durch Sport, Bewegung und festliche Stimmung unabhängig von ihrem Wohnort zu verbinden."],
