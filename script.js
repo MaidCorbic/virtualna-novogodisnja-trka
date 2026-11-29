@@ -6,7 +6,8 @@
   // Winter preloader: bounded intro, smooth fill and safe cleanup.
   const preloader = document.querySelector("#winter-preloader");
   if (preloader) {
-    const fillRect = preloader.querySelector("#preloader-flake-fill-rect");
+    const progressFill = preloader.querySelector("#preloader-progress-fill");
+    const progressBar = preloader.querySelector("#preloader-progress");
     const skipButton = preloader.querySelector("#preloader-skip");
     const startedAt = performance.now();
     const minimumDisplay = prefersReducedMotion ? 0 : 1900;
@@ -16,12 +17,10 @@
     let progressTimer = null;
     let hardStopTimer = null;
 
-    const setSnowFill = (ratio) => {
-      if (!fillRect) return;
+    const setLoaderProgress = (ratio) => {
       const amount = Math.max(0, Math.min(1, ratio));
-      const height = 107 * amount;
-      fillRect.setAttribute("y", String(107 - height));
-      fillRect.setAttribute("height", String(height));
+      if (progressFill) progressFill.style.width = (amount * 100) + "%";
+      if (progressBar) progressBar.setAttribute("aria-valuenow", String(Math.round(amount * 100)));
     };
 
     const closePreloader = (immediate = false) => {
@@ -29,7 +28,7 @@
       dismissed = true;
       if (progressTimer !== null) window.clearInterval(progressTimer);
       if (hardStopTimer !== null) window.clearTimeout(hardStopTimer);
-      setSnowFill(1);
+      setLoaderProgress(1);
       preloader.classList.add("is-hidden");
       document.documentElement.classList.add("loader-timeout");
       document.documentElement.classList.remove("is-preloading");
@@ -39,9 +38,9 @@
     const updatePreloader = () => {
       if (dismissed) return;
       const elapsed = performance.now() - startedAt;
-      const progress = Math.min(1, elapsed / Math.max(minimumDisplay, 1));
+      const progress = pageReady ? 1 : Math.min(.94, elapsed / Math.max(maximumDisplay, 1));
       const easedProgress = 1 - Math.pow(1 - progress, 3);
-      setSnowFill(prefersReducedMotion ? 1 : Math.min(.96, easedProgress * .96));
+      setLoaderProgress(prefersReducedMotion ? 1 : easedProgress);
       if ((pageReady && elapsed >= minimumDisplay) || elapsed >= maximumDisplay) closePreloader();
     };
 
@@ -389,14 +388,14 @@
   const snowLayer = document.querySelector(".snow-layer");
   const snowToggle = document.querySelector("#snow-toggle");
   const snowToggleLabel = document.querySelector("#snow-toggle-label");
-  const smallScreen = window.matchMedia("(max-width: 600px)").matches;
+  const mobileSnowQuery = window.matchMedia("(max-width: 600px)");
   const saveData = Boolean(navigator.connection && navigator.connection.saveData);
   const snowLabels = {
     bs: { on: "Snijeg: uključen", off: "Snijeg: isključen", enable: "Uključi snijeg", disable: "Isključi snijeg" },
     en: { on: "Snow: on", off: "Snow: off", enable: "Turn snow on", disable: "Turn snow off" },
     de: { on: "Schnee: an", off: "Schnee: aus", enable: "Schnee einschalten", disable: "Schnee ausschalten" }
   };
-  let snowEnabled = !prefersReducedMotion && !saveData;
+  let snowEnabled = !prefersReducedMotion;
   try {
     const savedSnow = localStorage.getItem("race-snow");
     if (savedSnow === "on" || savedSnow === "off") snowEnabled = savedSnow === "on";
@@ -407,7 +406,7 @@
     if (!snowLayer) return;
     snowLayer.replaceChildren();
     if (!snowEnabled || prefersReducedMotion) return;
-    const count = smallScreen ? 12 : 24;
+    const count = mobileSnowQuery.matches ? (saveData ? 12 : 18) : (saveData ? 20 : 30);
     const fragment = document.createDocumentFragment();
     for (let i = 0; i < count; i += 1) {
       const flake = document.createElement("span");
@@ -446,9 +445,40 @@
     });
   }
   window.addEventListener("race-language-change", updateSnowControl);
+  if (mobileSnowQuery.addEventListener) mobileSnowQuery.addEventListener("change", renderSnow);
+  else mobileSnowQuery.addListener(renderSnow);
   renderSnow();
   updateSnowControl();
 
+
+
+  // Count the hero challenge distance up to its published minimum.
+  const challengeCount = document.querySelector(".challenge-count[data-count-target]");
+  if (challengeCount) {
+    const target = Number(challengeCount.dataset.countTarget);
+    const setCount = (value) => { challengeCount.textContent = String(value); };
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      setCount(target);
+    } else {
+      let counted = false;
+      const observer = new IntersectionObserver((entries) => {
+        if (counted || !entries.some((entry) => entry.isIntersecting)) return;
+        counted = true;
+        observer.disconnect();
+        const duration = 1250;
+        const startedAt = performance.now();
+        const tick = (now) => {
+          const progress = Math.min(1, (now - startedAt) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          setCount(Math.min(target, Math.floor(eased * target + 0.001)));
+          if (progress < 1) window.requestAnimationFrame(tick);
+          else setCount(target);
+        };
+        window.requestAnimationFrame(tick);
+      }, { threshold: 0.55 });
+      observer.observe(challengeCount.closest(".hero-event-card") || challengeCount);
+    }
+  }
 
   const contactForm=document.querySelector("#contact-form");if(contactForm){const status=document.querySelector("#contact-form-status"),submit=contactForm.querySelector('button[type="submit"]');contactForm.addEventListener("submit",async e=>{e.preventDefault();if(!contactForm.reportValidity())return;if(contactForm.querySelector('[name="_honey"]').value)return;if(submit)submit.disabled=true;if(status){status.className="contact-form-status";status.textContent="Slanje poruke...";}try{const r=await fetch(contactForm.action,{method:"POST",body:new FormData(contactForm),headers:{Accept:"application/json"}}),j=await r.json();if(!r.ok||j.success===false||j.success==="false")throw new Error();contactForm.reset();if(status){status.className="contact-form-status is-success";status.textContent="Poruka je poslana. Hvala na javljanju!";}}catch{if(status){status.className="contact-form-status is-error";status.textContent="Poruku nije bilo moguće poslati. Pokušaj ponovo ili piši direktno na detrix233@gmail.com.";}}finally{if(submit)submit.disabled=false;}});}
 })();

@@ -612,6 +612,25 @@
     "SVE SMO BLIŽE CILJU":["GETTING CLOSER TO THE FINISH","DEM ZIEL IMMER NÄHER"],
     "NOVOGODIŠNJA ZAVRŠNICA":["NEW YEAR FINALE","NEUJAHRSFINALE"],
     "PUTOVANJE ZAVRŠENO":["JOURNEY COMPLETE","REISE ABGESCHLOSSEN"],
+
+    "MINIMALNA DISTANCA":["MINIMUM DISTANCE","MINDESTDISTANZ"],
+    "Ostvari svojim tempom.":["Move at your own pace.","Bewege dich in deinem eigenen Tempo."],
+    "Trčanjem, hodanjem ili drugom prihvaćenom aktivnošću.":["By running, walking or another accepted activity.","Durch Laufen, Gehen oder eine andere zugelassene Aktivität."],
+    "04.01. do 15.01.2027.":["4 Jan to 15 Jan 2027","04.01. bis 15.01.2027"],
+    "Za učesnike koji se prijave u produženom roku.":["For participants who register during the extended period.","Für Teilnehmende, die sich im verlängerten Zeitraum anmelden."],
+    "Odakle god želiš":["From wherever you are","Von überall aus"],
+    "Pripremamo stranicu za novi početak.":["Getting the page ready for a fresh start.","Wir bereiten die Seite auf einen neuen Anfang vor."],
+    "© 2026/2027 Prva virtualna novogodišnja trka u Tuzli":["© 2026/2027 First Virtual New Year's Race in Tuzla","© 2026/2027 Erster virtueller Neujahrslauf in Tuzla"],
+    "Tuzla, Bosna i Hercegovina":["Tuzla, Bosnia and Herzegovina","Tuzla, Bosnien und Herzegowina"],
+    "Jedan izazov. Mnogo načina da se pokreneš. Iz Tuzle, otvoreno za cijeli svijet.":["One event. Many ways to get moving. From Tuzla to the whole world.","Eine Veranstaltung. Viele Wege, aktiv zu werden. Aus Tuzla in die ganze Welt."],
+    "Otvoreno za učesnike iz cijelog svijeta":["Open to participants worldwide","Offen für Teilnehmende aus aller Welt"],
+    "do":["to","bis"],
+
+    "Prva virtualna novogodišnja trka u Tuzli okuplja ljude iz cijelog svijeta. Trči, hodaj, plivaj ili odaberi svoju aktivnost i ostvari najmanje 4 kilometra.":["The first virtual New Year's race in Tuzla brings people together from around the world. Run, walk, swim or choose your activity and complete at least 4 kilometres.","Der erste virtuelle Neujahrslauf in Tuzla bringt Menschen aus aller Welt zusammen. Laufe, gehe, schwimme oder wähle deine Aktivität und absolviere mindestens 4 Kilometer."],
+    "Virtualnu novogodišnju trku pokrećem iz Tuzle kako bih taj poziv učinio dostupnim svima, bez obzira na iskustvo, tempo ili mjesto iz kojeg učestvuju. Dovoljno je odabrati aktivnost, napraviti prvi korak i biti dio zajedničke priče.":["I am launching the Virtual New Year's Race from Tuzla to make this invitation accessible to everyone, regardless of experience, pace or location. Choose an activity, take the first step and become part of a shared story.","Ich veranstalte den virtuellen Neujahrslauf von Tuzla aus, damit alle teilnehmen können, unabhängig von Erfahrung, Tempo oder Wohnort. Wähle eine Aktivität, mach den ersten Schritt und werde Teil einer gemeinsamen Geschichte."],
+    "01.12.2026. do 15.01.2027.":["1 Dec 2026 to 15 Jan 2027","01.12.2026. bis 15.01.2027."],
+    "15.12.2026. do 03.01.2027.":["15 Dec 2026 to 3 Jan 2027","15.12.2026. bis 03.01.2027."],
+    "04.01.2027. do 15.01.2027.":["4 Jan 2027 to 15 Jan 2027","04.01.2027. bis 15.01.2027."],
 });
   const root = document.documentElement;
   window.raceTranslate = (source) => {
@@ -626,13 +645,15 @@
   while (walker.nextNode()) {
     const node = walker.currentNode;
     const original = node.nodeValue.trim();
-    if (original && translations[original]) originalNodes.push({node, original, prefix:node.nodeValue.match(/^\s*/)?.[0] || "", suffix:node.nodeValue.match(/\s*$/)?.[0] || ""});
+    if (original && (translations[original] || original.includes(" — ") || original.includes(" – "))) originalNodes.push({node, original, prefix:node.nodeValue.match(/^\s*/)?.[0] || "", suffix:node.nodeValue.match(/\s*$/)?.[0] || ""});
   }
   function applyLanguage(lang) {
     const selected = translations && (lang === "en" || lang === "de") ? lang : "bs";
     originalNodes.forEach(({node,original,prefix,suffix}) => {
-      const translated = selected === "bs" ? original : translations[original][selected === "en" ? 0 : 1];
-      node.nodeValue = prefix + translated + suffix;
+      const entry = translations[original];
+      const translated = selected === "bs" || !entry ? original : entry[selected === "en" ? 0 : 1];
+      const polished = translated.split(" — ").join(", ").split(" – ").join(" - ");
+      node.nodeValue = prefix + polished + suffix;
     });
     document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((field) => {
       const source = field.dataset.originalPlaceholder || field.getAttribute("placeholder");
@@ -653,6 +674,15 @@
     if (themeButton) { themeButton.setAttribute("aria-label", isDark ? labels.light : labels.dark); const t=themeButton.querySelector(".theme-label"); if(t)t.textContent=labels.theme; }
     const nav = document.querySelector("#glavna-navigacija"); if(nav) nav.setAttribute("aria-label",labels.menu);
     const countdown = document.querySelector(".registration-countdown"); if(countdown) countdown.setAttribute("aria-label",labels.countdown);
+
+    const challengeCard = document.querySelector(".hero-event-card.challenge-glow-card");
+    if (challengeCard) challengeCard.setAttribute("aria-label", selected === "en" ? "Virtual sports challenge information" : selected === "de" ? "Informationen zur virtuellen Sportherausforderung" : "Osnovne informacije o virtualnom sportskom izazovu");
+    const distanceCopy = document.querySelector(".challenge-distance-copy");
+    if (distanceCopy) distanceCopy.setAttribute("aria-label", selected === "en" ? "Minimum distance: 4 kilometres" : selected === "de" ? "Mindestdistanz: 4 Kilometer" : "Minimalna distanca: 4 kilometra");
+    const loader = document.querySelector("#winter-preloader");
+    if (loader) loader.setAttribute("aria-label", selected === "en" ? "Preparing the page" : selected === "de" ? "Seite wird vorbereitet" : "Priprema stranice");
+    const loaderProgress = document.querySelector("#preloader-progress");
+    if (loaderProgress) loaderProgress.setAttribute("aria-label", selected === "en" ? "Page loading" : selected === "de" ? "Seite wird geladen" : "Učitavanje stranice");
     const organizerImage = document.querySelector("[data-alt-en][data-alt-de]"); if(organizerImage) organizerImage.alt = selected === "en" ? organizerImage.dataset.altEn : selected === "de" ? organizerImage.dataset.altDe : "Maid Čorbić, rekreativni trkač iz Tuzle";
     const worldMap = document.querySelector(".world-map-art"); if(worldMap) worldMap.setAttribute("aria-label", selected === "en" ? "Stylised world map highlighting Tuzla" : selected === "de" ? "Stilisierte Weltkarte mit markiertem Tuzla" : "Stilizirana mapa svijeta s označenom Tuzlom");
     const menuButton = document.querySelector(".menu-toggle");

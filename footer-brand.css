@@ -112,3 +112,38 @@ html[data-theme="dark"] .site-footer{
   .site-footer nav.footer-column a,.site-footer nav.footer-column a:before{transition:none!important}
   .site-footer nav.footer-column a:hover{transform:none!important}
 }
+
+/* Final alignment pass: keep the copyright line at the true bottom and centered. */
+.site-footer .footer-bottom {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-direction: column !important;
+  width: min(1240px, calc(100% - 48px)) !important;
+  min-height: 66px;
+  margin-inline: auto;
+  padding: 18px 0 max(20px, env(safe-area-inset-bottom)) !important;
+  text-align: center !important;
+}
+.site-footer .footer-bottom span,
+.site-footer .footer-bottom span:last-child {
+  display: block;
+  width: 100%;
+  color: #a8bbce !important;
+  font: 600 10px/1.65 "Inter", Arial, sans-serif !important;
+  letter-spacing: .01em !important;
+  text-align: center !important;
+}
+@media (max-width: 760px) {
+  .site-footer .footer-bottom {
+    width: calc(100% - 36px) !important;
+    align-items: center !important;
+    gap: 4px;
+    padding: 16px 0 max(22px, env(safe-area-inset-bottom)) !important;
+  }
+  .site-footer .footer-bottom span,
+  .site-footer .footer-bottom span:last-child {
+    font-size: 10px !important;
+    text-align: center !important;
+  }
+}

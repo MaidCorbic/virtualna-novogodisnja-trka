@@ -26,11 +26,12 @@
   <link rel="stylesheet" href="./activity-choice.css?v=20261129-04">
   <link rel="stylesheet" href="./organizer-premium.css?v=20261129-01">
   <link rel="stylesheet" href="./footer-winter.css?v=20261128-04">
-  <link rel="stylesheet" href="./footer-brand.css?v=20261128-03">
+  <link rel="stylesheet" href="./footer-brand.css?v=20261129-02">
   <link rel="stylesheet" href="./new-year-progress.css?v=20261129-04">
   <link rel="stylesheet" href="./holiday-ui.css?v=20261129-01">
   <link rel="stylesheet" href="./mobile-optimization.css?v=20261129-02">
   <link rel="stylesheet" href="./hero-challenge-redesign.css?v=20261129-01">
+  <link rel="stylesheet" href="./experience-refinement.css?v=20261129-01">
 </head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -44,35 +45,15 @@
     <div class="ny-progress__finish" id="ny-progress-finish" aria-hidden="true"><span class="ny-progress__burst-core">❄</span><i>✧</i><i>✦</i><i>❅</i><i>✧</i><i>❄</i><i>✦</i><i>❅</i><i>✧</i><i>✦</i><i>❄</i></div>
   </div>
   <div class="winter-preloader" id="winter-preloader" role="status" aria-label="Priprema stranice">
-    <div class="preloader-aurora" aria-hidden="true"></div>
-    <div class="preloader-snowfield" aria-hidden="true">
-      <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span>
-    </div>
     <div class="preloader-content">
       <img class="preloader-logo" src="./assets/logo.svg" alt="" aria-hidden="true">
       <p class="preloader-kicker">TUZLA · VIRTUALNA TRKA · 2026 / 2027</p>
       <h2 class="preloader-title">Nova godina. <em>Novi pokret.</em></h2>
-      <div class="preloader-flake-wrap" aria-hidden="true">
-        <span class="preloader-flake-halo"></span>
-        <svg class="preloader-flake" viewBox="0 0 160 120" role="presentation">
-          <defs>
-            <clipPath id="preloader-flake-clip"><path d="M80 8 92 29 114 21 107 44 130 57 107 70 114 93 92 85 80 107 68 85 46 93 53 70 30 57 53 44 46 21 68 29Z"/></clipPath>
-            <linearGradient id="preloader-flake-fill" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b98a45"/><stop offset=".48" stop-color="#e5c47f"/><stop offset="1" stop-color="#fff5d9"/></linearGradient>
-            <linearGradient id="preloader-flake-edge" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#b7d5eb"/><stop offset=".52" stop-color="#fff"/><stop offset="1" stop-color="#e9d29e"/></linearGradient>
-          </defs>
-          <path class="flake-underlay" d="M80 8 92 29 114 21 107 44 130 57 107 70 114 93 92 85 80 107 68 85 46 93 53 70 30 57 53 44 46 21 68 29Z"/>
-          <rect id="preloader-flake-fill-rect" x="0" y="107" width="160" height="0" fill="url(#preloader-flake-fill)" clip-path="url(#preloader-flake-clip)"/>
-          <path class="flake-outline" d="M80 8 92 29 114 21 107 44 130 57 107 70 114 93 92 85 80 107 68 85 46 93 53 70 30 57 53 44 46 21 68 29Z"/>
-          <g class="flake-detail">
-            <path d="M42 35 118 79 M42 79 118 35"/>
-            <path d="m80 30-8 9m8-9 8 9m-8 48-8-9m8 9 8-9M52 41l12 1m-12-1 4 11m40 26-12-1m12 1-4-11M52 73l12-1m-12 1 4-11m40-20-12 1m12-1-4 11"/>
-          </g>
-          <circle class="flake-core" cx="80" cy="57" r="5"/>
-        </svg>
-        <span class="preloader-orbit preloader-orbit-one"></span>
-        <span class="preloader-orbit preloader-orbit-two"></span>
+      <div class="preloader-progress" id="preloader-progress" role="progressbar" aria-label="Učitavanje stranice" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="preloader-progress-fill" id="preloader-progress-fill"></span>
       </div>
-      <p class="preloader-tagline">Jedan izazov. Tvoj način. Tvoj tempo.</p>
+      <p class="preloader-progress-label">Pripremamo stranicu za novi početak.</p>
+
     </div>
     <div class="preloader-footer">
       <div class="preloader-loading"><span class="preloader-loading-dot"></span><span>Učitavanje...</span></div>
@@ -136,7 +117,7 @@
           <div class="eyebrow"><span class="eyebrow-line"></span> PRVO IZDANJE · 2026 / 2027</div>
           <div class="location-tag"><span class="location-dot"></span> TUZLA, BOSNA I HERCEGOVINA</div>
           <h1>Pokreni se.<br><em>U novu godinu.</em></h1>
-          <p class="hero-lead">Prva virtualna novogodišnja trka u Tuzli okuplja ljude iz cijelog svijeta. Trči, hodaj, plivaj ili odaberi svoju aktivnost — i ostvari najmanje 4 kilometra.</p>
+          <p class="hero-lead">Prva virtualna novogodišnja trka u Tuzli okuplja ljude iz cijelog svijeta. Trči, hodaj, plivaj ili odaberi svoju aktivnost i ostvari najmanje 4 kilometra.</p>
           <div class="hero-actions">
             <a class="button button-gold" href="#prijava">Prijave od 01.12.2026. <span aria-hidden="true">→</span></a>
             <a class="button button-glass" href="#ucesce">Kako učestvovati</a>
@@ -146,27 +127,28 @@
         <aside class="hero-event-card challenge-glow-card" aria-label="Osnovne informacije o virtualnom sportskom izazovu">
           <div class="challenge-card-head">
             <span class="challenge-card-brand">VIRTUALNI SPORTSKI IZAZOV</span>
-            <span class="challenge-open">OTVORENO ZA SVE</span>
           </div>
           <div class="challenge-card-season">TUZLA <span aria-hidden="true">/</span> 2026–2027</div>
           <div class="challenge-main-period">
             <p class="card-label challenge-period-label">GLAVNI PERIOD AKTIVNOSTI</p>
-            <div class="hero-dates challenge-dates"><span class="challenge-date">15.12.2026.</span><span class="challenge-date-separator" aria-hidden="true">—</span><span class="challenge-date">03.01.2027.</span></div>
+            <div class="hero-dates challenge-dates"><span class="challenge-date">15.12.2026.</span><span class="challenge-date-separator" aria-hidden="true">do</span><span class="challenge-date">03.01.2027.</span></div>
           </div>
           <div class="challenge-distance-panel">
-            <div class="challenge-distance-copy"><span>MINIMALNA DISTANCA</span><strong>4 <small>KM</small></strong></div>
+            <div class="challenge-distance-copy" aria-label="Minimalna distanca: 4 kilometra">
+              <span>MINIMALNA DISTANCA</span>
+              <strong><span class="challenge-count" data-count-target="4" aria-hidden="true">0</span> <small aria-hidden="true">KM</small></strong>
+            </div>
             <p>Ostvari svojim tempom.<br>Trčanjem, hodanjem ili drugom prihvaćenom aktivnošću.</p>
           </div>
           <div class="challenge-late-period">
             <span>PRODUŽENI PERIOD</span>
-            <strong>04.01. – 15.01.2027.</strong>
+            <strong>04.01. do 15.01.2027.</strong>
             <small>Za učesnike koji se prijave u produženom roku.</small>
           </div>
           <div class="challenge-card-facts">
             <div class="challenge-fact"><small>KOTIZACIJA</small><strong>Besplatno</strong></div>
             <div class="challenge-fact"><small>UČEŠĆE</small><strong>Odakle god želiš</strong></div>
           </div>
-          <div class="card-foot challenge-card-foot">Jedan izazov. Tvoj način. Tvoj tempo.</div>
         </aside>
       </div>
       <div class="hero-bottomline">
@@ -268,31 +250,6 @@
         </div>
       </div>
     </section>
-
-    <div class="winter-transition wt-footprints" aria-hidden="true" data-winter-transition="6"><svg viewBox="0 0 1200 160" focusable="false">
-<defs>
- <linearGradient id="tracks-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9ecf9"/><stop offset="1" stop-color="#91b9d8"/></linearGradient>
- <linearGradient id="tracks-ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#ffffff"/><stop offset="1" stop-color="#c8e1f2"/></linearGradient>
- <linearGradient id="tracks-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1bd"/><stop offset=".45" stop-color="#e1bd77"/><stop offset="1" stop-color="#a97838"/></linearGradient>
- <radialGradient id="tracks-glow"><stop stop-color="#fff8d9" stop-opacity=".9"/><stop offset="1" stop-color="#fff8d9" stop-opacity="0"/></radialGradient>
- <filter id="tracks-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<g class="premium-backdrop"><ellipse cx="590" cy="118" rx="520" ry="34" fill="url(#tracks-glow)" opacity=".45"/><path d="M0 137q145-47 300 0t300-4 300 1 300 1" fill="none" stroke="#fff" stroke-width="9" opacity=".58"/><path d="M80 138 106 93l26 45zm14-19h24m-27 10h30M1090 139l24-48 25 48zm10-21h29m-32 10h35" fill="#7197b2" opacity=".24"/><path d="M140 120q230-60 420-7" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 8" opacity=".74"/></g>
-
-<path d="M135 121q210-87 414-12t410-10 240 3" fill="none" stroke="#9dbed8" stroke-width="13" opacity=".2" stroke-linecap="round"/>
-<path class="track" d="M135 121q210-87 414-12t410-10 240 3" fill="none" stroke="url(#tracks-gold)" stroke-width="2.5" stroke-dasharray="4 10"/>
-<g class="footsteps" fill="url(#tracks-ice)" stroke="#7fa8c9" stroke-width="1.7">
- <g transform="translate(250 82) rotate(-25)"><path d="M0-11q-9 8-7 20 3 12 10 9 8-3 7-15Q9-8 0-11z"/><circle cx="-7" cy="-17" r="3"/><circle cx="0" cy="-20" r="3"/><circle cx="7" cy="-16" r="3"/></g>
- <g transform="translate(325 108) rotate(24)"><path d="M0-11q-9 8-7 20 3 12 10 9 8-3 7-15Q9-8 0-11z"/><circle cx="-7" cy="-17" r="3"/><circle cx="0" cy="-20" r="3"/><circle cx="7" cy="-16" r="3"/></g>
- <g transform="translate(430 70) rotate(-25)"><path d="M0-11q-9 8-7 20 3 12 10 9 8-3 7-15Q9-8 0-11z"/><circle cx="-7" cy="-17" r="3"/><circle cx="0" cy="-20" r="3"/><circle cx="7" cy="-16" r="3"/></g>
- <g transform="translate(510 92) rotate(24)"><path d="M0-11q-9 8-7 20 3 12 10 9 8-3 7-15Q9-8 0-11z"/><circle cx="-7" cy="-17" r="3"/><circle cx="0" cy="-20" r="3"/><circle cx="7" cy="-16" r="3"/></g>
- <g transform="translate(620 72) rotate(-25)"><path d="M0-11q-9 8-7 20 3 12 10 9 8-3 7-15Q9-8 0-11z"/><circle cx="-7" cy="-17" r="3"/><circle cx="0" cy="-20" r="3"/><circle cx="7" cy="-16" r="3"/></g>
- <g transform="translate(705 93) rotate(24)"><path d="M0-11q-9 8-7 20 3 12 10 9 8-3 7-15Q9-8 0-11z"/><circle cx="-7" cy="-17" r="3"/><circle cx="0" cy="-20" r="3"/><circle cx="7" cy="-16" r="3"/></g>
-</g>
-<g fill="#fff"><circle cx="838" cy="51" r="3"/><circle cx="900" cy="108" r="2.4"/><circle cx="1040" cy="56" r="3"/></g>
-
-<g class="premium-foreground" fill="#fff"><circle cx="188" cy="64" r="3"/><circle cx="230" cy="118" r="2"/><circle cx="780" cy="47" r="2.8"/><circle cx="920" cy="92" r="2.1"/><circle cx="1000" cy="52" r="2.4"/></g>
-</svg></div>
 <section class="activities-section activities-premium section wrap" id="aktivnosti">
       <div class="section-heading activity-heading-premium">
         <div class="section-kicker">TVOJ IZBOR</div>
@@ -388,39 +345,12 @@
         </div>
       </div>
       <div class="date-timeline">
-        <article class="date-row date-registration"><div class="date-marker">01</div><div><span class="date-type">PRIJAVE ZA SVE UČESNIKE</span><h3>01.12.2026. – 15.01.2027.</h3><p>Prijava je besplatna. Možeš se prijaviti bilo kojeg dana u ovom periodu, ali obrati pažnju na rok koji važi za tvoj datum prijave.</p></div></article>
-        <article class="date-row featured date-main-path"><div class="date-marker">02</div><div><span class="date-path-chip">PUT 1 · GLAVNI ROK</span><span class="date-type">GLAVNI PERIOD AKTIVNOSTI</span><h3>15.12.2026. – 03.01.2027.</h3><p><strong>Za sve koji se prijave od 01.12.2026. do zaključno 03.01.2027.</strong> Najmanje 4 km moraš ostvariti u ovom periodu i dokaz poslati najkasnije 03.01.2027. Udaljenost možeš skupiti jednom aktivnošću ili sabiranjem više aktivnosti.</p></div></article>
-        <article class="date-row date-late date-extended-path"><div class="date-marker">03</div><div><span class="date-path-chip">PUT 2 · PRODUŽENI ROK</span><span class="date-type">PRODUŽENI PERIOD ZA KASNIJE PRIJAVE</span><h3>04.01.2027. – 15.01.2027.</h3><p><strong>Za sve koji se prijave od 04.01.2027. do zaključno 15.01.2027.</strong> Najmanje 4 km ostvari i pošalji dokaz najkasnije 15.01.2027. U obzir ulaze aktivnosti ostvarene u ovom produženom periodu.</p></div></article>
+        <article class="date-row date-registration"><div class="date-marker">01</div><div><span class="date-type">PRIJAVE ZA SVE UČESNIKE</span><h3>01.12.2026. do 15.01.2027.</h3><p>Prijava je besplatna. Možeš se prijaviti bilo kojeg dana u ovom periodu, ali obrati pažnju na rok koji važi za tvoj datum prijave.</p></div></article>
+        <article class="date-row featured date-main-path"><div class="date-marker">02</div><div><span class="date-path-chip">PUT 1 · GLAVNI ROK</span><span class="date-type">GLAVNI PERIOD AKTIVNOSTI</span><h3>15.12.2026. do 03.01.2027.</h3><p><strong>Za sve koji se prijave od 01.12.2026. do zaključno 03.01.2027.</strong> Najmanje 4 km moraš ostvariti u ovom periodu i dokaz poslati najkasnije 03.01.2027. Udaljenost možeš skupiti jednom aktivnošću ili sabiranjem više aktivnosti.</p></div></article>
+        <article class="date-row date-late date-extended-path"><div class="date-marker">03</div><div><span class="date-path-chip">PUT 2 · PRODUŽENI ROK</span><span class="date-type">PRODUŽENI PERIOD ZA KASNIJE PRIJAVE</span><h3>04.01.2027. do 15.01.2027.</h3><p><strong>Za sve koji se prijave od 04.01.2027. do zaključno 15.01.2027.</strong> Najmanje 4 km ostvari i pošalji dokaz najkasnije 15.01.2027. U obzir ulaze aktivnosti ostvarene u ovom produženom periodu.</p></div></article>
         <div class="date-explainer"><strong>Zapamti:</strong> Ako se prijaviš do 03. januara, tvoj rok je 03. januar. Ako se prijaviš od 04. do 15. januara, tvoj rok je 15. januar. Kasnija prijava ne produžava rok učesnicima iz glavnog perioda.</div>
       </div>
     </section>
-
-    <div class="winter-transition wt-clock" aria-hidden="true" data-winter-transition="9"><svg viewBox="0 0 1200 160" focusable="false">
-<defs>
- <linearGradient id="time-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9eafa"/><stop offset="1" stop-color="#94b8d6"/></linearGradient>
- <linearGradient id="time-ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#fff4db"/><stop offset="1" stop-color="#b2d0e5"/></linearGradient>
- <linearGradient id="time-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1bd"/><stop offset=".45" stop-color="#e1bd77"/><stop offset="1" stop-color="#a97838"/></linearGradient>
- <radialGradient id="time-glow"><stop stop-color="#fff8d9" stop-opacity=".9"/><stop offset="1" stop-color="#fff8d9" stop-opacity="0"/></radialGradient>
- <filter id="time-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<g class="premium-backdrop"><ellipse cx="600" cy="80" rx="180" ry="80" fill="url(#time-glow)" opacity=".64"/><circle cx="600" cy="74" r="72" fill="none" stroke="#d4e4ef" stroke-width="1.4" stroke-dasharray="2 7"/><circle cx="600" cy="74" r="65" fill="none" stroke="#c6a46b" stroke-width="1" opacity=".42"/><path d="M455 138h145m0 0h145" stroke="#9ebbd2" stroke-width="2" opacity=".52"/><g fill="#fff"><circle cx="478" cy="70" r="2.5"/><circle cx="724" cy="76" r="2.5"/></g></g>
-
-<ellipse cx="600" cy="136" rx="80" ry="9" fill="#9dbad2" opacity=".25"/>
-<g class="clock" filter="url(#time-shadow)">
- <circle cx="600" cy="74" r="57" fill="url(#time-gold)" stroke="#916c3f" stroke-width="3"/>
- <circle cx="600" cy="74" r="49" fill="#173953" stroke="#fff0ca" stroke-width="2.5"/>
- <circle cx="600" cy="74" r="42" fill="url(#time-sky)" stroke="#8cb1cf" stroke-width="1.4"/>
- <circle cx="600" cy="74" r="34" fill="none" stroke="#fff" stroke-width="1" opacity=".38"/>
- <g stroke="#a47a42" stroke-width="2.5" stroke-linecap="round"><path d="M600 36v7m0 62v7m-38-38h7m62 0h7m-65-27 5 5m44 44 5 5m0-54-5 5m-44 44-5 5"/></g>
- <path d="M600 74 600 43M600 74l27 18" stroke="#fff4db" stroke-width="4" stroke-linecap="round"/>
- <circle cx="600" cy="74" r="5" fill="url(#time-gold)" stroke="#825e37" stroke-width="1.5"/>
- <path d="M578 23q22-18 44 0" fill="none" stroke="#fff3d4" stroke-width="3" stroke-linecap="round"/>
-</g>
-<path d="M466 125h130m208 0h-130" stroke="#95b9d6" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-<g fill="#fff"><circle cx="485" cy="48" r="3"/><circle cx="715" cy="41" r="3"/><circle cx="741" cy="100" r="2"/></g>
-
-<g class="premium-foreground" fill="none" stroke="#f2d99d" stroke-width="1.4" opacity=".82"><path d="M600 3v8m-4-4h8M520 74h8m-4-4v8M680 74h8m-4-4v8M600 135v8m-4-4h8"/><path d="M560 31l-7-7m94 7 7-7M560 117l-7 7m94-7 7 7"/></g>
-</svg></div>
 <section class="faq-section section" id="pitanja">
       <div class="wrap">
         <div class="section-heading centered">
@@ -553,48 +483,10 @@
           <span class="section-kicker">ZAŠTO SAM POKRENUO OVAJ IZAZOV</span>
           <p>Trčanje sam zavolio zbog osjećaja slobode i zadovoljstva koje donosi kretanje. Ovom trkom želim posebno mladima poslati jednostavnu poruku: vrijedi dio vremena pred ekranima zamijeniti boravkom na otvorenom, kretanjem i druženjem.</p>
         </div>
-        <p class="organizer-closing">Virtualnu novogodišnju trku pokrećem iz Tuzle kako bih taj poziv učinio dostupnim svima — bez obzira na iskustvo, tempo ili mjesto iz kojeg učestvuju. Dovoljno je odabrati aktivnost, napraviti prvi korak i biti dio zajedničke priče.</p>
+        <p class="organizer-closing">Virtualnu novogodišnju trku pokrećem iz Tuzle kako bih taj poziv učinio dostupnim svima, bez obzira na iskustvo, tempo ili mjesto iz kojeg učestvuju. Dovoljno je odabrati aktivnost, napraviti prvi korak i biti dio zajedničke priče.</p>
         <div class="organizer-signoff"><span aria-hidden="true">✦</span><span>Iz Tuzle, pokret za cijeli svijet.</span></div>
       </div>
     </section>
-
-    <div class="winter-transition wt-sleigh" aria-hidden="true" data-winter-transition="12"><svg viewBox="0 0 1200 160" focusable="false">
-<defs>
- <linearGradient id="sleigh-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e8d8c8"/><stop offset="1" stop-color="#a74b4b"/></linearGradient>
- <linearGradient id="sleigh-ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#fff0d5"/><stop offset="1" stop-color="#d2aa6d"/></linearGradient>
- <linearGradient id="sleigh-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1bd"/><stop offset=".45" stop-color="#e1bd77"/><stop offset="1" stop-color="#a97838"/></linearGradient>
- <radialGradient id="sleigh-glow"><stop stop-color="#fff8d9" stop-opacity=".9"/><stop offset="1" stop-color="#fff8d9" stop-opacity="0"/></radialGradient>
- <filter id="sleigh-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<g class="premium-backdrop"><ellipse cx="650" cy="65" rx="440" ry="72" fill="url(#sleigh-glow)" opacity=".52"/><path d="M0 142q170-38 340 0t340-2 340 2 180 0" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/><path d="M90 143 118 83l28 60zm14-24h28m-31 11h34M1040 145l26-60 26 60zm9-24h34m-38 11h42" fill="#456b82" opacity=".53"/><path d="M870 23a21 21 0 1 0 20 35 18 18 0 0 1-20-35z" fill="url(#sleigh-gold)" opacity=".86"/><g fill="#fff"><circle cx="280" cy="38" r="2.8"/><circle cx="950" cy="40" r="2.5"/><circle cx="1030" cy="76" r="2.2"/></g></g>
-
-<path d="M265 118q220-65 444-7t225-4" fill="none" stroke="url(#sleigh-gold)" stroke-width="2.5" stroke-dasharray="3 12" opacity=".75"/>
-<g class="flight" filter="url(#sleigh-shadow)">
- <g class="deer">
-  <g transform="translate(0 0)">
-   <path d="M735 66q-13-21-43-15l-27 17-35-3-12 12 21 8 29-8q20 19 52 6l23-12 26 9 7-9-22-15z" fill="#9c7050" stroke="#624a39" stroke-width="2.2"/>
-   <path d="M675 60q-14-28-8-39m6 32q-5-32 11-44m-9 36q12-28 35-29m-30 33q27-22 44-15" fill="none" stroke="#92704f" stroke-width="4" stroke-linecap="round"/>
-   <path d="m699 83 2 32m-30-26-8 27m71-27 12 28" stroke="#624a39" stroke-width="7" stroke-linecap="round"/>
-   <circle cx="648" cy="74" r="3" fill="#2b2621"/>
-  </g>
-  <g transform="translate(-108 13) scale(.88)">
-   <path d="M735 66q-13-21-43-15l-27 17-35-3-12 12 21 8 29-8q20 19 52 6l23-12 26 9 7-9-22-15z" fill="#b78b63" stroke="#76553e" stroke-width="2.2"/>
-   <path d="M675 60q-14-28-8-39m6 32q-5-32 11-44m-9 36q12-28 35-29m-30 33q27-22 44-15" fill="none" stroke="#9a764e" stroke-width="4" stroke-linecap="round"/>
-   <path d="m699 83 2 32m-30-26-8 27m71-27 12 28" stroke="#76553e" stroke-width="7" stroke-linecap="round"/>
-  </g>
- </g>
- <path d="M460 75h160l-13 38H480z" fill="#9e303d" stroke="#612b34" stroke-width="3"/>
- <path d="M480 75q60 15 140 0l-14 38H490z" fill="#c04b4e"/>
- <path d="M454 113q20 25 60 15m85 0q-14 19-42 12" fill="none" stroke="url(#sleigh-gold)" stroke-width="7" stroke-linecap="round"/>
- <path d="M475 75q-12-25 10-34h90q25 5 30 34" fill="none" stroke="url(#sleigh-gold)" stroke-width="4"/>
- <path d="M515 51h35v22h-35z" fill="#f3d79e" opacity=".85"/>
- <path d="M560 51h27v22h-27z" fill="#f5e8c8"/>
- <path d="M445 84q-35-21-70-5" fill="none" stroke="#c69d5e" stroke-width="2.5"/>
-</g>
-<g fill="#fff"><circle cx="375" cy="49" r="3"/><circle cx="850" cy="40" r="2.5"/><circle cx="925" cy="88" r="2.5"/><circle cx="340" cy="98" r="2"/></g>
-
-<g class="premium-foreground" fill="none" stroke="url(#sleigh-gold)" stroke-width="2" stroke-linecap="round"><path d="M360 64q-25-10-43 4m18-11-18 11 18 8M840 91q24-12 44 1m-18-10 18 10-17 10"/></g>
-</svg></div>
 <section class="partners-section section" id="partneri" aria-labelledby="partners-title">
       <div class="wrap partners-shell">
         <div class="partners-copy">
@@ -846,8 +738,8 @@
   </footer>
 
 
-  <script src="./script.js?v=20261128-05" defer></script>
-  <script src="./i18n.js?v=20261129-37" defer></script>
+  <script src="./script.js?v=20261129-02" defer></script>
+  <script src="./i18n.js?v=20261129-38" defer></script>
   <script src="./new-year-progress.js?v=20261129-03" defer></script>
   <script src="./holiday-ui.js?v=20261129-01" defer></script>
   <script src="./footer-winter.js?v=20261128-04" defer></script>
