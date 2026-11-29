@@ -8,7 +8,8 @@
   const stage=document.getElementById("ny-progress-stage");
   const bottom=document.getElementById("ny-progress-bottom");
   const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
-  let frame=0,lastStage="";\n  let completionSeen=false;
+  let frame=0,lastStage="";
+  let completionSeen=false;
   const stages=[
     {at:0,key:"POČETAK PUTOVANJA"},
     {at:25,key:"UPOZNAJ PRIČU"},
@@ -32,8 +33,8 @@
     bar.setAttribute("aria-label",translate("NOVOGODIŠNJE PUTOVANJE")+": "+percent+"%");
     if(stageKey!==lastStage){stage.textContent=translate(stageKey);lastStage=stageKey;}
     const complete=percent===100;
-    if(complete&&!bar.classList.contains("is-complete"))bar.classList.add("is-complete");
-    if(!complete)bar.classList.remove("is-complete");
+    if(complete&&!completionSeen){bar.classList.remove("is-complete");void bar.offsetWidth;bar.classList.add("is-complete");completionSeen=true;}
+    if(!complete){bar.classList.remove("is-complete");completionSeen=false;}
   }
   function requestRender(){if(!frame)frame=window.requestAnimationFrame(render);}
   window.addEventListener("scroll",requestRender,{passive:true});
