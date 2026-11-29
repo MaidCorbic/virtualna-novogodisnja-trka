@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css?v=20261128-26">
-  <link rel="stylesheet" href="./visual-refinement.css?v=20261129-11">
+  <link rel="stylesheet" href="./visual-refinement.css?v=20261129-12">
   <link rel="stylesheet" href="./site-polish.css?v=20261129-05">
   <link rel="stylesheet" href="./activity-choice.css?v=20261129-05">
   <link rel="stylesheet" href="./organizer-premium.css?v=20261129-01">
@@ -442,19 +442,33 @@
       </div>
     </section>
 
-<section class="register-section section wrap" id="prijava">
-      <div class="register-panel">
-        <div class="register-snow" aria-hidden="true">✳　❄　✳</div>
-        <div class="section-kicker">TVOJ NOVI POČETAK</div>
-        <h2>Prijavi se na<br>novogodišnji izazov.</h2>
-        <p>Registracijski sistem je pripremljen. Prijave će biti aktivirane nakon završne provjere informacija o zaštiti ličnih podataka.</p>
-        <div class="register-actions">
-          <a class="button button-gold" href="#registracijski-obrazac">Registracijski obrazac <span aria-hidden="true">→</span></a>
-          <a class="button button-glass" href="#pravila">Pročitaj pravila</a>
-        </div>
-        <small class="register-note">Besplatno učešće · Minimalna udaljenost 4 km</small>
+<section class="register-section section wrap participant-zone" id="prijava" aria-labelledby="participant-zone-title">
+      <div class="participant-zone-heading">
+        <div class="section-kicker">VIRTUALNA NOVOGODIŠNJA TRKA · 2026/2027</div>
+        <h2 id="participant-zone-title">Zona za <em>učesnike.</em></h2>
+        <p>Odaberi šta želiš uraditi. Tri najvažnije funkcije nalaze se na jednom mjestu.</p>
       </div>
-      <div class="registration-card" id="registracijski-obrazac">
+      <nav class="participant-quick-nav" aria-label="Brza navigacija za učesnike">
+        <a class="participant-action participant-action-register" href="#registracijski-obrazac">
+          <span class="participant-action-number">01 · NOVI UČESNICI</span>
+          <strong>Prijava učesnika</strong>
+          <span class="participant-action-description">Registruj se i započni izazov.</span>
+          <span class="participant-action-cta">Idi na prijavu <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="participant-action participant-action-activity" href="#dostava-aktivnosti">
+          <span class="participant-action-number">02 · DOSTAVA REZULTATA</span>
+          <strong>Pošalji aktivnost</strong>
+          <span class="participant-action-description">Dostavi kilometre i dokaz aktivnosti.</span>
+          <span class="participant-action-cta">Pošalji aktivnost <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="participant-action participant-action-status" href="#provjera-statusa">
+          <span class="participant-action-number">03 · PRAĆENJE</span>
+          <strong>Provjeri prijavu</strong>
+          <span class="participant-action-description">Provjeri status prijave i aktivnosti.</span>
+          <span class="participant-action-cta">Provjeri status <span aria-hidden="true">→</span></span>
+        </a>
+      </nav>
+      <div class="registration-card participant-panel" id="registracijski-obrazac">
         <div class="registration-card-heading">
           <div class="section-kicker">PRIJAVA UČESNIKA · 2026/2027</div>
           <h2>Podaci za registraciju</h2>
@@ -487,7 +501,8 @@
           <p class="registration-form-status" id="registration-form-status" aria-live="polite">Prijave još nisu otvorene.</p>
         </form>
         <div class="registration-result" id="registration-result" hidden aria-live="polite"></div>
-        <div class="activity-submit-card" id="dostava-aktivnosti">
+      </div>
+      <div class="activity-submit-card participant-panel" id="dostava-aktivnosti">
           <div class="registration-card-heading">
             <div class="section-kicker">TVOJ REZULTAT · DOKAZ AKTIVNOSTI</div>
             <h2>Pošalji svoju aktivnost</h2>
@@ -542,7 +557,7 @@
           </div>
           <p class="activity-review-note"><span aria-hidden="true">✦</span> Pregled se obavlja prema pravilima događaja. Slanje aktivnosti samo po sebi ne znači da je rezultat već odobren.</p>
         </section>
-        <div class="participant-status-card" id="provjera-statusa">
+        <div class="participant-status-card participant-panel" id="provjera-statusa">
           <div class="registration-card-heading">
             <div class="section-kicker">PODRŠKA UČESNICIMA</div>
             <h2>Provjeri svoju prijavu</h2>
@@ -566,7 +581,6 @@
             <p class="status-privacy-note">Status registracije nije isto što i status pojedinačne aktivnosti. Svaka poslata aktivnost zasebno čeka pregled, a kilometri se računaju tek nakon odobrenja.</p>
           </div>
         </div>
-      </div>
     </section>
 
 
