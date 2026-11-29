@@ -600,3 +600,15 @@ html[data-theme="dark"] .footer-bottom { color:#b7c8d9; }
   .footer-column a,.footer-sled-replay { transition:none !important; }
   .footer-column a:hover,.footer-sled-replay:hover { transform:none !important; }
 }
+
+
+/* Mobile-safe replay control: keep it above the animated scene and reliably tappable. */
+.footer-sled-replay {
+  position: relative;
+  z-index: 12;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.footer-winter-copy { pointer-events: none; }
+.footer-winter-copy .footer-sled-replay { pointer-events: auto; }
