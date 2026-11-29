@@ -20,5 +20,11 @@
   window.addEventListener("scroll", requestRender, { passive: true });
   window.addEventListener("resize", requestRender, { passive: true });
   window.addEventListener("load", requestRender, { once: true });
+  window.addEventListener("pageshow", requestRender);
+  document.addEventListener("load", requestRender, true);
+  if ("ResizeObserver" in window) {
+    const contentObserver = new ResizeObserver(requestRender);
+    contentObserver.observe(document.documentElement);
+  }
   requestRender();
 })();
