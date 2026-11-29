@@ -611,7 +611,19 @@
     "UPOZNAJ PRIČU":["DISCOVER THE STORY","ENTDECKE DIE GESCHICHTE"],
     "SVE SMO BLIŽE CILJU":["GETTING CLOSER TO THE FINISH","DEM ZIEL IMMER NÄHER"],
     "NOVOGODIŠNJA ZAVRŠNICA":["NEW YEAR FINALE","NEUJAHRSFINALE"],
-    "PUTOVANJE ZAVRŠENO":["JOURNEY COMPLETE","REISE ABGESCHLOSSEN"],
+    "PUTOVANJE ZAVRŠENO":["JOURNEY COMPLETE","REISE ABGESCHLOSSEN"],,
+
+    "MINIMALNA DISTANCA":["MINIMUM DISTANCE","MINDESTDISTANZ"],
+    "Ostvari svojim tempom.":["Move at your own pace.","Bewege dich in deinem eigenen Tempo."],
+    "Trčanjem, hodanjem ili drugom prihvaćenom aktivnošću.":["By running, walking or another accepted activity.","Durch Laufen, Gehen oder eine andere zugelassene Aktivität."],
+    "04.01. do 15.01.2027.":["4 Jan to 15 Jan 2027","04.01. bis 15.01.2027"],
+    "Za učesnike koji se prijave u produženom roku.":["For participants who register during the extended period.","Für Teilnehmende, die sich im verlängerten Zeitraum anmelden."],
+    "Odakle god želiš":["From wherever you are","Von überall aus"],
+    "Pripremamo stranicu za novi početak.":["Getting the page ready for a fresh start.","Wir bereiten die Seite auf einen neuen Anfang vor."],
+    "© 2026/2027 Prva virtualna novogodišnja trka u Tuzli":["© 2026/2027 First Virtual New Year's Race in Tuzla","© 2026/2027 Erster virtueller Neujahrslauf in Tuzla"],
+    "Tuzla, Bosna i Hercegovina":["Tuzla, Bosnia and Herzegovina","Tuzla, Bosnien und Herzegowina"],
+    "Jedan izazov. Mnogo načina da se pokreneš. Iz Tuzle, otvoreno za cijeli svijet.":["One event. Many ways to get moving. From Tuzla to the whole world.","Eine Veranstaltung. Viele Wege, aktiv zu werden. Aus Tuzla in die ganze Welt."],
+    "Otvoreno za učesnike iz cijelog svijeta":["Open to participants worldwide","Offen für Teilnehmende aus aller Welt"],
 });
   const root = document.documentElement;
   window.raceTranslate = (source) => {
@@ -626,13 +638,15 @@
   while (walker.nextNode()) {
     const node = walker.currentNode;
     const original = node.nodeValue.trim();
-    if (original && translations[original]) originalNodes.push({node, original, prefix:node.nodeValue.match(/^\s*/)?.[0] || "", suffix:node.nodeValue.match(/\s*$/)?.[0] || ""});
+    if (original && (translations[original] || /\\s[—–]\\s/.test(original))) originalNodes.push({node, original, prefix:node.nodeValue.match(/^\s*/)?.[0] || "", suffix:node.nodeValue.match(/\s*$/)?.[0] || ""});
   }
   function applyLanguage(lang) {
     const selected = translations && (lang === "en" || lang === "de") ? lang : "bs";
     originalNodes.forEach(({node,original,prefix,suffix}) => {
-      const translated = selected === "bs" ? original : translations[original][selected === "en" ? 0 : 1];
-      node.nodeValue = prefix + translated + suffix;
+      const entry = translations[original];
+      const translated = selected === "bs" || !entry ? original : entry[selected === "en" ? 0 : 1];
+      const polished = translated.replace(/\\s—\\s/g, ", ").replace(/\\s–\\s/g, " - ");
+      node.nodeValue = prefix + polished + suffix;
     });
     document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((field) => {
       const source = field.dataset.originalPlaceholder || field.getAttribute("placeholder");
