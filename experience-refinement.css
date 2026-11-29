@@ -94,3 +94,30 @@ html.js .winter-preloader {
   .snow-layer { display:none!important; }
   .preloader-progress-fill { transition:none!important; }
 }
+
+
+@media (max-width: 760px) {
+  .hero-event-card.challenge-glow-card { padding:21px 19px 19px!important; }
+  .challenge-card-brand { font-size:clamp(14px,3.8vw,17px)!important; letter-spacing:.1em!important; }
+  .challenge-glow-card .challenge-dates { font-size:clamp(21px,5.4vw,26px)!important; gap:5px 7px!important; }
+  .challenge-distance-panel { min-height:128px!important; margin-top:16px!important; padding:15px!important; }
+  .challenge-distance-copy > strong { font-size:clamp(70px,16vw,84px)!important; }
+  .challenge-distance-panel > p { font-size:11px!important; line-height:1.55!important; }
+  .challenge-late-period > strong { font-size:12px!important; }
+  .challenge-fact strong { font-size:13px!important; }
+}
+@media (max-width: 390px) {
+  .hero-event-card.challenge-glow-card { padding:18px 15px 17px!important; }
+  .challenge-card-brand { font-size:14px!important; }
+  .challenge-glow-card .challenge-dates { font-size:clamp(19px,5.1vw,22px)!important; }
+  .challenge-distance-panel { grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important; gap:8px; padding:12px 10px!important; }
+  .challenge-distance-copy > span { font-size:8px!important; }
+  .challenge-distance-copy > strong { font-size:68px!important; }
+  .challenge-distance-panel > p { font-size:10px!important; }
+  .challenge-card-facts { gap:11px!important; }
+  .challenge-fact strong { font-size:12px!important; }
+}
+@media (max-width: 340px) {
+  .challenge-distance-panel { grid-template-columns:1fr!important; gap:7px; min-height:0!important; }
+  .challenge-distance-panel > p { max-width:100%; text-align:center!important; }
+}
