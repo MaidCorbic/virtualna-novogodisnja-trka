@@ -2914,3 +2914,49 @@ html[data-theme="dark"] .participant-zone .activity-review-guide{background:rgba
 @media(max-width:370px){.participant-action{grid-template-columns:minmax(0,1fr);gap:6px}.participant-action-cta{grid-column:1;grid-row:auto;justify-self:start;margin-top:4px}}
 @media(hover:none),(pointer:coarse){.participant-action:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.participant-action,.participant-panel .registration-submit{transition:none}}
+
+
+/* Header workflow shortcuts — distinct colours on desktop and mobile menus. */
+#glavna-navigacija .nav-workflow{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:38px;padding:9px 11px;border:1px solid transparent;border-radius:8px;
+  color:#fff;font-size:10px;font-weight:800;line-height:1.2;text-decoration:none;
+  white-space:nowrap;transition:filter .18s ease,transform .18s ease;
+}
+#glavna-navigacija .nav-workflow span{font-size:12px;font-weight:900}
+#glavna-navigacija .nav-workflow-activity{background:#16856c;border-color:#16856c}
+#glavna-navigacija .nav-workflow-status{background:#7653b5;border-color:#7653b5}
+#glavna-navigacija .nav-workflow:hover{color:#fff;filter:brightness(1.1);transform:translateY(-1px)}
+#glavna-navigacija .nav-workflow:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(min-width:1181px){
+  .site-header{height:auto;min-height:78px}
+  .header-inner{height:auto;min-height:78px;padding-block:9px;gap:14px}
+  #glavna-navigacija{
+    display:flex!important;flex:1 1 auto;min-width:0;max-width:calc(100% - 150px);
+    flex-wrap:wrap;justify-content:flex-end;align-content:center;gap:5px 9px;
+  }
+  #glavna-navigacija>a:not(.nav-cta):not(.nav-admin):not(.nav-workflow){font-size:10px}
+  #glavna-navigacija .nav-workflow{min-height:34px;padding:8px 9px;font-size:9px}
+  #glavna-navigacija .nav-cta{min-height:34px;padding:8px 11px;font-size:10px}
+  #glavna-navigacija .nav-admin{font-size:9px}
+  #glavna-navigacija .nav-tools{gap:5px;margin-left:0}
+  #glavna-navigacija .theme-toggle,#glavna-navigacija .language-picker select{min-height:34px}
+}
+@media(max-width:1180px){
+  #glavna-navigacija .nav-workflow{
+    display:flex;width:100%;min-height:46px;justify-content:flex-start;
+    padding:12px 14px;margin-top:3px;font-size:13px;border-radius:10px;
+  }
+  #glavna-navigacija .nav-workflow span{font-size:14px}
+  #glavna-navigacija .nav-cta{min-height:46px}
+}
+@media(max-width:370px){
+  #glavna-navigacija .nav-workflow{font-size:12px}
+}
+@media(hover:none),(pointer:coarse){
+  #glavna-navigacija .nav-workflow:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  #glavna-navigacija .nav-workflow{transition:none}
+}
+html[data-theme="dark"] #glavna-navigacija .nav-workflow{color:#fff}
