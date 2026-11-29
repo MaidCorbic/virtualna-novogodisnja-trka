@@ -473,3 +473,41 @@ main p:last-child { margin-bottom: 0; }
     line-height: 1.78;
   }
 }
+
+
+/* 2026/27 homepage consolidation: fewer interruptions, clearer hierarchy. */
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+.section-heading {
+  max-width: 900px;
+  margin-inline: auto;
+}
+.section-heading > p {
+  max-width: 650px;
+  margin-inline: auto;
+}
+.steps-section .steps-grid,
+.event-results-grid,
+.partners-benefits {
+  gap: clamp(12px, 1.8vw, 20px);
+}
+.event-result-card {
+  border-radius: 16px;
+}
+.faq-list {
+  max-width: 900px;
+  margin-inline: auto;
+}
+.organizer-section {
+  scroll-margin-top: 100px;
+}
+@media (max-width: 760px) {
+  .section-heading { margin-bottom: 26px; }
+  .section-kicker { font-size: 9px; letter-spacing: .12em; }
+}
