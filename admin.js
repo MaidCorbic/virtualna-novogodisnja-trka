@@ -4,6 +4,8 @@ const $ = (selector) => document.querySelector(selector);
 const loginPanel = $("#login-panel");
 const dashboard = $("#dashboard");
 const loginForm = $("#login-form");
+const recoveryPanel = $("#password-recovery-panel");
+const recoveryForm = $("#password-recovery-form");
 const loginMessage = $("#login-message");
 const dashboardMessage = $("#dashboard-message");
 const participantsBody = $("#participants-body");
@@ -492,7 +494,7 @@ $("#toggle-password")?.addEventListener("click", () => {
 });
 
 raceSupabase.auth.getSession().then(async ({ data, error }) => {
-  if (error || !data.session?.user) return;
+  if (error || !data.session?.user || window.location.hash.includes("type=recovery")) return;
   try {
     await verifyAdministrator(data.session.user);
   } catch (adminError) {
@@ -502,10 +504,63 @@ raceSupabase.auth.getSession().then(async ({ data, error }) => {
   }
 });
 
+
+$("#forgot-password-button")?.addEventListener("click", async () => {
+  const emailInput = $("#admin-email");
+  const email = emailInput.value.trim();
+  if (!emailInput.reportValidity() || !email) {
+    emailInput.focus();
+    setMessage(loginMessage, "Prvo unesi e-mail adresu svog administratorskog računa.", "error");
+    return;
+  }
+  const button = $("#forgot-password-button");
+  button.disabled = true;
+  setMessage(loginMessage, "Slanje linka za promjenu lozinke…");
+  const { error } = await raceSupabase.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + window.location.pathname
+  });
+  button.disabled = false;
+  if (error) {
+    setMessage(loginMessage, "Link nije poslan. Provjeri postavke e-maila ili pokušaj ponovo.", "error");
+    return;
+  }
+  setMessage(loginMessage, "Ako račun postoji, poslan je link za postavljanje nove lozinke.", "success");
+});
+
+recoveryForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const password = String(new FormData(recoveryForm).get("password") || "");
+  if (password.length < 10) {
+    setMessage(loginMessage, "Nova lozinka mora imati najmanje 10 znakova.", "error");
+    return;
+  }
+  const button = recoveryForm.querySelector('button[type="submit"]');
+  button.disabled = true;
+  const { error } = await raceSupabase.auth.updateUser({ password });
+  button.disabled = false;
+  if (error) {
+    setMessage(loginMessage, "Lozinku nije moguće promijeniti: " + error.message, "error");
+    return;
+  }
+  await raceSupabase.auth.signOut();
+  recoveryPanel.hidden = true;
+  loginForm.hidden = false;
+  recoveryForm.reset();
+  setMessage(loginMessage, "Lozinka je promijenjena. Sada se prijavi novom lozinkom.", "success");
+});
+
 raceSupabase.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY") {
+    setDashboardVisible(false);
+    loginForm.hidden = true;
+    recoveryPanel.hidden = false;
+    setMessage(loginMessage, "Unesi novu lozinku za administratorski račun.", "success");
+  }
   if (event === "SIGNED_OUT") {
     $("#login-button").disabled = false;
     currentUser = null;
     setDashboardVisible(false);
+    if (loginForm) loginForm.hidden = false;
+    if (recoveryPanel) recoveryPanel.hidden = true;
   }
 });
