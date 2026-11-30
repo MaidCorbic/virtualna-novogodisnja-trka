@@ -7,11 +7,32 @@
   let audio = null;
   let timer = null;
   let playing = false;
-  let noteIndex = 0;
+  let phraseIndex = 0;
 
-  // Original, royalty-free New Year bell motif composed for this site.
-  const melody = [659.25, 783.99, 880, 783.99, 587.33, 659.25, 523.25, 587.33,
-                  698.46, 880, 783.99, 659.25, 587.33, 523.25, 587.33, 659.25];
+  // Original eight-bar New Year instrumental written for this event.
+  // It uses synthesized tones only: no samples, recordings or third-party song.
+  const bpm = 108;
+  const beat = 60 / bpm;
+  const melodyBars = [
+    [72, 76, 79, 84, 83, 79, 76, 79],
+    [74, 77, 81, 86, 84, 81, 77, 81],
+    [76, 79, 84, 88, 86, 84, 79, 76],
+    [74, 77, 81, 86, 81, 77, 74, 77],
+    [72, 76, 79, 84, 88, 86, 84, 79],
+    [71, 74, 79, 83, 86, 83, 79, 74],
+    [69, 72, 76, 81, 84, 81, 76, 72],
+    [71, 74, 77, 83, 79, 77, 74, 71]
+  ];
+  const chords = [
+    [48, 55, 60, 64],
+    [43, 50, 55, 59],
+    [45, 52, 57, 60],
+    [41, 48, 53, 57],
+    [48, 55, 60, 64],
+    [43, 50, 55, 59],
+    [41, 48, 53, 57],
+    [43, 50, 55, 59]
+  ];
 
   function language() {
     return document.getElementById("language-select")?.value || "bs";
@@ -27,30 +48,59 @@
     button.setAttribute("aria-label", words[1]);
     button.setAttribute("aria-pressed", String(playing));
   }
-  function chime(frequency, start, duration, volume, type) {
+  function hz(midi) {
+    return 440 * Math.pow(2, (midi - 69) / 12);
+  }
+  function tone(frequency, start, duration, volume, type, attack = 0.025) {
     const oscillator = audio.createOscillator();
     const gain = audio.createGain();
-    oscillator.type = type || "sine";
+    oscillator.type = type;
     oscillator.frequency.setValueAtTime(frequency, start);
     gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(volume, start + 0.025);
+    gain.gain.exponentialRampToValueAtTime(volume, start + attack);
+    gain.gain.setValueAtTime(volume * 0.72, start + Math.max(attack + 0.01, duration * 0.55));
     gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
     oscillator.connect(gain);
     gain.connect(audio.destination);
     oscillator.start(start);
-    oscillator.stop(start + duration + 0.03);
+    oscillator.stop(start + duration + 0.035);
   }
-  function phrase() {
+  function bell(midi, start, duration, volume = 0.045) {
+    const fundamental = hz(midi);
+    tone(fundamental, start, duration, volume, "sine", 0.008);
+    tone(fundamental * 2.756, start, duration * 0.48, volume * 0.22, "sine", 0.006);
+  }
+  function schedulePhrase() {
     if (!playing || !audio) return;
-    const now = audio.currentTime + 0.06;
-    for (let i = 0; i < melody.length; i++) {
-      const at = now + i * 0.29;
-      const f = melody[(noteIndex + i) % melody.length];
-      chime(f, at, 0.42, 0.045, "sine");
-      if (i % 4 === 0) chime(f / 2, at, 0.68, 0.018, "triangle");
+    const start = audio.currentTime + 0.08;
+    const barDuration = beat * 4;
+    const bars = 8;
+
+    for (let bar = 0; bar < bars; bar++) {
+      const barStart = start + bar * barDuration;
+      const chord = chords[bar];
+
+      // Warm sustained harmony and a gentle bass pulse.
+      chord.forEach((note, index) => {
+        tone(hz(note), barStart, barDuration * 0.92, 0.010, "triangle", 0.16);
+        if (index > 0) {
+          tone(hz(note + 12), barStart + beat * 2, barDuration * 0.42, 0.0045, "sine", 0.12);
+        }
+      });
+      tone(hz(chord[0] - 12), barStart, beat * 1.65, 0.025, "triangle", 0.06);
+      tone(hz(chord[0] - 12), barStart + beat * 2, beat * 1.4, 0.018, "triangle", 0.06);
+
+      // Bright, bell-like melody with a light answering note on alternating beats.
+      melodyBars[bar].forEach((note, step) => {
+        const at = barStart + step * (beat / 2);
+        bell(note, at, beat * 0.72, step % 2 === 0 ? 0.043 : 0.032);
+        if (step === 0 || step === 4) {
+          tone(hz(chord[0] + 24), at, beat * 0.55, 0.008, "sine", 0.018);
+        }
+      });
     }
-    noteIndex = (noteIndex + 5) % melody.length;
-    timer = window.setTimeout(phrase, melody.length * 290);
+    phraseIndex = (phraseIndex + 1) % 2;
+    timer = window.setTimeout(schedulePhrase, bars * barDuration * 1000 - 80);
   }
   async function start() {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -63,7 +113,7 @@
       if (audio.state === "suspended") await audio.resume();
       playing = true;
       copy();
-      phrase();
+      schedulePhrase();
     } catch (error) {
       playing = false;
       copy();
