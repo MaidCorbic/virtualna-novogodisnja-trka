@@ -279,61 +279,19 @@
     }, { once: true });
   }
 
-  // Radio Kameleon: direct MP3 stream; start playback synchronously from the user's tap.
+  // TNT Radio Tuzla: official station player embedded on this page.
   const radioToggle = document.querySelector("#nav-radio-toggle");
   const radioPanel = document.querySelector("#nav-radio-panel");
-  const radioPlayer = document.querySelector("#kameleon-radio-player");
-  const radioStatus = document.querySelector("#kameleon-radio-status");
-  const radioStreamUrl = "https://radiokameleon.radioca.st/";
-
-  const setRadioStatus = (message) => {
-    if (radioStatus) radioStatus.textContent = message;
-  };
-
-  const startRadio = () => {
-    if (!radioPlayer) return;
-    setRadioStatus("Povezivanje s Radiom Kameleon…");
-    // Assign the stream and call play() in the same click handler.
-    // This is required by mobile browser autoplay policies.
-    if (!radioPlayer.src || !radioPlayer.src.startsWith(radioStreamUrl)) {
-      radioPlayer.src = radioStreamUrl;
-      radioPlayer.load();
-    }
-    const attempt = radioPlayer.play();
-    if (attempt && typeof attempt.then === "function") {
-      attempt.then(() => setRadioStatus("Radio Kameleon svira uživo."))
-        .catch((error) => {
-          if (error && error.name === "NotAllowedError") {
-            setRadioStatus("Telefon je blokirao automatsko pokretanje. Dodirni Play na audio playeru.");
-          } else {
-            setRadioStatus("Stream nije dostupan. Provjeri internet vezu ili pokušaj ponovo.");
-          }
-        });
-    }
-  };
-
-  if (radioToggle && radioPanel && radioPlayer) {
+  if (radioToggle && radioPanel) {
     radioToggle.addEventListener("click", () => {
       const open = radioToggle.getAttribute("aria-expanded") === "true";
       radioToggle.setAttribute("aria-expanded", String(!open));
       radioPanel.hidden = open;
-      if (open) {
-        radioPlayer.pause();
-        setRadioStatus("Reprodukcija zaustavljena.");
-      } else {
-        startRadio();
-      }
-    });
-    radioPlayer.addEventListener("playing", () => setRadioStatus("Radio Kameleon svira uživo."));
-    radioPlayer.addEventListener("error", () => {
-      setRadioStatus("Stream trenutno nije dostupan. Pokušaj ponovo za nekoliko trenutaka.");
     });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && radioToggle.getAttribute("aria-expanded") === "true") {
         radioToggle.setAttribute("aria-expanded", "false");
         radioPanel.hidden = true;
-        radioPlayer.pause();
-        setRadioStatus("Reprodukcija zaustavljena.");
         radioToggle.focus();
       }
     });
