@@ -212,10 +212,12 @@ function renderParticipants() {
     tr.append(cell(clubCell));
     tr.append(cell(formatDate(participant.created_at, true)));
     const approvedKm = approvedDistanceByParticipant.get(participant.id) || 0;
+    const participantActivityCount = activities.filter((activity) => activity.participant_id === participant.id).length;
     const distanceCell = document.createElement("div");
     distanceCell.append(
       element("span", "primary-cell", new Intl.NumberFormat("bs-BA", { maximumFractionDigits: 2 }).format(approvedKm) + " / 4 km"),
-      element("span", "secondary-cell", approvedKm >= 4 ? (participant.achievement_approved ? "Cilj odobren · diploma dostupna" : "Minimum ostvaren · čeka odobrenje") : "Preostalo: " + new Intl.NumberFormat("bs-BA", { maximumFractionDigits: 2 }).format(Math.max(0, 4 - approvedKm)) + " km")
+      element("span", "secondary-cell", approvedKm >= 4 ? (participant.achievement_approved ? "Cilj odobren · diploma dostupna" : "Minimum ostvaren · čeka odobrenje") : "Preostalo: " + new Intl.NumberFormat("bs-BA", { maximumFractionDigits: 2 }).format(Math.max(0, 4 - approvedKm)) + " km"),
+      element("span", "secondary-cell", participantActivityCount + (participantActivityCount === 1 ? " prijavljena aktivnost" : " prijavljenih aktivnosti"))
     );
     tr.append(cell(distanceCell));
     tr.append(cell(statusPill(participant.registration_status)));
@@ -235,9 +237,49 @@ function renderParticipants() {
     } else if (participant.achievement_approved) {
       actions.append(actionButton("Poništi diplomu", "reject", () => updateAchievement(participant, false)));
     }
+    actions.append(actionButton("Izbriši prijavu", "reject delete-participant", () => deleteParticipant(participant, participantActivityCount)));
     tr.append(cell(actions));
     participantsBody.append(tr);
   }
+}
+
+async function deleteParticipant(participant, linkedActivityCount) {
+  const activityText = linkedActivityCount === 1 ? " i 1 povezanu aktivnost" : " i " + linkedActivityCount + " povezanih aktivnosti";
+  if (!window.confirm(
+    "Trajno izbrisati prijavu " + participant.participant_code + " (" + participant.full_name + ")?"
+    + activityText + " bit će uklonjeno iz evidencije."
+  )) return;
+
+  const confirmation = window.prompt("Za konačnu potvrdu upiši tačno: OBRISI " + participant.participant_code);
+  if (confirmation !== "OBRISI " + participant.participant_code) {
+    setMessage(dashboardMessage, "Brisanje prijave je otkazano.", "error");
+    return;
+  }
+
+  const { data, error } = await raceSupabase.rpc("admin_delete_participant", {
+    p_participant_id: participant.id
+  });
+  if (error) {
+    setMessage(dashboardMessage, "Prijava nije izbrisana: " + error.message, "error");
+    return;
+  }
+
+  const storagePaths = [...new Set([
+    ...(Array.isArray(data?.proof_paths) ? data.proof_paths : []),
+    ...(Array.isArray(data?.photo_paths) ? data.photo_paths : [])
+  ].filter(Boolean))];
+  let storageWarning = "";
+  if (storagePaths.length) {
+    const { error: storageError } = await raceSupabase.storage.from("activity-proofs").remove(storagePaths);
+    if (storageError) storageWarning = " Prijava je izbrisana, ali dio privatnih dokaza nije uklonjen iz spremišta: " + storageError.message;
+  }
+
+  await loadDashboard();
+  setMessage(
+    dashboardMessage,
+    storageWarning || ("Prijava " + participant.participant_code + " i " + (data?.activities_deleted || 0) + " povezanih aktivnosti trajno su izbrisani."),
+    storageWarning ? "error" : "success"
+  );
 }
 
 function actionButton(label, kind, handler) {
