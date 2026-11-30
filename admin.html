@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./admin.css?v=20261130-08">
+  <link rel="stylesheet" href="./admin.css?v=20261130-09">
 </head>
 <body>
   <header class="admin-header">
@@ -72,7 +72,7 @@
       <nav class="admin-quick-nav" aria-label="Brzi pristup administraciji">
         <a href="#admin-participants">Registracije <span id="quick-pending-participants">—</span></a>
         <a href="#admin-activities">Pregled aktivnosti <span id="quick-pending-activities">—</span></a>
-        <a href="#admin-messages">Kontakt poruke <span id="quick-new-messages">—</span></a>
+        <a href="#admin-messages">Poruke / problemi <span id="quick-new-messages">—</span></a>
       </nav>
       <aside class="admin-registration-note" aria-label="Način prijave učesnika">
         <span class="admin-registration-note__icon" aria-hidden="true">i</span>
@@ -106,8 +106,8 @@
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Učesnik</th><th>Kontakt</th><th>Lokacija</th><th>Klub (uređivanje)</th><th>Prijavljen</th><th>Kilometraža / diploma</th><th>Status</th><th>Odluka / upravljanje</th></tr></thead>
-            <tbody id="participants-body"><tr><td colspan="8" class="empty-cell">Podaci još nisu učitani.</td></tr></tbody>
+            <thead><tr><th>Učesnik</th><th>Kontakt / dob</th><th>Spol</th><th>Lokacija / država</th><th>Dobna grupa</th><th>Klub (uređivanje)</th><th>Prijavljen</th><th>Kilometraža / diploma</th><th>Status</th><th>Odluka / upravljanje</th></tr></thead>
+            <tbody id="participants-body"><tr><td colspan="10" class="empty-cell">Podaci još nisu učitani.</td></tr></tbody>
           </table>
         </div>
         <p class="table-footnote">Prikazuju se samo podaci dostupni ovlaštenom administratoru. Pristupni tokeni učesnika nisu dostupni u ovom panelu.</p>
@@ -149,7 +149,7 @@
         <p class="table-footnote">Poruke iz kontakt-forme stižu ovdje. Odgovor se šalje direktno s tvoje e-mail aplikacije.</p>
         <div class="table-wrap">
           <table class="contact-inbox-table">
-            <thead><tr><th>Pošiljalac</th><th>Tema</th><th>Datum</th><th>Poruka</th><th>Status</th><th>Odgovor</th><th>Upravljanje</th></tr></thead>
+            <thead><tr><th>Pošiljalac</th><th>Vrsta</th><th>Tema</th><th>Datum</th><th>Poruka</th><th>Status</th><th>Odgovor</th><th>Upravljanje</th></tr></thead>
             <tbody id="contact-messages-body"><tr><td colspan="7" class="empty-cell">Poruke još nisu učitane.</td></tr></tbody>
           </table>
         </div>
@@ -157,6 +157,6 @@
     </section>
   </main>
   <footer class="admin-footer">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</footer>
-  <script type="module" src="./admin.js?v=20261130-10"></script>
+  <script type="module" src="./admin.js?v=20261130-11"></script>
 </body>
 </html>
