@@ -748,6 +748,7 @@
   }
   function renderThemeMenu() {
     const lang = root.lang === "en" || root.lang === "de" ? root.lang : "bs";
+    themeMenu.setAttribute("aria-label", lang === "en" ? "Choose a colour theme" : lang === "de" ? "Farbschema auswählen" : "Odabir teme");
     themeMenu.replaceChildren();
     themeChoices.forEach((choice) => {
       const item = document.createElement("button");
