@@ -69,3 +69,11 @@
   .stats-grid { grid-template-columns: 1fr; }
   .admin-heading-actions { grid-template-columns: 1fr; }
 }
+
+.password-input-wrap{position:relative;display:flex;align-items:center}
+.password-input-wrap input{padding-right:82px!important;width:100%}
+.password-toggle{position:absolute;right:7px;min-height:32px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#f5f7fa;color:#405168;font-size:10px;font-weight:800;cursor:pointer}
+.contact-inbox-table{min-width:1050px}
+.contact-inbox-table .contact-message-preview{max-width:360px;min-width:240px;white-space:normal!important;line-height:1.6;overflow-wrap:anywhere;color:#46566c}
+.contact-status-select{min-height:36px;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font-size:11px}
+@media(max-width:800px){.contact-inbox-table{min-width:980px}.contact-status-select{min-height:42px;font-size:16px}}
