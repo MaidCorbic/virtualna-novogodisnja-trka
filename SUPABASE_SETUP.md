@@ -20,7 +20,7 @@ Ovaj projekat koristi Supabase kao privatni backend, dok GitHub Pages ostaje jav
    - `202611280002_registration_cohort_and_distance_logic.sql`
    - `202611280003_registration_rate_limits.sql`
    - `202611280004_public_country_stats.sql`
-   - `202611290001_add_ferata_activity.sql`
+   - `202611290001_add_ferata_activity.sql`\n   - `202611300001_optional_participant_photo.sql`
 3. Pokreni svaku migraciju jednom, redom. Ako Supabase prijavi grešku, nemoj nastavljati s narednim migracijama; sačuvaj poruku greške i prvo je provjeri.
 
 Migracija kreira:
@@ -28,7 +28,7 @@ Migracija kreira:
 - evidenciju aktivnosti i statusa provjere;
 - administratorsku listu;
 - javne RPC funkcije za registraciju, provjeru vlastitog statusa i zbirnu statistiku;
-- privatni Storage bucket `activity-proofs` za dokaze aktivnosti;
+- privatni Storage bucket `activity-proofs` za dokaze aktivnosti i opcionalne fotografije učesnika;
 - Row Level Security pravila.
 
 Javni korisnici nemaju direktan SELECT pristup ličnim podacima ni dokazima. Registracija i provjera statusa idu kroz ograničene RPC funkcije. Slanje dokaza ide kroz server-side Edge Function koja validira pristupni token, provjerava datum registracije i primjenjuje odgovarajući period aktivnosti.
@@ -96,3 +96,4 @@ Prije objave endpointa:
 6. Objavi i provjeri `submit-activity` nakon primjene svih migracija; Ferata je podržana tek kada je migracija `202611290001_add_ferata_activity.sql` primijenjena.
 
 Ograničenja su zaštitni sloj, a ne potpuna zaštita od botova ili distribuiranih napada. Prije javnog otvaranja razmotri CAPTCHA/Turnstile i provjeru e-maila. Migracija i funkcija ne otvaraju registraciju; `REGISTRATION_ENABLED` ostaje `false`.
+\n\n## 9. Opcionalna fotografija uz aktivnost\n\nMigracija `202611300001_optional_participant_photo.sql` dodaje nullable polje `photo_object_path` u `activity_submissions`. Edge Function `submit-activity` prihvata opcionalnu fotografiju JPG/PNG/WEBP do 5 MB i čuva je u privatnom bucketu `activity-proofs`, odvojeno od obaveznog dokaza aktivnosti. Administratorski panel generiše zaseban potpisani link koji vrijedi pet minuta. Prije aktiviranja slanja aktivnosti primijeni migraciju, objavi ažuriranu Edge Function verziju i testiraj slanje bez fotografije i sa fotografijom. Fotografija nije uslov za učešće i ne smije se javno prikazivati bez zasebnog osnova/saglasnosti.\n\n## 10. Integracije aplikacija za praćenje aktivnosti\n\nTrenutno nema direktnog OAuth povezivanja sa Stravom ili Google Fit-om. Učesnici mogu priložiti snimak ekrana iz aplikacije kao obavezni dokaz aktivnosti. Strava API ima posebna pravila za korištenje u virtualnim trkama i prije bilo kakve integracije potrebna je pisana potvrda/odobrenje Strave. Google Fit REST API je ugašen; za Android je aktuelni pravac Health Connect, koji je lokalni Android API i nije dostupan direktno iz obične GitHub Pages web-stranice. Ne prikazivati dugme „Poveži“ dok ne postoji odobren i testiran serverski/native tok.\n
