@@ -3,26 +3,15 @@
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Always start at the top on a fresh visit or when returning from another page.
-  // Disable browser scroll restoration so a previous scroll position is never revived.
-  if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
-  const resetPageScroll = () => {
-    const root = document.documentElement;
-    const previousBehavior = root.style.scrollBehavior;
-    root.style.scrollBehavior = "auto";
-    window.scrollTo(0, 0);
-    window.requestAnimationFrame(() => {
-      window.scrollTo(0, 0);
-      root.style.scrollBehavior = previousBehavior;
-    });
-  };
-  window.addEventListener("pageshow", resetPageScroll);
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", resetPageScroll, { once: true });
-  } else {
-    resetPageScroll();
-  }
-
+  // Preserve native browser scroll restoration when navigating back or forward.
+  if ("scrollRestoration" in window.history) window.history.scrollRestoration = "auto";
+  window.addEventListener("pageshow", (event) => {
+    const navigationEntry = performance.getEntriesByType("navigation")[0];
+    const returnedThroughHistory = event.persisted || navigationEntry?.type === "back_forward";
+    if (prefersReducedMotion || !returnedThroughHistory || !document.body) return;
+    document.body.classList.add("history-returning");
+    window.setTimeout(() => document.body.classList.remove("history-returning"), 700);
+  });
 
   // Panonika hero carousel: autoplay, manual navigation, pause, keyboard and swipe.
   const carousel = document.querySelector("#hero-carousel");
