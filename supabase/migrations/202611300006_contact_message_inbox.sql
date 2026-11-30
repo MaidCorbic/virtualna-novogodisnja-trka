@@ -21,3 +21,7 @@ create policy "Event admins can update contact messages" on public.contact_messa
 for update to authenticated using (public.is_event_admin()) with check (public.is_event_admin());
 revoke all on public.contact_messages from anon, authenticated;
 grant select, update on public.contact_messages to authenticated;
+
+-- The Edge Function uses the service role to enforce server-side rate limiting
+-- and insert messages; explicit grants are required in addition to RLS bypass.
+grant select, insert on public.contact_messages to service_role;
