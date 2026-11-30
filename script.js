@@ -390,13 +390,13 @@
   let snowEnabled = true;
   try {
     const savedSnow = localStorage.getItem("race-snow");
-    const mobileDefaultApplied = localStorage.getItem("race-snow-mobile-default-v1") === "yes";
+    const mobileDefaultApplied = localStorage.getItem("race-snow-mobile-default-v2") === "yes";
 
     // On phones, migrate visitors from the old default-off state to snowfall on.
     // After this first visit, the visitor's own toggle choice is respected.
     if (mobileSnowQuery.matches && !mobileDefaultApplied) {
       snowEnabled = true;
-      localStorage.setItem("race-snow-mobile-default-v1", "yes");
+      localStorage.setItem("race-snow-mobile-default-v2", "yes");
       localStorage.setItem("race-snow", "on");
     } else if (savedSnow === "on" || savedSnow === "off") {
       snowEnabled = savedSnow === "on";
