@@ -6,3 +6,6 @@ verify_jwt = false
 
 [functions.cleanup-retention]
 verify_jwt = false
+
+[functions.submit-contact-message]
+verify_jwt = false
