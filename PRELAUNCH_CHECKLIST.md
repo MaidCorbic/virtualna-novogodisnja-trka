@@ -35,10 +35,12 @@ U Supabase Dashboardu provjeriti:
 - [ ] Regija i stvarna lokacija pohrane potvrđene su u obavijesti o privatnosti.
 - [ ] Sve migracije iz `supabase/migrations/` primijenjene su redom i bez greške.
 - [ ] Privatni Storage bucket `activity-proofs` postoji; `public = false`; dozvoljeni MIME tipovi i limit 10 MB su ispravni.
-- [ ] RLS je uključen na `participants`, `activity_submissions`, `event_admins` i `registration_rate_limits`.
+- [ ] RLS je uključen na `participants`, `activity_submissions`, `event_admins` i `registration_rate_limits`, `activity_submission_rate_limits`.
 - [ ] Anon korisnik nema direktan SELECT pristup ličnim podacima, dokazima ili rate-limit tabeli.
 - [ ] `register_participant` je izvršiv samo od `service_role` nakon migracije rate-limit zaštite.
-- [ ] `consume_registration_rate_limit` je izvršiv samo od `service_role`.
+- [ ] `consume_registration_rate_limit` i `consume_activity_submission_rate_limit` izvršivi su samo od `service_role`.
+- [ ] Migracija `202611300002_activity_submission_rate_limits.sql` je primijenjena.
+- [ ] Edge Function `submit-activity` je ponovo objavljena s ograničenjem od 10 zahtjeva/IP/sat i 5 zahtjeva/učesnik/dan.
 - [ ] `get_public_event_stats` i `get_public_country_stats` vraćaju samo agregate.
 - [ ] Edge Function secrets sadrže `SUPABASE_URL` i `SUPABASE_SERVICE_ROLE_KEY`. Trenutna implementacija koristi HMAC sažetak izveden iz service-role ključa i ne zahtijeva zaseban `REGISTRATION_RATE_LIMIT_SECRET`. Nikakve tajne ne slati u chat niti commitati.
 - [ ] Objavljene su Edge Functions `register-participant` i `submit-activity`; za obje je Verify JWT isključen samo zato što funkcije same provode kontrolu izvora/tokena.
@@ -77,10 +79,15 @@ Rezultati moraju odgovarati očekivanim pravima iz migracija. Ako nešto odstupa
 ## 5. Privatnost, maloljetnici i zaštita od zloupotrebe
 
 - [ ] Potvrditi pravni osnov za svaku svrhu obrade i uskladiti tekst checkboxa za privatnost s tim osnovom; checkbox ne smije predstavljati neodređenu ili prisilnu saglasnost za sve obrade.
-- [ ] Definisati kako se stvarno provjerava saglasnost roditelja/staratelja. Trenutni obrazac prikuplja ime, e-mail i checkbox potvrdu, ali sam checkbox ne dokazuje da je roditelj dao saglasnost.
+- [x] Dok nezavisna provjera roditelja/staratelja nije implementirana, prijave osoba mlađih od 18 godina odbijaju se i u Edge Function backendu; UI ne prikuplja njihove podatke.
+- [ ] Ako organizator želi uključiti maloljetnike, implementirati i testirati zaseban postupak verifikacije roditelja/staratelja prije uklanjanja backend zabrane.
 - [ ] Pregledati prijenos podataka vanjskim servisima navedenim u politici privatnosti: Supabase, FormSubmit, Google Fonts, jsDelivr, Open-Meteo, Wikimedia Commons, tztz.ba i VisitorBadge. Posebno odlučiti da li je brojač posjeta VisitorBadge potreban i koji je pravni osnov za njegovo korištenje.
-- [ ] Potvrditi rokove čuvanja i napraviti provjerljiv postupak brisanja. U repozitoriju trenutno nije vidljiv automatizirani raspored koji briše prijavne podatke nakon 12 mjeseci i dokaze/fotografije nakon 90 dana; odrediti odgovornu osobu, način i evidenciju izvršenja.
-- [ ] Uvesti ograničenja učestalosti slanja aktivnosti i zaštitu od zloupotrebe privatnog Storage prostora. Trenutni endpoint za slanje aktivnosti provjerava token, format i veličinu fajla, ali nema vlastiti rate limit po učesniku/IP adresi.
+- [x] Dodana je Edge Function `cleanup-retention` za brisanje dokaza/fotografija 90 dana nakon konačnih rezultata i prijavnih podataka 12 mjeseci nakon završetka događaja.
+- [ ] Objaviti `cleanup-retention`, postaviti secrets `CRON_SECRET`, `EVENT_END_AT` i `RESULTS_PUBLISHED_AT`, te podesiti dnevni Supabase Cron/vanjski scheduler.
+- [ ] Potvrditi probni poziv, logove i stvarno izvršeno brisanje na testnim zapisima.
+- [x] Dodan je serverski rate limit za slanje aktivnosti: 10 pokušaja po IP/sat i 5 po učesniku/dan; provjera se izvršava prije Storage upisa.
+- [ ] Primijeniti novu SQL migraciju i ponovo objaviti Edge Function `submit-activity` na stvarnom Supabase projektu.
+- [ ] Razmotriti CAPTCHA/Turnstile kao dodatnu zaštitu od distribuiranih botova.
 - [ ] Odlučiti da li je potrebna dodatna provjera e-mail adrese i/ili CAPTCHA/Turnstile prije javnog otvaranja registracije.
 
 ## 6. End-to-end probni tok (stvarni Supabase projekat)
@@ -90,7 +97,9 @@ Koristiti testnu adresu e-pošte i testnog učesnika; nakon testa obrisati testn
 - [ ] Registracija uspijeva i vraća jedinstveni kod i jednokratni token.
 - [ ] Dupli e-mail je odbijen bez otkrivanja tuđih podataka.
 - [ ] Prazna/nevažeća saglasnost i nepotpuna saglasnost staratelja za maloljetnika su odbijene.
-- [ ] Rate limit: 6. zahtjev s iste IP adrese u satu i 4. zahtjev s istim e-mailom u danu budu odbijeni.
+- [ ] Rate limit registracije: 6. zahtjev s iste IP adrese u satu i 4. zahtjev s istim e-mailom u danu budu odbijeni.
+- [ ] Rate limit aktivnosti: 11. zahtjev s iste IP adrese u satu i 6. zahtjev istog učesnika u danu budu odbijeni.
+- [ ] Prijava maloljetne osobe odbijena je server-side, čak i ako se backend pozove direktno.
 - [ ] Direktan anon poziv `register_participant` bude odbijen.
 - [ ] Admin login radi; ne-admin nalog nema pristup panelu.
 - [ ] Admin odobri testnog učesnika.
@@ -102,6 +111,7 @@ Koristiti testnu adresu e-pošte i testnog učesnika; nakon testa obrisati testn
 - [ ] Status učesnika prikazuje samo podatke uz ispravan kod i token.
 - [ ] Digitalna medalja se može generisati tek kada su prijava odobrena i najmanje 4 km aktivnosti odobreno.
 - [ ] Testirati i greške mreže, osvježavanje stranice i ponovljeno slanje obrasca.
+- [ ] Retention funkcija u testnom okruženju briše istekle fajlove prije redova aktivnosti, a zatim briše učesnike nakon 12 mjeseci.
 
 ## Odluka o otvaranju
 
