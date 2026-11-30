@@ -17,11 +17,11 @@ const copy = {
     loading: "Učitavanje javnog poretka…",
     empty: "Još nema učesnika s odobrenim kilometrima.",
     error: "Javni poredak trenutno nije dostupan. Pokušaj ponovo kasnije.",
-    description: "Učesnici su rangirani prema ukupnim odobrenim kilometrima. Kod i država su jedini javni identifikatori.",
+    description: "Učesnici su rangirani prema ukupnim odobrenim kilometrima. Prikazuju se učesnički kod, država i godine.",
     provisional: "Privremeni poredak",
     final: "Konačni poredak",
     footnote: "Prikazuju se samo odobreni učesnici i aktivnosti. Konačni poredak biće objavljen nakon završetka takmičenja i završne provjere.",
-    rank: "#", code: "Učesnički kod", country: "Država", km: "Odobreni km"
+    rank: "#", code: "Učesnički kod", country: "Država", age: "Godine", km: "Odobreni km"
   },
   en: {
     totals: "Live totals from approved registrations and verified activities.",
@@ -29,11 +29,11 @@ const copy = {
     loading: "Loading public leaderboard…",
     empty: "No participants have approved kilometres yet.",
     error: "The public leaderboard is temporarily unavailable. Please try again later.",
-    description: "Participants are ranked by total approved kilometres. Participant code and country are the only public identifiers.",
+    description: "Participants are ranked by total approved kilometres. Participant code, country and age are displayed.",
     provisional: "Provisional ranking",
     final: "Final ranking",
     footnote: "Only approved participants and activities are shown. The final ranking will be published after the event ends and the final review is complete.",
-    rank: "#", code: "Participant code", country: "Country", km: "Approved km"
+    rank: "#", code: "Participant code", country: "Country", age: "Age", km: "Approved km"
   },
   de: {
     totals: "Live-Summen aus bestätigten Anmeldungen und Aktivitäten.",
@@ -41,11 +41,11 @@ const copy = {
     loading: "Öffentliche Rangliste wird geladen…",
     empty: "Noch keine Teilnehmenden mit bestätigten Kilometern.",
     error: "Die öffentliche Rangliste ist vorübergehend nicht verfügbar. Bitte später erneut versuchen.",
-    description: "Die Rangfolge richtet sich nach den insgesamt bestätigten Kilometern. Teilnehmercode und Land sind die einzigen öffentlichen Kennungen.",
+    description: "Die Rangfolge richtet sich nach den bestätigten Kilometern. Teilnehmercode, Land und Alter werden angezeigt.",
     provisional: "Vorläufige Rangliste",
     final: "Endgültige Rangliste",
     footnote: "Angezeigt werden nur bestätigte Teilnehmende und Aktivitäten. Die endgültige Rangliste wird nach Ende der Veranstaltung und Abschluss der Prüfung veröffentlicht.",
-    rank: "#", code: "Teilnehmercode", country: "Land", km: "Bestätigte km"
+    rank: "#", code: "Teilnehmercode", country: "Land", age: "Alter", km: "Bestätigte km"
   }
 };
 
@@ -60,7 +60,7 @@ function renderLeaderboard(rows) {
   if (!rows.length) {
     const row = document.createElement("tr");
     const cell = document.createElement("td");
-    cell.colSpan = 4;
+    cell.colSpan = 5;
     cell.textContent = labels.empty;
     row.append(cell);
     leaderboardBody.append(row);
@@ -72,13 +72,14 @@ function renderLeaderboard(rows) {
       String(index + 1),
       entry.participant_code || "—",
       entry.country || "—",
+      entry.age == null ? "—" : String(entry.age),
       new Intl.NumberFormat(document.documentElement.lang || "bs", { maximumFractionDigits: 2 }).format(Number(entry.total_km || 0))
     ];
     values.forEach((value, cellIndex) => {
       const cell = document.createElement("td");
       cell.textContent = value;
       if (cellIndex === 0) cell.className = "leaderboard-rank";
-      if (cellIndex === 3) cell.className = "leaderboard-distance";
+      if (cellIndex === 4) cell.className = "leaderboard-distance";
       row.append(cell);
     });
     leaderboardBody.append(row);
@@ -89,7 +90,7 @@ function renderLeaderboardLanguage() {
   if (!leaderboardBody) return;
   const labels = localeCopy();
   const headers = document.querySelectorAll(".leaderboard-table thead th");
-  [labels.rank, labels.code, labels.country, labels.km].forEach((value, index) => {
+  [labels.rank, labels.code, labels.country, labels.age, labels.km].forEach((value, index) => {
     if (headers[index]) headers[index].textContent = value;
   });
   if (leaderboardDescription) leaderboardDescription.textContent = labels.description;
