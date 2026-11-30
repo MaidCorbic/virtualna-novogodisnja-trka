@@ -1,0 +1,58 @@
+/* New Year 2027 countdown: midnight celebration with lightweight canvas fireworks. */
+.new-year-countdown { padding-top: 34px; padding-bottom: 20px; }
+.new-year-countdown__panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 310px;
+  display: grid;
+  place-items: center;
+  padding: clamp(30px, 5vw, 58px) 22px;
+  border: 1px solid rgba(232,196,119,.34);
+  border-radius: 22px;
+  color: #f7f9fc;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(49,93,135,.42), transparent 58%),
+    linear-gradient(135deg,#07172b 0%,#102b49 55%,#091a30 100%);
+  box-shadow: 0 22px 58px rgba(8,25,45,.18);
+}
+.new-year-countdown__panel::before,
+.new-year-countdown__panel::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 230px; height: 230px;
+  border: 1px solid rgba(232,196,119,.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.new-year-countdown__panel::before { top: -145px; left: -80px; box-shadow: 0 0 0 22px rgba(232,196,119,.025),0 0 0 44px rgba(232,196,119,.018); }
+.new-year-countdown__panel::after { right: -110px; bottom: -165px; box-shadow: 0 0 0 22px rgba(232,196,119,.025),0 0 0 44px rgba(232,196,119,.018); }
+.new-year-countdown__fireworks { position:absolute; inset:0; z-index:0; width:100%; height:100%; pointer-events:none; }
+.new-year-countdown__content { position:relative; z-index:1; width:min(100%,760px); }
+.new-year-countdown__eyebrow { display:block; margin-bottom:12px; color:#e8c477; font-size:10px; font-weight:850; letter-spacing:.22em; }
+.new-year-countdown__content h2 { margin:0; color:#fff; font-family:var(--serif); font-size:clamp(30px,5vw,52px); line-height:1.12; letter-spacing:-.04em; }
+.new-year-countdown__content h2 em { color:#f0ce82; font-style:normal; }
+.new-year-countdown__content > p:not(.new-year-countdown__final) { margin:13px auto 24px; max-width:560px; color:#c8d6e5; font-size:14px; }
+.new-year-countdown__timer { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; width:min(100%,590px); margin:0 auto; }
+.new-year-countdown__unit { min-width:0; padding:15px 8px 13px; border:1px solid rgba(229,208,163,.24); border-radius:13px; background:rgba(3,15,29,.54); box-shadow:inset 0 1px rgba(255,255,255,.06),0 8px 22px rgba(0,0,0,.12); backdrop-filter:blur(3px); }
+.new-year-countdown__unit strong { display:block; color:#fff; font-size:clamp(27px,4.5vw,42px); font-weight:800; line-height:1.1; font-variant-numeric:tabular-nums; }
+.new-year-countdown__unit span { display:block; margin-top:7px; color:#e8c477; font-size:9px; font-weight:800; letter-spacing:.14em; }
+.new-year-countdown__final { margin:24px 0 0; color:#f0ce82; font-size:clamp(20px,4vw,32px); font-weight:900; letter-spacing:.08em; text-shadow:0 0 24px rgba(240,206,130,.28); }
+.new-year-countdown__final[hidden] { display:none; }
+html[data-theme="dark"] .new-year-countdown__panel { border-color:rgba(232,196,119,.26); }
+@media(max-width:600px) {
+ .new-year-countdown { padding-top:22px; padding-bottom:14px; }
+ .new-year-countdown__panel { min-height:285px; padding:30px 15px; border-radius:17px; }
+ .new-year-countdown__eyebrow { font-size:9px; letter-spacing:.17em; }
+ .new-year-countdown__content h2 { font-size:clamp(27px,7.6vw,36px); }
+ .new-year-countdown__content > p:not(.new-year-countdown__final) { font-size:12px; margin:11px auto 20px; }
+ .new-year-countdown__timer { gap:6px; }
+ .new-year-countdown__unit { padding:13px 3px 11px; border-radius:10px; }
+ .new-year-countdown__unit strong { font-size:clamp(22px,6.5vw,30px); }
+ .new-year-countdown__unit span { font-size:8px; letter-spacing:.06em; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .new-year-countdown__panel::before,.new-year-countdown__panel::after { display:none; }
+}
