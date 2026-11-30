@@ -205,3 +205,20 @@ html[data-theme="dark"] .section-kicker::before { color:#e8c778; background:rgba
   content: none;
   display: none;
 }
+
+
+/* Monochrome activity pictograms: clear, consistent and visible on every screen. */
+.activity-tile-premium .activity-symbol {
+  color: #52677c;
+  border-color: #d8e0e8;
+  background: #f3f6f9;
+}
+.activity-tile-premium .activity-symbol svg {
+  stroke: currentColor;
+  fill: none;
+}
+html[data-theme="dark"] .activity-tile-premium .activity-symbol {
+  color: #d3dfeb;
+  border-color: #50647a;
+  background: #20364d;
+}
