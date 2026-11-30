@@ -206,3 +206,57 @@ html[data-theme="dark"] .runner-gift-message small { color: #bfccd9; }
   .runner-gift-lid, .runner-gift-bow, .registration-result-gift { transition: none; }
   .runner-gift-message { animation: none; }
 }
+
+
+/* Header metadata: Tuzla date and automatically updated event status. */
+.site-meta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.site-meta-clock {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.site-meta-date {
+  font-size: .88em;
+  opacity: .82;
+  white-space: nowrap;
+}
+.site-meta-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 25px;
+  padding: 4px 10px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 999px;
+  background: rgba(255,255,255,.09);
+  color: inherit;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.site-meta-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #e6b95e;
+  box-shadow: 0 0 0 3px rgba(230,185,94,.14);
+}
+.site-meta-status[data-status="open"]::before,
+.site-meta-status[data-status="active"]::before { background: #55cf91; box-shadow: 0 0 0 3px rgba(85,207,145,.14); }
+.site-meta-status[data-status="finished"]::before { background: #aeb9c6; box-shadow: 0 0 0 3px rgba(174,185,198,.14); }
+@media (max-width: 600px) {
+  .site-meta-inner { justify-content: center; column-gap: 12px; row-gap: 5px; }
+  .site-meta-clock { justify-content: center; gap: 7px; }
+  .site-meta-date { font-size: .82em; }
+  .site-meta-status { min-height: 23px; font-size: 10px; }
+}
