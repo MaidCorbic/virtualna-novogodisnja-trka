@@ -25,6 +25,10 @@ async function inspect(label, contextOptions) {
     duplicateIds: [...document.querySelectorAll("[id]")].map(n => n.id)
       .filter((id, i, all) => all.indexOf(id) !== i),
     registrationDisabled: !!document.querySelector("#registration-form fieldset:disabled"),
+    registrationWindowOpen: (() => { const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Sarajevo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); return day >= "2026-12-01" && day <= "2027-01-15"; })(),
+    contactFormPresent: !!document.querySelector("#contact-form"),
+    contactFormAction: document.querySelector("#contact-form")?.action || "",
+    globalSnowLayer: (() => { const node = document.querySelector("body > .snow-layer"); return !!node && getComputedStyle(node).position === "fixed"; })(),
     ageFieldPresent: !!document.querySelector('#registration-form input[name="age"][type="number"]'),
     activityDisabled: !!document.querySelector("#activity-submit-form fieldset:disabled"),
     minorOptionPresent: !!document.querySelector('input[name="is_minor"]'),
@@ -36,7 +40,10 @@ async function inspect(label, contextOptions) {
   assert.ok(metrics.title.toLocaleLowerCase("bs").includes("virtualna novogodišnja trka"), `${label}: page title`);
   assert.deepEqual(metrics.missingAnchors, [], `${label}: broken in-page links`);
   assert.deepEqual(metrics.duplicateIds, [], `${label}: duplicate IDs`);
-  assert.equal(metrics.registrationDisabled, false, `${label}: registration form should be enabled`);
+  assert.equal(metrics.registrationDisabled, !metrics.registrationWindowOpen, `${label}: registration availability must match the published event dates`);
+  assert.ok(metrics.contactFormPresent, `${label}: contact form is present`);
+  assert.ok(metrics.contactFormAction.includes("/functions/v1/submit-contact-message"), `${label}: contact form uses the secure Supabase endpoint`);
+  assert.ok(metrics.globalSnowLayer, `${label}: snowfall layer covers the viewport globally`);
   assert.ok(metrics.ageFieldPresent, `${label}: required participant age field is present`);
   assert.ok(metrics.activityDisabled, `${label}: activity submission must remain closed during pre-launch checks`);
   assert.equal(metrics.minorOptionPresent, false, `${label}: unverified minor registration must not be offered`);
@@ -62,6 +69,11 @@ async function inspectAuxiliary(route, selector) {
   await page.locator(selector).waitFor({ state: "attached", timeout: 10000 });
   await page.waitForTimeout(500);
   assert.equal(await page.locator(selector).count(), 1, `${route}: expected primary form`);
+  if (route === "admin.html") {
+    assert.equal(await page.locator("#contact-messages-body").count(), 1, "admin: private contact inbox is available");
+    assert.equal(await page.locator("#forgot-password-button").count(), 1, "admin: password recovery is available");
+    assert.equal(await page.locator("#toggle-password").count(), 1, "admin: mobile password visibility toggle is available");
+  }
   await context.close();
 }
 
