@@ -590,7 +590,7 @@ function renderContactMessages() {
     tr.append(cell(status));
     const actions = document.createElement("div");
     const mail = element("a", "proof-link", "Odgovori e-mailom");
-    const replyBody = "Poštovani/a " + item.name + ",\\n\\nHvala na javljanju u vezi s događajem Virtualna novogodišnja trka.\\n\\n" + (item.category === "problem" ? "U vezi s prijavljenim problemom: " : "U vezi s porukom: ") + item.subject + "\\n\\n[Upiši odgovor ovdje]\\n\\nSrdačan pozdrav,\\nOrganizator Virtualne novogodišnje trke";
+    const replyBody = "Poštovani/a " + item.name + ",\n\nHvala na javljanju u vezi s događajem Virtualna novogodišnja trka.\n\n" + (item.category === "problem" ? "U vezi s prijavljenim problemom: " : "U vezi s porukom: ") + item.subject + "\n\n[Upiši odgovor ovdje]\n\nSrdačan pozdrav,\nOrganizator Virtualne novogodišnje trke";
     mail.href = "mailto:" + encodeURIComponent(item.email) + "?subject=" + encodeURIComponent("Re: " + item.subject) + "&body=" + encodeURIComponent(replyBody);
     actions.append(mail);
     actions.append(actionButton("Izbriši", "reject", () => deleteContactMessage(item)));
