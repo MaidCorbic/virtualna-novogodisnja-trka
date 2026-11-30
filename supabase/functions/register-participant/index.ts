@@ -69,9 +69,8 @@ Deno.serve(async (req) => {
     if (!privacyConsent || !rulesConsent) {
       return json(400, { error: "Potrebna je potvrda politike privatnosti i pravila događaja." });
     }
-    if (isMinor && (!guardianConsent || guardianName.length < 2 || guardianName.length > 120 ||
-        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guardianEmail || ""))) {
-      return json(400, { error: "Za maloljetnog učesnika potrebni su ispravni podaci i saglasnost roditelja/staratelja." });
+    if (isMinor) {
+      return json(403, { error: "Prijave osoba mlađih od 18 godina trenutno nisu dostupne. Organizator će ih omogućiti tek nakon uvođenja provjerljive saglasnosti roditelja/staratelja." });
     }
 
     const ip = getClientIp(req);
