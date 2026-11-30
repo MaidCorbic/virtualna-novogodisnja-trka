@@ -367,3 +367,19 @@ input, select, textarea, button { max-width: 100%; }
     animation-iteration-count: infinite !important;
   }
 }
+
+
+/* Reliable snowfall on touch devices, including devices with reduced-motion enabled. */
+.snow-layer.is-enabled { display:block !important; visibility:visible !important; opacity:1 !important; }
+.snow-layer.is-enabled .snowflake {
+  display:block !important;
+  animation-name:snow-fall !important;
+  animation-duration:var(--snow-duration,16s) !important;
+  animation-timing-function:linear !important;
+  animation-iteration-count:infinite !important;
+  will-change:transform;
+}
+@media(max-width:600px){
+  .hero .snow-layer { position:absolute; inset:0; z-index:4; min-height:100%; pointer-events:none; overflow:hidden; }
+  .hero .snow-layer.is-enabled .snowflake { width:4px; height:4px; opacity:.8; }
+}
