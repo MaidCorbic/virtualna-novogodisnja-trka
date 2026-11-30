@@ -1,2 +1,5 @@
 [functions.submit-activity]
 verify_jwt = false
+
+[functions.register-participant]
+verify_jwt = false
