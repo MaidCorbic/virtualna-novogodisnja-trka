@@ -323,3 +323,8 @@ html[data-theme="dark"] .club-statistics h3,
 html[data-theme="dark"] .club-statistics li { color:#f3f7fb; }
 html[data-theme="dark"] .club-statistics li { background:#142b43; border-color:#405a73; }
 html[data-theme="dark"] .club-statistics li span { color:#c2cfdd; }
+
+
+.participant-diploma-link { display:inline-flex; align-items:center; justify-content:center; min-height:44px; margin:4px 0 12px; padding:10px 16px; border:1px solid #b58b48; border-radius:9px; color:#fff !important; background:linear-gradient(115deg,#9b702f,#74501e); font-size:12px; font-weight:800; text-decoration:none; box-shadow:0 8px 18px rgba(105,75,31,.16); }
+.participant-diploma-link:hover { background:linear-gradient(115deg,#b58b48,#8b6329); }
+html[data-theme="dark"] .participant-diploma-link { color:#fff !important; }
