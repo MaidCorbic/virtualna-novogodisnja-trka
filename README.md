@@ -13,7 +13,7 @@ Zvanična informativna stranica prvog izdanja virtualne novogodišnje trke u Tuz
 - **Minimalna udaljenost:** 4 km.
 - **Kotizacija:** besplatno.
 - **Aktivnosti:** trčanje, hodanje, planinarenje, biciklizam, plivanje i druge prihvatljive aktivnosti uz vjerodostojan dokaz udaljenosti.
-- **Učešće maloljetnika:** trenutno nije omogućeno; backend odbija prijave mlađih od 18 godina dok se ne uvede nezavisna provjera roditeljske/starateljske saglasnosti.
+- **Dobna granica:** učešće je namijenjeno punoljetnim osobama (18+); obrazac i serverski endpoint zahtijevaju izričitu samopotvrdu punoljetnosti. To nije nezavisna provjera dobi, pa organizator treba odlučiti da li je dodatna provjera potrebna prije javnog otvaranja.
 
 Tačni rokovi, pravila, način dokazivanja aktivnosti i informacije o privatnosti objavljeni su na web-stranici.
 
