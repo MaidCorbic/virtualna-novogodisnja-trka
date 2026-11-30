@@ -279,31 +279,101 @@
     }, { once: true });
   }
 
-  // Radio Kameleon mini-player in the main navigation.
+  // Radio Kameleon: native HLS where available, hls.js elsewhere, MP3 fallback.
   const radioToggle = document.querySelector("#nav-radio-toggle");
   const radioPanel = document.querySelector("#nav-radio-panel");
   const radioPlayer = document.querySelector("#kameleon-radio-player");
-  if (radioToggle && radioPanel) {
+  const radioStatus = document.querySelector("#kameleon-radio-status");
+  const radioHlsUrl = "https://webtvstream.bhtelecom.ba/radio_kameleon.m3u8";
+  const radioMp3Url = "https://radiokameleon.radioca.st/";
+  let radioHls = null;
+  let radioFallbackUsed = false;
+
+  const setRadioStatus = (message) => {
+    if (radioStatus) radioStatus.textContent = message;
+  };
+  const playRadioFallback = () => {
+    radioFallbackUsed = true;
+    if (radioHls) {
+      radioHls.destroy();
+      radioHls = null;
+    }
+    radioPlayer.pause();
+    radioPlayer.removeAttribute("src");
+    radioPlayer.load();
+    radioPlayer.src = radioMp3Url;
+    setRadioStatus("Povezivanje s rezervnim audio streamom…");
+    const attempt = radioPlayer.play();
+    if (attempt && typeof attempt.catch === "function") {
+      attempt.then(() => setRadioStatus("Radio Kameleon svira uživo."))
+        .catch(() => setRadioStatus("Stream nije dostupan ili je reprodukcija blokirana. Pritisni Play na playeru."));
+    }
+  };
+  const startRadio = () => {
+    if (!radioPlayer) return;
+    radioFallbackUsed = false;
+    setRadioStatus("Povezivanje s Radiom Kameleon…");
+
+    if (window.Hls && window.Hls.isSupported()) {
+      radioHls = new window.Hls({ enableWorker: true, lowLatencyMode: true });
+      radioHls.on(window.Hls.Events.ERROR, (_event, data) => {
+        if (data && data.fatal && !radioFallbackUsed) playRadioFallback();
+      });
+      radioHls.on(window.Hls.Events.MANIFEST_PARSED, () => {
+        const attempt = radioPlayer.play();
+        if (attempt && typeof attempt.then === "function") {
+          attempt.then(() => setRadioStatus("Radio Kameleon svira uživo."))
+            .catch(() => setRadioStatus("Pritisni Play na playeru za početak slušanja."));
+        }
+      });
+      radioHls.loadSource(radioHlsUrl);
+      radioHls.attachMedia(radioPlayer);
+      return;
+    }
+
+    if (radioPlayer.canPlayType("application/vnd.apple.mpegurl")) {
+      radioPlayer.src = radioHlsUrl;
+    } else {
+      radioPlayer.src = radioMp3Url;
+    }
+    const attempt = radioPlayer.play();
+    if (attempt && typeof attempt.then === "function") {
+      attempt.then(() => setRadioStatus("Radio Kameleon svira uživo."))
+        .catch(() => setRadioStatus("Pritisni Play na playeru za početak slušanja."));
+    }
+  };
+
+  if (radioToggle && radioPanel && radioPlayer) {
     radioToggle.addEventListener("click", () => {
       const open = radioToggle.getAttribute("aria-expanded") === "true";
       radioToggle.setAttribute("aria-expanded", String(!open));
       radioPanel.hidden = open;
-      if (open && radioPlayer) {
+      if (open) {
         radioPlayer.pause();
-      } else if (radioPlayer) {
-        const playback = radioPlayer.play();
-        if (playback && typeof playback.catch === "function") {
-          playback.catch(() => {
-            radioPlayer.controls = true;
-          });
+        if (radioHls) {
+          radioHls.destroy();
+          radioHls = null;
         }
+        setRadioStatus("Reprodukcija zaustavljena.");
+      } else {
+        startRadio();
       }
+    });
+    radioPlayer.addEventListener("playing", () => setRadioStatus("Radio Kameleon svira uživo."));
+    radioPlayer.addEventListener("error", () => {
+      if (!radioFallbackUsed && radioPlayer.currentSrc === radioHlsUrl) playRadioFallback();
+      else setRadioStatus("Stream trenutno nije dostupan. Pokušaj ponovo za nekoliko trenutaka.");
     });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && radioToggle.getAttribute("aria-expanded") === "true") {
         radioToggle.setAttribute("aria-expanded", "false");
         radioPanel.hidden = true;
-        if (radioPlayer) radioPlayer.pause();
+        radioPlayer.pause();
+        if (radioHls) {
+          radioHls.destroy();
+          radioHls = null;
+        }
+        setRadioStatus("Reprodukcija zaustavljena.");
         radioToggle.focus();
       }
     });
