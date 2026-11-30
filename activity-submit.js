@@ -1,7 +1,7 @@
-// Activity evidence submission. Keep disabled until the organiser completes privacy and release checks.
+// Sequential activity submissions: each successful upload is saved separately and can be repeated with the same participant code and token.
 import { raceSupabase } from "./supabase-client.js";
 
-const ACTIVITY_SUBMISSIONS_ENABLED = false;
+const ACTIVITY_SUBMISSIONS_ENABLED = true;
 const t = (value) => window.raceTranslate ? window.raceTranslate(value) : value;
 const form = document.querySelector("#activity-submit-form");
 if (form) {
