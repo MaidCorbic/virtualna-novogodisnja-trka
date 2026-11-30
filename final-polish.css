@@ -274,7 +274,6 @@ html[data-theme="dark"] .table-footnote {
 }
 html[data-theme="dark"] .section h2,
 html[data-theme="dark"] .section h3,
-html[data-theme="dark"] .section strong,
 html[data-theme="dark"] .section label,
 html[data-theme="dark"] .contact-copy h2,
 html[data-theme="dark"] .privacy-section h2,
@@ -297,9 +296,6 @@ html[data-theme="dark"] .section textarea {
 html[data-theme="dark"] .section input::placeholder,
 html[data-theme="dark"] .section textarea::placeholder {
   color: #aab9c9 !important;
-}
-html[data-theme="dark"] .section button:not(.button):not(.theme-toggle):not(.snow-toggle):not(.music-toggle) {
-  color: #f5f7fb;
 }
 html[data-theme="dark"] .section .status-message,
 html[data-theme="dark"] .section .contact-form-status {
