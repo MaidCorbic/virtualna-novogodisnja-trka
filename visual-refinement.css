@@ -2958,4 +2958,24 @@ html[data-theme="dark"] .participant-zone .activity-review-guide{background:rgba
   #glavna-navigacija .nav-workflow{transition:none}
 }
 html[data-theme="dark"] #glavna-navigacija .nav-workflow{color:#fff}
-\n\n/* Final polish: medal CTA, deadline path spacing, admin file links. */\n.event-results-action .button-medal{\n  display:inline-flex;align-items:center;justify-content:center;gap:10px;\n  border:1px solid #16856c!important;border-radius:12px!important;\n  background:linear-gradient(135deg,#16856c,#116b78)!important;\n  color:#fff!important;box-shadow:0 10px 24px rgba(22,133,108,.20)!important;\n  font-weight:800;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;\n}\n.event-results-action .button-medal:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 14px 30px rgba(22,133,108,.26)!important}\n.event-results-action .button-medal:focus-visible{outline:3px solid #16856c;outline-offset:4px}\n.date-path-chip{margin-right:8px;margin-bottom:10px}\n.date-row .date-type{display:block;margin:2px 0 8px;line-height:1.55}\n.proof-slot{display:block;margin:0 0 7px}\n.proof-slot:last-child{margin-bottom:0}\n.proof-link{display:inline-block;margin:2px 0;padding:7px 9px;border-radius:7px;background:#edf5f8;color:#176b70;font-size:11px;font-weight:750;text-decoration:none}\n.proof-link:hover{text-decoration:underline}\nhtml[data-theme="dark"] .proof-link{background:#203b4d;color:#b9e3e6}\n@media(hover:none),(pointer:coarse){.event-results-action .button-medal:hover{transform:none}}\n@media(prefers-reduced-motion:reduce){.event-results-action .button-medal{transition:none}}\n
+
+
+/* Final polish: medal CTA, deadline path spacing, admin file links. */
+.event-results-action .button-medal{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  border:1px solid #16856c!important;border-radius:12px!important;
+  background:linear-gradient(135deg,#16856c,#116b78)!important;
+  color:#fff!important;box-shadow:0 10px 24px rgba(22,133,108,.20)!important;
+  font-weight:800;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.event-results-action .button-medal:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 14px 30px rgba(22,133,108,.26)!important}
+.event-results-action .button-medal:focus-visible{outline:3px solid #16856c;outline-offset:4px}
+.date-path-chip{margin-right:8px;margin-bottom:10px}
+.date-row .date-type{display:block;margin:2px 0 8px;line-height:1.55}
+.proof-slot{display:block;margin:0 0 7px}
+.proof-slot:last-child{margin-bottom:0}
+.proof-link{display:inline-block;margin:2px 0;padding:7px 9px;border-radius:7px;background:#edf5f8;color:#176b70;font-size:11px;font-weight:750;text-decoration:none}
+.proof-link:hover{text-decoration:underline}
+html[data-theme="dark"] .proof-link{background:#203b4d;color:#b9e3e6}
+@media(hover:none),(pointer:coarse){.event-results-action .button-medal:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.event-results-action .button-medal{transition:none}}
