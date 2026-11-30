@@ -45,7 +45,8 @@
       finalMessage.hidden=false;
       copy.hidden=true;
       Object.values(fields).forEach(el=>{if(el) el.textContent="00";});
-      stopFireworks();
+      celebrating=true;
+      startFireworks();
       return false;
     }
     return true;
@@ -55,7 +56,7 @@
   const ctx = canvas && canvas.getContext ? canvas.getContext("2d",{alpha:true}) : null;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const mobile = window.matchMedia("(max-width: 760px)");
-  let width=0,height=0,raf=0,lastBurst=0,bursts=[],running=false,visible=true;
+  let width=0,height=0,raf=0,lastBurst=0,bursts=[],running=false,visible=true,celebrating=false;
   function resize() {
     if(!canvas||!ctx) return;
     const rect=panel.getBoundingClientRect();
@@ -69,7 +70,7 @@
     const y=height*(.16+Math.random()*.43);
     const colors=["#f0ce82","#d9efff","#e85d70","#ffffff"];
     const particles=[];
-    const count=mobile.matches?22:34;
+    const count=mobile.matches?(celebrating?16:22):(celebrating?26:34);
     for(let i=0;i<count;i++){
       const angle=(Math.PI*2*i)/count+(Math.random()-.5)*.12;
       const speed=1.05+Math.random()*1.55;
@@ -81,7 +82,7 @@
   function draw(now) {
     if(!running||!ctx) return;
     ctx.clearRect(0,0,width,height);
-    if(now-lastBurst>(mobile.matches?3400:2700)){burst();lastBurst=now;}
+    if(now-lastBurst>(celebrating?(mobile.matches?2500:1900):(mobile.matches?3400:2700))){burst();lastBurst=now;}
     for(let i=bursts.length-1;i>=0;i--){
       const p=bursts[i]; p.x+=p.vx; p.y+=p.vy; p.vy+=.018; p.vx*=.992; p.vy*=.992; p.life--;
       if(p.life<=0){bursts.splice(i,1);continue;}
@@ -92,7 +93,7 @@
     raf=window.requestAnimationFrame(draw);
   }
   function startFireworks() {
-    if(!ctx||running||!visible||document.hidden||reducedMotion.matches||Date.now()>=target) return;
+    if(!ctx||running||!visible||document.hidden||reducedMotion.matches) return;
     running=true; resize(); lastBurst=0; raf=window.requestAnimationFrame(draw);
   }
   function stopFireworks() {
