@@ -583,18 +583,17 @@ function renderContactMessages() {
         status.value = item.status || "new";
       } else {
         item.status = status.value;
+        renderStats();
         setMessage(dashboardMessage, "Status kontakt-poruke je ažuriran.", "success");
       }
       status.disabled = false;
     });
     tr.append(cell(status));
-    const actions = document.createElement("div");
     const mail = element("a", "proof-link", "Odgovori e-mailom");
     const replyBody = "Poštovani/a " + item.name + ",\n\nHvala na javljanju u vezi s događajem Virtualna novogodišnja trka.\n\n" + (item.category === "problem" ? "U vezi s prijavljenim problemom: " : "U vezi s porukom: ") + item.subject + "\n\n[Upiši odgovor ovdje]\n\nSrdačan pozdrav,\nOrganizator Virtualne novogodišnje trke";
     mail.href = "mailto:" + encodeURIComponent(item.email) + "?subject=" + encodeURIComponent("Re: " + item.subject) + "&body=" + encodeURIComponent(replyBody);
-    actions.append(mail);
-    actions.append(actionButton("Izbriši", "reject", () => deleteContactMessage(item)));
-    tr.append(cell(actions));
+    tr.append(cell(mail));
+    tr.append(cell(actionButton("Izbriši", "reject", () => deleteContactMessage(item))));
     body.append(tr);
   }
 }
