@@ -26,6 +26,7 @@ async function inspect(label, contextOptions) {
       .filter((id, i, all) => all.indexOf(id) !== i),
     registrationDisabled: !!document.querySelector("#registration-form fieldset:disabled"),
     activityDisabled: !!document.querySelector("#activity-submit-form fieldset:disabled"),
+    minorOptionPresent: !!document.querySelector('input[name="is_minor"]'),
     ogImage: document.querySelector('meta[property="og:image"]')?.content || "",
     viewport: document.querySelector('meta[name="viewport"]')?.content || ""
   }));
@@ -34,6 +35,7 @@ async function inspect(label, contextOptions) {
   assert.deepEqual(metrics.duplicateIds, [], `${label}: duplicate IDs`);
   assert.ok(metrics.registrationDisabled, `${label}: registration must remain closed during pre-launch checks`);
   assert.ok(metrics.activityDisabled, `${label}: activity submission must remain closed during pre-launch checks`);
+  assert.equal(metrics.minorOptionPresent, false, `${label}: unverified minor registration must not be offered`);
   assert.ok(metrics.ogImage.endsWith("/assets/social-preview.svg"), `${label}: branded OG image configured`);
   assert.ok(metrics.viewport.includes("width=device-width"), `${label}: responsive viewport`);
   assert.ok(metrics.scrollWidth <= metrics.width + 1, `${label}: horizontal overflow ${metrics.scrollWidth}px > ${metrics.width}px`);
