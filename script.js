@@ -370,7 +370,7 @@
   // Reveal selected content once as it enters view; no continuous scroll calculations.
   if (!prefersReducedMotion && "IntersectionObserver" in window) {
     const revealTargets = document.querySelectorAll(
-      ".new-year-countdown__panel, .countdown-shell, .organizer-portrait, .organizer-copy, .section-heading, .step-card, .activity-tile, .rule-card, .award-card, .faq-item, .contact-card"
+      ".new-year-countdown__panel, .countdown-shell, .organizer-portrait, .organizer-copy, .section-heading, .step-card, .participant-action, .activity-tile, .rule-card, .award-card, .faq-item, .contact-card"
     );
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
