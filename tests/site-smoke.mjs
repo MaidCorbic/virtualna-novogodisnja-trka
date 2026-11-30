@@ -25,6 +25,7 @@ async function inspect(label, contextOptions) {
     duplicateIds: [...document.querySelectorAll("[id]")].map(n => n.id)
       .filter((id, i, all) => all.indexOf(id) !== i),
     registrationDisabled: !!document.querySelector("#registration-form fieldset:disabled"),
+    ageFieldPresent: !!document.querySelector('#registration-form input[name="age"][type="number"]'),
     activityDisabled: !!document.querySelector("#activity-submit-form fieldset:disabled"),
     minorOptionPresent: !!document.querySelector('input[name="is_minor"]'),
     ogImage: document.querySelector('meta[property="og:image"]')?.content || "",
@@ -35,13 +36,14 @@ async function inspect(label, contextOptions) {
   assert.ok(metrics.title.toLocaleLowerCase("bs").includes("virtualna novogodišnja trka"), `${label}: page title`);
   assert.deepEqual(metrics.missingAnchors, [], `${label}: broken in-page links`);
   assert.deepEqual(metrics.duplicateIds, [], `${label}: duplicate IDs`);
-  assert.ok(metrics.registrationDisabled, `${label}: registration must remain closed during pre-launch checks`);
+  assert.equal(metrics.registrationDisabled, false, `${label}: registration form should be enabled`);
+  assert.ok(metrics.ageFieldPresent, `${label}: required participant age field is present`);
   assert.ok(metrics.activityDisabled, `${label}: activity submission must remain closed during pre-launch checks`);
   assert.equal(metrics.minorOptionPresent, false, `${label}: unverified minor registration must not be offered`);
   assert.ok(metrics.ogImage.endsWith("/assets/social-preview.svg"), `${label}: branded OG image configured`);
   assert.ok(metrics.viewport.includes("width=device-width"), `${label}: responsive viewport`);
   assert.ok(metrics.leaderboardPresent, `${label}: public leaderboard is present`);
-  assert.equal(metrics.leaderboardColumns, 4, `${label}: leaderboard exposes exactly four public columns`);
+  assert.equal(metrics.leaderboardColumns, 5, `${label}: leaderboard exposes five public columns including age`);
   assert.ok(metrics.scrollWidth <= metrics.width + 1, `${label}: horizontal overflow ${metrics.scrollWidth}px > ${metrics.width}px`);
   await page.screenshot({ path: `artifacts/${label}.png`, fullPage: true });
   await context.close();
