@@ -703,3 +703,329 @@ html[data-palette="wine"] .site-header .language-picker select { background:#3a2
   html[data-palette="forest"] .hero-shade { background: linear-gradient(90deg,rgba(5,25,22,.96),rgba(8,34,29,.8) 52%,rgba(8,24,45,.32)); }
   html[data-palette="wine"] .hero-shade { background: linear-gradient(90deg,rgba(28,13,28,.96),rgba(44,22,42,.8) 52%,rgba(44,22,42,.34)); }
 }
+
+
+/* ==========================================================
+   THEME REFINEMENT — desktop/tablet only
+   Fixes the light palette's inherited dark section styles,
+   unifies every nested surface, and removes boxed heading icons.
+   ========================================================== */
+@media (min-width: 701px) {
+  /* One consistent palette token set per choice. */
+  html[data-palette="light"] {
+    --page-surface: #f5f7fa;
+    --section-surface: #f3f6fa;
+    --section-alt: #edf2f7;
+    --panel-surface: #ffffff;
+    --panel-subtle: #f7f9fc;
+    --panel-deep: #e8eef5;
+    --theme-ink: #182b42;
+    --theme-muted: #5b6c80;
+    --theme-border: #dce4ed;
+    --theme-accent: #a77c38;
+    --theme-link: #28577f;
+    --theme-shadow: 0 12px 32px rgba(17,39,64,.07);
+  }
+  html[data-palette="dark"] {
+    --page-surface: #0b1726;
+    --section-surface: #101f31;
+    --section-alt: #0d1b2c;
+    --panel-surface: #16283d;
+    --panel-subtle: #1b3047;
+    --panel-deep: #233a53;
+    --theme-ink: #e8eef6;
+    --theme-muted: #b8c6d6;
+    --theme-border: #344a62;
+    --theme-accent: #e8c477;
+    --theme-link: #b4d3f2;
+    --theme-shadow: 0 14px 34px rgba(0,0,0,.2);
+  }
+  html[data-palette="midnight"] {
+    --page-surface: #071426;
+    --section-surface: #0b1b30;
+    --section-alt: #0e2139;
+    --panel-surface: #132a44;
+    --panel-subtle: #193550;
+    --panel-deep: #244361;
+    --theme-ink: #e8f0fa;
+    --theme-muted: #b8c9dc;
+    --theme-border: #35516f;
+    --theme-accent: #9bc5f3;
+    --theme-link: #b5d7fb;
+    --theme-shadow: 0 14px 34px rgba(0,0,0,.22);
+  }
+  html[data-palette="forest"] {
+    --page-surface: #091a16;
+    --section-surface: #0d241e;
+    --section-alt: #102a23;
+    --panel-surface: #17352c;
+    --panel-subtle: #1c4034;
+    --panel-deep: #285244;
+    --theme-ink: #e7f2ea;
+    --theme-muted: #bdd2c4;
+    --theme-border: #3a5b4c;
+    --theme-accent: #9bd5ae;
+    --theme-link: #b5e4c3;
+    --theme-shadow: 0 14px 34px rgba(0,0,0,.22);
+  }
+  html[data-palette="wine"] {
+    --page-surface: #180f19;
+    --section-surface: #211522;
+    --section-alt: #291a2a;
+    --panel-surface: #322235;
+    --panel-subtle: #3b2a3e;
+    --panel-deep: #4a3550;
+    --theme-ink: #f4eaf1;
+    --theme-muted: #d7c1d0;
+    --theme-border: #624963;
+    --theme-accent: #e9afc4;
+    --theme-link: #f0c3d4;
+    --theme-shadow: 0 14px 34px rgba(0,0,0,.22);
+  }
+
+  html[data-palette] body,
+  html[data-palette] main {
+    color: var(--theme-ink);
+    background: var(--page-surface) !important;
+  }
+  html[data-palette] main > section:nth-of-type(n):not(.hero) {
+    color: var(--theme-ink) !important;
+    background: var(--section-surface) !important;
+    border-color: var(--theme-border);
+  }
+  html[data-palette] .site-meta-bar,
+  html[data-palette] .site-header,
+  html[data-palette] .site-footer,
+  html[data-palette] .footer-main,
+  html[data-palette] .footer-winter-scene {
+    color: var(--theme-ink) !important;
+    background: var(--page-surface) !important;
+    border-color: var(--theme-border) !important;
+  }
+  html[data-palette] .site-header nav a:not(.nav-cta):not(.nav-admin),
+  html[data-palette] .site-meta-bar,
+  html[data-palette] .brand-copy strong {
+    color: var(--theme-ink);
+  }
+  html[data-palette] .site-header .nav-tools button,
+  html[data-palette] .site-header .language-picker select {
+    color: var(--theme-ink) !important;
+    background: var(--panel-surface) !important;
+    border-color: var(--theme-border) !important;
+  }
+
+  /* Light palette explicitly resets legacy dark navy sections. */
+  html[data-palette="light"] .rules-section,
+  html[data-palette="light"] .register-panel,
+  html[data-palette="light"] .public-leaderboard,
+  html[data-palette="light"] .leaderboard-table-wrap {
+    color: var(--theme-ink) !important;
+    background: var(--section-alt) !important;
+    border-color: var(--theme-border) !important;
+  }
+  html[data-palette="light"] .rules-section .section-heading h2,
+  html[data-palette="light"] .register-panel h2,
+  html[data-palette="light"] .leaderboard-heading h3 {
+    color: var(--theme-ink) !important;
+  }
+  html[data-palette="light"] .rules-section .section-heading p,
+  html[data-palette="light"] .register-panel > p,
+  html[data-palette="light"] .leaderboard-heading p,
+  html[data-palette="light"] .leaderboard-status,
+  html[data-palette="light"] .leaderboard-footnote {
+    color: var(--theme-muted) !important;
+  }
+  html[data-palette="light"] .rule-card,
+  html[data-palette="light"] .leaderboard-table th,
+  html[data-palette="light"] .leaderboard-table td {
+    color: var(--theme-ink) !important;
+    background: var(--panel-surface) !important;
+    border-color: var(--theme-border) !important;
+  }
+  html[data-palette="light"] .leaderboard-state {
+    color: #805d25 !important;
+    background: #fbf4e5 !important;
+    border-color: #e7d4ad !important;
+  }
+
+  /* All themes: same treatment for cards, subcards, forms and data tables. */
+  html[data-palette] .quick-facts,
+  html[data-palette] .step-card,
+  html[data-palette] .activity-tile,
+  html[data-palette] .rule-card,
+  html[data-palette] .faq-item,
+  html[data-palette] .date-row,
+  html[data-palette] .privacy-card,
+  html[data-palette] .event-result-card,
+  html[data-palette] .stories-placeholder,
+  html[data-palette] .partner-card,
+  html[data-palette] .update-card,
+  html[data-palette] .status-legend-grid article,
+  html[data-palette] .rules-group,
+  html[data-palette] .activity-review-guide,
+  html[data-palette] .participant-status-legend,
+  html[data-palette] .public-leaderboard,
+  html[data-palette] .registration-card,
+  html[data-palette] .participant-status-card,
+  html[data-palette] .activity-submit-card,
+  html[data-palette] .contact-form-card,
+  html[data-palette] .contact-direct,
+  html[data-palette] .participant-action,
+  html[data-palette] .award-card,
+  html[data-palette] .countdown-shell,
+  html[data-palette] .countdown-unit,
+  html[data-palette] .new-year-countdown__unit {
+    color: var(--theme-ink) !important;
+    background: var(--panel-surface) !important;
+    border-color: var(--theme-border) !important;
+    box-shadow: var(--theme-shadow);
+  }
+  html[data-palette] .fact-item,
+  html[data-palette] .activity-review-steps article,
+  html[data-palette] .status-legend-grid article,
+  html[data-palette] .participant-status-metric,
+  html[data-palette] .participant-action-number,
+  html[data-palette] .challenge-late-period,
+  html[data-palette] .challenge-distance-panel {
+    color: var(--theme-ink) !important;
+    background: var(--panel-subtle) !important;
+    border-color: var(--theme-border) !important;
+  }
+  html[data-palette] .registration-field input,
+  html[data-palette] .registration-field select,
+  html[data-palette] .registration-field textarea,
+  html[data-palette] .contact-field input,
+  html[data-palette] .contact-field textarea,
+  html[data-palette] .activity-submit-form input,
+  html[data-palette] .activity-submit-form select,
+  html[data-palette] .activity-submit-form textarea {
+    color: var(--theme-ink) !important;
+    background: var(--panel-subtle) !important;
+    border-color: var(--theme-border) !important;
+  }
+  html[data-palette] .section-heading h2,
+  html[data-palette] .section-heading h2 *,
+  html[data-palette] .intro-copy h2,
+  html[data-palette] .dates-intro h2,
+  html[data-palette] .countdown-intro h2,
+  html[data-palette] .registration-card h2,
+  html[data-palette] .registration-card h3,
+  html[data-palette] .participant-status-card h2,
+  html[data-palette] .activity-submit-card h2,
+  html[data-palette] .contact-copy h2,
+  html[data-palette] .privacy-section h2,
+  html[data-palette] .step-card h3,
+  html[data-palette] .activity-tile strong,
+  html[data-palette] .rule-card h3,
+  html[data-palette] .faq-item h3,
+  html[data-palette] .date-row h3,
+  html[data-palette] .award-copy h3,
+  html[data-palette] .event-result-card h3,
+  html[data-palette] .update-card h3,
+  html[data-palette] .leaderboard-heading h3 {
+    color: var(--theme-ink) !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  html[data-palette] .section-heading p,
+  html[data-palette] .section-lead,
+  html[data-palette] .intro-copy > p,
+  html[data-palette] .countdown-intro p,
+  html[data-palette] .step-card p,
+  html[data-palette] .activity-tile p,
+  html[data-palette] .rule-card p,
+  html[data-palette] .faq-item p,
+  html[data-palette] .date-row p,
+  html[data-palette] .award-copy p,
+  html[data-palette] .event-result-card p,
+  html[data-palette] .update-card p,
+  html[data-palette] .contact-copy > p,
+  html[data-palette] .privacy-section p,
+  html[data-palette] .registration-check,
+  html[data-palette] .registration-form-status,
+  html[data-palette] .participant-status-note,
+  html[data-palette] .activity-distance-help,
+  html[data-palette] .leaderboard-heading p,
+  html[data-palette] .leaderboard-status,
+  html[data-palette] .leaderboard-footnote {
+    color: var(--theme-muted) !important;
+  }
+  html[data-palette] .section-kicker,
+  html[data-palette] .award-label,
+  html[data-palette] .leaderboard-rank {
+    color: var(--theme-accent) !important;
+  }
+  html[data-palette] .leaderboard-table th,
+  html[data-palette] .leaderboard-table td,
+  html[data-palette] .leaderboard-table-wrap {
+    color: var(--theme-ink) !important;
+    background: var(--panel-subtle) !important;
+    border-color: var(--theme-border) !important;
+  }
+  html[data-palette] .leaderboard-table tbody tr:nth-child(odd) {
+    background: var(--panel-surface) !important;
+  }
+  html[data-palette] .theme-menu,
+  html[data-palette] .theme-menu-option {
+    color: var(--theme-ink);
+    background: var(--panel-surface);
+    border-color: var(--theme-border);
+  }
+  html[data-palette] .theme-menu-option:hover,
+  html[data-palette] .theme-menu-option[aria-pressed="true"] {
+    color: var(--theme-ink);
+    background: var(--panel-subtle);
+    border-color: var(--theme-accent);
+  }
+
+  /* Remove decorative square icon tiles next to section headings. */
+  html[data-palette] .section-kicker::before {
+    content: none !important;
+    display: none !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  html[data-palette] .participant-zone-heading .section-kicker::before,
+  html[data-palette] .participant-zone-heading .section-kicker::after {
+    content: none !important;
+    display: none !important;
+  }
+  html[data-palette] .section-kicker {
+    display: inline-block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  /* Text and borders inside dark-themed callouts remain readable. */
+  html[data-palette="dark"] .rules-section,
+  html[data-palette="midnight"] .rules-section,
+  html[data-palette="forest"] .rules-section,
+  html[data-palette="wine"] .rules-section {
+    color: var(--theme-ink) !important;
+    background: var(--section-alt) !important;
+  }
+  html[data-palette="dark"] .rules-section .section-heading h2,
+  html[data-palette="midnight"] .rules-section .section-heading h2,
+  html[data-palette="forest"] .rules-section .section-heading h2,
+  html[data-palette="wine"] .rules-section .section-heading h2,
+  html[data-palette="dark"] .register-panel h2,
+  html[data-palette="midnight"] .register-panel h2,
+  html[data-palette="forest"] .register-panel h2,
+  html[data-palette="wine"] .register-panel h2 {
+    color: var(--theme-ink) !important;
+  }
+  html[data-palette] .hero-event-card,
+  html[data-palette] .challenge-card-facts,
+  html[data-palette] .challenge-fact {
+    border-color: var(--theme-border);
+  }
+  html[data-palette] .back-to-top {
+    color: var(--theme-ink);
+    background: var(--panel-surface);
+    border-color: var(--theme-border);
+  }
+}
