@@ -10,7 +10,7 @@ const form = document.querySelector("#registration-form");
 if (form) {
   const fieldset = form.querySelector("fieldset");
   const status = document.querySelector("#registration-form-status");
-   const result = document.querySelector("#registration-result");
+  const result = document.querySelector("#registration-result");
 
 
 
@@ -27,7 +27,6 @@ if (form) {
     if (!REGISTRATION_ENABLED || !form.reportValidity()) return;
 
     const values = new FormData(form);
-    const isMinor = false;
     const button = form.querySelector('button[type="submit"]');
     button.disabled = true;
     status.textContent = t("Obrađujemo prijavu…");
@@ -39,10 +38,10 @@ if (form) {
           email: String(values.get("email") || "").trim(),
           city: String(values.get("city") || "").trim(),
           country: String(values.get("country") || "").trim(),
-          is_minor: isMinor,
-          guardian_name: isMinor ? String(values.get("guardian_name") || "").trim() : null,
-          guardian_email: isMinor ? String(values.get("guardian_email") || "").trim() : null,
-          guardian_consent: isMinor && values.get("guardian_consent") === "on",
+          is_minor: false,
+          guardian_name: null,
+          guardian_email: null,
+          guardian_consent: false,
           privacy_consent: values.get("privacy_consent") === "on",
           rules_consent: values.get("rules_consent") === "on"
         }
