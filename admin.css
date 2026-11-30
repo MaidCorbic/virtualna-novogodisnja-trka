@@ -131,3 +131,15 @@
  .admin-heading-actions .button { flex:1 1 140px; }
  .admin-club-input { min-width:115px; }
 }
+
+/* Clear destructive action label for participant records. */
+.action-button.delete-participant {
+  border-color: #e2b8b4;
+  color: #9b302c;
+  background: #fff5f4;
+  font-weight: 850;
+}
+.action-button.delete-participant:hover {
+  border-color: #bd625b;
+  background: #ffedeb;
+}
