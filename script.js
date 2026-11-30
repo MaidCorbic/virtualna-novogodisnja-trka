@@ -500,5 +500,55 @@
     }
   }
 
-  const contactForm=document.querySelector("#contact-form");if(contactForm){const status=document.querySelector("#contact-form-status"),submit=contactForm.querySelector('button[type="submit"]');contactForm.addEventListener("submit",async e=>{e.preventDefault();if(!contactForm.reportValidity())return;if(contactForm.querySelector('[name="_honey"]').value)return;if(submit)submit.disabled=true;if(status){status.className="contact-form-status";status.textContent="Slanje poruke...";}try{const r=await fetch(contactForm.action,{method:"POST",body:new FormData(contactForm),headers:{Accept:"application/json"}}),j=await r.json();if(!r.ok||j.success===false||j.success==="false")throw new Error();contactForm.reset();if(status){status.className="contact-form-status is-success";status.textContent="Poruka je poslana. Hvala na javljanju!";}}catch{if(status){status.className="contact-form-status is-error";status.textContent="Poruku nije bilo moguće poslati. Pokušaj ponovo ili piši direktno na detrix233@gmail.com.";}}finally{if(submit)submit.disabled=false;}});}
+  const contactForm = document.querySelector("#contact-form");
+  if (contactForm) {
+    const status = document.querySelector("#contact-form-status");
+    const submit = contactForm.querySelector('button[type="submit"]');
+    contactForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!contactForm.reportValidity()) return;
+      const honey = contactForm.querySelector('[name="_honey"]');
+      if (honey && honey.value) return;
+      if (submit) submit.disabled = true;
+      if (status) {
+        status.className = "contact-form-status";
+        status.textContent = "Slanje poruke...";
+      }
+      const form = new FormData(contactForm);
+      const payload = {
+        name: String(form.get("name") || "").trim(),
+        email: String(form.get("email") || "").trim(),
+        subject: String(form.get("subject") || "").trim(),
+        message: String(form.get("message") || "").trim(),
+        privacy_consent: form.get("privacy_consent") === "Da",
+        website: String(form.get("_honey") || "")
+      };
+      try {
+        const response = await fetch(contactForm.action, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": "sb_publishable_5n8by1Vhfq3kPkHxKbTDng_A4uxHQ6O"
+          },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || result.ok !== true) {
+          throw new Error(result.error || "Poruku trenutno nije moguće poslati.");
+        }
+        contactForm.reset();
+        if (status) {
+          status.className = "contact-form-status is-success";
+          status.textContent = "Poruka je uspješno zaprimljena. Organizator će ti odgovoriti na navedeni e-mail.";
+        }
+      } catch (error) {
+        if (status) {
+          status.className = "contact-form-status is-error";
+          status.textContent = error.message || "Slanje nije uspjelo. Pokušaj ponovo ili piši na detrix233@gmail.com.";
+        }
+      } finally {
+        if (submit) submit.disabled = false;
+      }
+    });
+  }
 })();
