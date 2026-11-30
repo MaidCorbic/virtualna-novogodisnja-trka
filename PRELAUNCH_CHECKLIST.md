@@ -81,7 +81,7 @@ Rezultati moraju odgovarati očekivanim pravima iz migracija. Ako nešto odstupa
 ## 5. Privatnost, maloljetnici i zaštita od zloupotrebe
 
 - [ ] Potvrditi pravni osnov za svaku svrhu obrade i uskladiti tekst checkboxa za privatnost s tim osnovom; checkbox ne smije predstavljati neodređenu ili prisilnu saglasnost za sve obrade.
-- [x] Dok nezavisna provjera roditelja/staratelja nije implementirana, prijave osoba mlađih od 18 godina odbijaju se i u Edge Function backendu; UI ne prikuplja njihove podatke.
+- [x] Obrazac zahtijeva samopotvrdu 18+, a Edge Function odbija zahtjeve bez nje i zahtjeve označene kao maloljetne. Ovo nije nezavisna provjera dobi i ne sprečava lažnu potvrdu; odlučiti o dodatnoj verifikaciji prije javnog otvaranja.
 - [ ] Ako organizator želi uključiti maloljetnike, implementirati i testirati zaseban postupak verifikacije roditelja/staratelja prije uklanjanja backend zabrane.
 - [ ] Pregledati prijenos podataka vanjskim servisima navedenim u politici privatnosti: Supabase, FormSubmit, Google Fonts, jsDelivr, Open-Meteo, Wikimedia Commons i tztz.ba. Brojač posjeta treće strane uklonjen je kako bi se smanjilo nepotrebno praćenje posjetilaca.
 - [x] Dodana je Edge Function `cleanup-retention` za brisanje dokaza/fotografija 90 dana nakon konačnih rezultata i prijavnih podataka 12 mjeseci nakon završetka događaja.
@@ -102,7 +102,7 @@ Koristiti testnu adresu e-pošte i testnog učesnika; nakon testa obrisati testn
 - [ ] Prazna/nevažeća saglasnost i nepotpuna saglasnost staratelja za maloljetnika su odbijene.
 - [ ] Rate limit registracije: 6. zahtjev s iste IP adrese u satu i 4. zahtjev s istim e-mailom u danu budu odbijeni.
 - [ ] Rate limit aktivnosti: 11. zahtjev s iste IP adrese u satu i 6. zahtjev istog učesnika u danu budu odbijeni.
-- [ ] Prijava maloljetne osobe odbijena je server-side, čak i ako se backend pozove direktno.
+- [ ] Direktan poziv bez `adult_confirmation: true` odbija se server-side; samopotvrda ne provjerava stvarnu dob.
 - [ ] Direktan anon poziv `register_participant` bude odbijen.
 - [ ] Admin login radi; ne-admin nalog nema pristup panelu.
 - [ ] Admin odobri testnog učesnika.
