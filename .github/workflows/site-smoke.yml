@@ -23,7 +23,7 @@ jobs:
         with:
           deno-version: v2.x
       - name: Type-check Supabase Edge Functions
-        run: deno check supabase/functions/register-participant/index.ts supabase/functions/submit-activity/index.ts supabase/functions/cleanup-retention/index.ts
+        run: deno check supabase/functions/register-participant/index.ts supabase/functions/submit-activity/index.ts supabase/functions/cleanup-retention/index.ts supabase/functions/submit-contact-message/index.ts
       - name: Install browser test dependency
         run: npm install --no-save playwright
       - name: Install Chromium
