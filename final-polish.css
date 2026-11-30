@@ -308,3 +308,18 @@ html[data-theme="dark"] .section .is-error { color: #ffb5ad !important; }
   html[data-theme="dark"] .section p,
   html[data-theme="dark"] .section li { color: #fff !important; }
 }
+
+
+/* Club participation statistics use the same responsive rhythm as event totals. */
+.event-results-grid { grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); }
+.club-statistics { max-width: 900px; margin: 22px auto 8px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+.club-statistics h3 { margin: 0 0 12px; color: var(--ink); font-size: 14px; }
+.club-statistics ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.club-statistics li { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px; border:1px solid var(--line); border-radius:9px; background:var(--surface,#fff); color:var(--ink); font-size:12px; }
+.club-statistics li strong { font-weight:800; }
+.club-statistics li span { color:var(--muted); white-space:nowrap; font-size:11px; }
+html[data-theme="dark"] .club-statistics { background:#10243a; border-color:#38516a; }
+html[data-theme="dark"] .club-statistics h3,
+html[data-theme="dark"] .club-statistics li { color:#f3f7fb; }
+html[data-theme="dark"] .club-statistics li { background:#142b43; border-color:#405a73; }
+html[data-theme="dark"] .club-statistics li span { color:#c2cfdd; }
