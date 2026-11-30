@@ -465,3 +465,241 @@ html[data-palette="wine"] .site-header .language-picker select { background:#3a2
  #glavna-navigacija .nav-tools>button{flex-basis:27px;width:27px;min-width:27px}
  #glavna-navigacija .language-picker select{width:46px;min-width:46px}
 }
+
+
+/* ==========================================================
+   COMPLETE DESKTOP THEME COVERAGE
+   Every page section and nested surface follows the selected
+   palette. Deliberately scoped above 700px: phone styles stay
+   exactly as they were.
+   ========================================================== */
+@media (min-width: 701px) {
+  html[data-palette="light"] {
+    --page-surface: #f2f5f9;
+    --section-surface: #f7f9fc;
+    --section-alt: #edf2f7;
+    --panel-surface: #ffffff;
+    --panel-subtle: #f5f8fb;
+    --panel-deep: #e9eff5;
+    --theme-ink: #1b2d43;
+    --theme-muted: #53677d;
+    --theme-border: #d8e2ec;
+    --theme-accent: #b88a43;
+    --theme-link: #28577f;
+  }
+  html[data-palette="dark"] {
+    --page-surface: #0b1726;
+    --section-surface: #0e1d2e;
+    --section-alt: #102238;
+    --panel-surface: #14263b;
+    --panel-subtle: #192d43;
+    --panel-deep: #20364d;
+    --theme-ink: #e4edf6;
+    --theme-muted: #b6c5d5;
+    --theme-border: #30465f;
+    --theme-accent: #e8c477;
+    --theme-link: #a9cbed;
+  }
+  html[data-palette="midnight"] {
+    --page-surface: #071426;
+    --section-surface: #0a1b30;
+    --section-alt: #0d2139;
+    --panel-surface: #122943;
+    --panel-subtle: #18334f;
+    --panel-deep: #20405f;
+    --theme-ink: #e4eef9;
+    --theme-muted: #b5c8dc;
+    --theme-border: #304d6b;
+    --theme-accent: #9bc5f3;
+    --theme-link: #acd2fa;
+  }
+  html[data-palette="forest"] {
+    --page-surface: #091a16;
+    --section-surface: #0c211c;
+    --section-alt: #102820;
+    --panel-surface: #153129;
+    --panel-subtle: #1a3b31;
+    --panel-deep: #24483b;
+    --theme-ink: #e3f1e8;
+    --theme-muted: #b8d0c1;
+    --theme-border: #355448;
+    --theme-accent: #9bd5ae;
+    --theme-link: #a8dfba;
+  }
+  html[data-palette="wine"] {
+    --page-surface: #180f19;
+    --section-surface: #211522;
+    --section-alt: #281a2a;
+    --panel-surface: #302032;
+    --panel-subtle: #39273a;
+    --panel-deep: #493249;
+    --theme-ink: #f4eaf1;
+    --theme-muted: #d5bdce;
+    --theme-border: #594158;
+    --theme-accent: #e9afc4;
+    --theme-link: #f0bcd0;
+  }
+
+  html[data-palette] body { color: var(--theme-ink); background-color: var(--page-surface); }
+  html[data-palette] main > section:not(.hero) {
+    color: var(--theme-ink);
+    background-color: var(--section-surface) !important;
+    border-color: var(--theme-border);
+  }
+  html[data-palette] main > section:nth-of-type(even):not(.hero) {
+    background-color: var(--section-alt) !important;
+  }
+  html[data-palette] .new-year-countdown__panel,
+  html[data-palette] .countdown-shell,
+  html[data-palette] .quick-facts,
+  html[data-palette] .rules-group,
+  html[data-palette] .activity-review-guide,
+  html[data-palette] .participant-status-legend,
+  html[data-palette] .public-leaderboard,
+  html[data-palette] .participant-panel,
+  html[data-palette] .participant-zone-heading,
+  html[data-palette] .registration-card,
+  html[data-palette] .participant-status-card,
+  html[data-palette] .activity-submit-card,
+  html[data-palette] .contact-form-card,
+  html[data-palette] .contact-direct,
+  html[data-palette] .privacy-card,
+  html[data-palette] .stories-placeholder,
+  html[data-palette] .partner-card,
+  html[data-palette] .event-result-card,
+  html[data-palette] .update-card,
+  html[data-palette] .step-card,
+  html[data-palette] .activity-tile,
+  html[data-palette] .rule-card,
+  html[data-palette] .award-card,
+  html[data-palette] .faq-item,
+  html[data-palette] .date-row,
+  html[data-palette] .participant-action,
+  html[data-palette] .status-legend-grid article,
+  html[data-palette] .activity-review-steps article,
+  html[data-palette] .participant-status-metric {
+    color: var(--theme-ink) !important;
+    background-color: var(--panel-surface) !important;
+    border-color: var(--theme-border) !important;
+  }
+  html[data-palette] .quick-facts .fact-item,
+  html[data-palette] .participant-action-number,
+  html[data-palette] .countdown-unit,
+  html[data-palette] .new-year-countdown__unit,
+  html[data-palette] .participant-status-metric,
+  html[data-palette] .status-legend-grid article,
+  html[data-palette] .activity-review-steps article {
+    background-color: var(--panel-subtle) !important;
+    border-color: var(--theme-border) !important;
+  }
+  html[data-palette] .registration-field input,
+  html[data-palette] .registration-field select,
+  html[data-palette] .registration-field textarea,
+  html[data-palette] .contact-field input,
+  html[data-palette] .contact-field textarea,
+  html[data-palette] .activity-submit-form input,
+  html[data-palette] .activity-submit-form select,
+  html[data-palette] .activity-submit-form textarea,
+  html[data-palette] .language-picker select {
+    color: var(--theme-ink) !important;
+    background-color: var(--panel-subtle) !important;
+    border-color: var(--theme-border) !important;
+  }
+  html[data-palette] .section-heading h2,
+  html[data-palette] .section-heading h2 *,
+  html[data-palette] .section-heading p,
+  html[data-palette] .section-lead,
+  html[data-palette] .countdown-intro h2,
+  html[data-palette] .countdown-intro p,
+  html[data-palette] .registration-card h2,
+  html[data-palette] .registration-card h3,
+  html[data-palette] .participant-status-card h2,
+  html[data-palette] .activity-submit-card h2,
+  html[data-palette] .contact-copy h2,
+  html[data-palette] .contact-copy > p,
+  html[data-palette] .privacy-section h2,
+  html[data-palette] .privacy-section p,
+  html[data-palette] .step-card h3,
+  html[data-palette] .activity-tile h3,
+  html[data-palette] .rule-card h3,
+  html[data-palette] .award-card h3,
+  html[data-palette] .faq-item h3,
+  html[data-palette] .date-row h3,
+  html[data-palette] .event-result-card h3,
+  html[data-palette] .update-card h3,
+  html[data-palette] .participant-action > strong {
+    color: var(--theme-ink) !important;
+  }
+  html[data-palette] .step-card p,
+  html[data-palette] .activity-tile p,
+  html[data-palette] .rule-card p,
+  html[data-palette] .award-card p,
+  html[data-palette] .faq-item p,
+  html[data-palette] .date-row p,
+  html[data-palette] .event-result-card p,
+  html[data-palette] .update-card p,
+  html[data-palette] .fact-item small,
+  html[data-palette] .registration-check,
+  html[data-palette] .registration-form-status,
+  html[data-palette] .participant-status-note,
+  html[data-palette] .activity-distance-help,
+  html[data-palette] .contact-consent,
+  html[data-palette] .contact-assurance,
+  html[data-palette] .privacy-note,
+  html[data-palette] .status-privacy-note {
+    color: var(--theme-muted) !important;
+  }
+  html[data-palette] main a:not(.button):not(.nav-cta),
+  html[data-palette] .stories-link,
+  html[data-palette] .contact-direct a {
+    color: var(--theme-link);
+  }
+  html[data-palette] .section-kicker,
+  html[data-palette] .award-label,
+  html[data-palette] .participant-zone-heading .section-kicker {
+    color: var(--theme-accent);
+  }
+  html[data-palette] .site-footer,
+  html[data-palette] .footer-main,
+  html[data-palette] .footer-winter-scene {
+    color: var(--theme-ink);
+    background-color: var(--page-surface) !important;
+    border-color: var(--theme-border);
+  }
+  html[data-palette] .theme-menu {
+    color: var(--theme-ink);
+    background-color: var(--panel-surface);
+    border-color: var(--theme-border);
+  }
+  html[data-palette] .theme-menu-option { color: var(--theme-ink); }
+  html[data-palette] .theme-menu-option:hover,
+  html[data-palette] .theme-menu-option[aria-pressed="true"] {
+    color: var(--theme-ink);
+    background-color: var(--panel-subtle);
+    border-color: var(--theme-border);
+  }
+  html[data-palette] .ny-progress { background-color: var(--panel-deep); }
+  html[data-palette] .registration-field input::placeholder,
+  html[data-palette] .registration-field textarea::placeholder,
+  html[data-palette] .contact-field input::placeholder,
+  html[data-palette] .contact-field textarea::placeholder {
+    color: var(--theme-muted);
+    opacity: .85;
+  }
+  html[data-palette] .registration-field input:focus,
+  html[data-palette] .registration-field select:focus,
+  html[data-palette] .registration-field textarea:focus,
+  html[data-palette] .contact-field input:focus,
+  html[data-palette] .contact-field textarea:focus {
+    outline-color: var(--theme-accent);
+    border-color: var(--theme-accent) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-accent) 22%, transparent);
+  }
+
+  /* Keep the photographic hero intact, but tint its overlay to match the palette. */
+  html[data-palette="light"] .hero-shade { background: linear-gradient(90deg,rgba(7,22,40,.88),rgba(7,22,40,.62) 52%,rgba(7,22,40,.2)); }
+  html[data-palette="dark"] .hero-shade { background: linear-gradient(90deg,rgba(5,14,26,.96),rgba(8,24,42,.78) 52%,rgba(8,24,42,.32)); }
+  html[data-palette="midnight"] .hero-shade { background: linear-gradient(90deg,rgba(3,15,32,.96),rgba(7,27,51,.78) 52%,rgba(7,27,51,.34)); }
+  html[data-palette="forest"] .hero-shade { background: linear-gradient(90deg,rgba(5,25,22,.96),rgba(8,34,29,.8) 52%,rgba(8,24,45,.32)); }
+  html[data-palette="wine"] .hero-shade { background: linear-gradient(90deg,rgba(28,13,28,.96),rgba(44,22,42,.8) 52%,rgba(44,22,42,.34)); }
+}
