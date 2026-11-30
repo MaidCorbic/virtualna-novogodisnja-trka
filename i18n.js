@@ -692,9 +692,9 @@
     const ogTitle = document.querySelector('meta[property="og:title"]'); if(ogTitle) ogTitle.content = document.title;
     const ogDescription = document.querySelector('meta[property="og:description"]'); if(ogDescription) ogDescription.content = description;
     if(selector) selector.setAttribute("aria-label",selected==="en"?"Choose language":selected==="de"?"Sprache wählen":"Odaberi jezik");
-    const labels = selected === "en" ? {theme:"Theme",dark:"Switch to dark theme",light:"Switch to light theme",menu:"Main navigation",countdown:"Countdown to registration opening"} : selected === "de" ? {theme:"Darstellung",dark:"Dunkles Design aktivieren",light:"Helles Design aktivieren",menu:"Hauptnavigation",countdown:"Countdown bis zum Anmeldestart"} : {theme:"Tema",dark:"Uključi tamnu temu",light:"Uključi svijetlu temu",menu:"Glavna navigacija",countdown:"Odbrojavanje do otvaranja prijava"};
+    const labels = selected === "en" ? {theme:"Theme",dark:"Choose a theme",light:"Choose a theme",menu:"Main navigation",countdown:"Countdown to registration opening"} : selected === "de" ? {theme:"Design",dark:"Design auswählen",light:"Design auswählen",menu:"Hauptnavigation",countdown:"Countdown bis zum Anmeldestart"} : {theme:"Tema",dark:"Odaberi temu",light:"Odaberi temu",menu:"Glavna navigacija",countdown:"Odbrojavanje do otvaranja prijava"};
     const isDark = root.dataset.theme === "dark";
-    if (themeButton) { themeButton.setAttribute("aria-label", isDark ? labels.light : labels.dark); const t=themeButton.querySelector(".theme-label"); if(t)t.textContent=labels.theme; }
+    if (themeButton) { themeButton.setAttribute("aria-label", labels.dark); const t=themeButton.querySelector(".theme-label"); if(t)t.textContent=labels.theme; }
     const nav = document.querySelector("#glavna-navigacija"); if(nav) nav.setAttribute("aria-label",labels.menu);
     const countdown = document.querySelector(".registration-countdown"); if(countdown) countdown.setAttribute("aria-label",labels.countdown);
 
@@ -727,17 +727,92 @@
   if(selector) { selector.addEventListener("change",()=>{try{localStorage.setItem("race-language",selector.value)}catch{}}); }
   applyLanguage(savedLang);
 
-  function setTheme(dark) {
+  const themeChoices = [
+    { id: "light", bs: "Svijetla", en: "Light", de: "Hell", icon: "☀" },
+    { id: "dark", bs: "Tamna", en: "Dark", de: "Dunkel", icon: "☾" },
+    { id: "midnight", bs: "Ponoćno plava", en: "Midnight blue", de: "Mitternachtsblau", icon: "✦" },
+    { id: "forest", bs: "Šumska zelena", en: "Forest green", de: "Waldgrün", icon: "❋" },
+    { id: "wine", bs: "Bordo elegant", en: "Burgundy", de: "Bordeaux", icon: "◆" }
+  ];
+  const themeMenu = document.createElement("div");
+  themeMenu.className = "theme-menu";
+  themeMenu.id = "theme-menu";
+  themeMenu.setAttribute("role", "group");
+  themeMenu.setAttribute("aria-label", "Odabir teme");
+  themeMenu.hidden = true;
+  if (themeButton) {
+    themeButton.setAttribute("aria-haspopup", "true");
+    themeButton.setAttribute("aria-controls", "theme-menu");
+    themeButton.setAttribute("aria-expanded", "false");
+    themeButton.parentElement.append(themeMenu);
+  }
+  function renderThemeMenu() {
+    const lang = root.lang === "en" || root.lang === "de" ? root.lang : "bs";
+    themeMenu.replaceChildren();
+    themeChoices.forEach((choice) => {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = "theme-menu-option";
+      item.dataset.themeChoice = choice.id;
+      item.setAttribute("aria-pressed", String((root.dataset.palette || "light") === choice.id));
+      const mark = document.createElement("span");
+      mark.className = "theme-menu-swatch theme-menu-swatch-" + choice.id;
+      mark.setAttribute("aria-hidden", "true");
+      const name = document.createElement("span");
+      name.textContent = choice[lang];
+      const selected = document.createElement("span");
+      selected.className = "theme-menu-check";
+      selected.textContent = (root.dataset.palette || "light") === choice.id ? "✓" : "";
+      selected.setAttribute("aria-hidden", "true");
+      item.append(mark, name, selected);
+      item.addEventListener("click", () => {
+        setTheme(choice.id);
+        closeThemeMenu();
+        themeButton?.focus();
+      });
+      themeMenu.append(item);
+    });
+  }
+  function closeThemeMenu() {
+    themeMenu.hidden = true;
+    themeButton?.setAttribute("aria-expanded", "false");
+  }
+  function setTheme(theme) {
+    const selectedTheme = themeChoices.some((choice) => choice.id === theme) ? theme : "light";
+    const dark = selectedTheme !== "light";
     root.dataset.theme = dark ? "dark" : "light";
-    if(themeButton) {
-      themeButton.setAttribute("aria-pressed",String(dark));
-      const icon=themeButton.querySelector(".theme-icon"); if(icon) icon.textContent=dark?"☀":"☾";
+    root.dataset.palette = selectedTheme;
+    if (themeButton) {
+      themeButton.setAttribute("aria-pressed", String(dark));
+      const icon = themeButton.querySelector(".theme-icon");
+      if (icon) icon.textContent = selectedTheme === "light" ? "☾" : selectedTheme === "forest" ? "❋" : selectedTheme === "wine" ? "◆" : "☀";
     }
-    try { localStorage.setItem("race-theme",dark?"dark":"light"); } catch {}
+    try { localStorage.setItem("race-theme", selectedTheme); } catch {}
+    renderThemeMenu();
     applyLanguage(selector ? selector.value : "bs");
   }
-  let initialDark=false;
-  try { initialDark=localStorage.getItem("race-theme")==="dark"; } catch {}
-  setTheme(initialDark);
-  if(themeButton) themeButton.addEventListener("click",()=>setTheme(root.dataset.theme!=="dark"));
+  let initialTheme = "light";
+  try { initialTheme = localStorage.getItem("race-theme") || "light"; } catch {}
+  setTheme(initialTheme);
+  if (themeButton) {
+    themeButton.addEventListener("click", () => {
+      const open = themeButton.getAttribute("aria-expanded") === "true";
+      if (open) closeThemeMenu();
+      else {
+        renderThemeMenu();
+        themeMenu.hidden = false;
+        themeButton.setAttribute("aria-expanded", "true");
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (!themeMenu.contains(event.target) && !themeButton.contains(event.target)) closeThemeMenu();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !themeMenu.hidden) {
+        closeThemeMenu();
+        themeButton.focus();
+      }
+    });
+    window.addEventListener("race-language-change", renderThemeMenu);
+  }
 })();
