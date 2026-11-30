@@ -41,7 +41,7 @@ U Supabase Dashboardu provjeriti:
 - [x] `consume_registration_rate_limit` i `consume_activity_submission_rate_limit` izvršivi su samo od `service_role` (provjereno SQL privilegijama).
 - [x] Migracije `202611300002_activity_submission_rate_limits.sql` i `202611300003_index_activity_reviewed_by.sql` su primijenjene.
 - [x] Edge Function `submit-activity` je aktivna, verzija 7, s ograničenjem od 10 zahtjeva/IP/sat i 5 zahtjeva/učesnik/dan.
-- [ ] `get_public_event_stats` i `get_public_country_stats` vraćaju samo agregate.
+- [x] `get_public_event_stats` i `get_public_country_stats` vraćaju samo agregate (SQL poziv provjeren; trenutno 0 učesnika i 0 km, bez podataka o pojedincima).
 - Napomena: sigurnosni savjetnik označava javno izvršive `SECURITY DEFINER` RPC funkcije. Njihova prava su namjerna u trenutnom dizajnu (javni agregati, status uz kod+token i provjera admina); ne ukidati ih bez zamjenske implementacije.
 - [ ] Edge Function secrets sadrže `SUPABASE_URL` i `SUPABASE_SERVICE_ROLE_KEY`. Trenutna implementacija koristi HMAC sažetak izveden iz service-role ključa i ne zahtijeva zaseban `REGISTRATION_RATE_LIMIT_SECRET`. Nikakve tajne ne slati u chat niti commitati.
 - [x] Edge Functions `register-participant`, `submit-activity` i `cleanup-retention` su aktivne; prve dvije imaju Verify JWT isključen jer same provode kontrolu izvora/tokena, a cleanup funkcija koristi zaseban `CRON_SECRET`.
