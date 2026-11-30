@@ -252,8 +252,16 @@ function renderActivities() {
     tr.append(cell(new Intl.NumberFormat("bs-BA", { maximumFractionDigits: 2 }).format(Number(activity.distance_km)) + " km"));
 
     const proofCell = document.createElement("td");
-    const proofButton = actionButton("Pripremi link dokaza", "", () => createProofLink(activity, proofCell, proofButton));
-    proofCell.append(proofButton);
+    const proofSlot = element("div", "proof-slot");
+    const proofButton = actionButton("Pripremi link dokaza", "", () => createStorageLink(activity.proof_object_path, proofSlot, proofButton, "Otvori dokaz (5 min)"));
+    proofSlot.append(proofButton);
+    proofCell.append(proofSlot);
+    if (activity.photo_object_path) {
+      const photoSlot = element("div", "proof-slot");
+      const photoButton = actionButton("Pripremi link fotografije", "secondary", () => createStorageLink(activity.photo_object_path, photoSlot, photoButton, "Otvori fotografiju (5 min)"));
+      photoSlot.append(photoButton);
+      proofCell.append(photoSlot);
+    }
     tr.append(proofCell);
 
     const review = document.createElement("div");
