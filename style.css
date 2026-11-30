@@ -11464,3 +11464,16 @@ html[data-theme="dark"] .runner-gift-message small { color: #bfccd9; }
   .runner-gift-message { animation: none; }
 }
 
+
+
+/* Keep the direct email card on the same left edge and width as social links. */
+.contact-copy > .contact-direct,
+.contact-copy > .contact-social-links {
+  width: 100%;
+  max-width: 370px;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+.contact-copy > .contact-direct {
+  align-self: flex-start;
+}
