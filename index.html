@@ -46,6 +46,7 @@
   <link rel="stylesheet" href="./editorial-footer-polish.css?v=20261129-01">
   <link rel="stylesheet" href="./leaderboard.css?v=20261130-01">
   <link rel="stylesheet" href="./theme-system.css?v=20261130-12">
+  <link rel="stylesheet" href="./final-polish.css?v=20261130-01">
 </head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -83,7 +84,7 @@
         <a href="#kontakt">Kontakt</a>
         <a class="nav-workflow nav-workflow-activity" href="#dostava-aktivnosti">Pošalji aktivnost</a>
         <a class="nav-workflow nav-workflow-status" href="#provjera-statusa">Provjeri prijavu</a>
-        <a class="nav-cta" href="#registracijski-obrazac">Prijava <span aria-hidden="true">↗</span></a>
+        <a class="nav-cta" href="#registracijski-obrazac">Prijava</a>
         <a class="nav-admin" href="./admin.html" aria-label="Administratorska prijava">Admin</a>
         <div class="nav-tools" aria-label="Postavke prikaza">
           <button class="snow-toggle" type="button" id="snow-toggle" aria-label="Isključi snijeg" aria-pressed="true"><span class="snow-toggle-icon" aria-hidden="true">❄</span><span id="snow-toggle-label">Snijeg: uključen</span></button>
@@ -256,25 +257,21 @@
         <div class="steps-grid">
           <article class="step-card">
             <div class="step-number" aria-hidden="true">01</div>
-            <div class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="7" width="26" height="34" rx="4"/><path d="M18 7.5h12M18 19h12M18 26h8M18 33h12"/></svg></div>
             <h3>Prijavi se</h3>
             <p>Popuni online prijavu tokom perioda registracije i sačuvaj potvrdu prijave.</p>
           </article>
           <article class="step-card">
             <div class="step-number" aria-hidden="true">02</div>
-            <div class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 31c6-12 11-12 16 0s10 12 16 0"/><path d="M9 19h30M15 12l-6 7 6 7M33 12l6 7-6 7"/></svg></div>
             <h3>Pokreni se</h3>
             <p>Odaberi trčanje, hodanje, biciklizam, plivanje ili drugu prihvatljivu aktivnost.</p>
           </article>
           <article class="step-card">
             <div class="step-number" aria-hidden="true">03</div>
-            <div class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 36h30M13 31l7-8 6 4 10-14"/><path d="M29 13h7v7"/></svg></div>
             <h3>Skupi 4 kilometra</h3>
             <p>Minimum možeš ostvariti jednom aktivnošću ili zbirom više aktivnosti u svom roku.</p>
           </article>
           <article class="step-card">
             <div class="step-number" aria-hidden="true">04</div>
-            <div class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l5 10 11 2-8 8 2 12-10-5-10 5 2-12-8-8 11-2z"/></svg></div>
             <h3>Pošalji dokaz</h3>
             <p>Dostavi vjerodostojan dokaz aktivnosti i ostvari pravo na digitalnu medalju i diplomu.</p>
           </article>
@@ -291,7 +288,7 @@
     </section>
 <section class="activities-section activities-premium section wrap" id="aktivnosti">
       <div class="section-heading activity-heading-premium">
-        <div class="section-kicker">TVOJ IZBOR</div>
+        <div class="section-kicker">6 NAČINA UČEŠĆA</div>
         <h2>Pokret nema samo jedan oblik.</h2>
         <p>Odaberi način sudjelovanja koji ti najviše odgovara. Svaka aktivnost mora omogućiti jasno i vjerodostojno dokazivanje pređene udaljenosti od najmanje 4 km.</p>
       </div>
@@ -641,13 +638,13 @@
         <div class="privacy-grid">
           <article class="privacy-card"><span>01</span><h3>Ko je odgovoran za podatke?</h3><p>Organizator događaja je Maid Čorbić. Za potrebe ove trke obrađuju se samo podaci koji su potrebni za prijavu, komunikaciju s učesnicima, provjeru rezultata i dodjelu digitalnih priznanja.</p></article>
           <article class="privacy-card"><span>02</span><h3>Koji podaci se mogu prikupljati?</h3><p>Podaci mogu uključivati ime i prezime, e-mail adresu, državu ili mjesto, broj navršenih godina i potvrdu punoljetnosti, podatke o aktivnosti i dokaz udaljenosti. Učesnik može dobrovoljno priložiti i svoju fotografiju uz aktivnost; fotografija nije obavezna. Prijave su trenutno ograničene na punoljetne osobe; podaci maloljetnika i roditelja/staratelja se ne prikupljaju.</p></article>
-          <article class="privacy-card"><span>03</span><h3>Zašto se podaci koriste?</h3><p>Podaci se koriste isključivo za administraciju događaja: obradu prijave, slanje važnih obavještenja, provjeru ispunjenja uslova, rješavanje eventualnih pitanja i izradu personalizovane digitalne diplome. Ne prodaju se niti koriste za slanje nepovezanih marketinških poruka.</p></article>
+          <article class="privacy-card"><span>03</span><h3>U koje svrhe se podaci obrađuju?</h3><p>Podaci se obrađuju samo u mjeri potrebnoj za vođenje događaja: zaprimanje i administraciju prijave, slanje važnih obavještenja, provjeru aktivnosti i rezultata, odgovaranje na upite i izradu digitalnog priznanja. Podaci se ne prodaju niti koriste za nepovezane marketinške poruke.</p></article>
           <article class="privacy-card"><span>04</span><h3>Ko može pristupiti podacima?</h3><p>Pristup podacima ima organizator. Za registraciju, provjeru statusa, statistiku i privatnu pohranu dokaza koristi se Supabase; FormSubmit dostavlja poruke iz kontakt-forme na e-mail organizatora. Supabase projekat je trenutno smješten u regiji eu-west-1 (Irska). Stranica dodatno učitava fontove preko Google Fonts, JavaScript biblioteku preko jsDelivr, vremenske podatke preko Open-Meteo, slike s Wikimedia Commons i tztz.ba. Pri učitavanju vanjskih resursa njihovi pružaoci mogu primiti IP adresu, podatke o pregledniku/uređaju i tehničke podatke zahtjeva. Podaci koje uneseš u prijavu, provjeru statusa ili kontakt-formu šalju se odgovarajućem pružaocu samo radi navedene funkcije. Ovi vanjski pružaoci obrađuju podatke prema svojim pravilima privatnosti. U javnom poretku, za odobrene učesnike s odobrenim kilometrima, prikazuju se učesnički kod, država, broj navršenih godina i ukupni odobreni kilometri. Ime i prezime, e-mail adresa, mjesto, datum rođenja, pristupni tokeni i dokazi aktivnosti ne prikazuju se javno.</p></article>
           <article class="privacy-card"><span>05</span><h3>Koliko dugo se čuvaju?</h3><p>Takmičenje se završava 15.01.2027. u 23:59 po vremenu u Bosni i Hercegovini. Prijavni podaci čuvaju se 12 mjeseci nakon završetka događaja. Dokazi aktivnosti i dobrovoljne fotografije uz aktivnost čuvaju se 90 dana nakon stvarne objave konačnih rezultata, koja je planirana odmah nakon završetka takmičenja. Podaci iz kontakt-upita čuvaju se 12 mjeseci od posljednje komunikacije. Po isteku navedenih rokova podaci se brišu ili anonimiziraju, osim ako je duže čuvanje nužno zbog zakonske obaveze ili radi uspostavljanja, ostvarivanja ili odbrane pravnih zahtjeva. Zahtjev za brisanje može se uputiti organizatoru, uz uvažavanje primjenjivih zakonskih obaveza i izuzetaka.</p></article>
           <article class="privacy-card"><span>06</span><h3>Tvoja prava i pitanja</h3><p>Možeš zatražiti pristup svojim podacima, ispravku, brisanje ili ograničenje obrade, kao i ostvariti pravo na prenosivost i prigovor kada su za to ispunjeni zakonski uslovi.</p><p>Možeš se obratiti i <a href="https://azlp.ba/" target="_blank" rel="noopener">Agenciji za zaštitu ličnih podataka u BiH</a> ili nadležnom sudu. Za pitanja i ostvarivanje prava obrati se organizatoru na <a href="mailto:detrix233@gmail.com">detrix233@gmail.com</a>.</p></article>
           <article class="privacy-card"><span>07</span><h3>Pravni osnov i maloljetnici</h3><p>Pravni osnov mora biti utvrđen zasebno za svaku svrhu obrade i jasno naveden prije aktiviranja registracije. Saglasnost se neće koristiti kao univerzalni osnov za obradu koja je nužna za organizaciju događaja. Saglasnost za javnu objavu fotografija ili ličnih priča tražit će se odvojeno i nije uslov za učešće. Učešće osoba mlađih od 18 godina trenutno nije omogućeno jer sistem još ne provodi nezavisnu provjeru identiteta i saglasnosti roditelja/staratelja. Prijave maloljetnika neće biti prihvaćene samo na osnovu checkbox potvrde.</p></article>
         </div>
-        <p class="privacy-note"><strong>Status dokumenta: OBJAVLJENO · INFORMATIVNA VERZIJA 1.0 · 30.11.2026.</strong> Politika privatnosti objavljena je radi transparentnog informisanja učesnika. Obuhvata organizatora, vrste podataka, svrhe obrade, tehničke pružaoce usluga, kontakt za ostvarivanje prava i rokove čuvanja. Fotografija učesnika uz aktivnost je dobrovoljna, nije uslov za učešće i čuva se privatno uz dokaz aktivnosti. U javnom poretku prikazuju se samo učesnički kod, država, broj navršenih godina i odobreni kilometri; ostali registracijski i kontaktni podaci ostaju privatni. Objavljivanje ne predstavlja potvrdu pravne valjanosti niti zamjenjuje stručnu pravnu provjeru. Dokazi aktivnosti i dobrovoljne fotografije čuvaju se u privatnom spremištu i nisu javno dostupni.</p>
+        <p class="privacy-note"><strong>Status dokumenta: OBJAVLJENO · INFORMATIVNA VERZIJA 1.1 · 30.11.2026.</strong> Politika privatnosti objavljena je radi transparentnog informisanja učesnika. Obuhvata organizatora, vrste podataka, svrhe obrade, tehničke pružaoce usluga, kontakt za ostvarivanje prava i rokove čuvanja. Fotografija učesnika uz aktivnost je dobrovoljna, nije uslov za učešće i čuva se privatno uz dokaz aktivnosti. U javnom poretku prikazuju se samo učesnički kod, država, broj navršenih godina i odobreni kilometri; ostali registracijski i kontaktni podaci ostaju privatni. Objavljivanje ne predstavlja potvrdu pravne valjanosti niti zamjenjuje stručnu pravnu provjeru. Dokazi aktivnosti i dobrovoljne fotografije čuvaju se u privatnom spremištu i nisu javno dostupni.</p>
       </div>
     </section>
   </main>
