@@ -91,11 +91,14 @@
         <a class="nav-workflow nav-workflow-status" href="#provjera-statusa">Provjeri prijavu</a>
         <a class="nav-cta" href="#registracijski-obrazac">Prijava</a>
         <div class="nav-radio">
-          <button class="nav-radio-toggle" type="button" id="nav-radio-toggle" aria-expanded="false" aria-controls="nav-radio-panel">TNT Radio Tuzla <span aria-hidden="true">▶</span></button>
+          <button class="nav-radio-toggle" type="button" id="nav-radio-toggle" aria-expanded="false" aria-controls="nav-radio-panel">Radio Tuzla <span aria-hidden="true">▶</span></button>
           <div class="nav-radio-panel" id="nav-radio-panel" hidden>
-            <strong>TNT RADIO TUZLA · 91.2 FM · UŽIVO</strong>
-            <iframe src="https://tntradio.ba/tnt-tuzla/" title="TNT Radio Tuzla – službeni player" loading="lazy" allow="autoplay" referrerpolicy="strict-origin-when-cross-origin" style="display:block;width:100%;height:280px;border:0;border-radius:12px;background:#fff"></iframe>
-            <p class="nav-radio-status" role="status" aria-live="polite">Službeni player TNT Radija Tuzla. Dodirni Play u playeru za slušanje.</p>
+            <strong>RADIO TUZLA · RTV7 · UŽIVO</strong>
+            <audio id="radio-tuzla-audio" controls preload="none" playsinline aria-label="Radio Tuzla – glavni program">
+              Tvoj preglednik ne podržava audio reprodukciju.
+            </audio>
+            <p class="nav-radio-status" id="radio-tuzla-status" role="status" aria-live="polite">Glavni program Radio Tuzle iz Tuzle. Otvori player i pritisni Play.</p>
+            <a href="https://www.radiotuzla.ba/" target="_blank" rel="noopener noreferrer">Zvanična stranica Radio Tuzle</a>
           </div>
         </div>
         <a class="nav-admin" href="./admin.html" aria-label="Administratorska prijava">Admin</a>
@@ -747,7 +750,8 @@
   </footer>
 
 
-  <script src="./script.js?v=20261130-14" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js" defer></script>
+  <script src="./script.js?v=20261130-15" defer></script>
   <script src="./site-meta.js?v=20261130-01" defer></script>
   <script src="./i18n.js?v=20261130-07" defer></script>
   <script src="./new-year-progress.js?v=20261129-03" defer></script>
