@@ -138,6 +138,7 @@ if (form) {
       giftMessageLabel.className = "runner-gift-message-label";
       giftMessageLabel.textContent = t("TVOJA JEDINSTVENA MOTIVACIONA PORUKA");
       const giftQuote = document.createElement("blockquote");
+      giftQuote.tabIndex = -1;
       giftQuote.textContent = registration.motivation_message || t("Svaki kilometar počinje jednim hrabrim korakom. Nastavi svojim tempom!");
       const giftSignature = document.createElement("small");
       giftSignature.textContent = t("VIRTUALNA NOVOGODIŠNJA TRKA · 2026/2027");
