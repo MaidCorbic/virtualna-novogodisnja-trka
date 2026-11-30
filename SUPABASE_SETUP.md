@@ -57,7 +57,7 @@ U Supabase otvori **Project Settings → API** (ili **Connect**, zavisno od prik
 - Project URL;
 - anon/public/publishable key.
 
-Ove dvije vrijednosti su nam potrebne za povezivanje javne stranice. Pošalji ih ovdje kada projekat bude kreiran. To nisu administratorske tajne, ali ih svejedno nemoj lijepiti u javne objave.
+Ove dvije vrijednosti su nam potrebne za povezivanje javne stranice. U ovom projektu su vrijednosti već povezane u `supabase-client.js`. Ako ikada promijeniš Supabase projekat, ažuriraj samo Project URL i publishable/anon key u toj datoteci. Ne šalji ključeve u chat, a service-role ključ nikada ne stavljaj u frontend.
 
 **Nikada ne šalji niti stavljaj u frontend:**
 - `service_role` key;
@@ -79,11 +79,11 @@ Funkcija `cleanup-retention` uklanja dokaze i opcionalne fotografije 90 dana nak
 2. U Edge Function secrets postavi:
    - `CRON_SECRET`: nasumičan tajni niz od najmanje 32 bajta.
    - `EVENT_END_AT`: stvarni završetak događaja u ISO 8601 UTC formatu. Prema objavljenom roku, takmičenje završava 15.01.2027. u 23:59:59 po vremenu u BiH, što odgovara `2027-01-15T22:59:59Z`.
-   - `RESULTS_PUBLISHED_AT`: stvarni datum i vrijeme objave konačnih rezultata u ISO 8601 UTC formatu. Plan je objaviti konačni poredak odmah nakon završetka takmičenja 15.01.2027.; ovu vrijednost unesi tek kada rezultati zaista budu objavljeni (ne postavljaj je unaprijed). Vrijednost mora biti jednaka ili kasnija od `EVENT_END_AT`.
+   - `RESULTS_PUBLISHED_AT`: ostavi nepostavljenim do stvarne objave konačnih rezultata. Nakon objave unesi tačan datum i vrijeme u ISO 8601 UTC formatu; vrijednost mora biti jednaka ili kasnija od `EVENT_END_AT`.
 3. U Supabase Cron ili pouzdanom vanjskom scheduleru podesi dnevni POST poziv na `https://cuuroeapokapqdxclxku.supabase.co/functions/v1/cleanup-retention` sa zaglavljem `Authorization: Bearer <CRON_SECRET>`. Ne stavljaj tajnu u repozitorij, URL ili frontend.
 4. Prvi poziv će prije isteka roka vratiti datum narednog brisanja bez uklanjanja podataka. Nakon pokretanja provjeravaj odgovor funkcije i logove; ne označavaj stavku kao završenu dok dnevni scheduler ne bude aktivan i probni poziv potvrđen.
 
-Funkcija ne može sama znati kada su konačni rezultati zaista objavljeni: `RESULTS_PUBLISHED_AT` mora unijeti organizator nakon stvarne objave. Ako se datum ili vrijeme rezultata promijeni, ažuriraj secret prije isteka roka. Događaj završava 15.01.2027. u 23:59:59 po vremenu u BiH (`2027-01-15T22:59:59Z`); rok od 90 dana za dokaze počinje od stvarnog vremena objave konačnog poretka.
+Funkcija ne može sama znati kada su konačni rezultati zaista objavljeni: `RESULTS_PUBLISHED_AT` mora unijeti organizator nakon stvarne objave. Do završetka događaja funkcija vraća siguran odgovor bez brisanja i bez potrebe za ovim secretom. Ako datum objave nije unesen nakon završetka, automatizacija prijavljuje konfiguracijsku grešku i ne briše ništa. Ako se datum ili vrijeme rezultata promijeni, ažuriraj secret prije isteka roka. Događaj završava 15.01.2027. u 23:59:59 po vremenu u BiH (`2027-01-15T22:59:59Z`); rok od 90 dana za dokaze počinje od stvarnog vremena objave konačnog poretka.
 
 ## 7. Sigurnosna podešavanja Auth-a
 
