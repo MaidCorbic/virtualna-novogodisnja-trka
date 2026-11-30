@@ -1,0 +1,208 @@
+/* 30 Nov 2026 — targeted spacing, dark hero contrast and unique registration gift. */
+.activities-premium {
+  padding-top: clamp(36px, 4.2vw, 52px) !important;
+}
+html[data-theme="dark"] .hero {
+  background: #0a1727 !important;
+}
+html[data-theme="dark"] .hero-art img {
+  filter: brightness(.36) saturate(.72);
+}
+html[data-theme="dark"] .hero-shade {
+  background:
+    linear-gradient(90deg, rgba(7, 18, 32, .98) 0%, rgba(7, 18, 32, .94) 48%, rgba(7, 18, 32, .88) 100%),
+    linear-gradient(0deg, rgba(7, 18, 32, .94), rgba(7, 18, 32, .82));
+}
+html[data-theme="dark"] .challenge-late-period > span,
+html[data-theme="dark"] .challenge-late-period > strong,
+html[data-theme="dark"] .challenge-late-period > small {
+  color: #fff !important;
+}
+.runner-gift-dialog {
+  width: min(92vw, 510px);
+  max-width: 510px;
+  max-height: min(88vh, 760px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #d9e3ee;
+  border-radius: 22px;
+  background: transparent;
+  color: #172b43;
+  box-shadow: 0 28px 90px rgba(3, 12, 24, .36);
+}
+.runner-gift-dialog::backdrop {
+  background: rgba(5, 15, 28, .72);
+  backdrop-filter: blur(6px);
+}
+.runner-gift-panel {
+  position: relative;
+  padding: clamp(25px, 6vw, 42px);
+  text-align: center;
+  background:
+    radial-gradient(circle at 12% 5%, rgba(226, 197, 139, .25), transparent 32%),
+    linear-gradient(145deg, #fff, #f3f7fb);
+}
+.runner-gift-close {
+  position: absolute;
+  top: 12px;
+  right: 13px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #dbe4ed;
+  border-radius: 50%;
+  background: #fff;
+  color: #243b56;
+  font-size: 21px;
+  cursor: pointer;
+}
+.runner-gift-kicker {
+  display: block;
+  margin-bottom: 9px;
+  color: #9a753a;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .18em;
+}
+.runner-gift-title {
+  margin: 0 auto 26px;
+  color: #173653;
+  font: 800 clamp(22px, 5vw, 29px)/1.2 Sora, Inter, sans-serif;
+  letter-spacing: -.04em;
+}
+.runner-gift-box {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 145px;
+  margin: 0 auto 20px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.runner-gift-base {
+  position: absolute;
+  left: 26px;
+  bottom: 13px;
+  width: 98px;
+  height: 76px;
+  border: 2px solid #a77b39;
+  border-radius: 5px 5px 11px 11px;
+  background: linear-gradient(135deg, #d7ad66, #b88942);
+  box-shadow: 0 13px 23px rgba(64, 45, 19, .2);
+}
+.runner-gift-base::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 39px;
+  width: 17px;
+  background: #f8e7bd;
+}
+.runner-gift-lid {
+  position: absolute;
+  z-index: 2;
+  left: 20px;
+  top: 37px;
+  width: 110px;
+  height: 24px;
+  border: 2px solid #a77b39;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #e5c17f, #bd914c);
+  transform-origin: 12px 20px;
+  transition: transform .65s cubic-bezier(.2,.8,.2,1);
+}
+.runner-gift-bow {
+  position: absolute;
+  z-index: 3;
+  top: 16px;
+  left: 57px;
+  width: 36px;
+  height: 25px;
+  border: 5px solid #f7e7c5;
+  border-radius: 80% 20% 80% 20%;
+  transform: rotate(-20deg);
+  transition: transform .65s ease, opacity .4s ease;
+}
+.runner-gift-box:hover .runner-gift-lid { transform: translateY(-5px) rotate(-5deg); }
+.runner-gift-box.is-open .runner-gift-lid { transform: translate(-17px, -34px) rotate(-27deg); }
+.runner-gift-box.is-open .runner-gift-bow { transform: translateY(-20px) rotate(25deg); opacity: 0; }
+.runner-gift-hint {
+  margin: 0 0 17px;
+  color: #6b7b8d;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.runner-gift-message {
+  margin-top: 20px;
+  padding: 20px 18px;
+  border: 1px solid #e4d2ad;
+  border-radius: 14px;
+  background: linear-gradient(140deg, #fffdf7, #f7f0e3);
+  animation: gift-message-arrive .55s ease both;
+}
+.runner-gift-message[hidden] { display: none; }
+.runner-gift-message-label {
+  display: block;
+  margin-bottom: 9px;
+  color: #9a753a;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .16em;
+}
+.runner-gift-message blockquote {
+  margin: 0;
+  color: #253c55;
+  font: 700 clamp(16px, 3.8vw, 20px)/1.55 Sora, Inter, sans-serif;
+}
+.runner-gift-message small {
+  display: block;
+  margin-top: 12px;
+  color: #7b8795;
+  font-size: 9px;
+  letter-spacing: .08em;
+}
+@keyframes gift-message-arrive {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.registration-result-gift {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 12px 0 0 8px;
+  padding: 11px 18px;
+  border: 1px solid #b98b47;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #e3c17f, #b88a45);
+  color: #172b43;
+  font: 850 11px/1.4 Inter, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(120, 83, 29, .18);
+  transition: transform .18s ease, filter .18s ease;
+}
+.registration-result-gift:hover { transform: translateY(-2px); filter: brightness(1.04); }
+.registration-result-gift:focus-visible,
+.runner-gift-box:focus-visible,
+.runner-gift-close:focus-visible { outline: 3px solid #173653; outline-offset: 4px; }
+html[data-theme="dark"] .runner-gift-panel {
+  border-color: #3a526b;
+  background: radial-gradient(circle at 12% 5%, rgba(196,154,80,.17), transparent 32%), linear-gradient(145deg,#1b3048,#12243a);
+}
+html[data-theme="dark"] .runner-gift-title { color: #f0f5fa; }
+html[data-theme="dark"] .runner-gift-hint { color: #c2d0df; }
+html[data-theme="dark"] .runner-gift-close { background: #20364d; color: #f0f5fa; border-color: #4b627a; }
+html[data-theme="dark"] .runner-gift-message { border-color: #665536; background: linear-gradient(140deg,#2b3541,#243142); }
+html[data-theme="dark"] .runner-gift-message blockquote { color: #f0e5d0; }
+html[data-theme="dark"] .runner-gift-message small { color: #bfccd9; }
+@media (max-width: 520px) {
+  .registration-result-gift { width: 100%; margin: 10px 0 0; }
+  .runner-gift-dialog { border-radius: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .runner-gift-lid, .runner-gift-bow, .registration-result-gift { transition: none; }
+  .runner-gift-message { animation: none; }
+}
