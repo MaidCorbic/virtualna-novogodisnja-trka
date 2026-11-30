@@ -127,3 +127,47 @@ html[data-theme="dark"] .date-finish-path {
   .issue-report-section { padding-top:48px; padding-bottom:58px; }
   .issue-report-card { padding:22px 17px; }
 }
+
+
+/* Consistent contact links: email, Instagram and Facebook share one card size. */
+.contact-copy > .contact-direct,
+.contact-social-links > .contact-direct {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 370px;
+  min-height: 68px;
+}
+.contact-social-links {
+  width: 100%;
+  max-width: 370px;
+}
+.contact-social-links .contact-direct > span:nth-child(2) {
+  min-width: 0;
+}
+.contact-social-links .contact-direct strong {
+  overflow-wrap: anywhere;
+}
+
+/* Approved kilometres: restore strong contrast on a light, framed surface. */
+.event-result-card-featured {
+  background: linear-gradient(145deg, #f1f8fd 0%, #e3f1fa 55%, #d7eaf7 100%) !important;
+  border-color: #8fc6e6 !important;
+  box-shadow: 0 14px 40px rgba(27, 91, 130, .10), inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+.event-result-card-featured span,
+.event-result-card-featured strong,
+.event-result-card-featured small {
+  color: #102a40 !important;
+}
+
+/* Extended registration period: highlighted in the same cool-blue frame palette. */
+.hero-event-card .challenge-late-period {
+  border: 1px solid #78bde3 !important;
+  background: linear-gradient(125deg, #e8f6fd 0%, #d2edfa 54%, #c4e5f6 100%) !important;
+  box-shadow: 0 9px 24px rgba(3, 18, 37, .20), inset 0 1px 0 rgba(255,255,255,.88) !important;
+}
+.hero-event-card .challenge-late-period > span,
+.hero-event-card .challenge-late-period > strong,
+.hero-event-card .challenge-late-period > small {
+  color: #12334b !important;
+}
