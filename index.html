@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=20261128-26">
+  <link rel="stylesheet" href="./style.css?v=20261130-27">
   <link rel="stylesheet" href="./visual-refinement.css?v=20261130-01">
   <link rel="stylesheet" href="./site-polish.css?v=20261129-05">
   <link rel="stylesheet" href="./activity-choice.css?v=20261130-03">
@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="./footer-brand.css?v=20261129-02">
   <link rel="stylesheet" href="./new-year-progress.css?v=20261129-04">
   <link rel="stylesheet" href="./holiday-ui.css?v=20261130-02">
-  <link rel="stylesheet" href="./mobile-optimization.css?v=20261129-02">
+  <link rel="stylesheet" href="./mobile-optimization.css?v=20261130-03">
   <link rel="stylesheet" href="./hero-challenge-redesign.css?v=20261129-01">
   <link rel="stylesheet" href="./experience-refinement.css?v=20261129-01">
   <link rel="stylesheet" href="./extended-countdown.css?v=20261129-02">
@@ -124,7 +124,7 @@
           <h1>Pokreni se.<br><em>U novu godinu.</em></h1>
           <p class="hero-lead">Prva virtualna novogodišnja trka u Tuzli okuplja ljude iz cijelog svijeta. Trči, hodaj, plivaj ili odaberi svoju aktivnost i ostvari najmanje 4 kilometra.</p>
           <div class="hero-actions">
-            <a class="button button-gold" href="#prijava">Prijave od 01.12.2026.</a>
+            <a class="button button-gold" href="#prijava">Prijave su otvorene</a>
             <a class="button button-glass" href="#ucesce">Kako učestvovati</a>
           </div>
 
@@ -193,21 +193,16 @@
       </div>
     </section>
 
-    <section class="countdown-section wrap" aria-label="Odbrojavanje do otvaranja prijava">
+    <section class="countdown-section wrap registration-open-banner" aria-label="Prijave za trku su otvorene">
       <div class="countdown-shell">
         <div class="countdown-intro">
-          <span class="countdown-eyebrow">NOVOGODIŠNJE ODBROJAVANJE</span>
-          <h2>Još malo do <em>starta.</em></h2>
-          <p>Planirani početak prijava je 1. decembra 2026. Obrazac će biti aktiviran posebnom objavom organizatora.</p>
+          <span class="countdown-eyebrow">REGISTRACIJA · 2026 / 2027</span>
+          <h2>Prijave su <em>otvorene.</em></h2>
+          <p>Prijavi se odmah, sačuvaj svoj jedinstveni kod i pristupni token i prati status prijave putem web stranice.</p>
         </div>
         <div class="registration-countdown">
-          <span class="countdown-label">DO OTVARANJA PRIJAVA</span>
-          <div class="countdown-units" id="registration-countdown" data-target="2026-12-01T00:00:00+01:00" aria-live="off">
-            <span class="countdown-unit"><strong data-countdown-days>00</strong><small>DANA</small></span>
-            <span class="countdown-unit"><strong data-countdown-hours>00</strong><small>SATI</small></span>
-            <span class="countdown-unit"><strong data-countdown-minutes>00</strong><small>MINUTA</small></span>
-            <span class="countdown-unit"><strong data-countdown-seconds>00</strong><small>SEKUNDI</small></span>
-          </div>
+          <span class="countdown-label">PRIJAVI SE ZA UČEŠĆE</span>
+          <a class="button button-gold" href="#registracijski-obrazac">Otvori obrazac za prijavu</a>
         </div>
       </div>
     </section>
@@ -464,13 +459,16 @@
         <div class="section-heading centered">
           <div class="section-kicker">ZAJEDNIČKI REZULTAT</div>
           <h2 id="event-results-title">Kilometri koji <em>nas povezuju.</em></h2>
-          <p>Broj odobrenih učesnika, kilometara i zastupljenih država. Podaci se ažuriraju iz evidencije organizatora.</p>
+          <p>Broj odobrenih učesnika, kilometara, zastupljenih država i sportskih klubova. Podaci se ažuriraju iz evidencije organizatora.</p>
         </div>
         <div class="event-results-grid">
           <article class="event-result-card"><span>ODOBRENI UČESNICI</span><strong data-final-participants>0</strong><small>učesnika</small></article>
           <article class="event-result-card event-result-card-featured"><span>UKUPNO ODOBRENIH KILOMETARA</span><strong data-final-kilometres>0</strong><small>kilometara zajedničkog izazova</small></article>
           <article class="event-result-card"><span>DRŽAVE U ZAJEDNICI</span><strong data-final-countries>0</strong><small>država učesnika</small></article>
+          <article class="event-result-card"><span>SPORTSKI KLUBOVI</span><strong data-final-clubs-count>0</strong><small>zastupljenih klubova</small></article>
+          <article class="event-result-card"><span>ČLANOVI KLUBOVA</span><strong data-final-club-members>0</strong><small>odobrenih učesnika</small></article>
         </div>
+        <div class="club-statistics"><h3>Zastupljeni sportski klubovi</h3><ul data-final-clubs><li>Klubovi će se prikazati nakon odobrenja prijava.</li></ul></div>
         <p class="event-results-note" data-final-status>Brojevi se ažuriraju nakon provjere prijava i aktivnosti.</p>
         <section class="public-leaderboard" id="poredak" aria-labelledby="leaderboard-title">
           <div class="leaderboard-heading">
@@ -530,6 +528,7 @@
               <label class="registration-field"><span>GODINE (18–120) *</span><input name="age" type="number" inputmode="numeric" min="18" max="120" step="1" required placeholder="Npr. 28" aria-describedby="registration-age-note"></label>
               <label class="registration-field"><span>GRAD / MJESTO</span><input name="city" type="text" maxlength="100" autocomplete="address-level2" placeholder="Npr. Tuzla"></label>
               <label class="registration-field"><span>DRŽAVA</span><input name="country" type="text" maxlength="100" autocomplete="country-name" placeholder="Npr. Bosna i Hercegovina"></label>
+              <label class="registration-field"><span>KLUB (OPCIONALNO)</span><input name="club_name" type="text" maxlength="120" autocomplete="organization" placeholder="Npr. ARK Gračanica ili samostalno"></label>
             </div>
             <p class="registration-form-status" id="registration-age-note">Unosi se broj godina, ne datum rođenja. Tvoja dob (u godinama) bit će prikazana i u javnom poretku učesnika.</p>
             <div class="registration-consents">
@@ -717,9 +716,9 @@
   <script src="./new-year-countdown.js?v=20261130-01" defer></script>
   <script src="./holiday-ui.js?v=20261130-04" defer></script>
   <script type="module" src="./supabase-client.js?v=20261127-01"></script>
-  <script type="module" src="./registration.js?v=20261130-06"></script>
-  <script type="module" src="./participant-status.js?v=20261128-02"></script>
-  <script type="module" src="./activity-submit.js?v=20261130-01"></script>
-  <script type="module" src="./event-extras.js?v=20261128-02"></script>
+  <script type="module" src="./registration.js?v=20261130-07"></script>
+  <script type="module" src="./participant-status.js?v=20261130-03"></script>
+  <script type="module" src="./activity-submit.js?v=20261130-02"></script>
+  <script type="module" src="./event-extras.js?v=20261130-03"></script>
 </body>
 </html>
