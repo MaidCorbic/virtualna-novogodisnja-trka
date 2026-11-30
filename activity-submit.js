@@ -2,6 +2,13 @@
 import { raceSupabase } from "./supabase-client.js";
 
 const ACTIVITY_SUBMISSIONS_ENABLED = true;
+
+function isActivitySubmissionWindowOpen() {
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Sarajevo", year: "numeric", month: "2-digit", day: "2-digit" })
+    .formatToParts(new Date()).reduce((values, part) => ({ ...values, [part.type]: part.value }), {});
+  const today = `${parts.year}-${parts.month}-${parts.day}`;
+  return today >= "2026-12-15" && today <= "2027-01-15";
+}
 const t = (value) => window.raceTranslate ? window.raceTranslate(value) : value;
 const form = document.querySelector("#activity-submit-form");
 if (form) {
@@ -10,15 +17,18 @@ if (form) {
   const result = document.querySelector("#activity-submit-result");
   const button = form.querySelector('button[type="submit"]');
 
-  if (ACTIVITY_SUBMISSIONS_ENABLED) {
-    fieldset.disabled = false;
+  const activityWindowOpen = ACTIVITY_SUBMISSIONS_ENABLED && isActivitySubmissionWindowOpen();
+  fieldset.disabled = !activityWindowOpen;
+  if (activityWindowOpen) {
     document.querySelector("#activity-submit-closed")?.setAttribute("hidden", "");
-    message.textContent = t("Unesi podatke aktivnosti i priloži dokaz. Prijava mora biti prethodno odobrena.");
+    message.textContent = t("Obrazac podržava više uzastopnih prijava. Nakon svake uspješne dostave možeš poslati sljedeću aktivnost.");
+  } else {
+    message.textContent = t("Dostava aktivnosti otvara se 15.12.2026. i traje do 15.01.2027. Obrazac će se aktivirati automatski.");
   }
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!ACTIVITY_SUBMISSIONS_ENABLED || !form.reportValidity()) return;
+    if (!activityWindowOpen || !form.reportValidity()) return;
     const data = new FormData(form);
     const file = data.get("proof");
     if (!(file instanceof File) || file.size < 1 || file.size > 10 * 1024 * 1024) {
