@@ -172,3 +172,101 @@ html[data-palette="wine"] .awards-section { background: linear-gradient(180deg,#
 @media(prefers-reduced-motion:reduce) {
   .theme-menu-option { transition: none; }
 }
+
+
+/* Complete dark-surface coverage for the remaining long-form sections and forms. */
+html[data-theme="dark"] .activities-section,
+html[data-theme="dark"] .rules-section,
+html[data-theme="dark"] .dates-section,
+html[data-theme="dark"] .faq-section,
+html[data-theme="dark"] .event-results-section,
+html[data-theme="dark"] .contact-section,
+html[data-theme="dark"] .privacy-section,
+html[data-theme="dark"] .register-section {
+  background-color: #0e1d2e;
+}
+html[data-theme="dark"] .rules-group,
+html[data-theme="dark"] .activity-review-guide,
+html[data-theme="dark"] .participant-status-legend,
+html[data-theme="dark"] .public-leaderboard,
+html[data-theme="dark"] .participant-panel,
+html[data-theme="dark"] .contact-form-card,
+html[data-theme="dark"] .privacy-card {
+  color: #dce6f1;
+  border-color: #30465f;
+  background: #14263b;
+}
+html[data-theme="dark"] .rules-group h3,
+html[data-theme="dark"] .activity-review-guide h3,
+html[data-theme="dark"] .participant-status-legend h3,
+html[data-theme="dark"] .contact-copy h2,
+html[data-theme="dark"] .privacy-section h2,
+html[data-theme="dark"] .register-section h2 {
+  color: #e2ecf6;
+}
+html[data-theme="dark"] .rules-group p,
+html[data-theme="dark"] .activity-review-guide p,
+html[data-theme="dark"] .participant-status-legend p,
+html[data-theme="dark"] .privacy-section p {
+  color: #b6c5d5;
+}
+html[data-theme="dark"] .activity-review-steps article,
+html[data-theme="dark"] .status-legend-grid article,
+html[data-theme="dark"] .participant-status-metric {
+  border-color: #30465f;
+  background: #192d43;
+  color: #dce6f1;
+}
+html[data-theme="dark"] .activity-review-steps strong,
+html[data-theme="dark"] .status-legend-grid strong,
+html[data-theme="dark"] .participant-status-metric strong {
+  color: #e2ecf6;
+}
+html[data-theme="dark"] .contact-direct {
+  border-color: #354c65;
+  background: #172b41;
+}
+html[data-theme="dark"] .contact-direct strong { color: #dceafb; }
+html[data-theme="dark"] .registration-form-status,
+html[data-theme="dark"] .activity-distance-help,
+html[data-theme="dark"] .participant-status-note { color: #b6c5d5; }
+
+/* Each dark palette changes the section surfaces as well as its accent colour. */
+html[data-palette="forest"] body { background: #0b1c19; }
+html[data-palette="forest"] .steps-section,
+html[data-palette="forest"] .activities-section,
+html[data-palette="forest"] .rules-section,
+html[data-palette="forest"] .dates-section,
+html[data-palette="forest"] .faq-section,
+html[data-palette="forest"] .event-results-section,
+html[data-palette="forest"] .contact-section,
+html[data-palette="forest"] .privacy-section,
+html[data-palette="forest"] .register-section { background-color: #0c211c; }
+html[data-palette="forest"] .step-card,
+html[data-palette="forest"] .activity-tile,
+html[data-palette="forest"] .rule-card,
+html[data-palette="forest"] .faq-item,
+html[data-palette="forest"] .date-row,
+html[data-palette="forest"] .privacy-card,
+html[data-palette="forest"] .event-result-card,
+html[data-palette="forest"] .registration-card,
+html[data-palette="forest"] .contact-form-card { background: #153129; border-color: #355448; }
+html[data-palette="wine"] body { background: #1b111b; }
+html[data-palette="wine"] .steps-section,
+html[data-palette="wine"] .activities-section,
+html[data-palette="wine"] .rules-section,
+html[data-palette="wine"] .dates-section,
+html[data-palette="wine"] .faq-section,
+html[data-palette="wine"] .event-results-section,
+html[data-palette="wine"] .contact-section,
+html[data-palette="wine"] .privacy-section,
+html[data-palette="wine"] .register-section { background-color: #211522; }
+html[data-palette="wine"] .step-card,
+html[data-palette="wine"] .activity-tile,
+html[data-palette="wine"] .rule-card,
+html[data-palette="wine"] .faq-item,
+html[data-palette="wine"] .date-row,
+html[data-palette="wine"] .privacy-card,
+html[data-palette="wine"] .event-result-card,
+html[data-palette="wine"] .registration-card,
+html[data-palette="wine"] .contact-form-card { background: #302032; border-color: #594158; }
