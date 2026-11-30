@@ -116,3 +116,18 @@
  .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media(prefers-reduced-motion:reduce) { .admin-quick-nav { scroll-behavior:auto; } }
+
+
+/* Admin editing and destructive-action affordances. */
+.admin-club-input { display:block; width:100%; min-width:130px; min-height:36px; padding:7px 9px; border:1px solid #d5dee8; border-radius:7px; color:#24364a; background:#fff; font:600 11px/1.4 Inter,sans-serif; }
+.admin-club-input:focus { outline:3px solid rgba(45,119,169,.18); border-color:#347cae; }
+.admin-club-input + .action-button { margin-top:6px; }
+.button-danger { border-color:#e6c7c4 !important; color:#9b3430 !important; background:#fff7f6 !important; }
+.button-danger:hover { border-color:#c76d65 !important; background:#fff0ee !important; }
+.contact-inbox-table .row-actions { min-width:125px; }
+.contact-inbox-table .row-actions .action-button { white-space:nowrap; }
+@media(max-width:800px) {
+ .admin-heading-actions { flex-wrap:wrap; }
+ .admin-heading-actions .button { flex:1 1 140px; }
+ .admin-club-input { min-width:115px; }
+}
