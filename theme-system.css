@@ -911,3 +911,51 @@ html[data-theme="dark"] .site-header .language-picker select {
     color: #f0ce82 !important;
   }
 }
+
+
+/* Remove the oversized panel treatment from the participant-zone heading. */
+.participant-zone-heading {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Make the extended registration window a clearly visible callout in the hero. */
+.hero-event-card .challenge-late-period {
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  gap: 7px 12px !important;
+  margin-top: 16px !important;
+  padding: 12px 13px 13px !important;
+  border: 1px solid rgba(232, 196, 119, .48) !important;
+  border-radius: 12px !important;
+  background: linear-gradient(120deg, rgba(232, 196, 119, .16), rgba(232, 196, 119, .055)) !important;
+}
+.hero-event-card .challenge-late-period > span {
+  color: #f0ce82 !important;
+  font-size: 9px !important;
+  letter-spacing: .13em !important;
+}
+.hero-event-card .challenge-late-period > strong {
+  color: #fff3d4 !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+}
+.hero-event-card .challenge-late-period > small {
+  color: #c7d6e5 !important;
+  font-size: 10px !important;
+  line-height: 1.5 !important;
+}
+
+/* Subtle entrance when a visitor returns with browser Back/Forward. */
+@keyframes history-return-in {
+  from { opacity: .72; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+body.history-returning main {
+  animation: history-return-in .55s cubic-bezier(.2,.7,.2,1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.history-returning main { animation: none !important; }
+}
