@@ -101,7 +101,7 @@ Ograničenja su zaštitni sloj, a ne potpuna zaštita od botova ili distribuiran
 
 ## 9. Opcionalna fotografija uz aktivnost
 
-Migracija `202611300001_optional_participant_photo.sql` dodaje nullable polje `photo_object_path` u `activity_submissions`. Edge Function `submit-activity` prihvata opcionalnu fotografiju JPG/PNG/WEBP do 5 MB i čuva je u privatnom bucketu `activity-proofs`, odvojeno od obaveznog dokaza aktivnosti. Administratorski panel generiše zaseban potpisani link koji vrijedi pet minuta. Prije aktiviranja slanja aktivnosti primijeni migraciju, objavi ažuriranu Edge Function verziju i testiraj slanje bez fotografije i sa fotografijom. Fotografija nije uslov za učešće i ne smije se javno prikazivati bez zasebnog osnova/saglasnosti.
+Migracija `202611300001_optional_participant_photo.sql` dodaje nullable polje `photo_object_path` u `activity_submissions`. Edge Function `submit-activity` prihvata opcionalnu fotografiju JPG/PNG/WEBP do 5 MB i čuva je u privatnom bucketu `activity-proofs`, odvojeno od obaveznog dokaza aktivnosti. Administratorski panel generiše zaseban potpisani link koji vrijedi pet minuta. Prije aktiviranja slanja aktivnosti primijeni migraciju, objavi ažuriranu Edge Function verziju i testiraj slanje bez fotografije i sa fotografijom. Fotografija nije uslov za učešće i ne smije se javno prikazivati bez zasebnog osnova/saglasnosti. Dokazi i fotografije čuvaju se prema objavljenom roku od 90 dana nakon konačnih rezultata.
 
 ## 10. Integracije aplikacija za praćenje aktivnosti
 
