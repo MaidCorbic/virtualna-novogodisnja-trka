@@ -4,7 +4,7 @@ Ovaj dokument razdvaja automatske provjere od koraka koji zahtijevaju pristup vl
 
 ## 1. Mobilni i desktop prikaz
 
-- [ ] GitHub Actions workflow `Website pre-launch smoke tests` prolazi.
+- [x] GitHub Actions workflow `Website pre-launch smoke tests` prolazi (run 46391296228, 30.11.2026.).
 - [ ] Pregledati artefakte `website-smoke-screenshots` na telefonu i računaru.
 - [ ] Ručno provjeriti navigaciju, carousel, jezičke opcije, kontrast, obrazac i footer u stvarnom Android/iOS pregledniku.
 - [ ] Testirati Chrome, Safari i Firefox ako su dostupni.
@@ -85,7 +85,7 @@ Rezultati moraju odgovarati očekivanim pravima iz migracija. Ako nešto odstupa
 - [ ] Ako organizator želi uključiti maloljetnike, implementirati i testirati zaseban postupak verifikacije roditelja/staratelja prije uklanjanja backend zabrane.
 - [ ] Pregledati prijenos podataka vanjskim servisima navedenim u politici privatnosti: Supabase, FormSubmit, Google Fonts, jsDelivr, Open-Meteo, Wikimedia Commons i tztz.ba. Brojač posjeta treće strane uklonjen je kako bi se smanjilo nepotrebno praćenje posjetilaca.
 - [x] Dodana je Edge Function `cleanup-retention` za brisanje dokaza/fotografija 90 dana nakon konačnih rezultata i prijavnih podataka 12 mjeseci nakon završetka događaja.
-- [ ] U Supabase Edge Function secrets postaviti `CRON_SECRET`, `EVENT_END_AT` i `RESULTS_PUBLISHED_AT`; istu vrijednost `CRON_SECRET` dodati u GitHub Actions Secrets. Dnevni GitHub workflow je pripremljen (`.github/workflows/retention-cleanup.yml`); potrebno je aktivirati tajnu i potvrditi ručni probni run.
+- [ ] U Supabase Edge Function secrets postaviti `CRON_SECRET` i `EVENT_END_AT=2027-01-15T22:59:59Z`; istu vrijednost `CRON_SECRET` dodati u GitHub Actions Secrets. `RESULTS_PUBLISHED_AT` ostaviti nepostavljenim do stvarne objave rezultata, a zatim unijeti stvarni UTC timestamp. Dnevni GitHub workflow je pripremljen (`.github/workflows/retention-cleanup.yml`); potrebno je aktivirati tajnu i potvrditi ručni probni run.
 - [ ] Potvrditi probni poziv, logove i stvarno izvršeno brisanje na testnim zapisima.
 - [x] Dodan je serverski rate limit za slanje aktivnosti: 10 pokušaja po IP/sat i 5 po učesniku/dan; provjera se izvršava prije Storage upisa.
 - [x] Migracija `202611300002_activity_submission_rate_limits.sql` je primijenjena; Edge Function `submit-activity` je aktivna (verzija 7).
