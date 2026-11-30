@@ -1,6 +1,16 @@
 (() => {
   "use strict";
 
+  // Remove any legacy festive cursor nodes and restore the browser's native cursor.
+  const restoreNativeCursor = () => {
+    document.querySelectorAll(".holiday-cursor, #holiday-cursor, .snowflake-cursor, [data-holiday-cursor]")
+      .forEach((node) => node.remove());
+    document.documentElement.style.removeProperty("cursor");
+    if (document.body) document.body.style.removeProperty("cursor");
+  };
+  restoreNativeCursor();
+  window.addEventListener("pageshow", restoreNativeCursor);
+
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Preserve native browser scroll restoration when navigating back or forward.
