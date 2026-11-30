@@ -12,6 +12,7 @@ const activitiesBody = $("#activities-body");
 let currentUser = null;
 let participants = [];
 let activities = [];
+let contactMessages = [];
 
 const labels = {
   pending: "Na čekanju",
@@ -78,16 +79,21 @@ async function verifyAdministrator(user) {
 
 async function loadDashboard() {
   setMessage(dashboardMessage, "Učitavanje podataka…");
-  const [participantsResult, photoActivitiesResult] = await Promise.all([
+  const [participantsResult, photoActivitiesResult, contactResult] = await Promise.all([
     raceSupabase.from("participants")
       .select("id,participant_code,full_name,email,city,country,age,is_minor,guardian_name,guardian_email,registration_status,created_at")
       .order("created_at", { ascending: false }),
     raceSupabase.from("activity_submissions")
       .select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,reviewed_at,created_at")
+      .order("created_at", { ascending: false }),
+    raceSupabase.from("contact_messages")
+      .select("id,name,email,subject,message,status,created_at")
       .order("created_at", { ascending: false })
+      .limit(100)
   ]);
 
   if (participantsResult.error) throw participantsResult.error;
+  if (contactResult.error) throw contactResult.error;
   let activitiesResult = photoActivitiesResult;
   // Keep the existing admin dashboard usable until the optional-photo migration
   // has been applied to the live Supabase database.
@@ -100,9 +106,11 @@ async function loadDashboard() {
 
   participants = participantsResult.data || [];
   activities = activitiesResult.data || [];
+  contactMessages = contactResult.data || [];
   renderStats();
   renderParticipants();
   renderActivities();
+  renderContactMessages();
   setMessage(dashboardMessage, "Podaci su uspješno učitani.", "success");
 }
 
@@ -340,6 +348,59 @@ async function reviewActivity(activity, nextStatus) {
 }
 
 
+
+function renderContactMessages() {
+  const body = $("#contact-messages-body");
+  if (!body) return;
+  body.replaceChildren();
+  $("#contact-message-count").textContent = contactMessages.length + " poruka";
+  if (!contactMessages.length) {
+    const tr = document.createElement("tr");
+    const td = cell("Još nema zaprimljenih poruka.", "empty-cell");
+    td.colSpan = 6;
+    tr.append(td);
+    body.append(tr);
+    return;
+  }
+  for (const item of contactMessages) {
+    const tr = document.createElement("tr");
+    const sender = document.createElement("div");
+    sender.append(element("span", "primary-cell", item.name), element("span", "secondary-cell", item.email));
+    tr.append(cell(sender));
+    tr.append(cell(item.subject));
+    tr.append(cell(formatDate(item.created_at, true)));
+    tr.append(cell(item.message, "contact-message-preview"));
+    const status = document.createElement("select");
+    status.className = "contact-status-select";
+    status.setAttribute("aria-label", "Status kontakt-poruke");
+    [["new","Nova"],["read","Pročitana"],["replied","Odgovoreno"],["archived","Arhivirana"]].forEach(([value,label]) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = label;
+      status.append(option);
+    });
+    status.value = item.status || "new";
+    status.addEventListener("change", async () => {
+      status.disabled = true;
+      const { error } = await raceSupabase.from("contact_messages").update({status:status.value}).eq("id",item.id);
+      if (error) {
+        setMessage(dashboardMessage, "Status poruke nije sačuvan: " + error.message, "error");
+        status.value = item.status || "new";
+      } else {
+        item.status = status.value;
+        setMessage(dashboardMessage, "Status kontakt-poruke je ažuriran.", "success");
+      }
+      status.disabled = false;
+    });
+    tr.append(cell(status));
+    const actions = document.createElement("div");
+    const mail = element("a", "proof-link", "Odgovori e-mailom");
+    mail.href = "mailto:" + encodeURIComponent(item.email) + "?subject=" + encodeURIComponent("Re: " + item.subject);
+    actions.append(mail);
+    tr.append(cell(actions));
+    body.append(tr);
+  }
+}
 function exportParticipantsCsv() {
   if (!participants.length) {
     setMessage(dashboardMessage, "Nema prijava za izvoz.", "error");
@@ -402,6 +463,7 @@ $("#logout-button").addEventListener("click", async () => {
   currentUser = null;
   participants = [];
   activities = [];
+  contactMessages = [];
   setDashboardVisible(false);
   loginForm.reset();
   setMessage(loginMessage, "Uspješno si odjavljen.", "success");
@@ -416,6 +478,18 @@ $("#participant-search").addEventListener("input", renderParticipants);
 $("#participant-filter").addEventListener("change", renderParticipants);
 $("#activity-search").addEventListener("input", renderActivities);
 $("#activity-filter").addEventListener("change", renderActivities);
+$("#contact-message-refresh")?.addEventListener("click", async () => {
+  try { await loadDashboard(); }
+  catch (error) { setMessage(dashboardMessage, "Poruke nisu učitane: " + error.message, "error"); }
+});
+
+const passwordInput = $("#admin-password");
+$("#toggle-password")?.addEventListener("click", () => {
+  const reveal = passwordInput.type === "password";
+  passwordInput.type = reveal ? "text" : "password";
+  $("#toggle-password").textContent = reveal ? "Sakrij" : "Prikaži";
+  $("#toggle-password").setAttribute("aria-pressed", String(reveal));
+});
 
 raceSupabase.auth.getSession().then(async ({ data, error }) => {
   if (error || !data.session?.user) return;
