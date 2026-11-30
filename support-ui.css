@@ -202,3 +202,18 @@ html[data-theme="dark"] .public-participants-table td { color:#eef4fa; }
  .public-participants-section { padding-top:48px; padding-bottom:54px; }
  .public-participants-updated { text-align:left; }
 }
+
+/* Align the direct email card with the social cards on every viewport. */
+.contact-copy > .contact-direct {
+  box-sizing:border-box;
+  width:100%;
+  max-width:370px;
+  margin-left:0!important;
+  margin-right:auto!important;
+}
+.contact-copy > .contact-social-links {
+  width:100%;
+  max-width:370px;
+  margin-left:0!important;
+  margin-right:auto!important;
+}
