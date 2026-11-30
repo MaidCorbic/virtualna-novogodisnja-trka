@@ -55,6 +55,7 @@ Deno.serve(async (req) => {
     const city = String(body?.city || "").trim();
     const country = String(body?.country || "").trim();
     const isMinor = body?.is_minor === true;
+    const adultConfirmation = body?.adult_confirmation === true;
     const guardianName = isMinor ? String(body?.guardian_name || "").trim() : null;
     const guardianEmail = isMinor ? String(body?.guardian_email || "").trim().toLowerCase() : null;
     const guardianConsent = isMinor && body?.guardian_consent === true;
@@ -68,6 +69,9 @@ Deno.serve(async (req) => {
     }
     if (!privacyConsent || !rulesConsent) {
       return json(400, { error: "Potrebna je potvrda politike privatnosti i pravila događaja." });
+    }
+    if (!adultConfirmation) {
+      return json(403, { error: "Za prijavu moraš potvrditi da imaš najmanje 18 godina. Učešće maloljetnika trenutno nije omogućeno." });
     }
     if (isMinor) {
       return json(403, { error: "Prijave osoba mlađih od 18 godina trenutno nisu dostupne. Organizator će ih omogućiti tek nakon uvođenja provjerljive saglasnosti roditelja/staratelja." });
