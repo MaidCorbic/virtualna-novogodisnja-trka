@@ -130,6 +130,18 @@ function renderStats() {
   $("#stat-pending-participants").textContent = String(pendingParticipants);
   $("#stat-pending-activities").textContent = String(pendingActivities);
   $("#stat-kilometres").textContent = new Intl.NumberFormat("bs-BA", { maximumFractionDigits: 2 }).format(approvedKm);
+  const approvedKmByParticipant = new Map();
+  for (const activity of activities) {
+    if (activity.review_status !== "approved" || !approvedParticipantIds.has(activity.participant_id)) continue;
+    approvedKmByParticipant.set(activity.participant_id, (approvedKmByParticipant.get(activity.participant_id) || 0) + Number(activity.distance_km || 0));
+  }
+  const finishedCount = [...approvedKmByParticipant.values()].filter((distance) => distance >= 4).length;
+  const newMessages = contactMessages.filter((item) => (item.status || "new") === "new").length;
+  $("#stat-new-messages").textContent = String(newMessages);
+  $("#stat-finished-participants").textContent = String(finishedCount);
+  $("#quick-pending-participants").textContent = String(pendingParticipants);
+  $("#quick-pending-activities").textContent = String(pendingActivities);
+  $("#quick-new-messages").textContent = String(newMessages);
   $("#activity-count").textContent = activities.length + (activities.length === 1 ? " aktivnost" : " aktivnosti");
 }
 
