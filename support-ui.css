@@ -217,3 +217,34 @@ html[data-theme="dark"] .public-participants-table td { color:#eef4fa; }
   margin-left:0!important;
   margin-right:auto!important;
 }
+
+
+/* Mobile repair: keep the three participant shortcuts directly under their heading. */
+@media (max-width: 650px) {
+  #prijava.participant-zone {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-flow: row !important;
+    align-items: stretch !important;
+    gap: 16px !important;
+  }
+  #prijava.participant-zone > .participant-zone-heading {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    order: 0 !important;
+    margin-bottom: 8px !important;
+  }
+  #prijava.participant-zone > .participant-quick-nav {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    order: 0 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  #prijava.participant-zone > .participant-panel {
+    grid-column: 1 !important;
+    order: 0 !important;
+  }
+}
