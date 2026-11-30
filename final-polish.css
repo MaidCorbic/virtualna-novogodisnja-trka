@@ -224,3 +224,20 @@ html[data-theme="dark"] .privacy-card > span {
   .participant-action, .contact-submit { transition: none !important; }
   .participant-action.reveal-ready:not(.is-revealed) { opacity: 1; transform: none; }
 }
+
+/* Contact form, theme contrast and global snowfall */
+.snow-layer{position:fixed!important;inset:0!important;z-index:120!important;overflow:hidden!important;pointer-events:none!important}
+.snowflake{animation-duration:var(--snow-duration,18s)!important;will-change:transform}
+html:not([data-theme="dark"]) .hero-event-card .challenge-late-period{background:linear-gradient(125deg,#fff 0%,#f5faff 58%,#edf6fd 100%)!important;border-color:#b9d9ee!important;box-shadow:0 9px 24px rgba(3,18,37,.15),inset 0 1px 0 #fff!important}
+html:not([data-theme="dark"]) .hero-event-card .challenge-late-period>span{color:#8b641e!important}
+html:not([data-theme="dark"]) .hero-event-card .challenge-late-period>strong{color:#123653!important}
+html:not([data-theme="dark"]) .hero-event-card .challenge-late-period>small{color:#526b82!important}
+html:not([data-theme="dark"]) .section-kicker,html:not([data-theme="dark"]) .contact-form-top,html:not([data-theme="dark"]) .date-type,html:not([data-theme="dark"]) .organizer-caption-kicker{color:#805b18!important}
+html:not([data-theme="dark"]) .section a:not(.button):not(.contact-submit),html:not([data-theme="dark"]) .privacy-card a,html:not([data-theme="dark"]) .contact-consent a{color:#805b18}
+html[data-theme="dark"] .section-kicker,html[data-theme="dark"] .contact-form-top,html[data-theme="dark"] .date-type,html[data-theme="dark"] .organizer-caption-kicker{color:#efcf86!important}
+html[data-theme="dark"] .section p,html[data-theme="dark"] .section li,html[data-theme="dark"] .privacy-card p,html[data-theme="dark"] .contact-copy>p{color:#c2cfdd}
+html[data-theme="dark"] .section h2,html[data-theme="dark"] .section h3,html[data-theme="dark"] .privacy-card h3,html[data-theme="dark"] .contact-copy h2{color:#f2f6fb}
+html[data-theme="dark"] .section a:not(.button):not(.contact-submit){color:#e9c879}
+.contact-form-card .contact-field input:focus,.contact-form-card .contact-field textarea:focus{outline:3px solid rgba(45,119,169,.18);border-color:#347cae}
+html[data-theme="dark"] .contact-form-card .contact-field input,html[data-theme="dark"] .contact-form-card .contact-field textarea{background:#0d2034;border-color:#48627b;color:#f3f7fb}
+html[data-theme="dark"] .contact-form-card .contact-field input::placeholder,html[data-theme="dark"] .contact-form-card .contact-field textarea::placeholder{color:#9aadc0}
