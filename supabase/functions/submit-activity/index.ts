@@ -53,7 +53,7 @@ Deno.serve(async (req) => {
     const date = String(form.get("activity_date") || "");
     const note = String(form.get("participant_note") || "").trim();
     const proof = form.get("proof");
-    const participantPhoto = form.get("participant_photo");\n    const participantPhoto = form.get("participant_photo");
+    const participantPhoto = form.get("participant_photo");
 
     if (!/^VNT27-[0-9]{6}$/.test(code) || token.length < 32 || token.length > 200) {
       return json(400, { error: "Unesi ispravan učesnički kod i pristupni token." });
@@ -136,7 +136,7 @@ Deno.serve(async (req) => {
       return json(500, { error: "Dokaz nije moguće sačuvati. Pokušaj ponovo." });
     }
 
-    let photoObjectPath: string | null = null;\n    if (photoBytes && participantPhoto instanceof File) {\n      photoObjectPath = `${participant.participant_id}/photos/${crypto.randomUUID()}.${photoExtension}`;\n      const { error: photoUploadError } = await admin.storage.from("activity-proofs").upload(photoObjectPath, photoBytes, {\n        contentType: participantPhoto.type, upsert: false\n      });\n      if (photoUploadError) {\n        await admin.storage.from("activity-proofs").remove([objectPath]);\n        console.error("Optional participant photo upload failed:", photoUploadError.message);\n        return json(500, { error: "Fotografiju nije moguće sačuvati. Pokušaj ponovo ili pošalji aktivnost bez nje." });\n      }\n    }\n\n    let photoObjectPath: string | null = null;
+    let photoObjectPath: string | null = null;
     if (photoBytes && participantPhoto instanceof File) {
       photoObjectPath = `${participant.participant_id}/photos/${crypto.randomUUID()}.${photoExtension}`;
       const { error: photoUploadError } = await admin.storage.from("activity-proofs").upload(photoObjectPath, photoBytes, {
