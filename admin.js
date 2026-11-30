@@ -83,7 +83,7 @@ async function loadDashboard() {
       .select("id,participant_code,full_name,email,city,country,is_minor,guardian_name,guardian_email,registration_status,created_at")
       .order("created_at", { ascending: false }),
     raceSupabase.from("activity_submissions")
-      .select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,participant_note,review_status,review_note,reviewed_at,created_at")
+      .select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,reviewed_at,created_at")
       .order("created_at", { ascending: false })
   ]);
 
@@ -272,19 +272,19 @@ function renderActivities() {
   }
 }
 
-async function createProofLink(activity, targetCell, button) {
+async function createStorageLink(objectPath, targetCell, button, label) {
   button.disabled = true;
   button.textContent = "Priprema…";
   const { data, error } = await raceSupabase.storage
     .from("activity-proofs")
-    .createSignedUrl(activity.proof_object_path, 300);
+    .createSignedUrl(objectPath, 300);
   if (error || !data?.signedUrl) {
     setMessage(dashboardMessage, "Dokaz nije moguće otvoriti: " + (error?.message || "nepoznata greška"), "error");
     button.disabled = false;
     button.textContent = "Pokušaj ponovo";
     return;
   }
-  const link = element("a", "proof-link", "Otvori dokaz (link vrijedi 5 min)");
+  const link = element("a", "proof-link", label);
   link.href = data.signedUrl;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
