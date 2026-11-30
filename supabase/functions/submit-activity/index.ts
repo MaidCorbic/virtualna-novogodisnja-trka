@@ -52,7 +52,8 @@ Deno.serve(async (req) => {
     const distance = Number(form.get("distance_km"));
     const date = String(form.get("activity_date") || "");
     const note = String(form.get("participant_note") || "").trim();
-    const proof = form.get("proof");\n    const participantPhoto = form.get("participant_photo");
+    const proof = form.get("proof");
+    const participantPhoto = form.get("participant_photo");\n    const participantPhoto = form.get("participant_photo");
 
     if (!/^VNT27-[0-9]{6}$/.test(code) || token.length < 32 || token.length > 200) {
       return json(400, { error: "Unesi ispravan učesnički kod i pristupni token." });
@@ -78,6 +79,16 @@ Deno.serve(async (req) => {
     if (!allowed.includes(proof.type)) return json(400, { error: "Dozvoljeni su JPG, PNG, WEBP ili PDF fajlovi." });
     const bytes = new Uint8Array(await proof.arrayBuffer());
     if (!validFileSignature(bytes, proof.type)) return json(400, { error: "Sadržaj fajla ne odgovara odabranom formatu." });
+
+    let photoBytes: Uint8Array | null = null;
+    let photoExtension = "";
+    if (participantPhoto instanceof File && participantPhoto.size > 0) {
+      if (participantPhoto.size > 5 * 1024 * 1024) return json(400, { error: "Fotografija može biti velika najviše 5 MB." });
+      if (!["image/jpeg", "image/png", "image/webp"].includes(participantPhoto.type)) return json(400, { error: "Fotografija mora biti JPG, PNG ili WEBP." });
+      photoBytes = new Uint8Array(await participantPhoto.arrayBuffer());
+      if (!validFileSignature(photoBytes, participantPhoto.type)) return json(400, { error: "Sadržaj fotografije ne odgovara odabranom formatu." });
+      photoExtension = ({ "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp" } as Record<string,string>)[participantPhoto.type];
+    }
 
     const admin = createClient(supabaseUrl, serviceKey, {
       auth: { persistSession: false, autoRefreshToken: false }
@@ -125,17 +136,31 @@ Deno.serve(async (req) => {
       return json(500, { error: "Dokaz nije moguće sačuvati. Pokušaj ponovo." });
     }
 
-    let photoObjectPath: string | null = null;\n    if (photoBytes && participantPhoto instanceof File) {\n      photoObjectPath = `${participant.participant_id}/photos/${crypto.randomUUID()}.${photoExtension}`;\n      const { error: photoUploadError } = await admin.storage.from("activity-proofs").upload(photoObjectPath, photoBytes, {\n        contentType: participantPhoto.type, upsert: false\n      });\n      if (photoUploadError) {\n        await admin.storage.from("activity-proofs").remove([objectPath]);\n        console.error("Optional participant photo upload failed:", photoUploadError.message);\n        return json(500, { error: "Fotografiju nije moguće sačuvati. Pokušaj ponovo ili pošalji aktivnost bez nje." });\n      }\n    }\n\n    const { error: insertError } = await admin.from("activity_submissions").insert({
+    let photoObjectPath: string | null = null;\n    if (photoBytes && participantPhoto instanceof File) {\n      photoObjectPath = `${participant.participant_id}/photos/${crypto.randomUUID()}.${photoExtension}`;\n      const { error: photoUploadError } = await admin.storage.from("activity-proofs").upload(photoObjectPath, photoBytes, {\n        contentType: participantPhoto.type, upsert: false\n      });\n      if (photoUploadError) {\n        await admin.storage.from("activity-proofs").remove([objectPath]);\n        console.error("Optional participant photo upload failed:", photoUploadError.message);\n        return json(500, { error: "Fotografiju nije moguće sačuvati. Pokušaj ponovo ili pošalji aktivnost bez nje." });\n      }\n    }\n\n    let photoObjectPath: string | null = null;
+    if (photoBytes && participantPhoto instanceof File) {
+      photoObjectPath = `${participant.participant_id}/photos/${crypto.randomUUID()}.${photoExtension}`;
+      const { error: photoUploadError } = await admin.storage.from("activity-proofs").upload(photoObjectPath, photoBytes, {
+        contentType: participantPhoto.type, upsert: false
+      });
+      if (photoUploadError) {
+        await admin.storage.from("activity-proofs").remove([objectPath]);
+        console.error("Optional participant photo upload failed:", photoUploadError.message);
+        return json(500, { error: "Fotografiju nije moguće sačuvati. Pokušaj ponovo ili pošalji aktivnost bez nje." });
+      }
+    }
+
+    const { error: insertError } = await admin.from("activity_submissions").insert({
       participant_id: participant.participant_id,
       activity_type: type,
       distance_km: distance,
       activity_date: date,
       proof_object_path: objectPath,
+      photo_object_path: photoObjectPath,
       participant_note: note || null,
       review_status: "pending"
     });
     if (insertError) {
-      await admin.storage.from("activity-proofs").remove([objectPath]);
+      await admin.storage.from("activity-proofs").remove([objectPath, ...(photoObjectPath ? [photoObjectPath] : [])]);
       console.error("Activity record insert failed:", insertError.message);
       return json(500, { error: "Prijava aktivnosti nije sačuvana. Pokušaj ponovo." });
     }
