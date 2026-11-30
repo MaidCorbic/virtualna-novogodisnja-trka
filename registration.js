@@ -10,23 +10,9 @@ const form = document.querySelector("#registration-form");
 if (form) {
   const fieldset = form.querySelector("fieldset");
   const status = document.querySelector("#registration-form-status");
-  const minorToggle = form.elements.namedItem("is_minor");
-  const guardianFields = form.querySelector(".guardian-fields");
-  const result = document.querySelector("#registration-result");
+   const result = document.querySelector("#registration-result");
 
-  const updateGuardianFields = () => {
-    const isMinor = Boolean(minorToggle?.checked);
-    guardianFields.hidden = !isMinor;
-    for (const input of guardianFields.querySelectorAll("input")) {
-      input.disabled = !isMinor || !REGISTRATION_ENABLED;
-      input.required = isMinor && input.name !== "guardian_consent";
-    }
-    const consent = form.elements.namedItem("guardian_consent");
-    if (consent) consent.required = isMinor;
-  };
 
-  if (minorToggle) minorToggle.addEventListener("change", updateGuardianFields);
-  updateGuardianFields();
 
   if (REGISTRATION_ENABLED) {
     fieldset.disabled = false;
@@ -41,7 +27,7 @@ if (form) {
     if (!REGISTRATION_ENABLED || !form.reportValidity()) return;
 
     const values = new FormData(form);
-    const isMinor = values.get("is_minor") === "on";
+    const isMinor = false;
     const button = form.querySelector('button[type="submit"]');
     button.disabled = true;
     status.textContent = t("Obrađujemo prijavu…");
