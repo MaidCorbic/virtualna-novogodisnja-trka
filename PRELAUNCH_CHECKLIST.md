@@ -5,7 +5,7 @@ Ovaj dokument razdvaja automatske provjere od koraka koji zahtijevaju pristup vl
 ## 1. Mobilni i desktop prikaz
 
 - [x] GitHub Actions workflow `Website pre-launch smoke tests` prolazi (run 46391296228, 30.11.2026.).
-- [ ] Pregledati artefakte `website-smoke-screenshots` na telefonu i računaru.
+- [x] 30.11.2026. Pregledani CI screenshot artefakti `website-smoke-screenshots` (desktop i mobile full-page). Ovo ne zamjenjuje ručni test na stvarnom telefonu/računaru.
 - [ ] Ručno provjeriti navigaciju, carousel, jezičke opcije, kontrast, obrazac i footer u stvarnom Android/iOS pregledniku.
 - [ ] Testirati Chrome, Safari i Firefox ako su dostupni.
 - Napomena: automatski test ne potvrđuje sve vizuelne detalje niti pristupačnost; služi kao regresijska provjera.
@@ -33,13 +33,13 @@ Frontend koristi projekat `https://cuuroeapokapqdxclxku.supabase.co`. Publishabl
 U Supabase Dashboardu provjeriti:
 - [ ] Projekat je aktivan i izabrana regija odgovara planu događaja (za većinu učesnika iz BiH/Evrope razmotriti Frankfurt ako je dostupna).
 - [x] Regija je navedena u obavijesti o privatnosti: Supabase projekat je u `eu-west-1` (Irska). Potvrditi da ova lokacija odgovara planu organizatora.
-- [x] Sve migracije do `202611300003_index_activity_reviewed_by.sql` primijenjene su na povezanoj produkcijskoj bazi; provjeriti ponovo nakon budućih izmjena.
+- [x] Sve produkcijske migracije do `202611300005_lock_down_registration_rpcs.sql` potvrđene su u bazi; uključuju javni poredak i zaključavanje registracijskih RPC privilegija.
 - [x] Privatni Storage bucket `activity-proofs` postoji; `public = false`; dozvoljeni MIME tipovi i limit 10 MB su potvrđeni.
 - [x] RLS je uključen na `participants`, `activity_submissions`, `event_admins`, `registration_rate_limits` i `activity_submission_rate_limits`.
 - [x] Anon korisnik nema direktan SELECT pristup ličnim podacima, dokazima ili rate-limit tabeli (provjereno SQL privilegijama).
 - [x] `register_participant` je izvršiv samo od `service_role` nakon migracije rate-limit zaštite (provjereno SQL privilegijama).
 - [x] `consume_registration_rate_limit` i `consume_activity_submission_rate_limit` izvršivi su samo od `service_role` (provjereno SQL privilegijama).
-- [x] Migracije `202611300002_activity_submission_rate_limits.sql` i `202611300003_index_activity_reviewed_by.sql` su primijenjene.
+- [x] Migracije `202611300002_activity_submission_rate_limits.sql`, `202611300003_index_activity_reviewed_by.sql`, `202611300004_public_leaderboard.sql` i `202611300005_lock_down_registration_rpcs.sql` primijenjene su.
 - [x] Edge Function `submit-activity` je aktivna, verzija 7, s ograničenjem od 10 zahtjeva/IP/sat i 5 zahtjeva/učesnik/dan.
 - [x] `get_public_event_stats` i `get_public_country_stats` vraćaju samo agregate (SQL poziv provjeren; trenutno 0 učesnika i 0 km, bez podataka o pojedincima).
 - Napomena: sigurnosni savjetnik označava javno izvršive `SECURITY DEFINER` RPC funkcije. Njihova prava su namjerna u trenutnom dizajnu (javni agregati, status uz kod+token i provjera admina); ne ukidati ih bez zamjenske implementacije.
@@ -136,3 +136,21 @@ Tek kada su sve stavke 1–5 potvrđene, organizator može zasebno odobriti prom
 - [x] Privilegovani registracijski i rate-limit RPC-ovi ograničeni su na `service_role`.
 - [ ] Nakon stvarnog probnog odobravanja aktivnosti potvrditi da se redoslijed i zbir javnog poretka ažuriraju očekivano.
 - [ ] Prije objave konačnih rezultata izvršiti završni pregled svih aktivnosti i zaključati poredak organizatorskom objavom.
+
+
+## Dodatna provjera 30.11.2026.
+
+- [x] Produkcijski Supabase projekat je `ACTIVE_HEALTHY`, regija `eu-west-1`; Edge Functions `register-participant` v4, `submit-activity` v7 i `cleanup-retention` v2 su aktivne.
+- [x] Smoke test i Pages deployment na commitu `d37a2e94a36d2d83681f4d7a7e6e5ec6d60ab2a3` završeni su uspješno.
+- [x] Pregledani su desktop i mobile full-page screenshot artefakti iz CI. Potrebna je još ručna provjera na stvarnim uređajima/preglednicima.
+- [x] SQL privilegije potvrđuju da anon nema direktan SELECT nad tabelama učesnika i aktivnosti; anon/authenticated nemaju EXECUTE na registracijskom RPC-u; service_role ima.
+- [x] RLS test u simuliranom JWT kontekstu: admin može pristupiti i mijenjati testne zapise; ne-admin ne vidi učesnike. Testovi su rollbackani.
+- [x] Baza je nakon testiranja čista: 0 učesnika, 0 aktivnosti, 0 dokaza u Storage-u i 0 testnih zapisa u rate-limit tabelama.
+- [ ] Supabase Dashboard tajne ne mogu se potvrditi kroz dostupni projektni SQL/API pristup. Vlasnik mora potvrditi postojanje `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, te `CRON_SECRET` i `EVENT_END_AT` za retention workflow.
+- [ ] Security Advisor i dalje prijavljuje Leaked Password Protection kao isključen. Uključiti u Auth postavkama ako je dostupno na planu.
+- [ ] Security Advisor upozorava na javno izvršive `SECURITY DEFINER` RPC funkcije; pregledane funkcije su namjerno javne (javni agregati/poredak i status uz kod+token), ali upozorenje treba evidentirati kao prihvaćen rizik i povremeno ponovo pregledati. Rate-limit tabele imaju RLS bez policy-ja, što namjerno znači deny-all pristup.
+- [ ] Pravni osnov, obavijest o privatnosti i obrada podataka kod vanjskih procesora zahtijevaju potvrdu organizatora/pravni pregled; to se ne može zaključiti iz tehničkih testova.
+- [ ] FormSubmit aktivacijski e-mail i probna dostava zahtijevaju pristup sandučetu vlasnika; nije potvrđeno.
+- [ ] Social preview nije potvrđen u Facebook/LinkedIn crawlerima; meta oznake trenutno koriste SVG, za koji podrška nije univerzalna.
+
+**Odluka 30.11.2026.:** `REGISTRATION_ENABLED` ostaje `false` dok se ne potvrde pravni osnov/privatnost i serverske tajne. `ACTIVITY_SUBMISSIONS_ENABLED` ostaje `false` najmanje do 15.12.2026. i zasebne provjere toka dokaza. Ne smatrati CI/SQL simulaciju zamjenom za stvarni HTTP end-to-end test.
