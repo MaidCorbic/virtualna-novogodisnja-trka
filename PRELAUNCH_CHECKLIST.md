@@ -81,7 +81,7 @@ Rezultati moraju odgovarati očekivanim pravima iz migracija. Ako nešto odstupa
 - [ ] Potvrditi pravni osnov za svaku svrhu obrade i uskladiti tekst checkboxa za privatnost s tim osnovom; checkbox ne smije predstavljati neodređenu ili prisilnu saglasnost za sve obrade.
 - [x] Dok nezavisna provjera roditelja/staratelja nije implementirana, prijave osoba mlađih od 18 godina odbijaju se i u Edge Function backendu; UI ne prikuplja njihove podatke.
 - [ ] Ako organizator želi uključiti maloljetnike, implementirati i testirati zaseban postupak verifikacije roditelja/staratelja prije uklanjanja backend zabrane.
-- [ ] Pregledati prijenos podataka vanjskim servisima navedenim u politici privatnosti: Supabase, FormSubmit, Google Fonts, jsDelivr, Open-Meteo, Wikimedia Commons, tztz.ba i VisitorBadge. Posebno odlučiti da li je brojač posjeta VisitorBadge potreban i koji je pravni osnov za njegovo korištenje.
+- [ ] Pregledati prijenos podataka vanjskim servisima navedenim u politici privatnosti: Supabase, FormSubmit, Google Fonts, jsDelivr, Open-Meteo, Wikimedia Commons i tztz.ba. Posebno odlučiti da li je brojač posjeta VisitorBadge potreban i koji je pravni osnov za njegovo korištenje.
 - [x] Dodana je Edge Function `cleanup-retention` za brisanje dokaza/fotografija 90 dana nakon konačnih rezultata i prijavnih podataka 12 mjeseci nakon završetka događaja.
 - [ ] Objaviti `cleanup-retention`, postaviti secrets `CRON_SECRET`, `EVENT_END_AT` i `RESULTS_PUBLISHED_AT`, te podesiti dnevni Supabase Cron/vanjski scheduler.
 - [ ] Potvrditi probni poziv, logove i stvarno izvršeno brisanje na testnim zapisima.
