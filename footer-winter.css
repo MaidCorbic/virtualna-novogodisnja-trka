@@ -660,3 +660,38 @@ html[data-theme="dark"] .footer-bottom { color:#b7c8d9; }
     animation: none !important;
   }
 }
+
+
+/* Static New Year footer scene: no snow animation, canvas sled, glow or replay control. */
+.footer-winter-scene {
+  margin-bottom: 38px;
+  height: clamp(300px, 34vw, 410px);
+  min-height: 300px;
+  overflow: hidden;
+}
+.footer-winter-scene .footer-winter-stars,
+.footer-winter-scene .footer-winter-snow,
+.footer-winter-scene .footer-sled-canvas,
+.footer-winter-scene .footer-sled-runner,
+.footer-winter-scene .footer-sled-replay { display: none !important; }
+.footer-winter-scene .footer-winter-moon {
+  box-shadow: none;
+}
+.footer-winter-scene .footer-winter-track {
+  filter: none;
+  opacity: .8;
+}
+.footer-winter-scene .footer-winter-hill-back,
+.footer-winter-scene .footer-winter-hill-front {
+  box-shadow: none;
+}
+.footer-winter-scene .footer-winter-copy h2 {
+  text-shadow: none;
+}
+@media(max-width:760px) {
+  .footer-winter-scene {
+    height: 285px;
+    min-height: 285px;
+    margin-bottom: 30px;
+  }
+}
