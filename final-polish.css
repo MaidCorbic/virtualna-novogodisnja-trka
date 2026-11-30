@@ -1,0 +1,224 @@
+/* Final usability and visual refinement — 30 Nov 2026 */
+html, body { cursor: auto !important; }
+a, button, [role="button"], summary, select, label { cursor: pointer; }
+.holiday-cursor, #holiday-cursor, .snowflake-cursor, [data-holiday-cursor] { display: none !important; }
+
+/* Clear, brighter extended registration callout in the hero. */
+.hero-event-card .challenge-late-period {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 5px !important;
+  margin-top: 17px !important;
+  padding: 14px 16px 15px !important;
+  border: 1px solid rgba(110, 190, 232, .9) !important;
+  border-radius: 13px !important;
+  background: linear-gradient(125deg, #e5f6ff 0%, #c7eaff 54%, #b4def8 100%) !important;
+  box-shadow: 0 9px 24px rgba(3, 18, 37, .2), inset 0 1px 0 rgba(255,255,255,.8) !important;
+}
+.hero-event-card .challenge-late-period > span {
+  color: #17618e !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  letter-spacing: .15em !important;
+}
+.hero-event-card .challenge-late-period > strong {
+  color: #092c4b !important;
+  font-size: clamp(15px, 1.3vw, 17px) !important;
+  font-weight: 900 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -.02em !important;
+}
+.hero-event-card .challenge-late-period > small {
+  color: #285574 !important;
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+}
+
+/* Participant shortcuts: three distinct, hero-inspired cards rather than a single block. */
+.participant-zone {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.participant-zone-heading {
+  max-width: 760px;
+  margin: 0 auto 28px !important;
+  text-align: center !important;
+}
+.participant-quick-nav {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 17px !important;
+  align-items: stretch;
+}
+.participant-action {
+  position: relative;
+  isolation: isolate;
+  display: flex !important;
+  min-height: 218px;
+  flex-direction: column;
+  align-items: flex-start !important;
+  justify-content: flex-start;
+  overflow: hidden;
+  padding: 25px 23px !important;
+  border: 1px solid rgba(151, 205, 238, .32) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(145deg, #164b73 0%, #123653 58%, #0d2945 100%) !important;
+  box-shadow: 0 15px 36px rgba(10, 34, 57, .16), inset 0 1px 0 rgba(255,255,255,.11) !important;
+  color: #fff !important;
+  text-align: left !important;
+  text-decoration: none !important;
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease, opacity .5s ease !important;
+}
+.participant-action::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 190px;
+  height: 190px;
+  right: -85px;
+  top: -105px;
+  border: 1px solid rgba(194, 229, 249, .2);
+  border-radius: 50%;
+  box-shadow: 0 0 0 18px rgba(194,229,249,.035), 0 0 0 38px rgba(194,229,249,.025);
+}
+.participant-action::after {
+  content: "";
+  position: absolute;
+  left: 23px;
+  right: 23px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, #8ed5ff, #c9edff 55%, transparent);
+  opacity: .8;
+}
+.participant-action-activity { background: linear-gradient(145deg, #15536b 0%, #12435d 58%, #0d2e49 100%) !important; }
+.participant-action-status { background: linear-gradient(145deg, #234a70 0%, #193c5e 58%, #102d4a 100%) !important; }
+.participant-action-number {
+  color: #bce7ff !important;
+  font-size: 9px !important;
+  font-weight: 900 !important;
+  letter-spacing: .16em !important;
+}
+.participant-action > strong {
+  margin-top: 19px !important;
+  color: #fff !important;
+  font-size: clamp(18px, 1.6vw, 22px) !important;
+  line-height: 1.2 !important;
+}
+.participant-action-description {
+  max-width: 260px !important;
+  margin: 10px 0 20px !important;
+  color: #d5e7f5 !important;
+  font-size: 12px !important;
+  line-height: 1.65 !important;
+}
+.participant-action-cta {
+  margin-top: auto;
+  padding: 8px 12px;
+  border: 1px solid rgba(205, 235, 255, .36);
+  border-radius: 999px;
+  background: rgba(226, 245, 255, .1);
+  color: #fff !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: .04em;
+}
+.participant-action:hover {
+  transform: translateY(-6px) !important;
+  border-color: rgba(176, 224, 252, .8) !important;
+  box-shadow: 0 22px 44px rgba(10, 34, 57, .23), inset 0 1px 0 rgba(255,255,255,.16) !important;
+}
+.participant-action.reveal-ready:not(.is-revealed) { opacity: 0; transform: translateY(18px); }
+.participant-action.is-revealed { opacity: 1; transform: translateY(0); }
+.participant-action.reveal-ready:nth-child(2) { transition-delay: .07s !important; }
+.participant-action.reveal-ready:nth-child(3) { transition-delay: .14s !important; }
+
+/* Keep the four-step guide clean and text-led. */
+.step-icon { display: none !important; }
+.steps-grid .step-card { padding-top: 25px; }
+.activity-grid-premium { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.activity-tile-premium { min-height: 112px; }
+
+/* Centre the explanation below the evidence workflow heading. */
+.activity-review-heading {
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center !important;
+}
+.activity-review-heading > p { margin-inline: auto !important; }
+
+/* Action buttons use clear contrast and a consistent blue identity. */
+.participant-status-form .registration-submit {
+  color: #fff !important;
+  background: linear-gradient(115deg, #1d5d8b, #123d65) !important;
+  border: 1px solid #2e78aa !important;
+  box-shadow: 0 9px 22px rgba(16, 61, 101, .2) !important;
+}
+.participant-status-form .registration-submit:hover {
+  background: linear-gradient(115deg, #2878aa, #174d79) !important;
+}
+.contact-submit {
+  border: 1px solid #2d6795 !important;
+  border-radius: 10px !important;
+  background: linear-gradient(115deg, #1b527e, #102f50) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 22px rgba(13, 48, 80, .16);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.contact-submit:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(115deg, #286c9d, #17456f) !important;
+  box-shadow: 0 14px 28px rgba(13, 48, 80, .22);
+}
+.contact-submit b { color: #c6eaff !important; }
+
+/* Make the privacy section numbering deliberate and legible. */
+.privacy-card > span {
+  width: 34px !important;
+  height: 27px !important;
+  border-radius: 8px !important;
+  background: #e4f1fa !important;
+  color: #245d85 !important;
+  font-size: 10px !important;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme="dark"] .privacy-card > span {
+  background: #203d59 !important;
+  color: #c6eaff !important;
+}
+
+/* Compact, polished music control on phones. */
+@media (max-width: 760px) {
+  #glavna-navigacija .nav-tools .music-toggle {
+    min-height: 44px !important;
+    padding: 9px 14px !important;
+    gap: 9px !important;
+    border: 1px solid rgba(137, 199, 237, .55) !important;
+    border-radius: 999px !important;
+    background: linear-gradient(125deg, #1b527d, #102f50) !important;
+    color: #fff !important;
+    box-shadow: 0 7px 18px rgba(10, 40, 67, .18);
+    font-size: 10px !important;
+    font-weight: 800 !important;
+  }
+  #glavna-navigacija .nav-tools .music-toggle-icon { color: #c6eaff !important; font-size: 18px !important; }
+  #glavna-navigacija .nav-tools .music-toggle[aria-pressed="true"] {
+    border-color: #8fd5ff !important;
+    background: linear-gradient(125deg, #2879aa, #164c75) !important;
+    color: #fff !important;
+    box-shadow: 0 0 0 3px rgba(143,213,255,.13), 0 8px 20px rgba(10,40,67,.2);
+  }
+  .participant-quick-nav { grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; }
+  .participant-action { min-height: 184px; padding: 21px 19px !important; }
+  .participant-action::after { left: 19px; right: 19px; }
+  .activity-grid-premium { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+}
+@media (max-width: 430px) {
+  .activity-grid-premium { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .participant-action, .contact-submit { transition: none !important; }
+  .participant-action.reveal-ready:not(.is-revealed) { opacity: 1; transform: none; }
+}
