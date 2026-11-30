@@ -248,3 +248,53 @@ html[data-theme="dark"] .public-participants-table td { color:#eef4fa; }
     order: 0 !important;
   }
 }
+
+
+/* Keep participant shortcuts grouped directly under the participant-zone heading on phones. */
+@media (max-width: 760px) {
+  #prijava.participant-zone {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 18px !important;
+  }
+  #prijava .participant-shortcuts {
+    display: flex !important;
+    flex-direction: column !important;
+    order: 0 !important;
+    position: static !important;
+    width: 100% !important;
+    transform: none !important;
+  }
+  #prijava .participant-zone-heading,
+  #prijava .participant-quick-nav {
+    position: static !important;
+    inset: auto !important;
+    order: 0 !important;
+    width: 100% !important;
+    transform: none !important;
+  }
+  #prijava .participant-quick-nav {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    margin: 0 !important;
+  }
+  #prijava > .participant-panel {
+    order: 1 !important;
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;
+  }
+}
+
+/* Contact links: text-only, with no leading symbols or trailing arrows. */
+.contact-copy .contact-direct {
+  gap: 0 !important;
+}
+.contact-copy .contact-direct > b {
+  display: none !important;
+}
+.contact-copy .contact-direct > span {
+  display: block;
+  min-width: 0;
+}
