@@ -321,7 +321,7 @@
       resetRide();
     });
   }
-  if(reducedMotion){progress=.62;render(0,0);}
+  if(reducedMotion){progress=0;render(0,0);}
   else if("IntersectionObserver" in window){
     const observer=new IntersectionObserver(entries=>{
       visible=entries.some(entry=>entry.isIntersecting);
