@@ -54,6 +54,7 @@ Deno.serve(async (req) => {
     const email = String(body?.email || "").trim().toLowerCase();
     const city = String(body?.city || "").trim();
     const country = String(body?.country || "").trim();
+    const clubName = String(body?.club_name || "").trim();
     const age = Number(body?.age);
     const isMinor = body?.is_minor === true;
     const adultConfirmation = body?.adult_confirmation === true;
@@ -65,7 +66,7 @@ Deno.serve(async (req) => {
 
     if (fullName.length < 2 || fullName.length > 120 ||
         email.length < 5 || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-        city.length > 120 || country.length > 120 || !Number.isInteger(age) || age < 18 || age > 120) {
+        city.length > 120 || country.length > 120 || clubName.length > 120 || !Number.isInteger(age) || age < 18 || age > 120) {
       return json(400, { error: "Provjeri ime, e-mail adresu, godine, mjesto i državu. Godine moraju biti cijeli broj od 18 do 120." });
     }
     if (!privacyConsent || !rulesConsent) {
@@ -111,14 +112,15 @@ Deno.serve(async (req) => {
       p_guardian_email: guardianEmail,
       p_guardian_consent: guardianConsent,
       p_privacy_consent: privacyConsent,
-      p_rules_consent: rulesConsent
+      p_rules_consent: rulesConsent,
+      p_club_name: clubName || null
     });
     if (error) {
       const message = error.message || "";
       if (message.includes("Prijava s ovom e-mail adresom već postoji")) {
         return json(409, { error: "Prijava s ovom e-mail adresom već postoji." });
       }
-      if (message.includes("Registracija trenutno nije otvorena")) {
+      if (message.includes("Rok za registraciju je završen")) {
         return json(403, { error: "Registracija trenutno nije otvorena." });
       }
       if (message.includes("Unesi ") || message.includes("Potrebna je") ||
