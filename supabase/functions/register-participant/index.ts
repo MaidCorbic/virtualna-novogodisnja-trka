@@ -56,6 +56,7 @@ Deno.serve(async (req) => {
     const country = String(body?.country || "").trim();
     const clubName = String(body?.club_name || "").trim();
     const age = Number(body?.age);
+    const gender = String(body?.gender || "").trim() || null;
     const isMinor = body?.is_minor === true;
     const adultConfirmation = body?.adult_confirmation === true;
     const guardianName = isMinor ? String(body?.guardian_name || "").trim() : null;
@@ -66,7 +67,7 @@ Deno.serve(async (req) => {
 
     if (fullName.length < 2 || fullName.length > 120 ||
         email.length < 5 || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-        city.length > 120 || country.length > 120 || clubName.length > 120 || !Number.isInteger(age) || age < 18 || age > 120) {
+        city.length > 120 || country.length > 120 || clubName.length > 120 || (gender !== null && !["female","male","other","prefer_not_to_say"].includes(gender)) || !Number.isInteger(age) || age < 18 || age > 120) {
       return json(400, { error: "Provjeri ime, e-mail adresu, godine, mjesto i državu. Godine moraju biti cijeli broj od 18 do 120." });
     }
     if (!privacyConsent || !rulesConsent) {
@@ -113,7 +114,8 @@ Deno.serve(async (req) => {
       p_guardian_consent: guardianConsent,
       p_privacy_consent: privacyConsent,
       p_rules_consent: rulesConsent,
-      p_club_name: clubName || null
+      p_club_name: clubName || null,
+      p_gender: gender
     });
     if (error) {
       const message = error.message || "";
