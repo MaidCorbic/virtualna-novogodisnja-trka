@@ -78,12 +78,12 @@ Funkcija `cleanup-retention` uklanja dokaze i opcionalne fotografije 90 dana nak
 1. Objavi `supabase/functions/cleanup-retention/index.ts` kao Edge Function `cleanup-retention`.
 2. U Edge Function secrets postavi:
    - `CRON_SECRET`: nasumičan tajni niz od najmanje 32 bajta.
-   - `EVENT_END_AT`: stvarni završetak događaja u ISO 8601 UTC formatu, npr. `2027-01-15T23:00:00Z`.
-   - `RESULTS_PUBLISHED_AT`: stvarni datum i vrijeme objave konačnih rezultata u ISO 8601 UTC formatu. Vrijednost mora biti jednaka ili kasnija od `EVENT_END_AT`.
+   - `EVENT_END_AT`: stvarni završetak događaja u ISO 8601 UTC formatu. Prema objavljenom roku, takmičenje završava 15.01.2027. u 23:59:59 po vremenu u BiH, što odgovara `2027-01-15T22:59:59Z`.
+   - `RESULTS_PUBLISHED_AT`: stvarni datum i vrijeme objave konačnih rezultata u ISO 8601 UTC formatu. Plan je objaviti konačni poredak odmah nakon završetka takmičenja 15.01.2027.; ovu vrijednost unesi tek kada rezultati zaista budu objavljeni (ne postavljaj je unaprijed). Vrijednost mora biti jednaka ili kasnija od `EVENT_END_AT`.
 3. U Supabase Cron ili pouzdanom vanjskom scheduleru podesi dnevni POST poziv na `https://cuuroeapokapqdxclxku.supabase.co/functions/v1/cleanup-retention` sa zaglavljem `Authorization: Bearer <CRON_SECRET>`. Ne stavljaj tajnu u repozitorij, URL ili frontend.
 4. Prvi poziv će prije isteka roka vratiti datum narednog brisanja bez uklanjanja podataka. Nakon pokretanja provjeravaj odgovor funkcije i logove; ne označavaj stavku kao završenu dok dnevni scheduler ne bude aktivan i probni poziv potvrđen.
 
-Funkcija ne može sama znati kada su konačni rezultati zaista objavljeni: `RESULTS_PUBLISHED_AT` mora unijeti organizator nakon stvarne objave. Ako se datum rezultata promijeni, ažuriraj secret prije isteka roka.
+Funkcija ne može sama znati kada su konačni rezultati zaista objavljeni: `RESULTS_PUBLISHED_AT` mora unijeti organizator nakon stvarne objave. Ako se datum ili vrijeme rezultata promijeni, ažuriraj secret prije isteka roka. Događaj završava 15.01.2027. u 23:59:59 po vremenu u BiH (`2027-01-15T22:59:59Z`); rok od 90 dana za dokaze počinje od stvarnog vremena objave konačnog poretka.
 
 ## 7. Sigurnosna podešavanja Auth-a
 
