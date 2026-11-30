@@ -28,20 +28,39 @@ Deno.serve(async (req) => {
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   const eventEndRaw = Deno.env.get("EVENT_END_AT");
   const resultsPublishedRaw = Deno.env.get("RESULTS_PUBLISHED_AT");
-  if (!supabaseUrl || !serviceKey || !eventEndRaw || !resultsPublishedRaw) {
-    return json(503, { error: "Retention configuration is incomplete." });
+  if (!supabaseUrl || !serviceKey || !eventEndRaw) {
+    return json(503, { error: "Retention configuration is incomplete: set SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY and EVENT_END_AT." });
   }
 
   const eventEnd = new Date(eventEndRaw);
+  if (!Number.isFinite(eventEnd.getTime())) {
+    return json(500, { error: "EVENT_END_AT is invalid." });
+  }
+
+  const now = new Date();
+  if (!resultsPublishedRaw) {
+    if (now < eventEnd) {
+      return json(200, {
+        success: true,
+        waiting_for_results_publication: true,
+        evidence_deleted: 0,
+        participants_deleted: 0,
+        event_end_at: eventEnd.toISOString(),
+        message: "No data will be deleted until the organiser records the actual final-results publication time."
+      });
+    }
+    return json(503, {
+      error: "Set RESULTS_PUBLISHED_AT to the actual final-results publication timestamp before retention cleanup can proceed."
+    });
+  }
+
   const resultsPublished = new Date(resultsPublishedRaw);
-  if (!Number.isFinite(eventEnd.getTime()) || !Number.isFinite(resultsPublished.getTime()) ||
-      resultsPublished < eventEnd) {
-    return json(500, { error: "EVENT_END_AT or RESULTS_PUBLISHED_AT is invalid." });
+  if (!Number.isFinite(resultsPublished.getTime()) || resultsPublished < eventEnd) {
+    return json(500, { error: "RESULTS_PUBLISHED_AT is invalid or earlier than EVENT_END_AT." });
   }
 
   const evidenceCutoff = new Date(resultsPublished.getTime() + 90 * 24 * 60 * 60 * 1000);
   const participantCutoff = addUtcMonths(eventEnd, 12);
-  const now = new Date();
   if (now < evidenceCutoff) {
     return json(200, {
       success: true,
