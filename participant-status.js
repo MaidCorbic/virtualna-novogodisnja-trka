@@ -67,7 +67,15 @@ if (form) {
       const note = document.createElement("p");
       note.className = "participant-status-note";
       note.textContent = t("Prikazani su samo podaci povezani s unesenim kodom i tokenom. Ako status nije ispravan ili imaš pitanje, kontaktiraj organizatora.");
-      result.append(heading, grid, note);
+      result.append(heading, grid);
+      if (record.achievement_approved === true) {
+        const diplomaLink = document.createElement("a");
+        diplomaLink.className = "participant-diploma-link";
+        diplomaLink.href = "./medal.html";
+        diplomaLink.textContent = t("Preuzmi svoju digitalnu diplomu");
+        result.append(diplomaLink);
+      }
+      result.append(note);
       result.hidden = false;
       message.textContent = t("Podaci su uspješno učitani.");
       form.elements.namedItem("access_token").value = "";
