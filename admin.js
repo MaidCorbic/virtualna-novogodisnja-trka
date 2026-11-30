@@ -109,8 +109,11 @@ async function loadDashboard() {
 function renderStats() {
   const pendingParticipants = participants.filter((item) => item.registration_status === "pending").length;
   const pendingActivities = activities.filter((item) => item.review_status === "pending").length;
+  const approvedParticipantIds = new Set(
+    participants.filter((item) => item.registration_status === "approved").map((item) => item.id)
+  );
   const approvedKm = activities
-    .filter((item) => item.review_status === "approved")
+    .filter((item) => item.review_status === "approved" && approvedParticipantIds.has(item.participant_id))
     .reduce((sum, item) => sum + Number(item.distance_km || 0), 0);
 
   $("#stat-participants").textContent = String(participants.length);
@@ -124,8 +127,11 @@ function renderParticipants() {
   const query = $("#participant-search").value.trim().toLocaleLowerCase("bs");
   const filter = $("#participant-filter").value;
   const approvedDistanceByParticipant = new Map();
+  const approvedParticipantIds = new Set(
+    participants.filter((item) => item.registration_status === "approved").map((item) => item.id)
+  );
   for (const activity of activities) {
-    if (activity.review_status !== "approved") continue;
+    if (activity.review_status !== "approved" || !approvedParticipantIds.has(activity.participant_id)) continue;
     approvedDistanceByParticipant.set(
       activity.participant_id,
       (approvedDistanceByParticipant.get(activity.participant_id) || 0) + Number(activity.distance_km || 0)
@@ -344,7 +350,12 @@ function exportParticipantsCsv() {
     item.participant_code, item.full_name, item.email, item.city, item.country,
     labels[item.registration_status] || item.registration_status, formatDate(item.created_at, true)
   ]);
-  const quote = (value) => '"' + String(value ?? "").replaceAll('"', '""') + '"';
+  // Prevent spreadsheet formula injection from participant-controlled fields.
+  const quote = (value) => {
+    let safe = String(value ?? "");
+    if (/^[\\s\\u0000-\\u001f]*[=+@-]/.test(safe)) safe = "'" + safe;
+    return '"' + safe.replaceAll('"', '""') + '"';
+  };
   const csv = "\uFEFF" + [headers, ...rows].map((row) => row.map(quote).join(";")).join("\r\n");
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
