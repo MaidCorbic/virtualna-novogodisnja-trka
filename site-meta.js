@@ -3,6 +3,8 @@
 
   const clock = document.getElementById("tuzla-clock");
   const clockTime = clock?.querySelector("time");
+  const dateLabel = document.getElementById("tuzla-date");
+  const eventStatus = document.getElementById("event-status");
   const weather = document.getElementById("tuzla-weather");
 
   // Always use Tuzla's local time, independent of the visitor's device timezone.
@@ -14,12 +16,52 @@
     hourCycle: "h23"
   });
 
+  const dateFormatters = {
+    bs: new Intl.DateTimeFormat("bs-BA", { timeZone: "Europe/Sarajevo", day: "numeric", month: "long", year: "numeric" }),
+    en: new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Sarajevo", day: "numeric", month: "long", year: "numeric" }),
+    de: new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Sarajevo", day: "numeric", month: "long", year: "numeric" })
+  };
+  const statusCopy = {
+    bs: { upcoming: "Prijave počinju 1. decembra", open: "Prijave otvorene", active: "Trka je u toku", finished: "Trka završena" },
+    en: { upcoming: "Registration opens 1 December", open: "Registration open", active: "Race in progress", finished: "Race finished" },
+    de: { upcoming: "Anmeldung ab 1. Dezember", open: "Anmeldung geöffnet", active: "Lauf ist im Gange", finished: "Lauf beendet" }
+  };
+
+  const getTuzlaDateKey = (date) => {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Europe/Sarajevo", year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(date);
+    const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+    return values.year + "-" + values.month + "-" + values.day;
+  };
+
+  const updateEventStatus = (now) => {
+    if (!eventStatus) return;
+    const dateKey = getTuzlaDateKey(now);
+    const language = document.documentElement.lang || "bs";
+    const copy = statusCopy[language] || statusCopy.bs;
+    let state = "upcoming";
+    if (dateKey >= "2027-01-16") state = "finished";
+    else if (dateKey >= "2026-12-15") state = "active";
+    else if (dateKey >= "2026-12-01") state = "open";
+    eventStatus.textContent = copy[state];
+    eventStatus.dataset.status = state;
+    eventStatus.setAttribute("aria-label", "Status događaja: " + copy[state]);
+  };
+
   const updateClock = () => {
-    if (!clockTime) return;
     const now = new Date();
-    clockTime.textContent = timeFormatter.format(now);
-    clockTime.dateTime = now.toISOString();
-    clock.setAttribute("aria-label", "Lokalno vrijeme u Tuzli: " + clockTime.textContent);
+    if (clockTime) {
+      clockTime.textContent = timeFormatter.format(now);
+      clockTime.dateTime = now.toISOString();
+      clock.setAttribute("aria-label", "Lokalno vrijeme u Tuzli: " + clockTime.textContent);
+    }
+    if (dateLabel) {
+      const language = document.documentElement.lang || "bs";
+      dateLabel.textContent = (dateFormatters[language] || dateFormatters.bs).format(now);
+      dateLabel.dateTime = getTuzlaDateKey(now);
+    }
+    updateEventStatus(now);
   };
 
   if (clockTime) {
@@ -36,6 +78,8 @@
     });
     window.addEventListener("pageshow", updateClock);
   }
+
+  window.addEventListener("race-language-change", () => updateClock());
 
   const endpoint = "https://api.open-meteo.com/v1/forecast?latitude=44.5384&longitude=18.6671&current=temperature_2m,weather_code&temperature_unit=celsius&timezone=Europe%2FSarajevo";
   const loadWeather = async () => {
