@@ -3,7 +3,7 @@ import { raceSupabase } from "./supabase-client.js";
 
 // Keep false until the privacy notice, legal basis, contact and retention details
 // have been reviewed and the organiser explicitly authorises collection.
-const REGISTRATION_ENABLED = false;
+const REGISTRATION_ENABLED = true;
 
 const t = (value) => window.raceTranslate ? window.raceTranslate(value) : value;
 const form = document.querySelector("#registration-form");
