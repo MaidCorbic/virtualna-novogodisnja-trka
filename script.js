@@ -395,19 +395,18 @@
     // On phones, migrate visitors from the old default-off state to snowfall on.
     // After this first visit, the visitor's own toggle choice is respected.
     if (mobileSnowQuery.matches && !mobileDefaultApplied) {
-      snowEnabled = true;
+      snowEnabled = !prefersReducedMotion;
       localStorage.setItem("race-snow-mobile-default-v1", "yes");
       localStorage.setItem("race-snow", "on");
     } else if (savedSnow === "on" || savedSnow === "off") {
       snowEnabled = savedSnow === "on";
     }
   } catch {}
-  if (prefersReducedMotion) snowEnabled = false;
-
   const renderSnow = () => {
     if (!snowLayer) return;
     snowLayer.replaceChildren();
-    if (!snowEnabled || prefersReducedMotion) return;
+    snowLayer.classList.toggle("is-enabled", snowEnabled);
+    if (!snowEnabled) return;
     const count = mobileSnowQuery.matches ? (saveData ? 12 : 18) : (saveData ? 20 : 30);
     const fragment = document.createDocumentFragment();
     for (let i = 0; i < count; i += 1) {
@@ -434,12 +433,11 @@
     snowToggle.setAttribute("aria-pressed", String(snowEnabled));
     snowToggle.setAttribute("aria-label", snowEnabled ? labels.disable : labels.enable);
     snowToggle.title = snowEnabled ? labels.disable : labels.enable;
-    snowToggle.disabled = prefersReducedMotion;
+    snowToggle.disabled = false;
   };
 
   if (snowToggle) {
     snowToggle.addEventListener("click", () => {
-      if (prefersReducedMotion) return;
       snowEnabled = !snowEnabled;
       try { localStorage.setItem("race-snow", snowEnabled ? "on" : "off"); } catch {}
       renderSnow();
