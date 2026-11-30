@@ -79,7 +79,7 @@ if (form) {
       copy.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(
-            "Kod: " + registration.participant_code + "\\nToken: " + registration.access_token
+            "Kod: " + registration.participant_code + "\nToken: " + registration.access_token
           );
           copy.textContent = t("Podaci su kopirani");
           copy.classList.add("is-copied");
