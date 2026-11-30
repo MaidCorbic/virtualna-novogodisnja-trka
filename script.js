@@ -279,16 +279,25 @@
     }, { once: true });
   }
 
-  // Radio Kalman mini-player in the main navigation.
+  // Radio Kameleon mini-player in the main navigation.
   const radioToggle = document.querySelector("#nav-radio-toggle");
   const radioPanel = document.querySelector("#nav-radio-panel");
-  const radioPlayer = document.querySelector("#kalman-radio-player");
+  const radioPlayer = document.querySelector("#kameleon-radio-player");
   if (radioToggle && radioPanel) {
     radioToggle.addEventListener("click", () => {
       const open = radioToggle.getAttribute("aria-expanded") === "true";
       radioToggle.setAttribute("aria-expanded", String(!open));
       radioPanel.hidden = open;
-      if (open && radioPlayer) radioPlayer.pause();
+      if (open && radioPlayer) {
+        radioPlayer.pause();
+      } else if (radioPlayer) {
+        const playback = radioPlayer.play();
+        if (playback && typeof playback.catch === "function") {
+          playback.catch(() => {
+            radioPlayer.controls = true;
+          });
+        }
+      }
     });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && radioToggle.getAttribute("aria-expanded") === "true") {
