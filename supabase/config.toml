@@ -3,3 +3,6 @@ verify_jwt = false
 
 [functions.register-participant]
 verify_jwt = false
+
+[functions.cleanup-retention]
+verify_jwt = false
