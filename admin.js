@@ -434,6 +434,17 @@ function exportParticipantsCsv() {
 
 $("#export-csv-button").addEventListener("click", exportParticipantsCsv);
 
+async function copyAdminLink(value, label) {
+  try {
+    await navigator.clipboard.writeText(value);
+    setMessage(dashboardMessage, label + " je kopiran u međuspremnik.", "success");
+  } catch {
+    setMessage(dashboardMessage, "Kopiranje nije dostupno u ovom pregledniku. Otvori javnu stranicu i kopiraj adresu ručno.", "error");
+  }
+}
+$("#copy-public-link")?.addEventListener("click", () => copyAdminLink("https://maidcorbic.github.io/virtualna-novogodisnja-trka/", "Javni link"));
+$("#copy-registration-link")?.addEventListener("click", () => copyAdminLink("https://maidcorbic.github.io/virtualna-novogodisnja-trka/#registracijski-obrazac", "Link prijave"));
+
 loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = $("#login-button");
