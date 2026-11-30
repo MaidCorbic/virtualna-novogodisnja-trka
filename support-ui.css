@@ -337,3 +337,7 @@ html[data-theme="dark"] .public-participants-table td { color:#eef4fa; }
   .nav-radio-toggle { width: 100%; text-align: left; }
   .nav-radio-panel { position: static; width: 100%; margin-top: 8px; box-sizing: border-box; }
 }
+
+
+/* Radio Kameleon playback status */
+.nav-radio-status { margin: 8px 0 0; color: rgba(255,255,255,.78); font-size: .76rem; line-height: 1.4; }
