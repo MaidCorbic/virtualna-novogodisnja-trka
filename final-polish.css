@@ -241,3 +241,74 @@ html[data-theme="dark"] .section a:not(.button):not(.contact-submit){color:#e9c8
 .contact-form-card .contact-field input:focus,.contact-form-card .contact-field textarea:focus{outline:3px solid rgba(45,119,169,.18);border-color:#347cae}
 html[data-theme="dark"] .contact-form-card .contact-field input,html[data-theme="dark"] .contact-form-card .contact-field textarea{background:#0d2034;border-color:#48627b;color:#f3f7fb}
 html[data-theme="dark"] .contact-form-card .contact-field input::placeholder,html[data-theme="dark"] .contact-form-card .contact-field textarea::placeholder{color:#9aadc0}
+
+
+/* Durable contrast fixes: the image-credit links sit on a dark hero footer,
+   so they remain white even when the overall page uses the light palette. */
+.hero-bottomline .hero-photo-credit,
+.hero-bottomline .hero-photo-credit a,
+html[data-theme="light"] .hero-bottomline .hero-photo-credit a,
+html:not([data-theme="dark"]) .hero-bottomline .hero-photo-credit a {
+  color: #fff !important;
+  opacity: 1 !important;
+  text-decoration-color: rgba(255,255,255,.58) !important;
+}
+.hero-bottomline .hero-photo-credit a:hover,
+.hero-bottomline .hero-photo-credit a:focus-visible {
+  color: #f2d58f !important;
+}
+html[data-theme="dark"] .section,
+html[data-theme="dark"] .section-heading,
+html[data-theme="dark"] .section-heading p,
+html[data-theme="dark"] .section-lead,
+html[data-theme="dark"] .contact-form-top,
+html[data-theme="dark"] .contact-consent,
+html[data-theme="dark"] .contact-consent span,
+html[data-theme="dark"] .contact-field > span,
+html[data-theme="dark"] .registration-field > span,
+html[data-theme="dark"] .participant-status-note,
+html[data-theme="dark"] .activity-distance-help,
+html[data-theme="dark"] .leaderboard-footnote,
+html[data-theme="dark"] .table-footnote {
+  color: #d4deea !important;
+}
+html[data-theme="dark"] .section h2,
+html[data-theme="dark"] .section h3,
+html[data-theme="dark"] .section strong,
+html[data-theme="dark"] .section label,
+html[data-theme="dark"] .contact-copy h2,
+html[data-theme="dark"] .privacy-section h2,
+html[data-theme="dark"] .register-section h2 {
+  color: #f5f7fb;
+}
+html[data-theme="dark"] .section a:not(.button):not(.contact-submit),
+html[data-theme="dark"] .privacy-card a,
+html[data-theme="dark"] .contact-consent a {
+  color: #f1d28c !important;
+  text-decoration-color: rgba(241,210,140,.55);
+}
+html[data-theme="dark"] .section input,
+html[data-theme="dark"] .section select,
+html[data-theme="dark"] .section textarea {
+  color: #f5f7fb !important;
+  background: #101f32 !important;
+  border-color: #536b84 !important;
+}
+html[data-theme="dark"] .section input::placeholder,
+html[data-theme="dark"] .section textarea::placeholder {
+  color: #aab9c9 !important;
+}
+html[data-theme="dark"] .section button:not(.button):not(.theme-toggle):not(.snow-toggle):not(.music-toggle) {
+  color: #f5f7fb;
+}
+html[data-theme="dark"] .section .status-message,
+html[data-theme="dark"] .section .contact-form-status {
+  color: #d4deea !important;
+}
+html[data-theme="dark"] .section .is-success { color: #9de2bd !important; }
+html[data-theme="dark"] .section .is-error { color: #ffb5ad !important; }
+@media (prefers-contrast: more) {
+  .hero-bottomline .hero-photo-credit a { text-decoration: underline !important; }
+  html[data-theme="dark"] .section p,
+  html[data-theme="dark"] .section li { color: #fff !important; }
+}
