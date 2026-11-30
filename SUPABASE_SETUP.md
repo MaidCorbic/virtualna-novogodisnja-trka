@@ -68,7 +68,7 @@ Ako slučajno otkriješ neku od tih tajni, odmah je rotiraj u Supabase kontrolno
 
 ## 5. Objavljivanje Edge Function
 
-Nakon primjene migracija, objavi ažuriranu funkciju `submit-activity` iz foldera `supabase/functions/submit-activity/` pomoću Supabase CLI-ja ili Dashboarda. Funkcija koristi `SUPABASE_URL` i `SUPABASE_SERVICE_ROLE_KEY` serverske varijable; service-role ključ nikada ne smije biti u frontend kodu.
+Nakon primjene migracija, objavi Edge Functions `register-participant` i `submit-activity` iz odgovarajućih foldera pomoću Supabase CLI-ja ili Dashboarda. Obje koriste `SUPABASE_URL` i `SUPABASE_SERVICE_ROLE_KEY` serverske varijable; service-role ključ nikada ne smije biti u frontend kodu. `submit-activity` primjenjuje limit 10 zahtjeva/IP/sat i 5 zahtjeva/učesnik/dan. Objavi i `cleanup-retention` prema odjeljku 6.
 
 ## 6. Automatsko brisanje podataka po rokovima
 
@@ -104,14 +104,14 @@ Nije potrebna nova SQL migracija za administratorski panel jer koristi postojeć
 Registracija se obrađuje preko Edge Function `register-participant`, a ne direktnim pozivom javnog RPC-a iz preglednika. Endpoint primjenjuje ograničenje od najviše 5 pokušaja po IP adresi u jednom satu i 3 pokušaja po e-mail adresi u jednom danu. Identifikatori se u tabeli čuvaju kao HMAC-SHA-256 sažeci; sirove IP adrese i e-mail adrese ne upisuju se u tabelu ograničenja.
 
 Prije objave endpointa:
-1. Primijeni migraciju `202611280003_registration_rate_limits.sql` u Supabase SQL Editoru.
+1. Primijeni migracije `202611280003_registration_rate_limits.sql` i `202611300002_activity_submission_rate_limits.sql` u Supabase SQL Editoru.
 2. Objavi `supabase/functions/register-participant/index.ts` kao Edge Function `register-participant`.
 3. U postavkama funkcije isključi **Verify JWT** (javna registracija koristi publishable/anon ključ; funkcija sama provjerava Origin, validaciju i ograničenja).
 4. Provjeri da su serverske varijable `SUPABASE_URL` i `SUPABASE_SERVICE_ROLE_KEY` postavljene u Edge Functions secrets. Service-role ključ se ne smije unositi u GitHub niti frontend.
 5. Testiraj dozvoljen zahtjev, prekoračenje IP limita, prekoračenje email limita, dupli e-mail i pokušaj direktnog poziva `register_participant` iz anon klijenta (mora biti odbijen).
 6. Objavi i provjeri `submit-activity` nakon primjene svih migracija; Ferata je podržana tek kada je migracija `202611290001_add_ferata_activity.sql` primijenjena.
 
-Ograničenja su zaštitni sloj, a ne potpuna zaštita od botova ili distribuiranih napada. Prije javnog otvaranja razmotri CAPTCHA/Turnstile i provjeru e-maila. Migracija i funkcija ne otvaraju registraciju; `REGISTRATION_ENABLED` ostaje `false`.
+Ograničenja su zaštitni sloj, a ne potpuna zaštita od botova ili distribuiranih napada. CAPTCHA/Turnstile i potvrda e-maila ostaju dodatni koraci koji zahtijevaju vanjske ključeve/usluge i konfiguraciju; ne otvaraj prijave dok ne odlučiš i testiraš da li su potrebni. Migracija i funkcija ne otvaraju registraciju; `REGISTRATION_ENABLED` ostaje `false`.
 
 
 ## 10. Opcionalna fotografija uz aktivnost
