@@ -21,8 +21,9 @@ form.addEventListener("submit",async(event)=>{
   if(error)throw error;
   if(!record||record.registration_status!=="approved")throw new Error("Prijava još nije odobrena ili podaci nisu ispravni.");
   const km=Number(record.approved_kilometres||0);
-  if(km<4)throw new Error("Za digitalnu medalju potrebno je najmanje 4 km odobrenih aktivnosti. Trenutno je evidentirano "+km.toFixed(2)+" km.");
-  medalData={name,code,km};document.querySelector("#medal-name").textContent=name;document.querySelector("#medal-distance").textContent=new Intl.NumberFormat("bs-BA",{minimumFractionDigits:2,maximumFractionDigits:2}).format(km);document.querySelector("#medal-code").textContent=code;result.hidden=false;statusNode.textContent="Rezultat je potvrđen. Medalja je spremna.";
+  if(km<4)throw new Error("Za diplomu je potrebno najmanje 4 km odobrenih aktivnosti. Trenutno je evidentirano "+km.toFixed(2)+" km.");
+  if(record.achievement_approved !== true)throw new Error("Uslov od 4 km je ispunjen, ali administrator još nije potvrdio završetak cilja. Provjeri ponovo nakon odobrenja.");
+  medalData={name,code,km};document.querySelector("#medal-name").textContent=name;document.querySelector("#medal-distance").textContent=new Intl.NumberFormat("bs-BA",{minimumFractionDigits:2,maximumFractionDigits:2}).format(km);document.querySelector("#medal-code").textContent=code;result.hidden=false;statusNode.textContent="Cilj je odobren. Diploma je spremna za preuzimanje.";
  }catch(error){statusNode.textContent=error?.message||"Provjera trenutno nije uspjela.";}
  finally{button.disabled=false;}
 });
