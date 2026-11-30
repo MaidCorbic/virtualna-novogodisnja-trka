@@ -387,7 +387,7 @@
     en: { on: "Snow: on", off: "Snow: off", enable: "Turn snow on", disable: "Turn snow off" },
     de: { on: "Schnee: an", off: "Schnee: aus", enable: "Schnee einschalten", disable: "Schnee ausschalten" }
   };
-  let snowEnabled = !prefersReducedMotion;
+  let snowEnabled = true;
   try {
     const savedSnow = localStorage.getItem("race-snow");
     const mobileDefaultApplied = localStorage.getItem("race-snow-mobile-default-v1") === "yes";
@@ -395,7 +395,7 @@
     // On phones, migrate visitors from the old default-off state to snowfall on.
     // After this first visit, the visitor's own toggle choice is respected.
     if (mobileSnowQuery.matches && !mobileDefaultApplied) {
-      snowEnabled = !prefersReducedMotion;
+      snowEnabled = true;
       localStorage.setItem("race-snow-mobile-default-v1", "yes");
       localStorage.setItem("race-snow", "on");
     } else if (savedSnow === "on" || savedSnow === "off") {
@@ -407,7 +407,7 @@
     snowLayer.replaceChildren();
     snowLayer.classList.toggle("is-enabled", snowEnabled);
     if (!snowEnabled) return;
-    const count = mobileSnowQuery.matches ? (saveData ? 12 : 18) : (saveData ? 20 : 30);
+    const count = mobileSnowQuery.matches ? (saveData ? 22 : 30) : (saveData ? 26 : 42);
     const fragment = document.createDocumentFragment();
     for (let i = 0; i < count; i += 1) {
       const flake = document.createElement("span");
@@ -418,7 +418,7 @@
       flake.style.height = size + "px";
       flake.style.opacity = String(.25 + Math.random() * .65);
       flake.style.setProperty("--drift", (Math.random() * 90 - 45) + "px");
-      flake.style.animationDuration = (10 + Math.random() * 14) + "s";
+      flake.style.setProperty("--snow-duration", (10 + Math.random() * 14) + "s");
       flake.style.animationDelay = (-Math.random() * 22) + "s";
       fragment.appendChild(flake);
     }
