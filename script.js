@@ -328,6 +328,11 @@
       });
       radioHls.loadSource(radioHlsUrl);
       radioHls.attachMedia(radioPlayer);
+      // Start the media element inside the original user click; retry once the HLS manifest is ready.
+      const immediateAttempt = radioPlayer.play();
+      if (immediateAttempt && typeof immediateAttempt.catch === "function") {
+        immediateAttempt.catch(() => {});
+      }
       return;
     }
 
