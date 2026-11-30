@@ -383,3 +383,39 @@ input, select, textarea, button { max-width: 100%; }
   .hero .snow-layer { position:absolute; inset:0; z-index:4; min-height:100%; pointer-events:none; overflow:hidden; }
   .hero .snow-layer.is-enabled .snowflake { width:4px; height:4px; opacity:.8; }
 }
+
+
+/* Mobile-only motion: restrained hero photo drift and section reveal on scroll.
+   Desktop presentation and transitions are intentionally unchanged. */
+@media (max-width: 760px) {
+  .hero-carousel-slide img {
+    animation: mobile-hero-drift 28s ease-in-out infinite alternate !important;
+    transform-origin: center center;
+    transition: none !important;
+    will-change: auto;
+  }
+  .hero-carousel-slide:not(.is-active) img { animation-play-state: paused !important; }
+  @keyframes mobile-hero-drift {
+    from { transform: scale(1.018) translate3d(-.25%, 0, 0); }
+    to { transform: scale(1.045) translate3d(.25%, -.25%, 0); }
+  }
+  .reveal-ready {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition: opacity .55s ease, transform .55s cubic-bezier(.2,.7,.2,1);
+    backface-visibility: hidden;
+  }
+  .reveal-ready.is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  .step-card.reveal-ready:nth-child(2n),
+  .activity-tile.reveal-ready:nth-child(2n),
+  .award-card.reveal-ready:nth-child(2n) { transition-delay: .06s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  @media (max-width: 760px) {
+    .hero-carousel-slide img { animation: none !important; transform: none !important; }
+    .reveal-ready { opacity: 1; transform: none; transition: none; }
+  }
+}
