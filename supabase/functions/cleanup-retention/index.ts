@@ -1,0 +1,121 @@
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const json = (status: number, payload: Record<string, unknown>) =>
+  new Response(JSON.stringify(payload), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
+  });
+
+function addUtcMonths(value: Date, months: number): Date {
+  const result = new Date(value);
+  const day = result.getUTCDate();
+  result.setUTCDate(1);
+  result.setUTCMonth(result.getUTCMonth() + months);
+  const lastDay = new Date(Date.UTC(result.getUTCFullYear(), result.getUTCMonth() + 1, 0)).getUTCDate();
+  result.setUTCDate(Math.min(day, lastDay));
+  return result;
+}
+
+Deno.serve(async (req) => {
+  if (req.method !== "POST") return json(405, { error: "Method not allowed." });
+  const secret = Deno.env.get("CRON_SECRET");
+  const authorization = req.headers.get("authorization") || "";
+  if (!secret || authorization !== `Bearer ${secret}`) {
+    return json(401, { error: "Unauthorized." });
+  }
+
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const eventEndRaw = Deno.env.get("EVENT_END_AT");
+  const resultsPublishedRaw = Deno.env.get("RESULTS_PUBLISHED_AT");
+  if (!supabaseUrl || !serviceKey || !eventEndRaw || !resultsPublishedRaw) {
+    return json(503, { error: "Retention configuration is incomplete." });
+  }
+
+  const eventEnd = new Date(eventEndRaw);
+  const resultsPublished = new Date(resultsPublishedRaw);
+  if (!Number.isFinite(eventEnd.getTime()) || !Number.isFinite(resultsPublished.getTime()) ||
+      resultsPublished < eventEnd) {
+    return json(500, { error: "EVENT_END_AT or RESULTS_PUBLISHED_AT is invalid." });
+  }
+
+  const evidenceCutoff = new Date(resultsPublished.getTime() + 90 * 24 * 60 * 60 * 1000);
+  const participantCutoff = addUtcMonths(eventEnd, 12);
+  const now = new Date();
+  if (now < evidenceCutoff) {
+    return json(200, {
+      success: true,
+      evidence_deleted: 0,
+      participants_deleted: 0,
+      next_evidence_cleanup_at: evidenceCutoff.toISOString(),
+      next_participant_cleanup_at: participantCutoff.toISOString()
+    });
+  }
+
+  const admin = createClient(supabaseUrl, serviceKey, {
+    auth: { persistSession: false, autoRefreshToken: false }
+  });
+  let evidenceDeleted = 0;
+  while (true) {
+    const { data: rows, error } = await admin.from("activity_submissions")
+      .select("id, proof_object_path, photo_object_path")
+      .lt("created_at", evidenceCutoff.toISOString())
+      .order("created_at", { ascending: true })
+      .limit(500);
+    if (error) {
+      console.error("Retention query failed:", error.message);
+      return json(500, { error: "Could not load expired evidence." });
+    }
+    if (!rows?.length) break;
+
+    const paths = rows.flatMap((row) =>
+      [row.proof_object_path, row.photo_object_path].filter((path): path is string => Boolean(path))
+    );
+    if (paths.length) {
+      const { error: storageError } = await admin.storage.from("activity-proofs").remove(paths);
+      if (storageError) {
+        console.error("Retention Storage deletion failed:", storageError.message);
+        return json(500, { error: "Expired evidence could not be deleted; database rows were retained." });
+      }
+    }
+
+    const ids = rows.map((row) => row.id);
+    const { error: deleteError } = await admin.from("activity_submissions").delete().in("id", ids);
+    if (deleteError) {
+      console.error("Retention record deletion failed:", deleteError.message);
+      return json(500, { error: "Evidence files were deleted but expired activity records remain." });
+    }
+    evidenceDeleted += rows.length;
+  }
+
+  let participantsDeleted = 0;
+  if (now >= participantCutoff && now >= evidenceCutoff) {
+    while (true) {
+      const { data: rows, error } = await admin.from("participants")
+        .select("id")
+        .lt("created_at", participantCutoff.toISOString())
+        .order("created_at", { ascending: true })
+        .limit(500);
+      if (error) {
+        console.error("Participant retention query failed:", error.message);
+        return json(500, { error: "Could not load expired participant records." });
+      }
+      if (!rows?.length) break;
+      const ids = rows.map((row) => row.id);
+      const { error: deleteError } = await admin.from("participants").delete().in("id", ids);
+      if (deleteError) {
+        console.error("Participant retention deletion failed:", deleteError.message);
+        return json(500, { error: "Expired participant records could not be deleted." });
+      }
+      participantsDeleted += rows.length;
+    }
+  }
+
+  return json(200, {
+    success: true,
+    evidence_deleted: evidenceDeleted,
+    participants_deleted: participantsDeleted,
+    evidence_cutoff: evidenceCutoff.toISOString(),
+    participant_cutoff: participantCutoff.toISOString()
+  });
+});
