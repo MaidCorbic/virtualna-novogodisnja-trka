@@ -48,26 +48,43 @@ if (form) {
 
       form.hidden = true;
       result.hidden = false;
+      result.classList.add("registration-result--success");
       result.replaceChildren();
+
       const heading = document.createElement("h3");
+      heading.className = "registration-result-heading";
       heading.textContent = t("Prijava je zaprimljena");
-      const code = document.createElement("p");
-      code.textContent = t("Tvoj jedinstveni kod: ") + registration.participant_code;
-      const token = document.createElement("p");
-      token.textContent = t("Pristupni token: ") + registration.access_token;
+
+      const makeCredential = (label, value) => {
+        const line = document.createElement("p");
+        line.className = "registration-result-credential";
+        const caption = document.createElement("strong");
+        caption.textContent = label;
+        const credential = document.createElement("code");
+        credential.textContent = value;
+        line.append(caption, credential);
+        return line;
+      };
+      const code = makeCredential(t("Tvoj jedinstveni kod"), registration.participant_code);
+      const token = makeCredential(t("Pristupni token · 32 znaka"), registration.access_token);
+
       const warning = document.createElement("p");
+      warning.className = "registration-result-warning";
       warning.textContent = t("Sačuvaj kod i token na sigurnom mjestu. Token se prikazuje samo jednom i organizator ga ne može ponovo prikazati.");
+
       const copy = document.createElement("button");
       copy.type = "button";
+      copy.className = "registration-result-copy";
       copy.textContent = t("Kopiraj kod i token");
       copy.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(
-            "Kod: " + registration.participant_code + "\nToken: " + registration.access_token
+            "Kod: " + registration.participant_code + "\\nToken: " + registration.access_token
           );
-          copy.textContent = t("Kopirano");
+          copy.textContent = t("Podaci su kopirani");
+          copy.classList.add("is-copied");
         } catch {
-          copy.textContent = t("Kopiranje nije dostupno. Sačuvaj podatke ručno.");
+          copy.textContent = t("Kopiranje nije dostupno — sačuvaj podatke ručno");
         }
       });
       result.append(heading, code, token, warning, copy);
