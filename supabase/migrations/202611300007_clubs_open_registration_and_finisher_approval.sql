@@ -21,7 +21,7 @@ grant delete on public.contact_messages to authenticated;
 grant select, insert on public.contact_messages to service_role;
 
 drop function if exists public.register_participant(text,text,text,text,boolean,text,text,boolean,boolean,boolean,integer);
-create function public.register_participant(
+create or replace function public.register_participant(
   p_full_name text, p_email text, p_city text, p_country text,
   p_is_minor boolean, p_guardian_name text, p_guardian_email text,
   p_guardian_consent boolean, p_privacy_consent boolean,
