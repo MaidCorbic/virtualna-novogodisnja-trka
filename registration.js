@@ -87,7 +87,77 @@ if (form) {
           copy.textContent = t("Kopiranje nije dostupno — sačuvaj podatke ručno");
         }
       });
-      result.append(heading, code, token, warning, copy);
+      const giftOpen = document.createElement("button");
+      giftOpen.type = "button";
+      giftOpen.className = "registration-result-gift";
+      giftOpen.textContent = t("Otvori svoj trkački poklon");
+      giftOpen.addEventListener("click", () => giftDialog.showModal());
+      result.append(heading, code, token, warning, copy, giftOpen);
+
+      const giftDialog = document.createElement("dialog");
+      giftDialog.className = "runner-gift-dialog";
+      giftDialog.setAttribute("aria-labelledby", "runner-gift-title");
+      const giftPanel = document.createElement("div");
+      giftPanel.className = "runner-gift-panel";
+
+      const giftClose = document.createElement("button");
+      giftClose.type = "button";
+      giftClose.className = "runner-gift-close";
+      giftClose.setAttribute("aria-label", t("Zatvori poklon"));
+      giftClose.textContent = "×";
+      giftClose.addEventListener("click", () => giftDialog.close());
+
+      const giftKicker = document.createElement("span");
+      giftKicker.className = "runner-gift-kicker";
+      giftKicker.textContent = t("MALI POKLON ZA TVOJ PRVI KORAK");
+      const giftTitle = document.createElement("h2");
+      giftTitle.className = "runner-gift-title";
+      giftTitle.id = "runner-gift-title";
+      giftTitle.textContent = t("Dobro došao/la u trkačku priču!");
+      const giftHint = document.createElement("p");
+      giftHint.className = "runner-gift-hint";
+      giftHint.textContent = t("Svaka prijava zaslužuje mali znak pažnje. Otvori kutiju i pronađi svoju poruku.");
+
+      const giftBox = document.createElement("button");
+      giftBox.type = "button";
+      giftBox.className = "runner-gift-box";
+      giftBox.setAttribute("aria-label", t("Otvori poklon"));
+      giftBox.setAttribute("aria-expanded", "false");
+      const giftBase = document.createElement("span");
+      giftBase.className = "runner-gift-base";
+      const giftLid = document.createElement("span");
+      giftLid.className = "runner-gift-lid";
+      const giftBow = document.createElement("span");
+      giftBow.className = "runner-gift-bow";
+      giftBox.append(giftBase, giftLid, giftBow);
+
+      const giftMessage = document.createElement("section");
+      giftMessage.className = "runner-gift-message";
+      giftMessage.hidden = true;
+      const giftMessageLabel = document.createElement("span");
+      giftMessageLabel.className = "runner-gift-message-label";
+      giftMessageLabel.textContent = t("TVOJA JEDINSTVENA MOTIVACIONA PORUKA");
+      const giftQuote = document.createElement("blockquote");
+      giftQuote.textContent = registration.motivation_message || t("Svaki kilometar počinje jednim hrabrim korakom. Nastavi svojim tempom!");
+      const giftSignature = document.createElement("small");
+      giftSignature.textContent = t("VIRTUALNA NOVOGODIŠNJA TRKA · 2026/2027");
+      giftMessage.append(giftMessageLabel, giftQuote, giftSignature);
+
+      giftBox.addEventListener("click", () => {
+        giftBox.classList.add("is-open");
+        giftBox.setAttribute("aria-expanded", "true");
+        giftBox.disabled = true;
+        giftHint.hidden = true;
+        giftMessage.hidden = false;
+        giftQuote.focus?.();
+      });
+
+      giftPanel.append(giftClose, giftKicker, giftTitle, giftHint, giftBox, giftMessage);
+      giftDialog.append(giftPanel);
+      document.body.append(giftDialog);
+      giftDialog.addEventListener("click", (event) => {
+        if (event.target === giftDialog) giftDialog.close();
+      });
     } catch (error) {
       status.textContent = error?.message || t("Prijavu trenutno nije moguće obraditi. Pokušaj ponovo.");
       button.disabled = false;
