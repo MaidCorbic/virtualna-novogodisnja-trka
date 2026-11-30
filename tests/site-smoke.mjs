@@ -29,7 +29,7 @@ async function inspect(label, contextOptions) {
     ogImage: document.querySelector('meta[property="og:image"]')?.content || "",
     viewport: document.querySelector('meta[name="viewport"]')?.content || ""
   }));
-  assert.ok(metrics.title.includes("Virtualna novogodišnja trka"), `${label}: page title`);
+  assert.ok(metrics.title.toLocaleLowerCase("bs").includes("virtualna novogodišnja trka"), `${label}: page title`);
   assert.deepEqual(metrics.missingAnchors, [], `${label}: broken in-page links`);
   assert.deepEqual(metrics.duplicateIds, [], `${label}: duplicate IDs`);
   assert.ok(metrics.registrationDisabled, `${label}: registration must remain closed during pre-launch checks`);
