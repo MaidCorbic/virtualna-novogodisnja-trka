@@ -23,6 +23,7 @@ Ovaj projekat koristi Supabase kao privatni backend, dok GitHub Pages ostaje jav
    - `202611290001_add_ferata_activity.sql`
    - `202611300001_optional_participant_photo.sql`
    - `202611300002_activity_submission_rate_limits.sql`
+   - `202611300003_index_activity_reviewed_by.sql`
 3. Pokreni svaku migraciju jednom, redom. Ako Supabase prijavi grešku, nemoj nastavljati s narednim migracijama; sačuvaj poruku greške i prvo je provjeri.
 
 Migracija kreira:
@@ -33,7 +34,7 @@ Migracija kreira:
 - privatni Storage bucket `activity-proofs` za dokaze aktivnosti i opcionalne fotografije učesnika;
 - Row Level Security pravila.
 
-Javni korisnici nemaju direktan SELECT pristup ličnim podacima ni dokazima. Registracija i provjera statusa idu kroz ograničene RPC funkcije. Slanje dokaza ide kroz server-side Edge Function koja validira pristupni token, provjerava datum registracije i primjenjuje odgovarajući period aktivnosti. Dodatno ograničava slanje na 10 zahtjeva po IP adresi na sat i 5 aktivnosti po učesniku dnevno, prije bilo kakvog upisa u Storage.
+Javni korisnici nemaju direktan SELECT pristup ličnim podacima ni dokazima. Registracija i provjera statusa idu kroz ograničene RPC funkcije. Slanje dokaza ide kroz server-side Edge Function koja validira pristupni token, provjerava datum registracije i primjenjuje odgovarajući period aktivnosti. Dodatno ograničava slanje na 10 zahtjeva po IP adresi na sat i 5 aktivnosti po učesniku dnevno, prije bilo kakvog upisa u Storage. Migracija `202611300003_index_activity_reviewed_by.sql` dodaje indeks za administratorsko filtriranje aktivnosti po recenzentu.
 
 ## 3. Kreiranje administratorskog naloga
 
@@ -84,12 +85,18 @@ Funkcija `cleanup-retention` uklanja dokaze i opcionalne fotografije 90 dana nak
 
 Funkcija ne može sama znati kada su konačni rezultati zaista objavljeni: `RESULTS_PUBLISHED_AT` mora unijeti organizator nakon stvarne objave. Ako se datum rezultata promijeni, ažuriraj secret prije isteka roka.
 
-## 7. Šta ostaje isključeno
+## 7. Sigurnosna podešavanja Auth-a
+
+U Supabase Dashboardu otvori **Authentication → Settings / Password Security** i, ako plan projekta podržava opciju, uključi **Leaked Password Protection** (provjeru kompromitovanih lozinki). Postavi minimalnu dužinu lozinke na najmanje 12 znakova i uključi zahtjev za velikim/malim slovima, brojevima i simbolima gdje je podržano. Ova opcija nije promijenjena kroz automatizaciju jer dostupni API pristup ne izlaže Auth konfiguraciju.
+
+Sigurnosni savjetnik prijavljuje `get_participant_status`, `get_public_event_stats`, `get_public_country_stats` i `is_event_admin` kao `SECURITY DEFINER` funkcije dostupne odgovarajućim ulogama. To je namjerno za postojeći dizajn: prve tri moraju ograničeno vratiti status uz kod+token odnosno javne agregate mimo RLS-a, a `is_event_admin()` provjerava administratorsko članstvo. Ne uklanjati njihova prava bez zamjenske implementacije i regresijskih testova. Rate-limit tabele imaju uključen RLS bez politika namjerno; pristup se obavlja isključivo kroz privilegirane serverske funkcije.
+
+## 8. Šta ostaje isključeno
 
 Frontend zastavice `REGISTRATION_ENABLED` i `ACTIVITY_SUBMISSIONS_ENABLED` namjerno ostaju `false` dok se ne potvrde pravni osnovi i rokovi čuvanja, ne primijene sve migracije na stvarnoj Supabase bazi i ne objave sve Edge Function verzije. Prijave su trenutno ograničene na punoljetne osobe; backend odbija sve prijave označene kao maloljetne dok ne postoji nezavisna provjera roditelja/staratelja. Samo izmjena GitHub repozitorija ne ažurira Supabase bazu niti Edge Functions. Prije otvaranja obavezno izvrši probni tok: registracija → kod i token → administratorsko odobrenje → slanje dokaza (uključujući Feratu) → pregled/odobrenje aktivnosti → status učesnika → digitalna medalja. Testiraj i odbijanje neispravnog tokena, dupli e-mail, nedozvoljeni format/veličinu fajla, pogrešan datum i oba perioda aktivnosti. Ne otvaraj forme dok svaki korak ne prođe na stvarnom projektu.
 
 
-## 8. Administratorski panel
+## 9. Administratorski panel
 
 Nakon što GitHub Pages objavi izmjene, administratorski panel je dostupan na:
 
@@ -99,7 +106,7 @@ Prijava koristi postojeći Supabase Auth nalog. Nakon prijave, panel poziva `pub
 
 Nije potrebna nova SQL migracija za administratorski panel jer koristi postojeće tabele, funkciju `is_event_admin()`, RLS politike i privatni Storage bucket iz ranijih migracija.
 
-## 9. Zaštita registracijskog endpointa (prije otvaranja prijava)
+## 10. Zaštita registracijskog endpointa (prije otvaranja prijava)
 
 Registracija se obrađuje preko Edge Function `register-participant`, a ne direktnim pozivom javnog RPC-a iz preglednika. Endpoint primjenjuje ograničenje od najviše 5 pokušaja po IP adresi u jednom satu i 3 pokušaja po e-mail adresi u jednom danu. Identifikatori se u tabeli čuvaju kao HMAC-SHA-256 sažeci; sirove IP adrese i e-mail adrese ne upisuju se u tabelu ograničenja.
 
@@ -114,10 +121,10 @@ Prije objave endpointa:
 Ograničenja su zaštitni sloj, a ne potpuna zaštita od botova ili distribuiranih napada. CAPTCHA/Turnstile i potvrda e-maila ostaju dodatni koraci koji zahtijevaju vanjske ključeve/usluge i konfiguraciju; ne otvaraj prijave dok ne odlučiš i testiraš da li su potrebni. Migracija i funkcija ne otvaraju registraciju; `REGISTRATION_ENABLED` ostaje `false`.
 
 
-## 10. Opcionalna fotografija uz aktivnost
+## 11. Opcionalna fotografija uz aktivnost
 
 Migracija `202611300001_optional_participant_photo.sql` dodaje nullable polje `photo_object_path` u `activity_submissions`. Edge Function `submit-activity` prihvata opcionalnu fotografiju JPG/PNG/WEBP do 5 MB i čuva je u privatnom bucketu `activity-proofs`, odvojeno od obaveznog dokaza aktivnosti. Administratorski panel generiše zaseban potpisani link koji vrijedi pet minuta. Prije aktiviranja slanja aktivnosti primijeni migraciju, objavi ažuriranu Edge Function verziju i testiraj slanje bez fotografije i sa fotografijom. Fotografija nije uslov za učešće i ne smije se javno prikazivati bez zasebnog osnova/saglasnosti. Dokazi i fotografije čuvaju se prema objavljenom roku od 90 dana nakon konačnih rezultata.
 
-## 11. Integracije aplikacija za praćenje aktivnosti
+## 12. Integracije aplikacija za praćenje aktivnosti
 
 Trenutno nema direktnog OAuth povezivanja sa Stravom ili Google Fit-om. Učesnici mogu priložiti snimak ekrana iz aplikacije kao obavezni dokaz aktivnosti. Strava API ima posebna pravila za korištenje u virtualnim trkama i prije bilo kakve integracije potrebna je pisana potvrda/odobrenje Strave. Google Fit REST API je ugašen; za Android je aktuelni pravac Health Connect, koji je lokalni Android API i nije dostupan direktno iz obične GitHub Pages web-stranice. Ne prikazivati dugme „Poveži“ dok ne postoji odobren i testiran serverski/native tok.
