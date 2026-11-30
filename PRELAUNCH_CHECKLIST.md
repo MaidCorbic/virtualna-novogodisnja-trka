@@ -74,7 +74,16 @@ where id = 'activity-proofs';
 
 Rezultati moraju odgovarati očekivanim pravima iz migracija. Ako nešto odstupa, ne otvarati prijave.
 
-## 5. End-to-end probni tok (stvarni Supabase projekat)
+## 5. Privatnost, maloljetnici i zaštita od zloupotrebe
+
+- [ ] Potvrditi pravni osnov za svaku svrhu obrade i uskladiti tekst checkboxa za privatnost s tim osnovom; checkbox ne smije predstavljati neodređenu ili prisilnu saglasnost za sve obrade.
+- [ ] Definisati kako se stvarno provjerava saglasnost roditelja/staratelja. Trenutni obrazac prikuplja ime, e-mail i checkbox potvrdu, ali sam checkbox ne dokazuje da je roditelj dao saglasnost.
+- [ ] Pregledati prijenos podataka vanjskim servisima navedenim u politici privatnosti: Supabase, FormSubmit, Google Fonts, jsDelivr, Open-Meteo, Wikimedia Commons, tztz.ba i VisitorBadge. Posebno odlučiti da li je brojač posjeta VisitorBadge potreban i koji je pravni osnov za njegovo korištenje.
+- [ ] Potvrditi rokove čuvanja i napraviti provjerljiv postupak brisanja. U repozitoriju trenutno nije vidljiv automatizirani raspored koji briše prijavne podatke nakon 12 mjeseci i dokaze/fotografije nakon 90 dana; odrediti odgovornu osobu, način i evidenciju izvršenja.
+- [ ] Uvesti ograničenja učestalosti slanja aktivnosti i zaštitu od zloupotrebe privatnog Storage prostora. Trenutni endpoint za slanje aktivnosti provjerava token, format i veličinu fajla, ali nema vlastiti rate limit po učesniku/IP adresi.
+- [ ] Odlučiti da li je potrebna dodatna provjera e-mail adrese i/ili CAPTCHA/Turnstile prije javnog otvaranja registracije.
+
+## 6. End-to-end probni tok (stvarni Supabase projekat)
 
 Koristiti testnu adresu e-pošte i testnog učesnika; nakon testa obrisati testne zapise i fajlove u skladu s pravilima.
 
