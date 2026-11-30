@@ -234,3 +234,75 @@
   .award-art img { height: 235px; }
   .diploma-card .award-art img { height: 225px; }
 }
+
+
+/* Diploma-first refinement: give the landscape certificate enough room and a clean frame. */
+.awards-grid { align-items: stretch; }
+.award-card { border-radius: 24px; }
+.diploma-card .award-art {
+  min-height: 370px;
+  padding: clamp(20px, 3vw, 34px);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.95), transparent 72%),
+    linear-gradient(145deg, #e7edf4, #d7e1eb);
+}
+.diploma-card .award-art img {
+  width: min(100%, 560px);
+  height: auto;
+  max-height: 340px;
+  aspect-ratio: auto;
+  object-fit: contain;
+  padding: 9px;
+  border: 1px solid rgba(116,139,162,.24);
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 16px 34px rgba(22,43,66,.18), 0 0 0 7px rgba(255,255,255,.48);
+}
+.diploma-card .award-copy { padding-top: 25px; }
+@media(max-width:760px) {
+  .diploma-card .award-art { min-height: 0; padding: 22px 16px; }
+  .diploma-card .award-art img { width: 100%; max-height: none; height: auto; padding: 5px; }
+}
+@media(max-width:380px) {
+  .diploma-card .award-art { padding: 16px 12px; }
+}
+
+/* Dark appearance for both recognition cards and the entire award section. */
+html[data-theme="dark"] .awards-section {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(40,72,105,.28), transparent 38%),
+    radial-gradient(ellipse at 92% 88%, rgba(139,107,57,.10), transparent 32%),
+    linear-gradient(180deg,#101f32 0%,#0c1929 100%);
+}
+html[data-theme="dark"] .awards-section .section-heading h2,
+html[data-theme="dark"] .award-copy h3 { color: #e3edf7; }
+html[data-theme="dark"] .awards-section .section-heading p,
+html[data-theme="dark"] .award-copy p,
+html[data-theme="dark"] .awards-note { color: #b7c6d6; }
+html[data-theme="dark"] .award-card {
+  border-color: #30465f;
+  background: #16283d;
+  box-shadow: 0 18px 44px rgba(0,0,0,.22);
+}
+html[data-theme="dark"] .medal-card .award-art {
+  background: radial-gradient(ellipse at 50% 42%,#294d70 0%,#142e4a 58%,#0c1b2d 100%);
+}
+html[data-theme="dark"] .diploma-card .award-art {
+  background: radial-gradient(ellipse at 50% 0%,rgba(65,91,119,.38),transparent 72%),linear-gradient(145deg,#1b3047,#14263a);
+}
+html[data-theme="dark"] .diploma-card .award-art img {
+  border-color: rgba(255,255,255,.15);
+  background: #fff;
+  box-shadow: 0 16px 34px rgba(0,0,0,.35),0 0 0 7px rgba(255,255,255,.06);
+}
+html[data-theme="dark"] .award-label {
+  color: #f0d28e;
+  border-color: rgba(232,196,119,.3);
+  background: rgba(232,196,119,.09);
+}
+html[data-theme="dark"] .award-process>div {
+  border-color: #30465f;
+  background: #172b41;
+}
+html[data-theme="dark"] .award-process strong { color: #dce7f2; }
+html[data-theme="dark"] .award-process>div>span { background: #294967; }
