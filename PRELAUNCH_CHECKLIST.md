@@ -43,7 +43,7 @@ U Supabase Dashboardu provjeriti:
 - [ ] Edge Function `submit-activity` je ponovo objavljena s ograničenjem od 10 zahtjeva/IP/sat i 5 zahtjeva/učesnik/dan.
 - [ ] `get_public_event_stats` i `get_public_country_stats` vraćaju samo agregate.
 - [ ] Edge Function secrets sadrže `SUPABASE_URL` i `SUPABASE_SERVICE_ROLE_KEY`. Trenutna implementacija koristi HMAC sažetak izveden iz service-role ključa i ne zahtijeva zaseban `REGISTRATION_RATE_LIMIT_SECRET`. Nikakve tajne ne slati u chat niti commitati.
-- [ ] Objavljene su Edge Functions `register-participant` i `submit-activity`; za obje je Verify JWT isključen samo zato što funkcije same provode kontrolu izvora/tokena.
+- [ ] Objavljene su Edge Functions `register-participant`, `submit-activity` i `cleanup-retention`; za prve dvije je Verify JWT isključen samo zato što funkcije same provode kontrolu izvora/tokena, a cleanup funkcija koristi zaseban `CRON_SECRET`.
 - [ ] CORS dozvoljava samo `https://maidcorbic.github.io`.
 - [ ] Postoji najmanje jedan provjereni administratorski Auth korisnik u `public.event_admins`; MFA uključiti gdje je dostupna.
 
@@ -53,7 +53,7 @@ Pokrenuti dijagnostički SQL (read-only):
 select schemaname, tablename, rowsecurity
 from pg_tables
 where schemaname = 'public'
-  and tablename in ('participants','activity_submissions','event_admins','registration_rate_limits')
+  and tablename in ('participants','activity_submissions','event_admins','registration_rate_limits','activity_submission_rate_limits')
 order by tablename;
 
 select routine_name, grantee, privilege_type
@@ -62,6 +62,7 @@ where routine_schema = 'public'
   and routine_name in (
     'register_participant',
     'consume_registration_rate_limit',
+    'consume_activity_submission_rate_limit',
     'get_participant_status',
     'get_public_event_stats',
     'get_public_country_stats',
@@ -81,7 +82,7 @@ Rezultati moraju odgovarati očekivanim pravima iz migracija. Ako nešto odstupa
 - [ ] Potvrditi pravni osnov za svaku svrhu obrade i uskladiti tekst checkboxa za privatnost s tim osnovom; checkbox ne smije predstavljati neodređenu ili prisilnu saglasnost za sve obrade.
 - [x] Dok nezavisna provjera roditelja/staratelja nije implementirana, prijave osoba mlađih od 18 godina odbijaju se i u Edge Function backendu; UI ne prikuplja njihove podatke.
 - [ ] Ako organizator želi uključiti maloljetnike, implementirati i testirati zaseban postupak verifikacije roditelja/staratelja prije uklanjanja backend zabrane.
-- [ ] Pregledati prijenos podataka vanjskim servisima navedenim u politici privatnosti: Supabase, FormSubmit, Google Fonts, jsDelivr, Open-Meteo, Wikimedia Commons i tztz.ba. Posebno odlučiti da li je brojač posjeta VisitorBadge potreban i koji je pravni osnov za njegovo korištenje.
+- [ ] Pregledati prijenos podataka vanjskim servisima navedenim u politici privatnosti: Supabase, FormSubmit, Google Fonts, jsDelivr, Open-Meteo, Wikimedia Commons i tztz.ba. Brojač posjeta treće strane uklonjen je kako bi se smanjilo nepotrebno praćenje posjetilaca.
 - [x] Dodana je Edge Function `cleanup-retention` za brisanje dokaza/fotografija 90 dana nakon konačnih rezultata i prijavnih podataka 12 mjeseci nakon završetka događaja.
 - [ ] Objaviti `cleanup-retention`, postaviti secrets `CRON_SECRET`, `EVENT_END_AT` i `RESULTS_PUBLISHED_AT`, te podesiti dnevni Supabase Cron/vanjski scheduler.
 - [ ] Potvrditi probni poziv, logove i stvarno izvršeno brisanje na testnim zapisima.
