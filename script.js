@@ -503,3 +503,31 @@
 
   const contactForm=document.querySelector("#contact-form");if(contactForm){const status=document.querySelector("#contact-form-status"),submit=contactForm.querySelector('button[type="submit"]');contactForm.addEventListener("submit",async e=>{e.preventDefault();if(!contactForm.reportValidity())return;if(contactForm.querySelector('[name="_honey"]').value)return;if(submit)submit.disabled=true;if(status){status.className="contact-form-status";status.textContent="Slanje poruke...";}try{const r=await fetch(contactForm.action,{method:"POST",body:new FormData(contactForm),headers:{Accept:"application/json"}}),j=await r.json();if(!r.ok||j.success===false||j.success==="false")throw new Error();contactForm.reset();if(status){status.className="contact-form-status is-success";status.textContent="Poruka je poslana. Hvala na javljanju!";}}catch{if(status){status.className="contact-form-status is-error";status.textContent="Poruku nije bilo moguće poslati. Pokušaj ponovo ili piši direktno na detrix233@gmail.com.";}}finally{if(submit)submit.disabled=false;}});}
 })();
+
+/* Subtle desktop pointer halo; never overrides the native cursor or touch controls. */
+(() => {
+  if (window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches === false) return;
+  const glow = document.createElement("span");
+  glow.className = "pointer-glow";
+  glow.setAttribute("aria-hidden", "true");
+  document.body.append(glow);
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  const move = (event) => {
+    x = event.clientX;
+    y = event.clientY;
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      glow.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%) scale(1)`;
+      glow.classList.add("is-visible");
+      frame = 0;
+    });
+  };
+  const interactive = (event) => {
+    glow.classList.toggle("is-interactive", Boolean(event.target.closest("a,button,[role='button'],input,select,textarea")));
+  };
+  document.addEventListener("pointermove", move, { passive: true });
+  document.addEventListener("pointerover", interactive, { passive: true });
+  document.addEventListener("pointerleave", () => glow.classList.remove("is-visible"));
+})();
