@@ -78,6 +78,8 @@ Minimalnih 4 km predstavlja zbir prihvaćenih aktivnosti u periodu koji važi za
 - Kontrolna lista za završnu provjeru: [PRELAUNCH_CHECKLIST.md](./PRELAUNCH_CHECKLIST.md)
 - Automatske desktop/mobile provjere pokreću se kroz GitHub Actions workflow **Website pre-launch smoke tests**.
 - Brendirana slika za dijeljenje: [assets/social-preview.svg](./assets/social-preview.svg)
+- Slanje aktivnosti ima serverski limit od 10 zahtjeva po IP adresi na sat i 5 aktivnosti po učesniku dnevno.
+- Funkcija `cleanup-retention` pripremljena je za automatsko brisanje po rokovima; zahtijeva Supabase secrets i dnevni scheduler.
 - Prijave i slanje aktivnosti ostaju isključeni dok se ne potvrde sve stavke kontrolne liste.
 
 ## Kontakt-forma
