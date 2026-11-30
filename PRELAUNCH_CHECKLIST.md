@@ -119,3 +119,13 @@ Koristiti testnu adresu e-pošte i testnog učesnika; nakon testa obrisati testn
 ## Odluka o otvaranju
 
 Tek kada su sve stavke 1–5 potvrđene, organizator može zasebno odobriti promjenu `REGISTRATION_ENABLED` i, tek kada počne period aktivnosti, `ACTIVITY_SUBMISSIONS_ENABLED`. Ove zastavice su namjerno ostavljene isključene u produkciji.
+
+
+## Javni poredak
+
+- [x] Javni poredak prikazuje samo redni broj, učesnički kod, državu i ukupne odobrene kilometre.
+- [x] Poredak računa samo aktivnosti sa statusom `approved` i učesnike sa statusom `approved`.
+- [x] Lični podaci, e-mail adrese, dokazi i interne napomene nisu uključeni u javni RPC odgovor.
+- [x] Privilegovani registracijski i rate-limit RPC-ovi ograničeni su na `service_role`.
+- [ ] Nakon stvarnog probnog odobravanja aktivnosti potvrditi da se redoslijed i zbir javnog poretka ažuriraju očekivano.
+- [ ] Prije objave konačnih rezultata izvršiti završni pregled svih aktivnosti i zaključati poredak organizatorskom objavom.
