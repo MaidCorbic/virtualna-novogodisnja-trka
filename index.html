@@ -49,7 +49,7 @@
   <link rel="stylesheet" href="./final-polish.css?v=20261130-07">
   <link rel="stylesheet" href="./registration-feedback.css?v=20261130-01">
   <link rel="stylesheet" href="./support-ui.css?v=20261130-07">
-  <link rel="stylesheet" href="./site-update.css?v=20261130-01">
+  <link rel="stylesheet" href="./site-update.css?v=20261130-02">
 </head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -62,10 +62,12 @@
     <div class="wrap site-meta-inner">
       <div class="site-meta-clock" id="tuzla-clock" aria-label="Lokalno vrijeme u Tuzli">
         <time datetime="">--:--:--</time>
+        <time class="site-meta-date" id="tuzla-date" datetime="">--</time>
       </div>
       <div class="site-meta-weather" id="tuzla-weather" aria-live="polite" aria-label="Trenutno vrijeme u Tuzli">
         <span>Tuzla · -- °C</span>
       </div>
+      <div class="site-meta-status" id="event-status" data-status="upcoming" aria-live="polite" aria-label="Status događaja">Prijave počinju 1. decembra</div>
     </div>
   </div>
 
@@ -740,7 +742,7 @@
 
 
   <script src="./script.js?v=20261130-16" defer></script>
-  <script src="./site-meta.js?v=20261130-01" defer></script>
+  <script src="./site-meta.js?v=20261130-02" defer></script>
   <script src="./i18n.js?v=20261130-07" defer></script>
   <script src="./new-year-progress.js?v=20261129-03" defer></script>
   <script src="./new-year-countdown.js?v=20261130-01" defer></script>
