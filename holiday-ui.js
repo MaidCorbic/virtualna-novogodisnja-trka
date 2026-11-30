@@ -5,9 +5,8 @@
   const label = document.getElementById("music-toggle-label");
   if (!button || !label) return;
 
-  // Real, pre-recorded instrumental performance; no Web Audio synthesis.
-  // Recording: Kevin MacLeod, "Jingle Bells", CC BY 3.0.
-  const audio = new Audio("https://upload.wikimedia.org/wikipedia/commons/4/4d/Jingle_Bells_%28ISRC_USUAN1100187%29.mp3");
+  // Public-domain instrumental recording of Jingle Bells.
+  const audio = new Audio("https://upload.wikimedia.org/wikipedia/commons/4/4e/JingleBells-Instrumental-.ogg");
   audio.preload = "none";
   audio.loop = true;
   let playing = false;
@@ -26,19 +25,7 @@
     label.textContent = words[0];
     button.setAttribute("aria-label", words[1]);
     button.setAttribute("aria-pressed", String(playing));
-    button.title = "Jingle Bells — Kevin MacLeod (CC BY 3.0)";
-  }
-
-  function ensureCredit() {
-    if (document.getElementById("music-credit")) return;
-    const credit = document.createElement("a");
-    credit.id = "music-credit";
-    credit.href = "https://commons.wikimedia.org/wiki/File:Jingle_Bells_(ISRC_USUAN1100187).mp3";
-    credit.target = "_blank";
-    credit.rel = "noopener noreferrer";
-    credit.textContent = "Jingle Bells: Kevin MacLeod · CC BY 3.0";
-    credit.style.cssText = "display:block;margin-top:5px;font-size:10px;line-height:1.4;color:inherit;opacity:.8;text-decoration:underline";
-    button.insertAdjacentElement("afterend", credit);
+    button.title = "Jingle Bells";
   }
 
   async function start() {
@@ -79,6 +66,5 @@
     if (document.hidden && playing) stop();
   });
 
-  ensureCredit();
   copy();
 })();
