@@ -199,3 +199,38 @@
 .award-art-link { width:100%; min-width:0; text-decoration:none; }
 .award-art img { display:block; max-width:100%; object-fit:contain; object-position:center; opacity:1; visibility:visible; }
 @media(max-width:760px){ .award-art-link { min-height:260px; } .award-art img { height:260px; } .diploma-card .award-art img { height:250px; } }
+
+
+/* Reliable visible award artwork: use the repository's SVG originals directly.
+   No zoom overlay or click-through is needed to see either recognition. */
+.award-art {
+  min-height: 340px;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+}
+.award-art img {
+  display: block;
+  width: min(100%, 430px);
+  height: 300px;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+  opacity: 1;
+  visibility: visible;
+  filter: drop-shadow(0 12px 20px rgba(7,23,42,.16));
+}
+.medal-card .award-art { background: radial-gradient(ellipse at 50% 42%, #274d72 0%, #102b49 58%, #091a30 100%); }
+.diploma-card .award-art { background: linear-gradient(145deg,#edf2f7,#dce6ef); }
+.diploma-card .award-art img { width: min(100%, 470px); height: 300px; }
+.award-zoom { display:none !important; }
+@media(max-width:760px) {
+  .award-art { min-height: 290px; padding: 16px; }
+  .award-art img { width: min(100%,390px); height: 260px; }
+  .diploma-card .award-art img { width: min(100%,430px); height: 250px; }
+}
+@media(max-width:380px) {
+  .award-art { min-height: 260px; padding: 12px; }
+  .award-art img { height: 235px; }
+  .diploma-card .award-art img { height: 225px; }
+}
