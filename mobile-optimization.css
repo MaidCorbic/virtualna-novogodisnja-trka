@@ -413,7 +413,6 @@ input, select, textarea, button { max-width: 100%; }
   .award-card.reveal-ready:nth-child(2n) { transition-delay: .06s; }
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 760px) {
-    .hero-carousel-slide img { animation: none !important; transform: none !important; }
-    .reveal-ready { opacity: 1; transform: none; transition: none; }
-  }
+  .hero-carousel-slide img { animation: none !important; transform: none !important; }
+  .reveal-ready { opacity: 1; transform: none; transition: none; }
 }
