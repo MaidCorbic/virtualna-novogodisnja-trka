@@ -25,11 +25,12 @@ async function inspect(label, contextOptions) {
     duplicateIds: [...document.querySelectorAll("[id]")].map(n => n.id)
       .filter((id, i, all) => all.indexOf(id) !== i),
     registrationDisabled: !!document.querySelector("#registration-form fieldset:disabled"),
-    registrationWindowOpen: (() => { const parts = Object.fromEntries(new Intl.DateTimeFormat("en", { timeZone: "Europe/Sarajevo", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).map(part => [part.type, part.value])); const day = `${parts.year}-${parts.month}-${parts.day}`; return day >= "2026-12-01" && day <= "2027-01-15"; })(),
+    activityWindowOpen: (() => { const parts = Object.fromEntries(new Intl.DateTimeFormat("en", { timeZone: "Europe/Sarajevo", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).map(part => [part.type, part.value])); const day = `${parts.year}-${parts.month}-${parts.day}`; return day >= "2026-12-15" && day <= "2027-01-15"; })(),
     contactFormPresent: !!document.querySelector("#contact-form"),
     contactFormAction: document.querySelector("#contact-form")?.action || "",
     globalSnowLayer: (() => { const node = document.querySelector("body > .snow-layer"); return !!node && getComputedStyle(node).position === "fixed"; })(),
     ageFieldPresent: !!document.querySelector('#registration-form input[name="age"][type="number"]'),
+    clubFieldPresent: !!document.querySelector('#registration-form input[name="club_name"]'),
     activityDisabled: !!document.querySelector("#activity-submit-form fieldset:disabled"),
     minorOptionPresent: !!document.querySelector('input[name="is_minor"]'),
     ogImage: document.querySelector('meta[property="og:image"]')?.content || "",
@@ -40,12 +41,13 @@ async function inspect(label, contextOptions) {
   assert.ok(metrics.title.toLocaleLowerCase("bs").includes("virtualna novogodišnja trka"), `${label}: page title`);
   assert.deepEqual(metrics.missingAnchors, [], `${label}: broken in-page links`);
   assert.deepEqual(metrics.duplicateIds, [], `${label}: duplicate IDs`);
-  assert.equal(metrics.registrationDisabled, !metrics.registrationWindowOpen, `${label}: registration availability must match the published event dates`);
+  assert.equal(metrics.registrationDisabled, false, `${label}: registration is open immediately`);
   assert.ok(metrics.contactFormPresent, `${label}: contact form is present`);
   assert.ok(metrics.contactFormAction.includes("/functions/v1/submit-contact-message"), `${label}: contact form uses the secure Supabase endpoint`);
   assert.ok(metrics.globalSnowLayer, `${label}: snowfall layer covers the viewport globally`);
   assert.ok(metrics.ageFieldPresent, `${label}: required participant age field is present`);
-  assert.ok(metrics.activityDisabled, `${label}: activity submission must remain closed during pre-launch checks`);
+  assert.ok(metrics.clubFieldPresent, `${label}: optional participant club field is present`);
+  assert.equal(metrics.activityDisabled, !metrics.activityWindowOpen, `${label}: activity submission opens automatically during the published activity period`);
   assert.equal(metrics.minorOptionPresent, false, `${label}: unverified minor registration must not be offered`);
   assert.ok(metrics.ogImage.endsWith("/assets/social-preview.svg"), `${label}: branded OG image configured`);
   assert.ok(metrics.viewport.includes("width=device-width"), `${label}: responsive viewport`);
@@ -73,6 +75,8 @@ async function inspectAuxiliary(route, selector) {
     assert.equal(await page.locator("#contact-messages-body").count(), 1, "admin: private contact inbox is available");
     assert.equal(await page.locator("#forgot-password-button").count(), 1, "admin: password recovery is available");
     assert.equal(await page.locator("#toggle-password").count(), 1, "admin: mobile password visibility toggle is available");
+    assert.equal(await page.locator("#clear-contact-messages").count(), 1, "admin: bulk contact deletion control is available");
+    assert.equal(await page.locator("#stat-clubs").count(), 1, "admin: club statistics are available");
   }
   await context.close();
 }
