@@ -35,6 +35,8 @@ async function inspect(label, contextOptions) {
     minorOptionPresent: !!document.querySelector('input[name="is_minor"]'),
     ogImage: document.querySelector('meta[property="og:image"]')?.content || "",
     viewport: document.querySelector('meta[name="viewport"]')?.content || "",
+    clubStatsPresent: !!document.querySelector("[data-final-clubs]"),
+    clubStatsCards: document.querySelectorAll("[data-final-clubs-count], [data-final-club-members]").length,
     leaderboardPresent: !!document.querySelector("#poredak .leaderboard-table"),
     leaderboardColumns: document.querySelectorAll("#poredak .leaderboard-table thead th").length
   }));
@@ -51,6 +53,8 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.minorOptionPresent, false, `${label}: unverified minor registration must not be offered`);
   assert.ok(metrics.ogImage.endsWith("/assets/social-preview.svg"), `${label}: branded OG image configured`);
   assert.ok(metrics.viewport.includes("width=device-width"), `${label}: responsive viewport`);
+  assert.ok(metrics.clubStatsPresent, `${label}: public club statistics are present`);
+  assert.equal(metrics.clubStatsCards, 2, `${label}: public club statistics show club and member totals`);
   assert.ok(metrics.leaderboardPresent, `${label}: public leaderboard is present`);
   assert.equal(metrics.leaderboardColumns, 5, `${label}: leaderboard exposes five public columns including age`);
   assert.ok(metrics.scrollWidth <= metrics.width + 1, `${label}: horizontal overflow ${metrics.scrollWidth}px > ${metrics.width}px`);
