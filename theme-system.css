@@ -332,22 +332,6 @@ html[data-theme="dark"] .site-header .language-picker select {
 
 
 
-/* Desktop-only festive cursor: a golden shooting star with a tiny ornament accent. */
-.holiday-cursor{position:fixed;z-index:10000;top:0;left:0;width:34px;height:34px;pointer-events:none;opacity:0;transform:translate3d(-100px,-100px,0);will-change:transform;transition:opacity .16s ease}
-.holiday-cursor.is-visible{opacity:1}
-.holiday-cursor:before{content:"✦";position:absolute;inset:-3px 0 0;display:grid;place-items:center;color:#f1c66f;font:30px/1 Georgia,serif;text-shadow:0 0 7px rgba(241,198,111,.8),0 0 17px rgba(241,198,111,.42);transition:color .18s ease,transform .18s ease,text-shadow .18s ease}
-.holiday-cursor:after{content:"";position:absolute;top:5px;right:3px;width:7px;height:7px;border:1px solid #f8dfaa;border-radius:50%;background:#bd4051;box-shadow:0 0 0 2px rgba(189,64,81,.15),0 0 9px rgba(189,64,81,.55)}
-.holiday-cursor__spark{position:absolute;display:block;width:4px;height:4px;border-radius:50%;background:#f5d88e;box-shadow:0 0 7px rgba(245,216,142,.9)}
-.holiday-cursor__spark--one{left:1px;bottom:5px}
-.holiday-cursor__spark--two{right:1px;bottom:1px;width:3px;height:3px;background:#d96c78}
-.holiday-cursor.is-interactive:before{color:#fff0bd;transform:scale(1.2) rotate(18deg);text-shadow:0 0 10px rgba(255,220,145,.95),0 0 23px rgba(241,198,111,.65)}
-.holiday-cursor.is-interactive:after{transform:scale(1.2)}
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- body.holiday-cursor-enabled,body.holiday-cursor-enabled a,body.holiday-cursor-enabled button,body.holiday-cursor-enabled [role="button"],body.holiday-cursor-enabled select{cursor:none!important}
- body.holiday-cursor-enabled input,body.holiday-cursor-enabled textarea,body.holiday-cursor-enabled [contenteditable="true"]{cursor:text!important}
-}
-@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.holiday-cursor{display:none!important}}
-
 /* Desktop navigation: one clean row. All mobile navigation styles remain unchanged. */
 @media (min-width:701px){
  .site-header{height:auto!important;min-height:74px}
@@ -839,5 +823,91 @@ html[data-theme="dark"] .site-header .language-picker select {
     color: var(--theme-ink);
     background: var(--panel-surface);
     border-color: var(--theme-border);
+  }
+}
+
+
+/* Light theme: preserve the original deep-blue feature panels and footer. */
+@media (min-width: 701px) {
+  html[data-palette="light"] .hero-event-card,
+  html[data-palette="light"] .hero-event-card.challenge-glow-card {
+    color: #f4f7fb !important;
+    background: linear-gradient(145deg, #102d4b 0%, #173d61 58%, #0d2742 100%) !important;
+    border-color: rgba(185, 211, 237, .62) !important;
+    box-shadow: 0 24px 65px rgba(0, 24, 48, .24) !important;
+  }
+  html[data-palette="light"] .hero-event-card .challenge-card-brand,
+  html[data-palette="light"] .hero-event-card .challenge-card-season,
+  html[data-palette="light"] .hero-event-card .card-label,
+  html[data-palette="light"] .hero-event-card .challenge-period-label,
+  html[data-palette="light"] .hero-event-card .hero-dates,
+  html[data-palette="light"] .hero-event-card .challenge-date,
+  html[data-palette="light"] .hero-event-card .challenge-date-separator,
+  html[data-palette="light"] .hero-event-card .challenge-late-period,
+  html[data-palette="light"] .hero-event-card .challenge-late-period strong,
+  html[data-palette="light"] .hero-event-card .challenge-late-period small,
+  html[data-palette="light"] .hero-event-card .challenge-distance-copy,
+  html[data-palette="light"] .hero-event-card .challenge-distance-copy span,
+  html[data-palette="light"] .hero-event-card .challenge-distance-copy strong,
+  html[data-palette="light"] .hero-event-card .challenge-distance-copy small,
+  html[data-palette="light"] .hero-event-card .challenge-distance-panel p {
+    color: #f4f7fb !important;
+  }
+  html[data-palette="light"] .hero-event-card .challenge-distance-panel,
+  html[data-palette="light"] .hero-event-card .challenge-late-period {
+    background: rgba(5, 22, 40, .38) !important;
+    border-color: rgba(210, 226, 242, .24) !important;
+  }
+  html[data-palette="light"] .hero-event-card .card-divider {
+    background: rgba(235, 244, 252, .28) !important;
+  }
+
+  html[data-palette="light"] .new-year-countdown__panel {
+    color: #f7f9fc !important;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(69, 119, 166, .48), transparent 58%),
+      linear-gradient(135deg, #07172b 0%, #102f50 55%, #091a30 100%) !important;
+    border-color: rgba(185, 211, 237, .52) !important;
+  }
+  html[data-palette="light"] .new-year-countdown__content h2 { color: #fff !important; }
+  html[data-palette="light"] .new-year-countdown__content h2 em { color: #f0ce82 !important; }
+  html[data-palette="light"] .new-year-countdown__content > p:not(.new-year-countdown__final) { color: #c8d6e5 !important; }
+  html[data-palette="light"] .new-year-countdown__unit {
+    color: #fff !important;
+    background: rgba(3, 15, 29, .54) !important;
+    border-color: rgba(229, 208, 163, .3) !important;
+    box-shadow: inset 0 1px rgba(255,255,255,.06), 0 8px 22px rgba(0,0,0,.12) !important;
+  }
+  html[data-palette="light"] .new-year-countdown__unit strong { color: #fff !important; }
+  html[data-palette="light"] .new-year-countdown__unit span,
+  html[data-palette="light"] .new-year-countdown__eyebrow,
+  html[data-palette="light"] .new-year-countdown__final { color: #f0ce82 !important; }
+
+  html[data-palette="light"] .site-footer,
+  html[data-palette="light"] .footer-main,
+  html[data-palette="light"] .footer-winter-scene {
+    color: #e7eef7 !important;
+    background-color: #071a30 !important;
+    border-color: rgba(190, 211, 233, .2) !important;
+  }
+  html[data-palette="light"] .site-footer {
+    background: linear-gradient(145deg, #061326 0%, #0b1e36 58%, #071426 100%) !important;
+  }
+  html[data-palette="light"] .footer-main,
+  html[data-palette="light"] .footer-winter-scene {
+    background: transparent !important;
+  }
+  html[data-palette="light"] .site-footer .brand-copy strong,
+  html[data-palette="light"] .site-footer .brand-copy small,
+  html[data-palette="light"] .site-footer .footer-column h3,
+  html[data-palette="light"] .site-footer .footer-column a,
+  html[data-palette="light"] .site-footer .footer-message,
+  html[data-palette="light"] .site-footer .footer-bottom,
+  html[data-palette="light"] .site-footer .footer-bottom span {
+    color: #c5d2e0 !important;
+  }
+  html[data-palette="light"] .site-footer .footer-column a:hover,
+  html[data-palette="light"] .site-footer .footer-bottom span:last-child {
+    color: #f0ce82 !important;
   }
 }
