@@ -21,12 +21,12 @@ if (form) {
     if (!ACTIVITY_SUBMISSIONS_ENABLED || !form.reportValidity()) return;
     const data = new FormData(form);
     const file = data.get("proof");
-    if (!(file instanceof File) || file.size > 10 * 1024 * 1024) {
+    if (!(file instanceof File) || file.size < 1 || file.size > 10 * 1024 * 1024) {
       message.textContent = t("Odaberi fajl veličine do 10 MB.");
       message.classList.add("activity-submit-error");
       return;
     }
-    if (!data.get("activity_declaration")) return;
+    const photo = data.get("participant_photo");\n    if (photo instanceof File && photo.size > 0 && (photo.size > 5 * 1024 * 1024 || !["image/jpeg", "image/png", "image/webp"].includes(photo.type))) {\n      message.textContent = t("Fotografija mora biti JPG, PNG ili WEBP i ne smije biti veća od 5 MB.");\n      message.classList.add("activity-submit-error");\n      return;\n    }\n    if (!data.get("activity_declaration")) return;
 
     data.delete("activity_declaration");
     button.disabled = true;
