@@ -73,6 +73,13 @@ Prijava učesnika i slanje aktivnosti implementirani su, ali su namjerno isklju�
 
 Minimalnih 4 km predstavlja zbir prihvaćenih aktivnosti u periodu koji važi za datum registracije. Svaka aktivnost se šalje zasebno, a dokaz mora prikazivati datum i udaljenost.
 
+## Predotvaranje prijava
+
+- Kontrolna lista za završnu provjeru: [PRELAUNCH_CHECKLIST.md](./PRELAUNCH_CHECKLIST.md)
+- Automatske desktop/mobile provjere pokreću se kroz GitHub Actions workflow **Website pre-launch smoke tests**.
+- Brendirana slika za dijeljenje: [assets/social-preview.svg](./assets/social-preview.svg)
+- Prijave i slanje aktivnosti ostaju isključeni dok se ne potvrde sve stavke kontrolne liste.
+
 ## Kontakt-forma
 
 Kontakt-forma koristi FormSubmit AJAX endpoint i šalje poruke na adresu `detrix233@gmail.com`. FormSubmit može zahtijevati jednokratnu aktivaciju adrese. Ovaj servis je vanjski pružalac usluge i mora biti naveden u konačnoj politici privatnosti.
