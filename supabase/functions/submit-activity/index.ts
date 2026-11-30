@@ -148,7 +148,7 @@ Deno.serve(async (req) => {
     }
     const registrationDate = String(participant.registration_date || "");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(registrationDate) ||
-        registrationDate < "2026-12-01" || registrationDate > "2027-01-15") {
+        registrationDate < "2026-11-30" || registrationDate > "2027-01-15") {
       return json(403, { error: "Datum registracije nije u dozvoljenom periodu događaja." });
     }
     const mainPeriod = registrationDate <= "2027-01-03";
