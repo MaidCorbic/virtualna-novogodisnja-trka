@@ -729,10 +729,7 @@
 
   const themeChoices = [
     { id: "light", bs: "Svijetla", en: "Light", de: "Hell", icon: "☀" },
-    { id: "dark", bs: "Tamna", en: "Dark", de: "Dunkel", icon: "☾" },
-    { id: "midnight", bs: "Ponoćno plava", en: "Midnight blue", de: "Mitternachtsblau", icon: "✦" },
-    { id: "forest", bs: "Šumska zelena", en: "Forest green", de: "Waldgrün", icon: "❋" },
-    { id: "wine", bs: "Bordo elegant", en: "Burgundy", de: "Bordeaux", icon: "◆" }
+    { id: "dark", bs: "Tamna", en: "Dark", de: "Dunkel", icon: "☾" }
   ];
   const themeMenu = document.createElement("div");
   themeMenu.className = "theme-menu";
@@ -786,7 +783,7 @@
     if (themeButton) {
       themeButton.setAttribute("aria-pressed", String(dark));
       const icon = themeButton.querySelector(".theme-icon");
-      if (icon) icon.textContent = selectedTheme === "light" ? "☾" : selectedTheme === "forest" ? "❋" : selectedTheme === "wine" ? "◆" : "☀";
+      if (icon) icon.textContent = selectedTheme === "light" ? "☾" : "☀";
     }
     try { localStorage.setItem("race-theme", selectedTheme); } catch {}
     renderThemeMenu();
