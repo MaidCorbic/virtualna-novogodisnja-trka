@@ -62,6 +62,8 @@ if (form) {
       addMetric(grid, t("ODOBRENE AKTIVNOSTI"), String(Number(record.approved_activities) || 0));
       addMetric(grid, t("AKTIVNOSTI NA ČEKANJU"), String(Number(record.pending_activities) || 0));
       addMetric(grid, t("ODOBRENI KILOMETRI"), new Intl.NumberFormat("bs-BA", { maximumFractionDigits: 2 }).format(Number(record.approved_kilometres) || 0) + " km");
+      if (record.club_name) addMetric(grid, t("KLUB"), record.club_name);
+      addMetric(grid, t("DIPLOMA"), record.achievement_approved === true ? t("Odobrena od administratora") : (Number(record.approved_kilometres) >= 4 ? t("Čeka završnu potvrdu administratora") : t("Uslov: najmanje 4 odobrena km")));
       const note = document.createElement("p");
       note.className = "participant-status-note";
       note.textContent = t("Prikazani su samo podaci povezani s unesenim kodom i tokenom. Ako status nije ispravan ili imaš pitanje, kontaktiraj organizatora.");
