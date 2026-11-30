@@ -58,7 +58,11 @@ if (form) {
       result.textContent = response.message || t("Aktivnost je dostavljena na pregled.");
       result.hidden = false;
       message.textContent = t("Uspješno poslano.");
+      const participantCode = String(data.get("participant_code") || "");
+      const accessToken = String(data.get("access_token") || "");
       form.reset();
+      form.elements.namedItem("participant_code").value = participantCode;
+      form.elements.namedItem("access_token").value = accessToken;
     } catch (error) {
       message.classList.add("activity-submit-error");
       message.textContent = error?.context?.error || error?.message || t("Slanje nije uspjelo. Pokušaj ponovo.");
