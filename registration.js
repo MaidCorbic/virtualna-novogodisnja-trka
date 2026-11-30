@@ -39,6 +39,7 @@ if (form) {
           city: String(values.get("city") || "").trim(),
           country: String(values.get("country") || "").trim(),
           is_minor: false,
+          adult_confirmation: values.get("adult_confirmation") === "on",
           guardian_name: null,
           guardian_email: null,
           guardian_consent: false,
