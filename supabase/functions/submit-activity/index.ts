@@ -21,6 +21,41 @@ function localSarajevoDate(): string {
   return `${part("year")}-${part("month")}-${part("day")}`;
 }
 
+async function keyedHash(secret: string, value: string): Promise<string> {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(signature), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function getClientIp(req: Request): string | null {
+  const value = req.headers.get("cf-connecting-ip") ||
+    req.headers.get("x-real-ip") ||
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return value && value.length <= 64 ? value : null;
+}
+
+async function readBoundedBody(req: Request, maxBytes: number): Promise<Uint8Array> {
+  if (!req.body) throw new Error("Missing request body");
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel();
+      throw new RangeError("Request body too large");
+    }
+    chunks.push(value);
+  }
+  const body = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { body.set(chunk, offset); offset += chunk.byteLength; }
+  return body;
+}
+
 function validFileSignature(bytes: Uint8Array, mime: string): boolean {
   if (mime === "image/jpeg") return bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
   if (mime === "image/png") return bytes.length >= 8 && [137,80,78,71,13,10,26,10].every((v,i) => bytes[i] === v);
@@ -45,7 +80,18 @@ Deno.serve(async (req) => {
   if (!supabaseUrl || !serviceKey) return json(500, { error: "Serverska konfiguracija nije potpuna." });
 
   try {
-    const form = await req.formData();
+    let rawBody: Uint8Array;
+    try {
+      rawBody = await readBoundedBody(req, 16 * 1024 * 1024);
+    } catch (error) {
+      if (error instanceof RangeError) return json(413, { error: "Zahtjev je prevelik." });
+      throw error;
+    }
+    const contentType = req.headers.get("content-type") || "";
+    if (!contentType.toLowerCase().startsWith("multipart/form-data;")) {
+      return json(400, { error: "Očekivan je obrazac za slanje aktivnosti." });
+    }
+    const form = await new Response(rawBody, { headers: { "Content-Type": contentType } }).formData();
     const code = String(form.get("participant_code") || "").trim().toUpperCase();
     const token = String(form.get("access_token") || "").trim();
     const type = String(form.get("activity_type") || "");
@@ -124,6 +170,24 @@ Deno.serve(async (req) => {
     }
     if (date > today) {
       return json(400, { error: "Datum aktivnosti ne može biti u budućnosti." });
+    }
+
+    const ip = getClientIp(req);
+    if (!ip) return json(503, { error: "Sigurnosna provjera trenutno nije dostupna. Pokušaj kasnije." });
+    const [ipHash, participantHash] = await Promise.all([
+      keyedHash(serviceKey, "activity-ip:" + ip),
+      keyedHash(serviceKey, "activity-participant:" + participant.participant_id)
+    ]);
+    const { data: allowed, error: limitError } = await admin.rpc("consume_activity_submission_rate_limit", {
+      p_ip_hash: ipHash,
+      p_participant_hash: participantHash
+    });
+    if (limitError) {
+      console.error("Activity rate-limit check failed:", limitError.message);
+      return json(503, { error: "Slanje aktivnosti trenutno nije moguće sigurno obraditi. Pokušaj kasnije." });
+    }
+    if (allowed !== true) {
+      return json(429, { error: "Dosegnut je dozvoljeni broj slanja. Pokušaj ponovo kasnije." });
     }
 
     const extension = ({ "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp", "application/pdf":"pdf" } as Record<string,string>)[proof.type];
