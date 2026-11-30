@@ -500,9 +500,14 @@
     }
   }
 
-  const contactForm = document.querySelector("#contact-form");
-  if (contactForm) {
-    const status = document.querySelector("#contact-form-status");
+  const contactForms = [
+    { form: document.querySelector("#contact-form"), statusId: "#contact-form-status", category: "general" },
+    { form: document.querySelector("#issue-report-form"), statusId: "#issue-report-status", category: "problem" }
+  ];
+  for (const entry of contactForms) {
+    const contactForm = entry.form;
+    if (!contactForm) continue;
+    const status = document.querySelector(entry.statusId);
     const submit = contactForm.querySelector('button[type="submit"]');
     contactForm.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -512,14 +517,18 @@
       if (submit) submit.disabled = true;
       if (status) {
         status.className = "contact-form-status";
-        status.textContent = "Slanje poruke...";
+        status.textContent = entry.category === "problem" ? "Evidentiramo prijavu problema..." : "Slanje poruke...";
       }
       const form = new FormData(contactForm);
+      const problemType = String(form.get("problem_type") || "").trim();
+      const subjectText = String(form.get("subject") || "").trim();
+      const messageText = String(form.get("message") || "").trim();
       const payload = {
         name: String(form.get("name") || "").trim(),
         email: String(form.get("email") || "").trim(),
-        subject: String(form.get("subject") || "").trim(),
-        message: String(form.get("message") || "").trim(),
+        subject: entry.category === "problem" && problemType ? "[" + problemType + "] " + subjectText : subjectText,
+        message: messageText,
+        category: entry.category,
         privacy_consent: form.get("privacy_consent") === "Da",
         website: String(form.get("_honey") || "")
       };
@@ -534,12 +543,14 @@
         });
         const result = await response.json().catch(() => ({}));
         if (!response.ok || result.ok !== true) {
-          throw new Error(result.error || "Poruku trenutno nije moguće poslati.");
+          throw new Error(result.error || (entry.category === "problem" ? "Prijavu problema trenutno nije moguće poslati." : "Poruku trenutno nije moguće poslati."));
         }
         contactForm.reset();
         if (status) {
           status.className = "contact-form-status is-success";
-          status.textContent = "Poruka je uspješno zaprimljena. Organizator će ti odgovoriti na navedeni e-mail.";
+          status.textContent = entry.category === "problem"
+            ? "Prijava problema je zaprimljena i evidentirana. Organizator će ti odgovoriti na navedeni e-mail."
+            : "Poruka je uspješno zaprimljena. Organizator će ti odgovoriti na navedeni e-mail.";
         }
       } catch (error) {
         if (status) {
