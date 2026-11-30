@@ -32,21 +32,21 @@ Frontend koristi projekat `https://cuuroeapokapqdxclxku.supabase.co`. Publishabl
 
 U Supabase Dashboardu provjeriti:
 - [ ] Projekat je aktivan i izabrana regija odgovara planu događaja (za većinu učesnika iz BiH/Evrope razmotriti Frankfurt ako je dostupna).
-- [ ] Regija i stvarna lokacija pohrane potvrđene su u obavijesti o privatnosti.
+- [x] Regija je navedena u obavijesti o privatnosti: Supabase projekat je u `eu-west-1` (Irska). Potvrditi da ova lokacija odgovara planu organizatora.
 - [x] Sve migracije do `202611300003_index_activity_reviewed_by.sql` primijenjene su na povezanoj produkcijskoj bazi; provjeriti ponovo nakon budućih izmjena.
 - [x] Privatni Storage bucket `activity-proofs` postoji; `public = false`; dozvoljeni MIME tipovi i limit 10 MB su potvrđeni.
 - [x] RLS je uključen na `participants`, `activity_submissions`, `event_admins`, `registration_rate_limits` i `activity_submission_rate_limits`.
-- [ ] Anon korisnik nema direktan SELECT pristup ličnim podacima, dokazima ili rate-limit tabeli.
-- [ ] `register_participant` je izvršiv samo od `service_role` nakon migracije rate-limit zaštite.
-- [ ] `consume_registration_rate_limit` i `consume_activity_submission_rate_limit` izvršivi su samo od `service_role`.
+- [x] Anon korisnik nema direktan SELECT pristup ličnim podacima, dokazima ili rate-limit tabeli (provjereno SQL privilegijama).
+- [x] `register_participant` je izvršiv samo od `service_role` nakon migracije rate-limit zaštite (provjereno SQL privilegijama).
+- [x] `consume_registration_rate_limit` i `consume_activity_submission_rate_limit` izvršivi su samo od `service_role` (provjereno SQL privilegijama).
 - [x] Migracije `202611300002_activity_submission_rate_limits.sql` i `202611300003_index_activity_reviewed_by.sql` su primijenjene.
-- [ ] Edge Function `submit-activity` je ponovo objavljena s ograničenjem od 10 zahtjeva/IP/sat i 5 zahtjeva/učesnik/dan.
+- [x] Edge Function `submit-activity` je aktivna, verzija 7, s ograničenjem od 10 zahtjeva/IP/sat i 5 zahtjeva/učesnik/dan.
 - [ ] `get_public_event_stats` i `get_public_country_stats` vraćaju samo agregate.
 - Napomena: sigurnosni savjetnik označava javno izvršive `SECURITY DEFINER` RPC funkcije. Njihova prava su namjerna u trenutnom dizajnu (javni agregati, status uz kod+token i provjera admina); ne ukidati ih bez zamjenske implementacije.
 - [ ] Edge Function secrets sadrže `SUPABASE_URL` i `SUPABASE_SERVICE_ROLE_KEY`. Trenutna implementacija koristi HMAC sažetak izveden iz service-role ključa i ne zahtijeva zaseban `REGISTRATION_RATE_LIMIT_SECRET`. Nikakve tajne ne slati u chat niti commitati.
 - [x] Edge Functions `register-participant`, `submit-activity` i `cleanup-retention` su aktivne; prve dvije imaju Verify JWT isključen jer same provode kontrolu izvora/tokena, a cleanup funkcija koristi zaseban `CRON_SECRET`.
-- [ ] CORS dozvoljava samo `https://maidcorbic.github.io`.
-- [ ] Postoji najmanje jedan provjereni administratorski Auth korisnik u `public.event_admins`; MFA uključiti gdje je dostupna.
+- [x] CORS u obje javne Edge Functions dozvoljava samo `https://maidcorbic.github.io` (provjeren kod aktivnih funkcija).
+- [x] Postoji jedan potvrđen Auth korisnik povezan s `public.event_admins`; MFA uključiti gdje je dostupna.
 
 Pokrenuti dijagnostički SQL (read-only):
 
