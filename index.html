@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="./visual-refinement.css?v=20261130-01">
   <link rel="stylesheet" href="./site-polish.css?v=20261129-05">
   <link rel="stylesheet" href="./activity-choice.css?v=20261130-02">
-  <link rel="stylesheet" href="./awards-showcase.css?v=20261130-04">
+  <link rel="stylesheet" href="./awards-showcase.css?v=20261130-05">
   <link rel="stylesheet" href="./organizer-premium.css?v=20261129-01">
   <link rel="stylesheet" href="./footer-winter.css?v=20261129-07">
   <link rel="stylesheet" href="./footer-brand.css?v=20261129-02">
@@ -453,17 +453,15 @@
         </div>
         <div class="awards-grid">
           <article class="award-card medal-card">
-            <a class="award-art award-art-link" href="./assets/medalja.webp?v=20261130-04" target="_blank" rel="noopener" aria-label="Otvori puni prikaz digitalne medalje">
-              <img src="./assets/medalja.webp?v=20261130-04" alt="Digitalna medalja Virtualne novogodišnje trke u Tuzli" loading="lazy">
-              <span class="award-zoom">Otvori prikaz ↗</span>
-            </a>
+            <div class="award-art medal-art" role="img" aria-label="Prikaz digitalne medalje Virtualne novogodišnje trke u Tuzli">
+              <img src="./assets/medalja.svg?v=20261130-05" alt="Digitalna medalja Virtualne novogodišnje trke u Tuzli" loading="eager" decoding="async">
+            </div>
             <div class="award-copy"><span class="award-label">01 · FINIŠERSKO PRIZNANJE</span><h3>Digitalna medalja</h3><p>Digitalna uspomena na završeni izazov. Dodjeljuje se nakon provjere dostavljenih aktivnosti.</p></div>
           </article>
           <article class="award-card diploma-card">
-            <a class="award-art award-art-link diploma-art-link" href="./assets/diploma.webp?v=20261130-04" target="_blank" rel="noopener" aria-label="Otvori puni prikaz digitalne diplome">
-              <img src="./assets/diploma.webp?v=20261130-04" alt="Digitalna diploma Virtualne novogodišnje trke u Tuzli" loading="lazy">
-              <span class="award-zoom">Otvori prikaz ↗</span>
-            </a>
+            <div class="award-art diploma-art" role="img" aria-label="Prikaz digitalne diplome Virtualne novogodišnje trke u Tuzli">
+              <img src="./assets/diploma.svg?v=20261130-05" alt="Digitalna diploma Virtualne novogodišnje trke u Tuzli" loading="eager" decoding="async">
+            </div>
             <div class="award-copy"><span class="award-label">02 · LIČNA USPOMENA</span><h3>Personalizovana diploma</h3><p>Diploma s imenom učesnika kao potvrda uspješno završenog novogodišnjeg izazova.</p></div>
           </article>
         </div>
@@ -671,29 +669,15 @@
     <section class="footer-winter-scene" id="footer-winter-scene" aria-label="Mala novogodišnja zimska avantura">
       <div class="footer-winter-sky" aria-hidden="true">
         <span class="footer-winter-moon"></span>
-        <div class="footer-winter-stars" id="footer-winter-stars"></div>
-        <div class="footer-winter-snow" id="footer-winter-snow"></div>
       </div>
       <div class="footer-winter-hill footer-winter-hill-back" aria-hidden="true"></div>
       <div class="footer-winter-hill footer-winter-hill-front" aria-hidden="true"></div>
       <div class="footer-winter-pines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
       <div class="footer-winter-track" aria-hidden="true"></div>
-      <canvas class="footer-sled-canvas" id="footer-sled-canvas" aria-hidden="true"></canvas>
-      <div class="footer-sled-runner" id="footer-sled-runner" aria-hidden="true">
-        <div class="footer-sled">
-          <span class="footer-sled-seat"></span><span class="footer-sled-rail"></span>
-          <span class="footer-sled-rail footer-sled-rail-back"></span>
-          <span class="footer-boy-leg footer-boy-leg-front"></span><span class="footer-boy-leg footer-boy-leg-back"></span>
-          <span class="footer-boy-coat"></span><span class="footer-boy-arm"></span><span class="footer-boy-scarf"></span>
-          <span class="footer-boy-head"></span><span class="footer-boy-hair"></span>
-          <span class="footer-boy-cap"></span><span class="footer-boy-cap-pom"></span>
-        </div>
-      </div>
       <div class="footer-winter-copy">
         <span class="footer-winter-kicker">MALA NOVOGODIŠNJA AVANTURA</span>
         <h2>Vidimo se na sljedećem <em>kilometru!</em></h2>
         <p>Iz Tuzle, s osmijehom u novu godinu.</p>
-        <button class="footer-sled-replay" id="footer-sled-replay" type="button">↻ Ponovi spust</button>
       </div>
       <span class="footer-winter-snowline" aria-hidden="true">✦ &nbsp; ❄ &nbsp; ✦</span>
     </section>
@@ -743,7 +727,6 @@
   <script src="./new-year-progress.js?v=20261129-03" defer></script>
   <script src="./new-year-countdown.js?v=20261130-01" defer></script>
   <script src="./holiday-ui.js?v=20261130-04" defer></script>
-  <script src="./footer-winter.js?v=20261130-01" defer></script>
   <script type="module" src="./supabase-client.js?v=20261127-01"></script>
   <script type="module" src="./registration.js?v=20261130-05"></script>
   <script type="module" src="./participant-status.js?v=20261128-02"></script>
