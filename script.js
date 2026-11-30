@@ -279,19 +279,72 @@
     }, { once: true });
   }
 
-  // TNT Radio Tuzla: official station player embedded on this page.
+  // Radio Tuzla (RTV7): native HLS where available, hls.js for browsers such as Chrome on Android.
   const radioToggle = document.querySelector("#nav-radio-toggle");
   const radioPanel = document.querySelector("#nav-radio-panel");
+  const radioAudio = document.querySelector("#radio-tuzla-audio");
+  const radioStatus = document.querySelector("#radio-tuzla-status");
+  const radioStreamUrl = "https://webtvstream.bhtelecom.ba/radio_7_tuzla.m3u8";
+  let radioHls = null;
+  let radioConfigured = false;
+  const setRadioStatus = (message, isError = false) => {
+    if (!radioStatus) return;
+    radioStatus.textContent = message;
+    radioStatus.classList.toggle("is-error", isError);
+  };
+  const configureRadio = () => {
+    if (!radioAudio || radioConfigured) return;
+    radioConfigured = true;
+
+    if (radioAudio.canPlayType("application/vnd.apple.mpegurl")) {
+      radioAudio.src = radioStreamUrl;
+      radioAudio.load();
+      setRadioStatus("Radio Tuzla – glavni program. Pritisni Play za slušanje.");
+      return;
+    }
+
+    if (window.Hls && window.Hls.isSupported()) {
+      radioHls = new window.Hls({
+        enableWorker: true,
+        lowLatencyMode: false,
+        backBufferLength: 30
+      });
+      radioHls.attachMedia(radioAudio);
+      radioHls.on(window.Hls.Events.MEDIA_ATTACHED, () => radioHls.loadSource(radioStreamUrl));
+      radioHls.on(window.Hls.Events.MANIFEST_PARSED, () => {
+        setRadioStatus("Stream Radio Tuzle je učitan. Pritisni Play za slušanje.");
+      });
+      radioHls.on(window.Hls.Events.ERROR, (_event, data) => {
+        if (!data.fatal) return;
+        const detail = data.details || data.type || "nepoznata greška";
+        setRadioStatus("Radio stream trenutno nije dostupan (" + detail + "). Pokušaj ponovo kasnije.", true);
+        radioHls.destroy();
+        radioHls = null;
+      });
+      return;
+    }
+
+    setRadioStatus("Ovaj preglednik ne podržava HLS reprodukciju. Otvori zvaničnu stranicu Radio Tuzle.", true);
+  };
+
   if (radioToggle && radioPanel) {
     radioToggle.addEventListener("click", () => {
       const open = radioToggle.getAttribute("aria-expanded") === "true";
       radioToggle.setAttribute("aria-expanded", String(!open));
       radioPanel.hidden = open;
+      if (!open) configureRadio();
+      else if (radioAudio) radioAudio.pause();
     });
+    if (radioAudio) {
+      radioAudio.addEventListener("playing", () => setRadioStatus("Uživo slušaš Radio Tuzlu – RTV7."));
+      radioAudio.addEventListener("waiting", () => setRadioStatus("Povezivanje sa streamom Radio Tuzle..."));
+      radioAudio.addEventListener("error", () => setRadioStatus("Stream Radio Tuzle trenutno nije dostupan. Pokušaj ponovo kasnije.", true));
+    }
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && radioToggle.getAttribute("aria-expanded") === "true") {
         radioToggle.setAttribute("aria-expanded", "false");
         radioPanel.hidden = true;
+        if (radioAudio) radioAudio.pause();
         radioToggle.focus();
       }
     });
