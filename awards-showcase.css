@@ -194,3 +194,8 @@
   .award-card,.award-art img { transition:none; }
   .award-card:hover { transform:none; }
 }
+
+/* Image loading/layout hardening: preserve the full artwork on desktop and phones. */
+.award-art-link { width:100%; min-width:0; text-decoration:none; }
+.award-art img { display:block; max-width:100%; object-fit:contain; object-position:center; opacity:1; visibility:visible; }
+@media(max-width:760px){ .award-art-link { min-height:260px; } .award-art img { height:260px; } .diploma-card .award-art img { height:250px; } }
