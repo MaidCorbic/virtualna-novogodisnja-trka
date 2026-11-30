@@ -279,6 +279,36 @@
     }, { once: true });
   }
 
+  // Radio Kalman mini-player in the main navigation.
+  const radioToggle = document.querySelector("#nav-radio-toggle");
+  const radioPanel = document.querySelector("#nav-radio-panel");
+  const radioPlayer = document.querySelector("#kalman-radio-player");
+  if (radioToggle && radioPanel) {
+    radioToggle.addEventListener("click", () => {
+      const open = radioToggle.getAttribute("aria-expanded") === "true";
+      radioToggle.setAttribute("aria-expanded", String(!open));
+      radioPanel.hidden = open;
+      if (open && radioPlayer) radioPlayer.pause();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && radioToggle.getAttribute("aria-expanded") === "true") {
+        radioToggle.setAttribute("aria-expanded", "false");
+        radioPanel.hidden = true;
+        if (radioPlayer) radioPlayer.pause();
+        radioToggle.focus();
+      }
+    });
+  }
+
+  // Admin entry is restricted to authorized event administrators.
+  const adminLink = document.querySelector(".nav-admin");
+  if (adminLink) {
+    adminLink.addEventListener("click", (event) => {
+      const message = "Ovaj dio stranice namijenjen je isključivo administratorima. Neovlašten pristup nije dozvoljen.\n\nŽeliš li nastaviti na administratorsku prijavu?";
+      if (!window.confirm(message)) event.preventDefault();
+    });
+  }
+
   const menuButton = document.querySelector(".menu-toggle");
   const navigation = document.querySelector("#glavna-navigacija");
 
