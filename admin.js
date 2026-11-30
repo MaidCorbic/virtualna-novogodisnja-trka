@@ -353,7 +353,7 @@ function exportParticipantsCsv() {
   // Prevent spreadsheet formula injection from participant-controlled fields.
   const quote = (value) => {
     let safe = String(value ?? "");
-    if (/^[\\s\\u0000-\\u001f]*[=+@-]/.test(safe)) safe = "'" + safe;
+    if (/^[\s\u0000-\u001f]*[=+@-]/.test(safe)) safe = "'" + safe;
     return '"' + safe.replaceAll('"', '""') + '"';
   };
   const csv = "\uFEFF" + [headers, ...rows].map((row) => row.map(quote).join(";")).join("\r\n");
