@@ -9,6 +9,9 @@ const leaderboardStatus = document.querySelector("[data-leaderboard-status]");
 const leaderboardDescription = document.querySelector("[data-leaderboard-description]");
 const leaderboardState = document.querySelector("[data-leaderboard-state]");
 const leaderboardFootnote = document.querySelector("[data-leaderboard-footnote]");
+const clubStatsNode = document.querySelector("[data-final-clubs]");
+const clubsCountNode = document.querySelector("[data-final-clubs-count]");
+const clubMembersNode = document.querySelector("[data-final-club-members]");
 
 const copy = {
   bs: {
@@ -21,7 +24,7 @@ const copy = {
     provisional: "Privremeni poredak",
     final: "Konačni poredak",
     footnote: "Prikazuju se samo odobreni učesnici i aktivnosti. Konačni poredak biće objavljen nakon završetka takmičenja i završne provjere.",
-    rank: "#", code: "Učesnički kod", country: "Država", age: "Godine", km: "Odobreni km"
+    rank: "#", code: "Učesnički kod", country: "Država", age: "Godine", km: "Odobreni km", noClubs: "Klubovi će se prikazati nakon odobrenja prijava."
   },
   en: {
     totals: "Live totals from approved registrations and verified activities.",
@@ -33,7 +36,7 @@ const copy = {
     provisional: "Provisional ranking",
     final: "Final ranking",
     footnote: "Only approved participants and activities are shown. The final ranking will be published after the event ends and the final review is complete.",
-    rank: "#", code: "Participant code", country: "Country", age: "Age", km: "Approved km"
+    rank: "#", code: "Participant code", country: "Country", age: "Age", km: "Approved km", noClubs: "Clubs will appear after registrations are approved."
   },
   de: {
     totals: "Live-Summen aus bestätigten Anmeldungen und Aktivitäten.",
@@ -45,7 +48,7 @@ const copy = {
     provisional: "Vorläufige Rangliste",
     final: "Endgültige Rangliste",
     footnote: "Angezeigt werden nur bestätigte Teilnehmende und Aktivitäten. Die endgültige Rangliste wird nach Ende der Veranstaltung und Abschluss der Prüfung veröffentlicht.",
-    rank: "#", code: "Teilnehmercode", country: "Land", age: "Alter", km: "Bestätigte km"
+    rank: "#", code: "Teilnehmercode", country: "Land", age: "Alter", km: "Bestätigte km", noClubs: "Vereine werden nach Freigabe der Anmeldungen angezeigt."
   }
 };
 
@@ -104,21 +107,42 @@ async function loadFinalResults() {
   renderLeaderboardLanguage();
   if (leaderboardStatus) leaderboardStatus.textContent = labels.loading;
   try {
-    const [statsResult, countriesResult, rankingResult] = await Promise.all([
+    const [statsResult, countriesResult, rankingResult, clubResult] = await Promise.all([
       raceSupabase.rpc("get_public_event_stats"),
       raceSupabase.rpc("get_public_country_stats"),
-      raceSupabase.rpc("get_public_leaderboard")
+      raceSupabase.rpc("get_public_leaderboard"),
+      raceSupabase.rpc("get_public_club_stats")
     ]);
     if (statsResult.error) throw statsResult.error;
     if (countriesResult.error) throw countriesResult.error;
     if (rankingResult.error) throw rankingResult.error;
+    if (clubResult.error) throw clubResult.error;
     const participants = Number(statsResult.data?.participants ?? 0);
     const kilometres = Number(statsResult.data?.kilometres ?? 0);
     const countries = Array.isArray(countriesResult.data) ? countriesResult.data.length : 0;
+    const clubRows = Array.isArray(clubResult.data) ? clubResult.data : [];
+    const clubs = Number(statsResult.data?.clubs ?? clubRows.length);
+    const clubMembers = Number(statsResult.data?.club_members ?? 0);
     const locale = document.documentElement.lang || "bs";
     participantsNode.textContent = new Intl.NumberFormat(locale).format(participants);
     kilometresNode.textContent = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(kilometres);
     countriesNode.textContent = new Intl.NumberFormat(locale).format(countries);
+    if (clubsCountNode) clubsCountNode.textContent = new Intl.NumberFormat(locale).format(clubs);
+    if (clubMembersNode) clubMembersNode.textContent = new Intl.NumberFormat(locale).format(clubMembers);
+    if (clubStatsNode) {
+      clubStatsNode.replaceChildren();
+      if (!clubRows.length) {
+        const item = document.createElement("li"); item.textContent = labels.noClubs; clubStatsNode.append(item);
+      } else {
+        clubRows.forEach((club) => {
+          const item = document.createElement("li");
+          const name = document.createElement("strong"); name.textContent = club.club || "—";
+          const count = document.createElement("span");
+          count.textContent = new Intl.NumberFormat(locale).format(Number(club.participants || 0)) + (locale === "en" ? " participants" : locale === "de" ? " Teilnehmende" : " učesnika");
+          item.append(name, count); clubStatsNode.append(item);
+        });
+      }
+    }
     if (statusNode) statusNode.textContent = labels.totals;
     renderLeaderboard(Array.isArray(rankingResult.data) ? rankingResult.data : []);
     if (leaderboardStatus) leaderboardStatus.textContent = "";
