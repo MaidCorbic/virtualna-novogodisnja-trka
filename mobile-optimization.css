@@ -229,7 +229,6 @@ input, select, textarea, button { max-width: 100%; }
   #glavna-navigacija select:focus-visible {
     outline: 3px solid #c49a50;
     outline-offset: 2px;
-  }
 }
 
 /* Tablet: avoid compressed two-column sections and overly wide text lines. */
@@ -413,8 +412,7 @@ input, select, textarea, button { max-width: 100%; }
   .activity-tile.reveal-ready:nth-child(2n),
   .award-card.reveal-ready:nth-child(2n) { transition-delay: .06s; }
 }
-@media (prefers-reduced-motion: reduce) {
-  @media (max-width: 760px) {
+@media (prefers-reduced-motion: reduce) and (max-width: 760px) {
     .hero-carousel-slide img { animation: none !important; transform: none !important; }
     .reveal-ready { opacity: 1; transform: none; transition: none; }
   }
