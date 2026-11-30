@@ -123,17 +123,9 @@ Deno.serve(async (req) => {
     }
     const allowed = ["image/jpeg","image/png","image/webp","application/pdf"];
     if (!allowed.includes(proof.type)) return json(400, { error: "Dozvoljeni su JPG, PNG, WEBP ili PDF fajlovi." });
-    const bytes = new Uint8Array(await proof.arrayBuffer());
-    if (!validFileSignature(bytes, proof.type)) return json(400, { error: "Sadržaj fajla ne odgovara odabranom formatu." });
-
-    let photoBytes: Uint8Array | null = null;
-    let photoExtension = "";
     if (participantPhoto instanceof File && participantPhoto.size > 0) {
       if (participantPhoto.size > 5 * 1024 * 1024) return json(400, { error: "Fotografija može biti velika najviše 5 MB." });
       if (!["image/jpeg", "image/png", "image/webp"].includes(participantPhoto.type)) return json(400, { error: "Fotografija mora biti JPG, PNG ili WEBP." });
-      photoBytes = new Uint8Array(await participantPhoto.arrayBuffer());
-      if (!validFileSignature(photoBytes, participantPhoto.type)) return json(400, { error: "Sadržaj fotografije ne odgovara odabranom formatu." });
-      photoExtension = ({ "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp" } as Record<string,string>)[participantPhoto.type];
     }
 
     const admin = createClient(supabaseUrl, serviceKey, {
@@ -188,6 +180,17 @@ Deno.serve(async (req) => {
     }
     if (allowed !== true) {
       return json(429, { error: "Dosegnut je dozvoljeni broj slanja. Pokušaj ponovo kasnije." });
+    }
+
+    const bytes = new Uint8Array(await proof.arrayBuffer());
+    if (!validFileSignature(bytes, proof.type)) return json(400, { error: "Sadržaj fajla ne odgovara odabranom formatu." });
+
+    let photoBytes: Uint8Array | null = null;
+    let photoExtension = "";
+    if (participantPhoto instanceof File && participantPhoto.size > 0) {
+      photoBytes = new Uint8Array(await participantPhoto.arrayBuffer());
+      if (!validFileSignature(photoBytes, participantPhoto.type)) return json(400, { error: "Sadržaj fotografije ne odgovara odabranom formatu." });
+      photoExtension = ({ "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp" } as Record<string,string>)[participantPhoto.type];
     }
 
     const extension = ({ "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp", "application/pdf":"pdf" } as Record<string,string>)[proof.type];
