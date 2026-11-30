@@ -40,7 +40,7 @@ U Supabase Dashboardu provjeriti:
 - [ ] `register_participant` je izvršiv samo od `service_role` nakon migracije rate-limit zaštite.
 - [ ] `consume_registration_rate_limit` je izvršiv samo od `service_role`.
 - [ ] `get_public_event_stats` i `get_public_country_stats` vraćaju samo agregate.
-- [ ] Edge Function secrets sadrže `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` i `REGISTRATION_RATE_LIMIT_SECRET` ako ih implementacija zahtijeva. Nikakve tajne ne slati u chat niti commitati.
+- [ ] Edge Function secrets sadrže `SUPABASE_URL` i `SUPABASE_SERVICE_ROLE_KEY`. Trenutna implementacija koristi HMAC sažetak izveden iz service-role ključa i ne zahtijeva zaseban `REGISTRATION_RATE_LIMIT_SECRET`. Nikakve tajne ne slati u chat niti commitati.
 - [ ] Objavljene su Edge Functions `register-participant` i `submit-activity`; za obje je Verify JWT isključen samo zato što funkcije same provode kontrolu izvora/tokena.
 - [ ] CORS dozvoljava samo `https://maidcorbic.github.io`.
 - [ ] Postoji najmanje jedan provjereni administratorski Auth korisnik u `public.event_admins`; MFA uključiti gdje je dostupna.
