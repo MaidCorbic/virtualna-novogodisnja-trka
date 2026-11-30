@@ -398,6 +398,7 @@ loginForm.addEventListener("submit", async (event) => {
 
 $("#logout-button").addEventListener("click", async () => {
   await raceSupabase.auth.signOut();
+  $("#login-button").disabled = false;
   currentUser = null;
   participants = [];
   activities = [];
@@ -429,6 +430,7 @@ raceSupabase.auth.getSession().then(async ({ data, error }) => {
 
 raceSupabase.auth.onAuthStateChange((event, session) => {
   if (event === "SIGNED_OUT") {
+    $("#login-button").disabled = false;
     currentUser = null;
     setDashboardVisible(false);
   }
