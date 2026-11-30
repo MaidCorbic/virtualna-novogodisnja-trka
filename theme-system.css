@@ -415,31 +415,53 @@ html[data-palette="wine"] .site-header .language-picker select { background:#3a2
   .participant-action:hover { transform: translateY(-5px); box-shadow: 0 20px 42px rgba(12,31,54,.13); }
 }
 
-/* Desktop pointer feedback: a restrained light-following halo, not a replacement cursor. */
-.pointer-glow {
-  position: fixed;
-  z-index: 9999;
-  left: 0;
-  top: 0;
-  width: 34px;
-  height: 34px;
-  border: 1px solid rgba(190, 151, 79, .55);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(232,196,119,.17), rgba(232,196,119,0) 72%);
-  box-shadow: 0 0 22px rgba(232,196,119,.12);
-  pointer-events: none;
-  opacity: 0;
-  transform: translate3d(-50%,-50%,0) scale(.72);
-  transition: opacity .18s ease, width .2s ease, height .2s ease, border-color .2s ease, transform .2s ease;
-  will-change: transform;
+
+
+/* Desktop-only festive cursor: a golden shooting star with a tiny ornament accent. */
+.holiday-cursor{position:fixed;z-index:10000;top:0;left:0;width:34px;height:34px;pointer-events:none;opacity:0;transform:translate3d(-100px,-100px,0);will-change:transform;transition:opacity .16s ease}
+.holiday-cursor.is-visible{opacity:1}
+.holiday-cursor:before{content:"✦";position:absolute;inset:-3px 0 0;display:grid;place-items:center;color:#f1c66f;font:30px/1 Georgia,serif;text-shadow:0 0 7px rgba(241,198,111,.8),0 0 17px rgba(241,198,111,.42);transition:color .18s ease,transform .18s ease,text-shadow .18s ease}
+.holiday-cursor:after{content:"";position:absolute;top:5px;right:3px;width:7px;height:7px;border:1px solid #f8dfaa;border-radius:50%;background:#bd4051;box-shadow:0 0 0 2px rgba(189,64,81,.15),0 0 9px rgba(189,64,81,.55)}
+.holiday-cursor__spark{position:absolute;display:block;width:4px;height:4px;border-radius:50%;background:#f5d88e;box-shadow:0 0 7px rgba(245,216,142,.9)}
+.holiday-cursor__spark--one{left:1px;bottom:5px}
+.holiday-cursor__spark--two{right:1px;bottom:1px;width:3px;height:3px;background:#d96c78}
+.holiday-cursor.is-interactive:before{color:#fff0bd;transform:scale(1.2) rotate(18deg);text-shadow:0 0 10px rgba(255,220,145,.95),0 0 23px rgba(241,198,111,.65)}
+.holiday-cursor.is-interactive:after{transform:scale(1.2)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ body.holiday-cursor-enabled,body.holiday-cursor-enabled a,body.holiday-cursor-enabled button,body.holiday-cursor-enabled [role="button"],body.holiday-cursor-enabled select{cursor:none!important}
+ body.holiday-cursor-enabled input,body.holiday-cursor-enabled textarea,body.holiday-cursor-enabled [contenteditable="true"]{cursor:text!important}
 }
-.pointer-glow.is-visible { opacity: 1; }
-.pointer-glow.is-interactive {
-  width: 52px;
-  height: 52px;
-  border-color: rgba(232,196,119,.9);
-  transform: translate3d(-50%,-50%,0) scale(1);
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.holiday-cursor{display:none!important}}
+
+/* Desktop navigation: one clean row. All mobile navigation styles remain unchanged. */
+@media (min-width:701px){
+ .site-header{height:auto!important;min-height:74px}
+ .site-header .header-inner{display:flex!important;height:auto!important;min-height:74px;flex-flow:row nowrap!important;align-items:center;justify-content:space-between;gap:10px;padding-block:7px}
+ .site-header .brand{flex:0 0 126px;min-width:0;gap:8px}
+ .site-header .brand-logo{width:38px;height:38px;flex:0 0 38px}
+ .site-header .brand-copy strong{font-size:10px;letter-spacing:.15em}
+ .site-header .brand-copy small{font-size:8px;letter-spacing:.11em}
+ .site-header .menu-toggle{display:none!important}
+ #glavna-navigacija{display:flex!important;position:static!important;inset:auto!important;flex:1 1 auto;width:auto!important;max-width:none!important;min-width:0;flex-flow:row nowrap!important;align-items:center;justify-content:flex-end;gap:clamp(3px,.55vw,8px);padding:0!important;margin:0;overflow:visible;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important}
+ #glavna-navigacija>a{flex:0 0 auto;padding:6px clamp(3px,.38vw,6px);font-size:clamp(9px,.78vw,11px);line-height:1.15;white-space:nowrap;text-align:center}
+ #glavna-navigacija>.nav-workflow{display:none!important}
+ #glavna-navigacija>.nav-cta{min-height:33px;padding:7px 9px;border-radius:7px;font-size:10px}
+ #glavna-navigacija>.nav-admin{font-size:9px}
+ #glavna-navigacija .nav-tools{display:flex!important;flex:0 0 auto;flex-flow:row nowrap;align-items:center;justify-content:flex-end;gap:4px;margin:0 0 0 2px;padding:0;border:0}
+ #glavna-navigacija .nav-tools>button{display:inline-flex;flex:0 0 31px;width:31px;min-width:31px;height:33px;min-height:33px;align-items:center;justify-content:center;gap:0;padding:0;border-radius:7px}
+ #glavna-navigacija .snow-toggle-icon,#glavna-navigacija .music-toggle-icon,#glavna-navigacija .theme-icon{margin:0;font-size:15px}
+ #glavna-navigacija #snow-toggle-label,#glavna-navigacija #music-toggle-label,#glavna-navigacija .theme-label{display:none!important}
+ #glavna-navigacija .language-picker{flex:0 0 auto;margin:0}
+ #glavna-navigacija .language-picker select{width:54px;min-width:54px;height:33px;min-height:33px;padding:0 4px;border-radius:7px;font-size:10px}
+ #glavna-navigacija .theme-menu{top:calc(100% + 9px);right:0}
 }
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .pointer-glow { display: none !important; }
+@media (min-width:701px) and (max-width:900px){
+ .site-header .header-inner{gap:6px}
+ .site-header .brand{flex-basis:108px;gap:6px}
+ .site-header .brand-logo{width:34px;height:34px;flex-basis:34px}
+ #glavna-navigacija{gap:2px}
+ #glavna-navigacija>a{padding-inline:2px;font-size:9px}
+ #glavna-navigacija .nav-tools{gap:2px}
+ #glavna-navigacija .nav-tools>button{flex-basis:27px;width:27px;min-width:27px}
+ #glavna-navigacija .language-picker select{width:46px;min-width:46px}
 }
