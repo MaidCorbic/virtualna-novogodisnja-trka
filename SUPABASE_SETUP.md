@@ -128,3 +128,10 @@ Migracija `202611300001_optional_participant_photo.sql` dodaje nullable polje `p
 ## 12. Integracije aplikacija za praćenje aktivnosti
 
 Trenutno nema direktnog OAuth povezivanja sa Stravom ili Google Fit-om. Učesnici mogu priložiti snimak ekrana iz aplikacije kao obavezni dokaz aktivnosti. Strava API ima posebna pravila za korištenje u virtualnim trkama i prije bilo kakve integracije potrebna je pisana potvrda/odobrenje Strave. Google Fit REST API je ugašen; za Android je aktuelni pravac Health Connect, koji je lokalni Android API i nije dostupan direktno iz obične GitHub Pages web-stranice. Ne prikazivati dugme „Poveži“ dok ne postoji odobren i testiran serverski/native tok.
+
+
+## Javni poredak učesnika
+
+Migracija `202611300004_public_leaderboard.sql` dodaje RPC `get_public_leaderboard()`. Funkcija javno vraća isključivo učesnički kod, državu i zbir odobrenih kilometara za odobrene učesnike. Ne vraća ime, e-mail, grad, dokaz aktivnosti, napomene niti interne ID-jeve. Redoslijed je po ukupnim kilometrima opadajuće, a kod učesnika služi kao stabilan kriterij za izjednačenja. Funkcija je namjerno dostupna anon korisnicima; execute privilegije su ograničene na anon i authenticated, a PUBLIC nema direktan grant.
+
+Migracija `202611300005_lock_down_registration_rpcs.sql` dodatno ograničava `register_participant` i obje rate-limit RPC funkcije na `service_role`. Time se sprječava direktno pozivanje privilegovanih registracijskih funkcija preko javnog Data API-ja i zaobilaženje Edge Function provjera.
