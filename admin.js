@@ -83,13 +83,13 @@ async function loadDashboard() {
   setMessage(dashboardMessage, "Učitavanje podataka…");
   const [participantsResult, photoActivitiesResult, contactResult] = await Promise.all([
     raceSupabase.from("participants")
-      .select("id,participant_code,full_name,email,city,country,club_name,age,is_minor,guardian_name,guardian_email,registration_status,achievement_approved,created_at")
+      .select("id,participant_code,full_name,email,city,country,club_name,age,gender,is_minor,guardian_name,guardian_email,registration_status,achievement_approved,created_at")
       .order("created_at", { ascending: false }),
     raceSupabase.from("activity_submissions")
       .select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,reviewed_at,created_at")
       .order("created_at", { ascending: false }),
     raceSupabase.from("contact_messages")
-      .select("id,name,email,subject,message,status,created_at")
+      .select("id,name,email,subject,message,category,status,created_at")
       .order("created_at", { ascending: false })
       .limit(100)
   ]);
@@ -150,6 +150,42 @@ function renderStats() {
   $("#activity-count").textContent = activities.length + (activities.length === 1 ? " aktivnost" : " aktivnosti");
 }
 
+const genderLabels = { female: "Žensko", male: "Muško", other: "Drugo", prefer_not_to_say: "Ne želi navesti" };
+const countryCodes = {
+  "bosna i hercegovina":"BA","bosnia and herzegovina":"BA","bih":"BA",
+  "srbija":"RS","serbia":"RS","hrvatska":"HR","croatia":"HR","crna gora":"ME","montenegro":"ME",
+  "slovenija":"SI","slovenia":"SI","sjeverna makedonija":"MK","north macedonia":"MK",
+  "albanija":"AL","albania":"AL","kosovo":"XK","njemačka":"DE","nemacka":"DE","germany":"DE","deutschland":"DE",
+  "austrija":"AT","austria":"AT","švicarska":"CH","svicarska":"CH","switzerland":"CH",
+  "italija":"IT","italy":"IT","francuska":"FR","france":"FR","španija":"ES","spanija":"ES","spain":"ES",
+  "nizozemska":"NL","netherlands":"NL","holandija":"NL","belgija":"BE","belgium":"BE",
+  "švedska":"SE","sweden":"SE","norveška":"NO","norway":"NO","danska":"DK","denmark":"DK",
+  "finska":"FI","finland":"FI","irska":"IE","ireland":"IE","ujedinjeno kraljevstvo":"GB","united kingdom":"GB",
+  "velika britanija":"GB","engleska":"GB","england":"GB","turska":"TR","turkey":"TR",
+  "sjedinjene američke države":"US","united states":"US","usa":"US","kanada":"CA","canada":"CA",
+  "australija":"AU","australia":"AU","ukrajina":"UA","ukraine":"UA","poljska":"PL","poland":"PL",
+  "češka":"CZ","czechia":"CZ","slovačka":"SK","slovakia":"SK","mađarska":"HU","hungary":"HU",
+  "rumunija":"RO","romania":"RO","bugarska":"BG","bulgaria":"BG","grčka":"GR","greece":"GR",
+  "japan":"JP","kina":"CN","china":"CN","indija":"IN","india":"IN","brasil":"BR","brazil":"BR"
+};
+function countryFlag(country) {
+  const value = String(country || "").trim();
+  if (!value) return "—";
+  const code = countryCodes[value.toLocaleLowerCase("bs")] || (/^[a-z]{2}$/i.test(value) ? value.toUpperCase() : "");
+  if (!code || code.length !== 2) return value;
+  return String.fromCodePoint(...[...code].map((letter) => 127397 + letter.charCodeAt(0))) + " " + value;
+}
+function ageGroup(age) {
+  const n = Number(age);
+  if (!Number.isFinite(n) || n < 18) return "Nije navedeno";
+  if (n <= 24) return "18–24 godine";
+  if (n <= 34) return "25–34 godine";
+  if (n <= 44) return "35–44 godine";
+  if (n <= 54) return "45–54 godine";
+  if (n <= 64) return "55–64 godine";
+  return "65+ godina";
+}
+
 function renderParticipants() {
   const query = $("#participant-search").value.trim().toLocaleLowerCase("bs");
   const filter = $("#participant-filter").value;
@@ -175,7 +211,7 @@ function renderParticipants() {
   if (!rows.length) {
     const tr = document.createElement("tr");
     const td = cell("Nema učesnika koji odgovaraju odabranim kriterijima.", "empty-cell");
-    td.colSpan = 8;
+    td.colSpan = 10;
     tr.append(td);
     participantsBody.append(tr);
     return;
@@ -196,10 +232,22 @@ function renderParticipants() {
     if (participant.is_minor && participant.guardian_name) {
       contact.append(element("span", "secondary-cell", "Staratelj: " + participant.guardian_name));
     }
+    contact.append(element("span", "secondary-cell", "Dob: " + (participant.age ?? "—") + " godina"));
     tr.append(cell(contact));
 
-    const location = [participant.city, participant.country].filter(Boolean).join(", ") || "—";
+    tr.append(cell(genderLabels[participant.gender] || "Nije navedeno"));
+    const location = document.createElement("div");
+    location.append(
+      element("span", "primary-cell", countryFlag(participant.country)),
+      element("span", "secondary-cell", participant.city || "Mjesto nije navedeno")
+    );
     tr.append(cell(location));
+    const ageCell = document.createElement("div");
+    ageCell.append(
+      element("span", "primary-cell", ageGroup(participant.age)),
+      element("span", "secondary-cell", participant.age ? participant.age + " navršenih godina" : "Dob nije navedena")
+    );
+    tr.append(cell(ageCell));
     const clubCell = document.createElement("div");
     const clubInput = element("input", "admin-club-input");
     clubInput.type = "text";
@@ -503,7 +551,7 @@ function renderContactMessages() {
   if (!contactMessages.length) {
     const tr = document.createElement("tr");
     const td = cell("Još nema zaprimljenih poruka.", "empty-cell");
-    td.colSpan = 7;
+    td.colSpan = 8;
     tr.append(td);
     body.append(tr);
     return;
@@ -513,13 +561,14 @@ function renderContactMessages() {
     const sender = document.createElement("div");
     sender.append(element("span", "primary-cell", item.name), element("span", "secondary-cell", item.email));
     tr.append(cell(sender));
+    tr.append(cell(item.category === "problem" ? "Prijava problema" : "Opća poruka"));
     tr.append(cell(item.subject));
     tr.append(cell(formatDate(item.created_at, true)));
     tr.append(cell(item.message, "contact-message-preview"));
     const status = document.createElement("select");
     status.className = "contact-status-select";
     status.setAttribute("aria-label", "Status kontakt-poruke");
-    [["new","Nova"],["read","Pročitana"],["replied","Odgovoreno"],["archived","Arhivirana"]].forEach(([value,label]) => {
+    [["new","Nova"],["read","Pročitana"],["in_progress","U obradi"],["replied","Odgovoreno"],["resolved","Riješeno"],["rejected","Odbijeno"],["archived","Arhivirana"]].forEach(([value,label]) => {
       const option = document.createElement("option");
       option.value = value;
       option.textContent = label;
@@ -541,7 +590,8 @@ function renderContactMessages() {
     tr.append(cell(status));
     const actions = document.createElement("div");
     const mail = element("a", "proof-link", "Odgovori e-mailom");
-    mail.href = "mailto:" + encodeURIComponent(item.email) + "?subject=" + encodeURIComponent("Re: " + item.subject);
+    const replyBody = "Poštovani/a " + item.name + ",\\n\\nHvala na javljanju u vezi s događajem Virtualna novogodišnja trka.\\n\\n" + (item.category === "problem" ? "U vezi s prijavljenim problemom: " : "U vezi s porukom: ") + item.subject + "\\n\\n[Upiši odgovor ovdje]\\n\\nSrdačan pozdrav,\\nOrganizator Virtualne novogodišnje trke";
+    mail.href = "mailto:" + encodeURIComponent(item.email) + "?subject=" + encodeURIComponent("Re: " + item.subject) + "&body=" + encodeURIComponent(replyBody);
     actions.append(mail);
     actions.append(actionButton("Izbriši", "reject", () => deleteContactMessage(item)));
     tr.append(cell(actions));
@@ -553,9 +603,9 @@ function exportParticipantsCsv() {
     setMessage(dashboardMessage, "Nema prijava za izvoz.", "error");
     return;
   }
-  const headers = ["Kod učesnika","Ime i prezime","E-mail","Grad","Država","Sportski klub","Godine","Status prijave","Datum prijave"];
+  const headers = ["Kod učesnika","Ime i prezime","E-mail","Spol","Grad","Država","Dobna grupa","Godine","Sportski klub","Status prijave","Datum prijave"];
   const rows = participants.map((item) => [
-    item.participant_code, item.full_name, item.email, item.city, item.country, item.club_name, item.age,
+    item.participant_code, item.full_name, item.email, genderLabels[item.gender] || "Nije navedeno", item.city, item.country, ageGroup(item.age), item.age, item.club_name,
     labels[item.registration_status] || item.registration_status, formatDate(item.created_at, true)
   ]);
   // Prevent spreadsheet formula injection from participant-controlled fields.
