@@ -37,7 +37,8 @@ if (form) {
           guardian_email: null,
           guardian_consent: false,
           privacy_consent: values.get("privacy_consent") === "on",
-          rules_consent: values.get("rules_consent") === "on"
+          rules_consent: values.get("rules_consent") === "on",
+          public_name_consent: values.get("public_name_consent") === "on"
         }
       });
       if (error) throw error;
