@@ -33,6 +33,7 @@ Deno.serve(async (request: Request) => {
     const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
     const subject = typeof body?.subject === "string" ? body.subject.trim() : "";
     const message = typeof body?.message === "string" ? body.message.trim() : "";
+    const category = body?.category === "problem" ? "problem" : "general";
     if (name.length < 2 || name.length > 90) return json({ error: "Unesi ispravno ime i prezime." }, 400);
     if (email.length > 160 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "Unesi ispravnu e-mail adresu." }, 400);
     if (subject.length < 3 || subject.length > 120) return json({ error: "Tema poruke nije ispravna." }, 400);
@@ -58,7 +59,7 @@ Deno.serve(async (request: Request) => {
     if ((count || 0) >= 5) return json({ error: "Previše poruka je poslano s ove mreže. Pokušaj ponovo za sat vremena." }, 429);
 
     const { error } = await client.from("contact_messages").insert({
-      name, email, subject, message, privacy_consent: true, source_ip_hash: ipHash
+      name, email, subject, message, category, privacy_consent: true, source_ip_hash: ipHash
     });
     if (error) throw error;
     return json({ ok: true, message: "Poruka je zaprimljena." }, 201);
