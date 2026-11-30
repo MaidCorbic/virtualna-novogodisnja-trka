@@ -67,7 +67,17 @@
         <article class="stat-card"><span>IZAZOV ZAVRŠEN</span><strong id="stat-finished-participants">—</strong><small>Učesnici s najmanje 4 odobrena km</small></article>
       </div>
 
-      <section class="panel data-panel">
+      <nav class="admin-quick-nav" aria-label="Brzi pristup administraciji">
+        <a href="#admin-participants">Registracije <span id="quick-pending-participants">—</span></a>
+        <a href="#admin-activities">Pregled aktivnosti <span id="quick-pending-activities">—</span></a>
+        <a href="#admin-messages">Kontakt poruke <span id="quick-new-messages">—</span></a>
+      </nav>
+      <section class="admin-event-tools" aria-label="Operativni alati trke">
+        <div><span class="eyebrow">OPERATIVNI PODSJETNIK</span><strong>Virtualna novogodišnja trka · 2026/2027</strong><small>Glavni period: 15.12.2026–03.01.2027 · Produženi rok: 04.01–15.01.2027 · Minimum: 4 km</small></div>
+        <div class="admin-tool-actions"><button class="button button-quiet" id="copy-public-link" type="button">Kopiraj javni link</button><button class="button button-quiet" id="copy-registration-link" type="button">Kopiraj link prijave</button></div>
+      </section>
+
+      <section class="panel data-panel" id="admin-participants">
         <div class="section-heading">
           <div><p class="eyebrow">UČESNICI</p><h2>Registracije</h2></div>
           <div class="admin-heading-actions"><button class="button button-quiet" id="export-csv-button" type="button">Izvezi CSV</button><button class="button button-quiet" id="refresh-button" type="button">Osvježi podatke</button></div>
@@ -92,7 +102,7 @@
         <p class="table-footnote">Prikazuju se samo podaci dostupni ovlaštenom administratoru. Pristupni tokeni učesnika nisu dostupni u ovom panelu.</p>
       </section>
 
-      <section class="panel data-panel">
+      <section class="panel data-panel" id="admin-activities">
         <div class="section-heading">
           <div><p class="eyebrow">DOKAZI I REZULTATI</p><h2>Prijavljene aktivnosti</h2></div>
           <span class="section-meta" id="activity-count">— aktivnosti</span>
@@ -117,7 +127,7 @@
         <p class="table-footnote">Linkovi za dokaz i dobrovoljnu fotografiju generišu se na zahtjev i vrijede pet minuta. Fajlovi se nalaze u privatnom Storage bucketu.</p>
       </section>
 
-      <section class="panel data-panel">
+      <section class="panel data-panel" id="admin-messages">
         <div class="section-heading">
           <div><p class="eyebrow">KONTAKT I PODRŠKA</p><h2>Poruke posjetilaca</h2></div>
           <div class="admin-heading-actions">
