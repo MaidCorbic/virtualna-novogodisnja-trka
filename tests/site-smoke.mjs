@@ -25,7 +25,7 @@ async function inspect(label, contextOptions) {
     duplicateIds: [...document.querySelectorAll("[id]")].map(n => n.id)
       .filter((id, i, all) => all.indexOf(id) !== i),
     registrationDisabled: !!document.querySelector("#registration-form fieldset:disabled"),
-    registrationWindowOpen: (() => { const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Sarajevo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); return day >= "2026-12-01" && day <= "2027-01-15"; })(),
+    registrationWindowOpen: (() => { const parts = Object.fromEntries(new Intl.DateTimeFormat("en", { timeZone: "Europe/Sarajevo", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).map(part => [part.type, part.value])); const day = `${parts.year}-${parts.month}-${parts.day}`; return day >= "2026-12-01" && day <= "2027-01-15"; })(),
     contactFormPresent: !!document.querySelector("#contact-form"),
     contactFormAction: document.querySelector("#contact-form")?.action || "",
     globalSnowLayer: (() => { const node = document.querySelector("body > .snow-layer"); return !!node && getComputedStyle(node).position === "fixed"; })(),
