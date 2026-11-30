@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./admin.css?v=20261130-05">
+  <link rel="stylesheet" href="./admin.css?v=20261130-06">
 </head>
 <body>
   <header class="admin-header">
@@ -65,6 +65,8 @@
         <article class="stat-card"><span>ODOBRENI KILOMETRI</span><strong id="stat-kilometres">—</strong><small>Zbir odobrenih aktivnosti</small></article>
         <article class="stat-card stat-card-highlight"><span>NOVE PORUKE</span><strong id="stat-new-messages">—</strong><small>Poruke koje čekaju odgovor</small></article>
         <article class="stat-card"><span>IZAZOV ZAVRŠEN</span><strong id="stat-finished-participants">—</strong><small>Učesnici s najmanje 4 odobrena km</small></article>
+        <article class="stat-card"><span>SPORTSKI KLUBOVI</span><strong id="stat-clubs">—</strong><small>Različiti klubovi među odobrenima</small></article>
+        <article class="stat-card"><span>ČLANOVI KLUBOVA</span><strong id="stat-club-members">—</strong><small>Odobreni učesnici koji su naveli klub</small></article>
       </div>
 
       <nav class="admin-quick-nav" aria-label="Brzi pristup administraciji">
@@ -95,8 +97,8 @@
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Učesnik</th><th>Kontakt</th><th>Lokacija</th><th>Prijavljen</th><th>Kilometraža</th><th>Status</th><th>Odluka</th></tr></thead>
-            <tbody id="participants-body"><tr><td colspan="7" class="empty-cell">Podaci još nisu učitani.</td></tr></tbody>
+            <thead><tr><th>Učesnik</th><th>Kontakt</th><th>Lokacija</th><th>Klub (uređivanje)</th><th>Prijavljen</th><th>Kilometraža / diploma</th><th>Status</th><th>Odluka</th></tr></thead>
+            <tbody id="participants-body"><tr><td colspan="8" class="empty-cell">Podaci još nisu učitani.</td></tr></tbody>
           </table>
         </div>
         <p class="table-footnote">Prikazuju se samo podaci dostupni ovlaštenom administratoru. Pristupni tokeni učesnika nisu dostupni u ovom panelu.</p>
@@ -132,20 +134,20 @@
           <div><p class="eyebrow">KONTAKT I PODRŠKA</p><h2>Poruke posjetilaca</h2></div>
           <div class="admin-heading-actions">
             <span class="section-meta" id="contact-message-count">— poruka</span>
-            <button class="button button-quiet" id="contact-message-refresh" type="button">Osvježi poruke</button>
+            <button class="button button-quiet" id="contact-message-refresh" type="button">Osvježi poruke</button><button class="button button-danger" id="clear-contact-messages" type="button">Izbriši sve poruke</button>
           </div>
         </div>
         <p class="table-footnote">Poruke iz kontakt-forme stižu ovdje. Odgovor se šalje direktno s tvoje e-mail aplikacije.</p>
         <div class="table-wrap">
           <table class="contact-inbox-table">
-            <thead><tr><th>Pošiljalac</th><th>Tema</th><th>Datum</th><th>Poruka</th><th>Status</th><th>Odgovor</th></tr></thead>
-            <tbody id="contact-messages-body"><tr><td colspan="6" class="empty-cell">Poruke još nisu učitane.</td></tr></tbody>
+            <thead><tr><th>Pošiljalac</th><th>Tema</th><th>Datum</th><th>Poruka</th><th>Status</th><th>Odgovor</th><th>Upravljanje</th></tr></thead>
+            <tbody id="contact-messages-body"><tr><td colspan="7" class="empty-cell">Poruke još nisu učitane.</td></tr></tbody>
           </table>
         </div>
       </section>
     </section>
   </main>
   <footer class="admin-footer">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</footer>
-  <script type="module" src="./admin.js?v=20261130-08"></script>
+  <script type="module" src="./admin.js?v=20261130-09"></script>
 </body>
 </html>
