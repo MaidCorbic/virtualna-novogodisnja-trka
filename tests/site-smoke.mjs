@@ -40,9 +40,29 @@ async function inspect(label, contextOptions) {
   await page.screenshot({ path: `artifacts/${label}.png`, fullPage: true });
   await context.close();
 }
+async function inspectAuxiliary(route, selector) {
+  const context = await browser.newContext({ viewport: { width: 1365, height: 900 } });
+  const page = await context.newPage();
+  page.on("pageerror", error => failures.push(`${route}: JS error: ${error.message}`));
+  page.on("response", response => {
+    if (response.url().startsWith(base) && response.status() >= 400) {
+      failures.push(`${route}: HTTP ${response.status()} ${response.url()}`);
+    }
+  });
+  const response = await page.goto(new URL(route, base).toString(), { waitUntil: "domcontentloaded", timeout: 30000 });
+  assert.ok(response && response.ok(), `${route}: page response`);
+  await page.locator(selector).waitFor({ state: "attached", timeout: 10000 });
+  await page.waitForTimeout(500);
+  assert.equal(await page.locator(selector).count(), 1, `${route}: expected primary form`);
+  await context.close();
+}
+
 try {
   await inspect("desktop", { viewport: { width: 1440, height: 1000 } });
   await inspect("mobile", { ...devices["iPhone 13"] });
+  await inspectAuxiliary("admin.html", "#login-form");
+  await inspectAuxiliary("medal.html", "#medal-form");
+  await inspectAuxiliary("reset-password.html", "#reset-form");
   if (failures.length) throw new Error(failures.join("\\n"));
   console.log("PASS: desktop/mobile smoke checks; no broken anchors, duplicate IDs, local asset errors, or horizontal overflow.");
 } finally {
