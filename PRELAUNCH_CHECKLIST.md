@@ -97,6 +97,12 @@ Rezultati moraju odgovarati očekivanim pravima iz migracija. Ako nešto odstupa
 
 Koristiti testnu adresu e-pošte i testnog učesnika; nakon testa obrisati testne zapise i fajlove u skladu s pravilima.
 
+- [x] 30.11.2026. Produkcijska DB provjera u rollback transakciji: učesnički status, 4,25 odobrenih km, javni poredak, zbirne statistike i statistika država prošli; testni zapisi nisu ostali u bazi.
+- [x] 30.11.2026. Simuliran administratorski JWT kontekst: admin vidi testni zapis i može odobriti prijavu i aktivnost; javni poredak nakon odobravanja prikazuje 2,00 km. Test je završen sa ROLLBACK.
+- [x] 30.11.2026. Simuliran neadministratorski JWT kontekst: `is_event_admin()` vraća false, a RLS ne prikazuje testnog učesnika.
+- [x] 30.11.2026. Provjerene privilegije: anon/authenticated ne mogu pozvati registracijski RPC; samo service_role može. Javni poredak ostaje dostupan bez ličnih podataka.
+- [ ] Stvarni HTTP end-to-end test Edge Functions (registracija, upload dokaza, potpisani link) nije još izvršen. Registracijski RPC namjerno odbija prijave prije 01.12.2026, a slanje aktivnosti odbija sve zahtjeve prije 15.12.2026. Ne zaobilaziti ove datumske zaštite na produkciji.
+
 - [ ] Registracija uspijeva i vraća jedinstveni kod i jednokratni token.
 - [ ] Dupli e-mail je odbijen bez otkrivanja tuđih podataka.
 - [ ] Prazna/nevažeća saglasnost i nepotpuna saglasnost staratelja za maloljetnika su odbijene.
