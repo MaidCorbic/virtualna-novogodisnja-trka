@@ -171,3 +171,34 @@ html[data-theme="dark"] .date-finish-path {
 .hero-event-card .challenge-late-period > small {
   color: #12334b !important;
 }
+
+
+/* Public approved-participant directory. */
+.public-participants-section { padding-top: 66px; padding-bottom: 72px; }
+.public-participants-table-wrap { width:100%; overflow-x:auto; border:1px solid var(--line); border-radius:15px; background:var(--paper); box-shadow:0 12px 32px rgba(12,34,57,.06); }
+.public-participants-table { width:100%; min-width:680px; border-collapse:collapse; text-align:left; }
+.public-participants-table th { padding:15px 17px; color:#52677c; background:#f0f5f9; font-size:10px; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; }
+.public-participants-table td { padding:14px 17px; border-top:1px solid var(--line); color:var(--ink); font-size:13px; }
+.public-participant-name { font-weight:800; }
+.public-registration-status { display:inline-flex; align-items:center; padding:6px 10px; border-radius:999px; font-size:10px; font-weight:850; white-space:nowrap; }
+.public-registration-status.is-approved { color:#145b39; background:#dcf5e7; border:1px solid #a8dfbd; }
+.public-registration-status.is-not-approved { color:#8d2424; background:#fde8e8; border:1px solid #efb6b6; }
+.public-participants-message { text-align:center; color:var(--muted)!important; padding:24px!important; }
+.public-participants-updated { margin:12px 0 0; color:var(--muted); font-size:11px; text-align:right; }
+html[data-theme="dark"] .public-participants-table-wrap { background:#10243a; border-color:#38516a; }
+html[data-theme="dark"] .public-participants-table th { color:#d7e2ed; background:#1b334c; }
+html[data-theme="dark"] .public-participants-table td { color:#eef4fa; }
+@media(max-width:650px) {
+ .participant-zone { display:flex!important; flex-direction:column!important; align-items:stretch!important; }
+ .participant-zone-heading { order:0!important; }
+ .participant-quick-nav { order:1!important; display:grid!important; grid-template-columns:minmax(0,1fr)!important; width:100%!important; }
+ .participant-panel { order:2!important; }
+ .issue-report-section { display:grid!important; grid-template-columns:minmax(0,1fr)!important; }
+ .contact-copy > .contact-direct { margin-left:0!important; margin-right:auto!important; }
+ .contact-copy { text-align:left!important; }
+ .contact-copy > p { margin-left:0!important; }
+}
+@media(max-width:520px) {
+ .public-participants-section { padding-top:48px; padding-bottom:54px; }
+ .public-participants-updated { text-align:left; }
+}
