@@ -30,6 +30,7 @@ if (form) {
           country: String(values.get("country") || "").trim(),
           club_name: String(values.get("club_name") || "").trim(),
           age: Number(values.get("age")),
+          gender: String(values.get("gender") || ""),
           is_minor: false,
           adult_confirmation: values.get("adult_confirmation") === "on",
           guardian_name: null,
