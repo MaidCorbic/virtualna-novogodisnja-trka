@@ -80,7 +80,7 @@ async function loadDashboard() {
   setMessage(dashboardMessage, "Učitavanje podataka…");
   const [participantsResult, photoActivitiesResult] = await Promise.all([
     raceSupabase.from("participants")
-      .select("id,participant_code,full_name,email,city,country,is_minor,guardian_name,guardian_email,registration_status,created_at")
+      .select("id,participant_code,full_name,email,city,country,age,is_minor,guardian_name,guardian_email,registration_status,created_at")
       .order("created_at", { ascending: false }),
     raceSupabase.from("activity_submissions")
       .select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,reviewed_at,created_at")
@@ -345,9 +345,9 @@ function exportParticipantsCsv() {
     setMessage(dashboardMessage, "Nema prijava za izvoz.", "error");
     return;
   }
-  const headers = ["Kod učesnika","Ime i prezime","E-mail","Grad","Država","Status prijave","Datum prijave"];
+  const headers = ["Kod učesnika","Ime i prezime","E-mail","Grad","Država","Godine","Status prijave","Datum prijave"];
   const rows = participants.map((item) => [
-    item.participant_code, item.full_name, item.email, item.city, item.country,
+    item.participant_code, item.full_name, item.email, item.city, item.country, item.age,
     labels[item.registration_status] || item.registration_status, formatDate(item.created_at, true)
   ]);
   // Prevent spreadsheet formula injection from participant-controlled fields.
