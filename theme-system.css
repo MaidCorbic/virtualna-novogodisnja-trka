@@ -1029,3 +1029,124 @@ html[data-palette="wine"] .site-header .language-picker select { background:#3a2
     border-color: var(--theme-border);
   }
 }
+
+
+/* LIGHT THEME VISIBILITY PATCH — keep intentional dark feature panels legible. */
+@media (min-width: 701px) {
+  html[data-palette="light"] .world-section,
+  html[data-palette="light"] .partners-section,
+  html[data-palette="light"] .new-year-countdown__panel,
+  html[data-palette="light"] .community-stat-featured,
+  html[data-palette="light"] .event-result-card-featured,
+  html[data-palette="light"] .medal-card .award-art,
+  html[data-palette="light"] .hero-event-card {
+    color: #f4f7fb !important;
+    background-color: #102b49 !important;
+    border-color: #d4e0eb !important;
+  }
+
+  html[data-palette="light"] .world-section {
+    background: linear-gradient(135deg,#102b49 0%,#173b5c 58%,#0b2038 100%) !important;
+  }
+  html[data-palette="light"] .partners-section {
+    background: linear-gradient(145deg,#102b49,#0b1d33) !important;
+  }
+  html[data-palette="light"] .new-year-countdown__panel {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(49,93,135,.42), transparent 58%),
+      linear-gradient(135deg,#07172b 0%,#102b49 55%,#091a30 100%) !important;
+  }
+  html[data-palette="light"] .world-section h2,
+  html[data-palette="light"] .world-section h3,
+  html[data-palette="light"] .world-section strong,
+  html[data-palette="light"] .world-section p,
+  html[data-palette="light"] .world-section span,
+  html[data-palette="light"] .partners-section h2,
+  html[data-palette="light"] .partners-section h3,
+  html[data-palette="light"] .partners-section p,
+  html[data-palette="light"] .partners-section a,
+  html[data-palette="light"] .new-year-countdown__panel h2,
+  html[data-palette="light"] .new-year-countdown__panel p,
+  html[data-palette="light"] .new-year-countdown__panel strong,
+  html[data-palette="light"] .new-year-countdown__panel span,
+  html[data-palette="light"] .community-stat-featured *,
+  html[data-palette="light"] .event-result-card-featured *,
+  html[data-palette="light"] .medal-card .award-art *,
+  html[data-palette="light"] .hero-event-card * {
+    color: #f4f7fb !important;
+  }
+  html[data-palette="light"] .world-section .world-map-label,
+  html[data-palette="light"] .new-year-countdown__eyebrow,
+  html[data-palette="light"] .new-year-countdown__final,
+  html[data-palette="light"] .community-stat-featured strong i,
+  html[data-palette="light"] .event-result-card-featured strong {
+    color: #f0d18a !important;
+  }
+  html[data-palette="light"] .world-section .world-map-note,
+  html[data-palette="light"] .world-section .world-data-note,
+  html[data-palette="light"] .world-section .world-country-empty {
+    color: #c8d6e5 !important;
+  }
+
+  /* The winter footer illustration is a dark scene; preserve contrast for its copy. */
+  html[data-palette="light"] .footer-winter-scene {
+    color: #f4f7fb !important;
+    background: linear-gradient(180deg,#081a32 0%,#102d4b 48%,#173750 100%) !important;
+    border-color: #d6b777 !important;
+  }
+  html[data-palette="light"] .footer-winter-scene h2,
+  html[data-palette="light"] .footer-winter-scene p,
+  html[data-palette="light"] .footer-winter-scene a,
+  html[data-palette="light"] .footer-winter-scene span {
+    color: #f4f7fb;
+  }
+  html[data-palette="light"] .footer-winter-scene h2 em,
+  html[data-palette="light"] .footer-winter-scene .footer-winter-eyebrow {
+    color: #f0d59e;
+  }
+
+  /* Correct legacy light-theme text overrides on compact widgets and status chips. */
+  html[data-palette="light"] .activity-tile-premium,
+  html[data-palette="light"] .activity-proof-panel,
+  html[data-palette="light"] .activity-heading-premium {
+    color: var(--theme-ink) !important;
+  }
+  html[data-palette="light"] .activity-tile-premium strong,
+  html[data-palette="light"] .activity-heading-premium h2,
+  html[data-palette="light"] .activity-proof-panel strong {
+    color: var(--theme-ink) !important;
+  }
+  html[data-palette="light"] .activity-tile-premium small,
+  html[data-palette="light"] .activity-heading-premium p,
+  html[data-palette="light"] .activity-proof-panel p {
+    color: var(--theme-muted) !important;
+  }
+  html[data-palette="light"] .activity-proof-mark {
+    color: #805d25 !important;
+    background: #fbf4e5 !important;
+    border-color: #e7d4ad !important;
+  }
+  html[data-palette="light"] .registration-closed,
+  html[data-palette="light"] .activity-submit-closed {
+    color: #725b32 !important;
+    background: #fff8e8 !important;
+    border-color: #e6d5ad !important;
+  }
+  html[data-palette="light"] .registration-result,
+  html[data-palette="light"] .activity-submit-result,
+  html[data-palette="light"] .participant-status-result {
+    color: #245b38 !important;
+    background: #f0faf3 !important;
+    border-color: #b9d9c4 !important;
+  }
+  html[data-palette="light"] .leaderboard-heading h3,
+  html[data-palette="light"] .leaderboard-table th,
+  html[data-palette="light"] .leaderboard-table td {
+    color: var(--theme-ink) !important;
+  }
+  html[data-palette="light"] .leaderboard-heading p,
+  html[data-palette="light"] .leaderboard-status,
+  html[data-palette="light"] .leaderboard-footnote {
+    color: var(--theme-muted) !important;
+  }
+}
