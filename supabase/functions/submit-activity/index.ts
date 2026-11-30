@@ -38,7 +38,7 @@ Deno.serve(async (req) => {
   if (origin !== "https://maidcorbic.github.io") return json(403, { error: "Nedozvoljen izvor zahtjeva." });
   if (req.method !== "POST") return json(405, { error: "Metoda nije dozvoljena." });
   const declaredLength = Number(req.headers.get("content-length") || 0);
-  if (declaredLength > 11 * 1024 * 1024) return json(413, { error: "Zahtjev je prevelik." });
+  if (declaredLength > 16 * 1024 * 1024) return json(413, { error: "Zahtjev je prevelik." });
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -52,7 +52,7 @@ Deno.serve(async (req) => {
     const distance = Number(form.get("distance_km"));
     const date = String(form.get("activity_date") || "");
     const note = String(form.get("participant_note") || "").trim();
-    const proof = form.get("proof");
+    const proof = form.get("proof");\n    const participantPhoto = form.get("participant_photo");
 
     if (!/^VNT27-[0-9]{6}$/.test(code) || token.length < 32 || token.length > 200) {
       return json(400, { error: "Unesi ispravan učesnički kod i pristupni token." });
@@ -125,7 +125,7 @@ Deno.serve(async (req) => {
       return json(500, { error: "Dokaz nije moguće sačuvati. Pokušaj ponovo." });
     }
 
-    const { error: insertError } = await admin.from("activity_submissions").insert({
+    let photoObjectPath: string | null = null;\n    if (photoBytes && participantPhoto instanceof File) {\n      photoObjectPath = `${participant.participant_id}/photos/${crypto.randomUUID()}.${photoExtension}`;\n      const { error: photoUploadError } = await admin.storage.from("activity-proofs").upload(photoObjectPath, photoBytes, {\n        contentType: participantPhoto.type, upsert: false\n      });\n      if (photoUploadError) {\n        await admin.storage.from("activity-proofs").remove([objectPath]);\n        console.error("Optional participant photo upload failed:", photoUploadError.message);\n        return json(500, { error: "Fotografiju nije moguće sačuvati. Pokušaj ponovo ili pošalji aktivnost bez nje." });\n      }\n    }\n\n    const { error: insertError } = await admin.from("activity_submissions").insert({
       participant_id: participant.participant_id,
       activity_type: type,
       distance_km: distance,
