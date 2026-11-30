@@ -83,7 +83,7 @@ async function loadDashboard() {
   setMessage(dashboardMessage, "Učitavanje podataka…");
   const [participantsResult, photoActivitiesResult, contactResult] = await Promise.all([
     raceSupabase.from("participants")
-      .select("id,participant_code,full_name,email,city,country,age,is_minor,guardian_name,guardian_email,registration_status,created_at")
+      .select("id,participant_code,full_name,email,city,country,club_name,age,is_minor,guardian_name,guardian_email,registration_status,achievement_approved,created_at")
       .order("created_at", { ascending: false }),
     raceSupabase.from("activity_submissions")
       .select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,reviewed_at,created_at")
@@ -139,6 +139,11 @@ function renderStats() {
   const newMessages = contactMessages.filter((item) => (item.status || "new") === "new").length;
   $("#stat-new-messages").textContent = String(newMessages);
   $("#stat-finished-participants").textContent = String(finishedCount);
+  const approvedParticipants = participants.filter((item) => item.registration_status === "approved");
+  const clubMembers = approvedParticipants.filter((item) => String(item.club_name || "").trim());
+  const clubCount = new Set(clubMembers.map((item) => item.club_name.trim().toLocaleLowerCase("bs"))).size;
+  $("#stat-clubs").textContent = String(clubCount);
+  $("#stat-club-members").textContent = String(clubMembers.length);
   $("#quick-pending-participants").textContent = String(pendingParticipants);
   $("#quick-pending-activities").textContent = String(pendingActivities);
   $("#quick-new-messages").textContent = String(newMessages);
@@ -161,7 +166,7 @@ function renderParticipants() {
   }
   const rows = participants.filter((item) => {
     const matchesStatus = filter === "all" || item.registration_status === filter;
-    const haystack = [item.full_name, item.email, item.participant_code, item.city, item.country]
+    const haystack = [item.full_name, item.email, item.participant_code, item.city, item.country, item.club_name]
       .filter(Boolean).join(" ").toLocaleLowerCase("bs");
     return matchesStatus && haystack.includes(query);
   });
@@ -170,7 +175,7 @@ function renderParticipants() {
   if (!rows.length) {
     const tr = document.createElement("tr");
     const td = cell("Nema učesnika koji odgovaraju odabranim kriterijima.", "empty-cell");
-    td.colSpan = 7;
+    td.colSpan = 8;
     tr.append(td);
     participantsBody.append(tr);
     return;
@@ -195,12 +200,22 @@ function renderParticipants() {
 
     const location = [participant.city, participant.country].filter(Boolean).join(", ") || "—";
     tr.append(cell(location));
+    const clubCell = document.createElement("div");
+    const clubInput = element("input", "admin-club-input");
+    clubInput.type = "text";
+    clubInput.maxLength = 120;
+    clubInput.value = participant.club_name || "";
+    clubInput.placeholder = "Nije naveden";
+    clubInput.setAttribute("aria-label", "Sportski klub učesnika");
+    const clubSave = actionButton("Sačuvaj", "", () => saveParticipantClub(participant, clubInput, clubSave));
+    clubCell.append(clubInput, clubSave);
+    tr.append(cell(clubCell));
     tr.append(cell(formatDate(participant.created_at, true)));
     const approvedKm = approvedDistanceByParticipant.get(participant.id) || 0;
     const distanceCell = document.createElement("div");
     distanceCell.append(
       element("span", "primary-cell", new Intl.NumberFormat("bs-BA", { maximumFractionDigits: 2 }).format(approvedKm) + " / 4 km"),
-      element("span", "secondary-cell", approvedKm >= 4 ? "Minimum ostvaren" : "Preostalo: " + new Intl.NumberFormat("bs-BA", { maximumFractionDigits: 2 }).format(Math.max(0, 4 - approvedKm)) + " km")
+      element("span", "secondary-cell", approvedKm >= 4 ? (participant.achievement_approved ? "Cilj odobren · diploma dostupna" : "Minimum ostvaren · čeka odobrenje") : "Preostalo: " + new Intl.NumberFormat("bs-BA", { maximumFractionDigits: 2 }).format(Math.max(0, 4 - approvedKm)) + " km")
     );
     tr.append(cell(distanceCell));
     tr.append(cell(statusPill(participant.registration_status)));
@@ -215,6 +230,11 @@ function renderParticipants() {
     if (participant.registration_status !== "pending") {
       actions.append(actionButton("Vrati na čekanje", "", () => updateParticipant(participant, "pending")));
     }
+    if (participant.registration_status === "approved" && approvedKm >= 4 && !participant.achievement_approved) {
+      actions.append(actionButton("Odobri cilj / diplomu", "approve", () => updateAchievement(participant, true)));
+    } else if (participant.achievement_approved) {
+      actions.append(actionButton("Poništi diplomu", "reject", () => updateAchievement(participant, false)));
+    }
     tr.append(cell(actions));
     participantsBody.append(tr);
   }
@@ -225,6 +245,41 @@ function actionButton(label, kind, handler) {
   button.type = "button";
   button.addEventListener("click", handler);
   return button;
+}
+
+async function saveParticipantClub(participant, input, button) {
+  const clubName = input.value.trim();
+  if (clubName.length > 120) {
+    setMessage(dashboardMessage, "Naziv kluba može imati najviše 120 znakova.", "error");
+    return;
+  }
+  button.disabled = true;
+  const { error } = await raceSupabase.from("participants")
+    .update({ club_name: clubName || null })
+    .eq("id", participant.id);
+  button.disabled = false;
+  if (error) {
+    setMessage(dashboardMessage, "Klub nije sačuvan: " + error.message, "error");
+    return;
+  }
+  participant.club_name = clubName || null;
+  setMessage(dashboardMessage, "Podatak o klubu je ažuriran.", "success");
+  renderStats();
+}
+
+async function updateAchievement(participant, approved) {
+  const action = approved ? "potvrditi završetak cilja i omogućiti izdavanje diplome" : "poništiti odobrenje diplome";
+  if (!window.confirm("Želiš li " + action + " za " + participant.full_name + "?")) return;
+  const { error } = await raceSupabase.from("participants").update({
+    achievement_approved: approved,
+    achievement_approved_at: approved ? new Date().toISOString() : null,
+    achievement_approved_by: approved ? currentUser.id : null
+  }).eq("id", participant.id);
+  if (error) {
+    setMessage(dashboardMessage, "Odobrenje cilja nije sačuvano: " + error.message, "error");
+    return;
+  }
+  await loadDashboard();
 }
 
 async function updateParticipant(participant, nextStatus) {
@@ -363,6 +418,41 @@ async function reviewActivity(activity, nextStatus) {
 
 
 
+async function deleteContactMessage(item) {
+  if (!window.confirm("Trajno izbrisati poruku od " + item.name + " (" + item.subject + ")?")) return;
+  const { error } = await raceSupabase.from("contact_messages").delete().eq("id", item.id);
+  if (error) {
+    setMessage(dashboardMessage, "Poruka nije izbrisana: " + error.message, "error");
+    return;
+  }
+  contactMessages = contactMessages.filter((message) => message.id !== item.id);
+  renderContactMessages();
+  renderStats();
+  setMessage(dashboardMessage, "Poruka je trajno izbrisana.", "success");
+}
+
+async function clearAllContactMessages() {
+  if (!contactMessages.length && !window.confirm("Obrisati sve kontakt-poruke iz baze, uključujući i one koje nisu u trenutnom prikazu?")) return;
+  if (contactMessages.length && !window.confirm("Ovo će trajno obrisati SVE kontakt-poruke iz baze, ne samo trenutno prikazane. Nastaviti?")) return;
+  const confirmation = window.prompt("Za potvrdu upiši: OBRISI SVE PORUKE");
+  if (confirmation !== "OBRISI SVE PORUKE") {
+    setMessage(dashboardMessage, "Brisanje je otkazano.", "error");
+    return;
+  }
+  const button = $("#clear-contact-messages");
+  if (button) button.disabled = true;
+  const { error } = await raceSupabase.from("contact_messages").delete().not("id", "is", null);
+  if (button) button.disabled = false;
+  if (error) {
+    setMessage(dashboardMessage, "Poruke nisu izbrisane: " + error.message, "error");
+    return;
+  }
+  contactMessages = [];
+  renderContactMessages();
+  renderStats();
+  setMessage(dashboardMessage, "Sve kontakt-poruke su trajno izbrisane.", "success");
+}
+
 function renderContactMessages() {
   const body = $("#contact-messages-body");
   if (!body) return;
@@ -371,7 +461,7 @@ function renderContactMessages() {
   if (!contactMessages.length) {
     const tr = document.createElement("tr");
     const td = cell("Još nema zaprimljenih poruka.", "empty-cell");
-    td.colSpan = 6;
+    td.colSpan = 7;
     tr.append(td);
     body.append(tr);
     return;
@@ -411,6 +501,7 @@ function renderContactMessages() {
     const mail = element("a", "proof-link", "Odgovori e-mailom");
     mail.href = "mailto:" + encodeURIComponent(item.email) + "?subject=" + encodeURIComponent("Re: " + item.subject);
     actions.append(mail);
+    actions.append(actionButton("Izbriši", "reject", () => deleteContactMessage(item)));
     tr.append(cell(actions));
     body.append(tr);
   }
@@ -420,9 +511,9 @@ function exportParticipantsCsv() {
     setMessage(dashboardMessage, "Nema prijava za izvoz.", "error");
     return;
   }
-  const headers = ["Kod učesnika","Ime i prezime","E-mail","Grad","Država","Godine","Status prijave","Datum prijave"];
+  const headers = ["Kod učesnika","Ime i prezime","E-mail","Grad","Država","Sportski klub","Godine","Status prijave","Datum prijave"];
   const rows = participants.map((item) => [
-    item.participant_code, item.full_name, item.email, item.city, item.country, item.age,
+    item.participant_code, item.full_name, item.email, item.city, item.country, item.club_name, item.age,
     labels[item.registration_status] || item.registration_status, formatDate(item.created_at, true)
   ]);
   // Prevent spreadsheet formula injection from participant-controlled fields.
@@ -503,6 +594,7 @@ $("#participant-search").addEventListener("input", renderParticipants);
 $("#participant-filter").addEventListener("change", renderParticipants);
 $("#activity-search").addEventListener("input", renderActivities);
 $("#activity-filter").addEventListener("change", renderActivities);
+$("#clear-contact-messages")?.addEventListener("click", clearAllContactMessages);
 $("#contact-message-refresh")?.addEventListener("click", async () => {
   try { await loadDashboard(); }
   catch (error) { setMessage(dashboardMessage, "Poruke nisu učitane: " + error.message, "error"); }
