@@ -3,6 +3,27 @@
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Always start at the top on a fresh visit or when returning from another page.
+  // Disable browser scroll restoration so a previous scroll position is never revived.
+  if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+  const resetPageScroll = () => {
+    const root = document.documentElement;
+    const previousBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    window.requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      root.style.scrollBehavior = previousBehavior;
+    });
+  };
+  window.addEventListener("pageshow", resetPageScroll);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", resetPageScroll, { once: true });
+  } else {
+    resetPageScroll();
+  }
+
+
   // Panonika hero carousel: autoplay, manual navigation, pause, keyboard and swipe.
   const carousel = document.querySelector("#hero-carousel");
   if (carousel) {
