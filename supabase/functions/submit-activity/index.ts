@@ -91,7 +91,9 @@ Deno.serve(async (req) => {
     if (!contentType.toLowerCase().startsWith("multipart/form-data;")) {
       return json(400, { error: "Očekivan je obrazac za slanje aktivnosti." });
     }
-    const form = await new Response(rawBody, { headers: { "Content-Type": contentType } }).formData();
+    const bodyBuffer = new ArrayBuffer(rawBody.byteLength);
+    new Uint8Array(bodyBuffer).set(rawBody);
+    const form = await new Response(bodyBuffer, { headers: { "Content-Type": contentType } }).formData();
     const code = String(form.get("participant_code") || "").trim().toUpperCase();
     const token = String(form.get("access_token") || "").trim();
     const type = String(form.get("activity_type") || "");
@@ -121,8 +123,8 @@ Deno.serve(async (req) => {
     if (!(proof instanceof File) || proof.size < 1 || proof.size > 10 * 1024 * 1024) {
       return json(400, { error: "Dodaj dokaz u dozvoljenom formatu, veličine do 10 MB." });
     }
-    const allowed = ["image/jpeg","image/png","image/webp","application/pdf"];
-    if (!allowed.includes(proof.type)) return json(400, { error: "Dozvoljeni su JPG, PNG, WEBP ili PDF fajlovi." });
+    const allowedFileTypes = ["image/jpeg","image/png","image/webp","application/pdf"];
+    if (!allowedFileTypes.includes(proof.type)) return json(400, { error: "Dozvoljeni su JPG, PNG, WEBP ili PDF fajlovi." });
     if (participantPhoto instanceof File && participantPhoto.size > 0) {
       if (participantPhoto.size > 5 * 1024 * 1024) return json(400, { error: "Fotografija može biti velika najviše 5 MB." });
       if (!["image/jpeg", "image/png", "image/webp"].includes(participantPhoto.type)) return json(400, { error: "Fotografija mora biti JPG, PNG ili WEBP." });
