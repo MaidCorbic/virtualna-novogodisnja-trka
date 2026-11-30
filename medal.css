@@ -18,3 +18,4 @@
   .medal-actions { display: grid; grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+\n/* Refined medal verification action and focus states. */\n.verify-form button{background:linear-gradient(135deg,#16856c,#116b78);box-shadow:0 9px 22px rgba(22,133,108,.18);transition:filter .18s ease,transform .18s ease,box-shadow .18s ease}\n.verify-form button:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 13px 26px rgba(22,133,108,.24)}\n.verify-form button:focus-visible,.medal-actions button:focus-visible{outline:3px solid #16856c;outline-offset:3px}\n@media(hover:none),(pointer:coarse){.verify-form button:hover{transform:none}}\n@media(prefers-reduced-motion:reduce){.verify-form button{transition:none}}\n
