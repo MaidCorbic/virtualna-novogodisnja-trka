@@ -959,3 +959,20 @@ body.history-returning main {
 @media (prefers-reduced-motion: reduce) {
   body.history-returning main { animation: none !important; }
 }
+
+
+/* High-specificity reset for the participant heading card surface in both themes. */
+html[data-palette] .participant-zone-heading,
+html[data-theme] .participant-zone-heading {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Keep the extended registration period highlighted above theme-level overrides. */
+html[data-palette] .hero-event-card .challenge-late-period {
+  border: 1px solid rgba(232, 196, 119, .52) !important;
+  background: linear-gradient(120deg, rgba(232, 196, 119, .17), rgba(232, 196, 119, .06)) !important;
+}
