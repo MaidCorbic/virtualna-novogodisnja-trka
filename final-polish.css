@@ -1,5 +1,5 @@
 /* Final usability and visual refinement — 30 Nov 2026 */
-html, body { cursor: auto !important; }
+*, *::before, *::after { cursor: revert !important; }
 a, button, [role="button"], summary, select, label { cursor: pointer; }
 .holiday-cursor, #holiday-cursor, .snowflake-cursor, [data-holiday-cursor] { display: none !important; }
 
@@ -35,6 +35,7 @@ a, button, [role="button"], summary, select, label { cursor: pointer; }
 }
 
 /* Participant shortcuts: three distinct, hero-inspired cards rather than a single block. */
+.participant-zone::before, .participant-zone::after { display: none !important; }
 .participant-zone {
   background: transparent !important;
   border: 0 !important;
@@ -203,6 +204,7 @@ html[data-theme="dark"] .privacy-card > span {
     font-size: 10px !important;
     font-weight: 800 !important;
   }
+  #glavna-navigacija #music-toggle-label { display: inline !important; }
   #glavna-navigacija .nav-tools .music-toggle-icon { color: #c6eaff !important; font-size: 18px !important; }
   #glavna-navigacija .nav-tools .music-toggle[aria-pressed="true"] {
     border-color: #8fd5ff !important;
