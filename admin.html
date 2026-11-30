@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./admin.css?v=20261130-03">
+  <link rel="stylesheet" href="./admin.css?v=20261130-04">
 </head>
 <body>
   <header class="admin-header">
@@ -32,7 +32,16 @@
         <label for="admin-password">Lozinka</label>
         <div class="password-input-wrap"><input id="admin-password" name="password" type="password" autocomplete="current-password" required><button class="password-toggle" id="toggle-password" type="button" aria-pressed="false">Prikaži</button></div>
         <button class="button button-primary" id="login-button" type="submit">Prijavi se</button>
+        <button class="button button-quiet password-recovery-link" id="forgot-password-button" type="button">Zaboravljena lozinka?</button>
       </form>
+      <section class="password-recovery-panel" id="password-recovery-panel" hidden>
+        <p class="intro">Postavi novu lozinku za svoj administratorski račun.</p>
+        <form id="password-recovery-form">
+          <label for="new-admin-password">Nova lozinka</label>
+          <input id="new-admin-password" name="password" type="password" autocomplete="new-password" minlength="10" required>
+          <button class="button button-primary" type="submit">Sačuvaj novu lozinku</button>
+        </form>
+      </section>
       <p class="status-message" id="login-message" role="status" aria-live="polite"></p>
       <p class="security-note">Ova stranica ne omogućava registraciju novih administratora. Pristup imaju samo računi upisani u administratorsku listu događaja.</p>
     </section>
@@ -125,6 +134,6 @@
     </section>
   </main>
   <footer class="admin-footer">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</footer>
-  <script type="module" src="./admin.js?v=20261130-06"></script>
+  <script type="module" src="./admin.js?v=20261130-07"></script>
 </body>
 </html>
