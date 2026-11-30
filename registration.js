@@ -1,9 +1,7 @@
 // Registration workflow for the Tuzla Virtual New Year Race.
 import { raceSupabase } from "./supabase-client.js";
 
-// The browser mirrors the announced opening time; the server remains authoritative.
-const REGISTRATION_ENABLED = true;
-const REGISTRATION_OPENS_AT = Date.parse("2026-12-01T00:00:00+01:00");
+// Registration is open immediately; the server enforces the final registration deadline.
 
 const t = (value) => window.raceTranslate ? window.raceTranslate(value) : value;
 const form = document.querySelector("#registration-form");
@@ -11,30 +9,12 @@ if (form) {
   const fieldset = form.querySelector("fieldset");
   const status = document.querySelector("#registration-form-status");
   const result = document.querySelector("#registration-result");
-  let registrationOpen = false;
-  let openingTimer = null;
-
-  const refreshRegistrationGate = () => {
-    registrationOpen = REGISTRATION_ENABLED && Date.now() >= REGISTRATION_OPENS_AT;
-    fieldset.disabled = !registrationOpen;
-    status.textContent = registrationOpen
-      ? t("Prijave su otvorene. Popuni sva obavezna polja.")
-      : t("Prijave se otvaraju 1. decembra 2026. u 00:00. Podaci se do tada ne prikupljaju.");
-    if (openingTimer) window.clearTimeout(openingTimer);
-    if (!registrationOpen && REGISTRATION_ENABLED) {
-      openingTimer = window.setTimeout(refreshRegistrationGate, Math.max(0, REGISTRATION_OPENS_AT - Date.now()) + 100);
-    }
-  };
-
-  refreshRegistrationGate();
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) refreshRegistrationGate();
-  });
+  fieldset.disabled = false;
+  status.textContent = t("Prijave su otvorene. Popuni sva obavezna polja.");
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    refreshRegistrationGate();
-    if (!registrationOpen || !form.reportValidity()) return;
+    if (!form.reportValidity()) return;
 
     const values = new FormData(form);
     const button = form.querySelector('button[type="submit"]');
@@ -48,6 +28,7 @@ if (form) {
           email: String(values.get("email") || "").trim(),
           city: String(values.get("city") || "").trim(),
           country: String(values.get("country") || "").trim(),
+          club_name: String(values.get("club_name") || "").trim(),
           age: Number(values.get("age")),
           is_minor: false,
           adult_confirmation: values.get("adult_confirmation") === "on",
