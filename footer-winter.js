@@ -282,11 +282,9 @@
     sparks.length=0;
     lastSpark=0;
 
-    if (reducedMotion) {
-      progress=0.62;
-      render(0,0);
-      return;
-    }
+    // Paint the exact starting frame immediately, even when the scene is off-screen.
+    render(0,0);
+    if (reducedMotion) return;
 
     const bounds=scene.getBoundingClientRect();
     visible=bounds.bottom>0 && bounds.top<window.innerHeight;
