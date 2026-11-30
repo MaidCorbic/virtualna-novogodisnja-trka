@@ -358,3 +358,12 @@ input, select, textarea, button { max-width: 100%; }
     bottom: max(14px, env(safe-area-inset-bottom));
   }
 }
+
+
+/* Snowfall remains available on phones; a visitor can explicitly enable it even with reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  .snow-layer.is-enabled .snowflake {
+    animation-duration: 12s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
