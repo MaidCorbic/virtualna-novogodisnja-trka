@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./admin.css?v=20261130-07">
+  <link rel="stylesheet" href="./admin.css?v=20261130-08">
 </head>
 <body>
   <header class="admin-header">
@@ -74,6 +74,15 @@
         <a href="#admin-activities">Pregled aktivnosti <span id="quick-pending-activities">—</span></a>
         <a href="#admin-messages">Kontakt poruke <span id="quick-new-messages">—</span></a>
       </nav>
+      <aside class="admin-registration-note" aria-label="Način prijave učesnika">
+        <span class="admin-registration-note__icon" aria-hidden="true">i</span>
+        <div>
+          <strong>Način prijave učesnika</strong>
+          <p>Učesnici se prijavljuju putem online obrasca na javnoj stranici. Nakon slanja prijave dobijaju jedinstveni učesnički kod i pristupni token. Ovdje administrator pregleda prijave, donosi odluke i prati aktivnosti.</p>
+        </div>
+        <a href="./#registracijski-obrazac" target="_blank" rel="noopener noreferrer">Otvori obrazac <span aria-hidden="true">↗</span></a>
+      </aside>
+
       <section class="admin-event-tools" aria-label="Operativni alati trke">
         <div><span class="eyebrow">OPERATIVNI PODSJETNIK</span><strong>Virtualna novogodišnja trka · 2026/2027</strong><small>Glavni period: 15.12.2026–03.01.2027 · Produženi rok: 04.01–15.01.2027 · Minimum: 4 km</small></div>
         <div class="admin-tool-actions"><button class="button button-quiet" id="copy-public-link" type="button">Kopiraj javni link</button><button class="button button-quiet" id="copy-registration-link" type="button">Kopiraj link prijave</button></div>
