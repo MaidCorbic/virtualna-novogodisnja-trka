@@ -13,7 +13,7 @@ async function inspect(label, contextOptions) {
       failures.push(`${label}: HTTP ${response.status()} ${response.url()}`);
     }
   });
-  await page.goto(base, { waitUntil: "networkidle", timeout: 60000 });
+  await page.goto(base, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.waitForTimeout(1200);
   const metrics = await page.evaluate(() => ({
     width: document.documentElement.clientWidth,
