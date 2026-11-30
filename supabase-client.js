@@ -137,3 +137,67 @@ async function loadCountryStats() {
 loadCountryStats();
 window.addEventListener("race-language-change", loadCountryStats);
 
+
+
+const publicParticipantsBody = document.querySelector("#public-participants-body");
+async function loadPublicApprovedParticipants() {
+  if (!publicParticipantsBody) return;
+  const updated = document.querySelector("#public-participants-updated");
+  try {
+    const { data, error } = await raceSupabase.rpc("get_public_approved_participants");
+    if (error) throw error;
+    if (!Array.isArray(data)) throw new Error("Invalid public participant directory response.");
+    publicParticipantsBody.replaceChildren();
+    if (!data.length) {
+      const row = document.createElement("tr");
+      const cell = document.createElement("td");
+      cell.colSpan = 5;
+      cell.className = "public-participants-message";
+      cell.textContent = "Odobreni učesnici bit će prikazani nakon prve potvrđene prijave.";
+      row.append(cell);
+      publicParticipantsBody.append(row);
+    } else {
+      const flags = { "bosna i hercegovina": "🇧🇦", "croatia": "🇭🇷", "hrvatska": "🇭🇷", "serbia": "🇷🇸", "srbija": "🇷🇸", "montenegro": "🇲🇪", "crna gora": "🇲🇪", "slovenia": "🇸🇮", "slovenija": "🇸🇮", "germany": "🇩🇪", "njemačka": "🇩🇪", "austria": "🇦🇹", "austrija": "🇦🇹" };
+      data.forEach((person) => {
+        const row = document.createElement("tr");
+        const values = [
+          person.display_name || "Učesnik",
+          person.age == null ? "—" : String(person.age),
+          person.club_name || "Samostalno",
+          (flags[String(person.country || "").trim().toLowerCase()] || "🌍") + " " + (person.country || "Nije navedeno")
+        ];
+        values.forEach((value, index) => {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          if (index === 0) cell.className = "public-participant-name";
+          row.append(cell);
+        });
+        const statusCell = document.createElement("td");
+        const status = document.createElement("span");
+        status.className = String(person.registration_status).toLowerCase() === "approved"
+          ? "public-registration-status is-approved"
+          : "public-registration-status is-not-approved";
+        status.textContent = String(person.registration_status).toLowerCase() === "approved" ? "Odobrena" : "Nije odobrena";
+        statusCell.append(status);
+        row.append(statusCell);
+        publicParticipantsBody.append(row);
+      });
+    }
+    if (updated) {
+      updated.textContent = "Broj odobrenih učesnika: " + new Intl.NumberFormat("bs-BA").format(data.length) +
+        " · Osvježeno: " + new Intl.DateTimeFormat("bs-BA", { dateStyle: "medium", timeStyle: "short" }).format(new Date());
+    }
+  } catch (error) {
+    console.warn("Public participant directory is unavailable.", error);
+    publicParticipantsBody.replaceChildren();
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 5;
+    cell.className = "public-participants-message";
+    cell.textContent = "Tabela učesnika trenutno nije dostupna. Pokušaj ponovo kasnije.";
+    row.append(cell);
+    publicParticipantsBody.append(row);
+  }
+}
+loadPublicApprovedParticipants();
+window.addEventListener("race-language-change", loadPublicApprovedParticipants);
