@@ -78,7 +78,7 @@ async function verifyAdministrator(user) {
 
 async function loadDashboard() {
   setMessage(dashboardMessage, "Učitavanje podataka…");
-  const [participantsResult, activitiesResult] = await Promise.all([
+  const [participantsResult, photoActivitiesResult] = await Promise.all([
     raceSupabase.from("participants")
       .select("id,participant_code,full_name,email,city,country,is_minor,guardian_name,guardian_email,registration_status,created_at")
       .order("created_at", { ascending: false }),
@@ -88,6 +88,14 @@ async function loadDashboard() {
   ]);
 
   if (participantsResult.error) throw participantsResult.error;
+  let activitiesResult = photoActivitiesResult;
+  // Keep the existing admin dashboard usable until the optional-photo migration
+  // has been applied to the live Supabase database.
+  if (activitiesResult.error && /photo_object_path|schema cache|column .* does not exist/i.test(activitiesResult.error.message || "")) {
+    activitiesResult = await raceSupabase.from("activity_submissions")
+      .select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,participant_note,review_status,review_note,reviewed_at,created_at")
+      .order("created_at", { ascending: false });
+  }
   if (activitiesResult.error) throw activitiesResult.error;
 
   participants = participantsResult.data || [];
@@ -287,7 +295,7 @@ async function createStorageLink(objectPath, targetCell, button, label) {
     .from("activity-proofs")
     .createSignedUrl(objectPath, 300);
   if (error || !data?.signedUrl) {
-    setMessage(dashboardMessage, "Dokaz nije moguće otvoriti: " + (error?.message || "nepoznata greška"), "error");
+    setMessage(dashboardMessage, "Fajl nije moguće otvoriti: " + (error?.message || "nepoznata greška"), "error");
     button.disabled = false;
     button.textContent = "Pokušaj ponovo";
     return;
