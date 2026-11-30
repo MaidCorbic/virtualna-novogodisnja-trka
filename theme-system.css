@@ -1,0 +1,174 @@
+/* Cohesive theme picker and palette system. */
+.nav-tools { position: relative; }
+.theme-toggle[aria-expanded="true"] { border-color: #e8c477; box-shadow: 0 0 0 3px rgba(232,196,119,.12); }
+.theme-menu {
+  position: absolute;
+  z-index: 250;
+  top: calc(100% + 10px);
+  right: 0;
+  display: grid;
+  width: min(250px, calc(100vw - 34px));
+  gap: 5px;
+  padding: 9px;
+  border: 1px solid rgba(153,174,196,.35);
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 18px 48px rgba(7,22,40,.24);
+}
+.theme-menu[hidden] { display: none !important; }
+.theme-menu-option {
+  display: grid;
+  grid-template-columns: 22px 1fr 18px;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #20364d;
+  background: transparent;
+  text-align: left;
+  font: 700 12px/1.3 Inter,sans-serif;
+  cursor: pointer;
+}
+.theme-menu-option:hover,
+.theme-menu-option[aria-pressed="true"] { border-color: rgba(183,139,62,.28); background: #f5f7fa; }
+.theme-menu-option[aria-pressed="true"] { color: #8b652b; }
+.theme-menu-swatch { width: 19px; height: 19px; border: 1px solid rgba(20,40,60,.16); border-radius: 50%; }
+.theme-menu-swatch-light { background: linear-gradient(135deg,#fff 0 50%,#dce6ef 50%); }
+.theme-menu-swatch-dark { background: linear-gradient(135deg,#14243a 0 50%,#e8c477 50%); }
+.theme-menu-swatch-midnight { background: linear-gradient(135deg,#07172d 0 50%,#75a8dc 50%); }
+.theme-menu-swatch-forest { background: linear-gradient(135deg,#102b27 0 50%,#8fc5a1 50%); }
+.theme-menu-swatch-wine { background: linear-gradient(135deg,#2c1727 0 50%,#e1a0b7 50%); }
+.theme-menu-check { color: #9a712f; font-size: 14px; font-weight: 900; text-align: center; }
+.site-meta-bar { min-height: 35px; }
+.site-meta-clock, .site-meta-weather { gap: 0 !important; }
+.site-meta-clock-icon, .site-meta-weather-icon { display: none !important; }
+
+/* Shared dark foundation, including sections that previously retained pale surfaces. */
+html[data-theme="dark"] body { color: #dce6f1; background: #0c1929; }
+html[data-theme="dark"] .site-meta-bar { color: #c2d0df; background: #0b1726; border-color: #263a50; }
+html[data-theme="dark"] .site-header { background: #101f32; border-color: #2b4057; }
+html[data-theme="dark"] .brand-copy strong,
+html[data-theme="dark"] nav a:not(.nav-cta):not(.nav-admin) { color: #dce6f1; }
+html[data-theme="dark"] nav a:not(.nav-cta):not(.nav-admin):hover { color: #f0d28e; }
+html[data-theme="dark"] .theme-menu { border-color: #354c65; background: #14263b; }
+html[data-theme="dark"] .theme-menu-option { color: #dce7f2; }
+html[data-theme="dark"] .theme-menu-option:hover,
+html[data-theme="dark"] .theme-menu-option[aria-pressed="true"] { background: #20364d; border-color: #455d75; color: #f0d28e; }
+html[data-theme="dark"] .quick-facts,
+html[data-theme="dark"] .step-card,
+html[data-theme="dark"] .activity-tile,
+html[data-theme="dark"] .rule-card,
+html[data-theme="dark"] .faq-item,
+html[data-theme="dark"] .date-row,
+html[data-theme="dark"] .privacy-card,
+html[data-theme="dark"] .event-result-card,
+html[data-theme="dark"] .stories-placeholder,
+html[data-theme="dark"] .partner-card,
+html[data-theme="dark"] .update-card,
+html[data-theme="dark"] .status-legend-grid article {
+  color: #dce6f1;
+  border-color: #30465f;
+  background: #15283d;
+}
+html[data-theme="dark"] .steps-section,
+html[data-theme="dark"] .privacy-section,
+html[data-theme="dark"] .updates-section,
+html[data-theme="dark"] .event-results-section,
+html[data-theme="dark"] .dates-section,
+html[data-theme="dark"] .faq-section {
+  background-color: #0e1d2e;
+}
+html[data-theme="dark"] .quick-facts .fact-item { border-color: #30465f; }
+html[data-theme="dark"] .fact-item strong,
+html[data-theme="dark"] .step-card h3,
+html[data-theme="dark"] .activity-tile h3,
+html[data-theme="dark"] .rule-card h3,
+html[data-theme="dark"] .faq-item h3,
+html[data-theme="dark"] .date-row h3,
+html[data-theme="dark"] .privacy-card h3,
+html[data-theme="dark"] .event-result-card h3,
+html[data-theme="dark"] .update-card h3 { color: #e2ecf6; }
+html[data-theme="dark"] .fact-item small,
+html[data-theme="dark"] .step-card p,
+html[data-theme="dark"] .activity-tile p,
+html[data-theme="dark"] .rule-card p,
+html[data-theme="dark"] .faq-item p,
+html[data-theme="dark"] .date-row p,
+html[data-theme="dark"] .privacy-card p,
+html[data-theme="dark"] .event-result-card p,
+html[data-theme="dark"] .update-card p { color: #b6c5d5; }
+html[data-theme="dark"] .section-heading h2,
+html[data-theme="dark"] .section-heading p,
+html[data-theme="dark"] .section-lead { color: #dce7f2; }
+html[data-theme="dark"] .section-heading p { color: #b7c6d6; }
+html[data-theme="dark"] .registration-card,
+html[data-theme="dark"] .participant-status-card,
+html[data-theme="dark"] .activity-submit-card,
+html[data-theme="dark"] .contact-form-card {
+  color: #dce6f1;
+  border-color: #30465f;
+  background: #14263b;
+}
+html[data-theme="dark"] .registration-field input,
+html[data-theme="dark"] .registration-field select,
+html[data-theme="dark"] .registration-field textarea,
+html[data-theme="dark"] .contact-field input,
+html[data-theme="dark"] .contact-field textarea {
+  color: #edf4fb;
+  border-color: #40566f;
+  background: #0e1e30;
+}
+html[data-theme="dark"] .registration-field > span,
+html[data-theme="dark"] .contact-field > span,
+html[data-theme="dark"] .registration-check,
+html[data-theme="dark"] .contact-consent { color: #c3d0dd; }
+html[data-theme="dark"] .contact-copy > p { color: #bdcada; }
+html[data-theme="dark"] .privacy-note,
+html[data-theme="dark"] .status-privacy-note { color: #aebfd0; }
+html[data-theme="dark"] .site-footer { background: #091522; }
+html[data-theme="dark"] .footer-main { border-color: #263a50; }
+html[data-theme="dark"] .back-to-top { border-color: #536b82; background: #1b3047; color: #f0d28e; }
+
+/* Palette accents; the dark layout remains consistent while each choice has its own identity. */
+html[data-palette="midnight"] { --gold: #8bb9ec; --gold-light: #c7def7; }
+html[data-palette="midnight"] .section-kicker,
+html[data-palette="midnight"] .awards-section .section-kicker,
+html[data-palette="midnight"] .award-label,
+html[data-palette="midnight"] .nav-cta span { color: #9bc5f3; }
+html[data-palette="midnight"] .button-gold,
+html[data-palette="midnight"] .registration-submit,
+html[data-palette="midnight"] .contact-submit { background: linear-gradient(135deg,#9bc5f3,#5e91c8); color: #0b1b2e; }
+html[data-palette="forest"] { --gold: #8fc5a1; --gold-light: #c5e8cf; }
+html[data-palette="forest"] .section-kicker,
+html[data-palette="forest"] .awards-section .section-kicker,
+html[data-palette="forest"] .award-label,
+html[data-palette="forest"] .nav-cta span { color: #9bd5ae; }
+html[data-palette="forest"] .button-gold,
+html[data-palette="forest"] .registration-submit,
+html[data-palette="forest"] .contact-submit { background: linear-gradient(135deg,#9bd5ae,#5d9f78); color: #10251d; }
+html[data-palette="forest"] .hero-shade { background: linear-gradient(90deg,rgba(5,25,22,.95),rgba(8,34,29,.78) 48%,rgba(8,24,45,.34)); }
+html[data-palette="wine"] { --gold: #e1a0b7; --gold-light: #f1c8d7; }
+html[data-palette="wine"] .section-kicker,
+html[data-palette="wine"] .awards-section .section-kicker,
+html[data-palette="wine"] .award-label,
+html[data-palette="wine"] .nav-cta span { color: #e9afc4; }
+html[data-palette="wine"] .button-gold,
+html[data-palette="wine"] .registration-submit,
+html[data-palette="wine"] .contact-submit { background: linear-gradient(135deg,#e9afc4,#bd7894); color: #2a1723; }
+html[data-palette="midnight"] .site-header,
+html[data-palette="midnight"] .site-meta-bar { background-color: #09182b; }
+html[data-palette="forest"] .site-header,
+html[data-palette="forest"] .site-meta-bar { background-color: #102a25; }
+html[data-palette="wine"] .site-header,
+html[data-palette="wine"] .site-meta-bar { background-color: #2b1828; }
+html[data-palette="midnight"] .awards-section { background: linear-gradient(180deg,#0d1d31,#091626); }
+html[data-palette="forest"] .awards-section { background: linear-gradient(180deg,#102a25,#0b211d); }
+html[data-palette="wine"] .awards-section { background: linear-gradient(180deg,#2a1928,#1c1220); }
+@media(max-width:760px) {
+  .theme-menu { top: calc(100% + 7px); right: 0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .theme-menu-option { transition: none; }
+}
