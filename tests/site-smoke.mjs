@@ -209,6 +209,18 @@ async function inspectAdminMobile() {
   assert.ok(layout.form.left >= -1 && layout.form.right <= layout.width + 1, "admin-mobile: login panel fits the viewport");
   assert.ok(layout.controls.every(control => control.left >= -1 && control.right <= layout.width + 1), "admin-mobile: login controls fit the viewport");
   assert.ok(layout.controls.filter(control => control.height > 0).every(control => control.height >= 40), "admin-mobile: login controls have usable touch height");
+  await page.evaluate(() => {
+    document.querySelector("#login-panel").hidden = true;
+    document.querySelector("#dashboard").hidden = false;
+  });
+  const dashboardLayout = await page.evaluate(() => ({
+    width: document.documentElement.clientWidth,
+    scrollWidth: document.documentElement.scrollWidth,
+    panels: ["#admin-analytics","#admin-checklist","#admin-participants","#admin-activities","#admin-messages","#admin-audit"]
+      .map(selector => { const r=document.querySelector(selector).getBoundingClientRect(); return {left:r.left,right:r.right,width:r.width}; })
+  }));
+  assert.ok(dashboardLayout.scrollWidth <= dashboardLayout.width + 1, "admin-mobile: full dashboard has no horizontal overflow");
+  assert.ok(dashboardLayout.panels.every(panel => panel.width > 0 && panel.left >= -1 && panel.right <= dashboardLayout.width + 1), "admin-mobile: all control centre panels fit the viewport");
   await page.screenshot({ path: "artifacts/admin-mobile.png", fullPage: true });
   await context.close();
 }
