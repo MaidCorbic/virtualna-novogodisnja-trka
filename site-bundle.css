@@ -15348,3 +15348,133 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
 @media (prefers-reduced-motion:reduce) {
   .button-how-to { transition:none !important; }
 }
+
+
+/* 1 Dec 2026 — mobile community statistics and participant table refinement. */
+.button-how-to {
+  text-transform:uppercase !important;
+  letter-spacing:.055em !important;
+}
+
+/* Keep community totals balanced and readable on narrow screens. */
+@media (max-width:760px) {
+  .event-results-section {
+    padding:48px 0 42px !important;
+  }
+  .event-results-section > .wrap {
+    width:calc(100% - 28px) !important;
+  }
+  .event-results-grid {
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:11px !important;
+    margin:24px 0 15px !important;
+    align-items:stretch !important;
+  }
+  .event-result-card {
+    min-width:0 !important;
+    min-height:132px !important;
+    padding:16px 13px !important;
+    border-radius:15px !important;
+    justify-content:center !important;
+    overflow:hidden !important;
+  }
+  .event-result-card-featured {
+    grid-column:1 / -1 !important;
+    min-height:142px !important;
+    padding:20px !important;
+  }
+  .event-result-card span {
+    font-size:9px !important;
+    line-height:1.45 !important;
+    letter-spacing:.09em !important;
+    overflow-wrap:anywhere !important;
+  }
+  .event-result-card strong {
+    margin:8px 0 3px !important;
+    font-size:clamp(29px,8vw,39px) !important;
+    line-height:1 !important;
+  }
+  .event-result-card small {
+    font-size:10px !important;
+    line-height:1.45 !important;
+    overflow-wrap:anywhere !important;
+  }
+  .event-results-note {
+    margin:12px auto 20px !important;
+    max-width:42ch !important;
+    font-size:11px !important;
+    line-height:1.6 !important;
+  }
+  .club-statistics {
+    margin-top:14px !important;
+    padding:16px !important;
+    border-radius:15px !important;
+  }
+  .public-leaderboard {
+    min-width:0 !important;
+    padding:16px 12px !important;
+    border-radius:16px !important;
+  }
+  .leaderboard-heading {
+    gap:10px !important;
+    flex-wrap:wrap !important;
+  }
+  .leaderboard-heading > div {
+    min-width:0 !important;
+    width:100% !important;
+  }
+  .leaderboard-state {
+    align-self:flex-start !important;
+    font-size:10px !important;
+  }
+  .leaderboard-table-wrap {
+    width:100% !important;
+    overflow-x:hidden !important;
+    border-radius:10px !important;
+  }
+  .leaderboard-table {
+    width:100% !important;
+    min-width:0 !important;
+    table-layout:fixed !important;
+    border-collapse:collapse !important;
+  }
+  .leaderboard-table th,
+  .leaderboard-table td {
+    padding:9px 4px !important;
+    font-size:10px !important;
+    line-height:1.35 !important;
+    overflow-wrap:anywhere !important;
+    word-break:normal !important;
+    vertical-align:middle !important;
+  }
+  .leaderboard-table th {
+    font-size:8px !important;
+    letter-spacing:.025em !important;
+  }
+  .leaderboard-table th:nth-child(1),
+  .leaderboard-table td:nth-child(1) { width:8% !important; text-align:center !important; }
+  .leaderboard-table th:nth-child(2),
+  .leaderboard-table td:nth-child(2) { width:27% !important; }
+  .leaderboard-table th:nth-child(3),
+  .leaderboard-table td:nth-child(3) { width:22% !important; }
+  .leaderboard-table th:nth-child(4),
+  .leaderboard-table td:nth-child(4) { width:12% !important; text-align:center !important; }
+  .leaderboard-table th:nth-child(5),
+  .leaderboard-table td:nth-child(5) { width:31% !important; text-align:right !important; }
+  .leaderboard-distance {
+    white-space:normal !important;
+    font-weight:800 !important;
+  }
+  .leaderboard-footnote {
+    font-size:10px !important;
+    line-height:1.55 !important;
+  }
+}
+@media (max-width:380px) {
+  .event-results-grid { gap:8px !important; }
+  .event-result-card { padding:13px 10px !important; }
+  .leaderboard-table th,
+  .leaderboard-table td { padding:8px 3px !important; font-size:9px !important; }
+  .leaderboard-table th { font-size:7px !important; }
+}
