@@ -42,8 +42,9 @@ async function inspect(label, contextOptions) {
     eventStatus: document.querySelector("#event-status")?.dataset.status || "",
     eventCountdownPresent: !!document.querySelector("#event-countdown strong")?.textContent.trim(),
     challengeDesktopLayout: (() => { const card = document.querySelector(".challenge-info-card"); return !card || window.innerWidth < 1100 || getComputedStyle(card).display === "grid"; })(),
-    clockDateInline: (() => { const time = document.querySelector("#tuzla-clock > time:first-child")?.getBoundingClientRect(); const date = document.querySelector("#tuzla-date")?.getBoundingClientRect(); return !!time && !!date && Math.abs((time.top + time.bottom) / 2 - (date.top + date.bottom) / 2) <= 4; })(),
+    clockDateInline: (() => { if (window.innerWidth <= 760) return getComputedStyle(document.querySelector(".site-meta-bar")).display === "none"; const time = document.querySelector("#tuzla-clock > time:first-child")?.getBoundingClientRect(); const date = document.querySelector("#tuzla-date")?.getBoundingClientRect(); return !!time && !!date && Math.abs((time.top + time.bottom) / 2 - (date.top + date.bottom) / 2) <= 4; })(),
     metadataAligned: (() => {
+      if (window.innerWidth <= 760) return getComputedStyle(document.querySelector(".site-meta-bar")).display === "none";
       const ids = ["tuzla-clock","tuzla-weather","event-countdown","event-status"];
       const nodes = ids.map(id => document.getElementById(id));
       const rects = nodes.map(node => node?.getBoundingClientRect());
@@ -61,7 +62,9 @@ async function inspect(label, contextOptions) {
       const centers = rects.map(centerY);
       return Math.max(...centers) - Math.min(...centers) <= 4;
     })(),
-    compactMobileDate: (() => { const date = document.querySelector("#tuzla-date"); return window.innerWidth > 760 || (!!date && !["", "--"].includes(date.textContent.trim())); })(),
+    compactMobileDate: (() => { return window.innerWidth > 760 || getComputedStyle(document.querySelector(".site-meta-bar")).display === "none"; })(),
+    mobileRegistrationCentered: (() => { if (window.innerWidth > 760) return true; const button = document.querySelector(".hero-actions .button-register-open"); const r = button?.getBoundingClientRect(); return !!r && Math.abs((r.left + r.right) / 2 - window.innerWidth / 2) <= 5 && getComputedStyle(button).textAlign === "center"; })(),
+    mobileContactMailCentered: (() => { if (window.innerWidth > 760) return true; const mail = document.querySelector(".contact-copy > .contact-direct"); const r = mail?.getBoundingClientRect(); return !!r && Math.abs((r.left + r.right) / 2 - window.innerWidth / 2) <= 5; })(),
     mobileHeroFits: (() => {
       if (window.innerWidth > 760) return true;
       const title = document.querySelector(".hero-copy h1");
@@ -108,7 +111,9 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.challengeDesktopLayout, true, `${label}: desktop challenge card uses the structured grid layout`);
   assert.equal(metrics.clockDateInline, true, `${label}: clock and date share one baseline`);
   assert.equal(metrics.metadataAligned, true, `${label}: header metadata follows the responsive alignment`);
-  assert.equal(metrics.compactMobileDate, true, `${label}: mobile date uses a compact numeric format`);
+  assert.equal(metrics.compactMobileDate, true, `${label}: secondary clock/weather metadata is hidden on mobile`);
+  assert.equal(metrics.mobileRegistrationCentered, true, `${label}: registration CTA is centered on mobile`);
+  assert.equal(metrics.mobileContactMailCentered, true, `${label}: direct email card is centered on mobile`);
   assert.equal(metrics.mobileHeroFits, true, `${label}: hero heading fits the viewport with readable type`);
   assert.equal(metrics.mobileRegisterTarget, true, `${label}: registration CTA fits and has a usable touch height`);
   assert.equal(metrics.mobileMenuTarget, true, `${label}: menu button meets the 44px touch target`);
