@@ -131,10 +131,10 @@ async function inspect(label, contextOptions) {
     await page.locator("#sky-toggle").waitFor({ state: "visible", timeout: 5000 });
     const navMetrics = await page.locator("#glavna-navigacija").evaluate(node => {
       const r = node.getBoundingClientRect();
-      return { left:r.left, right:r.right, width:node.clientWidth, scrollWidth:node.scrollWidth,
+      return { left:r.left, right:r.right, viewportWidth:window.innerWidth, width:node.clientWidth, scrollWidth:node.scrollWidth,
         links:[...node.querySelectorAll(":scope > a")].filter(a => a.getClientRects().length).map(a => a.getBoundingClientRect().height) };
     });
-    assert.ok(navMetrics.left >= -1 && navMetrics.right <= window.innerWidth + 1, `${label}: mobile menu stays inside the screen`);
+    assert.ok(navMetrics.left >= -1 && navMetrics.right <= navMetrics.viewportWidth + 1, `${label}: mobile menu stays inside the screen`);
     assert.ok(navMetrics.scrollWidth <= navMetrics.width + 1, `${label}: mobile menu has no horizontal overflow`);
     assert.ok(navMetrics.links.every(height => height >= 40), `${label}: mobile menu links remain easy to tap`);
   }
