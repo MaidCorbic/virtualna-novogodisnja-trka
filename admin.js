@@ -347,7 +347,7 @@ async function beginMfaEnrollment(){
  catch(error){setMessage($("#mfa-message"),"MFA nije moguće postaviti: "+(error.message||"greška"),"error");}finally{button.disabled=false;}
 }
 async function verifyMfaEnrollment(){
- const code=$("#mfa-verify-code").value.trim();if(!pendingMfaFactorId||!/^\\d{6}$/.test(code)){setMessage($("#mfa-message"),"Unesi važeći šestocifreni kod.","error");return;}
+ const code=$("#mfa-verify-code").value.trim();if(!pendingMfaFactorId||!/^\d{6}$/.test(code)){setMessage($("#mfa-message"),"Unesi važeći šestocifreni kod.","error");return;}
  const button=$("#mfa-verify-button");button.disabled=true;try{const {error}=await raceSupabase.auth.mfa.challengeAndVerify({factorId:pendingMfaFactorId,code});if(error)throw error;pendingMfaFactorId=null;$("#mfa-enroll-panel").hidden=true;setMessage($("#mfa-message"),"MFA je uspješno aktiviran za ovaj administratorski račun.","success");await loadSystemHealth();await loadAdminSecurityEvents();await recordSecurityEvent("reauthentication",{method:"totp_mfa_enrollment"});}
  catch(error){setMessage($("#mfa-message"),"Kod nije potvrđen: "+(error.message||"pokušaj ponovo"),"error");}finally{button.disabled=false;}
 }
@@ -379,7 +379,7 @@ async function ensureAdminMfa(user){
  return true;
 }
 $("#login-mfa-verify")?.addEventListener("click",async()=>{
- const code=$("#login-mfa-code").value.trim();if(!/^\\d{6}$/.test(code)||!pendingAdminMfaChallenge){setMessage(loginMessage,"Unesi važeći šestocifreni kod.","error");return;}
+ const code=$("#login-mfa-code").value.trim();if(!/^\d{6}$/.test(code)||!pendingAdminMfaChallenge){setMessage(loginMessage,"Unesi važeći šestocifreni kod.","error");return;}
  const button=$("#login-mfa-verify");button.disabled=true;
  try{
   const {error}=await raceSupabase.auth.mfa.verify({...pendingAdminMfaChallenge,code});if(error)throw error;
@@ -1325,6 +1325,7 @@ raceSupabase.auth.onAuthStateChange((event, session) => {
     currentUser = null;
     setDashboardVisible(false);
     if (loginForm) loginForm.hidden = false;
-    if (recoveryPanel) recoveryPanel.hidden = true;\n    if ($("#login-mfa-panel")) $("#login-mfa-panel").hidden = true;\n    pendingAdminMfaUser=null; pendingAdminMfaChallenge=null;
+    if (recoveryPanel) recoveryPanel.hidden = true;
+    if ($("#login-mfa-panel")) $("#login-mfa-panel").hidden = true;\n    pendingAdminMfaUser=null; pendingAdminMfaChallenge=null;
   }
 });
