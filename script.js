@@ -62,7 +62,7 @@
       autoplayTimer = window.setTimeout(() => {
         showSlide(activeIndex + 1);
         scheduleAutoplay();
-      }, 7200);
+      }, window.matchMedia("(max-width: 760px)").matches ? 10000 : 7200);
     };
 
     const showSlide = (requestedIndex) => {
