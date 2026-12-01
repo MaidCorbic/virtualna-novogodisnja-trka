@@ -480,3 +480,17 @@ html[data-theme="dark"] .runner-gift-message small { color: #bfccd9; }
   .site-meta-weather { font-size: 8px; }
   .site-meta-status { font-size: 7px; padding-inline: 3px; }
 }
+
+
+/* Keep the event-status chip on one line so all three mobile metadata cells align. */
+@media (max-width: 600px) {
+  .site-meta-status {
+    white-space: nowrap;
+    font-size: clamp(7px, 2.05vw, 8px);
+    padding-inline: 4px;
+  }
+  .site-meta-status::before { width: 6px; height: 6px; margin-right: 4px; }
+}
+@media (max-width: 360px) {
+  .site-meta-status { font-size: 7px; padding-inline: 3px; }
+}
