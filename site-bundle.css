@@ -14733,3 +14733,146 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
   .hero-copy h1 { font-size:clamp(46px,11vw,54px) !important; }
   .hero-copy .hero-lead { font-size:14px !important; }
 }
+
+
+/* Responsive QA pass — tighten layout at compact phone widths without changing desktop. */
+@media (max-width:760px) {
+  .hero-content {
+    box-sizing:border-box;
+    min-width:0;
+    grid-template-columns:minmax(0,1fr) !important;
+    align-items:start !important;
+    gap:22px !important;
+  }
+  .hero-copy,
+  .hero-challenge-carousel,
+  .hero-challenge-track,
+  .hero-event-card,
+  .challenge-info-card {
+    min-width:0 !important;
+    max-width:100% !important;
+    box-sizing:border-box;
+  }
+  .hero-copy h1 {
+    max-width:100%;
+    overflow-wrap:normal;
+    text-wrap:balance;
+  }
+  .hero-actions {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    width:100%;
+    gap:10px !important;
+  }
+  .hero-actions .button {
+    box-sizing:border-box;
+    width:100% !important;
+    min-height:48px !important;
+    justify-content:center;
+    white-space:normal;
+    text-align:center;
+  }
+  .hero-carousel-bar,
+  .hero-slide-copy,
+  .hero-photo-credit { min-width:0; }
+  .hero-slide-copy { overflow-wrap:anywhere; }
+  .section,
+  main > section { min-width:0; }
+  .wrap,
+  .section-heading,
+  .rules-groups,
+  .rules-group,
+  .rules-grid,
+  .contact-section,
+  .contact-copy,
+  .contact-form-card { min-width:0; }
+  .table-wrap,
+  .public-participants-table-wrap {
+    max-width:100%;
+    overflow-x:auto !important;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  #glavna-navigacija {
+    box-sizing:border-box;
+    overscroll-behavior:contain;
+    overflow-y:auto !important;
+    scrollbar-width:thin;
+  }
+  #glavna-navigacija > a,
+  #glavna-navigacija .nav-tools button,
+  #glavna-navigacija .nav-tools select,
+  .menu-toggle { min-height:44px; }
+  .site-meta-bar .site-meta-status {
+    grid-column:1 / -1 !important;
+    grid-row:3 !important;
+    justify-self:center !important;
+    max-width:100%;
+    white-space:nowrap !important;
+  }
+  .site-meta-bar .site-meta-countdown {
+    grid-column:2 / 4 !important;
+    grid-row:2 !important;
+    justify-self:center !important;
+    min-width:0;
+    max-width:100%;
+  }
+}
+@media (max-width:430px) {
+  .hero { min-height:0 !important; }
+  .hero-content {
+    width:calc(100% - 28px) !important;
+    padding-top:42px !important;
+    padding-bottom:142px !important;
+    gap:20px !important;
+  }
+  .hero-copy h1 {
+    font-size:clamp(43px,11vw,52px) !important;
+    line-height:1.04 !important;
+    letter-spacing:-.045em !important;
+    margin:17px 0 14px !important;
+  }
+  .hero-copy .location-tag {
+    margin-top:15px !important;
+    font-size:10px !important;
+    letter-spacing:.11em !important;
+  }
+  .hero-copy .hero-lead {
+    font-size:14px !important;
+    line-height:1.65 !important;
+  }
+  .hero-event-card.challenge-glow-card:first-child {
+    padding:20px 17px !important;
+  }
+  .challenge-glow-card .challenge-card-head {
+    align-items:flex-start !important;
+    flex-wrap:wrap;
+  }
+  .challenge-glow-card .challenge-card-switch {
+    min-height:38px;
+  }
+  .challenge-glow-card .challenge-dates {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:center;
+    gap:4px 8px;
+    font-size:clamp(25px,7vw,31px) !important;
+  }
+  .event-results-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .event-result-card { overflow:hidden; }
+}
+@media (max-width:350px) {
+  .hero-content { width:calc(100% - 24px) !important; padding-top:34px !important; }
+  .hero-copy h1 { font-size:42px !important; }
+  .hero-copy .eyebrow { font-size:9px !important; }
+  .hero-actions .button { font-size:11px !important; padding-inline:10px !important; }
+  .challenge-glow-card .challenge-card-brand { font-size:10px !important; }
+  .challenge-glow-card .challenge-card-switch { font-size:9px !important; padding-inline:8px !important; }
+  .site-meta-bar > .site-meta-inner { width:calc(100% - 20px) !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero-challenge-track > .hero-event-card,
+  .hero-carousel-slide img,
+  .reveal-ready { animation:none !important; transition:none !important; }
+}
