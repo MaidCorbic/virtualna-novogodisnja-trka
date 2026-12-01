@@ -1,5 +1,24 @@
 import { raceSupabase } from "./supabase-client.js";
 
+const adminThemeButton = $("#admin-theme-toggle");
+function setAdminTheme(theme) {
+  const dark = theme === "dark";
+  document.documentElement.dataset.adminTheme = dark ? "dark" : "light";
+  if (adminThemeButton) {
+    adminThemeButton.textContent = dark ? "Uključi svijetlu temu" : "Uključi tamnu temu";
+    adminThemeButton.setAttribute("aria-pressed", String(dark));
+    adminThemeButton.setAttribute("aria-label", dark ? "Uključi svijetlu temu" : "Uključi tamnu temu");
+  }
+  try { localStorage.setItem("race-admin-theme", dark ? "dark" : "light"); } catch {}
+}
+let savedAdminTheme = "light";
+try { savedAdminTheme = localStorage.getItem("race-admin-theme") === "dark" ? "dark" : "light"; } catch {}
+setAdminTheme(savedAdminTheme);
+adminThemeButton?.addEventListener("click", () => {
+  setAdminTheme(document.documentElement.dataset.adminTheme === "dark" ? "light" : "dark");
+});
+
+
 const $ = (selector) => document.querySelector(selector);
 const loginPanel = $("#login-panel");
 const dashboard = $("#dashboard");
@@ -128,6 +147,11 @@ function renderStats() {
     .filter((item) => item.review_status === "approved" && approvedParticipantIds.has(item.participant_id))
     .reduce((sum, item) => sum + Number(item.distance_km || 0), 0);
 
+  const approvedActivities = activities.filter((item) => item.review_status === "approved").length;
+  const problemReports = contactMessages.filter((item) => item.category === "problem").length;
+  $("#stat-total-activities").textContent = String(activities.length);
+  $("#stat-approved-activities").textContent = String(approvedActivities);
+  $("#stat-problem-reports").textContent = String(problemReports);
   $("#stat-participants").textContent = String(participants.length);
   $("#stat-pending-participants").textContent = String(pendingParticipants);
   $("#stat-pending-activities").textContent = String(pendingActivities);
