@@ -27,9 +27,29 @@
     de: new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Sarajevo", day: "2-digit", month: "2-digit", year: "numeric" })
   };
   const statusCopy = {
-    bs: { upcoming: "Prijave počinju 1. decembra", open: "Prijave otvorene", active: "Trka je u toku", finished: "Trka završena" },
-    en: { upcoming: "Registration opens 1 December", open: "Registration open", active: "Race in progress", finished: "Race finished" },
-    de: { upcoming: "Anmeldung ab 1. Dezember", open: "Anmeldung geöffnet", active: "Lauf ist im Gange", finished: "Lauf beendet" }
+    bs: { upcoming: "Prijave počinju 1. decembra 2026.", open: "Prijave otvorene", finished: "Prijave zatvorene" },
+    en: { upcoming: "Registration opens 1 December 2026", open: "Registration open", finished: "Registration closed" },
+    de: { upcoming: "Anmeldung ab 1. Dezember 2026", open: "Anmeldung geöffnet", finished: "Anmeldung geschlossen" }
+  };
+  const phaseCopy = {
+    bs: {
+      before: (days) => days === 1 ? "Početak sutra" : "Početak za " + days + " dana",
+      main: "Glavni period u toku",
+      extended: "Produženi rok · do 15.01.",
+      finished: "Događaj završen"
+    },
+    en: {
+      before: (days) => days === 1 ? "Starts tomorrow" : "Starts in " + days + " days",
+      main: "Main period in progress",
+      extended: "Extended period · until 15 Jan",
+      finished: "Event completed"
+    },
+    de: {
+      before: (days) => days === 1 ? "Beginn morgen" : "Beginn in " + days + " Tagen",
+      main: "Hauptzeitraum läuft",
+      extended: "Verlängerung · bis 15.01.",
+      finished: "Veranstaltung beendet"
+    }
   };
 
   const getTuzlaDateKey = (date) => {
@@ -45,11 +65,32 @@
     const dateKey = getTuzlaDateKey(now);
     const language = document.documentElement.lang || "bs";
     const copy = statusCopy[language] || statusCopy.bs;
-    let state = "open";
-    if (dateKey >= "2027-01-16") state = "finished";
+    const state = dateKey < "2026-12-01" ? "upcoming" : dateKey <= "2027-01-15" ? "open" : "finished";
     eventStatus.textContent = copy[state];
     eventStatus.dataset.status = state;
-    eventStatus.setAttribute("aria-label", "Status događaja: " + copy[state]);
+    eventStatus.setAttribute("aria-label", "Status prijava: " + copy[state]);
+  };
+
+  const updateEventCountdown = (now) => {
+    const countdown = document.getElementById("event-countdown");
+    if (!countdown) return;
+    const dateKey = getTuzlaDateKey(now);
+    const language = document.documentElement.lang || "bs";
+    const copy = phaseCopy[language] || phaseCopy.bs;
+    const todayParts = dateKey.split("-").map(Number);
+    const todayIndex = Date.UTC(todayParts[0], todayParts[1] - 1, todayParts[2]) / 86400000;
+    const startIndex = Date.UTC(2026, 11, 15) / 86400000;
+    let label = copy.finished;
+    if (dateKey < "2026-12-15") {
+      label = copy.before(Math.max(0, Math.round(startIndex - todayIndex)));
+    } else if (dateKey <= "2027-01-03") {
+      label = copy.main;
+    } else if (dateKey <= "2027-01-15") {
+      label = copy.extended;
+    }
+    const strong = countdown.querySelector("strong");
+    if (strong) strong.textContent = label;
+    countdown.setAttribute("aria-label", "Faza događaja: " + label);
   };
 
   const updateClock = () => {
@@ -68,6 +109,7 @@
       dateLabel.dateTime = getTuzlaDateKey(now);
     }
     updateEventStatus(now);
+    updateEventCountdown(now);
   };
 
   if (clockTime) {
