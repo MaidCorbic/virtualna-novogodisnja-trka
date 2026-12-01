@@ -267,7 +267,7 @@ async function openParticipantDetails(participant) {
       element("small","",formatDate(activity.activity_date)+" · "+(labels[activity.review_status]||activity.review_status)));
     if(activity.review_note)details.append(element("p","","Napomena organizatora: "+activity.review_note));
     card.append(details);
-    if(activity.proof_object_path){const slot=element("div","proof-slot");const btn=actionButton("Otvori dokaz","secondary",()=>createStorageLink(activity.proof_object_path,slot,btn,"Otvori dokaz (5 min)"));slot.append(btn);card.append(slot);}
+    for(const [path,label] of [[activity.proof_object_path,"Otvori dokaz"],[activity.photo_object_path,"Otvori fotografiju"]])if(path){const slot=element("div","proof-slot");const btn=actionButton(label,"secondary",()=>createStorageLink(path,slot,btn,label+" (5 min)"));slot.append(btn);card.append(slot);}
     history.append(card);
   }
   content.append(history);
@@ -460,7 +460,7 @@ async function loadActivitiesPage(){
 }
 async function loadContactPage(){
  const status=$("#contact-status-filter")?.value||"all",term=safeFilterText($("#contact-message-search")?.value);
- let q=raceSupabase.from("contact_messages").select("id,name,email,subject,message,category,problem_type,attachment_object_path,status,created_at",{count:"exact"});
+ let q=raceSupabase.from("contact_messages").select("id,name,email,subject,message,category,problem_type,attachment_object_path,status,priority,assigned_to,internal_note,created_at",{count:"exact"});
  if(status==="new")q=q.or("status.eq.new,status.is.null");else if(status!=="all")q=q.eq("status",status);
  if(term)q=q.or(["name","email","subject","message","problem_type"].map(k=>k+".ilike.%"+term+"%").join(","));
  const {data,error,count}=await q.order("created_at",{ascending:false}).order("id",{ascending:false}).range(contactPage*ADMIN_PAGE_SIZE,(contactPage+1)*ADMIN_PAGE_SIZE-1);
@@ -471,7 +471,7 @@ async function loadDashboardSummary(){
 }
 
 
-const EVENT_START_DATE="2026-12-15", EVENT_END_DATE="2027-01-15";
+const EVENT_START_DATE="2026-12-15", EVENT_END_DATE="2027-01-03";
 let clubCenterRows=[], diplomaCenterRows=[], qualityCenterRows=[];
 async function loadWorkQueue(){
  const host=$("#admin-work-grid");if(!host)return;
@@ -513,11 +513,11 @@ async function loadDiplomaCenter(){
 }
 async function loadQualityCenter(){
  const body=$("#quality-center-body");if(!body)return;
- const {data,error}=await fetchAllRows(()=>raceSupabase.from("activity_submissions").select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,review_status,participants!activity_submissions_participant_id_fkey(full_name,participant_code)").order("activity_date",{ascending:false}));
+ const {data,error}=await raceSupabase.from("activity_submissions").select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,review_status,participants!activity_submissions_participant_id_fkey(full_name,participant_code)").order("activity_date",{ascending:false}).limit(1500);
  if(error)throw error;
  const rows=data||[],seen=new Map(),flags=[];
  for(const x of rows){const p=Array.isArray(x.participants)?x.participants[0]:x.participants||{},warnings=[];
-  if(!x.proof_object_path)warnings.push("Nedostaje dokaz");
+  if(!(x.proof_object_path||x.photo_object_path))warnings.push("Nedostaje dokaz");
   if(String(x.activity_date)<EVENT_START_DATE||String(x.activity_date)>EVENT_END_DATE)warnings.push("Datum izvan perioda");
   if(Number(x.distance_km)>50)warnings.push("Neuobičajeno velika distanca (>50 km)");
   const key=[x.participant_id,x.activity_date,Number(x.distance_km).toFixed(2)].join("|");if(seen.has(key)){warnings.push("Mogući duplikat istog dana");}else seen.set(key,x.id);
@@ -720,6 +720,7 @@ function actionButton(label, kind, handler) {
 
 async function saveParticipantClub(participant, input, button) {
   const clubName = input.value.trim();
+  const previousClubName = participant.club_name || null;
   if (clubName.length > 120) {
     setMessage(dashboardMessage, "Naziv kluba može imati najviše 120 znakova.", "error");
     return;
@@ -734,7 +735,7 @@ async function saveParticipantClub(participant, input, button) {
     return;
   }
   participant.club_name = clubName || null;
-  await writeAuditLog("participant_club_update","participant",participant.id,"Ažuriran sportski klub učesnika "+participant.participant_code,{participant_code:participant.participant_code,before:{club_name:participant.club_name||null},after:{club_name:clubName||null}});
+  await writeAuditLog("participant_club_update","participant",participant.id,"Ažuriran sportski klub učesnika "+participant.participant_code,{participant_code:participant.participant_code,before:{club_name:previousClubName},after:{club_name:clubName||null}});
   await loadDashboardSummary();await loadParticipantsPage();renderStats();
   setMessage(dashboardMessage, "Podatak o klubu je ažuriran.", "success");
 }
