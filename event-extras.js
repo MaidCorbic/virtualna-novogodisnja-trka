@@ -104,53 +104,85 @@ function renderLeaderboardLanguage() {
 async function loadFinalResults() {
   if (!participantsNode) return;
   const labels = localeCopy();
+  const locale = document.documentElement.lang || "bs";
   renderLeaderboardLanguage();
   if (leaderboardStatus) leaderboardStatus.textContent = labels.loading;
-  try {
-    const [statsResult, countriesResult, rankingResult, clubResult] = await Promise.all([
-      raceSupabase.rpc("get_public_event_stats"),
-      raceSupabase.rpc("get_public_country_stats"),
-      raceSupabase.rpc("get_public_leaderboard"),
-      raceSupabase.rpc("get_public_club_stats")
-    ]);
-    if (statsResult.error) throw statsResult.error;
-    if (countriesResult.error) throw countriesResult.error;
-    if (rankingResult.error) throw rankingResult.error;
-    if (clubResult.error) throw clubResult.error;
-    const participants = Number(statsResult.data?.participants ?? 0);
-    const kilometres = Number(statsResult.data?.kilometres ?? 0);
-    const countries = Array.isArray(countriesResult.data) ? countriesResult.data.length : 0;
-    const clubRows = Array.isArray(clubResult.data) ? clubResult.data : [];
-    const clubs = Number(statsResult.data?.clubs ?? clubRows.length);
-    const clubMembers = Number(statsResult.data?.club_members ?? 0);
-    const locale = document.documentElement.lang || "bs";
-    participantsNode.textContent = new Intl.NumberFormat(locale).format(participants);
-    kilometresNode.textContent = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(kilometres);
-    countriesNode.textContent = new Intl.NumberFormat(locale).format(countries);
-    if (clubsCountNode) clubsCountNode.textContent = new Intl.NumberFormat(locale).format(clubs);
-    if (clubMembersNode) clubMembersNode.textContent = new Intl.NumberFormat(locale).format(clubMembers);
-    if (clubStatsNode) {
-      clubStatsNode.replaceChildren();
-      if (!clubRows.length) {
-        const item = document.createElement("li"); item.textContent = labels.noClubs; clubStatsNode.append(item);
-      } else {
-        clubRows.forEach((club) => {
-          const item = document.createElement("li");
-          const name = document.createElement("strong"); name.textContent = club.club || "—";
-          const count = document.createElement("span");
-          count.textContent = new Intl.NumberFormat(locale).format(Number(club.participants || 0)) + (locale === "en" ? " participants" : locale === "de" ? " Teilnehmende" : " učesnika");
-          item.append(name, count); clubStatsNode.append(item);
-        });
-      }
+
+  // Each public data source is handled independently. A leaderboard or country
+  // endpoint outage must not hide valid kilometre and club totals.
+  const [statsResult, countriesResult, rankingResult, clubResult] = await Promise.allSettled([
+    raceSupabase.rpc("get_public_event_stats"),
+    raceSupabase.rpc("get_public_country_stats"),
+    raceSupabase.rpc("get_public_leaderboard"),
+    raceSupabase.rpc("get_public_club_stats")
+  ]);
+
+  let statsOk = false;
+  if (statsResult.status === "fulfilled" && !statsResult.value.error) {
+    const stats = statsResult.value.data || {};
+    const participants = Number(stats.participants ?? 0);
+    const kilometres = Number(stats.kilometres ?? 0);
+    const clubs = Number(stats.clubs ?? 0);
+    const clubMembers = Number(stats.club_members ?? 0);
+    if ([participants, kilometres, clubs, clubMembers].every(value => Number.isFinite(value) && value >= 0)) {
+      participantsNode.textContent = new Intl.NumberFormat(locale).format(participants);
+      if (kilometresNode) kilometresNode.textContent = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(kilometres);
+      if (clubsCountNode) clubsCountNode.textContent = new Intl.NumberFormat(locale).format(clubs);
+      if (clubMembersNode) clubMembersNode.textContent = new Intl.NumberFormat(locale).format(clubMembers);
+      statsOk = true;
+    } else {
+      console.warn("Public event statistics returned invalid numeric values.", stats);
     }
-    if (statusNode) statusNode.textContent = labels.totals;
-    renderLeaderboard(Array.isArray(rankingResult.data) ? rankingResult.data : []);
+  } else {
+    console.warn("Public event totals are unavailable.", statsResult.status === "rejected" ? statsResult.reason : statsResult.value?.error);
+  }
+
+  if (countriesResult.status === "fulfilled" && !countriesResult.value.error && Array.isArray(countriesResult.value.data)) {
+    countriesNode.textContent = new Intl.NumberFormat(locale).format(countriesResult.value.data.length);
+  } else {
+    console.warn("Public country statistics are unavailable.", countriesResult.status === "rejected" ? countriesResult.reason : countriesResult.value?.error);
+  }
+
+  if (clubResult.status === "fulfilled" && !clubResult.value.error && Array.isArray(clubResult.value.data) && clubStatsNode) {
+    const clubRows = clubResult.value.data;
+    clubStatsNode.replaceChildren();
+    if (!clubRows.length) {
+      const item = document.createElement("li");
+      item.textContent = labels.noClubs;
+      clubStatsNode.append(item);
+    } else {
+      clubRows.forEach(club => {
+        const item = document.createElement("li");
+        const name = document.createElement("strong");
+        name.textContent = club.club || "—";
+        const count = document.createElement("span");
+        count.textContent = new Intl.NumberFormat(locale).format(Number(club.participants || 0)) +
+          (locale === "en" ? " participants" : locale === "de" ? " Teilnehmende" : " učesnika");
+        item.append(name, count);
+        clubStatsNode.append(item);
+      });
+    }
+  } else {
+    console.warn("Public club directory is unavailable.", clubResult.status === "rejected" ? clubResult.reason : clubResult.value?.error);
+  }
+
+  if (rankingResult.status === "fulfilled" && !rankingResult.value.error && Array.isArray(rankingResult.value.data)) {
+    renderLeaderboard(rankingResult.value.data);
     if (leaderboardStatus) leaderboardStatus.textContent = "";
-  } catch (error) {
-    console.warn("Public event results are currently unavailable.", error);
-    if (statusNode) statusNode.textContent = labels.unavailable;
+  } else {
+    console.warn("Public leaderboard is unavailable.", rankingResult.status === "rejected" ? rankingResult.reason : rankingResult.value?.error);
     if (leaderboardStatus) leaderboardStatus.textContent = labels.error;
+  }
+
+  if (statusNode) {
+    statusNode.textContent = statsOk
+      ? labels.totals
+      : labels.unavailable;
   }
 }
 loadFinalResults();
 window.addEventListener("race-language-change", loadFinalResults);
+// Refresh public aggregates periodically so newly approved activities and clubs appear without a reload.
+window.setInterval(() => {
+  if (document.visibilityState === "visible") loadFinalResults();
+}, 60000);
