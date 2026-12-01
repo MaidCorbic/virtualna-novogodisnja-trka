@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./admin.css?v=20261201-18">
+  <link rel="stylesheet" href="./admin.css?v=20261202-04">
 </head>
 <body>
   <header class="admin-header">
@@ -74,6 +74,26 @@
         <article class="stat-card"><span>ČLANOVI KLUBOVA</span><strong id="stat-club-members">—</strong><small>Odobreni učesnici koji su naveli klub</small></article>
       </div>
 
+      <section class="panel data-panel admin-work-queue" id="admin-work-queue">
+        <div class="section-heading"><div><p class="eyebrow">OPERATIVNI CENTAR</p><h2>Zadaci koji čekaju reakciju</h2></div><span class="section-meta" id="work-queue-updated">Nakon učitavanja</span></div>
+        <div class="admin-work-grid" id="admin-work-grid"><p class="empty-state">Zadaci će biti prikazani nakon prijave.</p></div>
+      </section>
+      <section class="panel data-panel" id="admin-clubs">
+        <div class="section-heading"><div><p class="eyebrow">SPORTSKA ZAJEDNICA</p><h2>Pregled klubova</h2></div><div class="admin-heading-actions"><span class="section-meta" id="club-center-count">— klubova</span><button class="button button-quiet" id="club-center-export" type="button">Izvezi CSV</button></div></div>
+        <p class="table-footnote">Pregled obuhvata odobrene učesnike. Nazivi koji se razlikuju samo po velikim/malim slovima grupišu se zajedno.</p>
+        <div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Sportski klub</th><th>Članovi</th><th>Odobreni kilometri</th><th>Države</th><th>Prosjek km / član</th></tr></thead><tbody id="club-center-body"><tr><td colspan="5" class="empty-cell">Podaci će biti učitani.</td></tr></tbody></table></div>
+      </section>
+      <section class="panel data-panel" id="admin-diplomas">
+        <div class="section-heading"><div><p class="eyebrow">PRIZNANJA UČESNICIMA</p><h2>Centar diploma</h2></div><div class="admin-heading-actions"><span class="section-meta" id="diploma-center-count">— kandidata</span><button class="button button-quiet" id="diploma-center-export" type="button">Izvezi evidenciju</button></div></div>
+        <p class="table-footnote">Kandidati moraju imati odobrenu prijavu i najmanje 4 odobrena kilometra. Izdavanje ostaje pojedinačna, evidentirana odluka administratora.</p>
+        <div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Učesnik</th><th>Kod</th><th>Odobrena distanca</th><th>Diploma</th><th>Radnja</th></tr></thead><tbody id="diploma-center-body"><tr><td colspan="5" class="empty-cell">Podaci će biti učitani.</td></tr></tbody></table></div>
+      </section>
+      <section class="panel data-panel" id="admin-quality">
+        <div class="section-heading"><div><p class="eyebrow">PROVJERA PODATAKA</p><h2>Kontrola kvaliteta aktivnosti</h2></div><span class="section-meta" id="quality-center-count">Provjera nakon prijave</span></div>
+        <p class="table-footnote">Upozorenja su pomoć administratoru, a ne automatsko odbijanje aktivnosti. Svaki slučaj treba ručno provjeriti.</p>
+        <div class="quality-summary-grid" id="quality-center-summary"><p class="empty-state">Kontrole će se pokrenuti nakon prijave.</p></div>
+        <div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Učesnik</th><th>Aktivnost</th><th>Datum</th><th>Udaljenost</th><th>Upozorenje</th><th>Radnja</th></tr></thead><tbody id="quality-center-body"><tr><td colspan="6" class="empty-cell">Podaci će biti učitani.</td></tr></tbody></table></div>
+      </section>
       <section class="admin-analytics" id="admin-analytics" aria-labelledby="admin-analytics-title">
         <div class="section-heading">
           <div><p class="eyebrow">ANALITIKA DOGAĐAJA</p><h2 id="admin-analytics-title">Kretanje i rezultati</h2></div>
@@ -88,6 +108,10 @@
 
       <nav class="admin-quick-nav" aria-label="Brzi pristup administraciji">
         <a href="#admin-participants">Registracije <span id="quick-pending-participants">—</span></a>
+        <a href="#admin-work-queue">Operativni zadaci</a>
+        <a href="#admin-clubs">Sportski klubovi</a>
+        <a href="#admin-diplomas">Centar diploma</a>
+        <a href="#admin-quality">Kontrola kvaliteta</a>
         <a href="#admin-activities">Pregled aktivnosti <span id="quick-pending-activities">—</span></a>
         <a href="#admin-messages">Poruke / problemi <span id="quick-new-messages">—</span></a>
         <a href="#admin-notifications">Obavijesti</a>
@@ -215,7 +239,7 @@
           <div><p class="eyebrow">KONTAKT I PODRŠKA</p><h2>Poruke posjetilaca</h2></div>
           <div class="admin-heading-actions">
             <span class="section-meta" id="contact-message-count">— poruka</span>
-            <button class="button button-quiet" id="contact-message-refresh" type="button">Osvježi poruke</button><button class="button button-danger" id="clear-contact-messages" type="button">Izbriši sve poruke</button>
+            <button class="button button-quiet" id="contact-message-refresh" type="button">Osvježi poruke</button><button class="button button-danger" id="clear-contact-messages" type="button">Arhiviraj sve poruke</button>
           </div>
         </div>
         <p class="table-footnote">Poruke iz kontakt-forme stižu ovdje. Odgovor se šalje direktno s tvoje e-mail aplikacije.</p>
@@ -261,6 +285,6 @@
     </dialog>
   </main>
   <footer class="admin-footer">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</footer>
-  <script type="module" src="./admin.js?v=20261202-03"></script>
+  <script type="module" src="./admin.js?v=20261202-04"></script>
 </body>
 </html>
