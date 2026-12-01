@@ -15275,6 +15275,23 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
 }
 
 
+/* 1 Dec 2026 — equal-width hero action buttons. */
+.hero-actions .button-register-open,
+.hero-actions .button-how-to {
+  width:250px !important;
+  min-width:250px !important;
+  box-sizing:border-box !important;
+}
+@media (max-width:760px) {
+  .hero-actions .button-register-open,
+  .hero-actions .button-how-to {
+    width:min(100%,340px) !important;
+    min-width:0 !important;
+    max-width:340px !important;
+    margin-inline:auto !important;
+  }
+}
+
 /* 1 Dec 2026 — hero CTA hierarchy, mobile registration alignment and static challenge card. */
 .button-how-to {
   min-height:54px !important;
