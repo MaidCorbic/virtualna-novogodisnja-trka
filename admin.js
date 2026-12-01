@@ -113,6 +113,8 @@ async function loadDashboard() {
   renderParticipants();
   renderActivities();
   renderContactMessages();
+  const refreshedAt = $("#admin-last-updated");
+  if (refreshedAt) refreshedAt.textContent = "Podaci osvježeni: " + formatDate(new Date().toISOString(), true);
   setMessage(dashboardMessage, "Podaci su uspješno učitani.", "success");
 }
 
@@ -186,29 +188,57 @@ function ageGroup(age) {
   return "65+ godina";
 }
 
-function renderParticipants() {
+function dateKeyInTuzla(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Sarajevo", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(date);
+  const fields = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+  return fields.year + "-" + fields.month + "-" + fields.day;
+}
+
+function getFilteredParticipants() {
   const query = $("#participant-search").value.trim().toLocaleLowerCase("bs");
   const filter = $("#participant-filter").value;
   const ageFilter = $("#participant-age-filter")?.value || "all";
+  const fromDate = $("#participant-date-from")?.value || "";
+  const toDate = $("#participant-date-to")?.value || "";
+  return participants.filter((item) => {
+    const matchesStatus = filter === "all" || item.registration_status === filter;
+    const haystack = [item.full_name, item.email, item.participant_code, item.city, item.country, item.club_name]
+      .filter(Boolean).join(" ").toLocaleLowerCase("bs");
+    const matchesAge = ageFilter === "all" || ageGroup(item.age) === ageFilter;
+    const registrationDate = dateKeyInTuzla(item.created_at);
+    const matchesFrom = !fromDate || (registrationDate && registrationDate >= fromDate);
+    const matchesTo = !toDate || (registrationDate && registrationDate <= toDate);
+    return matchesStatus && matchesAge && matchesFrom && matchesTo && haystack.includes(query);
+  });
+}
+
+function renderParticipants() {
+  const rows = getFilteredParticipants();
+  const countNode = $("#participant-count");
+  if (countNode) countNode.textContent = rows.length === participants.length
+    ? participants.length + (participants.length === 1 ? " učesnik" : " učesnika")
+    : rows.length + " / " + participants.length + " učesnika";
   const approvedDistanceByParticipant = new Map();
   const approvedParticipantIds = new Set(
     participants.filter((item) => item.registration_status === "approved").map((item) => item.id)
   );
+  const activityCountByParticipant = new Map();
   for (const activity of activities) {
+    activityCountByParticipant.set(
+      activity.participant_id,
+      (activityCountByParticipant.get(activity.participant_id) || 0) + 1
+    );
     if (activity.review_status !== "approved" || !approvedParticipantIds.has(activity.participant_id)) continue;
     approvedDistanceByParticipant.set(
       activity.participant_id,
       (approvedDistanceByParticipant.get(activity.participant_id) || 0) + Number(activity.distance_km || 0)
     );
   }
-  const rows = participants.filter((item) => {
-    const matchesStatus = filter === "all" || item.registration_status === filter;
-    const haystack = [item.full_name, item.email, item.participant_code, item.city, item.country, item.club_name]
-      .filter(Boolean).join(" ").toLocaleLowerCase("bs");
-    const matchesAge = ageFilter === "all" || ageGroup(item.age) === ageFilter;
-    return matchesStatus && matchesAge && haystack.includes(query);
-  });
-
   participantsBody.replaceChildren();
   if (!rows.length) {
     const tr = document.createElement("tr");
@@ -262,7 +292,7 @@ function renderParticipants() {
     tr.append(cell(clubCell));
     tr.append(cell(formatDate(participant.created_at, true)));
     const approvedKm = approvedDistanceByParticipant.get(participant.id) || 0;
-    const participantActivityCount = activities.filter((activity) => activity.participant_id === participant.id).length;
+    const participantActivityCount = activityCountByParticipant.get(participant.id) || 0;
     const distanceCell = document.createElement("div");
     distanceCell.append(
       element("span", "primary-cell", new Intl.NumberFormat("bs-BA", { maximumFractionDigits: 2 }).format(approvedKm) + " / 4 km"),
@@ -469,20 +499,23 @@ function renderActivities() {
 async function createStorageLink(objectPath, targetCell, button, label) {
   button.disabled = true;
   button.textContent = "Priprema…";
-  const { data, error } = await raceSupabase.storage
-    .from("activity-proofs")
-    .createSignedUrl(objectPath, 300);
-  if (error || !data?.signedUrl) {
-    setMessage(dashboardMessage, "Fajl nije moguće otvoriti: " + (error?.message || "nepoznata greška"), "error");
-    button.disabled = false;
+  try {
+    const { data, error } = await raceSupabase.storage
+      .from("activity-proofs")
+      .createSignedUrl(objectPath, 300);
+    if (error || !data?.signedUrl) throw error || new Error("Privremeni link nije vraćen.");
+    const link = element("a", "proof-link", label);
+    link.href = data.signedUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    targetCell.replaceChildren(link);
+    setMessage(dashboardMessage, "Privremeni link je spreman i vrijedi pet minuta.", "success");
+  } catch (error) {
+    setMessage(dashboardMessage, "Fajl nije moguće otvoriti: " + (error?.message || "greška u vezi"), "error");
     button.textContent = "Pokušaj ponovo";
-    return;
+  } finally {
+    button.disabled = false;
   }
-  const link = element("a", "proof-link", label);
-  link.href = data.signedUrl;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  targetCell.replaceChildren(link);
 }
 
 async function reviewActivity(activity, nextStatus) {
@@ -667,12 +700,13 @@ function renderContactMessages() {
   }
 }
 function exportParticipantsCsv() {
-  if (!participants.length) {
-    setMessage(dashboardMessage, "Nema prijava za izvoz.", "error");
+  const filteredParticipants = getFilteredParticipants();
+  if (!filteredParticipants.length) {
+    setMessage(dashboardMessage, "Nema prijava koje odgovaraju odabranim filterima za izvoz.", "error");
     return;
   }
   const headers = ["Kod učesnika","Ime i prezime","E-mail","Spol","Grad","Država","Dobna grupa","Godine","Sportski klub","Status prijave","Datum prijave"];
-  const rows = participants.map((item) => [
+  const rows = filteredParticipants.map((item) => [
     item.participant_code, item.full_name, item.email, genderLabels[item.gender] || "Nije navedeno", item.city, item.country, ageGroup(item.age), item.age, item.club_name,
     labels[item.registration_status] || item.registration_status, formatDate(item.created_at, true)
   ]);
@@ -687,23 +721,24 @@ function exportParticipantsCsv() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "virtualna-novogodisnja-trka-prijave.csv";
+  link.download = "virtualna-novogodisnja-trka-prijave-filtrirane.csv";
   document.body.append(link);
   link.click();
   link.remove();
   URL.revokeObjectURL(url);
-  setMessage(dashboardMessage, "CSV evidencija je pripremljena za preuzimanje.", "success");
+  setMessage(dashboardMessage, "CSV filtriranog prikaza prijava je pripremljen za preuzimanje.", "success");
 }
 
 
 function exportActivitiesCsv() {
-  if (!activities.length) {
-    setMessage(dashboardMessage, "Nema aktivnosti za izvoz.", "error");
+  const filteredActivities = getFilteredActivities();
+  if (!filteredActivities.length) {
+    setMessage(dashboardMessage, "Nema aktivnosti koje odgovaraju odabranim filterima za izvoz.", "error");
     return;
   }
   const participantById = new Map(participants.map((item) => [item.id, item]));
   const headers = ["Kod učesnika","Ime i prezime","Vrsta aktivnosti","Datum aktivnosti","Udaljenost (km)","Status provjere","Napomena učesnika","Napomena organizatora","Datum pregleda"];
-  const rows = getFilteredActivities().map((activity) => {
+  const rows = filteredActivities.map((activity) => {
     const participant = participantById.get(activity.participant_id);
     return [
       participant?.participant_code, participant?.full_name,
@@ -803,6 +838,8 @@ $("#refresh-button").addEventListener("click", async () => {
 $("#participant-search").addEventListener("input", renderParticipants);
 $("#participant-filter").addEventListener("change", renderParticipants);
 $("#participant-age-filter")?.addEventListener("change", renderParticipants);
+$("#participant-date-from")?.addEventListener("change", renderParticipants);
+$("#participant-date-to")?.addEventListener("change", renderParticipants);
 $("#activity-search").addEventListener("input", renderActivities);
 $("#activity-filter").addEventListener("change", renderActivities);
 $("#activity-type-filter")?.addEventListener("change", renderActivities);
