@@ -690,57 +690,25 @@ function getFilteredActivities() {
   });
 }
 
-function renderActivities() {
-  const filteredRows=getFilteredActivities(),totalRows=filteredRows.length;
-  activityPage=Math.min(activityPage,Math.max(0,Math.ceil(totalRows/ADMIN_PAGE_SIZE)-1));
-  const rows=filteredRows.slice(activityPage*ADMIN_PAGE_SIZE,(activityPage+1)*ADMIN_PAGE_SIZE);
-  renderPagination($("#activities-pagination"),totalRows,activityPage,ADMIN_PAGE_SIZE,next=>{activityPage=next;renderActivities();});
-  const totalKm = filteredRows.reduce((sum, item) => sum + (Number(item.distance_km) || 0), 0);
-  const pending = filteredRows.filter((item) => item.review_status === "pending").length;
-  const approved = filteredRows.filter((item) => item.review_status === "approved").length;
-  const summary = $("#activity-filter-summary");
-  if (summary) summary.textContent = `Prikaz: ${totalRows} aktivnosti · ${totalKm.toLocaleString("bs-BA", { maximumFractionDigits: 2 })} km ukupno · ${pending} na čekanju · ${approved} odobreno. Zbir uključuje sve statuse u filteru.`;
-  const participantById = new Map(participants.map((item) => [item.id, item]));
-  activitiesBody.replaceChildren();
-  if (!rows.length) {
-    const tr = document.createElement("tr");
-    const td = cell("Nema aktivnosti koje odgovaraju odabranim kriterijima.", "empty-cell");
-    td.colSpan = 6; tr.append(td); activitiesBody.append(tr); return;
-  }
-  for (const activity of rows) {
-    const participant = participantById.get(activity.participant_id);
-    const tr = document.createElement("tr");
-    const person = document.createElement("div");
-    person.append(element("span", "primary-cell", participant?.full_name || "Nepoznat učesnik"), element("span", "secondary-cell", participant?.participant_code || ""));
-    tr.append(cell(person));
-    const type = document.createElement("div");
-    type.append(element("span", "primary-cell", activityLabels[activity.activity_type] || activity.activity_type), element("span", "secondary-cell", activity.participant_note || ""));
-    const duplicate = activities.some(other => other.id !== activity.id && other.participant_id === activity.participant_id && other.activity_date === activity.activity_date && other.activity_type === activity.activity_type && Number(other.distance_km) === Number(activity.distance_km));
-    const outsidePeriod = activity.activity_date < "2026-12-15" || activity.activity_date > "2027-01-15";
-    if (duplicate) type.append(element("span","review-warning","Mogući duplikat — provjeri dokaz"));
-    if (outsidePeriod) type.append(element("span","review-warning","Datum izvan perioda događaja"));
-    tr.append(cell(type), cell(formatDate(activity.activity_date)), cell(new Intl.NumberFormat("bs-BA", { maximumFractionDigits: 2 }).format(Number(activity.distance_km)) + " km"));
-    const proofCell = document.createElement("td");
-    const proofSlot = element("div", "proof-slot");
-    const proofButton = actionButton("Pripremi link dokaza", "", () => createStorageLink(activity.proof_object_path, proofSlot, proofButton, "Otvori dokaz (5 min)"));
-    proofSlot.append(proofButton); proofCell.append(proofSlot);
-    if (activity.photo_object_path) {
-      const photoSlot = element("div", "proof-slot");
-      const photoButton = actionButton("Pripremi link fotografije", "secondary", () => createStorageLink(activity.photo_object_path, photoSlot, photoButton, "Otvori fotografiju (5 min)"));
-      photoSlot.append(photoButton); proofCell.append(photoSlot);
-    }
-    tr.append(proofCell);
-    const review = document.createElement("div");
-    review.append(statusPill(activity.review_status));
-    if (activity.review_note) review.append(element("span", "secondary-cell", "Napomena: " + activity.review_note));
-    if (activity.reviewed_at) review.append(element("span", "secondary-cell", "Pregledano: " + formatDate(activity.reviewed_at, true)));
-    const actions = element("div", "row-actions");
-    if (activity.review_status !== "approved") actions.append(actionButton("Odobri", "approve", () => reviewActivity(activity, "approved")));
-    if (activity.review_status !== "rejected") actions.append(actionButton("Odbij", "reject", () => reviewActivity(activity, "rejected")));
-    review.append(actions); tr.append(cell(review));
-    setResponsiveCellLabels(tr, ["Učesnik", "Aktivnost", "Datum", "Udaljenost", "Dokaz i fotografija", "Status i odluka"]);
-    activitiesBody.append(tr);
-  }
+function renderActivities(){
+ const rows=activities,totalRows=activityTotal;
+ renderPagination($("#activities-pagination"),totalRows,activityPage,ADMIN_PAGE_SIZE,next=>{activityPage=next;loadActivitiesPage().catch(showDashboardLoadError);});
+ const summary=$("#activity-filter-summary");if(summary)summary.textContent="Ukupno: "+totalRows+" aktivnosti · "+new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(Number(activitySummary.km||0))+" km · "+Number(activitySummary.pending||0)+" na čekanju · "+Number(activitySummary.approved||0)+" odobreno. Zbir obuhvata sve rezultate filtera.";
+ activitiesBody.replaceChildren();if(!rows.length){const tr=document.createElement("tr"),td=cell("Nema aktivnosti koje odgovaraju odabranim kriterijima.","empty-cell");td.colSpan=6;tr.append(td);activitiesBody.append(tr);return;}
+ for(const activity of rows){
+  const participant=Array.isArray(activity.participants)?activity.participants[0]:activity.participants;
+  const tr=document.createElement("tr"),person=document.createElement("div");person.append(element("span","primary-cell",participant?.full_name||"Nepoznat učesnik"),element("span","secondary-cell",participant?.participant_code||""));tr.append(cell(person));
+  const type=document.createElement("div");type.append(element("span","primary-cell",activityLabels[activity.activity_type]||activity.activity_type),element("span","secondary-cell",activity.participant_note||""));
+  const duplicate=activities.some(other=>other.id!==activity.id&&other.participant_id===activity.participant_id&&other.activity_date===activity.activity_date&&other.activity_type===activity.activity_type&&Number(other.distance_km)===Number(activity.distance_km));
+  const outsidePeriod=activity.activity_date<"2026-12-15"||activity.activity_date>"2027-01-15";
+  if(duplicate)type.append(element("span","review-warning","Mogući duplikat — provjeri dokaz"));if(outsidePeriod)type.append(element("span","review-warning","Datum izvan perioda događaja"));
+  tr.append(cell(type),cell(formatDate(activity.activity_date)),cell(new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(Number(activity.distance_km))+" km"));
+  const proofCell=document.createElement("td"),proofSlot=element("div","proof-slot"),proofButton=actionButton("Pripremi link dokaza","",()=>createStorageLink(activity.proof_object_path,proofSlot,proofButton,"Otvori dokaz (5 min)"));proofSlot.append(proofButton);proofCell.append(proofSlot);
+  if(activity.photo_object_path){const photoSlot=element("div","proof-slot"),photoButton=actionButton("Pripremi link fotografije","secondary",()=>createStorageLink(activity.photo_object_path,photoSlot,photoButton,"Otvori fotografiju (5 min)"));photoSlot.append(photoButton);proofCell.append(photoSlot);}tr.append(proofCell);
+  const review=document.createElement("div");review.append(statusPill(activity.review_status));if(activity.review_note)review.append(element("span","secondary-cell","Napomena: "+activity.review_note));if(activity.reviewed_at)review.append(element("span","secondary-cell","Pregledano: "+formatDate(activity.reviewed_at,true)));
+  const actions=element("div","row-actions");if(activity.review_status!=="approved")actions.append(actionButton("Odobri","approve",()=>reviewActivity(activity,"approved")));if(activity.review_status!=="rejected")actions.append(actionButton("Odbij","reject",()=>reviewActivity(activity,"rejected")));review.append(actions);tr.append(cell(review));
+  setResponsiveCellLabels(tr,["Učesnik","Aktivnost","Datum","Udaljenost","Dokaz i fotografija","Status i odluka"]);activitiesBody.append(tr);
+ }
 }
 
 async function createStorageLink(objectPath, targetCell, button, label) {
@@ -871,104 +839,25 @@ async function clearAllContactMessages() {
   }
 }
 
-function renderContactMessages() {
-  const body = $("#contact-messages-body");
-  if (!body) return;
-  const query = ($("#contact-message-search")?.value || "").trim().toLocaleLowerCase("bs");
-  const statusFilter = $("#contact-status-filter")?.value || "all";
-  const filteredRows = contactMessages.filter((item) => {
-    const haystack = [item.name, item.email, item.subject, item.message, item.problem_type]
-      .filter(Boolean).join(" ").toLocaleLowerCase("bs");
-    return (statusFilter === "all" || (item.status || "new") === statusFilter) && haystack.includes(query);
-  });
-  const totalRows=filteredRows.length;
-  contactPage=Math.min(contactPage,Math.max(0,Math.ceil(totalRows/ADMIN_PAGE_SIZE)-1));
-  const rows=filteredRows.slice(contactPage*ADMIN_PAGE_SIZE,(contactPage+1)*ADMIN_PAGE_SIZE);
-  renderPagination($("#messages-pagination"),totalRows,contactPage,ADMIN_PAGE_SIZE,next=>{contactPage=next;renderContactMessages();});
-  body.replaceChildren();
-  $("#contact-message-count").textContent = totalRows === contactMessages.length
-    ? contactMessages.length + " poruka"
-    : totalRows + " / " + contactMessages.length + " poruka";
-  if (!rows.length) {
-    const tr = document.createElement("tr");
-    const td = cell(contactMessages.length ? "Nema poruka koje odgovaraju odabranim filterima." : "Još nema zaprimljenih poruka.", "empty-cell");
-    td.colSpan = 9;
-    tr.append(td);
-    body.append(tr);
-    return;
-  }
-  for (const item of rows) {
-    const tr = document.createElement("tr");
-    const sender = document.createElement("div");
-    sender.append(element("span", "primary-cell", item.name), element("span", "secondary-cell", item.email));
-    tr.append(cell(sender));
-    const categoryCell = document.createElement("div");
-    categoryCell.append(element("span", "primary-cell", item.category === "problem" ? "Prijava problema" : "Opća poruka"));
-    if (item.problem_type) categoryCell.append(element("span", "secondary-cell", item.problem_type));
-    tr.append(cell(categoryCell));
-    tr.append(cell(item.subject));
-    tr.append(cell(formatDate(item.created_at, true)));
-    tr.append(cell(item.message, "contact-message-preview"));
-    const attachmentCell = document.createElement("td");
-    if (item.attachment_object_path) {
-      const attachmentButton = actionButton("Pripremi link", "", () => createStorageLink(item.attachment_object_path, attachmentCell, attachmentButton, "Otvori prilog (5 min)"));
-      attachmentCell.append(attachmentButton);
-    } else {
-      attachmentCell.append(element("span", "secondary-cell", "—"));
-    }
-    tr.append(attachmentCell);
-    const status = document.createElement("select");
-    status.className = "contact-status-select";
-    status.setAttribute("aria-label", "Status kontakt-poruke");
-    [["new","Nova"],["read","Pročitana"],["in_progress","U obradi"],["replied","Odgovoreno"],["resolved","Riješeno"],["rejected","Odbijeno"],["archived","Arhivirana"]].forEach(([value,label]) => {
-      const option = document.createElement("option");
-      option.value = value;
-      option.textContent = label;
-      status.append(option);
-    });
-    status.value = item.status || "new";
-    status.addEventListener("change", async () => {
-      const previousStatus = item.status || "new";
-      const nextStatus = status.value;
-      status.disabled = true;
-      try {
-        const { error } = await raceSupabase.from("contact_messages")
-          .update({ status: nextStatus }).eq("id", item.id);
-        if (error) throw error;
-        item.status = nextStatus;
-        await writeAuditLog("message_status","message",item.id,"Promijenjen status kontakt-poruke",{status:nextStatus,category:item.category||"general"});
-        renderStats();
-        setMessage(dashboardMessage, "Status kontakt-poruke je ažuriran.", "success");
-      } catch (error) {
-        status.value = previousStatus;
-        setMessage(dashboardMessage, "Status poruke nije sačuvan: " + (error?.message || "greška u vezi"), "error");
-      } finally {
-        status.disabled = false;
-      }
-    });
-    tr.append(cell(status));
-    const replyTemplate = element("select", "reply-template-select");
-    replyTemplate.setAttribute("aria-label", "Predložak odgovora");
-    const replyOptions = [["standard","Standardni odgovor"],["received","Potvrda prijema"],["details","Tražimo dodatne informacije"],["evidence","Dopuna dokaza aktivnosti"],["resolved","Problem je riješen"],["thanks","Zahvala za učešće"]];
-    for (const [value,label] of replyOptions) { const option=document.createElement("option"); option.value=value; option.textContent=label; replyTemplate.append(option); }
-    const mail = element("a", "proof-link", "Odgovori e-mailom");
-    const nl=String.fromCharCode(10), greeting="Poštovani/a "+item.name+",", signoff="Organizator Virtualne novogodišnje trke";
-    const replyBodies = {
-      standard:[greeting,"","Hvala na javljanju u vezi s događajem Virtualna novogodišnja trka.","","[Upiši odgovor ovdje]","","Srdačan pozdrav,",signoff].join(nl),
-      received:[greeting,"","Potvrđujemo da smo zaprimili Vašu poruku. Organizator će je pregledati i javiti Vam se čim bude moguće.","","Hvala na strpljenju.","",signoff].join(nl),
-      details:[greeting,"","Molimo Vas da nam pošaljete dodatne informacije kako bismo mogli provjeriti Vaš upit. Ako je potrebno, priložite screenshot ili drugi relevantan dokaz.","","Hvala na saradnji.","",signoff].join(nl),
-      evidence:[greeting,"","Molimo Vas da dostavite jasniji dokaz aktivnosti na kojem se mogu provjeriti datum i ostvarena udaljenost. Aktivnost će ostati na čekanju dok se provjera ne završi.","","Hvala na razumijevanju.","",signoff].join(nl),
-      resolved:[greeting,"","Prijavljeni problem je pregledan i riješen. Ako se poteškoća ponovi, slobodno nam se ponovo javite.","","Srdačan pozdrav,",signoff].join(nl),
-      thanks:[greeting,"","Hvala Vam na učešću u Prvoj virtualnoj novogodišnjoj trci u Tuzli. Vaš trud i doprinos zajedničkom izazovu su nam važni.","","Srdačan pozdrav,",signoff].join(nl)
-    };
-    const updateReplyLink=()=>{mail.href="mailto:"+encodeURIComponent(item.email)+"?subject="+encodeURIComponent("Re: "+item.subject)+"&body="+encodeURIComponent(replyBodies[replyTemplate.value]||replyBodies.standard);};
-    replyTemplate.addEventListener("change",updateReplyLink); updateReplyLink();
-    const replyCell=element("div","reply-cell"); replyCell.append(replyTemplate,mail); tr.append(cell(replyCell));
-    tr.append(cell(actionButton("Izbriši", "reject", () => deleteContactMessage(item))));
-    setResponsiveCellLabels(tr, ["Pošiljalac", "Vrsta", "Tema", "Datum", "Poruka", "Prilog", "Status", "Odgovor", "Upravljanje"]);
-    body.append(tr);
-  }
+function renderContactMessages(){
+ const body=$("#contact-messages-body");if(!body)return;const rows=contactMessages,totalRows=contactTotal;
+ renderPagination($("#messages-pagination"),totalRows,contactPage,ADMIN_PAGE_SIZE,next=>{contactPage=next;loadContactPage().catch(showDashboardLoadError);});
+ body.replaceChildren();$("#contact-message-count").textContent=totalRows+" poruka";
+ if(!rows.length){const tr=document.createElement("tr"),td=cell("Nema poruka koje odgovaraju odabranim kriterijima.","empty-cell");td.colSpan=9;tr.append(td);body.append(tr);return;}
+ for(const item of rows){
+  const tr=document.createElement("tr"),sender=document.createElement("div");sender.append(element("span","primary-cell",item.name),element("span","secondary-cell",item.email));tr.append(cell(sender));
+  const category=document.createElement("div");category.append(element("span","primary-cell",item.category==="problem"?"Prijava problema":"Opća poruka"));if(item.problem_type)category.append(element("span","secondary-cell",item.problem_type));tr.append(cell(category),cell(item.subject),cell(formatDate(item.created_at,true)),cell(item.message,"contact-message-preview"));
+  const attachment=document.createElement("td");if(item.attachment_object_path){const b=actionButton("Pripremi link","",()=>createStorageLink(item.attachment_object_path,attachment,b,"Otvori prilog (5 min)"));attachment.append(b);}else attachment.append(element("span","secondary-cell","—"));tr.append(attachment);
+  const status=document.createElement("select");status.className="contact-status-select";status.setAttribute("aria-label","Status kontakt-poruke");
+  [["new","Nova"],["read","Pročitana"],["in_progress","U obradi"],["replied","Odgovoreno"],["resolved","Riješeno"],["rejected","Odbijeno"],["archived","Arhivirana"]].forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;status.append(option);});
+  status.value=item.status||"new";status.addEventListener("change",async()=>{const prev=item.status||"new",next=status.value;status.disabled=true;try{const {error}=await raceSupabase.from("contact_messages").update({status:next}).eq("id",item.id);if(error)throw error;item.status=next;await writeAuditLog("message_status","message",item.id,"Promijenjen status kontakt-poruke",{status:next,category:item.category||"general"});await loadDashboardSummary();renderStats();setMessage(dashboardMessage,"Status kontakt-poruke je ažuriran.","success");}catch(error){status.value=prev;setMessage(dashboardMessage,"Status poruke nije sačuvan: "+(error?.message||"greška u vezi"),"error");}finally{status.disabled=false;}});tr.append(cell(status));
+  const replyTemplate=element("select","reply-template-select");replyTemplate.setAttribute("aria-label","Predložak odgovora");const replyOptions=[["standard","Standardni odgovor"],["received","Potvrda prijema"],["details","Tražimo dodatne informacije"],["evidence","Dopuna dokaza aktivnosti"],["resolved","Problem je riješen"],["thanks","Zahvala za učešće"]];for(const [value,label] of replyOptions){const option=document.createElement("option");option.value=value;option.textContent=label;replyTemplate.append(option);}
+  const mail=element("a","proof-link","Odgovori e-mailom"),nl=String.fromCharCode(10),greeting="Poštovani/a "+item.name+",",signoff="Organizator Virtualne novogodišnje trke";
+  const bodies={standard:[greeting,"","Hvala na javljanju u vezi s događajem Virtualna novogodišnja trka.","","[Upiši odgovor ovdje]","","Srdačan pozdrav,",signoff].join(nl),received:[greeting,"","Potvrđujemo da smo zaprimili Vašu poruku. Organizator će je pregledati i javiti Vam se čim bude moguće.","","Hvala na strpljenju.","",signoff].join(nl),details:[greeting,"","Molimo Vas da nam pošaljete dodatne informacije kako bismo mogli provjeriti Vaš upit. Ako je potrebno, priložite screenshot ili drugi relevantan dokaz.","","Hvala na saradnji.","",signoff].join(nl),evidence:[greeting,"","Molimo Vas da dostavite jasniji dokaz aktivnosti na kojem se mogu provjeriti datum i ostvarena udaljenost. Aktivnost će ostati na čekanju dok se provjera ne završi.","","Hvala na razumijevanju.","",signoff].join(nl),resolved:[greeting,"","Prijavljeni problem je pregledan i riješen. Ako se poteškoća ponovi, slobodno nam se ponovo javite.","","Srdačan pozdrav,",signoff].join(nl),thanks:[greeting,"","Hvala Vam na učešću u Prvoj virtualnoj novogodišnjoj trci u Tuzli. Vaš trud i doprinos zajedničkom izazovu su nam važni.","","Srdačan pozdrav,",signoff].join(nl)};
+  const update=()=>{mail.href="mailto:"+encodeURIComponent(item.email)+"?subject="+encodeURIComponent("Re: "+item.subject)+"&body="+encodeURIComponent(bodies[replyTemplate.value]||bodies.standard);};replyTemplate.addEventListener("change",update);update();const reply=element("div","reply-cell");reply.append(replyTemplate,mail);tr.append(cell(reply),cell(actionButton("Izbriši","reject",()=>deleteContactMessage(item))));setResponsiveCellLabels(tr,["Pošiljalac","Vrsta","Tema","Datum","Poruka","Prilog","Status","Odgovor","Upravljanje"]);body.append(tr);
+ }
 }
+
 function exportParticipantsCsv() {
   const filteredParticipants = getFilteredParticipants();
   if (!filteredParticipants.length) {
