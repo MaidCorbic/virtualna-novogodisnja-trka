@@ -42,7 +42,7 @@ async function inspect(label, contextOptions) {
     eventStatus: document.querySelector("#event-status")?.dataset.status || "",
     clockDateInline: (() => { const time = document.querySelector("#tuzla-clock > time:first-child")?.getBoundingClientRect(); const date = document.querySelector("#tuzla-date")?.getBoundingClientRect(); return !!time && !!date && Math.abs((time.top + time.bottom) / 2 - (date.top + date.bottom) / 2) <= 4; })(),
     metadataAligned: (() => { const ids = ["tuzla-clock","tuzla-weather","event-status"]; const rects = ids.map(id => document.getElementById(id)?.getBoundingClientRect()); if (rects.some(r => !r)) return false; const centers = rects.map(r => r.top + r.height / 2); return Math.max(...centers) - Math.min(...centers) <= 4; })(),
-    compactMobileDate: (() => { const date = document.querySelector("#tuzla-date"); return window.innerWidth > 600 || /^\d{2}\.\s*\d{2}\.\s*\d{4}\.?$/.test(date?.textContent || ""); })(),
+    compactMobileDate: (() => { const date = document.querySelector("#tuzla-date"); return window.innerWidth > 600 || /^\d{1,2}\.\d{1,2}\.\d{4}\.?$/.test((date?.textContent || "").trim()); })(),
     styledFilePicker: (() => { const input = document.querySelector("#issue-report-form input[type=file]"); return !!input && !!getComputedStyle(input,"::file-selector-button").borderRadius; })()
   }));
   assert.ok(metrics.title.toLocaleLowerCase("bs").includes("virtualna novogodišnja trka"), `${label}: page title`);
