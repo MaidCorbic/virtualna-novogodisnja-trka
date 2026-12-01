@@ -1,0 +1,1607 @@
+/* ===== editorial-footer-polish.css ===== */
+/* Editorial paragraph system — winter navy, ice and restrained champagne accents. */
+main .section-heading > p,
+main .world-heading > p,
+main .contact-copy > p,
+main .partners-copy > p,
+main .stories-copy > p,
+main .organizer-copy > p {
+  max-width: 690px;
+  margin: 13px auto 0;
+  color: #586b80;
+  font: 450 clamp(13px, 1.15vw, 15px)/1.9 "Inter", Arial, sans-serif;
+  letter-spacing: .002em;
+  text-wrap: pretty;
+}
+main .section-heading > p::selection,
+main p::selection { color: #102541; background: #f0d79f; }
+main .section-lead {
+  max-width: 800px;
+  margin: 0 auto 18px;
+  color: #344d68;
+  font-size: clamp(15px, 1.35vw, 17px);
+  font-weight: 600;
+  line-height: 1.85;
+  text-wrap: pretty;
+}
+main .intro-copy > p:not(.section-lead) {
+  color: #5b6e82;
+  line-height: 1.95;
+  text-wrap: pretty;
+}
+main .update-card p,
+main .step-card p,
+main .activity-tile p,
+main .rule-card p,
+main .award-card p,
+main .faq-item p,
+main .date-row p,
+main .privacy-card p,
+main .event-result-card p,
+main .stories-placeholder p {
+  color: #607287;
+  font-size: 13px;
+  line-height: 1.82;
+  text-wrap: pretty;
+}
+main .section-heading > p::before {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 2px;
+  margin: 0 auto 13px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #c49a50, transparent);
+}
+html[data-theme="dark"] main .section-heading > p,
+html[data-theme="dark"] main .world-heading > p,
+html[data-theme="dark"] main .contact-copy > p,
+html[data-theme="dark"] main .partners-copy > p,
+html[data-theme="dark"] main .stories-copy > p,
+html[data-theme="dark"] main .organizer-copy > p,
+html[data-theme="dark"] main .intro-copy > p:not(.section-lead),
+html[data-theme="dark"] main .update-card p,
+html[data-theme="dark"] main .step-card p,
+html[data-theme="dark"] main .activity-tile p,
+html[data-theme="dark"] main .rule-card p,
+html[data-theme="dark"] main .award-card p,
+html[data-theme="dark"] main .faq-item p,
+html[data-theme="dark"] main .date-row p,
+html[data-theme="dark"] main .privacy-card p,
+html[data-theme="dark"] main .event-result-card p,
+html[data-theme="dark"] main .stories-placeholder p { color: #bdcada; }
+html[data-theme="dark"] main .section-lead { color: #d9e5f0; }
+
+/* Footer desktop structure and touch-first phone layout. */
+.site-footer .footer-main {
+  grid-template-columns: minmax(220px, 1.35fr) repeat(3, minmax(0, 1fr));
+  gap: clamp(22px, 3.3vw, 46px);
+}
+.site-footer nav.footer-column { min-width: 0; }
+.site-footer nav.footer-column a {
+  min-height: 32px !important;
+  line-height: 1.6 !important;
+  overflow-wrap: anywhere;
+}
+.site-footer .footer-winter-copy { max-width: 760px; margin-inline: auto; }
+.site-footer .footer-bottom { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+@media (max-width: 760px) {
+  .site-footer .footer-winter-scene {
+    height: clamp(300px, 82vw, 370px);
+    min-height: 300px;
+  }
+  .site-footer .footer-winter-copy { top: 8%; width: min(92%, 520px); }
+  .site-footer .footer-winter-copy h2 {
+    max-width: 430px;
+    font-size: clamp(27px, 7.2vw, 39px);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  .site-footer .footer-winter-kicker { font-size: 8px; letter-spacing: .13em; }
+  .site-footer .footer-sled-replay { min-height: 42px; }
+  .site-footer .footer-main {
+    width: calc(100% - 36px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 16px;
+    padding: 32px 0 25px;
+  }
+  .site-footer .footer-brand-block {
+    grid-column: 1 / -1;
+    max-width: none;
+    padding: 0 0 22px;
+    border-bottom: 1px solid rgba(197,218,237,.17);
+  }
+  .site-footer .footer-brand-block > p { max-width: 460px; }
+  .site-footer nav.footer-column {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 7px !important;
+    padding: 0 !important;
+  }
+  .site-footer nav.footer-column[aria-label="Informacije"] {
+    grid-column: 1 / -1;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px 12px !important;
+  }
+  .site-footer nav.footer-column h3 {
+    grid-column: 1 / -1;
+    margin-bottom: 5px;
+  }
+  .site-footer nav.footer-column a,
+  .site-footer nav.footer-column a:not(.nav-cta):not(.nav-admin) {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 40px !important;
+    padding: 8px 9px !important;
+    border: 1px solid rgba(178,202,224,.12) !important;
+    border-radius: 9px !important;
+    background: rgba(255,255,255,.035) !important;
+    color: #d0deeb !important;
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+  }
+  .site-footer nav.footer-column a::before { display: none !important; }
+  .site-footer nav.footer-column a:active {
+    border-color: rgba(232,196,119,.55) !important;
+    background: rgba(232,196,119,.09) !important;
+  }
+  .site-footer .footer-bottom {
+    width: calc(100% - 36px) !important;
+    padding: 15px 0 max(20px, env(safe-area-inset-bottom)) !important;
+  }
+}
+@media (max-width: 390px) {
+  .site-footer .footer-main { width: calc(100% - 30px); column-gap: 11px; }
+  .site-footer nav.footer-column a,
+  .site-footer nav.footer-column a:not(.nav-cta):not(.nav-admin) {
+    padding-inline: 7px !important;
+    font-size: 10px !important;
+  }
+  .site-footer .footer-winter-copy h2 { font-size: clamp(25px, 7.1vw, 30px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-footer nav.footer-column a { transition: none !important; }
+}
+
+/* ===== leaderboard.css ===== */
+.public-leaderboard{margin:2.5rem auto 0;max-width:1040px;padding:clamp(1.1rem,3vw,2rem);border:1px solid rgba(148,190,225,.22);border-radius:22px;background:linear-gradient(145deg,rgba(13,35,61,.96),rgba(18,48,78,.92));color:#f4f8ff;box-shadow:0 18px 50px rgba(3,17,35,.16)}
+.leaderboard-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1.25rem}.leaderboard-heading h3{margin:.35rem 0;font-family:inherit;font-size:clamp(1.35rem,3vw,1.9rem);color:#fff}.leaderboard-heading p{max-width:650px;margin:0;color:#c6d5e7;line-height:1.6}.leaderboard-state{flex:0 0 auto;padding:.45rem .75rem;border:1px solid rgba(234,195,117,.5);border-radius:99px;color:#f2d18c;font-size:.78rem;font-weight:700}.leaderboard-status{min-height:1.5rem;color:#c6d5e7;font-size:.9rem}.leaderboard-table-wrap{overflow-x:auto;border:1px solid rgba(185,210,235,.18);border-radius:14px}.leaderboard-table{width:100%;border-collapse:collapse;min-width:560px;text-align:left}.leaderboard-table th,.leaderboard-table td{padding:.9rem 1rem;border-bottom:1px solid rgba(185,210,235,.14)}.leaderboard-table th{background:rgba(255,255,255,.06);color:#d7e5f4;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase}.leaderboard-table td{color:#f6f8fc;font-variant-numeric:tabular-nums}.leaderboard-table tbody tr:last-child td{border-bottom:0}.leaderboard-table tbody tr:nth-child(odd){background:rgba(255,255,255,.025)}.leaderboard-rank{width:4rem;color:#f2d18c!important;font-weight:800}.leaderboard-distance{font-weight:800;white-space:nowrap}.leaderboard-footnote{margin:1rem 0 0;color:#b7c9dc;font-size:.82rem;line-height:1.6}@media(max-width:650px){.leaderboard-heading{display:block}.leaderboard-state{display:inline-block;margin-top:.9rem}.public-leaderboard{border-radius:16px}}
+
+
+/* ===== theme-system.css ===== */
+/* Cohesive theme picker and palette system. */
+.nav-tools { position: relative; }
+.theme-toggle[aria-expanded="true"] { border-color: #e8c477; box-shadow: 0 0 0 3px rgba(232,196,119,.12); }
+.theme-menu {
+  position: absolute;
+  z-index: 250;
+  top: calc(100% + 10px);
+  right: 0;
+  display: grid;
+  width: min(250px, calc(100vw - 34px));
+  gap: 5px;
+  padding: 9px;
+  border: 1px solid rgba(153,174,196,.35);
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 18px 48px rgba(7,22,40,.24);
+}
+.theme-menu[hidden] { display: none !important; }
+.theme-menu-option {
+  display: grid;
+  grid-template-columns: 22px 1fr 18px;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #20364d;
+  background: transparent;
+  text-align: left;
+  font: 700 12px/1.3 Inter,sans-serif;
+  cursor: pointer;
+}
+.theme-menu-option:hover,
+.theme-menu-option[aria-pressed="true"] { border-color: rgba(183,139,62,.28); background: #f5f7fa; }
+.theme-menu-option[aria-pressed="true"] { color: #8b652b; }
+.theme-menu-swatch { width: 19px; height: 19px; border: 1px solid rgba(20,40,60,.16); border-radius: 50%; }
+.theme-menu-swatch-light { background: linear-gradient(135deg,#fff 0 50%,#dce6ef 50%); }
+.theme-menu-swatch-dark { background: linear-gradient(135deg,#14243a 0 50%,#e8c477 50%); }
+
+
+
+
+
+
+.theme-menu-check { color: #9a712f; font-size: 14px; font-weight: 900; text-align: center; }
+.site-meta-bar { min-height: 35px; }
+.site-meta-clock, .site-meta-weather { gap: 0 !important; }
+.site-meta-clock-icon, .site-meta-weather-icon { display: none !important; }
+
+/* Shared dark foundation, including sections that previously retained pale surfaces. */
+html[data-theme="dark"] body { color: #dce6f1; background: #0c1929; }
+html[data-theme="dark"] .site-meta-bar { color: #c2d0df; background: #0b1726; border-color: #263a50; }
+html[data-theme="dark"] .site-header { background: #101f32; border-color: #2b4057; }
+html[data-theme="dark"] .brand-copy strong,
+html[data-theme="dark"] nav a:not(.nav-cta):not(.nav-admin) { color: #dce6f1; }
+html[data-theme="dark"] nav a:not(.nav-cta):not(.nav-admin):hover { color: #f0d28e; }
+html[data-theme="dark"] .theme-menu { border-color: #354c65; background: #14263b; }
+html[data-theme="dark"] .theme-menu-option { color: #dce7f2; }
+html[data-theme="dark"] .theme-menu-option:hover,
+html[data-theme="dark"] .theme-menu-option[aria-pressed="true"] { background: #20364d; border-color: #455d75; color: #f0d28e; }
+html[data-theme="dark"] .quick-facts,
+html[data-theme="dark"] .step-card,
+html[data-theme="dark"] .activity-tile,
+html[data-theme="dark"] .rule-card,
+html[data-theme="dark"] .faq-item,
+html[data-theme="dark"] .date-row,
+html[data-theme="dark"] .privacy-card,
+html[data-theme="dark"] .event-result-card,
+html[data-theme="dark"] .stories-placeholder,
+html[data-theme="dark"] .partner-card,
+html[data-theme="dark"] .update-card,
+html[data-theme="dark"] .status-legend-grid article {
+  color: #dce6f1;
+  border-color: #30465f;
+  background: #15283d;
+}
+html[data-theme="dark"] .steps-section,
+html[data-theme="dark"] .privacy-section,
+html[data-theme="dark"] .updates-section,
+html[data-theme="dark"] .event-results-section,
+html[data-theme="dark"] .dates-section,
+html[data-theme="dark"] .faq-section {
+  background-color: #0e1d2e;
+}
+html[data-theme="dark"] .quick-facts .fact-item { border-color: #30465f; }
+html[data-theme="dark"] .fact-item strong,
+html[data-theme="dark"] .step-card h3,
+html[data-theme="dark"] .activity-tile h3,
+html[data-theme="dark"] .rule-card h3,
+html[data-theme="dark"] .faq-item h3,
+html[data-theme="dark"] .date-row h3,
+html[data-theme="dark"] .privacy-card h3,
+html[data-theme="dark"] .event-result-card h3,
+html[data-theme="dark"] .update-card h3 { color: #e2ecf6; }
+html[data-theme="dark"] .fact-item small,
+html[data-theme="dark"] .step-card p,
+html[data-theme="dark"] .activity-tile p,
+html[data-theme="dark"] .rule-card p,
+html[data-theme="dark"] .faq-item p,
+html[data-theme="dark"] .date-row p,
+html[data-theme="dark"] .privacy-card p,
+html[data-theme="dark"] .event-result-card p,
+html[data-theme="dark"] .update-card p { color: #b6c5d5; }
+html[data-theme="dark"] .section-heading h2,
+html[data-theme="dark"] .section-heading p,
+html[data-theme="dark"] .section-lead { color: #dce7f2; }
+html[data-theme="dark"] .section-heading p { color: #b7c6d6; }
+html[data-theme="dark"] .registration-card,
+html[data-theme="dark"] .participant-status-card,
+html[data-theme="dark"] .activity-submit-card,
+html[data-theme="dark"] .contact-form-card {
+  color: #dce6f1;
+  border-color: #30465f;
+  background: #14263b;
+}
+html[data-theme="dark"] .registration-field input,
+html[data-theme="dark"] .registration-field select,
+html[data-theme="dark"] .registration-field textarea,
+html[data-theme="dark"] .contact-field input,
+html[data-theme="dark"] .contact-field textarea {
+  color: #edf4fb;
+  border-color: #40566f;
+  background: #0e1e30;
+}
+html[data-theme="dark"] .registration-field > span,
+html[data-theme="dark"] .contact-field > span,
+html[data-theme="dark"] .registration-check,
+html[data-theme="dark"] .contact-consent { color: #c3d0dd; }
+html[data-theme="dark"] .contact-copy > p { color: #bdcada; }
+html[data-theme="dark"] .privacy-note,
+html[data-theme="dark"] .status-privacy-note { color: #aebfd0; }
+html[data-theme="dark"] .site-footer { background: #091522; }
+html[data-theme="dark"] .footer-main { border-color: #263a50; }
+html[data-theme="dark"] .back-to-top { border-color: #536b82; background: #1b3047; color: #f0d28e; }
+@media(max-width:760px) {
+  .theme-menu { top: calc(100% + 7px); right: 0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .theme-menu-option { transition: none; }
+}
+
+
+/* Complete dark-surface coverage for the remaining long-form sections and forms. */
+html[data-theme="dark"] .activities-section,
+html[data-theme="dark"] .rules-section,
+html[data-theme="dark"] .dates-section,
+html[data-theme="dark"] .faq-section,
+html[data-theme="dark"] .event-results-section,
+html[data-theme="dark"] .contact-section,
+html[data-theme="dark"] .privacy-section,
+html[data-theme="dark"] .register-section {
+  background-color: #0e1d2e;
+}
+html[data-theme="dark"] .rules-group,
+html[data-theme="dark"] .activity-review-guide,
+html[data-theme="dark"] .participant-status-legend,
+html[data-theme="dark"] .public-leaderboard,
+html[data-theme="dark"] .participant-panel,
+html[data-theme="dark"] .contact-form-card,
+html[data-theme="dark"] .privacy-card {
+  color: #dce6f1;
+  border-color: #30465f;
+  background: #14263b;
+}
+html[data-theme="dark"] .rules-group h3,
+html[data-theme="dark"] .activity-review-guide h3,
+html[data-theme="dark"] .participant-status-legend h3,
+html[data-theme="dark"] .contact-copy h2,
+html[data-theme="dark"] .privacy-section h2,
+html[data-theme="dark"] .register-section h2 {
+  color: #e2ecf6;
+}
+html[data-theme="dark"] .rules-group p,
+html[data-theme="dark"] .activity-review-guide p,
+html[data-theme="dark"] .participant-status-legend p,
+html[data-theme="dark"] .privacy-section p {
+  color: #b6c5d5;
+}
+html[data-theme="dark"] .activity-review-steps article,
+html[data-theme="dark"] .status-legend-grid article,
+html[data-theme="dark"] .participant-status-metric {
+  border-color: #30465f;
+  background: #192d43;
+  color: #dce6f1;
+}
+html[data-theme="dark"] .activity-review-steps strong,
+html[data-theme="dark"] .status-legend-grid strong,
+html[data-theme="dark"] .participant-status-metric strong {
+  color: #e2ecf6;
+}
+html[data-theme="dark"] .contact-direct {
+  border-color: #354c65;
+  background: #172b41;
+}
+html[data-theme="dark"] .contact-direct strong { color: #dceafb; }
+html[data-theme="dark"] .registration-form-status,
+html[data-theme="dark"] .activity-distance-help,
+html[data-theme="dark"] .participant-status-note { color: #b6c5d5; }
+
+
+/* Desktop header: let the navigation breathe instead of compressing the brand and links. */
+@media (min-width: 701px) {
+  .site-header {
+    height: auto;
+    min-height: 82px;
+  }
+  .site-header .header-inner {
+    height: auto;
+    min-height: 82px;
+    padding-block: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+  }
+  .site-header .brand {
+    flex: 0 0 auto;
+    min-width: 150px;
+  }
+  .site-header nav {
+    display: flex;
+    flex: 1 1 760px;
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 5px 12px;
+    overflow: visible;
+  }
+  .site-header nav > a {
+    padding: 6px 7px;
+    font-size: 11px;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .site-header nav > a.nav-cta {
+    padding: 9px 13px;
+  }
+  .site-header .nav-tools {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .site-header .nav-tools > button,
+  .site-header .language-picker {
+    flex: 0 0 auto;
+  }
+}
+
+/* The header follows the selected palette instead of remaining blue in every theme. */
+html[data-theme="dark"] .site-header {
+  background: #20252d;
+  border-color: #3b424d;
+  box-shadow: 0 5px 22px rgba(0,0,0,.18);
+}
+html[data-theme="dark"] .site-header nav a:not(.nav-cta):not(.nav-admin) { color: #e3e7ed; }
+html[data-theme="dark"] .site-header .nav-tools button,
+html[data-theme="dark"] .site-header .language-picker select {
+  color: #e3e7ed;
+  background: #2b323c;
+  border-color: #4a5562;
+}
+
+/* Participant hub — centered, balanced desktop composition. Mobile layout is intentionally untouched. */
+@media (min-width: 851px) {
+  .participant-zone {
+    align-items: center !important;
+    gap: 30px !important;
+  }
+  .participant-zone-heading {
+    width: min(100%, 820px);
+    margin: 0 auto 4px;
+    text-align: center;
+  }
+  .participant-zone-heading .section-kicker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--gold, #b68a3e);
+  }
+  .participant-zone-heading .section-kicker::before,
+  .participant-zone-heading .section-kicker::after {
+    content: "";
+    width: 34px;
+    height: 1px;
+    background: currentColor;
+    opacity: .55;
+  }
+  .participant-zone-heading h2 { margin: 13px 0 14px; }
+  .participant-zone-heading > p { max-width: 650px; margin-inline: auto; }
+  .participant-quick-nav {
+    width: min(100%, 1080px);
+    margin: 0 auto 14px;
+    gap: 18px;
+    align-items: stretch;
+  }
+  .participant-action {
+    min-height: 238px;
+    padding: 25px 22px 22px;
+    align-items: center;
+    text-align: center;
+    border-radius: 17px;
+    box-shadow: 0 12px 34px rgba(12,31,54,.07);
+  }
+  .participant-action-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 29px;
+    padding: 6px 12px;
+    border: 1px solid color-mix(in srgb, var(--action) 26%, transparent);
+    border-radius: 999px;
+    background: var(--action-soft);
+    letter-spacing: .11em;
+  }
+  .participant-action > strong { margin-top: 8px; font-size: 21px; }
+  .participant-action-description { max-width: 245px; margin-inline: auto; }
+  .participant-action-cta {
+    justify-content: center;
+    margin-top: auto;
+    padding: 11px 17px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .participant-action { transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease; }
+  .participant-action:hover { transform: translateY(-5px); box-shadow: 0 20px 42px rgba(12,31,54,.13); }
+}
+
+
+
+/* Desktop navigation: one clean row. All mobile navigation styles remain unchanged. */
+@media (min-width:701px){
+ .site-header{height:auto!important;min-height:74px}
+ .site-header .header-inner{display:flex!important;height:auto!important;min-height:74px;flex-flow:row nowrap!important;align-items:center;justify-content:space-between;gap:10px;padding-block:7px}
+ .site-header .brand{flex:0 0 126px;min-width:0;gap:8px}
+ .site-header .brand-logo{width:38px;height:38px;flex:0 0 38px}
+ .site-header .brand-copy strong{font-size:10px;letter-spacing:.15em}
+ .site-header .brand-copy small{font-size:8px;letter-spacing:.11em}
+ .site-header .menu-toggle{display:none!important}
+ #glavna-navigacija{display:flex!important;position:static!important;inset:auto!important;flex:1 1 auto;width:auto!important;max-width:none!important;min-width:0;flex-flow:row nowrap!important;align-items:center;justify-content:flex-end;gap:clamp(3px,.55vw,8px);padding:0!important;margin:0;overflow:visible;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important}
+ #glavna-navigacija>a{flex:0 0 auto;padding:6px clamp(3px,.38vw,6px);font-size:clamp(9px,.78vw,11px);line-height:1.15;white-space:nowrap;text-align:center}
+ #glavna-navigacija>.nav-workflow{display:none!important}
+ #glavna-navigacija>.nav-cta{min-height:33px;padding:7px 9px;border-radius:7px;font-size:10px}
+ #glavna-navigacija>.nav-admin{font-size:9px}
+ #glavna-navigacija .nav-tools{display:flex!important;flex:0 0 auto;flex-flow:row nowrap;align-items:center;justify-content:flex-end;gap:4px;margin:0 0 0 2px;padding:0;border:0}
+ #glavna-navigacija .nav-tools>button{display:inline-flex;flex:0 0 31px;width:31px;min-width:31px;height:33px;min-height:33px;align-items:center;justify-content:center;gap:0;padding:0;border-radius:7px}
+ #glavna-navigacija .snow-toggle-icon,#glavna-navigacija .music-toggle-icon,#glavna-navigacija .theme-icon{margin:0;font-size:15px}
+ #glavna-navigacija #snow-toggle-label,#glavna-navigacija #music-toggle-label,#glavna-navigacija .theme-label{display:none!important}
+ #glavna-navigacija .language-picker{flex:0 0 auto;margin:0}
+ #glavna-navigacija .language-picker select{width:54px;min-width:54px;height:33px;min-height:33px;padding:0 4px;border-radius:7px;font-size:10px}
+ #glavna-navigacija .theme-menu{top:calc(100% + 9px);right:0}
+}
+@media (min-width:701px) and (max-width:900px){
+ .site-header .header-inner{gap:6px}
+ .site-header .brand{flex-basis:108px;gap:6px}
+ .site-header .brand-logo{width:34px;height:34px;flex-basis:34px}
+ #glavna-navigacija{gap:2px}
+ #glavna-navigacija>a{padding-inline:2px;font-size:9px}
+ #glavna-navigacija .nav-tools{gap:2px}
+ #glavna-navigacija .nav-tools>button{flex-basis:27px;width:27px;min-width:27px}
+ #glavna-navigacija .language-picker select{width:46px;min-width:46px}
+}
+
+
+/* ==========================================================
+   COMPLETE DESKTOP THEME COVERAGE
+   Every page section and nested surface follows the selected
+   palette. Deliberately scoped above 700px: phone styles stay
+   exactly as they were.
+   ========================================================== */
+@media (min-width: 701px) {
+  html[data-palette="light"] {
+    --page-surface: #f2f5f9;
+    --section-surface: #f7f9fc;
+    --section-alt: #edf2f7;
+    --panel-surface: #ffffff;
+    --panel-subtle: #f5f8fb;
+    --panel-deep: #e9eff5;
+    --theme-ink: #1b2d43;
+    --theme-muted: #53677d;
+    --theme-border: #d8e2ec;
+    --theme-accent: #b88a43;
+    --theme-link: #28577f;
+  }
+  html[data-palette="dark"] {
+    --page-surface: #0b1726;
+    --section-surface: #0e1d2e;
+    --section-alt: #102238;
+    --panel-surface: #14263b;
+    --panel-subtle: #192d43;
+    --panel-deep: #20364d;
+    --theme-ink: #e4edf6;
+    --theme-muted: #b6c5d5;
+    --theme-border: #30465f;
+    --theme-accent: #e8c477;
+    --theme-link: #a9cbed;
+  }
+
+  html[data-palette] body { color: var(--theme-ink); background-color: var(--page-surface); }
+  html[data-palette] main > section:not(.hero) {
+    color: var(--theme-ink);
+    background-color: var(--section-surface) !important;
+    border-color: var(--theme-border);
+  }
+  html[data-palette] main > section:nth-of-type(even):not(.hero) {
+    background-color: var(--section-alt) !important;
+  }
+  html[data-palette] .new-year-countdown__panel,
+  html[data-palette] .countdown-shell,
+  html[data-palette] .quick-facts,
+  html[data-palette] .rules-group,
+  html[data-palette] .activity-review-guide,
+  html[data-palette] .participant-status-legend,
+  html[data-palette] .public-leaderboard,
+  html[data-palette] .participant-panel,
+  html[data-palette] .participant-zone-heading,
+  html[data-palette] .registration-card,
+  html[data-palette] .participant-status-card,
+  html[data-palette] .activity-submit-card,
+  html[data-palette] .contact-form-card,
+  html[data-palette] .contact-direct,
+  html[data-palette] .privacy-card,
+  html[data-palette] .stories-placeholder,
+  html[data-palette] .partner-card,
+  html[data-palette] .event-result-card,
+  html[data-palette] .update-card,
+  html[data-palette] .step-card,
+  html[data-palette] .activity-tile,
+  html[data-palette] .rule-card,
+  html[data-palette] .award-card,
+  html[data-palette] .faq-item,
+  html[data-palette] .date-row,
+  html[data-palette] .participant-action,
+  html[data-palette] .status-legend-grid article,
+  html[data-palette] .activity-review-steps article,
+  html[data-palette] .participant-status-metric {
+    color: var(--theme-ink) !important;
+    background-color: var(--panel-surface) !important;
+    border-color: var(--theme-border) !important;
+  }
+  html[data-palette] .quick-facts .fact-item,
+  html[data-palette] .participant-action-number,
+  html[data-palette] .countdown-unit,
+  html[data-palette] .new-year-countdown__unit,
+  html[data-palette] .participant-status-metric,
+  html[data-palette] .status-legend-grid article,
+  html[data-palette] .activity-review-steps article {
+    background-color: var(--panel-subtle) !important;
+    border-color: var(--theme-border) !important;
+  }
+  html[data-palette] .registration-field input,
+  html[data-palette] .registration-field select,
+  html[data-palette] .registration-field textarea,
+  html[data-palette] .contact-field input,
+  html[data-palette] .contact-field textarea,
+  html[data-palette] .activity-submit-form input,
+  html[data-palette] .activity-submit-form select,
+  html[data-palette] .activity-submit-form textarea,
+  html[data-palette] .language-picker select {
+    color: var(--theme-ink) !important;
+    background-color: var(--panel-subtle) !important;
+    border-color: var(--theme-border) !important;
+  }
+  html[data-palette] .section-heading h2,
+  html[data-palette] .section-heading h2 *,
+  html[data-palette] .section-heading p,
+  html[data-palette] .section-lead,
+  html[data-palette] .countdown-intro h2,
+  html[data-palette] .countdown-intro p,
+  html[data-palette] .registration-card h2,
+  html[data-palette] .registration-card h3,
+  html[data-palette] .participant-status-card h2,
+  html[data-palette] .activity-submit-card h2,
+  html[data-palette] .contact-copy h2,
+  html[data-palette] .contact-copy > p,
+  html[data-palette] .privacy-section h2,
+  html[data-palette] .privacy-section p,
+  html[data-palette] .step-card h3,
+  html[data-palette] .activity-tile h3,
+  html[data-palette] .rule-card h3,
+  html[data-palette] .award-card h3,
+  html[data-palette] .faq-item h3,
+  html[data-palette] .date-row h3,
+  html[data-palette] .event-result-card h3,
+  html[data-palette] .update-card h3,
+  html[data-palette] .participant-action > strong {
+    color: var(--theme-ink) !important;
+  }
+  html[data-palette] .step-card p,
+  html[data-palette] .activity-tile p,
+  html[data-palette] .rule-card p,
+  html[data-palette] .award-card p,
+  html[data-palette] .faq-item p,
+  html[data-palette] .date-row p,
+  html[data-palette] .event-result-card p,
+  html[data-palette] .update-card p,
+  html[data-palette] .fact-item small,
+  html[data-palette] .registration-check,
+  html[data-palette] .registration-form-status,
+  html[data-palette] .participant-status-note,
+  html[data-palette] .activity-distance-help,
+  html[data-palette] .contact-consent,
+  html[data-palette] .contact-assurance,
+  html[data-palette] .privacy-note,
+  html[data-palette] .status-privacy-note {
+    color: var(--theme-muted) !important;
+  }
+  html[data-palette] main a:not(.button):not(.nav-cta),
+  html[data-palette] .stories-link,
+  html[data-palette] .contact-direct a {
+    color: var(--theme-link);
+  }
+  html[data-palette] .section-kicker,
+  html[data-palette] .award-label,
+  html[data-palette] .participant-zone-heading .section-kicker {
+    color: var(--theme-accent);
+  }
+  html[data-palette] .site-footer,
+  html[data-palette] .footer-main,
+  html[data-palette] .footer-winter-scene {
+    color: var(--theme-ink);
+    background-color: var(--page-surface) !important;
+    border-color: var(--theme-border);
+  }
+  html[data-palette] .theme-menu {
+    color: var(--theme-ink);
+    background-color: var(--panel-surface);
+    border-color: var(--theme-border);
+  }
+  html[data-palette] .theme-menu-option { color: var(--theme-ink); }
+  html[data-palette] .theme-menu-option:hover,
+  html[data-palette] .theme-menu-option[aria-pressed="true"] {
+    color: var(--theme-ink);
+    background-color: var(--panel-subtle);
+    border-color: var(--theme-border);
+  }
+  html[data-palette] .ny-progress { background-color: var(--panel-deep); }
+  html[data-palette] .registration-field input::placeholder,
+  html[data-palette] .registration-field textarea::placeholder,
+  html[data-palette] .contact-field input::placeholder,
+  html[data-palette] .contact-field textarea::placeholder {
+    color: var(--theme-muted);
+    opacity: .85;
+  }
+  html[data-palette] .registration-field input:focus,
+  html[data-palette] .registration-field select:focus,
+  html[data-palette] .registration-field textarea:focus,
+  html[data-palette] .contact-field input:focus,
+  html[data-palette] .contact-field textarea:focus {
+    outline-color: var(--theme-accent);
+    border-color: var(--theme-accent) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-accent) 22%, transparent);
+  }
+
+  /* Keep the photographic hero intact, but tint its overlay to match the palette. */
+  html[data-palette="light"] .hero-shade { background: linear-gradient(90deg,rgba(7,22,40,.88),rgba(7,22,40,.62) 52%,rgba(7,22,40,.2)); }
+  html[data-palette="dark"] .hero-shade { background: linear-gradient(90deg,rgba(5,14,26,.96),rgba(8,24,42,.78) 52%,rgba(8,24,42,.32)); }
+}
+
+
+/* ==========================================================
+   THEME REFINEMENT — desktop/tablet only
+   Fixes the light palette's inherited dark section styles,
+   unifies every nested surface, and removes boxed heading icons.
+   ========================================================== */
+@media (min-width: 701px) {
+  /* One consistent palette token set per choice. */
+  html[data-palette="light"] {
+    --page-surface: #f5f7fa;
+    --section-surface: #f3f6fa;
+    --section-alt: #edf2f7;
+    --panel-surface: #ffffff;
+    --panel-subtle: #f7f9fc;
+    --panel-deep: #e8eef5;
+    --theme-ink: #182b42;
+    --theme-muted: #5b6c80;
+    --theme-border: #dce4ed;
+    --theme-accent: #a77c38;
+    --theme-link: #28577f;
+    --theme-shadow: 0 12px 32px rgba(17,39,64,.07);
+  }
+  html[data-palette="dark"] {
+    --page-surface: #0b1726;
+    --section-surface: #101f31;
+    --section-alt: #0d1b2c;
+    --panel-surface: #16283d;
+    --panel-subtle: #1b3047;
+    --panel-deep: #233a53;
+    --theme-ink: #e8eef6;
+    --theme-muted: #b8c6d6;
+    --theme-border: #344a62;
+    --theme-accent: #e8c477;
+    --theme-link: #b4d3f2;
+    --theme-shadow: 0 14px 34px rgba(0,0,0,.2);
+  }
+
+  html[data-palette] body,
+  html[data-palette] main {
+    color: var(--theme-ink);
+    background: var(--page-surface) !important;
+  }
+  html[data-palette] main > section:nth-of-type(n):not(.hero) {
+    color: var(--theme-ink) !important;
+    background: var(--section-surface) !important;
+    border-color: var(--theme-border);
+  }
+  html[data-palette] .site-meta-bar,
+  html[data-palette] .site-header,
+  html[data-palette] .site-footer,
+  html[data-palette] .footer-main,
+  html[data-palette] .footer-winter-scene {
+    color: var(--theme-ink) !important;
+    background: var(--page-surface) !important;
+    border-color: var(--theme-border) !important;
+  }
+  html[data-palette] .site-header nav a:not(.nav-cta):not(.nav-admin),
+  html[data-palette] .site-meta-bar,
+  html[data-palette] .brand-copy strong {
+    color: var(--theme-ink);
+  }
+  html[data-palette] .site-header .nav-tools button,
+  html[data-palette] .site-header .language-picker select {
+    color: var(--theme-ink) !important;
+    background: var(--panel-surface) !important;
+    border-color: var(--theme-border) !important;
+  }
+
+  /* Light palette explicitly resets legacy dark navy sections. */
+  html[data-palette="light"] .rules-section,
+  html[data-palette="light"] .register-panel,
+  html[data-palette="light"] .public-leaderboard,
+  html[data-palette="light"] .leaderboard-table-wrap {
+    color: var(--theme-ink) !important;
+    background: var(--section-alt) !important;
+    border-color: var(--theme-border) !important;
+  }
+  html[data-palette="light"] .rules-section .section-heading h2,
+  html[data-palette="light"] .register-panel h2,
+  html[data-palette="light"] .leaderboard-heading h3 {
+    color: var(--theme-ink) !important;
+  }
+  html[data-palette="light"] .rules-section .section-heading p,
+  html[data-palette="light"] .register-panel > p,
+  html[data-palette="light"] .leaderboard-heading p,
+  html[data-palette="light"] .leaderboard-status,
+  html[data-palette="light"] .leaderboard-footnote {
+    color: var(--theme-muted) !important;
+  }
+  html[data-palette="light"] .rule-card,
+  html[data-palette="light"] .leaderboard-table th,
+  html[data-palette="light"] .leaderboard-table td {
+    color: var(--theme-ink) !important;
+    background: var(--panel-surface) !important;
+    border-color: var(--theme-border) !important;
+  }
+  html[data-palette="light"] .leaderboard-state {
+    color: #805d25 !important;
+    background: #fbf4e5 !important;
+    border-color: #e7d4ad !important;
+  }
+
+  /* All themes: same treatment for cards, subcards, forms and data tables. */
+  html[data-palette] .quick-facts,
+  html[data-palette] .step-card,
+  html[data-palette] .activity-tile,
+  html[data-palette] .rule-card,
+  html[data-palette] .faq-item,
+  html[data-palette] .date-row,
+  html[data-palette] .privacy-card,
+  html[data-palette] .event-result-card,
+  html[data-palette] .stories-placeholder,
+  html[data-palette] .partner-card,
+  html[data-palette] .update-card,
+  html[data-palette] .status-legend-grid article,
+  html[data-palette] .rules-group,
+  html[data-palette] .activity-review-guide,
+  html[data-palette] .participant-status-legend,
+  html[data-palette] .public-leaderboard,
+  html[data-palette] .registration-card,
+  html[data-palette] .participant-status-card,
+  html[data-palette] .activity-submit-card,
+  html[data-palette] .contact-form-card,
+  html[data-palette] .contact-direct,
+  html[data-palette] .participant-action,
+  html[data-palette] .award-card,
+  html[data-palette] .countdown-shell,
+  html[data-palette] .countdown-unit,
+  html[data-palette] .new-year-countdown__unit {
+    color: var(--theme-ink) !important;
+    background: var(--panel-surface) !important;
+    border-color: var(--theme-border) !important;
+    box-shadow: var(--theme-shadow);
+  }
+  html[data-palette] .fact-item,
+  html[data-palette] .activity-review-steps article,
+  html[data-palette] .status-legend-grid article,
+  html[data-palette] .participant-status-metric,
+  html[data-palette] .participant-action-number,
+  html[data-palette] .challenge-late-period,
+  html[data-palette] .challenge-distance-panel {
+    color: var(--theme-ink) !important;
+    background: var(--panel-subtle) !important;
+    border-color: var(--theme-border) !important;
+  }
+  html[data-palette] .registration-field input,
+  html[data-palette] .registration-field select,
+  html[data-palette] .registration-field textarea,
+  html[data-palette] .contact-field input,
+  html[data-palette] .contact-field textarea,
+  html[data-palette] .activity-submit-form input,
+  html[data-palette] .activity-submit-form select,
+  html[data-palette] .activity-submit-form textarea {
+    color: var(--theme-ink) !important;
+    background: var(--panel-subtle) !important;
+    border-color: var(--theme-border) !important;
+  }
+  html[data-palette] .section-heading h2,
+  html[data-palette] .section-heading h2 *,
+  html[data-palette] .intro-copy h2,
+  html[data-palette] .dates-intro h2,
+  html[data-palette] .countdown-intro h2,
+  html[data-palette] .registration-card h2,
+  html[data-palette] .registration-card h3,
+  html[data-palette] .participant-status-card h2,
+  html[data-palette] .activity-submit-card h2,
+  html[data-palette] .contact-copy h2,
+  html[data-palette] .privacy-section h2,
+  html[data-palette] .step-card h3,
+  html[data-palette] .activity-tile strong,
+  html[data-palette] .rule-card h3,
+  html[data-palette] .faq-item h3,
+  html[data-palette] .date-row h3,
+  html[data-palette] .award-copy h3,
+  html[data-palette] .event-result-card h3,
+  html[data-palette] .update-card h3,
+  html[data-palette] .leaderboard-heading h3 {
+    color: var(--theme-ink) !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  html[data-palette] .section-heading p,
+  html[data-palette] .section-lead,
+  html[data-palette] .intro-copy > p,
+  html[data-palette] .countdown-intro p,
+  html[data-palette] .step-card p,
+  html[data-palette] .activity-tile p,
+  html[data-palette] .rule-card p,
+  html[data-palette] .faq-item p,
+  html[data-palette] .date-row p,
+  html[data-palette] .award-copy p,
+  html[data-palette] .event-result-card p,
+  html[data-palette] .update-card p,
+  html[data-palette] .contact-copy > p,
+  html[data-palette] .privacy-section p,
+  html[data-palette] .registration-check,
+  html[data-palette] .registration-form-status,
+  html[data-palette] .participant-status-note,
+  html[data-palette] .activity-distance-help,
+  html[data-palette] .leaderboard-heading p,
+  html[data-palette] .leaderboard-status,
+  html[data-palette] .leaderboard-footnote {
+    color: var(--theme-muted) !important;
+  }
+  html[data-palette] .section-kicker,
+  html[data-palette] .award-label,
+  html[data-palette] .leaderboard-rank {
+    color: var(--theme-accent) !important;
+  }
+  html[data-palette] .leaderboard-table th,
+  html[data-palette] .leaderboard-table td,
+  html[data-palette] .leaderboard-table-wrap {
+    color: var(--theme-ink) !important;
+    background: var(--panel-subtle) !important;
+    border-color: var(--theme-border) !important;
+  }
+  html[data-palette] .leaderboard-table tbody tr:nth-child(odd) {
+    background: var(--panel-surface) !important;
+  }
+  html[data-palette] .theme-menu,
+  html[data-palette] .theme-menu-option {
+    color: var(--theme-ink);
+    background: var(--panel-surface);
+    border-color: var(--theme-border);
+  }
+  html[data-palette] .theme-menu-option:hover,
+  html[data-palette] .theme-menu-option[aria-pressed="true"] {
+    color: var(--theme-ink);
+    background: var(--panel-subtle);
+    border-color: var(--theme-accent);
+  }
+
+  /* Remove decorative square icon tiles next to section headings. */
+  html[data-palette] .section-kicker::before {
+    content: none !important;
+    display: none !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  html[data-palette] .participant-zone-heading .section-kicker::before,
+  html[data-palette] .participant-zone-heading .section-kicker::after {
+    content: none !important;
+    display: none !important;
+  }
+  html[data-palette] .section-kicker {
+    display: inline-block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  html[data-palette] .hero-event-card,
+  html[data-palette] .challenge-card-facts,
+  html[data-palette] .challenge-fact {
+    border-color: var(--theme-border);
+  }
+  html[data-palette] .back-to-top {
+    color: var(--theme-ink);
+    background: var(--panel-surface);
+    border-color: var(--theme-border);
+  }
+}
+
+
+/* Light theme: preserve the original deep-blue feature panels and footer. */
+@media (min-width: 701px) {
+  html[data-palette="light"] .hero-event-card,
+  html[data-palette="light"] .hero-event-card.challenge-glow-card {
+    color: #f4f7fb !important;
+    background: linear-gradient(145deg, #102d4b 0%, #173d61 58%, #0d2742 100%) !important;
+    border-color: rgba(185, 211, 237, .62) !important;
+    box-shadow: 0 24px 65px rgba(0, 24, 48, .24) !important;
+  }
+  html[data-palette="light"] .hero-event-card .challenge-card-brand,
+  html[data-palette="light"] .hero-event-card .challenge-card-season,
+  html[data-palette="light"] .hero-event-card .card-label,
+  html[data-palette="light"] .hero-event-card .challenge-period-label,
+  html[data-palette="light"] .hero-event-card .hero-dates,
+  html[data-palette="light"] .hero-event-card .challenge-date,
+  html[data-palette="light"] .hero-event-card .challenge-date-separator,
+  html[data-palette="light"] .hero-event-card .challenge-late-period,
+  html[data-palette="light"] .hero-event-card .challenge-late-period strong,
+  html[data-palette="light"] .hero-event-card .challenge-late-period small,
+  html[data-palette="light"] .hero-event-card .challenge-distance-copy,
+  html[data-palette="light"] .hero-event-card .challenge-distance-copy span,
+  html[data-palette="light"] .hero-event-card .challenge-distance-copy strong,
+  html[data-palette="light"] .hero-event-card .challenge-distance-copy small,
+  html[data-palette="light"] .hero-event-card .challenge-distance-panel p {
+    color: #f4f7fb !important;
+  }
+  html[data-palette="light"] .hero-event-card .challenge-distance-panel,
+  html[data-palette="light"] .hero-event-card .challenge-late-period {
+    background: rgba(5, 22, 40, .38) !important;
+    border-color: rgba(210, 226, 242, .24) !important;
+  }
+  html[data-palette="light"] .hero-event-card .card-divider {
+    background: rgba(235, 244, 252, .28) !important;
+  }
+
+  html[data-palette="light"] .new-year-countdown__panel {
+    color: #f7f9fc !important;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(69, 119, 166, .48), transparent 58%),
+      linear-gradient(135deg, #07172b 0%, #102f50 55%, #091a30 100%) !important;
+    border-color: rgba(185, 211, 237, .52) !important;
+  }
+  html[data-palette="light"] .new-year-countdown__content h2 { color: #fff !important; }
+  html[data-palette="light"] .new-year-countdown__content h2 em { color: #f0ce82 !important; }
+  html[data-palette="light"] .new-year-countdown__content > p:not(.new-year-countdown__final) { color: #c8d6e5 !important; }
+  html[data-palette="light"] .new-year-countdown__unit {
+    color: #fff !important;
+    background: rgba(3, 15, 29, .54) !important;
+    border-color: rgba(229, 208, 163, .3) !important;
+    box-shadow: inset 0 1px rgba(255,255,255,.06), 0 8px 22px rgba(0,0,0,.12) !important;
+  }
+  html[data-palette="light"] .new-year-countdown__unit strong { color: #fff !important; }
+  html[data-palette="light"] .new-year-countdown__unit span,
+  html[data-palette="light"] .new-year-countdown__eyebrow,
+  html[data-palette="light"] .new-year-countdown__final { color: #f0ce82 !important; }
+
+  html[data-palette="light"] .site-footer,
+  html[data-palette="light"] .footer-main,
+  html[data-palette="light"] .footer-winter-scene {
+    color: #e7eef7 !important;
+    background-color: #071a30 !important;
+    border-color: rgba(190, 211, 233, .2) !important;
+  }
+  html[data-palette="light"] .site-footer {
+    background: linear-gradient(145deg, #061326 0%, #0b1e36 58%, #071426 100%) !important;
+  }
+  html[data-palette="light"] .footer-main,
+  html[data-palette="light"] .footer-winter-scene {
+    background: transparent !important;
+  }
+  html[data-palette="light"] .site-footer .brand-copy strong,
+  html[data-palette="light"] .site-footer .brand-copy small,
+  html[data-palette="light"] .site-footer .footer-column h3,
+  html[data-palette="light"] .site-footer .footer-column a,
+  html[data-palette="light"] .site-footer .footer-message,
+  html[data-palette="light"] .site-footer .footer-bottom,
+  html[data-palette="light"] .site-footer .footer-bottom span {
+    color: #c5d2e0 !important;
+  }
+  html[data-palette="light"] .site-footer .footer-column a:hover,
+  html[data-palette="light"] .site-footer .footer-bottom span:last-child {
+    color: #f0ce82 !important;
+  }
+}
+
+
+/* Remove the oversized panel treatment from the participant-zone heading. */
+.participant-zone-heading {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Make the extended registration window a clearly visible callout in the hero. */
+.hero-event-card .challenge-late-period {
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  gap: 7px 12px !important;
+  margin-top: 16px !important;
+  padding: 12px 13px 13px !important;
+  border: 1px solid rgba(232, 196, 119, .48) !important;
+  border-radius: 12px !important;
+  background: linear-gradient(120deg, rgba(232, 196, 119, .16), rgba(232, 196, 119, .055)) !important;
+}
+.hero-event-card .challenge-late-period > span {
+  color: #f0ce82 !important;
+  font-size: 9px !important;
+  letter-spacing: .13em !important;
+}
+.hero-event-card .challenge-late-period > strong {
+  color: #fff3d4 !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+}
+.hero-event-card .challenge-late-period > small {
+  color: #c7d6e5 !important;
+  font-size: 10px !important;
+  line-height: 1.5 !important;
+}
+
+/* Subtle entrance when a visitor returns with browser Back/Forward. */
+@keyframes history-return-in {
+  from { opacity: .72; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+body.history-returning main {
+  animation: history-return-in .55s cubic-bezier(.2,.7,.2,1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.history-returning main { animation: none !important; }
+}
+
+
+/* High-specificity reset for the participant heading card surface in both themes. */
+html[data-palette] .participant-zone-heading,
+html[data-theme] .participant-zone-heading {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Keep the extended registration period highlighted above theme-level overrides. */
+html[data-palette] .hero-event-card .challenge-late-period {
+  border: 1px solid rgba(232, 196, 119, .52) !important;
+  background: linear-gradient(120deg, rgba(232, 196, 119, .17), rgba(232, 196, 119, .06)) !important;
+}
+
+
+/* ===== final-polish.css ===== */
+/* Final usability and visual refinement — 30 Nov 2026 */
+*, *::before, *::after { cursor: revert !important; }
+a, button, [role="button"], summary, select, label { cursor: pointer; }
+.holiday-cursor, #holiday-cursor, .snowflake-cursor, [data-holiday-cursor] { display: none !important; }
+
+/* Clear, brighter extended registration callout in the hero. */
+.hero-event-card .challenge-late-period {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 5px !important;
+  margin-top: 17px !important;
+  padding: 14px 16px 15px !important;
+  border: 1px solid rgba(110, 190, 232, .9) !important;
+  border-radius: 13px !important;
+  background: linear-gradient(125deg, #e5f6ff 0%, #c7eaff 54%, #b4def8 100%) !important;
+  box-shadow: 0 9px 24px rgba(3, 18, 37, .2), inset 0 1px 0 rgba(255,255,255,.8) !important;
+}
+.hero-event-card .challenge-late-period > span {
+  color: #17618e !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  letter-spacing: .15em !important;
+}
+.hero-event-card .challenge-late-period > strong {
+  color: #092c4b !important;
+  font-size: clamp(15px, 1.3vw, 17px) !important;
+  font-weight: 900 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -.02em !important;
+}
+.hero-event-card .challenge-late-period > small {
+  color: #285574 !important;
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+}
+
+/* Participant shortcuts: three distinct, hero-inspired cards rather than a single block. */
+.participant-zone::before, .participant-zone::after { display: none !important; }
+.participant-zone {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.participant-zone-heading {
+  max-width: 760px;
+  margin: 0 auto 28px !important;
+  text-align: center !important;
+}
+.participant-quick-nav {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 17px !important;
+  align-items: stretch;
+}
+.participant-action {
+  position: relative;
+  isolation: isolate;
+  display: flex !important;
+  min-height: 218px;
+  flex-direction: column;
+  align-items: flex-start !important;
+  justify-content: flex-start;
+  overflow: hidden;
+  padding: 25px 23px !important;
+  border: 1px solid rgba(151, 205, 238, .32) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(145deg, #164b73 0%, #123653 58%, #0d2945 100%) !important;
+  box-shadow: 0 15px 36px rgba(10, 34, 57, .16), inset 0 1px 0 rgba(255,255,255,.11) !important;
+  color: #fff !important;
+  text-align: left !important;
+  text-decoration: none !important;
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease, opacity .5s ease !important;
+}
+.participant-action::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 190px;
+  height: 190px;
+  right: -85px;
+  top: -105px;
+  border: 1px solid rgba(194, 229, 249, .2);
+  border-radius: 50%;
+  box-shadow: 0 0 0 18px rgba(194,229,249,.035), 0 0 0 38px rgba(194,229,249,.025);
+}
+.participant-action::after {
+  content: "";
+  position: absolute;
+  left: 23px;
+  right: 23px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, #8ed5ff, #c9edff 55%, transparent);
+  opacity: .8;
+}
+.participant-action-activity { background: linear-gradient(145deg, #15536b 0%, #12435d 58%, #0d2e49 100%) !important; }
+.participant-action-status { background: linear-gradient(145deg, #234a70 0%, #193c5e 58%, #102d4a 100%) !important; }
+.participant-action-number {
+  color: #bce7ff !important;
+  font-size: 9px !important;
+  font-weight: 900 !important;
+  letter-spacing: .16em !important;
+}
+.participant-action > strong {
+  margin-top: 19px !important;
+  color: #fff !important;
+  font-size: clamp(18px, 1.6vw, 22px) !important;
+  line-height: 1.2 !important;
+}
+.participant-action-description {
+  max-width: 260px !important;
+  margin: 10px 0 20px !important;
+  color: #d5e7f5 !important;
+  font-size: 12px !important;
+  line-height: 1.65 !important;
+}
+.participant-action-cta {
+  margin-top: auto;
+  padding: 8px 12px;
+  border: 1px solid rgba(205, 235, 255, .36);
+  border-radius: 999px;
+  background: rgba(226, 245, 255, .1);
+  color: #fff !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: .04em;
+}
+.participant-action:hover {
+  transform: translateY(-6px) !important;
+  border-color: rgba(176, 224, 252, .8) !important;
+  box-shadow: 0 22px 44px rgba(10, 34, 57, .23), inset 0 1px 0 rgba(255,255,255,.16) !important;
+}
+.participant-action.reveal-ready:not(.is-revealed) { opacity: 0; transform: translateY(18px); }
+.participant-action.is-revealed { opacity: 1; transform: translateY(0); }
+.participant-action.reveal-ready:nth-child(2) { transition-delay: .07s !important; }
+.participant-action.reveal-ready:nth-child(3) { transition-delay: .14s !important; }
+
+/* Keep the four-step guide clean and text-led. */
+.step-icon { display: none !important; }
+.steps-grid .step-card { padding-top: 25px; }
+.activity-grid-premium { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.activity-tile-premium { min-height: 112px; }
+
+/* Centre the explanation below the evidence workflow heading. */
+.activity-review-heading {
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center !important;
+}
+.activity-review-heading > p { margin-inline: auto !important; }
+
+/* Action buttons use clear contrast and a consistent blue identity. */
+.participant-status-form .registration-submit {
+  color: #fff !important;
+  background: linear-gradient(115deg, #1d5d8b, #123d65) !important;
+  border: 1px solid #2e78aa !important;
+  box-shadow: 0 9px 22px rgba(16, 61, 101, .2) !important;
+}
+.participant-status-form .registration-submit:hover {
+  background: linear-gradient(115deg, #2878aa, #174d79) !important;
+}
+.contact-submit {
+  border: 1px solid #2d6795 !important;
+  border-radius: 10px !important;
+  background: linear-gradient(115deg, #1b527e, #102f50) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 22px rgba(13, 48, 80, .16);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.contact-submit:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(115deg, #286c9d, #17456f) !important;
+  box-shadow: 0 14px 28px rgba(13, 48, 80, .22);
+}
+.contact-submit b { color: #c6eaff !important; }
+
+/* Make the privacy section numbering deliberate and legible. */
+.privacy-card > span {
+  width: 34px !important;
+  height: 27px !important;
+  border-radius: 8px !important;
+  background: #e4f1fa !important;
+  color: #245d85 !important;
+  font-size: 10px !important;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme="dark"] .privacy-card > span {
+  background: #203d59 !important;
+  color: #c6eaff !important;
+}
+
+/* Compact, polished music control on phones. */
+@media (max-width: 760px) {
+  #glavna-navigacija .nav-tools .music-toggle {
+    min-height: 44px !important;
+    padding: 9px 14px !important;
+    gap: 9px !important;
+    border: 1px solid rgba(137, 199, 237, .55) !important;
+    border-radius: 999px !important;
+    background: linear-gradient(125deg, #1b527d, #102f50) !important;
+    color: #fff !important;
+    box-shadow: 0 7px 18px rgba(10, 40, 67, .18);
+    font-size: 10px !important;
+    font-weight: 800 !important;
+  }
+  #glavna-navigacija #music-toggle-label { display: inline !important; }
+  #glavna-navigacija .nav-tools .music-toggle-icon { color: #c6eaff !important; font-size: 18px !important; }
+  #glavna-navigacija .nav-tools .music-toggle[aria-pressed="true"] {
+    border-color: #8fd5ff !important;
+    background: linear-gradient(125deg, #2879aa, #164c75) !important;
+    color: #fff !important;
+    box-shadow: 0 0 0 3px rgba(143,213,255,.13), 0 8px 20px rgba(10,40,67,.2);
+  }
+  .participant-quick-nav { grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; }
+  .participant-action { min-height: 184px; padding: 21px 19px !important; }
+  .participant-action::after { left: 19px; right: 19px; }
+  .activity-grid-premium { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+}
+@media (max-width: 430px) {
+  .activity-grid-premium { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .participant-action, .contact-submit { transition: none !important; }
+  .participant-action.reveal-ready:not(.is-revealed) { opacity: 1; transform: none; }
+}
+
+/* Contact form, theme contrast and global snowfall */
+.snow-layer{position:fixed!important;inset:0!important;z-index:120!important;overflow:hidden!important;pointer-events:none!important}
+.snowflake{animation-duration:var(--snow-duration,18s)!important;will-change:transform}
+html:not([data-theme="dark"]) .hero-event-card .challenge-late-period{background:linear-gradient(125deg,#fff 0%,#f5faff 58%,#edf6fd 100%)!important;border-color:#b9d9ee!important;box-shadow:0 9px 24px rgba(3,18,37,.15),inset 0 1px 0 #fff!important}
+html:not([data-theme="dark"]) .hero-event-card .challenge-late-period>span{color:#8b641e!important}
+html:not([data-theme="dark"]) .hero-event-card .challenge-late-period>strong{color:#123653!important}
+html:not([data-theme="dark"]) .hero-event-card .challenge-late-period>small{color:#526b82!important}
+html:not([data-theme="dark"]) .section-kicker,html:not([data-theme="dark"]) .contact-form-top,html:not([data-theme="dark"]) .date-type,html:not([data-theme="dark"]) .organizer-caption-kicker{color:#805b18!important}
+html:not([data-theme="dark"]) .section a:not(.button):not(.contact-submit),html:not([data-theme="dark"]) .privacy-card a,html:not([data-theme="dark"]) .contact-consent a{color:#805b18}
+html[data-theme="dark"] .section-kicker,html[data-theme="dark"] .contact-form-top,html[data-theme="dark"] .date-type,html[data-theme="dark"] .organizer-caption-kicker{color:#efcf86!important}
+html[data-theme="dark"] .section p,html[data-theme="dark"] .section li,html[data-theme="dark"] .privacy-card p,html[data-theme="dark"] .contact-copy>p{color:#c2cfdd}
+html[data-theme="dark"] .section h2,html[data-theme="dark"] .section h3,html[data-theme="dark"] .privacy-card h3,html[data-theme="dark"] .contact-copy h2{color:#f2f6fb}
+html[data-theme="dark"] .section a:not(.button):not(.contact-submit){color:#e9c879}
+.contact-form-card .contact-field input:focus,.contact-form-card .contact-field textarea:focus{outline:3px solid rgba(45,119,169,.18);border-color:#347cae}
+html[data-theme="dark"] .contact-form-card .contact-field input,html[data-theme="dark"] .contact-form-card .contact-field textarea{background:#0d2034;border-color:#48627b;color:#f3f7fb}
+html[data-theme="dark"] .contact-form-card .contact-field input::placeholder,html[data-theme="dark"] .contact-form-card .contact-field textarea::placeholder{color:#9aadc0}
+
+
+/* Durable contrast fixes: the image-credit links sit on a dark hero footer,
+   so they remain white even when the overall page uses the light palette. */
+.hero-bottomline .hero-photo-credit,
+.hero-bottomline .hero-photo-credit a,
+html[data-theme="light"] .hero-bottomline .hero-photo-credit a,
+html:not([data-theme="dark"]) .hero-bottomline .hero-photo-credit a {
+  color: #fff !important;
+  opacity: 1 !important;
+  text-decoration-color: rgba(255,255,255,.58) !important;
+}
+.hero-bottomline .hero-photo-credit a:hover,
+.hero-bottomline .hero-photo-credit a:focus-visible {
+  color: #f2d58f !important;
+}
+html[data-theme="dark"] .section,
+html[data-theme="dark"] .section-heading,
+html[data-theme="dark"] .section-heading p,
+html[data-theme="dark"] .section-lead,
+html[data-theme="dark"] .contact-form-top,
+html[data-theme="dark"] .contact-consent,
+html[data-theme="dark"] .contact-consent span,
+html[data-theme="dark"] .contact-field > span,
+html[data-theme="dark"] .registration-field > span,
+html[data-theme="dark"] .participant-status-note,
+html[data-theme="dark"] .activity-distance-help,
+html[data-theme="dark"] .leaderboard-footnote,
+html[data-theme="dark"] .table-footnote {
+  color: #d4deea !important;
+}
+html[data-theme="dark"] .section h2,
+html[data-theme="dark"] .section h3,
+html[data-theme="dark"] .section label,
+html[data-theme="dark"] .contact-copy h2,
+html[data-theme="dark"] .privacy-section h2,
+html[data-theme="dark"] .register-section h2 {
+  color: #f5f7fb;
+}
+html[data-theme="dark"] .section a:not(.button):not(.contact-submit),
+html[data-theme="dark"] .privacy-card a,
+html[data-theme="dark"] .contact-consent a {
+  color: #f1d28c !important;
+  text-decoration-color: rgba(241,210,140,.55);
+}
+html[data-theme="dark"] .section input,
+html[data-theme="dark"] .section select,
+html[data-theme="dark"] .section textarea {
+  color: #f5f7fb !important;
+  background: #101f32 !important;
+  border-color: #536b84 !important;
+}
+html[data-theme="dark"] .section input::placeholder,
+html[data-theme="dark"] .section textarea::placeholder {
+  color: #aab9c9 !important;
+}
+html[data-theme="dark"] .section .status-message,
+html[data-theme="dark"] .section .contact-form-status {
+  color: #d4deea !important;
+}
+html[data-theme="dark"] .section .is-success { color: #9de2bd !important; }
+html[data-theme="dark"] .section .is-error { color: #ffb5ad !important; }
+@media (prefers-contrast: more) {
+  .hero-bottomline .hero-photo-credit a { text-decoration: underline !important; }
+  html[data-theme="dark"] .section p,
+  html[data-theme="dark"] .section li { color: #fff !important; }
+}
+
+
+/* Club participation statistics use the same responsive rhythm as event totals. */
+.event-results-grid { grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); }
+.club-statistics { max-width: 900px; margin: 22px auto 8px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+.club-statistics h3 { margin: 0 0 12px; color: var(--ink); font-size: 14px; }
+.club-statistics ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.club-statistics li { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px; border:1px solid var(--line); border-radius:9px; background:var(--surface,#fff); color:var(--ink); font-size:12px; }
+.club-statistics li strong { font-weight:800; }
+.club-statistics li span { color:var(--muted); white-space:nowrap; font-size:11px; }
+html[data-theme="dark"] .club-statistics { background:#10243a; border-color:#38516a; }
+html[data-theme="dark"] .club-statistics h3,
+html[data-theme="dark"] .club-statistics li { color:#f3f7fb; }
+html[data-theme="dark"] .club-statistics li { background:#142b43; border-color:#405a73; }
+html[data-theme="dark"] .club-statistics li span { color:#c2cfdd; }
+
+
+.participant-diploma-link { display:inline-flex; align-items:center; justify-content:center; min-height:44px; margin:4px 0 12px; padding:10px 16px; border:1px solid #b58b48; border-radius:9px; color:#fff !important; background:linear-gradient(115deg,#9b702f,#74501e); font-size:12px; font-weight:800; text-decoration:none; box-shadow:0 8px 18px rgba(105,75,31,.16); }
+.participant-diploma-link:hover { background:linear-gradient(115deg,#b58b48,#8b6329); }
+html[data-theme="dark"] .participant-diploma-link { color:#fff !important; }
+
+
+/* ===== registration-feedback.css ===== */
+/* Focused registration feedback polish. Kept separate to avoid touching other page sections. */
+#registration-form .registration-submit {
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #173653;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #1d4569, #0b1930);
+  color: #fff;
+  box-shadow: 0 9px 22px rgba(11, 25, 48, .18);
+  font-size: 11px;
+  letter-spacing: .12em;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+#registration-form .registration-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 13px 27px rgba(11, 25, 48, .23);
+}
+#registration-form .registration-submit:focus-visible,
+.registration-result-copy:focus-visible {
+  outline: 3px solid #c49a50;
+  outline-offset: 4px;
+}
+#registration-form .registration-submit:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+.registration-result--success {
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid #d9e4ef;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fff, #f3f7fb);
+  color: #1b3048;
+  box-shadow: 0 14px 34px rgba(11, 25, 48, .08);
+}
+.registration-result-heading {
+  margin: 0 0 17px;
+  color: #12304e;
+  font-family: Sora, Inter, sans-serif;
+  font-size: clamp(21px, 3vw, 27px);
+  letter-spacing: -.035em;
+}
+.registration-result-credential {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 10px 0;
+  color: #40536a;
+  font-size: 12px;
+}
+.registration-result-credential strong {
+  min-width: 150px;
+  color: #5a6c80;
+  font-size: 10px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.registration-result-credential code {
+  display: inline-block;
+  max-width: 100%;
+  padding: 9px 12px;
+  overflow-wrap: anywhere;
+  border: 1px solid #dbe4ed;
+  border-radius: 8px;
+  background: #fff;
+  color: #102a46;
+  font: 800 14px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: .045em;
+}
+.registration-result-warning {
+  margin: 15px 0 18px;
+  color: #5b6c7f;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.registration-result-copy {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 19px;
+  border: 1px solid #173653;
+  border-radius: 9px;
+  background: #102b47;
+  color: #fff;
+  font: 800 11px/1.4 Inter, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 7px 18px rgba(11, 25, 48, .15);
+  transition: transform .18s ease, background .18s ease;
+}
+.registration-result-copy:hover { transform: translateY(-1px); background: #1c456b; }
+.registration-result-copy.is-copied { border-color: #1c6848; background: #1c6848; }
+html[data-theme="dark"] .registration-result--success {
+  border-color: #3a526b;
+  background: linear-gradient(145deg, #1b3048, #14263a);
+  color: #edf4fb;
+}
+html[data-theme="dark"] .registration-result-heading { color: #f2f6fb; }
+html[data-theme="dark"] .registration-result-credential,
+html[data-theme="dark"] .registration-result-warning { color: #c0cedc; }
+html[data-theme="dark"] .registration-result-credential strong { color: #d2deea; }
+html[data-theme="dark"] .registration-result-credential code {
+  border-color: #455b72;
+  background: #0d1d30;
+  color: #f3f7fb;
+}
+@media (max-width: 520px) {
+  .registration-result-credential { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .registration-result-credential strong { min-width: 0; }
+  .registration-result-credential code { font-size: 13px; }
+  .registration-result-copy { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #registration-form .registration-submit,
+  .registration-result-copy { transition: none; }
+}
