@@ -22,7 +22,16 @@ function makeQrDataUrl(value) {
       correctLevel: window.QRCode.CorrectLevel.M
     });
     const canvas = container.querySelector("canvas");
-    if (canvas) return canvas.toDataURL("image/png");
+    if (canvas) {
+      const padded = document.createElement("canvas");
+      padded.width = 384;
+      padded.height = 384;
+      const context = padded.getContext("2d");
+      context.fillStyle = "#ffffff";
+      context.fillRect(0, 0, 384, 384);
+      context.drawImage(canvas, 32, 32, 320, 320);
+      return padded.toDataURL("image/png");
+    }
     const image = container.querySelector("img");
     return image && image.src.startsWith("data:image/") ? image.src : null;
   } finally {
