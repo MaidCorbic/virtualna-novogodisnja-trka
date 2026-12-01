@@ -602,9 +602,18 @@ async function clearAllContactMessages() {
 function renderContactMessages() {
   const body = $("#contact-messages-body");
   if (!body) return;
+  const query = ($("#contact-message-search")?.value || "").trim().toLocaleLowerCase("bs");
+  const statusFilter = $("#contact-status-filter")?.value || "all";
+  const rows = contactMessages.filter((item) => {
+    const haystack = [item.name, item.email, item.subject, item.message, item.problem_type]
+      .filter(Boolean).join(" ").toLocaleLowerCase("bs");
+    return (statusFilter === "all" || (item.status || "new") === statusFilter) && haystack.includes(query);
+  });
   body.replaceChildren();
-  $("#contact-message-count").textContent = contactMessages.length + " poruka";
-  if (!contactMessages.length) {
+  $("#contact-message-count").textContent = rows.length === contactMessages.length
+    ? contactMessages.length + " poruka"
+    : rows.length + " / " + contactMessages.length + " poruka";
+  if (!rows.length) {
     const tr = document.createElement("tr");
     const td = cell("Još nema zaprimljenih poruka.", "empty-cell");
     td.colSpan = 9;
@@ -612,7 +621,7 @@ function renderContactMessages() {
     body.append(tr);
     return;
   }
-  for (const item of contactMessages) {
+  for (const item of rows) {
     const tr = document.createElement("tr");
     const sender = document.createElement("div");
     sender.append(element("span", "primary-cell", item.name), element("span", "secondary-cell", item.email));
@@ -810,6 +819,8 @@ $("#activity-search").addEventListener("input", renderActivities);
 $("#activity-filter").addEventListener("change", renderActivities);
 $("#activity-type-filter")?.addEventListener("change", renderActivities);
 $("#clear-contact-messages")?.addEventListener("click", clearAllContactMessages);
+$("#contact-message-search")?.addEventListener("input", renderContactMessages);
+$("#contact-status-filter")?.addEventListener("change", renderContactMessages);
 $("#contact-message-refresh")?.addEventListener("click", async () => {
   try { await loadDashboard(); }
   catch (error) { setMessage(dashboardMessage, "Poruke nisu učitane: " + error.message, "error"); }
