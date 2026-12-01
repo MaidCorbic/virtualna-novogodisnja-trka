@@ -184,3 +184,6 @@ Tek kada su sve stavke 1–5 potvrđene, organizator može zasebno odobriti prom
 
 - [x] Pretraga aktivnosti prepoznaje i lokalizirane nazive vrsta aktivnosti.
 - [x] Uklonjen je redundantni indeks kontakt-poruka nakon provjere Performance Advisora.
+
+- [x] Ukinut javni API pristup neaktivnim RPC endpointima koji su vraćali listu odobrenih učesnika i leaderboard.
+- [ ] Ručno potvrditi da javna stranica, status učesnika i verifikacija diplome rade nakon deploymenta.
