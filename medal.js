@@ -7,6 +7,29 @@ let medalData = null;
 const presetCode = new URLSearchParams(location.search).get("code");
 if (presetCode && form?.elements.namedItem("code")) form.elements.namedItem("code").value = presetCode.toUpperCase();
 
+function makeQrDataUrl(value) {
+  if (typeof window.QRCode !== "function" || !window.QRCode.CorrectLevel) return null;
+  const container = document.createElement("div");
+  container.style.position = "fixed";
+  container.style.left = "-10000px";
+  container.style.top = "0";
+  document.body.append(container);
+  try {
+    new window.QRCode(container, {
+      text: value,
+      width: 320,
+      height: 320,
+      correctLevel: window.QRCode.CorrectLevel.M
+    });
+    const canvas = container.querySelector("canvas");
+    if (canvas) return canvas.toDataURL("image/png");
+    const image = container.querySelector("img");
+    return image && image.src.startsWith("data:image/") ? image.src : null;
+  } finally {
+    container.remove();
+  }
+}
+
 const escapeXml = (value) => String(value).replace(/[<>&'"]/g, (char) => ({
   "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;"
 }[char]));
@@ -55,12 +78,7 @@ form.addEventListener("submit", async (event) => {
 
     const verifyUrl = new URL("./verify.html", location.href);
     verifyUrl.searchParams.set("id", record.verification_id);
-    let qrDataUrl = null;
-    if (window.QRCode && typeof window.QRCode.toDataURL === "function") {
-      qrDataUrl = await window.QRCode.toDataURL(verifyUrl.toString(), {
-        width: 320, margin: 1, errorCorrectionLevel: "M"
-      });
-    }
+    const qrDataUrl = makeQrDataUrl(verifyUrl.toString());
 
     medalData = {
       name: String(record.display_name || ("Učesnik " + code)),
