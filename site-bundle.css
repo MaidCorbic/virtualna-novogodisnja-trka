@@ -16074,3 +16074,22 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
     text-align:center !important;
   }
 }
+
+
+/* Mobile spacing and navigation polish — 1 Dec 2026. */
+@media (max-width:760px) {
+  .privacy-section { padding-top:18px !important; }
+  .event-results-section { padding-top:48px !important; }
+  .faq-section { padding-top:54px !important; }
+
+  .menu-toggle {
+    background:linear-gradient(145deg,#eaf3fb 0%,#dceaf6 100%) !important;
+    border:1px solid #b9d0e3 !important;
+    box-shadow:0 4px 12px rgba(27,56,92,.10) !important;
+  }
+  .menu-toggle span { background:#315b7d !important; }
+  .menu-toggle[aria-expanded="true"] {
+    background:linear-gradient(145deg,#dceaf6 0%,#cbdfee 100%) !important;
+    border-color:#9dbbd3 !important;
+  }
+}
