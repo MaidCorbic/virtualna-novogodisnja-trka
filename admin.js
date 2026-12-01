@@ -339,6 +339,19 @@ async function loadSystemHealth(){
  const card=element("article","health-item");card.append(element("span","health-indicator "+(mfaText.includes("aktivan")?"is-ok":"is-warning"),"SIGURNOST"),element("strong","","MFA / sesija"),element("small","",mfaText));host.append(card);
  $("#system-health-note").textContent="Provjereno: "+formatDate(new Date().toISOString(),true)+". Provjere ne zamjenjuju Supabase Security Advisor niti potvrdu tajni i rasporeda u Dashboardu.";
 }
+let pendingMfaFactorId=null;
+async function beginMfaEnrollment(){
+ const button=$("#mfa-enroll-button"),panel=$("#mfa-enroll-panel");button.disabled=true;setMessage($("#mfa-message"),"Priprema MFA QR koda…");
+ try{const {data,error}=await raceSupabase.auth.mfa.enroll({factorType:"totp"});if(error)throw error;pendingMfaFactorId=data.id;$("#mfa-qr-code").src=data.totp.qr_code;$("#mfa-secret").textContent="Rezervni TOTP ključ: "+data.totp.secret+" · Sačuvaj ga na sigurnom mjestu.";panel.hidden=false;setMessage($("#mfa-message"),"Skeniraj QR kod aplikacijom za autentifikaciju, zatim unesi šestocifreni kod.");}
+ catch(error){setMessage($("#mfa-message"),"MFA nije moguće postaviti: "+(error.message||"greška"),"error");}finally{button.disabled=false;}
+}
+async function verifyMfaEnrollment(){
+ const code=$("#mfa-verify-code").value.trim();if(!pendingMfaFactorId||!/^\\d{6}$/.test(code)){setMessage($("#mfa-message"),"Unesi važeći šestocifreni kod.","error");return;}
+ const button=$("#mfa-verify-button");button.disabled=true;try{const {error}=await raceSupabase.auth.mfa.challengeAndVerify({factorId:pendingMfaFactorId,code});if(error)throw error;pendingMfaFactorId=null;$("#mfa-enroll-panel").hidden=true;setMessage($("#mfa-message"),"MFA je uspješno aktiviran za ovaj administratorski račun.","success");await loadSystemHealth();await loadAdminSecurityEvents();await recordSecurityEvent("reauthentication",{method:"totp_mfa_enrollment"});}
+ catch(error){setMessage($("#mfa-message"),"Kod nije potvrđen: "+(error.message||"pokušaj ponovo"),"error");}finally{button.disabled=false;}
+}
+$("#mfa-enroll-button")?.addEventListener("click",beginMfaEnrollment);$("#mfa-verify-button")?.addEventListener("click",verifyMfaEnrollment);
+
 async function loadAdminSecurityEvents(){
  const body=$("#admin-security-events");if(!body)return;const {data,error}=await raceSupabase.from("admin_security_events").select("actor_email,event_type,details,created_at").order("created_at",{ascending:false}).limit(30);body.replaceChildren();
  if(error){const tr=document.createElement("tr"),td=cell("Sigurnosni dnevnik nije dostupan.","empty-cell");td.colSpan=4;tr.append(td);body.append(tr);return;}
