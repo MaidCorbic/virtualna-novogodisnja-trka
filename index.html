@@ -146,32 +146,66 @@
           </div>
 
         </div>
-        <aside class="hero-event-card challenge-glow-card" aria-label="Osnovne informacije o virtualnom sportskom izazovu">
-          <div class="challenge-card-head">
+        <div class="hero-challenge-carousel" id="hero-challenge-carousel" aria-label="Informacije o izazovu">
+          <div class="hero-challenge-track" id="hero-challenge-track">
+            <aside class="hero-event-card challenge-glow-card" aria-label="Osnovne informacije o virtualnom sportskom izazovu">
+            <div class="challenge-card-head">
             <span class="challenge-card-brand">VIRTUALNI SPORTSKI IZAZOV</span>
-          </div>
-          <div class="challenge-card-season">TUZLA <span aria-hidden="true">/</span> 2026–2027</div>
-          <div class="challenge-main-period">
+            </div>
+            <div class="challenge-card-season">TUZLA <span aria-hidden="true">/</span> 2026–2027</div>
+            <div class="challenge-main-period">
             <p class="card-label challenge-period-label">GLAVNI PERIOD AKTIVNOSTI</p>
             <div class="hero-dates challenge-dates"><span class="challenge-date">15.12.2026.</span><span class="challenge-date-separator" aria-hidden="true">do</span><span class="challenge-date">03.01.2027.</span></div>
-          </div>
-          <div class="challenge-distance-panel">
+            </div>
+            <div class="challenge-distance-panel">
             <div class="challenge-distance-copy" aria-label="Minimalna distanca: 4 kilometra">
-              <span>MINIMALNA DISTANCA</span>
-              <strong><span class="challenge-count" data-count-target="4" aria-hidden="true">0</span> <small aria-hidden="true">KM</small></strong>
+            <span>MINIMALNA DISTANCA</span>
+            <strong><span class="challenge-count" data-count-target="4" aria-hidden="true">0</span> <small aria-hidden="true">KM</small></strong>
             </div>
             <p>Ostvari svojim tempom.<br>Trčanjem, hodanjem ili drugom prihvaćenom aktivnošću.</p>
-          </div>
-          <div class="challenge-late-period">
+            </div>
+            <div class="challenge-late-period">
             <span>PRODUŽENI PERIOD</span>
             <strong>04.01. do 15.01.2027.</strong>
             <small>Za učesnike koji se prijave u produženom roku.</small>
-          </div>
-          <div class="challenge-card-facts">
+            </div>
+            <div class="challenge-card-facts">
             <div class="challenge-fact"><small>KOTIZACIJA</small><strong>Besplatno</strong></div>
             <div class="challenge-fact"><small>UČEŠĆE</small><strong>Odakle god želiš</strong></div>
+            </div>
+            </aside>
+            <aside class="hero-event-card challenge-glow-card challenge-info-card" aria-label="Načini učešća i pravila izazova">
+              <div class="challenge-card-head">
+                <span class="challenge-card-brand">TVOJ IZAZOV · TVOJ TEMPO</span>
+                <span class="challenge-open">OTVORENO ZA SVE</span>
+              </div>
+              <div class="challenge-card-season">JEDAN CILJ <span aria-hidden="true">/</span> MNOGO NAČINA</div>
+              <div class="challenge-info-intro">
+                <span class="challenge-info-number">01</span>
+                <h2>Svaki kilometar se računa.</h2>
+                <p>Izaberi aktivnost koja ti odgovara i ostvari cilj vlastitim tempom.</p>
+              </div>
+              <div class="challenge-info-options" aria-label="Prihvaćene aktivnosti">
+                <span>Trčanje</span><span>Hodanje</span><span>Trail</span><span>Ferata</span><span>Biciklizam</span><span>Plivanje</span>
+              </div>
+              <div class="challenge-info-points">
+                <div><b>4 KM</b><span>ukupno, kroz jednu ili više aktivnosti</span></div>
+                <div><b>BILO GDJE</b><span>učestvuj iz bilo koje države</span></div>
+                <div><b>DOKAZ</b><span>dostavi vjerodostojnu evidenciju aktivnosti</span></div>
+              </div>
+              <a class="challenge-info-link" href="#pravila">Pogledaj pravila izazova <span aria-hidden="true">↗</span></a>
+            </aside>
           </div>
-        </aside>
+          <div class="hero-challenge-controls" aria-label="Promjena kartice">
+            <button type="button" class="hero-challenge-arrow" id="hero-challenge-prev" aria-label="Prethodna kartica">‹</button>
+            <div class="hero-challenge-dots">
+              <button type="button" class="hero-challenge-dot is-active" data-slide="0" aria-label="Prikaži prvu karticu" aria-current="true"></button>
+              <button type="button" class="hero-challenge-dot" data-slide="1" aria-label="Prikaži drugu karticu" aria-current="false"></button>
+            </div>
+            <button type="button" class="hero-challenge-arrow" id="hero-challenge-next" aria-label="Sljedeća kartica">›</button>
+            <span class="hero-challenge-hint">Prevuci za više</span>
+          </div>
+        </div>
       </div>
       <div class="hero-bottomline">
         <div class="wrap hero-carousel-bar">
@@ -771,6 +805,7 @@
 
 
   <script src="./script.js?v=20261201-03" defer></script>
+  <script src="./hero-challenge-cards.js?v=20261201-01" defer></script>
   <script src="./site-meta.js?v=20261201-06" defer></script>
   <script src="./i18n.js?v=20261130-07" defer></script>
   <script src="./new-year-progress.js?v=20261129-03" defer></script>
