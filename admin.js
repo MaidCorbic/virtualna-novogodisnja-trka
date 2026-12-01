@@ -328,7 +328,8 @@ async function loadEmailOutbox(){
  emailOutboxRows=data||[];const count=s=>emailOutboxRows.filter(x=>x.status===s).length;summary.textContent=count("queued")+" na čekanju · "+count("sent")+" poslano · "+count("failed")+" neuspješno";body.replaceChildren();
  const names={registration_received:"Potvrda prijave",activity_received:"Potvrda aktivnosti",registration_approved:"Prijava odobrena",registration_rejected:"Prijava odbijena",activity_approved:"Aktivnost odobrena",activity_rejected:"Aktivnost odbijena"};
  if(!emailOutboxRows.length){const tr=document.createElement("tr"),td=cell("Red je prazan.","empty-cell");td.colSpan=4;tr.append(td);body.append(tr);return;}
- for(const x of emailOutboxRows){const tr=document.createElement("tr"),person=element("div","");person.append(element("strong","",x.recipient_name||"Učesnik"),element("small","secondary-cell",x.recipient_email));const status=element("div","");status.append(element("span","status-pill status-"+(x.status==="sent"?"approved":x.status==="failed"?"rejected":"pending"),x.status));if(x.last_error)status.append(element("small","secondary-cell",x.last_error));tr.append(cell(person),cell(names[x.template_key]||x.template_key),cell(status),cell(x.attempts+" pokušaja · "+formatDate(x.sent_at||x.created_at,true)));setResponsiveCellLabels(tr,["Primalac","Predložak","Status dostave","Pokušaji / vrijeme"]);body.append(tr);}
+ for(const x of emailOutboxRows){const tr=document.createElement("tr"),person=element("div","");person.append(element("strong","",x.recipient_name||"Učesnik"),element("small","secondary-cell",x.recipient_email));const status=element("div","");status.append(element("span","status-pill status-"+(x.status==="sent"?"approved":x.status==="failed"?"rejected":"pending"),x.status));if(x.last_error)status.append(element("small","secondary-cell",x.last_error));const action=element("div","row-actions");if(x.status==="failed"){action.append(actionButton("Pokušaj ponovo","secondary",async()=>{const {error:retryError}=await raceSupabase.from("email_outbox").update({status:"queued",last_error:null,updated_at:new Date().toISOString()}).eq("id",x.id).eq("status","failed");if(retryError){setMessage(dashboardMessage,"E-mail nije vraćen u red: "+retryError.message,"error");return;}await loadEmailOutbox();}));}
+ tr.append(cell(person),cell(names[x.template_key]||x.template_key),cell(status),cell(x.attempts+" pokušaja · "+formatDate(x.sent_at||x.created_at,true)),cell(action));setResponsiveCellLabels(tr,["Primalac","Predložak","Status dostave","Pokušaji / vrijeme","Radnja"]);body.append(tr);}
 }
 async function loadSystemHealth(){
  const host=$("#admin-health-grid");if(!host)return;host.replaceChildren(element("p","empty-state","Provjera dostupnosti…"));
@@ -785,6 +786,10 @@ function renderActivities() {
     tr.append(cell(person));
     const type = document.createElement("div");
     type.append(element("span", "primary-cell", activityLabels[activity.activity_type] || activity.activity_type), element("span", "secondary-cell", activity.participant_note || ""));
+    const duplicate = activities.some(other => other.id !== activity.id && other.participant_id === activity.participant_id && other.activity_date === activity.activity_date && other.activity_type === activity.activity_type && Number(other.distance_km) === Number(activity.distance_km));
+    const outsidePeriod = activity.activity_date < "2026-12-15" || activity.activity_date > "2027-01-15";
+    if (duplicate) type.append(element("span","review-warning","Mogući duplikat — provjeri dokaz"));
+    if (outsidePeriod) type.append(element("span","review-warning","Datum izvan perioda događaja"));
     tr.append(cell(type), cell(formatDate(activity.activity_date)), cell(new Intl.NumberFormat("bs-BA", { maximumFractionDigits: 2 }).format(Number(activity.distance_km)) + " km"));
     const proofCell = document.createElement("td");
     const proofSlot = element("div", "proof-slot");
