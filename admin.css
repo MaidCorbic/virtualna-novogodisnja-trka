@@ -253,3 +253,10 @@ tbody tr:hover { background:#f7f9fc; }
   .toolbar { gap: 8px; }
   .toolbar input, .toolbar select { min-width: 0; width: 100%; }
 }
+
+
+/* Attachment column in the private support inbox. */
+.contact-inbox-table { min-width: 1240px; }
+.contact-inbox-table .contact-message-preview { max-width: 390px; min-width: 240px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.contact-inbox-table td { vertical-align: top; }
+@media(max-width:700px) { .contact-inbox-table { min-width: 1120px; } }
