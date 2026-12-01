@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Praznična zimska noć</title><desc id="d">Vektorska ilustracija snježnog grada sa osvijetljenim kućama i novogodišnjim vatrometom.</desc>
+<defs>
+ <linearGradient id="night" x2="0" y2="1"><stop stop-color="#06152e"/><stop offset=".58" stop-color="#173b61"/><stop offset="1" stop-color="#779bb6"/></linearGradient>
+ <linearGradient id="snow" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b6cddd"/></linearGradient>
+ <radialGradient id="fire"><stop stop-color="#fff4c9"/><stop offset=".22" stop-color="#f6c66e"/><stop offset="1" stop-color="#f6c66e" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#night)"/>
+<g fill="#fff" opacity=".8"><circle cx="110" cy="100" r="3"/><circle cx="300" cy="170" r="2"/><circle cx="540" cy="90" r="3"/><circle cx="900" cy="140" r="2"/><circle cx="1200" cy="85" r="3"/><circle cx="1470" cy="210" r="2"/></g>
+<circle cx="1230" cy="230" r="170" fill="url(#fire)"/>
+<g stroke="#f7d38d" stroke-width="5" stroke-linecap="round" opacity=".95"><path d="M1230 70v95m0 130v95m-160-160h95m130 0h95m-274-114 68 68m92 92 68 68m0-228-68 68m-92 92-68 68"/><path d="M990 180l25 25m-25-25-25 25m25-25v-38m0 38h-38M1420 370l25 25m-25-25-25 25m25-25v-38m0 38h-38" opacity=".7"/></g>
+<g fill="#f5d58f"><circle cx="1230" cy="230" r="10"/><circle cx="990" cy="180" r="6"/><circle cx="1420" cy="370" r="7"/></g>
+<path d="M0 610h1600v290H0z" fill="#102b46"/>
+<g><path d="M90 560h250v250H90z" fill="#183d5a"/><path d="M120 480h190l30 80H90z" fill="#234d68"/><path d="M420 520h300v290H420z" fill="#173751"/><path d="M455 430h230l35 90H420z" fill="#24516b"/><path d="M790 570h240v240H790z" fill="#183d5a"/><path d="M820 495h180l30 75H790z" fill="#28516b"/><path d="M1120 520h360v290h-360z" fill="#173751"/><path d="M1160 420h280l40 100h-360z" fill="#24516b"/></g>
+<g fill="#f6cb79"><path d="M135 605h44v65h-44zM245 605h44v65h-44zM475 555h55v75h-55zM610 555h55v75h-55zM850 610h45v65h-45zM940 610h45v65h-45zM1190 550h60v80h-60zM1350 550h60v80h-60z"/></g>
+<g fill="#f7e8c7"><path d="M540 700h65v110h-65zM1260 680h75v130h-75z"/></g>
+<g fill="none" stroke="#f4d28d" stroke-width="7"><path d="M80 590q150-110 300 0t300 0 300 0 300 0 300 0"/></g>
+<g fill="#f6d58f"><circle cx="120" cy="560" r="7"/><circle cx="280" cy="535" r="7"/><circle cx="450" cy="545" r="7"/><circle cx="640" cy="545" r="7"/><circle cx="830" cy="560" r="7"/><circle cx="1020" cy="560" r="7"/><circle cx="1210" cy="545" r="7"/><circle cx="1420" cy="550" r="7"/></g>
+<path d="M0 790q250-45 500 0t500 0 600 0v110H0z" fill="url(#snow)"/>
+<g fill="#fff" opacity=".7"><circle cx="190" cy="320" r="4"/><circle cx="380" cy="300" r="3"/><circle cx="760" cy="260" r="4"/><circle cx="1040" cy="400" r="3"/><circle cx="1510" cy="460" r="4"/></g>
+</svg>
