@@ -490,3 +490,14 @@ html[data-admin-theme="dark"] .activity-filter-summary { color:#c2d3e2;backgroun
   .admin-theme-toggle { padding:8px 9px;font-size:9px; }
 }
 @media(prefers-reduced-motion:reduce) { html[data-admin-theme="dark"] * { scroll-behavior:auto; } }
+
+
+/* Mobile accessibility: password visibility control gets a full-size tap target. */
+@media (max-width:700px) {
+  .password-toggle {
+    min-width:64px !important;
+    min-height:44px !important;
+    padding:8px 10px !important;
+  }
+  .password-input-wrap input { padding-right:88px !important; }
+}
