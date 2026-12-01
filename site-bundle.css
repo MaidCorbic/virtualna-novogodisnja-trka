@@ -12881,3 +12881,40 @@ html[data-palette="light"] .hero-event-card .challenge-late-period > small {
 @media (prefers-reduced-motion: reduce) {
   .hero-challenge-arrow, .hero-challenge-dot { transition: none !important; }
 }
+
+
+/* December 2026 refinement: aligned social buttons, registration CTAs and desktop privacy item. */
+.contact-social-links { display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:11px !important; max-width:370px; }
+.contact-copy > .contact-direct,.contact-social-links > .contact-direct { position:relative !important; isolation:isolate; overflow:hidden; width:100% !important; max-width:370px !important; min-height:68px !important; border:1px solid #d8e3ed !important; border-radius:12px !important; background:linear-gradient(135deg,#fff 0%,#f3f7fb 100%) !important; color:#173653 !important; box-shadow:0 8px 22px rgba(12,34,59,.07) !important; }
+.contact-copy > .contact-direct::before,.contact-copy > .contact-direct::after,.contact-social-links > .contact-direct::before,.contact-social-links > .contact-direct::after { content:none !important; display:none !important; }
+.contact-copy .contact-direct-copy,.contact-copy .contact-direct-copy * { position:static !important; background:transparent !important; text-shadow:none !important; opacity:1 !important; filter:none !important; mix-blend-mode:normal !important; }
+html[data-theme="dark"] .contact-copy > .contact-direct,html[data-theme="dark"] .contact-social-links > .contact-direct { border-color:#3b5873 !important; background:linear-gradient(135deg,#19334d 0%,#12283e 100%) !important; color:#f1f6fb !important; }
+.extended-countdown-section { margin-top:22px !important; margin-bottom:22px !important; padding:clamp(22px,3.2vw,38px) !important; border:1px solid #9acbe8 !important; border-radius:24px !important; background:linear-gradient(128deg,#eaf7ff 0%,#d7effc 52%,#c8e6f7 100%) !important; box-shadow:0 16px 42px rgba(26,91,132,.10) !important; }
+.extended-countdown-section .extended-countdown-shell { background:transparent !important; border:0 !important; box-shadow:none !important; }
+.extended-countdown-section .countdown-eyebrow,.extended-countdown-section .countdown-intro h2,.extended-countdown-section .countdown-intro p,.extended-countdown-section .countdown-label,.extended-countdown-section .countdown-unit strong,.extended-countdown-section .countdown-unit small { color:#123653 !important; }
+.extended-countdown-section .countdown-unit { border:1px solid rgba(37,105,148,.18) !important; background:rgba(255,255,255,.58) !important; border-radius:12px !important; }
+html[data-theme="dark"] .extended-countdown-section { background:linear-gradient(128deg,#173b57,#12314a 60%,#10283e) !important; border-color:#3b6684 !important; }
+html[data-theme="dark"] .extended-countdown-section .countdown-eyebrow,html[data-theme="dark"] .extended-countdown-section .countdown-intro h2,html[data-theme="dark"] .extended-countdown-section .countdown-intro p,html[data-theme="dark"] .extended-countdown-section .countdown-label,html[data-theme="dark"] .extended-countdown-section .countdown-unit strong,html[data-theme="dark"] .extended-countdown-section .countdown-unit small { color:#edf7ff !important; }
+.button-register-open,.button-register-compact { display:inline-flex !important; align-items:center; justify-content:center; gap:9px; border:1px solid rgba(190,229,251,.72) !important; background:linear-gradient(135deg,#38a5dc 0%,#1676b5 100%) !important; color:#fff !important; font-weight:850 !important; letter-spacing:.035em; box-shadow:0 12px 28px rgba(13,104,164,.28),inset 0 1px 0 rgba(255,255,255,.24) !important; text-decoration:none !important; transition:transform .18s ease,box-shadow .18s ease,filter .18s ease; }
+.button-register-open { min-height:54px !important; padding:0 24px !important; border-radius:12px !important; font-size:12px !important; }
+.button-register-compact { min-height:44px !important; width:auto !important; min-width:0 !important; padding:0 19px !important; border-radius:11px !important; font-size:12px !important; }
+.button-register-open:hover,.button-register-compact:hover { transform:translateY(-2px); filter:brightness(1.06); box-shadow:0 16px 32px rgba(13,104,164,.34) !important; }
+.hero-actions .button-register-open { width:auto !important; }
+.registration-open-banner .registration-countdown { justify-items:start; }
+.registration-open-banner .button-register-compact { max-width:190px !important; }
+.challenge-info-card { border-color:rgba(132,197,234,.42) !important; background:linear-gradient(150deg,rgba(12,36,61,.97),rgba(7,23,42,.98)) !important; }
+.challenge-info-card::before { content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit; background:radial-gradient(circle at 90% 8%,rgba(85,173,224,.22),transparent 36%),linear-gradient(135deg,rgba(255,255,255,.035),transparent 44%); }
+.challenge-info-card .challenge-card-head,.challenge-info-card .challenge-card-season { position:relative; z-index:1; }
+.challenge-info-card .challenge-card-season { color:#b8d9ef !important; letter-spacing:.13em !important; }
+.challenge-info-card .challenge-info-intro { margin-top:20px; padding-top:22px; }
+.challenge-info-card .challenge-info-number { color:#8bd3fa !important; }
+.challenge-info-card .challenge-info-options span { border-color:rgba(132,197,234,.30); background:rgba(70,150,202,.14); }
+.challenge-info-card .challenge-info-points > div { border-color:rgba(175,215,241,.16); }
+.challenge-info-card .challenge-info-points b { color:#91d7fa !important; }
+.challenge-info-card .challenge-info-link { border-color:rgba(123,196,237,.42); background:rgba(48,135,190,.14); color:#c6eaff !important; }
+.privacy-card-desktop-only { display:block; }
+@media (max-width:760px) { .privacy-card-desktop-only { display:none !important; } }
+@media (max-width:760px) { .extended-countdown-section { margin-inline:12px !important; padding:19px !important; } .hero-actions .button-register-open { width:100% !important; } }
+@media (prefers-reduced-motion:reduce) { .button-register-open,.button-register-compact { transition:none !important; } }
+html,body,a,button,input,select,textarea,summary,label,[role="button"] { cursor:url("./assets/winter-cursor.svg") 5 3,auto; }
+a,button,summary,[role="button"],input[type="submit"],input[type="button"] { cursor:url("./assets/winter-cursor.svg") 5 3,pointer; }
