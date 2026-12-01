@@ -14219,3 +14219,26 @@ html.sky-effects-enabled body { background-image:radial-gradient(ellipse at 50% 
   .aurora-ribbon,.aurora-star { animation:none !important; }
   .aurora-sky-layer { transition:none !important; }
 }
+
+
+/* Final control feedback for aurora and full admin dark palette. */
+#glavna-navigacija .nav-tools .sky-toggle {
+  border-color:rgba(105,174,213,.5);
+  background:linear-gradient(125deg,rgba(25,78,113,.95),rgba(13,45,72,.96));
+  color:#e3f4ff;
+}
+#glavna-navigacija .nav-tools .sky-toggle[aria-pressed="true"] {
+  border-color:#8dd8d3;
+  background:linear-gradient(125deg,#286e7a,#224f78);
+  color:#f1ffff;
+  box-shadow:0 0 0 3px rgba(100,202,190,.14),0 8px 22px rgba(10,55,76,.2);
+}
+#glavna-navigacija .nav-tools .sky-toggle[aria-pressed="true"] > span:first-child {
+  color:#b7f8e7;
+  text-shadow:0 0 10px rgba(161,255,225,.75);
+}
+html[data-admin-theme="dark"] .stat-card-highlight {
+  border-color:#6c634c !important;
+  background:linear-gradient(145deg,#263a4d 0%,#1a3045 100%) !important;
+}
+html[data-admin-theme="dark"] .stat-card-highlight strong { color:#e9cf91 !important; }
