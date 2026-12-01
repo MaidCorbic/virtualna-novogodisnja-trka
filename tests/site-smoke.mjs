@@ -56,7 +56,12 @@ async function inspect(label, contextOptions) {
       return Math.max(...centers) - Math.min(...centers) <= 4;
     })(),
     compactMobileDate: (() => { const date = document.querySelector("#tuzla-date"); return window.innerWidth > 600 || (!!date && !["", "--"].includes(date.textContent.trim())); })(),
-    styledFilePicker: (() => { const input = document.querySelector("#issue-report-form input[type=file]"); return !!input && !!getComputedStyle(input,"::file-selector-button").borderRadius; })()
+    styledFilePicker: (() => { const input = document.querySelector("#issue-report-form input[type=file]"); return !!input && !!getComputedStyle(input,"::file-selector-button").borderRadius; })(),
+    skyTogglePresent: !!document.querySelector("#sky-toggle"),
+    auroraLayerPresent: !!document.querySelector("#aurora-sky-layer"),
+    sixStepCards: document.querySelectorAll("#ucesce .steps-grid-six .step-card").length,
+    privacyDisclosures: document.querySelectorAll(".privacy-grid details.privacy-card").length,
+    privacyMobileCardVisible: (() => { const card = document.querySelector(".privacy-card-desktop-only"); return !card || window.innerWidth > 760 || getComputedStyle(card).display !== "none"; })()
   }));
   assert.ok(metrics.title.toLocaleLowerCase("bs").includes("virtualna novogodišnja trka"), `${label}: page title`);
   assert.deepEqual(metrics.missingAnchors, [], `${label}: broken in-page links`);
@@ -69,6 +74,14 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.metadataAligned, true, `${label}: clock/date, weather and registration status share one header row`);
   assert.equal(metrics.compactMobileDate, true, `${label}: mobile date uses a compact numeric format`);
   assert.equal(metrics.styledFilePicker, true, `${label}: problem-report file picker has a styled button`);
+  assert.equal(metrics.skyTogglePresent, true, `${label}: aurora and stars toggle is available`);
+  assert.equal(metrics.auroraLayerPresent, true, `${label}: full-page night-sky layer is present`);
+  assert.equal(metrics.sixStepCards, 6, `${label}: participant workflow contains six steps`);
+  assert.equal(metrics.privacyDisclosures, 8, `${label}: all eight privacy sections are interactive disclosures`);
+  assert.equal(metrics.privacyMobileCardVisible, true, `${label}: all privacy sections remain visible on mobile`);
+  await page.locator("#sky-toggle").click();
+  assert.equal(await page.locator("#sky-toggle").getAttribute("aria-pressed"), "true", `${label}: aurora toggle activates`);
+  assert.ok(await page.locator("#starfield-layer .aurora-star").count() >= 50, `${label}: night sky includes a field of stars`);
   assert.ok(metrics.contactFormPresent, `${label}: contact form is present`);
   assert.ok(metrics.contactFormAction.includes("/functions/v1/submit-contact-message"), `${label}: contact form uses the secure Supabase endpoint`);
   assert.ok(metrics.globalSnowLayer, `${label}: snowfall layer covers the viewport globally`);
@@ -119,6 +132,12 @@ async function inspectAuxiliary(route, selector) {
     assert.equal(await page.locator("#participant-date-from").count(), 1, "admin: registration start-date filter is available");
     assert.equal(await page.locator("#participant-date-to").count(), 1, "admin: registration end-date filter is available");
     assert.equal(await page.locator("#admin-last-updated").count(), 1, "admin: last data refresh indicator is available");
+    assert.equal(await page.locator("#admin-theme-toggle").count(), 1, "admin: persistent dark theme control is available");
+    assert.equal(await page.locator("#stat-total-activities").count(), 1, "admin: total activity metric is available");
+    assert.equal(await page.locator("#stat-approved-activities").count(), 1, "admin: approved activity metric is available");
+    assert.equal(await page.locator("#stat-problem-reports").count(), 1, "admin: problem report metric is available");
+    await page.locator("#admin-theme-toggle").click();
+    assert.equal(await page.locator("html").getAttribute("data-admin-theme"), "dark", "admin: dark theme can be enabled");
   }
   await context.close();
 }
