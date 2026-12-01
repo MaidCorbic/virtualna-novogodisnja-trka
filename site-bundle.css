@@ -15273,3 +15273,61 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
   .challenge-glow-card:first-child .challenge-fact { padding:9px 8px !important; }
   .challenge-flip-front .challenge-info-points b { flex-basis:94px !important; }
 }
+
+
+/* 1 Dec 2026 — hero CTA hierarchy, mobile registration alignment and static challenge card. */
+.button-how-to {
+  min-height:54px !important;
+  padding:0 24px !important;
+  border:1px solid rgba(255,239,198,.82) !important;
+  border-radius:12px !important;
+  background:linear-gradient(135deg,#f4dfad 0%,#d6ad61 100%) !important;
+  color:#132b45 !important;
+  font-weight:850 !important;
+  letter-spacing:.035em;
+  box-shadow:0 12px 28px rgba(174,133,58,.24),inset 0 1px 0 rgba(255,255,255,.55) !important;
+  text-decoration:none !important;
+}
+.button-how-to:hover {
+  transform:translateY(-2px);
+  filter:brightness(1.05);
+  box-shadow:0 16px 32px rgba(174,133,58,.32) !important;
+}
+@media (max-width:760px) {
+  .registration-open-banner .registration-countdown {
+    width:100% !important;
+    justify-items:center !important;
+    align-items:center !important;
+    text-align:center !important;
+  }
+  .registration-open-banner .button-register-compact {
+    display:flex !important;
+    width:min(100%,340px) !important;
+    margin-inline:auto !important;
+    justify-content:center !important;
+    text-align:center !important;
+  }
+  /* On phones, keep the event overview fixed: no tap, flip, swipe or arrow switching. */
+  .hero-challenge-track {
+    display:block !important;
+    overflow:hidden !important;
+    scroll-snap-type:none !important;
+    touch-action:pan-y !important;
+  }
+  .hero-challenge-track > .hero-event-card { display:none !important; }
+  .hero-challenge-track > .hero-event-card:first-child {
+    display:flex !important;
+    width:100% !important;
+    min-height:0 !important;
+  }
+  .hero-challenge-controls,
+  .hero-challenge-carousel .challenge-card-switch,
+  .hero-challenge-carousel .challenge-flip-trigger,
+  .hero-challenge-carousel .challenge-flip-back-trigger {
+    display:none !important;
+  }
+  .hero-challenge-carousel .challenge-info-card { display:none !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .button-how-to { transition:none !important; }
+}
