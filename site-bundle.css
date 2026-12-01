@@ -16093,3 +16093,78 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
     border-color:#9dbbd3 !important;
   }
 }
+
+
+/* 1 Dec 2026 — support section spacing, animated first-edition mark and mobile language control. */
+.edition-mark {
+  display:inline-flex;
+  align-items:baseline;
+  gap:8px;
+  margin:16px 0 2px;
+  padding:0;
+  color:#f3dfb6;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(25px,3vw,34px);
+  font-style:italic;
+  font-weight:700;
+  line-height:1;
+  letter-spacing:.015em;
+  text-shadow:0 2px 16px rgba(4,18,34,.32);
+  background:linear-gradient(110deg,#f5e3bd 0%,#a9d9ef 24%,#e8c985 48%,#c5b7ef 72%,#f5e3bd 100%);
+  background-size:240% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:edition-gradient-shift 5s ease-in-out infinite;
+}
+.edition-mark span {
+  font-size:.72em;
+  font-style:italic;
+  font-weight:600;
+  letter-spacing:.13em;
+}
+@keyframes edition-gradient-shift {
+  0%,100% { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+}
+.issue-report-section {
+  padding-top:clamp(24px,3.2vw,38px) !important;
+}
+@media(max-width:760px) {
+  .issue-report-section {
+    padding-top:24px !important;
+    padding-bottom:48px !important;
+  }
+  .edition-mark {
+    margin-top:12px;
+    margin-bottom:0;
+    font-size:clamp(24px,7vw,31px);
+  }
+  #glavna-navigacija .nav-tools > .language-picker {
+    padding:4px !important;
+    border:1px solid #b8d0e3 !important;
+    border-radius:12px !important;
+    background:linear-gradient(135deg,rgba(235,245,252,.96),rgba(218,234,246,.9)) !important;
+    box-shadow:0 4px 13px rgba(27,56,92,.09),inset 0 1px 0 rgba(255,255,255,.9) !important;
+  }
+  #glavna-navigacija .nav-tools .language-picker select {
+    border:1px solid rgba(117,151,180,.45) !important;
+    border-radius:8px !important;
+    background:rgba(255,255,255,.82) !important;
+    color:#24435f !important;
+    font-weight:800 !important;
+  }
+  html[data-theme="dark"] #glavna-navigacija .nav-tools > .language-picker {
+    border-color:#456984 !important;
+    background:linear-gradient(135deg,#19364e,#142b40) !important;
+    box-shadow:0 4px 13px rgba(0,0,0,.2) !important;
+  }
+  html[data-theme="dark"] #glavna-navigacija .nav-tools .language-picker select {
+    background:#10263a !important;
+    border-color:#456984 !important;
+    color:#e8f3fb !important;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .edition-mark { animation:none !important; }
+}
