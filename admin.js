@@ -335,13 +335,15 @@ function actionButton(label, kind, handler) {
   button.type = "button";
   button.addEventListener("click", async () => {
     if (button.disabled) return;
+    button.disabled = true;
     try {
       await handler();
     } catch (error) {
-      button.disabled = false;
       participantsBody.querySelectorAll("button").forEach((item) => { item.disabled = false; });
       activitiesBody.querySelectorAll("button").forEach((item) => { item.disabled = false; });
       setMessage(dashboardMessage, "Radnja nije završena: " + (error?.message || "greška u vezi"), "error");
+    } finally {
+      if (button.isConnected) button.disabled = false;
     }
   });
   return button;
