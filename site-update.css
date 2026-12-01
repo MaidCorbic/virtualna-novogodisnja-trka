@@ -649,3 +649,27 @@ html[data-theme="dark"] .runner-gift-message small { color: #bfccd9; }
     padding: 3px 4px !important;
   }
 }
+
+
+/* 1 Dec 2026 — lower the desktop clock/date slightly and prevent vertical clipping. */
+@media (min-width: 601px) {
+  .site-meta-bar {
+    overflow: visible !important;
+  }
+  .site-meta-bar .site-meta-clock {
+    align-self: center !important;
+    transform: translateY(4px) !important;
+    overflow: visible !important;
+    line-height: 1.45 !important;
+  }
+  .site-meta-bar .site-meta-clock > time,
+  .site-meta-bar .site-meta-clock .site-meta-date {
+    overflow: visible !important;
+    line-height: 1.45 !important;
+    padding-block: 1px;
+  }
+  .site-meta-bar > .site-meta-inner {
+    min-height: 48px !important;
+    align-items: center !important;
+  }
+}
