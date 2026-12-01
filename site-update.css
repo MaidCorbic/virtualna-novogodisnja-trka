@@ -571,3 +571,56 @@ html[data-theme="dark"] .runner-gift-message small { color: #bfccd9; }
   .site-meta-bar .site-meta-weather { font-size: 8px; }
   .site-meta-bar .site-meta-status { font-size: 7px; padding-inline: 3px; }
 }
+
+
+/* Desktop metadata rail: give the full Tuzla date its own room and align all three facts. */
+.site-meta-bar > .site-meta-inner {
+  grid-template-columns: minmax(0, 1.2fr) minmax(150px, .78fr) minmax(190px, .92fr) !important;
+  align-items: center !important;
+  justify-items: stretch !important;
+  gap: 18px !important;
+  min-height: 44px;
+}
+.site-meta-bar .site-meta-clock {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: clamp(9px, 1.2vw, 16px) !important;
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+}
+.site-meta-bar .site-meta-clock > time:first-child {
+  flex: 0 0 auto;
+  font-size: 1em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.site-meta-bar .site-meta-clock .site-meta-date {
+  display: inline-block;
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 11.5px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.site-meta-bar .site-meta-weather {
+  width: 100%;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+.site-meta-bar .site-meta-status {
+  min-height: 27px;
+  padding: 5px 11px;
+  font-size: 11px;
+  line-height: 1.25;
+}
+@media (min-width: 601px) and (max-width: 980px) {
+  .site-meta-bar > .site-meta-inner { gap: 10px !important; grid-template-columns: minmax(0, 1.2fr) minmax(118px, .72fr) minmax(164px, .9fr) !important; }
+  .site-meta-bar .site-meta-clock { font-size: 10.5px !important; gap: 7px !important; }
+  .site-meta-bar .site-meta-clock .site-meta-date { font-size: 10px; }
+  .site-meta-bar .site-meta-weather { font-size: 10.5px; }
+  .site-meta-bar .site-meta-status { font-size: 9.5px; padding-inline: 7px; }
+}
