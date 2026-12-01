@@ -339,3 +339,26 @@ html[data-theme="dark"] .attachment-help { color:#b9c8d8; }
   .contact-copy { gap: 12px; }
   .contact-copy > .contact-direct, .contact-copy > .contact-social-links { max-width:100%; }
 }
+
+
+/* A direct support action keeps the screenshot-enabled problem form discoverable from the contact section. */
+.contact-problem-link {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  width:100%;
+  max-width:370px;
+  margin-top:4px;
+  padding:14px 16px;
+  border:1px solid #a9cce2;
+  border-radius:11px;
+  color:#173a55;
+  background:linear-gradient(135deg,#f0f8fd,#e4f2fa);
+  text-decoration:none;
+}
+.contact-problem-link strong { font-size:13px; }
+.contact-problem-link span { font-size:11px; line-height:1.55; color:#526d82; }
+.contact-problem-link:hover { border-color:#6ea9cf; background:#e5f3fb; }
+html[data-theme="dark"] .contact-problem-link { color:#e7f3fc; background:#152d43; border-color:#456783; }
+html[data-theme="dark"] .contact-problem-link span { color:#c0d2e2; }
+@media(max-width:700px) { .contact-problem-link { max-width:100%; } }
