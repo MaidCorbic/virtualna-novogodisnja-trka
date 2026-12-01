@@ -525,7 +525,7 @@ async function loadQualityCenter(){
   if(!(x.proof_object_path||x.photo_object_path))warnings.push("Nedostaje dokaz");
   if(String(x.activity_date)<EVENT_START_DATE||String(x.activity_date)>EVENT_END_DATE)warnings.push("Datum izvan perioda");
   if(Number(x.distance_km)>50)warnings.push("Neuobičajeno velika distanca (>50 km)");
-  const key=[x.participant_id,x.activity_date,Number(x.distance_km).toFixed(2)].join("|");if(seen.has(key)){warnings.push("Mogući duplikat istog dana");}else seen.set(key,x.id);
+  const key=[x.participant_id,x.activity_date,x.activity_type,Number(x.distance_km).toFixed(2)].join("|");if(seen.has(key)){warnings.push("Mogući duplikat istog dana");}else seen.set(key,x.id);
   if(warnings.length)flags.push({id:x.id,person:p.full_name||"Nepoznat učesnik",code:p.participant_code||"",type:activityLabels[x.activity_type]||x.activity_type,date:x.activity_date,km:Number(x.distance_km),status:x.review_status,warnings:warnings.join(" · ")});
  }
  qualityCenterRows=flags;
@@ -822,13 +822,13 @@ function renderActivities(){
   const tr=document.createElement("tr"),person=document.createElement("div");person.append(element("span","primary-cell",participant?.full_name||"Nepoznat učesnik"),element("span","secondary-cell",participant?.participant_code||""));tr.append(cell(person));
   const type=document.createElement("div");type.append(element("span","primary-cell",activityLabels[activity.activity_type]||activity.activity_type),element("span","secondary-cell",activity.participant_note||""));
   const duplicate=Boolean(activity.is_duplicate);
-  const outsidePeriod=activity.activity_date<"2026-12-15"||activity.activity_date>"2027-01-15";
+  const outsidePeriod=activity.activity_date<"2026-12-15"||activity.activity_date>"2027-01-03";
   if(duplicate)type.append(element("span","review-warning","Mogući duplikat — provjeri dokaz"));if(outsidePeriod)type.append(element("span","review-warning","Datum izvan perioda događaja"));
   tr.append(cell(type),cell(formatDate(activity.activity_date)),cell(new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(Number(activity.distance_km))+" km"));
   const proofCell=document.createElement("td"),proofSlot=element("div","proof-slot"),proofButton=actionButton("Pripremi link dokaza","",()=>createStorageLink(activity.proof_object_path,proofSlot,proofButton,"Otvori dokaz (5 min)"));proofSlot.append(proofButton);proofCell.append(proofSlot);
   if(activity.photo_object_path){const photoSlot=element("div","proof-slot"),photoButton=actionButton("Pripremi link fotografije","secondary",()=>createStorageLink(activity.photo_object_path,photoSlot,photoButton,"Otvori fotografiju (5 min)"));photoSlot.append(photoButton);proofCell.append(photoSlot);}tr.append(proofCell);
   const review=document.createElement("div");review.append(statusPill(activity.review_status));if(activity.review_note)review.append(element("span","secondary-cell","Napomena: "+activity.review_note));if(activity.reviewed_at)review.append(element("span","secondary-cell","Pregledano: "+formatDate(activity.reviewed_at,true)));
-  const actions=element("div","row-actions");if(activity.review_status!=="approved")actions.append(actionButton("Odobri","approve",()=>reviewActivity(activity,"approved")));if(activity.review_status!=="rejected")actions.append(actionButton("Odbij","reject",()=>reviewActivity(activity,"rejected")));review.append(actions);tr.append(cell(review));
+  const actions=element("div","row-actions");if(activity.review_status!=="approved"){const approve=actionButton("Odobri","approve",()=>reviewActivity(activity,"approved"));approve.disabled=!adminCan("activities.review");actions.append(approve);}if(activity.review_status!=="rejected"){const reject=actionButton("Odbij","reject",()=>reviewActivity(activity,"rejected"));reject.disabled=!adminCan("activities.review");actions.append(reject);}review.append(actions);tr.append(cell(review));
   setResponsiveCellLabels(tr,["Učesnik","Aktivnost","Datum","Udaljenost","Dokaz i fotografija","Status i odluka"]);activitiesBody.append(tr);
  }
 }
