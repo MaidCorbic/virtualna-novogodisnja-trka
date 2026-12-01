@@ -16168,3 +16168,74 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
 @media(prefers-reduced-motion:reduce) {
   .edition-mark { animation:none !important; }
 }
+
+
+/* Compact first-edition signature beside the brand on desktop and mobile. */
+.brand-edition-separator {
+  display:inline-flex !important;
+  align-items:center;
+  align-self:center;
+  margin:0 9px 0 13px;
+  color:rgba(177,197,214,.72);
+  font-family:var(--sans);
+  font-size:20px;
+  font-weight:400;
+  line-height:1;
+}
+.brand-edition-mark {
+  display:inline-flex !important;
+  align-items:baseline;
+  gap:5px;
+  flex:0 0 auto;
+  margin:0 auto 0 0;
+  padding:0;
+  color:#f3dfb6;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:17px;
+  font-style:italic;
+  font-weight:700;
+  line-height:1;
+  letter-spacing:0;
+  white-space:nowrap;
+  background:linear-gradient(110deg,#f5e3bd 0%,#a9d9ef 24%,#e8c985 48%,#c5b7ef 72%,#f5e3bd 100%);
+  background-size:240% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:edition-gradient-shift 5s ease-in-out infinite;
+}
+.brand-edition-mark span {
+  font-size:12px;
+  font-style:italic;
+  font-weight:600;
+  letter-spacing:.09em;
+}
+@media(max-width:1180px) {
+  .brand-edition-separator { margin-inline:8px 7px; font-size:18px; }
+  .brand-edition-mark { font-size:15px; gap:4px; }
+  .brand-edition-mark span { font-size:10px; }
+}
+@media(max-width:760px) {
+  .site-header .header-inner { flex-wrap:nowrap !important; }
+  .brand-edition-separator {
+    display:inline-flex !important;
+    margin:0 5px 0 2px !important;
+    font-size:17px !important;
+  }
+  .brand-edition-mark {
+    display:inline-flex !important;
+    margin:0 auto 0 0 !important;
+    font-size:13px !important;
+    gap:3px !important;
+  }
+  .brand-edition-mark span { font-size:9px !important; letter-spacing:.055em !important; }
+  .site-header .menu-toggle { margin-left:auto !important; }
+}
+@media(max-width:360px) {
+  .brand-edition-separator { margin-right:4px !important; }
+  .brand-edition-mark { font-size:12px !important; }
+  .brand-edition-mark span { font-size:8px !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .brand-edition-mark { animation:none !important; }
+}
