@@ -103,6 +103,16 @@
             <option value="approved">Odobreni</option>
             <option value="rejected">Odbijeni</option>
           </select>
+          <label class="filter-label" for="participant-age-filter">Dobna grupa</label>
+          <select id="participant-age-filter">
+            <option value="all">Sve dobne grupe</option>
+            <option value="18–24 godine">18–24</option>
+            <option value="25–34 godine">25–34</option>
+            <option value="35–44 godine">35–44</option>
+            <option value="45–54 godine">45–54</option>
+            <option value="55–64 godine">55–64</option>
+            <option value="65+ godina">65+</option>
+          </select>
         </div>
         <div class="table-wrap">
           <table>
@@ -128,6 +138,18 @@
             <option value="approved">Odobrene</option>
             <option value="rejected">Odbijene</option>
           </select>
+          <label class="filter-label" for="activity-type-filter">Vrsta aktivnosti</label>
+          <select id="activity-type-filter">
+            <option value="all">Sve aktivnosti</option>
+            <option value="running">Trčanje</option>
+            <option value="walking">Hodanje</option>
+            <option value="hiking">Planinarenje</option>
+            <option value="cycling">Biciklizam</option>
+            <option value="swimming">Plivanje</option>
+            <option value="ferata">Ferata</option>
+            <option value="other">Drugo</option>
+          </select>
+          <button class="button button-quiet" id="export-activities-button" type="button">Izvezi aktivnosti CSV</button>
         </div>
         <div class="table-wrap">
           <table>
