@@ -40,7 +40,10 @@ async function inspect(label, contextOptions) {
     leaderboardPresent: !!document.querySelector("#poredak .leaderboard-table"),
     leaderboardColumns: document.querySelectorAll("#poredak .leaderboard-table thead th").length,
     eventStatus: document.querySelector("#event-status")?.dataset.status || "",
-    clockCentered: (() => { const el = document.querySelector("#tuzla-clock"); if (!el || window.innerWidth > 600) return true; const r = el.getBoundingClientRect(); return Math.abs((r.left + r.right) / 2 - document.documentElement.clientWidth / 2) <= 2; })()
+    clockCentered: (() => { const el = document.querySelector("#tuzla-clock"); if (!el || window.innerWidth > 600) return true; const r = el.getBoundingClientRect(); return Math.abs((r.left + r.right) / 2 - document.documentElement.clientWidth / 2) <= 2; })(),
+    metadataAligned: (() => { const ids = ["tuzla-clock","tuzla-weather","event-status"]; const rects = ids.map(id => document.getElementById(id)?.getBoundingClientRect()); if (rects.some(r => !r)) return false; const centers = rects.map(r => r.top + r.height / 2); return Math.max(...centers) - Math.min(...centers) <= 4; })(),
+    compactMobileDate: (() => { const date = document.querySelector("#tuzla-date"); return window.innerWidth > 600 || /^\\d{2}\\.\\d{2}\\.\\d{4}\\.?$/.test(date?.textContent || ""); })(),
+    styledFilePicker: (() => { const input = document.querySelector("#issue-report-form input[type=file]"); return !!input && !!getComputedStyle(input,"::file-selector-button").borderRadius; })()
   }));
   assert.ok(metrics.title.toLocaleLowerCase("bs").includes("virtualna novogodišnja trka"), `${label}: page title`);
   assert.deepEqual(metrics.missingAnchors, [], `${label}: broken in-page links`);
@@ -48,6 +51,9 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.registrationDisabled, false, `${label}: registration is open immediately`);
   assert.equal(metrics.eventStatus, "open", `${label}: header reports registrations are open`);
   assert.equal(metrics.clockCentered, true, `${label}: mobile clock and date are centered`);
+  assert.equal(metrics.metadataAligned, true, `${label}: clock/date, weather and registration status share one header row`);
+  assert.equal(metrics.compactMobileDate, true, `${label}: mobile date uses a compact numeric format`);
+  assert.equal(metrics.styledFilePicker, true, `${label}: problem-report file picker has a styled button`);
   assert.ok(metrics.contactFormPresent, `${label}: contact form is present`);
   assert.ok(metrics.contactFormAction.includes("/functions/v1/submit-contact-message"), `${label}: contact form uses the secure Supabase endpoint`);
   assert.ok(metrics.globalSnowLayer, `${label}: snowfall layer covers the viewport globally`);
