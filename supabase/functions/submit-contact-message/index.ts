@@ -2,6 +2,16 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const allowedOrigin = "https://maidcorbic.github.io";
+const bucket = "activity-proofs";
+const maxAttachmentBytes = 6 * 1024 * 1024;
+const problemTypes = new Set([
+  "Registracija i pristup",
+  "Slanje aktivnosti ili dokaza",
+  "Provjera statusa",
+  "Rezultati i priznanja",
+  "Tehnička greška na stranici",
+  "Drugo"
+]);
 const corsHeaders = {
   "Access-Control-Allow-Origin": allowedOrigin,
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -21,29 +31,62 @@ async function hashValue(value: string) {
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
+function isImageSignature(bytes: Uint8Array, mime: string) {
+  if (mime === "image/jpeg") return bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  if (mime === "image/png") return bytes.length >= 8 && [137,80,78,71,13,10,26,10].every((value, index) => bytes[index] === value);
+  if (mime === "image/webp") {
+    return bytes.length >= 12 &&
+      String.fromCharCode(...bytes.slice(0, 4)) === "RIFF" &&
+      String.fromCharCode(...bytes.slice(8, 12)) === "WEBP";
+  }
+  return false;
+}
+
 Deno.serve(async (request: Request) => {
   if (request.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (request.method !== "POST") return json({ error: "Method not allowed." }, 405);
   if (request.headers.get("origin") !== allowedOrigin) return json({ error: "Origin not allowed." }, 403);
 
+  let uploadedPath: string | null = null;
+  let client: ReturnType<typeof createClient> | null = null;
   try {
-    const body = await request.json();
-    if (typeof body?.website === "string" && body.website.trim()) return json({ ok: true });
-    const name = typeof body?.name === "string" ? body.name.trim() : "";
-    const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
-    const subject = typeof body?.subject === "string" ? body.subject.trim() : "";
-    const message = typeof body?.message === "string" ? body.message.trim() : "";
-    const category = body?.category === "problem" ? "problem" : "general";
+    const contentType = request.headers.get("content-type") || "";
+    const isMultipart = contentType.toLowerCase().includes("multipart/form-data");
+    const body = isMultipart ? await request.formData() : await request.json();
+    const getText = (key: string) => {
+      const value = body instanceof FormData ? body.get(key) : body?.[key];
+      return typeof value === "string" ? value.trim() : "";
+    };
+    if (getText("website")) return json({ ok: true });
+
+    const name = getText("name");
+    const email = getText("email").toLowerCase();
+    const subject = getText("subject");
+    const message = getText("message");
+    const category = getText("category") === "problem" ? "problem" : "general";
+    const problemType = getText("problem_type");
+    const consentValue = body instanceof FormData ? getText("privacy_consent") === "Da" || getText("privacy_consent") === "true" : body?.privacy_consent === true;
+
     if (name.length < 2 || name.length > 90) return json({ error: "Unesi ispravno ime i prezime." }, 400);
     if (email.length > 160 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "Unesi ispravnu e-mail adresu." }, 400);
     if (subject.length < 3 || subject.length > 120) return json({ error: "Tema poruke nije ispravna." }, 400);
     if (message.length < 10 || message.length > 4000) return json({ error: "Poruka mora imati između 10 i 4000 znakova." }, 400);
-    if (body?.privacy_consent !== true) return json({ error: "Potrebna je saglasnost za obradu podataka radi odgovora." }, 400);
+    if (!consentValue) return json({ error: "Potrebna je saglasnost za obradu prijave i odgovor." }, 400);
+    if (category === "problem" && !problemTypes.has(problemType)) return json({ error: "Odaberi ispravnu vrstu problema." }, 400);
+
+    const candidate = body instanceof FormData ? body.get("attachment") : null;
+    const attachment = candidate instanceof File && candidate.size > 0 ? candidate : null;
+    if (attachment) {
+      if (category !== "problem") return json({ error: "Prilog je dozvoljen samo uz prijavu problema." }, 400);
+      if (attachment.size > maxAttachmentBytes) return json({ error: "Slika može imati najviše 6 MB." }, 413);
+      const bytes = new Uint8Array(await attachment.arrayBuffer());
+      if (!isImageSignature(bytes, attachment.type)) return json({ error: "Dozvoljene su ispravne JPG, PNG ili WEBP slike." }, 415);
+    }
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
     if (!supabaseUrl || !serviceKey) throw new Error("Server configuration is incomplete.");
-    const client = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+    client = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
 
     const ip = request.headers.get("cf-connecting-ip") ||
       request.headers.get("x-real-ip") ||
@@ -58,13 +101,30 @@ Deno.serve(async (request: Request) => {
     if (countError) throw countError;
     if ((count || 0) >= 5) return json({ error: "Previše poruka je poslano s ove mreže. Pokušaj ponovo za sat vremena." }, 429);
 
-    const { error } = await client.from("contact_messages").insert({
-      name, email, subject, message, category, privacy_consent: true, source_ip_hash: ipHash
+    if (attachment) {
+      const extension = attachment.type === "image/jpeg" ? "jpg" : attachment.type === "image/png" ? "png" : "webp";
+      uploadedPath = "problem-reports/" + crypto.randomUUID() + "." + extension;
+      const bytes = new Uint8Array(await attachment.arrayBuffer());
+      const { error: uploadError } = await client.storage.from(bucket).upload(uploadedPath, bytes, {
+        contentType: attachment.type,
+        cacheControl: "3600",
+        upsert: false
+      });
+      if (uploadError) throw uploadError;
+    }
+
+    const { error: insertError } = await client.from("contact_messages").insert({
+      name, email, subject, message, category, problem_type: category === "problem" ? problemType : null,
+      attachment_object_path: uploadedPath, privacy_consent: true, source_ip_hash: ipHash
     });
-    if (error) throw error;
-    return json({ ok: true, message: "Poruka je zaprimljena." }, 201);
+    if (insertError) throw insertError;
+    return json({ ok: true, message: category === "problem" ? "Prijava problema je zaprimljena." : "Poruka je zaprimljena.", attachmentReceived: Boolean(uploadedPath) }, 201);
   } catch (error) {
+    if (uploadedPath && client) {
+      const { error: cleanupError } = await client.storage.from(bucket).remove([uploadedPath]);
+      if (cleanupError) console.error("Failed to clean up orphaned problem attachment:", cleanupError);
+    }
     console.error("Contact submission failed:", error);
-    return json({ error: "Poruku trenutno nije moguće zaprimiti. Pokušaj ponovo kasnije." }, 500);
+    return json({ error: "Prijavu trenutno nije moguće zaprimiti. Provjeri podatke i pokušaj ponovo kasnije." }, 500);
   }
 });
