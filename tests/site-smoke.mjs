@@ -263,13 +263,14 @@ async function inspectAuxiliary(route, selector) {
 }
 
 try {
+  await inspectAuxiliary("admin.html", "#login-form");
+  await inspectAdminMobile();
+  console.log("PASS: admin login page, module loading and mobile layout checks.");
   await inspect("desktop", { viewport: { width: 1440, height: 1000 } });
   await inspect("mobile-iphone", { ...devices["iPhone 13"] });
   for (const width of [320, 360, 390, 430, 760]) {
     await inspect(`mobile-${width}`, { viewport: { width, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
   }
-  await inspectAuxiliary("admin.html", "#login-form");
-  await inspectAdminMobile();
   await inspectAuxiliary("medal.html", "#medal-form");
   await inspectAuxiliary("verify.html?id=00000000-0000-4000-8000-000000000000", "#verification-status");
   await inspectAuxiliary("reset-password.html", "#reset-form");
