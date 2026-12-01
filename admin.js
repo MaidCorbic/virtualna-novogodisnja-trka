@@ -638,8 +638,8 @@ async function saveParticipantClub(participant, input, button) {
   }
   participant.club_name = clubName || null;
   await writeAuditLog("participant_club_update","participant",participant.id,"Ažuriran sportski klub učesnika "+participant.participant_code,{participant_code:participant.participant_code});
+  await loadDashboardSummary();await loadParticipantsPage();renderStats();
   setMessage(dashboardMessage, "Podatak o klubu je ažuriran.", "success");
-  renderStats();
 }
 
 async function updateAchievement(participant, approved) {
