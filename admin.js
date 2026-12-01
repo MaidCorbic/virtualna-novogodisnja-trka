@@ -404,77 +404,65 @@ async function updateParticipant(participant, nextStatus) {
   await loadDashboard();
 }
 
-function renderActivities() {
+function getFilteredActivities() {
   const query = $("#activity-search").value.trim().toLocaleLowerCase("bs");
   const filter = $("#activity-filter").value;
   const typeFilter = $("#activity-type-filter")?.value || "all";
+  const fromDate = $("#activity-date-from")?.value || "";
+  const toDate = $("#activity-date-to")?.value || "";
   const participantById = new Map(participants.map((item) => [item.id, item]));
-  const rows = activities.filter((activity) => {
+  return activities.filter((activity) => {
     const participant = participantById.get(activity.participant_id);
-    const haystack = [
-      participant?.full_name, participant?.participant_code,
-      activityLabels[activity.activity_type], activity.participant_note
-    ].filter(Boolean).join(" ").toLocaleLowerCase("bs");
+    const haystack = [participant?.full_name, participant?.participant_code, activityLabels[activity.activity_type], activity.participant_note].filter(Boolean).join(" ").toLocaleLowerCase("bs");
+    const date = String(activity.activity_date || "").slice(0, 10);
     return (filter === "all" || activity.review_status === filter)
       && (typeFilter === "all" || activity.activity_type === typeFilter)
+      && (!fromDate || date >= fromDate) && (!toDate || date <= toDate)
       && haystack.includes(query);
   });
+}
 
+function renderActivities() {
+  const rows = getFilteredActivities();
+  const totalKm = rows.reduce((sum, item) => sum + (Number(item.distance_km) || 0), 0);
+  const pending = rows.filter((item) => item.review_status === "pending").length;
+  const approved = rows.filter((item) => item.review_status === "approved").length;
+  const summary = $("#activity-filter-summary");
+  if (summary) summary.textContent = `Prikaz: ${rows.length} aktivnosti · ${totalKm.toLocaleString("bs-BA", { maximumFractionDigits: 2 })} km ukupno · ${pending} na čekanju · ${approved} odobreno. Zbir uključuje sve statuse u prikazu.`;
+  const participantById = new Map(participants.map((item) => [item.id, item]));
   activitiesBody.replaceChildren();
   if (!rows.length) {
     const tr = document.createElement("tr");
     const td = cell("Nema aktivnosti koje odgovaraju odabranim kriterijima.", "empty-cell");
-    td.colSpan = 6;
-    tr.append(td);
-    activitiesBody.append(tr);
-    return;
+    td.colSpan = 6; tr.append(td); activitiesBody.append(tr); return;
   }
-
   for (const activity of rows) {
     const participant = participantById.get(activity.participant_id);
     const tr = document.createElement("tr");
     const person = document.createElement("div");
-    person.append(
-      element("span", "primary-cell", participant?.full_name || "Nepoznat učesnik"),
-      element("span", "secondary-cell", participant?.participant_code || "")
-    );
+    person.append(element("span", "primary-cell", participant?.full_name || "Nepoznat učesnik"), element("span", "secondary-cell", participant?.participant_code || ""));
     tr.append(cell(person));
-
     const type = document.createElement("div");
-    type.append(
-      element("span", "primary-cell", activityLabels[activity.activity_type] || activity.activity_type),
-      element("span", "secondary-cell", activity.participant_note || "")
-    );
-    tr.append(cell(type));
-    tr.append(cell(formatDate(activity.activity_date)));
-    tr.append(cell(new Intl.NumberFormat("bs-BA", { maximumFractionDigits: 2 }).format(Number(activity.distance_km)) + " km"));
-
+    type.append(element("span", "primary-cell", activityLabels[activity.activity_type] || activity.activity_type), element("span", "secondary-cell", activity.participant_note || ""));
+    tr.append(cell(type), cell(formatDate(activity.activity_date)), cell(new Intl.NumberFormat("bs-BA", { maximumFractionDigits: 2 }).format(Number(activity.distance_km)) + " km"));
     const proofCell = document.createElement("td");
     const proofSlot = element("div", "proof-slot");
     const proofButton = actionButton("Pripremi link dokaza", "", () => createStorageLink(activity.proof_object_path, proofSlot, proofButton, "Otvori dokaz (5 min)"));
-    proofSlot.append(proofButton);
-    proofCell.append(proofSlot);
+    proofSlot.append(proofButton); proofCell.append(proofSlot);
     if (activity.photo_object_path) {
       const photoSlot = element("div", "proof-slot");
       const photoButton = actionButton("Pripremi link fotografije", "secondary", () => createStorageLink(activity.photo_object_path, photoSlot, photoButton, "Otvori fotografiju (5 min)"));
-      photoSlot.append(photoButton);
-      proofCell.append(photoSlot);
+      photoSlot.append(photoButton); proofCell.append(photoSlot);
     }
     tr.append(proofCell);
-
     const review = document.createElement("div");
     review.append(statusPill(activity.review_status));
     if (activity.review_note) review.append(element("span", "secondary-cell", "Napomena: " + activity.review_note));
+    if (activity.reviewed_at) review.append(element("span", "secondary-cell", "Pregledano: " + formatDate(activity.reviewed_at, true)));
     const actions = element("div", "row-actions");
-    if (activity.review_status !== "approved") {
-      actions.append(actionButton("Odobri", "approve", () => reviewActivity(activity, "approved")));
-    }
-    if (activity.review_status !== "rejected") {
-      actions.append(actionButton("Odbij", "reject", () => reviewActivity(activity, "rejected")));
-    }
-    review.append(actions);
-    tr.append(cell(review));
-    activitiesBody.append(tr);
+    if (activity.review_status !== "approved") actions.append(actionButton("Odobri", "approve", () => reviewActivity(activity, "approved")));
+    if (activity.review_status !== "rejected") actions.append(actionButton("Odbij", "reject", () => reviewActivity(activity, "rejected")));
+    review.append(actions); tr.append(cell(review)); activitiesBody.append(tr);
   }
 }
 
@@ -715,7 +703,7 @@ function exportActivitiesCsv() {
   }
   const participantById = new Map(participants.map((item) => [item.id, item]));
   const headers = ["Kod učesnika","Ime i prezime","Vrsta aktivnosti","Datum aktivnosti","Udaljenost (km)","Status provjere","Napomena učesnika","Napomena organizatora","Datum pregleda"];
-  const rows = activities.map((activity) => {
+  const rows = getFilteredActivities().map((activity) => {
     const participant = participantById.get(activity.participant_id);
     return [
       participant?.participant_code, participant?.full_name,
@@ -736,7 +724,7 @@ function exportActivitiesCsv() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "virtualna-novogodisnja-trka-aktivnosti.csv";
+  link.download = "virtualna-novogodisnja-trka-aktivnosti-filtrirane.csv";
   document.body.append(link);
   link.click();
   link.remove();
@@ -818,6 +806,8 @@ $("#participant-age-filter")?.addEventListener("change", renderParticipants);
 $("#activity-search").addEventListener("input", renderActivities);
 $("#activity-filter").addEventListener("change", renderActivities);
 $("#activity-type-filter")?.addEventListener("change", renderActivities);
+$("#activity-date-from")?.addEventListener("change", renderActivities);
+$("#activity-date-to")?.addEventListener("change", renderActivities);
 $("#clear-contact-messages")?.addEventListener("click", clearAllContactMessages);
 $("#contact-message-search")?.addEventListener("input", renderContactMessages);
 $("#contact-status-filter")?.addEventListener("change", renderContactMessages);
