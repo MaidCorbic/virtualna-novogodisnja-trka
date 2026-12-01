@@ -149,8 +149,13 @@
             <option value="ferata">Ferata</option>
             <option value="other">Drugo</option>
           </select>
-          <button class="button button-quiet" id="export-activities-button" type="button">Izvezi aktivnosti CSV</button>
+          <label class="filter-label" for="activity-date-from">Od datuma</label>
+          <input id="activity-date-from" type="date" aria-label="Aktivnosti od datuma">
+          <label class="filter-label" for="activity-date-to">Do datuma</label>
+          <input id="activity-date-to" type="date" aria-label="Aktivnosti do datuma">
+          <button class="button button-quiet" id="export-activities-button" type="button">Izvezi prikaz CSV</button>
         </div>
+        <p class="table-footnote activity-filter-summary" id="activity-filter-summary" role="status" aria-live="polite">Prikaz svih evidentiranih aktivnosti.</p>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Učesnik</th><th>Aktivnost</th><th>Datum</th><th>Udaljenost</th><th>Dokaz / fotografija</th><th>Status / odluka</th></tr></thead>
