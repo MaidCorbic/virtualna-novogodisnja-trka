@@ -169,3 +169,15 @@ Tek kada su sve stavke 1–5 potvrđene, organizator može zasebno odobriti prom
 - [ ] Uključiti MFA za svaki administratorski račun i provjeriti prijavu s drugim faktorom.
 - [ ] Ponoviti HTTP end-to-end i mobilni smoke test nakon što GitHub Pages završi deployment.
 - [ ] Pregledati Supabase Security Advisor upozorenja za postojeće javne `SECURITY DEFINER` funkcije; ne uklanjati ih bez provjere javnih funkcija i pristupa.
+
+
+## Optimizacija Admin panela (02.12.2026.)
+
+- [x] Registracije, aktivnosti i kontakt-poruke prebačene na serversku paginaciju od 25 zapisa.
+- [x] Server-side pretraga i filteri za sve tri evidencije.
+- [x] Dashboard KPI i grafici prebačeni na agregatne PostgreSQL RPC funkcije.
+- [x] Broj aktivnosti i odobrena kilometraža po učesniku učitavaju se agregatno za prikazanu stranicu.
+- [x] Provjera duplikata aktivnosti radi na nivou cijele baze, a ne samo trenutno učitane stranice.
+- [x] Historija aktivnosti učesnika učitava se na zahtjev pri otvaranju profila.
+- [x] CSV i završni izvještaji preuzimaju sve filtrirane podatke tek na zahtjev.
+- [ ] Obaviti ručni test svih filtera, stranica, statusnih promjena i izvoza kroz prijavljeni administratorski račun na GitHub Pages.
