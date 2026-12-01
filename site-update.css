@@ -624,3 +624,28 @@ html[data-theme="dark"] .runner-gift-message small { color: #bfccd9; }
   .site-meta-bar .site-meta-weather { font-size: 10.5px; }
   .site-meta-bar .site-meta-status { font-size: 9.5px; padding-inline: 7px; }
 }
+
+
+/* Preserve the compact three-part metadata rail on phones; desktop sizing must not leak below 600px. */
+@media (max-width: 600px) {
+  .site-meta-bar > .site-meta-inner {
+    grid-template-columns: minmax(0,1.55fr) minmax(0,.72fr) minmax(0,1.1fr) !important;
+    gap: 6px !important;
+    min-height: 38px;
+  }
+  .site-meta-bar .site-meta-clock {
+    width: 100% !important;
+    gap: 5px !important;
+    font-size: clamp(9px,2.65vw,11px) !important;
+    white-space: nowrap !important;
+  }
+  .site-meta-bar .site-meta-clock .site-meta-date {
+    font-size: .9em !important;
+    white-space: nowrap !important;
+  }
+  .site-meta-bar .site-meta-weather { font-size: clamp(8px,2.45vw,10px) !important; }
+  .site-meta-bar .site-meta-status {
+    font-size: clamp(7px,2.05vw,8px) !important;
+    padding: 3px 4px !important;
+  }
+}
