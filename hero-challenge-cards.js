@@ -13,6 +13,7 @@
   let scrollFrame = 0;
 
   let tearTimer = 0;
+  let swipeStart = null;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function show(index, behavior = "smooth") {
@@ -63,6 +64,23 @@
   previous.addEventListener("click", () => show(active - 1));
   next.addEventListener("click", () => show(active + 1));
   dots.forEach((dot, index) => dot.addEventListener("click", () => show(index)));
+
+  // Explicit touch gesture handling keeps the two-card carousel reliable on phones.
+  // A left swipe advances; a right swipe returns to the previous card.
+  track.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "touch" || event.target.closest("button,a,input,select,textarea")) return;
+    swipeStart = { x: event.clientX, y: event.clientY };
+  }, { passive: true });
+  track.addEventListener("pointerup", (event) => {
+    if (!swipeStart || event.pointerType !== "touch") return;
+    const dx = event.clientX - swipeStart.x;
+    const dy = event.clientY - swipeStart.y;
+    swipeStart = null;
+    if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.15) return;
+    const target = Math.max(0, Math.min(slides.length - 1, active + (dx < 0 ? 1 : -1)));
+    show(target);
+  }, { passive: true });
+  track.addEventListener("pointercancel", () => { swipeStart = null; }, { passive: true });
 
   track.addEventListener("scroll", () => {
     if (scrollFrame) cancelAnimationFrame(scrollFrame);
