@@ -484,3 +484,160 @@ html[data-theme="dark"] input[type="file"]::file-selector-button {
 }
 
 .contact-problem-link { display: none !important; }
+
+
+/* Contact social cards now use the exact same stacked label/value treatment as the direct email card. */
+.contact-copy .contact-social-links .contact-direct > span:first-child {
+  display: block !important;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  flex: 0 1 auto;
+  white-space: normal;
+}
+.contact-copy .contact-social-links .contact-direct > span:first-child small,
+.contact-copy .contact-social-links .contact-direct > span:first-child strong {
+  display: block !important;
+  white-space: normal;
+}
+.contact-copy .contact-social-links .contact-direct > span:first-child small {
+  margin: 0 0 3px;
+}
+.contact-copy .contact-social-links .contact-direct > span:first-child strong {
+  overflow-wrap: anywhere;
+}
+
+/* Distinct, calm teal treatment for the problem-report submit action. */
+#issue-report-form .contact-submit {
+  border-color: #287b75;
+  background: linear-gradient(115deg, #3d958d 0%, #287b75 100%);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(31, 105, 100, .16);
+  transition: background .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+#issue-report-form .contact-submit:hover:not(:disabled) {
+  background: linear-gradient(115deg, #347f79 0%, #216963 100%);
+  box-shadow: 0 11px 22px rgba(31, 105, 100, .22);
+  transform: translateY(-1px);
+}
+#issue-report-form .contact-submit:focus-visible {
+  outline: 3px solid rgba(61, 149, 141, .3);
+  outline-offset: 3px;
+}
+#issue-report-form .contact-submit:disabled { opacity: .65; }
+html[data-theme="dark"] #issue-report-form .contact-submit {
+  border-color: #4ba69d;
+  background: linear-gradient(115deg, #347f79, #236963);
+  color: #fff;
+}
+
+/* FAQ redesign: editorial accordion cards with clear open/closed states. */
+.faq-section { position: relative; }
+.faq-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  max-width: 1040px;
+  margin: 34px auto 0;
+  align-items: start;
+}
+.faq-item {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #dce6ef;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #fff 0%, #f7fafd 100%);
+  box-shadow: 0 8px 24px rgba(15, 39, 63, .045);
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.faq-item:hover {
+  border-color: #b8cbdc;
+  box-shadow: 0 12px 28px rgba(15, 39, 63, .075);
+  transform: translateY(-1px);
+}
+.faq-item[open] {
+  border-color: #c9ad78;
+  background: linear-gradient(145deg, #fffdf8 0%, #fff 100%);
+  box-shadow: 0 13px 30px rgba(111, 83, 39, .09);
+}
+.faq-item summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 68px;
+  padding: 17px 54px 17px 19px;
+  color: #18324b;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+  list-style: none;
+  cursor: pointer;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+";
+  position: absolute;
+  top: 50%;
+  right: 17px;
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border: 1px solid #d6e1ea;
+  border-radius: 50%;
+  background: #edf3f8;
+  color: #315b7b;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1;
+  transform: translateY(-50%);
+  transition: transform .18s ease, background .18s ease;
+}
+.faq-item[open] summary::after {
+  content: "−";
+  border-color: #d8c49f;
+  background: #f5ead4;
+  color: #80602f;
+}
+.faq-item summary:focus-visible {
+  outline: 3px solid rgba(52, 124, 174, .25);
+  outline-offset: -3px;
+}
+.faq-item > p {
+  margin: 0;
+  padding: 0 19px 19px;
+  color: #64778c;
+  font-size: 12px;
+  line-height: 1.8;
+}
+html[data-theme="dark"] .faq-item {
+  border-color: #344d66;
+  background: linear-gradient(145deg, #1a3048, #14283e);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+}
+html[data-theme="dark"] .faq-item:hover { border-color: #58728b; }
+html[data-theme="dark"] .faq-item[open] {
+  border-color: #8c754f;
+  background: linear-gradient(145deg, #263548, #1b3046);
+}
+html[data-theme="dark"] .faq-item summary { color: #f0f5fa; }
+html[data-theme="dark"] .faq-item summary::after {
+  border-color: #405b75;
+  background: #263f57;
+  color: #e1c58e;
+}
+html[data-theme="dark"] .faq-item[open] summary::after {
+  border-color: #8c754f;
+  background: #453a29;
+}
+html[data-theme="dark"] .faq-item > p { color: #c0cedc; }
+@media (max-width: 760px) {
+  .faq-list { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 26px; }
+  .faq-item summary { min-height: 60px; padding: 15px 50px 15px 16px; }
+  .faq-item > p { padding: 0 16px 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-item { transition: none; }
+  .faq-item:hover { transform: none; }
+}
