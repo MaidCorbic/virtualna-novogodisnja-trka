@@ -298,3 +298,44 @@ html[data-theme="dark"] .public-participants-table td { color:#eef4fa; }
   display: block;
   min-width: 0;
 }
+
+
+/* Keep the contact links aligned with the top of the section instead of vertically centering them beside the taller form. */
+.contact-section { align-items: start !important; }
+.contact-copy {
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 13px;
+  min-width: 0;
+}
+.contact-copy h2, .contact-copy p { margin-top: 0; }
+.contact-copy h2 { margin-bottom: 0; }
+.contact-copy p { margin-bottom: 0; }
+.contact-copy > .contact-direct { flex: 0 0 auto; }
+.contact-copy > .contact-social-links {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 10px;
+  margin: 0;
+}
+.problem-attachment-field input[type="file"] {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px;
+  border: 1px dashed #9bb3c9;
+  border-radius: 9px;
+  background: rgba(236,245,251,.72);
+  color: var(--ink, #18324b);
+  font: inherit;
+}
+.attachment-help { display:block; margin-top:7px; color:#687d91; font-size:11px; line-height:1.55; }
+.attachment-help.is-error { color:#b42318; font-weight:700; }
+html[data-theme="dark"] .problem-attachment-field input[type="file"] { background:#102238; color:#edf3fa; border-color:#48627b; }
+html[data-theme="dark"] .attachment-help { color:#b9c8d8; }
+@media(max-width:700px) {
+  .contact-copy { gap: 12px; }
+  .contact-copy > .contact-direct, .contact-copy > .contact-social-links { max-width:100%; }
+}
