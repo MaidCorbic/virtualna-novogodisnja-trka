@@ -502,3 +502,72 @@ html[data-theme="dark"] .runner-gift-message small { color: #bfccd9; }
   .site-meta-weather,
   .site-meta-status { grid-row: 1 !important; }
 }
+
+
+/* Final desktop/mobile metadata alignment: clock/date, Tuzla weather and open status share one centered rail. */
+.site-meta-bar > .site-meta-inner {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) !important;
+  align-items: center !important;
+  justify-content: stretch !important;
+  justify-items: stretch !important;
+  gap: 12px !important;
+  min-height: 38px;
+}
+.site-meta-bar .site-meta-clock {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  justify-self: start !important;
+  align-self: center !important;
+  display: inline-flex !important;
+  align-items: baseline !important;
+  flex-wrap: nowrap !important;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 !important;
+  gap: 12px !important;
+  white-space: nowrap !important;
+  line-height: 1.2;
+}
+.site-meta-bar .site-meta-weather {
+  position: static !important;
+  transform: none !important;
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  justify-self: center !important;
+  align-self: center !important;
+  margin: 0 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  line-height: 1.2;
+}
+.site-meta-bar .site-meta-status {
+  position: static !important;
+  transform: none !important;
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+  justify-self: end !important;
+  align-self: center !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+  line-height: 1.2;
+}
+@media (max-width: 600px) {
+  .site-meta-bar > .site-meta-inner {
+    grid-template-columns: minmax(0,1.55fr) minmax(0,.72fr) minmax(0,1.1fr) !important;
+    gap: 6px !important;
+    min-height: 38px;
+  }
+  .site-meta-bar .site-meta-clock { gap: 5px !important; font-size: clamp(9px,2.65vw,11px); }
+  .site-meta-bar .site-meta-weather { font-size: clamp(8px,2.45vw,10px); }
+  .site-meta-bar .site-meta-status { font-size: clamp(7px,2.05vw,8px); padding: 3px 4px; }
+}
+@media (max-width: 360px) {
+  .site-meta-bar > .site-meta-inner { gap: 4px !important; }
+  .site-meta-bar .site-meta-clock { font-size: 8.5px; gap: 3px !important; }
+  .site-meta-bar .site-meta-weather { font-size: 8px; }
+  .site-meta-bar .site-meta-status { font-size: 7px; padding-inline: 3px; }
+}
