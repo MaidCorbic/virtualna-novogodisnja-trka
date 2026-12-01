@@ -1326,6 +1326,7 @@ raceSupabase.auth.onAuthStateChange((event, session) => {
     setDashboardVisible(false);
     if (loginForm) loginForm.hidden = false;
     if (recoveryPanel) recoveryPanel.hidden = true;
-    if ($("#login-mfa-panel")) $("#login-mfa-panel").hidden = true;\n    pendingAdminMfaUser=null; pendingAdminMfaChallenge=null;
+    if ($("#login-mfa-panel")) $("#login-mfa-panel").hidden = true;
+    pendingAdminMfaUser=null; pendingAdminMfaChallenge=null;
   }
 });
