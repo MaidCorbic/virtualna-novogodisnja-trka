@@ -17,3 +17,11 @@
 .participant-activity-status.is-rejected{background:#fde9e8;color:#9a3434}
 @media(prefers-reduced-motion:reduce){.participant-progress-track span{transition:none}}
 @media(max-width:560px){.participant-progress{padding:15px}.participant-progress-copy{align-items:flex-start;flex-direction:column;gap:3px}.participant-activity-top{align-items:flex-start;flex-direction:column;gap:6px}}
+
+html[data-theme="dark"] .participant-progress{background:#102238;border-color:#38516a}
+html[data-theme="dark"] .participant-progress-copy{color:#eef5fb}
+html[data-theme="dark"] .participant-progress>p{color:#b1c4d6}
+html[data-theme="dark"] .participant-activity-item{background:#182d43;border-color:#38516a}
+html[data-theme="dark"] .participant-activity-top strong{color:#eef5fb}
+html[data-theme="dark"] .participant-activity-item p{color:#b1c4d6}
+html[data-theme="dark"] .participant-activity-history h4{color:#eef5fb}
