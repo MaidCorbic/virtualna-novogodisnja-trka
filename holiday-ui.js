@@ -67,4 +67,55 @@
   });
 
   copy();
+  // Optional night sky: aurora and stars are purely decorative and respect reduced-motion preferences.
+  const skyButton = document.getElementById("sky-toggle");
+  const skyLabel = document.getElementById("sky-toggle-label");
+  const skyLayer = document.getElementById("aurora-sky-layer");
+  const starfield = document.getElementById("starfield-layer");
+  if (skyButton && skyLabel && skyLayer && starfield) {
+    let skyEnabled = false;
+    try { skyEnabled = localStorage.getItem("race-sky") === "on"; } catch {}
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const words = {
+      bs: { on: "Aurora: uključena", off: "Aurora: isključena", enable: "Uključi auroru i zvijezde", disable: "Isključi auroru i zvijezde" },
+      en: { on: "Aurora: on", off: "Aurora: off", enable: "Enable aurora and stars", disable: "Disable aurora and stars" },
+      de: { on: "Aurora: an", off: "Aurora: aus", enable: "Polarlicht und Sterne einschalten", disable: "Polarlicht und Sterne ausschalten" }
+    };
+    const language = () => document.documentElement.lang || "bs";
+    const updateSkyControl = () => {
+      const copy = words[language()] || words.bs;
+      skyLabel.textContent = skyEnabled ? copy.on : copy.off;
+      skyButton.setAttribute("aria-label", skyEnabled ? copy.disable : copy.enable);
+      skyButton.setAttribute("aria-pressed", String(skyEnabled));
+      skyButton.classList.toggle("is-active", skyEnabled);
+      document.documentElement.classList.toggle("sky-effects-enabled", skyEnabled);
+    };
+    const seedStars = () => {
+      if (starfield.childElementCount) return;
+      const count = reduceMotion ? 54 : 96;
+      const fragment = document.createDocumentFragment();
+      for (let i = 0; i < count; i += 1) {
+        const star = document.createElement("span");
+        star.className = "aurora-star" + (i % 13 === 0 ? " star-large" : "");
+        const x = (i * 37.17 + (i % 7) * 11.3) % 100;
+        const y = (i * 19.73 + (i % 9) * 7.1) % 100;
+        star.style.left = x.toFixed(2) + "%";
+        star.style.top = y.toFixed(2) + "%";
+        star.style.setProperty("--twinkle-duration", (3.2 + (i % 9) * .38) + "s");
+        star.style.setProperty("--twinkle-delay", ((i % 11) * -.41) + "s");
+        fragment.append(star);
+      }
+      starfield.append(fragment);
+    };
+    skyButton.addEventListener("click", () => {
+      skyEnabled = !skyEnabled;
+      if (skyEnabled) seedStars();
+      try { localStorage.setItem("race-sky", skyEnabled ? "on" : "off"); } catch {}
+      updateSkyControl();
+    });
+    if (skyEnabled) seedStars();
+    updateSkyControl();
+    window.addEventListener("race-language-change", updateSkyControl);
+  }
+
 })();
