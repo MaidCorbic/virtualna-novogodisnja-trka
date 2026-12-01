@@ -387,6 +387,7 @@ async function verifyAdministrator(user) {
   currentUser = user;
   $("#admin-identity").textContent = user.email || "Prijavljeni administrator";
   await loadDashboard();
+  startAdminAutoRefresh();
   setDashboardVisible(true);
   await recordSecurityEvent('login',{user_agent:navigator.userAgent.slice(0,180)});
   resetAdminInactivityTimer();
@@ -403,6 +404,7 @@ async function refreshAdminQuietly(){
  try{
   await loadDashboardSummary();
   await Promise.all([loadParticipantsPage(),loadActivitiesPage(),loadContactPage(),loadAuditLog(),loadChecklist(),loadAdminOperations(),loadAdminEnhancements()]);
+  await loadWorkQueue();
   renderStats();
   const stamp=$("#admin-last-updated");if(stamp)stamp.textContent="Automatski osvježeno: "+formatDate(new Date().toISOString(),true);
  }catch(error){console.warn("Automatsko osvježavanje nije uspjelo.",error);}
