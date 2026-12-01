@@ -984,12 +984,37 @@ loginForm.addEventListener("submit", async (event) => {
   setMessage(loginMessage, "Provjera pristupa…");
   try {
     const formData = new FormData(loginForm);
-    const { data, error } = await raceSupabase.auth.signInWithPassword({
-      email: String(formData.get("email") || "").trim(),
-      password: String(formData.get("password") || "")
+    const email = String(formData.get("email") || "").trim();
+    const password = String(formData.get("password") || "");
+    const response = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: {
+        apikey: SUPABASE_PUBLISHABLE_KEY,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ email, password })
     });
-    if (error) throw error;
-    const authorized = await verifyAdministrator(data.user);
+    let authData = {};
+    try { authData = await response.json(); } catch {}
+    if (!response.ok) {
+      const detail = authData.msg || authData.message || authData.error_description || authData.error || "";
+      if (response.status === 400 || response.status === 401) {
+        throw new Error("E-mail ili lozinka nisu ispravni. Provjeri podatke i pokušaj ponovo.");
+      }
+      if (response.status === 429) {
+        throw new Error("Previše pokušaja prijave. Sačekaj nekoliko minuta pa pokušaj ponovo.");
+      }
+      throw new Error(detail || "Prijava nije uspjela (HTTP " + response.status + ").");
+    }
+    if (!authData.access_token || !authData.refresh_token || !authData.user) {
+      throw new Error("Supabase nije vratio potpunu prijavnu sesiju. Pokušaj ponovo.");
+    }
+    const { data: sessionData, error: sessionError } = await raceSupabase.auth.setSession({
+      access_token: authData.access_token,
+      refresh_token: authData.refresh_token
+    });
+    if (sessionError) throw sessionError;
+    const authorized = await verifyAdministrator(sessionData.user || authData.user);
     if (authorized) setMessage(loginMessage, "");
   } catch (adminError) {
     currentUser = null;
