@@ -85,7 +85,7 @@
   const loadWeather = async () => {
     if (!weather) return;
     try {
-      const response = await fetch(endpoint, { cache: "no-store" });
+      const response = await fetch(endpoint);
       if (!response.ok) throw new Error("Weather request failed");
       const data = await response.json();
       const current = data.current;
@@ -98,6 +98,19 @@
     }
   };
 
+  let weatherTimer = null;
+  const startWeatherRefresh = () => {
+    if (!weatherTimer && !document.hidden) weatherTimer = window.setInterval(loadWeather, 15 * 60 * 1000);
+  };
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      if (weatherTimer) window.clearInterval(weatherTimer);
+      weatherTimer = null;
+    } else {
+      loadWeather();
+      startWeatherRefresh();
+    }
+  });
   loadWeather();
-  window.setInterval(loadWeather, 15 * 60 * 1000);
+  startWeatherRefresh();
 })();
