@@ -4,6 +4,8 @@ const statusNode = document.querySelector("#medal-status");
 const result = document.querySelector("#medal-result");
 const button = document.querySelector("#verify-button");
 let medalData = null;
+const presetCode = new URLSearchParams(location.search).get("code");
+if (presetCode && form?.elements.namedItem("code")) form.elements.namedItem("code").value = presetCode.toUpperCase();
 
 const escapeXml = (value) => String(value).replace(/[<>&'"]/g, (char) => ({
   "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;"
