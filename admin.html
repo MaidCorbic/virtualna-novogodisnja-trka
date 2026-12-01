@@ -169,6 +169,21 @@
           </div>
         </div>
         <p class="table-footnote">Poruke iz kontakt-forme stižu ovdje. Odgovor se šalje direktno s tvoje e-mail aplikacije.</p>
+        <div class="toolbar contact-inbox-toolbar">
+          <label class="search-label" for="contact-message-search">Pretraga poruka</label>
+          <input id="contact-message-search" type="search" placeholder="Ime, e-mail, tema ili sadržaj poruke">
+          <label class="filter-label" for="contact-status-filter">Status poruke</label>
+          <select id="contact-status-filter">
+            <option value="all">Svi statusi</option>
+            <option value="new">Nova</option>
+            <option value="read">Pročitana</option>
+            <option value="in_progress">U obradi</option>
+            <option value="replied">Odgovoreno</option>
+            <option value="resolved">Riješeno</option>
+            <option value="rejected">Odbijeno</option>
+            <option value="archived">Arhivirana</option>
+          </select>
+        </div>
         <div class="table-wrap">
           <table class="contact-inbox-table">
             <thead><tr><th>Pošiljalac</th><th>Vrsta</th><th>Tema</th><th>Datum</th><th>Poruka</th><th>Prilog</th><th>Status</th><th>Odgovor</th><th>Upravljanje</th></tr></thead>
