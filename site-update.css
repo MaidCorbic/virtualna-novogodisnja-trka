@@ -353,3 +353,7 @@ html[data-theme="dark"] .runner-gift-message small { color: #bfccd9; }
   }
   .site-meta-date { margin-left: 2px; }
 }
+
+
+/* Date uses the same typeface and weight as the Tuzla clock. */
+.site-meta-date { font-family: inherit; font-weight: inherit; letter-spacing: inherit; }
