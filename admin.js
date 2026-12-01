@@ -32,6 +32,7 @@ const participantsBody = $("#participants-body");
 const activitiesBody = $("#activities-body");
 
 let currentUser = null;
+let adminPermissions = {};
 let assignableAdmins = [];
 let participants = [];
 let activities = [];
@@ -148,6 +149,7 @@ async function writeAuditLog(action, entityType, entityId, summary, metadata = {
 }
 
 async function loadAuditLog() {
+  const section=$("#admin-audit");if(!adminCan("audit.read")){if(section)section.hidden=true;return;}if(section)section.hidden=false;
   const status = $("#audit-status");
   if (!auditAvailable) { if (status) status.textContent = "Evidencija nije aktivna. Potrebna je migracija admin_control_centre."; return; }
   const { data, error } = await raceSupabase.from("admin_audit_logs")
@@ -186,6 +188,7 @@ function renderAuditLogs() {
 }
 
 async function loadChecklist() {
+  const section=$("#admin-checklist");if(!adminCan("is_super_admin")){if(section)section.hidden=true;return;}if(section)section.hidden=false;
   const list = $("#admin-checklist-list");
   if (!list || !checklistAvailable) return;
   const { data, error } = await raceSupabase.from("admin_event_checklist")
@@ -307,7 +310,7 @@ async function loadAdminNotifications(){
  const jump=actionButton("Otvori","",()=>{const target=item.entity_type==="participant"?"#admin-participants":item.entity_type==="activity"?"#admin-activities":"#admin-messages";document.querySelector(target)?.scrollIntoView({behavior:"smooth",block:"start"});});controls.append(jump);row.append(copy,controls);host.append(row);}
 }
 async function loadEmailOutbox(){
- const body=$("#email-outbox-body"),summary=$("#email-outbox-summary");if(!body||!summary)return;
+ const section=$("#admin-email-center"),body=$("#email-outbox-body"),summary=$("#email-outbox-summary");if(!body||!summary)return;if(!adminCan("is_super_admin")){if(section)section.hidden=true;return;}if(section)section.hidden=false;
  const {data,error}=await raceSupabase.from("email_outbox").select("id,template_key,recipient_email,recipient_name,status,attempts,last_error,created_at,sent_at").order("created_at",{ascending:false}).limit(60);
  if(error){summary.textContent="Red e-mailova nije dostupan. Provjeri migraciju.";body.replaceChildren();return;}
  emailOutboxRows=data||[];const count=s=>emailOutboxRows.filter(x=>x.status===s).length;summary.textContent=count("queued")+" na čekanju · "+count("sent")+" poslano · "+count("failed")+" neuspješno";body.replaceChildren();
@@ -317,7 +320,7 @@ async function loadEmailOutbox(){
  tr.append(cell(person),cell(names[x.template_key]||x.template_key),cell(status),cell(x.attempts+" pokušaja · "+formatDate(x.sent_at||x.created_at,true)),cell(action));setResponsiveCellLabels(tr,["Primalac","Predložak","Status dostave","Pokušaji / vrijeme","Radnja"]);body.append(tr);}
 }
 async function loadSystemHealth(){
- const host=$("#admin-health-grid");if(!host)return;host.replaceChildren(element("p","empty-state","Provjera dostupnosti…"));
+ const section=$("#admin-system-health"),host=$("#admin-health-grid");if(!host)return;if(!adminCan("system.read")){if(section)section.hidden=true;return;}if(section)section.hidden=false;host.replaceChildren(element("p","empty-state","Provjera dostupnosti…"));
  const checks=[["Učesnici","participants"],["Aktivnosti","activity_submissions"],["Kontakt inbox","contact_messages"],["Obavijesti","admin_notifications"],["E-mail red","email_outbox"],["Sigurnosni dnevnik","admin_security_events"]];
  const results=await Promise.all(checks.map(async([label,table])=>{const {count,error}=await raceSupabase.from(table).select("id",{count:"exact",head:true});return{label,ok:!error,count,error:error?.message};}));
  let mfaText="MFA status nije dostupan";try{const m=await raceSupabase.auth.mfa.getAuthenticatorAssuranceLevel(),current=m.data?.currentLevel||"aal1",next=m.data?.nextLevel||current;mfaText=current==="aal2"?"MFA aktivan (AAL2)":next==="aal2"?"MFA je upisan; sesija još nije AAL2":"MFA nije aktiviran";$("#admin-mfa-status").textContent=mfaText;await recordSecurityEvent("mfa_status",{current_level:current,next_level:next});}catch{$("#admin-mfa-status").textContent=mfaText;}
@@ -347,7 +350,7 @@ async function verifyMfaEnrollment(){
 $("#mfa-enroll-button")?.addEventListener("click",beginMfaEnrollment);$("#mfa-verify-button")?.addEventListener("click",verifyMfaEnrollment);
 
 async function loadAdminSecurityEvents(){
- const body=$("#admin-security-events");if(!body)return;const {data,error}=await raceSupabase.from("admin_security_events").select("actor_email,event_type,details,created_at").order("created_at",{ascending:false}).limit(30);body.replaceChildren();
+ const section=$("#admin-security"),body=$("#admin-security-events");if(!body)return;if(!adminCan("system.read")){if(section)section.hidden=true;return;}if(section)section.hidden=false;const {data,error}=await raceSupabase.from("admin_security_events").select("actor_email,event_type,details,created_at").order("created_at",{ascending:false}).limit(30);body.replaceChildren();
  if(error){const tr=document.createElement("tr"),td=cell("Sigurnosni dnevnik nije dostupan.","empty-cell");td.colSpan=4;tr.append(td);body.append(tr);return;}
  adminSecurityRows=data||[];const names={login:"Prijava",logout:"Odjava",session_timeout:"Automatska odjava",mfa_status:"Provjera MFA",reauthentication:"Ponovna potvrda identiteta"};
  if(!adminSecurityRows.length){const tr=document.createElement("tr"),td=cell("Još nema evidentiranih sigurnosnih događaja.","empty-cell");td.colSpan=4;tr.append(td);body.append(tr);return;}
@@ -393,6 +396,7 @@ async function verifyAdministrator(user) {
   if (error) throw error;
   if (data !== true) throw new Error("Ovaj korisnički račun nema administratorske ovlasti za događaj.");
   currentUser = user;
+  await loadAdminPermissions();
   $("#admin-identity").textContent = user.email || "Prijavljeni administrator";
   await loadDashboard();
   startAdminAutoRefresh();
@@ -457,6 +461,7 @@ async function fetchQueryRows(query,pageSize=500){
  const rows=[];for(let offset=0;;offset+=pageSize){const {data,error}=await query.range(offset,offset+pageSize-1);if(error)throw error;const page=data||[];rows.push(...page);if(page.length<pageSize)break;}return rows;
 }
 async function loadActivitiesPage(){
+ if(!adminCan("activities.read")){$("#admin-activities").hidden=true;activities=[];activityTotal=0;return;}$("#admin-activities").hidden=false;
  const status=$("#activity-filter")?.value||"all",type=$("#activity-type-filter")?.value||"all",from=$("#activity-date-from")?.value||"",to=$("#activity-date-to")?.value||"",term=safeFilterText($("#activity-search")?.value);
  const summaryResult=await raceSupabase.rpc("admin_activity_summary",{p_status:status,p_type:type,p_from:from||null,p_to:to||null,p_search:term||null});
  if(summaryResult.error)throw summaryResult.error;activitySummary=summaryResult.data||{};
@@ -467,6 +472,7 @@ async function loadActivitiesPage(){
  renderActivities();
 }
 async function loadContactPage(){
+ if(!adminCan("support.read")){$("#admin-messages").hidden=true;contactMessages=[];contactTotal=0;return;}$("#admin-messages").hidden=false;
  const status=$("#contact-status-filter")?.value||"all",term=safeFilterText($("#contact-message-search")?.value);
  let q=raceSupabase.from("contact_messages").select("id,name,email,subject,message,category,problem_type,attachment_object_path,status,priority,assigned_to,internal_note,created_at",{count:"exact"});
  if(status==="new")q=q.or("status.eq.new,status.is.null");else if(status!=="all")q=q.eq("status",status);
@@ -508,10 +514,10 @@ async function loadDiplomaCenter(){
  diplomaCenterRows=(data||[]).map(p=>({...p,approved_km:Number(p.approved_km||0),certificate:p.certificate_number?{certificate_number:p.certificate_number,revoked_at:p.certificate_revoked_at}:null}));
  body.replaceChildren();$("#diploma-center-count").textContent=diplomaCenterRows.length+" kandidata";
  if(!diplomaCenterRows.length){const tr=document.createElement("tr"),td=cell("Još nema učesnika koji ispunjavaju uslov za diplomu (4 odobrena km u periodu događaja).","empty-cell");td.colSpan=6;tr.append(td);body.append(tr);return;}
- for(const p of diplomaCenterRows){const tr=document.createElement("tr"),person=element("div","");person.append(element("strong","",p.full_name),element("small","secondary-cell",p.achievement_approved?"Diploma odobrena":"Čeka odluku"));const cert=p.certificate&&!p.certificate.revoked_at?p.certificate.certificate_number:(p.certificate?.revoked_at?"Povučena":"—");const action=actionButton(p.achievement_approved?"Poništi odobrenje":"Izdaj diplomu",p.achievement_approved?"reject":"approve",async()=>{await updateAchievement(p,!p.achievement_approved);});tr.append(cell(person),cell(p.participant_code),cell(new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(p.approved_km)+" km"),cell(p.achievement_approved?"Odobrena":"Nije odobrena"),cell(cert),cell(action));body.append(tr);}
+ for(const p of diplomaCenterRows){const tr=document.createElement("tr"),person=element("div","");person.append(element("strong","",p.full_name),element("small","secondary-cell",p.achievement_approved?"Diploma odobrena":"Čeka odluku"));const cert=p.certificate&&!p.certificate.revoked_at?p.certificate.certificate_number:(p.certificate?.revoked_at?"Povučena":"—");const action=actionButton(p.achievement_approved?"Poništi odobrenje":"Izdaj diplomu",p.achievement_approved?"reject":"approve",async()=>{await updateAchievement(p,!p.achievement_approved);});action.disabled=!adminCan("diplomas.manage");tr.append(cell(person),cell(p.participant_code),cell(new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(p.approved_km)+" km"),cell(p.achievement_approved?"Odobrena":"Nije odobrena"),cell(cert),cell(action));body.append(tr);}
 }
 async function loadQualityCenter(){
- const body=$("#quality-center-body");if(!body)return;
+ const section=$("#admin-quality"),body=$("#quality-center-body");if(!body)return;if(!adminCan("activities.read")){if(section)section.hidden=true;return;}if(section)section.hidden=false;
  const {data,error}=await raceSupabase.from("activity_submissions").select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,review_status,participants!activity_submissions_participant_id_fkey(full_name,participant_code)").order("activity_date",{ascending:false}).limit(1000);
  if(error)throw error;
  const rows=data||[],seen=new Map(),flags=[];
@@ -530,6 +536,8 @@ async function loadQualityCenter(){
  body.replaceChildren();if(!flags.length){const tr=document.createElement("tr"),td=cell("Nisu pronađena upozorenja u trenutno evidentiranim aktivnostima.","empty-cell");td.colSpan=6;tr.append(td);body.append(tr);return;}
  for(const x of flags){const tr=document.createElement("tr"),person=element("div","");person.append(element("strong","",x.person),element("small","secondary-cell",x.code));const action=actionButton("Otvori aktivnosti","secondary",()=>{const search=$("#activity-search");if(search){search.value=x.code||x.person;activityPage=0;loadActivitiesPage().catch(showDashboardLoadError);}document.querySelector("#admin-activities")?.scrollIntoView({behavior:"smooth"});});tr.append(cell(person),cell(x.type),cell(formatDate(x.date)),cell(x.km+" km"),cell(element("span","review-warning",x.warnings)),cell(action));body.append(tr);}
 }
+async function loadAdminPermissions(){const {data,error}=await raceSupabase.rpc("admin_get_my_permissions");if(error)throw error;adminPermissions=data||{};}
+function adminCan(permission){return adminPermissions[permission]===true;}
 async function loadAssignableAdmins(){const {data,error}=await raceSupabase.rpc("admin_list_assignable_users");assignableAdmins=error?[]:(data||[]);if(contactMessages.length)renderContactMessages();}
 const roleLabels={registration_admin:"Registracije i diplome",activity_moderator:"Moderator aktivnosti",support:"Podrška učesnicima",auditor:"Revizor",read_only:"Samo čitanje"};
 async function loadAdminRoleCenter(){const host=$("#admin-roles");if(!host)return;const {data:isSuper,error:superError}=await raceSupabase.rpc("is_event_super_admin");if(superError||isSuper!==true){host.hidden=true;return;}host.hidden=false;const {data,error}=await raceSupabase.rpc("admin_list_user_roles");if(error){setMessage($("#admin-role-message"),"Uloge nisu učitane: "+error.message,"error");return;}const body=$("#admin-role-body");body.replaceChildren();if(!(data||[]).length){const tr=document.createElement("tr"),td=cell("Nema dodatnih administratorskih uloga.","empty-cell");td.colSpan=4;tr.append(td);body.append(tr);return;}for(const item of data){const tr=document.createElement("tr"),remove=actionButton("Ukloni","reject",async()=>{if(!confirm("Ukloniti administratorsku ulogu za "+item.email+"?"))return;remove.disabled=true;const {error:e}=await raceSupabase.rpc("admin_remove_user_role",{p_email:item.email});if(e){setMessage($("#admin-role-message"),e.message,"error");remove.disabled=false;return;}await writeAuditLog("admin_role_removed","admin",item.user_id,"Uklonjena uloga za "+item.email,{role:item.role_key});await loadAdminRoleCenter();await loadAssignableAdmins();});tr.append(cell(item.email),cell(roleLabels[item.role_key]||item.role_key),cell(formatDate(item.assigned_at,true)),cell(remove));body.append(tr);}}
@@ -724,6 +732,7 @@ function actionButton(label, kind, handler) {
 }
 
 async function saveParticipantClub(participant, input, button) {
+  if(!adminCan("clubs.manage")){setMessage(dashboardMessage,"Tvoj administratorski nalog nema ovlaštenje za uređivanje klubova.","error");return;}
   const clubName = input.value.trim();
   const previousClubName = participant.club_name || null;
   if (clubName.length > 120) {
@@ -754,6 +763,7 @@ function printIssuedCertificate(cert) {
   popup.document.close();
 }
 async function updateAchievement(participant, approved) {
+  if(!adminCan("diplomas.manage")){setMessage(dashboardMessage,"Tvoj administratorski nalog nema ovlaštenje za izdavanje ili povlačenje diploma.","error");return;}
   const action=approved?"izdati zvaničnu diplomu":"povući postojeću diplomu";
   if(!window.confirm("Želiš li "+action+" za "+participant.full_name+"?"))return;
   const rpc=approved?"admin_issue_certificate":"admin_revoke_certificate";
@@ -765,6 +775,7 @@ async function updateAchievement(participant, approved) {
 }
 
 async function updateParticipant(participant, nextStatus) {
+  if(!adminCan("registrations.manage")){setMessage(dashboardMessage,"Tvoj administratorski nalog nema ovlaštenje za upravljanje registracijama.","error");return;}
   const verb = nextStatus === "approved" ? "odobriti" : nextStatus === "rejected" ? "odbiti" : "vratiti na čekanje";
   if (!window.confirm("Želiš li " + verb + " prijavu učesnika " + participant.full_name + "?")) return;
 
@@ -845,6 +856,7 @@ async function createStorageLink(objectPath, targetCell, button, label) {
 }
 
 async function reviewActivity(activity, nextStatus) {
+  if(!adminCan("activities.review")){setMessage(dashboardMessage,"Tvoj administratorski nalog nema ovlaštenje za moderiranje aktivnosti.","error");return;}
   const verb = nextStatus === "approved" ? "odobriti" : "odbiti";
   if (!window.confirm("Želiš li " + verb + " ovu aktivnost (" + activity.distance_km + " km)?")) return;
   const reviewNote = window.prompt("Napomena organizatora (opcionalno):", activity.review_note || "");
@@ -911,18 +923,18 @@ function renderContactMessages(){
   const attachment=document.createElement("td");if(item.attachment_object_path){const b=actionButton("Pripremi link","",()=>createStorageLink(item.attachment_object_path,attachment,b,"Otvori prilog (5 min)"));attachment.append(b);}else attachment.append(element("span","secondary-cell","—"));tr.append(attachment);
   const status=document.createElement("select");status.className="contact-status-select";status.setAttribute("aria-label","Status kontakt-poruke");
   [["new","Nova"],["read","Pročitana"],["in_progress","U obradi"],["replied","Odgovoreno"],["resolved","Riješeno"],["rejected","Odbijeno"],["archived","Arhivirana"]].forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;status.append(option);});
-  status.value=item.status||"new";status.addEventListener("change",async()=>{const prev=item.status||"new",next=status.value;status.disabled=true;try{const {error}=await raceSupabase.from("contact_messages").update({status:next}).eq("id",item.id);if(error)throw error;item.status=next;await writeAuditLog("message_status","message",item.id,"Promijenjen status kontakt-poruke",{before:{status:prev},after:{status:next},category:item.category||"general"});await loadDashboardSummary();renderStats();setMessage(dashboardMessage,"Status kontakt-poruke je ažuriran.","success");}catch(error){status.value=prev;setMessage(dashboardMessage,"Status poruke nije sačuvan: "+(error?.message||"greška u vezi"),"error");}finally{status.disabled=false;}});tr.append(cell(status));
+  status.value=item.status||"new";status.disabled=!adminCan("support.manage");status.addEventListener("change",async()=>{const prev=item.status||"new",next=status.value;status.disabled=true;try{const {error}=await raceSupabase.from("contact_messages").update({status:next}).eq("id",item.id);if(error)throw error;item.status=next;await writeAuditLog("message_status","message",item.id,"Promijenjen status kontakt-poruke",{before:{status:prev},after:{status:next},category:item.category||"general"});await loadDashboardSummary();renderStats();setMessage(dashboardMessage,"Status kontakt-poruke je ažuriran.","success");}catch(error){status.value=prev;setMessage(dashboardMessage,"Status poruke nije sačuvan: "+(error?.message||"greška u vezi"),"error");}finally{status.disabled=false;}});tr.append(cell(status));
   const replyTemplate=element("select","reply-template-select");replyTemplate.setAttribute("aria-label","Predložak odgovora");const replyOptions=[["standard","Standardni odgovor"],["received","Potvrda prijema"],["details","Tražimo dodatne informacije"],["evidence","Dopuna dokaza aktivnosti"],["resolved","Problem je riješen"],["thanks","Zahvala za učešće"]];for(const [value,label] of replyOptions){const option=document.createElement("option");option.value=value;option.textContent=label;replyTemplate.append(option);}
   const mail=element("a","proof-link","Odgovori e-mailom"),nl=String.fromCharCode(10),greeting="Poštovani/a "+item.name+",",signoff="Organizator Virtualne novogodišnje trke";
   const bodies={standard:[greeting,"","Hvala na javljanju u vezi s događajem Virtualna novogodišnja trka.","","[Upiši odgovor ovdje]","","Srdačan pozdrav,",signoff].join(nl),received:[greeting,"","Potvrđujemo da smo zaprimili Vašu poruku. Organizator će je pregledati i javiti Vam se čim bude moguće.","","Hvala na strpljenju.","",signoff].join(nl),details:[greeting,"","Molimo Vas da nam pošaljete dodatne informacije kako bismo mogli provjeriti Vaš upit. Ako je potrebno, priložite screenshot ili drugi relevantan dokaz.","","Hvala na saradnji.","",signoff].join(nl),evidence:[greeting,"","Molimo Vas da dostavite jasniji dokaz aktivnosti na kojem se mogu provjeriti datum i ostvarena udaljenost. Aktivnost će ostati na čekanju dok se provjera ne završi.","","Hvala na razumijevanju.","",signoff].join(nl),resolved:[greeting,"","Prijavljeni problem je pregledan i riješen. Ako se poteškoća ponovi, slobodno nam se ponovo javite.","","Srdačan pozdrav,",signoff].join(nl),thanks:[greeting,"","Hvala Vam na učešću u Prvoj virtualnoj novogodišnjoj trci u Tuzli. Vaš trud i doprinos zajedničkom izazovu su nam važni.","","Srdačan pozdrav,",signoff].join(nl)};
   const update=()=>{mail.href="mailto:"+encodeURIComponent(item.email)+"?subject="+encodeURIComponent("Re: "+item.subject)+"&body="+encodeURIComponent(bodies[replyTemplate.value]||bodies.standard);};replyTemplate.addEventListener("change",update);update();const reply=element("div","reply-cell");reply.append(replyTemplate,mail);const workflow=element("div","support-workflow");
   const priority=element("select","reply-template-select");priority.setAttribute("aria-label","Prioritet poruke");
-  [["low","Nizak prioritet"],["normal","Normalan prioritet"],["high","Visok prioritet"],["urgent","Hitno"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;priority.append(o);});priority.value=item.priority||"normal";
+  [["low","Nizak prioritet"],["normal","Normalan prioritet"],["high","Visok prioritet"],["urgent","Hitno"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;priority.append(o);});priority.value=item.priority||"normal";priority.disabled=!adminCan("support.manage");
   const assignee=element("select","reply-template-select");assignee.setAttribute("aria-label","Zaduženi administrator");const unassigned=document.createElement("option");unassigned.value="";unassigned.textContent="Nije dodijeljeno";assignee.append(unassigned);
-  for(const admin of assignableAdmins){const o=document.createElement("option");o.value=admin.user_id;o.textContent=admin.email;assignee.append(o);}assignee.value=item.assigned_to||"";
-  const note=document.createElement("textarea");note.className="support-internal-note";note.rows=2;note.maxLength=2000;note.placeholder="Interna napomena (samo administratori)";note.value=item.internal_note||"";
+  for(const admin of assignableAdmins){const o=document.createElement("option");o.value=admin.user_id;o.textContent=admin.email;assignee.append(o);}assignee.value=item.assigned_to||"";assignee.disabled=!adminCan("support.manage");
+  const note=document.createElement("textarea");note.className="support-internal-note";note.rows=2;note.maxLength=2000;note.placeholder="Interna napomena (samo administratori)";note.value=item.internal_note||"";note.disabled=!adminCan("support.manage");
   const save=actionButton("Sačuvaj obradu","secondary",async()=>{save.disabled=true;const before={priority:item.priority||"normal",assigned_to:item.assigned_to||null,internal_note:item.internal_note||null};const after={priority:priority.value,assigned_to:assignee.value||null,internal_note:note.value.trim()||null};try{const {error}=await raceSupabase.from("contact_messages").update({...after,updated_at:new Date().toISOString()}).eq("id",item.id);if(error)throw error;Object.assign(item,after);await writeAuditLog("support_workflow","message",item.id,"Ažurirana obrada poruke",{before,after});setMessage(dashboardMessage,"Prioritet, zaduženje i interna napomena su sačuvani.","success");}catch(e){setMessage(dashboardMessage,"Obrada poruke nije sačuvana: "+e.message,"error");}finally{save.disabled=false;}});
-  workflow.append(priority,assignee,note,save,actionButton("Arhiviraj","secondary",()=>deleteContactMessage(item)));
+  const archive=actionButton("Arhiviraj","secondary",()=>deleteContactMessage(item));save.disabled=!adminCan("support.manage");archive.disabled=!adminCan("support.manage");workflow.append(priority,assignee,note,save,archive);
   tr.append(cell(reply),cell(workflow));setResponsiveCellLabels(tr,["Pošiljalac","Vrsta","Tema","Datum","Poruka","Prilog","Status","Odgovor","Podrška / arhiva"]);body.append(tr);
  }
 }
