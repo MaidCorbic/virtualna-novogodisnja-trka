@@ -728,10 +728,10 @@ function exportActivitiesCsv() {
   });
   const csvCell = (value) => {
     let safe = String(value ?? "");
-    if (/^[\\s\\u0000-\\u001f]*[=+@-]/.test(safe)) safe = "'" + safe;
+    if (/^[\s\u0000-\u001f]*[=+@-]/.test(safe)) safe = "'" + safe;
     return '"' + safe.replaceAll('"', '""') + '"';
   };
-  const csv = "\\uFEFF" + [headers, ...rows].map((row) => row.map(csvCell).join(";")).join("\\r\\n");
+  const csv = String.fromCharCode(0xfeff) + [headers, ...rows].map((row) => row.map(csvCell).join(";")).join(String.fromCharCode(13, 10));
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
