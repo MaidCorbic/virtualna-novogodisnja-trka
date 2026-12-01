@@ -706,11 +706,11 @@ function renderActivities() {
   activityPage=Math.min(activityPage,Math.max(0,Math.ceil(totalRows/ADMIN_PAGE_SIZE)-1));
   const rows=filteredRows.slice(activityPage*ADMIN_PAGE_SIZE,(activityPage+1)*ADMIN_PAGE_SIZE);
   renderPagination($("#activities-pagination"),totalRows,activityPage,ADMIN_PAGE_SIZE,next=>{activityPage=next;renderActivities();});
-  const totalKm = rows.reduce((sum, item) => sum + (Number(item.distance_km) || 0), 0);
-  const pending = rows.filter((item) => item.review_status === "pending").length;
-  const approved = rows.filter((item) => item.review_status === "approved").length;
+  const totalKm = filteredRows.reduce((sum, item) => sum + (Number(item.distance_km) || 0), 0);
+  const pending = filteredRows.filter((item) => item.review_status === "pending").length;
+  const approved = filteredRows.filter((item) => item.review_status === "approved").length;
   const summary = $("#activity-filter-summary");
-  if (summary) summary.textContent = `Prikaz: ${rows.length} aktivnosti · ${totalKm.toLocaleString("bs-BA", { maximumFractionDigits: 2 })} km ukupno · ${pending} na čekanju · ${approved} odobreno. Zbir uključuje sve statuse u prikazu.`;
+  if (summary) summary.textContent = `Prikaz: ${totalRows} aktivnosti · ${totalKm.toLocaleString("bs-BA", { maximumFractionDigits: 2 })} km ukupno · ${pending} na čekanju · ${approved} odobreno. Zbir uključuje sve statuse u filteru.`;
   const participantById = new Map(participants.map((item) => [item.id, item]));
   activitiesBody.replaceChildren();
   if (!rows.length) {
