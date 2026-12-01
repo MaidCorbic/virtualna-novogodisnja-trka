@@ -388,7 +388,7 @@ async function verifyAdministrator(user) {
 
 function debounce(fn,wait=250){let timer;return(...args)=>{clearTimeout(timer);timer=setTimeout(()=>fn(...args),wait);};}
 function showDashboardLoadError(error){setMessage(dashboardMessage,"Podaci nisu učitani: "+(error?.message||"greška u vezi"),"error");}
-function safeFilterText(value){return String(value||"").trim().replace(/[,%()]/g," ").replace(/\s+/g," ").slice(0,80);}
+function safeFilterText(value){return String(value||"").trim().replace(/[^a-zA-Z0-9À-ž\\s@._-]/g," ").replace(/\\s+/g," ").slice(0,80);}
 function buildParticipantsQuery({withCount=false}={}){
  let q=raceSupabase.from("participants").select("id,participant_code,full_name,email,city,country,club_name,age,gender,is_minor,guardian_name,guardian_email,registration_status,achievement_approved,created_at",{count:withCount?"exact":undefined});
  const status=$("#participant-filter")?.value||"all",age=$("#participant-age-filter")?.value||"all",from=$("#participant-date-from")?.value||"",to=$("#participant-date-to")?.value||"",term=safeFilterText($("#participant-search")?.value);
@@ -422,8 +422,8 @@ async function fetchQueryRows(query,pageSize=500){
  const rows=[];for(let offset=0;;offset+=pageSize){const {data,error}=await query.range(offset,offset+pageSize-1);if(error)throw error;const page=data||[];rows.push(...page);if(page.length<pageSize)break;}return rows;
 }
 async function loadActivitiesPage(){
- const status=$("#activity-filter")?.value||"all",type=$("#activity-type-filter")?.value||"all",from=$("#activity-date-from")?.value||"",to=$("#activity-date-to")?.value||"";
- const summaryResult=await raceSupabase.rpc("admin_activity_summary",{p_status:status,p_type:type,p_from:from||null,p_to:to||null});
+ const status=$("#activity-filter")?.value||"all",type=$("#activity-type-filter")?.value||"all",from=$("#activity-date-from")?.value||"",to=$("#activity-date-to")?.value||"",term=safeFilterText($("#activity-search")?.value);
+ const summaryResult=await raceSupabase.rpc("admin_activity_summary",{p_status:status,p_type:type,p_from:from||null,p_to:to||null,p_search:term||null});
  if(summaryResult.error)throw summaryResult.error;activitySummary=summaryResult.data||{};
  const q=await buildActivitiesQuery({withCount:true});
  const {data,error,count}=await q.range(activityPage*ADMIN_PAGE_SIZE,(activityPage+1)*ADMIN_PAGE_SIZE-1);
