@@ -396,7 +396,7 @@ function buildParticipantsQuery({withCount=false}={}){
  const ages={"18–24 godine":[18,24],"25–34 godine":[25,34],"35–44 godine":[35,44],"45–54 godine":[45,54],"55–64 godine":[55,64],"65+ godina":[65,130]};
  if(ages[age])q=q.gte("age",ages[age][0]).lte("age",ages[age][1]);
  if(from)q=q.gte("created_at",from+"T00:00:00+01:00");
- if(to){const next=new Date(to+"T00:00:00Z");next.setUTCDate(next.getUTCDate()+1);q=q.lt("created_at",next.toISOString());}
+ if(to){const next=new Date(to+"T12:00:00Z");next.setUTCDate(next.getUTCDate()+1);q=q.lt("created_at",next.toISOString().slice(0,10)+"T00:00:00+01:00");}
  if(term)q=q.or(["full_name","email","participant_code","city","country","club_name"].map(k=>k+".ilike.%"+term+"%").join(","));
  return q.order("created_at",{ascending:false}).order("id",{ascending:false});
 }
@@ -415,7 +415,7 @@ async function buildActivitiesQuery({withCount=false}={}){
  const status=$("#activity-filter")?.value||"all",type=$("#activity-type-filter")?.value||"all",from=$("#activity-date-from")?.value||"",to=$("#activity-date-to")?.value||"",term=safeFilterText($("#activity-search")?.value);
  let q=raceSupabase.from("activity_submissions").select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,reviewed_at,created_at,participants!activity_submissions_participant_id_fkey(full_name,participant_code,country,city,club_name)",{count:withCount?"exact":undefined});
  if(status!=="all")q=q.eq("review_status",status);if(type!=="all")q=q.eq("activity_type",type);if(from)q=q.gte("activity_date",from);if(to)q=q.lte("activity_date",to);
- if(term){const {data:matched,error}=await raceSupabase.from("participants").select("id").or(["full_name","participant_code"].map(k=>k+".ilike.%"+term+"%").join(",")).limit(1000);if(error)throw error;const ids=(matched||[]).map(x=>x.id);const ors=["participant_note.ilike.%"+term+"%","activity_type.ilike.%"+term+"%"];if(ids.length)ors.push("participant_id.in.("+ids.join(",")+")");q=q.or(ors.join(","));}
+ if(term){const {data:matched,error}=await raceSupabase.from("participants").select("id").or(["full_name","participant_code"].map(k=>k+".ilike.%"+term+"%").join(",")).limit(1000);if(error)throw error;const ids=(matched||[]).map(x=>x.id);const ors=["participant_note.ilike.%"+term+"%","activity_type.ilike.%"+term+"%"];const matchingTypes=Object.entries(activityLabels).filter(([,label])=>label.toLocaleLowerCase("bs").includes(term.toLocaleLowerCase("bs"))).map(([key])=>key);if(matchingTypes.length)ors.push("activity_type.in.("+matchingTypes.join(",")+")");if(ids.length)ors.push("participant_id.in.("+ids.join(",")+")");q=q.or(ors.join(","));}
  return q.order("created_at",{ascending:false}).order("id",{ascending:false});
 }
 async function fetchQueryRows(query,pageSize=500){
