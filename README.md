@@ -152,5 +152,9 @@ Nove migracije:
 - `20261202000900_admin_activity_duplicate_flags.sql`
 - `20261202001000_remove_redundant_contact_index.sql`
 - `20261202001100_activity_search_localized_labels.sql`
+- `20261202001200_restrict_unused_public_participant_lists.sql`
 
 RPC funkcije su `SECURITY INVOKER`, provjeravaju `public.is_event_admin()` i imaju EXECUTE privilegiju samo za `authenticated`; dodani su indeksi za sortiranje, filtere i provjeru duplikata.
+
+
+Neaktivni javni RPC endpointi za listu odobrenih učesnika i leaderboard više nisu dostupni anonimnim ili prijavljenim korisnicima. Javni status učesnika i provjera finisher diplome ostaju dostupni kroz namjenske tokove koji provjeravaju pristupni token odnosno verifikacijski ID.
