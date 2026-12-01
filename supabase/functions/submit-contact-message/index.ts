@@ -64,10 +64,18 @@ Deno.serve(async (request: Request) => {
 
     const name = getText("name");
     const email = getText("email").toLowerCase();
-    const subject = getText("subject");
+    let subject = getText("subject");
     const message = getText("message");
     const category = getText("category") === "problem" ? "problem" : "general";
-    const problemType = getText("problem_type");
+    let problemType = getText("problem_type");
+    // Accept older cached pages that included the problem type in the subject.
+    if (category === "problem" && !problemType) {
+      const legacySubject = subject.match(/^\[([^\]]+)\]\s*(.*)$/);
+      if (legacySubject && problemTypes.has(legacySubject[1])) {
+        problemType = legacySubject[1];
+        subject = legacySubject[2].trim();
+      }
+    }
     const consentValue = body instanceof FormData ? getText("privacy_consent") === "Da" || getText("privacy_consent") === "true" : body?.privacy_consent === true;
 
     if (name.length < 2 || name.length > 90) return json({ error: "Unesi ispravno ime i prezime." }, 400);
