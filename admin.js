@@ -243,7 +243,7 @@ function renderAnalytics(){
  $("#analytics-summary").textContent=Number(dashboardSummary.participants_total||0)+" prijava · "+Number(dashboardSummary.participants_approved||0)+" odobrenih učesnika · "+new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(Number(dashboardSummary.approved_km||0))+" odobrenih km · "+Number(dashboardSummary.finishers||0)+" učesnika s ostvarenim minimumom.";
 }
 
-function openParticipantDetails(participant) {
+async function openParticipantDetails(participant) {
   const dialog=$("#participant-detail-dialog"),content=$("#participant-detail-content");
   if(!dialog||!content)return;
   content.replaceChildren();$("#participant-detail-title").textContent=participant.full_name||"Detalji učesnika";
