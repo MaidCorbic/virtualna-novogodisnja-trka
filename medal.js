@@ -74,8 +74,10 @@ form.addEventListener("submit", async (event) => {
     document.querySelector("#medal-code").textContent = code;
     const qrBlock = document.querySelector("#medal-qr-block");
     const qrImage = document.querySelector("#medal-qr");
+    const verificationLink = document.querySelector("#medal-verification-link");
     if (qrDataUrl) {
       qrImage.src = qrDataUrl;
+      verificationLink.href = verifyUrl.toString();
       qrBlock.hidden = false;
     } else {
       qrBlock.hidden = true;
@@ -98,6 +100,17 @@ document.querySelector("#download-medal").addEventListener("click", () => {
   const link = document.createElement("a");
   link.href = url;
   link.download = "diploma-" + medalData.code + ".svg";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+document.querySelector("#download-finisher-card").addEventListener("click", () => {
+  if (!medalData) return;
+  const blob = new Blob([buildMedalSvg()], { type: "image/svg+xml;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "finisher-kartica-" + medalData.code + ".svg";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
