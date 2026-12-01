@@ -25,3 +25,6 @@
 .medal-qr-block img{display:block;width:92px;height:92px;image-rendering:pixelated}
 .medal-qr-block span{color:#183451;font-size:8px;font-weight:900;letter-spacing:.12em}
 @media(max-width:560px){.medal-qr-block img{width:82px;height:82px}}
+
+.medal-qr-block a{color:#176b78;font-size:10px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.medal-actions .secondary{background:#e8edf4;color:#243b59}
