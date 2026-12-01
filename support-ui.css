@@ -362,3 +362,92 @@ html[data-theme="dark"] .attachment-help { color:#b9c8d8; }
 html[data-theme="dark"] .contact-problem-link { color:#e7f3fc; background:#152d43; border-color:#456783; }
 html[data-theme="dark"] .contact-problem-link span { color:#c0d2e2; }
 @media(max-width:700px) { .contact-problem-link { max-width:100%; } }
+
+
+/* 1 Dec 2026 — desktop contact links share one clean alignment and consistent card geometry. */
+.contact-copy > .contact-direct,
+.contact-copy > .contact-social-links {
+  width: 100%;
+  max-width: 430px;
+}
+.contact-copy > .contact-direct {
+  min-height: 66px;
+  box-sizing: border-box;
+}
+.contact-copy > .contact-social-links {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 10px;
+  margin-top: 0;
+}
+.contact-copy > .contact-social-links > .contact-direct {
+  width: 100%;
+  max-width: none;
+  min-height: 66px;
+  box-sizing: border-box;
+  margin: 0;
+}
+.contact-copy .contact-direct > span:first-child {
+  min-width: 0;
+}
+.contact-copy .contact-direct strong {
+  overflow-wrap: anywhere;
+}
+.contact-copy .contact-social-links .contact-direct:hover,
+.contact-copy > .contact-direct:hover {
+  transform: translateY(-2px);
+}
+input[type="file"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 9px;
+  border: 1px dashed #b9c9d8;
+  border-radius: 12px;
+  background: #f7fafc;
+  color: #344b62;
+  font: 600 12px/1.4 Inter,system-ui,sans-serif;
+  cursor: pointer;
+}
+input[type="file"]::file-selector-button {
+  margin: 0 12px 0 0;
+  padding: 10px 15px;
+  border: 1px solid #c6a66d;
+  border-radius: 9px;
+  background: linear-gradient(135deg,#fffaf0,#f4e6c9);
+  color: #654b20;
+  font: 800 11px/1.2 Inter,system-ui,sans-serif;
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+input[type="file"]::file-selector-button:hover {
+  border-color: #a77b39;
+  background: #f0dfbb;
+  transform: translateY(-1px);
+}
+input[type="file"]:focus-visible {
+  outline: 3px solid rgba(52,124,174,.22);
+  outline-offset: 2px;
+  border-color: #347cae;
+}
+html[data-theme="dark"] input[type="file"] {
+  border-color: #48627b;
+  background: #102238;
+  color: #edf3fa;
+}
+html[data-theme="dark"] input[type="file"]::file-selector-button {
+  border-color: #8d754d;
+  background: #263d54;
+  color: #f4dfb7;
+}
+@media (max-width: 700px) {
+  .contact-copy > .contact-direct,
+  .contact-copy > .contact-social-links { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  input[type="file"]::file-selector-button { transition: none; }
+  .contact-copy .contact-direct:hover { transform: none; }
+}
