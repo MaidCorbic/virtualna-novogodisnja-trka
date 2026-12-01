@@ -125,7 +125,7 @@ Koristiti testnu adresu e-pošte i testnog učesnika; nakon testa obrisati testn
 
 ## Odluka o otvaranju
 
-Tek kada su sve stavke 1–5 potvrđene, organizator može zasebno odobriti promjenu `REGISTRATION_ENABLED` i, tek kada počne period aktivnosti, `ACTIVITY_SUBMISSIONS_ENABLED`. Ove zastavice su namjerno ostavljene isključene u produkciji.
+Trenutno važeći status od 01.12.2026.: registracije su otvorene, dok je slanje aktivnosti automatski vremenski zaključano do 15.12.2026. Ne koristiti nepostojeće frontend zastavice `REGISTRATION_ENABLED` / `ACTIVITY_SUBMISSIONS_ENABLED` kao izvor istine; provjeravati stvarni kod i serverske kontrole.
 
 
 ## Javni poredak
@@ -153,7 +153,7 @@ Tek kada su sve stavke 1–5 potvrđene, organizator može zasebno odobriti prom
 - [ ] FormSubmit aktivacijski e-mail i probna dostava zahtijevaju pristup sandučetu vlasnika; nije potvrđeno.
 - [ ] Social preview nije potvrđen u Facebook/LinkedIn crawlerima; meta oznake trenutno koriste SVG, za koji podrška nije univerzalna.
 
-**Odluka 30.11.2026.:** `REGISTRATION_ENABLED` ostaje `false` dok se ne potvrde pravni osnov/privatnost i serverske tajne. `ACTIVITY_SUBMISSIONS_ENABLED` ostaje `false` najmanje do 15.12.2026. i zasebne provjere toka dokaza. Ne smatrati CI/SQL simulaciju zamjenom za stvarni HTTP end-to-end test.
+**Odluka 30.11.2026. (historijska, zamijenjena 01.12.2026.):** registracije su tada bile zatvorene do početka prijava. Od 01.12.2026. prijave su otvorene; slanje aktivnosti ostaje zaključano do 15.12.2026. i zasebne provjere toka dokaza.
 
 
 ## Dodatne provjere kontrolnog centra (02.12.2026.)
@@ -191,3 +191,14 @@ Tek kada su sve stavke 1–5 potvrđene, organizator može zasebno odobriti prom
 - [x] Zatvoreni neiskorišteni javni RPC endpointi za agregatne statistike; javni ostaju samo namjenski statusni i verifikacijski tokovi.
 
 - [x] Osvježene statistike klubova nakon administratorske izmjene podataka o klubu.
+
+
+## Stvarni status obrazaca (01.12.2026.)
+
+- [x] Registracijski obrazac je aktivan od 01.12.2026.
+- [x] Database RPC `register_participant` provjerava da datum u Tuzli nije prije 01.12.2026. i nije poslije 15.01.2027.
+- [x] Registracija ograničena na punoljetne osobe, uz obaveznu saglasnost privatnosti i pravila.
+- [x] Obrazac aktivnosti je vremenski zaključan do 15.12.2026. u frontend kodu i u Edge Function `submit-activity`.
+- [x] Glavni/produženi rok aktivnosti provjerava se prema datumu prijave učesnika.
+- [ ] Izvršiti stvarni HTTP test registracije na produkciji i provjeriti potvrdu koda/tokena.
+- [ ] Izvršiti HTTP test da slanje aktivnosti prije 15.12.2026. bude odbijeno, a nakon otvaranja dozvoljeno samo u odgovarajućem periodu.
