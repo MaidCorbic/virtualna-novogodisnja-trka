@@ -75,8 +75,8 @@ async function verifyAdministrator(user) {
   if (data !== true) throw new Error("Ovaj korisnički račun nema administratorske ovlasti za događaj.");
   currentUser = user;
   $("#admin-identity").textContent = user.email || "Prijavljeni administrator";
-  setDashboardVisible(true);
   await loadDashboard();
+  setDashboardVisible(true);
 }
 
 async function loadDashboard() {
@@ -333,7 +333,17 @@ async function deleteParticipant(participant, linkedActivityCount) {
 function actionButton(label, kind, handler) {
   const button = element("button", "action-button" + (kind ? " " + kind : ""), label);
   button.type = "button";
-  button.addEventListener("click", handler);
+  button.addEventListener("click", async () => {
+    if (button.disabled) return;
+    try {
+      await handler();
+    } catch (error) {
+      button.disabled = false;
+      participantsBody.querySelectorAll("button").forEach((item) => { item.disabled = false; });
+      activitiesBody.querySelectorAll("button").forEach((item) => { item.disabled = false; });
+      setMessage(dashboardMessage, "Radnja nije završena: " + (error?.message || "greška u vezi"), "error");
+    }
+  });
   return button;
 }
 
@@ -675,24 +685,24 @@ $("#copy-registration-link")?.addEventListener("click", () => copyAdminLink("htt
 loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = $("#login-button");
+  if (button.disabled) return;
   button.disabled = true;
   setMessage(loginMessage, "Provjera pristupa…");
-  const formData = new FormData(loginForm);
-  const { data, error } = await raceSupabase.auth.signInWithPassword({
-    email: String(formData.get("email") || "").trim(),
-    password: String(formData.get("password") || "")
-  });
-  if (error) {
-    setMessage(loginMessage, "Prijava nije uspjela. Provjeri e-mail i lozinku.", "error");
-    button.disabled = false;
-    return;
-  }
   try {
+    const formData = new FormData(loginForm);
+    const { data, error } = await raceSupabase.auth.signInWithPassword({
+      email: String(formData.get("email") || "").trim(),
+      password: String(formData.get("password") || "")
+    });
+    if (error) throw error;
     await verifyAdministrator(data.user);
     setMessage(loginMessage, "");
   } catch (adminError) {
-    await raceSupabase.auth.signOut();
-    setMessage(loginMessage, adminError.message || "Ovaj račun nema administratorski pristup.", "error");
+    currentUser = null;
+    await raceSupabase.auth.signOut().catch(() => {});
+    setDashboardVisible(false);
+    setMessage(loginMessage, adminError.message || "Prijava nije uspjela. Provjeri e-mail i lozinku.", "error");
+  } finally {
     button.disabled = false;
   }
 });
