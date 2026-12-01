@@ -524,6 +524,34 @@
     if (!contactForm) continue;
     const status = document.querySelector(entry.statusId);
     const submit = contactForm.querySelector('button[type="submit"]');
+    const attachmentInput = entry.category === "problem" ? contactForm.querySelector('[name="attachment"]') : null;
+    const attachmentInfo = entry.category === "problem" ? document.querySelector("#problem-attachment-info") : null;
+
+    if (attachmentInput && attachmentInfo) {
+      attachmentInput.addEventListener("change", () => {
+        const file = attachmentInput.files?.[0];
+        attachmentInput.setCustomValidity("");
+        if (!file) {
+          attachmentInfo.textContent = "Dodaj sliku ekrana ili fotografiju koja pomaže da razumijemo problem. JPG, PNG ili WEBP · najviše 6 MB.";
+          attachmentInfo.classList.remove("is-error");
+          return;
+        }
+        const allowed = ["image/jpeg", "image/png", "image/webp"];
+        if (!allowed.includes(file.type) || file.size > 6 * 1024 * 1024) {
+          attachmentInput.setCustomValidity(!allowed.includes(file.type)
+            ? "Dozvoljene su JPG, PNG i WEBP slike."
+            : "Slika može imati najviše 6 MB.");
+          attachmentInfo.textContent = !allowed.includes(file.type)
+            ? "Format nije podržan. Odaberi JPG, PNG ili WEBP."
+            : "Datoteka je veća od 6 MB. Odaberi manju sliku.";
+          attachmentInfo.classList.add("is-error");
+          return;
+        }
+        attachmentInfo.textContent = file.name + " · " + (file.size / 1024 / 1024).toFixed(2) + " MB";
+        attachmentInfo.classList.remove("is-error");
+      });
+    }
+
     contactForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (!contactForm.reportValidity()) return;
@@ -532,7 +560,7 @@
       if (submit) submit.disabled = true;
       if (status) {
         status.className = "contact-form-status";
-        status.textContent = entry.category === "problem" ? "Evidentiramo prijavu problema..." : "Slanje poruke...";
+        status.textContent = entry.category === "problem" ? "Evidentiramo prijavu i prilog..." : "Slanje poruke...";
       }
       const form = new FormData(contactForm);
       const problemType = String(form.get("problem_type") || "").trim();
@@ -541,30 +569,41 @@
       const payload = {
         name: String(form.get("name") || "").trim(),
         email: String(form.get("email") || "").trim(),
-        subject: entry.category === "problem" && problemType ? "[" + problemType + "] " + subjectText : subjectText,
+        subject: subjectText,
         message: messageText,
         category: entry.category,
+        problem_type: problemType,
         privacy_consent: form.get("privacy_consent") === "Da",
         website: String(form.get("_honey") || "")
       };
       try {
-        const response = await fetch(contactForm.action, {
+        const requestOptions = {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "apikey": "sb_publishable_5n8by1Vhfq3kPkHxKbTDng_A4uxHQ6O"
-          },
-          body: JSON.stringify(payload)
-        });
+          headers: { "apikey": "sb_publishable_5n8by1Vhfq3kPkHxKbTDng_A4uxHQ6O" }
+        };
+        if (entry.category === "problem") {
+          form.set("website", payload.website);
+          form.set("category", "problem");
+          form.set("problem_type", problemType);
+          requestOptions.body = form;
+        } else {
+          requestOptions.headers["Content-Type"] = "application/json";
+          requestOptions.body = JSON.stringify(payload);
+        }
+        const response = await fetch(contactForm.action, requestOptions);
         const result = await response.json().catch(() => ({}));
         if (!response.ok || result.ok !== true) {
           throw new Error(result.error || (entry.category === "problem" ? "Prijavu problema trenutno nije moguće poslati." : "Poruku trenutno nije moguće poslati."));
         }
         contactForm.reset();
+        if (attachmentInfo) {
+          attachmentInfo.textContent = "Dodaj sliku ekrana ili fotografiju koja pomaže da razumijemo problem. JPG, PNG ili WEBP · najviše 6 MB.";
+          attachmentInfo.classList.remove("is-error");
+        }
         if (status) {
           status.className = "contact-form-status is-success";
           status.textContent = entry.category === "problem"
-            ? "Prijava problema je zaprimljena i evidentirana. Organizator će ti odgovoriti na navedeni e-mail."
+            ? (result.attachmentReceived ? "Prijava i priložena slika uspješno su zaprimljene. Organizator će ti odgovoriti na navedeni e-mail." : "Prijava problema je zaprimljena i evidentirana. Organizator će ti odgovoriti na navedeni e-mail.")
             : "Poruka je uspješno zaprimljena. Organizator će ti odgovoriti na navedeni e-mail.";
         }
       } catch (error) {
