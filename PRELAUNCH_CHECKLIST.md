@@ -204,3 +204,24 @@ Trenutno važeći status od 01.12.2026.: registracije su otvorene, dok je slanje
 - [ ] Izvršiti HTTP test da slanje aktivnosti prije 15.12.2026. bude odbijeno, a nakon otvaranja dozvoljeno samo u odgovarajućem periodu.
 
 - [x] Database-side opening date for registration added: 01.12.2026.
+
+
+## Finalni status automatizacija i sigurnosti (01.12.2026.)
+
+- [x] Supabase projekat je aktivan (ACTIVE_HEALTHY), PostgreSQL 17, regija eu-west-1.
+- [x] Aktivne Edge Functions: register-participant, submit-activity, submit-contact-message, cleanup-retention i send-admin-emails.
+- [x] Dodan GitHub Actions workflow .github/workflows/send-admin-emails.yml; pokreće red transakcijskih e-mailova svakih 15 minuta i podržava ručni run.
+- [x] Postojeći workflow .github/workflows/retention-cleanup.yml pokreće retention cleanup dnevno u 03:17 UTC.
+- [ ] Dodati GitHub Actions secret CRON_SECRET u repository Settings → Secrets and variables → Actions. Koristiti istu nasumičnu vrijednost kao u Supabase Edge Function secrets.
+- [ ] U Supabase Edge Function secrets potvrditi/postaviti SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY i CRON_SECRET.
+- [ ] Za e-mail dostavu postaviti RESEND_API_KEY i RESEND_FROM_EMAIL u Supabase Edge Function secrets; verifikovati pošiljačku domenu u Resend.
+- [ ] Za retention postaviti EVENT_END_AT=2027-01-15T22:59:59Z. Ne postavljati RESULTS_PUBLISHED_AT unaprijed: unijeti stvarni UTC trenutak objave konačnih rezultata tek nakon što se objava zaista desi.
+- [ ] Ručno pokrenuti oba GitHub workflowa nakon unosa tajni i provjeriti uspješan HTTP odgovor/logove. E-mail test poslati na kontrolisanu testnu adresu.
+- [ ] U Supabase Dashboard → Authentication → Settings uključiti Leaked Password Protection ako je dostupna na korištenom planu. Trenutni Security Advisor je prijavljuje kao isključenu; promjena nije dostupna kroz povezane projektne alate.
+- [ ] Svaki administrator mora lično završiti TOTP MFA enrollment i potvrditi prijavu drugim faktorom.
+- [ ] Ponoviti produkcijske HTTP testove registracije, statusa učesnika, admin paginacije/izvoza i javne verifikacije diplome nakon GitHub Pages deploymenta.
+- [ ] Ručno pregledati pravni osnov obrade, privatnost, FormSubmit aktivaciju i stvarni prijem kontakt-poruke.
+
+Sigurnosni nalaz: posljednji Security Advisor pregled nema prijavljenih performance upozorenja. Preostala upozorenja su Leaked Password Protection (mora se uključiti u Auth postavkama), javni tokenom zaštićeni status/diploma SECURITY DEFINER endpointi i administratorske SECURITY DEFINER funkcije koje imaju vlastitu provjeru administratorskog prava. Ne uklanjati ta prava bez zamjenskog dizajna i regresijskog testa.
+
+Ograničenje: dostupni povezani alati ne omogućavaju postavljanje Supabase Edge Function secrets, GitHub Actions secrets, Resend verifikacije niti Supabase Auth password-security postavki. Te stavke zahtijevaju vlasnički pristup dashboardima; ne unositi tajne u chat.
