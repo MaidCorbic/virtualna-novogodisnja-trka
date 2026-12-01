@@ -15478,3 +15478,46 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
   .leaderboard-table td { padding:8px 3px !important; font-size:9px !important; }
   .leaderboard-table th { font-size:7px !important; }
 }
+
+
+/* Mobile readability: stronger typography throughout content sections. */
+@media (max-width: 760px) {
+  main section:not(.hero) p,
+  main section:not(.hero) li,
+  main section:not(.hero) small,
+  main section:not(.hero) label,
+  main section:not(.hero) .section-kicker,
+  main section:not(.hero) .date-type,
+  main section:not(.hero) .activity-tile strong,
+  main section:not(.hero) .step-card h3,
+  main section:not(.hero) .rule-card h3,
+  main section:not(.hero) .rules-group-heading h3,
+  main section:not(.hero) .privacy-card summary h3 {
+    font-weight: 700 !important;
+  }
+
+  .steps-section .section-heading h2,
+  .steps-section .section-heading p,
+  .activities-section .section-heading h2,
+  .activities-section .section-heading p,
+  .rules-section .section-heading h2,
+  .rules-section .section-heading p {
+    font-weight: 800 !important;
+  }
+
+  .challenge-late-period {
+    padding: 15px 16px !important;
+  }
+  .challenge-late-period strong {
+    font-size: clamp(17px, 4.8vw, 21px) !important;
+    font-weight: 800 !important;
+    line-height: 1.35 !important;
+  }
+  .challenge-late-period small {
+    display: block;
+    margin-top: 7px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    line-height: 1.55 !important;
+  }
+}
