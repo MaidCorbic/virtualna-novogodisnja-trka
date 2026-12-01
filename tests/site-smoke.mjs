@@ -76,7 +76,7 @@ async function inspectAuxiliary(route, selector) {
   await page.waitForTimeout(500);
   assert.equal(await page.locator(selector).count(), 1, `${route}: expected primary form`);
   if (route === "medal.html") {
-    await page.waitForFunction(() => window.QRCode && typeof window.QRCode.toDataURL === "function", undefined, { timeout: 15000 });
+    await page.waitForFunction(() => typeof window.QRCode === "function" && !!window.QRCode.CorrectLevel, undefined, { timeout: 15000 });
     assert.equal(await page.locator("#medal-qr-block").count(), 1, "medal: QR display area is available");
     assert.equal(await page.locator("#download-finisher-card").count(), 1, "medal: finisher card download is available");
   }
