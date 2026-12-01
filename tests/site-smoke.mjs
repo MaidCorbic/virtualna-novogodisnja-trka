@@ -75,6 +75,13 @@ async function inspectAuxiliary(route, selector) {
   await page.locator(selector).waitFor({ state: "attached", timeout: 10000 });
   await page.waitForTimeout(500);
   assert.equal(await page.locator(selector).count(), 1, `${route}: expected primary form`);
+  if (route === "medal.html") {
+    await page.waitForFunction(() => window.QRCode && typeof window.QRCode.toDataURL === "function", { timeout: 15000 });
+    assert.equal(await page.locator("#medal-qr-block").count(), 1, "medal: QR display area is available");
+  }
+  if (route === "verify.html") {
+    await page.waitForFunction(() => document.querySelector("#verification-status")?.textContent.includes("Link nije ispravan"), { timeout: 10000 });
+  }
   if (route === "admin.html") {
     assert.equal(await page.locator("#contact-messages-body").count(), 1, "admin: private contact inbox is available");
     assert.equal(await page.locator("#forgot-password-button").count(), 1, "admin: password recovery is available");
