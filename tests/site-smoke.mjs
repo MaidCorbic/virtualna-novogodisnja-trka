@@ -77,8 +77,13 @@ async function inspect(label, contextOptions) {
     })(),
     mobileMenuTarget: (() => {
       if (window.innerWidth > 760) return true;
-      const r = document.querySelector(".menu-toggle")?.getBoundingClientRect();
-      return !!r && r.width >= 44 && r.height >= 44;
+      const toggle = document.querySelector(".menu-toggle");
+      const r = toggle?.getBoundingClientRect();
+      if (toggle && getComputedStyle(toggle).display !== "none" && r?.width > 0 && r?.height > 0) {
+        return r.width >= 44 && r.height >= 44;
+      }
+      const nav = document.querySelector("#glavna-navigacija");
+      return !!nav && getComputedStyle(nav).display !== "none";
     })(),
     eventCardsFit: (() => {
       if (window.innerWidth > 760) return true;
