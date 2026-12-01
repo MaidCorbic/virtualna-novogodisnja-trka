@@ -83,6 +83,7 @@ function setResponsiveCellLabels(row, labels) {
 
 const ADMIN_PAGE_SIZE = 25;
 let participantPage = 0, activityPage = 0, contactPage = 0;
+let participantTotal=0,activityTotal=0,contactTotal=0,dashboardSummary={},activitySummary={};
 let auditLogs = [], auditAvailable = true, checklistItems = [], checklistAvailable = true;
 
 async function fetchAllRows(queryFactory, pageSize = 500) {
@@ -230,48 +231,25 @@ function renderChecklist() {
   }
 }
 
-function renderAnalytics() {
-  const registrationHost = $("#analytics-registration-chart"), activityHost = $("#analytics-activity-chart");
-  if (!registrationHost || !activityHost) return;
-  registrationHost.replaceChildren(); activityHost.replaceChildren();
-  const today = new Date(), days = [];
-  for (let offset=13; offset>=0; offset--) {
-    const day = new Date(today); day.setDate(day.getDate()-offset);
-    days.push({key:dateKeyInTuzla(day.toISOString()),label:new Intl.DateTimeFormat("bs-BA",{day:"2-digit",month:"2-digit",timeZone:"Europe/Sarajevo"}).format(day),count:0});
-  }
-  const dayMap = new Map(days.map(day=>[day.key,day]));
-  for (const person of participants) { const day=dayMap.get(dateKeyInTuzla(person.created_at)); if(day)day.count++; }
-  const maxCount = Math.max(1,...days.map(day=>day.count));
-  for (const day of days) {
-    const bar=element("div","chart-bar"); bar.title=day.label+": "+day.count+" prijava";
-    bar.append(element("span","chart-value",String(day.count)));
-    const track=element("div","chart-track"), fill=element("i","chart-fill");
-    fill.style.height=Math.max(day.count?5:2,day.count/maxCount*100)+"%"; track.append(fill);
-    bar.append(track,element("small","",day.label)); registrationHost.append(bar);
-  }
-  const approved=participants.filter(item=>item.registration_status==="approved"), ids=new Set(approved.map(item=>item.id));
-  const byType=new Map();
-  for(const activity of activities.filter(item=>item.review_status==="approved"&&ids.has(item.participant_id))) byType.set(activity.activity_type,(byType.get(activity.activity_type)||0)+Number(activity.distance_km||0));
-  const typeRows=[...byType.entries()].sort((a,b)=>b[1]-a[1]), maxKm=Math.max(1,...typeRows.map(row=>row[1]));
-  if(!typeRows.length)activityHost.append(element("p","empty-state","Još nema odobrenih aktivnosti."));
-  for(const [type,km] of typeRows){
-    const row=element("div","chart-horizontal-row"); row.append(element("span","chart-horizontal-label",activityLabels[type]||type));
-    const track=element("div","chart-horizontal-track"),fill=element("i","chart-horizontal-fill");
-    fill.style.width=Math.max(2,km/maxKm*100)+"%";track.append(fill);
-    row.append(track,element("strong","chart-horizontal-value",new Intl.NumberFormat("bs-BA",{maximumFractionDigits:1}).format(km)+" km"));activityHost.append(row);
-  }
-  const km=activities.filter(item=>item.review_status==="approved"&&ids.has(item.participant_id)).reduce((sum,item)=>sum+Number(item.distance_km||0),0);
-  const totals=new Map(); for(const item of activities)if(item.review_status==="approved"&&ids.has(item.participant_id))totals.set(item.participant_id,(totals.get(item.participant_id)||0)+Number(item.distance_km||0));
-  const finishers=[...totals.values()].filter(value=>value>=4).length;
-  $("#analytics-summary").textContent=participants.length+" prijava · "+approved.length+" odobrenih učesnika · "+
-    new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(km)+" odobrenih km · "+finishers+" učesnika s ostvarenim minimumom.";
+function renderAnalytics(){
+ const rh=$("#analytics-registration-chart"),ah=$("#analytics-activity-chart");if(!rh||!ah)return;rh.replaceChildren();ah.replaceChildren();
+ const daily=Array.isArray(dashboardSummary.registration_daily)?dashboardSummary.registration_daily:[];
+ const dm=new Map(daily.map(x=>[String(x.day).slice(0,10),Number(x.count)||0])),days=[];
+ for(let n=13;n>=0;n--){const d=new Date();d.setDate(d.getDate()-n);const key=dateKeyInTuzla(d.toISOString());days.push({key,label:new Intl.DateTimeFormat("bs-BA",{day:"2-digit",month:"2-digit",timeZone:"Europe/Sarajevo"}).format(d),count:dm.get(key)||0});}
+ const max=Math.max(1,...days.map(x=>x.count));for(const d of days){const bar=element("div","chart-bar");bar.title=d.label+": "+d.count+" prijava";bar.append(element("span","chart-value",String(d.count)));const track=element("div","chart-track"),fill=element("i","chart-fill");fill.style.height=Math.max(d.count?5:2,d.count/max*100)+"%";track.append(fill);bar.append(track,element("small","",d.label));rh.append(bar);}
+ const types=Array.isArray(dashboardSummary.activity_by_type)?dashboardSummary.activity_by_type:[],maxKm=Math.max(1,...types.map(x=>Number(x.km)||0));
+ if(!types.length)ah.append(element("p","empty-state","Još nema odobrenih aktivnosti."));
+ for(const x of types){const row=element("div","chart-horizontal-row");row.append(element("span","chart-horizontal-label",activityLabels[x.type]||x.type));const track=element("div","chart-horizontal-track"),fill=element("i","chart-horizontal-fill");fill.style.width=Math.max(2,Number(x.km)/maxKm*100)+"%";track.append(fill);row.append(track,element("strong","chart-horizontal-value",new Intl.NumberFormat("bs-BA",{maximumFractionDigits:1}).format(Number(x.km))+" km"));ah.append(row);}
+ $("#analytics-summary").textContent=Number(dashboardSummary.participants_total||0)+" prijava · "+Number(dashboardSummary.participants_approved||0)+" odobrenih učesnika · "+new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(Number(dashboardSummary.approved_km||0))+" odobrenih km · "+Number(dashboardSummary.finishers||0)+" učesnika s ostvarenim minimumom.";
 }
 
 function openParticipantDetails(participant) {
   const dialog=$("#participant-detail-dialog"),content=$("#participant-detail-content");
   if(!dialog||!content)return;
   content.replaceChildren();$("#participant-detail-title").textContent=participant.full_name||"Detalji učesnika";
-  const items=activities.filter(item=>item.participant_id===participant.id).sort((a,b)=>String(b.activity_date).localeCompare(String(a.activity_date)));
+  const {data:itemsData,error:itemsError}=await fetchAllRows(()=>raceSupabase.from("activity_submissions").select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,reviewed_at,created_at").eq("participant_id",participant.id).order("activity_date",{ascending:false}));
+  if(itemsError){setMessage(dashboardMessage,"Historija aktivnosti nije učitana: "+itemsError.message,"error");return;}
+  const items=itemsData||[];
   const km=items.filter(item=>item.review_status==="approved").reduce((sum,item)=>sum+Number(item.distance_km||0),0);
   const profile=element("div","participant-profile-grid");
   const fields=[["Učesnički kod",participant.participant_code],["E-mail",participant.email],["Status prijave",labels[participant.registration_status]||participant.registration_status],
@@ -408,75 +386,26 @@ async function verifyAdministrator(user) {
   return true;
 }
 
-async function loadDashboard() {
-  setMessage(dashboardMessage, "Učitavanje podataka…");
-  const [participantsResult, photoActivitiesResult, contactResult] = await Promise.all([
-    fetchAllRows(() => raceSupabase.from("participants")
-      .select("id,participant_code,full_name,email,city,country,club_name,age,gender,is_minor,guardian_name,guardian_email,registration_status,achievement_approved,created_at")
-      .order("created_at", { ascending: false })),
-    fetchAllRows(() => raceSupabase.from("activity_submissions")
-      .select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,reviewed_at,created_at")
-      .order("created_at", { ascending: false })),
-    fetchAllRows(() => raceSupabase.from("contact_messages")
-      .select("id,name,email,subject,message,category,problem_type,attachment_object_path,status,created_at")
-      .order("created_at", { ascending: false }))
-  ]);
-  if (participantsResult.error) throw participantsResult.error;
-  let activitiesResult=photoActivitiesResult;
-  if(activitiesResult.error&&/photo_object_path|schema cache|column .* does not exist/i.test(activitiesResult.error.message||"")){
-    activitiesResult=await fetchAllRows(()=>raceSupabase.from("activity_submissions")
-      .select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,participant_note,review_status,review_note,reviewed_at,created_at")
-      .order("created_at",{ascending:false}));
-  }
-  if(activitiesResult.error)throw activitiesResult.error;
-  if(contactResult.error)throw contactResult.error;
-  participants=participantsResult.data||[];activities=activitiesResult.data||[];contactMessages=contactResult.data||[];
-  participantPage=0;activityPage=0;contactPage=0;
-  renderStats();renderParticipants();renderActivities();renderContactMessages();
-  await Promise.all([loadAuditLog(),loadChecklist(),loadAdminOperations()]);
-  const refreshedAt=$("#admin-last-updated");
-  if(refreshedAt)refreshedAt.textContent="Podaci osvježeni: "+formatDate(new Date().toISOString(),true);
-  setMessage(dashboardMessage,"Podaci su uspješno učitani.","success");
+async function loadDashboard(){
+ setMessage(dashboardMessage,"Učitavanje podataka…");
+ const {data:summary,error:summaryError}=await raceSupabase.rpc("admin_dashboard_summary");if(summaryError)throw summaryError;dashboardSummary=summary||{};
+ participantPage=0;activityPage=0;contactPage=0;
+ await Promise.all([loadParticipantsPage(),loadActivitiesPage(),loadContactPage()]);
+ renderStats();await Promise.all([loadAuditLog(),loadChecklist(),loadAdminOperations()]);
+ const refreshedAt=$("#admin-last-updated");if(refreshedAt)refreshedAt.textContent="Podaci osvježeni: "+formatDate(new Date().toISOString(),true);
+ setMessage(dashboardMessage,"Podaci su uspješno učitani.","success");
 }
 
-function renderStats() {
-  const pendingParticipants = participants.filter((item) => item.registration_status === "pending").length;
-  const pendingActivities = activities.filter((item) => item.review_status === "pending").length;
-  const approvedParticipantIds = new Set(
-    participants.filter((item) => item.registration_status === "approved").map((item) => item.id)
-  );
-  const approvedKm = activities
-    .filter((item) => item.review_status === "approved" && approvedParticipantIds.has(item.participant_id))
-    .reduce((sum, item) => sum + Number(item.distance_km || 0), 0);
-
-  const approvedActivities = activities.filter((item) => item.review_status === "approved").length;
-  const problemReports = contactMessages.filter((item) => item.category === "problem").length;
-  $("#stat-total-activities").textContent = String(activities.length);
-  $("#stat-approved-activities").textContent = String(approvedActivities);
-  $("#stat-problem-reports").textContent = String(problemReports);
-  $("#stat-participants").textContent = String(participants.length);
-  $("#stat-pending-participants").textContent = String(pendingParticipants);
-  $("#stat-pending-activities").textContent = String(pendingActivities);
-  $("#stat-kilometres").textContent = new Intl.NumberFormat("bs-BA", { maximumFractionDigits: 2 }).format(approvedKm);
-  const approvedKmByParticipant = new Map();
-  for (const activity of activities) {
-    if (activity.review_status !== "approved" || !approvedParticipantIds.has(activity.participant_id)) continue;
-    approvedKmByParticipant.set(activity.participant_id, (approvedKmByParticipant.get(activity.participant_id) || 0) + Number(activity.distance_km || 0));
-  }
-  const finishedCount = [...approvedKmByParticipant.values()].filter((distance) => distance >= 4).length;
-  const newMessages = contactMessages.filter((item) => (item.status || "new") === "new").length;
-  $("#stat-new-messages").textContent = String(newMessages);
-  $("#stat-finished-participants").textContent = String(finishedCount);
-  const approvedParticipants = participants.filter((item) => item.registration_status === "approved");
-  const clubMembers = approvedParticipants.filter((item) => String(item.club_name || "").trim());
-  const clubCount = new Set(clubMembers.map((item) => item.club_name.trim().toLocaleLowerCase("bs"))).size;
-  $("#stat-clubs").textContent = String(clubCount);
-  $("#stat-club-members").textContent = String(clubMembers.length);
-  $("#quick-pending-participants").textContent = String(pendingParticipants);
-  $("#quick-pending-activities").textContent = String(pendingActivities);
-  $("#quick-new-messages").textContent = String(newMessages);
-  $("#activity-count").textContent = activities.length + (activities.length === 1 ? " aktivnost" : " aktivnosti");
-  renderAnalytics();
+function renderStats(){
+ const x=dashboardSummary,pp=Number(x.participants_pending||0),ap=Number(x.activities_pending||0);
+ $("#stat-total-activities").textContent=String(x.activities_total||0);$("#stat-approved-activities").textContent=String(x.activities_approved||0);
+ $("#stat-problem-reports").textContent=String(x.problem_reports||0);$("#stat-participants").textContent=String(x.participants_total||0);
+ $("#stat-pending-participants").textContent=String(pp);$("#stat-pending-activities").textContent=String(ap);
+ $("#stat-kilometres").textContent=new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(Number(x.approved_km||0));
+ $("#stat-new-messages").textContent=String(x.contact_new||0);$("#stat-finished-participants").textContent=String(x.finishers||0);
+ $("#stat-clubs").textContent=String(x.clubs_total||0);$("#stat-club-members").textContent=String(x.club_members||0);
+ $("#quick-pending-participants").textContent=String(pp);$("#quick-pending-activities").textContent=String(ap);$("#quick-new-messages").textContent=String(x.contact_new||0);
+ $("#activity-count").textContent=Number(x.activities_total||0)+" aktivnosti";renderAnalytics();
 }
 
 const genderLabels = { female: "Žensko", male: "Muško", other: "Drugo", prefer_not_to_say: "Ne želi navesti" };
