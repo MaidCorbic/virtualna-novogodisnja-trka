@@ -251,7 +251,7 @@ async function openParticipantDetails(participant) {
   const {data:itemsData,error:itemsError}=await fetchAllRows(()=>raceSupabase.from("activity_submissions").select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,reviewed_at,created_at").eq("participant_id",participant.id).order("activity_date",{ascending:false}));
   if(itemsError){setMessage(dashboardMessage,"Historija aktivnosti nije učitana: "+itemsError.message,"error");return;}
   const items=itemsData||[];
-  const km=items.filter(item=>item.review_status==="approved").reduce((sum,item)=>sum+Number(item.distance_km||0),0);
+  const km=items.filter(item=>item.review_status==="approved"&&String(item.activity_date)>=EVENT_START_DATE&&String(item.activity_date)<=EVENT_END_DATE).reduce((sum,item)=>sum+Number(item.distance_km||0),0);
   const profile=element("div","participant-profile-grid");
   const fields=[["Učesnički kod",participant.participant_code],["E-mail",participant.email],["Status prijave",labels[participant.registration_status]||participant.registration_status],
     ["Lokacija",[participant.city,participant.country].filter(Boolean).join(", ")||"Nije navedena"],["Dob",participant.age?participant.age+" godina":"Nije navedena"],
