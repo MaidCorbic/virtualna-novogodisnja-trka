@@ -289,3 +289,39 @@ tbody tr:hover { background:#f7f9fc; }
 @media (prefers-reduced-motion: reduce) {
   .dashboard { animation: none !important; }
 }
+
+
+/* Admin productivity controls: compact filters and export action. */
+#admin-participants .toolbar,
+#admin-activities .toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px 12px;
+}
+#admin-participants .toolbar input,
+#admin-participants .toolbar select,
+#admin-activities .toolbar input,
+#admin-activities .toolbar select {
+  min-width: 150px;
+  flex: 1 1 160px;
+}
+#admin-activities #export-activities-button {
+  flex: 0 0 auto;
+  min-height: 42px;
+  margin-left: auto;
+}
+@media (max-width: 700px) {
+  #admin-participants .toolbar,
+  #admin-activities .toolbar { align-items: stretch; }
+  #admin-participants .toolbar input,
+  #admin-participants .toolbar select,
+  #admin-activities .toolbar input,
+  #admin-activities .toolbar select,
+  #admin-activities #export-activities-button {
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 100%;
+    margin-left: 0;
+  }
+}
