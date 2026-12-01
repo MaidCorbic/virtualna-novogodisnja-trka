@@ -75,6 +75,7 @@
   window.addEventListener("race-language-change", updateLanguageLabels);
   const openInfo = root.querySelector("#hero-challenge-open-info");
   const openDates = root.querySelector("#hero-challenge-open-dates");
+  const openDatesBack = root.querySelector("#hero-challenge-open-dates-back");
   const infoCard = root.querySelector(".challenge-info-card");
   const flipTrigger = root.querySelector("#challenge-flip-trigger");
   const flipBackTrigger = root.querySelector(".challenge-flip-back-trigger");
@@ -85,6 +86,7 @@
   };
   openInfo?.addEventListener("click", () => show(1));
   openDates?.addEventListener("click", () => show(0));
+  openDatesBack?.addEventListener("click", () => show(0));
   flipTrigger?.addEventListener("click", () => setFlipped(true));
   flipBackTrigger?.addEventListener("click", () => setFlipped(false));
   window.addEventListener("race-language-change", () => setFlipped(false));
