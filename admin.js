@@ -496,34 +496,23 @@ async function loadWorkQueue(){
 }
 async function loadClubCenter(){
  const body=$("#club-center-body");if(!body)return;
- const {data,error}=await fetchAllRows(()=>raceSupabase.from("participants").select("id,club_name,country").eq("registration_status","approved").not("club_name","is",null).order("club_name"));
- if(error)throw error;
- const people=(data||[]).filter(x=>String(x.club_name||"").trim());
- const statsById=new Map();
- for(let i=0;i<people.length;i+=100){const ids=people.slice(i,i+100).map(x=>x.id);if(!ids.length)continue;const {data:stats,error:statsError}=await raceSupabase.rpc("admin_participant_activity_stats",{p_participant_ids:ids});if(statsError)throw statsError;(stats||[]).forEach(x=>statsById.set(x.participant_id,x));}
- const groups=new Map();
- for(const p of people){const name=String(p.club_name).trim(),key=name.toLocaleLowerCase("bs");if(!groups.has(key))groups.set(key,{name,members:0,km:0,countries:new Set()});const g=groups.get(key),s=statsById.get(p.id)||{};g.members++;g.km+=Number(s.approved_km||0);if(p.country)g.countries.add(p.country);}
- clubCenterRows=[...groups.values()].map(g=>({name:g.name,members:g.members,km:Number(g.km.toFixed(2)),countries:[...g.countries].sort().join(", ")})).sort((a,b)=>b.members-a.members||a.name.localeCompare(b.name,"bs"));
+ const {data,error}=await raceSupabase.rpc("admin_club_stats");if(error)throw error;
+ clubCenterRows=(data||[]).map(g=>({name:g.name,members:Number(g.members||0),km:Number(g.km||0),countries:g.countries||""}));
  body.replaceChildren();$("#club-center-count").textContent=clubCenterRows.length+" klubova";
  if(!clubCenterRows.length){const tr=document.createElement("tr"),td=cell("Još nema odobrenih učesnika koji su naveli sportski klub.","empty-cell");td.colSpan=5;tr.append(td);body.append(tr);return;}
  for(const g of clubCenterRows){const tr=document.createElement("tr");tr.append(cell(g.name),cell(g.members),cell(new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(g.km)+" km"),cell(g.countries||"—"),cell(new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(g.members?g.km/g.members:0)+" km"));body.append(tr);}
 }
 async function loadDiplomaCenter(){
  const body=$("#diploma-center-body");if(!body)return;
- const {data,error}=await fetchAllRows(()=>raceSupabase.from("participants").select("id,participant_code,full_name,achievement_approved,registration_status").eq("registration_status","approved").order("full_name"));
- if(error)throw error;
- const people=data||[],statsById=new Map();
- for(let i=0;i<people.length;i+=100){const ids=people.slice(i,i+100).map(x=>x.id);if(!ids.length)continue;const {data:stats,error:statsError}=await raceSupabase.rpc("admin_participant_activity_stats",{p_participant_ids:ids});if(statsError)throw statsError;(stats||[]).forEach(x=>statsById.set(x.participant_id,x));}
- let certificateRows=[];try{const {data:certs}=await raceSupabase.from("participant_certificates").select("participant_id,certificate_number,revoked_at");certificateRows=certs||[];}catch{}
- const certByParticipant=new Map(certificateRows.map(x=>[x.participant_id,x]));
- diplomaCenterRows=people.map(p=>({...p,approved_km:Number(statsById.get(p.id)?.approved_km||0),certificate:certByParticipant.get(p.id)||null})).filter(p=>p.approved_km>=4);
+ const {data,error}=await raceSupabase.rpc("admin_diploma_candidates");if(error)throw error;
+ diplomaCenterRows=(data||[]).map(p=>({...p,approved_km:Number(p.approved_km||0),certificate:p.certificate_number?{certificate_number:p.certificate_number,revoked_at:p.certificate_revoked_at}:null}));
  body.replaceChildren();$("#diploma-center-count").textContent=diplomaCenterRows.length+" kandidata";
- if(!diplomaCenterRows.length){const tr=document.createElement("tr"),td=cell("Još nema učesnika koji ispunjavaju uslov za diplomu (4 odobrena km).","empty-cell");td.colSpan=5;tr.append(td);body.append(tr);return;}
+ if(!diplomaCenterRows.length){const tr=document.createElement("tr"),td=cell("Još nema učesnika koji ispunjavaju uslov za diplomu (4 odobrena km u periodu događaja).","empty-cell");td.colSpan=6;tr.append(td);body.append(tr);return;}
  for(const p of diplomaCenterRows){const tr=document.createElement("tr"),person=element("div","");person.append(element("strong","",p.full_name),element("small","secondary-cell",p.achievement_approved?"Diploma odobrena":"Čeka odluku"));const cert=p.certificate&&!p.certificate.revoked_at?p.certificate.certificate_number:(p.certificate?.revoked_at?"Povučena":"—");const action=actionButton(p.achievement_approved?"Poništi odobrenje":"Izdaj diplomu",p.achievement_approved?"reject":"approve",async()=>{await updateAchievement(p,!p.achievement_approved);});tr.append(cell(person),cell(p.participant_code),cell(new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(p.approved_km)+" km"),cell(p.achievement_approved?"Odobrena":"Nije odobrena"),cell(cert),cell(action));body.append(tr);}
 }
 async function loadQualityCenter(){
  const body=$("#quality-center-body");if(!body)return;
- const {data,error}=await raceSupabase.from("activity_submissions").select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,review_status,participants!activity_submissions_participant_id_fkey(full_name,participant_code)").order("activity_date",{ascending:false}).limit(1500);
+ const {data,error}=await raceSupabase.from("activity_submissions").select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,review_status,participants!activity_submissions_participant_id_fkey(full_name,participant_code)").order("activity_date",{ascending:false}).limit(1000);
  if(error)throw error;
  const rows=data||[],seen=new Map(),flags=[];
  for(const x of rows){const p=Array.isArray(x.participants)?x.participants[0]:x.participants||{},warnings=[];
