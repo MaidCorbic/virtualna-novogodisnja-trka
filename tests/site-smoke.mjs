@@ -40,8 +40,21 @@ async function inspect(label, contextOptions) {
     leaderboardPresent: !!document.querySelector("#poredak .leaderboard-table"),
     leaderboardColumns: document.querySelectorAll("#poredak .leaderboard-table thead th").length,
     eventStatus: document.querySelector("#event-status")?.dataset.status || "",
+    eventCountdownPresent: !!document.querySelector("#event-countdown strong")?.textContent.trim(),
+    challengeDesktopLayout: (() => { const card = document.querySelector(".challenge-info-card"); return !card || window.innerWidth < 1100 || getComputedStyle(card).display === "grid"; })(),
     clockDateInline: (() => { const time = document.querySelector("#tuzla-clock > time:first-child")?.getBoundingClientRect(); const date = document.querySelector("#tuzla-date")?.getBoundingClientRect(); return !!time && !!date && Math.abs((time.top + time.bottom) / 2 - (date.top + date.bottom) / 2) <= 4; })(),
-    metadataAligned: (() => { const ids = ["tuzla-clock","tuzla-weather","event-status"]; const rects = ids.map(id => document.getElementById(id)?.getBoundingClientRect()); if (rects.some(r => !r)) return false; const centers = rects.map(r => r.top + r.height / 2); return Math.max(...centers) - Math.min(...centers) <= 4; })(),
+    metadataAligned: (() => {
+      const ids = ["tuzla-clock","tuzla-weather","event-countdown","event-status"];
+      const rects = ids.map(id => document.getElementById(id)?.getBoundingClientRect());
+      if (rects.some(r => !r)) return false;
+      const center = r => r.top + r.height / 2;
+      if (window.innerWidth <= 600) {
+        return Math.abs(center(rects[0]) - center(rects[1])) <= 4
+          && Math.abs(center(rects[2]) - center(rects[3])) <= 4;
+      }
+      const centers = rects.map(center);
+      return Math.max(...centers) - Math.min(...centers) <= 4;
+    })(),
     compactMobileDate: (() => { const date = document.querySelector("#tuzla-date"); return window.innerWidth > 600 || (!!date && !["", "--"].includes(date.textContent.trim())); })(),
     styledFilePicker: (() => { const input = document.querySelector("#issue-report-form input[type=file]"); return !!input && !!getComputedStyle(input,"::file-selector-button").borderRadius; })()
   }));
@@ -50,6 +63,8 @@ async function inspect(label, contextOptions) {
   assert.deepEqual(metrics.duplicateIds, [], `${label}: duplicate IDs`);
   assert.equal(metrics.registrationDisabled, false, `${label}: registration is open immediately`);
   assert.equal(metrics.eventStatus, "open", `${label}: header reports registrations are open`);
+  assert.ok(metrics.eventCountdownPresent, `${label}: event stage/countdown is shown`);
+  assert.equal(metrics.challengeDesktopLayout, true, `${label}: desktop challenge card uses the structured grid layout`);
   assert.equal(metrics.clockDateInline, true, `${label}: clock and date share one baseline`);
   assert.equal(metrics.metadataAligned, true, `${label}: clock/date, weather and registration status share one header row`);
   assert.equal(metrics.compactMobileDate, true, `${label}: mobile date uses a compact numeric format`);
@@ -101,6 +116,9 @@ async function inspectAuxiliary(route, selector) {
     assert.equal(await page.locator("#toggle-password").count(), 1, "admin: mobile password visibility toggle is available");
     assert.equal(await page.locator("#clear-contact-messages").count(), 1, "admin: bulk contact deletion control is available");
     assert.equal(await page.locator("#stat-clubs").count(), 1, "admin: club statistics are available");
+    assert.equal(await page.locator("#participant-date-from").count(), 1, "admin: registration start-date filter is available");
+    assert.equal(await page.locator("#participant-date-to").count(), 1, "admin: registration end-date filter is available");
+    assert.equal(await page.locator("#admin-last-updated").count(), 1, "admin: last data refresh indicator is available");
   }
   await context.close();
 }
