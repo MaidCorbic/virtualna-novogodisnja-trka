@@ -16025,3 +16025,52 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
     align-self:center !important;
   }
 }
+
+
+/* Hide the public approved-participant directory; keep the event statistics card visible. */
+.public-participants-section { display:none !important; }
+
+/* Emphasize the distance-verification requirement for clear reading. */
+.activity-proof-panel {
+  width:100% !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+  padding:clamp(22px,3vw,32px) !important;
+  border-radius:18px !important;
+}
+.activity-proof-panel > div { max-width:100% !important; }
+.activity-proof-panel strong {
+  display:block !important;
+  font-size:clamp(18px,2.1vw,23px) !important;
+  line-height:1.35 !important;
+}
+.activity-proof-panel p {
+  margin-top:10px !important;
+  font-size:clamp(14px,1.3vw,16px) !important;
+  line-height:1.8 !important;
+}
+@media (max-width:760px) {
+  .activity-proof-panel {
+    width:100% !important;
+    margin:20px auto !important;
+    padding:22px 18px !important;
+    text-align:center !important;
+  }
+  .activity-proof-panel strong,
+  .activity-proof-panel p { text-align:center !important; }
+  .event-results-grid .event-result-card:first-child {
+    grid-column:1 / -1 !important;
+    width:min(100%,300px) !important;
+    justify-self:center !important;
+    margin-inline:auto !important;
+    align-items:center !important;
+    justify-content:center !important;
+    text-align:center !important;
+  }
+  .event-results-grid .event-result-card:first-child > span,
+  .event-results-grid .event-result-card:first-child > strong,
+  .event-results-grid .event-result-card:first-child > small {
+    width:100% !important;
+    text-align:center !important;
+  }
+}
