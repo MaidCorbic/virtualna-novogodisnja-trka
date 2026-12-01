@@ -509,7 +509,7 @@ async function loadClubCenter(){
  for(const g of clubCenterRows){const tr=document.createElement("tr");tr.append(cell(g.name),cell(g.members),cell(new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(g.km)+" km"),cell(g.countries||"—"),cell(new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(g.members?g.km/g.members:0)+" km"));body.append(tr);}
 }
 async function loadDiplomaCenter(){
- const body=$("#diploma-center-body");if(!body)return;
+ const section=$("#admin-diplomas"),body=$("#diploma-center-body");if(!body)return;if(!adminCan("diplomas.manage")){if(section)section.hidden=true;diplomaCenterRows=[];return;}if(section)section.hidden=false;
  const {data,error}=await raceSupabase.rpc("admin_diploma_candidates");if(error)throw error;
  diplomaCenterRows=(data||[]).map(p=>({...p,approved_km:Number(p.approved_km||0),certificate:p.certificate_number?{certificate_number:p.certificate_number,revoked_at:p.certificate_revoked_at}:null}));
  body.replaceChildren();$("#diploma-center-count").textContent=diplomaCenterRows.length+" kandidata";
