@@ -364,12 +364,38 @@ async function loadAdminOperations(){await Promise.all([loadAdminNotifications()
 function resetAdminInactivityTimer(){if(!currentUser)return;if(inactivityTimer)clearTimeout(inactivityTimer);inactivityTimer=setTimeout(async()=>{await recordSecurityEvent("session_timeout",{idle_minutes:30});await raceSupabase.auth.signOut();setMessage(loginMessage,"Sesija je automatski zatvorena nakon 30 minuta neaktivnosti.","success");},ADMIN_IDLE_LIMIT_MS);}
 ["pointerdown","keydown","touchstart","scroll"].forEach(name=>document.addEventListener(name,resetAdminInactivityTimer,{passive:true}));
 
+
+let pendingAdminMfaUser=null,pendingAdminMfaChallenge=null;
+async function ensureAdminMfa(user){
+ const {data,error}=await raceSupabase.auth.mfa.getAuthenticatorAssuranceLevel();if(error)throw error;
+ if(data?.nextLevel==="aal2"&&data?.currentLevel!=="aal2"){
+  const {data:factors,error:factorError}=await raceSupabase.auth.mfa.listFactors();if(factorError)throw factorError;
+  const factor=(factors?.totp||[]).find(item=>item.status==="verified");if(!factor)throw new Error("MFA je aktiviran, ali nema potvrđenog TOTP faktora. Kontaktiraj administratora projekta.");
+  const {data:challenge,error:challengeError}=await raceSupabase.auth.mfa.challenge({factorId:factor.id});if(challengeError)throw challengeError;
+  pendingAdminMfaUser=user;pendingAdminMfaChallenge={factorId:factor.id,challengeId:challenge.id};
+  loginForm.hidden=true;recoveryPanel.hidden=true;$("#login-mfa-panel").hidden=false;
+  setMessage(loginMessage,"Za nastavak je obavezna potvrda drugim faktorom.");return false;
+ }
+ return true;
+}
+$("#login-mfa-verify")?.addEventListener("click",async()=>{
+ const code=$("#login-mfa-code").value.trim();if(!/^\\d{6}$/.test(code)||!pendingAdminMfaChallenge){setMessage(loginMessage,"Unesi važeći šestocifreni kod.","error");return;}
+ const button=$("#login-mfa-verify");button.disabled=true;
+ try{
+  const {error}=await raceSupabase.auth.mfa.verify({...pendingAdminMfaChallenge,code});if(error)throw error;
+  const user=pendingAdminMfaUser;pendingAdminMfaUser=null;pendingAdminMfaChallenge=null;$("#login-mfa-panel").hidden=true;
+  const authorized=await verifyAdministrator(user);if(authorized)setMessage(loginMessage,"");
+ }catch(error){setMessage(loginMessage,"MFA kod nije potvrđen: "+(error.message||"pokušaj ponovo"),"error");}
+ finally{button.disabled=false;}
+});
+
 function setDashboardVisible(visible) {
   loginPanel.hidden = visible;
   dashboard.hidden = !visible;
 }
 
 async function verifyAdministrator(user) {
+  if (!(await ensureAdminMfa(user))) return false;
   const { data, error } = await raceSupabase.rpc("is_event_admin");
   if (error) throw error;
   if (data !== true) throw new Error("Ovaj korisnički račun nema administratorske ovlasti za događaj.");
@@ -379,6 +405,7 @@ async function verifyAdministrator(user) {
   setDashboardVisible(true);
   await recordSecurityEvent('login',{user_agent:navigator.userAgent.slice(0,180)});
   resetAdminInactivityTimer();
+  return true;
 }
 
 async function loadDashboard() {
@@ -1136,8 +1163,8 @@ loginForm.addEventListener("submit", async (event) => {
       password: String(formData.get("password") || "")
     });
     if (error) throw error;
-    await verifyAdministrator(data.user);
-    setMessage(loginMessage, "");
+    const authorized = await verifyAdministrator(data.user);
+    if (authorized) setMessage(loginMessage, "");
   } catch (adminError) {
     currentUser = null;
     await raceSupabase.auth.signOut().catch(() => {});
