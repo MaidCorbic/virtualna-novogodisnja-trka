@@ -78,6 +78,7 @@ async function inspectAuxiliary(route, selector) {
   if (route === "medal.html") {
     await page.waitForFunction(() => window.QRCode && typeof window.QRCode.toDataURL === "function", { timeout: 15000 });
     assert.equal(await page.locator("#medal-qr-block").count(), 1, "medal: QR display area is available");
+    assert.equal(await page.locator("#download-finisher-card").count(), 1, "medal: finisher card download is available");
   }
   if (route === "verify.html") {
     await page.waitForFunction(() => document.querySelector("#verification-status")?.textContent.includes("Link nije ispravan"), { timeout: 10000 });
