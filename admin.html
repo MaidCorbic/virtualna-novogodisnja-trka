@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./admin.css?v=20261201-05">
+  <link rel="stylesheet" href="./admin.css?v=20261201-06">
 </head>
 <body>
   <header class="admin-header">
@@ -52,6 +52,7 @@
           <p class="eyebrow">KONTROLNI CENTAR</p>
           <h1>Pregled <em>događaja.</em></h1>
           <p class="intro" id="admin-identity"></p>
+          <p class="admin-last-updated" id="admin-last-updated" role="status">Podaci još nisu učitani.</p>
         </div>
         <button class="button button-quiet" id="logout-button" type="button">Odjavi se</button>
       </div>
@@ -91,7 +92,7 @@
       <section class="panel data-panel" id="admin-participants">
         <div class="section-heading">
           <div><p class="eyebrow">UČESNICI</p><h2>Registracije</h2></div>
-          <div class="admin-heading-actions"><button class="button button-quiet" id="export-csv-button" type="button">Izvezi CSV</button><button class="button button-quiet" id="refresh-button" type="button">Osvježi podatke</button></div>
+          <div class="admin-heading-actions"><span class="section-meta" id="participant-count">— učesnika</span><button class="button button-quiet" id="export-csv-button" type="button">Izvezi prikaz CSV</button><button class="button button-quiet" id="refresh-button" type="button">Osvježi podatke</button></div>
         </div>
         <div class="toolbar">
           <label class="search-label" for="participant-search">Pretraga učesnika</label>
@@ -113,6 +114,10 @@
             <option value="55–64 godine">55–64</option>
             <option value="65+ godina">65+</option>
           </select>
+          <label class="filter-label" for="participant-date-from">Prijave od</label>
+          <input id="participant-date-from" type="date" aria-label="Prijave od datuma">
+          <label class="filter-label" for="participant-date-to">Prijave do</label>
+          <input id="participant-date-to" type="date" aria-label="Prijave do datuma">
         </div>
         <div class="table-wrap">
           <table>
@@ -199,6 +204,6 @@
     </section>
   </main>
   <footer class="admin-footer">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</footer>
-  <script type="module" src="./admin.js?v=20261201-09"></script>
+  <script type="module" src="./admin.js?v=20261201-10"></script>
 </body>
 </html>
