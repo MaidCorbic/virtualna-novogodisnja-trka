@@ -140,3 +140,15 @@ Transakcijski e-mailovi se pripremaju u tabeli `email_outbox`. Za stvarnu dostav
 Edge Function `send-admin-emails` prihvata samo POST zahtjev sa `Authorization: Bearer <CRON_SECRET>`. Povezati je na pouzdan dnevni ili češći scheduler nakon postavljanja tajni. Bez tih tajni poruke ostaju u redu i ništa se ne šalje. Ne unositi tajne u frontend, GitHub repozitorij ili javne fajlove.
 
 PDF izvještaj se generiše kroz dijalog za štampu preglednika (izabrati „Save as PDF“ / „Sačuvaj kao PDF“). Dostupnost tabela u Admin panelu ne predstavlja zamjenu za provjeru Supabase Security Advisora, backup-a, retention rasporeda i pravne politike privatnosti.
+
+
+## Server-side paginacija i agregati Admin panela
+
+Registracije, aktivnosti i kontakt-poruke učitavaju se po 25 zapisa direktno iz Supabase baze uz tačan broj rezultata i server-side filtere. Dashboard statistika i grafici računaju se agregatno u PostgreSQL funkcijama, umjesto preuzimanja svih redova u preglednik. Pregled aktivnosti dobija provjeru mogućih duplikata na nivou cijele baze. Historija učesnika učitava se tek kada administrator otvori profil, a CSV i završni izvještaji preuzimaju kompletne rezultate tek na zahtjev administratora.
+
+Nove migracije:
+- `20261202000700_admin_server_pagination_aggregates.sql`
+- `20261202000800_admin_activity_search_aggregates.sql`
+- `20261202000900_admin_activity_duplicate_flags.sql`
+
+RPC funkcije su `SECURITY INVOKER`, provjeravaju `public.is_event_admin()` i imaju EXECUTE privilegiju samo za `authenticated`; dodani su indeksi za sortiranje, filtere i provjeru duplikata.
