@@ -332,3 +332,24 @@ html[data-theme="dark"] .runner-gift-message small { color: #bfccd9; }
     white-space: normal;
   }
 }
+
+
+/* Mobile: keep clock and date on one baseline with a clearer gap. */
+@media (max-width: 600px) {
+  .site-meta-clock {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .site-meta-clock > time:first-child,
+  .site-meta-date {
+    display: inline-block;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    line-height: 1.25;
+  }
+  .site-meta-date { margin-left: 2px; }
+}
