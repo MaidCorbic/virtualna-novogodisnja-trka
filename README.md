@@ -125,3 +125,18 @@ Kontakt-forma koristi FormSubmit AJAX endpoint i šalje poruke na privremenu adr
 - Tabele `admin_audit_logs` i `admin_event_checklist` imaju uključen RLS. Anon korisnik nema pristup tim podacima.
 - Upis u audit evidenciju ide kroz `admin_write_audit_log`, koja provjerava `auth.uid()` i administratorsku listu događaja.
 - Ako se projekat postavlja na novu Supabase bazu, primijeniti migracije iz direktorija `supabase/migrations` prije korištenja ovih funkcija.
+
+
+## Administratorski kontrolni centar
+
+Admin panel uključuje centar obavijesti, napredni pregled dokaza i odluka, CSV/PDF izvještavanje, red transakcijskih e-mailova, provjere dostupnosti ključnih tabela i sigurnosni dnevnik sa automatskom odjavom nakon 30 minuta. MFA TOTP se može aktivirati iz administratorskog panela.
+
+Transakcijski e-mailovi se pripremaju u tabeli `email_outbox`. Za stvarnu dostavu potrebno je u Supabase Edge Function secrets postaviti:
+- `RESEND_API_KEY`
+- `RESEND_FROM_EMAIL` (verifikovana adresa/domena u Resend)
+- `CRON_SECRET` (duga, nasumična tajna)
+- postojeće `SUPABASE_URL` i `SUPABASE_SERVICE_ROLE_KEY`
+
+Edge Function `send-admin-emails` prihvata samo POST zahtjev sa `Authorization: Bearer <CRON_SECRET>`. Povezati je na pouzdan dnevni ili češći scheduler nakon postavljanja tajni. Bez tih tajni poruke ostaju u redu i ništa se ne šalje. Ne unositi tajne u frontend, GitHub repozitorij ili javne fajlove.
+
+PDF izvještaj se generiše kroz dijalog za štampu preglednika (izabrati „Save as PDF“ / „Sačuvaj kao PDF“). Dostupnost tabela u Admin panelu ne predstavlja zamjenu za provjeru Supabase Security Advisora, backup-a, retention rasporeda i pravne politike privatnosti.
