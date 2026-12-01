@@ -59,7 +59,7 @@ function formatDate(value, withTime = false) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return String(value);
   return new Intl.DateTimeFormat("bs-BA", withTime
-    ? { dateStyle: "medium", timeStyle: "short" }
+    ? { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Sarajevo" }
     : { dateStyle: "medium", timeZone: "Europe/Sarajevo" }
   ).format(date);
 }
@@ -576,17 +576,22 @@ function renderContactMessages() {
     });
     status.value = item.status || "new";
     status.addEventListener("change", async () => {
+      const previousStatus = item.status || "new";
+      const nextStatus = status.value;
       status.disabled = true;
-      const { error } = await raceSupabase.from("contact_messages").update({status:status.value}).eq("id",item.id);
-      if (error) {
-        setMessage(dashboardMessage, "Status poruke nije sačuvan: " + error.message, "error");
-        status.value = item.status || "new";
-      } else {
-        item.status = status.value;
+      try {
+        const { error } = await raceSupabase.from("contact_messages")
+          .update({ status: nextStatus }).eq("id", item.id);
+        if (error) throw error;
+        item.status = nextStatus;
         renderStats();
         setMessage(dashboardMessage, "Status kontakt-poruke je ažuriran.", "success");
+      } catch (error) {
+        status.value = previousStatus;
+        setMessage(dashboardMessage, "Status poruke nije sačuvan: " + (error?.message || "greška u vezi"), "error");
+      } finally {
+        status.disabled = false;
       }
-      status.disabled = false;
     });
     tr.append(cell(status));
     const mail = element("a", "proof-link", "Odgovori e-mailom");
@@ -677,8 +682,19 @@ $("#logout-button").addEventListener("click", async () => {
 });
 
 $("#refresh-button").addEventListener("click", async () => {
-  try { await loadDashboard(); }
-  catch (error) { setMessage(dashboardMessage, "Podaci nisu učitani: " + error.message, "error"); }
+  const button = $("#refresh-button");
+  if (button.disabled) return;
+  button.disabled = true;
+  const originalLabel = button.textContent;
+  button.textContent = "Osvježavanje…";
+  try {
+    await loadDashboard();
+  } catch (error) {
+    setMessage(dashboardMessage, "Podaci nisu učitani: " + (error?.message || "greška u vezi"), "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = originalLabel;
+  }
 });
 
 $("#participant-search").addEventListener("input", renderParticipants);
