@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./admin.css?v=20261201-12">
+  <link rel="stylesheet" href="./admin.css?v=20261201-16">
 </head>
 <body>
   <header class="admin-header">
@@ -106,10 +106,36 @@
         <div class="admin-tool-actions"><button class="button button-quiet" id="copy-public-link" type="button">Kopiraj javni link</button><button class="button button-quiet" id="copy-registration-link" type="button">Kopiraj link prijave</button></div>
       </section>
 
+
+      <section class="admin-ops-grid" aria-label="Operativni nadzor">
+        <section class="panel data-panel" id="admin-notifications">
+          <div class="section-heading"><div><p class="eyebrow">CENTAR OBAVIJESTI</p><h2>Nova dešavanja</h2></div><div class="admin-heading-actions"><span class="section-meta" id="notification-count">Učitavanje…</span><button class="button button-quiet" id="notifications-refresh" type="button">Osvježi</button></div></div>
+          <div class="notification-list" id="admin-notification-list"><p class="empty-state">Obavijesti se učitavaju.</p></div>
+        </section>
+        <section class="panel data-panel" id="admin-email-center">
+          <div class="section-heading"><div><p class="eyebrow">E-MAIL AUTOMATIZACIJA</p><h2>Dostava poruka</h2></div><button class="button button-quiet" id="email-outbox-refresh" type="button">Osvježi</button></div>
+          <div class="email-summary" id="email-outbox-summary">Učitavanje reda za slanje…</div>
+          <div class="table-wrap"><table class="email-outbox-table"><thead><tr><th>Primalac</th><th>Predložak</th><th>Status</th><th>Pokušaji / vrijeme</th></tr></thead><tbody id="email-outbox-body"><tr><td colspan="4" class="empty-cell">Učitavanje…</td></tr></tbody></table></div>
+          <p class="table-footnote">Poruke se automatski pripremaju u redu. Slanje se aktivira tek nakon postavljanja sigurnih Resend i CRON tajni.</p>
+        </section>
+      </section>
+
+      <section class="panel data-panel" id="admin-system-health">
+        <div class="section-heading"><div><p class="eyebrow">TEHNIČKI NADZOR</p><h2>Stanje sistema</h2></div><button class="button button-quiet" id="system-health-refresh" type="button">Pokreni provjeru</button></div>
+        <div class="health-grid" id="admin-health-grid"><p class="empty-state">Provjera sistema će se izvršiti nakon prijave.</p></div>
+        <p class="table-footnote" id="system-health-note">Provjere potvrđuju dostupnost ključnih tabela i status MFA sesije; ne zamjenjuju Supabase Security Advisor niti nadzor tajni i rasporeda.</p>
+      </section>
+
+      <section class="panel data-panel" id="admin-security">
+        <div class="section-heading"><div><p class="eyebrow">NAPREDNA ZAŠTITA</p><h2>Sigurnost administratorskog pristupa</h2></div><span class="section-meta" id="admin-mfa-status">MFA status se provjerava</span></div>
+        <div class="security-actions"><div><strong>Automatska odjava</strong><p>Sesija se zatvara nakon 30 minuta neaktivnosti.</p></div><div><strong>Višefaktorska autentifikacija</strong><p>Preporučeno je uključiti TOTP MFA za svaki administratorski račun u Supabase Auth postavkama.</p></div></div>
+        <div class="table-wrap"><table class="security-events-table"><thead><tr><th>Vrijeme</th><th>Administrator</th><th>Događaj</th><th>Detalji</th></tr></thead><tbody id="admin-security-events"><tr><td colspan="4" class="empty-cell">Sigurnosni događaji se učitavaju.</td></tr></tbody></table></div>
+      </section>
+
       <section class="panel data-panel admin-checklist-panel" id="admin-checklist">
         <div class="section-heading">
           <div><p class="eyebrow">OPERATIVNI NADZOR</p><h2>Kontrolna lista događaja</h2></div>
-          <div class="admin-heading-actions"><span class="section-meta" id="checklist-progress">Učitavanje…</span><button class="button button-quiet" id="export-full-report" type="button">Izvezi završni izvještaj CSV</button></div>
+          <div class="admin-heading-actions"><span class="section-meta" id="checklist-progress">Učitavanje…</span><button class="button button-quiet" id="export-full-report" type="button">Izvezi završni izvještaj CSV</button><button class="button button-quiet" id="print-pdf-report" type="button">Pripremi PDF</button></div>
         </div>
         <p class="table-footnote">Označene stavke se čuvaju u zajedničkoj bazi i vidljive su svim ovlaštenim administratorima.</p>
         <div class="checklist-list" id="admin-checklist-list" aria-live="polite"><p class="empty-state">Kontrolna lista se učitava.</p></div>
@@ -250,6 +276,6 @@
     </dialog>
   </main>
   <footer class="admin-footer">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</footer>
-  <script type="module" src="./admin.js?v=20261201-15"></script>
+  <script type="module" src="./admin.js?v=20261201-16"></script>
 </body>
 </html>
