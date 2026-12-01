@@ -698,3 +698,14 @@ html[data-admin-theme="dark"] .checklist-item.is-complete strong { color:#a8e6c8
 @media(prefers-reduced-motion:reduce) {
   .chart-fill,.chart-horizontal-fill { transition:none; }
 }
+
+
+/* Support inbox: reusable response templates with compact mobile controls. */
+.reply-cell { display:grid; gap:7px; min-width:150px; }
+.reply-template-select { width:100%; min-height:36px; padding:7px 9px; border:1px solid var(--line); border-radius:7px; color:var(--ink); background:var(--surface); font:600 10px/1.4 Inter,sans-serif; }
+.reply-cell .proof-link { justify-self:start; }
+html[data-admin-theme="dark"] .reply-template-select { color:#e5eef8; background:#0d2033; border-color:#36516a; }
+@media(max-width:700px) {
+  .reply-cell { min-width:0; width:100%; }
+  .reply-template-select { min-height:44px; font-size:14px; }
+}
