@@ -14400,3 +14400,86 @@ html[data-theme="dark"] .hero-challenge-controls { color:#e8eef6; }
   .hero-challenge-track > .hero-event-card.is-tearing-in,
   .hero-challenge-track > .hero-event-card.is-tearing-out::before { animation:none !important; }
 }
+
+
+/* 1 Dec 2026 — dark theme continuity, contrast and quieter desktop controls. */
+/* Keep the page-wide night gradient continuous while scrolling; section panels stay transparent. */
+html[data-theme="dark"] {
+  color-scheme:dark;
+  background:#081525;
+}
+html[data-theme="dark"] body {
+  min-height:100%;
+  background:
+    radial-gradient(ellipse at 12% 4%,rgba(39,104,139,.30) 0%,transparent 38%),
+    radial-gradient(ellipse at 88% 28%,rgba(37,75,119,.25) 0%,transparent 42%),
+    radial-gradient(ellipse at 48% 78%,rgba(26,76,100,.22) 0%,transparent 48%),
+    linear-gradient(145deg,#081525 0%,#10243a 38%,#0b1b2e 72%,#081525 100%) !important;
+  background-attachment:fixed !important;
+  background-repeat:no-repeat !important;
+  background-size:cover !important;
+}
+html[data-theme="dark"] main,
+html[data-theme="dark"] main > section,
+html[data-theme="dark"] main .section,
+html[data-theme="dark"] .steps-section,
+html[data-theme="dark"] .activities-section,
+html[data-theme="dark"] .dates-section,
+html[data-theme="dark"] .contact-section,
+html[data-theme="dark"] .awards-section,
+html[data-theme="dark"] .register-section,
+html[data-theme="dark"] .privacy-section,
+html[data-theme="dark"] .event-results-section,
+html[data-theme="dark"] .public-participants-section {
+  background-color:transparent !important;
+  background-image:none !important;
+}
+html[data-theme="dark"] .event-result-card,
+html[data-theme="dark"] .event-result-card span,
+html[data-theme="dark"] .event-result-card strong,
+html[data-theme="dark"] .event-result-card small {
+  color:#f3f7fc !important;
+}
+html[data-theme="dark"] .event-result-card {
+  background:linear-gradient(145deg,rgba(25,48,72,.96),rgba(16,36,57,.96)) !important;
+  border-color:rgba(132,174,204,.28) !important;
+  box-shadow:0 14px 34px rgba(0,0,0,.22) !important;
+}
+html[data-theme="dark"] .event-result-card-featured {
+  background:linear-gradient(145deg,rgba(34,65,91,.98),rgba(19,45,69,.98)) !important;
+  border-color:rgba(160,199,223,.42) !important;
+}
+html[data-theme="dark"] .event-result-card span,
+html[data-theme="dark"] .event-result-card small {
+  color:#d4e3f0 !important;
+}
+html[data-theme="dark"] .event-result-card strong {
+  color:#ffffff !important;
+}
+html[data-theme="dark"] .theme-toggle {
+  border-color:#b7d9ee !important;
+  background:linear-gradient(125deg,#d9edf9 0%,#9ec9e5 100%) !important;
+  color:#102b43 !important;
+  box-shadow:0 0 0 2px rgba(180,220,244,.24),0 7px 22px rgba(0,0,0,.24) !important;
+}
+html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active {
+  border:2px solid #f4d58e !important;
+  background:linear-gradient(125deg,#f5dda0 0%,#d5ad5c 100%) !important;
+  color:#172b40 !important;
+  box-shadow:0 0 0 3px rgba(245,213,142,.24),0 0 22px rgba(245,213,142,.22) !important;
+}
+html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .theme-icon {
+  color:#172b40 !important;
+}
+@media (min-width:951px) {
+  /* The icon remains available; remove the noisy "Aurora: isključena" status text. */
+  #glavna-navigacija .nav-tools .sky-toggle > span:last-child {
+    display:none !important;
+  }
+  #glavna-navigacija .nav-tools .sky-toggle {
+    width:36px;
+    min-width:36px;
+    padding:0;
+    justify-content:center;
+  }
+}
