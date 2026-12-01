@@ -21,6 +21,11 @@
     en: new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Sarajevo", day: "numeric", month: "long", year: "numeric" }),
     de: new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Sarajevo", day: "numeric", month: "long", year: "numeric" })
   };
+  const compactDateFormatters = {
+    bs: new Intl.DateTimeFormat("bs-BA", { timeZone: "Europe/Sarajevo", day: "2-digit", month: "2-digit", year: "numeric" }),
+    en: new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Sarajevo", day: "2-digit", month: "2-digit", year: "numeric" }),
+    de: new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Sarajevo", day: "2-digit", month: "2-digit", year: "numeric" })
+  };
   const statusCopy = {
     bs: { upcoming: "Prijave počinju 1. decembra", open: "Prijave otvorene", active: "Trka je u toku", finished: "Trka završena" },
     en: { upcoming: "Registration opens 1 December", open: "Registration open", active: "Race in progress", finished: "Race finished" },
@@ -56,7 +61,9 @@
     }
     if (dateLabel) {
       const language = document.documentElement.lang || "bs";
-      dateLabel.textContent = (dateFormatters[language] || dateFormatters.bs).format(now);
+      const compact = window.matchMedia("(max-width: 600px)").matches;
+      const formatterSet = compact ? compactDateFormatters : dateFormatters;
+      dateLabel.textContent = (formatterSet[language] || formatterSet.bs).format(now);
       dateLabel.dateTime = getTuzlaDateKey(now);
     }
     updateEventStatus(now);
