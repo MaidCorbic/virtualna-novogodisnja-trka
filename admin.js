@@ -1,5 +1,7 @@
 import { raceSupabase } from "./supabase-client.js";
 
+const $ = (selector) => document.querySelector(selector);
+
 const adminThemeButton = $("#admin-theme-toggle");
 function setAdminTheme(theme) {
   const dark = theme === "dark";
@@ -19,7 +21,6 @@ adminThemeButton?.addEventListener("click", () => {
 });
 
 
-const $ = (selector) => document.querySelector(selector);
 const loginPanel = $("#login-panel");
 const dashboard = $("#dashboard");
 const loginForm = $("#login-form");
