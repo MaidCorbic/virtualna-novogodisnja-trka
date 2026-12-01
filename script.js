@@ -35,7 +35,7 @@
     const title = document.querySelector("#hero-slide-title");
     const credit = document.querySelector("#hero-photo-credit");
     let activeIndex = 0;
-    let userPaused = prefersReducedMotion;
+    let userPaused = prefersReducedMotion && !window.matchMedia("(max-width: 760px)").matches;
     let interactionPaused = false;
     let autoplayTimer = null;
     let touchStartX = null;
@@ -62,7 +62,7 @@
       autoplayTimer = window.setTimeout(() => {
         showSlide(activeIndex + 1);
         scheduleAutoplay();
-      }, window.matchMedia("(max-width: 760px)").matches ? 10000 : 7200);
+      }, window.matchMedia("(max-width: 760px)").matches ? 10000 : 10000);
     };
 
     const showSlide = (requestedIndex) => {
