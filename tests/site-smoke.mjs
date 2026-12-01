@@ -79,6 +79,17 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.sixStepCards, 6, `${label}: participant workflow contains six steps`);
   assert.equal(metrics.privacyDisclosures, 8, `${label}: all eight privacy sections are interactive disclosures`);
   assert.equal(metrics.privacyMobileCardVisible, true, `${label}: all privacy sections remain visible on mobile`);
+  if (label === "desktop") {
+    await page.locator("#hero-challenge-open-info").click();
+    await page.waitForTimeout(350);
+    assert.equal(await page.locator(".challenge-info-card").count(), 1, "desktop: second hero card is reachable without a footer control bar");
+    await page.locator("#challenge-flip-trigger").click();
+    assert.equal(await page.locator(".challenge-info-card").getAttribute("class").then(value => value.includes("is-flipped")), true, "desktop: second hero card flips on click");
+    await page.locator(".challenge-flip-back-trigger").click();
+    assert.equal(await page.locator(".challenge-info-card").getAttribute("class").then(value => value.includes("is-flipped")), false, "desktop: second hero card flips back");
+    await page.locator("#hero-challenge-open-dates").click();
+    await page.waitForTimeout(350);
+  }
   await page.locator("#sky-toggle").click();
   assert.equal(await page.locator("#sky-toggle").getAttribute("aria-pressed"), "true", `${label}: aurora toggle activates`);
   assert.ok(await page.locator("#starfield-layer .aurora-star").count() >= 50, `${label}: night sky includes a field of stars`);
