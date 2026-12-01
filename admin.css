@@ -725,3 +725,21 @@ html[data-admin-theme="dark"] .reply-template-select { color:#e5eef8; background
 .review-warning{display:inline-block;margin-top:5px;padding:3px 7px;border-radius:6px;background:var(--amber-bg);color:var(--amber);font-size:9px;font-weight:800}.email-outbox-table{min-width:560px}
 
 .login-mfa-panel{width:min(430px,100%);margin:14px auto;padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.login-mfa-panel[hidden]{display:none}.login-mfa-panel h2{margin:0 0 8px;color:var(--navy);font:700 20px Sora,Inter,sans-serif}.login-mfa-panel label{display:block;margin-bottom:6px;font-size:11px;font-weight:800}.login-mfa-panel input{width:100%;min-height:46px;margin-bottom:12px;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:20px;letter-spacing:.25em}
+
+/* Admin Control Center enhancements */
+.admin-work-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.work-queue-card{display:grid;gap:6px;min-width:0;padding:15px;text-align:left;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color .18s,transform .18s}
+.work-queue-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.work-queue-count{font:800 25px/1 Sora,Inter,sans-serif;color:var(--navy)}
+.work-queue-label{font-size:11px;font-weight:800}
+.work-queue-card small{font-size:9px;color:var(--muted);line-height:1.5}
+.admin-enhanced-table{min-width:620px}
+.admin-enhanced-table td{vertical-align:middle}
+.quality-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
+.quality-summary-card{display:grid;gap:5px;padding:13px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+.quality-summary-card strong{font:800 21px/1 Sora,Inter,sans-serif;color:var(--navy)}
+.quality-summary-card small{font-size:10px;color:var(--muted)}
+html[data-admin-theme="dark"] .work-queue-card,html[data-admin-theme="dark"] .quality-summary-card{background:#13273b;border-color:#2e4962;color:#eaf3fb}
+html[data-admin-theme="dark"] .work-queue-count,html[data-admin-theme="dark"] .quality-summary-card strong{color:#edf5fc}
+@media(max-width:1000px){.admin-work-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.admin-work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.work-queue-card{padding:12px}.work-queue-count{font-size:22px}.quality-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-enhanced-table{min-width:580px}}
