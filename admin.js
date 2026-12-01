@@ -961,7 +961,7 @@ $("#clear-contact-messages")?.addEventListener("click", clearAllContactMessages)
 $("#contact-message-search")?.addEventListener("input", debounce(()=>{contactPage=0;loadContactPage().catch(showDashboardLoadError);},250));
 $("#contact-status-filter")?.addEventListener("change", () => { contactPage=0;loadContactPage().catch(showDashboardLoadError); });
 $("#contact-message-refresh")?.addEventListener("click", async () => {
-  try { await loadDashboard(); }
+  try { await loadContactPage(); }
   catch (error) { setMessage(dashboardMessage, "Poruke nisu učitane: " + error.message, "error"); }
 });
 
