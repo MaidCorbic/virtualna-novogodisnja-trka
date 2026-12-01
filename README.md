@@ -150,5 +150,7 @@ Nove migracije:
 - `20261202000700_admin_server_pagination_aggregates.sql`
 - `20261202000800_admin_activity_search_aggregates.sql`
 - `20261202000900_admin_activity_duplicate_flags.sql`
+- `20261202001000_remove_redundant_contact_index.sql`
+- `20261202001100_activity_search_localized_labels.sql`
 
 RPC funkcije su `SECURITY INVOKER`, provjeravaju `public.is_event_admin()` i imaju EXECUTE privilegiju samo za `authenticated`; dodani su indeksi za sortiranje, filtere i provjeru duplikata.
