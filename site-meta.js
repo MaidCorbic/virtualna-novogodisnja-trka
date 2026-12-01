@@ -42,7 +42,6 @@
     const copy = statusCopy[language] || statusCopy.bs;
     let state = "open";
     if (dateKey >= "2027-01-16") state = "finished";
-    else if (dateKey >= "2026-12-15") state = "active";
     eventStatus.textContent = copy[state];
     eventStatus.dataset.status = state;
     eventStatus.setAttribute("aria-label", "Status događaja: " + copy[state]);
