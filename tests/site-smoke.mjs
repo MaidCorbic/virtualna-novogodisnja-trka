@@ -90,6 +90,7 @@ try {
   await inspect("mobile", { ...devices["iPhone 13"] });
   await inspectAuxiliary("admin.html", "#login-form");
   await inspectAuxiliary("medal.html", "#medal-form");
+  await inspectAuxiliary("verify.html", "#verification-status");
   await inspectAuxiliary("reset-password.html", "#reset-form");
   if (failures.length) throw new Error(failures.join("\\n"));
   console.log("PASS: desktop/mobile smoke checks; no broken anchors, duplicate IDs, local asset errors, or horizontal overflow.");
