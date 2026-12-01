@@ -427,7 +427,9 @@ async function loadActivitiesPage(){
  if(summaryResult.error)throw summaryResult.error;activitySummary=summaryResult.data||{};
  const q=await buildActivitiesQuery({withCount:true});
  const {data,error,count}=await q.range(activityPage*ADMIN_PAGE_SIZE,(activityPage+1)*ADMIN_PAGE_SIZE-1);
- if(error)throw error;activities=data||[];activityTotal=count||0;renderActivities();
+ if(error)throw error;activities=data||[];activityTotal=count||0;
+ if(activities.length){const {data:flags,error:flagsError}=await raceSupabase.rpc("admin_activity_duplicate_flags",{p_activity_ids:activities.map(x=>x.id)});if(flagsError)throw flagsError;const flagMap=new Map((flags||[]).map(x=>[x.activity_id,x.is_duplicate]));activities.forEach(x=>x.is_duplicate=Boolean(flagMap.get(x.id)));}
+ renderActivities();
 }
 async function loadContactPage(){
  const status=$("#contact-status-filter")?.value||"all",term=safeFilterText($("#contact-message-search")?.value);
@@ -702,7 +704,7 @@ function renderActivities(){
   const participant=Array.isArray(activity.participants)?activity.participants[0]:activity.participants;
   const tr=document.createElement("tr"),person=document.createElement("div");person.append(element("span","primary-cell",participant?.full_name||"Nepoznat učesnik"),element("span","secondary-cell",participant?.participant_code||""));tr.append(cell(person));
   const type=document.createElement("div");type.append(element("span","primary-cell",activityLabels[activity.activity_type]||activity.activity_type),element("span","secondary-cell",activity.participant_note||""));
-  const duplicate=activities.some(other=>other.id!==activity.id&&other.participant_id===activity.participant_id&&other.activity_date===activity.activity_date&&other.activity_type===activity.activity_type&&Number(other.distance_km)===Number(activity.distance_km));
+  const duplicate=Boolean(activity.is_duplicate);
   const outsidePeriod=activity.activity_date<"2026-12-15"||activity.activity_date>"2027-01-15";
   if(duplicate)type.append(element("span","review-warning","Mogući duplikat — provjeri dokaz"));if(outsidePeriod)type.append(element("span","review-warning","Datum izvan perioda događaja"));
   tr.append(cell(type),cell(formatDate(activity.activity_date)),cell(new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(Number(activity.distance_km))+" km"));
