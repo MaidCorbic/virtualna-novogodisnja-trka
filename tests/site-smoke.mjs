@@ -45,17 +45,48 @@ async function inspect(label, contextOptions) {
     clockDateInline: (() => { const time = document.querySelector("#tuzla-clock > time:first-child")?.getBoundingClientRect(); const date = document.querySelector("#tuzla-date")?.getBoundingClientRect(); return !!time && !!date && Math.abs((time.top + time.bottom) / 2 - (date.top + date.bottom) / 2) <= 4; })(),
     metadataAligned: (() => {
       const ids = ["tuzla-clock","tuzla-weather","event-countdown","event-status"];
-      const rects = ids.map(id => document.getElementById(id)?.getBoundingClientRect());
-      if (rects.some(r => !r)) return false;
-      const center = r => r.top + r.height / 2;
-      if (window.innerWidth <= 600) {
-        return Math.abs(center(rects[0]) - center(rects[1])) <= 4
-          && Math.abs(center(rects[2]) - center(rects[3])) <= 4;
+      const nodes = ids.map(id => document.getElementById(id));
+      const rects = nodes.map(node => node?.getBoundingClientRect());
+      if (rects.some(r => !r || !r.width || !r.height)) return false;
+      const centerY = r => r.top + r.height / 2;
+      if (window.innerWidth <= 760) {
+        const withinViewport = rects.every(r => r.left >= -1 && r.right <= window.innerWidth + 1);
+        const statusCenter = rects[3].left + rects[3].width / 2;
+        return withinViewport
+          && Math.abs(centerY(rects[1]) - centerY(rects[2])) <= 5
+          && Math.abs(statusCenter - window.innerWidth / 2) <= 5
+          && rects[0].top < rects[1].top
+          && rects[3].top > rects[2].top;
       }
-      const centers = rects.map(center);
+      const centers = rects.map(centerY);
       return Math.max(...centers) - Math.min(...centers) <= 4;
     })(),
-    compactMobileDate: (() => { const date = document.querySelector("#tuzla-date"); return window.innerWidth > 600 || (!!date && !["", "--"].includes(date.textContent.trim())); })(),
+    compactMobileDate: (() => { const date = document.querySelector("#tuzla-date"); return window.innerWidth > 760 || (!!date && !["", "--"].includes(date.textContent.trim())); })(),
+    mobileHeroFits: (() => {
+      if (window.innerWidth > 760) return true;
+      const title = document.querySelector(".hero-copy h1");
+      const r = title?.getBoundingClientRect();
+      return !!r && r.width > 0 && r.left >= -1 && r.right <= window.innerWidth + 1
+        && parseFloat(getComputedStyle(title).fontSize) >= 40;
+    })(),
+    mobileRegisterTarget: (() => {
+      if (window.innerWidth > 760) return true;
+      const button = document.querySelector(".hero-actions .button-register-open");
+      const r = button?.getBoundingClientRect();
+      return !!r && r.width > 0 && r.height >= 44 && r.left >= -1 && r.right <= window.innerWidth + 1;
+    })(),
+    mobileMenuTarget: (() => {
+      if (window.innerWidth > 760) return true;
+      const r = document.querySelector(".menu-toggle")?.getBoundingClientRect();
+      return !!r && r.width >= 44 && r.height >= 44;
+    })(),
+    eventCardsFit: (() => {
+      if (window.innerWidth > 760) return true;
+      return [...document.querySelectorAll(".event-result-card")].every(card => {
+        const r = card.getBoundingClientRect();
+        return r.width > 0 && r.left >= -1 && r.right <= window.innerWidth + 1;
+      });
+    })(),
     styledFilePicker: (() => { const input = document.querySelector("#issue-report-form input[type=file]"); return !!input && !!getComputedStyle(input,"::file-selector-button").borderRadius; })(),
     skyTogglePresent: !!document.querySelector("#sky-toggle"),
     auroraLayerPresent: !!document.querySelector("#aurora-sky-layer"),
@@ -73,6 +104,10 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.clockDateInline, true, `${label}: clock and date share one baseline`);
   assert.equal(metrics.metadataAligned, true, `${label}: clock/date, weather and registration status share one header row`);
   assert.equal(metrics.compactMobileDate, true, `${label}: mobile date uses a compact numeric format`);
+  assert.equal(metrics.mobileHeroFits, true, `${label}: hero heading fits the viewport with readable type`);
+  assert.equal(metrics.mobileRegisterTarget, true, `${label}: registration CTA fits and has a usable touch height`);
+  assert.equal(metrics.mobileMenuTarget, true, `${label}: menu button meets the 44px touch target`);
+  assert.equal(metrics.eventCardsFit, true, `${label}: event statistic cards fit the viewport`);
   assert.equal(metrics.styledFilePicker, true, `${label}: problem-report file picker has a styled button`);
   assert.equal(metrics.skyTogglePresent, true, `${label}: aurora and stars toggle is available`);
   assert.equal(metrics.auroraLayerPresent, true, `${label}: full-page night-sky layer is present`);
@@ -90,10 +125,18 @@ async function inspect(label, contextOptions) {
     await page.locator("#hero-challenge-open-dates").click();
     await page.waitForTimeout(350);
   }
-  if (label === "mobile") {
+  if (label.startsWith("mobile")) {
     const menuToggle = page.locator(".menu-toggle");
     if (await menuToggle.isVisible()) await menuToggle.click();
     await page.locator("#sky-toggle").waitFor({ state: "visible", timeout: 5000 });
+    const navMetrics = await page.locator("#glavna-navigacija").evaluate(node => {
+      const r = node.getBoundingClientRect();
+      return { left:r.left, right:r.right, width:node.clientWidth, scrollWidth:node.scrollWidth,
+        links:[...node.querySelectorAll(":scope > a")].map(a => a.getBoundingClientRect().height) };
+    });
+    assert.ok(navMetrics.left >= -1 && navMetrics.right <= window.innerWidth + 1, `${label}: mobile menu stays inside the screen`);
+    assert.ok(navMetrics.scrollWidth <= navMetrics.width + 1, `${label}: mobile menu has no horizontal overflow`);
+    assert.ok(navMetrics.links.every(height => height >= 40), `${label}: mobile menu links remain easy to tap`);
   }
   await page.locator("#sky-toggle").click();
   assert.equal(await page.locator("#sky-toggle").getAttribute("aria-pressed"), "true", `${label}: aurora toggle activates`);
@@ -115,6 +158,30 @@ async function inspect(label, contextOptions) {
   await page.screenshot({ path: `artifacts/${label}.png`, fullPage: true });
   await context.close();
 }
+async function inspectAdminMobile() {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+  const page = await context.newPage();
+  page.on("pageerror", error => failures.push(`admin-mobile: JS error: ${error.message}`));
+  const response = await page.goto(new URL("admin.html", base).toString(), { waitUntil: "domcontentloaded", timeout: 30000 });
+  assert.ok(response && response.ok(), "admin-mobile: page response");
+  await page.locator("#login-form").waitFor({ state: "visible", timeout: 10000 });
+  const layout = await page.evaluate(() => ({
+    width: document.documentElement.clientWidth,
+    scrollWidth: document.documentElement.scrollWidth,
+    form: document.querySelector("#login-form").getBoundingClientRect().toJSON(),
+    controls: [...document.querySelectorAll("#login-form input, #login-form button")].map(node => {
+      const r = node.getBoundingClientRect();
+      return { left:r.left, right:r.right, height:r.height, width:r.width };
+    })
+  }));
+  assert.ok(layout.scrollWidth <= layout.width + 1, "admin-mobile: no page-level horizontal overflow");
+  assert.ok(layout.form.left >= -1 && layout.form.right <= layout.width + 1, "admin-mobile: login panel fits the viewport");
+  assert.ok(layout.controls.every(control => control.left >= -1 && control.right <= layout.width + 1), "admin-mobile: login controls fit the viewport");
+  assert.ok(layout.controls.filter(control => control.height > 0).every(control => control.height >= 40), "admin-mobile: login controls have usable touch height");
+  await page.screenshot({ path: "artifacts/admin-mobile.png", fullPage: true });
+  await context.close();
+}
+
 async function inspectAuxiliary(route, selector) {
   const context = await browser.newContext({ viewport: { width: 1365, height: 900 } });
   const page = await context.newPage();
@@ -160,8 +227,12 @@ async function inspectAuxiliary(route, selector) {
 
 try {
   await inspect("desktop", { viewport: { width: 1440, height: 1000 } });
-  await inspect("mobile", { ...devices["iPhone 13"] });
+  await inspect("mobile-iphone", { ...devices["iPhone 13"] });
+  for (const width of [320, 360, 390, 430, 760]) {
+    await inspect(`mobile-${width}`, { viewport: { width, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+  }
   await inspectAuxiliary("admin.html", "#login-form");
+  await inspectAdminMobile();
   await inspectAuxiliary("medal.html", "#medal-form");
   await inspectAuxiliary("verify.html?id=00000000-0000-4000-8000-000000000000", "#verification-status");
   await inspectAuxiliary("reset-password.html", "#reset-form");
