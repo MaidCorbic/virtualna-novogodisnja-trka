@@ -15521,3 +15521,81 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
     line-height: 1.55 !important;
   }
 }
+
+
+/* Mobile refinements: contact forms, privacy spacing, footer and result guidance. */
+@media (max-width: 760px) {
+  /* Center the message placeholders and both form headings. */
+  #contact-form .contact-field input::placeholder,
+  #contact-form .contact-field textarea::placeholder,
+  #issue-report-form .contact-field input::placeholder,
+  #issue-report-form .contact-field textarea::placeholder {
+    text-align: center !important;
+  }
+  .contact-form-card .contact-form-top {
+    justify-content: center !important;
+    text-align: center !important;
+    position: relative;
+    padding-inline: 16px;
+    line-height: 1.5 !important;
+  }
+  .contact-form-card .contact-form-top > span {
+    position: absolute;
+    right: 0;
+  }
+
+  /* Move the privacy section slightly higher on mobile. */
+  .privacy-section {
+    padding-top: 42px !important;
+  }
+
+  /* Remove the decorative winter illustration above the footer links. */
+  .site-footer .footer-winter-scene {
+    display: none !important;
+  }
+  .site-footer .footer-main {
+    padding-top: 34px !important;
+  }
+
+  /* Give the "before submitting results" instructions more visual weight. */
+  .activity-proof-guide {
+    margin-top: 22px !important;
+    padding: 21px 18px !important;
+    border-radius: 16px !important;
+  }
+  .activity-proof-guide-heading {
+    max-width: none !important;
+    margin-bottom: 19px !important;
+  }
+  .activity-proof-guide-heading .section-kicker {
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: .13em !important;
+  }
+  .activity-proof-guide-heading h3 {
+    font-size: clamp(21px, 5.8vw, 25px) !important;
+    line-height: 1.25 !important;
+    font-weight: 800 !important;
+  }
+  .activity-proof-guide-heading > p {
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+    font-weight: 600 !important;
+  }
+  .activity-proof-points {
+    gap: 10px !important;
+  }
+  .activity-proof-points article {
+    padding: 15px !important;
+    gap: 12px !important;
+  }
+  .activity-proof-points strong {
+    font-size: 12px !important;
+    font-weight: 800 !important;
+  }
+  .activity-proof-points p {
+    font-size: 12px !important;
+    line-height: 1.65 !important;
+    font-weight: 600 !important;
+  }
+}
