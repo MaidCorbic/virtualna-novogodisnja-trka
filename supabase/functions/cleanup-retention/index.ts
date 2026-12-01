@@ -38,19 +38,56 @@ Deno.serve(async (req) => {
   }
 
   const now = new Date();
+  const admin = createClient(supabaseUrl, serviceKey, {
+    auth: { persistSession: false, autoRefreshToken: false }
+  });
+  const contactCutoff = addUtcMonths(now, -12);
+  let contactMessagesDeleted = 0;
+  while (true) {
+    const { data: rows, error } = await admin.from("contact_messages")
+      .select("id, attachment_object_path")
+      .lt("updated_at", contactCutoff.toISOString())
+      .order("updated_at", { ascending: true })
+      .limit(500);
+    if (error) {
+      console.error("Contact retention query failed:", error.message);
+      return json(500, { error: "Could not load expired contact messages." });
+    }
+    if (!rows?.length) break;
+
+    const paths = rows.map((row) => row.attachment_object_path).filter((path): path is string => Boolean(path));
+    if (paths.length) {
+      const { error: storageError } = await admin.storage.from("activity-proofs").remove(paths);
+      if (storageError) {
+        console.error("Contact attachment retention deletion failed:", storageError.message);
+        return json(500, { error: "Expired contact attachments could not be deleted; their database rows were retained." });
+      }
+    }
+
+    const ids = rows.map((row) => row.id);
+    const { error: deleteError } = await admin.from("contact_messages").delete().in("id", ids);
+    if (deleteError) {
+      console.error("Contact retention record deletion failed:", deleteError.message);
+      return json(500, { error: "Contact attachments were deleted but expired contact records remain." });
+    }
+    contactMessagesDeleted += rows.length;
+  }
+
   if (!resultsPublishedRaw) {
     if (now < eventEnd) {
       return json(200, {
         success: true,
         waiting_for_results_publication: true,
+        contact_messages_deleted: contactMessagesDeleted,
         evidence_deleted: 0,
         participants_deleted: 0,
         event_end_at: eventEnd.toISOString(),
-        message: "No data will be deleted until the organiser records the actual final-results publication time."
+        message: "No event evidence will be deleted until the organiser records the actual final-results publication time."
       });
     }
     return json(503, {
-      error: "Set RESULTS_PUBLISHED_AT to the actual final-results publication timestamp before retention cleanup can proceed."
+      error: "Set RESULTS_PUBLISHED_AT to the actual final-results publication timestamp before event evidence cleanup can proceed.",
+      contact_messages_deleted: contactMessagesDeleted
     });
   }
 
@@ -64,6 +101,7 @@ Deno.serve(async (req) => {
   if (now < evidenceCutoff) {
     return json(200, {
       success: true,
+      contact_messages_deleted: contactMessagesDeleted,
       evidence_deleted: 0,
       participants_deleted: 0,
       next_evidence_cleanup_at: evidenceCutoff.toISOString(),
@@ -71,9 +109,6 @@ Deno.serve(async (req) => {
     });
   }
 
-  const admin = createClient(supabaseUrl, serviceKey, {
-    auth: { persistSession: false, autoRefreshToken: false }
-  });
   let evidenceDeleted = 0;
   while (true) {
     const { data: rows, error } = await admin.from("activity_submissions")
@@ -132,6 +167,7 @@ Deno.serve(async (req) => {
 
   return json(200, {
     success: true,
+    contact_messages_deleted: contactMessagesDeleted,
     evidence_deleted: evidenceDeleted,
     participants_deleted: participantsDeleted,
     evidence_cutoff: evidenceCutoff.toISOString(),
