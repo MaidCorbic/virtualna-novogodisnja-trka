@@ -20,7 +20,7 @@
     <form id="medal-form" class="verify-form">
       <label>Kod učesnika<input name="code" required maxlength="24" placeholder="VNT27-000001" autocomplete="off"></label>
       <label>Pristupni token<input name="token" required minlength="32" maxlength="128" placeholder="Token iz potvrde prijave" autocomplete="off"></label>
-      <label>Ime za prikaz na medalji<input name="display_name" required minlength="2" maxlength="60" placeholder="Ime ili nadimak"></label>
+      <p class="medal-private-name-note">Kartica koristi ime iz prijave samo ako si dao/la saglasnost za javni prikaz. U suprotnom se prikazuje učesnički kod.</p>
       <button type="submit" id="verify-button">Provjeri rezultat</button>
       <p id="medal-status" role="status" aria-live="polite"></p>
     </form>
@@ -33,12 +33,14 @@
         <p class="medal-name" id="medal-name"></p>
         <div class="medal-distance"><strong id="medal-distance">4.00</strong><span>ODOBRENI KILOMETRI</span></div>
         <div class="medal-code" id="medal-code"></div>
+        <div class="medal-qr-block" id="medal-qr-block" hidden><img id="medal-qr" alt="QR kod za javnu provjeru digitalne finisher kartice"><span>SKENIRAJ ZA JAVNU PROVJERU</span></div>
         <div class="medal-bottom">IZ TUZLE · ZA CIJELI SVIJET</div>
       </div>
       <div class="medal-actions"><button type="button" id="download-medal">Preuzmi diplomu (SVG)</button><button type="button" id="share-medal" class="secondary">Podijeli</button></div>
-      <p class="privacy-note">Medalja prikazuje ime koje si sam/a unio/la i kod učesnika. Pristupni token se ne prikazuje niti dodaje u link.</p>
+      <p class="privacy-note">QR kod vodi na javnu provjeru autentičnosti. Pristupni token se ne prikazuje niti dodaje u link. Ako povučeš odobrenje priznanja, javna provjera više neće potvrđivati karticu.</p>
     </section>
   </main>
-  <script type="module" src="./medal.js?v=20261130-02"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+  <script type="module" src="./medal.js?v=20261201-03"></script>
 </body>
 </html>
