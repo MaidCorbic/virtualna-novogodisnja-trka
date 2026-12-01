@@ -953,10 +953,23 @@ function renderContactMessages() {
       }
     });
     tr.append(cell(status));
+    const replyTemplate = element("select", "reply-template-select");
+    replyTemplate.setAttribute("aria-label", "Predložak odgovora");
+    const replyOptions = [["standard","Standardni odgovor"],["received","Potvrda prijema"],["details","Tražimo dodatne informacije"],["evidence","Dopuna dokaza aktivnosti"],["resolved","Problem je riješen"],["thanks","Zahvala za učešće"]];
+    for (const [value,label] of replyOptions) { const option=document.createElement("option"); option.value=value; option.textContent=label; replyTemplate.append(option); }
     const mail = element("a", "proof-link", "Odgovori e-mailom");
-    const replyBody = "Poštovani/a " + item.name + ",\n\nHvala na javljanju u vezi s događajem Virtualna novogodišnja trka.\n\n" + (item.category === "problem" ? "U vezi s prijavljenim problemom: " : "U vezi s porukom: ") + item.subject + "\n\n[Upiši odgovor ovdje]\n\nSrdačan pozdrav,\nOrganizator Virtualne novogodišnje trke";
-    mail.href = "mailto:" + encodeURIComponent(item.email) + "?subject=" + encodeURIComponent("Re: " + item.subject) + "&body=" + encodeURIComponent(replyBody);
-    tr.append(cell(mail));
+    const nl=String.fromCharCode(10), greeting="Poštovani/a "+item.name+",", signoff="Organizator Virtualne novogodišnje trke";
+    const replyBodies = {
+      standard:[greeting,"","Hvala na javljanju u vezi s događajem Virtualna novogodišnja trka.","","[Upiši odgovor ovdje]","","Srdačan pozdrav,",signoff].join(nl),
+      received:[greeting,"","Potvrđujemo da smo zaprimili Vašu poruku. Organizator će je pregledati i javiti Vam se čim bude moguće.","","Hvala na strpljenju.","",signoff].join(nl),
+      details:[greeting,"","Molimo Vas da nam pošaljete dodatne informacije kako bismo mogli provjeriti Vaš upit. Ako je potrebno, priložite screenshot ili drugi relevantan dokaz.","","Hvala na saradnji.","",signoff].join(nl),
+      evidence:[greeting,"","Molimo Vas da dostavite jasniji dokaz aktivnosti na kojem se mogu provjeriti datum i ostvarena udaljenost. Aktivnost će ostati na čekanju dok se provjera ne završi.","","Hvala na razumijevanju.","",signoff].join(nl),
+      resolved:[greeting,"","Prijavljeni problem je pregledan i riješen. Ako se poteškoća ponovi, slobodno nam se ponovo javite.","","Srdačan pozdrav,",signoff].join(nl),
+      thanks:[greeting,"","Hvala Vam na učešću u Prvoj virtualnoj novogodišnjoj trci u Tuzli. Vaš trud i doprinos zajedničkom izazovu su nam važni.","","Srdačan pozdrav,",signoff].join(nl)
+    };
+    const updateReplyLink=()=>{mail.href="mailto:"+encodeURIComponent(item.email)+"?subject="+encodeURIComponent("Re: "+item.subject)+"&body="+encodeURIComponent(replyBodies[replyTemplate.value]||replyBodies.standard);};
+    replyTemplate.addEventListener("change",updateReplyLink); updateReplyLink();
+    const replyCell=element("div","reply-cell"); replyCell.append(replyTemplate,mail); tr.append(cell(replyCell));
     tr.append(cell(actionButton("Izbriši", "reject", () => deleteContactMessage(item))));
     setResponsiveCellLabels(tr, ["Pošiljalac", "Vrsta", "Tema", "Datum", "Poruka", "Prilog", "Status", "Odgovor", "Upravljanje"]);
     body.append(tr);
