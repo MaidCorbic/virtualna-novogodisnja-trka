@@ -38,12 +38,16 @@ async function inspect(label, contextOptions) {
     clubStatsPresent: !!document.querySelector("[data-final-clubs]"),
     clubStatsCards: document.querySelectorAll("[data-final-clubs-count], [data-final-club-members]").length,
     leaderboardPresent: !!document.querySelector("#poredak .leaderboard-table"),
-    leaderboardColumns: document.querySelectorAll("#poredak .leaderboard-table thead th").length
+    leaderboardColumns: document.querySelectorAll("#poredak .leaderboard-table thead th").length,
+    eventStatus: document.querySelector("#event-status")?.dataset.status || "",
+    clockCentered: (() => { const el = document.querySelector("#tuzla-clock"); if (!el || window.innerWidth > 600) return true; const r = el.getBoundingClientRect(); return Math.abs((r.left + r.right) / 2 - document.documentElement.clientWidth / 2) <= 2; })()
   }));
   assert.ok(metrics.title.toLocaleLowerCase("bs").includes("virtualna novogodišnja trka"), `${label}: page title`);
   assert.deepEqual(metrics.missingAnchors, [], `${label}: broken in-page links`);
   assert.deepEqual(metrics.duplicateIds, [], `${label}: duplicate IDs`);
   assert.equal(metrics.registrationDisabled, false, `${label}: registration is open immediately`);
+  assert.equal(metrics.eventStatus, "open", `${label}: header reports registrations are open`);
+  assert.equal(metrics.clockCentered, true, `${label}: mobile clock and date are centered`);
   assert.ok(metrics.contactFormPresent, `${label}: contact form is present`);
   assert.ok(metrics.contactFormAction.includes("/functions/v1/submit-contact-message"), `${label}: contact form uses the secure Supabase endpoint`);
   assert.ok(metrics.globalSnowLayer, `${label}: snowfall layer covers the viewport globally`);
