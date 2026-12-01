@@ -249,8 +249,9 @@ function renderAnalytics() {
     fill.style.height=Math.max(day.count?5:2,day.count/maxCount*100)+"%"; track.append(fill);
     bar.append(track,element("small","",day.label)); registrationHost.append(bar);
   }
+  const approved=participants.filter(item=>item.registration_status==="approved"), ids=new Set(approved.map(item=>item.id));
   const byType=new Map();
-  for(const activity of activities.filter(item=>item.review_status==="approved")) byType.set(activity.activity_type,(byType.get(activity.activity_type)||0)+Number(activity.distance_km||0));
+  for(const activity of activities.filter(item=>item.review_status==="approved"&&ids.has(item.participant_id))) byType.set(activity.activity_type,(byType.get(activity.activity_type)||0)+Number(activity.distance_km||0));
   const typeRows=[...byType.entries()].sort((a,b)=>b[1]-a[1]), maxKm=Math.max(1,...typeRows.map(row=>row[1]));
   if(!typeRows.length)activityHost.append(element("p","empty-state","Još nema odobrenih aktivnosti."));
   for(const [type,km] of typeRows){
@@ -259,7 +260,6 @@ function renderAnalytics() {
     fill.style.width=Math.max(2,km/maxKm*100)+"%";track.append(fill);
     row.append(track,element("strong","chart-horizontal-value",new Intl.NumberFormat("bs-BA",{maximumFractionDigits:1}).format(km)+" km"));activityHost.append(row);
   }
-  const approved=participants.filter(item=>item.registration_status==="approved"), ids=new Set(approved.map(item=>item.id));
   const km=activities.filter(item=>item.review_status==="approved"&&ids.has(item.participant_id)).reduce((sum,item)=>sum+Number(item.distance_km||0),0);
   const totals=new Map(); for(const item of activities)if(item.review_status==="approved"&&ids.has(item.participant_id))totals.set(item.participant_id,(totals.get(item.participant_id)||0)+Number(item.distance_km||0));
   const finishers=[...totals.values()].filter(value=>value>=4).length;
@@ -643,7 +643,7 @@ async function saveParticipantClub(participant, input, button) {
     return;
   }
   participant.club_name = clubName || null;
-  await writeAuditLog("participant_club_update","participant",participant.id,"Ažuriran sportski klub učesnika "+participant.participant_code,{participant_code:participant.participant_code,club_name:clubName||null});
+  await writeAuditLog("participant_club_update","participant",participant.id,"Ažuriran sportski klub učesnika "+participant.participant_code,{participant_code:participant.participant_code});
   setMessage(dashboardMessage, "Podatak o klubu je ažuriran.", "success");
   renderStats();
 }
@@ -809,7 +809,7 @@ async function deleteContactMessage(item) {
     return;
   }
 
-  await writeAuditLog("message_delete","message",item.id,"Izbrisana kontakt-poruka: "+(item.subject||"bez naslova"),{category:item.category||"general"});
+  await writeAuditLog("message_delete","message",item.id,"Izbrisana kontakt-poruka",{category:item.category||"general"});
   let attachmentWarning = "";
   if (item.attachment_object_path) {
     try {
@@ -942,7 +942,7 @@ function renderContactMessages() {
           .update({ status: nextStatus }).eq("id", item.id);
         if (error) throw error;
         item.status = nextStatus;
-        await writeAuditLog("message_status","message",item.id,"Status poruke promijenjen: "+(item.subject||"bez naslova")+" → "+nextStatus,{status:nextStatus});
+        await writeAuditLog("message_status","message",item.id,"Promijenjen status kontakt-poruke",{status:nextStatus,category:item.category||"general"});
         renderStats();
         setMessage(dashboardMessage, "Status kontakt-poruke je ažuriran.", "success");
       } catch (error) {
