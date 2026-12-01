@@ -89,7 +89,7 @@ async function loadDashboard() {
       .select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,reviewed_at,created_at")
       .order("created_at", { ascending: false }),
     raceSupabase.from("contact_messages")
-      .select("id,name,email,subject,message,category,status,created_at")
+      .select("id,name,email,subject,message,category,problem_type,attachment_object_path,status,created_at")
       .order("created_at", { ascending: false })
       .limit(100)
   ]);
@@ -551,7 +551,7 @@ function renderContactMessages() {
   if (!contactMessages.length) {
     const tr = document.createElement("tr");
     const td = cell("Još nema zaprimljenih poruka.", "empty-cell");
-    td.colSpan = 8;
+    td.colSpan = 9;
     tr.append(td);
     body.append(tr);
     return;
@@ -561,10 +561,21 @@ function renderContactMessages() {
     const sender = document.createElement("div");
     sender.append(element("span", "primary-cell", item.name), element("span", "secondary-cell", item.email));
     tr.append(cell(sender));
-    tr.append(cell(item.category === "problem" ? "Prijava problema" : "Opća poruka"));
+    const categoryCell = document.createElement("div");
+    categoryCell.append(element("span", "primary-cell", item.category === "problem" ? "Prijava problema" : "Opća poruka"));
+    if (item.problem_type) categoryCell.append(element("span", "secondary-cell", item.problem_type));
+    tr.append(cell(categoryCell));
     tr.append(cell(item.subject));
     tr.append(cell(formatDate(item.created_at, true)));
     tr.append(cell(item.message, "contact-message-preview"));
+    const attachmentCell = document.createElement("td");
+    if (item.attachment_object_path) {
+      const attachmentButton = actionButton("Pripremi link", "", () => createStorageLink(item.attachment_object_path, attachmentCell, attachmentButton, "Otvori prilog (5 min)"));
+      attachmentCell.append(attachmentButton);
+    } else {
+      attachmentCell.append(element("span", "secondary-cell", "—"));
+    }
+    tr.append(attachmentCell);
     const status = document.createElement("select");
     status.className = "contact-status-select";
     status.setAttribute("aria-label", "Status kontakt-poruke");
