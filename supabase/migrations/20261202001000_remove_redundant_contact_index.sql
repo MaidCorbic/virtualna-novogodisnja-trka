@@ -1,0 +1,1 @@
+drop index if exists public.contact_messages_created_at_desc_idx;
