@@ -14875,3 +14875,24 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
   .hero-carousel-slide img,
   .reveal-ready { animation:none !important; transition:none !important; }
 }
+
+
+/* Tablet/mobile navigation: use a true two-column tools grid to prevent drawer overflow. */
+@media (max-width:760px) {
+  #glavna-navigacija .nav-tools {
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+  }
+  #glavna-navigacija .nav-tools > button,
+  #glavna-navigacija .nav-tools > .language-picker {
+    min-width:0 !important;
+    max-width:100%;
+    box-sizing:border-box;
+  }
+  #glavna-navigacija .nav-tools > .language-picker {
+    grid-column:1 / -1 !important;
+  }
+}
