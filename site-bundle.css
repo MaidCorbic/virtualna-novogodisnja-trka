@@ -13387,3 +13387,75 @@ a,button,select,summary,label,[role="button"],input[type="submit"],input[type="b
 input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea {
   cursor:text !important;
 }
+
+
+/* Final spacing and alignment adjustments requested for the event page. */
+
+/* Winter divider: same blue crystal motif, centered and more visible/longer. */
+.winter-section-end {
+  width:min(270px,68vw) !important;
+  height:24px !important;
+  margin:clamp(27px,3.2vw,40px) auto 0 !important;
+  opacity:.98 !important;
+}
+.winter-section-end::before {
+  background-size:100% 1.5px,22px 22px !important;
+  background-position:center center,center center !important;
+}
+html[data-palette="dark"] .winter-section-end::before {
+  background-size:100% 1.5px,22px 22px !important;
+}
+
+/* The information strip scrolls away; the existing logo/navigation header stays pinned. */
+.site-meta-bar {
+  position:relative !important;
+  top:auto !important;
+  z-index:31 !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+.site-header {
+  position:sticky !important;
+  top:0 !important;
+  z-index:1200 !important;
+}
+
+/* Center the three contact links as a single compact group. */
+.contact-copy > .contact-direct {
+  margin:25px auto 0 !important;
+}
+.contact-social-links {
+  width:min(100%,370px) !important;
+  max-width:370px !important;
+  margin:11px auto 0 !important;
+}
+.contact-social-links > .contact-direct {
+  margin-inline:auto !important;
+}
+
+/* On desktop the contact title remains editorially left aligned. */
+@media(min-width:761px) {
+  .contact-copy {
+    text-align:left !important;
+    align-items:flex-start !important;
+  }
+  .contact-copy > .section-kicker,
+  .contact-copy > h2,
+  .contact-copy > p { text-align:left !important; }
+}
+
+/* Bring the aggregate result block and participant zone slightly higher. */
+.event-results-section {
+  padding-top:clamp(34px,4vw,50px) !important;
+}
+.register-section.participant-zone {
+  padding-top:clamp(34px,4vw,50px) !important;
+}
+
+/* Do not reserve empty space where the removed CTA caption used to sit. */
+.registration-open-banner .registration-countdown {
+  row-gap:0 !important;
+}
+@media(min-width:761px) {
+  .registration-open-banner .registration-countdown { gap:15px !important; }
+}
