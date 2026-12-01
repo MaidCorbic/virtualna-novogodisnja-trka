@@ -64,6 +64,8 @@ async function inspect(label, contextOptions) {
     })(),
     compactMobileDate: (() => { return window.innerWidth > 760 || getComputedStyle(document.querySelector(".site-meta-bar")).display === "none"; })(),
     mobileButtonIconsHidden: (() => { if (window.innerWidth > 760) return true; const selectors = [".button-register-open", ".button-glass", ".registration-submit", ".contact-submit", ".challenge-card-switch", "#snow-toggle", "#sky-toggle", "#music-toggle", "#theme-toggle"]; return selectors.every(selector => { const el = document.querySelector(selector); return !el || Array.from(el.querySelectorAll('[aria-hidden="true"]')).every(icon => getComputedStyle(icon).display === "none"); }); })(),
+    mobileAdminButtonFullWidth: (() => { if (window.innerWidth > 760) return true; const el = document.querySelector("#glavna-navigacija .nav-admin"); if (!el) return false; const r = el.getBoundingClientRect(); const nav = document.querySelector("#glavna-navigacija").getBoundingClientRect(); return r.width > 0 && Math.abs(r.width - (nav.width - 24)) <= 3 && r.height >= 44 && getComputedStyle(el).backgroundImage !== "none"; })(),
+    mobileStepNumbersAtTopRight: (() => { if (window.innerWidth > 760) return true; return [...document.querySelectorAll(".steps-grid-six .step-card")].every(card => { const n = card.querySelector(".step-number"); if (!n) return false; const c = card.getBoundingClientRect(), r = n.getBoundingClientRect(); return r.top >= c.top && r.right <= c.right + 1 && r.right > c.left + c.width * .65; }); })(),
     mobileButtonTextVisible: (() => { if (window.innerWidth > 760) return true; const selectors = [".button-register-open", ".button-glass", ".registration-submit", ".contact-submit", ".challenge-card-switch", "#snow-toggle", "#sky-toggle", "#music-toggle", "#theme-toggle"]; return selectors.every(selector => { const el = document.querySelector(selector); return !el || el.innerText.trim().length > 0; }); })(),
     mobileRegistrationCentered: (() => { if (window.innerWidth > 760) return true; const button = document.querySelector(".hero-actions .button-register-open"); const r = button?.getBoundingClientRect(); return !!r && Math.abs((r.left + r.right) / 2 - window.innerWidth / 2) <= 5 && getComputedStyle(button).textAlign === "center"; })(),
     mobileContactMailCentered: (() => { if (window.innerWidth > 760) return true; const mail = document.querySelector(".contact-copy > .contact-direct"); const r = mail?.getBoundingClientRect(); return !!r && Math.abs((r.left + r.right) / 2 - window.innerWidth / 2) <= 5; })(),
@@ -116,6 +118,8 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.compactMobileDate, true, `${label}: secondary clock/weather metadata is hidden on mobile`);
   assert.equal(metrics.mobileButtonIconsHidden, true, `${label}: decorative button icons are hidden on mobile`);
   assert.equal(metrics.mobileButtonTextVisible, true, `${label}: button text remains visible on mobile`);
+  assert.equal(metrics.mobileAdminButtonFullWidth, true, `${label}: admin entry is a full-width colored mobile button`);
+  assert.equal(metrics.mobileStepNumbersAtTopRight, true, `${label}: participant step numbers sit in the top-right card corner`);
   assert.equal(metrics.mobileRegistrationCentered, true, `${label}: registration CTA is centered on mobile`);
   assert.equal(metrics.mobileContactMailCentered, true, `${label}: direct email card is centered on mobile`);
   assert.equal(metrics.mobileHeroFits, true, `${label}: hero heading fits the viewport with readable type`);
