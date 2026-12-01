@@ -243,6 +243,12 @@ async function inspectAuxiliary(route, selector) {
     assert.equal(await page.locator("#toggle-password").count(), 1, "admin: mobile password visibility toggle is available");
     assert.equal(await page.locator("#clear-contact-messages").count(), 1, "admin: bulk contact deletion control is available");
     assert.equal(await page.locator("#stat-clubs").count(), 1, "admin: club statistics are available");
+    assert.equal(await page.locator("#admin-analytics").count(), 1, "admin: analytics workspace is available");
+    assert.equal(await page.locator("#admin-checklist").count(), 1, "admin: shared event checklist is available");
+    assert.equal(await page.locator("#admin-audit").count(), 1, "admin: audit history panel is available");
+    assert.equal(await page.locator("#participant-detail-dialog").count(), 1, "admin: participant detail dialog is available");
+    assert.equal(await page.locator("#export-full-report").count(), 1, "admin: consolidated event report export is available");
+    assert.equal(await page.locator("#participants-pagination").count(), 1, "admin: participant pagination is available");
     assert.equal(await page.locator("#participant-date-from").count(), 1, "admin: registration start-date filter is available");
     assert.equal(await page.locator("#participant-date-to").count(), 1, "admin: registration end-date filter is available");
     assert.equal(await page.locator("#admin-last-updated").count(), 1, "admin: last data refresh indicator is available");
