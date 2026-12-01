@@ -13233,7 +13233,6 @@ html[data-palette="dark"] .hero {
   background:linear-gradient(135deg,#0c2b46 0%,#071a2c 100%) !important;
 }
 html[data-palette="dark"] .hero-carousel,
-html[data-palette="dark"] .hero-carousel-slide,
 html[data-palette="dark"] .hero-carousel-slide img {
   opacity:1 !important;
   visibility:visible !important;
