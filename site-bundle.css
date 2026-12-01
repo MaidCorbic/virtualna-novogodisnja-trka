@@ -14664,3 +14664,72 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
   .reveal-ready { opacity:1 !important; transform:none !important; }
   .hero-carousel-slide img { animation:none !important; }
 }
+
+
+/* Mobile touch-ups requested: clearer opening hero, aligned clock/status and contact card. */
+@media (max-width:760px) {
+  .hero-copy .eyebrow {
+    font-size:11px !important;
+    letter-spacing:.16em !important;
+  }
+  .hero-copy .location-tag {
+    font-size:11px !important;
+    line-height:1.5 !important;
+    letter-spacing:.13em !important;
+    margin-top:20px !important;
+  }
+  .hero-copy h1 {
+    font-size:clamp(48px,10.5vw,62px) !important;
+    line-height:1.02 !important;
+    margin:20px 0 18px !important;
+  }
+  .hero-copy .hero-lead {
+    font-size:15px !important;
+    line-height:1.7 !important;
+  }
+  .site-meta-bar > .site-meta-inner {
+    grid-template-rows:auto auto auto !important;
+    row-gap:5px !important;
+  }
+  .site-meta-bar .site-meta-clock {
+    align-items:center !important;
+    line-height:1.25 !important;
+  }
+  .site-meta-bar .site-meta-clock > time:first-child {
+    transform:translateY(2px) !important;
+    color:inherit !important;
+    font:inherit !important;
+    line-height:inherit !important;
+  }
+  .site-meta-bar .site-meta-date {
+    color:inherit !important;
+    font:inherit !important;
+    line-height:inherit !important;
+  }
+  .site-meta-bar .site-meta-weather {
+    grid-column:1 !important;
+    grid-row:2 !important;
+  }
+  .site-meta-bar .site-meta-countdown {
+    grid-column:2 / 4 !important;
+    grid-row:2 !important;
+    justify-self:center !important;
+  }
+  .site-meta-bar .site-meta-status {
+    grid-column:1 / -1 !important;
+    grid-row:3 !important;
+    justify-self:center !important;
+    margin-top:1px !important;
+  }
+  .contact-copy > .contact-direct {
+    align-self:flex-start !important;
+    justify-content:flex-start !important;
+    text-align:left !important;
+    margin-left:0 !important;
+    margin-right:auto !important;
+  }
+}
+@media (max-width:430px) {
+  .hero-copy h1 { font-size:clamp(46px,11vw,54px) !important; }
+  .hero-copy .hero-lead { font-size:14px !important; }
+}
