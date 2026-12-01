@@ -451,3 +451,36 @@ html[data-theme="dark"] input[type="file"]::file-selector-button {
   input[type="file"]::file-selector-button { transition: none; }
   .contact-copy .contact-direct:hover { transform: none; }
 }
+
+
+/* Social contact labels and handles: keep each pair on one horizontal line. */
+.contact-copy .contact-social-links .contact-direct > span:first-child {
+  display: flex !important;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 9px;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  flex: 1 1 auto;
+  white-space: nowrap;
+}
+.contact-copy .contact-social-links .contact-direct > span:first-child small {
+  display: inline-block;
+  flex: 0 0 auto;
+  margin: 0;
+  white-space: nowrap;
+}
+.contact-copy .contact-social-links .contact-direct > span:first-child strong {
+  display: inline-block;
+  min-width: 0;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+@media (max-width: 390px) {
+  .contact-copy .contact-social-links .contact-direct > span:first-child { gap: 6px; }
+  .contact-copy .contact-social-links .contact-direct > span:first-child small { font-size: 9px; }
+  .contact-copy .contact-social-links .contact-direct > span:first-child strong { font-size: 13px; }
+}
+
+.contact-problem-link { display: none !important; }
