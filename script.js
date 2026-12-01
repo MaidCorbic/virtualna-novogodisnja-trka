@@ -88,6 +88,12 @@
       if (title) title.textContent = activeSlide.dataset[titleKey] || activeSlide.dataset.title || "Zimska Tuzla";
       const activeImage = activeSlide.querySelector("img");
       if (activeImage) {
+        activeImage.loading = "eager";
+        activeImage.decoding = "async";
+        if (activeImage.dataset.src) {
+          activeImage.src = activeImage.dataset.src;
+          delete activeImage.dataset.src;
+        }
         const altKey = language === "en" ? "altEn" : language === "de" ? "altDe" : "alt";
         activeImage.alt = activeImage.dataset[altKey] || activeImage.alt;
       }
