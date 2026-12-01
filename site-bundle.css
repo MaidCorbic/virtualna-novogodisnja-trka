@@ -14483,3 +14483,184 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
     justify-content:center;
   }
 }
+
+
+/* Mobile finish — restrained spacing, reliable contrast and no horizontal clipping. */
+@media (max-width:760px) {
+  html[data-theme="dark"] body {
+    background-attachment:scroll !important;
+    background-size:100% 100% !important;
+  }
+  .site-meta-bar > .site-meta-inner {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) !important;
+    grid-template-rows:auto auto !important;
+    align-items:center !important;
+    gap:5px 6px !important;
+    min-height:0 !important;
+    padding:8px 0 !important;
+  }
+  .site-meta-bar .site-meta-clock {
+    grid-column:1 / -1 !important;
+    grid-row:1 !important;
+    justify-self:center !important;
+    width:auto !important;
+    min-width:0 !important;
+    gap:9px !important;
+    font-size:11px !important;
+    white-space:nowrap !important;
+    transform:none !important;
+  }
+  .site-meta-bar .site-meta-clock > time:first-child,
+  .site-meta-bar .site-meta-date {
+    display:inline-block !important;
+    white-space:nowrap !important;
+  }
+  .site-meta-bar .site-meta-weather {
+    grid-column:1 !important;
+    grid-row:2 !important;
+    justify-self:start !important;
+    min-width:0 !important;
+    font-size:9px !important;
+    text-align:left !important;
+    white-space:nowrap !important;
+  }
+  .site-meta-bar .site-meta-countdown {
+    grid-column:2 !important;
+    grid-row:2 !important;
+    justify-self:center !important;
+    min-width:0 !important;
+    font-size:8px !important;
+    text-align:center !important;
+    white-space:nowrap !important;
+  }
+  .site-meta-bar .site-meta-countdown > span { display:none !important; }
+  .site-meta-bar .site-meta-countdown strong { white-space:nowrap !important; }
+  .site-meta-bar .site-meta-status {
+    grid-column:3 !important;
+    grid-row:2 !important;
+    justify-self:end !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    min-height:21px !important;
+    padding:3px 5px !important;
+    font-size:8px !important;
+    line-height:1.1 !important;
+    text-align:center !important;
+    white-space:nowrap !important;
+  }
+  .site-header .header-inner {
+    width:calc(100% - 30px) !important;
+    min-height:66px !important;
+    gap:10px !important;
+  }
+  .site-header .brand { flex:0 1 auto; min-width:0; gap:8px; }
+  .site-header .brand-logo { width:39px; height:39px; flex:0 0 39px; }
+  .site-header .menu-toggle { flex:0 0 44px; }
+  #glavna-navigacija {
+    left:10px !important;
+    right:10px !important;
+    width:auto !important;
+    max-width:none !important;
+    max-height:min(72dvh,620px) !important;
+    padding:12px !important;
+    overflow-x:hidden !important;
+    border-radius:15px !important;
+  }
+  #glavna-navigacija > a {
+    min-height:44px !important;
+    line-height:1.35 !important;
+    white-space:normal !important;
+  }
+  #glavna-navigacija .nav-tools {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:8px !important;
+    padding:12px 0 2px !important;
+  }
+  #glavna-navigacija .nav-tools > button,
+  #glavna-navigacija .nav-tools .language-picker,
+  #glavna-navigacija .nav-tools .language-picker select {
+    box-sizing:border-box !important;
+    width:100% !important;
+    min-width:0 !important;
+    min-height:43px !important;
+  }
+  #glavna-navigacija .nav-tools .language-picker { grid-column:1 / -1; }
+  #glavna-navigacija .nav-tools button {
+    justify-content:center !important;
+    padding-inline:8px !important;
+    font-size:11px !important;
+  }
+  .hero-content { padding-inline:0 !important; }
+  .hero-copy, .hero-challenge-carousel, .hero-event-card { min-width:0 !important; }
+  .hero-lead, .section-heading p, .privacy-card-content p,
+  .faq-item p, .contact-copy p { overflow-wrap:anywhere; }
+  .challenge-glow-card .challenge-card-head { gap:8px; }
+  .challenge-glow-card .challenge-card-brand { min-width:0; overflow-wrap:anywhere; }
+  .challenge-glow-card .challenge-card-switch { flex:0 0 auto; }
+  .challenge-glow-card .challenge-distance-panel {
+    grid-template-columns:minmax(92px,.8fr) minmax(0,1.2fr) !important;
+    align-items:center !important;
+    gap:10px !important;
+  }
+  .challenge-glow-card .challenge-distance-panel > p {
+    max-width:none !important;
+    font-size:10px !important;
+    line-height:1.5 !important;
+    text-align:left !important;
+  }
+  .event-results-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:10px !important;
+  }
+  .event-result-card {
+    min-width:0 !important;
+    min-height:132px !important;
+    padding:16px 13px !important;
+    overflow-wrap:anywhere;
+  }
+  .event-result-card span {
+    font-size:9px !important;
+    line-height:1.4 !important;
+    letter-spacing:.045em !important;
+  }
+  .event-result-card strong { font-size:clamp(25px,7vw,34px) !important; }
+  .event-result-card small { font-size:10px !important; line-height:1.4 !important; }
+  .event-results-grid > .event-result-card:nth-child(2) { grid-column:1 / -1; }
+  .event-results-grid > .event-result-card:nth-child(5) {
+    grid-column:1 / -1;
+    width:calc(50% - 5px);
+    justify-self:center;
+  }
+  .public-participants-table-wrap { max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .registration-card, .activity-submit-card, .contact-form-card,
+  .register-panel, .privacy-card, .faq-item { min-width:0; }
+  .registration-field, .contact-field, .activity-submit-field { min-width:0; }
+  .registration-field input, .registration-field select, .registration-field textarea,
+  .contact-field input, .contact-field select, .contact-field textarea { box-sizing:border-box; max-width:100%; }
+  .footer-main { min-width:0; }
+}
+@media (max-width:430px) {
+  .site-meta-bar .site-meta-clock { font-size:10px !important; gap:7px !important; }
+  .site-meta-bar .site-meta-weather,
+  .site-meta-bar .site-meta-countdown { font-size:7.5px !important; }
+  .site-meta-bar .site-meta-status { font-size:7px !important; padding-inline:3px !important; }
+  .challenge-glow-card .challenge-distance-panel { grid-template-columns:1fr !important; gap:5px !important; }
+  .challenge-glow-card .challenge-distance-panel > p { text-align:center !important; }
+  .event-result-card { min-height:126px !important; padding:14px 10px !important; }
+  .event-result-card span { font-size:8px !important; }
+  .event-result-card small { font-size:9px !important; }
+}
+@media (max-width:350px) {
+  .site-meta-bar > .site-meta-inner { column-gap:3px !important; }
+  .site-meta-bar .site-meta-clock { font-size:9px !important; gap:5px !important; }
+  .site-meta-bar .site-meta-weather,
+  .site-meta-bar .site-meta-countdown { font-size:7px !important; }
+  .site-meta-bar .site-meta-status { font-size:6.5px !important; }
+  .event-results-grid { gap:7px !important; }
+  .event-result-card { padding-inline:8px !important; }
+}
+@media (prefers-reduced-motion:reduce) and (max-width:760px) {
+  .reveal-ready { opacity:1 !important; transform:none !important; }
+  .hero-carousel-slide img { animation:none !important; }
+}
