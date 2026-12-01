@@ -515,10 +515,14 @@ async function deleteContactMessage(item) {
     setMessage(dashboardMessage, "Poruka nije izbrisana: " + error.message, "error");
     return;
   }
+  if (item.attachment_object_path) {
+    const { error: fileError } = await raceSupabase.storage.from("activity-proofs").remove([item.attachment_object_path]);
+    if (fileError) setMessage(dashboardMessage, "Poruka je izbrisana, ali prilog nije uklonjen: " + fileError.message, "error");
+  }
   contactMessages = contactMessages.filter((message) => message.id !== item.id);
   renderContactMessages();
   renderStats();
-  setMessage(dashboardMessage, "Poruka je trajno izbrisana.", "success");
+  if (!item.attachment_object_path) setMessage(dashboardMessage, "Poruka je trajno izbrisana.", "success");
 }
 
 async function clearAllContactMessages() {
@@ -531,16 +535,29 @@ async function clearAllContactMessages() {
   }
   const button = $("#clear-contact-messages");
   if (button) button.disabled = true;
+  const { data: storedMessages, error: listError } = await raceSupabase.from("contact_messages").select("attachment_object_path");
+  if (listError) {
+    if (button) button.disabled = false;
+    setMessage(dashboardMessage, "Prilozi nisu mogli biti pripremljeni za brisanje: " + listError.message, "error");
+    return;
+  }
   const { error } = await raceSupabase.from("contact_messages").delete().not("id", "is", null);
-  if (button) button.disabled = false;
   if (error) {
+    if (button) button.disabled = false;
     setMessage(dashboardMessage, "Poruke nisu izbrisane: " + error.message, "error");
     return;
   }
+  const attachmentPaths = (storedMessages || []).map((item) => item.attachment_object_path).filter(Boolean);
+  let attachmentCleanupFailed = false;
+  for (let offset = 0; offset < attachmentPaths.length; offset += 100) {
+    const { error: fileError } = await raceSupabase.storage.from("activity-proofs").remove(attachmentPaths.slice(offset, offset + 100));
+    if (fileError) attachmentCleanupFailed = true;
+  }
+  if (button) button.disabled = false;
   contactMessages = [];
   renderContactMessages();
   renderStats();
-  setMessage(dashboardMessage, "Sve kontakt-poruke su trajno izbrisane.", "success");
+  setMessage(dashboardMessage, attachmentCleanupFailed ? "Poruke su izbrisane, ali neki prilozi nisu uklonjeni." : "Sve kontakt-poruke i njihovi prilozi su trajno izbrisani.", attachmentCleanupFailed ? "error" : "success");
 }
 
 function renderContactMessages() {
