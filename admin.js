@@ -615,7 +615,7 @@ function renderContactMessages() {
     : rows.length + " / " + contactMessages.length + " poruka";
   if (!rows.length) {
     const tr = document.createElement("tr");
-    const td = cell("Još nema zaprimljenih poruka.", "empty-cell");
+    const td = cell(contactMessages.length ? "Nema poruka koje odgovaraju odabranim filterima." : "Još nema zaprimljenih poruka.", "empty-cell");
     td.colSpan = 9;
     tr.append(td);
     body.append(tr);
