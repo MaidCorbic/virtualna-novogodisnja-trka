@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./admin.css?v=20261201-06">
+  <link rel="stylesheet" href="./admin.css?v=20261201-07">
 </head>
 <body>
   <header class="admin-header">
@@ -18,7 +18,7 @@
       <img src="./assets/logo.svg" alt="">
       <span><strong>TUZLA</strong><small>VIRTUALNA TRKA · ADMIN</small></span>
     </a>
-    <a class="back-link" href="./">Javna stranica <span aria-hidden="true">↗</span></a>
+    <div class="admin-header-actions"><button class="button button-quiet admin-theme-toggle" id="admin-theme-toggle" type="button" aria-pressed="false">Uključi tamnu temu</button><a class="back-link" href="./">Javna stranica <span aria-hidden="true">↗</span></a></div>
   </header>
 
   <main class="admin-shell">
@@ -60,6 +60,9 @@
       <p class="status-message global-message" id="dashboard-message" role="status" aria-live="polite"></p>
 
       <div class="stats-grid" aria-label="Sažetak događaja">
+        <article class="stat-card"><span>UKUPNO AKTIVNOSTI</span><strong id="stat-total-activities">—</strong><small>Sve zaprimljene aktivnosti</small></article>
+        <article class="stat-card"><span>ODOBRENE AKTIVNOSTI</span><strong id="stat-approved-activities">—</strong><small>Aktivnosti potvrđene pregledom</small></article>
+        <article class="stat-card"><span>PRIJAVE PROBLEMA</span><strong id="stat-problem-reports">—</strong><small>Prijave u trenutno učitanoj evidenciji</small></article>
         <article class="stat-card"><span>UKUPNO PRIJAVA</span><strong id="stat-participants">—</strong><small>Svi evidentirani učesnici</small></article>
         <article class="stat-card"><span>ČEKA ODOBRENJE</span><strong id="stat-pending-participants">—</strong><small>Registracije na čekanju</small></article>
         <article class="stat-card"><span>AKTIVNOSTI NA PREGLEDU</span><strong id="stat-pending-activities">—</strong><small>Dokazi koji čekaju odluku</small></article>
@@ -204,6 +207,6 @@
     </section>
   </main>
   <footer class="admin-footer">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</footer>
-  <script type="module" src="./admin.js?v=20261201-10"></script>
+  <script type="module" src="./admin.js?v=20261201-11"></script>
 </body>
 </html>
