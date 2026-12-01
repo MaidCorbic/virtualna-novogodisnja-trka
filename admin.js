@@ -179,7 +179,7 @@ function renderAuditLogs() {
   for (const item of rows) {
     const tr = document.createElement("tr");
     const area = ({participant:"Učesnik",activity:"Aktivnost",message:"Poruka",checklist:"Kontrolna lista"})[item.entity_type] || item.entity_type;
-    tr.append(cell(formatDate(item.created_at,true)),cell(item.actor_email || "Administrator"),cell(area),cell(item.summary));
+    const description=element("div","");description.append(element("span","",item.summary));const meta=item.metadata||{};if(meta.before||meta.after){const detail=element("small","secondary-cell","Prije: "+JSON.stringify(meta.before||{})+" · Nakon: "+JSON.stringify(meta.after||{}));description.append(detail);}tr.append(cell(formatDate(item.created_at,true)),cell(item.actor_email || "Administrator"),cell(area),cell(description));
     setResponsiveCellLabels(tr,["Datum i vrijeme","Administrator","Oblast","Opis radnje"]); body.append(tr);
   }
 }
