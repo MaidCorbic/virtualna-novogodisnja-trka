@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./admin.css?v=20261202-05">
+  <link rel="stylesheet" href="./admin.css?v=20261202-06">
 </head>
 <body>
   <header class="admin-header">
@@ -85,8 +85,8 @@
       </section>
       <section class="panel data-panel" id="admin-diplomas">
         <div class="section-heading"><div><p class="eyebrow">PRIZNANJA UČESNICIMA</p><h2>Centar diploma</h2></div><div class="admin-heading-actions"><span class="section-meta" id="diploma-center-count">— kandidata</span><button class="button button-quiet" id="diploma-center-export" type="button">Izvezi evidenciju</button></div></div>
-        <p class="table-footnote">Kandidati moraju imati odobrenu prijavu i najmanje 4 odobrena kilometra. Izdavanje ostaje pojedinačna, evidentirana odluka administratora.</p>
-        <div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Učesnik</th><th>Kod</th><th>Odobrena distanca</th><th>Diploma</th><th>Radnja</th></tr></thead><tbody id="diploma-center-body"><tr><td colspan="5" class="empty-cell">Podaci će biti učitani.</td></tr></tbody></table></div>
+        <p class="table-footnote">Izdavanje provjerava najmanje 4 km iz odobrenih aktivnosti unutar perioda 15.12.2026–03.01.2027. Broj diplome se dodjeljuje jednom i čuva u evidenciji. Dugme za štampu otvara PDF dijalog preglednika.</p>
+        <div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Učesnik</th><th>Kod</th><th>Odobrena distanca</th><th>Status</th><th>Broj diplome</th><th>Radnja</th></tr></thead><tbody id="diploma-center-body"><tr><td colspan="6" class="empty-cell">Podaci će biti učitani.</td></tr></tbody></table></div>
       </section>
       <section class="panel data-panel" id="admin-quality">
         <div class="section-heading"><div><p class="eyebrow">PROVJERA PODATAKA</p><h2>Kontrola kvaliteta aktivnosti</h2></div><span class="section-meta" id="quality-center-count">Provjera nakon prijave</span></div>
@@ -105,12 +105,15 @@
           <article class="analytics-card"><h3>Odobrene aktivnosti</h3><p>Kilometri po vrsti aktivnosti</p><div class="analytics-chart analytics-chart-horizontal" id="analytics-activity-chart" role="img" aria-label="Grafikon odobrenih kilometara po vrsti aktivnosti"></div></article>
         </div>
       </section>
+      <section class="panel data-panel" id="admin-advanced-analytics"><div class="section-heading"><div><p class="eyebrow">NAPREDNA ANALITIKA</p><h2>Države i najbolji rezultati</h2></div><button class="button button-quiet" id="advanced-analytics-refresh" type="button">Osvježi analitiku</button></div><div class="advanced-analytics-grid"><div><h3>Top 10 učesnika po kilometrima</h3><div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Učesnik</th><th>Kod</th><th>Odobreni km</th><th>Aktivnosti</th></tr></thead><tbody id="analytics-top-finishers"><tr><td colspan="4" class="empty-cell">Učitavanje…</td></tr></tbody></table></div></div><div><h3>Rezultati po državama</h3><div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Država</th><th>Učesnici</th><th>Odobreni km</th></tr></thead><tbody id="analytics-countries"><tr><td colspan="3" class="empty-cell">Učitavanje…</td></tr></tbody></table></div></div></div></section>
 
       <nav class="admin-quick-nav" aria-label="Brzi pristup administraciji">
         <a href="#admin-participants">Registracije <span id="quick-pending-participants">—</span></a>
         <a href="#admin-work-queue">Operativni zadaci</a>
         <a href="#admin-clubs">Sportski klubovi</a>
         <a href="#admin-diplomas">Centar diploma</a>
+        <a href="#admin-advanced-analytics">Napredna analitika</a>
+        <a href="#admin-roles">Administratorske uloge</a>
         <a href="#admin-quality">Kontrola kvaliteta</a>
         <a href="#admin-activities">Pregled aktivnosti <span id="quick-pending-activities">—</span></a>
         <a href="#admin-messages">Poruke / problemi <span id="quick-new-messages">—</span></a>
@@ -139,9 +142,10 @@
         <section class="panel data-panel" id="admin-notifications"><div class="section-heading"><div><p class="eyebrow">CENTAR OBAVIJESTI</p><h2>Nova dešavanja</h2></div><div class="admin-heading-actions"><span class="section-meta" id="notification-count">Učitavanje…</span><button class="button button-quiet" id="notifications-refresh" type="button">Osvježi</button></div></div><div class="notification-list" id="admin-notification-list"><p class="empty-state">Obavijesti se učitavaju.</p></div></section>
         <section class="panel data-panel" id="admin-email-center"><div class="section-heading"><div><p class="eyebrow">E-MAIL AUTOMATIZACIJA</p><h2>Dostava poruka</h2></div><button class="button button-quiet" id="email-outbox-refresh" type="button">Osvježi</button></div><div class="email-summary" id="email-outbox-summary">Učitavanje reda za slanje…</div><div class="table-wrap"><table class="email-outbox-table"><thead><tr><th>Primalac</th><th>Predložak</th><th>Status</th><th>Pokušaji / vrijeme</th><th>Radnja</th></tr></thead><tbody id="email-outbox-body"><tr><td colspan="5" class="empty-cell">Učitavanje…</td></tr></tbody></table></div><p class="table-footnote">Slanje se aktivira nakon konfiguracije Resend i CRON tajni.</p></section>
       </section>
-      <section class="panel data-panel" id="admin-system-health"><div class="section-heading"><div><p class="eyebrow">TEHNIČKI NADZOR</p><h2>Stanje sistema</h2></div><button class="button button-quiet" id="system-health-refresh" type="button">Pokreni provjeru</button></div><div class="health-grid" id="admin-health-grid"><p class="empty-state">Provjera nakon prijave.</p></div><p class="table-footnote" id="system-health-note">Provjere dostupnosti ključnih tabela i MFA sesije.</p></section>
+      <section class="panel data-panel" id="admin-system-health"><div class="section-heading"><div><p class="eyebrow">TEHNIČKI NADZOR</p><h2>Stanje sistema</h2></div><button class="button button-quiet" id="system-health-refresh" type="button">Pokreni provjeru</button></div><div class="health-grid" id="admin-health-grid"><p class="empty-state">Provjera nakon prijave.</p></div><p class="table-footnote" id="system-health-note">Provjere dostupnosti ključnih tabela i MFA sesije.</p><div class="health-metrics" id="admin-health-metrics">Detaljna mjerenja će biti učitana nakon prijave.</div></section>
       <section class="panel data-panel" id="admin-security"><div class="section-heading"><div><p class="eyebrow">NAPREDNA ZAŠTITA</p><h2>Sigurnost administratorskog pristupa</h2></div><span class="section-meta" id="admin-mfa-status">MFA status se provjerava</span></div><div class="security-actions"><div><strong>Automatska odjava</strong><p>Sesija se zatvara nakon 30 minuta neaktivnosti.</p></div><div><strong>Višefaktorska autentifikacija</strong><p>Postavi TOTP MFA za administratorski račun. Nakon aktivacije, prijave zahtijevaju dodatni kod.</p><button class="button button-primary" id="mfa-enroll-button" type="button">Postavi MFA</button><div id="mfa-enroll-panel" hidden><img id="mfa-qr-code" alt="QR kod za aplikaciju za autentifikaciju"><p id="mfa-secret" class="table-footnote"></p><label for="mfa-verify-code">Šestocifreni kod</label><input id="mfa-verify-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"><button class="button button-primary" id="mfa-verify-button" type="button">Potvrdi i aktiviraj MFA</button></div><p class="status-message" id="mfa-message" role="status"></p></div></div><div class="table-wrap"><table class="security-events-table"><thead><tr><th>Vrijeme</th><th>Administrator</th><th>Događaj</th><th>Detalji</th></tr></thead><tbody id="admin-security-events"><tr><td colspan="4" class="empty-cell">Učitavanje…</td></tr></tbody></table></div></section>
-      <section class="panel data-panel admin-checklist-panel" id="admin-checklist">
+      <section class="panel data-panel" id="admin-roles" hidden><div class="section-heading"><div><p class="eyebrow">UPRAVLJANJE PRISTUPOM</p><h2>Administratorske uloge</h2></div><span class="section-meta">Samo glavni administrator</span></div><p class="table-footnote">Uloge se provjeravaju na nivou baze. Glavni administrator zadržava puna ovlaštenja; ostale uloge imaju ograničene dozvole za registracije, aktivnosti, podršku ili samo čitanje.</p><form class="admin-role-form" id="admin-role-form"><label for="admin-role-email">E-mail korisnika</label><input id="admin-role-email" type="email" required placeholder="administrator@example.com"><label for="admin-role-select">Uloga</label><select id="admin-role-select"><option value="registration_admin">Registracije i diplome</option><option value="activity_moderator">Moderator aktivnosti</option><option value="support">Podrška učesnicima</option><option value="auditor">Revizor (čitanje + nadzor)</option><option value="read_only">Samo čitanje</option></select><button class="button button-primary" type="submit">Dodijeli / izmijeni ulogu</button></form><p class="status-message" id="admin-role-message" role="status"></p><div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>E-mail</th><th>Uloga</th><th>Dodijeljeno</th><th>Radnja</th></tr></thead><tbody id="admin-role-body"><tr><td colspan="4" class="empty-cell">Učitavanje uloga…</td></tr></tbody></table></div></section>
+       <section class="panel data-panel admin-checklist-panel" id="admin-checklist">
         <div class="section-heading">
           <div><p class="eyebrow">OPERATIVNI NADZOR</p><h2>Kontrolna lista događaja</h2></div>
           <div class="admin-heading-actions"><span class="section-meta" id="checklist-progress">Učitavanje…</span><button class="button button-quiet" id="export-full-report" type="button">Izvezi završni izvještaj CSV</button><button class="button button-quiet" id="print-pdf-report" type="button">Pripremi PDF</button></div>
@@ -285,6 +289,6 @@
     </dialog>
   </main>
   <footer class="admin-footer">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</footer>
-  <script type="module" src="./admin.js?v=20261202-05"></script>
+  <script type="module" src="./admin.js?v=20261202-06"></script>
 </body>
 </html>
