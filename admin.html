@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./admin.css?v=20261201-10">
+  <link rel="stylesheet" href="./admin.css?v=20261201-11">
 </head>
 <body>
   <header class="admin-header">
@@ -73,10 +73,24 @@
         <article class="stat-card"><span>ČLANOVI KLUBOVA</span><strong id="stat-club-members">—</strong><small>Odobreni učesnici koji su naveli klub</small></article>
       </div>
 
+      <section class="admin-analytics" id="admin-analytics" aria-labelledby="admin-analytics-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">ANALITIKA DOGAĐAJA</p><h2 id="admin-analytics-title">Kretanje i rezultati</h2></div>
+          <span class="section-meta">Ažurira se pri osvježavanju podataka</span>
+        </div>
+        <p class="analytics-summary" id="analytics-summary">Statistika će biti prikazana nakon učitavanja podataka.</p>
+        <div class="analytics-grid">
+          <article class="analytics-card"><h3>Prijave po danima</h3><p>Posljednjih 14 dana</p><div class="analytics-chart" id="analytics-registration-chart" role="img" aria-label="Grafikon broja prijava po danima"></div></article>
+          <article class="analytics-card"><h3>Odobrene aktivnosti</h3><p>Kilometri po vrsti aktivnosti</p><div class="analytics-chart analytics-chart-horizontal" id="analytics-activity-chart" role="img" aria-label="Grafikon odobrenih kilometara po vrsti aktivnosti"></div></article>
+        </div>
+      </section>
+
       <nav class="admin-quick-nav" aria-label="Brzi pristup administraciji">
         <a href="#admin-participants">Registracije <span id="quick-pending-participants">—</span></a>
         <a href="#admin-activities">Pregled aktivnosti <span id="quick-pending-activities">—</span></a>
         <a href="#admin-messages">Poruke / problemi <span id="quick-new-messages">—</span></a>
+        <a href="#admin-checklist">Kontrolna lista</a>
+        <a href="#admin-audit">Historija radnji</a>
       </nav>
       <aside class="admin-registration-note" aria-label="Način prijave učesnika">
         <span class="admin-registration-note__icon" aria-hidden="true">i</span>
@@ -90,6 +104,16 @@
       <section class="admin-event-tools" aria-label="Operativni alati trke">
         <div><span class="eyebrow">OPERATIVNI PODSJETNIK</span><strong>Virtualna novogodišnja trka · 2026/2027</strong><small>Glavni period: 15.12.2026–03.01.2027 · Produženi rok: 04.01–15.01.2027 · Minimum: 4 km</small></div>
         <div class="admin-tool-actions"><button class="button button-quiet" id="copy-public-link" type="button">Kopiraj javni link</button><button class="button button-quiet" id="copy-registration-link" type="button">Kopiraj link prijave</button></div>
+      </section>
+
+      <section class="panel data-panel admin-checklist-panel" id="admin-checklist">
+        <div class="section-heading">
+          <div><p class="eyebrow">OPERATIVNI NADZOR</p><h2>Kontrolna lista događaja</h2></div>
+          <div class="admin-heading-actions"><span class="section-meta" id="checklist-progress">Učitavanje…</span><button class="button button-quiet" id="export-full-report" type="button">Izvezi završni izvještaj CSV</button></div>
+        </div>
+        <p class="table-footnote">Označene stavke se čuvaju u zajedničkoj bazi i vidljive su svim ovlaštenim administratorima.</p>
+        <div class="checklist-list" id="admin-checklist-list" aria-live="polite"><p class="empty-state">Kontrolna lista se učitava.</p></div>
+        <p class="status-message" id="checklist-message" role="status" aria-live="polite"></p>
       </section>
 
       <section class="panel data-panel" id="admin-participants">
@@ -128,6 +152,7 @@
             <tbody id="participants-body"><tr><td colspan="10" class="empty-cell">Podaci još nisu učitani.</td></tr></tbody>
           </table>
         </div>
+        <div class="table-pagination" id="participants-pagination" aria-label="Stranice registracija"></div>
         <p class="table-footnote">Prikazuju se samo podaci dostupni ovlaštenom administratoru. Pristupni tokeni učesnika nisu dostupni u ovom panelu.</p>
       </section>
 
@@ -170,6 +195,7 @@
             <tbody id="activities-body"><tr><td colspan="6" class="empty-cell">Podaci još nisu učitani.</td></tr></tbody>
           </table>
         </div>
+        <div class="table-pagination" id="activities-pagination" aria-label="Stranice aktivnosti"></div>
         <p class="table-footnote">Linkovi za dokaz i dobrovoljnu fotografiju generišu se na zahtjev i vrijede pet minuta. Fajlovi se nalaze u privatnom Storage bucketu.</p>
       </section>
 
@@ -203,10 +229,27 @@
             <tbody id="contact-messages-body"><tr><td colspan="8" class="empty-cell">Poruke još nisu učitane.</td></tr></tbody>
           </table>
         </div>
+        <div class="table-pagination" id="messages-pagination" aria-label="Stranice poruka"></div>
+      </section>
+
+      <section class="panel data-panel" id="admin-audit">
+        <div class="section-heading"><div><p class="eyebrow">SIGURNOST I ODGOVORNOST</p><h2>Historija administratorskih radnji</h2></div><button class="button button-quiet" id="audit-refresh" type="button">Osvježi historiju</button></div>
+        <p class="table-footnote" id="audit-status">Evidencija se učitava.</p>
+        <div class="toolbar audit-toolbar">
+          <label class="search-label" for="audit-search">Pretraga evidencije</label><input id="audit-search" type="search" placeholder="Radnja, administrator ili opis">
+          <label class="filter-label" for="audit-action-filter">Vrsta radnje</label>
+          <select id="audit-action-filter"><option value="all">Sve radnje</option><option value="participant">Učesnici</option><option value="activity">Aktivnosti</option><option value="message">Poruke</option><option value="checklist">Kontrolna lista</option></select>
+        </div>
+        <div class="table-wrap audit-table-wrap"><table class="audit-table"><thead><tr><th>Datum i vrijeme</th><th>Administrator</th><th>Oblast</th><th>Opis radnje</th></tr></thead><tbody id="admin-audit-body"><tr><td colspan="4" class="empty-cell">Evidencija još nije učitana.</td></tr></tbody></table></div>
       </section>
     </section>
+
+    <dialog class="participant-detail-dialog" id="participant-detail-dialog" aria-labelledby="participant-detail-title">
+      <div class="participant-detail-header"><div><p class="eyebrow">KARTON UČESNIKA</p><h2 id="participant-detail-title">Detalji učesnika</h2></div><button class="button button-quiet" id="participant-detail-close" type="button" aria-label="Zatvori detalje">Zatvori</button></div>
+      <div id="participant-detail-content"></div>
+    </dialog>
   </main>
   <footer class="admin-footer">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</footer>
-  <script type="module" src="./admin.js?v=20261201-13"></script>
+  <script type="module" src="./admin.js?v=20261201-14"></script>
 </body>
 </html>
