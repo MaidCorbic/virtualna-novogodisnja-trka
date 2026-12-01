@@ -73,4 +73,20 @@
   updateControls();
   updateLanguageLabels();
   window.addEventListener("race-language-change", updateLanguageLabels);
+  const openInfo = root.querySelector("#hero-challenge-open-info");
+  const openDates = root.querySelector("#hero-challenge-open-dates");
+  const infoCard = root.querySelector(".challenge-info-card");
+  const flipTrigger = root.querySelector("#challenge-flip-trigger");
+  const flipBackTrigger = root.querySelector(".challenge-flip-back-trigger");
+  const setFlipped = (flipped) => {
+    if (!infoCard) return;
+    infoCard.classList.toggle("is-flipped", flipped);
+    flipTrigger?.setAttribute("aria-expanded", String(flipped));
+  };
+  openInfo?.addEventListener("click", () => show(1));
+  openDates?.addEventListener("click", () => show(0));
+  flipTrigger?.addEventListener("click", () => setFlipped(true));
+  flipBackTrigger?.addEventListener("click", () => setFlipped(false));
+  window.addEventListener("race-language-change", () => setFlipped(false));
+
 })();
