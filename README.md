@@ -107,3 +107,21 @@ Kontakt-forma koristi FormSubmit AJAX endpoint i šalje poruke na privremenu adr
 - Panel omogućava pregled registracija, odobravanje/odbijanje učesnika, pregled prijavljenih aktivnosti, donošenje odluka o dokazima i generisanje vremenski ograničenih linkova za privatne dokaze.
 - Panel ne prikazuje niti čita pristupne tokene učesnika. Lični podaci i dokazi dostupni su samo kroz Supabase RLS pravila.
 - Registracije i slanje aktivnosti ostaju isključeni dok ih organizator izričito ne aktivira.
+
+### Funkcije kontrolnog centra
+
+- Analitika: prijave po danima, odobreni kilometri po vrsti aktivnosti i zbirni pokazatelji događaja.
+- Karton učesnika: osnovni podaci, status prijave, ostvarena distanca, diploma i historija aktivnosti.
+- Radne liste sa stranicama za registracije, aktivnosti i kontakt-poruke; podaci se učitavaju u blokovima.
+- Podrška: statusi poruka i predlošci odgovora za e-mail.
+- Historija administratorskih radnji: odluke o prijavama i aktivnostima, promjene statusa poruka, upravljanje diplomama i kontrolnom listom.
+- Zajednička kontrolna lista događaja čuva se u Supabase bazi i dostupna je ovlaštenim administratorima.
+- Završni CSV izvještaj objedinjuje sažetak, učesnike i aktivnosti; ne sadrži pristupne tokene.
+
+### Sigurnost i migracija kontrolnog centra
+
+- Migracija: `supabase/migrations/20261201194617_admin_control_centre.sql`.
+- Migracija je primijenjena na povezanu Supabase bazu.
+- Tabele `admin_audit_logs` i `admin_event_checklist` imaju uključen RLS. Anon korisnik nema pristup tim podacima.
+- Upis u audit evidenciju ide kroz `admin_write_audit_log`, koja provjerava `auth.uid()` i administratorsku listu događaja.
+- Ako se projekat postavlja na novu Supabase bazu, primijeniti migracije iz direktorija `supabase/migrations` prije korištenja ovih funkcija.
