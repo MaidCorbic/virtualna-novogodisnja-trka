@@ -8329,6 +8329,7 @@ body { padding-top: 0 !important; }
 
 
 /* ===== consolidated part 3 ===== */
+}
 /* ===== mobile-optimization.css ===== */
 /* ==========================================================
    MOBILE OPTIMIZATION 2.0
@@ -9142,6 +9143,7 @@ html[data-theme="dark"] .hero-event-card.challenge-glow-card {
 }
 
 
+}
 /* ===== experience-refinement.css ===== */
 /* Final site experience refinement: hero card, motion, loader and footer flow. */
 body { display:flex; flex-direction:column; min-height:100vh; min-height:100svh; }
