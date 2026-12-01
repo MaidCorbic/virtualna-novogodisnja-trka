@@ -388,7 +388,7 @@ async function verifyAdministrator(user) {
 
 function debounce(fn,wait=250){let timer;return(...args)=>{clearTimeout(timer);timer=setTimeout(()=>fn(...args),wait);};}
 function showDashboardLoadError(error){setMessage(dashboardMessage,"Podaci nisu učitani: "+(error?.message||"greška u vezi"),"error");}
-function safeFilterText(value){return String(value||"").trim().replace(/[^a-zA-Z0-9À-ž\\s@._-]/g," ").replace(/\\s+/g," ").slice(0,80);}
+function safeFilterText(value){return String(value||"").trim().replace(/[^a-zA-Z0-9À-ž\s@._-]/g," ").replace(/\s+/g," ").slice(0,80);}
 function buildParticipantsQuery({withCount=false}={}){
  let q=raceSupabase.from("participants").select("id,participant_code,full_name,email,city,country,club_name,age,gender,is_minor,guardian_name,guardian_email,registration_status,achievement_approved,created_at",{count:withCount?"exact":undefined});
  const status=$("#participant-filter")?.value||"all",age=$("#participant-age-filter")?.value||"all",from=$("#participant-date-from")?.value||"",to=$("#participant-date-to")?.value||"",term=safeFilterText($("#participant-search")?.value);
