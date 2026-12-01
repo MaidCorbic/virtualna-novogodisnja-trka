@@ -32,8 +32,7 @@ async function verify() {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "apikey": SUPABASE_PUBLISHABLE_KEY,
-        "Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY
+        "apikey": SUPABASE_PUBLISHABLE_KEY
       },
       body: JSON.stringify({ p_verification_id: id }),
       cache: "no-store"
