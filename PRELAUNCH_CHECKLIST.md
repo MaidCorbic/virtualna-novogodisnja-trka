@@ -202,3 +202,5 @@ Trenutno važeći status od 01.12.2026.: registracije su otvorene, dok je slanje
 - [x] Glavni/produženi rok aktivnosti provjerava se prema datumu prijave učesnika.
 - [ ] Izvršiti stvarni HTTP test registracije na produkciji i provjeriti potvrdu koda/tokena.
 - [ ] Izvršiti HTTP test da slanje aktivnosti prije 15.12.2026. bude odbijeno, a nakon otvaranja dozvoljeno samo u odgovarajućem periodu.
+
+- [x] Database-side opening date for registration added: 01.12.2026.
