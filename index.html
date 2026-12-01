@@ -46,7 +46,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="./site-bundle.css?v=20261201-09">
+  <link rel="stylesheet" href="./site-bundle.css?v=20261201-10">
 </head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -55,7 +55,7 @@
   <div class="snow-layer" aria-hidden="true"></div>
   <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
 
-  <div class="site-meta-bar" aria-label="Informacije o stranici i vremenu">
+  <div class="site-meta-bar" aria-label="Informacije o stranici, vremenu i događaju">
     <div class="wrap site-meta-inner">
       <div class="site-meta-clock" id="tuzla-clock" aria-label="Lokalno vrijeme u Tuzli">
         <time datetime="">--:--:--</time>
@@ -63,6 +63,10 @@
       </div>
       <div class="site-meta-weather" id="tuzla-weather" aria-live="polite" aria-label="Trenutno vrijeme u Tuzli">
         <span>Tuzla · -- °C</span>
+      </div>
+      <div class="site-meta-countdown" id="event-countdown" aria-live="polite" aria-label="Faza događaja">
+        <span>FAZA DOGAĐAJA</span>
+        <strong>Priprema događaja</strong>
       </div>
       <div class="site-meta-status" id="event-status" data-status="open" aria-live="polite" aria-label="Status događaja: Prijave otvorene">Prijave otvorene</div>
     </div>
@@ -792,7 +796,7 @@
 
   <script src="./script.js?v=20261201-03" defer></script>
   <script src="./hero-challenge-cards.js?v=20261201-02" defer></script>
-  <script src="./site-meta.js?v=20261201-06" defer></script>
+  <script src="./site-meta.js?v=20261201-07" defer></script>
   <script src="./i18n.js?v=20261201-01" defer></script>
   <script src="./new-year-progress.js?v=20261129-03" defer></script>
   <script src="./new-year-countdown.js?v=20261130-01" defer></script>
