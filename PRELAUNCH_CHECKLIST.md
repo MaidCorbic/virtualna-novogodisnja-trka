@@ -154,3 +154,18 @@ Tek kada su sve stavke 1–5 potvrđene, organizator može zasebno odobriti prom
 - [ ] Social preview nije potvrđen u Facebook/LinkedIn crawlerima; meta oznake trenutno koriste SVG, za koji podrška nije univerzalna.
 
 **Odluka 30.11.2026.:** `REGISTRATION_ENABLED` ostaje `false` dok se ne potvrde pravni osnov/privatnost i serverske tajne. `ACTIVITY_SUBMISSIONS_ENABLED` ostaje `false` najmanje do 15.12.2026. i zasebne provjere toka dokaza. Ne smatrati CI/SQL simulaciju zamjenom za stvarni HTTP end-to-end test.
+
+
+## Dodatne provjere kontrolnog centra (02.12.2026.)
+
+- [x] Administratorske obavijesti, RLS i database triggeri dodani.
+- [x] Red transakcijskih e-mailova i Edge Function `send-admin-emails` objavljeni.
+- [x] TOTP MFA enrollment, evidencija sigurnosnih događaja i automatska odjava nakon 30 minuta dodani u Admin.
+- [x] CSV i priprema PDF-a kroz browser print dostupni.
+- [ ] Vlasnik mora postaviti `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `CRON_SECRET` kao Supabase Edge Function secrets. Nikada ih ne unositi u GitHub ili frontend.
+- [ ] Vlasnik mora potvrditi verifikovanu pošiljačku domenu u Resend i povezati pouzdan scheduler koji POST-a na `/functions/v1/send-admin-emails` uz `Authorization: Bearer CRON_SECRET`.
+- [ ] Izvršiti stvarni probni e-mail nakon postavljanja tajni i potvrditi dostavu / retry.
+- [ ] Uključiti Leaked Password Protection u Supabase Auth postavkama.
+- [ ] Uključiti MFA za svaki administratorski račun i provjeriti prijavu s drugim faktorom.
+- [ ] Ponoviti HTTP end-to-end i mobilni smoke test nakon što GitHub Pages završi deployment.
+- [ ] Pregledati Supabase Security Advisor upozorenja za postojeće javne `SECURITY DEFINER` funkcije; ne uklanjati ih bez provjere javnih funkcija i pristupa.
