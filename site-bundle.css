@@ -14975,3 +14975,28 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
   .contact-copy > .contact-direct,
   .contact-social-links { max-width:100% !important; }
 }
+
+
+/* Mobile: keep button labels, remove decorative icon glyphs. */
+@media (max-width:760px) {
+  .button [aria-hidden="true"],
+  .registration-submit [aria-hidden="true"],
+  .contact-submit [aria-hidden="true"],
+  .challenge-card-switch [aria-hidden="true"],
+  .challenge-flip-trigger [aria-hidden="true"],
+  .challenge-flip-back-trigger [aria-hidden="true"],
+  .participant-action [aria-hidden="true"],
+  #glavna-navigacija .nav-tools > button [aria-hidden="true"] {
+    display:none !important;
+  }
+  .button,
+  .registration-submit,
+  .contact-submit,
+  .challenge-card-switch,
+  .challenge-flip-trigger,
+  .challenge-flip-back-trigger,
+  .participant-action,
+  #glavna-navigacija .nav-tools > button {
+    gap:0 !important;
+  }
+}
