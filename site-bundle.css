@@ -15953,3 +15953,75 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
 @media (prefers-reduced-motion:reduce) {
   .hero-copy .hero-lead { animation:none !important; }
 }
+
+
+/* Layout refinements requested: privacy, participant support, contact card and approved list. */
+.contact-copy > a.contact-direct[href^="mailto:"] {
+  width:100% !important;
+  max-width:370px !important;
+  min-height:76px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  margin:14px auto 0 !important;
+  padding:14px 18px !important;
+  text-align:center !important;
+  box-sizing:border-box !important;
+}
+.contact-copy > a.contact-direct[href^="mailto:"] .contact-direct-copy {
+  width:100% !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:5px !important;
+  text-align:center !important;
+}
+.contact-copy > a.contact-direct[href^="mailto:"] .contact-direct-copy small,
+.contact-copy > a.contact-direct[href^="mailto:"] .contact-direct-copy strong {
+  display:block !important;
+  width:100% !important;
+  margin:0 !important;
+  text-align:center !important;
+}
+.contact-copy > a.contact-direct[href^="mailto:"] .contact-direct-copy small {
+  font-size:9px !important;
+  letter-spacing:.16em !important;
+}
+.contact-copy > a.contact-direct[href^="mailto:"] .contact-direct-copy strong {
+  font-size:14px !important;
+}
+.public-participants-section {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  text-align:center !important;
+}
+.public-participants-section > .section-heading {
+  width:100% !important;
+  max-width:650px !important;
+  margin:0 auto 24px !important;
+  text-align:center !important;
+}
+.public-participants-section .public-participants-table-wrap {
+  width:100% !important;
+  max-width:100% !important;
+  margin-inline:auto !important;
+}
+.public-participants-section .section-kicker {
+  display:none !important;
+}
+#provjera-statusa.participant-panel {
+  margin-top:-22px !important;
+}
+@media (max-width:760px) {
+  .privacy-section {
+    padding-top:28px !important;
+  }
+  #provjera-statusa.participant-panel {
+    margin-top:-30px !important;
+  }
+  .contact-copy > a.contact-direct[href^="mailto:"] {
+    align-self:center !important;
+  }
+}
