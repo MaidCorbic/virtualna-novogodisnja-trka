@@ -83,7 +83,7 @@ async function inspectAuxiliary(route, selector) {
     assert.ok(qrDataUrl.startsWith("data:image/png;base64,"), "medal: local QR generator creates a PNG data URL");
   }
   if (route.startsWith("verify.html")) {
-    await page.waitForFunction(() => document.querySelector("#verification-status")?.textContent.includes("Priznanje nije pronađeno") || document.querySelector("#verification-status")?.textContent.includes("Priznanje nije važeće"), undefined, { timeout: 15000 });
+    await page.waitForFunction(() => document.querySelector("#verification-title")?.textContent.includes("Priznanje nije važeće"), undefined, { timeout: 15000 });
   }
   if (route === "admin.html") {
     assert.equal(await page.locator("#contact-messages-body").count(), 1, "admin: private contact inbox is available");
