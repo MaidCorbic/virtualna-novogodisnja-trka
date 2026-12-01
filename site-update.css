@@ -357,3 +357,10 @@ html[data-theme="dark"] .runner-gift-message small { color: #bfccd9; }
 
 /* Date uses the same typeface and weight as the Tuzla clock. */
 .site-meta-date { font-family: inherit; font-weight: inherit; letter-spacing: inherit; }
+
+
+/* Override the earlier zero-gap reset so the clock and date remain separated. */
+.site-meta-clock { gap: 16px !important; }
+@media (max-width: 600px) {
+  .site-meta-clock { gap: 10px !important; }
+}
