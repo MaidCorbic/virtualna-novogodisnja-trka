@@ -734,7 +734,7 @@ async function saveParticipantClub(participant, input, button) {
     return;
   }
   participant.club_name = clubName || null;
-  await writeAuditLog("participant_club_update","participant",participant.id,"Ažuriran sportski klub učesnika "+participant.participant_code,{participant_code:participant.participant_code});
+  await writeAuditLog("participant_club_update","participant",participant.id,"Ažuriran sportski klub učesnika "+participant.participant_code,{participant_code:participant.participant_code,before:{club_name:participant.club_name||null},after:{club_name:clubName||null}});
   await loadDashboardSummary();await loadParticipantsPage();renderStats();
   setMessage(dashboardMessage, "Podatak o klubu je ažuriran.", "success");
 }
