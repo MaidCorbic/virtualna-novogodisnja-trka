@@ -69,7 +69,7 @@ Podržani jezici su bosanski, engleski i njemački. Dostupni su svijetli i tamni
 
 ## Status obrazaca
 
-Prijava učesnika i slanje aktivnosti implementirani su, ali su namjerno isključeni u frontend kodu (`REGISTRATION_ENABLED=false` i `ACTIVITY_SUBMISSIONS_ENABLED=false`). Njihovo aktiviranje zahtijeva zasebnu objavu organizatora nakon završne provjere politike privatnosti, kontakt-podataka i backend konfiguracije. Nemoj ručno mijenjati ove zastavice prije te objave.
+Registracije su otvorene od 01.12.2026. do 15.01.2027. Frontend obrazac je aktivan, a baza dodatno provjerava početni i završni datum u `register_participant`. Slanje aktivnosti automatski se otvara 15.12.2026. i zatvara 15.01.2027.; frontend i Edge Function provjeravaju isti period, uz glavni rok 15.12–03.01. za ranije prijavljene i produženi rok 04.01–15.01. za kasnije prijavljene. Ne uklanjati serverske datumske provjere.
 
 Minimalnih 4 km predstavlja zbir prihvaćenih aktivnosti u periodu koji važi za datum registracije. Svaka aktivnost se šalje zasebno, a dokaz mora prikazivati datum i udaljenost.
 
@@ -80,7 +80,7 @@ Minimalnih 4 km predstavlja zbir prihvaćenih aktivnosti u periodu koji važi za
 - Brendirana slika za dijeljenje: [assets/social-preview.svg](./assets/social-preview.svg)
 - Slanje aktivnosti ima serverski limit od 10 zahtjeva po IP adresi na sat i 5 aktivnosti po učesniku dnevno.
 - Funkcija `cleanup-retention` pripremljena je za automatsko brisanje po rokovima; zahtijeva Supabase secrets i dnevni scheduler.
-- Prijave i slanje aktivnosti ostaju isključeni dok se ne potvrde sve stavke kontrolne liste.
+- Registracije su otvorene; slanje aktivnosti ostaje automatski zatvoreno do 15.12.2026. prema datumskoj provjeri.
 
 ## Kontakt-forma
 
@@ -106,7 +106,7 @@ Kontakt-forma koristi FormSubmit AJAX endpoint i šalje poruke na privremenu adr
 - Pristup je moguć samo postojećim Supabase Auth korisnicima koji su upisani u public.event_admins.
 - Panel omogućava pregled registracija, odobravanje/odbijanje učesnika, pregled prijavljenih aktivnosti, donošenje odluka o dokazima i generisanje vremenski ograničenih linkova za privatne dokaze.
 - Panel ne prikazuje niti čita pristupne tokene učesnika. Lični podaci i dokazi dostupni su samo kroz Supabase RLS pravila.
-- Registracije i slanje aktivnosti ostaju isključeni dok ih organizator izričito ne aktivira.
+- Registracije se otvaraju 01.12.2026.; aktivnosti se otvaraju automatski 15.12.2026. uz serversku provjeru datuma.
 
 ### Funkcije kontrolnog centra
 
