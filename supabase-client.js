@@ -1,6 +1,6 @@
 // Public browser client for the Tuzla Virtual New Year Race.
 // The publishable key is designed for browser use. Database security is enforced by RLS and RPC permissions.
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/+esm";
 
 export const SUPABASE_URL = "https://cuuroeapokapqdxclxku.supabase.co";
 export const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_5n8by1Vhfq3kPkHxKbTDng_A4uxHQ6O";
