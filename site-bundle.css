@@ -13459,3 +13459,42 @@ html[data-palette="dark"] .winter-section-end::before {
 @media(min-width:761px) {
   .registration-open-banner .registration-countdown { gap:15px !important; }
 }
+
+
+/* Fine placement of the contact group and the two lifted sections. */
+.contact-copy > .contact-direct,
+.contact-social-links > .contact-direct {
+  justify-content:center !important;
+  margin-inline:auto !important;
+}
+.contact-copy > .contact-direct .contact-direct-copy,
+.contact-social-links > .contact-direct .contact-direct-copy {
+  align-items:center !important;
+  text-align:center !important;
+  transform:none !important;
+}
+.contact-copy > .contact-direct .contact-direct-copy small,
+.contact-copy > .contact-direct .contact-direct-copy strong,
+.contact-social-links > .contact-direct .contact-direct-copy small,
+.contact-social-links > .contact-direct .contact-direct-copy strong {
+  text-align:center !important;
+}
+.winter-section-end {
+  width:min(320px,70vw) !important;
+  height:26px !important;
+}
+.winter-section-end::before {
+  background-size:100% 1.5px,24px 24px !important;
+}
+.event-results-section {
+  padding-top:28px !important;
+}
+.public-participants-section {
+  padding-bottom:24px !important;
+}
+.public-participants-section > .winter-section-end {
+  margin-top:15px !important;
+}
+.register-section.participant-zone {
+  padding-top:22px !important;
+}
