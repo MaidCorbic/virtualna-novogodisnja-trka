@@ -74,6 +74,12 @@ function statusPill(status) {
   return element("span", "status-pill status-" + status, labels[status] || status);
 }
 
+function setResponsiveCellLabels(row, labels) {
+  [...row.cells].forEach((td, index) => {
+    if (labels[index]) td.dataset.label = labels[index];
+  });
+}
+
 function formatDate(value, withTime = false) {
   if (!value) return "—";
   const date = new Date(value);
@@ -344,6 +350,7 @@ function renderParticipants() {
     }
     actions.append(actionButton("Izbriši prijavu", "reject delete-participant", () => deleteParticipant(participant, participantActivityCount)));
     tr.append(cell(actions));
+    setResponsiveCellLabels(tr, ["Učesnik", "Kontakt i dob", "Spol", "Lokacija", "Dobna grupa", "Sportski klub", "Datum prijave", "Kilometraža i diploma", "Status prijave", "Odluka i upravljanje"]);
     participantsBody.append(tr);
   }
 }
@@ -517,7 +524,9 @@ function renderActivities() {
     const actions = element("div", "row-actions");
     if (activity.review_status !== "approved") actions.append(actionButton("Odobri", "approve", () => reviewActivity(activity, "approved")));
     if (activity.review_status !== "rejected") actions.append(actionButton("Odbij", "reject", () => reviewActivity(activity, "rejected")));
-    review.append(actions); tr.append(cell(review)); activitiesBody.append(tr);
+    review.append(actions); tr.append(cell(review));
+    setResponsiveCellLabels(tr, ["Učesnik", "Aktivnost", "Datum", "Udaljenost", "Dokaz i fotografija", "Status i odluka"]);
+    activitiesBody.append(tr);
   }
 }
 
@@ -721,6 +730,7 @@ function renderContactMessages() {
     mail.href = "mailto:" + encodeURIComponent(item.email) + "?subject=" + encodeURIComponent("Re: " + item.subject) + "&body=" + encodeURIComponent(replyBody);
     tr.append(cell(mail));
     tr.append(cell(actionButton("Izbriši", "reject", () => deleteContactMessage(item))));
+    setResponsiveCellLabels(tr, ["Pošiljalac", "Vrsta", "Tema", "Datum", "Poruka", "Prilog", "Status", "Odgovor", "Upravljanje"]);
     body.append(tr);
   }
 }
