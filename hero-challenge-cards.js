@@ -12,10 +12,26 @@
   let active = 0;
   let scrollFrame = 0;
 
+  let tearTimer = 0;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   function show(index, behavior = "smooth") {
-    active = (index + slides.length) % slides.length;
-    track.scrollTo({ left: slides[active].offsetLeft, behavior });
+    const nextIndex = (index + slides.length) % slides.length;
+    if (nextIndex === active) return;
+    const outgoing = slides[active];
+    const incoming = slides[nextIndex];
+    window.clearTimeout(tearTimer);
+    slides.forEach((slide) => slide.classList.remove("is-tearing-out", "is-tearing-in"));
+    if (!reducedMotion) outgoing.classList.add("is-tearing-out");
+    active = nextIndex;
     updateControls();
+    tearTimer = window.setTimeout(() => {
+      track.scrollTo({ left: incoming.offsetLeft, behavior: reducedMotion ? "auto" : behavior });
+      if (!reducedMotion) incoming.classList.add("is-tearing-in");
+      tearTimer = window.setTimeout(() => {
+        slides.forEach((slide) => slide.classList.remove("is-tearing-out", "is-tearing-in"));
+      }, reducedMotion ? 0 : 680);
+    }, reducedMotion ? 0 : 190);
   }
 
   function updateLanguageLabels() {
@@ -54,7 +70,14 @@
       const width = track.clientWidth || 1;
       const index = Math.round(track.scrollLeft / width);
       if (index !== active && index >= 0 && index < slides.length) {
+        const outgoing = slides[active];
+        const incoming = slides[index];
         active = index;
+        if (!reducedMotion) {
+          slides.forEach((slide) => slide.classList.remove("is-tearing-out", "is-tearing-in"));
+          incoming.classList.add("is-tearing-in");
+          tearTimer = window.setTimeout(() => incoming.classList.remove("is-tearing-in"), 680);
+        }
         updateControls();
       }
     });
