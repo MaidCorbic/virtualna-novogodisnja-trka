@@ -79,7 +79,8 @@ Minimalnih 4 km predstavlja zbir prihvaćenih aktivnosti u periodu koji važi za
 - Automatske desktop/mobile provjere pokreću se kroz GitHub Actions workflow **Website pre-launch smoke tests**.
 - Brendirana slika za dijeljenje: [assets/social-preview.svg](./assets/social-preview.svg)
 - Slanje aktivnosti ima serverski limit od 10 zahtjeva po IP adresi na sat i 5 aktivnosti po učesniku dnevno.
-- Funkcija `cleanup-retention` pripremljena je za automatsko brisanje po rokovima; zahtijeva Supabase secrets i dnevni scheduler.
+- GitHub Actions workflow `Daily data-retention cleanup` poziva `cleanup-retention` svaki dan u 03:17 UTC; zahtijeva `CRON_SECRET` u GitHub Actions i `CRON_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `EVENT_END_AT` u Supabase secrets.
+- GitHub Actions workflow `Transactional email queue` poziva `send-admin-emails` svakih 15 minuta; zahtijeva isti `CRON_SECRET` u GitHub Actions i `CRON_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `RESEND_FROM_EMAIL` u Supabase secrets.
 - Registracije su otvorene; slanje aktivnosti ostaje automatski zatvoreno do 15.12.2026. prema datumskoj provjeri.
 
 ## Kontakt-forma
@@ -137,7 +138,7 @@ Transakcijski e-mailovi se pripremaju u tabeli `email_outbox`. Za stvarnu dostav
 - `CRON_SECRET` (duga, nasumična tajna)
 - postojeće `SUPABASE_URL` i `SUPABASE_SERVICE_ROLE_KEY`
 
-Edge Function `send-admin-emails` prihvata samo POST zahtjev sa `Authorization: Bearer <CRON_SECRET>`. Povezati je na pouzdan dnevni ili češći scheduler nakon postavljanja tajni. Bez tih tajni poruke ostaju u redu i ništa se ne šalje. Ne unositi tajne u frontend, GitHub repozitorij ili javne fajlove.
+Edge Function `send-admin-emails` prihvata samo POST zahtjev sa `Authorization: Bearer <CRON_SECRET>`. GitHub Actions workflow `.github/workflows/send-admin-emails.yml` sada poziva funkciju svakih 15 minuta i može se pokrenuti i ručno. Za aktivaciju dodati `CRON_SECRET` u GitHub repository Settings → Secrets and variables → Actions. U Supabase Edge Function secrets postaviti `CRON_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY` i `RESEND_FROM_EMAIL`. Bez tih tajni poruke ostaju u redu i ništa se ne šalje. `RESEND_FROM_EMAIL` mora biti na verifikovanoj domeni u Resend. Ne unositi tajne u frontend, GitHub repozitorij ili javne fajlove.
 
 PDF izvještaj se generiše kroz dijalog za štampu preglednika (izabrati „Save as PDF“ / „Sačuvaj kao PDF“). Dostupnost tabela u Admin panelu ne predstavlja zamjenu za provjeru Supabase Security Advisora, backup-a, retention rasporeda i pravne politike privatnosti.
 
@@ -155,7 +156,6 @@ Nove migracije:
 - `20261202001200_restrict_unused_public_participant_lists.sql`
 - `20261202001300_restrict_unused_public_stats_rpcs.sql`
 - `20261202001400_enforce_registration_open_date.sql`
-- `20261202001300_restrict_unused_public_stats_rpcs.sql`
 
 RPC funkcije su `SECURITY INVOKER`, provjeravaju `public.is_event_admin()` i imaju EXECUTE privilegiju samo za `authenticated`; dodani su indeksi za sortiranje, filtere i provjeru duplikata.
 
