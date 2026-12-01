@@ -19,3 +19,9 @@
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 \n/* Refined medal verification action and focus states. */\n.verify-form button{background:linear-gradient(135deg,#16856c,#116b78);box-shadow:0 9px 22px rgba(22,133,108,.18);transition:filter .18s ease,transform .18s ease,box-shadow .18s ease}\n.verify-form button:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 13px 26px rgba(22,133,108,.24)}\n.verify-form button:focus-visible,.medal-actions button:focus-visible{outline:3px solid #16856c;outline-offset:3px}\n@media(hover:none),(pointer:coarse){.verify-form button:hover{transform:none}}\n@media(prefers-reduced-motion:reduce){.verify-form button{transition:none}}\n
+.medal-private-name-note{max-width:520px;margin:0 auto 18px;color:#68778c;text-align:center;font-size:12px}
+.medal-qr-block{display:grid;justify-items:center;gap:5px;margin:12px 0 2px;padding:8px 12px;background:#fff;border-radius:10px;z-index:1}
+.medal-qr-block[hidden]{display:none}
+.medal-qr-block img{display:block;width:92px;height:92px;image-rendering:pixelated}
+.medal-qr-block span{color:#183451;font-size:8px;font-weight:900;letter-spacing:.12em}
+@media(max-width:560px){.medal-qr-block img{width:82px;height:82px}}
