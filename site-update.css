@@ -400,3 +400,83 @@ html[data-theme="dark"] .runner-gift-message small { color: #bfccd9; }
     text-align: left;
   }
 }
+
+
+/* 1 Dec 2026 — align the clock/date, weather and registration status on one header rail. */
+.site-meta-inner {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  align-items: center;
+  gap: 12px;
+}
+.site-meta-clock {
+  grid-column: 1;
+  justify-self: start;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  gap: 12px !important;
+  min-width: 0;
+}
+.site-meta-weather {
+  grid-column: 2;
+  justify-self: center;
+  white-space: nowrap;
+  text-align: center;
+}
+.site-meta-status {
+  grid-column: 3;
+  justify-self: end;
+}
+@media (max-width: 600px) {
+  .site-meta-inner {
+    grid-template-columns: minmax(0,1.55fr) minmax(0,.72fr) minmax(0,1.1fr);
+    gap: 6px;
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+  .site-meta-clock {
+    grid-column: 1;
+    justify-self: start;
+    justify-content: flex-start;
+    gap: 5px !important;
+    min-width: 0;
+    white-space: nowrap;
+    font-size: clamp(9px, 2.65vw, 11px);
+  }
+  .site-meta-clock > time:first-child,
+  .site-meta-date {
+    display: inline-block;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+  .site-meta-date {
+    font-size: .9em;
+    opacity: .9;
+  }
+  .site-meta-weather {
+    grid-column: 2;
+    justify-self: center;
+    min-width: 0;
+    font-size: clamp(8px, 2.45vw, 10px);
+    line-height: 1.2;
+  }
+  .site-meta-status {
+    grid-column: 3;
+    justify-self: end;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 22px;
+    padding: 3px 5px;
+    font-size: clamp(7px, 2.25vw, 9px);
+    line-height: 1.1;
+    white-space: normal;
+    text-align: center;
+  }
+}
+@media (max-width: 360px) {
+  .site-meta-inner { column-gap: 4px; }
+  .site-meta-clock { font-size: 8.5px; gap: 3px !important; }
+  .site-meta-weather { font-size: 8px; }
+  .site-meta-status { font-size: 7px; padding-inline: 3px; }
+}
