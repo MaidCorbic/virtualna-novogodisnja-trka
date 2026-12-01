@@ -15771,3 +15771,185 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
   .award-process > div { min-height:94px !important; padding:12px 9px !important; }
   .award-process > div > strong { font-size:11px !important; }
 }
+
+
+/* Mobile refinement — hero message, challenge title, participants and support form. */
+@media (max-width:760px) {
+  /* Give the hero introduction a refined, readable entrance and soft glass highlight. */
+  .hero-copy .hero-lead {
+    position:relative !important;
+    width:min(100%,520px) !important;
+    margin:18px auto 0 !important;
+    padding:17px 16px !important;
+    border:1px solid rgba(224,239,251,.24) !important;
+    border-radius:16px !important;
+    background:linear-gradient(135deg,rgba(8,27,49,.72),rgba(20,53,79,.48)) !important;
+    box-shadow:0 12px 32px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.12) !important;
+    color:#f3f8fc !important;
+    font-size:clamp(14px,3.8vw,16px) !important;
+    font-weight:650 !important;
+    line-height:1.8 !important;
+    letter-spacing:.005em !important;
+    text-align:center !important;
+    text-wrap:pretty;
+    animation:hero-lead-arrive .75s cubic-bezier(.2,.75,.25,1) both;
+  }
+  .hero-copy .hero-lead::before {
+    content:"";
+    display:block;
+    width:42px;
+    height:3px;
+    margin:0 auto 12px;
+    border-radius:9px;
+    background:linear-gradient(90deg,#78bce8,#f0d18c);
+    box-shadow:0 0 14px rgba(120,188,232,.4);
+  }
+  .challenge-glow-card:first-child .challenge-card-brand {
+    width:100% !important;
+    justify-content:center !important;
+    text-align:center !important;
+    font-size:10px !important;
+    letter-spacing:.15em !important;
+  }
+
+  /* Center the approved-participants heading and its table container. */
+  .public-participants-section {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    text-align:center !important;
+  }
+  .public-participants-section > .section-heading {
+    width:100% !important;
+    max-width:560px !important;
+    margin-inline:auto !important;
+    text-align:center !important;
+  }
+  .public-participants-section .public-participants-table-wrap {
+    width:100% !important;
+    max-width:100% !important;
+    margin:20px auto 0 !important;
+    border-radius:14px !important;
+    text-align:left !important;
+  }
+  .public-participants-section .public-participants-updated {
+    width:100% !important;
+    text-align:center !important;
+  }
+
+  /* Center every label and control in the technical / organizational report form. */
+  #issue-report-form {
+    width:100% !important;
+    text-align:center !important;
+  }
+  #issue-report-form .contact-fields-row {
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:0 !important;
+  }
+  #issue-report-form .contact-field {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    width:100% !important;
+    text-align:center !important;
+  }
+  #issue-report-form .contact-field > span {
+    width:100% !important;
+    margin-inline:auto !important;
+    text-align:center !important;
+  }
+  #issue-report-form .contact-field input:not([type="file"]),
+  #issue-report-form .contact-field textarea,
+  #issue-report-form .contact-field select {
+    display:block !important;
+    width:100% !important;
+    margin-inline:auto !important;
+    text-align:center !important;
+    text-align-last:center !important;
+    box-sizing:border-box !important;
+  }
+  #issue-report-form .contact-field input::placeholder,
+  #issue-report-form .contact-field textarea::placeholder {
+    text-align:center !important;
+  }
+  #issue-report-form .problem-attachment-field input[type="file"] {
+    display:block !important;
+    width:100% !important;
+    max-width:100% !important;
+    margin:0 auto !important;
+    text-align:center !important;
+    font-size:11px !important;
+  }
+  #issue-report-form .problem-attachment-field .attachment-help {
+    width:100% !important;
+    text-align:center !important;
+    line-height:1.6 !important;
+  }
+  #issue-report-form .contact-consent {
+    justify-content:center !important;
+    align-items:flex-start !important;
+    text-align:center !important;
+  }
+  #issue-report-form .contact-consent > span {
+    text-align:center !important;
+  }
+  #issue-report-form .contact-submit {
+    justify-content:center !important;
+    text-align:center !important;
+  }
+  #issue-report-form .contact-form-status {
+    text-align:center !important;
+  }
+
+  /* Social profile cards: center the complete card content, not only the card position. */
+  .contact-copy .contact-social-links {
+    width:min(100%,370px) !important;
+    max-width:370px !important;
+    justify-self:center !important;
+    align-self:center !important;
+    margin:14px auto 0 !important;
+    padding:0 !important;
+  }
+  .contact-copy .contact-social-links > a.contact-direct {
+    width:100% !important;
+    min-height:76px !important;
+    box-sizing:border-box !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:0 !important;
+    padding:14px 18px !important;
+    margin:0 auto !important;
+    text-align:center !important;
+  }
+  .contact-copy .contact-social-links .contact-direct-copy {
+    width:100% !important;
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:5px !important;
+    text-align:center !important;
+  }
+  .contact-copy .contact-social-links .contact-direct-copy small,
+  .contact-copy .contact-social-links .contact-direct-copy strong {
+    display:block !important;
+    width:100% !important;
+    margin:0 !important;
+    text-align:center !important;
+  }
+  .contact-copy .contact-social-links .contact-direct-copy small {
+    font-size:9px !important;
+    letter-spacing:.16em !important;
+  }
+  .contact-copy .contact-social-links .contact-direct-copy strong {
+    font-size:14px !important;
+  }
+}
+@keyframes hero-lead-arrive {
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero-copy .hero-lead { animation:none !important; }
+}
