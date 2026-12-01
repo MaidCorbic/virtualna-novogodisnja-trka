@@ -232,3 +232,24 @@ tbody tr:hover { background:#f7f9fc; }
   #admin-participants table { min-width: 1180px; }
   #admin-messages .contact-inbox-table { min-width: 980px; }
 }
+
+
+/* Admin usability: clearer sticky section navigation and safer mobile action spacing. */
+.admin-quick-nav { position: sticky; top: 8px; z-index: 5; backdrop-filter: blur(12px); }
+.admin-quick-nav a:focus-visible,
+.action-button:focus-visible,
+.button:focus-visible,
+.contact-status-select:focus-visible,
+.admin-club-input:focus-visible {
+  outline: 3px solid rgba(184,138,69,.55);
+  outline-offset: 2px;
+}
+.action-button:disabled,
+.button:disabled { opacity: .58; cursor: wait; transform: none; }
+@media(max-width:700px) {
+  .admin-quick-nav { top: 4px; }
+  .admin-heading-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .admin-heading-actions .button { flex: 1 1 145px; }
+  .toolbar { gap: 8px; }
+  .toolbar input, .toolbar select { min-width: 0; width: 100%; }
+}
