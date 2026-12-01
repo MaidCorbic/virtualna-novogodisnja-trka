@@ -46,13 +46,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="./site-bundle.css?v=20261201-11">
+  <link rel="stylesheet" href="./site-bundle.css?v=20261201-12">
 </head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <span class="ny-progress__fill" id="ny-progress-fill"></span>
   </div>
   <div class="snow-layer" aria-hidden="true"></div>
+  <div class="aurora-sky-layer" id="aurora-sky-layer" aria-hidden="true"><div class="aurora-ribbon aurora-ribbon-one"></div><div class="aurora-ribbon aurora-ribbon-two"></div><div class="aurora-ribbon aurora-ribbon-three"></div><div class="starfield-layer" id="starfield-layer"></div></div>
   <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
 
   <div class="site-meta-bar" aria-label="Informacije o stranici, vremenu i događaju">
@@ -96,8 +97,8 @@
         <a class="nav-admin" href="./admin.html" aria-label="Administratorska prijava">Admin</a>
         <div class="nav-tools" aria-label="Postavke prikaza">
           <button class="snow-toggle" type="button" id="snow-toggle" aria-label="Isključi snijeg" aria-pressed="true"><span class="snow-toggle-icon" aria-hidden="true">❄</span><span id="snow-toggle-label">Snijeg: uključen</span></button>
+          <button class="sky-toggle" type="button" id="sky-toggle" aria-label="Uključi auroru i zvijezde" aria-pressed="false"><span aria-hidden="true">✦</span><span id="sky-toggle-label">Aurora: isključena</span></button>
           <button class="music-toggle" type="button" id="music-toggle" aria-label="Pusti Jingle Bells" aria-pressed="false"><span class="music-toggle-icon" aria-hidden="true">♫</span><span id="music-toggle-label">Muzika: isključena</span></button>
-          <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Uključi tamnu temu" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Tema</span></button>
           <label class="language-picker"><span class="visually-hidden">Odaberi jezik</span>
             <select id="language-select" aria-label="Odaberi jezik">
               <option value="bs">🇧🇦 BS</option>
@@ -147,6 +148,7 @@
             <aside class="hero-event-card challenge-glow-card" aria-label="Osnovne informacije o virtualnom sportskom izazovu">
             <div class="challenge-card-head">
             <span class="challenge-card-brand">VIRTUALNI SPORTSKI IZAZOV</span>
+            <button class="challenge-card-switch" id="hero-challenge-open-info" type="button">Načini učešća <span aria-hidden="true">↗</span></button>
             </div>
             <div class="challenge-card-season">TUZLA <span aria-hidden="true">/</span> 2026–2027</div>
             <div class="challenge-main-period">
@@ -171,25 +173,45 @@
             </div>
             </aside>
             <aside class="hero-event-card challenge-glow-card challenge-info-card" aria-label="Načini učešća i pravila izazova">
-              <div class="challenge-card-head">
-                <span class="challenge-card-brand">VIRTUALNI IZAZOV / 2026–27</span>
-                <span class="challenge-open">PRIJAVE OTVORENE</span>
+              <div class="challenge-flip-inner">
+                <div class="challenge-flip-front">
+                  <div class="challenge-card-head">
+                    <span class="challenge-card-brand">VIRTUALNI IZAZOV / 2026–27</span>
+                    <div class="challenge-card-head-actions">
+                      <span class="challenge-open">PRIJAVE OTVORENE</span>
+                      <button class="challenge-flip-trigger" id="challenge-flip-trigger" type="button" aria-controls="challenge-flip-back" aria-expanded="false">Okreni karticu <span aria-hidden="true">↻</span></button>
+                    </div>
+                  </div>
+                  <div class="challenge-card-season">POKRET <span aria-hidden="true">/</span> ZAJEDNIČKI CILJ</div>
+                  <div class="challenge-info-intro">
+                    <span class="challenge-info-number">TVOJ PLAN · 4 KM</span>
+                    <h2>Jedan cilj. Tvoj ritam.</h2>
+                    <p>Uključi kretanje u svoju svakodnevicu. Svaka prihvaćena aktivnost vodi te bliže cilju.</p>
+                  </div>
+                  <div class="challenge-info-options" aria-label="Prihvaćene aktivnosti">
+                    <span>Trčanje</span><span>Hodanje</span><span>Trail</span><span>Ferata</span><span>Biciklizam</span><span>Plivanje</span>
+                  </div>
+                  <div class="challenge-info-points">
+                    <div><b>01 / ZBIR</b><span>Saberi kilometre iz jedne ili više aktivnosti.</span></div>
+                    <div><b>02 / SVUDA</b><span>Pridruži se iz bilo kojeg dijela svijeta.</span></div>
+                    <div><b>03 / POTVRDA</b><span>Pošalji vjerodostojan dokaz za pregled.</span></div>
+                  </div>
+                </div>
+                <div class="challenge-flip-back" id="challenge-flip-back" aria-label="Detalji virtualnog izazova">
+                  <span class="challenge-back-kicker">TVOJ IZAZOV · TVOJA STAZA</span>
+                  <h2>Četiri kilometra. Mnogo načina.</h2>
+                  <p>Ne moraš sve preći odjednom. Saberi prihvaćene aktivnosti, pošalji dokaz i prati svoj napredak do potvrde organizatora.</p>
+                  <div class="challenge-back-facts">
+                    <div><strong>4 KM</strong><span>minimalni cilj</span></div>
+                    <div><strong>0 KM</strong><span>kotizacija</span></div>
+                    <div><strong>SVUDA</strong><span>virtualno učešće</span></div>
+                  </div>
+                  <div class="challenge-back-actions">
+                    <button class="challenge-flip-back-trigger" type="button" aria-controls="challenge-flip-back">Vrati karticu <span aria-hidden="true">↻</span></button>
+                    <button class="challenge-card-switch" id="hero-challenge-open-dates" type="button">Prikaži datume <span aria-hidden="true">↗</span></button>
+                  </div>
+                </div>
               </div>
-              <div class="challenge-card-season">POKRET <span aria-hidden="true">/</span> ZAJEDNIČKI CILJ</div>
-              <div class="challenge-info-intro">
-                <span class="challenge-info-number">TVOJ PLAN · 4 KM</span>
-                <h2>Jedan cilj. Tvoj ritam.</h2>
-                <p>Uključi kretanje u svoju svakodnevicu. Svaka prihvaćena aktivnost vodi te bliže cilju.</p>
-              </div>
-              <div class="challenge-info-options" aria-label="Prihvaćene aktivnosti">
-                <span>Trčanje</span><span>Hodanje</span><span>Trail</span><span>Ferata</span><span>Biciklizam</span><span>Plivanje</span>
-              </div>
-              <div class="challenge-info-points">
-                <div><b>01 / ZBIR</b><span>saberi kilometre iz jedne ili više aktivnosti</span></div>
-                <div><b>02 / SVUDA</b><span>pridruži se iz bilo kojeg dijela svijeta</span></div>
-                <div><b>03 / POTVRDA</b><span>pošalji vjerodostojan dokaz za pregled</span></div>
-              </div>
-              <a class="challenge-info-link" href="#pravila">Upoznaj pravila i način prijave <span aria-hidden="true">↗</span></a>
             </aside>
           </div>
           <div class="hero-challenge-controls" aria-label="Promjena kartice">
@@ -294,35 +316,23 @@
     <section class="steps-section section" id="ucesce" aria-labelledby="steps-title">
       <div class="wrap">
         <div class="section-heading centered steps-heading">
-          <div class="section-kicker">JEDNOSTAVNO ZA SVE · 4 KORAKA</div>
-          <h2 id="steps-title">Kako učestvovati?</h2>
-          <p>Četiri jednostavna koraka dijele te od završetka novogodišnjeg izazova. Bez obzira gdje se nalaziš, cijeli izazov završavaš na svojoj stazi.</p>
+          <div class="section-kicker">JEDNOSTAVNO ZA SVE · 6 KORAKA</div>
+          <h2 id="steps-title">Od prijave do priznanja.</h2>
+          <p>Jasan put od prve prijave do digitalnog priznanja. Sve aktivnosti možeš ostvariti svojim tempom, u roku koji važi za tvoju prijavu.</p>
         </div>
-        <div class="steps-grid">
-          <article class="step-card">
-            <div class="step-number" aria-hidden="true">01</div>
-            <h3>Prijavi se</h3>
-            <p>Popuni online prijavu tokom perioda registracije i sačuvaj potvrdu prijave.</p>
-          </article>
-          <article class="step-card">
-            <div class="step-number" aria-hidden="true">02</div>
-            <h3>Pokreni se</h3>
-            <p>Odaberi trčanje, hodanje, biciklizam, plivanje ili drugu prihvatljivu aktivnost.</p>
-          </article>
-          <article class="step-card">
-            <div class="step-number" aria-hidden="true">03</div>
-            <h3>Skupi 4 kilometra</h3>
-            <p>Minimum možeš ostvariti jednom aktivnošću ili zbirom više aktivnosti u svom roku.</p>
-          </article>
-          <article class="step-card">
-            <div class="step-number" aria-hidden="true">04</div>
-            <h3>Pošalji dokaz</h3>
-            <p>Dostavi vjerodostojan dokaz aktivnosti i ostvari pravo na digitalnu medalju i diplomu.</p>
-          </article>
+        <div class="steps-grid steps-grid-six">
+          <article class="step-card"><div class="step-number" aria-hidden="true">01</div><h3>Prijavi se</h3><p>Popuni online prijavu i sačuvaj jedinstveni kod i privatni pristupni token.</p></article>
+          <article class="step-card"><div class="step-number" aria-hidden="true">02</div><h3>Odaberi aktivnost</h3><p>Trči, hodaj, planinari, vozi bicikl, plivaj ili odaberi drugu prihvaćenu aktivnost.</p></article>
+          <article class="step-card"><div class="step-number" aria-hidden="true">03</div><h3>Ostvari najmanje 4 km</h3><p>Pređenu udaljenost možeš ostvariti odjednom ili sabiranjem više aktivnosti.</p></article>
+          <article class="step-card"><div class="step-number" aria-hidden="true">04</div><h3>Pošalji dokaz aktivnosti</h3><p>Za svaku aktivnost dostavi vjerodostojan dokaz s datumom i udaljenošću.</p></article>
+          <article class="step-card"><div class="step-number" aria-hidden="true">05</div><h3>Prati svoj napredak</h3><p>Provjeri status prijave, pregled dokaza i zbir odobrenih kilometara u svojoj zoni.</p></article>
+          <article class="step-card"><div class="step-number" aria-hidden="true">06</div><h3>Preuzmi digitalno priznanje</h3><p>Nakon potvrde najmanje 4 km preuzmi personalizovanu diplomu i digitalnu medalju.</p></article>
         </div>
       </div>
-    <div class="winter-section-end" aria-hidden="true"></div></section>
-<section class="activities-section activities-premium section wrap" id="aktivnosti">
+      <div class="winter-section-end" aria-hidden="true"></div>
+    </section>
+
+    <section class="activities-section activities-premium section wrap" id="aktivnosti">
       <div class="section-heading activity-heading-premium">
         <div class="section-kicker">6 NAČINA UČEŠĆA</div>
         <h2>Pokret nema samo jedan oblik.</h2>
@@ -718,16 +728,40 @@
           <p>Transparentno objašnjenje podataka koji su potrebni za organizaciju virtualne trke.</p>
         </div>
         <div class="privacy-grid">
-          <article class="privacy-card"><span>01</span><h3>Ko je odgovoran za podatke?</h3><p>Organizator događaja je Maid Čorbić. Za potrebe ove trke obrađuju se samo podaci koji su potrebni za prijavu, komunikaciju s učesnicima, provjeru rezultata i dodjelu digitalnih priznanja.</p></article>
-          <article class="privacy-card"><span>02</span><h3>Koji podaci se mogu prikupljati?</h3><p>Podaci mogu uključivati ime i prezime, e-mail adresu, državu ili mjesto, broj navršenih godina i potvrdu punoljetnosti, opcionalni podatak o spolu koji se koristi samo za internu administraciju i ne prikazuje se javno, dobrovoljno naziv sportskog kluba, podatke o aktivnosti i dokaz udaljenosti. Učesnik može dobrovoljno priložiti fotografiju uz aktivnost ili screenshot uz prijavu problema; prilozi su opcionalni, ograničeni na JPG, PNG ili WEBP do 6 MB i pohranjuju se privatno. Prijave su trenutno ograničene na punoljetne osobe; podaci maloljetnika i roditelja/staratelja se ne prikupljaju.</p></article>
-          <article class="privacy-card"><span>03</span><h3>U koje svrhe se podaci obrađuju?</h3><p>Podaci se obrađuju isključivo u obimu potrebnom za organizaciju i sigurno vođenje događaja. To uključuje zaprimanje i evidentiranje prijave, dodjelu jedinstvenog učesničkog koda i pristupnog tokena, slanje važnih obavještenja te administraciju statusa prijave. Podaci o aktivnostima i priloženim dokazima koriste se za provjeru vjerodostojnosti, evidentiranje pojedinačnih rezultata, obračun odobrenih kilometara i utvrđivanje ispunjenosti uslova za digitalnu medalju ili diplomu. Kontaktni podaci koriste se za odgovor na pitanja i rješavanje zahtjeva vezanih za učešće. Nakon prijave učesniku se dodjeljuje i motivaciona poruka dobrodošlice; njen sadržaj ne služi za procjenu, rangiranje niti profilisanje učesnika. Obavještenja se šalju samo kada su neposredno povezana s prijavom, rokovima, pravilima, aktivnostima ili rezultatima događaja. Podaci se ne prodaju, ne koriste za oglašavanje trećih lica i ne obrađuju za nepovezane marketinške poruke.</p></article>
-          <article class="privacy-card"><span>04</span><h3>Ko može pristupiti podacima?</h3><p>Pristup podacima ima organizator. Za registraciju, provjeru statusa, statistiku, privatnu pohranu dokaza i zaprimanje kontakt-poruka koristi se Supabase. Kontakt-poruke i prijave problema pohranjuju se u zasebnoj privatnoj tabeli i dostupne su samo ovlaštenim administratorima. Za obradu prijave problema koriste se odabrana kategorija, naslov i opis poteškoće, a učesnik može dobrovoljno priložiti JPG, PNG ili WEBP fotografiju/screenshot do 6 MB; odgovor se šalje na e-mail adresu koju je prijavilac naveo. Prilozi su u privatnom Storage prostoru i dostupni samo ovlaštenim administratorima. Supabase projekat je trenutno smješten u regiji eu-west-1 (Irska). Stranica dodatno učitava fontove preko Google Fonts, JavaScript biblioteku preko jsDelivr, vremenske podatke preko Open-Meteo, slike s Wikimedia Commons i tztz.ba. Pri učitavanju vanjskih resursa njihovi pružaoci mogu primiti IP adresu, podatke o pregledniku/uređaju i tehničke podatke zahtjeva. Podaci koje uneseš u prijavu, provjeru statusa ili kontakt-formu šalju se odgovarajućem pružaocu samo radi navedene funkcije. Ovi vanjski pružaoci obrađuju podatke prema svojim pravilima privatnosti. U javnom poretku za odobrene učesnike prikazuju se učesnički kod, država, broj navršenih godina i ukupni odobreni kilometri. Na početnoj stranici postoji i tabela odobrenih registracija s godinama, klubom, državom i statusom registracije. Puno ime i prezime prikazuje se isključivo ako učesnik da posebnu, dobrovoljnu saglasnost; bez te saglasnosti prikazuju se samo inicijali. Saglasnost nije uslov za učešće i može se povući kontaktiranjem organizatora, nakon čega se javni prikaz ažurira. E-mail adresa, mjesto, pristupni tokeni i dokazi aktivnosti ne prikazuju se javno.</p></article>
-          <article class="privacy-card"><span>05</span><h3>Koliko dugo se čuvaju?</h3><p>Takmičenje se završava 15.01.2027. u 23:59 po vremenu u Bosni i Hercegovini. Prijavni podaci čuvaju se 12 mjeseci nakon završetka događaja. Dokazi aktivnosti i dobrovoljne fotografije uz aktivnost čuvaju se 90 dana nakon stvarne objave konačnih rezultata, koja je planirana odmah nakon završetka takmičenja. Kontakt-poruke i prijave problema čuvaju se 12 mjeseci od posljednje komunikacije ili zatvaranja zahtjeva; priložene slike brišu se zajedno s prijavom ili po isteku tog roka. Po isteku navedenih rokova podaci se brišu ili anonimiziraju, osim ako je duže čuvanje nužno zbog zakonske obaveze ili radi uspostavljanja, ostvarivanja ili odbrane pravnih zahtjeva. Zahtjev za brisanje može se uputiti organizatoru, uz uvažavanje primjenjivih zakonskih obaveza i izuzetaka.</p></article>
-          <article class="privacy-card"><span>06</span><h3>Tvoja prava i pitanja</h3><p>Možeš zatražiti pristup svojim podacima, ispravku, brisanje ili ograničenje obrade, kao i ostvariti pravo na prenosivost i prigovor kada su za to ispunjeni zakonski uslovi.</p><p>Možeš se obratiti i <a href="https://azlp.ba/" target="_blank" rel="noopener">Agenciji za zaštitu ličnih podataka u BiH</a> ili nadležnom sudu. Za pitanja i ostvarivanje prava obrati se organizatoru na <a href="mailto:detrix233@gmail.com">detrix233@gmail.com</a>.</p></article>
-          <article class="privacy-card"><span>07</span><h3>Pravni osnov i maloljetnici</h3><p>Pravni osnov mora biti utvrđen zasebno za svaku svrhu obrade i jasno naveden prije aktiviranja registracije. Saglasnost se neće koristiti kao univerzalni osnov za obradu koja je nužna za organizaciju događaja. Saglasnost za javnu objavu fotografija ili ličnih priča tražit će se odvojeno i nije uslov za učešće. Učešće osoba mlađih od 18 godina trenutno nije omogućeno jer sistem još ne provodi nezavisnu provjeru identiteta i saglasnosti roditelja/staratelja. Prijave maloljetnika neće biti prihvaćene samo na osnovu checkbox potvrde.</p></article>
-          <article class="privacy-card privacy-card-desktop-only"><span>08</span><h3>Kolačići i lokalna pohrana</h3><p>Stranica ne koristi kolačiće za oglašavanje niti alate za praćenje ponašanja posjetilaca. Preglednik može lokalno sačuvati tehničke postavke koje odabereš, kao što su tema prikaza, jezik i postavka snježnog efekta, kako bi stranica zapamtila tvoj izbor. Ove postavke ne sadrže pristupne tokene učesnika niti se koriste za profilisanje. Brisanjem podataka web-stranice u postavkama preglednika možeš ukloniti sačuvane postavke; osnovne funkcije stranice i dalje ostaju dostupne.</p></article>
+          <details class="privacy-card" open>
+            <summary><span>01</span><h3>Ko je odgovoran za podatke?</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
+            <div class="privacy-card-content"><p>Organizator događaja je Maid Čorbić i odgovoran je za organizaciju prijava, komunikaciju, pregled aktivnosti i izdavanje digitalnih priznanja. Za pitanja o obradi podataka ili ostvarivanje prava možeš se obratiti na <a href="mailto:detrix233@gmail.com">detrix233@gmail.com</a>. Podaci se koriste samo u svrhe povezane s događajem i u obimu koji je potreban da se prijava evidentira, rezultat provjeri i učesnik obavijesti o važnim koracima.</p></div>
+          </details>
+          <details class="privacy-card">
+            <summary><span>02</span><h3>Koji podaci se mogu prikupljati?</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
+            <div class="privacy-card-content"><p>Podaci mogu uključivati ime i prezime, e-mail adresu, mjesto ili državu, broj navršenih godina, potvrdu punoljetnosti, status prijave i jedinstveni učesnički kod. Dobrovoljno se može navesti sportski klub; opcionalni podatak o spolu koristi se samo za internu administraciju i ne prikazuje se javno. Za evidentiranje rezultata obrađuju se vrsta aktivnosti, datum, udaljenost, napomena učesnika i dokaz aktivnosti. Screenshot ili fotografija uz aktivnost ili prijavu problema ostaju dobrovoljni prilozi; prihvataju se JPG, PNG ili WEBP do 6 MB i pohranjuju se privatno. Prijave su namijenjene punoljetnim osobama, pa se podaci maloljetnika i roditelja/staratelja ne prikupljaju.</p></div>
+          </details>
+          <details class="privacy-card">
+            <summary><span>03</span><h3>U koje svrhe se podaci obrađuju?</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
+            <div class="privacy-card-content"><p>Podaci se koriste za konkretne korake organizacije događaja: zaprimanje prijave, dodjelu učesničkog koda i privatnog tokena, slanje obavještenja i vođenje statusa prijave. Podaci o aktivnostima služe za provjeru datuma, vrste i udaljenosti, obračun odobrenih kilometara i utvrđivanje da li je ostvaren minimum od 4 km. Organizator ručno pregleda dostavljene dokaze i može zatražiti pojašnjenje kada podaci nisu čitljivi ili potpuni. Kontaktni podaci koriste se za odgovore na pitanja i rješavanje problema s prijavom ili slanjem rezultata. Motivaciona poruka dobrodošlice služi kao prateća komunikacija, a ne kao kriterij za procjenu učesnika. Podaci se ne prodaju, ne koriste za oglašavanje trećih lica i ne obrađuju za nepovezane marketinške poruke.</p></div>
+          </details>
+          <details class="privacy-card">
+            <summary><span>04</span><h3>Ko može pristupiti podacima?</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
+            <div class="privacy-card-content"><p>Pristup podacima imaju organizator i ovlašteni administratori kroz zaštićeni administrativni panel. Za registracije, pregled napretka, evidenciju rezultata, privatnu pohranu dokaza i zaprimanje poruka koristi se Supabase; projekat je smješten u regiji eu-west-1 (Irska). Kontakt-poruke i prijave problema nalaze se u zasebnoj privatnoj evidenciji. Prilozi uz aktivnosti i prijave problema nisu javni; administrator ih otvara putem privremenog linka koji vrijedi pet minuta. Ne dijele se pristupni tokeni učesnika. Stranica dodatno koristi Google Fonts za fontove, Open-Meteo za vremenske podatke te slike s Wikimedia Commons i tztz.ba. Ti pružaoci mogu primiti tehničke podatke zahtjeva, kao što su IP adresa i podaci o pregledniku ili uređaju. Podaci koje uneseš u obrazac šalju se odgovarajućem pružaocu samo radi funkcije koju si pokrenuo/la. U javnom prikazu nalaze se ograničeni podaci odobrenih učesnika; puno ime i prezime prikazuje se samo uz posebnu dobrovoljnu saglasnost, a bez nje se koriste inicijali. E-mail adresa, mjesto, privatni tokeni i dokazi aktivnosti ne objavljuju se javno.</p></div>
+          </details>
+          <details class="privacy-card">
+            <summary><span>05</span><h3>Koliko dugo se čuvaju?</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
+            <div class="privacy-card-content"><p>Takmičenje se završava 15.01.2027. u 23:59 po vremenu u Bosni i Hercegovini. Prijavni podaci čuvaju se 12 mjeseci nakon završetka događaja. Dokazi aktivnosti i dobrovoljne fotografije uz aktivnost čuvaju se 90 dana nakon stvarne objave konačnih rezultata. Kontakt-poruke i prijave problema čuvaju se 12 mjeseci od posljednje komunikacije ili zatvaranja zahtjeva; priložene slike uklanjaju se zajedno s prijavom ili po isteku tog roka. Rokovi su namijenjeni da se podaci ne čuvaju duže nego što je potrebno za provjeru rezultata, odgovor na zahtjeve i završetak organizacijskih obaveza. Nakon isteka roka podaci se brišu ili anonimiziraju, osim kada je duže čuvanje potrebno zbog zakonske obaveze ili pravnih zahtjeva. Zahtjev za brisanje možeš poslati organizatoru, uz poštovanje eventualnih zakonskih obaveza i izuzetaka.</p></div>
+          </details>
+          <details class="privacy-card">
+            <summary><span>06</span><h3>Tvoja prava i pitanja</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
+            <div class="privacy-card-content"><p>Možeš zatražiti informaciju o tome da li se tvoji podaci obrađuju, pristup podacima, ispravku netačnih ili nepotpunih podataka, brisanje ili ograničenje obrade, kao i ostvariti pravo na prenosivost ili prigovor kada su za to ispunjeni zakonski uslovi. U zahtjevu navedi dovoljno podataka da organizator može pronaći konkretnu prijavu, ali nemoj slati svoj privatni pristupni token.</p><p>Možeš se obratiti i <a href="https://azlp.ba/" target="_blank" rel="noopener">Agenciji za zaštitu ličnih podataka u BiH</a> ili nadležnom sudu. Za pitanja i ostvarivanje prava obrati se organizatoru na <a href="mailto:detrix233@gmail.com">detrix233@gmail.com</a>.</p></div>
+          </details>
+          <details class="privacy-card">
+            <summary><span>07</span><h3>Pravni osnov i maloljetnici</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
+            <div class="privacy-card-content"><p>Pravni osnov obrade treba posmatrati zasebno prema svrsi i vrsti podataka; sama potvrda pravila ne predstavlja univerzalnu saglasnost za svaku moguću obradu. Posebna saglasnost traži se za dobrovoljnu javnu objavu punog imena, fotografije ili lične priče i nije uslov za učešće. Učešće je trenutno ograničeno na punoljetne osobe jer sistem ne provodi nezavisnu provjeru identiteta i saglasnosti roditelja ili staratelja. Prijave osoba mlađih od 18 godina neće biti prihvaćene samo na osnovu checkbox potvrde.</p></div>
+          </details>
+          <details class="privacy-card privacy-card-desktop-only">
+            <summary><span>08</span><h3>Kolačići i lokalna pohrana</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
+            <div class="privacy-card-content"><p>Stranica ne koristi kolačiće za oglašavanje niti alate za praćenje ponašanja posjetilaca. Preglednik može lokalno sačuvati izabrane tehničke postavke prikaza, kao što su jezik, uključen ili isključen snijeg i noćni efekat aurore sa zvijezdama. Te postavke služe samo da se zapamti tvoj izbor na ovom uređaju; ne sadrže pristupne tokene učesnika i ne koriste se za profilisanje. Vanjski resursi, poput fontova, vremenskih podataka i fotografija, učitavaju se kada su potrebni za prikaz stranice. Brisanjem podataka web-stranice u pregledniku možeš ukloniti lokalne postavke; prijava i osnovne funkcije stranice ostaju dostupne.</p></div>
+          </details>
         </div>
-        <p class="privacy-note">Ovaj javno dostupan sažetak politike privatnosti služi da učesnici jasno razumiju ko organizuje događaj, koje se kategorije podataka koriste, uključujući dobrovoljni podatak o spolu i podatke iz prijave problema, zbog čega se obrađuju, ko im može pristupiti, koliko se čuvaju i kako se mogu ostvariti prava u vezi s ličnim podacima. Fotografija uz aktivnost je dobrovoljna, nije uslov za učešće i pohranjuje se privatno zajedno s dokazom aktivnosti. U javnom poretku prikazuju se samo učesnički kod, država, godine i odobreni kilometri; opcionalni podatak o spolu koristi se samo za internu administraciju i ne prikazuje se javno, dok se sportski klubovi prikazuju zbirno, bez povezivanja s imenima učesnika. Ime i prezime, e-mail adresa, mjesto, pristupni token, motivaciona poruka i dokazi aktivnosti nisu dio javnog prikaza. Dokazi i fotografije dostupni su samo u okviru ovlaštene administracije i nisu javno dostupni. Ovaj informativni prikaz ne predstavlja pravno mišljenje niti zamjenjuje nezavisnu stručnu provjeru usklađenosti s važećim propisima; u slučaju potrebe, mjerodavne su potpune informacije o obradi i važeći propisi.</p>
+        <p class="privacy-note">Ovaj pregled je namijenjen da učesnicima jasno objasni ko organizuje događaj, koje se kategorije podataka koriste, zbog čega su potrebne, ko im može pristupiti i koliko se čuvaju. Pojedinačni odjeljci otvaraju se klikom na naslov, tako da možeš pročitati detalje koji se odnose na prijavu, rezultate, komunikaciju, privatne priloge i prava u vezi s ličnim podacima. Fotografija uz aktivnost je dobrovoljna, nije uslov za učešće i pohranjuje se privatno zajedno s dokazom aktivnosti. U javnom poretku prikazuju se samo učesnički kod, država, godine i odobreni kilometri; opcionalni podatak o spolu koristi se samo za internu administraciju i ne prikazuje se javno, dok se sportski klubovi prikazuju zbirno, bez povezivanja s imenima učesnika. Ime i prezime, e-mail adresa, mjesto, pristupni token, motivaciona poruka i dokazi aktivnosti nisu dio javnog prikaza. Dokazi i fotografije dostupni su samo u okviru ovlaštene administracije i nisu javno dostupni. Ovaj informativni prikaz ne predstavlja pravno mišljenje niti zamjenjuje nezavisnu stručnu provjeru usklađenosti s važećim propisima; u slučaju potrebe, mjerodavne su potpune informacije o obradi i važeći propisi.</p>
       </div>
     <div class="winter-section-end" aria-hidden="true"></div></section>
   </main>
@@ -795,12 +829,12 @@
 
 
   <script src="./script.js?v=20261201-03" defer></script>
-  <script src="./hero-challenge-cards.js?v=20261201-02" defer></script>
+  <script src="./hero-challenge-cards.js?v=20261201-03" defer></script>
   <script src="./site-meta.js?v=20261201-07" defer></script>
   <script src="./i18n.js?v=20261201-01" defer></script>
   <script src="./new-year-progress.js?v=20261129-03" defer></script>
   <script src="./new-year-countdown.js?v=20261130-01" defer></script>
-  <script src="./holiday-ui.js?v=20261130-04" defer></script>
+  <script src="./holiday-ui.js?v=20261201-05" defer></script>
   <script type="module" src="./supabase-client.js?v=20261127-01"></script>
   <script type="module" src="./registration.js?v=20261130-11"></script>
   <script type="module" src="./participant-status.js?v=20261130-04"></script>
