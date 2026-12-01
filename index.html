@@ -51,6 +51,7 @@
   <link rel="stylesheet" href="./registration-feedback.css?v=20261130-01">
   <link rel="stylesheet" href="./support-ui.css?v=20261201-09">
   <link rel="stylesheet" href="./site-update.css?v=20261201-03">
+  <link rel="stylesheet" href="./progress-dashboard.css?v=20261201-01">
 </head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -91,7 +92,7 @@
         <a href="#prijavi-problem">Prijavi problem</a>
          <a href="#kontakt">Kontakt</a>
         <a class="nav-workflow nav-workflow-activity" href="#dostava-aktivnosti">Pošalji aktivnost</a>
-        <a class="nav-workflow nav-workflow-status" href="#provjera-statusa">Provjeri prijavu</a>
+        <a class="nav-workflow nav-workflow-status" href="#provjera-statusa">Moj napredak</a>
         <a class="nav-cta" href="#registracijski-obrazac">Prijava</a>
         <a class="nav-admin" href="./admin.html" aria-label="Administratorska prijava">Admin</a>
         <div class="nav-tools" aria-label="Postavke prikaza">
@@ -637,8 +638,8 @@
         <div class="participant-status-card participant-panel" id="provjera-statusa">
           <div class="registration-card-heading">
             <div class="section-kicker">PODRŠKA UČESNICIMA</div>
-            <h2>Provjeri svoju prijavu</h2>
-            <p>Unesi jedinstveni kod i pristupni token koje si dobio/la nakon registracije. Ovi podaci omogućavaju samo tebi uvid u status tvoje prijave i aktivnosti.</p>
+            <h2>Moj trkački napredak</h2>
+            <p>Unesi jedinstveni kod i privatni pristupni token. Prikazat će se odobreni kilometri, aktivnosti na čekanju i evidencija svake poslane aktivnosti.</p>
           </div>
           <form id="participant-status-form" class="participant-status-form">
             <label class="registration-field"><span>JEDINSTVENI KOD *</span><input name="participant_code" type="text" maxlength="32" pattern="VNT27-[0-9]{6}" required autocomplete="off" autocapitalize="characters" placeholder="Npr. VNT27-000001"></label>
