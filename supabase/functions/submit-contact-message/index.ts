@@ -47,6 +47,9 @@ Deno.serve(async (request: Request) => {
   if (request.method !== "POST") return json({ error: "Method not allowed." }, 405);
   if (request.headers.get("origin") !== allowedOrigin) return json({ error: "Origin not allowed." }, 403);
 
+  const contentLength = Number(request.headers.get("content-length") || 0);
+  if (Number.isFinite(contentLength) && contentLength > maxAttachmentBytes + 256 * 1024) return json({ error: "Prilog može imati najviše 6 MB." }, 413);
+
   let uploadedPath: string | null = null;
   let client: any = null;
   try {
