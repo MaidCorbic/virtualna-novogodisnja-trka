@@ -102,7 +102,7 @@ async function inspect(label, contextOptions) {
   assert.ok(metrics.eventCountdownPresent, `${label}: event stage/countdown is shown`);
   assert.equal(metrics.challengeDesktopLayout, true, `${label}: desktop challenge card uses the structured grid layout`);
   assert.equal(metrics.clockDateInline, true, `${label}: clock and date share one baseline`);
-  assert.equal(metrics.metadataAligned, true, `${label}: clock/date, weather and registration status share one header row`);
+  assert.equal(metrics.metadataAligned, true, `${label}: header metadata follows the responsive alignment`);
   assert.equal(metrics.compactMobileDate, true, `${label}: mobile date uses a compact numeric format`);
   assert.equal(metrics.mobileHeroFits, true, `${label}: hero heading fits the viewport with readable type`);
   assert.equal(metrics.mobileRegisterTarget, true, `${label}: registration CTA fits and has a usable touch height`);
@@ -132,7 +132,7 @@ async function inspect(label, contextOptions) {
     const navMetrics = await page.locator("#glavna-navigacija").evaluate(node => {
       const r = node.getBoundingClientRect();
       return { left:r.left, right:r.right, width:node.clientWidth, scrollWidth:node.scrollWidth,
-        links:[...node.querySelectorAll(":scope > a")].map(a => a.getBoundingClientRect().height) };
+        links:[...node.querySelectorAll(":scope > a")].filter(a => a.getClientRects().length).map(a => a.getBoundingClientRect().height) };
     });
     assert.ok(navMetrics.left >= -1 && navMetrics.right <= window.innerWidth + 1, `${label}: mobile menu stays inside the screen`);
     assert.ok(navMetrics.scrollWidth <= navMetrics.width + 1, `${label}: mobile menu has no horizontal overflow`);
