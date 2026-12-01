@@ -18,6 +18,22 @@
     updateControls();
   }
 
+  function updateLanguageLabels() {
+    const lang = document.documentElement.lang || "bs";
+    const labels = lang === "en"
+      ? { carousel: "Challenge information", card: "Ways to take part and challenge rules", activities: "Accepted activities", previous: "Previous card", next: "Next card", first: "Show first card", second: "Show second card" }
+      : lang === "de"
+        ? { carousel: "Informationen zur Herausforderung", card: "Teilnahmemöglichkeiten und Regeln", activities: "Zugelassene Aktivitäten", previous: "Vorherige Karte", next: "Nächste Karte", first: "Erste Karte anzeigen", second: "Zweite Karte anzeigen" }
+        : { carousel: "Informacije o izazovu", card: "Načini učešća i pravila izazova", activities: "Prihvaćene aktivnosti", previous: "Prethodna kartica", next: "Sljedeća kartica", first: "Prikaži prvu karticu", second: "Prikaži drugu karticu" };
+    root.setAttribute("aria-label", labels.carousel);
+    slides[1]?.setAttribute("aria-label", labels.card);
+    root.querySelector(".challenge-info-options")?.setAttribute("aria-label", labels.activities);
+    previous.setAttribute("aria-label", labels.previous);
+    next.setAttribute("aria-label", labels.next);
+    dots[0]?.setAttribute("aria-label", labels.first);
+    dots[1]?.setAttribute("aria-label", labels.second);
+  }
+
   function updateControls() {
     dots.forEach((dot, index) => {
       const selected = index === active;
@@ -55,4 +71,6 @@
   });
 
   updateControls();
+  updateLanguageLabels();
+  window.addEventListener("race-language-change", updateLanguageLabels);
 })();
