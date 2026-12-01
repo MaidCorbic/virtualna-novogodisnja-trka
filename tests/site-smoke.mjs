@@ -90,6 +90,11 @@ async function inspect(label, contextOptions) {
     await page.locator("#hero-challenge-open-dates").click();
     await page.waitForTimeout(350);
   }
+  if (label === "mobile") {
+    const menuToggle = page.locator(".menu-toggle");
+    if (await menuToggle.isVisible()) await menuToggle.click();
+    await page.locator("#sky-toggle").waitFor({ state: "visible", timeout: 5000 });
+  }
   await page.locator("#sky-toggle").click();
   assert.equal(await page.locator("#sky-toggle").getAttribute("aria-pressed"), "true", `${label}: aurora toggle activates`);
   assert.ok(await page.locator("#starfield-layer .aurora-star").count() >= 50, `${label}: night sky includes a field of stars`);
