@@ -386,6 +386,7 @@ async function verifyAdministrator(user) {
   return true;
 }
 
+function debounce(fn,wait=250){let timer;return(...args)=>{clearTimeout(timer);timer=setTimeout(()=>fn(...args),wait);};}
 function showDashboardLoadError(error){setMessage(dashboardMessage,"Podaci nisu učitani: "+(error?.message||"greška u vezi"),"error");}
 function safeFilterText(value){return String(value||"").trim().replace(/[,%()]/g," ").replace(/\s+/g," ").slice(0,80);}
 function buildParticipantsQuery({withCount=false}={}){
@@ -781,15 +782,14 @@ async function deleteContactMessage(item) {
       attachmentWarning = "Poruka je izbrisana, ali uklanjanje priloga nije potvrđeno: " + (error?.message || "greška u vezi");
     }
   }
-  contactMessages = contactMessages.filter((message) => message.id !== item.id);
-  renderContactMessages();
+  await loadDashboardSummary();
+  await loadContactPage();
   renderStats();
   setMessage(dashboardMessage, attachmentWarning || "Poruka je trajno izbrisana.", attachmentWarning ? "error" : "success");
 }
 
 async function clearAllContactMessages() {
-  if (!contactMessages.length && !window.confirm("Obrisati sve kontakt-poruke iz baze, uključujući i one koje nisu u trenutnom prikazu?")) return;
-  if (contactMessages.length && !window.confirm("Ovo će trajno obrisati SVE kontakt-poruke iz baze, ne samo trenutno prikazane. Nastaviti?")) return;
+  if (!window.confirm("Ovo će trajno obrisati SVE kontakt-poruke iz baze, ne samo trenutno prikazane. Nastaviti?")) return;
   const confirmation = window.prompt("Za potvrdu upiši: OBRISI SVE PORUKE");
   if (confirmation !== "OBRISI SVE PORUKE") {
     setMessage(dashboardMessage, "Brisanje je otkazano.", "error");
@@ -800,15 +800,14 @@ async function clearAllContactMessages() {
   if (button) button.disabled = true;
   let deleted = false;
   try {
-    const { data: storedMessages, error: listError } = await raceSupabase.from("contact_messages").select("attachment_object_path");
+    const { data: storedMessages, error: listError } = await fetchAllRows(()=>raceSupabase.from("contact_messages").select("attachment_object_path"));
     if (listError) throw listError;
     const { error } = await raceSupabase.from("contact_messages").delete().not("id", "is", null);
     if (error) throw error;
     deleted = true;
     await writeAuditLog("message_bulk_delete","message",null,"Obrisane sve kontakt-poruke iz evidencije",{deleted_count:(storedMessages||[]).length});
-    contactMessages = [];
-    renderContactMessages();
-    renderStats();
+    contactMessages = [];contactTotal=0;
+    await loadDashboardSummary();await loadContactPage();renderStats();
 
     const attachmentPaths = (storedMessages || []).map((item) => item.attachment_object_path).filter(Boolean);
     let attachmentCleanupFailed = false;
@@ -827,9 +826,8 @@ async function clearAllContactMessages() {
     );
   } catch (error) {
     if (deleted) {
-      contactMessages = [];
-      renderContactMessages();
-      renderStats();
+      contactMessages = [];contactTotal=0;
+      await loadDashboardSummary();await loadContactPage();renderStats();
       setMessage(dashboardMessage, "Poruke su izbrisane, ali dio priloga nije mogao biti očišćen: " + (error?.message || "greška u vezi"), "error");
     } else {
       setMessage(dashboardMessage, "Poruke nisu izbrisane: " + (error?.message || "greška u vezi"), "error");
@@ -995,19 +993,19 @@ $("#refresh-button").addEventListener("click", async () => {
   }
 });
 
-$("#participant-search").addEventListener("input", () => { participantPage=0;renderParticipants(); });
-$("#participant-filter").addEventListener("change", () => { participantPage=0;renderParticipants(); });
-$("#participant-age-filter")?.addEventListener("change", () => { participantPage=0;renderParticipants(); });
-$("#participant-date-from")?.addEventListener("change", () => { participantPage=0;renderParticipants(); });
-$("#participant-date-to")?.addEventListener("change", () => { participantPage=0;renderParticipants(); });
-$("#activity-search").addEventListener("input", () => { activityPage=0;renderActivities(); });
-$("#activity-filter").addEventListener("change", () => { activityPage=0;renderActivities(); });
-$("#activity-type-filter")?.addEventListener("change", () => { activityPage=0;renderActivities(); });
-$("#activity-date-from")?.addEventListener("change", () => { activityPage=0;renderActivities(); });
-$("#activity-date-to")?.addEventListener("change", () => { activityPage=0;renderActivities(); });
+$("#participant-search").addEventListener("input", debounce(()=>{participantPage=0;loadParticipantsPage().catch(showDashboardLoadError);},250));
+$("#participant-filter").addEventListener("change", () => { participantPage=0;loadParticipantsPage().catch(showDashboardLoadError); });
+$("#participant-age-filter")?.addEventListener("change", () => { participantPage=0;loadParticipantsPage().catch(showDashboardLoadError); });
+$("#participant-date-from")?.addEventListener("change", () => { participantPage=0;loadParticipantsPage().catch(showDashboardLoadError); });
+$("#participant-date-to")?.addEventListener("change", () => { participantPage=0;loadParticipantsPage().catch(showDashboardLoadError); });
+$("#activity-search").addEventListener("input", debounce(()=>{activityPage=0;loadActivitiesPage().catch(showDashboardLoadError);},250));
+$("#activity-filter").addEventListener("change", () => { activityPage=0;loadActivitiesPage().catch(showDashboardLoadError); });
+$("#activity-type-filter")?.addEventListener("change", () => { activityPage=0;loadActivitiesPage().catch(showDashboardLoadError); });
+$("#activity-date-from")?.addEventListener("change", () => { activityPage=0;loadActivitiesPage().catch(showDashboardLoadError); });
+$("#activity-date-to")?.addEventListener("change", () => { activityPage=0;loadActivitiesPage().catch(showDashboardLoadError); });
 $("#clear-contact-messages")?.addEventListener("click", clearAllContactMessages);
-$("#contact-message-search")?.addEventListener("input", () => { contactPage=0;renderContactMessages(); });
-$("#contact-status-filter")?.addEventListener("change", () => { contactPage=0;renderContactMessages(); });
+$("#contact-message-search")?.addEventListener("input", debounce(()=>{contactPage=0;loadContactPage().catch(showDashboardLoadError);},250));
+$("#contact-status-filter")?.addEventListener("change", () => { contactPage=0;loadContactPage().catch(showDashboardLoadError); });
 $("#contact-message-refresh")?.addEventListener("click", async () => {
   try { await loadDashboard(); }
   catch (error) { setMessage(dashboardMessage, "Poruke nisu učitane: " + error.message, "error"); }
