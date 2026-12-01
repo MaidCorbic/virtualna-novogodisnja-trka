@@ -189,6 +189,7 @@ function ageGroup(age) {
 function renderParticipants() {
   const query = $("#participant-search").value.trim().toLocaleLowerCase("bs");
   const filter = $("#participant-filter").value;
+  const ageFilter = $("#participant-age-filter")?.value || "all";
   const approvedDistanceByParticipant = new Map();
   const approvedParticipantIds = new Set(
     participants.filter((item) => item.registration_status === "approved").map((item) => item.id)
@@ -204,7 +205,8 @@ function renderParticipants() {
     const matchesStatus = filter === "all" || item.registration_status === filter;
     const haystack = [item.full_name, item.email, item.participant_code, item.city, item.country, item.club_name]
       .filter(Boolean).join(" ").toLocaleLowerCase("bs");
-    return matchesStatus && haystack.includes(query);
+    const matchesAge = ageFilter === "all" || ageGroup(item.age) === ageFilter;
+    return matchesStatus && matchesAge && haystack.includes(query);
   });
 
   participantsBody.replaceChildren();
@@ -405,6 +407,7 @@ async function updateParticipant(participant, nextStatus) {
 function renderActivities() {
   const query = $("#activity-search").value.trim().toLocaleLowerCase("bs");
   const filter = $("#activity-filter").value;
+  const typeFilter = $("#activity-type-filter")?.value || "all";
   const participantById = new Map(participants.map((item) => [item.id, item]));
   const rows = activities.filter((activity) => {
     const participant = participantById.get(activity.participant_id);
@@ -412,7 +415,9 @@ function renderActivities() {
       participant?.full_name, participant?.participant_code,
       activityLabels[activity.activity_type], activity.participant_note
     ].filter(Boolean).join(" ").toLocaleLowerCase("bs");
-    return (filter === "all" || activity.review_status === filter) && haystack.includes(query);
+    return (filter === "all" || activity.review_status === filter)
+      && (typeFilter === "all" || activity.activity_type === typeFilter)
+      && haystack.includes(query);
   });
 
   activitiesBody.replaceChildren();
@@ -693,6 +698,45 @@ function exportParticipantsCsv() {
   setMessage(dashboardMessage, "CSV evidencija je pripremljena za preuzimanje.", "success");
 }
 
+
+function exportActivitiesCsv() {
+  if (!activities.length) {
+    setMessage(dashboardMessage, "Nema aktivnosti za izvoz.", "error");
+    return;
+  }
+  const participantById = new Map(participants.map((item) => [item.id, item]));
+  const headers = ["Kod učesnika","Ime i prezime","Vrsta aktivnosti","Datum aktivnosti","Udaljenost (km)","Status provjere","Napomena učesnika","Napomena organizatora","Datum pregleda"];
+  const rows = activities.map((activity) => {
+    const participant = participantById.get(activity.participant_id);
+    return [
+      participant?.participant_code, participant?.full_name,
+      activityLabels[activity.activity_type] || activity.activity_type,
+      formatDate(activity.activity_date), activity.distance_km,
+      labels[activity.review_status] || activity.review_status,
+      activity.participant_note, activity.review_note,
+      formatDate(activity.reviewed_at, true)
+    ];
+  });
+  const csvCell = (value) => {
+    let safe = String(value ?? "");
+    if (/^[\\s\\u0000-\\u001f]*[=+@-]/.test(safe)) safe = "'" + safe;
+    return '"' + safe.replaceAll('"', '""') + '"';
+  };
+  const csv = "\\uFEFF" + [headers, ...rows].map((row) => row.map(csvCell).join(";")).join("\\r\\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "virtualna-novogodisnja-trka-aktivnosti.csv";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  setMessage(dashboardMessage, "CSV evidencija aktivnosti je pripremljena za preuzimanje.", "success");
+}
+
+$("#export-activities-button")?.addEventListener("click", exportActivitiesCsv);
+
 $("#export-csv-button").addEventListener("click", exportParticipantsCsv);
 
 async function copyAdminLink(value, label) {
@@ -761,8 +805,10 @@ $("#refresh-button").addEventListener("click", async () => {
 
 $("#participant-search").addEventListener("input", renderParticipants);
 $("#participant-filter").addEventListener("change", renderParticipants);
+$("#participant-age-filter")?.addEventListener("change", renderParticipants);
 $("#activity-search").addEventListener("input", renderActivities);
 $("#activity-filter").addEventListener("change", renderActivities);
+$("#activity-type-filter")?.addEventListener("change", renderActivities);
 $("#clear-contact-messages")?.addEventListener("click", clearAllContactMessages);
 $("#contact-message-refresh")?.addEventListener("click", async () => {
   try { await loadDashboard(); }
