@@ -46,7 +46,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="./site-bundle.css?v=20261201-14">
+  <link rel="stylesheet" href="./site-bundle.css?v=20261201-15">
 </head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -99,6 +99,7 @@
           <button class="snow-toggle" type="button" id="snow-toggle" aria-label="Isključi snijeg" aria-pressed="true"><span class="snow-toggle-icon" aria-hidden="true">❄</span><span id="snow-toggle-label">Snijeg: uključen</span></button>
           <button class="sky-toggle" type="button" id="sky-toggle" aria-label="Uključi auroru i zvijezde" aria-pressed="false"><span aria-hidden="true">✦</span><span id="sky-toggle-label">Aurora: isključena</span></button>
           <button class="music-toggle" type="button" id="music-toggle" aria-label="Pusti Jingle Bells" aria-pressed="false"><span class="music-toggle-icon" aria-hidden="true">♫</span><span id="music-toggle-label">Muzika: isključena</span></button>
+          <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Uključi tamnu temu" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span><span class="theme-label" id="theme-toggle-label">Tamna tema</span></button>
           <label class="language-picker"><span class="visually-hidden">Odaberi jezik</span>
             <select id="language-select" aria-label="Odaberi jezik">
               <option value="bs">🇧🇦 BS</option>
@@ -836,6 +837,7 @@
   <script src="./new-year-progress.js?v=20261129-03" defer></script>
   <script src="./new-year-countdown.js?v=20261130-01" defer></script>
   <script src="./holiday-ui.js?v=20261201-05" defer></script>
+  <script src="./theme-ui.js?v=20261201-01" defer></script>
   <script type="module" src="./supabase-client.js?v=20261127-01"></script>
   <script type="module" src="./registration.js?v=20261130-11"></script>
   <script type="module" src="./participant-status.js?v=20261130-04"></script>
