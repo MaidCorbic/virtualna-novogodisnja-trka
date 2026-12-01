@@ -12916,5 +12916,6 @@ html[data-theme="dark"] .extended-countdown-section .countdown-eyebrow,html[data
 @media (max-width:760px) { .privacy-card-desktop-only { display:none !important; } }
 @media (max-width:760px) { .extended-countdown-section { margin-inline:12px !important; padding:19px !important; } .hero-actions .button-register-open { width:100% !important; } }
 @media (prefers-reduced-motion:reduce) { .button-register-open,.button-register-compact { transition:none !important; } }
-html,body,a,button,input,select,textarea,summary,label,[role="button"] { cursor:url("./assets/winter-cursor.svg") 5 3,auto; }
-a,button,summary,[role="button"],input[type="submit"],input[type="button"] { cursor:url("./assets/winter-cursor.svg") 5 3,pointer; }
+html,body { cursor:url("./assets/winter-cursor.svg") 5 3,auto; }
+a,button,select,summary,label,[role="button"],input[type="submit"],input[type="button"],input[type="checkbox"],input[type="radio"] { cursor:url("./assets/winter-cursor.svg") 5 3,pointer; }
+input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea { cursor:text; }
