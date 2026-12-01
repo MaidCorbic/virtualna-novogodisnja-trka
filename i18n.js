@@ -494,6 +494,28 @@
   });
 
 
+  Object.assign(translations, {
+    "TVOJ IZAZOV · TVOJ TEMPO":["YOUR CHALLENGE · YOUR PACE","DEINE HERAUSFORDERUNG · DEIN TEMPO"],
+    "JEDAN CILJ":["ONE GOAL","EIN ZIEL"],
+    "MNOGO NAČINA":["MANY WAYS","VIELE WEGE"],
+    "Svaki kilometar se računa.":["Every kilometre counts.","Jeder Kilometer zählt."],
+    "Izaberi aktivnost koja ti odgovara i ostvari cilj vlastitim tempom.":["Choose an activity that suits you and reach the goal at your own pace.","Wähle eine Aktivität, die zu dir passt, und erreiche das Ziel in deinem eigenen Tempo."],
+    "Prihvaćene aktivnosti":["Accepted activities","Zugelassene Aktivitäten"],
+    "Trčanje":["Running","Laufen"],
+    "Hodanje":["Walking","Gehen"],
+    "Trail":["Trail running","Trailrunning"],
+    "Ferata":["Via ferrata","Klettersteig"],
+    "Biciklizam":["Cycling","Radfahren"],
+    "Plivanje":["Swimming","Schwimmen"],
+    "ukupno, kroz jednu ili više aktivnosti":["in total, across one or more activities","insgesamt, mit einer oder mehreren Aktivitäten"],
+    "učestvuj iz bilo koje države":["take part from any country","nimm aus jedem Land teil"],
+    "dostavi vjerodostojnu evidenciju aktivnosti":["submit credible activity evidence","reiche einen glaubwürdigen Aktivitätsnachweis ein"],
+    "BILO GDJE":["ANYWHERE","ÜBERALL"],
+    "DOKAZ":["PROOF","NACHWEIS"],
+    "Pogledaj pravila izazova":["View the challenge rules","Sieh dir die Regeln der Herausforderung an"],
+    "Prevuci za više":["Swipe for more","Wische für mehr"]
+  });
+
   const langNames = {bs:"Bosanski",en:"English",de:"Deutsch"};
 
   Object.assign(translations,{"Jedan pokret.":["One movement.","Eine Bewegung."],"Hiljade priča.":["Thousands of stories.","Tausende Geschichten."],"ZAJEDNO SMO JAČI":["STRONGER TOGETHER","GEMEINSAM SIND WIR STÄRKER"],"Svaki potvrđeni učesnik i svaki pređeni kilometar dio su zajedničke novogodišnje priče.":["Every confirmed participant and every kilometre completed is part of our shared New Year’s story.","Jede bestätigte Teilnahme und jeder zurückgelegte Kilometer ist Teil unserer gemeinsamen Neujahrsgeschichte."],"POTVRĐENI UČESNICI":["CONFIRMED PARTICIPANTS","BESTÄTIGTE TEILNEHMENDE"],"ljudi na istoj stazi":["people on the same route","Menschen auf derselben Strecke"],"ZAJEDNIČKI KILOMETRI":["TOTAL DISTANCE","GEMEINSAME KILOMETER"],"kilometara koje smo zajedno ostvarili":["kilometres completed together","gemeinsam zurückgelegte Kilometer"],"Statistika se ažurira nakon provjere prijava i rezultata.":["Statistics are updated after registrations and results are verified.","Die Statistik wird nach Prüfung der Anmeldungen und Ergebnisse aktualisiert."],"Pridruži se zajednici":["Join the community","Werde Teil der Gemeinschaft"],"Posljednje ažuriranje:":["Last updated:","Zuletzt aktualisiert:"],"Statistika trenutno nije dostupna. Pokušaj ponovo kasnije.":["Statistics are currently unavailable. Please try again later.","Die Statistik ist derzeit nicht verfügbar. Bitte versuche es später erneut."],"Imamo li nešto":["Do you have something","Hast du etwas"],"za dogovoriti?":["to discuss?","zu besprechen?"],"Pošalji pitanje, prijedlog ili poruku organizatoru. Odgovorit ćemo ti na e-mail adresu koju ostaviš u obrascu.":["Send a question, suggestion or message to the organiser. We will reply to the email address you provide.","Sende eine Frage, einen Vorschlag oder eine Nachricht an den Veranstalter. Wir antworten an die E-Mail-Adresse, die du im Formular angibst."],"DIREKTNI KONTAKT":["DIRECT CONTACT","DIREKTKONTAKT"],"Tvoji podaci koriste se samo za odgovor na upit.":["Your details are used only to respond to your enquiry.","Deine Angaben werden ausschließlich zur Beantwortung deiner Anfrage verwendet."],"POŠALJI PORUKU":["SEND A MESSAGE","NACHRICHT SENDEN"],"IME I PREZIME":["FULL NAME","VOR- UND NACHNAME"],"Kako se zoveš?":["Your name","Wie heißt du?"],"E-MAIL ADRESA":["EMAIL ADDRESS","E-MAIL-ADRESSE"],"TEMA PORUKE":["SUBJECT","BETREFF"],"O čemu želiš razgovarati?":["What would you like to discuss?","Worum geht es?"],"PORUKA":["MESSAGE","NACHRICHT"],"Napiši svoju poruku...":["Write your message...","Schreibe deine Nachricht..."],"Pročitao/la sam":["I have read the","Ich habe die"],"politiku privatnosti":["privacy policy","Datenschutzerklärung"],"i saglasan/na sam da se podaci koriste radi odgovora na moj upit.":["and agree that my details may be used to respond to my enquiry.","gelesen und stimme zu, dass meine Angaben zur Beantwortung meiner Anfrage verwendet werden."],"Obrazac šalje poruku na e-mail organizatora.":["The form sends your message to the organiser’s email.","Das Formular sendet deine Nachricht an die E-Mail-Adresse des Veranstalters."],"Slanje poruke...":["Sending your message...","Nachricht wird gesendet..."],"Poruka je poslana. Hvala na javljanju!":["Your message has been sent. Thank you for getting in touch!","Deine Nachricht wurde gesendet. Vielen Dank für deine Nachricht!"],"Poruku nije bilo moguće poslati. Pokušaj ponovo ili piši direktno na detrix233@gmail.com.":["Your message could not be sent. Please try again or email detrix233@gmail.com directly.","Deine Nachricht konnte nicht gesendet werden. Bitte versuche es erneut oder schreibe direkt an detrix233@gmail.com."],"Statistika zajednice":["Community statistics","Gemeinschaftsstatistik"]});
