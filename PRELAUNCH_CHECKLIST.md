@@ -189,3 +189,5 @@ Tek kada su sve stavke 1–5 potvrđene, organizator može zasebno odobriti prom
 - [ ] Ručno potvrditi da javna stranica, status učesnika i verifikacija diplome rade nakon deploymenta.
 
 - [x] Zatvoreni neiskorišteni javni RPC endpointi za agregatne statistike; javni ostaju samo namjenski statusni i verifikacijski tokovi.
+
+- [x] Osvježene statistike klubova nakon administratorske izmjene podataka o klubu.
