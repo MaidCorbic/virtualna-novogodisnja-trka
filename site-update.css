@@ -494,3 +494,11 @@ html[data-theme="dark"] .runner-gift-message small { color: #bfccd9; }
 @media (max-width: 360px) {
   .site-meta-status { font-size: 7px; padding-inline: 3px; }
 }
+
+
+/* Override the earlier stacked mobile metadata rows: all three items belong to row one. */
+@media (max-width: 600px) {
+  .site-meta-clock,
+  .site-meta-weather,
+  .site-meta-status { grid-row: 1 !important; }
+}
