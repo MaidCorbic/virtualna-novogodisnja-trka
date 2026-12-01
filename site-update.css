@@ -364,3 +364,39 @@ html[data-theme="dark"] .runner-gift-message small { color: #bfccd9; }
 @media (max-width: 600px) {
   .site-meta-clock { gap: 10px !important; }
 }
+
+
+/* Mobile: center the Tuzla clock and date as one group; keep weather and event status balanced below. */
+@media (max-width: 600px) {
+  .site-meta-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    row-gap: 6px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .site-meta-clock {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: center;
+    justify-content: center;
+    width: auto;
+    min-width: max-content;
+    gap: 10px !important;
+    flex-wrap: nowrap;
+    text-align: center;
+  }
+  .site-meta-weather {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: end;
+    text-align: right;
+  }
+  .site-meta-status {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    text-align: left;
+  }
+}
