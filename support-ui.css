@@ -641,3 +641,22 @@ html[data-theme="dark"] .faq-item > p { color: #c0cedc; }
   .faq-item { transition: none; }
   .faq-item:hover { transform: none; }
 }
+
+
+/* 1 Dec 2026 — remove the blue card frame from Instagram and Facebook links only. */
+.contact-social-links > .contact-direct,
+.contact-social-links > .contact-direct:hover,
+.contact-social-links > .contact-direct:focus-visible {
+  border: 0 !important;
+  outline-offset: 4px;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.contact-social-links > .contact-direct:hover {
+  transform: translateX(3px);
+}
+html[data-theme="dark"] .contact-social-links > .contact-direct {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
