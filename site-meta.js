@@ -63,7 +63,8 @@
       const language = document.documentElement.lang || "bs";
       const compact = window.matchMedia("(max-width: 600px)").matches;
       const formatterSet = compact ? compactDateFormatters : dateFormatters;
-      dateLabel.textContent = (formatterSet[language] || formatterSet.bs).format(now);
+      const formattedDate = (formatterSet[language] || formatterSet.bs).format(now);
+      dateLabel.textContent = compact ? formattedDate.replace(/\s+/g, "") : formattedDate;
       dateLabel.dateTime = getTuzlaDateKey(now);
     }
     updateEventStatus(now);
