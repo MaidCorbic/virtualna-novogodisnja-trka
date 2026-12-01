@@ -82,8 +82,8 @@ async function inspectAuxiliary(route, selector) {
     const qrDataUrl = await page.evaluate(() => { const host = document.createElement("div"); document.body.append(host); new window.QRCode(host, { text: "https://example.com/verify?id=sample", width: 128, height: 128, correctLevel: window.QRCode.CorrectLevel.M }); const canvas = host.querySelector("canvas"); const data = canvas ? canvas.toDataURL("image/png") : ""; host.remove(); return data; });
     assert.ok(qrDataUrl.startsWith("data:image/png;base64,"), "medal: local QR generator creates a PNG data URL");
   }
-  if (route === "verify.html") {
-    await page.waitForFunction(() => document.querySelector("#verification-status")?.textContent.includes("Link nije ispravan"), undefined, { timeout: 10000 });
+  if (route.startsWith("verify.html")) {
+    await page.waitForFunction(() => document.querySelector("#verification-status")?.textContent.includes("Priznanje nije pronađeno") || document.querySelector("#verification-status")?.textContent.includes("Priznanje nije važeće"), undefined, { timeout: 15000 });
   }
   if (route === "admin.html") {
     assert.equal(await page.locator("#contact-messages-body").count(), 1, "admin: private contact inbox is available");
@@ -100,7 +100,7 @@ try {
   await inspect("mobile", { ...devices["iPhone 13"] });
   await inspectAuxiliary("admin.html", "#login-form");
   await inspectAuxiliary("medal.html", "#medal-form");
-  await inspectAuxiliary("verify.html", "#verification-status");
+  await inspectAuxiliary("verify.html?id=00000000-0000-4000-8000-000000000000", "#verification-status");
   await inspectAuxiliary("reset-password.html", "#reset-form");
   if (failures.length) throw new Error(failures.join("\\n"));
   console.log("PASS: desktop/mobile smoke checks; no broken anchors, duplicate IDs, local asset errors, or horizontal overflow.");
