@@ -1,4 +1,4 @@
-import { raceSupabase, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-client.js";
+import { raceSupabase, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-client.js?v=20261202-16";
 
 const $ = (selector) => document.querySelector(selector);
 
