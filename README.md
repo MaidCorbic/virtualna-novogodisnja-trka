@@ -154,6 +154,7 @@ Nove migracije:
 - `20261202001100_activity_search_localized_labels.sql`
 - `20261202001200_restrict_unused_public_participant_lists.sql`
 - `20261202001300_restrict_unused_public_stats_rpcs.sql`
+- `20261202001300_restrict_unused_public_stats_rpcs.sql`
 
 RPC funkcije su `SECURITY INVOKER`, provjeravaju `public.is_event_admin()` i imaju EXECUTE privilegiju samo za `authenticated`; dodani su indeksi za sortiranje, filtere i provjeru duplikata.
 
