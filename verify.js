@@ -1,4 +1,3 @@
-import { raceSupabase } from "./supabase-client.js";
 const panel = document.querySelector(".verification-panel");
 const mark = document.querySelector("#verification-mark");
 const title = document.querySelector("#verification-title");
@@ -7,6 +6,8 @@ const details = document.querySelector("#verification-details");
 const params = new URLSearchParams(location.search);
 const id = params.get("id") || "";
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const SUPABASE_URL = "https://cuuroeapokapqdxclxku.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_5n8by1Vhfq3kPkHxKbTDng_A4uxHQ6O";
 
 function addDetail(label, value) {
   const wrapper = document.createElement("div");
@@ -27,9 +28,18 @@ async function verify() {
     return;
   }
   try {
-    const { data, error } = await raceSupabase.rpc("get_public_finisher_card", { p_verification_id: id });
-    if (error) throw error;
-    const record = Array.isArray(data) ? data[0] : data;
+    const response = await fetch(SUPABASE_URL + "/rest/v1/rpc/get_public_finisher_card", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_PUBLISHABLE_KEY,
+        "Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY
+      },
+      body: JSON.stringify({ p_verification_id: id }),
+      cache: "no-store"
+    });
+    if (!response.ok) throw new Error("Public verification request failed.");
+    const record = await response.json();
     if (!record || record.valid !== true) {
       panel.classList.add("is-invalid");
       mark.textContent = "!";
