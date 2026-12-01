@@ -386,6 +386,58 @@ async function verifyAdministrator(user) {
   return true;
 }
 
+function showDashboardLoadError(error){setMessage(dashboardMessage,"Podaci nisu učitani: "+(error?.message||"greška u vezi"),"error");}
+function safeFilterText(value){return String(value||"").trim().replace(/[,%()]/g," ").replace(/\s+/g," ").slice(0,80);}
+function buildParticipantsQuery({withCount=false}={}){
+ let q=raceSupabase.from("participants").select("id,participant_code,full_name,email,city,country,club_name,age,gender,is_minor,guardian_name,guardian_email,registration_status,achievement_approved,created_at",{count:withCount?"exact":undefined});
+ const status=$("#participant-filter")?.value||"all",age=$("#participant-age-filter")?.value||"all",from=$("#participant-date-from")?.value||"",to=$("#participant-date-to")?.value||"",term=safeFilterText($("#participant-search")?.value);
+ if(status!=="all")q=q.eq("registration_status",status);
+ const ages={"18–24 godine":[18,24],"25–34 godine":[25,34],"35–44 godine":[35,44],"45–54 godine":[45,54],"55–64 godine":[55,64],"65+ godina":[65,130]};
+ if(ages[age])q=q.gte("age",ages[age][0]).lte("age",ages[age][1]);
+ if(from)q=q.gte("created_at",from+"T00:00:00+01:00");
+ if(to){const next=new Date(to+"T00:00:00Z");next.setUTCDate(next.getUTCDate()+1);q=q.lt("created_at",next.toISOString());}
+ if(term)q=q.or(["full_name","email","participant_code","city","country","club_name"].map(k=>k+".ilike.%"+term+"%").join(","));
+ return q.order("created_at",{ascending:false}).order("id",{ascending:false});
+}
+async function loadParticipantsPage(){
+ const start=participantPage*ADMIN_PAGE_SIZE;
+ const {data,error,count}=await buildParticipantsQuery({withCount:true}).range(start,start+ADMIN_PAGE_SIZE-1);
+ if(error)throw error;participants=data||[];participantTotal=count||0;
+ if(participants.length){
+  const {data:stats,error:statsError}=await raceSupabase.rpc("admin_participant_activity_stats",{p_participant_ids:participants.map(x=>x.id)});
+  if(statsError)throw statsError;const byId=new Map((stats||[]).map(x=>[x.participant_id,x]));
+  participants.forEach(x=>{const stat=byId.get(x.id)||{};x._activity_count=Number(stat.activity_count||0);x._approved_km=Number(stat.approved_km||0);});
+ }
+ renderParticipants();
+}
+async function loadActivitiesPage(){
+ const status=$("#activity-filter")?.value||"all",type=$("#activity-type-filter")?.value||"all",from=$("#activity-date-from")?.value||"",to=$("#activity-date-to")?.value||"",term=safeFilterText($("#activity-search")?.value);
+ const summaryResult=await raceSupabase.rpc("admin_activity_summary",{p_status:status,p_type:type,p_from:from||null,p_to:to||null});
+ if(summaryResult.error)throw summaryResult.error;activitySummary=summaryResult.data||{};
+ let q=raceSupabase.from("activity_submissions").select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,reviewed_at,created_at,participants!activity_submissions_participant_id_fkey(full_name,participant_code)",{count:"exact"});
+ if(status!=="all")q=q.eq("review_status",status);if(type!=="all")q=q.eq("activity_type",type);if(from)q=q.gte("activity_date",from);if(to)q=q.lte("activity_date",to);
+ if(term){
+  const {data:matched,error:matchError}=await raceSupabase.from("participants").select("id").or(["full_name","participant_code"].map(k=>k+".ilike.%"+term+"%").join(",")).limit(1000);
+  if(matchError)throw matchError;
+  const ids=(matched||[]).map(x=>x.id);
+  const ors=["participant_note.ilike.%"+term+"%","activity_type.ilike.%"+term+"%"];if(ids.length)ors.push("participant_id.in.("+ids.join(",")+")");
+  q=q.or(ors.join(","));
+ }
+ const {data,error,count}=await q.order("created_at",{ascending:false}).order("id",{ascending:false}).range(activityPage*ADMIN_PAGE_SIZE,(activityPage+1)*ADMIN_PAGE_SIZE-1);
+ if(error)throw error;activities=data||[];activityTotal=count||0;renderActivities();
+}
+async function loadContactPage(){
+ const status=$("#contact-status-filter")?.value||"all",term=safeFilterText($("#contact-message-search")?.value);
+ let q=raceSupabase.from("contact_messages").select("id,name,email,subject,message,category,problem_type,attachment_object_path,status,created_at",{count:"exact"});
+ if(status==="new")q=q.or("status.eq.new,status.is.null");else if(status!=="all")q=q.eq("status",status);
+ if(term)q=q.or(["name","email","subject","message","problem_type"].map(k=>k+".ilike.%"+term+"%").join(","));
+ const {data,error,count}=await q.order("created_at",{ascending:false}).order("id",{ascending:false}).range(contactPage*ADMIN_PAGE_SIZE,(contactPage+1)*ADMIN_PAGE_SIZE-1);
+ if(error)throw error;contactMessages=data||[];contactTotal=count||0;renderContactMessages();
+}
+async function loadDashboardSummary(){
+ const {data,error}=await raceSupabase.rpc("admin_dashboard_summary");if(error)throw error;dashboardSummary=data||{};
+}
+
 async function loadDashboard(){
  setMessage(dashboardMessage,"Učitavanje podataka…");
  const {data:summary,error:summaryError}=await raceSupabase.rpc("admin_dashboard_summary");if(summaryError)throw summaryError;dashboardSummary=summary||{};
@@ -473,115 +525,36 @@ function getFilteredParticipants() {
   });
 }
 
-function renderParticipants() {
-  const filteredRows=getFilteredParticipants(),totalRows=filteredRows.length;
-  participantPage=Math.min(participantPage,Math.max(0,Math.ceil(totalRows/ADMIN_PAGE_SIZE)-1));
-  const rows=filteredRows.slice(participantPage*ADMIN_PAGE_SIZE,(participantPage+1)*ADMIN_PAGE_SIZE);
-  renderPagination($("#participants-pagination"),totalRows,participantPage,ADMIN_PAGE_SIZE,next=>{participantPage=next;renderParticipants();});
-  const countNode = $("#participant-count");
-  if (countNode) countNode.textContent = totalRows === participants.length
-    ? participants.length + (participants.length === 1 ? " učesnik" : " učesnika")
-    : totalRows + " / " + participants.length + " učesnika";
-  const approvedDistanceByParticipant = new Map();
-  const approvedParticipantIds = new Set(
-    participants.filter((item) => item.registration_status === "approved").map((item) => item.id)
-  );
-  const activityCountByParticipant = new Map();
-  for (const activity of activities) {
-    activityCountByParticipant.set(
-      activity.participant_id,
-      (activityCountByParticipant.get(activity.participant_id) || 0) + 1
-    );
-    if (activity.review_status !== "approved" || !approvedParticipantIds.has(activity.participant_id)) continue;
-    approvedDistanceByParticipant.set(
-      activity.participant_id,
-      (approvedDistanceByParticipant.get(activity.participant_id) || 0) + Number(activity.distance_km || 0)
-    );
-  }
-  participantsBody.replaceChildren();
-  if (!rows.length) {
-    const tr = document.createElement("tr");
-    const td = cell("Nema učesnika koji odgovaraju odabranim kriterijima.", "empty-cell");
-    td.colSpan = 10;
-    tr.append(td);
-    participantsBody.append(tr);
-    return;
-  }
-
-  for (const participant of rows) {
-    const tr = document.createElement("tr");
-    const name = element("span", "primary-cell", participant.full_name);
-    const code = element("span", "secondary-cell", participant.participant_code);
-    name.append(code);
-    tr.append(cell(name));
-
-    const contact = document.createElement("div");
-    contact.append(
-      element("span", "primary-cell", participant.email),
-      element("span", "secondary-cell", participant.is_minor ? "Maloljetni učesnik" : "Punoljetni učesnik")
-    );
-    if (participant.is_minor && participant.guardian_name) {
-      contact.append(element("span", "secondary-cell", "Staratelj: " + participant.guardian_name));
-    }
-    contact.append(element("span", "secondary-cell", "Dob: " + (participant.age ?? "—") + " godina"));
-    tr.append(cell(contact));
-
-    tr.append(cell(genderLabels[participant.gender] || "Nije navedeno"));
-    const location = document.createElement("div");
-    location.append(
-      element("span", "primary-cell", countryFlag(participant.country)),
-      element("span", "secondary-cell", participant.city || "Mjesto nije navedeno")
-    );
-    tr.append(cell(location));
-    const ageCell = document.createElement("div");
-    ageCell.append(
-      element("span", "primary-cell", ageGroup(participant.age)),
-      element("span", "secondary-cell", participant.age ? participant.age + " navršenih godina" : "Dob nije navedena")
-    );
-    tr.append(cell(ageCell));
-    const clubCell = document.createElement("div");
-    const clubInput = element("input", "admin-club-input");
-    clubInput.type = "text";
-    clubInput.maxLength = 120;
-    clubInput.value = participant.club_name || "";
-    clubInput.placeholder = "Nije naveden";
-    clubInput.setAttribute("aria-label", "Sportski klub učesnika");
-    const clubSave = actionButton("Sačuvaj", "", () => saveParticipantClub(participant, clubInput, clubSave));
-    clubCell.append(clubInput, clubSave);
-    tr.append(cell(clubCell));
-    tr.append(cell(formatDate(participant.created_at, true)));
-    const approvedKm = approvedDistanceByParticipant.get(participant.id) || 0;
-    const participantActivityCount = activityCountByParticipant.get(participant.id) || 0;
-    const distanceCell = document.createElement("div");
-    distanceCell.append(
-      element("span", "primary-cell", new Intl.NumberFormat("bs-BA", { maximumFractionDigits: 2 }).format(approvedKm) + " / 4 km"),
-      element("span", "secondary-cell", approvedKm >= 4 ? (participant.achievement_approved ? "Cilj odobren · diploma dostupna" : "Minimum ostvaren · čeka odobrenje") : "Preostalo: " + new Intl.NumberFormat("bs-BA", { maximumFractionDigits: 2 }).format(Math.max(0, 4 - approvedKm)) + " km"),
-      element("span", "secondary-cell", participantActivityCount + (participantActivityCount === 1 ? " prijavljena aktivnost" : " prijavljenih aktivnosti"))
-    );
-    tr.append(cell(distanceCell));
-    tr.append(cell(statusPill(participant.registration_status)));
-
-    const actions = element("div", "row-actions");
-    if (participant.registration_status !== "approved") {
-      actions.append(actionButton("Odobri", "approve", () => updateParticipant(participant, "approved")));
-    }
-    if (participant.registration_status !== "rejected") {
-      actions.append(actionButton("Odbij", "reject", () => updateParticipant(participant, "rejected")));
-    }
-    if (participant.registration_status !== "pending") {
-      actions.append(actionButton("Vrati na čekanje", "", () => updateParticipant(participant, "pending")));
-    }
-    if (participant.registration_status === "approved" && approvedKm >= 4 && !participant.achievement_approved) {
-      actions.append(actionButton("Odobri cilj / diplomu", "approve", () => updateAchievement(participant, true)));
-    } else if (participant.achievement_approved) {
-      actions.append(actionButton("Poništi diplomu", "reject", () => updateAchievement(participant, false)));
-    }
-    actions.append(actionButton("Detalji", "secondary", () => openParticipantDetails(participant)));
-    actions.append(actionButton("Izbriši prijavu", "reject delete-participant", () => deleteParticipant(participant, participantActivityCount)));
-    tr.append(cell(actions));
-    setResponsiveCellLabels(tr, ["Učesnik", "Kontakt i dob", "Spol", "Lokacija", "Dobna grupa", "Sportski klub", "Datum prijave", "Kilometraža i diploma", "Status prijave", "Odluka i upravljanje"]);
-    participantsBody.append(tr);
-  }
+function renderParticipants(){
+ const rows=participants,totalRows=participantTotal;
+ participantPage=Math.min(participantPage,Math.max(0,Math.ceil(totalRows/ADMIN_PAGE_SIZE)-1));
+ renderPagination($("#participants-pagination"),totalRows,participantPage,ADMIN_PAGE_SIZE,next=>{participantPage=next;loadParticipantsPage().catch(showDashboardLoadError);});
+ const countNode=$("#participant-count");if(countNode)countNode.textContent=totalRows+(totalRows===1?" učesnik":" učesnika");
+ participantsBody.replaceChildren();
+ if(!rows.length){const tr=document.createElement("tr"),td=cell("Nema učesnika koji odgovaraju odabranim kriterijima.","empty-cell");td.colSpan=10;tr.append(td);participantsBody.append(tr);return;}
+ for(const p of rows){
+  const tr=document.createElement("tr"),name=element("span","primary-cell",p.full_name);name.append(element("span","secondary-cell",p.participant_code));tr.append(cell(name));
+  const contact=document.createElement("div");contact.append(element("span","primary-cell",p.email),element("span","secondary-cell",p.is_minor?"Maloljetni učesnik":"Punoljetni učesnik"));
+  if(p.is_minor&&p.guardian_name)contact.append(element("span","secondary-cell","Staratelj: "+p.guardian_name));contact.append(element("span","secondary-cell","Dob: "+(p.age??"—")+" godina"));tr.append(cell(contact));
+  tr.append(cell(genderLabels[p.gender]||"Nije navedeno"));
+  const location=document.createElement("div");location.append(element("span","primary-cell",countryFlag(p.country)),element("span","secondary-cell",p.city||"Mjesto nije navedeno"));tr.append(cell(location));
+  const ageCell=document.createElement("div");ageCell.append(element("span","primary-cell",ageGroup(p.age)),element("span","secondary-cell",p.age?p.age+" navršenih godina":"Dob nije navedena"));tr.append(cell(ageCell));
+  const clubCell=document.createElement("div"),clubInput=element("input","admin-club-input");clubInput.type="text";clubInput.maxLength=120;clubInput.value=p.club_name||"";clubInput.placeholder="Nije naveden";clubInput.setAttribute("aria-label","Sportski klub učesnika");
+  const clubSave=actionButton("Sačuvaj","",()=>saveParticipantClub(p,clubInput,clubSave));clubCell.append(clubInput,clubSave);tr.append(cell(clubCell),cell(formatDate(p.created_at,true)));
+  const km=Number(p._approved_km||0),activityCount=Number(p._activity_count||0),distance=document.createElement("div");
+  distance.append(element("span","primary-cell",new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(km)+" / 4 km"),
+   element("span","secondary-cell",km>=4?(p.achievement_approved?"Cilj odobren · diploma dostupna":"Minimum ostvaren · čeka odobrenje"):"Preostalo: "+new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(Math.max(0,4-km))+" km"),
+   element("span","secondary-cell",activityCount+(activityCount===1?" prijavljena aktivnost":" prijavljenih aktivnosti")));
+  tr.append(cell(distance),cell(statusPill(p.registration_status)));
+  const actions=element("div","row-actions");
+  if(p.registration_status!=="approved")actions.append(actionButton("Odobri","approve",()=>updateParticipant(p,"approved")));
+  if(p.registration_status!=="rejected")actions.append(actionButton("Odbij","reject",()=>updateParticipant(p,"rejected")));
+  if(p.registration_status!=="pending")actions.append(actionButton("Vrati na čekanje","",()=>updateParticipant(p,"pending")));
+  if(p.registration_status==="approved"&&km>=4&&!p.achievement_approved)actions.append(actionButton("Odobri cilj / diplomu","approve",()=>updateAchievement(p,true)));
+  else if(p.achievement_approved)actions.append(actionButton("Poništi diplomu","reject",()=>updateAchievement(p,false)));
+  actions.append(actionButton("Detalji","secondary",()=>openParticipantDetails(p)),actionButton("Izbriši prijavu","reject delete-participant",()=>deleteParticipant(p,activityCount)));
+  tr.append(cell(actions));setResponsiveCellLabels(tr,["Učesnik","Kontakt i dob","Spol","Lokacija","Dobna grupa","Sportski klub","Datum prijave","Kilometraža i diploma","Status prijave","Odluka i upravljanje"]);participantsBody.append(tr);
+ }
 }
 
 async function deleteParticipant(participant, linkedActivityCount) {
