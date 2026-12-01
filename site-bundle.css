@@ -13498,3 +13498,149 @@ html[data-palette="dark"] .winter-section-end::before {
 .register-section.participant-zone {
   padding-top:22px !important;
 }
+
+
+/* 1 Dec 2026 — clearer desktop challenge card and a useful live event-stage indicator. */
+@media (min-width: 1100px) {
+  .hero-challenge-carousel { width: min(100%, 480px); }
+  .challenge-info-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+    align-content: start;
+    gap: 0 18px;
+    padding: 27px 27px 23px !important;
+  }
+  .challenge-info-card::after { display: none !important; }
+  .challenge-info-card > .challenge-card-head,
+  .challenge-info-card > .challenge-card-season,
+  .challenge-info-card > .challenge-info-points,
+  .challenge-info-card > .challenge-info-link { grid-column: 1 / -1; }
+  .challenge-info-card .challenge-info-intro {
+    grid-column: 1;
+    align-self: center;
+    margin: 17px 0 7px;
+    padding: 17px 0 10px;
+  }
+  .challenge-info-card .challenge-info-intro h2 {
+    max-width: 280px;
+    font-size: clamp(25px, 2.1vw, 30px);
+  }
+  .challenge-info-card .challenge-info-intro p { max-width: 260px; font-size: 11px; }
+  .challenge-info-card .challenge-info-options {
+    grid-column: 2;
+    align-content: center;
+    align-self: center;
+    min-width: 0;
+    margin: 17px 0 7px;
+    gap: 8px;
+  }
+  .challenge-info-card .challenge-info-options span { padding: 7px 9px; font-size: 9px; }
+  .challenge-info-card .challenge-info-points {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 13px;
+  }
+  .challenge-info-card .challenge-info-points > div {
+    grid-template-columns: 1fr;
+    align-content: start;
+    align-items: start;
+    gap: 7px;
+    min-width: 0;
+    padding: 11px 10px;
+    border: 1px solid rgba(175,215,241,.16);
+    border-radius: 10px;
+    background: rgba(70,150,202,.08);
+  }
+  .challenge-info-card .challenge-info-points b { font-size: 9px; }
+  .challenge-info-card .challenge-info-points span { font-size: 9px; line-height: 1.45; }
+  .challenge-info-card .challenge-info-link { margin-top: 13px; }
+}
+
+.site-meta-bar .site-meta-inner {
+  display: grid !important;
+  grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1.15fr) auto !important;
+  align-items: center !important;
+  justify-content: stretch !important;
+  gap: 12px !important;
+  min-height: 42px !important;
+}
+.site-meta-bar .site-meta-clock { grid-column: 1 !important; justify-self: start !important; }
+.site-meta-bar .site-meta-weather { grid-column: 2 !important; justify-self: center !important; }
+.site-meta-bar .site-meta-countdown {
+  grid-column: 3 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: 8px;
+  min-width: 0;
+  color: #52677d;
+  font-size: 9px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.site-meta-countdown > span {
+  color: #8a98a9;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+.site-meta-countdown strong { color: #264b68; font-weight: 850; }
+.site-meta-bar .site-meta-status {
+  grid-column: 4 !important;
+  justify-self: end !important;
+}
+html[data-theme="dark"] .site-meta-countdown { color: #c5d5e5; }
+html[data-theme="dark"] .site-meta-countdown > span { color: #8fa5b9; }
+html[data-theme="dark"] .site-meta-countdown strong { color: #e3edf6; }
+
+@media (max-width: 600px) {
+  .site-meta-bar .site-meta-inner {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+    grid-template-rows: auto auto;
+    column-gap: 10px !important;
+    row-gap: 6px !important;
+    padding-block: 7px !important;
+  }
+  .site-meta-bar .site-meta-clock {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    justify-self: start !important;
+    width: auto !important;
+    min-width: 0 !important;
+    gap: 8px !important;
+    font-size: 9px !important;
+  }
+  .site-meta-bar .site-meta-weather {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+    text-align: right !important;
+    font-size: 9px !important;
+  }
+  .site-meta-bar .site-meta-countdown {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    justify-self: start !important;
+    min-width: 0;
+    font-size: 8px;
+  }
+  .site-meta-countdown > span { display: none; }
+  .site-meta-countdown strong { white-space: nowrap; }
+  .site-meta-bar .site-meta-status {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    justify-self: end !important;
+    font-size: 8px !important;
+    padding: 3px 7px !important;
+    min-height: 22px !important;
+    white-space: nowrap !important;
+  }
+}
+@media (max-width: 360px) {
+  .site-meta-bar .site-meta-inner { column-gap: 6px !important; }
+  .site-meta-bar .site-meta-clock { gap: 5px !important; font-size: 8px !important; }
+  .site-meta-bar .site-meta-weather { font-size: 8px !important; }
+  .site-meta-bar .site-meta-countdown { font-size: 7px !important; }
+  .site-meta-bar .site-meta-status { font-size: 7px !important; }
+}
+
