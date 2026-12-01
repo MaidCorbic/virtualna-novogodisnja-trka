@@ -97,7 +97,7 @@ async function inspect(label, contextOptions) {
     auroraLayerPresent: !!document.querySelector("#aurora-sky-layer"),
     sixStepCards: document.querySelectorAll("#ucesce .steps-grid-six .step-card").length,
     privacyDisclosures: document.querySelectorAll(".privacy-grid details.privacy-card").length,
-    privacyMobileCardHidden: (() => { const card = document.querySelector(".privacy-card-desktop-only"); return !card || window.innerWidth > 760 || getComputedStyle(card).display === "none"; })()
+    privacyMobileCardCollapsed: (() => { const card = document.querySelector(".privacy-card-desktop-only"); return !card || window.innerWidth > 760 || (card.getClientRects().length > 0 && !card.open); })()
   }));
   assert.ok(metrics.title.toLocaleLowerCase("bs").includes("virtualna novogodišnja trka"), `${label}: page title`);
   assert.deepEqual(metrics.missingAnchors, [], `${label}: broken in-page links`);
@@ -118,7 +118,7 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.auroraLayerPresent, true, `${label}: full-page night-sky layer is present`);
   assert.equal(metrics.sixStepCards, 6, `${label}: participant workflow contains six steps`);
   assert.equal(metrics.privacyDisclosures, 8, `${label}: all eight privacy sections are interactive disclosures`);
-  assert.equal(metrics.privacyMobileCardHidden, true, `${label}: desktop-only privacy disclosure is hidden on mobile`);
+  assert.equal(metrics.privacyMobileCardCollapsed, true, `${label}: mobile privacy disclosure is visible but initially collapsed`);
   if (label === "desktop") {
     await page.locator("#hero-challenge-open-info").click();
     await page.waitForTimeout(350);
