@@ -13644,3 +13644,21 @@ html[data-theme="dark"] .site-meta-countdown strong { color: #e3edf6; }
   .site-meta-bar .site-meta-status { font-size: 7px !important; }
 }
 
+
+
+/* Override earlier direct-child grid templates for the now four-item metadata rail. */
+.site-meta-bar > .site-meta-inner {
+  grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1.15fr) auto !important;
+  grid-template-rows: 1fr !important;
+  align-items: center !important;
+}
+.site-meta-bar .site-meta-clock {
+  align-self: center !important;
+  transform: none !important;
+}
+@media (max-width: 600px) {
+  .site-meta-bar > .site-meta-inner {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+    grid-template-rows: auto auto !important;
+  }
+}
