@@ -14896,3 +14896,82 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
     grid-column:1 / -1 !important;
   }
 }
+
+
+/* Final phone layout: remove secondary metadata and center the primary actions. */
+@media (max-width:760px) {
+  .site-meta-bar { display:none !important; }
+  .site-header { margin-top:0 !important; }
+  .hero-content {
+    width:min(100% - 32px, 620px) !important;
+    margin-inline:auto !important;
+    justify-items:center !important;
+    text-align:center !important;
+  }
+  .hero-copy { width:100%; max-width:620px; text-align:center !important; }
+  .hero-copy .eyebrow,
+  .hero-copy .location-tag {
+    justify-content:center !important;
+    margin-inline:auto !important;
+  }
+  .hero-copy h1,
+  .hero-copy .hero-lead { margin-inline:auto !important; text-align:center !important; }
+  .hero-actions {
+    width:100%;
+    justify-content:center !important;
+    align-items:center !important;
+  }
+  .hero-actions .button-register-open {
+    margin-inline:auto !important;
+    text-align:center !important;
+    justify-content:center !important;
+  }
+  .hero-challenge-carousel { width:100%; max-width:520px; margin-inline:auto !important; }
+  .hero-challenge-track { width:100%; }
+  .hero-event-card,
+  .challenge-info-card { text-align:left; }
+  .section-heading,
+  .participant-zone-heading,
+  .community-heading { text-align:center !important; margin-inline:auto !important; }
+  .section-heading p,
+  .community-heading p { margin-inline:auto !important; }
+  .contact-section {
+    grid-template-columns:minmax(0,1fr) !important;
+    justify-items:center !important;
+    text-align:center !important;
+  }
+  .contact-copy {
+    width:100%;
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    text-align:center !important;
+  }
+  .contact-copy > p { margin-inline:auto !important; text-align:center !important; }
+  .contact-copy > .contact-direct {
+    width:min(100%,370px) !important;
+    margin:20px auto 0 !important;
+    align-self:center !important;
+    justify-content:center !important;
+    text-align:center !important;
+  }
+  .contact-social-links {
+    width:min(100%,370px) !important;
+    margin:12px auto 0 !important;
+  }
+  .contact-social-links .contact-direct {
+    width:100% !important;
+    margin-inline:auto !important;
+    justify-content:center !important;
+  }
+  .contact-form-card { width:100%; max-width:620px; }
+  .contact-form-top { text-align:left; }
+}
+@media (max-width:430px) {
+  .hero-content { width:calc(100% - 28px) !important; }
+  .hero-copy h1 { max-width:100%; }
+  .hero-actions { gap:10px; }
+  .hero-actions .button { width:100%; max-width:360px; }
+  .contact-copy > .contact-direct,
+  .contact-social-links { max-width:100% !important; }
+}
