@@ -79,6 +79,8 @@ async function inspectAuxiliary(route, selector) {
     await page.waitForFunction(() => typeof window.QRCode === "function" && !!window.QRCode.CorrectLevel, undefined, { timeout: 15000 });
     assert.equal(await page.locator("#medal-qr-block").count(), 1, "medal: QR display area is available");
     assert.equal(await page.locator("#download-finisher-card").count(), 1, "medal: finisher card download is available");
+    const qrDataUrl = await page.evaluate(() => { const host = document.createElement("div"); document.body.append(host); new window.QRCode(host, { text: "https://example.com/verify?id=sample", width: 128, height: 128, correctLevel: window.QRCode.CorrectLevel.M }); const canvas = host.querySelector("canvas"); const data = canvas ? canvas.toDataURL("image/png") : ""; host.remove(); return data; });
+    assert.ok(qrDataUrl.startsWith("data:image/png;base64,"), "medal: local QR generator creates a PNG data URL");
   }
   if (route === "verify.html") {
     await page.waitForFunction(() => document.querySelector("#verification-status")?.textContent.includes("Link nije ispravan"), undefined, { timeout: 10000 });
