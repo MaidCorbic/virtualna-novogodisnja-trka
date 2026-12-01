@@ -411,20 +411,22 @@ async function loadParticipantsPage(){
  }
  renderParticipants();
 }
-async function loadActivitiesPage(){
+async function buildActivitiesQuery({withCount=false}={}){
  const status=$("#activity-filter")?.value||"all",type=$("#activity-type-filter")?.value||"all",from=$("#activity-date-from")?.value||"",to=$("#activity-date-to")?.value||"",term=safeFilterText($("#activity-search")?.value);
+ let q=raceSupabase.from("activity_submissions").select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,reviewed_at,created_at,participants!activity_submissions_participant_id_fkey(full_name,participant_code,country,city,club_name)",{count:withCount?"exact":undefined});
+ if(status!=="all")q=q.eq("review_status",status);if(type!=="all")q=q.eq("activity_type",type);if(from)q=q.gte("activity_date",from);if(to)q=q.lte("activity_date",to);
+ if(term){const {data:matched,error}=await raceSupabase.from("participants").select("id").or(["full_name","participant_code"].map(k=>k+".ilike.%"+term+"%").join(",")).limit(1000);if(error)throw error;const ids=(matched||[]).map(x=>x.id);const ors=["participant_note.ilike.%"+term+"%","activity_type.ilike.%"+term+"%"];if(ids.length)ors.push("participant_id.in.("+ids.join(",")+")");q=q.or(ors.join(","));}
+ return q.order("created_at",{ascending:false}).order("id",{ascending:false});
+}
+async function fetchQueryRows(query,pageSize=500){
+ const rows=[];for(let offset=0;;offset+=pageSize){const {data,error}=await query.range(offset,offset+pageSize-1);if(error)throw error;const page=data||[];rows.push(...page);if(page.length<pageSize)break;}return rows;
+}
+async function loadActivitiesPage(){
+ const status=$("#activity-filter")?.value||"all",type=$("#activity-type-filter")?.value||"all",from=$("#activity-date-from")?.value||"",to=$("#activity-date-to")?.value||"";
  const summaryResult=await raceSupabase.rpc("admin_activity_summary",{p_status:status,p_type:type,p_from:from||null,p_to:to||null});
  if(summaryResult.error)throw summaryResult.error;activitySummary=summaryResult.data||{};
- let q=raceSupabase.from("activity_submissions").select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,reviewed_at,created_at,participants!activity_submissions_participant_id_fkey(full_name,participant_code)",{count:"exact"});
- if(status!=="all")q=q.eq("review_status",status);if(type!=="all")q=q.eq("activity_type",type);if(from)q=q.gte("activity_date",from);if(to)q=q.lte("activity_date",to);
- if(term){
-  const {data:matched,error:matchError}=await raceSupabase.from("participants").select("id").or(["full_name","participant_code"].map(k=>k+".ilike.%"+term+"%").join(",")).limit(1000);
-  if(matchError)throw matchError;
-  const ids=(matched||[]).map(x=>x.id);
-  const ors=["participant_note.ilike.%"+term+"%","activity_type.ilike.%"+term+"%"];if(ids.length)ors.push("participant_id.in.("+ids.join(",")+")");
-  q=q.or(ors.join(","));
- }
- const {data,error,count}=await q.order("created_at",{ascending:false}).order("id",{ascending:false}).range(activityPage*ADMIN_PAGE_SIZE,(activityPage+1)*ADMIN_PAGE_SIZE-1);
+ const q=await buildActivitiesQuery({withCount:true});
+ const {data,error,count}=await q.range(activityPage*ADMIN_PAGE_SIZE,(activityPage+1)*ADMIN_PAGE_SIZE-1);
  if(error)throw error;activities=data||[];activityTotal=count||0;renderActivities();
 }
 async function loadContactPage(){
@@ -856,72 +858,24 @@ function renderContactMessages(){
  }
 }
 
-function exportParticipantsCsv() {
-  const filteredParticipants = getFilteredParticipants();
-  if (!filteredParticipants.length) {
-    setMessage(dashboardMessage, "Nema prijava koje odgovaraju odabranim filterima za izvoz.", "error");
-    return;
-  }
-  const headers = ["Kod učesnika","Ime i prezime","E-mail","Spol","Grad","Država","Dobna grupa","Godine","Sportski klub","Status prijave","Datum prijave"];
-  const rows = filteredParticipants.map((item) => [
-    item.participant_code, item.full_name, item.email, genderLabels[item.gender] || "Nije navedeno", item.city, item.country, ageGroup(item.age), item.age, item.club_name,
-    labels[item.registration_status] || item.registration_status, formatDate(item.created_at, true)
-  ]);
-  // Prevent spreadsheet formula injection from participant-controlled fields.
-  const quote = (value) => {
-    let safe = String(value ?? "");
-    if (/^[\s\u0000-\u001f]*[=+@-]/.test(safe)) safe = "'" + safe;
-    return '"' + safe.replaceAll('"', '""') + '"';
-  };
-  const csv = "\uFEFF" + [headers, ...rows].map((row) => row.map(quote).join(";")).join("\r\n");
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "virtualna-novogodisnja-trka-prijave-filtrirane.csv";
-  document.body.append(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
-  setMessage(dashboardMessage, "CSV filtriranog prikaza prijava je pripremljen za preuzimanje.", "success");
+async function exportParticipantsCsv(){
+ try{
+  const filtered=await fetchAllRows(()=>buildParticipantsQuery());
+  if(!filtered.length){setMessage(dashboardMessage,"Nema prijava koje odgovaraju odabranim filterima za izvoz.","error");return;}
+  const headers=["Kod učesnika","Ime i prezime","E-mail","Spol","Grad","Država","Dobna grupa","Godine","Sportski klub","Status prijave","Datum prijave"];
+  const rows=filtered.map(x=>[x.participant_code,x.full_name,x.email,genderLabels[x.gender]||"Nije navedeno",x.city,x.country,ageGroup(x.age),x.age,x.club_name,labels[x.registration_status]||x.registration_status,formatDate(x.created_at,true)]);
+  downloadCsv("virtualna-novogodisnja-trka-prijave-filtrirane.csv",[headers,...rows]);setMessage(dashboardMessage,"CSV filtriranih prijava je pripremljen ("+filtered.length+" zapisa).","success");
+ }catch(error){setMessage(dashboardMessage,"Izvoz prijava nije uspio: "+error.message,"error");}
 }
 
-
-function exportActivitiesCsv() {
-  const filteredActivities = getFilteredActivities();
-  if (!filteredActivities.length) {
-    setMessage(dashboardMessage, "Nema aktivnosti koje odgovaraju odabranim filterima za izvoz.", "error");
-    return;
-  }
-  const participantById = new Map(participants.map((item) => [item.id, item]));
-  const headers = ["Kod učesnika","Ime i prezime","Vrsta aktivnosti","Datum aktivnosti","Udaljenost (km)","Status provjere","Napomena učesnika","Napomena organizatora","Datum pregleda"];
-  const rows = filteredActivities.map((activity) => {
-    const participant = participantById.get(activity.participant_id);
-    return [
-      participant?.participant_code, participant?.full_name,
-      activityLabels[activity.activity_type] || activity.activity_type,
-      formatDate(activity.activity_date), activity.distance_km,
-      labels[activity.review_status] || activity.review_status,
-      activity.participant_note, activity.review_note,
-      formatDate(activity.reviewed_at, true)
-    ];
-  });
-  const csvCell = (value) => {
-    let safe = String(value ?? "");
-    if (/^[\s\u0000-\u001f]*[=+@-]/.test(safe)) safe = "'" + safe;
-    return '"' + safe.replaceAll('"', '""') + '"';
-  };
-  const csv = String.fromCharCode(0xfeff) + [headers, ...rows].map((row) => row.map(csvCell).join(";")).join(String.fromCharCode(13, 10));
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "virtualna-novogodisnja-trka-aktivnosti-filtrirane.csv";
-  document.body.append(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
-  setMessage(dashboardMessage, "CSV evidencija aktivnosti je pripremljena za preuzimanje.", "success");
+async function exportActivitiesCsv(){
+ try{
+  const filtered=await fetchQueryRows(await buildActivitiesQuery());
+  if(!filtered.length){setMessage(dashboardMessage,"Nema aktivnosti koje odgovaraju odabranim filterima za izvoz.","error");return;}
+  const headers=["Kod učesnika","Ime i prezime","Vrsta aktivnosti","Datum aktivnosti","Udaljenost (km)","Status provjere","Napomena učesnika","Napomena organizatora","Datum pregleda"];
+  const rows=filtered.map(x=>{const p=Array.isArray(x.participants)?x.participants[0]:x.participants;return[p?.participant_code,p?.full_name,activityLabels[x.activity_type]||x.activity_type,formatDate(x.activity_date),x.distance_km,labels[x.review_status]||x.review_status,x.participant_note,x.review_note,formatDate(x.reviewed_at,true)];});
+  downloadCsv("virtualna-novogodisnja-trka-aktivnosti-filtrirane.csv",[headers,...rows]);setMessage(dashboardMessage,"CSV filtriranih aktivnosti je pripremljen ("+filtered.length+" zapisa).","success");
+ }catch(error){setMessage(dashboardMessage,"Izvoz aktivnosti nije uspio: "+error.message,"error");}
 }
 
 $("#export-activities-button")?.addEventListener("click", exportActivitiesCsv);
@@ -1021,22 +975,26 @@ $("#system-health-refresh")?.addEventListener("click",loadSystemHealth);
 $("#participant-detail-close")?.addEventListener("click",()=>$("#participant-detail-dialog")?.close());
 $("#participant-detail-dialog")?.addEventListener("click",event=>{if(event.target===$("#participant-detail-dialog"))$("#participant-detail-dialog").close();});
 $("#print-pdf-report")?.addEventListener("click",()=>{const old=document.title;document.title="Izvjestaj-virtualna-novogodisnja-trka-2026-2027";window.print();window.setTimeout(()=>document.title=old,1000);});
-$("#export-full-report")?.addEventListener("click",()=>{
- const rows=[
- ["VRSTA ZAPISA","KOD UČESNIKA","IME I PREZIME","E-MAIL","DRŽAVA","GRAD","KLUB","STATUS","VRSTA AKTIVNOSTI","DATUM","KM","NAPOMENA"],
- ["SAŽETAK","","","","","","","","","","",""],
- ["Ukupno prijava",participants.length],["Odobrene prijave",participants.filter(x=>x.registration_status==="approved").length],
- ["Prijave na čekanju",participants.filter(x=>x.registration_status==="pending").length],["Ukupno aktivnosti",activities.length],
- ["Odobrene aktivnosti",activities.filter(x=>x.review_status==="approved").length],
- ["Odobreni kilometri",activities.filter(x=>x.review_status==="approved").reduce((sum,x)=>sum+Number(x.distance_km||0),0)],
- ["","","","","","","","","","","",""],["UČESNICI","","","","","","","","","","",""],
- ...participants.map(x=>["Učesnik",x.participant_code,x.full_name,x.email,x.country,x.city,x.club_name,labels[x.registration_status]||x.registration_status,"",formatDate(x.created_at,true),"",""]),
- ["","","","","","","","","","","",""],["AKTIVNOSTI","","","","","","","","","","",""],
- ...activities.map(x=>{const p=participants.find(y=>y.id===x.participant_id);return ["Aktivnost",p?.participant_code,p?.full_name,"",p?.country,p?.city,p?.club_name,labels[x.review_status]||x.review_status,activityLabels[x.activity_type]||x.activity_type,formatDate(x.activity_date),x.distance_km,x.review_note||x.participant_note||""];})
- ];
- downloadCsv("virtualna-novogodisnja-trka-zavrsni-izvjestaj.csv",rows);
- setMessage(dashboardMessage,"Završni izvještaj je pripremljen. Ne sadrži pristupne tokene.","success");
+$("#export-full-report")?.addEventListener("click",async()=>{
+ const button=$("#export-full-report");if(button)button.disabled=true;
+ try{
+  const [people,activityRows]=await Promise.all([
+   fetchAllRows(()=>raceSupabase.from("participants").select("id,participant_code,full_name,email,country,city,club_name,registration_status,created_at").order("created_at",{ascending:false})),
+   fetchAllRows(()=>raceSupabase.from("activity_submissions").select("id,participant_id,activity_type,distance_km,activity_date,review_status,review_note,participant_note,participants!activity_submissions_participant_id_fkey(participant_code,full_name,country,city,club_name)").order("created_at",{ascending:false}))
+  ]);
+  const peopleById=new Map(people.map(p=>[p.id,p]));
+  const rows=[["VRSTA ZAPISA","KOD UČESNIKA","IME I PREZIME","E-MAIL","DRŽAVA","GRAD","KLUB","STATUS","VRSTA AKTIVNOSTI","DATUM","KM","NAPOMENA"],
+   ["SAŽETAK"],["Ukupno prijava",dashboardSummary.participants_total||0],["Odobrene prijave",dashboardSummary.participants_approved||0],["Prijave na čekanju",dashboardSummary.participants_pending||0],["Ukupno aktivnosti",dashboardSummary.activities_total||0],["Odobrene aktivnosti",dashboardSummary.activities_approved||0],["Odobreni kilometri",dashboardSummary.approved_km||0],[""],["UČESNICI"],
+   ...people.map(x=>["Učesnik",x.participant_code,x.full_name,x.email,x.country,x.city,x.club_name,labels[x.registration_status]||x.registration_status,"",formatDate(x.created_at,true),"",""]),
+   [""],["AKTIVNOSTI"],
+   ...activityRows.map(x=>{const p=Array.isArray(x.participants)?x.participants[0]:x.participants||peopleById.get(x.participant_id);return["Aktivnost",p?.participant_code,p?.full_name,"",p?.country,p?.city,p?.club_name,labels[x.review_status]||x.review_status,activityLabels[x.activity_type]||x.activity_type,formatDate(x.activity_date),x.distance_km,x.review_note||x.participant_note||""];})
+  ];
+  downloadCsv("virtualna-novogodisnja-trka-zavrsni-izvjestaj.csv",rows);setMessage(dashboardMessage,"Završni izvještaj je pripremljen. "+people.length+" prijava i "+activityRows.length+" aktivnosti.","success");
+ }catch(error){setMessage(dashboardMessage,"Završni izvještaj nije pripremljen: "+error.message,"error");}
+ finally{if(button)button.disabled=false;}
 });
+
+
 
 const passwordInput = $("#admin-password");
 $("#toggle-password")?.addEventListener("click", () => {
