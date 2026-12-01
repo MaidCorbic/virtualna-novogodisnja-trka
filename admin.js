@@ -589,6 +589,7 @@ async function deleteParticipant(participant, linkedActivityCount) {
     return;
   }
 
+  await writeAuditLog("participant_delete","participant",participant.id,"Izbrisana prijava učesnika "+participant.participant_code,{participant_code:participant.participant_code,linked_activities:Number(data?.activities_deleted||0)});
   const storagePaths = [...new Set([
     ...(Array.isArray(data?.proof_paths) ? data.proof_paths : []),
     ...(Array.isArray(data?.photo_paths) ? data.photo_paths : [])
@@ -642,6 +643,7 @@ async function saveParticipantClub(participant, input, button) {
     return;
   }
   participant.club_name = clubName || null;
+  await writeAuditLog("participant_club_update","participant",participant.id,"Ažuriran sportski klub učesnika "+participant.participant_code,{participant_code:participant.participant_code,club_name:clubName||null});
   setMessage(dashboardMessage, "Podatak o klubu je ažuriran.", "success");
   renderStats();
 }
@@ -658,6 +660,7 @@ async function updateAchievement(participant, approved) {
     setMessage(dashboardMessage, "Odobrenje cilja nije sačuvano: " + error.message, "error");
     return;
   }
+  await writeAuditLog("achievement_update","participant",participant.id,(approved?"Odobrena diploma za ":"Poništena diploma za ")+participant.participant_code,{participant_code:participant.participant_code,approved});
   await loadDashboard();
 }
 
@@ -676,6 +679,7 @@ async function updateParticipant(participant, nextStatus) {
     buttons.forEach((button) => { button.disabled = false; });
     return;
   }
+  await writeAuditLog("participant_status","participant",participant.id,"Status prijave "+participant.participant_code+" promijenjen na "+nextStatus,{participant_code:participant.participant_code,status:nextStatus});
   await loadDashboard();
 }
 
@@ -791,6 +795,7 @@ async function reviewActivity(activity, nextStatus) {
     setMessage(dashboardMessage, "Promjena nije sačuvana: " + error.message, "error");
     return;
   }
+  await writeAuditLog("activity_review","activity",activity.id,"Aktivnost "+activity.distance_km+" km označena kao "+nextStatus,{status:nextStatus,distance_km:Number(activity.distance_km)});
   await loadDashboard();
 }
 
@@ -804,6 +809,7 @@ async function deleteContactMessage(item) {
     return;
   }
 
+  await writeAuditLog("message_delete","message",item.id,"Izbrisana kontakt-poruka: "+(item.subject||"bez naslova"),{category:item.category||"general"});
   let attachmentWarning = "";
   if (item.attachment_object_path) {
     try {
@@ -837,6 +843,7 @@ async function clearAllContactMessages() {
     const { error } = await raceSupabase.from("contact_messages").delete().not("id", "is", null);
     if (error) throw error;
     deleted = true;
+    await writeAuditLog("message_bulk_delete","message",null,"Obrisane sve kontakt-poruke iz evidencije",{deleted_count:(storedMessages||[]).length});
     contactMessages = [];
     renderContactMessages();
     renderStats();
@@ -935,6 +942,7 @@ function renderContactMessages() {
           .update({ status: nextStatus }).eq("id", item.id);
         if (error) throw error;
         item.status = nextStatus;
+        await writeAuditLog("message_status","message",item.id,"Status poruke promijenjen: "+(item.subject||"bez naslova")+" → "+nextStatus,{status:nextStatus});
         renderStats();
         setMessage(dashboardMessage, "Status kontakt-poruke je ažuriran.", "success");
       } catch (error) {
