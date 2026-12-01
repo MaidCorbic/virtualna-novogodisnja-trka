@@ -15599,3 +15599,175 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
     font-weight: 600 !important;
   }
 }
+
+
+/* 1 Dec 2026 — final mobile alignment and content polish. */
+@media (max-width:760px) {
+  /* Remove the decorative snowflake divider at the very bottom of the footer. */
+  .site-footer .winter-section-end,
+  .site-footer .footer-winter-snowline {
+    display:none !important;
+  }
+
+  /* Center the Instagram and Facebook cards and their labels. */
+  .contact-social-links {
+    width:min(100%,370px) !important;
+    max-width:370px !important;
+    margin:14px auto 0 !important;
+    justify-items:center !important;
+  }
+  .contact-social-links > .contact-direct {
+    width:100% !important;
+    max-width:370px !important;
+    min-height:72px !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    margin-inline:auto !important;
+    text-align:center !important;
+  }
+  .contact-social-links .contact-direct-copy {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:100% !important;
+    text-align:center !important;
+  }
+  .contact-social-links .contact-direct-copy small,
+  .contact-social-links .contact-direct-copy strong {
+    width:100% !important;
+    text-align:center !important;
+  }
+
+  /* Center the name field and its label in the technical-issue form. */
+  #issue-report-form .contact-fields-row .contact-field:first-child {
+    align-items:center !important;
+    text-align:center !important;
+  }
+  #issue-report-form .contact-fields-row .contact-field:first-child > span,
+  #issue-report-form .contact-fields-row .contact-field:first-child input {
+    width:100% !important;
+    text-align:center !important;
+  }
+
+  /* Make the community result cards a compact, aligned group. */
+  .event-results-section > .wrap {
+    width:calc(100% - 30px) !important;
+    max-width:560px !important;
+    margin-inline:auto !important;
+  }
+  .event-results-section .section-heading {
+    max-width:100% !important;
+    margin-inline:auto !important;
+    text-align:center !important;
+  }
+  .event-results-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:10px !important;
+    align-items:stretch !important;
+    justify-items:stretch !important;
+    margin:22px auto 16px !important;
+  }
+  .event-result-card {
+    width:100% !important;
+    min-width:0 !important;
+    min-height:124px !important;
+    padding:15px 11px !important;
+    display:flex !important;
+    align-items:center !important;
+    text-align:center !important;
+  }
+  .event-result-card-featured {
+    grid-column:1 / -1 !important;
+    min-height:138px !important;
+    align-items:center !important;
+    justify-content:center !important;
+    text-align:center !important;
+  }
+  .event-result-card:last-child:not(.event-result-card-featured) {
+    grid-column:1 / -1 !important;
+    width:calc(50% - 5px) !important;
+    justify-self:center !important;
+  }
+  .event-result-card > span,
+  .event-result-card > strong,
+  .event-result-card > small {
+    width:100% !important;
+    display:block !important;
+    text-align:center !important;
+  }
+  .event-result-card-featured span,
+  .event-result-card-featured strong,
+  .event-result-card-featured small {
+    text-align:center !important;
+  }
+  .club-statistics,
+  .public-leaderboard {
+    width:100% !important;
+    max-width:100% !important;
+    margin-inline:auto !important;
+    box-sizing:border-box !important;
+  }
+  .event-results-note {
+    width:100% !important;
+    text-align:center !important;
+  }
+
+  /* Keep the extended-period panel precisely centered within the hero card. */
+  .hero-event-card .challenge-late-period {
+    width:100% !important;
+    box-sizing:border-box !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    justify-items:center !important;
+    align-items:center !important;
+    gap:7px !important;
+    margin-inline:auto !important;
+    text-align:center !important;
+    padding:15px 14px !important;
+  }
+  .hero-event-card .challenge-late-period > span,
+  .hero-event-card .challenge-late-period > strong,
+  .hero-event-card .challenge-late-period > small {
+    grid-column:1 !important;
+    width:100% !important;
+    text-align:center !important;
+    white-space:normal !important;
+  }
+
+  /* Six award steps: larger, evenly sized and centered on mobile. */
+  .award-process {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:11px !important;
+    margin:22px 0 14px !important;
+  }
+  .award-process > div {
+    min-height:88px !important;
+    padding:15px 12px !important;
+    flex-direction:column !important;
+    justify-content:center !important;
+    align-items:center !important;
+    gap:9px !important;
+    text-align:center !important;
+    border-radius:15px !important;
+  }
+  .award-process > div > span {
+    width:31px !important;
+    height:31px !important;
+    flex-basis:31px !important;
+    font-size:10px !important;
+  }
+  .award-process > div > strong {
+    font-size:12px !important;
+    line-height:1.45 !important;
+    text-align:center !important;
+  }
+}
+@media (max-width:380px) {
+  .event-results-section > .wrap { width:calc(100% - 24px) !important; }
+  .event-results-grid { gap:8px !important; }
+  .event-result-card { padding:13px 9px !important; }
+  .award-process { gap:8px !important; }
+  .award-process > div { min-height:94px !important; padding:12px 9px !important; }
+  .award-process > div > strong { font-size:11px !important; }
+}
