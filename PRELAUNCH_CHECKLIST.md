@@ -181,3 +181,6 @@ Tek kada su sve stavke 1–5 potvrđene, organizator može zasebno odobriti prom
 - [x] Historija aktivnosti učesnika učitava se na zahtjev pri otvaranju profila.
 - [x] CSV i završni izvještaji preuzimaju sve filtrirane podatke tek na zahtjev.
 - [ ] Obaviti ručni test svih filtera, stranica, statusnih promjena i izvoza kroz prijavljeni administratorski račun na GitHub Pages.
+
+- [x] Pretraga aktivnosti prepoznaje i lokalizirane nazive vrsta aktivnosti.
+- [x] Uklonjen je redundantni indeks kontakt-poruka nakon provjere Performance Advisora.
