@@ -130,7 +130,7 @@ if (form) {
       if (record.achievement_approved === true && record.verification_id) {
         const diplomaLink = document.createElement("a");
         diplomaLink.className = "participant-diploma-link";
-        diplomaLink.href = "./medal.html";
+        diplomaLink.href = "./medal.html?code=" + encodeURIComponent(record.participant_code);
         diplomaLink.textContent = t("Otvori digitalnu finisher karticu i diplomu");
         result.append(diplomaLink);
       }
