@@ -48,7 +48,7 @@ Deno.serve(async (request: Request) => {
   if (request.headers.get("origin") !== allowedOrigin) return json({ error: "Origin not allowed." }, 403);
 
   let uploadedPath: string | null = null;
-  let client: ReturnType<typeof createClient> | null = null;
+  let client: any = null;
   try {
     const contentType = request.headers.get("content-type") || "";
     const isMultipart = contentType.toLowerCase().includes("multipart/form-data");
