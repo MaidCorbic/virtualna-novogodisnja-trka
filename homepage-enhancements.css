@@ -794,21 +794,21 @@ html[data-theme="dark"] #rokovi .date-row p,html[data-theme="dark"] #rokovi .dat
 html[data-theme="dark"] #rokovi .date-explainer{border-color:rgba(208,177,119,.2);background:linear-gradient(135deg,#1a2d42,#17283b);color:#c6d3e1}
 
 /* Six award steps: subtle, repeating focus passes through the sequence. */
-#ucesce .award-process{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
-#ucesce .award-process>div{position:relative;min-height:78px;overflow:hidden;padding:13px 14px!important;border:1px solid rgba(166,184,202,.52)!important;border-radius:14px!important;background:linear-gradient(145deg,#fff,#f5f8fb)!important;box-shadow:0 7px 20px rgba(15,43,70,.05);animation:awardStepCycle 12s ease-in-out infinite;animation-delay:calc(var(--step-order,0)*2s);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important}
-#ucesce .award-process>div:nth-child(1){--step-order:0}
-#ucesce .award-process>div:nth-child(2){--step-order:1}
-#ucesce .award-process>div:nth-child(3){--step-order:2}
-#ucesce .award-process>div:nth-child(4){--step-order:3}
-#ucesce .award-process>div:nth-child(5){--step-order:4}
-#ucesce .award-process>div:nth-child(6){--step-order:5}
-#ucesce .award-process>div>span{display:grid!important;flex:0 0 34px;width:34px;height:34px;place-items:center;border:1px solid rgba(185,148,80,.4);border-radius:50%;background:linear-gradient(145deg,#fbf4e4,#ebd8ae);color:#785b2e!important;font-size:10px!important;font-weight:900!important;font-variant-numeric:tabular-nums}
-#ucesce .award-process>div>strong{color:#29435c!important;font-size:12px!important;font-weight:800!important;line-height:1.45!important}
-#ucesce .award-process>div:hover{border-color:rgba(185,148,80,.65)!important;box-shadow:0 12px 28px rgba(15,43,70,.10);transform:translateY(-3px)}
+#nagrade .award-process{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+#nagrade .award-process>div{position:relative;min-height:78px;overflow:hidden;padding:13px 14px!important;border:1px solid rgba(166,184,202,.52)!important;border-radius:14px!important;background:linear-gradient(145deg,#fff,#f5f8fb)!important;box-shadow:0 7px 20px rgba(15,43,70,.05);animation:awardStepCycle 12s ease-in-out infinite;animation-delay:calc(var(--step-order,0)*2s);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important}
+#nagrade .award-process>div:nth-child(1){--step-order:0}
+#nagrade .award-process>div:nth-child(2){--step-order:1}
+#nagrade .award-process>div:nth-child(3){--step-order:2}
+#nagrade .award-process>div:nth-child(4){--step-order:3}
+#nagrade .award-process>div:nth-child(5){--step-order:4}
+#nagrade .award-process>div:nth-child(6){--step-order:5}
+#nagrade .award-process>div>span{display:grid!important;flex:0 0 34px;width:34px;height:34px;place-items:center;border:1px solid rgba(185,148,80,.4);border-radius:50%;background:linear-gradient(145deg,#fbf4e4,#ebd8ae);color:#785b2e!important;font-size:10px!important;font-weight:900!important;font-variant-numeric:tabular-nums}
+#nagrade .award-process>div>strong{color:#29435c!important;font-size:12px!important;font-weight:800!important;line-height:1.45!important}
+#nagrade .award-process>div:hover{border-color:rgba(185,148,80,.65)!important;box-shadow:0 12px 28px rgba(15,43,70,.10);transform:translateY(-3px)}
 @keyframes awardStepCycle{0%,12%{transform:translateY(-3px);border-color:rgba(184,145,73,.72);background:linear-gradient(145deg,#fffdf8,#f5ead1);box-shadow:0 13px 28px rgba(131,96,39,.12),0 0 0 3px rgba(208,177,119,.08)}17%,100%{transform:translateY(0);border-color:rgba(166,184,202,.52);background:linear-gradient(145deg,#fff,#f5f8fb);box-shadow:0 7px 20px rgba(15,43,70,.05)}}
-@media(max-width:760px){#ucesce .award-process{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}#ucesce .award-process>div{min-height:82px;padding:11px 10px!important;gap:8px}#ucesce .award-process>div>span{flex-basis:30px;width:30px;height:30px}#ucesce .award-process>div>strong{font-size:11px!important}}
-@media(max-width:390px){#ucesce .award-process{grid-template-columns:minmax(0,1fr)!important}}
-@media(prefers-reduced-motion:reduce){#rokovi .dates-stats-stack .dates-minimum.is-counted>strong,#ucesce .award-process>div{animation:none!important}}
+@media(max-width:760px){#nagrade .award-process{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}#nagrade .award-process>div{min-height:82px;padding:11px 10px!important;gap:8px}#nagrade .award-process>div>span{flex-basis:30px;width:30px;height:30px}#nagrade .award-process>div>strong{font-size:11px!important}}
+@media(max-width:390px){#nagrade .award-process{grid-template-columns:minmax(0,1fr)!important}}
+@media(prefers-reduced-motion:reduce){#rokovi .dates-stats-stack .dates-minimum.is-counted>strong,#nagrade .award-process>div{animation:none!important}}
 
 /* Light-theme leaderboard: high contrast, clear controls and readable rows. */
 html[data-theme="light"] .public-leaderboard{border-color:rgba(151,174,196,.48)!important;background:linear-gradient(145deg,#fff 0%,#f5f9fc 100%)!important;color:#1e344b!important;box-shadow:0 18px 44px rgba(19,47,74,.09)!important}
@@ -842,9 +842,9 @@ html[data-theme="light"] .finisher-wall-mark{color:#96703a!important}
 html[data-theme="light"] .finisher-wall-card strong{color:#203b55!important}
 html[data-theme="light"] .finisher-wall-card b{color:#9a7137!important}
 html[data-theme="light"] .finisher-wall-card small,html[data-theme="light"] .public-community-card .community-empty{color:#63778b!important}
-html[data-theme="dark"] #ucesce .award-process>div{border-color:rgba(150,176,200,.23)!important;background:linear-gradient(145deg,#1d334a,#172a3f)!important}
-html[data-theme="dark"] #ucesce .award-process>div>span{border-color:rgba(218,185,123,.32);background:linear-gradient(145deg,#463c2d,#3a3329);color:#f0d49a!important}
-html[data-theme="dark"] #ucesce .award-process>div>strong{color:#dce7f2!important}
+html[data-theme="dark"] #nagrade .award-process>div{border-color:rgba(150,176,200,.23)!important;background:linear-gradient(145deg,#1d334a,#172a3f)!important}
+html[data-theme="dark"] #nagrade .award-process>div>span{border-color:rgba(218,185,123,.32);background:linear-gradient(145deg,#463c2d,#3a3329);color:#f0d49a!important}
+html[data-theme="dark"] #nagrade .award-process>div>strong{color:#dce7f2!important}
 html[data-theme="dark"] #rokovi .date-row .date-type{color:#e0bd77!important}
 html[data-theme="dark"] #rokovi .date-row .date-path-chip{color:#e0bd77!important}
 @media(prefers-reduced-motion:reduce){#rokovi .date-row{transition:none!important}#rokovi .date-row:hover{transform:none!important}}
