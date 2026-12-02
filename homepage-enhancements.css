@@ -1884,3 +1884,126 @@ html[data-theme="dark"] #rokovi .date-row .date-path-chip{color:#e0bd77!importan
     justify-self:center !important;
   }
 }
+
+
+/* Volunteer section: clearer responsibilities and a polished blue call-to-action. */
+#volonteri .community-volunteer-copy > ul > li {
+  min-height:52px;
+  border-color:rgba(77,151,193,.25) !important;
+  background:linear-gradient(120deg,rgba(255,255,255,.96),rgba(240,248,253,.92)) !important;
+}
+#volonteri .community-volunteer-copy > ul > li::before {
+  background:linear-gradient(145deg,#e4f4fc,#cce8f6) !important;
+  color:#176b9c !important;
+}
+#volonteri .community-submit {
+  min-height:48px !important;
+  padding:12px 24px !important;
+  border:1px solid rgba(255,255,255,.55) !important;
+  border-radius:12px !important;
+  background:linear-gradient(135deg,#218fc4 0%,#176b9f 58%,#12547f 100%) !important;
+  color:#fff !important;
+  font-weight:850 !important;
+  letter-spacing:.025em;
+  box-shadow:0 9px 22px rgba(21,105,153,.22),inset 0 1px 0 rgba(255,255,255,.2) !important;
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease !important;
+}
+#volonteri .community-submit:hover {
+  filter:brightness(1.08);
+  transform:translateY(-2px);
+  box-shadow:0 13px 27px rgba(21,105,153,.3) !important;
+}
+#volonteri .community-submit:focus-visible {
+  outline:3px solid rgba(65,164,213,.45) !important;
+  outline-offset:3px;
+}
+html[data-theme="dark"] #volonteri .community-volunteer-copy > ul > li {
+  border-color:rgba(104,170,207,.25) !important;
+  background:linear-gradient(120deg,#172b40,#142438) !important;
+}
+html[data-theme="dark"] #volonteri .community-volunteer-copy > ul > li::before {
+  background:#203f57 !important;
+  color:#9bd8f5 !important;
+}
+
+/* Contact intro: the kicker shares the heading's left alignment; copy is emphasized. */
+#kontakt .contact-copy > .section-kicker,
+#kontakt .contact-copy > h2,
+#kontakt .contact-copy > p {
+  text-align:left !important;
+}
+#kontakt .contact-copy > p {
+  font-weight:750 !important;
+  line-height:1.8 !important;
+}
+
+/* Date timeline: center every label and description without merging the two pathway labels. */
+#rokovi .dates-intro,
+#rokovi .dates-intro > .section-kicker,
+#rokovi .dates-intro > h2,
+#rokovi .dates-intro > p {
+  width:100% !important;
+  max-width:none !important;
+  text-align:center !important;
+  justify-content:center !important;
+  margin-inline:auto !important;
+}
+#rokovi .dates-stats.dates-stats-stack {
+  margin-inline:auto !important;
+  text-align:center !important;
+}
+#rokovi .dates-stats-stack .dates-minimum {
+  justify-content:center !important;
+  justify-items:center !important;
+  text-align:center !important;
+}
+#rokovi .date-timeline {
+  width:100%;
+}
+#rokovi .date-row > div:not(.date-marker) {
+  justify-items:center !important;
+  text-align:center !important;
+}
+#rokovi .date-row .date-path-chip,
+#rokovi .date-row .date-type {
+  display:block !important;
+  width:100% !important;
+  margin:0 auto 5px !important;
+  text-align:center !important;
+  line-height:1.5 !important;
+}
+#rokovi .date-row .date-path-chip {
+  width:max-content !important;
+  max-width:100% !important;
+  margin-bottom:7px !important;
+}
+#rokovi .date-row h3,
+#rokovi .date-row p {
+  margin-inline:auto !important;
+  text-align:center !important;
+}
+
+/* Reduce off-screen rendering work; native lazy-loaded images remain deferred. */
+@supports (content-visibility:auto) {
+  #aktivnosti,
+  #ucesce,
+  #nagrade,
+  #rezultati,
+  #mapa-uspjeha,
+  #zid-finishera,
+  #pravila,
+  #volonteri,
+  #kontakt,
+  #privatnost {
+    content-visibility:auto;
+    contain-intrinsic-size:auto 850px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  #volonteri .community-submit {
+    transition:none !important;
+  }
+  #volonteri .community-submit:hover {
+    transform:none !important;
+  }
+}
