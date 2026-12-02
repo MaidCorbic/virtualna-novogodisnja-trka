@@ -15,6 +15,10 @@ async function inspect(label, contextOptions) {
   });
   await page.goto(base, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.waitForTimeout(1200);
+  if (label.startsWith("mobile")) {
+    const menuToggle = page.locator(".menu-toggle");
+    if (await menuToggle.isVisible() && await menuToggle.getAttribute("aria-expanded") !== "true") await menuToggle.click();
+  }
   const metrics = await page.evaluate(() => ({
     width: document.documentElement.clientWidth,
     scrollWidth: document.documentElement.scrollWidth,
@@ -145,7 +149,7 @@ async function inspect(label, contextOptions) {
   }
   if (label.startsWith("mobile")) {
     const menuToggle = page.locator(".menu-toggle");
-    if (await menuToggle.isVisible()) await menuToggle.click();
+    if (await menuToggle.isVisible() && await menuToggle.getAttribute("aria-expanded") !== "true") await menuToggle.click();
     await page.locator("#sky-toggle").waitFor({ state: "visible", timeout: 5000 });
     const navMetrics = await page.locator("#glavna-navigacija").evaluate(node => {
       const r = node.getBoundingClientRect();
