@@ -24,6 +24,8 @@ if (host) {
     if (target) target.textContent = format(goal);
     if (percent) percent.textContent = format(progress) + "%";
     if (fill) fill.style.width = progress + "%";
+    const track = host.querySelector(".community-goal-track");
+    if (track) track.setAttribute("aria-valuenow", String(Math.round(progress)));
     if (headline) headline.textContent = data.headline || "Zajedno do zajedničkog cilja";
     if (remaining) remaining.textContent = data.completed
       ? "Cilj je ostvaren! Svaki naredni kilometar je dodatni uspjeh zajednice."
