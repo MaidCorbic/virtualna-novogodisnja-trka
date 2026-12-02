@@ -666,6 +666,15 @@ async function runBulkActivityAction(action){
  try{const {data,error}=await raceSupabase.rpc("admin_bulk_update_activities",{p_activity_ids:ids,p_action:action,p_note:note,p_assignee:assignee});if(error)throw error;await writeAuditLog("activity_bulk_"+action,"activity",ids.join(","),"Grupna obrada aktivnosti",{ids,updated:data?.updated||0,note,assignee});selectedActivityIds.clear();setMessage(dashboardMessage,"Grupno obrađeno: "+(data?.updated||0)+" aktivnosti.","success");await loadActivitiesPage();await loadDashboardSummary();renderStats();}
  catch(error){setMessage(dashboardMessage,"Grupna radnja nije uspjela: "+error.message,"error");}finally{buttons.forEach(b=>b.disabled=false);renderActivitySelectionCount();}
 }
+async function loadActivitySlaMetrics(){
+ const summary=$("#activity-sla-summary"),body=$("#activity-sla-body");if(!summary||!body||!adminCan("activities.read"))return;
+ const {data,error}=await raceSupabase.rpc("admin_activity_sla_metrics");
+ if(error){summary.textContent="Podaci o rokovima nisu dostupni: "+error.message;return;}
+ const m=data||{};summary.textContent=Number(m.pending_over_24h||0)+" aktivnosti čekaju duže od 24 sata · "+Number(m.pending_over_48h||0)+" duže od 48 sati · prosječno vrijeme obrade: "+(m.average_review_hours==null?"—":Number(m.average_review_hours).toLocaleString("bs-BA")+" sati");
+ body.replaceChildren();const admins=new Map(assignableAdmins.map(x=>[x.user_id,x.email]));
+ for(const item of m.moderators||[]){const tr=document.createElement("tr");tr.append(cell(admins.get(item.moderator_id)||("Administrator · "+String(item.moderator_id||"").slice(0,8))),cell(item.reviewed_count),cell(item.average_hours==null?"—":Number(item.average_hours).toLocaleString("bs-BA")+" sati"));body.append(tr);}
+ if(!body.children.length){const tr=document.createElement("tr"),td=cell("Još nema završenih moderacija za obračun prosjeka.","empty-cell");td.colSpan=3;tr.append(td);body.append(tr);}
+}
 async function loadActivityRiskOverview(){
  const body=$("#activity-risk-body");if(!body||!adminCan("activities.read"))return;const {data,error}=await raceSupabase.rpc("admin_activity_risk_overview");
  if(error){body.replaceChildren();const tr=document.createElement("tr"),td=cell("Pregled upozorenja nije dostupan: "+error.message,"empty-cell");td.colSpan=7;tr.append(td);body.append(tr);return;}
@@ -744,7 +753,7 @@ $("#activity-detail-close")?.addEventListener("click",()=>$("#activity-detail-di
 $("#activity-appeals-filter")?.addEventListener("change",()=>loadActivityAppeals().catch(showDashboardLoadError));
 $("#activity-appeals-refresh")?.addEventListener("click",()=>loadActivityAppeals().catch(showDashboardLoadError));
 $("#activity-trends-refresh")?.addEventListener("click",()=>loadActivityTrends().catch(showDashboardLoadError));
-$("#activity-risk-refresh")?.addEventListener("click",()=>loadActivityRiskOverview().catch(showDashboardLoadError));
+$("#activity-risk-refresh")?.addEventListener("click",()=>loadActivityRiskOverview().catch(showDashboardLoadError));$("#activity-sla-refresh")?.addEventListener("click",()=>loadActivitySlaMetrics().catch(showDashboardLoadError));
 $("#activity-select-page")?.addEventListener("change",event=>{for(const activity of activities){if(event.target.checked)selectedActivityIds.add(activity.id);else selectedActivityIds.delete(activity.id);}renderActivities();});
 $("#activity-bulk-approve")?.addEventListener("click",()=>runBulkActivityAction("approve"));$("#activity-bulk-reject")?.addEventListener("click",()=>runBulkActivityAction("reject"));$("#activity-bulk-assign")?.addEventListener("click",()=>runBulkActivityAction("assign"));$("#activity-bulk-clear")?.addEventListener("click",()=>{selectedActivityIds.clear();renderActivities();});
 
@@ -754,7 +763,7 @@ async function loadDashboard(){
  participantPage=0;activityPage=0;contactPage=0;
  await Promise.all([loadParticipantsPage(),loadActivitiesPage(),loadContactPage()]);
  await Promise.all([loadActivityAppeals(),loadActivityTrends()]);
- renderStats();await Promise.all([loadAuditLog(),loadChecklist(),loadAdminOperations(),loadAssignableAdmins(),loadAdminRoleCenter(),loadAdvancedAnalytics(),loadAdminEnhancements(),loadActivityRiskOverview()]);await loadWorkQueue();const bulkAssignee=$("#activity-bulk-assignee");if(bulkAssignee){bulkAssignee.replaceChildren(new Option("Odaberi moderatora…",""));for(const admin of assignableAdmins)bulkAssignee.add(new Option(admin.email,admin.user_id));bulkAssignee.disabled=!adminCan("is_super_admin");}
+ renderStats();await Promise.all([loadAuditLog(),loadChecklist(),loadAdminOperations(),loadAssignableAdmins(),loadAdminRoleCenter(),loadAdvancedAnalytics(),loadAdminEnhancements(),loadActivityRiskOverview()]);await loadWorkQueue();const bulkAssignee=$("#activity-bulk-assignee");if(bulkAssignee){bulkAssignee.replaceChildren(new Option("Odaberi moderatora…",""));for(const admin of assignableAdmins)bulkAssignee.add(new Option(admin.email,admin.user_id));bulkAssignee.disabled=!adminCan("is_super_admin");}await loadActivitySlaMetrics();
  const refreshedAt=$("#admin-last-updated");if(refreshedAt)refreshedAt.textContent="Podaci osvježeni: "+formatDate(new Date().toISOString(),true);
  setMessage(dashboardMessage,"Podaci su uspješno učitani.","success");
 }
