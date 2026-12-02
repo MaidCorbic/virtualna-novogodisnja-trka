@@ -1819,3 +1819,31 @@ html[data-theme="dark"] #rokovi .date-row .date-path-chip{color:#e0bd77!importan
   }
 }
 
+/* Desktop button widths: fit the label instead of stretching across the card. */
+@media (min-width:761px) {
+  #glavni-sadrzaj a.button,
+  #glavni-sadrzaj button.button,
+  #glavni-sadrzaj .registration-submit,
+  #glavni-sadrzaj .contact-submit,
+  #glavni-sadrzaj .community-submit,
+  #glavni-sadrzaj .button-register-compact {
+    display:inline-flex !important;
+    width:fit-content !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    flex:0 1 auto !important;
+    align-self:flex-start !important;
+    justify-self:start !important;
+    white-space:normal !important;
+  }
+  #glavni-sadrzaj .event-results-action,
+  #glavni-sadrzaj .hero-actions {
+    justify-items:start !important;
+  }
+  #glavni-sadrzaj .registration-submit,
+  #glavni-sadrzaj .contact-submit,
+  #glavni-sadrzaj .community-submit {
+    padding-inline:18px !important;
+  }
+}
+
