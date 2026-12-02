@@ -155,8 +155,12 @@ async function inspect(label, contextOptions) {
   if (label.startsWith("mobile")) {
     const menuToggle = page.locator(".menu-toggle");
     if (await menuToggle.isVisible() && await menuToggle.getAttribute("aria-expanded") !== "true") await menuToggle.click();
-    await page.locator("#sky-toggle").waitFor({ state: "visible", timeout: 5000 });
-    const skyHitTarget = await page.locator("#sky-toggle").evaluate(node => {
+    const skyToggle = page.locator("#sky-toggle");
+    await skyToggle.waitFor({ state: "visible", timeout: 5000 });
+    // The mobile drawer is intentionally scrollable; bring lower settings
+    // controls into its visible scrollport before checking the actual hit target.
+    await skyToggle.scrollIntoViewIfNeeded();
+    const skyHitTarget = await skyToggle.evaluate(node => {
       const r = node.getBoundingClientRect();
       const x = r.left + r.width / 2;
       const y = r.top + r.height / 2;
