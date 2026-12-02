@@ -70,3 +70,49 @@
     box-sizing:border-box;
   }
 }
+
+
+/* Mobile navigation hit-target isolation: keep display controls above the Admin row. */
+@media(max-width:760px){
+  #glavna-navigacija .nav-group-settings{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    align-items:start !important;
+    min-width:0 !important;
+    width:100% !important;
+  }
+  #glavna-navigacija .nav-group-settings > .nav-tools{
+    position:relative !important;
+    isolation:isolate !important;
+    z-index:2 !important;
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    align-items:stretch !important;
+    width:100% !important;
+    min-width:0 !important;
+  }
+  #glavna-navigacija .nav-group-settings > .nav-tools > button{
+    position:relative !important;
+    z-index:3 !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    width:100% !important;
+    box-sizing:border-box !important;
+  }
+  #glavna-navigacija .nav-group-settings > .nav-tools > .language-picker{
+    grid-column:1 / -1 !important;
+    min-width:0 !important;
+  }
+  #glavna-navigacija .nav-group-settings > .nav-admin{
+    position:relative !important;
+    z-index:1 !important;
+    grid-column:1 / -1 !important;
+    justify-self:stretch !important;
+    align-self:stretch !important;
+    width:100% !important;
+    min-width:0 !important;
+    min-height:46px !important;
+    margin:8px 0 4px !important;
+    box-sizing:border-box !important;
+  }
+}
