@@ -16256,7 +16256,7 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
 .participant-profile-editor>p{margin:0}
 .participant-profile-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .participant-profile-form .registration-field{display:grid;gap:6px}
-.participant-profile-form .registration-field input{width:100%;min-height:43px;padding:10px 12px;border:1px solid rgba(62,116,166,.3);border-radius:9px;background:#fff;color:#19344c;font:500 14px inherit}
+.participant-profile-form .registration-field input{width:100%;min-height:43px;padding:10px 12px;border:1px solid rgba(62,116,166,.3);border-radius:9px;background:#fff;color:#19344c;font-family:inherit;font-size:14px;font-weight:500}
 .participant-profile-form .registration-check{grid-column:1/-1}
 .participant-profile-form .registration-submit{grid-column:1/-1;justify-self:start}
 .participant-profile-form .registration-form-status{grid-column:1/-1;margin:0}
