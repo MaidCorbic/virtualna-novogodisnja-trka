@@ -41,6 +41,14 @@ async function inspect(label, contextOptions) {
     width: document.documentElement.clientWidth,
     scrollWidth: document.documentElement.scrollWidth,
     title: document.title,
+    desktopNavigationDetails: (() => {
+      if (window.innerWidth <= 760) return { mobile: true };
+      const nav = document.querySelector("#glavna-navigacija");
+      const header = document.querySelector(".site-header");
+      const groups = [...document.querySelectorAll("#glavna-navigacija > .nav-mobile-group")];
+      const rect = node => { const r=node.getBoundingClientRect(); const s=getComputedStyle(node); return {display:s.display,left:Math.round(r.left),right:Math.round(r.right),top:Math.round(r.top),bottom:Math.round(r.bottom),width:Math.round(r.width),gridColumn:s.gridColumn}; };
+      return { viewport:window.innerWidth, nav:nav?{...rect(nav),clientWidth:nav.clientWidth,scrollWidth:nav.scrollWidth}:null, header:header?{...rect(header),clientWidth:header.clientWidth,scrollWidth:header.scrollWidth}:null, groups:groups.map(rect) };
+    })(),
     desktopNavigationHealthy: (() => {
       if (window.innerWidth <= 760) return true;
       const nav = document.querySelector("#glavna-navigacija");
@@ -158,7 +166,7 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.eventStatus, "open", `${label}: header reports registrations are open`);
   assert.ok(metrics.eventCountdownPresent, `${label}: event stage/countdown is shown`);
   assert.equal(metrics.challengeDesktopLayout, true, `${label}: desktop challenge card uses the structured grid layout`);
-  assert.equal(metrics.desktopNavigationHealthy, true, `${label}: desktop navigation groups are aligned without overflow or overlap`);
+  assert.equal(metrics.desktopNavigationHealthy, true, `${label}: desktop navigation groups are aligned without overflow or overlap: ${JSON.stringify(metrics.desktopNavigationDetails)}`);
   assert.equal(metrics.clockDateInline, true, `${label}: clock and date share one baseline`);
   assert.equal(metrics.metadataAligned, true, `${label}: header metadata follows the responsive alignment`);
   assert.equal(metrics.compactMobileDate, true, `${label}: secondary clock/weather metadata is hidden on mobile`);
