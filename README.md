@@ -185,4 +185,4 @@ Javni agregatni RPC endpointi koji nisu pozivani iz trenutnog repozitorija (klub
 - Javni završni izvještaj se automatski otključava nakon 15.01.2027. i može se preuzeti kao CSV. Administratorski panel već sadrži detaljnije analitike i izvoz izvještaja.
 - Javne RPC funkcije vraćaju samo agregate ili pseudonimizovane/izričito odobrene prikaze; privatni profili i aktivnosti ostaju token-zaštićeni.
 
-Nova migracija: `supabase/migrations/20261202095700_public_community_views_and_calendar.sql` i `supabase/migrations/20261202100042_ranking_modes_and_calendar_index_cleanup.sql` i `supabase/migrations/20261202100341_privacy_harden_legacy_leaderboard_and_calendar_policies.sql`. Primijenjene je na povezanu Supabase bazu.
+Nova migracija: `supabase/migrations/20261202095700_public_community_views_and_calendar.sql` i `supabase/migrations/20261202100042_ranking_modes_and_calendar_index_cleanup.sql` i `supabase/migrations/20261202100341_privacy_harden_legacy_leaderboard_and_calendar_policies.sql` i `supabase/migrations/20261202100657_server_gate_final_event_report.sql`. Primijenjene je na povezanu Supabase bazu.
