@@ -338,3 +338,173 @@
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
+
+
+/* Desktop information rail: keep clock, weather, event phase and signup status
+   on one readable baseline. Phone styles remain owned by the existing mobile CSS. */
+@media (min-width: 761px) {
+  .site-meta-bar {
+    min-height: 46px !important;
+    background: #f4f7fb !important;
+    border-bottom: 1px solid #dce5ef !important;
+  }
+
+  .site-meta-bar > .site-meta-inner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, .72fr) minmax(0, 1.2fr) max-content !important;
+    grid-template-rows: minmax(42px, auto) !important;
+    align-items: center !important;
+    justify-content: stretch !important;
+    column-gap: clamp(10px, 1.25vw, 18px) !important;
+    row-gap: 0 !important;
+    min-height: 46px !important;
+    padding-block: 2px !important;
+    box-sizing: border-box !important;
+  }
+
+  .site-meta-bar .site-meta-clock {
+    grid-column: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-self: start !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+    min-width: 0 !important;
+    min-height: 36px !important;
+    color: #334b64 !important;
+    font-size: 11px !important;
+    font-weight: 750 !important;
+    letter-spacing: .015em !important;
+    white-space: nowrap !important;
+  }
+
+  .site-meta-bar .site-meta-clock time,
+  .site-meta-bar .site-meta-clock .site-meta-date {
+    color: #334b64 !important;
+    font-size: 11px !important;
+    font-weight: 750 !important;
+    letter-spacing: .015em !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+
+  .site-meta-bar .site-meta-weather {
+    grid-column: 2 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-self: center !important;
+    min-width: 0 !important;
+    min-height: 36px !important;
+    color: #334b64 !important;
+    font-size: 11px !important;
+    font-weight: 750 !important;
+    letter-spacing: .015em !important;
+    white-space: nowrap !important;
+  }
+
+  .site-meta-bar .site-meta-countdown {
+    grid-column: 3 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-self: center !important;
+    gap: 9px !important;
+    min-width: 0 !important;
+    min-height: 36px !important;
+    color: #334b64 !important;
+    font-size: 10px !important;
+    font-weight: 650 !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+  }
+
+  .site-meta-bar .site-meta-countdown > span {
+    color: #657a91 !important;
+    font-size: 9px !important;
+    font-weight: 850 !important;
+    letter-spacing: .1em !important;
+    white-space: nowrap !important;
+  }
+
+  .site-meta-bar .site-meta-countdown strong {
+    color: #173653 !important;
+    font-size: 11px !important;
+    font-weight: 850 !important;
+    white-space: nowrap !important;
+  }
+
+  .site-meta-bar .site-meta-status {
+    grid-column: 4 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-self: end !important;
+    min-height: 30px !important;
+    margin: 0 !important;
+    padding: 5px 12px !important;
+    border: 1px solid #b9e3cc !important;
+    border-radius: 999px !important;
+    background: #e8f7ef !important;
+    color: #17623b !important;
+    font-size: 10px !important;
+    font-weight: 850 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+
+  .site-meta-bar .site-meta-status::before {
+    flex: 0 0 7px !important;
+    margin-right: 7px !important;
+  }
+
+  html[data-theme="dark"] .site-meta-bar {
+    background: #101f32 !important;
+    border-bottom-color: #34465b !important;
+  }
+
+  html[data-theme="dark"] .site-meta-bar .site-meta-clock,
+  html[data-theme="dark"] .site-meta-bar .site-meta-clock time,
+  html[data-theme="dark"] .site-meta-bar .site-meta-clock .site-meta-date,
+  html[data-theme="dark"] .site-meta-bar .site-meta-weather,
+  html[data-theme="dark"] .site-meta-bar .site-meta-countdown,
+  html[data-theme="dark"] .site-meta-bar .site-meta-countdown strong {
+    color: #e0eaf5 !important;
+  }
+
+  html[data-theme="dark"] .site-meta-bar .site-meta-countdown > span {
+    color: #a9bdd1 !important;
+  }
+
+  html[data-theme="dark"] .site-meta-bar .site-meta-status {
+    border-color: #286b4a !important;
+    background: #123c2b !important;
+    color: #a8edc5 !important;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1099px) {
+  .site-meta-bar > .site-meta-inner {
+    column-gap: 8px !important;
+  }
+
+  .site-meta-bar .site-meta-clock,
+  .site-meta-bar .site-meta-clock time,
+  .site-meta-bar .site-meta-clock .site-meta-date,
+  .site-meta-bar .site-meta-weather,
+  .site-meta-bar .site-meta-countdown strong {
+    font-size: 10px !important;
+  }
+
+  .site-meta-bar .site-meta-countdown {
+    gap: 6px !important;
+    font-size: 9px !important;
+  }
+
+  .site-meta-bar .site-meta-countdown > span {
+    font-size: 8px !important;
+  }
+
+  .site-meta-bar .site-meta-status {
+    min-height: 28px !important;
+    padding-inline: 9px !important;
+    font-size: 9px !important;
+  }
+}
