@@ -597,7 +597,7 @@ async function loadPublicNoticeCenter(){
  if(superError||isSuper!==true){section.hidden=true;return;}
  section.hidden=false;
  const {data,error}=await raceSupabase.from("event_public_notices").select("id,title,message,notice_type,is_active,starts_at,ends_at,created_at").order("created_at",{ascending:false}).limit(30);
- if(error){body.replaceChildren();const tr=document.createElement("tr"),td=cell("Javne objave nisu dostupne: "+error.message,"empty-cell");td.colSpan=6;tr.append(tr.appendChild(td));body.append(tr);return;}
+ if(error){body.replaceChildren();const tr=document.createElement("tr"),td=cell("Javne objave nisu dostupne: "+error.message,"empty-cell");td.colSpan=6;tr.append(td);body.append(tr);return;}
  publicNoticeRows=data||[];body.replaceChildren();
  if(!publicNoticeRows.length){const tr=document.createElement("tr"),td=cell("Još nema objava organizatora.","empty-cell");td.colSpan=6;tr.append(td);body.append(tr);return;}
  for(const item of publicNoticeRows){
@@ -607,17 +607,17 @@ async function loadPublicNoticeCenter(){
   const toggle=actionButton(item.is_active?"Isključi":"Aktiviraj",item.is_active?"reject":"approve",async()=>{
    toggle.disabled=true;
    const {error:updateError}=await raceSupabase.from("event_public_notices").update({is_active:!item.is_active,updated_at:new Date().toISOString()}).eq("id",item.id);
-   if(updateError){setMessage($("#public-notice-message"),"Status objave nije promijenjen: "+updateError.message,"error");toggle.disabled=false;return;}
+   if(updateError){setMessage($("#public-notice-status"),"Status objave nije promijenjen: "+updateError.message,"error");toggle.disabled=false;return;}
    await writeAuditLog("public_notice_status","event_notice",item.id,(item.is_active?"Isključena":"Aktivirana")+" javna objava",{title:item.title});
-   await loadPublicNoticeCenter();setMessage($("#public-notice-message"),"Status javne objave je ažuriran.","success");
+   await loadPublicNoticeCenter();setMessage($("#public-notice-status"),"Status javne objave je ažuriran.","success");
   });
   const remove=actionButton("Obriši","reject",async()=>{
    if(!window.confirm("Trajno obrisati javnu objavu „"+item.title+"“?"))return;
    remove.disabled=true;
    const {error:deleteError}=await raceSupabase.from("event_public_notices").delete().eq("id",item.id);
-   if(deleteError){setMessage($("#public-notice-message"),"Objava nije obrisana: "+deleteError.message,"error");remove.disabled=false;return;}
+   if(deleteError){setMessage($("#public-notice-status"),"Objava nije obrisana: "+deleteError.message,"error");remove.disabled=false;return;}
    await writeAuditLog("public_notice_deleted","event_notice",item.id,"Obrisana javna objava",{title:item.title});
-   await loadPublicNoticeCenter();setMessage($("#public-notice-message"),"Javna objava je obrisana.","success");
+   await loadPublicNoticeCenter();setMessage($("#public-notice-status"),"Javna objava je obrisana.","success");
   });
   const actions=element("div","row-actions");actions.append(toggle,remove);
   tr.append(cell(copy),cell(noticeTypeLabels[item.notice_type]||item.notice_type),cell(formatDate(item.starts_at,true)),cell(item.ends_at?formatDate(item.ends_at,true):"Bez roka"),cell(status),cell(actions));body.append(tr);
@@ -625,18 +625,18 @@ async function loadPublicNoticeCenter(){
 }
 $("#public-notice-form")?.addEventListener("submit",async event=>{
  event.preventDefault();const form=$("#public-notice-form"),button=$("#public-notice-submit");if(button.disabled)return;
- const title=$("#public-notice-title").value.trim(),message=$("#public-notice-message").value.trim();
+ const title=$("#public-notice-title").value.trim(),message=$("#public-notice-status").value.trim();
  const startValue=$("#public-notice-start").value,endValue=$("#public-notice-end").value;
  const startsAt=startValue?new Date(startValue).toISOString():new Date().toISOString(),endsAt=endValue?new Date(endValue).toISOString():null;
- if(endsAt&&new Date(endsAt)<=new Date(startsAt)){setMessage($("#public-notice-message"),"Kraj prikazivanja mora biti nakon početka.","error");return;}
+ if(endsAt&&new Date(endsAt)<=new Date(startsAt)){setMessage($("#public-notice-status"),"Kraj prikazivanja mora biti nakon početka.","error");return;}
  button.disabled=true;button.textContent="Objavljivanje…";
  try{
   const {data:isSuper,error:superError}=await raceSupabase.rpc("is_event_super_admin");if(superError||isSuper!==true)throw new Error("Samo glavni administrator može objavljivati javne obavijesti.");
   const payload={title,message,notice_type:$("#public-notice-type").value,is_active:$("#public-notice-active").checked,starts_at:startsAt,ends_at:endsAt};
   const {data,error}=await raceSupabase.from("event_public_notices").insert(payload).select("id").single();if(error)throw error;
   await writeAuditLog("public_notice_created","event_notice",data?.id,"Objavljena javna obavijest",{title,notice_type:payload.notice_type,is_active:payload.is_active,starts_at:startsAt,ends_at:endsAt});
-  form.reset();$("#public-notice-active").checked=true;setMessage($("#public-notice-message"),"Objava je sačuvana. Prikazat će se na početnoj stranici u odabranom periodu.","success");await loadPublicNoticeCenter();
- }catch(error){setMessage($("#public-notice-message"),"Objava nije sačuvana: "+(error?.message||"greška u vezi"),"error");}
+  form.reset();$("#public-notice-active").checked=true;setMessage($("#public-notice-status"),"Objava je sačuvana. Prikazat će se na početnoj stranici u odabranom periodu.","success");await loadPublicNoticeCenter();
+ }catch(error){setMessage($("#public-notice-status"),"Objava nije sačuvana: "+(error?.message||"greška u vezi"),"error");}
  finally{button.disabled=false;button.textContent="Objavi na početnoj stranici";}
 });
 $("#public-notices-refresh")?.addEventListener("click",()=>loadPublicNoticeCenter().catch(showDashboardLoadError));
