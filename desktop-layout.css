@@ -1089,7 +1089,7 @@
 
 /* Desktop finishing touches: clear nav hover states, persistent country flags,
    and a card-wide tear-open interaction for the participation details. */
-@media (min-width: 1280px) {
+@media (min-width: 761px) {
   .site-header #glavna-navigacija a,
   .site-header #glavna-navigacija a:hover,
   .site-header #glavna-navigacija a:focus {
@@ -1333,4 +1333,222 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
   border:1px solid rgba(229,208,163,.3) !important;
   background:rgba(3,15,29,.54) !important;
   box-shadow:inset 0 1px rgba(255,255,255,.06),0 8px 22px rgba(0,0,0,.12) !important;
+}
+
+
+/* Keep the compact desktop header in one controlled row from laptop width up.
+   The empty support column provides flexible space; it never pushes the brand
+   or the settings group out of alignment. */
+@media (min-width: 761px) {
+  .site-header .header-inner {
+    display:flex !important;
+    flex-flow:row nowrap !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:clamp(9px,1.35vw,18px) !important;
+    min-width:0 !important;
+    min-height:72px !important;
+    padding:8px 0 !important;
+  }
+  .site-header .brand {
+    display:inline-flex !important;
+    flex:0 0 158px !important;
+    width:158px !important;
+    min-width:158px !important;
+    max-width:158px !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:9px !important;
+    margin:0 !important;
+    transform:none !important;
+    white-space:nowrap !important;
+  }
+  .site-header .brand-logo {
+    display:block !important;
+    flex:0 0 42px !important;
+    width:42px !important;
+    height:42px !important;
+    max-width:42px !important;
+    object-fit:contain !important;
+  }
+  .site-header .brand-copy {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:flex-start !important;
+    min-width:0 !important;
+    white-space:nowrap !important;
+  }
+  .site-header .brand-copy strong { font-size:13px !important; line-height:1.15 !important; }
+  .site-header .brand-copy small { margin-top:3px !important; font-size:8px !important; line-height:1.2 !important; }
+  .site-header .brand-edition-separator,
+  .site-header .brand-edition-mark,
+  .site-header .menu-toggle { display:none !important; }
+
+  .site-header #glavna-navigacija {
+    position:static !important;
+    inset:auto !important;
+    display:grid !important;
+    grid-template-columns:max-content max-content minmax(0,1fr) max-content !important;
+    grid-auto-flow:row !important;
+    align-items:center !important;
+    justify-items:stretch !important;
+    flex:1 1 auto !important;
+    width:auto !important;
+    min-width:0 !important;
+    max-width:none !important;
+    max-height:none !important;
+    height:auto !important;
+    margin:0 !important;
+    padding:0 !important;
+    overflow:visible !important;
+    gap:clamp(3px,.55vw,8px) !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    transform:none !important;
+  }
+
+  .site-header #glavna-navigacija > .nav-mobile-group,
+  .site-header #glavna-navigacija > .nav-group-explore,
+  .site-header #glavna-navigacija > .nav-group-participant,
+  .site-header #glavna-navigacija > .nav-group-support,
+  .site-header #glavna-navigacija > .nav-group-settings {
+    position:relative !important;
+    display:flex !important;
+    flex:0 1 auto !important;
+    flex-flow:row nowrap !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    align-content:center !important;
+    min-width:0 !important;
+    min-height:36px !important;
+    width:auto !important;
+    max-width:none !important;
+    margin:0 !important;
+    padding:0 !important;
+    border:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    grid-column:auto !important;
+    grid-row:auto !important;
+  }
+  .site-header #glavna-navigacija > .nav-group-explore { gap:2px !important; }
+  .site-header #glavna-navigacija > .nav-group-participant { justify-content:flex-start !important; }
+  .site-header #glavna-navigacija > .nav-group-support {
+    min-width:1px !important;
+    justify-content:flex-start !important;
+  }
+  .site-header #glavna-navigacija > .nav-group-settings {
+    justify-content:flex-end !important;
+    gap:5px !important;
+  }
+  .site-header #glavna-navigacija .nav-mobile-heading { display:none !important; }
+
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#pocetak"],
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#pitanja"] {
+    display:none !important;
+  }
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#ucesce"],
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#pravila"],
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#poredak"] {
+    display:inline-flex !important;
+    flex:0 0 auto !important;
+    align-items:center !important;
+    justify-content:center !important;
+    min-height:35px !important;
+    padding:6px clamp(4px,.52vw,8px) !important;
+    font-size:clamp(9px,.78vw,11px) !important;
+    line-height:1.15 !important;
+    white-space:nowrap !important;
+  }
+
+  .site-header #glavna-navigacija .nav-group-participant > .nav-cta {
+    display:inline-flex !important;
+    flex:0 0 auto !important;
+    align-items:center !important;
+    justify-content:center !important;
+    min-height:35px !important;
+    margin:0 !important;
+    padding:6px clamp(8px,.8vw,12px) !important;
+    font-size:clamp(9px,.78vw,11px) !important;
+    white-space:nowrap !important;
+  }
+
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools {
+    display:flex !important;
+    flex:0 0 auto !important;
+    flex-flow:row nowrap !important;
+    align-items:center !important;
+    justify-content:flex-end !important;
+    gap:clamp(3px,.45vw,6px) !important;
+    width:auto !important;
+    min-width:0 !important;
+    margin:0 !important;
+    padding:0 !important;
+    border:0 !important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > button {
+    display:inline-flex !important;
+    flex:0 0 32px !important;
+    width:32px !important;
+    min-width:32px !important;
+    height:32px !important;
+    min-height:32px !important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > .language-picker {
+    flex:0 0 62px !important;
+    width:62px !important;
+    min-width:62px !important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools .language-picker select {
+    width:62px !important;
+    min-width:62px !important;
+    min-height:32px !important;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 950px) {
+  .site-header .header-inner { gap:7px !important; }
+  .site-header .brand {
+    flex-basis:135px !important;
+    width:135px !important;
+    min-width:135px !important;
+    max-width:135px !important;
+    gap:7px !important;
+  }
+  .site-header .brand-logo {
+    flex-basis:38px !important;
+    width:38px !important;
+    height:38px !important;
+    max-width:38px !important;
+  }
+  .site-header .brand-copy strong { font-size:12px !important; }
+  .site-header .brand-copy small { font-size:7px !important; letter-spacing:.06em !important; }
+  .site-header #glavna-navigacija { gap:2px !important; }
+  .site-header #glavna-navigacija > .nav-group-explore { gap:0 !important; }
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#ucesce"],
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#pravila"],
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#poredak"] {
+    padding-inline:3px !important;
+    font-size:9px !important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools { gap:2px !important; }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > button {
+    flex-basis:29px !important;
+    width:29px !important;
+    min-width:29px !important;
+    height:29px !important;
+    min-height:29px !important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > .language-picker,
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools .language-picker select {
+    flex-basis:54px !important;
+    width:54px !important;
+    min-width:54px !important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools .language-picker select {
+    padding-left:23px !important;
+    font-size:9px !important;
+  }
 }
