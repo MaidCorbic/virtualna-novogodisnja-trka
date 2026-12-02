@@ -674,3 +674,86 @@
   .site-header #glavna-navigacija.is-open { display:grid !important; }
   .site-header #glavna-navigacija > .nav-mobile-group { display:grid !important; }
 }
+
+
+/* Refined information architecture for desktop and tablet:
+   keep only the six highest-value destinations in the header. Secondary
+   tasks remain available from the page content and footer. */
+@media (min-width: 761px) {
+  #glavna-navigacija a[href="#aktivnosti"],
+  #glavna-navigacija a[href="#dnevni-izazovi"],
+  #glavna-navigacija a[href="#volonteri"],
+  #glavna-navigacija a[href="#rokovi"],
+  #glavna-navigacija a[href="#provjera-statusa"],
+  #glavna-navigacija a[href="#dostava-aktivnosti"],
+  #glavna-navigacija a[href="#prijavi-problem"],
+  #glavna-navigacija a[href="#kontakt"],
+  #glavna-navigacija a[href="#privatnost"],
+  #glavna-navigacija a[href="#public-event-notice"] {
+    display:none !important;
+  }
+
+  .site-header #glavna-navigacija .nav-group-explore,
+  .site-header #glavna-navigacija .nav-group-participant,
+  .site-header #glavna-navigacija .nav-group-support {
+    min-width:0 !important;
+  }
+}
+
+/* Tablet: balanced two-column disclosure panel and a calmer information rail. */
+@media (min-width: 761px) and (max-width: 950px) {
+  .site-meta-bar > .site-meta-inner {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    grid-template-rows:auto auto !important;
+    row-gap:2px !important;
+    padding-block:5px !important;
+  }
+  .site-meta-bar .site-meta-clock { grid-column:1 !important; grid-row:1 !important; }
+  .site-meta-bar .site-meta-weather { grid-column:2 !important; grid-row:1 !important; justify-self:end !important; }
+  .site-meta-bar .site-meta-countdown { grid-column:1 !important; grid-row:2 !important; justify-self:start !important; }
+  .site-meta-bar .site-meta-status { grid-column:2 !important; grid-row:2 !important; justify-self:end !important; }
+  .site-header .header-inner { min-height:68px !important; }
+  .site-header .brand-logo { width:40px !important; height:40px !important; }
+  .site-header #glavna-navigacija {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:8px 14px !important;
+    padding:16px !important;
+  }
+  .site-header #glavna-navigacija > .nav-mobile-group {
+    align-content:start !important;
+    min-width:0 !important;
+  }
+  .site-header #glavna-navigacija .nav-mobile-group > a {
+    min-height:40px !important;
+    padding:9px 10px !important;
+    font-size:13px !important;
+    line-height:1.3 !important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings {
+    grid-column:1 / -1 !important;
+  }
+}
+
+/* Medium desktop/tablet landscape: preserve comfortable labels without crowding. */
+@media (min-width: 951px) and (max-width: 1279px) {
+  .site-header .header-inner { min-height:72px !important; }
+  .site-header #glavna-navigacija {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:8px 18px !important;
+    padding:18px !important;
+  }
+  .site-header #glavna-navigacija .nav-mobile-group > a {
+    min-height:42px !important;
+    padding:10px 12px !important;
+    font-size:13px !important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings { grid-column:1 / -1 !important; }
+}
+
+/* Desktop primary links: readable labels and predictable spacing. */
+@media (min-width: 1280px) {
+  .site-header #glavna-navigacija .nav-mobile-group > a {
+    font-size:clamp(9px,.72vw,11px) !important;
+    padding-inline:clamp(5px,.48vw,9px) !important;
+  }
+}
