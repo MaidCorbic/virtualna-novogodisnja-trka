@@ -1,7 +1,8 @@
 import { raceSupabase } from "./supabase-client.js";
 const host=document.querySelector("#public-event-notice");
 const titleNode=document.querySelector("#public-event-notice-title");
-const textNode=document.querySelector("#public-event-notice-text");\nconst navNoticeLink=document.querySelector("#nav-notice-link");
+const textNode=document.querySelector("#public-event-notice-text");
+const navNoticeLink=document.querySelector("#nav-notice-link");
 const typeLabels={info:"OBAVIJEST ORGANIZATORA",success:"DOBRE VIJESTI",warning:"VAŽNA NAPOMENA",urgent:"HITNA OBAVIJEST"};
 async function loadPublicNotice(){
  if(!host||!titleNode||!textNode)return;

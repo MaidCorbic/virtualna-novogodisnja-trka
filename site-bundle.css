@@ -16332,3 +16332,86 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
     z-index:1 !important;
   }
 }
+
+
+/* Ensure the settings group and Admin CTA span the complete mobile drawer width.
+   This rule lives in the final site bundle so it wins over legacy navigation grids. */
+@media (max-width: 760px) {
+  #glavna-navigacija.nav-open .nav-group-settings,
+  #glavna-navigacija .nav-group-settings {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #glavna-navigacija .nav-group-settings > .nav-admin {
+    grid-column: 1 / -1 !important;
+    justify-self: stretch !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
+
+
+/* Root cause fix: at 760px the drawer was still a flex container.
+   grid-column on its section groups was therefore ignored and POSTAVKE
+   shrank to a flex item roughly one third of the drawer width. Use a single
+   column grid for the drawer itself, then let each section occupy that row. */
+@media (max-width: 760px) {
+  #glavna-navigacija {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-flow: row !important;
+    align-content: start !important;
+    align-items: stretch !important;
+    justify-items: stretch !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+  #glavna-navigacija > .nav-mobile-group {
+    display: grid !important;
+    grid-column: 1 / -1 !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-self: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #glavna-navigacija > .nav-mobile-group.nav-group-settings > .nav-tools {
+    display: grid !important;
+    grid-column: 1 / -1 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #glavna-navigacija > .nav-mobile-group.nav-group-settings > .nav-admin {
+    display: flex !important;
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    justify-self: stretch !important;
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+  }
+}
+
+
+/* Final width correction: the settings group has 2px horizontal padding
+   inherited from the tablet section rule. That padding makes a 100%-wide
+   Admin link 4px narrower than the navigation's measured content box. */
+@media (max-width: 760px) {
+  #glavna-navigacija > .nav-mobile-group.nav-group-settings {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  #glavna-navigacija > .nav-mobile-group.nav-group-settings > .nav-admin {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}

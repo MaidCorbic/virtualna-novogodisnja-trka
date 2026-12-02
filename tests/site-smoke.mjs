@@ -7,7 +7,25 @@ const failures = [];
 async function inspect(label, contextOptions) {
   const context = await browser.newContext(contextOptions);
   const page = await context.newPage();
-  page.on("pageerror", error => failures.push(`${label}: JS error: ${error.message}`));
+  await page.addInitScript(() => {
+    window.addEventListener("error", event => {
+      const detail = {
+        message: event.message || "Script error",
+        source: event.filename || "",
+        line: event.lineno || 0,
+        column: event.colno || 0,
+        stack: event.error?.stack || ""
+      };
+      console.error("SMOKE_WINDOW_ERROR", JSON.stringify(detail));
+    }, true);
+  });
+  page.on("console", message => {
+    if (message.type() === "error") {
+      const location = message.location();
+      failures.push(`${label}: console error: ${message.text()} at ${location.url || "unknown"}:${location.lineNumber || 0}:${location.columnNumber || 0}`);
+    }
+  });
+  page.on("pageerror", error => failures.push(`${label}: JS error: ${error.message}\\n${error.stack || "stack unavailable"}`));
   page.on("response", response => {
     if (response.url().startsWith(base) && response.status() >= 400) {
       failures.push(`${label}: HTTP ${response.status()} ${response.url()}`);
@@ -73,7 +91,7 @@ async function inspect(label, contextOptions) {
     })(),
     compactMobileDate: (() => { return window.innerWidth > 760 || getComputedStyle(document.querySelector(".site-meta-bar")).display === "none"; })(),
     mobileButtonIconsHidden: (() => { if (window.innerWidth > 760) return true; const selectors = [".button-register-open", ".button-glass", ".registration-submit", ".contact-submit", ".challenge-card-switch", "#snow-toggle", "#sky-toggle", "#music-toggle", "#theme-toggle"]; return selectors.every(selector => { const el = document.querySelector(selector); return !el || Array.from(el.querySelectorAll('[aria-hidden="true"]')).every(icon => getComputedStyle(icon).display === "none"); }); })(),
-    mobileAdminButtonFullWidth: (() => { if (window.innerWidth > 760) return true; const el = document.querySelector("#glavna-navigacija .nav-admin"); if (!el) return false; const r = el.getBoundingClientRect(); const nav = document.querySelector("#glavna-navigacija").getBoundingClientRect(); return r.width > 0 && Math.abs(r.width - (nav.width - 24)) <= 3 && r.height >= 44 && getComputedStyle(el).backgroundImage !== "none"; })(),
+    mobileAdminButtonFullWidth: (() => { if (window.innerWidth > 760) return true; const el = document.querySelector("#glavna-navigacija .nav-admin"); const menu = document.querySelector("#glavna-navigacija"); if (!el || !menu) return {ok:false,reason:"missing admin link or menu"}; const r = el.getBoundingClientRect(); const nav = menu.getBoundingClientRect(); const style = getComputedStyle(el); const menuStyle = getComputedStyle(menu); const expectedWidth = menu.clientWidth - parseFloat(menuStyle.paddingLeft) - parseFloat(menuStyle.paddingRight); return {ok:r.width > 0 && Math.abs(r.width - expectedWidth) <= 3 && r.height >= 44 && style.backgroundImage !== "none",link:{width:r.width,height:r.height,left:r.left,right:r.right},menu:{width:nav.width,clientWidth:menu.clientWidth,contentWidth:expectedWidth,paddingLeft:menuStyle.paddingLeft,paddingRight:menuStyle.paddingRight,scrollWidth:menu.scrollWidth},style:{display:style.display,width:style.width,background:style.backgroundColor,backgroundImage:style.backgroundImage,position:style.position},parent:el.parentElement?.className}; })(),
     mobileStepNumbersAtTopRight: (() => { if (window.innerWidth > 760) return true; return [...document.querySelectorAll(".steps-grid-six .step-card")].every(card => { const n = card.querySelector(".step-number"); if (!n) return false; const c = card.getBoundingClientRect(), r = n.getBoundingClientRect(); return r.top >= c.top && r.right <= c.right + 1 && r.right > c.left + c.width * .65; }); })(),
     mobileButtonTextVisible: (() => { if (window.innerWidth > 760) return true; const selectors = [".button-register-open", ".button-glass", ".registration-submit", ".contact-submit", ".challenge-card-switch", "#snow-toggle", "#sky-toggle", "#music-toggle", "#theme-toggle"]; return selectors.every(selector => { const el = document.querySelector(selector); return !el || el.innerText.trim().length > 0 || Boolean(el.getAttribute("aria-label")); }); })(),
     mobileRegistrationCentered: (() => { if (window.innerWidth > 760) return true; const button = document.querySelector(".hero-actions .button-register-open"); const r = button?.getBoundingClientRect(); return !!r && Math.abs((r.left + r.right) / 2 - window.innerWidth / 2) <= 5 && getComputedStyle(button).textAlign === "center"; })(),
@@ -127,7 +145,7 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.compactMobileDate, true, `${label}: secondary clock/weather metadata is hidden on mobile`);
   assert.equal(metrics.mobileButtonIconsHidden, true, `${label}: decorative button icons are hidden on mobile`);
   assert.equal(metrics.mobileButtonTextVisible, true, `${label}: button text remains visible on mobile`);
-  assert.equal(metrics.mobileAdminButtonFullWidth, true, `${label}: admin entry is a full-width colored mobile button`);
+  assert.equal(typeof metrics.mobileAdminButtonFullWidth === "object" ? metrics.mobileAdminButtonFullWidth.ok : metrics.mobileAdminButtonFullWidth, true, `${label}: admin entry is a full-width colored mobile button: ${JSON.stringify(metrics.mobileAdminButtonFullWidth)}`);
   assert.equal(metrics.mobileStepNumbersAtTopRight, true, `${label}: participant step numbers sit in the top-right card corner`);
   assert.equal(metrics.mobileRegistrationCentered, true, `${label}: registration CTA is centered on mobile`);
   assert.equal(metrics.mobileContactMailCentered, true, `${label}: direct email card is centered on mobile`);
@@ -155,13 +173,25 @@ async function inspect(label, contextOptions) {
   if (label.startsWith("mobile")) {
     const menuToggle = page.locator(".menu-toggle");
     if (await menuToggle.isVisible() && await menuToggle.getAttribute("aria-expanded") !== "true") await menuToggle.click();
-    await page.locator("#sky-toggle").waitFor({ state: "visible", timeout: 5000 });
-    const skyHitTarget = await page.locator("#sky-toggle").evaluate(node => {
+    const skyToggle = page.locator("#sky-toggle");
+    await skyToggle.waitFor({ state: "visible", timeout: 5000 });
+    // The mobile drawer is intentionally scrollable; bring lower settings
+    // controls into its visible scrollport before checking the actual hit target.
+    await skyToggle.scrollIntoViewIfNeeded();
+    const skyHitTarget = await skyToggle.evaluate(node => {
       const r = node.getBoundingClientRect();
-      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-      return !!hit && (hit === node || node.contains(hit));
+      const x = r.left + r.width / 2;
+      const y = r.top + r.height / 2;
+      const hit = document.elementFromPoint(x, y);
+      const describe = el => el ? {
+        tag: el.tagName, id: el.id, className: typeof el.className === "string" ? el.className : "",
+        outerHTML: el.outerHTML.slice(0, 360),
+        rect: (() => { const b = el.getBoundingClientRect(); return {left:b.left,top:b.top,right:b.right,bottom:b.bottom,width:b.width,height:b.height}; })(),
+        position: getComputedStyle(el).position, zIndex: getComputedStyle(el).zIndex, pointerEvents: getComputedStyle(el).pointerEvents
+      } : null;
+      return { ok:!!hit && (hit === node || node.contains(hit)), point:{x,y}, button:describe(node), hit:describe(hit) };
     });
-    assert.equal(skyHitTarget, true, `${label}: sky toggle is not covered by another navigation item`);
+    assert.equal(skyHitTarget.ok, true, `${label}: sky toggle hit test failed: ${JSON.stringify(skyHitTarget)}`);
     const navMetrics = await page.locator("#glavna-navigacija").evaluate(node => {
       const r = node.getBoundingClientRect();
       return { left:r.left, right:r.right, viewportWidth:window.innerWidth, width:node.clientWidth, scrollWidth:node.scrollWidth,
