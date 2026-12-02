@@ -72,3 +72,5 @@ grant execute on function public.get_public_event_report() to anon,authenticated
 drop policy if exists "Public can read published daily challenges" on public.event_daily_challenges;
 create policy "Public can read published event challenges" on public.event_daily_challenges
  for select to anon,authenticated using(is_published=true and challenge_date between date '2026-12-15' and date '2027-01-15');
+
+create index if not exists event_daily_challenges_published_calendar_idx on public.event_daily_challenges(challenge_date) where is_published=true;
