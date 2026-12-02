@@ -172,3 +172,17 @@ RPC funkcije su `SECURITY INVOKER`, provjeravaju `public.is_event_admin()` i ima
 Neaktivni javni RPC endpointi za listu odobrenih učesnika i leaderboard više nisu dostupni anonimnim ili prijavljenim korisnicima. Javni status učesnika i provjera finisher diplome ostaju dostupni kroz namjenske tokove koji provjeravaju pristupni token odnosno verifikacijski ID.
 
 Javni agregatni RPC endpointi koji nisu pozivani iz trenutnog repozitorija (klubovi, države i ukupna statistika) također su zatvoreni. Javno su zadržani samo tokenom zaštićen status učesnika i verifikacija finisher kartice.
+
+
+## Napredne javne funkcije zajednice
+
+- Rang-lista prikazuje samo odobrene aktivnosti i odobrene učesnike. Ime se prikazuje samo ako je učesnik dao saglasnost za javni prikaz; u suprotnom se koristi pseudonim. Poredak se može promijeniti između ukupnih kilometara i broja aktivnosti.
+- Profil, izmjena dozvoljenih profilnih podataka, privatna historija aktivnosti, napredak prema kilometarskim pragovima i bedževi dostupni su kroz kod učesnika i privatni pristupni token.
+- QR verifikacija diplome/finisher kartice koristi postojeći jedinstveni verifikacijski ID i ne stavlja pristupni token u javni link.
+- Mapa prikazuje samo agregirane podatke po državi, bez lokacije pojedinaca.
+- Zid finishera prikazuje samo priznanja koja su izdata i nisu opozvana; javno ime zavisi od saglasnosti.
+- Sportski kalendar prikazuje objavljene izazove u periodu 15.12.2026–15.01.2027. Dnevni izazovi su dobrovoljni i ne mijenjaju uslov od 4 km.
+- Javni završni izvještaj se automatski otključava nakon 15.01.2027. i može se preuzeti kao CSV. Administratorski panel već sadrži detaljnije analitike i izvoz izvještaja.
+- Javne RPC funkcije vraćaju samo agregate ili pseudonimizovane/izričito odobrene prikaze; privatni profili i aktivnosti ostaju token-zaštićeni.
+
+Nova migracija: `supabase/migrations/20261202095700_public_community_views_and_calendar.sql`. Primijenjena je na povezanu Supabase bazu.
