@@ -669,6 +669,8 @@
     "Tuzla, Bosna i Hercegovina":["Tuzla, Bosnia and Herzegovina","Tuzla, Bosnien und Herzegowina"],
     "Jedan izazov. Mnogo načina da se pokreneš. Iz Tuzle, otvoreno za cijeli svijet.":["One event. Many ways to get moving. From Tuzla to the whole world.","Eine Veranstaltung. Viele Wege, aktiv zu werden. Aus Tuzla in die ganze Welt."],
     "Otvoreno za učesnike iz cijelog svijeta":["Open to participants worldwide","Offen für Teilnehmende aus aller Welt"],
+    "Mapa uspjeha":["Success map","Erfolgskarte"],
+    "Zid finishera":["Finisher wall","Finisher-Wand"],
     "do":["to","bis"],
 
     "Prva virtualna novogodišnja trka u Tuzli okuplja ljude iz cijelog svijeta. Trči, hodaj, plivaj ili odaberi svoju aktivnost i ostvari najmanje 4 kilometra.":["The first virtual New Year's race in Tuzla brings people together from around the world. Run, walk, swim or choose your activity and complete at least 4 kilometres.","Der erste virtuelle Neujahrslauf in Tuzla bringt Menschen aus aller Welt zusammen. Laufe, gehe, schwimme oder wähle deine Aktivität und absolviere mindestens 4 Kilometer."],
@@ -814,7 +816,7 @@
     if (themeButton) {
       themeButton.setAttribute("aria-pressed", String(dark));
       const icon = themeButton.querySelector(".theme-icon");
-      if (icon) icon.textContent = selectedTheme === "light" ? "☾" : "☀";
+      if (icon) icon.dataset.mode = selectedTheme;
     }
     try { localStorage.setItem("race-theme", selectedTheme); } catch {}
     renderThemeMenu();
