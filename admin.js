@@ -1396,61 +1396,85 @@ $("#forgot-password-button")?.addEventListener("click", async () => {
 
 recoveryForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const formData = new FormData(recoveryForm);
-  const password = String(formData.get("password") || "");
-  const confirmation = String(formData.get("password_confirmation") || "");
+  const passwordInput = $("#new-admin-password");
+  const confirmationInput = $("#confirm-admin-password");
+  const password = passwordInput?.value || "";
+  const confirmation = confirmationInput?.value || "";
+
+  if (!passwordInput || !confirmationInput) {
+    setMessage(loginMessage, "Polja za novu lozinku nisu dostupna. Osvježi stranicu i otvori novi link za oporavak.", "error");
+    return;
+  }
   if (password.length < 10) {
     setMessage(loginMessage, "Nova lozinka mora imati najmanje 10 znakova.", "error");
+    passwordInput.focus();
     return;
   }
   if (password !== confirmation) {
     setMessage(loginMessage, "Potvrda lozinke se ne podudara.", "error");
-    $("#confirm-admin-password")?.focus();
+    confirmationInput.focus();
     return;
   }
+
   const button = recoveryForm.querySelector('button[type="submit"]');
-  button.disabled = true;
+  if (button) button.disabled = true;
+  passwordInput.disabled = true;
+  confirmationInput.disabled = true;
   setMessage(loginMessage, "Sigurno spremam novu lozinku…");
   try {
     const { data: sessionData, error: sessionError } = await raceSupabase.auth.getSession();
     if (sessionError) throw sessionError;
-    const accessToken = sessionData?.session?.access_token;
-    if (!accessToken) throw new Error("Link za promjenu lozinke nije aktivan ili je istekao. Zatraži novi link.");
-    const response = await fetch(SUPABASE_URL + "/auth/v1/user", {
-      method: "PUT",
-      headers: {
-        apikey: SUPABASE_PUBLISHABLE_KEY,
-        Authorization: "Bearer " + accessToken,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ password })
-    });
-    if (!response.ok) {
-      let detail = "";
-      try { const payload = await response.json(); detail = payload.msg || payload.message || payload.error_description || payload.error || ""; } catch {}
-      if (response.status === 401) throw new Error("Sigurnosni link je istekao ili je već iskorišten. Zatraži novi link.");
-      throw new Error(detail || "Lozinka nije promijenjena (HTTP " + response.status + ").");
+    if (!sessionData?.session?.access_token) {
+      throw new Error("Link za promjenu lozinke nije aktivan ili je istekao. Zatraži novi link.");
     }
+
+    // Use the Supabase Auth SDK so the password update follows the active recovery session.
+    const { data, error } = await raceSupabase.auth.updateUser({ password });
+    if (error) throw error;
+    if (!data?.user) throw new Error("Supabase nije potvrdio promjenu lozinke.");
+
     await raceSupabase.auth.signOut({ scope: "local" });
-    recoveryPanel.hidden = true;
-    loginForm.hidden = false;
+    if (recoveryPanel) recoveryPanel.hidden = true;
+    if (loginForm) loginForm.hidden = false;
     recoveryForm.reset();
-    setMessage(loginMessage, "Lozinka je uspješno promijenjena. Sada se prijavi novom lozinkom.", "success");
+    setMessage(loginMessage, "Lozinka je uspješno promijenjena i sačuvana. Sada se prijavi novom lozinkom.", "success");
+    window.history.replaceState({}, document.title, window.location.pathname);
   } catch (error) {
     console.error("Admin password update failed:", error);
-    setMessage(loginMessage, "Promjena lozinke nije uspjela: " + (error?.message || "Pokušaj ponovo."), "error");
+    const message = error?.message || "Pokušaj ponovo.";
+    setMessage(loginMessage, "Promjena lozinke nije uspjela: " + message, "error");
   } finally {
-    button.disabled = false;
+    if (button) button.disabled = false;
+    passwordInput.disabled = false;
+    confirmationInput.disabled = false;
   }
 });
 
-raceSupabase.auth.onAuthStateChange((event, session) => {
-  if (event === "PASSWORD_RECOVERY") {
-    setDashboardVisible(false);
-    loginForm.hidden = true;
-    recoveryPanel.hidden = false;
-    setMessage(loginMessage, "Unesi novu lozinku za administratorski račun.", "success");
+function showPasswordRecovery() {
+  setDashboardVisible(false);
+  if (loginForm) loginForm.hidden = true;
+  if (recoveryPanel) recoveryPanel.hidden = false;
+  if (recoveryPanel) {
+    const firstPassword = $("#new-admin-password");
+    window.setTimeout(() => firstPassword?.focus(), 80);
   }
+  setMessage(loginMessage, "Unesi novu lozinku za administratorski račun.", "success");
+}
+
+// Handle the recovery callback even if Supabase resolves the URL before this module subscribes.
+const recoveryCallbackInUrl = /type=recovery|[?&]code=/i.test(window.location.hash + window.location.search);
+if (recoveryCallbackInUrl) {
+  raceSupabase.auth.getSession().then(({ data, error }) => {
+    if (error) {
+      setMessage(loginMessage, "Nije moguće potvrditi sigurnosni link: " + error.message, "error");
+      return;
+    }
+    if (data?.session?.user) showPasswordRecovery();
+  }).catch(error => setMessage(loginMessage, "Provjera linka nije uspjela: " + (error?.message || "Pokušaj ponovo."), "error"));
+}
+
+raceSupabase.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY") showPasswordRecovery();
   if (event === "SIGNED_OUT") { if(inactivityTimer)clearTimeout(inactivityTimer);if(adminAutoRefreshTimer)clearInterval(adminAutoRefreshTimer);
     $("#login-button").disabled = false;
     currentUser = null;
