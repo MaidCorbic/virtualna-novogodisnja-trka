@@ -119,7 +119,25 @@ async function inspect(label, contextOptions) {
     mobileButtonIconsHidden: (() => { if (window.innerWidth > 760) return true; const selectors = [".button-register-open", ".button-glass", ".registration-submit", ".contact-submit", ".challenge-card-switch", "#snow-toggle", "#sky-toggle", "#music-toggle", "#theme-toggle"]; return selectors.every(selector => { const el = document.querySelector(selector); return !el || Array.from(el.querySelectorAll('[aria-hidden="true"]')).every(icon => getComputedStyle(icon).display === "none"); }); })(),
     mobileAdminButtonFullWidth: (() => { if (window.innerWidth > 760) return true; const el = document.querySelector("#glavna-navigacija .nav-admin"); const menu = document.querySelector("#glavna-navigacija"); if (!el || !menu) return {ok:false,reason:"missing admin link or menu"}; const r = el.getBoundingClientRect(); const nav = menu.getBoundingClientRect(); const style = getComputedStyle(el); const menuStyle = getComputedStyle(menu); const expectedWidth = menu.clientWidth - parseFloat(menuStyle.paddingLeft) - parseFloat(menuStyle.paddingRight); return {ok:r.width > 0 && Math.abs(r.width - expectedWidth) <= 3 && r.height >= 44 && style.backgroundImage !== "none",link:{width:r.width,height:r.height,left:r.left,right:r.right},menu:{width:nav.width,clientWidth:menu.clientWidth,contentWidth:expectedWidth,paddingLeft:menuStyle.paddingLeft,paddingRight:menuStyle.paddingRight,scrollWidth:menu.scrollWidth},style:{display:style.display,width:style.width,background:style.backgroundColor,backgroundImage:style.backgroundImage,position:style.position},parent:el.parentElement?.className}; })(),
     mobileStepNumbersAtTopRight: (() => { if (window.innerWidth > 760) return true; return [...document.querySelectorAll(".steps-grid-six .step-card")].every(card => { const n = card.querySelector(".step-number"); if (!n) return false; const c = card.getBoundingClientRect(), r = n.getBoundingClientRect(); return r.top >= c.top && r.right <= c.right + 1 && r.right > c.left + c.width * .65; }); })(),
-    mobileButtonTextVisible: (() => { if (window.innerWidth > 760) return true; const selectors = [".button-register-open", ".button-glass", ".registration-submit", ".contact-submit", ".challenge-card-switch", "#snow-toggle", "#sky-toggle", "#music-toggle", "#theme-toggle"]; return selectors.every(selector => { const el = document.querySelector(selector); return !el || el.innerText.trim().length > 0 || Boolean(el.getAttribute("aria-label")); }); })(),
+    mobileButtonTextIssues: (() => {
+      if (window.innerWidth > 760) return [];
+      const selectors = [".button-register-open", ".button-glass", ".registration-submit", ".contact-submit", ".challenge-card-switch", "#snow-toggle", "#sky-toggle", "#music-toggle", "#theme-toggle"];
+      return selectors.flatMap(selector => {
+        const el = document.querySelector(selector);
+        if (!el) return [];
+        const visibleText = (el.innerText || "").trim();
+        const accessibleName = (el.getAttribute("aria-label") || "").trim();
+        return visibleText || accessibleName ? [] : [{
+          selector,
+          tag: el.tagName,
+          className: typeof el.className === "string" ? el.className : "",
+          display: getComputedStyle(el).display,
+          visibility: getComputedStyle(el).visibility,
+          hidden: el.hidden,
+          textContent: (el.textContent || "").trim().slice(0, 120)
+        }];
+      });
+    })(),
     mobileRegistrationCentered: (() => { if (window.innerWidth > 760) return true; const button = document.querySelector(".hero-actions .button-register-open"); const r = button?.getBoundingClientRect(); return !!r && Math.abs((r.left + r.right) / 2 - window.innerWidth / 2) <= 5 && getComputedStyle(button).textAlign === "center"; })(),
     mobileContactMailCentered: (() => { if (window.innerWidth > 760) return true; const mail = document.querySelector(".contact-copy > .contact-direct"); const r = mail?.getBoundingClientRect(); return !!r && Math.abs((r.left + r.right) / 2 - window.innerWidth / 2) <= 5; })(),
     mobileHeroFits: (() => {
@@ -171,7 +189,7 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.metadataAligned, true, `${label}: header metadata follows the responsive alignment`);
   assert.equal(metrics.compactMobileDate, true, `${label}: secondary clock/weather metadata is hidden on mobile`);
   assert.equal(metrics.mobileButtonIconsHidden, true, `${label}: decorative button icons are hidden on mobile`);
-  assert.equal(metrics.mobileButtonTextVisible, true, `${label}: button text remains visible on mobile`);
+  assert.deepEqual(metrics.mobileButtonTextIssues, [], `${label}: mobile controls need visible text or an accessible name: ${JSON.stringify(metrics.mobileButtonTextIssues)}`);
   assert.equal(typeof metrics.mobileAdminButtonFullWidth === "object" ? metrics.mobileAdminButtonFullWidth.ok : metrics.mobileAdminButtonFullWidth, true, `${label}: admin entry is a full-width colored mobile button: ${JSON.stringify(metrics.mobileAdminButtonFullWidth)}`);
   assert.equal(metrics.mobileStepNumbersAtTopRight, true, `${label}: participant step numbers sit in the top-right card corner`);
   assert.equal(metrics.mobileRegistrationCentered, true, `${label}: registration CTA is centered on mobile`);
