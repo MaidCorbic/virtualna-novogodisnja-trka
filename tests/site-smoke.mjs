@@ -239,6 +239,37 @@ async function inspect(label, contextOptions) {
   await page.screenshot({ path: `artifacts/${label}.png`, fullPage: true });
   await context.close();
 }
+async function inspectAdminPasswordRecovery() {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await context.newPage();
+  page.on("pageerror", error => failures.push(`admin-recovery: JS error: ${error.message}`));
+  await page.route("**/supabase-client.js*", route => route.fulfill({ status: 200, contentType: "text/javascript", body: "const session = { access_token: \"recovery-access\", user: { id: \"recovery-admin\", email: \"admin@example.com\" } };\nwindow.__passwordRecoverySmoke = { rpcCalls: [], tableQueries: 0, updatedPassword: null, signOutCalls: [] };\nexport const SUPABASE_URL = \"https://example.supabase.co\";\nexport const SUPABASE_PUBLISHABLE_KEY = \"test-publishable-key\";\nexport const raceSupabase = {\n  auth: {\n    getSession: async () => ({ data: { session }, error: null }),\n    onAuthStateChange: callback => {\n      callback(\"PASSWORD_RECOVERY\", session);\n      return { data: { subscription: { unsubscribe() {} } } };\n    },\n    updateUser: async ({ password }) => {\n      window.__passwordRecoverySmoke.updatedPassword = password;\n      return { data: { user: session.user }, error: null };\n    },\n    signOut: async options => {\n      window.__passwordRecoverySmoke.signOutCalls.push(options || null);\n      return { error: null };\n    }\n  },\n  rpc: async name => {\n    window.__passwordRecoverySmoke.rpcCalls.push(name);\n    return { data: true, error: null };\n  },\n  from: () => {\n    window.__passwordRecoverySmoke.tableQueries += 1;\n    throw new Error(\"Database queries must not run during password recovery.\");\n  }\n};" }));
+  for (const modulePath of ["community-admin.js", "community-goal-admin.js", "admin-operations.js"]) {
+    await page.route(`**/${modulePath}*`, route => route.fulfill({ status: 200, contentType: "text/javascript", body: "export {};" }));
+  }
+  const url = new URL("admin.html#access_token=recovery-access&refresh_token=recovery-refresh&expires_in=3600&token_type=bearer&type=recovery", base).toString();
+  const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
+  assert.ok(response && response.ok(), "admin-recovery: page response");
+  await page.locator("#new-admin-password").waitFor({ state: "visible", timeout: 10000 });
+  await page.waitForTimeout(150);
+  await page.locator("#new-admin-password").fill("TuzlaRace2026!");
+  await page.locator("#confirm-admin-password").fill("TuzlaRace2026!");
+  const beforeSubmit = await page.evaluate(() => window.__passwordRecoverySmoke);
+  assert.deepEqual(beforeSubmit.rpcCalls, [], "admin-recovery: password recovery must not call admin/dashboard RPCs");
+  assert.equal(beforeSubmit.tableQueries, 0, "admin-recovery: password recovery must not load paginated dashboard tables");
+  assert.equal(beforeSubmit.signOutCalls.length, 0, "admin-recovery: recovery session must stay active while entering the new password");
+  await page.locator("#password-recovery-form button[type=submit]").click();
+  await page.waitForFunction(() => window.__passwordRecoverySmoke?.updatedPassword === "TuzlaRace2026!", undefined, { timeout: 5000 });
+  const afterSubmit = await page.evaluate(() => window.__passwordRecoverySmoke);
+  assert.equal(afterSubmit.updatedPassword, "TuzlaRace2026!", "admin-recovery: new password is sent to Supabase Auth updateUser");
+  assert.equal(afterSubmit.rpcCalls.length, 0, "admin-recovery: password update does not start admin data queries");
+  assert.equal(afterSubmit.tableQueries, 0, "admin-recovery: no paginated database query runs while resetting password");
+  assert.equal(afterSubmit.signOutCalls.length, 1, "admin-recovery: local recovery session is closed after successful update");
+  assert.equal(await page.locator("#password-recovery-panel").evaluate(node => node.hidden), true, "admin-recovery: recovery panel closes after successful password update");
+  assert.equal(await page.locator("#login-form").evaluate(node => node.hidden), false, "admin-recovery: login form returns after password update");
+  assert.ok((await page.locator("#login-message").textContent()).includes("Lozinka je uspješno promijenjena"), "admin-recovery: success message is shown");
+  await context.close();
+}
 async function inspectAdminMobile() {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
   const page = await context.newPage();
@@ -326,6 +357,8 @@ async function inspectAuxiliary(route, selector) {
 
 try {
   await inspectAuxiliary("admin.html", "#login-form");
+  await inspectAdminPasswordRecovery();
+  console.log("PASS: password recovery is isolated from admin pagination and updates the password.");
   await inspectAdminMobile();
   console.log("PASS: admin login page, module loading and mobile layout checks.");
   await inspect("desktop", { viewport: { width: 1440, height: 1000 } });
