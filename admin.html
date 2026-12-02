@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./admin.css?v=20261202-20">
+  <link rel="stylesheet" href="./admin.css?v=20261202-21">
 </head>
 <body>
   <header class="admin-header">
@@ -259,6 +259,21 @@
         <p class="table-footnote">Linkovi za dokaz i dobrovoljnu fotografiju generišu se na zahtjev i vrijede pet minuta. Fajlovi se nalaze u privatnom Storage bucketu.</p>
       </section>
 
+        <div class="activity-tools-grid">
+          <section class="activity-tool-card" id="activity-trends-panel">
+            <div class="section-heading"><div><p class="eyebrow">DINAMIKA DOGAĐAJA</p><h3>Aktivnosti kroz vrijeme</h3></div><button class="button button-quiet" id="activity-trends-refresh" type="button">Osvježi</button></div>
+            <div class="activity-trend-filters"><label>Od <input type="date" id="activity-trends-from" value="2026-12-15"></label><label>Do <input type="date" id="activity-trends-to" value="2027-01-03"></label></div>
+            <div class="activity-trend-summary" id="activity-trend-summary">Učitavanje analitike…</div>
+            <div class="activity-trend-chart" id="activity-trend-chart" role="img" aria-label="Dnevni broj prijavljenih aktivnosti"></div>
+            <p class="table-footnote">Grafikon prikazuje datum aktivnosti, broj prijava i kilometražu. Podaci se računaju direktno iz baze.</p>
+          </section>
+          <section class="activity-tool-card" id="activity-appeals-panel">
+            <div class="section-heading"><div><p class="eyebrow">PONOVNO RAZMATRANJE</p><h3>Žalbe učesnika</h3></div><span class="section-meta" id="activity-appeals-count">— žalbi</span></div>
+            <p class="table-footnote">Evidentiraj žalbu koju je učesnik dostavio organizatoru, priloži novi dokaz i prati odluku. Unos u ovom panelu obavlja ovlašteni administrator.</p>
+            <div class="toolbar"><label class="filter-label" for="activity-appeals-filter">Status žalbe</label><select id="activity-appeals-filter"><option value="all">Sve žalbe</option><option value="pending">Na čekanju</option><option value="in_review">U razmatranju</option><option value="accepted">Prihvaćene</option><option value="rejected">Odbijene</option></select><button class="button button-quiet" id="activity-appeals-refresh" type="button">Osvježi žalbe</button></div>
+            <div class="table-wrap"><table><thead><tr><th>Učesnik</th><th>Aktivnost</th><th>Žalba</th><th>Zaprimljena</th><th>Status i odluka</th></tr></thead><tbody id="activity-appeals-body"><tr><td colspan="5" class="empty-cell">Žalbe još nisu učitane.</td></tr></tbody></table></div>
+          </section>
+        </div>
       <section class="panel data-panel" id="admin-messages">
         <div class="section-heading">
           <div><p class="eyebrow">KONTAKT I PODRŠKA</p><h2>Poruke posjetilaca</h2></div>
@@ -304,12 +319,16 @@
       </section>
     </section>
 
+    <dialog class="activity-detail-dialog" id="activity-detail-dialog" aria-labelledby="activity-detail-title">
+      <div class="activity-detail-header"><div><p class="eyebrow">KONTROLA I HISTORIJA</p><h2 id="activity-detail-title">Detaljni karton aktivnosti</h2></div><button class="button button-quiet" id="activity-detail-close" type="button">Zatvori</button></div>
+      <div id="activity-detail-content"></div>
+    </dialog>
     <dialog class="participant-detail-dialog" id="participant-detail-dialog" aria-labelledby="participant-detail-title">
       <div class="participant-detail-header"><div><p class="eyebrow">KARTON UČESNIKA</p><h2 id="participant-detail-title">Detalji učesnika</h2></div><button class="button button-quiet" id="participant-detail-close" type="button" aria-label="Zatvori detalje">Zatvori</button></div>
       <div id="participant-detail-content"></div>
     </dialog>
   </main>
   <footer class="admin-footer">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</footer>
-  <script type="module" src="./admin.js?v=20261202-20"></script>
+  <script type="module" src="./admin.js?v=20261202-21"></script>
 </body>
 </html>
