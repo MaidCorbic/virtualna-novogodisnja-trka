@@ -9,6 +9,8 @@ const leaderboardStatus = document.querySelector("[data-leaderboard-status]");
 const leaderboardDescription = document.querySelector("[data-leaderboard-description]");
 const leaderboardState = document.querySelector("[data-leaderboard-state]");
 const leaderboardFootnote = document.querySelector("[data-leaderboard-footnote]");
+const leaderboardSort = document.querySelector("#leaderboard-sort");
+let leaderboardRows = [];
 const clubStatsNode = document.querySelector("[data-final-clubs]");
 const clubsCountNode = document.querySelector("[data-final-clubs-count]");
 const clubMembersNode = document.querySelector("[data-final-club-members]");
@@ -20,11 +22,11 @@ const copy = {
     loading: "Učitavanje javnog poretka…",
     empty: "Još nema učesnika s odobrenim kilometrima.",
     error: "Javni poredak trenutno nije dostupan. Pokušaj ponovo kasnije.",
-    description: "Učesnici su rangirani prema ukupnim odobrenim kilometrima. Prikazuju se učesnički kod, država i godine.",
+    description: "Poredak koristi samo odobrene kilometre i aktivnosti. Ime se prikazuje samo uz saglasnost; ostali su predstavljeni pseudonimom.",
     provisional: "Privremeni poredak",
     final: "Konačni poredak",
     footnote: "Prikazuju se samo odobreni učesnici i aktivnosti. Konačni poredak biće objavljen nakon završetka takmičenja i završne provjere.",
-    rank: "#", code: "Učesnički kod", country: "Država", age: "Godine", km: "Odobreni km", noClubs: "Klubovi će se prikazati nakon odobrenja prijava."
+    rank: "#", code: "Učesnik", country: "Odobrene aktivnosti", age: "Odobreni km", km: "Kilometri", noClubs: "Klubovi će se prikazati nakon odobrenja prijava."
   },
   en: {
     totals: "Live totals from approved registrations and verified activities.",
@@ -32,11 +34,11 @@ const copy = {
     loading: "Loading public leaderboard…",
     empty: "No participants have approved kilometres yet.",
     error: "The public leaderboard is temporarily unavailable. Please try again later.",
-    description: "Participants are ranked by total approved kilometres. Participant code, country and age are displayed.",
+    description: "The ranking uses approved kilometres and activities only. Names appear only with consent; otherwise a pseudonym is used.",
     provisional: "Provisional ranking",
     final: "Final ranking",
     footnote: "Only approved participants and activities are shown. The final ranking will be published after the event ends and the final review is complete.",
-    rank: "#", code: "Participant code", country: "Country", age: "Age", km: "Approved km", noClubs: "Clubs will appear after registrations are approved."
+    rank: "#", code: "Participant", country: "Approved activities", age: "Approved km", km: "Kilometres", noClubs: "Clubs will appear after registrations are approved."
   },
   de: {
     totals: "Live-Summen aus bestätigten Anmeldungen und Aktivitäten.",
@@ -44,11 +46,11 @@ const copy = {
     loading: "Öffentliche Rangliste wird geladen…",
     empty: "Noch keine Teilnehmenden mit bestätigten Kilometern.",
     error: "Die öffentliche Rangliste ist vorübergehend nicht verfügbar. Bitte später erneut versuchen.",
-    description: "Die Rangfolge richtet sich nach den bestätigten Kilometern. Teilnehmercode, Land und Alter werden angezeigt.",
+    description: "Die Rangliste basiert nur auf bestätigten Kilometern und Aktivitäten. Namen erscheinen nur mit Zustimmung, sonst ein Pseudonym.",
     provisional: "Vorläufige Rangliste",
     final: "Endgültige Rangliste",
     footnote: "Angezeigt werden nur bestätigte Teilnehmende und Aktivitäten. Die endgültige Rangliste wird nach Ende der Veranstaltung und Abschluss der Prüfung veröffentlicht.",
-    rank: "#", code: "Teilnehmercode", country: "Land", age: "Alter", km: "Bestätigte km", noClubs: "Vereine werden nach Freigabe der Anmeldungen angezeigt."
+    rank: "#", code: "Teilnehmende", country: "Bestätigte Aktivitäten", age: "Bestätigte km", km: "Kilometer", noClubs: "Vereine werden nach Freigabe der Anmeldungen angezeigt."
   }
 };
 
@@ -58,31 +60,32 @@ function localeCopy() {
 
 function renderLeaderboard(rows) {
   if (!leaderboardBody) return;
+  leaderboardRows = Array.isArray(rows) ? rows : [];
+  const sortedRows = leaderboardRows;
   const labels = localeCopy();
   leaderboardBody.replaceChildren();
-  if (!rows.length) {
+  if (!sortedRows.length) {
     const row = document.createElement("tr");
     const cell = document.createElement("td");
-    cell.colSpan = 5;
+    cell.colSpan = 4;
     cell.textContent = labels.empty;
     row.append(cell);
     leaderboardBody.append(row);
     return;
   }
-  rows.forEach((entry, index) => {
+  sortedRows.forEach((entry, index) => {
     const row = document.createElement("tr");
     const values = [
-      String(index + 1),
-      entry.participant_code || "—",
-      entry.country || "—",
-      entry.age == null ? "—" : String(entry.age),
+      String(entry.rank_no ?? (index + 1)),
+      entry.display_name || "Učesnik",
+      new Intl.NumberFormat(document.documentElement.lang || "bs").format(Number(entry.activity_count || 0)),
       new Intl.NumberFormat(document.documentElement.lang || "bs", { maximumFractionDigits: 2 }).format(Number(entry.total_km || 0))
     ];
     values.forEach((value, cellIndex) => {
       const cell = document.createElement("td");
       cell.textContent = value;
       if (cellIndex === 0) cell.className = "leaderboard-rank";
-      if (cellIndex === 4) cell.className = "leaderboard-distance";
+      if (cellIndex === 3) cell.className = "leaderboard-distance";
       row.append(cell);
     });
     leaderboardBody.append(row);
@@ -93,7 +96,7 @@ function renderLeaderboardLanguage() {
   if (!leaderboardBody) return;
   const labels = localeCopy();
   const headers = document.querySelectorAll(".leaderboard-table thead th");
-  [labels.rank, labels.code, labels.country, labels.age, labels.km].forEach((value, index) => {
+  [labels.rank, labels.code, labels.country, labels.age].forEach((value, index) => {
     if (headers[index]) headers[index].textContent = value;
   });
   if (leaderboardDescription) leaderboardDescription.textContent = labels.description;
@@ -113,7 +116,7 @@ async function loadFinalResults() {
   const [statsResult, countriesResult, rankingResult, clubResult] = await Promise.allSettled([
     raceSupabase.rpc("get_public_event_stats"),
     raceSupabase.rpc("get_public_country_stats"),
-    raceSupabase.rpc("get_public_leaderboard"),
+    raceSupabase.rpc("get_public_rankings", { p_sort_by: leaderboardSort?.value || "km" }),
     raceSupabase.rpc("get_public_club_stats")
   ]);
 
@@ -181,6 +184,7 @@ async function loadFinalResults() {
   }
 }
 loadFinalResults();
+leaderboardSort?.addEventListener("change", () => loadFinalResults());
 window.addEventListener("race-language-change", loadFinalResults);
 // Refresh public aggregates periodically so newly approved activities and clubs appear without a reload.
 window.setInterval(() => {
