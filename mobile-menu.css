@@ -1,7 +1,7 @@
 /* Mobile navigation organization. Desktop navigation retains its existing inline layout. */
 .nav-mobile-group{display:contents}
 .nav-mobile-heading{display:none}
-.nav-a11y-open{border:1px solid var(--line,#dce4ee);border-radius:7px;background:#f7f9fc;color:var(--ink,#17243a);font:600 12px/1.3 inherit;padding:10px 12px;min-height:40px;cursor:pointer}
+.nav-a11y-open{border:1px solid var(--line,#dce4ee);border-radius:7px;background:#f7f9fc;color:var(--ink,#17243a);font-family:inherit;font-size:12px;font-weight:600;line-height:1.3;padding:10px 12px;min-height:40px;cursor:pointer}
 #glavna-navigacija .nav-tools{min-width:0}
 @media(max-width:1180px){
   #glavna-navigacija{align-items:stretch}
