@@ -16261,3 +16261,40 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
 .participant-profile-form .registration-submit{grid-column:1/-1;justify-self:start}
 .participant-profile-form .registration-form-status{grid-column:1/-1;margin:0}
 @media(max-width:560px){.participant-profile-form{grid-template-columns:1fr}.participant-profile-form .registration-submit{width:100%}}
+
+/* Community features: optional daily challenges, volunteer applications and achievement badges. */
+.community-section,.community-volunteer-section{margin-top:54px;margin-bottom:54px;padding:clamp(24px,4vw,42px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(135deg,#f7faff,#fff 65%);box-shadow:var(--shadow)}
+.community-section h2,.community-volunteer-section h2{margin:5px 0 12px;font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.6rem);color:var(--navy)}
+.community-intro,.community-volunteer-copy>p{max-width:760px;color:var(--muted)}
+.community-challenge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:22px}
+.community-challenge-card{padding:20px;border:1px solid #dce6f2;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(11,25,48,.05)}
+.community-challenge-meta{display:flex;justify-content:space-between;gap:12px;color:#5d6d82;font-size:.78rem;font-weight:700}
+.community-challenge-meta span{color:#8a6827}
+.community-challenge-card h3{margin:12px 0 6px;color:var(--navy);font-size:1.12rem}
+.community-challenge-card p{margin:0 0 14px;color:#526178}
+.community-challenge-card small,.community-footnote{color:#718096;font-size:.82rem}
+.community-empty{grid-column:1/-1;padding:18px;border:1px dashed #cad6e4;border-radius:14px;color:#64748b}
+.community-volunteer-section{display:grid;grid-template-columns:minmax(0,.9fr) minmax(320px,1.1fr);gap:34px;align-items:start}
+.community-volunteer-copy ul{padding-left:20px;color:#53647a}
+.community-volunteer-form{display:grid;gap:13px;padding:22px;border:1px solid var(--line);border-radius:20px;background:#fff}
+.community-volunteer-form>label,.community-admin-form>label{display:grid;gap:6px;color:#31445e;font-size:.88rem;font-weight:650}
+.community-volunteer-form input,.community-volunteer-form select,.community-volunteer-form textarea,.community-admin-form input,.community-admin-form select,.community-admin-form textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid #d5deea;border-radius:10px;background:#fff;color:#17243a;font:inherit}
+.community-volunteer-form textarea,.community-admin-form textarea{resize:vertical}
+.community-volunteer-form .community-consent{display:flex;align-items:flex-start;gap:10px;font-weight:500;line-height:1.5}
+.community-consent input{width:18px;min-width:18px;min-height:18px;margin-top:3px}
+.community-honeypot{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+.community-submit{justify-self:start}
+.community-form-status{margin:0;color:#64748b;font-size:.84rem}
+.community-form-status.is-success{color:#18734a}
+.participant-badges{margin:22px 0;padding:20px;border:1px solid var(--line);border-radius:18px;background:#fbfcfe}
+.participant-badges h4{margin:0 0 5px;font-size:1.05rem;color:var(--navy)}
+.participant-badges>p{margin:0 0 14px;color:var(--muted);font-size:.88rem}
+.participant-badge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.participant-badge{display:grid;justify-items:start;gap:5px;padding:13px;border:1px solid #d9e1eb;border-radius:14px;background:#fff}
+.participant-badge-icon{display:grid;place-items:center;min-width:48px;height:38px;padding:0 8px;border-radius:10px;background:#eaf0f7;color:#284365;font-size:.78rem;font-weight:800}
+.participant-badge strong{color:#263b55;font-size:.9rem}
+.participant-badge small{color:#6c7a8d}
+.participant-badge em{font-size:.72rem;font-style:normal;font-weight:700;color:#8a6827}
+.participant-badge.is-earned{border-color:#d9c28c;background:#fffdf7}
+.participant-badge.is-earned .participant-badge-icon{background:#f4e7c5;color:#765515}
+@media(max-width:760px){.community-volunteer-section{grid-template-columns:1fr}.community-section,.community-volunteer-section{padding:22px;border-radius:20px}.community-challenge-meta{flex-wrap:wrap}}
