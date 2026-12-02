@@ -5,7 +5,8 @@
 .world-map-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(150px,.8fr);gap:14px;align-items:center}
 #participant-world-map{min-width:0;border-radius:14px;overflow:hidden;background:rgba(95,140,190,.07)}
 #participant-world-map svg{display:block;width:100%;height:auto;min-height:170px}
-.map-landmass{fill:rgba(105,145,175,.19);stroke:rgba(165,190,215,.28);stroke-width:1.2;stroke-linejoin:round}\n.map-grid-line{stroke:rgba(160,185,215,.16);stroke-width:1;stroke-dasharray:3 5}
+.map-landmass{fill:rgba(105,145,175,.19);stroke:rgba(165,190,215,.28);stroke-width:1.2;stroke-linejoin:round}
+.map-grid-line{stroke:rgba(160,185,215,.16);stroke-width:1;stroke-dasharray:3 5}
 .map-country-dot{fill:#e7bd69;stroke:#fff;stroke-width:1.5;opacity:.9}
 .country-map-list{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-height:230px;overflow:auto}
 .country-map-row{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;color:var(--muted,#a9b7ca)}
