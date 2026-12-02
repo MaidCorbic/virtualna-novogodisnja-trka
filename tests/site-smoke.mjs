@@ -220,19 +220,7 @@ async function inspect(label, contextOptions) {
     assert.ok(navMetrics.left >= -1 && navMetrics.right <= navMetrics.viewportWidth + 1, `${label}: mobile menu stays inside the screen`);
     assert.ok(navMetrics.scrollWidth <= navMetrics.width + 1, `${label}: mobile menu has no horizontal overflow`);
     assert.ok(navMetrics.links.every(height => height >= 40), `${label}: mobile menu links remain easy to tap`);
-    const challengeTrack = page.locator("#hero-challenge-track");
-    await challengeTrack.evaluate(node => {
-      const r = node.getBoundingClientRect();
-      node.dispatchEvent(new PointerEvent("pointerdown", { bubbles:true, pointerType:"touch", clientX:r.right - 48, clientY:r.top + 120 }));
-      node.dispatchEvent(new PointerEvent("pointerup", { bubbles:true, pointerType:"touch", clientX:r.left + 48, clientY:r.top + 122 }));
-    });
-    assert.equal(await page.locator('.hero-challenge-dot[data-slide="1"]').getAttribute("aria-current"), "true", `${label}: swiping left advances the challenge card`);
-    await challengeTrack.evaluate(node => {
-      const r = node.getBoundingClientRect();
-      node.dispatchEvent(new PointerEvent("pointerdown", { bubbles:true, pointerType:"touch", clientX:r.left + 48, clientY:r.top + 120 }));
-      node.dispatchEvent(new PointerEvent("pointerup", { bubbles:true, pointerType:"touch", clientX:r.right - 48, clientY:r.top + 122 }));
-    });
-    assert.equal(await page.locator('.hero-challenge-dot[data-slide="0"]').getAttribute("aria-current"), "true", `${label}: swiping right returns to the first challenge card`);
+    assert.equal(await page.locator(".hero-challenge-track > .hero-event-card").count(), 1, `${label}: only the main-period hero card is present`);
   }
   await page.locator("#sky-toggle").click();
   assert.equal(await page.locator("#sky-toggle").getAttribute("aria-pressed"), "true", `${label}: aurora toggle activates`);
