@@ -96,6 +96,15 @@ Maid Čorbić · Tuzla, Bosna i Hercegovina
 
 Brojači se učitavaju iz Supabase RPC funkcije `get_public_event_stats`. Prikazuju samo zbirni broj odobrenih učesnika i kilometre iz odobrenih aktivnosti; lični podaci nisu javno izloženi. Ako Supabase nije dostupan, stranica zadržava početni statički prikaz.
 
+## Zajednički cilj, bedževi i dijeljenje rezultata
+
+- Javni kilometarski cilj počinje na **5.000 km** i može ga promijeniti ovlašteni administrator u Admin panelu. Zbir se računa isključivo iz aktivnosti sa statusom `approved` i učesnika sa odobrenom prijavom.
+- Javni prikaz cilja osvježava se automatski svakih 60 sekundi. Funkcija `get_public_community_goal()` vraća samo agregatne vrijednosti i postavke cilja.
+- Učesnički panel dohvaća bedževe kroz `get_participant_badges(p_participant_code, p_access_token)`. Bedževi se računaju na serveru iz odobrenih aktivnosti; uključuju kilometarske pragove, kontinuitet, broj aktivnosti, raznovrsnost sportova, novogodišnju aktivnost i službeni finisher status.
+- Kartica rezultata se generiše lokalno u pregledniku, bez slanja imena ili kilometraže trećoj strani. Dostupni su formati Instagram Story (9:16) i feed objava (4:5), preuzimanje PNG-a i izvorno dijeljenje fajla kada ga preglednik podržava.
+- Admin podešavanje zajedničkog cilja zahtijeva postojeću administratorsku dozvolu `activities.review`; javni korisnici mogu čitati samo cilj, nikako ga mijenjati.
+- SQL migracija: `supabase/migrations/20261202180000_community_goal_and_advanced_badges.sql`. Migracija je primijenjena na povezanu Supabase bazu.
+
 ## Kontakt-forma
 
 Kontakt-forma koristi FormSubmit AJAX endpoint i šalje poruke na privremenu adresu `detrix233@gmail.com`. Pri prvom slanju FormSubmit može poslati aktivacijsku poruku; forma neće isporučivati poruke dok adresa ne bude potvrđena. FormSubmit je vanjski pružalac usluge i treba ga navesti u konačnoj politici privatnosti.

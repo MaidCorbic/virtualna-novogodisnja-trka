@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./admin.css?v=20261202-27">
+  <link rel="stylesheet" href="./admin.css?v=20261202-28">
 </head>
 <body>
   <header class="admin-header">
@@ -76,6 +76,17 @@
         <article class="stat-card"><span>SPORTSKI KLUBOVI</span><strong id="stat-clubs">—</strong><small>Različiti klubovi među odobrenima</small></article>
         <article class="stat-card"><span>ČLANOVI KLUBOVA</span><strong id="stat-club-members">—</strong><small>Odobreni učesnici koji su naveli klub</small></article>
       </div>
+
+      <section class="panel data-panel" id="admin-community-goal" hidden>
+        <div class="section-heading"><div><p class="eyebrow">ZAJEDNIČKI IZAZOV</p><h2>Upravljanje kilometarskim ciljem</h2></div><span class="section-meta">Javni prikaz na početnoj stranici</span></div>
+        <p class="table-footnote">Postavi zajedničku kilometražu koju svi učesnici zajedno pokušavaju ostvariti. U obračun ulaze isključivo kilometri odobrenih aktivnosti učesnika s odobrenom prijavom.</p>
+        <form id="community-goal-admin-form" class="community-goal-admin-form">
+          <label for="community-goal-target">Cilj u kilometrima<input id="community-goal-target" name="target_km" type="number" min="1" max="10000000" step="1" required value="5000"></label>
+          <label for="community-goal-headline">Naslov javnog cilja<input id="community-goal-headline" name="headline" type="text" minlength="3" maxlength="100" required value="Zajedno do 5.000 kilometara"></label>
+          <button class="button button-primary" id="community-goal-save" type="submit">Sačuvaj cilj</button>
+        </form>
+        <p class="status-message" id="community-goal-admin-status" role="status" aria-live="polite"></p>
+      </section>
 
       <section class="panel data-panel admin-work-queue" id="admin-work-queue">
         <div class="section-heading"><div><p class="eyebrow">OPERATIVNI CENTAR</p><h2>Zadaci koji čekaju reakciju</h2></div><span class="section-meta" id="work-queue-updated">Nakon učitavanja</span></div>
@@ -376,5 +387,6 @@
   <footer class="admin-footer">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</footer>
   <script type="module" src="./admin.js?v=20261202-26"></script>
   <script type="module" src="./community-admin.js?v=20261202-02"></script>
+  <script type="module" src="./community-goal-admin.js?v=20261202-01"></script>
 </body>
 </html>

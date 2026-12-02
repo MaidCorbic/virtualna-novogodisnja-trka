@@ -166,6 +166,14 @@ if (form) {
       });
       if (profileResponse.error) throw profileResponse.error;
       const profile = profileResponse.data;
+      let badgeRows = [];
+      if (record.registration_status === "approved") {
+        const badgeResponse = await raceSupabase.rpc("get_participant_badges", {
+          p_participant_code: code, p_access_token: token
+        });
+        if (badgeResponse.error) throw badgeResponse.error;
+        badgeRows = Array.isArray(badgeResponse.data) ? badgeResponse.data : [];
+      }
 
       const heading = document.createElement("h3");
       heading.textContent = t("Moj napredak · ") + record.participant_code;
@@ -216,14 +224,14 @@ if (form) {
       badgeIntro.textContent = t("Značke se dodjeljuju automatski prema odobrenim aktivnostima. Ne utiču na osnovni uslov od 4 km.");
       const badgeGrid = document.createElement("div");
       badgeGrid.className = "participant-badge-grid";
-      const badgeDefinitions = [
-        { title: t("Prvi kilometar"), detail: t("Prvi odobreni kilometar"), earned: approvedKm >= 1, icon: "1 KM" },
-        { title: t("Deset kilometara"), detail: t("Ukupno 10 odobrenih km"), earned: approvedKm >= 10, icon: "10 KM" },
-        { title: t("Četvrtina stotke"), detail: t("Ukupno 25 odobrenih km"), earned: approvedKm >= 25, icon: "25 KM" },
-        { title: t("Pedeset kilometara"), detail: t("Ukupno 50 odobrenih km"), earned: approvedKm >= 50, icon: "50 KM" },
-        { title: t("Aktivni ritam"), detail: t("Pet odobrenih aktivnosti"), earned: Number(record.approved_activities) >= 5, icon: "5×" },
-        { title: t("Završni izazov"), detail: t("Organizator potvrdio završetak"), earned: record.achievement_approved === true, icon: "FIN" }
-      ];
+      const badgeDefinitions = badgeRows.map((item) => ({
+        title: t(item.title),
+        detail: t(item.description),
+        earned: item.earned === true,
+        icon: String(item.icon || "★"),
+        progress: Number(item.progress) || 0,
+        target: Number(item.target) || 1
+      }));
       for (const badge of badgeDefinitions) {
         const card = document.createElement("article");
         card.className = "participant-badge" + (badge.earned ? " is-earned" : " is-locked");
@@ -231,7 +239,14 @@ if (form) {
         const name = document.createElement("strong"); name.textContent = badge.title;
         const detail = document.createElement("small"); detail.textContent = badge.detail;
         const state = document.createElement("em"); state.textContent = badge.earned ? t("Osvojeno") : t("Još nije osvojeno");
-        card.append(icon,name,detail,state); badgeGrid.append(card);
+        card.append(icon,name,detail);
+        if (!badge.earned && badge.target > 1) {
+          const progress = document.createElement("div"); progress.className = "participant-badge-progress";
+          const progressFill = document.createElement("span");
+          progressFill.style.width = Math.min(100, Math.max(0, badge.progress / badge.target * 100)) + "%";
+          progress.append(progressFill); card.append(progress);
+        }
+        card.append(state); badgeGrid.append(card);
       }
       badgeSection.append(badgeHeading,badgeIntro,badgeGrid);
 
@@ -293,6 +308,11 @@ if (form) {
       });
       profileSection.append(profileTitle,profileHint,profileForm);
       result.append(profileSection);
+      if (record.registration_status === "approved" && Number(record.approved_kilometres) > 0) {
+        document.dispatchEvent(new CustomEvent("race-participant-achievements", {
+          detail: { result, record, profile, badges: badgeRows }
+        }));
+      }
 
       if (record.achievement_approved === true && record.verification_id) {
         const diplomaLink = document.createElement("a");

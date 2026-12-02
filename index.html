@@ -48,6 +48,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="./site-bundle.css?v=20261202-07">
   <link rel="stylesheet" href="./public-notice.css?v=20261202-01">
+  <link rel="stylesheet" href="./community-achievements.css?v=20261202-02">
 </head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -541,6 +542,16 @@
           <h2 id="event-results-title">Kilometri koji <em>nas povezuju.</em></h2>
           <p>Broj odobrenih učesnika, kilometara, zastupljenih država i sportskih klubova. Podaci se ažuriraju iz evidencije organizatora.</p>
         </div>
+        <section class="community-goal" data-community-goal data-state="loading" aria-labelledby="community-goal-title">
+          <span class="community-goal-kicker">ZAJEDNIČKI IZAZOV · TUZLA 2026/2027</span>
+          <h3 id="community-goal-title" data-goal-headline>Zajedno do 5.000 kilometara</h3>
+          <div class="community-goal-stats">
+            <div class="community-goal-value"><span data-goal-value>0</span> <small>km</small></div>
+            <div class="community-goal-target">ZAJEDNIČKI CILJ<strong><span data-goal-target>5.000</span> km</strong></div>
+          </div>
+          <div class="community-goal-track" role="progressbar" aria-label="Napredak zajedničkog kilometarskog cilja" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-goal-fill></span></div>
+          <div class="community-goal-foot"><strong data-goal-percent>0%</strong><span data-goal-remaining>Učitavamo odobrene kilometre…</span></div>
+        </section>
         <div class="event-results-grid">
           <article class="event-result-card"><span>ODOBRENI UČESNICI</span><strong data-final-participants>0</strong><small>učesnika</small></article>
           <article class="event-result-card event-result-card-featured"><span>UKUPNO ODOBRENIH KILOMETARA</span><strong data-final-kilometres>0</strong><small>kilometara zajedničkog izazova</small></article>
@@ -889,9 +900,11 @@
   <script type="module" src="./supabase-client.js?v=20261127-01"></script>
   <script type="module" src="./public-notice.js?v=20261202-01"></script>
   <script type="module" src="./registration.js?v=20261202-05"></script>
-  <script type="module" src="./participant-status.js?v=20261202-04"></script>
+  <script type="module" src="./participant-status.js?v=20261202-05"></script>
   <script type="module" src="./activity-submit.js?v=20261130-02"></script>
   <script type="module" src="./event-extras.js?v=20261201-01"></script>
+  <script type="module" src="./community-goal.js?v=20261202-02"></script>
+  <script type="module" src="./participant-achievements.js?v=20261202-02"></script>
   <script type="module" src="./community-features.js?v=20261202-02"></script>
 </body>
 </html>
