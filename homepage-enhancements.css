@@ -1,0 +1,346 @@
+/* Homepage visual refinements — December 2026 */
+
+/* Consistent, crisp line icons for the three desktop display controls. */
+.site-header #glavna-navigacija .nav-tools .nav-tool-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Keep the two community destinations visible in the desktop navigation. */
+@media (min-width: 761px) {
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#mapa-uspjeha"],
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#zid-finishera"] {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 34px !important;
+    height: auto !important;
+    padding: 6px clamp(4px, .48vw, 8px) !important;
+    border-radius: 8px !important;
+    color: #344b63 !important;
+    font-size: clamp(8px, .68vw, 10px) !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+  }
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#mapa-uspjeha"]:hover,
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#zid-finishera"]:hover,
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#mapa-uspjeha"]:focus-visible,
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#zid-finishera"]:focus-visible {
+    border-color: #d8c08b !important;
+    background: #f8f3e8 !important;
+    color: #173b32 !important;
+  }
+}
+
+/* Hero typewriter: reserve enough room to avoid layout shifts while typing. */
+.hero-lead.hero-typewriter {
+  position: relative;
+  min-height: 3.5em;
+  max-width: 620px;
+  text-wrap: pretty;
+}
+.hero-typewriter-text { overflow-wrap: break-word; }
+.hero-typewriter-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -.13em;
+  border-radius: 2px;
+  background: #e8c477;
+  animation: heroCaretBlink 1s steps(2, start) infinite;
+}
+.hero-typewriter.is-static .hero-typewriter-caret { display: none; }
+@keyframes heroCaretBlink { to { visibility: hidden; } }
+
+/* Registration banner: a festive evergreen palette instead of the previous blue. */
+.registration-open-banner .countdown-shell {
+  border-color: rgba(239, 211, 157, .48) !important;
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(230, 197, 128, .20), transparent 38%),
+    radial-gradient(ellipse at 92% 100%, rgba(193, 150, 87, .16), transparent 35%),
+    linear-gradient(118deg, #173a31 0%, #21483a 55%, #344d3c 100%) !important;
+  box-shadow: 0 22px 54px rgba(14, 43, 33, .22), inset 0 1px rgba(255,255,255,.16) !important;
+}
+.registration-open-banner .countdown-shell::before {
+  border-color: rgba(241, 218, 174, .22) !important;
+  box-shadow: 0 0 0 16px rgba(241,218,174,.045), 0 0 0 35px rgba(241,218,174,.025) !important;
+}
+.registration-open-banner .countdown-shell::after {
+  background: radial-gradient(circle, rgba(231, 196, 119, .18), transparent 70%) !important;
+}
+.registration-open-banner .countdown-intro h2,
+.registration-open-banner .countdown-intro h2 em {
+  color: #fffaf0 !important;
+}
+.registration-open-banner .countdown-intro h2 em { color: #f0d49a !important; }
+.registration-open-banner .countdown-intro p { color: rgba(250, 247, 237, .82) !important; }
+.registration-open-banner .countdown-eyebrow { color: #f0d49a !important; }
+.registration-open-banner .button-register-compact {
+  min-height: 48px;
+  border: 1px solid rgba(255, 244, 218, .62);
+  border-radius: 11px;
+  background: linear-gradient(135deg, #f1d99f, #d4ad63) !important;
+  color: #1a352d !important;
+  box-shadow: 0 9px 22px rgba(5, 24, 17, .22);
+  font-weight: 900;
+}
+.registration-open-banner .button-register-compact:hover {
+  background: linear-gradient(135deg, #f8e8bd, #e3c17d) !important;
+  box-shadow: 0 12px 26px rgba(5, 24, 17, .28);
+}
+
+/* Dates: align both columns to the same top edge and balance the three key facts. */
+@media (min-width: 960px) {
+  #rokovi.dates-section {
+    grid-template-columns: minmax(270px, .82fr) minmax(0, 1.18fr) !important;
+    align-items: start !important;
+    gap: clamp(28px, 5vw, 68px) !important;
+  }
+  #rokovi .dates-intro {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 !important;
+    text-align: center !important;
+  }
+  #rokovi .dates-intro > .section-kicker::after {
+    content: "❄";
+    display: inline-block;
+    margin-left: 12px;
+    color: #bd9855;
+    font-size: 19px;
+    line-height: 1;
+    vertical-align: -2px;
+    filter: drop-shadow(0 3px 8px rgba(189,152,85,.25));
+    animation: dateSnowDrift 7s ease-in-out infinite;
+  }
+  #rokovi .dates-stats {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 24px 0 0 !important;
+  }
+  #rokovi .dates-minimum {
+    display: flex;
+    min-width: 0;
+    min-height: 112px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 8px;
+    border: 1px solid rgba(183, 151, 91, .25);
+    border-radius: 13px;
+    background: linear-gradient(145deg, #fffdf8, #f6f1e7);
+    text-align: center;
+  }
+  #rokovi .dates-minimum > strong {
+    color: #92713a;
+    font-size: clamp(25px, 2.6vw, 34px);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  #rokovi .dates-minimum > span {
+    color: #59697c;
+    font-size: 10px;
+    font-weight: 750;
+    line-height: 1.4;
+  }
+  #rokovi .date-timeline {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    align-self: start;
+  }
+  .public-community-insights {
+    position: relative;
+    z-index: 2;
+    margin-top: -26px !important;
+    gap: 16px !important;
+  }
+}
+@keyframes dateSnowDrift {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-3px) rotate(12deg); }
+}
+
+/* FAQ rows: keep the question and circular expand control on one visual baseline. */
+#pitanja .faq-item > summary {
+  display: flex;
+  min-height: 66px;
+  align-items: center;
+  box-sizing: border-box;
+  padding-top: 15px;
+  padding-bottom: 15px;
+  line-height: 1.4;
+}
+#pitanja .faq-item > summary::after {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Community map and finisher cards share one tidy, elevated row on desktop. */
+#mapa-uspjeha,
+#zid-finishera { scroll-margin-top: 110px; }
+#mapa-uspjeha .section-kicker,
+#zid-finishera .section-kicker { color: #e7bd69; }
+
+/* Volunteer information: a clear lead paragraph and three structured responsibilities. */
+#volonteri .community-volunteer-copy {
+  width: 100%;
+  max-width: none !important;
+  margin: 0 !important;
+  text-align: left !important;
+}
+#volonteri .community-volunteer-copy > .section-kicker {
+  margin: 0 0 9px !important;
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+#volonteri .community-volunteer-copy > h2 {
+  margin: 5px 0 15px;
+  line-height: 1.12;
+}
+#volonteri .community-volunteer-copy > p {
+  max-width: 56ch;
+  margin: 0;
+  color: #56677c;
+  font-size: 15px;
+  line-height: 1.8;
+}
+#volonteri .community-volunteer-copy > ul {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: volunteer-step;
+}
+#volonteri .community-volunteer-copy > ul > li {
+  position: relative;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  padding: 11px 14px 11px 54px;
+  border: 1px solid rgba(173, 190, 211, .42);
+  border-radius: 13px;
+  background: rgba(255,255,255,.76);
+  color: #42546b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+#volonteri .community-volunteer-copy > ul > li::before {
+  counter-increment: volunteer-step;
+  content: "0" counter(volunteer-step);
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 9px;
+  background: #f2e8d2;
+  color: #8b6a32;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .04em;
+  transform: translateY(-50%);
+}
+#volonteri .community-volunteer-form {
+  align-self: start;
+  box-shadow: 0 14px 34px rgba(11, 25, 48, .07);
+}
+
+html[data-theme="dark"] #rokovi .dates-minimum {
+  border-color: rgba(211, 183, 126, .25);
+  background: linear-gradient(145deg, #17283c, #122135);
+}
+html[data-theme="dark"] #rokovi .dates-minimum > strong { color: #e7c47f; }
+html[data-theme="dark"] #rokovi .dates-minimum > span { color: #c3cede; }
+html[data-theme="dark"] #volonteri .community-volunteer-copy > p { color: #c0cede; }
+html[data-theme="dark"] #volonteri .community-volunteer-copy > ul > li {
+  border-color: #30445e;
+  background: #14243a;
+  color: #d2ddec;
+}
+html[data-theme="dark"] #volonteri .community-volunteer-copy > ul > li::before {
+  background: #3c3425;
+  color: #e7c47f;
+}
+
+@media (max-width: 959px) {
+  #rokovi.dates-section {
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 28px !important;
+  }
+  #rokovi .dates-intro {
+    width: 100%;
+    max-width: 650px;
+    margin-inline: auto !important;
+    text-align: center !important;
+  }
+  #rokovi .dates-intro > .section-kicker::after {
+    content: "❄";
+    display: inline-block;
+    margin-left: 10px;
+    color: #bd9855;
+    font-size: 18px;
+    vertical-align: -2px;
+  }
+  #rokovi .dates-stats {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+    width: 100% !important;
+    max-width: 650px !important;
+    margin: 22px auto 0 !important;
+  }
+  #rokovi .date-timeline {
+    width: 100% !important;
+    max-width: 760px !important;
+    margin-inline: auto !important;
+  }
+  .public-community-insights { margin-top: 18px !important; }
+  #volonteri .community-volunteer-section { align-items: start; }
+}
+@media (max-width: 520px) {
+  .hero-lead.hero-typewriter { min-height: 5em; }
+  #rokovi .dates-stats { gap: 6px !important; }
+  #rokovi .dates-minimum {
+    min-width: 0;
+    padding: 10px 5px;
+  }
+  #rokovi .dates-minimum > strong { font-size: 25px; }
+  #rokovi .dates-minimum > span { font-size: 9px; }
+  #pitanja .faq-item > summary {
+    min-height: 62px;
+    padding-right: 52px;
+    padding-left: 17px;
+    font-size: 15px;
+  }
+  #pitanja .faq-item > summary::after { right: 15px; }
+  #volonteri .community-volunteer-copy > ul > li {
+    padding-left: 49px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-typewriter-caret,
+  #rokovi .dates-intro > .section-kicker::after {
+    animation: none !important;
+  }
+}
