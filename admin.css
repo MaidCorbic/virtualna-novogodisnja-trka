@@ -784,3 +784,20 @@ html[data-admin-theme="dark"] .work-queue-count,html[data-admin-theme="dark"] .q
   .table-wrap { -webkit-overflow-scrolling: touch; }
   button, a, input, select, textarea { touch-action: manipulation; }
 }
+
+/* Public organiser notice centre */
+.public-notice-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.public-notice-field{display:grid;gap:6px;min-width:0}
+.public-notice-field label{font-size:11px;font-weight:800;color:var(--muted)}
+.public-notice-field input,.public-notice-field select,.public-notice-field textarea{width:100%;min-height:42px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:500 13px Inter,sans-serif}
+.public-notice-field textarea{min-height:92px;resize:vertical}
+.public-notice-field small{font-size:10px;color:var(--muted)}
+.public-notice-title-field,.public-notice-message-field{grid-column:1/-1}
+.public-notice-active{display:flex;align-items:center;gap:9px;min-height:42px;font-size:11px;font-weight:700;color:var(--ink)}
+.public-notice-active input{width:18px;height:18px;accent-color:var(--navy)}
+.public-notice-form .button{align-self:center;justify-self:start}
+.public-notice-list-heading{margin-top:24px}
+.public-notice-list-heading h3{margin:0;color:var(--navy);font:700 17px Sora,Inter,sans-serif}
+html[data-admin-theme="dark"] .public-notice-form{background:#0d2033;border-color:#2e4962}
+html[data-admin-theme="dark"] .public-notice-field input,html[data-admin-theme="dark"] .public-notice-field select,html[data-admin-theme="dark"] .public-notice-field textarea{background:#13273b;border-color:#36516a;color:#e5eef8}
+@media(max-width:700px){.public-notice-form{grid-template-columns:1fr;padding:12px}.public-notice-title-field,.public-notice-message-field{grid-column:auto}.public-notice-form .button{width:100%;min-height:46px}.public-notice-list-heading{align-items:center}.public-notice-list-heading .button{min-height:42px}}
