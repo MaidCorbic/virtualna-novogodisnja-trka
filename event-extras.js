@@ -61,9 +61,7 @@ function localeCopy() {
 function renderLeaderboard(rows) {
   if (!leaderboardBody) return;
   leaderboardRows = Array.isArray(rows) ? rows : [];
-  const sortedRows = [...leaderboardRows].sort((a,b) => leaderboardSort?.value === "activities"
-    ? Number(b.activity_count || 0) - Number(a.activity_count || 0) || Number(b.total_km || 0) - Number(a.total_km || 0)
-    : Number(b.total_km || 0) - Number(a.total_km || 0) || Number(b.activity_count || 0) - Number(a.activity_count || 0));
+  const sortedRows = leaderboardRows;
   const labels = localeCopy();
   leaderboardBody.replaceChildren();
   if (!sortedRows.length) {
@@ -78,7 +76,7 @@ function renderLeaderboard(rows) {
   sortedRows.forEach((entry, index) => {
     const row = document.createElement("tr");
     const values = [
-      String(index + 1),
+      String(entry.rank_no ?? (index + 1)),
       entry.display_name || "Učesnik",
       new Intl.NumberFormat(document.documentElement.lang || "bs").format(Number(entry.activity_count || 0)),
       new Intl.NumberFormat(document.documentElement.lang || "bs", { maximumFractionDigits: 2 }).format(Number(entry.total_km || 0))
@@ -118,7 +116,7 @@ async function loadFinalResults() {
   const [statsResult, countriesResult, rankingResult, clubResult] = await Promise.allSettled([
     raceSupabase.rpc("get_public_event_stats"),
     raceSupabase.rpc("get_public_country_stats"),
-    raceSupabase.rpc("get_public_rankings"),
+    raceSupabase.rpc("get_public_rankings", { p_sort_by: leaderboardSort?.value || "km" }),
     raceSupabase.rpc("get_public_club_stats")
   ]);
 
@@ -186,7 +184,7 @@ async function loadFinalResults() {
   }
 }
 loadFinalResults();
-leaderboardSort?.addEventListener("change", () => renderLeaderboard(leaderboardRows));
+leaderboardSort?.addEventListener("change", () => loadFinalResults());
 window.addEventListener("race-language-change", loadFinalResults);
 // Refresh public aggregates periodically so newly approved activities and clubs appear without a reload.
 window.setInterval(() => {
