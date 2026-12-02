@@ -50,7 +50,7 @@
   <link rel="stylesheet" href="./public-notice.css?v=20261202-01">
   <link rel="stylesheet" href="./community-achievements.css?v=20261202-02">
   <link rel="stylesheet" href="./public-community.css?v=20261202-03">
-  <link rel="stylesheet" href="./accessibility.css?v=20261202-01">\n</head>
+  <link rel="stylesheet" href="./accessibility.css?v=20261202-01">\n  <link rel="stylesheet" href="./mobile-menu.css?v=20261202-01">\n</head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <span class="ny-progress__fill" id="ny-progress-fill"></span>
@@ -88,33 +88,49 @@
         <span></span><span></span><span></span>
       </button>
       <nav id="glavna-navigacija" aria-label="Glavna navigacija">
-        <a href="#ucesce">Učešće</a>
-        <a href="#aktivnosti">Aktivnosti</a>
-        <a href="#pravila">Pravila</a>
-        <a href="#poredak">Poredak</a>
-        <a href="#dnevni-izazovi">Dnevni izazovi</a>
-        <a href="#volonteri">Volonteri</a>
-        <a href="#rokovi">Rokovi</a>
-        <a href="#pitanja">FAQ</a>
-        <a href="#prijavi-problem">Prijavi problem</a>
-         <a href="#kontakt">Kontakt</a>
-        <a class="nav-workflow nav-workflow-activity" href="#dostava-aktivnosti">Pošalji aktivnost</a>
-        <a class="nav-workflow nav-workflow-status" href="#provjera-statusa">Moj napredak</a>
-        <a class="nav-cta" href="#registracijski-obrazac">Prijava</a>
-        <a class="nav-admin" href="./admin.html" aria-label="Otvori administratorski panel">Admin panel</a>
-        <div class="nav-tools" aria-label="Postavke prikaza">
-          <button class="snow-toggle" type="button" id="snow-toggle" aria-label="Isključi snijeg" aria-pressed="true"><span class="snow-toggle-icon" aria-hidden="true">❄</span><span id="snow-toggle-label">Snijeg: uključen</span></button>
-          <button class="sky-toggle" type="button" id="sky-toggle" aria-label="Uključi auroru i zvijezde" aria-pressed="false"><span aria-hidden="true">✦</span><span id="sky-toggle-label">Aurora: isključena</span></button>
-          <button class="music-toggle" type="button" id="music-toggle" aria-label="Pusti Jingle Bells" aria-pressed="false"><span class="music-toggle-icon" aria-hidden="true">♫</span><span id="music-toggle-label">Muzika: isključena</span></button>
-          <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Uključi tamnu temu" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span><span class="theme-label" id="theme-toggle-label">Tamna tema</span></button>
-          <label class="language-picker"><span class="visually-hidden">Odaberi jezik</span>
-            <select id="language-select" aria-label="Odaberi jezik">
-              <option value="bs">🇧🇦 BS</option>
-              <option value="en">🇬🇧 ENG</option>
-              <option value="de">🇩🇪 DE</option>
-            </select>
-          </label>
+        <div class="nav-mobile-group nav-group-explore">
+          <span class="nav-mobile-heading">ISTRAŽI</span>
+          <a href="#pocetak">Početna</a>
+          <a href="#ucesce">Učešće</a>
+          <a href="#aktivnosti">Aktivnosti</a>
+          <a href="#pravila">Pravila</a>
+          <a href="#poredak">Poredak i rezultati</a>
+          <a href="#dnevni-izazovi">Dnevni izazovi</a>
+          <a href="#volonteri">Volonteri</a>
+          <a href="#rokovi">Rokovi i kalendar</a>
         </div>
+        <div class="nav-mobile-group nav-group-participant">
+          <span class="nav-mobile-heading">MOJA TRKA</span>
+          <a class="nav-workflow nav-workflow-status" href="#provjera-statusa">Moj profil i napredak</a>
+          <a class="nav-workflow nav-workflow-activity" href="#dostava-aktivnosti">Pošalji aktivnost</a>
+          <a class="nav-cta" href="#registracijski-obrazac">Prijava</a>
+        </div>
+        <div class="nav-mobile-group nav-group-support">
+          <span class="nav-mobile-heading">PODRŠKA</span>
+          <a href="#pitanja">Pomoć i FAQ</a>
+          <a href="#prijavi-problem">Prijavi problem</a>
+          <a href="#kontakt">Kontakt organizatora</a>
+          <a href="#privatnost">Privatnost podataka</a>
+          <a href="#public-event-notice" id="nav-notice-link" hidden>Obavijesti organizatora</a>
+        </div>
+        <div class="nav-mobile-group nav-group-settings">
+          <span class="nav-mobile-heading">POSTAVKE</span>
+          <div class="nav-tools" aria-label="Postavke prikaza">
+            <button class="snow-toggle" type="button" id="snow-toggle" aria-label="Isključi snijeg" aria-pressed="true"><span class="snow-toggle-icon" aria-hidden="true">❄</span><span id="snow-toggle-label">Snijeg: uključen</span></button>
+            <button class="sky-toggle" type="button" id="sky-toggle" aria-label="Uključi auroru i zvijezde" aria-pressed="false"><span aria-hidden="true">✦</span><span id="sky-toggle-label">Aurora: isključena</span></button>
+            <button class="music-toggle" type="button" id="music-toggle" aria-label="Pusti Jingle Bells" aria-pressed="false"><span class="music-toggle-icon" aria-hidden="true">♫</span><span id="music-toggle-label">Muzika: isključena</span></button>
+            <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Uključi tamnu temu" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span><span class="theme-label" id="theme-toggle-label">Tamna tema</span></button>
+            <button class="nav-a11y-open" type="button" id="nav-a11y-open">Pristupačnost</button>
+            <label class="language-picker"><span class="visually-hidden">Odaberi jezik</span>
+              <select id="language-select" aria-label="Odaberi jezik">
+                <option value="bs">🇧🇦 BS</option>
+                <option value="en">🇬🇧 ENG</option>
+                <option value="de">🇩🇪 DE</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <a class="nav-admin" href="./admin.html" aria-label="Otvori administratorski panel">Admin panel</a>
       </nav>
     </div>
   </header>
@@ -935,7 +951,7 @@
   </footer>
 
 
-  <script src="./accessibility.js?v=20261202-01" defer></script>\n  <script src="./script.js?v=20261201-05" defer></script>
+  <script src="./accessibility.js?v=20261202-01" defer></script>\n  <script src="./mobile-menu.js?v=20261202-01" defer></script>\n  <script src="./script.js?v=20261201-05" defer></script>
   <script src="./hero-challenge-cards.js?v=20261202-06" defer></script>
   <script src="./site-meta.js?v=20261201-07" defer></script>
   <script src="./i18n.js?v=20261201-01" defer></script>
