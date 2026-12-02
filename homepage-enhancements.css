@@ -1713,3 +1713,56 @@ html[data-theme="dark"] #rokovi .date-row .date-path-chip{color:#e0bd77!importan
     font-size:11px !important;
   }
 }
+
+
+/* Final user corrections: date copy fully centered and pathway labels separated. */
+#rokovi .date-row > div:not(.date-marker) {
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  grid-auto-flow:row !important;
+  justify-items:center !important;
+  align-items:center !important;
+  width:100% !important;
+  text-align:center !important;
+}
+#rokovi .date-row .date-path-chip,
+#rokovi .date-row .date-type {
+  display:block !important;
+  grid-column:1 / -1 !important;
+  justify-self:center !important;
+  align-self:center !important;
+  width:100% !important;
+  max-width:100% !important;
+  margin:0 !important;
+  text-align:center !important;
+  white-space:normal !important;
+}
+#rokovi .date-row .date-path-chip {
+  width:max-content !important;
+  max-width:100% !important;
+  margin-bottom:2px !important;
+}
+#rokovi .date-row h3,
+#rokovi .date-row p {
+  grid-column:1 / -1 !important;
+  justify-self:stretch !important;
+  width:100% !important;
+  text-align:center !important;
+}
+
+/* The nine activity tiles no longer carry automatic 01–09 labels. */
+#aktivnosti .activity-grid-premium {
+  counter-reset:none !important;
+}
+#aktivnosti .activity-grid-premium .activity-tile-premium {
+  counter-increment:none !important;
+}
+#aktivnosti .activity-grid-premium .activity-tile-premium::after {
+  content:none !important;
+  display:none !important;
+}
+
+/* Remove only the decorative snowflake divider directly under New Year countdown. */
+#novagodina > .winter-section-end {
+  display:none !important;
+}
