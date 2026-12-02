@@ -172,3 +172,19 @@
     box-sizing: border-box !important;
   }
 }
+
+
+/* One menu controller and one predictable collapsed initial state on phones/tablets. */
+@media (max-width: 1279px) {
+  .site-header { position:relative !important; }
+  .site-header .menu-toggle { display:flex !important; }
+  .site-header #glavna-navigacija { display:none !important; }
+  .site-header #glavna-navigacija.is-open { display:grid !important; }
+  .site-header .menu-toggle[aria-expanded="false"] + #glavna-navigacija { display:none !important; }
+}
+@media (max-width: 760px) {
+  .site-header #glavna-navigacija.is-open {
+    grid-template-columns:minmax(0,1fr) !important;
+    align-content:start !important;
+  }
+}
