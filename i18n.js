@@ -709,7 +709,14 @@
     root.lang = selected;
     if (selector) selector.value = selected;
     const languageFlag = document.querySelector("#language-flag");
-    if (languageFlag) languageFlag.textContent = selected === "en" ? "🇬🇧" : selected === "de" ? "🇩🇪" : "🇧🇦";
+    if (languageFlag) {
+      const flags = {
+        bs: '<rect width="30" height="20" fill="#002395"/><path d="M8 0H30V20Z" fill="#FECB00"/><path d="M8 0L30 20" stroke="#fff" stroke-width="1.1"/>',
+        en: '<rect width="30" height="20" fill="#24406F"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="5"/><path d="M0 0L30 20M30 0L0 20" stroke="#C8102E" stroke-width="2.1"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="7"/><path d="M15 0V20M0 10H30" stroke="#C8102E" stroke-width="3.2"/>',
+        de: '<rect width="30" height="6.67" y="0" fill="#111"/><rect width="30" height="6.67" y="6.67" fill="#D00"/><rect width="30" height="6.66" y="13.34" fill="#FFCE00"/>'
+      };
+      languageFlag.innerHTML = flags[selected] || flags.bs;
+    }
     document.title = selected === "en" ? "First Virtual New Year’s Race in Tuzla | 2026/2027" : selected === "de" ? "Erster virtueller Neujahrslauf in Tuzla | 2026/2027" : "Prva virtualna novogodišnja trka u Tuzli | 2026/2027";
     const description = selected === "en" ? "A free virtual sports challenge from Tuzla. Complete at least 4 kilometres through running, walking, cycling, swimming or another accepted activity." : selected === "de" ? "Eine kostenlose virtuelle Sportherausforderung aus Tuzla. Absolviere mindestens 4 Kilometer durch Laufen, Gehen, Radfahren, Schwimmen oder eine andere zugelassene Aktivität." : "Prva virtualna novogodišnja trka u Tuzli. Besplatan sportski izazov za sve, uz najmanje 4 kilometra aktivnosti. Iz Tuzle, pokret za cijeli svijet.";
     const descriptionMeta = document.querySelector('meta[name="description"]'); if(descriptionMeta) descriptionMeta.content = description;
