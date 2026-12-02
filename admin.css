@@ -861,3 +861,10 @@ html[data-admin-theme="dark"] .activity-sla-summary{background:#0d2033;border-co
 .community-admin-note{resize:vertical}
 #admin-community-program .table-wrap{margin-top:14px}
 @media(max-width:900px){.community-admin-grid{grid-template-columns:1fr}}
+
+
+/* Community kilometre goal controls */
+.community-goal-admin-form{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(240px,1.3fr) auto;gap:12px;align-items:end}
+.community-goal-admin-form label{display:grid;gap:7px;color:var(--text,#24364b);font-size:12px;font-weight:750}
+.community-goal-admin-form input{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line,#ccd5df);border-radius:10px;background:var(--surface,#fff);color:var(--text,#24364b)}
+@media(max-width:680px){.community-goal-admin-form{grid-template-columns:1fr}.community-goal-admin-form button{width:100%}}
