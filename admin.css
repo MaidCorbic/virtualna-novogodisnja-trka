@@ -767,3 +767,20 @@ html[data-admin-theme="dark"] .work-queue-count,html[data-admin-theme="dark"] .q
   .admin-quick-nav a{min-height:42px;display:inline-flex;align-items:center}
   .participant-detail-dialog{max-width:calc(100vw - 20px);max-height:88dvh;overflow:auto}
 }
+
+
+/* Mobile login and recovery ergonomics */
+@media (max-width: 700px) {
+  .admin-shell { width: min(100% - 24px, 720px); padding: 18px 0 36px; }
+  .login-panel { width: 100%; padding: clamp(20px, 6vw, 28px); border-radius: 18px; }
+  #login-form, #password-recovery-form { gap: 10px; }
+  #login-form input, #password-recovery-form input { min-height: 48px; width: 100%; font-size: 16px; }
+  #login-button, #forgot-password-button, #password-recovery-form button { width: 100%; min-height: 48px; }
+  .password-input-wrap { width: 100%; }
+  .password-input-wrap input { min-width: 0; }
+  .password-recovery-panel { margin-top: 16px; }
+  .login-panel .status-message { overflow-wrap: anywhere; line-height: 1.5; }
+  .admin-quick-nav { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .table-wrap { -webkit-overflow-scrolling: touch; }
+  button, a, input, select, textarea { touch-action: manipulation; }
+}
