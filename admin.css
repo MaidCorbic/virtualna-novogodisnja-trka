@@ -845,3 +845,19 @@ html[data-admin-theme="dark"] .public-notice-field input,html[data-admin-theme="
 
 .activity-sla-summary{padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:12px;font-weight:800;line-height:1.7;color:var(--ink);margin:10px 0}
 html[data-admin-theme="dark"] .activity-sla-summary{background:#0d2033;border-color:#36516a;color:#e5eef8}
+
+/* Community administration */
+.community-admin-grid{display:grid;grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr);gap:20px;align-items:start}
+.community-admin-card{min-width:0;padding:18px;border:1px solid var(--admin-line,#dce3ec);border-radius:16px;background:var(--admin-card,#fff)}
+.community-admin-card h3{margin:0 0 14px}
+.community-admin-form{display:grid;gap:12px;margin-bottom:20px}
+.community-admin-check{display:flex!important;align-items:center;gap:9px}
+.community-admin-check input{width:18px;min-height:18px}
+.community-admin-challenge-copy,.community-admin-person,.community-admin-notes{display:grid;gap:4px;min-width:150px}
+.community-admin-challenge-copy small,.community-admin-person small,.community-admin-notes small{color:var(--admin-muted,#718096);white-space:normal}
+.community-admin-person a{overflow-wrap:anywhere}
+.community-admin-notes p{margin:0;white-space:normal}
+.community-admin-status,.community-admin-note{width:100%;min-width:125px;margin-bottom:7px;padding:8px;border:1px solid var(--admin-line,#dce3ec);border-radius:8px;background:var(--admin-surface,#fff);color:inherit;font:inherit}
+.community-admin-note{resize:vertical}
+#admin-community-program .table-wrap{margin-top:14px}
+@media(max-width:900px){.community-admin-grid{grid-template-columns:1fr}}
