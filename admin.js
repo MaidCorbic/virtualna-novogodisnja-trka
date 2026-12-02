@@ -410,9 +410,16 @@ async function verifyAdministrator(user) {
   currentUser = user;
   await loadAdminPermissions();
   $("#admin-identity").textContent = user.email || "Prijavljeni administrator";
-  await loadDashboard();
-  startAdminAutoRefresh();
+  // Authentication and admin authorization are already verified. Show the panel before loading data
+  // so a transient dashboard/query failure cannot sign the administrator back out.
   setDashboardVisible(true);
+  startAdminAutoRefresh();
+  try {
+    await loadDashboard();
+  } catch (dashboardError) {
+    console.error("Admin dashboard data loading failed after successful authentication.", dashboardError);
+    showDashboardLoadError(dashboardError);
+  }
   await recordSecurityEvent('login',{user_agent:navigator.userAgent.slice(0,180)});
   resetAdminInactivityTimer();
   return true;
@@ -492,7 +499,8 @@ async function buildActivitiesQuery({withCount=false}={}){
  let q=raceSupabase.from("activity_submissions").select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,reviewed_at,created_at,assigned_to,moderation_checklist,moderation_checklist_by,moderation_checklist_at,assigned_at,evidence_review_status,evidence_review_note,evidence_reviewed_at,evidence_fingerprint,participants!activity_submissions_participant_id_fkey(full_name,participant_code,country,city,club_name)",{count:withCount?"exact":undefined});
  if(status!=="all")q=q.eq("review_status",status);if(type!=="all")q=q.eq("activity_type",type);if(assigned==="mine")q=q.eq("assigned_to",currentUser.id);else if(assigned==="unassigned")q=q.is("assigned_to",null);else if(assigned==="assigned")q=q.not("assigned_to","is",null);if(from)q=q.gte("activity_date",from);if(to)q=q.lte("activity_date",to);
  if(term){const {data:matched,error}=await raceSupabase.from("participants").select("id").or(["full_name","participant_code"].map(k=>k+".ilike.%"+term+"%").join(",")).limit(1000);if(error)throw error;const ids=(matched||[]).map(x=>x.id);const ors=["participant_note.ilike.%"+term+"%","activity_type.ilike.%"+term+"%"];const matchingTypes=Object.entries(activityLabels).filter(([,label])=>label.toLocaleLowerCase("bs").includes(term.toLocaleLowerCase("bs"))).map(([key])=>key);if(matchingTypes.length)ors.push("activity_type.in.("+matchingTypes.join(",")+")");if(ids.length)ors.push("participant_id.in.("+ids.join(",")+")");q=q.or(ors.join(","));}
- return q.order("created_at",{ascending:false}).order("id",{ascending:false});
+ // Wrap the PostgREST builder: async functions otherwise assimilate its thenable and return query data instead of the builder.
+ return { query: q.order("created_at",{ascending:false}).order("id",{ascending:false}) };
 }
 async function fetchQueryRows(query,pageSize=500){
  const rows=[];for(let offset=0;;offset+=pageSize){const pagedQuery=withOffsetLimit(query,offset,pageSize);const {data,error}=await pagedQuery;if(error)throw error;const page=Array.isArray(data)?data:[];rows.push(...page);if(page.length<pageSize)break;}return rows;
@@ -502,7 +510,7 @@ async function loadActivitiesPage(){
  const status=$("#activity-filter")?.value||"all",type=$("#activity-type-filter")?.value||"all",assigned=$("#activity-assignment-filter")?.value||"all",from=$("#activity-date-from")?.value||"",to=$("#activity-date-to")?.value||"",term=safeFilterText($("#activity-search")?.value);
  const summaryResult=await raceSupabase.rpc("admin_activity_summary",{p_status:status,p_type:type,p_from:from||null,p_to:to||null,p_search:term||null,p_assigned:assigned});
  if(summaryResult.error)throw summaryResult.error;activitySummary=summaryResult.data||{};
- const q=await buildActivitiesQuery({withCount:true});
+ const {query:q}=await buildActivitiesQuery({withCount:true});
  const {data,error,count}=await withOffsetLimit(q,activityPage*ADMIN_PAGE_SIZE,ADMIN_PAGE_SIZE);
  if(error)throw error;activities=data||[];activityTotal=count||0;
  if(activities.length){const {data:flags,error:flagsError}=await raceSupabase.rpc("admin_activity_duplicate_flags",{p_activity_ids:activities.map(x=>x.id)});if(flagsError)throw flagsError;const flagMap=new Map((flags||[]).map(x=>[x.activity_id,x.is_duplicate]));activities.forEach(x=>x.is_duplicate=Boolean(flagMap.get(x.id)));}
@@ -1183,7 +1191,8 @@ async function exportParticipantsCsv(){
 
 async function exportActivitiesCsv(){
  try{
-  const filtered=await fetchQueryRows(await buildActivitiesQuery());
+  const {query}=await buildActivitiesQuery();
+  const filtered=await fetchQueryRows(query);
   if(!filtered.length){setMessage(dashboardMessage,"Nema aktivnosti koje odgovaraju odabranim filterima za izvoz.","error");return;}
   const headers=["Kod učesnika","Ime i prezime","Vrsta aktivnosti","Datum aktivnosti","Udaljenost (km)","Status provjere","Napomena učesnika","Napomena organizatora","Datum pregleda"];
   const rows=filtered.map(x=>{const p=Array.isArray(x.participants)?x.participants[0]:x.participants;return[p?.participant_code,p?.full_name,activityLabels[x.activity_type]||x.activity_type,formatDate(x.activity_date),x.distance_km,labels[x.review_status]||x.review_status,x.participant_note,x.review_note,formatDate(x.reviewed_at,true)];});
