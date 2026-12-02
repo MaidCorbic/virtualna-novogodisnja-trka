@@ -6,7 +6,8 @@
     text: 'a11y-large-text',
     contrast: 'a11y-high-contrast',
     links: 'a11y-underline-links',
-    motion: 'a11y-reduce-motion'
+    motion: 'a11y-reduce-motion',
+    spacing: 'a11y-text-spacing'
   };
   const buttons = [...panel.querySelectorAll('[data-a11y]')];
   const apply = (key, enabled) => {
