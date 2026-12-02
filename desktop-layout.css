@@ -338,13 +338,3 @@
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
-
-@media (min-width: 761px) and (max-width: 900px) {
-  .site-header #glavna-navigacija {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-
-  .site-header #glavna-navigacija > .nav-mobile-group {
-    min-height: 0;
-  }
-}
