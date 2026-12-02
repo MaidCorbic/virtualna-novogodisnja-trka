@@ -16248,3 +16248,16 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
 .participant-appeal-submit:disabled{opacity:.6;cursor:wait}
 .participant-appeal-status{margin:10px 0 0;padding:9px 11px;border-radius:8px;background:rgba(48,126,86,.1);color:#236344;font-size:12px;font-weight:700}
 .participant-rejection-reason{padding:8px 10px;border-left:3px solid #bd5555;background:rgba(189,85,85,.07)}
+
+
+/* Participant profile self-service */
+.participant-profile-editor{display:grid;gap:13px;margin-top:20px;padding:clamp(15px,2.4vw,22px);border:1px solid rgba(61,116,163,.25);border-radius:15px;background:linear-gradient(145deg,rgba(229,241,252,.7),rgba(255,255,255,.88))}
+.participant-profile-editor h4{margin:0;color:var(--navy,#173b5c);font-size:16px;font-weight:800}
+.participant-profile-editor>p{margin:0}
+.participant-profile-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.participant-profile-form .registration-field{display:grid;gap:6px}
+.participant-profile-form .registration-field input{width:100%;min-height:43px;padding:10px 12px;border:1px solid rgba(62,116,166,.3);border-radius:9px;background:#fff;color:#19344c;font:500 14px inherit}
+.participant-profile-form .registration-check{grid-column:1/-1}
+.participant-profile-form .registration-submit{grid-column:1/-1;justify-self:start}
+.participant-profile-form .registration-form-status{grid-column:1/-1;margin:0}
+@media(max-width:560px){.participant-profile-form{grid-template-columns:1fr}.participant-profile-form .registration-submit{width:100%}}
