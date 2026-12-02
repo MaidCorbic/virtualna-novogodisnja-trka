@@ -186,3 +186,15 @@ Javni agregatni RPC endpointi koji nisu pozivani iz trenutnog repozitorija (klub
 - Javne RPC funkcije vraćaju samo agregate ili pseudonimizovane/izričito odobrene prikaze; privatni profili i aktivnosti ostaju token-zaštićeni.
 
 Nova migracija: `supabase/migrations/20261202095700_public_community_views_and_calendar.sql` i `supabase/migrations/20261202100042_ranking_modes_and_calendar_index_cleanup.sql` i `supabase/migrations/20261202100341_privacy_harden_legacy_leaderboard_and_calendar_policies.sql` i `supabase/migrations/20261202100657_server_gate_final_event_report.sql`. Primijenjene je na povezanu Supabase bazu.
+
+
+## Napredni administratorski operativni centar
+
+- Centralne postavke događaja čuvaju naziv, period događaja, rok prijava, minimalnu distancu i režim održavanja.
+- Rok prijava provjerava se u `register_participant`; period aktivnosti i režim održavanja provjeravaju se na nivou baze prije upisa aktivnosti.
+- Kandidati za diplome i izdavanje diploma koriste centralno podešene datume i minimalnu ukupnu distancu.
+- Operativni JSON izvoz isključuje pristupne tokene, ali sadrži lične podatke; čuvati ga kao povjerljiv dokument. Nije zamjena za Supabase Database Backups/PITR niti uključuje fizičke Storage datoteke ili Auth korisnike.
+- Alat za kampanje priprema listu primalaca i tekst poruke za vanjski servis; ne šalje e-mail. Postojeći e-mail red je ograničen na transakcijske predloške.
+- Provjera spremnosti testira administratorsku sesiju, RPC funkcije i pristup ključnim tabelama. Podsjetnici prikazuju trenutno stanje redova za obradu.
+
+Nove migracije: `20261202123000_admin_event_controls.sql` i `20261202124500_dynamic_diploma_eligibility.sql`.
