@@ -27,7 +27,7 @@ if (form) {
     container.append(metric);
   };
 
-  const renderActivityHistory = (items) => {
+  const renderActivityHistory = (items, participantCode, accessToken) => {
     const section = document.createElement("section");
     section.className = "participant-activity-history";
     const title = document.createElement("h4");
@@ -57,6 +57,64 @@ if (form) {
       const date = item.activity_date ? new Intl.DateTimeFormat("bs-BA", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(String(item.activity_date) + "T12:00:00Z")) : "—";
       meta.textContent = date + " · " + formatKm(item.distance_km) + " km";
       row.append(top, meta);
+      if (item.review_status === "rejected" && item.review_note) {
+        const reason = document.createElement("p");
+        reason.className = "participant-status-note participant-rejection-reason";
+        reason.textContent = t("Razlog odbijanja: ") + String(item.review_note);
+        row.append(reason);
+      }
+      if (item.appeal_status) {
+        const appealStatus = document.createElement("p");
+        appealStatus.className = "participant-appeal-status";
+        const appealLabels = { pending: t("Žalba je zaprimljena i čeka pregled."), in_review: t("Žalba je u razmatranju."), accepted: t("Žalba je prihvaćena."), rejected: t("Žalba je razmotrena i odbijena.") };
+        appealStatus.textContent = appealLabels[item.appeal_status] || t("Status žalbe: ") + item.appeal_status;
+        row.append(appealStatus);
+      }
+      if (item.review_status === "rejected" && !["pending","in_review","accepted"].includes(item.appeal_status)) {
+        const appealForm = document.createElement("form");
+        appealForm.className = "participant-appeal-form";
+        const appealTitle = document.createElement("strong");
+        appealTitle.textContent = t("Zatraži ponovno razmatranje");
+        const appealText = document.createElement("textarea");
+        appealText.required = true;
+        appealText.minLength = 10;
+        appealText.maxLength = 1500;
+        appealText.rows = 3;
+        appealText.placeholder = t("Objasni zašto smatraš da aktivnost treba ponovo pregledati (10–1.500 znakova).");
+        const appealButton = document.createElement("button");
+        appealButton.type = "submit";
+        appealButton.className = "participant-appeal-submit";
+        appealButton.textContent = t("Pošalji žalbu");
+        const appealFeedback = document.createElement("p");
+        appealFeedback.className = "participant-status-note";
+        appealFeedback.setAttribute("aria-live","polite");
+        appealForm.append(appealTitle,appealText,appealButton,appealFeedback);
+        appealForm.addEventListener("submit",async(event)=>{
+          event.preventDefault();
+          if(!appealForm.reportValidity())return;
+          appealButton.disabled=true;
+          appealFeedback.textContent=t("Sigurno šaljemo žalbu…");
+          try{
+            const {data,error}=await raceSupabase.rpc("submit_activity_appeal",{
+              p_participant_code:participantCode,
+              p_access_token:accessToken,
+              p_activity_id:item.id,
+              p_appeal_message:appealText.value.trim()
+            });
+            if(error)throw error;
+            item.appeal_status="pending";
+            appealFeedback.textContent=t("Žalba je zaprimljena. Organizator će je ponovo razmotriti.");
+            const appealStatus=document.createElement("p");
+            appealStatus.className="participant-appeal-status";
+            appealStatus.textContent=t("Žalba je zaprimljena i čeka pregled.");
+            appealForm.replaceWith(appealStatus);
+          }catch(error){
+            appealFeedback.textContent=error?.message||t("Žalbu trenutno nije moguće poslati. Pokušaj ponovo.");
+            appealButton.disabled=false;
+          }
+        });
+        row.append(appealForm);
+      }
       list.append(row);
     });
     section.append(list);
@@ -126,7 +184,7 @@ if (form) {
         ? t("Završetak potvrđen · kartica dostupna")
         : (approvedKm >= 4 ? t("Čeka potvrdu administratora") : t("Potrebno najmanje 4 odobrena km")));
 
-      result.append(heading, progress, grid, renderActivityHistory(record.activity_history));
+      result.append(heading, progress, grid, renderActivityHistory(record.activity_history, code, token));
       if (record.achievement_approved === true && record.verification_id) {
         const diplomaLink = document.createElement("a");
         diplomaLink.className = "participant-diploma-link";
