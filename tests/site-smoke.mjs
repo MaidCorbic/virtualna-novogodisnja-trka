@@ -43,6 +43,11 @@ async function inspect(label, contextOptions) {
     clubStatsCards: document.querySelectorAll("[data-final-clubs-count], [data-final-club-members]").length,
     leaderboardPresent: !!document.querySelector("#poredak .leaderboard-table"),
     leaderboardColumns: document.querySelectorAll("#poredak .leaderboard-table thead th").length,
+    leaderboardSortPresent: !!document.querySelector("#leaderboard-sort"),
+    worldMapPresent: !!document.querySelector("#participant-world-map"),
+    finisherWallPresent: !!document.querySelector("#finisher-wall"),
+    eventCalendarPresent: !!document.querySelector("#event-calendar-grid"),
+    finalReportHidden: document.querySelector("#final-event-report")?.hidden === true,
     eventStatus: document.querySelector("#event-status")?.dataset.status || "",
     eventCountdownPresent: !!document.querySelector("#event-countdown strong")?.textContent.trim(),
     challengeDesktopLayout: (() => { const card = document.querySelector(".challenge-info-card"); return !card || window.innerWidth < 1100 || getComputedStyle(card).display === "grid"; })(),
@@ -188,7 +193,12 @@ async function inspect(label, contextOptions) {
   assert.ok(metrics.clubStatsPresent, `${label}: public club statistics are present`);
   assert.equal(metrics.clubStatsCards, 2, `${label}: public club statistics show club and member totals`);
   assert.ok(metrics.leaderboardPresent, `${label}: public leaderboard is present`);
-  assert.equal(metrics.leaderboardColumns, 5, `${label}: leaderboard exposes five public columns including age`);
+  assert.equal(metrics.leaderboardColumns, 4, `${label}: leaderboard exposes only rank, consent-safe participant label, activity count and approved kilometres`);
+  assert.ok(metrics.leaderboardSortPresent, `${label}: leaderboard can switch between kilometre and activity ranking`);
+  assert.ok(metrics.worldMapPresent, `${label}: aggregated participant world map is present`);
+  assert.ok(metrics.finisherWallPresent, `${label}: verified finisher wall is present`);
+  assert.ok(metrics.eventCalendarPresent, `${label}: event calendar is present`);
+  assert.ok(metrics.finalReportHidden, `${label}: final report remains hidden before the event period ends`);
   assert.ok(metrics.scrollWidth <= metrics.width + 1, `${label}: horizontal overflow ${metrics.scrollWidth}px > ${metrics.width}px`);
   await page.screenshot({ path: `artifacts/${label}.png`, fullPage: true });
   await context.close();
