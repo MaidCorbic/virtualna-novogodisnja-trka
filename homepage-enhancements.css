@@ -1537,3 +1537,179 @@ html[data-theme="dark"] #rokovi .date-row .date-path-chip{color:#e0bd77!importan
     min-height:29px !important;
   }
 }
+
+
+/* Final date-card presentation: centered copy, no pale desktop card fills. */
+#rokovi .dates-intro > .section-kicker::after {
+  content:none !important;
+  display:none !important;
+}
+#rokovi .date-row > div:not(.date-marker) {
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  justify-items:center !important;
+  align-items:center !important;
+  gap:6px !important;
+  text-align:center !important;
+}
+#rokovi .date-row .date-path-chip,
+#rokovi .date-row .date-type,
+#rokovi .date-row h3,
+#rokovi .date-row p {
+  grid-column:1 / -1 !important;
+  justify-self:stretch !important;
+  width:100% !important;
+  max-width:none !important;
+  margin-inline:0 !important;
+  text-align:center !important;
+}
+#rokovi .date-row .date-path-chip {
+  justify-self:center !important;
+}
+#rokovi .date-row h3 {
+  margin-top:2px !important;
+  margin-bottom:2px !important;
+}
+#rokovi .date-row p {
+  margin-top:2px !important;
+  line-height:1.6 !important;
+  text-wrap:pretty;
+}
+#rokovi .date-row p strong {
+  font-weight:850 !important;
+}
+
+/* Desktop: let the date milestones sit directly on the section background. */
+@media (min-width:761px) {
+  #rokovi .date-row,
+  #rokovi .date-row.featured,
+  #rokovi .date-row.date-main-path,
+  #rokovi .date-row.date-extended-path {
+    background:transparent !important;
+    box-shadow:none !important;
+    border:1px solid rgba(111,140,164,.24) !important;
+  }
+  #rokovi .date-row.date-main-path {
+    border-color:rgba(191,153,86,.42) !important;
+  }
+  #rokovi .date-row.date-extended-path {
+    border-color:rgba(112,158,190,.42) !important;
+  }
+  #rokovi .date-row:hover {
+    background:rgba(32,82,117,.035) !important;
+    box-shadow:none !important;
+    transform:none !important;
+  }
+  #rokovi .date-explainer {
+    background:transparent !important;
+    box-shadow:none !important;
+    border-color:rgba(170,145,100,.3) !important;
+  }
+  html[data-theme="dark"] #rokovi .date-row,
+  html[data-theme="dark"] #rokovi .date-row.featured,
+  html[data-theme="dark"] #rokovi .date-row.date-main-path,
+  html[data-theme="dark"] #rokovi .date-row.date-extended-path,
+  html[data-theme="dark"] #rokovi .date-explainer {
+    background:transparent !important;
+    box-shadow:none !important;
+  }
+}
+
+/* Shared community goal: refined Sora typography on desktop and mobile. */
+.community-goal {
+  font-family:"Sora","Inter",system-ui,sans-serif !important;
+}
+.community-goal .community-goal-kicker {
+  font-family:"Sora","Inter",sans-serif !important;
+  font-size:10px !important;
+  font-weight:900 !important;
+  letter-spacing:.17em !important;
+  line-height:1.5 !important;
+}
+.community-goal h3 {
+  font-family:"Sora","Inter",sans-serif !important;
+  font-size:clamp(23px,3.4vw,35px) !important;
+  font-weight:850 !important;
+  line-height:1.16 !important;
+  letter-spacing:-.035em !important;
+  text-wrap:balance;
+}
+.community-goal .community-goal-value {
+  font-family:"Sora","Inter",sans-serif !important;
+  font-size:clamp(36px,6.4vw,58px) !important;
+  font-weight:900 !important;
+  letter-spacing:-.055em !important;
+  line-height:1 !important;
+  font-variant-numeric:tabular-nums;
+}
+.community-goal .community-goal-value small {
+  font-family:"Sora","Inter",sans-serif !important;
+  font-size:13px !important;
+  font-weight:800 !important;
+}
+.community-goal .community-goal-target {
+  font-family:"Sora","Inter",sans-serif !important;
+  font-size:12px !important;
+  font-weight:900 !important;
+  letter-spacing:.13em !important;
+  line-height:1.5 !important;
+  text-transform:uppercase;
+}
+.community-goal .community-goal-target strong {
+  margin-top:3px;
+  font-family:"Sora","Inter",sans-serif !important;
+  font-size:clamp(21px,2.4vw,26px) !important;
+  font-weight:900 !important;
+  letter-spacing:-.025em !important;
+  line-height:1.2 !important;
+}
+.community-goal .community-goal-foot {
+  align-items:center;
+  font-family:"Sora","Inter",sans-serif !important;
+  font-size:12px !important;
+  font-weight:800 !important;
+  line-height:1.55 !important;
+}
+.community-goal .community-goal-foot strong,
+.community-goal .community-goal-foot span {
+  font-family:"Sora","Inter",sans-serif !important;
+  font-weight:850 !important;
+}
+@media (min-width:761px) {
+  .community-goal .community-goal-kicker,
+  .community-goal h3,
+  .community-goal .community-goal-value,
+  .community-goal .community-goal-value small,
+  .community-goal .community-goal-target,
+  .community-goal .community-goal-target strong,
+  .community-goal .community-goal-foot,
+  .community-goal .community-goal-foot strong,
+  .community-goal .community-goal-foot span {
+    font-weight:900 !important;
+  }
+}
+@media (max-width:600px) {
+  .community-goal {
+    padding:22px 18px !important;
+  }
+  .community-goal .community-goal-kicker {
+    font-size:9px !important;
+    letter-spacing:.13em !important;
+  }
+  .community-goal h3 {
+    font-size:clamp(22px,6.2vw,29px) !important;
+    line-height:1.2 !important;
+  }
+  .community-goal .community-goal-target {
+    text-align:left !important;
+    font-size:11px !important;
+  }
+  .community-goal .community-goal-target strong {
+    font-size:22px !important;
+  }
+  .community-goal .community-goal-foot {
+    align-items:flex-start !important;
+    gap:4px !important;
+    font-size:11px !important;
+  }
+}
