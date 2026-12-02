@@ -1856,3 +1856,13 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
   #volonteri .community-volunteer-form,#prijavi-problem .issue-report-card {max-width:100%!important}
   .hero-challenge-carousel {justify-self:center!important;margin-inline:auto!important}
 }
+
+
+/* Place the primary navigation immediately after the brand; keep settings at the far right. */
+@media (min-width:761px) {
+  .site-header #glavna-navigacija { justify-content:flex-start!important; }
+  .site-header #glavna-navigacija > .nav-group-settings {
+    margin-left:auto!important;
+    flex:0 0 auto!important;
+  }
+}
