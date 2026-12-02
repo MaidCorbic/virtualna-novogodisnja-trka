@@ -17,7 +17,6 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function show(index, behavior = "smooth") {
-    if (window.matchMedia("(max-width: 760px)").matches) return;
     const nextIndex = (index + slides.length) % slides.length;
     if (nextIndex === active) return;
     const outgoing = slides[active];
@@ -69,7 +68,7 @@
   // Explicit touch gesture handling keeps the two-card carousel reliable on phones.
   // A left swipe advances; a right swipe returns to the previous card.
   track.addEventListener("pointerdown", (event) => {
-    if (window.matchMedia("(max-width: 760px)").matches || event.pointerType !== "touch" || event.target.closest("button,a,input,select,textarea")) return;
+    if (event.pointerType !== "touch" || event.target.closest("button,a,input,select,textarea")) return;
     swipeStart = { x: event.clientX, y: event.clientY };
   }, { passive: true });
   track.addEventListener("pointerup", (event) => {
