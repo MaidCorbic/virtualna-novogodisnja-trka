@@ -197,4 +197,4 @@ Nova migracija: `supabase/migrations/20261202095700_public_community_views_and_c
 - Alat za kampanje priprema listu primalaca i tekst poruke za vanjski servis; ne šalje e-mail. Postojeći e-mail red je ograničen na transakcijske predloške.
 - Provjera spremnosti testira administratorsku sesiju, RPC funkcije i pristup ključnim tabelama. Podsjetnici prikazuju trenutno stanje redova za obradu.
 
-Nove migracije: `20261202123000_admin_event_controls.sql` i `20261202124500_dynamic_diploma_eligibility.sql`.
+Nove migracije: `20261202123000_admin_event_controls.sql` i `20261202124500_dynamic_diploma_eligibility.sql` i `20261202124900_secure_dynamic_achievement_trigger.sql`.
