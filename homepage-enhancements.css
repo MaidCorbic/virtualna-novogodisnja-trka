@@ -2073,3 +2073,191 @@ html[data-theme="dark"] #volonteri .community-volunteer-copy > ul > li::before {
   width:17px !important;
   height:17px !important;
 }
+
+
+/* Privacy overview: elegant accordion, collapsed by default and readable when opened. */
+#privatnost .privacy-note-details {
+  width:min(1120px,100%);
+  margin:26px auto 0;
+  overflow:hidden;
+  border:1px solid rgba(87,132,164,.26);
+  border-radius:17px;
+  background:linear-gradient(135deg,rgba(247,250,253,.98),rgba(237,245,250,.92));
+  box-shadow:0 12px 32px rgba(24,58,86,.065);
+}
+#privatnost .privacy-note-details > summary {
+  display:grid !important;
+  grid-template-columns:max-content minmax(0,1fr) max-content 36px;
+  align-items:center;
+  gap:8px 15px;
+  min-height:78px;
+  padding:16px 19px;
+  list-style:none;
+  cursor:pointer;
+  text-align:left;
+  -webkit-tap-highlight-color:transparent;
+}
+#privatnost .privacy-note-details > summary::-webkit-details-marker {
+  display:none;
+}
+#privatnost .privacy-note-tag {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:25px;
+  padding:5px 9px;
+  border:1px solid rgba(174,135,66,.28);
+  border-radius:999px;
+  background:rgba(225,192,126,.16);
+  color:#8a672e;
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:.13em;
+  white-space:nowrap;
+}
+#privatnost .privacy-note-title {
+  color:#193a58;
+  font-size:clamp(14px,1.35vw,17px);
+  font-weight:850;
+  line-height:1.35;
+}
+#privatnost .privacy-note-hint {
+  color:#71849a;
+  font-size:11px;
+  font-weight:650;
+  white-space:nowrap;
+}
+#privatnost .privacy-note-toggle {
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  border:1px solid rgba(80,126,158,.25);
+  border-radius:50%;
+  background:#fff;
+  color:#285d83;
+  font-size:21px;
+  font-weight:500;
+  line-height:1;
+  transition:transform .2s ease,background .2s ease,color .2s ease;
+}
+#privatnost .privacy-note-details[open] > summary {
+  border-bottom:1px solid rgba(87,132,164,.18);
+}
+#privatnost .privacy-note-details[open] .privacy-note-toggle {
+  transform:rotate(45deg);
+  background:#e5f0f7;
+}
+#privatnost .privacy-note-body {
+  display:grid;
+  gap:12px;
+  padding:18px 24px 22px;
+}
+#privatnost .privacy-note-body p {
+  margin:0;
+  color:#52677d;
+  font-size:12px;
+  line-height:1.85;
+  text-align:left;
+  text-wrap:pretty;
+}
+#privatnost .privacy-note-body .privacy-note-disclaimer {
+  margin-top:3px;
+  padding-top:13px;
+  border-top:1px solid rgba(87,132,164,.18);
+  color:#718196;
+  font-size:11px;
+  font-style:italic;
+}
+html[data-theme="dark"] #privatnost .privacy-note-details,
+html[data-palette="dark"] #privatnost .privacy-note-details {
+  border-color:rgba(122,169,199,.28);
+  background:linear-gradient(135deg,#142b40,#102337);
+  box-shadow:0 14px 34px rgba(0,0,0,.16);
+}
+html[data-theme="dark"] #privatnost .privacy-note-title,
+html[data-palette="dark"] #privatnost .privacy-note-title {
+  color:#e2edf6;
+}
+html[data-theme="dark"] #privatnost .privacy-note-hint,
+html[data-palette="dark"] #privatnost .privacy-note-hint,
+html[data-theme="dark"] #privatnost .privacy-note-body p,
+html[data-palette="dark"] #privatnost .privacy-note-body p {
+  color:#b8c9d9;
+}
+html[data-theme="dark"] #privatnost .privacy-note-toggle,
+html[data-palette="dark"] #privatnost .privacy-note-toggle {
+  border-color:#45647d;
+  background:#1d3a53;
+  color:#e2c98f;
+}
+html[data-theme="dark"] #privatnost .privacy-note-details[open] .privacy-note-toggle,
+html[data-palette="dark"] #privatnost .privacy-note-details[open] .privacy-note-toggle {
+  background:#284b66;
+}
+html[data-theme="dark"] #privatnost .privacy-note-body .privacy-note-disclaimer,
+html[data-palette="dark"] #privatnost .privacy-note-body .privacy-note-disclaimer {
+  border-color:rgba(122,169,199,.2);
+  color:#9eb3c6;
+}
+@media(max-width:760px) {
+  #privatnost .privacy-note-details {
+    margin-top:19px;
+    border-radius:14px;
+  }
+  #privatnost .privacy-note-details > summary {
+    grid-template-columns:minmax(0,1fr) 34px;
+    gap:5px 10px;
+    min-height:72px;
+    padding:13px 14px;
+  }
+  #privatnost .privacy-note-tag,
+  #privatnost .privacy-note-title,
+  #privatnost .privacy-note-hint {
+    grid-column:1;
+    justify-self:start;
+  }
+  #privatnost .privacy-note-tag { grid-row:1; }
+  #privatnost .privacy-note-title { grid-row:2; }
+  #privatnost .privacy-note-hint { grid-row:3; font-size:10px; }
+  #privatnost .privacy-note-toggle {
+    grid-column:2;
+    grid-row:1 / 4;
+  }
+  #privatnost .privacy-note-body {
+    gap:10px;
+    padding:15px 15px 18px;
+  }
+  #privatnost .privacy-note-body p {
+    font-size:11px;
+    line-height:1.8;
+  }
+}
+
+/* The year/copyright line gets a clearer reading size on desktop. */
+@media(min-width:761px) {
+  .site-footer .footer-bottom span {
+    font-size:clamp(14px,1.15vw,16px) !important;
+    font-weight:750 !important;
+    line-height:1.5 !important;
+    letter-spacing:.01em;
+  }
+}
+
+/* Center the carousel pause/play glyph optically inside its circular control. */
+.hero-carousel-toggle {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:0 !important;
+  text-align:center !important;
+  line-height:1 !important;
+}
+.hero-carousel-toggle > span {
+  display:block !important;
+  width:1em !important;
+  margin:0 auto !important;
+  padding:0 !important;
+  text-align:center !important;
+  line-height:1 !important;
+}
