@@ -49,6 +49,7 @@
   <link rel="stylesheet" href="./site-bundle.css?v=20261202-07">
   <link rel="stylesheet" href="./public-notice.css?v=20261202-01">
   <link rel="stylesheet" href="./community-achievements.css?v=20261202-02">
+  <link rel="stylesheet" href="./public-community.css?v=20261202-01">
 </head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -563,14 +564,14 @@
         <p class="event-results-note" data-final-status>Brojevi se ažuriraju nakon provjere prijava i aktivnosti.</p>
         <section class="public-leaderboard" id="poredak" aria-labelledby="leaderboard-title">
           <div class="leaderboard-heading">
-            <div><span class="section-kicker">JAVNI POREDAK</span><h3 id="leaderboard-title">Poredak učesnika</h3><p data-leaderboard-description>Učesnici su rangirani prema ukupnim odobrenim kilometrima. Prikazuju se učesnički kod, država i godine.</p></div>
+            <div><span class="section-kicker">JAVNI POREDAK</span><h3 id="leaderboard-title">Poredak učesnika</h3><p data-leaderboard-description>Učesnici su rangirani prema odobrenim kilometrima. Ime se prikazuje samo uz saglasnost; ostali su predstavljeni pseudonimom.</p></div>
             <span class="leaderboard-state" data-leaderboard-state>Privremeni poredak</span>
           </div>
           <p class="leaderboard-status" data-leaderboard-status role="status" aria-live="polite">Učitavanje poretka…</p>
           <div class="leaderboard-table-wrap">
             <table class="leaderboard-table">
-              <thead><tr><th scope="col">#</th><th scope="col">Učesnički kod</th><th scope="col">Država</th><th scope="col">Godine</th><th scope="col">Odobreni km</th></tr></thead>
-              <tbody data-leaderboard-body><tr><td colspan="5">Poredak još nije dostupan.</td></tr></tbody>
+              <thead><tr><th scope="col">#</th><th scope="col">Učesnik</th><th scope="col">Odobrene aktivnosti</th><th scope="col">Odobreni km</th></tr></thead>
+              <tbody data-leaderboard-body><tr><td colspan="4">Poredak još nije dostupan.</td></tr></tbody>
             </table>
           </div>
           <p class="leaderboard-footnote" data-leaderboard-footnote>Prikazuju se samo odobreni učesnici i aktivnosti. Konačni poredak biće objavljen nakon završetka takmičenja i završne provjere.</p>
@@ -578,6 +579,30 @@
         <div class="event-results-action"><a class="button button-medal" href="./medal.html">Provjeri svoju digitalnu medalju <span aria-hidden="true">→</span></a></div>
       </div>
     <div class="winter-section-end" aria-hidden="true"></div></section>
+
+
+<section class="public-community-insights section wrap" aria-label="Međunarodna zajednica i uspjesi učesnika">
+  <article class="public-community-card">
+    <div class="section-kicker">IZ TUZLE ZA CIJELI SVIJET</div>
+    <h3>Mapa učesnika</h3>
+    <p>Prikaz zemalja iz kojih dolaze odobreni učesnici. Lokacije pojedinaca se ne prikazuju.</p>
+    <div class="world-map-layout"><div id="participant-world-map" aria-live="polite"><p class="community-empty">Učitavanje mape zajednice…</p></div><ul class="country-map-list" id="participant-country-list"></ul></div>
+  </article>
+  <article class="public-community-card">
+    <div class="section-kicker">POTVRĐENI USPJESI</div>
+    <h3>Zid finishera</h3>
+    <p>Prikazuju se samo učesnici kojima je organizator izdao i nije opozvao priznanje. Ime je javno samo uz saglasnost.</p>
+    <div class="finisher-wall-grid" id="finisher-wall" aria-live="polite"><p class="community-empty">Učitavanje potvrđenih finishera…</p></div>
+  </article>
+  <article class="public-community-card" id="final-event-report" hidden>
+    <div class="section-kicker">ZVANIČNI REZULTATI</div>
+    <h3>Završni izvještaj događaja</h3>
+    <p>Objavljuje se nakon završetka produženog perioda i koristi samo odobrene, zbirne podatke.</p>
+    <div class="final-report-metrics" id="final-report-summary"></div>
+    <button class="button button-primary" id="download-final-report" type="button">Preuzmi završni izvještaj (CSV)</button>
+    <p id="final-report-status" role="status" aria-live="polite"></p>
+  </article>
+</section>
 
 <section class="public-participants-section section wrap" id="odobreni-ucesnici" aria-labelledby="public-participants-title">
   <div class="section-heading">
@@ -750,6 +775,10 @@
   <div class="section-kicker">MALI KORACI · VELIKI REZULTATI</div>
   <h2 id="community-title">Dnevni posebni izazovi</h2>
   <p class="community-intro">Dobrovoljni zadaci koji unose dodatnu motivaciju. Ne zamjenjuju niti mijenjaju osnovni uslov događaja od najmanje 4 km.</p>
+  <div class="section-kicker calendar-kicker">KALENDAR DOGAĐAJA · 15.12.2026–15.01.2027</div>
+  <h3>Sportski kalendar</h3>
+  <p class="community-intro">Objavljeni dnevni izazovi označeni su zlatnom bojom. Ostali dani ostaju otvoreni za tvoj vlastiti sportski ritam.</p>
+  <div class="event-calendar-grid" id="event-calendar-grid" aria-live="polite"><p class="community-empty">Učitavanje kalendara…</p></div>
   <div class="community-challenge-grid" id="daily-challenges-list" aria-live="polite">
     <p class="community-empty">Dnevni izazovi će se prikazati kada ih organizator objavi.</p>
   </div>
@@ -906,5 +935,6 @@
   <script type="module" src="./community-goal.js?v=20261202-02"></script>
   <script type="module" src="./participant-achievements.js?v=20261202-02"></script>
   <script type="module" src="./community-features.js?v=20261202-02"></script>
+  <script type="module" src="./public-community.js?v=20261202-01"></script>
 </body>
 </html>
