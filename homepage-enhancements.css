@@ -848,3 +848,179 @@ html[data-theme="dark"] #nagrade .award-process>div>strong{color:#dce7f2!importa
 html[data-theme="dark"] #rokovi .date-row .date-type{color:#e0bd77!important}
 html[data-theme="dark"] #rokovi .date-row .date-path-chip{color:#e0bd77!important}
 @media(prefers-reduced-motion:reduce){#rokovi .date-row{transition:none!important}#rokovi .date-row:hover{transform:none!important}}
+
+
+/* Final correction: let the entire right-hand dates column use its available width. */
+@media (min-width: 960px) {
+  #rokovi.dates-section {
+    grid-template-columns: minmax(270px, .82fr) minmax(0, 1.18fr) !important;
+    align-items: start !important;
+    column-gap: clamp(28px, 4vw, 58px) !important;
+    row-gap: 0 !important;
+  }
+  #rokovi .date-timeline {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    justify-self: stretch !important;
+  }
+}
+#rokovi .date-timeline {
+  box-sizing: border-box;
+  min-width: 0 !important;
+}
+#rokovi .date-row,
+#rokovi .date-row > div {
+  min-width: 0 !important;
+}
+#rokovi .date-row p {
+  max-width: none !important;
+}
+#rokovi .date-explainer {
+  width: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 959px) {
+  #rokovi .date-timeline {
+    max-width: none !important;
+  }
+}
+
+/* Make the review guide share the same full-width alignment as the activity panel. */
+#prijava > .activity-review-guide {
+  align-self: stretch !important;
+  width: 100% !important;
+  max-width: 1040px !important;
+  box-sizing: border-box !important;
+  margin: 0 auto !important;
+}
+#prijava > .activity-review-guide .activity-review-heading {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 0 20px !important;
+  text-align: left !important;
+}
+#prijava > .activity-review-guide .activity-review-heading > .section-kicker {
+  display: block;
+  margin: 0 0 8px;
+  text-align: left !important;
+}
+#prijava > .activity-review-guide .activity-review-heading h3 {
+  max-width: 100%;
+  margin: 0 0 8px !important;
+  line-height: 1.3 !important;
+}
+#prijava > .activity-review-guide .activity-review-heading > p {
+  max-width: 78ch;
+  margin: 0 !important;
+  line-height: 1.7 !important;
+}
+@media (max-width: 650px) {
+  #prijava > .activity-review-guide {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  #prijava > .activity-review-guide .activity-review-heading {
+    margin-bottom: 16px !important;
+  }
+}
+
+/* Award journey: reserve a separate column for the number so copy never collides. */
+#nagrade .award-process {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+}
+#nagrade .award-process > div {
+  display: grid !important;
+  grid-template-columns: 36px minmax(0, 1fr) !important;
+  align-items: center !important;
+  justify-content: start !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+  min-height: 82px !important;
+  padding: 13px 14px !important;
+  overflow: hidden !important;
+  animation-duration: 15s !important;
+  animation-delay: calc(var(--step-order, 0) * 2.5s) !important;
+}
+#nagrade .award-process > div > span {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  position: static !important;
+  display: grid !important;
+  flex: none !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  margin: 0 !important;
+  place-self: center !important;
+  box-sizing: border-box !important;
+}
+#nagrade .award-process > div > strong {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  display: block !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  white-space: normal !important;
+  text-align: left !important;
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+}
+#nagrade .award-process > div:hover {
+  transform: none !important;
+}
+@keyframes awardStepCycle {
+  0%, 9% {
+    transform: none;
+    border-color: rgba(184, 145, 73, .82);
+    background: linear-gradient(145deg, #fffdf8, #f5ead1);
+    box-shadow: 0 13px 28px rgba(131, 96, 39, .12), 0 0 0 3px rgba(208, 177, 119, .09);
+  }
+  16%, 100% {
+    transform: none;
+    border-color: rgba(166, 184, 202, .52);
+    background: linear-gradient(145deg, #fff, #f5f8fb);
+    box-shadow: 0 7px 20px rgba(15, 43, 70, .05);
+  }
+}
+@media (max-width: 760px) {
+  #nagrade .award-process {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  #nagrade .award-process > div {
+    min-height: 84px !important;
+    grid-template-columns: 32px minmax(0, 1fr) !important;
+    gap: 8px !important;
+    padding: 11px 10px !important;
+  }
+  #nagrade .award-process > div > span {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+  }
+  #nagrade .award-process > div > strong {
+    font-size: 11px !important;
+    line-height: 1.42 !important;
+  }
+}
+@media (max-width: 390px) {
+  #nagrade .award-process {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #nagrade .award-process > div {
+    min-height: 70px !important;
+    grid-template-columns: 34px minmax(0, 1fr) !important;
+    padding: 12px 14px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #nagrade .award-process > div {
+    animation: none !important;
+  }
+}
