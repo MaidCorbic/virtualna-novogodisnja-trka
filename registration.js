@@ -49,6 +49,10 @@ if (form) {
   });
   form.addEventListener("input", saveDraft);
   form.addEventListener("change", saveDraft);
+  const emailField = form.elements.namedItem("email");
+  const emailConfirmationField = form.elements.namedItem("email_confirmation");
+  emailConfirmationField?.addEventListener("input", () => emailConfirmationField.setCustomValidity(""));
+  emailField?.addEventListener("input", () => emailConfirmationField?.setCustomValidity(""));
   fieldset.disabled = false;
   status.textContent = t("Prijave su otvorene. Popuni sva obavezna polja.");
 
