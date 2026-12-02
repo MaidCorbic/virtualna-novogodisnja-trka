@@ -1,4 +1,4 @@
-import { raceSupabase, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-client.js?v=20261202-16";
+import { raceSupabase, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-client.js?v=20261202-17";
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -83,7 +83,7 @@ function setResponsiveCellLabels(row, labels) {
 }
 
 
-const ADMIN_PAGE_SIZE = 25;
+const ADMIN_PAGE_SIZE = window.matchMedia("(max-width: 700px)").matches ? 12 : 25;
 let participantPage = 0, activityPage = 0, contactPage = 0;
 let participantTotal=0,activityTotal=0,contactTotal=0,dashboardSummary={},activitySummary={};
 let auditLogs = [], auditAvailable = true, checklistItems = [], checklistAvailable = true;
@@ -296,7 +296,7 @@ function formatDate(value, withTime = false) {
 
 
 let notificationRows=[],emailOutboxRows=[],adminSecurityRows=[],inactivityTimer=null;
-const ADMIN_IDLE_LIMIT_MS=30*60*1000;
+const ADMIN_IDLE_LIMIT_MS=12*60*60*1000;
 async function recordSecurityEvent(eventType,details={}){if(!currentUser)return;try{await raceSupabase.from("admin_security_events").insert({actor_id:currentUser.id,actor_email:currentUser.email||null,event_type:eventType,details});}catch{}}
 async function loadAdminNotifications(){
  const host=$("#admin-notification-list");if(!host)return;
