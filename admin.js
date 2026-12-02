@@ -88,12 +88,22 @@ let participantPage = 0, activityPage = 0, contactPage = 0;
 let participantTotal=0,activityTotal=0,contactTotal=0,dashboardSummary={},activitySummary={};
 let auditLogs = [], auditAvailable = true, checklistItems = [], checklistAvailable = true;
 
+function withOffsetLimit(query, offset, limit) {
+  if (!query || !query.url || !query.url.searchParams) {
+    throw new Error("Upit nije moguće pripremiti za paginaciju.");
+  }
+  query.url.searchParams.set("offset", String(offset));
+  query.url.searchParams.set("limit", String(limit));
+  return query;
+}
+
 async function fetchAllRows(queryFactory, pageSize = 500) {
   const rows = [];
   for (let offset = 0; ; offset += pageSize) {
-    const { data, error } = await queryFactory().range(offset, offset + pageSize - 1);
+    const query = withOffsetLimit(queryFactory(), offset, pageSize);
+    const { data, error } = await query;
     if (error) return { data: null, error };
-    const page = data || [];
+    const page = Array.isArray(data) ? data : [];
     rows.push(...page);
     if (page.length < pageSize) break;
   }
@@ -443,7 +453,7 @@ function buildParticipantsQuery({withCount=false}={}){
 }
 async function loadParticipantsPage(){
  const start=participantPage*ADMIN_PAGE_SIZE;
- const {data,error,count}=await buildParticipantsQuery({withCount:true}).range(start,start+ADMIN_PAGE_SIZE-1);
+ const {data,error,count}=await withOffsetLimit(buildParticipantsQuery({withCount:true}),start,ADMIN_PAGE_SIZE);
  if(error)throw error;participants=data||[];participantTotal=count||0;
  if(participants.length){
   const {data:stats,error:statsError}=await raceSupabase.rpc("admin_participant_activity_stats",{p_participant_ids:participants.map(x=>x.id)});
@@ -460,7 +470,7 @@ async function buildActivitiesQuery({withCount=false}={}){
  return q.order("created_at",{ascending:false}).order("id",{ascending:false});
 }
 async function fetchQueryRows(query,pageSize=500){
- const rows=[];for(let offset=0;;offset+=pageSize){const {data,error}=await query.range(offset,offset+pageSize-1);if(error)throw error;const page=data||[];rows.push(...page);if(page.length<pageSize)break;}return rows;
+ const rows=[];for(let offset=0;;offset+=pageSize){const pagedQuery=withOffsetLimit(query,offset,pageSize);const {data,error}=await pagedQuery;if(error)throw error;const page=Array.isArray(data)?data:[];rows.push(...page);if(page.length<pageSize)break;}return rows;
 }
 async function loadActivitiesPage(){
  if(!adminCan("activities.read")){$("#admin-activities").hidden=true;activities=[];activityTotal=0;return;}$("#admin-activities").hidden=false;
@@ -468,7 +478,7 @@ async function loadActivitiesPage(){
  const summaryResult=await raceSupabase.rpc("admin_activity_summary",{p_status:status,p_type:type,p_from:from||null,p_to:to||null,p_search:term||null});
  if(summaryResult.error)throw summaryResult.error;activitySummary=summaryResult.data||{};
  const q=await buildActivitiesQuery({withCount:true});
- const {data,error,count}=await q.range(activityPage*ADMIN_PAGE_SIZE,(activityPage+1)*ADMIN_PAGE_SIZE-1);
+ const {data,error,count}=await withOffsetLimit(q,activityPage*ADMIN_PAGE_SIZE,ADMIN_PAGE_SIZE);
  if(error)throw error;activities=data||[];activityTotal=count||0;
  if(activities.length){const {data:flags,error:flagsError}=await raceSupabase.rpc("admin_activity_duplicate_flags",{p_activity_ids:activities.map(x=>x.id)});if(flagsError)throw flagsError;const flagMap=new Map((flags||[]).map(x=>[x.activity_id,x.is_duplicate]));activities.forEach(x=>x.is_duplicate=Boolean(flagMap.get(x.id)));}
  renderActivities();
@@ -479,7 +489,7 @@ async function loadContactPage(){
  let q=raceSupabase.from("contact_messages").select("id,name,email,subject,message,category,problem_type,attachment_object_path,status,priority,assigned_to,internal_note,created_at",{count:"exact"});
  if(status==="new")q=q.or("status.eq.new,status.is.null");else if(status!=="all")q=q.eq("status",status);
  if(term)q=q.or(["name","email","subject","message","problem_type"].map(k=>k+".ilike.%"+term+"%").join(","));
- const {data,error,count}=await q.order("created_at",{ascending:false}).order("id",{ascending:false}).range(contactPage*ADMIN_PAGE_SIZE,(contactPage+1)*ADMIN_PAGE_SIZE-1);
+ const {data,error,count}=await withOffsetLimit(q.order("created_at",{ascending:false}).order("id",{ascending:false}),contactPage*ADMIN_PAGE_SIZE,ADMIN_PAGE_SIZE);
  if(error)throw error;contactMessages=data||[];contactTotal=count||0;renderContactMessages();
 }
 async function loadDashboardSummary(){
@@ -943,7 +953,9 @@ function renderContactMessages(){
 
 async function exportParticipantsCsv(){
  try{
-  const filtered=await fetchAllRows(()=>buildParticipantsQuery());
+  const result=await fetchAllRows(()=>buildParticipantsQuery());
+  if(result.error)throw result.error;
+  const filtered=result.data||[];
   if(!filtered.length){setMessage(dashboardMessage,"Nema prijava koje odgovaraju odabranim filterima za izvoz.","error");return;}
   const headers=["Kod učesnika","Ime i prezime","E-mail","Spol","Grad","Država","Dobna grupa","Godine","Sportski klub","Status prijave","Datum prijave"];
   const rows=filtered.map(x=>[x.participant_code,x.full_name,x.email,genderLabels[x.gender]||"Nije navedeno",x.city,x.country,ageGroup(x.age),x.age,x.club_name,labels[x.registration_status]||x.registration_status,formatDate(x.created_at,true)]);
@@ -1086,10 +1098,13 @@ $("#print-pdf-report")?.addEventListener("click",()=>{const old=document.title;d
 $("#export-full-report")?.addEventListener("click",async()=>{
  const button=$("#export-full-report");if(button)button.disabled=true;
  try{
-  const [people,activityRows]=await Promise.all([
+  const [peopleResult,activityResult]=await Promise.all([
    fetchAllRows(()=>raceSupabase.from("participants").select("id,participant_code,full_name,email,country,city,club_name,registration_status,created_at").order("created_at",{ascending:false})),
    fetchAllRows(()=>raceSupabase.from("activity_submissions").select("id,participant_id,activity_type,distance_km,activity_date,review_status,review_note,participant_note,participants!activity_submissions_participant_id_fkey(participant_code,full_name,country,city,club_name)").order("created_at",{ascending:false}))
   ]);
+  if(peopleResult.error)throw peopleResult.error;
+  if(activityResult.error)throw activityResult.error;
+  const people=peopleResult.data||[],activityRows=activityResult.data||[];
   const peopleById=new Map(people.map(p=>[p.id,p]));
   const rows=[["VRSTA ZAPISA","KOD UČESNIKA","IME I PREZIME","E-MAIL","DRŽAVA","GRAD","KLUB","STATUS","VRSTA AKTIVNOSTI","DATUM","KM","NAPOMENA"],
    ["SAŽETAK"],["Ukupno prijava",dashboardSummary.participants_total||0],["Odobrene prijave",dashboardSummary.participants_approved||0],["Prijave na čekanju",dashboardSummary.participants_pending||0],["Ukupno aktivnosti",dashboardSummary.activities_total||0],["Odobrene aktivnosti",dashboardSummary.activities_approved||0],["Odobreni kilometri",dashboardSummary.approved_km||0],[""],["UČESNICI"],
