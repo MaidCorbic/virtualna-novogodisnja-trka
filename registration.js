@@ -17,6 +17,11 @@ if (form) {
     if (!form.reportValidity()) return;
 
     const values = new FormData(form);
+    const email = String(values.get("email") || "").trim().toLowerCase();
+    const emailConfirmation = String(values.get("email_confirmation") || "").trim().toLowerCase();
+    const emailField = form.elements.namedItem("email_confirmation");
+    emailField.setCustomValidity(email === emailConfirmation ? "" : "E-mail adrese se ne podudaraju.");
+    if (email !== emailConfirmation) { emailField.reportValidity(); return; }
     const button = form.querySelector('button[type="submit"]');
     button.disabled = true;
     status.textContent = t("Obrađujemo prijavu…");
@@ -25,7 +30,8 @@ if (form) {
       const { data, error } = await raceSupabase.functions.invoke("register-participant", {
         body: {
           full_name: String(values.get("full_name") || "").trim(),
-          email: String(values.get("email") || "").trim(),
+          email,
+          email_confirmation: emailConfirmation,
           city: String(values.get("city") || "").trim(),
           country: String(values.get("country") || "").trim(),
           club_name: String(values.get("club_name") || "").trim(),
@@ -74,6 +80,30 @@ if (form) {
       warning.className = "registration-result-warning";
       warning.textContent = t("Sačuvaj kod i token na sigurnom mjestu. Token se prikazuje samo jednom i organizator ga ne može ponovo prikazati.");
 
+      const save = document.createElement("button");
+      save.type = "button";
+      save.className = "registration-result-copy";
+      save.textContent = t("Sačuvaj potvrdu prijave");
+      save.addEventListener("click", () => {
+        const content = [
+          "VIRTUALNA NOVOGODIŠNJA TRKA TUZLA 2026/2027",
+          "",
+          "Učesnički kod: " + registration.participant_code,
+          "Pristupni token: " + registration.access_token,
+          "",
+          "Čuvaj ove podatke privatno. Token se prikazuje samo jednom i potreban je za provjeru statusa i slanje aktivnosti."
+        ].join("\n");
+        const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "VNT27-potvrda-prijave.txt";
+        document.body.append(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      });
+
       const copy = document.createElement("button");
       copy.type = "button";
       copy.className = "registration-result-copy";
@@ -94,7 +124,7 @@ if (form) {
       giftOpen.className = "registration-result-gift";
       giftOpen.textContent = t("Otvori svoj trkački poklon");
       giftOpen.addEventListener("click", () => giftDialog.showModal());
-      result.append(heading, code, token, warning, copy, giftOpen);
+      result.append(heading, code, token, warning, copy, save, giftOpen);
 
       const giftDialog = document.createElement("dialog");
       giftDialog.className = "runner-gift-dialog";
@@ -162,7 +192,15 @@ if (form) {
         if (event.target === giftDialog) giftDialog.close();
       });
     } catch (error) {
-      status.textContent = error?.message || t("Prijavu trenutno nije moguće obraditi. Pokušaj ponovo.");
+      let message = error?.message || t("Prijavu trenutno nije moguće obraditi. Pokušaj ponovo.");
+      try {
+        const payload = await error?.context?.json?.();
+        if (payload?.error) message = payload.error;
+      } catch { /* Keep the original function error. */ }
+      if (/već postoji|already exists|duplicate/i.test(message)) {
+        message = t("Prijava s ovom e-mail adresom već postoji. Ako si se ranije registrovao/la, koristi provjeru statusa ili kontaktiraj organizatora.");
+      }
+      status.textContent = message;
       button.disabled = false;
     }
   });
