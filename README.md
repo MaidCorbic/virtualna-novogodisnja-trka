@@ -103,7 +103,7 @@ Brojači se učitavaju iz Supabase RPC funkcije `get_public_event_stats`. Prikaz
 - Učesnički panel dohvaća bedževe kroz `get_participant_badges(p_participant_code, p_access_token)`. Bedževi se računaju na serveru iz odobrenih aktivnosti; uključuju kilometarske pragove, kontinuitet, broj aktivnosti, raznovrsnost sportova, novogodišnju aktivnost i službeni finisher status.
 - Kartica rezultata se generiše lokalno u pregledniku, bez slanja imena ili kilometraže trećoj strani. Dostupni su formati Instagram Story (9:16) i feed objava (4:5), preuzimanje PNG-a i izvorno dijeljenje fajla kada ga preglednik podržava.
 - Admin podešavanje zajedničkog cilja zahtijeva postojeću administratorsku dozvolu `activities.review`; javni korisnici mogu čitati samo cilj, nikako ga mijenjati.
-- SQL migracija: `supabase/migrations/20261202180000_community_goal_and_advanced_badges.sql`. Migracija je primijenjena na povezanu Supabase bazu.
+- SQL migracija: `supabase/migrations/20261202094724_community_goal_and_advanced_badges.sql`. Migracija je primijenjena na povezanu Supabase bazu.
 
 ## Kontakt-forma
 
