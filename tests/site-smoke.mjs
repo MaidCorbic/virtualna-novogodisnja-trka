@@ -187,15 +187,8 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.privacyDisclosures, 8, `${label}: all eight privacy sections are interactive disclosures`);
   assert.equal(metrics.privacyMobileCardCollapsed, true, `${label}: mobile privacy disclosure is visible but initially collapsed`);
   if (label === "desktop") {
-    await page.locator("#hero-challenge-open-info").click();
-    await page.waitForTimeout(350);
-    assert.equal(await page.locator(".challenge-info-card").count(), 1, "desktop: second hero card is reachable without a footer control bar");
-    await page.locator("#challenge-flip-trigger").click();
-    assert.equal(await page.locator(".challenge-info-card").getAttribute("class").then(value => value.includes("is-flipped")), true, "desktop: second hero card flips on click");
-    await page.locator(".challenge-flip-back-trigger").click();
-    assert.equal(await page.locator(".challenge-info-card").getAttribute("class").then(value => value.includes("is-flipped")), false, "desktop: second hero card flips back");
-    await page.locator("#hero-challenge-open-dates").click();
-    await page.waitForTimeout(350);
+    assert.equal(await page.locator(".hero-challenge-track > .hero-event-card").count(), 1, "desktop: only the main-period hero card remains");
+    assert.equal(await page.locator(".challenge-info-card, .hero-challenge-controls, #hero-challenge-open-info").count(), 0, "desktop: secondary card and tear-open controls are removed");
   }
   if (label.startsWith("mobile")) {
     const menuToggle = page.locator(".menu-toggle");
