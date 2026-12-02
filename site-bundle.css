@@ -16332,3 +16332,25 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
     z-index:1 !important;
   }
 }
+
+
+/* Ensure the settings group and Admin CTA span the complete mobile drawer width.
+   This rule lives in the final site bundle so it wins over legacy navigation grids. */
+@media (max-width: 760px) {
+  #glavna-navigacija.nav-open .nav-group-settings,
+  #glavna-navigacija .nav-group-settings {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #glavna-navigacija .nav-group-settings > .nav-admin {
+    grid-column: 1 / -1 !important;
+    justify-self: stretch !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
