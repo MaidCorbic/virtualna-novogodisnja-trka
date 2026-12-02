@@ -1357,19 +1357,19 @@ raceSupabase.auth.getSession().then(async ({ data, error }) => {
 
 
 async function sendAdminPasswordRecovery(email) {
-  const redirectTo = window.location.origin + window.location.pathname;
-  const endpoint = SUPABASE_URL + "/auth/v1/recover?redirect_to=" + encodeURIComponent(redirectTo);
-  const response = await fetch(endpoint, {
-    method: "POST",
-    headers: { apikey: SUPABASE_PUBLISHABLE_KEY, "Content-Type": "application/json" },
-    body: JSON.stringify({ email })
-  });
-  if (!response.ok) {
-    let detail = "";
-    try { const payload = await response.json(); detail = payload.msg || payload.message || payload.error_description || payload.error || ""; } catch {}
-    if (response.status === 429) throw new Error("Previše zahtjeva. Sačekaj nekoliko minuta pa pokušaj ponovo.");
-    if (response.status === 400 && /redirect|url/i.test(detail)) throw new Error("Supabase ne dozvoljava povratni link. U Authentication → URL Configuration dodaj: " + redirectTo);
-    throw new Error(detail || "Supabase Auth nije prihvatio zahtjev (HTTP " + response.status + ").");
+  // Use the same Supabase Auth client as the login and recovery flow.
+  // The redirect must point to the deployed GitHub Pages admin screen.
+  const redirectTo = new URL("./admin.html", window.location.href).toString();
+  const { error } = await raceSupabase.auth.resetPasswordForEmail(email, { redirectTo });
+  if (error) {
+    const message = error.message || "Supabase Auth nije prihvatio zahtjev.";
+    if (/redirect|url|not allowed/i.test(message)) {
+      throw new Error("Supabase blokira povratni link. U Authentication → URL Configuration dodaj tačno: " + redirectTo);
+    }
+    if (/rate limit|too many requests/i.test(message)) {
+      throw new Error("Previše zahtjeva. Sačekaj nekoliko minuta pa pokušaj ponovo.");
+    }
+    throw new Error(message);
   }
 }
 $("#forgot-password-button")?.addEventListener("click", async () => {
