@@ -151,3 +151,24 @@
     color:#fff !important;
   }
 }
+
+
+/* At the tablet breakpoint the settings group itself must span both menu columns.
+   Full-width children cannot exceed a parent grid item constrained to one column. */
+@media (max-width: 760px) {
+  #glavna-navigacija > .nav-mobile-group.nav-group-settings {
+    grid-column: 1 / -1 !important;
+    justify-self: stretch !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #glavna-navigacija > .nav-mobile-group.nav-group-settings > .nav-admin {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    max-width: none !important;
+    justify-self: stretch !important;
+    box-sizing: border-box !important;
+  }
+}
