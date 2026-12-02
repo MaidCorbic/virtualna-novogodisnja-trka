@@ -619,7 +619,8 @@
           <fieldset>
             <div class="registration-fields">
               <label class="registration-field"><span>IME I PREZIME *</span><input name="full_name" type="text" minlength="2" maxlength="120" autocomplete="name" required placeholder="Ime i prezime"></label>
-              <label class="registration-field"><span>E-MAIL ADRESA *</span><input name="email" type="email" maxlength="254" autocomplete="email" required placeholder="ime@email.com"></label>
+              <label class="registration-field"><span>E-MAIL ADRESA *</span><input name="email" type="email" maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" required placeholder="ime@email.com"></label>
+              <label class="registration-field"><span>POTVRDI E-MAIL ADRESU *</span><input name="email_confirmation" type="email" maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" required placeholder="Ponovi e-mail adresu"><small class="activity-distance-help">Provjera sprječava grešku u adresi. Obje adrese moraju biti iste.</small></label>
               <label class="registration-field"><span>GODINE (18–120) *</span><input name="age" type="number" inputmode="numeric" min="18" max="120" step="1" required placeholder="Npr. 28" aria-describedby="registration-age-note"></label>
               <label class="registration-field"><span>SPOL (OPCIONALNO)</span><select name="gender"><option value="">Ne želim navesti</option><option value="female">Žensko</option><option value="male">Muško</option><option value="other">Drugo</option></select></label>
               <label class="registration-field"><span>GRAD / MJESTO</span><input name="city" type="text" maxlength="100" autocomplete="address-level2" placeholder="Npr. Tuzla"></label>
@@ -849,7 +850,7 @@
   <script src="./theme-ui.js?v=20261201-01" defer></script>
   <script type="module" src="./supabase-client.js?v=20261127-01"></script>
   <script type="module" src="./public-notice.js?v=20261202-01"></script>
-  <script type="module" src="./registration.js?v=20261130-11"></script>
+  <script type="module" src="./registration.js?v=20261202-03"></script>
   <script type="module" src="./participant-status.js?v=20261202-02"></script>
   <script type="module" src="./activity-submit.js?v=20261130-02"></script>
   <script type="module" src="./event-extras.js?v=20261201-01"></script>
