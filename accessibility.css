@@ -7,7 +7,7 @@
 .a11y-panel-content{position:absolute;right:0;bottom:calc(100% + 10px);width:min(310px,calc(100vw - 32px));padding:18px;border:1px solid #d8e0eb;border-radius:16px;background:#fff;color:#17243a;box-shadow:0 16px 48px rgba(5,18,36,.24)}
 .a11y-panel-content h2{margin:0 0 5px;font-size:18px;color:#102541}
 .a11y-panel-content p{margin:0 0 13px;font-size:12px;line-height:1.5;color:#53647b}
-.a11y-panel-content button{display:flex;width:100%;align-items:center;justify-content:space-between;min-height:42px;margin-top:7px;padding:9px 11px;border:1px solid #d8e0eb;border-radius:9px;background:#f7f9fc;color:#17243a;text-align:left;font:600 13px/1.35 inherit;cursor:pointer}
+.a11y-panel-content button{display:flex;width:100%;align-items:center;justify-content:space-between;min-height:42px;margin-top:7px;padding:9px 11px;border:1px solid #d8e0eb;border-radius:9px;background:#f7f9fc;color:#17243a;text-align:left;font-family:inherit;font-size:13px;font-weight:600;line-height:1.35;cursor:pointer}
 .a11y-panel-content button[aria-pressed="true"]{border-color:#173e68;background:#e7f0fb;color:#0b2748}
 .a11y-panel-content button[aria-pressed="true"]::after{content:"Uključeno";font-size:10px;font-weight:700}
 .a11y-panel-content .a11y-reset{justify-content:center;margin-top:12px;background:#0b1930;color:#fff;border-color:#0b1930}
