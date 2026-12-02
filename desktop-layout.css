@@ -1552,3 +1552,18 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
     font-size:9px !important;
   }
 }
+
+
+/* Desktop disclosure override: the mobile controller intentionally hides the
+   navigation below 1280px. Restore the static row at laptop widths, while the
+   mobile menu remains collapsed at 760px and below. */
+@media (min-width: 761px) {
+  .site-header .menu-toggle[aria-expanded="false"] + #glavna-navigacija,
+  .site-header #glavna-navigacija {
+    display:grid !important;
+  }
+  .site-header .menu-toggle { display:none !important; }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-admin {
+    display:none !important;
+  }
+}
