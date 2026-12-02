@@ -708,6 +708,8 @@
     });
     root.lang = selected;
     if (selector) selector.value = selected;
+    const languageFlag = document.querySelector("#language-flag");
+    if (languageFlag) languageFlag.textContent = selected === "en" ? "🇬🇧" : selected === "de" ? "🇩🇪" : "🇧🇦";
     document.title = selected === "en" ? "First Virtual New Year’s Race in Tuzla | 2026/2027" : selected === "de" ? "Erster virtueller Neujahrslauf in Tuzla | 2026/2027" : "Prva virtualna novogodišnja trka u Tuzli | 2026/2027";
     const description = selected === "en" ? "A free virtual sports challenge from Tuzla. Complete at least 4 kilometres through running, walking, cycling, swimming or another accepted activity." : selected === "de" ? "Eine kostenlose virtuelle Sportherausforderung aus Tuzla. Absolviere mindestens 4 Kilometer durch Laufen, Gehen, Radfahren, Schwimmen oder eine andere zugelassene Aktivität." : "Prva virtualna novogodišnja trka u Tuzli. Besplatan sportski izazov za sve, uz najmanje 4 kilometra aktivnosti. Iz Tuzle, pokret za cijeli svijet.";
     const descriptionMeta = document.querySelector('meta[name="description"]'); if(descriptionMeta) descriptionMeta.content = description;
