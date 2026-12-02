@@ -11,6 +11,10 @@ const statusLabels = { pending:"Na čekanju", contacted:"Kontaktiran", accepted:
 const escText = (node, value) => { node.textContent = value == null ? "—" : String(value); return node; };
 const el = (tag, cls, value) => { const node=document.createElement(tag); if(cls)node.className=cls; if(value!==undefined)node.textContent=String(value); return node; };
 const dateText = (value) => value ? new Intl.DateTimeFormat("bs-BA",{day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date(value+"T12:00:00")) : "—";
+async function audit(action, entityType, entityId, summary, metadata={}) {
+  try { await raceSupabase.rpc("admin_write_audit_log", { p_action:action, p_entity_type:entityType, p_entity_id:entityId ? String(entityId) : null, p_summary:summary, p_metadata:metadata }); }
+  catch (error) { console.warn("Audit zapis nije potvrđen.", error); }
+}
 function setStatus(selector, message, kind="") { const node=$(selector); if(node){node.textContent=message;node.className="status-message"+(kind?" "+kind:"");} }
 
 async function checkAccess() {
@@ -52,7 +56,7 @@ async function loadChallenges() {
       if(!confirm("Obrisati ovaj dnevni izazov?"))return;
       remove.disabled=true;const {error:deleteError}=await raceSupabase.from("event_daily_challenges").delete().eq("id",item.id);
       if(deleteError){setStatus("#admin-challenge-message","Izazov nije obrisan: "+deleteError.message,"error");remove.disabled=false;return;}
-      await loadChallenges();setStatus("#admin-challenge-message","Izazov je obrisan.","success");
+      await audit("daily_challenge_deleted","daily_challenge",item.id,"Obrisan dnevni izazov",{title:item.title});await loadChallenges();setStatus("#admin-challenge-message","Izazov je obrisan.","success");
     });
     actions.append(edit,remove);tr.append(actions);challengeBody.append(tr);
   }
@@ -65,7 +69,8 @@ challengeForm?.addEventListener("submit",async(event)=>{
   const button=$("#admin-challenge-save");button.disabled=true;
   try{
     const query=id?raceSupabase.from("event_daily_challenges").update(payload).eq("id",id):raceSupabase.from("event_daily_challenges").insert({...payload,created_by:(await raceSupabase.auth.getUser()).data.user.id});
-    const {error}=await query;if(error)throw error;
+    const {data:saved,error}=await query.select("id").single();if(error)throw error;
+    await audit(id?"daily_challenge_updated":"daily_challenge_created","daily_challenge",saved?.id,"Sačuvan dnevni izazov",{title:payload.title,is_published:payload.is_published,challenge_date:payload.challenge_date});
     resetChallengeForm();setStatus("#admin-challenge-message","Dnevni izazov je sačuvan.","success");await loadChallenges();
   }catch(error){setStatus("#admin-challenge-message","Izazov nije sačuvan: "+error.message,"error");}
   finally{button.disabled=false;}
@@ -82,7 +87,7 @@ async function loadVolunteers(){
   if(!data?.length){const tr=el("tr");const td=el("td","empty-cell","Još nema prijava za volonterski program.");td.colSpan=5;tr.append(td);volunteerBody.append(tr);return;}
   for(const item of data){
     const tr=el("tr"),person=el("div","community-admin-person");
-    person.append(el("strong","",item.full_name),el("a","",item.email),el("small","",item.city+" · "+dateText(item.created_at.slice(0,10))));
+    const emailLink=el("a","",item.email);emailLink.href="mailto:"+item.email;person.append(el("strong","",item.full_name),emailLink,el("small","",item.city+" · "+dateText(item.created_at.slice(0,10))));
     const interest={volunteer:"Volonter",ambassador:"Ambasador",both:"Oboje"}[item.role_interest]||item.role_interest;
     tr.append(el("td",""));tr.cells[0].append(person);tr.append(el("td","",interest));
     const notes=el("div","community-admin-notes");notes.append(el("p","",item.availability||"Dostupnost nije navedena"),el("small","",item.experience||"Bez prethodno navedenog iskustva"));tr.append(el("td",""));tr.cells[2].append(notes);
@@ -98,6 +103,7 @@ async function loadVolunteers(){
       }).eq("id",item.id);
       save.disabled=false;
       if(updateError){setStatus("#admin-volunteer-message","Izmjena nije sačuvana: "+updateError.message,"error");return;}
+      await audit("volunteer_application_updated","volunteer_application",item.id,"Ažuriran status prijave volontera",{status:select.value});
       setStatus("#admin-volunteer-message","Status prijave je ažuriran.","success");
     });
     tr.append(el("td"));tr.cells[4].append(save);volunteerBody.append(tr);
