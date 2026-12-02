@@ -106,7 +106,7 @@ async function loadVolunteers(){
 let authListener;
 if(panel){
   checkAccess().catch(()=>{panel.hidden=true;});
-  const subscription=raceSupabase.auth.onAuthStateChange((_event)=>{checkAccess().catch(()=>{panel.hidden=true;});});
+  const subscription=raceSupabase.auth.onAuthStateChange((_event)=>{setTimeout(()=>checkAccess().catch(()=>{panel.hidden=true;}),0);});
   authListener=subscription?.data?.subscription;
   $("#admin-volunteer-message")?.addEventListener("click",()=>{});
 }
