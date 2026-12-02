@@ -708,6 +708,7 @@
           <form id="participant-status-form" class="participant-status-form">
             <label class="registration-field"><span>JEDINSTVENI KOD *</span><input name="participant_code" type="text" maxlength="32" pattern="VNT27-[0-9]{6}" required autocomplete="off" autocapitalize="characters" placeholder="Npr. VNT27-000001"></label>
             <label class="registration-field"><span>PRISTUPNI TOKEN *</span><input name="access_token" type="password" minlength="32" maxlength="200" required autocomplete="off" spellcheck="false" placeholder="Unesi svoj pristupni token"></label>
+            <label class="registration-check"><input type="checkbox" name="remember_participant_session"><span>Zapamti pristup u ovoj kartici preglednika (do zatvaranja kartice)</span></label>
             <button class="registration-submit" type="submit">PROVJERI STATUS <span aria-hidden="true">↗</span></button>
           </form>
           <p class="registration-form-status" id="participant-status-message" aria-live="polite">Kod i token čuvaj na sigurnom mjestu. Token se ne pohranjuje u pregledniku.</p>
@@ -853,7 +854,7 @@
   <script type="module" src="./supabase-client.js?v=20261127-01"></script>
   <script type="module" src="./public-notice.js?v=20261202-01"></script>
   <script type="module" src="./registration.js?v=20261202-04"></script>
-  <script type="module" src="./participant-status.js?v=20261202-02"></script>
+  <script type="module" src="./participant-status.js?v=20261202-03"></script>
   <script type="module" src="./activity-submit.js?v=20261130-02"></script>
   <script type="module" src="./event-extras.js?v=20261201-01"></script>
 </body>
