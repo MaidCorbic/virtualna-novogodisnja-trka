@@ -16399,3 +16399,19 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
     box-sizing: border-box !important;
   }
 }
+
+
+/* Final width correction: the settings group has 2px horizontal padding
+   inherited from the tablet section rule. That padding makes a 100%-wide
+   Admin link 4px narrower than the navigation's measured content box. */
+@media (max-width: 760px) {
+  #glavna-navigacija > .nav-mobile-group.nav-group-settings {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  #glavna-navigacija > .nav-mobile-group.nav-group-settings > .nav-admin {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
