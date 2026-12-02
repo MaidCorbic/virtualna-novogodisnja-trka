@@ -9,9 +9,9 @@
   const languageSelect = document.getElementById("language-select");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const copy = {
-    bs: "Trči, hodaj ili plivaj. Ostvari 4\u00a0km, bilo gdje u svijetu.",
-    en: "Run, walk or swim. Complete 4\u00a0km, anywhere in the world.",
-    de: "Laufe, gehe oder schwimme. Schaffe 4\u00a0km, egal wo auf der Welt."
+    bs: "Trči, hodaj ili plivaj. Ostvari 4\u00a0km, bilo gdje u svijetu. Svaki kilometar je korak bliže tvom cilju.",
+    en: "Run, walk or swim. Complete 4\u00a0km, anywhere in the world. Every kilometre brings you closer to your goal.",
+    de: "Laufe, gehe oder schwimme. Schaffe 4\u00a0km, egal wo auf der Welt. Jeder Kilometer bringt dich deinem Ziel näher."
   };
 
   let timer = 0;
