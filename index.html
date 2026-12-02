@@ -53,6 +53,7 @@
   <link rel="stylesheet" href="./accessibility.css?v=20261202-01">
   <link rel="stylesheet" href="./mobile-menu.css?v=20261202-06">
   <link rel="stylesheet" href="./desktop-layout.css?v=20261202-15">
+  <link rel="stylesheet" href="./homepage-enhancements.css?v=20261202-01">
 </head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -98,6 +99,8 @@
           <a href="#aktivnosti">Aktivnosti</a>
           <a href="#pravila">Pravila</a>
           <a href="#poredak">Poredak i rezultati</a>
+          <a href="#mapa-uspjeha">Mapa uspjeha</a>
+          <a href="#zid-finishera">Zid finishera</a>
           <a href="#dnevni-izazovi">Dnevni izazovi</a>
           <a href="#volonteri">Volonteri</a>
           <a href="#rokovi">Rokovi i kalendar</a>
@@ -119,10 +122,10 @@
         <div class="nav-mobile-group nav-group-settings">
           <span class="nav-mobile-heading">POSTAVKE</span>
           <div class="nav-tools" aria-label="Postavke prikaza">
-            <button class="snow-toggle" type="button" id="snow-toggle" aria-label="Isključi snijeg" aria-pressed="true"><span class="snow-toggle-icon" aria-hidden="true">❄</span><span id="snow-toggle-label">Snijeg: uključen</span></button>
-            <button class="sky-toggle" type="button" id="sky-toggle" aria-label="Uključi auroru i zvijezde" aria-pressed="false"><span aria-hidden="true">✦</span><span id="sky-toggle-label">Aurora: isključena</span></button>
+            <button class="snow-toggle" type="button" id="snow-toggle" aria-label="Isključi snijeg" aria-pressed="true"><span class="snow-toggle-icon nav-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2v20M4.8 6.4l14.4 11.2M4.8 17.6 19.2 6.4M9 4.5 12 2l3 2.5M9 19.5 12 22l3-2.5M3.7 9.5l1.1-3.1 3.2.3M16 17.3l3.2.3 1.1-3.1M3.7 14.5l1.1 3.1 3.2-.3M16 6.7l3.2-.3 1.1 3.1"/></svg></span><span id="snow-toggle-label">Snijeg: uključen</span></button>
+            <button class="sky-toggle" type="button" id="sky-toggle" aria-label="Uključi auroru i zvijezde" aria-pressed="false"><span class="sky-toggle-icon nav-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 15.5c2.4-2.8 5.2-2.8 7.6 0s5.2 2.8 7.6 0 3.4-2.5 4.8-1.4M2.5 20c2.4-1.8 5.2-1.8 7.6 0s5.2 1.8 7.6 0 3.4-1.8 4.8-.9M12 2.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg></span><span id="sky-toggle-label">Aurora: isključena</span></button>
             <button class="music-toggle" type="button" id="music-toggle" aria-label="Pusti Jingle Bells" aria-pressed="false"><span class="music-toggle-icon" aria-hidden="true">♫</span><span id="music-toggle-label">Muzika: isključena</span></button>
-            <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Uključi tamnu temu" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span><span class="theme-label" id="theme-toggle-label">Tamna tema</span></button>
+            <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Uključi tamnu temu" aria-pressed="false"><span class="theme-icon nav-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></span><span class="theme-label" id="theme-toggle-label">Tamna tema</span></button>
             <button class="nav-a11y-open" type="button" id="nav-a11y-open">Pristupačnost</button>
             <label class="language-picker"><span class="visually-hidden">Odaberi jezik</span>
               <svg class="language-flag" id="language-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="20" fill="#002395"/><path d="M8 0H30V20Z" fill="#FECB00"/></svg>
@@ -168,7 +171,7 @@
           
           <div class="location-tag"><span class="location-dot"></span> TUZLA, BOSNA I HERCEGOVINA</div>
           <h1>Pokreni se.<br><em>U novu godinu.</em></h1>
-          <p class="hero-lead">Prva virtualna novogodišnja trka u Tuzli okuplja ljude iz cijelog svijeta. Trči, hodaj, plivaj ili odaberi svoju aktivnost i ostvari najmanje 4 kilometra.</p>
+          <p class="hero-lead hero-typewriter" id="hero-lead-typewriter" aria-live="off" aria-label="Prva virtualna novogodišnja trka u Tuzli okuplja ljude iz cijelog svijeta. Trči, hodaj, plivaj ili odaberi svoju aktivnost i ostvari najmanje 4 kilometra."><span class="hero-typewriter-text" aria-hidden="true">Prva virtualna novogodišnja trka u Tuzli okuplja ljude iz cijelog svijeta. Trči, hodaj, plivaj ili odaberi svoju aktivnost i ostvari najmanje 4 kilometra.</span><span class="hero-typewriter-caret" aria-hidden="true"></span></p>
           <div class="hero-actions">
             <a class="button button-register-open" href="#registracijski-obrazac">PRIJAVE SU OTVORENE</a>
             <a class="button button-how-to" href="#ucesce">Kako učestvovati</a>
@@ -553,13 +556,13 @@
 
 
 <section class="public-community-insights section wrap" aria-label="Međunarodna zajednica i uspjesi učesnika">
-  <article class="public-community-card">
+  <article class="public-community-card" id="mapa-uspjeha">
     <div class="section-kicker">IZ TUZLE ZA CIJELI SVIJET</div>
-    <h3>Mapa učesnika</h3>
+    <h3>Mapa uspjeha</h3>
     <p>Prikaz zemalja iz kojih dolaze odobreni učesnici. Lokacije pojedinaca se ne prikazuju.</p>
     <div class="world-map-layout"><div id="participant-world-map" aria-live="polite"><p class="community-empty">Učitavanje mape zajednice…</p></div><ul class="country-map-list" id="participant-country-list"></ul></div>
   </article>
-  <article class="public-community-card">
+  <article class="public-community-card" id="zid-finishera">
     <div class="section-kicker">POTVRĐENI USPJESI</div>
     <h3>Zid finishera</h3>
     <p>Prikazuju se samo učesnici kojima je organizator izdao i nije opozvao priznanje. Ime je javno samo uz saglasnost.</p>
@@ -911,6 +914,7 @@
   <script src="./script.js?v=20261202-06" defer></script>
   <script src="./site-meta.js?v=20261201-07" defer></script>
   <script src="./i18n.js?v=20261202-03" defer></script>
+  <script src="./hero-typewriter.js?v=20261202-01" defer></script>
   <script src="./new-year-progress.js?v=20261129-03" defer></script>
   <script src="./new-year-countdown.js?v=20261130-01" defer></script>
   <script src="./holiday-ui.js?v=20261201-05" defer></script>
