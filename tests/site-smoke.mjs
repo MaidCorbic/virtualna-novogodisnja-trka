@@ -41,6 +41,24 @@ async function inspect(label, contextOptions) {
     width: document.documentElement.clientWidth,
     scrollWidth: document.documentElement.scrollWidth,
     title: document.title,
+    desktopNavigationHealthy: (() => {
+      if (window.innerWidth <= 760) return true;
+      const nav = document.querySelector("#glavna-navigacija");
+      const header = document.querySelector(".site-header");
+      const groups = [...document.querySelectorAll("#glavna-navigacija > .nav-mobile-group")];
+      if (!nav || !header || groups.length !== 4) return false;
+      const navRect = nav.getBoundingClientRect();
+      const rects = groups.map(group => group.getBoundingClientRect());
+      const visible = rects.every(rect => rect.width > 0 && rect.left >= navRect.left - 1 && rect.right <= navRect.right + 1);
+      const nonOverlapping = rects.every((rect, index) => rects.slice(index + 1).every(other =>
+        rect.right <= other.left + 1 || other.right <= rect.left + 1 || rect.bottom <= other.top + 1 || other.bottom <= rect.top + 1
+      ));
+      return getComputedStyle(nav).display === "grid"
+        && groups.every(group => getComputedStyle(group).display === "flex")
+        && nav.scrollWidth <= nav.clientWidth + 1
+        && header.scrollWidth <= header.clientWidth + 1
+        && visible && nonOverlapping;
+    })(),
     missingAnchors: [...document.querySelectorAll('a[href^="#"]')]
       .map(a => a.getAttribute("href").slice(1))
       .filter(id => id && !document.getElementById(id)),
@@ -140,6 +158,7 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.eventStatus, "open", `${label}: header reports registrations are open`);
   assert.ok(metrics.eventCountdownPresent, `${label}: event stage/countdown is shown`);
   assert.equal(metrics.challengeDesktopLayout, true, `${label}: desktop challenge card uses the structured grid layout`);
+  assert.equal(metrics.desktopNavigationHealthy, true, `${label}: desktop navigation groups are aligned without overflow or overlap`);
   assert.equal(metrics.clockDateInline, true, `${label}: clock and date share one baseline`);
   assert.equal(metrics.metadataAligned, true, `${label}: header metadata follows the responsive alignment`);
   assert.equal(metrics.compactMobileDate, true, `${label}: secondary clock/weather metadata is hidden on mobile`);
@@ -362,6 +381,8 @@ try {
   await inspectAdminMobile();
   console.log("PASS: admin login page, module loading and mobile layout checks.");
   await inspect("desktop", { viewport: { width: 1440, height: 1000 } });
+  await inspect("desktop-compact", { viewport: { width: 1024, height: 900 } });
+  await inspect("desktop-tablet", { viewport: { width: 820, height: 900 } });
   await inspect("mobile-iphone", { ...devices["iPhone 13"] });
   for (const width of [320, 360, 390, 430, 760]) {
     await inspect(`mobile-${width}`, { viewport: { width, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
