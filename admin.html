@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./admin.css?v=20261202-19">
+  <link rel="stylesheet" href="./admin.css?v=20261202-20">
 </head>
 <body>
   <header class="admin-header">
@@ -93,7 +93,7 @@
           <label class="public-notice-active"><input id="public-notice-active" name="is_active" type="checkbox" checked> Odmah aktiviraj objavu</label>
           <button class="button button-primary" id="public-notice-submit" type="submit">Objavi na početnoj stranici</button>
         </form>
-        <p class="status-message" id="public-notice-message" role="status" aria-live="polite"></p>
+        <p class="status-message" id="public-notice-status" role="status" aria-live="polite"></p>
         <div class="section-heading public-notice-list-heading"><div><p class="eyebrow">EVIDENCIJA</p><h3>Objave organizatora</h3></div><button class="button button-quiet" id="public-notices-refresh" type="button">Osvježi</button></div>
         <div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Objava</th><th>Vrsta</th><th>Početak</th><th>Kraj</th><th>Status</th><th>Radnje</th></tr></thead><tbody id="public-notices-body"><tr><td colspan="6" class="empty-cell">Objave će biti učitane nakon prijave.</td></tr></tbody></table></div>
       </section>
@@ -310,6 +310,6 @@
     </dialog>
   </main>
   <footer class="admin-footer">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</footer>
-  <script type="module" src="./admin.js?v=20261202-19"></script>
+  <script type="module" src="./admin.js?v=20261202-20"></script>
 </body>
 </html>
