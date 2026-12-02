@@ -16298,3 +16298,11 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
 .participant-badge.is-earned{border-color:#d9c28c;background:#fffdf7}
 .participant-badge.is-earned .participant-badge-icon{background:#f4e7c5;color:#765515}
 @media(max-width:760px){.community-volunteer-section{grid-template-columns:1fr}.community-section,.community-volunteer-section{padding:22px;border-radius:20px}.community-challenge-meta{flex-wrap:wrap}}
+
+/* Match the mobile admin CTA to the navigation's inner width. */
+@media(max-width:760px){
+  #glavna-navigacija .nav-admin{
+    width:calc(100% - 24px)!important;
+    margin:7px 12px 9px!important;
+  }
+}
