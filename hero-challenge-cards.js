@@ -38,11 +38,12 @@
   function updateLanguageLabels() {
     const lang = document.documentElement.lang || "bs";
     const labels = lang === "en"
-      ? { carousel: "Challenge information", card: "Ways to take part and challenge rules", activities: "Accepted activities", previous: "Previous card", next: "Next card", first: "Show first card", second: "Show second card" }
+      ? { carousel: "Challenge information", reveal: "Main challenge card. Activate to reveal ways to take part.", card: "Ways to take part and challenge rules", activities: "Accepted activities", previous: "Previous card", next: "Next card", first: "Show first card", second: "Show second card" }
       : lang === "de"
-        ? { carousel: "Informationen zur Herausforderung", card: "Teilnahmemöglichkeiten und Regeln", activities: "Zugelassene Aktivitäten", previous: "Vorherige Karte", next: "Nächste Karte", first: "Erste Karte anzeigen", second: "Zweite Karte anzeigen" }
-        : { carousel: "Informacije o izazovu", card: "Načini učešća i pravila izazova", activities: "Prihvaćene aktivnosti", previous: "Prethodna kartica", next: "Sljedeća kartica", first: "Prikaži prvu karticu", second: "Prikaži drugu karticu" };
+        ? { carousel: "Informationen zur Herausforderung", reveal: "Hauptkarte. Aktivieren, um Teilnahmemöglichkeiten zu sehen.", card: "Teilnahmemöglichkeiten und Regeln", activities: "Zugelassene Aktivitäten", previous: "Vorherige Karte", next: "Nächste Karte", first: "Erste Karte anzeigen", second: "Zweite Karte anzeigen" }
+        : { carousel: "Informacije o izazovu", reveal: "Glavna kartica izazova. Aktiviraj da otkriješ načine učešća.", card: "Načini učešća i pravila izazova", activities: "Prihvaćene aktivnosti", previous: "Prethodna kartica", next: "Sljedeća kartica", first: "Prikaži prvu karticu", second: "Prikaži drugu karticu" };
     root.setAttribute("aria-label", labels.carousel);
+    slides[0]?.setAttribute("aria-label", labels.reveal);
     slides[1]?.setAttribute("aria-label", labels.card);
     root.querySelector(".challenge-info-options")?.setAttribute("aria-label", labels.activities);
     previous.setAttribute("aria-label", labels.previous);
@@ -118,6 +119,30 @@
   const openDates = root.querySelector("#hero-challenge-open-dates");
   const openDatesBack = root.querySelector("#hero-challenge-open-dates-back");
   const infoCard = root.querySelector(".challenge-info-card");
+  const primaryCard = slides[0];
+  const desktopReveal = window.matchMedia("(min-width: 1280px)");
+  const syncDesktopReveal = () => {
+    if (!primaryCard) return;
+    primaryCard.classList.toggle("is-desktop-reveal", desktopReveal.matches);
+    if (desktopReveal.matches) {
+      primaryCard.tabIndex = 0;
+      primaryCard.setAttribute("aria-keyshortcuts", "Enter Space");
+    } else {
+      primaryCard.removeAttribute("tabindex");
+      primaryCard.removeAttribute("aria-keyshortcuts");
+    }
+  };
+  syncDesktopReveal();
+  desktopReveal.addEventListener?.("change", syncDesktopReveal);
+  primaryCard?.addEventListener("click", (event) => {
+    if (!desktopReveal.matches || event.target.closest("button,a,input,select,textarea")) return;
+    show(1);
+  });
+  primaryCard?.addEventListener("keydown", (event) => {
+    if (!desktopReveal.matches || event.target !== primaryCard || (event.key !== "Enter" && event.key !== " ")) return;
+    event.preventDefault();
+    show(1);
+  });
   const flipTrigger = root.querySelector("#challenge-flip-trigger");
   const flipBackTrigger = root.querySelector(".challenge-flip-back-trigger");
   const setFlipped = (flipped) => {
