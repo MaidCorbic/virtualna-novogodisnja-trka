@@ -81,6 +81,8 @@ if (form) {
         appealText.maxLength = 1500;
         appealText.rows = 3;
         appealText.placeholder = t("Objasni zašto smatraš da aktivnost treba ponovo pregledati (10–1.500 znakova).");
+        const appealHint = document.createElement("small");
+        appealHint.textContent = t("Ako imaš novi fajl kao dokaz, pošalji ga kroz „Prijavi problem“ i navedi datum aktivnosti i učesnički kod.");
         const appealButton = document.createElement("button");
         appealButton.type = "submit";
         appealButton.className = "participant-appeal-submit";
@@ -88,7 +90,7 @@ if (form) {
         const appealFeedback = document.createElement("p");
         appealFeedback.className = "participant-status-note";
         appealFeedback.setAttribute("aria-live","polite");
-        appealForm.append(appealTitle,appealText,appealButton,appealFeedback);
+        appealForm.append(appealTitle,appealText,appealHint,appealButton,appealFeedback);
         appealForm.addEventListener("submit",async(event)=>{
           event.preventDefault();
           if(!appealForm.reportValidity())return;
