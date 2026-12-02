@@ -25,6 +25,16 @@ function renderCountryMap(rows) {
  const host=$("#participant-world-map"),list=$("#participant-country-list"); if(!host||!list)return;
  host.replaceChildren();list.replaceChildren();const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
  svg.setAttribute("viewBox","0 0 720 340");svg.setAttribute("role","img");svg.setAttribute("aria-label","Zemlje iz kojih dolaze odobreni učesnici");
+ const landmasses = [
+  [[-168,70],[-145,72],[-130,60],[-125,50],[-117,32],[-105,25],[-98,18],[-82,8],[-78,25],[-60,48],[-82,58],[-100,72],[-135,75]],
+  [[-81,12],[-65,9],[-50,-5],[-42,-22],[-55,-55],[-70,-43],[-76,-15]],
+  [[-11,36],[-10,58],[8,70],[32,68],[42,55],[28,42],[15,35],[5,36]],
+  [[-18,35],[10,37],[35,30],[50,10],[42,-12],[28,-35],[16,-35],[2,-25],[-10,5],[-17,20]],
+  [[35,70],[65,75],[100,72],[135,58],[160,60],[178,48],[150,35],[125,20],[105,5],[80,8],[60,25],[45,38],[35,55]],
+  [[112,-11],[135,-10],[154,-25],[145,-40],[120,-35],[113,-22]],
+  [[-52,60],[-42,78],[-20,75],[-28,60]]
+ ];
+ landmasses.forEach(points=>{const polygon=document.createElementNS(ns,"polygon");polygon.setAttribute("points",points.map(([lon,lat])=>((lon+180)/360*720)+","+((90-lat)/180*340)).join(" "));polygon.setAttribute("class","map-landmass");svg.append(polygon);});
  for(let lon=-180;lon<=180;lon+=30){const x=(lon+180)/360*720,line=document.createElementNS(ns,"line");line.setAttribute("x1",x);line.setAttribute("x2",x);line.setAttribute("y1","0");line.setAttribute("y2","340");line.setAttribute("class","map-grid-line");svg.append(line);}
  for(let lat=-60;lat<=60;lat+=30){const y=(90-lat)/180*340,line=document.createElementNS(ns,"line");line.setAttribute("x1","0");line.setAttribute("x2","720");line.setAttribute("y1",y);line.setAttribute("y2",y);line.setAttribute("class","map-grid-line");svg.append(line);}
  rows.forEach(item=>{const point=countryPoints[String(item.country||"").trim().toLocaleLowerCase("bs")];if(point){const c=document.createElementNS(ns,"circle");c.setAttribute("cx",(point[0]+180)/360*720);c.setAttribute("cy",(90-point[1])/180*340);c.setAttribute("r",String(Math.min(15,5+Math.sqrt(Number(item.participant_count)||0)*2)));c.setAttribute("class","map-country-dot");const title=document.createElementNS(ns,"title");title.textContent=item.country+": "+item.participant_count+" učesnika";c.append(title);svg.append(c);}
