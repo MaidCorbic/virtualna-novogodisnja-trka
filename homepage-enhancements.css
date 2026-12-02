@@ -2007,3 +2007,23 @@ html[data-theme="dark"] #volonteri .community-volunteer-copy > ul > li::before {
     transform:none !important;
   }
 }
+
+
+/* Hero actions: keep the existing button design, with a tighter, balanced gap. */
+#glavni-sadrzaj .hero-actions {
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:center !important;
+  justify-content:center !important;
+  column-gap:10px !important;
+  row-gap:8px !important;
+}
+#glavni-sadrzaj .hero-actions > .button {
+  margin:0 !important;
+}
+@media (max-width:760px) {
+  #glavni-sadrzaj .hero-actions {
+    column-gap:8px !important;
+    row-gap:8px !important;
+  }
+}
