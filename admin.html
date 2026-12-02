@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./admin.css?v=20261202-28">
+  <link rel="stylesheet" href="./admin.css?v=20261202-29">
 </head>
 <body>
   <header class="admin-header">
@@ -142,7 +142,7 @@
       </section>
       <section class="panel data-panel" id="admin-diplomas">
         <div class="section-heading"><div><p class="eyebrow">PRIZNANJA UČESNICIMA</p><h2>Centar diploma</h2></div><div class="admin-heading-actions"><span class="section-meta" id="diploma-center-count">— kandidata</span><button class="button button-quiet" id="diploma-center-export" type="button">Izvezi evidenciju</button></div></div>
-        <p class="table-footnote">Izdavanje provjerava najmanje 4 km iz odobrenih aktivnosti unutar perioda 15.12.2026–03.01.2027. Broj diplome se dodjeljuje jednom i čuva u evidenciji. Dugme za štampu otvara PDF dijalog preglednika.</p>
+        <p class="table-footnote">Izdavanje provjerava minimalnu ukupnu distancu i datume iz centralnih postavki događaja. Broj diplome se dodjeljuje jednom i čuva u evidenciji. Dugme za štampu otvara PDF dijalog preglednika.</p>
         <div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Učesnik</th><th>Kod</th><th>Odobrena distanca</th><th>Status</th><th>Broj diplome</th><th>Radnja</th></tr></thead><tbody id="diploma-center-body"><tr><td colspan="6" class="empty-cell">Podaci će biti učitani.</td></tr></tbody></table></div>
       </section>
       <section class="panel data-panel" id="admin-quality">
@@ -181,6 +181,7 @@
         <a href="#admin-security">Sigurnost</a>
         <a href="#admin-checklist">Kontrolna lista</a>
         <a href="#admin-audit">Historija radnji</a>
+        <a href="#admin-operations-centre">Napredne operacije</a>
       </nav>
       <aside class="admin-registration-note" aria-label="Način prijave učesnika">
         <span class="admin-registration-note__icon" aria-hidden="true">i</span>
@@ -373,6 +374,30 @@
         </div>
         <div class="table-wrap audit-table-wrap"><table class="audit-table"><thead><tr><th>Datum i vrijeme</th><th>Administrator</th><th>Oblast</th><th>Opis radnje</th></tr></thead><tbody id="admin-audit-body"><tr><td colspan="4" class="empty-cell">Evidencija još nije učitana.</td></tr></tbody></table></div>
       </section>
+
+      <section class="panel data-panel admin-operations-centre" id="admin-operations-centre">
+        <div class="section-heading"><div><p class="eyebrow">NAPREDNE OPERACIJE</p><h2>Upravljanje događajem</h2></div><span class="section-meta">Samo glavni administrator</span></div>
+        <p class="table-footnote">Centralne postavke, kontrolisani izvoz podataka, priprema kampanje i provjera spremnosti sistema. Promjene rokova odmah se provjeravaju i na nivou baze.</p>
+        <div class="operations-grid">
+          <article class="operations-card operations-card-wide"><h3>Centralne postavke događaja</h3>
+            <form id="event-controls-form" class="operations-form">
+              <label>Naziv događaja<input name="event_name" maxlength="120" required></label>
+              <div class="operations-form-row"><label>Početak događaja<input name="event_start_date" type="date" required></label><label>Kraj događaja<input name="event_end_date" type="date" required></label></div>
+              <div class="operations-form-row"><label>Početak prijava<input name="registration_start_date" type="date" required></label><label>Kraj prijava<input name="registration_end_date" type="date" required></label></div>
+              <label>Minimalna ukupna distanca (km)<input name="min_distance_km" type="number" min="0.1" max="1000" step="0.1" required></label>
+              <label>Poruka tokom održavanja<textarea name="maintenance_message" rows="2" maxlength="300" required></textarea></label>
+              <label class="operations-toggle"><input name="maintenance_mode" type="checkbox"> Aktiviraj režim održavanja (blokira nove prijave i slanje aktivnosti)</label>
+              <div class="row-actions"><button class="button button-primary" type="submit">Sačuvaj postavke</button><button class="button button-quiet" id="event-controls-refresh" type="button">Vrati podatke iz baze</button></div>
+              <p class="status-message" id="event-controls-status" role="status" aria-live="polite"></p>
+              <p class="table-footnote">Minimalna distanca se koristi u obračunu kandidata i izdavanju diploma.</p>
+            </form>
+          </article>
+          <article class="operations-card"><h3>Sigurnosni izvoz podataka</h3><p>Preuzmi JSON snapshot učesnika, aktivnosti, poruka, diploma i postavki. Privatni pristupni tokeni se ne izvoze.</p><button class="button button-primary" id="operations-backup-export" type="button">Preuzmi operativni izvoz</button><p class="status-message" id="operations-backup-status" role="status" aria-live="polite"></p><p class="table-footnote">Ovo nije potpuna kopija PostgreSQL baze ili Storage dokaza. Za oporavak koristi Supabase Database Backups / PITR i zasebnu kopiju Storage datoteka.</p></article>
+          <article class="operations-card"><h3>Priprema e-mail kampanje</h3><form id="operations-campaign-form" class="operations-form"><label>Primaoci<select name="audience"><option value="all">Svi učesnici</option><option value="approved">Odobrene prijave</option><option value="pending">Prijave na čekanju</option></select></label><label>Naslov poruke<input name="subject" maxlength="140" required></label><label>Tekst poruke<textarea name="message" rows="4" maxlength="5000" required></textarea></label><button class="button button-primary" type="submit">Pripremi listu i tekst</button></form><p class="status-message" id="operations-campaign-status" role="status" aria-live="polite"></p><p class="table-footnote">Priprema CSV primalaca i teksta kampanje. Automatsko slanje nije uključeno jer postojeći e-mail red podržava samo sistemske predloške.</p></article>
+          <article class="operations-card operations-card-wide"><div class="section-heading"><div><p class="eyebrow">PROVJERA PRIJE OBJAVE</p><h3>Test spremnosti sistema</h3></div><button class="button button-quiet" id="operations-run-checks" type="button">Pokreni sve provjere</button></div><div class="operations-checks" id="operations-check-results"><p class="empty-state">Provjere još nisu pokrenute.</p></div><p class="status-message" id="operations-check-status" role="status" aria-live="polite"></p></article>
+          <article class="operations-card operations-card-wide"><h3>Operativni podsjetnici</h3><div class="operations-reminders" id="operations-reminders"><p class="empty-state">Podsjetnici će se učitati nakon prijave.</p></div><p class="table-footnote">Podsjetnici se računaju iz trenutnog stanja prijava, aktivnosti i poruka. Ne šalju se automatski e-mailom.</p></article>
+        </div>
+      </section>
     </section>
 
     <dialog class="activity-detail-dialog" id="activity-detail-dialog" aria-labelledby="activity-detail-title">
@@ -385,8 +410,9 @@
     </dialog>
   </main>
   <footer class="admin-footer">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</footer>
-  <script type="module" src="./admin.js?v=20261202-26"></script>
+  <script type="module" src="./admin.js?v=20261202-27"></script>
   <script type="module" src="./community-admin.js?v=20261202-02"></script>
   <script type="module" src="./community-goal-admin.js?v=20261202-01"></script>
+  <script type="module" src="./admin-operations.js?v=20261202-01"></script>
 </body>
 </html>
