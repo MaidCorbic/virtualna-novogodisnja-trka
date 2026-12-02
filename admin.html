@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./admin.css?v=20261202-23">
+  <link rel="stylesheet" href="./admin.css?v=20261202-24">
 </head>
 <body>
   <header class="admin-header">
@@ -251,9 +251,14 @@
           <button class="button button-quiet" id="export-activities-button" type="button">Izvezi prikaz CSV</button>
         </div>
         <p class="table-footnote activity-filter-summary" id="activity-filter-summary" role="status" aria-live="polite">Prikaz svih evidentiranih aktivnosti.</p>
+        <div class="activity-bulk-toolbar" id="activity-bulk-toolbar">
+          <label class="activity-select-all"><input type="checkbox" id="activity-select-page"> Označi stranicu</label><span id="activity-selection-count">0 odabranih</span>
+          <button class="button button-primary" id="activity-bulk-approve" type="button">Odobri označene</button><button class="button button-danger" id="activity-bulk-reject" type="button">Odbij označene</button>
+          <select id="activity-bulk-assignee" aria-label="Moderator za grupnu dodjelu"><option value="">Odaberi moderatora…</option></select><button class="button button-quiet" id="activity-bulk-assign" type="button">Dodijeli moderatora</button><button class="button button-quiet" id="activity-bulk-clear" type="button">Poništi odabir</button>
+        </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Učesnik</th><th>Aktivnost</th><th>Datum</th><th>Udaljenost</th><th>Dokaz / fotografija</th><th>Status / odluka</th></tr></thead>
+            <thead><tr><th>Odabir / učesnik</th><th>Aktivnost</th><th>Datum</th><th>Udaljenost</th><th>Dokaz / fotografija</th><th>Status / odluka</th></tr></thead>
             <tbody id="activities-body"><tr><td colspan="6" class="empty-cell">Podaci još nisu učitani.</td></tr></tbody>
           </table>
         </div>
@@ -276,6 +281,11 @@
             <div class="table-wrap"><table><thead><tr><th>Učesnik</th><th>Aktivnost</th><th>Žalba</th><th>Zaprimljena</th><th>Status i odluka</th></tr></thead><tbody id="activity-appeals-body"><tr><td colspan="5" class="empty-cell">Žalbe još nisu učitane.</td></tr></tbody></table></div>
           </section>
         </div>
+      <section class="panel data-panel activity-risk-panel" id="activity-risk-panel">
+        <div class="section-heading"><div><p class="eyebrow">DODATNA PROVJERA</p><h3>Učesnici s ponovljenim upozorenjima</h3></div><button class="button button-quiet" id="activity-risk-refresh" type="button">Osvježi pregled</button></div>
+        <p class="table-footnote">Ovaj pregled služi za ručnu provjeru. Broj odbijenih prijava ili podudaranje dokaza nije automatska odluka o nepravilnosti.</p>
+        <div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Učesnik</th><th>Aktivnosti</th><th>Odbijene</th><th>Duplikati</th><th>Sumnjivi dokazi</th><th>Otvorene žalbe</th><th>Radnja</th></tr></thead><tbody id="activity-risk-body"><tr><td colspan="7" class="empty-cell">Pregled će biti učitan nakon prijave.</td></tr></tbody></table></div>
+      </section>
       <section class="panel data-panel" id="admin-messages">
         <div class="section-heading">
           <div><p class="eyebrow">KONTAKT I PODRŠKA</p><h2>Poruke posjetilaca</h2></div>
@@ -331,6 +341,6 @@
     </dialog>
   </main>
   <footer class="admin-footer">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</footer>
-  <script type="module" src="./admin.js?v=20261202-23"></script>
+  <script type="module" src="./admin.js?v=20261202-24"></script>
 </body>
 </html>
