@@ -9,9 +9,9 @@
   const languageSelect = document.getElementById("language-select");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const copy = {
-    bs: "Prva virtualna novogodišnja trka u Tuzli okuplja ljude iz cijelog svijeta. Trči, hodaj, plivaj ili odaberi svoju aktivnost i ostvari najmanje 4 kilometra.",
-    en: "The first virtual New Year's race in Tuzla brings people together from around the world. Run, walk, swim or choose your activity and complete at least 4 kilometres.",
-    de: "Der erste virtuelle Neujahrslauf in Tuzla bringt Menschen aus aller Welt zusammen. Laufe, gehe, schwimme oder wähle deine Aktivität und absolviere mindestens 4 Kilometer."
+    bs: "Trči, hodaj ili plivaj. Ostvari 4\u00a0km, bilo gdje u svijetu.",
+    en: "Run, walk or swim. Complete 4\u00a0km, anywhere in the world.",
+    de: "Laufe, gehe oder schwimme. Schaffe 4\u00a0km, egal wo auf der Welt."
   };
 
   let timer = 0;
