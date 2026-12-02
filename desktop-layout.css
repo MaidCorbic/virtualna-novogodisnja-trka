@@ -1567,3 +1567,29 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
     display:none !important;
   }
 }
+
+
+/* Restrict the laptop/desktop row to four destinations. Hidden secondary
+   anchors otherwise keep their max-content width in the navigation grid. */
+@media (min-width: 761px) {
+  .site-header #glavna-navigacija .nav-mobile-group > a {
+    display:none !important;
+  }
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#ucesce"],
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#pravila"],
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#poredak"],
+  .site-header #glavna-navigacija .nav-group-participant > a.nav-cta {
+    display:inline-flex !important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-admin {
+    display:none !important;
+  }
+  .site-header #glavna-navigacija .nav-group-support {
+    min-width:0 !important;
+    width:auto !important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools {
+    min-width:0 !important;
+    width:auto !important;
+  }
+}
