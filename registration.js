@@ -9,6 +9,46 @@ if (form) {
   const fieldset = form.querySelector("fieldset");
   const status = document.querySelector("#registration-form-status");
   const result = document.querySelector("#registration-result");
+  const draftOptIn = document.querySelector("#registration-save-draft");
+  const draftStatus = document.querySelector("#registration-draft-status");
+  const draftKey = "vnt27-registration-draft";
+  const draftFields = ["full_name","email","email_confirmation","age","gender","city","country","club_name"];
+  const readDraft = () => { try { return JSON.parse(sessionStorage.getItem(draftKey) || "null"); } catch { return null; } };
+  const saveDraft = () => {
+    if (!draftOptIn?.checked) return;
+    const draft = {};
+    for (const name of draftFields) draft[name] = String(form.elements.namedItem(name)?.value || "");
+    try { sessionStorage.setItem(draftKey, JSON.stringify(draft)); if (draftStatus) draftStatus.textContent = t("Nacrt je sačuvan samo u ovoj kartici preglednika."); }
+    catch { if (draftStatus) draftStatus.textContent = t("Čuvanje nacrta nije dostupno u ovom pregledniku."); }
+  };
+  const clearDraft = () => { try { sessionStorage.removeItem(draftKey); } catch {} };
+  if (draftStatus) {
+    const savedDraft = readDraft();
+    if (savedDraft && typeof savedDraft === "object") {
+      draftStatus.replaceChildren();
+      draftStatus.append(document.createTextNode(t("Pronađen je ranije sačuvan nacrt. ")));
+      const restore = document.createElement("button");
+      restore.type = "button"; restore.className = "registration-result-copy"; restore.textContent = t("Vrati nacrt");
+      restore.addEventListener("click", () => {
+        for (const name of draftFields) {
+          const field = form.elements.namedItem(name);
+          if (field && typeof savedDraft[name] === "string") field.value = savedDraft[name];
+        }
+        if (draftOptIn) draftOptIn.checked = true;
+        draftStatus.textContent = t("Nacrt je vraćen. Nastavi s prijavom.");
+      });
+      const discard = document.createElement("button");
+      discard.type = "button"; discard.className = "registration-result-copy"; discard.textContent = t("Obriši nacrt");
+      discard.addEventListener("click", () => { clearDraft(); draftStatus.textContent = t("Sačuvani nacrt je obrisan."); });
+      draftStatus.append(restore, discard);
+    }
+  }
+  draftOptIn?.addEventListener("change", () => {
+    if (draftOptIn.checked) saveDraft();
+    else { clearDraft(); if (draftStatus) draftStatus.textContent = t("Nacrt se više ne čuva u ovoj kartici."); }
+  });
+  form.addEventListener("input", saveDraft);
+  form.addEventListener("change", saveDraft);
   fieldset.disabled = false;
   status.textContent = t("Prijave su otvorene. Popuni sva obavezna polja.");
 
@@ -54,6 +94,8 @@ if (form) {
         throw new Error(t("Sistem nije vratio potvrdu prijave. Obrati se organizatoru."));
       }
 
+      clearDraft();
+      if (draftStatus) draftStatus.textContent = t("Nacrt je uklonjen nakon uspješne prijave.");
       form.hidden = true;
       result.hidden = false;
       result.classList.add("registration-result--success");
