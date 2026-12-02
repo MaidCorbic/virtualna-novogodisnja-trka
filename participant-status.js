@@ -7,6 +7,16 @@ if (form) {
   const message = document.querySelector("#participant-status-message");
   const result = document.querySelector("#participant-status-result");
   const button = form.querySelector('button[type="submit"]');
+  const remember = form.elements.namedItem("remember_participant_session");
+  const sessionKey = "vnt27-participant-session";
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(sessionKey) || "null");
+    if (saved && typeof saved.code === "string" && typeof saved.token === "string") {
+      form.elements.namedItem("participant_code").value = saved.code;
+      form.elements.namedItem("access_token").value = saved.token;
+      if (remember) remember.checked = true;
+    }
+  } catch {}
   const formatKm = (value) => new Intl.NumberFormat("bs-BA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(value) || 0);
   const statusLabel = (value) => ({
     pending: t("Na čekanju"),
@@ -145,6 +155,17 @@ if (form) {
       if (error) throw error;
       const record = Array.isArray(data) ? data[0] : data;
       if (!record || !record.participant_code) throw new Error(t("Podaci nisu pronađeni. Provjeri kod i token."));
+      if (remember?.checked) {
+        try { sessionStorage.setItem(sessionKey, JSON.stringify({ code, token })); }
+        catch { message.textContent = t("Preglednik ne dozvoljava čuvanje sesije. Nastavi bez pamćenja pristupa."); }
+      } else {
+        try { sessionStorage.removeItem(sessionKey); } catch {}
+      }
+      const profileResponse = await raceSupabase.rpc("get_participant_profile", {
+        p_participant_code: code, p_access_token: token
+      });
+      if (profileResponse.error) throw profileResponse.error;
+      const profile = profileResponse.data;
 
       const heading = document.createElement("h3");
       heading.textContent = t("Moj napredak · ") + record.participant_code;
@@ -187,6 +208,64 @@ if (form) {
         : (approvedKm >= 4 ? t("Čeka potvrdu administratora") : t("Potrebno najmanje 4 odobrena km")));
 
       result.append(heading, progress, grid, renderActivityHistory(record.activity_history, code, token));
+
+      const profileSection = document.createElement("section");
+      profileSection.className = "participant-profile-editor";
+      const profileTitle = document.createElement("h4");
+      profileTitle.textContent = t("Moj profil i podaci");
+      const profileHint = document.createElement("p");
+      profileHint.className = "participant-status-note";
+      profileHint.textContent = t("Ovdje možeš ažurirati grad, državu, klub i dobrovoljnu saglasnost za javni prikaz imena. Ime, e-mail i godine mijenja organizator radi zaštite evidencije.");
+      const profileForm = document.createElement("form");
+      profileForm.className = "participant-profile-form";
+      const profileFields = [
+        ["city", t("Grad / mjesto"), profile.city || ""],
+        ["country", t("Država"), profile.country || ""],
+        ["club_name", t("Sportski klub"), profile.club_name || ""]
+      ];
+      for (const [name,label,value] of profileFields) {
+        const fieldLabel = document.createElement("label");
+        fieldLabel.className = "registration-field";
+        const caption = document.createElement("span");
+        caption.textContent = label;
+        const input = document.createElement("input");
+        input.name = name; input.type = "text"; input.maxLength = 120; input.value = String(value);
+        fieldLabel.append(caption,input); profileForm.append(fieldLabel);
+      }
+      const consentLabel = document.createElement("label");
+      consentLabel.className = "registration-check";
+      const consent = document.createElement("input");
+      consent.type = "checkbox"; consent.name = "public_name_consent"; consent.checked = profile.public_name_consent === true;
+      const consentText = document.createElement("span");
+      consentText.textContent = t("Dozvoljavam javni prikaz imena i podataka u tabeli učesnika.");
+      consentLabel.append(consent,consentText); profileForm.append(consentLabel);
+      const saveProfile = document.createElement("button");
+      saveProfile.type = "submit"; saveProfile.className = "registration-submit"; saveProfile.textContent = t("Sačuvaj izmjene profila");
+      const profileFeedback = document.createElement("p");
+      profileFeedback.className = "registration-form-status"; profileFeedback.setAttribute("aria-live","polite");
+      profileForm.append(saveProfile,profileFeedback);
+      profileForm.addEventListener("submit", async (profileEvent) => {
+        profileEvent.preventDefault();
+        saveProfile.disabled = true; profileFeedback.textContent = t("Čuvamo izmjene…");
+        try {
+          const { data: updated, error: updateError } = await raceSupabase.rpc("update_participant_profile", {
+            p_participant_code: code,
+            p_access_token: token,
+            p_city: profileForm.elements.namedItem("city").value.trim(),
+            p_country: profileForm.elements.namedItem("country").value.trim(),
+            p_club_name: profileForm.elements.namedItem("club_name").value.trim(),
+            p_public_name_consent: consent.checked
+          });
+          if (updateError) throw updateError;
+          profileFeedback.textContent = t("Podaci profila su uspješno ažurirani.");
+          profile.public_name_consent = updated.public_name_consent;
+        } catch (updateError) {
+          profileFeedback.textContent = updateError?.message || t("Izmjene trenutno nije moguće sačuvati.");
+        } finally { saveProfile.disabled = false; }
+      });
+      profileSection.append(profileTitle,profileHint,profileForm);
+      result.append(profileSection);
+
       if (record.achievement_approved === true && record.verification_id) {
         const diplomaLink = document.createElement("a");
         diplomaLink.className = "participant-diploma-link";
@@ -200,7 +279,7 @@ if (form) {
       result.append(note);
       result.hidden = false;
       message.textContent = t("Podaci su uspješno učitani.");
-      form.elements.namedItem("access_token").value = "";
+      if (!remember?.checked) form.elements.namedItem("access_token").value = "";
     } catch (error) {
       message.classList.add("participant-status-error");
       message.textContent = error?.message || t("Provjera trenutno nije moguća. Pokušaj ponovo.");
