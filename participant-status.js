@@ -207,7 +207,35 @@ if (form) {
         ? t("Završetak potvrđen · kartica dostupna")
         : (approvedKm >= 4 ? t("Čeka potvrdu administratora") : t("Potrebno najmanje 4 odobrena km")));
 
-      result.append(heading, progress, grid, renderActivityHistory(record.activity_history, code, token));
+
+      const badgeSection = document.createElement("section");
+      badgeSection.className = "participant-badges";
+      const badgeHeading = document.createElement("h4");
+      badgeHeading.textContent = t("Moje digitalne značke");
+      const badgeIntro = document.createElement("p");
+      badgeIntro.textContent = t("Značke se dodjeljuju automatski prema odobrenim aktivnostima. Ne utiču na osnovni uslov od 4 km.");
+      const badgeGrid = document.createElement("div");
+      badgeGrid.className = "participant-badge-grid";
+      const badgeDefinitions = [
+        { title: t("Prvi kilometar"), detail: t("Prvi odobreni kilometar"), earned: approvedKm >= 1, icon: "1 KM" },
+        { title: t("Deset kilometara"), detail: t("Ukupno 10 odobrenih km"), earned: approvedKm >= 10, icon: "10 KM" },
+        { title: t("Četvrtina stotke"), detail: t("Ukupno 25 odobrenih km"), earned: approvedKm >= 25, icon: "25 KM" },
+        { title: t("Pedest kilometara"), detail: t("Ukupno 50 odobrenih km"), earned: approvedKm >= 50, icon: "50 KM" },
+        { title: t("Aktivni ritam"), detail: t("Pet odobrenih aktivnosti"), earned: Number(record.approved_activities) >= 5, icon: "5×" },
+        { title: t("Završni izazov"), detail: t("Organizator potvrdio završetak"), earned: record.achievement_approved === true, icon: "FIN" }
+      ];
+      for (const badge of badgeDefinitions) {
+        const card = document.createElement("article");
+        card.className = "participant-badge" + (badge.earned ? " is-earned" : " is-locked");
+        const icon = document.createElement("span"); icon.className = "participant-badge-icon"; icon.textContent = badge.icon;
+        const name = document.createElement("strong"); name.textContent = badge.title;
+        const detail = document.createElement("small"); detail.textContent = badge.detail;
+        const state = document.createElement("em"); state.textContent = badge.earned ? t("Osvojeno") : t("Još nije osvojeno");
+        card.append(icon,name,detail,state); badgeGrid.append(card);
+      }
+      badgeSection.append(badgeHeading,badgeIntro,badgeGrid);
+
+      result.append(heading, progress, grid, badgeSection, renderActivityHistory(record.activity_history, code, token));
 
       const profileSection = document.createElement("section");
       profileSection.className = "participant-profile-editor";
