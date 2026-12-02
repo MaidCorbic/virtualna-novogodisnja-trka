@@ -55,7 +55,7 @@
   <link rel="stylesheet" href="./accessibility.css?v=20261202-01">
   <link rel="stylesheet" href="./mobile-menu.css?v=20261202-06">
   <link rel="stylesheet" href="./desktop-layout.css?v=20261202-15">
-  <link rel="stylesheet" href="./homepage-enhancements.css?v=20261202-03">
+  <link rel="stylesheet" href="./homepage-enhancements.css?v=20261202-04">
 </head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -408,10 +408,19 @@
         <div class="section-kicker">ZABILJEŽI DATUME</div>
         <h2>Jasni rokovi.<br><em>Bez nedoumica.</em></h2>
         <p>Prijava i završetak izazova imaju odvojene rokove. Datum tvoje prijave određuje do kada moraš ostvariti i poslati najmanje 4 km.</p>
-        <div class="dates-stats" aria-label="Osnovni uslovi učešća">
-          <div class="dates-minimum"><strong><span>4</span><small>km</small></strong><span>Minimalno za završetak</span></div>
-          <div class="dates-minimum"><strong><span>0</span><small>KM</small></strong><span>Učešće bez kotizacije</span></div>
-          <div class="dates-minimum"><strong class="dates-infinity">∞</strong><span>Učestvuj odakle god želiš</span></div>
+        <div class="dates-stats dates-stats-stack" aria-label="Osnovni uslovi učešća">
+          <div class="dates-minimum" style="--metric-order:0">
+            <strong><span data-countup-to="4">4</span><small>km</small></strong>
+            <span>Minimalno za završetak</span>
+          </div>
+          <div class="dates-minimum" style="--metric-order:1">
+            <strong><span data-countup-to="0">0</span><small>KM</small></strong>
+            <span>Učešće bez kotizacije</span>
+          </div>
+          <div class="dates-minimum" style="--metric-order:2">
+            <strong class="dates-infinity" data-countup-symbol>∞</strong>
+            <span>Učestvuj odakle god želiš</span>
+          </div>
         </div>
       </div>
       <div class="date-timeline">
@@ -923,5 +932,6 @@
   <script type="module" src="./participant-achievements.js?v=20261202-02"></script>
   <script type="module" src="./community-features.js?v=20261202-02"></script>
   <script type="module" src="./public-community.js?v=20261202-04"></script>
+  <script src="./homepage-motion.js?v=20261202-01" defer></script>
 </body>
 </html>
