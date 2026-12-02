@@ -220,7 +220,7 @@ if (form) {
         { title: t("Prvi kilometar"), detail: t("Prvi odobreni kilometar"), earned: approvedKm >= 1, icon: "1 KM" },
         { title: t("Deset kilometara"), detail: t("Ukupno 10 odobrenih km"), earned: approvedKm >= 10, icon: "10 KM" },
         { title: t("Četvrtina stotke"), detail: t("Ukupno 25 odobrenih km"), earned: approvedKm >= 25, icon: "25 KM" },
-        { title: t("Pedest kilometara"), detail: t("Ukupno 50 odobrenih km"), earned: approvedKm >= 50, icon: "50 KM" },
+        { title: t("Pedeset kilometara"), detail: t("Ukupno 50 odobrenih km"), earned: approvedKm >= 50, icon: "50 KM" },
         { title: t("Aktivni ritam"), detail: t("Pet odobrenih aktivnosti"), earned: Number(record.approved_activities) >= 5, icon: "5×" },
         { title: t("Završni izazov"), detail: t("Organizator potvrdio završetak"), earned: record.achievement_approved === true, icon: "FIN" }
       ];
