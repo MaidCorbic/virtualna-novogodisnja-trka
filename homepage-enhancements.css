@@ -1024,3 +1024,223 @@ html[data-theme="dark"] #rokovi .date-row .date-path-chip{color:#e0bd77!importan
     animation: none !important;
   }
 }
+
+
+/* Latest alignment pass: consistent header typography and a truly full-width dates timeline. */
+@media (min-width: 761px) {
+  .site-header #glavna-navigacija .nav-group-participant > a.nav-cta {
+    font-family: inherit !important;
+    font-size: 12px !important;
+    font-weight: 750 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+}
+@media (min-width: 1280px) {
+  .site-header #glavna-navigacija .nav-group-participant > a.nav-cta {
+    font-family: inherit !important;
+    font-size: clamp(9px, .72vw, 11px) !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0 !important;
+  }
+}
+
+/* Dates: remove the hidden max-width cap and use the full right column. */
+@media (min-width: 960px) {
+  #rokovi.dates-section {
+    display: grid !important;
+    grid-template-columns: minmax(250px, .72fr) minmax(0, 1.28fr) !important;
+    align-items: start !important;
+    column-gap: clamp(24px, 3.4vw, 48px) !important;
+    row-gap: 0 !important;
+  }
+  #rokovi .dates-intro {
+    width: 100% !important;
+    max-width: 440px !important;
+    margin: 0 !important;
+    justify-self: start !important;
+    align-self: start !important;
+  }
+  #rokovi .date-timeline {
+    display: grid !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: start !important;
+    justify-self: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
+#rokovi .date-timeline,
+#rokovi .date-timeline > .date-row,
+#rokovi .date-timeline > .date-explainer {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+}
+#rokovi .date-row > div {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+}
+#rokovi .date-row p {
+  width: 100% !important;
+  max-width: none !important;
+}
+#rokovi .date-explainer {
+  margin-right: 0 !important;
+}
+@media (max-width: 959px) {
+  #rokovi .date-timeline {
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+  }
+}
+
+/* Review heading and its longer description align to the same content edge. */
+#prijava > .activity-review-guide {
+  width: 100% !important;
+  max-width: 1040px !important;
+  margin-inline: auto !important;
+  box-sizing: border-box !important;
+}
+#prijava > .activity-review-guide .activity-review-heading {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 0 20px !important;
+  text-align: left !important;
+}
+#prijava > .activity-review-guide .activity-review-heading > .section-kicker,
+#prijava > .activity-review-guide .activity-review-heading > h3,
+#prijava > .activity-review-guide .activity-review-heading > p {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  text-align: left !important;
+}
+#prijava > .activity-review-guide .activity-review-heading > p {
+  line-height: 1.7 !important;
+  text-wrap: pretty;
+}
+
+/* Award journey: keep each number in a fixed rail beside the copy at every size. */
+#nagrade .award-process {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+}
+#nagrade .award-process > div {
+  display: grid !important;
+  grid-template-columns: 40px minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  align-items: center !important;
+  justify-content: stretch !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+  min-height: 88px !important;
+  padding: 14px 15px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  text-align: left !important;
+}
+#nagrade .award-process > div > span {
+  position: static !important;
+  inset: auto !important;
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  display: grid !important;
+  place-items: center !important;
+  align-self: center !important;
+  justify-self: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  margin: 0 !important;
+  flex: none !important;
+  box-sizing: border-box !important;
+  line-height: 1 !important;
+  z-index: 1;
+}
+#nagrade .award-process > div > strong {
+  position: static !important;
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  text-align: left !important;
+  font-family: "Inter", system-ui, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 1.5 !important;
+}
+#nagrade .award-process > div:hover {
+  transform: none !important;
+}
+@media (max-width: 760px) {
+  #nagrade .award-process {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+  }
+  #nagrade .award-process > div {
+    grid-template-columns: 34px minmax(0, 1fr) !important;
+    min-height: 86px !important;
+    gap: 8px !important;
+    padding: 12px 10px !important;
+  }
+  #nagrade .award-process > div > span {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    max-width: 30px !important;
+  }
+  #nagrade .award-process > div > strong {
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+  }
+}
+@media (max-width: 390px) {
+  #nagrade .award-process {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #nagrade .award-process > div {
+    grid-template-columns: 38px minmax(0, 1fr) !important;
+    min-height: 72px !important;
+    padding: 12px 14px !important;
+  }
+  #nagrade .award-process > div > span {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    max-width: 32px !important;
+  }
+  #nagrade .award-process > div > strong {
+    font-size: 12px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #nagrade .award-process > div {
+    animation: none !important;
+  }
+}
