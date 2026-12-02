@@ -763,7 +763,7 @@ async function loadDashboard(){
  participantPage=0;activityPage=0;contactPage=0;
  await Promise.all([loadParticipantsPage(),loadActivitiesPage(),loadContactPage()]);
  await Promise.all([loadActivityAppeals(),loadActivityTrends()]);
- renderStats();await Promise.all([loadAuditLog(),loadChecklist(),loadAdminOperations(),loadAssignableAdmins(),loadAdminRoleCenter(),loadAdvancedAnalytics(),loadAdminEnhancements(),loadActivityRiskOverview()]);await loadWorkQueue();const bulkAssignee=$("#activity-bulk-assignee");if(bulkAssignee){bulkAssignee.replaceChildren(new Option("Odaberi moderatora…",""));for(const admin of assignableAdmins)bulkAssignee.add(new Option(admin.email,admin.user_id));bulkAssignee.disabled=!adminCan("is_super_admin");}await loadActivitySlaMetrics();
+ renderStats();await Promise.all([loadAuditLog(),loadChecklist(),loadAdminOperations(),loadAssignableAdmins(),loadAdminRoleCenter(),loadAdvancedAnalytics(),loadAdminEnhancements(),loadActivityRiskOverview()]);await loadWorkQueue();const bulkAssignee=$("#activity-bulk-assignee");if(bulkAssignee){bulkAssignee.replaceChildren(new Option("Odaberi moderatora…",""));for(const admin of assignableAdmins)bulkAssignee.add(new Option(admin.email,admin.user_id));bulkAssignee.disabled=!adminCan("is_super_admin");}const canReviewActivities=adminCan("activities.review");$("#activity-bulk-approve").disabled=!canReviewActivities;$("#activity-bulk-reject").disabled=!canReviewActivities;$("#activity-bulk-assign").disabled=!adminCan("is_super_admin");await loadActivitySlaMetrics();
  const refreshedAt=$("#admin-last-updated");if(refreshedAt)refreshedAt.textContent="Podaci osvježeni: "+formatDate(new Date().toISOString(),true);
  setMessage(dashboardMessage,"Podaci su uspješno učitani.","success");
 }
