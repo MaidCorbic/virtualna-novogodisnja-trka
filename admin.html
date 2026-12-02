@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./admin.css?v=20261202-18">
+  <link rel="stylesheet" href="./admin.css?v=20261202-19">
 </head>
 <body>
   <header class="admin-header">
@@ -81,6 +81,22 @@
         <div class="section-heading"><div><p class="eyebrow">OPERATIVNI CENTAR</p><h2>Zadaci koji čekaju reakciju</h2></div><span class="section-meta" id="work-queue-updated">Nakon učitavanja</span></div>
         <div class="admin-work-grid" id="admin-work-grid"><p class="empty-state">Zadaci će biti prikazani nakon prijave.</p></div>
       </section>
+      <section class="panel data-panel public-notice-admin-panel" id="admin-public-notices" hidden>
+        <div class="section-heading"><div><p class="eyebrow">KOMUNIKACIJA S UČESNICIMA</p><h2>Javne objave organizatora</h2></div><span class="section-meta">Prikazuju se na početnoj stranici</span></div>
+        <p class="table-footnote">Objavi informacije za sve posjetioce: promjene rokova, tehničke poteškoće, važne napomene i obavještenja organizatora. Objave možeš zakazati i automatski vremenski ograničiti.</p>
+        <form class="public-notice-form" id="public-notice-form">
+          <div class="public-notice-field public-notice-title-field"><label for="public-notice-title">Naslov objave</label><input id="public-notice-title" name="title" maxlength="100" required placeholder="Npr. Važna informacija za učesnike"></div>
+          <div class="public-notice-field"><label for="public-notice-type">Vrsta objave</label><select id="public-notice-type" name="notice_type"><option value="info">Informacija</option><option value="success">Pozitivna obavijest</option><option value="warning">Upozorenje</option><option value="urgent">Hitna obavijest</option></select></div>
+          <div class="public-notice-field public-notice-message-field"><label for="public-notice-message">Tekst objave</label><textarea id="public-notice-message" name="message" rows="3" maxlength="700" required placeholder="Napiši jasnu informaciju za učesnike…"></textarea><small>Najviše 700 znakova.</small></div>
+          <div class="public-notice-field"><label for="public-notice-start">Početak prikazivanja</label><input id="public-notice-start" name="starts_at" type="datetime-local"></div>
+          <div class="public-notice-field"><label for="public-notice-end">Kraj prikazivanja (opcionalno)</label><input id="public-notice-end" name="ends_at" type="datetime-local"></div>
+          <label class="public-notice-active"><input id="public-notice-active" name="is_active" type="checkbox" checked> Odmah aktiviraj objavu</label>
+          <button class="button button-primary" id="public-notice-submit" type="submit">Objavi na početnoj stranici</button>
+        </form>
+        <p class="status-message" id="public-notice-message" role="status" aria-live="polite"></p>
+        <div class="section-heading public-notice-list-heading"><div><p class="eyebrow">EVIDENCIJA</p><h3>Objave organizatora</h3></div><button class="button button-quiet" id="public-notices-refresh" type="button">Osvježi</button></div>
+        <div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Objava</th><th>Vrsta</th><th>Početak</th><th>Kraj</th><th>Status</th><th>Radnje</th></tr></thead><tbody id="public-notices-body"><tr><td colspan="6" class="empty-cell">Objave će biti učitane nakon prijave.</td></tr></tbody></table></div>
+      </section>
       <section class="panel data-panel" id="admin-clubs">
         <div class="section-heading"><div><p class="eyebrow">SPORTSKA ZAJEDNICA</p><h2>Pregled klubova</h2></div><div class="admin-heading-actions"><span class="section-meta" id="club-center-count">— klubova</span><button class="button button-quiet" id="club-center-export" type="button">Izvezi CSV</button></div></div>
         <p class="table-footnote">Pregled obuhvata odobrene učesnike. Nazivi koji se razlikuju samo po velikim/malim slovima grupišu se zajedno.</p>
@@ -93,9 +109,10 @@
       </section>
       <section class="panel data-panel" id="admin-quality">
         <div class="section-heading"><div><p class="eyebrow">PROVJERA PODATAKA</p><h2>Kontrola kvaliteta aktivnosti</h2></div><span class="section-meta" id="quality-center-count">Provjera nakon prijave</span></div>
-        <p class="table-footnote">Upozorenja su pomoć administratoru, a ne automatsko odbijanje aktivnosti. Svaki slučaj treba ručno provjeriti. Radi brzine se pregledava najviše 1.000 najnovijih aktivnosti; puni pregled i pretraga dostupni su u sekciji Prijavljene aktivnosti.</p>
+        <p class="table-footnote">Upozorenja su pomoć administratoru, a ne automatsko odbijanje aktivnosti. Svaki slučaj treba ručno provjeriti. Pregled se učitava u stranicama po 100 aktivnosti, bez fiksnog ograničenja na najnovije zapise. Upozorenja su pomoć administratoru, a ne automatsko odbijanje.</p>
         <div class="quality-summary-grid" id="quality-center-summary"><p class="empty-state">Kontrole će se pokrenuti nakon prijave.</p></div>
         <div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Učesnik</th><th>Aktivnost</th><th>Datum</th><th>Udaljenost</th><th>Upozorenje</th><th>Radnja</th></tr></thead><tbody id="quality-center-body"><tr><td colspan="6" class="empty-cell">Podaci će biti učitani.</td></tr></tbody></table></div>
+        <div class="table-pagination" id="quality-center-pagination" aria-label="Stranice kontrole kvaliteta"></div>
       </section>
       <section class="admin-analytics" id="admin-analytics" aria-labelledby="admin-analytics-title">
         <div class="section-heading">
@@ -113,6 +130,7 @@
       <nav class="admin-quick-nav" aria-label="Brzi pristup administraciji">
         <a href="#admin-participants">Registracije <span id="quick-pending-participants">—</span></a>
         <a href="#admin-work-queue">Operativni zadaci</a>
+        <a href="#admin-public-notices">Javne objave</a>
         <a href="#admin-clubs">Sportski klubovi</a>
         <a href="#admin-diplomas">Centar diploma</a>
         <a href="#admin-advanced-analytics">Napredna analitika</a>
@@ -146,7 +164,7 @@
         <section class="panel data-panel" id="admin-email-center"><div class="section-heading"><div><p class="eyebrow">E-MAIL AUTOMATIZACIJA</p><h2>Dostava poruka</h2></div><button class="button button-quiet" id="email-outbox-refresh" type="button">Osvježi</button></div><div class="email-summary" id="email-outbox-summary">Učitavanje reda za slanje…</div><div class="table-wrap"><table class="email-outbox-table"><thead><tr><th>Primalac</th><th>Predložak</th><th>Status</th><th>Pokušaji / vrijeme</th><th>Radnja</th></tr></thead><tbody id="email-outbox-body"><tr><td colspan="5" class="empty-cell">Učitavanje…</td></tr></tbody></table></div><p class="table-footnote">Slanje se aktivira nakon konfiguracije Resend i CRON tajni.</p></section>
       </section>
       <section class="panel data-panel" id="admin-system-health"><div class="section-heading"><div><p class="eyebrow">TEHNIČKI NADZOR</p><h2>Stanje sistema</h2></div><button class="button button-quiet" id="system-health-refresh" type="button">Pokreni provjeru</button></div><div class="health-grid" id="admin-health-grid"><p class="empty-state">Provjera nakon prijave.</p></div><p class="table-footnote" id="system-health-note">Provjere dostupnosti ključnih tabela i MFA sesije.</p><div class="health-metrics" id="admin-health-metrics">Detaljna mjerenja će biti učitana nakon prijave.</div></section>
-      <section class="panel data-panel" id="admin-security"><div class="section-heading"><div><p class="eyebrow">NAPREDNA ZAŠTITA</p><h2>Sigurnost administratorskog pristupa</h2></div><span class="section-meta" id="admin-mfa-status">MFA status se provjerava</span></div><div class="security-actions"><div><strong>Automatska odjava</strong><p>Sesija se zatvara nakon 30 minuta neaktivnosti.</p></div><div><strong>Višefaktorska autentifikacija</strong><p>Postavi TOTP MFA za administratorski račun. Nakon aktivacije, prijave zahtijevaju dodatni kod.</p><button class="button button-primary" id="mfa-enroll-button" type="button">Postavi MFA</button><div id="mfa-enroll-panel" hidden><img id="mfa-qr-code" alt="QR kod za aplikaciju za autentifikaciju"><p id="mfa-secret" class="table-footnote"></p><label for="mfa-verify-code">Šestocifreni kod</label><input id="mfa-verify-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"><button class="button button-primary" id="mfa-verify-button" type="button">Potvrdi i aktiviraj MFA</button></div><p class="status-message" id="mfa-message" role="status"></p></div></div><div class="table-wrap"><table class="security-events-table"><thead><tr><th>Vrijeme</th><th>Administrator</th><th>Događaj</th><th>Detalji</th></tr></thead><tbody id="admin-security-events"><tr><td colspan="4" class="empty-cell">Učitavanje…</td></tr></tbody></table></div></section>
+      <section class="panel data-panel" id="admin-security"><div class="section-heading"><div><p class="eyebrow">NAPREDNA ZAŠTITA</p><h2>Sigurnost administratorskog pristupa</h2></div><span class="section-meta" id="admin-mfa-status">MFA status se provjerava</span></div><div class="security-actions"><div><strong>Automatska odjava</strong><p>Sesija se zatvara nakon 12 sati neaktivnosti.</p></div><div><strong>Višefaktorska autentifikacija</strong><p>Postavi TOTP MFA za administratorski račun. Nakon aktivacije, prijave zahtijevaju dodatni kod.</p><button class="button button-primary" id="mfa-enroll-button" type="button">Postavi MFA</button><div id="mfa-enroll-panel" hidden><img id="mfa-qr-code" alt="QR kod za aplikaciju za autentifikaciju"><p id="mfa-secret" class="table-footnote"></p><label for="mfa-verify-code">Šestocifreni kod</label><input id="mfa-verify-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"><button class="button button-primary" id="mfa-verify-button" type="button">Potvrdi i aktiviraj MFA</button></div><p class="status-message" id="mfa-message" role="status"></p></div></div><div class="table-wrap"><table class="security-events-table"><thead><tr><th>Vrijeme</th><th>Administrator</th><th>Događaj</th><th>Detalji</th></tr></thead><tbody id="admin-security-events"><tr><td colspan="4" class="empty-cell">Učitavanje…</td></tr></tbody></table></div></section>
       <section class="panel data-panel" id="admin-roles" hidden><div class="section-heading"><div><p class="eyebrow">UPRAVLJANJE PRISTUPOM</p><h2>Administratorske uloge</h2></div><span class="section-meta">Samo glavni administrator</span></div><p class="table-footnote">Uloge se provjeravaju na nivou baze. Glavni administrator zadržava puna ovlaštenja; ostale uloge imaju ograničene dozvole za registracije, aktivnosti, podršku ili samo čitanje.</p><form class="admin-role-form" id="admin-role-form"><div><label for="admin-role-email">E-mail korisnika</label><input id="admin-role-email" type="email" required placeholder="administrator@example.com"></div><div><label for="admin-role-select">Uloga</label><select id="admin-role-select"><option value="registration_admin">Registracije i diplome</option><option value="activity_moderator">Moderator aktivnosti</option><option value="support">Podrška učesnicima</option><option value="auditor">Revizor (čitanje + nadzor)</option><option value="read_only">Samo čitanje</option></select></div><button class="button button-primary" type="submit">Dodijeli / izmijeni ulogu</button></form><p class="status-message" id="admin-role-message" role="status"></p><div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>E-mail</th><th>Uloga</th><th>Dodijeljeno</th><th>Radnja</th></tr></thead><tbody id="admin-role-body"><tr><td colspan="4" class="empty-cell">Učitavanje uloga…</td></tr></tbody></table></div></section>
        <section class="panel data-panel admin-checklist-panel" id="admin-checklist">
         <div class="section-heading">
@@ -292,6 +310,6 @@
     </dialog>
   </main>
   <footer class="admin-footer">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</footer>
-  <script type="module" src="./admin.js?v=20261202-18"></script>
+  <script type="module" src="./admin.js?v=20261202-19"></script>
 </body>
 </html>
