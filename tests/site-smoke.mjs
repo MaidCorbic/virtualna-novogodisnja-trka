@@ -7,7 +7,25 @@ const failures = [];
 async function inspect(label, contextOptions) {
   const context = await browser.newContext(contextOptions);
   const page = await context.newPage();
-  page.on("pageerror", error => failures.push(`${label}: JS error: ${error.message}\n${error.stack || "stack unavailable"}`));
+  await page.addInitScript(() => {
+    window.addEventListener("error", event => {
+      const detail = {
+        message: event.message || "Script error",
+        source: event.filename || "",
+        line: event.lineno || 0,
+        column: event.colno || 0,
+        stack: event.error?.stack || ""
+      };
+      console.error("SMOKE_WINDOW_ERROR", JSON.stringify(detail));
+    }, true);
+  });
+  page.on("console", message => {
+    if (message.type() === "error") {
+      const location = message.location();
+      failures.push(`${label}: console error: ${message.text()} at ${location.url || "unknown"}:${location.lineNumber || 0}:${location.columnNumber || 0}`);
+    }
+  });
+  page.on("pageerror", error => failures.push(`${label}: JS error: ${error.message}\\n${error.stack || "stack unavailable"}`));
   page.on("response", response => {
     if (response.url().startsWith(base) && response.status() >= 400) {
       failures.push(`${label}: HTTP ${response.status()} ${response.url()}`);
