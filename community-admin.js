@@ -1,4 +1,4 @@
-import { raceSupabase } from "./supabase-client.js";
+import { raceSupabase } from "./supabase-client.js?v=20261202-17";
 
 const $ = (selector) => document.querySelector(selector);
 const panel = $("#admin-community-program");
