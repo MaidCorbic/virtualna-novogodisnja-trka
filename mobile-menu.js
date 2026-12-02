@@ -4,8 +4,6 @@
   const menuButton = document.querySelector(".menu-toggle");
 
   // Single source of truth for the responsive navigation.
-  const menuButton = document.querySelector(".menu-toggle");
-  const navigation = document.getElementById("glavna-navigacija");
   if (menuButton && navigation) {
     const mobileQuery = window.matchMedia("(max-width: 1279px)");
     const labels = {
