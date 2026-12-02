@@ -156,6 +156,12 @@ async function inspect(label, contextOptions) {
     const menuToggle = page.locator(".menu-toggle");
     if (await menuToggle.isVisible() && await menuToggle.getAttribute("aria-expanded") !== "true") await menuToggle.click();
     await page.locator("#sky-toggle").waitFor({ state: "visible", timeout: 5000 });
+    const skyHitTarget = await page.locator("#sky-toggle").evaluate(node => {
+      const r = node.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return !!hit && (hit === node || node.contains(hit));
+    });
+    assert.equal(skyHitTarget, true, `${label}: sky toggle is not covered by another navigation item`);
     const navMetrics = await page.locator("#glavna-navigacija").evaluate(node => {
       const r = node.getBoundingClientRect();
       return { left:r.left, right:r.right, viewportWidth:window.innerWidth, width:node.clientWidth, scrollWidth:node.scrollWidth,
