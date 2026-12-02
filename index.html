@@ -47,6 +47,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="./site-bundle.css?v=20261201-35">
+  <link rel="stylesheet" href="./public-notice.css?v=20261202-01">
 </head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -113,6 +114,10 @@
       </nav>
     </div>
   </header>
+  <div class="public-event-notice" id="public-event-notice" hidden role="status" aria-live="polite">
+    <div class="public-event-notice-inner"><span class="public-event-notice-label">OBAVIJEST ORGANIZATORA</span><div class="public-event-notice-copy"><strong id="public-event-notice-title"></strong><p id="public-event-notice-text"></p></div></div>
+  </div>
+
 
   <main id="glavni-sadrzaj">
     <section class="hero" id="pocetak">
@@ -843,6 +848,7 @@
   <script src="./holiday-ui.js?v=20261201-05" defer></script>
   <script src="./theme-ui.js?v=20261201-01" defer></script>
   <script type="module" src="./supabase-client.js?v=20261127-01"></script>
+  <script type="module" src="./public-notice.js?v=20261202-01"></script>
   <script type="module" src="./registration.js?v=20261130-11"></script>
   <script type="module" src="./participant-status.js?v=20261130-04"></script>
   <script type="module" src="./activity-submit.js?v=20261130-02"></script>
