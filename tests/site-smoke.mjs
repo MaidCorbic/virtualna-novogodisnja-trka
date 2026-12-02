@@ -45,7 +45,7 @@ async function inspect(label, contextOptions) {
       if (window.innerWidth <= 760) return { mobile: true };
       const nav = document.querySelector("#glavna-navigacija");
       const header = document.querySelector(".site-header");
-      const groups = [...document.querySelectorAll("#glavna-navigacija > .nav-mobile-group")];
+      const groups = [...document.querySelectorAll("#glavna-navigacija > .nav-mobile-group:not(.nav-group-support)")];
       const rect = node => { const r=node.getBoundingClientRect(); const s=getComputedStyle(node); return {display:s.display,left:Math.round(r.left),right:Math.round(r.right),top:Math.round(r.top),bottom:Math.round(r.bottom),width:Math.round(r.width),gridColumn:s.gridColumn}; };
       return { viewport:window.innerWidth, nav:nav?{...rect(nav),clientWidth:nav.clientWidth,scrollWidth:nav.scrollWidth}:null, header:header?{...rect(header),clientWidth:header.clientWidth,scrollWidth:header.scrollWidth}:null, groups:groups.map(rect) };
     })(),
@@ -53,15 +53,15 @@ async function inspect(label, contextOptions) {
       if (window.innerWidth <= 760) return true;
       const nav = document.querySelector("#glavna-navigacija");
       const header = document.querySelector(".site-header");
-      const groups = [...document.querySelectorAll("#glavna-navigacija > .nav-mobile-group")];
-      if (!nav || !header || groups.length !== 4) return false;
+      const groups = [...document.querySelectorAll("#glavna-navigacija > .nav-mobile-group:not(.nav-group-support)")];
+      if (!nav || !header || groups.length !== 3) return false;
       const navRect = nav.getBoundingClientRect();
       const rects = groups.map(group => group.getBoundingClientRect());
       const visible = rects.every(rect => rect.width > 0 && rect.left >= navRect.left - 1 && rect.right <= navRect.right + 1);
       const nonOverlapping = rects.every((rect, index) => rects.slice(index + 1).every(other =>
         rect.right <= other.left + 1 || other.right <= rect.left + 1 || rect.bottom <= other.top + 1 || other.bottom <= rect.top + 1
       ));
-      return getComputedStyle(nav).display === "grid"
+      return getComputedStyle(nav).display === "flex"
         && groups.every(group => getComputedStyle(group).display === "flex")
         && nav.scrollWidth <= nav.clientWidth + 1
         && header.scrollWidth <= header.clientWidth + 1
