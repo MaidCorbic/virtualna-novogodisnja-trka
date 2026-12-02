@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./admin.css?v=20261202-26">
+  <link rel="stylesheet" href="./admin.css?v=20261202-27">
 </head>
 <body>
   <header class="admin-header">
@@ -97,7 +97,34 @@
         <div class="section-heading public-notice-list-heading"><div><p class="eyebrow">EVIDENCIJA</p><h3>Objave organizatora</h3></div><button class="button button-quiet" id="public-notices-refresh" type="button">Osvježi</button></div>
         <div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Objava</th><th>Vrsta</th><th>Početak</th><th>Kraj</th><th>Status</th><th>Radnje</th></tr></thead><tbody id="public-notices-body"><tr><td colspan="6" class="empty-cell">Objave će biti učitane nakon prijave.</td></tr></tbody></table></div>
       </section>
-      <section class="panel data-panel" id="admin-clubs">
+      
+<section class="panel data-panel" id="admin-community-program" hidden>
+  <div class="section-heading"><div><p class="eyebrow">PROGRAM ZAJEDNICE</p><h2>Dnevni izazovi i volonterski tim</h2></div><span class="section-meta">Upravljanje dodatnim programima</span></div>
+  <div class="community-admin-grid">
+    <div class="community-admin-card">
+      <h3>Objavi dnevni izazov</h3>
+      <form id="admin-daily-challenge-form" class="community-admin-form">
+        <input type="hidden" name="id">
+        <label>Naslov<input name="title" maxlength="100" required></label>
+        <label>Opis<textarea name="description" maxlength="500" rows="3" required></textarea></label>
+        <label>Datum<input name="challenge_date" type="date" min="2026-12-01" max="2027-01-31" required></label>
+        <label>Kategorija<select name="category"><option value="optional">Dodatni izazov</option><option value="movement">Kretanje</option><option value="consistency">Kontinuitet</option><option value="community">Zajednica</option><option value="wellbeing">Dobrobit</option></select></label>
+        <label class="community-admin-check"><input type="checkbox" name="is_published"> Objavi javno</label>
+        <div class="row-actions"><button type="submit" class="button button-primary" id="admin-challenge-save">Sačuvaj izazov</button><button type="button" class="button button-quiet" id="admin-challenge-reset">Novi unos</button></div>
+        <p class="status-message" id="admin-challenge-message" role="status" aria-live="polite"></p>
+      </form>
+      <div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Datum</th><th>Izazov</th><th>Objava</th><th>Radnje</th></tr></thead><tbody id="admin-daily-challenges-body"><tr><td colspan="4" class="empty-cell">Podaci će biti učitani.</td></tr></tbody></table></div>
+    </div>
+    <div class="community-admin-card">
+      <h3>Prijave volontera i ambasadora</h3>
+      <p class="table-footnote">Lični podaci kandidata dostupni su samo ovlaštenim administratorima. Promjena statusa i interna napomena bilježe se u evidenciji prijava.</p>
+      <div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Kandidat</th><th>Interes</th><th>Dostupnost / iskustvo</th><th>Status i napomena</th><th>Sačuvaj</th></tr></thead><tbody id="admin-volunteer-applications-body"><tr><td colspan="5" class="empty-cell">Podaci će biti učitani.</td></tr></tbody></table></div>
+      <p class="status-message" id="admin-volunteer-message" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="panel data-panel" id="admin-clubs">
         <div class="section-heading"><div><p class="eyebrow">SPORTSKA ZAJEDNICA</p><h2>Pregled klubova</h2></div><div class="admin-heading-actions"><span class="section-meta" id="club-center-count">— klubova</span><button class="button button-quiet" id="club-center-export" type="button">Izvezi CSV</button></div></div>
         <p class="table-footnote">Pregled obuhvata odobrene učesnike. Nazivi koji se razlikuju samo po velikim/malim slovima grupišu se zajedno.</p>
         <div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Sportski klub</th><th>Članovi</th><th>Odobreni kilometri</th><th>Države</th><th>Prosjek km / član</th></tr></thead><tbody id="club-center-body"><tr><td colspan="5" class="empty-cell">Podaci će biti učitani.</td></tr></tbody></table></div>
@@ -348,5 +375,6 @@
   </main>
   <footer class="admin-footer">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</footer>
   <script type="module" src="./admin.js?v=20261202-26"></script>
+  <script type="module" src="./community-admin.js?v=20261202-01"></script>
 </body>
 </html>
