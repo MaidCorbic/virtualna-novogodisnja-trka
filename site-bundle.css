@@ -16306,3 +16306,29 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
     margin:7px 0 9px!important;
   }
 }
+
+
+/* Keep Admin in the same layout context as the display controls.
+   This prevents the final nav item from overlaying the sky toggle in the
+   scrollable mobile drawer, even when legacy flex rules are active. */
+@media(max-width:760px){
+  #glavna-navigacija .nav-tools > .nav-admin{
+    position:relative !important;
+    inset:auto !important;
+    display:flex !important;
+    grid-column:1 / -1 !important;
+    grid-row:auto !important;
+    align-self:stretch !important;
+    justify-self:stretch !important;
+    width:100% !important;
+    min-width:0 !important;
+    min-height:46px !important;
+    margin:8px 0 2px !important;
+    box-sizing:border-box !important;
+    z-index:0 !important;
+  }
+  #glavna-navigacija .nav-tools > #sky-toggle{
+    position:relative !important;
+    z-index:1 !important;
+  }
+}
