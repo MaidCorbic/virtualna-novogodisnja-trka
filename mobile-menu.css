@@ -29,3 +29,44 @@
 @media(prefers-reduced-motion:reduce){
   #glavna-navigacija .nav-mobile-group{scroll-behavior:auto}
 }
+
+
+/* Keep mobile navigation items in a single, non-overlapping flow.
+   The admin link is a sibling of the settings group, so the menu itself
+   must use grid layout to prevent it covering the final settings controls. */
+@media(max-width:700px){
+  #glavna-navigacija.is-open{
+    display:grid;
+    grid-auto-flow:row;
+    grid-template-columns:minmax(0,1fr);
+    align-content:start;
+    justify-items:stretch;
+  }
+  #glavna-navigacija .nav-group-settings{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    min-width:0;
+    width:100%;
+  }
+  #glavna-navigacija .nav-group-settings .nav-tools{
+    position:static;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:flex-start;
+    width:100%;
+    min-width:0;
+  }
+  #glavna-navigacija .nav-admin{
+    position:static;
+    display:flex;
+    grid-column:1;
+    grid-row:auto;
+    justify-self:stretch;
+    align-self:stretch;
+    width:100%;
+    min-height:44px;
+    margin:8px 0 4px;
+    box-sizing:border-box;
+  }
+}
