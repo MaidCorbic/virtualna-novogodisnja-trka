@@ -5,7 +5,7 @@
 .world-map-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(150px,.8fr);gap:14px;align-items:center}
 #participant-world-map{min-width:0;border-radius:14px;overflow:hidden;background:rgba(95,140,190,.07)}
 #participant-world-map svg{display:block;width:100%;height:auto;min-height:170px}
-.map-grid-line{stroke:rgba(160,185,215,.16);stroke-width:1;stroke-dasharray:3 5}
+.map-landmass{fill:rgba(105,145,175,.19);stroke:rgba(165,190,215,.28);stroke-width:1.2;stroke-linejoin:round}\n.map-grid-line{stroke:rgba(160,185,215,.16);stroke-width:1;stroke-dasharray:3 5}
 .map-country-dot{fill:#e7bd69;stroke:#fff;stroke-width:1.5;opacity:.9}
 .country-map-list{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-height:230px;overflow:auto}
 .country-map-row{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;color:var(--muted,#a9b7ca)}
@@ -31,3 +31,5 @@
 #final-event-report[hidden]{display:none}
 @media(max-width:760px){.public-community-insights{grid-template-columns:1fr}.world-map-layout{grid-template-columns:1fr}.country-map-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:190px}.event-calendar-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:420px){.event-calendar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.event-calendar-day{min-height:100px;padding:10px}}
+
+.leaderboard-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.leaderboard-controls label{font-size:.75rem;color:var(--muted,#a9b7ca)}.leaderboard-controls select{max-width:180px;padding:8px 10px;border:1px solid rgba(172,190,215,.28);border-radius:9px;background:#10233d;color:inherit}
