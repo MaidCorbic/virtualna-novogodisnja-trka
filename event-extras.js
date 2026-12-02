@@ -20,11 +20,11 @@ const copy = {
     loading: "Učitavanje javnog poretka…",
     empty: "Još nema učesnika s odobrenim kilometrima.",
     error: "Javni poredak trenutno nije dostupan. Pokušaj ponovo kasnije.",
-    description: "Učesnici su rangirani prema ukupnim odobrenim kilometrima. Prikazuju se učesnički kod, država i godine.",
+    description: "Poredak koristi samo odobrene kilometre i aktivnosti. Ime se prikazuje samo uz saglasnost; ostali su predstavljeni pseudonimom.",
     provisional: "Privremeni poredak",
     final: "Konačni poredak",
     footnote: "Prikazuju se samo odobreni učesnici i aktivnosti. Konačni poredak biće objavljen nakon završetka takmičenja i završne provjere.",
-    rank: "#", code: "Učesnički kod", country: "Država", age: "Godine", km: "Odobreni km", noClubs: "Klubovi će se prikazati nakon odobrenja prijava."
+    rank: "#", code: "Učesnik", country: "Odobrene aktivnosti", age: "Odobreni km", km: "Kilometri", noClubs: "Klubovi će se prikazati nakon odobrenja prijava."
   },
   en: {
     totals: "Live totals from approved registrations and verified activities.",
@@ -36,7 +36,7 @@ const copy = {
     provisional: "Provisional ranking",
     final: "Final ranking",
     footnote: "Only approved participants and activities are shown. The final ranking will be published after the event ends and the final review is complete.",
-    rank: "#", code: "Participant code", country: "Country", age: "Age", km: "Approved km", noClubs: "Clubs will appear after registrations are approved."
+    rank: "#", code: "Participant", country: "Approved activities", age: "Approved km", km: "Kilometres", noClubs: "Clubs will appear after registrations are approved."
   },
   de: {
     totals: "Live-Summen aus bestätigten Anmeldungen und Aktivitäten.",
@@ -48,7 +48,7 @@ const copy = {
     provisional: "Vorläufige Rangliste",
     final: "Endgültige Rangliste",
     footnote: "Angezeigt werden nur bestätigte Teilnehmende und Aktivitäten. Die endgültige Rangliste wird nach Ende der Veranstaltung und Abschluss der Prüfung veröffentlicht.",
-    rank: "#", code: "Teilnehmercode", country: "Land", age: "Alter", km: "Bestätigte km", noClubs: "Vereine werden nach Freigabe der Anmeldungen angezeigt."
+    rank: "#", code: "Teilnehmende", country: "Bestätigte Aktivitäten", age: "Bestätigte km", km: "Kilometer", noClubs: "Vereine werden nach Freigabe der Anmeldungen angezeigt."
   }
 };
 
@@ -63,7 +63,7 @@ function renderLeaderboard(rows) {
   if (!rows.length) {
     const row = document.createElement("tr");
     const cell = document.createElement("td");
-    cell.colSpan = 5;
+    cell.colSpan = 4;
     cell.textContent = labels.empty;
     row.append(cell);
     leaderboardBody.append(row);
@@ -73,9 +73,8 @@ function renderLeaderboard(rows) {
     const row = document.createElement("tr");
     const values = [
       String(index + 1),
-      entry.participant_code || "—",
-      entry.country || "—",
-      entry.age == null ? "—" : String(entry.age),
+      entry.display_name || "Učesnik",
+      new Intl.NumberFormat(document.documentElement.lang || "bs").format(Number(entry.activity_count || 0)),
       new Intl.NumberFormat(document.documentElement.lang || "bs", { maximumFractionDigits: 2 }).format(Number(entry.total_km || 0))
     ];
     values.forEach((value, cellIndex) => {
@@ -113,7 +112,7 @@ async function loadFinalResults() {
   const [statsResult, countriesResult, rankingResult, clubResult] = await Promise.allSettled([
     raceSupabase.rpc("get_public_event_stats"),
     raceSupabase.rpc("get_public_country_stats"),
-    raceSupabase.rpc("get_public_leaderboard"),
+    raceSupabase.rpc("get_public_rankings"),
     raceSupabase.rpc("get_public_club_stats")
   ]);
 
