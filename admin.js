@@ -486,9 +486,9 @@ async function loadParticipantsPage(){
  renderParticipants();
 }
 async function buildActivitiesQuery({withCount=false}={}){
- const status=$("#activity-filter")?.value||"all",type=$("#activity-type-filter")?.value||"all",from=$("#activity-date-from")?.value||"",to=$("#activity-date-to")?.value||"",term=safeFilterText($("#activity-search")?.value);
+ const status=$("#activity-filter")?.value||"all",type=$("#activity-type-filter")?.value||"all",assigned=$("#activity-assignment-filter")?.value||"all",from=$("#activity-date-from")?.value||"",to=$("#activity-date-to")?.value||"",term=safeFilterText($("#activity-search")?.value);
  let q=raceSupabase.from("activity_submissions").select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,reviewed_at,created_at,assigned_to,assigned_at,evidence_review_status,evidence_review_note,evidence_reviewed_at,evidence_fingerprint,participants!activity_submissions_participant_id_fkey(full_name,participant_code,country,city,club_name)",{count:withCount?"exact":undefined});
- if(status!=="all")q=q.eq("review_status",status);if(type!=="all")q=q.eq("activity_type",type);if(from)q=q.gte("activity_date",from);if(to)q=q.lte("activity_date",to);
+ if(status!=="all")q=q.eq("review_status",status);if(type!=="all")q=q.eq("activity_type",type);if(assigned==="mine")q=q.eq("assigned_to",currentUser.id);else if(assigned==="unassigned")q=q.is("assigned_to",null);else if(assigned==="assigned")q=q.not("assigned_to","is",null);if(from)q=q.gte("activity_date",from);if(to)q=q.lte("activity_date",to);
  if(term){const {data:matched,error}=await raceSupabase.from("participants").select("id").or(["full_name","participant_code"].map(k=>k+".ilike.%"+term+"%").join(",")).limit(1000);if(error)throw error;const ids=(matched||[]).map(x=>x.id);const ors=["participant_note.ilike.%"+term+"%","activity_type.ilike.%"+term+"%"];const matchingTypes=Object.entries(activityLabels).filter(([,label])=>label.toLocaleLowerCase("bs").includes(term.toLocaleLowerCase("bs"))).map(([key])=>key);if(matchingTypes.length)ors.push("activity_type.in.("+matchingTypes.join(",")+")");if(ids.length)ors.push("participant_id.in.("+ids.join(",")+")");q=q.or(ors.join(","));}
  return q.order("created_at",{ascending:false}).order("id",{ascending:false});
 }
@@ -497,8 +497,8 @@ async function fetchQueryRows(query,pageSize=500){
 }
 async function loadActivitiesPage(){
  if(!adminCan("activities.read")){$("#admin-activities").hidden=true;activities=[];activityTotal=0;return;}$("#admin-activities").hidden=false;
- const status=$("#activity-filter")?.value||"all",type=$("#activity-type-filter")?.value||"all",from=$("#activity-date-from")?.value||"",to=$("#activity-date-to")?.value||"",term=safeFilterText($("#activity-search")?.value);
- const summaryResult=await raceSupabase.rpc("admin_activity_summary",{p_status:status,p_type:type,p_from:from||null,p_to:to||null,p_search:term||null});
+ const status=$("#activity-filter")?.value||"all",type=$("#activity-type-filter")?.value||"all",assigned=$("#activity-assignment-filter")?.value||"all",from=$("#activity-date-from")?.value||"",to=$("#activity-date-to")?.value||"",term=safeFilterText($("#activity-search")?.value);
+ const summaryResult=await raceSupabase.rpc("admin_activity_summary",{p_status:status,p_type:type,p_from:from||null,p_to:to||null,p_search:term||null,p_assigned:assigned});
  if(summaryResult.error)throw summaryResult.error;activitySummary=summaryResult.data||{};
  const q=await buildActivitiesQuery({withCount:true});
  const {data,error,count}=await withOffsetLimit(q,activityPage*ADMIN_PAGE_SIZE,ADMIN_PAGE_SIZE);
@@ -1222,6 +1222,7 @@ $("#participant-date-to")?.addEventListener("change", () => { participantPage=0;
 $("#activity-search").addEventListener("input", debounce(()=>{activityPage=0;loadActivitiesPage().catch(showDashboardLoadError);},250));
 $("#activity-filter").addEventListener("change", () => { activityPage=0;loadActivitiesPage().catch(showDashboardLoadError); });
 $("#activity-type-filter")?.addEventListener("change", () => { activityPage=0;loadActivitiesPage().catch(showDashboardLoadError); });
+$("#activity-assignment-filter")?.addEventListener("change", () => { activityPage=0;loadActivitiesPage().catch(showDashboardLoadError); });
 $("#activity-date-from")?.addEventListener("change", () => { activityPage=0;loadActivitiesPage().catch(showDashboardLoadError); });
 $("#activity-date-to")?.addEventListener("change", () => { activityPage=0;loadActivitiesPage().catch(showDashboardLoadError); });
 $("#clear-contact-messages")?.addEventListener("click", clearAllContactMessages);
