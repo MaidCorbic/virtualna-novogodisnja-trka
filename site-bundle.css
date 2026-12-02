@@ -16302,7 +16302,7 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
 /* Match the mobile admin CTA to the navigation's inner width. */
 @media(max-width:760px){
   #glavna-navigacija .nav-admin{
-    width:calc(100% - 24px)!important;
-    margin:7px 12px 9px!important;
+    width:100%!important;
+    margin:7px 0 9px!important;
   }
 }
