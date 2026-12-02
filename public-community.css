@@ -1,7 +1,7 @@
 .public-community-insights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:32px auto 0}
-.public-community-card{min-width:0;padding:clamp(18px,3vw,28px);border:1px solid rgba(172,190,215,.2);border-radius:22px;background:rgba(10,25,47,.72);box-shadow:0 16px 40px rgba(0,0,0,.12)}
+.public-community-card{min-width:0;padding:clamp(18px,3vw,28px);border:1px solid rgba(172,190,215,.2);border-radius:22px;background:rgba(10,25,47,.88);color:#f4f7fb;box-shadow:0 16px 40px rgba(0,0,0,.12)}
 .public-community-card h3{margin:0 0 8px;font-family:var(--font-heading,"Sora",sans-serif);font-size:clamp(1.15rem,2vw,1.5rem)}
-.public-community-card>p{margin:0 0 16px;color:var(--muted,#a9b7ca);line-height:1.6}
+.public-community-card>p{margin:0 0 16px;color:#b8c5d8;line-height:1.6}
 .world-map-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(150px,.8fr);gap:14px;align-items:center}
 #participant-world-map{min-width:0;border-radius:14px;overflow:hidden;background:rgba(95,140,190,.07)}
 #participant-world-map svg{display:block;width:100%;height:auto;min-height:170px}
