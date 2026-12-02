@@ -13,6 +13,12 @@
   stroke-linejoin: round;
 }
 
+.site-header #glavna-navigacija .nav-tools .nav-tool-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 /* Keep the two community destinations visible in the desktop navigation. */
 @media (min-width: 761px) {
   .site-header #glavna-navigacija .nav-group-explore > a[href="#mapa-uspjeha"],
@@ -167,7 +173,8 @@
   .public-community-insights {
     position: relative;
     z-index: 2;
-    margin-top: -26px !important;
+    margin-top: -30px !important;
+    padding-top: 46px !important;
     gap: 16px !important;
   }
 }
