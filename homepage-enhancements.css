@@ -2027,3 +2027,49 @@ html[data-theme="dark"] #volonteri .community-volunteer-copy > ul > li::before {
     row-gap:8px !important;
   }
 }
+
+
+/* Final alignment refinements: section divider centered, contact kicker returned left. */
+.winter-section-end {
+  display:block !important;
+  width:min(320px,70vw) !important;
+  margin-inline:auto !important;
+  left:auto !important;
+  right:auto !important;
+}
+#kontakt .contact-copy {
+  text-align:left !important;
+  align-items:flex-start !important;
+}
+#kontakt .contact-copy > .section-kicker,
+#kontakt .contact-copy > h2,
+#kontakt .contact-copy > p {
+  width:100% !important;
+  text-align:left !important;
+  align-self:flex-start !important;
+  margin-inline:0 !important;
+}
+
+/* Consistent, crisp line icons for the three seasonal header controls. */
+.site-header .nav-tools .nav-tool-icon {
+  display:grid !important;
+  place-items:center !important;
+  width:19px !important;
+  height:19px !important;
+  flex:0 0 19px !important;
+  color:currentColor !important;
+}
+.site-header .nav-tools .nav-tool-icon svg {
+  display:block !important;
+  width:18px !important;
+  height:18px !important;
+  fill:none !important;
+  stroke:currentColor !important;
+  stroke-width:1.75 !important;
+  stroke-linecap:round !important;
+  stroke-linejoin:round !important;
+}
+.site-header .nav-tools .music-toggle-icon svg {
+  width:17px !important;
+  height:17px !important;
+}
