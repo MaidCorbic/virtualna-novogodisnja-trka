@@ -1866,3 +1866,49 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
     flex:0 0 auto!important;
   }
 }
+
+
+/* Compact tablet information rail: retain the single desktop baseline at 761–950px. */
+@media (min-width:761px) and (max-width:950px) {
+  .site-meta-bar { min-height:40px!important; }
+  .site-meta-bar > .site-meta-inner {
+    display:grid!important;
+    grid-template-columns:minmax(0,1.12fr) minmax(0,.72fr) minmax(0,1.2fr) max-content!important;
+    grid-template-rows:minmax(36px,auto)!important;
+    align-items:center!important;
+    column-gap:6px!important;
+    row-gap:0!important;
+    min-height:40px!important;
+    padding-block:1px!important;
+  }
+  .site-meta-bar .site-meta-clock {
+    grid-column:1!important;grid-row:1!important;
+    justify-self:start!important;align-self:center!important;
+    min-width:0!important;min-height:32px!important;
+    gap:7px!important;font-size:9px!important;
+  }
+  .site-meta-bar .site-meta-clock time,
+  .site-meta-bar .site-meta-clock .site-meta-date {
+    font-size:9px!important;line-height:1.1!important;
+  }
+  .site-meta-bar .site-meta-weather {
+    grid-column:2!important;grid-row:1!important;
+    justify-self:center!important;align-self:center!important;
+    min-width:0!important;min-height:32px!important;
+    font-size:9px!important;line-height:1.1!important;
+  }
+  .site-meta-bar .site-meta-countdown {
+    grid-column:3!important;grid-row:1!important;
+    justify-self:center!important;align-self:center!important;
+    min-width:0!important;min-height:32px!important;
+    gap:4px!important;font-size:8px!important;line-height:1.1!important;
+  }
+  .site-meta-bar .site-meta-countdown > span {font-size:7px!important}
+  .site-meta-bar .site-meta-countdown strong {font-size:9px!important}
+  .site-meta-bar .site-meta-status {
+    grid-column:4!important;grid-row:1!important;
+    justify-self:end!important;align-self:center!important;
+    min-height:25px!important;padding:4px 7px!important;
+    font-size:8px!important;line-height:1!important;white-space:nowrap!important;
+  }
+}
