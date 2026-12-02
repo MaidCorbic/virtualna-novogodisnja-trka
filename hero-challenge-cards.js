@@ -16,7 +16,8 @@
   let swipeStart = null;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function show(index, behavior = "smooth") {\n    if (window.matchMedia("(max-width: 760px)").matches) return;
+  function show(index, behavior = "smooth") {
+    if (window.matchMedia("(max-width: 760px)").matches) return;
     const nextIndex = (index + slides.length) % slides.length;
     if (nextIndex === active) return;
     const outgoing = slides[active];
