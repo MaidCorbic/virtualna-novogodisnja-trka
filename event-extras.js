@@ -9,6 +9,8 @@ const leaderboardStatus = document.querySelector("[data-leaderboard-status]");
 const leaderboardDescription = document.querySelector("[data-leaderboard-description]");
 const leaderboardState = document.querySelector("[data-leaderboard-state]");
 const leaderboardFootnote = document.querySelector("[data-leaderboard-footnote]");
+const leaderboardSort = document.querySelector("#leaderboard-sort");
+let leaderboardRows = [];
 const clubStatsNode = document.querySelector("[data-final-clubs]");
 const clubsCountNode = document.querySelector("[data-final-clubs-count]");
 const clubMembersNode = document.querySelector("[data-final-club-members]");
@@ -58,9 +60,13 @@ function localeCopy() {
 
 function renderLeaderboard(rows) {
   if (!leaderboardBody) return;
+  leaderboardRows = Array.isArray(rows) ? rows : [];
+  const sortedRows = [...leaderboardRows].sort((a,b) => leaderboardSort?.value === "activities"
+    ? Number(b.activity_count || 0) - Number(a.activity_count || 0) || Number(b.total_km || 0) - Number(a.total_km || 0)
+    : Number(b.total_km || 0) - Number(a.total_km || 0) || Number(b.activity_count || 0) - Number(a.activity_count || 0));
   const labels = localeCopy();
   leaderboardBody.replaceChildren();
-  if (!rows.length) {
+  if (!sortedRows.length) {
     const row = document.createElement("tr");
     const cell = document.createElement("td");
     cell.colSpan = 4;
@@ -69,7 +75,7 @@ function renderLeaderboard(rows) {
     leaderboardBody.append(row);
     return;
   }
-  rows.forEach((entry, index) => {
+  sortedRows.forEach((entry, index) => {
     const row = document.createElement("tr");
     const values = [
       String(index + 1),
@@ -81,7 +87,7 @@ function renderLeaderboard(rows) {
       const cell = document.createElement("td");
       cell.textContent = value;
       if (cellIndex === 0) cell.className = "leaderboard-rank";
-      if (cellIndex === 4) cell.className = "leaderboard-distance";
+      if (cellIndex === 3) cell.className = "leaderboard-distance";
       row.append(cell);
     });
     leaderboardBody.append(row);
@@ -92,7 +98,7 @@ function renderLeaderboardLanguage() {
   if (!leaderboardBody) return;
   const labels = localeCopy();
   const headers = document.querySelectorAll(".leaderboard-table thead th");
-  [labels.rank, labels.code, labels.country, labels.age, labels.km].forEach((value, index) => {
+  [labels.rank, labels.code, labels.country, labels.age].forEach((value, index) => {
     if (headers[index]) headers[index].textContent = value;
   });
   if (leaderboardDescription) leaderboardDescription.textContent = labels.description;
@@ -180,6 +186,7 @@ async function loadFinalResults() {
   }
 }
 loadFinalResults();
+leaderboardSort?.addEventListener("change", () => renderLeaderboard(leaderboardRows));
 window.addEventListener("race-language-change", loadFinalResults);
 // Refresh public aggregates periodically so newly approved activities and clubs appear without a reload.
 window.setInterval(() => {
