@@ -120,7 +120,7 @@
   const openDatesBack = root.querySelector("#hero-challenge-open-dates-back");
   const infoCard = root.querySelector(".challenge-info-card");
   const primaryCard = slides[0];
-  const desktopReveal = window.matchMedia("(min-width: 1280px)");
+  const desktopReveal = window.matchMedia("(min-width: 761px)");
   const syncDesktopReveal = () => {
     if (!primaryCard) return;
     primaryCard.classList.toggle("is-desktop-reveal", desktopReveal.matches);
