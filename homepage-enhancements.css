@@ -351,3 +351,141 @@ html[data-theme="dark"] #volonteri .community-volunteer-copy > ul > li::before {
     animation: none !important;
   }
 }
+
+
+/* Final desktop header pass: keep all six destinations on one visual system. */
+@media (min-width: 1280px) {
+  .site-header #glavna-navigacija > .nav-group-explore {
+    gap: clamp(4px, .48vw, 8px) !important;
+  }
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#mapa-uspjeha"],
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#zid-finishera"],
+  .site-header #glavna-navigacija .nav-group-participant > a.nav-cta {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-self: center !important;
+    min-height: 35px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 6px clamp(5px, .52vw, 8px) !important;
+    border: 1px solid transparent !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+    color: #344b63 !important;
+    box-shadow: none !important;
+    font-size: clamp(9px, .72vw, 11px) !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    transform: none !important;
+    transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease, color .2s ease !important;
+  }
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#mapa-uspjeha"]:hover,
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#zid-finishera"]:hover,
+  .site-header #glavna-navigacija .nav-group-participant > a.nav-cta:hover,
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#mapa-uspjeha"]:focus-visible,
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#zid-finishera"]:focus-visible,
+  .site-header #glavna-navigacija .nav-group-participant > a.nav-cta:focus-visible {
+    border-color: rgba(117, 170, 207, .42) !important;
+    background: linear-gradient(145deg, #fff 0%, #eaf5fc 100%) !important;
+    color: #123653 !important;
+    box-shadow: 0 7px 18px rgba(21, 76, 113, .12), inset 0 1px rgba(255,255,255,.95) !important;
+    transform: translateY(-2px) !important;
+  }
+}
+
+/* The theme palette stylesheet uses high-specificity rules. This override
+   intentionally outranks them so the registration banner stays evergreen. */
+html[data-palette] .registration-open-banner .countdown-shell {
+  border: 1px solid rgba(239, 211, 157, .56) !important;
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(230, 197, 128, .22), transparent 38%),
+    radial-gradient(ellipse at 92% 100%, rgba(193, 150, 87, .17), transparent 35%),
+    linear-gradient(118deg, #173a31 0%, #21483a 55%, #344d3c 100%) !important;
+  color: #fffaf0 !important;
+  box-shadow: 0 22px 54px rgba(14, 43, 33, .24), inset 0 1px rgba(255,255,255,.16) !important;
+}
+html[data-palette] .registration-open-banner .countdown-shell::before {
+  border-color: rgba(241, 218, 174, .24) !important;
+  box-shadow: 0 0 0 16px rgba(241,218,174,.05), 0 0 0 35px rgba(241,218,174,.03) !important;
+}
+html[data-palette] .registration-open-banner .countdown-shell::after {
+  background: radial-gradient(circle, rgba(231, 196, 119, .2), transparent 70%) !important;
+}
+html[data-palette] .registration-open-banner .countdown-intro h2,
+html[data-palette] .registration-open-banner .countdown-intro h2 em {
+  color: #fffaf0 !important;
+}
+html[data-palette] .registration-open-banner .countdown-intro h2 em,
+html[data-palette] .registration-open-banner .countdown-eyebrow {
+  color: #f0d49a !important;
+}
+html[data-palette] .registration-open-banner .countdown-intro p {
+  color: rgba(250, 247, 237, .86) !important;
+}
+html[data-palette] .registration-open-banner .button-register-compact {
+  border: 1px solid rgba(255,244,218,.72) !important;
+  background: linear-gradient(135deg, #f1d99f, #d4ad63) !important;
+  color: #1a352d !important;
+  box-shadow: 0 9px 22px rgba(5,24,17,.24) !important;
+}
+html[data-palette] .registration-open-banner .button-register-compact:hover {
+  background: linear-gradient(135deg, #f8e8bd, #e3c17d) !important;
+  box-shadow: 0 12px 26px rgba(5,24,17,.3) !important;
+}
+
+/* Refined hero copy: a more editorial display face and a softer gold accent. */
+.hero-lead.hero-typewriter {
+  min-height: 3.7em;
+  max-width: 620px;
+  padding-left: 15px;
+  border-left: 2px solid rgba(232, 196, 119, .72);
+  border-radius: 1px;
+  color: rgba(244, 248, 252, .94);
+  font-family: "Sora", "Inter", sans-serif;
+  font-size: clamp(16px, 1.48vw, 19px);
+  font-weight: 500;
+  letter-spacing: -.018em;
+  line-height: 1.82;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, .22);
+}
+.hero-typewriter-text {
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+.hero-typewriter-caret {
+  width: 2px;
+  height: 1.08em;
+  margin-left: 4px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #fff0c5, #d4ad63);
+  box-shadow: 0 0 10px rgba(232, 196, 119, .48);
+}
+@media (max-width: 760px) {
+  .hero-lead.hero-typewriter {
+    min-height: 5.3em;
+    padding-left: 12px;
+    font-size: clamp(15px, 3.7vw, 17px);
+    line-height: 1.76;
+  }
+}
+
+/* Performance: defer off-screen section painting while preserving layout space. */
+@supports (content-visibility: auto) {
+  #rokovi,
+  #pitanja,
+  #dnevni-izazovi,
+  #volonteri,
+  #kontakt,
+  #prijavi-problem,
+  #privatnost {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 760px;
+  }
+}
