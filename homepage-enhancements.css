@@ -1766,3 +1766,56 @@ html[data-theme="dark"] #rokovi .date-row .date-path-chip{color:#e0bd77!importan
 #novagodina > .winter-section-end {
   display:none !important;
 }
+
+/* Compact button system — consistent sizing across desktop and touch devices. */
+#glavni-sadrzaj button,
+#glavni-sadrzaj a.button,
+#glavni-sadrzaj a[class*="button-"],
+#glavni-sadrzaj .contact-submit,
+#glavni-sadrzaj .community-submit {
+  min-height:44px !important;
+  padding:10px 17px !important;
+  border-radius:11px !important;
+  font-size:clamp(11px, .88em, 13px) !important;
+  line-height:1.25 !important;
+}
+.site-header #glavna-navigacija .nav-group-participant > a.nav-cta {
+  min-height:36px !important;
+  padding:7px 13px !important;
+  font-size:10px !important;
+}
+.registration-open-banner .button-register-compact {
+  min-height:44px !important;
+  padding:9px 17px !important;
+  font-size:12px !important;
+}
+.hero-actions .button-register-open,
+#registration-form .registration-submit {
+  min-height:49px !important;
+  padding:0 21px !important;
+  border-radius:12px !important;
+  font-size:11px !important;
+}
+#registration-form .registration-submit {
+  min-width:min(100%,225px) !important;
+}
+@media (max-width:760px) {
+  #glavni-sadrzaj button,
+  #glavni-sadrzaj a.button,
+  #glavni-sadrzaj a[class*="button-"],
+  #glavni-sadrzaj .contact-submit,
+  #glavni-sadrzaj .community-submit {
+    min-height:44px !important;
+    padding:10px 15px !important;
+  }
+  .hero-actions .button-register-open {
+    min-height:48px !important;
+    width:min(100%,330px) !important;
+    padding-inline:16px !important;
+  }
+  #registration-form .registration-submit {
+    min-height:46px !important;
+    width:100% !important;
+  }
+}
+
