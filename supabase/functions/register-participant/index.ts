@@ -140,6 +140,14 @@ Deno.serve(async (req) => {
     if (!registration?.participant_code || !registration?.access_token) {
       return json(500, { error: "Sistem nije vratio potvrdu prijave. Obrati se organizatoru." });
     }
+    const { error: emailQueueError } = await admin.from("email_outbox").insert({
+      event_key: "registration_received:" + registration.participant_code,
+      template_key: "registration_received",
+      recipient_email: email,
+      recipient_name: fullName,
+      payload: { participant_code: registration.participant_code }
+    });
+    if (emailQueueError) console.error("Registration confirmation email could not be queued:", emailQueueError.message);
     return json(201, registration);
   } catch (error) {
     console.error("Registration request failed:", error instanceof Error ? error.message : "unknown error");
