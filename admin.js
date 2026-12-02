@@ -692,6 +692,28 @@ async function openActivityDetails(activity){
  host.append(fields);
  const ageHours=Math.max(0,(Date.now()-new Date(activity.created_at).getTime())/3600000);
  const sla=element("section","activity-detail-subpanel");sla.append(element("h3","","Rok moderacije"),element("p",ageHours>=48?"review-warning":"table-footnote",ageHours>=48?"Čeka duže od 48 sati — prioritetna obrada.":ageHours>=24?"Čeka duže od 24 sata — preporučena obrada.":"Unutar redovnog roka · "+ageHours.toFixed(1)+" sati od prijave"));host.append(sla);
+ if(["approved","rejected"].includes(activity.review_status)){
+  const reopen=element("section","activity-detail-subpanel");
+  reopen.append(element("h3","","Ponovni pregled odluke"),element("p","table-footnote","Ako je odluka donesena greškom ili je potreban dodatni pregled, aktivnost se vraća na čekanje. Prethodna odluka ostaje zabilježena u historiji."));
+  const reopenButton=actionButton("Vrati na ponovni pregled","secondary",async()=>{
+   if(!adminCan("activities.review"))return;
+   const reason=prompt("Obavezno obrazloženje vraćanja na ponovni pregled (najmanje 5 znakova):");
+   if(reason===null)return;
+   if(reason.trim().length<5){setMessage(dashboardMessage,"Obrazloženje mora imati najmanje 5 znakova.","error");return;}
+   if(!confirm("Vrati ovu aktivnost na čekanje i ponovni pregled?"))return;
+   reopenButton.disabled=true;
+   try{
+    const {data,error}=await raceSupabase.rpc("admin_reopen_activity_for_review",{p_activity_id:activity.id,p_reason:reason.trim()});
+    if(error)throw error;
+    await writeAuditLog("activity_reopened_for_review","activity",activity.id,"Aktivnost vraćena na ponovni pregled",{previous_status:data?.previous_status||activity.review_status,reason:reason.trim()});
+    const updated={...activity,review_status:"pending",review_note:"Vraćeno na ponovni pregled: "+reason.trim(),reviewed_at:new Date().toISOString()};
+    setMessage(dashboardMessage,"Aktivnost je vraćena na ponovni pregled.","success");
+    await loadActivitiesPage();await loadDashboardSummary();await openActivityDetails(updated);
+   }catch(error){setMessage(dashboardMessage,"Vraćanje nije uspjelo: "+(error.message||"greška"),"error");reopenButton.disabled=false;}
+  });
+  reopenButton.disabled=!adminCan("activities.review");
+  reopen.append(reopenButton);host.append(reopen);
+ }
  const checklist=element("section","activity-detail-subpanel");checklist.append(element("h3","","Kontrolna lista moderatora"));
  const checklistItems=[["proof_reviewed","Dokaz je pregledan"],["date_valid","Datum aktivnosti je ispravan"],["distance_checked","Distanca je provjerena"],["duplicate_checked","Provjereni su mogući duplikati"],["rules_confirmed","Aktivnost ispunjava pravila izazova"]];
  const checklistHost=element("div","activity-checklist");
