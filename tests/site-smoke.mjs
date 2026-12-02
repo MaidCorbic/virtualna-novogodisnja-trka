@@ -7,7 +7,7 @@ const failures = [];
 async function inspect(label, contextOptions) {
   const context = await browser.newContext(contextOptions);
   const page = await context.newPage();
-  page.on("pageerror", error => failures.push(`${label}: JS error: ${error.message}`));
+  page.on("pageerror", error => failures.push(`${label}: JS error: ${error.message}\n${error.stack || "stack unavailable"}`));
   page.on("response", response => {
     if (response.url().startsWith(base) && response.status() >= 400) {
       failures.push(`${label}: HTTP ${response.status()} ${response.url()}`);
