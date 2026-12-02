@@ -13,12 +13,15 @@ function buildEmail(row: any) {
     registration_approved: "Tvoja prijava za trku je odobrena. Sačuvaj svoj učesnički kod i prati upute na web-stranici.",
     registration_rejected: "Tvoja prijava nije odobrena. Razlog: " + escapeHtml(p.review_note || "Za dodatne informacije kontaktiraj organizatora."),
     activity_approved: "Prijavljena aktivnost (" + escapeHtml(p.distance_km) + " km) je odobrena.",
-    activity_rejected: "Prijavljena aktivnost (" + escapeHtml(p.distance_km) + " km) nije odobrena. " + escapeHtml(p.review_note || "Kontaktiraj organizatora za pojašnjenje.")
+    activity_rejected: "Prijavljena aktivnost (" + escapeHtml(p.distance_km) + " km) nije odobrena. " + escapeHtml(p.review_note || "Kontaktiraj organizatora za pojašnjenje."),
+    activity_request_proof: "Organizator traži dodatni dokaz ili pojašnjenje za tvoju prijavljenu aktivnost. " + escapeHtml(p.custom_message || ""),
+    activity_organizer_note: escapeHtml(p.custom_message || "Organizator ti je poslao novu informaciju o prijavljenoj aktivnosti.")
   };
   const subjects: Record<string,string> = {
     registration_received:"Prijava je zaprimljena", activity_received:"Aktivnost je zaprimljena",
     registration_approved:"Prijava je odobrena", registration_rejected:"Status prijave",
-    activity_approved:"Aktivnost je odobrena", activity_rejected:"Status aktivnosti"
+    activity_approved:"Aktivnost je odobrena", activity_rejected:"Status aktivnosti",
+    activity_request_proof:"Potrebna je dopuna dokaza aktivnosti", activity_organizer_note:"Poruka organizatora"
   };
   const message = details[row.template_key] || "Postoji nova informacija o tvom učešću.";
   return { subject: subjects[row.template_key] || "Virtualna novogodišnja trka", html: `<!doctype html><html lang="bs"><body style="margin:0;background:#f4f7fb;font-family:Arial,sans-serif;color:#17243a"><main style="max-width:600px;margin:30px auto;padding:32px;background:#fff;border-radius:16px"><p style="color:#a77c32;font-size:12px;font-weight:bold;letter-spacing:2px">VIRTUALNA NOVOGODIŠNJA TRKA · TUZLA</p><h1 style="font-size:24px">Zdravo, ${name}.</h1><p style="font-size:15px;line-height:1.7">${message}</p><p style="font-size:12px;color:#6c7a8e">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</p></main></body></html>` };
