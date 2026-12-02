@@ -158,10 +158,18 @@ async function inspect(label, contextOptions) {
     await page.locator("#sky-toggle").waitFor({ state: "visible", timeout: 5000 });
     const skyHitTarget = await page.locator("#sky-toggle").evaluate(node => {
       const r = node.getBoundingClientRect();
-      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-      return !!hit && (hit === node || node.contains(hit));
+      const x = r.left + r.width / 2;
+      const y = r.top + r.height / 2;
+      const hit = document.elementFromPoint(x, y);
+      const describe = el => el ? {
+        tag: el.tagName, id: el.id, className: typeof el.className === "string" ? el.className : "",
+        outerHTML: el.outerHTML.slice(0, 360),
+        rect: (() => { const b = el.getBoundingClientRect(); return {left:b.left,top:b.top,right:b.right,bottom:b.bottom,width:b.width,height:b.height}; })(),
+        position: getComputedStyle(el).position, zIndex: getComputedStyle(el).zIndex, pointerEvents: getComputedStyle(el).pointerEvents
+      } : null;
+      return { ok:!!hit && (hit === node || node.contains(hit)), point:{x,y}, button:describe(node), hit:describe(hit) };
     });
-    assert.equal(skyHitTarget, true, `${label}: sky toggle is not covered by another navigation item`);
+    assert.equal(skyHitTarget.ok, true, `${label}: sky toggle hit test failed: ${JSON.stringify(skyHitTarget)}`);
     const navMetrics = await page.locator("#glavna-navigacija").evaluate(node => {
       const r = node.getBoundingClientRect();
       return { left:r.left, right:r.right, viewportWidth:window.innerWidth, width:node.clientWidth, scrollWidth:node.scrollWidth,
