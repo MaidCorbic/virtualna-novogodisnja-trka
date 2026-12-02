@@ -1085,3 +1085,214 @@
   .site-header #glavna-navigacija .nav-group-settings { gap:5px !important; }
   .site-header #glavna-navigacija .nav-group-settings > .nav-tools { gap:4px !important; }
 }
+
+
+/* Desktop finishing touches: clear nav hover states, persistent country flags,
+   and a card-wide tear-open interaction for the participation details. */
+@media (min-width: 1280px) {
+  .site-header #glavna-navigacija a,
+  .site-header #glavna-navigacija a:hover,
+  .site-header #glavna-navigacija a:focus {
+    text-decoration:none !important;
+  }
+  .site-header #glavna-navigacija a::before,
+  .site-header #glavna-navigacija a::after {
+    content:none !important;
+    display:none !important;
+    width:0 !important;
+    height:0 !important;
+    border:0 !important;
+    box-shadow:none !important;
+  }
+
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#ucesce"],
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#pravila"],
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#poredak"] {
+    border:1px solid transparent !important;
+    border-radius:10px !important;
+    background:transparent !important;
+    color:#344b63 !important;
+    box-shadow:none !important;
+    transform:translateY(0) !important;
+    transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease,color .2s ease !important;
+  }
+
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#ucesce"]:hover,
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#pravila"]:hover,
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#poredak"]:hover,
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#ucesce"]:focus-visible,
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#pravila"]:focus-visible,
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#poredak"]:focus-visible {
+    border-color:rgba(117,170,207,.42) !important;
+    background:linear-gradient(145deg,#fff 0%,#eaf5fc 100%) !important;
+    color:#123653 !important;
+    box-shadow:0 7px 18px rgba(21,76,113,.12),inset 0 1px rgba(255,255,255,.95) !important;
+    transform:translateY(-2px) !important;
+  }
+
+  .site-header #glavna-navigacija .nav-group-participant > a.nav-cta {
+    border:1px solid #2b6389 !important;
+    border-radius:10px !important;
+    background:linear-gradient(135deg,#19496c 0%,#0b2947 100%) !important;
+    box-shadow:0 7px 18px rgba(12,42,69,.17),inset 0 1px rgba(255,255,255,.13) !important;
+    transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease !important;
+  }
+  .site-header #glavna-navigacija .nav-group-participant > a.nav-cta:hover,
+  .site-header #glavna-navigacija .nav-group-participant > a.nav-cta:focus-visible {
+    border-color:#a6d1eb !important;
+    background:linear-gradient(135deg,#2876a4 0%,#17496d 100%) !important;
+    color:#fff !important;
+    box-shadow:0 10px 24px rgba(21,91,135,.25),inset 0 1px rgba(255,255,255,.2) !important;
+    transform:translateY(-2px) !important;
+  }
+
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > button {
+    border:1px solid rgba(143,172,196,.28) !important;
+    border-radius:10px !important;
+    background:linear-gradient(145deg,#fff 0%,#f0f6fa 100%) !important;
+    color:#214765 !important;
+    box-shadow:0 3px 9px rgba(13,43,68,.06) !important;
+    transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease !important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > button:hover,
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > button:focus-visible {
+    border-color:#8ab8d8 !important;
+    background:linear-gradient(145deg,#fff 0%,#dceefa 100%) !important;
+    box-shadow:0 7px 16px rgba(25,89,130,.15) !important;
+    transform:translateY(-2px) !important;
+  }
+
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > .language-picker {
+    position:relative !important;
+    display:inline-flex !important;
+    flex:0 0 62px !important;
+    width:62px !important;
+    min-width:62px !important;
+    height:34px !important;
+    align-items:center !important;
+    margin:0 !important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > .language-picker .language-flag {
+    position:absolute !important;
+    z-index:2 !important;
+    left:8px !important;
+    top:50% !important;
+    display:inline-grid !important;
+    width:18px !important;
+    height:18px !important;
+    place-items:center !important;
+    font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif !important;
+    font-size:15px !important;
+    line-height:1 !important;
+    pointer-events:none !important;
+    transform:translateY(-50%) !important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > .language-picker select {
+    width:62px !important;
+    min-width:62px !important;
+    min-height:34px !important;
+    padding:4px 4px 4px 27px !important;
+    border:1px solid rgba(143,172,196,.36) !important;
+    border-radius:10px !important;
+    background:linear-gradient(145deg,#fff 0%,#f0f6fa 100%) !important;
+    color:#214765 !important;
+    font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",Inter,sans-serif !important;
+    font-size:10px !important;
+    font-weight:850 !important;
+    box-shadow:0 3px 9px rgba(13,43,68,.06) !important;
+    transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease !important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > .language-picker select:hover,
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > .language-picker select:focus-visible {
+    border-color:#8ab8d8 !important;
+    background:linear-gradient(145deg,#fff 0%,#dceefa 100%) !important;
+    box-shadow:0 7px 16px rgba(25,89,130,.15) !important;
+    transform:translateY(-2px) !important;
+  }
+
+  /* The label is replaced by a compact arrow; the whole card opens the second side. */
+  .site-header .hero-event-card:first-child,
+  .hero-challenge-track > .hero-event-card:first-child.is-desktop-reveal {
+    cursor:pointer !important;
+  }
+  .hero-challenge-track > .hero-event-card:first-child.is-desktop-reveal {
+    outline:0 !important;
+    transition:border-color .22s ease,box-shadow .22s ease,filter .22s ease !important;
+  }
+  .hero-challenge-track > .hero-event-card:first-child.is-desktop-reveal:hover,
+  .hero-challenge-track > .hero-event-card:first-child.is-desktop-reveal:focus-visible {
+    border-color:rgba(176,222,250,.72) !important;
+    box-shadow:0 34px 86px rgba(0,0,0,.42),0 0 0 1px rgba(183,224,249,.22),0 0 32px rgba(73,160,214,.19) !important;
+    filter:saturate(1.08) brightness(1.04) !important;
+  }
+  .hero-challenge-track > .hero-event-card:first-child #hero-challenge-open-info {
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    flex:0 0 34px !important;
+    width:34px !important;
+    min-width:34px !important;
+    height:34px !important;
+    min-height:34px !important;
+    padding:0 !important;
+    overflow:hidden !important;
+    border-color:rgba(171,221,255,.48) !important;
+    background:rgba(73,157,211,.16) !important;
+    font-size:0 !important;
+    line-height:0 !important;
+    opacity:.72 !important;
+    transition:opacity .2s ease,transform .2s ease,background .2s ease,border-color .2s ease !important;
+  }
+  .hero-challenge-track > .hero-event-card:first-child #hero-challenge-open-info > span {
+    display:inline !important;
+    font-size:17px !important;
+    line-height:1 !important;
+  }
+  .hero-challenge-track > .hero-event-card:first-child.is-desktop-reveal:hover #hero-challenge-open-info,
+  .hero-challenge-track > .hero-event-card:first-child.is-desktop-reveal:focus-visible #hero-challenge-open-info {
+    opacity:1 !important;
+    border-color:rgba(196,229,250,.85) !important;
+    background:rgba(73,157,211,.32) !important;
+    transform:translateY(-1px) !important;
+  }
+
+  /* Force the existing paper-tear keyframes to win over static card transforms. */
+  .hero-challenge-track > .hero-event-card.challenge-glow-card.is-tearing-out {
+    animation:hero-card-tear-out .58s cubic-bezier(.65,0,.35,1) both !important;
+  }
+  .hero-challenge-track > .hero-event-card.challenge-glow-card.is-tearing-in {
+    animation:hero-card-tear-in .62s cubic-bezier(.2,.75,.25,1) both !important;
+  }
+}
+
+/* Match the extended deadline panel to the New Year countdown's midnight-blue
+   surface, cool blue glow and restrained gold accents. */
+.extended-countdown-section {
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.extended-countdown-shell {
+  border:1px solid rgba(185,211,237,.52) !important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(69,119,166,.48),transparent 58%),
+    linear-gradient(135deg,#07172b 0%,#102f50 55%,#091a30 100%) !important;
+  box-shadow:0 22px 58px rgba(8,25,45,.18) !important;
+  color:#f7f9fc !important;
+}
+.extended-countdown-shell .countdown-eyebrow,
+.extended-countdown-shell .countdown-label {
+  color:#f0ce82 !important;
+}
+.extended-countdown-shell .countdown-intro h2 { color:#fff !important; }
+.extended-countdown-shell .countdown-intro h2 em { color:#f0ce82 !important; }
+.extended-countdown-shell .countdown-intro p { color:#c8d6e5 !important; }
+.extended-countdown-shell .countdown-unit {
+  border:1px solid rgba(229,208,163,.3) !important;
+  background:rgba(3,15,29,.54) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.06),0 8px 22px rgba(0,0,0,.12) !important;
+}
+.extended-countdown-shell .countdown-unit strong { color:#fff !important; }
+.extended-countdown-shell .countdown-unit small { color:#f0ce82 !important; }
+
