@@ -2,6 +2,9 @@ import { raceSupabase, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase
 
 const $ = (selector) => document.querySelector(selector);
 
+// Capture the recovery callback before Supabase Auth processes and cleans the URL fragment.
+const recoveryCallbackInUrl = /type=recovery|[?&]code=/i.test(window.location.hash + window.location.search);
+
 const adminThemeButton = $("#admin-theme-toggle");
 function setAdminTheme(theme) {
   const dark = theme === "dark";
@@ -89,12 +92,11 @@ let participantTotal=0,activityTotal=0,contactTotal=0,dashboardSummary={},activi
 let auditLogs = [], auditAvailable = true, checklistItems = [], checklistAvailable = true;
 
 function withOffsetLimit(query, offset, limit) {
-  if (!query || !query.url || !query.url.searchParams) {
+  if (!query || typeof query.range !== "function" || !Number.isInteger(offset) || offset < 0 || !Number.isInteger(limit) || limit < 1) {
     throw new Error("Upit nije moguće pripremiti za paginaciju.");
   }
-  query.url.searchParams.set("offset", String(offset));
-  query.url.searchParams.set("limit", String(limit));
-  return query;
+  // Use the public Supabase/PostgREST API instead of reaching into query.url internals.
+  return query.range(offset, offset + limit - 1);
 }
 
 async function fetchAllRows(queryFactory, pageSize = 500) {
@@ -1345,7 +1347,7 @@ $("#toggle-password")?.addEventListener("click", () => {
 });
 
 raceSupabase.auth.getSession().then(async ({ data, error }) => {
-  if (error || !data.session?.user || window.location.hash.includes("type=recovery")) return;
+  if (error || !data.session?.user || recoveryCallbackInUrl) return;
   try {
     await verifyAdministrator(data.session.user);
   } catch (adminError) {
@@ -1462,7 +1464,6 @@ function showPasswordRecovery() {
 }
 
 // Handle the recovery callback even if Supabase resolves the URL before this module subscribes.
-const recoveryCallbackInUrl = /type=recovery|[?&]code=/i.test(window.location.hash + window.location.search);
 if (recoveryCallbackInUrl) {
   raceSupabase.auth.getSession().then(({ data, error }) => {
     if (error) {
