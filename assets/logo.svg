@@ -22,7 +22,7 @@
 <path d="M41 91c5-7 10-8 14-6l4-7 5 2-2 8 8 3 6-4 4 3-7 8-11-2-7 5-10-2z" fill="#fff"/>
 <path d="M46 98l-5 5m28-3 5 5" stroke="#e8c477" stroke-width="2" stroke-linecap="round"/>
 <!-- Santa hat with a full fur brim and pom-pom, safely inset from the SVG edge. -->
-<g id="holiday-santa-hat" aria-hidden="true" stroke-linejoin="round">
+<g id="holiday-santa-hat" aria-hidden="true" stroke-linejoin="round" transform="translate(0 4) translate(62 17) scale(1.14) translate(-62 -17)">
   <path d="M35 24C40 13 50 3 62 0c8-2 15 1 17 8-4 5-2 10 7 11-14 8-35 10-51 5Z"
         fill="#c92843" stroke="#8f1729" stroke-width="1.7"/>
   <path d="M45 14c7-7 14-10 21-11" fill="none" stroke="#f58d9c" stroke-width="1.8" stroke-linecap="round" opacity=".9"/>
