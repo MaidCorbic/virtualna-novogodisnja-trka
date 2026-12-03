@@ -1,0 +1,170 @@
+/* Awards podium gallery — desktop and mobile */
+#nagrade.awards-section{
+  position:relative;
+  overflow:hidden;
+  padding:clamp(64px,7vw,96px) 0 clamp(58px,6vw,82px);
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(202,220,238,.62),transparent 48%),
+    linear-gradient(180deg,#f5f8fc 0%,#eaf0f7 100%);
+}
+#nagrade .wrap{position:relative;z-index:1}
+#nagrade .section-heading{max-width:820px;margin:0 auto 34px}
+#nagrade .section-heading .section-kicker{color:#9a7539;letter-spacing:.18em}
+#nagrade .section-heading h2{max-width:18ch;margin:12px auto 13px;color:#102743;font-size:clamp(30px,4vw,46px);line-height:1.12;text-wrap:balance}
+#nagrade .section-heading p{max-width:66ch;margin:0 auto;color:#586d83;font-size:14px;line-height:1.8}
+#nagrade .awards-grid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch;
+  gap:clamp(14px,2vw,24px)!important;
+  margin:0 auto;
+}
+#nagrade .award-card{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  min-width:0;
+  padding:17px 15px 18px!important;
+  border:1px solid rgba(141,164,188,.42)!important;
+  border-radius:20px!important;
+  background:linear-gradient(155deg,rgba(255,255,255,.96),rgba(238,244,250,.94))!important;
+  box-shadow:0 14px 34px rgba(17,43,69,.09),inset 0 1px 0 #fff!important;
+  overflow:hidden;
+}
+#nagrade .award-art{
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  min-width:0;
+  height:clamp(250px,27vw,340px);
+  padding:0 3px 4px;
+  overflow:visible!important;
+  border-radius:0!important;
+  background:transparent!important;
+  isolation:isolate;
+}
+#nagrade .award-art::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:8%;right:8%;bottom:8px;height:44px;
+  border:2px solid #d6b46d;
+  border-radius:12px 12px 16px 16px;
+  background:linear-gradient(180deg,#17375a 0%,#0a1c34 78%,#102947 100%);
+  box-shadow:0 8px 13px rgba(8,24,43,.25),inset 0 3px 0 rgba(255,255,255,.12);
+}
+#nagrade .award-art::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:5%;right:5%;bottom:45px;height:13px;
+  border:2px solid #f0d28e;
+  border-radius:50%;
+  background:linear-gradient(180deg,#fff0c8,#bd9144);
+  box-shadow:0 3px 7px rgba(8,24,43,.18);
+}
+#nagrade .award-art>img{
+  position:relative;
+  z-index:1;
+  display:block;
+  width:100%;
+  max-width:260px;
+  height:calc(100% - 25px);
+  object-fit:contain;
+  object-position:center bottom;
+  filter:drop-shadow(0 9px 9px rgba(10,29,49,.16));
+}
+#nagrade .award-copy{padding:15px 5px 0;text-align:center}
+#nagrade .award-label{display:block;color:#98723b;font-size:9px;font-weight:900;letter-spacing:.14em;line-height:1.5}
+#nagrade .award-copy h3{margin:7px 0 7px;color:#122c49;font-family:var(--serif);font-size:clamp(18px,1.7vw,23px);line-height:1.2}
+#nagrade .award-copy p{max-width:34ch;margin:0 auto;color:#5d7084;font-size:11px;line-height:1.7}
+#nagrade .bib-art{height:clamp(250px,27vw,340px);align-items:stretch;flex-direction:column;justify-content:flex-end;gap:0;padding:12px 5px 0}
+#nagrade .bib-plate{
+  position:relative;
+  z-index:1;
+  width:min(100%,260px);
+  margin:0 auto -2px;
+  padding:9px 10px 10px;
+  border:5px solid #dce4eb;
+  border-radius:20px;
+  background:linear-gradient(180deg,#fff 0%,#f5f8fb 100%);
+  box-shadow:0 8px 18px rgba(9,28,50,.24),inset 0 0 0 1px #8197aa;
+  text-align:center;
+}
+#nagrade .bib-head{
+  margin:-1px -2px 5px;
+  padding:8px 5px 9px;
+  border-radius:11px 11px 38% 38%;
+  background:linear-gradient(145deg,#0b1e3c,#173b66);
+  color:#fff;
+}
+#nagrade .bib-head span{display:block;width:max-content;max-width:100%;margin:0 auto 3px;padding:2px 10px;border-radius:3px;background:#c9182a;color:#fff;font-size:11px;font-weight:900;font-style:italic;transform:rotate(-2deg)}
+#nagrade .bib-head strong{display:block;font-size:clamp(11px,1.2vw,15px);font-weight:950;line-height:1.05;letter-spacing:-.03em}
+#nagrade .bib-head em{display:inline-block;margin-top:4px;padding:2px 10px;background:#c9182a;color:#fff;font-size:10px;font-weight:900;font-style:italic;transform:rotate(-2deg)}
+#nagrade .bib-number{color:#102b50;font-size:clamp(49px,5.6vw,70px);font-weight:950;letter-spacing:-.07em;line-height:.98}
+#nagrade .bib-name{margin-top:3px;color:#142d4c;font-size:clamp(12px,1.4vw,17px);font-weight:950;font-style:italic;letter-spacing:.015em}
+#nagrade .bib-landscape{display:flex;align-items:end;justify-content:space-between;min-height:43px;margin:6px -1px -2px;padding:0 5px 4px;border-bottom:5px solid #102e53;background:linear-gradient(170deg,transparent 60%,#d8edf8 61%,#2469a4 68%,#0b2850 72%);color:#174c7d}
+#nagrade .bib-landscape svg{width:38px;height:36px;flex:0 0 38px}
+#nagrade .bib-podium{
+  position:relative;
+  width:94%;
+  height:54px;
+  margin:0 auto 5px;
+  border:2px solid #d9b56c;
+  border-top:7px solid #f0d28e;
+  border-radius:8px 8px 17px 17px;
+  background:linear-gradient(90deg,#081a31,#1c4169 48%,#0a1b32);
+  box-shadow:0 8px 13px rgba(8,24,43,.23),inset 0 2px 5px rgba(255,255,255,.12);
+  color:#f3c86c;
+  text-align:center;
+  font-size:37px;
+  font-weight:900;
+  line-height:43px;
+  text-shadow:0 2px 2px #553b17;
+}
+#nagrade .bib-podium::before,#nagrade .bib-podium::after{content:"❧";position:absolute;top:7px;color:#e7bd68;font-size:22px}
+#nagrade .bib-podium::before{left:17%}
+#nagrade .bib-podium::after{right:17%;transform:scaleX(-1)}
+#nagrade .award-process{margin:30px 0 12px}
+#nagrade .awards-note{max-width:760px;margin:17px auto 0;padding:13px 16px;border:1px solid rgba(148,168,188,.35);border-radius:13px;background:rgba(255,255,255,.62);color:#52677c;font-size:11px;line-height:1.7;text-align:center}
+html[data-theme="dark"] #nagrade.awards-section{background:radial-gradient(ellipse at 50% 0%,rgba(47,78,111,.38),transparent 50%),linear-gradient(180deg,#101e30,#0d1929)}
+html[data-theme="dark"] #nagrade .section-heading h2{color:#f1f6fb}
+html[data-theme="dark"] #nagrade .section-heading p,html[data-theme="dark"] #nagrade .award-copy p{color:#b9c9d8}
+html[data-theme="dark"] #nagrade .award-card{border-color:#344b64!important;background:linear-gradient(155deg,#1a3048,#14263a)!important;box-shadow:0 14px 34px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.04)!important}
+html[data-theme="dark"] #nagrade .award-copy h3{color:#f0f5fa}
+html[data-theme="dark"] #nagrade .bib-plate{border-color:#9fb1c1;background:linear-gradient(180deg,#fefefe,#eaf0f5)}
+html[data-theme="dark"] #nagrade .awards-note{border-color:#3b536c;background:rgba(26,48,72,.7);color:#c3d1de}
+@media(max-width:900px){
+  #nagrade .awards-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important}
+  #nagrade .award-art,#nagrade .bib-art{height:270px}
+  #nagrade .award-card{padding:12px 10px 15px!important}
+  #nagrade .bib-plate{width:min(100%,225px)}
+  #nagrade .bib-number{font-size:56px}
+}
+@media(max-width:420px){
+  #nagrade.awards-section{padding:52px 0 55px}
+  #nagrade .section-heading{margin-bottom:23px}
+  #nagrade .section-heading h2{font-size:29px}
+  #nagrade .section-heading p{font-size:12px;line-height:1.7}
+  #nagrade .awards-grid{gap:10px!important}
+  #nagrade .award-card{padding:9px 7px 12px!important;border-radius:15px!important}
+  #nagrade .award-art,#nagrade .bib-art{height:220px}
+  #nagrade .award-art>img{height:calc(100% - 19px)}
+  #nagrade .bib-plate{padding:6px 6px 7px;border-width:4px;border-radius:14px}
+  #nagrade .bib-head{padding:6px 3px 7px}
+  #nagrade .bib-head span{font-size:9px}
+  #nagrade .bib-head strong{font-size:10px}
+  #nagrade .bib-head em{font-size:8px}
+  #nagrade .bib-number{font-size:43px}
+  #nagrade .bib-name{font-size:10px}
+  #nagrade .bib-landscape{min-height:31px}
+  #nagrade .bib-landscape svg{width:28px;height:26px;flex-basis:28px}
+  #nagrade .bib-podium{height:42px;font-size:29px;line-height:33px;border-top-width:6px}
+  #nagrade .bib-podium::before,#nagrade .bib-podium::after{top:5px;font-size:17px}
+  #nagrade .award-copy{padding:11px 2px 0}
+  #nagrade .award-label{font-size:7px;letter-spacing:.1em}
+  #nagrade .award-copy h3{font-size:15px}
+  #nagrade .award-copy p{font-size:9px;line-height:1.55}
+}
+@media(prefers-reduced-motion:reduce){#nagrade .award-card{animation:none!important;transition:none!important}}
