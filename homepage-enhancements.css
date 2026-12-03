@@ -2650,3 +2650,55 @@ html[data-theme="dark"] .participant-progress {border-color:#38516a;background:#
 @media(prefers-reduced-motion:reduce) {
   #glavni-sadrzaj :is(.button,.registration-submit,.contact-submit,.community-submit) {transition:none}
 }
+
+
+/* Mobile participant shortcuts: native horizontal swipe instead of a cramped vertical stack. */
+@media (max-width:650px) {
+  #prijava .participant-shortcuts {min-width:0;width:100%;overflow:visible!important}
+  #prijava .participant-quick-nav {
+    display:flex!important;flex-flow:row nowrap!important;align-items:stretch!important;
+    gap:12px!important;width:100%!important;min-width:0!important;margin:0 0 8px!important;
+    padding:5px 3px 14px!important;overflow-x:auto!important;overflow-y:hidden!important;
+    overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+    scroll-snap-type:x mandatory;scroll-padding-inline:3px;
+    scrollbar-width:thin;scrollbar-color:#a9b8c8 transparent;
+    touch-action:pan-x pan-y;cursor:grab;
+  }
+  #prijava .participant-action {
+    display:flex!important;flex:0 0 clamp(250px,82vw,340px)!important;
+    flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;
+    gap:10px!important;min-width:0!important;min-height:190px!important;padding:18px 17px!important;
+    grid-template-columns:none!important;grid-template-rows:none!important;
+    scroll-snap-align:start;scroll-snap-stop:normal;
+  }
+  #prijava .participant-action-number,
+  #prijava .participant-action>strong,
+  #prijava .participant-action-description {grid-column:auto!important;grid-row:auto!important}
+  #prijava .participant-action>strong {font-size:19px!important;line-height:1.25!important}
+  #prijava .participant-action-description {margin:0!important;max-width:100%!important;font-size:12px!important}
+  #prijava .participant-action-cta {
+    display:inline-flex!important;grid-column:auto!important;grid-row:auto!important;
+    justify-self:start!important;align-self:flex-start!important;margin-top:auto!important;white-space:nowrap!important;
+  }
+  #prijava .participant-quick-nav::-webkit-scrollbar {height:5px}
+  #prijava .participant-quick-nav::-webkit-scrollbar-track {background:rgba(120,140,160,.12);border-radius:99px}
+  #prijava .participant-quick-nav::-webkit-scrollbar-thumb {background:#a9b8c8;border-radius:99px}
+}
+@media (max-width:370px) {
+  #prijava .participant-action {flex-basis:84vw!important;min-height:185px!important}
+}
+html[data-theme="dark"] #prijava .participant-quick-nav {scrollbar-color:#62788d transparent}
+html[data-theme="dark"] #prijava .participant-quick-nav::-webkit-scrollbar-thumb {background:#62788d}
+
+/* On desktop remove decorative arrows from call-to-action buttons; keep mobile cues. */
+@media (min-width:761px) {
+  #glavni-sadrzaj .contact-submit > b,
+  #glavni-sadrzaj .event-results-action .button-medal > span[aria-hidden="true"] {display:none!important}
+}
+
+/* Small-screen rendering: keep off-canvas navigation and long sections from widening the viewport. */
+@media (max-width:650px) {
+  #prijava .participant-shortcuts,
+  #prijava .participant-quick-nav,
+  #prijava .participant-action {box-sizing:border-box}
+}
