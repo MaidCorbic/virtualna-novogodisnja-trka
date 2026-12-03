@@ -266,7 +266,8 @@ async function openParticipantDetails(participant) {
   const {data:itemsData,error:itemsError}=await fetchAllRows(()=>raceSupabase.from("activity_submissions").select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,reviewed_at,created_at").eq("participant_id",participant.id).order("activity_date",{ascending:false}));
   if(itemsError){setMessage(dashboardMessage,"Historija aktivnosti nije učitana: "+itemsError.message,"error");return;}
   const items=itemsData||[];
-  const participantDeadline=participantActivityDeadline(participant);\n  const km=items.filter(item=>item.review_status==="approved"&&String(item.activity_date)>=EVENT_START_DATE&&String(item.activity_date)<=participantDeadline).reduce((sum,item)=>sum+Number(item.distance_km||0),0);
+  const participantDeadline=participantActivityDeadline(participant);
+  const km=items.filter(item=>item.review_status==="approved"&&String(item.activity_date)>=EVENT_START_DATE&&String(item.activity_date)<=participantDeadline).reduce((sum,item)=>sum+Number(item.distance_km||0),0);
   const profile=element("div","participant-profile-grid");
   const fields=[["Učesnički kod",participant.participant_code],["E-mail",participant.email],["Status prijave",labels[participant.registration_status]||participant.registration_status],
     ["Lokacija",[participant.city,participant.country].filter(Boolean).join(", ")||"Nije navedena"],["Dob",participant.age?participant.age+" godina":"Nije navedena"],
@@ -1152,7 +1153,8 @@ function renderActivities(){
   const tr=document.createElement("tr"),person=document.createElement("div"),pick=element("input","");pick.type="checkbox";pick.checked=selectedActivityIds.has(activity.id);pick.setAttribute("aria-label","Označi aktivnost "+(participant?.participant_code||""));pick.addEventListener("change",()=>{if(pick.checked)selectedActivityIds.add(activity.id);else selectedActivityIds.delete(activity.id);renderActivitySelectionCount();});person.append(pick,element("span","primary-cell",participant?.full_name||"Nepoznat učesnik"),element("span","secondary-cell",participant?.participant_code||""));tr.append(cell(person));
   const type=document.createElement("div");type.append(element("span","primary-cell",activityLabels[activity.activity_type]||activity.activity_type),element("span","secondary-cell",activity.participant_note||""));
   const duplicate=Boolean(activity.is_duplicate);
-  const activityDeadline=participantActivityDeadline(participant);\n  const outsidePeriod=activity.activity_date<EVENT_START_DATE||activity.activity_date>activityDeadline;
+  const activityDeadline=participantActivityDeadline(participant);
+  const outsidePeriod=activity.activity_date<EVENT_START_DATE||activity.activity_date>activityDeadline;
   if(duplicate)type.append(element("span","review-warning","Mogući duplikat — provjeri dokaz"));if(outsidePeriod)type.append(element("span","review-warning","Datum izvan perioda događaja"));const waitingHours=Math.max(0,(Date.now()-new Date(activity.created_at).getTime())/3600000);if(activity.review_status==="pending"&&waitingHours>=24)type.append(element("span","review-warning",waitingHours>=48?"Čeka preko 48 sati":"Čeka preko 24 sata"));
   tr.append(cell(type),cell(formatDate(activity.activity_date)),cell(new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(Number(activity.distance_km))+" km"));
   const proofCell=document.createElement("td"),proofSlot=element("div","proof-slot"),proofButton=actionButton("Pripremi link dokaza","",()=>createStorageLink(activity.proof_object_path,proofSlot,proofButton,"Otvori dokaz (5 min)"));proofSlot.append(proofButton);proofCell.append(proofSlot);
