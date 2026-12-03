@@ -461,7 +461,9 @@ async function refreshAdminQuietly(){
   if(isAdminSectionNearViewport("#admin-clubs"))tasks.push(loadClubCenter());
   if(isAdminSectionNearViewport("#admin-public-notices"))tasks.push(loadPublicNoticeCenter());
   if(isAdminSectionNearViewport("#admin-activities")){tasks.push(loadActivityAppeals());tasks.push(loadActivityTrends());}
-  await Promise.all(tasks);
+  const refreshResults=await Promise.allSettled(tasks);
+  const refreshFailures=refreshResults.filter(result=>result.status==="rejected");
+  if(refreshFailures.length)console.warn("Some visible admin sections could not be refreshed.",refreshFailures.map(result=>result.reason?.message||result.reason));
   const stamp=$("#admin-last-updated");if(stamp)stamp.textContent="Sažetak osvježen: "+formatDate(new Date().toISOString(),true);
  }catch(error){console.warn("Automatsko osvježavanje nije uspjelo.",error);}
  finally{adminRefreshBusy=false;}
@@ -584,7 +586,15 @@ async function loadClubCenter(){
 }
 async function loadDiplomaCenter(){
  const section=$("#admin-diplomas"),body=$("#diploma-center-body");if(!body)return;if(!adminCan("diplomas.manage")){if(section)section.hidden=true;diplomaCenterRows=[];return;}if(section)section.hidden=false;
- const {data,error}=await raceSupabase.rpc("admin_diploma_candidates");if(error)throw error;
+ const {data,error}=await raceSupabase.rpc("admin_diploma_candidates");
+ if(error){
+  console.error("Diploma candidate table could not be loaded.",error);
+  body.replaceChildren();
+  const tr=document.createElement("tr"),td=cell("Centar diploma nije učitan: "+error.message,"empty-cell");
+  td.colSpan=6;tr.append(td);body.append(tr);
+  const count=$("#diploma-center-count");if(count)count.textContent="Podaci nisu dostupni";
+  return;
+ }
  diplomaCenterRows=(data||[]).map(p=>({...p,approved_km:Number(p.approved_km||0),certificate:p.certificate_number?{certificate_number:p.certificate_number,revoked_at:p.certificate_revoked_at}:null}));
  body.replaceChildren();$("#diploma-center-count").textContent=diplomaCenterRows.length+" kandidata";
  if(!diplomaCenterRows.length){const tr=document.createElement("tr"),td=cell("Još nema učesnika koji ispunjavaju uslov za diplomu (4 odobrena km u periodu događaja).","empty-cell");td.colSpan=6;tr.append(td);body.append(tr);return;}
