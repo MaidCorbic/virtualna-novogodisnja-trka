@@ -129,3 +129,26 @@ html.a11y-low-saturation :where(.site-header, #glavni-sadrzaj, .site-footer, .pu
     box-sizing: border-box;
   }
 }
+
+
+/* Keep the accessibility launcher and panel comfortably within mobile viewport bounds. */
+.a11y-widget {
+  z-index: 1300 !important;
+  max-width: calc(100vw - 20px) !important;
+}
+.a11y-widget details[open] .a11y-panel-content {
+  max-height: min(68vh, 540px) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+}
+@media (max-width: 640px) {
+  .a11y-widget {
+    right: 10px !important;
+    bottom: 76px !important;
+  }
+  .a11y-panel-content {
+    width: min(310px, calc(100vw - 20px)) !important;
+    max-height: min(68vh, 540px) !important;
+    padding: 14px !important;
+  }
+}
