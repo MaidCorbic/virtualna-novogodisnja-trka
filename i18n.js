@@ -720,6 +720,15 @@
       if (entry) field.setAttribute("placeholder", selected === "bs" ? source : entry[selected === "en" ? 0 : 1]);
     });
     root.lang = selected;
+    const registrationSubmit = document.querySelector(".registration-submit");
+    if (registrationSubmit) {
+      const submitLabels = {
+        bs: "Pošalji prijavu",
+        en: "Submit registration",
+        de: "Anmeldung senden"
+      };
+      registrationSubmit.setAttribute("aria-label", submitLabels[selected] || submitLabels.bs);
+    }
     const a11yLabels = {
       bs: { widget: "Postavke pristupačnosti", summary: "Otvori postavke pristupačnosti", group: "Podešavanja prikaza" },
       en: { widget: "Accessibility settings", summary: "Open accessibility settings", group: "Display preferences" },
