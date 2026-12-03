@@ -77,7 +77,7 @@ html.a11y-highlight-headings body :where(h1,h2,h3,h4,h5,h6) {
   text-underline-offset: .2em;
   text-decoration-skip-ink: auto;
 }
-html.a11y-low-saturation body { filter: saturate(.45); }
+html.a11y-low-saturation :where(.site-header, #glavni-sadrzaj, .site-footer, .public-event-notice) { filter: saturate(.45); }
 .a11y-reading-guide-overlay {
   position: fixed;
   z-index: 1100;
