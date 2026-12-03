@@ -2377,3 +2377,24 @@ html[data-theme="dark"] .privacy-card h3,
 html[data-theme="dark"] .community-card h3 {color:#edf4fb}
 html[data-theme="dark"] .faq-item summary::after {color:#e7c477}
 html[data-theme="dark"] .site-header .brand-edition-mark {text-shadow:0 1px 8px rgba(0,0,0,.2)}
+
+@media (max-width:760px) {
+  html[data-theme="dark"] .site-header .brand-edition-mark {
+    color:#f2f5fa!important;
+    animation-name:edition-mobile-cycle-dark!important;
+    text-shadow:0 1px 8px rgba(0,0,0,.45);
+  }
+  html[data-theme="dark"] .site-header .brand-edition-mark span {
+    color:inherit!important;-webkit-text-fill-color:currentColor!important;
+  }
+}
+@keyframes edition-mobile-cycle-dark {
+  0%,100% {color:#f2f5fa}
+  20% {color:#8bc8ff}
+  40% {color:#f0cf83}
+  60% {color:#c8a9ff}
+  80% {color:#8de0bf}
+}
+@media (prefers-reduced-motion:reduce) {
+  html[data-theme="dark"] .site-header .brand-edition-mark {color:#f2f5fa!important}
+}
