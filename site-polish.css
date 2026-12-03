@@ -848,6 +848,8 @@ html[data-theme="light"] .activity-submit-card {
 
 /* Pin the Ostanimo povezani snowflake divider to the true section center. */
 #kontakt.contact-section::after {
+  content: "✧   ❄   ✧" !important;
+  display: block !important;
   left: 50% !important;
   right: auto !important;
   width: min(340px, calc(100% - 56px)) !important;
