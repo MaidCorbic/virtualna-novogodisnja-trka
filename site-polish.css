@@ -1392,3 +1392,40 @@ html[data-theme="dark"] #rokovi .date-explainer strong { color: #f0d49a !importa
   transform: translateX(-50%) !important;
   text-align: center !important;
 }
+
+
+/* Contact section finishing pass: remove the gold kicker ornament, lower the
+   direct email card slightly, and center the message submit action on desktop. */
+#kontakt .contact-copy > .section-kicker::before {
+  content: none !important;
+  display: none !important;
+}
+
+#kontakt .contact-copy > a.contact-direct[href^="mailto:"] {
+  margin-top: 35px !important;
+}
+
+#kontakt #contact-form .contact-submit {
+  position: relative !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+  padding-inline: 44px !important;
+}
+
+#kontakt #contact-form .contact-submit > b {
+  position: absolute !important;
+  right: 17px !important;
+}
+
+@media (max-width: 760px) {
+  #kontakt .contact-copy > a.contact-direct[href^="mailto:"] {
+    margin-top: 29px !important;
+  }
+
+  #kontakt #contact-form .contact-submit {
+    justify-content: center !important;
+    text-align: center !important;
+  }
+}
