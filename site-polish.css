@@ -1132,3 +1132,207 @@ html[data-theme="dark"] #rokovi .dates-intro > h2 em { color: #e7c47f !important
     margin-top: 19px !important; padding-top: 16px !important;
   }
 }
+
+
+/* Dates timeline: clearer deadline cards and faster visual scanning. */
+#rokovi .date-timeline {
+  position: relative !important;
+  display: grid !important;
+  gap: 14px !important;
+  padding: 2px 0 2px 31px !important;
+  border-left: 0 !important;
+}
+#rokovi .date-timeline::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 10px !important;
+  top: 13px !important;
+  bottom: 82px !important;
+  width: 2px !important;
+  border-radius: 2px !important;
+  background: linear-gradient(180deg,#b7cde0 0%,#8eb4d1 52%,#b7d8c4 100%) !important;
+}
+#rokovi .date-row,
+#rokovi .date-row.featured {
+  position: relative !important;
+  display: block !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 19px 21px 20px !important;
+  border: 1px solid #dce6ef !important;
+  border-radius: 17px !important;
+  background: linear-gradient(145deg,#fff 0%,#f7fafd 100%) !important;
+  box-shadow: 0 8px 24px rgba(25,54,80,.055),inset 0 1px 0 rgba(255,255,255,.92) !important;
+  transition: transform .2s ease,box-shadow .2s ease,border-color .2s ease !important;
+}
+#rokovi .date-row:hover {
+  transform: translateY(-2px) !important;
+  border-color: #b7ccde !important;
+  box-shadow: 0 13px 30px rgba(25,54,80,.09) !important;
+}
+#rokovi .date-row .date-marker,
+#rokovi .date-row.featured .date-marker {
+  position: absolute !important;
+  left: -32px !important;
+  top: 22px !important;
+  display: grid !important;
+  width: 22px !important;
+  height: 22px !important;
+  place-items: center !important;
+  border: 3px solid #f4f8fb !important;
+  border-radius: 50% !important;
+  background: #7899b5 !important;
+  color: #fff !important;
+  font-size: 8px !important;
+  font-weight: 850 !important;
+  box-shadow: 0 0 0 1px #a9bfd1 !important;
+}
+#rokovi .date-row .date-type {
+  display: block !important;
+  margin: 2px 0 8px !important;
+  color: #58748d !important;
+  font-size: 9px !important;
+  font-weight: 850 !important;
+  letter-spacing: .13em !important;
+  line-height: 1.5 !important;
+}
+#rokovi .date-row h3 {
+  margin: 0 0 9px !important;
+  color: #183650 !important;
+  font-family: Inter,system-ui,sans-serif !important;
+  font-size: clamp(17px,1.45vw,21px) !important;
+  font-weight: 850 !important;
+  letter-spacing: -.025em !important;
+  line-height: 1.3 !important;
+  text-wrap: balance !important;
+}
+#rokovi .date-row p {
+  max-width: 62ch !important;
+  margin: 0 !important;
+  color: #586d81 !important;
+  font-size: 12px !important;
+  line-height: 1.75 !important;
+}
+#rokovi .date-row p strong { color: #263f56 !important; font-weight: 800 !important; }
+#rokovi .date-row .date-path-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  width: fit-content !important;
+  margin: 0 0 10px !important;
+  padding: 5px 9px !important;
+  border: 1px solid #d9e5ee !important;
+  border-radius: 999px !important;
+  background: #edf4f9 !important;
+  color: #466780 !important;
+  font-size: 8px !important;
+  font-weight: 850 !important;
+  letter-spacing: .1em !important;
+  line-height: 1.3 !important;
+}
+#rokovi .date-row.featured {
+  border-color: #b9d3e6 !important;
+  background: linear-gradient(135deg,#f1f8fd 0%,#eaf3fa 58%,#f8fbfd 100%) !important;
+  box-shadow: 0 10px 27px rgba(48,103,145,.09),inset 3px 0 0 #6c9fc3 !important;
+}
+#rokovi .date-main-path .date-marker {
+  background: #397ca8 !important;
+  box-shadow: 0 0 0 1px #79a9c8 !important;
+}
+#rokovi .date-main-path .date-path-chip {
+  border-color: #c6ddeb !important;
+  background: #e0eff8 !important;
+  color: #285d7f !important;
+}
+#rokovi .date-extended-path {
+  border-color: #c8dff0 !important;
+  background: linear-gradient(135deg,#f5faff 0%,#edf6fc 100%) !important;
+}
+#rokovi .date-extended-path .date-marker {
+  background: #528eb7 !important;
+  box-shadow: 0 0 0 1px #8bb7d5 !important;
+}
+#rokovi .date-extended-path .date-path-chip {
+  border-color: #c8dfef !important;
+  background: #e4f1f9 !important;
+  color: #356b8f !important;
+}
+#rokovi .date-finish-path {
+  border-color: #c8dfd2 !important;
+  background: linear-gradient(135deg,#f4faf6 0%,#edf7f0 100%) !important;
+}
+#rokovi .date-finish-path .date-marker {
+  background: #39835e !important;
+  box-shadow: 0 0 0 1px #8fbea2 !important;
+}
+#rokovi .date-explainer {
+  margin: 2px 0 0 !important;
+  padding: 14px 17px !important;
+  border: 1px solid #d9e5ef !important;
+  border-left: 3px solid #6e9cbd !important;
+  border-radius: 12px !important;
+  background: #f0f5f9 !important;
+  color: #425c73 !important;
+  font-size: 11px !important;
+  line-height: 1.7 !important;
+}
+#rokovi .date-explainer strong { color: #214967 !important; }
+html[data-theme="dark"] #rokovi .date-timeline::before {
+  background: linear-gradient(180deg,#54718c 0%,#4b83a8 55%,#4e8a6a 100%) !important;
+}
+html[data-theme="dark"] #rokovi .date-row,
+html[data-theme="dark"] #rokovi .date-row.featured {
+  border-color: #344d66 !important;
+  background: linear-gradient(145deg,#182d43 0%,#14263a 100%) !important;
+  box-shadow: 0 9px 24px rgba(0,0,0,.17),inset 0 1px 0 rgba(255,255,255,.035) !important;
+}
+html[data-theme="dark"] #rokovi .date-row h3 { color: #edf4fb !important; }
+html[data-theme="dark"] #rokovi .date-row p,
+html[data-theme="dark"] #rokovi .date-row p strong { color: #c2d1df !important; }
+html[data-theme="dark"] #rokovi .date-row .date-type { color: #a9c1d5 !important; }
+html[data-theme="dark"] #rokovi .date-row .date-marker {
+  border-color: #14263a !important;
+}
+html[data-theme="dark"] #rokovi .date-row .date-path-chip {
+  border-color: #3b5871 !important;
+  background: #203a52 !important;
+  color: #c4dced !important;
+}
+html[data-theme="dark"] #rokovi .date-row.featured {
+  border-color: #456783 !important;
+  background: linear-gradient(135deg,#1b3b55 0%,#172d43 100%) !important;
+}
+html[data-theme="dark"] #rokovi .date-extended-path {
+  border-color: #3c607b !important;
+  background: linear-gradient(135deg,#19364e,#162b40) !important;
+}
+html[data-theme="dark"] #rokovi .date-finish-path {
+  border-color: #35654d !important;
+  background: linear-gradient(135deg,#17372f,#172d40) !important;
+}
+html[data-theme="dark"] #rokovi .date-explainer {
+  border-color: #3d5b75 !important;
+  border-left-color: #79a9cb !important;
+  background: #192f45 !important;
+  color: #c8d7e5 !important;
+}
+html[data-theme="dark"] #rokovi .date-explainer strong { color: #e1c78f !important; }
+@media (max-width: 959px) {
+  #rokovi .date-timeline { gap: 12px !important; padding-left: 29px !important; }
+  #rokovi .date-row,
+  #rokovi .date-row.featured { padding: 18px 19px !important; }
+}
+@media (max-width: 520px) {
+  #rokovi .date-timeline { gap: 11px !important; padding-left: 26px !important; }
+  #rokovi .date-timeline::before { left: 8px !important; bottom: 76px !important; }
+  #rokovi .date-row,
+  #rokovi .date-row.featured { padding: 16px 15px 17px !important; border-radius: 14px !important; }
+  #rokovi .date-row .date-marker,
+  #rokovi .date-row.featured .date-marker { left: -27px !important; top: 19px !important; width: 19px !important; height: 19px !important; }
+  #rokovi .date-row h3 { font-size: 16px !important; }
+  #rokovi .date-row p { font-size: 11px !important; line-height: 1.7 !important; }
+  #rokovi .date-row .date-type { font-size: 8px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #rokovi .date-row { transition: none !important; }
+  #rokovi .date-row:hover { transform: none !important; }
+}
