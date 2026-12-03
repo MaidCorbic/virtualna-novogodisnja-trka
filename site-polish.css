@@ -214,3 +214,32 @@
 @media (prefers-reduced-motion: reduce) {
   .challenge-glow-card .challenge-late-period::before { animation: none !important; }
 }
+
+
+/* Participant area: remove redundant intro copy while strengthening key instructions. */
+.participant-zone-heading > p,
+#registracijski-obrazac > .registration-card-heading > p {
+  display: none !important;
+}
+#dostava-aktivnosti > .registration-card-heading > p,
+.activity-review-heading > p,
+.activity-review-steps article > div > p,
+.activity-review-note,
+#provjera-statusa > .registration-card-heading > p {
+  font-weight: 750 !important;
+  color: inherit;
+}
+.activity-review-steps article > div > p {
+  line-height: 1.7;
+}
+.activity-review-heading > p,
+#dostava-aktivnosti > .registration-card-heading > p,
+#provjera-statusa > .registration-card-heading > p {
+  line-height: 1.7;
+}
+.activity-review-note {
+  padding: 12px 15px;
+  border-left: 3px solid var(--accent, #b88b45);
+  border-radius: 0 10px 10px 0;
+  background: rgba(184,139,69,.09);
+}
