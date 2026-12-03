@@ -168,3 +168,9 @@ html[data-theme="dark"] #nagrade .awards-note{border-color:#3b536c;background:rg
   #nagrade .award-copy p{font-size:9px;line-height:1.55}
 }
 @media(prefers-reduced-motion:reduce){#nagrade .award-card{animation:none!important;transition:none!important}}
+
+/* Balance the fifth display and avoid a second pedestal behind bib stands. */
+#nagrade .bib-art::before,#nagrade .bib-art::after{display:none!important}
+@media(min-width:901px){#nagrade .diploma-card{grid-column:2}}
+@media(max-width:900px){#nagrade .diploma-card{grid-column:1/-1;width:calc(50% - 7px);justify-self:center}}
+@media(max-width:420px){#nagrade .diploma-card{width:calc(50% - 5px)}}
