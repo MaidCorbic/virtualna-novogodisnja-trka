@@ -922,20 +922,7 @@ html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="extreme"] { co
   .site-meta-bar .site-meta-air { font-size: 7px; }
 }
 
-
-/* Desktop: separate the air-quality label from the temperature by one space only. */
-@media (min-width: 761px) {
-  .site-meta-bar .site-meta-weather { gap: 0 !important; }
-  .site-meta-bar .site-meta-air {
-    margin-left: 4px !important;
-    padding-left: 0 !important;
-    border-left: 0 !important;
-  }
-}
-
-
-/* Align the air-quality label to the text baseline of the temperature. */
-@media (min-width: 761px) {
-  .site-meta-bar .site-meta-weather { align-items: baseline !important; }
-  .site-meta-bar .site-meta-air { align-self: baseline !important; line-height: inherit !important; }
+/* Keep the original desktop spacing; only fine-align the air-quality text. */
+@media (min-width: 981px) {
+  .site-meta-bar .site-meta-air { position: relative; top: -1px; }
 }
