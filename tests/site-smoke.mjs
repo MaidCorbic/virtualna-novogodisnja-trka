@@ -332,6 +332,61 @@ async function inspectAdminMobile() {
   await context.close();
 }
 
+async function inspectAdminResponsiveWidths() {
+  for (const width of [320, 360, 390, 430, 768, 1024, 1440]) {
+    const mobile = width <= 760;
+    const context = await browser.newContext({
+      viewport: { width, height: 900 },
+      isMobile: mobile,
+      hasTouch: mobile,
+      deviceScaleFactor: mobile ? 2 : 1
+    });
+    const page = await context.newPage();
+    page.on("pageerror", error => failures.push(`admin-${width}: JS error: ${error.message}`));
+    const response = await page.goto(new URL("admin.html", base).toString(), { waitUntil: "domcontentloaded", timeout: 30000 });
+    assert.ok(response && response.ok(), `admin-${width}: page response`);
+    await page.locator("#login-form").waitFor({ state: "visible", timeout: 10000 });
+    const login = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      scroll: document.documentElement.scrollWidth,
+      panel: document.querySelector("#login-panel").getBoundingClientRect().toJSON(),
+      controls: [...document.querySelectorAll("#login-form input, #login-form button")].map(el => {
+        const r = el.getBoundingClientRect();
+        return { left:r.left, right:r.right, height:r.height };
+      })
+    }));
+    assert.ok(login.scroll <= login.viewport + 1, `admin-${width}: login page has no horizontal overflow`);
+    assert.ok(login.panel.left >= -1 && login.panel.right <= login.viewport + 1, `admin-${width}: login panel fits viewport`);
+    assert.ok(login.controls.every(c => c.left >= -1 && c.right <= login.viewport + 1), `admin-${width}: login controls fit viewport`);
+    if (mobile) assert.ok(login.controls.filter(c => c.height > 0).every(c => c.height >= 40), `admin-${width}: controls are touch friendly`);
+
+    await page.evaluate(() => {
+      document.querySelector("#login-panel").hidden = true;
+      document.querySelector("#dashboard").hidden = false;
+    });
+    const dashboard = await page.evaluate(() => {
+      const visiblePanels = [...document.querySelectorAll("#dashboard .data-panel")]
+        .filter(el => !el.hidden && getComputedStyle(el).display !== "none");
+      const outOfBounds = visiblePanels.filter(el => {
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && (r.left < -1 || r.right > document.documentElement.clientWidth + 1);
+      }).map(el => el.id || el.className);
+      return {
+        viewport: document.documentElement.clientWidth,
+        scroll: document.documentElement.scrollWidth,
+        outOfBounds,
+        inputs: [...document.querySelectorAll("#dashboard input:not([type=checkbox]), #dashboard select, #dashboard textarea")]
+          .filter(el => !el.closest("[hidden]") && getComputedStyle(el).display !== "none")
+          .map(el => { const r=el.getBoundingClientRect(); return {left:r.left,right:r.right}; })
+      };
+    });
+    assert.ok(dashboard.scroll <= dashboard.viewport + 1, `admin-${width}: dashboard has no page-level horizontal overflow`);
+    assert.deepEqual(dashboard.outOfBounds, [], `admin-${width}: visible dashboard panels stay within viewport`);
+    assert.ok(dashboard.inputs.every(c => c.left >= -1 && c.right <= dashboard.viewport + 1), `admin-${width}: visible form controls stay within viewport`);
+    await context.close();
+  }
+}
+
 async function inspectAuxiliary(route, selector) {
   const context = await browser.newContext({ viewport: { width: 1365, height: 900 } });
   const page = await context.newPage();
