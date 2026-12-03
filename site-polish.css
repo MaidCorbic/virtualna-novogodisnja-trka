@@ -1705,3 +1705,140 @@ main .section-heading { text-wrap: balance; }
 main .card,
 main .panel,
 main .form-card { min-width: 0; }
+
+
+/* Mobile finishing pass — December 2026.
+   Keep the New Year timer visually separated from the heading above it. */
+@media (max-width: 760px) {
+  .new-year-countdown__timer {
+    margin-top: 18px !important;
+  }
+  .new-year-countdown__content > p:not(.new-year-countdown__final) {
+    margin-bottom: 16px !important;
+  }
+
+  /* Three rule cards remain three complete, consistently aligned blocks. */
+  #pravila .rules-group:first-child .rules-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+    align-items: stretch !important;
+  }
+  #pravila .rules-group:first-child .rule-card {
+    display: grid !important;
+    grid-template-columns: 34px minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 15px 14px !important;
+    box-sizing: border-box !important;
+  }
+  #pravila .rules-group:first-child .rule-card > span {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    flex: 0 0 30px !important;
+    font-size: 11px !important;
+  }
+  #pravila .rules-group:first-child .rule-card > div {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  #pravila .rules-group:first-child .rule-card h3 {
+    margin: 0 0 6px !important;
+    font-size: 14px !important;
+    line-height: 1.35 !important;
+    overflow-wrap: break-word !important;
+  }
+  #pravila .rules-group:first-child .rule-card p {
+    margin: 0 !important;
+    font-size: 12px !important;
+    line-height: 1.65 !important;
+    overflow-wrap: break-word !important;
+  }
+
+  /* Participant shortcuts align to the same left edge and use the full column. */
+  #prijava .participant-shortcuts {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+    box-sizing: border-box !important;
+  }
+  #prijava .participant-zone-heading,
+  #prijava .participant-quick-nav {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+    text-align: left !important;
+  }
+  #prijava .participant-quick-nav {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  #prijava .participant-action {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-content: start !important;
+    justify-items: start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 15px 16px !important;
+    gap: 7px !important;
+    text-align: left !important;
+    box-sizing: border-box !important;
+  }
+  #prijava .participant-action-number,
+  #prijava .participant-action > strong,
+  #prijava .participant-action-description {
+    width: 100% !important;
+    text-align: left !important;
+    overflow-wrap: anywhere !important;
+  }
+  #prijava .participant-action-number { font-size: 9px !important; }
+  #prijava .participant-action > strong { font-size: 15px !important; line-height: 1.3 !important; }
+  #prijava .participant-action-description { font-size: 12px !important; line-height: 1.55 !important; }
+  #prijava .participant-action-cta {
+    justify-self: start !important;
+    align-self: auto !important;
+    min-height: 32px !important;
+    margin-top: 4px !important;
+    padding: 7px 12px !important;
+    font-size: 10px !important;
+    text-align: center !important;
+  }
+
+  /* Left-align the technical support and contact copy, matching the form edge. */
+  #prijavi-problem .issue-report-copy,
+  #prijavi-problem .issue-report-copy .section-kicker,
+  #prijavi-problem .issue-report-copy h2,
+  #prijavi-problem .issue-report-copy p,
+  #prijavi-problem .issue-report-points,
+  #prijavi-problem .issue-report-points span,
+  #kontakt .contact-copy,
+  #kontakt .contact-copy .section-kicker,
+  #kontakt .contact-copy h2,
+  #kontakt .contact-copy > p,
+  #kontakt .contact-direct-copy,
+  #kontakt .contact-social-links {
+    text-align: left !important;
+    justify-items: start !important;
+  }
+  #prijavi-problem .issue-report-copy,
+  #kontakt .contact-copy {
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+  }
+  #prijavi-problem .issue-report-points span {
+    justify-content: flex-start !important;
+  }
+  #kontakt .contact-social-links {
+    justify-content: flex-start !important;
+  }
+}
