@@ -608,65 +608,78 @@
   outline-offset: 3px !important;
 }
 
-/* Discreet festive bulbs framing the New Year countdown. */
-.new-year-countdown__panel {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border: 1px solid rgba(213, 190, 137, .3);
-  box-shadow: 0 22px 60px rgba(4, 17, 31, .2), inset 0 1px 0 rgba(255,255,255,.08);
+
+/* Light theme: participant progress uses a clean white surface and black text. */
+html[data-theme="light"] #provjera-statusa.participant-status-card {
+  color: #111827 !important;
+  border-color: #d7e0e8 !important;
+  background: linear-gradient(145deg, #ffffff 0%, #f4f8fc 100%) !important;
+  box-shadow: 0 18px 44px rgba(25, 48, 68, .10), inset 0 1px 0 #fff !important;
 }
-.new-year-countdown__panel::before,
-.new-year-countdown__panel::after {
-  content: "";
-  position: absolute;
-  z-index: 2;
-  left: clamp(18px, 4vw, 48px);
-  right: clamp(18px, 4vw, 48px);
-  height: 19px;
-  pointer-events: none;
-  background-repeat: repeat-x;
-  background-size: 52px 19px;
-  opacity: .86;
+html[data-theme="light"] #provjera-statusa .registration-card-heading {
+  border-bottom-color: #dbe4ec !important;
 }
-.new-year-countdown__panel::before {
-  top: 0;
-  background-image:
-    radial-gradient(ellipse at 50% 0%, transparent 0 8px, rgba(218,220,207,.55) 8.5px 9.5px, transparent 10px),
-    radial-gradient(circle at 26px 13px, #f4d58c 0 2px, rgba(244,213,140,.5) 2.7px, transparent 7px);
-  filter: drop-shadow(0 0 4px rgba(244,213,140,.55));
+html[data-theme="light"] #provjera-statusa .registration-card-heading h2,
+html[data-theme="light"] #provjera-statusa .registration-card-heading > p,
+html[data-theme="light"] #provjera-statusa .participant-status-form .registration-field > span,
+html[data-theme="light"] #provjera-statusa .participant-status-form .registration-check,
+html[data-theme="light"] #provjera-statusa .registration-form-status,
+html[data-theme="light"] #provjera-statusa .participant-status-legend :where(h3,strong,p),
+html[data-theme="light"] #provjera-statusa .participant-status-result,
+html[data-theme="light"] #provjera-statusa .participant-status-result :where(h3,h4,p,span,strong,small,label),
+html[data-theme="light"] #provjera-statusa .participant-activity-history,
+html[data-theme="light"] #provjera-statusa .participant-activity-item,
+html[data-theme="light"] #provjera-statusa .participant-activity-item :where(strong,p),
+html[data-theme="light"] #provjera-statusa .participant-progress-copy,
+html[data-theme="light"] #provjera-statusa .participant-progress-copy :where(strong,span),
+html[data-theme="light"] #provjera-statusa .participant-status-note,
+html[data-theme="light"] #provjera-statusa .participant-appeal-status,
+html[data-theme="light"] #provjera-statusa .participant-appeal-form :where(strong,small,p) {
+  color: #111827 !important;
 }
-.new-year-countdown__panel::after {
-  bottom: 0;
-  background-image:
-    radial-gradient(ellipse at 50% 100%, transparent 0 8px, rgba(218,220,207,.45) 8.5px 9.5px, transparent 10px),
-    radial-gradient(circle at 26px 6px, #9dd9ff 0 2px, rgba(157,217,255,.48) 2.7px, transparent 7px);
-  filter: drop-shadow(0 0 4px rgba(117,195,245,.55));
+html[data-theme="light"] #provjera-statusa .registration-card-heading > p {
+  background: #eaf4fb !important;
+  border-left-color: #287fb5 !important;
 }
-.new-year-countdown__content { position: relative; z-index: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  .new-year-countdown__panel::before {
-    animation: countdown-lights-warm 3.8s ease-in-out infinite alternate;
-  }
-  .new-year-countdown__panel::after {
-    animation: countdown-lights-cool 4.6s ease-in-out infinite alternate;
-  }
-  @keyframes countdown-lights-warm {
-    from { opacity: .55; filter: drop-shadow(0 0 2px rgba(244,213,140,.28)); }
-    to { opacity: .98; filter: drop-shadow(0 0 7px rgba(244,213,140,.72)); }
-  }
-  @keyframes countdown-lights-cool {
-    from { opacity: .58; filter: drop-shadow(0 0 2px rgba(117,195,245,.25)); }
-    to { opacity: .95; filter: drop-shadow(0 0 7px rgba(117,195,245,.65)); }
-  }
+html[data-theme="light"] #provjera-statusa .participant-status-form,
+html[data-theme="light"] #provjera-statusa .participant-status-legend,
+html[data-theme="light"] #provjera-statusa .participant-activity-item,
+html[data-theme="light"] #provjera-statusa .participant-progress,
+html[data-theme="light"] #provjera-statusa .participant-appeal-form {
+  border-color: #d8e1e9 !important;
+  background: #fff !important;
+  box-shadow: 0 5px 18px rgba(25, 48, 68, .06) !important;
 }
-@media (max-width: 640px) {
-  .new-year-countdown__panel::before,
-  .new-year-countdown__panel::after {
-    left: 12px; right: 12px; height: 16px; background-size: 44px 16px;
-  }
+html[data-theme="light"] #provjera-statusa .participant-status-legend .status-legend-heading .section-kicker {
+  color: #fff !important;
 }
-@media (prefers-reduced-motion: reduce) {
-  .new-year-countdown__panel::before,
-  .new-year-countdown__panel::after { animation: none !important; }
+html[data-theme="light"] #provjera-statusa .participant-status-legend {
+  border: 1px solid #d8e1e9 !important;
+}
+html[data-theme="light"] #provjera-statusa .participant-status-legend .status-dot {
+  box-shadow: 0 0 0 3px rgba(20, 40, 60, .08);
+}
+html[data-theme="light"] #provjera-statusa .participant-status-form {
+  background: #f7fafc !important;
+}
+html[data-theme="light"] #provjera-statusa .participant-status-form input:not([type="checkbox"]),
+html[data-theme="light"] #provjera-statusa .participant-appeal-form textarea {
+  color: #111827 !important;
+  background: #fff !important;
+  border-color: #bdcbd8 !important;
+}
+html[data-theme="light"] #provjera-statusa .participant-status-form input::placeholder,
+html[data-theme="light"] #provjera-statusa .participant-appeal-form textarea::placeholder {
+  color: #657386 !important;
+}
+html[data-theme="light"] #provjera-statusa .participant-status-legend .status-legend-heading .section-kicker {
+  background: #287fb5 !important;
+  border-color: #287fb5 !important;
+}
+.site-footer .footer-brand .brand-logo {
+  width: clamp(104px, 9.2vw, 128px) !important;
+  max-height: 128px !important;
+}
+@media (max-width: 760px) {
+  .site-footer .footer-brand .brand-logo { width: 108px !important; max-height: 108px !important; }
 }
