@@ -1833,3 +1833,70 @@ main .form-card { min-width: 0; }
     opacity: 1 !important;
   }
 }
+
+
+/* Mobile refinement: identical rule-card treatment across all three groups. */
+@media (max-width:760px) {
+  #pravila .rules-group .rules-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:11px!important}
+  #pravila .rules-group .rule-card{display:grid!important;grid-template-columns:36px minmax(0,1fr)!important;align-items:start!important;gap:12px!important;width:100%!important;min-width:0!important;padding:15px!important;border:1px solid rgba(165,199,222,.2)!important;border-radius:14px!important;background:linear-gradient(135deg,rgba(8,29,47,.78),rgba(5,20,35,.9))!important;box-sizing:border-box!important}
+  #pravila .rules-group .rule-card>span{display:grid!important;place-items:center!important;width:34px!important;height:34px!important;min-width:34px!important;border:1px solid rgba(225,190,126,.52)!important;border-radius:9px!important;background:rgba(207,163,91,.15)!important;color:#f0d39d!important;font-size:11px!important;font-weight:900!important}
+  #pravila .rules-group .rule-card>div{min-width:0!important}
+  #pravila .rules-group .rule-card h3{margin:1px 0 7px!important;color:#fff!important;font-size:15px!important;line-height:1.4!important}
+  #pravila .rules-group .rule-card p{margin:0!important;color:#c9d9e6!important;font-size:13px!important;line-height:1.72!important}
+}
+
+/* FAQ accordion: clearer hierarchy, elevated cards and comfortable touch targets. */
+#pitanja .faq-list{display:grid!important;gap:12px!important}
+#pitanja .faq-item{overflow:hidden!important;border:1px solid rgba(126,165,194,.28)!important;border-radius:15px!important;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(241,247,252,.98))!important;box-shadow:0 9px 25px rgba(10,35,57,.07)!important;transition:border-color .2s ease,box-shadow .2s ease!important}
+#pitanja .faq-item[open]{border-color:rgba(91,157,198,.62)!important;box-shadow:0 13px 30px rgba(10,48,76,.11)!important}
+#pitanja .faq-item>summary{position:relative!important;display:flex!important;align-items:center!important;min-height:68px!important;padding:16px 58px 16px 19px!important;color:#173b58!important;font-size:15px!important;font-weight:850!important;line-height:1.45!important;text-align:left!important;cursor:pointer!important;list-style:none!important}
+#pitanja .faq-item>summary::-webkit-details-marker{display:none!important}
+#pitanja .faq-item>summary::after{top:50%!important;right:16px!important;transform:translateY(-50%)!important;display:grid!important;place-items:center!important;width:29px!important;height:29px!important;border:1px solid rgba(184,139,69,.38)!important;border-radius:50%!important;background:rgba(184,139,69,.1)!important;color:#936d30!important;font-size:17px!important}
+#pitanja .faq-item>p{margin:0!important;padding:0 19px 19px!important;color:#52677b!important;font-size:14px!important;line-height:1.75!important;text-align:left!important}
+html[data-theme="dark"] #pitanja .faq-item{border-color:rgba(119,160,190,.28)!important;background:linear-gradient(145deg,#18334b,#11283d)!important}
+html[data-theme="dark"] #pitanja .faq-item>summary{color:#f1f7fc!important}
+html[data-theme="dark"] #pitanja .faq-item>p{color:#c4d4e1!important}
+@media(max-width:760px){
+  #pitanja.faq-section{padding-block:48px!important}
+  #pitanja .section-heading{margin-bottom:24px!important}
+  #pitanja .section-heading h2{font-size:clamp(30px,8vw,38px)!important;line-height:1.12!important}
+  #pitanja .section-heading>p{max-width:34ch!important;margin-inline:auto!important;font-size:14px!important;line-height:1.65!important}
+  #pitanja .faq-list{gap:10px!important}
+  #pitanja .faq-item{border-radius:14px!important}
+  #pitanja .faq-item>summary{min-height:66px!important;padding:15px 53px 15px 15px!important;font-size:14px!important;line-height:1.45!important}
+  #pitanja .faq-item>summary::after{right:13px!important;width:27px!important;height:27px!important}
+  #pitanja .faq-item>p{padding:0 15px 17px!important;font-size:13px!important;line-height:1.75!important}
+}
+
+/* Registration is the main participant action: distinct card and clearer form hierarchy. */
+#registracijski-obrazac.registration-card{position:relative!important;isolation:isolate!important;overflow:hidden!important;border:1px solid rgba(102,166,207,.5)!important;border-radius:22px!important;background:radial-gradient(ellipse at 100% 0%,rgba(79,157,205,.16),transparent 38%),linear-gradient(145deg,#fff 0%,#f3f8fc 62%,#edf5fa 100%)!important;box-shadow:0 22px 56px rgba(13,48,75,.13),inset 0 1px 0 rgba(255,255,255,.95)!important}
+#registracijski-obrazac.registration-card::before{content:""!important;position:absolute!important;z-index:-1!important;top:0!important;left:0!important;right:0!important;height:5px!important;background:linear-gradient(90deg,#1d6895,#64b2d8 52%,#d6b36f)!important}
+#registracijski-obrazac .registration-card-heading{margin-bottom:22px!important;padding:5px 0 19px!important;border-bottom:1px solid rgba(84,133,166,.2)!important;text-align:left!important}
+#registracijski-obrazac .registration-card-heading .section-kicker{display:inline-flex!important;width:fit-content!important;margin:0!important;padding:7px 11px!important;border:1px solid rgba(48,123,168,.28)!important;border-radius:7px!important;background:rgba(55,139,188,.1)!important;color:#23658c!important;font-size:10px!important;font-weight:900!important;letter-spacing:.13em!important}
+#registracijski-obrazac .registration-card-heading h2{margin:13px 0 0!important;color:#173b58!important;font-size:clamp(27px,3.3vw,36px)!important;font-weight:900!important;line-height:1.15!important;letter-spacing:-.035em!important}
+#registracijski-obrazac #registration-form,#registracijski-obrazac #registration-form :where(label,span,small,p,legend,.registration-form-status){text-align:left!important}
+#registracijski-obrazac #registration-form input:not([type=checkbox]):not([type=radio]),#registracijski-obrazac #registration-form select,#registracijski-obrazac #registration-form textarea{text-align:left!important}
+@media(max-width:760px){
+  #registracijski-obrazac.registration-card{margin-top:20px!important;padding:23px 16px 19px!important;border-radius:19px!important;box-shadow:0 17px 38px rgba(13,48,75,.14),inset 0 1px 0 rgba(255,255,255,.95)!important}
+  #registracijski-obrazac .registration-card-heading{margin-bottom:19px!important;padding-bottom:17px!important}
+  #registracijski-obrazac .registration-card-heading h2{font-size:clamp(27px,7.2vw,33px)!important;line-height:1.12!important}
+  #registracijski-obrazac #registration-form{padding:15px 13px!important;border:1px solid rgba(96,151,185,.22)!important;border-radius:15px!important;background:rgba(255,255,255,.72)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)!important}
+  #registracijski-obrazac #registration-form .registration-field{margin-bottom:14px!important}
+  #registracijski-obrazac #registration-form .registration-field>span{display:block!important;margin-bottom:7px!important;color:#385b74!important;font-size:10px!important;font-weight:900!important;letter-spacing:.09em!important;line-height:1.45!important}
+  #registracijski-obrazac #registration-form input:not([type=checkbox]):not([type=radio]),#registracijski-obrazac #registration-form select,#registracijski-obrazac #registration-form textarea{min-height:48px!important;border:1px solid #cbdce8!important;border-radius:10px!important;background:#fff!important;color:#18364d!important;font-size:16px!important;text-align:left!important;box-shadow:0 3px 9px rgba(20,57,82,.045)!important}
+  #registracijski-obrazac #registration-form input::placeholder,#registracijski-obrazac #registration-form textarea::placeholder{color:#8496a5!important;text-align:left!important;opacity:1!important}
+  #registracijski-obrazac #registration-form .registration-check,#registracijski-obrazac #registration-form p,#registracijski-obrazac #registration-form small,#registracijski-obrazac #registration-form .registration-form-status{color:#52697c!important;font-size:12px!important;line-height:1.65!important;text-align:left!important}
+  html[data-theme=dark] #registracijski-obrazac.registration-card{border-color:rgba(103,168,207,.4)!important;background:radial-gradient(ellipse at 100% 0%,rgba(79,157,205,.13),transparent 38%),linear-gradient(145deg,#1a344b,#142a3e 68%,#10263a)!important}
+  html[data-theme=dark] #registracijski-obrazac .registration-card-heading h2{color:#f1f7fc!important}
+  html[data-theme=dark] #registracijski-obrazac #registration-form{border-color:rgba(140,183,211,.2)!important;background:rgba(6,22,36,.38)!important}
+  html[data-theme=dark] #registracijski-obrazac #registration-form .registration-field>span{color:#c4d9e8!important}
+  html[data-theme=dark] #registracijski-obrazac #registration-form input:not([type=checkbox]):not([type=radio]),html[data-theme=dark] #registracijski-obrazac #registration-form select,html[data-theme=dark] #registracijski-obrazac #registration-form textarea{border-color:#3b5870!important;background:#10283e!important;color:#f1f7fc!important}
+  html[data-theme=dark] #registracijski-obrazac #registration-form .registration-check,html[data-theme=dark] #registracijski-obrazac #registration-form p,html[data-theme=dark] #registracijski-obrazac #registration-form small{color:#c4d4e1!important}
+}
+
+/* Remove the issue-report bullet list on desktop and mobile. */
+#prijavi-problem .issue-report-points{display:none!important}
+
+/* Keep all explanatory and status text beneath forms left-aligned. */
+main form :where(p,small,.contact-form-status,.registration-form-status,.community-form-status,.form-status){text-align:left!important}
+#kontakt #contact-form-status,#prijavi-problem #issue-report-status,#registracijski-obrazac .registration-form-status,#registracijski-obrazac #registration-form :where(p,small){text-align:left!important}
