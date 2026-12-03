@@ -779,3 +779,19 @@ html[data-theme="light"] .activity-submit-card {
   min-width: 0 !important;
   text-align: center !important;
 }
+
+
+/* Bold the complete activity-proof guidance and submission notes. */
+#dostava-aktivnosti .activity-submit-closed > strong {
+  font-weight: 900 !important;
+}
+#dostava-aktivnosti .activity-proof-guide-heading > p {
+  color: #20364b !important;
+  font-weight: 800 !important;
+  line-height: 1.7 !important;
+}
+#dostava-aktivnosti .activity-proof-points article > span,
+#dostava-aktivnosti .activity-proof-points article strong,
+#dostava-aktivnosti .activity-proof-points article p {
+  font-weight: 900 !important;
+}
