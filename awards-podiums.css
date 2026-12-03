@@ -174,3 +174,136 @@ html[data-theme="dark"] #nagrade .awards-note{border-color:#3b536c;background:rg
 @media(min-width:901px){#nagrade .diploma-card{grid-column:2}}
 @media(max-width:900px){#nagrade .diploma-card{grid-column:1/-1;width:calc(50% - 7px);justify-self:center}}
 @media(max-width:420px){#nagrade .diploma-card{width:calc(50% - 5px)}}
+
+/* Three-place ranking podium: 1st in the center, 2nd left, 3rd right. */
+#nagrade .section-heading h2{max-width:none}
+#nagrade .podium-ranking{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:end!important;
+  gap:clamp(14px,2.3vw,28px)!important;
+  max-width:1040px;
+  margin:0 auto;
+}
+#nagrade .podium-card{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  min-width:0;
+  padding:clamp(12px,1.8vw,20px)!important;
+  border:1px solid rgba(164,185,205,.5)!important;
+  border-radius:20px!important;
+  background:linear-gradient(155deg,#fff 0%,#eef3f8 100%)!important;
+  box-shadow:0 16px 38px rgba(10,31,53,.1),inset 0 1px 0 #fff!important;
+  overflow:hidden;
+}
+#nagrade .podium-first{grid-column:2;grid-row:1;transform:translateY(-15px);z-index:2}
+#nagrade .podium-second{grid-column:1;grid-row:1}
+#nagrade .podium-third{grid-column:3;grid-row:1}
+#nagrade .podium-art{
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  min-width:0;
+  height:clamp(300px,32vw,390px);
+  padding:0 3px;
+}
+#nagrade .podium-first .podium-art{height:clamp(330px,35vw,420px)}
+#nagrade .podium-object{
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  width:100%;
+  min-width:0;
+  height:calc(100% - 58px);
+  padding:0 4px 5px;
+}
+#nagrade .podium-object img{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:270px;
+  object-fit:contain;
+  object-position:center bottom;
+  filter:drop-shadow(0 10px 12px rgba(12,31,51,.2));
+}
+#nagrade .diploma-object img{max-width:250px}
+#nagrade .medal-object img{max-width:260px}
+#nagrade .podium-base{
+  position:relative;
+  display:grid;
+  place-items:center;
+  height:66px;
+  margin:0 1px;
+  border:2px solid #d8b66f;
+  border-top:8px solid #f0d28f;
+  border-radius:10px 10px 18px 18px;
+  background:linear-gradient(100deg,#07182e 0%,#1c4169 48%,#081b32 100%);
+  box-shadow:0 9px 14px rgba(8,24,43,.24),inset 0 2px 6px rgba(255,255,255,.16);
+}
+#nagrade .podium-base::before{
+  content:"";
+  position:absolute;
+  top:-13px;left:3%;right:3%;height:9px;
+  border:1px solid #f8e2ae;
+  border-radius:50%;
+  background:linear-gradient(180deg,#fff2ca,#bd9144);
+}
+#nagrade .podium-rank{
+  color:#f4cf7d;
+  font-family:Georgia,serif;
+  font-size:clamp(38px,4.4vw,55px);
+  font-weight:900;
+  line-height:1;
+  text-shadow:0 3px 0 #78521e,0 5px 8px rgba(0,0,0,.55),0 -1px 1px #fff0c7;
+}
+#nagrade .podium-first .podium-base{height:78px}
+#nagrade .podium-first .podium-rank{font-size:clamp(48px,5vw,64px)}
+#nagrade .award-copy{text-align:center;padding:15px 3px 2px}
+#nagrade .award-copy h3{font-size:clamp(18px,2vw,24px)}
+#nagrade .award-copy p{font-size:11px}
+#nagrade .bib-plate{
+  width:min(100%,260px);
+  margin:0 auto 2px;
+  padding:9px 10px 10px;
+  border:5px solid #dce4eb;
+  border-radius:20px;
+  background:linear-gradient(180deg,#fff,#f2f6fa);
+  box-shadow:0 8px 18px rgba(9,28,50,.24),inset 0 0 0 1px #8197aa;
+  text-align:center;
+}
+#nagrade .bib-head{
+  padding:9px 5px 10px;
+  border-radius:12px 12px 38% 38%;
+  background:linear-gradient(145deg,#0b1e3c,#173b66);
+  color:#fff;
+}
+#nagrade .bib-head span{display:block;width:max-content;margin:0 auto 3px;padding:2px 10px;border-radius:3px;background:#c9182a;color:#fff;font-size:11px;font-weight:900;font-style:italic}
+#nagrade .bib-head strong{display:block;font-size:clamp(11px,1.3vw,15px);font-weight:950;line-height:1.05}
+#nagrade .bib-head em{display:inline-block;margin-top:4px;padding:2px 10px;background:#c9182a;color:#fff;font-size:10px;font-weight:900;font-style:italic}
+#nagrade .bib-number{color:#102b50;font-size:clamp(48px,5.5vw,68px);font-weight:950;letter-spacing:-.07em;line-height:1}
+#nagrade .bib-name{margin-top:3px;color:#142d4c;font-size:clamp(11px,1.3vw,16px);font-weight:950;font-style:italic}
+#nagrade .bib-landscape{margin-top:6px;padding:6px 2px 2px;border-bottom:5px solid #102e53;background:linear-gradient(170deg,transparent 50%,#d8edf8 51%,#2469a4 68%,#0b2850 72%);color:#174c7d;font-size:10px;font-weight:900;letter-spacing:.12em}
+html[data-theme="dark"] #nagrade .podium-card{border-color:#3b536c!important;background:linear-gradient(155deg,#1a3048,#14263a)!important}
+html[data-theme="dark"] #nagrade .podium-card .award-copy h3{color:#f0f5fa}
+html[data-theme="dark"] #nagrade .podium-card .award-copy p{color:#b9c9d8}
+@media(max-width:760px){
+  #nagrade .podium-ranking{grid-template-columns:minmax(0,1fr)!important;gap:16px!important;max-width:430px}
+  #nagrade .podium-first,#nagrade .podium-second,#nagrade .podium-third{grid-column:1;grid-row:auto;transform:none}
+  #nagrade .podium-first{order:1}
+  #nagrade .podium-second{order:2}
+  #nagrade .podium-third{order:3}
+  #nagrade .podium-art,#nagrade .podium-first .podium-art{height:clamp(300px,78vw,370px)}
+  #nagrade .podium-object img{max-width:245px}
+  #nagrade .podium-base{height:62px}
+  #nagrade .podium-first .podium-base{height:70px}
+  #nagrade .podium-rank{font-size:46px}
+  #nagrade .podium-first .podium-rank{font-size:56px}
+}
+@media(max-width:420px){
+  #nagrade .podium-ranking{max-width:340px;gap:13px!important}
+  #nagrade .podium-card{padding:10px 12px 13px!important}
+  #nagrade .podium-art,#nagrade .podium-first .podium-art{height:300px}
+  #nagrade .bib-plate{max-width:225px}
+}
