@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./admin.css?v=20261203-07">
+  <link rel="stylesheet" href="./admin.css?v=20261203-08">
 </head>
 <body>
   <header class="admin-header">
@@ -62,6 +62,25 @@
       </div>
 
       <p class="status-message global-message" id="dashboard-message" role="status" aria-live="polite"></p>
+
+      <nav class="admin-quick-nav" aria-label="Brzi pristup administraciji">
+        <a href="#admin-participants">Registracije <span id="quick-pending-participants">—</span></a>
+        <a href="#admin-work-queue">Operativni zadaci</a>
+        <a href="#admin-public-notices">Javne objave</a>
+        <a href="#admin-clubs">Sportski klubovi</a>
+        <a href="#admin-diplomas">Centar diploma</a>
+        <a href="#admin-advanced-analytics">Napredna analitika</a>
+        <a href="#admin-roles">Administratorske uloge</a>
+        <a href="#admin-quality">Kontrola kvaliteta</a>
+        <a href="#admin-activities">Pregled aktivnosti <span id="quick-pending-activities">—</span></a>
+        <a href="#admin-messages">Poruke / problemi <span id="quick-new-messages">—</span></a>
+        <a href="#admin-notifications">Obavijesti</a>
+        <a href="#admin-system-health">Stanje sistema</a>
+        <a href="#admin-security">Sigurnost</a>
+        <a href="#admin-checklist">Kontrolna lista</a>
+        <a href="#admin-audit">Historija radnji</a>
+        <a href="#admin-operations-centre">Napredne operacije</a>
+      </nav>
 
       <div class="stats-grid" aria-label="Sažetak događaja">
         <article class="stat-card"><span>UKUPNO AKTIVNOSTI</span><strong id="stat-total-activities">—</strong><small>Sve zaprimljene aktivnosti</small></article>
@@ -165,24 +184,7 @@
       </section>
       <section class="panel data-panel" id="admin-advanced-analytics"><div class="section-heading"><div><p class="eyebrow">NAPREDNA ANALITIKA</p><h2>Države i najbolji rezultati</h2></div><button class="button button-quiet" id="advanced-analytics-refresh" type="button">Osvježi analitiku</button></div><div class="advanced-analytics-grid"><div><h3>Top 10 učesnika po kilometrima</h3><div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Učesnik</th><th>Kod</th><th>Odobreni km</th><th>Aktivnosti</th></tr></thead><tbody id="analytics-top-finishers"><tr><td colspan="4" class="empty-cell">Učitavanje…</td></tr></tbody></table></div></div><div><h3>Rezultati po državama</h3><div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Država</th><th>Učesnici</th><th>Odobreni km</th></tr></thead><tbody id="analytics-countries"><tr><td colspan="3" class="empty-cell">Učitavanje…</td></tr></tbody></table></div></div></div></section>
 
-      <nav class="admin-quick-nav" aria-label="Brzi pristup administraciji">
-        <a href="#admin-participants">Registracije <span id="quick-pending-participants">—</span></a>
-        <a href="#admin-work-queue">Operativni zadaci</a>
-        <a href="#admin-public-notices">Javne objave</a>
-        <a href="#admin-clubs">Sportski klubovi</a>
-        <a href="#admin-diplomas">Centar diploma</a>
-        <a href="#admin-advanced-analytics">Napredna analitika</a>
-        <a href="#admin-roles">Administratorske uloge</a>
-        <a href="#admin-quality">Kontrola kvaliteta</a>
-        <a href="#admin-activities">Pregled aktivnosti <span id="quick-pending-activities">—</span></a>
-        <a href="#admin-messages">Poruke / problemi <span id="quick-new-messages">—</span></a>
-        <a href="#admin-notifications">Obavijesti</a>
-        <a href="#admin-system-health">Stanje sistema</a>
-        <a href="#admin-security">Sigurnost</a>
-        <a href="#admin-checklist">Kontrolna lista</a>
-        <a href="#admin-audit">Historija radnji</a>
-        <a href="#admin-operations-centre">Napredne operacije</a>
-      </nav>
+
       <aside class="admin-registration-note" aria-label="Način prijave učesnika">
         <span class="admin-registration-note__icon" aria-hidden="true">i</span>
         <div>
@@ -411,6 +413,7 @@
   </main>
   <footer class="admin-footer">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</footer>
   <script type="module" src="./admin.js?v=20261202-31"></script>
+  <script type="module" src="./admin-layout.js?v=20261203-01"></script>
   <script type="module" src="./community-admin.js?v=20261202-02"></script>
   <script type="module" src="./community-goal-admin.js?v=20261202-01"></script>
   <script type="module" src="./admin-operations.js?v=20261202-01"></script>
