@@ -106,3 +106,26 @@ html.a11y-low-saturation :where(.site-header, #glavni-sadrzaj, .site-footer, .pu
 @media (prefers-reduced-motion: reduce) {
   .a11y-reading-guide-overlay { transition: none !important; }
 }
+
+
+/* Final layout refinements for the accessibility launcher and its panel. */
+.a11y-widget summary {
+  gap: 8px;
+  white-space: nowrap;
+}
+.a11y-panel-content {
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+}
+.a11y-panel-content button {
+  touch-action: manipulation;
+}
+@media (max-width: 640px) {
+  .a11y-widget summary {
+    box-shadow: 0 6px 22px rgba(5,18,36,.25);
+  }
+  .a11y-panel-content {
+    left: auto;
+    box-sizing: border-box;
+  }
+}
