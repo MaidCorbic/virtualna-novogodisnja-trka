@@ -857,3 +857,67 @@ html[data-theme="light"] .activity-submit-card {
   transform: translateX(-50%) !important;
   text-align: center !important;
 }
+
+
+
+/* Tuzla air quality: integrated beside temperature without adding another header column. */
+.site-meta-bar .site-meta-weather {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: nowrap !important;
+  gap: clamp(8px, 1vw, 14px) !important;
+  min-width: 0 !important;
+}
+.site-meta-bar .site-meta-weather-current,
+.site-meta-bar .site-meta-air {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  white-space: nowrap;
+}
+.site-meta-bar .site-meta-air {
+  padding-left: clamp(8px, 1vw, 13px);
+  border-left: 1px solid rgba(120, 145, 168, .3);
+  color: #54718a;
+  font-size: .92em;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.site-meta-bar .site-meta-air[data-level="good"] { color: #21845c; }
+.site-meta-bar .site-meta-air[data-level="fair"] { color: #63833d; }
+.site-meta-bar .site-meta-air[data-level="moderate"] { color: #a07825; }
+.site-meta-bar .site-meta-air[data-level="poor"],
+.site-meta-bar .site-meta-air[data-level="very-poor"],
+.site-meta-bar .site-meta-air[data-level="extreme"] { color: #b64d43; }
+html[data-theme="dark"] .site-meta-bar .site-meta-air { color: #b6c9d9; border-left-color: rgba(180,205,225,.25); }
+html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="good"] { color: #75d6a9; }
+html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="fair"] { color: #b9d78b; }
+html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="moderate"] { color: #e4c16e; }
+html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="poor"],
+html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="very-poor"],
+html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="extreme"] { color: #ff9a8d; }
+@media (min-width: 601px) and (max-width: 980px) {
+  .site-meta-bar .site-meta-weather { gap: 6px !important; }
+  .site-meta-bar .site-meta-air { padding-left: 6px; font-size: .88em; }
+}
+@media (max-width: 760px) {
+  .site-meta-bar .site-meta-weather {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    white-space: nowrap !important;
+    line-height: 1.2 !important;
+  }
+  .site-meta-bar .site-meta-air {
+    padding-left: 0;
+    border-left: 0;
+    font-size: .9em;
+    line-height: 1.15;
+  }
+}
+@media (max-width: 360px) {
+  .site-meta-bar .site-meta-weather { gap: 2px !important; }
+  .site-meta-bar .site-meta-air { font-size: 7px; }
+}
