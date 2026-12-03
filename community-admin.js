@@ -93,8 +93,8 @@ async function loadVolunteers(){
     const notes=el("div","community-admin-notes");notes.append(el("p","",item.availability||"Dostupnost nije navedena"),el("small","",item.experience||"Bez prethodno navedenog iskustva"));tr.append(el("td",""));tr.cells[2].append(notes);
     const statusCell=el("td"),select=el("select","community-admin-status");
     for(const [value,label] of Object.entries(statusLabels)){const option=el("option","",label);option.value=value;select.append(option);}select.value=item.status;
-    const note=el("textarea","community-admin-note");note.maxLength=1000;note.rows=2;note.placeholder="Interna napomena";note.value=item.admin_note||"";
-    statusCell.append(select,note);tr.append(statusCell);
+    const note=el("textarea","community-admin-note");note.maxLength=1000;note.rows=2;note.placeholder="Upiši internu napomenu ili ostavi prazno…";note.setAttribute("aria-label","Interna napomena za "+item.full_name);note.value=item.admin_note||"";
+    select.setAttribute("aria-label","Status prijave za "+item.full_name);const noteClear=el("button","button button-quiet community-admin-note-clear","Obriši napomenu");noteClear.type="button";noteClear.addEventListener("click",()=>{note.value="";note.focus();});statusCell.append(select,note,noteClear);tr.append(statusCell);
     const save=el("button","button button-primary","Sačuvaj");save.type="button";save.addEventListener("click",async()=>{
       save.disabled=true;
       const {data:userData}=await raceSupabase.auth.getUser();
