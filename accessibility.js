@@ -10,13 +10,30 @@
     spacing: 'a11y-text-spacing',
     font: 'a11y-readable-font',
     focus: 'a11y-keyboard-focus',
-    align: 'a11y-left-align'
+    align: 'a11y-left-align',
+    'extra-text': 'a11y-extra-large-text',
+    headings: 'a11y-highlight-headings',
+    saturation: 'a11y-low-saturation',
+    'reading-guide': 'a11y-reading-guide'
   };
   const buttons = [...panel.querySelectorAll('[data-a11y]')];
+  let readingGuide = null;
+  const setReadingGuide = enabled => {
+    if (enabled && !readingGuide) {
+      readingGuide = document.createElement('div');
+      readingGuide.className = 'a11y-reading-guide-overlay';
+      readingGuide.setAttribute('aria-hidden', 'true');
+      document.body.append(readingGuide);
+    } else if (!enabled && readingGuide) {
+      readingGuide.remove();
+      readingGuide = null;
+    }
+  };
   const apply = (key, enabled) => {
     root.classList.toggle(keys[key], enabled);
     const button = panel.querySelector('[data-a11y="' + key + '"]');
     if (button) button.setAttribute('aria-pressed', String(enabled));
+    if (key === 'reading-guide') setReadingGuide(enabled);
   };
   try {
     Object.keys(keys).forEach(key => apply(key, localStorage.getItem('vnt-a11y-' + key) === '1'));
@@ -38,6 +55,12 @@
       try { localStorage.setItem('vnt-a11y-' + key, enabled ? '1' : '0'); } catch (_) {}
     });
   });
+  const navOpenButton = document.getElementById('nav-a11y-open');
+  navOpenButton?.addEventListener('click', () => {
+    panel.open = true;
+    panel.querySelector('summary')?.focus();
+  });
+
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && panel.open) {
       panel.open = false;
