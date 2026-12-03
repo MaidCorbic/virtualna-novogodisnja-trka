@@ -932,3 +932,10 @@ html[data-theme="dark"] .site-meta-bar .site-meta-air[data-level="extreme"] { co
     border-left: 0 !important;
   }
 }
+
+
+/* Align the air-quality label to the text baseline of the temperature. */
+@media (min-width: 761px) {
+  .site-meta-bar .site-meta-weather { align-items: baseline !important; }
+  .site-meta-bar .site-meta-air { align-self: baseline !important; line-height: inherit !important; }
+}
