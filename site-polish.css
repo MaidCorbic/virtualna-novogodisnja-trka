@@ -1429,3 +1429,7 @@ html[data-theme="dark"] #rokovi .date-explainer strong { color: #f0d49a !importa
     text-align: center !important;
   }
 }
+
+#kontakt .contact-form-top > span {
+  display: none !important;
+}
