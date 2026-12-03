@@ -1500,73 +1500,6 @@ html[data-theme="dark"] #pitanja .section-heading.centered::before {
   }
 }
 
-/* Three participant shortcuts stay in one row on phones; hide the horizontal scrollbar. */
-@media (max-width: 760px) {
-  #prijava .participant-quick-nav {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    align-items: stretch !important;
-    gap: 9px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    overflow: hidden !important;
-    padding: 2px 0 5px !important;
-    margin-inline: 0 !important;
-    scroll-snap-type: none !important;
-    scrollbar-width: none !important;
-    -ms-overflow-style: none !important;
-  }
-  #prijava .participant-quick-nav::-webkit-scrollbar {
-    display: none !important;
-    width: 0 !important;
-    height: 0 !important;
-  }
-  #prijava .participant-action {
-    display: flex !important;
-    flex: initial !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    justify-content: flex-start !important;
-    min-width: 0 !important;
-    width: 100% !important;
-    min-height: 178px !important;
-    padding: 12px 9px 11px !important;
-    gap: 8px !important;
-    border-radius: 13px !important;
-    scroll-snap-align: unset !important;
-    overflow-wrap: anywhere !important;
-  }
-  #prijava .participant-action-number {
-    font-size: clamp(7px, 2vw, 8px) !important;
-    line-height: 1.35 !important;
-    letter-spacing: .045em !important;
-  }
-  #prijava .participant-action > strong {
-    font-size: clamp(11px, 3.1vw, 13px) !important;
-    line-height: 1.2 !important;
-    overflow-wrap: normal !important;
-  }
-  #prijava .participant-action-description {
-    font-size: clamp(9px, 2.5vw, 10px) !important;
-    line-height: 1.45 !important;
-  }
-  #prijava .participant-action-cta {
-    margin-top: auto !important;
-    align-self: stretch !important;
-    justify-content: center !important;
-    min-height: 28px !important;
-    padding: 5px 4px !important;
-    font-size: clamp(8px, 2.2vw, 9px) !important;
-    line-height: 1.2 !important;
-    white-space: normal !important;
-    text-align: center !important;
-  }
-}
-@media (max-width: 360px) {
-  #prijava .participant-quick-nav { gap: 7px !important; }
-  #prijava .participant-action { padding-inline: 7px !important; min-height: 184px !important; }
-}
-
 /* Accessibility control: keep the floating launcher clear of page content on all screens. */
 .a11y-widget {
   right: max(12px, calc((100vw - 1440px) / 2)) !important;
@@ -1632,31 +1565,6 @@ html[data-theme="dark"] #pitanja .section-heading.centered::before {
   visibility: visible !important;
   opacity: 1 !important;
 }
-
-/* Stronger mobile grid reset against the earlier horizontally scrolling card rail. */
-@media (max-width: 760px) {
-  #prijava .participant-shortcuts .participant-quick-nav {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 10px !important;
-    overflow-x: hidden !important;
-    overflow-y: visible !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    padding-bottom: 5px !important;
-    scrollbar-width: none !important;
-    -ms-overflow-style: none !important;
-  }
-  #prijava .participant-shortcuts .participant-quick-nav::-webkit-scrollbar {
-    display: none !important;
-  }
-  #prijava .participant-shortcuts .participant-action {
-    min-width: 0 !important;
-    width: 100% !important;
-    flex: none !important;
-  }
-}
-
 
 /* Global form readability: align field copy and controls to the left. */
 main form,
@@ -1840,5 +1748,88 @@ main .form-card { min-width: 0; }
   }
   #kontakt .contact-social-links {
     justify-content: flex-start !important;
+  }
+}
+
+
+/* Consolidated phone layout: readable participant actions and left-aligned form hints.
+   Supersedes the former three-column shortcut rules removed above. */
+@media (max-width: 760px) {
+  #prijava .participant-shortcuts,
+  #prijava .participant-zone-heading,
+  #prijava .participant-quick-nav {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #prijava .participant-quick-nav {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  #prijava .participant-action {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: start !important;
+    justify-items: start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 17px 16px !important;
+    gap: 8px !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+  }
+  #prijava .participant-action-number {
+    width: 100% !important;
+    font-size: 10px !important;
+    line-height: 1.45 !important;
+    letter-spacing: .08em !important;
+    text-align: left !important;
+  }
+  #prijava .participant-action > strong {
+    width: 100% !important;
+    font-size: clamp(16px, 4.4vw, 18px) !important;
+    line-height: 1.35 !important;
+    overflow-wrap: break-word !important;
+    text-align: left !important;
+  }
+  #prijava .participant-action-description {
+    width: 100% !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    overflow-wrap: break-word !important;
+    text-align: left !important;
+  }
+  #prijava .participant-action-cta {
+    justify-self: start !important;
+    align-self: auto !important;
+    min-height: 38px !important;
+    margin-top: 4px !important;
+    padding: 8px 13px !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+    text-align: center !important;
+    white-space: normal !important;
+  }
+
+  /* Contact and participant-support placeholders start at the field's left edge. */
+  #kontakt #contact-form input:not([type="checkbox"]):not([type="radio"]),
+  #kontakt #contact-form textarea,
+  #prijavi-problem #issue-report-form input:not([type="checkbox"]):not([type="radio"]),
+  #prijavi-problem #issue-report-form textarea {
+    text-align: left !important;
+    padding-inline: 13px !important;
+  }
+  #kontakt #contact-form input::placeholder,
+  #kontakt #contact-form textarea::placeholder,
+  #prijavi-problem #issue-report-form input::placeholder,
+  #prijavi-problem #issue-report-form textarea::placeholder {
+    text-align: left !important;
+    text-indent: 0 !important;
+    opacity: 1 !important;
   }
 }
