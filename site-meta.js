@@ -6,6 +6,8 @@
   const dateLabel = document.getElementById("tuzla-date");
   const eventStatus = document.getElementById("event-status");
   const weather = document.getElementById("tuzla-weather");
+  const weatherCurrent = weather?.querySelector(".site-meta-weather-current");
+  const airQuality = document.getElementById("tuzla-air-quality");
 
   // Always use Tuzla's local time, independent of the visitor's device timezone.
   const timeFormatter = new Intl.DateTimeFormat("bs-BA", {
@@ -139,10 +141,44 @@
       const current = data.current;
       if (!current || !Number.isFinite(current.temperature_2m)) throw new Error("Weather data unavailable");
       const temperature = Math.round(current.temperature_2m);
-      weather.textContent = "Tuzla · " + temperature + " °C";
+      if (weatherCurrent) weatherCurrent.textContent = "Tuzla · " + temperature + " °C";
       weather.setAttribute("aria-label", "Trenutna temperatura u Tuzli: " + temperature + " stepeni Celzijusa");
     } catch (error) {
-      weather.textContent = "Tuzla · vrijeme nedostupno";
+      if (weatherCurrent) weatherCurrent.textContent = "Tuzla · vrijeme nedostupno";
+    }
+  };
+
+
+  // European Air Quality Index for Tuzla, refreshed independently of the weather feed.
+  const airEndpoint = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=44.5384&longitude=18.6671&current=european_aqi&timezone=Europe%2FSarajevo";
+  const airLabels = {
+    bs: ["dobar", "prihvatljiv", "umjeren", "loš", "vrlo loš", "izuzetno loš"],
+    en: ["good", "fair", "moderate", "poor", "very poor", "extremely poor"],
+    de: ["gut", "mäßig", "mittel", "schlecht", "sehr schlecht", "extrem schlecht"]
+  };
+  const loadAirQuality = async () => {
+    if (!airQuality) return;
+    try {
+      const response = await fetch(airEndpoint);
+      if (!response.ok) throw new Error("Air-quality request failed");
+      const data = await response.json();
+      const value = data.current?.european_aqi;
+      if (!Number.isFinite(value)) throw new Error("Air-quality data unavailable");
+      const index = value <= 20 ? 0 : value <= 40 ? 1 : value <= 60 ? 2 : value <= 80 ? 3 : value <= 100 ? 4 : 5;
+      const language = document.documentElement.lang || "bs";
+      const labels = airLabels[language] || airLabels.bs;
+      const label = labels[index];
+      const rounded = Math.round(value);
+      airQuality.textContent = "Zrak · " + rounded + " · " + label;
+      if (language === "en") airQuality.textContent = "Air · " + rounded + " · " + label;
+      if (language === "de") airQuality.textContent = "Luft · " + rounded + " · " + label;
+      airQuality.dataset.level = ["good", "fair", "moderate", "poor", "very-poor", "extreme"][index];
+      airQuality.title = "Evropski indeks kvaliteta zraka (EAQI): " + rounded + " — " + label;
+      airQuality.setAttribute("aria-label", "Kvalitet zraka u Tuzli, evropski indeks: " + rounded + ", " + label);
+    } catch (error) {
+      airQuality.textContent = "Zrak · nedostupno";
+      airQuality.dataset.level = "unavailable";
+      airQuality.title = "Podatak o kvalitetu zraka trenutno nije dostupan";
     }
   };
 
@@ -156,9 +192,12 @@
       weatherTimer = null;
     } else {
       loadWeather();
+      loadAirQuality();
       startWeatherRefresh();
     }
   });
   loadWeather();
+  loadAirQuality();
   startWeatherRefresh();
+  window.addEventListener("race-language-change", loadAirQuality);
 })();
