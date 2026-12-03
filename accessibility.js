@@ -7,7 +7,10 @@
     contrast: 'a11y-high-contrast',
     links: 'a11y-underline-links',
     motion: 'a11y-reduce-motion',
-    spacing: 'a11y-text-spacing'
+    spacing: 'a11y-text-spacing',
+    font: 'a11y-readable-font',
+    focus: 'a11y-keyboard-focus',
+    align: 'a11y-left-align'
   };
   const buttons = [...panel.querySelectorAll('[data-a11y]')];
   const apply = (key, enabled) => {
