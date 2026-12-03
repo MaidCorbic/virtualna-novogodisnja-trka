@@ -61,7 +61,7 @@
   <link rel="stylesheet" href="./mobile-menu.css?v=20261202-06">
   <link rel="stylesheet" href="./desktop-layout.css?v=20261202-15">
   <link rel="stylesheet" href="./homepage-enhancements.css?v=20261203-10">
-  <link rel="stylesheet" href="./site-polish.css?v=20261203-27">
+  <link rel="stylesheet" href="./site-polish.css?v=20261203-27">\n  <link rel="stylesheet" href="./awards-podiums.css?v=20261203-01">
 </head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -511,30 +511,65 @@
     <div class="winter-section-end" aria-hidden="true"></div></section>
 
     
-<section class="awards-section section" id="nagrade">
-      <div class="wrap">
-        <div class="section-heading centered">
-          <div class="section-kicker">TVOJ USPJEH · TVOJA PRIZNANJA</div>
-          <h2>Svaki završeni izazov zaslužuje priznanje.</h2>
-          <p>Nakon potvrde najmanje 4 km, dobijaš dva digitalna priznanja: medalju kao simbol istrajnosti i personalizovanu diplomu kao uspomenu na tvoj cilj.</p>
+<section class="awards-section section" id="nagrade" aria-labelledby="awards-title">
+  <div class="wrap">
+    <div class="section-heading centered">
+      <div class="section-kicker">TVOJ USPJEH · TVOJA PRIZNANJA</div>
+      <h2 id="awards-title">Svaki završeni izazov zaslužuje priznanje.</h2>
+      <p>Nakon potvrde najmanje 4 km, dobijaš digitalnu medalju i personalizovanu diplomu. Startni brojevi 001, 002 i 003 predstavljaju vizuelni prikaz trkačkog identiteta i postolja.</p>
+    </div>
+    <div class="awards-grid">
+      <article class="award-card medal-card">
+        <div class="award-art medal-art" role="img" aria-label="Digitalna medalja Virtualne novogodišnje trke postavljena na dekorativno postolje">
+          <img src="./assets/medalja-stvarna.webp?v=20261130-06" alt="Medalja Virtualne novogodišnje trke u Tuzli" loading="lazy" decoding="async">
         </div>
-        <div class="awards-grid">
-          <article class="award-card medal-card">
-            <div class="award-art medal-art" role="img" aria-label="Prikaz digitalne medalje Virtualne novogodišnje trke u Tuzli">
-              <img src="./assets/medalja-stvarna.webp?v=20261130-06" alt="Digitalna medalja Virtualne novogodišnje trke u Tuzli" loading="lazy" decoding="async">
-            </div>
-            <div class="award-copy"><span class="award-label">01 · FINIŠERSKO PRIZNANJE</span><h3>Digitalna medalja</h3><p>Digitalna uspomena na završeni izazov. Dodjeljuje se nakon provjere dostavljenih aktivnosti.</p></div>
-          </article>
-          <article class="award-card diploma-card">
-            <div class="award-art diploma-art" role="img" aria-label="Prikaz digitalne diplome Virtualne novogodišnje trke u Tuzli">
-              <img src="./assets/diploma-stvarna.webp?v=20261130-06" alt="Digitalna diploma Virtualne novogodišnje trke u Tuzli" loading="lazy" decoding="async">
-            </div>
-            <div class="award-copy"><span class="award-label">02 · LIČNA USPOMENA</span><h3>Personalizovana diploma</h3><p>Diploma s imenom učesnika kao potvrda uspješno završenog novogodišnjeg izazova.</p></div>
-          </article>
+        <div class="award-copy"><span class="award-label">FINIŠERSKO PRIZNANJE</span><h3>Digitalna medalja</h3><p>Simbol istrajnosti i uspješno završenog izazova.</p></div>
+      </article>
+      <article class="award-card bib-card bib-card-first">
+        <div class="award-art bib-art" role="img" aria-label="Startni broj 001 na prvom mjestu postolja">
+          <div class="bib-plate">
+            <div class="bib-head"><span>Virtualna</span><strong>NOVOGODIŠNJA TRKA</strong><em>U TUZLI</em></div>
+            <div class="bib-number">001</div><div class="bib-name">IME PREZIME</div>
+            <div class="bib-landscape"><svg viewBox="0 0 64 42" aria-hidden="true"><path d="M2 38V23h8v15M13 38V12h10v26M26 38V19h9v19M38 38V8h8v30M49 38V24h12v14" fill="currentColor"/><path d="M3 39h58" stroke="#d8edf8" stroke-width="2"/></svg><span>❄</span></div>
+          </div>
+          <div class="bib-podium">1</div>
         </div>
-        <div class="award-process" aria-label="Šest koraka do digitalnih priznanja"><div><span>01</span><strong>Prijavi se na virtualni izazov</strong></div><div><span>02</span><strong>Ostvari najmanje 4 km</strong></div><div><span>03</span><strong>Pošalji dokaz aktivnosti</strong></div><div><span>04</span><strong>Prati status svojih aktivnosti</strong></div><div><span>05</span><strong>Sačekaj potvrdu organizatora</strong></div><div><span>06</span><strong>Preuzmi medalju i diplomu</strong></div></div><p class="awards-note">Oba priznanja dobijaš u digitalnom obliku nakon provjere aktivnosti. Fizička medalja i štampana diploma nisu uključene.</p>
-      </div>
-    <div class="winter-section-end" aria-hidden="true"></div></section>
+        <div class="award-copy"><span class="award-label">STARTNI BROJ · PRVO MJESTO</span><h3>Broj 001</h3><p>Prvi primjer personalizovanog startnog broja.</p></div>
+      </article>
+      <article class="award-card bib-card bib-card-second">
+        <div class="award-art bib-art" role="img" aria-label="Startni broj 002 na drugom mjestu postolja">
+          <div class="bib-plate">
+            <div class="bib-head"><span>Virtualna</span><strong>NOVOGODIŠNJA TRKA</strong><em>U TUZLI</em></div>
+            <div class="bib-number">002</div><div class="bib-name">IME PREZIME</div>
+            <div class="bib-landscape"><svg viewBox="0 0 64 42" aria-hidden="true"><path d="M2 38V23h8v15M13 38V12h10v26M26 38V19h9v19M38 38V8h8v30M49 38V24h12v14" fill="currentColor"/><path d="M3 39h58" stroke="#d8edf8" stroke-width="2"/></svg><span>❄</span></div>
+          </div>
+          <div class="bib-podium">2</div>
+        </div>
+        <div class="award-copy"><span class="award-label">STARTNI BROJ · DRUGO MJESTO</span><h3>Broj 002</h3><p>Drugi primjer personalizovanog startnog broja.</p></div>
+      </article>
+      <article class="award-card bib-card bib-card-third">
+        <div class="award-art bib-art" role="img" aria-label="Startni broj 003 na trećem mjestu postolja">
+          <div class="bib-plate">
+            <div class="bib-head"><span>Virtualna</span><strong>NOVOGODIŠNJA TRKA</strong><em>U TUZLI</em></div>
+            <div class="bib-number">003</div><div class="bib-name">IME PREZIME</div>
+            <div class="bib-landscape"><svg viewBox="0 0 64 42" aria-hidden="true"><path d="M2 38V23h8v15M13 38V12h10v26M26 38V19h9v19M38 38V8h8v30M49 38V24h12v14" fill="currentColor"/><path d="M3 39h58" stroke="#d8edf8" stroke-width="2"/></svg><span>❄</span></div>
+          </div>
+          <div class="bib-podium">3</div>
+        </div>
+        <div class="award-copy"><span class="award-label">STARTNI BROJ · TREĆE MJESTO</span><h3>Broj 003</h3><p>Treći primjer personalizovanog startnog broja.</p></div>
+      </article>
+      <article class="award-card diploma-card">
+        <div class="award-art diploma-art" role="img" aria-label="Personalizovana digitalna diploma na dekorativnom postolju">
+          <img src="./assets/diploma-stvarna.webp?v=20261130-06" alt="Diploma za uspješno završen izazov" loading="lazy" decoding="async">
+        </div>
+        <div class="award-copy"><span class="award-label">LIČNA USPOMENA</span><h3>Personalizovana diploma</h3><p>Digitalna potvrda uspješno završenog novogodišnjeg izazova.</p></div>
+      </article>
+    </div>
+    <div class="award-process" aria-label="Šest koraka do digitalnih priznanja"><div><span>01</span><strong>Prijavi se na virtualni izazov</strong></div><div><span>02</span><strong>Ostvari najmanje 4 km</strong></div><div><span>03</span><strong>Pošalji dokaz aktivnosti</strong></div><div><span>04</span><strong>Prati status svojih aktivnosti</strong></div><div><span>05</span><strong>Sačekaj potvrdu organizatora</strong></div><div><span>06</span><strong>Preuzmi medalju i diplomu</strong></div></div>
+    <p class="awards-note">Medalja i diploma dodjeljuju se digitalno nakon provjere aktivnosti. Postolja i startni brojevi na ovoj stranici služe kao dekorativni prikaz; fizička medalja i štampana diploma nisu uključene.</p>
+  </div>
+  <div class="winter-section-end" aria-hidden="true"></div>
+</section>
 
     
     <section class="event-results-section section" id="rezultati" aria-labelledby="event-results-title">
