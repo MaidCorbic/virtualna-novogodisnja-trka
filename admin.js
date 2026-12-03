@@ -266,7 +266,7 @@ async function openParticipantDetails(participant) {
   const {data:itemsData,error:itemsError}=await fetchAllRows(()=>raceSupabase.from("activity_submissions").select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,reviewed_at,created_at").eq("participant_id",participant.id).order("activity_date",{ascending:false}));
   if(itemsError){setMessage(dashboardMessage,"Historija aktivnosti nije učitana: "+itemsError.message,"error");return;}
   const items=itemsData||[];
-  const km=items.filter(item=>item.review_status==="approved"&&String(item.activity_date)>=EVENT_START_DATE&&String(item.activity_date)<=EVENT_END_DATE).reduce((sum,item)=>sum+Number(item.distance_km||0),0);
+  const participantDeadline=participantActivityDeadline(participant);\n  const km=items.filter(item=>item.review_status==="approved"&&String(item.activity_date)>=EVENT_START_DATE&&String(item.activity_date)<=participantDeadline).reduce((sum,item)=>sum+Number(item.distance_km||0),0);
   const profile=element("div","participant-profile-grid");
   const fields=[["Učesnički kod",participant.participant_code],["E-mail",participant.email],["Status prijave",labels[participant.registration_status]||participant.registration_status],
     ["Lokacija",[participant.city,participant.country].filter(Boolean).join(", ")||"Nije navedena"],["Dob",participant.age?participant.age+" godina":"Nije navedena"],
@@ -519,7 +519,7 @@ async function loadParticipantsPage(){
 }
 async function buildActivitiesQuery({withCount=false}={}){
  const status=$("#activity-filter")?.value||"all",type=$("#activity-type-filter")?.value||"all",assigned=$("#activity-assignment-filter")?.value||"all",from=$("#activity-date-from")?.value||"",to=$("#activity-date-to")?.value||"",term=safeFilterText($("#activity-search")?.value);
- let q=raceSupabase.from("activity_submissions").select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,reviewed_at,created_at,assigned_to,moderation_checklist,moderation_checklist_by,moderation_checklist_at,assigned_at,evidence_review_status,evidence_review_note,evidence_reviewed_at,evidence_fingerprint,participants!activity_submissions_participant_id_fkey(full_name,participant_code,country,city,club_name)",{count:withCount?"exact":undefined});
+ let q=raceSupabase.from("activity_submissions").select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,reviewed_at,created_at,assigned_to,moderation_checklist,moderation_checklist_by,moderation_checklist_at,assigned_at,evidence_review_status,evidence_review_note,evidence_reviewed_at,evidence_fingerprint,participants!activity_submissions_participant_id_fkey(full_name,participant_code,country,city,club_name,created_at)",{count:withCount?"exact":undefined});
  if(status!=="all")q=q.eq("review_status",status);if(type!=="all")q=q.eq("activity_type",type);if(assigned==="mine")q=q.eq("assigned_to",currentUser.id);else if(assigned==="unassigned")q=q.is("assigned_to",null);else if(assigned==="assigned")q=q.not("assigned_to","is",null);if(from)q=q.gte("activity_date",from);if(to)q=q.lte("activity_date",to);
  if(term){const {data:matched,error}=await raceSupabase.from("participants").select("id").or(["full_name","participant_code"].map(k=>k+".ilike.%"+term+"%").join(",")).limit(1000);if(error)throw error;const ids=(matched||[]).map(x=>x.id);const ors=["participant_note.ilike.%"+term+"%","activity_type.ilike.%"+term+"%"];const matchingTypes=Object.entries(activityLabels).filter(([,label])=>label.toLocaleLowerCase("bs").includes(term.toLocaleLowerCase("bs"))).map(([key])=>key);if(matchingTypes.length)ors.push("activity_type.in.("+matchingTypes.join(",")+")");if(ids.length)ors.push("participant_id.in.("+ids.join(",")+")");q=q.or(ors.join(","));}
  // Wrap the PostgREST builder: async functions otherwise assimilate its thenable and return query data instead of the builder.
@@ -560,6 +560,10 @@ async function loadDashboardSummary(){
 
 
 const EVENT_START_DATE="2026-12-15", EVENT_END_DATE="2027-01-03";
+function participantActivityDeadline(participant) {
+ const registeredOn=String(participant?.created_at||"").slice(0,10);
+ return registeredOn>="2027-01-04"?"2027-01-15":EVENT_END_DATE;
+}
 let clubCenterRows=[], diplomaCenterRows=[], qualityCenterRows=[];
 let qualityPage=0,qualityTotal=0;
 const QUALITY_PAGE_SIZE=100;
@@ -603,7 +607,7 @@ async function loadDiplomaCenter(){
 async function loadQualityCenter(){
  const section=$("#admin-quality"),body=$("#quality-center-body");if(!body)return;if(!adminCan("activities.read")){if(section)section.hidden=true;return;}if(section)section.hidden=false;
  const query=raceSupabase.from("activity_submissions")
-  .select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,review_status,participants!activity_submissions_participant_id_fkey(full_name,participant_code)",{count:"exact"})
+  .select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,review_status,participants!activity_submissions_participant_id_fkey(full_name,participant_code,created_at)",{count:"exact"})
   .order("activity_date",{ascending:false}).order("id",{ascending:false});
  const {data,error,count}=await withOffsetLimit(query,qualityPage*QUALITY_PAGE_SIZE,QUALITY_PAGE_SIZE);
  if(error)throw error;
@@ -614,7 +618,7 @@ async function loadQualityCenter(){
  const flags=[];
  for(const x of rows){const p=Array.isArray(x.participants)?x.participants[0]:x.participants||{},warnings=[];
   if(!(x.proof_object_path||x.photo_object_path))warnings.push("Nedostaje dokaz");
-  if(String(x.activity_date)<EVENT_START_DATE||String(x.activity_date)>EVENT_END_DATE)warnings.push("Datum izvan perioda");
+  if(String(x.activity_date)<EVENT_START_DATE||String(x.activity_date)>participantActivityDeadline(p))warnings.push("Datum izvan roka učesnika");
   if(Number(x.distance_km)>50)warnings.push("Neuobičajeno velika distanca (>50 km)");
   if(duplicateIds.has(x.id))warnings.push("Mogući duplikat istog dana");
   if(warnings.length)flags.push({id:x.id,person:p.full_name||"Nepoznat učesnik",code:p.participant_code||"",type:activityLabels[x.activity_type]||x.activity_type,date:x.activity_date,km:Number(x.distance_km),status:x.review_status,warnings:warnings.join(" · ")});
@@ -1148,7 +1152,7 @@ function renderActivities(){
   const tr=document.createElement("tr"),person=document.createElement("div"),pick=element("input","");pick.type="checkbox";pick.checked=selectedActivityIds.has(activity.id);pick.setAttribute("aria-label","Označi aktivnost "+(participant?.participant_code||""));pick.addEventListener("change",()=>{if(pick.checked)selectedActivityIds.add(activity.id);else selectedActivityIds.delete(activity.id);renderActivitySelectionCount();});person.append(pick,element("span","primary-cell",participant?.full_name||"Nepoznat učesnik"),element("span","secondary-cell",participant?.participant_code||""));tr.append(cell(person));
   const type=document.createElement("div");type.append(element("span","primary-cell",activityLabels[activity.activity_type]||activity.activity_type),element("span","secondary-cell",activity.participant_note||""));
   const duplicate=Boolean(activity.is_duplicate);
-  const outsidePeriod=activity.activity_date<"2026-12-15"||activity.activity_date>"2027-01-03";
+  const activityDeadline=participantActivityDeadline(participant);\n  const outsidePeriod=activity.activity_date<EVENT_START_DATE||activity.activity_date>activityDeadline;
   if(duplicate)type.append(element("span","review-warning","Mogući duplikat — provjeri dokaz"));if(outsidePeriod)type.append(element("span","review-warning","Datum izvan perioda događaja"));const waitingHours=Math.max(0,(Date.now()-new Date(activity.created_at).getTime())/3600000);if(activity.review_status==="pending"&&waitingHours>=24)type.append(element("span","review-warning",waitingHours>=48?"Čeka preko 48 sati":"Čeka preko 24 sata"));
   tr.append(cell(type),cell(formatDate(activity.activity_date)),cell(new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(Number(activity.distance_km))+" km"));
   const proofCell=document.createElement("td"),proofSlot=element("div","proof-slot"),proofButton=actionButton("Pripremi link dokaza","",()=>createStorageLink(activity.proof_object_path,proofSlot,proofButton,"Otvori dokaz (5 min)"));proofSlot.append(proofButton);proofCell.append(proofSlot);
