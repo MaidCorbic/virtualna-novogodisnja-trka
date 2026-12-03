@@ -1,0 +1,147 @@
+/* Site visual refinement — December 2026. */
+.site-header .brand-logo {
+  width: clamp(58px, 4.6vw, 70px) !important;
+  height: auto !important;
+  max-height: 70px;
+  object-fit: contain;
+}
+.site-header .brand { gap: 11px !important; }
+.site-footer .footer-brand .brand-logo {
+  width: clamp(112px, 10vw, 138px) !important;
+  height: auto !important;
+  max-height: 138px;
+  object-fit: contain;
+}
+.site-footer .footer-brand { gap: 15px !important; align-items: center; }
+.challenge-glow-card .challenge-distance-panel {
+  display: grid !important;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) !important;
+  align-items: center !important;
+  gap: 14px !important;
+  position: relative;
+  overflow: hidden;
+  margin-top: 13px !important;
+  padding: 17px 18px !important;
+  border: 1px solid rgba(210, 178, 116, .48) !important;
+  border-radius: 18px !important;
+  background:
+    radial-gradient(circle at 10% 15%, rgba(89, 151, 190, .20), transparent 42%),
+    linear-gradient(135deg, rgba(10, 30, 49, .98), rgba(24, 52, 72, .98)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 10px 26px rgba(3,15,29,.18) !important;
+}
+.challenge-glow-card .challenge-distance-copy { display: grid; gap: 5px; min-width: 0; }
+.challenge-glow-card .challenge-distance-copy > span {
+  color: #e8d2a5 !important;
+  font-size: 10px !important;
+  font-weight: 850 !important;
+  letter-spacing: .14em !important;
+  line-height: 1.45;
+}
+.challenge-glow-card .challenge-distance-copy strong {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 7px !important;
+  color: #fff !important;
+  font-size: clamp(42px, 5vw, 58px) !important;
+  font-weight: 900 !important;
+  letter-spacing: -.06em !important;
+  line-height: .98 !important;
+  text-shadow: 0 4px 18px rgba(0,0,0,.25);
+}
+.challenge-glow-card .challenge-distance-copy strong small {
+  color: #e9c87f !important;
+  font-size: 15px !important;
+  letter-spacing: .1em !important;
+}
+.challenge-glow-card .challenge-distance-panel > p {
+  margin: 0 !important;
+  padding-left: 14px;
+  border-left: 1px solid rgba(226, 202, 157, .32);
+  color: rgba(255,255,255,.86) !important;
+  font-size: 12px !important;
+  line-height: 1.75 !important;
+}
+.challenge-glow-card .challenge-late-period {
+  position: relative !important;
+  isolation: isolate;
+  display: grid !important;
+  justify-items: start !important;
+  gap: 7px !important;
+  overflow: hidden !important;
+  margin-top: 13px !important;
+  padding: 15px 17px 15px 19px !important;
+  border: 1px solid rgba(102, 157, 197, .5) !important;
+  border-left: 4px solid #79b9e6 !important;
+  border-radius: 15px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(105, 177, 225, .22), transparent 48%),
+    linear-gradient(112deg, #102b45 0%, #163e5c 58%, #194a6c 100%) !important;
+  box-shadow: 0 9px 24px rgba(4, 20, 36, .20), inset 0 1px 0 rgba(255,255,255,.08) !important;
+  text-align: left !important;
+}
+.challenge-glow-card .challenge-late-period::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 150px;
+  height: 150px;
+  right: -58px;
+  top: -90px;
+  border: 1px solid rgba(219, 239, 255, .2);
+  border-radius: 50%;
+  box-shadow: 0 0 0 15px rgba(219,239,255,.035), 0 0 0 31px rgba(219,239,255,.025);
+}
+.challenge-glow-card .challenge-late-period > span {
+  display: inline-flex !important;
+  align-items: center;
+  width: fit-content;
+  padding: 5px 9px !important;
+  border: 1px solid rgba(178, 215, 241, .35);
+  border-radius: 999px;
+  background: rgba(210, 234, 251, .10);
+  color: #c7e7ff !important;
+  font-size: 9px !important;
+  font-weight: 900 !important;
+  letter-spacing: .16em !important;
+}
+.challenge-glow-card .challenge-late-period > strong {
+  color: #fff !important;
+  font-size: clamp(18px, 2vw, 22px) !important;
+  font-weight: 850 !important;
+  letter-spacing: -.025em !important;
+  line-height: 1.25 !important;
+}
+.challenge-glow-card .challenge-late-period > small {
+  color: rgba(235, 245, 255, .78) !important;
+  font-size: 11px !important;
+  line-height: 1.55 !important;
+}
+.challenge-glow-card .challenge-card-facts { gap: 10px !important; margin-top: 12px !important; }
+.challenge-glow-card .challenge-fact {
+  min-width: 0;
+  padding: 11px 13px !important;
+  border: 1px solid rgba(208, 220, 231, .2) !important;
+  border-radius: 12px !important;
+  background: rgba(10, 27, 43, .58) !important;
+}
+@media (max-width: 760px) {
+  .site-header .brand-logo { width: 62px !important; max-height: 62px; }
+  .site-header .brand { gap: 8px !important; }
+  .site-footer .footer-brand .brand-logo { width: 116px !important; }
+  .challenge-glow-card .challenge-distance-panel {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    padding: 15px !important;
+  }
+  .challenge-glow-card .challenge-distance-copy strong { font-size: 48px !important; }
+  .challenge-glow-card .challenge-distance-panel > p {
+    padding: 9px 0 0 !important;
+    border-left: 0;
+    border-top: 1px solid rgba(226, 202, 157, .32);
+  }
+  .challenge-glow-card .challenge-late-period { padding: 14px 14px 14px 16px !important; }
+  .challenge-glow-card .challenge-late-period > strong { font-size: 19px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .challenge-glow-card .challenge-late-period::before { animation: none !important; }
+}
