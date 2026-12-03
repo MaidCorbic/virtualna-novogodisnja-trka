@@ -1822,3 +1822,76 @@ html[data-admin-theme=dark] .activity-bulk-toolbar{background:#10243a;border-col
   .admin-registration-note>a{grid-column:2}
   .admin-tool-actions{justify-content:flex-start}
 }
+
+
+/* Accessibility and form-control consistency pass. */
+.admin-shell :where(input,select,textarea,button,a){scroll-margin-top:14px}
+.admin-shell :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),select,textarea){
+  max-width:100%;min-width:0;accent-color:var(--gold,#b88a45);
+}
+.admin-shell :where(input,select,textarea):focus-visible{
+  outline:3px solid rgba(184,138,69,.28);outline-offset:1px;
+  border-color:var(--gold,#b88a45);
+}
+.admin-shell :where(input,select,textarea)[aria-invalid="true"],
+.admin-shell :where(input,select,textarea).is-invalid{
+  border-color:#b84b45!important;
+  box-shadow:0 0 0 2px rgba(184,75,69,.12);
+}
+.admin-shell :where(input,select,textarea):user-invalid{
+  border-color:#b84b45;
+}
+.admin-shell :where(input[type="checkbox"],input[type="radio"]){
+  width:18px;height:18px;min-width:18px;min-height:18px;
+  accent-color:#24734f;vertical-align:middle;
+}
+.admin-shell input[type="file"]{max-width:100%;font-size:12px}
+.admin-shell input[type="file"]::file-selector-button{
+  min-height:36px;margin-right:9px;padding:7px 11px;border:1px solid var(--line,#d8e0ea);
+  border-radius:7px;background:var(--surface-2,#f2f5f8);color:var(--ink,#26384c);
+  font:700 11px Inter,system-ui,sans-serif;cursor:pointer;
+}
+.admin-shell :where(button,a){touch-action:manipulation}
+.admin-shell button:disabled,.admin-shell select:disabled,
+.admin-shell input:disabled,.admin-shell textarea:disabled{cursor:not-allowed}
+.table-pagination{flex-wrap:wrap}
+.pagination-controls{flex-wrap:wrap}
+.activity-detail-dialog,.participant-detail-dialog{
+  overscroll-behavior:contain;scrollbar-gutter:stable;
+}
+.activity-detail-dialog :where(input,select,textarea),
+.participant-detail-dialog :where(input,select,textarea){max-width:100%;min-width:0}
+.activity-detail-header h2,.participant-detail-header h2{overflow-wrap:anywhere}
+.admin-quick-nav a{scroll-margin-top:12px}
+html[data-admin-theme="dark"] .admin-shell :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),select,textarea){
+  color:var(--admin-text);background:#0d2034;border-color:var(--admin-line);
+}
+html[data-admin-theme="dark"] .admin-shell input::placeholder,
+html[data-admin-theme="dark"] .admin-shell textarea::placeholder{color:#91a7bb;opacity:1}
+html[data-admin-theme="dark"] .admin-shell input[type="file"]::file-selector-button{
+  color:var(--admin-text);background:var(--admin-surface-2);border-color:var(--admin-line);
+}
+html[data-admin-theme="dark"] .admin-shell :where(input,select,textarea):focus-visible{
+  outline-color:rgba(216,179,111,.34);border-color:#d8b36f;
+}
+@media(max-width:760px){
+  .table-pagination{align-items:flex-start;gap:9px}
+  .pagination-controls{width:100%;justify-content:flex-start}
+  .activity-detail-dialog,.participant-detail-dialog{
+    width:calc(100% - 16px);max-width:none;max-height:calc(100dvh - 16px);
+    margin:auto;padding:15px;border-radius:13px;
+  }
+  .activity-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .participant-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+  .activity-detail-grid,.participant-profile-grid{grid-template-columns:minmax(0,1fr)}
+  .activity-detail-header,.participant-detail-header{align-items:flex-start}
+  .activity-detail-header h2,.participant-detail-header h2{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .admin-shell *, .admin-shell *::before, .admin-shell *::after{
+    scroll-behavior:auto!important;transition-duration:.01ms!important;
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+  }
+}
