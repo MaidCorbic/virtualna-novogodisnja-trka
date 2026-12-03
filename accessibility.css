@@ -47,3 +47,22 @@ html.a11y-text-spacing body :where(p,li,label,small,summary,button,input,textare
   stroke-linecap:round;
   stroke-linejoin:round;
 }
+
+
+/* Additional user-controlled reading and keyboard-navigation preferences. */
+html.a11y-readable-font body,
+html.a11y-readable-font body :where(h1,h2,h3,h4,h5,h6,p,li,small,label,summary,button,input,textarea,select,a,th,td) {
+  font-family: Arial, Verdana, sans-serif !important;
+}
+html.a11y-readable-font body :where(p,li,small,label,summary) {
+  font-style: normal !important;
+  letter-spacing: .012em !important;
+}
+html.a11y-keyboard-focus :focus-visible {
+  outline: 4px solid #b87916 !important;
+  outline-offset: 4px !important;
+  box-shadow: 0 0 0 3px #fff !important;
+}
+html.a11y-left-align body :where(p,li,dd,blockquote) {
+  text-align: left !important;
+}
