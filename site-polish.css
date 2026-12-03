@@ -795,3 +795,63 @@ html[data-theme="light"] .activity-submit-card {
 #dostava-aktivnosti .activity-proof-points article p {
   font-weight: 900 !important;
 }
+
+
+/* Center the participant status action label, not only the button surface. */
+#provjera-statusa .participant-status-form .registration-submit {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+/* Keep the three opening race rules in one horizontal row on phones. */
+@media (max-width: 760px) {
+  #pravila .rules-group:first-child .rules-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 7px !important;
+  }
+  #pravila .rules-group:first-child .rule-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    min-width: 0 !important;
+    gap: 8px !important;
+    padding: 10px 8px !important;
+    border-radius: 10px !important;
+  }
+  #pravila .rules-group:first-child .rule-card > span {
+    flex: 0 0 27px !important;
+    width: 27px !important;
+    height: 27px !important;
+    min-width: 27px !important;
+    font-size: 10px !important;
+  }
+  #pravila .rules-group:first-child .rule-card > div {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  #pravila .rules-group:first-child .rule-card h3 {
+    margin: 0 0 6px !important;
+    font-size: clamp(9px, 2.7vw, 11px) !important;
+    line-height: 1.35 !important;
+    overflow-wrap: anywhere !important;
+  }
+  #pravila .rules-group:first-child .rule-card p {
+    font-size: clamp(8px, 2.35vw, 9.5px) !important;
+    line-height: 1.48 !important;
+    overflow-wrap: anywhere !important;
+  }
+}
+
+/* Pin the Ostanimo povezani snowflake divider to the true section center. */
+#kontakt.contact-section::after {
+  left: 50% !important;
+  right: auto !important;
+  width: min(340px, calc(100% - 56px)) !important;
+  margin: 0 !important;
+  transform: translateX(-50%) !important;
+  text-align: center !important;
+}
