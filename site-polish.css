@@ -686,13 +686,14 @@ html[data-theme="light"] #provjera-statusa .participant-status-result :where(.pa
 }
 
 
-/* Participant status explainer: center the access guidance on desktop. */
-@media (min-width: 761px) {
-  #provjera-statusa .registration-card-heading > p {
-    max-width: 100% !important;
-    margin-inline: auto !important;
-    text-align: center !important;
-  }
+/* Center participant status access guidance on desktop and mobile. */
+#provjera-statusa .registration-card-heading > p {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 13px auto 0 !important;
+  text-align: center !important;
+  text-wrap: pretty;
 }
 
 /* Status explanations: high-contrast white tiles with bold black copy. */
