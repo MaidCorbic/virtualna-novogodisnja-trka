@@ -1336,3 +1336,38 @@ html[data-theme="dark"] #rokovi .date-explainer strong { color: #e1c78f !importa
   #rokovi .date-row { transition: none !important; }
   #rokovi .date-row:hover { transform: none !important; }
 }
+
+/* Istaknuta napomena o rokovima – jasnija i čitljivija na svim ekranima */
+#rokovi .date-explainer {
+  margin: 5px 0 0 !important;
+  padding: 19px 22px !important;
+  border: 2px solid #c5d9e9 !important;
+  border-left: 6px solid #528eb7 !important;
+  border-radius: 16px !important;
+  background: linear-gradient(135deg,#f4f9fd 0%,#eaf3fa 100%) !important;
+  box-shadow: 0 8px 22px rgba(45,87,120,.10),inset 0 1px 0 rgba(255,255,255,.85) !important;
+  color: #36546d !important;
+  font-size: clamp(14px,1.05vw,15px) !important;
+  font-weight: 600 !important;
+  line-height: 1.65 !important;
+}
+#rokovi .date-explainer strong {
+  color: #17496e !important;
+  font-weight: 850 !important;
+}
+html[data-theme="dark"] #rokovi .date-explainer {
+  border: 2px solid #42627d !important;
+  border-left: 6px solid #79a9cb !important;
+  background: linear-gradient(135deg,#1d3a53 0%,#192f45 100%) !important;
+  box-shadow: 0 8px 22px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035) !important;
+  color: #d2e0ec !important;
+}
+html[data-theme="dark"] #rokovi .date-explainer strong { color: #f0d49a !important; }
+@media (max-width: 520px) {
+  #rokovi .date-explainer {
+    padding: 15px 16px !important;
+    border-radius: 13px !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+  }
+}
