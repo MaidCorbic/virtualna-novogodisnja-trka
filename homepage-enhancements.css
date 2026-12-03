@@ -2398,7 +2398,9 @@ html[data-theme="dark"] .site-header .brand-edition-mark {text-shadow:0 1px 8px 
 @media (prefers-reduced-motion:reduce) {
   html[data-theme="dark"] .site-header .brand-edition-mark {color:#f2f5fa!important}
 }
-\n\n/* Mobile header: spell out FIRST while retaining the compact #1 desktop lockup. */
+
+
+/* Mobile header: spell out FIRST while retaining the compact #1 desktop lockup. */
 .site-header .brand-edition-mark .edition-mobile-first {display:none!important}
 @media (max-width:760px) {
   .site-header .brand-edition-mark .edition-desktop-number {display:none!important}
@@ -2416,4 +2418,211 @@ html[data-theme="dark"] .site-header .brand-edition-mark {text-shadow:0 1px 8px 
 }
 @media (min-width:761px) {
   .site-header .brand-edition-mark .edition-mobile-first {display:none!important}
+}
+
+
+/* Registration confirmation: polished credentials and a clear success state. */
+#registracijski-obrazac .registration-result--success {
+  position:relative;isolation:isolate;overflow:hidden;
+  margin-top:22px;padding:clamp(20px,4vw,34px);
+  border:1px solid #c9dfd0;border-radius:24px;color:#18364d;
+  background:radial-gradient(circle at 96% 5%,rgba(222,190,122,.22),transparent 29%),linear-gradient(145deg,#f8fcfa 0%,#edf7f0 54%,#fffaf0 100%);
+  box-shadow:0 20px 54px rgba(23,73,53,.10),inset 0 1px 0 rgba(255,255,255,.9);
+}
+#registracijski-obrazac .registration-result--success::after {
+  content:"";position:absolute;z-index:-1;right:-48px;bottom:-82px;width:190px;height:190px;
+  border:1px solid rgba(184,145,73,.16);border-radius:50%;
+  box-shadow:0 0 0 16px rgba(184,145,73,.035),0 0 0 34px rgba(184,145,73,.025);pointer-events:none;
+}
+.registration-result-heading {
+  display:flex;align-items:center;gap:12px;margin:0 0 20px!important;
+  color:#176347!important;font:800 clamp(21px,3vw,29px)/1.2 Sora,Inter,sans-serif!important;letter-spacing:-.035em;
+}
+.registration-result-heading::before {
+  content:"✓";display:grid;flex:0 0 38px;width:38px;height:38px;place-items:center;border-radius:13px;
+  color:#fff;background:linear-gradient(145deg,#29956d,#176b4d);box-shadow:0 7px 18px rgba(27,115,79,.2);
+  font:900 20px/1 Inter,sans-serif;
+}
+.registration-result-credential {
+  display:grid;grid-template-columns:minmax(150px,.72fr) minmax(0,1fr);align-items:center;gap:12px;
+  margin:9px 0!important;padding:13px 15px;border:1px solid rgba(160,184,169,.52);border-radius:13px;
+  background:rgba(255,255,255,.86);box-shadow:0 5px 15px rgba(23,58,44,.035);
+}
+.registration-result-credential strong {color:#526b60;font-size:11px;font-weight:800}
+.registration-result-credential code {
+  display:block;min-width:0;padding:8px 10px;border:1px solid #e0e8e3;border-radius:8px;
+  color:#173c31;background:#f4f8f5;font:800 12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;
+  overflow-wrap:anywhere;word-break:break-word;
+}
+.registration-result-warning {
+  display:flex;align-items:flex-start;gap:10px;margin:16px 0!important;padding:13px 15px;
+  border:1px solid #ead5a9;border-radius:12px;color:#775b25!important;background:#fff8e9;font-size:12px;line-height:1.65;
+}
+.registration-result-warning::before {
+  content:"!";display:grid;flex:0 0 22px;width:22px;height:22px;place-items:center;border-radius:50%;
+  color:#fff;background:#bd8b35;font-size:12px;font-weight:900;
+}
+.registration-result--success .registration-result-copy,
+.registration-result--success .registration-result-gift {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;margin:6px 7px 0 0;padding:11px 17px;border:1px solid #d6e2da;border-radius:12px;
+  color:#234b3b;background:rgba(255,255,255,.88);font:800 12px/1.3 Inter,sans-serif;cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease;
+}
+.registration-result--success .registration-result-gift {
+  border-color:#d8bc7f;color:#28364a;background:linear-gradient(135deg,#f4dfae,#e4c47e);
+  box-shadow:0 8px 20px rgba(145,106,43,.14);
+}
+.registration-result--success .registration-result-copy:hover,
+.registration-result--success .registration-result-gift:hover {
+  transform:translateY(-2px);border-color:#c29a52;box-shadow:0 10px 22px rgba(23,58,44,.10);
+}
+.registration-result--success .registration-result-copy.is-copied {border-color:#9dccb2;color:#176347;background:#ecf8f0}
+
+/* Personal welcome gift and motivational quote. */
+.runner-gift-dialog {
+  width:min(92vw,560px);max-width:560px;max-height:min(90dvh,780px);
+  border:1px solid rgba(232,217,184,.75);border-radius:26px;background:transparent;
+  box-shadow:0 32px 100px rgba(4,15,29,.42);
+}
+.runner-gift-dialog[open] {animation:runner-dialog-in .24s ease-out both}
+.runner-gift-dialog::backdrop {background:rgba(4,14,28,.76);backdrop-filter:blur(8px)}
+.runner-gift-panel {
+  padding:clamp(24px,6vw,46px);
+  background:radial-gradient(circle at 90% 0,rgba(226,196,137,.25),transparent 32%),radial-gradient(circle at 0 100%,rgba(65,130,156,.10),transparent 35%),linear-gradient(145deg,#fff 0%,#f5f8fb 62%,#fffaf0 100%);
+}
+.runner-gift-close {
+  width:40px;height:40px;top:14px;right:14px;border-radius:13px;border-color:#e0e7ed;
+  color:#33485e;background:rgba(255,255,255,.92);box-shadow:0 4px 12px rgba(20,40,60,.08);
+}
+.runner-gift-kicker {
+  display:block;width:max-content;max-width:calc(100% - 54px);margin:0 auto 12px;padding:7px 11px;
+  border:1px solid #e8d7b5;border-radius:999px;color:#85652d;background:#fff9eb;font-size:9px;letter-spacing:.16em;
+}
+.runner-gift-title {max-width:420px;margin:0 auto 12px;color:#183650;font-size:clamp(24px,5vw,32px)}
+.runner-gift-hint {max-width:390px;margin:0 auto 12px;color:#687b8d;font-size:13px;line-height:1.7}
+.runner-gift-box {margin:0 auto 14px;filter:drop-shadow(0 12px 18px rgba(69,48,20,.13))}
+.runner-gift-box:focus-visible {outline:3px solid rgba(196,154,80,.62);outline-offset:5px;border-radius:16px}
+.runner-gift-message {
+  position:relative;overflow:hidden;margin:18px auto 0;padding:clamp(21px,5vw,32px);
+  border:1px solid #e4d2aa;border-radius:19px;color:#263c52;
+  background:radial-gradient(circle at 100% 0,rgba(220,190,128,.18),transparent 34%),linear-gradient(145deg,#fffdf8,#fff 70%);
+  box-shadow:0 14px 32px rgba(26,48,68,.08),inset 0 1px 0 #fff;text-align:left;
+}
+.runner-gift-message[hidden] {display:none!important}
+.runner-gift-message::before {
+  content:"“";position:absolute;top:-13px;right:14px;color:rgba(179,139,66,.16);
+  font:900 112px/1 Georgia,serif;pointer-events:none;
+}
+.runner-gift-message-label {
+  display:inline-flex;padding:6px 9px;border-radius:999px;color:#8b692f;background:#f7efde;
+  font-size:9px;font-weight:900;letter-spacing:.13em;
+}
+.runner-gift-message blockquote {
+  position:relative;margin:15px 0 17px;color:#193c58;
+  font:700 clamp(19px,4vw,25px)/1.48 Sora,Inter,sans-serif;letter-spacing:-.025em;text-wrap:pretty;
+}
+.runner-gift-message small {
+  display:block;padding-top:12px;border-top:1px solid #e9dfc9;color:#8c744b;
+  font-size:9px;font-weight:900;letter-spacing:.14em;
+}
+
+/* Participant dashboard: clear progress, earned badges and activity states. */
+.participant-badges {
+  margin:24px 0;padding:clamp(17px,3vw,24px);border:1px solid #dce5ee;border-radius:20px;
+  background:linear-gradient(145deg,#fbfdff,#f3f7fb);box-shadow:0 12px 32px rgba(20,45,70,.055);
+}
+.participant-badges h4 {
+  display:flex;align-items:center;gap:10px;margin:0 0 7px;
+  color:#1b3853;font:800 18px/1.25 Sora,Inter,sans-serif;
+}
+.participant-badges h4::before {
+  content:"✦";display:grid;place-items:center;width:32px;height:32px;border-radius:10px;
+  color:#86652d;background:#f4e8ca;font-size:15px;
+}
+.participant-badges>p {max-width:660px;margin:0 0 17px;color:#6c7d8f;font-size:12px;line-height:1.65}
+.participant-badge-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.participant-badge {
+  position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:150px;
+  display:grid;align-content:start;justify-items:start;gap:7px;padding:15px;
+  border:1px solid #dce4ec;border-radius:15px;background:linear-gradient(150deg,#fff,#f8fafc);
+  box-shadow:0 6px 17px rgba(20,42,64,.035);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.participant-badge.is-earned {
+  border-color:#d8c18d;
+  background:radial-gradient(circle at 100% 0,rgba(226,196,137,.19),transparent 42%),linear-gradient(150deg,#fffefa,#fff);
+}
+.participant-badge.is-locked {opacity:.72;filter:saturate(.55)}
+.participant-badge-icon {
+  display:grid;place-items:center;min-width:48px;width:48px;height:48px;padding:0;
+  border:1px solid #e6d4ad;border-radius:15px;color:#80602a;
+  background:linear-gradient(145deg,#fff8e8,#f0dfb7);box-shadow:inset 0 1px 0 #fff,0 5px 12px rgba(132,98,42,.08);
+  font-size:20px;font-weight:900;
+}
+.participant-badge strong {color:#213c55;font-size:13px;line-height:1.35}
+.participant-badge small {color:#738396;font-size:11px;line-height:1.5}
+.participant-badge em {
+  margin-top:auto;padding:5px 8px;border-radius:999px;color:#69798b;background:#edf1f5;
+  font-size:9px;font-style:normal;font-weight:900;
+}
+.participant-badge.is-earned em {color:#176648;background:#e8f5ed}
+.participant-badge-progress {width:100%;height:7px;overflow:hidden;margin-top:3px;border-radius:999px;background:#e7edf2}
+.participant-badge-progress span {display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#bd9650,#e4c783)}
+@media(hover:hover) {
+  .participant-badge:hover {transform:translateY(-3px);border-color:#c5a667;box-shadow:0 12px 26px rgba(20,42,64,.09)}
+}
+html[data-theme="dark"] #registracijski-obrazac .registration-result--success {
+  border-color:#3c705a;color:#e7f3eb;
+  background:radial-gradient(circle at 96% 5%,rgba(199,162,95,.12),transparent 29%),linear-gradient(145deg,#142f2a,#18394a 70%,#292c29);
+}
+html[data-theme="dark"] .registration-result-heading {color:#a9e1c1!important}
+html[data-theme="dark"] .registration-result-credential {border-color:#36594b;background:#17382f}
+html[data-theme="dark"] .registration-result-credential strong {color:#c2d8ca}
+html[data-theme="dark"] .registration-result-credential code {border-color:#3c6757;color:#e3f4e9;background:#102a25}
+html[data-theme="dark"] .registration-result-warning {border-color:#725f3d;color:#f2dfb7!important;background:#352e20}
+html[data-theme="dark"] .registration-result--success .registration-result-copy {border-color:#456552;color:#e0f0e6;background:#1d3b32}
+html[data-theme="dark"] .registration-result--success .registration-result-gift {border-color:#8b7041;color:#172b40;background:linear-gradient(135deg,#f1d69b,#c89e58)}
+html[data-theme="dark"] .runner-gift-panel {background:radial-gradient(circle at 90% 0,rgba(207,170,101,.14),transparent 32%),linear-gradient(145deg,#152a3e,#102338 70%,#2b2a22)}
+html[data-theme="dark"] .runner-gift-title {color:#f0f5fa}
+html[data-theme="dark"] .runner-gift-hint {color:#b7c9d9}
+html[data-theme="dark"] .runner-gift-message {border-color:#746341;color:#eaf1f7;background:linear-gradient(145deg,#1a3347,#152a3d)}
+html[data-theme="dark"] .runner-gift-message blockquote {color:#edf5fb}
+html[data-theme="dark"] .runner-gift-message small {border-color:#40556a;color:#d9bd83}
+html[data-theme="dark"] .participant-badges {border-color:#344d63;background:linear-gradient(145deg,#14293d,#102338)}
+html[data-theme="dark"] .participant-badges h4 {color:#edf4fb}
+html[data-theme="dark"] .participant-badges>p {color:#b9c9d8}
+html[data-theme="dark"] .participant-badge {border-color:#38536a;background:linear-gradient(145deg,#1a354c,#142a3e)}
+html[data-theme="dark"] .participant-badge.is-earned {border-color:#806d45;background:linear-gradient(145deg,#2d2a20,#1b3442)}
+html[data-theme="dark"] .participant-badge strong {color:#edf4fb}
+html[data-theme="dark"] .participant-badge small {color:#b3c4d3}
+html[data-theme="dark"] .participant-badge.is-earned em {color:#b8efd0;background:#1c4938}
+html[data-theme="dark"] .participant-badge-progress {background:#33495b}
+html[data-theme="dark"] .participant-progress {border-color:#38516a;background:#102238}
+@keyframes runner-dialog-in {from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:640px) {
+  #registracijski-obrazac .registration-result--success {padding:19px 15px;border-radius:18px}
+  .registration-result-heading {align-items:flex-start;font-size:21px!important}
+  .registration-result-credential {grid-template-columns:1fr;gap:6px;padding:11px}
+  .registration-result--success .registration-result-copy,
+  .registration-result--success .registration-result-gift {width:100%;margin:6px 0 0}
+  .runner-gift-dialog {width:calc(100vw - 22px);max-height:calc(100dvh - 24px)}
+  .runner-gift-panel {padding:25px 17px 20px}
+  .runner-gift-message {padding:20px 16px}
+  .participant-badge-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .participant-badge {min-height:142px;padding:12px}
+}
+@media(max-width:360px) {.participant-badge-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce) {
+  .registration-result--success .registration-result-copy,
+  .registration-result--success .registration-result-gift,
+  .participant-badge {transition:none}
+  .runner-gift-dialog[open] {animation:none}
+}
+
+/* Performance: defer off-screen page sections and decorative footer painting. */
+@supports (content-visibility:auto) {
+  main > section:not(.hero) {content-visibility:auto;contain-intrinsic-size:auto 720px}
+  .privacy-section {contain-intrinsic-size:auto 850px}
+  .site-footer {content-visibility:auto;contain-intrinsic-size:auto 340px}
 }
