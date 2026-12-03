@@ -2,6 +2,17 @@
   "use strict";
   const translations = {
     "Poredak":["Leaderboard","Rangliste"],
+    "Pristupačnost":["Accessibility","Barrierefreiheit"],
+    "Podešavanja prikaza":["Display settings","Anzeigeeinstellungen"],
+    "Prilagodi prikaz svojim potrebama. Postavke se pamte na ovom uređaju.":["Adjust the display to your needs. Settings are saved on this device.","Passe die Darstellung deinen Bedürfnissen an. Die Einstellungen werden auf diesem Gerät gespeichert."],
+    "Veći tekst":["Larger text","Größerer Text"],
+    "Visoki kontrast":["High contrast","Hoher Kontrast"],
+    "Podvuci linkove":["Underline links","Links unterstreichen"],
+    "Smanji animacije":["Reduce animations","Animationen reduzieren"],
+    "Povećaj razmak teksta":["Increase text spacing","Textabstände vergrößern"],
+    "Jednostavan font za čitanje":["Simple reading font","Gut lesbare Schrift"],
+    "Naglašen fokus tastature":["Enhanced keyboard focus","Deutlich sichtbarer Tastaturfokus"],
+    "Poravnaj tekst lijevo":["Align text left","Text linksbündig ausrichten"],
     "Pročitao/la sam politiku privatnosti i upoznat/a sam s obradom podataka potrebnom za organizaciju događaja. *":["I have read the privacy notice and understand the data processing required to organise the event. *","Ich habe die Datenschutzhinweise gelesen und bin über die für die Organisation der Veranstaltung erforderliche Datenverarbeitung informiert. *"],
     "Učešće je namijenjeno osobama od 18 godina naviše. Obrazac traži samopotvrdu punoljetnosti, a server odbija prijave bez nje. Ova potvrda nije nezavisna provjera dobi; organizator mora procijeniti da li je potrebna dodatna verifikacija prije otvaranja prijava.":["Participation is intended for adults aged 18 and over. The form requires an adult self-declaration, and the server rejects registrations without it. This declaration is not independent age verification; the organiser must decide whether additional verification is needed before registration opens.","Die Teilnahme ist für Erwachsene ab 18 Jahren vorgesehen. Das Formular verlangt eine Selbstauskunft zur Volljährigkeit; der Server lehnt Anmeldungen ohne diese Bestätigung ab. Diese Erklärung ist keine unabhängige Altersprüfung. Der Veranstalter muss vor Freischaltung der Anmeldung entscheiden, ob eine zusätzliche Überprüfung erforderlich ist."],
     "Prijava je namijenjena punoljetnim osobama (18+). Potvrda punoljetnosti je obavezna, ali ne predstavlja nezavisnu provjeru dobi.":["Registration is intended for adults aged 18 and over. Adult confirmation is required, but it is not independent age verification.","Die Anmeldung ist für Erwachsene ab 18 Jahren vorgesehen. Die Bestätigung der Volljährigkeit ist verpflichtend, stellt jedoch keine unabhängige Altersprüfung dar."],
@@ -709,6 +720,19 @@
       if (entry) field.setAttribute("placeholder", selected === "bs" ? source : entry[selected === "en" ? 0 : 1]);
     });
     root.lang = selected;
+    const a11yLabels = {
+      bs: { widget: "Postavke pristupačnosti", summary: "Otvori postavke pristupačnosti", group: "Podešavanja prikaza" },
+      en: { widget: "Accessibility settings", summary: "Open accessibility settings", group: "Display preferences" },
+      de: { widget: "Einstellungen zur Barrierefreiheit", summary: "Einstellungen zur Barrierefreiheit öffnen", group: "Anzeigeeinstellungen" }
+    };
+    const a11yCopy = a11yLabels[selected] || a11yLabels.bs;
+    document.querySelector(".a11y-widget")?.setAttribute("aria-label", a11yCopy.widget);
+    const a11ySummary = document.querySelector("#a11y-panel summary");
+    if (a11ySummary) {
+      a11ySummary.setAttribute("aria-label", a11yCopy.summary);
+      a11ySummary.title = a11yCopy.widget;
+    }
+    document.querySelector(".a11y-panel-content")?.setAttribute("aria-label", a11yCopy.group);
     if (selector) selector.value = selected;
     const languageFlag = document.querySelector("#language-flag");
     if (languageFlag) {
