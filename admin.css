@@ -2131,3 +2131,14 @@ html[data-admin-theme="dark"] .status-message.success{color:#b5f0d0!important;ba
 html[data-admin-theme="dark"] .admin-footer{color:#9fb5c8!important}
 html[data-admin-theme="dark"] .password-recovery-panel,html[data-admin-theme="dark"] .login-mfa-panel{color:#e7f0f8!important;background:#152d43!important;border-color:#34516a!important}
 html[data-admin-theme="dark"] .login-panel label,html[data-admin-theme="dark"] .login-mfa-panel label{color:#d9e6f0!important}
+
+
+/* Render-cost control: defer off-screen admin sections without changing their data lifecycle. */
+@media (min-width:761px) {
+  .dashboard > .data-panel,
+  .dashboard > .admin-analytics {content-visibility:auto;contain-intrinsic-size:auto 560px}
+}
+@media (max-width:760px) {
+  .dashboard > .data-panel,
+  .dashboard > .admin-analytics {content-visibility:auto;contain-intrinsic-size:auto 460px}
+}
