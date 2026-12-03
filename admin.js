@@ -88,7 +88,7 @@ function setResponsiveCellLabels(row, labels) {
 
 const ADMIN_PAGE_SIZE = window.matchMedia("(max-width: 700px)").matches ? 12 : 25;
 let participantPage = 0, activityPage = 0, contactPage = 0;
-let participantTotal=0,activityTotal=0,contactTotal=0,dashboardSummary={},activitySummary={};
+let participantTotal=0,activityTotal=0,contactTotal=0,dashboardSummary={},activitySummary={},activitySummaryUnavailable=false;
 let auditLogs = [], auditAvailable = true, checklistItems = [], checklistAvailable = true;
 
 function withOffsetLimit(query, offset, limit) {
@@ -368,7 +368,11 @@ async function loadAdminSecurityEvents(){
  if(!adminSecurityRows.length){const tr=document.createElement("tr"),td=cell("Još nema evidentiranih sigurnosnih događaja.","empty-cell");td.colSpan=4;tr.append(td);body.append(tr);return;}
  for(const x of adminSecurityRows){const tr=document.createElement("tr");tr.append(cell(formatDate(x.created_at,true)),cell(x.actor_email||"Administrator"),cell(names[x.event_type]||x.event_type),cell(JSON.stringify(x.details||{})));setResponsiveCellLabels(tr,["Vrijeme","Administrator","Događaj","Detalji"]);body.append(tr);}
 }
-async function loadAdminOperations(){await Promise.all([loadAdminNotifications(),loadEmailOutbox(),loadSystemHealth(),loadAdminSecurityEvents()]);}
+async function loadAdminOperations(){
+ const results=await Promise.allSettled([loadAdminNotifications(),loadEmailOutbox(),loadSystemHealth(),loadAdminSecurityEvents()]);
+ const failed=results.filter(x=>x.status==="rejected");
+ if(failed.length)console.warn("Some operations sections did not load.",failed.map(x=>x.reason?.message||x.reason));
+}
 function resetAdminInactivityTimer(){if(!currentUser)return;if(inactivityTimer)clearTimeout(inactivityTimer);inactivityTimer=setTimeout(async()=>{await recordSecurityEvent("session_timeout",{idle_minutes:720});await raceSupabase.auth.signOut();setMessage(loginMessage,"Sesija je automatski zatvorena nakon 12 sati neaktivnosti.","success");},ADMIN_IDLE_LIMIT_MS);}
 ["pointerdown","keydown","touchstart","scroll"].forEach(name=>document.addEventListener(name,resetAdminInactivityTimer,{passive:true}));
 
@@ -488,9 +492,26 @@ async function loadParticipantsPage(){
  const {data,error,count}=await withOffsetLimit(buildParticipantsQuery({withCount:true}),start,ADMIN_PAGE_SIZE);
  if(error)throw error;participants=data||[];participantTotal=count||0;
  if(participants.length){
-  const {data:stats,error:statsError}=await raceSupabase.rpc("admin_participant_activity_stats",{p_participant_ids:participants.map(x=>x.id)});
-  if(statsError)throw statsError;const byId=new Map((stats||[]).map(x=>[x.participant_id,x]));
-  participants.forEach(x=>{const stat=byId.get(x.id)||{};x._activity_count=Number(stat.activity_count||0);x._approved_km=Number(stat.approved_km||0);});
+  const ids=participants.map(x=>x.id);
+  const {data:stats,error:statsError}=await raceSupabase.rpc("admin_participant_activity_stats",{p_participant_ids:ids});
+  if(!statsError){
+   const byId=new Map((stats||[]).map(x=>[x.participant_id,x]));
+   participants.forEach(x=>{const stat=byId.get(x.id)||{};x._activity_count=Number(stat.activity_count||0);x._approved_km=Number(stat.approved_km||0);});
+  }else{
+   // Keep the participant table usable if the optional aggregate RPC is temporarily unavailable.
+   console.warn("Participant activity aggregate unavailable; using a scoped fallback query.",statsError);
+   const fallback=await raceSupabase.from("activity_submissions")
+    .select("participant_id,distance_km,review_status,activity_date")
+    .in("participant_id",ids).gte("activity_date","2026-12-15").lte("activity_date","2027-01-15");
+   if(fallback.error){
+    console.warn("Participant activity fallback query failed.",fallback.error);
+    participants.forEach(x=>{x._activity_count=null;x._approved_km=null;x._activity_stats_unavailable=true;});
+   }else{
+    const byId=new Map(participants.map(x=>[x.id,{count:0,km:0}]));
+    for(const row of fallback.data||[]){const item=byId.get(row.participant_id);if(!item)continue;item.count++;if(row.review_status==="approved")item.km+=Number(row.distance_km||0);}
+    participants.forEach(x=>{const item=byId.get(x.id)||{count:0,km:0};x._activity_count=item.count;x._approved_km=item.km;x._activity_stats_unavailable=false;});
+   }
+  }
  }
  renderParticipants();
 }
@@ -509,11 +530,17 @@ async function loadActivitiesPage(){
  if(!adminCan("activities.read")){$("#admin-activities").hidden=true;activities=[];activityTotal=0;return;}$("#admin-activities").hidden=false;
  const status=$("#activity-filter")?.value||"all",type=$("#activity-type-filter")?.value||"all",assigned=$("#activity-assignment-filter")?.value||"all",from=$("#activity-date-from")?.value||"",to=$("#activity-date-to")?.value||"",term=safeFilterText($("#activity-search")?.value);
  const summaryResult=await raceSupabase.rpc("admin_activity_summary",{p_status:status,p_type:type,p_from:from||null,p_to:to||null,p_search:term||null,p_assigned:assigned});
- if(summaryResult.error)throw summaryResult.error;activitySummary=summaryResult.data||{};
+ activitySummaryUnavailable=Boolean(summaryResult.error);
+ if(summaryResult.error){console.warn("Activity aggregate unavailable; the filtered table will still load.",summaryResult.error);activitySummary={km:0,pending:0,approved:0};}
+ else activitySummary=summaryResult.data||{};
  const {query:q}=await buildActivitiesQuery({withCount:true});
  const {data,error,count}=await withOffsetLimit(q,activityPage*ADMIN_PAGE_SIZE,ADMIN_PAGE_SIZE);
  if(error)throw error;activities=data||[];activityTotal=count||0;
- if(activities.length){const {data:flags,error:flagsError}=await raceSupabase.rpc("admin_activity_duplicate_flags",{p_activity_ids:activities.map(x=>x.id)});if(flagsError)throw flagsError;const flagMap=new Map((flags||[]).map(x=>[x.activity_id,x.is_duplicate]));activities.forEach(x=>x.is_duplicate=Boolean(flagMap.get(x.id)));}
+ if(activities.length){
+  const {data:flags,error:flagsError}=await raceSupabase.rpc("admin_activity_duplicate_flags",{p_activity_ids:activities.map(x=>x.id)});
+  if(flagsError){console.warn("Duplicate flags unavailable; rendering activity rows without duplicate markers.",flagsError);activities.forEach(x=>x.is_duplicate=false);}
+  else{const flagMap=new Map((flags||[]).map(x=>[x.activity_id,x.is_duplicate]));activities.forEach(x=>x.is_duplicate=Boolean(flagMap.get(x.id)));}
+ }
  renderActivities();
 }
 async function loadContactPage(){
@@ -653,7 +680,9 @@ $("#public-notice-form")?.addEventListener("submit",async event=>{
 $("#public-notices-refresh")?.addEventListener("click",()=>loadPublicNoticeCenter().catch(showDashboardLoadError));
 
 async function loadAdminEnhancements(){
- await Promise.all([loadDiplomaCenter(),loadClubCenter(),loadQualityCenter(),loadPublicNoticeCenter()]);
+ const results=await Promise.allSettled([loadDiplomaCenter(),loadClubCenter(),loadQualityCenter(),loadPublicNoticeCenter()]);
+ const failed=results.filter(x=>x.status==="rejected");
+ if(failed.length)console.warn("Some admin enhancement sections did not load.",failed.map(x=>x.reason?.message||x.reason));
  await loadWorkQueue();
 }
 function exportClubCenter(){if(!clubCenterRows.length){setMessage(dashboardMessage,"Nema podataka o klubovima za izvoz.","error");return;}downloadCsv("virtualna-trka-sportski-klubovi.csv",[["Klub","Članovi","Odobreni km","Države"],...clubCenterRows.map(x=>[x.name,x.members,x.km,x.countries])]);}
@@ -791,13 +820,61 @@ $("#activity-bulk-approve")?.addEventListener("click",()=>runBulkActivityAction(
 
 async function loadDashboard(){
  setMessage(dashboardMessage,"Učitavanje podataka…");
- const {data:summary,error:summaryError}=await raceSupabase.rpc("admin_dashboard_summary");if(summaryError)throw summaryError;dashboardSummary=summary||{};
+ const {data:summary,error:summaryError}=await raceSupabase.rpc("admin_dashboard_summary");
+ if(summaryError)throw summaryError;
+ dashboardSummary=summary||{};
  participantPage=0;activityPage=0;contactPage=0;
- await Promise.all([loadParticipantsPage(),loadActivitiesPage(),loadContactPage()]);
- await Promise.all([loadActivityAppeals(),loadActivityTrends()]);
- renderStats();await Promise.all([loadAuditLog(),loadChecklist(),loadAdminOperations(),loadAssignableAdmins(),loadAdminRoleCenter(),loadAdvancedAnalytics(),loadAdminEnhancements(),loadActivityRiskOverview()]);await loadWorkQueue();const bulkAssignee=$("#activity-bulk-assignee");if(bulkAssignee){bulkAssignee.replaceChildren(new Option("Odaberi moderatora…",""));for(const admin of assignableAdmins)bulkAssignee.add(new Option(admin.email,admin.user_id));bulkAssignee.disabled=!adminCan("is_super_admin");}const canReviewActivities=adminCan("activities.review");$("#activity-bulk-approve").disabled=!canReviewActivities;$("#activity-bulk-reject").disabled=!canReviewActivities;$("#activity-bulk-assign").disabled=!adminCan("is_super_admin");await loadActivitySlaMetrics();
- const refreshedAt=$("#admin-last-updated");if(refreshedAt)refreshedAt.textContent="Podaci osvježeni: "+formatDate(new Date().toISOString(),true);
- setMessage(dashboardMessage,"Podaci su uspješno učitani.","success");
+
+ const tableLoads=[
+  {label:"Registracije",run:loadParticipantsPage,body:participantsBody},
+  {label:"Aktivnosti",run:loadActivitiesPage,body:activitiesBody},
+  {label:"Poruke i prijave problema",run:loadContactPage,body:$("#contact-messages-body")||$("#contact-messages-table-body")}
+ ];
+ const tableResults=await Promise.allSettled(tableLoads.map(item=>item.run()));
+ const tableFailures=[];
+ tableResults.forEach((result,index)=>{
+  if(result.status==="rejected"){
+   const item=tableLoads[index],message=result.reason?.message||"Nepoznata greška";
+   tableFailures.push(item.label+": "+message);
+   if(item.body){
+    item.body.replaceChildren();
+    const tr=document.createElement("tr"),td=cell("Podaci nisu učitani: "+message,"empty-cell");
+    td.colSpan=item.body.closest("table")?.querySelectorAll("thead th").length||8;
+    tr.append(td);item.body.append(tr);
+   }
+  }
+ });
+
+ renderStats();
+ const optionalLoads=[
+  ["Žalbe na aktivnosti",loadActivityAppeals],
+  ["Trend aktivnosti",loadActivityTrends],
+  ["Historija radnji",loadAuditLog],
+  ["Kontrolna lista",loadChecklist],
+  ["Operativni centar",loadAdminOperations],
+  ["Lista administratora",loadAssignableAdmins],
+  ["Upravljanje ulogama",loadAdminRoleCenter],
+  ["Napredna analitika",loadAdvancedAnalytics],
+  ["Dodatni pregledi",loadAdminEnhancements],
+  ["Kontrola rizika",loadActivityRiskOverview],
+  ["SLA aktivnosti",loadActivitySlaMetrics]
+ ];
+ const optionalResults=await Promise.allSettled(optionalLoads.map(([,run])=>run()));
+ const optionalFailures=optionalResults.flatMap((result,index)=>result.status==="rejected"?[optionalLoads[index][0]+": "+(result.reason?.message||"greška")]:[]);
+ await loadWorkQueue();
+ const bulkAssignee=$("#activity-bulk-assignee");
+ if(bulkAssignee){bulkAssignee.replaceChildren(new Option("Odaberi moderatora…",""));for(const admin of assignableAdmins)bulkAssignee.add(new Option(admin.email,admin.user_id));bulkAssignee.disabled=!adminCan("is_super_admin");}
+ const canReviewActivities=adminCan("activities.review");
+ $("#activity-bulk-approve").disabled=!canReviewActivities;
+ $("#activity-bulk-reject").disabled=!canReviewActivities;
+ $("#activity-bulk-assign").disabled=!adminCan("is_super_admin");
+ const refreshedAt=$("#admin-last-updated");
+ if(refreshedAt)refreshedAt.textContent="Podaci osvježeni: "+formatDate(new Date().toISOString(),true);
+ const failures=[...tableFailures,...optionalFailures];
+ if(failures.length){
+  console.warn("Some admin sections could not be refreshed:",failures);
+  setMessage(dashboardMessage,"Osnovni podaci su učitani. Sekcije s poteškoćama: "+failures.join(" · "),"error");
+ }else setMessage(dashboardMessage,"Sve dostupne tabele i sekcije su uspješno učitane.","success");
 }
 
 function renderStats(){
@@ -1052,7 +1129,9 @@ function getFilteredActivities() {
 function renderActivities(){
  const rows=activities,totalRows=activityTotal;
  renderPagination($("#activities-pagination"),totalRows,activityPage,ADMIN_PAGE_SIZE,next=>{activityPage=next;loadActivitiesPage().catch(showDashboardLoadError);});
- const summary=$("#activity-filter-summary");if(summary)summary.textContent="Ukupno: "+totalRows+" aktivnosti · "+new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(Number(activitySummary.km||0))+" km · "+Number(activitySummary.pending||0)+" na čekanju · "+Number(activitySummary.approved||0)+" odobreno. Zbir obuhvata sve rezultate filtera.";
+ const summary=$("#activity-filter-summary");if(summary)summary.textContent=activitySummaryUnavailable
+  ? "Ukupno: "+totalRows+" aktivnosti. Tabela je učitana; zbirna analitika je privremeno nedostupna."
+  : "Ukupno: "+totalRows+" aktivnosti · "+new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(Number(activitySummary.km||0))+" km · "+Number(activitySummary.pending||0)+" na čekanju · "+Number(activitySummary.approved||0)+" odobreno. Zbir obuhvata sve rezultate filtera.";
  activitiesBody.replaceChildren();if(!rows.length){const tr=document.createElement("tr"),td=cell("Nema aktivnosti koje odgovaraju odabranim kriterijima.","empty-cell");td.colSpan=6;tr.append(td);activitiesBody.append(tr);renderActivitySelectionCount();return;}
  for(const activity of rows){
   const participant=Array.isArray(activity.participants)?activity.participants[0]:activity.participants;
