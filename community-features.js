@@ -1,4 +1,4 @@
-import { raceSupabase } from "./supabase-client.js?v=20261127-01";
+import { raceSupabase } from "./supabase-client.js";
 
 const $ = (selector) => document.querySelector(selector);
 const challengeHost = $("#daily-challenges-list");
