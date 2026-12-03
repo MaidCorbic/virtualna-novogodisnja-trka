@@ -222,3 +222,51 @@ html[data-admin-theme="dark"] #admin-community-program textarea::placeholder { c
   #admin-community-program .community-admin-grid { grid-template-columns: minmax(0,1fr); }
   #admin-security .admin-security-table td { grid-template-columns: 92px minmax(0,1fr); }
 }
+
+
+/* Final admin dashboard polish: clearer hierarchy, consistent controls and focus states. */
+.admin-header {
+  border-bottom: 1px solid rgba(190, 205, 220, .72);
+  box-shadow: 0 8px 26px rgba(16, 39, 62, .055);
+}
+.admin-shell .panel,
+.admin-shell .data-panel,
+.admin-shell .admin-analytics {
+  min-width: 0;
+  box-shadow: 0 12px 34px rgba(14, 36, 58, .055);
+}
+.admin-shell button:focus-visible,
+.admin-shell a:focus-visible,
+.admin-shell input:focus-visible,
+.admin-shell select:focus-visible,
+.admin-shell textarea:focus-visible {
+  outline: 3px solid rgba(54, 132, 190, .32) !important;
+  outline-offset: 2px !important;
+}
+.admin-shell .table-wrap {
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.admin-shell .section-heading h2,
+.admin-shell .dashboard-heading h1 {
+  text-wrap: balance;
+}
+.admin-shell .status-message {
+  overflow-wrap: anywhere;
+}
+html[data-admin-theme="dark"] .admin-shell .panel,
+html[data-admin-theme="dark"] .admin-shell .data-panel,
+html[data-admin-theme="dark"] .admin-shell .admin-analytics {
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .18);
+}
+@media (max-width: 760px) {
+  .admin-shell .table-wrap { border-radius: 11px; }
+  .admin-shell .section-heading h2 { text-wrap: pretty; }
+  .admin-shell button,
+  .admin-shell .button,
+  .admin-shell .action-button { touch-action: manipulation; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-shell *,
+  .admin-header * { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
