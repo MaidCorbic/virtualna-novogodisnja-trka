@@ -1081,3 +1081,54 @@ html[data-theme="dark"] #rokovi .dates-intro .dates-stats.dates-stats-stack { bo
   #rokovi .dates-intro::before { inset: 5px -4px -5px 4px !important; border-radius: 23px !important; }
   #rokovi .dates-intro .dates-stats.dates-stats-stack { margin-top: 18px !important; padding-top: 15px !important; }
 }
+
+
+/* Dates intro: retain the new main panel, remove the extra offset backplate,
+   and give the left column a clearer editorial hierarchy. */
+#rokovi .dates-intro::before { content: none !important; display: none !important; }
+#rokovi .dates-intro {
+  text-align: left !important;
+  padding: clamp(26px, 3vw, 38px) clamp(22px, 2.7vw, 34px) 30px !important;
+  border-radius: 22px !important;
+}
+#rokovi .dates-intro > .section-kicker {
+  display: flex !important; width: fit-content !important;
+  margin: 0 0 20px !important; letter-spacing: .16em !important;
+}
+#rokovi .dates-intro > h2 {
+  max-width: 12ch !important; margin: 0 0 16px !important;
+  font-size: clamp(29px, 3vw, 39px) !important;
+  line-height: 1.08 !important; text-align: left !important;
+  letter-spacing: -.035em !important;
+}
+#rokovi .dates-intro > h2 em {
+  color: #8c6c36 !important; font-style: normal !important;
+}
+#rokovi .dates-intro > p {
+  max-width: 34ch !important; margin: 0 !important;
+  font-size: 13px !important; line-height: 1.78 !important;
+  text-align: left !important;
+}
+#rokovi .dates-intro .dates-stats.dates-stats-stack {
+  max-width: none !important; margin: 24px 0 0 !important;
+  padding-top: 20px !important;
+}
+#rokovi .dates-intro .dates-stats-stack .dates-minimum { border-radius: 12px !important; }
+html[data-theme="dark"] #rokovi .dates-intro > h2 em { color: #e7c47f !important; }
+@media (max-width: 959px) {
+  #rokovi .dates-intro { text-align: left !important; }
+  #rokovi .dates-intro > h2 { max-width: 16ch !important; }
+  #rokovi .dates-intro > p { max-width: 56ch !important; }
+  #rokovi .dates-intro .dates-stats.dates-stats-stack {
+    max-width: 520px !important; margin-inline: 0 !important;
+  }
+}
+@media (max-width: 520px) {
+  #rokovi .dates-intro {
+    padding: 23px 19px 22px !important; border-radius: 18px !important;
+  }
+  #rokovi .dates-intro > h2 { font-size: 30px !important; }
+  #rokovi .dates-intro .dates-stats.dates-stats-stack {
+    margin-top: 19px !important; padding-top: 16px !important;
+  }
+}
