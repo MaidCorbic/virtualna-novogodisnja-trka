@@ -55,16 +55,22 @@
       try { localStorage.setItem('vnt-a11y-' + key, enabled ? '1' : '0'); } catch (_) {}
     });
   });
+  const closeButton = document.getElementById('a11y-panel-close');
+  const summary = panel.querySelector('summary');
+  closeButton?.addEventListener('click', () => {
+    panel.open = false;
+    summary?.focus();
+  });
   const navOpenButton = document.getElementById('nav-a11y-open');
   navOpenButton?.addEventListener('click', () => {
     panel.open = true;
-    panel.querySelector('summary')?.focus();
+    summary?.focus();
   });
 
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && panel.open) {
       panel.open = false;
-      panel.querySelector('summary').focus();
+      summary?.focus();
     }
   });
 })();
