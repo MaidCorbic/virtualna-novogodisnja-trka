@@ -485,3 +485,43 @@
     contain-intrinsic-size: auto 760px;
   }
 }
+
+
+/* Accessibility panel header and close affordance. */
+.a11y-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 12px;
+}
+.a11y-panel-header h2 { margin: 3px 0 0 !important; }
+.a11y-panel-kicker {
+  color: #647a90;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .16em;
+}
+.a11y-panel-content .a11y-panel-close {
+  display: grid !important;
+  flex: 0 0 38px;
+  place-items: center;
+  width: 38px !important;
+  min-width: 38px;
+  min-height: 38px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid #cbd7e3 !important;
+  border-radius: 10px !important;
+  background: #edf3f8 !important;
+  color: #132d45 !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 27px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  cursor: pointer;
+}
+.a11y-panel-content .a11y-panel-close:hover {
+  border-color: #8babc4 !important;
+  background: #dceaf5 !important;
+}
