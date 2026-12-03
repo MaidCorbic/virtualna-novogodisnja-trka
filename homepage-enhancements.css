@@ -3015,3 +3015,54 @@ html[data-theme="dark"] #prijava .participant-quick-nav::-webkit-scrollbar-thumb
     white-space: nowrap !important;
   }
 }
+
+
+/* December 2026 — remove the prominent gold CTA treatment and center blue actions on desktop. */
+@media (min-width: 761px) {
+  #glavni-sadrzaj .hero-actions {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: center !important;
+    align-items: center !important;
+    justify-items: center !important;
+    text-align: center !important;
+  }
+  #glavni-sadrzaj .hero-actions > .button,
+  #glavni-sadrzaj .event-results-action > .button,
+  #glavni-sadrzaj .registration-countdown > .button,
+  #glavni-sadrzaj .contact-actions > .button,
+  #glavni-sadrzaj .community-actions > .button {
+    margin-inline: auto !important;
+    align-self: center !important;
+    justify-self: center !important;
+  }
+  #glavni-sadrzaj .event-results-action,
+  #glavni-sadrzaj .contact-actions,
+  #glavni-sadrzaj .community-actions {
+    justify-content: center !important;
+    justify-items: center !important;
+    text-align: center !important;
+  }
+}
+
+/* Secondary hero action: cool blue outline instead of the previous gold fill. */
+.hero-actions .button-how-to {
+  border: 1px solid rgba(133, 190, 225, .72) !important;
+  background: linear-gradient(135deg, rgba(31, 77, 111, .96), rgba(17, 48, 76, .98)) !important;
+  color: #f4f9fd !important;
+  box-shadow: 0 10px 25px rgba(7, 34, 57, .22), inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+.hero-actions .button-how-to:hover {
+  background: linear-gradient(135deg, #286b99, #17496f) !important;
+  box-shadow: 0 14px 30px rgba(7, 45, 76, .3) !important;
+}
+
+/* Keep the Admin shortcut in the same cool palette as the main navigation. */
+@media (min-width: 761px) {
+  .site-header #glavna-navigacija .nav-group-settings > .nav-admin {
+    border-color: rgba(83, 142, 184, .68) !important;
+    background: linear-gradient(135deg, #214f73, #123653) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 12px rgba(18, 42, 67, .16), inset 0 1px 0 rgba(255,255,255,.12) !important;
+  }
+}
