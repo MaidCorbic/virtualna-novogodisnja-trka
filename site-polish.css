@@ -686,7 +686,25 @@ html[data-theme="light"] #provjera-statusa .participant-status-result :where(.pa
 }
 
 
-/* Center participant status access guidance on desktop and mobile. */
+/* Center every title block in the participant support/status heading. */
+#provjera-statusa .registration-card-heading {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+  text-align: center !important;
+}
+#provjera-statusa .registration-card-heading .section-kicker {
+  display: flex !important;
+  width: fit-content !important;
+  margin-inline: auto !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+#provjera-statusa .registration-card-heading h2 {
+  width: 100% !important;
+  margin: 13px auto 0 !important;
+  text-align: center !important;
+}
 #provjera-statusa .registration-card-heading > p {
   display: block !important;
   width: 100% !important;
