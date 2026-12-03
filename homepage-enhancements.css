@@ -2626,3 +2626,27 @@ html[data-theme="dark"] .participant-progress {border-color:#38516a;background:#
   .privacy-section {contain-intrinsic-size:auto 850px}
   .site-footer {content-visibility:auto;contain-intrinsic-size:auto 340px}
 }
+
+
+/* Public section action buttons: one consistent finish across forms and cards. */
+#glavni-sadrzaj :is(.button,.registration-submit,.contact-submit,.community-submit) {
+  min-height:46px;border-radius:12px;font-weight:850;
+  transition:transform .17s ease,box-shadow .17s ease,border-color .17s ease,filter .17s ease;
+}
+#glavni-sadrzaj :is(.button,.registration-submit,.contact-submit,.community-submit):focus-visible {
+  outline:3px solid rgba(45,119,177,.42);outline-offset:3px;
+}
+@media(hover:hover) {
+  #glavni-sadrzaj :is(.button,.registration-submit,.contact-submit,.community-submit):hover:not(:disabled) {
+    transform:translateY(-2px);box-shadow:0 10px 22px rgba(11,35,60,.12);filter:saturate(1.04);
+  }
+}
+@media(max-width:640px) {
+  #glavni-sadrzaj :is(.registration-submit,.contact-submit,.community-submit) {
+    width:100%;min-height:49px;padding:12px 15px;border-radius:13px;font-size:12px;
+  }
+  #glavni-sadrzaj .button {min-height:44px;border-radius:11px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #glavni-sadrzaj :is(.button,.registration-submit,.contact-submit,.community-submit) {transition:none}
+}
