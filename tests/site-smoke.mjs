@@ -442,6 +442,8 @@ try {
   console.log("PASS: password recovery is isolated from admin pagination and updates the password.");
   await inspectAdminMobile();
   console.log("PASS: admin login page, module loading and mobile layout checks.");
+  await inspectAdminResponsiveWidths();
+  console.log("PASS: admin login and dashboard responsive checks at 320–1440px.");
   await inspect("desktop", { viewport: { width: 1440, height: 1000 } });
   await inspect("desktop-compact", { viewport: { width: 1024, height: 900 } });
   await inspect("desktop-tablet", { viewport: { width: 820, height: 900 } });
