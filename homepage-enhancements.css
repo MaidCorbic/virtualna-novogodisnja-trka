@@ -2292,3 +2292,88 @@ html[data-palette="dark"] #privatnost .privacy-note-body .privacy-note-disclaime
     padding-top:85px !important;
   }
 }
+
+
+/* 03 Dec 2026 — mobile edition mark: black at load, then a new accent every five seconds. */
+@media (max-width:760px) {
+  .site-header .brand-edition-mark {
+    color:#050608!important;
+    background:none!important;
+    -webkit-background-clip:border-box!important;
+    background-clip:border-box!important;
+    -webkit-text-fill-color:currentColor!important;
+    animation:edition-mobile-cycle 25s ease-in-out infinite!important;
+    text-shadow:0 1px 0 rgba(255,255,255,.28);
+    will-change:color;
+  }
+  .site-header .brand-edition-mark span {
+    color:inherit!important;
+    -webkit-text-fill-color:currentColor!important;
+  }
+}
+@keyframes edition-mobile-cycle {
+  0%,100% {color:#050608}
+  20% {color:#2476c7}
+  40% {color:#b27b25}
+  60% {color:#8256bd}
+  80% {color:#21866a}
+}
+@media (prefers-reduced-motion:reduce) {
+  .site-header .brand-edition-mark {animation:none!important;color:#050608!important}
+}
+
+/* Dark appearance contrast pass for page copy, interactive controls and data surfaces. */
+html[data-theme="dark"] body,
+html[data-theme="dark"] #glavni-sadrzaj {color:#e8eef6}
+html[data-theme="dark"] p,
+html[data-theme="dark"] li,
+html[data-theme="dark"] label,
+html[data-theme="dark"] figcaption,
+html[data-theme="dark"] .section-lead,
+html[data-theme="dark"] .intro-copy>p,
+html[data-theme="dark"] .community-intro,
+html[data-theme="dark"] .faq-answer,
+html[data-theme="dark"] .faq-item p,
+html[data-theme="dark"] .privacy-card p,
+html[data-theme="dark"] .contact-copy p,
+html[data-theme="dark"] .activity-note,
+html[data-theme="dark"] .date-row p {color:#c5d2df}
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] .section-heading h2,
+html[data-theme="dark"] .leaderboard-heading h3,
+html[data-theme="dark"] .community-section h2 {color:#edf4fb}
+html[data-theme="dark"] .section-kicker,
+html[data-theme="dark"] .section-eyebrow,
+html[data-theme="dark"] .eyebrow {color:#e7c477}
+html[data-theme="dark"] .step-card,
+html[data-theme="dark"] .activity-tile,
+html[data-theme="dark"] .activity-tile-premium,
+html[data-theme="dark"] .contact-card,
+html[data-theme="dark"] .privacy-card,
+html[data-theme="dark"] .faq-item,
+html[data-theme="dark"] .community-card,
+html[data-theme="dark"] .public-community-card,
+html[data-theme="dark"] .event-calendar-card,
+html[data-theme="dark"] .participant-quick-card {
+ color:#e5eef7;background:#14283d;border-color:#30485f
+}
+html[data-theme="dark"] input:not([type=checkbox]):not([type=radio]),
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+ color:#edf4fb!important;background:#102338!important;border-color:#3a566d!important
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {color:#9aafc1!important}
+html[data-theme="dark"] select option {color:#edf4fb;background:#102338}
+html[data-theme="dark"] .table-wrap,
+html[data-theme="dark"] table {border-color:#344d63}
+html[data-theme="dark"] th {color:#e1edf6;background:#1b354c}
+html[data-theme="dark"] td {color:#d4e0eb;border-color:#30485f}
+html[data-theme="dark"] .faq-item summary,
+html[data-theme="dark"] .privacy-card h3,
+html[data-theme="dark"] .community-card h3 {color:#edf4fb}
+html[data-theme="dark"] .faq-item summary::after {color:#e7c477}
+html[data-theme="dark"] .site-header .brand-edition-mark {text-shadow:0 1px 8px rgba(0,0,0,.2)}
