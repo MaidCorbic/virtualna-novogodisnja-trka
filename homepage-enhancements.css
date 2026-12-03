@@ -2398,3 +2398,22 @@ html[data-theme="dark"] .site-header .brand-edition-mark {text-shadow:0 1px 8px 
 @media (prefers-reduced-motion:reduce) {
   html[data-theme="dark"] .site-header .brand-edition-mark {color:#f2f5fa!important}
 }
+\n\n/* Mobile header: spell out FIRST while retaining the compact #1 desktop lockup. */
+.site-header .brand-edition-mark .edition-mobile-first {display:none!important}
+@media (max-width:760px) {
+  .site-header .brand-edition-mark .edition-desktop-number {display:none!important}
+  .site-header .brand-edition-mark .edition-mobile-first {display:inline!important}
+  #glavna-navigacija .nav-group-participant > .nav-cta {
+    min-height:50px!important;
+    padding:13px 16px!important;
+    font-size:16px!important;
+    font-weight:850!important;
+    line-height:1.2!important;
+    letter-spacing:.015em!important;
+    text-align:center!important;
+    justify-content:center!important;
+  }
+}
+@media (min-width:761px) {
+  .site-header .brand-edition-mark .edition-mobile-first {display:none!important}
+}
