@@ -2911,3 +2911,107 @@ html[data-theme="dark"] #prijava .participant-quick-nav::-webkit-scrollbar-thumb
     font-weight: 800 !important;
   }
 }
+
+
+/* Final correction after responsive smoke testing:
+   keep the desktop shortcuts and Admin visible, and compact the 1024px header
+   without reducing the actual tap targets below a usable size. */
+@media (min-width: 1280px) {
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#mapa-uspjeha"],
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#zid-finishera"],
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#rokovi"] {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 38px !important;
+    padding-inline: clamp(7px, .62vw, 11px) !important;
+    font-size: clamp(10px, .78vw, 12px) !important;
+    font-weight: 850 !important;
+    white-space: nowrap !important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-admin {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 36px !important;
+    margin-left: 2px !important;
+    padding: 7px 12px !important;
+    border: 1px solid rgba(190, 145, 65, .72) !important;
+    border-radius: 10px !important;
+    background: linear-gradient(135deg, #fffaf0 0%, #f1e2bd 100%) !important;
+    color: #173653 !important;
+    box-shadow: 0 4px 12px rgba(18, 42, 67, .12), inset 0 1px 0 rgba(255,255,255,.9) !important;
+    font-size: 11px !important;
+    font-weight: 900 !important;
+    letter-spacing: .045em !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .site-header .header-inner .brand {
+    flex: 0 0 154px !important;
+    width: 154px !important;
+    min-width: 154px !important;
+    max-width: 154px !important;
+  }
+  .site-header #glavna-navigacija {
+    gap: 3px !important;
+  }
+  .site-header #glavna-navigacija > .nav-group-explore {
+    gap: 0 !important;
+    margin-left: 4px !important;
+  }
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#mapa-uspjeha"],
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#zid-finishera"],
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#rokovi"] {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    min-height: 35px !important;
+    padding-inline: 4px !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings {
+    gap: 3px !important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools {
+    gap: 3px !important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > button {
+    flex: 0 0 30px !important;
+    width: 30px !important;
+    min-width: 30px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > .language-picker {
+    flex: 0 0 62px !important;
+    width: 62px !important;
+    min-width: 62px !important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > .language-picker select {
+    width: 62px !important;
+    min-width: 62px !important;
+    max-width: 62px !important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-admin {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 32px !important;
+    margin-left: 2px !important;
+    padding: 5px 8px !important;
+    border: 1px solid rgba(190, 145, 65, .72) !important;
+    border-radius: 9px !important;
+    background: linear-gradient(135deg, #fffaf0 0%, #f1e2bd 100%) !important;
+    color: #173653 !important;
+    font-size: 10px !important;
+    font-weight: 900 !important;
+    white-space: nowrap !important;
+  }
+}
