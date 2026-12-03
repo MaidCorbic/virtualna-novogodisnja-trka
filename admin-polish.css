@@ -270,3 +270,68 @@ html[data-admin-theme="dark"] .admin-shell .admin-analytics {
   .admin-shell *,
   .admin-header * { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+
+/* Admin visual system: consistent page grid, stronger section hierarchy and form alignment. */
+.admin-shell {
+  width: min(1440px, calc(100% - 40px));
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: clamp(22px, 3vw, 42px) 0 64px;
+}
+.admin-shell form,
+.admin-shell form label,
+.admin-shell .form-row,
+.admin-shell .form-group,
+.admin-shell .field-group {
+  text-align: left !important;
+}
+.admin-shell input:not([type="checkbox"]):not([type="radio"]),
+.admin-shell select,
+.admin-shell textarea {
+  text-align: left !important;
+}
+.admin-shell input::placeholder,
+.admin-shell textarea::placeholder { text-align: left !important; }
+.admin-shell .section-heading,
+.admin-shell .dashboard-heading,
+.admin-shell .panel-heading {
+  text-align: left;
+}
+.admin-shell .panel,
+.admin-shell .data-panel,
+.admin-shell .admin-analytics {
+  border-radius: 18px;
+  border-color: rgba(143, 165, 188, .32);
+}
+.admin-shell .section-heading { margin-bottom: 18px; }
+.admin-shell .section-heading h2 { font-size: clamp(18px, 1.5vw, 23px); }
+.admin-shell input:not([type="checkbox"]):not([type="radio"]),
+.admin-shell select,
+.admin-shell textarea {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.admin-shell button,
+.admin-shell .button,
+.admin-shell .action-button {
+  border-radius: 10px;
+}
+.admin-shell .table-wrap {
+  border: 1px solid rgba(143, 165, 188, .28);
+  border-radius: 13px;
+}
+html[data-admin-theme="dark"] .admin-shell .panel,
+html[data-admin-theme="dark"] .admin-shell .data-panel,
+html[data-admin-theme="dark"] .admin-shell .admin-analytics {
+  border-color: #30465e;
+  background: linear-gradient(155deg, #172b40, #122338);
+}
+@media (max-width: 760px) {
+  .admin-shell { width: min(100% - 24px, 680px); padding-top: 18px; }
+  .admin-header { padding-inline: 12px; }
+  .admin-header-actions { gap: 8px; }
+  .admin-shell .panel,
+  .admin-shell .data-panel,
+  .admin-shell .admin-analytics { border-radius: 14px; }
+}
