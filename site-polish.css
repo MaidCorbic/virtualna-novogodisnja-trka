@@ -1656,3 +1656,52 @@ html[data-theme="dark"] #pitanja .section-heading.centered::before {
     flex: none !important;
   }
 }
+
+
+/* Global form readability: align field copy and controls to the left. */
+main form,
+main form label,
+main form .form-field,
+main form .registration-field,
+main form .field,
+main form .form-group {
+  text-align: left;
+}
+main input:not([type="checkbox"]):not([type="radio"]),
+main select,
+main textarea {
+  text-align: left;
+}
+main input::placeholder,
+main textarea::placeholder { text-align: left; }
+main form label,
+main form .form-field > label,
+main form .registration-field > label,
+main form .field > label {
+  justify-items: start;
+  align-items: start;
+}
+main form label > span,
+main form label > small,
+main form .form-help,
+main form .field-hint { text-align: left; }
+main input:not([type="checkbox"]):not([type="radio"]),
+main select,
+main textarea {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  main form { gap: 14px; }
+  main form input:not([type="checkbox"]):not([type="radio"]),
+  main form select,
+  main form textarea { min-height: 44px; font-size: 16px; }
+}
+
+/* More consistent vertical rhythm and card spacing without changing content. */
+main section:not(.hero) { scroll-margin-top: 92px; }
+main .wrap { min-width: 0; }
+main .section-heading { text-wrap: balance; }
+main .card,
+main .panel,
+main .form-card { min-width: 0; }
