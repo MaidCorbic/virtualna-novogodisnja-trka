@@ -66,3 +66,43 @@ html.a11y-keyboard-focus :focus-visible {
 html.a11y-left-align body :where(p,li,dd,blockquote) {
   text-align: left !important;
 }
+
+
+/* Expanded accessibility controls — all options are optional and user-controlled. */
+html.a11y-extra-large-text { font-size: 125%; }
+html.a11y-highlight-headings body :where(h1,h2,h3,h4,h5,h6) {
+  text-decoration: underline;
+  text-decoration-color: #d2a44f;
+  text-decoration-thickness: .12em;
+  text-underline-offset: .2em;
+  text-decoration-skip-ink: auto;
+}
+html.a11y-low-saturation body { filter: saturate(.45); }
+.a11y-reading-guide-overlay {
+  position: fixed;
+  z-index: 1100;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent calc(50% - 19px),
+    rgba(35, 105, 160, .12) calc(50% - 19px),
+    rgba(35, 105, 160, .12) calc(50% + 19px),
+    transparent calc(50% + 19px)
+  );
+  border-top: 2px solid rgba(26, 104, 168, .78);
+  border-bottom: 2px solid rgba(26, 104, 168, .78);
+  box-sizing: border-box;
+}
+.a11y-panel-content { max-height: min(72vh, 620px); overflow-y: auto; overscroll-behavior: contain; }
+.a11y-panel-content button { min-height: 46px; }
+.a11y-panel-content button:focus-visible,
+.a11y-widget summary:focus-visible { outline: 3px solid #b87916; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .a11y-widget { right: 10px; bottom: 72px; }
+  .a11y-panel-content { bottom: 124px; max-height: min(68vh, 560px); }
+  .a11y-widget summary { min-height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .a11y-reading-guide-overlay { transition: none !important; }
+}
