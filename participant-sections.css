@@ -975,6 +975,7 @@ html[data-theme="dark"] #pitanja .faq-topic .faq-item > p {
   #pitanja .faq-heading > p { font-size: 13px !important; line-height: 1.65 !important; }
   #pitanja .faq-topic-grid {
     grid-template-columns: minmax(0,1fr) !important;
+    grid-auto-rows: auto !important;
     gap: 12px !important;
   }
   #pitanja .faq-topic {
