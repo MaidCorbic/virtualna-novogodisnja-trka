@@ -1787,3 +1787,81 @@ html[data-theme="dark"] .a11y-widget .a11y-widget-icon {
     max-width:100%!important;
   }
 }
+
+
+/* Override the older high-specificity transparent-surface lock. */
+@media(min-width:761px) {
+  html body .a11y-widget details > summary {
+    display:flex!important;
+    justify-content:flex-start!important;
+    width:184px!important;
+    min-width:184px!important;
+    max-width:184px!important;
+    min-height:48px!important;
+    height:48px!important;
+    max-height:48px!important;
+    padding:8px 13px!important;
+    border:1px solid rgba(232,196,119,.86)!important;
+    border-radius:999px!important;
+    background:#0b1930!important;
+    background-color:#0b1930!important;
+    background-image:linear-gradient(135deg,#102541 0%,#0b1930 100%)!important;
+    color:#fff!important;
+    box-shadow:0 8px 26px rgba(5,18,36,.28),inset 0 1px 0 rgba(255,255,255,.08)!important;
+  }
+  html body .a11y-widget details > summary > .a11y-widget-icon {
+    display:grid!important;
+    place-items:center!important;
+    flex:0 0 29px!important;
+    width:29px!important;
+    min-width:29px!important;
+    height:29px!important;
+    border:0!important;
+    border-radius:50%!important;
+    background:#e8c477!important;
+    background-color:#e8c477!important;
+    background-image:linear-gradient(145deg,#f1d99e 0%,#e8c477 100%)!important;
+    color:#0b1930!important;
+    box-shadow:none!important;
+  }
+  html body .a11y-widget details > summary:hover {
+    background:#142d49!important;
+    background-color:#142d49!important;
+    background-image:linear-gradient(135deg,#173653 0%,#102541 100%)!important;
+  }
+}
+@media(max-width:760px) {
+  html body .site-header .a11y-widget details > summary {
+    display:grid!important;
+    place-items:center!important;
+    width:35px!important;
+    min-width:35px!important;
+    max-width:35px!important;
+    height:35px!important;
+    min-height:35px!important;
+    max-height:35px!important;
+    padding:0!important;
+    border:1px solid rgba(245,220,164,.95)!important;
+    border-radius:50%!important;
+    background:#e8c477!important;
+    background-color:#e8c477!important;
+    background-image:linear-gradient(145deg,#f1d99e 0%,#e8c477 100%)!important;
+    color:#0b1930!important;
+    box-shadow:0 3px 10px rgba(4,18,32,.18),inset 0 1px 0 rgba(255,255,255,.65)!important;
+  }
+  html body .site-header .a11y-widget details > summary > .a11y-widget-icon {
+    display:grid!important;
+    place-items:center!important;
+    flex:0 0 22px!important;
+    width:22px!important;
+    min-width:22px!important;
+    height:22px!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    background-color:transparent!important;
+    background-image:none!important;
+    color:#0b1930!important;
+    box-shadow:none!important;
+  }
+}
