@@ -2787,3 +2787,66 @@ html.a11y-flat-display :where(*, *::before, *::after) {
 #rezultati .event-results-note {
   display:none!important;
 }
+
+
+/* Hide the public success map on desktop and mobile; retain the finisher wall. */
+#mapa-uspjeha {
+  display: none !important;
+}
+
+/* Move the shared-result section closer to the preceding leaderboard. */
+#rezultati.event-results-section {
+  padding-top: clamp(28px, 3.2vw, 42px) !important;
+}
+#rezultati > .wrap > .section-heading {
+  margin-top: 0 !important;
+  margin-bottom: clamp(14px, 1.8vw, 22px) !important;
+}
+#rezultati .community-goal {
+  margin-top: 0 !important;
+}
+
+/* Consistent typography and sizing across every hamburger-menu action. */
+@media (max-width: 1279px) {
+  #glavna-navigacija .nav-mobile-group > a,
+  #glavna-navigacija .nav-group-settings > .nav-tools > button,
+  #glavna-navigacija .nav-group-settings > .nav-admin {
+    font-family: inherit !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    font-style: normal !important;
+    letter-spacing: 0 !important;
+    line-height: 1.35 !important;
+    text-transform: none !important;
+    font-variant: normal !important;
+  }
+  #glavna-navigacija .nav-mobile-group > a {
+    min-height: 40px !important;
+    padding: 9px 12px !important;
+  }
+  #glavna-navigacija .nav-group-participant > .nav-cta,
+  #glavna-navigacija .nav-group-settings > .nav-admin {
+    min-height: 40px !important;
+    padding: 9px 12px !important;
+  }
+}
+
+/* Reduce off-screen rendering work while preserving normal document flow. */
+@media (min-width: 761px) {
+  main > section:not(#pocetak):not(#rezultati) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
+  }
+}
+@media (max-width: 760px) {
+  main > section:not(#pocetak):not(#rezultati) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 560px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #glavna-navigacija .nav-mobile-group > a {
+    transition: none !important;
+    animation: none !important;
+  }
+}
