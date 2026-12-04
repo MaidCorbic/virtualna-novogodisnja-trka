@@ -42,17 +42,32 @@ async function inspect(label, contextOptions) {
   await page.goto(base, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.waitForTimeout(1200);
   if (label === "mobile-iphone") {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.evaluate(() => document.documentElement.classList.add("a11y-reduce-motion"));
     const movement = await page.locator(".site-header .santa-walker").evaluate(async node => {
-      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
-        || document.documentElement.classList.contains("a11y-reduce-motion");
-      const before = node.getBoundingClientRect().left;
-      await new Promise(resolve => setTimeout(resolve, 1100));
-      const after = node.getBoundingClientRect().left;
-      return { reduced, delta: Math.abs(after - before), animation: getComputedStyle(node).animationName };
+      const sampleRange = () => new Promise(resolve => {
+        let min = Infinity, max = -Infinity;
+        const started = performance.now();
+        const sample = now => {
+          const left = node.getBoundingClientRect().left;
+          min = Math.min(min, left);
+          max = Math.max(max, left);
+          if (now - started < 2300) requestAnimationFrame(sample);
+          else resolve(max - min);
+        };
+        requestAnimationFrame(sample);
+      });
+      const idleRange = await sampleRange();
+      window.scrollTo({ top: Math.round(document.documentElement.scrollHeight * .38), behavior: "instant" });
+      await new Promise(resolve => setTimeout(resolve, 180));
+      const scrollRange = await sampleRange();
+      const style = getComputedStyle(node);
+      return { idleRange, scrollRange, animation: style.animationName,
+        duration: style.animationDuration, playState: style.animationPlayState };
     });
-    assert.equal(movement.reduced, false, "mobile-iphone: Santa movement test runs with motion enabled");
-    assert.ok(movement.animation.startsWith("santa-route") && movement.delta >= 2,
-      `mobile-iphone: Santa must visibly change position, got ${JSON.stringify(movement)}`);
+    assert.ok(movement.animation.startsWith("santa-route") && movement.duration === "9.5s"
+      && movement.playState === "running" && movement.idleRange >= 3 && movement.scrollRange >= 3,
+      `mobile-iphone: Santa must move while idle and scrolling, even when reduced motion is enabled: ${JSON.stringify(movement)}`);
   }
   if (label.startsWith("mobile")) {
     // Load the award images before measuring their visible bounds; they are lazy-loaded below the fold.
@@ -418,15 +433,34 @@ async function inspect(label, contextOptions) {
   assert.ok(metrics.scrollWidth <= metrics.width + 1, `${label}: horizontal overflow ${metrics.scrollWidth}px > ${metrics.width}px`);
   if (label.startsWith("mobile")) {
     await page.locator(".site-footer").scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => document.querySelector(".site-header")?.classList.contains("is-footer-visible"), null, { timeout: 3000 });
-    const hiddenAtFooter = await page.locator(".site-header").evaluate(node => getComputedStyle(node).visibility === "hidden" && node.getAttribute("aria-hidden") === "true");
-    assert.equal(hiddenAtFooter, true, `${label}: sticky header hides when the footer enters the viewport`);
-    const santaPaused = await page.locator(".site-header .santa-walker").evaluate(node => getComputedStyle(node).animationPlayState === "paused");
-    assert.equal(santaPaused, true, `${label}: Santa animation pauses when the header is hidden at the footer`);
+    const footerHeader = await page.locator(".site-header").evaluate(node => ({
+      visible: getComputedStyle(node).visibility !== "hidden",
+      ariaHidden: node.getAttribute("aria-hidden"),
+      position: getComputedStyle(node).position,
+      hasFooterHideClass: node.classList.contains("is-footer-visible")
+    }));
+    assert.equal(footerHeader.visible, true, `${label}: sticky header stays visible at the footer`);
+    assert.equal(footerHeader.ariaHidden, "false", `${label}: sticky header remains available to assistive technology while scrolling`);
+    assert.equal(footerHeader.position, "sticky", `${label}: sticky header remains fixed in the viewport`);
+    assert.equal(footerHeader.hasFooterHideClass, false, `${label}: scrolling does not apply the footer hide state`);
+    const footerMovement = await page.locator(".site-header .santa-walker").evaluate(async node => {
+      let min = Infinity, max = -Infinity;
+      const started = performance.now();
+      await new Promise(resolve => {
+        const sample = now => {
+          const left = node.getBoundingClientRect().left;
+          min = Math.min(min, left);
+          max = Math.max(max, left);
+          if (now - started < 2300) requestAnimationFrame(sample);
+          else resolve();
+        };
+        requestAnimationFrame(sample);
+      });
+      return { range:max-min, playState:getComputedStyle(node).animationPlayState };
+    });
+    assert.ok(footerMovement.range >= 3 && footerMovement.playState === "running",
+      `${label}: Santa continues moving when the page is scrolled to the footer: ${JSON.stringify(footerMovement)}`);
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-    await page.waitForFunction(() => !document.querySelector(".site-header")?.classList.contains("is-footer-visible"), null, { timeout: 3000 });
-    const restoredAfterFooter = await page.locator(".site-header").evaluate(node => getComputedStyle(node).visibility !== "hidden" && node.getAttribute("aria-hidden") === "false");
-    assert.equal(restoredAfterFooter, true, `${label}: sticky header returns when scrolling away from the footer`);
   }
   await page.screenshot({ path: `artifacts/${label}.png`, fullPage: true });
   await context.close();
