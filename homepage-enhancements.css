@@ -2244,23 +2244,6 @@ html[data-palette="dark"] #privatnost .privacy-note-body .privacy-note-disclaime
   }
 }
 
-/* Center the carousel pause/play glyph optically inside its circular control. */
-.hero-carousel-toggle {
-  display:flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  padding:0 !important;
-  text-align:center !important;
-  line-height:1 !important;
-}
-.hero-carousel-toggle > span {
-  display:block !important;
-  width:1em !important;
-  margin:0 auto !important;
-  padding:0 !important;
-  text-align:center !important;
-  line-height:1 !important;
-}
 
 
 /* Desktop spacing refinement requested for the hero and three section openings. */
