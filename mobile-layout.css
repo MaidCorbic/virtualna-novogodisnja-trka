@@ -340,3 +340,508 @@
   #glavna-navigacija .nav-mobile-group,
   #glavna-navigacija .nav-mobile-group > a { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
+
+
+/* Final visual pass — phone-first composition across every public section.
+   Uses the existing winter palette and card language; desktop rules are untouched. */
+@media (max-width: 760px) {
+  :root {
+    --mobile-gutter: 18px;
+    --mobile-card-radius: 16px;
+  }
+
+  body { overflow-x: clip !important; }
+  .wrap { width: calc(100% - 36px) !important; max-width: 680px !important; }
+  main { overflow: clip !important; }
+  main > section.section,
+  main > section.wrap,
+  main > .countdown-section {
+    scroll-margin-top: 82px !important;
+  }
+
+  /* Shared section hierarchy */
+  main > section.section {
+    padding: 46px 0 !important;
+  }
+  main > section.section.wrap {
+    padding-inline: 0 !important;
+  }
+  .section-heading {
+    width: 100% !important;
+    max-width: 620px !important;
+    margin: 0 auto 22px !important;
+  }
+  .section-heading .section-kicker,
+  .section-kicker {
+    font-size: 9px !important;
+    line-height: 1.5 !important;
+    letter-spacing: .15em !important;
+  }
+  .section-heading h2,
+  .section-heading h3,
+  .dates-intro h2,
+  .participant-zone-heading h2,
+  .community-volunteer-copy h2,
+  .contact-copy h2,
+  .issue-report-copy h2,
+  #dnevni-izazovi > h2,
+  #privatnost .section-heading h2 {
+    font-size: clamp(25px, 7.1vw, 34px) !important;
+    line-height: 1.13 !important;
+    letter-spacing: -.035em !important;
+    text-wrap: balance;
+  }
+  .section-heading p,
+  .dates-intro > p,
+  .community-intro,
+  .community-volunteer-copy > p,
+  .contact-copy > p,
+  .issue-report-copy > p {
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+    text-wrap: pretty;
+  }
+
+  /* Hero: strong first impression without crowding the viewport. */
+  #pocetak.hero {
+    min-height: 0 !important;
+    padding: 74px 0 28px !important;
+  }
+  #pocetak .hero-content {
+    width: calc(100% - 36px) !important;
+    max-width: 620px !important;
+    padding: 32px 0 24px !important;
+    gap: 16px !important;
+  }
+  #pocetak .hero-copy {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  #pocetak .hero-copy h1 {
+    font-size: clamp(34px, 10vw, 48px) !important;
+    line-height: 1.02 !important;
+    letter-spacing: -.045em !important;
+    text-wrap: balance;
+  }
+  #pocetak .hero-lead {
+    max-width: 36ch !important;
+    margin-inline: auto !important;
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+  }
+  #pocetak .hero-actions {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 360px !important;
+    margin: 18px auto 0 !important;
+    gap: 9px !important;
+  }
+  #pocetak .hero-actions > .button {
+    width: 100% !important;
+    min-height: 46px !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+  }
+  #pocetak .hero-challenge-carousel {
+    width: calc(100% - 36px) !important;
+    max-width: 620px !important;
+    margin: 0 auto 20px !important;
+  }
+  #pocetak .hero-event-card.challenge-glow-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 17px !important;
+    border-radius: 18px !important;
+  }
+  #pocetak .challenge-card-head {
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+  #pocetak .challenge-card-brand { font-size: 10px !important; }
+  #pocetak .challenge-card-season { font-size: clamp(23px, 7vw, 32px) !important; }
+  #pocetak .challenge-main-period { font-size: 11px !important; }
+  #pocetak .challenge-dates {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 7px !important;
+  }
+  #pocetak .challenge-date { min-width: 0 !important; padding: 10px !important; }
+  #pocetak .challenge-date-separator { display: none !important; }
+  #pocetak .challenge-distance-panel {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+    padding: 13px !important;
+  }
+  #pocetak .challenge-card-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  #pocetak .challenge-fact { min-width: 0 !important; padding: 10px 8px !important; }
+  #pocetak .hero-bottomline { width: calc(100% - 36px) !important; margin-inline: auto !important; }
+  #pocetak .hero-carousel-bar { width: calc(100% - 36px) !important; margin-inline: auto !important; }
+
+  /* Both countdown experiences: balanced two-by-two timer tiles. */
+  #novagodina.new-year-countdown,
+  .registration-open-banner,
+  .extended-countdown-section {
+    width: calc(100% - 28px) !important;
+    margin-inline: auto !important;
+  }
+  #novagodina { padding-block: 16px !important; }
+  #novagodina .new-year-countdown__panel {
+    padding: 25px 16px !important;
+    border-radius: 18px !important;
+  }
+  #novagodina .new-year-countdown__content { width: 100% !important; }
+  #novagodina .new-year-countdown__content h2 {
+    font-size: clamp(23px, 7vw, 31px) !important;
+    line-height: 1.15 !important;
+  }
+  #novagodina .new-year-countdown__timer,
+  .extended-period-countdown .countdown-units {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+    width: 100% !important;
+    max-width: 360px !important;
+    margin: 18px auto 0 !important;
+  }
+  #novagodina .new-year-countdown__unit,
+  .extended-period-countdown .countdown-unit {
+    min-width: 0 !important;
+    padding: 12px 8px !important;
+    border-radius: 12px !important;
+    text-align: center !important;
+  }
+  #novagodina .new-year-countdown__unit strong,
+  .extended-period-countdown .countdown-unit strong {
+    font-size: clamp(24px, 8vw, 34px) !important;
+    line-height: 1 !important;
+  }
+  .registration-open-banner,
+  .extended-countdown-section { padding-block: 14px !important; }
+  .countdown-shell {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+    padding: 20px 17px !important;
+    border-radius: 17px !important;
+  }
+  .countdown-intro h2 {
+    font-size: clamp(23px, 7vw, 30px) !important;
+    line-height: 1.14 !important;
+  }
+  .countdown-intro p { font-size: 12px !important; line-height: 1.65 !important; }
+  .registration-countdown { width: 100% !important; }
+  .registration-countdown > .button {
+    width: 100% !important;
+    min-height: 44px !important;
+    justify-content: center !important;
+  }
+
+  /* How-to and activity cards: tidy two-column rhythm, then single column on narrow phones. */
+  #ucesce .steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  #ucesce .step-card {
+    min-width: 0 !important;
+    padding: 14px 12px !important;
+    border-radius: 14px !important;
+  }
+  #ucesce .step-card h3 { font-size: 13px !important; line-height: 1.35 !important; }
+  #ucesce .step-card p { font-size: 11px !important; line-height: 1.55 !important; }
+  #ucesce .step-number { width: 30px !important; height: 30px !important; }
+  #aktivnosti .activity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+  }
+  #aktivnosti .activity-tile {
+    min-width: 0 !important;
+    min-height: 104px !important;
+    padding: 15px 12px !important;
+    border-radius: 14px !important;
+  }
+  #aktivnosti .activity-tile strong { font-size: 13px !important; line-height: 1.3 !important; }
+  #aktivnosti .activity-tile small { font-size: 10px !important; line-height: 1.45 !important; }
+  #aktivnosti .activity-proof-panel { padding: 15px !important; border-radius: 14px !important; }
+  #aktivnosti .activity-proof-panel p { font-size: 12px !important; line-height: 1.6 !important; }
+
+  /* Rules and dates: clear hierarchy, consistent cards and readable details. */
+  #pravila .rules-groups { gap: 13px !important; }
+  #pravila .rules-group {
+    padding: 15px !important;
+    border-radius: 16px !important;
+  }
+  #pravila .rules-group-heading { align-items: flex-start !important; gap: 10px !important; }
+  #pravila .rules-group-heading > span { flex: 0 0 auto !important; }
+  #pravila .rule-card {
+    align-items: flex-start !important;
+    padding: 12px !important;
+    border-radius: 12px !important;
+  }
+  #pravila .rule-card > span { flex: 0 0 28px !important; }
+  #pravila .rule-card h3 { margin: 0 0 5px !important; font-size: 12px !important; line-height: 1.4 !important; }
+  #pravila .rule-card p { font-size: 11px !important; line-height: 1.6 !important; }
+
+  #rokovi .dates-intro { margin-bottom: 22px !important; }
+  #rokovi .dates-stats { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 7px !important; }
+  #rokovi .dates-minimum { min-width: 0 !important; padding: 11px 7px !important; }
+  #rokovi .dates-minimum > strong { font-size: 24px !important; }
+  #rokovi .dates-minimum > span { font-size: 9px !important; line-height: 1.35 !important; }
+  #rokovi .date-timeline { gap: 10px !important; }
+  #rokovi .date-row {
+    display: grid !important;
+    grid-template-columns: 36px minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 11px !important;
+    padding: 15px !important;
+    border-radius: 15px !important;
+    text-align: left !important;
+  }
+  #rokovi .date-marker { width: 34px !important; height: 34px !important; margin: 0 !important; }
+  #rokovi .date-row > div:last-child { width: auto !important; text-align: left !important; }
+  #rokovi .date-row h3 { font-size: 15px !important; line-height: 1.35 !important; text-align: left !important; }
+  #rokovi .date-row p { font-size: 11px !important; line-height: 1.6 !important; text-align: left !important; }
+  #rokovi .date-explainer { padding: 14px !important; font-size: 11px !important; line-height: 1.6 !important; }
+
+  /* FAQ, awards and shared progress. */
+  #pitanja .faq-list { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; }
+  #pitanja .faq-item { border-radius: 13px !important; }
+  #pitanja .faq-item summary { padding: 14px 15px !important; font-size: 12px !important; line-height: 1.5 !important; }
+  #pitanja .faq-item > p { padding: 0 15px 15px !important; font-size: 11px !important; line-height: 1.65 !important; }
+
+  #nagrade .awards-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 13px !important;
+  }
+  #nagrade .award-card {
+    display: grid !important;
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr) !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 13px !important;
+    border-radius: 16px !important;
+  }
+  #nagrade .podium-art { min-width: 0 !important; width: 100% !important; }
+  #nagrade .podium-object { max-width: 100% !important; }
+  #nagrade .award-copy { min-width: 0 !important; text-align: left !important; }
+  #nagrade .award-copy h3 { font-size: 17px !important; line-height: 1.25 !important; }
+  #nagrade .award-copy p { font-size: 11px !important; line-height: 1.55 !important; }
+  #nagrade .awards-note { margin-top: 15px !important; font-size: 11px !important; line-height: 1.6 !important; }
+
+  #rezultati.event-results-section { padding: 38px 0 !important; }
+  #rezultati > .wrap > .section-heading { margin-bottom: 18px !important; }
+  #rezultati .community-goal {
+    padding: 18px 15px !important;
+    border-radius: 17px !important;
+  }
+  #rezultati .community-goal-stats {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+  #rezultati .community-goal-value,
+  #rezultati .community-goal-target { min-width: 0 !important; }
+  #rezultati .community-goal-track { margin-block: 14px !important; }
+  #rezultati .community-goal-foot { flex-wrap: wrap !important; gap: 6px 12px !important; }
+  #poredak { margin-top: 20px !important; }
+  #poredak .leaderboard-heading {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+    padding: 16px !important;
+    border-radius: 15px !important;
+  }
+  #poredak .leaderboard-heading > div:first-child { text-align: left !important; }
+  #poredak .leaderboard-heading h3 { font-size: 21px !important; line-height: 1.2 !important; }
+  #poredak .leaderboard-heading p { font-size: 11px !important; line-height: 1.6 !important; }
+  #poredak .leaderboard-controls {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 6px !important;
+    width: 100% !important;
+    text-align: left !important;
+  }
+  #poredak .leaderboard-controls select { width: 100% !important; min-height: 42px !important; }
+  #poredak .leaderboard-status { font-size: 11px !important; line-height: 1.5 !important; }
+  #poredak .leaderboard-table { min-width: 430px !important; table-layout: auto !important; }
+  #poredak .leaderboard-table th,
+  #poredak .leaderboard-table td { padding: 10px 8px !important; font-size: 10px !important; white-space: normal !important; }
+
+  /* Public community, active participants and the participant action centre. */
+  .public-community-insights { gap: 13px !important; }
+  .public-community-card {
+    min-width: 0 !important;
+    padding: 17px !important;
+    border-radius: 16px !important;
+  }
+  #zid-finishera .finisher-wall-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  .public-participants-section { padding-block: 42px !important; }
+  .public-participants-table { min-width: 600px !important; }
+  .public-participants-table th,
+  .public-participants-table td { padding: 10px 9px !important; font-size: 10px !important; }
+
+  #prijava .participant-zone-heading { margin-bottom: 18px !important; }
+  #prijava .participant-quick-nav {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 9px !important;
+    margin-bottom: 20px !important;
+  }
+  #prijava .participant-action {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 5px 10px !important;
+    min-width: 0 !important;
+    padding: 15px !important;
+    border-radius: 15px !important;
+  }
+  #prijava .participant-action-number,
+  #prijava .participant-action-description { grid-column: 1 / -1 !important; }
+  #prijava .participant-action strong { font-size: 15px !important; line-height: 1.3 !important; }
+  #prijava .participant-action-cta { grid-column: 1 / -1 !important; margin-top: 5px !important; }
+  #prijava .participant-panel {
+    min-width: 0 !important;
+    padding: 17px !important;
+    border-radius: 17px !important;
+  }
+  #prijava .registration-card-heading h2 { font-size: 21px !important; line-height: 1.25 !important; }
+  #prijava .registration-fields,
+  #prijava .activity-submit-fields { grid-template-columns: minmax(0, 1fr) !important; gap: 11px !important; }
+  #prijava .registration-field { min-width: 0 !important; }
+  #prijava .registration-field input,
+  #prijava .registration-field select,
+  #prijava .registration-field textarea,
+  #prijava .participant-status-form input,
+  #prijava .participant-status-form button {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    box-sizing: border-box !important;
+    font-size: 16px !important;
+  }
+  #prijava .registration-check { align-items: flex-start !important; gap: 9px !important; }
+  #prijava .registration-check input { flex: 0 0 18px !important; width: 18px !important; min-height: 18px !important; margin-top: 2px !important; }
+  #prijava .registration-submit,
+  #prijava .activity-submit-form button,
+  #prijava .participant-status-form button { width: 100% !important; min-height: 46px !important; }
+  #prijava .activity-review-steps,
+  #prijava .status-legend-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; }
+
+  /* Support forms, calendar, volunteer application and contact. */
+  #prijavi-problem .issue-report-section,
+  #prijavi-problem { min-width: 0 !important; }
+  #prijavi-problem .issue-report-copy { margin-bottom: 18px !important; }
+  #prijavi-problem .issue-report-points { gap: 8px !important; }
+  #prijavi-problem .issue-report-card,
+  #kontakt .contact-form-card { padding: 17px !important; border-radius: 16px !important; }
+  #prijavi-problem .contact-fields-row,
+  #kontakt .contact-fields-row { grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; }
+  #prijavi-problem .contact-field input,
+  #prijavi-problem .contact-field select,
+  #prijavi-problem .contact-field textarea,
+  #kontakt .contact-field input,
+  #kontakt .contact-field textarea,
+  #volonteri .community-volunteer-form input,
+  #volonteri .community-volunteer-form select,
+  #volonteri .community-volunteer-form textarea {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    box-sizing: border-box !important;
+    font-size: 16px !important;
+  }
+  #prijavi-problem .contact-submit,
+  #kontakt .contact-submit,
+  #volonteri .community-submit { width: 100% !important; min-height: 46px !important; }
+  #dnevni-izazovi .event-calendar-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+  }
+  #dnevni-izazovi .community-challenge-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 9px !important; }
+  #dnevni-izazovi .community-footnote { font-size: 11px !important; line-height: 1.6 !important; }
+  #volonteri { gap: 20px !important; }
+  #volonteri .community-volunteer-copy ul { padding-left: 19px !important; }
+  #volonteri .community-volunteer-copy li { margin-bottom: 9px !important; font-size: 11px !important; line-height: 1.6 !important; }
+  #volonteri .community-volunteer-form {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 11px !important;
+    min-width: 0 !important;
+    padding: 17px !important;
+    border-radius: 16px !important;
+  }
+  #volonteri .community-volunteer-form label { min-width: 0 !important; }
+  #kontakt { gap: 20px !important; }
+  #kontakt .contact-mobile-social { display: flex !important; flex-wrap: wrap !important; justify-content: flex-start !important; }
+  #kontakt .contact-mobile-social .contact-social-link { min-height: 40px !important; }
+  #kontakt .contact-consent { align-items: flex-start !important; gap: 9px !important; }
+  #kontakt .contact-consent input { flex: 0 0 18px !important; width: 18px !important; min-height: 18px !important; margin-top: 2px !important; }
+
+  /* Privacy accordions and footer close the page with the same visual rhythm. */
+  #privatnost .privacy-inner { width: calc(100% - 36px) !important; }
+  #privatnost .privacy-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; }
+  #privatnost .privacy-card { min-width: 0 !important; border-radius: 13px !important; }
+  #privatnost .privacy-card summary {
+    display: grid !important;
+    grid-template-columns: 26px minmax(0, 1fr) 18px !important;
+    align-items: center !important;
+    gap: 9px !important;
+    padding: 13px !important;
+  }
+  #privatnost .privacy-card summary h3 { min-width: 0 !important; font-size: 12px !important; line-height: 1.45 !important; }
+  #privatnost .privacy-card-content { padding: 0 13px 14px !important; }
+  #privatnost .privacy-card-content p { font-size: 11px !important; line-height: 1.65 !important; }
+  .site-footer { padding-top: 30px !important; }
+  .site-footer .footer-main {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 22px 14px !important;
+    padding-bottom: 22px !important;
+  }
+  .site-footer .footer-brand-block { grid-column: 1 / -1 !important; }
+  .site-footer .footer-column { min-width: 0 !important; gap: 9px !important; }
+  .site-footer .footer-column h3 { font-size: 10px !important; letter-spacing: .12em !important; }
+  .site-footer .footer-column a { font-size: 11px !important; line-height: 1.5 !important; overflow-wrap: anywhere !important; }
+  .site-footer .footer-bottom { padding-block: 14px !important; font-size: 10px !important; line-height: 1.5 !important; }
+
+  /* Fixed controls remain clear of the safe area and one another. */
+  .a11y-widget { right: 12px !important; bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important; }
+  .a11y-widget summary { min-width: 44px !important; min-height: 44px !important; }
+  .a11y-panel-content {
+    right: 0 !important;
+    left: auto !important;
+    width: min(340px, calc(100vw - 24px)) !important;
+    max-height: min(70dvh, 560px) !important;
+    overflow-y: auto !important;
+  }
+  .back-to-top { right: 14px !important; bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+
+@media (max-width: 420px) {
+  .wrap { width: calc(100% - 28px) !important; }
+  main > section.section { padding-block: 39px !important; }
+  #pocetak .hero-copy h1 { font-size: clamp(31px, 9.5vw, 40px) !important; }
+  #pocetak .challenge-card-facts { grid-template-columns: minmax(0, 1fr) !important; }
+  #ucesce .steps-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  #aktivnosti .activity-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  #rokovi .dates-stats { grid-template-columns: minmax(0, 1fr) !important; }
+  #nagrade .award-card { grid-template-columns: minmax(0, 1fr) !important; }
+  #nagrade .award-copy { text-align: center !important; }
+  #zid-finishera .finisher-wall-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  #dnevni-izazovi .event-calendar-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .site-footer .footer-main { grid-template-columns: minmax(0, 1fr) !important; }
+  .site-footer .footer-brand-block { grid-column: 1 !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pocetak .hero-carousel-slide,
+  #pocetak .hero-event-card,
+  main > section,
+  .site-footer { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}
