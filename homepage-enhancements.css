@@ -549,54 +549,6 @@ html[data-palette] .registration-open-banner .button-register-compact:hover {
   display: none !important;
 }
 
-@media (max-width: 900px) {
-  #aktivnosti .activity-grid-premium {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-template-rows: auto !important;
-    gap: 12px !important;
-    counter-reset: activity-option;
-  }
-  #aktivnosti .activity-tile-premium {
-    min-height: 125px !important;
-    padding: 25px 19px 20px !important;
-  }
-}
-@media (max-width: 520px) {
-  #ucesce .steps-grid.steps-grid-six {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-  #aktivnosti .activity-grid-premium {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 9px !important;
-  }
-  #aktivnosti .activity-tile-premium {
-    min-height: 115px !important;
-    padding: 25px 13px 17px !important;
-  }
-  #aktivnosti .activity-tile-premium strong { font-size: 14px !important; }
-  #aktivnosti .activity-tile-premium small { font-size: 10px !important; }
-  #aktivnosti .activity-proof-panel {
-    width: 100% !important;
-    margin-top: 17px !important;
-    padding: 15px 16px !important;
-  }
-}
-@media (max-width: 350px) {
-  #aktivnosti .activity-grid-premium {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #ucesce .steps-grid-six .step-card,
-  #aktivnosti .activity-tile-premium,
-  #aktivnosti .activity-tile-premium::before {
-    transition: none !important;
-  }
-  #ucesce .steps-grid-six .step-card:hover,
-  #aktivnosti .activity-tile-premium:hover { transform: none !important; }
-}
-
-
 /* Contact intro: align the kicker, heading and supporting copy to one clean edge. */
 #kontakt .contact-copy{display:flex;flex-direction:column;align-items:flex-start;text-align:left!important}
 #kontakt .contact-copy>.section-kicker{width:100%;margin:0 0 9px!important;text-align:left!important;justify-content:flex-start!important}
