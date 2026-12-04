@@ -2682,3 +2682,85 @@ html[data-theme="dark"] .public-leaderboard .leaderboard-footnote {
   margin-left:auto!important;
   margin-right:auto!important;
 }
+
+
+/* Extended deadline heading alignment and clear two-line countdown label. */
+.extended-countdown-section .countdown-eyebrow {
+  display:flex!important;
+  justify-content:center!important;
+  width:fit-content!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  text-align:center!important;
+}
+.extended-countdown-section .countdown-label {
+  display:block!important;
+  width:100%!important;
+  text-align:center!important;
+  line-height:1.55!important;
+}
+@media(max-width:760px) {
+  .extended-countdown-section .countdown-eyebrow {
+    justify-self:center!important;
+    text-align:center!important;
+  }
+  .extended-countdown-section .countdown-label {
+    text-align:center!important;
+  }
+}
+
+/* Compact mobile leaderboard columns to prevent header text collisions. */
+@media(max-width:760px) {
+  .public-leaderboard .leaderboard-table {
+    width:100%!important;
+    min-width:0!important;
+    table-layout:fixed!important;
+  }
+  .public-leaderboard .leaderboard-table thead th {
+    padding:10px 4px!important;
+    font-size:8px!important;
+    line-height:1.3!important;
+    letter-spacing:0!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    word-break:normal!important;
+    vertical-align:bottom!important;
+  }
+  .public-leaderboard .leaderboard-table thead th:nth-child(1) { width:9%!important; }
+  .public-leaderboard .leaderboard-table thead th:nth-child(2) { width:29%!important; }
+  .public-leaderboard .leaderboard-table thead th:nth-child(3) { width:35%!important; }
+  .public-leaderboard .leaderboard-table thead th:nth-child(4) { width:27%!important; }
+  .public-leaderboard .leaderboard-table tbody td {
+    padding:11px 5px!important;
+    font-size:10px!important;
+    overflow-wrap:anywhere!important;
+    word-break:normal!important;
+  }
+  .public-leaderboard .leaderboard-table tbody td.leaderboard-rank {
+    width:auto!important;
+    font-size:11px!important;
+  }
+  .public-leaderboard .leaderboard-table tbody td.leaderboard-distance {
+    font-size:11px!important;
+    white-space:normal!important;
+  }
+}
+@media(max-width:390px) {
+  .public-leaderboard .leaderboard-table { min-width:0!important; }
+  .public-leaderboard .leaderboard-table thead th { padding:9px 3px!important; font-size:7.5px!important; }
+  .public-leaderboard .leaderboard-table tbody td { padding:10px 3px!important; font-size:9px!important; }
+}
+
+/* Extra accessibility preferences. */
+html.a11y-large-cursor,
+html.a11y-large-cursor * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M5 2 L5 25 L11 19 L16 29 L20 27 L15 17 L24 17 Z' fill='black' stroke='white' stroke-width='2'/%3E%3C/svg%3E") 5 2, auto!important; }
+html.a11y-highlight-controls :where(a,button,input,select,textarea,[tabindex]):not([tabindex="-1"]) {
+  outline:2px solid #b87916!important;
+  outline-offset:3px!important;
+  box-shadow:0 0 0 3px rgba(184,121,22,.16)!important;
+}
+html.a11y-flat-display :where(*, *::before, *::after) {
+  box-shadow:none!important;
+  text-shadow:none!important;
+  background-image:none!important;
+}
