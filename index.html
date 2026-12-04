@@ -629,13 +629,13 @@
 <section class="public-participants-section section wrap" id="odobreni-ucesnici" aria-labelledby="public-participants-title">
   <div class="section-heading">
     <div class="section-kicker">ZAJEDNICA UČESNIKA</div>
-    <h2 id="public-participants-title">Odobreni <em>učesnici.</em></h2>
-    <p>Pregled učesnika čije su prijave odobrene. Puna imena prikazuju se samo uz izričitu saglasnost; u suprotnom se prikazuju inicijali.</p>
+    <h2 id="public-participants-title">Aktivni <em>učesnici.</em></h2>
+    <p>Učesnici koji su se registrovali i automatski dobili potvrdu za učešće. Puna imena prikazuju se samo uz izričitu saglasnost; u suprotnom se prikazuju inicijali.</p>
   </div>
   <div class="public-participants-table-wrap">
     <table class="public-participants-table">
-      <thead><tr><th>Učesnik</th><th>Godine</th><th>Klub</th><th>Država</th><th>Status registracije</th></tr></thead>
-      <tbody id="public-participants-body"><tr><td colspan="5" class="public-participants-message">Učitavamo odobrene učesnike…</td></tr></tbody>
+      <thead><tr><th>Učesnik</th><th>Godine</th><th>Klub</th><th>Država</th><th>Status</th></tr></thead>
+      <tbody id="public-participants-body"><tr><td colspan="5" class="public-participants-message">Učitavamo aktivne učesnike…</td></tr></tbody>
     </table>
   </div>
   <p class="public-participants-updated" id="public-participants-updated" aria-live="polite">Podaci se automatski učitavaju iz evidencije prijava.</p>
@@ -673,23 +673,15 @@
         <div class="registration-card-heading">
           <div class="section-kicker">PRIJAVA UČESNIKA · 2026/2027</div>
           <h2>Podaci za registraciju</h2>
-          <p>Unesi tražene podatke i potvrdi pravila kako bi završio/la prijavu. Prijava je namijenjena punoljetnim osobama.</p>
+          <p>Za prijavu su potrebni samo ime, e-mail i godine. Nakon slanja prijava se automatski odobrava.</p>
         </div>
         <form id="registration-form" novalidate>
           <fieldset>
-            <div class="registration-fields">
+            <div class="registration-fields registration-fields-simple">
               <label class="registration-field"><span>IME I PREZIME *</span><input name="full_name" type="text" minlength="2" maxlength="120" autocomplete="name" required placeholder="Ime i prezime"></label>
               <label class="registration-field"><span>E-MAIL ADRESA *</span><input name="email" type="email" maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" required placeholder="ime@email.com"></label>
-              <label class="registration-field"><span>POTVRDI E-MAIL ADRESU *</span><input name="email_confirmation" type="email" maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" required placeholder="Ponovi e-mail adresu"><small class="activity-distance-help">Provjera sprječava grešku u adresi. Obje adrese moraju biti iste.</small></label>
-              <label class="registration-field"><span>GODINE (18–120) *</span><input name="age" type="number" inputmode="numeric" min="18" max="120" step="1" required placeholder="Npr. 28" aria-describedby="registration-age-note"></label>
-              <label class="registration-field"><span>SPOL (OPCIONALNO)</span><select name="gender"><option value="">Ne želim navesti</option><option value="female">Žensko</option><option value="male">Muško</option><option value="other">Drugo</option></select></label>
-              <label class="registration-field"><span>GRAD / MJESTO</span><input name="city" type="text" maxlength="100" autocomplete="address-level2" placeholder="Npr. Tuzla"></label>
-              <label class="registration-field"><span>DRŽAVA</span><input name="country" type="text" maxlength="100" autocomplete="country-name" placeholder="Npr. Bosna i Hercegovina"></label>
-              <label class="registration-field"><span>KLUB (OPCIONALNO)</span><input name="club_name" type="text" maxlength="120" autocomplete="organization" placeholder="Npr. ARK Gračanica ili samostalno"></label>
+              <label class="registration-field"><span>GODINE (18–120) *</span><input name="age" type="number" inputmode="numeric" min="18" max="120" step="1" required placeholder="Npr. 28"></label>
             </div>
-            <p class="registration-form-status" id="registration-age-note">Unosi se broj godina, ne datum rođenja. Tvoja dob (u godinama) bit će prikazana i u javnom poretku učesnika.</p>
-            <label class="registration-check registration-draft-consent"><input type="checkbox" id="registration-save-draft"><span><strong>Sačuvaj nacrt u ovoj kartici</strong> — ako zatvoriš ili osvježiš stranicu, uneseni podaci mogu se vratiti. Nacrt ostaje samo u ovoj kartici preglednika i ne šalje se organizatoru.</span></label>
-            <p class="registration-form-status" id="registration-draft-status" aria-live="polite">Nacrt se ne čuva dok ne uključiš ovu opciju.</p>
             <div class="registration-consents">
               <label class="registration-check"><input type="checkbox" name="adult_confirmation" required><span>Potvrđujem da imam najmanje 18 godina. *</span></label>
               <label class="registration-check"><input type="checkbox" name="privacy_consent" required><span>Pročitao/la sam <a href="#privatnost">politiku privatnosti</a> i upoznat/a sam s obradom podataka potrebnom za organizaciju događaja. *</span></label>
@@ -697,9 +689,9 @@
               <label class="registration-check registration-public-name-consent"><input type="checkbox" name="public_name_consent"><span><strong>Dobrovoljna saglasnost za javni prikaz imena</strong> — dozvoljavam da se moje ime i prezime, godine, klub i država prikažu u tabeli odobrenih učesnika na početnoj stranici. Ako ne označim ovu opciju, prikazivat će se samo moji inicijali. Saglasnost nije uslov za učešće i mogu je naknadno povući kontaktiranjem organizatora.</span></label>
 
             </div>
-            <button class="registration-submit" type="submit" aria-label="Pošalji prijavu">POŠALJI PRIJAVU</button>
+            <button class="registration-submit" type="submit" aria-label="Pošalji prijavu">ZAVRŠI REGISTRACIJU</button>
           </fieldset>
-          <p class="registration-form-status" id="registration-form-status" aria-live="polite">Prijave su otvorene. Popuni sva obavezna polja.</p>
+          <p class="registration-form-status" id="registration-form-status" aria-live="polite">Unesi tri podatka i potvrdi pravila. Prijava se automatski odobrava.</p>
         </form>
         <div class="registration-result" id="registration-result" hidden aria-live="polite"></div>
       </div>
