@@ -1770,3 +1770,18 @@ html[data-theme="dark"] .a11y-widget .a11y-widget-icon {
     color:#0b1930!important;
   }
 }
+
+
+/* The finisher wall is the only remaining card in this row; give it the full
+   available desktop measure instead of the old half-column card width. */
+.public-community-insights #zid-finishera {
+  width:min(100%,1120px)!important;
+  max-width:1120px!important;
+  margin:0 auto!important;
+}
+@media(max-width:760px) {
+  .public-community-insights #zid-finishera {
+    width:100%!important;
+    max-width:100%!important;
+  }
+}
