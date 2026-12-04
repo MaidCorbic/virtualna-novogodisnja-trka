@@ -38,6 +38,7 @@
     status.textContent = copy[state] || copy.idle;
     playButton.setAttribute("aria-label", state === "live" ? copy.pause : copy.play);
     playButton.setAttribute("aria-pressed", String(state === "live" || state === "connecting"));
+    expandButton.setAttribute("aria-expanded", String(!details.hidden));
     expandButton.setAttribute("aria-label", details.hidden ? copy.expand : copy.collapse);
     expandButton.setAttribute("title", details.hidden ? copy.expand : copy.collapse);
     volumeLabel.textContent = copy.volume;
