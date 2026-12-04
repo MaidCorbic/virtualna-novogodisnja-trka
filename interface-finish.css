@@ -2255,3 +2255,73 @@ html[data-theme="dark"] .a11y-widget .a11y-widget-icon {
     transition:none!important;
   }
 }
+
+
+/* Share the seasonal challenge from the mobile hamburger menu. */
+.nav-share-event { display:none!important; }
+@media (max-width:760px) {
+  #glavna-navigacija .nav-group-settings .nav-tools > .nav-share-event {
+    display:inline-flex!important;
+    grid-column:auto!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:8px!important;
+  }
+  #glavna-navigacija .nav-group-settings .nav-tools > .nav-share-event .nav-share-event-icon {
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    flex:0 0 16px!important;
+    width:16px!important;
+    height:16px!important;
+    color:inherit!important;
+  }
+  #glavna-navigacija .nav-group-settings .nav-tools > .nav-share-event svg {
+    width:16px!important;
+    height:16px!important;
+    fill:none!important;
+    stroke:currentColor!important;
+    stroke-width:1.8!important;
+    stroke-linecap:round!important;
+    stroke-linejoin:round!important;
+  }
+
+  /* Keep the registration action clearly visible in the light theme. */
+  #glavna-navigacija .nav-group-participant > .nav-workflow-register {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-height:44px!important;
+    border:1px solid #246a91!important;
+    border-radius:11px!important;
+    background:linear-gradient(135deg,#1b668f 0%,#2189ae 100%)!important;
+    color:#fff!important;
+    font-weight:850!important;
+    box-shadow:0 6px 15px rgba(18,87,125,.2),inset 0 1px 0 rgba(255,255,255,.17)!important;
+  }
+  #glavna-navigacija .nav-group-participant > .nav-workflow-register:hover,
+  #glavna-navigacija .nav-group-participant > .nav-workflow-register:focus-visible {
+    background:linear-gradient(135deg,#165779 0%,#1a7598 100%)!important;
+    color:#fff!important;
+    border-color:#4c9bc0!important;
+  }
+  html[data-theme="dark"] #glavna-navigacija .nav-group-participant > .nav-workflow-register {
+    border-color:#d7b566!important;
+    background:linear-gradient(135deg,#f0d58f 0%,#d5ad60 100%)!important;
+    color:#172d43!important;
+    box-shadow:0 6px 16px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.35)!important;
+  }
+  html[data-theme="dark"] #glavna-navigacija .nav-group-participant > .nav-workflow-register:hover,
+  html[data-theme="dark"] #glavna-navigacija .nav-group-participant > .nav-workflow-register:focus-visible {
+    background:linear-gradient(135deg,#f7e4ae 0%,#dfbd75 100%)!important;
+    color:#10263b!important;
+  }
+}
+
+/* Add deliberate breathing room around the New Year countdown on desktop only. */
+@media (min-width:761px) {
+  #novagodina.new-year-countdown {
+    margin-top:clamp(38px,4.2vw,62px)!important;
+    margin-bottom:clamp(46px,5vw,72px)!important;
+  }
+}
