@@ -9,3 +9,7 @@ verify_jwt = false
 
 [functions.submit-contact-message]
 verify_jwt = false
+
+
+[functions.submit-pilot-feedback]
+verify_jwt = false
