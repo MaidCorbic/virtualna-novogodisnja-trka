@@ -500,8 +500,6 @@ html[data-palette] .registration-open-banner .button-register-compact:hover {
 #glavni-sadrzaj .registration-card-heading h2,
 #glavni-sadrzaj .registration-card h2,
 #glavni-sadrzaj .activity-submit-card h2,
-#glavni-sadrzaj .step-card h3,
-#glavni-sadrzaj .activity-tile-premium strong,
 #glavni-sadrzaj .rule-card h3,
 #glavni-sadrzaj .date-row h3,
 #glavni-sadrzaj .faq-item summary,
@@ -510,8 +508,6 @@ html[data-palette] .registration-open-banner .button-register-compact:hover {
 }
 #glavni-sadrzaj p:not(.hero-lead) { font-weight: 500; }
 #glavni-sadrzaj .section-heading p,
-#glavni-sadrzaj .step-card p,
-#glavni-sadrzaj .activity-tile-premium small,
 #glavni-sadrzaj .rule-card p,
 #glavni-sadrzaj .date-row p,
 #glavni-sadrzaj .faq-item p,
@@ -2119,9 +2115,6 @@ html[data-theme="dark"] .community-section h2 {color:#edf4fb}
 html[data-theme="dark"] .section-kicker,
 html[data-theme="dark"] .section-eyebrow,
 html[data-theme="dark"] .eyebrow {color:#e7c477}
-html[data-theme="dark"] .step-card,
-html[data-theme="dark"] .activity-tile,
-html[data-theme="dark"] .activity-tile-premium,
 html[data-theme="dark"] .contact-card,
 html[data-theme="dark"] .privacy-card,
 html[data-theme="dark"] .faq-item,
