@@ -42,6 +42,15 @@ async function inspect(label, contextOptions) {
   await page.goto(base, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.waitForTimeout(1200);
   if (label.startsWith("mobile")) {
+    // Load the award images before measuring their visible bounds; they are lazy-loaded below the fold.
+    await page.locator("#nagrade").scrollIntoViewIfNeeded();
+    await page.locator("#nagrade .podium-object img").evaluateAll(images => images.forEach(image => { image.loading = "eager"; }));
+    await page.waitForFunction(() => {
+      const images = [...document.querySelectorAll("#nagrade .podium-object img")];
+      return images.length === 2 && images.every(image => image.complete && image.naturalWidth > 0 && image.naturalHeight > 0);
+    }, undefined, { timeout: 15000 });
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await page.waitForTimeout(150);
     const menuToggle = page.locator(".menu-toggle");
     if (await menuToggle.isVisible() && await menuToggle.getAttribute("aria-expanded") !== "true") await menuToggle.click();
   }
