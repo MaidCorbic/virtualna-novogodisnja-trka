@@ -216,16 +216,18 @@
   main > section :is(.grid, .cards-grid, .steps-grid, .activities-grid, .awards-grid, .event-results-grid, .community-grid, .faq-grid) {
     min-width: 0 !important;
   }
-  .steps-grid,
-  .activities-grid,
+  .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .activity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .awards-grid,
   .event-results-grid,
   .community-grid,
-  .faq-grid {
+  .faq-grid,
+  .faq-list,
+  .public-community-insights {
     grid-template-columns: minmax(0, 1fr) !important;
   }
   .steps-section .step-card,
-  .activities-section .activity-card,
+  .activities-section .activity-tile,
   .awards-section .award-card,
   .faq-section .faq-item { min-width: 0 !important; }
 
@@ -260,19 +262,37 @@
 
   /* Result area, leaderboard and tables must not create page-wide horizontal scroll. */
   #rezultati.event-results-section { padding-top: 36px !important; padding-bottom: 44px !important; }
-  #poredak .public-leaderboard,
+  #poredak {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
   #poredak .leaderboard-table-wrap,
-  #poredak .table-wrap { max-width: 100% !important; min-width: 0 !important; }
-  #poredak .leaderboard-table-wrap,
-  #poredak .table-wrap { overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; }
+  #poredak .table-wrap {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
   #poredak .leaderboard-table { min-width: 0 !important; width: 100% !important; table-layout: fixed !important; }
   #poredak .leaderboard-table th,
   #poredak .leaderboard-table td { overflow-wrap: anywhere !important; word-break: normal !important; }
+  .public-participants-table-wrap {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
 
   /* Forms and interactive panels fit the screen and keep usable touch targets. */
   main :is(input, select, textarea, button) { max-width: 100%; }
   .contact-section,
   .register-section,
+  .public-participants-section,
   .issue-report-section,
   .community-section,
   .community-volunteer-section { min-width: 0 !important; }
@@ -310,6 +330,8 @@
   .challenge-glow-card .challenge-card-facts { grid-template-columns: minmax(0, 1fr) !important; }
   #poredak .leaderboard-table th { font-size: 8px !important; padding-inline: 3px !important; }
   #poredak .leaderboard-table td { font-size: 9px !important; padding-inline: 3px !important; }
+  .steps-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .activity-grid { grid-template-columns: minmax(0, 1fr) !important; }
   .contact-mobile-social { gap: 7px !important; }
   .contact-mobile-social .contact-social-link { flex-basis: 0 !important; min-width: 0 !important; flex-grow: 1 !important; }
 }
