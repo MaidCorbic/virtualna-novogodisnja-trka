@@ -1371,13 +1371,6 @@ html[data-theme="dark"] #rokovi .date-explainer strong { color: #f0d49a !importa
     line-height: 1.6 !important;
   }
 }
-
-
-/* Final snowflake divider alignment: remove it below Privacy and center the
-   dividers under Contact and Participant Support across their full grid width. */
-#privatnost > .winter-section-end {
-  display: none !important;
-}
 #kontakt > .winter-section-end,
 #prijavi-problem > .winter-section-end {
   grid-column: 1 / -1 !important;
