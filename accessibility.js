@@ -64,6 +64,12 @@
     panel.open = false;
     summary?.focus();
   });
+  document.querySelectorAll('.contact-accessibility-link').forEach(link => {
+    link.addEventListener('click', () => {
+      panel.open = true;
+      window.setTimeout(() => summary?.focus(), 0);
+    });
+  });
   const navOpenButton = document.getElementById('nav-a11y-open');
   navOpenButton?.addEventListener('click', () => {
     panel.open = true;
