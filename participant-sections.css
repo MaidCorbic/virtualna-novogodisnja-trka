@@ -139,29 +139,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-#ucesce .steps-grid-six .step-icon {
-  display: grid !important;
-  place-items: center;
-  flex: 0 0 auto;
-  width: 52px !important;
-  height: 52px !important;
-  margin: 0 0 18px !important;
-  border: 1px solid rgba(184, 151, 94, .24);
-  border-radius: 15px !important;
-  background: linear-gradient(145deg, #fbf4e5, #f0e4ca) !important;
-  color: #997338 !important;
-}
 
-#ucesce .steps-grid-six .step-icon svg {
-  display: block;
-  width: 27px;
-  height: 27px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 
 #ucesce .steps-grid-six .step-copy {
   min-width: 0;
@@ -335,29 +313,7 @@
   letter-spacing: .04em !important;
 }
 
-#aktivnosti .activity-tile-premium .activity-symbol {
-  display: grid !important;
-  grid-row: 1 / span 2;
-  place-items: center;
-  width: 48px !important;
-  height: 48px !important;
-  margin: 0 !important;
-  border: 1px solid rgba(184, 151, 94, .24);
-  border-radius: 14px !important;
-  background: linear-gradient(145deg, #fbf4e5, #f0e4ca) !important;
-  color: #997338 !important;
-}
 
-#aktivnosti .activity-tile-premium .activity-symbol svg {
-  display: block;
-  width: 27px;
-  height: 27px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 
 #aktivnosti .activity-tile-premium strong {
   position: relative !important;
@@ -453,12 +409,6 @@ html[data-theme="dark"] #ucesce .steps-grid-six .step-number,
 html[data-theme="dark"] #aktivnosti .activity-tile-premium::after {
   border-color: rgba(215, 185, 125, .36) !important;
   background: rgba(215, 185, 125, .10) !important;
-  color: #e7cb96 !important;
-}
-html[data-theme="dark"] #ucesce .steps-grid-six .step-icon,
-html[data-theme="dark"] #aktivnosti .activity-tile-premium .activity-symbol {
-  border-color: rgba(215, 185, 125, .18);
-  background: linear-gradient(145deg, rgba(215, 185, 125, .18), rgba(215, 185, 125, .08)) !important;
   color: #e7cb96 !important;
 }
 html[data-theme="dark"] #ucesce .race-workflow-quicklinks a,
@@ -628,7 +578,6 @@ html[data-theme="dark"] #ucesce .race-workflow-quicklinks small { color: #bdcedc
   min-height: 218px !important;
   padding: 55px 24px 25px !important;
 }
-#ucesce .steps-grid-six .step-icon { display: none !important; }
 #ucesce .steps-grid-six .step-copy {
   display: flex;
   flex: 1 1 auto;
@@ -675,7 +624,6 @@ html[data-theme="dark"] #ucesce .race-workflow-quicklinks small { color: #bdcedc
   box-sizing: border-box !important;
   counter-increment: activity-option !important;
 }
-#aktivnosti .activity-tile-premium .activity-symbol { display: none !important; }
 #aktivnosti .activity-tile-premium::before {
   content: "" !important;
   position: absolute !important;
