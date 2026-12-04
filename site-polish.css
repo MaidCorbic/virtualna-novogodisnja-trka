@@ -1454,20 +1454,6 @@ html[data-theme="dark"] #pitanja .section-heading.centered::before {
   color: #a9d5ef !important;
 }
 
-/* The volunteer section ends with the same centered winter divider as the other sections. */
-#volonteri + .volunteer-section-end {
-  display: block !important;
-  width: min(320px, 70vw) !important;
-  height: 28px !important;
-  margin: 16px auto 24px !important;
-}
-
-/* Make every volunteer/ambassador responsibility visibly bold. */
-#volonteri .community-volunteer-copy > ul > li,
-#volonteri .community-volunteer-copy > ul > li strong {
-  font-weight: 800 !important;
-}
-
 /* Keep the message heading and submit label optically centered on desktop. */
 #kontakt .contact-form-top {
   justify-content: center !important;
@@ -1550,13 +1536,6 @@ html[data-theme="dark"] #pitanja .section-heading.centered::before {
     line-height: 1.6 !important;
     text-align: center !important;
   }
-}
-
-/* Ensure the volunteer divider is visible directly after the volunteer application section. */
-#volonteri + .volunteer-section-end {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
 }
 
 /* Global form readability: align field copy and controls to the left. */
@@ -1885,7 +1864,6 @@ main form :where(p,small,.contact-form-status,.registration-form-status,.communi
 }
 #kontakt .contact-copy { align-self:center!important; }
 #kontakt .contact-copy .section-kicker,
-#volonteri .community-volunteer-copy .section-kicker,
 #prijavi-problem .issue-report-copy .section-kicker {
   display:inline-flex!important;
   width:fit-content!important;
@@ -1899,7 +1877,6 @@ main form :where(p,small,.contact-form-status,.registration-form-status,.communi
   letter-spacing:.14em!important;
 }
 #kontakt .contact-copy h2,
-#volonteri .community-volunteer-copy h2,
 #prijavi-problem .issue-report-copy h2 {
   margin-top:14px!important;
   font-weight:900!important;
@@ -1916,8 +1893,7 @@ main form :where(p,small,.contact-form-status,.registration-form-status,.communi
   box-shadow:0 18px 46px rgba(12,34,57,.13),inset 0 1px rgba(255,255,255,.95)!important;
 }
 #kontakt .contact-form-card::before,
-#prijavi-problem .issue-report-card::before,
-#volonteri .community-volunteer-form::before {
+#prijavi-problem .issue-report-card::before{
   content:""!important;
   position:absolute!important;
   top:0!important;
@@ -1934,80 +1910,6 @@ main form :where(p,small,.contact-form-status,.registration-form-status,.communi
   letter-spacing:.15em!important;
   line-height:1.5!important;
 }
-#volonteri.community-volunteer-section {
-  position:relative!important;
-  isolation:isolate!important;
-  overflow:hidden!important;
-  gap:clamp(25px,3.5vw,42px)!important;
-  padding:clamp(26px,4vw,42px)!important;
-  border:1px solid rgba(111,158,190,.38)!important;
-  border-radius:25px!important;
-  background:radial-gradient(ellipse at 0% 0%,rgba(83,153,194,.14),transparent 38%),linear-gradient(145deg,#f8fbfe 0%,#fff 60%,#f5f1e8 100%)!important;
-  box-shadow:0 20px 50px rgba(12,34,57,.1),inset 0 1px rgba(255,255,255,.95)!important;
-}
-#volonteri .community-volunteer-copy { min-width:0!important; }
-#volonteri .community-volunteer-copy>ul {
-  display:grid!important;
-  gap:10px!important;
-  margin-top:21px!important;
-  padding:0!important;
-  list-style:none!important;
-}
-#volonteri .community-volunteer-copy>ul>li {
-  position:relative!important;
-  margin:0!important;
-  padding:13px 15px 13px 43px!important;
-  border:1px solid rgba(129,161,184,.22)!important;
-  border-radius:12px!important;
-  background:rgba(255,255,255,.78)!important;
-  color:#425a70!important;
-  font-size:13px!important;
-  line-height:1.6!important;
-}
-#volonteri .community-volunteer-copy>ul>li::before {
-  content:"✓"!important;
-  position:absolute!important;
-  left:14px!important;
-  top:13px!important;
-  display:grid!important;
-  place-items:center!important;
-  width:19px!important;
-  height:19px!important;
-  border-radius:6px!important;
-  background:rgba(66,139,174,.13)!important;
-  color:#34799c!important;
-  font-size:12px!important;
-  font-weight:900!important;
-}
-#volonteri .community-volunteer-form {
-  position:relative!important;
-  overflow:hidden!important;
-  gap:15px!important;
-  padding:clamp(20px,3vw,29px)!important;
-  border:1px solid rgba(111,158,190,.42)!important;
-  border-radius:20px!important;
-  background:linear-gradient(145deg,#fff,#f1f7fb)!important;
-  box-shadow:0 16px 40px rgba(12,34,57,.11),inset 0 1px rgba(255,255,255,.95)!important;
-}
-#volonteri .community-volunteer-form>label:not(.community-consent):not(.community-honeypot) {
-  gap:7px!important;
-  color:#38556d!important;
-  font-size:10px!important;
-  font-weight:900!important;
-  letter-spacing:.06em!important;
-}
-#volonteri .community-volunteer-form input,
-#volonteri .community-volunteer-form select,
-#volonteri .community-volunteer-form textarea {
-  min-height:46px!important;
-  border:1px solid #cbdce8!important;
-  border-radius:10px!important;
-  background:#fff!important;
-  color:#18364d!important;
-  font-size:15px!important;
-  letter-spacing:normal!important;
-}
-#volonteri .community-volunteer-form textarea { min-height:84px!important; }
 #prijavi-problem.issue-report-section {
   position:relative!important;
   isolation:isolate!important;
@@ -2038,8 +1940,7 @@ main form :where(p,small,.contact-form-status,.registration-form-status,.communi
 #prijavi-problem #issue-report-form textarea,
 #kontakt #contact-form textarea { min-height:116px!important; }
 #prijavi-problem .contact-submit,
-#kontakt .contact-submit,
-#volonteri .community-submit {
+#kontakt .contact-submit{
   min-height:48px!important;
   border-radius:11px!important;
   box-shadow:0 8px 18px rgba(20,72,104,.17)!important;
@@ -2047,27 +1948,16 @@ main form :where(p,small,.contact-form-status,.registration-form-status,.communi
   letter-spacing:.07em!important;
 }
 html[data-theme="dark"] #kontakt.contact-section,
-html[data-theme="dark"] #volonteri.community-volunteer-section,
 html[data-theme="dark"] #prijavi-problem.issue-report-section {
   border-color:rgba(103,168,207,.32)!important;
   background:radial-gradient(ellipse at 0% 0%,rgba(83,153,194,.12),transparent 38%),linear-gradient(145deg,#142c42,#10263a 70%,#172d40)!important;
   box-shadow:0 20px 50px rgba(0,0,0,.2)!important;
 }
 html[data-theme="dark"] #kontakt .contact-form-card,
-html[data-theme="dark"] #prijavi-problem .issue-report-card,
-html[data-theme="dark"] #volonteri .community-volunteer-form {
+html[data-theme="dark"] #prijavi-problem .issue-report-card{
   border-color:rgba(120,170,200,.32)!important;
   background:radial-gradient(ellipse at 100% 0%,rgba(90,158,198,.1),transparent 40%),linear-gradient(145deg,#1a354c,#142b40)!important;
 }
-html[data-theme="dark"] #volonteri .community-volunteer-copy>ul>li {
-  border-color:rgba(120,170,200,.2)!important;
-  background:rgba(7,23,37,.38)!important;
-  color:#c7d8e5!important;
-}
-html[data-theme="dark"] #volonteri .community-volunteer-form>label:not(.community-consent):not(.community-honeypot) { color:#d1e1ec!important; }
-html[data-theme="dark"] #volonteri .community-volunteer-form input,
-html[data-theme="dark"] #volonteri .community-volunteer-form select,
-html[data-theme="dark"] #volonteri .community-volunteer-form textarea,
 html[data-theme="dark"] #prijavi-problem #issue-report-form input:not([type=checkbox]):not([type=radio]),
 html[data-theme="dark"] #prijavi-problem #issue-report-form select,
 html[data-theme="dark"] #prijavi-problem #issue-report-form textarea,
@@ -2079,7 +1969,6 @@ html[data-theme="dark"] #kontakt #contact-form textarea {
 }
 @media(max-width:760px) {
   #kontakt.contact-section,
-  #volonteri.community-volunteer-section,
   #prijavi-problem.issue-report-section {
     display:grid!important;
     grid-template-columns:minmax(0,1fr)!important;
@@ -2090,20 +1979,15 @@ html[data-theme="dark"] #kontakt #contact-form textarea {
     border-radius:19px!important;
   }
   #kontakt .contact-form-card,
-  #prijavi-problem .issue-report-card,
-  #volonteri .community-volunteer-form {
+  #prijavi-problem .issue-report-card{
     width:100%!important;
     min-width:0!important;
     box-sizing:border-box!important;
     padding:20px 15px!important;
     border-radius:16px!important;
   }
-  #volonteri .community-volunteer-copy>ul { gap:8px!important; margin-top:16px!important; }
-  #volonteri .community-volunteer-copy>ul>li { padding:12px 12px 12px 40px!important; font-size:12px!important; }
-  #volonteri .community-volunteer-copy>ul>li::before { left:12px!important; top:12px!important; }
   #prijavi-problem .issue-report-copy,
-  #kontakt .contact-copy,
-  #volonteri .community-volunteer-copy { width:100%!important; max-width:none!important; }
+  #kontakt .contact-copy{ width:100%!important; max-width:none!important; }
   #kontakt .contact-fields-row { grid-template-columns:minmax(0,1fr)!important; gap:0!important; }
   #prijavi-problem .contact-form-top,
   #kontakt .contact-form-top { font-size:9px!important; letter-spacing:.1em!important; }
