@@ -656,11 +656,11 @@ html body .a11y-widget .a11y-social-links {
   }
   .mobile-header-social .mobile-header-social-link:active {transform:scale(.96)!important}
   .site-header .menu-toggle {
-    flex:0 0 39px!important;
-    width:39px!important;
-    min-width:39px!important;
-    height:39px!important;
-    min-height:39px!important;
+    flex:0 0 44px!important;
+    width:44px!important;
+    min-width:44px!important;
+    height:44px!important;
+    min-height:44px!important;
     margin:0!important;
     border:1px solid #d7e0e9!important;
     border-radius:11px!important;
@@ -693,11 +693,11 @@ html body .a11y-widget .a11y-social-links {
   }
   .mobile-header-social .mobile-header-social-link svg {width:17px!important;height:17px!important}
   .site-header .menu-toggle {
-    flex-basis:36px!important;
-    width:36px!important;
-    min-width:36px!important;
-    height:36px!important;
-    min-height:36px!important;
+    flex-basis:44px!important;
+    width:44px!important;
+    min-width:44px!important;
+    height:44px!important;
+    min-height:44px!important;
   }
 }
 @media(prefers-reduced-motion:reduce) {
