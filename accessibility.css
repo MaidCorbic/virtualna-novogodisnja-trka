@@ -260,3 +260,43 @@ html.a11y-flat-display :where(*, *::before, *::after) {
   .a11y-social-link:hover,
   .a11y-widget summary:hover { transform: none; }
 }
+
+
+/* Anchor the social shortcuts independently so their right edge always matches
+   the fixed accessibility control, including compact desktop and tablet widths. */
+.a11y-widget .a11y-social-links {
+  position: fixed !important;
+  right: max(12px, calc((100vw - 1440px) / 2)) !important;
+  bottom: 146px !important;
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  justify-items: stretch !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 184px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 1300 !important;
+}
+.a11y-widget .a11y-social-links > .a11y-social-link {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+@media (max-width: 760px) {
+  .a11y-widget .a11y-social-links {
+    right: 12px !important;
+    bottom: calc(65px + env(safe-area-inset-bottom, 0px)) !important;
+    width: 184px !important;
+  }
+}
+@media (max-width: 640px) {
+  .a11y-widget .a11y-social-links {
+    width: 174px !important;
+    gap: 7px !important;
+  }
+}
+@media (max-width: 360px) {
+  .a11y-widget .a11y-social-links { width: 162px !important; }
+}
