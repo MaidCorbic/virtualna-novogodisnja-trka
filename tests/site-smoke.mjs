@@ -484,7 +484,9 @@ async function inspectAdminMobile() {
   assert.equal(await page.locator('#admin-quick-nav a[href="#admin-participants"]').isVisible(), false, "admin-mobile: module search filters unrelated areas");
   await page.locator('#admin-quick-nav a[href="#admin-activities"]').click();
   assert.equal(await sidebarToggle.getAttribute("aria-expanded"), "false", "admin-mobile: selecting a module closes the navigation");
+  await sidebarToggle.click();
   await moduleSearch.fill("");
+  assert.equal(await page.locator('#admin-quick-nav a[href="#admin-participants"]').isVisible(), true, "admin-mobile: clearing the search restores all permitted modules");
   const dashboardLayout = await page.evaluate(() => ({
     width: document.documentElement.clientWidth,
     scrollWidth: document.documentElement.scrollWidth,
