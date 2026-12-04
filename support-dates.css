@@ -1,0 +1,1186 @@
+/* Support request + key dates. This file replaces the previous scattered styles
+   for #prijavi-problem and #rokovi. Shared visual language, responsive structure. */
+
+/* --------------------------------------------------------------------------
+   ISSUE REPORT — matching desktop and mobile card system
+   -------------------------------------------------------------------------- */
+#prijavi-problem.issue-report-section {
+  position: relative !important;
+  isolation: isolate !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr) !important;
+  align-items: start !important;
+  gap: clamp(25px, 3.3vw, 44px) !important;
+  width: min(1180px, calc(100% - 44px)) !important;
+  max-width: 1180px !important;
+  min-width: 0 !important;
+  margin: clamp(42px, 6vw, 78px) auto !important;
+  padding: clamp(26px, 3.7vw, 46px) !important;
+  border: 1px solid rgba(111, 158, 190, .38) !important;
+  border-radius: 26px !important;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(75, 151, 194, .15), transparent 40%),
+    radial-gradient(ellipse at 100% 100%, rgba(205, 169, 101, .11), transparent 38%),
+    linear-gradient(145deg, #f7fbfe 0%, #fff 58%, #f5f2e9 100%) !important;
+  box-shadow: 0 20px 52px rgba(12, 38, 60, .095), inset 0 1px rgba(255,255,255,.95) !important;
+  box-sizing: border-box !important;
+  overflow: hidden;
+  scroll-margin-top: 96px;
+}
+#prijavi-problem .issue-report-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  text-align: left !important;
+}
+#prijavi-problem .issue-report-copy > .section-kicker {
+  display: inline-flex !important;
+  align-items: center !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  margin: 0 0 15px !important;
+  padding: 7px 11px !important;
+  border: 1px solid rgba(179, 143, 78, .35) !important;
+  border-radius: 8px !important;
+  background: rgba(205, 171, 105, .13) !important;
+  color: #98743a !important;
+  font-size: 9px !important;
+  font-weight: 900 !important;
+  letter-spacing: .14em !important;
+  line-height: 1.4 !important;
+}
+#prijavi-problem .issue-report-copy > h2 {
+  max-width: 15ch;
+  margin: 0 0 14px !important;
+  color: #193b57 !important;
+  font-size: clamp(30px, 3.5vw, 43px) !important;
+  font-weight: 900 !important;
+  letter-spacing: -.045em !important;
+  line-height: 1.08 !important;
+  text-align: left !important;
+  text-wrap: balance;
+}
+#prijavi-problem .issue-report-copy > h2 em {
+  color: #397da2 !important;
+  font-style: normal !important;
+}
+#prijavi-problem .issue-report-copy > p {
+  max-width: 55ch !important;
+  margin: 0 !important;
+  color: #5e7386 !important;
+  font-size: 14px !important;
+  font-weight: 500;
+  line-height: 1.82 !important;
+  text-align: left !important;
+  text-wrap: pretty;
+}
+#prijavi-problem .issue-report-points {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 10px !important;
+  width: 100% !important;
+  max-width: 520px !important;
+  margin: 23px 0 0 !important;
+  padding: 0 !important;
+}
+#prijavi-problem .issue-report-points > span {
+  display: grid !important;
+  grid-template-columns: 32px minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 11px !important;
+  min-width: 0 !important;
+  min-height: 54px !important;
+  margin: 0 !important;
+  padding: 11px 14px !important;
+  border: 1px solid rgba(160, 188, 207, .45) !important;
+  border-radius: 13px !important;
+  background: rgba(255,255,255,.75) !important;
+  color: #3c5b73 !important;
+  font-size: 11.5px !important;
+  font-weight: 750 !important;
+  line-height: 1.55 !important;
+  text-align: left !important;
+  overflow-wrap: anywhere;
+  box-sizing: border-box !important;
+}
+#prijavi-problem .issue-report-points > span::before {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #d5e3ec;
+  border-radius: 9px;
+  background: #edf4f8;
+  color: #477995;
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1;
+}
+#prijavi-problem .issue-report-points > span:nth-child(1)::before { content: "01"; }
+#prijavi-problem .issue-report-points > span:nth-child(2)::before { content: "02"; }
+#prijavi-problem .issue-report-points > span:nth-child(3)::before { content: "03"; }
+
+/* Report form surface */
+#prijavi-problem .issue-report-card {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: clamp(20px, 2.7vw, 30px) !important;
+  border: 1px solid rgba(111, 158, 190, .42) !important;
+  border-radius: 21px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(90, 158, 198, .13), transparent 42%),
+    linear-gradient(145deg, #fff 0%, #f3f8fc 72%, #edf4f8 100%) !important;
+  box-shadow: 0 17px 42px rgba(12, 34, 57, .115), inset 0 1px rgba(255,255,255,.95) !important;
+  box-sizing: border-box !important;
+  overflow: hidden;
+}
+#prijavi-problem .issue-report-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #286f99, #78b5d2 55%, #d5b16c);
+}
+#prijavi-problem .issue-report-card > .contact-form-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  margin: 0 0 19px !important;
+  padding: 3px 0 14px !important;
+  border-bottom: 1px solid rgba(91, 137, 166, .2) !important;
+  color: #8c6b39 !important;
+  font-size: 9px !important;
+  font-weight: 900 !important;
+  letter-spacing: .13em !important;
+  line-height: 1.5 !important;
+}
+#prijavi-problem .issue-report-card > .contact-form-top > span {
+  flex: 0 0 27px;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border: 1px solid rgba(183, 128, 69, .32);
+  border-radius: 9px;
+  background: #fbf2e5;
+  color: #9b6b35;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+#prijavi-problem #issue-report-form {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: start !important;
+  gap: 13px 12px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-align: left !important;
+}
+#prijavi-problem #issue-report-form > .contact-fields-row {
+  display: grid !important;
+  grid-column: 1 / -1 !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+#prijavi-problem #issue-report-form > .contact-field {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  align-content: start !important;
+  gap: 7px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  color: #38566d !important;
+  font-size: 9px !important;
+  font-weight: 900 !important;
+  letter-spacing: .07em !important;
+  line-height: 1.45 !important;
+  text-align: left !important;
+}
+#prijavi-problem #issue-report-form .contact-field > span {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  color: #45627a !important;
+  font-size: 9px !important;
+  font-weight: 900 !important;
+  letter-spacing: .08em !important;
+  line-height: 1.45 !important;
+  text-align: left !important;
+}
+#prijavi-problem #issue-report-form .contact-field input:not([type="file"]),
+#prijavi-problem #issue-report-form .contact-field select,
+#prijavi-problem #issue-report-form .contact-field textarea {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 46px !important;
+  margin: 0 !important;
+  padding: 11px 12px !important;
+  border: 1px solid #cbdce7 !important;
+  border-radius: 10px !important;
+  outline: 0;
+  background: #fff !important;
+  color: #1b3c55 !important;
+  box-shadow: inset 0 1px 2px rgba(17, 49, 72, .025) !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  font-weight: 550 !important;
+  line-height: 1.5 !important;
+  text-align: left !important;
+  box-sizing: border-box !important;
+}
+#prijavi-problem #issue-report-form .contact-field textarea {
+  min-height: 126px !important;
+  resize: vertical;
+}
+#prijavi-problem #issue-report-form .contact-field input::placeholder,
+#prijavi-problem #issue-report-form .contact-field textarea::placeholder {
+  color: #91a1ad !important;
+  opacity: 1 !important;
+  text-align: left !important;
+}
+#prijavi-problem #issue-report-form .contact-field :is(input, select, textarea):focus {
+  border-color: #5b9bbd !important;
+  box-shadow: 0 0 0 3px rgba(68, 143, 181, .14) !important;
+}
+#prijavi-problem #issue-report-form .problem-description-field,
+#prijavi-problem #issue-report-form .problem-attachment-field,
+#prijavi-problem #issue-report-form > .contact-consent,
+#prijavi-problem #issue-report-form > .contact-submit,
+#prijavi-problem #issue-report-form > .contact-form-status {
+  grid-column: 1 / -1 !important;
+}
+#prijavi-problem #issue-report-form .problem-attachment-field input[type="file"] {
+  min-height: 44px !important;
+  padding: 8px !important;
+  background: #f7fafc !important;
+  color: #526b80 !important;
+  font-size: 12px !important;
+}
+#prijavi-problem #issue-report-form .attachment-help {
+  display: block;
+  margin: 0 !important;
+  color: #778b9b !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.55 !important;
+  text-align: left !important;
+}
+#prijavi-problem #issue-report-form > .contact-consent {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 13px 14px !important;
+  border: 1px solid #dbe7ee !important;
+  border-radius: 11px !important;
+  background: rgba(241, 247, 250, .8) !important;
+  color: #5d7182 !important;
+  font-size: 10.5px !important;
+  font-weight: 550 !important;
+  line-height: 1.6 !important;
+  text-align: left !important;
+}
+#prijavi-problem #issue-report-form > .contact-consent input[type="checkbox"] {
+  flex: 0 0 18px !important;
+  width: 18px !important;
+  min-width: 18px !important;
+  height: 18px !important;
+  min-height: 18px !important;
+  margin: 2px 0 0 !important;
+  accent-color: #286f99;
+}
+#prijavi-problem #issue-report-form > .contact-consent a {
+  color: #1d6f9b !important;
+  font-weight: 850 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
+#prijavi-problem #issue-report-form > .contact-submit {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 49px !important;
+  margin: 0 !important;
+  padding: 13px 17px !important;
+  border: 1px solid #1c668e !important;
+  border-radius: 11px !important;
+  background: linear-gradient(135deg, #286f98, #174d70) !important;
+  color: #fff !important;
+  box-shadow: 0 9px 19px rgba(22, 77, 111, .2) !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  letter-spacing: .08em !important;
+  text-align: center !important;
+  cursor: pointer;
+}
+#prijavi-problem #issue-report-form > .contact-submit:hover:not(:disabled) {
+  background: linear-gradient(135deg, #347fa8, #1a5b82) !important;
+  box-shadow: 0 12px 23px rgba(22, 77, 111, .26) !important;
+  transform: translateY(-1px);
+}
+#prijavi-problem #issue-report-form > .contact-submit:disabled {
+  cursor: wait;
+  opacity: .72;
+  transform: none;
+}
+#prijavi-problem #issue-report-form > .contact-form-status {
+  min-width: 0;
+  min-height: 19px;
+  margin: 0 !important;
+  padding: 0 2px;
+  color: #64798b !important;
+  font-size: 11px !important;
+  font-weight: 650;
+  line-height: 1.6 !important;
+  overflow-wrap: anywhere;
+}
+#prijavi-problem #issue-report-status.is-error {
+  color: #a34444 !important;
+}
+#prijavi-problem #issue-report-status.is-success {
+  padding: 11px 13px;
+  border: 1px solid #a9d5bf;
+  border-radius: 10px;
+  background: #edf8f1;
+  color: #236744 !important;
+}
+
+/* Dark appearance */
+html[data-theme="dark"] #prijavi-problem.issue-report-section,
+html[data-palette="dark"] #prijavi-problem.issue-report-section {
+  border-color: rgba(103, 168, 207, .32) !important;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(83, 153, 194, .13), transparent 40%),
+    radial-gradient(ellipse at 100% 100%, rgba(178, 144, 83, .1), transparent 38%),
+    linear-gradient(145deg, #142c42, #10263a 70%, #172d40) !important;
+  box-shadow: 0 20px 50px rgba(0,0,0,.2) !important;
+}
+html[data-theme="dark"] #prijavi-problem .issue-report-copy > .section-kicker,
+html[data-palette="dark"] #prijavi-problem .issue-report-copy > .section-kicker {
+  border-color: rgba(205,176,117,.28) !important;
+  background: rgba(204,174,112,.1) !important;
+  color: #e6ca91 !important;
+}
+html[data-theme="dark"] #prijavi-problem .issue-report-copy > h2,
+html[data-palette="dark"] #prijavi-problem .issue-report-copy > h2 { color: #f1f6fa !important; }
+html[data-theme="dark"] #prijavi-problem .issue-report-copy > h2 em,
+html[data-palette="dark"] #prijavi-problem .issue-report-copy > h2 em { color: #9dcce7 !important; }
+html[data-theme="dark"] #prijavi-problem .issue-report-copy > p,
+html[data-palette="dark"] #prijavi-problem .issue-report-copy > p { color: #c1d0dc !important; }
+html[data-theme="dark"] #prijavi-problem .issue-report-points > span,
+html[data-palette="dark"] #prijavi-problem .issue-report-points > span {
+  border-color: rgba(120,170,200,.22) !important;
+  background: rgba(7,23,37,.4) !important;
+  color: #d2e0ea !important;
+}
+html[data-theme="dark"] #prijavi-problem .issue-report-points > span::before,
+html[data-palette="dark"] #prijavi-problem .issue-report-points > span::before {
+  border-color: #45627a; background: #213e56; color: #d1e5f1;
+}
+html[data-theme="dark"] #prijavi-problem .issue-report-card,
+html[data-palette="dark"] #prijavi-problem .issue-report-card {
+  border-color: rgba(120,170,200,.32) !important;
+  background: radial-gradient(ellipse at 100% 0%,rgba(90,158,198,.1),transparent 40%),linear-gradient(145deg,#1a354c,#142b40) !important;
+  box-shadow: 0 16px 40px rgba(0,0,0,.22) !important;
+}
+html[data-theme="dark"] #prijavi-problem .issue-report-card > .contact-form-top,
+html[data-palette="dark"] #prijavi-problem .issue-report-card > .contact-form-top { border-color: #3b5870 !important; color: #e0c78f !important; }
+html[data-theme="dark"] #prijavi-problem .issue-report-card > .contact-form-top > span,
+html[data-palette="dark"] #prijavi-problem .issue-report-card > .contact-form-top > span { border-color: #6c5b3b; background: #352f25; color: #ead19c; }
+html[data-theme="dark"] #prijavi-problem #issue-report-form .contact-field > span,
+html[data-palette="dark"] #prijavi-problem #issue-report-form .contact-field > span { color: #c9d9e5 !important; }
+html[data-theme="dark"] #prijavi-problem #issue-report-form .contact-field input:not([type="file"]),
+html[data-palette="dark"] #prijavi-problem #issue-report-form .contact-field input:not([type="file"]),
+html[data-theme="dark"] #prijavi-problem #issue-report-form .contact-field select,
+html[data-palette="dark"] #prijavi-problem #issue-report-form .contact-field select,
+html[data-theme="dark"] #prijavi-problem #issue-report-form .contact-field textarea,
+html[data-palette="dark"] #prijavi-problem #issue-report-form .contact-field textarea {
+  border-color: #3f5e75 !important;
+  background: #10283e !important;
+  color: #eff5fa !important;
+}
+html[data-theme="dark"] #prijavi-problem #issue-report-form .contact-field input::placeholder,
+html[data-palette="dark"] #prijavi-problem #issue-report-form .contact-field input::placeholder,
+html[data-theme="dark"] #prijavi-problem #issue-report-form .contact-field textarea::placeholder,
+html[data-palette="dark"] #prijavi-problem #issue-report-form .contact-field textarea::placeholder { color: #8fa6b8 !important; }
+html[data-theme="dark"] #prijavi-problem #issue-report-form .problem-attachment-field input[type="file"],
+html[data-palette="dark"] #prijavi-problem #issue-report-form .problem-attachment-field input[type="file"] {
+  border-color: #3f5e75 !important; background: #132d43 !important; color: #c6d8e5 !important;
+}
+html[data-theme="dark"] #prijavi-problem #issue-report-form .attachment-help,
+html[data-palette="dark"] #prijavi-problem #issue-report-form .attachment-help { color: #aebfcd !important; }
+html[data-theme="dark"] #prijavi-problem #issue-report-form > .contact-consent,
+html[data-palette="dark"] #prijavi-problem #issue-report-form > .contact-consent {
+  border-color: #3a566d !important; background: rgba(8,24,38,.42) !important; color: #c2d0dc !important;
+}
+html[data-theme="dark"] #prijavi-problem #issue-report-form > .contact-consent a,
+html[data-palette="dark"] #prijavi-problem #issue-report-form > .contact-consent a { color: #9fd0ec !important; }
+html[data-theme="dark"] #prijavi-problem #issue-report-status.is-success,
+html[data-palette="dark"] #prijavi-problem #issue-report-status.is-success {
+  border-color: #3a7356; background: #173c2d; color: #c7f0d7 !important;
+}
+
+/* --------------------------------------------------------------------------
+   KEY DATES — fixed two-column layout with markers in normal flow.
+   Every number uses the same grid cell; no alternating absolute offsets.
+   -------------------------------------------------------------------------- */
+#rokovi.dates-section {
+  display: grid !important;
+  grid-template-columns: minmax(290px, .78fr) minmax(0, 1.22fr) !important;
+  align-items: start !important;
+  gap: clamp(24px, 3.6vw, 48px) !important;
+  width: min(1180px, calc(100% - 44px)) !important;
+  max-width: 1180px !important;
+  min-width: 0 !important;
+  margin: clamp(44px, 6vw, 78px) auto !important;
+  padding: clamp(26px, 3.5vw, 42px) !important;
+  border: 1px solid rgba(145, 172, 194, .38) !important;
+  border-radius: 25px !important;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(91, 155, 195, .12), transparent 42%),
+    linear-gradient(145deg, #f8fbfe 0%, #fff 62%, #f7f3e9 100%) !important;
+  box-shadow: 0 18px 46px rgba(14, 43, 67, .075), inset 0 1px rgba(255,255,255,.94) !important;
+  box-sizing: border-box !important;
+  overflow: visible;
+  scroll-margin-top: 96px;
+}
+#rokovi .dates-intro {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: clamp(17px, 2vw, 23px) !important;
+  border: 1px solid rgba(167, 190, 207, .4) !important;
+  border-radius: 17px !important;
+  background: rgba(255,255,255,.72) !important;
+  box-shadow: 0 8px 22px rgba(20, 49, 72, .045) !important;
+  text-align: left !important;
+  box-sizing: border-box !important;
+}
+#rokovi .dates-intro > .section-kicker {
+  display: inline-flex !important;
+  align-items: center !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  margin: 0 0 13px !important;
+  padding: 7px 10px !important;
+  border: 1px solid rgba(179,143,78,.34) !important;
+  border-radius: 8px !important;
+  background: rgba(205,171,105,.13) !important;
+  color: #98743a !important;
+  font-size: 9px !important;
+  font-weight: 900 !important;
+  letter-spacing: .14em !important;
+  line-height: 1.4 !important;
+}
+#rokovi .dates-intro > h2 {
+  width: 100% !important;
+  max-width: 16ch !important;
+  margin: 0 0 12px !important;
+  color: #193b57 !important;
+  font-size: clamp(27px, 3vw, 37px) !important;
+  font-weight: 900 !important;
+  letter-spacing: -.045em !important;
+  line-height: 1.08 !important;
+  text-align: left !important;
+  text-wrap: balance;
+}
+#rokovi .dates-intro > h2 em {
+  color: #4f86a8 !important;
+  font-style: normal !important;
+}
+#rokovi .dates-intro > p {
+  width: 100% !important;
+  max-width: 45ch !important;
+  margin: 0 !important;
+  color: #5e7386 !important;
+  font-size: 13px !important;
+  font-weight: 500;
+  line-height: 1.78 !important;
+  text-align: left !important;
+  text-wrap: pretty;
+}
+#rokovi .dates-intro > p strong { font-weight: 650 !important; }
+#rokovi .dates-stats.dates-stats-stack {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 20px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+#rokovi .dates-stats-stack .dates-minimum {
+  display: grid !important;
+  grid-template-columns: 65px minmax(0,1fr) !important;
+  align-items: center !important;
+  justify-content: start !important;
+  gap: 2px 12px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 62px !important;
+  margin: 0 !important;
+  padding: 9px 11px !important;
+  border: 1px solid rgba(166,190,207,.4) !important;
+  border-radius: 12px !important;
+  background: #f6f9fb !important;
+  box-shadow: none !important;
+  text-align: left !important;
+  box-sizing: border-box !important;
+}
+#rokovi .dates-minimum > strong {
+  display: flex !important;
+  grid-column: 1 !important;
+  grid-row: 1 / span 2 !important;
+  align-items: baseline !important;
+  justify-content: flex-start !important;
+  gap: 3px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  color: #326f94 !important;
+  font-family: "Sora", "Inter", sans-serif !important;
+  font-size: 26px !important;
+  font-weight: 900 !important;
+  letter-spacing: -.045em !important;
+  line-height: 1 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+#rokovi .dates-minimum > strong small {
+  color: #6c91a8 !important;
+  font-size: .48em !important;
+  font-weight: 850 !important;
+}
+#rokovi .dates-minimum > strong.dates-infinity { display: block !important; font-size: 32px !important; }
+#rokovi .dates-minimum > span {
+  display: block !important;
+  grid-column: 2 !important;
+  grid-row: 1 / span 2 !important;
+  align-self: center !important;
+  min-width: 0 !important;
+  color: #5c7182 !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: .055em !important;
+  line-height: 1.45 !important;
+  text-align: left !important;
+  text-transform: uppercase;
+}
+#rokovi .date-timeline {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  align-content: start !important;
+  gap: 13px !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-sizing: border-box !important;
+}
+#rokovi .date-row,
+#rokovi .date-row.featured,
+#rokovi .date-row.date-main-path,
+#rokovi .date-row.date-extended-path,
+#rokovi .date-row.date-finish-path {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 44px minmax(0,1fr) !important;
+  align-items: start !important;
+  gap: 0 13px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 17px 18px !important;
+  border: 1px solid rgba(166,190,207,.48) !important;
+  border-radius: 15px !important;
+  background: linear-gradient(145deg, #fff, #f7fafc) !important;
+  box-shadow: 0 7px 19px rgba(20,49,72,.045), inset 0 1px rgba(255,255,255,.95) !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+#rokovi .date-row > .date-marker,
+#rokovi .date-row.featured > .date-marker,
+#rokovi .date-row.date-main-path > .date-marker,
+#rokovi .date-row.date-extended-path > .date-marker,
+#rokovi .date-row.date-finish-path > .date-marker {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  display: grid !important;
+  grid-column: 1 !important;
+  grid-row: 1 / span 20 !important;
+  place-items: center !important;
+  align-self: start !important;
+  width: 38px !important;
+  min-width: 38px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 2px solid #fff !important;
+  border-radius: 50% !important;
+  outline: 1px solid rgba(177,143,79,.46) !important;
+  background: linear-gradient(145deg,#f7edd7,#e6d0a5) !important;
+  color: #765a2e !important;
+  box-shadow: 0 4px 12px rgba(53,64,72,.12) !important;
+  font-family: "Sora", "Inter", sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+  z-index: 1;
+}
+#rokovi .date-row > div:not(.date-marker) {
+  display: block !important;
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+  box-sizing: border-box !important;
+}
+#rokovi .date-row .date-path-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  max-width: 100% !important;
+  margin: 0 0 7px !important;
+  padding: 5px 8px !important;
+  border: 1px solid rgba(190,151,79,.32) !important;
+  border-radius: 999px !important;
+  background: #f7eedb !important;
+  color: #8e682e !important;
+  font-size: 8px !important;
+  font-weight: 900 !important;
+  letter-spacing: .085em !important;
+  line-height: 1.35 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+#rokovi .date-row .date-type {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 0 6px !important;
+  color: #8e6b36 !important;
+  font-size: 8.5px !important;
+  font-weight: 900 !important;
+  letter-spacing: .105em !important;
+  line-height: 1.5 !important;
+  text-align: left !important;
+  overflow-wrap: anywhere;
+}
+#rokovi .date-row h3 {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 2px 0 8px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #193b57 !important;
+  font-family: "Sora", "Inter", sans-serif !important;
+  font-size: clamp(16px, 1.45vw, 21px) !important;
+  font-weight: 850 !important;
+  letter-spacing: -.025em !important;
+  line-height: 1.4 !important;
+  text-align: left !important;
+  text-wrap: pretty;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+}
+#rokovi .date-row p {
+  width: 100% !important;
+  max-width: 68ch !important;
+  margin: 0 !important;
+  color: #617689 !important;
+  font-size: 12px !important;
+  font-weight: 450;
+  line-height: 1.72 !important;
+  text-align: left !important;
+  overflow-wrap: anywhere;
+  word-break: normal !important;
+  text-wrap: pretty;
+}
+#rokovi .date-row p strong {
+  color: #294d69 !important;
+  font-weight: 850 !important;
+}
+#rokovi .date-row.date-main-path {
+  border-color: rgba(191,153,86,.5) !important;
+  background: linear-gradient(145deg,#fffdf8,#f8f2e6) !important;
+}
+#rokovi .date-row.date-main-path > .date-marker {
+  outline-color: rgba(177,143,79,.6) !important;
+  background: linear-gradient(145deg,#d8b66f,#a47b3d) !important;
+  color: #fff !important;
+}
+#rokovi .date-row.date-extended-path {
+  border-color: rgba(91,151,190,.45) !important;
+  background: linear-gradient(145deg,#fafdff,#edf5fa) !important;
+}
+#rokovi .date-row.date-extended-path > .date-marker {
+  outline-color: rgba(87,143,179,.52) !important;
+  background: linear-gradient(145deg,#73b5d9,#397da3) !important;
+  color: #fff !important;
+}
+#rokovi .date-row.date-finish-path {
+  border-color: rgba(104,159,128,.4) !important;
+  background: linear-gradient(145deg,#fbfefc,#eef7f1) !important;
+}
+#rokovi .date-row.date-finish-path > .date-marker {
+  outline-color: rgba(91,149,116,.55) !important;
+  background: linear-gradient(145deg,#70ad88,#417d5a) !important;
+  color: #fff !important;
+}
+#rokovi .date-registration > .date-marker {
+  outline-color: rgba(87,143,179,.5) !important;
+  background: linear-gradient(145deg,#68a8ca,#397d9e) !important;
+  color: #fff !important;
+}
+#rokovi .date-explainer {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 15px 17px !important;
+  border: 1px solid rgba(184,145,79,.34) !important;
+  border-left: 4px solid #c29a52 !important;
+  border-radius: 12px !important;
+  background: linear-gradient(120deg,#fbf6ea,#f5f8fa) !important;
+  color: #516679 !important;
+  font-size: 11px !important;
+  line-height: 1.7 !important;
+  box-sizing: border-box !important;
+}
+#rokovi .date-explainer strong { color: #805e2f !important; font-weight: 850 !important; }
+
+/* Dark mode */
+html[data-theme="dark"] #rokovi.dates-section,
+html[data-palette="dark"] #rokovi.dates-section {
+  border-color: rgba(112,158,190,.28) !important;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(83,153,194,.12), transparent 42%),
+    linear-gradient(145deg,#142b40,#10253a 66%,#1b2c3a) !important;
+  box-shadow: 0 18px 46px rgba(0,0,0,.18) !important;
+}
+html[data-theme="dark"] #rokovi .dates-intro,
+html[data-palette="dark"] #rokovi .dates-intro {
+  border-color: rgba(128,164,194,.23) !important;
+  background: rgba(18,43,64,.78) !important;
+}
+html[data-theme="dark"] #rokovi .dates-intro > .section-kicker,
+html[data-palette="dark"] #rokovi .dates-intro > .section-kicker {
+  border-color: rgba(207,177,119,.26) !important;
+  background: rgba(207,177,119,.1) !important;
+  color: #e6c98d !important;
+}
+html[data-theme="dark"] #rokovi .dates-intro > h2,
+html[data-palette="dark"] #rokovi .dates-intro > h2 { color: #edf6fd !important; }
+html[data-theme="dark"] #rokovi .dates-intro > h2 em,
+html[data-palette="dark"] #rokovi .dates-intro > h2 em { color: #e5c27f !important; }
+html[data-theme="dark"] #rokovi .dates-intro > p,
+html[data-palette="dark"] #rokovi .dates-intro > p { color: #c1d3e1 !important; }
+html[data-theme="dark"] #rokovi .dates-stats-stack .dates-minimum,
+html[data-palette="dark"] #rokovi .dates-stats-stack .dates-minimum {
+  border-color: rgba(122,163,191,.24) !important;
+  background: linear-gradient(145deg,#1d3b54,#172f45) !important;
+}
+html[data-theme="dark"] #rokovi .dates-minimum > strong,
+html[data-palette="dark"] #rokovi .dates-minimum > strong { color: #a7d8f0 !important; }
+html[data-theme="dark"] #rokovi .dates-minimum > strong small,
+html[data-palette="dark"] #rokovi .dates-minimum > strong small { color: #c3ddeb !important; }
+html[data-theme="dark"] #rokovi .dates-minimum > span,
+html[data-palette="dark"] #rokovi .dates-minimum > span { color: #bfd0dd !important; }
+html[data-theme="dark"] #rokovi .date-row,
+html[data-palette="dark"] #rokovi .date-row {
+  border-color: rgba(119,165,195,.28) !important;
+  background: linear-gradient(145deg,#1a354d,#142b40) !important;
+}
+html[data-theme="dark"] #rokovi .date-row > .date-marker,
+html[data-palette="dark"] #rokovi .date-row > .date-marker { border-color: #17354b !important; }
+html[data-theme="dark"] #rokovi .date-row .date-type,
+html[data-palette="dark"] #rokovi .date-row .date-type { color: #b7d1e2 !important; }
+html[data-theme="dark"] #rokovi .date-row h3,
+html[data-palette="dark"] #rokovi .date-row h3 { color: #edf5fa !important; }
+html[data-theme="dark"] #rokovi .date-row p,
+html[data-palette="dark"] #rokovi .date-row p { color: #c1d3e0 !important; }
+html[data-theme="dark"] #rokovi .date-row p strong,
+html[data-palette="dark"] #rokovi .date-row p strong { color: #e8d29e !important; }
+html[data-theme="dark"] #rokovi .date-row.date-main-path,
+html[data-palette="dark"] #rokovi .date-row.date-main-path {
+  border-color: rgba(204,169,105,.38) !important;
+  background: linear-gradient(145deg,#3b3429,#2a2d31) !important;
+}
+html[data-theme="dark"] #rokovi .date-row.date-extended-path,
+html[data-palette="dark"] #rokovi .date-row.date-extended-path {
+  border-color: rgba(104,167,204,.34) !important;
+  background: linear-gradient(145deg,#193b53,#162f46) !important;
+}
+html[data-theme="dark"] #rokovi .date-row.date-finish-path,
+html[data-palette="dark"] #rokovi .date-row.date-finish-path {
+  border-color: rgba(104,167,127,.32) !important;
+  background: linear-gradient(145deg,#193d36,#172f34) !important;
+}
+html[data-theme="dark"] #rokovi .date-explainer,
+html[data-palette="dark"] #rokovi .date-explainer {
+  border-color: rgba(191,153,91,.32) !important;
+  border-left-color: #d1b478 !important;
+  background: linear-gradient(120deg,#3b3427,#2e2c2b) !important;
+  color: #e3d4b8 !important;
+}
+html[data-theme="dark"] #rokovi .date-explainer strong,
+html[data-palette="dark"] #rokovi .date-explainer strong { color: #f0d49a !important; }
+
+/* Responsive rules preserve the same card and marker alignment. */
+@media (max-width: 980px) {
+  #rokovi.dates-section {
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 19px !important;
+    width: min(880px, calc(100% - 36px)) !important;
+  }
+  #rokovi .dates-intro {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+  #rokovi .dates-intro > h2 { max-width: 20ch !important; }
+  #rokovi .dates-intro > p { max-width: 72ch !important; }
+  #rokovi .dates-stats.dates-stats-stack {
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+    gap: 9px !important;
+  }
+  #rokovi .dates-stats-stack .dates-minimum {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto auto !important;
+    justify-items: center !important;
+    gap: 6px !important;
+    min-height: 82px !important;
+    padding: 12px 8px !important;
+    text-align: center !important;
+  }
+  #rokovi .dates-minimum > strong,
+  #rokovi .dates-minimum > span {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  #rokovi .dates-minimum > strong { font-size: 27px !important; }
+  #rokovi .dates-minimum > span { font-size: 9px !important; }
+}
+@media (max-width: 760px) {
+  #prijavi-problem.issue-report-section {
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 20px !important;
+    width: calc(100% - 28px) !important;
+    margin: 34px auto 30px !important;
+    padding: 21px 16px !important;
+    border-radius: 20px !important;
+  }
+  #prijavi-problem .issue-report-copy > h2 {
+    max-width: 100% !important;
+    font-size: clamp(29px, 7.5vw, 36px) !important;
+  }
+  #prijavi-problem .issue-report-copy > p { font-size: 13.5px !important; line-height: 1.72 !important; }
+  #prijavi-problem .issue-report-points { gap: 8px !important; margin-top: 17px !important; }
+  #prijavi-problem .issue-report-points > span {
+    min-height: 49px !important;
+    padding: 10px 11px !important;
+    font-size: 11px !important;
+  }
+  #prijavi-problem .issue-report-card {
+    width: 100% !important;
+    padding: 19px 15px !important;
+    border-radius: 17px !important;
+  }
+  #prijavi-problem .issue-report-card > .contact-form-top {
+    margin-bottom: 16px !important;
+    font-size: 8px !important;
+    letter-spacing: .1em !important;
+  }
+  #prijavi-problem #issue-report-form {
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 12px !important;
+  }
+  #prijavi-problem #issue-report-form > .contact-fields-row {
+    grid-column: 1 !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 12px !important;
+  }
+  #prijavi-problem #issue-report-form > .contact-field,
+  #prijavi-problem #issue-report-form .problem-description-field,
+  #prijavi-problem #issue-report-form .problem-attachment-field,
+  #prijavi-problem #issue-report-form > .contact-consent,
+  #prijavi-problem #issue-report-form > .contact-submit,
+  #prijavi-problem #issue-report-form > .contact-form-status { grid-column: 1 !important; }
+  #prijavi-problem #issue-report-form .contact-field input:not([type="file"]),
+  #prijavi-problem #issue-report-form .contact-field select,
+  #prijavi-problem #issue-report-form .contact-field textarea {
+    min-height: 46px !important;
+    font-size: 16px !important;
+  }
+  #prijavi-problem #issue-report-form .contact-field textarea { min-height: 116px !important; }
+
+  #rokovi.dates-section {
+    grid-template-columns: minmax(0,1fr) !important;
+    width: calc(100% - 28px) !important;
+    margin: 34px auto !important;
+    padding: 18px 14px !important;
+    gap: 16px !important;
+    border-radius: 20px !important;
+  }
+  #rokovi .dates-intro { padding: 17px 14px !important; border-radius: 15px !important; }
+  #rokovi .dates-intro > h2 { font-size: clamp(27px, 7.4vw, 34px) !important; }
+  #rokovi .dates-intro > p { font-size: 13px !important; line-height: 1.7 !important; }
+  #rokovi .dates-stats.dates-stats-stack {
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+    gap: 7px !important;
+    margin-top: 16px !important;
+  }
+  #rokovi .dates-stats-stack .dates-minimum {
+    min-height: 78px !important;
+    padding: 10px 6px !important;
+    border-radius: 11px !important;
+  }
+  #rokovi .dates-minimum > strong { font-size: 23px !important; }
+  #rokovi .dates-minimum > span { font-size: 8px !important; line-height: 1.4 !important; }
+  #rokovi .date-timeline { gap: 10px !important; }
+  #rokovi .date-row,
+  #rokovi .date-row.featured,
+  #rokovi .date-row.date-main-path,
+  #rokovi .date-row.date-extended-path,
+  #rokovi .date-row.date-finish-path {
+    grid-template-columns: 36px minmax(0,1fr) !important;
+    gap: 0 10px !important;
+    padding: 15px 12px !important;
+    border-radius: 13px !important;
+  }
+  #rokovi .date-row > .date-marker,
+  #rokovi .date-row.featured > .date-marker,
+  #rokovi .date-row.date-main-path > .date-marker,
+  #rokovi .date-row.date-extended-path > .date-marker,
+  #rokovi .date-row.date-finish-path > .date-marker {
+    position: static !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    margin: 0 !important;
+    font-size: 9px !important;
+  }
+  #rokovi .date-row .date-type { font-size: 8px !important; letter-spacing: .08em !important; }
+  #rokovi .date-row .date-path-chip { font-size: 7.5px !important; }
+  #rokovi .date-row h3 { font-size: clamp(15px, 4.2vw, 18px) !important; line-height: 1.38 !important; }
+  #rokovi .date-row p { font-size: 11px !important; line-height: 1.64 !important; }
+  #rokovi .date-explainer { padding: 13px !important; font-size: 10.5px !important; line-height: 1.65 !important; }
+}
+@media (max-width: 420px) {
+  #rokovi.dates-section { width: calc(100% - 22px) !important; padding: 14px 11px !important; }
+  #rokovi .dates-stats.dates-stats-stack { grid-template-columns: minmax(0,1fr) !important; }
+  #rokovi .dates-stats-stack .dates-minimum {
+    display: grid !important;
+    grid-template-columns: 58px minmax(0,1fr) !important;
+    grid-template-rows: 1fr !important;
+    min-height: 56px !important;
+    justify-items: start !important;
+    padding: 9px 11px !important;
+  }
+  #rokovi .dates-minimum > strong,
+  #rokovi .dates-minimum > span {
+    grid-row: 1 !important;
+    text-align: left !important;
+  }
+  #rokovi .dates-minimum > strong { grid-column: 1 !important; justify-content: flex-start !important; font-size: 24px !important; }
+  #rokovi .dates-minimum > span { grid-column: 2 !important; font-size: 9px !important; }
+  #rokovi .date-row,
+  #rokovi .date-row.featured,
+  #rokovi .date-row.date-main-path,
+  #rokovi .date-row.date-extended-path,
+  #rokovi .date-row.date-finish-path {
+    grid-template-columns: 32px minmax(0,1fr) !important;
+    gap: 0 8px !important;
+    padding: 13px 10px !important;
+  }
+  #rokovi .date-row > .date-marker,
+  #rokovi .date-row.featured > .date-marker,
+  #rokovi .date-row.date-main-path > .date-marker,
+  #rokovi .date-row.date-extended-path > .date-marker,
+  #rokovi .date-row.date-finish-path > .date-marker {
+    width: 30px !important;
+    min-width: 30px !important;
+    height: 30px !important;
+    min-height: 30px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #prijavi-problem #issue-report-form > .contact-submit,
+  #rokovi .date-row { transition: none !important; }
+  #prijavi-problem #issue-report-form > .contact-submit:hover { transform: none !important; }
+}
+
+/* Floating right rail: icon-only round controls with accessible names retained in HTML. */
+.a11y-widget {
+  display: grid !important;
+  grid-template-columns: 48px !important;
+  justify-items: stretch !important;
+  align-items: stretch !important;
+  width: 48px !important;
+  max-width: calc(100vw - 20px) !important;
+}
+.a11y-widget .a11y-social-links {
+  position: static !important;
+  inset: auto !important;
+  display: grid !important;
+  grid-template-columns: 48px !important;
+  justify-items: center !important;
+  align-items: center !important;
+  gap: 9px !important;
+  width: 48px !important;
+  margin: 0 0 9px !important;
+  padding: 0 !important;
+}
+.a11y-widget .a11y-social-links > .a11y-social-link,
+.a11y-widget details > summary {
+  display: grid !important;
+  place-items: center !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid rgba(232,196,119,.8) !important;
+  border-radius: 50% !important;
+  background: #0b1930 !important;
+  color: #e8c477 !important;
+  box-shadow: 0 8px 25px rgba(5,18,36,.24) !important;
+  text-decoration: none !important;
+  text-decoration-line: none !important;
+  line-height: 1 !important;
+  box-sizing: border-box !important;
+}
+.a11y-widget .a11y-social-links > .a11y-social-link:hover,
+.a11y-widget .a11y-social-links > .a11y-social-link:active,
+.a11y-widget .a11y-social-links > .a11y-social-link:focus,
+.a11y-widget details > summary:hover {
+  border-color: #f0d69e !important;
+  background: #142d49 !important;
+  color: #f1d28f !important;
+  text-decoration: none !important;
+  text-decoration-line: none !important;
+}
+.a11y-widget .a11y-social-icon,
+.a11y-widget .a11y-widget-icon {
+  display: grid !important;
+  place-items: center !important;
+  width: 27px !important;
+  height: 27px !important;
+  min-width: 27px !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: currentColor !important;
+}
+.a11y-widget .a11y-social-icon svg,
+.a11y-widget .a11y-widget-icon svg {
+  display: block !important;
+  width: 21px !important;
+  height: 21px !important;
+  fill: currentColor;
+  stroke: currentColor;
+}
+.a11y-widget .a11y-social-instagram .a11y-social-icon svg {
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+.a11y-widget .a11y-social-instagram .a11y-social-dot { fill: currentColor !important; stroke: none !important; }
+.a11y-widget .a11y-widget-icon svg {
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+.a11y-widget details { width: 48px !important; min-width: 48px !important; }
+.a11y-widget details > summary::-webkit-details-marker { display: none !important; }
+.a11y-widget .a11y-widget-label { display: none !important; }
+.a11y-widget .a11y-social-links > .a11y-social-link:focus-visible,
+.a11y-widget details > summary:focus-visible {
+  outline: 3px solid #c28d2c !important;
+  outline-offset: 3px !important;
+}
+@media (max-width: 640px) {
+  .a11y-widget {
+    display: grid !important;
+    grid-template-columns: 46px !important;
+    width: 46px !important;
+    right: 10px !important;
+    bottom: 76px !important;
+  }
+  .a11y-widget .a11y-social-links {
+    grid-template-columns: 46px !important;
+    width: 46px !important;
+    gap: 8px !important;
+  }
+  .a11y-widget .a11y-social-links > .a11y-social-link,
+  .a11y-widget details > summary {
+    width: 46px !important;
+    min-width: 46px !important;
+    max-width: 46px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+  }
+  .a11y-widget .a11y-social-icon,
+  .a11y-widget .a11y-widget-icon { width: 25px !important; height: 25px !important; }
+}
+@media (hover: hover) {
+  .a11y-widget .a11y-social-links > .a11y-social-link:hover,
+  .a11y-widget details > summary:hover { transform: translateY(-1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .a11y-widget .a11y-social-links > .a11y-social-link,
+  .a11y-widget details > summary { transition: none !important; }
+  .a11y-widget .a11y-social-links > .a11y-social-link:hover,
+  .a11y-widget details > summary:hover { transform: none !important; }
+}
