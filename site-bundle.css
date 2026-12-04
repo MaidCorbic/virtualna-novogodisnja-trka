@@ -130,17 +130,6 @@ h2{font-family:var(--serif);font-size:clamp(34px,4.3vw,51px);line-height:1.13;le
 .fair-icon{color:var(--gold);font-size:21px}
 .fair-play p{margin:0;color:#c6d0de;font-size:11px;line-height:1.7}
 .fair-play strong{color:#f3dfb4}
-.dates-section{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(35px,8vw,105px);align-items:start}
-.dates-intro h2 em{color:#b38b43}
-.dates-intro p{font-size:13px;line-height:1.85;color:#718096;max-width:340px}
-.date-timeline{border-left:1px solid #d9c18f;padding-left:28px;display:grid;gap:25px}
-.date-row{position:relative;display:grid;grid-template-columns:1fr;gap:4px;padding-bottom:6px}
-.date-marker{position:absolute;left:-40px;top:0;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#f6f0e3;border:1px solid #e1c98e;color:#9a7433;font-size:9px;font-weight:800}
-.date-type{font-size:9px;font-weight:800;letter-spacing:.16em;color:#a77c32}
-.date-row h3{font-family:var(--serif);font-size:23px;color:var(--navy);margin:4px 0 3px}
-.date-row p{font-size:12px;line-height:1.7;color:#718096;margin:0;max-width:590px}
-.date-row.featured{padding:18px 20px;background:#f5f7fb;border-radius:8px;margin-left:-20px}
-.date-row.featured .date-marker{left:-40px;top:18px}
 .awards-section{background:#f4f7fb;padding-bottom:100px}
 .awards-section .section-heading{margin-bottom:36px}
 .awards-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -239,10 +228,6 @@ h2{font-family:var(--serif);font-size:clamp(34px,4.3vw,51px);line-height:1.13;le
  .activity-tile{min-height:112px}
  .rules-grid{grid-template-columns:1fr}
  .rule-card{padding:19px}
- .dates-section{grid-template-columns:1fr;gap:28px}
- .dates-intro p{max-width:560px}
- .date-timeline{margin-left:7px}
- .date-row h3{font-size:21px}
  .awards-grid{grid-template-columns:1fr}
  .award-card{grid-template-columns:.85fr 1.15fr}
  .register-section{padding-top:72px;padding-bottom:72px}
@@ -341,13 +326,6 @@ h2{font-size:clamp(39px,4.2vw,57px);line-height:1.12}
 .rule-card p{font-size:14px;line-height:1.8}
 .fair-play{padding:19px 22px}
 .fair-play p{font-size:13px}
-.date-timeline{gap:31px}
-.date-marker{width:26px;height:26px;font-size:10px;left:-42px}
-.date-type{font-size:10px}
-.date-row h3{font-size:26px}
-.date-row p{font-size:14px;line-height:1.8}
-.date-row.featured{padding:21px 23px}
-.date-row.featured .date-marker{left:-42px;top:20px}
 .awards-grid{gap:22px}
 .award-card{gap:23px;padding:24px}
 .award-label{font-size:10px}
@@ -540,9 +518,6 @@ html.js .winter-preloader{
   .rule-card h3{font-size:18px}
   .rule-card p{font-size:13px}
   .fair-play p{font-size:12px}
-  .date-row h3{font-size:21px}
-  .date-row p{font-size:13px}
-  .date-type{font-size:9px;line-height:1.5}
   .award-card{padding:18px;gap:17px}
   .award-copy h3{font-size:22px}
   .award-copy p{font-size:13px}
@@ -869,7 +844,6 @@ nav a{font-size:13px}
 .step-card p{font-size:14px;line-height:1.8}
 .activity-tile small{font-size:13px}
 .rule-card p{font-size:14px;line-height:1.8}
-.date-row p{font-size:14px;line-height:1.8}
 .award-copy p{font-size:14px;line-height:1.8}
 .register-panel>p,.contact-copy p{font-size:15px;line-height:1.85}
 .footer-brand-block>p{font-size:13px;line-height:1.75}
@@ -960,7 +934,7 @@ nav a{font-size:13px}
   .hero-carousel-dot.is-active{width:19px}
   h1{font-size:clamp(44px,11vw,66px)}
   h2{font-size:clamp(32px,8vw,40px)}
-  .intro-copy>p:not(.section-lead),.section-heading p,.step-card p,.date-row p,.award-copy p,.register-panel>p,.contact-copy p{font-size:14px}
+  .intro-copy>p:not(.section-lead),.section-heading p,.step-card p,.award-copy p,.register-panel>p,.contact-copy p{font-size:14px}
 }
 @media(max-width:420px){
   .hero-bottomline .hero-carousel-bar{align-items:flex-start}
@@ -1015,10 +989,10 @@ html[data-theme="dark"] nav{background:#101d30;border-color:#2a3b52}
 html[data-theme="dark"] .quick-facts,html[data-theme="dark"] .fact-item{background:#101d30;border-color:#2a3b52}
 html[data-theme="dark"] .fact-item strong{color:#f2f5fa}
 html[data-theme="dark"] .fact-item small{color:#aebdd0}
-html[data-theme="dark"] .intro-copy>p:not(.section-lead),html[data-theme="dark"] .section-heading p,html[data-theme="dark"] .step-card p,html[data-theme="dark"] .activity-note,html[data-theme="dark"] .date-row p,html[data-theme="dark"] .award-copy p,html[data-theme="dark"] .contact-copy p{color:#b9c7d8}
-html[data-theme="dark"] .steps-section,html[data-theme="dark"] .activities-section,html[data-theme="dark"] .dates-section,html[data-theme="dark"] .contact-section{background:#0c1727}
+html[data-theme="dark"] .intro-copy>p:not(.section-lead),html[data-theme="dark"] .section-heading p,html[data-theme="dark"] .step-card p,html[data-theme="dark"] .activity-note,html[data-theme="dark"] .award-copy p,html[data-theme="dark"] .contact-copy p{color:#b9c7d8}
+html[data-theme="dark"] .steps-section,html[data-theme="dark"] .activities-section,html[data-theme="dark"] .contact-section{background:#0c1727}
 html[data-theme="dark"] .step-card,html[data-theme="dark"] .activity-tile,html[data-theme="dark"] .contact-card{background:#14243a;border-color:#2a3b52;color:#e8eef6}
-html[data-theme="dark"] .step-card h3,html[data-theme="dark"] .activity-tile strong,html[data-theme="dark"] .date-row h3,html[data-theme="dark"] .contact-line strong{color:#f2f5fa}
+html[data-theme="dark"] .step-card h3,html[data-theme="dark"] .activity-tile strong,html[data-theme="dark"] .contact-line strong{color:#f2f5fa}
 html[data-theme="dark"] .award-card{background:#14243a;border:1px solid #2a3b52}
 html[data-theme="dark"] .award-art{background:linear-gradient(145deg,#1c3049,#17263b)}
 html[data-theme="dark"] .register-section{background:#0c1727}
@@ -1067,9 +1041,7 @@ html[data-theme="dark"] .skip-link{background:#14243a;color:#fff}
 .footer-column a{font-size:12px;line-height:1.55;padding:2px 0}
 .footer-bottom{font-size:10px;letter-spacing:.015em}
 html[data-theme="dark"] .intro-section,html[data-theme="dark"] .awards-section{background:#0c1727}
-html[data-theme="dark"] .section-heading h2,html[data-theme="dark"] .intro-copy h2,html[data-theme="dark"] .dates-intro h2,html[data-theme="dark"] .contact-copy h2{color:#f1f5fa}
-html[data-theme="dark"] .date-row{color:#e8eef6}
-html[data-theme="dark"] .date-row.featured{background:#14243a;border-color:#344b66}
+html[data-theme="dark"] .section-heading h2,html[data-theme="dark"] .intro-copy h2,html[data-theme="dark"] .contact-copy h2{color:#f1f5fa}
 html[data-theme="dark"] .award-label{color:#e8c477}
 @media(max-width:950px){
   .hero-event-card{transform:translateY(18px)}
@@ -1208,49 +1180,22 @@ html[data-theme="dark"] .organizer-mark:before,html[data-theme="dark"] .organize
 .organizer-portrait figcaption a{color:inherit;text-underline-offset:3px}
 .organizer-name{font-family:var(--serif);font-size:21px;color:#17365a;margin:-5px 0 13px}
 .organizer-name span{font-family:Inter,sans-serif;font-size:11px;font-weight:700;color:#9a712f;letter-spacing:.04em}
-.dates-minimum{display:flex;align-items:center;gap:14px;max-width:330px;margin-top:25px;padding:15px 18px;border:1px solid #e5d5b3;border-radius:10px;background:linear-gradient(135deg,#fff,#f7f3e9)}
-.dates-minimum strong{font-family:var(--serif);font-size:32px;color:#a77c32}
-.dates-minimum span{font-size:11px;line-height:1.5;color:#68788d}
-.date-timeline{gap:17px}
-.date-row{padding:17px 19px 18px;border:1px solid #e3e9f1;border-radius:11px;background:#fff;box-shadow:0 8px 24px rgba(11,25,48,.035)}
-.date-row.featured{margin-left:0;border-color:#d7c18f;background:linear-gradient(135deg,#fbf8f0,#f3f6fa)}
-.date-row.featured .date-marker{left:-40px;top:18px}
-.date-row p{font-size:13px;line-height:1.75}
-.date-row p strong{color:#233d5d}
-.date-registration .date-marker,.date-late .date-marker{top:17px}
-.date-explainer{padding:17px 19px;border-left:4px solid #c29a52;border-radius:8px;background:#edf3fa;color:#334a66;font-size:13px;line-height:1.7}
-.date-explainer strong{color:#9a712f}
 .minor-rule{border-color:rgba(232,196,119,.35)}
 html[data-theme="dark"] h1{color:#e3f1ff}
-html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] .section-heading h2,html[data-theme="dark"] .intro-copy h2,html[data-theme="dark"] .dates-intro h2,html[data-theme="dark"] .contact-copy h2,html[data-theme="dark"] .organizer-copy h2,html[data-theme="dark"] .step-card h3,html[data-theme="dark"] .activity-tile strong,html[data-theme="dark"] .date-row h3,html[data-theme="dark"] .award-copy h3{color:#91c7ff}
-html[data-theme="dark"] h1 em,html[data-theme="dark"] h2 em,html[data-theme="dark"] .dates-intro h2 em{color:#e8c477}
+html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] .section-heading h2,html[data-theme="dark"] .intro-copy h2,html[data-theme="dark"] .contact-copy h2,html[data-theme="dark"] .organizer-copy h2,html[data-theme="dark"] .step-card h3,html[data-theme="dark"] .activity-tile strong,html[data-theme="dark"] .award-copy h3{color:#91c7ff}
+html[data-theme="dark"] h1 em,html[data-theme="dark"] h2 em{color:#e8c477}
 html[data-theme="dark"] .organizer-portrait{background:#14243a;border-color:#30445e}
 html[data-theme="dark"] .organizer-portrait figcaption strong,html[data-theme="dark"] .organizer-name{color:#91c7ff}
 html[data-theme="dark"] .organizer-portrait figcaption span{color:#b4c3d5}
 html[data-theme="dark"] .organizer-name span{color:#e8c477}
-html[data-theme="dark"] .dates-minimum{background:#14243a;border-color:#40536c}
-html[data-theme="dark"] .dates-minimum strong{color:#e8c477}
-html[data-theme="dark"] .dates-minimum span{color:#c2d0e0}
-html[data-theme="dark"] .date-row,html[data-theme="dark"] .date-row.featured{background:#14243a;border-color:#344b66}
-html[data-theme="dark"] .date-row p,html[data-theme="dark"] .date-row p strong{color:#c3d0df}
-html[data-theme="dark"] .date-explainer{background:#172b43;border-color:#e8c477;color:#d5e0ec}
-html[data-theme="dark"] .date-explainer strong{color:#e8c477}
 @media(max-width:900px){
   .organizer-section{grid-template-columns:minmax(170px,.65fr) minmax(0,1.35fr);gap:28px}
   .organizer-portrait{width:min(100%,280px)}
-  .dates-section{grid-template-columns:1fr;gap:26px}
-  .dates-intro p{max-width:650px}
-  .dates-minimum{margin-top:17px}
 }
 @media(max-width:700px){
   .organizer-section{grid-template-columns:1fr;gap:24px;padding-top:54px}
   .organizer-portrait{width:min(78%,300px)}
   .organizer-copy h2{font-size:36px}
-  .date-timeline{padding-left:0;border-left:0}
-  .date-row{padding:17px}
-  .date-marker,.date-row.featured .date-marker,.date-registration .date-marker,.date-late .date-marker{position:static;margin-bottom:7px}
-  .date-row.featured{margin-left:0}
-  .date-row h3{font-size:21px}
 }
 
 .hero-late-deadline{margin:9px 0 0;color:#d5e0ed;font-size:10px;font-weight:700;letter-spacing:.03em;text-align:center}
@@ -1345,11 +1290,6 @@ h2{font-size:clamp(36px,4.2vw,54px);line-height:1.1;letter-spacing:-.045em}
 .rule-card{padding:24px;border-radius:12px}
 .rule-card h3{font-size:18px}
 .rule-card p{font-size:13px;line-height:1.8}
-.dates-section{gap:clamp(38px,7vw,100px)}
-.date-row{padding:21px 23px;border-radius:13px}
-.date-row h3{font-size:23px}
-.date-row p{font-size:14px;line-height:1.8}
-.date-explainer{font-size:14px;line-height:1.8}
 .awards-grid{gap:22px}
 .award-card{border-radius:16px;overflow:hidden}
 .award-copy h3{font-size:22px}
@@ -1447,7 +1387,6 @@ html[data-theme="dark"] .countdown-unit{background:rgba(255,255,255,.09);border-
   .activity-grid{grid-template-columns:repeat(2,1fr);gap:10px}
   .activity-tile{min-height:130px;padding:16px}
   .rules-grid{grid-template-columns:1fr}
-  .dates-section{grid-template-columns:1fr;gap:28px}
   .awards-grid{grid-template-columns:1fr}
   .register-section{padding-top:76px}
   .register-panel{padding:36px 24px;border-radius:16px}
@@ -1937,75 +1876,14 @@ html[data-theme="dark"] .countdown-unit{background:rgba(255,255,255,.09);border-
   line-height: 1.85;
 }
 
-/* Date cards have breathing room after the last row, including on narrow screens. */
-.dates-section {
-  align-items: start;
-  padding-top: clamp(72px, 8vw, 108px);
-  padding-bottom: clamp(84px, 10vw, 132px);
-  overflow: visible;
-}
-.date-timeline {
-  display: grid;
-  min-width: 0;
-  gap: 14px;
-  padding: 0 0 10px;
-  overflow: visible;
-}
-.date-row {
-  display: grid;
-  grid-template-columns: 42px minmax(0, 1fr);
-  align-items: start;
-  gap: 16px;
-  min-width: 0;
-  box-sizing: border-box;
-  padding: 20px 22px;
-  border-radius: 16px;
-  overflow: visible;
-}
-.date-row > div:last-child { min-width: 0; }
-.date-row h3 {
-  margin: 6px 0 8px;
-  font-size: clamp(18px, 1.75vw, 22px);
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-  font-variant-numeric: tabular-nums;
-}
-.date-row p {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.72;
-  overflow-wrap: anywhere;
-}
-.date-type {
-  display: inline-block;
-  color: #98702e;
-  font-size: 9px;
-  line-height: 1.45;
-  font-weight: 900;
-  letter-spacing: .13em;
-}
-.date-explainer {
-  margin-top: 2px;
-  padding: 18px 20px;
-  border: 1px solid rgba(167,124,50,.24);
-  border-radius: 15px;
-  background: linear-gradient(135deg, #f5f0e6, #fbf9f4);
-  color: #596b80;
-  font-size: 12px;
-  line-height: 1.75;
-  overflow-wrap: anywhere;
-}
-
 /* Global dark-theme contrast repair. These rules are language-independent. */
 html[data-theme="dark"] .section-kicker,
-html[data-theme="dark"] .date-type,
 html[data-theme="dark"] .organizer-caption-kicker {
   color: #efcc83 !important;
 }
 html[data-theme="dark"] .section h2,
 html[data-theme="dark"] .section h3,
 html[data-theme="dark"] .section-heading h2,
-html[data-theme="dark"] .dates-intro h2,
 html[data-theme="dark"] .organizer-copy h2,
 html[data-theme="dark"] .intro-copy h2 {
   color: #d5e8fb;
@@ -2013,11 +1891,8 @@ html[data-theme="dark"] .intro-copy h2 {
 html[data-theme="dark"] .section-lead,
 html[data-theme="dark"] .organizer-copy .section-lead,
 html[data-theme="dark"] .intro-copy .section-lead,
-html[data-theme="dark"] .dates-intro > p,
 html[data-theme="dark"] .organizer-copy > p:not(.section-lead),
 html[data-theme="dark"] .intro-copy > p:not(.section-lead),
-html[data-theme="dark"] .date-row p,
-html[data-theme="dark"] .date-explainer,
 html[data-theme="dark"] .faq-item p,
 html[data-theme="dark"] .fair-play p,
 html[data-theme="dark"] .activity-note,
@@ -2028,8 +1903,6 @@ html[data-theme="dark"] .contact-card p,
 html[data-theme="dark"] .registration-card p {
   color: #c4d1df !important;
 }
-html[data-theme="dark"] .dates-minimum,
-html[data-theme="dark"] .date-explainer,
 html[data-theme="dark"] .organizer-highlight,
 html[data-theme="dark"] .organizer-portrait figcaption {
   border-color: rgba(174,194,216,.17);
@@ -2054,15 +1927,6 @@ html[data-theme="dark"] .intro-stamp span { color: #efcc83; }
 html[data-theme="dark"] .intro-stamp small { color: #b7c6d7; }
 html[data-theme="dark"] .intro-signature,
 html[data-theme="dark"] .intro-signature span:last-child { color: #c4d1df; }
-html[data-theme="dark"] .date-row {
-  border-color: rgba(174,194,216,.16);
-  background: linear-gradient(145deg, #17283d, #132238);
-}
-html[data-theme="dark"] .date-row.featured {
-  border-color: rgba(232,198,128,.43);
-  background: linear-gradient(145deg, #1c3148, #172a41);
-}
-html[data-theme="dark"] .date-explainer strong { color: #f0d08b; }
 html[data-theme="dark"] .organizer-sources a,
 html[data-theme="dark"] .organizer-link { color: #a9d2f4; }
 html[data-theme="dark"] .organizer-portrait figcaption {
@@ -2100,11 +1964,6 @@ html[data-theme="dark"] .countdown-unit small { color: #d5e0eb; }
   .intro-feature-card { min-height: 370px; padding: 25px; }
   .feature-card-main > strong { font-size: clamp(54px, 14vw, 70px); }
   .intro-stamp { width: min(100%, 330px); min-height: 96px; padding: 15px 17px; }
-  .dates-section { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-bottom: 88px; }
-  .date-row { grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding: 17px 15px; }
-  .date-row h3 { font-size: clamp(17px, 5vw, 20px); }
-  .date-row p { font-size: 12px; }
-  .date-explainer { padding: 16px; }
 }
 @media (max-width: 380px) {
   .countdown-units { gap: 4px; }
@@ -2136,19 +1995,6 @@ html[data-theme="dark"] .countdown-unit small { color: #d5e0eb; }
   font-size: 9px;
   line-height: 1.35;
 }
-.date-marker,
-.date-row.featured .date-marker,
-.date-registration .date-marker,
-.date-late .date-marker {
-  position: static;
-  inset: auto;
-  width: 36px;
-  height: 36px;
-  margin: 0;
-  align-self: start;
-  display: grid;
-  place-items: center;
-}
 .registration-countdown.is-open .countdown-units {
   display: none;
 }
@@ -2168,21 +2014,6 @@ html[data-theme="dark"] .organizer-portrait figcaption .organizer-caption-kicker
     height: auto;
     min-height: 96px;
   }
-  .date-marker,
-  .date-row.featured .date-marker,
-  .date-registration .date-marker,
-  .date-late .date-marker {
-    width: 32px;
-    height: 32px;
-    margin: 0;
-  }
-}
-
-
-/* Timeline cards now own their markers; no offset border line remains behind them. */
-.date-timeline {
-  border-left: 0;
-  padding-left: 0;
 }
 
 
@@ -2357,60 +2188,6 @@ html[data-theme="dark"] .organizer-portrait figcaption .organizer-caption-kicker
   font-size: 12px;
 }
 
-/* The organiser's date facts form one compact, aligned vertical group. */
-.dates-stats {
-  display: grid;
-  gap: 11px;
-  width: 100%;
-  max-width: 390px;
-  margin-top: 24px;
-}
-.dates-stats .dates-minimum {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  width: 100%;
-  max-width: none;
-  min-height: 78px;
-  margin: 0;
-  padding: 13px 17px;
-  box-sizing: border-box;
-  border: 1px solid #e5d5b3;
-  border-radius: 13px;
-  background: linear-gradient(135deg, #fff, #f7f3e9);
-  box-shadow: 0 8px 20px rgba(11,25,48,.035);
-}
-.dates-stats .dates-minimum > strong {
-  display: inline-flex;
-  align-items: baseline;
-  flex: 0 0 86px;
-  gap: 4px;
-  white-space: nowrap;
-  color: #a77c32;
-  font-family: var(--serif);
-  font-size: 31px;
-  line-height: 1;
-  letter-spacing: -.045em;
-  font-variant-numeric: tabular-nums;
-}
-.dates-stats .dates-minimum > strong small {
-  font-family: var(--sans);
-  font-size: .52em;
-  font-weight: 900;
-  letter-spacing: -.01em;
-}
-.dates-stats .dates-minimum > strong.dates-infinity {
-  font-size: 38px;
-}
-.dates-stats .dates-minimum > span {
-  display: block;
-  min-width: 0;
-  color: #68788d;
-  font-size: 11px;
-  line-height: 1.5;
-  font-weight: 650;
-}
-
 /* A festive medal for the first edition, made from CSS only (no added image request). */
 .intro-message-card {
   min-height: 330px;
@@ -2515,15 +2292,6 @@ html[data-theme="dark"] .organizer-portrait figcaption .organizer-caption-kicker
   color: #e8c985;
   font-size: 9px;
 }
-
-/* Dark-theme contrast and mobile fit. */
-html[data-theme="dark"] .dates-stats .dates-minimum {
-  border-color: rgba(174,194,216,.18);
-  background: linear-gradient(135deg, #17283d, #132238);
-  box-shadow: 0 8px 20px rgba(0,0,0,.16);
-}
-html[data-theme="dark"] .dates-stats .dates-minimum > span { color: #c4d1df; }
-html[data-theme="dark"] .dates-stats .dates-minimum > strong { color: #efcc83; }
 html[data-theme="dark"] .countdown-shell {
   border-color: rgba(176,216,246,.24);
   box-shadow: 0 22px 54px rgba(0,0,0,.26), inset 0 1px rgba(255,255,255,.10);
@@ -2546,8 +2314,6 @@ html[data-theme="dark"] .intro-stamp {
   .countdown-shell .countdown-unit { min-height: 76px; padding: 11px 3px; border-radius: 11px; }
   .countdown-shell .countdown-unit strong { font-size: clamp(20px, 6vw, 27px); }
   .countdown-shell .countdown-unit small { font-size: 7px; letter-spacing: .08em; }
-  .dates-stats { max-width: none; margin-top: 21px; }
-  .dates-stats .dates-minimum { min-height: 70px; padding: 12px 15px; }
   .intro-message-card { min-height: 300px; }
   .intro-message-card .feature-card-main > strong { font-size: clamp(60px, 15vw, 76px); }
   .intro-stamp { width: 206px; margin-top: 21px; }
@@ -2556,8 +2322,6 @@ html[data-theme="dark"] .intro-stamp {
   .countdown-shell .countdown-units { gap: 4px; }
   .countdown-shell .countdown-unit strong { font-size: 19px; }
   .countdown-shell .countdown-unit small { font-size: 6px; letter-spacing: .05em; }
-  .dates-stats .dates-minimum { gap: 11px; }
-  .dates-stats .dates-minimum > strong { flex-basis: 76px; font-size: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .countdown-shell .countdown-unit.is-ticking strong { animation: none; }
@@ -3075,7 +2839,6 @@ h1 {
 .section-heading { max-width: 790px; }
 .section-heading h2,
 .intro-copy h2,
-.dates-intro h2,
 .community-heading h2,
 .organizer-copy h2,
 .contact-copy h2 {
@@ -3084,7 +2847,6 @@ h1 {
 .section-heading p,
 .intro-copy > p:not(.section-lead),
 .organizer-copy > p:not(.section-lead),
-.date-row p,
 .rule-card p,
 .award-copy p,
 .faq-item p {
@@ -3096,7 +2858,6 @@ h1 {
 .steps-section,
 .rules-section,
 .activities-section,
-.dates-section,
 .faq-section,
 .awards-section,
 .organizer-section,
@@ -3223,22 +2984,6 @@ h1 {
   border: 1px solid rgba(196,154,80,.32);
   border-radius: 12px;
   background: #faf7f0;
-}
-.date-timeline { gap: 18px; }
-.date-row {
-  border: 1px solid var(--vr-border);
-  background: #fff;
-  box-shadow: 0 8px 22px rgba(11,28,51,.045);
-}
-.date-row.featured {
-  border-color: rgba(196,154,80,.55);
-  background: linear-gradient(135deg, #fffdf8, #f8f3e8);
-  box-shadow: 0 14px 32px rgba(153,111,43,.10);
-}
-.date-row h3 { text-wrap: balance; }
-.date-explainer {
-  border-left: 3px solid var(--vr-gold);
-  border-radius: 0 10px 10px 0;
 }
 
 /* FAQ, awards and organiser */
@@ -3411,7 +3156,6 @@ html[data-theme="dark"] .fact-item,
 html[data-theme="dark"] .countdown-unit,
 html[data-theme="dark"] .rules-group,
 html[data-theme="dark"] .rule-card,
-html[data-theme="dark"] .date-row,
 html[data-theme="dark"] .faq-item,
 html[data-theme="dark"] .award-card,
 html[data-theme="dark"] .registration-card,
@@ -3440,16 +3184,11 @@ html[data-theme="dark"] .activity-tile{
 }
 html[data-theme="dark"] .activity-note,
 html[data-theme="dark"] .fair-play,
-html[data-theme="dark"] .date-explainer,
 html[data-theme="dark"] .registration-closed,
 html[data-theme="dark"] .activity-submit-closed{
   color: #d6e0eb;
   border-color: #5a4b31;
   background: #202c3c;
-}
-html[data-theme="dark"] .date-row.featured {
-  border-color: #80683d;
-  background: linear-gradient(135deg, #1d2d41, #292c35);
 }
 html[data-theme="dark"] .faq-section{
   background: #0d1929;
@@ -3533,7 +3272,6 @@ html[data-theme="dark"] .rules-group-heading > span {
   .rules-group { padding: 18px 15px; }
   .rules-grid { grid-template-columns: 1fr; }
   .rules-group-heading { align-items: flex-start; gap: 13px; }
-  .date-row { padding: 18px; }
   .organizer-section { grid-template-columns: 1fr; gap: 25px; padding-top: 58px; padding-bottom: 58px; }
   .organizer-portrait { width: min(76%, 310px); }
   .organizer-copy { max-width: 650px; }
@@ -3628,7 +3366,6 @@ html[data-theme="dark"] .activity-submit-closed strong {
 .steps-section,
 .activities-section,
 .rules-section,
-.dates-section,
 .faq-section,
 .awards-section,
 .organizer-section,
@@ -3639,7 +3376,6 @@ html[data-theme="dark"] .activity-submit-closed strong {
 }
 .intro-section,
 .activities-section,
-.dates-section,
 .organizer-section {
   padding-bottom: clamp(76px, 8vw, 104px);
 }
@@ -3657,7 +3393,6 @@ html[data-theme="dark"] .activity-submit-closed strong {
 .steps-section::after,
 .activities-section::after,
 .rules-section::after,
-.dates-section::after,
 .faq-section::after,
 .awards-section::after,
 .organizer-section::after,
@@ -3694,7 +3429,6 @@ html[data-theme="dark"] .activity-submit-closed strong {
 html[data-theme="dark"] .intro-section::after,
 html[data-theme="dark"] .steps-section::after,
 html[data-theme="dark"] .activities-section::after,
-html[data-theme="dark"] .dates-section::after,
 html[data-theme="dark"] .faq-section::after,
 html[data-theme="dark"] .awards-section::after,
 html[data-theme="dark"] .organizer-section::after,
@@ -3714,7 +3448,6 @@ html[data-theme="dark"] .register-section::after {
   .steps-section,
   .activities-section,
   .rules-section,
-  .dates-section,
   .faq-section,
   .awards-section,
   .organizer-section,
@@ -3727,7 +3460,6 @@ html[data-theme="dark"] .register-section::after {
   .steps-section::after,
   .activities-section::after,
   .rules-section::after,
-  .dates-section::after,
   .faq-section::after,
   .awards-section::after,
   .organizer-section::after,
@@ -3744,7 +3476,6 @@ html[data-theme="dark"] .register-section::after {
   .steps-section::after,
   .activities-section::after,
   .rules-section::after,
-  .dates-section::after,
   .faq-section::after,
   .awards-section::after,
   .organizer-section::after,
@@ -3760,7 +3491,6 @@ html[data-theme="dark"] .register-section::after {
    constrained to the text column instead of spanning the viewport. */
 .intro-section::before,
 .activities-section::before,
-.dates-section::before,
 .organizer-section::before,
 .contact-section::before {
   content: "";
@@ -3779,9 +3509,6 @@ html[data-theme="dark"] .register-section::after {
 .activities-section::before {
   background: linear-gradient(135deg, #f7f9fc 0%, #eef4f9 100%);
 }
-.dates-section::before {
-  background: linear-gradient(135deg, #fbfcfe 0%, #f2f6fa 100%);
-}
 .organizer-section::before {
   background: linear-gradient(135deg, #f3f7fb 0%, #fbfcfe 100%);
 }
@@ -3794,8 +3521,7 @@ html[data-theme="dark"] .community-section {
   background: linear-gradient(135deg, #0c1929, #10253a, #0b1727);
   border-block-color: #263d53;
 }
-html[data-theme="dark"] .intro-section::before,
-html[data-theme="dark"] .dates-section::before {
+html[data-theme="dark"] .intro-section::before{
   background: linear-gradient(135deg, #0c1727, #101f32);
 }
 html[data-theme="dark"] .activities-section::before,
@@ -3878,15 +3604,6 @@ html[data-theme="dark"] .contact-section::before {
 .fair-play p { color: #5e6876; }
 .fair-play strong { color: #76551f; }
 
-/* Timeline markers use the same warm gold tone as the 4 km / 0 KM figures. */
-.date-marker {
-  color: #a77c32;
-  border-color: #dfc58d;
-  background: #f8f2e6;
-  box-shadow: 0 3px 9px rgba(11,28,51,.06);
-}
-.date-row.featured .date-marker { color: #a77c32; }
-
 /* Dark theme keeps its original deep-blue contrast. */
 html[data-theme="dark"] .countdown-shell {
   border-color: #3b4b5d;
@@ -3935,11 +3652,6 @@ html[data-theme="dark"] .fair-play {
 }
 html[data-theme="dark"] .fair-play p { color: #d6e0eb; }
 html[data-theme="dark"] .fair-play strong { color: #f0d59e; }
-html[data-theme="dark"] .date-marker {
-  color: #efcc83;
-  border-color: #80683d;
-  background: #1d2d41;
-}
 
 
 /* =====================================================================
@@ -3959,14 +3671,12 @@ html[data-theme="dark"] .date-marker {
 /* Consistent light-surface hierarchy across every content section. */
 html:not([data-theme="dark"]) .section-heading h2,
 html:not([data-theme="dark"]) .intro-copy h2,
-html:not([data-theme="dark"]) .dates-intro h2,
 html:not([data-theme="dark"]) .organizer-copy h2,
 html:not([data-theme="dark"]) .contact-copy h2{
   color: var(--polish-ink);
 }
 html:not([data-theme="dark"]) .section-heading > p,
 html:not([data-theme="dark"]) .intro-copy > p,
-html:not([data-theme="dark"]) .dates-intro > p,
 html:not([data-theme="dark"]) .organizer-copy > p,
 html:not([data-theme="dark"]) .contact-copy > p{
   color: var(--polish-muted);
@@ -3974,7 +3684,6 @@ html:not([data-theme="dark"]) .contact-copy > p{
 .section-kicker { text-wrap: balance; }
 .section-heading h2,
 .intro-copy h2,
-.dates-intro h2,
 .organizer-copy h2,
 .contact-copy h2 { text-wrap: balance; }
 .section-heading > p,
@@ -4023,7 +3732,6 @@ html:not([data-theme="dark"]) .award-card{
 .award-card,
 .rules-group,
 .rule-card,
-.date-row,
 .community-stat {
   min-width: 0;
 }
@@ -4075,28 +3783,6 @@ html[data-theme="dark"] .activity-symbol {
 }
 .community-stat-label { line-height: 1.5; }
 .community-foot { line-height: 1.65; text-align: center; }
-
-/* Timeline: improve scanability and distinguish the main/extended periods. */
-.date-row {
-  position: relative;
-  border-radius: 16px;
-  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
-}
-html:not([data-theme="dark"]) .date-row {
-  border: 1px solid #dce6ef;
-  background: rgba(255,255,255,.82);
-}
-html:not([data-theme="dark"]) .date-row.featured {
-  border-color: #d7bd87;
-  background: linear-gradient(125deg, #fffdf8, #f8f2e6);
-  box-shadow: 0 12px 30px rgba(113,82,32,.08);
-}
-html:not([data-theme="dark"]) .date-row h3 { color: #172b42; }
-html:not([data-theme="dark"]) .date-row p { color: #60748a; }
-html:not([data-theme="dark"]) .date-row strong { color: #344c64; }
-.date-row h3 { text-wrap: balance; font-variant-numeric: tabular-nums; }
-.date-row p { text-wrap: pretty; }
-.date-marker { flex: 0 0 auto; }
 
 /* FAQ: accessible, clear accordion affordance. */
 .faq-item {
@@ -4249,15 +3935,10 @@ html[data-theme="dark"] textarea:focus-visible {
   .section-heading { margin-bottom: 25px; }
   .section-heading h2,
   .intro-copy h2,
-  .dates-intro h2,
   .organizer-copy h2,
   .contact-copy h2 { line-height: 1.13; }
   .step-card { padding: 23px 19px; }
   .activity-tile { min-height: 145px; padding: 19px 14px; }
-  .date-row { gap: 13px; padding: 17px 14px; }
-  .date-row h3 { font-size: clamp(16px, 4.4vw, 20px); line-height: 1.35; }
-  .date-row p { font-size: 12px; line-height: 1.72; }
-  .date-marker { width: 36px; height: 36px; font-size: 13px; }
   .faq-item summary { padding: 16px 48px 16px 15px; font-size: 13px; }
   .faq-item summary::after { right: 13px; }
   .faq-item > p { padding: 0 15px 17px; font-size: 12px; }
@@ -4271,8 +3952,6 @@ html[data-theme="dark"] textarea:focus-visible {
   .countdown-shell { padding-inline: 14px; }
   .countdown-shell .countdown-units { gap: 4px; }
   .countdown-shell .countdown-unit { min-width: 0; }
-  .date-row { grid-template-columns: 34px minmax(0,1fr); }
-  .date-marker { width: 32px; height: 32px; }
   .award-art { min-height: 185px; }
   .contact-form-card { padding: 18px 14px; }
 }
@@ -4284,8 +3963,7 @@ html[data-theme="dark"] textarea:focus-visible {
   .award-art img,
   .contact-submit,
   .site-footer a,
-  .faq-item,
-  .date-row { transition: none !important; }
+  .faq-item{ transition: none !important; }
   .activity-tile:hover,
   .hero .button:hover,
   .register-actions .button:hover,
@@ -4360,7 +4038,6 @@ h6,
 .preloader-title,
 .community-stat strong,
 .countdown-unit strong,
-.dates-minimum > strong,
 .organizer-highlight strong {
   font-family: "Sora", "Inter", ui-sans-serif, system-ui, sans-serif;
   font-synthesis: none;
@@ -4462,40 +4139,13 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
-
-
-/* Date fact figures — stronger numerals with a consistent unit treatment. */
-.dates-stats .dates-minimum > strong {
-  flex-basis: 98px;
-  gap: 5px;
-  font-family: "Sora", "Inter", ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(36px, 3.2vw, 40px);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -.065em;
-}
-.dates-stats .dates-minimum > strong small {
-  font-size: .56em;
-  font-weight: 800;
-  letter-spacing: -.025em;
-}
-.dates-stats .dates-minimum > strong.dates-infinity {
-  font-size: 43px;
-}
 @media (max-width: 380px) {
-  .dates-stats .dates-minimum > strong {
-    flex-basis: 92px;
-    font-size: 36px;
-  }
-  .dates-stats .dates-minimum > strong.dates-infinity {
-    font-size: 40px;
-  }
 }
 
 
 /* UNIQUE WINTER TRANSITIONS — a different illustrated scene between every major section. */
 .intro-section::after,.community-section::after,.steps-section::after,.activities-section::after,
-.rules-section::after,.dates-section::after,.faq-section::after,.awards-section::after,
+.rules-section::after,.faq-section::after,.awards-section::after,
 .organizer-section::after,.register-section::after,.contact-section::after{
   content:none!important;display:none!important;
 }
@@ -5409,13 +5059,6 @@ html[data-theme="dark"] .status-privacy-note{border-color:rgba(151,183,207,.18)}
 .prestart-item p{margin:0;color:#6d7c8e;font-size:11px;line-height:1.7}
 .prestart-item a{display:inline-block;margin-top:9px;color:#98733a;font-size:10px;font-weight:800;text-decoration:none}
 .prestart-item-final{border-color:rgba(185,148,83,.45);background:linear-gradient(145deg,#fff,#fbf7ee)}
-.date-path-chip{display:inline-flex;align-items:center;margin-bottom:7px;padding:5px 9px;border-radius:999px;background:#e9f0f7;color:#45627e;font-size:9px;font-weight:800;letter-spacing:.1em}
-.date-main-path .date-path-chip{background:#f2e7cf;color:#8c682f}
-.date-extended-path .date-path-chip{background:#e5eef5;color:#486984}
-.date-row.date-main-path,.date-row.date-extended-path{padding:18px 20px;border:1px solid #e3eaf1;border-radius:14px;background:#fff;box-shadow:0 10px 26px rgba(19,43,68,.045)}
-.date-row.date-main-path{border-color:rgba(190,151,82,.4);background:linear-gradient(145deg,#fff,#fbf8f0)}
-.date-row.date-extended-path{background:linear-gradient(145deg,#fff,#f4f8fb)}
-.date-row.date-main-path .date-marker,.date-row.date-extended-path .date-marker{left:-40px;top:18px}
 html[data-theme="dark"] .updates-section,html[data-theme="dark"] .prestart-section{background:linear-gradient(180deg,#13243a,#172b42)}
 html[data-theme="dark"] .update-card,html[data-theme="dark"] .prestart-item{border-color:rgba(151,183,207,.18);background:#1b3047}
 html[data-theme="dark"] .update-card-featured,html[data-theme="dark"] .prestart-item-final{background:linear-gradient(145deg,#26374a,#1d2e43)}
@@ -5425,11 +5068,8 @@ html[data-theme="dark"] .stories-section{background:#14263b}
 html[data-theme="dark"] .stories-placeholder{border-color:rgba(211,181,124,.3);background:linear-gradient(145deg,#1c3046,#17283d)}
 html[data-theme="dark"] .stories-placeholder-mark{background:#3b3a36;color:#efd49d}
 html[data-theme="dark"] .prestart-item>span{background:#3c3a34;color:#efd49d}
-html[data-theme="dark"] .date-row.date-main-path,html[data-theme="dark"] .date-row.date-extended-path{border-color:rgba(151,183,207,.2);background:#1b3047}
-html[data-theme="dark"] .date-main-path .date-path-chip{background:rgba(211,181,124,.15);color:#efd49d}
-html[data-theme="dark"] .date-extended-path .date-path-chip{background:rgba(135,177,210,.14);color:#b9d8ef}
 @media(max-width:900px){.updates-grid{grid-template-columns:1fr 1fr}.prestart-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:650px){.updates-section,.prestart-section{padding:58px 0 64px}.updates-grid,.prestart-grid,.stories-shell{grid-template-columns:1fr}.update-card{padding:19px}.stories-section{padding:56px 0}.stories-shell{gap:20px}.stories-placeholder{padding:21px}.prestart-item{padding:16px}.date-row.date-main-path,.date-row.date-extended-path{margin-left:-12px;padding:16px 14px}.date-row.date-main-path .date-marker,.date-row.date-extended-path .date-marker{left:-34px;top:16px}.date-path-chip{font-size:8px}}
+@media(max-width:650px){.updates-section,.prestart-section{padding:58px 0 64px}.updates-grid,.prestart-grid,.stories-shell{grid-template-columns:1fr}.update-card{padding:19px}.stories-section{padding:56px 0}.stories-shell{gap:20px}.stories-placeholder{padding:21px}.prestart-item{padding:16px}}
 @media(prefers-reduced-motion:reduce){.update-card,.prestart-item,.stories-link{transition:none!important}}
 
 
@@ -5619,19 +5259,6 @@ html[data-theme="dark"] .hero-event-card.challenge-glow-card{border:0!important}
 @media(prefers-reduced-motion:reduce){
   .hero-event-card.challenge-glow-card,.challenge-glow-card::after{animation:none!important}
 }
-
-/* Keep the two key figures (4 and 0) identical in size and colour. */
-.dates-stats .dates-minimum > strong > span {
-  color: inherit;
-  font: inherit;
-}
-
-
-/* Improve legibility of the deadline reminder and award completion steps. */
-.date-explainer {
-  font-size: clamp(15px, 1.2vw, 17px);
-  line-height: 1.8;
-}
 .award-process > div > span {
   flex-basis: 32px;
   width: 32px;
@@ -5643,7 +5270,6 @@ html[data-theme="dark"] .hero-event-card.challenge-glow-card{border:0!important}
   line-height: 1.45;
 }
 @media (max-width: 760px) {
-  .date-explainer { font-size: 15px; line-height: 1.75; }
   .award-process strong { font-size: 14px; }
 }
 
@@ -5815,8 +5441,6 @@ html[data-theme="dark"] #glavna-navigacija .nav-workflow{color:#fff}
 }
 .event-results-action .button-medal:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 14px 30px rgba(22,133,108,.26)!important}
 .event-results-action .button-medal:focus-visible{outline:3px solid #16856c;outline-offset:4px}
-.date-path-chip{margin-right:8px;margin-bottom:10px}
-.date-row .date-type{display:block;margin:2px 0 8px;line-height:1.55}
 .proof-slot{display:block;margin:0 0 7px}
 .proof-slot:last-child{margin-bottom:0}
 .proof-link{display:inline-block;margin:2px 0;padding:7px 9px;border-radius:7px;background:#edf5f8;color:#176b70;font-size:11px;font-weight:750;text-decoration:none}
@@ -5891,7 +5515,6 @@ nav .nav-cta {
 .section-heading { margin-bottom: 34px; }
 .section-heading h2,
 .intro-copy h2,
-.dates-intro h2,
 .community-heading h2,
 .organizer-copy h2,
 .contact-copy h2 {
@@ -5908,7 +5531,6 @@ nav .nav-cta {
 .steps-section,
 .rules-section,
 .activities-section,
-.dates-section,
 .faq-section,
 .awards-section{ scroll-margin-top: 96px; }
 
@@ -5919,7 +5541,6 @@ nav .nav-cta {
 .rule-card,
 .award-card,
 .faq-item,
-.date-row,
 .registration-card,
 .contact-form-card {
   border-radius: var(--polish-radius);
@@ -5928,8 +5549,7 @@ nav .nav-cta {
 .step-card,
 .rule-card,
 .award-card,
-.faq-item,
-.date-row {
+.faq-item{
   border-color: var(--polish-line);
   box-shadow: 0 8px 25px rgba(11,28,51,.045);
 }
@@ -5937,16 +5557,14 @@ nav .nav-cta {
 .step-card,
 .activity-tile,
 .rule-card,
-.award-card,
-.date-row {
+.award-card{
   transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
 .update-card:hover,
 .step-card:hover,
 .activity-tile:hover,
 .rule-card:hover,
-.award-card:hover,
-.date-row:hover {
+.award-card:hover{
   transform: translateY(-3px);
   box-shadow: 0 17px 38px rgba(11,28,51,.09);
 }
@@ -6095,8 +5713,7 @@ html[data-theme="dark"] .site-header {
 html[data-theme="dark"] .update-card,
 html[data-theme="dark"] .registration-card,
 html[data-theme="dark"] .contact-form-card,
-html[data-theme="dark"] .faq-item,
-html[data-theme="dark"] .date-row {
+html[data-theme="dark"] .faq-item{
   color: #e8eef6;
   border-color: #2b405a;
   background: #14243a;
@@ -6128,14 +5745,12 @@ html[data-theme="dark"] .menu-toggle span { background: #f1f5fa; }
   .activity-tile,
   .rule-card,
   .award-card,
-  .date-row,
   .hero-actions .button { transition: none !important; }
   .update-card:hover,
   .step-card:hover,
   .activity-tile:hover,
   .rule-card:hover,
   .award-card:hover,
-  .date-row:hover,
   .hero-actions .button:hover { transform: none !important; }
 }
 
@@ -6168,7 +5783,6 @@ html:not([data-theme="dark"]) .activity-tile,
 html:not([data-theme="dark"]) .rule-card,
 html:not([data-theme="dark"]) .award-card,
 html:not([data-theme="dark"]) .faq-item,
-html:not([data-theme="dark"]) .date-row,
 html:not([data-theme="dark"]) .stories-placeholder,
 html:not([data-theme="dark"]) .registration-card,
 html:not([data-theme="dark"]) .participant-status-card,
@@ -6182,7 +5796,6 @@ html:not([data-theme="dark"]) .activity-tile h3,
 html:not([data-theme="dark"]) .rule-card h3,
 html:not([data-theme="dark"]) .award-card h3,
 html:not([data-theme="dark"]) .faq-item h3,
-html:not([data-theme="dark"]) .date-row h3,
 html:not([data-theme="dark"]) .stories-placeholder strong,
 html:not([data-theme="dark"]) .participant-status-result h3 {
   color: #1b3048;
@@ -6193,7 +5806,6 @@ html:not([data-theme="dark"]) .activity-tile p,
 html:not([data-theme="dark"]) .rule-card p,
 html:not([data-theme="dark"]) .award-card p,
 html:not([data-theme="dark"]) .faq-item p,
-html:not([data-theme="dark"]) .date-row p,
 html:not([data-theme="dark"]) .stories-placeholder p,
 html:not([data-theme="dark"]) .updates-footnote,
 html:not([data-theme="dark"]) .event-results-note {
@@ -6337,16 +5949,6 @@ main p:last-child { margin-bottom: 0; }
 @media (max-width: 760px) {
   .section-heading { margin-bottom: 26px; }
   .section-kicker { font-size: 9px; letter-spacing: .12em; }
-}
-
-
-/* Center the key section introductions while preserving the date timeline layout. */
-.dates-intro {
-  text-align: center;
-  margin-inline: auto;
-}
-.dates-intro .dates-stats {
-  justify-content: center;
 }
 .contact-copy {
   text-align: center;
@@ -8359,8 +7961,6 @@ input, select, textarea, button { max-width: 100%; }
   .activity-tile p { font-size: 11px; }
   .rules-grid{ grid-template-columns: minmax(0,1fr); gap: 11px; }
   .rule-card{ padding: 19px; }
-  .dates-section { grid-template-columns: minmax(0,1fr); gap: 20px; }
-  .dates-stats { max-width: none; }
   .awards-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
   .award-card { min-width: 0; padding: 16px; }
   .award-process { grid-template-columns: 1fr; gap: 9px; }
@@ -9443,7 +9043,6 @@ main .activity-tile p,
 main .rule-card p,
 main .award-card p,
 main .faq-item p,
-main .date-row p,
 main .event-result-card p,
 main .stories-placeholder p {
   color: #607287;
@@ -9473,7 +9072,6 @@ html[data-theme="dark"] main .activity-tile p,
 html[data-theme="dark"] main .rule-card p,
 html[data-theme="dark"] main .award-card p,
 html[data-theme="dark"] main .faq-item p,
-html[data-theme="dark"] main .date-row p,
 html[data-theme="dark"] main .event-result-card p,
 html[data-theme="dark"] main .stories-placeholder p { color: #bdcada; }
 html[data-theme="dark"] main .section-lead { color: #d9e5f0; }
@@ -9644,7 +9242,6 @@ html[data-theme="dark"] .step-card,
 html[data-theme="dark"] .activity-tile,
 html[data-theme="dark"] .rule-card,
 html[data-theme="dark"] .faq-item,
-html[data-theme="dark"] .date-row,
 html[data-theme="dark"] .event-result-card,
 html[data-theme="dark"] .stories-placeholder,
 html[data-theme="dark"] .partner-card,
@@ -9657,7 +9254,6 @@ html[data-theme="dark"] .status-legend-grid article {
 html[data-theme="dark"] .steps-section,
 html[data-theme="dark"] .updates-section,
 html[data-theme="dark"] .event-results-section,
-html[data-theme="dark"] .dates-section,
 html[data-theme="dark"] .faq-section {
   background-color: #0e1d2e;
 }
@@ -9667,7 +9263,6 @@ html[data-theme="dark"] .step-card h3,
 html[data-theme="dark"] .activity-tile h3,
 html[data-theme="dark"] .rule-card h3,
 html[data-theme="dark"] .faq-item h3,
-html[data-theme="dark"] .date-row h3,
 html[data-theme="dark"] .event-result-card h3,
 html[data-theme="dark"] .update-card h3 { color: #e2ecf6; }
 html[data-theme="dark"] .fact-item small,
@@ -9675,7 +9270,6 @@ html[data-theme="dark"] .step-card p,
 html[data-theme="dark"] .activity-tile p,
 html[data-theme="dark"] .rule-card p,
 html[data-theme="dark"] .faq-item p,
-html[data-theme="dark"] .date-row p,
 html[data-theme="dark"] .event-result-card p,
 html[data-theme="dark"] .update-card p { color: #b6c5d5; }
 html[data-theme="dark"] .section-heading h2,
@@ -9719,7 +9313,6 @@ html[data-theme="dark"] .back-to-top { border-color: #536b82; background: #1b304
 /* Complete dark-surface coverage for the remaining long-form sections and forms. */
 html[data-theme="dark"] .activities-section,
 html[data-theme="dark"] .rules-section,
-html[data-theme="dark"] .dates-section,
 html[data-theme="dark"] .faq-section,
 html[data-theme="dark"] .event-results-section,
 html[data-theme="dark"] .contact-section,
@@ -10003,7 +9596,6 @@ html[data-theme="dark"] .site-header .language-picker select {
   html[data-palette] .rule-card,
   html[data-palette] .award-card,
   html[data-palette] .faq-item,
-  html[data-palette] .date-row,
   html[data-palette] .participant-action,
   html[data-palette] .status-legend-grid article,
   html[data-palette] .activity-review-steps article,
@@ -10052,7 +9644,6 @@ html[data-theme="dark"] .site-header .language-picker select {
   html[data-palette] .rule-card h3,
   html[data-palette] .award-card h3,
   html[data-palette] .faq-item h3,
-  html[data-palette] .date-row h3,
   html[data-palette] .event-result-card h3,
   html[data-palette] .update-card h3,
   html[data-palette] .participant-action > strong {
@@ -10063,7 +9654,6 @@ html[data-theme="dark"] .site-header .language-picker select {
   html[data-palette] .rule-card p,
   html[data-palette] .award-card p,
   html[data-palette] .faq-item p,
-  html[data-palette] .date-row p,
   html[data-palette] .event-result-card p,
   html[data-palette] .update-card p,
   html[data-palette] .fact-item small,
@@ -10236,7 +9826,6 @@ html[data-theme="dark"] .site-header .language-picker select {
   html[data-palette] .activity-tile,
   html[data-palette] .rule-card,
   html[data-palette] .faq-item,
-  html[data-palette] .date-row,
   html[data-palette] .event-result-card,
   html[data-palette] .stories-placeholder,
   html[data-palette] .partner-card,
@@ -10287,7 +9876,6 @@ html[data-theme="dark"] .site-header .language-picker select {
   html[data-palette] .section-heading h2,
   html[data-palette] .section-heading h2 *,
   html[data-palette] .intro-copy h2,
-  html[data-palette] .dates-intro h2,
   html[data-palette] .countdown-intro h2,
   html[data-palette] .registration-card h2,
   html[data-palette] .registration-card h3,
@@ -10298,7 +9886,6 @@ html[data-theme="dark"] .site-header .language-picker select {
   html[data-palette] .activity-tile strong,
   html[data-palette] .rule-card h3,
   html[data-palette] .faq-item h3,
-  html[data-palette] .date-row h3,
   html[data-palette] .award-copy h3,
   html[data-palette] .event-result-card h3,
   html[data-palette] .update-card h3,
@@ -10316,7 +9903,6 @@ html[data-theme="dark"] .site-header .language-picker select {
   html[data-palette] .activity-tile p,
   html[data-palette] .rule-card p,
   html[data-palette] .faq-item p,
-  html[data-palette] .date-row p,
   html[data-palette] .award-copy p,
   html[data-palette] .event-result-card p,
   html[data-palette] .update-card p,
@@ -10762,9 +10348,9 @@ html:not([data-theme="dark"]) .hero-event-card .challenge-late-period{background
 html:not([data-theme="dark"]) .hero-event-card .challenge-late-period>span{color:#8b641e!important}
 html:not([data-theme="dark"]) .hero-event-card .challenge-late-period>strong{color:#123653!important}
 html:not([data-theme="dark"]) .hero-event-card .challenge-late-period>small{color:#526b82!important}
-html:not([data-theme="dark"]) .section-kicker,html:not([data-theme="dark"]) .contact-form-top,html:not([data-theme="dark"]) .date-type,html:not([data-theme="dark"]) .organizer-caption-kicker{color:#805b18!important}
+html:not([data-theme="dark"]) .section-kicker,html:not([data-theme="dark"]) .contact-form-top,html:not([data-theme="dark"]) .organizer-caption-kicker{color:#805b18!important}
 html:not([data-theme="dark"]) .section a:not(.button):not(.contact-submit),html:not([data-theme="dark"]) .contact-consent a{color:#805b18}
-html[data-theme="dark"] .section-kicker,html[data-theme="dark"] .contact-form-top,html[data-theme="dark"] .date-type,html[data-theme="dark"] .organizer-caption-kicker{color:#efcf86!important}
+html[data-theme="dark"] .section-kicker,html[data-theme="dark"] .contact-form-top,html[data-theme="dark"] .organizer-caption-kicker{color:#efcf86!important}
 html[data-theme="dark"] .section p,html[data-theme="dark"] .section li,html[data-theme="dark"] .contact-copy>p{color:#c2cfdd}
 html[data-theme="dark"] .section h2,html[data-theme="dark"] .section h3,html[data-theme="dark"] .contact-copy h2{color:#f2f6fb}
 html[data-theme="dark"] .section a:not(.button):not(.contact-submit){color:#e9c879}
@@ -11011,56 +10597,6 @@ html:not([data-theme="dark"]) .participant-action::after {
   background:linear-gradient(90deg,#b58b48,#d9bd86 55%,transparent);
 }
 html[data-theme="dark"] .participant-action-description { color:#d5e7f5 !important; }
-.issue-report-section {
-  display:grid;
-  grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
-  align-items:center;
-  gap:clamp(28px,5vw,68px);
-  padding-top:clamp(50px,7vw,88px);
-  padding-bottom:clamp(58px,8vw,96px);
-}
-.issue-report-copy { min-width:0; }
-.issue-report-copy h2 {
-  margin:13px 0 15px;
-  color:#142b45;
-  font-family:var(--serif);
-  font-size:clamp(34px,4.5vw,49px);
-  line-height:1.1;
-}
-.issue-report-copy h2 em { color:#a17b3e; }
-.issue-report-copy > p {
-  max-width:52ch;
-  color:#64778c;
-  font-size:14px;
-  line-height:1.85;
-}
-.issue-report-points {
-  display:grid;
-  gap:10px;
-  margin-top:23px;
-}
-.issue-report-points span {
-  padding:11px 13px;
-  border-left:3px solid #b58b48;
-  border-radius:0 8px 8px 0;
-  background:#f2f6fa;
-  color:#30465e;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:.035em;
-}
-.issue-report-card { width:100%; min-width:0; }
-.issue-report-card .contact-field select {
-  width:100%;
-  min-height:43px;
-  padding:11px 13px;
-  border:1px solid #dce6ee;
-  border-radius:8px;
-  background:#fff;
-  color:#172b40;
-  font:inherit;
-  font-size:12px;
-}
 .contact-social-links { display:grid; gap:10px; max-width:370px; margin-top:12px; }
 .contact-social-links .contact-direct { margin-top:0; }
 .contact-social-links .contact-direct > span:first-child {
@@ -11075,41 +10611,13 @@ html[data-theme="dark"] .participant-action-description { color:#d5e7f5 !importa
   font-size:17px;
   font-weight:900;
 }
-.date-finish-path {
-  border:1px solid #c9dfd2 !important;
-  background:linear-gradient(135deg,#f3faf5,#fff) !important;
-}
-.date-finish-path .date-marker {
-  background:#28734e !important;
-  color:#fff !important;
-}
-html[data-theme="dark"] .issue-report-copy h2 { color:#f2f6fb; }
-html[data-theme="dark"] .issue-report-copy > p { color:#bdcad8; }
-html[data-theme="dark"] .issue-report-points span {
-  color:#dce7f1;
-  background:#172b40;
-  border-color:#d0aa64;
-}
-html[data-theme="dark"] .issue-report-card .contact-field select {
-  background:#0d2034;
-  border-color:#48627b;
-  color:#f3f7fb;
-}
 html[data-theme="dark"] .contact-social-links .contact-direct > span:first-child {
   color:#d6e9f8;
   background:#263f57;
 }
-html[data-theme="dark"] .date-finish-path {
-  background:linear-gradient(135deg,#142e29,#17283d) !important;
-  border-color:#35654d !important;
-}
 @media(max-width:820px) {
-  .issue-report-section { grid-template-columns:minmax(0,1fr); gap:22px; }
-  .issue-report-copy { max-width:720px; }
 }
 @media(max-width:430px) {
-  .issue-report-section { padding-top:48px; padding-bottom:58px; }
-  .issue-report-card { padding:22px 17px; }
 }
 
 
@@ -11177,7 +10685,6 @@ html[data-theme="dark"] .public-participants-table td { color:#eef4fa; }
  .participant-zone-heading { order:0!important; }
  .participant-quick-nav { order:1!important; display:grid!important; grid-template-columns:minmax(0,1fr)!important; width:100%!important; }
  .participant-panel { order:2!important; }
- .issue-report-section { display:grid!important; grid-template-columns:minmax(0,1fr)!important; }
  .contact-copy > .contact-direct { margin-left:0!important; margin-right:auto!important; }
  .contact-copy { text-align:left!important; }
  .contact-copy > p { margin-left:0!important; }
@@ -14083,7 +13590,6 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active {
 html[data-theme="dark"] body,
 html[data-theme="dark"] .steps-section,
 html[data-theme="dark"] .activities-section,
-html[data-theme="dark"] .dates-section,
 html[data-theme="dark"] .contact-section,
 html[data-theme="dark"] .awards-section,
 html[data-theme="dark"] .register-section { background-color:#0c1727; color:#e8eef6; }
@@ -14093,8 +13599,7 @@ html[data-theme="dark"] .activity-tile,
 html[data-theme="dark"] .award-card,
 html[data-theme="dark"] .contact-form-card,
 html[data-theme="dark"] .contact-card,
-html[data-theme="dark"] .faq-item,
-html[data-theme="dark"] .date-row.featured {
+html[data-theme="dark"] .faq-item{
   background-color:#14243a;
   border-color:#2a4059;
   color:#e8eef6;
@@ -14103,13 +13608,11 @@ html[data-theme="dark"] h2,
 html[data-theme="dark"] h3,
 html[data-theme="dark"] .step-card h3,
 html[data-theme="dark"] .activity-tile strong,
-html[data-theme="dark"] .date-row h3,
 html[data-theme="dark"] .award-copy h3 { color:#eef4fb; }
 html[data-theme="dark"] .section-heading p,
 html[data-theme="dark"] .intro-copy p,
 html[data-theme="dark"] .step-card p,
 html[data-theme="dark"] .activity-tile small,
-html[data-theme="dark"] .date-row p,
 html[data-theme="dark"] .award-copy p,
 html[data-theme="dark"] .contact-copy p { color:#b9c7d8; }
 html[data-theme="dark"] .contact-field input,
@@ -14195,7 +13698,6 @@ html[data-theme="dark"] main > section,
 html[data-theme="dark"] main .section,
 html[data-theme="dark"] .steps-section,
 html[data-theme="dark"] .activities-section,
-html[data-theme="dark"] .dates-section,
 html[data-theme="dark"] .contact-section,
 html[data-theme="dark"] .awards-section,
 html[data-theme="dark"] .register-section,
@@ -15257,7 +14759,6 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
   main section:not(.hero) small,
   main section:not(.hero) label,
   main section:not(.hero) .section-kicker,
-  main section:not(.hero) .date-type,
   main section:not(.hero) .activity-tile strong,
   main section:not(.hero) .step-card h3,
   main section:not(.hero) .rule-card h3,
@@ -15887,14 +15388,7 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
   0%,100% { background-position:0% 50%; }
   50% { background-position:100% 50%; }
 }
-.issue-report-section {
-  padding-top:clamp(24px,3.2vw,38px) !important;
-}
 @media(max-width:760px) {
-  .issue-report-section {
-    padding-top:24px !important;
-    padding-bottom:48px !important;
-  }
   .edition-mark {
     margin-top:12px;
     margin-bottom:0;
