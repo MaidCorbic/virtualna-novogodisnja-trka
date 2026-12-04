@@ -189,89 +189,12 @@
 #mapa-uspjeha .section-kicker,
 #zid-finishera .section-kicker { color: #e7bd69; }
 
-/* Volunteer information: a clear lead paragraph and three structured responsibilities. */
-#volonteri .community-volunteer-copy {
-  width: 100%;
-  max-width: none !important;
-  margin: 0 !important;
-  text-align: left !important;
-}
-#volonteri .community-volunteer-copy > .section-kicker {
-  margin: 0 0 9px !important;
-  text-align: left !important;
-  justify-content: flex-start !important;
-}
-#volonteri .community-volunteer-copy > h2 {
-  margin: 5px 0 15px;
-  line-height: 1.12;
-}
-#volonteri .community-volunteer-copy > p {
-  max-width: 56ch;
-  margin: 0;
-  color: #56677c;
-  font-size: 15px;
-  line-height: 1.8;
-}
-#volonteri .community-volunteer-copy > ul {
-  display: grid;
-  gap: 10px;
-  margin: 22px 0 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: volunteer-step;
-}
-#volonteri .community-volunteer-copy > ul > li {
-  position: relative;
-  min-height: 48px;
-  display: flex;
-  align-items: center;
-  padding: 11px 14px 11px 54px;
-  border: 1px solid rgba(173, 190, 211, .42);
-  border-radius: 13px;
-  background: rgba(255,255,255,.76);
-  color: #42546b;
-  font-size: 13px;
-  line-height: 1.6;
-}
-#volonteri .community-volunteer-copy > ul > li::before {
-  counter-increment: volunteer-step;
-  content: "0" counter(volunteer-step);
-  position: absolute;
-  left: 14px;
-  top: 50%;
-  display: grid;
-  width: 28px;
-  height: 28px;
-  place-items: center;
-  border-radius: 9px;
-  background: #f2e8d2;
-  color: #8b6a32;
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: .04em;
-  transform: translateY(-50%);
-}
-#volonteri .community-volunteer-form {
-  align-self: start;
-  box-shadow: 0 14px 34px rgba(11, 25, 48, .07);
-}
-
 html[data-theme="dark"] #rokovi .dates-minimum {
   border-color: rgba(211, 183, 126, .25);
   background: linear-gradient(145deg, #17283c, #122135);
 }
 html[data-theme="dark"] #rokovi .dates-minimum > strong { color: #e7c47f; }
 html[data-theme="dark"] #rokovi .dates-minimum > span { color: #c3cede; }
-html[data-theme="dark"] #volonteri .community-volunteer-copy > p { color: #c0cede; }
-html[data-theme="dark"] #volonteri .community-volunteer-copy > ul > li {
-  border-color: #30445e;
-  background: #14243a;
-  color: #d2ddec;
-}
-html[data-theme="dark"] #volonteri .community-volunteer-copy > ul > li::before {
-  background: #3c3425;
-  color: #e7c47f;
-}
 
 @media (max-width: 959px) {
   #rokovi.dates-section {
@@ -307,7 +230,6 @@ html[data-theme="dark"] #volonteri .community-volunteer-copy > ul > li::before {
     margin-inline: auto !important;
   }
   .public-community-insights { margin-top: 18px !important; }
-  #volonteri .community-volunteer-section { align-items: start; }
 }
 @media (max-width: 520px) {
   .hero-lead.hero-typewriter { min-height: 5em; }
@@ -325,10 +247,6 @@ html[data-theme="dark"] #volonteri .community-volunteer-copy > ul > li::before {
     font-size: 15px;
   }
   #pitanja .faq-item > summary::after { right: 15px; }
-  #volonteri .community-volunteer-copy > ul > li {
-    padding-left: 49px;
-    font-size: 12px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-typewriter-caret,
@@ -466,7 +384,6 @@ html[data-palette] .registration-open-banner .button-register-compact:hover {
   #rokovi,
   #pitanja,
   #dnevni-izazovi,
-  #volonteri,
   #kontakt,
   #prijavi-problem{
     content-visibility: auto;
@@ -479,7 +396,6 @@ html[data-palette] .registration-open-banner .button-register-compact:hover {
 #glavni-sadrzaj .section-heading h2,
 #glavni-sadrzaj .dates-intro h2,
 #glavni-sadrzaj .community-section h2,
-#glavni-sadrzaj .community-volunteer-section h2,
 #glavni-sadrzaj .participant-zone-heading h2,
 #glavni-sadrzaj .registration-card-heading h2,
 #glavni-sadrzaj .registration-card h2,
@@ -1633,47 +1549,6 @@ html[data-theme="dark"] #rokovi .date-row .date-path-chip{color:#e0bd77!importan
   }
 }
 
-
-/* Volunteer section: clearer responsibilities and a polished blue call-to-action. */
-#volonteri .community-volunteer-copy > ul > li {
-  min-height:52px;
-  border-color:rgba(77,151,193,.25) !important;
-  background:linear-gradient(120deg,rgba(255,255,255,.96),rgba(240,248,253,.92)) !important;
-}
-#volonteri .community-volunteer-copy > ul > li::before {
-  background:linear-gradient(145deg,#e4f4fc,#cce8f6) !important;
-  color:#176b9c !important;
-}
-#volonteri .community-submit {
-  min-height:48px !important;
-  padding:12px 24px !important;
-  border:1px solid rgba(255,255,255,.55) !important;
-  border-radius:12px !important;
-  background:linear-gradient(135deg,#218fc4 0%,#176b9f 58%,#12547f 100%) !important;
-  color:#fff !important;
-  font-weight:850 !important;
-  letter-spacing:.025em;
-  box-shadow:0 9px 22px rgba(21,105,153,.22),inset 0 1px 0 rgba(255,255,255,.2) !important;
-  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease !important;
-}
-#volonteri .community-submit:hover {
-  filter:brightness(1.08);
-  transform:translateY(-2px);
-  box-shadow:0 13px 27px rgba(21,105,153,.3) !important;
-}
-#volonteri .community-submit:focus-visible {
-  outline:3px solid rgba(65,164,213,.45) !important;
-  outline-offset:3px;
-}
-html[data-theme="dark"] #volonteri .community-volunteer-copy > ul > li {
-  border-color:rgba(104,170,207,.25) !important;
-  background:linear-gradient(120deg,#172b40,#142438) !important;
-}
-html[data-theme="dark"] #volonteri .community-volunteer-copy > ul > li::before {
-  background:#203f57 !important;
-  color:#9bd8f5 !important;
-}
-
 /* Contact intro: the kicker shares the heading's left alignment; copy is emphasized. */
 #kontakt .contact-copy > .section-kicker,
 #kontakt .contact-copy > h2,
@@ -1740,19 +1615,12 @@ html[data-theme="dark"] #volonteri .community-volunteer-copy > ul > li::before {
   #mapa-uspjeha,
   #zid-finishera,
   #pravila,
-  #volonteri,
   #kontakt{
     content-visibility:auto;
     contain-intrinsic-size:auto 850px;
   }
 }
 @media (prefers-reduced-motion:reduce) {
-  #volonteri .community-submit {
-    transition:none !important;
-  }
-  #volonteri .community-submit:hover {
-    transform:none !important;
-  }
 }
 
 
