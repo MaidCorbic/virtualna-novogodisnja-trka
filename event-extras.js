@@ -83,6 +83,8 @@ function renderLeaderboard(rows) {
     ];
     values.forEach((value, cellIndex) => {
       const cell = document.createElement("td");
+      const header = document.querySelectorAll(".leaderboard-table thead th")[cellIndex];
+      cell.dataset.label = header ? header.textContent.trim() : "";
       cell.textContent = value;
       if (cellIndex === 0) cell.className = "leaderboard-rank";
       if (cellIndex === 3) cell.className = "leaderboard-distance";
