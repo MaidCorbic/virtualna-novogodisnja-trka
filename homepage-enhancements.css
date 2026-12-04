@@ -183,21 +183,6 @@
   50% { transform: translateY(-3px) rotate(12deg); }
 }
 
-/* FAQ rows: keep the question and circular expand control on one visual baseline. */
-#pitanja .faq-item > summary {
-  display: flex;
-  min-height: 66px;
-  align-items: center;
-  box-sizing: border-box;
-  padding-top: 15px;
-  padding-bottom: 15px;
-  line-height: 1.4;
-}
-#pitanja .faq-item > summary::after {
-  top: 50%;
-  transform: translateY(-50%);
-}
-
 /* Community map and finisher cards share one tidy, elevated row on desktop. */
 #mapa-uspjeha,
 #zid-finishera { scroll-margin-top: 110px; }
@@ -512,26 +497,6 @@ html[data-palette] .registration-open-banner .button-register-compact:hover {
 #glavni-sadrzaj .date-row p,
 #glavni-sadrzaj .faq-item p,
 #glavni-sadrzaj .award-copy p { font-weight: 550; }
-
-/* The second FAQ trigger ("Moram li biti trkač/trkačica?") sits level
-   within its own panel, with its expand control vertically centered. */
-#pitanja .faq-list > .faq-item:nth-child(2) {
-  align-self: start !important;
-  margin-top: 0 !important;
-}
-#pitanja .faq-list > .faq-item:nth-child(2) > summary {
-  display: flex !important;
-  min-height: 66px !important;
-  align-items: center !important;
-  box-sizing: border-box !important;
-  padding-top: 14px !important;
-  padding-bottom: 14px !important;
-  line-height: 1.35 !important;
-}
-#pitanja .faq-list > .faq-item:nth-child(2) > summary::after {
-  top: 50% !important;
-  transform: translateY(-50%) !important;
-}
 
 /* Remove the entire decorative winter scene and snow dividers from the footer. */
 .site-footer .footer-winter-scene,
