@@ -2107,3 +2107,151 @@ html[data-theme="dark"] .a11y-widget .a11y-widget-icon {
 @media(max-width:350px) {
   .site-header .santa-walker { animation-name:santa-route-narrow!important; }
 }
+
+
+/* Center the full "Potvrđeni uspjesi / Zid finishera" block on every viewport. */
+#zid-finishera {
+  text-align:center!important;
+}
+#zid-finishera > .section-kicker,
+#zid-finishera > h3,
+#zid-finishera > p {
+  display:block!important;
+  width:100%!important;
+  margin-inline:auto!important;
+  text-align:center!important;
+}
+#zid-finishera .finisher-wall-grid {
+  justify-content:center!important;
+  justify-items:stretch!important;
+  margin-inline:auto!important;
+}
+#zid-finishera .finisher-wall-card {
+  text-align:center!important;
+  justify-items:center!important;
+}
+#zid-finishera .community-empty {
+  text-align:center!important;
+}
+
+/* Desktop event phase: red until the official start, green through the final valid date. */
+@media (min-width:761px) {
+  .site-meta-bar .site-meta-countdown[data-phase="upcoming"] > strong {
+    color:#c93643!important;
+    font-weight:900!important;
+    text-shadow:0 1px 0 rgba(255,255,255,.2)!important;
+  }
+  .site-meta-bar .site-meta-countdown[data-phase="active"] > strong {
+    color:#21834f!important;
+    font-weight:900!important;
+    text-shadow:0 1px 0 rgba(255,255,255,.2)!important;
+  }
+  .site-meta-bar .site-meta-countdown[data-phase="finished"] > strong {
+    color:#667b90!important;
+    font-weight:850!important;
+  }
+}
+
+/* Desktop hero actions: crisp, borderless seasonal buttons. Phone styling is intentionally untouched. */
+@media (min-width:761px) {
+  #glavni-sadrzaj .hero-actions .button-register-open,
+  #glavni-sadrzaj .hero-actions .button-how-to {
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-height:56px!important;
+    padding:0 25px!important;
+    border:0!important;
+    border-radius:14px!important;
+    box-sizing:border-box!important;
+    font-family:inherit!important;
+    font-size:12px!important;
+    font-weight:900!important;
+    letter-spacing:.045em!important;
+    line-height:1.2!important;
+    text-decoration:none!important;
+    transition:transform .2s ease,box-shadow .2s ease,filter .2s ease!important;
+  }
+  #glavni-sadrzaj .hero-actions .button-register-open {
+    color:#142b43!important;
+    background:linear-gradient(135deg,#f5dfa8 0%,#e9c777 48%,#d6aa59 100%)!important;
+    box-shadow:0 13px 28px rgba(168,126,49,.27),inset 0 1px 0 rgba(255,255,255,.45)!important;
+  }
+  #glavni-sadrzaj .hero-actions .button-how-to {
+    color:#f4f9fd!important;
+    background:linear-gradient(135deg,#285b7e 0%,#174566 56%,#12334f 100%)!important;
+    box-shadow:0 12px 26px rgba(9,37,60,.24),inset 0 1px 0 rgba(255,255,255,.12)!important;
+  }
+  #glavni-sadrzaj .hero-actions .button-register-open:hover,
+  #glavni-sadrzaj .hero-actions .button-how-to:hover {
+    transform:translateY(-2px)!important;
+    filter:brightness(1.06)!important;
+  }
+  #glavni-sadrzaj .hero-actions .button-register-open:hover {
+    box-shadow:0 17px 34px rgba(168,126,49,.34),inset 0 1px 0 rgba(255,255,255,.5)!important;
+  }
+  #glavni-sadrzaj .hero-actions .button-how-to:hover {
+    box-shadow:0 16px 32px rgba(9,37,60,.32),inset 0 1px 0 rgba(255,255,255,.16)!important;
+  }
+  #glavni-sadrzaj .hero-actions .button-register-open:focus-visible,
+  #glavni-sadrzaj .hero-actions .button-how-to:focus-visible {
+    outline:3px solid #e8c477!important;
+    outline-offset:4px!important;
+  }
+}
+
+/* Mobile hamburger settings: high-contrast controls in light and dark themes. */
+@media (max-width:760px) {
+  #glavna-navigacija .nav-group-settings .nav-tools > button,
+  #glavna-navigacija .nav-group-settings .nav-tools > #nav-a11y-open {
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:42px!important;
+    height:auto!important;
+    box-sizing:border-box!important;
+    padding:8px 11px!important;
+    border:1px solid rgba(112,145,174,.42)!important;
+    border-radius:999px!important;
+    font-family:inherit!important;
+    font-size:11px!important;
+    font-weight:800!important;
+    line-height:1.25!important;
+    text-align:center!important;
+    white-space:normal!important;
+    box-shadow:0 3px 10px rgba(11,25,48,.08)!important;
+    visibility:visible!important;
+    opacity:1!important;
+  }
+  html:not([data-theme="dark"]) #glavna-navigacija .nav-group-settings .nav-tools > button,
+  html:not([data-theme="dark"]) #glavna-navigacija .nav-group-settings .nav-tools > #nav-a11y-open {
+    border-color:rgba(112,145,174,.46)!important;
+    background:linear-gradient(145deg,#fff 0%,#edf4fa 100%)!important;
+    color:#18334d!important;
+  }
+  html[data-theme="dark"] #glavna-navigacija .nav-group-settings .nav-tools > button,
+  html[data-theme="dark"] #glavna-navigacija .nav-group-settings .nav-tools > #nav-a11y-open {
+    border-color:#405b77!important;
+    background:linear-gradient(145deg,#1b344e 0%,#172b43 100%)!important;
+    color:#e7f0fa!important;
+    box-shadow:0 4px 12px rgba(0,0,0,.22)!important;
+  }
+  #glavna-navigacija .nav-group-settings .nav-tools > #nav-a11y-open {
+    grid-column:auto!important;
+    cursor:pointer!important;
+  }
+  #glavna-navigacija .nav-group-settings .nav-tools > button:focus-visible,
+  #glavna-navigacija .nav-group-settings .nav-tools > #nav-a11y-open:focus-visible {
+    outline:3px solid #d6ad61!important;
+    outline-offset:2px!important;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  #glavni-sadrzaj .hero-actions .button-register-open,
+  #glavni-sadrzaj .hero-actions .button-how-to {
+    transition:none!important;
+  }
+}
