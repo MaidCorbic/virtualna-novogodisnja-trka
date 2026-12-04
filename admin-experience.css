@@ -745,3 +745,128 @@ html[data-admin-theme="dark"] .status-message.success { color:#91d4b1!important;
   html { scroll-behavior:auto!important; }
   *,*::before,*::after { transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important; }
 }
+
+
+/* Navigation polish v2: calmer surfaces, larger type and non-clipping labels. */
+:root {
+  --admin-sidebar:#ffffff;
+  --admin-sidebar-soft:#f7f9fc;
+}
+.admin-workspace {
+  grid-template-columns:minmax(270px,284px) minmax(0,1fr);
+  gap:22px;
+}
+.admin-sidebar {
+  border:1px solid var(--admin-line);
+  background:linear-gradient(165deg,var(--admin-sidebar),var(--admin-sidebar-soft));
+  color:var(--admin-ink);
+  box-shadow:var(--admin-shadow);
+}
+.admin-sidebar-head { border-bottom:1px solid var(--admin-line); }
+.admin-sidebar-kicker { color:var(--admin-gold); }
+.admin-sidebar-brand strong { color:var(--admin-ink);font-size:14px; }
+.admin-sidebar-search-label { color:var(--admin-muted);font-size:9px; }
+.admin-sidebar-search input {
+  border-color:var(--admin-line-strong)!important;
+  background:var(--admin-surface)!important;
+  color:var(--admin-ink)!important;
+  font-size:13px!important;
+}
+.admin-sidebar-search input::placeholder { color:var(--admin-muted)!important; }
+.admin-workspace-shortcut { color:var(--admin-muted); }
+.admin-nav-group-title {
+  margin:10px 10px 5px;
+  color:var(--admin-muted);
+  font-size:9px;
+  letter-spacing:.14em;
+}
+.admin-nav-group-links { gap:4px; }
+.admin-quick-nav a {
+  justify-content:flex-start!important;
+  gap:9px!important;
+  min-height:42px!important;
+  padding:9px 11px!important;
+  border-color:transparent!important;
+  color:var(--admin-muted-strong)!important;
+  font-size:11.5px!important;
+  font-weight:700!important;
+  line-height:1.42!important;
+  overflow:visible!important;
+}
+.admin-quick-nav a > .admin-nav-label {
+  display:block;
+  flex:1 1 auto;
+  min-width:0;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.admin-quick-nav a::before {
+  flex:0 0 6px;
+  width:6px;height:6px;
+  margin:0 1px 0 0;
+  background:var(--admin-gold);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--admin-gold) 14%,transparent);
+}
+.admin-quick-nav a:hover {
+  border-color:var(--admin-line)!important;
+  background:var(--admin-surface-soft)!important;
+  color:var(--admin-ink)!important;
+}
+.admin-quick-nav a[aria-current="location"] {
+  border-color:color-mix(in srgb,var(--admin-gold) 38%,var(--admin-line))!important;
+  background:var(--admin-gold-light)!important;
+  color:var(--admin-ink)!important;
+}
+.admin-quick-nav a[aria-current="location"]::before {
+  background:var(--admin-gold);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--admin-gold) 18%,transparent);
+}
+.admin-quick-nav a span.admin-nav-count {
+  margin-left:auto;
+  border-color:color-mix(in srgb,var(--admin-gold) 35%,var(--admin-line))!important;
+  background:var(--admin-gold-light)!important;
+  color:var(--admin-amber)!important;
+}
+.admin-mobile-nav-toggle {
+  border-color:var(--admin-line-strong);
+}
+@media(max-width:1180px) {
+  .admin-workspace { grid-template-columns:minmax(236px,250px) minmax(0,1fr);gap:17px; }
+}
+@media(max-width:900px) {
+  .admin-workspace { display:block; }
+  .admin-sidebar { margin-bottom:16px; }
+  .admin-sidebar-head { border-bottom:1px solid var(--admin-line); }
+  .admin-mobile-nav-toggle {
+    border-color:rgba(196,154,80,.48);
+    background:rgba(196,154,80,.12);
+    color:var(--admin-ink);
+  }
+  .admin-sidebar.is-open .admin-quick-nav { border-top:1px solid var(--admin-line)!important; }
+  .admin-nav-group-links { grid-template-columns:repeat(2,minmax(0,1fr));gap:5px; }
+  .admin-quick-nav a { min-height:44px!important;font-size:11.5px!important; }
+}
+@media(max-width:600px) {
+  .admin-sidebar { border-radius:15px; }
+  .admin-sidebar-head { padding:11px 13px; }
+  .admin-sidebar-brand strong { font-size:13px; }
+  .admin-sidebar-search { padding:10px 12px; }
+  .admin-sidebar-search-label { font-size:8px; }
+  .admin-workspace-shortcut { display:none; }
+  .admin-nav-group-title { margin:9px 7px 4px;font-size:8px; }
+  .admin-nav-group-links { grid-template-columns:repeat(2,minmax(0,1fr));gap:5px; }
+  .admin-quick-nav { padding:9px 9px 12px!important; }
+  .admin-quick-nav a {
+    min-height:47px!important;
+    padding:9px!important;
+    gap:7px!important;
+    border-radius:9px!important;
+    font-size:10.5px!important;
+  }
+  .admin-quick-nav a::before { flex-basis:5px;width:5px;height:5px; }
+}
+@media(max-width:360px) {
+  .admin-nav-group-links { grid-template-columns:minmax(0,1fr); }
+  .admin-quick-nav a { min-height:43px!important;font-size:11px!important; }
+}
