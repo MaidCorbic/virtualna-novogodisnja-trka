@@ -4,6 +4,14 @@ import assert from "node:assert/strict";
 const base = process.env.BASE_URL || "http://127.0.0.1:4173/virtualna-novogodisnja-trka/";
 const browser = await chromium.launch({ headless: true });
 const failures = [];
+function windowWidthForLabel(label) {
+  if (label === "desktop") return 1440;
+  if (label === "desktop-compact") return 1024;
+  if (label === "desktop-tablet") return 820;
+  if (label === "mobile-iphone") return 390;
+  const match = label.match(/^mobile-(\\d+)$/);
+  return match ? Number(match[1]) : 0;
+}
 async function inspect(label, contextOptions) {
   const context = await browser.newContext(contextOptions);
   const page = await context.newPage();
@@ -174,6 +182,13 @@ async function inspect(label, contextOptions) {
     skyTogglePresent: !!document.querySelector("#sky-toggle"),
     auroraLayerPresent: !!document.querySelector("#aurora-sky-layer"),
     sixStepCards: document.querySelectorAll("#ucesce .steps-grid-six .step-card").length,
+    nineActivityCards: document.querySelectorAll("#aktivnosti .activity-grid-premium .activity-tile-premium").length,
+    stepIcons: document.querySelectorAll("#ucesce .steps-grid-six .step-icon svg").length,
+    activityIcons: document.querySelectorAll("#aktivnosti .activity-grid-premium .activity-symbol svg").length,
+    stepGridColumns: (() => { const grid = document.querySelector("#ucesce .steps-grid-six"); return grid ? getComputedStyle(grid).gridTemplateColumns.split(/\\s+/).length : 0; })(),
+    activityGridColumns: (() => { const grid = document.querySelector("#aktivnosti .activity-grid-premium"); return grid ? getComputedStyle(grid).gridTemplateColumns.split(/\\s+/).length : 0; })(),
+    participantCardsFit: [...document.querySelectorAll("#ucesce .step-card, #aktivnosti .activity-tile-premium")].every(card => { const r = card.getBoundingClientRect(); return r.width > 0 && r.left >= -1 && r.right <= window.innerWidth + 1; }),
+    workflowShortcuts: document.querySelectorAll("#ucesce .race-workflow-quicklinks > a").length,
     privacyDisclosures: document.querySelectorAll(".privacy-grid details.privacy-card").length,
     privacyMobileCardCollapsed: (() => { const card = document.querySelector(".privacy-card-desktop-only"); return !card || window.innerWidth > 760 || (card.getClientRects().length > 0 && !card.open); })()
   }));
@@ -202,6 +217,13 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.skyTogglePresent, true, `${label}: aurora and stars toggle is available`);
   assert.equal(metrics.auroraLayerPresent, true, `${label}: full-page night-sky layer is present`);
   assert.equal(metrics.sixStepCards, 6, `${label}: participant workflow contains six steps`);
+  assert.equal(metrics.nineActivityCards, 9, `${label}: all nine participation options are present`);
+  assert.equal(metrics.stepIcons, 6, `${label}: each participant step has a decorative icon`);
+  assert.equal(metrics.activityIcons, 9, `${label}: each participation option has a decorative icon`);
+  assert.equal(metrics.stepGridColumns, windowWidthForLabel(label) <= 760 ? 1 : windowWidthForLabel(label) <= 1023 ? 2 : 3, `${label}: participant steps use the correct responsive grid`);
+  assert.equal(metrics.activityGridColumns, windowWidthForLabel(label) <= 380 ? 1 : windowWidthForLabel(label) <= 1023 ? 2 : 3, `${label}: nine activities use the correct responsive grid`);
+  assert.equal(metrics.participantCardsFit, true, `${label}: participant cards stay within the viewport`);
+  assert.equal(metrics.workflowShortcuts, 4, `${label}: all four workflow shortcuts are present`);
   assert.equal(metrics.privacyDisclosures, 8, `${label}: all eight privacy sections are interactive disclosures`);
   assert.equal(metrics.privacyMobileCardCollapsed, true, `${label}: mobile privacy disclosure is visible but initially collapsed`);
   if (label === "desktop") {
