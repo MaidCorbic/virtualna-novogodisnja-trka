@@ -469,6 +469,8 @@ async function inspect(label, contextOptions) {
     assert.equal(footerHeader.position, "sticky", `${label}: sticky header remains fixed in the viewport`);
     assert.equal(footerHeader.hasFooterHideClass, false, `${label}: scrolling does not apply the footer hide state`);
     const footerMovement = await page.locator(".site-header .santa-walker").evaluate(async node => {
+      const route = [...node.getAnimations()].find(animation => animation.animationName.startsWith("santa-route"));
+      if (route) route.currentTime = 1000; // verify the walking segment while the page is at its footer
       let min = Infinity, max = -Infinity;
       const started = performance.now();
       await new Promise(resolve => {
