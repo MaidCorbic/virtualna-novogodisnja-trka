@@ -25,7 +25,7 @@ const copy = {
     description: "Svi odobreni učesnici prikazuju se odmah nakon registracije, i prije prve aktivnosti. Kilometri i aktivnosti računaju se nakon odobrenja.",
     provisional: "Privremeni poredak",
     final: "Konačni poredak",
-    footnote: "Svaki odobreni učesnik ulazi u poredak odmah nakon registracije, s 0 km i 0 aktivnosti. Rezultati se mijenjaju nakon provjere aktivnosti.",
+    footnote: "Puno ime i prezime prikazuju se samo uz saglasnost za javni prikaz; bez saglasnosti koristi se oznaka učesnika. Svi odobreni učesnici ulaze u poredak s 0 km i 0 aktivnosti.",
     rank: "#", code: "Učesnik", country: "Odobrene aktivnosti", age: "Odobreni km", km: "Kilometri", noClubs: "Klubovi će se prikazati nakon odobrenja prijava."
   },
   en: {
@@ -37,7 +37,7 @@ const copy = {
     description: "Every approved participant appears immediately after registration, even before their first activity. Kilometres and activities count after approval.",
     provisional: "Provisional ranking",
     final: "Final ranking",
-    footnote: "Every approved participant enters the ranking immediately after registration with 0 km and 0 activities. Results update after activities are reviewed.",
+    footnote: "Full names are shown only with consent for public display; otherwise, a participant label is used. Every approved participant enters the ranking with 0 km and 0 activities.",
     rank: "#", code: "Participant", country: "Approved activities", age: "Approved km", km: "Kilometres", noClubs: "Clubs will appear after registrations are approved."
   },
   de: {
@@ -49,7 +49,7 @@ const copy = {
     description: "Alle bestätigten Teilnehmenden erscheinen direkt nach der Anmeldung, auch vor der ersten Aktivität. Kilometer und Aktivitäten zählen nach der Prüfung.",
     provisional: "Vorläufige Rangliste",
     final: "Endgültige Rangliste",
-    footnote: "Alle bestätigten Teilnehmenden erscheinen direkt nach der Anmeldung mit 0 km und 0 Aktivitäten. Die Ergebnisse werden nach Prüfung der Aktivitäten aktualisiert.",
+    footnote: "Vor- und Nachnamen werden nur mit Zustimmung zur öffentlichen Anzeige gezeigt; andernfalls wird eine Teilnehmenden-Kennung verwendet. Alle bestätigten Teilnehmenden erscheinen mit 0 km und 0 Aktivitäten.",
     rank: "#", code: "Teilnehmende", country: "Bestätigte Aktivitäten", age: "Bestätigte km", km: "Kilometer", noClubs: "Vereine werden nach Freigabe der Anmeldungen angezeigt."
   }
 };
