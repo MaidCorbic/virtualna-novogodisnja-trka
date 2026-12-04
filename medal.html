@@ -41,6 +41,28 @@
       <p class="privacy-note">QR kod vodi na javnu provjeru autentičnosti. Pristupni token se ne prikazuje niti dodaje u link. Ako povučeš odobrenje priznanja, javna provjera više neće potvrđivati karticu.</p>
     </section>
   </main>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById("medal-theme-toggle");
+      if (!button) return;
+      const render = () => {
+        const dark = root.dataset.theme === "dark";
+        button.textContent = dark ? "Svijetla tema" : "Tamna tema";
+        button.setAttribute("aria-pressed", String(dark));
+        button.setAttribute("aria-label", dark ? "Uključi svijetlu temu" : "Uključi tamnu temu");
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = dark ? "#081525" : "#0b1930";
+      };
+      button.addEventListener("click", () => {
+        const dark = root.dataset.theme !== "dark";
+        root.dataset.theme = dark ? "dark" : "light";
+        try { localStorage.setItem("race-theme", dark ? "dark" : "light"); } catch {}
+        render();
+      });
+      render();
+    })();
+  </script>
   <script src="./assets/qrcode.min.js?v=20261201-01"></script>
   <script type="module" src="./medal.js?v=20261201-06"></script>
 </body>
