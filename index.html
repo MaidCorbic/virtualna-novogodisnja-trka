@@ -70,7 +70,7 @@
   <link rel="stylesheet" href="./community-layout.css?v=20261204-02">
   <link rel="stylesheet" href="./support-dates.css?v=20261204-02">
   <link rel="stylesheet" href="./support-redesign.css?v=20261204-04">
-  <link rel="stylesheet" href="./interface-finish.css?v=20261204-22">
+  <link rel="stylesheet" href="./interface-finish.css?v=20261204-23">
 </head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -221,6 +221,12 @@
             <button class="music-toggle" type="button" id="music-toggle" aria-label="Pusti Jingle Bells" aria-pressed="false"><span class="music-toggle-icon nav-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span id="music-toggle-label">Muzika: isključena</span></button>
             <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Uključi tamnu temu" aria-pressed="false"><span class="theme-icon nav-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></span><span class="theme-label" id="theme-toggle-label">Tamna tema</span></button>
             <button class="nav-a11y-open" type="button" id="nav-a11y-open">Pristupačnost</button>
+            <button class="nav-share-event" type="button" id="nav-share-event" aria-label="Podijeli praznični izazov">
+              <span class="nav-share-event-icon nav-tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"/></svg>
+              </span>
+              <span id="nav-share-event-label" aria-live="polite" aria-atomic="true">Podijeli izazov</span>
+            </button>
             <label class="language-picker"><span class="visually-hidden">Odaberi jezik</span>
               <svg class="language-flag" id="language-flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="20" fill="#002395"/><path d="M8 0H30V20Z" fill="#FECB00"/></svg>
               <select id="language-select" aria-label="Odaberi jezik">
@@ -1202,6 +1208,7 @@
   <script src="./new-year-progress.js?v=20261129-03" defer></script>
   <script src="./new-year-countdown.js?v=20261130-01" defer></script>
   <script src="./holiday-ui.js?v=20261205-02" defer></script>
+  <script src="./share-event.js?v=20261204-01" defer></script>
   <script src="./theme-ui.js?v=20261201-01" defer></script>
   <script type="module">
     // Load data-heavy features shortly before their sections enter the viewport.
