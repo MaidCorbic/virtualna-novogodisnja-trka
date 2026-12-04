@@ -90,6 +90,12 @@
     } else if (dateKey <= "2027-01-15") {
       label = copy.extended;
     }
+    const phase = dateKey < "2026-12-15"
+      ? "upcoming"
+      : dateKey <= "2027-01-15"
+        ? "active"
+        : "finished";
+    countdown.dataset.phase = phase;
     const strong = countdown.querySelector("strong");
     if (strong) strong.textContent = label;
     countdown.setAttribute("aria-label", "Faza događaja: " + label);
