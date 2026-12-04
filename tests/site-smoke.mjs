@@ -147,7 +147,7 @@ async function inspect(label, contextOptions) {
       });
     })(),
     mobileRegistrationCentered: (() => { if (window.innerWidth > 760) return true; const button = document.querySelector(".hero-actions .button-register-open"); const r = button?.getBoundingClientRect(); return !!r && Math.abs((r.left + r.right) / 2 - window.innerWidth / 2) <= 5 && getComputedStyle(button).textAlign === "center"; })(),
-    mobileContactMailCentered: (() => { if (window.innerWidth > 760) return true; const mail = document.querySelector(".contact-copy > .contact-direct"); const r = mail?.getBoundingClientRect(); return !!r && Math.abs((r.left + r.right) / 2 - window.innerWidth / 2) <= 5; })(),
+    mobileContactSocialCentered: (() => { if (window.innerWidth > 760) return true; const social = document.querySelector(".contact-copy > .contact-mobile-social"); const r = social?.getBoundingClientRect(); return !!r && Math.abs((r.left + r.right) / 2 - window.innerWidth / 2) <= 5; })(),
     mobileHeroFits: (() => {
       if (window.innerWidth > 760) return true;
       const title = document.querySelector(".hero-copy h1");
@@ -223,7 +223,7 @@ async function inspect(label, contextOptions) {
   assert.equal(typeof metrics.mobileAdminButtonFullWidth === "object" ? metrics.mobileAdminButtonFullWidth.ok : metrics.mobileAdminButtonFullWidth, true, `${label}: admin entry is a full-width colored mobile button: ${JSON.stringify(metrics.mobileAdminButtonFullWidth)}`);
   assert.equal(metrics.mobileStepNumbersAtTopRight, true, `${label}: participant step numbers sit in the top-right card corner`);
   assert.equal(metrics.mobileRegistrationCentered, true, `${label}: registration CTA is centered on mobile`);
-  assert.equal(metrics.mobileContactMailCentered, true, `${label}: direct email card is centered on mobile`);
+  assert.equal(metrics.mobileContactSocialCentered, true, `${label}: direct email card is centered on mobile`);
   assert.equal(metrics.mobileHeroFits, true, `${label}: hero heading fits the viewport with readable type`);
   assert.equal(metrics.mobileRegisterTarget, true, `${label}: registration CTA fits and has a usable touch height`);
   assert.equal(metrics.mobileMenuTarget, true, `${label}: menu button meets the 44px touch target`);
