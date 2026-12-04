@@ -1,7 +1,8 @@
 /* Consolidated mobile layout — final responsive layer.
    Loaded after shared component styles so phone/tablet layout has one clear source of truth. */
 
-@media (max-width: 1279px) {
+/* Mobile navigation is phone-only. Tablet and desktop navigation is owned by desktop-layout.css. */
+@media (max-width: 760px) {
   .site-header { position: relative !important; }
   .site-header .menu-toggle { display: flex !important; }
   .site-header #glavna-navigacija { display: none !important; }
