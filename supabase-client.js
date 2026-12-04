@@ -153,7 +153,7 @@ async function loadPublicApprovedParticipants() {
       const cell = document.createElement("td");
       cell.colSpan = 5;
       cell.className = "public-participants-message";
-      cell.textContent = "Odobreni učesnici bit će prikazani nakon prve potvrđene prijave.";
+      cell.textContent = "Aktivni učesnici bit će prikazani nakon prve registracije.";
       row.append(cell);
       publicParticipantsBody.append(row);
     } else {
@@ -177,14 +177,14 @@ async function loadPublicApprovedParticipants() {
         status.className = String(person.registration_status).toLowerCase() === "approved"
           ? "public-registration-status is-approved"
           : "public-registration-status is-not-approved";
-        status.textContent = String(person.registration_status).toLowerCase() === "approved" ? "Odobrena" : "Nije odobrena";
+        status.textContent = String(person.registration_status).toLowerCase() === "approved" ? "Aktivan" : "Nije aktivan";
         statusCell.append(status);
         row.append(statusCell);
         publicParticipantsBody.append(row);
       });
     }
     if (updated) {
-      updated.textContent = "Broj odobrenih učesnika: " + new Intl.NumberFormat("bs-BA").format(data.length) +
+      updated.textContent = "Aktivnih učesnika: " + new Intl.NumberFormat("bs-BA").format(data.length) +
         " · Osvježeno: " + new Intl.DateTimeFormat("bs-BA", { dateStyle: "medium", timeStyle: "short" }).format(new Date());
     }
   } catch (error) {
@@ -201,3 +201,10 @@ async function loadPublicApprovedParticipants() {
 }
 loadPublicApprovedParticipants();
 window.addEventListener("race-language-change", loadPublicApprovedParticipants);
+window.addEventListener("focus", loadPublicApprovedParticipants);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") loadPublicApprovedParticipants();
+});
+window.setInterval(() => {
+  if (document.visibilityState === "visible") loadPublicApprovedParticipants();
+}, 60000);
