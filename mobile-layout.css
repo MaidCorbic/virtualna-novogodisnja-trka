@@ -352,7 +352,6 @@
 
   body { overflow-x: clip !important; }
   .wrap { width: calc(100% - 36px) !important; max-width: 680px !important; }
-  main { overflow: clip !important; }
   main > section.section,
   main > section.wrap,
   main > .countdown-section {
