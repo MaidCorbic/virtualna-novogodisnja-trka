@@ -673,7 +673,6 @@
   #glavna-navigacija a[href="#dostava-aktivnosti"],
   #glavna-navigacija a[href="#prijavi-problem"],
   #glavna-navigacija a[href="#kontakt"],
-  #glavna-navigacija a[href="#privatnost"],
   #glavna-navigacija a[href="#public-event-notice"] {
     display:none !important;
   }
@@ -1767,7 +1766,6 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
 #glavni-sadrzaj > section:not(.hero) .rules-groups,
 #glavni-sadrzaj > section:not(.hero) .awards-grid,
 #glavni-sadrzaj > section:not(.hero) .event-results-grid,
-#glavni-sadrzaj > section:not(.hero) .privacy-grid,
 #glavni-sadrzaj > section:not(.hero) .community-challenge-grid,
 #glavni-sadrzaj > section:not(.hero) .event-calendar-grid,
 #glavni-sadrzaj > section:not(.hero) .participant-quick-nav {
@@ -1777,15 +1775,13 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
 #rokovi .dates-intro,
 #prijavi-problem .issue-report-copy,
 #kontakt .contact-copy,
-#volonteri .community-volunteer-copy,
-#privatnost .section-heading {text-align:center!important}
+#volonteri .community-volunteer-copy{text-align:center!important}
 #aktivnosti .activity-proof-panel,
 #rokovi .dates-stats,
 #rokovi .date-timeline,
 #prijavi-problem .issue-report-points,
 #kontakt .contact-social-links,
 #kontakt .contact-direct,
-#privatnost .privacy-grid,
 #poredak .leaderboard-table-wrap,
 #odobreni-ucesnici .public-participants-table-wrap {
   margin-left:auto!important; margin-right:auto!important;
@@ -1818,8 +1814,6 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
 #prijavi-problem .issue-report-card {
   width:100%; max-width:680px; margin-left:auto!important; margin-right:auto!important;
 }
-#privatnost .privacy-inner {width:min(calc(100% - 44px),1100px)!important;margin-inline:auto!important}
-#privatnost .privacy-grid {width:100%}
 #glavni-sadrzaj .winter-section-end {margin-left:auto!important;margin-right:auto!important}
 
 /* Single hero card only: no pointer-based slide transition remains. */
