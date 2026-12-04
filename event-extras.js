@@ -145,7 +145,7 @@ leaderboardSortButtons.forEach(button => {
   });
 });
 window.addEventListener("race-language-change", loadFinalResults);
-// Refresh public aggregates periodically so newly approved activities and clubs appear without a reload.
+// Refresh the public ranking periodically so newly approved activities appear without a reload.
 window.setInterval(() => {
   if (document.visibilityState === "visible") loadFinalResults();
 }, 60000);
