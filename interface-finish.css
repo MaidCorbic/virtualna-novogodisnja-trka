@@ -1905,15 +1905,15 @@ html[data-theme="dark"] .a11y-widget .a11y-widget-icon {
     padding:0!important;
     overflow:visible!important;
     transform-origin:50% 100%;
-    animation:santa-route 9.5s ease-in-out infinite!important;
+    animation:santa-route 11s ease-in-out infinite!important;
     will-change:left,transform;
   }
-  .site-header .santa-body { transform-box:fill-box;transform-origin:50% 100%;animation:santa-bob 9.5s linear infinite; }
+  .site-header .santa-body { transform-box:fill-box;transform-origin:50% 100%;animation:santa-bob 11s linear infinite; }
   .site-header .santa-leg { transform-box:view-box; }
-  .site-header .santa-leg-back { transform-origin:24px 45px;animation:santa-step-back 9.5s linear infinite; }
-  .site-header .santa-leg-front { transform-origin:36px 45px;animation:santa-step-front 9.5s linear infinite; }
-  .site-header .santa-carried-gifts { opacity:1;animation:santa-carry 9.5s linear infinite; }
-  .site-header .santa-ground-gifts { opacity:0;animation:santa-ground 9.5s linear infinite; }
+  .site-header .santa-leg-back { transform-origin:24px 45px;animation:santa-step-back 11s linear infinite; }
+  .site-header .santa-leg-front { transform-origin:36px 45px;animation:santa-step-front 11s linear infinite; }
+  .site-header .santa-carried-gifts { opacity:1;animation:santa-carry 11s linear infinite; }
+  .site-header .santa-ground-gifts { opacity:0;animation:santa-ground 11s linear infinite; }
   .site-header .santa-question-marks {
     position:absolute!important;
     top:0!important;
@@ -1928,7 +1928,7 @@ html[data-theme="dark"] .a11y-widget .a11y-widget-icon {
     font-weight:900!important;
     line-height:1!important;
     text-shadow:0 1px 0 rgba(255,255,255,.75),0 2px 4px rgba(12,27,44,.16)!important;
-    animation:santa-questions 9.5s linear infinite;
+    animation:santa-questions 11s linear infinite;
   }
   .site-header .santa-question-marks b,
   .site-header .santa-question-marks i { position:absolute;font-style:normal; }
@@ -1969,38 +1969,58 @@ html[data-theme="dark"] .a11y-widget .a11y-widget-icon {
 }
 @keyframes santa-route {
   0%,2% { left:0;transform:scaleX(1); }
-  33% { left:calc(100% - 42px);transform:scaleX(1); }
-  35%,47% { left:calc(100% - 42px);transform:scaleX(1); }
-  51% { left:calc(100% - 42px);transform:scaleX(-1); }
+  33%,35% { left:calc(100% - 42px);transform:scaleX(1); }
+  38%,40%,48%,50%,58%,60% { left:calc(100% - 42px);transform:scaleX(1); }
+  61% { left:calc(100% - 42px);transform:scaleX(-1); }
   96% { left:0;transform:scaleX(-1); }
   99%,100% { left:0;transform:scaleX(1); }
 }
 @keyframes santa-bob {
-  0%,7%,14%,21%,28%,56%,63%,70%,77%,84%,91%,98%,100% { transform:translateY(0); }
-  3.5%,10.5%,17.5%,24.5%,59.5%,66.5%,73.5%,80.5%,87.5%,94.5% { transform:translateY(-1.8px); }
-  33%,35%,47%,51% { transform:translateY(0); }
+  0%,7%,14%,21%,28%,64%,71%,78%,85%,92%,98%,100% { transform:translateY(0) rotate(0); }
+  3.5%,10.5%,17.5%,24.5%,67.5%,74.5%,81.5%,88.5%,95% { transform:translateY(-1.8px) rotate(0); }
+  33%,35%,40%,48%,50%,58%,60%,61% { transform:translateY(0) rotate(0); }
+  36% { transform:translateY(2px) rotate(-8deg); }
+  38%,39.5% { transform:translateY(3px) rotate(-17deg); }
+  41% { transform:translateY(0) rotate(0); }
+  51% { transform:translateY(1px) rotate(-7deg); }
+  53%,54.5% { transform:translateY(3px) rotate(-18deg); }
+  56.5% { transform:translateY(0) rotate(0); }
+}
+@keyframes santa-head-tilt {
+  0%,32%,40%,50%,58%,100% { transform:rotate(0deg); }
+  36% { transform:rotate(-5deg); }
+  38%,39.5% { transform:rotate(-11deg); }
+  41% { transform:rotate(0deg); }
+  51% { transform:rotate(-5deg); }
+  53%,54.5% { transform:rotate(-12deg); }
+  56.5% { transform:rotate(0deg); }
 }
 @keyframes santa-step-back {
-  0%,7%,14%,21%,28%,56%,63%,70%,77%,84%,91%,98%,100% { transform:rotate(17deg); }
-  3.5%,10.5%,17.5%,24.5%,59.5%,66.5%,73.5%,80.5%,87.5%,94.5% { transform:rotate(-17deg); }
-  33%,35%,47%,51% { transform:rotate(0); }
+  0%,7%,14%,21%,28%,64%,71%,78%,85%,92%,98%,100% { transform:rotate(17deg); }
+  3.5%,10.5%,17.5%,24.5%,67.5%,74.5%,81.5%,88.5%,95% { transform:rotate(-17deg); }
+  33%,35%,40%,48%,50%,58%,60%,61% { transform:rotate(0); }
+  38%,39.5%,53%,54.5% { transform:rotate(30deg); }
 }
 @keyframes santa-step-front {
-  0%,7%,14%,21%,28%,56%,63%,70%,77%,84%,91%,98%,100% { transform:rotate(-17deg); }
-  3.5%,10.5%,17.5%,24.5%,59.5%,66.5%,73.5%,80.5%,87.5%,94.5% { transform:rotate(17deg); }
-  33%,35%,47%,51% { transform:rotate(0); }
+  0%,7%,14%,21%,28%,64%,71%,78%,85%,92%,98%,100% { transform:rotate(-17deg); }
+  3.5%,10.5%,17.5%,24.5%,67.5%,74.5%,81.5%,88.5%,95% { transform:rotate(17deg); }
+  33%,35%,40%,48%,50%,58%,60%,61% { transform:rotate(0); }
+  38%,39.5%,53%,54.5% { transform:rotate(-28deg); }
 }
 @keyframes santa-carry {
-  0%,32%,52%,100% { opacity:1; }
-  35%,49% { opacity:0; }
+  0%,33%,34.5% { opacity:1; }
+  38%,39.5%,50%,52% { opacity:0; }
+  56%,58%,100% { opacity:1; }
 }
 @keyframes santa-ground {
-  0%,32%,52%,100% { opacity:0; }
-  35%,49% { opacity:1; }
+  0%,34.5% { opacity:0; }
+  38%,39.5%,50%,52% { opacity:1; }
+  56%,58%,100% { opacity:0; }
 }
 @keyframes santa-questions {
-  0%,32%,51%,100% { opacity:0;transform:translateY(3px) scale(.75); }
-  36%,47% { opacity:1;transform:translateY(0) scale(1); }
+  0%,40%,100% { opacity:0;transform:translateY(3px) scale(.75); }
+  43%,48% { opacity:1;transform:translateY(0) scale(1); }
+  50% { opacity:0;transform:translateY(2px) scale(.85); }
 }
 
 
@@ -2009,8 +2029,8 @@ html[data-theme="dark"] .a11y-widget .a11y-widget-icon {
   .site-header .santa-walker { animation-name:santa-route-compact!important; }
   @keyframes santa-route-compact {
     0%,2% { left:0;transform:scaleX(1); }
-    33%,35%,47% { left:calc(100% - 30px);transform:scaleX(1); }
-    51% { left:calc(100% - 30px);transform:scaleX(-1); }
+    33%,35%,38%,40%,48%,50%,58%,60% { left:calc(100% - 30px);transform:scaleX(1); }
+    61% { left:calc(100% - 30px);transform:scaleX(-1); }
     96% { left:0;transform:scaleX(-1); }
     99%,100% { left:0;transform:scaleX(1); }
   }
@@ -2019,8 +2039,8 @@ html[data-theme="dark"] .a11y-widget .a11y-widget-icon {
   .site-header .santa-walker { animation-name:santa-route-narrow!important; }
   @keyframes santa-route-narrow {
     0%,2% { left:0;transform:scaleX(1); }
-    33%,35%,47% { left:calc(100% - 30px);transform:scaleX(1); }
-    51% { left:calc(100% - 30px);transform:scaleX(-1); }
+    33%,35%,38%,40%,48%,50%,58%,60% { left:calc(100% - 30px);transform:scaleX(1); }
+    61% { left:calc(100% - 30px);transform:scaleX(-1); }
     96% { left:0;transform:scaleX(-1); }
     99%,100% { left:0;transform:scaleX(1); }
   }
@@ -2037,31 +2057,39 @@ html[data-theme="dark"] .a11y-widget .a11y-widget-icon {
     pointer-events:auto!important;
   }
   .site-header .santa-walker {
-    animation:santa-route 9.5s ease-in-out infinite!important;
+    animation:santa-route 11s ease-in-out infinite!important;
     animation-play-state:running!important;
   }
   .site-header .santa-body {
-    animation:santa-bob 9.5s linear infinite!important;
+    animation:santa-bob 11s linear infinite!important;
+    animation-play-state:running!important;
+    transform-box:fill-box!important;
+    transform-origin:50% 100%!important;
+  }
+  .site-header .santa-head {
+    transform-box:view-box!important;
+    transform-origin:28px 25px!important;
+    animation:santa-head-tilt 11s linear infinite!important;
     animation-play-state:running!important;
   }
   .site-header .santa-leg-back {
-    animation:santa-step-back 9.5s linear infinite!important;
+    animation:santa-step-back 11s linear infinite!important;
     animation-play-state:running!important;
   }
   .site-header .santa-leg-front {
-    animation:santa-step-front 9.5s linear infinite!important;
+    animation:santa-step-front 11s linear infinite!important;
     animation-play-state:running!important;
   }
   .site-header .santa-carried-gifts {
-    animation:santa-carry 9.5s linear infinite!important;
+    animation:santa-carry 11s linear infinite!important;
     animation-play-state:running!important;
   }
   .site-header .santa-ground-gifts {
-    animation:santa-ground 9.5s linear infinite!important;
+    animation:santa-ground 11s linear infinite!important;
     animation-play-state:running!important;
   }
   .site-header .santa-question-marks {
-    animation:santa-questions 9.5s linear infinite!important;
+    animation:santa-questions 11s linear infinite!important;
     animation-play-state:running!important;
   }
 }
