@@ -13,7 +13,7 @@ function windowWidthForLabel(label) {
   return match ? Number(match[1]) : 0;
 }
 async function inspect(label, contextOptions) {
-  const context = await browser.newContext(contextOptions);
+  const context = await browser.newContext({ ...contextOptions, ...(label.startsWith("mobile") ? { reducedMotion: "no-preference" } : {}) });
   const page = await context.newPage();
   await page.addInitScript(() => {
     window.addEventListener("error", event => {
@@ -41,6 +41,19 @@ async function inspect(label, contextOptions) {
   });
   await page.goto(base, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.waitForTimeout(1200);
+  if (label === "mobile-iphone") {
+    const movement = await page.locator(".site-header .santa-walker").evaluate(async node => {
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
+        || document.documentElement.classList.contains("a11y-reduce-motion");
+      const before = node.getBoundingClientRect().left;
+      await new Promise(resolve => setTimeout(resolve, 1100));
+      const after = node.getBoundingClientRect().left;
+      return { reduced, delta: Math.abs(after - before), animation: getComputedStyle(node).animationName };
+    });
+    assert.equal(movement.reduced, false, "mobile-iphone: Santa movement test runs with motion enabled");
+    assert.ok(movement.animation.startsWith("santa-route") && movement.delta >= 2,
+      `mobile-iphone: Santa must visibly change position, got ${JSON.stringify(movement)}`);
+  }
   if (label.startsWith("mobile")) {
     // Load the award images before measuring their visible bounds; they are lazy-loaded below the fold.
     await page.locator("#nagrade").scrollIntoViewIfNeeded();
@@ -541,6 +554,16 @@ async function inspectAdminResponsiveWidths() {
       content: !!document.querySelector("#dashboard .admin-content-column")
     }));
     assert.ok(workspaceNav.sidebar && workspaceNav.content && workspaceNav.groups >= 6 && workspaceNav.links >= 16, `admin-${width}: grouped admin workspace navigation is available: ${JSON.stringify(workspaceNav)}`);
+    if (width <= 900) await page.locator(".admin-mobile-nav-toggle").click();
+    const navLabelHealth = await page.evaluate(() => [...document.querySelectorAll("#admin-quick-nav a:not([hidden])")].map(link => {
+      const label = link.querySelector(".admin-nav-label");
+      const r = label?.getBoundingClientRect();
+      const a = link.getBoundingClientRect();
+      return { text:label?.textContent || "", present:!!label, visible:!!r && r.width > 0,
+        fits:!!r && r.left >= a.left - 1 && r.right <= a.right + 1 && label.scrollWidth <= label.clientWidth + 1 };
+    }));
+    assert.ok(navLabelHealth.length >= 12 && navLabelHealth.every(item => item.present && item.visible && item.fits),
+      `admin-${width}: every navigation label is readable and contained: ${JSON.stringify(navLabelHealth)}`);
     const dashboard = await page.evaluate(() => {
       const visiblePanels = [...document.querySelectorAll("#dashboard .data-panel")]
         .filter(el => !el.hidden && getComputedStyle(el).display !== "none");
