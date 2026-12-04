@@ -41,7 +41,15 @@ function renderCountryMap(rows) {
  const li=el("li","country-map-row");li.append(el("span","",item.country),el("strong","",String(item.participant_count)+" · "+km(item.approved_km)+" km"));list.append(li);});
  if(!rows.length)list.append(el("li","community-empty","Zemlje će se prikazati nakon odobrenja prijava."));host.append(svg);
 }
-async function loadCountryMap(){if(!$("#participant-world-map"))return;const {data,error}=await raceSupabase.rpc("get_public_country_map");if(error)throw error;renderCountryMap(Array.isArray(data)?data:[]);}
+async function loadCountryMap(){
+ const section=$("#mapa-uspjeha"),host=$("#participant-world-map");
+ // The public map is intentionally hidden in the current layout; do not issue
+ // an RPC or build a large SVG that cannot be seen.
+ if(!host||!section||section.hidden||getComputedStyle(section).display==="none")return;
+ const {data,error}=await raceSupabase.rpc("get_public_country_map");
+ if(error)throw error;
+ renderCountryMap(Array.isArray(data)?data:[]);
+}
 async function loadFinisherWall(){
  const host=$("#finisher-wall");if(!host)return;const {data,error}=await raceSupabase.rpc("get_public_finisher_wall");if(error)throw error;host.replaceChildren();
  if(!Array.isArray(data)||!data.length){host.append(el("p","community-empty","Zid uspjeha će se popuniti nakon što organizator potvrdi prve finishere."));return;}
@@ -55,6 +63,11 @@ async function loadEventCalendar(){
 function csvCell(value){return '"'+String(value??"").replace(/"/g,'""')+'"';}
 async function loadFinalReport(){
  const section=$("#final-event-report");if(!section)return;section.hidden=true;
+ const localParts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Sarajevo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+ const today=Object.fromEntries(localParts.map(part=>[part.type,part.value]));
+ const localDay=`${today.year}-${today.month}-${today.day}`;
+ // The report becomes relevant only after the announced event period ends.
+ if(localDay<="2027-01-15")return;
  const status=$("#final-report-status"),button=$("#download-final-report");
  try{const {data,error}=await raceSupabase.rpc("get_public_event_report");if(error)throw error;const report=data||{};if(report.available!==true){section.hidden=true;if(status)status.textContent="Završni izvještaj bit će dostupan nakon "+(report.available_from||"završetka događaja")+".";return;}section.hidden=false;const summary=[["Pokazatelj","Vrijednost"],["Odobreni učesnici",report.participants],["Aktivni učesnici",report.active_participants],["Države",report.countries],["Odobrene aktivnosti",report.activities],["Odobreni kilometri",report.approved_km],["Potvrđeni finisheri",report.finishers]];
  $("#final-report-summary")?.replaceChildren(...summary.slice(1).map(([label,value])=>{const row=el("div","final-report-metric");row.append(el("span","",label),el("strong","",value??"—"));return row;}));
