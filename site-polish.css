@@ -2397,3 +2397,46 @@ html[data-theme="dark"] #aktivnosti .activity-tile-premium::after {
   .extended-countdown-section .countdown-unit strong { font-size:22px!important; }
   .extended-countdown-section .countdown-unit small { font-size:7px!important; letter-spacing:.06em!important; }
 }
+
+
+/* Simplified registration and compact mobile navigation. */
+.registration-fields-simple {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  max-width: 760px;
+}
+.registration-fields-simple .registration-field:first-child {
+  grid-column: 1 / -1;
+}
+@media (max-width: 640px) {
+  .registration-fields-simple {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .registration-fields-simple .registration-field:first-child {
+    grid-column: auto;
+  }
+}
+@media (max-width: 760px) {
+  #glavna-navigacija .nav-mobile-group > a:not(.nav-cta) {
+    min-height: 34px !important;
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+  }
+  #glavna-navigacija .nav-group-participant > .nav-cta {
+    min-height: 46px !important;
+    padding: 10px 16px !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+    letter-spacing: .035em !important;
+    line-height: 1.2 !important;
+  }
+  .site-header .menu-toggle {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    padding: 10px !important;
+  }
+}
+.public-participants-section .public-participants-updated {
+  font-weight: 700;
+}
