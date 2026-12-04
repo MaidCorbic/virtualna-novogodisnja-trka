@@ -290,7 +290,6 @@
   .step-card,
   .activity-tile,
   .award-card,
-  .date-row,
   .update-card {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -1771,22 +1770,14 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
   width:100%; max-width:1100px; margin-left:auto!important; margin-right:auto!important;
 }
 #aktivnosti .section-heading,
-#rokovi .dates-intro,
-#prijavi-problem .issue-report-copy,
 #kontakt .contact-copy{text-align:center!important}
 #aktivnosti .activity-proof-panel,
-#rokovi .dates-stats,
-#rokovi .date-timeline,
-#prijavi-problem .issue-report-points,
 #kontakt .contact-social-links,
 #kontakt .contact-direct,
 #poredak .leaderboard-table-wrap,
 #odobreni-ucesnici .public-participants-table-wrap {
   margin-left:auto!important; margin-right:auto!important;
 }
-#rokovi.dates-section {align-items:center!important}
-#rokovi .dates-intro {margin-left:auto!important;margin-right:auto!important}
-#rokovi .dates-stats,#rokovi .date-timeline {width:100%!important;max-width:560px!important}
 #poredak .leaderboard-heading {
   display:flex!important; flex-direction:column!important; align-items:center!important;
   justify-content:center!important; gap:14px!important;
@@ -1802,12 +1793,10 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
   margin-left:auto!important; margin-right:auto!important;
 }
 #prijava .participant-zone-heading {text-align:center!important}
-#prijavi-problem .issue-report-copy,
 #kontakt .contact-copy{
   width:100%; max-width:620px; margin-left:auto!important; margin-right:auto!important;
 }
-#kontakt .contact-form-card,
-#prijavi-problem .issue-report-card {
+#kontakt .contact-form-card{
   width:100%; max-width:680px; margin-left:auto!important; margin-right:auto!important;
 }
 #glavni-sadrzaj .winter-section-end {margin-left:auto!important;margin-right:auto!important}
@@ -1826,8 +1815,7 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
   #glavni-sadrzaj > section:not(.hero) > .wrap,
   #glavni-sadrzaj > section:not(.hero).wrap {width:calc(100% - 30px)!important}
   #glavni-sadrzaj > section:not(.hero) .section-heading {max-width:100%!important}
-  #rokovi .dates-stats,#rokovi .date-timeline {max-width:100%!important}
-  #prijava .participant-panel,#kontakt .contact-form-card,#prijavi-problem .issue-report-card {max-width:100%!important}
+  #prijava .participant-panel,#kontakt .contact-form-card{max-width:100%!important}
   .hero-challenge-carousel {justify-self:center!important;margin-inline:auto!important}
 }
 
@@ -1994,40 +1982,6 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
     background:#69c995!important;
     box-shadow:0 0 0 3px rgba(105,201,149,.14)!important;
   }
-}
-
-/* Keep the support copy and the report form on the same top and left alignment. */
-#prijavi-problem.issue-report-section {
-  align-items:start!important;
-}
-#prijavi-problem .issue-report-copy {
-  align-self:start!important;
-  width:100%!important;
-  max-width:none!important;
-  margin:0!important;
-  padding:0!important;
-  text-align:left!important;
-}
-#prijavi-problem .issue-report-copy > .section-kicker {
-  margin-left:0!important;
-  margin-right:0!important;
-  text-align:left!important;
-  justify-content:flex-start!important;
-}
-#prijavi-problem .issue-report-copy > p {
-  margin-left:0!important;
-  margin-right:0!important;
-}
-#prijavi-problem .issue-report-points {
-  width:100%!important;
-  max-width:none!important;
-  margin:22px 0 0!important;
-}
-#prijavi-problem .issue-report-card {
-  align-self:start!important;
-  width:100%!important;
-  max-width:none!important;
-  margin:0!important;
 }
 
 /* Participant workflow: keep one clear entry point in the compact desktop header. */
