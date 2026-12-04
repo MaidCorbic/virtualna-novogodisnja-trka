@@ -1745,3 +1745,28 @@ html[data-theme="dark"] textarea:focus-visible {
   #poredak .leaderboard-sort-option { transition:none!important; }
   #zid-finishera .finisher-wall-card:hover { transform:none!important; }
 }
+
+
+/* Keep the accessibility launcher legible in both theme palettes. */
+html[data-theme="dark"] .a11y-widget details > summary {
+  border-color:rgba(232,196,119,.86)!important;
+  background:#0b1930!important;
+  background-image:linear-gradient(135deg,#102541 0%,#0b1930 100%)!important;
+  color:#fff!important;
+}
+html[data-theme="dark"] .a11y-widget .a11y-widget-icon {
+  background:#e8c477!important;
+  color:#0b1930!important;
+}
+@media(max-width:760px) {
+  html[data-theme="dark"] .site-header .a11y-widget details > summary {
+    border-color:rgba(245,220,164,.95)!important;
+    background:#e8c477!important;
+    background-image:linear-gradient(145deg,#f1d99e 0%,#e8c477 100%)!important;
+    color:#0b1930!important;
+  }
+  html[data-theme="dark"] .site-header .a11y-widget .a11y-widget-icon {
+    background:transparent!important;
+    color:#0b1930!important;
+  }
+}
