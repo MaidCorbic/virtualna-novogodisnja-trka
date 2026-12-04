@@ -76,6 +76,7 @@
     let skyEnabled = false;
     try { skyEnabled = localStorage.getItem("race-sky") === "on"; } catch {}
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const compactScreen = window.matchMedia("(max-width: 760px)");
     const words = {
       bs: { on: "Aurora: uključena", off: "Aurora: isključena", enable: "Uključi auroru i zvijezde", disable: "Isključi auroru i zvijezde" },
       en: { on: "Aurora: on", off: "Aurora: off", enable: "Enable aurora and stars", disable: "Disable aurora and stars" },
@@ -92,7 +93,7 @@
     };
     const seedStars = () => {
       if (starfield.childElementCount) return;
-      const count = reduceMotion ? 54 : 96;
+      const count = compactScreen.matches ? (reduceMotion ? 16 : 30) : (reduceMotion ? 28 : 52);
       const fragment = document.createDocumentFragment();
       for (let i = 0; i < count; i += 1) {
         const star = document.createElement("span");
@@ -101,7 +102,7 @@
         const y = (i * 19.73 + (i % 9) * 7.1) % 100;
         star.style.left = x.toFixed(2) + "%";
         star.style.top = y.toFixed(2) + "%";
-        star.style.setProperty("--twinkle-duration", (3.2 + (i % 9) * .38) + "s");
+        star.style.setProperty("--twinkle-duration", (5.2 + (i % 9) * .62) + "s");
         star.style.setProperty("--twinkle-delay", ((i % 11) * -.41) + "s");
         fragment.append(star);
       }
@@ -116,6 +117,8 @@
     if (skyEnabled) seedStars();
     updateSkyControl();
     window.addEventListener("race-language-change", updateSkyControl);
+    const rebuildForViewport = () => { if (skyEnabled) { starfield.replaceChildren(); seedStars(); } };
+    compactScreen.addEventListener?.("change", rebuildForViewport);
   }
 
 })();
