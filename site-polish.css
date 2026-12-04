@@ -3134,79 +3134,6 @@ input, textarea, select, option,
 }
 .contact-direct, .contact-social-links { display: none !important; }
 
-/* Place rules 01–03 and 04–07 side by side on mobile; keep the third group full width. */
-@media (max-width: 760px) {
-  #pravila .rules-groups {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    align-items: stretch !important;
-    gap: 11px !important;
-  }
-  #pravila .rules-group {
-    min-width: 0 !important;
-    padding: 12px 10px !important;
-    border-radius: 14px !important;
-  }
-  #pravila .rules-group:nth-child(3) {
-    grid-column: 1 / -1 !important;
-  }
-  #pravila .rules-group-heading {
-    display: grid !important;
-    justify-items: center !important;
-    gap: 8px !important;
-    margin-bottom: 11px !important;
-    padding-bottom: 10px !important;
-    text-align: center !important;
-  }
-  #pravila .rules-group-heading > span {
-    min-width: 0 !important;
-    min-height: 30px !important;
-    padding: 5px 9px !important;
-    font-size: 10px !important;
-  }
-  #pravila .rules-group-heading > div,
-  #pravila .rules-group-heading h3,
-  #pravila .rules-group-heading p {
-    width: 100% !important;
-    text-align: center !important;
-  }
-  #pravila .rules-group-heading h3 {
-    font-size: 14px !important;
-    line-height: 1.3 !important;
-  }
-  #pravila .rules-group-heading p {
-    font-size: 10px !important;
-    line-height: 1.45 !important;
-  }
-  #pravila .rules-grid {
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 8px !important;
-  }
-  #pravila .rule-card {
-    grid-template-columns: 28px minmax(0, 1fr) !important;
-    gap: 8px !important;
-    padding: 9px !important;
-  }
-  #pravila .rule-card > span {
-    width: 26px !important;
-    height: 26px !important;
-    font-size: 10px !important;
-  }
-  #pravila .rule-card h3 {
-    font-size: 11px !important;
-    line-height: 1.3 !important;
-  }
-  #pravila .rule-card p {
-    font-size: 10px !important;
-    line-height: 1.5 !important;
-  }
-}
-@media (max-width: 380px) {
-  #pravila .rules-groups { gap: 8px !important; }
-  #pravila .rules-group { padding: 10px 8px !important; }
-  #pravila .rules-group-heading h3 { font-size: 12px !important; }
-}
-
 /* Pull the shared result section closer to the awards above it. */
 #rezultati.event-results-section {
   padding-top: 8px !important;
@@ -3287,5 +3214,21 @@ input, textarea, select, option,
     border-color:#c6a66d !important;
     background:rgba(196,164,105,.18) !important;
     outline-offset:3px !important;
+  }
+}
+
+
+/* Mobile refinements: restore the original rules layout and align social links right. */
+@media (max-width:760px) {
+  .contact-mobile-social {
+    justify-content:flex-end !important;
+    margin-left:auto !important;
+  }
+  .contact-mobile-social .contact-social-link {
+    flex:0 0 auto !important;
+    min-width:112px !important;
+  }
+  .section {
+    padding-top:60px !important;
   }
 }
