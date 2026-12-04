@@ -293,8 +293,7 @@
   .register-section,
   .public-participants-section,
   .issue-report-section,
-  .community-section,
-  .community-volunteer-section { min-width: 0 !important; }
+  .community-section{ min-width: 0 !important; }
   .contact-fields-row,
   .registration-fields,
   .activity-submit-fields { grid-template-columns: minmax(0, 1fr) !important; }
@@ -377,7 +376,6 @@
   .section-heading h3,
   .dates-intro h2,
   .participant-zone-heading h2,
-  .community-volunteer-copy h2,
   .contact-copy h2,
   .issue-report-copy h2,
   #dnevni-izazovi > h2{
@@ -389,7 +387,6 @@
   .section-heading p,
   .dates-intro > p,
   .community-intro,
-  .community-volunteer-copy > p,
   .contact-copy > p,
   .issue-report-copy > p {
     font-size: 13px !important;
@@ -706,10 +703,7 @@
   #prijavi-problem .contact-field select,
   #prijavi-problem .contact-field textarea,
   #kontakt .contact-field input,
-  #kontakt .contact-field textarea,
-  #volonteri .community-volunteer-form input,
-  #volonteri .community-volunteer-form select,
-  #volonteri .community-volunteer-form textarea {
+  #kontakt .contact-field textarea{
     width: 100% !important;
     min-width: 0 !important;
     min-height: 44px !important;
@@ -717,8 +711,7 @@
     font-size: 16px !important;
   }
   #prijavi-problem .contact-submit,
-  #kontakt .contact-submit,
-  #volonteri .community-submit { width: 100% !important; min-height: 46px !important; }
+  #kontakt .contact-submit{ width: 100% !important; min-height: 46px !important; }
   #dnevni-izazovi .event-calendar-grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -726,18 +719,6 @@
   }
   #dnevni-izazovi .community-challenge-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 9px !important; }
   #dnevni-izazovi .community-footnote { font-size: 11px !important; line-height: 1.6 !important; }
-  #volonteri { gap: 20px !important; }
-  #volonteri .community-volunteer-copy ul { padding-left: 19px !important; }
-  #volonteri .community-volunteer-copy li { margin-bottom: 9px !important; font-size: 11px !important; line-height: 1.6 !important; }
-  #volonteri .community-volunteer-form {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 11px !important;
-    min-width: 0 !important;
-    padding: 17px !important;
-    border-radius: 16px !important;
-  }
-  #volonteri .community-volunteer-form label { min-width: 0 !important; }
   #kontakt { gap: 20px !important; }
   #kontakt .contact-mobile-social { display: flex !important; flex-wrap: wrap !important; justify-content: flex-start !important; }
   #kontakt .contact-mobile-social .contact-social-link { min-height: 40px !important; }
