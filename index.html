@@ -70,7 +70,7 @@
   <link rel="stylesheet" href="./community-layout.css?v=20261204-02">
   <link rel="stylesheet" href="./support-dates.css?v=20261204-02">
   <link rel="stylesheet" href="./support-redesign.css?v=20261204-04">
-  <link rel="stylesheet" href="./interface-finish.css?v=20261204-27">
+  <link rel="stylesheet" href="./interface-finish.css?v=20261204-28">
 </head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -1156,6 +1156,54 @@
     </section>
   </main>
 
+  
+  
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Vrati se na vrh stranice" title="Vrati se na vrh stranice">
+    <span aria-hidden="true">↑</span>
+  </button>
+
+  
+<footer class="site-footer">
+    <div class="footer-main wrap">
+      <div class="footer-brand-block">
+        <a class="brand footer-brand" href="#pocetak" aria-label="Povratak na početak">
+          <img class="brand-logo" src="./assets/logo.svg?v=20261203-07" alt="Medalja Virtualne novogodišnje trke u Tuzli" width="120" height="120" loading="lazy" decoding="async">
+          <span class="brand-copy"><strong>TUZLA</strong><small>VIRTUALNA TRKA</small></span>
+        </a>
+      </div>
+
+      <nav class="footer-column" aria-label="Istraži">
+        <h3>ISTRAŽI</h3>
+        <a href="#pocetak">Početna stranica</a>
+        <a href="#ucesce">Kako učestvovati</a>
+        <a href="#aktivnosti">Vrste aktivnosti</a>
+        <a href="#pitanja">Česta pitanja</a>
+      </nav>
+
+      <nav class="footer-column" aria-label="Učestvuj">
+        <h3>UČESTVUJ</h3>
+        <a href="#prijava">Prijava na trku</a>
+        <a href="#pravila">Pravila izazova</a>
+        <a href="#rezultati">Statistika zajednice</a>
+        <a href="./medal.html">Digitalna medalja</a>
+      </nav>
+
+      <nav class="footer-column" aria-label="Informacije">
+        <h3>INFORMACIJE</h3>
+        <a href="#rokovi">Važni datumi</a>
+        <a href="#pitanja">Česta pitanja</a>
+        <a href="#kontakt">Kontakt organizatora</a>
+        <a href="#privatnost">Politika privatnosti</a>
+        <a href="./sitemap.html">Mapa stranice</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom wrap">
+      <span>© 2026/2027 Prva virtualna novogodišnja trka u Tuzli</span>
+    </div>
+  </footer>
+
+
   <section class="race-radio" id="race-radio" aria-label="Cool FM internet radio" data-state="idle" data-playing="false">
     <audio id="race-radio-audio" preload="none" playsinline></audio>
     <div class="race-radio__card">
@@ -1186,6 +1234,8 @@
         <span>RADIO</span>
         <i class="race-radio__restore-indicator" aria-hidden="true"></i>
       </button>
+  </section>
+
   <dialog class="pilot-feedback-dialog" id="pilot-feedback-dialog" aria-labelledby="pilot-feedback-title">
     <form id="pilot-feedback-form" class="pilot-feedback-form" novalidate>
       <div class="pilot-feedback-header">
@@ -1238,51 +1288,6 @@
       </div>
     </form>
   </dialog>
-  
-  <button class="back-to-top" id="back-to-top" type="button" aria-label="Vrati se na vrh stranice" title="Vrati se na vrh stranice">
-    <span aria-hidden="true">↑</span>
-  </button>
-
-  
-<footer class="site-footer">
-    <div class="footer-main wrap">
-      <div class="footer-brand-block">
-        <a class="brand footer-brand" href="#pocetak" aria-label="Povratak na početak">
-          <img class="brand-logo" src="./assets/logo.svg?v=20261203-07" alt="Medalja Virtualne novogodišnje trke u Tuzli" width="120" height="120" loading="lazy" decoding="async">
-          <span class="brand-copy"><strong>TUZLA</strong><small>VIRTUALNA TRKA</small></span>
-        </a>
-      </div>
-
-      <nav class="footer-column" aria-label="Istraži">
-        <h3>ISTRAŽI</h3>
-        <a href="#pocetak">Početna stranica</a>
-        <a href="#ucesce">Kako učestvovati</a>
-        <a href="#aktivnosti">Vrste aktivnosti</a>
-        <a href="#pitanja">Česta pitanja</a>
-      </nav>
-
-      <nav class="footer-column" aria-label="Učestvuj">
-        <h3>UČESTVUJ</h3>
-        <a href="#prijava">Prijava na trku</a>
-        <a href="#pravila">Pravila izazova</a>
-        <a href="#rezultati">Statistika zajednice</a>
-        <a href="./medal.html">Digitalna medalja</a>
-      </nav>
-
-      <nav class="footer-column" aria-label="Informacije">
-        <h3>INFORMACIJE</h3>
-        <a href="#rokovi">Važni datumi</a>
-        <a href="#pitanja">Česta pitanja</a>
-        <a href="#kontakt">Kontakt organizatora</a>
-        <a href="#privatnost">Politika privatnosti</a>
-        <a href="./sitemap.html">Mapa stranice</a>
-      </nav>
-    </div>
-
-    <div class="footer-bottom wrap">
-      <span>© 2026/2027 Prva virtualna novogodišnja trka u Tuzli</span>
-    </div>
-  </footer>
 
 
   <script src="./accessibility.js?v=20261204-08" defer></script>
