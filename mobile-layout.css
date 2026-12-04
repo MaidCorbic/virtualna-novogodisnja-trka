@@ -326,8 +326,6 @@
   .challenge-glow-card .challenge-card-facts { grid-template-columns: minmax(0, 1fr) !important; }
   #poredak .leaderboard-table th { font-size: 8px !important; padding-inline: 3px !important; }
   #poredak .leaderboard-table td { font-size: 9px !important; padding-inline: 3px !important; }
-  .steps-grid { grid-template-columns: minmax(0, 1fr) !important; }
-  .activity-grid { grid-template-columns: minmax(0, 1fr) !important; }
   .contact-mobile-social { gap: 7px !important; }
   .contact-mobile-social .contact-social-link { flex-basis: 0 !important; min-width: 0 !important; flex-grow: 1 !important; }
 }
