@@ -9,7 +9,7 @@ function windowWidthForLabel(label) {
   if (label === "desktop-compact") return 1024;
   if (label === "desktop-tablet") return 820;
   if (label === "mobile-iphone") return 390;
-  const match = label.match(/^mobile-(\\d+)$/);
+  const match = label.match(/^mobile-(\d+)$/);
   return match ? Number(match[1]) : 0;
 }
 async function inspect(label, contextOptions) {
@@ -185,8 +185,8 @@ async function inspect(label, contextOptions) {
     nineActivityCards: document.querySelectorAll("#aktivnosti .activity-grid-premium .activity-tile-premium").length,
     stepIcons: document.querySelectorAll("#ucesce .steps-grid-six .step-icon svg").length,
     activityIcons: document.querySelectorAll("#aktivnosti .activity-grid-premium .activity-symbol svg").length,
-    stepGridColumns: (() => { const grid = document.querySelector("#ucesce .steps-grid-six"); return grid ? getComputedStyle(grid).gridTemplateColumns.split(/\\s+/).length : 0; })(),
-    activityGridColumns: (() => { const grid = document.querySelector("#aktivnosti .activity-grid-premium"); return grid ? getComputedStyle(grid).gridTemplateColumns.split(/\\s+/).length : 0; })(),
+    stepGridColumns: (() => { const grid = document.querySelector("#ucesce .steps-grid-six"); return grid ? getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length : 0; })(),
+    activityGridColumns: (() => { const grid = document.querySelector("#aktivnosti .activity-grid-premium"); return grid ? getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length : 0; })(),
     participantCardsFit: [...document.querySelectorAll("#ucesce .step-card, #aktivnosti .activity-tile-premium")].every(card => { const r = card.getBoundingClientRect(); return r.width > 0 && r.left >= -1 && r.right <= window.innerWidth + 1; }),
     workflowShortcuts: document.querySelectorAll("#ucesce .race-workflow-quicklinks > a").length,
     privacyDisclosures: document.querySelectorAll(".privacy-grid details.privacy-card").length,
