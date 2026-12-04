@@ -1221,18 +1221,8 @@ html[data-theme="dark"] .organizer-mark:before,html[data-theme="dark"] .organize
 .date-explainer{padding:17px 19px;border-left:4px solid #c29a52;border-radius:8px;background:#edf3fa;color:#334a66;font-size:13px;line-height:1.7}
 .date-explainer strong{color:#9a712f}
 .minor-rule{border-color:rgba(232,196,119,.35)}
-.privacy-section{padding:88px 0 96px;background:#f3f6fa}
-.privacy-inner{max-width:1120px}
-.privacy-section .section-heading{max-width:760px;margin-bottom:30px}
-.privacy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.privacy-card{padding:22px 23px;border:1px solid #e1e8f0;border-radius:11px;background:#fff;box-shadow:0 8px 26px rgba(11,25,48,.035)}
-.privacy-card>span{display:inline-grid;place-items:center;width:27px;height:27px;margin-bottom:12px;border-radius:50%;background:#edf2f8;color:#9a712f;font-size:10px;font-weight:800}
-.privacy-card h3{font-family:var(--serif);font-size:19px;color:#17365a;margin:0 0 9px}
-.privacy-card p{font-size:12px;line-height:1.8;color:#68788d;margin:0}
-.privacy-note{margin:18px 0 0;padding:15px 18px;border:1px solid #e3d7bd;border-radius:9px;background:#faf7f0;color:#647187;font-size:11px;line-height:1.75}
-.privacy-note strong{color:#9a712f}
 html[data-theme="dark"] h1{color:#e3f1ff}
-html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] .section-heading h2,html[data-theme="dark"] .intro-copy h2,html[data-theme="dark"] .dates-intro h2,html[data-theme="dark"] .contact-copy h2,html[data-theme="dark"] .organizer-copy h2,html[data-theme="dark"] .privacy-card h3,html[data-theme="dark"] .step-card h3,html[data-theme="dark"] .activity-tile strong,html[data-theme="dark"] .date-row h3,html[data-theme="dark"] .award-copy h3{color:#91c7ff}
+html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] .section-heading h2,html[data-theme="dark"] .intro-copy h2,html[data-theme="dark"] .dates-intro h2,html[data-theme="dark"] .contact-copy h2,html[data-theme="dark"] .organizer-copy h2,html[data-theme="dark"] .step-card h3,html[data-theme="dark"] .activity-tile strong,html[data-theme="dark"] .date-row h3,html[data-theme="dark"] .award-copy h3{color:#91c7ff}
 html[data-theme="dark"] h1 em,html[data-theme="dark"] h2 em,html[data-theme="dark"] .dates-intro h2 em{color:#e8c477}
 html[data-theme="dark"] .organizer-portrait{background:#14243a;border-color:#30445e}
 html[data-theme="dark"] .organizer-portrait figcaption strong,html[data-theme="dark"] .organizer-name{color:#91c7ff}
@@ -1245,12 +1235,6 @@ html[data-theme="dark"] .date-row,html[data-theme="dark"] .date-row.featured{bac
 html[data-theme="dark"] .date-row p,html[data-theme="dark"] .date-row p strong{color:#c3d0df}
 html[data-theme="dark"] .date-explainer{background:#172b43;border-color:#e8c477;color:#d5e0ec}
 html[data-theme="dark"] .date-explainer strong{color:#e8c477}
-html[data-theme="dark"] .privacy-section{background:#0c1727}
-html[data-theme="dark"] .privacy-card{background:#14243a;border-color:#30445e}
-html[data-theme="dark"] .privacy-card p{color:#c0cede}
-html[data-theme="dark"] .privacy-card>span{background:#203852;color:#e8c477}
-html[data-theme="dark"] .privacy-note{background:#172b43;border-color:#465a72;color:#c3d0df}
-html[data-theme="dark"] .privacy-note strong{color:#e8c477}
 @media(max-width:900px){
   .organizer-section{grid-template-columns:minmax(170px,.65fr) minmax(0,1.35fr);gap:28px}
   .organizer-portrait{width:min(100%,280px)}
@@ -1267,8 +1251,6 @@ html[data-theme="dark"] .privacy-note strong{color:#e8c477}
   .date-marker,.date-row.featured .date-marker,.date-registration .date-marker,.date-late .date-marker{position:static;margin-bottom:7px}
   .date-row.featured{margin-left:0}
   .date-row h3{font-size:21px}
-  .privacy-section{padding:64px 0}
-  .privacy-grid{grid-template-columns:1fr}
 }
 
 .hero-late-deadline{margin:9px 0 0;color:#d5e0ed;font-size:10px;font-weight:700;letter-spacing:.03em;text-align:center}
@@ -1379,11 +1361,6 @@ h2{font-size:clamp(36px,4.2vw,54px);line-height:1.1;letter-spacing:-.045em}
 .contact-card{border-radius:15px;padding:26px}
 .contact-line{padding:15px 0}
 .contact-line strong{font-size:14px}
-.privacy-section{padding:100px 0}
-.privacy-grid{gap:16px}
-.privacy-card{padding:25px;border-radius:14px}
-.privacy-card h3{font-size:19px}
-.privacy-card p{font-size:14px;line-height:1.8}
 .site-footer{margin-top:0}
 .footer-main{padding-top:70px;padding-bottom:55px;gap:42px}
 .footer-column h3{font-size:11px;letter-spacing:.17em}
@@ -1469,7 +1446,7 @@ html[data-theme="dark"] .countdown-unit{background:rgba(255,255,255,.09);border-
   .step-card{min-height:0;padding:23px}
   .activity-grid{grid-template-columns:repeat(2,1fr);gap:10px}
   .activity-tile{min-height:130px;padding:16px}
-  .rules-grid,.privacy-grid{grid-template-columns:1fr}
+  .rules-grid{grid-template-columns:1fr}
   .dates-section{grid-template-columns:1fr;gap:28px}
   .awards-grid{grid-template-columns:1fr}
   .register-section{padding-top:76px}
@@ -2047,7 +2024,6 @@ html[data-theme="dark"] .activity-note,
 html[data-theme="dark"] .step-card p,
 html[data-theme="dark"] .activity-tile small,
 html[data-theme="dark"] .award-card p,
-html[data-theme="dark"] .privacy-card p,
 html[data-theme="dark"] .contact-card p,
 html[data-theme="dark"] .registration-card p {
   color: #c4d1df !important;
@@ -3144,7 +3120,6 @@ h1 {
 .activity-tile,
 .rule-card,
 .award-card,
-.privacy-card,
 .contact-card,
 .registration-card,
 .participant-status-card,
@@ -3154,16 +3129,14 @@ h1 {
 .step-card,
 .activity-tile,
 .rule-card,
-.award-card,
-.privacy-card {
+.award-card{
   box-shadow: 0 8px 26px rgba(11,28,51,.045);
   transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
 }
 .step-card:hover,
 .activity-tile:hover,
 .rule-card:hover,
-.award-card:hover,
-.privacy-card:hover {
+.award-card:hover{
   transform: translateY(-3px);
   box-shadow: var(--vr-shadow-hover);
 }
@@ -3411,13 +3384,6 @@ h1 {
   border-color: var(--vr-gold);
   box-shadow: 0 0 0 3px rgba(196,154,80,.13);
 }
-.privacy-section { background: #f5f7fa; }
-.privacy-card { border: 1px solid var(--vr-border); background: #fff; }
-.privacy-note {
-  border: 1px solid rgba(196,154,80,.32);
-  border-radius: 12px;
-  background: #fbf8f1;
-}
 
 /* Footer and utility controls */
 .site-footer {
@@ -3451,8 +3417,7 @@ html[data-theme="dark"] .award-card,
 html[data-theme="dark"] .registration-card,
 html[data-theme="dark"] .participant-status-card,
 html[data-theme="dark"] .activity-submit-card,
-html[data-theme="dark"] .contact-form-card,
-html[data-theme="dark"] .privacy-card {
+html[data-theme="dark"] .contact-form-card{
   color: #e8eef6;
   border-color: #2b405a;
   background: #14243a;
@@ -3470,16 +3435,14 @@ html[data-theme="dark"] .countdown-unit {
   background: #1a304b;
 }
 html[data-theme="dark"] .step-card,
-html[data-theme="dark"] .activity-tile,
-html[data-theme="dark"] .privacy-card {
+html[data-theme="dark"] .activity-tile{
   border-color: #2b405a;
 }
 html[data-theme="dark"] .activity-note,
 html[data-theme="dark"] .fair-play,
 html[data-theme="dark"] .date-explainer,
 html[data-theme="dark"] .registration-closed,
-html[data-theme="dark"] .activity-submit-closed,
-html[data-theme="dark"] .privacy-note {
+html[data-theme="dark"] .activity-submit-closed{
   color: #d6e0eb;
   border-color: #5a4b31;
   background: #202c3c;
@@ -3488,8 +3451,7 @@ html[data-theme="dark"] .date-row.featured {
   border-color: #80683d;
   background: linear-gradient(135deg, #1d2d41, #292c35);
 }
-html[data-theme="dark"] .faq-section,
-html[data-theme="dark"] .privacy-section {
+html[data-theme="dark"] .faq-section{
   background: #0d1929;
 }
 html[data-theme="dark"] .faq-item[open] {
@@ -3584,7 +3546,6 @@ html[data-theme="dark"] .rules-group-heading > span {
   .register-panel { padding: 34px 25px; }
   .registration-fields,
   .contact-fields-row { grid-template-columns: 1fr; }
-  .privacy-grid { grid-template-columns: 1fr; }
   .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
   .footer-message { grid-column: 1 / -1; }
 }
@@ -3618,7 +3579,6 @@ html[data-theme="dark"] .rules-group-heading > span {
   .activity-tile,
   .rule-card,
   .award-card,
-  .privacy-card,
   .button,
   .registration-submit,
   .contact-submit,
@@ -3673,8 +3633,7 @@ html[data-theme="dark"] .activity-submit-closed strong {
 .awards-section,
 .organizer-section,
 .register-section,
-.contact-section,
-.privacy-section {
+.contact-section{
   position: relative;
   isolation: isolate;
 }
@@ -3690,8 +3649,7 @@ html[data-theme="dark"] .activity-submit-closed strong {
 .faq-section,
 .awards-section,
 .register-section,
-.contact-section,
-.privacy-section {
+.contact-section{
   padding-bottom: clamp(88px, 9vw, 116px);
 }
 .intro-section::after,
@@ -3704,8 +3662,7 @@ html[data-theme="dark"] .activity-submit-closed strong {
 .awards-section::after,
 .organizer-section::after,
 .register-section::after,
-.contact-section::after,
-.privacy-section::after {
+.contact-section::after{
   content: "✧   ❄   ✧";
   position: absolute;
   z-index: 2;
@@ -3741,8 +3698,7 @@ html[data-theme="dark"] .dates-section::after,
 html[data-theme="dark"] .faq-section::after,
 html[data-theme="dark"] .awards-section::after,
 html[data-theme="dark"] .organizer-section::after,
-html[data-theme="dark"] .contact-section::after,
-html[data-theme="dark"] .privacy-section::after {
+html[data-theme="dark"] .contact-section::after{
   color: #e2c98f;
   background: linear-gradient(90deg, transparent, rgba(226, 201, 143, .38) 18%, rgba(226, 201, 143, .38) 82%, transparent) center / 100% 1px no-repeat;
 }
@@ -3763,8 +3719,7 @@ html[data-theme="dark"] .register-section::after {
   .awards-section,
   .organizer-section,
   .register-section,
-  .contact-section,
-  .privacy-section {
+  .contact-section{
     padding-bottom: 82px;
   }
   .intro-section::after,
@@ -3777,8 +3732,7 @@ html[data-theme="dark"] .register-section::after {
   .awards-section::after,
   .organizer-section::after,
   .register-section::after,
-  .contact-section::after,
-  .privacy-section::after {
+  .contact-section::after{
     bottom: 19px;
     font-size: 15px;
     letter-spacing: .32em;
@@ -3795,8 +3749,7 @@ html[data-theme="dark"] .register-section::after {
   .awards-section::after,
   .organizer-section::after,
   .register-section::after,
-  .contact-section::after,
-  .privacy-section::after {
+  .contact-section::after{
     text-shadow: none;
   }
 }
@@ -4008,16 +3961,14 @@ html:not([data-theme="dark"]) .section-heading h2,
 html:not([data-theme="dark"]) .intro-copy h2,
 html:not([data-theme="dark"]) .dates-intro h2,
 html:not([data-theme="dark"]) .organizer-copy h2,
-html:not([data-theme="dark"]) .contact-copy h2,
-html:not([data-theme="dark"]) .privacy-section h2 {
+html:not([data-theme="dark"]) .contact-copy h2{
   color: var(--polish-ink);
 }
 html:not([data-theme="dark"]) .section-heading > p,
 html:not([data-theme="dark"]) .intro-copy > p,
 html:not([data-theme="dark"]) .dates-intro > p,
 html:not([data-theme="dark"]) .organizer-copy > p,
-html:not([data-theme="dark"]) .contact-copy > p,
-html:not([data-theme="dark"]) .privacy-section .section-heading > p {
+html:not([data-theme="dark"]) .contact-copy > p{
   color: var(--polish-muted);
 }
 .section-kicker { text-wrap: balance; }
@@ -4049,7 +4000,6 @@ html:not([data-theme="dark"]) .privacy-section .section-heading > p {
 .step-card,
 .activity-tile,
 .award-card,
-.privacy-card,
 .registration-card,
 .participant-status-card,
 .activity-submit-card,
@@ -4058,7 +4008,6 @@ html:not([data-theme="dark"]) .privacy-section .section-heading > p {
 }
 .step-card,
 .award-card,
-.privacy-card,
 .registration-card,
 .participant-status-card,
 .activity-submit-card {
@@ -4066,14 +4015,12 @@ html:not([data-theme="dark"]) .privacy-section .section-heading > p {
 }
 html:not([data-theme="dark"]) .step-card,
 html:not([data-theme="dark"]) .activity-tile,
-html:not([data-theme="dark"]) .award-card,
-html:not([data-theme="dark"]) .privacy-card {
+html:not([data-theme="dark"]) .award-card{
   border-color: var(--polish-line);
 }
 .step-card,
 .activity-tile,
 .award-card,
-.privacy-card,
 .rules-group,
 .rule-card,
 .date-row,
@@ -4083,11 +4030,9 @@ html:not([data-theme="dark"]) .privacy-card {
 .step-card h3,
 .activity-tile strong,
 .award-copy h3,
-.privacy-card h3,
 .rule-card h3 { text-wrap: balance; }
 .step-card p,
 .award-copy p,
-.privacy-card p,
 .rule-card p { text-wrap: pretty; }
 
 /* Activity tiles: make the icon and label read as one deliberate unit. */
@@ -4268,11 +4213,6 @@ html:not([data-theme="dark"]) .award-art {
 .registration-closed strong,
 .activity-submit-closed strong { display: block; }
 
-/* Privacy cards: improve reading measure and consistent numbering. */
-.privacy-card { padding: 23px; }
-.privacy-card p { line-height: 1.78; }
-.privacy-card > span { font-variant-numeric: tabular-nums; }
-
 /* Footer: improve hierarchy, spacing and touch targets. */
 .site-footer a {
   display: inline-flex;
@@ -4324,7 +4264,6 @@ html[data-theme="dark"] textarea:focus-visible {
   .award-art { min-height: 210px; padding: 19px; }
   .award-art img { max-height: 245px; }
   .award-copy { padding: 20px; }
-  .privacy-card { padding: 19px; }
   .community-stat { min-height: 165px; padding: 23px 18px; }
   .site-footer a { min-height: 36px; }
 }
@@ -4494,7 +4433,6 @@ html:not([data-theme="dark"]) .countdown-shell .countdown-unit.is-ticking {
 .community-heading p,
 .contact-copy > p,
 .organizer-copy > p,
-.privacy-card p,
 .faq-item > p {
   line-height: 1.78;
 }
@@ -4502,7 +4440,6 @@ html:not([data-theme="dark"]) .countdown-shell .countdown-unit.is-ticking {
 .activity-tile,
 .rule-card,
 .award-card,
-.privacy-card,
 .registration-card,
 .participant-status-card,
 .activity-submit-card,
@@ -4559,7 +4496,7 @@ textarea {
 /* UNIQUE WINTER TRANSITIONS — a different illustrated scene between every major section. */
 .intro-section::after,.community-section::after,.steps-section::after,.activities-section::after,
 .rules-section::after,.dates-section::after,.faq-section::after,.awards-section::after,
-.organizer-section::after,.register-section::after,.contact-section::after,.privacy-section::after{
+.organizer-section::after,.register-section::after,.contact-section::after{
   content:none!important;display:none!important;
 }
 .winter-transition{
@@ -5973,8 +5910,7 @@ nav .nav-cta {
 .activities-section,
 .dates-section,
 .faq-section,
-.awards-section,
-.privacy-section { scroll-margin-top: 96px; }
+.awards-section{ scroll-margin-top: 96px; }
 
 /* Consistent card geometry: subtle borders, quieter shadows, clear hover feedback. */
 .update-card,
@@ -5982,7 +5918,6 @@ nav .nav-cta {
 .activity-tile,
 .rule-card,
 .award-card,
-.privacy-card,
 .faq-item,
 .date-row,
 .registration-card,
@@ -6624,7 +6559,6 @@ html[data-theme="dark"] .activity-proof-panel p { color: #c3cfdd; }
 #o-organizatoru .section-kicker::before { content:"♙"; }
 #prijava .section-kicker::before { content:"✎"; }
 #kontakt .section-kicker::before { content:"✉"; }
-#privatnost .section-kicker::before { content:"▣"; }
 html[data-theme="dark"] .section-kicker::before { color:#e8c778; background:rgba(26,45,65,.8); border-color:rgba(232,199,120,.35); }
 
 
@@ -8423,8 +8357,8 @@ input, select, textarea, button { max-width: 100%; }
   .activity-tile { min-width: 0; min-height: 125px; padding: 16px 13px; }
   .activity-tile h3 { font-size: 14px; overflow-wrap: anywhere; }
   .activity-tile p { font-size: 11px; }
-  .rules-grid, .privacy-grid { grid-template-columns: minmax(0,1fr); gap: 11px; }
-  .rule-card, .privacy-card { padding: 19px; }
+  .rules-grid{ grid-template-columns: minmax(0,1fr); gap: 11px; }
+  .rule-card{ padding: 19px; }
   .dates-section { grid-template-columns: minmax(0,1fr); gap: 20px; }
   .dates-stats { max-width: none; }
   .awards-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
@@ -9510,7 +9444,6 @@ main .rule-card p,
 main .award-card p,
 main .faq-item p,
 main .date-row p,
-main .privacy-card p,
 main .event-result-card p,
 main .stories-placeholder p {
   color: #607287;
@@ -9541,7 +9474,6 @@ html[data-theme="dark"] main .rule-card p,
 html[data-theme="dark"] main .award-card p,
 html[data-theme="dark"] main .faq-item p,
 html[data-theme="dark"] main .date-row p,
-html[data-theme="dark"] main .privacy-card p,
 html[data-theme="dark"] main .event-result-card p,
 html[data-theme="dark"] main .stories-placeholder p { color: #bdcada; }
 html[data-theme="dark"] main .section-lead { color: #d9e5f0; }
@@ -9713,7 +9645,6 @@ html[data-theme="dark"] .activity-tile,
 html[data-theme="dark"] .rule-card,
 html[data-theme="dark"] .faq-item,
 html[data-theme="dark"] .date-row,
-html[data-theme="dark"] .privacy-card,
 html[data-theme="dark"] .event-result-card,
 html[data-theme="dark"] .stories-placeholder,
 html[data-theme="dark"] .partner-card,
@@ -9724,7 +9655,6 @@ html[data-theme="dark"] .status-legend-grid article {
   background: #15283d;
 }
 html[data-theme="dark"] .steps-section,
-html[data-theme="dark"] .privacy-section,
 html[data-theme="dark"] .updates-section,
 html[data-theme="dark"] .event-results-section,
 html[data-theme="dark"] .dates-section,
@@ -9738,7 +9668,6 @@ html[data-theme="dark"] .activity-tile h3,
 html[data-theme="dark"] .rule-card h3,
 html[data-theme="dark"] .faq-item h3,
 html[data-theme="dark"] .date-row h3,
-html[data-theme="dark"] .privacy-card h3,
 html[data-theme="dark"] .event-result-card h3,
 html[data-theme="dark"] .update-card h3 { color: #e2ecf6; }
 html[data-theme="dark"] .fact-item small,
@@ -9747,7 +9676,6 @@ html[data-theme="dark"] .activity-tile p,
 html[data-theme="dark"] .rule-card p,
 html[data-theme="dark"] .faq-item p,
 html[data-theme="dark"] .date-row p,
-html[data-theme="dark"] .privacy-card p,
 html[data-theme="dark"] .event-result-card p,
 html[data-theme="dark"] .update-card p { color: #b6c5d5; }
 html[data-theme="dark"] .section-heading h2,
@@ -9776,7 +9704,6 @@ html[data-theme="dark"] .contact-field > span,
 html[data-theme="dark"] .registration-check,
 html[data-theme="dark"] .contact-consent { color: #c3d0dd; }
 html[data-theme="dark"] .contact-copy > p { color: #bdcada; }
-html[data-theme="dark"] .privacy-note,
 html[data-theme="dark"] .status-privacy-note { color: #aebfd0; }
 html[data-theme="dark"] .site-footer { background: #091522; }
 html[data-theme="dark"] .footer-main { border-color: #263a50; }
@@ -9796,7 +9723,6 @@ html[data-theme="dark"] .dates-section,
 html[data-theme="dark"] .faq-section,
 html[data-theme="dark"] .event-results-section,
 html[data-theme="dark"] .contact-section,
-html[data-theme="dark"] .privacy-section,
 html[data-theme="dark"] .register-section {
   background-color: #0e1d2e;
 }
@@ -9805,8 +9731,7 @@ html[data-theme="dark"] .activity-review-guide,
 html[data-theme="dark"] .participant-status-legend,
 html[data-theme="dark"] .public-leaderboard,
 html[data-theme="dark"] .participant-panel,
-html[data-theme="dark"] .contact-form-card,
-html[data-theme="dark"] .privacy-card {
+html[data-theme="dark"] .contact-form-card{
   color: #dce6f1;
   border-color: #30465f;
   background: #14263b;
@@ -9815,14 +9740,12 @@ html[data-theme="dark"] .rules-group h3,
 html[data-theme="dark"] .activity-review-guide h3,
 html[data-theme="dark"] .participant-status-legend h3,
 html[data-theme="dark"] .contact-copy h2,
-html[data-theme="dark"] .privacy-section h2,
 html[data-theme="dark"] .register-section h2 {
   color: #e2ecf6;
 }
 html[data-theme="dark"] .rules-group p,
 html[data-theme="dark"] .activity-review-guide p,
-html[data-theme="dark"] .participant-status-legend p,
-html[data-theme="dark"] .privacy-section p {
+html[data-theme="dark"] .participant-status-legend p{
   color: #b6c5d5;
 }
 html[data-theme="dark"] .activity-review-steps article,
@@ -10071,7 +9994,6 @@ html[data-theme="dark"] .site-header .language-picker select {
   html[data-palette] .activity-submit-card,
   html[data-palette] .contact-form-card,
   html[data-palette] .contact-direct,
-  html[data-palette] .privacy-card,
   html[data-palette] .stories-placeholder,
   html[data-palette] .partner-card,
   html[data-palette] .event-result-card,
@@ -10125,8 +10047,6 @@ html[data-theme="dark"] .site-header .language-picker select {
   html[data-palette] .activity-submit-card h2,
   html[data-palette] .contact-copy h2,
   html[data-palette] .contact-copy > p,
-  html[data-palette] .privacy-section h2,
-  html[data-palette] .privacy-section p,
   html[data-palette] .step-card h3,
   html[data-palette] .activity-tile h3,
   html[data-palette] .rule-card h3,
@@ -10153,7 +10073,6 @@ html[data-theme="dark"] .site-header .language-picker select {
   html[data-palette] .activity-distance-help,
   html[data-palette] .contact-consent,
   html[data-palette] .contact-assurance,
-  html[data-palette] .privacy-note,
   html[data-palette] .status-privacy-note {
     color: var(--theme-muted) !important;
   }
@@ -10318,7 +10237,6 @@ html[data-theme="dark"] .site-header .language-picker select {
   html[data-palette] .rule-card,
   html[data-palette] .faq-item,
   html[data-palette] .date-row,
-  html[data-palette] .privacy-card,
   html[data-palette] .event-result-card,
   html[data-palette] .stories-placeholder,
   html[data-palette] .partner-card,
@@ -10376,7 +10294,6 @@ html[data-theme="dark"] .site-header .language-picker select {
   html[data-palette] .participant-status-card h2,
   html[data-palette] .activity-submit-card h2,
   html[data-palette] .contact-copy h2,
-  html[data-palette] .privacy-section h2,
   html[data-palette] .step-card h3,
   html[data-palette] .activity-tile strong,
   html[data-palette] .rule-card h3,
@@ -10404,7 +10321,6 @@ html[data-theme="dark"] .site-header .language-picker select {
   html[data-palette] .event-result-card p,
   html[data-palette] .update-card p,
   html[data-palette] .contact-copy > p,
-  html[data-palette] .privacy-section p,
   html[data-palette] .registration-check,
   html[data-palette] .registration-form-status,
   html[data-palette] .participant-status-note,
@@ -10804,21 +10720,6 @@ a, button, [role="button"], summary, select, label { cursor: pointer; }
 }
 .contact-submit b { color: #c6eaff !important; }
 
-/* Make the privacy section numbering deliberate and legible. */
-.privacy-card > span {
-  width: 34px !important;
-  height: 27px !important;
-  border-radius: 8px !important;
-  background: #e4f1fa !important;
-  color: #245d85 !important;
-  font-size: 10px !important;
-  font-variant-numeric: tabular-nums;
-}
-html[data-theme="dark"] .privacy-card > span {
-  background: #203d59 !important;
-  color: #c6eaff !important;
-}
-
 /* Compact, polished music control on phones. */
 @media (max-width: 760px) {
   #glavna-navigacija .nav-tools .music-toggle {
@@ -10862,10 +10763,10 @@ html:not([data-theme="dark"]) .hero-event-card .challenge-late-period>span{color
 html:not([data-theme="dark"]) .hero-event-card .challenge-late-period>strong{color:#123653!important}
 html:not([data-theme="dark"]) .hero-event-card .challenge-late-period>small{color:#526b82!important}
 html:not([data-theme="dark"]) .section-kicker,html:not([data-theme="dark"]) .contact-form-top,html:not([data-theme="dark"]) .date-type,html:not([data-theme="dark"]) .organizer-caption-kicker{color:#805b18!important}
-html:not([data-theme="dark"]) .section a:not(.button):not(.contact-submit),html:not([data-theme="dark"]) .privacy-card a,html:not([data-theme="dark"]) .contact-consent a{color:#805b18}
+html:not([data-theme="dark"]) .section a:not(.button):not(.contact-submit),html:not([data-theme="dark"]) .contact-consent a{color:#805b18}
 html[data-theme="dark"] .section-kicker,html[data-theme="dark"] .contact-form-top,html[data-theme="dark"] .date-type,html[data-theme="dark"] .organizer-caption-kicker{color:#efcf86!important}
-html[data-theme="dark"] .section p,html[data-theme="dark"] .section li,html[data-theme="dark"] .privacy-card p,html[data-theme="dark"] .contact-copy>p{color:#c2cfdd}
-html[data-theme="dark"] .section h2,html[data-theme="dark"] .section h3,html[data-theme="dark"] .privacy-card h3,html[data-theme="dark"] .contact-copy h2{color:#f2f6fb}
+html[data-theme="dark"] .section p,html[data-theme="dark"] .section li,html[data-theme="dark"] .contact-copy>p{color:#c2cfdd}
+html[data-theme="dark"] .section h2,html[data-theme="dark"] .section h3,html[data-theme="dark"] .contact-copy h2{color:#f2f6fb}
 html[data-theme="dark"] .section a:not(.button):not(.contact-submit){color:#e9c879}
 .contact-form-card .contact-field input:focus,.contact-form-card .contact-field textarea:focus{outline:3px solid rgba(45,119,169,.18);border-color:#347cae}
 html[data-theme="dark"] .contact-form-card .contact-field input,html[data-theme="dark"] .contact-form-card .contact-field textarea{background:#0d2034;border-color:#48627b;color:#f3f7fb}
@@ -10905,12 +10806,10 @@ html[data-theme="dark"] .section h2,
 html[data-theme="dark"] .section h3,
 html[data-theme="dark"] .section label,
 html[data-theme="dark"] .contact-copy h2,
-html[data-theme="dark"] .privacy-section h2,
 html[data-theme="dark"] .register-section h2 {
   color: #f5f7fb;
 }
 html[data-theme="dark"] .section a:not(.button):not(.contact-submit),
-html[data-theme="dark"] .privacy-card a,
 html[data-theme="dark"] .contact-consent a {
   color: #f1d28c !important;
   text-decoration-color: rgba(241,210,140,.55);
@@ -12910,53 +12809,13 @@ html[data-theme="dark"] .extended-countdown-section .countdown-eyebrow,html[data
 .challenge-info-card .challenge-info-points > div { border-color:rgba(175,215,241,.16); }
 .challenge-info-card .challenge-info-points b { color:#91d7fa !important; }
 .challenge-info-card .challenge-info-link { border-color:rgba(123,196,237,.42); background:rgba(48,135,190,.14); color:#c6eaff !important; }
-.privacy-card-desktop-only { display:block; }
-@media (max-width:760px) { .privacy-card-desktop-only { display:none !important; } }
+@media (max-width:760px) { }
 @media (max-width:760px) { .extended-countdown-section { margin-inline:12px !important; padding:19px !important; } .hero-actions .button-register-open { width:100% !important; } }
 @media (prefers-reduced-motion:reduce) { .button-register-open,.button-register-compact { transition:none !important; } }
 html,body { cursor:url("./assets/winter-cursor.svg") 5 3,auto; }
 a,button,select,summary,label,[role="button"],input[type="submit"],input[type="button"],input[type="checkbox"],input[type="radio"] { cursor:url("./assets/winter-cursor.svg") 5 3,pointer; }
 input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea { cursor:text; }
-
-
-/* =========================================================
-   Winter refinement — structure, accessibility and cohesion
-   ========================================================= */
-
-/* Privacy: 08 is a distinct right-hand card, never nested in 07. */
-.privacy-grid {
-  display:grid !important;
-  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-  align-items:stretch;
-  gap:18px !important;
-  max-width:1120px;
-  margin-inline:auto;
-}
-.privacy-card { min-width:0; height:100%; }
-.privacy-card-desktop-only {
-  display:block !important;
-  grid-column:2;
-  align-self:start;
-  border-color:#a9cfe6 !important;
-  background:linear-gradient(145deg,#f7fcff 0%,#edf7fd 100%) !important;
-  box-shadow:0 12px 30px rgba(26,88,126,.09) !important;
-}
-.privacy-card-desktop-only > span {
-  color:#2d86b6 !important;
-  background:#dcedf8 !important;
-}
-html[data-palette="dark"] .privacy-card-desktop-only {
-  border-color:#3a6686 !important;
-  background:linear-gradient(145deg,#153653 0%,#102b43 100%) !important;
-  box-shadow:0 14px 34px rgba(0,0,0,.20) !important;
-}
-html[data-palette="dark"] .privacy-card-desktop-only > span {
-  color:#b8e5ff !important;
-  background:#234b68 !important;
-}
 @media(max-width:760px) {
-  .privacy-grid { grid-template-columns:minmax(0,1fr) !important; gap:12px !important; }
-  .privacy-card-desktop-only { display:none !important; }
 }
 
 /* Contact socials: keep the same button geometry as e-mail and align copy to the left edge. */
@@ -13288,7 +13147,6 @@ html[data-palette="dark"] .site-header .language-picker select {
 }
 html[data-palette="dark"] .site-meta-bar { position:sticky !important; top:0 !important; }
 html[data-palette="dark"] .section:not(.hero) { background-color:transparent; }
-html[data-palette="dark"] .privacy-card,
 html[data-palette="dark"] .step-card,
 html[data-palette="dark"] .activity-tile,
 html[data-palette="dark"] .rule-card,
@@ -14041,91 +13899,8 @@ html:not([data-theme="dark"]) .extended-countdown-shell .countdown-unit small {
   .steps-grid-six { grid-template-columns:1fr !important; }
   .steps-grid-six .step-card { min-height:0 !important; }
 }
-
-
-/* Privacy policy disclosures: complete text, expandable sections and cleaner text rhythm. */
-.privacy-grid {
-  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-  align-items:start !important;
-}
-.privacy-card {
-  display:block;
-  min-width:0;
-  height:auto !important;
-  overflow:hidden;
-  border:1px solid #dbe7ef;
-  border-radius:16px;
-  background:linear-gradient(150deg,#fff 0%,#f8fbfd 100%);
-  box-shadow:0 8px 22px rgba(20,54,80,.045);
-  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
-}
-.privacy-card:hover { transform:translateY(-2px); box-shadow:0 14px 32px rgba(20,54,80,.09); }
-.privacy-card > summary {
-  display:grid;
-  grid-template-columns:34px minmax(0,1fr) 28px;
-  align-items:center;
-  gap:12px;
-  min-height:82px;
-  padding:16px 18px;
-  cursor:pointer;
-  list-style:none;
-}
-.privacy-card > summary::-webkit-details-marker { display:none; }
-.privacy-card > summary > span:first-child {
-  display:grid;
-  width:32px;height:32px;
-  place-items:center;
-  border-radius:10px;
-  background:#e8f3fa;
-  color:#317ba5;
-  font:850 11px/1 Sora,Inter,sans-serif;
-}
-.privacy-card > summary h3 {
-  margin:0;
-  color:#173c59;
-  font:800 14px/1.45 Sora,Inter,sans-serif;
-}
-.privacy-toggle-icon {
-  display:grid;
-  width:26px;height:26px;
-  place-items:center;
-  border:1px solid #d4e4ef;
-  border-radius:50%;
-  color:#377ca4;
-  background:#f2f8fc;
-  font-size:18px;
-  line-height:1;
-  transition:transform .22s ease,background .22s ease;
-}
-.privacy-card[open] { border-color:#8dbbd7; box-shadow:0 14px 34px rgba(24,91,130,.11); }
-.privacy-card[open] .privacy-toggle-icon { transform:rotate(45deg); background:#e4f3fb; }
-.privacy-card-content {
-  padding:0 19px 20px 64px;
-  animation:privacy-reveal .32s ease both;
-}
-.privacy-card-content p {
-  margin:0 0 11px;
-  color:#52677a;
-  font-size:12px;
-  line-height:1.85;
-  text-align:justify;
-  text-justify:inter-word;
-  hyphens:auto;
-}
-.privacy-card-content p:last-child { margin-bottom:0; }
-.privacy-card-content a { color:#246d9b; text-underline-offset:3px; font-weight:750; }
-.privacy-note { max-width:1120px; margin:22px auto 0; line-height:1.85; text-align:justify; }
 @keyframes privacy-reveal { from { opacity:0; transform:translateY(-5px); } to { opacity:1; transform:translateY(0); } }
-html[data-palette="dark"] .privacy-card { background:linear-gradient(145deg,#153653,#102b43); border-color:#355873; }
-html[data-palette="dark"] .privacy-card > summary h3,
-html[data-palette="dark"] .privacy-card-content p,
-html[data-palette="dark"] .privacy-note { color:#d2e3ef !important; }
 @media(max-width:760px) {
-  .privacy-grid { grid-template-columns:minmax(0,1fr) !important; gap:11px !important; }
-  .privacy-card-desktop-only { display:block !important; grid-column:auto !important; }
-  .privacy-card > summary { min-height:74px; padding:14px 13px; grid-template-columns:31px minmax(0,1fr) 26px; gap:9px; }
-  .privacy-card-content { padding:0 14px 17px 53px; }
-  .privacy-card-content p { font-size:12px; line-height:1.8; }
 }
 
 
@@ -14318,7 +14093,6 @@ html[data-theme="dark"] .activity-tile,
 html[data-theme="dark"] .award-card,
 html[data-theme="dark"] .contact-form-card,
 html[data-theme="dark"] .contact-card,
-html[data-theme="dark"] .privacy-card,
 html[data-theme="dark"] .faq-item,
 html[data-theme="dark"] .date-row.featured {
   background-color:#14243a;
@@ -14350,7 +14124,6 @@ html[data-theme="dark"] .site-meta-bar { background:#101f34; border-color:#263b5
 html[data-theme="dark"] .site-meta-bar strong,
 html[data-theme="dark"] .site-meta-bar time,
 html[data-theme="dark"] .site-meta-bar span { color:#e3edf8; }
-html[data-theme="dark"] .privacy-card summary,
 html[data-theme="dark"] .faq-item summary { color:#e8eef6; }
 html[data-theme="dark"] .hero-challenge-controls { color:#e8eef6; }
 
@@ -14426,7 +14199,6 @@ html[data-theme="dark"] .dates-section,
 html[data-theme="dark"] .contact-section,
 html[data-theme="dark"] .awards-section,
 html[data-theme="dark"] .register-section,
-html[data-theme="dark"] .privacy-section,
 html[data-theme="dark"] .event-results-section,
 html[data-theme="dark"] .public-participants-section {
   background-color:transparent !important;
@@ -14591,7 +14363,7 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
   }
   .hero-content { padding-inline:0 !important; }
   .hero-copy, .hero-challenge-carousel, .hero-event-card { min-width:0 !important; }
-  .hero-lead, .section-heading p, .privacy-card-content p,
+  .hero-lead, .section-heading p,
   .faq-item p, .contact-copy p { overflow-wrap:anywhere; }
   .challenge-glow-card .challenge-card-head { gap:8px; }
   .challenge-glow-card .challenge-card-brand { min-width:0; overflow-wrap:anywhere; }
@@ -14632,7 +14404,7 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
   }
   .public-participants-table-wrap { max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
   .registration-card, .activity-submit-card, .contact-form-card,
-  .register-panel, .privacy-card, .faq-item { min-width:0; }
+  .register-panel, .faq-item { min-width:0; }
   .registration-field, .contact-field, .activity-submit-field { min-width:0; }
   .registration-field input, .registration-field select, .registration-field textarea,
   .contact-field input, .contact-field select, .contact-field textarea { box-sizing:border-box; max-width:100%; }
@@ -15489,8 +15261,7 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
   main section:not(.hero) .activity-tile strong,
   main section:not(.hero) .step-card h3,
   main section:not(.hero) .rule-card h3,
-  main section:not(.hero) .rules-group-heading h3,
-  main section:not(.hero) .privacy-card summary h3 {
+  main section:not(.hero) .rules-group-heading h3{
     font-weight: 700 !important;
   }
 
@@ -15540,11 +15311,6 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
   .contact-form-card .contact-form-top > span {
     position: absolute;
     right: 0;
-  }
-
-  /* Move the privacy section slightly higher on mobile. */
-  .privacy-section {
-    padding-top: 42px !important;
   }
 
   /* Remove the decorative winter illustration above the footer links. */
@@ -16013,9 +15779,6 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
   margin-top:-22px !important;
 }
 @media (max-width:760px) {
-  .privacy-section {
-    padding-top:28px !important;
-  }
   #provjera-statusa.participant-panel {
     margin-top:-30px !important;
   }
@@ -16076,7 +15839,6 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
 
 /* Mobile spacing and navigation polish — 1 Dec 2026. */
 @media (max-width:760px) {
-  .privacy-section { padding-top:18px !important; }
   .event-results-section { padding-top:48px !important; }
   .faq-section { padding-top:54px !important; }
 
