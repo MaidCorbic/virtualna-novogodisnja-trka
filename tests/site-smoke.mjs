@@ -192,7 +192,7 @@ async function inspect(label, contextOptions) {
     faqAnswerFontSize: (() => { const el = document.querySelector("#pitanja .faq-item > p"); return el ? parseFloat(getComputedStyle(el).fontSize) : 0; })(),
     faqBoldSubparts: [...document.querySelectorAll("#pitanja .faq-item > p strong")].length,
     floatingSocialLinks: [...document.querySelectorAll(".a11y-social-links > a")].map(a => ({href:a.href,label:(a.innerText||"").trim(),target:a.target,rel:a.rel,rect:(() => { const r=a.getBoundingClientRect(); return {left:r.left,right:r.right,width:r.width,height:r.height}; })()})),
-    floatingSocialsAligned: (() => { const links=[...document.querySelectorAll(".a11y-social-links > a")]; const summary=document.querySelector(".a11y-widget summary"); if(links.length!==2||!summary)return false; const sr=summary.getBoundingClientRect(); return links.every(a=>{const r=a.getBoundingClientRect();return r.width>0&&r.height>=44&&Math.abs(r.right-sr.right)<=1&&r.left>=-1&&r.right<=window.innerWidth+1;}); })(),
+    floatingSocialsAligned: (() => { const links=[...document.querySelectorAll(".a11y-social-links > a")]; const summary=document.querySelector(".a11y-widget summary"); const sr=summary?.getBoundingClientRect(); const wr=document.querySelector(".a11y-widget")?.getBoundingClientRect(); const items=links.map(a=>{const r=a.getBoundingClientRect(),st=getComputedStyle(a);return {left:r.left,right:r.right,width:r.width,height:r.height,display:st.display,position:st.position};}); return {ok:links.length===2&&!!sr&&links.every(a=>{const r=a.getBoundingClientRect();return r.width>0&&r.height>=44&&Math.abs(r.right-sr.right)<=1&&r.left>=-1&&r.right<=window.innerWidth+1;}),viewport:window.innerWidth,summary:sr?{left:sr.left,right:sr.right,width:sr.width,height:sr.height}:null,widget:wr?{left:wr.left,right:wr.right,width:wr.width,height:wr.height}:null,links:items}; })(),
     privacyStylesheetLinked: !!document.querySelector('link[href*="privacy-policy.css"]'),
     privacyOverviewCards: document.querySelectorAll("#privatnost .privacy-overview-card").length,
     privacyBodyFontSize: (() => { const el=document.querySelector("#privatnost .privacy-card-content p"); return el?parseFloat(getComputedStyle(el).fontSize):0; })(),
@@ -248,7 +248,7 @@ async function inspect(label, contextOptions) {
   assert.ok(metrics.faqBoldSubparts >= 20, `${label}: FAQ answer key points are emphasized`);
   assert.equal(metrics.floatingSocialLinks.length, 2, `${label}: Facebook and Instagram shortcuts are present`);
   assert.deepEqual(metrics.floatingSocialLinks.map(x=>x.href), ["https://www.facebook.com/xcelenge","https://www.instagram.com/itsmakisha"], `${label}: social shortcuts open the existing organiser profiles`);
-  assert.ok(metrics.floatingSocialsAligned, `${label}: social shortcuts match the accessibility launcher and fit the viewport`);
+  assert.equal(metrics.floatingSocialsAligned.ok, true, `${label}: social shortcuts match the accessibility launcher and fit the viewport: ${JSON.stringify(metrics.floatingSocialsAligned)}`);
   assert.equal(metrics.privacyStylesheetLinked, true, `${label}: dedicated privacy stylesheet is linked`);
   assert.equal(metrics.privacyOverviewCards, 3, `${label}: privacy overview is present`);
   assert.ok(metrics.privacyBodyFontSize >= (windowWidthForLabel(label) <= 760 ? 14 : 14.5), `${label}: privacy text is readable`);
