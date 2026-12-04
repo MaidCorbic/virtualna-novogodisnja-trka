@@ -82,12 +82,14 @@ async function inspect(label, contextOptions) {
         bodyAnimation: bodyAnimation?.animationName || "",
         headAnimations: head ? [...head.getAnimations()].map(animation => animation.animationName) : [],
         hasCrouch: bodyFrames.some(frame => (frame.transform || "").includes("-17deg")),
-        picksUpPackages: carryFrames.some(frame => frame.offset > .5 && Number(frame.opacity) > .9),
-        packagesOnGround: groundFrames.some(frame => frame.offset > .38 && frame.offset < .53 && Number(frame.opacity) > .9)
+        picksUpPackages: carryFrames.some(frame => frame.offset > .5 && Number(frame.opacity) > .9 && (frame.transform || "").includes("scale(1)")),
+        packagesOnGround: groundFrames.some(frame => frame.offset > .38 && frame.offset < .53 && Number(frame.opacity) > .9),
+        packagesDropAndLift: carryFrames.some(frame => (frame.transform || "").includes("translateY(6px)"))
+          && groundFrames.some(frame => (frame.transform || "").includes("translateY(1px)"))
       };
     });
     assert.ok(pickup.bodyAnimation === "santa-bob" && pickup.headAnimations.includes("santa-head-tilt")
-      && pickup.hasCrouch && pickup.picksUpPackages && pickup.packagesOnGround,
+      && pickup.hasCrouch && pickup.picksUpPackages && pickup.packagesOnGround && pickup.packagesDropAndLift,
       `mobile-iphone: Santa must crouch, set packages down, pick them up and return carrying them: ${JSON.stringify(pickup)}`);
   }
   if (label.startsWith("mobile")) {
