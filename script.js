@@ -347,9 +347,15 @@
       flake.style.width = size.toFixed(1) + "px";
       flake.style.height = size.toFixed(1) + "px";
       flake.style.opacity = String(soft ? .14 + Math.random() * .18 : crystal ? .34 + Math.random() * .22 : .2 + Math.random() * .36);
-      flake.style.setProperty("--drift", (Math.random() * 56 - 28).toFixed(1) + "px");
+      const drift = Math.random() * 56 - 28;
+      const rotation = Math.random() * 150 - 75;
+      flake.style.setProperty("--drift", drift.toFixed(1) + "px");
+      flake.style.setProperty("--drift-mid", (drift * .28).toFixed(1) + "px");
+      flake.style.setProperty("--drift-back", (drift * -.18).toFixed(1) + "px");
       flake.style.setProperty("--snow-duration", (15 + Math.random() * 15).toFixed(1) + "s");
-      flake.style.setProperty("--snow-rotation", (Math.random() * 150 - 75).toFixed(1) + "deg");
+      flake.style.setProperty("--snow-rotation", rotation.toFixed(1) + "deg");
+      flake.style.setProperty("--rotation-mid", (rotation * .28).toFixed(1) + "deg");
+      flake.style.setProperty("--rotation-end", (rotation * .72).toFixed(1) + "deg");
       flake.style.animationDelay = (-Math.random() * 30).toFixed(1) + "s";
       fragment.appendChild(flake);
     }
