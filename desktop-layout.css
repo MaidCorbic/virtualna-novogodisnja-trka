@@ -2055,3 +2055,29 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
   max-width:none!important;
   margin:0!important;
 }
+
+/* Participant workflow: keep one clear entry point in the compact desktop header. */
+@media (min-width: 1280px) {
+  .site-header #glavna-navigacija .nav-group-participant > a.nav-workflow-register {
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    min-height:38px !important;
+    padding:8px clamp(9px,.8vw,13px) !important;
+    border:1px solid #245779 !important;
+    border-radius:10px !important;
+    background:linear-gradient(135deg,#1c567c,#123b5c) !important;
+    color:#fff !important;
+    font-size:clamp(10px,.82vw,12px) !important;
+    font-weight:850 !important;
+    line-height:1.15 !important;
+    white-space:nowrap !important;
+    text-decoration:none !important;
+    box-shadow:0 5px 14px rgba(15,54,82,.16) !important;
+  }
+  html[data-theme="dark"] .site-header #glavna-navigacija .nav-group-participant > a.nav-workflow-register {
+    border-color:#477a9b !important;
+    background:linear-gradient(135deg,#28658b,#194765) !important;
+    color:#fff !important;
+  }
+}
