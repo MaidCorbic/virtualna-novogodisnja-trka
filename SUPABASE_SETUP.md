@@ -135,3 +135,10 @@ Trenutno nema direktnog OAuth povezivanja sa Stravom ili Google Fit-om. Učesnic
 Migracija `202611300004_public_leaderboard.sql` dodaje RPC `get_public_leaderboard()`. Funkcija javno vraća isključivo učesnički kod, državu i zbir odobrenih kilometara za odobrene učesnike. Ne vraća ime, e-mail, grad, dokaz aktivnosti, napomene niti interne ID-jeve. Redoslijed je po ukupnim kilometrima opadajuće, a kod učesnika služi kao stabilan kriterij za izjednačenja. Funkcija je namjerno dostupna anon korisnicima; execute privilegije su ograničene na anon i authenticated, a PUBLIC nema direktan grant.
 
 Migracija `202611300005_lock_down_registration_rpcs.sql` dodatno ograničava `register_participant` i obje rate-limit RPC funkcije na `service_role`. Time se sprječava direktno pozivanje privilegovanih registracijskih funkcija preko javnog Data API-ja i zaobilaženje Edge Function provjera.
+
+
+## Pilot feedback survey
+
+The public pilot survey is stored in `public.pilot_feedback`. It contains four ratings (1–5), an optional improvement note (up to 200 characters), a survey version, and a server timestamp. It does not store participant names or email addresses. The table has RLS enabled and is not readable by public users; submissions are accepted only through the `submit-pilot-feedback` Edge Function. A separate, restricted table stores keyed IP hashes for rate limiting (up to three submissions per network per hour); raw IP addresses are not saved.
+
+Deploy `supabase/functions/submit-pilot-feedback/index.ts` as `submit-pilot-feedback` with `verify_jwt = false`. Its server environment uses the existing `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` secrets. Never copy the service-role key to the frontend.
