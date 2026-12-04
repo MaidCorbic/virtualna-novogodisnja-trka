@@ -1,10 +1,13 @@
 /* Public UI finishing pass: section dividers, floating social controls and responsive leaderboard. */
 
 /* Remove the seasonal snowflake divider from every section and viewport. */
-.winter-section-end,
-.winter-section-end::before,
-.winter-section-end::after,
-.site-footer .footer-winter-snowline {
+html body #glavni-sadrzaj .winter-section-end,
+html body #glavni-sadrzaj .winter-section-end::before,
+html body #glavni-sadrzaj .winter-section-end::after,
+html body .site-footer .winter-section-end,
+html body .site-footer .winter-section-end::before,
+html body .site-footer .winter-section-end::after,
+html body .site-footer .footer-winter-snowline {
   display:none!important;
   content:none!important;
   width:0!important;
@@ -13,8 +16,8 @@
   padding:0!important;
   background:none!important;
 }
-#kontakt::before,
-#kontakt::after {
+html body #kontakt.contact-section::before,
+html body #kontakt.contact-section::after {
   display:none!important;
   content:none!important;
   background:none!important;
