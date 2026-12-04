@@ -23,7 +23,7 @@ if (form) {
     document.querySelector("#activity-submit-closed")?.setAttribute("hidden", "");
     message.textContent = t("Obrazac podržava više uzastopnih prijava. Nakon svake uspješne dostave možeš poslati sljedeću aktivnost.");
   } else {
-    message.textContent = t("Dostava aktivnosti otvara se 15.12.2026. i traje do 15.01.2027. Obrazac će se aktivirati automatski.");
+    message.textContent = "";
   }
 
   form.addEventListener("submit", async (event) => {
