@@ -305,7 +305,7 @@ async function inspect(label, contextOptions) {
   assert.ok(metrics.faqBoldSubparts >= 20, `${label}: FAQ answer key points are emphasized`);
   assert.equal(metrics.headerSocialLinks.length, 2, `${label}: Facebook and Instagram links are present in the mobile header`);
   assert.deepEqual(metrics.headerSocialLinks.map(x=>x.href), ["https://www.facebook.com/xcelenge","https://www.instagram.com/itsmakisha"], `${label}: header social links open the organiser profiles`);
-  assert.ok(metrics.headerSocialLinks.every(x=>x.label&&x.width>0?true:label.startsWith("desktop")), `${label}: header social links retain accessible labels`);
+  assert.ok(metrics.headerSocialLinks.every(x=>x.label && x.rect.width>0 && x.rect.height>0), `${label}: header social links retain accessible labels and visible hit areas: ${JSON.stringify(metrics.headerSocialLinks)}`);
   assert.equal(metrics.supportDatesCssLinked, true, `${label}: new issue support and dates stylesheet is loaded`);
   assert.ok(metrics.issueReportPresent && metrics.issueReportCentered && metrics.issueReportCardFits, `${label}: issue report and its form are centered and fit their card`);
   assert.equal(metrics.issueReportColumnCount, windowWidthForLabel(label) > 980 ? 2 : 1, `${label}: issue report uses a balanced desktop or stacked mobile layout`);
