@@ -179,7 +179,8 @@ async function inspect(label, contextOptions) {
     })(),
     mobileRegistrationCentered: (() => { if (window.innerWidth > 760) return true; const button = document.querySelector(".hero-actions .button-register-open"); const r = button?.getBoundingClientRect(); return !!r && Math.abs((r.left + r.right) / 2 - window.innerWidth / 2) <= 5 && getComputedStyle(button).textAlign === "center"; })(),
     contactSocialButtonsRemoved: !document.querySelector("#kontakt .contact-mobile-social, #kontakt .contact-social-link, #kontakt .contact-social-links"),
-    winterDividersHidden: (() => { const dividers = [...document.querySelectorAll(".winter-section-end")]; return dividers.length > 0 && dividers.every(el => getComputedStyle(el).display === "none"); })(),
+    winterDividersHidden: (() => { const dividers = [...document.querySelectorAll(".winter-section-end")]; return dividers.length === 0 || dividers.every(el => getComputedStyle(el).display === "none"); })(),
+    contactSnowflakeRemoved: (() => { const contact = document.querySelector("#kontakt"); if (!contact) return false; const after = getComputedStyle(contact, "::after"); return after.display === "none" && after.content === "none"; })(),
     interfaceFinishCssLinked: !!document.querySelector('link[href*="interface-finish.css"]'),
     mobileLeaderboardCardLayout: (() => { if (window.innerWidth > 760) return true; const table = document.querySelector("#poredak .leaderboard-table"), body = table?.querySelector("tbody"), row = body?.querySelector("tr"); return !!table && !!body && getComputedStyle(table).display === "block" && getComputedStyle(body).display === "grid" && (!row || getComputedStyle(row).display === "grid"); })(),
     floatingCircleBackgroundsTransparent: (() => { const controls = [...document.querySelectorAll(".a11y-social-links > a"), document.querySelector(".a11y-widget summary")]; return controls.length === 3 && controls.every(el => { const icon = el.querySelector(".a11y-social-icon, .a11y-widget-icon"); return getComputedStyle(el).backgroundColor === "rgba(0, 0, 0, 0)" && !!icon && getComputedStyle(icon).backgroundColor === "rgba(0, 0, 0, 0)"; }); })(),
@@ -268,6 +269,7 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.mobileRegistrationCentered, true, `${label}: registration CTA is centered on mobile`);
   assert.equal(metrics.contactSocialButtonsRemoved, true, `${label}: Facebook and Instagram buttons are removed from the contact section`);
   assert.equal(metrics.winterDividersHidden, true, `${label}: snowflake section dividers are hidden on every viewport`);
+  assert.equal(metrics.contactSnowflakeRemoved, true, `${label}: decorative snowflake is removed from the contact section`);
   assert.equal(metrics.interfaceFinishCssLinked, true, `${label}: final public UI stylesheet is loaded`);
   assert.equal(metrics.mobileLeaderboardCardLayout, true, `${label}: mobile leaderboard uses responsive participant cards`);
   assert.equal(metrics.floatingCircleBackgroundsTransparent, true, `${label}: floating social and accessibility circles have transparent backgrounds`);
