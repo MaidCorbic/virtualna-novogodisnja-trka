@@ -3251,3 +3251,41 @@ input, textarea, select, option,
 #poredak .leaderboard-table td {
   vertical-align: middle !important;
 }
+
+
+/* Mobile-only Facebook and Instagram links in the contact section. */
+.contact-mobile-social { display:none !important; }
+@media (max-width:760px) {
+  .contact-mobile-social {
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:10px !important;
+    width:100% !important;
+    margin:18px 0 0 !important;
+  }
+  .contact-mobile-social .contact-social-link {
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    flex:1 1 130px !important;
+    min-height:42px !important;
+    box-sizing:border-box !important;
+    padding:10px 15px !important;
+    border:1px solid rgba(196,164,105,.48) !important;
+    border-radius:10px !important;
+    background:rgba(196,164,105,.10) !important;
+    color:inherit !important;
+    font:800 12px/1.3 inherit !important;
+    text-align:center !important;
+    text-decoration:none !important;
+    transition:background .18s ease,border-color .18s ease,transform .18s ease !important;
+  }
+  .contact-mobile-social .contact-social-link:hover,
+  .contact-mobile-social .contact-social-link:focus-visible {
+    border-color:#c6a66d !important;
+    background:rgba(196,164,105,.18) !important;
+    outline-offset:3px !important;
+  }
+}
