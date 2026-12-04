@@ -1020,3 +1020,55 @@ html[data-theme="dark"] #pitanja .faq-topic .faq-item > p {
   #ucesce .steps-grid-six .step-card:hover,
   #aktivnosti .activity-tile-premium:hover { transform: none !important; }
 }
+
+
+/* FAQ readability pass — same answer hierarchy on desktop and touch screens. */
+#pitanja .faq-topic-heading > p { font-size: 13.5px; line-height: 1.65; }
+#pitanja .faq-item > summary {
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+  font-weight: 800 !important;
+}
+#pitanja .faq-item > p {
+  margin: 0;
+  padding: 0 22px 18px !important;
+  color: #536b80 !important;
+  font-size: 15.5px !important;
+  font-weight: 450;
+  line-height: 1.78 !important;
+  overflow-wrap: anywhere;
+}
+#pitanja .faq-item > p + p { padding-top: 0 !important; }
+#pitanja .faq-item > p strong {
+  color: #1d4d70 !important;
+  font-weight: 850 !important;
+}
+#pitanja .faq-item > p a {
+  color: #176c9d !important;
+  font-weight: 850 !important;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+html[data-theme="dark"] #pitanja .faq-item > p,
+html[data-palette="dark"] #pitanja .faq-item > p { color: #c5d3df !important; }
+html[data-theme="dark"] #pitanja .faq-item > p strong,
+html[data-palette="dark"] #pitanja .faq-item > p strong { color: #f0d49a !important; }
+html[data-theme="dark"] #pitanja .faq-item > p a,
+html[data-palette="dark"] #pitanja .faq-item > p a { color: #9ad2ef !important; }
+@media (max-width: 760px) {
+  #pitanja .faq-topic-heading > p { font-size: 13px; }
+  #pitanja .faq-item > summary { font-size: 15.5px !important; }
+  #pitanja .faq-item > p {
+    padding: 0 16px 17px !important;
+    font-size: 14.5px !important;
+    line-height: 1.78 !important;
+  }
+}
+@media (max-width: 360px) {
+  #pitanja .faq-item > summary { font-size: 14.5px !important; }
+  #pitanja .faq-item > p { padding-inline: 14px !important; font-size: 14px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pitanja .faq-item { transition: none !important; }
+}
