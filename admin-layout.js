@@ -108,7 +108,7 @@
       const oldBadge = link.querySelector("span");
       if (oldBadge) oldBadge.classList.add("admin-nav-count");
       const textNodes = [...link.childNodes].filter(node => node.nodeType === Node.TEXT_NODE);
-      const currentLabel = textNodes.map(node => node.textContent).join(" ").replace(/\\s+/g, " ").trim();
+      const currentLabel = textNodes.map(node => node.textContent).join(" ").replace(/\s+/g, " ").trim();
       let labelNode = link.querySelector(".admin-nav-label");
       if (!labelNode) {
         labelNode = create("span", "admin-nav-label", currentLabel || label);
