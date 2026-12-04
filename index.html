@@ -70,7 +70,7 @@
   <link rel="stylesheet" href="./community-layout.css?v=20261204-02">
   <link rel="stylesheet" href="./support-dates.css?v=20261204-02">
   <link rel="stylesheet" href="./support-redesign.css?v=20261204-04">
-  <link rel="stylesheet" href="./interface-finish.css?v=20261204-25">
+  <link rel="stylesheet" href="./interface-finish.css?v=20261204-26">
 </head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -1165,6 +1165,9 @@
       <button class="race-radio__play" id="race-radio-play" type="button" aria-label="Pokreni radio" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="race-radio__play-glyph" d="m8 5 11 7-11 7z"/><path class="race-radio__pause-glyph" d="M7 5h4v14H7zM15 5h4v14h-4z"/></svg>
       </button>
+      <button class="race-radio__minimize" id="race-radio-minimize" type="button" aria-label="Minimiziraj radio" title="Minimiziraj radio">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg>
+      </button>
       <button class="race-radio__expand" id="race-radio-expand" type="button" aria-label="Otvori kontrole radija" aria-expanded="false" aria-controls="race-radio-details" title="Otvori kontrole radija">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
       </button>
@@ -1174,6 +1177,11 @@
         <a class="race-radio__external-link" href="https://coolradio.rs/player/" target="_blank" rel="noopener noreferrer">Otvori Cool FM player</a>
       </div>
     </div>
+      <button class="race-radio__restore" id="race-radio-restore" type="button" aria-label="Vrati radio player" title="Vrati radio player">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10a8 8 0 0 1 16 0M7 13a5 5 0 0 1 10 0M10 16a2 2 0 0 1 4 0"/><path d="M12 19v2"/></svg>
+        <span>RADIO</span>
+        <i class="race-radio__restore-indicator" aria-hidden="true"></i>
+      </button>
   </section>
 
   <button class="back-to-top" id="back-to-top" type="button" aria-label="Vrati se na vrh stranice" title="Vrati se na vrh stranice">
@@ -1231,7 +1239,7 @@
   <script src="./hero-typewriter.js?v=20261204-02" defer></script>
   <script src="./new-year-progress.js?v=20261129-03" defer></script>
   <script src="./new-year-countdown.js?v=20261130-01" defer></script>
-  <script src="./radio-player.js?v=20261204-02" defer></script>
+  <script src="./radio-player.js?v=20261204-03" defer></script>
   <script src="./share-event.js?v=20261204-01" defer></script>
   <script src="./theme-ui.js?v=20261201-01" defer></script>
   <script type="module">
