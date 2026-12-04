@@ -2930,3 +2930,77 @@ html.a11y-flat-display :where(*, *::before, *::after) {
     text-align: center !important;
   }
 }
+
+
+/* Prevent copying public page text; keep form entry and explicitly copyable data usable. */
+html, body, body * {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none;
+}
+input, textarea, select, option,
+[contenteditable="true"], [contenteditable=""],
+.allow-copy, .allow-copy * {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default;
+}
+
+/* Compact hamburger actions with identical typography across links and controls. */
+@media (max-width: 1279px) {
+  #glavna-navigacija .nav-mobile-group > a,
+  #glavna-navigacija .nav-group-settings > .nav-tools > button,
+  #glavna-navigacija .nav-group-settings > .nav-tools .language-picker select,
+  #glavna-navigacija .nav-group-settings > .nav-admin {
+    min-height: 34px !important;
+    height: auto !important;
+    padding: 7px 9px !important;
+    font-family: inherit !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    font-style: normal !important;
+    letter-spacing: 0 !important;
+    line-height: 1.25 !important;
+    text-transform: none !important;
+    font-variant: normal !important;
+    box-sizing: border-box !important;
+  }
+  #glavna-navigacija .nav-mobile-group > a,
+  #glavna-navigacija .nav-group-settings > .nav-tools > button,
+  #glavna-navigacija .nav-group-settings > .nav-admin {
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  #glavna-navigacija .nav-group-settings > .nav-tools {
+    gap: 5px !important;
+  }
+}
+
+/* Keep the typewriter readable and animated within narrow mobile hero widths. */
+@media (max-width: 760px) {
+  .hero-copy {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  .hero-lead.hero-typewriter {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 6.2em !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+  }
+  .hero-typewriter-text {
+    display: inline !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+  }
+  .hero-typewriter-caret {
+    display: inline-block !important;
+    vertical-align: -0.12em !important;
+  }
+}
