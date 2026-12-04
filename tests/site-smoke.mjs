@@ -187,7 +187,7 @@ async function inspect(label, contextOptions) {
     activityIcons: document.querySelectorAll("#aktivnosti .activity-grid-premium .activity-symbol, #aktivnosti .activity-grid-premium svg").length,
     faqTopics: document.querySelectorAll("#pitanja .faq-topic-grid > .faq-topic").length,
     faqQuestions: document.querySelectorAll("#pitanja .faq-topic .faq-item").length,
-    faqTopicColumns: (() => { const grid = document.querySelector("#pitanja .faq-topic-grid"); return grid ? getComputedStyle(grid).gridTemplateColumns.split(/\\s+/).length : 0; })(),
+    faqTopicColumns: (() => { const grid = document.querySelector("#pitanja .faq-topic-grid"); return grid ? getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length : 0; })(),
     faqTopicsFit: [...document.querySelectorAll("#pitanja .faq-topic")].every(card => { const r = card.getBoundingClientRect(); return r.width > 0 && r.left >= -1 && r.right <= window.innerWidth + 1; }),
     activityContentSafe: [...document.querySelectorAll("#aktivnosti .activity-tile-premium")].every(card => {
       const box = card.getBoundingClientRect(), title = card.querySelector("strong")?.getBoundingClientRect(), desc = card.querySelector("small")?.getBoundingClientRect();
