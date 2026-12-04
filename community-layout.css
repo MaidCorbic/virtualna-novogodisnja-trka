@@ -889,3 +889,44 @@ html[data-palette="dark"] #volonteri .community-form-status.is-success {
   #rezultati .medal-action-card .button-medal:hover,
   #volonteri .community-volunteer-form .community-submit:hover { transform: none !important; }
 }
+
+
+/* Social shortcuts flow inside one shared fixed stack.
+   This avoids viewport-dependent offsets between the social buttons and the a11y launcher. */
+.a11y-widget {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  justify-items: stretch !important;
+  width: 184px !important;
+}
+.a11y-widget .a11y-social-links {
+  position: static !important;
+  inset: auto !important;
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  justify-items: stretch !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+}
+.a11y-widget .a11y-social-links > .a11y-social-link {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+.a11y-widget details { width: 100% !important; min-width: 0 !important; }
+.a11y-widget details > summary {
+  width: 100% !important;
+  min-width: 0 !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 640px) {
+  .a11y-widget { width: 174px !important; }
+  .a11y-widget .a11y-social-links { gap: 7px !important; margin-bottom: 9px !important; }
+}
+@media (max-width: 360px) {
+  .a11y-widget { width: 162px !important; }
+}
