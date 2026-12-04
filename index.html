@@ -61,7 +61,7 @@
   <link rel="stylesheet" href="./mobile-menu.css?v=20261202-06">
   <link rel="stylesheet" href="./desktop-layout.css?v=20261202-15">
   <link rel="stylesheet" href="./homepage-enhancements.css?v=20261203-10">
-  <link rel="stylesheet" href="./site-polish.css?v=20261204-39">
+  <link rel="stylesheet" href="./site-polish.css?v=20261204-40">
   <link rel="stylesheet" href="./awards-podiums.css?v=20261203-03">
 </head>
 <body>
@@ -109,7 +109,6 @@
           <a href="#aktivnosti">Aktivnosti</a>
           <a href="#pravila">Pravila</a>
           <a href="#poredak">Poredak i rezultati</a>
-          <a href="#mapa-uspjeha">Mapa uspjeha</a>
           <a href="#zid-finishera">Zid finishera</a>
           <a href="#dnevni-izazovi">Dnevni izazovi</a>
           <a href="#volonteri">Volonteri</a>
@@ -978,7 +977,7 @@
       { selector: "#rezultati", sources: ["./event-extras.js?v=20261204-06"] },
       { selector: "[data-community-goal]", sources: ["./community-goal.js?v=20261203-04"] },
       { selector: "#volonteri", sources: ["./community-features.js?v=20261203-03"] },
-      { selector: "#mapa-uspjeha, #zid-finishera", sources: ["./public-community.js?v=20261203-06"] }
+      { selector: "#zid-finishera", sources: ["./public-community.js?v=20261203-06"] }
     ];
     const started = new Set();
     const loadJob = (job) => {
