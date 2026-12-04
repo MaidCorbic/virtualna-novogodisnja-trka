@@ -23,33 +23,17 @@
     window.setTimeout(() => document.body.classList.remove("history-returning"), 700);
   });
 
-  // Panonika hero carousel: autoplay, manual navigation, pause, keyboard and swipe.
+  // Panonika hero carousel: automatic rotation, dot navigation and swipe.
   const carousel = document.querySelector("#hero-carousel");
   if (carousel) {
     const slides = Array.from(carousel.querySelectorAll(".hero-carousel-slide"));
     const dots = Array.from(document.querySelectorAll("[data-carousel-dot]"));
-    const previousButton = carousel.parentElement.querySelector("[data-carousel-prev]");
-    const nextButton = carousel.parentElement.querySelector("[data-carousel-next]");
-    const toggleButton = carousel.parentElement.querySelector("[data-carousel-toggle]");
-    const controls = carousel.parentElement.querySelector(".hero-carousel-controls");
     const title = document.querySelector("#hero-slide-title");
     const credit = document.querySelector("#hero-photo-credit");
+    const reducedMotionStopsAutoplay = prefersReducedMotion && !window.matchMedia("(max-width: 760px)").matches;
     let activeIndex = 0;
-    let userPaused = prefersReducedMotion && !window.matchMedia("(max-width: 760px)").matches;
-    let interactionPaused = false;
     let autoplayTimer = null;
     let touchStartX = null;
-
-    const updatePauseButton = () => {
-      if (!toggleButton) return;
-      const paused = userPaused;
-      toggleButton.setAttribute("aria-pressed", String(paused));
-      const lang = document.documentElement.lang || "bs";
-      const labels = lang === "en" ? ["Resume automatic slideshow", "Pause automatic slideshow"] : lang === "de" ? ["Automatischen Wechsel fortsetzen", "Automatischen Wechsel pausieren"] : ["Nastavi automatsku promjenu", "Pauziraj automatsku promjenu"];
-      toggleButton.setAttribute("aria-label", paused ? labels[0] : labels[1]);
-      const symbol = toggleButton.querySelector("span");
-      if (symbol) symbol.textContent = paused ? "▶" : "Ⅱ";
-    };
 
     const stopAutoplay = () => {
       if (autoplayTimer) window.clearTimeout(autoplayTimer);
@@ -58,11 +42,11 @@
 
     const scheduleAutoplay = () => {
       stopAutoplay();
-      if (userPaused || interactionPaused || document.hidden || slides.length < 2) return;
+      if (reducedMotionStopsAutoplay || document.hidden || slides.length < 2) return;
       autoplayTimer = window.setTimeout(() => {
         showSlide(activeIndex + 1);
         scheduleAutoplay();
-      }, window.matchMedia("(max-width: 760px)").matches ? 10000 : 10000);
+      }, 10000);
     };
 
     const showSlide = (requestedIndex) => {
@@ -110,8 +94,6 @@
       scheduleAutoplay();
     };
 
-    if (previousButton) previousButton.addEventListener("click", () => goTo(activeIndex - 1));
-    if (nextButton) nextButton.addEventListener("click", () => goTo(activeIndex + 1));
     dots.forEach((dot) => {
       dot.addEventListener("click", () => {
         const nextIndex = Number(dot.dataset.carouselDot);
@@ -119,43 +101,6 @@
       });
     });
 
-    if (toggleButton) {
-      toggleButton.addEventListener("click", () => {
-        userPaused = !userPaused;
-        updatePauseButton();
-        scheduleAutoplay();
-      });
-    }
-
-    carousel.addEventListener("mouseenter", () => {
-      interactionPaused = true;
-      stopAutoplay();
-    });
-    carousel.addEventListener("mouseleave", () => {
-      interactionPaused = false;
-      scheduleAutoplay();
-    });
-    const pauseForInteraction = () => {
-      interactionPaused = true;
-      stopAutoplay();
-    };
-    const resumeAfterInteraction = () => {
-      interactionPaused = false;
-      scheduleAutoplay();
-    };
-
-    carousel.addEventListener("focusin", pauseForInteraction);
-    carousel.addEventListener("focusout", (event) => {
-      if (!carousel.contains(event.relatedTarget)) resumeAfterInteraction();
-    });
-    if (controls) {
-      controls.addEventListener("mouseenter", pauseForInteraction);
-      controls.addEventListener("mouseleave", resumeAfterInteraction);
-      controls.addEventListener("focusin", pauseForInteraction);
-      controls.addEventListener("focusout", (event) => {
-        if (!controls.contains(event.relatedTarget)) resumeAfterInteraction();
-      });
-    }
     carousel.addEventListener("touchstart", (event) => {
       touchStartX = event.changedTouches[0].clientX;
     }, { passive: true });
@@ -172,7 +117,6 @@
     });
 
     window.addEventListener("race-language-change", () => showSlide(activeIndex));
-    updatePauseButton();
     showSlide(0);
     scheduleAutoplay();
   }
