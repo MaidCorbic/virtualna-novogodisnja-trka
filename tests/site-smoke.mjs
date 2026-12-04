@@ -96,6 +96,21 @@ async function inspect(label, contextOptions) {
     leaderboardPresent: !!document.querySelector("#poredak .leaderboard-table"),
     leaderboardColumns: document.querySelectorAll("#poredak .leaderboard-table thead th").length,
     leaderboardSortPresent: !!document.querySelector("#leaderboard-sort"),
+    leaderboardCentered: (() => { const el=document.querySelector("#poredak"); if(!el)return false; const r=el.getBoundingClientRect(); return r.width>0&&Math.abs((r.left+r.right)/2-window.innerWidth/2)<=6&&r.left>=-1&&r.right<=window.innerWidth+1; })(),
+    leaderboardContentCentered: (() => { const el=document.querySelector("#poredak .leaderboard-heading"); if(!el)return false; const r=el.getBoundingClientRect(); const h=el.querySelector("h3")?.getBoundingClientRect(); const c=el.querySelector(".leaderboard-controls")?.getBoundingClientRect(); return !!h&&!!c&&Math.abs((r.left+r.right)/2-(h.left+h.right)/2)<=6&&Math.abs((r.left+r.right)/2-(c.left+c.right)/2)<=8; })(),
+    finisherWallCentered: (() => { const el=document.querySelector("#zid-finishera"); if(!el)return false; const r=el.getBoundingClientRect(); return r.width>0&&Math.abs((r.left+r.right)/2-window.innerWidth/2)<=6&&r.left>=-1&&r.right<=window.innerWidth+1; })(),
+    medalCheckPresent: !!document.querySelector("#rezultati .medal-action-card a[href='./medal.html']"),
+    medalCheckBeforeLeaderboard: (() => { const c=document.querySelector("#rezultati .medal-action-card"); const l=document.querySelector("#poredak"); return !!c&&!!l&&!!(c.compareDocumentPosition(l)&Node.DOCUMENT_POSITION_FOLLOWING); })(),
+    medalCheckCentered: (() => { const el=document.querySelector("#rezultati .medal-action-card"); if(!el)return false; const r=el.getBoundingClientRect(); return r.width>0&&Math.abs((r.left+r.right)/2-window.innerWidth/2)<=6&&r.left>=-1&&r.right<=window.innerWidth+1; })(),
+    volunteerSectionPresent: !!document.querySelector("#volonteri.community-volunteer-section"),
+    volunteerSectionCentered: (() => { const el=document.querySelector("#volonteri"); if(!el)return false; const r=el.getBoundingClientRect(); return r.width>0&&Math.abs((r.left+r.right)/2-window.innerWidth/2)<=6&&r.left>=-1&&r.right<=window.innerWidth+1; })(),
+    volunteerCopyPresent: !!document.querySelector("#volonteri .community-volunteer-copy"),
+    volunteerFormPresent: !!document.querySelector("#volunteer-application-form"),
+    volunteerFormCentered: (() => { const el=document.querySelector("#volunteer-application-form"); const section=document.querySelector("#volonteri"); if(!el||!section)return false; const r=el.getBoundingClientRect(),s=section.getBoundingClientRect(); return r.width>0&&r.left>=s.left-1&&r.right<=s.right+1; })(),
+    volunteerRequiredFields: (() => { const form=document.querySelector("#volunteer-application-form"); return !!form&&["full_name","email","city","role_interest","consent"].every(name=>!!form.querySelector('[name="'+name+'"][required]')); })(),
+    volunteerPrivacyLink: !!document.querySelector("#volunteer-application-form .volunteer-consent a[href='#privatnost']"),
+    volunteerProcessSteps: document.querySelectorAll("#volonteri .volunteer-process-list > li").length,
+    communityLayoutCssLinked: !!document.querySelector('link[href*="community-layout.css"]'),
     worldMapPresent: !!document.querySelector("#participant-world-map"),
     finisherWallPresent: !!document.querySelector("#finisher-wall"),
     eventCalendarPresent: !!document.querySelector("#event-calendar-grid"),
@@ -193,6 +208,7 @@ async function inspect(label, contextOptions) {
     faqBoldSubparts: [...document.querySelectorAll("#pitanja .faq-item > p strong")].length,
     floatingSocialLinks: [...document.querySelectorAll(".a11y-social-links > a")].map(a => ({href:a.href,label:(a.innerText||"").trim(),target:a.target,rel:a.rel,rect:(() => { const r=a.getBoundingClientRect(); return {left:r.left,right:r.right,width:r.width,height:r.height}; })()})),
     floatingSocialsAligned: (() => { const links=[...document.querySelectorAll(".a11y-social-links > a")]; const summary=document.querySelector(".a11y-widget summary"); const sr=summary?.getBoundingClientRect(); const wr=document.querySelector(".a11y-widget")?.getBoundingClientRect(); const items=links.map(a=>{const r=a.getBoundingClientRect(),st=getComputedStyle(a);return {left:r.left,right:r.right,width:r.width,height:r.height,display:st.display,position:st.position};}); return {ok:links.length===2&&!!sr&&links.every(a=>{const r=a.getBoundingClientRect();return r.width>0&&r.height>=44&&Math.abs(r.right-sr.right)<=1&&r.left>=-1&&r.right<=window.innerWidth+1;}),viewport:window.innerWidth,summary:sr?{left:sr.left,right:sr.right,width:sr.width,height:sr.height}:null,widget:wr?{left:wr.left,right:wr.right,width:wr.width,height:wr.height}:null,links:items}; })(),
+    floatingSocialContentCentered: (() => { const links=[...document.querySelectorAll(".a11y-social-links > a")]; return links.length===2&&links.every(a=>{const r=a.getBoundingClientRect(),icon=a.querySelector(".a11y-social-icon")?.getBoundingClientRect(),label=a.querySelector("span:last-child")?.getBoundingClientRect(),style=getComputedStyle(a); if(!icon||!label||style.justifyContent!=="center")return false; const groupCenter=(icon.left+label.right)/2; return Math.abs(groupCenter-(r.left+r.right)/2)<=5&&Math.abs((icon.top+icon.bottom)/2-(r.top+r.bottom)/2)<=3&&Math.abs((label.top+label.bottom)/2-(r.top+r.bottom)/2)<=3;}); })(),
     privacyStylesheetLinked: !!document.querySelector('link[href*="privacy-policy.css"]'),
     privacyOverviewCards: document.querySelectorAll("#privatnost .privacy-overview-card").length,
     privacyBodyFontSize: (() => { const el=document.querySelector("#privatnost .privacy-card-content p"); return el?parseFloat(getComputedStyle(el).fontSize):0; })(),
@@ -249,6 +265,7 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.floatingSocialLinks.length, 2, `${label}: Facebook and Instagram shortcuts are present`);
   assert.deepEqual(metrics.floatingSocialLinks.map(x=>x.href), ["https://www.facebook.com/xcelenge","https://www.instagram.com/itsmakisha"], `${label}: social shortcuts open the existing organiser profiles`);
   assert.equal(metrics.floatingSocialsAligned.ok, true, `${label}: social shortcuts match the accessibility launcher and fit the viewport: ${JSON.stringify(metrics.floatingSocialsAligned)}`);
+  assert.ok(metrics.floatingSocialContentCentered, `${label}: social icons and labels are centered inside both buttons`);
   assert.equal(metrics.privacyStylesheetLinked, true, `${label}: dedicated privacy stylesheet is linked`);
   assert.equal(metrics.privacyOverviewCards, 3, `${label}: privacy overview is present`);
   assert.ok(metrics.privacyBodyFontSize >= (windowWidthForLabel(label) <= 760 ? 14 : 14.5), `${label}: privacy text is readable`);
@@ -315,6 +332,17 @@ async function inspect(label, contextOptions) {
   assert.ok(metrics.leaderboardPresent, `${label}: public leaderboard is present`);
   assert.equal(metrics.leaderboardColumns, 4, `${label}: leaderboard exposes only rank, consent-safe participant label, activity count and approved kilometres`);
   assert.ok(metrics.leaderboardSortPresent, `${label}: leaderboard can switch between kilometre and activity ranking`);
+  assert.ok(metrics.leaderboardCentered, `${label}: public ranking card is centered in the viewport`);
+  assert.ok(metrics.leaderboardContentCentered, `${label}: public ranking heading and controls are centered`);
+  assert.ok(metrics.finisherWallCentered, `${label}: complete finisher wall card is centered`);
+  assert.ok(metrics.medalCheckPresent && metrics.medalCheckBeforeLeaderboard, `${label}: digital medal CTA is prominent above public ranking`);
+  assert.ok(metrics.medalCheckCentered, `${label}: digital medal CTA is centered and within viewport`);
+  assert.ok(metrics.volunteerSectionPresent && metrics.volunteerCopyPresent, `${label}: volunteer programme information is present`);
+  assert.ok(metrics.volunteerSectionCentered && metrics.volunteerFormCentered, `${label}: volunteer section and form are centered within the page panel`);
+  assert.ok(metrics.volunteerFormPresent && metrics.volunteerRequiredFields, `${label}: volunteer form retains all required data fields`);
+  assert.ok(metrics.volunteerPrivacyLink, `${label}: volunteer consent links to privacy policy`);
+  assert.equal(metrics.volunteerProcessSteps, 3, `${label}: volunteer application process has three clear steps`);
+  assert.ok(metrics.communityLayoutCssLinked, `${label}: new community layout stylesheet is loaded`);
   assert.ok(metrics.worldMapPresent, `${label}: aggregated participant world map is present`);
   assert.ok(metrics.finisherWallPresent, `${label}: verified finisher wall is present`);
   assert.ok(metrics.eventCalendarPresent, `${label}: event calendar is present`);
