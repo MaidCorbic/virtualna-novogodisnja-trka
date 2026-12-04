@@ -1865,3 +1865,165 @@ html[data-theme="dark"] .a11y-widget .a11y-widget-icon {
     box-shadow:none!important;
   }
 }
+
+
+/* ==========================================================
+   MOBILE HEADER SANTA — compact vector animation, confined
+   to the open runway between the brand and header controls.
+   ========================================================== */
+.santa-runway { display:none; }
+@media (max-width:760px) {
+  .site-header .header-inner {
+    justify-content:flex-start!important;
+    gap:5px!important;
+  }
+  .site-header .brand { flex:0 1 auto!important; }
+  .site-header .santa-runway {
+    position:relative!important;
+    display:block!important;
+    flex:1 1 46px!important;
+    min-width:34px!important;
+    max-width:none!important;
+    height:48px!important;
+    min-height:48px!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:hidden!important;
+    isolation:isolate!important;
+    pointer-events:none!important;
+    background:transparent!important;
+  }
+  .site-header .mobile-header-social {
+    flex:0 0 auto!important;
+    margin:0 0 0 2px!important;
+    gap:5px!important;
+  }
+  .site-header .santa-walker {
+    position:absolute!important;
+    left:0;
+    bottom:0;
+    display:block!important;
+    width:42px!important;
+    height:48px!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:visible!important;
+    transform-origin:50% 100%;
+    animation:santa-route 11.5s ease-in-out infinite!important;
+    will-change:left,transform;
+  }
+  .site-header .santa-body { transform-box:fill-box;transform-origin:50% 100%;animation:santa-bob 11.5s linear infinite; }
+  .site-header .santa-leg { transform-box:view-box; }
+  .site-header .santa-leg-back { transform-origin:24px 45px;animation:santa-step-back 11.5s linear infinite; }
+  .site-header .santa-leg-front { transform-origin:36px 45px;animation:santa-step-front 11.5s linear infinite; }
+  .site-header .santa-carried-gifts { opacity:1;animation:santa-carry 11.5s linear infinite; }
+  .site-header .santa-ground-gifts { opacity:0;animation:santa-ground 11.5s linear infinite; }
+  .site-header .santa-question-marks {
+    position:absolute!important;
+    top:0!important;
+    right:3px!important;
+    display:block!important;
+    width:19px!important;
+    height:18px!important;
+    opacity:0;
+    color:#c58d36!important;
+    font-family:Sora,Inter,system-ui,sans-serif!important;
+    font-size:15px!important;
+    font-weight:900!important;
+    line-height:1!important;
+    text-shadow:0 1px 0 rgba(255,255,255,.75),0 2px 4px rgba(12,27,44,.16)!important;
+    animation:santa-questions 11.5s linear infinite;
+  }
+  .site-header .santa-question-marks b,
+  .site-header .santa-question-marks i { position:absolute;font-style:normal; }
+  .site-header .santa-question-marks b { top:0;right:1px; }
+  .site-header .santa-question-marks i { top:5px;left:0;font-size:11px; }
+  .site-header.is-footer-visible .santa-walker,
+  .site-header.is-footer-visible .santa-body,
+  .site-header.is-footer-visible .santa-leg,
+  .site-header.is-footer-visible .santa-carried-gifts,
+  .site-header.is-footer-visible .santa-ground-gifts,
+  .site-header.is-footer-visible .santa-question-marks {
+    animation-play-state:paused!important;
+  }
+}
+@media(max-width:380px) {
+  .site-header .header-inner { gap:4px!important; }
+  .site-header .brand-logo { flex-basis:36px!important;width:36px!important;height:36px!important; }
+  .site-header .brand-copy strong { font-size:11px!important; }
+  .site-header .brand-copy small { font-size:6px!important; }
+  .site-header .santa-runway { flex-basis:34px!important;min-width:30px!important;height:42px!important;min-height:42px!important; }
+  .site-header .santa-walker { width:34px!important;height:40px!important; }
+  .site-header .santa-question-marks { right:0!important;transform:scale(.9); }
+  .site-header .mobile-header-social { gap:3px!important; }
+  .site-header .mobile-header-social .mobile-header-social-link {
+    flex-basis:31px!important;width:31px!important;min-width:31px!important;
+    max-width:31px!important;height:31px!important;min-height:31px!important;
+  }
+}
+@media(max-width:350px) {
+  .site-header .header-inner { gap:3px!important; }
+  .site-header .brand { gap:5px!important; }
+  .site-header .brand-logo { flex-basis:33px!important;width:33px!important;height:33px!important; }
+  .site-header .santa-runway { flex-basis:30px!important;min-width:28px!important;height:38px!important;min-height:38px!important; }
+  .site-header .santa-walker { width:30px!important;height:36px!important; }
+  .site-header .mobile-header-social .mobile-header-social-link {
+    flex-basis:29px!important;width:29px!important;min-width:29px!important;
+    max-width:29px!important;height:29px!important;min-height:29px!important;
+  }
+  .site-header .a11y-widget { flex-basis:33px!important;width:33px!important;min-width:33px!important;max-width:33px!important; }
+  .site-header .a11y-widget details,
+  .site-header .a11y-widget details > summary {
+    width:33px!important;min-width:33px!important;max-width:33px!important;
+    height:33px!important;min-height:33px!important;max-height:33px!important;
+  }
+  .site-header .menu-toggle { flex-basis:42px!important;width:42px!important;min-width:42px!important;height:42px!important;min-height:42px!important; }
+}
+@keyframes santa-route {
+  0%,2% { left:0;transform:scaleX(1); }
+  33% { left:calc(100% - 42px);transform:scaleX(1); }
+  35%,47% { left:calc(100% - 42px);transform:scaleX(1); }
+  51% { left:calc(100% - 42px);transform:scaleX(-1); }
+  96% { left:0;transform:scaleX(-1); }
+  99%,100% { left:0;transform:scaleX(1); }
+}
+@keyframes santa-bob {
+  0%,7%,14%,21%,28%,56%,63%,70%,77%,84%,91%,98%,100% { transform:translateY(0); }
+  3.5%,10.5%,17.5%,24.5%,59.5%,66.5%,73.5%,80.5%,87.5%,94.5% { transform:translateY(-1.8px); }
+  33%,35%,47%,51% { transform:translateY(0); }
+}
+@keyframes santa-step-back {
+  0%,7%,14%,21%,28%,56%,63%,70%,77%,84%,91%,98%,100% { transform:rotate(17deg); }
+  3.5%,10.5%,17.5%,24.5%,59.5%,66.5%,73.5%,80.5%,87.5%,94.5% { transform:rotate(-17deg); }
+  33%,35%,47%,51% { transform:rotate(0); }
+}
+@keyframes santa-step-front {
+  0%,7%,14%,21%,28%,56%,63%,70%,77%,84%,91%,98%,100% { transform:rotate(-17deg); }
+  3.5%,10.5%,17.5%,24.5%,59.5%,66.5%,73.5%,80.5%,87.5%,94.5% { transform:rotate(17deg); }
+  33%,35%,47%,51% { transform:rotate(0); }
+}
+@keyframes santa-carry {
+  0%,32%,52%,100% { opacity:1; }
+  35%,49% { opacity:0; }
+}
+@keyframes santa-ground {
+  0%,32%,52%,100% { opacity:0; }
+  35%,49% { opacity:1; }
+}
+@keyframes santa-questions {
+  0%,32%,51%,100% { opacity:0;transform:translateY(3px) scale(.75); }
+  36%,47% { opacity:1;transform:translateY(0) scale(1); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .site-header .santa-walker,
+  .site-header .santa-body,
+  .site-header .santa-leg,
+  .site-header .santa-carried-gifts,
+  .site-header .santa-ground-gifts,
+  .site-header .santa-question-marks { animation:none!important; }
+  .site-header .santa-walker { left:0!important;transform:none!important; }
+  .site-header .santa-carried-gifts { opacity:1!important; }
+  .site-header .santa-ground-gifts,
+  .site-header .santa-question-marks { opacity:0!important; }
+}
