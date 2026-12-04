@@ -1,0 +1,608 @@
+/* Participant sections v2 — single source of truth for the six-step journey and nine activity options.
+   Loaded last from index.html. Keep component rules scoped to these two sections. */
+
+#ucesce.steps-section,
+#aktivnosti.activities-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(58px, 6.4vw, 92px) !important;
+  box-sizing: border-box;
+}
+
+#ucesce.steps-section {
+  background:
+    radial-gradient(ellipse at 8% 8%, rgba(213, 185, 128, .17), transparent 33%),
+    radial-gradient(ellipse at 94% 88%, rgba(88, 143, 180, .10), transparent 32%),
+    linear-gradient(180deg, #f7f9fc 0%, #eff4f8 100%) !important;
+}
+
+#aktivnosti.activities-section {
+  background:
+    radial-gradient(ellipse at 94% 4%, rgba(213, 185, 128, .15), transparent 30%),
+    linear-gradient(180deg, #ffffff 0%, #f7f9fc 100%) !important;
+}
+
+#ucesce > .wrap {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, calc(100% - 48px)) !important;
+  max-width: 1120px !important;
+  margin-inline: auto !important;
+}
+
+#ucesce .steps-heading,
+#aktivnosti .activity-heading-premium {
+  width: min(100%, 760px);
+  max-width: 760px !important;
+  margin: 0 auto 34px !important;
+  text-align: center !important;
+}
+
+#ucesce .steps-heading .section-kicker,
+#aktivnosti .activity-heading-premium .section-kicker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  margin: 0 0 10px !important;
+  padding: 6px 11px;
+  border: 1px solid rgba(177, 141, 73, .28);
+  border-radius: 999px;
+  background: rgba(221, 195, 143, .15);
+  color: #8f6d34 !important;
+  font-size: 10px !important;
+  font-weight: 850 !important;
+  letter-spacing: .15em !important;
+  line-height: 1.2;
+}
+
+#ucesce .steps-heading h2,
+#aktivnosti .activity-heading-premium h2 {
+  margin: 0 0 13px !important;
+  color: #142d47 !important;
+  font-family: "Sora", "Inter", sans-serif !important;
+  font-size: clamp(30px, 3.6vw, 43px) !important;
+  font-weight: 850 !important;
+  letter-spacing: -.045em !important;
+  line-height: 1.12 !important;
+  text-wrap: balance;
+}
+
+#ucesce .steps-heading p,
+#aktivnosti .activity-heading-premium p {
+  max-width: 66ch;
+  margin: 0 auto !important;
+  color: #63748a !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.75 !important;
+  text-wrap: pretty;
+}
+
+/* Six-step journey */
+#ucesce .steps-grid.steps-grid-six {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 18px !important;
+  width: 100%;
+  margin: 0 auto !important;
+}
+
+#ucesce .steps-grid-six .step-card {
+  position: relative;
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 246px !important;
+  height: 100%;
+  padding: 26px 25px 24px !important;
+  overflow: hidden;
+  border: 1px solid rgba(173, 190, 211, .62) !important;
+  border-radius: 19px !important;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(224, 198, 145, .19), transparent 38%),
+    linear-gradient(145deg, #ffffff 0%, #fbfcfe 68%, #f4f0e7 100%) !important;
+  box-shadow: 0 12px 30px rgba(17, 42, 67, .065), inset 0 1px rgba(255, 255, 255, .95) !important;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease !important;
+}
+
+#ucesce .steps-grid-six .step-card::before {
+  position: absolute;
+  inset: 0 22px auto;
+  height: 3px;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(90deg, rgba(189, 151, 78, .18), #d9bb7c, rgba(189, 151, 78, .18));
+  content: "";
+}
+
+#ucesce .steps-grid-six .step-number {
+  position: absolute;
+  z-index: 2;
+  top: 17px !important;
+  right: 17px !important;
+  display: grid;
+  place-items: center;
+  width: 35px !important;
+  height: 29px !important;
+  padding: 0 !important;
+  border: 1px solid rgba(186, 151, 91, .36);
+  border-radius: 9px;
+  background: rgba(220, 194, 143, .16);
+  color: #94713b !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  letter-spacing: .08em !important;
+  line-height: 1 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+#ucesce .steps-grid-six .step-icon {
+  display: grid !important;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 52px !important;
+  height: 52px !important;
+  margin: 0 0 18px !important;
+  border: 1px solid rgba(184, 151, 94, .24);
+  border-radius: 15px !important;
+  background: linear-gradient(145deg, #fbf4e5, #f0e4ca) !important;
+  color: #997338 !important;
+}
+
+#ucesce .steps-grid-six .step-icon svg {
+  display: block;
+  width: 27px;
+  height: 27px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#ucesce .steps-grid-six .step-copy {
+  min-width: 0;
+  width: 100%;
+}
+
+#ucesce .steps-grid-six .step-copy h3 {
+  max-width: 23ch;
+  margin: 0 44px 9px 0 !important;
+  color: #183653 !important;
+  font-family: "Sora", "Inter", sans-serif !important;
+  font-size: clamp(17px, 1.45vw, 20px) !important;
+  font-weight: 850 !important;
+  letter-spacing: -.025em;
+  line-height: 1.28 !important;
+  text-wrap: balance;
+}
+
+#ucesce .steps-grid-six .step-copy p {
+  max-width: 40ch;
+  margin: 0 !important;
+  color: #64758a !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.72 !important;
+}
+
+#ucesce .steps-grid-six .step-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(181, 143, 77, .62) !important;
+  box-shadow: 0 18px 38px rgba(17, 42, 67, .11), 0 0 0 4px rgba(215, 185, 125, .08) !important;
+}
+
+/* Real task shortcuts under the journey */
+#ucesce .race-workflow-quicklinks {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  width: 100% !important;
+  max-width: 1120px !important;
+  margin: 26px auto 0 !important;
+}
+
+#ucesce .race-workflow-quicklinks a {
+  display: grid !important;
+  grid-template-columns: 35px minmax(0, 1fr) !important;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 3px 10px !important;
+  min-width: 0;
+  min-height: 76px;
+  padding: 14px 15px !important;
+  border: 1px solid rgba(173, 190, 211, .65) !important;
+  border-radius: 15px !important;
+  background: rgba(255, 255, 255, .86) !important;
+  color: #183653 !important;
+  text-decoration: none !important;
+  box-shadow: 0 7px 20px rgba(17, 42, 67, .045) !important;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease !important;
+}
+
+#ucesce .race-workflow-quicklinks a:hover {
+  transform: translateY(-2px);
+  border-color: rgba(181, 143, 77, .62) !important;
+  box-shadow: 0 12px 26px rgba(17, 42, 67, .09) !important;
+}
+
+#ucesce .race-workflow-quicklinks a > span {
+  display: grid !important;
+  grid-row: 1 / span 2;
+  place-items: center;
+  width: 35px !important;
+  height: 35px !important;
+  border-radius: 11px !important;
+  background: #f3ead7 !important;
+  color: #8f6d34 !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+}
+
+#ucesce .race-workflow-quicklinks strong {
+  min-width: 0;
+  color: inherit !important;
+  font-size: 12px !important;
+  font-weight: 850 !important;
+  line-height: 1.35 !important;
+}
+
+#ucesce .race-workflow-quicklinks small {
+  min-width: 0;
+  color: #718096 !important;
+  font-size: 10px !important;
+  line-height: 1.4 !important;
+}
+
+/* Nine ways to join */
+#aktivnosti > .section-heading,
+#aktivnosti > .activity-grid-premium,
+#aktivnosti > .activity-proof-panel {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, calc(100% - 48px)) !important;
+  max-width: 1120px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+#aktivnosti .activity-heading-premium {
+  margin-bottom: 32px !important;
+}
+
+#aktivnosti .activity-grid-premium {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 16px !important;
+  counter-reset: activity-option !important;
+}
+
+#aktivnosti .activity-tile-premium {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 48px minmax(0, 1fr) !important;
+  grid-template-rows: auto auto !important;
+  align-content: center;
+  align-items: center !important;
+  gap: 6px 15px !important;
+  min-width: 0 !important;
+  min-height: 148px !important;
+  height: 100% !important;
+  padding: 25px 25px 22px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(173, 190, 211, .62) !important;
+  border-radius: 18px !important;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(224, 198, 145, .18), transparent 42%),
+    linear-gradient(145deg, #ffffff 0%, #fbfcfe 72%, #f4f0e7 100%) !important;
+  box-shadow: 0 10px 26px rgba(17, 42, 67, .055), inset 0 1px rgba(255, 255, 255, .95) !important;
+  counter-increment: activity-option !important;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease !important;
+}
+
+#aktivnosti .activity-tile-premium::before {
+  position: absolute !important;
+  inset: 0 22px auto !important;
+  width: auto !important;
+  height: 3px !important;
+  border: 0 !important;
+  border-radius: 0 0 5px 5px !important;
+  background: linear-gradient(90deg, rgba(189, 151, 78, .18), #d9bb7c, rgba(189, 151, 78, .18)) !important;
+  box-shadow: none !important;
+  content: "" !important;
+  pointer-events: none;
+}
+
+#aktivnosti .activity-tile-premium::after {
+  position: absolute !important;
+  top: 13px !important;
+  right: 14px !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 27px !important;
+  height: 25px !important;
+  border: 1px solid rgba(190, 151, 85, .38) !important;
+  border-radius: 8px !important;
+  background: rgba(215, 185, 125, .13) !important;
+  color: #92703b !important;
+  content: counter(activity-option, upper-alpha) !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  letter-spacing: .04em !important;
+}
+
+#aktivnosti .activity-tile-premium .activity-symbol {
+  display: grid !important;
+  grid-row: 1 / span 2;
+  place-items: center;
+  width: 48px !important;
+  height: 48px !important;
+  margin: 0 !important;
+  border: 1px solid rgba(184, 151, 94, .24);
+  border-radius: 14px !important;
+  background: linear-gradient(145deg, #fbf4e5, #f0e4ca) !important;
+  color: #997338 !important;
+}
+
+#aktivnosti .activity-tile-premium .activity-symbol svg {
+  display: block;
+  width: 27px;
+  height: 27px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#aktivnosti .activity-tile-premium strong {
+  position: relative !important;
+  z-index: 1 !important;
+  align-self: end;
+  min-width: 0;
+  margin: 0 25px 0 0 !important;
+  color: #183653 !important;
+  font-family: "Sora", "Inter", sans-serif !important;
+  font-size: clamp(15px, 1.35vw, 18px) !important;
+  font-weight: 850 !important;
+  letter-spacing: -.025em;
+  line-height: 1.3 !important;
+  overflow-wrap: anywhere;
+}
+
+#aktivnosti .activity-tile-premium small {
+  position: relative !important;
+  z-index: 1 !important;
+  align-self: start;
+  min-width: 0;
+  margin: 0 !important;
+  color: #64758a !important;
+  font-size: 11px !important;
+  font-weight: 550 !important;
+  line-height: 1.5 !important;
+  overflow-wrap: anywhere;
+}
+
+#aktivnosti .activity-tile-premium:hover {
+  transform: translateY(-4px);
+  border-color: rgba(181, 143, 77, .65) !important;
+  box-shadow: 0 17px 34px rgba(17, 42, 67, .10), 0 0 0 4px rgba(215, 185, 125, .08) !important;
+}
+
+#aktivnosti .activity-proof-panel {
+  display: block !important;
+  min-width: 0;
+  margin-top: 22px !important;
+  padding: 20px 24px !important;
+  border: 1px solid rgba(173, 190, 211, .62) !important;
+  border-left: 4px solid #b99352 !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, .84) !important;
+  box-shadow: 0 8px 22px rgba(17, 42, 67, .045) !important;
+}
+
+#aktivnosti .activity-proof-panel > div { max-width: 100% !important; }
+#aktivnosti .activity-proof-panel strong {
+  color: #183653 !important;
+  font-size: 15px !important;
+  font-weight: 850 !important;
+  line-height: 1.4 !important;
+}
+#aktivnosti .activity-proof-panel p {
+  margin: 6px 0 0 !important;
+  color: #64758a !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1.65 !important;
+}
+
+/* Dark theme */
+html[data-theme="dark"] #ucesce.steps-section {
+  background:
+    radial-gradient(ellipse at 8% 8%, rgba(213, 185, 128, .08), transparent 33%),
+    linear-gradient(180deg, #0d1b2d 0%, #101f33 100%) !important;
+}
+html[data-theme="dark"] #aktivnosti.activities-section {
+  background:
+    radial-gradient(ellipse at 94% 4%, rgba(213, 185, 128, .08), transparent 30%),
+    linear-gradient(180deg, #101f33 0%, #0d1b2d 100%) !important;
+}
+html[data-theme="dark"] #ucesce .steps-heading h2,
+html[data-theme="dark"] #aktivnosti .activity-heading-premium h2 { color: #f0f5fb !important; }
+html[data-theme="dark"] #ucesce .steps-heading p,
+html[data-theme="dark"] #aktivnosti .activity-heading-premium p { color: #b8c8d8 !important; }
+html[data-theme="dark"] #ucesce .steps-grid-six .step-card,
+html[data-theme="dark"] #aktivnosti .activity-tile-premium {
+  border-color: rgba(129, 166, 193, .28) !important;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(224, 198, 145, .07), transparent 42%),
+    linear-gradient(145deg, #19364e 0%, #142d43 72%, #10263a 100%) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .18), inset 0 1px rgba(255, 255, 255, .045) !important;
+}
+html[data-theme="dark"] #ucesce .steps-grid-six .step-copy h3,
+html[data-theme="dark"] #aktivnosti .activity-tile-premium strong,
+html[data-theme="dark"] #aktivnosti .activity-proof-panel strong { color: #f1f7fc !important; }
+html[data-theme="dark"] #ucesce .steps-grid-six .step-copy p,
+html[data-theme="dark"] #aktivnosti .activity-tile-premium small,
+html[data-theme="dark"] #aktivnosti .activity-proof-panel p { color: #bdcedc !important; }
+html[data-theme="dark"] #ucesce .steps-grid-six .step-number,
+html[data-theme="dark"] #aktivnosti .activity-tile-premium::after {
+  border-color: rgba(215, 185, 125, .36) !important;
+  background: rgba(215, 185, 125, .10) !important;
+  color: #e7cb96 !important;
+}
+html[data-theme="dark"] #ucesce .steps-grid-six .step-icon,
+html[data-theme="dark"] #aktivnosti .activity-tile-premium .activity-symbol {
+  border-color: rgba(215, 185, 125, .18);
+  background: linear-gradient(145deg, rgba(215, 185, 125, .18), rgba(215, 185, 125, .08)) !important;
+  color: #e7cb96 !important;
+}
+html[data-theme="dark"] #ucesce .race-workflow-quicklinks a,
+html[data-theme="dark"] #aktivnosti .activity-proof-panel {
+  border-color: rgba(129, 166, 193, .28) !important;
+  background: rgba(22, 45, 66, .9) !important;
+  color: #edf4fa !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .16) !important;
+}
+html[data-theme="dark"] #ucesce .race-workflow-quicklinks a > span {
+  background: rgba(215, 185, 125, .14) !important;
+  color: #e7cb96 !important;
+}
+html[data-theme="dark"] #ucesce .race-workflow-quicklinks small { color: #bdcedc !important; }
+
+/* Responsive layout */
+@media (min-width: 761px) and (max-width: 1023px) {
+  #ucesce .steps-grid.steps-grid-six { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #ucesce .race-workflow-quicklinks { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #aktivnosti .activity-grid-premium { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+@media (max-width: 760px) {
+  #ucesce.steps-section,
+  #aktivnosti.activities-section { padding-block: 48px !important; }
+  #ucesce > .wrap,
+  #aktivnosti > .section-heading,
+  #aktivnosti > .activity-grid-premium,
+  #aktivnosti > .activity-proof-panel { width: calc(100% - 36px) !important; }
+  #ucesce .steps-heading,
+  #aktivnosti .activity-heading-premium { margin-bottom: 24px !important; }
+  #ucesce .steps-heading h2,
+  #aktivnosti .activity-heading-premium h2 { font-size: clamp(26px, 7.2vw, 34px) !important; }
+  #ucesce .steps-heading p,
+  #aktivnosti .activity-heading-premium p { font-size: 13px !important; line-height: 1.65 !important; }
+
+  #ucesce .steps-grid.steps-grid-six {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 11px !important;
+  }
+  #ucesce .steps-grid-six .step-card {
+    display: grid !important;
+    grid-template-columns: 48px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 0 14px !important;
+    min-height: 126px !important;
+    padding: 17px 58px 17px 15px !important;
+    border-radius: 16px !important;
+  }
+  #ucesce .steps-grid-six .step-icon {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    width: 46px !important;
+    height: 46px !important;
+    margin: 0 !important;
+    border-radius: 13px !important;
+  }
+  #ucesce .steps-grid-six .step-icon svg { width: 24px; height: 24px; }
+  #ucesce .steps-grid-six .step-copy { grid-column: 2; grid-row: 1; }
+  #ucesce .steps-grid-six .step-copy h3 {
+    max-width: none;
+    margin: 0 0 5px !important;
+    font-size: 15px !important;
+    line-height: 1.3 !important;
+  }
+  #ucesce .steps-grid-six .step-copy p { font-size: 12px !important; line-height: 1.55 !important; }
+  #ucesce .steps-grid-six .step-number { top: 12px !important; right: 12px !important; }
+
+  #ucesce .race-workflow-quicklinks {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-top: 17px !important;
+  }
+  #ucesce .race-workflow-quicklinks a {
+    grid-template-columns: 29px minmax(0, 1fr) !important;
+    min-height: 70px;
+    padding: 11px !important;
+    gap: 3px 8px !important;
+    border-radius: 13px !important;
+  }
+  #ucesce .race-workflow-quicklinks a > span { width: 29px !important; height: 29px !important; border-radius: 9px !important; }
+  #ucesce .race-workflow-quicklinks strong { font-size: 11px !important; }
+  #ucesce .race-workflow-quicklinks small { font-size: 9px !important; }
+
+  #aktivnosti .activity-heading-premium { margin-bottom: 22px !important; }
+  #aktivnosti .activity-grid-premium {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  #aktivnosti .activity-tile-premium {
+    grid-template-columns: 38px minmax(0, 1fr) !important;
+    gap: 5px 9px !important;
+    min-height: 126px !important;
+    padding: 22px 13px 15px !important;
+    border-radius: 15px !important;
+  }
+  #aktivnosti .activity-tile-premium .activity-symbol {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 11px !important;
+  }
+  #aktivnosti .activity-tile-premium .activity-symbol svg { width: 23px; height: 23px; }
+  #aktivnosti .activity-tile-premium strong {
+    margin-right: 14px !important;
+    font-size: 13px !important;
+    line-height: 1.28 !important;
+  }
+  #aktivnosti .activity-tile-premium small { font-size: 10px !important; line-height: 1.42 !important; }
+  #aktivnosti .activity-tile-premium::after {
+    top: 8px !important;
+    right: 9px !important;
+    width: 22px !important;
+    height: 21px !important;
+    font-size: 9px !important;
+  }
+  #aktivnosti .activity-proof-panel {
+    margin-top: 16px !important;
+    padding: 16px !important;
+    border-radius: 14px !important;
+  }
+  #aktivnosti .activity-proof-panel strong { font-size: 14px !important; }
+  #aktivnosti .activity-proof-panel p { font-size: 11px !important; line-height: 1.6 !important; }
+}
+
+@media (max-width: 380px) {
+  #aktivnosti .activity-grid-premium { grid-template-columns: minmax(0, 1fr) !important; }
+  #aktivnosti .activity-tile-premium {
+    grid-template-columns: 42px minmax(0, 1fr) !important;
+    min-height: 104px !important;
+    padding: 17px 52px 17px 14px !important;
+  }
+  #aktivnosti .activity-tile-premium strong { margin-right: 0 !important; font-size: 14px !important; }
+  #aktivnosti .activity-tile-premium small { font-size: 11px !important; }
+}
+
+@media (hover: none) {
+  #ucesce .steps-grid-six .step-card:hover,
+  #ucesce .race-workflow-quicklinks a:hover,
+  #aktivnosti .activity-tile-premium:hover { transform: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ucesce .steps-grid-six .step-card,
+  #ucesce .race-workflow-quicklinks a,
+  #aktivnosti .activity-tile-premium { transition: none !important; }
+}
