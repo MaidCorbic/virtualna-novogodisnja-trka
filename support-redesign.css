@@ -209,7 +209,7 @@ html[data-theme="dark"] #issue-report-form .contact-field select {
   border-bottom:1px solid rgba(101,137,165,.18)!important;margin-bottom:18px!important;
   color:#36556e!important;font-size:10px!important;letter-spacing:.12em!important;
 }
-#kontakt #contact-form,.#kontakt #contact-form .contact-field {text-align:left!important}
+#kontakt #contact-form,#kontakt #contact-form .contact-field {text-align:left!important}
 #kontakt #contact-form .contact-field {display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important}
 #kontakt #contact-form .contact-field>span {text-align:left!important;color:#526b80!important;font-size:9px!important;font-weight:850!important;letter-spacing:.1em!important}
 #kontakt #contact-form .contact-fields-row {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
