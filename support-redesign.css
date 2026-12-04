@@ -260,7 +260,7 @@ html[data-theme="dark"] #kontakt .contact-mobile-social .contact-social-link {
 }
 .a11y-widget .a11y-social-links {bottom:146px!important}
 @media(max-width:760px) {
-  .a11y-widget .a11y-social-links {right:12px!important;bottom:calc(65px + env(safe-area-inset-bottom,0px))!important;width:46px!important}
+  .a11y-widget .a11y-social-links {right:12px!important;bottom:calc(131px + env(safe-area-inset-bottom,0px))!important;width:46px!important}
 }
 html[data-theme="dark"] .a11y-widget .a11y-social-link,
 html[data-theme="dark"] .a11y-widget summary {background:transparent!important;color:#e2c78f!important}
