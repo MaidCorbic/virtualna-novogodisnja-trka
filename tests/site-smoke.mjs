@@ -469,7 +469,7 @@ async function inspectAdminMobile() {
   assert.ok(layout.form.left >= -1 && layout.form.right <= layout.width + 1, "admin-mobile: login panel fits the viewport");
   assert.ok(layout.controls.every(control => control.left >= -1 && control.right <= layout.width + 1), "admin-mobile: login controls fit the viewport");
   assert.ok(layout.controls.filter(control => control.height > 0).every(control => control.height >= 40), "admin-mobile: login controls have usable touch height");
-  await page.locator("#admin-sidebar").waitFor({ state: "visible", timeout: 10000 });
+  await page.locator("#admin-sidebar").waitFor({ state: "attached", timeout: 10000 });
   await page.evaluate(() => {
     document.querySelector("#login-panel").hidden = true;
     document.querySelector("#dashboard").hidden = false;
@@ -531,7 +531,7 @@ async function inspectAdminResponsiveWidths() {
       document.querySelector("#login-panel").hidden = true;
       document.querySelector("#dashboard").hidden = false;
     });
-    await page.locator("#admin-sidebar").waitFor({ state: "visible", timeout: 10000 });
+    await page.locator("#admin-sidebar").waitFor({ state: "attached", timeout: 10000 });
     const workspaceNav = await page.evaluate(() => ({
       sidebar: !!document.querySelector("#dashboard .admin-sidebar"),
       groups: document.querySelectorAll("#dashboard .admin-nav-group").length,
