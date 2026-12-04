@@ -2672,3 +2672,13 @@ html[data-theme="dark"] .public-leaderboard .leaderboard-footnote {
   .public-leaderboard { padding:16px 10px!important; }
   .public-leaderboard .leaderboard-table { min-width:450px!important; }
 }
+
+
+/* Center the registration eyebrow above the form title. */
+#registracijski-obrazac .registration-card-heading > .section-kicker {
+  width:100%!important;
+  text-align:center!important;
+  justify-content:center!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
