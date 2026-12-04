@@ -2,6 +2,7 @@
   "use strict";
 
   const trigger = document.getElementById("nav-pilot-feedback-open");
+  const triggerLabel = document.getElementById("nav-pilot-feedback-label");
   const dialog = document.getElementById("pilot-feedback-dialog");
   const closeButton = document.getElementById("pilot-feedback-close");
   const form = document.getElementById("pilot-feedback-form");
@@ -32,6 +33,7 @@
 
   const copy = {
     bs: {
+      navLabel:"Ocijeni pilot-projekat",
       title:"Ocijeni pilot-projekat",
       intro:"Tvoje mišljenje pomaže da naredno izdanje bude jednostavnije i kvalitetnije.",
       step:"Korak",
@@ -45,7 +47,7 @@
       commentTitle:"Šta bismo trebali popraviti?",
       commentLabel:"Tvoj prijedlog (opcionalno)",
       placeholder:"Napiši ukratko šta ti je nedostajalo ili šta bismo mogli poboljšati…",
-      commentHint:"Bez imena i e-mail adrese, molimo.",
+      commentHint:"Ne unositi ime ni e-mail. Mrežni identifikator se koristi samo u obliku sigurnosnog sažetka za zaštitu od ponovljenog slanja.",
       low:"Veoma loše",
       high:"Odlično",
       ratings:["Veoma loše","Loše","Dobro","Vrlo dobro","Odlično"],
@@ -61,6 +63,7 @@
       error:"Odgovore trenutno nije moguće poslati. Pokušaj ponovo."
     },
     en: {
+      navLabel:"Rate the pilot project",
       title:"Rate the pilot project",
       intro:"Your feedback helps make the next edition simpler and better.",
       step:"Step",
@@ -74,7 +77,7 @@
       commentTitle:"What should we improve?",
       commentLabel:"Your suggestion (optional)",
       placeholder:"Briefly tell us what was missing or what could be improved…",
-      commentHint:"Please do not include your name or email address.",
+      commentHint:"Do not include your name or email. A network identifier is used only as a security hash to limit repeated submissions.",
       low:"Very poor",
       high:"Excellent",
       ratings:["Very poor","Poor","Good","Very good","Excellent"],
@@ -90,6 +93,7 @@
       error:"Your feedback could not be sent. Please try again."
     },
     de: {
+      navLabel:"Pilotprojekt bewerten",
       title:"Pilotprojekt bewerten",
       intro:"Deine Rückmeldung hilft uns, die nächste Ausgabe einfacher und besser zu gestalten.",
       step:"Schritt",
@@ -103,7 +107,7 @@
       commentTitle:"Was sollten wir verbessern?",
       commentLabel:"Dein Vorschlag (optional)",
       placeholder:"Schreibe kurz, was gefehlt hat oder verbessert werden könnte…",
-      commentHint:"Bitte gib keinen Namen und keine E-Mail-Adresse an.",
+      commentHint:"Bitte gib keinen Namen und keine E-Mail-Adresse an. Eine Netzwerkkennung wird nur als Sicherheitshash zur Begrenzung wiederholter Einsendungen verwendet.",
       low:"Sehr schlecht",
       high:"Ausgezeichnet",
       ratings:["Sehr schlecht","Schlecht","Gut","Sehr gut","Ausgezeichnet"],
@@ -142,6 +146,7 @@
   function render() {
     const t = currentCopy();
     const ratingMode = step < ratingKeys.length;
+    if (triggerLabel) triggerLabel.textContent = t.navLabel;
     const selectedRating = ratingMode ? ratings[ratingKeys[step]] : null;
     title.textContent = t.title;
     intro.textContent = t.intro;
@@ -313,8 +318,5 @@
 
   successPanel.querySelector("button").addEventListener("click", () => dialog.close());
   window.addEventListener("race-language-change", render);
-  comment.addEventListener("input", () => {
-    counter.textContent = Array.from(comment.value).length + "/200 " + currentCopy().counter;
-  });
   render();
 })();
