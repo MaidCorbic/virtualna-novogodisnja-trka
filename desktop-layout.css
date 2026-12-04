@@ -676,10 +676,8 @@
 }
 
 
-/* Refined information architecture for desktop and tablet:
-   keep only the six highest-value destinations in the header. Secondary
-   tasks remain available from the page content and footer. */
-@media (min-width: 761px) {
+/* Compact desktop navigation: keep secondary links available in the tablet drawer. */
+@media (min-width: 1280px) {
   #glavna-navigacija a[href="#aktivnosti"],
   #glavna-navigacija a[href="#dnevni-izazovi"],
   #glavna-navigacija a[href="#volonteri"],
