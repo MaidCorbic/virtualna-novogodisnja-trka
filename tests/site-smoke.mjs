@@ -222,11 +222,10 @@ async function inspect(label, contextOptions) {
       return !!nav && getComputedStyle(nav).display !== "none";
     })(),
     eventCardsFit: (() => {
-      if (window.innerWidth > 760) return true;
-      return [...document.querySelectorAll(".event-result-card")].every(card => {
-        const r = card.getBoundingClientRect();
-        return r.width > 0 && r.left >= -1 && r.right <= window.innerWidth + 1;
-      });
+      const grid=document.querySelector("#rezultati .event-results-grid");
+      if(!grid)return false;
+      if(grid.hidden)return document.querySelectorAll("#rezultati .event-result-card").length===5;
+      return [...grid.querySelectorAll(".event-result-card")].every(card=>{const r=card.getBoundingClientRect();return r.width>0&&r.left>=-1&&r.right<=window.innerWidth+1;});
     })(),
     styledFilePicker: (() => { const input = document.querySelector("#issue-report-form input[type=file]"); return !!input && !!getComputedStyle(input,"::file-selector-button").borderRadius; })(),
     skyTogglePresent: !!document.querySelector("#sky-toggle"),
