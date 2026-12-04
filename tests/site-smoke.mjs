@@ -189,6 +189,13 @@ async function inspect(label, contextOptions) {
     faqQuestions: document.querySelectorAll("#pitanja .faq-topic .faq-item").length,
     faqTopicColumns: (() => { const grid = document.querySelector("#pitanja .faq-topic-grid"); return grid ? getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length : 0; })(),
     faqTopicsFit: [...document.querySelectorAll("#pitanja .faq-topic")].every(card => { const r = card.getBoundingClientRect(); return r.width > 0 && r.left >= -1 && r.right <= window.innerWidth + 1; }),
+    faqAnswerFontSize: (() => { const el = document.querySelector("#pitanja .faq-item > p"); return el ? parseFloat(getComputedStyle(el).fontSize) : 0; })(),
+    faqBoldSubparts: [...document.querySelectorAll("#pitanja .faq-item > p strong")].length,
+    floatingSocialLinks: [...document.querySelectorAll(".a11y-social-links > a")].map(a => ({href:a.href,label:(a.innerText||"").trim(),target:a.target,rel:a.rel,rect:(() => { const r=a.getBoundingClientRect(); return {left:r.left,right:r.right,width:r.width,height:r.height}; })()})),
+    floatingSocialsAligned: (() => { const links=[...document.querySelectorAll(".a11y-social-links > a")]; const summary=document.querySelector(".a11y-widget summary"); if(links.length!==2||!summary)return false; const sr=summary.getBoundingClientRect(); return links.every(a=>{const r=a.getBoundingClientRect();return r.width>0&&r.height>=44&&Math.abs(r.right-sr.right)<=1&&r.left>=-1&&r.right<=window.innerWidth+1;}); })(),
+    privacyStylesheetLinked: !!document.querySelector('link[href*="privacy-policy.css"]'),
+    privacyOverviewCards: document.querySelectorAll("#privatnost .privacy-overview-card").length,
+    privacyBodyFontSize: (() => { const el=document.querySelector("#privatnost .privacy-card-content p"); return el?parseFloat(getComputedStyle(el).fontSize):0; })(),
     activityContentSafe: [...document.querySelectorAll("#aktivnosti .activity-tile-premium")].every(card => {
       const box = card.getBoundingClientRect(), title = card.querySelector("strong")?.getBoundingClientRect(), desc = card.querySelector("small")?.getBoundingClientRect();
       return !!title && !!desc && title.top >= box.top + 40 && desc.top >= title.bottom - 1
@@ -236,7 +243,15 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.stepIcons, 0, `${label}: participant journey cards remain icon-free`);
   assert.equal(metrics.activityIcons, 0, `${label}: activity cards remain icon-free`);
   assert.equal(metrics.faqTopics, 4, `${label}: FAQ is organized into four topic groups`);
-  assert.equal(metrics.faqQuestions, 15, `${label}: all fifteen FAQ answers remain present`);
+  assert.equal(metrics.faqQuestions, 21, `${label}: all twenty-one FAQ answers remain present`);
+  assert.ok(metrics.faqAnswerFontSize >= (windowWidthForLabel(label) <= 760 ? 14 : 15), `${label}: FAQ answer text remains readable at the intended size`);
+  assert.ok(metrics.faqBoldSubparts >= 20, `${label}: FAQ answer key points are emphasized`);
+  assert.equal(metrics.floatingSocialLinks.length, 2, `${label}: Facebook and Instagram shortcuts are present`);
+  assert.deepEqual(metrics.floatingSocialLinks.map(x=>x.href), ["https://www.facebook.com/xcelenge","https://www.instagram.com/itsmakisha"], `${label}: social shortcuts open the existing organiser profiles`);
+  assert.ok(metrics.floatingSocialsAligned, `${label}: social shortcuts match the accessibility launcher and fit the viewport`);
+  assert.equal(metrics.privacyStylesheetLinked, true, `${label}: dedicated privacy stylesheet is linked`);
+  assert.equal(metrics.privacyOverviewCards, 3, `${label}: privacy overview is present`);
+  assert.ok(metrics.privacyBodyFontSize >= (windowWidthForLabel(label) <= 760 ? 14 : 14.5), `${label}: privacy text is readable`);
   assert.equal(metrics.faqTopicColumns, windowWidthForLabel(label) <= 760 ? 1 : 2, `${label}: FAQ topic grid uses the correct responsive layout`);
   assert.equal(metrics.faqTopicsFit, true, `${label}: FAQ topic panels stay within the viewport`);
   assert.equal(metrics.activityContentSafe, true, `${label}: activity labels do not overlap their number markers or card edges`);
