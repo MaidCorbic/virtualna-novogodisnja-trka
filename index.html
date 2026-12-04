@@ -70,7 +70,7 @@
   <link rel="stylesheet" href="./community-layout.css?v=20261204-02">
   <link rel="stylesheet" href="./support-dates.css?v=20261204-02">
   <link rel="stylesheet" href="./support-redesign.css?v=20261204-04">
-  <link rel="stylesheet" href="./interface-finish.css?v=20261204-26">
+  <link rel="stylesheet" href="./interface-finish.css?v=20261204-27">
 </head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -208,6 +208,10 @@
         <div class="nav-mobile-group nav-group-support">
           <span class="nav-mobile-heading">PODRŠKA</span>
           <a href="#pitanja">Pomoć i FAQ</a>
+          <a class="nav-pilot-feedback" id="nav-pilot-feedback-open" href="#pilot-feedback-dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3L2.9 9.4l6.3-.9z"/></svg>
+            Ocijeni pilot-projekat
+          </a>
           <a href="#prijavi-problem">Prijavi problem</a>
           <a href="#kontakt">Kontakt organizatora</a>
           <a href="#privatnost">Privatnost podataka</a>
@@ -1182,8 +1186,59 @@
         <span>RADIO</span>
         <i class="race-radio__restore-indicator" aria-hidden="true"></i>
       </button>
-  </section>
-
+  <dialog class="pilot-feedback-dialog" id="pilot-feedback-dialog" aria-labelledby="pilot-feedback-title">
+    <form id="pilot-feedback-form" class="pilot-feedback-form" novalidate>
+      <div class="pilot-feedback-header">
+        <div>
+          <span class="pilot-feedback-kicker">POVRATNE INFORMACIJE · PILOT 2026/2027</span>
+          <h2 id="pilot-feedback-title">Ocijeni pilot-projekat</h2>
+          <p id="pilot-feedback-intro">Tvoje mišljenje pomaže da naredno izdanje bude jednostavnije i kvalitetnije.</p>
+        </div>
+        <button type="button" class="pilot-feedback-close" id="pilot-feedback-close" aria-label="Zatvori anketu">×</button>
+      </div>
+      <div class="pilot-feedback-progress-track" aria-hidden="true"><span id="pilot-feedback-progress"></span></div>
+      <div id="pilot-feedback-content">
+        <div class="pilot-feedback-step-meta">
+          <span id="pilot-feedback-step-title">Korak 1 od 5</span>
+          <span id="pilot-feedback-step">1/4</span>
+        </div>
+        <h3 class="pilot-feedback-question" id="pilot-feedback-question">Koliko je prijava na trku bila jednostavna?</h3>
+        <div id="pilot-feedback-rating-step">
+          <div class="pilot-feedback-stars" id="pilot-feedback-stars" role="radiogroup" aria-label="Ocjena od jedne do pet zvjezdica">
+            <button type="button" class="pilot-feedback-star" data-rating="1" role="radio" aria-checked="false" aria-label="1/5">★</button>
+            <button type="button" class="pilot-feedback-star" data-rating="2" role="radio" aria-checked="false" aria-label="2/5">★</button>
+            <button type="button" class="pilot-feedback-star" data-rating="3" role="radio" aria-checked="false" aria-label="3/5">★</button>
+            <button type="button" class="pilot-feedback-star" data-rating="4" role="radio" aria-checked="false" aria-label="4/5">★</button>
+            <button type="button" class="pilot-feedback-star" data-rating="5" role="radio" aria-checked="false" aria-label="5/5">★</button>
+          </div>
+          <p class="pilot-feedback-rating-hint" id="pilot-feedback-rating-hint">Veoma loše · Odlično</p>
+        </div>
+        <div class="pilot-feedback-comment-step" id="pilot-feedback-comment-step" hidden>
+          <label for="pilot-feedback-comment" id="pilot-feedback-comment-label">Tvoj prijedlog (opcionalno)</label>
+          <textarea id="pilot-feedback-comment" maxlength="200" rows="4" placeholder="Napiši ukratko šta ti je nedostajalo ili šta bismo mogli poboljšati…"></textarea>
+          <div class="pilot-feedback-comment-meta">
+            <p id="pilot-feedback-comment-hint">Bez imena i e-mail adrese, molimo.</p>
+            <span id="pilot-feedback-counter">0/200 znakova</span>
+          </div>
+        </div>
+        <label class="pilot-feedback-honeypot" aria-hidden="true">Ostavi prazno<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <p id="pilot-feedback-status" class="pilot-feedback-status" role="status" aria-live="polite"></p>
+        <div class="pilot-feedback-actions">
+          <button type="button" id="pilot-feedback-back" class="pilot-feedback-back" disabled>Nazad</button>
+          <span></span>
+          <button type="button" id="pilot-feedback-next" class="pilot-feedback-next">Dalje</button>
+          <button type="submit" id="pilot-feedback-submit" class="pilot-feedback-next" hidden>Pošalji ocjenu</button>
+        </div>
+      </div>
+      <div class="pilot-feedback-success" id="pilot-feedback-success" hidden>
+        <span class="pilot-feedback-success-icon" aria-hidden="true">★</span>
+        <h3>Hvala na izdvojenom vremenu!</h3>
+        <p>Tvoje ocjene su zabilježene. Pomoći će nam da unaprijedimo naredno izdanje trke.</p>
+        <button type="button" class="pilot-feedback-next">Zatvori</button>
+      </div>
+    </form>
+  </dialog>
+  
   <button class="back-to-top" id="back-to-top" type="button" aria-label="Vrati se na vrh stranice" title="Vrati se na vrh stranice">
     <span aria-hidden="true">↑</span>
   </button>
@@ -1240,6 +1295,7 @@
   <script src="./new-year-progress.js?v=20261129-03" defer></script>
   <script src="./new-year-countdown.js?v=20261130-01" defer></script>
   <script src="./radio-player.js?v=20261204-03" defer></script>
+  <script src="./pilot-feedback.js?v=20261204-01" defer></script>
   <script src="./share-event.js?v=20261204-01" defer></script>
   <script src="./theme-ui.js?v=20261201-01" defer></script>
   <script type="module">
