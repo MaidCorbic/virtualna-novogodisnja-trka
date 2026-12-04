@@ -217,8 +217,6 @@
   main > section :is(.grid, .cards-grid, .steps-grid, .activities-grid, .awards-grid, .event-results-grid, .community-grid, .faq-grid) {
     min-width: 0 !important;
   }
-  .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-  .activity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .awards-grid,
   .event-results-grid,
   .community-grid,
@@ -227,8 +225,6 @@
   .public-community-insights {
     grid-template-columns: minmax(0, 1fr) !important;
   }
-  .steps-section .step-card,
-  .activities-section .activity-tile,
   .awards-section .award-card,
   .faq-section .faq-item { min-width: 0 !important; }
 
@@ -798,8 +794,6 @@
   main > section.section { padding-block: 39px !important; }
   #pocetak .hero-copy h1 { font-size: clamp(31px, 9.5vw, 40px) !important; }
   #pocetak .challenge-card-facts { grid-template-columns: minmax(0, 1fr) !important; }
-  #ucesce .steps-grid { grid-template-columns: minmax(0, 1fr) !important; }
-  #aktivnosti .activity-grid { grid-template-columns: minmax(0, 1fr) !important; }
   #rokovi .dates-stats { grid-template-columns: minmax(0, 1fr) !important; }
   #nagrade .award-card { grid-template-columns: minmax(0, 1fr) !important; }
   #nagrade .award-copy { text-align: center !important; }
