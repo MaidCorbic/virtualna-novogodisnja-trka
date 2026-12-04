@@ -2230,3 +2230,35 @@ html[data-theme="dark"] #rokovi .date-explainer strong { color:#f0d49a !importan
     margin-inline: auto !important;
   }
 }
+
+
+/* Event result tiles: prevent intrinsic-width and content-box overflow on phones. */
+@media (max-width: 760px) {
+  #rezultati .event-results-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-inline: auto !important;
+    box-sizing: border-box !important;
+  }
+  #rezultati .event-results-grid > .event-result-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    justify-self: stretch !important;
+  }
+  #rezultati .event-results-grid > .event-result-card:first-child {
+    grid-column: 1 / -1 !important;
+    width: min(100%, 300px) !important;
+    justify-self: center !important;
+    margin-inline: auto !important;
+  }
+  #rezultati .event-results-grid > .event-result-card:last-child:not(.event-result-card-featured) {
+    grid-column: 1 / -1 !important;
+    width: min(calc(50% - 5px), 300px) !important;
+    justify-self: center !important;
+  }
+}
