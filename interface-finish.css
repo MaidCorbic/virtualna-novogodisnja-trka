@@ -144,11 +144,14 @@ html[data-palette="dark"] .a11y-widget summary {
 }
 @media(max-width:760px) {
   .a11y-widget .a11y-social-links {
-    right:12px!important;
+    right:max(12px,calc((100vw - 1440px)/2))!important;
     bottom:calc(132px + env(safe-area-inset-bottom,0px))!important;
     width:46px!important;
     gap:8px!important;
   }
+}
+@media(max-width:640px) {
+  .a11y-widget .a11y-social-links {right:10px!important}
 }
 @media(prefers-reduced-motion:reduce) {
   .a11y-widget .a11y-social-link,
