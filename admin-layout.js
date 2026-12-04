@@ -107,6 +107,18 @@
       link.removeAttribute("style");
       const oldBadge = link.querySelector("span");
       if (oldBadge) oldBadge.classList.add("admin-nav-count");
+      const textNodes = [...link.childNodes].filter(node => node.nodeType === Node.TEXT_NODE);
+      const currentLabel = textNodes.map(node => node.textContent).join(" ").replace(/\\s+/g, " ").trim();
+      let labelNode = link.querySelector(".admin-nav-label");
+      if (!labelNode) {
+        labelNode = create("span", "admin-nav-label", currentLabel || label);
+        textNodes.forEach(node => node.remove());
+        if (oldBadge && oldBadge.parentElement === link) link.insertBefore(labelNode, oldBadge);
+        else link.prepend(labelNode);
+      } else if (currentLabel) {
+        labelNode.textContent = currentLabel;
+        textNodes.forEach(node => node.remove());
+      }
       links.append(link);
     }
     if (!links.children.length) continue;
