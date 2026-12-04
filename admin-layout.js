@@ -155,7 +155,8 @@
       group.hidden = visible === 0;
     });
   };
-  search.addEventListener("input", filterModules);
+  search.addEventListener("focus", () => { if (mobileQuery.matches) setMobileNav(true); });
+  search.addEventListener("input", () => { if (mobileQuery.matches && search.value.trim()) setMobileNav(true); filterModules(); });
   filterModules();
 
   originalNav.addEventListener("click", event => {
