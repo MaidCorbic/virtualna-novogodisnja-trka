@@ -183,8 +183,23 @@ async function inspect(label, contextOptions) {
     auroraLayerPresent: !!document.querySelector("#aurora-sky-layer"),
     sixStepCards: document.querySelectorAll("#ucesce .steps-grid-six .step-card").length,
     nineActivityCards: document.querySelectorAll("#aktivnosti .activity-grid-premium .activity-tile-premium").length,
-    stepIcons: document.querySelectorAll("#ucesce .steps-grid-six .step-icon svg").length,
-    activityIcons: document.querySelectorAll("#aktivnosti .activity-grid-premium .activity-symbol svg").length,
+    stepIcons: document.querySelectorAll("#ucesce .steps-grid-six .step-icon, #ucesce .steps-grid-six svg").length,
+    activityIcons: document.querySelectorAll("#aktivnosti .activity-grid-premium .activity-symbol, #aktivnosti .activity-grid-premium svg").length,
+    faqTopics: document.querySelectorAll("#pitanja .faq-topic-grid > .faq-topic").length,
+    faqQuestions: document.querySelectorAll("#pitanja .faq-topic .faq-item").length,
+    faqTopicColumns: (() => { const grid = document.querySelector("#pitanja .faq-topic-grid"); return grid ? getComputedStyle(grid).gridTemplateColumns.split(/\\s+/).length : 0; })(),
+    faqTopicsFit: [...document.querySelectorAll("#pitanja .faq-topic")].every(card => { const r = card.getBoundingClientRect(); return r.width > 0 && r.left >= -1 && r.right <= window.innerWidth + 1; }),
+    activityContentSafe: [...document.querySelectorAll("#aktivnosti .activity-tile-premium")].every(card => {
+      const box = card.getBoundingClientRect(), title = card.querySelector("strong")?.getBoundingClientRect(), desc = card.querySelector("small")?.getBoundingClientRect();
+      return !!title && !!desc && title.top >= box.top + 40 && desc.top >= title.bottom - 1
+        && title.left >= box.left && title.right <= box.right + 1 && desc.left >= box.left && desc.right <= box.right + 1;
+    }),
+    ninthActivityCentered: (() => {
+      const cards = [...document.querySelectorAll("#aktivnosti .activity-tile-premium")];
+      if (cards.length !== 9 || window.innerWidth > 1023 || window.innerWidth <= 380) return true;
+      const r = cards[8].getBoundingClientRect();
+      return Math.abs((r.left + r.right) / 2 - window.innerWidth / 2) <= 8;
+    })(),
     stepGridColumns: (() => { const grid = document.querySelector("#ucesce .steps-grid-six"); return grid ? getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length : 0; })(),
     activityGridColumns: (() => { const grid = document.querySelector("#aktivnosti .activity-grid-premium"); return grid ? getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length : 0; })(),
     participantCardsFit: [...document.querySelectorAll("#ucesce .step-card, #aktivnosti .activity-tile-premium")].every(card => { const r = card.getBoundingClientRect(); return r.width > 0 && r.left >= -1 && r.right <= window.innerWidth + 1; }),
@@ -218,8 +233,14 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.auroraLayerPresent, true, `${label}: full-page night-sky layer is present`);
   assert.equal(metrics.sixStepCards, 6, `${label}: participant workflow contains six steps`);
   assert.equal(metrics.nineActivityCards, 9, `${label}: all nine participation options are present`);
-  assert.equal(metrics.stepIcons, 6, `${label}: each participant step has a decorative icon`);
-  assert.equal(metrics.activityIcons, 9, `${label}: each participation option has a decorative icon`);
+  assert.equal(metrics.stepIcons, 0, `${label}: participant journey cards remain icon-free`);
+  assert.equal(metrics.activityIcons, 0, `${label}: activity cards remain icon-free`);
+  assert.equal(metrics.faqTopics, 4, `${label}: FAQ is organized into four topic groups`);
+  assert.equal(metrics.faqQuestions, 15, `${label}: all fifteen FAQ answers remain present`);
+  assert.equal(metrics.faqTopicColumns, windowWidthForLabel(label) <= 760 ? 1 : 2, `${label}: FAQ topic grid uses the correct responsive layout`);
+  assert.equal(metrics.faqTopicsFit, true, `${label}: FAQ topic panels stay within the viewport`);
+  assert.equal(metrics.activityContentSafe, true, `${label}: activity labels do not overlap their number markers or card edges`);
+  assert.equal(metrics.ninthActivityCentered, true, `${label}: final activity card is centered on two-column layouts`);
   assert.equal(metrics.stepGridColumns, windowWidthForLabel(label) <= 760 ? 1 : windowWidthForLabel(label) <= 1023 ? 2 : 3, `${label}: participant steps use the correct responsive grid`);
   assert.equal(metrics.activityGridColumns, windowWidthForLabel(label) <= 380 ? 1 : windowWidthForLabel(label) <= 1023 ? 2 : 3, `${label}: nine activities use the correct responsive grid`);
   assert.equal(metrics.participantCardsFit, true, `${label}: participant cards stay within the viewport`);
