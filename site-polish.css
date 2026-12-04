@@ -3004,3 +3004,250 @@ input, textarea, select, option,
     vertical-align: -0.12em !important;
   }
 }
+
+
+/* Premium hero challenge card: clearer hierarchy, spacing and responsive composition. */
+.hero-event-card.challenge-glow-card {
+  border: 1px solid rgba(231, 201, 145, .48) !important;
+  border-radius: 25px !important;
+  padding: clamp(20px, 2.5vw, 30px) !important;
+  background:
+    radial-gradient(ellipse at 92% 4%, rgba(111, 183, 223, .23), transparent 38%),
+    radial-gradient(ellipse at 0% 100%, rgba(220, 181, 111, .13), transparent 42%),
+    linear-gradient(145deg, #071a2b 0%, #102f49 52%, #0a2035 100%) !important;
+  box-shadow: 0 25px 65px rgba(1, 13, 25, .36), inset 0 1px 0 rgba(255,255,255,.16) !important;
+}
+.challenge-glow-card .challenge-card-head { margin-bottom: 9px !important; }
+.challenge-glow-card .challenge-card-brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 7px 11px !important;
+  border: 1px solid rgba(232, 196, 119, .42) !important;
+  border-radius: 999px !important;
+  background: rgba(232, 196, 119, .10) !important;
+  color: #f2d59e !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  letter-spacing: .16em !important;
+}
+.challenge-glow-card .challenge-card-season {
+  margin: 8px 0 22px !important;
+  color: #fff !important;
+  font-size: clamp(25px, 3vw, 34px) !important;
+  font-weight: 900 !important;
+  letter-spacing: -.045em !important;
+}
+.challenge-glow-card .challenge-main-period {
+  padding: 16px 17px !important;
+  border: 1px solid rgba(178, 208, 230, .22) !important;
+  border-radius: 15px !important;
+  background: rgba(3, 17, 30, .40) !important;
+}
+.challenge-glow-card .challenge-period-label {
+  margin: 0 0 10px !important;
+  color: #d6e8f6 !important;
+  font-size: 10px !important;
+  font-weight: 850 !important;
+  letter-spacing: .13em !important;
+}
+.challenge-glow-card .challenge-dates {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: baseline !important;
+  gap: 8px 12px !important;
+}
+.challenge-glow-card .challenge-date {
+  color: #fff !important;
+  font-size: clamp(19px, 2.2vw, 25px) !important;
+  font-weight: 900 !important;
+  letter-spacing: -.035em !important;
+}
+.challenge-glow-card .challenge-date-separator {
+  color: #e8c477 !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+}
+.challenge-glow-card .challenge-distance-panel {
+  margin-top: 13px !important;
+  border-radius: 16px !important;
+}
+.challenge-glow-card .challenge-late-period {
+  margin-top: 12px !important;
+  border-radius: 15px !important;
+}
+.challenge-glow-card .challenge-card-facts {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin-top: 12px !important;
+}
+.challenge-glow-card .challenge-fact {
+  border-radius: 13px !important;
+  padding: 12px 14px !important;
+}
+@media (max-width: 760px) {
+  .hero-event-card.challenge-glow-card {
+    padding: 17px !important;
+    border-radius: 20px !important;
+  }
+  .challenge-glow-card .challenge-card-season {
+    margin-bottom: 15px !important;
+    font-size: 27px !important;
+  }
+  .challenge-glow-card .challenge-main-period {
+    padding: 14px !important;
+  }
+  .challenge-glow-card .challenge-dates {
+    gap: 5px 8px !important;
+  }
+  .challenge-glow-card .challenge-date {
+    font-size: clamp(18px, 5.1vw, 22px) !important;
+  }
+  .challenge-glow-card .challenge-card-facts {
+    gap: 8px !important;
+  }
+}
+
+/* Remove direct email and social actions; retain the contact form and offer accessibility settings. */
+.contact-accessibility-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  width: fit-content !important;
+  min-height: 42px !important;
+  margin-top: 18px !important;
+  padding: 10px 15px !important;
+  border: 1px solid rgba(196, 164, 105, .48) !important;
+  border-radius: 10px !important;
+  background: rgba(196, 164, 105, .10) !important;
+  color: inherit !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+}
+.contact-accessibility-link:hover,
+.contact-accessibility-link:focus-visible {
+  border-color: #c6a66d !important;
+  background: rgba(196, 164, 105, .18) !important;
+  outline-offset: 3px !important;
+}
+.contact-direct, .contact-social-links { display: none !important; }
+
+/* Place rules 01–03 and 04–07 side by side on mobile; keep the third group full width. */
+@media (max-width: 760px) {
+  #pravila .rules-groups {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 11px !important;
+  }
+  #pravila .rules-group {
+    min-width: 0 !important;
+    padding: 12px 10px !important;
+    border-radius: 14px !important;
+  }
+  #pravila .rules-group:nth-child(3) {
+    grid-column: 1 / -1 !important;
+  }
+  #pravila .rules-group-heading {
+    display: grid !important;
+    justify-items: center !important;
+    gap: 8px !important;
+    margin-bottom: 11px !important;
+    padding-bottom: 10px !important;
+    text-align: center !important;
+  }
+  #pravila .rules-group-heading > span {
+    min-width: 0 !important;
+    min-height: 30px !important;
+    padding: 5px 9px !important;
+    font-size: 10px !important;
+  }
+  #pravila .rules-group-heading > div,
+  #pravila .rules-group-heading h3,
+  #pravila .rules-group-heading p {
+    width: 100% !important;
+    text-align: center !important;
+  }
+  #pravila .rules-group-heading h3 {
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+  }
+  #pravila .rules-group-heading p {
+    font-size: 10px !important;
+    line-height: 1.45 !important;
+  }
+  #pravila .rules-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+  }
+  #pravila .rule-card {
+    grid-template-columns: 28px minmax(0, 1fr) !important;
+    gap: 8px !important;
+    padding: 9px !important;
+  }
+  #pravila .rule-card > span {
+    width: 26px !important;
+    height: 26px !important;
+    font-size: 10px !important;
+  }
+  #pravila .rule-card h3 {
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+  }
+  #pravila .rule-card p {
+    font-size: 10px !important;
+    line-height: 1.5 !important;
+  }
+}
+@media (max-width: 380px) {
+  #pravila .rules-groups { gap: 8px !important; }
+  #pravila .rules-group { padding: 10px 8px !important; }
+  #pravila .rules-group-heading h3 { font-size: 12px !important; }
+}
+
+/* Pull the shared result section closer to the awards above it. */
+#rezultati.event-results-section {
+  padding-top: 8px !important;
+}
+#rezultati > .wrap > .section-heading {
+  margin-bottom: 10px !important;
+}
+
+/* Make the public ranking heading, description, controls and table unambiguously centered. */
+#poredak .leaderboard-heading {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+  text-align: center !important;
+}
+#poredak .leaderboard-heading > div:first-child {
+  width: 100% !important;
+  text-align: center !important;
+}
+#poredak .leaderboard-heading .section-kicker,
+#poredak .leaderboard-heading h3,
+#poredak .leaderboard-heading p {
+  display: block !important;
+  width: 100% !important;
+  margin-inline: auto !important;
+  text-align: center !important;
+}
+#poredak .leaderboard-controls {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+#poredak .leaderboard-status {
+  width: 100% !important;
+  text-align: center !important;
+}
+#poredak .leaderboard-table th,
+#poredak .leaderboard-table td {
+  vertical-align: middle !important;
+}
