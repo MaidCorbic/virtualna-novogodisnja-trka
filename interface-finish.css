@@ -632,6 +632,7 @@ html body .a11y-widget .a11y-social-links {
     border:1px solid rgba(177,132,57,.42)!important;
     border-radius:50%!important;
     background:linear-gradient(145deg,#f5dfad 0%,#e7c477 100%)!important;
+    background-color:#e8c477!important;
     color:#102744!important;
     box-shadow:0 3px 10px rgba(93,67,27,.14),inset 0 1px rgba(255,255,255,.72)!important;
     text-decoration:none!important;
@@ -903,7 +904,7 @@ html body .a11y-widget .a11y-social-links {
     justify-content:center!important;
     width:100%!important;
     height:auto!important;
-    min-height:270px!important;
+    min-height:320px!important;
     margin:0 auto!important;
     padding:12px 4px 14px!important;
     box-sizing:border-box!important;
@@ -914,7 +915,7 @@ html body .a11y-widget .a11y-social-links {
     width:auto!important;
     height:auto!important;
     max-width:min(100%,280px)!important;
-    max-height:300px!important;
+    max-height:280px!important;
     object-fit:contain!important;
     object-position:center center!important;
     margin-inline:auto!important;
@@ -985,10 +986,10 @@ html body .a11y-widget .a11y-social-links {
 @media(max-width:380px) {
   #nagrade .podium-ranking {max-width:100%!important}
   #nagrade .podium-card {padding-inline:11px!important}
-  #nagrade .podium-object {min-height:250px!important}
+  #nagrade .podium-object {min-height:300px!important}
   #nagrade .bib-object {min-height:270px!important}
   #nagrade .bib-plate {width:min(100%,238px)!important}
-  #nagrade .podium-object img {max-width:min(100%,260px)!important;max-height:280px!important}
+  #nagrade .podium-object img {max-width:min(100%,260px)!important;max-height:260px!important}
 }
 
 
