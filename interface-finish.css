@@ -1483,7 +1483,7 @@ html body .a11y-widget .a11y-social-links {
   position:absolute;
   z-index:-1;
   left:-3%;right:-3%;bottom:-7px;height:9px;
-  border:1px solid color-mix(in srgb,var(--podium-metal,#d8b365) 72%,#344a60)!important;
+  border:1px solid var(--podium-metal,#d8b365)!important;
   border-radius:2px 2px 7px 7px;
   background:linear-gradient(90deg,#07172a,#1d3d59 45%,#0a1b2e)!important;
   box-shadow:0 7px 10px rgba(4,18,32,.2);
@@ -1658,8 +1658,8 @@ html[data-theme="dark"] textarea:focus-visible {
 }
 @keyframes snow-fall {
   0% { transform:translate3d(0,-8vh,0) rotate(0deg); }
-  32% { transform:translate3d(calc(var(--drift)*.28),30vh,0) rotate(calc(var(--snow-rotation)*.28)); }
-  68% { transform:translate3d(calc(var(--drift)*-.18),72vh,0) rotate(calc(var(--snow-rotation)*.72)); }
+  32% { transform:translate3d(var(--drift-mid),30vh,0) rotate(var(--rotation-mid)); }
+  68% { transform:translate3d(var(--drift-back),72vh,0) rotate(var(--rotation-end)); }
   100% { transform:translate3d(var(--drift),112vh,0) rotate(var(--snow-rotation)); }
 }
 @media (max-width:760px) {
