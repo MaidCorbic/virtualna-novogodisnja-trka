@@ -257,7 +257,6 @@
   }
   .challenge-glow-card .challenge-card-facts { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .countdown-section { padding-block: 34px !important; }
-  .countdown-section .countdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px !important; }
   .countdown-section .countdown-unit { min-width: 0 !important; padding: 12px 8px !important; }
 
   /* Result area, leaderboard and tables must not create page-wide horizontal scroll. */
@@ -732,7 +731,6 @@
   #prijava .status-legend-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; }
 
   /* Support forms, calendar, volunteer application and contact. */
-  #prijavi-problem .issue-report-section,
   #prijavi-problem { min-width: 0 !important; }
   #prijavi-problem .issue-report-copy { margin-bottom: 18px !important; }
   #prijavi-problem .issue-report-points { gap: 8px !important; }
