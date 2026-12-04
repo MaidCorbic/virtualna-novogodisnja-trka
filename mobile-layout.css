@@ -574,12 +574,7 @@
   #rokovi .date-row p { font-size: 11px !important; line-height: 1.6 !important; text-align: left !important; }
   #rokovi .date-explainer { padding: 14px !important; font-size: 11px !important; line-height: 1.6 !important; }
 
-  /* FAQ, awards and shared progress. */
-  #pitanja .faq-list { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; }
-  #pitanja .faq-item { border-radius: 13px !important; }
-  #pitanja .faq-item summary { padding: 14px 15px !important; font-size: 12px !important; line-height: 1.5 !important; }
-  #pitanja .faq-item > p { padding: 0 15px 15px !important; font-size: 11px !important; line-height: 1.65 !important; }
-
+  /* Awards and shared progress. */
   #nagrade .awards-grid {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
