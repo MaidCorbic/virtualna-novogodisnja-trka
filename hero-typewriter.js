@@ -8,6 +8,7 @@
 
   const languageSelect = document.getElementById("language-select");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const isMobile = window.matchMedia("(max-width: 760px)");
   const copy = {
     bs: "Trči, hodaj ili plivaj. Ostvari 4\u00a0km, bilo gdje u svijetu. Svaki kilometar je korak bliže tvom cilju.",
     en: "Run, walk or swim. Complete 4\u00a0km, anywhere in the world. Every kilometre brings you closer to your goal.",
@@ -36,7 +37,7 @@
     paragraph.setAttribute("aria-label", phrase);
     paragraph.classList.remove("is-static");
 
-    if (prefersReducedMotion.matches || document.visibilityState === "hidden") {
+    if ((prefersReducedMotion.matches && !isMobile.matches) || document.visibilityState === "hidden") {
       showStatic(phrase);
       return;
     }
@@ -85,6 +86,9 @@
     }
   });
   prefersReducedMotion.addEventListener?.("change", start);
+  isMobile.addEventListener?.("change", start);
+  window.addEventListener("pageshow", start);
+  window.addEventListener("orientationchange", () => window.setTimeout(start, 120));
 
-  start();
+  window.requestAnimationFrame(start);
 })();
