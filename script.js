@@ -332,19 +332,25 @@
     snowLayer.replaceChildren();
     snowLayer.classList.toggle("is-enabled", snowEnabled);
     if (!snowEnabled) return;
-    const count = mobileSnowQuery.matches ? (saveData ? 22 : 30) : (saveData ? 26 : 42);
+    const count = mobileSnowQuery.matches
+      ? (saveData ? 16 : 24)
+      : (saveData ? 22 : 36);
     const fragment = document.createDocumentFragment();
     for (let i = 0; i < count; i += 1) {
       const flake = document.createElement("span");
-      const size = 2 + Math.random() * 3;
-      flake.className = "snowflake";
+      const depth = Math.random();
+      const crystal = depth > .72;
+      const soft = depth < .16;
+      const size = soft ? 3 + Math.random() * 3 : crystal ? 3 + Math.random() * 2 : 1.5 + Math.random() * 2.4;
+      flake.className = "snowflake" + (crystal ? " snowflake-crystal" : soft ? " snowflake-soft" : "");
       flake.style.left = Math.random() * 100 + "%";
-      flake.style.width = size + "px";
-      flake.style.height = size + "px";
-      flake.style.opacity = String(.25 + Math.random() * .65);
-      flake.style.setProperty("--drift", (Math.random() * 90 - 45) + "px");
-      flake.style.setProperty("--snow-duration", (10 + Math.random() * 14) + "s");
-      flake.style.animationDelay = (-Math.random() * 22) + "s";
+      flake.style.width = size.toFixed(1) + "px";
+      flake.style.height = size.toFixed(1) + "px";
+      flake.style.opacity = String(soft ? .14 + Math.random() * .18 : crystal ? .34 + Math.random() * .22 : .2 + Math.random() * .36);
+      flake.style.setProperty("--drift", (Math.random() * 56 - 28).toFixed(1) + "px");
+      flake.style.setProperty("--snow-duration", (15 + Math.random() * 15).toFixed(1) + "s");
+      flake.style.setProperty("--snow-rotation", (Math.random() * 150 - 75).toFixed(1) + "deg");
+      flake.style.animationDelay = (-Math.random() * 30).toFixed(1) + "s";
       fragment.appendChild(flake);
     }
     snowLayer.appendChild(fragment);
