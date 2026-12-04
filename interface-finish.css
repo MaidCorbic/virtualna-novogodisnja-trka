@@ -590,7 +590,7 @@ html body .a11y-widget .a11y-social-links {
     flex:0 1 auto!important;
     min-width:0!important;
     gap:7px!important;
-    margin:0 auto 0 0!important;
+    margin:0!important;
   }
   .site-header .brand-edition-separator,
   .site-header .brand-edition-mark {display:none!important}
