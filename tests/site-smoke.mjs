@@ -125,8 +125,9 @@ async function inspect(label, contextOptions) {
     dateMarkersAligned: (() => { const rows=[...document.querySelectorAll("#rokovi .date-timeline > .date-row")]; const markers=rows.map(row=>({row:row.getBoundingClientRect(),marker:row.querySelector(":scope > .date-marker")?.getBoundingClientRect(),style:getComputedStyle(row.querySelector(":scope > .date-marker"))})); if(rows.length!==4||markers.some(x=>!x.marker||x.style.position!=="static"))return false; return markers.every(x=>x.marker.left>=x.row.left-1&&x.marker.right<=x.row.right+1&&x.marker.width>=29&&x.marker.width<=39)&&Math.max(...markers.map(x=>x.marker.left))-Math.min(...markers.map(x=>x.marker.left))<=2; })(),
     dateContentFits: (() => { const rows=[...document.querySelectorAll("#rokovi .date-timeline > .date-row")]; return rows.length===4&&rows.every(row=>{const rr=row.getBoundingClientRect(),h=row.querySelector("h3"),p=row.querySelector("p"),cr=row.querySelector(":scope > div:last-child")?.getBoundingClientRect(); return rr.width>0&&rr.left>=-1&&rr.right<=window.innerWidth+1&&!!cr&&cr.left>=rr.left&&cr.right<=rr.right+1&&(!h||h.scrollWidth<=h.clientWidth+2)&&(!p||p.scrollWidth<=p.clientWidth+2);}); })(),
     dateRowsDoNotOverlap: (() => { const rs=[...document.querySelectorAll("#rokovi .date-timeline > .date-row")].map(el=>el.getBoundingClientRect()); return rs.length===4&&rs.every((r,i)=>i===0||r.top>=rs[i-1].bottom-1); })(),
-    floatingControlsIconOnly: (() => { const links=[...document.querySelectorAll(".a11y-social-links > a")],summary=document.querySelector(".a11y-widget summary"),controls=[...links,summary]; return links.length===2&&!!summary&&controls.every(el=>!!el&&!(el.innerText||"").trim()&&!!el.querySelector("svg")&&!!el.getAttribute("aria-label")&&getComputedStyle(el).textDecorationLine==="none"); })(),
-    floatingControlsCentered: (() => { const controls=[...document.querySelectorAll(".a11y-social-links > a"),document.querySelector(".a11y-widget summary")]; return controls.length===3&&controls.every(el=>{if(!el)return false;const r=el.getBoundingClientRect(),icon=el.querySelector("svg")?.getBoundingClientRect(); return !!icon&&r.width>=44&&r.width<=50&&r.height>=44&&r.height<=50&&Math.abs((icon.left+icon.right)/2-(r.left+r.right)/2)<=3&&Math.abs((icon.top+icon.bottom)/2-(r.top+r.bottom)/2)<=3;}); })(),
+    mobileHeaderSticky: (() => { const header=document.querySelector(".site-header"); return !!header && (window.innerWidth>760 || getComputedStyle(header).position==="sticky"); })(),
+    mobileHeaderSocialVisibility: (() => { const nav=document.querySelector(".site-header .mobile-header-social"),links=[...(nav?.querySelectorAll("a")||[])]; if(!nav||links.length!==2)return false; const visible=getComputedStyle(nav).display!=="none"&&links.every(a=>{const r=a.getBoundingClientRect();return r.width>=31&&r.height>=31&&r.left>=-1&&r.right<=window.innerWidth+1;}); return window.innerWidth>760 ? getComputedStyle(nav).display==="none" : visible; })(),
+    mobileHeaderSocialBackground: (() => { if(window.innerWidth>760)return true; const links=[...document.querySelectorAll(".site-header .mobile-header-social a")]; return links.length===2&&links.every(a=>{const style=getComputedStyle(a),r=a.getBoundingClientRect();return style.backgroundColor!=="rgba(0, 0, 0, 0)"&&r.width>=31&&r.height>=31&&!!a.querySelector("svg");}); })(),
     worldMapPresent: !!document.querySelector("#participant-world-map"),
     finisherWallPresent: !!document.querySelector("#finisher-wall"),
     eventCalendarPresent: !!document.querySelector("#event-calendar-grid"),
@@ -182,8 +183,9 @@ async function inspect(label, contextOptions) {
     winterDividersHidden: (() => { const dividers = [...document.querySelectorAll(".winter-section-end")]; return dividers.length === 0 || dividers.every(el => getComputedStyle(el).display === "none"); })(),
     contactSnowflakeRemoved: (() => { const contact = document.querySelector("#kontakt"); if (!contact) return false; const after = getComputedStyle(contact, "::after"); return after.display === "none" && after.content === "none"; })(),
     interfaceFinishCssLinked: !!document.querySelector('link[href*="interface-finish.css"]'),
-    mobileLeaderboardCardLayout: (() => { if (window.innerWidth > 760) return true; const table = document.querySelector("#poredak .leaderboard-table"), body = table?.querySelector("tbody"), row = body?.querySelector("tr"); return !!table && !!body && getComputedStyle(table).display === "block" && getComputedStyle(body).display === "grid" && (!row || getComputedStyle(row).display === "grid"); })(),
-    floatingCircleBackgroundsTransparent: (() => { const controls = [...document.querySelectorAll(".a11y-social-links > a"), document.querySelector(".a11y-widget summary")]; return controls.length === 3 && controls.every(el => { const icon = el.querySelector(".a11y-social-icon, .a11y-widget-icon"); return getComputedStyle(el).backgroundColor === "rgba(0, 0, 0, 0)" && !!icon && getComputedStyle(icon).backgroundColor === "rgba(0, 0, 0, 0)"; }); })(),
+    mobileLeaderboardTableLayout: (() => { if(window.innerWidth>760)return true; const table=document.querySelector("#poredak .leaderboard-table"),body=table?.querySelector("tbody"),row=body?.querySelector("tr"),wrap=table?.closest(".leaderboard-table-wrap"); return !!table&&!!body&&!!wrap&&getComputedStyle(table).display==="table"&&getComputedStyle(body).display==="table-row-group"&&(!row||getComputedStyle(row).display==="table-row")&&["auto","scroll"].includes(getComputedStyle(wrap).overflowX)&&table.scrollWidth>=wrap.clientWidth; })(),
+    mobileAwardCardsFit: (() => { if(window.innerWidth>760)return true; const cards=[...document.querySelectorAll("#nagrade .podium-card")]; if(cards.length!==3)return false; return cards.every(card=>{const cr=card.getBoundingClientRect(),object=card.querySelector(".podium-object"),base=card.querySelector(".podium-base"); if(cr.left< -1||cr.right>window.innerWidth+1||!object||!base)return false; const inside=(node,parent)=>{const r=node.getBoundingClientRect(),p=parent.getBoundingClientRect();return r.width>0&&r.left>=p.left-1&&r.right<=p.right+1&&r.top>=p.top-1&&r.bottom<=p.bottom+1;}; const image=object.querySelector("img"),plate=object.querySelector(".bib-plate"); return inside(object,card)&&inside(base,card)&&(!image||(getComputedStyle(image).objectFit==="contain"&&inside(image,object)))&&(!plate||inside(plate,object));}); })(),
+    mobileHeaderScriptLoaded: !!document.querySelector('script[src*="mobile-header.js"]'),
     mobileHeroFits: (() => {
       if (window.innerWidth > 760) return true;
       const title = document.querySelector(".hero-copy h1");
@@ -227,8 +229,7 @@ async function inspect(label, contextOptions) {
     faqTopicsFit: [...document.querySelectorAll("#pitanja .faq-topic")].every(card => { const r = card.getBoundingClientRect(); return r.width > 0 && r.left >= -1 && r.right <= window.innerWidth + 1; }),
     faqAnswerFontSize: (() => { const el = document.querySelector("#pitanja .faq-item > p"); return el ? parseFloat(getComputedStyle(el).fontSize) : 0; })(),
     faqBoldSubparts: [...document.querySelectorAll("#pitanja .faq-item > p strong")].length,
-    floatingSocialLinks: [...document.querySelectorAll(".a11y-social-links > a")].map(a => ({href:a.href,label:(a.innerText||"").trim(),target:a.target,rel:a.rel,rect:(() => { const r=a.getBoundingClientRect(); return {left:r.left,right:r.right,width:r.width,height:r.height}; })()})),
-    floatingSocialsAligned: (() => { const links=[...document.querySelectorAll(".a11y-social-links > a")]; const summary=document.querySelector(".a11y-widget summary"); const sr=summary?.getBoundingClientRect(); const wr=document.querySelector(".a11y-widget")?.getBoundingClientRect(); const items=links.map(a=>{const r=a.getBoundingClientRect(),st=getComputedStyle(a);return {left:r.left,right:r.right,width:r.width,height:r.height,display:st.display,position:st.position};}); return {ok:links.length===2&&!!sr&&links.every(a=>{const r=a.getBoundingClientRect();return r.width>0&&r.height>=44&&Math.abs(r.right-sr.right)<=1&&r.left>=-1&&r.right<=window.innerWidth+1;}),viewport:window.innerWidth,summary:sr?{left:sr.left,right:sr.right,width:sr.width,height:sr.height}:null,widget:wr?{left:wr.left,right:wr.right,width:wr.width,height:wr.height}:null,links:items}; })(),
+    headerSocialLinks: [...document.querySelectorAll(".site-header .mobile-header-social > a")].map(a=>({href:a.href,label:a.getAttribute("aria-label")||"",target:a.target,rel:a.rel,rect:(()=>{const r=a.getBoundingClientRect();return{left:r.left,right:r.right,width:r.width,height:r.height};})()})),
     
     privacyStylesheetLinked: !!document.querySelector('link[href*="privacy-policy.css"]'),
     privacyOverviewCards: document.querySelectorAll("#privatnost .privacy-overview-card").length,
@@ -271,8 +272,12 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.winterDividersHidden, true, `${label}: snowflake section dividers are hidden on every viewport`);
   assert.equal(metrics.contactSnowflakeRemoved, true, `${label}: decorative snowflake is removed from the contact section`);
   assert.equal(metrics.interfaceFinishCssLinked, true, `${label}: final public UI stylesheet is loaded`);
-  assert.equal(metrics.mobileLeaderboardCardLayout, true, `${label}: mobile leaderboard uses responsive participant cards`);
-  assert.equal(metrics.floatingCircleBackgroundsTransparent, true, `${label}: floating social and accessibility circles have transparent backgrounds`);
+  assert.equal(metrics.mobileLeaderboardTableLayout, true, `${label}: mobile leaderboard retains the desktop table structure inside its own scroller`);
+  assert.equal(metrics.mobileAwardCardsFit, true, `${label}: mobile start-number, diploma and medal visuals remain fully inside their cards`);
+  assert.equal(metrics.mobileHeaderSticky, true, `${label}: mobile header remains sticky while scrolling`);
+  assert.equal(metrics.mobileHeaderSocialVisibility, true, `${label}: social icons are hidden on desktop and visible inside the mobile header`);
+  assert.equal(metrics.mobileHeaderSocialBackground, true, `${label}: mobile header social icons have a visible background and fit the header`);
+  assert.equal(metrics.mobileHeaderScriptLoaded, true, `${label}: footer-aware mobile header behaviour is loaded`);
   assert.equal(metrics.mobileHeroFits, true, `${label}: hero heading fits the viewport with readable type`);
   assert.equal(metrics.mobileRegisterTarget, true, `${label}: registration CTA fits and has a usable touch height`);
   assert.equal(metrics.mobileMenuTarget, true, `${label}: menu button meets the 44px touch target`);
@@ -288,11 +293,9 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.faqQuestions, 21, `${label}: all twenty-one FAQ answers remain present`);
   assert.ok(metrics.faqAnswerFontSize >= (windowWidthForLabel(label) <= 760 ? 14 : 15), `${label}: FAQ answer text remains readable at the intended size`);
   assert.ok(metrics.faqBoldSubparts >= 20, `${label}: FAQ answer key points are emphasized`);
-  assert.equal(metrics.floatingSocialLinks.length, 2, `${label}: Facebook and Instagram shortcuts are present`);
-  assert.deepEqual(metrics.floatingSocialLinks.map(x=>x.href), ["https://www.facebook.com/xcelenge","https://www.instagram.com/itsmakisha"], `${label}: social shortcuts open the existing organiser profiles`);
-  assert.equal(metrics.floatingSocialsAligned.ok, true, `${label}: social shortcuts match the accessibility launcher and fit the viewport: ${JSON.stringify(metrics.floatingSocialsAligned)}`);
-  assert.ok(metrics.floatingControlsIconOnly, `${label}: Facebook, Instagram and accessibility controls have symbols only and retain accessible names`);
-  assert.ok(metrics.floatingControlsCentered, `${label}: all three floating icons are centered in equal circular controls`);
+  assert.equal(metrics.headerSocialLinks.length, 2, `${label}: Facebook and Instagram links are present in the mobile header`);
+  assert.deepEqual(metrics.headerSocialLinks.map(x=>x.href), ["https://www.facebook.com/xcelenge","https://www.instagram.com/itsmakisha"], `${label}: header social links open the organiser profiles`);
+  assert.ok(metrics.headerSocialLinks.every(x=>x.label&&x.width>0?true:label.startsWith("desktop")), `${label}: header social links retain accessible labels`);
   assert.equal(metrics.supportDatesCssLinked, true, `${label}: new issue support and dates stylesheet is loaded`);
   assert.ok(metrics.issueReportPresent && metrics.issueReportCentered && metrics.issueReportCardFits, `${label}: issue report and its form are centered and fit their card`);
   assert.equal(metrics.issueReportColumnCount, windowWidthForLabel(label) > 980 ? 2 : 1, `${label}: issue report uses a balanced desktop or stacked mobile layout`);
@@ -384,6 +387,16 @@ async function inspect(label, contextOptions) {
   assert.ok(metrics.eventCalendarPresent, `${label}: event calendar is present`);
   assert.ok(metrics.finalReportHidden, `${label}: final report remains hidden before the event period ends`);
   assert.ok(metrics.scrollWidth <= metrics.width + 1, `${label}: horizontal overflow ${metrics.scrollWidth}px > ${metrics.width}px`);
+  if (label.startsWith("mobile")) {
+    await page.locator(".site-footer").scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector(".site-header")?.classList.contains("is-footer-visible"), null, { timeout: 3000 });
+    const hiddenAtFooter = await page.locator(".site-header").evaluate(node => getComputedStyle(node).visibility === "hidden" && node.getAttribute("aria-hidden") === "true");
+    assert.equal(hiddenAtFooter, true, `${label}: sticky header hides when the footer enters the viewport`);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await page.waitForFunction(() => !document.querySelector(".site-header")?.classList.contains("is-footer-visible"), null, { timeout: 3000 });
+    const restoredAfterFooter = await page.locator(".site-header").evaluate(node => getComputedStyle(node).visibility !== "hidden" && node.getAttribute("aria-hidden") === "false");
+    assert.equal(restoredAfterFooter, true, `${label}: sticky header returns when scrolling away from the footer`);
+  }
   await page.screenshot({ path: `artifacts/${label}.png`, fullPage: true });
   await context.close();
 }
