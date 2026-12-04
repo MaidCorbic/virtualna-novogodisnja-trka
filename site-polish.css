@@ -1845,29 +1845,6 @@ main .form-card { min-width: 0; }
   #pravila .rules-group .rule-card p{margin:0!important;color:#c9d9e6!important;font-size:13px!important;line-height:1.72!important}
 }
 
-/* FAQ accordion: clearer hierarchy, elevated cards and comfortable touch targets. */
-#pitanja .faq-list{display:grid!important;gap:12px!important}
-#pitanja .faq-item{overflow:hidden!important;border:1px solid rgba(126,165,194,.28)!important;border-radius:15px!important;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(241,247,252,.98))!important;box-shadow:0 9px 25px rgba(10,35,57,.07)!important;transition:border-color .2s ease,box-shadow .2s ease!important}
-#pitanja .faq-item[open]{border-color:rgba(91,157,198,.62)!important;box-shadow:0 13px 30px rgba(10,48,76,.11)!important}
-#pitanja .faq-item>summary{position:relative!important;display:flex!important;align-items:center!important;min-height:68px!important;padding:16px 58px 16px 19px!important;color:#173b58!important;font-size:15px!important;font-weight:850!important;line-height:1.45!important;text-align:left!important;cursor:pointer!important;list-style:none!important}
-#pitanja .faq-item>summary::-webkit-details-marker{display:none!important}
-#pitanja .faq-item>summary::after{top:50%!important;right:16px!important;transform:translateY(-50%)!important;display:grid!important;place-items:center!important;width:29px!important;height:29px!important;border:1px solid rgba(184,139,69,.38)!important;border-radius:50%!important;background:rgba(184,139,69,.1)!important;color:#936d30!important;font-size:17px!important}
-#pitanja .faq-item>p{margin:0!important;padding:0 19px 19px!important;color:#52677b!important;font-size:14px!important;line-height:1.75!important;text-align:left!important}
-html[data-theme="dark"] #pitanja .faq-item{border-color:rgba(119,160,190,.28)!important;background:linear-gradient(145deg,#18334b,#11283d)!important}
-html[data-theme="dark"] #pitanja .faq-item>summary{color:#f1f7fc!important}
-html[data-theme="dark"] #pitanja .faq-item>p{color:#c4d4e1!important}
-@media(max-width:760px){
-  #pitanja.faq-section{padding-block:48px!important}
-  #pitanja .section-heading{margin-bottom:24px!important}
-  #pitanja .section-heading h2{font-size:clamp(30px,8vw,38px)!important;line-height:1.12!important}
-  #pitanja .section-heading>p{max-width:34ch!important;margin-inline:auto!important;font-size:14px!important;line-height:1.65!important}
-  #pitanja .faq-list{gap:10px!important}
-  #pitanja .faq-item{border-radius:14px!important}
-  #pitanja .faq-item>summary{min-height:66px!important;padding:15px 53px 15px 15px!important;font-size:14px!important;line-height:1.45!important}
-  #pitanja .faq-item>summary::after{right:13px!important;width:27px!important;height:27px!important}
-  #pitanja .faq-item>p{padding:0 15px 17px!important;font-size:13px!important;line-height:1.75!important}
-}
-
 /* Registration is the main participant action: distinct card and clearer form hierarchy. */
 #registracijski-obrazac.registration-card{position:relative!important;isolation:isolate!important;overflow:hidden!important;border:1px solid rgba(102,166,207,.5)!important;border-radius:22px!important;background:radial-gradient(ellipse at 100% 0%,rgba(79,157,205,.16),transparent 38%),linear-gradient(145deg,#fff 0%,#f3f8fc 62%,#edf5fa 100%)!important;box-shadow:0 22px 56px rgba(13,48,75,.13),inset 0 1px 0 rgba(255,255,255,.95)!important}
 #registracijski-obrazac.registration-card::before{content:""!important;position:absolute!important;z-index:-1!important;top:0!important;left:0!important;right:0!important;height:5px!important;background:linear-gradient(90deg,#1d6895,#64b2d8 52%,#d6b36f)!important}
