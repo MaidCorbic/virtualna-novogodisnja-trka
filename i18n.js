@@ -779,13 +779,6 @@
       const open = menuButton.getAttribute("aria-expanded") === "true";
       menuButton.setAttribute("aria-label", selected === "en" ? (open ? "Close menu" : "Open menu") : selected === "de" ? (open ? "Menü schließen" : "Menü öffnen") : (open ? "Zatvori meni" : "Otvori meni"));
     }
-    const prev=document.querySelector("[data-carousel-prev]"),next=document.querySelector("[data-carousel-next]"),pause=document.querySelector("[data-carousel-toggle]");
-    if(prev) prev.setAttribute("aria-label",selected==="en"?"Previous image":selected==="de"?"Vorheriges Bild":"Prethodni prizor");
-    if(next) next.setAttribute("aria-label",selected==="en"?"Next image":selected==="de"?"Nächstes Bild":"Sljedeći prizor");
-    if(pause) {
-      const paused = pause.getAttribute("aria-pressed") === "true";
-      pause.setAttribute("aria-label", selected === "en" ? (paused ? "Resume automatic slideshow" : "Pause automatic slideshow") : selected === "de" ? (paused ? "Automatischen Wechsel fortsetzen" : "Automatischen Wechsel pausieren") : (paused ? "Nastavi automatsku promjenu" : "Pauziraj automatsku promjenu"));
-    }
     window.dispatchEvent(new Event("race-language-change"));
   }
   if(selector) { selector.addEventListener("change",()=>applyLanguage(selector.value)); }
