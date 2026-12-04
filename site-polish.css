@@ -2779,3 +2779,11 @@ html.a11y-flat-display :where(*, *::before, *::after) {
 .extended-countdown-section .countdown-intro h2 em {
   display:inline!important;
 }
+
+
+/* Hide public live totals and club summary on every viewport. */
+#rezultati .event-results-grid,
+#rezultati .club-statistics,
+#rezultati .event-results-note {
+  display:none!important;
+}
