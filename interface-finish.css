@@ -535,3 +535,21 @@ html body .a11y-widget details > summary > .a11y-widget-icon svg {
 html body .a11y-widget .a11y-social-links {
   transform:translateX(-2px)!important;
 }
+
+
+/* Tablet composition: stack support and contact panels before the two-column layout gets cramped. */
+@media(max-width:980px) {
+  #prijavi-problem.issue-report-section,
+  #kontakt.contact-section {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  #prijavi-problem .issue-report-card,
+  #kontakt .contact-form-card {
+    width:100%!important;
+    max-width:none!important;
+  }
+  #issue-report-form .contact-fields-row,
+  #kontakt #contact-form .contact-fields-row {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
