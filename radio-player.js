@@ -8,9 +8,10 @@
   const details = root.querySelector("#race-radio-details");
   const status = root.querySelector("#race-radio-status");
   const volume = root.querySelector("#race-radio-volume");
+  const volumeLabel = root.querySelector("#race-radio-volume-label");
   const eyebrow = root.querySelector(".race-radio__eyebrow");
   const externalLink = root.querySelector(".race-radio__external-link");
-  if (!audio || !playButton || !expandButton || !details || !status || !volume || !eyebrow || !externalLink) return;
+  if (!audio || !playButton || !expandButton || !details || !status || !volume || !volumeLabel || !eyebrow || !externalLink) return;
 
   // Official COOL FM MP3 stream. Requested only after an explicit user action.
   const STREAM_URL = "https://live.coolradio.rs/cool128";
