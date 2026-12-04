@@ -28,3 +28,34 @@
 
 .medal-qr-block a{color:#176b78;font-size:10px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .medal-actions .secondary{background:#e8edf4;color:#243b59}
+
+/* Theme and responsive alignment with the main event site. */
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:radial-gradient(ellipse at 12% 0%,rgba(39,104,139,.24),transparent 42%),linear-gradient(180deg,#081525,#0b1c30 58%,#081525);color:#eaf2f8}
+html[data-theme="dark"] header{background:#102238;border-bottom-color:#2b4358}
+html[data-theme="dark"] header a{color:#e2edf5}
+html[data-theme="dark"] .brand small{color:#a9bdcc}
+html[data-theme="dark"] .intro h1{color:#f3f7fb}
+html[data-theme="dark"] .intro p{color:#c0d0dd}
+html[data-theme="dark"] .verify-form{background:linear-gradient(145deg,#172f45,#10263a);border-color:#314c62;box-shadow:0 16px 38px rgba(0,0,0,.22)}
+html[data-theme="dark"] .verify-form label{color:#d6e2ec}
+html[data-theme="dark"] .verify-form input{background:#0d2033;border-color:#38546b;color:#f2f7fb}
+html[data-theme="dark"] .verify-form input::placeholder{color:#8da4b8}
+html[data-theme="dark"] .medal-private-name-note,html[data-theme="dark"] .privacy-note{color:#b5c5d2}
+.medal-header-actions{display:flex;align-items:center;gap:14px}
+#medal-theme-toggle{min-height:36px;padding:7px 11px;border:1px solid #d8e1eb;border-radius:9px;background:#f4f7fa;color:#233b59;font:700 11px Inter,system-ui,sans-serif;cursor:pointer}
+html[data-theme="dark"] #medal-theme-toggle{border-color:#48657d;background:#1a3852;color:#eaf4fb}
+.medal-header-actions a{white-space:nowrap}
+.medal-result{min-width:0}
+.medal-art{width:100%;min-width:0}
+.medal-actions{flex-wrap:wrap}
+@media(max-width:600px){
+ header{min-height:64px;height:auto;padding:10px 12px;gap:10px}
+ .medal-header-actions{gap:8px}
+ #medal-theme-toggle{min-height:40px;font-size:10px;padding:6px 9px}
+ .medal-header-actions>a{font-size:10px}
+ .brand img{width:36px}
+ .brand strong{font-size:10px}
+ .brand small{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){#medal-theme-toggle{transition:none}}
