@@ -1335,14 +1335,6 @@ input[type="checkbox"] {
   flex-basis: 23px !important;
   width: 23px !important;
 }
-#pocetak .hero-carousel-toggle {
-  flex: 0 0 34px !important;
-  width: 34px !important;
-  min-width: 34px !important;
-  height: 34px !important;
-  min-height: 34px !important;
-  border-radius: 50% !important;
-}
 @media (min-width: 761px) and (max-width: 920px) {
   #pocetak .hero-content {
     grid-template-columns: minmax(0, 1fr) !important;
@@ -1430,4 +1422,127 @@ input[type="checkbox"] {
   #pocetak .hero-content { gap: 19px !important; }
   #pocetak .challenge-distance-copy .challenge-count { font-size: 42px !important; }
   #pocetak .hero-carousel-bar { gap: 10px !important; }
+}
+
+
+/* Final phone refinement for the hero card and centered photo indicators. */
+@media (max-width: 760px) {
+  #pocetak .challenge-card-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  #pocetak .challenge-card-brand {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    font-family: "Sora", sans-serif !important;
+    font-size: clamp(10px, 2.8vw, 12px) !important;
+    font-weight: 800 !important;
+    letter-spacing: .14em !important;
+    line-height: 1.45 !important;
+    text-align: center !important;
+    text-wrap: balance !important;
+  }
+  #pocetak .challenge-card-season {
+    display: block !important;
+    width: 100% !important;
+    margin: 13px auto 18px !important;
+    color: #f0f6fd !important;
+    font-family: "Sora", sans-serif !important;
+    font-size: clamp(22px, 6.2vw, 28px) !important;
+    font-weight: 800 !important;
+    letter-spacing: -.035em !important;
+    line-height: 1.16 !important;
+    text-align: center !important;
+    text-wrap: balance !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+  #pocetak .challenge-main-period {
+    padding: 14px 12px !important;
+    text-align: center !important;
+  }
+  #pocetak .challenge-period-label {
+    margin: 0 0 10px !important;
+    color: #c7dced !important;
+    font-family: "Sora", sans-serif !important;
+    font-size: clamp(10px, 2.6vw, 11px) !important;
+    font-weight: 800 !important;
+    letter-spacing: .13em !important;
+    line-height: 1.45 !important;
+    text-align: center !important;
+    text-wrap: balance !important;
+  }
+  #pocetak .challenge-dates {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px 9px !important;
+    text-align: center !important;
+  }
+  #pocetak .challenge-date {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 8px 9px !important;
+    font-family: "Sora", sans-serif !important;
+    font-size: clamp(16px, 4.7vw, 20px) !important;
+    font-weight: 800 !important;
+    letter-spacing: -.025em !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+  #pocetak .challenge-date-separator {
+    display: inline !important;
+    color: #d8b875 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+  }
+  #pocetak .challenge-distance-copy {
+    align-items: center !important;
+    width: 100% !important;
+    text-align: center !important;
+  }
+  #pocetak .challenge-distance-copy > span {
+    width: 100% !important;
+    font-family: "Sora", sans-serif !important;
+    font-size: 10px !important;
+    letter-spacing: .14em !important;
+    text-align: center !important;
+  }
+  #pocetak .challenge-distance-panel > p {
+    width: 100% !important;
+    max-width: 300px !important;
+    margin: 0 auto !important;
+    color: #dce9f5 !important;
+    font-family: "Inter", sans-serif !important;
+    font-size: clamp(14px, 3.9vw, 16px) !important;
+    font-weight: 600 !important;
+    letter-spacing: -.01em !important;
+    line-height: 1.58 !important;
+    text-align: center !important;
+    text-wrap: balance !important;
+  }
+  #pocetak .hero-carousel-controls {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    gap: 0 !important;
+  }
+  #pocetak .hero-carousel-dots {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    margin-inline: auto !important;
+    gap: 9px !important;
+  }
 }
