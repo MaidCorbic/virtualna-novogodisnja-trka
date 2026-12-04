@@ -1881,8 +1881,8 @@ html[data-theme="dark"] .a11y-widget .a11y-widget-icon {
   .site-header .santa-runway {
     position:relative!important;
     display:block!important;
-    flex:1 1 46px!important;
-    min-width:34px!important;
+    flex:1 1 76px!important;
+    min-width:60px!important;
     max-width:none!important;
     height:48px!important;
     min-height:48px!important;
@@ -1910,15 +1910,15 @@ html[data-theme="dark"] .a11y-widget .a11y-widget-icon {
     padding:0!important;
     overflow:visible!important;
     transform-origin:50% 100%;
-    animation:santa-route 11.5s ease-in-out infinite!important;
+    animation:santa-route 9.5s ease-in-out infinite!important;
     will-change:left,transform;
   }
-  .site-header .santa-body { transform-box:fill-box;transform-origin:50% 100%;animation:santa-bob 11.5s linear infinite; }
+  .site-header .santa-body { transform-box:fill-box;transform-origin:50% 100%;animation:santa-bob 9.5s linear infinite; }
   .site-header .santa-leg { transform-box:view-box; }
-  .site-header .santa-leg-back { transform-origin:24px 45px;animation:santa-step-back 11.5s linear infinite; }
-  .site-header .santa-leg-front { transform-origin:36px 45px;animation:santa-step-front 11.5s linear infinite; }
-  .site-header .santa-carried-gifts { opacity:1;animation:santa-carry 11.5s linear infinite; }
-  .site-header .santa-ground-gifts { opacity:0;animation:santa-ground 11.5s linear infinite; }
+  .site-header .santa-leg-back { transform-origin:24px 45px;animation:santa-step-back 9.5s linear infinite; }
+  .site-header .santa-leg-front { transform-origin:36px 45px;animation:santa-step-front 9.5s linear infinite; }
+  .site-header .santa-carried-gifts { opacity:1;animation:santa-carry 9.5s linear infinite; }
+  .site-header .santa-ground-gifts { opacity:0;animation:santa-ground 9.5s linear infinite; }
   .site-header .santa-question-marks {
     position:absolute!important;
     top:0!important;
@@ -1933,7 +1933,7 @@ html[data-theme="dark"] .a11y-widget .a11y-widget-icon {
     font-weight:900!important;
     line-height:1!important;
     text-shadow:0 1px 0 rgba(255,255,255,.75),0 2px 4px rgba(12,27,44,.16)!important;
-    animation:santa-questions 11.5s linear infinite;
+    animation:santa-questions 9.5s linear infinite;
   }
   .site-header .santa-question-marks b,
   .site-header .santa-question-marks i { position:absolute;font-style:normal; }
@@ -1953,8 +1953,8 @@ html[data-theme="dark"] .a11y-widget .a11y-widget-icon {
   .site-header .brand-logo { flex-basis:36px!important;width:36px!important;height:36px!important; }
   .site-header .brand-copy strong { font-size:11px!important; }
   .site-header .brand-copy small { font-size:6px!important; }
-  .site-header .santa-runway { flex-basis:34px!important;min-width:30px!important;height:42px!important;min-height:42px!important; }
-  .site-header .santa-walker { width:34px!important;height:40px!important; }
+  .site-header .santa-runway { flex:1 1 54px!important;min-width:50px!important;height:42px!important;min-height:42px!important; }
+  .site-header .santa-walker { width:30px!important;height:40px!important; }
   .site-header .santa-question-marks { right:0!important;transform:scale(.9); }
   .site-header .mobile-header-social { gap:3px!important; }
   .site-header .mobile-header-social .mobile-header-social-link {
@@ -1966,7 +1966,7 @@ html[data-theme="dark"] .a11y-widget .a11y-widget-icon {
   .site-header .header-inner { gap:3px!important; }
   .site-header .brand { gap:5px!important; }
   .site-header .brand-logo { flex-basis:33px!important;width:33px!important;height:33px!important; }
-  .site-header .santa-runway { flex-basis:34px!important;min-width:34px!important;height:38px!important;min-height:38px!important; }
+  .site-header .santa-runway { flex:1 1 54px!important;min-width:50px!important;height:38px!important;min-height:38px!important; }
   .site-header .santa-walker { width:30px!important;height:36px!important; }
   .site-header .mobile-header-social .mobile-header-social-link {
     flex-basis:31px!important;width:31px!important;min-width:31px!important;
@@ -2034,8 +2034,8 @@ html[data-theme="dark"] .a11y-widget .a11y-widget-icon {
   .site-header .santa-walker { animation-name:santa-route-compact!important; }
   @keyframes santa-route-compact {
     0%,2% { left:0;transform:scaleX(1); }
-    33%,35%,47% { left:calc(100% - 34px);transform:scaleX(1); }
-    51% { left:calc(100% - 34px);transform:scaleX(-1); }
+    33%,35%,47% { left:calc(100% - 30px);transform:scaleX(1); }
+    51% { left:calc(100% - 30px);transform:scaleX(-1); }
     96% { left:0;transform:scaleX(-1); }
     99%,100% { left:0;transform:scaleX(1); }
   }
