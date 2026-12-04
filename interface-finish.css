@@ -2008,14 +2008,18 @@ html[data-theme="dark"] .a11y-widget .a11y-widget-icon {
   38%,39.5%,53%,54.5% { transform:rotate(-28deg); }
 }
 @keyframes santa-carry {
-  0%,33%,34.5% { opacity:1; }
-  38%,39.5%,50%,52% { opacity:0; }
-  56%,58%,100% { opacity:1; }
+  0%,33%,34.5% { opacity:1;transform:translateY(0) scale(1); }
+  36% { opacity:.72;transform:translateY(2px) scale(.96); }
+  38%,39.5%,50%,52% { opacity:0;transform:translateY(6px) scale(.84); }
+  55% { opacity:.62;transform:translateY(3px) scale(.93); }
+  56%,58%,100% { opacity:1;transform:translateY(0) scale(1); }
 }
 @keyframes santa-ground {
-  0%,34.5% { opacity:0; }
-  38%,39.5%,50%,52% { opacity:1; }
-  56%,58%,100% { opacity:0; }
+  0%,34.5% { opacity:0;transform:translateY(-4px) scale(.78); }
+  38% { opacity:1;transform:translateY(1px) scale(1.04); }
+  39.5%,50% { opacity:1;transform:translateY(0) scale(1); }
+  52% { opacity:0;transform:translateY(-4px) scale(.9); }
+  56%,58%,100% { opacity:0;transform:translateY(-4px) scale(.9); }
 }
 @keyframes santa-questions {
   0%,40%,100% { opacity:0;transform:translateY(3px) scale(.75); }
@@ -2081,10 +2085,14 @@ html[data-theme="dark"] .a11y-widget .a11y-widget-icon {
     animation-play-state:running!important;
   }
   .site-header .santa-carried-gifts {
+    transform-box:fill-box!important;
+    transform-origin:50% 100%!important;
     animation:santa-carry 11s linear infinite!important;
     animation-play-state:running!important;
   }
   .site-header .santa-ground-gifts {
+    transform-box:fill-box!important;
+    transform-origin:50% 100%!important;
     animation:santa-ground 11s linear infinite!important;
     animation-play-state:running!important;
   }
