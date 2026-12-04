@@ -962,7 +962,7 @@
   .site-header #glavna-navigacija .nav-group-explore > a[href="#ucesce"],
   .site-header #glavna-navigacija .nav-group-explore > a[href="#pravila"],
   .site-header #glavna-navigacija .nav-group-explore > a[href="#poredak"],
-  .site-header #glavna-navigacija .nav-group-participant > a.nav-cta {
+  .site-header #glavna-navigacija .nav-group-participant > a.nav-workflow-register {
     display:inline-flex !important;
     flex:0 0 auto !important;
     align-items:center !important;
