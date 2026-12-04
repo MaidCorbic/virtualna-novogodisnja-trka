@@ -14,7 +14,10 @@
     'extra-text': 'a11y-extra-large-text',
     headings: 'a11y-highlight-headings',
     saturation: 'a11y-low-saturation',
-    'reading-guide': 'a11y-reading-guide'
+    'reading-guide': 'a11y-reading-guide',
+    cursor: 'a11y-large-cursor',
+    controls: 'a11y-highlight-controls',
+    flat: 'a11y-flat-display'
   };
   const buttons = [...panel.querySelectorAll('[data-a11y]')];
   let readingGuide = null;
