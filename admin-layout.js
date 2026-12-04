@@ -65,6 +65,7 @@
   originalNav.setAttribute("aria-label", "Navigacija administratorskim modulima");
 
   const sidebar = create("aside", "admin-sidebar");
+  sidebar.id = "admin-sidebar";
   sidebar.setAttribute("aria-label", "Navigacija radnim prostorom");
   const sidebarHead = create("div", "admin-sidebar-head");
   const sidebarBrand = create("div", "admin-sidebar-brand");
