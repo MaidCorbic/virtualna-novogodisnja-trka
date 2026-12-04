@@ -503,3 +503,29 @@ html[data-palette="dark"] .a11y-widget summary {
   html[data-palette="light"] #poredak .leaderboard-state,
   html[data-theme="light"] #poredak .leaderboard-state {color:#88672f!important;background:#fbf4e6!important;border-color:#e4d2a9!important}
 }
+
+
+/* Last cascade lock: explicit transparent surfaces win over legacy menu styles. */
+html body .a11y-widget .a11y-social-links > .a11y-social-link,
+html body .a11y-widget details > summary {
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+html body .a11y-widget .a11y-social-links > .a11y-social-link > .a11y-social-icon,
+html body .a11y-widget details > summary > .a11y-widget-icon {
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  border:0!important;
+  border-radius:0!important;
+}
+html body .a11y-widget .a11y-social-links > .a11y-social-link > .a11y-social-icon svg,
+html body .a11y-widget details > summary > .a11y-widget-icon svg {
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
