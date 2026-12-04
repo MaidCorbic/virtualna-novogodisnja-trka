@@ -990,3 +990,71 @@ html body .a11y-widget .a11y-social-links {
   #nagrade .bib-plate {width:min(100%,238px)!important}
   #nagrade .podium-object img {max-width:min(100%,260px)!important;max-height:280px!important}
 }
+
+
+/* Keep the mobile social group in the header row, not in the generic dropdown-nav rules. */
+@media(max-width:760px) {
+  .site-header .mobile-header-social {
+    position:static!important;
+    inset:auto!important;
+    top:auto!important;
+    right:auto!important;
+    bottom:auto!important;
+    left:auto!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    justify-content:center!important;
+    max-width:max-content!important;
+    max-height:none!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    overflow:visible!important;
+  }
+}
+
+/* Undo the older per-cell grid-card declarations at equal or greater selector specificity. */
+@media(max-width:760px) {
+  #poredak .leaderboard-table tbody td:nth-child(1),
+  #poredak .leaderboard-table tbody td:nth-child(2),
+  #poredak .leaderboard-table tbody td:nth-child(3),
+  #poredak .leaderboard-table tbody td:nth-child(4) {
+    display:table-cell!important;
+    position:static!important;
+    grid-area:auto!important;
+    align-self:initial!important;
+    justify-self:initial!important;
+    width:auto!important;
+    height:auto!important;
+    min-height:0!important;
+    border:0!important;
+    border-bottom:1px solid rgba(151,184,207,.17)!important;
+    border-radius:0!important;
+    padding:10px 9px!important;
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+  #poredak .leaderboard-table tbody td:nth-child(1) {
+    width:42px!important;
+    text-align:center!important;
+  }
+  #poredak .leaderboard-table tbody td:nth-child(2) {width:42%!important}
+  #poredak .leaderboard-table tbody td:nth-child(3) {width:30%!important}
+  #poredak .leaderboard-table tbody td:nth-child(4) {width:24%!important}
+  #poredak .leaderboard-table tbody td:nth-child(3)::before,
+  #poredak .leaderboard-table tbody td:nth-child(4)::before {
+    display:none!important;
+    content:none!important;
+  }
+  #poredak .leaderboard-table tbody tr:nth-child(1),
+  #poredak .leaderboard-table tbody tr:nth-child(2),
+  #poredak .leaderboard-table tbody tr:nth-child(3) {
+    display:table-row!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+  }
+}
