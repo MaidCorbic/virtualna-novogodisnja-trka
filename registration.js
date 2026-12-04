@@ -10,7 +10,7 @@ if (form) {
   const status = document.querySelector("#registration-form-status");
   const result = document.querySelector("#registration-result");
   fieldset.disabled = false;
-  status.textContent = t("Prijave su otvorene. Popuni sva obavezna polja.");
+  status.textContent = "";
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
