@@ -70,7 +70,7 @@
   <link rel="stylesheet" href="./community-layout.css?v=20261204-02">
   <link rel="stylesheet" href="./support-dates.css?v=20261204-02">
   <link rel="stylesheet" href="./support-redesign.css?v=20261204-04">
-  <link rel="stylesheet" href="./interface-finish.css?v=20261205-05">
+  <link rel="stylesheet" href="./interface-finish.css?v=20261205-06">
 </head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -114,6 +114,33 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.7" cy="6.6" r=".8" class="mobile-header-social-dot"/></svg>
         </a>
       </nav>
+        <section class="a11y-widget" aria-label="Postavke pristupačnosti">
+          <details id="a11y-panel">
+            <summary aria-label="Otvori postavke pristupačnosti" title="Postavke pristupačnosti">
+              <span aria-hidden="true" class="a11y-widget-icon"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 16 12 7l4 9M9.5 13h5"/></svg></span><span class="a11y-widget-label">Pristupačnost</span>
+            </summary>
+            <div class="a11y-panel-content" role="group" aria-label="Podešavanja prikaza">
+              <div class="a11y-panel-header"><div><span class="a11y-panel-kicker">POSTAVKE PRIKAZA</span><h2>Pristupačnost</h2></div><button type="button" class="a11y-panel-close" id="a11y-panel-close" aria-label="Zatvori postavke pristupačnosti" title="Zatvori">×</button></div>
+              <p>Prilagodi prikaz svojim potrebama. Postavke se pamte na ovom uređaju.</p>
+              <button type="button" data-a11y="text" aria-pressed="false">Veći tekst</button>
+              <button type="button" data-a11y="contrast" aria-pressed="false">Visoki kontrast</button>
+              <button type="button" data-a11y="links" aria-pressed="false">Podvuci linkove</button>
+              <button type="button" data-a11y="motion" aria-pressed="false">Smanji animacije</button>
+              <button type="button" data-a11y="spacing" aria-pressed="false">Povećaj razmak teksta</button>
+              <button type="button" data-a11y="font" aria-pressed="false">Jednostavan font za čitanje</button>
+              <button type="button" data-a11y="focus" aria-pressed="false">Naglašen fokus tastature</button>
+              <button type="button" data-a11y="align" aria-pressed="false">Poravnaj tekst lijevo</button>
+              <button type="button" data-a11y="extra-text" aria-pressed="false">Još veći tekst</button>
+              <button type="button" data-a11y="headings" aria-pressed="false">Istakni naslove</button>
+              <button type="button" data-a11y="saturation" aria-pressed="false">Smanji intenzitet boja</button>
+              <button type="button" data-a11y="reading-guide" aria-pressed="false">Vodič za čitanje</button>
+              <button type="button" data-a11y="cursor" aria-pressed="false">Veći pokazivač miša</button>
+              <button type="button" data-a11y="controls" aria-pressed="false">Istakni dugmad i kontrole</button>
+              <button type="button" data-a11y="flat" aria-pressed="false">Smanji sjene i ukrase</button>
+              <button type="button" data-a11y="reset" class="a11y-reset">Vrati početne postavke</button>
+            </div>
+          </details>
+        </section>
       <button class="menu-toggle" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="glavna-navigacija">
         <span></span><span></span><span></span>
       </button>
@@ -693,15 +720,15 @@
           <div class="community-goal-track" role="progressbar" aria-label="Napredak zajedničkog kilometarskog cilja" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-goal-fill></span></div>
           <div class="community-goal-foot"><strong data-goal-percent>—</strong><span data-goal-remaining>Učitavamo odobrene kilometre…</span></div>
         </section>
-        <div class="event-results-grid">
+        <div class="event-results-grid" hidden>
           <article class="event-result-card"><span>ODOBRENI UČESNICI</span><strong data-final-participants>—</strong><small>učesnika</small></article>
           <article class="event-result-card event-result-card-featured"><span>UKUPNO ODOBRENIH KILOMETARA</span><strong data-final-kilometres>—</strong><small>kilometara zajedničkog izazova</small></article>
           <article class="event-result-card"><span>DRŽAVE U ZAJEDNICI</span><strong data-final-countries>—</strong><small>država učesnika</small></article>
           <article class="event-result-card"><span>SPORTSKI KLUBOVI</span><strong data-final-clubs-count>—</strong><small>zastupljenih klubova</small></article>
           <article class="event-result-card"><span>ČLANOVI KLUBOVA</span><strong data-final-club-members>—</strong><small>odobrenih učesnika</small></article>
         </div>
-        <div class="club-statistics"><h3>Zastupljeni sportski klubovi</h3><ul data-final-clubs><li>Klubovi će se prikazati nakon odobrenja prijava.</li></ul></div>
-        <p class="event-results-note" data-final-status>Brojevi se ažuriraju nakon provjere prijava i aktivnosti.</p>
+        <div class="club-statistics" hidden><h3>Zastupljeni sportski klubovi</h3><ul data-final-clubs><li>Klubovi će se prikazati nakon odobrenja prijava.</li></ul></div>
+        <p class="event-results-note" data-final-status hidden>Brojevi se ažuriraju nakon provjere prijava i aktivnosti.</p>
         <section class="event-results-action medal-action-card" aria-label="Provjera digitalne medalje">
           <div class="medal-action-copy">
             <span class="medal-action-kicker">TVOJ USPJEH · DIGITALNO PRIZNANJE</span>
@@ -713,7 +740,7 @@
         <section class="public-leaderboard" id="poredak" aria-labelledby="leaderboard-title">
           <div class="leaderboard-heading">
             <div><span class="section-kicker">JAVNI POREDAK</span><h3 id="leaderboard-title">Poredak učesnika</h3><p data-leaderboard-description>Svi odobreni učesnici prikazuju se odmah nakon registracije, i prije prve aktivnosti. Kilometri i aktivnosti računaju se nakon odobrenja.</p></div>
-            <div class="leaderboard-controls"><label for="leaderboard-sort">Poredaj po</label><select id="leaderboard-sort"><option value="km">Kilometrima</option><option value="activities">Broju aktivnosti</option></select><span class="leaderboard-state" data-leaderboard-state>Privremeni poredak</span></div>
+            <div class="leaderboard-controls"><span class="leaderboard-sort-label" data-leaderboard-sort-label>Poredaj po</span><div class="leaderboard-sort-switch" role="group" aria-label="Način rangiranja"><button type="button" class="leaderboard-sort-option is-active" data-leaderboard-sort="km" aria-pressed="true">Kilometrima</button><button type="button" class="leaderboard-sort-option" data-leaderboard-sort="activities" aria-pressed="false">Broju aktivnosti</button></div><span class="leaderboard-state" data-leaderboard-state>Privremeni poredak</span></div>
           </div>
           <p class="leaderboard-status" data-leaderboard-status role="status" aria-live="polite">Učitavanje poretka…</p>
           <div class="leaderboard-table-wrap" role="region" aria-label="Tabela rang-liste; na telefonu se može pomjerati lijevo i desno" tabindex="0">
@@ -1079,34 +1106,6 @@
     </section>
   </main>
 
-  <section class="a11y-widget" aria-label="Postavke pristupačnosti">
-    <details id="a11y-panel">
-      <summary aria-label="Otvori postavke pristupačnosti" title="Postavke pristupačnosti">
-        <span aria-hidden="true" class="a11y-widget-icon"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 16 12 7l4 9M9.5 13h5"/></svg></span>
-      </summary>
-      <div class="a11y-panel-content" role="group" aria-label="Podešavanja prikaza">
-        <div class="a11y-panel-header"><div><span class="a11y-panel-kicker">POSTAVKE PRIKAZA</span><h2>Pristupačnost</h2></div><button type="button" class="a11y-panel-close" id="a11y-panel-close" aria-label="Zatvori postavke pristupačnosti" title="Zatvori">×</button></div>
-        <p>Prilagodi prikaz svojim potrebama. Postavke se pamte na ovom uređaju.</p>
-        <button type="button" data-a11y="text" aria-pressed="false">Veći tekst</button>
-        <button type="button" data-a11y="contrast" aria-pressed="false">Visoki kontrast</button>
-        <button type="button" data-a11y="links" aria-pressed="false">Podvuci linkove</button>
-        <button type="button" data-a11y="motion" aria-pressed="false">Smanji animacije</button>
-        <button type="button" data-a11y="spacing" aria-pressed="false">Povećaj razmak teksta</button>
-        <button type="button" data-a11y="font" aria-pressed="false">Jednostavan font za čitanje</button>
-        <button type="button" data-a11y="focus" aria-pressed="false">Naglašen fokus tastature</button>
-        <button type="button" data-a11y="align" aria-pressed="false">Poravnaj tekst lijevo</button>
-        <button type="button" data-a11y="extra-text" aria-pressed="false">Još veći tekst</button>
-        <button type="button" data-a11y="headings" aria-pressed="false">Istakni naslove</button>
-        <button type="button" data-a11y="saturation" aria-pressed="false">Smanji intenzitet boja</button>
-        <button type="button" data-a11y="reading-guide" aria-pressed="false">Vodič za čitanje</button>
-        <button type="button" data-a11y="cursor" aria-pressed="false">Veći pokazivač miša</button>
-        <button type="button" data-a11y="controls" aria-pressed="false">Istakni dugmad i kontrole</button>
-        <button type="button" data-a11y="flat" aria-pressed="false">Smanji sjene i ukrase</button>
-        <button type="button" data-a11y="reset" class="a11y-reset">Vrati početne postavke</button>
-      </div>
-    </details>
-  </section>
-
   <button class="back-to-top" id="back-to-top" type="button" aria-label="Vrati se na vrh stranice" title="Vrati se na vrh stranice">
     <span aria-hidden="true">↑</span>
   </button>
@@ -1156,13 +1155,13 @@
   <script src="./accessibility.js?v=20261204-08" defer></script>
   <script src="./mobile-menu.js?v=20261202-03" defer></script>
   <script src="./mobile-header.js?v=20261205-02" defer></script>
-  <script src="./script.js?v=20261204-01" defer></script>
+  <script src="./script.js?v=20261205-01" defer></script>
   <script src="./site-meta.js?v=20261203-01" defer></script>
   <script src="./i18n.js?v=20261204-01" defer></script>
   <script src="./hero-typewriter.js?v=20261204-02" defer></script>
   <script src="./new-year-progress.js?v=20261129-03" defer></script>
   <script src="./new-year-countdown.js?v=20261130-01" defer></script>
-  <script src="./holiday-ui.js?v=20261201-05" defer></script>
+  <script src="./holiday-ui.js?v=20261205-01" defer></script>
   <script src="./theme-ui.js?v=20261201-01" defer></script>
   <script type="module">
     // Load data-heavy features shortly before their sections enter the viewport.
@@ -1171,7 +1170,7 @@
       { selector: "#registracijski-obrazac", sources: ["./registration.js?v=20261203-06", "./participant-achievements.js?v=20261203-03"] },
       { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261203-06"] },
       { selector: "#dostava-aktivnosti", sources: ["./activity-submit.js?v=20261203-03"] },
-      { selector: "#rezultati", sources: ["./event-extras.js?v=20261204-06"] },
+      { selector: "#rezultati", sources: ["./event-extras.js?v=20261205-01"] },
       { selector: "[data-community-goal]", sources: ["./community-goal.js?v=20261203-04"] },
       { selector: "#volonteri", sources: ["./community-features.js?v=20261203-03"] },
       { selector: "#zid-finishera", sources: ["./public-community.js?v=20261203-06"] }
