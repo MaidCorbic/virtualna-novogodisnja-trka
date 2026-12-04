@@ -529,3 +529,9 @@ html body .a11y-widget details > summary > .a11y-widget-icon svg {
   background-image:none!important;
   box-shadow:none!important;
 }
+
+
+/* Match the social shortcut right edge to the accessibility launcher exactly. */
+html body .a11y-widget .a11y-social-links {
+  transform:translateX(-2px)!important;
+}
