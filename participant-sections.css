@@ -1072,3 +1072,40 @@ html[data-palette="dark"] #pitanja .faq-item > p a { color: #9ad2ef !important; 
 @media (prefers-reduced-motion: reduce) {
   #pitanja .faq-item { transition: none !important; }
 }
+
+
+/* Ensure the readability rules outrank the compact legacy FAQ selectors above. */
+#pitanja .faq-topic .faq-item > summary {
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+}
+#pitanja .faq-topic .faq-item > p {
+  padding: 0 22px 18px !important;
+  color: #536b80 !important;
+  font-size: 15.5px !important;
+  line-height: 1.78 !important;
+}
+#pitanja .faq-topic .faq-item > p strong {
+  color: #1d4d70 !important;
+  font-weight: 850 !important;
+}
+#pitanja .faq-topic .faq-item > p a {
+  color: #176c9d !important;
+  font-weight: 850 !important;
+}
+html[data-theme="dark"] #pitanja .faq-topic .faq-item > p,
+html[data-palette="dark"] #pitanja .faq-topic .faq-item > p { color: #c5d3df !important; }
+html[data-theme="dark"] #pitanja .faq-topic .faq-item > p strong,
+html[data-palette="dark"] #pitanja .faq-topic .faq-item > p strong { color: #f0d49a !important; }
+@media (max-width: 760px) {
+  #pitanja .faq-topic .faq-item > summary { font-size: 15.5px !important; }
+  #pitanja .faq-topic .faq-item > p {
+    padding: 0 16px 17px !important;
+    font-size: 14.5px !important;
+    line-height: 1.78 !important;
+  }
+}
+@media (max-width: 360px) {
+  #pitanja .faq-topic .faq-item > summary { font-size: 14.5px !important; }
+  #pitanja .faq-topic .faq-item > p { padding-inline: 14px !important; font-size: 14px !important; }
+}
