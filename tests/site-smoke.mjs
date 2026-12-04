@@ -65,9 +65,30 @@ async function inspect(label, contextOptions) {
       return { idleRange, scrollRange, animation: style.animationName,
         duration: style.animationDuration, playState: style.animationPlayState };
     });
-    assert.ok(movement.animation.startsWith("santa-route") && movement.duration === "9.5s"
+    assert.ok(movement.animation.startsWith("santa-route") && movement.duration === "11s"
       && movement.playState === "running" && movement.idleRange >= 3 && movement.scrollRange >= 3,
       `mobile-iphone: Santa must move while idle and scrolling, even when reduced motion is enabled: ${JSON.stringify(movement)}`);
+    const pickup = await page.evaluate(() => {
+      const walker = document.querySelector(".site-header .santa-walker");
+      const body = walker?.querySelector(".santa-body");
+      const head = walker?.querySelector(".santa-head");
+      const carried = walker?.querySelector(".santa-carried-gifts");
+      const ground = walker?.querySelector(".santa-ground-gifts");
+      const bodyAnimation = body?.getAnimations().find(animation => animation.animationName === "santa-bob");
+      const bodyFrames = bodyAnimation?.effect?.getKeyframes() || [];
+      const carryFrames = carried?.getAnimations().find(animation => animation.animationName === "santa-carry")?.effect?.getKeyframes() || [];
+      const groundFrames = ground?.getAnimations().find(animation => animation.animationName === "santa-ground")?.effect?.getKeyframes() || [];
+      return {
+        bodyAnimation: bodyAnimation?.animationName || "",
+        headAnimations: head ? [...head.getAnimations()].map(animation => animation.animationName) : [],
+        hasCrouch: bodyFrames.some(frame => (frame.transform || "").includes("-17deg")),
+        picksUpPackages: carryFrames.some(frame => frame.offset > .5 && Number(frame.opacity) > .9),
+        packagesOnGround: groundFrames.some(frame => frame.offset > .38 && frame.offset < .53 && Number(frame.opacity) > .9)
+      };
+    });
+    assert.ok(pickup.bodyAnimation === "santa-bob" && pickup.headAnimations.includes("santa-head-tilt")
+      && pickup.hasCrouch && pickup.picksUpPackages && pickup.packagesOnGround,
+      `mobile-iphone: Santa must crouch, set packages down, pick them up and return carrying them: ${JSON.stringify(pickup)}`);
   }
   if (label.startsWith("mobile")) {
     // Load the award images before measuring their visible bounds; they are lazy-loaded below the fold.
