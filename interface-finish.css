@@ -2325,3 +2325,16 @@ html[data-theme="dark"] .a11y-widget .a11y-widget-icon {
     margin-bottom:clamp(46px,5vw,72px)!important;
   }
 }
+
+
+/* Center the two participant workflow links in the phone hamburger menu only. */
+@media (max-width:760px) {
+  #glavna-navigacija .nav-group-participant > a.nav-workflow-activity,
+  #glavna-navigacija .nav-group-participant > a.nav-workflow-status {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    text-align:center!important;
+    text-wrap:balance!important;
+  }
+}
