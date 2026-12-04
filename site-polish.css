@@ -2764,3 +2764,18 @@ html.a11y-flat-display :where(*, *::before, *::after) {
   text-shadow:none!important;
   background-image:none!important;
 }
+
+
+/* Center the extended-challenge headline. */
+.extended-countdown-section .countdown-intro {
+  text-align:center!important;
+}
+.extended-countdown-section .countdown-intro h2 {
+  width:100%!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  text-align:center!important;
+}
+.extended-countdown-section .countdown-intro h2 em {
+  display:inline!important;
+}
