@@ -199,6 +199,7 @@ async function inspect(label, contextOptions) {
     mobileAwardCardsDetails: (() => { if(window.innerWidth>760)return []; return [...document.querySelectorAll("#nagrade .podium-card")].map(card=>{const rect=n=>{if(!n)return null;const r=n.getBoundingClientRect();return{left:Math.round(r.left),right:Math.round(r.right),top:Math.round(r.top),bottom:Math.round(r.bottom),width:Math.round(r.width),height:Math.round(r.height)}};const object=card.querySelector(".podium-object"),base=card.querySelector(".podium-base"),image=object?.querySelector("img"),plate=object?.querySelector(".bib-plate");return{cls:card.className,card:rect(card),object:rect(object),base:rect(base),image:rect(image),imageLoaded:image?image.complete&&image.naturalWidth>0:false,imageFit:image?getComputedStyle(image).objectFit:null,plate:rect(plate),overflow:card.scrollWidth>card.clientWidth};}); })(),
     mobileAwardCardsFit: (() => { if(window.innerWidth>760)return true; const cards=[...document.querySelectorAll("#nagrade .podium-card")]; if(cards.length!==3)return false; return cards.every(card=>{const cr=card.getBoundingClientRect(),object=card.querySelector(".podium-object"),base=card.querySelector(".podium-base"); if(cr.left< -1||cr.right>window.innerWidth+1||!object||!base)return false; const inside=(node,parent)=>{const r=node.getBoundingClientRect(),p=parent.getBoundingClientRect();return r.width>0&&r.left>=p.left-1&&r.right<=p.right+1&&r.top>=p.top-1&&r.bottom<=p.bottom+1;}; const image=object.querySelector("img"),plate=object.querySelector(".bib-plate"); return inside(object,card)&&inside(base,card)&&(!image||(getComputedStyle(image).objectFit==="contain"&&inside(image,object)))&&(!plate||inside(plate,object));}); })(),
     mobileHeaderScriptLoaded: !!document.querySelector('script[src*="mobile-header.js"]'),
+    santaRunwayReady: (() => { const runway=document.querySelector(".site-header .santa-runway"),walker=runway?.querySelector(".santa-walker"),brand=document.querySelector(".site-header .brand"),social=document.querySelector(".site-header .mobile-header-social"),header=document.querySelector(".site-header"); if(!runway||!walker||!brand||!social||!header)return false;if(window.innerWidth>760)return getComputedStyle(runway).display==="none";const r=runway.getBoundingClientRect(),b=brand.getBoundingClientRect(),s=social.getBoundingClientRect(),h=header.getBoundingClientRect(),w=getComputedStyle(walker);return getComputedStyle(runway).display!=="none"&&r.width>=25&&r.height>=35&&r.left>=b.right-1&&r.right<=s.left+1&&r.top>=h.top-1&&r.bottom<=h.bottom+1&&w.animationIterationCount==="infinite"&&w.animationName.startsWith("santa-route"); })(),
     mobileHeroFits: (() => {
       if (window.innerWidth > 760) return true;
       const title = document.querySelector(".hero-copy h1");
@@ -290,6 +291,7 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.mobileHeaderSocialVisibility, true, `${label}: social icons are hidden on desktop and visible inside the mobile header`);
   assert.equal(metrics.mobileHeaderSocialBackground, true, `${label}: mobile header social icons have a visible background and fit the header`);
   assert.equal(metrics.mobileHeaderScriptLoaded, true, `${label}: footer-aware mobile header behaviour is loaded`);
+  assert.equal(metrics.santaRunwayReady, true, `${label}: 2D Santa animation is constrained to the available mobile header space`);
   assert.equal(metrics.mobileHeroFits, true, `${label}: hero heading fits the viewport with readable type`);
   assert.equal(metrics.mobileRegisterTarget, true, `${label}: registration CTA fits and has a usable touch height`);
   assert.equal(metrics.mobileMenuTarget, true, `${label}: menu button meets the 44px touch target`);
@@ -406,6 +408,8 @@ async function inspect(label, contextOptions) {
     await page.waitForFunction(() => document.querySelector(".site-header")?.classList.contains("is-footer-visible"), null, { timeout: 3000 });
     const hiddenAtFooter = await page.locator(".site-header").evaluate(node => getComputedStyle(node).visibility === "hidden" && node.getAttribute("aria-hidden") === "true");
     assert.equal(hiddenAtFooter, true, `${label}: sticky header hides when the footer enters the viewport`);
+    const santaPaused = await page.locator(".site-header .santa-walker").evaluate(node => getComputedStyle(node).animationPlayState === "paused");
+    assert.equal(santaPaused, true, `${label}: Santa animation pauses when the header is hidden at the footer`);
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await page.waitForFunction(() => !document.querySelector(".site-header")?.classList.contains("is-footer-visible"), null, { timeout: 3000 });
     const restoredAfterFooter = await page.locator(".site-header").evaluate(node => getComputedStyle(node).visibility !== "hidden" && node.getAttribute("aria-hidden") === "false");
@@ -465,10 +469,22 @@ async function inspectAdminMobile() {
   assert.ok(layout.form.left >= -1 && layout.form.right <= layout.width + 1, "admin-mobile: login panel fits the viewport");
   assert.ok(layout.controls.every(control => control.left >= -1 && control.right <= layout.width + 1), "admin-mobile: login controls fit the viewport");
   assert.ok(layout.controls.filter(control => control.height > 0).every(control => control.height >= 40), "admin-mobile: login controls have usable touch height");
+  await page.locator("#admin-sidebar").waitFor({ state: "visible", timeout: 10000 });
   await page.evaluate(() => {
     document.querySelector("#login-panel").hidden = true;
     document.querySelector("#dashboard").hidden = false;
   });
+  const sidebarToggle = page.locator(".admin-mobile-nav-toggle");
+  assert.equal(await sidebarToggle.getAttribute("aria-expanded"), "false", "admin-mobile: module navigation starts compact");
+  await sidebarToggle.click();
+  assert.equal(await sidebarToggle.getAttribute("aria-expanded"), "true", "admin-mobile: module navigation opens on demand");
+  const moduleSearch = page.locator("#admin-module-search");
+  await moduleSearch.fill("aktivnosti");
+  assert.equal(await page.locator('#admin-quick-nav a[href="#admin-activities"]').isVisible(), true, "admin-mobile: module search finds activity review");
+  assert.equal(await page.locator('#admin-quick-nav a[href="#admin-participants"]').isVisible(), false, "admin-mobile: module search filters unrelated areas");
+  await page.locator('#admin-quick-nav a[href="#admin-activities"]').click();
+  assert.equal(await sidebarToggle.getAttribute("aria-expanded"), "false", "admin-mobile: selecting a module closes the navigation");
+  await moduleSearch.fill("");
   const dashboardLayout = await page.evaluate(() => ({
     width: document.documentElement.clientWidth,
     scrollWidth: document.documentElement.scrollWidth,
@@ -477,6 +493,8 @@ async function inspectAdminMobile() {
   }));
   assert.ok(dashboardLayout.scrollWidth <= dashboardLayout.width + 1, "admin-mobile: full dashboard has no horizontal overflow");
   assert.ok(dashboardLayout.panels.every(panel => panel.width > 0 && panel.left >= -1 && panel.right <= dashboardLayout.width + 1), "admin-mobile: all control centre panels fit the viewport");
+  assert.ok(await page.locator(".admin-workspace .admin-sidebar").count() === 1, "admin-mobile: dashboard uses a single responsive workspace sidebar");
+  assert.ok(await page.locator(".admin-content-column .stats-grid").count() === 1, "admin-mobile: dashboard metrics remain in the primary content column");
   await page.screenshot({ path: "artifacts/admin-mobile.png", fullPage: true });
   await context.close();
 }
@@ -513,6 +531,14 @@ async function inspectAdminResponsiveWidths() {
       document.querySelector("#login-panel").hidden = true;
       document.querySelector("#dashboard").hidden = false;
     });
+    await page.locator("#admin-sidebar").waitFor({ state: "visible", timeout: 10000 });
+    const workspaceNav = await page.evaluate(() => ({
+      sidebar: !!document.querySelector("#dashboard .admin-sidebar"),
+      groups: document.querySelectorAll("#dashboard .admin-nav-group").length,
+      links: document.querySelectorAll("#dashboard #admin-quick-nav a").length,
+      content: !!document.querySelector("#dashboard .admin-content-column")
+    }));
+    assert.ok(workspaceNav.sidebar && workspaceNav.content && workspaceNav.groups >= 6 && workspaceNav.links >= 16, `admin-${width}: grouped admin workspace navigation is available: ${JSON.stringify(workspaceNav)}`);
     const dashboard = await page.evaluate(() => {
       const visiblePanels = [...document.querySelectorAll("#dashboard .data-panel")]
         .filter(el => !el.hidden && getComputedStyle(el).display !== "none");
