@@ -1,0 +1,314 @@
+/* Consolidated mobile layout — final responsive layer.
+   Loaded after shared component styles so phone/tablet layout has one clear source of truth. */
+
+@media (max-width: 1279px) {
+  .site-header { position: relative !important; }
+  .site-header .menu-toggle { display: flex !important; }
+  .site-header #glavna-navigacija { display: none !important; }
+  .site-header #glavna-navigacija.is-open { display: grid !important; }
+  .site-header .menu-toggle[aria-expanded="false"] + #glavna-navigacija { display: none !important; }
+
+  #glavna-navigacija {
+    align-items: stretch !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+  }
+  #glavna-navigacija .nav-mobile-group {
+    display: grid !important;
+    grid-column: 1 / -1 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+    padding: 7px 2px 10px !important;
+    border-bottom: 1px solid var(--line, #e4eaf2) !important;
+  }
+  #glavna-navigacija .nav-mobile-heading {
+    display: block !important;
+    grid-column: 1 / -1 !important;
+    padding: 5px 10px 3px !important;
+    color: #8b713e !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: .14em !important;
+  }
+  #glavna-navigacija .nav-mobile-group > a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    padding: 9px 11px !important;
+    overflow-wrap: anywhere !important;
+    border-radius: 9px !important;
+    font: 700 12px/1.35 inherit !important;
+    text-decoration: none !important;
+  }
+  #glavna-navigacija .nav-group-participant .nav-cta { grid-column: 1 / -1 !important; }
+  #glavna-navigacija .nav-group-settings { border-bottom: 0 !important; }
+  #glavna-navigacija .nav-group-settings .nav-tools {
+    display: grid !important;
+    grid-column: 1 / -1 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 7px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 8px 5px 5px !important;
+  }
+  #glavna-navigacija .nav-group-settings .nav-tools > button,
+  #glavna-navigacija .nav-group-settings .nav-tools .language-picker,
+  #glavna-navigacija .nav-group-settings .nav-tools .language-picker select {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    box-sizing: border-box !important;
+    font: 700 11px/1.3 inherit !important;
+  }
+  #glavna-navigacija .nav-group-settings .nav-tools .language-picker { grid-column: 1 / -1 !important; }
+  #glavna-navigacija .nav-group-settings > .nav-admin {
+    display: flex !important;
+    grid-column: 1 / -1 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    margin: 8px 0 4px !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+  }
+  #glavna-navigacija .nav-a11y-open { min-height: 40px !important; }
+}
+
+@media (max-width: 760px) {
+  :root { --wrap: calc(100% - 32px); }
+  html { scroll-padding-top: 76px !important; }
+  .wrap { width: min(calc(100% - 32px), 620px) !important; }
+
+  .site-header { min-height: 68px !important; }
+  .site-header .header-inner {
+    min-height: 68px !important;
+    height: auto !important;
+    gap: 8px !important;
+    padding-block: 8px !important;
+  }
+  .site-header .brand { min-width: 0 !important; gap: 8px !important; }
+  .site-header .brand-logo { width: 48px !important; max-height: 48px !important; }
+  .site-header .brand-copy strong { font-size: 15px !important; }
+  .site-header .brand-copy small { font-size: 8px !important; }
+  .site-header .brand-edition-mark { font-size: 9px !important; }
+  .site-header .menu-toggle { flex: 0 0 40px !important; width: 40px !important; height: 40px !important; }
+
+  .site-header #glavna-navigacija {
+    position: absolute !important;
+    z-index: 100 !important;
+    top: calc(100% + 7px) !important;
+    left: 16px !important;
+    right: 16px !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: min(78dvh, 680px) !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-content: start !important;
+    justify-items: stretch !important;
+    gap: 2px !important;
+    margin: 0 !important;
+    padding: 12px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    border-radius: 16px !important;
+  }
+  #glavna-navigacija .nav-mobile-group {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 3px !important;
+    padding: 6px 0 9px !important;
+  }
+  #glavna-navigacija .nav-mobile-heading { grid-column: 1 !important; }
+  #glavna-navigacija .nav-mobile-group > a {
+    min-height: 39px !important;
+    padding: 8px 11px !important;
+    font-size: 12px !important;
+  }
+  #glavna-navigacija .nav-group-participant .nav-cta { grid-column: 1 !important; }
+  #glavna-navigacija .nav-group-settings {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+  }
+  #glavna-navigacija .nav-group-settings .nav-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    padding: 8px 4px 4px !important;
+  }
+  #glavna-navigacija .nav-group-settings .nav-tools > button { min-height: 40px !important; }
+  #glavna-navigacija .nav-group-settings > .nav-admin { grid-column: 1 !important; min-height: 42px !important; }
+
+  /* Consistent section rhythm: lift content and remove the accumulated oversized top gaps. */
+  main > section.section {
+    padding-top: 50px !important;
+    padding-bottom: 50px !important;
+    scroll-margin-top: 76px !important;
+  }
+  main > section.section > .wrap,
+  main > section.section.wrap { min-width: 0 !important; }
+  .section-heading,
+  .steps-heading,
+  .activities-heading,
+  .dates-intro,
+  .faq-heading,
+  .awards-heading,
+  .contact-copy {
+    min-width: 0 !important;
+  }
+  .section-heading { margin-bottom: 22px !important; }
+  .section-heading h2,
+  .section-heading h3,
+  .contact-copy h2 {
+    font-size: clamp(25px, 7vw, 34px) !important;
+    line-height: 1.16 !important;
+    overflow-wrap: anywhere !important;
+  }
+  .section-heading p,
+  .contact-copy > p { font-size: 13px !important; line-height: 1.65 !important; }
+
+  /* The rules return to the original single-column card layout. */
+  #pravila .rules-groups {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+    margin-top: 22px !important;
+  }
+  #pravila .rules-group {
+    grid-column: 1 !important;
+    min-width: 0 !important;
+    padding: 15px !important;
+  }
+  #pravila .rules-group-heading {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    text-align: left !important;
+  }
+  #pravila .rules-group-heading > div,
+  #pravila .rules-group-heading h3,
+  #pravila .rules-group-heading p { text-align: left !important; }
+  #pravila .rules-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 9px !important;
+  }
+  #pravila .rule-card {
+    grid-template-columns: 32px minmax(0, 1fr) !important;
+    gap: 9px !important;
+    padding: 12px !important;
+  }
+  #pravila .rule-card h3 { font-size: 13px !important; }
+  #pravila .rule-card p { font-size: 12px !important; line-height: 1.6 !important; }
+
+  /* Prevent horizontal overflow and collapsed two-column content. */
+  main > section :is(.grid, .cards-grid, .steps-grid, .activities-grid, .awards-grid, .event-results-grid, .community-grid, .faq-grid) {
+    min-width: 0 !important;
+  }
+  .steps-grid,
+  .activities-grid,
+  .awards-grid,
+  .event-results-grid,
+  .community-grid,
+  .faq-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .steps-section .step-card,
+  .activities-section .activity-card,
+  .awards-section .award-card,
+  .faq-section .faq-item { min-width: 0 !important; }
+
+  /* Dates and cards stay within the phone viewport. */
+  .dates-section .date-timeline { gap: 12px !important; }
+  .dates-section .date-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 9px !important;
+    padding: 16px !important;
+    text-align: center !important;
+  }
+  .dates-section .date-row > div:last-child {
+    width: 100% !important;
+    min-width: 0 !important;
+    text-align: center !important;
+  }
+  .dates-section .date-marker { margin-inline: auto !important; }
+  .dates-section .date-row h3,
+  .dates-section .date-row p { text-align: center !important; }
+
+  /* Hero and countdown panels use compact, readable phone spacing. */
+  .hero-event-card.challenge-glow-card { padding: 16px !important; border-radius: 18px !important; }
+  .challenge-glow-card .challenge-distance-panel {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 9px !important;
+    padding: 14px !important;
+  }
+  .challenge-glow-card .challenge-card-facts { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .countdown-section { padding-block: 34px !important; }
+  .countdown-section .countdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px !important; }
+  .countdown-section .countdown-unit { min-width: 0 !important; padding: 12px 8px !important; }
+
+  /* Result area, leaderboard and tables must not create page-wide horizontal scroll. */
+  #rezultati.event-results-section { padding-top: 36px !important; padding-bottom: 44px !important; }
+  #poredak .public-leaderboard,
+  #poredak .leaderboard-table-wrap,
+  #poredak .table-wrap { max-width: 100% !important; min-width: 0 !important; }
+  #poredak .leaderboard-table-wrap,
+  #poredak .table-wrap { overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; }
+  #poredak .leaderboard-table { min-width: 0 !important; width: 100% !important; table-layout: fixed !important; }
+  #poredak .leaderboard-table th,
+  #poredak .leaderboard-table td { overflow-wrap: anywhere !important; word-break: normal !important; }
+
+  /* Forms and interactive panels fit the screen and keep usable touch targets. */
+  main :is(input, select, textarea, button) { max-width: 100%; }
+  .contact-section,
+  .register-section,
+  .issue-report-section,
+  .community-section,
+  .community-volunteer-section { min-width: 0 !important; }
+  .contact-fields-row,
+  .registration-fields,
+  .activity-submit-fields { grid-template-columns: minmax(0, 1fr) !important; }
+  .contact-form-card,
+  .registration-card,
+  .activity-submit-card,
+  .participant-panel { min-width: 0 !important; width: 100% !important; }
+  .contact-mobile-social { justify-content: flex-end !important; }
+  .contact-mobile-social .contact-social-link {
+    flex: 0 1 124px !important;
+    min-width: 112px !important;
+    min-height: 42px !important;
+    font-family: inherit !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Keep images and decorative elements from forcing layout wider than the viewport. */
+  main img,
+  main video,
+  main iframe { max-width: 100% !important; }
+  main > section { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 390px) {
+  .wrap { width: calc(100% - 28px) !important; }
+  main > section.section { padding-top: 42px !important; padding-bottom: 42px !important; }
+  .site-header .brand-logo { width: 42px !important; max-height: 42px !important; }
+  .site-header .brand-copy strong { font-size: 13px !important; }
+  .hero-event-card.challenge-glow-card { padding: 13px !important; }
+  .challenge-glow-card .challenge-card-facts { grid-template-columns: minmax(0, 1fr) !important; }
+  #poredak .leaderboard-table th { font-size: 8px !important; padding-inline: 3px !important; }
+  #poredak .leaderboard-table td { font-size: 9px !important; padding-inline: 3px !important; }
+  .contact-mobile-social { gap: 7px !important; }
+  .contact-mobile-social .contact-social-link { flex-basis: 0 !important; min-width: 0 !important; flex-grow: 1 !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #glavna-navigacija .nav-mobile-group,
+  #glavna-navigacija .nav-mobile-group > a { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}
