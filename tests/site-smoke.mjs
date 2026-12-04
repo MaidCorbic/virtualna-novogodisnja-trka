@@ -178,7 +178,11 @@ async function inspect(label, contextOptions) {
       });
     })(),
     mobileRegistrationCentered: (() => { if (window.innerWidth > 760) return true; const button = document.querySelector(".hero-actions .button-register-open"); const r = button?.getBoundingClientRect(); return !!r && Math.abs((r.left + r.right) / 2 - window.innerWidth / 2) <= 5 && getComputedStyle(button).textAlign === "center"; })(),
-    mobileContactSocialCentered: (() => { if (window.innerWidth > 760) return true; const social = document.querySelector(".contact-copy > .contact-mobile-social"); const r = social?.getBoundingClientRect(); return !!r && Math.abs((r.left + r.right) / 2 - window.innerWidth / 2) <= 5; })(),
+    contactSocialButtonsRemoved: !document.querySelector("#kontakt .contact-mobile-social, #kontakt .contact-social-link, #kontakt .contact-social-links"),
+    winterDividersHidden: (() => { const dividers = [...document.querySelectorAll(".winter-section-end")]; return dividers.length > 0 && dividers.every(el => getComputedStyle(el).display === "none"); })(),
+    interfaceFinishCssLinked: !!document.querySelector('link[href*="interface-finish.css"]'),
+    mobileLeaderboardCardLayout: (() => { if (window.innerWidth > 760) return true; const table = document.querySelector("#poredak .leaderboard-table"), body = table?.querySelector("tbody"), row = body?.querySelector("tr"); return !!table && !!body && getComputedStyle(table).display === "block" && getComputedStyle(body).display === "grid" && (!row || getComputedStyle(row).display === "grid"); })(),
+    floatingCircleBackgroundsTransparent: (() => { const controls = [...document.querySelectorAll(".a11y-social-links > a"), document.querySelector(".a11y-widget summary")]; return controls.length === 3 && controls.every(el => { const icon = el.querySelector(".a11y-social-icon, .a11y-widget-icon"); return getComputedStyle(el).backgroundColor === "rgba(0, 0, 0, 0)" && !!icon && getComputedStyle(icon).backgroundColor === "rgba(0, 0, 0, 0)"; }); })(),
     mobileHeroFits: (() => {
       if (window.innerWidth > 760) return true;
       const title = document.querySelector(".hero-copy h1");
@@ -262,7 +266,11 @@ async function inspect(label, contextOptions) {
   assert.equal(typeof metrics.mobileAdminButtonFullWidth === "object" ? metrics.mobileAdminButtonFullWidth.ok : metrics.mobileAdminButtonFullWidth, true, `${label}: admin entry is a full-width colored mobile button: ${JSON.stringify(metrics.mobileAdminButtonFullWidth)}`);
   assert.equal(metrics.mobileStepNumbersAtTopRight, true, `${label}: participant step numbers sit in the top-right card corner`);
   assert.equal(metrics.mobileRegistrationCentered, true, `${label}: registration CTA is centered on mobile`);
-  assert.equal(metrics.mobileContactSocialCentered, true, `${label}: direct email card is centered on mobile`);
+  assert.equal(metrics.contactSocialButtonsRemoved, true, `${label}: Facebook and Instagram buttons are removed from the contact section`);
+  assert.equal(metrics.winterDividersHidden, true, `${label}: snowflake section dividers are hidden on every viewport`);
+  assert.equal(metrics.interfaceFinishCssLinked, true, `${label}: final public UI stylesheet is loaded`);
+  assert.equal(metrics.mobileLeaderboardCardLayout, true, `${label}: mobile leaderboard uses responsive participant cards`);
+  assert.equal(metrics.floatingCircleBackgroundsTransparent, true, `${label}: floating social and accessibility circles have transparent backgrounds`);
   assert.equal(metrics.mobileHeroFits, true, `${label}: hero heading fits the viewport with readable type`);
   assert.equal(metrics.mobileRegisterTarget, true, `${label}: registration CTA fits and has a usable touch height`);
   assert.equal(metrics.mobileMenuTarget, true, `${label}: menu button meets the 44px touch target`);
