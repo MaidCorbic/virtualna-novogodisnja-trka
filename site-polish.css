@@ -2369,3 +2369,32 @@ input, textarea, select, option,
     padding-top:60px !important;
   }
 }
+
+
+/* Phone refinement: remove the decorative FAQ snowflake and lift the section slightly. */
+@media (max-width:760px) {
+  #pitanja .section-heading.centered::before {
+    content:none!important;
+    display:none!important;
+    width:0!important;
+    height:0!important;
+    margin:0!important;
+  }
+  #pitanja.section {
+    padding-top:38px!important;
+  }
+  #pitanja .faq-heading {
+    margin-top:0!important;
+    margin-bottom:18px!important;
+  }
+}
+
+/* Phone-only breathing room around the review notice, keeping the following panel distinct. */
+@media (max-width:760px) {
+  #dostava-aktivnosti .activity-review-note {
+    box-sizing:border-box!important;
+    margin:14px 4px 18px!important;
+    padding:11px 13px!important;
+    border-radius:12px!important;
+  }
+}
