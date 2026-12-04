@@ -2219,3 +2219,14 @@ html[data-theme="dark"] #rokovi .date-explainer strong { color:#f0d49a !importan
   #pocetak .hero-lead,
   #rokovi .date-row { animation:none !important; transition:none !important; }
 }
+
+
+/* Keep the actual contact links centred on narrow screens. */
+@media (max-width: 760px) {
+  #kontakt .contact-copy > .contact-mobile-social {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: center !important;
+    margin-inline: auto !important;
+  }
+}
