@@ -586,7 +586,7 @@
         <p class="event-results-note" data-final-status>Brojevi se ažuriraju nakon provjere prijava i aktivnosti.</p>
         <section class="public-leaderboard" id="poredak" aria-labelledby="leaderboard-title">
           <div class="leaderboard-heading">
-            <div><span class="section-kicker">JAVNI POREDAK</span><h3 id="leaderboard-title">Poredak učesnika</h3><p data-leaderboard-description>Učesnici su rangirani prema odobrenim kilometrima. Ime se prikazuje samo uz saglasnost; ostali su predstavljeni pseudonimom.</p></div>
+            <div><span class="section-kicker">JAVNI POREDAK</span><h3 id="leaderboard-title">Poredak učesnika</h3><p data-leaderboard-description>Svi odobreni učesnici prikazuju se odmah nakon registracije, i prije prve aktivnosti. Kilometri i aktivnosti računaju se nakon odobrenja.</p></div>
             <div class="leaderboard-controls"><label for="leaderboard-sort">Poredaj po</label><select id="leaderboard-sort"><option value="km">Kilometrima</option><option value="activities">Broju aktivnosti</option></select><span class="leaderboard-state" data-leaderboard-state>Privremeni poredak</span></div>
           </div>
           <p class="leaderboard-status" data-leaderboard-status role="status" aria-live="polite">Učitavanje poretka…</p>
@@ -596,7 +596,7 @@
               <tbody data-leaderboard-body><tr><td colspan="4">Poredak još nije dostupan.</td></tr></tbody>
             </table>
           </div>
-          <p class="leaderboard-footnote" data-leaderboard-footnote>Prikazuju se samo odobreni učesnici i aktivnosti. Konačni poredak biće objavljen nakon završetka takmičenja i završne provjere.</p>
+          <p class="leaderboard-footnote" data-leaderboard-footnote>Svaki odobreni učesnik ulazi u poredak odmah nakon registracije, s 0 km i 0 aktivnosti. Rezultati se mijenjaju nakon provjere aktivnosti.</p>
         <div class="winter-section-end" aria-hidden="true"></div></section>
         <div class="event-results-action"><a class="button button-medal" href="./medal.html">Provjeri svoju digitalnu medalju <span aria-hidden="true">→</span></a></div>
       </div>
@@ -972,7 +972,7 @@
       { selector: "#registracijski-obrazac", sources: ["./registration.js?v=20261203-06", "./participant-achievements.js?v=20261203-03"] },
       { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261203-06"] },
       { selector: "#dostava-aktivnosti", sources: ["./activity-submit.js?v=20261203-03"] },
-      { selector: "#rezultati", sources: ["./event-extras.js?v=20261203-05"] },
+      { selector: "#rezultati", sources: ["./event-extras.js?v=20261204-06"] },
       { selector: "[data-community-goal]", sources: ["./community-goal.js?v=20261203-04"] },
       { selector: "#volonteri", sources: ["./community-features.js?v=20261203-03"] },
       { selector: "#mapa-uspjeha, #zid-finishera", sources: ["./public-community.js?v=20261203-06"] }
