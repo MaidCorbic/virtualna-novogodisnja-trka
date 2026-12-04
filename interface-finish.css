@@ -151,7 +151,7 @@ html[data-palette="dark"] .a11y-widget summary {
   }
 }
 @media(max-width:640px) {
-  .a11y-widget .a11y-social-links {right:10px!important}
+  .a11y-widget .a11y-social-links {right:10px!important;bottom:138px!important}
 }
 @media(prefers-reduced-motion:reduce) {
   .a11y-widget .a11y-social-link,
