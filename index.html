@@ -690,6 +690,14 @@
         </div>
         <div class="club-statistics"><h3>Zastupljeni sportski klubovi</h3><ul data-final-clubs><li>Klubovi će se prikazati nakon odobrenja prijava.</li></ul></div>
         <p class="event-results-note" data-final-status>Brojevi se ažuriraju nakon provjere prijava i aktivnosti.</p>
+        <section class="event-results-action medal-action-card" aria-label="Provjera digitalne medalje">
+          <div class="medal-action-copy">
+            <span class="medal-action-kicker">TVOJ USPJEH · DIGITALNO PRIZNANJE</span>
+            <h3>Vrijeme je da preuzmeš svoje priznanje.</h3>
+            <p>Provjeri status svoje digitalne medalje i personalizovane diplome na jednom mjestu.</p>
+          </div>
+          <a class="button button-medal" href="./medal.html">Provjeri svoju digitalnu medalju <span aria-hidden="true">→</span></a>
+        </section>
         <section class="public-leaderboard" id="poredak" aria-labelledby="leaderboard-title">
           <div class="leaderboard-heading">
             <div><span class="section-kicker">JAVNI POREDAK</span><h3 id="leaderboard-title">Poredak učesnika</h3><p data-leaderboard-description>Svi odobreni učesnici prikazuju se odmah nakon registracije, i prije prve aktivnosti. Kilometri i aktivnosti računaju se nakon odobrenja.</p></div>
@@ -704,7 +712,7 @@
           </div>
           
         <div class="winter-section-end" aria-hidden="true"></div></section>
-        <div class="event-results-action"><a class="button button-medal" href="./medal.html">Provjeri svoju digitalnu medalju <span aria-hidden="true">→</span></a></div>
+        
       </div>
     <div class="winter-section-end" aria-hidden="true"></div></section>
 
@@ -909,21 +917,71 @@
   <div class="community-volunteer-copy">
     <div class="section-kicker">BUDI DIO ORGANIZACIJE</div>
     <h2 id="volunteer-title">Volonteri i ambasadori</h2>
-    <p>Želiš pomoći u promociji događaja, povezivanju učesnika ili organizacijskim zadacima? Prijavi interesovanje za volonterski ili ambasadorski tim.</p>
-    <ul><li><strong>Volonteri pomažu u komunikaciji i pružaju osnovnu podršku učesnicima tokom prijava i trajanja izazova.</strong></li><li><strong>Ambasadori predstavljaju izazov u svojim gradovima, sportskim klubovima i lokalnim zajednicama.</strong></li><li><strong>Pomažu u širenju provjerenih informacija o pravilima, rokovima i načinu učešća.</strong></li><li><strong>Usmjeravaju učesnike na zvanične kanale kada im je potrebna pomoć organizatora.</strong></li><li><strong>Doprinose pozitivnoj, pristupačnoj i fer atmosferi za učesnike iz svih sredina.</strong></li><li><strong>Prijava nije automatsko prihvatanje; organizator će se javiti odabranim kandidatima.</strong></li></ul>
+    <p class="volunteer-intro">Pridruži se timu koji povezuje učesnike, širi provjerene informacije i pomaže da virtualna trka protekne organizovano i u dobroj atmosferi.</p>
+    <div class="volunteer-role-tags" aria-label="Programi za prijavu">
+      <span>Volonterski tim</span>
+      <span>Ambasadorski program</span>
+    </div>
+    <h3 class="volunteer-contribution-title">Gdje možeš doprinijeti?</h3>
+    <ul class="volunteer-contributions">
+      <li><strong>Komunikacija i podrška</strong><span>Pomoć učesnicima tokom prijava i trajanja izazova.</span></li>
+      <li><strong>Promocija u zajednici</strong><span>Predstavljanje izazova u gradovima, klubovima i lokalnim zajednicama.</span></li>
+      <li><strong>Informisanje učesnika</strong><span>Dijeljenje tačnih informacija o pravilima, rokovima i načinu učešća.</span></li>
+      <li><strong>Usmjeravanje i organizacija</strong><span>Upućivanje učesnika na zvanične kanale i podrška organizacijskim zadacima.</span></li>
+      <li><strong>Pozitivna sportska atmosfera</strong><span>Doprinos pristupačnom i fer iskustvu za učesnike iz različitih sredina.</span></li>
+    </ul>
+    <div class="volunteer-process" aria-label="Kako funkcioniše prijava">
+      <span class="volunteer-process-kicker">KAKO FUNKCIONIŠE PRIJAVA</span>
+      <ol class="volunteer-process-list">
+        <li><span>01</span><div><strong>Pošalješ interesovanje</strong><small>Popuni kratku prijavu i opiši svoju dostupnost.</small></div></li>
+        <li><span>02</span><div><strong>Organizator pregleda prijavu</strong><small>Prijave se razmatraju prema potrebama programa.</small></div></li>
+        <li><span>03</span><div><strong>Dobijaš povratnu informaciju</strong><small>Odabrani kandidati bit će kontaktirani direktno.</small></div></li>
+      </ol>
+      <p>Slanje prijave ne znači automatski izbor u tim niti stvara obavezu učešća.</p>
+    </div>
   </div>
+
   <form class="community-volunteer-form" id="volunteer-application-form">
-    <label>Ime i prezime<input name="full_name" maxlength="100" autocomplete="name" required></label>
-    <label>E-mail adresa<input name="email" type="email" maxlength="254" autocomplete="email" required></label>
-    <label>Grad / mjesto<input name="city" maxlength="100" autocomplete="address-level2" required></label>
-    <label>Kako želiš učestvovati?
-      <select name="role_interest" required><option value="">Odaberi</option><option value="volunteer">Volonter</option><option value="ambassador">Ambasador</option><option value="both">Oboje</option></select>
+    <header class="volunteer-form-heading">
+      <span class="volunteer-form-kicker">PRIJAVA ZA TIM</span>
+      <h3>Predstavi se organizatoru</h3>
+      <p>Popuni obavezna polja. Iskustvo i dostupnost možeš navesti po želji.</p>
+    </header>
+    <label class="volunteer-field">
+      <span>IME I PREZIME <b>*</b></span>
+      <input name="full_name" type="text" maxlength="100" autocomplete="name" required placeholder="Unesi ime i prezime">
     </label>
-    <label>Iskustvo ili kratko predstavljanje<textarea name="experience" maxlength="1000" rows="3" placeholder="Nije obavezno"></textarea></label>
-    <label>Dostupnost<textarea name="availability" maxlength="500" rows="2" placeholder="Nije obavezno"></textarea></label>
-    <label class="community-consent"><input type="checkbox" name="consent" required><span>Pristajem da organizator koristi navedene podatke radi obrade ove prijave i kontakta u vezi s volonterskim programom.</span></label>
+    <label class="volunteer-field">
+      <span>E-MAIL ADRESA <b>*</b></span>
+      <input name="email" type="email" maxlength="254" autocomplete="email" required placeholder="ime@email.com">
+    </label>
+    <label class="volunteer-field">
+      <span>GRAD / MJESTO <b>*</b></span>
+      <input name="city" type="text" maxlength="100" autocomplete="address-level2" required placeholder="Gdje živiš?">
+    </label>
+    <label class="volunteer-field">
+      <span>ŽELJENA ULOGA <b>*</b></span>
+      <select name="role_interest" required>
+        <option value="">Odaberi ulogu</option>
+        <option value="volunteer">Volonter</option>
+        <option value="ambassador">Ambasador</option>
+        <option value="both">Oboje</option>
+      </select>
+    </label>
+    <label class="volunteer-field volunteer-field-wide">
+      <span>ISKUSTVO ILI KRATKO PREDSTAVLJANJE <small>OPCIONALNO</small></span>
+      <textarea name="experience" maxlength="1000" rows="3" placeholder="Napiši nešto o sebi, iskustvu ili vještinama koje želiš ponuditi."></textarea>
+    </label>
+    <label class="volunteer-field volunteer-field-wide">
+      <span>DOSTUPNOST <small>OPCIONALNO</small></span>
+      <textarea name="availability" maxlength="500" rows="2" placeholder="Navedi kada i koliko vremena možeš izdvojiti."></textarea>
+    </label>
+    <label class="community-consent volunteer-consent">
+      <input type="checkbox" name="consent" required>
+      <span>Pristajem da organizator koristi navedene podatke radi obrade ove prijave i kontakta u vezi s volonterskim programom. Upoznat/a sam s <a href="#privatnost">Politikom privatnosti</a>. *</span>
+    </label>
     <label class="community-honeypot" aria-hidden="true">Ne popunjavati<input name="website" tabindex="-1" autocomplete="off"></label>
-    <button type="submit" class="button community-submit">Pošalji prijavu</button>
+    <button type="submit" class="button community-submit">Pošalji prijavu <span aria-hidden="true">→</span></button>
     <p class="community-form-status" id="volunteer-application-status" role="status" aria-live="polite"></p>
   </form>
 </section>
