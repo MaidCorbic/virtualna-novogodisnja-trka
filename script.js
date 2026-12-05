@@ -1,4 +1,4 @@
-import { SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
 
 (() => {
   "use strict";
@@ -494,7 +494,8 @@ import { SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
           requestOptions.headers["Content-Type"] = "application/json";
           requestOptions.body = JSON.stringify(payload);
         }
-        const response = await fetch(contactForm.action, requestOptions);
+        const endpoint = new URL(contactForm.dataset.endpoint || "/functions/v1/submit-contact-message", SUPABASE_URL);
+        const response = await fetch(endpoint, requestOptions);
         const result = await response.json().catch(() => ({}));
         if (!response.ok || result.ok !== true) {
           throw new Error(result.error || (entry.category === "problem" ? "Prijavu problema trenutno nije moguće poslati." : "Poruku trenutno nije moguće poslati."));
