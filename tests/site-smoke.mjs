@@ -47,6 +47,8 @@ async function inspectPublicThemeSwitching(page,label) {
         ".site-header .brand-copy strong",".hero-copy h1",".hero-event-card h2",".hero-event-card p",
         ".quick-facts .fact-item strong",".quick-facts .fact-item small",".section-heading h2",".step-card h3",
         ".step-card p",".activity-tile-premium strong",".activity-tile-premium small",".registration-card-heading h2",
+        ".registration-cta-copy h2",".registration-cta-copy > p",".registration-cta-benefits li",".registration-cta-recognition",
+        ".finisher-award-copy h3",".finisher-award-copy p","#organizator .organizer-copy h2","#organizator .organizer-copy > p","#organizator .organizer-points li",
         ".registration-field > span",".leaderboard-heading h3",".faq-item summary",".contact-copy h2"
       ];
       for(const selector of textSelectors) {
@@ -200,7 +202,7 @@ async function inspectPublicThemeSwitching(page,label) {
     }
     if(expected==="dark"&&(label==="desktop"||label==="mobile-iphone")){
       await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
-      await page.screenshot({path:"artifacts/theme-"+label+"-dark.png",fullPage:false});
+      await page.screenshot({path:"artifacts/theme-"+label+"-dark.png",fullPage:true});
     }
     console.log("THEME_AUDIT "+label+" "+expected+" "+JSON.stringify(audit));
   }
@@ -383,9 +385,9 @@ async function inspect(label, contextOptions) {
   if (label.startsWith("mobile")) {
     // Load the award images before measuring their visible bounds; they are lazy-loaded below the fold.
     await page.locator("#nagrade").scrollIntoViewIfNeeded();
-    await page.locator("#nagrade .podium-object img").evaluateAll(images => images.forEach(image => { image.loading = "eager"; }));
+    await page.locator("#nagrade .finisher-award-media img").evaluateAll(images => images.forEach(image => { image.loading = "eager"; }));
     await page.waitForFunction(() => {
-      const images = [...document.querySelectorAll("#nagrade .podium-object img")];
+      const images = [...document.querySelectorAll("#nagrade .finisher-award-media img")];
       return images.length === 2 && images.every(image => image.complete && image.naturalWidth > 0 && image.naturalHeight > 0);
     }, undefined, { timeout: 15000 });
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
@@ -560,8 +562,16 @@ async function inspect(label, contextOptions) {
     contactSnowflakeRemoved: (() => { const contact = document.querySelector("#kontakt"); if (!contact) return false; const after = getComputedStyle(contact, "::after"); return after.display === "none" && after.content === "none"; })(),
     interfaceFinishCssLinked: !!document.querySelector('link[href*="interface-finish.css"]'),
     mobileLeaderboardTableLayout: (() => { if(window.innerWidth>760)return true; const table=document.querySelector("#poredak .leaderboard-table"),body=table?.querySelector("tbody"),row=body?.querySelector("tr"),wrap=table?.closest(".leaderboard-table-wrap"); return !!table&&!!body&&!!wrap&&getComputedStyle(table).display==="table"&&getComputedStyle(body).display==="table-row-group"&&(!row||getComputedStyle(row).display==="table-row")&&["auto","scroll"].includes(getComputedStyle(wrap).overflowX)&&table.scrollWidth>=wrap.clientWidth; })(),
-    mobileAwardCardsDetails: (() => { if(window.innerWidth>760)return []; return [...document.querySelectorAll("#nagrade .podium-card")].map(card=>{const rect=n=>{if(!n)return null;const r=n.getBoundingClientRect();return{left:Math.round(r.left),right:Math.round(r.right),top:Math.round(r.top),bottom:Math.round(r.bottom),width:Math.round(r.width),height:Math.round(r.height)}};const object=card.querySelector(".podium-object"),base=card.querySelector(".podium-base"),image=object?.querySelector("img"),plate=object?.querySelector(".bib-plate");return{cls:card.className,card:rect(card),object:rect(object),base:rect(base),image:rect(image),imageLoaded:image?image.complete&&image.naturalWidth>0:false,imageFit:image?getComputedStyle(image).objectFit:null,plate:rect(plate),overflow:card.scrollWidth>card.clientWidth};}); })(),
-    mobileAwardCardsFit: (() => { if(window.innerWidth>760)return true; const cards=[...document.querySelectorAll("#nagrade .podium-card")]; if(cards.length!==3)return false; return cards.every(card=>{const cr=card.getBoundingClientRect(),object=card.querySelector(".podium-object"),base=card.querySelector(".podium-base"); if(cr.left< -1||cr.right>window.innerWidth+1||!object||!base)return false; const inside=(node,parent)=>{const r=node.getBoundingClientRect(),p=parent.getBoundingClientRect();return r.width>0&&r.left>=p.left-1&&r.right<=p.right+1&&r.top>=p.top-1&&r.bottom<=p.bottom+1;}; const image=object.querySelector("img"),plate=object.querySelector(".bib-plate"); return inside(object,card)&&inside(base,card)&&(!image||(getComputedStyle(image).objectFit==="contain"&&inside(image,object)))&&(!plate||inside(plate,object));}); })(),
+    mobileAwardCardsDetails: (() => { if(window.innerWidth>760)return []; return [...document.querySelectorAll("#nagrade .finisher-award-card")].map(card=>{const r=card.getBoundingClientRect(),img=card.querySelector("img"),ir=img?.getBoundingClientRect();return{card:{left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width)},image:ir?{left:Math.round(ir.left),right:Math.round(ir.right),width:Math.round(ir.width)}:null,imageLoaded:!!img&&img.complete&&img.naturalWidth>0,overflow:card.scrollWidth>card.clientWidth};}); })(),
+    mobileAwardCardsFit: (() => { if(window.innerWidth>760)return true; const cards=[...document.querySelectorAll("#nagrade .finisher-award-card")]; if(cards.length!==2)return false; return cards.every(card=>{const cr=card.getBoundingClientRect(),img=card.querySelector("img");if(cr.left< -1||cr.right>window.innerWidth+1||!img||card.scrollWidth>card.clientWidth)return false;const ir=img.getBoundingClientRect();return ir.width>0&&ir.left>=cr.left-1&&ir.right<=cr.right+1&&getComputedStyle(img).objectFit==="contain";}); })(),
+    registrationBeforeActivities: (() => {const registration=document.querySelector("#prijava"),activities=document.querySelector("#aktivnosti");return !!registration&&!!activities&&!!(registration.compareDocumentPosition(activities)&Node.DOCUMENT_POSITION_FOLLOWING);})(),
+    registrationFormWithinEarlySection: (() => {const section=document.querySelector("#prijava"),form=document.querySelector("#registracijski-obrazac");return !!section&&!!form&&section.contains(form);})(),
+    registrationSectionCentered: (() => {const el=document.querySelector("#prijava"),r=el?.getBoundingClientRect();return !!r&&r.width>0&&r.left>=-1&&r.right<=window.innerWidth+1;})(),
+    registrationSectionColumns: (() => {const el=document.querySelector("#prijava .registration-cta-layout");return el?getComputedStyle(el).gridTemplateColumns.split(/\\s+/).length:0;})(),
+    organizerSectionPresent: (() => {const el=document.querySelector("#organizator");return !!el&&!!el.querySelector(".organizer-photo-wrap img")&&!!el.querySelector(".organizer-contact-link");})(),
+    organizerSectionCentered: (() => {const el=document.querySelector("#organizator"),r=el?.getBoundingClientRect();return !!r&&r.width>0&&r.left>=-1&&r.right<=window.innerWidth+1;})(),
+    finisherAwardCardsPresent: document.querySelectorAll("#nagrade .finisher-award-card").length===2,
+    dateRegistrationStart: document.querySelector("#rokovi .date-registration h3")?.textContent.trim()||"",
     mobileHeaderScriptLoaded: !!document.querySelector('script[src*="mobile-header.js"]'),
     santaRunwayReady: (() => { const runway=document.querySelector(".site-header .santa-runway"),walker=runway?.querySelector(".santa-walker"),brand=document.querySelector(".site-header .brand"),social=document.querySelector(".site-header .mobile-header-social"),header=document.querySelector(".site-header"); if(!runway||!walker||!brand||!social||!header)return false;if(window.innerWidth>760)return getComputedStyle(runway).display==="none";const r=runway.getBoundingClientRect(),wr=walker.getBoundingClientRect(),b=brand.getBoundingClientRect(),s=social.getBoundingClientRect(),h=header.getBoundingClientRect(),w=getComputedStyle(walker),reduced=matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.contains("a11y-reduce-motion");return getComputedStyle(runway).display!=="none"&&r.width>=50&&r.width-wr.width>=18&&r.height>=35&&r.left>=b.right-1&&r.right<=s.left+1&&r.top>=h.top-1&&r.bottom<=h.bottom+1&&w.animationIterationCount==="infinite"&&w.animationName.startsWith("santa-route")&&(reduced||w.animationPlayState==="running"); })(),
     mobileHeroFits: (() => {
@@ -647,12 +657,20 @@ async function inspect(label, contextOptions) {
   assert.equal(typeof metrics.mobileAdminButtonFullWidth === "object" ? metrics.mobileAdminButtonFullWidth.ok : metrics.mobileAdminButtonFullWidth, true, `${label}: admin entry is a full-width colored mobile button: ${JSON.stringify(metrics.mobileAdminButtonFullWidth)}`);
   assert.equal(metrics.mobileStepNumbersAtTopRight, true, `${label}: participant step numbers sit in the top-right card corner`);
   assert.equal(metrics.mobileRegistrationCentered, true, `${label}: registration CTA is centered on mobile`);
+  assert.equal(metrics.registrationBeforeActivities, true, `${label}: registration appears before the activity catalogue`);
+  assert.equal(metrics.registrationFormWithinEarlySection, true, `${label}: the real registration form is in the early conversion section`);
+  assert.equal(metrics.registrationSectionCentered, true, `${label}: registration section stays inside the viewport`);
+  assert.equal(metrics.registrationSectionColumns, windowWidthForLabel(label) > 980 ? 2 : 1, `${label}: registration uses a balanced desktop or stacked layout`);
+  assert.equal(metrics.organizerSectionPresent, true, `${label}: organiser and review process are represented`);
+  assert.equal(metrics.organizerSectionCentered, true, `${label}: organiser section stays inside the viewport`);
+  assert.equal(metrics.finisherAwardCardsPresent, true, `${label}: digital medal and diploma are shown as finisher awards`);
+  assert.ok(metrics.dateRegistrationStart.startsWith("01.12.2026."), `${label}: displayed registration start date matches the published schedule`);
   assert.equal(metrics.contactSocialButtonsRemoved, true, `${label}: Facebook and Instagram buttons are removed from the contact section`);
   assert.equal(metrics.winterDividersHidden, true, `${label}: snowflake section dividers are hidden on every viewport`);
   assert.equal(metrics.contactSnowflakeRemoved, true, `${label}: decorative snowflake is removed from the contact section`);
   assert.equal(metrics.interfaceFinishCssLinked, true, `${label}: final public UI stylesheet is loaded`);
   assert.equal(metrics.mobileLeaderboardTableLayout, true, `${label}: mobile leaderboard retains the desktop table structure inside its own scroller`);
-  assert.equal(metrics.mobileAwardCardsFit, true, `${label}: mobile start-number, diploma and medal visuals remain fully inside their cards: ${JSON.stringify(metrics.mobileAwardCardsDetails)}`);
+  assert.equal(metrics.mobileAwardCardsFit, true, `${label}: mobile finisher medal and certificate visuals remain fully inside their cards: ${JSON.stringify(metrics.mobileAwardCardsDetails)}`);
   assert.equal(metrics.mobileHeaderSticky, true, `${label}: mobile header remains sticky while scrolling`);
   assert.equal(metrics.mobileHeaderSocialVisibility, true, `${label}: social icons are hidden on desktop and visible inside the mobile header`);
   assert.equal(metrics.mobileHeaderSocialBackground, true, `${label}: mobile header social icons have a visible background and fit the header`);
