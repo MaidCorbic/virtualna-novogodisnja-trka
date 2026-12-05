@@ -28,28 +28,48 @@
     en: new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Sarajevo", day: "2-digit", month: "2-digit", year: "numeric" }),
     de: new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Sarajevo", day: "2-digit", month: "2-digit", year: "numeric" })
   };
+  let eventSettings = {
+    event_start_date: "2026-12-15",
+    event_end_date: "2027-01-15",
+    registration_start_date: "2026-12-01",
+    registration_end_date: "2027-01-15"
+  };
+
+  const localeFor = (language) => ({ bs: "bs-BA", en: "en-GB", de: "de-DE" }[language] || "bs-BA");
+  const formatScheduleDate = (dateKey, language, compact = false) => {
+    const options = compact
+      ? { day: "2-digit", month: "2-digit", timeZone: "UTC" }
+      : { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" };
+    return new Intl.DateTimeFormat(localeFor(language), options).format(new Date(dateKey + "T12:00:00.000Z"));
+  };
+  const getMainPeriodEnd = (settings) => {
+    const date = new Date(settings.event_start_date + "T00:00:00.000Z");
+    date.setUTCDate(date.getUTCDate() + 19);
+    const derived = date.toISOString().slice(0, 10);
+    return derived < settings.event_end_date ? derived : settings.event_end_date;
+  };
   const statusCopy = {
-    bs: { upcoming: "Prijave počinju 1. decembra 2026.", open: "Prijave otvorene", finished: "Prijave zatvorene" },
-    en: { upcoming: "Registration opens 1 December 2026", open: "Registration open", finished: "Registration closed" },
-    de: { upcoming: "Anmeldung ab 1. Dezember 2026", open: "Anmeldung geöffnet", finished: "Anmeldung geschlossen" }
+    bs: { upcoming: (date) => "Registracija počinje " + formatScheduleDate(date, "bs") + ".", open: "Prijave otvorene", finished: "Prijave zatvorene" },
+    en: { upcoming: (date) => "Registration opens " + formatScheduleDate(date, "en") + ".", open: "Registration open", finished: "Registration closed" },
+    de: { upcoming: (date) => "Anmeldung ab " + formatScheduleDate(date, "de") + ".", open: "Anmeldung geöffnet", finished: "Anmeldung geschlossen" }
   };
   const phaseCopy = {
     bs: {
       before: (days) => days === 1 ? "Početak sutra" : "Početak za " + days + " dana",
       main: "Glavni period u toku",
-      extended: "Produženi rok · do 15.01.",
+      extended: (date) => "Produženi period · do " + formatScheduleDate(date, "bs", true),
       finished: "Događaj završen"
     },
     en: {
       before: (days) => days === 1 ? "Starts tomorrow" : "Starts in " + days + " days",
       main: "Main period in progress",
-      extended: "Extended period · until 15 Jan",
+      extended: (date) => "Extended period · until " + formatScheduleDate(date, "en", true),
       finished: "Event completed"
     },
     de: {
       before: (days) => days === 1 ? "Beginn morgen" : "Beginn in " + days + " Tagen",
       main: "Hauptzeitraum läuft",
-      extended: "Verlängerung · bis 15.01.",
+      extended: (date) => "Verlängerung · bis " + formatScheduleDate(date, "de", true),
       finished: "Veranstaltung beendet"
     }
   };
@@ -67,10 +87,13 @@
     const dateKey = getTuzlaDateKey(now);
     const language = document.documentElement.lang || "bs";
     const copy = statusCopy[language] || statusCopy.bs;
-    const state = dateKey < "2026-12-01" ? "upcoming" : dateKey <= "2027-01-15" ? "open" : "finished";
-    eventStatus.textContent = copy[state];
+    const state = dateKey < eventSettings.registration_start_date
+      ? "upcoming"
+      : dateKey <= eventSettings.registration_end_date ? "open" : "finished";
+    const label = state === "upcoming" ? copy.upcoming(eventSettings.registration_start_date) : copy[state];
+    eventStatus.textContent = label;
     eventStatus.dataset.status = state;
-    eventStatus.setAttribute("aria-label", "Status prijava: " + copy[state]);
+    eventStatus.setAttribute("aria-label", "Status prijava: " + label);
   };
 
   const updateEventCountdown = (now) => {
@@ -81,20 +104,20 @@
     const copy = phaseCopy[language] || phaseCopy.bs;
     const todayParts = dateKey.split("-").map(Number);
     const todayIndex = Date.UTC(todayParts[0], todayParts[1] - 1, todayParts[2]) / 86400000;
-    const startIndex = Date.UTC(2026, 11, 15) / 86400000;
+    const startParts = eventSettings.event_start_date.split("-").map(Number);
+    const startIndex = Date.UTC(startParts[0], startParts[1] - 1, startParts[2]) / 86400000;
+    const mainPeriodEnd = getMainPeriodEnd(eventSettings);
     let label = copy.finished;
-    if (dateKey < "2026-12-15") {
+    if (dateKey < eventSettings.event_start_date) {
       label = copy.before(Math.max(0, Math.ceil(startIndex - todayIndex)));
-    } else if (dateKey <= "2027-01-03") {
+    } else if (dateKey <= mainPeriodEnd) {
       label = copy.main;
-    } else if (dateKey <= "2027-01-15") {
-      label = copy.extended;
+    } else if (dateKey <= eventSettings.event_end_date) {
+      label = copy.extended(eventSettings.event_end_date);
     }
-    const phase = dateKey < "2026-12-15"
+    const phase = dateKey < eventSettings.event_start_date
       ? "upcoming"
-      : dateKey <= "2027-01-15"
-        ? "active"
-        : "finished";
+      : dateKey <= eventSettings.event_end_date ? "active" : "finished";
     countdown.dataset.phase = phase;
     const strong = countdown.querySelector("strong");
     if (strong) strong.textContent = label;
@@ -136,6 +159,15 @@
   }
 
   window.addEventListener("race-language-change", () => updateClock());
+  if (eventStatus || document.getElementById("event-countdown")) {
+    import("./event-config.js").then(async ({ loadEventSettings }) => {
+      eventSettings = await loadEventSettings();
+      updateClock();
+    }).catch((error) => {
+      console.warn("Central event settings are unavailable; using the published fallback schedule.", error);
+    });
+  }
+
 
   const endpoint = "https://api.open-meteo.com/v1/forecast?latitude=44.5384&longitude=18.6671&current=temperature_2m,weather_code&temperature_unit=celsius&timezone=Europe%2FSarajevo";
   const loadWeather = async () => {
