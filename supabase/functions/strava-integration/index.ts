@@ -224,6 +224,8 @@ Deno.serve(async (req: Request) => {
 
     if (action === "submit") {
       const activityId = String(body.strava_activity_id || "");
+      const participantNote = String(body.participant_note || "").trim();
+      if (participantNote.length > 500) return json(400, { error: "Napomena može sadržavati najviše 500 znakova." });
       if (!/^\d{1,24}$/.test(activityId)) return json(400, { error: "Odabrana Strava aktivnost nije ispravna." });
       const connection = await accessToken(admin, participant.participant_id);
       if (!connection) return json(404, { error: "Prvo poveži svoj Strava račun." });
