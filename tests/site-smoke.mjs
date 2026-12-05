@@ -33,7 +33,14 @@ async function inspectPublicThemeSwitching(page,label) {
     await option.waitFor({state:"visible",timeout:5000});
     await option.click();
     await page.waitForFunction(theme=>document.documentElement.getAttribute("data-theme")===theme && document.documentElement.getAttribute("data-palette")===theme,expected);
-    await page.waitForTimeout(1100); // allow the full theme palette transition to settle before contrast sampling
+    // Force style/layout calculation after the menu updates both theme attributes;
+    // otherwise the first computed-style read starts CSS transitions at audit time.
+    await page.evaluate(()=>{
+      const fields=[...document.querySelectorAll("#registracijski-obrazac input:not([type=checkbox]),#registracijski-obrazac select,#dostava-aktivnosti input:not([type=checkbox]),#dostava-aktivnosti select,#provjera-statusa input")];
+      for(const field of fields) void getComputedStyle(field).backgroundColor;
+      void document.documentElement.offsetHeight;
+    });
+    await page.waitForTimeout(1100); // sample after all theme transitions have finished
     const audit=await page.evaluate(()=>{
       const parse=value=>{const parts=String(value||"").match(/[\d.]+/g);return parts&&parts.length>=3?[+parts[0],+parts[1],+parts[2],parts.length>3?+parts[3]:1]:null;};
       const composite=(front,back)=>front?[0,1,2].map(i=>front[i]*front[3]+back[i]*(1-front[3])).concat(1):back;
