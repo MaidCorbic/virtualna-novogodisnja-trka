@@ -30,10 +30,59 @@
   const commentHint = document.getElementById("pilot-feedback-comment-hint");
   const apiUrl = "https://cuuroeapokapqdxclxku.supabase.co/functions/v1/submit-pilot-feedback";
   const publishableKey = "sb_publishable_5n8by1Vhfq3kPkHxKbTDng_A4uxHQ6O";
+  const respondentTokenKey = "pilot-feedback-respondent-v1";
+  const completedKey = "pilot-feedback-completed-v1";
+  let completedInMemory = false;
+  let ephemeralRespondentToken = "";
+
+  function createRespondentToken() {
+    const bytes = new Uint8Array(32);
+    crypto.getRandomValues(bytes);
+    return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  }
+
+  function getRespondentToken() {
+    try {
+      let token = localStorage.getItem(respondentTokenKey);
+      if (!token) {
+        token = createRespondentToken();
+        try { localStorage.setItem(respondentTokenKey, token); }
+        catch { ephemeralRespondentToken = token; }
+      }
+      return token;
+    } catch {
+      if (!ephemeralRespondentToken) ephemeralRespondentToken = createRespondentToken();
+      return ephemeralRespondentToken;
+    }
+  }
+
+  function hasCompletedSurvey() {
+    if (completedInMemory) return true;
+    try { return localStorage.getItem(completedKey) === "yes"; }
+    catch { return false; }
+  }
+
+  function markSurveyCompleted() {
+    completedInMemory = true;
+    try { localStorage.setItem(completedKey, "yes"); } catch {}
+    if (triggerLabel) triggerLabel.textContent = currentCopy().completedNavLabel;
+  }
+
+  function showAlreadySubmitted() {
+    const t = currentCopy();
+    contentPanel.hidden = true;
+    successPanel.hidden = false;
+    successPanel.querySelector("h3").textContent = t.alreadyTitle;
+    successPanel.querySelector("p").textContent = t.alreadyText;
+    successPanel.querySelector("button").textContent = t.close;
+  }
 
   const copy = {
     bs: {
       navLabel:"Ocijeni pilot-projekat",
+      completedNavLabel:"Već ocijenjeno",
+      alreadyTitle:"Već si ocijenio/la pilot-projekat",
+      alreadyText:"Hvala na povratnoj informaciji. Anketu nije potrebno ponovo popunjavati.",
       title:"Ocijeni pilot-projekat",
       intro:"Tvoje mišljenje pomaže da naredno izdanje bude jednostavnije i kvalitetnije.",
       step:"Korak",
@@ -64,6 +113,9 @@
     },
     en: {
       navLabel:"Rate the pilot project",
+      completedNavLabel:"Already rated",
+      alreadyTitle:"You have already rated the pilot project",
+      alreadyText:"Thank you for your feedback. You do not need to submit the survey again.",
       title:"Rate the pilot project",
       intro:"Your feedback helps make the next edition simpler and better.",
       step:"Step",
@@ -94,6 +146,9 @@
     },
     de: {
       navLabel:"Pilotprojekt bewerten",
+      completedNavLabel:"Bereits bewertet",
+      alreadyTitle:"Du hast das Pilotprojekt bereits bewertet",
+      alreadyText:"Vielen Dank für dein Feedback. Du musst die Umfrage nicht erneut ausfüllen.",
       title:"Pilotprojekt bewerten",
       intro:"Deine Rückmeldung hilft uns, die nächste Ausgabe einfacher und besser zu gestalten.",
       step:"Schritt",
@@ -146,7 +201,7 @@
   function render() {
     const t = currentCopy();
     const ratingMode = step < ratingKeys.length;
-    if (triggerLabel) triggerLabel.textContent = t.navLabel;
+    if (triggerLabel) triggerLabel.textContent = hasCompletedSurvey() ? t.completedNavLabel : t.navLabel;
     const selectedRating = ratingMode ? ratings[ratingKeys[step]] : null;
     title.textContent = t.title;
     intro.textContent = t.intro;
@@ -204,9 +259,10 @@
   trigger.addEventListener("click", (event) => {
     event.preventDefault();
     resetSurvey();
+    if (hasCompletedSurvey()) showAlreadySubmitted();
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
-    starsWrap.querySelector(".pilot-feedback-star")?.focus();
+    if (!hasCompletedSurvey()) starsWrap.querySelector(".pilot-feedback-star")?.focus();
   });
 
   closeButton.addEventListener("click", () => dialog.close());
@@ -288,6 +344,7 @@
       const payload = {
         ...ratings,
         improvement_note: improvementNote,
+        respondent_token: getRespondentToken(),
         website: form.querySelector('[name="website"]')?.value || ""
       };
       const response = await fetch(apiUrl, {
@@ -299,9 +356,16 @@
         body: JSON.stringify(payload)
       });
       const result = await response.json().catch(() => ({}));
+      if (response.status === 409 && result.already_submitted === true) {
+        markSurveyCompleted();
+        showAlreadySubmitted();
+        successPanel.querySelector("button").focus();
+        return;
+      }
       if (!response.ok || result.ok !== true) {
         throw new Error(result.error || currentCopy().error);
       }
+      markSurveyCompleted();
       contentPanel.hidden = true;
       successPanel.hidden = false;
       successPanel.querySelector("h3").textContent = currentCopy().successTitle;
@@ -317,6 +381,9 @@
   });
 
   successPanel.querySelector("button").addEventListener("click", () => dialog.close());
-  window.addEventListener("race-language-change", render);
+  window.addEventListener("race-language-change", () => {
+    render();
+    if (hasCompletedSurvey() && !successPanel.hidden) showAlreadySubmitted();
+  });
   render();
 })();
