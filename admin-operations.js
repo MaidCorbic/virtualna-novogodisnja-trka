@@ -1,4 +1,4 @@
-import { raceSupabase } from "./supabase-client.js?v=20261202-17";
+import { raceSupabase } from "./supabase-client.js";
 const $=s=>document.querySelector(s),form=$("#event-controls-form");
 const status=(s,m,k="")=>{const n=$(s);if(n){n.textContent=m;n.className="status-message"+(k?" "+k:"");}};
 let authorized=false;
