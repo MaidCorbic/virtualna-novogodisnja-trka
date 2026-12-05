@@ -3725,3 +3725,10 @@ html[data-theme="light"][data-palette="light"] .step-card p,
 html[data-theme="light"][data-palette="light"] .activity-tile-premium small {
   color:#5f7287!important;
 }
+
+
+/* Light-theme supporting text: override legacy card-specific colour rules. */
+html[data-theme="light"][data-palette="light"] #glavni-sadrzaj .step-card p,
+html[data-theme="light"][data-palette="light"] #glavni-sadrzaj .activity-tile-premium small {
+  color:#566b82!important;
+}
