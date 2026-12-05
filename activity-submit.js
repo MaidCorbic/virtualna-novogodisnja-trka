@@ -25,7 +25,10 @@ if (form) {
 
   const syncSubmissionMethod = () => {
     const manual = methodSelect?.value === "manual";
-    if (proofInput) proofInput.required = !manual;
+    if (proofInput) {
+      proofInput.required = !manual;
+      if (manual) proofInput.value = "";
+    }
     if (proofField) proofField.hidden = manual;
     if (noteInput) {
       noteInput.required = manual;
