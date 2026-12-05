@@ -1,7 +1,7 @@
 // Centralized, validated event schedule shared by public UI and participant forms.
 import { raceSupabase } from "./supabase-client.js";
 
-const DATE_KEY = /^\\d{4}-\\d{2}-\\d{2}$/;
+const DATE_KEY = /^\d{4}-\d{2}-\d{2}$/;
 const CACHE_MS = 30_000;
 let cachedSettings = null;
 let cacheExpiresAt = 0;
