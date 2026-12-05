@@ -141,14 +141,20 @@ if (form) {
 
   const callbackUrl = new URL(window.location.href);
   if (callbackUrl.searchParams.has("strava_connected")) {
+    methodSelect.value = "strava";
+    syncSubmissionMethod();
     stravaMessage.textContent = "Strava račun je uspješno povezan. Ponovo unesi kod i token, zatim učitaj aktivnosti.";
     callbackUrl.searchParams.delete("strava_connected");
     window.history.replaceState({}, "", callbackUrl.pathname + callbackUrl.search + callbackUrl.hash);
   } else if (callbackUrl.searchParams.has("strava_denied")) {
+    methodSelect.value = "strava";
+    syncSubmissionMethod();
     stravaMessage.textContent = "Povezivanje sa Stravom je otkazano. Možeš pokušati ponovo.";
     callbackUrl.searchParams.delete("strava_denied");
     window.history.replaceState({}, "", callbackUrl.pathname + callbackUrl.search + callbackUrl.hash);
   } else if (callbackUrl.searchParams.has("strava_error")) {
+    methodSelect.value = "strava";
+    syncSubmissionMethod();
     stravaMessage.textContent = "Strava povezivanje nije završeno. Provjeri postavke aplikacije ili pokušaj ponovo.";
     callbackUrl.searchParams.delete("strava_error");
     window.history.replaceState({}, "", callbackUrl.pathname + callbackUrl.search + callbackUrl.hash);
