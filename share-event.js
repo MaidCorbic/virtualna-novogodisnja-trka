@@ -88,7 +88,7 @@
   buttons.forEach(button => button.addEventListener("click", async () => {
     const copy = currentCopy();
     const url = getUrl();
-    const fullText = copy.text + "\\n" + url;
+    const fullText = copy.text + "\n" + url;
 
     if (typeof navigator.share === "function") {
       try {
