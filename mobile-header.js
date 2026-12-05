@@ -1,49 +1,54 @@
 (() => {
   "use strict";
 
-  // Hide the sticky header while the footer is in view, so the bottom of the
-  // page remains uncluttered. The header returns as soon as the footer leaves.
   const header = document.querySelector(".site-header");
   const footer = document.querySelector("footer.site-footer");
   if (!header || !footer) return;
 
   const menu = document.getElementById("glavna-navigacija");
   const menuButton = document.querySelector(".menu-toggle");
+  const accessibilityPanel = document.getElementById("a11y-panel");
+  let frame = 0;
+  let lastFooterState = null;
 
-  const setFooterState = (visible) => {
+  const setFooterState = visible => {
     const isVisible = Boolean(visible);
+    if (isVisible === lastFooterState) return;
+    lastFooterState = isVisible;
     header.classList.toggle("is-footer-visible", isVisible);
     header.setAttribute("aria-hidden", String(isVisible));
     if ("inert" in header) header.inert = isVisible;
 
-    if (isVisible && menu && menuButton) {
-      menu.classList.remove("is-open");
-      menuButton.setAttribute("aria-expanded", "false");
+    if (isVisible) {
+      if (menu && menuButton) {
+        menu.classList.remove("is-open");
+        menuButton.setAttribute("aria-expanded", "false");
+      }
+      if (accessibilityPanel) accessibilityPanel.open = false;
     }
   };
 
-  setFooterState(false);
+  // Geometry checks on every scroll/resize are the reliable source of truth.
+  // IntersectionObserver is retained as an extra prompt for browsers that support it.
+  const checkFooter = () => {
+    frame = 0;
+    const rect = footer.getBoundingClientRect();
+    setFooterState(rect.top < window.innerHeight && rect.bottom > 0);
+  };
+  const scheduleCheck = () => {
+    if (frame) return;
+    frame = window.requestAnimationFrame(checkFooter);
+  };
+
+  window.addEventListener("scroll", scheduleCheck, { passive: true });
+  window.addEventListener("resize", scheduleCheck, { passive: true });
+  window.addEventListener("pageshow", scheduleCheck);
+  window.addEventListener("load", scheduleCheck, { once: true });
 
   if ("IntersectionObserver" in window) {
-    const footerObserver = new IntersectionObserver((entries) => {
-      const entry = entries[0];
-      if (entry) setFooterState(entry.isIntersecting);
-    }, { threshold: 0.01 });
-
+    const footerObserver = new IntersectionObserver(scheduleCheck, { threshold: 0 });
     footerObserver.observe(footer);
-  } else {
-    let scheduled = false;
-    const checkFooter = () => {
-      scheduled = false;
-      const rect = footer.getBoundingClientRect();
-      setFooterState(rect.top < window.innerHeight && rect.bottom > 0);
-    };
-    window.addEventListener("scroll", () => {
-      if (scheduled) return;
-      scheduled = true;
-      window.requestAnimationFrame(checkFooter);
-    }, { passive: true });
-    window.addEventListener("resize", checkFooter, { passive: true });
-    checkFooter();
   }
+
+  scheduleCheck();
 })();
