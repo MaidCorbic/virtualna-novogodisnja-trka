@@ -1718,3 +1718,18 @@ html[data-palette="dark"] #zona-za-ucesnike .participant-zone-heading .section-k
   margin-inline: auto !important;
   text-align: center !important;
 }
+
+/* Participant status: keep helper copy as plain text, not decorative callout boxes. */
+html body #provjera-statusa.participant-status-card > .registration-card-heading > p,
+html body #provjera-statusa.participant-status-card > #participant-status-message {
+  display: block !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-left: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
