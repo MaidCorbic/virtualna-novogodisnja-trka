@@ -30,7 +30,7 @@
     const dots = Array.from(document.querySelectorAll("[data-carousel-dot]"));
     const title = document.querySelector("#hero-slide-title");
     const credit = document.querySelector("#hero-photo-credit");
-    const reducedMotionStopsAutoplay = prefersReducedMotion && !window.matchMedia("(max-width: 760px)").matches;
+    const reducedMotionStopsAutoplay = prefersReducedMotion || window.matchMedia("(max-width: 760px)").matches || Boolean(navigator.connection && navigator.connection.saveData);
     let activeIndex = 0;
     let autoplayTimer = null;
     let touchStartX = null;
