@@ -489,6 +489,21 @@ async function inspect(label, contextOptions) {
     width: document.documentElement.clientWidth,
     scrollWidth: document.documentElement.scrollWidth,
     title: document.title,
+    challengeDistance: (() => {
+      const panel = document.querySelector("#pocetak .challenge-distance-panel");
+      const copy = panel?.querySelector(".challenge-distance-copy");
+      const label = copy?.querySelector(":scope > span");
+      const value = copy?.querySelector(":scope > strong");
+      const panelRect = panel?.getBoundingClientRect();
+      const valueRect = value?.getBoundingClientRect();
+      const labelRect = label?.getBoundingClientRect();
+      return {
+        hasDescription: !!panel?.querySelector(":scope > p"),
+        value: value?.textContent.trim() || "",
+        valueCenterDelta: panelRect && valueRect ? Math.abs((panelRect.left + panelRect.right) / 2 - (valueRect.left + valueRect.right) / 2) : null,
+        labelCenterDelta: panelRect && labelRect ? Math.abs((panelRect.left + panelRect.right) / 2 - (labelRect.left + labelRect.right) / 2) : null
+      };
+    })(),
     desktopNavigationDetails: (() => {
       if (window.innerWidth <= 760) return { mobile: true };
       const nav = document.querySelector("#glavna-navigacija");
@@ -854,6 +869,10 @@ async function inspect(label, contextOptions) {
   assert.ok(metrics.finisherWallPresent, `${label}: verified finisher wall is present`);
   assert.ok(metrics.eventCalendarPresent, `${label}: event calendar is present`);
   assert.ok(metrics.finalReportHidden, `${label}: final report remains hidden before the event period ends`);
+  assert.equal(metrics.challengeDistance.hasDescription, false, `${label}: minimum-distance explanatory text is removed`);
+  assert.ok(metrics.challengeDistance.value.includes("4") && metrics.challengeDistance.value.includes("KM"), `${label}: minimum distance remains visible`);
+  assert.ok(metrics.challengeDistance.valueCenterDelta !== null && metrics.challengeDistance.valueCenterDelta <= 6, `${label}: minimum-distance number is centred`);
+  assert.ok(metrics.challengeDistance.labelCenterDelta !== null && metrics.challengeDistance.labelCenterDelta <= 6, `${label}: minimum-distance label is centred`);
   assert.ok(metrics.scrollWidth <= metrics.width + 1, `${label}: horizontal overflow ${metrics.scrollWidth}px > ${metrics.width}px`);
   if (label.startsWith("mobile")) {
     await page.locator(".site-footer").scrollIntoViewIfNeeded();
