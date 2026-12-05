@@ -30,13 +30,19 @@ if (form) {
     event.preventDefault();
     if (!activityWindowOpen || !form.reportValidity()) return;
     const data = new FormData(form);
+    const submissionMethod = String(data.get("submission_method") || "evidence");
     const file = data.get("proof");
-    if (!(file instanceof File) || file.size < 1 || file.size > 10 * 1024 * 1024) {
+    if (submissionMethod === "evidence" && (!(file instanceof File) || file.size < 1 || file.size > 10 * 1024 * 1024)) {
       message.textContent = t("Odaberi fajl veličine do 10 MB.");
       message.classList.add("activity-submit-error");
       return;
     }
     const photo = data.get("participant_photo");
+    if (submissionMethod === "manual" && String(data.get("participant_note") || "").trim().length < 10) {
+      message.textContent = t("Za ručni unos napiši napomenu od najmanje 10 znakova kako bi organizator imao dodatni kontekst.");
+      message.classList.add("activity-submit-error");
+      return;
+    }
     if (photo instanceof File && photo.size > 0 && (photo.size > 5 * 1024 * 1024 || !["image/jpeg", "image/png", "image/webp"].includes(photo.type))) {
       message.textContent = t("Fotografija mora biti JPG, PNG ili WEBP i ne smije biti veća od 5 MB.");
       message.classList.add("activity-submit-error");
@@ -47,7 +53,7 @@ if (form) {
     data.delete("activity_declaration");
     button.disabled = true;
     message.classList.remove("activity-submit-error");
-    message.textContent = t("Sigurno šaljemo aktivnost i dokaz…");
+    message.textContent = submissionMethod === "manual" ? t("Sigurno šaljemo ručni unos na dodatnu provjeru…") : t("Sigurno šaljemo aktivnost i dokaz…");
     result.hidden = true;
     result.textContent = "";
 
