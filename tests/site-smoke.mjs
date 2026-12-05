@@ -118,6 +118,7 @@ async function inspectPublicThemeSwitching(page,label) {
         overflow:{width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth}
       };
     });
+    console.log("FORM_STYLE_DEBUG "+label+" "+JSON.stringify(audit.formStyleDebug));
     assert.equal(audit.theme,expected,label+": public theme state updates to "+expected);
     assert.equal(audit.palette,expected,label+": public colour palette remains synchronized with the theme");
     assert.equal(audit.themeButton.pressed,String(expected==="dark"),label+": public theme aria-pressed matches state");
