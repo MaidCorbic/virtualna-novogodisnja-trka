@@ -83,6 +83,10 @@ async function inspectPublicThemeSwitching(page,label) {
       const selectors=[".site-header .brand-copy strong",".hero-copy h1",".hero-event-card h2",".hero-event-card p",
         ".quick-facts .fact-item strong",".quick-facts .fact-item small",".section-heading h2",".step-card h3",
         ".step-card p",".activity-tile-premium strong",".activity-tile-premium small",".registration-card-heading h2",
+        ".registration-cta-copy h2",".registration-cta-copy .section-kicker",".registration-cta-copy > p",
+        ".registration-cta-benefits li",".registration-cta-recognition",".finisher-award-label",
+        ".finisher-award-copy h3",".finisher-award-copy p","#organizator .section-kicker",
+        "#organizator .organizer-copy h2","#organizator .organizer-copy > p","#organizator .organizer-points li",
         ".registration-field > span",".leaderboard-heading h3",".faq-item summary",".contact-copy h2"];
       const textChecks=[];
       for(const selector of selectors){
@@ -303,6 +307,20 @@ async function inspect(label, contextOptions) {
     contentType: "application/json",
     body: JSON.stringify({ current: { european_aqi: 24 } })
   }));
+  await page.route("https://cuuroeapokapqdxclxku.supabase.co/rest/v1/event_control_settings**", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify([{
+      event_name: "Virtualna novogodišnja trka",
+      event_start_date: "2026-12-15",
+      event_end_date: "2027-01-15",
+      registration_start_date: "2026-12-01",
+      registration_end_date: "2027-01-15",
+      min_distance_km: 4,
+      maintenance_mode: false,
+      maintenance_message: ""
+    }])
+  }));
   await page.addInitScript(() => {
     window.addEventListener("error", event => {
       const detail = {
@@ -395,6 +413,10 @@ async function inspect(label, contextOptions) {
     const menuToggle = page.locator(".menu-toggle");
     if (await menuToggle.isVisible() && await menuToggle.getAttribute("aria-expanded") !== "true") await menuToggle.click();
   }
+  if (label.startsWith("mobile")) {
+    const menuToggle = page.locator(".menu-toggle");
+    if (await menuToggle.isVisible() && await menuToggle.getAttribute("aria-expanded") === "true") await menuToggle.click();
+  }
   // Force lazy participant forms to initialize before checking their state.
   for (const [section, formSelector] of [
     ["#registracijski-obrazac", "#registration-form"],
@@ -402,10 +424,27 @@ async function inspect(label, contextOptions) {
   ]) {
     if (await page.locator(section).count()) {
       await page.locator(section).scrollIntoViewIfNeeded();
-      await page.waitForFunction((selector) => {
-        const form = document.querySelector(selector);
-        return !!form && form.dataset.eventSettingsLoaded === "true";
-      }, formSelector, { timeout: 10000 });
+      try {
+        await page.waitForFunction((selector) => {
+          const form = document.querySelector(selector);
+          return !!form && form.dataset.eventSettingsLoaded === "true";
+        }, formSelector, { timeout: 15000 });
+      } catch (error) {
+        const diagnostic = await page.evaluate((selector) => {
+          const form = document.querySelector(selector);
+          return {
+            selector,
+            present: !!form,
+            eventSettingsLoaded: form?.dataset.eventSettingsLoaded || "not-set",
+            registrationOpen: form?.dataset.registrationOpen || null,
+            activityWindowOpen: form?.dataset.activityWindowOpen || null,
+            relatedModules: performance.getEntriesByType("resource")
+              .map(entry => entry.name)
+              .filter(name => /registration\.js|activity-submit\.js|event-config\.js/.test(name))
+          };
+        }, formSelector);
+        throw new Error(`Participant form initialization failed: ${JSON.stringify(diagnostic)}; ${error.message}`);
+      }
     }
   }
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
