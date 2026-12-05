@@ -1311,3 +1311,38 @@ html[data-palette="dark"] #zona-za-ucesnike .participant-zone-heading .section-k
   }
 }
 
+/* Footer arrival: slide the sticky header completely out of view without
+   changing document flow. It reappears automatically when leaving the footer. */
+.site-header {
+  transition: transform .22s ease, opacity .22s ease !important;
+}
+.site-header.is-footer-visible {
+  transform: translate3d(0, -110%, 0) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Desktop accessibility control: icon only, while keeping its accessible name. */
+@media (min-width: 761px) {
+  body > .a11y-widget .a11y-widget-label {
+    display: none !important;
+  }
+  body > .a11y-widget details > summary {
+    display: grid !important;
+    place-items: center !important;
+    width: 48px !important;
+    min-width: 48px !important;
+    max-width: 48px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-header.is-footer-visible {
+    transition: none !important;
+  }
+}
+
