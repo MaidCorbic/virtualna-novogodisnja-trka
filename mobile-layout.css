@@ -237,8 +237,7 @@
     gap: 9px !important;
     padding: 14px !important;
   }
-  .challenge-glow-card .challenge-card-facts { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-  .countdown-section { padding-block: 34px !important; }
+.countdown-section { padding-block: 34px !important; }
   .countdown-section .countdown-unit { min-width: 0 !important; padding: 12px 8px !important; }
 
   /* Result area, leaderboard and tables must not create page-wide horizontal scroll. */
@@ -306,8 +305,7 @@
   .site-header .brand-logo { width: 42px !important; max-height: 42px !important; }
   .site-header .brand-copy strong { font-size: 13px !important; }
   .hero-event-card.challenge-glow-card { padding: 13px !important; }
-  .challenge-glow-card .challenge-card-facts { grid-template-columns: minmax(0, 1fr) !important; }
-  #poredak .leaderboard-table th { font-size: 8px !important; padding-inline: 3px !important; }
+#poredak .leaderboard-table th { font-size: 8px !important; padding-inline: 3px !important; }
   #poredak .leaderboard-table td { font-size: 9px !important; padding-inline: 3px !important; }
   .contact-mobile-social { gap: 7px !important; }
   .contact-mobile-social .contact-social-link { flex-basis: 0 !important; min-width: 0 !important; flex-grow: 1 !important; }
@@ -441,11 +439,7 @@
     gap: 8px !important;
     padding: 13px !important;
   }
-  #pocetak .challenge-card-facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-  }
-  #pocetak .hero-bottomline { width: calc(100% - 36px) !important; margin-inline: auto !important; }
+#pocetak .hero-bottomline { width: calc(100% - 36px) !important; margin-inline: auto !important; }
   #pocetak .hero-carousel-bar { width: calc(100% - 36px) !important; margin-inline: auto !important; }
 
   /* Both countdown experiences: balanced two-by-two timer tiles. */
@@ -697,8 +691,7 @@
   .wrap { width: calc(100% - 28px) !important; }
   main > section.section { padding-block: 39px !important; }
   #pocetak .hero-copy h1 { font-size: clamp(31px, 9.5vw, 40px) !important; }
-  #pocetak .challenge-card-facts { grid-template-columns: minmax(0, 1fr) !important; }
-  #nagrade .award-card { grid-template-columns: minmax(0, 1fr) !important; }
+#nagrade .award-card { grid-template-columns: minmax(0, 1fr) !important; }
   #nagrade .award-copy { text-align: center !important; }
   #zid-finishera .finisher-wall-grid { grid-template-columns: minmax(0, 1fr) !important; }
   #dnevni-izazovi .event-calendar-grid { grid-template-columns: minmax(0, 1fr) !important; }
@@ -793,10 +786,6 @@
 #pocetak .challenge-main-period,
 #pocetak .challenge-distance-panel,
 #pocetak .challenge-late-period,
-#pocetak .challenge-fact {
-  min-width: 0 !important;
-  box-sizing: border-box !important;
-}
 #pocetak .challenge-dates {
   display: flex !important;
   flex-wrap: wrap !important;
@@ -806,9 +795,6 @@
 #pocetak .challenge-date {
   min-width: 0 !important;
   overflow-wrap: anywhere !important;
-}
-#pocetak .challenge-card-facts {
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
 }
 #pocetak .hero-bottomline {
   position: relative !important;
@@ -847,8 +833,7 @@
   }
   #pocetak .hero-copy h1 { font-size: clamp(38px, 5vw, 54px) !important; }
   #pocetak .hero-event-card.challenge-glow-card { padding: 19px !important; }
-  #pocetak .challenge-card-facts { grid-template-columns: minmax(0, 1fr) !important; }
-  #pocetak .hero-carousel-bar { width: calc(100% - 48px) !important; }
+#pocetak .hero-carousel-bar { width: calc(100% - 48px) !important; }
 }
 
 @media (max-width: 760px) {
@@ -985,11 +970,7 @@
   #pocetak .challenge-late-period small {
     line-height: 1.55 !important;
   }
-  #pocetak .challenge-card-facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 8px !important;
-  }
-  #pocetak .hero-bottomline {
+#pocetak .hero-bottomline {
     position: relative !important;
     margin-top: 22px !important;
     padding: 0 !important;
@@ -1112,8 +1093,7 @@ input[type="checkbox"] {
 }
 @media (max-width: 390px) {
   #pocetak .hero-content { width: calc(100% - 28px) !important; padding-top: 40px !important; }
-  #pocetak .challenge-card-facts { grid-template-columns: minmax(0, 1fr) !important; }
-  #pocetak .hero-bottomline { margin-top: 18px !important; }
+#pocetak .hero-bottomline { margin-top: 18px !important; }
   .registration-check,
   .contact-consent,
   .community-consent { font-size: 10.5px !important; }
