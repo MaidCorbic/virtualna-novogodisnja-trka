@@ -1,3 +1,5 @@
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
+
 const panel = document.querySelector(".verification-panel");
 const mark = document.querySelector("#verification-mark");
 const title = document.querySelector("#verification-title");
@@ -6,8 +8,6 @@ const details = document.querySelector("#verification-details");
 const params = new URLSearchParams(location.search);
 const id = params.get("id") || "";
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-const SUPABASE_URL = "https://cuuroeapokapqdxclxku.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_5n8by1Vhfq3kPkHxKbTDng_A4uxHQ6O";
 
 function addDetail(label, value) {
   const wrapper = document.createElement("div");
