@@ -507,6 +507,23 @@ async function inspect(label, contextOptions) {
         valueCenterDelta: panelRect && valueRect ? Math.abs((panelRect.left + panelRect.right) / 2 - (valueRect.left + valueRect.right) / 2) : null
       };
     })(),
+    participantStatusHelperBoxes: (() => {
+      const intro = document.querySelector("#provjera-statusa > .registration-card-heading > p");
+      const safety = document.querySelector("#provjera-statusa > #participant-status-message");
+      const inspect = node => {
+        if (!node) return null;
+        const style = getComputedStyle(node);
+        return {
+          text: node.textContent.trim(),
+          backgroundColor: style.backgroundColor,
+          backgroundImage: style.backgroundImage,
+          borderWidths: [style.borderTopWidth, style.borderRightWidth, style.borderBottomWidth, style.borderLeftWidth],
+          padding: [style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft],
+          boxShadow: style.boxShadow
+        };
+      };
+      return { intro: inspect(intro), safety: inspect(safety) };
+    })(),
     desktopNavigationDetails: (() => {
       if (window.innerWidth <= 760) return { mobile: true };
       const nav = document.querySelector("#glavna-navigacija");
@@ -878,6 +895,14 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.challengeDistance.valueTarget, "4", `${label}: minimum distance remains 4 KM`);
   assert.ok(metrics.challengeDistance.labelCenterDelta !== null && metrics.challengeDistance.labelCenterDelta <= 6, `${label}: minimum-distance heading is centred`);
   assert.ok(metrics.challengeDistance.valueCenterDelta !== null && metrics.challengeDistance.valueCenterDelta <= 6, `${label}: minimum-distance number is centred`);
+  for (const [messageName, message] of Object.entries(metrics.participantStatusHelperBoxes)) {
+    assert.ok(message?.text, `${label}: participant status ${messageName} helper text is present`);
+    assert.equal(message.backgroundColor, "rgba(0, 0, 0, 0)", `${label}: participant status ${messageName} has no colored background`);
+    assert.equal(message.backgroundImage, "none", `${label}: participant status ${messageName} has no background image`);
+    assert.ok(message.borderWidths.every(width => width === "0px"), `${label}: participant status ${messageName} has no border`);
+    assert.ok(message.padding.every(value => value === "0px"), `${label}: participant status ${messageName} has no box padding`);
+    assert.equal(message.boxShadow, "none", `${label}: participant status ${messageName} has no box shadow`);
+  }
   assert.ok(metrics.scrollWidth <= metrics.width + 1, `${label}: horizontal overflow ${metrics.scrollWidth}px > ${metrics.width}px`);
   if (label.startsWith("mobile")) {
     await page.locator(".site-footer").scrollIntoViewIfNeeded();
