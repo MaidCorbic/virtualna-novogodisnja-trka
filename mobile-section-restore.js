@@ -73,7 +73,7 @@
 
   // Restore only on an actual refresh. Normal links, explicit anchors and
   // back/forward navigation keep their native browser behaviour.
-  if (!isReload || window.location.hash) return;
+  if (!isReload) return;
   const saved = readSavedPosition();
   if (!saved) return;
 
