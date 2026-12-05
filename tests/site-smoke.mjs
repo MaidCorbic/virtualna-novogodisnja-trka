@@ -347,6 +347,26 @@ async function inspect(label, contextOptions) {
   });
   await page.goto(base, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.waitForTimeout(1200);
+  if (label.startsWith("mobile")) {
+    const accessibilityButton = page.locator("#nav-a11y-open");
+    assert.equal(await accessibilityButton.isVisible(), true, label + ": accessibility control is beside Instagram in the header");
+    await accessibilityButton.click();
+    await page.waitForFunction(() => document.querySelector("#a11y-panel")?.open === true);
+    assert.equal(await page.locator("#a11y-panel-close").isVisible(), true, label + ": accessibility panel opens from the header control");
+    await page.locator("#a11y-panel-close").click();
+    await page.waitForFunction(() => document.querySelector("#a11y-panel")?.open === false);
+
+    const dragHandle = page.locator(".race-radio__drag-handle");
+    assert.equal(await dragHandle.isVisible(), true, label + ": radio drag handle is visible");
+    const before = await page.locator("#race-radio").boundingBox();
+    await dragHandle.focus();
+    await page.keyboard.press("ArrowRight");
+    const after = await page.locator("#race-radio").boundingBox();
+    assert.ok(after && before && after.x > before.x + 4, label + ": radio player can be repositioned with keyboard controls");
+    const savedRadioPosition = await page.evaluate(() => JSON.parse(localStorage.getItem("vnt-radio-position-v1") || "null"));
+    assert.ok(savedRadioPosition && Number.isFinite(savedRadioPosition.x) && Number.isFinite(savedRadioPosition.y),
+      label + ": radio position is saved for the next visit");
+  }
   if (label === "mobile-iphone") {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.evaluate(() => document.documentElement.classList.add("a11y-reduce-motion"));
@@ -896,6 +916,11 @@ async function inspect(label, contextOptions) {
       await page.waitForFunction(() => document.documentElement.getAttribute("data-theme") === "light");
     }
   }
+
+  await page.locator("footer.site-footer").evaluate(node => node.scrollIntoView({ block: "start", behavior: "instant" }));
+  await page.waitForFunction(() => document.querySelector(".site-header")?.classList.contains("is-footer-visible"));
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await page.waitForFunction(() => !document.querySelector(".site-header")?.classList.contains("is-footer-visible"));
 
   await page.screenshot({ path: `artifacts/${label}.png`, fullPage: true });
   await context.close();
