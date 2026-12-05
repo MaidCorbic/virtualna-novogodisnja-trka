@@ -1556,7 +1556,7 @@ html[data-admin-theme="dark"] .admin-theme-toggle {
 
 
 /* Final visual pass — responsive admin login and workspace */
-:root{--admin-bg:#eef2f7;--admin-surface:#fff;--admin-surface-raised:#fff;--admin-surface-soft:#f5f8fc;--admin-ink:#14263b;--admin-muted:#738398;--admin-muted-strong:#40556e;--admin-line:#dce5ee;--admin-line-strong:#c8d5e2;--admin-gold:#b58a48;--admin-shadow:0 12px 34px rgba(20,38,59,.06);--admin-shadow-raised:0 22px 70px rgba(20,38,59,.12)}
+:root{--admin-bg:#eef2f7;--admin-surface:#fff;--admin-surface-raised:#fff;--admin-surface-soft:#f5f8fc;--admin-ink:#14263b;--admin-muted:#5f7084;--admin-muted-strong:#40556e;--admin-line:#dce5ee;--admin-line-strong:#c8d5e2;--admin-gold:#b58a48;--admin-shadow:0 12px 34px rgba(20,38,59,.06);--admin-shadow-raised:0 22px 70px rgba(20,38,59,.12)}
 body{background:radial-gradient(ellipse at 8% -8%,rgba(190,213,236,.45),transparent 34rem),linear-gradient(180deg,#f6f8fb 0%,var(--admin-bg) 48%,#eef3f8 100%)!important}
 .admin-header{min-height:76px!important;border-bottom:1px solid rgba(203,216,229,.8)!important;background:rgba(255,255,255,.92)!important;box-shadow:0 8px 28px rgba(20,38,59,.055)!important;backdrop-filter:blur(18px)!important}
 .admin-brand{gap:13px!important}.admin-brand img{width:46px!important;height:46px!important}.admin-brand strong{font-size:12px!important;letter-spacing:.2em!important}.admin-brand small{font-size:9px!important;letter-spacing:.12em!important}
