@@ -1,14 +1,6 @@
 // Sequential activity submissions: each successful upload is saved separately and can be repeated with the same participant code and token.
 import { raceSupabase } from "./supabase-client.js";
-
-const ACTIVITY_SUBMISSIONS_ENABLED = true;
-
-function isActivitySubmissionWindowOpen() {
-  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Sarajevo", year: "numeric", month: "2-digit", day: "2-digit" })
-    .formatToParts(new Date()).reduce((values, part) => ({ ...values, [part.type]: part.value }), {});
-  const today = `${parts.year}-${parts.month}-${parts.day}`;
-  return today >= "2026-12-15" && today <= "2027-01-15";
-}
+import { getSarajevoDateKey, isDateWithinRange, loadEventSettings } from "./event-config.js";
 const t = (value) => window.raceTranslate ? window.raceTranslate(value) : value;
 const form = document.querySelector("#activity-submit-form");
 if (form) {
@@ -41,14 +33,32 @@ if (form) {
   methodSelect?.addEventListener("change", syncSubmissionMethod);
   syncSubmissionMethod();
 
-  const activityWindowOpen = ACTIVITY_SUBMISSIONS_ENABLED && isActivitySubmissionWindowOpen();
-  fieldset.disabled = !activityWindowOpen;
-  if (activityWindowOpen) {
-    document.querySelector("#activity-submit-closed")?.setAttribute("hidden", "");
-    message.textContent = t("Obrazac podržava više uzastopnih prijava. Nakon svake uspješne dostave možeš poslati sljedeću aktivnost.");
-  } else {
-    message.textContent = "";
-  }
+  let activityWindowOpen = false;
+  const closedNotice = document.querySelector("#activity-submit-closed");
+  fieldset.disabled = true;
+  message.textContent = t("Učitavamo centralne postavke događaja…");
+
+  loadEventSettings().then((settings) => {
+    const today = getSarajevoDateKey();
+    activityWindowOpen = !settings.maintenance_mode &&
+      isDateWithinRange(today, settings.event_start_date, settings.event_end_date);
+    fieldset.disabled = !activityWindowOpen;
+    if (closedNotice) closedNotice.hidden = activityWindowOpen;
+    if (activityWindowOpen) {
+      message.classList.remove("activity-submit-error");
+      message.textContent = t("Obrazac podržava više uzastopnih prijava. Nakon svake uspješne dostave možeš poslati sljedeću aktivnost.");
+    } else {
+      message.textContent = settings.maintenance_mode
+        ? settings.maintenance_message
+        : t("Slanje aktivnosti trenutno nije otvoreno prema rokovima događaja.");
+    }
+  }).catch((error) => {
+    fieldset.disabled = true;
+    if (closedNotice) closedNotice.hidden = false;
+    message.classList.add("activity-submit-error");
+    message.textContent = t("Centralne postavke događaja trenutno nisu dostupne. Pokušaj kasnije.");
+    console.warn("Activity form remains closed because event settings could not be loaded.", error);
+  });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
