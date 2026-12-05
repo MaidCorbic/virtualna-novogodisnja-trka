@@ -74,8 +74,8 @@
   <noscript><link rel="stylesheet" href="./support-dates.css?v=20261204-02"></noscript>
   <link rel="preload" as="style" href="./support-redesign.css?v=20261204-04" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./support-redesign.css?v=20261204-04"></noscript>
-  <link rel="stylesheet" href="./interface-finish.css?v=20261205-18">
-  <link rel="stylesheet" href="./organizer-registration-redesign.css?v=20261205-05">
+  <link rel="stylesheet" href="./interface-finish.css?v=20261205-19">
+  <link rel="stylesheet" href="./organizer-registration-redesign.css?v=20261205-06">
   <style id="dark-registration-form-contrast">
     @media (min-width:701px) {
       html[data-theme="dark"][data-palette="dark"] #registracijski-obrazac #registration-form input:not([type="checkbox"]):not([type="radio"]),
@@ -168,13 +168,16 @@
       </div>
       <span class="brand-edition-separator" aria-hidden="true">|</span>
       <div class="brand-edition-mark" aria-label="Prvo izdanje"><span class="edition-desktop-number">#1</span><span class="edition-mobile-first">FIRST</span> <span>EDITION</span></div>
-      <nav class="mobile-header-social" aria-label="Društvene mreže organizatora">
+      <nav class="mobile-header-social" aria-label="Društvene mreže i pristupačnost">
         <a class="mobile-header-social-link mobile-header-facebook" href="https://www.facebook.com/xcelenge" target="_blank" rel="noopener noreferrer" aria-label="Otvori Facebook profil organizatora" title="Facebook">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.4-.1-2.5 0-4.2 1.5-4.2 4.2V10H7.5v3h2.7v8h3.3Z"/></svg>
         </a>
         <a class="mobile-header-social-link mobile-header-instagram" href="https://www.instagram.com/itsmakisha" target="_blank" rel="noopener noreferrer" aria-label="Otvori Instagram profil organizatora" title="Instagram">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.7" cy="6.6" r=".8" class="mobile-header-social-dot"/></svg>
         </a>
+        <button class="mobile-header-social-link mobile-header-accessibility" id="nav-a11y-open" type="button" aria-label="Otvori postavke pristupačnosti" title="Postavke pristupačnosti">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 16 12 7l4 9M9.5 13h5"/></svg>
+        </button>
       </nav>
         
       <button class="menu-toggle" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="glavna-navigacija">
@@ -1312,9 +1315,9 @@
   <section class="race-radio" id="race-radio" aria-label="Cool FM internet radio" data-state="idle" data-playing="false">
     <audio id="race-radio-audio" preload="none" playsinline></audio>
     <div class="race-radio__card">
-      <span class="race-radio__station-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" focusable="false"><path d="M12 19V9m-4 10h8M9 9l3-6 3 6M5.2 12.5a9.5 9.5 0 0 0 0 7M18.8 12.5a9.5 9.5 0 0 1 0 7M2.5 9a13 13 0 0 0 0 11M21.5 9a13 13 0 0 1 0 11"/></svg>
-      </span>
+      <button class="race-radio__station-icon race-radio__drag-handle" type="button" aria-label="Pomjeri radio player. Prevuci ili koristi strelice." title="Prevuci da pomjeriš radio player" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V9m-4 10h8M9 9l3-6 3 6M5.2 12.5a9.5 9.5 0 0 0 0 7M18.8 12.5a9.5 9.5 0 0 1 0 7M2.5 9a13 13 0 0 0 0 11M21.5 9a13 13 0 0 1 0 11"/></svg>
+      </button>
       <span class="race-radio__copy">
         <span class="race-radio__eyebrow">COOL FM · RADIO UŽIVO</span>
         <span class="race-radio__status" id="race-radio-status" role="status" aria-live="polite">Spremno za slušanje</span>
@@ -1395,16 +1398,16 @@
   </dialog>
 
 
-  <script src="./accessibility.js?v=20261204-08" defer></script>
-  <script src="./mobile-menu.js?v=20261202-03" defer></script>
-  <script src="./mobile-header.js?v=20261205-04" defer></script>
+  <script src="./accessibility.js?v=20261205-01" defer></script>
+  <script src="./mobile-menu.js?v=20261205-01" defer></script>
+  <script src="./mobile-header.js?v=20261205-05" defer></script>
   <script type="module" src="./script.js?v=20261205-05"></script>
   <script src="./site-meta.js?v=20261205-06" defer></script>
   <script src="./i18n.js?v=20261205-02" defer></script>
   <script src="./hero-typewriter.js?v=20261204-02" defer></script>
   <script src="./new-year-progress.js?v=20261129-03" defer></script>
   <script src="./new-year-countdown.js?v=20261130-01" defer></script>
-  <script src="./radio-player.js?v=20261204-03" defer></script>
+  <script src="./radio-player.js?v=20261205-01" defer></script>
   <script type="module" src="./pilot-feedback.js?v=20261205-02"></script>
   <script src="./share-event.js?v=20261205-02" defer></script>
   <script src="./theme-ui.js?v=20261205-02" defer></script>
