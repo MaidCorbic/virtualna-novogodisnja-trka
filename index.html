@@ -56,10 +56,10 @@
   
   <link rel="stylesheet" href="./desktop-layout.css?v=20261205-31">
   <link rel="stylesheet" href="./homepage-enhancements.css?v=20261204-23">
-  <link rel="stylesheet" href="./site-polish.css?v=20261205-29">
+  <link rel="stylesheet" href="./site-polish.css?v=20261205-30">
   <link rel="preload" as="style" href="./awards-podiums.css?v=20261204-16" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./awards-podiums.css?v=20261204-16"></noscript>
-  <link rel="stylesheet" href="./mobile-layout.css?v=20261205-34">
+  <link rel="stylesheet" href="./mobile-layout.css?v=20261205-35">
   <link rel="preload" as="style" href="./race-workflow.css?v=20261205-35" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./race-workflow.css?v=20261205-35"></noscript>
   <link rel="preload" as="style" href="./participant-sections.css?v=20261204-07" onload="this.onload=null;this.rel='stylesheet'">
@@ -72,7 +72,7 @@
   <noscript><link rel="stylesheet" href="./support-dates.css?v=20261204-02"></noscript>
   <link rel="preload" as="style" href="./support-redesign.css?v=20261204-04" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./support-redesign.css?v=20261204-04"></noscript>
-  <link rel="stylesheet" href="./interface-finish.css?v=20261205-04">
+  <link rel="stylesheet" href="./interface-finish.css?v=20261205-05">
 </head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -307,9 +307,15 @@
             <strong>04.01. do 15.01.2027.</strong>
             <small>Za učesnike koji se prijave u produženom roku.</small>
             </div>
-            <div class="challenge-card-facts">
-            <div class="challenge-fact"><small>KOTIZACIJA</small><strong>Besplatno</strong></div>
-            <div class="challenge-fact"><small>UČEŠĆE</small><strong>Odakle god želiš</strong></div>
+            <div class="challenge-card-facts" aria-label="Uslovi učešća">
+              <div class="challenge-fact challenge-fact-price">
+                <span class="challenge-fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.75v18.5M16.5 7.25c-.8-1.1-2.1-1.65-4.35-1.65-2.4 0-4.1 1.1-4.1 2.85 0 4.45 8.3 1.9 8.3 6.35 0 1.8-1.7 3.05-4.2 3.05-2.1 0-3.7-.65-4.75-1.9"/></svg></span>
+                <span class="challenge-fact-copy"><small>KOTIZACIJA</small><strong>Potpuno besplatno</strong></span>
+              </div>
+              <div class="challenge-fact challenge-fact-global">
+                <span class="challenge-fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9.25"/><path d="M2.9 12h18.2M12 2.75c2.25 2.4 3.35 5.5 3.35 9.25S14.25 18.85 12 21.25C9.75 18.85 8.65 15.75 8.65 12S9.75 5.15 12 2.75Z"/></svg></span>
+                <span class="challenge-fact-copy"><small>UČEŠĆE</small><strong>Bilo gdje u svijetu</strong></span>
+              </div>
             </div>
             </aside>
             
@@ -928,7 +934,7 @@
               <label class="registration-field"><span>PRISTUPNI TOKEN *</span><input name="access_token" type="password" minlength="32" maxlength="200" required autocomplete="off" spellcheck="false" placeholder="Token dobijen prilikom registracije"></label>
               <div class="activity-submit-fields">
                 <label class="registration-field"><span>VRSTA AKTIVNOSTI *</span><select name="activity_type" required><option value="">Odaberi aktivnost</option><option value="running">Trčanje</option><option value="walking">Hodanje</option><option value="hiking">Planinarenje</option><option value="cycling">Biciklizam</option><option value="swimming">Plivanje</option><option value="ferata">Ferata</option><option value="other">Druga aktivnost</option></select></label>
-                <label class="registration-field"><span>PREĐENA UDALJENOST (KM) *</span><input name="distance_km" type="number" min="0.01" max="1000" step="0.01" required inputmode="decimal" placeholder="Npr. 2.50"><small class="activity-distance-help">Unesi udaljenost ove pojedinačne aktivnosti. Možeš poslati više aktivnosti i sabrati ih do ukupno najmanje 4 km.</small></label>
+                <label class="registration-field"><span>PREĐENA UDALJENOST (KM) *</span><input name="distance_km" type="number" min="0.01" max="1000" step="0.01" required inputmode="decimal" placeholder="Npr. 2.50"><small class="activity-distance-help">4 km je minimum za završetak izazova, a ne ograničenje. Slobodno prijavi i više kilometara — unesi stvarnu udaljenost ove aktivnosti (do 1.000 km).</small></label>
                 <label class="registration-field"><span>DATUM AKTIVNOSTI *</span><input name="activity_date" type="date" min="2026-12-15" max="2027-01-15" required></label>
               </div>
               <label class="registration-field"><span>NAČIN PRIJAVE *</span><select name="submission_method" required><option value="evidence">Uz dokaz aktivnosti (preporučeno)</option><option value="manual">Ručni unos bez prilaganja dokaza</option></select><small class="activity-distance-help">Odaberi slanje dokaza ili ručni unos. Ručni unos se posebno provjerava prije priznavanja kilometara.</small></label>
@@ -986,7 +992,7 @@
 
 
 <section class="issue-report-section section wrap" id="prijavi-problem" aria-labelledby="issue-report-title">
-  <div class="issue-report-copy"><div class="section-kicker">PODRŠKA UČESNICIMA</div><h2 id="issue-report-title">Prijavi <em>problem.</em></h2><p>Ako imaš poteškoću s registracijom, slanjem aktivnosti, dokazom ili provjerom statusa, opiši problem. Prijava će biti evidentirana u administratorskom panelu, a odgovor ćemo poslati na navedenu e-mail adresu.</p><div class="issue-report-points"><span>01 · Svaka prijava dobija evidenciju u sistemu</span><span>02 · Status se prati u administratorskom panelu</span><span>03 · Odgovor stiže na tvoj e-mail</span></div></div>
+  <div class="issue-report-copy"><div class="section-kicker">PODRŠKA UČESNICIMA</div><h2 id="issue-report-title">Prijavi <em>problem.</em></h2><p>Ako imaš poteškoću s registracijom, slanjem aktivnosti, dokazom ili provjerom statusa, opiši problem. Prijava će biti evidentirana u administratorskom panelu, a odgovor ćemo poslati na navedenu e-mail adresu.</p><div class="issue-report-points"><span>Svaka prijava dobija evidenciju u sistemu.</span><span>Status možeš pratiti u administratorskom panelu.</span><span>Odgovor stiže na tvoju e-mail adresu.</span></div></div>
   <div class="contact-form-card issue-report-card"><div class="contact-form-top">PRIJAVA TEHNIČKOG ILI ORGANIZACIONOG PROBLEMA <span>!</span></div><form id="issue-report-form" action="https://cuuroeapokapqdxclxku.supabase.co/functions/v1/submit-contact-message" method="POST"><input type="text" name="_honey" tabindex="-1" autocomplete="off" class="contact-honey" aria-hidden="true"><input type="hidden" name="category" value="problem"><div class="contact-fields-row"><label class="contact-field"><span>IME I PREZIME</span><input name="name" type="text" autocomplete="name" placeholder="Kako se zoveš?" minlength="2" maxlength="90" required></label><label class="contact-field"><span>E-MAIL ADRESA</span><input name="email" type="email" autocomplete="email" placeholder="ime@email.com" maxlength="160" required></label></div><label class="contact-field problem-type-field"><span>VRSTA PROBLEMA</span><select name="problem_type" required><option value="">Odaberi kategoriju</option><option>Registracija i pristup</option><option>Slanje aktivnosti ili dokaza</option><option>Provjera statusa</option><option>Rezultati i priznanja</option><option>Tehnička greška na stranici</option><option>Drugo</option></select></label><label class="contact-field problem-subject-field"><span>NASLOV PROBLEMA</span><input name="subject" type="text" placeholder="Ukratko opiši poteškoću" minlength="3" maxlength="120" required></label><label class="contact-field problem-description-field"><span>OPIS PROBLEMA</span><textarea name="message" rows="5" minlength="10" maxlength="4000" placeholder="Šta se dogodilo? Napiši korake i eventualnu poruku greške. Ne šalji lozinke ni pristupni token." required></textarea></label><label class="contact-field problem-attachment-field"><span>FOTOGRAFIJA ILI SCREENSHOT (OPCIONALNO)</span><input type="file" name="attachment" accept="image/jpeg,image/png,image/webp"><small id="problem-attachment-info" class="attachment-help">Dodaj sliku ekrana ili fotografiju koja pomaže da razumijemo problem. JPG, PNG ili WEBP · najviše 6 MB.</small></label><label class="contact-consent"><input type="checkbox" name="privacy_consent" value="Da" required><span>Pročitao/la sam <a href="#privatnost">politiku privatnosti</a> i saglasan/na sam da se podaci koriste radi obrade prijave i odgovora. *</span></label><button class="contact-submit" type="submit" aria-label="Pošalji prijavu problema">POŠALJI PRIJAVU PROBLEMA</button><p class="contact-form-status" id="issue-report-status" role="status" aria-live="polite"></p></form></div>
 </section>
 
