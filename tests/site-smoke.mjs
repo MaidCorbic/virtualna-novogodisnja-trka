@@ -190,8 +190,8 @@ async function inspectPublicThemeSwitching(page,label) {
       if(audit.themeButton.contrast!==null)assert.ok(audit.themeButton.contrast>=4.5,label+": theme switch remains legible: "+JSON.stringify(audit.themeButton));
       if(windowWidthForLabel(label)>0&&windowWidthForLabel(label)<=760){
         assert.equal(audit.socials.length,2,label+": both mobile social shortcuts are present");
-        assert.ok(audit.socials.every(x=>x.background==="rgb(244, 246, 248)"&&x.color==="rgb(8, 13, 20)"&&x.radius==="50%"&&x.width>=31&&x.height>=31),
-          label+": social shortcuts have white circles and black icons: "+JSON.stringify(audit.socials));
+        assert.ok(audit.socials.every(x=>x.background==="rgb(244, 246, 248)"&&x.svgColor==="rgb(8, 13, 20)"&&x.radius==="50%"&&x.width>=31&&x.height>=31),
+          label+": social shortcuts have white circles and black SVG glyphs: "+JSON.stringify(audit.socials));
         assert.ok(audit.accessibility&&audit.accessibility.background==="rgb(244, 246, 248)"&&audit.accessibility.color==="rgb(8, 13, 20)"&&audit.accessibility.radius==="50%",
           label+": accessibility shortcut matches the social icon circles: "+JSON.stringify(audit.accessibility));
       }
