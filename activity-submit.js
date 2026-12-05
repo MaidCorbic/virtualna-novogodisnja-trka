@@ -43,6 +43,8 @@ if (form) {
     activityWindowOpen = !settings.maintenance_mode &&
       isDateWithinRange(today, settings.event_start_date, settings.event_end_date);
     fieldset.disabled = !activityWindowOpen;
+    form.dataset.eventSettingsLoaded = "true";
+    form.dataset.activityWindowOpen = String(activityWindowOpen);
     if (closedNotice) closedNotice.hidden = activityWindowOpen;
     if (activityWindowOpen) {
       message.classList.remove("activity-submit-error");
@@ -54,6 +56,8 @@ if (form) {
     }
   }).catch((error) => {
     fieldset.disabled = true;
+    form.dataset.eventSettingsLoaded = "true";
+    form.dataset.activityWindowOpen = "false";
     if (closedNotice) closedNotice.hidden = false;
     message.classList.add("activity-submit-error");
     message.textContent = t("Centralne postavke događaja trenutno nisu dostupne. Pokušaj kasnije.");
