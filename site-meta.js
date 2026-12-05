@@ -84,7 +84,7 @@
     const startIndex = Date.UTC(2026, 11, 15) / 86400000;
     let label = copy.finished;
     if (dateKey < "2026-12-15") {
-      label = copy.before(Math.max(0, Math.round(startIndex - todayIndex)));
+      label = copy.before(Math.max(0, Math.ceil(startIndex - todayIndex)));
     } else if (dateKey <= "2027-01-03") {
       label = copy.main;
     } else if (dateKey <= "2027-01-15") {
