@@ -80,6 +80,15 @@ async function inspectPublicThemeSwitching(page,label) {
         for(const n of chain.reverse()){const value=parse(getComputedStyle(n).backgroundColor);if(value&&value[3]>0)bg=composite(value,bg);}
         return bg;
       };
+      // A single backgroundColor sample cannot represent a gradient surface.
+      // Avoid false failures here; these need a per-pixel visual audit.
+      const hasGradientSurface=node=>{
+        for(let current=node;current&&current!==document.body;current=current.parentElement){
+          const image=getComputedStyle(current).backgroundImage;
+          if(image&&image!=="none"&&image.includes("gradient"))return true;
+        }
+        return false;
+      };
       const selectors=[".site-header .brand-copy strong",".hero-copy h1",".hero-event-card h2",".hero-event-card p",
         ".quick-facts .fact-item strong",".quick-facts .fact-item small",".section-heading h2",".step-card h3",
         ".step-card p",".activity-tile-premium strong",".activity-tile-premium small",".registration-card-heading h2",
@@ -91,7 +100,7 @@ async function inspectPublicThemeSwitching(page,label) {
       const textChecks=[];
       for(const selector of selectors){
         const node=[...document.querySelectorAll(selector)].find(el=>el.getClientRects().length&&!el.closest("[hidden]"));
-        if(!node)continue;
+        if(!node||hasGradientSurface(node))continue;
         const s=getComputedStyle(node),fg=parse(s.color),bg=bgBehind(node);
         if(!fg||!bg)continue;
         const size=parseFloat(s.fontSize)||14,weight=parseInt(s.fontWeight,10)||400;
