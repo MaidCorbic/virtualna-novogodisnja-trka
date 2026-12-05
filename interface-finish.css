@@ -4197,3 +4197,244 @@ html[data-theme="light"] #organizator .section-kicker,
 html[data-palette="light"] #organizator .section-kicker {
   color:#805b24!important;
 }
+
+
+/* Mobile visual repair: the organiser section used to inherit the legacy
+   two-column section grid, although its current markup has one wrapper. */
+#organizator.organizer-section {
+  display:block!important;
+  grid-template-columns:none!important;
+  gap:0!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:0!important;
+}
+#organizator.organizer-section::before,
+#organizator.organizer-section::after {
+  display:none!important;
+  content:none!important;
+}
+#organizator > .organizer-layout {
+  width:min(calc(100% - 48px),1000px)!important;
+  max-width:1000px!important;
+  margin-inline:auto!important;
+  box-sizing:border-box!important;
+}
+
+@media(max-width:760px) {
+  /* Prevent inherited fixed/minimum section heights from creating blank bands. */
+  #glavni-sadrzaj > section.section:not(.hero) {
+    min-height:0!important;
+    height:auto!important;
+  }
+
+  #organizator.organizer-section {
+    padding:34px 0 38px!important;
+    background:
+      radial-gradient(ellipse at 50% 0%,rgba(197,158,91,.12),transparent 58%),
+      linear-gradient(180deg,#f3f7fb 0%,#eef3f8 100%)!important;
+    scroll-margin-top:82px!important;
+  }
+  #organizator > .organizer-layout {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    align-items:start!important;
+    justify-items:stretch!important;
+    gap:15px!important;
+    width:min(calc(100% - 32px),560px)!important;
+    max-width:560px!important;
+    padding:20px 18px 19px!important;
+    border:1px solid #d9e4ed!important;
+    border-radius:22px!important;
+    background:linear-gradient(150deg,#fff 0%,#f8fafc 68%,#f8f4ec 100%)!important;
+    box-shadow:0 15px 34px rgba(20,44,67,.09)!important;
+  }
+  #organizator .organizer-photo-wrap {
+    display:flex!important;
+    justify-content:center!important;
+    align-items:center!important;
+    width:100%!important;
+    margin:0!important;
+  }
+  #organizator .organizer-photo-wrap img {
+    display:block!important;
+    width:124px!important;
+    min-width:124px!important;
+    max-width:124px!important;
+    height:124px!important;
+    aspect-ratio:1/1!important;
+    object-fit:cover!important;
+    object-position:center 25%!important;
+    border:4px solid #fff!important;
+    border-radius:22px!important;
+    background:#e8eef4!important;
+    box-shadow:0 9px 22px rgba(19,43,66,.14)!important;
+  }
+  #organizator .organizer-copy {
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    text-align:left!important;
+  }
+  #organizator .organizer-copy .section-kicker {
+    display:inline-flex!important;
+    align-items:center!important;
+    min-height:26px!important;
+    margin:0 0 3px!important;
+    padding:6px 9px!important;
+    border:1px solid rgba(165,126,57,.3)!important;
+    border-radius:999px!important;
+    background:rgba(201,163,99,.11)!important;
+    color:#805b24!important;
+    font-size:8px!important;
+    letter-spacing:.13em!important;
+  }
+  #organizator .organizer-copy h2 {
+    margin:8px 0 10px!important;
+    color:#173653!important;
+    font-size:clamp(25px,7vw,30px)!important;
+    line-height:1.12!important;
+    letter-spacing:-.035em!important;
+    text-align:left!important;
+    text-wrap:balance!important;
+  }
+  #organizator .organizer-copy > p {
+    max-width:none!important;
+    margin:0!important;
+    color:#53677c!important;
+    font-size:13px!important;
+    line-height:1.7!important;
+    text-align:left!important;
+  }
+  #organizator .organizer-points {
+    display:grid!important;
+    gap:0!important;
+    margin:15px 0 16px!important;
+    padding:0!important;
+    border-top:1px solid #e2e9ef!important;
+    border-bottom:1px solid #e2e9ef!important;
+    list-style:none!important;
+  }
+  #organizator .organizer-points li {
+    position:relative!important;
+    min-width:0!important;
+    padding:10px 0 10px 23px!important;
+    border-bottom:1px solid #e8edf2!important;
+    color:#314a63!important;
+    font-size:12px!important;
+    font-weight:700!important;
+    line-height:1.5!important;
+    text-align:left!important;
+    overflow-wrap:anywhere!important;
+  }
+  #organizator .organizer-points li:last-child {border-bottom:0!important}
+  #organizator .organizer-points li::before {
+    content:"✓"!important;
+    position:absolute!important;
+    top:9px!important;
+    left:0!important;
+    display:grid!important;
+    place-items:center!important;
+    width:15px!important;
+    height:15px!important;
+    border-radius:50%!important;
+    background:#f3e7cf!important;
+    color:#845f29!important;
+    font-size:10px!important;
+    font-weight:900!important;
+    line-height:1!important;
+    box-shadow:none!important;
+  }
+  #organizator .organizer-contact-link {
+    display:flex!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-height:46px!important;
+    margin:0!important;
+    padding:12px 16px!important;
+    border:1px solid #173653!important;
+    border-radius:12px!important;
+    background:#173653!important;
+    color:#fff!important;
+    font-size:12px!important;
+    font-weight:850!important;
+    text-align:center!important;
+    box-shadow:0 8px 16px rgba(19,47,73,.12)!important;
+  }
+  #organizator .organizer-contact-link:active {transform:translateY(1px)!important}
+}
+
+@media(max-width:370px) {
+  #organizator > .organizer-layout {
+    width:calc(100% - 28px)!important;
+    padding:18px 15px 17px!important;
+    border-radius:19px!important;
+  }
+  #organizator .organizer-photo-wrap img {
+    width:112px!important;
+    min-width:112px!important;
+    max-width:112px!important;
+    height:112px!important;
+  }
+  #organizator .organizer-copy h2 {font-size:25px!important}
+}
+
+/* Matched dark palette for the revised mobile organiser card. */
+html[data-theme="dark"] #organizator.organizer-section,
+html[data-palette="dark"] #organizator.organizer-section {
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(202,168,105,.09),transparent 58%),
+    linear-gradient(180deg,#0d1928 0%,#101f31 100%)!important;
+}
+html[data-theme="dark"] #organizator > .organizer-layout,
+html[data-palette="dark"] #organizator > .organizer-layout {
+  border-color:#304a62!important;
+  background:linear-gradient(150deg,#172d42 0%,#122438 72%,#1b2a3a 100%)!important;
+  box-shadow:0 18px 40px rgba(0,0,0,.25)!important;
+}
+html[data-theme="dark"] #organizator .organizer-photo-wrap img,
+html[data-palette="dark"] #organizator .organizer-photo-wrap img {
+  border-color:#253e55!important;
+  background:#1b3147!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.28)!important;
+}
+html[data-theme="dark"] #organizator .organizer-copy .section-kicker,
+html[data-palette="dark"] #organizator .organizer-copy .section-kicker {
+  border-color:rgba(222,190,130,.3)!important;
+  background:rgba(222,190,130,.1)!important;
+  color:#e4c78f!important;
+}
+html[data-theme="dark"] #organizator .organizer-copy h2,
+html[data-palette="dark"] #organizator .organizer-copy h2 {
+  color:#f2f6fb!important;
+}
+html[data-theme="dark"] #organizator .organizer-copy > p,
+html[data-palette="dark"] #organizator .organizer-copy > p {
+  color:#c4d1dc!important;
+}
+html[data-theme="dark"] #organizator .organizer-points,
+html[data-palette="dark"] #organizator .organizer-points {
+  border-color:#304a62!important;
+}
+html[data-theme="dark"] #organizator .organizer-points li,
+html[data-palette="dark"] #organizator .organizer-points li {
+  border-color:#2a4056!important;
+  color:#d3dfe9!important;
+}
+html[data-theme="dark"] #organizator .organizer-points li::before,
+html[data-palette="dark"] #organizator .organizer-points li::before {
+  background:#3a3a35!important;
+  color:#efcf91!important;
+}
+html[data-theme="dark"] #organizator .organizer-contact-link,
+html[data-palette="dark"] #organizator .organizer-contact-link {
+  border-color:#dfbd7b!important;
+  background:#dfbd7b!important;
+  color:#142a40!important;
+  box-shadow:0 8px 18px rgba(0,0,0,.2)!important;
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #organizator .organizer-contact-link,
+  #organizator .organizer-contact-link:active {transform:none!important;transition:none!important}
+}
