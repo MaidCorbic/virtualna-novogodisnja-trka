@@ -66,8 +66,39 @@ async function inspectPublicThemeSwitching(page,label) {
       const inputs=[...document.querySelectorAll("#registracijski-obrazac input:not([type=checkbox]),#registracijski-obrazac select,#dostava-aktivnosti input:not([type=checkbox]),#dostava-aktivnosti select,#provjera-statusa input")];
       const inputChecks=inputs.filter(el=>el.getClientRects().length).slice(0,4).map(el=>{
         const s=getComputedStyle(el),fg=parse(s.color),bg=parse(s.backgroundColor);
-        return{tag:el.tagName,name:el.getAttribute("name"),ratio:fg&&bg?+ratio(fg,bg).toFixed(2):null,color:s.color,background:s.backgroundColor};
+        return{tag:el.tagName,name:el.getAttribute("name"),ratio:fg&&bg?+ratio(fg,bg).toFixed(2):null,color:s.color,background:s.backgroundColor,
+          inlineStyle:el.getAttribute("style"),backgroundImage:s.backgroundImage};
       });
+      const probe=document.querySelector('#registracijski-obrazac #registration-form input[name="full_name"]');
+      const matchedBackgroundRules=[];
+      if(probe){
+        const collect=rules=>{
+          for(const rule of rules){
+            if(rule.cssRules){
+              if(rule.conditionText&&typeof matchMedia==="function"&&!matchMedia(rule.conditionText).matches)continue;
+              collect(rule.cssRules);
+            }else if(rule.selectorText&&rule.style){
+              let matches=false;
+              try{matches=probe.matches(rule.selectorText)}catch{}
+              const bg=rule.style.getPropertyValue("background")||rule.style.getPropertyValue("background-color");
+              if(matches&&bg)matchedBackgroundRules.push({selector:rule.selectorText,background:bg,important:rule.style.getPropertyPriority("background")||rule.style.getPropertyPriority("background-color")});
+            }
+          }
+        };
+        for(const sheet of document.styleSheets){
+          try{collect(sheet.cssRules)}catch{}
+        }
+      }
+      const formStyleDebug={
+        found:Boolean(probe),
+        parentForm:probe?.form?.id||null,
+        matchesDarkSelector:probe?.matches('html[data-theme="dark"][data-palette="dark"] #registracijski-obrazac #registration-form input[name="full_name"]')||false,
+        viewportWidth:window.innerWidth,
+        min701:matchMedia("(min-width:701px)").matches,
+        panelSubtle:getComputedStyle(document.documentElement).getPropertyValue("--panel-subtle").trim(),
+        inlineThemeStyle:Boolean(document.getElementById("dark-registration-form-contrast")),
+        matchedBackgroundRules
+      };
       const socials=[...document.querySelectorAll(".site-header .mobile-header-social a")].map(el=>{
         const s=getComputedStyle(el),svg=el.querySelector("svg"),r=el.getBoundingClientRect();
         return{background:s.backgroundColor,color:s.color,radius:s.borderRadius,width:r.width,height:r.height,svgColor:svg?getComputedStyle(svg).color:null};
@@ -82,7 +113,7 @@ async function inspectPublicThemeSwitching(page,label) {
         nav:{display:ns?.display,background:ns?.backgroundColor,linkColor:firstLink?getComputedStyle(firstLink).color:null},
         themeButton:{pressed:themeButton?.getAttribute("aria-pressed"),label:document.querySelector("#theme-toggle-label")?.textContent.trim(),color:buttonStyle?.color,background:buttonStyle?.backgroundColor,contrast:buttonFg&&buttonBg?+ratio(buttonFg,buttonBg).toFixed(2):null},
         textChecks,weakText:textChecks.filter(x=>x.ratio+.01<x.required),
-        inputChecks,weakInputs:inputChecks.filter(x=>x.ratio!==null&&x.ratio<4.5),
+        inputChecks,formStyleDebug,weakInputs:inputChecks.filter(x=>x.ratio!==null&&x.ratio<4.5),
         socials,accessibility:as?{background:as.backgroundColor,color:as.color,radius:as.borderRadius,svgStroke:access?.querySelector(".a11y-widget-icon svg")?getComputedStyle(access.querySelector(".a11y-widget-icon svg")).stroke:null}:null,
         overflow:{width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth}
       };
