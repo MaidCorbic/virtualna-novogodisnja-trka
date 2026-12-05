@@ -428,8 +428,7 @@
     gap: 8px !important;
   }
   #pocetak .challenge-card-brand { font-size: 10px !important; }
-  #pocetak .challenge-card-season { font-size: clamp(23px, 7vw, 32px) !important; }
-  #pocetak .challenge-main-period { font-size: 11px !important; }
+#pocetak .challenge-main-period { font-size: 11px !important; }
   #pocetak .challenge-dates {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
@@ -792,10 +791,6 @@
   padding: clamp(20px, 2.2vw, 29px) !important;
   border-radius: 24px !important;
 }
-#pocetak .challenge-card-season {
-  line-height: 1.12 !important;
-  overflow-wrap: anywhere !important;
-}
 #pocetak .challenge-main-period,
 #pocetak .challenge-distance-panel,
 #pocetak .challenge-late-period,
@@ -940,13 +935,7 @@
     letter-spacing: .12em !important;
     overflow-wrap: anywhere !important;
   }
-  #pocetak .challenge-card-season {
-    margin: 12px 0 17px !important;
-    font-size: clamp(23px, 7vw, 29px) !important;
-    line-height: 1.15 !important;
-    text-align: left !important;
-  }
-  #pocetak .challenge-main-period {
+#pocetak .challenge-main-period {
     padding: 14px !important;
   }
   #pocetak .challenge-period-label {
@@ -1317,21 +1306,7 @@ input[type="checkbox"] {
     text-align: center !important;
     text-wrap: balance !important;
   }
-  #pocetak .challenge-card-season {
-    display: block !important;
-    width: 100% !important;
-    margin: 13px auto 18px !important;
-    color: #f0f6fd !important;
-    font-family: "Sora", sans-serif !important;
-    font-size: clamp(22px, 6.2vw, 28px) !important;
-    font-weight: 800 !important;
-    letter-spacing: -.035em !important;
-    line-height: 1.16 !important;
-    text-align: center !important;
-    text-wrap: balance !important;
-    font-variant-numeric: tabular-nums !important;
-  }
-  #pocetak .challenge-main-period {
+#pocetak .challenge-main-period {
     padding: 14px 12px !important;
     text-align: center !important;
   }
@@ -1487,30 +1462,6 @@ input[type="checkbox"] {
 
 
 /* HERO — polished Tuzla season title, date chips and stable lead copy. */
-#pocetak .challenge-card-season {
-  display:block !important;
-  width:100% !important;
-  margin:16px auto 21px !important;
-  color:transparent !important;
-  background:linear-gradient(100deg,#8bd4ff 0%,#d9efff 34%,#f0d08c 70%,#fff0c9 100%) !important;
-  -webkit-background-clip:text !important;
-  background-clip:text !important;
-  -webkit-text-fill-color:transparent !important;
-  font-family:"Sora",sans-serif !important;
-  font-size:clamp(27px,3vw,36px) !important;
-  font-weight:850 !important;
-  letter-spacing:-.045em !important;
-  line-height:1.14 !important;
-  text-align:center !important;
-  text-wrap:balance !important;
-  font-variant-numeric:tabular-nums !important;
-  text-shadow:0 5px 24px rgba(85,173,224,.15) !important;
-}
-#pocetak .challenge-card-season > span {
-  color:#e8c27e !important;
-  -webkit-text-fill-color:#e8c27e !important;
-  background:none !important;
-}
 #pocetak .challenge-main-period {
   padding:18px 16px !important;
   border:1px solid rgba(129,190,226,.24) !important;
