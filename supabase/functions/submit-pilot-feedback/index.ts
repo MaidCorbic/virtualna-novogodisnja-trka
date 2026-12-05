@@ -93,6 +93,11 @@ Deno.serve(async (request: Request) => {
       return json(400, { error: "Komentar može imati najviše 200 znakova." });
     }
 
+    const respondentToken = typeof body.respondent_token === "string" ? body.respondent_token : "";
+    if (!/^[a-f0-9]{64}$/.test(respondentToken)) {
+      return json(400, { error: "Sigurnosni identifikator ankete nije ispravan." });
+    }
+
     const ip = getClientIp(request);
     if (!ip) {
       return json(503, { error: "Sigurnosna provjera trenutno nije dostupna. Pokušaj kasnije." });
@@ -101,6 +106,7 @@ Deno.serve(async (request: Request) => {
     const admin = createClient(supabaseUrl, serviceKey, {
       auth: { persistSession: false, autoRefreshToken: false }
     });
+    const respondentHash = await keyedHash(serviceKey, "pilot-feedback-respondent:" + respondentToken);
     const ipHash = await keyedHash(serviceKey, "pilot-feedback-ip:" + ip);
     const { data: allowed, error: limitError } = await admin.rpc("consume_pilot_feedback_rate_limit", {
       p_ip_hash: ipHash
@@ -118,8 +124,12 @@ Deno.serve(async (request: Request) => {
       instructions_clarity: instructionsClarity,
       activity_submission_ease: activitySubmissionEase,
       overall_experience: overallExperience,
-      improvement_note: note || null
+      improvement_note: note || null,
+      respondent_hash: respondentHash
     });
+    if (insertError?.code === "23505") {
+      return json(409, { error: "Već si ocijenio/la pilot-projekat.", already_submitted: true });
+    }
     if (insertError) {
       console.error("Pilot feedback insert failed:", insertError.message);
       return json(500, { error: "Odgovore trenutno nije moguće sačuvati. Pokušaj ponovo." });
