@@ -4169,3 +4169,20 @@ html[data-palette="dark"] #organizator .organizer-contact-link:hover {
   #organizator .organizer-contact-link { transition:none!important; }
   #organizator .organizer-contact-link:hover { transform:none!important; }
 }
+
+
+/* Keep new-section labels readable against the dark surfaces. */
+html[data-theme="dark"] #prijava .registration-cta-copy .section-kicker,
+html[data-palette="dark"] #prijava .registration-cta-copy .section-kicker,
+html[data-theme="dark"] #nagrade .section-kicker,
+html[data-palette="dark"] #nagrade .section-kicker,
+html[data-theme="dark"] #organizator .section-kicker,
+html[data-palette="dark"] #organizator .section-kicker {
+  color:#e4c78f!important;
+}
+@media (max-width:980px) {
+  #nagrade .finisher-awards-grid {
+    grid-template-columns:minmax(0,1fr);
+    max-width:760px;
+  }
+}
