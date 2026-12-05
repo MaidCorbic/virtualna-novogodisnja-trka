@@ -1682,3 +1682,39 @@ html[data-palette="dark"] #zona-za-ucesnike .participant-zone-heading .section-k
     pointer-events: auto !important;
   }
 }
+
+
+/* Hero: show only the minimum-distance label and value, centred on all screens. */
+#pocetak .challenge-distance-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  width: 100% !important;
+  text-align: center !important;
+}
+#pocetak .challenge-distance-copy {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+}
+#pocetak .challenge-distance-copy > span {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+}
+#pocetak .challenge-distance-copy > strong {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: center !important;
+  width: 100% !important;
+  margin-inline: auto !important;
+  text-align: center !important;
+}
