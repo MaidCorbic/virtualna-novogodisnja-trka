@@ -939,7 +939,7 @@ html[data-palette="dark"] body > .a11y-widget details > summary {
 @media (max-width: 760px) {
   body > .a11y-widget {
     right: 12px !important;
-    bottom: calc(94px + env(safe-area-inset-bottom, 0px)) !important;
+    bottom: calc(132px + env(safe-area-inset-bottom, 0px)) !important;
   }
   body > .a11y-widget details > summary {
     min-width: 154px !important;
@@ -954,7 +954,7 @@ html[data-palette="dark"] body > .a11y-widget details > summary {
     position: fixed !important;
     top: auto !important;
     right: 12px !important;
-    bottom: calc(150px + env(safe-area-inset-bottom, 0px)) !important;
+    bottom: calc(190px + env(safe-area-inset-bottom, 0px)) !important;
     left: auto !important;
     width: min(330px, calc(100vw - 24px)) !important;
     max-height: min(68dvh, 560px) !important;
