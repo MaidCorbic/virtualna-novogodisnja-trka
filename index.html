@@ -73,7 +73,7 @@
   <noscript><link rel="stylesheet" href="./support-dates.css?v=20261204-02"></noscript>
   <link rel="preload" as="style" href="./support-redesign.css?v=20261204-04" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./support-redesign.css?v=20261204-04"></noscript>
-  <link rel="stylesheet" href="./interface-finish.css?v=20261205-14">
+  <link rel="stylesheet" href="./interface-finish.css?v=20261205-15">
   <style id="dark-registration-form-contrast">
     @media (min-width:701px) {
       html[data-theme="dark"][data-palette="dark"] #registracijski-obrazac #registration-form input:not([type="checkbox"]):not([type="radio"]),
@@ -233,7 +233,8 @@
             <span id="nav-pilot-feedback-label">Ocijeni pilot-projekat</span>
           </a>
           <a href="#prijavi-problem">Prijavi problem</a>
-          <a href="#kontakt">Kontakt organizatora</a>
+          <a href="#organizator">O organizatoru</a>
+        <a href="#kontakt">Kontakt organizatora</a>
           <a href="#privatnost">Privatnost podataka</a>
           <a href="#public-event-notice" id="nav-notice-link" hidden>Obavijesti organizatora</a>
         </div>
@@ -295,10 +296,15 @@
           
           <div class="location-tag"><span class="location-dot"></span> TUZLA, BOSNA I HERCEGOVINA</div>
           <h1>Pokreni se.<br><em>U Novu godinu.</em></h1>
-          <p class="hero-lead hero-typewriter" id="hero-lead-typewriter" aria-live="off" aria-label="Trči, hodaj ili plivaj. Ostvari 4 km, bilo gdje u svijetu. Svaki kilometar je korak bliže tvom cilju."><span class="hero-typewriter-text" aria-hidden="true">Trči, hodaj ili plivaj. Ostvari 4 km, bilo gdje u svijetu. Svaki kilometar je korak bliže tvom cilju.</span></p>
+          <p class="hero-lead hero-typewriter" id="hero-lead-typewriter" aria-live="off" aria-label="Kreni svojim tempom. Ostvari najmanje 4 km kroz jednu ili više prihvaćenih aktivnosti, bilo gdje u svijetu."><span class="hero-typewriter-text" aria-hidden="true">Trči, hodaj ili plivaj. Ostvari 4 km, bilo gdje u svijetu. Svaki kilometar je korak bliže tvom cilju.</span></p>
           <div class="hero-actions">
             <a class="button button-register-open" href="#registracijski-obrazac">PRIJAVE SU OTVORENE</a>
             <a class="button button-how-to" href="#ucesce">Kako učestvovati</a>
+          </div>
+          <div class="hero-proof-row" aria-label="Osnovne informacije o učešću">
+            <span>Besplatno učešće</span>
+            <span>Najmanje 4 km</span>
+            <span>Digitalna medalja i diploma</span>
           </div>
 
         </div>
@@ -469,7 +475,71 @@
         </nav>
       </div>
       
-    </section><section class="activities-section activities-premium section wrap" id="aktivnosti" aria-labelledby="activities-title">
+    </section>
+
+<section class="organizer-section section" id="organizator" aria-labelledby="organizer-title">
+  <div class="wrap organizer-layout">
+    <div class="organizer-photo-wrap">
+      <img src="./assets/organizer-maid.webp?v=20261205-01" alt="Maid Čorbić, organizator virtualne novogodišnje trke u Tuzli" width="420" height="520" loading="lazy" decoding="async">
+    </div>
+    <div class="organizer-copy">
+      <div class="section-kicker">ORGANIZATOR I PROVJERA</div>
+      <h2 id="organizer-title">Transparentno organizovano, <em>iz Tuzle.</em></h2>
+      <p>Virtualnu novogodišnju trku u Tuzli organizuje Maid Čorbić. Prijave se evidentiraju online, a svaka prijavljena aktivnost prolazi pregled prije nego što se kilometri uračunaju u rezultat.</p>
+      <ul class="organizer-points">
+        <li>Jasna pravila i objavljeni rokovi</li>
+        <li>Pregled dokaza prije priznavanja kilometara</li>
+        <li>Kontakt direktno s organizatorom</li>
+      </ul>
+      <a class="organizer-contact-link" href="#kontakt">Kontaktiraj organizatora</a>
+    </div>
+  </div>
+</section>
+
+<section class="registration-cta-section section" id="prijava" aria-labelledby="registration-cta-title">
+  <div class="wrap registration-cta-layout">
+    <div class="registration-cta-copy">
+      <div class="section-kicker">KOTIZACIJA 0 KM · PRIJAVA ONLINE</div>
+      <h2 id="registration-cta-title">Napravi prvi korak. <em>Ostalo prilagodi svom ritmu.</em></h2>
+      <p>Prijava je besplatna i traje nekoliko minuta. Ostvari najmanje 4 km kroz jednu ili više prihvaćenih aktivnosti, pošalji dokaz i prati potvrđene kilometre u svom profilu.</p>
+      <ul class="registration-cta-benefits" aria-label="Osnovne prednosti učešća">
+        <li>0 KM kotizacija</li>
+        <li>Najmanje 4 km</li>
+        <li>Bilo gdje u svijetu</li>
+      </ul>
+      <p class="registration-cta-recognition">Kada skupiš najmanje 4 odobrena kilometra, dobijaš digitalnu medalju i diplomu.</p>
+    </div>
+    <div class="registration-card participant-panel" id="registracijski-obrazac">
+        <div class="registration-card-heading">
+          <div class="section-kicker">PRIJAVA UČESNIKA · 2026/2027</div>
+          <h2>Podaci za registraciju</h2>
+          <p>Za prijavu su potrebni samo ime, e-mail i godine. Nakon slanja prijava se automatski odobrava.</p>
+        </div>
+        <form id="registration-form" novalidate>
+          <fieldset>
+            <div class="registration-fields registration-fields-simple">
+              <label class="registration-field"><span>IME I PREZIME *</span><input name="full_name" type="text" minlength="2" maxlength="120" autocomplete="name" required placeholder="Ime i prezime"></label>
+              <label class="registration-field"><span>E-MAIL ADRESA *</span><input name="email" type="email" maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" required placeholder="ime@email.com"></label>
+              <label class="registration-field"><span>GODINE (18–120) *</span><input name="age" type="number" inputmode="numeric" min="18" max="120" step="1" required placeholder="Npr. 28"></label>
+              <label class="registration-field registration-club-field"><span>SPORTSKI KLUB (OPCIONALNO)</span><input name="club_name" type="text" maxlength="120" autocomplete="organization" placeholder="Naziv kluba, ako si član/ica"><small>Podatak nije uslov za prijavu i koristi se za zbirnu statistiku klubova.</small></label>
+            </div>
+            <div class="registration-consents">
+              <label class="registration-check"><input type="checkbox" name="adult_confirmation" required><span>Potvrđujem da imam najmanje 18 godina. *</span></label>
+              <label class="registration-check"><input type="checkbox" name="privacy_consent" required><span>Pročitao/la sam <a href="#privatnost">politiku privatnosti</a> i upoznat/a sam s obradom podataka potrebnom za organizaciju događaja. *</span></label>
+              <label class="registration-check"><input type="checkbox" name="rules_consent" required><span>Pročitao/la sam i prihvatam <a href="#pravila">pravila trke</a>. *</span></label>
+              <label class="registration-check registration-public-name-consent"><input type="checkbox" name="public_name_consent"><span><strong>Dobrovoljna saglasnost za javni prikaz imena</strong> — dozvoljavam da se moje ime i prezime, godine, klub i država prikažu u tabeli odobrenih učesnika na početnoj stranici. Ako ne označim ovu opciju, prikazivat će se samo moji inicijali. Saglasnost nije uslov za učešće i mogu je naknadno povući kontaktiranjem organizatora.</span></label>
+
+            </div>
+            <button class="registration-submit" type="submit" aria-label="Pošalji prijavu">ZAVRŠI REGISTRACIJU</button>
+          </fieldset>
+          <p class="registration-form-status" id="registration-form-status" aria-live="polite"></p>
+        </form>
+        <div class="registration-result" id="registration-result" hidden aria-live="polite"></div>
+      </div>
+  </div>
+</section>
+
+<section class="activities-section activities-premium section wrap" id="aktivnosti" aria-labelledby="activities-title">
       <div class="section-heading activity-heading-premium">
         <div class="section-kicker">9 NAČINA UČEŠĆA</div>
         <h2 id="activities-title">Pokret nema samo jedan oblik.</h2>
@@ -573,7 +643,7 @@
         </div>
       </div>
       <div class="date-timeline">
-        <article class="date-row date-registration"><div class="date-marker">01</div><div><span class="date-type">PRIJAVE ZA SVE UČESNIKE</span><h3>30.11.2026. do 15.01.2027.</h3><p>Prijava je besplatna i otvorena do 15.01.2027. Tvoj rok za aktivnosti određuje datum prijave. Kilometre možeš sabirati iz više aktivnosti, a dokaz poslati najkasnije do kraja svog roka.</p></div></article>
+        <article class="date-row date-registration"><div class="date-marker">01</div><div><span class="date-type">PRIJAVE ZA SVE UČESNIKE</span><h3>01.12.2026. do 15.01.2027.</h3><p>Prijava je besplatna i otvorena do 15.01.2027. Tvoj rok za aktivnosti određuje datum prijave. Kilometre možeš sabirati iz više aktivnosti, a dokaz poslati najkasnije do kraja svog roka.</p></div></article>
         <article class="date-row featured date-main-path"><div class="date-marker">02</div><div><span class="date-path-chip">PUT 1 · GLAVNI ROK</span><span class="date-type">GLAVNI PERIOD AKTIVNOSTI</span><h3>15.12.2026. do 03.01.2027.</h3><p><strong>Za prijave do 03.01.2027.</strong> Ostvari najmanje 4 km i pošalji dokaz do 03.01.2027. Kilometre možeš sabirati iz više aktivnosti.</p></div></article>
         <article class="date-row date-late date-extended-path"><div class="date-marker">03</div><div><span class="date-path-chip">PUT 2 · KASNIJE PRIJAVE</span><span class="date-type">ROK ZA UČESNIKE PRIJAVLJENE U JANUARU</span><h3>04.01.2027. do 15.01.2027.</h3><p><strong>Ovaj rok važi za prijave od 04.01. do 15.01.2027.</strong> Ostvari najmanje 4 km i dostavi dokaz najkasnije do 15.01.2027.</p></div></article>
         <article class="date-row date-finish-path"><div class="date-marker">04</div><div><span class="date-type">ZAVRŠNA PROVJERA I PRIZNANJA</span><h3>Nakon završetka perioda aktivnosti</h3><p>Nakon roka provjeravamo dokaze. Učesnici s najmanje 4 odobrena kilometra dobijaju digitalnu medalju i diplomu.</p></div></article>
@@ -732,49 +802,37 @@
   
 </section>
 
-<section class="awards-section section" id="nagrade" aria-labelledby="awards-title">
+<section class="awards-section section finisher-awards-section" id="nagrade" aria-labelledby="awards-title">
   <div class="wrap">
     <div class="section-heading centered">
-      <div class="section-kicker">RANG-LISTA · TUZLA 2026/2027</div>
-      <h2 id="awards-title">Tri mjesta. Jedan zajednički cilj.</h2>
-      <p>Prikaz priznanja za prva tri mjesta. Svako postolje nosi simbol uspjeha, a redoslijed je jasno označen brojevima 1, 2 i 3.</p>
+      <div class="section-kicker">PRIZNANJE ZA ZAVRŠEN IZAZOV</div>
+      <h2 id="awards-title">Tvoj trud <em>zaslužuje priznanje.</em></h2>
+      <p>Kada ostvariš najmanje 4 odobrena kilometra u roku koji važi za tvoju prijavu, dobijaš obje digitalne nagrade.</p>
     </div>
-    <div class="awards-grid podium-ranking">
-      <article class="award-card podium-card podium-first">
-        <div class="podium-art">
-          <div class="podium-object bib-object" role="img" aria-label="Startni broj 001 na prvom mjestu">
-            <div class="bib-plate">
-              <div class="bib-head"><span>Virtualna</span><strong>NOVOGODIŠNJA TRKA</strong><em>U TUZLI</em></div>
-              <div class="bib-number">001</div><div class="bib-name">IME PREZIME</div>
-              <div class="bib-landscape"><span>✦ TUZLA ✦</span></div>
-            </div>
-          </div>
-          <div class="podium-base"><span class="podium-rank">1</span></div>
+    <div class="finisher-awards-grid">
+      <article class="finisher-award-card">
+        <div class="finisher-award-media">
+          <img src="./assets/medalja-stvarna.webp?v=20261205-01" alt="Digitalna medalja Virtualne novogodišnje trke u Tuzli" width="520" height="520" loading="lazy" decoding="async">
         </div>
-        <div class="award-copy"><span class="award-label">PRVO MJESTO</span><h3>Startni broj 001</h3><p>Priznanje za najbolje rangiranog učesnika.</p></div>
+        <div class="finisher-award-copy">
+          <span class="finisher-award-label">DIGITALNO PRIZNANJE</span>
+          <h3>Digitalna medalja</h3>
+          <p>Personalizovana potvrda da si završio/la izazov i ostvario/la najmanje 4 odobrena kilometra.</p>
+        </div>
       </article>
-      <article class="award-card podium-card podium-second">
-        <div class="podium-art">
-          <div class="podium-object diploma-object" role="img" aria-label="Digitalna diploma na drugom mjestu">
-            <img src="./assets/diploma-stvarna.webp?v=20261130-06" alt="Personalizovana diploma Virtualne novogodišnje trke" loading="lazy" decoding="async">
-          </div>
-          <div class="podium-base"><span class="podium-rank">2</span></div>
+      <article class="finisher-award-card">
+        <div class="finisher-award-media">
+          <img src="./assets/diploma-stvarna.webp?v=20261205-01" alt="Personalizovana digitalna diploma Virtualne novogodišnje trke u Tuzli" width="640" height="460" loading="lazy" decoding="async">
         </div>
-        <div class="award-copy"><span class="award-label">DRUGO MJESTO</span><h3>Diploma</h3><p>Drugo mjesto na rang-listi učesnika.</p></div>
-      </article>
-      <article class="award-card podium-card podium-third">
-        <div class="podium-art">
-          <div class="podium-object medal-object" role="img" aria-label="Digitalna medalja na trećem mjestu">
-            <img src="./assets/medalja-stvarna.webp?v=20261130-06" alt="Digitalna medalja Virtualne novogodišnje trke" loading="lazy" decoding="async">
-          </div>
-          <div class="podium-base"><span class="podium-rank">3</span></div>
+        <div class="finisher-award-copy">
+          <span class="finisher-award-label">DIGITALNO PRIZNANJE</span>
+          <h3>Personalizovana diploma</h3>
+          <p>Digitalna diploma dostupna nakon pregleda i odobravanja potrebne udaljenosti.</p>
         </div>
-        <div class="award-copy"><span class="award-label">TREĆE MJESTO</span><h3>Medalja</h3><p>Treće mjesto na rang-listi učesnika.</p></div>
       </article>
     </div>
-    <p class="awards-note">Ovaj prikaz predstavlja rangiranje prva tri mjesta. Digitalna medalja i diploma za završeni izazov dodjeljuju se prema pravilima događaja, nakon provjere aktivnosti.</p>
+    <p class="awards-note">Medalju i diplomu dobija svaki učesnik koji ispuni uslove izazova. Javna rang-lista je odvojena od ovih priznanja.</p>
   </div>
-  
 </section>
 
     
@@ -895,7 +953,7 @@
   <p class="public-participants-updated" id="public-participants-updated" aria-live="polite">Podaci se automatski učitavaju iz evidencije prijava.</p>
 </section>
 
-<section class="register-section section wrap participant-zone" id="prijava" aria-labelledby="participant-zone-title">
+<section class="register-section section wrap participant-zone" id="zona-za-ucesnike" aria-labelledby="participant-zone-title">
       <div class="participant-shortcuts">
       <div class="participant-zone-heading">
         <div class="section-kicker">VIRTUALNA NOVOGODIŠNJA TRKA · 2026/2027</div>
@@ -923,33 +981,7 @@
         </a>
       </nav>
       </div>
-      <div class="registration-card participant-panel" id="registracijski-obrazac">
-        <div class="registration-card-heading">
-          <div class="section-kicker">PRIJAVA UČESNIKA · 2026/2027</div>
-          <h2>Podaci za registraciju</h2>
-          <p>Za prijavu su potrebni samo ime, e-mail i godine. Nakon slanja prijava se automatski odobrava.</p>
-        </div>
-        <form id="registration-form" novalidate>
-          <fieldset>
-            <div class="registration-fields registration-fields-simple">
-              <label class="registration-field"><span>IME I PREZIME *</span><input name="full_name" type="text" minlength="2" maxlength="120" autocomplete="name" required placeholder="Ime i prezime"></label>
-              <label class="registration-field"><span>E-MAIL ADRESA *</span><input name="email" type="email" maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" required placeholder="ime@email.com"></label>
-              <label class="registration-field"><span>GODINE (18–120) *</span><input name="age" type="number" inputmode="numeric" min="18" max="120" step="1" required placeholder="Npr. 28"></label>
-              <label class="registration-field registration-club-field"><span>SPORTSKI KLUB (OPCIONALNO)</span><input name="club_name" type="text" maxlength="120" autocomplete="organization" placeholder="Naziv kluba, ako si član/ica"><small>Podatak nije uslov za prijavu i koristi se za zbirnu statistiku klubova.</small></label>
-            </div>
-            <div class="registration-consents">
-              <label class="registration-check"><input type="checkbox" name="adult_confirmation" required><span>Potvrđujem da imam najmanje 18 godina. *</span></label>
-              <label class="registration-check"><input type="checkbox" name="privacy_consent" required><span>Pročitao/la sam <a href="#privatnost">politiku privatnosti</a> i upoznat/a sam s obradom podataka potrebnom za organizaciju događaja. *</span></label>
-              <label class="registration-check"><input type="checkbox" name="rules_consent" required><span>Pročitao/la sam i prihvatam <a href="#pravila">pravila trke</a>. *</span></label>
-              <label class="registration-check registration-public-name-consent"><input type="checkbox" name="public_name_consent"><span><strong>Dobrovoljna saglasnost za javni prikaz imena</strong> — dozvoljavam da se moje ime i prezime, godine, klub i država prikažu u tabeli odobrenih učesnika na početnoj stranici. Ako ne označim ovu opciju, prikazivat će se samo moji inicijali. Saglasnost nije uslov za učešće i mogu je naknadno povući kontaktiranjem organizatora.</span></label>
-
-            </div>
-            <button class="registration-submit" type="submit" aria-label="Pošalji prijavu">ZAVRŠI REGISTRACIJU</button>
-          </fieldset>
-          <p class="registration-form-status" id="registration-form-status" aria-live="polite"></p>
-        </form>
-        <div class="registration-result" id="registration-result" hidden aria-live="polite"></div>
-      </div>
+      
       <div class="activity-submit-card participant-panel" id="dostava-aktivnosti">
           <div class="registration-card-heading">
             <div class="section-kicker">TVOJ REZULTAT · DOKAZ AKTIVNOSTI</div>
