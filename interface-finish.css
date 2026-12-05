@@ -3438,10 +3438,56 @@ html[data-theme="dark"] .runner-gift-message small {border-color:#40556a;color:#
   font-variant-numeric:tabular-nums!important; letter-spacing:-.035em!important; line-height:1.3!important;
 }
 #pocetak .challenge-late-period > small { max-width:44ch!important; color:#c6d5e2!important; font-size:12px!important; line-height:1.55!important; }
-#pocetak .challenge-card-facts { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:10px!important; }
-#pocetak .challenge-fact { min-width:0!important; padding:13px!important; border:1px solid rgba(180,204,224,.16)!important; border-radius:14px!important; background:rgba(255,255,255,.045)!important; text-align:center!important; }
-#pocetak .challenge-fact small { display:block!important; margin-bottom:5px!important; color:#aebfd0!important; font-size:8px!important; font-weight:850!important; letter-spacing:.13em!important; }
-#pocetak .challenge-fact strong { color:#f4f7fb!important; font-size:13px!important; font-weight:800!important; line-height:1.4!important; }
+/* Event benefits — redesigned as two compact icon-led feature panels. */
+#pocetak .challenge-card-facts {
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;margin-top:2px!important;
+}
+#pocetak .challenge-fact {
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  gap:12px!important;min-width:0!important;min-height:78px!important;
+  padding:14px 15px!important;overflow:hidden!important;
+  border:1px solid rgba(135,190,220,.2)!important;border-radius:17px!important;
+  background:linear-gradient(140deg,rgba(29,70,96,.78),rgba(10,34,54,.9))!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.055),0 8px 20px rgba(0,0,0,.12)!important;
+  text-align:left!important;
+}
+#pocetak .challenge-fact-icon {
+  display:grid!important;place-items:center!important;flex:0 0 39px!important;
+  width:39px!important;height:39px!important;border:1px solid rgba(222,192,132,.3)!important;
+  border-radius:13px!important;background:linear-gradient(145deg,rgba(207,168,98,.18),rgba(207,168,98,.06))!important;
+  color:#e9ca8e!important;
+}
+#pocetak .challenge-fact-icon svg {
+  display:block!important;width:21px!important;height:21px!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.65!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+#pocetak .challenge-fact-copy {
+  display:grid!important;gap:5px!important;min-width:0!important;
+}
+#pocetak .challenge-fact-copy small {
+  display:block!important;margin:0!important;color:#9eb8ca!important;
+  font-size:8px!important;font-weight:900!important;letter-spacing:.15em!important;
+}
+#pocetak .challenge-fact-copy strong {
+  display:block!important;color:#f5f8fc!important;
+  font-size:clamp(12px,1vw,14px)!important;font-weight:850!important;
+  line-height:1.35!important;overflow-wrap:anywhere!important;
+}
+@media(max-width:760px) {
+  #pocetak .challenge-card-facts {gap:9px!important}
+  #pocetak .challenge-fact {min-height:74px!important;padding:11px 10px!important;gap:9px!important;border-radius:14px!important}
+  #pocetak .challenge-fact-icon {flex-basis:34px!important;width:34px!important;height:34px!important;border-radius:11px!important}
+  #pocetak .challenge-fact-icon svg {width:18px!important;height:18px!important}
+  #pocetak .challenge-fact-copy small {font-size:7px!important}
+  #pocetak .challenge-fact-copy strong {font-size:11px!important}
+}
+@media(max-width:390px) {
+  #pocetak .challenge-card-facts {grid-template-columns:minmax(0,1fr)!important}
+  #pocetak .challenge-fact {min-height:66px!important;padding:11px 13px!important}
+}
+
 
 /* Extended deadline countdown: distinct, calmer companion panel */
 .extended-countdown-section { position:relative!important; padding-block:clamp(24px,4vw,48px)!important; }
@@ -3498,9 +3544,6 @@ html[data-theme="dark"] .runner-gift-message small {border-color:#40556a;color:#
   #pocetak .challenge-late-period > span { min-height:23px!important; font-size:8px!important; }
   #pocetak .challenge-late-period > strong { font-size:clamp(16px,4.7vw,20px)!important; }
   #pocetak .challenge-late-period > small { font-size:11px!important; }
-  #pocetak .challenge-card-facts { gap:7px!important; }
-  #pocetak .challenge-fact { padding:10px 7px!important; border-radius:12px!important; }
-  #pocetak .challenge-fact strong { font-size:12px!important; }
   .extended-countdown-section { padding-block:22px!important; }
   .extended-countdown-shell { gap:18px!important; padding:19px 15px!important; border-radius:20px!important; }
   .extended-countdown-shell .countdown-eyebrow { font-size:8px!important; letter-spacing:.1em!important; }
