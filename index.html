@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="./site-bundle.css?v=20261204-19">
+  <link rel="stylesheet" href="./site-bundle.css?v=20261205-01">
   <link rel="preload" as="style" href="./public-notice.css?v=20261204-16" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./public-notice.css?v=20261204-16"></noscript>
   <link rel="preload" as="style" href="./community-achievements.css?v=20261204-16" onload="this.onload=null;this.rel='stylesheet'">
@@ -57,7 +57,7 @@
   
   <link rel="stylesheet" href="./desktop-layout.css?v=20261205-31">
   <link rel="stylesheet" href="./homepage-enhancements.css?v=20261204-23">
-  <link rel="stylesheet" href="./site-polish.css?v=20261205-32">
+  <link rel="stylesheet" href="./site-polish.css?v=20261205-33">
   <link rel="preload" as="style" href="./awards-podiums.css?v=20261204-16" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./awards-podiums.css?v=20261204-16"></noscript>
   <link rel="stylesheet" href="./mobile-layout.css?v=20261205-36">
@@ -73,7 +73,8 @@
   <noscript><link rel="stylesheet" href="./support-dates.css?v=20261204-02"></noscript>
   <link rel="preload" as="style" href="./support-redesign.css?v=20261204-04" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./support-redesign.css?v=20261204-04"></noscript>
-  <link rel="stylesheet" href="./interface-finish.css?v=20261205-17">
+  <link rel="stylesheet" href="./interface-finish.css?v=20261205-18">
+  <link rel="stylesheet" href="./organizer-registration-redesign.css?v=20261205-01">
   <style id="dark-registration-form-contrast">
     @media (min-width:701px) {
       html[data-theme="dark"][data-palette="dark"] #registracijski-obrazac #registration-form input:not([type="checkbox"]):not([type="radio"]),
@@ -481,9 +482,17 @@
   <div class="wrap organizer-layout">
     <div class="organizer-photo-wrap">
       <img src="./assets/organizer-maid.webp?v=20261205-01" alt="Maid Čorbić, organizator virtualne novogodišnje trke u Tuzli" width="420" height="520" loading="lazy" decoding="async">
+      <div class="organizer-photo-caption" aria-hidden="true">
+        <span>ORGANIZATOR</span>
+        <strong>Maid Čorbić</strong>
+        <small>Tuzla · Bosna i Hercegovina</small>
+      </div>
     </div>
     <div class="organizer-copy">
-      <div class="section-kicker">ORGANIZATOR I PROVJERA</div>
+      <div class="organizer-topline">
+        <div class="section-kicker">ORGANIZATOR I PROVJERA</div>
+        <span class="organizer-edition">PRVO IZDANJE · 2026/2027</span>
+      </div>
       <h2 id="organizer-title">Transparentno organizovano, <em>iz Tuzle.</em></h2>
       <p>Virtualnu novogodišnju trku u Tuzli organizuje Maid Čorbić. Prijave se evidentiraju online, a svaka prijavljena aktivnost prolazi pregled prije nego što se kilometri uračunaju u rezultat.</p>
       <ul class="organizer-points">
@@ -491,7 +500,10 @@
         <li>Pregled dokaza prije priznavanja kilometara</li>
         <li>Kontakt direktno s organizatorom</li>
       </ul>
-      <a class="organizer-contact-link" href="#kontakt">Kontaktiraj organizatora</a>
+      <div class="organizer-footer">
+        <span class="organizer-footer-note">Transparentna evidencija. Jasna pravila. Direktna komunikacija.</span>
+        <a class="organizer-contact-link" href="#kontakt">Kontaktiraj organizatora <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -499,7 +511,14 @@
 <section class="registration-cta-section section" id="prijava" aria-labelledby="registration-cta-title">
   <div class="wrap registration-cta-layout">
     <div class="registration-cta-copy">
-      <div class="section-kicker">KOTIZACIJA 0 KM · PRIJAVA ONLINE</div>
+      <div class="registration-cta-topline">
+        <div class="section-kicker">KOTIZACIJA 0 KM · PRIJAVA ONLINE</div>
+        <span class="registration-cta-season">IZDANJE 2026/2027</span>
+      </div>
+      <div class="registration-cta-price" aria-label="Kotizacija je nula konvertibilnih maraka">
+        <strong>0 <small>KM</small></strong>
+        <span>bez naknade</span>
+      </div>
       <h2 id="registration-cta-title">Napravi prvi korak. <em>Ostalo prilagodi svom ritmu.</em></h2>
       <p>Prijava je besplatna i traje nekoliko minuta. Ostvari najmanje 4 km kroz jednu ili više prihvaćenih aktivnosti, pošalji dokaz i prati potvrđene kilometre u svom profilu.</p>
       <ul class="registration-cta-benefits" aria-label="Osnovne prednosti učešća">
@@ -508,10 +527,14 @@
         <li>Bilo gdje u svijetu</li>
       </ul>
       <p class="registration-cta-recognition">Kada skupiš najmanje 4 odobrena kilometra, dobijaš digitalnu medalju i diplomu.</p>
+      <a class="registration-cta-link" href="#registracijski-obrazac">Započni besplatnu prijavu <span aria-hidden="true">↓</span></a>
     </div>
     <div class="registration-card participant-panel" id="registracijski-obrazac">
         <div class="registration-card-heading">
-          <div class="section-kicker">PRIJAVA UČESNIKA · 2026/2027</div>
+          <div class="registration-card-topline">
+            <div class="section-kicker">PRIJAVA UČESNIKA · 2026/2027</div>
+            <span class="registration-card-online">ONLINE OBRAZAC</span>
+          </div>
           <h2>Podaci za registraciju</h2>
           <p>Za prijavu su potrebni samo ime, e-mail i godine. Nakon slanja prijava se automatski odobrava.</p>
         </div>
