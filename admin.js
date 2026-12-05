@@ -283,7 +283,8 @@ async function openParticipantDetails(participant) {
     details.append(element("strong","",(activityLabels[activity.activity_type]||activity.activity_type)+" · "+activity.distance_km+" km"),
       element("small","",formatDate(activity.activity_date)+" · "+(labels[activity.review_status]||activity.review_status)));
     if(activity.source_provider==="strava")details.append(element("small","secondary-cell","Izvor: Strava · ID aktivnosti: "+(activity.source_activity_id||"—")+" · Sportista ID: "+(activity.source_athlete_id||"—")));
-    else details.append(element("small","secondary-cell","Način prijave: "+(activity.submission_method==="manual"?"Ručni unos":"Dokaz aktivnosti")));\n    if(activity.review_note)details.append(element("p","","Napomena organizatora: "+activity.review_note));
+    else details.append(element("small","secondary-cell","Način prijave: "+(activity.submission_method==="manual"?"Ručni unos":"Dokaz aktivnosti")));
+    if(activity.review_note)details.append(element("p","","Napomena organizatora: "+activity.review_note));
     card.append(details);
     for(const [path,label] of [[activity.proof_object_path,"Otvori dokaz"],[activity.photo_object_path,"Otvori fotografiju"]])if(path){const slot=element("div","proof-slot");const btn=actionButton(label,"secondary",()=>createStorageLink(path,slot,btn,label+" (5 min)"));slot.append(btn);card.append(slot);}
     history.append(card);
