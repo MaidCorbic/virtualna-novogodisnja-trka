@@ -176,7 +176,7 @@ async function inspect(label, contextOptions) {
     activitySettingsLoaded: document.querySelector("#activity-submit-form")?.dataset.eventSettingsLoaded === "true",
     activityWindowOpen: document.querySelector("#activity-submit-form")?.dataset.activityWindowOpen === "true",
     contactFormPresent: !!document.querySelector("#contact-form"),
-    contactFormAction: document.querySelector("#contact-form")?.action || "",
+    contactFormEndpoint: document.querySelector("#contact-form")?.dataset.endpoint || "",
     globalSnowLayer: (() => { const node = document.querySelector("body > .snow-layer"); return !!node && getComputedStyle(node).position === "fixed"; })(),
     ageFieldPresent: !!document.querySelector('#registration-form input[name="age"][type="number"]'),
     clubFieldPresent: !!document.querySelector('#registration-form input[name="club_name"]'),
@@ -458,7 +458,7 @@ async function inspect(label, contextOptions) {
   assert.equal(await page.locator("#sky-toggle").getAttribute("aria-pressed"), "true", `${label}: aurora toggle activates`);
   assert.ok(await page.locator("#starfield-layer .aurora-star").count() >= (windowWidthForLabel(label) <= 760 ? 25 : 45), `${label}: night sky uses a restrained responsive starfield`);
   assert.ok(metrics.contactFormPresent, `${label}: contact form is present`);
-  assert.ok(metrics.contactFormAction.includes("/functions/v1/submit-contact-message"), `${label}: contact form uses the secure Supabase endpoint`);
+  assert.ok(metrics.contactFormEndpoint.endsWith("/functions/v1/submit-contact-message"), `${label}: contact form uses the shared secure Supabase endpoint`);
   assert.ok(metrics.globalSnowLayer, `${label}: snowfall layer covers the viewport globally`);
   assert.ok(metrics.ageFieldPresent, `${label}: required participant age field is present`);
   assert.ok(metrics.clubFieldPresent, `${label}: optional participant club field is present`);
