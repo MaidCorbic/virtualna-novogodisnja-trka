@@ -72,21 +72,25 @@ async function inspectPublicThemeSwitching(page,label) {
       const probe=document.querySelector('#registracijski-obrazac #registration-form input[name="full_name"]');
       const matchedBackgroundRules=[];
       if(probe){
-        const collect=rules=>{
+        const collect=(rules,source)=>{
           for(const rule of rules){
-            if(rule.cssRules){
-              if(rule.conditionText&&typeof matchMedia==="function"&&!matchMedia(rule.conditionText).matches)continue;
-              collect(rule.cssRules);
-            }else if(rule.selectorText&&rule.style){
+            if(rule.selectorText&&rule.style){
               let matches=false;
               try{matches=probe.matches(rule.selectorText)}catch{}
               const bg=rule.style.getPropertyValue("background")||rule.style.getPropertyValue("background-color");
-              if(matches&&bg)matchedBackgroundRules.push({selector:rule.selectorText,background:bg,important:rule.style.getPropertyPriority("background")||rule.style.getPropertyPriority("background-color")});
+              if(matches&&bg&&matchedBackgroundRules.length<100)matchedBackgroundRules.push({
+                source,selector:rule.selectorText,background:bg,
+                important:rule.style.getPropertyPriority("background")||rule.style.getPropertyPriority("background-color")
+              });
+            }
+            if(rule.cssRules){
+              if(rule.conditionText&&typeof matchMedia==="function"&&!matchMedia(rule.conditionText).matches)continue;
+              collect(rule.cssRules,source);
             }
           }
         };
         for(const sheet of document.styleSheets){
-          try{collect(sheet.cssRules)}catch{}
+          try{collect(sheet.cssRules,sheet.href||"inline")}catch{}
         }
       }
       const inlineStyleElement=document.getElementById("dark-registration-form-contrast");
