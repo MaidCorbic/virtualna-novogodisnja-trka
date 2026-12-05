@@ -1302,23 +1302,25 @@
   <script src="./accessibility.js?v=20261204-08" defer></script>
   <script src="./mobile-menu.js?v=20261202-03" defer></script>
   <script src="./mobile-header.js?v=20261205-03" defer></script>
-  <script src="./script.js?v=20261205-03" defer></script>
-  <script src="./site-meta.js?v=20261204-02" defer></script>
+  <script type="module" src="./script.js?v=20261205-04"></script>
+  <script src="./site-meta.js?v=20261205-05" defer></script>
   <script src="./i18n.js?v=20261204-01" defer></script>
   <script src="./hero-typewriter.js?v=20261204-02" defer></script>
   <script src="./new-year-progress.js?v=20261129-03" defer></script>
   <script src="./new-year-countdown.js?v=20261130-01" defer></script>
   <script src="./radio-player.js?v=20261204-03" defer></script>
-  <script src="./pilot-feedback.js?v=20261205-01" defer></script>
+  <script type="module" src="./pilot-feedback.js?v=20261205-02"></script>
   <script src="./share-event.js?v=20261204-01" defer></script>
   <script src="./theme-ui.js?v=20261201-01" defer></script>
+  <script src="./sky-effects.js?v=20261205-01" defer></script>
   <script type="module">
     // Load data-heavy features shortly before their sections enter the viewport.
     const jobs = [
+      { selector: ".community-stats", sources: ["./public-data.js?v=20261205-01"] },
       { selector: "#public-event-notice", idle: true, sources: ["./public-notice.js?v=20261203-03"] },
-      { selector: "#registracijski-obrazac", sources: ["./registration.js?v=20261203-06", "./participant-achievements.js?v=20261203-03"] },
-      { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261203-06"] },
-      { selector: "#dostava-aktivnosti", sources: ["./activity-submit.js?v=20261205-40"] },
+      { selector: "#registracijski-obrazac", sources: ["./registration.js?v=20261205-07", "./participant-achievements.js?v=20261203-03"] },
+      { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261205-07"] },
+      { selector: "#dostava-aktivnosti", sources: ["./activity-submit.js?v=20261205-41"] },
       { selector: "#rezultati", sources: ["./event-extras.js?v=20261205-01"] },
       { selector: "[data-community-goal]", sources: ["./community-goal.js?v=20261203-04"] },
       { selector: "#volonteri", sources: ["./community-features.js?v=20261203-03"] },
@@ -1353,8 +1355,11 @@
     }
     const noticeJob = jobs.find((job) => job.idle);
     window.setTimeout(() => {
-      const schedule = window.requestIdleCallback || ((callback) => window.setTimeout(callback, 250));
-      schedule(() => loadJob(noticeJob), { timeout: 3000 });
+      if (window.requestIdleCallback) {
+        window.requestIdleCallback(() => loadJob(noticeJob), { timeout: 3000 });
+      } else {
+        window.setTimeout(() => loadJob(noticeJob), 250);
+      }
     }, 900);
   </script>
   <script src="./homepage-motion.js?v=20261202-01" defer></script>
