@@ -3668,3 +3668,11 @@ html[data-theme="dark"] .runner-gift-message small {border-color:#40556a;color:#
     max-height:33px!important;
   }
 }
+
+
+/* Keep the registration-card heading readable on the dark palette.
+   A legacy navy heading rule has higher specificity than the shared dark text. */
+html[data-theme="dark"] body #glavni-sadrzaj .registration-card-heading h2,
+html[data-palette="dark"] body #glavni-sadrzaj .registration-card-heading h2 {
+  color:#f2f6fb!important;
+}
