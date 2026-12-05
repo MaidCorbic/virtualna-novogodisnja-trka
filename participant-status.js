@@ -323,7 +323,9 @@ if (form) {
       }
       const note = document.createElement("p");
       note.className = "participant-status-note";
-      note.textContent = t("Kilometri se računaju tek nakon odobrenja administratora. Pristupni token se ne čuva u pregledniku i ne dijeli se s drugima.");
+      note.textContent = remember?.checked
+        ? t("Kilometri se računaju tek nakon odobrenja administratora. Pristupni token je zapamćen samo u sesiji ove kartice i uklanja se zatvaranjem kartice.")
+        : t("Kilometri se računaju tek nakon odobrenja administratora. Pristupni token nije sačuvan u sesiji preglednika.");
       result.append(note);
       result.hidden = false;
       message.textContent = t("Podaci su uspješno učitani.");
