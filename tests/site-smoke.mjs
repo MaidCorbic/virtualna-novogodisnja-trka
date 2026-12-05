@@ -170,7 +170,7 @@ async function inspect(label, contextOptions) {
     clubFieldPresent: !!document.querySelector('#registration-form input[name="club_name"]'),
     activityDisabled: !!document.querySelector("#activity-submit-form fieldset:disabled"),
     minorOptionPresent: !!document.querySelector('input[name="is_minor"]'),
-    ogImage: document.querySelector('meta[property="og:image"]')?.content || "",
+    ogImage: (() => { const value = document.querySelector('meta[property="og:image"]')?.content || ""; try { return new URL(value, location.href).pathname; } catch { return value; } })(),
     viewport: document.querySelector('meta[name="viewport"]')?.content || "",
     aggregateStatsHidden: (() => { const nodes=[document.querySelector("#rezultati .event-results-grid"),document.querySelector("#rezultati .club-statistics"),document.querySelector("#rezultati .event-results-note")]; return nodes.every(node=>!!node&&node.hidden&&getComputedStyle(node).display==="none"); })(),
     leaderboardPresent: !!document.querySelector("#poredak .leaderboard-table"),
