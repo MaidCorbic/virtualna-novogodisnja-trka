@@ -116,10 +116,39 @@ async function inspectAdminThemeSwitching(page,label) {
     await page.waitForFunction(theme=>document.documentElement.getAttribute("data-admin-theme")===theme,expected);
     await page.waitForTimeout(250); // sample the settled palette, not the first animation frame
     const audit=await page.evaluate(()=>{
-      const parse=v=>{const m=String(v||"").match(/[\d.]+/g);return m&&m.length>=3?[+m[0],+m[1],+m[2]]:null;};
-      const lum=c=>{const x=c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*x[0]+.7152*x[1]+.0722*x[2];};
+      const parse=value=>{
+        const v=String(value||"").trim();
+        const rgb=v.match(/[\\d.]+/g);
+        if(rgb&&rgb.length>=3)return[+rgb[0],+rgb[1],+rgb[2],rgb.length>3?+rgb[3]:1];
+        const hex=v.match(/^#([0-9a-f]{3,8})$/i);
+        if(hex){
+          let h=hex[1];
+          if(h.length===3||h.length===4)h=[...h].map(c=>c+c).join("");
+          if(h.length===6||h.length===8)return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16),h.length===8?parseInt(h.slice(6,8),16)/255:1];
+        }
+        return null;
+      };
+      const composite=(front,back)=>front?[0,1,2].map(i=>front[i]*front[3]+back[i]*(1-front[3])).concat(1):back;
+      const lum=c=>{const x=c.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*x[0]+.7152*x[1]+.0722*x[2];};
       const contrast=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
-      const get=selector=>{const el=document.querySelector(selector);if(!el)return null;const s=getComputedStyle(el),fg=parse(s.color),bg=parse(s.backgroundColor),r=el.getBoundingClientRect();return{color:s.color,background:s.backgroundColor,contrast:fg&&bg?+contrast(fg,bg).toFixed(2):null,left:r.left,right:r.right};};
+      const rootStyle=getComputedStyle(document.documentElement);
+      const fallback=parse(rootStyle.getPropertyValue("--admin-bg"))||[242,245,249,1];
+      const effectiveBackground=node=>{
+        const chain=[];
+        for(let current=node;current&&current!==document.documentElement;current=current.parentElement)chain.push(current);
+        let background=fallback;
+        for(const current of chain.reverse()){
+          const color=parse(getComputedStyle(current).backgroundColor);
+          if(color&&color[3]>.001)background=composite(color,background);
+        }
+        return background;
+      };
+      const get=selector=>{
+        const el=document.querySelector(selector);if(!el)return null;
+        const s=getComputedStyle(el),fg=parse(s.color),bg=effectiveBackground(el),r=el.getBoundingClientRect();
+        return{color:s.color,background:s.backgroundColor,effectiveBackground:"rgb("+bg.slice(0,3).map(Math.round).join(",")+")",
+          contrast:fg?+contrast(fg,bg).toFixed(2):null,left:r.left,right:r.right};
+      };
       return{theme:document.documentElement.getAttribute("data-admin-theme"),body:get("body"),heading:get("#login-panel h1"),intro:get("#login-panel .intro"),
         label:get("#login-form label"),email:get("#admin-email"),password:get("#admin-password"),themeButton:get("#admin-theme-toggle"),
         viewport:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth};
