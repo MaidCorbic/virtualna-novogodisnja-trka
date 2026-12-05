@@ -16,6 +16,26 @@ if (form) {
   const message = document.querySelector("#activity-submit-message");
   const result = document.querySelector("#activity-submit-result");
   const button = form.querySelector('button[type="submit"]');
+  const methodSelect = form.elements.namedItem("submission_method");
+  const proofField = document.querySelector("#activity-proof-field");
+  const proofInput = form.elements.namedItem("proof");
+  const noteInput = form.elements.namedItem("participant_note");
+  const noteLabel = document.querySelector("#activity-note-label");
+  const manualNoteHelp = document.querySelector("#activity-manual-note-help");
+
+  const syncSubmissionMethod = () => {
+    const manual = methodSelect?.value === "manual";
+    if (proofInput) proofInput.required = !manual;
+    if (proofField) proofField.hidden = manual;
+    if (noteInput) {
+      noteInput.required = manual;
+      noteInput.minLength = manual ? 10 : 0;
+    }
+    if (noteLabel) noteLabel.textContent = manual ? "NAPOMENA ZA ORGANIZATORA *" : "NAPOMENA (OPCIONALNO)";
+    if (manualNoteHelp) manualNoteHelp.hidden = !manual;
+  };
+  methodSelect?.addEventListener("change", syncSubmissionMethod);
+  syncSubmissionMethod();
 
   const activityWindowOpen = ACTIVITY_SUBMISSIONS_ENABLED && isActivitySubmissionWindowOpen();
   fieldset.disabled = !activityWindowOpen;
