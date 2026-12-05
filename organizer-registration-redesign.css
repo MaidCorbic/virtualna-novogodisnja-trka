@@ -488,12 +488,6 @@
   font-weight: 900 !important;
   letter-spacing: .12em !important;
 }
-#prijava .registration-card-online {
-  color: #6f8192;
-  font-size: 9px;
-  font-weight: 850;
-  letter-spacing: .11em;
-}
 #prijava .registration-card-heading h2 {
   margin: 0 0 9px !important;
   color: #17344e !important;
@@ -586,10 +580,6 @@ html[data-theme="dark"] #prijava .registration-card-heading .section-kicker,
 html[data-palette="dark"] #prijava .registration-card-heading .section-kicker {
   background: rgba(222, 191, 128, .12) !important;
   color: #e4c78f !important;
-}
-html[data-theme="dark"] #prijava .registration-card-online,
-html[data-palette="dark"] #prijava .registration-card-online {
-  color: #a9bdce;
 }
 html[data-theme="dark"] #prijava .registration-card-heading h2,
 html[data-palette="dark"] #prijava .registration-card-heading h2 {
@@ -830,3 +820,114 @@ html[data-palette="dark"] #prijava .registration-card .registration-submit:hover
     display: none !important;
   }
 }
+
+/* Desktop registration: eliminate the accumulated gap above the zero-fee panel. */
+@media (min-width: 761px) {
+  #organizator.organizer-section {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  #prijava.registration-cta-section {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+  #prijava .registration-cta-layout {
+    margin-top: 0 !important;
+  }
+}
+
+/* Keep the accessibility launcher in the header flow, beside the social/menu
+   controls. Its panel opens below the button and stays anchored to the header. */
+.site-header .header-inner > .a11y-widget {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  display: block !important;
+  flex: 0 0 42px !important;
+  width: 42px !important;
+  height: 42px !important;
+  margin: 0 2px !important;
+  align-self: center !important;
+  z-index: 150 !important;
+}
+.site-header .header-inner > .a11y-widget details {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+.site-header .header-inner > .a11y-widget summary {
+  display: grid !important;
+  place-items: center !important;
+  box-sizing: border-box !important;
+  width: 42px !important;
+  min-width: 42px !important;
+  max-width: 42px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid #d6b875 !important;
+  border-radius: 50% !important;
+  background: #142f49 !important;
+  color: #f1d49a !important;
+  box-shadow: 0 5px 14px rgba(12, 31, 49, .16) !important;
+  cursor: pointer !important;
+}
+.site-header .header-inner > .a11y-widget summary:hover {
+  transform: translateY(-1px) !important;
+  border-color: #e9cb8d !important;
+  background: #1c405d !important;
+}
+.site-header .header-inner > .a11y-widget .a11y-widget-icon {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 28px !important;
+  width: 28px !important;
+  min-width: 28px !important;
+  height: 28px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  color: currentColor !important;
+}
+.site-header .header-inner > .a11y-widget .a11y-widget-icon svg {
+  width: 21px !important;
+  height: 21px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+}
+.site-header .header-inner > .a11y-widget .a11y-widget-label {
+  display: none !important;
+}
+.site-header .header-inner > .a11y-widget .a11y-panel-content {
+  position: absolute !important;
+  top: calc(100% + 10px) !important;
+  right: 0 !important;
+  bottom: auto !important;
+  left: auto !important;
+  z-index: 1500 !important;
+  box-sizing: border-box !important;
+  width: min(320px, calc(100vw - 24px)) !important;
+  max-height: min(70vh, 560px) !important;
+  overflow-y: auto !important;
+}
+@media (max-width: 760px) {
+  .site-header .header-inner > .a11y-widget {
+    flex-basis: 38px !important;
+    width: 38px !important;
+    height: 38px !important;
+    margin-inline: 0 !important;
+  }
+  .site-header .header-inner > .a11y-widget summary {
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+  }
+}
+
