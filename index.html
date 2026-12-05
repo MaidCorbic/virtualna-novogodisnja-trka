@@ -826,6 +826,32 @@
           </div>
           
         </section>
+
+        <section class="activity-feed-section" id="activity-feed" data-state="loading" aria-labelledby="activity-feed-title">
+          <div class="activity-feed-heading">
+            <div>
+              <div class="activity-feed-eyebrow"><span class="activity-feed-live" aria-hidden="true"></span> COMMUNITY PULSE · LIVE</div>
+              <h3 id="activity-feed-title">Najnovije aktivnosti zajednice</h3>
+              <p>Svaki kilometar je dio zajedničke priče. Ovdje se prikazuju najnovije aktivnosti koje je organizator pregledao i potvrdio.</p>
+            </div>
+            <button class="activity-feed-refresh" type="button" data-feed-refresh aria-label="Osvježi aktivnosti"><span aria-hidden="true">↻</span> Osvježi</button>
+          </div>
+          <div class="activity-feed-toolbar">
+            <div class="activity-feed-filters" role="group" aria-label="Filtriraj aktivnosti">
+              <button class="activity-feed-filter is-active" type="button" data-feed-filter="all" aria-pressed="true">Sve aktivnosti</button>
+              <button class="activity-feed-filter" type="button" data-feed-filter="running" aria-pressed="false">Trčanje</button>
+              <button class="activity-feed-filter" type="button" data-feed-filter="walking" aria-pressed="false">Hodanje</button>
+              <button class="activity-feed-filter" type="button" data-feed-filter="hiking" aria-pressed="false">Planinarenje</button>
+              <button class="activity-feed-filter" type="button" data-feed-filter="cycling" aria-pressed="false">Biciklizam</button>
+              <button class="activity-feed-filter" type="button" data-feed-filter="swimming" aria-pressed="false">Plivanje</button>
+            </div>
+            <span class="activity-feed-status" data-feed-status role="status" aria-live="polite">Učitavanje…</span>
+          </div>
+          <div class="activity-feed-list" data-feed-list aria-live="polite">
+            <p class="activity-feed-empty">Učitavamo potvrđene aktivnosti…</p>
+          </div>
+          <p class="activity-feed-foot"><span aria-hidden="true">✓</span> Prikazuju se isključivo odobrene aktivnosti. Ime učesnika vidljivo je samo uz njegovu saglasnost.</p>
+        </section>
         
       </div>
     </section>
@@ -1339,6 +1365,7 @@
       { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261205-07"] },
       { selector: "#dostava-aktivnosti", sources: ["./activity-submit.js?v=20261205-41"] },
       { selector: "#rezultati", sources: ["./event-extras.js?v=20261205-01"] },
+      { selector: "#activity-feed", sources: ["./activity-feed.js?v=20261205-01"] },
       { selector: "[data-community-goal]", sources: ["./community-goal.js?v=20261203-04"] },
       { selector: "#volonteri", sources: ["./community-features.js?v=20261203-03"] },
       { selector: "#zid-finishera", sources: ["./public-community.js?v=20261205-01"] }
