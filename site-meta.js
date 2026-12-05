@@ -222,21 +222,39 @@
   };
 
   let weatherTimer = null;
+  let liveConditionsStarted = false;
   const startWeatherRefresh = () => {
     if (!weatherTimer && !document.hidden) weatherTimer = window.setInterval(loadWeather, 15 * 60 * 1000);
   };
+  const startLiveConditions = () => {
+    if (liveConditionsStarted || document.hidden) return;
+    liveConditionsStarted = true;
+    loadWeather();
+    loadAirQuality();
+    startWeatherRefresh();
+  };
+
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       if (weatherTimer) window.clearInterval(weatherTimer);
       weatherTimer = null;
-    } else {
+    } else if (liveConditionsStarted) {
       loadWeather();
       loadAirQuality();
       startWeatherRefresh();
+    } else {
+      startLiveConditions();
     }
   });
-  loadWeather();
-  loadAirQuality();
-  startWeatherRefresh();
-  window.addEventListener("race-language-change", loadAirQuality);
+
+  // Clock and event phase render immediately; external weather feeds wait for
+  // idle time so they do not compete with the first screen's critical assets.
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(startLiveConditions, { timeout: 1800 });
+  } else {
+    window.setTimeout(startLiveConditions, 450);
+  }
+  window.addEventListener("race-language-change", () => {
+    if (liveConditionsStarted) loadAirQuality();
+  });
 })();
