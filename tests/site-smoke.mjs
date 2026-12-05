@@ -47,7 +47,7 @@ async function inspectPublicThemeSwitching(page,label) {
         ".site-header .brand-copy strong",".hero-copy h1",".hero-event-card h2",".hero-event-card p",
         ".quick-facts .fact-item strong",".quick-facts .fact-item small",".section-heading h2",".step-card h3",
         ".step-card p",".activity-tile-premium strong",".activity-tile-premium small",".registration-card-heading h2",
-        ".registration-cta-copy h2",".registration-cta-copy > p",".registration-cta-benefits li",".registration-cta-recognition",
+        ".registration-cta-copy h2",".registration-cta-copy .section-kicker",".registration-cta-copy > p",".registration-cta-benefits li",".registration-cta-recognition",".finisher-award-label","#organizator .section-kicker",
         ".finisher-award-copy h3",".finisher-award-copy p","#organizator .organizer-copy h2","#organizator .organizer-copy > p","#organizator .organizer-points li",
         ".registration-field > span",".leaderboard-heading h3",".faq-item summary",".contact-copy h2"
       ];
