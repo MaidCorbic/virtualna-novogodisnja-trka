@@ -116,14 +116,6 @@
   font-size: 11px !important;
   line-height: 1.55 !important;
 }
-.challenge-glow-card .challenge-card-facts { gap: 10px !important; margin-top: 12px !important; }
-.challenge-glow-card .challenge-fact {
-  min-width: 0;
-  padding: 11px 13px !important;
-  border: 1px solid rgba(208, 220, 231, .2) !important;
-  border-radius: 12px !important;
-  background: rgba(10, 27, 43, .58) !important;
-}
 @media (max-width: 760px) {
   .site-header .brand-logo { width: 62px !important; max-height: 62px; }
   .site-header .brand { gap: 8px !important; }
@@ -2152,16 +2144,6 @@ input, textarea, select, option,
   margin-top: 12px !important;
   border-radius: 15px !important;
 }
-.challenge-glow-card .challenge-card-facts {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 10px !important;
-  margin-top: 12px !important;
-}
-.challenge-glow-card .challenge-fact {
-  border-radius: 13px !important;
-  padding: 12px 14px !important;
-}
 @media (max-width: 760px) {
   .hero-event-card.challenge-glow-card {
     padding: 17px !important;
@@ -2175,9 +2157,6 @@ input, textarea, select, option,
   }
   .challenge-glow-card .challenge-date {
     font-size: clamp(18px, 5.1vw, 22px) !important;
-  }
-  .challenge-glow-card .challenge-card-facts {
-    gap: 8px !important;
   }
 }
 
