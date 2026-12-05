@@ -89,15 +89,27 @@ async function inspectPublicThemeSwitching(page,label) {
           try{collect(sheet.cssRules)}catch{}
         }
       }
+      const inlineStyleElement=document.getElementById("dark-registration-form-contrast");
+      const inlineStyleRules=[];
+      try{
+        for(const rule of inlineStyleElement?.sheet?.cssRules||[]){
+          inlineStyleRules.push(rule.cssText);
+          if(rule.cssRules)for(const nested of rule.cssRules)inlineStyleRules.push(nested.cssText);
+        }
+      }catch(error){inlineStyleRules.push("CSSOM_ERROR "+String(error));}
       const formStyleDebug={
         found:Boolean(probe),
         parentForm:probe?.form?.id||null,
+        fieldClass:probe?.parentElement?.className||null,
         matchesDarkSelector:probe?.matches('html[data-theme="dark"][data-palette="dark"] #registracijski-obrazac #registration-form input[name="full_name"]')||false,
+        matchesFieldSelector:probe?.matches('html[data-theme="dark"][data-palette="dark"] #registracijski-obrazac .registration-field input')||false,
         viewportWidth:window.innerWidth,
         min701:matchMedia("(min-width:701px)").matches,
         panelSubtle:getComputedStyle(document.documentElement).getPropertyValue("--panel-subtle").trim(),
-        inlineThemeStyle:Boolean(document.getElementById("dark-registration-form-contrast")),
-        matchedBackgroundRules
+        inlineThemeStyle:Boolean(inlineStyleElement),
+        inlineStyleSheetRules:inlineStyleRules,
+        matchedBackgroundRules,
+        sheets:[...document.styleSheets].map(sheet=>({href:sheet.href||"inline",disabled:sheet.disabled,accessible:(()=>{try{return sheet.cssRules.length}catch{return false}})()}))
       };
       const socials=[...document.querySelectorAll(".site-header .mobile-header-social a")].map(el=>{
         const s=getComputedStyle(el),svg=el.querySelector("svg"),r=el.getBoundingClientRect();
