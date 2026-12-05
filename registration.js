@@ -15,6 +15,8 @@ if (form) {
     const registrationOpen = !settings.maintenance_mode &&
       isDateWithinRange(today, settings.registration_start_date, settings.registration_end_date);
     fieldset.disabled = !registrationOpen;
+    form.dataset.eventSettingsLoaded = "true";
+    form.dataset.registrationOpen = String(registrationOpen);
     status.textContent = registrationOpen
       ? ""
       : settings.maintenance_mode
@@ -22,6 +24,8 @@ if (form) {
         : t("Registracija trenutno nije otvorena prema objavljenim rokovima.");
   }).catch((error) => {
     fieldset.disabled = true;
+    form.dataset.eventSettingsLoaded = "true";
+    form.dataset.registrationOpen = "false";
     status.textContent = t("Rokove registracije trenutno nije moguće provjeriti. Pokušaj kasnije.");
     console.warn("Registration form remains closed because event settings could not be loaded.", error);
   });
