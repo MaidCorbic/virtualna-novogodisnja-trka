@@ -263,15 +263,21 @@ Deno.serve(async (req: Request) => {
     }
 
     if (action === "disconnect") {
-      const connection = await accessToken(admin, participant.participant_id);
-      if (!connection) return json(200, { success: true, message: "Strava račun nije bio povezan." });
-      await fetch("https://www.strava.com/oauth/deauthorize", {
-        method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({ access_token: connection.token })
-      }).catch(() => null);
+      let connection: { token: string; athleteId: number } | null = null;
+      try { connection = await accessToken(admin, participant.participant_id); } catch {
+        console.warn("Strava token refresh during disconnect failed; local credentials will still be deleted.");
+      }
+      if (connection) {
+        const basic = btoa(clientId + ":" + clientSecret);
+        await fetch("https://www.strava.com/oauth/revoke", {
+          method: "POST",
+          headers: { "Authorization": "Basic " + basic, "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({ token: connection.token, token_type_hint: "access_token" })
+        }).catch(() => null);
+      }
       const { error } = await db.from("strava_connections").delete().eq("participant_id", participant.participant_id);
       if (error) throw new Error("Strava connection could not be removed");
-      return json(200, { success: true, message: "Strava račun je odspojen." });
+      return json(200, { success: true, message: "Strava račun je odspojen, a pohranjeni token je uklonjen." });
     }
 
     return json(400, { error: "Nepoznata Strava radnja." });
