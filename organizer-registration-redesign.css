@@ -1346,3 +1346,169 @@ html[data-palette="dark"] #zona-za-ucesnike .participant-zone-heading .section-k
   }
 }
 
+
+
+/* Keep footer visibility deterministic even when older mobile animation rules exist. */
+.site-header.site-header.is-footer-visible {
+  transform: translate3d(0, -110%, 0) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Desktop: remove the pill background, retaining the small gold accessibility circle. */
+@media (min-width: 761px) {
+  body > .a11y-widget {
+    position: fixed !important;
+    top: auto !important;
+    right: max(12px, calc((100vw - 1440px) / 2)) !important;
+    bottom: 96px !important;
+    left: auto !important;
+  }
+  body > .a11y-widget details > summary {
+    display: grid !important;
+    place-items: center !important;
+    width: 48px !important;
+    min-width: 48px !important;
+    max-width: 48px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    color: #0b1930 !important;
+    box-shadow: none !important;
+  }
+  body > .a11y-widget .a11y-widget-icon {
+    display: grid !important;
+    place-items: center !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    height: 38px !important;
+    flex: 0 0 38px !important;
+    border: 1px solid rgba(177,132,57,.42) !important;
+    border-radius: 50% !important;
+    background: linear-gradient(145deg,#f5dfad 0%,#e7c477 100%) !important;
+    color: #102744 !important;
+    box-shadow: 0 3px 10px rgba(93,67,27,.14), inset 0 1px rgba(255,255,255,.72) !important;
+  }
+}
+
+/* On phones the only visible trigger is the matching gold circle beside Instagram.
+   The real settings panel remains a single shared panel and opens below the header. */
+.site-header .mobile-header-social .mobile-header-accessibility {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 35px !important;
+  width: 35px !important;
+  min-width: 35px !important;
+  max-width: 35px !important;
+  height: 35px !important;
+  min-height: 35px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid rgba(177,132,57,.58) !important;
+  border-radius: 50% !important;
+  background: linear-gradient(145deg,#f5dfad 0%,#e7c477 100%) !important;
+  color: #102744 !important;
+  box-shadow: 0 3px 10px rgba(93,67,27,.14), inset 0 1px rgba(255,255,255,.72) !important;
+  cursor: pointer !important;
+}
+.site-header .mobile-header-social .mobile-header-accessibility svg {
+  display: block !important;
+  width: 21px !important;
+  height: 21px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.9 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+.site-header .mobile-header-social .mobile-header-accessibility:focus-visible {
+  outline: 3px solid #315f83 !important;
+  outline-offset: 3px !important;
+}
+@media (min-width: 761px) {
+  .site-header .mobile-header-accessibility { display: none !important; }
+}
+@media (max-width: 760px) {
+  body > .a11y-widget {
+    position: fixed !important;
+    top: 0 !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    pointer-events: none !important;
+  }
+  body > .a11y-widget details {
+    position: static !important;
+    width: 0 !important;
+    height: 0 !important;
+    pointer-events: none !important;
+  }
+  body > .a11y-widget details > summary {
+    display: none !important;
+  }
+  body > .a11y-widget details[open] .a11y-panel-content {
+    position: fixed !important;
+    top: calc(70px + env(safe-area-inset-top,0px)) !important;
+    right: 12px !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: min(330px,calc(100vw - 24px)) !important;
+    max-height: min(70dvh,560px) !important;
+    overflow-y: auto !important;
+    z-index: 1605 !important;
+    pointer-events: auto !important;
+  }
+}
+
+/* Mobile radio: a dedicated drag handle and a viewport-bounded saved position. */
+@media (max-width: 760px) {
+  .race-radio__drag-handle {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    display: grid !important;
+    place-items: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid rgba(255,255,255,.25) !important;
+    cursor: grab !important;
+    touch-action: none !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+  }
+  .race-radio__drag-handle:active { cursor: grabbing !important; }
+  .race-radio.is-user-positioned {
+    left: var(--race-radio-left) !important;
+    top: var(--race-radio-top) !important;
+    right: auto !important;
+    bottom: auto !important;
+  }
+  .race-radio.is-user-positioned[data-minimized="true"] {
+    left: var(--race-radio-left) !important;
+    top: var(--race-radio-top) !important;
+    right: auto !important;
+    bottom: auto !important;
+  }
+  .race-radio__restore {
+    touch-action: none !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    cursor: grab !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .race-radio__drag-handle { transition: none !important; }
+}
