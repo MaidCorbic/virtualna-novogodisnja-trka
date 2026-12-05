@@ -1701,8 +1701,16 @@ input[type="checkbox"] {
   }
   .aurora-sky-layer,
   .snow-layer {
-    contain: strict;
+    display: none !important;
     pointer-events: none;
+  }
+  .hero-carousel-slide {
+    transition: none !important;
+    animation: none !important;
+  }
+  .hero-carousel-slide img {
+    transform: none !important;
+    filter: none !important;
   }
 }
 @media (prefers-reduced-motion: reduce) {
