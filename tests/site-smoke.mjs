@@ -30,7 +30,7 @@ async function inspectPublicThemeSwitching(page,label) {
     await toggle.click();
     await page.waitForFunction(theme=>document.documentElement.getAttribute("data-theme")===theme,expected);
     const audit=await page.evaluate(()=>{
-      const parse=value=>{const parts=String(value||"").match(/[\\d.]+/g);return parts&&parts.length>=3?[+parts[0],+parts[1],+parts[2],parts.length>3?+parts[3]:1]:null;};
+      const parse=value=>{const parts=String(value||"").match(/[\d.]+/g);return parts&&parts.length>=3?[+parts[0],+parts[1],+parts[2],parts.length>3?+parts[3]:1]:null;};
       const composite=(front,back)=>front?[0,1,2].map(i=>front[i]*front[3]+back[i]*(1-front[3])).concat(1):back;
       const lum=c=>{const a=c.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*a[0]+.7152*a[1]+.0722*a[2];};
       const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
@@ -114,7 +114,7 @@ async function inspectAdminThemeSwitching(page,label) {
     await toggle.click();
     await page.waitForFunction(theme=>document.documentElement.getAttribute("data-admin-theme")===theme,expected);
     const audit=await page.evaluate(()=>{
-      const parse=v=>{const m=String(v||"").match(/[\\d.]+/g);return m&&m.length>=3?[+m[0],+m[1],+m[2]]:null;};
+      const parse=v=>{const m=String(v||"").match(/[\d.]+/g);return m&&m.length>=3?[+m[0],+m[1],+m[2]]:null;};
       const lum=c=>{const x=c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*x[0]+.7152*x[1]+.0722*x[2];};
       const contrast=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
       const get=selector=>{const el=document.querySelector(selector);if(!el)return null;const s=getComputedStyle(el),fg=parse(s.color),bg=parse(s.backgroundColor),r=el.getBoundingClientRect();return{color:s.color,background:s.backgroundColor,contrast:fg&&bg?+contrast(fg,bg).toFixed(2):null,left:r.left,right:r.right};};
@@ -127,7 +127,7 @@ async function inspectAdminThemeSwitching(page,label) {
       const item=audit[key];if(item?.contrast!==null)assert.ok(item.contrast>=4.5,label+": admin "+key+" contrast too low: "+JSON.stringify(item));
     }
     assert.ok(audit.scrollWidth<=audit.viewport+1,label+": admin theme switch adds no horizontal overflow: "+JSON.stringify(audit));
-    if(expected==="dark"&&(label==="admin-mobile-390"||label==="admin-desktop-1440"))await page.screenshot({path:label+"-dark.png",fullPage:false});
+    if(expected==="dark"&&(label==="admin-mobile-390"||label==="admin-desktop-1440"))await page.screenshot({path:"artifacts/"+label+"-dark.png",fullPage:false});
     console.log("ADMIN_THEME_AUDIT "+label+" "+expected+" "+JSON.stringify(audit));
   }
   assert.equal(await page.evaluate(()=>localStorage.getItem("race-admin-theme")),"light",label+": admin theme preference persists");
@@ -137,7 +137,7 @@ async function inspectAdminDashboardTheme(page,label) {
   await page.locator("#admin-theme-toggle").click();
   await page.waitForFunction(()=>document.documentElement.getAttribute("data-admin-theme")==="dark");
   const audit=await page.evaluate(()=>{
-    const parse=v=>{const m=String(v||"").match(/[\\d.]+/g);return m&&m.length>=3?[+m[0],+m[1],+m[2]]:null;};
+    const parse=v=>{const m=String(v||"").match(/[\d.]+/g);return m&&m.length>=3?[+m[0],+m[1],+m[2]]:null;};
     const lum=c=>{const x=c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*x[0]+.7152*x[1]+.0722*x[2];};
     const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
     const get=selector=>{const el=document.querySelector(selector);if(!el)return null;const s=getComputedStyle(el),fg=parse(s.color),bg=parse(s.backgroundColor);return{color:s.color,background:s.backgroundColor,contrast:fg&&bg?+ratio(fg,bg).toFixed(2):null};};
