@@ -2055,11 +2055,6 @@ html[data-theme="dark"] .a11y-widget .a11y-widget-icon {
    preferences. The user explicitly expects this decorative header animation to run
    while the page is idle, during scrolling and when the footer enters the viewport. */
 @media(max-width:760px) {
-  .site-header.is-footer-visible {
-    transform:none!important;
-    visibility:visible!important;
-    pointer-events:auto!important;
-  }
   .site-header .santa-walker {
     animation:santa-route 11s ease-in-out infinite!important;
     animation-play-state:running!important;
