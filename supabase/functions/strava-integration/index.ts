@@ -85,7 +85,7 @@ async function exchangeToken(body: Record<string, string>) {
   return payload;
 }
 async function accessToken(admin: ReturnType<typeof getAdmin>, participantId: string) {
-  const db = admin.schema("private");
+  const db = admin;
   const { data: connection, error } = await db.from("strava_connections").select("*").eq("participant_id", participantId).maybeSingle();
   if (error) throw new Error("Strava connection could not be loaded");
   if (!connection) return null;
@@ -128,7 +128,7 @@ Deno.serve(async (req: Request) => {
     if (!code || !/^[a-f0-9]{64}$/.test(state)) return callbackRedirect("strava_error");
     try {
       const admin = getAdmin();
-      const db = admin.schema("private");
+      const db = admin;
       const stateHash = await sha256(state);
       const { data: stateRow, error: stateError } = await db.from("strava_oauth_states")
         .update({ consumed_at: new Date().toISOString() }).eq("state_hash", stateHash)
@@ -176,7 +176,7 @@ Deno.serve(async (req: Request) => {
     if (!clientId || !clientSecret || !Deno.env.get("STRAVA_TOKEN_ENCRYPTION_KEY")) {
       return json(503, { error: "Strava integracija još nije konfigurirana. Organizator treba postaviti Strava API ključeve u Supabase." });
     }
-    const db = admin.schema("private");
+    const db = admin;
 
     if (action === "connect") {
       const state = [...crypto.getRandomValues(new Uint8Array(32))].map(x => x.toString(16).padStart(2, "0")).join("");
