@@ -181,14 +181,3 @@ html[data-theme="dark"] #registracijski-obrazac .registration-fields-simple .reg
   #dostava-aktivnosti .activity-submit-form input[type="file"] { font-size: 12px !important; }
 }
 
-
-/* Strava activity submission */
-.activity-strava-panel{display:grid;gap:14px;padding:18px;border:1px solid rgba(252,76,2,.28);border-radius:16px;background:rgba(252,76,2,.045);margin:14px 0}
-.activity-strava-panel[hidden]{display:none}
-.activity-strava-copy strong{display:block;color:var(--text,#172b43);font-weight:800}
-.activity-strava-copy p{margin:6px 0 0;color:var(--muted,#607087);line-height:1.55}
-.activity-strava-actions{display:flex;flex-wrap:wrap;gap:10px}
-.button-strava{background:#fc4c02!important;border-color:#fc4c02!important;color:#fff!important}
-.activity-strava-message{margin:0;font-size:.92rem;font-weight:650;color:var(--text,#172b43)}
-.activity-strava-panel select{width:100%;min-height:48px}
-@media(max-width:760px){.activity-strava-panel{padding:14px}.activity-strava-actions{display:grid;grid-template-columns:1fr}.activity-strava-actions button{width:100%;min-height:48px}}
