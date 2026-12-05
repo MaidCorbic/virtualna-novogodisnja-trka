@@ -5,7 +5,7 @@
 - `supabase-config.js` is the single source of truth for the public Supabase URL and publishable key. It contains no privileged credentials.
 - `supabase-client.js` creates one shared `supabase-js` client and exports it for page modules. Keep every internal import exactly `./supabase-client.js`; do not append cache-busting query strings to module imports, because the query string changes the module identity and can create multiple Auth clients.
 - `public-data.js` owns public event statistics, country statistics, and the consent-safe participant directory. It is loaded when the statistics area approaches the viewport, independently from client initialization.
-- `event-config.js` reads the narrowly scoped `get_public_event_settings` RPC and caches the validated result briefly. Public labels and participant forms use the same schedule.
+- `event-config.js` reads only explicitly granted event configuration columns through an RLS-protected query and caches the validated result briefly. Public labels and participant forms use the same schedule.
 
 ## Page entry points and lazy modules
 
