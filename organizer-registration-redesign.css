@@ -1,0 +1,761 @@
+/* Dedicated redesign for the organiser feature and the registration experience.
+   This file is loaded after the legacy bundles; the old section-specific rules
+   have been removed from those bundles. */
+
+/* The six-step journey ends cleanly before the organiser feature. */
+#ucesce.steps-section {
+  position: relative !important;
+  z-index: 0 !important;
+  isolation: isolate !important;
+  margin-block-end: 0 !important;
+  padding-block-end: clamp(48px, 5.5vw, 74px) !important;
+  overflow: hidden !important;
+}
+#ucesce > .wrap {
+  position: relative !important;
+  z-index: 1 !important;
+}
+#organizator.organizer-section {
+  position: relative !important;
+  z-index: 1 !important;
+  isolation: isolate !important;
+  display: block !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  clear: both !important;
+  margin: 0 !important;
+  padding: clamp(30px, 5.8vw, 76px) 0 !important;
+  overflow: visible !important;
+  background: #f1f4f7 !important;
+  scroll-margin-top: 104px !important;
+}
+#organizator::before,
+#organizator::after {
+  content: none !important;
+  display: none !important;
+}
+#organizator > .organizer-layout {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr) !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  width: min(1120px, calc(100% - 48px)) !important;
+  max-width: 1120px !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(191, 164, 112, .42) !important;
+  border-radius: 28px !important;
+  background: linear-gradient(132deg, #10283e 0%, #17364f 55%, #10283e 100%) !important;
+  box-shadow: 0 24px 64px rgba(14, 35, 54, .18), inset 0 1px rgba(255,255,255,.07) !important;
+}
+#organizator .organizer-photo-wrap {
+  position: relative !important;
+  display: block !important;
+  min-width: 0 !important;
+  min-height: 500px !important;
+  overflow: hidden !important;
+  background: #1a344a !important;
+}
+#organizator .organizer-photo-wrap::after {
+  position: absolute;
+  inset: 42% 0 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(7, 20, 33, .16) 28%, rgba(7, 20, 33, .88) 100%);
+}
+#organizator .organizer-photo-wrap img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 500px !important;
+  max-width: none !important;
+  aspect-ratio: auto !important;
+  object-fit: cover !important;
+  object-position: center 26% !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #1a344a !important;
+  box-shadow: none !important;
+  filter: saturate(.88) contrast(1.02) !important;
+}
+#organizator .organizer-photo-caption {
+  position: absolute;
+  z-index: 2;
+  right: 24px;
+  bottom: 24px;
+  left: 24px;
+  display: grid;
+  gap: 4px;
+  padding: 15px 17px;
+  border: 1px solid rgba(232, 210, 170, .32);
+  border-radius: 13px;
+  background: rgba(8, 24, 39, .72);
+  color: #f6f2e9;
+  text-align: left;
+  backdrop-filter: blur(10px);
+}
+#organizator .organizer-photo-caption span {
+  color: #e1c48b;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .18em;
+}
+#organizator .organizer-photo-caption strong {
+  color: #fff;
+  font-family: "Sora", "Inter", sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+#organizator .organizer-photo-caption small {
+  color: #c2d0dc;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .04em;
+}
+#organizator .organizer-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  padding: clamp(30px, 4.2vw, 58px) !important;
+  color: #edf3f8 !important;
+  text-align: left !important;
+}
+#organizator .organizer-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin: 0 0 20px;
+}
+#organizator .organizer-copy .section-kicker {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 28px !important;
+  margin: 0 !important;
+  padding: 7px 11px !important;
+  border: 1px solid rgba(224, 194, 133, .34) !important;
+  border-radius: 999px !important;
+  background: rgba(222, 191, 128, .10) !important;
+  color: #e5c98f !important;
+  font-size: 9px !important;
+  font-weight: 900 !important;
+  letter-spacing: .15em !important;
+  line-height: 1.2 !important;
+}
+#organizator .organizer-edition {
+  color: #92a9bc;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .11em;
+  line-height: 1.4;
+}
+#organizator .organizer-copy h2 {
+  max-width: 15ch;
+  margin: 0 0 18px !important;
+  color: #f6f4ed !important;
+  font-family: "Sora", "Inter", sans-serif !important;
+  font-size: clamp(30px, 3.35vw, 45px) !important;
+  font-weight: 850 !important;
+  letter-spacing: -.047em !important;
+  line-height: 1.1 !important;
+  text-wrap: balance;
+}
+#organizator .organizer-copy h2 em {
+  color: #e4c58a !important;
+  font-style: normal !important;
+}
+#organizator .organizer-copy > p {
+  max-width: 60ch;
+  margin: 0 !important;
+  color: #c5d2de !important;
+  font-size: 14px !important;
+  font-weight: 450;
+  line-height: 1.85 !important;
+}
+#organizator .organizer-points {
+  display: grid !important;
+  gap: 0 !important;
+  margin: 24px 0 22px !important;
+  padding: 0 !important;
+  border-top: 1px solid rgba(207, 222, 234, .16);
+  border-bottom: 1px solid rgba(207, 222, 234, .16);
+  list-style: none !important;
+  counter-reset: organiser-proof;
+}
+#organizator .organizer-points li {
+  position: relative !important;
+  min-width: 0 !important;
+  padding: 13px 0 13px 34px !important;
+  border-bottom: 1px solid rgba(207, 222, 234, .12);
+  color: #e4ebf1 !important;
+  font-size: 12px !important;
+  font-weight: 720 !important;
+  line-height: 1.55 !important;
+  counter-increment: organiser-proof;
+}
+#organizator .organizer-points li:last-child { border-bottom: 0 !important; }
+#organizator .organizer-points li::before {
+  position: absolute !important;
+  top: 12px !important;
+  left: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 21px !important;
+  height: 21px !important;
+  border: 1px solid rgba(226, 196, 137, .38) !important;
+  border-radius: 7px !important;
+  background: rgba(226, 196, 137, .10) !important;
+  color: #e4c58a !important;
+  content: "0" counter(organiser-proof) !important;
+  font-size: 8px !important;
+  font-weight: 900 !important;
+}
+#organizator .organizer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+}
+#organizator .organizer-footer-note {
+  max-width: 27ch;
+  color: #96adbf;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.55;
+}
+#organizator .organizer-contact-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px;
+  min-height: 47px !important;
+  padding: 12px 17px !important;
+  border: 1px solid #e2c183 !important;
+  border-radius: 10px !important;
+  background: #e2c183 !important;
+  color: #172e43 !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  line-height: 1.2;
+  text-decoration: none !important;
+  box-shadow: 0 9px 22px rgba(0,0,0,.16) !important;
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease !important;
+}
+#organizator .organizer-contact-link > span { font-size: 16px; line-height: 1; }
+#organizator .organizer-contact-link:hover {
+  transform: translateY(-2px);
+  background: #f0d69e !important;
+  box-shadow: 0 13px 26px rgba(0,0,0,.2) !important;
+}
+
+/* Registration: a clear conversion panel paired with the actual working form. */
+#prijava.registration-cta-section {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: clamp(38px, 5.8vw, 76px) 0 !important;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(194, 158, 99, .16), transparent 34%),
+    linear-gradient(180deg, #eaf0f5 0%, #f5f7f9 100%) !important;
+  scroll-margin-top: 104px !important;
+}
+#prijava::before,
+#prijava::after {
+  content: none !important;
+  display: none !important;
+}
+#prijava .registration-cta-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) !important;
+  align-items: stretch !important;
+  gap: clamp(15px, 2.2vw, 24px) !important;
+  width: min(1120px, calc(100% - 48px)) !important;
+  max-width: 1120px !important;
+  margin: 0 auto !important;
+}
+#prijava .registration-cta-copy {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: clamp(27px, 3.4vw, 42px) !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(187, 158, 108, .45) !important;
+  border-radius: 24px !important;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(219, 188, 128, .18), transparent 34%),
+    linear-gradient(145deg, #132e47 0%, #173b56 57%, #102a42 100%) !important;
+  color: #f4f6f7 !important;
+  box-shadow: 0 20px 48px rgba(17, 43, 65, .16), inset 0 1px rgba(255,255,255,.06) !important;
+}
+#prijava .registration-cta-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px 14px;
+  width: 100%;
+  margin-bottom: 23px;
+}
+#prijava .registration-cta-copy .section-kicker {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 28px !important;
+  margin: 0 !important;
+  padding: 7px 11px !important;
+  border: 1px solid rgba(224, 194, 133, .34) !important;
+  border-radius: 999px !important;
+  background: rgba(222, 191, 128, .10) !important;
+  color: #e5c98f !important;
+  font-size: 9px !important;
+  font-weight: 900 !important;
+  letter-spacing: .14em !important;
+  line-height: 1.2 !important;
+}
+#prijava .registration-cta-season {
+  color: #9eb3c5;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+#prijava .registration-cta-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 0 18px;
+  padding: 8px 13px 8px 10px;
+  border: 1px solid rgba(226, 196, 137, .32);
+  border-radius: 12px;
+  background: rgba(4, 19, 33, .22);
+}
+#prijava .registration-cta-price strong {
+  color: #f1d49a;
+  font-family: "Sora", "Inter", sans-serif;
+  font-size: 31px;
+  font-weight: 900;
+  letter-spacing: -.055em;
+  line-height: 1;
+}
+#prijava .registration-cta-price strong small {
+  font-size: 12px;
+  letter-spacing: .03em;
+}
+#prijava .registration-cta-price > span {
+  color: #b5c5d2;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+#prijava .registration-cta-copy h2 {
+  max-width: 16ch;
+  margin: 0 0 16px !important;
+  color: #f5f5ef !important;
+  font-family: "Sora", "Inter", sans-serif !important;
+  font-size: clamp(28px, 3vw, 39px) !important;
+  font-weight: 850 !important;
+  letter-spacing: -.045em !important;
+  line-height: 1.11 !important;
+  text-wrap: balance;
+}
+#prijava .registration-cta-copy h2 em {
+  color: #e4c58a !important;
+  font-style: normal !important;
+}
+#prijava .registration-cta-copy > p {
+  max-width: 54ch;
+  margin: 0 !important;
+  color: #c4d2de !important;
+  font-size: 13px !important;
+  font-weight: 450;
+  line-height: 1.8 !important;
+}
+#prijava .registration-cta-benefits {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  margin: 20px 0 16px !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+#prijava .registration-cta-benefits li {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  min-height: 58px !important;
+  padding: 9px 8px !important;
+  border: 1px solid rgba(213, 224, 234, .2) !important;
+  border-radius: 11px !important;
+  background: rgba(246, 249, 252, .07) !important;
+  color: #edf3f7 !important;
+  font-size: 10px !important;
+  font-weight: 850 !important;
+  line-height: 1.4 !important;
+  text-align: center !important;
+}
+#prijava .registration-cta-copy .registration-cta-recognition {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 13px 15px !important;
+  border-left: 3px solid #e1c084 !important;
+  border-radius: 0 10px 10px 0 !important;
+  background: rgba(5, 20, 34, .28) !important;
+  color: #e3d7bc !important;
+  font-size: 11px !important;
+  font-weight: 650 !important;
+  line-height: 1.7 !important;
+}
+#prijava .registration-cta-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 46px;
+  margin-top: 18px;
+  padding: 11px 17px;
+  border: 1px solid #e2c183;
+  border-radius: 10px;
+  background: #e2c183;
+  color: #172e43;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform .18s ease, background .18s ease;
+}
+#prijava .registration-cta-link:hover {
+  transform: translateY(-2px);
+  background: #f0d69e;
+}
+#prijava .registration-cta-link > span { font-size: 15px; line-height: 1; }
+
+#prijava .registration-card {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: clamp(24px, 3vw, 38px) !important;
+  border: 1px solid #d6e0e9 !important;
+  border-radius: 24px !important;
+  background: linear-gradient(145deg, #fff 0%, #f8fafc 100%) !important;
+  color: #17344e !important;
+  box-shadow: 0 20px 48px rgba(17, 43, 65, .10) !important;
+}
+#prijava .registration-card-heading {
+  margin: 0 0 24px !important;
+  padding: 0 0 20px !important;
+  border-bottom: 1px solid #e4eaf0;
+}
+#prijava .registration-card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px 12px;
+  margin-bottom: 12px;
+}
+#prijava .registration-card-heading .section-kicker {
+  display: inline-flex !important;
+  min-height: 26px !important;
+  margin: 0 !important;
+  padding: 6px 9px !important;
+  border-radius: 999px !important;
+  background: #f5ead4 !important;
+  color: #7e5d2c !important;
+  font-size: 9px !important;
+  font-weight: 900 !important;
+  letter-spacing: .12em !important;
+}
+#prijava .registration-card-online {
+  color: #6f8192;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .11em;
+}
+#prijava .registration-card-heading h2 {
+  margin: 0 0 9px !important;
+  color: #17344e !important;
+  font-family: "Sora", "Inter", sans-serif !important;
+  font-size: clamp(23px, 2.4vw, 31px) !important;
+  font-weight: 850 !important;
+  letter-spacing: -.035em !important;
+  line-height: 1.16 !important;
+}
+#prijava .registration-card-heading p {
+  max-width: 54ch;
+  margin: 0 !important;
+  color: #66798b !important;
+  font-size: 12px !important;
+  line-height: 1.7 !important;
+}
+#prijava .registration-card .registration-field > span {
+  color: #334d65;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .08em;
+}
+#prijava .registration-card .registration-check {
+  color: #53677a;
+  font-size: 11px;
+  line-height: 1.55;
+}
+#prijava .registration-card .registration-field input:not([type="checkbox"]):not([type="radio"]),
+#prijava .registration-card .registration-field select,
+#prijava .registration-card .registration-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 47px;
+  border: 1px solid #d5dfe8;
+  border-radius: 10px;
+  background: #fff;
+  color: #1a344b;
+  font: inherit;
+}
+#prijava .registration-card .registration-field input:focus,
+#prijava .registration-card .registration-field select:focus,
+#prijava .registration-card .registration-field textarea:focus {
+  border-color: #b89154;
+  outline: 3px solid rgba(184, 145, 84, .16);
+  outline-offset: 1px;
+}
+#prijava .registration-card .registration-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 7px;
+  border: 1px solid #173b58;
+  border-radius: 11px;
+  background: #173b58;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .06em;
+  box-shadow: 0 9px 22px rgba(18, 49, 74, .16);
+}
+#prijava .registration-card .registration-submit:hover {
+  background: #245271;
+}
+#prijava .registration-card .registration-form-status,
+#prijava .registration-card .registration-result {
+  overflow-wrap: anywhere;
+}
+html[data-theme="dark"] #organizator.organizer-section,
+html[data-palette="dark"] #organizator.organizer-section {
+  background: transparent !important;
+}
+html[data-theme="dark"] #prijava.registration-cta-section,
+html[data-palette="dark"] #prijava.registration-cta-section {
+  background: transparent !important;
+}
+html[data-theme="dark"] #prijava .registration-card,
+html[data-palette="dark"] #prijava .registration-card {
+  border-color: #34516b !important;
+  background: linear-gradient(145deg, #172e44 0%, #12263a 100%) !important;
+  color: #edf3f8 !important;
+  box-shadow: 0 20px 48px rgba(0,0,0,.24) !important;
+}
+html[data-theme="dark"] #prijava .registration-card-heading {
+  border-bottom-color: #30485e;
+}
+html[data-theme="dark"] #prijava .registration-card-heading .section-kicker,
+html[data-palette="dark"] #prijava .registration-card-heading .section-kicker {
+  background: rgba(222, 191, 128, .12) !important;
+  color: #e4c78f !important;
+}
+html[data-theme="dark"] #prijava .registration-card-online,
+html[data-palette="dark"] #prijava .registration-card-online {
+  color: #a9bdce;
+}
+html[data-theme="dark"] #prijava .registration-card-heading h2,
+html[data-palette="dark"] #prijava .registration-card-heading h2 {
+  color: #f2f6fa !important;
+}
+html[data-theme="dark"] #prijava .registration-card-heading p,
+html[data-palette="dark"] #prijava .registration-card-heading p,
+html[data-theme="dark"] #prijava .registration-card .registration-field > span,
+html[data-palette="dark"] #prijava .registration-card .registration-field > span,
+html[data-theme="dark"] #prijava .registration-card .registration-check,
+html[data-palette="dark"] #prijava .registration-card .registration-check {
+  color: #c3d1de !important;
+}
+html[data-theme="dark"] #prijava .registration-card .registration-field input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="dark"] #prijava .registration-card .registration-field select,
+html[data-theme="dark"] #prijava .registration-card .registration-field textarea,
+html[data-palette="dark"] #prijava .registration-card .registration-field input:not([type="checkbox"]):not([type="radio"]),
+html[data-palette="dark"] #prijava .registration-card .registration-field select,
+html[data-palette="dark"] #prijava .registration-card .registration-field textarea {
+  border-color: #3d5a73 !important;
+  background: #10263a !important;
+  color: #f1f7fc !important;
+}
+html[data-theme="dark"] #prijava .registration-card .registration-field input::placeholder,
+html[data-palette="dark"] #prijava .registration-card .registration-field input::placeholder {
+  color: #9fb3c4 !important;
+}
+html[data-theme="dark"] #prijava .registration-card .registration-submit,
+html[data-palette="dark"] #prijava .registration-card .registration-submit {
+  border-color: #e1c184 !important;
+  background: #e1c184 !important;
+  color: #142b40 !important;
+}
+html[data-theme="dark"] #prijava .registration-card .registration-submit:hover,
+html[data-palette="dark"] #prijava .registration-card .registration-submit:hover {
+  background: #f0d69e !important;
+}
+@media (max-width: 980px) {
+  #organizator > .organizer-layout {
+    grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr) !important;
+  }
+  #prijava .registration-cta-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: min(820px, calc(100% - 48px)) !important;
+  }
+}
+@media (max-width: 760px) {
+  #ucesce.steps-section {
+    padding-block: 48px 58px !important;
+  }
+  #ucesce .race-workflow-quicklinks {
+    display: none !important;
+    visibility: hidden !important;
+    margin: 0 !important;
+  }
+  #organizator.organizer-section {
+    padding: 25px 0 34px !important;
+  }
+  #organizator > .organizer-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: min(560px, calc(100% - 32px)) !important;
+    border-radius: 22px !important;
+  }
+  #organizator .organizer-photo-wrap {
+    height: clamp(230px, 67vw, 320px) !important;
+    min-height: 0 !important;
+  }
+  #organizator .organizer-photo-wrap img {
+    height: 100% !important;
+    min-height: 0 !important;
+    object-position: center 24% !important;
+  }
+  #organizator .organizer-photo-caption {
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
+    padding: 11px 13px;
+  }
+  #organizator .organizer-photo-caption strong { font-size: 16px; }
+  #organizator .organizer-copy {
+    padding: 25px 21px 24px !important;
+  }
+  #organizator .organizer-topline {
+    margin-bottom: 16px;
+  }
+  #organizator .organizer-copy h2 {
+    max-width: 18ch;
+    margin-bottom: 13px !important;
+    font-size: clamp(27px, 7.5vw, 35px) !important;
+  }
+  #organizator .organizer-copy > p {
+    font-size: 13px !important;
+    line-height: 1.72 !important;
+  }
+  #organizator .organizer-points {
+    margin: 19px 0 18px !important;
+  }
+  #organizator .organizer-points li {
+    padding: 11px 0 11px 32px !important;
+    font-size: 11px !important;
+  }
+  #organizator .organizer-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  #organizator .organizer-footer-note { max-width: none; }
+  #organizator .organizer-contact-link { width: 100% !important; }
+  #prijava.registration-cta-section {
+    padding: 28px 0 42px !important;
+  }
+  #prijava .registration-cta-layout {
+    width: min(560px, calc(100% - 32px)) !important;
+    gap: 13px !important;
+  }
+  #prijava .registration-cta-copy,
+  #prijava .registration-card {
+    padding: 23px 19px !important;
+    border-radius: 20px !important;
+  }
+  #prijava .registration-cta-topline {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 17px;
+  }
+  #prijava .registration-cta-price {
+    margin-bottom: 15px;
+  }
+  #prijava .registration-cta-copy h2 {
+    font-size: clamp(26px, 7vw, 33px) !important;
+  }
+  #prijava .registration-cta-copy > p {
+    font-size: 12px !important;
+  }
+  #prijava .registration-cta-benefits {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 7px !important;
+    margin: 16px 0 14px !important;
+  }
+  #prijava .registration-cta-benefits li {
+    justify-content: flex-start !important;
+    min-height: 42px !important;
+    padding: 9px 12px !important;
+    text-align: left !important;
+  }
+  #prijava .registration-cta-link { width: 100%; }
+  #prijava .registration-card-heading { margin-bottom: 19px !important; }
+  #prijava .registration-card-topline { align-items: flex-start; flex-direction: column; }
+  #prijava .registration-card .registration-check { align-items: flex-start; }
+  #prijava .registration-card .registration-field input:not([type="checkbox"]):not([type="radio"]),
+  #prijava .registration-card .registration-field select,
+  #prijava .registration-card .registration-field textarea {
+    font-size: 16px;
+  }
+}
+@media (max-width: 380px) {
+  #organizator .organizer-copy,
+  #prijava .registration-cta-copy,
+  #prijava .registration-card {
+    padding-right: 16px !important;
+    padding-left: 16px !important;
+  }
+  #organizator .organizer-topline { align-items: flex-start; flex-direction: column; }
+  #prijava .registration-card-topline { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #organizator .organizer-contact-link,
+  #organizator .organizer-contact-link:hover,
+  #prijava .registration-cta-link,
+  #prijava .registration-cta-link:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+}
