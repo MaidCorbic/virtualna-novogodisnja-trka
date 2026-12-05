@@ -107,6 +107,22 @@ async function inspect(label, contextOptions) {
     const menuToggle = page.locator(".menu-toggle");
     if (await menuToggle.isVisible() && await menuToggle.getAttribute("aria-expanded") !== "true") await menuToggle.click();
   }
+  // Force lazy participant forms to initialize before checking their state.
+  for (const [section, formSelector] of [
+    ["#registracijski-obrazac", "#registration-form"],
+    ["#dostava-aktivnosti", "#activity-submit-form"]
+  ]) {
+    if (await page.locator(section).count()) {
+      await page.locator(section).scrollIntoViewIfNeeded();
+      await page.waitForFunction((selector) => {
+        const form = document.querySelector(selector);
+        return !!form && form.dataset.eventSettingsLoaded === "true";
+      }, formSelector, { timeout: 10000 });
+    }
+  }
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await page.waitForTimeout(100);
+
   const metrics = await page.evaluate(() => ({
     width: document.documentElement.clientWidth,
     scrollWidth: document.documentElement.scrollWidth,
@@ -143,7 +159,10 @@ async function inspect(label, contextOptions) {
     duplicateIds: [...document.querySelectorAll("[id]")].map(n => n.id)
       .filter((id, i, all) => all.indexOf(id) !== i),
     registrationDisabled: !!document.querySelector("#registration-form fieldset:disabled"),
-    activityWindowOpen: (() => { const parts = Object.fromEntries(new Intl.DateTimeFormat("en", { timeZone: "Europe/Sarajevo", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).map(part => [part.type, part.value])); const day = `${parts.year}-${parts.month}-${parts.day}`; return day >= "2026-12-15" && day <= "2027-01-15"; })(),
+    registrationSettingsLoaded: document.querySelector("#registration-form")?.dataset.eventSettingsLoaded === "true",
+    registrationOpen: document.querySelector("#registration-form")?.dataset.registrationOpen === "true",
+    activitySettingsLoaded: document.querySelector("#activity-submit-form")?.dataset.eventSettingsLoaded === "true",
+    activityWindowOpen: document.querySelector("#activity-submit-form")?.dataset.activityWindowOpen === "true",
     contactFormPresent: !!document.querySelector("#contact-form"),
     contactFormAction: document.querySelector("#contact-form")?.action || "",
     globalSnowLayer: (() => { const node = document.querySelector("body > .snow-layer"); return !!node && getComputedStyle(node).position === "fixed"; })(),
@@ -321,8 +340,10 @@ async function inspect(label, contextOptions) {
   assert.ok(metrics.title.toLocaleLowerCase("bs").includes("virtualna novogodišnja trka"), `${label}: page title`);
   assert.deepEqual(metrics.missingAnchors, [], `${label}: broken in-page links`);
   assert.deepEqual(metrics.duplicateIds, [], `${label}: duplicate IDs`);
-  assert.equal(metrics.registrationDisabled, false, `${label}: registration is open immediately`);
-  assert.equal(metrics.eventStatus, "open", `${label}: header reports registrations are open`);
+  assert.equal(metrics.registrationSettingsLoaded, true, `${label}: registration uses verified central event settings`);
+  assert.equal(metrics.registrationDisabled, !metrics.registrationOpen, `${label}: registration form follows the central registration window`);
+  assert.equal(metrics.registrationOpen, metrics.eventStatus === "open", `${label}: header status and registration form share one schedule`);
+  assert.equal(metrics.activitySettingsLoaded, true, `${label}: activity form loads central event settings`);
   assert.ok(metrics.eventCountdownPresent, `${label}: event stage/countdown is shown`);
   assert.equal(metrics.challengeDesktopLayout, true, `${label}: desktop challenge card uses the structured grid layout`);
   assert.equal(metrics.desktopNavigationHealthy, true, `${label}: desktop navigation groups are aligned without overflow or overlap: ${JSON.stringify(metrics.desktopNavigationDetails)}`);
