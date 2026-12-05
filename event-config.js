@@ -74,7 +74,11 @@ export async function loadEventSettings({ force = false } = {}) {
   if (!force && pendingRequest) return pendingRequest;
 
   pendingRequest = (async () => {
-    const { data, error } = await raceSupabase.rpc("get_public_event_settings");
+    const { data, error } = await raceSupabase
+      .from("event_control_settings")
+      .select("event_name,event_start_date,event_end_date,registration_start_date,registration_end_date,min_distance_km,maintenance_mode,maintenance_message")
+      .limit(1)
+      .maybeSingle();
     if (error) throw error;
     const settings = normalizeSettings(data);
     cachedSettings = settings;
