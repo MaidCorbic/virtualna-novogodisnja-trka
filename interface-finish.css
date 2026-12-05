@@ -3676,3 +3676,27 @@ html[data-theme="dark"] body #glavni-sadrzaj .registration-card-heading h2,
 html[data-palette="dark"] body #glavni-sadrzaj .registration-card-heading h2 {
   color:#f2f6fb!important;
 }
+
+
+/* Dark palette form-field repair for desktop/tablet legacy overrides.
+   Keep the light card layout; only the editable control surfaces become dark. */
+@media (min-width:701px) {
+  html[data-theme="dark"][data-palette="dark"] body #glavni-sadrzaj .registration-field input,
+  html[data-theme="dark"][data-palette="dark"] body #glavni-sadrzaj .registration-field select,
+  html[data-theme="dark"][data-palette="dark"] body #glavni-sadrzaj .registration-field textarea,
+  html[data-theme="dark"][data-palette="dark"] body #glavni-sadrzaj .contact-field input,
+  html[data-theme="dark"][data-palette="dark"] body #glavni-sadrzaj .contact-field textarea,
+  html[data-theme="dark"][data-palette="dark"] body #glavni-sadrzaj .activity-submit-form input,
+  html[data-theme="dark"][data-palette="dark"] body #glavni-sadrzaj .activity-submit-form select,
+  html[data-theme="dark"][data-palette="dark"] body #glavni-sadrzaj .activity-submit-form textarea {
+    color:#edf4fb!important;
+    background-color:#0e1e30!important;
+    border-color:#40566f!important;
+    color-scheme:dark;
+  }
+  html[data-theme="dark"][data-palette="dark"] body #glavni-sadrzaj .registration-field input::placeholder,
+  html[data-theme="dark"][data-palette="dark"] body #glavni-sadrzaj .registration-field textarea::placeholder {
+    color:#aebfd0!important;
+    opacity:1!important;
+  }
+}
