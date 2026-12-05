@@ -118,7 +118,7 @@ async function inspectAdminThemeSwitching(page,label) {
     const audit=await page.evaluate(()=>{
       const parse=value=>{
         const v=String(value||"").trim();
-        const rgb=v.match(/[\\d.]+/g);
+        const rgb=v.match(/[\d.]+/g);
         if(rgb&&rgb.length>=3)return[+rgb[0],+rgb[1],+rgb[2],rgb.length>3?+rgb[3]:1];
         const hex=v.match(/^#([0-9a-f]{3,8})$/i);
         if(hex){
