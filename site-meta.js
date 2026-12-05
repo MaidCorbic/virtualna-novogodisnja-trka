@@ -42,7 +42,7 @@
       : { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" };
     return new Intl.DateTimeFormat(localeFor(language), options).format(new Date(dateKey + "T12:00:00.000Z"));
   };
-  const getMainPeriodEnd = (settings) => {
+  let getMainPeriodEnd = (settings) => {
     const date = new Date(settings.event_start_date + "T00:00:00.000Z");
     date.setUTCDate(date.getUTCDate() + 19);
     const derived = date.toISOString().slice(0, 10);
@@ -160,8 +160,9 @@
 
   window.addEventListener("race-language-change", () => updateClock());
   if (eventStatus || document.getElementById("event-countdown")) {
-    import("./event-config.js").then(async ({ loadEventSettings }) => {
+    import("./event-config.js").then(async ({ loadEventSettings, getMainPeriodEndDate }) => {
       eventSettings = await loadEventSettings();
+      getMainPeriodEnd = getMainPeriodEndDate;
       updateClock();
     }).catch((error) => {
       console.warn("Central event settings are unavailable; using the published fallback schedule.", error);
