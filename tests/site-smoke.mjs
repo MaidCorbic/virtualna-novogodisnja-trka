@@ -24,10 +24,12 @@ async function ensureThemeControlVisible(page, selector, menuSelector, label) {
 }
 
 async function inspectPublicThemeSwitching(page,label) {
-  const toggle=await ensureThemeControlVisible(page,"#theme-toggle",".menu-toggle",label);
   assert.equal(await page.locator("html").getAttribute("data-theme"),"light",label+": page starts in light theme");
   assert.equal(await page.locator("html").getAttribute("data-palette"),"light",label+": page starts in light palette");
   for(const expected of ["dark","light"]) {
+    // The responsive navigation may close after a palette choice; reopen it
+    // before the next toggle so mobile checks exercise the real visible control.
+    const toggle=await ensureThemeControlVisible(page,"#theme-toggle",".menu-toggle",label);
     await toggle.click();
     const option=page.locator('#theme-menu [data-theme-choice="'+expected+'"]');
     await option.waitFor({state:"visible",timeout:5000});
