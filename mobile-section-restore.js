@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const mobileQuery = window.matchMedia("(max-width: 760px)");
+  const mobileQuery = window.matchMedia("(max-width: 760px), (hover: none) and (pointer: coarse)");
   const main = document.getElementById("glavni-sadrzaj");
   if (!mobileQuery.matches || !main) return;
 
@@ -26,7 +26,8 @@
   };
 
   const findCurrentSection = () => {
-    const probeY = window.scrollY + Math.max(110, window.innerHeight * 0.24);
+    const probeOffset = Math.max(70, Math.min(110, window.innerHeight * 0.16));
+    const probeY = window.scrollY + probeOffset;
     let selected = sections[0];
 
     for (const section of sections) {
