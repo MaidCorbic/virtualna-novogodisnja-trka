@@ -63,3 +63,120 @@ html[data-theme="dark"] .race-workflow-quicklinks small{color:#b9cad8}
 html[data-theme="dark"] #registracijski-obrazac .registration-fields-simple .registration-club-field small {
   color:#b5c5d2;
 }
+
+
+/* Mobile-first activity submission: keep every control inside the card and easy to tap. */
+@media (max-width: 760px) {
+  #dostava-aktivnosti {
+    width: 100% !important;
+    padding: 20px 16px !important;
+    border-radius: 16px !important;
+  }
+  #dostava-aktivnosti .registration-card-heading {
+    min-width: 0 !important;
+    margin-bottom: 18px !important;
+  }
+  #dostava-aktivnosti .registration-card-heading h2 {
+    max-width: 100% !important;
+    font-size: clamp(24px, 6vw, 30px) !important;
+    line-height: 1.18 !important;
+    overflow-wrap: break-word !important;
+  }
+  #dostava-aktivnosti .registration-card-heading p,
+  #dostava-aktivnosti .activity-proof-guide-heading > p,
+  #dostava-aktivnosti .activity-proof-points p {
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    overflow-wrap: break-word !important;
+  }
+  #dostava-aktivnosti .activity-proof-guide {
+    margin: 16px 0 20px !important;
+    padding: 16px 13px !important;
+  }
+  #dostava-aktivnosti .activity-proof-points {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 9px !important;
+  }
+  #dostava-aktivnosti .activity-proof-points article {
+    padding: 11px !important;
+  }
+  #dostava-aktivnosti .activity-submit-form,
+  #dostava-aktivnosti .activity-submit-form fieldset,
+  #dostava-aktivnosti .activity-submit-fields,
+  #dostava-aktivnosti .registration-field {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  #dostava-aktivnosti .activity-submit-fields {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
+  }
+  #dostava-aktivnosti .registration-field {
+    display: block !important;
+    margin: 0 0 16px !important;
+  }
+  #dostava-aktivnosti .registration-field > span {
+    font-size: 10px !important;
+    line-height: 1.45 !important;
+    letter-spacing: .09em !important;
+    overflow-wrap: break-word !important;
+  }
+  #dostava-aktivnosti .registration-field input,
+  #dostava-aktivnosti .registration-field select,
+  #dostava-aktivnosti .registration-field textarea,
+  #dostava-aktivnosti .activity-submit-form input[type="file"] {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 48px !important;
+    padding: 12px !important;
+    box-sizing: border-box !important;
+    font-size: 16px !important;
+    line-height: 1.35 !important;
+  }
+  #dostava-aktivnosti .activity-submit-form input[type="file"] {
+    min-height: 54px !important;
+    padding: 9px !important;
+    font-size: 13px !important;
+  }
+  #dostava-aktivnosti .activity-submit-form textarea {
+    min-height: 104px !important;
+  }
+  #dostava-aktivnosti .registration-check {
+    align-items: flex-start !important;
+    gap: 10px !important;
+    margin: 14px 0 !important;
+    font-size: 12px !important;
+    line-height: 1.55 !important;
+  }
+  #dostava-aktivnosti .registration-check input {
+    flex: 0 0 20px !important;
+    width: 20px !important;
+    height: 20px !important;
+    margin-top: 1px !important;
+  }
+  #dostava-aktivnosti .activity-submit-form .registration-submit {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 52px !important;
+    padding: 14px 12px !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    letter-spacing: .08em !important;
+    text-align: center !important;
+    overflow-wrap: anywhere !important;
+  }
+  #dostava-aktivnosti .activity-submit-closed,
+  #dostava-aktivnosti .activity-submit-result {
+    min-width: 0 !important;
+    overflow-wrap: anywhere !important;
+  }
+}
+@media (max-width: 380px) {
+  #dostava-aktivnosti { padding: 17px 12px !important; }
+  #dostava-aktivnosti .activity-submit-form input[type="file"] { font-size: 12px !important; }
+}
