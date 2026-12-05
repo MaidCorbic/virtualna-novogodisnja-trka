@@ -1531,7 +1531,7 @@ html[data-palette="dark"] #zona-za-ucesnike .participant-zone-heading .section-k
     color: #102744 !important;
   }
 }
-@media (max-width: 350px) {
+@media (max-width: 380px) {
   .site-header .mobile-header-social .mobile-header-accessibility {
     flex-basis: 31px !important;
     width: 31px !important;
