@@ -15,6 +15,18 @@ function windowWidthForLabel(label) {
 async function inspect(label, contextOptions) {
   const context = await browser.newContext({ ...contextOptions, ...(label.startsWith("mobile") ? { reducedMotion: "no-preference" } : {}) });
   const page = await context.newPage();
+  // Isolate the UI test from Open-Meteo rate limits while still exercising
+  // the real weather and air-quality response handling in site-meta.js.
+  await page.route("https://api.open-meteo.com/**", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ current: { temperature_2m: 7, weather_code: 0 } })
+  }));
+  await page.route("https://air-quality-api.open-meteo.com/**", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ current: { european_aqi: 24 } })
+  }));
   await page.addInitScript(() => {
     window.addEventListener("error", event => {
       const detail = {
