@@ -3314,3 +3314,34 @@ html[data-theme="dark"] .runner-gift-message small {border-color:#40556a;color:#
   .runner-gift-box:hover .runner-gift-lid {transform:none}
 }
 
+
+
+/* Mobile hero actions: green for open registration, warm gold for guidance. */
+@media (max-width:760px) {
+  #pocetak .hero-actions > .button-register-open {
+    border:1px solid #16834a!important;
+    background:linear-gradient(135deg,#20a45d 0%,#16834a 58%,#116b3b 100%)!important;
+    color:#fff!important;
+    box-shadow:0 9px 22px rgba(22,131,74,.25),inset 0 1px 0 rgba(255,255,255,.22)!important;
+  }
+  #pocetak .hero-actions > .button-register-open:hover,
+  #pocetak .hero-actions > .button-register-open:focus-visible {
+    background:linear-gradient(135deg,#27b96a 0%,#198e50 58%,#147744 100%)!important;
+    box-shadow:0 12px 25px rgba(22,131,74,.3)!important;
+  }
+  #pocetak .hero-actions > .button-how-to {
+    border:1px solid #d4a84e!important;
+    background:linear-gradient(135deg,#f4d58e 0%,#e9bd68 58%,#d8a64b 100%)!important;
+    color:#26384a!important;
+    box-shadow:0 8px 19px rgba(146,105,35,.18),inset 0 1px 0 rgba(255,255,255,.45)!important;
+  }
+  #pocetak .hero-actions > .button-how-to:hover,
+  #pocetak .hero-actions > .button-how-to:focus-visible {
+    background:linear-gradient(135deg,#f8dfa7 0%,#efc979 58%,#e1b45e 100%)!important;
+    box-shadow:0 11px 22px rgba(146,105,35,.24)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #pocetak .hero-actions > .button-register-open,
+  #pocetak .hero-actions > .button-how-to {transition:none!important}
+}
