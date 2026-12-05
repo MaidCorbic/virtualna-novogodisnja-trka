@@ -37,7 +37,29 @@ async function inspectPublicThemeSwitching(page,label) {
     // otherwise the first computed-style read starts CSS transitions at audit time.
     await page.evaluate(()=>{
       const fields=[...document.querySelectorAll("#registracijski-obrazac input:not([type=checkbox]),#registracijski-obrazac select,#dostava-aktivnosti input:not([type=checkbox]),#dostava-aktivnosti select,#provjera-statusa input")];
-      for(const field of fields) void getComputedStyle(field).backgroundColor;
+      for(const field of fields) {
+        const style=getComputedStyle(field);
+        void style.color;void style.backgroundColor;void style.borderColor;
+      }
+      const textSelectors=[
+        ".site-header .brand-copy strong",".hero-copy h1",".hero-event-card h2",".hero-event-card p",
+        ".quick-facts .fact-item strong",".quick-facts .fact-item small",".section-heading h2",".step-card h3",
+        ".step-card p",".activity-tile-premium strong",".activity-tile-premium small",".registration-card-heading h2",
+        ".registration-field > span",".leaderboard-heading h3",".faq-item summary",".contact-copy h2"
+      ];
+      for(const selector of textSelectors) {
+        for(const node of document.querySelectorAll(selector)) {
+          if(node.getClientRects().length&&!node.closest("[hidden]")) {
+            const style=getComputedStyle(node);
+            void style.color;void style.backgroundColor;
+          }
+        }
+      }
+      const themeToggle=document.querySelector("#theme-toggle");
+      if(themeToggle) {
+        const style=getComputedStyle(themeToggle);
+        void style.color;void style.backgroundColor;void style.backgroundImage;
+      }
       void document.documentElement.offsetHeight;
     });
     await page.waitForTimeout(1100); // sample after all theme transitions have finished
