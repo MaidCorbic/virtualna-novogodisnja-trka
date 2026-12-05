@@ -445,7 +445,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 8px !important;
   }
-  #pocetak .challenge-fact { min-width: 0 !important; padding: 10px 8px !important; }
   #pocetak .hero-bottomline { width: calc(100% - 36px) !important; margin-inline: auto !important; }
   #pocetak .hero-carousel-bar { width: calc(100% - 36px) !important; margin-inline: auto !important; }
 
@@ -989,14 +988,6 @@
   #pocetak .challenge-card-facts {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 8px !important;
-  }
-  #pocetak .challenge-fact {
-    padding: 11px 9px !important;
-    text-align: center !important;
-  }
-  #pocetak .challenge-fact small,
-  #pocetak .challenge-fact strong {
-    overflow-wrap: anywhere !important;
   }
   #pocetak .hero-bottomline {
     position: relative !important;
