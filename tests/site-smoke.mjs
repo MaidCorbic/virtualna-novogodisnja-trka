@@ -33,7 +33,7 @@ async function inspectPublicThemeSwitching(page,label) {
     await option.waitFor({state:"visible",timeout:5000});
     await option.click();
     await page.waitForFunction(theme=>document.documentElement.getAttribute("data-theme")===theme && document.documentElement.getAttribute("data-palette")===theme,expected);
-    await page.waitForTimeout(250); // allow CSS color/background transitions to settle before contrast sampling
+    await page.waitForTimeout(1100); // allow the full theme palette transition to settle before contrast sampling
     const audit=await page.evaluate(()=>{
       const parse=value=>{const parts=String(value||"").match(/[\d.]+/g);return parts&&parts.length>=3?[+parts[0],+parts[1],+parts[2],parts.length>3?+parts[3]:1]:null;};
       const composite=(front,back)=>front?[0,1,2].map(i=>front[i]*front[3]+back[i]*(1-front[3])).concat(1):back;
@@ -110,6 +110,14 @@ async function inspectPublicThemeSwitching(page,label) {
         viewportWidth:window.innerWidth,
         min701:matchMedia("(min-width:701px)").matches,
         panelSubtle:getComputedStyle(document.documentElement).getPropertyValue("--panel-subtle").trim(),
+        formPanelSubtle:probe?getComputedStyle(probe.parentElement?.parentElement||probe).getPropertyValue("--panel-subtle").trim():null,
+        fieldPanelSubtle:probe?getComputedStyle(probe).getPropertyValue("--panel-subtle").trim():null,
+        computedBackground:probe?getComputedStyle(probe).backgroundColor:null,
+        transition:probe?getComputedStyle(probe).transition:null,
+        transitionDuration:probe?getComputedStyle(probe).transitionDuration:null,
+        transitionProperty:probe?getComputedStyle(probe).transitionProperty:null,
+        animationName:probe?getComputedStyle(probe).animationName:null,
+        activeAnimations:probe?probe.getAnimations().map(animation=>({playState:animation.playState,currentTime:animation.currentTime,duration:animation.effect?.getTiming?.().duration})):[],
         inlineThemeStyle:Boolean(inlineStyleElement),
         inlineStyleSheetRules:inlineStyleRules,
         matchedBackgroundRules,
