@@ -1831,3 +1831,53 @@ input[type="checkbox"] {
     gap:5px 10px !important;
   }
 }
+
+
+/* HERO MOBILE CARD — refreshed period and minimum-distance modules */
+@media(max-width:760px) {
+  #pocetak .challenge-glow-card {
+    display:flex!important; flex-direction:column!important; gap:13px!important;
+    padding:17px!important; border:1px solid rgba(190,211,231,.22)!important;
+    border-radius:23px!important; background:
+      radial-gradient(circle at 88% 5%,rgba(198,157,82,.18),transparent 38%),
+      linear-gradient(155deg,#142d47 0%,#0c1d31 100%)!important;
+    box-shadow:0 18px 42px rgba(4,15,28,.28),inset 0 1px 0 rgba(255,255,255,.08)!important;
+  }
+  #pocetak .challenge-main-period {
+    padding:15px 13px!important; border:1px solid rgba(206,224,240,.17)!important;
+    border-radius:17px!important; background:linear-gradient(135deg,rgba(255,255,255,.095),rgba(255,255,255,.035))!important;
+    text-align:center!important;
+  }
+  #pocetak .challenge-period-label {
+    margin:0 0 11px!important; color:#d7e5f1!important;
+    font-family:Sora,Inter,sans-serif!important; font-size:10px!important;
+    font-weight:800!important; letter-spacing:.12em!important; line-height:1.45!important;
+  }
+  #pocetak .challenge-dates { display:flex!important; align-items:center!important; justify-content:center!important; flex-wrap:wrap!important; gap:7px!important; }
+  #pocetak .challenge-date {
+    display:inline-flex!important; align-items:center!important; justify-content:center!important;
+    min-height:39px!important; padding:9px 12px!important; border:1px solid rgba(221,192,132,.34)!important;
+    border-radius:11px!important; background:rgba(196,154,80,.13)!important;
+    color:#fff!important; font-family:Sora,Inter,sans-serif!important;
+    font-size:clamp(13px,3.8vw,16px)!important; font-weight:800!important;
+    font-variant-numeric:tabular-nums!important; white-space:nowrap!important;
+  }
+  #pocetak .challenge-date-separator { color:#b9c9d8!important; font-size:11px!important; }
+  #pocetak .challenge-distance-panel {
+    display:flex!important; flex-direction:column!important; align-items:center!important;
+    gap:9px!important; padding:16px 13px!important; border:1px solid rgba(126,190,164,.34)!important;
+    border-radius:18px!important; background:
+      radial-gradient(circle at 50% 0,rgba(55,151,111,.2),transparent 65%),
+      linear-gradient(145deg,rgba(24,105,78,.3),rgba(12,45,48,.48))!important;
+    text-align:center!important;
+  }
+  #pocetak .challenge-distance-copy { display:flex!important; flex-direction:column!important; align-items:center!important; gap:5px!important; width:100%!important; }
+  #pocetak .challenge-distance-copy > span {
+    color:#b8e1ce!important; font-family:Sora,Inter,sans-serif!important;
+    font-size:10px!important; font-weight:800!important; letter-spacing:.14em!important; line-height:1.45!important;
+  }
+  #pocetak .challenge-distance-copy strong { display:flex!important; align-items:baseline!important; justify-content:center!important; gap:7px!important; color:#fff!important; line-height:1!important; }
+  #pocetak .challenge-distance-copy .challenge-count { color:#fff!important; font-family:Sora,Inter,sans-serif!important; font-size:clamp(54px,15vw,68px)!important; font-weight:800!important; letter-spacing:-.07em!important; line-height:.95!important; text-shadow:0 5px 22px rgba(38,170,117,.22)!important; }
+  #pocetak .challenge-distance-copy small { color:#a9dec5!important; font-family:Sora,Inter,sans-serif!important; font-size:16px!important; font-weight:800!important; }
+  #pocetak .challenge-distance-panel > p { max-width:290px!important; margin:0 auto!important; color:#d7e9e1!important; font-size:12px!important; line-height:1.6!important; }
+}
