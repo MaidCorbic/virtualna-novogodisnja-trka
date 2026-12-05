@@ -22,6 +22,8 @@ if (form) {
   const noteInput = form.elements.namedItem("participant_note");
   const noteLabel = document.querySelector("#activity-note-label");
   const manualNoteHelp = document.querySelector("#activity-manual-note-help");
+  const participantPhotoField = document.querySelector("#activity-participant-photo-field");
+  const participantPhotoInput = form.elements.namedItem("participant_photo");
   const activityFields = form.querySelector(".activity-submit-fields");
   const stravaField = document.querySelector("#activity-strava-field");
   const stravaSelect = form.elements.namedItem("strava_activity_id");
@@ -41,6 +43,8 @@ if (form) {
     if (activityFields) activityFields.hidden = strava;
     [stravaActivityType, stravaDistance, stravaDate].forEach(input => { if (input) input.required = !strava; });
     if (stravaField) stravaField.hidden = !strava;
+    if (participantPhotoField) participantPhotoField.hidden = strava;
+    if (participantPhotoInput) participantPhotoInput.disabled = strava;
     if (stravaSelect) stravaSelect.required = strava;
     if (noteInput) {
       noteInput.required = manual;
@@ -198,7 +202,8 @@ if (form) {
         const credentials = participantCredentials();
         response = await stravaRequest({
           action: "submit", ...credentials,
-          strava_activity_id: String(data.get("strava_activity_id") || "")
+          strava_activity_id: String(data.get("strava_activity_id") || ""),
+          participant_note: String(data.get("participant_note") || "").trim()
         });
       } else {
         const { data: submitted, error } = await raceSupabase.functions.invoke("submit-activity", { body: data });
