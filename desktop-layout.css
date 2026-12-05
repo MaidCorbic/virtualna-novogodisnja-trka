@@ -1,5 +1,5 @@
 /* Desktop-only layout repair. All declarations are scoped above the phone breakpoint. */
-@media (min-width: 761px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) {
   .site-header {
     height: auto !important;
     min-height: 0 !important;
@@ -296,7 +296,7 @@
   }
 }
 
-@media (min-width: 761px) and (max-width: 1099px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) and (max-width: 1099px) {
   .site-header #glavna-navigacija {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
@@ -328,7 +328,7 @@
 
 /* Desktop information rail: keep clock, weather, event phase and signup status
    on one readable baseline. Phone styles remain owned by the existing mobile CSS. */
-@media (min-width: 761px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) {
   .site-meta-bar {
     min-height: 46px !important;
     background: #f4f7fb !important;
@@ -466,7 +466,7 @@
   }
 }
 
-@media (min-width: 761px) and (max-width: 1099px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) and (max-width: 1099px) {
   .site-meta-bar > .site-meta-inner {
     column-gap: 8px !important;
   }
@@ -498,7 +498,7 @@
 
 /* Wide desktop: brand, primary navigation and tools share one horizontal row.
    Tablet and smaller screens deliberately use the collapsible navigation. */
-@media (min-width: 1280px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 1280px) {
   .site-header { position: relative !important; z-index: 80 !important; }
   .site-header .header-inner {
     display:flex !important;
@@ -628,7 +628,7 @@
     white-space:nowrap !important;
   }
 }
-@media (min-width: 1280px) and (max-width: 1399px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 1280px) and (max-width: 1399px) {
   .site-header .header-inner { gap:5px !important; }
   .site-header #glavna-navigacija { gap:0 !important; }
   .site-header #glavna-navigacija .nav-mobile-group > a { padding-inline:3px !important; font-size:8px !important; }
@@ -636,7 +636,7 @@
 }
 
 /* Tablet: retain the hamburger rather than squeezing desktop navigation into columns. */
-@media (min-width: 761px) and (max-width: 1279px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) and (max-width: 1279px) {
   .site-header { position:relative !important; }
   .site-header .header-inner { display:flex !important; flex-flow:row nowrap !important; align-items:center !important; }
   .site-header .menu-toggle { display:flex !important; flex:0 0 44px !important; margin-left:auto !important; }
@@ -663,7 +663,7 @@
 
 
 /* Compact desktop navigation: keep secondary links available in the tablet drawer. */
-@media (min-width: 1280px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 1280px) {
   #glavna-navigacija a[href="#aktivnosti"],
   #glavna-navigacija a[href="#dnevni-izazovi"],
   #glavna-navigacija a[href="#rokovi"],
@@ -683,7 +683,7 @@
 }
 
 /* Tablet: balanced two-column disclosure panel and a calmer information rail. */
-@media (min-width: 761px) and (max-width: 950px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) and (max-width: 950px) {
   .site-meta-bar > .site-meta-inner {
     grid-template-columns:repeat(2,minmax(0,1fr)) !important;
     grid-template-rows:auto auto !important;
@@ -717,7 +717,7 @@
 }
 
 /* Medium desktop/tablet landscape: preserve comfortable labels without crowding. */
-@media (min-width: 951px) and (max-width: 1279px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 951px) and (max-width: 1279px) {
   .site-header .header-inner { min-height:72px !important; }
   .site-header #glavna-navigacija {
     grid-template-columns:repeat(2,minmax(0,1fr)) !important;
@@ -733,7 +733,7 @@
 }
 
 /* Desktop primary links: readable labels and predictable spacing. */
-@media (min-width: 1280px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 1280px) {
   .site-header #glavna-navigacija .nav-mobile-group > a {
     font-size:clamp(9px,.72vw,11px) !important;
     padding-inline:clamp(5px,.48vw,9px) !important;
@@ -744,7 +744,7 @@
 /* Final desktop header declutter: give the brand a protected footprint and
    keep only essential navigation/actions in the top row. Decorative toggles
    remain available on mobile/tablet and their sections/features are untouched. */
-@media (min-width: 1280px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 1280px) {
   .site-header .header-inner {
     justify-content:flex-start !important;
     gap:clamp(16px,1.6vw,26px) !important;
@@ -843,7 +843,7 @@
 /* Desktop header v2: fixed brand at the left, four primary destinations,
    and only the requested display controls. Secondary navigation remains in
    the mobile/tablet menu and elsewhere on the page. */
-@media (min-width: 1280px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 1280px) {
   .site-header .header-inner {
     display:flex !important;
     flex-flow:row nowrap !important;
@@ -1048,7 +1048,7 @@
   }
 }
 
-@media (min-width: 1280px) and (max-width: 1399px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 1280px) and (max-width: 1399px) {
   .site-header .header-inner { gap:14px !important; }
   .site-header .brand {
     flex-basis:158px !important;
@@ -1071,7 +1071,7 @@
 
 /* Desktop finishing touches: clear nav hover states, persistent country flags,
    and a card-wide tear-open interaction for the participation details. */
-@media (min-width: 761px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) {
   .site-header #glavna-navigacija a,
   .site-header #glavna-navigacija a:hover,
   .site-header #glavna-navigacija a:focus {
@@ -1321,7 +1321,7 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
 /* Keep the compact desktop header in one controlled row from laptop width up.
    The empty support column provides flexible space; it never pushes the brand
    or the settings group out of alignment. */
-@media (min-width: 761px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) {
   .site-header .header-inner {
     display:flex !important;
     flex-flow:row nowrap !important;
@@ -1490,7 +1490,7 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
   }
 }
 
-@media (min-width: 761px) and (max-width: 950px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) and (max-width: 950px) {
   .site-header .header-inner { gap:7px !important; }
   .site-header .brand {
     flex-basis:135px !important;
@@ -1539,7 +1539,7 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
 /* Desktop disclosure override: the mobile controller intentionally hides the
    navigation below 1280px. Restore the static row at laptop widths, while the
    mobile menu remains collapsed at 760px and below. */
-@media (min-width: 761px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) {
   .site-header .menu-toggle[aria-expanded="false"] + #glavna-navigacija,
   .site-header #glavna-navigacija {
     display:grid !important;
@@ -1553,7 +1553,7 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
 
 /* Restrict the laptop/desktop row to four destinations. Hidden secondary
    anchors otherwise keep their max-content width in the navigation grid. */
-@media (min-width: 761px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) {
   .site-header #glavna-navigacija .nav-mobile-group > a {
     display:none !important;
   }
@@ -1578,7 +1578,7 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
 
 
 /* FINAL HEADER: logo and navigation share one vertical centre line. */
-@media (min-width:761px) {
+@media (hover: hover) and (pointer: fine) and (min-width:761px) {
   .site-header { height:auto!important; min-height:76px!important; }
   .site-header .header-inner {
     display:grid!important;
@@ -1691,7 +1691,7 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
     transform:translateY(-1px)!important;
   }
 }
-@media (min-width:761px) and (max-width:950px) {
+@media (hover: hover) and (pointer: fine) and (min-width:761px) and (max-width:950px) {
   .site-header .header-inner {grid-template-columns:128px minmax(0,1fr)!important;gap:7px!important}
   .site-header .brand {flex-basis:128px!important;width:128px!important;min-width:128px!important;max-width:128px!important;gap:7px!important}
   .site-header .brand-logo {flex-basis:37px!important;width:37px!important;height:37px!important;max-width:37px!important}
@@ -1821,7 +1821,7 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
 
 
 /* Place the primary navigation immediately after the brand; keep settings at the far right. */
-@media (min-width:761px) {
+@media (hover: hover) and (pointer: fine) and (min-width:761px) {
   .site-header #glavna-navigacija { justify-content:flex-start!important; }
   .site-header #glavna-navigacija > .nav-group-settings {
     margin-left:auto!important;
@@ -1831,7 +1831,7 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
 
 
 /* Compact tablet information rail: retain the single desktop baseline at 761–950px. */
-@media (min-width:761px) and (max-width:950px) {
+@media (hover: hover) and (pointer: fine) and (min-width:761px) and (max-width:950px) {
   .site-meta-bar { min-height:40px!important; }
   .site-meta-bar > .site-meta-inner {
     display:grid!important;
@@ -1878,7 +1878,7 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
 
 /* Desktop header refinements: three additional destinations, clearer language control,
    a restrained registration-status accent, and aligned participant-support content. */
-@media (min-width:1024px) {
+@media (hover: hover) and (pointer: fine) and (min-width:1024px) {
   .site-header #glavna-navigacija .nav-group-explore > a[href="#aktivnosti"],
   .site-header #glavna-navigacija .nav-group-explore > a[href="#rokovi"],
   .site-header #glavna-navigacija .nav-group-explore > a[href="#pitanja"] {
@@ -1903,7 +1903,7 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
   }
 }
 
-@media (min-width:1024px) and (max-width:1150px) {
+@media (hover: hover) and (pointer: fine) and (min-width:1024px) and (max-width:1150px) {
   .site-header #glavna-navigacija .nav-group-explore > a[href="#ucesce"],
   .site-header #glavna-navigacija .nav-group-explore > a[href="#aktivnosti"],
   .site-header #glavna-navigacija .nav-group-explore > a[href="#pravila"],
@@ -1915,7 +1915,7 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
   }
 }
 
-@media (min-width:1024px) {
+@media (hover: hover) and (pointer: fine) and (min-width:1024px) {
   .site-header #glavna-navigacija,
   .site-header #glavna-navigacija .nav-group-settings,
   .site-header #glavna-navigacija .nav-group-settings > .nav-tools {
@@ -1961,7 +1961,7 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
   }
 }
 
-@media (min-width:761px) {
+@media (hover: hover) and (pointer: fine) and (min-width:761px) {
   .site-meta-bar .site-meta-status[data-status="open"] {
     border:1px solid #e5d3a5!important;
     background:linear-gradient(135deg,#fffaf0 0%,#f8edcf 100%)!important;
@@ -1985,7 +1985,7 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
 }
 
 /* Participant workflow: keep one clear entry point in the compact desktop header. */
-@media (min-width: 1280px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 1280px) {
   .site-header #glavna-navigacija .nav-group-participant > a.nav-workflow-register {
     display:inline-flex !important;
     align-items:center !important;
