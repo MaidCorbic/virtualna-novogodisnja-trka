@@ -181,3 +181,9 @@ html[data-theme="dark"] #registracijski-obrazac .registration-fields-simple .reg
   #dostava-aktivnosti .activity-submit-form input[type="file"] { font-size: 12px !important; }
 }
 
+
+
+/* Respect the hidden state of conditional activity form fields on every viewport. */
+#dostava-aktivnosti .registration-field[hidden] {
+  display: none !important;
+}
