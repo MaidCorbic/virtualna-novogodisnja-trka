@@ -171,7 +171,7 @@ async function inspectPublicThemeSwitching(page,label) {
         const s=getComputedStyle(el),svg=el.querySelector("svg"),r=el.getBoundingClientRect();
         return{background:s.backgroundColor,color:s.color,radius:s.borderRadius,width:r.width,height:r.height,svgColor:svg?getComputedStyle(svg).color:null};
       });
-      const access=document.querySelector(".site-header .a11y-widget details > summary"),as=access?getComputedStyle(access):null;
+      const access=document.querySelector(".site-header #nav-a11y-open"),as=access?getComputedStyle(access):null;
       const nav=document.querySelector("#glavna-navigacija"),ns=nav?getComputedStyle(nav):null,firstLink=nav?.querySelector("a");
       return{
         theme:document.documentElement.getAttribute("data-theme"),
@@ -182,7 +182,7 @@ async function inspectPublicThemeSwitching(page,label) {
         themeButton:{pressed:themeButton?.getAttribute("aria-pressed"),label:document.querySelector("#theme-toggle-label")?.textContent.trim(),color:buttonStyle?.color,background:buttonStyle?.backgroundColor,backgroundImage:buttonStyle?.backgroundImage,contrast:buttonContrast,contrastStops:buttonContrastStops},
         textChecks,weakText:textChecks.filter(x=>x.ratio+.01<x.required),
         inputChecks,formStyleDebug,weakInputs:inputChecks.filter(x=>x.ratio!==null&&x.ratio<4.5),
-        socials,accessibility:as?{background:as.backgroundColor,color:as.color,radius:as.borderRadius,svgStroke:access?.querySelector(".a11y-widget-icon svg")?getComputedStyle(access.querySelector(".a11y-widget-icon svg")).stroke:null}:null,
+        socials,accessibility:as?{background:as.backgroundColor,backgroundImage:as.backgroundImage,color:as.color,radius:as.borderRadius,width:access.getBoundingClientRect().width,height:access.getBoundingClientRect().height,svgStroke:access.querySelector("svg")?getComputedStyle(access.querySelector("svg")).stroke:null}:null,
         overflow:{width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth}
       };
     });
@@ -200,8 +200,8 @@ async function inspectPublicThemeSwitching(page,label) {
         assert.equal(audit.socials.length,2,label+": both mobile social shortcuts are present");
         assert.ok(audit.socials.every(x=>x.background==="rgb(244, 246, 248)"&&x.svgColor==="rgb(8, 13, 20)"&&x.radius==="50%"&&x.width>=31&&x.height>=31),
           label+": social shortcuts have white circles and black SVG glyphs: "+JSON.stringify(audit.socials));
-        assert.ok(audit.accessibility&&audit.accessibility.background==="rgb(244, 246, 248)"&&audit.accessibility.color==="rgb(8, 13, 20)"&&audit.accessibility.radius==="50%",
-          label+": accessibility shortcut matches the social icon circles: "+JSON.stringify(audit.accessibility));
+        assert.ok(audit.accessibility&&audit.accessibility.backgroundImage.includes("linear-gradient")&&audit.accessibility.color==="rgb(16, 39, 68)"&&audit.accessibility.svgStroke==="rgb(16, 39, 68)"&&audit.accessibility.radius==="50%"&&audit.accessibility.width>=31&&audit.accessibility.height>=31,
+          label+": accessibility shortcut is a gold circle beside Instagram: "+JSON.stringify(audit.accessibility));
       }
     }
     if(expected==="dark"&&(label==="desktop"||label==="mobile-iphone")){
