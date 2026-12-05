@@ -54,8 +54,7 @@
   if (accessibilityButton && accessibilityPanel) {
     accessibilityButton.addEventListener("click", () => {
       accessibilityPanel.open = true;
-      const summary = accessibilityPanel.querySelector("summary");
-      if (summary) summary.focus();
+      accessibilityButton.focus({ preventScroll: true });
       if (navigation && menuButton) {
         navigation.classList.remove("is-open");
         menuButton.setAttribute("aria-expanded", "false");
