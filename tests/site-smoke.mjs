@@ -70,6 +70,13 @@ async function inspectPublicThemeSwitching(page,label) {
       }
       const themeButton=document.querySelector("#theme-toggle"),buttonStyle=themeButton?getComputedStyle(themeButton):null;
       const buttonFg=buttonStyle?parse(buttonStyle.color):null,buttonBg=themeButton?bgBehind(themeButton):null;
+      const buttonGradientColors=buttonStyle?.backgroundImage&&buttonStyle.backgroundImage!=="none"
+        ? (buttonStyle.backgroundImage.match(/#[0-9a-f]{3,8}|rgba?\\([^)]*\\)/gi)||[]).map(parse).filter(Boolean)
+        : [];
+      const buttonContrastStops=buttonFg
+        ? (buttonGradientColors.length?buttonGradientColors.map(color=>+ratio(buttonFg,color).toFixed(2)):(buttonBg?[+ratio(buttonFg,buttonBg).toFixed(2)]:[]))
+        : [];
+      const buttonContrast=buttonContrastStops.length?Math.min(...buttonContrastStops):null;
       const inputs=[...document.querySelectorAll("#registracijski-obrazac input:not([type=checkbox]),#registracijski-obrazac select,#dostava-aktivnosti input:not([type=checkbox]),#dostava-aktivnosti select,#provjera-statusa input")];
       const inputChecks=inputs.filter(el=>el.getClientRects().length).slice(0,4).map(el=>{
         const s=getComputedStyle(el),fg=parse(s.color),bg=parse(s.backgroundColor);
@@ -142,7 +149,7 @@ async function inspectPublicThemeSwitching(page,label) {
         bodyColor:bodyStyle.color,bodyBackground:bodyStyle.backgroundColor,
         bodyContrast:+ratio(parse(bodyStyle.color)||[232,238,246],bodyBg).toFixed(2),
         nav:{display:ns?.display,background:ns?.backgroundColor,linkColor:firstLink?getComputedStyle(firstLink).color:null},
-        themeButton:{pressed:themeButton?.getAttribute("aria-pressed"),label:document.querySelector("#theme-toggle-label")?.textContent.trim(),color:buttonStyle?.color,background:buttonStyle?.backgroundColor,contrast:buttonFg&&buttonBg?+ratio(buttonFg,buttonBg).toFixed(2):null},
+        themeButton:{pressed:themeButton?.getAttribute("aria-pressed"),label:document.querySelector("#theme-toggle-label")?.textContent.trim(),color:buttonStyle?.color,background:buttonStyle?.backgroundColor,backgroundImage:buttonStyle?.backgroundImage,contrast:buttonContrast,contrastStops:buttonContrastStops},
         textChecks,weakText:textChecks.filter(x=>x.ratio+.01<x.required),
         inputChecks,formStyleDebug,weakInputs:inputChecks.filter(x=>x.ratio!==null&&x.ratio<4.5),
         socials,accessibility:as?{background:as.backgroundColor,color:as.color,radius:as.borderRadius,svgStroke:access?.querySelector(".a11y-widget-icon svg")?getComputedStyle(access.querySelector(".a11y-widget-icon svg")).stroke:null}:null,
