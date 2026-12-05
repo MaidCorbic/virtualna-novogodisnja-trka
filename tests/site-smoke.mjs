@@ -500,6 +500,7 @@ async function inspect(label, contextOptions) {
       return {
         hasDescription: !!panel?.querySelector(":scope > p"),
         value: value?.textContent.trim() || "",
+        valueTarget: value?.querySelector(".challenge-count")?.dataset.countTarget || "",
         valueCenterDelta: panelRect && valueRect ? Math.abs((panelRect.left + panelRect.right) / 2 - (valueRect.left + valueRect.right) / 2) : null,
         labelCenterDelta: panelRect && labelRect ? Math.abs((panelRect.left + panelRect.right) / 2 - (labelRect.left + labelRect.right) / 2) : null
       };
@@ -870,7 +871,7 @@ async function inspect(label, contextOptions) {
   assert.ok(metrics.eventCalendarPresent, `${label}: event calendar is present`);
   assert.ok(metrics.finalReportHidden, `${label}: final report remains hidden before the event period ends`);
   assert.equal(metrics.challengeDistance.hasDescription, false, `${label}: minimum-distance explanatory text is removed`);
-  assert.ok(metrics.challengeDistance.value.includes("4") && metrics.challengeDistance.value.includes("KM"), `${label}: minimum distance remains visible`);
+  assert.equal(metrics.challengeDistance.valueTarget, "4", `${label}: minimum distance remains 4 KM`);
   assert.ok(metrics.challengeDistance.valueCenterDelta !== null && metrics.challengeDistance.valueCenterDelta <= 6, `${label}: minimum-distance number is centred`);
   assert.ok(metrics.challengeDistance.labelCenterDelta !== null && metrics.challengeDistance.labelCenterDelta <= 6, `${label}: minimum-distance label is centred`);
   assert.ok(metrics.scrollWidth <= metrics.width + 1, `${label}: horizontal overflow ${metrics.scrollWidth}px > ${metrics.width}px`);
