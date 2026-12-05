@@ -198,8 +198,11 @@ Deno.serve(async (req: Request) => {
     if (action === "list") {
       const connection = await accessToken(admin, participant.participant_id);
       if (!connection) return json(404, { error: "Strava račun još nije povezan." });
-      const after = Math.floor(new Date("2026-12-14T23:00:00Z").getTime() / 1000);
-      const before = Math.floor(new Date("2027-01-16T00:00:00Z").getTime() / 1000);
+      const registrationDate = String(participant.registration_date || "");
+      if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(registrationDate)) return json(403, { error: "Datum registracije nije moguće potvrditi." });
+      const window = participantWindow(registrationDate);
+      const after = Math.floor(new Date(window.start + "T00:00:00+01:00").getTime() / 1000);
+      const before = Math.floor((new Date(window.end + "T00:00:00+01:00").getTime() + 86400000) / 1000);
       const activities: any[] = [];
       for (let page = 1; page <= 3; page++) {
         const batch = await stravaFetch("https://www.strava.com/api/v3/athlete/activities?after=" + after + "&before=" + before + "&page=" + page + "&per_page=100", connection.token);
@@ -215,7 +218,7 @@ Deno.serve(async (req: Request) => {
           date, distance_km: Math.round(Number(a.distance || 0) / 10) / 100,
           moving_time: Number(a.moving_time || 0)
         };
-      }).filter(a => a.type && a.date >= "2026-12-15" && a.date <= "2027-01-15" && a.distance_km > 0);
+      }).filter(a => a.type && a.date >= window.start && a.date <= window.end && a.distance_km > 0);
       return json(200, { success: true, activities: filtered, athlete_id: connection.athleteId });
     }
 
