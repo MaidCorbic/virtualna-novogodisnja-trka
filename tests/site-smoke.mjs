@@ -859,6 +859,44 @@ async function inspect(label, contextOptions) {
       `${label}: Santa continues moving when the page is scrolled to the footer: ${JSON.stringify(footerMovement)}`);
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   }
+
+  if (label === "mobile-390") {
+    const mobileMenu = page.locator(".menu-toggle");
+    if (await mobileMenu.isVisible() && await mobileMenu.getAttribute("aria-expanded") === "true") {
+      await mobileMenu.click();
+    }
+    await page.locator("#organizator").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(450);
+    const organiserLayout = await page.evaluate(() => {
+      const section = document.querySelector("#organizator");
+      const wrapper = section?.querySelector(":scope > .organizer-layout");
+      const image = wrapper?.querySelector(".organizer-photo-wrap img");
+      const rect = node => { const r=node?.getBoundingClientRect(); return r?{top:Math.round(r.top),bottom:Math.round(r.bottom),left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),height:Math.round(r.height)}:null; };
+      return {
+        section:rect(section), wrapper:rect(wrapper), image:rect(image),
+        sectionDisplay:section?getComputedStyle(section).display:"",
+        sectionMinHeight:section?getComputedStyle(section).minHeight:"",
+        wrapperColumns:wrapper?getComputedStyle(wrapper).gridTemplateColumns:"",
+        previous:rect(section?.previousElementSibling),
+        next:rect(section?.nextElementSibling),
+        viewport:window.innerWidth,
+        scrollWidth:document.documentElement.scrollWidth
+      };
+    });
+    console.log("MOBILE_ORGANISER_VISUAL "+JSON.stringify(organiserLayout));
+    await page.screenshot({path:"artifacts/mobile-390-organiser-context.png",fullPage:false});
+    await page.locator("#organizator").screenshot({path:"artifacts/mobile-390-organiser-section.png"});
+    const themeToggle = page.locator("#theme-toggle");
+    if (await themeToggle.isVisible()) {
+      await themeToggle.click();
+      await page.waitForFunction(() => document.documentElement.getAttribute("data-theme") === "dark");
+      await page.waitForTimeout(250);
+      await page.screenshot({path:"artifacts/mobile-390-organiser-dark.png",fullPage:false});
+      await themeToggle.click();
+      await page.waitForFunction(() => document.documentElement.getAttribute("data-theme") === "light");
+    }
+  }
+
   await page.screenshot({ path: `artifacts/${label}.png`, fullPage: true });
   await context.close();
 }
