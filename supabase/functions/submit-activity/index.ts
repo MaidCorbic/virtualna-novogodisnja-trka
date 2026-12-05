@@ -100,12 +100,14 @@ Deno.serve(async (req) => {
     const distance = Number(form.get("distance_km"));
     const date = String(form.get("activity_date") || "");
     const note = String(form.get("participant_note") || "").trim();
+    const submissionMethod = String(form.get("submission_method") || "evidence");
     const proof = form.get("proof");
     const participantPhoto = form.get("participant_photo");
 
     if (!/^VNT27-[0-9]{6}$/.test(code) || token.length < 32 || token.length > 200) {
       return json(400, { error: "Unesi ispravan učesnički kod i pristupni token." });
     }
+    if (!["evidence", "manual"].includes(submissionMethod)) return json(400, { error: "Odabran je neispravan način prijave." });
     if (!["running","walking","hiking","cycling","swimming","ferata","other"].includes(type)) {
       return json(400, { error: "Odabrana vrsta aktivnosti nije podržana." });
     }
@@ -120,11 +122,12 @@ Deno.serve(async (req) => {
     const today = localSarajevoDate();
     if (today < "2026-12-15" || today > "2027-01-15") return json(403, { error: "Period dostave aktivnosti nije otvoren." });
     if (note.length > 500) return json(400, { error: "Napomena može sadržavati najviše 500 znakova." });
-    if (!(proof instanceof File) || proof.size < 1 || proof.size > 10 * 1024 * 1024) {
+    if (submissionMethod === "manual" && note.length < 10) return json(400, { error: "Za ručni unos napiši napomenu od najmanje 10 znakova." });
+    if (submissionMethod === "evidence" && (!(proof instanceof File) || proof.size < 1 || proof.size > 10 * 1024 * 1024)) {
       return json(400, { error: "Dodaj dokaz u dozvoljenom formatu, veličine do 10 MB." });
     }
     const allowedFileTypes = ["image/jpeg","image/png","image/webp","application/pdf"];
-    if (!allowedFileTypes.includes(proof.type)) return json(400, { error: "Dozvoljeni su JPG, PNG, WEBP ili PDF fajlovi." });
+    if (submissionMethod === "evidence" && !allowedFileTypes.includes((proof as File).type)) return json(400, { error: "Dozvoljeni su JPG, PNG, WEBP ili PDF fajlovi." });
     if (participantPhoto instanceof File && participantPhoto.size > 0) {
       if (participantPhoto.size > 5 * 1024 * 1024) return json(400, { error: "Fotografija može biti velika najviše 5 MB." });
       if (!["image/jpeg", "image/png", "image/webp"].includes(participantPhoto.type)) return json(400, { error: "Fotografija mora biti JPG, PNG ili WEBP." });
@@ -184,8 +187,11 @@ Deno.serve(async (req) => {
       return json(429, { error: "Dosegnut je dozvoljeni broj slanja. Pokušaj ponovo kasnije." });
     }
 
-    const bytes = new Uint8Array(await proof.arrayBuffer());
-    if (!validFileSignature(bytes, proof.type)) return json(400, { error: "Sadržaj fajla ne odgovara odabranom formatu." });
+    let bytes: Uint8Array | null = null;
+    if (submissionMethod === "evidence" && proof instanceof File) {
+      bytes = new Uint8Array(await proof.arrayBuffer());
+      if (!validFileSignature(bytes, proof.type)) return json(400, { error: "Sadržaj fajla ne odgovara odabranom formatu." });
+    }
 
     let photoBytes: Uint8Array | null = null;
     let photoExtension = "";
@@ -195,14 +201,17 @@ Deno.serve(async (req) => {
       photoExtension = ({ "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp" } as Record<string,string>)[participantPhoto.type];
     }
 
-    const extension = ({ "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp", "application/pdf":"pdf" } as Record<string,string>)[proof.type];
-    const objectPath = `${participant.participant_id}/${crypto.randomUUID()}.${extension}`;
-    const { error: uploadError } = await admin.storage.from("activity-proofs").upload(objectPath, bytes, {
-      contentType: proof.type, upsert: false
-    });
-    if (uploadError) {
-      console.error("Private evidence upload failed:", uploadError.message);
-      return json(500, { error: "Dokaz nije moguće sačuvati. Pokušaj ponovo." });
+    let objectPath: string | null = null;
+    if (submissionMethod === "evidence" && proof instanceof File && bytes) {
+      const extension = ({ "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp", "application/pdf":"pdf" } as Record<string,string>)[proof.type];
+      objectPath = `${participant.participant_id}/${crypto.randomUUID()}.${extension}`;
+      const { error: uploadError } = await admin.storage.from("activity-proofs").upload(objectPath, bytes, {
+        contentType: proof.type, upsert: false
+      });
+      if (uploadError) {
+        console.error("Private evidence upload failed:", uploadError.message);
+        return json(500, { error: "Dokaz nije moguće sačuvati. Pokušaj ponovo." });
+      }
     }
 
     let photoObjectPath: string | null = null;
@@ -212,7 +221,7 @@ Deno.serve(async (req) => {
         contentType: participantPhoto.type, upsert: false
       });
       if (photoUploadError) {
-        await admin.storage.from("activity-proofs").remove([objectPath]);
+        if (objectPath) await admin.storage.from("activity-proofs").remove([objectPath]);
         console.error("Optional participant photo upload failed:", photoUploadError.message);
         return json(500, { error: "Fotografiju nije moguće sačuvati. Pokušaj ponovo ili pošalji aktivnost bez nje." });
       }
@@ -224,17 +233,18 @@ Deno.serve(async (req) => {
       distance_km: distance,
       activity_date: date,
       proof_object_path: objectPath,
+      submission_method: submissionMethod,
       photo_object_path: photoObjectPath,
       participant_note: note || null,
       review_status: "pending"
     });
     if (insertError) {
-      await admin.storage.from("activity-proofs").remove([objectPath, ...(photoObjectPath ? [photoObjectPath] : [])]);
+      await admin.storage.from("activity-proofs").remove([...(objectPath ? [objectPath] : []), ...(photoObjectPath ? [photoObjectPath] : [])]);
       console.error("Activity record insert failed:", insertError.message);
       return json(500, { error: "Prijava aktivnosti nije sačuvana. Pokušaj ponovo." });
     }
 
-    return json(201, { success: true, message: "Aktivnost je uspješno dostavljena i čeka pregled organizatora." });
+    return json(201, { success: true, message: submissionMethod === "manual" ? "Ručni unos je uspješno dostavljen i čeka posebnu provjeru organizatora. Kilometri se ne priznaju dok aktivnost ne bude odobrena." : "Aktivnost je uspješno dostavljena i čeka pregled organizatora." });
   } catch (error) {
     console.error("Activity submission failed:", error instanceof Error ? error.message : "unknown error");
     return json(400, { error: "Podaci nisu mogli biti obrađeni. Provjeri obrazac i pokušaj ponovo." });
