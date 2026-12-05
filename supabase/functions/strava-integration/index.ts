@@ -27,6 +27,11 @@ async function sha256(value: string): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", encoder.encode(value));
   return [...new Uint8Array(digest)].map(x => x.toString(16).padStart(2, "0")).join("");
 }
+async function keyedHash(secret: string, value: string): Promise<string> {
+  const key = await crypto.subtle.importKey("raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const signature = await crypto.subtle.sign("HMAC", key, encoder.encode(value));
+  return [...new Uint8Array(signature)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
 async function encryptionKey(): Promise<CryptoKey> {
   const secret = Deno.env.get("STRAVA_TOKEN_ENCRYPTION_KEY");
   if (!secret || secret.length < 32) throw new Error("STRAVA_TOKEN_ENCRYPTION_KEY is not configured");
