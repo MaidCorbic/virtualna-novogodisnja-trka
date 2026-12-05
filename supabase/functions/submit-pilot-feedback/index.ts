@@ -98,15 +98,27 @@ Deno.serve(async (request: Request) => {
       return json(400, { error: "Sigurnosni identifikator ankete nije ispravan." });
     }
 
-    const ip = getClientIp(request);
-    if (!ip) {
-      return json(503, { error: "Sigurnosna provjera trenutno nije dostupna. Pokušaj kasnije." });
-    }
-
     const admin = createClient(supabaseUrl, serviceKey, {
       auth: { persistSession: false, autoRefreshToken: false }
     });
     const respondentHash = await keyedHash(serviceKey, "pilot-feedback-respondent:" + respondentToken);
+    const { data: existingSubmission, error: existingError } = await admin
+      .from("pilot_feedback")
+      .select("id")
+      .eq("respondent_hash", respondentHash)
+      .maybeSingle();
+    if (existingError) {
+      console.error("Pilot feedback duplicate check failed:", existingError.message);
+      return json(503, { error: "Provjera prethodne ocjene trenutno nije dostupna. Pokušaj kasnije." });
+    }
+    if (existingSubmission) {
+      return json(409, { error: "Već si ocijenio/la pilot-projekat.", already_submitted: true });
+    }
+
+    const ip = getClientIp(request);
+    if (!ip) {
+      return json(503, { error: "Sigurnosna provjera trenutno nije dostupna. Pokušaj kasnije." });
+    }
     const ipHash = await keyedHash(serviceKey, "pilot-feedback-ip:" + ip);
     const { data: allowed, error: limitError } = await admin.rpc("consume_pilot_feedback_rate_limit", {
       p_ip_hash: ipHash
