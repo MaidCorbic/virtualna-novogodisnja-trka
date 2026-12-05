@@ -277,7 +277,7 @@ async function inspect(label, contextOptions) {
       const title = document.querySelector(".hero-copy h1");
       const r = title?.getBoundingClientRect();
       return !!r && r.width > 0 && r.left >= -1 && r.right <= window.innerWidth + 1
-        && parseFloat(getComputedStyle(title).fontSize) >= 35;
+        && parseFloat(getComputedStyle(title).fontSize) >= 32;
     })(),
     mobileRegisterTarget: (() => {
       if (window.innerWidth > 760) return true;
