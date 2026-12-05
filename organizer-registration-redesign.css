@@ -1512,3 +1512,36 @@ html[data-palette="dark"] #zona-za-ucesnike .participant-zone-heading .section-k
 @media (prefers-reduced-motion: reduce) {
   .race-radio__drag-handle { transition: none !important; }
 }
+
+
+/* Preserve the gold accessibility shortcut in the dark mobile palette as well. */
+@media (max-width: 760px) {
+  html[data-theme="dark"] body .site-header .mobile-header-social .mobile-header-accessibility,
+  html[data-palette="dark"] body .site-header .mobile-header-social .mobile-header-accessibility {
+    border: 1px solid rgba(177,132,57,.58) !important;
+    background: linear-gradient(145deg,#f5dfad 0%,#e7c477 100%) !important;
+    background-color: #e7c477 !important;
+    color: #102744 !important;
+    box-shadow: 0 3px 10px rgba(93,67,27,.14), inset 0 1px rgba(255,255,255,.72) !important;
+  }
+  html[data-theme="dark"] body .site-header .mobile-header-social .mobile-header-accessibility svg,
+  html[data-palette="dark"] body .site-header .mobile-header-social .mobile-header-accessibility svg {
+    fill: none !important;
+    stroke: currentColor !important;
+    color: #102744 !important;
+  }
+}
+@media (max-width: 350px) {
+  .site-header .mobile-header-social .mobile-header-accessibility {
+    flex-basis: 31px !important;
+    width: 31px !important;
+    min-width: 31px !important;
+    max-width: 31px !important;
+    height: 31px !important;
+    min-height: 31px !important;
+  }
+  .site-header .mobile-header-social .mobile-header-accessibility svg {
+    width: 19px !important;
+    height: 19px !important;
+  }
+}
