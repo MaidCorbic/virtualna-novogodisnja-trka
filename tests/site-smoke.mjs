@@ -29,6 +29,7 @@ async function inspectPublicThemeSwitching(page,label) {
   for(const expected of ["dark","light"]) {
     await toggle.click();
     await page.waitForFunction(theme=>document.documentElement.getAttribute("data-theme")===theme,expected);
+    await page.waitForTimeout(250); // allow CSS color/background transitions to settle before contrast sampling
     const audit=await page.evaluate(()=>{
       const parse=value=>{const parts=String(value||"").match(/[\d.]+/g);return parts&&parts.length>=3?[+parts[0],+parts[1],+parts[2],parts.length>3?+parts[3]:1]:null;};
       const composite=(front,back)=>front?[0,1,2].map(i=>front[i]*front[3]+back[i]*(1-front[3])).concat(1):back;
@@ -113,6 +114,7 @@ async function inspectAdminThemeSwitching(page,label) {
   for(const expected of ["dark","light"]){
     await toggle.click();
     await page.waitForFunction(theme=>document.documentElement.getAttribute("data-admin-theme")===theme,expected);
+    await page.waitForTimeout(250); // sample the settled palette, not the first animation frame
     const audit=await page.evaluate(()=>{
       const parse=v=>{const m=String(v||"").match(/[\d.]+/g);return m&&m.length>=3?[+m[0],+m[1],+m[2]]:null;};
       const lum=c=>{const x=c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*x[0]+.7152*x[1]+.0722*x[2];};
@@ -136,6 +138,7 @@ async function inspectAdminThemeSwitching(page,label) {
 async function inspectAdminDashboardTheme(page,label) {
   await page.locator("#admin-theme-toggle").click();
   await page.waitForFunction(()=>document.documentElement.getAttribute("data-admin-theme")==="dark");
+  await page.waitForTimeout(250);
   const audit=await page.evaluate(()=>{
     const parse=v=>{const m=String(v||"").match(/[\d.]+/g);return m&&m.length>=3?[+m[0],+m[1],+m[2]]:null;};
     const lum=c=>{const x=c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*x[0]+.7152*x[1]+.0722*x[2];};
@@ -151,6 +154,7 @@ async function inspectAdminDashboardTheme(page,label) {
   assert.ok(audit.scrollWidth<=audit.viewport+1,label+": dashboard remains in viewport in dark theme: "+JSON.stringify(audit));
   await page.locator("#admin-theme-toggle").click();
   await page.waitForFunction(()=>document.documentElement.getAttribute("data-admin-theme")==="light");
+  await page.waitForTimeout(250);
   console.log("ADMIN_DASHBOARD_THEME_AUDIT "+label+" "+JSON.stringify(audit));
 }
 async function inspect(label, contextOptions) {
