@@ -61,33 +61,40 @@
   const closeButton = document.getElementById('a11y-panel-close');
   const summary = panel.querySelector('summary');
   const mobileOpener = document.getElementById('nav-a11y-open');
-  const focusOpener = () => {
+  const focusTrigger = () => {
     if (mobileOpener && window.matchMedia('(max-width: 760px)').matches) {
       mobileOpener.focus({ preventScroll: true });
     } else {
       summary?.focus({ preventScroll: true });
     }
   };
+  const focusPanelEntry = () => {
+    if (mobileOpener && window.matchMedia('(max-width: 760px)').matches) {
+      closeButton?.focus({ preventScroll: true });
+    } else {
+      summary?.focus({ preventScroll: true });
+    }
+  };
   closeButton?.addEventListener('click', () => {
     panel.open = false;
-    focusOpener();
+    focusTrigger();
   });
   document.querySelectorAll('.contact-accessibility-link').forEach(link => {
     link.addEventListener('click', () => {
       panel.open = true;
-      window.setTimeout(focusOpener, 0);
+      window.setTimeout(focusPanelEntry, 0);
     });
   });
   const navOpenButton = document.getElementById('nav-a11y-open');
   navOpenButton?.addEventListener('click', () => {
     panel.open = true;
-    focusOpener();
+    focusPanelEntry();
   });
 
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && panel.open) {
       panel.open = false;
-      focusOpener();
+      focusTrigger();
     }
   });
 })();
