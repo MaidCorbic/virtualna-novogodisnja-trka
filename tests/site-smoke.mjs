@@ -26,9 +26,13 @@ async function ensureThemeControlVisible(page, selector, menuSelector, label) {
 async function inspectPublicThemeSwitching(page,label) {
   const toggle=await ensureThemeControlVisible(page,"#theme-toggle",".menu-toggle",label);
   assert.equal(await page.locator("html").getAttribute("data-theme"),"light",label+": page starts in light theme");
+  assert.equal(await page.locator("html").getAttribute("data-palette"),"light",label+": page starts in light palette");
   for(const expected of ["dark","light"]) {
     await toggle.click();
-    await page.waitForFunction(theme=>document.documentElement.getAttribute("data-theme")===theme,expected);
+    const option=page.locator('#theme-menu [data-theme-choice="'+expected+'"]');
+    await option.waitFor({state:"visible",timeout:5000});
+    await option.click();
+    await page.waitForFunction(theme=>document.documentElement.getAttribute("data-theme")===theme && document.documentElement.getAttribute("data-palette")===theme,expected);
     await page.waitForTimeout(250); // allow CSS color/background transitions to settle before contrast sampling
     const audit=await page.evaluate(()=>{
       const parse=value=>{const parts=String(value||"").match(/[\d.]+/g);return parts&&parts.length>=3?[+parts[0],+parts[1],+parts[2],parts.length>3?+parts[3]:1]:null;};
@@ -72,6 +76,7 @@ async function inspectPublicThemeSwitching(page,label) {
       const nav=document.querySelector("#glavna-navigacija"),ns=nav?getComputedStyle(nav):null,firstLink=nav?.querySelector("a");
       return{
         theme:document.documentElement.getAttribute("data-theme"),
+        palette:document.documentElement.getAttribute("data-palette"),
         bodyColor:bodyStyle.color,bodyBackground:bodyStyle.backgroundColor,
         bodyContrast:+ratio(parse(bodyStyle.color)||[232,238,246],bodyBg).toFixed(2),
         nav:{display:ns?.display,background:ns?.backgroundColor,linkColor:firstLink?getComputedStyle(firstLink).color:null},
@@ -83,6 +88,7 @@ async function inspectPublicThemeSwitching(page,label) {
       };
     });
     assert.equal(audit.theme,expected,label+": public theme state updates to "+expected);
+    assert.equal(audit.palette,expected,label+": public colour palette remains synchronized with the theme");
     assert.equal(audit.themeButton.pressed,String(expected==="dark"),label+": public theme aria-pressed matches state");
     assert.ok(audit.bodyContrast>=4.5,label+": body text remains readable: "+JSON.stringify(audit));
     assert.ok(!audit.weakText.length,label+": text contrast is maintained: "+JSON.stringify(audit.weakText));
