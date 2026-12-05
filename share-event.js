@@ -1,13 +1,13 @@
 (() => {
   "use strict";
 
-  const button = document.getElementById("nav-share-event");
-  const label = document.getElementById("nav-share-event-label");
-  if (!button || !label) return;
+  const buttons = [...document.querySelectorAll("#nav-share-event, [data-share-invite]")];
+  if (!buttons.length) return;
 
   const messages = {
     bs: {
       label: "Podijeli izazov",
+      invite: "Pozovi prijatelja",
       copied: "Pozivnica kopirana",
       error: "Kopiranje nije uspjelo",
       title: "Virtualna novogodišnja trka Tuzla 2026/2027",
@@ -15,6 +15,7 @@
     },
     en: {
       label: "Share the challenge",
+      invite: "Invite a friend",
       copied: "Invitation copied",
       error: "Could not copy invitation",
       title: "Virtual New Year Race Tuzla 2026/2027",
@@ -22,6 +23,7 @@
     },
     de: {
       label: "Challenge teilen",
+      invite: "Freund einladen",
       copied: "Einladung kopiert",
       error: "Einladung konnte nicht kopiert werden",
       title: "Virtueller Neujahrslauf Tuzla 2026/2027",
@@ -41,16 +43,23 @@
     return canonical?.href || window.location.href.split("#")[0];
   }
 
-  function updateLabel(value) {
-    label.textContent = value || currentCopy().label;
-    button.setAttribute("aria-label", label.textContent);
-    button.title = label.textContent;
+  function updateLabels() {
+    const copy = currentCopy();
+    buttons.forEach(button => {
+      const label = button.querySelector("#nav-share-event-label, [data-invite-label]");
+      if (label) label.textContent = button.hasAttribute("data-share-invite") ? copy.invite : copy.label;
+      button.setAttribute("aria-label", button.textContent.trim());
+      button.title = button.textContent.trim();
+    });
   }
 
   function announce(value) {
     window.clearTimeout(resetTimer);
-    updateLabel(value);
-    resetTimer = window.setTimeout(() => updateLabel(), 2600);
+    buttons.forEach(button => {
+      const label = button.querySelector("#nav-share-event-label, [data-invite-label]");
+      if (label) label.textContent = value;
+    });
+    resetTimer = window.setTimeout(updateLabels, 2600);
   }
 
   async function copyInvitation(text) {
@@ -76,32 +85,25 @@
     }
   }
 
-  button.addEventListener("click", async () => {
+  buttons.forEach(button => button.addEventListener("click", async () => {
     const copy = currentCopy();
     const url = getUrl();
-    const fullText = copy.text + "\n" + url;
+    const fullText = copy.text + "\\n" + url;
 
     if (typeof navigator.share === "function") {
       try {
-        await navigator.share({
-          title: copy.title,
-          text: copy.text,
-          url
-        });
+        await navigator.share({ title: copy.title, text: copy.text, url });
         return;
       } catch (error) {
-        // A visitor cancelling the native share sheet should not trigger
-        // an unexpected clipboard action.
         if (error?.name === "AbortError") return;
       }
     }
-
     await copyInvitation(fullText);
-  });
+  }));
 
   window.addEventListener("race-language-change", () => {
     window.clearTimeout(resetTimer);
-    updateLabel();
+    updateLabels();
   });
-  updateLabel();
+  updateLabels();
 })();
