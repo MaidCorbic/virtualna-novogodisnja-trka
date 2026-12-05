@@ -71,7 +71,7 @@ async function inspectPublicThemeSwitching(page,label) {
       const themeButton=document.querySelector("#theme-toggle"),buttonStyle=themeButton?getComputedStyle(themeButton):null;
       const buttonFg=buttonStyle?parse(buttonStyle.color):null,buttonBg=themeButton?bgBehind(themeButton):null;
       const buttonGradientColors=buttonStyle?.backgroundImage&&buttonStyle.backgroundImage!=="none"
-        ? (buttonStyle.backgroundImage.match(/#[0-9a-f]{3,8}|rgba?\\([^)]*\\)/gi)||[]).map(parse).filter(Boolean)
+        ? (buttonStyle.backgroundImage.match(/#[0-9a-f]{3,8}|rgba?[(][^)]*[)]/gi)||[]).map(parse).filter(Boolean)
         : [];
       const buttonContrastStops=buttonFg
         ? (buttonGradientColors.length?buttonGradientColors.map(color=>+ratio(buttonFg,color).toFixed(2)):(buttonBg?[+ratio(buttonFg,buttonBg).toFixed(2)]:[]))
