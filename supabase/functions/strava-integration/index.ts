@@ -241,8 +241,8 @@ Deno.serve(async (req: Request) => {
       const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
       if (!ip || ip.length > 64) return json(503, { error: "Sigurnosna provjera trenutno nije dostupna." });
       const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
-      const ipHash = await sha256(serviceKey + ":activity-ip:" + ip);
-      const participantHash = await sha256(serviceKey + ":activity-participant:" + participant.participant_id);
+      const ipHash = await keyedHash(serviceKey, "activity-ip:" + ip);
+      const participantHash = await keyedHash(serviceKey, "activity-participant:" + participant.participant_id);
       const { data: allowed, error: rateError } = await admin.rpc("consume_activity_submission_rate_limit", {
         p_ip_hash: ipHash, p_participant_hash: participantHash
       });
