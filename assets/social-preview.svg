@@ -10,13 +10,31 @@
   <rect width="1200" height="630" fill="url(#bg)"/>
   <rect width="1200" height="630" fill="url(#stars)"/>
   <circle cx="990" cy="160" r="340" fill="url(#glow)"/>
-  <path d="M0 470 Q180 420 360 478 T720 465 T1200 440 V630 H0Z" fill="#071321" opacity=".8"/>
-  <path d="M0 515 Q210 465 410 515 T810 500 T1200 470" fill="none" stroke="#c49a59" stroke-opacity=".45" stroke-width="3"/>
-  <g fill="#d6ad63" opacity=".8"><circle cx="900" cy="278" r="4"/><circle cx="958" cy="310" r="3"/><circle cx="1035" cy="260" r="4"/><circle cx="1100" cy="315" r="3"/></g>
-  <g stroke="#e7c783" stroke-width="3" opacity=".75"><path d="M900 220v-54m0 0l-16 22m16-22l16 22"/><path d="M1020 205v-70m0 0l-18 25m18-25l18 25"/><path d="M1110 250v-48m0 0l-14 19m14-19l14 19"/></g>
-  <g fill="#e8c77e" opacity=".8"><rect x="865" y="225" width="72" height="85" rx="3" opacity=".14"/><rect x="985" y="210" width="72" height="100" rx="3" opacity=".16"/><rect x="1080" y="255" width="60" height="55" rx="3" opacity=".16"/></g>
-  <path d="M760 630 C820 555 830 510 900 485 C975 458 1035 492 1200 400" fill="none" stroke="#d7b36e" stroke-width="12" opacity=".2"/>
-  <path d="M760 630 C820 555 830 510 900 485 C975 458 1035 492 1200 400" fill="none" stroke="#f0d49a" stroke-width="2.5" stroke-dasharray="13 15" opacity=".8"/>
+  <path d="M650 390 Q760 305 850 350 Q930 265 1010 330 Q1090 270 1200 325 V630 H650Z" fill="#29465e" opacity=".75"/>
+  <path d="M650 430 Q770 350 875 395 Q970 325 1070 382 Q1140 345 1200 375 V630 H650Z" fill="#172f49"/>
+  <path d="M650 474 Q780 438 900 465 Q1030 420 1200 455 V630 H650Z" fill="#10263e"/>
+  <g fill="#10243a" stroke="#d7bb86" stroke-opacity=".28" stroke-width="2">
+    <path d="M690 462v-74h36v74z M684 388h48l-24-18z"/><path d="M742 470v-108h50v108z M738 362h58l-29-22z"/>
+    <path d="M806 466v-82h43v82z M802 384h51l-25-19z"/><path d="M866 470v-118h58v118z M860 352h70l-35-25z"/>
+    <path d="M940 466v-86h46v86z M936 380h54l-27-20z"/><path d="M1002 470v-104h56v104z M997 366h66l-33-24z"/>
+    <path d="M1072 466v-76h44v76z M1068 390h52l-26-20z"/><path d="M1130 470v-95h48v95z M1125 375h58l-29-23z"/>
+  </g>
+  <g fill="#0b2035" stroke="#d8bb83" stroke-width="2" stroke-opacity=".7">
+    <path d="M765 360v-106h8v106z M761 254l8-22 8 22z M758 283h22v5h-22z"/>
+    <path d="M963 378v-132h8v132z M959 246l8-25 8 25z M956 278h22v5h-22z"/>
+    <path d="M1090 389v-98h7v98z M1086 291l7-20 8 20z M1083 316h21v5h-21z"/>
+  </g>
+  <g fill="#d9b978" opacity=".9"><path d="M830 390q17-29 34 0z M1030 373q18-31 36 0z M1150 381q13-22 26 0z"/></g>
+  <g fill="#f2d69b" opacity=".8">
+    <rect x="700" y="412" width="7" height="10" rx="1"/><rect x="751" y="388" width="8" height="11" rx="1"/>
+    <rect x="818" y="405" width="7" height="10" rx="1"/><rect x="880" y="375" width="8" height="12" rx="1"/>
+    <rect x="950" y="400" width="8" height="10" rx="1"/><rect x="1016" y="390" width="8" height="11" rx="1"/>
+    <rect x="1083" y="414" width="7" height="10" rx="1"/><rect x="1143" y="401" width="8" height="11" rx="1"/>
+  </g>
+  <path d="M0 520 Q240 470 470 520 T900 515 T1200 485 V630 H0Z" fill="#071321" opacity=".88"/>
+  <path d="M0 545 Q240 495 470 545 T900 540 T1200 510" fill="none" stroke="#c49a59" stroke-opacity=".42" stroke-width="3"/>
+  <path d="M670 630 Q830 570 920 570 T1200 535" fill="none" stroke="#d7b36e" stroke-width="9" opacity=".16"/>
+  <path d="M670 630 Q830 570 920 570 T1200 535" fill="none" stroke="#f0d49a" stroke-width="2" stroke-dasharray="10 13" opacity=".65"/>
   <g transform="translate(72 75)">
     <rect width="8" height="420" rx="4" fill="url(#gold)"/>
     <text x="38" y="38" fill="#e6c47e" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" letter-spacing="6">IZ TUZLE · ZA CIJELI SVIJET</text>
