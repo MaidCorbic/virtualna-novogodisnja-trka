@@ -765,3 +765,68 @@ html[data-palette="dark"] #prijava .registration-card .registration-submit:hover
     transition: none !important;
   }
 }
+
+
+/* Final phone alignment + desktop spacing and hero CTA visibility. */
+/* Mobile: centre both the edition label and the complete zero-fee badge
+   within the registration intro, regardless of inherited section alignment. */
+@media (max-width: 760px) {
+  #prijava .registration-cta-copy {
+    align-items: stretch !important;
+  }
+  #prijava .registration-cta-copy .registration-cta-topline {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    margin-inline: auto !important;
+    text-align: center !important;
+  }
+  #prijava .registration-cta-copy .registration-cta-topline > .section-kicker {
+    display: flex !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    align-self: center !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+  }
+  #prijava .registration-cta-copy .registration-cta-season {
+    display: block !important;
+    width: 100% !important;
+    align-self: center !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+  }
+  #prijava .registration-cta-copy .registration-cta-price {
+    display: flex !important;
+    width: max-content !important;
+    max-width: 100% !important;
+    align-self: center !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto 15px !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+  }
+}
+
+/* Desktop: remove the doubled vertical gap between organiser and registration,
+   while keeping the mobile section rhythm unchanged. */
+@media (min-width: 761px) {
+  #organizator.organizer-section {
+    padding-top: clamp(36px, 4vw, 54px) !important;
+    padding-bottom: 22px !important;
+  }
+  #prijava.registration-cta-section {
+    padding-top: 22px !important;
+    padding-bottom: clamp(40px, 5vw, 62px) !important;
+  }
+  /* The two prominent hero calls to action are retained on phones only. */
+  #pocetak .hero-actions {
+    display: none !important;
+  }
+}
