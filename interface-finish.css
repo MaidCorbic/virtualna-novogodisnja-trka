@@ -3371,23 +3371,6 @@ html[data-theme="dark"] .runner-gift-message small {border-color:#40556a;color:#
   color:#e9d5ad!important; font-size:9px!important; font-weight:850!important;
   letter-spacing:.19em!important; line-height:1.2!important; text-align:center!important;
 }
-#pocetak .challenge-card-season {
-  display:flex!important; align-items:center!important; justify-content:center!important;
-  flex-wrap:wrap!important; gap:10px!important; width:100%!important; margin:0!important;
-  color:#f4f7fb!important; font-family:Sora,Inter,sans-serif!important;
-  font-size:clamp(25px,3vw,38px)!important; font-weight:850!important;
-  letter-spacing:-.055em!important; line-height:1!important; text-align:center!important;
-}
-#pocetak .challenge-season-city { color:#fff!important; }
-#pocetak .challenge-season-divider {
-  display:inline-block!important; width:5px!important; height:5px!important;
-  border-radius:50%!important; background:#d8b775!important;
-  box-shadow:0 0 0 5px rgba(216,183,117,.1)!important;
-}
-#pocetak .challenge-season-years {
-  color:#d9e6f0!important; font-size:.68em!important; font-weight:650!important;
-  letter-spacing:.025em!important; font-variant-numeric:tabular-nums!important;
-}
 #pocetak .challenge-main-period {
   position:relative!important; display:grid!important; justify-items:center!important;
   gap:11px!important; margin:0!important; padding:clamp(17px,1.8vw,23px)!important;
@@ -3501,9 +3484,7 @@ html[data-theme="dark"] .runner-gift-message small {border-color:#40556a;color:#
   #pocetak .hero-event-card.challenge-glow-card { gap:12px!important; padding:17px!important; border-radius:22px!important; }
   #pocetak .hero-event-card.challenge-glow-card:before { inset:7px; border-radius:16px; }
   #pocetak .challenge-card-brand { min-height:26px!important; font-size:8px!important; letter-spacing:.15em!important; }
-  #pocetak .challenge-card-season { gap:8px!important; font-size:clamp(24px,7vw,32px)!important; }
-  #pocetak .challenge-season-divider { width:4px!important; height:4px!important; }
-  #pocetak .challenge-main-period { gap:10px!important; padding:15px 11px!important; border-radius:16px!important; }
+#pocetak .challenge-main-period { gap:10px!important; padding:15px 11px!important; border-radius:16px!important; }
   #pocetak .challenge-period-label { font-size:9px!important; letter-spacing:.13em!important; }
   #pocetak .challenge-dates { gap:7px!important; }
   #pocetak .challenge-date { min-height:39px!important; padding:8px 10px!important; border-radius:10px!important; font-size:clamp(12px,3.7vw,15px)!important; }
