@@ -12,6 +12,147 @@ function windowWidthForLabel(label) {
   const match = label.match(/^mobile-(\d+)$/);
   return match ? Number(match[1]) : 0;
 }
+
+async function ensureThemeControlVisible(page, selector, menuSelector, label) {
+  const control=page.locator(selector);
+  if(await control.isVisible()) return control;
+  const menu=page.locator(menuSelector);
+  if(await menu.isVisible() && await menu.getAttribute("aria-expanded")!=="true") await menu.click();
+  await control.waitFor({state:"visible",timeout:5000});
+  assert.equal(await control.isVisible(),true,label+": theme control is reachable");
+  return control;
+}
+
+async function inspectPublicThemeSwitching(page,label) {
+  const toggle=await ensureThemeControlVisible(page,"#theme-toggle",".menu-toggle",label);
+  assert.equal(await page.locator("html").getAttribute("data-theme"),"light",label+": page starts in light theme");
+  for(const expected of ["dark","light"]) {
+    await toggle.click();
+    await page.waitForFunction(theme=>document.documentElement.getAttribute("data-theme")===theme,expected);
+    const audit=await page.evaluate(()=>{
+      const parse=value=>{const parts=String(value||"").match(/[\\d.]+/g);return parts&&parts.length>=3?[+parts[0],+parts[1],+parts[2],parts.length>3?+parts[3]:1]:null;};
+      const composite=(front,back)=>front?[0,1,2].map(i=>front[i]*front[3]+back[i]*(1-front[3])).concat(1):back;
+      const lum=c=>{const a=c.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*a[0]+.7152*a[1]+.0722*a[2];};
+      const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+      const bodyStyle=getComputedStyle(document.body),bodyBg=parse(bodyStyle.backgroundColor)||[12,23,39,1];
+      const bgBehind=node=>{
+        const chain=[];
+        for(let n=node;n&&n!==document.documentElement;n=n.parentElement){chain.push(n);if(n===document.body)break;}
+        let bg=bodyBg;
+        for(const n of chain.reverse()){const value=parse(getComputedStyle(n).backgroundColor);if(value&&value[3]>0)bg=composite(value,bg);}
+        return bg;
+      };
+      const selectors=[".site-header .brand-copy strong",".hero-copy h1",".hero-event-card h2",".hero-event-card p",
+        ".quick-facts .fact-item strong",".quick-facts .fact-item small",".section-heading h2",".step-card h3",
+        ".step-card p",".activity-tile-premium strong",".activity-tile-premium small",".registration-card-heading h2",
+        ".registration-field > span",".leaderboard-heading h3",".faq-item summary",".contact-copy h2"];
+      const textChecks=[];
+      for(const selector of selectors){
+        const node=[...document.querySelectorAll(selector)].find(el=>el.getClientRects().length&&!el.closest("[hidden]"));
+        if(!node)continue;
+        const s=getComputedStyle(node),fg=parse(s.color),bg=bgBehind(node);
+        if(!fg||!bg)continue;
+        const size=parseFloat(s.fontSize)||14,weight=parseInt(s.fontWeight,10)||400;
+        const required=size>=24||(size>=18&&weight>=700)?3:4.5;
+        textChecks.push({selector,ratio:+ratio(fg,bg).toFixed(2),required,color:s.color,background:"rgb("+bg.slice(0,3).map(Math.round).join(",")+")"});
+      }
+      const themeButton=document.querySelector("#theme-toggle"),buttonStyle=themeButton?getComputedStyle(themeButton):null;
+      const buttonFg=buttonStyle?parse(buttonStyle.color):null,buttonBg=themeButton?bgBehind(themeButton):null;
+      const inputs=[...document.querySelectorAll("#registracijski-obrazac input:not([type=checkbox]),#registracijski-obrazac select,#dostava-aktivnosti input:not([type=checkbox]),#dostava-aktivnosti select,#provjera-statusa input")];
+      const inputChecks=inputs.filter(el=>el.getClientRects().length).slice(0,4).map(el=>{
+        const s=getComputedStyle(el),fg=parse(s.color),bg=parse(s.backgroundColor);
+        return{tag:el.tagName,name:el.getAttribute("name"),ratio:fg&&bg?+ratio(fg,bg).toFixed(2):null,color:s.color,background:s.backgroundColor};
+      });
+      const socials=[...document.querySelectorAll(".site-header .mobile-header-social a")].map(el=>{
+        const s=getComputedStyle(el),svg=el.querySelector("svg"),r=el.getBoundingClientRect();
+        return{background:s.backgroundColor,color:s.color,radius:s.borderRadius,width:r.width,height:r.height,svgColor:svg?getComputedStyle(svg).color:null};
+      });
+      const access=document.querySelector(".site-header .a11y-widget details > summary"),as=access?getComputedStyle(access):null;
+      const nav=document.querySelector("#glavna-navigacija"),ns=nav?getComputedStyle(nav):null,firstLink=nav?.querySelector("a");
+      return{
+        theme:document.documentElement.getAttribute("data-theme"),
+        bodyColor:bodyStyle.color,bodyBackground:bodyStyle.backgroundColor,
+        bodyContrast:+ratio(parse(bodyStyle.color)||[232,238,246],bodyBg).toFixed(2),
+        nav:{display:ns?.display,background:ns?.backgroundColor,linkColor:firstLink?getComputedStyle(firstLink).color:null},
+        themeButton:{pressed:themeButton?.getAttribute("aria-pressed"),label:document.querySelector("#theme-toggle-label")?.textContent.trim(),color:buttonStyle?.color,background:buttonStyle?.backgroundColor,contrast:buttonFg&&buttonBg?+ratio(buttonFg,buttonBg).toFixed(2):null},
+        textChecks,weakText:textChecks.filter(x=>x.ratio+.01<x.required),
+        inputChecks,weakInputs:inputChecks.filter(x=>x.ratio!==null&&x.ratio<4.5),
+        socials,accessibility:as?{background:as.backgroundColor,color:as.color,radius:as.borderRadius,svgStroke:access?.querySelector(".a11y-widget-icon svg")?getComputedStyle(access.querySelector(".a11y-widget-icon svg")).stroke:null}:null,
+        overflow:{width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth}
+      };
+    });
+    assert.equal(audit.theme,expected,label+": public theme state updates to "+expected);
+    assert.equal(audit.themeButton.pressed,String(expected==="dark"),label+": public theme aria-pressed matches state");
+    assert.ok(audit.bodyContrast>=4.5,label+": body text remains readable: "+JSON.stringify(audit));
+    assert.ok(!audit.weakText.length,label+": text contrast is maintained: "+JSON.stringify(audit.weakText));
+    assert.ok(!audit.weakInputs.length,label+": form control text remains readable: "+JSON.stringify(audit.weakInputs));
+    assert.ok(audit.overflow.scrollWidth<=audit.overflow.width+1,label+": theme switch introduces no horizontal overflow");
+    if(expected==="dark"){
+      if(audit.themeButton.contrast!==null)assert.ok(audit.themeButton.contrast>=4.5,label+": theme switch remains legible: "+JSON.stringify(audit.themeButton));
+      if(windowWidthForLabel(label)>0&&windowWidthForLabel(label)<=760){
+        assert.equal(audit.socials.length,2,label+": both mobile social shortcuts are present");
+        assert.ok(audit.socials.every(x=>x.background==="rgb(244, 246, 248)"&&x.color==="rgb(8, 13, 20)"&&x.radius==="50%"&&x.width>=31&&x.height>=31),
+          label+": social shortcuts have white circles and black icons: "+JSON.stringify(audit.socials));
+        assert.ok(audit.accessibility&&audit.accessibility.background==="rgb(244, 246, 248)"&&audit.accessibility.color==="rgb(8, 13, 20)"&&audit.accessibility.radius==="50%",
+          label+": accessibility shortcut matches the social icon circles: "+JSON.stringify(audit.accessibility));
+      }
+    }
+    if(expected==="dark"&&(label==="desktop"||label==="mobile-iphone")){
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
+      await page.screenshot({path:"artifacts/theme-"+label+"-dark.png",fullPage:false});
+    }
+    console.log("THEME_AUDIT "+label+" "+expected+" "+JSON.stringify(audit));
+  }
+  assert.equal(await page.evaluate(()=>localStorage.getItem("race-theme")),"light",label+": public theme preference persists after toggling back");
+}
+
+async function inspectAdminThemeSwitching(page,label) {
+  const toggle=page.locator("#admin-theme-toggle");
+  await toggle.waitFor({state:"visible",timeout:5000});
+  assert.equal(await page.locator("html").getAttribute("data-admin-theme"),"light",label+": admin starts in light theme");
+  for(const expected of ["dark","light"]){
+    await toggle.click();
+    await page.waitForFunction(theme=>document.documentElement.getAttribute("data-admin-theme")===theme,expected);
+    const audit=await page.evaluate(()=>{
+      const parse=v=>{const m=String(v||"").match(/[\\d.]+/g);return m&&m.length>=3?[+m[0],+m[1],+m[2]]:null;};
+      const lum=c=>{const x=c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*x[0]+.7152*x[1]+.0722*x[2];};
+      const contrast=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+      const get=selector=>{const el=document.querySelector(selector);if(!el)return null;const s=getComputedStyle(el),fg=parse(s.color),bg=parse(s.backgroundColor),r=el.getBoundingClientRect();return{color:s.color,background:s.backgroundColor,contrast:fg&&bg?+contrast(fg,bg).toFixed(2):null,left:r.left,right:r.right};};
+      return{theme:document.documentElement.getAttribute("data-admin-theme"),body:get("body"),heading:get("#login-panel h1"),intro:get("#login-panel .intro"),
+        label:get("#login-form label"),email:get("#admin-email"),password:get("#admin-password"),themeButton:get("#admin-theme-toggle"),
+        viewport:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth};
+    });
+    assert.equal(audit.theme,expected,label+": admin theme switches to "+expected);
+    for(const key of ["heading","intro","label","email","password","themeButton"]){
+      const item=audit[key];if(item?.contrast!==null)assert.ok(item.contrast>=4.5,label+": admin "+key+" contrast too low: "+JSON.stringify(item));
+    }
+    assert.ok(audit.scrollWidth<=audit.viewport+1,label+": admin theme switch adds no horizontal overflow: "+JSON.stringify(audit));
+    if(expected==="dark"&&(label==="admin-mobile-390"||label==="admin-desktop-1440"))await page.screenshot({path:label+"-dark.png",fullPage:false});
+    console.log("ADMIN_THEME_AUDIT "+label+" "+expected+" "+JSON.stringify(audit));
+  }
+  assert.equal(await page.evaluate(()=>localStorage.getItem("race-admin-theme")),"light",label+": admin theme preference persists");
+}
+
+async function inspectAdminDashboardTheme(page,label) {
+  await page.locator("#admin-theme-toggle").click();
+  await page.waitForFunction(()=>document.documentElement.getAttribute("data-admin-theme")==="dark");
+  const audit=await page.evaluate(()=>{
+    const parse=v=>{const m=String(v||"").match(/[\\d.]+/g);return m&&m.length>=3?[+m[0],+m[1],+m[2]]:null;};
+    const lum=c=>{const x=c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*x[0]+.7152*x[1]+.0722*x[2];};
+    const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+    const get=selector=>{const el=document.querySelector(selector);if(!el)return null;const s=getComputedStyle(el),fg=parse(s.color),bg=parse(s.backgroundColor);return{color:s.color,background:s.backgroundColor,contrast:fg&&bg?+ratio(fg,bg).toFixed(2):null};};
+    return{body:get("body"),sidebar:get(".admin-sidebar"),sidebarLink:get(".admin-quick-nav a"),metric:get(".stat-card strong"),
+      metricCard:get(".stat-card"),tableHeader:get(".admin-content-column th"),tableCell:get(".admin-content-column td"),
+      viewport:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth};
+  });
+  for(const key of ["sidebarLink","metric","tableHeader","tableCell"]){
+    const item=audit[key];if(item?.contrast!==null)assert.ok(item.contrast>=4.5,label+": dashboard "+key+" contrast too low: "+JSON.stringify(audit));
+  }
+  assert.ok(audit.scrollWidth<=audit.viewport+1,label+": dashboard remains in viewport in dark theme: "+JSON.stringify(audit));
+  await page.locator("#admin-theme-toggle").click();
+  await page.waitForFunction(()=>document.documentElement.getAttribute("data-admin-theme")==="light");
+  console.log("ADMIN_DASHBOARD_THEME_AUDIT "+label+" "+JSON.stringify(audit));
+}
 async function inspect(label, contextOptions) {
   const context = await browser.newContext({ ...contextOptions, ...(label.startsWith("mobile") ? { reducedMotion: "no-preference" } : {}) });
   const page = await context.newPage();
@@ -134,6 +275,7 @@ async function inspect(label, contextOptions) {
   }
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.waitForTimeout(100);
+  await inspectPublicThemeSwitching(page,label);
 
   const metrics = await page.evaluate(() => ({
     width: document.documentElement.clientWidth,
@@ -622,6 +764,7 @@ async function inspectAdminResponsiveWidths() {
     const response = await page.goto(new URL("admin.html", base).toString(), { waitUntil: "domcontentloaded", timeout: 30000 });
     assert.ok(response && response.ok(), `admin-${width}: page response`);
     await page.locator("#login-form").waitFor({ state: "visible", timeout: 10000 });
+    await inspectAdminThemeSwitching(page,`admin-${mobile?"mobile":"desktop"}-${width}`);
     const login = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
       scroll: document.documentElement.scrollWidth,
@@ -641,6 +784,7 @@ async function inspectAdminResponsiveWidths() {
       document.querySelector("#dashboard").hidden = false;
     });
     await page.locator("#admin-sidebar").waitFor({ state: "attached", timeout: 10000 });
+    await inspectAdminDashboardTheme(page,`admin-${width}`);
     const workspaceNav = await page.evaluate(() => ({
       sidebar: !!document.querySelector("#dashboard .admin-sidebar"),
       groups: document.querySelectorAll("#dashboard .admin-nav-group").length,
