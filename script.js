@@ -1,3 +1,5 @@
+import { SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
+
 (() => {
   "use strict";
 
@@ -481,7 +483,7 @@
       try {
         const requestOptions = {
           method: "POST",
-          headers: { "apikey": "sb_publishable_5n8by1Vhfq3kPkHxKbTDng_A4uxHQ6O" }
+          headers: { "apikey": SUPABASE_PUBLISHABLE_KEY }
         };
         if (entry.category === "problem") {
           form.set("website", payload.website);
