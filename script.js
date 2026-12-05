@@ -407,7 +407,7 @@
         const tick = (now) => {
           const progress = Math.min(1, (now - startedAt) / duration);
           const eased = 1 - Math.pow(1 - progress, 3);
-          setCount(Math.min(target, Math.floor(eased * target + 0.001)));
+          setCount(Math.max(0, Math.min(target, Math.floor(eased * target + 0.001))));
           if (progress < 1) window.requestAnimationFrame(tick);
           else setCount(target);
         };
