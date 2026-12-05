@@ -1545,3 +1545,25 @@ html[data-palette="dark"] #zona-za-ucesnike .participant-zone-heading .section-k
     height: 19px !important;
   }
 }
+
+
+/* Explicitly keep the desktop launcher shell transparent in both palettes. */
+@media (min-width: 761px) {
+  html[data-theme="dark"] body > .a11y-widget details > summary,
+  html[data-palette="dark"] body > .a11y-widget details > summary {
+    border-color: transparent !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    color: #102744 !important;
+    box-shadow: none !important;
+  }
+  html[data-theme="dark"] body > .a11y-widget .a11y-widget-icon,
+  html[data-palette="dark"] body > .a11y-widget .a11y-widget-icon {
+    border: 1px solid rgba(177,132,57,.42) !important;
+    border-radius: 50% !important;
+    background: linear-gradient(145deg,#f5dfad 0%,#e7c477 100%) !important;
+    color: #102744 !important;
+    box-shadow: 0 3px 10px rgba(93,67,27,.14), inset 0 1px rgba(255,255,255,.72) !important;
+  }
+}
