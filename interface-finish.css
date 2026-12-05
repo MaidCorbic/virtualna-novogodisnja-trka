@@ -3718,3 +3718,10 @@ html[data-palette="dark"] body #glavni-sadrzaj .registration-card-heading h2 {
     opacity:1!important;
   }
 }
+
+
+/* Light palette: keep small supporting copy above the 4.5:1 contrast threshold. */
+html[data-theme="light"][data-palette="light"] .step-card p,
+html[data-theme="light"][data-palette="light"] .activity-tile-premium small {
+  color:#5f7287!important;
+}
