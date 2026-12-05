@@ -1,7 +1,6 @@
 // Registration workflow for the Tuzla Virtual New Year Race.
 import { raceSupabase } from "./supabase-client.js";
-
-// Registration is open immediately; the server enforces the final registration deadline.
+import { getSarajevoDateKey, isDateWithinRange, loadEventSettings } from "./event-config.js";
 
 const t = (value) => window.raceTranslate ? window.raceTranslate(value) : value;
 const form = document.querySelector("#registration-form");
@@ -9,12 +8,27 @@ if (form) {
   const fieldset = form.querySelector("fieldset");
   const status = document.querySelector("#registration-form-status");
   const result = document.querySelector("#registration-result");
-  fieldset.disabled = false;
-  status.textContent = "";
+  fieldset.disabled = true;
+  status.textContent = t("Učitavamo rokove za registraciju…");
+  loadEventSettings().then((settings) => {
+    const today = getSarajevoDateKey();
+    const registrationOpen = !settings.maintenance_mode &&
+      isDateWithinRange(today, settings.registration_start_date, settings.registration_end_date);
+    fieldset.disabled = !registrationOpen;
+    status.textContent = registrationOpen
+      ? ""
+      : settings.maintenance_mode
+        ? settings.maintenance_message
+        : t("Registracija trenutno nije otvorena prema objavljenim rokovima.");
+  }).catch((error) => {
+    fieldset.disabled = true;
+    status.textContent = t("Rokove registracije trenutno nije moguće provjeriti. Pokušaj kasnije.");
+    console.warn("Registration form remains closed because event settings could not be loaded.", error);
+  });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
+    if (fieldset.disabled || !form.reportValidity()) return;
 
     const values = new FormData(form);
     const email = String(values.get("email") || "").trim().toLowerCase();
