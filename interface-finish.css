@@ -3476,6 +3476,15 @@ html[data-theme="dark"] .runner-gift-message small {border-color:#40556a;color:#
   font-size:clamp(12px,1vw,14px)!important;font-weight:850!important;
   line-height:1.35!important;overflow-wrap:anywhere!important;
 }
+#pocetak .challenge-fact-copy,
+#pocetak .challenge-fact-copy small,
+#pocetak .challenge-fact-copy strong {
+  width:100%!important;
+  margin-inline:auto!important;
+  text-align:center!important;
+}
+#pocetak .challenge-fact-copy { justify-items:center!important; align-items:center!important; }
+
 @media(max-width:760px) {
   #pocetak .challenge-card-facts {gap:9px!important}
   #pocetak .challenge-fact {min-height:94px!important;padding:11px 10px!important;gap:8px!important;border-radius:14px!important}
