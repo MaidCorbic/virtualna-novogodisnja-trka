@@ -60,26 +60,34 @@
   });
   const closeButton = document.getElementById('a11y-panel-close');
   const summary = panel.querySelector('summary');
+  const mobileOpener = document.getElementById('nav-a11y-open');
+  const focusOpener = () => {
+    if (mobileOpener && window.matchMedia('(max-width: 760px)').matches) {
+      mobileOpener.focus({ preventScroll: true });
+    } else {
+      summary?.focus({ preventScroll: true });
+    }
+  };
   closeButton?.addEventListener('click', () => {
     panel.open = false;
-    summary?.focus();
+    focusOpener();
   });
   document.querySelectorAll('.contact-accessibility-link').forEach(link => {
     link.addEventListener('click', () => {
       panel.open = true;
-      window.setTimeout(() => summary?.focus(), 0);
+      window.setTimeout(focusOpener, 0);
     });
   });
   const navOpenButton = document.getElementById('nav-a11y-open');
   navOpenButton?.addEventListener('click', () => {
     panel.open = true;
-    summary?.focus();
+    focusOpener();
   });
 
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && panel.open) {
       panel.open = false;
-      summary?.focus();
+      focusOpener();
     }
   });
 })();
