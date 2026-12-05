@@ -1,3 +1,5 @@
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
+
 (() => {
   "use strict";
 
@@ -28,9 +30,8 @@
   const stepTitle = document.getElementById("pilot-feedback-step-title");
   const commentLabel = document.getElementById("pilot-feedback-comment-label");
   const commentHint = document.getElementById("pilot-feedback-comment-hint");
-  const apiUrl = "https://cuuroeapokapqdxclxku.supabase.co/functions/v1/submit-pilot-feedback";
-  const publishableKey = "sb_publishable_5n8by1Vhfq3kPkHxKbTDng_A4uxHQ6O";
-  const respondentTokenKey = "pilot-feedback-respondent-v1";
+  const apiUrl = SUPABASE_URL + "/functions/v1/submit-pilot-feedback";
+    const respondentTokenKey = "pilot-feedback-respondent-v1";
   const completedKey = "pilot-feedback-completed-v1";
   let completedInMemory = false;
   let ephemeralRespondentToken = "";
@@ -350,7 +351,7 @@
       const response = await fetch(apiUrl, {
         method: "POST",
         headers: {
-          "apikey": publishableKey,
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
           "Content-Type": "application/json"
         },
         body: JSON.stringify(payload)
