@@ -254,7 +254,7 @@ Deno.serve(async (req: Request) => {
         participant_id: participant.participant_id, activity_type: type, distance_km: distance,
         activity_date: date, proof_object_path: null, submission_method: "strava",
         source_provider: "strava", source_activity_id: activityId, source_athlete_id: connection.athleteId,
-        participant_note: "Strava: " + String(activity.name || "Aktivnost").slice(0, 120),
+        participant_note: ("Strava: " + String(activity.name || "Aktivnost").slice(0, 120) + (participantNote ? " · " + participantNote : "")).slice(0, 500),
         review_status: "pending"
       });
       if (insertError?.code === "23505") return json(409, { error: "Ova Strava aktivnost je već prijavljena." });
