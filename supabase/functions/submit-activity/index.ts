@@ -21,6 +21,18 @@ function localSarajevoDate(): string {
   return `${part("year")}-${part("month")}-${part("day")}`;
 }
 
+function addDaysToDateKey(dateKey: string, days: number): string {
+  const date = new Date(dateKey + "T00:00:00.000Z");
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+function formatDateKey(dateKey: string): string {
+  return new Intl.DateTimeFormat("bs-BA", {
+    day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC"
+  }).format(new Date(dateKey + "T12:00:00.000Z"));
+}
+
 async function keyedHash(secret: string, value: string): Promise<string> {
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret),
     { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
@@ -119,8 +131,6 @@ Deno.serve(async (req) => {
     if (!Number.isFinite(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) {
       return json(400, { error: "Datum aktivnosti nije ispravan." });
     }
-    const today = localSarajevoDate();
-    if (today < "2026-12-15" || today > "2027-01-15") return json(403, { error: "Period dostave aktivnosti nije otvoren." });
     if (note.length > 500) return json(400, { error: "Napomena može sadržavati najviše 500 znakova." });
     if (submissionMethod === "manual" && note.length < 10) return json(400, { error: "Za ručni unos napiši napomenu od najmanje 10 znakova." });
     if (submissionMethod === "evidence" && (!(proof instanceof File) || proof.size < 1 || proof.size > 10 * 1024 * 1024)) {
@@ -136,6 +146,35 @@ Deno.serve(async (req) => {
     const admin = createClient(supabaseUrl, serviceKey, {
       auth: { persistSession: false, autoRefreshToken: false }
     });
+    const { data: eventSettings, error: settingsError } = await admin
+      .from("event_control_settings")
+      .select("event_start_date,event_end_date,registration_start_date,registration_end_date,maintenance_mode,maintenance_message")
+      .eq("id", true)
+      .maybeSingle();
+    if (settingsError || !eventSettings) {
+      console.error("Event settings lookup failed:", settingsError?.message || "Settings row missing");
+      return json(503, { error: "Postavke događaja trenutno nisu dostupne. Pokušaj kasnije." });
+    }
+
+    const eventStartDate = String(eventSettings.event_start_date || "");
+    const eventEndDate = String(eventSettings.event_end_date || "");
+    const registrationStartDate = String(eventSettings.registration_start_date || "");
+    const registrationEndDate = String(eventSettings.registration_end_date || "");
+    const validDateKey = (value: string) => /^\\d{4}-\\d{2}-\\d{2}$/.test(value)
+      && Number.isFinite(new Date(value + "T00:00:00.000Z").getTime())
+      && new Date(value + "T00:00:00.000Z").toISOString().slice(0, 10) === value;
+    if (![eventStartDate, eventEndDate, registrationStartDate, registrationEndDate].every(validDateKey)
+        || eventStartDate > eventEndDate || registrationStartDate > registrationEndDate) {
+      console.error("Event settings contain invalid date values.");
+      return json(503, { error: "Postavke datuma događaja nisu ispravne." });
+    }
+    if (eventSettings.maintenance_mode === true) {
+      return json(423, { error: String(eventSettings.maintenance_message || "Slanje aktivnosti je privremeno pauzirano zbog održavanja.") });
+    }
+    const today = localSarajevoDate();
+    if (today < eventStartDate || today > eventEndDate) {
+      return json(403, { error: "Period dostave aktivnosti nije otvoren." });
+    }
     const { data: verified, error: verifyError } = await admin.rpc("verify_participant_for_activity_v2", {
       p_participant_code: code,
       p_access_token: token
@@ -150,17 +189,21 @@ Deno.serve(async (req) => {
       return json(403, { error: "Prijava mora biti odobrena prije dostave aktivnosti." });
     }
     const registrationDate = String(participant.registration_date || "");
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(registrationDate) ||
-        registrationDate < "2026-11-30" || registrationDate > "2027-01-15") {
+    if (!validDateKey(registrationDate) ||
+        registrationDate < registrationStartDate || registrationDate > registrationEndDate) {
       return json(403, { error: "Datum registracije nije u dozvoljenom periodu događaja." });
     }
-    const mainPeriod = registrationDate <= "2027-01-03";
-    const activityStart = mainPeriod ? "2026-12-15" : "2027-01-04";
-    const activityDeadline = mainPeriod ? "2027-01-03" : "2027-01-15";
+
+    // Keep the existing 20-day main cohort, derived from the managed event dates.
+    const derivedMainPeriodEnd = addDaysToDateKey(eventStartDate, 19);
+    const mainPeriodEnd = derivedMainPeriodEnd < eventEndDate ? derivedMainPeriodEnd : eventEndDate;
+    const extendedPeriodStart = addDaysToDateKey(mainPeriodEnd, 1);
+    const mainPeriod = registrationDate <= mainPeriodEnd;
+    const activityStart = mainPeriod ? eventStartDate : extendedPeriodStart;
+    const activityDeadline = mainPeriod ? mainPeriodEnd : eventEndDate;
     if (date < activityStart || date > activityDeadline) {
-      return json(400, { error: mainPeriod
-        ? "Za tvoju prijavu priznaju se aktivnosti od 15.12.2026. do 03.01.2027."
-        : "Za tvoju prijavu priznaju se aktivnosti od 04.01.2027. do 15.01.2027." });
+      return json(400, { error: "Za tvoju prijavu priznaju se aktivnosti od " +
+        formatDateKey(activityStart) + " do " + formatDateKey(activityDeadline) + "." });
     }
     if (today < activityStart || today > activityDeadline) {
       return json(403, { error: "Rok za dostavu aktivnosti koji važi za tvoju prijavu nije otvoren ili je istekao." });
