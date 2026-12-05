@@ -4186,3 +4186,14 @@ html[data-palette="dark"] #organizator .section-kicker {
     max-width:760px;
   }
 }
+
+
+/* Accessible light-theme accent labels for the new conversion sections. */
+html[data-theme="light"] #prijava .registration-cta-copy .section-kicker,
+html[data-palette="light"] #prijava .registration-cta-copy .section-kicker,
+html[data-theme="light"] #nagrade .finisher-award-label,
+html[data-palette="light"] #nagrade .finisher-award-label,
+html[data-theme="light"] #organizator .section-kicker,
+html[data-palette="light"] #organizator .section-kicker {
+  color:#805b24!important;
+}
