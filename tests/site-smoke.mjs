@@ -567,7 +567,7 @@ async function inspect(label, contextOptions) {
     registrationBeforeActivities: (() => {const registration=document.querySelector("#prijava"),activities=document.querySelector("#aktivnosti");return !!registration&&!!activities&&!!(registration.compareDocumentPosition(activities)&Node.DOCUMENT_POSITION_FOLLOWING);})(),
     registrationFormWithinEarlySection: (() => {const section=document.querySelector("#prijava"),form=document.querySelector("#registracijski-obrazac");return !!section&&!!form&&section.contains(form);})(),
     registrationSectionCentered: (() => {const el=document.querySelector("#prijava"),r=el?.getBoundingClientRect();return !!r&&r.width>0&&r.left>=-1&&r.right<=window.innerWidth+1;})(),
-    registrationSectionColumns: (() => {const el=document.querySelector("#prijava .registration-cta-layout");return el?getComputedStyle(el).gridTemplateColumns.split(/\\s+/).length:0;})(),
+    registrationSectionColumns: (() => {const el=document.querySelector("#prijava .registration-cta-layout");return el?getComputedStyle(el).gridTemplateColumns.trim().split(" ").length:0;})(),
     organizerSectionPresent: (() => {const el=document.querySelector("#organizator");return !!el&&!!el.querySelector(".organizer-photo-wrap img")&&!!el.querySelector(".organizer-contact-link");})(),
     organizerSectionCentered: (() => {const el=document.querySelector("#organizator"),r=el?.getBoundingClientRect();return !!r&&r.width>0&&r.left>=-1&&r.right<=window.innerWidth+1;})(),
     finisherAwardCardsPresent: document.querySelectorAll("#nagrade .finisher-award-card").length===2,
