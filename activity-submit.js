@@ -22,11 +22,25 @@ if (form) {
   const noteInput = form.elements.namedItem("participant_note");
   const noteLabel = document.querySelector("#activity-note-label");
   const manualNoteHelp = document.querySelector("#activity-manual-note-help");
+  const activityFields = form.querySelector(".activity-submit-fields");
+  const stravaField = document.querySelector("#activity-strava-field");
+  const stravaSelect = form.elements.namedItem("strava_activity_id");
+  const stravaConnectButton = document.querySelector("#activity-strava-connect");
+  const stravaLoadButton = document.querySelector("#activity-strava-load");
+  const stravaMessage = document.querySelector("#activity-strava-message");
+  const stravaActivityType = form.elements.namedItem("activity_type");
+  const stravaDistance = form.elements.namedItem("distance_km");
+  const stravaDate = form.elements.namedItem("activity_date");
 
   const syncSubmissionMethod = () => {
     const manual = methodSelect?.value === "manual";
-    if (proofInput) proofInput.required = !manual;
-    if (proofField) proofField.hidden = manual;
+    const strava = methodSelect?.value === "strava";
+    if (proofInput) proofInput.required = !manual && !strava;
+    if (proofField) proofField.hidden = manual || strava;
+    if (activityFields) activityFields.hidden = strava;
+    [stravaActivityType, stravaDistance, stravaDate].forEach(input => { if (input) input.required = !strava; });
+    if (stravaField) stravaField.hidden = !strava;
+    if (stravaSelect) stravaSelect.required = strava;
     if (noteInput) {
       noteInput.required = manual;
       noteInput.minLength = manual ? 10 : 0;
@@ -34,6 +48,88 @@ if (form) {
     if (noteLabel) noteLabel.textContent = manual ? "NAPOMENA ZA ORGANIZATORA *" : "NAPOMENA (OPCIONALNO)";
     if (manualNoteHelp) manualNoteHelp.hidden = !manual;
   };
+
+  const stravaRequest = async (payload) => {
+    const { data, error } = await raceSupabase.functions.invoke("strava-integration", { body: payload });
+    if (error) throw new Error(error?.context?.error || error.message || "Strava zahtjev nije uspio.");
+    if (!data?.success) throw new Error(data?.error || "Strava zahtjev nije uspio.");
+    return data;
+  };
+  const participantCredentials = () => ({
+    participant_code: String(form.elements.namedItem("participant_code")?.value || "").trim().toUpperCase(),
+    access_token: String(form.elements.namedItem("access_token")?.value || "").trim()
+  });
+  stravaConnectButton?.addEventListener("click", async () => {
+    const credentials = participantCredentials();
+    if (!/^VNT27-[0-9]{6}$/.test(credentials.participant_code) || credentials.access_token.length < 32) {
+      stravaMessage.textContent = "Prvo unesi ispravan učesnički kod i pristupni token.";
+      return;
+    }
+    stravaConnectButton.disabled = true;
+    stravaMessage.textContent = "Pripremamo sigurnu vezu sa Stravom…";
+    try {
+      const data = await stravaRequest({ action: "connect", ...credentials });
+      window.location.assign(data.authorization_url);
+    } catch (error) {
+      stravaMessage.textContent = error.message || "Povezivanje sa Stravom nije uspjelo.";
+      stravaConnectButton.disabled = false;
+    }
+  });
+  stravaLoadButton?.addEventListener("click", async () => {
+    const credentials = participantCredentials();
+    if (!/^VNT27-[0-9]{6}$/.test(credentials.participant_code) || credentials.access_token.length < 32) {
+      stravaMessage.textContent = "Prvo unesi ispravan učesnički kod i pristupni token.";
+      return;
+    }
+    stravaLoadButton.disabled = true;
+    stravaMessage.textContent = "Učitavamo aktivnosti sa Strave…";
+    stravaSelect.replaceChildren(new Option("Odaberi Strava aktivnost", ""));
+    try {
+      const data = await stravaRequest({ action: "list", ...credentials });
+      for (const activity of data.activities || []) {
+        const option = new Option(
+          activity.name + " · " + activity.distance_km.toLocaleString("bs-BA", { maximumFractionDigits: 2 }) + " km · " + activity.date,
+          activity.id
+        );
+        option.dataset.activity = JSON.stringify(activity);
+        stravaSelect.add(option);
+      }
+      stravaMessage.textContent = data.activities?.length
+        ? "Učitano aktivnosti: " + data.activities.length + ". Odaberi onu koju prijavljuješ."
+        : "Nema podržanih Strava aktivnosti u periodu tvoje trke. Provjeri da li su aktivnosti vidljive aplikaciji.";
+    } catch (error) {
+      stravaMessage.textContent = error.message || "Aktivnosti nije moguće učitati.";
+    } finally {
+      stravaLoadButton.disabled = false;
+    }
+  });
+  stravaSelect?.addEventListener("change", () => {
+    const option = stravaSelect.selectedOptions[0];
+    if (!option?.dataset.activity) return;
+    try {
+      const activity = JSON.parse(option.dataset.activity);
+      stravaActivityType.value = activity.type;
+      stravaDistance.value = String(activity.distance_km);
+      stravaDate.value = activity.date;
+    } catch {
+      stravaMessage.textContent = "Podaci odabrane aktivnosti nisu ispravni. Učitaj listu ponovo.";
+    }
+  });
+
+  const callbackUrl = new URL(window.location.href);
+  if (callbackUrl.searchParams.has("strava_connected")) {
+    stravaMessage.textContent = "Strava račun je uspješno povezan. Ponovo unesi kod i token, zatim učitaj aktivnosti.";
+    callbackUrl.searchParams.delete("strava_connected");
+    window.history.replaceState({}, "", callbackUrl.pathname + callbackUrl.search + callbackUrl.hash);
+  } else if (callbackUrl.searchParams.has("strava_denied")) {
+    stravaMessage.textContent = "Povezivanje sa Stravom je otkazano. Možeš pokušati ponovo.";
+    callbackUrl.searchParams.delete("strava_denied");
+    window.history.replaceState({}, "", callbackUrl.pathname + callbackUrl.search + callbackUrl.hash);
+  } else if (callbackUrl.searchParams.has("strava_error")) {
+    stravaMessage.textContent = "Strava povezivanje nije završeno. Provjeri postavke aplikacije ili pokušaj ponovo.";
+    callbackUrl.searchParams.delete("strava_error");
+    window.history.replaceState({}, "", callbackUrl.pathname + callbackUrl.search + callbackUrl.hash);
+  }
   methodSelect?.addEventListener("change", syncSubmissionMethod);
   syncSubmissionMethod();
 
@@ -73,14 +169,24 @@ if (form) {
     data.delete("activity_declaration");
     button.disabled = true;
     message.classList.remove("activity-submit-error");
-    message.textContent = submissionMethod === "manual" ? t("Sigurno šaljemo ručni unos na dodatnu provjeru…") : t("Sigurno šaljemo aktivnost i dokaz…");
+    message.textContent = submissionMethod === "manual" ? t("Sigurno šaljemo ručni unos na dodatnu provjeru…") : submissionMethod === "strava" ? t("Provjeravamo odabranu Strava aktivnost…") : t("Sigurno šaljemo aktivnost i dokaz…");
     result.hidden = true;
     result.textContent = "";
 
     try {
-      const { data: response, error } = await raceSupabase.functions.invoke("submit-activity", { body: data });
-      if (error) throw error;
-      if (!response?.success) throw new Error(response?.error || t("Aktivnost nije poslata."));
+      let response;
+      if (submissionMethod === "strava") {
+        const credentials = participantCredentials();
+        response = await stravaRequest({
+          action: "submit", ...credentials,
+          strava_activity_id: String(data.get("strava_activity_id") || "")
+        });
+      } else {
+        const { data: submitted, error } = await raceSupabase.functions.invoke("submit-activity", { body: data });
+        if (error) throw error;
+        response = submitted;
+        if (!response?.success) throw new Error(response?.error || t("Aktivnost nije poslata."));
+      }
       result.textContent = response.message || t("Aktivnost je dostavljena na pregled.");
       result.hidden = false;
       message.textContent = t("Uspješno poslano.");
@@ -89,6 +195,8 @@ if (form) {
       form.reset();
       form.elements.namedItem("participant_code").value = participantCode;
       form.elements.namedItem("access_token").value = accessToken;
+      syncSubmissionMethod();
+      if (stravaSelect) stravaSelect.replaceChildren(new Option("Odaberi Strava aktivnost", ""));
     } catch (error) {
       message.classList.add("activity-submit-error");
       message.textContent = error?.context?.error || error?.message || t("Slanje nije uspjelo. Pokušaj ponovo.");
