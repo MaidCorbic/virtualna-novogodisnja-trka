@@ -27,6 +27,7 @@ if (form) {
   const stravaSelect = form.elements.namedItem("strava_activity_id");
   const stravaConnectButton = document.querySelector("#activity-strava-connect");
   const stravaLoadButton = document.querySelector("#activity-strava-load");
+  const stravaDisconnectButton = document.querySelector("#activity-strava-disconnect");
   const stravaMessage = document.querySelector("#activity-strava-message");
   const stravaActivityType = form.elements.namedItem("activity_type");
   const stravaDistance = form.elements.namedItem("distance_km");
@@ -101,6 +102,24 @@ if (form) {
       stravaMessage.textContent = error.message || "Aktivnosti nije moguće učitati.";
     } finally {
       stravaLoadButton.disabled = false;
+    }
+  });
+  stravaDisconnectButton?.addEventListener("click", async () => {
+    const credentials = participantCredentials();
+    if (!/^VNT27-[0-9]{6}$/.test(credentials.participant_code) || credentials.access_token.length < 32) {
+      stravaMessage.textContent = "Prvo unesi ispravan učesnički kod i pristupni token.";
+      return;
+    }
+    stravaDisconnectButton.disabled = true;
+    stravaMessage.textContent = "Odspajamo Strava račun i uklanjamo sačuvanu vezu…";
+    try {
+      const data = await stravaRequest({ action: "disconnect", ...credentials });
+      stravaMessage.textContent = data.message || "Strava račun je odspojen.";
+      stravaSelect.replaceChildren(new Option("Prvo učitaj aktivnosti", ""));
+    } catch (error) {
+      stravaMessage.textContent = error.message || "Strava račun nije moguće odspojiti.";
+    } finally {
+      stravaDisconnectButton.disabled = false;
     }
   });
   stravaSelect?.addEventListener("change", () => {
