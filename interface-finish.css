@@ -3700,3 +3700,21 @@ html[data-palette="dark"] body #glavni-sadrzaj .registration-card-heading h2 {
     opacity:1!important;
   }
 }
+
+
+/* Override the legacy two-ID registration form skin only in dark mode. */
+@media (min-width:701px) {
+  html[data-theme="dark"][data-palette="dark"] #registracijski-obrazac #registration-form input:not([type="checkbox"]):not([type="radio"]),
+  html[data-theme="dark"][data-palette="dark"] #registracijski-obrazac #registration-form select,
+  html[data-theme="dark"][data-palette="dark"] #registracijski-obrazac #registration-form textarea {
+    color:#f1f7fc!important;
+    background:#10283e!important;
+    border-color:#3b5870!important;
+    color-scheme:dark;
+  }
+  html[data-theme="dark"][data-palette="dark"] #registracijski-obrazac #registration-form input::placeholder,
+  html[data-theme="dark"][data-palette="dark"] #registracijski-obrazac #registration-form textarea::placeholder {
+    color:#aebfce!important;
+    opacity:1!important;
+  }
+}
