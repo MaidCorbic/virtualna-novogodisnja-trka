@@ -93,8 +93,68 @@
       }
     }
   </style>
+
+  <style id="race-preloader-styles">
+    /* Lightweight first-paint loader: inline SVG-like footprints, CSS only. */
+    .race-preloader{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,rgba(37,77,105,.38),transparent 48%),linear-gradient(145deg,#071626 0%,#0b2035 52%,#101b30 100%);color:#f6f3ed;opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease}
+    .race-preloader::before,.race-preloader::after{position:absolute;content:"";pointer-events:none;border:1px solid rgba(226,197,137,.11);border-radius:50%;width:min(78vw,720px);aspect-ratio:1;}
+    .race-preloader::after{width:min(58vw,520px);border-color:rgba(226,197,137,.08)}
+    .race-preloader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .race-preloader__content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:min(88vw,360px);text-align:center}
+    .race-preloader__eyebrow{margin:0 0 16px;color:#d7bd8b;font:700 10px/1.4 Inter,Arial,sans-serif;letter-spacing:.23em;text-transform:uppercase}
+    .race-preloader__mark{display:grid;place-items:center;width:92px;height:92px;margin-bottom:21px;border:1px solid rgba(221,192,138,.32);border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.015));box-shadow:0 12px 44px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.09)}
+    .race-preloader__footprints{display:flex;align-items:center;justify-content:center;gap:9px;width:66px;height:50px}
+    .race-preloader__foot{width:22px;height:34px;fill:#e2c58d;opacity:.22;transform-origin:center;animation:race-step 1.3s ease-in-out infinite}
+    .race-preloader__foot--two{margin-top:14px;animation-delay:.22s}
+    @keyframes race-step{0%,100%{opacity:.25;transform:translateY(3px) rotate(-13deg) scale(.92)}45%{opacity:1;transform:translateY(-3px) rotate(-7deg) scale(1)}}
+    .race-preloader__title{margin:0;color:#fff;font:700 clamp(19px,4vw,24px)/1.2 Sora,Inter,Arial,sans-serif;letter-spacing:-.035em}
+    .race-preloader__subtitle{margin:8px 0 22px;color:rgba(231,237,243,.68);font:500 12px/1.6 Inter,Arial,sans-serif;letter-spacing:.025em}
+    .race-preloader__track{position:relative;width:min(100%,220px);height:2px;overflow:hidden;border-radius:4px;background:rgba(255,255,255,.15)}
+    .race-preloader__track span{position:absolute;inset:0 auto 0 0;width:38%;border-radius:4px;background:linear-gradient(90deg,#b99b68,#f1ddb0);box-shadow:0 0 12px rgba(226,197,137,.55);animation:race-loading 1.35s cubic-bezier(.65,0,.35,1) infinite}
+    @keyframes race-loading{0%{transform:translateX(-110%)}100%{transform:translateX(370%)}}
+    .race-preloader__caption{margin:12px 0 0;color:rgba(231,237,243,.56);font:600 9px/1.4 Inter,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+    @media(prefers-reduced-motion:reduce){.race-preloader,.race-preloader *{animation:none!important;transition:none!important}.race-preloader__foot{opacity:.8}}
+  </style>
+
 </head>
 <body>
+  <div class="race-preloader" id="race-preloader" role="status" aria-live="polite" aria-label="Učitavanje stranice">
+    <div class="race-preloader__content">
+      <p class="race-preloader__eyebrow">Virtualna novogodišnja trka</p>
+      <div class="race-preloader__mark" aria-hidden="true">
+        <div class="race-preloader__footprints">
+          <svg class="race-preloader__foot race-preloader__foot--one" viewBox="0 0 24 40"><path d="M12 1.5c4.1 0 6.4 5.1 6.4 11.7 0 5.3-2.4 9.1-6.4 9.1S5.6 18.5 5.6 13.2C5.6 6.6 7.9 1.5 12 1.5ZM4 25.5c2.5.1 4.1 2.2 4.1 5.1 0 3.4-2.2 7.9-5 7.9S0 34 0 30.8c0-3 1.6-5.4 4-5.3Zm16 0c2.4-.1 4 2.3 4 5.3 0 3.2-1 7.7-3.1 7.7s-5-4.5-5-7.9c0-2.9 1.6-5 4.1-5.1Z"/></svg>
+          <svg class="race-preloader__foot race-preloader__foot--two" viewBox="0 0 24 40"><path d="M12 1.5c4.1 0 6.4 5.1 6.4 11.7 0 5.3-2.4 9.1-6.4 9.1S5.6 18.5 5.6 13.2C5.6 6.6 7.9 1.5 12 1.5ZM4 25.5c2.5.1 4.1 2.2 4.1 5.1 0 3.4-2.2 7.9-5 7.9S0 34 0 30.8c0-3 1.6-5.4 4-5.3Zm16 0c2.4-.1 4 2.3 4 5.3 0 3.2-1 7.7-3.1 7.7s-5-4.5-5-7.9c0-2.9 1.6-5 4.1-5.1Z"/></svg>
+        </div>
+      </div>
+      <h1 class="race-preloader__title">Spremamo stazu za tebe</h1>
+      <p class="race-preloader__subtitle">Još trenutak. Praznična trka samo što nije počela.</p>
+      <div class="race-preloader__track" aria-hidden="true"><span></span></div>
+      <p class="race-preloader__caption">Učitavanje</p>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const loader = document.getElementById('race-preloader');
+      if (!loader) return;
+      let finished = false;
+      const hide = () => {
+        if (finished) return;
+        finished = true;
+        loader.classList.add('is-hidden');
+        window.setTimeout(() => loader.remove(), 480);
+      };
+      if (document.readyState === 'complete') {
+        window.requestAnimationFrame(() => window.requestAnimationFrame(hide));
+      } else {
+        window.addEventListener('load', hide, { once: true });
+      }
+      // Never leave the screen covered if a third-party resource stalls.
+      window.setTimeout(hide, 8000);
+      window.addEventListener('pageshow', (event) => { if (event.persisted) hide(); }, { once: true });
+    })();
+  </script>
+
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <span class="ny-progress__fill" id="ny-progress-fill"></span>
   </div>
