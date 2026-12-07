@@ -1307,3 +1307,114 @@ picture img,
     width: calc(100% - 24px) !important;
   }
 }
+
+/* Site-wide mobile container system — final override.
+   Every public section now shares the same centred page gutter and content width.
+   Card grids keep their existing columns; only their outer alignment is normalized. */
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  #glavni-sadrzaj {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    overflow-x: clip !important;
+    box-sizing: border-box !important;
+  }
+
+  #glavni-sadrzaj > section:not(.hero) {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  /* One shared centred column for every section wrapper, including sections
+     whose wrapper is the section itself or uses a component-specific class. */
+  #glavni-sadrzaj .wrap,
+  #glavni-sadrzaj > section:not(.hero).wrap,
+  #glavni-sadrzaj > section:not(.hero) > .countdown-shell,
+  #glavni-sadrzaj > section:not(.hero) > .new-year-countdown__panel,
+  #glavni-sadrzaj > section:not(.hero) > .registration-cta-layout,
+  #glavni-sadrzaj > section:not(.hero) > .public-leaderboard,
+  #glavni-sadrzaj > section:not(.hero) > .activity-feed-section,
+  #glavni-sadrzaj > section:not(.hero) > .public-community-insights {
+    display: block;
+    width: calc(100% - 32px) !important;
+    max-width: 680px !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Center common standalone panels/cards that are not inside a .wrap. */
+  #glavni-sadrzaj > section:not(.hero) > :is(
+    .countdown-shell, .new-year-countdown__panel, .public-leaderboard,
+    .activity-feed-section, .registration-cta-layout, .participant-panel,
+    .activity-submit-form, .contact-form-card, .medal-action-card,
+    .section-heading, .community-goal, .issue-report-copy
+  ) {
+    min-width: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    justify-self: center !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Grid/flex cards use the available cell width, with no inherited offset. */
+  #glavni-sadrzaj :is(
+    .step-card, .activity-tile-premium, .date-row, .rules-group,
+    .faq-topic, .faq-item, .award-card, .event-result-card,
+    .public-community-card, .finisher-wall-card, .registration-card,
+    .participant-panel, .activity-submit-form, .contact-form-card,
+    .medal-action-card, .community-challenge-card
+  ) {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Shared inner grids align to the same centred content column. */
+  #glavni-sadrzaj :is(
+    .steps-grid-six, .activity-grid-premium, .rules-groups, .awards-grid,
+    .event-results-grid, .community-challenge-grid, .event-calendar-grid,
+    .participant-quick-nav, .finisher-wall-grid, .public-community-insights
+  ) {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  #glavni-sadrzaj :is(
+    .section-heading, .steps-heading, .activities-heading, .faq-heading,
+    .awards-heading, .leaderboard-heading, .contact-copy
+  ) {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media (max-width: 390px) {
+  #glavni-sadrzaj .wrap,
+  #glavni-sadrzaj > section:not(.hero).wrap,
+  #glavni-sadrzaj > section:not(.hero) > .countdown-shell,
+  #glavni-sadrzaj > section:not(.hero) > .new-year-countdown__panel,
+  #glavni-sadrzaj > section:not(.hero) > .registration-cta-layout,
+  #glavni-sadrzaj > section:not(.hero) > .public-leaderboard,
+  #glavni-sadrzaj > section:not(.hero) > .activity-feed-section,
+  #glavni-sadrzaj > section:not(.hero) > .public-community-insights {
+    width: calc(100% - 24px) !important;
+  }
+}
