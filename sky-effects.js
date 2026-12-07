@@ -14,12 +14,19 @@
   };
   const smallScreen = window.matchMedia("(max-width: 760px)");
   const saveData = Boolean(navigator.connection && navigator.connection.saveData);
-  // Aurora is enabled for first-time visitors; an explicit saved opt-out is respected.
-  let enabled = true;
+  // On phones, start with aurora disabled once; preserve the visitor's later choice.
+  let enabled = false;
   try {
-    const savedPreference = localStorage.getItem("race-sky-effects-v2");
-    if (savedPreference === "on") enabled = true;
-    else if (savedPreference === "off") enabled = false;
+    const mobileDefaultApplied = localStorage.getItem("race-sky-mobile-default-v1") === "yes";
+    if (smallScreen.matches && !mobileDefaultApplied) {
+      localStorage.setItem("race-sky-effects-v2", "off");
+      localStorage.setItem("race-sky-mobile-default-v1", "yes");
+      enabled = false;
+    } else {
+      const savedPreference = localStorage.getItem("race-sky-effects-v2");
+      if (savedPreference === "on") enabled = true;
+      else if (savedPreference === "off") enabled = false;
+    }
   } catch {}
 
   function renderStars() {
