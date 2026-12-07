@@ -14,7 +14,7 @@ Nova izolovana administrativna aplikacija za Virtualnu novogodišnju trku.
 - Inbox podrške: server-side paginacija (25), pretraga kroz ime/e-mail/temu/sadržaj, filter statusa, privatni prilozi preko 5-minutnog signed URL-a iz postojećeg `activity-proofs` bucketa, promjena statusa/prioriteta, dodjela administratora i interne bilješke; mutacije su ograničene na `support.manage` i auditirane.
 - Centar diploma: kandidati kroz `admin_diploma_candidates()`, izdavanje i opoziv kroz postojeće `admin_issue_certificate()` / `admin_revoke_certificate()` RPC funkcije.
 - Žalbe: server-side paginacija (20), filter statusa, detalji aktivnosti, siguran signed URL za privatni dokaz (5 minuta) i odluka moderatora uz obavezno obrazloženje za prihvatanje/odbijanje.
-- Centar klubova: postojeći `admin_club_stats()` server-side agregat, pretraga po nazivu/državi i sortiranje po članovima, kilometrima ili nazivu; prikazuje samo odobrene učesnike i odobrene aktivnosti u periodu događaja. Pregledni modul bez mutacija.
+- Centar klubova: postojeći `admin_club_stats()` server-side agregat, pretraga po nazivu/državi i sortiranje po članovima, kilometrima ili nazivu; prikazuje samo odobrene učesnike i odobrene aktivnosti u periodu događaja; naziv kluba se može urediti iz profila učesnika uz `clubs.manage`.
 - Centar javnih objava: super-admin CRUD bez brisanja, kreiranje i uređivanje naslova/teksta/tipa/vremenskog prozora, statusi aktivna/zakazana/istekla/arhivirana, aktiviranje i arhiviranje preko `is_active`; sve mutacije imaju audit zapis i koriste postojeći RLS na `event_public_notices`.
 - Email centar: pregled posljednjih 200 poruka, filteri po statusu, pretraga primaoca, brojači stanja i ponovni pokušaj failed poruke za super-admina; stvarno slanje ostaje na postojećem `send-admin-emails` Edge Function/CRON procesu.
 - Administratorske uloge: dodjela/ažuriranje i uklanjanje pet postojećih rola preko `admin_set_user_role`, `admin_remove_user_role`, `admin_list_user_roles`; samo super-admin.
@@ -27,22 +27,21 @@ Nova izolovana administrativna aplikacija za Virtualnu novogodišnju trku.
 - Statusne odluke nad prijavama, uz permission gate i audit zapis.
 - Moderacija aktivnosti: detaljni pregled, kontrolna lista, privatni dokazi preko signed URL-a, provjera dokaza, oznake duplikata, dodjela moderatora (samo super-admin), ponovno otvaranje odluke, historija promjena, SLA mjerenja, pregled rizika i dnevni trendovi; koristi postojeće RLS/RPC funkcije.
 - Ograničeni upiti: liste koriste male stranice umjesto neograničenog učitavanja; CSV izvoz je ograničen na trenutno učitanu stranicu i evidentiran audit zapisom.
-- Nema novih tabela, migracija niti service-role ključa.
+- Nema novih tabela ili kolona niti service-role ključa. Jedna migracija zamjenjuje postojeće agregatne RPC funkcije da koriste datume iz `event_control_settings` i usklađuje javni prikaz dnevnih izazova s tim datumima.
 
 ## Trenutna ograničenja
-Ovo je staging/foundation build. Strava integracija je trenutno isključena u backendu, pa nije predstavljena kao aktivan kanal za slanje aktivnosti. Automatizovani browser smoke test za Admin v2 provjerava mockirani Auth/MFA tok, svih 16 modula i responsive širine 320–1440 px. Nije izvršen end-to-end test sa stvarnim administratorskim računima, live Supabase podacima, privatnim Storage objektima i email workerom. Potrebni su staging testovi za svaki role scope i svaku mutaciju. Stari admin ostaje dostupan dok se novi ne provjeri i odobri.
+Ovo je staging/foundation build. Strava integracija je isključena za predaju aktivnosti u backendu, pa nije predstavljena kao aktivan kanal. Automatizovani browser smoke test za Admin v2 provjerava mockirani Auth/MFA tok, svih 16 modula i responsive širine 320–1440 px. Nije izvršen end-to-end test sa stvarnim administratorskim računima, live Supabase podacima, privatnim Storage objektima i email workerom. Za produkciju su obavezni staging testovi sa stvarnim rolama i provjera isporuke e-mailova. Stari admin ostaje dostupan dok novi ne prođe te provjere.
 
 ## Lokalni pregled
 Otvori `admin-v2/index.html` kroz lokalni HTTP server. ES modules ne rade pouzdano na `file://`.
 
-## Sljedeće faze
-1. Prenijeti postojeće operacije koristeći provjerene RPC/Edge Function i audit tokove.
-2. Implementirati potpunu server-side paginaciju i filtere.
-3. Dovršiti inbox: privatni prilozi putem signed URL-a, interne bilješke i dodjela agenta kroz potvrđene backend dozvole.
-4. Izvršiti end-to-end testove inboxa, privatnih priloga, email reda i svih role scope-ova.
-5. Dodati testove za role scopes, MFA, mobilni prikaz i sve mutacije.
-6. Staging deployment i regresijska provjera.
-7. Tek nakon odobrenja prebaciti admin rutu i zasebnim cleanup PR-om ukloniti legacy frontend. Ne brisati podatke ni sigurnosne SQL migracije.
+## Preostali koraci do produkcije
+1. Sačekati i proći GitHub Actions browser smoke testove za postojeći sajt i Admin v2.
+2. Primijeniti novu migraciju na staging, pa provjeriti analitiku i javne dnevne izazove prema stvarnim event datumima.
+3. Testirati prijavu, MFA enrollment/challenge, svaku rolu, sve mutacije, privatne priloge i e-mail worker na stagingu.
+4. Pregledati desktop i telefone sa stvarnim Supabase podacima i administratorima.
+5. Nakon odobrenja spojiti PR, objaviti novu admin rutu i provjeriti produkciju.
+6. Tek nakon potvrde da nova ruta radi, otvoriti zaseban cleanup PR za uklanjanje legacy admin frontenda. Ne brisati podatke, Auth korisnike, Storage objekte niti sigurnosne migracije.
 
 ## Sigurnosna napomena
 Svaka mutacija mora biti autorizovana server-side kroz postojeće RLS/RPC/Edge Function politike. UI provjere nisu zamjena za backend dozvole.
