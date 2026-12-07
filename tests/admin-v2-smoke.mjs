@@ -97,12 +97,28 @@ async function inspectAllViews(page) {
   assert.equal(await page.locator("#view-security").count(), 1, "Security center is present");
   assert.equal(await page.locator("#view-community").count(), 1, "Community center is present");
   assert.equal(await page.locator("#view-checklist").count(), 1, "Event checklist is present");
+  await page.locator('.nav-item[data-view="operations"]').click();
+  await page.locator("#operations-backup-panel").waitFor({ state: "visible", timeout: 5000 });
+  await page.locator("#operations-campaign-panel").waitFor({ state: "visible", timeout: 5000 });
 }
 
 try {
   const desktop = await makePage(1440, false);
   await login(desktop.page);
   await inspectAllViews(desktop.page);
+  desktop.page.on("dialog", dialog => dialog.accept());
+  await desktop.page.locator('.nav-item[data-view="notices"]').click();
+  await desktop.page.locator("#notice-create").click();
+  await desktop.page.locator("#notice-title").fill("Smoke test obavijest");
+  await desktop.page.locator("#notice-message").fill("Testna javna obavijest za provjeru forme.");
+  await desktop.page.locator("#notice-save").click();
+  await desktop.page.locator("#notice-dialog").waitFor({ state: "hidden", timeout: 5000 });
+  await desktop.page.locator('.nav-item[data-view="community"]').click();
+  await desktop.page.locator("#challenge-title").fill("Smoke dnevni izazov");
+  await desktop.page.locator("#challenge-date").fill("2026-12-20");
+  await desktop.page.locator("#challenge-description").fill("Testni opis dnevnog izazova.");
+  await desktop.page.locator("#challenge-form").evaluate(form => form.requestSubmit());
+  await desktop.page.waitForFunction(() => document.querySelector("#challenge-title").value === "");
   await desktop.page.locator('.nav-item[data-view="security"]').click();
   await desktop.page.locator("#mfa-enroll-button").click();
   await desktop.page.locator("#mfa-enroll-panel").waitFor({ state: "visible", timeout: 5000 });
