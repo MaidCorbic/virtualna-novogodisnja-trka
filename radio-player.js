@@ -79,6 +79,7 @@
       await audio.play();
       state = "live";
     } catch (error) {
+      switchingStation = false;
       state = "error";
     }
     render();
