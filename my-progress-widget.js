@@ -9,6 +9,7 @@ import { raceSupabase } from "./supabase-client.js";
   const toggle = root.querySelector("#my-progress-toggle");
   const close = root.querySelector("#my-progress-close");
   const dragHandle = root.querySelector("#my-progress-drag");
+  const dragSurface = root.querySelector(".my-progress-widget__pill");
   const summary = root.querySelector("#my-progress-summary");
   const empty = root.querySelector("#my-progress-empty");
   const dataView = root.querySelector("#my-progress-data");
@@ -188,12 +189,16 @@ import { raceSupabase } from "./supabase-client.js";
       requestAnimationFrame(restorePosition);
     }
   } catch {}
-  dragHandle.addEventListener("pointerdown", event => {
+  function startDrag(event) {
     if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
+    // On phones, the whole pill is a comfortable drag surface; action buttons remain tappable.
+    if (event.target.closest("#my-progress-toggle, #my-progress-close")) return;
     const rect = root.getBoundingClientRect();
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY, left: rect.left, top: rect.top, moved: false };
-    try { dragHandle.setPointerCapture(event.pointerId); } catch {}
-  });
+    try { (event.currentTarget || dragHandle).setPointerCapture(event.pointerId); } catch {}
+  }
+  dragHandle.addEventListener("pointerdown", startDrag);
+  dragSurface.addEventListener("pointerdown", startDrag);
   function finishDrag(event) {
     if (!drag || (event && event.pointerId !== drag.id)) return;
     const moved = drag.moved;
