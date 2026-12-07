@@ -107,6 +107,21 @@
     .race-preloader__mark::after{inset:-7px;border-color:rgba(226,197,137,.08);animation-direction:reverse;animation-duration:12s}
     .race-preloader__santa{width:108px;height:108px;overflow:visible;filter:drop-shadow(0 5px 10px rgba(0,0,0,.22));animation:santa-bob 2.8s ease-in-out infinite}
     .race-preloader__santa-sack{transform-origin:76px 37px;animation:santa-sack-sway 2.8s ease-in-out infinite}
+    .race-preloader__arm{transform-box:view-box;transform-origin:50% 50%;animation:santa-greet 8.8s ease-in-out infinite}
+    .race-preloader__arm--left{transform-origin:42px 68px}
+    .race-preloader__arm--right{transform-origin:72px 67px;animation-delay:.08s}
+    @keyframes santa-greet{0%,9%,100%{transform:rotate(0)}17%,31%{transform:rotate(-48deg)}40%,55%{transform:rotate(-8deg)}64%,76%{transform:rotate(-38deg)}84%{transform:rotate(0)}}
+    .race-preloader__flight{position:absolute;z-index:2;left:0;bottom:17%;width:100%;height:180px;pointer-events:none;overflow:visible}
+    .race-preloader__flight svg{position:absolute;left:0;top:0;width:clamp(360px,58vw,610px);height:auto;overflow:visible;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3));animation:santa-flight 9s 3.2s ease-in-out infinite}
+    .race-preloader__flight .reindeer-legs{transform-box:fill-box;transform-origin:50% 0;animation:reindeer-run .42s ease-in-out infinite alternate}
+    .race-preloader__flight .reindeer-legs:nth-of-type(2){animation-delay:.12s}
+    .race-preloader__flight .reindeer-legs:nth-of-type(3){animation-delay:.22s}
+    .race-preloader__flight .sleigh-runner{animation:runner-shimmer 1.2s ease-in-out infinite alternate}
+    @keyframes santa-flight{0%{transform:translate3d(-115vw,30px,0) scale(.78) rotate(4deg);opacity:0}8%{opacity:1}18%{transform:translate3d(-55vw,-5px,0) scale(.9) rotate(-2deg)}34%{transform:translate3d(-8vw,-20px,0) scale(1) rotate(1deg)}62%{transform:translate3d(48vw,-42px,0) scale(1.04) rotate(-3deg);opacity:1}88%,100%{transform:translate3d(125vw,-95px,0) scale(.9) rotate(-7deg);opacity:0}}
+    @keyframes reindeer-run{from{transform:rotate(-12deg)}to{transform:rotate(15deg)}}
+    @keyframes runner-shimmer{from{filter:drop-shadow(0 0 1px #e6c58b)}to{filter:drop-shadow(0 0 7px #e6c58b)}}
+    @media(max-width:600px){.race-preloader__flight{bottom:12%;height:130px}.race-preloader__flight svg{width:390px}}
+    @media(prefers-reduced-motion:reduce){.race-preloader__flight{display:none}}
     .race-preloader__sparkle{transform-origin:center;animation:santa-twinkle 2.4s ease-in-out infinite}
     .race-preloader__sparkle:nth-of-type(2){animation-delay:.8s}
     @keyframes santa-bob{0%,100%{transform:translateY(2px) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
@@ -125,6 +140,50 @@
 </head>
 <body>
   <div class="race-preloader" id="race-preloader" role="status" aria-live="polite" aria-label="Učitavanje stranice">
+    <div class="race-preloader__flight" aria-hidden="true">
+      <svg viewBox="0 0 560 190" role="presentation">
+        <defs>
+          <linearGradient id="flight-red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d84e50"/><stop offset="1" stop-color="#85242e"/></linearGradient>
+          <linearGradient id="flight-gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#f7e3b6"/><stop offset=".5" stop-color="#c59a5c"/><stop offset="1" stop-color="#f7e3b6"/></linearGradient>
+        </defs>
+        <!-- Reindeer: three small, stylized 2D silhouettes -->
+        <g fill="#a97945" stroke="#e7c991" stroke-width="2" stroke-linejoin="round">
+          <g transform="translate(18 45)">
+            <ellipse cx="42" cy="42" rx="30" ry="17"/><path d="M63 36q14-19 23-8l-3 17-15 5z"/><ellipse cx="86" cy="42" rx="12" ry="10"/><circle cx="91" cy="39" r="3" fill="#c94b4b" stroke="none"/><path d="M76 27 69 13l-2-12m4 12 8-9m-6 9 1-12m10 23 5-12 1-11m-2 12 8-7" fill="none" stroke="#d9bd88" stroke-width="3" stroke-linecap="round"/><path d="M24 54 20 76m17-15-3 18m24-19 5 17m-19-1 12 1" fill="none" stroke="#8a603c" stroke-width="6" stroke-linecap="round"/>
+            <g class="reindeer-legs"><path d="M25 53 18 78m43-20 8 21" fill="none" stroke="#8a603c" stroke-width="6" stroke-linecap="round"/></g>
+            <path d="M35 33q8-9 18-4" fill="none" stroke="#f1d7a8" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(115 27) scale(.92)">
+            <ellipse cx="42" cy="42" rx="30" ry="17"/><path d="M63 36q14-19 23-8l-3 17-15 5z"/><ellipse cx="86" cy="42" rx="12" ry="10"/><circle cx="91" cy="39" r="3" fill="#c94b4b" stroke="none"/><path d="M76 27 69 13l-2-12m4 12 8-9m-6 9 1-12m10 23 5-12 1-11m-2 12 8-7" fill="none" stroke="#d9bd88" stroke-width="3" stroke-linecap="round"/>
+            <g class="reindeer-legs"><path d="M25 53 18 78m17-17-3 18m24-19 5 17m-19-1 12 1" fill="none" stroke="#8a603c" stroke-width="6" stroke-linecap="round"/></g>
+          </g>
+          <g transform="translate(212 45) scale(.82)">
+            <ellipse cx="42" cy="42" rx="30" ry="17"/><path d="M63 36q14-19 23-8l-3 17-15 5z"/><ellipse cx="86" cy="42" rx="12" ry="10"/><circle cx="91" cy="39" r="3" fill="#c94b4b" stroke="none"/><path d="M76 27 69 13l-2-12m4 12 8-9m-6 9 1-12m10 23 5-12 1-11m-2 12 8-7" fill="none" stroke="#d9bd88" stroke-width="3" stroke-linecap="round"/>
+            <g class="reindeer-legs"><path d="M25 53 18 78m17-17-3 18m24-19 5 17m-19-1 12 1" fill="none" stroke="#8a603c" stroke-width="6" stroke-linecap="round"/></g>
+          </g>
+        </g>
+        <!-- Golden harness lines -->
+        <path d="M100 89Q160 104 251 85M198 81Q236 91 286 82" fill="none" stroke="url(#flight-gold)" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Sleigh and Santa -->
+        <g transform="translate(285 31)">
+          <path d="M12 91q24 15 84 9 27-3 35-18" fill="none" stroke="url(#flight-gold)" stroke-width="5" stroke-linecap="round" class="sleigh-runner"/>
+          <path d="M23 59q25-18 62-7l30 24q-25 20-73 11-22-4-19-28z" fill="url(#flight-red)" stroke="#e7c991" stroke-width="2.5"/>
+          <path d="M28 62q35 12 80 6" fill="none" stroke="#f4e7ce" stroke-width="4"/>
+          <path d="M45 52q5-26 26-25 18 1 22 25" fill="#efc49f" stroke="#d9a47e" stroke-width="1.5"/>
+          <path d="M43 35q5-22 26-19 19 0 25 19-24-4-34-14-5 10-17 14z" fill="#b93640" stroke="#e7c991" stroke-width="1.5"/>
+          <path d="M42 35q25 8 53-1l3 8q-29 11-58 1z" fill="#fffaf0"/>
+          <circle cx="95" cy="20" r="6" fill="#fffaf0"/>
+          <path d="M50 51q22-8 39 0l10 19q-25 13-50 0z" fill="#b93640" stroke="#e7c991" stroke-width="1.5"/>
+          <path d="M54 55q-2 14 9 20 14-2 20-18-8 5-14 3-8 3-15-5z" fill="#fffaf0"/>
+          <path d="M62 47h4m13 0h4" stroke="#573b31" stroke-width="2" stroke-linecap="round"/>
+          <path d="M66 53q4 3 8 0" fill="none" stroke="#9b5c4b" stroke-width="1.5"/>
+          <path d="M60 70 48 80m28-10 14 9" stroke="#fffaf0" stroke-width="7" stroke-linecap="round"/>
+          <path d="M46 79 39 83m52-4 8 4" stroke="#efc49f" stroke-width="6" stroke-linecap="round"/>
+          <path d="M66 27q5-7 11 0" fill="none" stroke="#fffaf0" stroke-width="2"/>
+        </g>
+        <g fill="#e7c991"><path d="m274 10 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><circle cx="248" cy="28" r="2.5"/><circle cx="428" cy="38" r="2"/></g>
+      </svg>
+    </div>
     <div class="race-preloader__content">
       <p class="race-preloader__eyebrow">Virtualna novogodišnja trka</p>
       <div class="race-preloader__mark" aria-hidden="true">
@@ -148,9 +207,16 @@
           <path d="M35 87q20 7 43 0l-1 10q-22 8-43-1z" fill="url(#santa-fur)"/>
           <path d="M54 59q-4 18 0 38" fill="none" stroke="#fff8ed" stroke-width="5" stroke-linecap="round"/>
           <path d="M49 79h5m-5 8h5" stroke="#d9b775" stroke-width="2" stroke-linecap="round"/>
-          <path d="M38 66 24 82l8 8 15-15m24-10 12 14" fill="none" stroke="#a9323b" stroke-width="11" stroke-linecap="round"/>
-          <path d="m23 81 9 8" stroke="url(#santa-fur)" stroke-width="8" stroke-linecap="round"/>
-          <path d="m78 77 8 7" stroke="url(#santa-fur)" stroke-width="8" stroke-linecap="round"/>
+          <g class="race-preloader__arm race-preloader__arm--left">
+            <path d="M39 65 25 81l8 8 15-15" fill="none" stroke="#a9323b" stroke-width="11" stroke-linecap="round"/>
+            <path d="m24 80 9 9" stroke="url(#santa-fur)" stroke-width="8" stroke-linecap="round"/>
+            <path d="m24 85-4 5" stroke="#efc49f" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <g class="race-preloader__arm race-preloader__arm--right">
+            <path d="m70 64 13 15" fill="none" stroke="#a9323b" stroke-width="11" stroke-linecap="round"/>
+            <path d="m79 74 8 8" stroke="url(#santa-fur)" stroke-width="8" stroke-linecap="round"/>
+            <path d="m85 80 5 4" stroke="#efc49f" stroke-width="7" stroke-linecap="round"/>
+          </g>
           <circle cx="33" cy="91" r="5" fill="#efc6a3"/>
           <!-- Face and ears -->
           <path d="M45 34q0-19 18-19t19 19v13q-2 19-19 21Q46 63 45 47z" fill="#efc49f" stroke="#d9a47e" stroke-width="1"/>
@@ -180,8 +246,8 @@
       const loader = document.getElementById('race-preloader');
       if (!loader) return;
       const startedAt = performance.now();
-      const MINIMUM_DISPLAY_MS = 4800;
-      const MAXIMUM_DISPLAY_MS = 14000;
+      const MINIMUM_DISPLAY_MS = 9200;
+      const MAXIMUM_DISPLAY_MS = 18000;
       let pageLoaded = document.readyState === 'complete';
       let finished = false;
       const hideWhenReady = () => {
