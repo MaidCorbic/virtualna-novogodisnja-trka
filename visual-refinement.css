@@ -513,3 +513,260 @@ html.sky-effects-enabled .aurora-sky-layer {
 @media (prefers-reduced-motion: reduce) {
   .public-leaderboard .leaderboard-sort-option { transition: none; }
 }
+
+
+/* Floating participant progress widget — compact, accessible and responsive. */
+.my-progress-widget {
+  --mpw-gold: #e8c982;
+  --mpw-ink: #f4f7fb;
+  position: fixed;
+  z-index: 1190;
+  left: 18px;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  width: min(350px, calc(100vw - 28px));
+  color: var(--mpw-ink);
+  font-family: Inter, system-ui, sans-serif;
+  filter: drop-shadow(0 12px 28px rgba(2, 12, 25, .24));
+  touch-action: manipulation;
+}
+.my-progress-widget[hidden],
+.my-progress-widget [hidden] { display: none !important; }
+.my-progress-widget__pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 58px;
+  padding: 7px 10px 7px 8px;
+  border: 1px solid rgba(232, 201, 130, .44);
+  border-radius: 17px;
+  background: linear-gradient(145deg, rgba(17, 43, 66, .97), rgba(7, 24, 43, .97));
+  box-shadow: inset 0 1px rgba(255,255,255,.08), 0 8px 24px rgba(0,0,0,.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.my-progress-widget__drag,
+.my-progress-widget__close {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(232, 201, 130, .24);
+  border-radius: 11px;
+  color: var(--mpw-gold);
+  background: rgba(255,255,255,.055);
+  cursor: grab;
+  touch-action: none;
+}
+.my-progress-widget__drag svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.my-progress-widget__toggle {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+  padding: 3px 4px;
+  border: 0;
+  color: var(--mpw-ink);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.my-progress-widget__eyebrow {
+  color: var(--mpw-gold);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .16em;
+  line-height: 1.3;
+}
+.my-progress-widget__toggle strong {
+  overflow: hidden;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 850;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.my-progress-widget__panel {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  width: 100%;
+  max-height: min(72vh, 560px);
+  overflow-y: auto;
+  padding: 17px;
+  border: 1px solid rgba(232, 201, 130, .42);
+  border-radius: 19px;
+  color: #edf4fa;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(207, 171, 100, .16), transparent 42%),
+    linear-gradient(145deg, #102b44, #081a2e);
+  box-shadow: 0 18px 52px rgba(2, 12, 25, .35), inset 0 1px rgba(255,255,255,.07);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.my-progress-widget__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+.my-progress-widget__header h2 {
+  margin: 4px 0 0;
+  color: #fff;
+  font: 850 19px/1.2 Sora, Inter, sans-serif;
+  letter-spacing: -.035em;
+}
+.my-progress-widget__close {
+  width: 32px;
+  height: 32px;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.my-progress-widget__empty {
+  padding: 15px;
+  border: 1px solid rgba(190, 210, 228, .16);
+  border-radius: 13px;
+  background: rgba(255,255,255,.045);
+}
+.my-progress-widget__empty p {
+  margin: 0 0 13px;
+  color: #c4d2df;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.my-progress-widget__empty a,
+.my-progress-widget__actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 37px;
+  padding: 8px 12px;
+  border: 1px solid rgba(232, 201, 130, .38);
+  border-radius: 10px;
+  color: #f4d99e;
+  background: rgba(232, 201, 130, .09);
+  font-size: 11px;
+  font-weight: 850;
+  text-decoration: none;
+}
+.my-progress-widget__distance {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.my-progress-widget__distance strong {
+  color: #fff;
+  font: 850 27px/1.15 Sora, Inter, sans-serif;
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+}
+.my-progress-widget__distance span,
+.my-progress-widget__remaining {
+  color: #bdcddd;
+  font-size: 10px;
+  font-weight: 650;
+}
+.my-progress-widget__track {
+  height: 10px;
+  margin: 12px 0 7px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 999px;
+  background: rgba(1, 12, 24, .68);
+}
+.my-progress-widget__track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #9cbd8d, #e6ca88, #fff0bd);
+  box-shadow: 0 0 14px rgba(232, 201, 130, .35);
+  transition: width .45s ease;
+}
+.my-progress-widget__remaining {
+  margin: 0 0 13px;
+  color: #e6cf9d;
+}
+.my-progress-widget__metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.my-progress-widget__metrics > div,
+.my-progress-widget__registration {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 11px;
+  border: 1px solid rgba(190, 210, 228, .13);
+  border-radius: 11px;
+  background: rgba(255,255,255,.045);
+}
+.my-progress-widget__metrics span,
+.my-progress-widget__registration span {
+  color: #bdcddd;
+  font-size: 10px;
+  line-height: 1.35;
+}
+.my-progress-widget__metrics strong,
+.my-progress-widget__registration strong {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.my-progress-widget__registration { margin-top: 8px; }
+.my-progress-widget__registration strong { color: #e8c982; font-size: 11px; }
+.my-progress-widget__updated {
+  min-height: 15px;
+  margin: 10px 0 0;
+  color: #9fb2c5;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.my-progress-widget__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(190, 210, 228, .13);
+}
+.my-progress-widget__actions button {
+  min-height: 37px;
+  padding: 8px 12px;
+  border: 1px solid rgba(190, 210, 228, .2);
+  border-radius: 10px;
+  color: #e5edf5;
+  background: rgba(255,255,255,.055);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.my-progress-widget :is(button, a):focus-visible {
+  outline: 3px solid #f4d99e;
+  outline-offset: 3px;
+}
+.my-progress-widget.is-dragging { user-select: none; }
+.my-progress-widget.is-dragging .my-progress-widget__drag { cursor: grabbing; }
+@media (max-width: 760px) {
+  .my-progress-widget {
+    left: 10px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: min(322px, calc(100vw - 20px));
+  }
+  .my-progress-widget__pill { min-height: 54px; border-radius: 15px; }
+  .my-progress-widget__panel { max-height: min(68vh, 500px); padding: 15px; border-radius: 16px; }
+  .my-progress-widget__distance strong { font-size: 25px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .my-progress-widget__track span { transition: none; }
+}
