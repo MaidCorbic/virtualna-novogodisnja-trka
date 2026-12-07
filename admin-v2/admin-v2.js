@@ -532,7 +532,7 @@ async function exportOperationsSnapshot(){
  const button=$("#operations-backup-export");button.disabled=true;$("#operations-backup-status").textContent="Pripremam operativni izvoz…";
  try{
   const [people,activities,messages,certificates,notices,checklist,communityGoal,challenges,volunteers,settings]=await Promise.all([
-   fetchAllRows("participants","id,participant_code,full_name,email,city,country,club_name,age,gender,is_minor,guardian_name,guardian_email,guardian_consent,privacy_consent,rules_consent,registration_status,created_at,updated_at,achievement_approved,achievement_approved_at,achievement_approved_by,public_name_consent,verification_id"),
+   fetchAllRows("participants","id,participant_code,full_name,email,city,country,club_name,age,gender,is_minor,guardian_name,guardian_email,guardian_consent,privacy_consent,rules_consent,registration_status,created_at,updated_at,achievement_approved,achievement_approved_at,achievement_approved_by,public_name_consent"),
    fetchAllRows("activity_submissions","id,participant_id,activity_type,distance_km,activity_date,participant_note,review_status,reviewed_by,reviewed_at,review_note,created_at,updated_at,evidence_review_status,evidence_review_note,evidence_reviewed_at,evidence_fingerprint,moderation_checklist,assigned_to,assigned_at,assigned_by"),
    fetchAllRows("contact_messages"),fetchAllRows("participant_certificates"),fetchAllRows("event_public_notices"),fetchAllRows("admin_event_checklist"),
    fetchAllRows("event_community_goal"),fetchAllRows("event_daily_challenges"),fetchAllRows("event_volunteer_applications"),
