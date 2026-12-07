@@ -92,3 +92,8 @@
 .checklist-row strong{font-size:11px;color:#27374d}
 .checklist-row small{font-size:9px;color:#929eac}
 .checklist-row.is-complete strong{text-decoration:line-through;color:#819080}
+
+.mfa-factor-list{display:grid;gap:7px;margin-top:12px}
+.mfa-factor-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fafbfd}
+.mfa-factor-row strong{font-size:10px;color:#33445a}
+.mfa-factor-row small{font-size:9px;color:#8190a0}
