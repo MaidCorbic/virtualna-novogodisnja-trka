@@ -542,7 +542,7 @@ async function exportOperationsSnapshot(){
   const snapshot={export_type:"application_data_snapshot_not_full_database_backup",created_at:new Date().toISOString(),warning:"Ne sadrži PostgreSQL šemu, Auth korisnike ni fizičke Storage datoteke. Nije automatski restore paket.",event_settings:settings.data,participants:people,activities,messages,certificates,public_notices:notices,checklist,community_goal:communityGoal,daily_challenges:challenges,volunteer_applications:volunteers};
   downloadFile("virtualna-trka-operativni-izvoz-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(snapshot,null,2),"application/json;charset=utf-8");
   $("#operations-backup-status").textContent="Izvoz preuzet: "+people.length+" učesnika, "+activities.length+" aktivnosti i "+messages.length+" poruka.";
-  await audit("operations_data_export","data_export","operations","Preuzet operativni izvoz podataka",{participants:people.length,activities:activities.length,messages:messages.length,certificates:certificates.length});
+  try{await audit("operations_data_export","data_export","operations","Preuzet operativni izvoz podataka",{participants:people.length,activities:activities.length,messages:messages.length,certificates:certificates.length});}catch(auditError){console.warn("Export audit not confirmed:",auditError.message);$("#operations-backup-status").textContent+=" Audit zapis nije potvrđen.";}
  }catch(error){$("#operations-backup-status").textContent="Izvoz nije završen: "+error.message;}
  finally{button.disabled=false;}
 }
@@ -568,7 +568,7 @@ async function prepareEmailCampaign(event){
   downloadFile("primaoci-kampanje-"+new Date().toISOString().slice(0,10)+".csv",csv,"text/csv;charset=utf-8");
   downloadFile("tekst-kampanje.txt","NASLOV: "+subject+"\n\n"+message,"text/plain;charset=utf-8");
   $("#operations-campaign-status").textContent="Pripremljeno "+recipients.length+" primalaca i tekst poruke. Slanje nije izvršeno.";
-  await audit("email_campaign_prepared","email_campaign","operations","Pripremljena lista primalaca za e-mail kampanju",{audience,count:recipients.length,subject});
+  try{await audit("email_campaign_prepared","email_campaign","operations","Pripremljena lista primalaca za e-mail kampanju",{audience,count:recipients.length,subject});}catch(auditError){console.warn("Campaign audit not confirmed:",auditError.message);$("#operations-campaign-status").textContent+=" Audit zapis nije potvrđen.";}
  }catch(error){$("#operations-campaign-status").textContent="Kampanja nije pripremljena: "+error.message;}
  finally{button.disabled=false;}
 }
