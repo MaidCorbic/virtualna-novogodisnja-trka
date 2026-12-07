@@ -97,3 +97,6 @@
 .mfa-factor-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fafbfd}
 .mfa-factor-row strong{font-size:10px;color:#33445a}
 .mfa-factor-row small{font-size:9px;color:#8190a0}
+
+.login-recovery-link{border:0;background:transparent;color:#9a773f;font-size:10px;font-weight:700;text-align:center;padding:7px}
+.message-controls a{display:inline-flex;align-items:center;text-decoration:none}
