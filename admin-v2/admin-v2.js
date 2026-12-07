@@ -6,6 +6,7 @@ const statusText = value => value==="approved"?"Odobreno":value==="rejected"?"Od
 const fmt = value => value ? new Date(value).toLocaleDateString("bs-BA",{day:"2-digit",month:"short",year:"numeric"}) : "—";
 let participantRows=[],activityRows=[],messageRows=[],auditRows=[];
 let messagePage=0,messageTotal=0,selectedMessage=null;
+let diplomaRows=[],appealRows=[],appealPage=0,appealTotal=0;
 let user=null, authorized=false, permissions={}, pendingMfaFactor=null, pendingMfaChallenge=null;
 
 function showMessage(message, error=false){loginMessage.textContent=message||"";loginMessage.style.color=error?"#a94d46":"#31815a";}
@@ -26,6 +27,8 @@ function activateView(name){
   if(name==="participants")loadParticipants();
   if(name==="activities")loadActivities();
   if(name==="messages")loadMessages();
+  if(name==="diplomas")loadDiplomas();
+  if(name==="appeals")loadAppeals();
   if(name==="audit")loadAudit();
 }
 document.querySelectorAll(".nav-item[data-view]").forEach(b=>b.addEventListener("click",()=>activateView(b.dataset.view)));
@@ -59,9 +62,9 @@ async function verifyAdmin(){
   if(permissionSnapshotError)throw permissionSnapshotError;
   permissions=permissionSnapshot||{};
   user=session.user;authorized=true;canShow();
-  ["participants","activities","messages","analytics","audit","operations"].forEach(section=>{
+  ["participants","activities","messages","diplomas","appeals","analytics","audit","operations"].forEach(section=>{
     const btn=$('.nav-item[data-view="'+section+'"]');
-    if(btn)btn.hidden=(section==="participants"&&!permissions["participants.read"])||(section==="activities"&&!permissions["activities.read"])||(section==="messages"&&!permissions["support.read"])||(section==="analytics"&&!permissions["analytics.read"])||(section==="audit"&&!permissions["audit.read"])||(section==="operations"&&!permissions["system.read"]&&!permissions.is_super_admin);
+    if(btn)btn.hidden=(section==="participants"&&!permissions["participants.read"])||(section==="activities"&&!permissions["activities.read"])||(section==="messages"&&!permissions["support.read"])||(section==="diplomas"&&!permissions["diplomas.manage"])||(section==="appeals"&&!permissions["activities.read"])||(section==="analytics"&&!permissions["analytics.read"])||(section==="audit"&&!permissions["audit.read"])||(section==="operations"&&!permissions["system.read"]&&!permissions.is_super_admin);
   });
   $("#auth-state").textContent="Aktivno";$("#permission-state").textContent="Potvrđeno";
   const initials=(user.email||"A").slice(0,1).toUpperCase();$("#user-avatar").textContent=initials;
@@ -238,6 +241,100 @@ function renderMessageDetail(item){
   save.disabled=!permissions["support.manage"];controls.append(status,save);host.append(controls);
   const statusLine=document.createElement("p");statusLine.id="message-detail-status";statusLine.className="helper";host.append(statusLine);
 }
+
+async function loadDiplomas(){
+  const body=$("#diplomas-body");
+  if(!permissions["diplomas.manage"]){empty(body,6,"Nemaš dozvolu za upravljanje diplomama.");return;}
+  body.replaceChildren();$("#diplomas-count").textContent="Učitavanje…";
+  try{
+    const {data,error}=await raceSupabase.rpc("admin_diploma_candidates");if(error)throw error;
+    diplomaRows=data||[];$("#diplomas-count").textContent=diplomaRows.length+" kandidata";
+    if(!diplomaRows.length){empty(body,6,"Trenutno nema kandidata koji ispunjavaju uslov za diplomu.");return;}
+    for(const p of diplomaRows){
+      const issued=Boolean(p.certificate_number&&!p.certificate_revoked_at);
+      const revoked=Boolean(p.certificate_revoked_at);
+      const cert=p.certificate_number?(revoked?"Povučena · "+p.certificate_number:p.certificate_number):"Nije izdata";
+      const person=document.createElement("div");const strong=document.createElement("strong");strong.textContent=p.full_name||"Učesnik";const small=document.createElement("small");small.className="secondary-cell";small.textContent=p.participant_code||"";person.append(strong,small);
+      const action=actionButton(issued?"Povuci diplomu":revoked?"Ponovno izdavanje blokirano":"Izdaj diplomu",issued?"":"primary",()=>changeDiploma(p,!issued));
+      action.disabled=!permissions["diplomas.manage"]||revoked;
+      rowCells(body,[person,p.participant_code,Number(p.approved_km||0).toLocaleString("bs-BA",{maximumFractionDigits:2})+" km",p.achievement_approved?"Odobrena":"Nije odobrena",cert,action]);
+    }
+  }catch(e){$("#diplomas-count").textContent="Greška";empty(body,6,"Kandidati nisu učitani: "+e.message);}
+}
+async function changeDiploma(person,issue){
+  if(!permissions["diplomas.manage"])return;
+  const verb=issue?"izdati diplomu":"povući diplomu";
+  if(!window.confirm("Da li želiš "+verb+" za "+person.full_name+" ("+person.participant_code+")?"))return;
+  try{
+    const rpc=issue?"admin_issue_certificate":"admin_revoke_certificate";
+    const {data,error}=await raceSupabase.rpc(rpc,{p_participant_id:person.id});if(error)throw error;
+    await audit(issue?"certificate_issued":"certificate_revoked","participant",person.id,(issue?"Izdana":"Povučena")+" diploma za "+person.participant_code,{participant_code:person.participant_code,certificate_number:data?.certificate_number||person.certificate_number||null,approved_km:data?.approved_km||person.approved_km});
+    $("#diplomas-status").textContent=issue?"Diploma je izdata.":"Diploma je povučena.";
+    await loadDiplomas();
+  }catch(e){$("#diplomas-status").textContent="Radnja nije uspjela: "+e.message;}
+}
+function appealStatusLabel(value){return ({pending:"Na čekanju",in_review:"U obradi",accepted:"Prihvaćena",rejected:"Odbijena"})[value]||value||"—";}
+async function openAppealEvidence(path,button){
+  button.disabled=true;
+  try{
+    const {data,error}=await raceSupabase.storage.from("activity-proofs").createSignedUrl(path,300);
+    if(error)throw error;
+    if(!data?.signedUrl)throw new Error("Storage nije vratio sigurni link.");
+    window.open(data.signedUrl,"_blank","noopener,noreferrer");
+  }catch(e){$("#appeals-status").textContent="Prilog nije dostupan: "+e.message;}
+  finally{button.disabled=false;}
+}
+async function loadAppeals(){
+  const body=$("#appeals-body");
+  if(!permissions["activities.read"]){empty(body,6,"Nemaš dozvolu za pregled žalbi.");return;}
+  const filter=$("#appeal-status").value;
+  try{
+    let q=raceSupabase.from("activity_appeals")
+      .select("id,activity_id,participant_id,appeal_message,new_proof_object_path,status,resolution_note,submission_source,created_at,reviewed_at,participants!activity_appeals_participant_id_fkey(full_name,participant_code),activity_submissions!activity_appeals_activity_id_fkey(activity_type,distance_km,activity_date,review_status)",{count:"exact"})
+      .order("created_at",{ascending:false});
+    if(filter!=="all")q=q.eq("status",filter);
+    const {data,error,count}=await q.range(appealPage*20,appealPage*20+19);if(error)throw error;
+    appealRows=data||[];appealTotal=count||0;
+    $("#appeals-count").textContent=appealTotal+" žalbi";
+    $("#appeals-footer").textContent=appealTotal?("Prikaz "+(appealPage*20+1)+"–"+Math.min(appealTotal,(appealPage+1)*20)+" od "+appealTotal):"";
+    const pager=$("#appeals-pagination");pager.replaceChildren();
+    if(appealTotal>20){const prev=actionButton("Prethodna","",()=>{appealPage=Math.max(0,appealPage-1);loadAppeals();});prev.disabled=appealPage===0;const next=actionButton("Sljedeća","",()=>{appealPage++;loadAppeals();});next.disabled=(appealPage+1)*20>=appealTotal;pager.append(prev,document.createTextNode(" Stranica "+(appealPage+1)+" "),next);}
+    body.replaceChildren();
+    if(!appealRows.length){empty(body,6,"Nema žalbi za odabrani status.");return;}
+    for(const appeal of appealRows){
+      const p=Array.isArray(appeal.participants)?appeal.participants[0]:appeal.participants||{};
+      const a=Array.isArray(appeal.activity_submissions)?appeal.activity_submissions[0]:appeal.activity_submissions||{};
+      const who=document.createElement("div");const name=document.createElement("strong");name.textContent=p.full_name||"Učesnik";const code=document.createElement("small");code.className="secondary-cell";code.textContent=p.participant_code||"";who.append(name,code);
+      const activity=document.createElement("div");const at=document.createElement("strong");at.textContent=(a.activity_type||"Aktivnost")+" · "+(a.distance_km??"—")+" km";const ad=document.createElement("small");ad.className="secondary-cell";ad.textContent=fmt(a.activity_date)+" · "+(a.review_status||"");activity.append(at,ad);
+      const detail=document.createElement("div");const msg=document.createElement("p");msg.className="appeal-message";msg.textContent=appeal.appeal_message||"";const origin=document.createElement("small");origin.className="secondary-cell";origin.textContent=appeal.submission_source==="participant"?"Žalba učesnika":"Evidentirao administrator";detail.append(msg,origin);
+      if(appeal.new_proof_object_path){const proof=actionButton("Otvori privatni dokaz","",()=>openAppealEvidence(appeal.new_proof_object_path,proof));detail.append(proof);}
+      const decision=document.createElement("div");decision.className="appeal-controls";
+      const status=document.createElement("select");status.setAttribute("aria-label","Status žalbe");
+      [["pending","Na čekanju"],["in_review","U obradi"],["accepted","Prihvaćena"],["rejected","Odbijena"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;status.append(o);});
+      status.value=appeal.status;status.disabled=!permissions["activities.review"];
+      const note=document.createElement("textarea");note.rows=2;note.maxLength=500;note.placeholder="Obrazloženje odluke (obavezno za prihvatanje/odbijanje)…";note.value=appeal.resolution_note||"";note.disabled=!permissions["activities.review"];
+      const save=actionButton("Sačuvaj odluku","primary",()=>saveAppealDecision(appeal,status,note,save));save.disabled=!permissions["activities.review"];
+      decision.append(status,note,save);
+      rowCells(body,[who,activity,detail,fmt(appeal.created_at),appealStatusLabel(appeal.status),decision]);
+    }
+  }catch(e){$("#appeals-count").textContent="Greška";empty(body,6,"Žalbe nisu učitane: "+e.message);}
+}
+async function saveAppealDecision(appeal,status,note,button){
+  if(!permissions["activities.review"])return;
+  const next=status.value,reason=note.value.trim();
+  if(["accepted","rejected"].includes(next)&&reason.length<3){$("#appeals-status").textContent="Za prihvatanje ili odbijanje unesi obrazloženje od najmanje 3 znaka.";return;}
+  button.disabled=true;
+  try{
+    const {error}=await raceSupabase.from("activity_appeals").update({
+      status:next,resolution_note:reason||null,reviewed_by:user.id,reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()
+    }).eq("id",appeal.id);
+    if(error)throw error;
+    await audit("activity_appeal_decision","activity_appeal",appeal.id,"Promijenjen status žalbe na "+appealStatusLabel(next),{before:{status:appeal.status},after:{status:next,resolution_note:reason||null}});
+    $("#appeals-status").textContent="Odluka o žalbi je sačuvana.";
+    await loadAppeals();
+  }catch(e){$("#appeals-status").textContent="Odluka nije sačuvana: "+e.message;button.disabled=false;}
+}
+
 async function loadAudit(){
   if(!permissions["audit.read"]){empty($("#audit-body"),4,"Nemaš dozvolu za pregled historije.");return;}
   const body=$("#audit-body");try{const {data,error}=await raceSupabase.from("admin_audit_logs").select("created_at,actor_email,action,summary,entity_type",{count:"exact"}).order("created_at",{ascending:false}).range(0,49);if(error)throw error;auditRows=data||[];body.replaceChildren();if(!auditRows.length){empty(body,4,"Nema evidentiranih radnji.");return;}auditRows.forEach(r=>rowCells(body,[fmt(r.created_at),r.actor_email||"Administrator",r.entity_type||r.action,r.summary||r.action]));}catch(e){empty(body,4,"Historija nije dostupna: "+e.message);}
@@ -252,6 +349,9 @@ $("#refresh-overview").addEventListener("click",loadOverview);
 $("#participants-refresh").addEventListener("click",loadParticipants);
 $("#activities-refresh").addEventListener("click",loadActivities);
 $("#messages-refresh").addEventListener("click",loadMessages);
+$("#diplomas-refresh").addEventListener("click",loadDiplomas);
+$("#appeals-refresh").addEventListener("click",()=>{appealPage=0;loadAppeals();});
+$("#appeal-status").addEventListener("change",()=>{appealPage=0;loadAppeals();});
 $("#analytics-refresh").addEventListener("click",loadOverview);
 $("#audit-refresh").addEventListener("click",loadAudit);
 
