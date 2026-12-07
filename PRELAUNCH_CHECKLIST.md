@@ -18,13 +18,13 @@ Ovaj dokument razdvaja automatske provjere od koraka koji zahtijevaju pristup vl
 - [ ] Provjeriti preview u Facebook Sharing Debuggeru i LinkedIn Post Inspectoru.
 - Važno: SVG podrška za social-card crawlers nije univerzalna. Ako servis ne prikaže sliku, objaviti PNG/JPG varijantu (1200×630) i promijeniti `og:image` i `twitter:image` na PNG/JPG. Ne oslanjati se na SVG dok preview nije potvrđen.
 
-## 3. Kontakt-forma / FormSubmit
+## 3. Kontakt-forme / Supabase Edge Function
 
-- [ ] Vlasnik sandučeta `detrix233@gmail.com` mora potvrditi aktivacijski e-mail koji šalje FormSubmit pri prvom korištenju.
-- [ ] Poslati probni upit sa zasebne adrese i potvrditi prijem poruke i odgovor.
-- [ ] Provjeriti spam/junk i da li su polja ime, e-mail, tema i poruka ispravno prikazana.
-- [ ] Ako FormSubmit ne bude potvrđen, ne prikazivati formu kao funkcionalnu; koristiti direktni mailto kontakt ili drugi odobreni servis.
-- [ ] Potvrditi da politika privatnosti jasno navodi FormSubmit kao vanjskog obrađivača i da je rok čuvanja kontakt-upita odgovarajući.
+- [x] Kontakt-forma i prijava problema koriste `submit-contact-message`; funkcija validira polja i saglasnost, ograničava slanje na 5 poruka po IP-u/sat i pohranjuje poruke u privatnu tabelu `contact_messages`.
+- [x] Opcionalni prilozi uz prijavu problema ograničeni su na JPG/PNG/WEBP do 6 MB, provjerava se stvarni potpis datoteke i koristi se privatni Storage bucket.
+- [ ] Vlasnik potvrđuje da su `SUPABASE_URL` i `SUPABASE_SERVICE_ROLE_KEY` postavljeni u secrets Edge Function.
+- [ ] Poslati kontrolisani probni upit i prijavu sa slikom; potvrditi da su poruke i prilog vidljivi samo u administratorskom panelu.
+- [ ] Potvrditi obradu i rok čuvanja kontakt-poruka te ažurirati politiku privatnosti za Supabase i Resend (transakcijska e-mail dostava).
 
 ## 4. Supabase – konfiguracija i sigurnost
 
@@ -83,10 +83,11 @@ Rezultati moraju odgovarati očekivanim pravima iz migracija. Ako nešto odstupa
 - [ ] Potvrditi pravni osnov za svaku svrhu obrade i uskladiti tekst checkboxa za privatnost s tim osnovom; checkbox ne smije predstavljati neodređenu ili prisilnu saglasnost za sve obrade.
 - [x] Obrazac zahtijeva samopotvrdu 18+, a Edge Function odbija zahtjeve bez nje i zahtjeve označene kao maloljetne. Ovo nije nezavisna provjera dobi i ne sprečava lažnu potvrdu; odlučiti o dodatnoj verifikaciji prije javnog otvaranja.
 - [ ] Ako organizator želi uključiti maloljetnike, implementirati i testirati zaseban postupak verifikacije roditelja/staratelja prije uklanjanja backend zabrane.
-- [ ] Pregledati prijenos podataka vanjskim servisima navedenim u politici privatnosti: Supabase, FormSubmit, Google Fonts, jsDelivr, Open-Meteo, Wikimedia Commons i tztz.ba. Brojač posjeta treće strane uklonjen je kako bi se smanjilo nepotrebno praćenje posjetilaca.
+- [ ] Pregledati prijenos podataka vanjskim servisima navedenim u politici privatnosti: Supabase, Resend (transakcijska e-mail dostava), Google Fonts, jsDelivr, Open-Meteo, Wikimedia Commons i tztz.ba. Brojač posjeta treće strane uklonjen je kako bi se smanjilo nepotrebno praćenje posjetilaca.
 - [x] Dodana je Edge Function `cleanup-retention` za brisanje dokaza/fotografija 90 dana nakon konačnih rezultata i prijavnih podataka 12 mjeseci nakon završetka događaja.
 - [ ] U Supabase Edge Function secrets postaviti `CRON_SECRET` i `EVENT_END_AT=2027-01-15T22:59:59Z`; istu vrijednost `CRON_SECRET` dodati u GitHub Actions Secrets. `RESULTS_PUBLISHED_AT` ostaviti nepostavljenim do stvarne objave rezultata, a zatim unijeti stvarni UTC timestamp. Dnevni GitHub workflow je pripremljen (`.github/workflows/retention-cleanup.yml`); potrebno je aktivirati tajnu i potvrditi ručni probni run.
 - [ ] Potvrditi probni poziv, logove i stvarno izvršeno brisanje na testnim zapisima.
+- [x] Javna tabela učesnika prikazuje godine, klub i državu samo uz `public_name_consent=true`; bez saglasnosti prikazuje samo inicijale i neutralne prazne vrijednosti. Testirano transakcijskim QA zapisima.
 - [x] Dodan je serverski rate limit za slanje aktivnosti: 10 pokušaja po IP/sat i 5 po učesniku/dan; provjera se izvršava prije Storage upisa.
 - [x] Migracija `202611300002_activity_submission_rate_limits.sql` je primijenjena; Edge Function `submit-activity` je aktivna (verzija 7).
 - [ ] Razmotriti CAPTCHA/Turnstile kao dodatnu zaštitu od distribuiranih botova.
@@ -220,7 +221,7 @@ Trenutno važeći status od 01.12.2026.: registracije su otvorene, dok je slanje
 - [ ] U Supabase Dashboard → Authentication → Settings uključiti Leaked Password Protection ako je dostupna na korištenom planu. Trenutni Security Advisor je prijavljuje kao isključenu; promjena nije dostupna kroz povezane projektne alate.
 - [ ] Svaki administrator mora lično završiti TOTP MFA enrollment i potvrditi prijavu drugim faktorom.
 - [ ] Ponoviti produkcijske HTTP testove registracije, statusa učesnika, admin paginacije/izvoza i javne verifikacije diplome nakon GitHub Pages deploymenta.
-- [ ] Ručno pregledati pravni osnov obrade, privatnost, FormSubmit aktivaciju i stvarni prijem kontakt-poruke.
+- [ ] Ručno pregledati pravni osnov obrade, privatnost, Resend dostavu i stvarni prijem kontakt-poruke.
 
 Sigurnosni nalaz: posljednji Security Advisor pregled nema prijavljenih performance upozorenja. Preostala upozorenja su Leaked Password Protection (mora se uključiti u Auth postavkama), javni tokenom zaštićeni status/diploma SECURITY DEFINER endpointi i administratorske SECURITY DEFINER funkcije koje imaju vlastitu provjeru administratorskog prava. Ne uklanjati ta prava bez zamjenskog dizajna i regresijskog testa.
 
