@@ -520,9 +520,54 @@ async function loadAdvancedAnalytics(){
  }catch(error){empty(top,4,"Napredna analitika nije dostupna: "+error.message);empty(countries,3,"Napredna analitika nije dostupna.");}
 }
 let loadedEventSettings=null;
+async function fetchAllRows(table,columns="*"){
+ const rows=[];for(let offset=0;;offset+=500){const {data,error}=await raceSupabase.from(table).select(columns).range(offset,offset+499);if(error)throw new Error(table+": "+error.message);rows.push(...(data||[]));if(!data||data.length<500)break;}return rows;
+}
+function downloadFile(name,data,type){
+ const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+async function exportOperationsSnapshot(){
+ if(!permissions.is_super_admin)return;
+ if(!window.confirm("Izvesti lične podatke učesnika i operativne zapise na ovaj uređaj? Datoteku čuvaj na sigurnom mjestu."))return;
+ const button=$("#operations-backup-export");button.disabled=true;$("#operations-backup-status").textContent="Pripremam operativni izvoz…";
+ try{
+  const [people,activities,messages,certificates,notices,checklist,settings]=await Promise.all([
+   fetchAllRows("participants","id,participant_code,full_name,email,city,country,club_name,age,gender,is_minor,guardian_name,guardian_email,guardian_consent,privacy_consent,rules_consent,registration_status,created_at,updated_at,achievement_approved,achievement_approved_at,achievement_approved_by,public_name_consent,verification_id"),
+   fetchAllRows("activity_submissions","id,participant_id,activity_type,distance_km,activity_date,participant_note,review_status,reviewed_by,reviewed_at,review_note,created_at,updated_at,evidence_review_status,evidence_review_note,evidence_reviewed_at,evidence_fingerprint,moderation_checklist,assigned_to,assigned_at,assigned_by"),
+   fetchAllRows("contact_messages"),fetchAllRows("participant_certificates"),fetchAllRows("event_public_notices"),fetchAllRows("admin_event_checklist"),
+   raceSupabase.rpc("admin_get_event_control_settings")
+  ]);
+  if(settings.error)throw settings.error;
+  const snapshot={export_type:"application_data_snapshot_not_full_database_backup",created_at:new Date().toISOString(),warning:"Ne sadrži PostgreSQL šemu, Auth korisnike ni fizičke Storage datoteke. Nije automatski restore paket.",event_settings:settings.data,participants:people,activities,messages,certificates,public_notices:notices,checklist};
+  downloadFile("virtualna-trka-operativni-izvoz-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(snapshot,null,2),"application/json;charset=utf-8");
+  $("#operations-backup-status").textContent="Izvoz preuzet: "+people.length+" učesnika, "+activities.length+" aktivnosti i "+messages.length+" poruka.";
+  await audit("operations_data_export","data_export","operations","Preuzet operativni izvoz podataka",{participants:people.length,activities:activities.length,messages:messages.length,certificates:certificates.length});
+ }catch(error){$("#operations-backup-status").textContent="Izvoz nije završen: "+error.message;}
+ finally{button.disabled=false;}
+}
+async function prepareEmailCampaign(event){
+ event.preventDefault();if(!permissions.is_super_admin)return;
+ const form=event.currentTarget,data=new FormData(form),audience=String(data.get("audience")),subject=String(data.get("subject")||"").trim(),message=String(data.get("message")||"").trim(),button=form.querySelector('[type="submit"]');
+ if(subject.length<3||subject.length>160||message.length<5||message.length>5000){$("#operations-campaign-status").textContent="Provjeri naslov i tekst kampanje.";return;}
+ if(!window.confirm("Pripremiti CSV listu e-mail adresa i tekst kampanje za "+(audience==="all"?"sve učesnike":audience)+"? Slanje neće biti izvršeno."))return;
+ button.disabled=true;$("#operations-campaign-status").textContent="Pripremam listu primalaca…";
+ try{
+  let query=raceSupabase.from("participants").select("participant_code,full_name,email,registration_status,created_at").not("email","is",null).order("created_at",{ascending:true});
+  if(audience!=="all")query=query.eq("registration_status",audience);
+  const {data,error}=await query;if(error)throw error;
+  const recipients=(data||[]).filter(item=>item.email);if(!recipients.length)throw new Error("Nema primalaca u odabranoj grupi.");
+  const quote=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
+  const csv="\uFEFF"+[["E-mail","Ime i prezime","Kod učesnika"],...recipients.map(item=>[item.email,item.full_name,item.participant_code])].map(row=>row.map(quote).join(";")).join("\r\n");
+  downloadFile("primaoci-kampanje-"+new Date().toISOString().slice(0,10)+".csv",csv,"text/csv;charset=utf-8");
+  downloadFile("tekst-kampanje.txt","NASLOV: "+subject+"\n\n"+message,"text/plain;charset=utf-8");
+  $("#operations-campaign-status").textContent="Pripremljeno "+recipients.length+" primalaca i tekst poruke. Slanje nije izvršeno.";
+  await audit("email_campaign_prepared","email_campaign","operations","Pripremljena lista primalaca za e-mail kampanju",{audience,count:recipients.length,subject});
+ }catch(error){$("#operations-campaign-status").textContent="Kampanja nije pripremljena: "+error.message;}
+ finally{button.disabled=false;}
+}
 async function loadEventControlSettings(){
  const panel=$("#event-controls-panel");if(!panel)return;
- if(!permissions.is_super_admin){panel.hidden=true;return;}panel.hidden=false;
+ if(!permissions.is_super_admin){panel.hidden=true;$("#operations-backup-panel").hidden=true;$("#operations-campaign-panel").hidden=true;return;}panel.hidden=false;$("#operations-backup-panel").hidden=false;$("#operations-campaign-panel").hidden=false;
  $("#event-controls-status").textContent="Učitavanje centralnih postavki…";
  try{
   const {data,error}=await raceSupabase.rpc("admin_get_event_control_settings");if(error)throw error;
@@ -1205,6 +1250,8 @@ $("#checklist-seed").addEventListener("click",seedEventChecklist);
 $("#advanced-analytics-refresh").addEventListener("click",loadAdvancedAnalytics);
 $("#event-controls-form").addEventListener("submit",saveEventControlSettings);
 $("#event-controls-refresh").addEventListener("click",loadEventControlSettings);
+$("#operations-backup-export").addEventListener("click",exportOperationsSnapshot);
+$("#operations-campaign-form").addEventListener("submit",prepareEmailCampaign);
 $("#community-goal-form").addEventListener("submit",saveCommunityGoal);
 $("#challenge-form").addEventListener("submit",saveCommunityChallenge);
 $("#challenge-reset").addEventListener("click",resetChallengeForm);
