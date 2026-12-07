@@ -1326,3 +1326,27 @@ picture img,
     justify-content: flex-start !important;
   }
 }
+
+
+/* FAQ mobile/tablet: align headings only; keep descriptions and answers unchanged. */
+@media screen and (max-width: 1024px) {
+  #pitanja .faq-heading,
+  #pitanja .faq-heading h2,
+  #pitanja .faq-topic-heading h3 {
+    text-align: left !important;
+  }
+
+  #pitanja .faq-heading {
+    align-items: flex-start !important;
+    justify-items: start !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  #pitanja .faq-heading h2,
+  #pitanja .faq-topic-heading h3 {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
