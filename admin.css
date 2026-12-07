@@ -399,3 +399,44 @@ body:has(#login-panel:not([hidden])) .login-panel{width:min(1000px,100%);margin:
   body:has(#login-panel:not([hidden])) .login-form-heading{margin-bottom:12px}
   body:has(#login-panel:not([hidden])) .security-note{margin-top:11px;padding-top:9px}
 }
+
+
+/* FINAL MOBILE LOGIN OVERRIDE — hard dimensions and cache-busted stylesheet */
+#login-panel .login-brand-lockup{display:flex!important;align-items:center!important;flex-direction:row!important;gap:10px!important;min-width:0!important}
+#login-panel .login-brand-lockup img{display:block!important;flex:0 0 42px!important;width:42px!important;min-width:42px!important;max-width:42px!important;height:42px!important;min-height:42px!important;max-height:42px!important;object-fit:contain!important}
+#login-panel .login-brand-lockup span{display:block!important;min-width:0!important}
+#login-panel .login-brand-lockup strong,#login-panel .login-brand-lockup small{display:block!important}
+@media(max-width:680px){
+  #login-panel{display:flex!important;flex-direction:column!important;min-height:0!important;overflow:hidden!important}
+  #login-panel .login-brand-panel{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:0!important;min-height:0!important;height:auto!important;padding:15px 17px 16px!important;overflow:hidden!important;border-radius:16px 16px 0 0!important}
+  #login-panel .login-brand-panel:before{width:180px!important;height:180px!important;right:-75px!important;top:-60px!important}
+  #login-panel .login-brand-panel:after{width:120px!important;height:120px!important;right:-48px!important;top:-24px!important}
+  #login-panel .login-brand-lockup{position:relative!important;z-index:2!important;min-height:42px!important}
+  #login-panel .login-brand-lockup img{flex-basis:38px!important;width:38px!important;min-width:38px!important;max-width:38px!important;height:38px!important;min-height:38px!important;max-height:38px!important}
+  #login-panel .login-brand-lockup strong{font-size:10px!important;line-height:1.2!important;letter-spacing:.14em!important}
+  #login-panel .login-brand-lockup small{margin-top:3px!important;font-size:7px!important;line-height:1.25!important;letter-spacing:.07em!important}
+  #login-panel .login-brand-copy{position:relative!important;z-index:2!important;max-width:100%!important;margin:13px 0 0!important}
+  #login-panel .login-brand-copy .eyebrow{margin:0 0 5px!important;font-size:8px!important}
+  #login-panel .login-brand-copy h1{margin:0!important;font-size:clamp(24px,6.8vw,29px)!important;line-height:1.08!important;letter-spacing:-.045em!important}
+  #login-panel .login-brand-copy>p:last-child{display:none!important}
+  #login-panel .login-brand-footer{display:none!important}
+  #login-panel .login-form-panel{display:block!important;padding:20px 17px 17px!important}
+  #login-panel .login-form-heading{margin:0 0 15px!important}
+  #login-panel .login-form-heading .eyebrow{margin-bottom:4px!important;font-size:8px!important}
+  #login-panel .login-form-heading h2{margin:0 0 6px!important;font-size:21px!important;line-height:1.2!important}
+  #login-panel .login-form-heading .intro{font-size:11px!important;line-height:1.45!important}
+  #login-panel .login-form-panel form{display:grid!important;gap:7px!important}
+  #login-panel .login-form-panel label{margin-top:2px!important;font-size:10px!important}
+  #login-panel .login-form-panel input{width:100%!important;min-height:47px!important;font-size:16px!important}
+  #login-panel .password-input-wrap{position:relative!important;width:100%!important}
+  #login-panel .password-toggle{position:absolute!important;right:6px!important;min-height:32px!important}
+  #login-panel #login-button{width:100%!important;min-height:48px!important;margin-top:7px!important}
+  #login-panel .password-recovery-link{width:100%!important;min-height:36px!important}
+  #login-panel .security-note{margin-top:13px!important;padding-top:10px!important;font-size:9px!important}
+  #login-panel .login-form-panel .status-message{margin-top:8px!important}
+}
+@media(max-width:380px){
+  #login-panel .login-brand-panel{padding-inline:14px!important}
+  #login-panel .login-form-panel{padding-inline:14px!important}
+  #login-panel .login-brand-copy h1{font-size:24px!important}
+}
