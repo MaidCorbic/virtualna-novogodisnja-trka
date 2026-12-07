@@ -147,7 +147,7 @@ async function loadPublicApprovedParticipants() {
         const values = [
           person.display_name || "Učesnik",
           person.age == null ? "—" : String(person.age),
-          person.club_name || "Samostalno",
+          person.club_name || "—",
           (flags[String(person.country || "").trim().toLowerCase()] || "🌍") + " " + (person.country || "Nije navedeno")
         ];
         values.forEach((value, index) => {
