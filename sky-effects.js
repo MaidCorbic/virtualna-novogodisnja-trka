@@ -17,7 +17,7 @@
   // Aurora is enabled for first-time visitors; an explicit saved opt-out is respected.
   let enabled = true;
   try {
-    const savedPreference = localStorage.getItem("race-sky-effects");
+    const savedPreference = localStorage.getItem("race-sky-effects-v2");
     if (savedPreference === "on") enabled = true;
     else if (savedPreference === "off") enabled = false;
   } catch {}
@@ -52,7 +52,7 @@
 
   button.addEventListener("click", () => {
     enabled = !enabled;
-    try { localStorage.setItem("race-sky-effects", enabled ? "on" : "off"); } catch {}
+    try { localStorage.setItem("race-sky-effects-v2", enabled ? "on" : "off"); } catch {}
     render();
   });
   window.addEventListener("race-language-change", render);
