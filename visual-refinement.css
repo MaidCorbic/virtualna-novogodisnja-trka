@@ -1548,3 +1548,37 @@ picture img,
     text-align: left !important;
   }
 }
+
+
+/* Issue report mobile/tablet: left-align intro paragraph and keep numbered
+   point labels (01, 02, 03) inline to the left of their copy. */
+@media only screen and (max-width: 1024px) {
+  html body #glavni-sadrzaj section#prijavi-problem .issue-report-copy > p {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    text-align: left !important;
+  }
+
+  html body #glavni-sadrzaj section#prijavi-problem .issue-report-points {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    text-align: left !important;
+  }
+
+  html body #glavni-sadrzaj section#prijavi-problem .issue-report-points > span {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    width: 100% !important;
+    text-align: left !important;
+  }
+
+  html body #glavni-sadrzaj section#prijavi-problem .issue-report-points > span::before {
+    flex: 0 0 39px !important;
+    margin: 0 !important;
+  }
+}
