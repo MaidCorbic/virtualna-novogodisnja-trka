@@ -76,7 +76,7 @@
   <noscript><link rel="stylesheet" href="./support-redesign.css?v=20261204-04"></noscript>
   <link rel="stylesheet" href="./interface-finish.css?v=20261205-19">
   <link rel="stylesheet" href="./organizer-registration-redesign.css?v=20261205-15">
-  <link rel="stylesheet" href="./visual-refinement.css?v=20261207-07">
+  <link rel="stylesheet" href="./visual-refinement.css?v=20261207-08">
   <style id="dark-registration-form-contrast">
     @media (min-width:701px) {
       html[data-theme="dark"][data-palette="dark"] #registracijski-obrazac #registration-form input:not([type="checkbox"]):not([type="radio"]),
@@ -1039,7 +1039,7 @@
               <label class="registration-field"><span>JEDINSTVENI KOD UČESNIKA *</span><input name="participant_code" type="text" maxlength="32" pattern="VNT27-[0-9]{6}" required autocomplete="off" placeholder="Npr. VNT27-000001"></label>
               <label class="registration-field"><span>PRISTUPNI TOKEN *</span><input name="access_token" type="password" minlength="32" maxlength="200" required autocomplete="off" spellcheck="false" placeholder="Token dobijen prilikom registracije"></label>
               <div class="activity-submit-fields">
-                <label class="registration-field"><span>VRSTA AKTIVNOSTI *</span><select name="activity_type" required><option value="">Odaberi aktivnost</option><option value="running">Trčanje</option><option value="walking">Hodanje</option><option value="hiking">Planinarenje</option><option value="cycling">Biciklizam</option><option value="swimming">Plivanje</option><option value="ferata">Ferata</option><option value="other">Druga aktivnost</option></select></label>
+                <label class="registration-field"><span>VRSTA AKTIVNOSTI *</span><select name="activity_type" required><option value="">Odaberi aktivnost</option><option value="running">Trčanje</option><option value="running">Trail trčanje</option><option value="walking">Hodanje</option><option value="hiking">Planinarenje</option><option value="cycling">Biciklizam</option><option value="swimming">Plivanje</option><option value="ferata">Ferata</option><option value="other">Veslanje</option><option value="other">Ostale aktivnosti</option></select><small class="activity-distance-help">Trail trčanje se evidentira kao trčanje, a veslanje i druge posebne aktivnosti kao ostale aktivnosti.</small></label>
                 <label class="registration-field"><span>PREĐENA UDALJENOST (KM) *</span><input name="distance_km" type="number" min="0.01" max="1000" step="0.01" required inputmode="decimal" placeholder="Npr. 2.50"><small class="activity-distance-help">4 km je minimum za završetak izazova, a ne ograničenje. Slobodno prijavi i više kilometara — unesi stvarnu udaljenost ove aktivnosti (do 1.000 km).</small></label>
                 <label class="registration-field"><span>DATUM AKTIVNOSTI *</span><input name="activity_date" type="date" min="2026-12-15" max="2027-01-15" required></label>
               </div>
