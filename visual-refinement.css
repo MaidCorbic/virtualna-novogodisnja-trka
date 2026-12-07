@@ -690,11 +690,6 @@ picture img,
     text-wrap: balance;
   }
   #aktivnosti .activity-tile-premium small { display: none !important; }
-  #aktivnosti .activity-tile-premium:last-child {
-    grid-column: auto !important;
-    width: 100% !important;
-    justify-self: stretch !important;
-  }
 }
 
 @media (max-width: 390px) {
