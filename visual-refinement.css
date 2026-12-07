@@ -1686,3 +1686,63 @@ html body #glavni-sadrzaj section#privatnost .privacy-overview-card > div,
 html body #glavni-sadrzaj section#privatnost .privacy-card-content {
   width: 100% !important;
 }
+
+
+/* Definitive site-wide override: do not depend on the main-content wrapper. */
+html body #rezultati,
+html body section#rezultati {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Privacy section: centre all copy on every device, including small phones.
+   Keep numbered badges and disclosure controls centred within their grid cells. */
+html body section#privatnost,
+html body section#privatnost :not(svg):not(path) {
+  text-align: center !important;
+}
+
+html body section#privatnost .section-heading {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+html body section#privatnost .section-heading > *,
+html body section#privatnost .privacy-overview-card > div,
+html body section#privatnost .privacy-card-content,
+html body section#privatnost .privacy-note-body,
+html body section#privatnost .privacy-contact-line {
+  text-align: center !important;
+}
+
+html body section#privatnost .privacy-overview-card {
+  justify-items: center !important;
+  align-items: center !important;
+}
+
+html body section#privatnost .privacy-card > summary {
+  text-align: center !important;
+}
+
+html body section#privatnost .privacy-card > summary h3 {
+  text-align: center !important;
+}
+
+html body section#privatnost .privacy-card-content p,
+html body section#privatnost .privacy-note-body p,
+html body section#privatnost .privacy-contact-line p {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
+}
+
+html body section#privatnost .privacy-contact-line {
+  align-items: center !important;
+  justify-content: center !important;
+}
