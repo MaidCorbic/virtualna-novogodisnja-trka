@@ -2404,3 +2404,9 @@ html[data-admin-theme="dark"] .admin-dashboard-overview span {color:#aebfd0}
   .dashboard-heading {grid-template-columns:minmax(0,1fr) auto!important}
   .stats-grid {grid-template-columns:1fr!important}
 }
+
+
+/* Enforce the HTML hidden state for every protected admin panel and gated module. */
+[hidden] {
+  display: none !important;
+}
