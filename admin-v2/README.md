@@ -27,7 +27,7 @@ Nova izolovana administrativna aplikacija za Virtualnu novogodišnju trku.
 - Statusne odluke nad prijavama, uz permission gate i audit zapis.
 - Moderacija aktivnosti: detaljni pregled, kontrolna lista, privatni dokazi preko signed URL-a, provjera dokaza, oznake duplikata, dodjela moderatora (samo super-admin), ponovno otvaranje odluke, historija promjena, SLA mjerenja, pregled rizika i dnevni trendovi; koristi postojeće RLS/RPC funkcije.
 - Ograničeni upiti: liste koriste male stranice umjesto neograničenog učitavanja; CSV izvoz je ograničen na trenutno učitanu stranicu i evidentiran audit zapisom.
-- Nema novih tabela ili kolona niti service-role ključa. Jedna migracija zamjenjuje postojeće agregatne RPC funkcije da koriste datume iz `event_control_settings` i usklađuje javni prikaz dnevnih izazova s tim datumima.
+- Nema novih tabela ili kolona niti service-role ključa. Jedna migracija zamjenjuje postojeće dashboard/club/advanced analytics RPC funkcije da koriste datume i minimalnu distancu iz `event_control_settings`, te usklađuje javni prikaz dnevnih izazova s tim datumima.
 
 ## Trenutna ograničenja
 Ovo je staging/foundation build. Strava integracija je isključena za predaju aktivnosti u backendu, pa nije predstavljena kao aktivan kanal. Automatizovani browser smoke test za Admin v2 provjerava mockirani Auth/MFA tok, svih 16 modula i responsive širine 320–1440 px. Nije izvršen end-to-end test sa stvarnim administratorskim računima, live Supabase podacima, privatnim Storage objektima i email workerom. Za produkciju su obavezni staging testovi sa stvarnim rolama i provjera isporuke e-mailova. Stari admin ostaje dostupan dok novi ne prođe te provjere.
