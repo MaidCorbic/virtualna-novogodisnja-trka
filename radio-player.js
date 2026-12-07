@@ -257,7 +257,7 @@
     suppressNextClick = false;
   }, true);
 
-  dragHandle.addEventListener("keydown", event => {
+  const handleKeyboardDrag = event => {
     if (!mobileLayout.matches) return;
     const step = event.shiftKey ? 32 : 12;
     const moves = {
@@ -271,7 +271,9 @@
     event.preventDefault();
     const rect = root.getBoundingClientRect();
     applyPosition(rect.left + move[0], rect.top + move[1], true);
-  });
+  };
+  dragHandle.addEventListener("keydown", handleKeyboardDrag);
+  restoreButton.addEventListener("keydown", handleKeyboardDrag);
 
   const correctPositionAfterLayout = () => {
     if (mobileLayout.matches && normalizedPosition) {
