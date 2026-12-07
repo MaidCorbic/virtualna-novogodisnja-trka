@@ -40,8 +40,16 @@ if (form) {
 
   loadEventSettings().then((settings) => {
     const today = getSarajevoDateKey();
+    const dateInput = form.elements.namedItem("activity_date");
+    const eventStartDate = String(settings.event_start_date || "");
+    const eventEndDate = String(settings.event_end_date || "");
+    if (dateInput && /^\\d{4}-\\d{2}-\\d{2}$/.test(eventStartDate) &&
+        /^\\d{4}-\\d{2}-\\d{2}$/.test(eventEndDate) && eventStartDate <= eventEndDate) {
+      dateInput.min = eventStartDate;
+      dateInput.max = isDateWithinRange(today, eventStartDate, eventEndDate) ? today : eventEndDate;
+    }
     activityWindowOpen = !settings.maintenance_mode &&
-      isDateWithinRange(today, settings.event_start_date, settings.event_end_date);
+      isDateWithinRange(today, eventStartDate, eventEndDate);
     fieldset.disabled = !activityWindowOpen;
     form.dataset.eventSettingsLoaded = "true";
     form.dataset.activityWindowOpen = String(activityWindowOpen);
