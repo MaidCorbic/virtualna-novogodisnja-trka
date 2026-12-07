@@ -1,5 +1,9 @@
 name: Website pre-launch smoke tests
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main]
@@ -42,6 +46,9 @@ jobs:
         run: |
           mkdir -p artifacts
           BASE_URL=http://127.0.0.1:4173/ node tests/site-smoke.mjs
+      - name: Run Admin v2 browser smoke tests
+        if: always()
+        run: BASE_URL=http://127.0.0.1:4173/ node tests/admin-v2-smoke.mjs
       - name: Upload browser screenshots
         if: always()
         uses: actions/upload-artifact@v4

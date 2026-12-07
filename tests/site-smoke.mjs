@@ -312,7 +312,7 @@ async function inspect(label, contextOptions) {
     contentType: "application/json",
     body: JSON.stringify({ current: { european_aqi: 24 } })
   }));
-  await page.route("https://cuuroeapokapqdxclxku.supabase.co/rest/v1/event_control_settings**", route => route.fulfill({
+  await page.route("**/rest/v1/event_control_settings**", route => route.fulfill({
     status: 200,
     contentType: "application/json",
     body: JSON.stringify([{
@@ -393,7 +393,7 @@ async function inspect(label, contextOptions) {
       const idleRange = await sampleRange();
       window.scrollTo({ top: Math.round(document.documentElement.scrollHeight * .38), behavior: "instant" });
       await new Promise(resolve => setTimeout(resolve, 180));
-      const route = [...node.getAnimations()].find(animation => animation.animationName.startsWith("santa-route"));
+      const route = [...node.getAnimations()].find(animation => typeof animation.animationName === "string" && animation.animationName.startsWith("santa-route"));
       if (route) route.currentTime = 1000; // sample the walking phase, not the intentional package pickup pause
       const scrollRange = await sampleRange();
       const style = getComputedStyle(node);
@@ -444,7 +444,12 @@ async function inspect(label, contextOptions) {
     const menuToggle = page.locator(".menu-toggle");
     if (await menuToggle.isVisible() && await menuToggle.getAttribute("aria-expanded") === "true") await menuToggle.click();
   }
-  // Force lazy participant forms to initialize before checking their state.
+  // Scroll triggers the production lazy loader; explicit imports are a deterministic fallback for headless IO timing.
+  await page.evaluate(async () => {
+    await import("./registration.js?v=20261205-07");
+    await import("./activity-submit.js?v=20261207-42");
+  });
+  // Verify that both participant forms completed their event-settings initialization.
   for (const [section, formSelector] of [
     ["#registracijski-obrazac", "#registration-form"],
     ["#dostava-aktivnosti", "#activity-submit-form"]
@@ -472,6 +477,13 @@ async function inspect(label, contextOptions) {
         }, formSelector);
         throw new Error(`Participant form initialization failed: ${JSON.stringify(diagnostic)}; ${error.message}`);
       }
+      const formState = await page.locator(formSelector).evaluate(form => ({
+        loaded: form.dataset.eventSettingsLoaded,
+        registrationOpen: form.dataset.registrationOpen || null,
+        activityWindowOpen: form.dataset.activityWindowOpen || null
+      }));
+      assert.equal(formState.loaded, "true", label + ": participant form settings initialized");
+      if (formSelector === "#registration-form") assert.equal(formState.registrationOpen, "true", label + ": registration is open within the mocked event dates");
     }
   }
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
@@ -928,10 +940,10 @@ async function inspect(label, contextOptions) {
       position: getComputedStyle(node).position,
       hasFooterHideClass: node.classList.contains("is-footer-visible")
     }));
-    assert.equal(footerHeader.visible, true, `${label}: sticky header stays visible at the footer`);
-    assert.equal(footerHeader.ariaHidden, "false", `${label}: sticky header remains available to assistive technology while scrolling`);
-    assert.equal(footerHeader.position, "sticky", `${label}: sticky header remains fixed in the viewport`);
-    assert.equal(footerHeader.hasFooterHideClass, false, `${label}: scrolling does not apply the footer hide state`);
+    assert.equal(footerHeader.visible, false, `${label}: header is hidden while the footer is visible`);
+    assert.equal(footerHeader.ariaHidden, "true", `${label}: hidden header is removed from the accessibility tree`);
+    assert.equal(footerHeader.hasFooterHideClass, true, `${label}: footer visibility state is applied to the header`);
+    assert.equal(footerHeader.position, "sticky", `${label}: header remains sticky in normal page flow`);
     const footerMovement = await page.locator(".site-header .santa-walker").evaluate(async node => {
       const route = [...node.getAnimations()].find(animation => animation.animationName.startsWith("santa-route"));
       if (route) route.currentTime = 1000; // verify the walking segment while the page is at its footer

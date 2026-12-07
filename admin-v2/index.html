@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#101b2d">
+  <title>Admin v2 | Virtualna novogodišnja trka</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./admin-v2.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../" aria-label="Virtualna novogodišnja trka">
+        <span class="brand-mark">VT</span><span class="brand-copy"><strong>VIRTUALNA TRKA</strong><small>ADMIN CONTROL</small></span>
+      </a>
+      <div class="sidebar-label">RADNI PROSTOR</div>
+      <nav class="nav-list" aria-label="Glavna navigacija">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span>Pregled</button>
+        <button class="nav-item" data-view="participants"><span class="nav-icon">♙</span>Učesnici</button>
+        <button class="nav-item" data-view="activities"><span class="nav-icon">⌁</span>Aktivnosti</button>
+        <button class="nav-item" data-view="messages"><span class="nav-icon">✉</span>Poruke <span class="nav-badge" id="message-badge">—</span></button>
+        <button class="nav-item" data-view="diplomas"><span class="nav-icon">▤</span>Diplome</button>
+        <button class="nav-item" data-view="appeals"><span class="nav-icon">↺</span>Žalbe</button>
+        <button class="nav-item" data-view="clubs"><span class="nav-icon">♧</span>Klubovi</button>
+        <button class="nav-item" data-view="notices"><span class="nav-icon">▣</span>Javne objave</button>
+        <button class="nav-item" data-view="email"><span class="nav-icon">✉</span>Email centar</button>
+        <button class="nav-item" data-view="roles"><span class="nav-icon">♙</span>Administratori</button>
+        <button class="nav-item" data-view="security"><span class="nav-icon">⛨</span>Sigurnost</button>
+        <button class="nav-item" data-view="community"><span class="nav-icon">◎</span>Zajednica</button>
+        <button class="nav-item" data-view="checklist"><span class="nav-icon">☑</span>Kontrolna lista</button>
+        <button class="nav-item" data-view="analytics"><span class="nav-icon">▥</span>Analitika</button>
+        <button class="nav-item" data-view="operations"><span class="nav-icon">⚙</span>Operacije</button>
+        <button class="nav-item" data-view="audit"><span class="nav-icon">◷</span>Historija radnji</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="event-chip"><span class="live-dot"></span><span><b>SEZONA 2026/27</b><small>Virtualna novogodišnja trka</small></span></div>
+        <button class="nav-item" id="sign-out"><span class="nav-icon">↪</span>Odjava</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Otvori navigaciju">☰</button>
+        <div class="breadcrumbs"><span>Admin</span><i>/</i><strong id="crumb-title">Pregled</strong></div>
+        <div class="topbar-actions"><span class="secure-label"><span class="secure-dot"></span>Sigurna sesija</span><button class="avatar" id="user-avatar" aria-label="Administrator">A</button></div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="page-heading"><div><p class="eyebrow">KONTROLNI CENTAR</p><h1>Dobro došao nazad.</h1><p class="muted">Operativni pregled događaja u stvarnom vremenu.</p></div><div class="heading-actions"><span class="date-pill" id="today-label">Danas</span><button class="button button-outline" id="refresh-overview">↻ Osvježi</button></div></div>
+        <div class="notice-banner"><div class="notice-symbol">✦</div><div><strong>Prva virtualna novogodišnja trka u Tuzli</strong><p>Registracije i aktivnosti prate se kroz postojeći sigurni sistem događaja.</p></div><span class="notice-tag">2026 / 2027</span></div>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-top"><span>UKUPNO UČESNIKA</span><span class="metric-icon blue">♙</span></div><strong id="metric-participants">—</strong><small>Registrovani učesnici</small></article>
+          <article class="metric-card"><div class="metric-top"><span>ODOBRENE PRIJAVE</span><span class="metric-icon green">✓</span></div><strong id="metric-approved">—</strong><small>Potvrđeno učešće</small></article>
+          <article class="metric-card"><div class="metric-top"><span>AKTIVNOSTI NA ČEKANJU</span><span class="metric-icon amber">◷</span></div><strong id="metric-pending-activities">—</strong><small>Čeka moderatorsku odluku</small></article>
+          <article class="metric-card"><div class="metric-top"><span>ODOBRENI KILOMETRI</span><span class="metric-icon violet">⌁</span></div><strong id="metric-km">—</strong><small>Ukupna potvrđena distanca</small></article>
+        </div>
+        <div class="content-grid">
+          <section class="surface-card"><div class="card-heading"><div><p class="eyebrow">POTREBNA PAŽNJA</p><h2>Operativni red</h2></div><span class="soft-tag">Ažurno stanje</span></div><div class="queue-list" id="queue-list"><div class="empty-state">Učitavanje operativnog reda…</div></div></section>
+          <section class="surface-card"><div class="card-heading"><div><p class="eyebrow">SISTEM</p><h2>Sigurnosni status</h2></div><span class="status-indicator">Povezano</span></div><div class="system-list"><div><span>Supabase Auth</span><b id="auth-state">Provjera</b></div><div><span>Administratorska prava</span><b id="permission-state">Provjera</b></div><div><span>Serverske provjere</span><b>Aktivne</b></div><div><span>RLS zaštita</span><b>Aktivna</b></div></div><p class="helper">Ovaj ekran ne zamjenjuje sigurnosne provjere na serveru. Sve operacije koriste postojeće Supabase politike i dozvole.</p></section>
+        </div>
+        <section class="surface-card table-card"><div class="card-heading"><div><p class="eyebrow">NAJNOVIJE</p><h2>Nedavne aktivnosti</h2></div><button class="text-button" data-go="activities">Prikaži sve →</button></div><div class="table-scroll"><table><thead><tr><th>UČESNIK</th><th>VRSTA</th><th>DISTANCA</th><th>STATUS</th></tr></thead><tbody id="recent-activity-body"><tr><td colspan="4" class="empty-state">Podaci će biti prikazani nakon prijave.</td></tr></tbody></table></div></section>
+      </section>
+
+      <section class="view" id="view-participants">
+        <div class="page-heading"><div><p class="eyebrow">EVIDENCIJA</p><h1>Učesnici</h1><p class="muted">Pretraga, statusi i pregled prijava.</p></div><div class="row-actions"><button class="button button-outline" id="participants-export">Izvezi stranicu CSV</button><button class="button button-outline" id="participants-refresh">↻ Osvježi</button></div></div>
+        <section class="surface-card table-card"><div class="toolbar"><input id="participant-search" type="search" placeholder="Pretraži ime, e-mail ili kod učesnika…"><select id="participant-status"><option value="all">Svi statusi</option><option value="pending">Na čekanju</option><option value="approved">Odobreno</option><option value="rejected">Odbijeno</option></select></div><div class="table-scroll"><table><thead><tr><th>UČESNIK</th><th>KOD</th><th>E-MAIL</th><th>DATUM PRIJAVE</th><th>STATUS</th><th>RADNJE</th></tr></thead><tbody id="participants-body"><tr><td colspan="5" class="empty-state">Nema učitanih podataka.</td></tr></tbody></table></div><div class="table-footer" id="participants-footer"></div><div class="message-pagination" id="participants-pagination"></div></section>
+      </section>
+
+      <section class="view" id="view-activities">
+        <div class="page-heading"><div><p class="eyebrow">MODERACIJA</p><h1>Aktivnosti</h1><p class="muted">Pregled prijavljenih sportskih aktivnosti i dokaza.</p></div><div class="row-actions"><button class="button button-outline" id="activities-export">Izvezi stranicu CSV</button><button class="button button-outline" id="activities-refresh">↻ Osvježi</button></div></div>
+        <section class="surface-card table-card"><div class="toolbar"><input id="activity-search" type="search" placeholder="Pretraži učesnika ili vrstu aktivnosti…"><select id="activity-status"><option value="all">Svi statusi</option><option value="pending">Na čekanju</option><option value="approved">Odobreno</option><option value="rejected">Odbijeno</option></select></div><div class="table-scroll"><table><thead><tr><th>UČESNIK</th><th>AKTIVNOST</th><th>DISTANCA</th><th>DATUM</th><th>STATUS</th><th>RADNJE</th></tr></thead><tbody id="activities-body"><tr><td colspan="5" class="empty-state">Nema učitanih podataka.</td></tr></tbody></table></div><div class="table-footer" id="activities-footer"></div><div class="message-pagination" id="activities-pagination"></div></section>
+        <div class="content-grid">
+          <section class="surface-card"><div class="card-heading"><div><p class="eyebrow">ROKOVI MODERACIJE</p><h2>Vrijeme obrade</h2></div><button class="text-button" id="activity-sla-refresh">↻</button></div><p class="muted" id="activity-sla-summary">Učitavanje SLA mjerenja…</p><div class="table-scroll"><table><thead><tr><th>MODERATOR</th><th>ODLUKE</th><th>PROSJEK</th></tr></thead><tbody id="activity-sla-body"><tr><td colspan="3" class="empty-state">Podaci će biti učitani.</td></tr></tbody></table></div></section>
+          <section class="surface-card"><div class="card-heading"><div><p class="eyebrow">PROCJENA RIZIKA</p><h2>Učesnici za dodatnu provjeru</h2></div><button class="text-button" id="activity-risk-refresh">↻</button></div><div class="table-scroll"><table><thead><tr><th>UČESNIK</th><th>ODBIJENO</th><th>DUPLIKATI</th><th>SUMNJIVO</th><th>ŽALBE</th><th></th></tr></thead><tbody id="activity-risk-body"><tr><td colspan="6" class="empty-state">Učitavanje upozorenja…</td></tr></tbody></table></div></section>
+        </div>
+        <section class="surface-card"><div class="card-heading"><div><p class="eyebrow">DNEVNI TREND</p><h2>Aktivnosti kroz vrijeme</h2></div><button class="button button-outline" id="activity-trends-refresh">Analiziraj</button></div><div class="toolbar"><input id="activity-trends-from" type="date" value="2026-12-15"><input id="activity-trends-to" type="date" value="2027-01-15"></div><p class="muted" id="activity-trend-summary">Odaberi period za pregled aktivnosti.</p><div class="activity-trend-chart" id="activity-trend-chart"><p class="empty-state">Grafikon će biti učitan nakon otvaranja modula.</p></div></section>
+      </section>
+
+      <section class="view" id="view-messages">
+        <div class="page-heading"><div><p class="eyebrow">PODRŠKA</p><h1>Poruke</h1><p class="muted">Kontakt i podrška posjetilaca.</p></div><button class="button button-outline" id="messages-refresh">↻ Osvježi</button></div>
+        <section class="surface-card table-card"><div class="toolbar"><input id="message-search" type="search" placeholder="Pretraži ime, e-mail, temu ili sadržaj…"><select id="message-status"><option value="all">Svi statusi</option><option value="new">Nova</option><option value="read">Pročitana</option><option value="replied">Odgovoreno</option><option value="archived">Arhivirano</option><option value="in_progress">U obradi</option><option value="resolved">Riješeno</option><option value="rejected">Odbijeno</option></select></div><div class="table-scroll"><table><thead><tr><th>POŠILJALAC</th><th>E-MAIL</th><th>TEMA</th><th>DATUM</th><th>STATUS</th></tr></thead><tbody id="messages-body"><tr><td colspan="5" class="empty-state">Nema učitanih poruka.</td></tr></tbody></table></div><div class="table-footer" id="messages-footer"></div><div class="message-pagination" id="messages-pagination"></div></section>
+        <section class="surface-card message-detail-card"><div class="card-heading"><div><p class="eyebrow">DETALJI UPITA</p><h2>Poruka od učesnika</h2></div></div><div id="message-detail"><p class="muted">Odaberi poruku iz inboxa da vidiš puni sadržaj.</p></div></section>
+      </section>
+
+
+      <section class="view" id="view-diplomas">
+        <div class="page-heading"><div><p class="eyebrow">ZAVRŠETAK IZAZOVA</p><h1>Diplome</h1><p class="muted">Kandidati i evidencija izdatih/povučenih diploma. Uslov provjerava postojeći server-side RPC.</p></div><button class="button button-outline" id="diplomas-refresh">↻ Osvježi</button></div>
+        <section class="surface-card table-card"><div class="card-heading"><h2>Kandidati za diplomu</h2><span class="soft-tag" id="diplomas-count">—</span></div><div class="table-scroll"><table><thead><tr><th>UČESNIK</th><th>KOD</th><th>ODOBRENO</th><th>STATUS</th><th>BROJ DIPLOME</th><th>RADNJA</th></tr></thead><tbody id="diplomas-body"><tr><td colspan="6" class="empty-state">Kandidati će biti učitani nakon otvaranja modula.</td></tr></tbody></table></div><p class="helper" id="diplomas-status"></p></section>
+      </section>
+
+      <section class="view" id="view-appeals">
+        <div class="page-heading"><div><p class="eyebrow">MODERACIJA</p><h1>Žalbe</h1><p class="muted">Pregled žalbi na odbijene aktivnosti i odluka moderatora.</p></div><button class="button button-outline" id="appeals-refresh">↻ Osvježi</button></div>
+        <section class="surface-card table-card"><div class="toolbar"><select id="appeal-status"><option value="all">Svi statusi</option><option value="pending">Na čekanju</option><option value="in_review">U obradi</option><option value="accepted">Prihvaćene</option><option value="rejected">Odbijene</option></select><span class="soft-tag" id="appeals-count">—</span></div><div class="table-scroll"><table><thead><tr><th>UČESNIK</th><th>AKTIVNOST</th><th>OBRAZLOŽENJE ŽALBE</th><th>ZAPRIMLJENA</th><th>STATUS</th><th>ODLUKA</th></tr></thead><tbody id="appeals-body"><tr><td colspan="6" class="empty-state">Žalbe će biti učitane nakon otvaranja modula.</td></tr></tbody></table></div><div class="table-footer" id="appeals-footer"></div><div class="message-pagination" id="appeals-pagination"></div><p class="helper" id="appeals-status"></p></section>
+      </section>
+
+      <section class="view" id="view-clubs">
+        <div class="page-heading"><div><p class="eyebrow">ZAJEDNICA</p><h1>Centar klubova</h1><p class="muted">Pregled klubova prema odobrenim učesnicima i potvrđenim kilometrima.</p></div><button class="button button-outline" id="clubs-refresh">↻ Osvježi</button></div>
+        <section class="surface-card table-card">
+          <div class="card-heading"><div><p class="eyebrow">AGREGIRANI REZULTATI</p><h2>Klubovi događaja</h2></div><span class="soft-tag" id="clubs-count">—</span></div>
+          <div class="toolbar"><input id="club-search" type="search" placeholder="Pretraži naziv kluba ili državu…"><select id="club-sort"><option value="members">Najviše članova</option><option value="km">Najviše kilometara</option><option value="name">Naziv A–Ž</option></select></div>
+          <div class="table-scroll"><table><thead><tr><th>KLUB</th><th>ODOBRENI ČLANOVI</th><th>ODOBRENI KM</th><th>DRŽAVE</th><th>KM PO ČLANU</th></tr></thead><tbody id="clubs-body"><tr><td colspan="5" class="empty-state">Podaci će biti učitani nakon otvaranja modula.</td></tr></tbody></table></div>
+          <p class="helper" id="clubs-status">Statistika se računa na serveru iz odobrenih prijava i odobrenih aktivnosti u okviru datuma događaja. Ovaj modul je pregledni; ne mijenja članstva ni nazive klubova.</p>
+        </section>
+      </section>
+
+      <section class="view" id="view-notices">
+        <div class="page-heading"><div><p class="eyebrow">KOMUNIKACIJA</p><h1>Javne objave</h1><p class="muted">Obavijesti koje se prikazuju posjetiocima javne stranice u definisanom vremenskom periodu.</p></div><button class="button button-primary" id="notice-create">+ Nova objava</button></div>
+        <section class="surface-card table-card">
+          <div class="card-heading"><div><p class="eyebrow">UPRAVLJANJE SADRŽAJEM</p><h2>Objave događaja</h2></div><button class="button button-outline" id="notices-refresh">↻ Osvježi</button></div>
+          <div class="toolbar"><input id="notice-search" type="search" placeholder="Pretraži naslov ili tekst objave…"><select id="notice-filter"><option value="all">Sve objave</option><option value="active">Aktivne</option><option value="inactive">Arhivirane</option><option value="scheduled">Zakazane</option><option value="expired">Istekle</option></select></div>
+          <div class="table-scroll"><table><thead><tr><th>NASLOV / PORUKA</th><th>TIP</th><th>POČETAK</th><th>ZAVRŠETAK</th><th>STATUS</th><th>RADNJE</th></tr></thead><tbody id="notices-body"><tr><td colspan="6" class="empty-state">Objave će biti učitane nakon otvaranja modula.</td></tr></tbody></table></div>
+          <p class="helper" id="notices-status">Samo super-administratori mogu upravljati javnim objavama. Arhiviranje deaktivira objavu; zapis ostaje u bazi.</p>
+        </section>
+      </section>
+
+      <section class="view" id="view-email">
+        <div class="page-heading"><div><p class="eyebrow">TRANSAKCIJSKA KOMUNIKACIJA</p><h1>Email centar</h1><p class="muted">Praćenje dostave sistemskih e-mailova i ponovni pokušaj neuspjelih poruka.</p></div><button class="button button-outline" id="email-refresh">↻ Osvježi</button></div>
+        <div class="metric-grid email-metrics"><article class="metric-card"><div class="metric-top"><span>NA ČEKANJU</span></div><strong id="email-queued">—</strong></article><article class="metric-card"><div class="metric-top"><span>U SLANJU</span></div><strong id="email-sending">—</strong></article><article class="metric-card"><div class="metric-top"><span>POSLANO</span></div><strong id="email-sent">—</strong></article><article class="metric-card"><div class="metric-top"><span>NEUSPJEŠNO</span></div><strong id="email-failed">—</strong></article></div>
+        <section class="surface-card table-card"><div class="toolbar"><input id="email-search" type="search" placeholder="Pretraži primaoca ili e-mail…"><select id="email-filter"><option value="all">Svi statusi</option><option value="queued">Na čekanju</option><option value="sending">U slanju</option><option value="sent">Poslano</option><option value="failed">Neuspješno</option></select></div><div class="table-scroll"><table><thead><tr><th>PRIMALAC</th><th>PREDLOŽAK</th><th>STATUS / GREŠKA</th><th>POKUŠAJI</th><th>VRIJEME</th><th>RADNJE</th></tr></thead><tbody id="email-body"><tr><td colspan="6" class="empty-state">Red e-mailova će biti učitan nakon otvaranja modula.</td></tr></tbody></table></div><div class="table-footer" id="email-footer"></div><p class="helper" id="email-status">Ponovni pokušaj je dostupan samo super-administratoru i samo za poruke sa statusom failed. Ovaj ekran ne šalje e-mail direktno; isporuku obavlja postojeći server-side worker/CRON.</p></section>
+      </section>
+
+      <section class="view" id="view-roles">
+        <div class="page-heading"><div><p class="eyebrow">PRISTUP I ODGOVORNOST</p><h1>Administratori</h1><p class="muted">Dodjela postojećih administratorskih uloga i pregled pristupa.</p></div><button class="button button-outline" id="roles-refresh">↻ Osvježi</button></div>
+        <section class="surface-card"><div class="card-heading"><div><p class="eyebrow">DODJELA ULOGE</p><h2>Novi administrator</h2></div><span class="soft-tag">Samo super-admin</span></div><form id="role-form" class="role-form"><div><label for="role-email">E-mail korisnika</label><input id="role-email" type="email" required placeholder="korisnik@example.com"></div><div><label for="role-select">Uloga</label><select id="role-select"><option value="registration_admin">Registracije i diplome</option><option value="activity_moderator">Moderator aktivnosti</option><option value="support">Podrška učesnicima</option><option value="auditor">Revizor</option><option value="read_only">Samo čitanje</option></select></div><button class="button button-primary" id="role-save" type="submit">Dodijeli / ažuriraj</button></form><p class="helper" id="roles-status">Glavni administrator se ne može izmijeniti ovim modulom. Server provjerava e-mail, ulogu i MFA pravila.</p></section>
+        <section class="surface-card table-card"><div class="card-heading"><div><p class="eyebrow">POSTOJEĆI PRISTUPI</p><h2>Dodijeljene uloge</h2></div><span class="soft-tag" id="roles-count">—</span></div><div class="table-scroll"><table><thead><tr><th>E-MAIL</th><th>ULOGA</th><th>DODIJELJENO</th><th>RADNJA</th></tr></thead><tbody id="roles-body"><tr><td colspan="4" class="empty-state">Uloge će biti učitane nakon otvaranja modula.</td></tr></tbody></table></div></section>
+      </section>
+
+      <section class="view" id="view-security">
+        <div class="page-heading"><div><p class="eyebrow">SIGURNOST I NADZOR</p><h1>Sigurnosni centar</h1><p class="muted">MFA status, administrativne sigurnosne događaje, sistemske notifikacije i integracijske provjere.</p></div><button class="button button-outline" id="security-refresh">↻ Osvježi</button></div>
+        <section class="surface-card mfa-enrollment-card"><div class="card-heading"><div><p class="eyebrow">DODATNA ZAŠTITA</p><h2>Višefaktorska autentifikacija</h2></div><span class="soft-tag" id="mfa-enrollment-status">Provjera faktora…</span></div><p class="muted">Poveži administratorski račun s TOTP aplikacijom (npr. Google Authenticator, Microsoft Authenticator ili 1Password). Nakon aktivacije prijave zahtijevaju dodatni kod.</p><button class="button button-primary" id="mfa-enroll-button" type="button">Postavi MFA</button><div class="mfa-factor-list" id="mfa-factors-list"><p class="empty-state">Faktori će biti učitani.</p></div><div id="mfa-enroll-panel" hidden><img id="mfa-qr-code" alt="QR kod za TOTP autentifikaciju"><p class="helper" id="mfa-secret"></p><label for="mfa-verify-code">Šestocifreni kod</label><input id="mfa-verify-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"><button class="button button-primary" id="mfa-verify-button" type="button">Potvrdi i aktiviraj MFA</button></div><p class="helper" id="mfa-message" role="status"></p></section>
+        <div class="content-grid"><section class="surface-card"><div class="card-heading"><h2>Aktivna sesija</h2><span class="status-indicator">Provjera uživo</span></div><div class="system-list"><div><span>Prijavljeni račun</span><b id="security-account">—</b></div><div><span>Trenutni nivo</span><b id="security-aal">—</b></div><div><span>Sljedeći nivo</span><b id="security-next-aal">—</b></div><div><span>Administratorska uloga</span><b id="security-role">—</b></div></div><p class="helper" id="security-session-note"></p></section><section class="surface-card"><div class="card-heading"><h2>Integracijski status</h2></div><div class="check-list" id="security-checks"><div class="empty-state">Provjere će biti pokrenute.</div></div></section></div>
+        <section class="surface-card table-card"><div class="card-heading"><div><p class="eyebrow">SISTEMSKE NOTIFIKACIJE</p><h2>Obavijesti administratora</h2></div><span class="soft-tag" id="admin-notifications-count">—</span></div><div id="admin-notifications-list"><p class="empty-state">Obavijesti će biti učitane nakon otvaranja modula.</p></div></section>
+        <section class="surface-card table-card"><div class="card-heading"><div><p class="eyebrow">SIGURNOSNI DNEVNIK</p><h2>Posljednji događaji</h2></div></div><div class="table-scroll"><table><thead><tr><th>VRIJEME</th><th>ADMINISTRATOR</th><th>DOGAĐAJ</th><th>DETALJI</th></tr></thead><tbody id="security-events-body"><tr><td colspan="4" class="empty-state">Događaji će biti učitani nakon otvaranja modula.</td></tr></tbody></table></div><p class="helper" id="security-status"></p></section>
+      </section>
+
+      <section class="view" id="view-community">
+        <div class="page-heading"><div><p class="eyebrow">ZAJEDNICA I PROGRAM</p><h1>Zajednica</h1><p class="muted">Zajednički kilometarski cilj, dnevni izazovi i volonterski program.</p></div><button class="button button-outline" id="community-refresh">↻ Osvježi</button></div>
+        <section class="surface-card"><div class="card-heading"><div><p class="eyebrow">ZAJEDNIČKI REZULTAT</p><h2>Cilj zajednice</h2></div><span class="soft-tag" id="community-goal-progress">—</span></div><form id="community-goal-form" class="community-goal-form"><div><label for="community-goal-headline">Naslov cilja</label><input id="community-goal-headline" type="text" minlength="3" maxlength="100" required></div><div><label for="community-goal-target">Cilj u kilometrima</label><input id="community-goal-target" type="number" min="1" max="10000000" step="0.01" required></div><button class="button button-primary" id="community-goal-save" type="submit">Sačuvaj cilj</button></form><p class="helper" id="community-goal-status">Cilj i trenutno ostvarenje se učitavaju.</p></section>
+        <section class="surface-card"><div class="card-heading"><div><p class="eyebrow">DNEVNI PROGRAM</p><h2>Izazovi</h2></div><span class="soft-tag" id="challenge-count">—</span></div><form id="challenge-form" class="community-challenge-form"><input id="challenge-id" type="hidden"><div class="community-form-grid"><div><label for="challenge-title">Naslov</label><input id="challenge-title" minlength="3" maxlength="100" required></div><div><label for="challenge-date">Datum</label><input id="challenge-date" type="date" required></div><div><label for="challenge-category">Kategorija</label><select id="challenge-category"><option value="movement">Kretanje</option><option value="consistency">Kontinuitet</option><option value="community">Zajednica</option><option value="wellbeing">Dobrobit</option><option value="optional">Dodatni izazov</option></select></div><div><label for="challenge-description">Opis</label><textarea id="challenge-description" rows="2" minlength="5" maxlength="500" required></textarea></div></div><label class="inline-check"><input id="challenge-published" type="checkbox"> Objavi na javnoj stranici</label><div class="row-actions"><button class="button button-primary" id="challenge-save" type="submit">Sačuvaj izazov</button><button class="button button-outline" id="challenge-reset" type="button">Očisti formu</button></div><p class="helper" id="challenge-status"></p></form><div class="table-scroll"><table><thead><tr><th>DATUM</th><th>IZAZOV</th><th>KATEGORIJA</th><th>OBJAVLJEN</th><th>RADNJE</th></tr></thead><tbody id="challenges-body"><tr><td colspan="5" class="empty-state">Izazovi će biti učitani nakon otvaranja modula.</td></tr></tbody></table></div></section>
+        <section class="surface-card table-card"><div class="card-heading"><div><p class="eyebrow">VOLONTERSKI PROGRAM</p><h2>Prijave volontera i ambasadora</h2></div><span class="soft-tag" id="volunteer-count">—</span></div><div class="table-scroll"><table><thead><tr><th>KANDIDAT</th><th>INTERES</th><th>DOSTUPNOST / ISKUSTVO</th><th>STATUS</th><th>INTERNA NAPOMENA</th><th>RADNJA</th></tr></thead><tbody id="volunteers-body"><tr><td colspan="6" class="empty-state">Prijave će biti učitane nakon otvaranja modula.</td></tr></tbody></table></div><p class="helper" id="volunteers-status"></p></section>
+      </section>
+
+      <section class="view" id="view-checklist">
+        <div class="page-heading"><div><p class="eyebrow">OPERATIVNI NADZOR</p><h1>Kontrolna lista događaja</h1><p class="muted">Zajednički spisak operativnih zadataka i potvrda spremnosti događaja.</p></div><button class="button button-outline" id="checklist-refresh">↻ Osvježi</button></div>
+        <section class="surface-card"><div class="card-heading"><div><p class="eyebrow">NAPREDAK</p><h2>Spremnost događaja</h2></div><span class="soft-tag" id="checklist-progress">—</span></div><div class="checklist-progress-track"><div id="checklist-progress-fill"></div></div><div class="checklist-items" id="checklist-items"><p class="empty-state">Kontrolna lista će biti učitana nakon prijave.</p></div><div class="row-actions"><button class="button button-primary" id="checklist-seed" type="button">Dodaj standardnu listu</button></div><p class="helper" id="checklist-status">Samo super-administrator može uređivati kontrolnu listu. Promjene se dijele s ostalim administratorima.</p></section>
+      </section>
+
+      <section class="view" id="view-analytics">
+        <div class="page-heading"><div><p class="eyebrow">PODACI I UČINAK</p><h1>Analitika</h1><p class="muted">Agregatni pokazatelji događaja iz server-side RPC funkcija.</p></div><button class="button button-outline" id="analytics-refresh">↻ Osvježi</button></div>
+        <div class="metric-grid"><article class="metric-card"><div class="metric-top"><span>UČESNICI</span><span class="metric-icon blue">♙</span></div><strong id="analytics-participants">—</strong></article><article class="metric-card"><div class="metric-top"><span>ODOBRENO</span><span class="metric-icon green">✓</span></div><strong id="analytics-approved">—</strong></article><article class="metric-card"><div class="metric-top"><span>KILOMETRI</span><span class="metric-icon violet">⌁</span></div><strong id="analytics-km">—</strong></article><article class="metric-card"><div class="metric-top"><span>AKTIVNOSTI</span><span class="metric-icon amber">◷</span></div><strong id="analytics-activities">—</strong></article></div>
+        <div class="content-grid">
+          <section class="surface-card table-card"><div class="card-heading"><div><p class="eyebrow">NAJUSPJEŠNIJI</p><h2>Top finisheri</h2></div><button class="text-button" id="advanced-analytics-refresh">↻ Osvježi</button></div><div class="table-scroll"><table><thead><tr><th>UČESNIK</th><th>KOD</th><th>ODOBRENI KM</th><th>AKTIVNOSTI</th></tr></thead><tbody id="analytics-top-finishers"><tr><td colspan="4" class="empty-state">Analitika će biti učitana nakon prijave.</td></tr></tbody></table></div></section>
+          <section class="surface-card table-card"><div class="card-heading"><div><p class="eyebrow">GEOGRAFIJA</p><h2>Rezultati po državama</h2></div></div><div class="table-scroll"><table><thead><tr><th>DRŽAVA</th><th>UČESNICI</th><th>ODOBRENI KM</th></tr></thead><tbody id="analytics-countries"><tr><td colspan="3" class="empty-state">Analitika će biti učitana nakon prijave.</td></tr></tbody></table></div></section>
+        </div>
+        <section class="surface-card"><div class="card-heading"><div><p class="eyebrow">IZVOR PODATAKA</p><h2>Napomena o analitici</h2></div></div><p class="muted">Dashboard prikazuje samo agregate koje vraćaju postojeće administratorske RPC funkcije. Ne preuzima cijelu bazu radi računanja statistike u pregledniku.</p><div id="analytics-detail" class="analytics-detail">Analitika će biti učitana nakon prijave.</div></section>
+      </section>
+
+      <section class="view" id="view-operations">
+        <div class="page-heading"><div><p class="eyebrow">KONTROLA SISTEMA</p><h1>Operacije</h1><p class="muted">Provjera spremnosti i sigurnosno kontrolisani postupci.</p></div></div>
+                <section class="surface-card event-controls-card" id="event-controls-panel" hidden>
+          <div class="card-heading"><div><p class="eyebrow">CENTRALNE POSTAVKE</p><h2>Kontrola događaja</h2></div><span class="soft-tag">Samo super-administrator</span></div>
+          <form id="event-controls-form" class="event-controls-form">
+            <div><label for="event-name">Naziv događaja</label><input id="event-name" type="text" minlength="3" maxlength="120" required></div>
+            <div class="event-date-grid"><div><label for="event-start">Početak događaja</label><input id="event-start" type="date" required></div><div><label for="event-end">Kraj događaja</label><input id="event-end" type="date" required></div><div><label for="registration-start">Početak prijava</label><input id="registration-start" type="date" required></div><div><label for="registration-end">Kraj prijava</label><input id="registration-end" type="date" required></div></div>
+            <div><label for="event-min-distance">Minimalna distanca za završetak (km)</label><input id="event-min-distance" type="number" min="0.1" max="1000" step="0.1" required></div>
+            <div><label for="event-maintenance-message">Poruka režima održavanja</label><textarea id="event-maintenance-message" rows="2" maxlength="300" minlength="5" required></textarea></div>
+            <label class="inline-check"><input id="event-maintenance-mode" type="checkbox"> Aktiviraj režim održavanja (pauzira nove prijave i slanje aktivnosti)</label>
+            <div class="row-actions"><button class="button button-primary" id="event-controls-save" type="submit">Sačuvaj centralne postavke</button><button class="button button-outline" id="event-controls-refresh" type="button">Ponovo učitaj</button></div>
+            <p class="helper" id="event-controls-status">Izmjene rokova i režima održavanja primjenjuju se odmah na serverskoj strani.</p>
+          </form>
+        </section>
+        <section class="surface-card operations-admin-panel" id="operations-backup-panel" hidden><div class="card-heading"><div><p class="eyebrow">ARHIVA PODATAKA</p><h2>Operativni izvoz</h2></div><span class="soft-tag">Samo super-administrator</span></div><p class="muted">Preuzima JSON snapshot učesnika, aktivnosti, kontakt poruka, diploma, javnih objava, kontrolne liste i postavki događaja. Sadrži lične podatke; čuvaj ga na sigurnom mjestu.</p><button class="button button-outline" id="operations-backup-export" type="button">Preuzmi operativni izvoz</button><p class="helper" id="operations-backup-status">Ovo nije potpuna sigurnosna kopija: ne uključuje Auth korisnike, PostgreSQL šemu niti fizičke Storage fajlove i nije automatski restore paket.</p></section>
+        <section class="surface-card operations-admin-panel" id="operations-campaign-panel" hidden><div class="card-heading"><div><p class="eyebrow">KOMUNIKACIJA</p><h2>Priprema e-mail kampanje</h2></div><span class="soft-tag">Bez automatskog slanja</span></div><form id="operations-campaign-form" class="operations-campaign-form"><div><label for="campaign-audience">Publika</label><select id="campaign-audience" name="audience"><option value="all">Svi učesnici s e-mail adresom</option><option value="approved">Odobreni učesnici</option><option value="pending">Prijave na čekanju</option><option value="rejected">Odbijene prijave</option></select></div><div><label for="campaign-subject">Naslov poruke</label><input id="campaign-subject" name="subject" type="text" minlength="3" maxlength="160" required></div><div><label for="campaign-message">Tekst poruke</label><textarea id="campaign-message" name="message" rows="5" minlength="5" maxlength="5000" required></textarea></div><button class="button button-primary" type="submit">Pripremi listu primalaca i tekst</button><p class="helper" id="operations-campaign-status">Preuzima CSV sa e-mail adresama i zaseban TXT dokument. Poruke se ne šalju automatski.</p></form></section>
+        <section class="surface-card"><div class="card-heading"><div><p class="eyebrow">HEALTH CHECK</p><h2>Provjera sistema</h2></div><button class="button button-primary" id="run-checks">Pokreni provjere</button></div><div class="check-list" id="check-results"><div class="empty-state">Provjere još nisu pokrenute.</div></div><p class="helper" id="check-summary"></p></section>
+      </section>
+
+      <section class="view" id="view-audit">
+        <div class="page-heading"><div><p class="eyebrow">ODGOVORNOST</p><h1>Historija radnji</h1><p class="muted">Evidencija administratorskih intervencija.</p></div><button class="button button-outline" id="audit-refresh">↻ Osvježi</button></div>
+        <section class="surface-card table-card"><div class="table-scroll"><table><thead><tr><th>DATUM I VRIJEME</th><th>ADMINISTRATOR</th><th>OBLAST</th><th>OPIS RADNJE</th></tr></thead><tbody id="audit-body"><tr><td colspan="4" class="empty-state">Evidencija će biti prikazana nakon prijave.</td></tr></tbody></table></div></section>
+      </section>
+
+      <footer class="app-footer"><span>Virtualna novogodišnja trka · Tuzla 2026/27</span><span>Admin v2 · Responsive workspace</span></footer>
+    </main>
+  </div>
+
+
+  <dialog class="notice-dialog" id="notice-dialog" aria-labelledby="notice-dialog-title">
+    <form id="notice-form">
+      <div class="participant-detail-header"><div><p class="eyebrow">JAVNA KOMUNIKACIJA</p><h2 id="notice-dialog-title">Nova objava</h2></div><button class="button button-outline" id="notice-close" type="button">Zatvori</button></div>
+      <label for="notice-title">Naslov</label><input id="notice-title" type="text" minlength="3" maxlength="100" required placeholder="Naslov obavijesti">
+      <label for="notice-message">Tekst objave</label><textarea id="notice-message" rows="5" minlength="3" maxlength="700" required placeholder="Tekst koji će posjetioci vidjeti…"></textarea>
+      <div class="notice-form-grid"><div><label for="notice-type">Vrsta</label><select id="notice-type"><option value="info">Informacija</option><option value="success">Uspjeh</option><option value="warning">Upozorenje</option><option value="urgent">Hitno</option></select></div><div><label for="notice-start">Početak prikazivanja</label><input id="notice-start" type="datetime-local" required></div><div><label for="notice-end">Kraj prikazivanja (opcionalno)</label><input id="notice-end" type="datetime-local"></div></div>
+      <p class="helper">Naslov: 3–100 znakova. Tekst: 3–700 znakova. Kraj mora biti nakon početka.</p>
+      <p class="form-message" id="notice-form-message" role="status"></p>
+      <div class="notice-form-actions"><button class="button button-outline" id="notice-cancel" type="button">Odustani</button><button class="button button-primary" id="notice-save" type="submit">Sačuvaj objavu</button></div>
+    </form>
+  </dialog>
+  <dialog class="activity-detail-dialog" id="activity-detail-dialog" aria-labelledby="activity-detail-title">
+    <div class="participant-detail-header"><div><p class="eyebrow">MODERACIJA AKTIVNOSTI</p><h2 id="activity-detail-title">Detalji aktivnosti</h2></div><button class="button button-outline" id="activity-detail-close" type="button">Zatvori</button></div>
+    <div id="activity-detail-content"><p class="empty-state">Odaberi aktivnost iz evidencije.</p></div>
+    <p class="helper" id="activity-detail-status" role="status"></p>
+  </dialog>
+  <dialog class="participant-detail-dialog" id="participant-detail-dialog" aria-labelledby="participant-detail-title">
+    <div class="participant-detail-header"><div><p class="eyebrow">PROFIL UČESNIKA</p><h2 id="participant-detail-title">Detalji učesnika</h2></div><button class="button button-outline" id="participant-detail-close" type="button">Zatvori</button></div>
+    <div id="participant-detail-content"><p class="empty-state">Odaberi učesnika iz evidencije.</p></div>
+    <p class="helper" id="participant-detail-status" role="status"></p>
+  </dialog>
+
+  <section class="login-screen" id="login-screen">
+    <div class="login-card"><div class="login-brand"><span class="brand-mark">VT</span><div><strong>VIRTUALNA TRKA</strong><small>ADMIN CONTROL</small></div></div><p class="eyebrow">ZAŠTIĆENI PRISTUP</p><h1>Administracija<br><em>događaja.</em></h1><p class="muted">Prijavi se postojećim administratorskim Supabase računom.</p><form id="login-form"><label for="login-email">E-mail adresa</label><input type="email" id="login-email" autocomplete="username" required><label for="login-password">Lozinka</label><input type="password" id="login-password" autocomplete="current-password" required><button class="button button-primary login-submit" type="submit" id="login-submit">Prijavi se</button><button class="login-recovery-link" type="button" id="login-password-recovery">Zaboravljena lozinka?</button><p class="form-message" id="login-message" role="status"></p></form><section id="login-mfa-panel" hidden><label for="login-mfa-code">MFA kod iz aplikacije za autentifikaciju</label><input id="login-mfa-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"><button class="button button-primary login-submit" id="login-mfa-verify" type="button">Potvrdi MFA</button><button class="button button-outline login-submit" id="login-mfa-cancel" type="button">Odustani</button></section><p class="login-footnote">Pristup je ograničen na ovlaštene administratore događaja. MFA provjere ostaju aktivne prema postojećoj Supabase konfiguraciji.</p></div>
+  </section>
+
+  <script type="module" src="./admin-v2.js"></script>
+</body>
+</html>
