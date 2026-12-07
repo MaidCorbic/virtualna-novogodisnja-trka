@@ -349,3 +349,10 @@ tbody tr:hover{background:var(--blue-bg)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* Internal moderation notes stay visually distinct from participant-facing content. */
+.support-internal-note{
+  padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--gold);
+  border-radius:9px;background:var(--surface-2);color:var(--muted);
+  font-size:10px;line-height:1.6;overflow-wrap:anywhere;
+}
