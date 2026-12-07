@@ -22,7 +22,7 @@ Nova izolovana administrativna aplikacija za Virtualnu novogodišnju trku.
 - Operacije: centralne postavke događaja preko `admin_get_event_control_settings()` / `admin_update_event_control_settings()`, uz super-admin gate, potvrdu promjena i audit zapis.
 - Kontrolna lista: zajednički operativni zadaci, standardni početni skup od 10 stavki i praćenje napretka preko postojeće `admin_event_checklist` tabele; samo super-admin.
 - Napredna analitika: top finisheri i rezultati po državama preko postojećeg `admin_advanced_analytics()` RPC-a.
-- Promjena statusa poruke uz `support.manage` UI gate i audit zapis; statusi u UI-u ograničeni na vrijednosti iz osnovne šeme (`new`, `read`, `replied`, `archived`).
+- Promjena statusa poruke uz `support.manage` UI gate i audit zapis; statusi u UI-u pokrivaju aktivne vrijednosti u produkcijskoj šemi (`new`, `read`, `in_progress`, `replied`, `resolved`, `rejected`, `archived`).
 - Statusne odluke nad prijavama, uz permission gate i audit zapis.
 - Moderacija aktivnosti: detaljni pregled, kontrolna lista, privatni dokazi preko signed URL-a, provjera dokaza, oznake duplikata, dodjela moderatora (samo super-admin), ponovno otvaranje odluke, historija promjena, SLA mjerenja, pregled rizika i dnevni trendovi; koristi postojeće RLS/RPC funkcije.
 - Ograničeni upiti: liste koriste male stranice umjesto neograničenog učitavanja; CSV izvoz je ograničen na trenutno učitanu stranicu i evidentiran audit zapisom.
