@@ -5,6 +5,7 @@ const loginScreen=$("#login-screen"), loginForm=$("#login-form"), loginMessage=$
 const statusText = value => value==="approved"?"Odobreno":value==="rejected"?"Odbijeno":value==="pending"?"Na čekanju":value||"—";
 const fmt = value => value ? new Date(value).toLocaleDateString("bs-BA",{day:"2-digit",month:"short",year:"numeric"}) : "—";
 let participantRows=[],activityRows=[],messageRows=[],auditRows=[];
+let participantPage=0,participantTotal=0;
 let messagePage=0,messageTotal=0,selectedMessage=null;
 let diplomaRows=[],appealRows=[],appealPage=0,appealTotal=0;
 let detailParticipant=null,detailActivityPage=0,detailActivityTotal=0;
@@ -151,12 +152,12 @@ function renderActivities(rows,targetId="activities-body"){
 async function loadParticipants(){
   if(!permissions["participants.read"]){empty($("#participants-body"),6,"Nemaš dozvolu za pregled učesnika.");return;}
   const body=$("#participants-body");body.replaceChildren();
-  let q=raceSupabase.from("participants").select("id,participant_code,full_name,email,registration_status,created_at",{count:"exact"}).order("created_at",{ascending:false}).range(0,24);
+  let q=raceSupabase.from("participants").select("id,participant_code,full_name,email,registration_status,created_at",{count:"exact"}).order("created_at",{ascending:false}).range(participantPage*20,participantPage*20+19);
   const term=$("#participant-search").value.trim(),state=$("#participant-status").value;
   if(state!=="all")q=q.eq("registration_status",state);
-  if(term)q=q.or("full_name.ilike.%"+term+"%,email.ilike.%"+term+"%,participant_code.ilike.%"+term+"%");
+  if(term)q=q.or("full_name.ilike.%"+term+"%,email.ilike.%"+term+"%,participant_code.ilike.%"+term+"%,city.ilike.%"+term+"%,country.ilike.%"+term+"%,club_name.ilike.%"+term+"%");
   try{
-    const {data,error,count}=await q;if(error)throw error;participantRows=data||[];
+    const {data,error,count}=await q;if(error)throw error;participantRows=data||[];participantTotal=count||0;
     if(!participantRows.length){empty(body,6,"Nema prijava koje odgovaraju filterima.");return;}
     participantRows.forEach(r=>{
       const actions=document.createElement("div");actions.className="row-actions";
@@ -168,7 +169,13 @@ async function loadParticipants(){
       actions.append(actionButton("Detalji","",()=>openParticipantDetails(r)));
       rowCells(body,[r.full_name,r.participant_code,r.email,fmt(r.created_at),pill(r.registration_status),actions]);
     });
-    $("#participants-footer").textContent="Prikazano "+participantRows.length+" od "+(count??participantRows.length)+" zapisa. Paginacija slijedi.";
+    $("#participants-footer").textContent=participantTotal?"Prikaz "+(participantPage*20+1)+"–"+Math.min(participantTotal,(participantPage+1)*20)+" od "+participantTotal+" učesnika":"Nema rezultata.";
+    const pager=$("#participants-pagination");pager.replaceChildren();
+    if(participantTotal>20){
+      const prev=actionButton("Prethodna","",()=>{participantPage=Math.max(0,participantPage-1);loadParticipants();});prev.disabled=participantPage===0;
+      const next=actionButton("Sljedeća","",()=>{participantPage++;loadParticipants();});next.disabled=(participantPage+1)*20>=participantTotal;
+      pager.append(prev,document.createTextNode(" Stranica "+(participantPage+1)+" "),next);
+    }
   }catch(e){empty(body,6,"Greška pri učitavanju: "+e.message);}
 }
 function detailField(label,value){
@@ -467,8 +474,8 @@ $("#message-search").addEventListener("input",()=>{messagePage=0;loadMessages();
 $("#message-status").addEventListener("change",()=>{messagePage=0;loadMessages();});
 $("#refresh-overview").addEventListener("click",loadOverview);
 $("#participants-refresh").addEventListener("click",loadParticipants);
-$("#participant-search").addEventListener("keydown",e=>{if(e.key==="Enter")loadParticipants();});
-$("#participant-status").addEventListener("change",loadParticipants);
+$("#participant-search").addEventListener("keydown",e=>{if(e.key==="Enter"){participantPage=0;loadParticipants();}});
+$("#participant-status").addEventListener("change",()=>{participantPage=0;loadParticipants();});
 $("#participant-detail-close").addEventListener("click",()=>$("#participant-detail-dialog").close());
 $("#participant-detail-dialog").addEventListener("click",e=>{if(e.target===$("#participant-detail-dialog"))$("#participant-detail-dialog").close();});
 $("#activities-refresh").addEventListener("click",loadActivities);
