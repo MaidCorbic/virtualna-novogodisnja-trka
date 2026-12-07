@@ -8,7 +8,7 @@ let participantRows=[],activityRows=[],messageRows=[],auditRows=[];
 let participantPage=0,participantTotal=0;
 let activityPage=0,activityTotal=0,assignableAdmins=[];
 let messagePage=0,messageTotal=0,selectedMessage=null;
-let diplomaRows=[],appealRows=[],appealPage=0,appealTotal=0,clubRows=[],noticeRows=[],editingNotice=null,emailRows=[],adminRoleRows=[],securityEventRows=[],adminNotificationRows=[];
+let diplomaRows=[],appealRows=[],appealPage=0,appealTotal=0,clubRows=[],noticeRows=[],editingNotice=null,emailRows=[],adminRoleRows=[],securityEventRows=[],adminNotificationRows=[],assignableSupportUsers=[];
 let detailParticipant=null,detailActivityPage=0,detailActivityTotal=0;
 let user=null, authorized=false, permissions={}, pendingMfaFactor=null, pendingMfaChallenge=null;
 
@@ -726,18 +726,31 @@ async function reviewActivity(activity,action){
   try{await audit("activity_review","activity",activity.id,"Aktivnost "+activity.distance_km+" km označena kao "+(action==="approve"?"odobrena":"odbijena"),{before:{review_status:activity.review_status},after:{review_status:action==="approve"?"approved":"rejected",review_note:note.trim()||null}});}catch(e){showMessage("Odluka je sačuvana, audit zapis nije potvrđen: "+e.message,true);}
   await loadActivities();await loadOverview();
 }
+async function saveMessageWorkflow(item,payload,button){
+ if(!permissions["support.manage"])return;
+ button.disabled=true;
+ const before={status:item.status||"new",priority:item.priority||"normal",assigned_to:item.assigned_to||null,internal_note:item.internal_note||null};
+ try{
+  const {error}=await raceSupabase.from("contact_messages").update({...payload,updated_at:new Date().toISOString()}).eq("id",item.id);if(error)throw error;
+  await audit("message_workflow_updated","message",item.id,"Ažuriran status, prioritet, zaduženje ili interna bilješka",{before,after:payload});
+  Object.assign(item,payload);await loadMessages();renderMessageDetail(item);
+  $("#message-detail-status").textContent="Promjene su sačuvane.";
+ }catch(error){$("#message-detail-status").textContent="Promjene nisu sačuvane: "+error.message;}
+ finally{button.disabled=false;}
+}
 async function loadMessages(){
   const body=$("#messages-body");
   if(!permissions["support.read"]){empty(body,5,"Nemaš dozvolu za pregled poruka.");return;}
   const term=$("#message-search").value.trim(),state=$("#message-status").value;
   try{
     let q=raceSupabase.from("contact_messages")
-      .select("id,name,email,subject,message,category,problem_type,attachment_object_path,status,created_at,updated_at",{count:"exact"})
+      .select("id,name,email,subject,message,category,problem_type,attachment_object_path,status,priority,assigned_to,internal_note,created_at,updated_at",{count:"exact"})
       .order("created_at",{ascending:false}).order("id",{ascending:false});
     if(state==="new")q=q.or("status.eq.new,status.is.null");else if(state!=="all")q=q.eq("status",state);
     if(term){const safe=term.replace(/[,%()]/g," ").trim();if(safe)q=q.or(["name","email","subject","message","problem_type"].map(k=>k+".ilike.%"+safe+"%").join(","));}
     const {data,error,count}=await q.range(messagePage*25,messagePage*25+24);if(error)throw error;
     messageRows=data||[];messageTotal=count||0;
+    if(permissions["support.manage"]){const {data:agents,error:agentsError}=await raceSupabase.rpc("admin_list_assignable_users");assignableSupportUsers=agentsError?[]:(agents||[]);}
     $("#messages-footer").textContent=messageTotal?("Prikaz "+(messagePage*25+1)+"–"+Math.min(messageTotal,(messagePage+1)*25)+" od "+messageTotal+" poruka"):"";
     const pager=$("#messages-pagination");pager.replaceChildren();
     if(messageTotal>25){const prev=actionButton("Prethodna","",()=>{messagePage=Math.max(0,messagePage-1);loadMessages();});prev.disabled=messagePage===0;const next=actionButton("Sljedeća","",()=>{messagePage++;loadMessages();});next.disabled=(messagePage+1)*25>=messageTotal;pager.append(prev,document.createTextNode(" Stranica "+(messagePage+1)+" "),next);}
@@ -761,24 +774,23 @@ function renderMessageDetail(item){
   const meta=document.createElement("p");meta.className="muted";meta.textContent=(item.name||"Posjetilac")+" · "+(item.email||"bez e-maila")+" · "+fmt(item.created_at);host.append(heading,meta);
   const kind=document.createElement("p");kind.className="soft-tag";kind.textContent=item.category==="problem"?"Prijava problema"+(item.problem_type?" · "+item.problem_type:""):"Opća poruka";host.append(kind);
   const message=document.createElement("p");message.className="message-full-text";message.textContent=item.message||"Poruka nema tekst.";host.append(message);
-  if(item.attachment_object_path){const note=document.createElement("p");note.className="helper";note.textContent="Poruka sadrži privatni prilog. Pregled priloga zahtijeva sigurni Storage link; ova verzija ga ne izlaže javno.";host.append(note);}
+  if(item.attachment_object_path){const note=document.createElement("p");note.className="helper";note.textContent="Privatni prilog je evidentiran: "+item.attachment_object_path+". Link za preuzimanje nije ponuđen jer naziv Storage bucketa i njegove administratorske politike nisu potvrđeni u repozitoriju.";host.append(note);}
   const controls=document.createElement("div");controls.className="message-controls";
   const status=document.createElement("select");status.setAttribute("aria-label","Status poruke");
   [["new","Nova"],["read","Pročitana"],["replied","Odgovoreno"],["archived","Arhivirana"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;status.append(o);});
   status.value=item.status||"new";status.disabled=!permissions["support.manage"];
-  const save=actionButton("Sačuvaj status","primary",async()=>{
-    if(!permissions["support.manage"])return;
-    save.disabled=true;status.disabled=true;
-    const previous=item.status||"new",next=status.value;
-    try{
-      const {error}=await raceSupabase.from("contact_messages").update({status:next}).eq("id",item.id);if(error)throw error;
-      await audit("message_status","message",item.id,"Promijenjen status kontakt-poruke",{before:{status:previous},after:{status:next},category:item.category||"general"});
-      item.status=next;await loadMessages();renderMessageDetail(item);
-      $("#message-detail-status").textContent="Status je sačuvan.";
-    }catch(e){status.value=previous;$("#message-detail-status").textContent="Status nije sačuvan: "+e.message;}
-    finally{save.disabled=false;status.disabled=!permissions["support.manage"];}
-  });
-  save.disabled=!permissions["support.manage"];controls.append(status,save);host.append(controls);
+  const priority=document.createElement("select");priority.setAttribute("aria-label","Prioritet poruke");
+  [["low","Nizak prioritet"],["normal","Normalan prioritet"],["high","Visok prioritet"],["urgent","Hitno"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;priority.append(o);});
+  priority.value=item.priority||"normal";priority.disabled=!permissions["support.manage"];
+  const assigned=document.createElement("select");assigned.setAttribute("aria-label","Zaduženi administrator");
+  const unassigned=document.createElement("option");unassigned.value="";unassigned.textContent="Nije dodijeljeno";assigned.append(unassigned);
+  for(const agent of assignableSupportUsers){const option=document.createElement("option");option.value=agent.user_id;option.textContent=agent.email||agent.user_id;assigned.append(option);}
+  assigned.value=item.assigned_to||"";assigned.disabled=!permissions["support.manage"];
+  const internalNote=document.createElement("textarea");internalNote.rows=3;internalNote.maxLength=2000;internalNote.placeholder="Interna bilješka (vidljiva samo administratorima)…";internalNote.value=item.internal_note||"";internalNote.disabled=!permissions["support.manage"];
+  const save=actionButton("Sačuvaj promjene","primary",async()=>saveMessageWorkflow(item,{status:status.value,priority:priority.value,assigned_to:assigned.value||null,internal_note:internalNote.value.trim()||null},save));
+  save.disabled=!permissions["support.manage"];
+  controls.append(status,priority,assigned);host.append(controls);
+  const noteLabel=document.createElement("label");noteLabel.className="message-note-label";noteLabel.textContent="Interna bilješka";host.append(noteLabel,internalNote,save);
   const statusLine=document.createElement("p");statusLine.id="message-detail-status";statusLine.className="helper";host.append(statusLine);
 }
 
