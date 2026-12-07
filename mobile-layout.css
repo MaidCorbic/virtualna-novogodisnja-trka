@@ -1813,3 +1813,46 @@ input[type="checkbox"] {
     margin: 2px 0 0 !important;
   }
 }
+
+
+/* Phone settings: make accessibility a clear full-width control directly above language. */
+@media (max-width: 760px) {
+  #glavna-navigacija .nav-group-settings .nav-tools > #nav-a11y-open-mobile {
+    display: flex !important;
+    grid-column: 1 / -1 !important;
+    align-self: stretch !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 11px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    margin: 2px 0 0 !important;
+    padding: 10px 14px !important;
+    box-sizing: border-box !important;
+    border: 1px solid rgba(193,153,81,.55) !important;
+    border-radius: 999px !important;
+    background: linear-gradient(135deg,#fff8e8 0%,#f4e4bf 55%,#e8d3a2 100%) !important;
+    color: #173653 !important;
+    font: 800 12px/1.25 inherit !important;
+    text-align: left !important;
+    box-shadow: 0 5px 14px rgba(19,43,66,.09), inset 0 1px 0 rgba(255,255,255,.92) !important;
+  }
+  #glavna-navigacija .nav-group-settings .nav-tools > #nav-a11y-open-mobile svg {
+    display: block !important;
+    flex: 0 0 19px !important;
+    width: 19px !important;
+    height: 19px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+  }
+  #glavna-navigacija .nav-group-settings .nav-tools > .language-picker {
+    grid-column: 1 / -1 !important;
+  }
+  html[data-theme="dark"] #glavna-navigacija .nav-group-settings .nav-tools > #nav-a11y-open-mobile {
+    border-color: rgba(220,185,116,.52) !important;
+    background: linear-gradient(135deg,#254b68,#1b3a55) !important;
+    color: #fff3d7 !important;
+  }
+}
