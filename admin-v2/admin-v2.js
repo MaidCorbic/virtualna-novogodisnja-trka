@@ -5,7 +5,7 @@ const loginScreen=$("#login-screen"), loginForm=$("#login-form"), loginMessage=$
 const statusText = value => value==="approved"?"Odobreno":value==="rejected"?"Odbijeno":value==="pending"?"Na čekanju":value||"—";
 const fmt = value => value ? new Date(value).toLocaleDateString("bs-BA",{day:"2-digit",month:"short",year:"numeric"}) : "—";
 let participantRows=[],activityRows=[],messageRows=[],auditRows=[];
-let user=null, authorized=false, permissions={};
+let user=null, authorized=false, permissions={}, pendingMfaFactor=null, pendingMfaChallenge=null;
 
 function showMessage(message, error=false){loginMessage.textContent=message||"";loginMessage.style.color=error?"#a94d46":"#31815a";}
 function pill(status){const el=document.createElement("span");el.className="status-pill status-"+(status||"pending");el.textContent=statusText(status);return el;}
@@ -35,11 +35,25 @@ async function verifyAdmin(){
   const {data:{session},error}=await raceSupabase.auth.getSession();
   if(error)throw error;
   if(!session)return false;
+  const {data:aal,error:aalError}=await raceSupabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  if(aalError)throw aalError;
+  if(aal?.nextLevel==="aal2"&&aal?.currentLevel!=="aal2"){
+    const {data:factors,error:factorError}=await raceSupabase.auth.mfa.listFactors();
+    if(factorError)throw factorError;
+    const factor=(factors?.totp||[]).find(item=>item.status==="verified");
+    if(!factor)throw new Error("MFA je obavezan, ali nema potvrđenog TOTP faktora. Kontaktiraj super-administratora.");
+    const {data:challenge,error:challengeError}=await raceSupabase.auth.mfa.challenge({factorId:factor.id});
+    if(challengeError)throw challengeError;
+    pendingMfaFactor=factor.id;pendingMfaChallenge=challenge.id;
+    $("#login-form").hidden=true;$("#login-mfa-panel").hidden=false;
+    showMessage("Za nastavak je potrebna MFA potvrda.");
+    return false;
+  }
   const {data,error:permissionError}=await raceSupabase.rpc("is_event_admin");
   if(permissionError)throw permissionError;
   if(data!==true)throw new Error("Ovaj račun nema administratorsko ovlaštenje za događaj.");
-  const {data:permissionSnapshot,error:permissionError}=await raceSupabase.rpc("admin_get_my_permissions");
-  if(permissionError)throw permissionError;
+  const {data:permissionSnapshot,error:permissionSnapshotError}=await raceSupabase.rpc("admin_get_my_permissions");
+  if(permissionSnapshotError)throw permissionSnapshotError;
   permissions=permissionSnapshot||{};
   user=session.user;authorized=true;canShow();
   ["participants","activities","messages","analytics","audit","operations"].forEach(section=>{
@@ -50,6 +64,24 @@ async function verifyAdmin(){
   const initials=(user.email||"A").slice(0,1).toUpperCase();$("#user-avatar").textContent=initials;
   return true;
 }
+$("#login-mfa-verify").addEventListener("click",async()=>{
+  const code=$("#login-mfa-code").value.trim(),button=$("#login-mfa-verify");
+  if(!/^\d{6}$/.test(code)||!pendingMfaFactor||!pendingMfaChallenge){showMessage("Unesi važeći šestocifreni kod.",true);return;}
+  button.disabled=true;
+  try{
+    const {error}=await raceSupabase.auth.mfa.verify({factorId:pendingMfaFactor,challengeId:pendingMfaChallenge,code});
+    if(error)throw error;
+    pendingMfaFactor=null;pendingMfaChallenge=null;$("#login-mfa-panel").hidden=true;$("#login-form").hidden=false;
+    const ok=await verifyAdmin();if(ok){showMessage("");await loadOverview();}
+  }catch(e){showMessage("MFA kod nije potvrđen: "+e.message,true);}
+  finally{button.disabled=false;}
+});
+$("#login-mfa-cancel").addEventListener("click",async()=>{
+  pendingMfaFactor=null;pendingMfaChallenge=null;await raceSupabase.auth.signOut();
+  $("#login-mfa-panel").hidden=true;$("#login-form").hidden=false;$("#login-password").value="";
+  authorized=false;canShow();showMessage("Prijava je otkazana.");
+});
+
 async function signIn(event){
   event.preventDefault();const button=$("#login-submit");button.disabled=true;showMessage("Provjera pristupa…");
   try{
@@ -91,7 +123,7 @@ async function loadOverview(){
     $("#message-badge").textContent=String(items[2][1]);
   }catch(e){$("#analytics-detail").textContent="Analitika nije dostupna: "+e.message;$("#queue-list").textContent="Nije moguće učitati operativni red.";}
   try{
-    const {data,error}=await raceSupabase.from("activity_submissions").select("id,activity_type,distance_km,activity_date,review_status,participant:participants!inner(full_name,participant_code,registration_status)").order("created_at",{ascending:false}).limit(5);
+    const {data,error}=await raceSupabase.from("activity_submissions").select("id,activity_type,distance_km,activity_date,review_status,participant:participants!inner(full_name,participant_code,registration_status)").eq("participants.registration_status","approved").order("created_at",{ascending:false}).limit(5);
     if(error)throw error;
     renderActivities(data||[],"recent-activity-body");
   }catch(e){empty($("#recent-activity-body"),4,"Nedavne aktivnosti nisu dostupne.");}
@@ -111,14 +143,14 @@ async function loadParticipants(){
   try{const {data,error}=await q;if(error)throw error;participantRows=data||[];
     if(!participantRows.length){empty(body,5,"Nema prijava koje odgovaraju filterima.");return;}
     participantRows.forEach(r=>rowCells(body,[r.full_name,r.participant_code,r.email,fmt(r.created_at),pill(r.registration_status)]));
-    $("#participants-footer").textContent="Prikazano "+participantRows.length+" zapisa (maksimalno 100). Za veći skup podataka slijedi potpuna paginacija.";
+    $("#participants-footer").textContent="Prikazano "+participantRows.length+" od "+(count??participantRows.length)+" zapisa. Paginacija slijedi.";
   }catch(e){empty(body,5,"Greška pri učitavanju: "+e.message);}
 }
 async function loadActivities(){
   if(!permissions["activities.read"]){empty($("#activities-body"),5,"Nemaš dozvolu za pregled aktivnosti.");return;}
-  const body=$("#activities-body");let q=raceSupabase.from("activity_submissions").select("id,activity_type,distance_km,activity_date,review_status,participant:participants(full_name,participant_code)").order("created_at",{ascending:false}).limit(100);
+  const body=$("#activities-body");let q=raceSupabase.from("activity_submissions").select("id,activity_type,distance_km,activity_date,review_status,participant:participants!inner(full_name,participant_code,registration_status)",{count:"exact"}).order("created_at",{ascending:false}).range(0,24);
   const state=$("#activity-status").value,term=$("#activity-search").value.trim();if(state!=="all")q=q.eq("review_status",state);
-  try{const {data,error}=await q;if(error)throw error;activityRows=data||[];const filtered=term?activityRows.filter(r=>(r.participant?.full_name||"").toLowerCase().includes(term.toLowerCase())||(r.activity_type||"").toLowerCase().includes(term.toLowerCase())):activityRows;renderActivities(filtered);}catch(e){empty(body,5,"Greška pri učitavanju: "+e.message);}
+  try{const {data,error,count}=await q;if(error)throw error;activityRows=data||[];$("#activities-footer").textContent="Prikazano "+activityRows.length+" od "+(count??activityRows.length)+" zapisa.";const filtered=term?activityRows.filter(r=>(r.participant?.full_name||"").toLowerCase().includes(term.toLowerCase())||(r.activity_type||"").toLowerCase().includes(term.toLowerCase())):activityRows;renderActivities(filtered);}catch(e){empty(body,5,"Greška pri učitavanju: "+e.message);}
 }
 async function loadMessages(){
   if(!permissions["support.read"]){empty($("#messages-body"),4,"Nemaš dozvolu za pregled poruka.");return;}
@@ -131,7 +163,7 @@ async function loadMessages(){
 }
 async function loadAudit(){
   if(!permissions["audit.read"]){empty($("#audit-body"),4,"Nemaš dozvolu za pregled historije.");return;}
-  const body=$("#audit-body");try{const {data,error}=await raceSupabase.from("admin_audit_logs").select("created_at,actor_email,action,summary,entity_type").order("created_at",{ascending:false}).limit(100);if(error)throw error;auditRows=data||[];body.replaceChildren();if(!auditRows.length){empty(body,4,"Nema evidentiranih radnji.");return;}auditRows.forEach(r=>rowCells(body,[fmt(r.created_at),r.actor_email||"Administrator",r.entity_type||r.action,r.summary||r.action]));}catch(e){empty(body,4,"Historija nije dostupna: "+e.message);}
+  const body=$("#audit-body");try{const {data,error}=await raceSupabase.from("admin_audit_logs").select("created_at,actor_email,action,summary,entity_type",{count:"exact"}).order("created_at",{ascending:false}).range(0,49);if(error)throw error;auditRows=data||[];body.replaceChildren();if(!auditRows.length){empty(body,4,"Nema evidentiranih radnji.");return;}auditRows.forEach(r=>rowCells(body,[fmt(r.created_at),r.actor_email||"Administrator",r.entity_type||r.action,r.summary||r.action]));}catch(e){empty(body,4,"Historija nije dostupna: "+e.message);}
 }
 $("#participant-search").addEventListener("input",()=>loadParticipants());
 $("#participant-status").addEventListener("change",()=>loadParticipants());
