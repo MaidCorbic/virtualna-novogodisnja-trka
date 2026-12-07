@@ -8,7 +8,7 @@ let participantRows=[],activityRows=[],messageRows=[],auditRows=[];
 let participantPage=0,participantTotal=0;
 let activityPage=0,activityTotal=0,assignableAdmins=[];
 let messagePage=0,messageTotal=0,selectedMessage=null;
-let diplomaRows=[],appealRows=[],appealPage=0,appealTotal=0,clubRows=[];
+let diplomaRows=[],appealRows=[],appealPage=0,appealTotal=0,clubRows=[],noticeRows=[],editingNotice=null;
 let detailParticipant=null,detailActivityPage=0,detailActivityTotal=0;
 let user=null, authorized=false, permissions={}, pendingMfaFactor=null, pendingMfaChallenge=null;
 
@@ -33,6 +33,7 @@ function activateView(name){
   if(name==="diplomas")loadDiplomas();
   if(name==="appeals")loadAppeals();
   if(name==="clubs")loadClubs();
+  if(name==="notices")loadNotices();
   if(name==="audit")loadAudit();
 }
 document.querySelectorAll(".nav-item[data-view]").forEach(b=>b.addEventListener("click",()=>activateView(b.dataset.view)));
@@ -66,9 +67,9 @@ async function verifyAdmin(){
   if(permissionSnapshotError)throw permissionSnapshotError;
   permissions=permissionSnapshot||{};
   user=session.user;authorized=true;canShow();
-  ["participants","activities","messages","diplomas","appeals","clubs","analytics","audit","operations"].forEach(section=>{
+  ["participants","activities","messages","diplomas","appeals","clubs","notices","analytics","audit","operations"].forEach(section=>{
     const btn=$('.nav-item[data-view="'+section+'"]');
-    if(btn)btn.hidden=(section==="participants"&&!permissions["participants.read"])||(section==="activities"&&!permissions["activities.read"])||(section==="messages"&&!permissions["support.read"])||(section==="diplomas"&&!permissions["diplomas.manage"])||(section==="appeals"&&!permissions["activities.read"])||(section==="clubs"&&!permissions["analytics.read"])||(section==="analytics"&&!permissions["analytics.read"])||(section==="audit"&&!permissions["audit.read"])||(section==="operations"&&!permissions["system.read"]&&!permissions.is_super_admin);
+    if(btn)btn.hidden=(section==="participants"&&!permissions["participants.read"])||(section==="activities"&&!permissions["activities.read"])||(section==="messages"&&!permissions["support.read"])||(section==="diplomas"&&!permissions["diplomas.manage"])||(section==="appeals"&&!permissions["activities.read"])||(section==="clubs"&&!permissions["analytics.read"])||(section==="notices"&&!permissions.is_super_admin)||(section==="analytics"&&!permissions["analytics.read"])||(section==="audit"&&!permissions["audit.read"])||(section==="operations"&&!permissions["system.read"]&&!permissions.is_super_admin);
   });
   $("#auth-state").textContent="Aktivno";$("#permission-state").textContent="Potvrđeno";
   const initials=(user.email||"A").slice(0,1).toUpperCase();$("#user-avatar").textContent=initials;
@@ -106,6 +107,97 @@ loginForm.addEventListener("submit",signIn);
 $("#sign-out").addEventListener("click",async()=>{await raceSupabase.auth.signOut();authorized=false;user=null;canShow();});
 raceSupabase.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){authorized=false;permissions={};canShow();}});
 
+const noticeTypeLabels={info:"Informacija",success:"Uspjeh",warning:"Upozorenje",urgent:"Hitno"};
+function localDateTime(value){
+  if(!value)return "";
+  const date=new Date(value);if(Number.isNaN(date.getTime()))return "";
+  const local=new Date(date.getTime()-date.getTimezoneOffset()*60000);
+  return local.toISOString().slice(0,16);
+}
+function noticeWindowStatus(item){
+  const now=Date.now(),start=new Date(item.starts_at).getTime(),end=item.ends_at?new Date(item.ends_at).getTime():Infinity;
+  if(!item.is_active)return "Arhivirana";
+  if(start>now)return "Zakazana";
+  if(end<=now)return "Istekla";
+  return "Aktivna";
+}
+async function loadNotices(){
+  const body=$("#notices-body");
+  if(!permissions.is_super_admin){empty(body,6,"Upravljanje javnim objavama dostupno je samo super-administratoru.");$("#notices-status").textContent="Pristup je ograničen serverskim RLS pravilima.";return;}
+  body.replaceChildren();$("#notices-status").textContent="Učitavanje objava…";
+  try{
+    const {data,error}=await raceSupabase.from("event_public_notices").select("id,title,message,notice_type,is_active,starts_at,ends_at,created_by,created_at,updated_at").order("created_at",{ascending:false}).limit(200);
+    if(error)throw error;
+    noticeRows=data||[];renderNotices();
+    $("#notices-status").textContent="Učitano "+noticeRows.length+" objava. Javna stranica prikazuje samo aktivne objave unutar vremenskog prozora.";
+  }catch(error){
+    noticeRows=[];empty(body,6,"Objave nisu učitane: "+error.message);
+    $("#notices-status").textContent="Provjeri RLS pristup super-administratora i tabelu event_public_notices.";
+  }
+}
+function renderNotices(){
+  const body=$("#notices-body"),term=($("#notice-search").value||"").trim().toLocaleLowerCase("bs"),filter=$("#notice-filter").value;
+  const rows=noticeRows.filter(item=>{
+    const status=noticeWindowStatus(item),matches=(item.title+" "+item.message).toLocaleLowerCase("bs").includes(term);
+    return matches&&(filter==="all"||(filter==="active"&&item.is_active)||(filter==="inactive"&&!item.is_active)||(filter==="scheduled"&&status==="Zakazana")||(filter==="expired"&&status==="Istekla"));
+  });
+  body.replaceChildren();
+  if(!rows.length){empty(body,6,"Nema objava za odabrani filter.");return;}
+  for(const item of rows){
+    const copy=document.createElement("div"),title=document.createElement("strong"),message=document.createElement("small");
+    title.textContent=item.title;message.className="secondary-cell";message.textContent=item.message;copy.append(title,message);
+    const status=noticeWindowStatus(item),statusNode=document.createElement("span");
+    statusNode.className="status-pill "+(status==="Aktivna"?"status-approved":status==="Arhivirana"||status==="Istekla"?"status-rejected":"status-pending");statusNode.textContent=status;
+    const edit=actionButton("Uredi","",()=>openNoticeEditor(item));
+    const toggle=actionButton(item.is_active?"Arhiviraj":"Aktiviraj",item.is_active?"":"primary",()=>toggleNotice(item));
+    rowCells(body,[copy,noticeTypeLabels[item.notice_type]||item.notice_type,fmt(item.starts_at),item.ends_at?fmt(item.ends_at):"Bez roka",statusNode,(()=>{const box=document.createElement("div");box.className="row-actions";box.append(edit,toggle);return box;})()]);
+  }
+}
+function openNoticeEditor(item=null){
+  if(!permissions.is_super_admin)return;
+  editingNotice=item;
+  $("#notice-dialog-title").textContent=item?"Uredi objavu":"Nova objava";
+  $("#notice-title").value=item?.title||"";
+  $("#notice-message").value=item?.message||"";
+  $("#notice-type").value=item?.notice_type||"info";
+  $("#notice-start").value=item?localDateTime(item.starts_at):localDateTime(new Date().toISOString());
+  $("#notice-end").value=item?.ends_at?localDateTime(item.ends_at):"";
+  $("#notice-form-message").textContent="";
+  $("#notice-save").textContent=item?"Sačuvaj izmjene":"Sačuvaj objavu";
+  $("#notice-dialog").showModal();
+}
+async function saveNotice(event){
+  event.preventDefault();if(!permissions.is_super_admin)return;
+  const title=$("#notice-title").value.trim(),message=$("#notice-message").value.trim(),type=$("#notice-type").value;
+  const startValue=$("#notice-start").value,endValue=$("#notice-end").value;
+  const start=startValue?new Date(startValue):null,end=endValue?new Date(endValue):null;
+  if(title.length<3||title.length>100||message.length<3||message.length>700){$("#notice-form-message").textContent="Provjeri dužinu naslova i teksta objave.";return;}
+  if(!start||Number.isNaN(start.getTime())||(endValue&&(!end||Number.isNaN(end.getTime())||end<=start))){$("#notice-form-message").textContent="Vremenski period nije ispravan. Kraj mora biti nakon početka.";return;}
+  const button=$("#notice-save");button.disabled=true;
+  const payload={title,message,notice_type:type,starts_at:start.toISOString(),ends_at:end?end.toISOString():null,updated_at:new Date().toISOString()};
+  try{
+    let query;
+    if(editingNotice){
+      const {data,error}=await raceSupabase.from("event_public_notices").update(payload).eq("id",editingNotice.id).select("id").single();if(error)throw error;
+      await audit("public_notice_updated","event_public_notice",editingNotice.id,"Uređena javna objava",{before:{title:editingNotice.title,notice_type:editingNotice.notice_type,starts_at:editingNotice.starts_at,ends_at:editingNotice.ends_at},after:payload});
+    }else{
+      const {data,error}=await raceSupabase.from("event_public_notices").insert({...payload,is_active:true}).select("id").single();if(error)throw error;
+      await audit("public_notice_created","event_public_notice",data.id,"Kreirana javna objava",{title,notice_type:type,starts_at:payload.starts_at,ends_at:payload.ends_at});
+    }
+    $("#notice-dialog").close();$("#notices-status").textContent="Objava je sačuvana.";await loadNotices();
+  }catch(error){$("#notice-form-message").textContent="Objava nije sačuvana: "+error.message;}
+  finally{button.disabled=false;}
+}
+async function toggleNotice(item){
+  if(!permissions.is_super_admin)return;
+  const next=!item.is_active,verb=next?"aktivirati":"arhivirati";
+  if(!window.confirm("Želiš li "+verb+" objavu „"+item.title+"“?"))return;
+  try{
+    const {error}=await raceSupabase.from("event_public_notices").update({is_active:next,updated_at:new Date().toISOString()}).eq("id",item.id);if(error)throw error;
+    await audit(next?"public_notice_activated":"public_notice_archived","event_public_notice",item.id,(next?"Aktivirana":"Arhivirana")+" javna objava",{before:{is_active:item.is_active},after:{is_active:next},title:item.title});
+    await loadNotices();
+  }catch(error){$("#notices-status").textContent="Status objave nije promijenjen: "+error.message;}
+}
 async function loadClubs(){
   const body=$("#clubs-body");
   if(!permissions["analytics.read"]){empty(body,5,"Nemaš dozvolu za pregled statistike klubova.");$("#clubs-status").textContent="Pristup je ograničen postojećom serverskom dozvolom analytics.read.";return;}
@@ -686,6 +778,14 @@ $("#appeals-refresh").addEventListener("click",()=>{appealPage=0;loadAppeals();}
 $("#appeal-status").addEventListener("change",()=>{appealPage=0;loadAppeals();});
 $("#analytics-refresh").addEventListener("click",loadOverview);
 $("#clubs-refresh").addEventListener("click",loadClubs);
+$("#notice-create").addEventListener("click",()=>openNoticeEditor());
+$("#notices-refresh").addEventListener("click",loadNotices);
+$("#notice-search").addEventListener("input",renderNotices);
+$("#notice-filter").addEventListener("change",renderNotices);
+$("#notice-form").addEventListener("submit",saveNotice);
+$("#notice-close").addEventListener("click",()=>$("#notice-dialog").close());
+$("#notice-cancel").addEventListener("click",()=>$("#notice-dialog").close());
+$("#notice-dialog").addEventListener("click",event=>{if(event.target===$("#notice-dialog"))$("#notice-dialog").close();});
 $("#club-search").addEventListener("input",renderClubs);
 $("#club-sort").addEventListener("change",renderClubs);
 $("#audit-refresh").addEventListener("click",loadAudit);
