@@ -117,7 +117,9 @@
   .aurora-sky-layer::before,
   .aurora-sky-layer::after,
   .aurora-ribbon,
-  .aurora-star { animation: none !important; }
+  .aurora-ribbon-two,
+  .aurora-ribbon-three { animation-duration: 28s !important; }
+  .aurora-star { animation-duration: 6s !important; }
 }
 
 /* Each content section gets its own restrained entrance treatment. */
