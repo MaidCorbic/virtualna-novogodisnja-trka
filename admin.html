@@ -13,7 +13,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <link rel="icon" href="./assets/favicon.svg?v=20261203-07" type="image/svg+xml" sizes="any">
   <link rel="shortcut icon" href="./assets/favicon.svg?v=20261203-07" type="image/svg+xml">
-  <link rel="stylesheet" href="./admin.css?v=20261207-01">
+  <link rel="stylesheet" href="./admin.css?v=20261207-02">
 </head>
 <body>
   <header class="admin-header">
@@ -25,32 +25,55 @@
   </header>
 
   <main class="admin-shell">
-    <section class="login-panel panel" id="login-panel">
-      <p class="eyebrow">ZAŠTIĆENI PRISTUP</p>
-      <h1>Administracija <em>trke.</em></h1>
-      <p class="intro">Prijavi se administratorskim Supabase računom. Pristup se dodatno provjerava prema administratorskoj listi događaja.</p>
-      <form id="login-form">
-        <label for="admin-email">E-mail adresa</label>
-        <input id="admin-email" name="email" type="email" autocomplete="username" required>
-        <label for="admin-password">Lozinka</label>
-        <div class="password-input-wrap"><input id="admin-password" name="password" type="password" autocomplete="current-password" required><button class="password-toggle" id="toggle-password" type="button" aria-pressed="false">Prikaži</button></div>
-        <button class="button button-primary" id="login-button" type="submit">Prijavi se</button>
-        <button class="button button-quiet password-recovery-link" id="forgot-password-button" type="button">Zaboravljena lozinka?</button>
-      </form>
-      <section class="password-recovery-panel" id="password-recovery-panel" hidden>
-        <p class="intro">Postavi novu lozinku za svoj administratorski račun.</p>
-        <form id="password-recovery-form">
-          <label for="new-admin-password">Nova lozinka (najmanje 10 znakova)</label>
-          <input id="new-admin-password" name="password" type="password" autocomplete="new-password" minlength="10" required>
-          <label for="confirm-admin-password">Potvrdi novu lozinku</label>
-          <input id="confirm-admin-password" name="password_confirmation" type="password" autocomplete="new-password" minlength="10" required>
-          <button class="button button-primary" type="submit">Sačuvaj novu lozinku</button>
-          <p class="password-recovery-help">Link je jednokratni i vremenski ograničen. Ako je istekao, vrati se na prijavu i zatraži novi.</p>
+    <section class="login-panel" id="login-panel" aria-labelledby="login-title">
+      <div class="login-brand-panel">
+        <div class="login-brand-lockup">
+          <img src="./assets/logo.svg?v=20261203-07" alt="">
+          <span><strong>TUZLA</strong><small>VIRTUALNA NOVOGODIŠNJA TRKA</small></span>
+        </div>
+        <div class="login-brand-copy">
+          <p class="eyebrow">ADMINISTRATORSKI CENTAR</p>
+          <h1>Jedno mjesto.<br><em>Potpuna kontrola.</em></h1>
+          <p>Upravljanje prijavama, aktivnostima, rezultatima i organizacijom događaja.</p>
+        </div>
+        <div class="login-brand-footer"><span class="login-brand-mark" aria-hidden="true">T</span><span>VIRTUALNA TRKA<br><strong>TUZLA · 2026/2027</strong></span></div>
+      </div>
+      <div class="login-form-panel">
+        <div class="login-form-heading">
+          <p class="eyebrow">SIGURAN PRISTUP</p>
+          <h2 id="login-title">Prijava administratora</h2>
+          <p class="intro">Unesi podatke svog administratorskog računa za nastavak.</p>
+        </div>
+        <form id="login-form">
+          <label for="admin-email">E-mail adresa</label>
+          <input id="admin-email" name="email" type="email" autocomplete="username" placeholder="ime@domena.com" required>
+          <label for="admin-password">Lozinka</label>
+          <div class="password-input-wrap"><input id="admin-password" name="password" type="password" autocomplete="current-password" placeholder="Unesi lozinku" required><button class="password-toggle" id="toggle-password" type="button" aria-pressed="false">Prikaži</button></div>
+          <button class="button button-primary" id="login-button" type="submit">Prijavi se <span aria-hidden="true">→</span></button>
+          <button class="button button-quiet password-recovery-link" id="forgot-password-button" type="button">Zaboravljena lozinka?</button>
         </form>
-      </section>
-      <section class="login-mfa-panel" id="login-mfa-panel" hidden><p class="eyebrow">DODATNA PROVJERA</p><h2>Potvrdi administratorsku prijavu</h2><p class="intro">Unesi šestocifreni kod iz aplikacije za autentifikaciju.</p><label for="login-mfa-code">TOTP kod</label><input id="login-mfa-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"><button class="button button-primary" id="login-mfa-verify" type="button">Potvrdi prijavu</button></section>
-      <p class="status-message" id="login-message" role="status" aria-live="polite"></p>
-      <p class="security-note">Ova stranica ne omogućava registraciju novih administratora. Pristup imaju samo računi upisani u administratorsku listu događaja.</p>
+        <section class="password-recovery-panel" id="password-recovery-panel" hidden>
+          <p class="eyebrow">OPORAVAK RAČUNA</p>
+          <h3>Postavi novu lozinku</h3>
+          <p class="intro">Postavi novu lozinku za svoj administratorski račun.</p>
+          <form id="password-recovery-form">
+            <label for="new-admin-password">Nova lozinka (najmanje 10 znakova)</label>
+            <input id="new-admin-password" name="password" type="password" autocomplete="new-password" minlength="10" required>
+            <label for="confirm-admin-password">Potvrdi novu lozinku</label>
+            <input id="confirm-admin-password" name="password_confirmation" type="password" autocomplete="new-password" minlength="10" required>
+            <button class="button button-primary" type="submit">Sačuvaj novu lozinku</button>
+            <p class="password-recovery-help">Link je jednokratni i vremenski ograničen. Ako je istekao, vrati se na prijavu i zatraži novi.</p>
+          </form>
+        </section>
+        <section class="login-mfa-panel" id="login-mfa-panel" hidden>
+          <p class="eyebrow">DODATNA PROVJERA</p><h2>Potvrdi administratorsku prijavu</h2>
+          <p class="intro">Unesi šestocifreni kod iz aplikacije za autentifikaciju.</p>
+          <label for="login-mfa-code">TOTP kod</label><input id="login-mfa-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
+          <button class="button button-primary" id="login-mfa-verify" type="button">Potvrdi prijavu</button>
+        </section>
+        <p class="status-message" id="login-message" role="status" aria-live="polite"></p>
+        <p class="security-note"><span aria-hidden="true">▣</span> Pristup je ograničen na ovlaštene administratore. Registracija novih administratorskih računa nije dostupna.</p>
+      </div>
     </section>
 
     <section class="dashboard" id="dashboard" hidden>
