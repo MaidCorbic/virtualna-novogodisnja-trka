@@ -64,3 +64,10 @@
 .inline-check{display:flex!important;align-items:center;gap:8px}
 .inline-check input{width:auto;min-height:auto}
 @media(max-width:760px){.community-goal-form,.community-form-grid{grid-template-columns:1fr}.community-form-grid>div:last-child{grid-column:auto}.community-goal-form button{width:100%}}
+
+.event-controls-form{display:grid;gap:12px}
+.event-controls-form label{display:block;margin:5px 0 6px;color:#526075;font-size:10px;font-weight:700}
+.event-controls-form input,.event-controls-form textarea{width:100%;min-height:39px;border:1px solid #dfe5ec;border-radius:8px;padding:9px 11px;background:#fff;color:#28364a;font:inherit;font-size:11px}
+.event-controls-form textarea{resize:vertical}
+.event-date-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.event-date-grid{grid-template-columns:1fr}}
