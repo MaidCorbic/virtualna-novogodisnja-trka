@@ -72,6 +72,7 @@ $function$;
 create or replace function public.admin_advanced_analytics()
 returns jsonb
 language plpgsql
+stable
 security definer
 set search_path = public, pg_temp
 as $function$
@@ -140,6 +141,7 @@ begin
           count(*) as activity_count,
           round(sum(a.distance_km), 2) as approved_km
         from public.activity_submissions as a
+        join public.participants as p on p.id = a.participant_id and p.registration_status = 'approved'
         cross join settings as ecs
         where a.review_status = 'approved'
           and a.activity_date between ecs.event_start_date and ecs.event_end_date
