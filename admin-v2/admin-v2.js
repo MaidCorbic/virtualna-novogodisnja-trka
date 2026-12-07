@@ -73,7 +73,7 @@ async function verifyAdmin(){
   user=session.user;authorized=true;canShow();
   ["participants","activities","messages","diplomas","appeals","clubs","notices","email","roles","security","analytics","audit","operations"].forEach(section=>{
     const btn=$('.nav-item[data-view="'+section+'"]');
-    if(btn)btn.hidden=(section==="participants"&&!permissions["participants.read"])||(section==="activities"&&!permissions["activities.read"])||(section==="messages"&&!permissions["support.read"])||(section==="diplomas"&&!permissions["diplomas.manage"])||(section==="appeals"&&!permissions["activities.read"])||(section==="clubs"&&!permissions["analytics.read"])||(section==="notices"&&!permissions.is_super_admin)||(section==="email"&&!permissions["support.read"])||(section==="roles"&&!permissions.is_super_admin)||(section==="security"&&!permissions["system.read"]&&!permissions.is_super_admin)||(section==="analytics"&&!permissions["analytics.read"])||(section==="audit"&&!permissions["audit.read"])||(section==="operations"&&!permissions["system.read"]&&!permissions.is_super_admin);
+    if(btn)btn.hidden=(section==="participants"&&!permissions["participants.read"])||(section==="activities"&&!permissions["activities.read"])||(section==="messages"&&!permissions["support.read"])||(section==="diplomas"&&!permissions["diplomas.manage"])||(section==="appeals"&&!permissions["activities.read"])||(section==="clubs"&&!permissions["analytics.read"])||(section==="notices"&&!permissions.is_super_admin)||(section==="email"&&!permissions.is_super_admin)||(section==="roles"&&!permissions.is_super_admin)||(section==="security"&&!permissions["system.read"]&&!permissions.is_super_admin)||(section==="analytics"&&!permissions["analytics.read"])||(section==="audit"&&!permissions["audit.read"])||(section==="operations"&&!permissions["system.read"]&&!permissions.is_super_admin);
   });
   $("#auth-state").textContent="Aktivno";$("#permission-state").textContent="Potvrđeno";
   const initials=(user.email||"A").slice(0,1).toUpperCase();$("#user-avatar").textContent=initials;
@@ -128,7 +128,7 @@ function noticeWindowStatus(item){
 const emailTemplateLabels={registration_received:"Potvrda prijave",activity_received:"Potvrda aktivnosti",registration_approved:"Prijava odobrena",registration_rejected:"Prijava odbijena",activity_approved:"Aktivnost odobrena",activity_rejected:"Aktivnost odbijena"};
 const adminRoleLabels={registration_admin:"Registracije i diplome",activity_moderator:"Moderator aktivnosti",support:"Podrška učesnicima",auditor:"Revizor",read_only:"Samo čitanje"};
 async function loadEmailCenter(){
- const body=$("#email-body");if(!permissions["support.read"]){empty(body,6,"Nemaš dozvolu za pregled e-mailova.");return;}
+ const body=$("#email-body");if(!permissions.is_super_admin){empty(body,6,"Pregled email reda dostupan je samo super-administratoru.");return;}
  try{
   const {data,error}=await raceSupabase.from("email_outbox").select("id,event_key,template_key,recipient_email,recipient_name,status,attempts,last_error,created_at,sent_at,updated_at").order("created_at",{ascending:false}).limit(200);
   if(error)throw error;emailRows=data||[];renderEmailCenter();
@@ -206,8 +206,7 @@ async function loadSecurityCenter(){
   ["Supabase Auth",async()=>{const {data,error}=await raceSupabase.auth.getSession();if(error||!data.session)throw error||new Error("Nema aktivne sesije.");}],
   ["Permission snapshot",async()=>{const {error}=await raceSupabase.rpc("admin_get_my_permissions");if(error)throw error;}],
   ["Dashboard agregat",async()=>{const {error}=await raceSupabase.rpc("admin_dashboard_summary");if(error)throw error;}],
-  ["Email red",async()=>{const {error}=await raceSupabase.from("email_outbox").select("id").limit(1);if(error)throw error;}],
-  ["Javne objave",async()=>{const {error}=await raceSupabase.from("event_public_notices").select("id").limit(1);if(error)throw error;}],
+  ...(permissions.is_super_admin?[[ "Email red",async()=>{const {error}=await raceSupabase.from("email_outbox").select("id").limit(1);if(error)throw error;}],["Javne objave",async()=>{const {error}=await raceSupabase.from("event_public_notices").select("id").limit(1);if(error)throw error;}]]:[]),
   ["Privatni dokazi",async()=>{const {error}=await raceSupabase.storage.from("activity-proofs").list("",{limit:1});if(error)throw error;}]
  ];
  for(const [label,run] of tests){const row=document.createElement("div");row.className="check-row";const name=document.createElement("span"),state=document.createElement("b");name.textContent=label;state.textContent="Provjera…";row.append(name,state);checks.append(row);try{await run();state.textContent="Dostupno";}catch(error){state.textContent="Nedostupno";state.title=error.message;}}
