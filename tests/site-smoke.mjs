@@ -393,7 +393,7 @@ async function inspect(label, contextOptions) {
       const idleRange = await sampleRange();
       window.scrollTo({ top: Math.round(document.documentElement.scrollHeight * .38), behavior: "instant" });
       await new Promise(resolve => setTimeout(resolve, 180));
-      const route = [...node.getAnimations()].find(animation => animation.animationName.startsWith("santa-route"));
+      const route = [...node.getAnimations()].find(animation => typeof animation.animationName === "string" && animation.animationName.startsWith("santa-route"));
       if (route) route.currentTime = 1000; // sample the walking phase, not the intentional package pickup pause
       const scrollRange = await sampleRange();
       const style = getComputedStyle(node);
