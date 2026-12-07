@@ -1109,3 +1109,38 @@ html[data-palette="dark"] #pitanja .faq-topic .faq-item > p strong { color: #f0d
   #pitanja .faq-topic .faq-item > summary { font-size: 14.5px !important; }
   #pitanja .faq-topic .faq-item > p { padding-inline: 14px !important; font-size: 14px !important; }
 }
+
+
+/* Mobile alignment: keep participation and registration copy consistently left-aligned
+   on Android browsers and iOS Safari, while keeping each content block centered in its column. */
+@media (max-width: 760px) {
+  #ucesce .steps-heading {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    text-align: left !important;
+  }
+  #ucesce .steps-heading .section-kicker {
+    justify-content: flex-start !important;
+  }
+  #ucesce .steps-grid-six .step-copy,
+  #ucesce .steps-grid-six .step-copy h3,
+  #ucesce .steps-grid-six .step-copy p {
+    text-align: left !important;
+  }
+  #ucesce .race-workflow-quicklinks a {
+    text-align: left !important;
+  }
+
+  #prijava .registration-cta-copy,
+  #prijava .registration-cta-copy :where(h2, p, li, a) {
+    text-align: left !important;
+  }
+  #prijava .registration-cta-topline {
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+  }
+  #prijava .registration-cta-benefits {
+    justify-items: start !important;
+    padding-left: 0 !important;
+  }
+}
