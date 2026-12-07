@@ -1763,7 +1763,7 @@ html body #glavni-sadrzaj section#rezultati > .wrap {
   padding: 0 !important;
 }
 
-html body #glavni-sadrzaj section#rezultati > .wrap > :not(#poredak) {
+html body #glavni-sadrzaj section#rezultati > .wrap > :not(#poredak):not(.medal-action-card) {
   display: none !important;
 }
 
