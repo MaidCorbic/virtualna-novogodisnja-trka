@@ -328,6 +328,7 @@ if (form) {
         : t("Kilometri se računaju tek nakon odobrenja administratora. Pristupni token nije sačuvan u sesiji preglednika.");
       result.append(note);
       result.hidden = false;
+      document.dispatchEvent(new CustomEvent("race-participant-progress-updated", { detail: { record } }));
       message.textContent = t("Podaci su uspješno učitani.");
       if (!remember?.checked) form.elements.namedItem("access_token").value = "";
     } catch (error) {
