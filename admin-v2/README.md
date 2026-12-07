@@ -10,12 +10,12 @@ Nova izolovana administrativna aplikacija za Virtualnu novogodišnju trku.
 - Prikaz navigacije i sekcija prema permission scope-ovima.
 - Agregatni dashboard preko `admin_dashboard_summary()`.
 - Evidencija učesnika sa detaljnim profilom, kontaktom/starateljem, lokacijom, klubom, statusom diplome, historijom aktivnosti (20 po stranici), privatnim dokazima preko signed URL-a i historijom administratorskih odluka.
-- Inbox podrške: server-side paginacija (25), pretraga kroz ime/e-mail/temu/sadržaj, filter statusa, puni tekst poruke i pregled metapodataka priloga.
+- Inbox podrške: server-side paginacija (25), pretraga kroz ime/e-mail/temu/sadržaj, filter statusa, privatni prilozi preko 5-minutnog signed URL-a iz postojećeg `activity-proofs` bucketa, promjena statusa/prioriteta, dodjela administratora i interne bilješke; mutacije su ograničene na `support.manage` i auditirane.
 - Centar diploma: kandidati kroz `admin_diploma_candidates()`, izdavanje i opoziv kroz postojeće `admin_issue_certificate()` / `admin_revoke_certificate()` RPC funkcije.
 - Žalbe: server-side paginacija (20), filter statusa, detalji aktivnosti, siguran signed URL za privatni dokaz (5 minuta) i odluka moderatora uz obavezno obrazloženje za prihvatanje/odbijanje.
 - Centar klubova: postojeći `admin_club_stats()` server-side agregat, pretraga po nazivu/državi i sortiranje po članovima, kilometrima ili nazivu; prikazuje samo odobrene učesnike i odobrene aktivnosti u periodu događaja. Pregledni modul bez mutacija.
 - Centar javnih objava: super-admin CRUD bez brisanja, kreiranje i uređivanje naslova/teksta/tipa/vremenskog prozora, statusi aktivna/zakazana/istekla/arhivirana, aktiviranje i arhiviranje preko `is_active`; sve mutacije imaju audit zapis i koriste postojeći RLS na `event_public_notices`.
-- Email centar: pregled posljednjih 200 poruka, filteri po statusu, pretraga primaoca, brojači stanja i ponovni pokušaj failed poruke za super-admina; stvarno slanje ostaje na postojećem server-side worker/CRON procesu.
+- Email centar: pregled posljednjih 200 poruka, filteri po statusu, pretraga primaoca, brojači stanja i ponovni pokušaj failed poruke za super-admina; stvarno slanje ostaje na postojećem `send-admin-emails` Edge Function/CRON procesu.
 - Administratorske uloge: dodjela/ažuriranje i uklanjanje pet postojećih rola preko `admin_set_user_role`, `admin_remove_user_role`, `admin_list_user_roles`; samo super-admin.
 - Sigurnosni centar: MFA/AAL sesija, provjere Auth/RPC/tabela/Storage, administratorske notifikacije, sigurnosni događaji i audit za označavanje notifikacija.
 - Promjena statusa poruke uz `support.manage` UI gate i audit zapis; statusi u UI-u ograničeni na vrijednosti iz osnovne šeme (`new`, `read`, `replied`, `archived`).
@@ -34,7 +34,7 @@ Otvori `admin-v2/index.html` kroz lokalni HTTP server. ES modules ne rade pouzda
 1. Prenijeti postojeće operacije koristeći provjerene RPC/Edge Function i audit tokove.
 2. Implementirati potpunu server-side paginaciju i filtere.
 3. Dovršiti inbox: privatni prilozi putem signed URL-a, interne bilješke i dodjela agenta kroz potvrđene backend dozvole.
-4. Dovršiti privatne priloge i napredne inbox operacije.
+4. Izvršiti end-to-end testove inboxa, privatnih priloga, email reda i svih role scope-ova.
 5. Dodati testove za role scopes, MFA, mobilni prikaz i sve mutacije.
 6. Staging deployment i regresijska provjera.
 7. Tek nakon odobrenja prebaciti admin rutu i zasebnim cleanup PR-om ukloniti legacy frontend. Ne brisati podatke ni sigurnosne SQL migracije.
