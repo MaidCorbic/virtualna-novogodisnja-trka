@@ -862,8 +862,10 @@ async function inspect(label, contextOptions) {
     assert.ok(navMetrics.links.every(height => height >= 40), `${label}: mobile menu links remain easy to tap`);
     assert.equal(await page.locator(".hero-challenge-track > .hero-event-card").count(), 1, `${label}: only the main-period hero card is present`);
   }
-  await page.locator("#sky-toggle").click();
-  assert.equal(await page.locator("#sky-toggle").getAttribute("aria-pressed"), "true", `${label}: aurora toggle activates`);
+  const skyToggle = page.locator("#sky-toggle");
+  if (await skyToggle.getAttribute("aria-pressed") === "true") await skyToggle.click();
+  if (await skyToggle.getAttribute("aria-pressed") !== "true") await skyToggle.click();
+  assert.equal(await skyToggle.getAttribute("aria-pressed"), "true", `${label}: aurora toggle activates regardless of saved preference`);
   assert.ok(await page.locator("#starfield-layer .aurora-star").count() >= (windowWidthForLabel(label) <= 760 ? 25 : 45), `${label}: night sky uses a restrained responsive starfield`);
   assert.ok(metrics.contactFormPresent, `${label}: contact form is present`);
   assert.ok(metrics.contactFormEndpoint.endsWith("/functions/v1/submit-contact-message"), `${label}: contact form uses the shared secure Supabase endpoint`);
