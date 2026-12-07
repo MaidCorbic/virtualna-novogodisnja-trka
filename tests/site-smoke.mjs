@@ -722,11 +722,20 @@ async function inspect(label, contextOptions) {
     privacyStylesheetLinked: !!document.querySelector('link[href*="privacy-policy.css"]'),
     privacyOverviewCards: document.querySelectorAll("#privatnost .privacy-overview-card").length,
     privacyBodyFontSize: (() => { const el=document.querySelector("#privatnost .privacy-card-content p"); return el?parseFloat(getComputedStyle(el).fontSize):0; })(),
-    activityContentSafe: [...document.querySelectorAll("#aktivnosti .activity-tile-premium")].every(card => {
-      const box = card.getBoundingClientRect(), title = card.querySelector("strong")?.getBoundingClientRect(), desc = card.querySelector("small")?.getBoundingClientRect();
-      return !!title && !!desc && title.top >= box.top + 40 && desc.top >= title.bottom - 1
-        && title.left >= box.left && title.right <= box.right + 1 && desc.left >= box.left && desc.right <= box.right + 1;
-    }),
+    activityContentSafe: (() => {
+      const cards = [...document.querySelectorAll("#aktivnosti .activity-tile-premium")];
+      return cards.length === 9 && cards.every(card => {
+        const box = card.getBoundingClientRect();
+        const title = card.querySelector("strong")?.getBoundingClientRect();
+        const description = card.querySelector("small");
+        const desc = description?.getBoundingClientRect();
+        const titleFits = !!title && title.top >= box.top + 40
+          && title.left >= box.left && title.right <= box.right + 1 && title.bottom <= box.bottom + 1;
+        const descriptionFits = !description || (!!desc && desc.top >= title.bottom - 1
+          && desc.left >= box.left && desc.right <= box.right + 1 && desc.bottom <= box.bottom + 1);
+        return titleFits && descriptionFits && !!card.querySelector("strong")?.textContent.trim();
+      });
+    })(),
     ninthActivityCentered: (() => {
       const cards = [...document.querySelectorAll("#aktivnosti .activity-tile-premium")];
       if (cards.length !== 9 || window.innerWidth > 1023 || window.innerWidth <= 380) return true;
