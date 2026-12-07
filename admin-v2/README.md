@@ -11,6 +11,8 @@ Nova izolovana administrativna aplikacija za Virtualnu novogodišnju trku.
 - Agregatni dashboard preko `admin_dashboard_summary()`.
 - Prikaz učesnika, aktivnosti i audit loga.
 - Inbox podrške: server-side paginacija (25), pretraga kroz ime/e-mail/temu/sadržaj, filter statusa, puni tekst poruke i pregled metapodataka priloga.
+- Centar diploma: kandidati kroz `admin_diploma_candidates()`, izdavanje i opoziv kroz postojeće `admin_issue_certificate()` / `admin_revoke_certificate()` RPC funkcije.
+- Žalbe: server-side paginacija (20), filter statusa, detalji aktivnosti, siguran signed URL za privatni dokaz (5 minuta) i odluka moderatora uz obavezno obrazloženje za prihvatanje/odbijanje.
 - Promjena statusa poruke uz `support.manage` UI gate i audit zapis; statusi u UI-u ograničeni na vrijednosti iz osnovne šeme (`new`, `read`, `replied`, `archived`).
 - Statusne odluke nad prijavama, uz permission gate i audit zapis.
 - Moderacija aktivnosti preko postojećeg `admin_bulk_update_activities()` RPC-a; odbijanje zahtijeva obrazloženje.
@@ -18,7 +20,7 @@ Nova izolovana administrativna aplikacija za Virtualnu novogodišnju trku.
 - Nema novih tabela, migracija niti service-role ključa.
 
 ## Trenutno ograničenje
-Ovo je staging/foundation build. Diplome, uloge, Strava/evidence detalji, žalbe, email outbox i puni kontrolni centar još nisu preneseni. Inbox je u ovoj fazi bez privatnog priloga/signed URL pregleda i bez uređivanja internih bilješki ili dodjele agenta. Nema produkcijskog prebacivanja.
+Ovo je staging/foundation build. Uloge, puni Strava/evidence pregled, email outbox i kontrolni centar još nisu preneseni. Inbox je bez privatnog priloga/signed URL pregleda i bez uređivanja internih bilješki ili dodjele agenta. Modul žalbi koristi postojeće RLS i storage pravila; potrebno je potvrditi da admin sesija ima SELECT pristup privatnom bucketu. Nema produkcijskog prebacivanja.
 
 ## Lokalni pregled
 Otvori `admin-v2/index.html` kroz lokalni HTTP server. ES modules ne rade pouzdano na `file://`.
