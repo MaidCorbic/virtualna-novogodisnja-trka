@@ -137,6 +137,123 @@ async function loadOverview(){
     renderActivities(data||[],"recent-activity-body");
   }catch(e){empty($("#recent-activity-body"),4,"Nedavne aktivnosti nisu dostupne.");}
 }
+async function openActivityDetails(activity){
+  if(!permissions["activities.read"])return;
+  const dialog=$("#activity-detail-dialog"),host=$("#activity-detail-content");
+  $("#activity-detail-title").textContent="Detalji aktivnosti";$("#activity-detail-status").textContent="Učitavanje…";host.replaceChildren();
+  if(!dialog.open)dialog.showModal();
+  try{
+    const {data:row,error}=await raceSupabase.from("activity_submissions")
+      .select("id,participant_id,activity_type,distance_km,activity_date,review_status,review_note,created_at,proof_object_path,photo_object_path,participant_note,assigned_to,assigned_at,moderation_checklist,moderation_checklist_by,moderation_checklist_at,evidence_review_status,evidence_review_note,evidence_reviewed_at,evidence_fingerprint,submission_method,source_provider,source_activity_id,participants!activity_submissions_participant_id_fkey(full_name,participant_code,city,country,club_name)")
+      .eq("id",activity.id).single();
+    if(error)throw error;
+    const person=Array.isArray(row.participants)?row.participants[0]:row.participants||{};
+    $("#activity-detail-title").textContent=(person.full_name||"Učesnik")+" · "+Number(row.distance_km||0).toLocaleString("bs-BA")+" km";
+    const profile=document.createElement("div");profile.className="participant-detail-grid";
+    [
+      ["Učesnik",person.full_name],["Kod",person.participant_code],["Grad / država",[person.city,person.country].filter(Boolean).join(", ")],
+      ["Klub",person.club_name],["Vrsta aktivnosti",row.activity_type],["Datum aktivnosti",fmt(row.activity_date)],
+      ["Distanca",Number(row.distance_km||0).toLocaleString("bs-BA")+" km"],["Status",statusText(row.review_status)],
+      ["Zaprimljeno",formatDateTime(row.created_at)],["Način prijave",row.submission_method==="manual"?"Ručni unos":row.source_provider==="strava"?"Strava":"Dokaz"],
+      ["Napomena učesnika",row.participant_note],["Odluka moderatora",row.review_note]
+    ].forEach(([label,value])=>profile.append(detailField(label,value)));
+    host.replaceChildren(profile);
+    const section=(title)=>{const h=document.createElement("h3");h.className="participant-detail-section-title";h.textContent=title;const el=document.createElement("section");el.className="activity-detail-panel";host.append(h,el);return el;};
+    const evidence=section("Dokazi i provjera");
+    const proofActions=document.createElement("div");proofActions.className="participant-proof-actions";
+    for(const [path,label] of [[row.proof_object_path,"Otvori originalni dokaz"],[row.photo_object_path,"Otvori fotografiju"]]){
+      if(!path)continue;
+      const btn=actionButton(label,"",async()=>{
+        btn.disabled=true;const popup=window.open("about:blank","_blank");if(popup)popup.opener=null;
+        try{const {data,error}=await raceSupabase.storage.from("activity-proofs").createSignedUrl(path,300);if(error)throw error;if(!data?.signedUrl)throw new Error("Privremeni link nije dostupan.");if(popup)popup.location.href=data.signedUrl;else throw new Error("Preglednik je blokirao novi prozor.");}
+        catch(e){if(popup)popup.close();$("#activity-detail-status").textContent="Dokaz nije otvoren: "+e.message;}
+        finally{btn.disabled=false;}
+      });proofActions.append(btn);
+    }
+    if(proofActions.childElementCount)evidence.append(proofActions);
+    else{const noProof=document.createElement("p");noProof.className="empty-state";noProof.textContent="Nije priložen privatni dokaz.";evidence.append(noProof);}
+    const evidenceControls=document.createElement("div");evidenceControls.className="activity-detail-controls";
+    const evidenceStatus=document.createElement("select");evidenceStatus.setAttribute("aria-label","Status provjere dokaza");
+    [["unreviewed","Nije pregledan"],["verified","Dokaz pregledan"],["needs_review","Potrebna dodatna provjera"],["suspicious","Sumnjiv dokaz"]].forEach(([v,l])=>evidenceStatus.add(new Option(l,v)));
+    evidenceStatus.value=row.evidence_review_status||"unreviewed";
+    const evidenceNote=document.createElement("textarea");evidenceNote.rows=2;evidenceNote.maxLength=500;evidenceNote.placeholder="Obrazloženje provjere dokaza…";evidenceNote.value=row.evidence_review_note||"";
+    const saveEvidence=actionButton("Sačuvaj provjeru","primary",async()=>{
+      if(!permissions["activities.review"])return;
+      if(["needs_review","suspicious"].includes(evidenceStatus.value)&&!evidenceNote.value.trim()){$("#activity-detail-status").textContent="Za upozorenje ili sumnjiv dokaz unesi razlog.";return;}
+      saveEvidence.disabled=true;
+      try{
+        const next={evidence_review_status:evidenceStatus.value,evidence_review_note:evidenceNote.value.trim()||null,evidence_reviewed_at:new Date().toISOString(),evidence_reviewed_by:user.id};
+        const {error}=await raceSupabase.from("activity_submissions").update(next).eq("id",row.id);if(error)throw error;
+        await audit("activity_evidence_review","activity",row.id,"Ažurirana provjera dokaza",{status:next.evidence_review_status,note:next.evidence_review_note});
+        row.evidence_review_status=next.evidence_review_status;row.evidence_review_note=next.evidence_review_note;
+        $("#activity-detail-status").textContent="Provjera dokaza je sačuvana.";
+      }catch(e){$("#activity-detail-status").textContent="Provjera nije sačuvana: "+e.message;}
+      finally{saveEvidence.disabled=false;}
+    });
+    evidenceStatus.disabled=!permissions["activities.review"];evidenceNote.disabled=!permissions["activities.review"];saveEvidence.disabled=!permissions["activities.review"];
+    evidenceControls.append(evidenceStatus,evidenceNote,saveEvidence);evidence.append(evidenceControls);
+    if(row.evidence_fingerprint){const hash=document.createElement("small");hash.className="secondary-cell";hash.textContent="SHA-256: "+row.evidence_fingerprint;evidence.append(hash);}
+    const checklist=section("Kontrolna lista moderatora");
+    const checks=[["proof_reviewed","Dokaz ili način prijave je pregledan"],["date_valid","Datum aktivnosti je ispravan"],["distance_checked","Distanca je provjerena"],["duplicate_checked","Mogući duplikati su provjereni"],["rules_confirmed","Aktivnost ispunjava pravila izazova"]];
+    for(const [key,label] of checks){
+      const item=document.createElement("label");item.className="activity-check-row";
+      const input=document.createElement("input");input.type="checkbox";input.checked=(row.moderation_checklist||{})[key]===true;input.disabled=!permissions["activities.review"];
+      const caption=document.createElement("span");caption.textContent=label;item.append(input,caption);checklist.append(item);
+      input.addEventListener("change",async()=>{
+        input.disabled=true;const next={...(row.moderation_checklist||{}),[key]:input.checked};
+        try{
+          const {error}=await raceSupabase.from("activity_submissions").update({moderation_checklist:next,moderation_checklist_by:user.id,moderation_checklist_at:new Date().toISOString()}).eq("id",row.id);
+          if(error)throw error;
+          await audit("activity_moderation_checklist","activity",row.id,"Ažurirana kontrolna lista moderatora",{check:key,value:input.checked});
+          row.moderation_checklist=next;$("#activity-detail-status").textContent="Kontrolna lista je sačuvana.";
+        }catch(e){input.checked=!input.checked;$("#activity-detail-status").textContent="Kontrolna lista nije sačuvana: "+e.message;}
+        finally{input.disabled=!permissions["activities.review"];}
+      });
+    }
+    const assignment=section("Dodjela moderatora");
+    const select=document.createElement("select");select.setAttribute("aria-label","Dodijeljeni moderator");select.add(new Option("Bez dodjele",""));
+    assignableAdmins.forEach(admin=>select.add(new Option(admin.email,admin.user_id)));select.value=row.assigned_to||"";
+    const assign=actionButton("Sačuvaj dodjelu","primary",async()=>{
+      if(!permissions.is_super_admin)return;assign.disabled=true;
+      try{
+        const {error}=await raceSupabase.rpc("admin_bulk_update_activities",{p_activity_ids:[row.id],p_action:select.value?"assign":"unassign",p_note:null,p_assignee:select.value||null});if(error)throw error;
+        await audit("activity_assignment","activity",row.id,select.value?"Dodijeljen moderator aktivnosti":"Uklonjena dodjela moderatora",{assigned_to:select.value||null,previous_assigned_to:row.assigned_to||null});
+        row.assigned_to=select.value||null;$("#activity-detail-status").textContent="Dodjela moderatora je sačuvana.";
+      }catch(e){$("#activity-detail-status").textContent="Dodjela nije sačuvana: "+e.message;}
+      finally{assign.disabled=false;}
+    });
+    select.disabled=!permissions.is_super_admin;assign.disabled=!permissions.is_super_admin;assignment.append(select,assign);
+    if(row.assigned_at){const stamp=document.createElement("small");stamp.className="secondary-cell";stamp.textContent="Posljednja dodjela: "+formatDateTime(row.assigned_at);assignment.append(stamp);}
+    if(["approved","rejected"].includes(row.review_status)&&permissions["activities.review"]){
+      const reopen=section("Ponovni pregled");
+      const reason=document.createElement("textarea");reason.rows=2;reason.maxLength=500;reason.placeholder="Obavezno obrazloženje (najmanje 5 znakova)…";
+      const reopenBtn=actionButton("Vrati na čekanje","",async()=>{
+        if(reason.value.trim().length<5){$("#activity-detail-status").textContent="Unesi obrazloženje od najmanje 5 znakova.";return;}
+        reopenBtn.disabled=true;
+        try{
+          const {error}=await raceSupabase.rpc("admin_reopen_activity_for_review",{p_activity_id:row.id,p_reason:reason.value.trim()});if(error)throw error;
+          await audit("activity_reopened_for_review","activity",row.id,"Aktivnost vraćena na ponovni pregled",{reason:reason.value.trim(),previous_status:row.review_status});
+          $("#activity-detail-status").textContent="Aktivnost je vraćena na čekanje.";dialog.close();await loadActivities();await loadOverview();
+        }catch(e){$("#activity-detail-status").textContent="Vraćanje nije uspjelo: "+e.message;reopenBtn.disabled=false;}
+      });reopen.append(reason,reopenBtn);
+    }
+    const history=section("Historija svih promjena");
+    const {data:events,error:historyError}=await raceSupabase.from("activity_moderation_history")
+      .select("action_key,note,old_values,new_values,actor_email,actor_id,created_at")
+      .eq("activity_id",row.id).order("created_at",{ascending:false}).limit(40);
+    if(historyError){const p=document.createElement("p");p.className="empty-state";p.textContent="Historija nije dostupna: "+historyError.message;history.append(p);}
+    else if(!(events||[]).length){const p=document.createElement("p");p.className="empty-state";p.textContent="Nema evidentiranih promjena.";history.append(p);}
+    else for(const event of events){
+      const card=document.createElement("article");card.className="activity-history-card";
+      const title=document.createElement("strong");title.textContent=String(event.action_key||"Promjena").replaceAll("_"," ");
+      const meta=document.createElement("small");meta.textContent=formatDateTime(event.created_at)+" · "+(event.actor_email||event.actor_id||"Sistemska radnja");
+      const values=document.createElement("small");values.textContent="Prije: "+JSON.stringify(event.old_values||{})+" · Nakon: "+JSON.stringify(event.new_values||{});
+      card.append(title,meta,values);if(event.note){const note=document.createElement("p");note.textContent=event.note;card.append(note);}history.append(card);
+    }
+    $("#activity-detail-status").textContent="";
+  }catch(e){host.replaceChildren();const p=document.createElement("p");p.className="empty-state";p.textContent="Detalji aktivnosti nisu učitani: "+e.message;host.append(p);$("#activity-detail-status").textContent="";}
+}
+
 function renderActivities(rows,targetId="activities-body"){
   const body=$("#"+targetId);body.replaceChildren();
   const isRecent=targetId==="recent-activity-body";
