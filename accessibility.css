@@ -300,3 +300,24 @@ html.a11y-flat-display :where(*, *::before, *::after) {
 @media (max-width: 360px) {
   .a11y-widget .a11y-social-links { width: 162px !important; }
 }
+
+/* Accessible settings now open from the header instead of a floating control. */
+.a11y-panel-shell[hidden]{display:none!important}
+.a11y-panel-shell{position:fixed!important;inset:0!important;z-index:1400!important;display:grid!important;place-items:center!important;box-sizing:border-box!important;padding:22px!important;background:rgba(5,16,30,.68)!important;-webkit-backdrop-filter:blur(9px)!important;backdrop-filter:blur(9px)!important}
+.a11y-panel-shell .a11y-panel-content{position:relative!important;inset:auto!important;right:auto!important;bottom:auto!important;width:min(410px,calc(100vw - 32px))!important;max-height:min(82vh,700px)!important;margin:auto!important;padding:24px!important;box-sizing:border-box!important;overflow:auto!important;border:1px solid rgba(198,165,101,.54)!important;border-radius:22px!important;background:linear-gradient(155deg,#fff 0%,#f4f7fb 100%)!important;color:#17243a!important;box-shadow:0 28px 90px rgba(2,12,27,.4),inset 0 1px 0 #fff!important;animation:a11y-panel-enter .24s cubic-bezier(.2,.75,.25,1) both}
+.a11y-panel-header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;margin:0 0 10px!important}
+.a11y-panel-header>div{min-width:0!important}
+.a11y-panel-header .a11y-panel-kicker{display:block!important;margin-bottom:5px!important;color:#92713a!important;font-size:9px!important;font-weight:850!important;letter-spacing:.16em!important}
+.a11y-panel-content .a11y-panel-header h2{margin:0!important;color:#102541!important;font-size:24px!important;letter-spacing:-.035em!important}
+.a11y-panel-content .a11y-panel-close{display:grid!important;place-items:center!important;flex:0 0 38px!important;width:38px!important;min-height:38px!important;margin:0!important;padding:0!important;border:1px solid #d7e0e9!important;border-radius:12px!important;background:#fff!important;color:#314a60!important;font-size:24px!important;line-height:1!important}
+.a11y-panel-content .a11y-panel-close:hover{border-color:#a9bfd2!important;background:#eef4f8!important}
+.a11y-panel-shell .a11y-panel-content>p{margin:0 0 16px!important;color:#5b6a7d!important;font-size:13px!important;line-height:1.6!important}
+.a11y-panel-shell .a11y-panel-content>button:not(.a11y-reset):not(.a11y-panel-close){min-height:44px!important;margin-top:8px!important;padding:10px 13px!important;border-radius:12px!important;background:rgba(255,255,255,.82)!important;border-color:#dce4ec!important;box-shadow:0 2px 7px rgba(16,37,65,.035)!important}
+.a11y-panel-shell .a11y-panel-content>button:not(.a11y-reset):not(.a11y-panel-close):hover{border-color:#b8cddd!important;background:#f1f6fa!important;transform:translateY(-1px)}
+.a11y-panel-shell .a11y-panel-content>button[aria-pressed=true]{border-color:#8daac0!important;background:#e8f1f8!important;color:#123554!important}
+.a11y-panel-shell .a11y-panel-content .a11y-reset{min-height:46px!important;margin-top:15px!important;border-radius:12px!important;background:linear-gradient(135deg,#102a43,#183e5d)!important;color:#fff!important}
+.a11y-panel-shell :focus-visible{outline:3px solid #b87916!important;outline-offset:3px!important}
+body.a11y-panel-open{overflow:hidden!important}
+@keyframes a11y-panel-enter{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:640px){.a11y-panel-shell{padding:12px!important}.a11y-panel-shell .a11y-panel-content{width:min(410px,calc(100vw - 24px))!important;max-height:min(84vh,720px)!important;padding:18px!important;border-radius:18px!important}}
+@media(prefers-reduced-motion:reduce){.a11y-panel-shell .a11y-panel-content{animation:none!important}}
