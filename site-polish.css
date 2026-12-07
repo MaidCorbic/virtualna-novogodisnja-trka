@@ -2570,3 +2570,131 @@ input, textarea, select, option,
     stroke-linejoin: round !important;
   }
 }
+
+
+/* Desktop-only header, hero and radio refinements — 07 Dec 2026. */
+@media (hover:hover) and (pointer:fine) and (min-width:761px) {
+  /* The new header shortcut shares the same visual language as Aurora. */
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > .nav-a11y-desktop {
+    display:inline-flex !important;
+    flex:0 0 35px !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:35px !important;
+    min-width:35px !important;
+    height:36px !important;
+    min-height:36px !important;
+    padding:0 !important;
+    border:1px solid rgba(143,172,196,.28) !important;
+    border-radius:10px !important;
+    background:linear-gradient(145deg,#fff 0%,#f0f6fa 100%) !important;
+    color:#214765 !important;
+    box-shadow:0 3px 9px rgba(13,43,68,.06) !important;
+    cursor:pointer !important;
+    transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease !important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > .nav-a11y-desktop:hover,
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > .nav-a11y-desktop:focus-visible {
+    border-color:#8ab8d8 !important;
+    background:linear-gradient(145deg,#fff 0%,#dceefa 100%) !important;
+    box-shadow:0 7px 16px rgba(25,89,130,.15) !important;
+    transform:translateY(-2px) !important;
+  }
+  .site-header .nav-a11y-desktop .nav-tool-icon {
+    display:grid !important;
+    place-items:center !important;
+    width:19px !important;
+    height:19px !important;
+    color:currentColor !important;
+  }
+  .site-header .nav-a11y-desktop .nav-tool-icon svg {
+    display:block !important;
+    width:19px !important;
+    height:19px !important;
+    fill:none !important;
+    stroke:currentColor !important;
+    stroke-width:1.75 !important;
+    stroke-linecap:round !important;
+    stroke-linejoin:round !important;
+  }
+
+  /* Balanced two-column hero: more breathing room and clearer reading order. */
+  #pocetak .hero-content {
+    width:min(1240px,calc(100% - 72px)) !important;
+    max-width:1240px !important;
+    grid-template-columns:minmax(0,1.08fr) minmax(350px,.82fr) !important;
+    gap:clamp(34px,4.2vw,68px) !important;
+    align-items:center !important;
+    padding-block:clamp(42px,5vw,72px) !important;
+  }
+  #pocetak .hero-copy {
+    max-width:680px !important;
+    padding-block:8px !important;
+  }
+  #pocetak .hero-copy h1 {
+    max-width:11.5ch !important;
+    font-size:clamp(54px,5.5vw,78px) !important;
+    line-height:1.02 !important;
+    letter-spacing:-.055em !important;
+    text-wrap:balance !important;
+  }
+  #pocetak .hero-lead.hero-typewriter {
+    max-width:58ch !important;
+    min-height:3.25em !important;
+    margin-top:22px !important;
+    font-size:clamp(16px,1.18vw,18px) !important;
+    line-height:1.72 !important;
+  }
+  #pocetak .hero-actions {
+    justify-content:flex-start !important;
+    margin-top:26px !important;
+    gap:12px !important;
+  }
+  #pocetak .hero-challenge-carousel,
+  #pocetak .hero-challenge-track {
+    width:100% !important;
+    max-width:540px !important;
+    justify-self:end !important;
+  }
+  #pocetak .hero-event-card.challenge-glow-card {
+    width:100% !important;
+    box-sizing:border-box !important;
+    padding:clamp(22px,2.2vw,30px) !important;
+    border-radius:24px !important;
+  }
+  #pocetak .challenge-glow-card .challenge-card-facts {
+    margin-top:14px !important;
+  }
+
+  /* A simple broadcast glyph: clean linework, no oversized decorative badge. */
+  #race-radio .race-radio__station-icon {
+    display:grid !important;
+    place-items:center !important;
+    width:40px !important;
+    height:40px !important;
+    flex:0 0 40px !important;
+    padding:0 !important;
+    border:1px solid rgba(143,172,196,.32) !important;
+    border-radius:12px !important;
+    background:rgba(29,72,103,.38) !important;
+    color:#d8e8f4 !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.09) !important;
+  }
+  #race-radio .race-radio__station-icon::after { content:none !important; }
+  #race-radio .race-radio__station-icon svg {
+    display:block !important;
+    width:23px !important;
+    height:23px !important;
+    fill:none !important;
+    stroke:currentColor !important;
+    stroke-width:1.7 !important;
+    stroke-linecap:round !important;
+    stroke-linejoin:round !important;
+  }
+}
+@media (max-width:760px) {
+  .site-header #glavna-navigacija .nav-a11y-desktop { display:none !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .site-header #glavna-navigacija .nav-a11y-desktop { transition:none !important; }
+}
