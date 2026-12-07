@@ -27,6 +27,7 @@
         <button class="nav-item" data-view="diplomas"><span class="nav-icon">▤</span>Diplome</button>
         <button class="nav-item" data-view="appeals"><span class="nav-icon">↺</span>Žalbe</button>
         <button class="nav-item" data-view="clubs"><span class="nav-icon">♧</span>Klubovi</button>
+        <button class="nav-item" data-view="notices"><span class="nav-icon">▣</span>Javne objave</button>
         <button class="nav-item" data-view="analytics"><span class="nav-icon">▥</span>Analitika</button>
         <button class="nav-item" data-view="operations"><span class="nav-icon">⚙</span>Operacije</button>
         <button class="nav-item" data-view="audit"><span class="nav-icon">◷</span>Historija radnji</button>
@@ -97,6 +98,16 @@
         </section>
       </section>
 
+      <section class="view" id="view-notices">
+        <div class="page-heading"><div><p class="eyebrow">KOMUNIKACIJA</p><h1>Javne objave</h1><p class="muted">Obavijesti koje se prikazuju posjetiocima javne stranice u definisanom vremenskom periodu.</p></div><button class="button button-primary" id="notice-create">+ Nova objava</button></div>
+        <section class="surface-card table-card">
+          <div class="card-heading"><div><p class="eyebrow">UPRAVLJANJE SADRŽAJEM</p><h2>Objave događaja</h2></div><button class="button button-outline" id="notices-refresh">↻ Osvježi</button></div>
+          <div class="toolbar"><input id="notice-search" type="search" placeholder="Pretraži naslov ili tekst objave…"><select id="notice-filter"><option value="all">Sve objave</option><option value="active">Aktivne</option><option value="inactive">Arhivirane</option><option value="scheduled">Zakazane</option><option value="expired">Istekle</option></select></div>
+          <div class="table-scroll"><table><thead><tr><th>NASLOV / PORUKA</th><th>TIP</th><th>POČETAK</th><th>ZAVRŠETAK</th><th>STATUS</th><th>RADNJE</th></tr></thead><tbody id="notices-body"><tr><td colspan="6" class="empty-state">Objave će biti učitane nakon otvaranja modula.</td></tr></tbody></table></div>
+          <p class="helper" id="notices-status">Samo super-administratori mogu upravljati javnim objavama. Arhiviranje deaktivira objavu; zapis ostaje u bazi.</p>
+        </section>
+      </section>
+
       <section class="view" id="view-analytics">
         <div class="page-heading"><div><p class="eyebrow">PODACI I UČINAK</p><h1>Analitika</h1><p class="muted">Agregatni pokazatelji događaja iz server-side RPC funkcija.</p></div><button class="button button-outline" id="analytics-refresh">↻ Osvježi</button></div>
         <div class="metric-grid"><article class="metric-card"><div class="metric-top"><span>UČESNICI</span><span class="metric-icon blue">♙</span></div><strong id="analytics-participants">—</strong></article><article class="metric-card"><div class="metric-top"><span>ODOBRENO</span><span class="metric-icon green">✓</span></div><strong id="analytics-approved">—</strong></article><article class="metric-card"><div class="metric-top"><span>KILOMETRI</span><span class="metric-icon violet">⌁</span></div><strong id="analytics-km">—</strong></article><article class="metric-card"><div class="metric-top"><span>AKTIVNOSTI</span><span class="metric-icon amber">◷</span></div><strong id="analytics-activities">—</strong></article></div>
@@ -118,6 +129,17 @@
   </div>
 
 
+  <dialog class="notice-dialog" id="notice-dialog" aria-labelledby="notice-dialog-title">
+    <form id="notice-form">
+      <div class="participant-detail-header"><div><p class="eyebrow">JAVNA KOMUNIKACIJA</p><h2 id="notice-dialog-title">Nova objava</h2></div><button class="button button-outline" id="notice-close" type="button">Zatvori</button></div>
+      <label for="notice-title">Naslov</label><input id="notice-title" type="text" minlength="3" maxlength="100" required placeholder="Naslov obavijesti">
+      <label for="notice-message">Tekst objave</label><textarea id="notice-message" rows="5" minlength="3" maxlength="700" required placeholder="Tekst koji će posjetioci vidjeti…"></textarea>
+      <div class="notice-form-grid"><div><label for="notice-type">Vrsta</label><select id="notice-type"><option value="info">Informacija</option><option value="success">Uspjeh</option><option value="warning">Upozorenje</option><option value="urgent">Hitno</option></select></div><div><label for="notice-start">Početak prikazivanja</label><input id="notice-start" type="datetime-local" required></div><div><label for="notice-end">Kraj prikazivanja (opcionalno)</label><input id="notice-end" type="datetime-local"></div></div>
+      <p class="helper">Naslov: 3–100 znakova. Tekst: 3–700 znakova. Kraj mora biti nakon početka.</p>
+      <p class="form-message" id="notice-form-message" role="status"></p>
+      <div class="notice-form-actions"><button class="button button-outline" id="notice-cancel" type="button">Odustani</button><button class="button button-primary" id="notice-save" type="submit">Sačuvaj objavu</button></div>
+    </form>
+  </dialog>
   <dialog class="activity-detail-dialog" id="activity-detail-dialog" aria-labelledby="activity-detail-title">
     <div class="participant-detail-header"><div><p class="eyebrow">MODERACIJA AKTIVNOSTI</p><h2 id="activity-detail-title">Detalji aktivnosti</h2></div><button class="button button-outline" id="activity-detail-close" type="button">Zatvori</button></div>
     <div id="activity-detail-content"><p class="empty-state">Odaberi aktivnost iz evidencije.</p></div>
