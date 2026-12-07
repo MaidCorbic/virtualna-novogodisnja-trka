@@ -29,7 +29,7 @@ Nova izolovana administrativna aplikacija za Virtualnu novogodišnju trku.
 - Nema novih tabela, migracija niti service-role ključa.
 
 ## Trenutna ograničenja
-Ovo je staging/foundation build. Strava integracija je trenutno isključena u backendu, pa nije predstavljena kao aktivan kanal za slanje aktivnosti. Nije izvršen end-to-end test u browseru sa stvarnim administratorskim računima, live Supabase podacima, privatnim Storage objektima i email workerom. Potrebni su staging testovi za svaki role scope i svaku mutaciju. Stari admin ostaje dostupan dok se novi ne provjeri i odobri.
+Ovo je staging/foundation build. Strava integracija je trenutno isključena u backendu, pa nije predstavljena kao aktivan kanal za slanje aktivnosti. Automatizovani browser smoke test za Admin v2 provjerava mockirani Auth/MFA tok, svih 16 modula i responsive širine 320–1440 px. Nije izvršen end-to-end test sa stvarnim administratorskim računima, live Supabase podacima, privatnim Storage objektima i email workerom. Potrebni su staging testovi za svaki role scope i svaku mutaciju. Stari admin ostaje dostupan dok se novi ne provjeri i odobri.
 
 ## Lokalni pregled
 Otvori `admin-v2/index.html` kroz lokalni HTTP server. ES modules ne rade pouzdano na `file://`.
