@@ -1477,3 +1477,33 @@ picture img,
     margin-right: auto !important;
   }
 }
+
+
+/* Final exact override: centre only the sixth Participation step,
+   whose title is "Preuzmi digitalno priznanje". */
+@media only screen and (max-width: 1024px) {
+  html body #glavni-sadrzaj > section#ucesce .steps-grid.steps-grid-six > article.step-card:last-child .step-copy,
+  html body #glavni-sadrzaj > section#ucesce .steps-grid.steps-grid-six > article.step-card:last-child .step-copy h3 {
+    text-align: center !important;
+  }
+
+  html body #glavni-sadrzaj > section#ucesce .steps-grid.steps-grid-six > article.step-card:last-child {
+    justify-content: center !important;
+  }
+
+  html body #glavni-sadrzaj > section#ucesce .steps-grid.steps-grid-six > article.step-card:last-child .step-copy {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  html body #glavni-sadrzaj > section#ucesce .steps-grid.steps-grid-six > article.step-card:last-child .step-copy h3 {
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
