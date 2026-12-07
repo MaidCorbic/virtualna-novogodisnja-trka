@@ -1381,3 +1381,41 @@ picture img,
     text-align: left !important;
   }
 }
+
+
+/* Mobile/tablet finishing alignment: center only the Digital Recognition item
+   and the Community Pulse heading copy. Other participation/rules copy stays as-is. */
+@media screen and (max-width: 1024px) {
+  #ucesce .steps-grid-six .step-card:last-child .step-copy,
+  #ucesce .steps-grid-six .step-card:last-child .step-copy h3,
+  #ucesce .race-workflow-quicklinks > a:last-child,
+  #ucesce .race-workflow-quicklinks > a:last-child strong,
+  #ucesce .race-workflow-quicklinks > a:last-child small {
+    text-align: center !important;
+  }
+
+  #ucesce .steps-grid-six .step-card:last-child .step-copy {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  #activity-feed .activity-feed-heading,
+  #activity-feed .activity-feed-heading > div:first-child,
+  #activity-feed .activity-feed-heading .activity-feed-eyebrow,
+  #activity-feed .activity-feed-heading h3,
+  #activity-feed .activity-feed-heading p {
+    text-align: center !important;
+  }
+
+  #activity-feed .activity-feed-heading > div:first-child {
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  #activity-feed .activity-feed-heading h3,
+  #activity-feed .activity-feed-heading p {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
