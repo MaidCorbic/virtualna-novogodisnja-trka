@@ -299,3 +299,20 @@ html.sky-effects-enabled .aurora-sky-layer {
   .aurora-ribbon,
   .aurora-star { animation: none !important; }
 }
+
+@media (max-width: 760px) {
+  /* Higher-specificity text alignment for legacy section rules; box layout stays intact. */
+  #glavni-sadrzaj > section :is(h1, h2, h3, h4, p, label, legend, figcaption, li, small, .section-kicker, .section-eyebrow) {
+    text-align: center !important;
+  }
+  #pravila .rules-group-heading {
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  #pravila .rules-group-heading > div,
+  #pravila .rules-group-heading h3,
+  #pravila .rules-group-heading p {
+    text-align: center !important;
+  }
+}
