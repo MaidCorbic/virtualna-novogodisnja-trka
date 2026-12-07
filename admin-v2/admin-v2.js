@@ -155,13 +155,22 @@ async function loadParticipants(){
   const term=$("#participant-search").value.trim(),state=$("#participant-status").value;
   if(state!=="all")q=q.eq("registration_status",state);
   if(term)q=q.or("full_name.ilike.%"+term+"%,email.ilike.%"+term+"%,participant_code.ilike.%"+term+"%");
-  try{const {data,error,count}=await q;if(error)throw error;participantRows=data||[];
+  try{
+    const {data,error,count}=await q;if(error)throw error;participantRows=data||[];
     if(!participantRows.length){empty(body,6,"Nema prijava koje odgovaraju filterima.");return;}
-    participantRows.forEach(r=>{const actions=document.createElement("div");actions.className="row-actions";
-      if(permissions["registrations.manage"]){if(r.registration_status!=="approved")actions.append(actionButton("Odobri","primary",()=>updateParticipant(r,"approved")));if(r.registration_status!=="rejected")actions.append(actionButton("Odbij","",()=>updateParticipant(r,"rejected")));if(r.registration_status!=="pending")actions.append(actionButton("Vrati na čekanje","",()=>updateParticipant(r,"pending")));}
+    participantRows.forEach(r=>{
+      const actions=document.createElement("div");actions.className="row-actions";
+      if(permissions["registrations.manage"]){
+        if(r.registration_status!=="approved")actions.append(actionButton("Odobri","primary",()=>updateParticipant(r,"approved")));
+        if(r.registration_status!=="rejected")actions.append(actionButton("Odbij","",()=>updateParticipant(r,"rejected")));
+        if(r.registration_status!=="pending")actions.append(actionButton("Vrati na čekanje","",()=>updateParticipant(r,"pending")));
+      }
       actions.append(actionButton("Detalji","",()=>openParticipantDetails(r)));
-      rowCells(body,[r.full_name,r.participant_code,r.email,fmt(r.created_at),pill(r.registration_status),actions]);});
-    $("#participants-footer").textContent="Prikazano "+participantRows.length+" od "+(count??participantRows.length)+" za
+      rowCells(body,[r.full_name,r.participant_code,r.email,fmt(r.created_at),pill(r.registration_status),actions]);
+    });
+    $("#participants-footer").textContent="Prikazano "+participantRows.length+" od "+(count??participantRows.length)+" zapisa. Paginacija slijedi.";
+  }catch(e){empty(body,6,"Greška pri učitavanju: "+e.message);}
+}
 function detailField(label,value){
   const box=document.createElement("div");box.className="participant-detail-field";
   const caption=document.createElement("small");caption.textContent=label;
@@ -189,14 +198,12 @@ async function openParticipantDetails(participant){
     const profile=document.createElement("div");profile.className="participant-detail-grid";
     const gender={female:"Žensko",male:"Muško",other:"Drugo",prefer_not_to_say:"Ne želi navesti"};
     [
-      ["Učesnički kod",data.participant_code],["E-mail",data.email],
-      ["Status prijave",statusText(data.registration_status)],["Grad",data.city],["Država",data.country],
-      ["Sportski klub",data.club_name],["Dob",data.age?data.age+" godina":null],
-      ["Spol",gender[data.gender]||data.gender],["Maloljetan učesnik",data.is_minor?"Da":"Ne"],
-      ["Ime staratelja",data.guardian_name],["E-mail staratelja",data.guardian_email],
-      ["Datum prijave",formatDateTime(data.created_at)],["Javno ime",data.public_name_consent?"Dozvoljeno":"Nije dozvoljeno"],
-      ["Diploma",data.achievement_approved?"Odobrena":"Nije odobrena"],["Datum odobrenja diplome",formatDateTime(data.achievement_approved_at)],
-      ["Verifikacijski ID",data.verification_id]
+      ["Učesnički kod",data.participant_code],["E-mail",data.email],["Status prijave",statusText(data.registration_status)],
+      ["Grad",data.city],["Država",data.country],["Sportski klub",data.club_name],
+      ["Dob",data.age?data.age+" godina":null],["Spol",gender[data.gender]||data.gender],
+      ["Maloljetan učesnik",data.is_minor?"Da":"Ne"],["Ime staratelja",data.guardian_name],
+      ["E-mail staratelja",data.guardian_email],["Datum prijave",formatDateTime(data.created_at)],
+      ["Diploma",data.achievement_approved?"Odobrena":"Nije odobrena"],["Datum odobrenja diplome",formatDateTime(data.achievement_approved_at)]
     ].forEach(([label,value])=>profile.append(detailField(label,value)));
     content.replaceChildren(profile);
     const addSection=(title,id,cls)=>{const h=document.createElement("h3");h.className="participant-detail-section-title";h.textContent=title;const host=document.createElement("div");host.id=id;host.className=cls;content.append(h,host);return host;};
@@ -205,7 +212,9 @@ async function openParticipantDetails(participant){
     const pager=document.createElement("div");pager.id="participant-activity-pagination";pager.className="message-pagination";content.append(pager);
     addSection("Historija administratorskih odluka","participant-audit-history","participant-activity-history");
     await Promise.all([loadParticipantActivityPage(),loadParticipantAudit(data.id)]);
-  }catch(e){content.replaceChildren();const errorNode=document.createElement("p");errorNode.className="empty-state";errorNode.textContent="Detalji učesnika nisu učitani: "+e.message;content.append(errorNode);}
+  }catch(e){
+    content.replaceChildren();const errorNode=document.createElement("p");errorNode.className="empty-state";errorNode.textContent="Detalji učesnika nisu učitani: "+e.message;content.append(errorNode);
+  }
 }
 async function loadParticipantActivityPage(){
   if(!detailParticipant)return;
@@ -213,7 +222,7 @@ async function loadParticipantActivityPage(){
   host.replaceChildren();const loading=document.createElement("p");loading.className="empty-state";loading.textContent="Učitavanje aktivnosti…";host.append(loading);
   try{
     const {data,error,count}=await raceSupabase.from("activity_submissions")
-      .select("id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,reviewed_at,created_at,submission_method,source_provider,source_activity_id,source_athlete_id,evidence_review_status,evidence_review_note",{count:"exact"})
+      .select("id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,created_at,submission_method,source_provider,source_activity_id,evidence_review_status,evidence_review_note",{count:"exact"})
       .eq("participant_id",detailParticipant.id).order("activity_date",{ascending:false}).order("created_at",{ascending:false})
       .range(detailActivityPage*20,detailActivityPage*20+19);
     if(error)throw error;
@@ -232,14 +241,28 @@ async function loadParticipantActivityPage(){
       const files=document.createElement("div");files.className="participant-proof-actions";
       for(const [path,label] of [[activity.proof_object_path,"Otvori dokaz"],[activity.photo_object_path,"Otvori fotografiju"]]){
         if(!path)continue;
-        const btn=actionButton(label,"",async()=>{btn.disabled=true;try{const {data,error}=await raceSupabase.storage.from("activity-proofs").createSignedUrl(path,300);if(error)throw error;if(!data?.signedUrl)throw new Error("Sigurni link nije dostupan.");window.open(data.signedUrl,"_blank","noopener,noreferrer");}catch(e){$("#participant-detail-status").textContent="Prilog nije otvoren: "+e.message;}finally{btn.disabled=false;}});
+        const btn=actionButton(label,"",async()=>{
+          btn.disabled=true;const popup=window.open("about:blank","_blank");
+          if(popup)popup.opener=null;
+          try{
+            const {data,error}=await raceSupabase.storage.from("activity-proofs").createSignedUrl(path,300);
+            if(error)throw error;if(!data?.signedUrl)throw new Error("Sigurni link nije dostupan.");
+            if(popup)popup.location.href=data.signedUrl;
+            else{const a=document.createElement("a");a.href=data.signedUrl;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Otvori privatni prilog";files.append(a);}
+          }catch(e){if(popup)popup.close();$("#participant-detail-status").textContent="Prilog nije otvoren: "+e.message;}
+          finally{btn.disabled=false;}
+        });
         files.append(btn);
       }
       if(files.childElementCount)card.append(files);host.append(card);
     }
     footer.textContent=detailActivityTotal?"Prikaz "+(detailActivityPage*20+1)+"–"+Math.min(detailActivityTotal,(detailActivityPage+1)*20)+" od "+detailActivityTotal+" aktivnosti":"";
     pager.replaceChildren();
-    if(detailActivityTotal>20){const prev=actionButton("Prethodna","",()=>{detailActivityPage=Math.max(0,detailActivityPage-1);loadParticipantActivityPage();});prev.disabled=detailActivityPage===0;const next=actionButton("Sljedeća","",()=>{detailActivityPage++;loadParticipantActivityPage();});next.disabled=(detailActivityPage+1)*20>=detailActivityTotal;pager.append(prev,document.createTextNode(" Stranica "+(detailActivityPage+1)+" "),next);}
+    if(detailActivityTotal>20){
+      const prev=actionButton("Prethodna","",()=>{detailActivityPage=Math.max(0,detailActivityPage-1);loadParticipantActivityPage();});prev.disabled=detailActivityPage===0;
+      const next=actionButton("Sljedeća","",()=>{detailActivityPage++;loadParticipantActivityPage();});next.disabled=(detailActivityPage+1)*20>=detailActivityTotal;
+      pager.append(prev,document.createTextNode(" Stranica "+(detailActivityPage+1)+" "),next);
+    }
   }catch(e){empty(host,1,"Historija aktivnosti nije učitana: "+e.message);footer.textContent="";}
 }
 async function loadParticipantAudit(participantId){
@@ -248,11 +271,15 @@ async function loadParticipantAudit(participantId){
     .eq("entity_type","participant").eq("entity_id",String(participantId)).order("created_at",{ascending:false}).limit(30);
   if(error){const p=document.createElement("p");p.className="empty-state";p.textContent="Historija odluka nije dostupna.";host.append(p);return;}
   if(!(data||[]).length){const p=document.createElement("p");p.className="empty-state";p.textContent="Nema dodatnih evidentiranih odluka.";host.append(p);return;}
-  for(const item of data){const row=document.createElement("article");row.className="participant-activity-card";const title=document.createElement("strong");title.textContent=item.summary||item.action||"Administratorska radnja";const meta=document.createElement("small");meta.textContent=formatDateTime(item.created_at)+" · "+(item.actor_email||"Administrator");row.append(title,meta);if(item.metadata&&(item.metadata.before||item.metadata.after)){const details=document.createElement("small");details.textContent="Prije: "+JSON.stringify(item.metadata.before||{})+" · Nakon: "+JSON.stringify(item.metadata.after||{});row.append(details);}host.append(row);}
+  for(const item of data){
+    const row=document.createElement("article");row.className="participant-activity-card";
+    const title=document.createElement("strong");title.textContent=item.summary||item.action||"Administratorska radnja";
+    const meta=document.createElement("small");meta.textContent=formatDateTime(item.created_at)+" · "+(item.actor_email||"Administrator");row.append(title,meta);
+    if(item.metadata&&(item.metadata.before||item.metadata.after)){const details=document.createElement("small");details.textContent="Prije: "+JSON.stringify(item.metadata.before||{})+" · Nakon: "+JSON.stringify(item.metadata.after||{});row.append(details);}
+    host.append(row);
+  }
 }
-pisa. Paginacija slijedi.";
-  }catch(e){empty(body,6,"Greška pri učitavanju: "+e.message);}
-}
+
 async function updateParticipant(participant,nextStatus){
   if(!permissions["registrations.manage"])return;
   const action=nextStatus==="approved"?"odobriti":nextStatus==="rejected"?"odbiti":"vratiti na čekanje";
