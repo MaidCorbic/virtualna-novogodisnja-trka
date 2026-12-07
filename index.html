@@ -1318,7 +1318,7 @@
   </footer>
 
 
-  <section class="race-radio" id="race-radio" aria-label="Cool FM internet radio" data-state="idle" data-playing="false">
+  <section class="race-radio" id="race-radio" aria-label="Cool FM internet radio" data-state="idle" data-playing="false" data-minimized="true">
     <audio id="race-radio-audio" preload="none" playsinline></audio>
     <div class="race-radio__card">
       <button class="race-radio__station-icon race-radio__drag-handle" type="button" aria-label="Pomjeri radio player. Prevuci ili koristi strelice." title="Prevuci da pomjeriš radio player" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight">
@@ -1414,7 +1414,15 @@
   <script src="./new-year-progress.js?v=20261129-03" defer></script>
   <script src="./new-year-countdown.js?v=20261130-01" defer></script>
   <script src="./radio-player.js?v=20261205-01" defer></script>
-  <script type="module" src="./pilot-feedback.js?v=20261205-02"></script>
+  <script type="module">
+    // Feedback dialog is non-critical; load it when the browser is idle.
+    const loadFeedback = () => import("./pilot-feedback.js?v=20261205-02").catch(() => {});
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(loadFeedback, { timeout: 2200 });
+    } else {
+      window.setTimeout(loadFeedback, 900);
+    }
+  </script>
   <script src="./share-event.js?v=20261205-02" defer></script>
   <script src="./theme-ui.js?v=20261205-02" defer></script>
   <script src="./sky-effects.js?v=20261205-01" defer></script>
@@ -1455,7 +1463,7 @@
           observer.unobserve(entry.target);
           loadJob(job);
         });
-      }, { rootMargin: "850px 0px" });
+      }, { rootMargin: "600px 0px" });
       observed.forEach((job) => {
         job.element = document.querySelector(job.selector);
         if (job.element) observer.observe(job.element);
