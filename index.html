@@ -76,7 +76,7 @@
   <noscript><link rel="stylesheet" href="./support-redesign.css?v=20261204-04"></noscript>
   <link rel="stylesheet" href="./interface-finish.css?v=20261205-19">
   <link rel="stylesheet" href="./organizer-registration-redesign.css?v=20261205-15">
-  <link rel="stylesheet" href="./visual-refinement.css?v=20261207-05">
+  <link rel="stylesheet" href="./visual-refinement.css?v=20261207-06">
   <style id="dark-registration-form-contrast">
     @media (min-width:701px) {
       html[data-theme="dark"][data-palette="dark"] #registracijski-obrazac #registration-form input:not([type="checkbox"]):not([type="radio"]),
@@ -1460,6 +1460,7 @@
   </dialog>
 
 
+  <script src="./content-protection.js?v=20261207-01" defer></script>
   <script src="./accessibility.js?v=20261205-02" defer></script>
   <script src="./mobile-menu.js?v=20261205-02" defer></script>
   <script src="./mobile-header.js?v=20261205-05" defer></script>
@@ -1519,13 +1520,13 @@
           observer.unobserve(entry.target);
           loadJob(job);
         });
-      }, { rootMargin: "600px 0px" });
+      }, { rootMargin: "850px 0px" });
       observed.forEach((job) => {
         job.element = document.querySelector(job.selector);
         if (job.element) observer.observe(job.element);
       });
     } else {
-      window.setTimeout(() => observed.forEach(loadJob), 1400);
+      window.setTimeout(() => observed.forEach(loadJob), 650);
     }
     const noticeJob = jobs.find((job) => job.idle);
     window.setTimeout(() => {
