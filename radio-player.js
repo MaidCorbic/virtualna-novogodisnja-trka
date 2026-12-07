@@ -26,7 +26,9 @@
     { name: "Antena Sarajevo", url: "https://stream.rsgmedia.ba/listen/antena_sarajevo/radio.mp3", website: "https://radio.antena.ba/" },
     { name: "Radio MIX", url: "https://stream.rsgmedia.ba/listen/radio_mix/radio.mp3", website: "https://rsgmedia.ba/" },
     { name: "Radio Džungla Doboj", url: "https://cast2.name.ba/proxy/dzungla/stream", website: "https://dzungla.net/radio-live/" },
-    { name: "Radio MIR Međugorje", url: "https://mirm.live/mir.mp3", website: "https://radio-medjugorje.com/" }
+    { name: "Radio MIR Međugorje", url: "https://mirm.live/mir.mp3", website: "https://radio-medjugorje.com/" },
+    { name: "Radio Kameleon Tuzla", url: "https://radiokameleon.radioca.st/", website: "https://radiokameleon.ba/live/" },
+    { name: "BN Radio", url: "https://stream.radiobn.net/", website: "https://radiobn.net/live/" }
   ];
   audio.preload = "none";
   audio.volume = Number(volume.value || 0.65);
