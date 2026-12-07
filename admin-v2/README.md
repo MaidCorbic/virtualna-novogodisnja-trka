@@ -9,7 +9,7 @@ Nova izolovana administrativna aplikacija za Virtualnu novogodišnju trku.
 - Učitavanje role/permission snapshot-a preko `admin_get_my_permissions()`.
 - Prikaz navigacije i sekcija prema permission scope-ovima.
 - Agregatni dashboard preko `admin_dashboard_summary()`.
-- Prikaz učesnika, aktivnosti i audit loga.
+- Evidencija učesnika sa detaljnim profilom, kontaktom/starateljem, lokacijom, klubom, statusom diplome, historijom aktivnosti (20 po stranici), privatnim dokazima preko signed URL-a i historijom administratorskih odluka.
 - Inbox podrške: server-side paginacija (25), pretraga kroz ime/e-mail/temu/sadržaj, filter statusa, puni tekst poruke i pregled metapodataka priloga.
 - Centar diploma: kandidati kroz `admin_diploma_candidates()`, izdavanje i opoziv kroz postojeće `admin_issue_certificate()` / `admin_revoke_certificate()` RPC funkcije.
 - Žalbe: server-side paginacija (20), filter statusa, detalji aktivnosti, siguran signed URL za privatni dokaz (5 minuta) i odluka moderatora uz obavezno obrazloženje za prihvatanje/odbijanje.
@@ -20,7 +20,7 @@ Nova izolovana administrativna aplikacija za Virtualnu novogodišnju trku.
 - Nema novih tabela, migracija niti service-role ključa.
 
 ## Trenutno ograničenje
-Ovo je staging/foundation build. Uloge, puni Strava/evidence pregled, email outbox i kontrolni centar još nisu preneseni. Inbox je bez privatnog priloga/signed URL pregleda i bez uređivanja internih bilješki ili dodjele agenta. Modul žalbi koristi postojeće RLS i storage pravila; potrebno je potvrditi da admin sesija ima SELECT pristup privatnom bucketu. Nema produkcijskog prebacivanja.
+Ovo je staging/foundation build. Uloge, napredni filteri i paginacija glavne tabele učesnika, puni Strava/evidence pregled, email outbox i kontrolni centar još nisu preneseni. Inbox je bez privatnog priloga/signed URL pregleda i bez uređivanja internih bilješki ili dodjele agenta. Modul žalbi koristi postojeće RLS i storage pravila; potrebno je potvrditi da admin sesija ima SELECT pristup privatnom bucketu. Nema produkcijskog prebacivanja.
 
 ## Lokalni pregled
 Otvori `admin-v2/index.html` kroz lokalni HTTP server. ES modules ne rade pouzdano na `file://`.
