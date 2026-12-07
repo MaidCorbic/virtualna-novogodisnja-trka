@@ -90,10 +90,10 @@
   if (!isReload) return;
   const saved = readSavedPosition();
   if (!saved) return;
-  restorationPending = true;
 
   const target = sections.find(section => (section.id || "__site-footer") === saved.id);
   if (!target) return;
+  restorationPending = true;
 
   let cancelled = false;
   let correctionTimer = 0;
