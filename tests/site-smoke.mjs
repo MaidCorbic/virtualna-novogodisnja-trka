@@ -477,6 +477,13 @@ async function inspect(label, contextOptions) {
         }, formSelector);
         throw new Error(`Participant form initialization failed: ${JSON.stringify(diagnostic)}; ${error.message}`);
       }
+      const formState = await page.locator(formSelector).evaluate(form => ({
+        loaded: form.dataset.eventSettingsLoaded,
+        registrationOpen: form.dataset.registrationOpen || null,
+        activityWindowOpen: form.dataset.activityWindowOpen || null
+      }));
+      assert.equal(formState.loaded, "true", label + ": participant form settings initialized");
+      if (formSelector === "#registration-form") assert.equal(formState.registrationOpen, "true", label + ": registration is open within the mocked event dates");
     }
   }
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
