@@ -1144,3 +1144,54 @@ html[data-palette="dark"] #pitanja .faq-topic .faq-item > p strong { color: #f0d
     padding-left: 0 !important;
   }
 }
+
+
+/* Explicit mobile left alignment for the Participation and Rules sections.
+   Scoped to mobile so desktop layout remains unchanged across Android and iOS. */
+@media screen and (max-width: 760px) {
+  #ucesce .section-heading.centered,
+  #pravila .section-heading.centered {
+    text-align: left !important;
+    align-items: flex-start !important;
+    justify-items: start !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  #ucesce .section-heading > *,
+  #pravila .section-heading > * {
+    text-align: left !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  #ucesce .section-heading .section-kicker,
+  #pravila .section-heading .section-kicker {
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+
+  #ucesce .steps-grid-six .step-card,
+  #ucesce .steps-grid-six .step-copy,
+  #ucesce .steps-grid-six .step-copy :is(h3, p),
+  #pravila .rules-group-heading,
+  #pravila .rules-group-heading > div,
+  #pravila .rules-group-heading :is(h3, p),
+  #pravila .rule-card,
+  #pravila .rule-card > div,
+  #pravila .rule-card :is(h3, p),
+  #pravila .fair-play,
+  #pravila .fair-play p {
+    text-align: left !important;
+  }
+
+  #pravila .rules-group-heading {
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+  }
+
+  #pravila .rule-card {
+    justify-items: start !important;
+    align-items: start !important;
+  }
+}
