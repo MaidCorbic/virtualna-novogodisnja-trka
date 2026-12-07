@@ -738,6 +738,7 @@ async function saveMessageWorkflow(item,payload,button){
  }catch(error){$("#message-detail-status").textContent="Promjene nisu sačuvane: "+error.message;}
  finally{button.disabled=false;}
 }
+async function openMessageAttachment(path,button){button.disabled=true;try{const {data,error}=await raceSupabase.storage.from("activity-proofs").createSignedUrl(path,300);if(error)throw error;if(!data?.signedUrl)throw new Error("Storage nije vratio sigurni link.");window.open(data.signedUrl,"_blank","noopener,noreferrer");}catch(error){$("#message-detail-status").textContent="Privatni prilog nije dostupan: "+error.message;}finally{button.disabled=false;}}
 async function loadMessages(){
   const body=$("#messages-body");
   if(!permissions["support.read"]){empty(body,5,"Nemaš dozvolu za pregled poruka.");return;}
@@ -774,7 +775,7 @@ function renderMessageDetail(item){
   const meta=document.createElement("p");meta.className="muted";meta.textContent=(item.name||"Posjetilac")+" · "+(item.email||"bez e-maila")+" · "+fmt(item.created_at);host.append(heading,meta);
   const kind=document.createElement("p");kind.className="soft-tag";kind.textContent=item.category==="problem"?"Prijava problema"+(item.problem_type?" · "+item.problem_type:""):"Opća poruka";host.append(kind);
   const message=document.createElement("p");message.className="message-full-text";message.textContent=item.message||"Poruka nema tekst.";host.append(message);
-  if(item.attachment_object_path){const note=document.createElement("p");note.className="helper";note.textContent="Privatni prilog je evidentiran: "+item.attachment_object_path+". Link za preuzimanje nije ponuđen jer naziv Storage bucketa i njegove administratorske politike nisu potvrđeni u repozitoriju.";host.append(note);}
+  if(item.attachment_object_path){const attachment=actionButton("Otvori privatni prilog","",()=>openMessageAttachment(item.attachment_object_path,attachment));host.append(attachment);}
   const controls=document.createElement("div");controls.className="message-controls";
   const status=document.createElement("select");status.setAttribute("aria-label","Status poruke");
   [["new","Nova"],["read","Pročitana"],["replied","Odgovoreno"],["archived","Arhivirana"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;status.append(o);});
