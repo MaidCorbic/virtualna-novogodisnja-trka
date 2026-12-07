@@ -1507,3 +1507,15 @@ picture img,
     margin-right: auto !important;
   }
 }
+
+
+/* Centre the DIGITALNO PRIZNANJE label above both award cards on phones/tablets. */
+@media only screen and (max-width: 1024px) {
+  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-copy .finisher-award-label {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
