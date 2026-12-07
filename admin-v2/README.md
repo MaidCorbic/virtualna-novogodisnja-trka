@@ -5,7 +5,8 @@ Nova izolovana administrativna aplikacija za Virtualnu novogodišnju trku.
 ## Implementirano u ovoj fazi
 - Responsive desktop/tablet/mobile shell i navigacija.
 - Login preko postojećeg Supabase Auth klijenta.
-- TOTP MFA challenge za postojeće faktore; administratorska provjera tek nakon AAL2 kada je MFA obavezan; sigurno postavljanje TOTP faktora iz sigurnosnog centra i automatska odjava nakon 12 sati neaktivnosti.
+- TOTP MFA challenge za postojeće faktore; administratorska provjera tek nakon AAL2 kada je MFA obavezan; sigurno postavljanje dodatnih TOTP faktora iz sigurnosnog centra, oporavak lozinke putem Supabase Auth i automatska odjava nakon 12 sati neaktivnosti.
+- Automatsko osvježavanje sažetka svakih 3 minute na desktopu i 5 minuta na telefonu, uz osvježavanje pri povratku u aktivni tab.
 - Učitavanje role/permission snapshot-a preko `admin_get_my_permissions()`.
 - Prikaz navigacije i sekcija prema permission scope-ovima.
 - Agregatni dashboard preko `admin_dashboard_summary()`.
