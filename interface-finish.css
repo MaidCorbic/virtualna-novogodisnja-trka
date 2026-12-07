@@ -650,6 +650,40 @@ html body .a11y-widget .a11y-social-links {
   }
   .mobile-header-social .mobile-header-instagram svg {fill:none!important}
   .mobile-header-social .mobile-header-social-dot {fill:currentColor!important;stroke:none!important}
+  .mobile-header-social .mobile-header-a11y {
+    appearance:none!important;
+    -webkit-appearance:none!important;
+    display:grid!important;
+    place-items:center!important;
+    flex:0 0 35px!important;
+    width:35px!important;
+    min-width:35px!important;
+    max-width:35px!important;
+    height:35px!important;
+    min-height:35px!important;
+    margin:0!important;
+    padding:0!important;
+    border:1px solid rgba(177,132,57,.42)!important;
+    border-radius:50%!important;
+    background:linear-gradient(145deg,#f5dfad 0%,#e7c477 100%)!important;
+    color:#102744!important;
+    box-shadow:0 3px 10px rgba(93,67,27,.14),inset 0 1px rgba(255,255,255,.72)!important;
+  }
+  .mobile-header-social .mobile-header-a11y svg {
+    display:block!important;
+    width:18px!important;
+    height:18px!important;
+    fill:none!important;
+    stroke:currentColor!important;
+    stroke-width:1.7!important;
+    stroke-linecap:round!important;
+    stroke-linejoin:round!important;
+  }
+  .mobile-header-social .mobile-header-a11y:focus-visible {
+    outline:3px solid #315f83!important;
+    outline-offset:3px!important;
+  }
+  .mobile-header-social .mobile-header-a11y:active {transform:scale(.96)!important}
   .mobile-header-social .mobile-header-social-link:focus-visible {
     outline:3px solid #315f83!important;
     outline-offset:3px!important;
@@ -678,7 +712,8 @@ html body .a11y-widget .a11y-social-links {
   .site-header .brand-copy strong {font-size:12px!important}
   .site-header .brand-copy small {font-size:6.5px!important}
   .mobile-header-social {gap:4px!important}
-  .mobile-header-social .mobile-header-social-link {
+  .mobile-header-social .mobile-header-social-link,
+  .mobile-header-social .mobile-header-a11y {
     flex-basis:32px!important;
     width:32px!important;
     min-width:32px!important;
@@ -686,7 +721,8 @@ html body .a11y-widget .a11y-social-links {
     height:32px!important;
     min-height:32px!important;
   }
-  .mobile-header-social .mobile-header-social-link svg {width:17px!important;height:17px!important}
+  .mobile-header-social .mobile-header-social-link svg,
+  .mobile-header-social .mobile-header-a11y svg {width:17px!important;height:17px!important}
   .site-header .menu-toggle {
     flex-basis:44px!important;
     width:44px!important;
@@ -697,7 +733,8 @@ html body .a11y-widget .a11y-social-links {
 }
 @media(prefers-reduced-motion:reduce) {
   .site-header {transition:none!important}
-  .mobile-header-social .mobile-header-social-link {transition:none!important}
+  .mobile-header-social .mobile-header-social-link,
+  .mobile-header-social .mobile-header-a11y {transition:none!important}
 }
 
 /* Restore the same four-column public leaderboard table used on desktop.
