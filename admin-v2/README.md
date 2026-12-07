@@ -9,12 +9,14 @@ Nova izolovana administrativna aplikacija za Virtualnu novogodišnju trku.
 - Učitavanje role/permission snapshot-a preko `admin_get_my_permissions()`.
 - Prikaz navigacije i sekcija prema permission scope-ovima.
 - Agregatni dashboard preko `admin_dashboard_summary()`.
-- Osnovni read-only prikaz učesnika, aktivnosti, poruka i audit loga.
+- Prikaz učesnika, aktivnosti, poruka i audit loga.
+- Statusne odluke nad prijavama, uz permission gate i audit zapis.
+- Moderacija aktivnosti preko postojećeg `admin_bulk_update_activities()` RPC-a; odbijanje zahtijeva obrazloženje.
 - Ograničeni upiti: liste koriste male stranice umjesto neograničenog učitavanja.
 - Nema novih tabela, migracija niti service-role ključa.
 
 ## Trenutno ograničenje
-Ovo je staging/foundation build. Statusne odluke za registracije, moderacija aktivnosti, inbox obrada, diplome, uloge, Strava/evidence detalji, žalbe, email outbox i kontrolni centar još nisu preneseni. Nema produkcijskog prebacivanja.
+Ovo je staging/foundation build. Inbox obrada, diplome, uloge, Strava/evidence detalji, žalbe, email outbox i puni kontrolni centar još nisu preneseni. Nema produkcijskog prebacivanja.
 
 ## Lokalni pregled
 Otvori `admin-v2/index.html` kroz lokalni HTTP server. ES modules ne rade pouzdano na `file://`.
