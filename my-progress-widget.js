@@ -230,5 +230,5 @@ import { raceSupabase } from "./supabase-client.js";
   window.addEventListener("resize", () => { if (normalizedPosition) requestAnimationFrame(restorePosition); }, { passive: true });
 
   render(null);
-  refresh();
+  // Load participant data only after the visitor opens the widget.
 })();
