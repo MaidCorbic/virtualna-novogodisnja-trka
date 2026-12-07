@@ -818,3 +818,19 @@ html.sky-effects-enabled .aurora-sky-layer {
   .my-progress-widget { width: min(264px, calc(100vw - 16px)); }
   .my-progress-widget__drag { width: 36px; height: 36px; flex-basis: 36px; }
 }
+
+
+/* Prevent native image drag and long-press callouts on protected visual media. */
+img,
+picture img,
+.hero,
+.hero img,
+.hero picture {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+.hero img,
+.hero picture {
+  -webkit-user-select: none;
+  user-select: none;
+}
