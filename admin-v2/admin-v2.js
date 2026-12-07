@@ -39,6 +39,7 @@ function activateView(name){
   if(name==="roles")loadRoleCenter();
   if(name==="security")loadSecurityCenter();
   if(name==="community")loadCommunityCenter();
+  if(name==="operations"&&permissions.is_super_admin)loadEventControlSettings();
   if(name==="audit")loadAudit();
 }
 document.querySelectorAll(".nav-item[data-view]").forEach(b=>b.addEventListener("click",()=>activateView(b.dataset.view)));
@@ -442,6 +443,61 @@ async function rpcSummary(){
   if(error)throw error;return data||{};
 }
 function pick(obj,keys){for(const key of keys){const v=obj?.[key];if(v!==undefined&&v!==null)return v;}return 0;}
+async function loadAdvancedAnalytics(){
+ const top=$("#analytics-top-finishers"),countries=$("#analytics-countries");if(!top||!countries)return;
+ if(!permissions["analytics.read"]){empty(top,4,"Nemaš dozvolu za analitiku.");empty(countries,3,"Nemaš dozvolu za analitiku.");return;}
+ try{
+  const {data,error}=await raceSupabase.rpc("admin_advanced_analytics");if(error)throw error;
+  const result=data||{};top.replaceChildren();countries.replaceChildren();
+  for(const item of result.top_finishers||[])rowCells(top,[item.full_name||"Učesnik",item.participant_code||"—",Number(item.approved_km||0).toLocaleString("bs-BA",{maximumFractionDigits:2})+" km",Number(item.activity_count||0)]);
+  if(!top.children.length)empty(top,4,"Nema podataka o finisherima.");
+  for(const item of result.countries||[])rowCells(countries,[item.country||"Nepoznato",Number(item.participants||0),Number(item.approved_km||0).toLocaleString("bs-BA",{maximumFractionDigits:2})+" km"]);
+  if(!countries.children.length)empty(countries,3,"Nema podataka po državama.");
+ }catch(error){empty(top,4,"Napredna analitika nije dostupna: "+error.message);empty(countries,3,"Napredna analitika nije dostupna.");}
+}
+let loadedEventSettings=null;
+async function loadEventControlSettings(){
+ const panel=$("#event-controls-panel");if(!panel)return;
+ if(!permissions.is_super_admin){panel.hidden=true;return;}panel.hidden=false;
+ $("#event-controls-status").textContent="Učitavanje centralnih postavki…";
+ try{
+  const {data,error}=await raceSupabase.rpc("admin_get_event_control_settings");if(error)throw error;
+  loadedEventSettings=data||{};
+  $("#event-name").value=loadedEventSettings.event_name||"";
+  $("#event-start").value=String(loadedEventSettings.event_start_date||"").slice(0,10);
+  $("#event-end").value=String(loadedEventSettings.event_end_date||"").slice(0,10);
+  $("#registration-start").value=String(loadedEventSettings.registration_start_date||"").slice(0,10);
+  $("#registration-end").value=String(loadedEventSettings.registration_end_date||"").slice(0,10);
+  $("#event-min-distance").value=loadedEventSettings.min_distance_km??4;
+  $("#event-maintenance-mode").checked=Boolean(loadedEventSettings.maintenance_mode);
+  $("#event-maintenance-message").value=loadedEventSettings.maintenance_message||"";
+  $("#event-controls-status").textContent="Postavke su učitane. Posljednje ažuriranje: "+fmt(loadedEventSettings.updated_at||new Date().toISOString())+".";
+ }catch(error){$("#event-controls-status").textContent="Postavke nisu učitane: "+error.message;}
+}
+async function saveEventControlSettings(event){
+ event.preventDefault();if(!permissions.is_super_admin)return;
+ const payload={
+  p_event_name:$("#event-name").value.trim(),
+  p_event_start_date:$("#event-start").value,
+  p_event_end_date:$("#event-end").value,
+  p_registration_start_date:$("#registration-start").value,
+  p_registration_end_date:$("#registration-end").value,
+  p_min_distance_km:Number($("#event-min-distance").value),
+  p_maintenance_mode:$("#event-maintenance-mode").checked,
+  p_maintenance_message:$("#event-maintenance-message").value.trim()
+ };
+ if(!payload.p_event_name||!payload.p_event_start_date||!payload.p_event_end_date||!payload.p_registration_start_date||!payload.p_registration_end_date||payload.p_event_start_date>payload.p_event_end_date||payload.p_registration_start_date>payload.p_registration_end_date||!Number.isFinite(payload.p_min_distance_km)||payload.p_min_distance_km<=0||payload.p_min_distance_km>1000||payload.p_maintenance_message.length<5||payload.p_maintenance_message.length>300){$("#event-controls-status").textContent="Provjeri naziv, datume, minimalnu distancu i poruku održavanja.";return;}
+ const changedMaintenance=Boolean(loadedEventSettings?.maintenance_mode)!==payload.p_maintenance_mode;
+ const changedDates=loadedEventSettings&&(loadedEventSettings.event_start_date!==payload.p_event_start_date||loadedEventSettings.event_end_date!==payload.p_event_end_date||loadedEventSettings.registration_start_date!==payload.p_registration_start_date||loadedEventSettings.registration_end_date!==payload.p_registration_end_date);
+ if(!window.confirm("Sačuvati centralne postavke? Promjene datuma i režima održavanja odmah utiču na javne prijave i slanje aktivnosti."))return;
+ const button=$("#event-controls-save");button.disabled=true;
+ try{
+  const {data,error}=await raceSupabase.rpc("admin_update_event_control_settings",payload);if(error)throw error;
+  await audit("event_controls_updated","event_settings","main","Ažurirane centralne postavke događaja",{maintenance_mode:payload.p_maintenance_mode,dates_changed:Boolean(changedDates),maintenance_changed:changedMaintenance,min_distance_km:payload.p_min_distance_km});
+  loadedEventSettings=data||{};$("#event-controls-status").textContent="Postavke su sačuvane. Serverska pravila odmah primjenjuju nove rokove i režim održavanja.";await loadEventControlSettings();
+ }catch(error){$("#event-controls-status").textContent="Postavke nisu sačuvane: "+error.message;}
+ finally{button.disabled=false;}
+}
 async function loadOverview(){
   if(!permissions.is_super_admin&&!permissions["analytics.read"]){$("#analytics-detail").textContent="Nemaš dozvolu za analitiku.";return;}
   try{
@@ -459,6 +515,7 @@ async function loadOverview(){
     $("#analytics-km").textContent=$("#metric-km").textContent;
     $("#analytics-activities").textContent=Number(pick(s,["total_activities","activities_total","activity_count"])).toLocaleString("bs-BA");
     $("#analytics-detail").textContent="Statistika je učitana iz admin_dashboard_summary RPC funkcije.";
+    loadAdvancedAnalytics();
     const items=[["Prijave na čekanju",pick(s,["participants_pending"])],["Aktivnosti za pregled",pending],["Nove kontakt-poruke",pick(s,["contact_new"])]];
     $("#queue-list").replaceChildren(...items.map(([label,value])=>{const div=document.createElement("div");div.className="queue-row";const span=document.createElement("span"),strong=document.createElement("strong");span.textContent=label;strong.textContent=Number(value).toLocaleString("bs-BA");div.append(span,strong);return div;}));
     $("#message-badge").textContent=String(items[2][1]);
@@ -1004,6 +1061,9 @@ $("#role-form").addEventListener("submit",saveAdminRole);
 $("#roles-refresh").addEventListener("click",loadRoleCenter);
 $("#security-refresh").addEventListener("click",loadSecurityCenter);
 $("#community-refresh").addEventListener("click",loadCommunityCenter);
+$("#advanced-analytics-refresh").addEventListener("click",loadAdvancedAnalytics);
+$("#event-controls-form").addEventListener("submit",saveEventControlSettings);
+$("#event-controls-refresh").addEventListener("click",loadEventControlSettings);
 $("#community-goal-form").addEventListener("submit",saveCommunityGoal);
 $("#challenge-form").addEventListener("submit",saveCommunityChallenge);
 $("#challenge-reset").addEventListener("click",resetChallengeForm);
