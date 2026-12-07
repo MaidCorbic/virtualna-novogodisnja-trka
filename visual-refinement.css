@@ -834,3 +834,201 @@ picture img,
   -webkit-user-select: none;
   user-select: none;
 }
+
+
+/* Mobile alignment pass: centre the journey, date timeline and activity names. */
+@media (max-width: 760px) {
+  #ucesce > .wrap,
+  #rokovi.dates-section {
+    width: min(calc(100% - 28px), 620px) !important;
+    max-width: 620px !important;
+    margin-inline: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  #ucesce .steps-grid.steps-grid-six {
+    width: 100% !important;
+    justify-items: center !important;
+  }
+  #ucesce .steps-grid-six .step-card {
+    width: 100% !important;
+    max-width: 560px !important;
+    min-width: 0 !important;
+    margin-inline: auto !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 48px 18px 20px !important;
+    text-align: center !important;
+  }
+  #ucesce .steps-grid-six .step-copy {
+    width: 100% !important;
+    max-width: 460px !important;
+    margin-inline: auto !important;
+    text-align: center !important;
+  }
+  #ucesce .steps-grid-six .step-copy h3,
+  #ucesce .steps-grid-six .step-copy p {
+    max-width: 100% !important;
+    margin-inline: auto !important;
+    text-align: center !important;
+    text-wrap: balance;
+  }
+  #ucesce .steps-grid-six .step-number {
+    top: 11px !important;
+    right: 12px !important;
+  }
+
+  #ucesce .race-workflow-quicklinks {
+    width: 100% !important;
+    max-width: 560px !important;
+    margin-inline: auto !important;
+    justify-items: center !important;
+  }
+  #ucesce .race-workflow-quicklinks a {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+    justify-items: center !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    grid-template-rows: auto auto auto !important;
+    gap: 5px !important;
+  }
+  #ucesce .race-workflow-quicklinks a > span {
+    grid-row: auto !important;
+    margin-inline: auto !important;
+  }
+  #ucesce .race-workflow-quicklinks strong,
+  #ucesce .race-workflow-quicklinks small {
+    text-align: center !important;
+  }
+
+  #rokovi .dates-intro,
+  #rokovi .date-timeline {
+    width: 100% !important;
+    max-width: 560px !important;
+    margin-inline: auto !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+  }
+  #rokovi .dates-intro > * {
+    margin-inline: auto !important;
+    text-align: center !important;
+  }
+  #rokovi .dates-stats {
+    justify-items: center !important;
+    width: 100% !important;
+    margin-inline: auto !important;
+  }
+  #rokovi .dates-minimum {
+    width: 100% !important;
+    max-width: 320px !important;
+    margin-inline: auto !important;
+    text-align: center !important;
+    justify-items: center !important;
+  }
+  #rokovi .date-timeline {
+    display: grid !important;
+    justify-items: center !important;
+    gap: 12px !important;
+  }
+  #rokovi .date-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: 560px !important;
+    min-width: 0 !important;
+    margin-inline: auto !important;
+    padding: 18px 16px !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+  }
+  #rokovi .date-row > div:last-child {
+    width: 100% !important;
+    min-width: 0 !important;
+    text-align: center !important;
+  }
+  #rokovi .date-marker {
+    margin: 0 auto 10px !important;
+  }
+  #rokovi .date-row .date-type,
+  #rokovi .date-row .date-path-chip,
+  #rokovi .date-row h3,
+  #rokovi .date-row p {
+    display: block !important;
+    width: 100% !important;
+    max-width: 48ch !important;
+    margin-inline: auto !important;
+    text-align: center !important;
+    overflow-wrap: anywhere !important;
+  }
+  #rokovi .date-explainer {
+    width: 100% !important;
+    max-width: 560px !important;
+    margin-inline: auto !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+  }
+
+  #aktivnosti .activity-grid-premium {
+    justify-items: center !important;
+  }
+  #aktivnosti .activity-tile-premium {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+  }
+  #aktivnosti .activity-tile-premium strong {
+    width: 100% !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+    text-wrap: balance;
+  }
+  #aktivnosti .activity-tile-premium small { display: none !important; }
+  #aktivnosti .activity-tile-premium:last-child {
+    grid-column: auto !important;
+    width: 100% !important;
+    justify-self: stretch !important;
+  }
+}
+
+@media (max-width: 390px) {
+  #ucesce > .wrap,
+  #rokovi.dates-section {
+    width: calc(100% - 24px) !important;
+  }
+  #ucesce .steps-grid-six .step-card {
+    min-height: 0 !important;
+    padding: 48px 14px 18px !important;
+  }
+  #ucesce .steps-grid-six .step-copy h3 { font-size: 15px !important; }
+  #ucesce .steps-grid-six .step-copy p { font-size: 12px !important; }
+  #ucesce .race-workflow-quicklinks {
+    grid-template-columns: minmax(0,1fr) !important;
+    max-width: 340px !important;
+  }
+  #ucesce .race-workflow-quicklinks a {
+    min-height: 0 !important;
+    padding: 12px !important;
+  }
+  #rokovi .date-row { padding: 16px 12px !important; }
+  #rokovi .date-row h3 { font-size: clamp(17px, 5vw, 21px) !important; }
+  #aktivnosti .activity-grid-premium {
+    grid-template-columns: minmax(0,1fr) !important;
+    grid-auto-rows: auto !important;
+    max-width: 340px !important;
+    margin-inline: auto !important;
+  }
+  #aktivnosti .activity-tile-premium {
+    min-height: 94px !important;
+    padding: 42px 16px 16px !important;
+  }
+}
