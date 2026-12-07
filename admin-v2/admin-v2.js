@@ -732,7 +732,7 @@ async function saveMessageWorkflow(item,payload,button){
  const before={status:item.status||"new",priority:item.priority||"normal",assigned_to:item.assigned_to||null,internal_note:item.internal_note||null};
  try{
   const {error}=await raceSupabase.from("contact_messages").update({...payload,updated_at:new Date().toISOString()}).eq("id",item.id);if(error)throw error;
-  await audit("message_workflow_updated","message",item.id,"Ažuriran status, prioritet, zaduženje ili interna bilješka",{before,after:payload});
+  await audit("message_workflow_updated","message",item.id,"Ažuriran status, prioritet, zaduženje ili interna bilješka",{before:{status:before.status,priority:before.priority,assigned_to:before.assigned_to,internal_note_present:Boolean(before.internal_note)},after:{status:payload.status,priority:payload.priority,assigned_to:payload.assigned_to,internal_note_present:Boolean(payload.internal_note),internal_note_length:payload.internal_note?.length||0}});
   Object.assign(item,payload);await loadMessages();renderMessageDetail(item);
   $("#message-detail-status").textContent="Promjene su sačuvane.";
  }catch(error){$("#message-detail-status").textContent="Promjene nisu sačuvane: "+error.message;}
@@ -785,6 +785,7 @@ function renderMessageDetail(item){
   const assigned=document.createElement("select");assigned.setAttribute("aria-label","Zaduženi administrator");
   const unassigned=document.createElement("option");unassigned.value="";unassigned.textContent="Nije dodijeljeno";assigned.append(unassigned);
   for(const agent of assignableSupportUsers){const option=document.createElement("option");option.value=agent.user_id;option.textContent=agent.email||agent.user_id;assigned.append(option);}
+  if(item.assigned_to&&!assignableSupportUsers.some(agent=>agent.user_id===item.assigned_to)){const existing=document.createElement("option");existing.value=item.assigned_to;existing.textContent="Trenutno zaduženi administrator";assigned.append(existing);}
   assigned.value=item.assigned_to||"";assigned.disabled=!permissions["support.manage"];
   const internalNote=document.createElement("textarea");internalNote.rows=3;internalNote.maxLength=2000;internalNote.placeholder="Interna bilješka (vidljiva samo administratorima)…";internalNote.value=item.internal_note||"";internalNote.disabled=!permissions["support.manage"];
   const save=actionButton("Sačuvaj promjene","primary",async()=>saveMessageWorkflow(item,{status:status.value,priority:priority.value,assigned_to:assigned.value||null,internal_note:internalNote.value.trim()||null},save));
