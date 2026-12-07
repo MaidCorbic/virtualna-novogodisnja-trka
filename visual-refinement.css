@@ -1244,3 +1244,66 @@ picture img,
     width: calc(100% - 24px) !important;
   }
 }
+
+/* Final narrow-phone centring guard.
+   Several legacy sections use grid/flex children with stretch or zero margins;
+   centre the actual section containers and card surfaces, not only their text. */
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  #glavni-sadrzaj > section:not(.hero) > .wrap,
+  #glavni-sadrzaj > section:not(.hero).wrap {
+    display: flow-root;
+    width: calc(100% - 32px) !important;
+    max-width: 1160px !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    justify-self: center !important;
+    box-sizing: border-box !important;
+  }
+
+  #glavni-sadrzaj > section:not(.hero) :is(
+    .section-heading, .leaderboard-heading, .community-intro,
+    .steps-grid-six, .activity-grid-premium, .rules-groups,
+    .awards-grid, .event-results-grid, .community-challenge-grid,
+    .event-calendar-grid, .participant-quick-nav
+  ) {
+    min-width: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    justify-self: center !important;
+    box-sizing: border-box !important;
+  }
+
+  #glavni-sadrzaj > section:not(.hero) :is(
+    .step-card, .activity-tile-premium, .date-row,
+    .public-community-card, .finisher-wall-card, .event-result-card,
+    .faq-item, .rules-group, .award-card, .registration-card,
+    .participant-panel, .activity-submit-form, .contact-form-card,
+    .medal-action-card, .community-challenge-card
+  ) {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    justify-self: center !important;
+    box-sizing: border-box !important;
+  }
+
+  #glavni-sadrzaj > section:not(.hero) :is(
+    .section-heading, .leaderboard-heading, .steps-grid-six,
+    .activity-grid-premium, .rules-groups, .awards-grid,
+    .event-results-grid, .community-challenge-grid,
+    .event-calendar-grid, .participant-quick-nav
+  ) > * {
+    min-width: 0 !important;
+    justify-self: center !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media (max-width: 390px) {
+  #glavni-sadrzaj > section:not(.hero) > .wrap,
+  #glavni-sadrzaj > section:not(.hero).wrap {
+    width: calc(100% - 24px) !important;
+  }
+}
