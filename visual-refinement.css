@@ -1519,3 +1519,32 @@ picture img,
     margin-right: auto !important;
   }
 }
+
+
+/* Left-align numbered instruction copy in both activity guidance sections.
+   Keep the 01–04 / 01–03 number badges in their existing left-hand position. */
+@media only screen and (max-width: 1024px) {
+  html body #glavni-sadrzaj .activity-review-guide .activity-review-steps > article,
+  html body #glavni-sadrzaj .activity-submit-card .activity-proof-guide .activity-proof-points > article {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+
+  html body #glavni-sadrzaj .activity-review-guide .activity-review-steps > article > div,
+  html body #glavni-sadrzaj .activity-submit-card .activity-proof-guide .activity-proof-points > article > div {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    text-align: left !important;
+  }
+
+  html body #glavni-sadrzaj .activity-review-guide .activity-review-steps > article > div :is(strong, p),
+  html body #glavni-sadrzaj .activity-submit-card .activity-proof-guide .activity-proof-points > article > div :is(strong, p) {
+    display: block !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    text-align: left !important;
+  }
+}
