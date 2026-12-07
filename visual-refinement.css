@@ -770,3 +770,11 @@ html.sky-effects-enabled .aurora-sky-layer {
 @media (prefers-reduced-motion: reduce) {
   .my-progress-widget__track span { transition: none; }
 }
+
+
+.my-progress-widget.is-user-positioned {
+  left: var(--my-progress-left) !important;
+  top: var(--my-progress-top) !important;
+  right: auto !important;
+  bottom: auto !important;
+}
