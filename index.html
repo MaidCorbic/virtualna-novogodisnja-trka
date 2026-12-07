@@ -53,12 +53,12 @@
   <noscript><link rel="stylesheet" href="./community-achievements.css?v=20261204-16"></noscript>
   <link rel="preload" as="style" href="./public-community.css?v=20261205-04" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./public-community.css?v=20261205-04"></noscript>
-  <link rel="preload" as="style" href="./accessibility.css?v=20261204-18" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="./accessibility.css?v=20261207-01" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./accessibility.css?v=20261204-18"></noscript>
   
   <link rel="stylesheet" href="./desktop-layout.css?v=20261205-31">
   <link rel="stylesheet" href="./homepage-enhancements.css?v=20261204-23">
-  <link rel="stylesheet" href="./site-polish.css?v=20261205-33">
+  <link rel="stylesheet" href="./site-polish.css?v=20261207-02">
   <link rel="preload" as="style" href="./awards-podiums.css?v=20261204-16" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./awards-podiums.css?v=20261204-16"></noscript>
   <link rel="stylesheet" href="./mobile-layout.css?v=20261205-36">
@@ -231,6 +231,9 @@
           <div class="nav-tools" aria-label="Postavke prikaza">
             <button class="snow-toggle" type="button" id="snow-toggle" aria-label="Isključi snijeg" aria-pressed="true"><span class="snow-toggle-icon nav-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2v20M4.8 6.4l14.4 11.2M4.8 17.6 19.2 6.4M9 4.5 12 2l3 2.5M9 19.5 12 22l3-2.5M3.7 9.5l1.1-3.1 3.2.3M16 17.3l3.2.3 1.1-3.1M3.7 14.5l1.1 3.1 3.2-.3M16 6.7l3.2-.3 1.1 3.1"/></svg></span><span id="snow-toggle-label">Snijeg: uključen</span></button>
             <button class="sky-toggle" type="button" id="sky-toggle" aria-label="Uključi auroru i zvijezde" aria-pressed="false"><span class="sky-toggle-icon nav-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 15.5c2.4-2.8 5.2-2.8 7.6 0s5.2 2.8 7.6 0 3.4-2.5 4.8-1.4M2.5 20c2.4-1.8 5.2-1.8 7.6 0s5.2 1.8 7.6 0 3.4-1.8 4.8-.9M12 2.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg></span><span id="sky-toggle-label">Aurora: isključena</span></button>
+            <button class="nav-a11y-desktop" id="nav-a11y-open-desktop" type="button" aria-label="Otvori postavke pristupačnosti" title="Postavke pristupačnosti">
+              <span class="nav-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 16 12 7l4 9M9.5 13h5"/></svg></span>
+            </button>
 
             <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Uključi tamnu temu" aria-pressed="false"><span class="theme-icon nav-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></span><span class="theme-label" id="theme-toggle-label">Tamna tema</span></button>
             <button class="nav-share-event" type="button" id="nav-share-event" aria-label="Podijeli praznični izazov">
@@ -1323,7 +1326,7 @@
     <audio id="race-radio-audio" preload="none" playsinline></audio>
     <div class="race-radio__card">
       <button class="race-radio__station-icon race-radio__drag-handle" type="button" aria-label="Pomjeri radio player. Prevuci ili koristi strelice." title="Prevuci da pomjeriš radio player" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V9m-4 10h8M9 9l3-6 3 6M5.2 12.5a9.5 9.5 0 0 0 0 7M18.8 12.5a9.5 9.5 0 0 1 0 7M2.5 9a13 13 0 0 0 0 11M21.5 9a13 13 0 0 1 0 11"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.5 5.5a9.2 9.2 0 0 0 0 13M18.5 5.5a9.2 9.2 0 0 1 0 13"/></svg>
       </button>
       <span class="race-radio__copy">
         <span class="race-radio__eyebrow">COOL FM · RADIO UŽIVO</span>
@@ -1464,7 +1467,7 @@
 
 
   <script src="./content-protection.js?v=20261207-01" defer></script>
-  <script src="./accessibility.js?v=20261205-02" defer></script>
+  <script src="./accessibility.js?v=20261207-01" defer></script>
   <script src="./mobile-menu.js?v=20261205-02" defer></script>
   <script src="./mobile-header.js?v=20261205-05" defer></script>
   <script type="module" src="./script.js?v=20261205-05"></script>
@@ -1539,7 +1542,7 @@
     }, 900);
   </script>
   <script src="./homepage-motion.js?v=20261202-01" defer></script>
-  <script src="./mobile-section-restore.js?v=20261205-02" defer></script>
+  <script src="./mobile-section-restore.js?v=20261207-01" defer></script>
   <script src="./section-transitions.js?v=20261207-02" defer></script>
   <script type="module" src="./my-progress-widget.js?v=20261207-03"></script>
 </body>
