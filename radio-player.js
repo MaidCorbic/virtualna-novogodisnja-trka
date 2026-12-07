@@ -3,6 +3,9 @@
   const root = document.getElementById("race-radio");
   if (!root) return;
   const audio = root.querySelector("#race-radio-audio");
+  const stationSelect = root.querySelector("#race-radio-station");
+  const previousStationButton = root.querySelector("#race-radio-previous");
+  const nextStationButton = root.querySelector("#race-radio-next");
   const dragHandle = root.querySelector(".race-radio__drag-handle");
   const playButton = root.querySelector("#race-radio-play");
   const expandButton = root.querySelector("#race-radio-expand");
@@ -14,10 +17,14 @@
   const volumeLabel = root.querySelector("#race-radio-volume-label");
   const eyebrow = root.querySelector(".race-radio__eyebrow");
   const externalLink = root.querySelector(".race-radio__external-link");
-  if (!audio || !dragHandle || !playButton || !expandButton || !minimizeButton || !restoreButton || !details || !status || !volume || !volumeLabel || !eyebrow || !externalLink) return;
+  if (!audio || !dragHandle || !playButton || !expandButton || !minimizeButton || !restoreButton || !details || !status || !volume || !volumeLabel || !eyebrow || !externalLink || !stationSelect || !previousStationButton || !nextStationButton) return;
 
-  // Official COOL FM MP3 stream. Requested only after an explicit user action.
-  const STREAM_URL = "https://live.coolradio.rs/cool128";
+  // Public station streams. Audio is requested only after an explicit user action.
+  const STATIONS = [
+    { name: "COOL FM", url: "https://live.coolradio.rs/cool128", website: "https://coolradio.rs/player/" },
+    { name: "Radio Sarajevo", url: "https://443-1.autopo.st/45?type=http", website: "https://radiosarajevo.ba/" },
+    { name: "Antena Sarajevo", url: "https://stream.rsgmedia.ba/listen/antena_sarajevo/radio.mp3", website: "https://radio.antena.ba/" }
+  ];
   audio.preload = "none";
   audio.volume = Number(volume.value || 0.65);
 
@@ -27,6 +34,7 @@
     de: { title:"COOL FM · LIVE-RADIO", idle:"Bereit zum Anhören", connecting:"Verbindung wird hergestellt…", live:"Live-Übertragung", paused:"Wiedergabe pausiert", error:"Radio ist derzeit nicht verfügbar", play:"Radio abspielen", pause:"Radio pausieren", expand:"Radiosteuerung öffnen", collapse:"Radiosteuerung schließen", minimize:"Radio minimieren", restore:"Radio-Player wiederherstellen", volume:"Lautstärke", open:"Cool-FM-Player öffnen" }
   };
   let state = "idle";
+  let currentStationIndex = 0;
 
   function language() {
     const selected = document.getElementById("language-select")?.value || "";
@@ -50,11 +58,18 @@
     expandButton.setAttribute("title", details.hidden ? copy.expand : copy.collapse);
     volumeLabel.textContent = copy.volume;
     eyebrow.textContent = copy.title;
+    const station = STATIONS[currentStationIndex];
+    eyebrow.textContent = station.name + (language() === "en" ? " · LIVE RADIO" : language() === "de" ? " · LIVE-RADIO" : " · RADIO UŽIVO");
+    stationSelect.value = String(currentStationIndex);
     externalLink.textContent = copy.open;
+    externalLink.href = station.website;
+    previousStationButton.setAttribute("aria-label", language() === "en" ? "Previous station" : language() === "de" ? "Vorheriger Sender" : "Prethodna stanica");
+    nextStationButton.setAttribute("aria-label", language() === "en" ? "Next station" : language() === "de" ? "Nächster Sender" : "Sljedeća stanica");
   }
   async function startPlayback() {
-    if (!audio.src) {
-      audio.src = STREAM_URL;
+    const streamUrl = STATIONS[currentStationIndex].url;
+    if (audio.src !== streamUrl) {
+      audio.src = streamUrl;
       audio.load();
     }
     state = "connecting";
@@ -73,10 +88,26 @@
     render();
   }
 
+  function selectStation(index) {
+    const nextIndex = (index + STATIONS.length) % STATIONS.length;
+    if (nextIndex === currentStationIndex) return;
+    const shouldResume = state === "live" || state === "connecting";
+    audio.pause();
+    currentStationIndex = nextIndex;
+    audio.src = STATIONS[currentStationIndex].url;
+    audio.load();
+    state = "idle";
+    render();
+    if (shouldResume) startPlayback();
+  }
+
   playButton.addEventListener("click", () => {
     if (!audio.paused) pausePlayback();
     else startPlayback();
   });
+  stationSelect.addEventListener("change", () => selectStation(Number(stationSelect.value)));
+  previousStationButton.addEventListener("click", () => selectStation(currentStationIndex - 1));
+  nextStationButton.addEventListener("click", () => selectStation(currentStationIndex + 1));
   expandButton.addEventListener("click", () => {
     details.hidden = !details.hidden;
     render();
