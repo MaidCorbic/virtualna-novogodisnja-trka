@@ -24,8 +24,8 @@ Nova izolovana administrativna aplikacija za Virtualnu novogodišnju trku.
 - Ograničeni upiti: liste koriste male stranice umjesto neograničenog učitavanja.
 - Nema novih tabela, migracija niti service-role ključa.
 
-## Trenutno ograničenje
-Ovo je staging/foundation build. Puni Strava/evidence pregled, email outbox i kontrolni centar još nisu preneseni. Inbox je bez privatnog priloga/signed URL pregleda i bez uređivanja internih bilješki ili dodjele agenta. Modul žalbi koristi postojeće RLS i storage pravila; potrebno je potvrditi da admin sesija ima SELECT pristup privatnom bucketu. Nema produkcijskog prebacivanja.
+## Trenutna ograničenja
+Ovo je staging/foundation build. Strava integracija je trenutno isključena u backendu, pa nije predstavljena kao aktivan kanal za slanje aktivnosti. Nije izvršen end-to-end test u browseru sa stvarnim administratorskim računima, live Supabase podacima, privatnim Storage objektima i email workerom. Potrebni su staging testovi za svaki role scope i svaku mutaciju. Stari admin ostaje dostupan dok se novi ne provjeri i odobri.
 
 ## Lokalni pregled
 Otvori `admin-v2/index.html` kroz lokalni HTTP server. ES modules ne rade pouzdano na `file://`.
