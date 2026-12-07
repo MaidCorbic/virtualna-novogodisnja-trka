@@ -316,10 +316,9 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
   };
   let snowEnabled = false;
   try {
-    const mobileDefaultApplied = localStorage.getItem("race-snow-mobile-default-v3") === "yes";
-    if (mobileSnowQuery.matches && !mobileDefaultApplied) {
+    if (mobileSnowQuery.matches) {
+      // Mobile starts clean after every page load; the visitor can still enable snow manually.
       localStorage.setItem("race-snow", "off");
-      localStorage.setItem("race-snow-mobile-default-v3", "yes");
       snowEnabled = false;
     } else {
       const savedSnow = localStorage.getItem("race-snow");
