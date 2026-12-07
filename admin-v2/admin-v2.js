@@ -5,6 +5,7 @@ const loginScreen=$("#login-screen"), loginForm=$("#login-form"), loginMessage=$
 const statusText = value => value==="approved"?"Odobreno":value==="rejected"?"Odbijeno":value==="pending"?"Na čekanju":value||"—";
 const fmt = value => value ? new Date(value).toLocaleDateString("bs-BA",{day:"2-digit",month:"short",year:"numeric"}) : "—";
 let participantRows=[],activityRows=[],messageRows=[],auditRows=[];
+let messagePage=0,messageTotal=0,selectedMessage=null;
 let user=null, authorized=false, permissions={}, pendingMfaFactor=null, pendingMfaChallenge=null;
 
 function showMessage(message, error=false){loginMessage.textContent=message||"";loginMessage.style.color=error?"#a94d46":"#31815a";}
@@ -183,13 +184,59 @@ async function reviewActivity(activity,action){
   await loadActivities();await loadOverview();
 }
 async function loadMessages(){
-  if(!permissions["support.read"]){empty($("#messages-body"),4,"Nemaš dozvolu za pregled poruka.");return;}
-  const body=$("#messages-body"),term=$("#message-search").value.trim().toLowerCase(),state=$("#message-status").value;
-  try{let q=raceSupabase.from("contact_messages").select("id,name,email,subject,message_type,status,created_at",{count:"exact"}).order("created_at",{ascending:false}).range(0,24);if(state!=="all")q=q.eq("status",state);const {data,error}=await q;if(error)throw error;
-    messageRows=(data||[]).filter(r=>!term||[r.name,r.email,r.subject,r.message_type].some(v=>String(v||"").toLowerCase().includes(term)));
-    body.replaceChildren();if(!messageRows.length){empty(body,4,"Nema poruka za prikaz.");return;}
-    messageRows.forEach(r=>rowCells(body,[r.name||r.email||"Posjetilac",r.subject||r.message_type||"—",fmt(r.created_at),pill(r.status)]));
-  }catch(e){empty(body,4,"Poruke nisu dostupne: "+e.message);}
+  const body=$("#messages-body");
+  if(!permissions["support.read"]){empty(body,5,"Nemaš dozvolu za pregled poruka.");return;}
+  const term=$("#message-search").value.trim(),state=$("#message-status").value;
+  try{
+    let q=raceSupabase.from("contact_messages")
+      .select("id,name,email,subject,message,category,problem_type,attachment_object_path,status,created_at,updated_at",{count:"exact"})
+      .order("created_at",{ascending:false}).order("id",{ascending:false});
+    if(state==="new")q=q.or("status.eq.new,status.is.null");else if(state!=="all")q=q.eq("status",state);
+    if(term){const safe=term.replace(/[,%()]/g," ").trim();if(safe)q=q.or(["name","email","subject","message","problem_type"].map(k=>k+".ilike.%"+safe+"%").join(","));}
+    const {data,error,count}=await q.range(messagePage*25,messagePage*25+24);if(error)throw error;
+    messageRows=data||[];messageTotal=count||0;
+    $("#messages-footer").textContent=messageTotal?("Prikaz "+(messagePage*25+1)+"–"+Math.min(messageTotal,(messagePage+1)*25)+" od "+messageTotal+" poruka"):"";
+    const pager=$("#messages-pagination");pager.replaceChildren();
+    if(messageTotal>25){const prev=actionButton("Prethodna","",()=>{messagePage=Math.max(0,messagePage-1);loadMessages();});prev.disabled=messagePage===0;const next=actionButton("Sljedeća","",()=>{messagePage++;loadMessages();});next.disabled=(messagePage+1)*25>=messageTotal;pager.append(prev,document.createTextNode(" Stranica "+(messagePage+1)+" "),next);}
+    body.replaceChildren();
+    if(!messageRows.length){empty(body,5,"Nema poruka koje odgovaraju filterima.");renderMessageDetail(null);return;}
+    messageRows.forEach(r=>{
+      const category=r.category==="problem"?"Prijava problema":"Opća poruka";
+      const tr=rowCells(body,[r.name||"Posjetilac",r.email||"—",r.subject||category,fmt(r.created_at),pill(r.status||"new")]);
+      tr.tabIndex=0;tr.classList.add("selectable-row");tr.setAttribute("aria-label","Otvori poruku: "+(r.subject||category));
+      tr.addEventListener("click",()=>renderMessageDetail(r));
+      tr.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();renderMessageDetail(r);}});
+    });
+    if(selectedMessage){const fresh=messageRows.find(x=>x.id===selectedMessage.id);if(fresh)renderMessageDetail(fresh);else renderMessageDetail(null);}
+  }catch(e){empty(body,5,"Poruke nisu dostupne: "+e.message);$("#messages-footer").textContent=e.message;}
+}
+function renderMessageDetail(item){
+  selectedMessage=item;const host=$("#message-detail");host.replaceChildren();
+  if(!item){host.append(Object.assign(document.createElement("p"),{className:"muted",textContent:"Odaberi poruku iz inboxa da vidiš puni sadržaj."}));return;}
+  const heading=document.createElement("div");heading.className="card-heading";
+  const title=document.createElement("h2");title.textContent=item.subject||"Kontakt poruka";heading.append(title);
+  const meta=document.createElement("p");meta.className="muted";meta.textContent=(item.name||"Posjetilac")+" · "+(item.email||"bez e-maila")+" · "+fmt(item.created_at);host.append(heading,meta);
+  const kind=document.createElement("p");kind.className="soft-tag";kind.textContent=item.category==="problem"?"Prijava problema"+(item.problem_type?" · "+item.problem_type:""):"Opća poruka";host.append(kind);
+  const message=document.createElement("p");message.className="message-full-text";message.textContent=item.message||"Poruka nema tekst.";host.append(message);
+  if(item.attachment_object_path){const note=document.createElement("p");note.className="helper";note.textContent="Poruka sadrži privatni prilog. Pregled priloga zahtijeva sigurni Storage link; ova verzija ga ne izlaže javno.";host.append(note);}
+  const controls=document.createElement("div");controls.className="message-controls";
+  const status=document.createElement("select");status.setAttribute("aria-label","Status poruke");
+  [["new","Nova"],["read","Pročitana"],["replied","Odgovoreno"],["archived","Arhivirana"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;status.append(o);});
+  status.value=item.status||"new";status.disabled=!permissions["support.manage"];
+  const save=actionButton("Sačuvaj status","primary",async()=>{
+    if(!permissions["support.manage"])return;
+    save.disabled=true;status.disabled=true;
+    const previous=item.status||"new",next=status.value;
+    try{
+      const {error}=await raceSupabase.from("contact_messages").update({status:next}).eq("id",item.id);if(error)throw error;
+      await audit("message_status","message",item.id,"Promijenjen status kontakt-poruke",{before:{status:previous},after:{status:next},category:item.category||"general"});
+      item.status=next;await loadMessages();renderMessageDetail(item);
+      $("#message-detail-status").textContent="Status je sačuvan.";
+    }catch(e){status.value=previous;$("#message-detail-status").textContent="Status nije sačuvan: "+e.message;}
+    finally{save.disabled=false;status.disabled=!permissions["support.manage"];}
+  });
+  save.disabled=!permissions["support.manage"];controls.append(status,save);host.append(controls);
+  const statusLine=document.createElement("p");statusLine.id="message-detail-status";statusLine.className="helper";host.append(statusLine);
 }
 async function loadAudit(){
   if(!permissions["audit.read"]){empty($("#audit-body"),4,"Nemaš dozvolu za pregled historije.");return;}
@@ -199,8 +246,8 @@ $("#participant-search").addEventListener("input",()=>loadParticipants());
 $("#participant-status").addEventListener("change",()=>loadParticipants());
 $("#activity-search").addEventListener("input",()=>loadActivities());
 $("#activity-status").addEventListener("change",()=>loadActivities());
-$("#message-search").addEventListener("input",()=>loadMessages());
-$("#message-status").addEventListener("change",()=>loadMessages());
+$("#message-search").addEventListener("input",()=>{messagePage=0;loadMessages();});
+$("#message-status").addEventListener("change",()=>{messagePage=0;loadMessages();});
 $("#refresh-overview").addEventListener("click",loadOverview);
 $("#participants-refresh").addEventListener("click",loadParticipants);
 $("#activities-refresh").addEventListener("click",loadActivities);
