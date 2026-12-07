@@ -31,7 +31,7 @@
   function renderStars() {
     starfield.replaceChildren();
     if (!enabled) return;
-    const count = smallScreen.matches ? (saveData ? 10 : 14) : (saveData ? 45 : 55);
+    const count = smallScreen.matches ? (saveData ? 10 : 25) : (saveData ? 45 : 55);
     const fragment = document.createDocumentFragment();
     for (let index = 0; index < count; index += 1) {
       const star = document.createElement("i");
