@@ -28,8 +28,8 @@ Otvori `admin-v2/index.html` kroz lokalni HTTP server. ES modules ne rade pouzda
 ## Sljedeće faze
 1. Prenijeti postojeće operacije koristeći provjerene RPC/Edge Function i audit tokove.
 2. Implementirati potpunu server-side paginaciju i filtere.
-3. Prenijeti detalje učesnika, privatne dokaze (signed URLs), žalbe i moderacijske checklist-e.
-4. Prenijeti podršku, diplome, klubove, javne objave, email red, role management i security center.
+3. Dovršiti inbox: privatni prilozi putem signed URL-a, interne bilješke i dodjela agenta kroz potvrđene backend dozvole.
+4. Prenijeti moderacijske checklist-e, klubove, javne objave, email red, role management i security center.
 5. Dodati testove za role scopes, MFA, mobilni prikaz i sve mutacije.
 6. Staging deployment i regresijska provjera.
 7. Tek nakon odobrenja prebaciti admin rutu i zasebnim cleanup PR-om ukloniti legacy frontend. Ne brisati podatke ni sigurnosne SQL migracije.
