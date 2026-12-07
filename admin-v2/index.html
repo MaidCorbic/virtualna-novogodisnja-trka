@@ -26,6 +26,7 @@
         <button class="nav-item" data-view="messages"><span class="nav-icon">✉</span>Poruke <span class="nav-badge" id="message-badge">—</span></button>
         <button class="nav-item" data-view="diplomas"><span class="nav-icon">▤</span>Diplome</button>
         <button class="nav-item" data-view="appeals"><span class="nav-icon">↺</span>Žalbe</button>
+        <button class="nav-item" data-view="clubs"><span class="nav-icon">♧</span>Klubovi</button>
         <button class="nav-item" data-view="analytics"><span class="nav-icon">▥</span>Analitika</button>
         <button class="nav-item" data-view="operations"><span class="nav-icon">⚙</span>Operacije</button>
         <button class="nav-item" data-view="audit"><span class="nav-icon">◷</span>Historija radnji</button>
@@ -84,6 +85,16 @@
       <section class="view" id="view-appeals">
         <div class="page-heading"><div><p class="eyebrow">MODERACIJA</p><h1>Žalbe</h1><p class="muted">Pregled žalbi na odbijene aktivnosti i odluka moderatora.</p></div><button class="button button-outline" id="appeals-refresh">↻ Osvježi</button></div>
         <section class="surface-card table-card"><div class="toolbar"><select id="appeal-status"><option value="all">Svi statusi</option><option value="pending">Na čekanju</option><option value="in_review">U obradi</option><option value="accepted">Prihvaćene</option><option value="rejected">Odbijene</option></select><span class="soft-tag" id="appeals-count">—</span></div><div class="table-scroll"><table><thead><tr><th>UČESNIK</th><th>AKTIVNOST</th><th>OBRAZLOŽENJE ŽALBE</th><th>ZAPRIMLJENA</th><th>STATUS</th><th>ODLUKA</th></tr></thead><tbody id="appeals-body"><tr><td colspan="6" class="empty-state">Žalbe će biti učitane nakon otvaranja modula.</td></tr></tbody></table></div><div class="table-footer" id="appeals-footer"></div><div class="message-pagination" id="appeals-pagination"></div><p class="helper" id="appeals-status"></p></section>
+      </section>
+
+      <section class="view" id="view-clubs">
+        <div class="page-heading"><div><p class="eyebrow">ZAJEDNICA</p><h1>Centar klubova</h1><p class="muted">Pregled klubova prema odobrenim učesnicima i potvrđenim kilometrima.</p></div><button class="button button-outline" id="clubs-refresh">↻ Osvježi</button></div>
+        <section class="surface-card table-card">
+          <div class="card-heading"><div><p class="eyebrow">AGREGIRANI REZULTATI</p><h2>Klubovi događaja</h2></div><span class="soft-tag" id="clubs-count">—</span></div>
+          <div class="toolbar"><input id="club-search" type="search" placeholder="Pretraži naziv kluba ili državu…"><select id="club-sort"><option value="members">Najviše članova</option><option value="km">Najviše kilometara</option><option value="name">Naziv A–Ž</option></select></div>
+          <div class="table-scroll"><table><thead><tr><th>KLUB</th><th>ODOBRENI ČLANOVI</th><th>ODOBRENI KM</th><th>DRŽAVE</th><th>KM PO ČLANU</th></tr></thead><tbody id="clubs-body"><tr><td colspan="5" class="empty-state">Podaci će biti učitani nakon otvaranja modula.</td></tr></tbody></table></div>
+          <p class="helper" id="clubs-status">Statistika se računa na serveru iz odobrenih prijava i odobrenih aktivnosti u okviru datuma događaja. Ovaj modul je pregledni; ne mijenja članstva ni nazive klubova.</p>
+        </section>
       </section>
 
       <section class="view" id="view-analytics">
