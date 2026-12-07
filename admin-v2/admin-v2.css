@@ -40,3 +40,15 @@
 .notice-form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:4px}
 .row-actions{display:flex;gap:6px;flex-wrap:wrap}
 @media(max-width:600px){.notice-dialog{padding:16px}.notice-form-grid{grid-template-columns:1fr}.notice-form-grid>div:first-child{grid-column:auto}.row-actions .button{padding:8px 9px}}
+
+.role-form{display:grid;grid-template-columns:minmax(180px,1fr) minmax(180px,1fr) auto;gap:12px;align-items:end}
+.role-form label{display:block;margin:5px 0 6px;color:#526075;font-size:10px;font-weight:700}
+.role-form input,.role-form select{width:100%;min-height:40px;border:1px solid #dfe5ec;border-radius:8px;padding:9px 11px;background:#fff;color:#28364a;font:inherit;font-size:11px}
+.email-metrics{margin-top:0}
+.admin-notification-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:13px 2px;border-top:1px solid #edf0f4}
+.admin-notification-row:first-child{border-top:0}
+.admin-notification-row strong{font-size:11px;color:#26364b}
+.admin-notification-row p{font-size:10px;line-height:1.5;color:#647287;margin:5px 0}
+.admin-notification-row small{font-size:9px;color:#9aa4b1}
+.admin-notification-row.is-read{opacity:.7}
+@media(max-width:760px){.role-form{grid-template-columns:1fr}.role-form button{width:100%}.admin-notification-row{flex-direction:column}.email-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
