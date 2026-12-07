@@ -88,7 +88,9 @@
   });
   restoreButton.addEventListener("click", () => {
     root.dataset.minimized = "false";
+    details.hidden = false;
     render();
+    window.requestAnimationFrame(correctPositionAfterLayout);
   });
   volume.addEventListener("input", () => {
     audio.volume = Number(volume.value);
@@ -107,6 +109,12 @@
   // The minimized pill remains draggable as well, without breaking its restore click.
   const mobileLayout = window.matchMedia("(max-width: 760px)");
   const positionStorageKey = "vnt-radio-position-v1";
+
+  // Start as a compact radio pill on phones; expand only after an explicit tap.
+  if (mobileLayout.matches) {
+    root.dataset.minimized = "true";
+    details.hidden = true;
+  }
   let normalizedPosition = null;
   let activeDrag = null;
   let suppressNextClick = false;
@@ -245,6 +253,8 @@
       root.style.removeProperty("--race-radio-top");
       activeDrag = null;
     } else {
+      root.dataset.minimized = "true";
+      details.hidden = true;
       loadSavedPosition();
     }
   };
