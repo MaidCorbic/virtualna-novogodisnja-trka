@@ -8,7 +8,10 @@
   // key as a fallback so existing visitors keep their saved location.
   const storageKey = "vnt-last-section-v2";
   const legacyStorageKey = "vnt-mobile-last-section-v1";
-  const sections = Array.from(main.querySelectorAll(":scope > section[id]"));
+  const sections = [
+    ...main.querySelectorAll(":scope > section[id]"),
+    document.querySelector(".site-footer")
+  ].filter(Boolean);
   if (!sections.length) return;
 
   const navigation = performance.getEntriesByType?.("navigation")?.[0];
@@ -48,7 +51,7 @@
     const sectionTop = section.getBoundingClientRect().top + window.scrollY;
     const offset = Math.max(0, window.scrollY - sectionTop);
     const value = {
-      id: section.id,
+      id: section.id || "__site-footer",
       offset: Math.round(offset),
       savedAt: Date.now()
     };
@@ -85,7 +88,7 @@
   const saved = readSavedPosition();
   if (!saved) return;
 
-  const target = sections.find(section => section.id === saved.id);
+  const target = sections.find(section => (section.id || "__site-footer") === saved.id);
   if (!target) return;
 
   let cancelled = false;
