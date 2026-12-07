@@ -1241,3 +1241,52 @@ picture img,
 #pocetak .hero-event-card.challenge-glow-card,#pocetak .hero-actions .button,
 #glavni-sadrzaj .step-card,#glavni-sadrzaj .activity-tile-premium,#glavni-sadrzaj .faq-item{transition:none!important}
 }
+
+
+/* FINAL mobile + tablet typography alignment: force all copy in Participation
+   and Rules sections to the left. This file is loaded last to beat legacy styles. */
+@media screen and (max-width: 1024px) {
+  #ucesce .section-heading,
+  #pravila .section-heading,
+  #ucesce .section-heading.centered,
+  #pravila .section-heading.centered {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    justify-items: start !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    text-align: left !important;
+  }
+
+  #ucesce .section-heading > *,
+  #pravila .section-heading > *,
+  #ucesce .steps-grid-six .step-copy,
+  #ucesce .steps-grid-six .step-copy *,
+  #ucesce .race-workflow-quicklinks a,
+  #ucesce .race-workflow-quicklinks a *,
+  #pravila .rules-group-heading,
+  #pravila .rules-group-heading *,
+  #pravila .rule-card,
+  #pravila .rule-card *,
+  #pravila .fair-play,
+  #pravila .fair-play * {
+    text-align: left !important;
+  }
+
+  #ucesce .section-heading .section-kicker,
+  #pravila .section-heading .section-kicker {
+    align-self: flex-start !important;
+    justify-content: flex-start !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  #pravila .rules-group-heading {
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+  }
+}
