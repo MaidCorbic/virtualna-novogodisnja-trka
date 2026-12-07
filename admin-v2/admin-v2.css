@@ -52,3 +52,15 @@
 .admin-notification-row small{font-size:9px;color:#9aa4b1}
 .admin-notification-row.is-read{opacity:.7}
 @media(max-width:760px){.role-form{grid-template-columns:1fr}.role-form button{width:100%}.admin-notification-row{flex-direction:column}.email-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.community-goal-form,.community-challenge-form{display:grid;gap:12px}
+.community-goal-form{grid-template-columns:minmax(180px,1fr) minmax(180px,220px) auto;align-items:end}
+.community-challenge-form{padding:15px 0 20px;border-bottom:1px solid var(--line);margin-bottom:15px}
+.community-goal-form label,.community-challenge-form label{display:block;margin:5px 0 6px;color:#526075;font-size:10px;font-weight:700}
+.community-goal-form input,.community-challenge-form input,.community-challenge-form select,.community-challenge-form textarea,.table-scroll textarea{width:100%;min-height:39px;border:1px solid #dfe5ec;border-radius:8px;padding:9px 11px;background:#fff;color:#28364a;font:inherit;font-size:11px}
+.community-challenge-form textarea,.table-scroll textarea{resize:vertical}
+.community-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.community-form-grid>div:last-child{grid-column:1/-1}
+.inline-check{display:flex!important;align-items:center;gap:8px}
+.inline-check input{width:auto;min-height:auto}
+@media(max-width:760px){.community-goal-form,.community-form-grid{grid-template-columns:1fr}.community-form-grid>div:last-child{grid-column:auto}.community-goal-form button{width:100%}}
