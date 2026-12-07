@@ -76,3 +76,9 @@
 .mfa-enrollment-card #mfa-qr-code{width:190px;height:190px;object-fit:contain;background:#fff;border-radius:8px;padding:8px}
 .mfa-enrollment-card label{font-size:10px;font-weight:700;color:#526075}
 .mfa-enrollment-card input{width:min(260px,100%);min-height:40px;border:1px solid #dfe5ec;border-radius:8px;padding:9px 11px;font:inherit;font-size:12px}
+
+.activity-trend-chart{display:flex;align-items:flex-end;gap:5px;min-height:190px;padding:18px 6px 4px;overflow-x:auto;border-top:1px solid var(--line)}
+.activity-trend-day{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-width:28px;height:165px;flex:1}
+.activity-trend-day strong{font-size:9px;color:#657489}
+.activity-trend-day small{font-size:8px;color:#8b97a6;white-space:nowrap}
+.activity-trend-bar{width:100%;min-height:3px;border-radius:5px 5px 0 0;background:#b99a65;align-self:stretch;margin-top:auto}
