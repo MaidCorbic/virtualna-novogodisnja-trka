@@ -19,7 +19,7 @@ html.a11y-high-contrast body :where(p,li,small,label,summary){color:#111!importa
 html.a11y-high-contrast a{color:#003f91!important;text-decoration:underline!important;text-decoration-thickness:2px}
 html.a11y-high-contrast button{border:2px solid currentColor}
 html.a11y-underline-links a{text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:3px!important}
-html.a11y-reduce-motion *,html.a11y-reduce-motion *::before,html.a11y-reduce-motion *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+html.a11y-reduce-motion *,html.a11y-reduce-motion *::before,html.a11y-reduce-motion *::after{scroll-behavior:auto!important;animation-duration:1.8s!important;transition-duration:.18s!important}
 @media(max-width:640px){
  .a11y-widget{right:12px;bottom:76px}
  .a11y-widget summary{min-height:46px;padding:7px 12px}
@@ -321,3 +321,16 @@ body.a11y-panel-open{overflow:hidden!important}
 @keyframes a11y-panel-enter{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:640px){.a11y-panel-shell{padding:12px!important}.a11y-panel-shell .a11y-panel-content{width:min(410px,calc(100vw - 24px))!important;max-height:min(84vh,720px)!important;padding:18px!important;border-radius:18px!important}}
 @media(prefers-reduced-motion:reduce){.a11y-panel-shell .a11y-panel-content{animation:none!important}}
+
+
+/* "Smanji animacije" softens motion without freezing or removing it. */
+html.a11y-reduce-motion .aurora-sky-layer::before,
+html.a11y-reduce-motion .aurora-sky-layer::after,
+html.a11y-reduce-motion .aurora-ribbon,
+html.a11y-reduce-motion .aurora-ribbon-two,
+html.a11y-reduce-motion .aurora-ribbon-three {
+  animation-duration: 28s !important;
+}
+html.a11y-reduce-motion .snowflake {
+  animation-duration: 32s !important;
+}
