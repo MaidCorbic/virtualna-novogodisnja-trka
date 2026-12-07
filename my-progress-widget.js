@@ -26,7 +26,7 @@ import { raceSupabase } from "./supabase-client.js";
   const positionKey = "vnt-my-progress-position-v1";
   const translations = {
     bs: {
-      title: "MOJ NAPREDAK", check: "Provjeri svoj napredak", approved: "Odobrena",
+      title: "MOJ NAPREDAK", check: "Otvori napredak", approved: "Odobrena",
       pending: "Na čekanju", rejected: "Odbijena", unknown: "Nije dostupno",
       km: "km", remaining: "Do cilja: ", reached: "Cilj od 4 km je ostvaren.",
       loading: "Učitavanje napretka…", updated: "Podaci su ažurirani.",
@@ -35,7 +35,7 @@ import { raceSupabase } from "./supabase-client.js";
       refreshing: "Osvježavanje…", drag: "Pomjeri widget Moj napredak"
     },
     en: {
-      title: "MY PROGRESS", check: "Check your progress", approved: "Approved",
+      title: "MY PROGRESS", check: "Open progress", approved: "Approved",
       pending: "Pending", rejected: "Rejected", unknown: "Unavailable",
       km: "km", remaining: "Remaining: ", reached: "The 4 km goal is complete.",
       loading: "Loading progress…", updated: "Progress updated.",
@@ -44,7 +44,7 @@ import { raceSupabase } from "./supabase-client.js";
       refreshing: "Refreshing…", drag: "Move My progress widget"
     },
     de: {
-      title: "MEIN FORTSCHRITT", check: "Fortschritt prüfen", approved: "Genehmigt",
+      title: "MEIN FORTSCHRITT", check: "Fortschritt", approved: "Genehmigt",
       pending: "Ausstehend", rejected: "Abgelehnt", unknown: "Nicht verfügbar",
       km: "km", remaining: "Noch: ", reached: "Das 4-km-Ziel ist erreicht.",
       loading: "Fortschritt wird geladen…", updated: "Fortschritt aktualisiert.",
@@ -198,10 +198,12 @@ import { raceSupabase } from "./supabase-client.js";
   } catch {}
   function startDrag(event) {
     if (!mobileLayout.matches || !event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
-    if (event.target.closest("#my-progress-toggle, #my-progress-close")) return;
+    if (event.target.closest("#my-progress-close")) return;
     const rect = root.getBoundingClientRect();
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY, left: rect.left, top: rect.top, moved: false };
-    try { event.currentTarget.setPointerCapture(event.pointerId); } catch {}
+    // Capture the actual button under the finger so a simple tap still activates it.
+    const captureTarget = event.target.closest("button") || event.currentTarget;
+    try { captureTarget.setPointerCapture(event.pointerId); } catch {}
   }
   // Listen once on the pill: the handle bubbles here, avoiding duplicate drag starts.
   dragSurface.addEventListener("pointerdown", startDrag);
@@ -230,7 +232,7 @@ import { raceSupabase } from "./supabase-client.js";
   window.addEventListener("pointerup", finishDrag);
   window.addEventListener("pointercancel", finishDrag);
   root.addEventListener("click", event => {
-    if (!suppressNextDragClick || !event.target.closest("#my-progress-drag")) return;
+    if (!suppressNextDragClick || !event.target.closest(".my-progress-widget__pill")) return;
     event.preventDefault();
     event.stopImmediatePropagation();
     suppressNextDragClick = false;
