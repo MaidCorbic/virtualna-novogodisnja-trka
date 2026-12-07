@@ -87,7 +87,7 @@ $("#login-mfa-verify").addEventListener("click",async()=>{
     const {error}=await raceSupabase.auth.mfa.verify({factorId:pendingMfaFactor,challengeId:pendingMfaChallenge,code});
     if(error)throw error;
     pendingMfaFactor=null;pendingMfaChallenge=null;$("#login-mfa-panel").hidden=true;$("#login-form").hidden=false;
-    const ok=await verifyAdmin();if(ok){showMessage("");await loadOverview();}
+    const ok=await verifyAdmin();if(ok){await recordSecurityEvent("login",{source:"admin-v2",mfa_verified:true});showMessage("");await loadOverview();}
   }catch(e){showMessage("MFA kod nije potvrđen: "+e.message,true);}
   finally{button.disabled=false;}
 });
