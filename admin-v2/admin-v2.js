@@ -4,7 +4,7 @@ const $ = (s, root=document) => root.querySelector(s);
 const loginScreen=$("#login-screen"), loginForm=$("#login-form"), loginMessage=$("#login-message");
 const statusText = value => value==="approved"?"Odobreno":value==="rejected"?"Odbijeno":value==="pending"?"Na čekanju":value||"—";
 const fmt = value => value ? new Date(value).toLocaleDateString("bs-BA",{day:"2-digit",month:"short",year:"numeric"}) : "—";
-let participantRows=[],activityRows=[],messageRows=[],auditRows=[],communityChallenges=[],volunteerApplications=[];
+let participantRows=[],activityRows=[],messageRows=[],auditRows=[],communityChallenges=[],volunteerApplications=[],checklistRows=[];
 let participantPage=0,participantTotal=0;
 let activityPage=0,activityTotal=0,assignableAdmins=[];
 let messagePage=0,messageTotal=0,selectedMessage=null;
@@ -49,6 +49,7 @@ function activateView(name){
   if(name==="roles")loadRoleCenter();
   if(name==="security")loadSecurityCenter();
   if(name==="community")loadCommunityCenter();
+  if(name==="checklist")loadEventChecklist();
   if(name==="operations"&&permissions.is_super_admin)loadEventControlSettings();
   if(name==="audit")loadAudit();
 }
@@ -83,9 +84,9 @@ async function verifyAdmin(){
   if(permissionSnapshotError)throw permissionSnapshotError;
   permissions=permissionSnapshot||{};
   user=session.user;authorized=true;canShow();resetAdminInactivityTimer();
-  ["participants","activities","messages","diplomas","appeals","clubs","notices","email","roles","security","community","analytics","audit","operations"].forEach(section=>{
+  ["participants","activities","messages","diplomas","appeals","clubs","notices","email","roles","security","community","checklist","analytics","audit","operations"].forEach(section=>{
     const btn=$('.nav-item[data-view="'+section+'"]');
-    if(btn)btn.hidden=(section==="participants"&&!permissions["participants.read"])||(section==="activities"&&!permissions["activities.read"])||(section==="messages"&&!permissions["support.read"])||(section==="diplomas"&&!permissions["diplomas.manage"])||(section==="appeals"&&!permissions["activities.read"])||(section==="clubs"&&!permissions["analytics.read"])||(section==="notices"&&!permissions.is_super_admin)||(section==="email"&&!permissions.is_super_admin)||(section==="roles"&&!permissions.is_super_admin)||(section==="security"&&!permissions["system.read"]&&!permissions.is_super_admin)||(section==="community"&&!permissions["activities.review"])||(section==="analytics"&&!permissions["analytics.read"])||(section==="audit"&&!permissions["audit.read"])||(section==="operations"&&!permissions["system.read"]&&!permissions.is_super_admin);
+    if(btn)btn.hidden=(section==="participants"&&!permissions["participants.read"])||(section==="activities"&&!permissions["activities.read"])||(section==="messages"&&!permissions["support.read"])||(section==="diplomas"&&!permissions["diplomas.manage"])||(section==="appeals"&&!permissions["activities.read"])||(section==="clubs"&&!permissions["analytics.read"])||(section==="notices"&&!permissions.is_super_admin)||(section==="email"&&!permissions.is_super_admin)||(section==="roles"&&!permissions.is_super_admin)||(section==="security"&&!permissions["system.read"]&&!permissions.is_super_admin)||(section==="community"&&!permissions["activities.review"])||(section==="checklist"&&!permissions.is_super_admin)||(section==="analytics"&&!permissions["analytics.read"])||(section==="audit"&&!permissions["audit.read"])||(section==="operations"&&!permissions["system.read"]&&!permissions.is_super_admin);
   });
   $("#auth-state").textContent="Aktivno";$("#permission-state").textContent="Potvrđeno";
   const initials=(user.email||"A").slice(0,1).toUpperCase();$("#user-avatar").textContent=initials;
@@ -455,6 +456,53 @@ async function rpcSummary(){
   if(error)throw error;return data||{};
 }
 function pick(obj,keys){for(const key of keys){const v=obj?.[key];if(v!==undefined&&v!==null)return v;}return 0;}
+const defaultChecklistTasks=[
+ ["registration_review","Pregledati sve prijave na čekanju"],
+ ["activity_moderation","Obraditi sve aktivnosti i žalbe"],
+ ["support_inbox","Pregledati kontakt poruke i prijave problema"],
+ ["public_information","Provjeriti javne objave i informacije događaja"],
+ ["email_delivery","Provjeriti red transakcijskih e-mailova"],
+ ["community_program","Provjeriti dnevne izazove i volonterski program"],
+ ["results_validation","Provjeriti zbirne rezultate i rang-liste"],
+ ["diploma_eligibility","Provjeriti uslove i izdavanje diploma"],
+ ["privacy_review","Provjeriti saglasnosti i javni prikaz imena"],
+ ["final_report","Pripremiti završni izvještaj i arhivu događaja"]
+];
+async function loadEventChecklist(){
+ const host=$("#checklist-items");if(!permissions.is_super_admin){empty(host,1,"Kontrolna lista dostupna je samo super-administratoru.");return;}
+ try{
+  const {data,error}=await raceSupabase.from("admin_event_checklist").select("task_key,label,completed,updated_at,updated_by").order("task_key");if(error)throw error;
+  checklistRows=data||[];renderEventChecklist();
+  $("#checklist-seed").hidden=checklistRows.length>0;
+  $("#checklist-status").textContent=checklistRows.length?"Lista je učitana i dijeli se s ovlaštenim super-administratorima.":"Lista još nema stavki. Možeš dodati standardni skup zadataka.";
+ }catch(error){$("#checklist-status").textContent="Kontrolna lista nije dostupna: "+error.message;empty(host,1,"Provjeri admin_event_checklist RLS.");}
+}
+function renderEventChecklist(){
+ const host=$("#checklist-items");host.replaceChildren();
+ const completed=checklistRows.filter(x=>x.completed).length,total=checklistRows.length,percent=total?Math.round(completed/total*100):0;
+ $("#checklist-progress").textContent=completed+" / "+total+" završeno";
+ $("#checklist-progress-fill").style.width=percent+"%";
+ if(!total){host.append(Object.assign(document.createElement("p"),{className:"empty-state",textContent:"Nema stavki na kontrolnoj listi."}));return;}
+ for(const item of checklistRows){
+  const label=document.createElement("label");label.className="checklist-row"+(item.completed?" is-complete":"");
+  const input=document.createElement("input");input.type="checkbox";input.checked=Boolean(item.completed);
+  const copy=document.createElement("span"),name=document.createElement("strong"),meta=document.createElement("small");name.textContent=item.label;meta.textContent=item.updated_at?"Ažurirano: "+fmt(item.updated_at):"Nije označeno";copy.append(name,meta);label.append(input,copy);
+  input.addEventListener("change",async()=>{input.disabled=true;const next=input.checked;try{const {error}=await raceSupabase.from("admin_event_checklist").update({completed:next,updated_by:user.id,updated_at:new Date().toISOString()}).eq("task_key",item.task_key);if(error)throw error;await audit("checklist_update","checklist",item.task_key,(next?"Završeno: ":"Ponovo otvoreno: ")+item.label,{task_key:item.task_key,completed:next});item.completed=next;item.updated_at=new Date().toISOString();renderEventChecklist();$("#checklist-status").textContent="Kontrolna lista je ažurirana.";}catch(error){input.checked=!next;input.disabled=false;$("#checklist-status").textContent="Promjena nije sačuvana: "+error.message;}});
+  host.append(label);
+ }
+}
+async function seedEventChecklist(){
+ if(!permissions.is_super_admin||checklistRows.length)return;
+ if(!window.confirm("Dodati standardnih 10 operativnih zadataka u zajedničku kontrolnu listu?"))return;
+ const button=$("#checklist-seed");button.disabled=true;
+ try{
+  const rows=defaultChecklistTasks.map(([task_key,label])=>({task_key,label,completed:false,updated_by:user.id,updated_at:new Date().toISOString()}));
+  const {error}=await raceSupabase.from("admin_event_checklist").upsert(rows,{onConflict:"task_key"});if(error)throw error;
+  await audit("checklist_seeded","checklist","event","Kreirana standardna kontrolna lista",{items:rows.length});
+  await loadEventChecklist();
+ }catch(error){$("#checklist-status").textContent="Kontrolna lista nije kreirana: "+error.message;}
+ finally{button.disabled=false;}
+}
 async function loadAdvancedAnalytics(){
  const top=$("#analytics-top-finishers"),countries=$("#analytics-countries");if(!top||!countries)return;
  if(!permissions["analytics.read"]){empty(top,4,"Nemaš dozvolu za analitiku.");empty(countries,3,"Nemaš dozvolu za analitiku.");return;}
@@ -1115,6 +1163,8 @@ $("#security-refresh").addEventListener("click",loadSecurityCenter);
 $("#mfa-enroll-button").addEventListener("click",beginMfaEnrollment);
 $("#mfa-verify-button").addEventListener("click",verifyMfaEnrollment);
 $("#community-refresh").addEventListener("click",loadCommunityCenter);
+$("#checklist-refresh").addEventListener("click",loadEventChecklist);
+$("#checklist-seed").addEventListener("click",seedEventChecklist);
 $("#advanced-analytics-refresh").addEventListener("click",loadAdvancedAnalytics);
 $("#event-controls-form").addEventListener("submit",saveEventControlSettings);
 $("#event-controls-refresh").addEventListener("click",loadEventControlSettings);
