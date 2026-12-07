@@ -159,6 +159,108 @@ grant execute on function public.admin_club_stats() to authenticated;
 revoke all on function public.admin_advanced_analytics() from public, anon;
 grant execute on function public.admin_advanced_analytics() to authenticated;
 
+create or replace function public.admin_dashboard_summary()
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public, pg_temp
+as $function$
+declare
+  result jsonb;
+begin
+  if not public.is_event_admin() then
+    raise exception 'Administrator access required' using errcode='42501';
+  end if;
+
+  with settings as (
+    select ecs.event_start_date, ecs.event_end_date, ecs.min_distance_km
+    from public.event_control_settings as ecs
+    where ecs.id = true
+  )
+  select jsonb_build_object(
+    'participants_total', (select count(*) from public.participants),
+    'participants_pending', (select count(*) from public.participants where registration_status = 'pending'),
+    'participants_approved', (select count(*) from public.participants where registration_status = 'approved'),
+    'activities_total', (select count(*) from public.activity_submissions),
+    'activities_pending', (select count(*) from public.activity_submissions where review_status = 'pending'),
+    'activities_approved', (select count(*) from public.activity_submissions where review_status = 'approved'),
+    'approved_km', (
+      select coalesce(sum(a.distance_km), 0)
+      from public.activity_submissions as a
+      join public.participants as p on p.id = a.participant_id
+      cross join settings as ecs
+      where a.review_status = 'approved'
+        and p.registration_status = 'approved'
+        and a.activity_date between ecs.event_start_date and ecs.event_end_date
+    ),
+    'finishers', (
+      select count(*)
+      from (
+        select a.participant_id
+        from public.activity_submissions as a
+        join public.participants as p on p.id = a.participant_id
+        cross join settings as ecs
+        where p.registration_status = 'approved'
+          and a.review_status = 'approved'
+          and a.activity_date between ecs.event_start_date and ecs.event_end_date
+        group by a.participant_id, ecs.min_distance_km
+        having sum(a.distance_km) >= ecs.min_distance_km
+      ) as finishers
+    ),
+    'contact_total', (select count(*) from public.contact_messages),
+    'contact_new', (select count(*) from public.contact_messages where coalesce(status, 'new') = 'new'),
+    'problem_reports', (select count(*) from public.contact_messages where category = 'problem'),
+    'clubs_total', (
+      select count(distinct lower(trim(club_name)))
+      from public.participants
+      where registration_status = 'approved'
+        and nullif(trim(club_name), '') is not null
+    ),
+    'club_members', (
+      select count(*)
+      from public.participants
+      where registration_status = 'approved'
+        and nullif(trim(club_name), '') is not null
+    ),
+    'registration_daily', (
+      select coalesce(
+        jsonb_agg(jsonb_build_object('day', d.day, 'count', d.count) order by d.day),
+        '[]'::jsonb
+      )
+      from (
+        select (created_at at time zone 'Europe/Sarajevo')::date as day, count(*) as count
+        from public.participants
+        where created_at >= now() - interval '14 days'
+        group by 1
+      ) as d
+    ),
+    'activity_by_type', (
+      select coalesce(
+        jsonb_agg(jsonb_build_object('type', a.activity_type, 'km', a.km) order by a.km desc),
+        '[]'::jsonb
+      )
+      from (
+        select s.activity_type, sum(s.distance_km) as km
+        from public.activity_submissions as s
+        join public.participants as p on p.id = s.participant_id
+        cross join settings as ecs
+        where s.review_status = 'approved'
+          and p.registration_status = 'approved'
+          and s.activity_date between ecs.event_start_date and ecs.event_end_date
+        group by s.activity_type
+      ) as a
+    )
+  )
+  into result;
+
+  return result;
+end;
+$function$;
+
+revoke all on function public.admin_dashboard_summary() from public, anon;
+grant execute on function public.admin_dashboard_summary() to authenticated;
+
 -- Public daily challenge visibility follows the configured event dates, not a stale hard-coded window.
 drop policy if exists "Anon can read published event challenges" on public.event_daily_challenges;
 create policy "Anon can read published event challenges"
