@@ -363,8 +363,8 @@ async function inspect(label, contextOptions) {
     await page.locator("#a11y-panel-close").click();
     await page.waitForFunction(() => document.querySelector("#a11y-panel")?.hidden === true);
 
-    const dragHandle = page.locator(".race-radio__drag-handle");
-    assert.equal(await dragHandle.isVisible(), true, label + ": radio drag handle is visible");
+    const dragHandle = page.locator("#race-radio-restore");
+    assert.equal(await dragHandle.isVisible(), true, label + ": minimized radio restore control is visible and draggable");
     const before = await page.locator("#race-radio").boundingBox();
     await dragHandle.focus();
     await page.keyboard.press("ArrowRight");
