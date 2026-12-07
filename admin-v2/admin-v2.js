@@ -562,7 +562,7 @@ async function prepareEmailCampaign(event){
  button.disabled=true;$("#operations-campaign-status").textContent="Pripremam listu primalaca…";
  try{
   const recipients=await fetchCampaignRecipients(audience);if(!recipients.length)throw new Error("Nema primalaca u odabranoj grupi.");
-  const quote=value=>{let text=String(value??"");if(/^[\\t\\r ]*[=+\\-@]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';};
+  const quote=value=>{let text=String(value??"");if(/^[\t\r ]*[=+\-@]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';};
   const csv="\uFEFF"+[["E-mail","Ime i prezime","Kod učesnika"],...recipients.map(item=>[item.email,item.full_name,item.participant_code])].map(row=>row.map(quote).join(";")).join("\r\n");
   downloadFile("primaoci-kampanje-"+new Date().toISOString().slice(0,10)+".csv",csv,"text/csv;charset=utf-8");
   downloadFile("tekst-kampanje.txt","NASLOV: "+subject+"\n\n"+message,"text/plain;charset=utf-8");
@@ -778,9 +778,9 @@ function renderActivities(rows,targetId="activities-body"){
     rowCells(body,[who,type,distance,fmt(r.activity_date),pill(r.review_status),actions]);
   });
 }
-function csvValue(value){let text=String(value??"");if(/^[\\t\\r ]*[=+\\-@]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';}
+function csvValue(value){let text=String(value??"");if(/^[\t\r ]*[=+\-@]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';}
 function downloadCsvRows(filename,headers,rows){
- const csv="\\uFEFF"+[headers,...rows].map(row=>row.map(csvValue).join(";")).join("\\r\\n");
+ const csv="\uFEFF"+[headers,...rows].map(row=>row.map(csvValue).join(";")).join("\r\n");
  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),link=document.createElement("a");
  link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
