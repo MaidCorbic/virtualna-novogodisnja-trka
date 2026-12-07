@@ -18,6 +18,7 @@ Nova izolovana administrativna aplikacija za Virtualnu novogodišnju trku.
 - Email centar: pregled posljednjih 200 poruka, filteri po statusu, pretraga primaoca, brojači stanja i ponovni pokušaj failed poruke za super-admina; stvarno slanje ostaje na postojećem `send-admin-emails` Edge Function/CRON procesu.
 - Administratorske uloge: dodjela/ažuriranje i uklanjanje pet postojećih rola preko `admin_set_user_role`, `admin_remove_user_role`, `admin_list_user_roles`; samo super-admin.
 - Sigurnosni centar: MFA/AAL sesija, provjere Auth/RPC/tabela/Storage, administratorske notifikacije, sigurnosni događaji i audit za označavanje notifikacija.
+- Community centar: uređivanje zajedničkog kilometarskog cilja, dnevni izazovi (kreiranje, izmjena, objava, brisanje) i volonterske prijave sa statusom i internom napomenom; koristi postojeće RLS dozvole `activities.review`.
 - Promjena statusa poruke uz `support.manage` UI gate i audit zapis; statusi u UI-u ograničeni na vrijednosti iz osnovne šeme (`new`, `read`, `replied`, `archived`).
 - Statusne odluke nad prijavama, uz permission gate i audit zapis.
 - Moderacija aktivnosti: detaljni pregled, kontrolna lista, privatni dokazi preko signed URL-a, provjera dokaza, oznake duplikata, dodjela moderatora (samo super-admin), ponovno otvaranje odluke i historija promjena; koristi postojeće RLS/RPC funkcije.
