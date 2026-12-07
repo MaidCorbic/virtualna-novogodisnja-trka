@@ -159,4 +159,34 @@ grant execute on function public.admin_club_stats() to authenticated;
 revoke all on function public.admin_advanced_analytics() from public, anon;
 grant execute on function public.admin_advanced_analytics() to authenticated;
 
+-- Public daily challenge visibility follows the configured event dates, not a stale hard-coded window.
+drop policy if exists "Anon can read published event challenges" on public.event_daily_challenges;
+create policy "Anon can read published event challenges"
+on public.event_daily_challenges
+for select to anon
+using (
+  is_published = true
+  and exists (
+    select 1 from public.event_control_settings as ecs
+    where ecs.id = true
+      and challenge_date between ecs.event_start_date and ecs.event_end_date
+  )
+);
+
+drop policy if exists "Authenticated can read published challenges or administer" on public.event_daily_challenges;
+create policy "Authenticated can read published challenges or administer"
+on public.event_daily_challenges
+for select to authenticated
+using (
+  (
+    is_published = true
+    and exists (
+      select 1 from public.event_control_settings as ecs
+      where ecs.id = true
+        and challenge_date between ecs.event_start_date and ecs.event_end_date
+    )
+  )
+  or public.has_event_admin_permission('activities.review')
+);
+
 notify pgrst, 'reload schema';
