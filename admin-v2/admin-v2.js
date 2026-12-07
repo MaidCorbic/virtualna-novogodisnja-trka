@@ -181,14 +181,14 @@ async function openParticipantDetails(participant){
   if(typeof dialog.showModal==="function"&&!dialog.open)dialog.showModal();else if(!dialog.open)dialog.setAttribute("open","");
   try{
     const {data,error}=await raceSupabase.from("participants")
-      .select("id,participant_code,full_name,email,phone,city,country,club_name,age,gender,is_minor,guardian_name,guardian_email,registration_status,achievement_approved,achievement_approved_at,created_at,public_name_consent,verification_id")
+      .select("id,participant_code,full_name,email,city,country,club_name,age,gender,is_minor,guardian_name,guardian_email,registration_status,achievement_approved,achievement_approved_at,created_at")
       .eq("id",participant.id).single();
     if(error)throw error;
     detailParticipant=data;$("#participant-detail-title").textContent=data.full_name||"Detalji učesnika";
     const profile=document.createElement("div");profile.className="participant-detail-grid";
     const gender={female:"Žensko",male:"Muško",other:"Drugo",prefer_not_to_say:"Ne želi navesti"};
     [
-      ["Učesnički kod",data.participant_code],["E-mail",data.email],["Telefon",data.phone],
+      ["Učesnički kod",data.participant_code],["E-mail",data.email],
       ["Status prijave",statusText(data.registration_status)],["Grad",data.city],["Država",data.country],
       ["Sportski klub",data.club_name],["Dob",data.age?data.age+" godina":null],
       ["Spol",gender[data.gender]||data.gender],["Maloljetan učesnik",data.is_minor?"Da":"Ne"],
