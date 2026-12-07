@@ -14,6 +14,7 @@ Nova izolovana administrativna aplikacija za Virtualnu novogodišnju trku.
 - Centar diploma: kandidati kroz `admin_diploma_candidates()`, izdavanje i opoziv kroz postojeće `admin_issue_certificate()` / `admin_revoke_certificate()` RPC funkcije.
 - Žalbe: server-side paginacija (20), filter statusa, detalji aktivnosti, siguran signed URL za privatni dokaz (5 minuta) i odluka moderatora uz obavezno obrazloženje za prihvatanje/odbijanje.
 - Centar klubova: postojeći `admin_club_stats()` server-side agregat, pretraga po nazivu/državi i sortiranje po članovima, kilometrima ili nazivu; prikazuje samo odobrene učesnike i odobrene aktivnosti u periodu događaja. Pregledni modul bez mutacija.
+- Centar javnih objava: super-admin CRUD bez brisanja, kreiranje i uređivanje naslova/teksta/tipa/vremenskog prozora, statusi aktivna/zakazana/istekla/arhivirana, aktiviranje i arhiviranje preko `is_active`; sve mutacije imaju audit zapis i koriste postojeći RLS na `event_public_notices`.
 - Promjena statusa poruke uz `support.manage` UI gate i audit zapis; statusi u UI-u ograničeni na vrijednosti iz osnovne šeme (`new`, `read`, `replied`, `archived`).
 - Statusne odluke nad prijavama, uz permission gate i audit zapis.
 - Moderacija aktivnosti: detaljni pregled, kontrolna lista, privatni dokazi preko signed URL-a, provjera dokaza, oznake duplikata, dodjela moderatora (samo super-admin), ponovno otvaranje odluke i historija promjena; koristi postojeće RLS/RPC funkcije.
@@ -30,7 +31,7 @@ Otvori `admin-v2/index.html` kroz lokalni HTTP server. ES modules ne rade pouzda
 1. Prenijeti postojeće operacije koristeći provjerene RPC/Edge Function i audit tokove.
 2. Implementirati potpunu server-side paginaciju i filtere.
 3. Dovršiti inbox: privatni prilozi putem signed URL-a, interne bilješke i dodjela agenta kroz potvrđene backend dozvole.
-4. Prenijeti javne objave, email red, role management i security center.
+4. Prenijeti email red, role management i security center.
 5. Dodati testove za role scopes, MFA, mobilni prikaz i sve mutacije.
 6. Staging deployment i regresijska provjera.
 7. Tek nakon odobrenja prebaciti admin rutu i zasebnim cleanup PR-om ukloniti legacy frontend. Ne brisati podatke ni sigurnosne SQL migracije.
