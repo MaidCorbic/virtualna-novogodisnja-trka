@@ -85,10 +85,12 @@
       window.setTimeout(focusPanelEntry, 0);
     });
   });
-  const navOpenButton = document.getElementById('nav-a11y-open');
-  navOpenButton?.addEventListener('click', () => {
-    panel.open = true;
-    focusPanelEntry();
+  const navOpenButtons = document.querySelectorAll('#nav-a11y-open, #nav-a11y-open-desktop');
+  navOpenButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      panel.open = true;
+      focusPanelEntry();
+    });
   });
 
   document.addEventListener('keydown', event => {
