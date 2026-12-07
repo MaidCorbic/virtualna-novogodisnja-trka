@@ -640,7 +640,11 @@ $("#participant-search").addEventListener("keydown",e=>{if(e.key==="Enter"){part
 $("#participant-status").addEventListener("change",()=>{participantPage=0;loadParticipants();});
 $("#participant-detail-close").addEventListener("click",()=>$("#participant-detail-dialog").close());
 $("#participant-detail-dialog").addEventListener("click",e=>{if(e.target===$("#participant-detail-dialog"))$("#participant-detail-dialog").close();});
-$("#activities-refresh").addEventListener("click",loadActivities);
+$("#activities-refresh").addEventListener("click",()=>{activityPage=0;loadActivities();});
+$("#activity-search").addEventListener("keydown",e=>{if(e.key==="Enter"){activityPage=0;loadActivities();}});
+$("#activity-status").addEventListener("change",()=>{activityPage=0;loadActivities();});
+$("#activity-detail-close").addEventListener("click",()=>$("#activity-detail-dialog").close());
+$("#activity-detail-dialog").addEventListener("click",e=>{if(e.target===$("#activity-detail-dialog"))$("#activity-detail-dialog").close();});
 $("#messages-refresh").addEventListener("click",loadMessages);
 $("#diplomas-refresh").addEventListener("click",loadDiplomas);
 $("#appeals-refresh").addEventListener("click",()=>{appealPage=0;loadAppeals();});
