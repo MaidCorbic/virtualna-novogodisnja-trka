@@ -1991,3 +1991,29 @@ html body #glavni-sadrzaj section#rezultati > .wrap > #poredak {
     font-size: clamp(22px, 6.2vw, 27px) !important;
   }
 }
+
+
+/* Keep the administrator entry as a distinct, accessible full-width action in the mobile menu. */
+@media (max-width: 760px) {
+  #glavna-navigacija .nav-group-settings > .nav-admin {
+    display: flex !important;
+    grid-column: 1 / -1 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    padding: 10px 12px !important;
+    margin: 8px 0 4px !important;
+    box-sizing: border-box !important;
+    border: 1px solid rgba(29, 105, 149, .28) !important;
+    border-radius: 11px !important;
+    background: linear-gradient(120deg, #17618e 0%, #2388b8 55%, #2b9bc1 100%) !important;
+    color: #ffffff !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+    text-align: center !important;
+    text-decoration: none !important;
+  }
+}
