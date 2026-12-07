@@ -29,12 +29,13 @@
   audio.volume = Number(volume.value || 0.65);
 
   const words = {
-    bs: { title:"COOL FM · RADIO UŽIVO", idle:"Spremno za slušanje", connecting:"Povezivanje sa stanicom…", live:"Emitovanje uživo", paused:"Reprodukcija pauzirana", error:"Radio trenutno nije dostupan", play:"Pokreni radio", pause:"Pauziraj radio", expand:"Otvori kontrole radija", collapse:"Sakrij kontrole radija", minimize:"Minimiziraj radio", restore:"Vrati radio player", volume:"Jačina zvuka", open:"Otvori Cool FM player" },
-    en: { title:"COOL FM · LIVE RADIO", idle:"Ready to listen", connecting:"Connecting to station…", live:"Live broadcast", paused:"Playback paused", error:"Radio is currently unavailable", play:"Play radio", pause:"Pause radio", expand:"Open radio controls", collapse:"Hide radio controls", minimize:"Minimize radio", restore:"Restore radio player", volume:"Volume", open:"Open Cool FM player" },
-    de: { title:"COOL FM · LIVE-RADIO", idle:"Bereit zum Anhören", connecting:"Verbindung wird hergestellt…", live:"Live-Übertragung", paused:"Wiedergabe pausiert", error:"Radio ist derzeit nicht verfügbar", play:"Radio abspielen", pause:"Radio pausieren", expand:"Radiosteuerung öffnen", collapse:"Radiosteuerung schließen", minimize:"Radio minimieren", restore:"Radio-Player wiederherstellen", volume:"Lautstärke", open:"Cool-FM-Player öffnen" }
+    bs: { title:"COOL FM · RADIO UŽIVO", idle:"Spremno za slušanje", connecting:"Povezivanje sa stanicom…", live:"Emitovanje uživo", paused:"Reprodukcija pauzirana", error:"Radio trenutno nije dostupan", play:"Pokreni radio", pause:"Pauziraj radio", expand:"Otvori kontrole radija", collapse:"Sakrij kontrole radija", minimize:"Minimiziraj radio", restore:"Vrati radio player", volume:"Jačina zvuka", open:"Otvori web stranicu stanice" },
+    en: { title:"COOL FM · LIVE RADIO", idle:"Ready to listen", connecting:"Connecting to station…", live:"Live broadcast", paused:"Playback paused", error:"Radio is currently unavailable", play:"Play radio", pause:"Pause radio", expand:"Open radio controls", collapse:"Hide radio controls", minimize:"Minimize radio", restore:"Restore radio player", volume:"Volume", open:"Open station website" },
+    de: { title:"COOL FM · LIVE-RADIO", idle:"Bereit zum Anhören", connecting:"Verbindung wird hergestellt…", live:"Live-Übertragung", paused:"Wiedergabe pausiert", error:"Radio ist derzeit nicht verfügbar", play:"Radio abspielen", pause:"Radio pausieren", expand:"Radiosteuerung öffnen", collapse:"Radiosteuerung schließen", minimize:"Radio minimieren", restore:"Radio-Player wiederherstellen", volume:"Lautstärke", open:"Sender-Website öffnen" }
   };
   let state = "idle";
   let currentStationIndex = 0;
+  let switchingStation = false;
 
   function language() {
     const selected = document.getElementById("language-select")?.value || "";
@@ -92,6 +93,7 @@
     const nextIndex = (index + STATIONS.length) % STATIONS.length;
     if (nextIndex === currentStationIndex) return;
     const shouldResume = state === "live" || state === "connecting";
+    switchingStation = shouldResume;
     audio.pause();
     currentStationIndex = nextIndex;
     audio.src = STATIONS[currentStationIndex].url;
@@ -99,6 +101,7 @@
     state = "idle";
     render();
     if (shouldResume) startPlayback();
+    else switchingStation = false;
   }
 
   playButton.addEventListener("click", () => {
@@ -126,14 +129,14 @@
   volume.addEventListener("input", () => {
     audio.volume = Number(volume.value);
   });
-  audio.addEventListener("playing", () => { state = "live"; render(); });
+  audio.addEventListener("playing", () => { switchingStation = false; state = "live"; render(); });
   audio.addEventListener("waiting", () => {
     if (!audio.paused) { state = "connecting"; render(); }
   });
   audio.addEventListener("pause", () => {
-    if (state === "live" || state === "connecting") { state = "paused"; render(); }
+    if (!switchingStation && (state === "live" || state === "connecting")) { state = "paused"; render(); }
   });
-  audio.addEventListener("error", () => { state = "error"; render(); });
+  audio.addEventListener("error", () => { switchingStation = false; state = "error"; render(); });
   window.addEventListener("race-language-change", render);
 
   // Mobile visitors can reposition the player with its radio-icon handle.
