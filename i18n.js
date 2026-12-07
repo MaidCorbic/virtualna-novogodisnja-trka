@@ -859,23 +859,16 @@
   try { initialTheme = localStorage.getItem("race-theme") || "light"; } catch {}
   setTheme(initialTheme);
   if (themeButton) {
+    // A single tap immediately switches the complete site palette.
+    themeButton.removeAttribute("aria-haspopup");
+    themeButton.removeAttribute("aria-controls");
+    themeButton.setAttribute("aria-expanded", "false");
+    themeMenu.hidden = true;
     themeButton.addEventListener("click", () => {
-      const open = themeButton.getAttribute("aria-expanded") === "true";
-      if (open) closeThemeMenu();
-      else {
-        renderThemeMenu();
-        themeMenu.hidden = false;
-        themeButton.setAttribute("aria-expanded", "true");
-      }
-    });
-    document.addEventListener("click", (event) => {
-      if (!themeMenu.contains(event.target) && !themeButton.contains(event.target)) closeThemeMenu();
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !themeMenu.hidden) {
-        closeThemeMenu();
-        themeButton.focus();
-      }
+      const current = root.dataset.palette || "light";
+      setTheme(current === "dark" ? "light" : "dark");
+      themeMenu.hidden = true;
+      themeButton.setAttribute("aria-expanded", "false");
     });
     window.addEventListener("race-language-change", renderThemeMenu);
   }
