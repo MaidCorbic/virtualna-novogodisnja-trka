@@ -725,7 +725,7 @@ function renderActivities(rows,targetId="activities-body"){
 }
 function csvValue(value){const text=String(value??"");return '"'+text.replace(/"/g,'""')+'"';}
 function downloadCsvRows(filename,headers,rows){
- const csv="\\uFEFF"+[headers,...rows].map(row=>row.map(csvValue).join(";")).join("\\r\\n");
+ const csv="\uFEFF"+[headers,...rows].map(row=>row.map(csvValue).join(";")).join("\r\n");
  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),link=document.createElement("a");
  link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
