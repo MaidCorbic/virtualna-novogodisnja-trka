@@ -1746,3 +1746,28 @@ html body section#privatnost .privacy-contact-line {
   align-items: center !important;
   justify-content: center !important;
 }
+
+
+/* Restore the public leaderboard on every device.
+   It lives inside #rezultati in the current HTML, so hide only the surrounding
+   official-results content instead of hiding its parent section. */
+html body #glavni-sadrzaj section#rezultati {
+  display: block !important;
+  visibility: visible !important;
+}
+
+html body #glavni-sadrzaj section#rezultati > .wrap {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html body #glavni-sadrzaj section#rezultati > .wrap > :not(#poredak) {
+  display: none !important;
+}
+
+html body #glavni-sadrzaj section#rezultati > .wrap > #poredak {
+  display: block !important;
+  visibility: visible !important;
+}
