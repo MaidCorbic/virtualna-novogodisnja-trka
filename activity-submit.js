@@ -43,8 +43,8 @@ if (form) {
     const dateInput = form.elements.namedItem("activity_date");
     const eventStartDate = String(settings.event_start_date || "");
     const eventEndDate = String(settings.event_end_date || "");
-    if (dateInput && /^\\d{4}-\\d{2}-\\d{2}$/.test(eventStartDate) &&
-        /^\\d{4}-\\d{2}-\\d{2}$/.test(eventEndDate) && eventStartDate <= eventEndDate) {
+    if (dateInput && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(eventStartDate) &&
+        /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(eventEndDate) && eventStartDate <= eventEndDate) {
       dateInput.min = eventStartDate;
       dateInput.max = isDateWithinRange(today, eventStartDate, eventEndDate) ? today : eventEndDate;
     }
