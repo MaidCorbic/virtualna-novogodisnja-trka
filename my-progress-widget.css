@@ -32,6 +32,10 @@
 .my-progress-widget__actions button{min-height:34px!important;background:rgba(255,255,255,.08)!important;color:#f2d69d!important}
 .my-progress-widget__pill:focus-within,.my-progress-widget__panel :focus-visible{outline:3px solid #efd39b!important;outline-offset:3px!important}
 .my-progress-widget.is-dragging{opacity:.92!important}.my-progress-widget__drag:active{cursor:grabbing!important}
-@media(max-width:760px){.my-progress-widget{right:max(12px,env(safe-area-inset-right,0px))!important;bottom:calc(64px + env(safe-area-inset-bottom,0px))!important;max-width:calc(100vw - 24px)!important}.my-progress-widget__pill{gap:6px!important;padding:6px 9px 6px 6px!important}.my-progress-widget__toggle strong{max-width:145px!important;font-size:10px!important}.my-progress-widget__panel{width:min(330px,calc(100vw - 24px))!important;padding:16px!important}}
-@media(max-width:380px){.my-progress-widget{bottom:calc(62px + env(safe-area-inset-bottom,0px))!important}.my-progress-widget__drag{display:none!important}.my-progress-widget__toggle strong{max-width:138px!important}}
+@media(max-width:760px){.my-progress-widget{right:max(12px,env(safe-area-inset-right,0px))!important;bottom:calc(64px + env(safe-area-inset-bottom,0px))!important;max-width:calc(100vw - 24px)!important}.my-progress-widget.is-user-positioned{right:auto!important;bottom:auto!important;left:var(--my-progress-left)!important;top:var(--my-progress-top)!important}.my-progress-widget__pill{gap:6px!important;padding:6px 9px 6px 6px!important}.my-progress-widget__toggle strong{max-width:145px!important;font-size:10px!important}.my-progress-widget__panel{width:min(330px,calc(100vw - 24px))!important;padding:16px!important}}
+@media(max-width:380px){.my-progress-widget{bottom:calc(62px + env(safe-area-inset-bottom,0px))!important}.my-progress-widget__toggle strong{max-width:138px!important}}
 @media(prefers-reduced-motion:reduce){.my-progress-widget__track>span{transition:none!important}}
+
+/* Mobile floating-control behaviour aligned with the radio player. */
+.my-progress-widget__drag{touch-action:none!important;-webkit-tap-highlight-color:transparent!important}
+.my-progress-widget.is-dragging{transition:none!important;user-select:none!important}
