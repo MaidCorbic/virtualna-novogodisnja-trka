@@ -1638,3 +1638,26 @@ picture img,
     min-width: 0 !important;
   }
 }
+
+
+/* Final mobile/tablet override: remove visual centring from all Privacy Policy copy. */
+@media only screen and (max-width: 1024px) {
+  html body #glavni-sadrzaj section#privatnost,
+  html body #glavni-sadrzaj section#privatnost *:not(svg):not(path) {
+    text-align: left !important;
+  }
+
+  html body #glavni-sadrzaj section#privatnost .privacy-overview-card,
+  html body #glavni-sadrzaj section#privatnost .privacy-overview-card > div,
+  html body #glavni-sadrzaj section#privatnost .privacy-card summary,
+  html body #glavni-sadrzaj section#privatnost .privacy-card-content {
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+  }
+
+  html body #glavni-sadrzaj section#privatnost .privacy-overview-card > div,
+  html body #glavni-sadrzaj section#privatnost .privacy-card-content {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
