@@ -1482,3 +1482,29 @@ picture img,
     width: calc(100% - 24px) !important;
   }
 }
+
+/* Desktop-only motion polish: distinct entrances for individual sections. */
+@media(min-width:761px){
+#glavni-sadrzaj.section-reveal-ready>section[data-reveal-variant]{transition:opacity .72s cubic-bezier(.2,.72,.2,1),transform .86s cubic-bezier(.18,.72,.22,1),filter .78s ease,clip-path .86s cubic-bezier(.18,.72,.22,1)!important;transition-delay:var(--reveal-delay,0ms)!important;filter:blur(4px)}
+#glavni-sadrzaj.section-reveal-ready>section[data-reveal-variant=rise]{transform:translate3d(0,34px,0)}
+#glavni-sadrzaj.section-reveal-ready>section[data-reveal-variant=slide-left]{transform:translate3d(-38px,12px,0)}
+#glavni-sadrzaj.section-reveal-ready>section[data-reveal-variant=slide-right]{transform:translate3d(38px,12px,0)}
+#glavni-sadrzaj.section-reveal-ready>section[data-reveal-variant=soft-zoom]{transform:translate3d(0,18px,0) scale(.965)}
+#glavni-sadrzaj.section-reveal-ready>section[data-reveal-variant=tilt-up]{transform:translate3d(0,24px,0) rotate(-.8deg)}
+#glavni-sadrzaj.section-reveal-ready>section[data-reveal-variant=sweep]{transform:translate3d(22px,22px,0) scale(.985);clip-path:inset(0 0 7% 0 round 22px)}
+#glavni-sadrzaj.section-reveal-ready>section.is-section-visible[data-reveal-variant]{opacity:1;transform:translate3d(0,0,0) scale(1) rotate(0);filter:none;clip-path:inset(0 0 0 0 round 0);transition-delay:0ms!important;will-change:auto}
+#pocetak .hero-copy{animation:vnt-hero-copy-enter .78s cubic-bezier(.18,.72,.22,1) both}
+#pocetak .hero-challenge-carousel{animation:vnt-hero-card-enter .9s .12s cubic-bezier(.18,.72,.22,1) both}
+#pocetak .hero-event-card.challenge-glow-card{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+#pocetak .hero-event-card.challenge-glow-card:hover{transform:translateY(-5px);border-color:rgba(232,196,119,.72);box-shadow:0 22px 52px rgba(2,13,28,.3),0 0 0 1px rgba(232,196,119,.12)}
+#pocetak .hero-actions .button{transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+#pocetak .hero-actions .button:hover{transform:translateY(-3px);filter:brightness(1.04)}
+#glavni-sadrzaj .step-card,#glavni-sadrzaj .activity-tile-premium,#glavni-sadrzaj .faq-item{transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+#glavni-sadrzaj .step-card:hover,#glavni-sadrzaj .activity-tile-premium:hover,#glavni-sadrzaj .faq-item:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(13,35,57,.1)}
+}
+@keyframes vnt-hero-copy-enter{from{opacity:0;transform:translate3d(-18px,14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes vnt-hero-card-enter{from{opacity:0;transform:translate3d(20px,16px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@media(prefers-reduced-motion:reduce){
+#pocetak .hero-copy,#pocetak .hero-challenge-carousel{animation:none!important}
+#pocetak .hero-event-card.challenge-glow-card,#pocetak .hero-actions .button,#glavni-sadrzaj .step-card,#glavni-sadrzaj .activity-tile-premium,#glavni-sadrzaj .faq-item{transition:none!important}
+}
