@@ -22,7 +22,7 @@ Nova izolovana administrativna aplikacija za Virtualnu novogodišnju trku.
 - Community centar: uređivanje zajedničkog kilometarskog cilja, dnevni izazovi (kreiranje, izmjena, objava, brisanje) i volonterske prijave sa statusom i internom napomenom; koristi postojeće RLS dozvole `activities.review`.
 - Operacije: centralne postavke događaja preko `admin_get_event_control_settings()` / `admin_update_event_control_settings()`, uz super-admin gate, potvrdu promjena i audit zapis; operativni JSON snapshot sa upozorenjem da nije puni backup; priprema e-mail kampanje sa CSV primaocima i TXT tekstom bez automatskog slanja.
 - Kontrolna lista: zajednički operativni zadaci, standardni početni skup od 10 stavki i praćenje napretka preko postojeće `admin_event_checklist` tabele; samo super-admin.
-- Napredna analitika: top finisheri i rezultati po državama preko postojećeg `admin_advanced_analytics()` RPC-a.
+- Napredna analitika: top finisheri i rezultati po državama preko postojećeg `admin_advanced_analytics()` RPC-a; nova migracija usklađuje klubove, analitiku i javne dnevne izazove s datumima iz `event_control_settings`.
 - Promjena statusa poruke uz `support.manage` UI gate i audit zapis; statusi u UI-u pokrivaju aktivne vrijednosti u produkcijskoj šemi (`new`, `read`, `in_progress`, `replied`, `resolved`, `rejected`, `archived`).
 - Statusne odluke nad prijavama, uz permission gate i audit zapis.
 - Moderacija aktivnosti: detaljni pregled, kontrolna lista, privatni dokazi preko signed URL-a, provjera dokaza, oznake duplikata, dodjela moderatora (samo super-admin), ponovno otvaranje odluke, historija promjena, SLA mjerenja, pregled rizika i dnevni trendovi; koristi postojeće RLS/RPC funkcije.
