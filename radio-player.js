@@ -23,7 +23,10 @@
   const STATIONS = [
     { name: "COOL FM", url: "https://live.coolradio.rs/cool128", website: "https://coolradio.rs/player/" },
     { name: "Radio Sarajevo", url: "https://443-1.autopo.st/45?type=http", website: "https://radiosarajevo.ba/" },
-    { name: "Antena Sarajevo", url: "https://stream.rsgmedia.ba/listen/antena_sarajevo/radio.mp3", website: "https://radio.antena.ba/" }
+    { name: "Antena Sarajevo", url: "https://stream.rsgmedia.ba/listen/antena_sarajevo/radio.mp3", website: "https://radio.antena.ba/" },
+    { name: "Radio MIX", url: "https://stream.rsgmedia.ba/listen/radio_mix/radio.mp3", website: "https://rsgmedia.ba/" },
+    { name: "Radio Džungla Doboj", url: "https://cast2.name.ba/proxy/dzungla/stream", website: "https://dzungla.net/radio-live/" },
+    { name: "Radio MIR Međugorje", url: "https://mirm.live/mir.mp3", website: "https://radio-medjugorje.com/" }
   ];
   audio.preload = "none";
   audio.volume = Number(volume.value || 0.65);
