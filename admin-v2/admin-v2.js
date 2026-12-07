@@ -39,7 +39,7 @@ function activateView(name){
   $("#crumb-title").textContent=active?.textContent.trim()||"Pregled";
   $("#sidebar").classList.remove("open");
   if(name==="participants")loadParticipants();
-  if(name==="activities")loadActivities();
+  if(name==="activities"){loadActivities();loadActivityInsights();}
   if(name==="messages")loadMessages();
   if(name==="diplomas")loadDiplomas();
   if(name==="appeals")loadAppeals();
@@ -822,6 +822,43 @@ async function updateParticipant(participant,nextStatus){
   try{await audit("participant_status","participant",participant.id,"Status prijave "+participant.participant_code+" promijenjen na "+nextStatus,{before:{registration_status:participant.registration_status},after:{registration_status:nextStatus}});}catch(e){showMessage("Status je promijenjen, ali audit zapis nije potvrđen: "+e.message,true);}
   await loadParticipants();await loadOverview();
 }
+async function loadActivitySlaMetrics(){
+ const summary=$("#activity-sla-summary"),body=$("#activity-sla-body");if(!permissions["activities.read"])return;
+ try{
+  const {data,error}=await raceSupabase.rpc("admin_activity_sla_metrics");if(error)throw error;const m=data||{};
+  summary.textContent=Number(m.pending_over_24h||0)+" aktivnosti čekaju duže od 24 sata · "+Number(m.pending_over_48h||0)+" duže od 48 sati · prosječno vrijeme obrade: "+(m.average_review_hours==null?"—":Number(m.average_review_hours).toLocaleString("bs-BA")+" sati");
+  body.replaceChildren();
+  for(const item of m.moderators||[])rowCells(body,[String(item.moderator_id||"").slice(0,8)||"—",Number(item.reviewed_count||0),item.average_hours==null?"—":Number(item.average_hours).toLocaleString("bs-BA")+" sati"]);
+  if(!body.children.length)empty(body,3,"Nema završenih moderacija za obračun prosjeka.");
+ }catch(error){summary.textContent="SLA mjerenja nisu dostupna: "+error.message;empty(body,3,"Podaci o moderatorima nisu dostupni.");}
+}
+async function loadActivityRiskOverview(){
+ const body=$("#activity-risk-body");if(!permissions["activities.read"])return;
+ try{
+  const {data,error}=await raceSupabase.rpc("admin_activity_risk_overview");if(error)throw error;body.replaceChildren();
+  if(!(data||[]).length){empty(body,6,"Nema učesnika s kombinovanim upozorenjima.");return;}
+  for(const item of data){
+   const person=document.createElement("div"),name=document.createElement("strong"),code=document.createElement("small");name.textContent=item.full_name||"Učesnik";code.className="secondary-cell";code.textContent=item.participant_code||"";person.append(name,code);
+   const action=actionButton("Otvori","",()=>{$("#activity-search").value=item.participant_code||item.full_name||"";activityPage=0;loadActivities();});
+   rowCells(body,[person,Number(item.rejected_count||0),Number(item.duplicate_count||0),Number(item.suspicious_count||0),Number(item.open_appeals||0),action]);
+  }
+ }catch(error){empty(body,6,"Pregled rizika nije dostupan: "+error.message);}
+}
+async function loadActivityTrends(){
+ const host=$("#activity-trend-chart");if(!permissions["activities.read"])return;
+ const from=$("#activity-trends-from").value||"2026-12-15",to=$("#activity-trends-to").value||"2027-01-03";
+ if(to<from){$("#activity-trend-summary").textContent="Kraj perioda mora biti nakon početka.";return;}
+ host.replaceChildren(Object.assign(document.createElement("p"),{className:"empty-state",textContent:"Učitavanje dnevne statistike…"}));
+ try{
+  const {data,error}=await raceSupabase.rpc("admin_activity_trends",{p_from:from,p_to:to});if(error)throw error;
+  const days=data||[],max=Math.max(1,...days.map(x=>Number(x.total||0))),total=days.reduce((n,x)=>n+Number(x.total||0),0),km=days.reduce((n,x)=>n+Number(x.km||0),0);
+  $("#activity-trend-summary").textContent=total+" aktivnosti · "+km.toLocaleString("bs-BA",{maximumFractionDigits:2})+" km · "+days.reduce((n,x)=>n+Number(x.approved||0),0)+" odobrenih";
+  host.replaceChildren();
+  for(const day of days){const col=document.createElement("div"),bar=document.createElement("div"),label=document.createElement("small"),count=document.createElement("strong");col.className="activity-trend-day";bar.className="activity-trend-bar";bar.style.height=Math.max(3,Number(day.total||0)/max*100)+"%";bar.title=fmt(day.activity_date)+": "+day.total+" aktivnosti · "+Number(day.km||0).toFixed(2)+" km";count.textContent=String(day.total||0);label.textContent=new Intl.DateTimeFormat("bs-BA",{day:"2-digit",month:"2-digit"}).format(new Date(String(day.activity_date).slice(0,10)+"T12:00:00"));col.append(count,bar,label);host.append(col);}
+  if(!days.length)host.append(Object.assign(document.createElement("p"),{className:"empty-state",textContent:"Nema podataka u odabranom periodu."}));
+ }catch(error){host.replaceChildren(Object.assign(document.createElement("p"),{className:"empty-state",textContent:"Trend nije dostupan: "+error.message}));}
+}
+async function loadActivityInsights(){await Promise.allSettled([loadActivitySlaMetrics(),loadActivityRiskOverview(),loadActivityTrends()]);}
 async function loadActivities(){
   if(!permissions["activities.read"]){empty($("#activities-body"),6,"Nemaš dozvolu za pregled aktivnosti.");return;}
   const body=$("#activities-body");body.replaceChildren();
@@ -1055,10 +1092,13 @@ $("#participant-search").addEventListener("keydown",e=>{if(e.key==="Enter"){part
 $("#participant-status").addEventListener("change",()=>{participantPage=0;loadParticipants();});
 $("#participant-detail-close").addEventListener("click",()=>$("#participant-detail-dialog").close());
 $("#participant-detail-dialog").addEventListener("click",e=>{if(e.target===$("#participant-detail-dialog"))$("#participant-detail-dialog").close();});
-$("#activities-refresh").addEventListener("click",()=>{activityPage=0;loadActivities();});
+$("#activities-refresh").addEventListener("click",()=>{activityPage=0;loadActivities();loadActivityInsights();});
 $("#activity-search").addEventListener("keydown",e=>{if(e.key==="Enter"){activityPage=0;loadActivities();}});
 $("#activity-status").addEventListener("change",()=>{activityPage=0;loadActivities();});
 $("#activity-detail-close").addEventListener("click",()=>$("#activity-detail-dialog").close());
+$("#activity-sla-refresh").addEventListener("click",loadActivitySlaMetrics);
+$("#activity-risk-refresh").addEventListener("click",loadActivityRiskOverview);
+$("#activity-trends-refresh").addEventListener("click",loadActivityTrends);
 $("#activity-detail-dialog").addEventListener("click",e=>{if(e.target===$("#activity-detail-dialog"))$("#activity-detail-dialog").close();});
 $("#messages-refresh").addEventListener("click",loadMessages);
 $("#diplomas-refresh").addEventListener("click",loadDiplomas);
