@@ -28,3 +28,15 @@
 .activity-history-card small{font-size:9px;color:#8793a2;overflow-wrap:anywhere}
 .activity-history-card p{font-size:10px;margin:0;white-space:pre-wrap}
 @media(max-width:760px){.activity-detail-dialog{padding:16px;width:calc(100vw - 18px);max-height:calc(100dvh - 18px)}.activity-detail-controls{grid-template-columns:1fr}.activity-detail-controls .button{width:100%}}
+
+.notice-dialog{width:min(680px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff;color:var(--ink);box-shadow:0 25px 80px #101b2d40}
+.notice-dialog::backdrop{background:#0c1728a8;backdrop-filter:blur(3px)}
+.notice-dialog form{display:grid;gap:10px}
+.notice-dialog label{display:block;margin:5px 0 6px;color:#526075;font-size:10px;font-weight:700}
+.notice-dialog input,.notice-dialog select,.notice-dialog textarea{width:100%;min-height:40px;border:1px solid #dfe5ec;border-radius:8px;padding:9px 11px;background:#fff;color:#28364a;font:inherit;font-size:11px}
+.notice-dialog textarea{resize:vertical;line-height:1.55}
+.notice-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.notice-form-grid>div:first-child{grid-column:1/-1}
+.notice-form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:4px}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:600px){.notice-dialog{padding:16px}.notice-form-grid{grid-template-columns:1fr}.notice-form-grid>div:first-child{grid-column:auto}.row-actions .button{padding:8px 9px}}
