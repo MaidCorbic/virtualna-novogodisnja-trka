@@ -554,6 +554,8 @@ async function inspect(label, contextOptions) {
     duplicateIds: [...document.querySelectorAll("[id]")].map(n => n.id)
       .filter((id, i, all) => all.indexOf(id) !== i),
     registrationDisabled: !!document.querySelector("#registration-form fieldset:disabled"),
+    floatingProgressWidgetRemoved: !document.querySelector("#my-progress-widget"),
+    participantProgressSectionPresent: !!document.querySelector("#provjera-statusa #participant-status-form"),
     registrationSettingsLoaded: document.querySelector("#registration-form")?.dataset.eventSettingsLoaded === "true",
     registrationOpen: document.querySelector("#registration-form")?.dataset.registrationOpen === "true",
     activitySettingsLoaded: document.querySelector("#activity-submit-form")?.dataset.eventSettingsLoaded === "true",
@@ -752,6 +754,8 @@ async function inspect(label, contextOptions) {
   assert.ok(metrics.title.toLocaleLowerCase("bs").includes("virtualna novogodišnja trka"), `${label}: page title`);
   assert.deepEqual(metrics.missingAnchors, [], `${label}: broken in-page links`);
   assert.deepEqual(metrics.duplicateIds, [], `${label}: duplicate IDs`);
+  assert.equal(metrics.floatingProgressWidgetRemoved, true, `${label}: floating progress button is removed from the footer area`);
+  assert.equal(metrics.participantProgressSectionPresent, true, `${label}: full participant progress form remains available`);
   assert.equal(metrics.registrationSettingsLoaded, true, `${label}: registration uses verified central event settings`);
   assert.equal(metrics.registrationDisabled, !metrics.registrationOpen, `${label}: registration form follows the central registration window`);
   assert.equal(metrics.registrationOpen, metrics.eventStatus === "open", `${label}: header status and registration form share one schedule`);
