@@ -358,12 +358,14 @@ async function inspect(label, contextOptions) {
   await page.waitForTimeout(1200);
   if (label.startsWith("mobile")) {
     const accessibilityButton = page.locator("#nav-a11y-open");
-    assert.equal(await accessibilityButton.isVisible(), true, label + ": accessibility control is beside Instagram in the header");
+    assert.equal(await accessibilityButton.isVisible(), true, label + ": accessibility control is available in the header");
+    assert.equal(await page.locator(".a11y-widget").count(), 0, label + ": the floating accessibility launcher is removed");
     await accessibilityButton.click();
-    await page.waitForFunction(() => document.querySelector("#a11y-panel")?.open === true);
+    await page.waitForFunction(() => document.querySelector("#a11y-panel")?.hidden === false);
+    assert.equal(await page.locator("#a11y-panel").getAttribute("role"), "dialog", label + ": accessibility preferences open in a modal dialog");
     assert.equal(await page.locator("#a11y-panel-close").isVisible(), true, label + ": accessibility panel opens from the header control");
     await page.locator("#a11y-panel-close").click();
-    await page.waitForFunction(() => document.querySelector("#a11y-panel")?.open === false);
+    await page.waitForFunction(() => document.querySelector("#a11y-panel")?.hidden === true);
 
     const dragHandle = page.locator(".race-radio__drag-handle");
     assert.equal(await dragHandle.isVisible(), true, label + ": radio drag handle is visible");
