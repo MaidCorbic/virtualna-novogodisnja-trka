@@ -1,11 +1,13 @@
 (() => {
   "use strict";
 
-  const mobileQuery = window.matchMedia("(max-width: 760px), (hover: none) and (pointer: coarse)");
   const main = document.getElementById("glavni-sadrzaj");
-  if (!mobileQuery.matches || !main) return;
+  if (!main) return;
 
-  const storageKey = "vnt-mobile-last-section-v1";
+  // One shared key works across desktop and mobile. Read the former mobile
+  // key as a fallback so existing visitors keep their saved location.
+  const storageKey = "vnt-last-section-v2";
+  const legacyStorageKey = "vnt-mobile-last-section-v1";
   const sections = Array.from(main.querySelectorAll(":scope > section[id]"));
   if (!sections.length) return;
 
@@ -17,16 +19,17 @@
 
   const readSavedPosition = () => {
     try {
-      const value = JSON.parse(sessionStorage.getItem(storageKey) || "null");
-      if (!value || typeof value.id !== "string" || !Number.isFinite(value.offset)) return null;
-      return value;
+      const current = JSON.parse(sessionStorage.getItem(storageKey) || "null");
+      const legacy = current || JSON.parse(sessionStorage.getItem(legacyStorageKey) || "null");
+      if (!legacy || typeof legacy.id !== "string" || !Number.isFinite(legacy.offset)) return null;
+      return legacy;
     } catch {
       return null;
     }
   };
 
   const findCurrentSection = () => {
-    const probeOffset = Math.max(70, Math.min(110, window.innerHeight * 0.16));
+    const probeOffset = Math.max(90, Math.min(150, window.innerHeight * 0.18));
     const probeY = window.scrollY + probeOffset;
     let selected = sections[0];
 
@@ -40,18 +43,19 @@
   };
 
   const savePosition = () => {
-    if (!mobileQuery.matches) return;
     const section = findCurrentSection();
     if (!section) return;
-
     const sectionTop = section.getBoundingClientRect().top + window.scrollY;
-    const offset = Math.max(0, Math.min(section.scrollHeight, window.scrollY - sectionTop));
+    const offset = Math.max(0, window.scrollY - sectionTop);
+    const value = {
+      id: section.id,
+      offset: Math.round(offset),
+      savedAt: Date.now()
+    };
     try {
-      sessionStorage.setItem(storageKey, JSON.stringify({
-        id: section.id,
-        offset: Math.round(offset),
-        savedAt: Date.now()
-      }));
+      sessionStorage.setItem(storageKey, JSON.stringify(value));
+      // Keep the legacy key current for older open tabs during this release.
+      sessionStorage.setItem(legacyStorageKey, JSON.stringify(value));
     } catch {}
   };
 
@@ -62,7 +66,7 @@
     scrollFrame = window.requestAnimationFrame(() => {
       scrollFrame = 0;
       const now = performance.now();
-      if (now - lastSavedAt < 220) return;
+      if (now - lastSavedAt < 180) return;
       lastSavedAt = now;
       savePosition();
     });
@@ -71,14 +75,17 @@
   window.addEventListener("scroll", scheduleSave, { passive: true });
   window.addEventListener("pagehide", savePosition);
   window.addEventListener("beforeunload", savePosition);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") savePosition();
+  });
 
-  // Restore only on an actual refresh. Normal links, explicit anchors and
-  // back/forward navigation keep their native browser behaviour.
+  // Restore only on a hard refresh. Anchors and browser history retain their
+  // native navigation behaviour.
   if (!isReload) return;
   const saved = readSavedPosition();
   if (!saved) return;
 
-  const target = sections.find((section) => section.id === saved.id);
+  const target = sections.find(section => section.id === saved.id);
   if (!target) return;
 
   let cancelled = false;
@@ -86,6 +93,7 @@
   let resizeObserver = null;
 
   const stopCorrection = () => {
+    if (cancelled) return;
     cancelled = true;
     if (correctionTimer) window.clearTimeout(correctionTimer);
     resizeObserver?.disconnect();
@@ -96,31 +104,31 @@
   };
 
   const restorePosition = () => {
-    if (cancelled || !mobileQuery.matches) return;
+    if (cancelled) return;
     const sectionTop = target.getBoundingClientRect().top + window.scrollY;
     const maxOffset = Math.max(0, target.scrollHeight - 1);
     const offset = Math.min(Math.max(0, saved.offset), maxOffset);
-    window.scrollTo({ top: Math.max(0, sectionTop + offset), behavior: "auto" });
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    window.scrollTo({ top: Math.min(maxScroll, Math.max(0, sectionTop + offset)), behavior: "auto" });
   };
 
   const startCorrectionWindow = () => {
     if (cancelled) return;
     restorePosition();
 
-    // Late-loading fonts and section data can shift content above the saved
-    // section. Correct that shift briefly, but stop as soon as the user acts.
+    // Re-correct shifts from fonts, images and deferred section content.
     if ("ResizeObserver" in window) {
       resizeObserver = new ResizeObserver(restorePosition);
       resizeObserver.observe(main);
     }
-    correctionTimer = window.setTimeout(stopCorrection, 3600);
+    correctionTimer = window.setTimeout(stopCorrection, 4200);
     window.addEventListener("touchstart", stopCorrection, { once: true, capture: true, passive: true });
     window.addEventListener("wheel", stopCorrection, { once: true, capture: true, passive: true });
     window.addEventListener("pointerdown", stopCorrection, { once: true, capture: true });
     window.addEventListener("keydown", stopCorrection, { once: true, capture: true });
   };
 
-  window.addEventListener("pageshow", (event) => {
+  window.addEventListener("pageshow", event => {
     if (event.persisted || cancelled) return;
     const waitForFonts = document.fonts?.ready || Promise.resolve();
     waitForFonts.catch(() => {}).then(() => {
