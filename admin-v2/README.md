@@ -2,22 +2,31 @@
 
 Nova izolovana administrativna aplikacija za Virtualnu novogodišnju trku.
 
-## Status
-- Implementirana je nova responsivna osnova za desktop, tablet i mobilne uređaje.
-- Aplikacija je izolovana u direktoriju `admin-v2/`; postojeći `admin.html` i njegove module nisu izmijenjeni.
-- Povezivanje koristi postojeći shared Supabase client, Supabase Auth i postojeći `is_event_admin()` RPC.
-- Nema novih tabela, migracija niti pristupa service-role ključu.
-- Nova verzija je početni UI/functional slice; kompletna migracija modula i regresijska provjera slijede prije promjene javne admin rute.
+## Implementirano u ovoj fazi
+- Responsive desktop/tablet/mobile shell i navigacija.
+- Login preko postojećeg Supabase Auth klijenta.
+- TOTP MFA challenge za postojeće faktore; admin provjera tek nakon AAL2 kada je MFA obavezan.
+- Učitavanje role/permission snapshot-a preko `admin_get_my_permissions()`.
+- Prikaz navigacije i sekcija prema permission scope-ovima.
+- Agregatni dashboard preko `admin_dashboard_summary()`.
+- Osnovni read-only prikaz učesnika, aktivnosti, poruka i audit loga.
+- Ograničeni upiti: liste koriste male stranice umjesto neograničenog učitavanja.
+- Nema novih tabela, migracija niti service-role ključa.
+
+## Trenutno ograničenje
+Ovo je staging/foundation build. Statusne odluke za registracije, moderacija aktivnosti, inbox obrada, diplome, uloge, Strava/evidence detalji, žalbe, email outbox i kontrolni centar još nisu preneseni. Nema produkcijskog prebacivanja.
 
 ## Lokalni pregled
-Otvori `admin-v2/index.html` kroz lokalni HTTP server (ES modules ne rade pouzdano na file://).
+Otvori `admin-v2/index.html` kroz lokalni HTTP server. ES modules ne rade pouzdano na `file://`.
 
 ## Sljedeće faze
-1. Integrisati postojeće module: registracije i statusne odluke, dokaze i moderaciju, žalbe, diplome, podršku, analitiku, obavijesti, uloge, MFA i audit.
-2. Uvesti server-side paginaciju i filtere za sve liste; bez neograničenih SELECT upita.
-3. Dodati MFA challenge/recovery tok usklađen s postojećim admin implementacijama.
-4. Dodati end-to-end provjere za mobile i desktop i regresiju sigurnosnih dozvola.
-5. Prebaciti admin rutu nakon staging provjere; zatim ukloniti legacy admin UI/module kroz odvojeni cleanup PR, bez brisanja podataka ili sigurnosnih SQL migracija.
+1. Prenijeti postojeće operacije koristeći provjerene RPC/Edge Function i audit tokove.
+2. Implementirati potpunu server-side paginaciju i filtere.
+3. Prenijeti detalje učesnika, privatne dokaze (signed URLs), žalbe i moderacijske checklist-e.
+4. Prenijeti podršku, diplome, klubove, javne objave, email red, role management i security center.
+5. Dodati testove za role scopes, MFA, mobilni prikaz i sve mutacije.
+6. Staging deployment i regresijska provjera.
+7. Tek nakon odobrenja prebaciti admin rutu i zasebnim cleanup PR-om ukloniti legacy frontend. Ne brisati podatke ni sigurnosne SQL migracije.
 
 ## Sigurnosna napomena
-Ovaj početni pregled ne omogućava mutacije nad prijavama ili aktivnostima. Za produkciju se svaka akcija mora povezati s postojećim RPC/Edge Function tokovima, dozvolama po ulozi, MFA pravilima i audit logom.
+Svaka mutacija mora biti autorizovana server-side kroz postojeće RLS/RPC/Edge Function politike. UI provjere nisu zamjena za backend dozvole.
