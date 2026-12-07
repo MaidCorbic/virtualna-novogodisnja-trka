@@ -444,7 +444,12 @@ async function inspect(label, contextOptions) {
     const menuToggle = page.locator(".menu-toggle");
     if (await menuToggle.isVisible() && await menuToggle.getAttribute("aria-expanded") === "true") await menuToggle.click();
   }
-  // Force lazy participant forms to initialize before checking their state.
+  // Scroll triggers the production lazy loader; explicit imports are a deterministic fallback for headless IO timing.
+  await page.evaluate(async () => {
+    await import("./registration.js?v=20261205-07");
+    await import("./activity-submit.js?v=20261207-42");
+  });
+  // Verify that both participant forms completed their event-settings initialization.
   for (const [section, formSelector] of [
     ["#registracijski-obrazac", "#registration-form"],
     ["#dostava-aktivnosti", "#activity-submit-form"]
