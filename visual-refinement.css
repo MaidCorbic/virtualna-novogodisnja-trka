@@ -1582,3 +1582,59 @@ picture img,
     margin: 0 !important;
   }
 }
+
+
+/* Volunteer and privacy copy: left-align mobile/tablet text and numbered rows. */
+@media only screen and (max-width: 1024px) {
+  html body #glavni-sadrzaj section#volonteri .volunteer-contribution-title,
+  html body #glavni-sadrzaj section#volonteri .volunteer-contributions > li,
+  html body #glavni-sadrzaj section#volonteri .volunteer-contributions > li :is(strong, span),
+  html body #glavni-sadrzaj section#volonteri .volunteer-process,
+  html body #glavni-sadrzaj section#volonteri .volunteer-process-kicker,
+  html body #glavni-sadrzaj section#volonteri .volunteer-process-list,
+  html body #glavni-sadrzaj section#volonteri .volunteer-process-list > li,
+  html body #glavni-sadrzaj section#volonteri .volunteer-process-list > li > div,
+  html body #glavni-sadrzaj section#volonteri .volunteer-process-list > li :is(strong, small),
+  html body #glavni-sadrzaj section#volonteri .volunteer-process > p {
+    text-align: left !important;
+  }
+
+  html body #glavni-sadrzaj section#volonteri .volunteer-contributions > li,
+  html body #glavni-sadrzaj section#volonteri .volunteer-process-list > li {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+  }
+
+  html body #glavni-sadrzaj section#volonteri .volunteer-contributions > li > :is(strong, span),
+  html body #glavni-sadrzaj section#volonteri .volunteer-process-list > li > div {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    text-align: left !important;
+  }
+
+  html body #glavni-sadrzaj section#privatnost .section-heading,
+  html body #glavni-sadrzaj section#privatnost .section-heading :is(h2, p),
+  html body #glavni-sadrzaj section#privatnost .privacy-overview-card,
+  html body #glavni-sadrzaj section#privatnost .privacy-overview-card > div,
+  html body #glavni-sadrzaj section#privatnost .privacy-overview-card :is(h3, p),
+  html body #glavni-sadrzaj section#privatnost .privacy-card summary,
+  html body #glavni-sadrzaj section#privatnost .privacy-card-content,
+  html body #glavni-sadrzaj section#privatnost .privacy-card-content :is(h3, p, li) {
+    text-align: left !important;
+  }
+
+  html body #glavni-sadrzaj section#privatnost .privacy-overview-card {
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+  }
+
+  html body #glavni-sadrzaj section#privatnost .privacy-overview-card > div {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+}
