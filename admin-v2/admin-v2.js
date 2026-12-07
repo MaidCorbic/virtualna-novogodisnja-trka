@@ -362,7 +362,7 @@ function renderNotices(){
   const body=$("#notices-body"),term=($("#notice-search").value||"").trim().toLocaleLowerCase("bs"),filter=$("#notice-filter").value;
   const rows=noticeRows.filter(item=>{
     const status=noticeWindowStatus(item),matches=(item.title+" "+item.message).toLocaleLowerCase("bs").includes(term);
-    return matches&&(filter==="all"||(filter==="active"&&item.is_active)||(filter==="inactive"&&!item.is_active)||(filter==="scheduled"&&status==="Zakazana")||(filter==="expired"&&status==="Istekla"));
+    return matches&&(filter==="all"||(filter==="active"&&status==="Aktivna")||(filter==="inactive"&&!item.is_active)||(filter==="scheduled"&&status==="Zakazana")||(filter==="expired"&&status==="Istekla"));
   });
   body.replaceChildren();
   if(!rows.length){empty(body,6,"Nema objava za odabrani filter.");return;}
@@ -863,7 +863,7 @@ async function openParticipantDetails(participant){
       const clubEditor=document.createElement("section");clubEditor.className="participant-detail-panel";
       const label=document.createElement("label");label.textContent="Sportski klub";label.htmlFor="participant-club-edit";
       const input=document.createElement("input");input.id="participant-club-edit";input.type="text";input.maxLength=120;input.value=data.club_name||"";input.placeholder="Naziv sportskog kluba";
-      const save=actionButton("Sačuvaj naziv kluba","primary",async()=>{save.disabled=true;try{const next=input.value.trim()||null;const {error}=await raceSupabase.from("participants").update({club_name:next}).eq("id",data.id);if(error)throw error;await audit("participant_club_updated","participant",data.id,"Ažuriran sportski klub učesnika",{before:{club_name:data.club_name||null},after:{club_name:next}});$("#participant-detail-status").textContent="Sportski klub je ažuriran.";await loadParticipants();await loadClubs();await openParticipantDetails(data);}catch(error){$("#participant-detail-status").textContent="Naziv kluba nije sačuvan: "+error.message;save.disabled=false;}});
+      const save=actionButton("Sačuvaj naziv kluba","primary",async()=>{save.disabled=true;try{const next=input.value.trim()||null;const {error}=await raceSupabase.from("participants").update({club_name:next}).eq("id",data.id);if(error)throw error;await audit("participant_club_updated","participant",data.id,"Ažuriran sportski klub učesnika",{before:{club_name:data.club_name||null},after:{club_name:next}});await loadParticipants();await loadClubs();await openParticipantDetails(data);$("#participant-detail-status").textContent="Sportski klub je ažuriran.";}catch(error){$("#participant-detail-status").textContent="Naziv kluba nije sačuvan: "+error.message;save.disabled=false;}});
       clubEditor.append(label,input,save);content.append(clubEditor);
     }
     const addSection=(title,id,cls)=>{const h=document.createElement("h3");h.className="participant-detail-section-title";h.textContent=title;const host=document.createElement("div");host.id=id;host.className=cls;content.append(h,host);return host;};
