@@ -10,7 +10,7 @@ let activityPage=0,activityTotal=0,assignableAdmins=[];
 let messagePage=0,messageTotal=0,selectedMessage=null;
 let diplomaRows=[],appealRows=[],appealPage=0,appealTotal=0,clubRows=[],noticeRows=[],editingNotice=null,emailRows=[],adminRoleRows=[],securityEventRows=[],adminNotificationRows=[],assignableSupportUsers=[];
 let detailParticipant=null,detailActivityPage=0,detailActivityTotal=0;
-let user=null, authorized=false, permissions={}, pendingMfaFactor=null, pendingMfaChallenge=null,pendingEnrollmentFactor=null,pendingEnrollmentChallenge=null,inactivityTimer=null;
+let user=null, authorized=false, permissions={}, pendingMfaFactor=null, pendingMfaChallenge=null,pendingEnrollmentFactor=null,pendingEnrollmentChallenge=null,inactivityTimer=null,adminAutoRefreshTimer=null;
 const ADMIN_IDLE_LIMIT_MS=12*60*60*1000;
 
 function showMessage(message, error=false){loginMessage.textContent=message||"";loginMessage.style.color=error?"#a94d46":"#31815a";}
@@ -20,7 +20,9 @@ function rowCells(body,cells){const tr=document.createElement("tr");cells.forEac
 function empty(body,cols,message){const tr=document.createElement("tr"),cell=td(message);cell.colSpan=cols;cell.className="empty-state";tr.append(cell);body.replaceChildren(tr);}
 function actionButton(label,kind,handler){const b=document.createElement("button");b.type="button";b.className="button "+(kind==="primary"?"button-primary":"button-outline");b.textContent=label;b.addEventListener("click",handler);return b;}
 async function audit(action,entityType,entityId,summary,metadata={}){const {error}=await raceSupabase.rpc("admin_write_audit_log",{p_action:action,p_entity_type:entityType,p_entity_id:String(entityId),p_summary:summary,p_metadata:metadata});if(error)throw error;}
-function resetAdminInactivityTimer(){if(!user)return;if(inactivityTimer)clearTimeout(inactivityTimer);inactivityTimer=setTimeout(async()=>{await recordSecurityEvent("session_timeout",{idle_minutes:720});await raceSupabase.auth.signOut();authorized=false;user=null;permissions={};canShow();showMessage("Sesija je zatvorena nakon 12 sati neaktivnosti.");},ADMIN_IDLE_LIMIT_MS);}
+function startAdminAutoRefresh(){if(adminAutoRefreshTimer)clearInterval(adminAutoRefreshTimer);const interval=window.matchMedia("(max-width: 700px)").matches?300000:180000;adminAutoRefreshTimer=setInterval(()=>{if(authorized&&document.visibilityState==="visible")loadOverview();},interval);}
+function stopAdminAutoRefresh(){if(adminAutoRefreshTimer)clearInterval(adminAutoRefreshTimer);adminAutoRefreshTimer=null;}
+function resetAdminInactivityTimer(){if(!user)return;if(inactivityTimer)clearTimeout(inactivityTimer);inactivityTimer=setTimeout(async()=>{await recordSecurityEvent("session_timeout",{idle_minutes:720});await raceSupabase.auth.signOut();stopAdminAutoRefresh();authorized=false;user=null;permissions={};canShow();showMessage("Sesija je zatvorena nakon 12 sati neaktivnosti.");},ADMIN_IDLE_LIMIT_MS);}
 async function beginMfaEnrollment(){
  if(!authorized)return;const button=$("#mfa-enroll-button");button.disabled=true;$("#mfa-message").textContent="Priprema TOTP QR koda…";
  try{const {data,error}=await raceSupabase.auth.mfa.enroll({factorType:"totp",friendlyName:"Virtualna trka Admin"});if(error)throw error;pendingEnrollmentFactor=data.id;$("#mfa-qr-code").src=data.totp.qr_code;$("#mfa-secret").textContent="Rezervni TOTP ključ: "+data.totp.secret+". Sačuvaj ga na sigurnom mjestu i ne dijeli ga.";$("#mfa-enroll-panel").hidden=false;$("#mfa-message").textContent="Skeniraj QR kod aplikacijom za autentifikaciju i unesi šestocifreni kod.";}catch(error){$("#mfa-message").textContent="MFA nije moguće postaviti: "+error.message;}finally{button.disabled=false;}
@@ -83,7 +85,7 @@ async function verifyAdmin(){
   const {data:permissionSnapshot,error:permissionSnapshotError}=await raceSupabase.rpc("admin_get_my_permissions");
   if(permissionSnapshotError)throw permissionSnapshotError;
   permissions=permissionSnapshot||{};
-  user=session.user;authorized=true;canShow();resetAdminInactivityTimer();
+  user=session.user;authorized=true;canShow();resetAdminInactivityTimer();startAdminAutoRefresh();
   ["participants","activities","messages","diplomas","appeals","clubs","notices","email","roles","security","community","checklist","analytics","audit","operations"].forEach(section=>{
     const btn=$('.nav-item[data-view="'+section+'"]');
     if(btn)btn.hidden=(section==="participants"&&!permissions["participants.read"])||(section==="activities"&&!permissions["activities.read"])||(section==="messages"&&!permissions["support.read"])||(section==="diplomas"&&!permissions["diplomas.manage"])||(section==="appeals"&&!permissions["activities.read"])||(section==="clubs"&&!permissions["analytics.read"])||(section==="notices"&&!permissions.is_super_admin)||(section==="email"&&!permissions.is_super_admin)||(section==="roles"&&!permissions.is_super_admin)||(section==="security"&&!permissions["system.read"]&&!permissions.is_super_admin)||(section==="community"&&!permissions["activities.review"])||(section==="checklist"&&!permissions.is_super_admin)||(section==="analytics"&&!permissions["analytics.read"])||(section==="audit"&&!permissions["audit.read"])||(section==="operations"&&!permissions["system.read"]&&!permissions.is_super_admin);
@@ -121,8 +123,10 @@ async function signIn(event){
   finally{button.disabled=false;}
 }
 loginForm.addEventListener("submit",signIn);
-$("#sign-out").addEventListener("click",async()=>{await recordSecurityEvent("logout",{source:"admin-v2"});await raceSupabase.auth.signOut();authorized=false;user=null;canShow();});
-raceSupabase.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){if(inactivityTimer)clearTimeout(inactivityTimer);inactivityTimer=null;authorized=false;user=null;permissions={};canShow();}});
+$("#login-password-recovery").addEventListener("click",async()=>{const email=$("#login-email").value.trim();if(!email){showMessage("Unesi e-mail adresu za oporavak lozinke.",true);$("#login-email").focus();return;}const button=$("#login-password-recovery");button.disabled=true;try{const redirectTo=new URL("../reset-password.html",window.location.href).toString();const {error}=await raceSupabase.auth.resetPasswordForEmail(email,{redirectTo});if(error)throw error;showMessage("Ako račun postoji, poslat će se link za promjenu lozinke.");}catch(error){showMessage("Zahtjev za promjenu lozinke nije poslan: "+error.message,true);}finally{button.disabled=false;}});
+document.addEventListener("visibilitychange",()=>{if(authorized&&document.visibilityState==="visible")loadOverview();});
+$("#sign-out").addEventListener("click",async()=>{await recordSecurityEvent("logout",{source:"admin-v2"});await raceSupabase.auth.signOut();stopAdminAutoRefresh();authorized=false;user=null;canShow();});
+raceSupabase.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){if(inactivityTimer)clearTimeout(inactivityTimer);inactivityTimer=null;stopAdminAutoRefresh();authorized=false;user=null;permissions={};canShow();}});
 ["pointerdown","keydown","touchstart","scroll"].forEach(name=>document.addEventListener(name,resetAdminInactivityTimer,{passive:true}));
 
 const noticeTypeLabels={info:"Informacija",success:"Uspjeh",warning:"Upozorenje",urgent:"Hitno"};
@@ -1051,6 +1055,14 @@ function renderMessageDetail(item){
   save.disabled=!permissions["support.manage"];
   controls.append(status,priority,assigned);host.append(controls);
   const noteLabel=document.createElement("label");noteLabel.className="message-note-label";noteLabel.textContent="Interna bilješka";host.append(noteLabel,internalNote,save);
+  const replyTemplate=document.createElement("select");replyTemplate.setAttribute("aria-label","Predložak odgovora");
+  const replyOptions=[["standard","Standardni odgovor"],["received","Potvrda prijema"],["details","Tražimo dodatne informacije"],["evidence","Dopuna dokaza aktivnosti"],["resolved","Problem je riješen"],["thanks","Zahvala za učešće"]];
+  replyOptions.forEach(([value,label])=>{const option=document.createElement("option");option.value=value;option.textContent=label;replyTemplate.append(option);});
+  const reply=document.createElement("a");reply.className="button button-outline";reply.textContent="Odgovori e-mailom";
+  const nl=String.fromCharCode(10),greeting="Poštovani/a "+(item.name||"")+",",signoff="Organizator Virtualne novogodišnje trke";
+  const replyBodies={standard:[greeting,"","Hvala na javljanju u vezi s događajem Virtualna novogodišnja trka.","","[Upiši odgovor ovdje]","","Srdačan pozdrav,",signoff].join(nl),received:[greeting,"","Potvrđujemo da smo zaprimili Vašu poruku. Organizator će je pregledati i javiti Vam se čim bude moguće.","","Hvala na strpljenju.","",signoff].join(nl),details:[greeting,"","Molimo Vas da nam pošaljete dodatne informacije kako bismo mogli provjeriti Vaš upit. Ako je potrebno, priložite screenshot ili drugi relevantan dokaz.","","Hvala na saradnji.","",signoff].join(nl),evidence:[greeting,"","Molimo Vas da dostavite jasniji dokaz aktivnosti na kojem se mogu provjeriti datum i ostvarena udaljenost. Aktivnost će ostati na čekanju dok se provjera ne završi.","","Hvala na razumijevanju.","",signoff].join(nl),resolved:[greeting,"","Prijavljeni problem je pregledan i riješen. Ako se poteškoća ponovi, slobodno nam se ponovo javite.","","Srdačan pozdrav,",signoff].join(nl),thanks:[greeting,"","Hvala Vam na učešću u Virtualnoj novogodišnjoj trci. Vaš trud i doprinos zajedničkom izazovu su nam važni.","","Srdačan pozdrav,",signoff].join(nl)};
+  const updateReply=()=>{reply.href="mailto:"+encodeURIComponent(item.email)+"?subject="+encodeURIComponent("Re: "+item.subject)+"&body="+encodeURIComponent(replyBodies[replyTemplate.value]||replyBodies.standard);};
+  replyTemplate.addEventListener("change",updateReply);updateReply();const replyTools=document.createElement("div");replyTools.className="message-controls";replyTools.append(replyTemplate,reply);host.append(replyTools);
   const statusLine=document.createElement("p");statusLine.id="message-detail-status";statusLine.className="helper";host.append(statusLine);
 }
 
