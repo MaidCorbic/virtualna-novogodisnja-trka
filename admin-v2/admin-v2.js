@@ -19,6 +19,7 @@ function rowCells(body,cells){const tr=document.createElement("tr");cells.forEac
 function empty(body,cols,message){const tr=document.createElement("tr"),cell=td(message);cell.colSpan=cols;cell.className="empty-state";tr.append(cell);body.replaceChildren(tr);}
 function actionButton(label,kind,handler){const b=document.createElement("button");b.type="button";b.className="button "+(kind==="primary"?"button-primary":"button-outline");b.textContent=label;b.addEventListener("click",handler);return b;}
 async function audit(action,entityType,entityId,summary,metadata={}){const {error}=await raceSupabase.rpc("admin_write_audit_log",{p_action:action,p_entity_type:entityType,p_entity_id:String(entityId),p_summary:summary,p_metadata:metadata});if(error)throw error;}
+async function recordSecurityEvent(eventType,details={}){if(!user?.id)return;const allowed=["login","logout","session_timeout","mfa_status","reauthentication"];if(!allowed.includes(eventType))return;try{const {error}=await raceSupabase.from("admin_security_events").insert({actor_id:user.id,actor_email:user.email||null,event_type:eventType,details});if(error)console.warn("Security event was not recorded:",error.message);}catch(error){console.warn("Security event was not recorded:",error?.message||error);}}
 function canShow(){loginScreen.classList.toggle("visible",!authorized);}
 
 function activateView(name){
@@ -101,8 +102,8 @@ async function signIn(event){
   try{
     const {error}=await raceSupabase.auth.signInWithPassword({email:$("#login-email").value.trim(),password:$("#login-password").value});
     if(error)throw error;
-    await verifyAdmin();showMessage("");
-    await loadOverview();
+    const ok=await verifyAdmin();showMessage("");
+    if(ok){await recordSecurityEvent("login",{source:"admin-v2"});await loadOverview();}
   }catch(e){await raceSupabase.auth.signOut();authorized=false;canShow();showMessage(e.message||"Prijava nije uspjela.",true);}
   finally{button.disabled=false;}
 }
