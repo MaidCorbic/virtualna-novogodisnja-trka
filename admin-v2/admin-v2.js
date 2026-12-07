@@ -435,7 +435,7 @@ async function loadClubs(){
       countries:String(item.countries||"")
     }));
     renderClubs();
-    $("#clubs-status").textContent="Podaci dolaze iz postojeće admin_club_stats RPC funkcije. Obuhvaćeni su odobreni učesnici i njihove odobrene aktivnosti od 15.12.2026. do 03.01.2027. Nema izmjena podataka u ovom modulu.";
+    $("#clubs-status").textContent="Podaci dolaze iz postojeće admin_club_stats RPC funkcije i prate datume događaja iz centralnih postavki. Nema izmjena podataka u ovom modulu.";
   }catch(error){
     clubRows=[];empty(body,5,"Statistika klubova nije dostupna: "+error.message);
     $("#clubs-count").textContent="—";
