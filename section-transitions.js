@@ -17,7 +17,7 @@
       reveal(entry.target);
       observer.unobserve(entry.target);
     });
-  }, { rootMargin: "0px 0px -7% 0px", threshold: 0.06 });
+  }, { rootMargin: "240px 0px", threshold: 0.02 });
 
   sections.forEach((section) => {
     if (section.getBoundingClientRect().top < window.innerHeight * 0.92) reveal(section);
