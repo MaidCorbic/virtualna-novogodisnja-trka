@@ -24,6 +24,8 @@
         <button class="nav-item" data-view="participants"><span class="nav-icon">♙</span>Učesnici</button>
         <button class="nav-item" data-view="activities"><span class="nav-icon">⌁</span>Aktivnosti</button>
         <button class="nav-item" data-view="messages"><span class="nav-icon">✉</span>Poruke <span class="nav-badge" id="message-badge">—</span></button>
+        <button class="nav-item" data-view="diplomas"><span class="nav-icon">▤</span>Diplome</button>
+        <button class="nav-item" data-view="appeals"><span class="nav-icon">↺</span>Žalbe</button>
         <button class="nav-item" data-view="analytics"><span class="nav-icon">▥</span>Analitika</button>
         <button class="nav-item" data-view="operations"><span class="nav-icon">⚙</span>Operacije</button>
         <button class="nav-item" data-view="audit"><span class="nav-icon">◷</span>Historija radnji</button>
@@ -71,6 +73,17 @@
         <div class="page-heading"><div><p class="eyebrow">PODRŠKA</p><h1>Poruke</h1><p class="muted">Kontakt i podrška posjetilaca.</p></div><button class="button button-outline" id="messages-refresh">↻ Osvježi</button></div>
         <section class="surface-card table-card"><div class="toolbar"><input id="message-search" type="search" placeholder="Pretraži ime, e-mail, temu ili sadržaj…"><select id="message-status"><option value="all">Svi statusi</option><option value="new">Nova</option><option value="read">Pročitana</option><option value="replied">Odgovoreno</option><option value="archived">Arhivirano</option></select></div><div class="table-scroll"><table><thead><tr><th>POŠILJALAC</th><th>E-MAIL</th><th>TEMA</th><th>DATUM</th><th>STATUS</th></tr></thead><tbody id="messages-body"><tr><td colspan="5" class="empty-state">Nema učitanih poruka.</td></tr></tbody></table></div><div class="table-footer" id="messages-footer"></div><div class="message-pagination" id="messages-pagination"></div></section>
         <section class="surface-card message-detail-card"><div class="card-heading"><div><p class="eyebrow">DETALJI UPITA</p><h2>Poruka od učesnika</h2></div></div><div id="message-detail"><p class="muted">Odaberi poruku iz inboxa da vidiš puni sadržaj.</p></div></section>
+      </section>
+
+
+      <section class="view" id="view-diplomas">
+        <div class="page-heading"><div><p class="eyebrow">ZAVRŠETAK IZAZOVA</p><h1>Diplome</h1><p class="muted">Kandidati i evidencija izdatih/povučenih diploma. Uslov provjerava postojeći server-side RPC.</p></div><button class="button button-outline" id="diplomas-refresh">↻ Osvježi</button></div>
+        <section class="surface-card table-card"><div class="card-heading"><h2>Kandidati za diplomu</h2><span class="soft-tag" id="diplomas-count">—</span></div><div class="table-scroll"><table><thead><tr><th>UČESNIK</th><th>KOD</th><th>ODOBRENO</th><th>STATUS</th><th>BROJ DIPLOME</th><th>RADNJA</th></tr></thead><tbody id="diplomas-body"><tr><td colspan="6" class="empty-state">Kandidati će biti učitani nakon otvaranja modula.</td></tr></tbody></table></div><p class="helper" id="diplomas-status"></p></section>
+      </section>
+
+      <section class="view" id="view-appeals">
+        <div class="page-heading"><div><p class="eyebrow">MODERACIJA</p><h1>Žalbe</h1><p class="muted">Pregled žalbi na odbijene aktivnosti i odluka moderatora.</p></div><button class="button button-outline" id="appeals-refresh">↻ Osvježi</button></div>
+        <section class="surface-card table-card"><div class="toolbar"><select id="appeal-status"><option value="all">Svi statusi</option><option value="pending">Na čekanju</option><option value="in_review">U obradi</option><option value="accepted">Prihvaćene</option><option value="rejected">Odbijene</option></select><span class="soft-tag" id="appeals-count">—</span></div><div class="table-scroll"><table><thead><tr><th>UČESNIK</th><th>AKTIVNOST</th><th>OBRAZLOŽENJE ŽALBE</th><th>ZAPRIMLJENA</th><th>STATUS</th><th>ODLUKA</th></tr></thead><tbody id="appeals-body"><tr><td colspan="6" class="empty-state">Žalbe će biti učitane nakon otvaranja modula.</td></tr></tbody></table></div><div class="table-footer" id="appeals-footer"></div><div class="message-pagination" id="appeals-pagination"></div><p class="helper" id="appeals-status"></p></section>
       </section>
 
       <section class="view" id="view-analytics">
