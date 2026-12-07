@@ -2573,6 +2573,7 @@ input, textarea, select, option,
 
 
 /* Desktop-only header, hero and radio refinements — 07 Dec 2026. */
+#race-radio .radio-icon-desktop { display:none !important; }
 @media (hover:hover) and (pointer:fine) and (min-width:761px) {
   /* The new header shortcut shares the same visual language as Aurora. */
   .site-header #glavna-navigacija .nav-group-settings > .nav-tools > .nav-a11y-desktop {
@@ -2681,6 +2682,8 @@ input, textarea, select, option,
     box-shadow:inset 0 1px 0 rgba(255,255,255,.09) !important;
   }
   #race-radio .race-radio__station-icon::after { content:none !important; }
+  #race-radio .race-radio__station-icon .radio-icon-mobile { display:none !important; }
+  #race-radio .race-radio__station-icon .radio-icon-desktop { display:block !important; }
   #race-radio .race-radio__station-icon svg {
     display:block !important;
     width:23px !important;
