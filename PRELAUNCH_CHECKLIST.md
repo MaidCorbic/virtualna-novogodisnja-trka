@@ -1,6 +1,6 @@
 # Predotvaranje prijava – kontrolna lista
 
-Ovaj dokument razdvaja automatske provjere od koraka koji zahtijevaju pristup vlasnika Supabase/FormSubmit naloga. **Ne otvarati prijave dok sve obavezne stavke nisu označene kao završene.**
+Ovaj dokument razdvaja automatske provjere od koraka koji zahtijevaju pristup vlasnika Supabase, GitHub Actions i Resend naloga. **Ne označavati završetak pripreme dok sve obavezne stavke nisu potvrđene.**
 
 ## 1. Mobilni i desktop prikaz
 
@@ -33,20 +33,20 @@ Frontend koristi projekat `https://cuuroeapokapqdxclxku.supabase.co`. Publishabl
 U Supabase Dashboardu provjeriti:
 - [ ] Projekat je aktivan i izabrana regija odgovara planu događaja (za većinu učesnika iz BiH/Evrope razmotriti Frankfurt ako je dostupna).
 - [x] Regija je navedena u obavijesti o privatnosti: Supabase projekat je u `eu-west-1` (Irska). Potvrditi da ova lokacija odgovara planu organizatora.
-- [x] Sve produkcijske migracije do `202611300005_lock_down_registration_rpcs.sql` potvrđene su u bazi; uključuju javni poredak i zaključavanje registracijskih RPC privilegija.
+- [x] Sve produkcijske migracije do `20261207175808_deduplicate_event_notice_read_policy.sql` potvrđene su u bazi; uključuju javni poredak, zaključavanje registracijskih RPC privilegija, zaštitu saglasnosti u javnom direktoriju i uklanjanje redundantne SELECT politike.
 - [x] Privatni Storage bucket `activity-proofs` postoji; `public = false`; dozvoljeni MIME tipovi i limit 10 MB su potvrđeni.
-- [x] RLS je uključen na `participants`, `activity_submissions`, `event_admins`, `registration_rate_limits` i `activity_submission_rate_limits`.
+- [x] RLS je uključen na svim tabelama u `public` šemi; 8 internih tabela nema javne politike i zato ostaje deny-all za anon/authenticated.
 - [x] Anon korisnik nema direktan SELECT pristup ličnim podacima, dokazima ili rate-limit tabeli (provjereno SQL privilegijama).
 - [x] `register_participant` je izvršiv samo od `service_role` nakon migracije rate-limit zaštite (provjereno SQL privilegijama).
 - [x] `consume_registration_rate_limit` i `consume_activity_submission_rate_limit` izvršivi su samo od `service_role` (provjereno SQL privilegijama).
 - [x] Migracije `202611300002_activity_submission_rate_limits.sql`, `202611300003_index_activity_reviewed_by.sql`, `202611300004_public_leaderboard.sql` i `202611300005_lock_down_registration_rpcs.sql` primijenjene su.
 - [x] Edge Function `submit-activity` je aktivna, verzija 7, s ograničenjem od 10 zahtjeva/IP/sat i 5 zahtjeva/učesnik/dan.
 - [x] `get_public_event_stats` i `get_public_country_stats` vraćaju samo agregate (SQL poziv provjeren; trenutno 0 učesnika i 0 km, bez podataka o pojedincima).
-- Napomena: sigurnosni savjetnik označava javno izvršive `SECURITY DEFINER` RPC funkcije. Njihova prava su namjerna u trenutnom dizajnu (javni agregati, status uz kod+token i provjera admina); ne ukidati ih bez zamjenske implementacije.
+- Napomena: javni `SECURITY DEFINER` RPC-ovi uključuju agregate, pseudonimizirani poredak/feed/zid finišera i direktorij odobrenih učesnika. Status/profil učesnika zahtijeva kod i token, a administratorske funkcije provjeravaju ulogu. Direktorij vraća godine, klub i državu samo uz `public_name_consent=true`; ne ukidati javna prava bez zamjenske implementacije.
 - [ ] Edge Function secrets sadrže `SUPABASE_URL` i `SUPABASE_SERVICE_ROLE_KEY`. Trenutna implementacija koristi HMAC sažetak izveden iz service-role ključa i ne zahtijeva zaseban `REGISTRATION_RATE_LIMIT_SECRET`. Nikakve tajne ne slati u chat niti commitati.
 - [x] Edge Functions `register-participant`, `submit-activity` i `cleanup-retention` su aktivne; prve dvije imaju Verify JWT isključen jer same provode kontrolu izvora/tokena, a cleanup funkcija koristi zaseban `CRON_SECRET`.
-- [x] CORS u obje javne Edge Functions dozvoljava samo `https://maidcorbic.github.io` (provjeren kod aktivnih funkcija).
-- [x] Postoji jedan potvrđen Auth korisnik povezan s `public.event_admins`; MFA uključiti gdje je dostupna.
+- [x] CORS u javnim Edge Functions `register-participant`, `submit-activity` i `submit-contact-message` ograničen je na `https://maidcorbic.github.io` (provjeren kod aktivnih funkcija).
+- [x] MFA TOTP enrollment je dostupan u administratorskom panelu; svaki administratorski račun mora završiti enrollment i potvrditi prijavu drugim faktorom prije produkcijskog rada.
 
 Pokrenuti dijagnostički SQL (read-only):
 
@@ -103,7 +103,7 @@ Koristiti testnu adresu e-pošte i testnog učesnika; nakon testa obrisati testn
 - [x] 30.11.2026. Simuliran neadministratorski JWT kontekst: `is_event_admin()` vraća false, a RLS ne prikazuje testnog učesnika.
 - [x] 30.11.2026. Provjerene privilegije: anon/authenticated ne mogu pozvati registracijski RPC; samo service_role može. Javni poredak ostaje dostupan bez ličnih podataka.
 - [x] 30.11.2026. U rollback transakciji provjereni pragovi rate limita: registracija 5/IP/sat i 3/e-mail/dan; aktivnosti 10/IP/sat i 5/učesnik/dan. Svi pragovi odbijaju naredni pokušaj kako je predviđeno; testni zapisi su rollbackani.
-- [ ] Stvarni HTTP end-to-end test Edge Functions (registracija, upload dokaza, potpisani link) nije još izvršen. Registracijski RPC namjerno odbija prijave prije 01.12.2026, a slanje aktivnosti odbija sve zahtjeve prije 15.12.2026. Ne zaobilaziti ove datumske zaštite na produkciji.
+- [ ] Stvarni HTTP end-to-end test Edge Functions (registracija, upload dokaza, potpisani link) nije još izvršen jer bi registracija kreirala stvarni produkcijski zapis. Registracija je sada otvorena; slanje aktivnosti ostaje zaključano do 15.12.2026. Ne zaobilaziti datumske zaštite na produkciji.
 
 - [ ] Registracija uspijeva i vraća jedinstveni kod i jednokratni token.
 - [ ] Dupli e-mail je odbijen bez otkrivanja tuđih podataka.
@@ -126,7 +126,7 @@ Koristiti testnu adresu e-pošte i testnog učesnika; nakon testa obrisati testn
 
 ## Odluka o otvaranju
 
-Trenutno važeći status od 01.12.2026.: registracije su otvorene, dok je slanje aktivnosti automatski vremenski zaključano do 15.12.2026. Ne koristiti nepostojeće frontend zastavice `REGISTRATION_ENABLED` / `ACTIVITY_SUBMISSIONS_ENABLED` kao izvor istine; provjeravati stvarni kod i serverske kontrole.
+Trenutno važeći status od 07.12.2026.: registracije su otvorene, dok je slanje aktivnosti automatski vremenski zaključano do 15.12.2026. Ne koristiti nepostojeće frontend zastavice `REGISTRATION_ENABLED` / `ACTIVITY_SUBMISSIONS_ENABLED` kao izvor istine; provjeravati stvarni kod i serverske kontrole.
 
 
 ## Javni poredak
@@ -149,9 +149,9 @@ Trenutno važeći status od 01.12.2026.: registracije su otvorene, dok je slanje
 - [x] Baza je nakon testiranja čista: 0 učesnika, 0 aktivnosti, 0 dokaza u Storage-u i 0 testnih zapisa u rate-limit tabelama.
 - [ ] Supabase Dashboard tajne ne mogu se potvrditi kroz dostupni projektni SQL/API pristup. Vlasnik mora potvrditi postojanje `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, te `CRON_SECRET` i `EVENT_END_AT` za retention workflow.
 - [ ] Security Advisor i dalje prijavljuje Leaked Password Protection kao isključen. Uključiti u Auth postavkama ako je dostupno na planu.
-- [ ] Security Advisor upozorava na javno izvršive `SECURITY DEFINER` RPC funkcije; pregledane funkcije su namjerno javne (javni agregati/poredak i status uz kod+token), ali upozorenje treba evidentirati kao prihvaćen rizik i povremeno ponovo pregledati. Rate-limit tabele imaju RLS bez policy-ja, što namjerno znači deny-all pristup.
+- [ ] Security Advisor upozorava na javno izvršive `SECURITY DEFINER` RPC funkcije; pregledane su javne funkcije i provjereni token/role uslovi. Javna tabela učesnika je sada saglasnošću filtrirana. Rate-limit i druge interne tabele imaju RLS bez policy-ja, što namjerno znači deny-all pristup.
 - [ ] Pravni osnov, obavijest o privatnosti i obrada podataka kod vanjskih procesora zahtijevaju potvrdu organizatora/pravni pregled; to se ne može zaključiti iz tehničkih testova.
-- [ ] FormSubmit aktivacijski e-mail i probna dostava zahtijevaju pristup sandučetu vlasnika; nije potvrđeno.
+- [ ] Kontakt-forma više ne koristi FormSubmit; koristi Supabase Edge Function. Ostaje vlasnički probni HTTP upit i potvrda da Resend obavijesti stižu nakon podešavanja secrets.
 - [ ] Social preview nije potvrđen u Facebook/LinkedIn crawlerima; meta oznake trenutno koriste SVG, za koji podrška nije univerzalna.
 
 **Odluka 30.11.2026. (historijska, zamijenjena 01.12.2026.):** registracije su tada bile zatvorene do početka prijava. Od 01.12.2026. prijave su otvorene; slanje aktivnosti ostaje zaključano do 15.12.2026. i zasebne provjere toka dokaza.
@@ -186,10 +186,10 @@ Trenutno važeći status od 01.12.2026.: registracije su otvorene, dok je slanje
 - [x] Pretraga aktivnosti prepoznaje i lokalizirane nazive vrsta aktivnosti.
 - [x] Uklonjen je redundantni indeks kontakt-poruka nakon provjere Performance Advisora.
 
-- [x] Ukinut javni API pristup neaktivnim RPC endpointima koji su vraćali listu odobrenih učesnika i leaderboard.
+- [x] Javni direktorij odobrenih učesnika i poredak ostaju dostupni kroz namjenske RPC funkcije; puni podaci u direktoriju prikazuju se samo uz izričitu saglasnost, a poredak koristi pseudonim kada saglasnost nije data.
 - [ ] Ručno potvrditi da javna stranica, status učesnika i verifikacija diplome rade nakon deploymenta.
 
-- [x] Zatvoreni neiskorišteni javni RPC endpointi za agregatne statistike; javni ostaju samo namjenski statusni i verifikacijski tokovi.
+- [x] Javni agregatni RPC-ovi za statistiku događaja i država ostaju dostupni jer vraćaju samo zbirne podatke; status/profil učesnika ostaje zaštićen kodom i tokenom, a verifikacija medalje koristi javni verifikacijski UUID.
 
 - [x] Osvježene statistike klubova nakon administratorske izmjene podataka o klubu.
 
