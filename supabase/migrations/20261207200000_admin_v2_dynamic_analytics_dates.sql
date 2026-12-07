@@ -270,8 +270,7 @@ using (
   is_published = true
   and exists (
     select 1 from public.event_control_settings as ecs
-    where ecs.id = true
-      and challenge_date between ecs.event_start_date and ecs.event_end_date
+    where challenge_date between ecs.event_start_date and ecs.event_end_date
   )
 );
 
@@ -284,8 +283,7 @@ using (
     is_published = true
     and exists (
       select 1 from public.event_control_settings as ecs
-      where ecs.id = true
-        and challenge_date between ecs.event_start_date and ecs.event_end_date
+      where challenge_date between ecs.event_start_date and ecs.event_end_date
     )
   )
   or public.has_event_admin_permission('activities.review')
