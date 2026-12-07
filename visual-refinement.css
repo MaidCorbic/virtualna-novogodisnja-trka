@@ -1341,7 +1341,6 @@ picture img,
   #glavni-sadrzaj > section:not(.hero) > .public-leaderboard,
   #glavni-sadrzaj > section:not(.hero) > .activity-feed-section,
   #glavni-sadrzaj > section:not(.hero) > .public-community-insights {
-    display: block;
     width: calc(100% - 32px) !important;
     max-width: 680px !important;
     min-width: 0 !important;
@@ -1415,6 +1414,71 @@ picture img,
   #glavni-sadrzaj > section:not(.hero) > .public-leaderboard,
   #glavni-sadrzaj > section:not(.hero) > .activity-feed-section,
   #glavni-sadrzaj > section:not(.hero) > .public-community-insights {
+    width: calc(100% - 24px) !important;
+  }
+}
+
+
+/* Phone layout correction: preserve each section's native grid/flex display.
+   The previous global wrapper rule forced display:block and collapsed layouts. */
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  #glavni-sadrzaj.section-reveal-ready > section:not(.hero) {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  /* Cards fill their grid cell instead of shrinking around auto side-margins. */
+  #glavni-sadrzaj :is(
+    .step-card, .activity-tile-premium, .date-row, .rules-group,
+    .faq-topic, .faq-item, .award-card, .public-community-card,
+    .finisher-wall-card, .registration-card, .participant-panel,
+    .activity-submit-form, .contact-form-card, .medal-action-card,
+    .community-challenge-card
+  ) {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    justify-self: stretch !important;
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Centre section-level content groups without changing grid/flex display. */
+  #glavni-sadrzaj > section:not(.hero) > .wrap,
+  #glavni-sadrzaj > section:not(.hero) > .organizer-layout,
+  #glavni-sadrzaj > section:not(.hero) > .registration-cta-layout,
+  #glavni-sadrzaj > section:not(.hero) > .contact-section,
+  #glavni-sadrzaj > section:not(.hero) > .privacy-inner {
+    min-width: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  #glavni-sadrzaj > section:not(.hero) > :is(
+    .section-heading, .dates-intro, .date-timeline, .activity-grid-premium,
+    .activity-proof-panel, .steps-grid-six, .rules-groups, .faq-list,
+    .awards-grid, .event-results-grid, .participant-shortcuts,
+    .participant-quick-nav, .event-calendar-grid, .community-challenge-grid
+  ) {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    justify-self: center !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media (max-width: 390px) {
+  #glavni-sadrzaj > section:not(.hero) > .wrap,
+  #glavni-sadrzaj > section:not(.hero) > .organizer-layout,
+  #glavni-sadrzaj > section:not(.hero) > .registration-cta-layout,
+  #glavni-sadrzaj > section:not(.hero) > .privacy-inner {
     width: calc(100% - 24px) !important;
   }
 }
