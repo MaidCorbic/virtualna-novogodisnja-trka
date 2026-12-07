@@ -1799,3 +1799,17 @@ input[type="checkbox"] {
     color:#fff3d7 !important;
   }
 }
+
+
+/* Phone-only: keep accessibility inside the hamburger settings, not in the header. */
+@media (max-width: 760px) {
+  .mobile-header-accessibility,
+  #glavna-navigacija .nav-a11y-desktop { display: none !important; }
+  #glavna-navigacija .nav-group-settings .nav-tools > .nav-mobile-accessibility {
+    display: flex !important;
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-height: 42px !important;
+    margin: 2px 0 0 !important;
+  }
+}
