@@ -1032,3 +1032,215 @@ picture img,
     padding: 42px 16px 16px !important;
   }
 }
+
+
+/* Community cards and participant forms — cross-device centring and width safety. */
+.public-community-insights {
+  width: min(1120px, calc(100% - 48px)) !important;
+  max-width: 1120px !important;
+  margin-inline: auto !important;
+  justify-items: stretch !important;
+  align-items: stretch !important;
+  box-sizing: border-box !important;
+}
+.public-community-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+  box-sizing: border-box !important;
+}
+#activity-feed.activity-feed-section {
+  width: 100% !important;
+  max-width: 1120px !important;
+  margin-inline: auto !important;
+  box-sizing: border-box !important;
+}
+#zid-finishera .finisher-wall-grid {
+  width: 100% !important;
+  min-width: 0 !important;
+  justify-items: center !important;
+}
+#zid-finishera .finisher-wall-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+#prijava .registration-cta-layout {
+  width: min(1080px, calc(100% - 48px)) !important;
+  max-width: 1080px !important;
+  margin-inline: auto !important;
+  box-sizing: border-box !important;
+}
+#prijava .registration-card,
+#prijava .registration-card form,
+#prijava .registration-card fieldset,
+#dostava-aktivnosti .activity-submit-form,
+#dostava-aktivnosti .activity-submit-form fieldset {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+#prijava .registration-card .registration-field,
+#dostava-aktivnosti .registration-field {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+#prijava .registration-card .registration-field input:not([type="checkbox"]):not([type="radio"]),
+#prijava .registration-card .registration-field select,
+#prijava .registration-card .registration-field textarea,
+#dostava-aktivnosti .registration-field input,
+#dostava-aktivnosti .registration-field select,
+#dostava-aktivnosti .registration-field textarea {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+#prijava .registration-card .registration-check,
+#dostava-aktivnosti .registration-check {
+  min-width: 0 !important;
+  align-items: flex-start !important;
+}
+#prijava .registration-card .registration-check > span,
+#dostava-aktivnosti .registration-check > span {
+  min-width: 0 !important;
+  overflow-wrap: anywhere !important;
+}
+
+@media (min-width: 1100px) {
+  #dostava-aktivnosti .activity-submit-fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: start !important;
+  }
+}
+@media (min-width: 761px) and (max-width: 1099px) {
+  .public-community-insights {
+    width: min(100% - 40px, 900px) !important;
+  }
+  #activity-feed.activity-feed-section {
+    width: 100% !important;
+  }
+  #prijava .registration-cta-layout {
+    width: min(820px, calc(100% - 40px)) !important;
+  }
+}
+@media (max-width: 760px) {
+  .public-community-insights {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: min(620px, calc(100% - 32px)) !important;
+    max-width: 620px !important;
+    margin: 24px auto 0 !important;
+    justify-items: center !important;
+    gap: 16px !important;
+  }
+  .public-community-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    padding: 20px 17px !important;
+  }
+  .public-community-card > .section-kicker,
+  .public-community-card > h3,
+  .public-community-card > p {
+    width: 100% !important;
+    max-width: 54ch !important;
+    margin-inline: auto !important;
+    text-align: center !important;
+    text-wrap: balance;
+  }
+  #zid-finishera .finisher-wall-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    max-width: 560px !important;
+    margin-inline: auto !important;
+    justify-content: center !important;
+  }
+  #zid-finishera .finisher-wall-card {
+    justify-items: center !important;
+    text-align: center !important;
+    padding: 14px 11px !important;
+  }
+  #zid-finishera .finisher-wall-card > * {
+    max-width: 100% !important;
+    overflow-wrap: anywhere !important;
+  }
+  #activity-feed.activity-feed-section {
+    width: min(100%, 620px) !important;
+    max-width: 620px !important;
+    margin: 24px auto 0 !important;
+    text-align: center !important;
+  }
+  #activity-feed .activity-feed-heading {
+    text-align: center !important;
+  }
+  #activity-feed .activity-feed-heading > div {
+    text-align: center !important;
+  }
+  #activity-feed .activity-feed-heading h3,
+  #activity-feed .activity-feed-heading p {
+    margin-inline: auto !important;
+    text-align: center !important;
+  }
+  #activity-feed .activity-feed-toolbar {
+    text-align: center !important;
+  }
+  #activity-feed .activity-feed-filters {
+    justify-content: flex-start !important;
+  }
+  #activity-feed .activity-feed-status {
+    text-align: center !important;
+  }
+  #activity-feed .activity-feed-foot {
+    text-align: center !important;
+  }
+  #prijava .registration-cta-layout {
+    width: min(560px, calc(100% - 32px)) !important;
+    max-width: 560px !important;
+    margin-inline: auto !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #prijava .registration-card {
+    width: 100% !important;
+    margin-inline: auto !important;
+  }
+  #zona-za-ucesnike {
+    width: min(620px, calc(100% - 32px)) !important;
+    max-width: 620px !important;
+    margin-inline: auto !important;
+    box-sizing: border-box !important;
+  }
+  #dostava-aktivnosti {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+  }
+}
+@media (max-width: 390px) {
+  .public-community-insights {
+    width: calc(100% - 24px) !important;
+    gap: 13px !important;
+  }
+  .public-community-card {
+    padding: 17px 12px !important;
+    border-radius: 17px !important;
+  }
+  #zid-finishera .finisher-wall-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    max-width: 320px !important;
+  }
+  #zid-finishera .finisher-wall-card {
+    width: 100% !important;
+    max-width: 320px !important;
+  }
+  #activity-feed.activity-feed-section {
+    width: calc(100% - 24px) !important;
+    padding-inline: 12px !important;
+  }
+  #prijava .registration-cta-layout,
+  #zona-za-ucesnike {
+    width: calc(100% - 24px) !important;
+  }
+}
