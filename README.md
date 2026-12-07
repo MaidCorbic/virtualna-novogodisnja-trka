@@ -85,7 +85,7 @@ Minimalnih 4 km predstavlja zbir prihvaćenih aktivnosti u periodu koji važi za
 
 ## Kontakt-forma
 
-Kontakt-forma koristi FormSubmit AJAX endpoint i šalje poruke na adresu `detrix233@gmail.com`. FormSubmit može zahtijevati jednokratnu aktivaciju adrese. Ovaj servis je vanjski pružalac usluge i mora biti naveden u konačnoj politici privatnosti.
+Kontakt-forma i prijava problema šalju podatke na Supabase Edge Function `submit-contact-message`, koja provjerava unos i saglasnost, ograničava učestalost slanja i pohranjuje poruke u privatnu tabelu `contact_messages`. Opcionalni screenshot prijave problema pohranjuje se u privatni Storage bucket. Poruke se pregledaju kroz zaštićeni administratorski panel. Nema FormSubmit aktivacije.
 
 ## Organizator
 
@@ -107,7 +107,7 @@ Brojači se učitavaju iz Supabase RPC funkcije `get_public_event_stats`. Prikaz
 
 ## Kontakt-forma
 
-Kontakt-forma koristi FormSubmit AJAX endpoint i šalje poruke na privremenu adresu `detrix233@gmail.com`. Pri prvom slanju FormSubmit može poslati aktivacijsku poruku; forma neće isporučivati poruke dok adresa ne bude potvrđena. FormSubmit je vanjski pružalac usluge i treba ga navesti u konačnoj politici privatnosti.
+Kontakt-forma i prijava problema šalju podatke na Supabase Edge Function `submit-contact-message`, koja provjerava unos i saglasnost, ograničava učestalost slanja i pohranjuje poruke u privatnu tabelu `contact_messages`. Opcionalni screenshot prijave problema pohranjuje se u privatni Storage bucket. Poruke se pregledaju kroz zaštićeni administratorski panel. Nema FormSubmit aktivacije.
 
 
 ## Administratorski panel
