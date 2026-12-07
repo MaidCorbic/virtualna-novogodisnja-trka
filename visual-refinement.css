@@ -1290,3 +1290,39 @@ picture img,
     justify-content: flex-start !important;
   }
 }
+
+
+/* Targeted final override: the legacy global mobile rule above centers every
+   heading and paragraph. Override it only inside Participation and Rules,
+   for phones and tablets; do not alter desktop or other website sections. */
+@media screen and (max-width: 1024px) {
+  #glavni-sadrzaj > section#ucesce .section-heading,
+  #glavni-sadrzaj > section#pravila .section-heading,
+  #glavni-sadrzaj > section#ucesce .section-heading :is(h1,h2,h3,h4,p,.section-kicker),
+  #glavni-sadrzaj > section#pravila .section-heading :is(h1,h2,h3,h4,p,.section-kicker),
+  #glavni-sadrzaj > section#ucesce .steps-grid-six .step-card :is(h3,p),
+  #glavni-sadrzaj > section#ucesce .race-workflow-quicklinks a,
+  #glavni-sadrzaj > section#pravila .rules-group-heading :is(h3,p),
+  #glavni-sadrzaj > section#pravila .rule-card :is(h3,p),
+  #glavni-sadrzaj > section#pravila .fair-play p {
+    text-align: left !important;
+  }
+
+  #glavni-sadrzaj > section#ucesce .section-heading,
+  #glavni-sadrzaj > section#pravila .section-heading {
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    justify-items: start !important;
+  }
+
+  #glavni-sadrzaj > section#ucesce .section-heading .section-kicker,
+  #glavni-sadrzaj > section#pravila .section-heading .section-kicker {
+    align-self: flex-start !important;
+    justify-content: flex-start !important;
+  }
+
+  #glavni-sadrzaj > section#pravila .rules-group-heading {
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+  }
+}
