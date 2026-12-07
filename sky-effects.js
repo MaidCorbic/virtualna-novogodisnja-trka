@@ -14,13 +14,12 @@
   };
   const smallScreen = window.matchMedia("(max-width: 760px)");
   const saveData = Boolean(navigator.connection && navigator.connection.saveData);
-  // On phones, start with aurora disabled once; preserve the visitor's later choice.
+  // Phones (including iOS Safari) start with aurora disabled after every page load.
+  // Users can still enable it manually for the current visit.
   let enabled = false;
   try {
-    const mobileDefaultApplied = localStorage.getItem("race-sky-mobile-default-v1") === "yes";
-    if (smallScreen.matches && !mobileDefaultApplied) {
+    if (smallScreen.matches) {
       localStorage.setItem("race-sky-effects-v2", "off");
-      localStorage.setItem("race-sky-mobile-default-v1", "yes");
       enabled = false;
     } else {
       const savedPreference = localStorage.getItem("race-sky-effects-v2");
@@ -32,7 +31,7 @@
   function renderStars() {
     starfield.replaceChildren();
     if (!enabled) return;
-    const count = smallScreen.matches ? (saveData ? 25 : 30) : (saveData ? 45 : 55);
+    const count = smallScreen.matches ? (saveData ? 10 : 14) : (saveData ? 45 : 55);
     const fragment = document.createDocumentFragment();
     for (let index = 0; index < count; index += 1) {
       const star = document.createElement("i");
