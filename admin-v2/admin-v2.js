@@ -531,14 +531,15 @@ async function exportOperationsSnapshot(){
  if(!window.confirm("Izvesti lične podatke učesnika i operativne zapise na ovaj uređaj? Datoteku čuvaj na sigurnom mjestu."))return;
  const button=$("#operations-backup-export");button.disabled=true;$("#operations-backup-status").textContent="Pripremam operativni izvoz…";
  try{
-  const [people,activities,messages,certificates,notices,checklist,settings]=await Promise.all([
+  const [people,activities,messages,certificates,notices,checklist,communityGoal,challenges,volunteers,settings]=await Promise.all([
    fetchAllRows("participants","id,participant_code,full_name,email,city,country,club_name,age,gender,is_minor,guardian_name,guardian_email,guardian_consent,privacy_consent,rules_consent,registration_status,created_at,updated_at,achievement_approved,achievement_approved_at,achievement_approved_by,public_name_consent,verification_id"),
    fetchAllRows("activity_submissions","id,participant_id,activity_type,distance_km,activity_date,participant_note,review_status,reviewed_by,reviewed_at,review_note,created_at,updated_at,evidence_review_status,evidence_review_note,evidence_reviewed_at,evidence_fingerprint,moderation_checklist,assigned_to,assigned_at,assigned_by"),
    fetchAllRows("contact_messages"),fetchAllRows("participant_certificates"),fetchAllRows("event_public_notices"),fetchAllRows("admin_event_checklist"),
+   fetchAllRows("event_community_goal"),fetchAllRows("event_daily_challenges"),fetchAllRows("event_volunteer_applications"),
    raceSupabase.rpc("admin_get_event_control_settings")
   ]);
   if(settings.error)throw settings.error;
-  const snapshot={export_type:"application_data_snapshot_not_full_database_backup",created_at:new Date().toISOString(),warning:"Ne sadrži PostgreSQL šemu, Auth korisnike ni fizičke Storage datoteke. Nije automatski restore paket.",event_settings:settings.data,participants:people,activities,messages,certificates,public_notices:notices,checklist};
+  const snapshot={export_type:"application_data_snapshot_not_full_database_backup",created_at:new Date().toISOString(),warning:"Ne sadrži PostgreSQL šemu, Auth korisnike ni fizičke Storage datoteke. Nije automatski restore paket.",event_settings:settings.data,participants:people,activities,messages,certificates,public_notices:notices,checklist,community_goal:communityGoal,daily_challenges:challenges,volunteer_applications:volunteers};
   downloadFile("virtualna-trka-operativni-izvoz-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(snapshot,null,2),"application/json;charset=utf-8");
   $("#operations-backup-status").textContent="Izvoz preuzet: "+people.length+" učesnika, "+activities.length+" aktivnosti i "+messages.length+" poruka.";
   await audit("operations_data_export","data_export","operations","Preuzet operativni izvoz podataka",{participants:people.length,activities:activities.length,messages:messages.length,certificates:certificates.length});
