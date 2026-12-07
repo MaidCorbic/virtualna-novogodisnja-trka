@@ -315,7 +315,7 @@ async function inspect(label, contextOptions) {
   await page.route("https://cuuroeapokapqdxclxku.supabase.co/rest/v1/event_control_settings**", route => route.fulfill({
     status: 200,
     contentType: "application/json",
-    body: JSON.stringify([{
+    body: JSON.stringify({
       event_name: "Virtualna novogodišnja trka",
       event_start_date: "2026-12-15",
       event_end_date: "2027-01-15",
@@ -324,7 +324,7 @@ async function inspect(label, contextOptions) {
       min_distance_km: 4,
       maintenance_mode: false,
       maintenance_message: ""
-    }])
+    })
   }));
   await page.addInitScript(() => {
     window.addEventListener("error", event => {
