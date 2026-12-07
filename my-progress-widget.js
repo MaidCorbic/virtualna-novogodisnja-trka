@@ -158,11 +158,15 @@ import { raceSupabase } from "./supabase-client.js";
     else summary.textContent = language().check;
   });
 
+  const mobileLayout = window.matchMedia("(max-width: 760px)");
+  let suppressNextDragClick = false;
+
   function bounds() {
     const rect = root.getBoundingClientRect();
     return { rect, maxLeft: Math.max(8, innerWidth - rect.width - 8), maxTop: Math.max(8, innerHeight - rect.height - 8) };
   }
   function applyPosition(left, top, persist = false) {
+    if (!mobileLayout.matches) return;
     const { maxLeft, maxTop } = bounds();
     const x = Math.min(Math.max(8, left), maxLeft);
     const y = Math.min(Math.max(8, top), maxTop);
@@ -178,9 +182,12 @@ import { raceSupabase } from "./supabase-client.js";
     }
   }
   function restorePosition() {
-    if (!normalizedPosition) return;
+    if (!mobileLayout.matches || !normalizedPosition) return;
     const { maxLeft, maxTop } = bounds();
-    applyPosition(8 + normalizedPosition.x * Math.max(0, maxLeft - 8), 8 + normalizedPosition.y * Math.max(0, maxTop - 8));
+    applyPosition(
+      8 + normalizedPosition.x * Math.max(0, maxLeft - 8),
+      8 + normalizedPosition.y * Math.max(0, maxTop - 8)
+    );
   }
   try {
     const savedPosition = JSON.parse(localStorage.getItem(positionKey) || "null");
@@ -190,21 +197,25 @@ import { raceSupabase } from "./supabase-client.js";
     }
   } catch {}
   function startDrag(event) {
-    if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
-    // On phones, the whole pill is a comfortable drag surface; action buttons remain tappable.
+    if (!mobileLayout.matches || !event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
     if (event.target.closest("#my-progress-toggle, #my-progress-close")) return;
     const rect = root.getBoundingClientRect();
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY, left: rect.left, top: rect.top, moved: false };
-    try { (event.currentTarget || dragHandle).setPointerCapture(event.pointerId); } catch {}
+    try { event.currentTarget.setPointerCapture(event.pointerId); } catch {}
   }
-  dragHandle.addEventListener("pointerdown", startDrag);
+  // Listen once on the pill: the handle bubbles here, avoiding duplicate drag starts.
   dragSurface.addEventListener("pointerdown", startDrag);
   function finishDrag(event) {
     if (!drag || (event && event.pointerId !== drag.id)) return;
     const moved = drag.moved;
     drag = null;
     root.classList.remove("is-dragging");
-    if (moved) applyPosition(root.getBoundingClientRect().left, root.getBoundingClientRect().top, true);
+    if (moved) {
+      const rect = root.getBoundingClientRect();
+      applyPosition(rect.left, rect.top, true);
+      suppressNextDragClick = true;
+      window.setTimeout(() => { suppressNextDragClick = false; }, 500);
+    }
   }
   window.addEventListener("pointermove", event => {
     if (!drag || event.pointerId !== drag.id) return;
@@ -218,7 +229,14 @@ import { raceSupabase } from "./supabase-client.js";
   }, { passive: false });
   window.addEventListener("pointerup", finishDrag);
   window.addEventListener("pointercancel", finishDrag);
+  root.addEventListener("click", event => {
+    if (!suppressNextDragClick || !event.target.closest("#my-progress-drag")) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    suppressNextDragClick = false;
+  }, true);
   dragHandle.addEventListener("keydown", event => {
+    if (!mobileLayout.matches) return;
     const step = event.shiftKey ? 32 : 12;
     const moves = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
     const move = moves[event.key];
@@ -227,7 +245,28 @@ import { raceSupabase } from "./supabase-client.js";
     const rect = root.getBoundingClientRect();
     applyPosition(rect.left + move[0], rect.top + move[1], true);
   });
-  window.addEventListener("resize", () => { if (normalizedPosition) requestAnimationFrame(restorePosition); }, { passive: true });
+  const correctPositionAfterLayout = () => {
+    if (mobileLayout.matches && normalizedPosition) requestAnimationFrame(restorePosition);
+    else if (!mobileLayout.matches) {
+      root.classList.remove("is-user-positioned");
+      root.style.removeProperty("--my-progress-left");
+      root.style.removeProperty("--my-progress-top");
+      drag = null;
+    }
+  };
+  window.addEventListener("resize", correctPositionAfterLayout, { passive: true });
+  window.addEventListener("orientationchange", correctPositionAfterLayout, { passive: true });
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", correctPositionAfterLayout, { passive: true });
+  const handleBreakpoint = event => {
+    if (!event.matches) {
+      root.classList.remove("is-user-positioned");
+      root.style.removeProperty("--my-progress-left");
+      root.style.removeProperty("--my-progress-top");
+      drag = null;
+    } else if (normalizedPosition) requestAnimationFrame(restorePosition);
+  };
+  if (mobileLayout.addEventListener) mobileLayout.addEventListener("change", handleBreakpoint);
+  else mobileLayout.addListener(handleBreakpoint);
 
   render(null);
   // Load participant data only after the visitor opens the widget.
