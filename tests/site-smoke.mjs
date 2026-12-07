@@ -882,6 +882,7 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.minorOptionPresent, false, `${label}: unverified minor registration must not be offered`);
   assert.ok(metrics.ogImage.endsWith("/assets/social-preview.svg"), `${label}: branded OG image configured`);
   assert.ok(metrics.viewport.includes("width=device-width"), `${label}: responsive viewport`);
+  assert.ok(metrics.viewport.includes("viewport-fit=cover"), `${label}: iOS safe-area viewport support`);
   assert.equal(metrics.aggregateStatsHidden, true, `${label}: requested community aggregate cards and club directory are hidden`);
   assert.ok(metrics.leaderboardPresent, `${label}: public leaderboard is present`);
   assert.equal(metrics.leaderboardColumns, 4, `${label}: leaderboard exposes only rank, consent-safe participant label, activity count and approved kilometres`);
