@@ -66,7 +66,7 @@
 
       <section class="view" id="view-activities">
         <div class="page-heading"><div><p class="eyebrow">MODERACIJA</p><h1>Aktivnosti</h1><p class="muted">Pregled prijavljenih sportskih aktivnosti i dokaza.</p></div><button class="button button-outline" id="activities-refresh">↻ Osvježi</button></div>
-        <section class="surface-card table-card"><div class="toolbar"><input id="activity-search" type="search" placeholder="Pretraži učesnika ili vrstu aktivnosti…"><select id="activity-status"><option value="all">Svi statusi</option><option value="pending">Na čekanju</option><option value="approved">Odobreno</option><option value="rejected">Odbijeno</option></select></div><div class="table-scroll"><table><thead><tr><th>UČESNIK</th><th>AKTIVNOST</th><th>DISTANCA</th><th>DATUM</th><th>STATUS</th><th>RADNJE</th></tr></thead><tbody id="activities-body"><tr><td colspan="5" class="empty-state">Nema učitanih podataka.</td></tr></tbody></table></div><div class="table-footer" id="activities-footer"></div></section>
+        <section class="surface-card table-card"><div class="toolbar"><input id="activity-search" type="search" placeholder="Pretraži učesnika ili vrstu aktivnosti…"><select id="activity-status"><option value="all">Svi statusi</option><option value="pending">Na čekanju</option><option value="approved">Odobreno</option><option value="rejected">Odbijeno</option></select></div><div class="table-scroll"><table><thead><tr><th>UČESNIK</th><th>AKTIVNOST</th><th>DISTANCA</th><th>DATUM</th><th>STATUS</th><th>RADNJE</th></tr></thead><tbody id="activities-body"><tr><td colspan="5" class="empty-state">Nema učitanih podataka.</td></tr></tbody></table></div><div class="table-footer" id="activities-footer"></div><div class="message-pagination" id="activities-pagination"></div></section>
       </section>
 
       <section class="view" id="view-messages">
@@ -107,6 +107,11 @@
   </div>
 
 
+  <dialog class="activity-detail-dialog" id="activity-detail-dialog" aria-labelledby="activity-detail-title">
+    <div class="participant-detail-header"><div><p class="eyebrow">MODERACIJA AKTIVNOSTI</p><h2 id="activity-detail-title">Detalji aktivnosti</h2></div><button class="button button-outline" id="activity-detail-close" type="button">Zatvori</button></div>
+    <div id="activity-detail-content"><p class="empty-state">Odaberi aktivnost iz evidencije.</p></div>
+    <p class="helper" id="activity-detail-status" role="status"></p>
+  </dialog>
   <dialog class="participant-detail-dialog" id="participant-detail-dialog" aria-labelledby="participant-detail-title">
     <div class="participant-detail-header"><div><p class="eyebrow">PROFIL UČESNIKA</p><h2 id="participant-detail-title">Detalji učesnika</h2></div><button class="button button-outline" id="participant-detail-close" type="button">Zatvori</button></div>
     <div id="participant-detail-content"><p class="empty-state">Odaberi učesnika iz evidencije.</p></div>
