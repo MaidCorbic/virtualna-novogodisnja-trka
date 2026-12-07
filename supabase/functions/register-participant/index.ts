@@ -32,6 +32,30 @@ function getClientIp(req: Request): string | null {
   return value && value.length <= 64 ? value : null;
 }
 
+async function readBoundedBody(req: Request, maxBytes: number): Promise<Uint8Array> {
+  if (!req.body) throw new Error("Missing request body");
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel();
+      throw new RangeError("Request body too large");
+    }
+    chunks.push(value);
+  }
+  const body = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return body;
+}
+
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") {
@@ -43,13 +67,18 @@ Deno.serve(async (req) => {
 
   const length = Number(req.headers.get("content-length") || 0);
   if (length > 16_384) return json(413, { error: "Zahtjev je prevelik." });
+  const contentType = req.headers.get("content-type") || "";
+  if (!contentType.toLowerCase().includes("application/json")) {
+    return json(415, { error: "Za prijavu je potreban JSON obrazac." });
+  }
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!supabaseUrl || !serviceKey) return json(500, { error: "Serverska konfiguracija nije potpuna." });
 
   try {
-    const body = await req.json();
+    const rawBody = await readBoundedBody(req, 16_384);
+    const body = JSON.parse(new TextDecoder().decode(rawBody));
     const fullName = String(body?.full_name || "").trim();
     const email = String(body?.email || "").trim().toLowerCase();
     const emailConfirmation = String(body?.email_confirmation || "").trim().toLowerCase();
@@ -150,6 +179,7 @@ Deno.serve(async (req) => {
     if (emailQueueError) console.error("Registration confirmation email could not be queued:", emailQueueError.message);
     return json(201, registration);
   } catch (error) {
+    if (error instanceof RangeError) return json(413, { error: "Zahtjev je prevelik." });
     console.error("Registration request failed:", error instanceof Error ? error.message : "unknown error");
     return json(400, { error: "Podaci nisu mogli biti obrađeni. Provjeri obrazac i pokušaj ponovo." });
   }
