@@ -312,7 +312,7 @@ async function inspect(label, contextOptions) {
     contentType: "application/json",
     body: JSON.stringify({ current: { european_aqi: 24 } })
   }));
-  await page.route("https://cuuroeapokapqdxclxku.supabase.co/rest/v1/event_control_settings**", route => route.fulfill({
+  await page.route("**/rest/v1/event_control_settings**", route => route.fulfill({
     status: 200,
     contentType: "application/json",
     body: JSON.stringify({
