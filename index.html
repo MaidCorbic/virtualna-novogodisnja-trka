@@ -1509,10 +1509,8 @@
         console.warn("Dio stranice nije trenutno dostupan.", error);
       });
     };
-    // Registration is now a primary above-the-fold conversion section.
-    // Load its small controller immediately instead of waiting for an intersection event.
-    const registrationJob = jobs.find((job) => job.selector === "#registracijski-obrazac");
-    if (registrationJob) loadJob(registrationJob);
+    // Load section controllers shortly before their content enters the viewport.
+    // This keeps below-the-fold forms and community modules out of the initial request burst.
     const observed = jobs.filter((job) => !job.idle && document.querySelector(job.selector));
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver((entries) => {
