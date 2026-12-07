@@ -1856,3 +1856,28 @@ input[type="checkbox"] {
     color: #fff3d7 !important;
   }
 }
+
+/* Phone: accessibility occupies the previously empty settings-grid cell. */
+@media (max-width: 760px) {
+  #glavna-navigacija .nav-group-settings .nav-tools > #nav-a11y-open-desktop {
+    display: inline-flex !important;
+    grid-column: auto !important;
+    flex: 1 1 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    padding: 8px 6px !important;
+    box-sizing: border-box !important;
+    white-space: nowrap !important;
+    font-size: 11px !important;
+  }
+  #glavna-navigacija .nav-group-settings .nav-tools > #nav-a11y-open-desktop .nav-tool-icon,
+  #glavna-navigacija .nav-group-settings .nav-tools > #nav-a11y-open-desktop .nav-tool-icon svg {
+    flex: 0 0 17px !important;
+    width: 17px !important;
+    height: 17px !important;
+  }
+}
