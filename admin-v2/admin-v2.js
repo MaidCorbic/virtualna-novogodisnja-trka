@@ -94,7 +94,7 @@ async function signIn(event){
 }
 loginForm.addEventListener("submit",signIn);
 $("#sign-out").addEventListener("click",async()=>{await raceSupabase.auth.signOut();authorized=false;user=null;canShow();});
-raceSupabase.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){authorized=false;canShow();}else if(event==="SIGNED_IN"){setTimeout(async()=>{try{await verifyAdmin();await loadOverview();}catch(e){showMessage(e.message,true);}},0);}});
+raceSupabase.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){authorized=false;permissions={};canShow();}});
 
 async function rpcSummary(){
   const {data,error}=await raceSupabase.rpc("admin_dashboard_summary");
