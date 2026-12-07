@@ -14,9 +14,13 @@
   };
   const smallScreen = window.matchMedia("(max-width: 760px)");
   const saveData = Boolean(navigator.connection && navigator.connection.saveData);
-  let enabled = false;
-
-  try { enabled = localStorage.getItem("race-sky-effects") === "on"; } catch {}
+  // Aurora is enabled for first-time visitors; an explicit saved opt-out is respected.
+  let enabled = true;
+  try {
+    const savedPreference = localStorage.getItem("race-sky-effects");
+    if (savedPreference === "on") enabled = true;
+    else if (savedPreference === "off") enabled = false;
+  } catch {}
 
   function renderStars() {
     starfield.replaceChildren();
