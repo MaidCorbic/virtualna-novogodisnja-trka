@@ -1661,3 +1661,28 @@ picture img,
     min-width: 0 !important;
   }
 }
+
+
+/* Site-wide request: hide the complete Official Results section on every device. */
+html body #glavni-sadrzaj section#rezultati {
+  display: none !important;
+}
+
+/* Privacy / Data Protection section: centre all text on every viewport. */
+html body #glavni-sadrzaj section#privatnost,
+html body #glavni-sadrzaj section#privatnost *:not(svg):not(path) {
+  text-align: center !important;
+}
+
+html body #glavni-sadrzaj section#privatnost .privacy-overview-card,
+html body #glavni-sadrzaj section#privatnost .privacy-overview-card > div,
+html body #glavni-sadrzaj section#privatnost .privacy-card summary,
+html body #glavni-sadrzaj section#privatnost .privacy-card-content {
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+html body #glavni-sadrzaj section#privatnost .privacy-overview-card > div,
+html body #glavni-sadrzaj section#privatnost .privacy-card-content {
+  width: 100% !important;
+}
