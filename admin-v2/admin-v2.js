@@ -545,6 +545,15 @@ async function exportOperationsSnapshot(){
  }catch(error){$("#operations-backup-status").textContent="Izvoz nije završen: "+error.message;}
  finally{button.disabled=false;}
 }
+async function fetchCampaignRecipients(audience){
+ const rows=[];for(let offset=0;;offset+=500){
+  let query=raceSupabase.from("participants").select("participant_code,full_name,email,registration_status,created_at").not("email","is",null).order("created_at",{ascending:true});
+  if(audience!=="all")query=query.eq("registration_status",audience);
+  const {data,error}=await query.range(offset,offset+499);if(error)throw error;
+  rows.push(...(data||[]));if(!data||data.length<500)break;
+ }
+ return rows.filter(item=>item.email);
+}
 async function prepareEmailCampaign(event){
  event.preventDefault();if(!permissions.is_super_admin)return;
  const form=event.currentTarget,data=new FormData(form),audience=String(data.get("audience")),subject=String(data.get("subject")||"").trim(),message=String(data.get("message")||"").trim(),button=form.querySelector('[type="submit"]');
@@ -552,11 +561,8 @@ async function prepareEmailCampaign(event){
  if(!window.confirm("Pripremiti CSV listu e-mail adresa i tekst kampanje za "+(audience==="all"?"sve učesnike":audience)+"? Slanje neće biti izvršeno."))return;
  button.disabled=true;$("#operations-campaign-status").textContent="Pripremam listu primalaca…";
  try{
-  let query=raceSupabase.from("participants").select("participant_code,full_name,email,registration_status,created_at").not("email","is",null).order("created_at",{ascending:true});
-  if(audience!=="all")query=query.eq("registration_status",audience);
-  const {data,error}=await query;if(error)throw error;
-  const recipients=(data||[]).filter(item=>item.email);if(!recipients.length)throw new Error("Nema primalaca u odabranoj grupi.");
-  const quote=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
+  const recipients=await fetchCampaignRecipients(audience);if(!recipients.length)throw new Error("Nema primalaca u odabranoj grupi.");
+  const quote=value=>{let text=String(value??"");if(/^[\\t\\r ]*[=+\\-@]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';};
   const csv="\uFEFF"+[["E-mail","Ime i prezime","Kod učesnika"],...recipients.map(item=>[item.email,item.full_name,item.participant_code])].map(row=>row.map(quote).join(";")).join("\r\n");
   downloadFile("primaoci-kampanje-"+new Date().toISOString().slice(0,10)+".csv",csv,"text/csv;charset=utf-8");
   downloadFile("tekst-kampanje.txt","NASLOV: "+subject+"\n\n"+message,"text/plain;charset=utf-8");
@@ -772,9 +778,9 @@ function renderActivities(rows,targetId="activities-body"){
     rowCells(body,[who,type,distance,fmt(r.activity_date),pill(r.review_status),actions]);
   });
 }
-function csvValue(value){const text=String(value??"");return '"'+text.replace(/"/g,'""')+'"';}
+function csvValue(value){let text=String(value??"");if(/^[\\t\\r ]*[=+\\-@]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';}
 function downloadCsvRows(filename,headers,rows){
- const csv="\uFEFF"+[headers,...rows].map(row=>row.map(csvValue).join(";")).join("\r\n");
+ const csv="\\uFEFF"+[headers,...rows].map(row=>row.map(csvValue).join(";")).join("\\r\\n");
  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),link=document.createElement("a");
  link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
