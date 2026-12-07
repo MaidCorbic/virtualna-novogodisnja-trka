@@ -31,6 +31,8 @@
     }
   };
 
+  let restorationPending = false;
+
   const findCurrentSection = () => {
     const probeOffset = Math.max(90, Math.min(150, window.innerHeight * 0.18));
     const probeY = window.scrollY + probeOffset;
@@ -46,6 +48,7 @@
   };
 
   const savePosition = () => {
+    if (restorationPending) return;
     const section = findCurrentSection();
     if (!section) return;
     const sectionTop = section.getBoundingClientRect().top + window.scrollY;
@@ -87,6 +90,7 @@
   if (!isReload) return;
   const saved = readSavedPosition();
   if (!saved) return;
+  restorationPending = true;
 
   const target = sections.find(section => (section.id || "__site-footer") === saved.id);
   if (!target) return;
@@ -98,6 +102,7 @@
   const stopCorrection = () => {
     if (cancelled) return;
     cancelled = true;
+    restorationPending = false;
     if (correctionTimer) window.clearTimeout(correctionTimer);
     resizeObserver?.disconnect();
     window.removeEventListener("touchstart", stopCorrection, true);
