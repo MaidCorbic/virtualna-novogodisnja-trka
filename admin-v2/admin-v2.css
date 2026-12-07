@@ -72,7 +72,7 @@
 .event-date-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:760px){.event-date-grid{grid-template-columns:1fr}}
 
-.mfa-enrollment-card #mfa-enroll-panel{display:grid;gap:10px;margin-top:14px;padding:15px;border:1px solid var(--line);border-radius:10px;background:#fafbfd}
+.mfa-enrollment-card #mfa-enroll-panel:not([hidden]){display:grid;gap:10px;margin-top:14px;padding:15px;border:1px solid var(--line);border-radius:10px;background:#fafbfd}
 .mfa-enrollment-card #mfa-qr-code{width:190px;height:190px;object-fit:contain;background:#fff;border-radius:8px;padding:8px}
 .mfa-enrollment-card label{font-size:10px;font-weight:700;color:#526075}
 .mfa-enrollment-card input{width:min(260px,100%);min-height:40px;border:1px solid #dfe5ec;border-radius:8px;padding:9px 11px;font:inherit;font-size:12px}
