@@ -335,3 +335,67 @@ dialog::backdrop{background:rgba(5,18,31,.62);backdrop-filter:blur(3px)}
   .stat-card strong{font-size:20px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Mobile login finish: deliberate full-screen composition and compact top bar */
+body:has(#login-panel:not([hidden])){min-height:100svh;background:
+  radial-gradient(ellipse at 12% 18%,rgba(197,161,106,.11),transparent 34%),
+  radial-gradient(ellipse at 92% 82%,rgba(44,108,154,.08),transparent 32%),var(--page)}
+body:has(#login-panel:not([hidden])) .admin-shell{min-height:calc(100svh - 124px);display:flex;align-items:center}
+body:has(#login-panel:not([hidden])) .login-panel{width:min(1000px,100%);margin:28px auto}
+.login-form-panel input{min-height:49px}
+.login-form-panel #login-button{min-height:50px}
+@media(max-width:680px){
+  body:has(#login-panel:not([hidden])) .admin-header{display:flex;min-height:58px;gap:8px;padding:7px 10px}
+  body:has(#login-panel:not([hidden])) .admin-header-actions{gap:5px;flex:0 0 auto}
+  body:has(#login-panel:not([hidden])) .admin-header-actions .admin-theme-toggle{min-width:42px;min-height:34px;padding:5px 7px;font-size:0}
+  body:has(#login-panel:not([hidden])) .admin-header-actions .admin-theme-toggle:before{content:"Tema";font-size:9px;font-weight:800}
+  body:has(#login-panel:not([hidden])) .admin-header-actions .back-link{min-height:34px;padding:5px 8px;font-size:9px;white-space:nowrap}
+  body:has(#login-panel:not([hidden])) .admin-brand{gap:6px;flex:1 1 auto}
+  body:has(#login-panel:not([hidden])) .admin-brand img{width:32px;height:32px}
+  body:has(#login-panel:not([hidden])) .admin-brand strong{font-size:9px}
+  body:has(#login-panel:not([hidden])) .admin-brand small{font-size:6px;letter-spacing:.045em}
+  body:has(#login-panel:not([hidden])) .admin-shell{display:block;width:calc(100% - 24px);min-height:0;margin:12px auto 24px}
+  body:has(#login-panel:not([hidden])) .login-panel{display:flex;flex-direction:column;width:100%;min-height:0;margin:0;border:1px solid var(--line);border-radius:17px;box-shadow:0 12px 35px rgba(9,27,45,.11)}
+  body:has(#login-panel:not([hidden])) .login-brand-panel{flex:0 0 auto;min-height:0;padding:18px 19px 17px;border-radius:16px 16px 0 0}
+  body:has(#login-panel:not([hidden])) .login-brand-lockup{gap:9px}
+  body:has(#login-panel:not([hidden])) .login-brand-lockup img{width:39px;height:39px}
+  body:has(#login-panel:not([hidden])) .login-brand-lockup strong{font-size:10px;letter-spacing:.15em}
+  body:has(#login-panel:not([hidden])) .login-brand-lockup small{font-size:7px;letter-spacing:.08em}
+  body:has(#login-panel:not([hidden])) .login-brand-copy{margin:19px 0 0;max-width:300px}
+  body:has(#login-panel:not([hidden])) .login-brand-copy .eyebrow{margin-bottom:6px;font-size:8px}
+  body:has(#login-panel:not([hidden])) .login-brand-copy h1{margin:0;font-size:clamp(25px,7vw,31px);line-height:1.13;letter-spacing:-.045em}
+  body:has(#login-panel:not([hidden])) .login-brand-copy>p:last-child{display:block;max-width:290px;margin:8px 0 0;color:#c4d1dc;font-size:10px;line-height:1.5}
+  body:has(#login-panel:not([hidden])) .login-brand-footer{display:none}
+  body:has(#login-panel:not([hidden])) .login-form-panel{display:block;padding:22px 19px 18px}
+  body:has(#login-panel:not([hidden])) .login-form-heading{margin-bottom:17px}
+  body:has(#login-panel:not([hidden])) .login-form-heading .eyebrow{margin-bottom:5px;font-size:8px}
+  body:has(#login-panel:not([hidden])) .login-form-heading h2{margin-bottom:6px;font-size:22px;line-height:1.2}
+  body:has(#login-panel:not([hidden])) .login-form-heading .intro{font-size:11px;line-height:1.55}
+  body:has(#login-panel:not([hidden])) .login-form-panel form{gap:8px}
+  body:has(#login-panel:not([hidden])) .login-form-panel label{margin-top:3px;font-size:10px}
+  body:has(#login-panel:not([hidden])) .login-form-panel input{min-height:48px;padding:11px 12px;font-size:16px}
+  body:has(#login-panel:not([hidden])) .password-input-wrap input{padding-right:78px!important}
+  body:has(#login-panel:not([hidden])) .password-toggle{right:6px;min-height:32px;padding:6px 9px;font-size:10px}
+  body:has(#login-panel:not([hidden])) .login-form-panel #login-button{min-height:49px;margin-top:8px;border-radius:10px;font-size:12px}
+  body:has(#login-panel:not([hidden])) .password-recovery-link{min-height:38px;margin-top:0;font-size:10px}
+  body:has(#login-panel:not([hidden])) .security-note{margin-top:16px;padding-top:12px;font-size:9px;line-height:1.55}
+  body:has(#login-panel:not([hidden])) .login-form-panel .status-message{margin-top:9px;font-size:11px}
+  body:has(#login-panel:not([hidden])) .password-recovery-panel,
+  body:has(#login-panel:not([hidden])) .login-mfa-panel{margin-top:14px;padding:14px}
+  body:has(#login-panel:not([hidden])) .admin-footer{padding:8px 12px 14px;font-size:8px}
+}
+@media(max-width:360px){
+  body:has(#login-panel:not([hidden])) .admin-brand small{max-width:118px;white-space:normal;line-height:1.2}
+  body:has(#login-panel:not([hidden])) .admin-header-actions .back-link{padding-inline:6px;font-size:8px}
+  body:has(#login-panel:not([hidden])) .login-form-panel{padding-inline:15px}
+  body:has(#login-panel:not([hidden])) .login-brand-panel{padding-inline:16px}
+}
+@media(max-height:720px) and (max-width:680px){
+  body:has(#login-panel:not([hidden])) .login-brand-panel{padding-top:13px;padding-bottom:13px}
+  body:has(#login-panel:not([hidden])) .login-brand-copy{margin-top:13px}
+  body:has(#login-panel:not([hidden])) .login-brand-copy>p:last-child{display:none}
+  body:has(#login-panel:not([hidden])) .login-form-panel{padding-top:17px;padding-bottom:14px}
+  body:has(#login-panel:not([hidden])) .login-form-heading{margin-bottom:12px}
+  body:has(#login-panel:not([hidden])) .security-note{margin-top:11px;padding-top:9px}
+}
