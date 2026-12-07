@@ -186,10 +186,23 @@ html[data-theme="dark"] #issue-report-form .contact-field select {
 }
 #kontakt .contact-copy h2 {
   margin:16px 0 14px!important;color:#1b3852!important;
-  font:850 clamp(30px,3.2vw,42px)/1.1 "Sora",sans-serif!important;letter-spacing:-.05em!important;
+  font:850 clamp(32px,3.45vw,46px)/1.08 "Sora",sans-serif!important;letter-spacing:-.055em!important;
+  text-wrap:balance!important;
 }
-#kontakt .contact-copy>p {max-width:440px!important;margin:0!important;color:#62798d!important;font-size:14px!important;line-height:1.85!important}
-#kontakt .contact-copy>p strong {font-weight:600!important}
+#kontakt .contact-copy h2 em {
+  color:#a17c45!important;font-style:normal!important;
+}
+#kontakt .contact-copy>p {
+  max-width:440px!important;margin:0!important;padding-left:15px!important;
+  border-left:3px solid rgba(161,124,69,.48)!important;border-radius:2px!important;
+  color:#526b80!important;font-size:14px!important;line-height:1.9!important;
+  font-weight:500!important;
+}
+#kontakt .contact-copy>p strong {font-weight:600!important;color:inherit!important}
+html[data-theme="dark"] #kontakt .contact-copy h2 em {color:#e2c78f!important}
+html[data-theme="dark"] #kontakt .contact-copy>p {
+  color:#c7d6e2!important;border-left-color:rgba(226,199,143,.55)!important;
+}
 #kontakt .contact-mobile-social {display:flex!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:9px!important;margin:22px 0 0!important}
 #kontakt .contact-mobile-social .contact-social-link {
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
