@@ -2,7 +2,7 @@ import { raceSupabase } from "../supabase-client.js";
 
 const $ = (s, root=document) => root.querySelector(s);
 const loginScreen=$("#login-screen"), loginForm=$("#login-form"), loginMessage=$("#login-message");
-const statusText = value => value==="approved"?"Odobreno":value==="rejected"?"Odbijeno":value==="pending"?"Na čekanju":value||"—";
+const statusText = value => ({approved:"Odobreno",rejected:"Odbijeno",pending:"Na čekanju",new:"Nova",read:"Pročitana",replied:"Odgovoreno",archived:"Arhivirano",in_progress:"U obradi",resolved:"Riješeno"})[value]||value||"—";
 const fmt = value => value ? new Date(value).toLocaleDateString("bs-BA",{day:"2-digit",month:"short",year:"numeric"}) : "—";
 let participantRows=[],activityRows=[],messageRows=[],auditRows=[],communityChallenges=[],volunteerApplications=[],checklistRows=[];
 let participantPage=0,participantTotal=0;
@@ -996,7 +996,7 @@ async function saveMessageWorkflow(item,payload,button){
  }catch(error){$("#message-detail-status").textContent="Promjene nisu sačuvane: "+error.message;}
  finally{button.disabled=false;}
 }
-async function openMessageAttachment(path,button){button.disabled=true;try{const {data,error}=await raceSupabase.storage.from("activity-proofs").createSignedUrl(path,300);if(error)throw error;if(!data?.signedUrl)throw new Error("Storage nije vratio sigurni link.");window.open(data.signedUrl,"_blank","noopener,noreferrer");}catch(error){$("#message-detail-status").textContent="Privatni prilog nije dostupan: "+error.message;}finally{button.disabled=false;}}
+async function openMessageAttachment(path,button){button.disabled=true;const popup=window.open("about:blank","_blank");if(popup)popup.opener=null;try{const {data,error}=await raceSupabase.storage.from("activity-proofs").createSignedUrl(path,300);if(error)throw error;if(!data?.signedUrl)throw new Error("Storage nije vratio sigurni link.");if(popup)popup.location.href=data.signedUrl;else{const link=document.createElement("a");link.href=data.signedUrl;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Otvori privatni prilog";$("#message-detail").append(link);}}catch(error){if(popup)popup.close();$("#message-detail-status").textContent="Privatni prilog nije dostupan: "+error.message;}finally{button.disabled=false;}}
 async function loadMessages(){
   const body=$("#messages-body");
   if(!permissions["support.read"]){empty(body,5,"Nemaš dozvolu za pregled poruka.");return;}
@@ -1036,7 +1036,7 @@ function renderMessageDetail(item){
   if(item.attachment_object_path){const attachment=actionButton("Otvori privatni prilog","",()=>openMessageAttachment(item.attachment_object_path,attachment));host.append(attachment);}
   const controls=document.createElement("div");controls.className="message-controls";
   const status=document.createElement("select");status.setAttribute("aria-label","Status poruke");
-  [["new","Nova"],["read","Pročitana"],["replied","Odgovoreno"],["archived","Arhivirana"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;status.append(o);});
+  [["new","Nova"],["read","Pročitana"],["in_progress","U obradi"],["replied","Odgovoreno"],["resolved","Riješeno"],["rejected","Odbijeno"],["archived","Arhivirana"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;status.append(o);});
   status.value=item.status||"new";status.disabled=!permissions["support.manage"];
   const priority=document.createElement("select");priority.setAttribute("aria-label","Prioritet poruke");
   [["low","Nizak prioritet"],["normal","Normalan prioritet"],["high","Visok prioritet"],["urgent","Hitno"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;priority.append(o);});
@@ -1087,13 +1087,13 @@ async function changeDiploma(person,issue){
 }
 function appealStatusLabel(value){return ({pending:"Na čekanju",in_review:"U obradi",accepted:"Prihvaćena",rejected:"Odbijena"})[value]||value||"—";}
 async function openAppealEvidence(path,button){
-  button.disabled=true;
+  button.disabled=true;const popup=window.open("about:blank","_blank");if(popup)popup.opener=null;
   try{
     const {data,error}=await raceSupabase.storage.from("activity-proofs").createSignedUrl(path,300);
     if(error)throw error;
     if(!data?.signedUrl)throw new Error("Storage nije vratio sigurni link.");
-    window.open(data.signedUrl,"_blank","noopener,noreferrer");
-  }catch(e){$("#appeals-status").textContent="Prilog nije dostupan: "+e.message;}
+    if(popup)popup.location.href=data.signedUrl;else{const link=document.createElement("a");link.href=data.signedUrl;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Otvori privatni dokaz";$("#appeals-status").append(link);}
+  }catch(e){if(popup)popup.close();$("#appeals-status").textContent="Prilog nije dostupan: "+e.message;}
   finally{button.disabled=false;}
 }
 async function loadAppeals(){
