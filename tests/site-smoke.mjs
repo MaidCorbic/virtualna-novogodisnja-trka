@@ -940,9 +940,10 @@ async function inspect(label, contextOptions) {
       position: getComputedStyle(node).position,
       hasFooterHideClass: node.classList.contains("is-footer-visible")
     }));
-    assert.equal(footerHeader.visible, true, `${label}: sticky header stays visible at the footer`);
-    assert.equal(footerHeader.ariaHidden, "false", `${label}: sticky header remains available to assistive technology while scrolling`);
-    assert.equal(footerHeader.position, "sticky", `${label}: sticky header remains fixed in the viewport`);
+    assert.equal(footerHeader.visible, false, `${label}: header is hidden while the footer is visible`);
+    assert.equal(footerHeader.ariaHidden, "true", `${label}: hidden header is removed from the accessibility tree`);
+    assert.equal(footerHeader.hasFooterHideClass, true, `${label}: footer visibility state is applied to the header`);
+    assert.equal(footerHeader.position, "sticky", `${label}: header remains sticky in normal page flow`);
     assert.equal(footerHeader.hasFooterHideClass, false, `${label}: scrolling does not apply the footer hide state`);
     const footerMovement = await page.locator(".site-header .santa-walker").evaluate(async node => {
       const route = [...node.getAnimations()].find(animation => animation.animationName.startsWith("santa-route"));
