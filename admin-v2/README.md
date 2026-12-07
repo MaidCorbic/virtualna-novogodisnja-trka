@@ -25,7 +25,7 @@ Nova izolovana administrativna aplikacija za Virtualnu novogodišnju trku.
 - Promjena statusa poruke uz `support.manage` UI gate i audit zapis; statusi u UI-u ograničeni na vrijednosti iz osnovne šeme (`new`, `read`, `replied`, `archived`).
 - Statusne odluke nad prijavama, uz permission gate i audit zapis.
 - Moderacija aktivnosti: detaljni pregled, kontrolna lista, privatni dokazi preko signed URL-a, provjera dokaza, oznake duplikata, dodjela moderatora (samo super-admin), ponovno otvaranje odluke, historija promjena, SLA mjerenja, pregled rizika i dnevni trendovi; koristi postojeće RLS/RPC funkcije.
-- Ograničeni upiti: liste koriste male stranice umjesto neograničenog učitavanja.
+- Ograničeni upiti: liste koriste male stranice umjesto neograničenog učitavanja; CSV izvoz je ograničen na trenutno učitanu stranicu i evidentiran audit zapisom.
 - Nema novih tabela, migracija niti service-role ključa.
 
 ## Trenutna ograničenja
