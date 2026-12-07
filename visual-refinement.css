@@ -1350,3 +1350,34 @@ picture img,
     margin-right: 0 !important;
   }
 }
+
+
+/* FAQ topic titles: make the heading column fill the available card width,
+   then left-align only the title text on phones and tablets. */
+@media screen and (max-width: 1024px) {
+  #pitanja .faq-topic-header {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+  }
+
+  #pitanja .faq-topic-header .faq-topic-heading {
+    display: flex !important;
+    flex: 1 1 0% !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    text-align: left !important;
+  }
+
+  #pitanja .faq-topic-header .faq-topic-heading h3 {
+    display: block !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 0 5px 0 !important;
+    text-align: left !important;
+  }
+}
