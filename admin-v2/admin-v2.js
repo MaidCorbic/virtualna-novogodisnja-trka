@@ -8,7 +8,7 @@ let participantRows=[],activityRows=[],messageRows=[],auditRows=[];
 let participantPage=0,participantTotal=0;
 let activityPage=0,activityTotal=0,assignableAdmins=[];
 let messagePage=0,messageTotal=0,selectedMessage=null;
-let diplomaRows=[],appealRows=[],appealPage=0,appealTotal=0;
+let diplomaRows=[],appealRows=[],appealPage=0,appealTotal=0,clubRows=[];
 let detailParticipant=null,detailActivityPage=0,detailActivityTotal=0;
 let user=null, authorized=false, permissions={}, pendingMfaFactor=null, pendingMfaChallenge=null;
 
@@ -32,6 +32,7 @@ function activateView(name){
   if(name==="messages")loadMessages();
   if(name==="diplomas")loadDiplomas();
   if(name==="appeals")loadAppeals();
+  if(name==="clubs")loadClubs();
   if(name==="audit")loadAudit();
 }
 document.querySelectorAll(".nav-item[data-view]").forEach(b=>b.addEventListener("click",()=>activateView(b.dataset.view)));
@@ -65,9 +66,9 @@ async function verifyAdmin(){
   if(permissionSnapshotError)throw permissionSnapshotError;
   permissions=permissionSnapshot||{};
   user=session.user;authorized=true;canShow();
-  ["participants","activities","messages","diplomas","appeals","analytics","audit","operations"].forEach(section=>{
+  ["participants","activities","messages","diplomas","appeals","clubs","analytics","audit","operations"].forEach(section=>{
     const btn=$('.nav-item[data-view="'+section+'"]');
-    if(btn)btn.hidden=(section==="participants"&&!permissions["participants.read"])||(section==="activities"&&!permissions["activities.read"])||(section==="messages"&&!permissions["support.read"])||(section==="diplomas"&&!permissions["diplomas.manage"])||(section==="appeals"&&!permissions["activities.read"])||(section==="analytics"&&!permissions["analytics.read"])||(section==="audit"&&!permissions["audit.read"])||(section==="operations"&&!permissions["system.read"]&&!permissions.is_super_admin);
+    if(btn)btn.hidden=(section==="participants"&&!permissions["participants.read"])||(section==="activities"&&!permissions["activities.read"])||(section==="messages"&&!permissions["support.read"])||(section==="diplomas"&&!permissions["diplomas.manage"])||(section==="appeals"&&!permissions["activities.read"])||(section==="clubs"&&!permissions["analytics.read"])||(section==="analytics"&&!permissions["analytics.read"])||(section==="audit"&&!permissions["audit.read"])||(section==="operations"&&!permissions["system.read"]&&!permissions.is_super_admin);
   });
   $("#auth-state").textContent="Aktivno";$("#permission-state").textContent="Potvrđeno";
   const initials=(user.email||"A").slice(0,1).toUpperCase();$("#user-avatar").textContent=initials;
@@ -105,6 +106,40 @@ loginForm.addEventListener("submit",signIn);
 $("#sign-out").addEventListener("click",async()=>{await raceSupabase.auth.signOut();authorized=false;user=null;canShow();});
 raceSupabase.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){authorized=false;permissions={};canShow();}});
 
+async function loadClubs(){
+  const body=$("#clubs-body");
+  if(!permissions["analytics.read"]){empty(body,5,"Nemaš dozvolu za pregled statistike klubova.");$("#clubs-status").textContent="Pristup je ograničen postojećom serverskom dozvolom analytics.read.";return;}
+  body.replaceChildren();$("#clubs-status").textContent="Učitavanje agregirane statistike…";
+  try{
+    const {data,error}=await raceSupabase.rpc("admin_club_stats");
+    if(error)throw error;
+    clubRows=(Array.isArray(data)?data:[]).map(item=>({
+      name:String(item.name||"Nepoznat klub"),
+      members:Number(item.members||0),
+      km:Number(item.km||0),
+      countries:String(item.countries||"")
+    }));
+    renderClubs();
+    $("#clubs-status").textContent="Podaci dolaze iz postojeće admin_club_stats RPC funkcije. Obuhvaćeni su odobreni učesnici i njihove odobrene aktivnosti od 15.12.2026. do 03.01.2027. Nema izmjena podataka u ovom modulu.";
+  }catch(error){
+    clubRows=[];empty(body,5,"Statistika klubova nije dostupna: "+error.message);
+    $("#clubs-count").textContent="—";
+    $("#clubs-status").textContent="Provjeri serversku dozvolu analytics.read i dostupnost RPC funkcije.";
+  }
+}
+function renderClubs(){
+  const body=$("#clubs-body"),term=($("#club-search").value||"").trim().toLocaleLowerCase("bs"),sort=$("#club-sort").value;
+  const rows=clubRows.filter(row=>(row.name+" "+row.countries).toLocaleLowerCase("bs").includes(term));
+  rows.sort((a,b)=>sort==="km"?b.km-a.km||a.name.localeCompare(b.name,"bs"):sort==="name"?a.name.localeCompare(b.name,"bs"):b.members-a.members||a.name.localeCompare(b.name,"bs"));
+  $("#clubs-count").textContent=rows.length+" / "+clubRows.length+" klubova";
+  if(!rows.length){empty(body,5,clubRows.length?"Nema klubova koji odgovaraju pretrazi.":"Nema odobrenih učesnika koji su naveli klub.");return;}
+  body.replaceChildren();
+  const number=value=>new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(value);
+  for(const row of rows){
+    const average=row.members?row.km/row.members:0;
+    rowCells(body,[row.name,number(row.members),number(row.km)+" km",row.countries||"—",number(average)+" km"]);
+  }
+}
 async function rpcSummary(){
   const {data,error}=await raceSupabase.rpc("admin_dashboard_summary");
   if(error)throw error;return data||{};
@@ -650,6 +685,9 @@ $("#diplomas-refresh").addEventListener("click",loadDiplomas);
 $("#appeals-refresh").addEventListener("click",()=>{appealPage=0;loadAppeals();});
 $("#appeal-status").addEventListener("change",()=>{appealPage=0;loadAppeals();});
 $("#analytics-refresh").addEventListener("click",loadOverview);
+$("#clubs-refresh").addEventListener("click",loadClubs);
+$("#club-search").addEventListener("input",renderClubs);
+$("#club-sort").addEventListener("change",renderClubs);
 $("#audit-refresh").addEventListener("click",loadAudit);
 
 $("#run-checks").addEventListener("click",async()=>{
