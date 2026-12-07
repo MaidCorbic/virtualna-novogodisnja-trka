@@ -153,3 +153,142 @@
     will-change: auto !important;
   }
 }
+
+/* Aurora motion and phone layout corrections — final cascade layer. */
+.aurora-sky-layer {
+  display: block !important;
+  visibility: visible;
+  opacity: 1;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  contain: none !important;
+  overflow: visible !important;
+  isolation: isolate;
+}
+.aurora-sky-layer::before,
+.aurora-sky-layer::after {
+  will-change: transform, opacity;
+  animation: aurora-curtain-flow 17s ease-in-out infinite alternate !important;
+}
+.aurora-sky-layer::after {
+  animation: aurora-curtain-counterflow 23s ease-in-out infinite alternate !important;
+}
+.aurora-ribbon {
+  will-change: transform, opacity;
+  animation: aurora-ribbon-drift 19s ease-in-out infinite alternate !important;
+}
+.aurora-ribbon-two {
+  animation: aurora-ribbon-drift-reverse 24s ease-in-out infinite alternate !important;
+}
+.aurora-ribbon-three {
+  animation: aurora-ribbon-drift 29s ease-in-out infinite alternate-reverse !important;
+}
+.aurora-star {
+  animation: aurora-star-drift var(--twinkle-duration, 4s) ease-in-out var(--twinkle-delay, 0s) infinite alternate !important;
+}
+@keyframes aurora-curtain-counterflow {
+  0% { transform: translate3d(2%, -1%, 0) rotate(5deg) scaleX(1.08); opacity: .26; }
+  50% { transform: translate3d(-1%, 2%, 0) rotate(8deg) scaleX(1.14); opacity: .4; }
+  100% { transform: translate3d(-3%, 0, 0) rotate(3deg) scaleX(1.04); opacity: .3; }
+}
+@keyframes aurora-ribbon-drift {
+  0% { translate: -2% -1%; rotate: -2deg; }
+  50% { translate: 2% 3%; rotate: 1deg; }
+  100% { translate: 4% -2%; rotate: -1deg; }
+}
+@keyframes aurora-ribbon-drift-reverse {
+  0% { translate: 3% 1%; rotate: 2deg; }
+  50% { translate: -2% -2%; rotate: -1deg; }
+  100% { translate: -4% 2%; rotate: 2deg; }
+}
+@keyframes aurora-star-drift {
+  0% { opacity: .28; transform: translate3d(0, 0, 0) scale(.72); }
+  50% { opacity: .95; }
+  100% { opacity: .52; transform: translate3d(2px, -5px, 0) scale(1.12); }
+}
+
+@media (max-width: 760px) {
+  /* Keep the aurora active on phones; use lighter blur for mobile GPUs. */
+  .aurora-sky-layer {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 0 !important;
+  }
+  .aurora-sky-layer::before,
+  .aurora-sky-layer::after {
+    display: block !important;
+    inset: -8% -24% auto !important;
+    height: 54% !important;
+    filter: blur(14px) saturate(1.28) !important;
+  }
+  .aurora-ribbon {
+    display: block !important;
+    top: -7% !important;
+    height: 46% !important;
+    filter: blur(16px) saturate(1.3) !important;
+    opacity: .32 !important;
+  }
+  .aurora-ribbon-two { top: -11% !important; opacity: .25 !important; }
+  .aurora-ribbon-three { top: -4% !important; opacity: .2 !important; }
+  .starfield-layer { display: block !important; }
+
+  /* Reveal sections vertically only — no horizontal offset that makes cards look misaligned. */
+  #glavni-sadrzaj.section-reveal-ready > section:not(.hero),
+  #glavni-sadrzaj.section-reveal-ready > section:nth-of-type(4n + 1):not(.hero),
+  #glavni-sadrzaj.section-reveal-ready > section:nth-of-type(4n + 2):not(.hero),
+  #glavni-sadrzaj.section-reveal-ready > section:nth-of-type(4n + 3):not(.hero),
+  #glavni-sadrzaj.section-reveal-ready > section:nth-of-type(4n):not(.hero) {
+    transform: translate3d(0, 16px, 0) !important;
+  }
+  #glavni-sadrzaj.section-reveal-ready > section.is-section-visible:not(.hero) {
+    transform: translate3d(0, 0, 0) !important;
+  }
+
+  /* Center section containers and card groups consistently across the page. */
+  main > section.section > .wrap,
+  main > section.section.wrap,
+  main > section > .wrap,
+  main > section > .section-inner,
+  main > section > .container,
+  main > section :is(.section-heading, .steps-heading, .activities-heading, .faq-heading, .awards-heading, .contact-copy) {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  main > section :is(.cards-grid, .steps-grid, .activities-grid, .awards-grid, .event-results-grid, .community-grid, .faq-grid, .rules-groups, .rules-grid, .public-community-insights) {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    justify-items: stretch !important;
+    box-sizing: border-box !important;
+  }
+  main > section :is(.card, [class$="-card"], .step-card, .activity-card, .award-card, .event-result-card, .faq-item, .rule-card, .rules-group, .participant-panel, .registration-card, .contact-form-card, .activity-submit-card) {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  main > section :is(.section-heading, .steps-heading, .activities-heading, .faq-heading, .awards-heading) {
+    width: 100% !important;
+    text-align: center !important;
+  }
+  main > section :is(.section-heading, .steps-heading, .activities-heading, .faq-heading, .awards-heading) > * {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  main > section :is(.section-heading, .steps-heading, .activities-heading, .faq-heading, .awards-heading) p {
+    max-width: 42rem !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aurora-sky-layer::before,
+  .aurora-sky-layer::after,
+  .aurora-ribbon,
+  .aurora-star {
+    animation: none !important;
+  }
+}
+
