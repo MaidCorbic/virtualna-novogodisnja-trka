@@ -723,10 +723,26 @@ function renderActivities(rows,targetId="activities-body"){
     rowCells(body,[who,type,distance,fmt(r.activity_date),pill(r.review_status),actions]);
   });
 }
+function csvValue(value){const text=String(value??"");return '"'+text.replace(/"/g,'""')+'"';}
+function downloadCsvRows(filename,headers,rows){
+ const csv="\\uFEFF"+[headers,...rows].map(row=>row.map(csvValue).join(";")).join("\\r\\n");
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),link=document.createElement("a");
+ link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+async function exportParticipantsPage(){
+ if(!permissions["participants.read"]||!participantRows.length)return;
+ downloadCsvRows("virtualna-trka-ucenici-stranica-"+(participantPage+1)+".csv",["Kod","Ime i prezime","E-mail","Grad","Država","Klub","Status prijave","Datum prijave"],participantRows.map(x=>[x.participant_code,x.full_name,x.email,x.city,x.country,x.club_name,x.registration_status,x.created_at]));
+ try{await audit("participants_page_export","data_export","participants-page","Izvezena trenutna stranica učesnika",{count:participantRows.length,page:participantPage+1});}catch(error){console.warn("Export audit not confirmed:",error.message);}
+}
+async function exportActivitiesPage(){
+ if(!permissions["activities.read"]||!activityRows.length)return;
+ downloadCsvRows("virtualna-trka-aktivnosti-stranica-"+(activityPage+1)+".csv",["Učesnički kod","Učesnik","Vrsta","Kilometri","Datum aktivnosti","Status","Izvor","Napomena moderatora"],activityRows.map(x=>{const person=Array.isArray(x.participants)?x.participants[0]:x.participants||{};return[person.participant_code,person.full_name,x.activity_type,x.distance_km,x.activity_date,x.review_status,x.source_provider||x.submission_method,x.review_note];}));
+ try{await audit("activities_page_export","data_export","activities-page","Izvezena trenutna stranica aktivnosti",{count:activityRows.length,page:activityPage+1});}catch(error){console.warn("Export audit not confirmed:",error.message);}
+}
 async function loadParticipants(){
   if(!permissions["participants.read"]){empty($("#participants-body"),6,"Nemaš dozvolu za pregled učesnika.");return;}
   const body=$("#participants-body");body.replaceChildren();
-  let q=raceSupabase.from("participants").select("id,participant_code,full_name,email,registration_status,created_at",{count:"exact"}).order("created_at",{ascending:false}).range(participantPage*20,participantPage*20+19);
+  let q=raceSupabase.from("participants").select("id,participant_code,full_name,email,city,country,club_name,registration_status,created_at",{count:"exact"}).order("created_at",{ascending:false}).range(participantPage*20,participantPage*20+19);
   const term=$("#participant-search").value.trim(),state=$("#participant-status").value;
   if(state!=="all")q=q.eq("registration_status",state);
   if(term)q=q.or("full_name.ilike.%"+term+"%,email.ilike.%"+term+"%,participant_code.ilike.%"+term+"%,city.ilike.%"+term+"%,country.ilike.%"+term+"%,club_name.ilike.%"+term+"%");
@@ -1143,6 +1159,8 @@ $("#message-search").addEventListener("input",()=>{messagePage=0;loadMessages();
 $("#message-status").addEventListener("change",()=>{messagePage=0;loadMessages();});
 $("#refresh-overview").addEventListener("click",loadOverview);
 $("#participants-refresh").addEventListener("click",loadParticipants);
+$("#participants-export").addEventListener("click",exportParticipantsPage);
+$("#activities-export").addEventListener("click",exportActivitiesPage);
 $("#participant-search").addEventListener("keydown",e=>{if(e.key==="Enter"){participantPage=0;loadParticipants();}});
 $("#participant-status").addEventListener("change",()=>{participantPage=0;loadParticipants();});
 $("#participant-detail-close").addEventListener("click",()=>$("#participant-detail-dialog").close());
