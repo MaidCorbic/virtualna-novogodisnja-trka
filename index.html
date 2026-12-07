@@ -128,32 +128,45 @@
     <div class="race-preloader__content">
       <p class="race-preloader__eyebrow">Virtualna novogodišnja trka</p>
       <div class="race-preloader__mark" aria-hidden="true">
-        <svg class="race-preloader__santa" viewBox="0 0 120 120" role="presentation">
+        <svg class="race-preloader__santa" viewBox="0 0 140 140" role="presentation">
+          <defs>
+            <linearGradient id="santa-coat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c74749"/><stop offset="1" stop-color="#84242e"/></linearGradient>
+            <linearGradient id="santa-fur" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf7"/><stop offset="1" stop-color="#dfe5e8"/></linearGradient>
+            <linearGradient id="santa-sack-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d5ad70"/><stop offset="1" stop-color="#8f653d"/></linearGradient>
+          </defs>
           <g class="race-preloader__santa-sack">
-            <path d="M76 29c8-8 19-7 25 1 5 7 1 18-7 24l-12 8-17-17z" fill="#b98b52" stroke="#e4c58d" stroke-width="2"/>
-            <path d="M77 34c8-5 16-3 20 3" fill="none" stroke="#f3dfb9" stroke-width="2" stroke-linecap="round"/>
-            <path d="m72 43 8-8" stroke="#f3dfb9" stroke-width="2" stroke-linecap="round"/>
+            <path d="M91 36c7-13 23-17 31-7 8 10 2 27-8 35l-17 11-17-19z" fill="url(#santa-sack-gold)" stroke="#e7c991" stroke-width="2"/>
+            <path d="M91 38c10-8 21-5 25 3" fill="none" stroke="#f1d7a8" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="m85 48 10-9m-7 13 10-9" stroke="#f1d7a8" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+            <path d="M88 32q8-8 17-4" fill="none" stroke="#6e4a30" stroke-width="2" stroke-linecap="round"/>
           </g>
-          <path d="M36 91 28 105M66 91l10 12" fill="none" stroke="#e8eaf0" stroke-width="9" stroke-linecap="round"/>
-          <path d="m25 105-7 4 17 2 3-5M73 102l12 2 4 7-18-1" fill="#a97945" stroke="#e6c58b" stroke-width="1.5" stroke-linejoin="round"/>
-          <path d="M35 48c-8 7-12 21-10 39 9 8 35 10 49 0 3-19-3-33-14-40z" fill="#a92f35" stroke="#e6c58b" stroke-width="2"/>
-          <path d="M34 72h39l2 10H31z" fill="#f4eee3"/>
-          <path d="M48 49c-3 12-3 27 1 39" fill="none" stroke="#f4eee3" stroke-width="5" stroke-linecap="round"/>
-          <path d="M30 59 17 76l8 7 15-16M68 57l12 10" fill="none" stroke="#a92f35" stroke-width="10" stroke-linecap="round"/>
-          <path d="m17 76 7 7" stroke="#f4eee3" stroke-width="7" stroke-linecap="round"/>
-          <path d="M45 76h20v7H45z" fill="#d7bd8b"/>
-          <path d="M53 76v7m4-7v7" stroke="#6b4d2e" stroke-width="2"/>
-          <circle cx="56" cy="36" r="19" fill="#efc7a4"/>
-          <path d="M37 33c1-17 15-24 28-18 8 4 12 11 10 19-7-1-11-5-14-10-5 7-13 10-24 9z" fill="#a92f35"/>
-          <path d="M36 31c11 4 23-2 29-10 3 7 8 10 13 11l-1 7c-8-1-14-5-18-10-6 6-14 9-23 9z" fill="#f5f0e8"/>
-          <path d="M40 40c3 13 11 19 18 19s16-7 18-19c-6 4-12 5-18 4-7 2-13 1-18-4z" fill="#fffaf0"/>
-          <path d="M43 36h4m17 0h4" stroke="#5b3c30" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M55 42q3 3 6 0" fill="none" stroke="#9b5c4b" stroke-width="1.8" stroke-linecap="round"/>
-          <circle cx="77" cy="17" r="5" fill="#f4eee3"/>
-          <path d="M38 22c3-11 15-16 27-10l9 9c-10-2-18-5-25 2z" fill="#b52e36"/>
-          <path d="M38 22c9 3 23-1 34-2l2 7c-14 4-28 5-38 0z" fill="#f4eee3"/>
-          <path class="race-preloader__sparkle" d="m13 37 2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#e5c78e"/>
-          <path class="race-preloader__sparkle" d="m100 75 2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#e5c78e"/>
+          <!-- Boots and legs -->
+          <path d="m48 101-4 16m28-17 7 17" fill="none" stroke="#f0eee8" stroke-width="10" stroke-linecap="round"/>
+          <path d="m43 113-8 7q-2 5 4 6h20q3-5-3-9l-7-4zm35 0 8 7q2 5-4 6H63q-3-5 3-9l7-4z" fill="#4a3027" stroke="#d7bd8b" stroke-width="1.5" stroke-linejoin="round"/>
+          <!-- Coat silhouette -->
+          <path d="M43 58q-13 9-13 34 15 14 47 4 8-25-7-40z" fill="url(#santa-coat)" stroke="#e6c58b" stroke-width="1.8"/>
+          <path d="M35 87q20 7 43 0l-1 10q-22 8-43-1z" fill="url(#santa-fur)"/>
+          <path d="M54 59q-4 18 0 38" fill="none" stroke="#fff8ed" stroke-width="5" stroke-linecap="round"/>
+          <path d="M49 79h5m-5 8h5" stroke="#d9b775" stroke-width="2" stroke-linecap="round"/>
+          <path d="M38 66 24 82l8 8 15-15m24-10 12 14" fill="none" stroke="#a9323b" stroke-width="11" stroke-linecap="round"/>
+          <path d="m23 81 9 8" stroke="url(#santa-fur)" stroke-width="8" stroke-linecap="round"/>
+          <path d="m78 77 8 7" stroke="url(#santa-fur)" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="33" cy="91" r="5" fill="#efc6a3"/>
+          <!-- Face and ears -->
+          <path d="M45 34q0-19 18-19t19 19v13q-2 19-19 21Q46 63 45 47z" fill="#efc49f" stroke="#d9a47e" stroke-width="1"/>
+          <path d="M43 42q-7-2-7 6 1 7 8 5m38-11q7-2 7 6-1 7-8 5" fill="#efc49f"/>
+          <!-- Hat -->
+          <path d="M42 34q-1-22 23-26 19-2 26 18-17-5-29-16-4 15-20 24z" fill="url(#santa-coat)" stroke="#e6c58b" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M40 32q20 8 48-4l4 9q-27 13-53 3z" fill="url(#santa-fur)" stroke="#d9dfe1" stroke-width="1"/>
+          <circle cx="91" cy="21" r="7" fill="url(#santa-fur)" stroke="#d9dfe1" stroke-width="1"/>
+          <!-- Face details -->
+          <path d="M52 43h5m17 0h5" stroke="#543a31" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M61 49q4-4 8 0" fill="none" stroke="#b97868" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M48 49q-1 16 14 22 16-4 22-22-8 6-18 3-10 4-18-3z" fill="url(#santa-fur)" stroke="#dfe3e4" stroke-width="1"/>
+          <path d="M55 57q7 5 15 0" fill="none" stroke="#c8d0d3" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M59 70q4 4 9 0" fill="none" stroke="#d8dfe1" stroke-width="2" stroke-linecap="round"/>
+          <path class="race-preloader__sparkle" d="m13 47 2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#e5c78e"/>
+          <path class="race-preloader__sparkle" d="m113 88 2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#e5c78e"/>
         </svg>
       </div>
       <h1 class="race-preloader__title">Spremamo stazu za tebe</h1>
