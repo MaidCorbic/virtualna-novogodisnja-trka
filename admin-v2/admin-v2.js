@@ -6,7 +6,8 @@ const statusText = value => value==="approved"?"Odobreno":value==="rejected"?"Od
 const fmt = value => value ? new Date(value).toLocaleDateString("bs-BA",{day:"2-digit",month:"short",year:"numeric"}) : "—";
 let participantRows=[],activityRows=[],messageRows=[],auditRows=[];
 let messagePage=0,messageTotal=0,selectedMessage=null;
-let diplomaRows=[],appealRows=[],appealPage=0,appealTotal=0;\nlet detailParticipant=null,detailActivityPage=0,detailActivityTotal=0;
+let diplomaRows=[],appealRows=[],appealPage=0,appealTotal=0;
+let detailParticipant=null,detailActivityPage=0,detailActivityTotal=0;
 let user=null, authorized=false, permissions={}, pendingMfaFactor=null, pendingMfaChallenge=null;
 
 function showMessage(message, error=false){loginMessage.textContent=message||"";loginMessage.style.color=error?"#a94d46":"#31815a";}
@@ -438,7 +439,11 @@ $("#activity-status").addEventListener("change",()=>loadActivities());
 $("#message-search").addEventListener("input",()=>{messagePage=0;loadMessages();});
 $("#message-status").addEventListener("change",()=>{messagePage=0;loadMessages();});
 $("#refresh-overview").addEventListener("click",loadOverview);
-$("#participants-refresh").addEventListener("click",loadParticipants);\n$("#participant-search").addEventListener("keydown",e=>{if(e.key==="Enter")loadParticipants();});\n$("#participant-status").addEventListener("change",loadParticipants);\n$("#participant-detail-close").addEventListener("click",()=>$("#participant-detail-dialog").close());\n$("#participant-detail-dialog").addEventListener("click",e=>{if(e.target===$("#participant-detail-dialog"))$("#participant-detail-dialog").close();});
+$("#participants-refresh").addEventListener("click",loadParticipants);
+$("#participant-search").addEventListener("keydown",e=>{if(e.key==="Enter")loadParticipants();});
+$("#participant-status").addEventListener("change",loadParticipants);
+$("#participant-detail-close").addEventListener("click",()=>$("#participant-detail-dialog").close());
+$("#participant-detail-dialog").addEventListener("click",e=>{if(e.target===$("#participant-detail-dialog"))$("#participant-detail-dialog").close();});
 $("#activities-refresh").addEventListener("click",loadActivities);
 $("#messages-refresh").addEventListener("click",loadMessages);
 $("#diplomas-refresh").addEventListener("click",loadDiplomas);
