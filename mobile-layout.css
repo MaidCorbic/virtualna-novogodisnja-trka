@@ -1623,8 +1623,12 @@ input[type="checkbox"] {
   }
   .aurora-sky-layer,
   .snow-layer {
-    display: none !important;
-    pointer-events: none;
+    pointer-events: none !important;
+  }
+  .snow-layer.is-enabled {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
   }
   .hero-carousel-slide {
     transition: none !important;
@@ -1879,5 +1883,22 @@ input[type="checkbox"] {
     flex: 0 0 17px !important;
     width: 17px !important;
     height: 17px !important;
+  }
+}
+
+
+/* Mobile/iOS effects: allow user-enabled snow and keep aurora rendering lightweight. */
+@media (max-width: 760px) {
+  .snow-layer.is-enabled { display:block !important; }
+}
+@supports (-webkit-touch-callout: none) {
+  .aurora-sky-layer::before,
+  .aurora-sky-layer::after {
+    filter: blur(12px) saturate(1.12) !important;
+  }
+  .aurora-ribbon,
+  .aurora-ribbon-two,
+  .aurora-ribbon-three {
+    filter: blur(14px) saturate(1.15) !important;
   }
 }
