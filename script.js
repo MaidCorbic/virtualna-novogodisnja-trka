@@ -314,19 +314,16 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
     en: { on: "Snow: on", off: "Snow: off", enable: "Turn snow on", disable: "Turn snow off" },
     de: { on: "Schnee: an", off: "Schnee: aus", enable: "Schnee einschalten", disable: "Schnee ausschalten" }
   };
-  let snowEnabled = true;
+  let snowEnabled = false;
   try {
-    const savedSnow = localStorage.getItem("race-snow");
-    const mobileDefaultApplied = localStorage.getItem("race-snow-mobile-default-v2") === "yes";
-
-    // On phones, migrate visitors from the old default-off state to snowfall on.
-    // After this first visit, the visitor's own toggle choice is respected.
+    const mobileDefaultApplied = localStorage.getItem("race-snow-mobile-default-v3") === "yes";
     if (mobileSnowQuery.matches && !mobileDefaultApplied) {
-      snowEnabled = true;
-      localStorage.setItem("race-snow-mobile-default-v2", "yes");
-      localStorage.setItem("race-snow", "on");
-    } else if (savedSnow === "on" || savedSnow === "off") {
-      snowEnabled = savedSnow === "on";
+      localStorage.setItem("race-snow", "off");
+      localStorage.setItem("race-snow-mobile-default-v3", "yes");
+      snowEnabled = false;
+    } else {
+      const savedSnow = localStorage.getItem("race-snow");
+      if (savedSnow === "on" || savedSnow === "off") snowEnabled = savedSnow === "on";
     }
   } catch {}
   const renderSnow = () => {
