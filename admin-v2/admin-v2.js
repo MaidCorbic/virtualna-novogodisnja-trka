@@ -469,13 +469,13 @@ const defaultChecklistTasks=[
  ["final_report","Pripremiti završni izvještaj i arhivu događaja"]
 ];
 async function loadEventChecklist(){
- const host=$("#checklist-items");if(!permissions.is_super_admin){empty(host,1,"Kontrolna lista dostupna je samo super-administratoru.");return;}
+ const host=$("#checklist-items");if(!permissions.is_super_admin){host.replaceChildren(Object.assign(document.createElement("p"),{className:"empty-state",textContent:"Kontrolna lista dostupna je samo super-administratoru."}));return;}
  try{
   const {data,error}=await raceSupabase.from("admin_event_checklist").select("task_key,label,completed,updated_at,updated_by").order("task_key");if(error)throw error;
   checklistRows=data||[];renderEventChecklist();
   $("#checklist-seed").hidden=checklistRows.length>0;
   $("#checklist-status").textContent=checklistRows.length?"Lista je učitana i dijeli se s ovlaštenim super-administratorima.":"Lista još nema stavki. Možeš dodati standardni skup zadataka.";
- }catch(error){$("#checklist-status").textContent="Kontrolna lista nije dostupna: "+error.message;empty(host,1,"Provjeri admin_event_checklist RLS.");}
+ }catch(error){$("#checklist-status").textContent="Kontrolna lista nije dostupna: "+error.message;host.replaceChildren(Object.assign(document.createElement("p"),{className:"empty-state",textContent:"Provjeri admin_event_checklist RLS."}));}
 }
 function renderEventChecklist(){
  const host=$("#checklist-items");host.replaceChildren();
@@ -787,6 +787,13 @@ async function openParticipantDetails(participant){
       ["Diploma",data.achievement_approved?"Odobrena":"Nije odobrena"],["Datum odobrenja diplome",formatDateTime(data.achievement_approved_at)]
     ].forEach(([label,value])=>profile.append(detailField(label,value)));
     content.replaceChildren(profile);
+    if(permissions["clubs.manage"]){
+      const clubEditor=document.createElement("section");clubEditor.className="participant-detail-panel";
+      const label=document.createElement("label");label.textContent="Sportski klub";label.htmlFor="participant-club-edit";
+      const input=document.createElement("input");input.id="participant-club-edit";input.type="text";input.maxLength=120;input.value=data.club_name||"";input.placeholder="Naziv sportskog kluba";
+      const save=actionButton("Sačuvaj naziv kluba","primary",async()=>{save.disabled=true;try{const next=input.value.trim()||null;const {error}=await raceSupabase.from("participants").update({club_name:next}).eq("id",data.id);if(error)throw error;await audit("participant_club_updated","participant",data.id,"Ažuriran sportski klub učesnika",{before:{club_name:data.club_name||null},after:{club_name:next}});$("#participant-detail-status").textContent="Sportski klub je ažuriran.";await loadParticipants();await loadClubs();await openParticipantDetails(data);}catch(error){$("#participant-detail-status").textContent="Naziv kluba nije sačuvan: "+error.message;save.disabled=false;}});
+      clubEditor.append(label,input,save);content.append(clubEditor);
+    }
     const addSection=(title,id,cls)=>{const h=document.createElement("h3");h.className="participant-detail-section-title";h.textContent=title;const host=document.createElement("div");host.id=id;host.className=cls;content.append(h,host);return host;};
     addSection("Historija aktivnosti","participant-activity-history","participant-activity-history");
     const footer=document.createElement("div");footer.id="participant-activity-footer";footer.className="table-footer";content.append(footer);
