@@ -737,16 +737,20 @@
       registrationSubmit.setAttribute("aria-label", submitLabels[selected] || submitLabels.bs);
     }
     const a11yLabels = {
-      bs: { widget: "Postavke pristupačnosti", summary: "Otvori postavke pristupačnosti", group: "Podešavanja prikaza" },
-      en: { widget: "Accessibility settings", summary: "Open accessibility settings", group: "Display preferences" },
-      de: { widget: "Einstellungen zur Barrierefreiheit", summary: "Einstellungen zur Barrierefreiheit öffnen", group: "Anzeigeeinstellungen" }
+      bs: { widget: "Pristupačnost", open: "Otvori postavke pristupačnosti", close: "Zatvori postavke pristupačnosti", group: "Podešavanja prikaza" },
+      en: { widget: "Accessibility", open: "Open accessibility settings", close: "Close accessibility settings", group: "Display preferences" },
+      de: { widget: "Barrierefreiheit", open: "Einstellungen zur Barrierefreiheit öffnen", close: "Einstellungen zur Barrierefreiheit schließen", group: "Anzeigeeinstellungen" }
     };
     const a11yCopy = a11yLabels[selected] || a11yLabels.bs;
-    document.querySelector(".a11y-widget")?.setAttribute("aria-label", a11yCopy.widget);
-    const a11ySummary = document.querySelector("#a11y-panel summary");
-    if (a11ySummary) {
-      a11ySummary.setAttribute("aria-label", a11yCopy.summary);
-      a11ySummary.title = a11yCopy.widget;
+    document.querySelectorAll("#nav-a11y-open, #nav-a11y-open-desktop").forEach((button) => {
+      button.setAttribute("aria-label", a11yCopy.open);
+      button.title = a11yCopy.widget;
+    });
+    document.querySelector("#a11y-title")?.replaceChildren(document.createTextNode(a11yCopy.widget));
+    const a11yClose = document.querySelector("#a11y-panel-close");
+    if (a11yClose) {
+      a11yClose.setAttribute("aria-label", a11yCopy.close);
+      a11yClose.title = a11yCopy.close;
     }
     document.querySelector(".a11y-panel-content")?.setAttribute("aria-label", a11yCopy.group);
     if (selector) selector.value = selected;
