@@ -85,9 +85,11 @@
     if (document.visibilityState === "hidden") savePosition();
   });
 
-  // Restore only on a hard refresh. Anchors and browser history retain their
-  // native navigation behaviour.
-  if (!isReload) return;
+  // Restore the saved reading position on hard reload and after browser back/forward
+  // navigation when the browser did not preserve the page from its BFCache.
+  const navigationType = navigation?.type || "";
+  const isHistoryReturn = navigationType === "back_forward";
+  if (!isReload && !isHistoryReturn) return;
   const saved = readSavedPosition();
   if (!saved) return;
 
@@ -123,6 +125,8 @@
   const startCorrectionWindow = () => {
     if (cancelled) return;
     restorePosition();
+    document.querySelector(".site-header")?.classList.add("santa-return-arrival");
+    window.setTimeout(() => document.querySelector(".site-header")?.classList.remove("santa-return-arrival"), 1450);
 
     // Re-correct shifts from fonts, images and deferred section content.
     if ("ResizeObserver" in window) {
@@ -137,7 +141,14 @@
   };
 
   window.addEventListener("pageshow", event => {
-    if (event.persisted || cancelled) return;
+    if (cancelled) return;
+    if (event.persisted) {
+      // BFCache keeps the exact scroll position, but re-trigger the festive
+      // entrance cue without changing the restored scroll position.
+      document.querySelector(".site-header")?.classList.add("santa-return-arrival");
+      window.setTimeout(() => document.querySelector(".site-header")?.classList.remove("santa-return-arrival"), 1450);
+      return;
+    }
     const waitForFonts = document.fonts?.ready || Promise.resolve();
     waitForFonts.catch(() => {}).then(() => {
       window.requestAnimationFrame(() => window.requestAnimationFrame(startCorrectionWindow));
