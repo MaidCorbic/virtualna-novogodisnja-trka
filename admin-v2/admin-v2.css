@@ -82,3 +82,13 @@
 .activity-trend-day strong{font-size:9px;color:#657489}
 .activity-trend-day small{font-size:8px;color:#8b97a6;white-space:nowrap}
 .activity-trend-bar{width:100%;min-height:3px;border-radius:5px 5px 0 0;background:#b99a65;align-self:stretch;margin-top:auto}
+
+.checklist-progress-track{height:8px;border-radius:20px;background:#edf0f4;overflow:hidden;margin:8px 0 18px}
+#checklist-progress-fill{height:100%;width:0;background:#3d986d;border-radius:20px;transition:width .2s}
+.checklist-items{display:grid;gap:0}
+.checklist-row{display:flex;align-items:center;gap:12px;padding:13px 2px;border-top:1px solid #edf0f4;cursor:pointer}
+.checklist-row input{width:17px;height:17px;accent-color:#23815b}
+.checklist-row span{display:grid;gap:4px}
+.checklist-row strong{font-size:11px;color:#27374d}
+.checklist-row small{font-size:9px;color:#929eac}
+.checklist-row.is-complete strong{text-decoration:line-through;color:#819080}
