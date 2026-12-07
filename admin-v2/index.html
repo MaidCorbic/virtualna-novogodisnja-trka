@@ -141,11 +141,27 @@
       <section class="view" id="view-analytics">
         <div class="page-heading"><div><p class="eyebrow">PODACI I UČINAK</p><h1>Analitika</h1><p class="muted">Agregatni pokazatelji događaja iz server-side RPC funkcija.</p></div><button class="button button-outline" id="analytics-refresh">↻ Osvježi</button></div>
         <div class="metric-grid"><article class="metric-card"><div class="metric-top"><span>UČESNICI</span><span class="metric-icon blue">♙</span></div><strong id="analytics-participants">—</strong></article><article class="metric-card"><div class="metric-top"><span>ODOBRENO</span><span class="metric-icon green">✓</span></div><strong id="analytics-approved">—</strong></article><article class="metric-card"><div class="metric-top"><span>KILOMETRI</span><span class="metric-icon violet">⌁</span></div><strong id="analytics-km">—</strong></article><article class="metric-card"><div class="metric-top"><span>AKTIVNOSTI</span><span class="metric-icon amber">◷</span></div><strong id="analytics-activities">—</strong></article></div>
+        <div class="content-grid">
+          <section class="surface-card table-card"><div class="card-heading"><div><p class="eyebrow">NAJUSPJEŠNIJI</p><h2>Top finisheri</h2></div><button class="text-button" id="advanced-analytics-refresh">↻ Osvježi</button></div><div class="table-scroll"><table><thead><tr><th>UČESNIK</th><th>KOD</th><th>ODOBRENI KM</th><th>AKTIVNOSTI</th></tr></thead><tbody id="analytics-top-finishers"><tr><td colspan="4" class="empty-state">Analitika će biti učitana nakon prijave.</td></tr></tbody></table></div></section>
+          <section class="surface-card table-card"><div class="card-heading"><div><p class="eyebrow">GEOGRAFIJA</p><h2>Rezultati po državama</h2></div></div><div class="table-scroll"><table><thead><tr><th>DRŽAVA</th><th>UČESNICI</th><th>ODOBRENI KM</th></tr></thead><tbody id="analytics-countries"><tr><td colspan="3" class="empty-state">Analitika će biti učitana nakon prijave.</td></tr></tbody></table></div></section>
+        </div>
         <section class="surface-card"><div class="card-heading"><div><p class="eyebrow">IZVOR PODATAKA</p><h2>Napomena o analitici</h2></div></div><p class="muted">Dashboard prikazuje samo agregate koje vraćaju postojeće administratorske RPC funkcije. Ne preuzima cijelu bazu radi računanja statistike u pregledniku.</p><div id="analytics-detail" class="analytics-detail">Analitika će biti učitana nakon prijave.</div></section>
       </section>
 
       <section class="view" id="view-operations">
         <div class="page-heading"><div><p class="eyebrow">KONTROLA SISTEMA</p><h1>Operacije</h1><p class="muted">Provjera spremnosti i sigurnosno kontrolisani postupci.</p></div></div>
+                <section class="surface-card event-controls-card" id="event-controls-panel" hidden>
+          <div class="card-heading"><div><p class="eyebrow">CENTRALNE POSTAVKE</p><h2>Kontrola događaja</h2></div><span class="soft-tag">Samo super-administrator</span></div>
+          <form id="event-controls-form" class="event-controls-form">
+            <div><label for="event-name">Naziv događaja</label><input id="event-name" type="text" minlength="3" maxlength="120" required></div>
+            <div class="event-date-grid"><div><label for="event-start">Početak događaja</label><input id="event-start" type="date" required></div><div><label for="event-end">Kraj događaja</label><input id="event-end" type="date" required></div><div><label for="registration-start">Početak prijava</label><input id="registration-start" type="date" required></div><div><label for="registration-end">Kraj prijava</label><input id="registration-end" type="date" required></div></div>
+            <div><label for="event-min-distance">Minimalna distanca za završetak (km)</label><input id="event-min-distance" type="number" min="0.1" max="1000" step="0.1" required></div>
+            <div><label for="event-maintenance-message">Poruka režima održavanja</label><textarea id="event-maintenance-message" rows="2" maxlength="300" minlength="5" required></textarea></div>
+            <label class="inline-check"><input id="event-maintenance-mode" type="checkbox"> Aktiviraj režim održavanja (pauzira nove prijave i slanje aktivnosti)</label>
+            <div class="row-actions"><button class="button button-primary" id="event-controls-save" type="submit">Sačuvaj centralne postavke</button><button class="button button-outline" id="event-controls-refresh" type="button">Ponovo učitaj</button></div>
+            <p class="helper" id="event-controls-status">Izmjene rokova i režima održavanja primjenjuju se odmah na serverskoj strani.</p>
+          </form>
+        </section>
         <section class="surface-card"><div class="card-heading"><div><p class="eyebrow">HEALTH CHECK</p><h2>Provjera sistema</h2></div><button class="button button-primary" id="run-checks">Pokreni provjere</button></div><div class="check-list" id="check-results"><div class="empty-state">Provjere još nisu pokrenute.</div></div><p class="helper" id="check-summary"></p></section>
       </section>
 
