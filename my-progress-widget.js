@@ -73,7 +73,7 @@ import { raceSupabase } from "./supabase-client.js";
   }
 
   function render(record) {
-    currentRecord = record || null;
+    currentRecord = record ? { participant_code: record.participant_code, registration_status: record.registration_status, approved_kilometres: record.approved_kilometres, remaining_kilometres: record.remaining_kilometres, approved_activities: record.approved_activities, pending_activities: record.pending_activities } : null;
     const copy = language();
     if (!currentRecord) {
       summary.textContent = copy.check;
@@ -104,11 +104,13 @@ import { raceSupabase } from "./supabase-client.js";
     if (!saved || typeof saved.code !== "string" || typeof saved.token !== "string" ||
         !/^VNT27-[0-9]{6}$/i.test(saved.code) || saved.token.length < 32 || saved.token.length > 200) {
       hasSession = false;
+      refreshButton.hidden = true;
       if (!currentRecord) render(null);
       else updatedNode.textContent = language().noSession;
       return;
     }
     hasSession = true;
+    refreshButton.hidden = false;
     refreshButton.disabled = true;
     refreshButton.textContent = language().refreshing;
     updatedNode.textContent = language().loading;
@@ -144,11 +146,12 @@ import { raceSupabase } from "./supabase-client.js";
     hasSession = (() => {
       try { return Boolean(sessionStorage.getItem(sessionKey)); } catch { return false; }
     })();
+    refreshButton.hidden = !hasSession;
     render(event.detail.record);
     if (!hasSession) updatedNode.textContent = language().noSession;
   });
   document.addEventListener("race-language-change", () => {
-    root.querySelector(".my-progress-widget__eyebrow").textContent = language().title;
+    root.querySelectorAll(".my-progress-widget__eyebrow").forEach(node => { node.textContent = language().title; });
     refreshButton.textContent = language().refresh;
     if (currentRecord) render(currentRecord);
     else summary.textContent = language().check;
