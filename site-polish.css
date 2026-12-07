@@ -2701,3 +2701,20 @@ input, textarea, select, option,
 @media (prefers-reduced-motion:reduce) {
   .site-header #glavna-navigacija .nav-a11y-desktop { transition:none !important; }
 }
+
+/* Desktop radio settings: more deliberate station and volume controls. */
+@media(hover:hover) and (pointer:fine) and (min-width:761px){
+#race-radio .race-radio__details{grid-template-columns:minmax(0,1fr) auto!important;gap:12px 14px!important;margin-top:8px!important;padding:16px 2px 2px!important;border-top-color:rgba(211,226,238,.22)!important}
+#race-radio .race-radio__station-picker{display:grid!important;grid-column:1/-1!important;gap:8px!important;padding:13px!important;border:1px solid rgba(205,222,235,.16)!important;border-radius:14px!important;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025))!important}
+#race-radio .race-radio__station-picker label,#race-radio #race-radio-volume-label{color:#e5edf4!important;font-size:10px!important;font-weight:800!important;letter-spacing:.09em!important;text-transform:uppercase!important}
+#race-radio #race-radio-station{display:block!important;width:100%!important;min-height:44px!important;box-sizing:border-box!important;padding:0 40px 0 13px!important;border:1px solid rgba(197,218,235,.24)!important;border-radius:11px!important;background:#102b42!important;color:#f5f8fb!important;color-scheme:dark!important;font:650 13px/1.3 Inter,system-ui,sans-serif!important;cursor:pointer!important}
+#race-radio #race-radio-station:focus-visible,#race-radio .race-radio__station-nav button:focus-visible,#race-radio #race-radio-volume:focus-visible{outline:3px solid #f0d49e!important;outline-offset:3px!important}
+#race-radio .race-radio__station-nav{display:flex!important;grid-column:1/-1!important;gap:8px!important}
+#race-radio .race-radio__station-nav button{flex:1 1 0!important;min-height:38px!important;padding:8px 12px!important;border:1px solid rgba(209,225,237,.2)!important;border-radius:11px!important;background:rgba(255,255,255,.07)!important;color:#e9f1f7!important;font:700 11px/1.25 Inter,system-ui,sans-serif!important;transition:border-color .18s ease,background .18s ease,transform .18s ease!important}
+#race-radio .race-radio__station-nav button:hover{border-color:rgba(240,212,158,.6)!important;background:rgba(240,212,158,.12)!important;transform:translateY(-1px)!important}
+#race-radio #race-radio-volume-label{align-self:center!important;padding-left:2px!important}
+#race-radio .race-radio__details input[type=range]{grid-column:1/-1!important;height:26px!important;accent-color:#e6c37c!important}
+#race-radio .race-radio__external-link{display:inline-flex!important;align-items:center!important;justify-self:start!important;min-height:34px!important;padding:0 12px!important;border:1px solid rgba(240,212,158,.34)!important;border-radius:10px!important;background:rgba(240,212,158,.09)!important;color:#f3d99f!important;text-decoration:none!important;transition:background .18s ease,border-color .18s ease!important}
+#race-radio .race-radio__external-link:hover{border-color:rgba(240,212,158,.66)!important;background:rgba(240,212,158,.16)!important}
+}
+@media(prefers-reduced-motion:reduce){#race-radio .race-radio__station-nav button,#race-radio .race-radio__external-link{transition:none!important}}
