@@ -2434,3 +2434,56 @@ html body #glavni-sadrzaj #organizator .organizer-footer {
     gap: 12px !important;
   }
 }
+
+
+/* Color accents for contact, volunteer form and activity-proof headings. */
+html body #glavni-sadrzaj #kontakt .contact-copy h2 {
+  color: #2c7187 !important;
+  -webkit-text-fill-color: #2c7187 !important;
+}
+html body #glavni-sadrzaj #volonteri .volunteer-form-heading h3 {
+  color: #a24f72 !important;
+  -webkit-text-fill-color: #a24f72 !important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide-heading h3 {
+  color: #9a6a2f !important;
+  -webkit-text-fill-color: #9a6a2f !important;
+}
+/* Restore a visible blue accent for the organizer kicker. */
+html body #glavni-sadrzaj #organizator .organizer-topline .section-kicker {
+  color: #286b88 !important;
+  -webkit-text-fill-color: #286b88 !important;
+  background: rgba(215, 237, 246, .88) !important;
+  border: 1px solid rgba(65, 137, 166, .28) !important;
+  padding: 8px 14px !important;
+  border-radius: 999px !important;
+}
+/* Use a distinct editorial typeface for the personalized diploma title. */
+html body #glavni-sadrzaj #zid-finishera .finisher-award-copy h3 {
+  font-family: Georgia, "Times New Roman", serif !important;
+}
+html body #glavni-sadrzaj #zid-finishera .finisher-award-copy h3:is(:not(:first-child)) {
+  letter-spacing: -.025em !important;
+}
+html body #glavni-sadrzaj #zid-finishera .finisher-award-card:nth-child(2) .finisher-award-copy h3 {
+  font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif !important;
+  font-style: italic !important;
+}
+/* Radio station picker works and remains legible on mobile and desktop. */
+html body #race-radio .race-radio__details select {
+  display: block !important;
+  width: 100% !important;
+  min-height: 42px !important;
+  margin: 6px 0 12px !important;
+  padding: 9px 12px !important;
+  border: 1px solid rgba(255,255,255,.24) !important;
+  border-radius: 10px !important;
+  background: #17384d !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font: inherit !important;
+}
+html body #race-radio .race-radio__details select option {
+  background: #17384d !important;
+  color: #fff !important;
+}
