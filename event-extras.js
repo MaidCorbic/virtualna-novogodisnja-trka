@@ -69,6 +69,15 @@ function renderLeaderboard(rows) {
   }
   sortedRows.forEach((entry, index) => {
     const row = document.createElement("tr");
+    const participantLabel = String(entry.display_name || "Učesnik");
+    let colorHash = 2166136261;
+    for (let charIndex = 0; charIndex < participantLabel.length; charIndex += 1) {
+      colorHash ^= participantLabel.charCodeAt(charIndex);
+      colorHash = Math.imul(colorHash, 16777619);
+    }
+    const participantHue = (colorHash >>> 0) % 360;
+    row.classList.add("leaderboard-participant-row");
+    row.style.setProperty("--participant-hue", String(participantHue));
     const values = [
       String(entry.rank_no ?? (index + 1)),
       entry.display_name || "Učesnik",
