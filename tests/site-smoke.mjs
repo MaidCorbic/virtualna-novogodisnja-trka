@@ -601,6 +601,17 @@ async function inspect(label, contextOptions) {
     issueReportCardFits: (() => { const section=document.querySelector("#prijavi-problem"),card=section?.querySelector(".issue-report-card"),copy=section?.querySelector(".issue-report-copy"); if(!section||!card||!copy)return false; const s=section.getBoundingClientRect(),f=card.getBoundingClientRect(),c=copy.getBoundingClientRect(); return f.width>0&&f.left>=s.left-1&&f.right<=s.right+1&&c.left>=s.left-1&&c.right<=s.right+1; })(),
     issueReportControlsFit: (() => { const form=document.querySelector("#issue-report-form"),card=document.querySelector("#prijavi-problem .issue-report-card"); if(!form||!card)return false; const cr=card.getBoundingClientRect(); return [...form.querySelectorAll("input:not([type=hidden]):not(.contact-honey),select,textarea")].filter(el=>el.getClientRects().length).every(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.left>=cr.left-1&&r.right<=cr.right+1&&el.scrollWidth<=el.clientWidth+2;}); })(),
     issueReportRequiredFields: (() => { const form=document.querySelector("#issue-report-form"); return !!form&&["name","email","problem_type","subject","message","privacy_consent"].every(name=>!!form.querySelector('[name="'+name+'"][required]')); })(),
+     issueReportCopyCentered: (() => { const el=document.querySelector("#prijavi-problem .issue-report-copy"),h=el?.querySelector("h2"),p=el?.querySelector(":scope > p"); return !!el&&getComputedStyle(el).textAlign==="center"&&!!h&&getComputedStyle(h).textAlign==="center"&&!!p&&getComputedStyle(p).textAlign==="center"; })(),
+     issueReportFormHeadingCentered: (() => { const el=document.querySelector("#prijavi-problem .issue-report-card > .contact-form-top"); return !!el&&getComputedStyle(el).textAlign==="center"&&getComputedStyle(el).justifyContent==="center"; })(),
+     quickGuideCentered: (() => { const el=document.querySelector("#provjera-statusa .status-legend-heading"),k=el?.querySelector(".section-kicker"),h=el?.querySelector("h3"),p=el?.querySelector("p"); return !!el&&!!k&&!!h&&!!p&&getComputedStyle(el).textAlign==="center"&&getComputedStyle(h).textAlign==="center"&&getComputedStyle(p).textAlign==="center"; })(),
+     extendedCountdownTopGap: (() => { const banner=document.querySelector(".registration-open-banner"),countdown=document.querySelector(".extended-countdown-section"); if(!banner||!countdown)return 0; return Math.round(countdown.getBoundingClientRect().top-banner.getBoundingClientRect().bottom); })(),
+     extendedCountdownRemainingFontSize: (() => { const el=document.querySelector(".extended-countdown-remaining"); return el?parseFloat(getComputedStyle(el).fontSize):0; })(),
+     tuzlaBookPresent: !!document.querySelector("#tuzla-history-book.tuzla-history-book-section"),
+     tuzlaBookAfterVideo: (() => { const video=document.querySelector("#tuzla-video"),book=document.querySelector("#tuzla-history-book"); return !!video&&!!book&&!!(video.compareDocumentPosition(book)&Node.DOCUMENT_POSITION_FOLLOWING); })(),
+     tuzlaBookCssLinked: !!document.querySelector('link[href*="tuzla-reading-book.css"]'),
+     tuzlaBookScriptLinked: !!document.querySelector('script[src*="tuzla-history-book.js"]'),
+     tuzlaBookCoverPresent: !!document.querySelector("#tuzla-history-book-cover img"),
+     tuzlaBookControlsPresent: ["#tuzla-history-book-open","#tuzla-history-book-previous","#tuzla-history-book-next","#tuzla-history-book-sound","#tuzla-history-book-close"].every(selector=>!!document.querySelector(selector)),
     dateSectionPresent: !!document.querySelector("#rokovi.dates-section"),
     dateSectionCentered: (() => { const el=document.querySelector("#rokovi"); if(!el)return false; const r=el.getBoundingClientRect(); return r.width>0&&Math.abs((r.left+r.right)/2-window.innerWidth/2)<=6&&r.left>=-1&&r.right<=window.innerWidth+1; })(),
     dateSectionColumnCount: (() => { const el=document.querySelector("#rokovi"); return el?getComputedStyle(el).gridTemplateColumns.split(/\s+/).length:0; })(),
@@ -857,6 +868,12 @@ async function inspect(label, contextOptions) {
   assert.ok(metrics.issueReportPresent && metrics.issueReportCentered && metrics.issueReportCardFits, `${label}: issue report and its form are centered and fit their card`);
   assert.equal(metrics.issueReportColumnCount, windowWidthForLabel(label) > 980 ? 2 : 1, `${label}: issue report uses a balanced desktop or stacked mobile layout`);
   assert.ok(metrics.issueReportControlsFit && metrics.issueReportRequiredFields, `${label}: issue report controls fit and all required form fields remain available`);
+  assert.equal(metrics.issueReportCopyCentered, true, `${label}: issue-report explanatory copy is centered`);
+  assert.equal(metrics.issueReportFormHeadingCentered, true, `${label}: technical and organisational report heading is centered`);
+  assert.equal(metrics.quickGuideCentered, true, `${label}: participant status quick guide heading is centered`);
+  if(windowWidthForLabel(label)>760) assert.ok(metrics.extendedCountdownTopGap >= 50, `${label}: extended countdown has enough separation from the open-registration banner`);
+  assert.ok(metrics.extendedCountdownRemainingFontSize >= (windowWidthForLabel(label)<=760?10:12), `${label}: extended countdown label is enlarged and readable`);
+  assert.ok(metrics.tuzlaBookPresent&&metrics.tuzlaBookAfterVideo&&metrics.tuzlaBookCssLinked&&metrics.tuzlaBookScriptLinked&&metrics.tuzlaBookCoverPresent&&metrics.tuzlaBookControlsPresent, `${label}: interactive history book is placed below the Tuzla video and all assets/controls are linked`);
   assert.ok(metrics.dateSectionPresent && metrics.dateSectionCentered, `${label}: key dates section is centered and visible`);
   assert.equal(metrics.dateSectionColumnCount, windowWidthForLabel(label) > 980 ? 2 : 1, `${label}: key dates use a stable desktop or stacked mobile layout`);
   assert.equal(metrics.dateRowCount, 4, `${label}: all four key date milestones are present`);
@@ -920,6 +937,25 @@ async function inspect(label, contextOptions) {
   if (await skyToggle.getAttribute("aria-pressed") !== "true") await skyToggle.click();
   assert.equal(await skyToggle.getAttribute("aria-pressed"), "true", `${label}: aurora toggle activates regardless of saved preference`);
   assert.ok(await page.locator("#starfield-layer .aurora-star").count() >= (windowWidthForLabel(label) <= 760 ? 25 : 45), `${label}: night sky uses a restrained responsive starfield`);
+  if (label === "desktop" || label === "mobile-390") {
+    await page.locator("#tuzla-history-book").scrollIntoViewIfNeeded();
+    await page.locator("#tuzla-history-book-open").click();
+    await page.waitForFunction(() => !document.querySelector("#tuzla-history-book-opened")?.hidden && document.querySelector("#tuzla-history-book-right .tuzla-history-page-content h3")?.textContent.trim());
+    assert.equal(await page.locator("#tuzla-history-book-opened").isVisible(), true, `${label}: the history book opens from its cover`);
+    const firstBookTitle = await page.locator("#tuzla-history-book-right .tuzla-history-page-content h3").textContent();
+    assert.ok(firstBookTitle?.trim(), `${label}: the opening page contains the first historical chapter`);
+    if (label === "mobile-390") {
+      await page.locator("#tuzla-history-book-pages").evaluate((el) => { const start=new Event("touchstart",{bubbles:true}); Object.defineProperty(start,"changedTouches",{value:[{clientX:280,clientY:250}]}); el.dispatchEvent(start); const end=new Event("touchend",{bubbles:true}); Object.defineProperty(end,"changedTouches",{value:[{clientX:90,clientY:252}]}); el.dispatchEvent(end); });
+    } else {
+      await page.locator("#tuzla-history-book-next").click();
+    }
+    await page.waitForTimeout(650);
+    assert.notEqual((await page.locator("#tuzla-history-book-right .tuzla-history-page-content h3").textContent())?.trim(), firstBookTitle?.trim(), `${label}: the book advances to the next chapter by ${label.startsWith("mobile")?"swiping":"the next-page control"}`);
+    await page.locator("#tuzla-history-book-sound").click();
+    assert.equal(await page.locator("#tuzla-history-book-sound").getAttribute("aria-pressed"), "false", `${label}: paper sound effects can be disabled`);
+    await page.locator("#tuzla-history-book-close").click();
+    assert.equal(await page.locator("#tuzla-history-book-cover").isVisible(), true, `${label}: the book returns to its closed cover`);
+  }
   assert.ok(metrics.contactFormPresent, `${label}: contact form is present`);
   assert.ok(metrics.contactFormEndpoint.endsWith("/functions/v1/submit-contact-message"), `${label}: contact form uses the shared secure Supabase endpoint`);
   assert.ok(metrics.globalSnowLayer, `${label}: snowfall layer covers the viewport globally`);
