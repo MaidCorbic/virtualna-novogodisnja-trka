@@ -120,3 +120,88 @@
 @media (prefers-reduced-motion: reduce) {
   .tuzla-video-card { scroll-behavior:auto !important; }
 }
+
+
+/* The YouTube player is created only after an explicit user action. */
+.tuzla-video-load {
+  display:grid !important;
+  place-content:center !important;
+  justify-items:center !important;
+  gap:14px !important;
+  width:100% !important;
+  height:100% !important;
+  min-height:220px !important;
+  padding:28px 18px !important;
+  border:0 !important;
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(76,132,177,.32),transparent 48%),
+    linear-gradient(145deg,#07182b 0%,#123958 55%,#091d32 100%) !important;
+  color:#f7fbff !important;
+  cursor:pointer !important;
+  text-align:center !important;
+  font:inherit !important;
+  transition:background .18s ease,filter .18s ease !important;
+}
+.tuzla-video-load:hover:not(:disabled) {
+  filter:brightness(1.12) !important;
+}
+.tuzla-video-load:focus-visible {
+  outline:3px solid #f0d18e !important;
+  outline-offset:-6px !important;
+}
+.tuzla-video-load:disabled {
+  cursor:wait !important;
+  opacity:.8 !important;
+}
+.tuzla-video-load__play {
+  display:grid !important;
+  place-items:center !important;
+  width:68px !important;
+  height:68px !important;
+  border:1px solid rgba(255,255,255,.55) !important;
+  border-radius:50% !important;
+  background:linear-gradient(145deg,#f2d99f,#c99d50) !important;
+  color:#102a43 !important;
+  box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.7) !important;
+}
+.tuzla-video-load__play svg {
+  display:block !important;
+  width:27px !important;
+  height:27px !important;
+  margin-left:4px !important;
+  fill:currentColor !important;
+}
+.tuzla-video-load__label {
+  display:block !important;
+  color:#fff !important;
+  font:800 14px/1.35 Inter,sans-serif !important;
+  letter-spacing:.01em !important;
+}
+.tuzla-video-frame-wrap.is-loaded {
+  background:#020b16 !important;
+}
+.tuzla-video-controls small#tuzla-video-status {
+  flex:1 1 auto !important;
+  max-width:100% !important;
+}
+.tuzla-video-controls select:disabled {
+  cursor:not-allowed !important;
+  opacity:.58 !important;
+}
+@media (max-width:760px) {
+  .tuzla-video-load {
+    min-height:180px !important;
+    gap:11px !important;
+    padding:20px 14px !important;
+  }
+  .tuzla-video-load__play {
+    width:58px !important;
+    height:58px !important;
+  }
+  .tuzla-video-load__label {
+    font-size:13px !important;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .tuzla-video-load { transition:none !important; }
+}
