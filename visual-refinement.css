@@ -2915,3 +2915,50 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-ch
     min-height: 36px !important;
   }
 }
+
+
+/* Mobile-safe collapse labels: render the action as direct button text. */
+#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 86px !important;
+  min-height: 36px !important;
+  padding: 8px 14px !important;
+  color: #28566d !important;
+  -webkit-text-fill-color: #28566d !important;
+  font-family: Inter, sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 850 !important;
+  line-height: 1 !important;
+  letter-spacing: .1em !important;
+  text-align: center !important;
+  text-indent: 0 !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle {
+  position: relative !important;
+  display: inline-flex !important;
+  width: auto !important;
+  min-width: 92px !important;
+  min-height: 38px !important;
+  margin: 0 !important;
+  padding: 9px 16px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+@media (max-width: 760px) {
+  #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle {
+    min-width: 78px !important;
+    min-height: 34px !important;
+    padding: 8px 12px !important;
+    font-size: 9px !important;
+  }
+  #glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle {
+    min-width: 86px !important;
+    min-height: 36px !important;
+  }
+}
