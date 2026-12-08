@@ -89,6 +89,11 @@ if (form) {
       evidenceReview.dataset.state = allChecked ? "complete" : "review";
       evidenceReview.dataset.checksComplete = String(allChecked);
     }
+    if (evidenceStatus && validEvidence) {
+      evidenceStatusKey = allChecked ? "Pregled završen" : "Fajl je spreman. Pregledaj dokaz.";
+      evidenceStatus.textContent = t(evidenceStatusKey);
+      evidenceStatus.dataset.state = allChecked ? "complete" : "ready";
+    }
     return allChecked;
   };
 
@@ -169,6 +174,7 @@ if (form) {
     const mimeType = ["image/jpeg", "image/png", "image/webp", "application/pdf"].includes(file.type)
       ? file.type
       : extensionType;
+    evidenceKindKey = "";
 
     if (!mimeType) {
       showEvidenceError("Format fajla nije podržan. Koristi JPG, PNG, WEBP ili PDF.");
@@ -217,7 +223,9 @@ if (form) {
         }
       }, { once: true });
       image.addEventListener("error", () => {
+        if (evidencePreview) evidencePreview.hidden = true;
         if (evidencePlaceholder) evidencePlaceholder.hidden = false;
+        setEvidenceStatus("Pregled slike nije dostupan. Otvori originalni fajl i provjeri podatke.", "ready");
         if (evidenceProgressText) evidenceProgressText.textContent = t("Pregled slike nije dostupan. Otvori originalni fajl i provjeri podatke.");
       }, { once: true });
       image.src = evidenceObjectUrl;
