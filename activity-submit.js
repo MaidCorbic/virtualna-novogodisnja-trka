@@ -1,8 +1,10 @@
-// Sequential activity submissions: each successful upload is saved separately and can be repeated with the same participant code and token.
+// Sequential activity submissions plus a private, local evidence preflight preview.
 import { raceSupabase } from "./supabase-client.js";
 import { getSarajevoDateKey, isDateWithinRange, loadEventSettings } from "./event-config.js";
+
 const t = (value) => window.raceTranslate ? window.raceTranslate(value) : value;
 const form = document.querySelector("#activity-submit-form");
+
 if (form) {
   const fieldset = form.querySelector("fieldset");
   const message = document.querySelector("#activity-submit-message");
@@ -15,11 +17,241 @@ if (form) {
   const noteLabel = document.querySelector("#activity-note-label");
   const manualNoteHelp = document.querySelector("#activity-manual-note-help");
 
+  const evidenceReview = document.querySelector("#activity-evidence-review");
+  const evidenceStatus = document.querySelector("#activity-evidence-review-status");
+  const evidenceFileName = document.querySelector("#activity-evidence-file-name");
+  const evidenceFileMeta = document.querySelector("#activity-evidence-file-meta");
+  const evidencePreview = document.querySelector("#activity-evidence-preview-content");
+  const evidencePlaceholder = document.querySelector("#activity-evidence-preview-placeholder");
+  const evidenceOpen = document.querySelector("#activity-evidence-open");
+  const evidenceRemove = document.querySelector("#activity-evidence-remove");
+  const evidenceCount = document.querySelector("#activity-evidence-review-count");
+  const evidenceProgress = document.querySelector("#activity-evidence-review-progress");
+  const evidenceProgressText = document.querySelector("#activity-evidence-review-progress-text");
+  const evidenceChecks = [
+    document.querySelector("#activity-evidence-check-date"),
+    document.querySelector("#activity-evidence-check-type"),
+    document.querySelector("#activity-evidence-check-distance")
+  ].filter(Boolean);
+
+  const MAX_PROOF_BYTES = 10 * 1024 * 1024;
+  const MIME_BY_EXTENSION = {
+    jpg: "image/jpeg",
+    jpeg: "image/jpeg",
+    png: "image/png",
+    webp: "image/webp",
+    pdf: "application/pdf"
+  };
+  let evidenceObjectUrl = null;
+  let validEvidence = false;
+  let evidenceStatusKey = "";
+  let evidenceKindKey = "";
+  let evidenceFileBytes = 0;
+
+  const formatFileSize = (bytes) => {
+    const value = new Intl.NumberFormat(document.documentElement.lang || "bs", {
+      maximumFractionDigits: 1
+    }).format(bytes / (1024 * 1024));
+    return value + " MB";
+  };
+
+  const refreshEvidenceFileMeta = () => {
+    if (!evidenceFileMeta || !evidenceKindKey) return;
+    evidenceFileMeta.textContent = t(evidenceKindKey) + " · " + formatFileSize(evidenceFileBytes);
+  };
+
+  const revokeEvidenceUrl = () => {
+    if (!evidenceObjectUrl) return;
+    URL.revokeObjectURL(evidenceObjectUrl);
+    evidenceObjectUrl = null;
+  };
+
+  const setEvidenceStatus = (key, state) => {
+    evidenceStatusKey = key;
+    if (evidenceStatus) {
+      evidenceStatus.textContent = t(key);
+      evidenceStatus.dataset.state = state || "ready";
+    }
+  };
+
+  const updateEvidenceChecklist = () => {
+    const checkedCount = evidenceChecks.filter((checkbox) => checkbox.checked).length;
+    const allChecked = evidenceChecks.length === 3 && checkedCount === 3 && validEvidence;
+
+    if (evidenceCount) evidenceCount.textContent = checkedCount + "/3";
+    if (evidenceProgress) evidenceProgress.style.width = ((checkedCount / 3) * 100) + "%";
+    if (evidenceProgressText) {
+      evidenceProgressText.textContent = allChecked
+        ? t("Sve tri stavke su potvrđene. Dokaz je spreman za slanje.")
+        : t("Potvrdi svaku stavku tek nakon što je provjeriš na originalnom dokazu.");
+    }
+    if (evidenceReview && validEvidence) {
+      evidenceReview.dataset.state = allChecked ? "complete" : "review";
+      evidenceReview.dataset.checksComplete = String(allChecked);
+    }
+    return allChecked;
+  };
+
+  const clearEvidencePreview = () => {
+    revokeEvidenceUrl();
+    if (evidencePreview) {
+      evidencePreview.replaceChildren();
+      evidencePreview.hidden = true;
+    }
+    if (evidencePlaceholder) evidencePlaceholder.hidden = false;
+    if (evidenceOpen) {
+      evidenceOpen.removeAttribute("href");
+      evidenceOpen.hidden = true;
+    }
+  };
+
+  const resetEvidenceReview = () => {
+    validEvidence = false;
+    evidenceStatusKey = "";
+    evidenceKindKey = "";
+    evidenceFileBytes = 0;
+    proofInput?.setCustomValidity("");
+    clearEvidencePreview();
+    if (evidenceReview) {
+      evidenceReview.hidden = true;
+      evidenceReview.dataset.state = "empty";
+      evidenceReview.dataset.checksComplete = "false";
+    }
+    evidenceChecks.forEach((checkbox) => {
+      checkbox.checked = false;
+      checkbox.disabled = true;
+    });
+    if (evidenceFileName) evidenceFileName.textContent = t("Nije odabran fajl");
+    if (evidenceFileMeta) evidenceFileMeta.textContent = t("JPG, PNG, WEBP ili PDF · do 10 MB");
+    if (evidenceCount) evidenceCount.textContent = "0/3";
+    if (evidenceProgress) evidenceProgress.style.width = "0%";
+    if (evidenceProgressText) evidenceProgressText.textContent = t("Potvrdi svaku stavku tek nakon što je provjeriš na originalnom dokazu.");
+  };
+
+  const showEvidenceError = (key) => {
+    validEvidence = false;
+    clearEvidencePreview();
+    if (evidenceReview) {
+      evidenceReview.hidden = false;
+      evidenceReview.dataset.state = "invalid";
+      evidenceReview.dataset.checksComplete = "false";
+    }
+    evidenceChecks.forEach((checkbox) => {
+      checkbox.checked = false;
+      checkbox.disabled = true;
+    });
+    setEvidenceStatus(key, "invalid");
+    if (evidenceProgressText) evidenceProgressText.textContent = t("Odaberi ispravan fajl da bi nastavili pregled.");
+    proofInput?.setCustomValidity(t(key));
+  };
+
+  const handleEvidenceSelection = () => {
+    const file = proofInput?.files?.[0];
+    if (!file) {
+      resetEvidenceReview();
+      return;
+    }
+
+    if (evidenceReview) evidenceReview.hidden = false;
+    if (evidenceFileName) evidenceFileName.textContent = file.name;
+    evidenceFileBytes = file.size;
+    evidenceFileMeta && (evidenceFileMeta.textContent = formatFileSize(file.size));
+    if (evidenceCount) evidenceCount.textContent = "0/3";
+    if (evidenceProgress) evidenceProgress.style.width = "0%";
+    proofInput?.setCustomValidity("");
+    evidenceChecks.forEach((checkbox) => {
+      checkbox.checked = false;
+      checkbox.disabled = true;
+    });
+
+    const extension = file.name.split(".").pop()?.toLowerCase() || "";
+    const extensionType = MIME_BY_EXTENSION[extension] || "";
+    const mimeType = ["image/jpeg", "image/png", "image/webp", "application/pdf"].includes(file.type)
+      ? file.type
+      : extensionType;
+
+    if (!mimeType) {
+      showEvidenceError("Format fajla nije podržan. Koristi JPG, PNG, WEBP ili PDF.");
+      return;
+    }
+    if (file.size < 1) {
+      showEvidenceError("Odabrani fajl je prazan. Izaberi drugi dokaz.");
+      return;
+    }
+    if (file.size > MAX_PROOF_BYTES) {
+      showEvidenceError("Fajl je prevelik. Maksimalna veličina je 10 MB.");
+      return;
+    }
+
+    clearEvidencePreview();
+    validEvidence = true;
+    evidenceObjectUrl = URL.createObjectURL(file);
+    evidenceKindKey = mimeType === "application/pdf" ? "PDF dokument" : "Slika";
+    refreshEvidenceFileMeta();
+
+    if (evidenceOpen) {
+      evidenceOpen.href = evidenceObjectUrl;
+      evidenceOpen.hidden = false;
+    }
+    if (evidencePreview) evidencePreview.hidden = false;
+    if (evidencePlaceholder) evidencePlaceholder.hidden = true;
+
+    if (mimeType === "application/pdf") {
+      if (evidencePreview) {
+        const frame = document.createElement("iframe");
+        frame.className = "activity-evidence-preview__pdf";
+        frame.title = t("Pregled PDF dokumenta");
+        frame.loading = "lazy";
+        frame.src = evidenceObjectUrl;
+        evidencePreview.append(frame);
+      }
+    } else {
+      const image = document.createElement("img");
+      image.className = "activity-evidence-preview__image";
+      image.alt = t("Pregled odabranog dokaza aktivnosti");
+      image.decoding = "async";
+      image.addEventListener("load", () => {
+        if (evidenceFileMeta) {
+          evidenceFileMeta.textContent = t("Slika") + " · " + formatFileSize(file.size) +
+            " · " + image.naturalWidth + " × " + image.naturalHeight + " px";
+        }
+      }, { once: true });
+      image.addEventListener("error", () => {
+        if (evidencePlaceholder) evidencePlaceholder.hidden = false;
+        if (evidenceProgressText) evidenceProgressText.textContent = t("Pregled slike nije dostupan. Otvori originalni fajl i provjeri podatke.");
+      }, { once: true });
+      image.src = evidenceObjectUrl;
+      evidencePreview?.append(image);
+    }
+
+    evidenceChecks.forEach((checkbox) => { checkbox.disabled = false; });
+    setEvidenceStatus("Fajl je spreman. Pregledaj dokaz.", "ready");
+    updateEvidenceChecklist();
+  };
+
+  proofInput?.addEventListener("change", handleEvidenceSelection);
+  evidenceChecks.forEach((checkbox) => checkbox.addEventListener("change", updateEvidenceChecklist));
+  evidenceRemove?.addEventListener("click", () => {
+    if (proofInput) proofInput.value = "";
+    resetEvidenceReview();
+    proofInput?.focus();
+  });
+
+  window.addEventListener("race-language-change", () => {
+    if (evidenceReview?.hidden) return;
+    if (evidenceStatusKey && evidenceStatus) evidenceStatus.textContent = t(evidenceStatusKey);
+    refreshEvidenceFileMeta();
+    updateEvidenceChecklist();
+  });
+
   const syncSubmissionMethod = () => {
     const manual = methodSelect?.value === "manual";
     if (proofInput) {
       proofInput.required = !manual;
-      if (manual) proofInput.value = "";
+      if (manual) {
+        proofInput.value = "";
+        resetEvidenceReview();
+      }
     }
     if (proofField) proofField.hidden = manual;
     if (noteInput) {
@@ -69,7 +301,7 @@ if (form) {
     if (closedNotice) closedNotice.hidden = false;
     message.classList.add("activity-submit-error");
     message.textContent = t("Centralne postavke događaja trenutno nisu dostupne. Pokušaj kasnije.");
-    console.warn("Activity form remains closed because event settings could not be loaded.", error);
+    console.warn("Activity form remains closed because central event settings could not be loaded.", error);
   });
 
   form.addEventListener("submit", async (event) => {
@@ -78,11 +310,23 @@ if (form) {
     const data = new FormData(form);
     const submissionMethod = String(data.get("submission_method") || "evidence");
     const file = data.get("proof");
-    if (submissionMethod === "evidence" && (!(file instanceof File) || file.size < 1 || file.size > 10 * 1024 * 1024)) {
-      message.textContent = t("Odaberi fajl veličine do 10 MB.");
-      message.classList.add("activity-submit-error");
-      return;
+
+    if (submissionMethod === "evidence") {
+      if (!(file instanceof File) || file.size < 1 || file.size > MAX_PROOF_BYTES || !validEvidence) {
+        message.textContent = t("Odaberi ispravan dokaz u JPG, PNG, WEBP ili PDF formatu do 10 MB.");
+        message.classList.add("activity-submit-error");
+        proofInput?.focus();
+        return;
+      }
+      if (!updateEvidenceChecklist()) {
+        message.textContent = t("Prije slanja potvrdi da se datum, vrsta aktivnosti i udaljenost jasno vide na dokazu.");
+        message.classList.add("activity-submit-error");
+        evidenceChecks.find((checkbox) => !checkbox.checked)?.focus();
+        evidenceReview?.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
     }
+
     const photo = data.get("participant_photo");
     if (submissionMethod === "manual" && String(data.get("participant_note") || "").trim().length < 10) {
       message.textContent = t("Za ručni unos napiši napomenu od najmanje 10 znakova kako bi organizator imao dodatni kontekst.");
@@ -116,6 +360,7 @@ if (form) {
       form.elements.namedItem("participant_code").value = participantCode;
       form.elements.namedItem("access_token").value = accessToken;
       syncSubmissionMethod();
+      resetEvidenceReview();
     } catch (error) {
       message.classList.add("activity-submit-error");
       message.textContent = error?.context?.error || error?.message || t("Slanje nije uspjelo. Pokušaj ponovo.");
