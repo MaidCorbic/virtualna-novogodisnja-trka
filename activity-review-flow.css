@@ -199,14 +199,13 @@ html[data-palette="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-rev
 }
 
 
-/* Small connectors make the desktop sequence read as one continuous flow. */
-@media(min-width:1101px){
+/* The numbered cards stay visually distinct; the mobile rail joins them vertically. */
+@media(min-width:761px){
   html body #glavni-sadrzaj #dostava-aktivnosti .activity-review-flow .activity-review-steps::before{
     display:none!important;
   }
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-review-flow .activity-review-steps>article:not(:last-child)::after{
-    content:""!important;position:absolute!important;top:37px!important;right:-13px!important;
-    width:13px!important;height:2px!important;background:rgba(139,154,163,.65)!important;
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-review-flow .activity-review-steps>article::after{
+    content:none!important;
   }
 }
 @media(max-width:760px){
