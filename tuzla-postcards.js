@@ -87,67 +87,6 @@
     return language.startsWith("de") ? "de" : language.startsWith("en") ? "en" : "bs";
   };
 
-  let activeBellBed = null;
-
-  const startNewYearBellBed = (utterance) => {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return null;
-
-    let context;
-    try {
-      context = new AudioContextClass();
-    } catch (_) {
-      return null;
-    }
-
-    const master = context.createGain();
-    master.gain.value = 0.035;
-    master.connect(context.destination);
-
-    const playChime = (frequency, delay = 0) => {
-      const startAt = context.currentTime + delay;
-      const tone = context.createOscillator();
-      const envelope = context.createGain();
-      tone.type = "sine";
-      tone.frequency.setValueAtTime(frequency, startAt);
-      envelope.gain.setValueAtTime(0.0001, startAt);
-      envelope.gain.exponentialRampToValueAtTime(0.42, startAt + 0.025);
-      envelope.gain.exponentialRampToValueAtTime(0.0001, startAt + 1.15);
-      tone.connect(envelope);
-      envelope.connect(master);
-      tone.start(startAt);
-      tone.stop(startAt + 1.18);
-    };
-
-    const playPhrase = () => {
-      // A light, repeating four-note bell motif; speech remains in the foreground.
-      [1046.5, 1318.5, 1568, 2093].forEach((frequency, index) => playChime(frequency, index * 0.34));
-      playChime(1760, 1.65);
-    };
-
-    const stop = () => {
-      if (activeBellBed && activeBellBed.interval) window.clearInterval(activeBellBed.interval);
-      try {
-        master.gain.cancelScheduledValues(context.currentTime);
-        master.gain.setTargetAtTime(0.0001, context.currentTime, 0.08);
-        window.setTimeout(() => context.close().catch(() => {}), 350);
-      } catch (_) {
-        context.close().catch(() => {});
-      }
-      if (activeBellBed && activeBellBed.context === context) activeBellBed = null;
-      if (window.__tuzlaBellBed && window.__tuzlaBellBed.context === context) window.__tuzlaBellBed = null;
-    };
-
-    const bed = { context, interval: null, stop };
-    activeBellBed = bed;
-    if (context.state === "suspended") context.resume().catch(() => {});
-    playPhrase();
-    bed.interval = window.setInterval(playPhrase, 4200);
-    utterance.addEventListener("end", stop, { once: true });
-    utterance.addEventListener("error", stop, { once: true });
-    return bed;
-  };
-
   const render = () => {
     const language = getLanguage();
     const strings = copy[language];
@@ -203,40 +142,6 @@
       const back = cardElement.querySelector(".tuzla-postcard-back");
       if (compactLayout) cardElement.classList.remove("is-flipped");
 
-      // Mobile-only narration: prefer a female B/H/S voice and keep a soft New Year bell bed underneath.
-      cardElement.addEventListener("click", (event) => {
-        if (!window.matchMedia("(max-width: 760px)").matches) return;
-        if (event.target.closest("a, button")) return;
-        if (!("speechSynthesis" in window) || typeof window.SpeechSynthesisUtterance !== "function") return;
-
-        const recordIndex = records.findIndex((record) => record.year === cardElement.dataset.postcardYear);
-        const message = copy.bs.cards[recordIndex] && copy.bs.cards[recordIndex][3];
-        if (!message) return;
-
-        const voices = window.speechSynthesis.getVoices();
-        const languageVoices = [
-          ...voices.filter((voice) => /^bs([_-]|$)/i.test(voice.lang)),
-          ...voices.filter((voice) => /^hr([_-]|$)/i.test(voice.lang)),
-          ...voices.filter((voice) => /^sr([_-]|$)/i.test(voice.lang))
-        ];
-        const femaleName = /female|woman|girl|sara|sarah|ana|anja|ivana|marija|jelena|milica|sanja|tanja|nina|lana|zora|mila|iva/i;
-        const femaleVoice = languageVoices.find((voice) =>
-          String(voice.gender || "").toLowerCase() === "female" || femaleName.test(voice.name || "")
-        );
-        const selectedVoice = femaleVoice || languageVoices[0] || null;
-
-        const utterance = new SpeechSynthesisUtterance(message);
-        utterance.lang = selectedVoice ? selectedVoice.lang : "bs-BA";
-        if (selectedVoice) utterance.voice = selectedVoice;
-        utterance.pitch = 1;
-        utterance.rate = 1;
-        utterance.volume = 0.92;
-
-        window.speechSynthesis.cancel();
-        if (window.__tuzlaBellBed) window.__tuzlaBellBed.stop();
-        window.speechSynthesis.speak(utterance);
-        window.__tuzlaBellBed = startNewYearBellBed(utterance);
-      });
       buttons.forEach((button) => { button.hidden = compactLayout; });
       front.setAttribute("aria-hidden", "false");
       back.setAttribute("aria-hidden", String(!compactLayout));
