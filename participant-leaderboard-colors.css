@@ -1,0 +1,45 @@
+/* Stable participant-specific colours in the public leaderboard. */
+.public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row {
+  --participant-hue: 210;
+  background: hsl(var(--participant-hue) 58% 96%) !important;
+}
+.public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td {
+  color: #17283a !important;
+  border-bottom-color: hsl(var(--participant-hue) 30% 87%) !important;
+}
+.public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td.leaderboard-rank {
+  width: 4rem;
+  background: hsl(var(--participant-hue) 62% 84%) !important;
+  color: hsl(var(--participant-hue) 48% 25%) !important;
+  font-weight: 900 !important;
+}
+.public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td:nth-child(2) {
+  border-left: 3px solid hsl(var(--participant-hue) 58% 52%) !important;
+  font-weight: 800;
+}
+.public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td.leaderboard-distance {
+  font-weight: 850;
+}
+html[data-theme="dark"] .public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row,
+html[data-palette="dark"] .public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row {
+  background: hsl(var(--participant-hue) 34% 18%) !important;
+}
+html[data-theme="dark"] .public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td,
+html[data-palette="dark"] .public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td {
+  color: #f4f7fb !important;
+  border-bottom-color: hsl(var(--participant-hue) 30% 29%) !important;
+}
+html[data-theme="dark"] .public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td.leaderboard-rank,
+html[data-palette="dark"] .public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td.leaderboard-rank {
+  background: hsl(var(--participant-hue) 42% 31%) !important;
+  color: hsl(var(--participant-hue) 85% 91%) !important;
+}
+html[data-theme="dark"] .public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td:nth-child(2),
+html[data-palette="dark"] .public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td:nth-child(2) {
+  border-left-color: hsl(var(--participant-hue) 68% 62%) !important;
+}
+@media (max-width: 650px) {
+  .public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td {
+    padding: .8rem .7rem;
+  }
+}
