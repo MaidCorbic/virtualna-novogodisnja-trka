@@ -153,7 +153,7 @@ if (form) {
         { face: "#cf477d", top: "#f28fb2", side: "#96305a" },
         { face: "#64748b", top: "#a5b4c6", side: "#3d4c61" }
       ];
-      const participantNumber = Number(String(registration.participant_code).match(/(\\d+)$/)?.[1] || 0);
+      const participantNumber = Number(String(registration.participant_code).match(/(\d+)$/)?.[1] || 0);
       const diceColor = dicePalette[participantNumber % dicePalette.length];
       const participantDice = document.createElement("div");
       participantDice.className = "participant-color-dice";
