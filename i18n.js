@@ -952,6 +952,8 @@
     "Turistička zajednica Tuzle — Panonska jezera":["Tuzla Tourist Board — Pannonian Lakes","Tourismusverband Tuzla — Pannonische Seen"],
     "Historijska razglednica Grand Hotela i ulice u Tuzli s početka 20. stoljeća":["Historical postcard of the Grand Hotel and a street in Tuzla from the early 20th century","Historische Postkarte des Grand Hotels und einer Straße in Tuzla vom Anfang des 20. Jahrhunderts"],
     "Grand Hotel na historijskoj razglednici Tuzle":["The Grand Hotel on a historical postcard of Tuzla","Das Grand Hotel auf einer historischen Postkarte von Tuzla"]
+    "Odbrojavamo do":["Counting down to","Wir zählen bis"],
+    "ponoći.":["midnight.","Mitternacht."]
 });
   const root = document.documentElement;
   window.raceTranslate = (source) => {
