@@ -940,6 +940,18 @@
     "Visit B&H":["Visit B&H","Visit B&H"],
     "Discover Bosnia & Herzegovina":["Discover Bosnia & Herzegovina","Discover Bosnia & Herzegowina"],
     "Brate":["Brate","Brate"],
+    "Fontana u obliku neolitske posude za iskuhavanje soli na Sonom trgu u Tuzli":["Fountain shaped like a Neolithic salt-evaporation vessel at Tuzla’s Salt Square","Brunnen in Form eines neolithischen Gefäßes zur Salzgewinnung am Salzplatz von Tuzla"],
+    "Fontana na Sonom trgu, obnovljenom 2004. godine":["The fountain at Salt Square, renovated in 2004","Der Brunnen am Salzplatz, der 2004 erneuert wurde"],
+    "MPt / TuzlaLIVE.ba":["MPt / TuzlaLIVE.ba","MPt / TuzlaLIVE.ba"],
+    "TuzlaLIVE — Fontana na Sonom trgu":["TuzlaLIVE — Fountain at Salt Square","TuzlaLIVE — Brunnen am Salzplatz"],
+    "Historijska panoramska razglednica Tuzle snimljene s južne strane početkom 20. stoljeća":["Historical panoramic postcard of Tuzla, photographed from the south in the early 20th century","Historische Panoramapostkarte von Tuzla, von Süden aufgenommen, zu Beginn des 20. Jahrhunderts"],
+    "Panorama Tuzle s juga, početak 20. stoljeća":["Panorama of Tuzla from the south, early 20th century","Panorama von Tuzla von Süden, Anfang des 20. Jahrhunderts"],
+    "Posjetioci se kupaju u slanoj vodi na Panonskim jezerima u Tuzli":["Visitors bathing in the salt water of the Pannonian Lakes in Tuzla","Besucher baden im Salzwasser der Pannonischen Seen in Tuzla"],
+    "Panonska jezera tokom ljetne sezone":["The Pannonian Lakes during the summer season","Die Pannonischen Seen während der Sommersaison"],
+    "Foto: Maggi / Turistička zajednica grada Tuzla":["Photo: Maggi / Tuzla Tourist Board","Foto: Maggi / Tourismusverband der Stadt Tuzla"],
+    "Turistička zajednica Tuzle — Panonska jezera":["Tuzla Tourist Board — Pannonian Lakes","Tourismusverband Tuzla — Pannonische Seen"],
+    "Historijska razglednica Grand Hotela i ulice u Tuzli s početka 20. stoljeća":["Historical postcard of the Grand Hotel and a street in Tuzla from the early 20th century","Historische Postkarte des Grand Hotels und einer Straße in Tuzla vom Anfang des 20. Jahrhunderts"],
+    "Grand Hotel na historijskoj razglednici Tuzle":["The Grand Hotel on a historical postcard of Tuzla","Das Grand Hotel auf einer historischen Postkarte von Tuzla"]
 });
   const root = document.documentElement;
   window.raceTranslate = (source) => {
