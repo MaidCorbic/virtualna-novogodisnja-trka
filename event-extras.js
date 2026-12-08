@@ -101,6 +101,15 @@ function renderLeaderboard(rows) {
       if (cellIndex === 0) {
         cell.className = "leaderboard-rank leaderboard-participant-colour";
         cell.style.setProperty("--participant-hue", String(participantHue));
+        // Theme/mobile rules in the bundled stylesheet use !important backgrounds.
+        // Set the participant colour as an inline important declaration so it wins
+        // consistently in Android Chrome, iOS Safari and desktop browsers.
+        const rankBackground = `hsl(${participantHue} 68% 84%)`;
+        const rankForeground = `hsl(${participantHue} 62% 23%)`;
+        cell.style.setProperty("background-color", rankBackground, "important");
+        cell.style.setProperty("background-image", "none", "important");
+        cell.style.setProperty("color", rankForeground, "important");
+        cell.style.setProperty("border-bottom-color", `hsl(${participantHue} 34% 73%)`, "important");
       }
       if (cellIndex === 3) cell.className = "leaderboard-distance";
       row.append(cell);
