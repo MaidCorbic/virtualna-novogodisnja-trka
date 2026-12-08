@@ -83,6 +83,7 @@
   <link rel="stylesheet" href="./participant-progress-fixes.css?v=20261208-03">
   <link rel="stylesheet" href="./activity-proof-examples.css?v=20261208-01">
   <link rel="stylesheet" href="./activity-review-flow.css?v=20261208-05">
+  <link rel="stylesheet" href="./activity-section-polish.css?v=20261208-01">
   
   
   <style id="leaderboard-mobile-table-fix">
@@ -518,10 +519,11 @@
         <div class="countdown-intro">
           <span class="countdown-eyebrow">PRODUŽENI ROK · 04.01. - 15.01.2027.</span>
           <h2>Još vremena za <em>tvoj izazov.</em></h2>
-          
+          <p class="extended-countdown-copy">Odbrojavanje do završetka produženog perioda aktivnosti. Iskoristi preostalo vrijeme da završiš izazov i pripremiš dokaz.</p>
+          <a class="extended-countdown-cta" href="#dostava-aktivnosti">Pripremi dokaz aktivnosti <span aria-hidden="true">→</span></a>
         </div>
         <div class="registration-countdown extended-period-countdown">
-          
+          <span class="extended-countdown-remaining">DO ZAVRŠETKA PRODUŽENOG PERIODA</span>
           <div class="countdown-units" id="extended-period-countdown" data-target="2027-01-16T00:00:00+01:00" aria-live="off">
             <span class="countdown-unit"><strong data-extended-days>00</strong><small>DANA</small></span>
             <span class="countdown-unit"><strong data-extended-hours>00</strong><small>SATI</small></span>
@@ -1096,7 +1098,7 @@
           <div class="registration-card-heading">
             <div class="section-kicker">TVOJ REZULTAT · DOKAZ AKTIVNOSTI</div>
             <h2>Pošalji svoju aktivnost</h2>
-            <p>Nakon odobrene registracije, ovdje ćeš moći prijaviti trčanje, hodanje, planinarenje, biciklizam, plivanje ili drugu aktivnost i dostaviti dokaz.</p>
+            <p class="activity-submit-intro-line">Nakon odobrene registracije, ovdje ćeš moći prijaviti trčanje, hodanje, planinarenje, biciklizam, plivanje ili drugu aktivnost i dostaviti dokaz.</p>
           </div>
           <div class="activity-submit-closed" id="activity-submit-closed" role="status">
             <strong>Slanje aktivnosti još nije otvoreno.</strong>
@@ -1118,7 +1120,7 @@
               <header class="activity-proof-examples-heading">
                 <span class="section-kicker">PRIMJER DOKAZA</span>
                 <h4 id="activity-proof-examples-title">Pogledaj kako izgleda dokaz koji se može provjeriti</h4>
-                <p>Na snimku moraju biti jasno vidljivi datum aktivnosti, vrsta aktivnosti i ukupna udaljenost.</p>
+                <p class="activity-proof-desktop-line">Na snimku moraju biti jasno vidljivi datum aktivnosti, vrsta aktivnosti i ukupna udaljenost.</p>
               </header>
 
               <div class="activity-proof-example-grid">
@@ -1243,7 +1245,7 @@
           <div class="activity-review-heading">
             <span class="section-kicker">NAKON SLANJA AKTIVNOSTI</span>
             <h3 id="activity-review-title">Od prijave do digitalnog priznanja</h3>
-            <p>Četiri jasna koraka: od slanja aktivnosti, preko pregleda organizatora, do priznatih kilometara i medalje.</p>
+            <p class="activity-review-desktop-line">Četiri jasna koraka: od slanja aktivnosti, preko pregleda organizatora, do priznatih kilometara i medalje.</p>
           </div>
           <div class="activity-review-steps" aria-label="Tok obrade aktivnosti">
             <article>
