@@ -2019,3 +2019,19 @@ html body #glavni-sadrzaj #prijavi-problem.issue-report-section {
 html body #glavni-sadrzaj #prijavi-problem .issue-report-copy {
   margin-bottom: 0 !important;
 }
+
+
+/* Remove the numbered contribution cards (01–05) and the volunteer
+   application steps on all devices; let the application form move up
+   directly after the introductory copy. */
+html body #glavni-sadrzaj #volonteri .community-volunteer-copy > .volunteer-contributions,
+html body #glavni-sadrzaj #volonteri .community-volunteer-copy > .volunteer-process {
+  display: none !important;
+}
+html body #glavni-sadrzaj #volonteri .community-volunteer-form {
+  margin-top: 0 !important;
+  align-self: start !important;
+}
+html body #glavni-sadrzaj #volonteri .community-volunteer-copy {
+  gap: 0 !important;
+}
