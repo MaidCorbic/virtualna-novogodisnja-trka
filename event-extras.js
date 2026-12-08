@@ -82,7 +82,10 @@ function renderLeaderboard(rows) {
   sortedRows.forEach((entry, index) => {
     const row = document.createElement("tr");
     const participantKey = String(entry.colour_key || entry.display_name || "Učesnik");
-    const participantHue = participantHueFor(participantKey);
+    const serverHue = Number(entry.colour_hue);
+    const participantHue = Number.isInteger(serverHue) && serverHue >= 0 && serverHue < 360
+      ? serverHue
+      : participantHueFor(participantKey);
     row.classList.add("leaderboard-participant-row");
     const values = [
       String(entry.rank_no ?? (index + 1)),
