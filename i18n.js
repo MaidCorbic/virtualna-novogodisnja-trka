@@ -959,6 +959,43 @@
     "Odbrojavamo do":["Counting down to","Wir zählen bis"],
     "ponoći.":["midnight.","Mitternacht."]
 });
+  Object.assign(translations, {
+    "PROVJERA DOKAZA":["EVIDENCE CHECK","NACHWEISPRÜFUNG"],
+    "Pregled prije slanja":["Review before submitting","Prüfung vor dem Absenden"],
+    "Pregledaj originalni fajl i potvrdi da su ključni podaci čitljivi.":["Review the original file and confirm that the key details are readable.","Prüfe die Originaldatei und bestätige, dass die wichtigsten Angaben lesbar sind."],
+    "Čeka se fajl":["Waiting for a file","Warten auf eine Datei"],
+    "Pregled dokaza će se prikazati ovdje":["Your evidence preview will appear here","Die Nachweisvorschau erscheint hier"],
+    "Slika ili PDF ostaju na tvom uređaju tokom pregleda.":["The image or PDF stays on your device while you review it.","Das Bild oder PDF bleibt während der Prüfung auf deinem Gerät."],
+    "ODABRANI FAJL":["SELECTED FILE","AUSGEWÄHLTE DATEI"],
+    "Nije odabran fajl":["No file selected","Keine Datei ausgewählt"],
+    "Otvori originalni fajl":["Open original file","Originaldatei öffnen"],
+    "Ukloni fajl":["Remove file","Datei entfernen"],
+    "BRZA KONTROLNA LISTA":["QUICK CHECKLIST","KURZE CHECKLISTE"],
+    "Provjeri tri ključna podatka":["Check three key details","Prüfe drei wichtige Angaben"],
+    "Datum aktivnosti":["Activity date","Aktivitätsdatum"],
+    "Datum se jasno vidi na dokazu.":["The date is clearly visible in the evidence.","Das Datum ist auf dem Nachweis klar zu erkennen."],
+    "Vrsta aktivnosti":["Activity type","Aktivitätsart"],
+    "Jasno je prikazano šta si radio/la.":["The activity you completed is clearly identified.","Die ausgeführte Aktivität ist eindeutig erkennbar."],
+    "Udaljenost":["Distance","Distanz"],
+    "Pređeni kilometri su čitljivi.":["The distance completed is readable.","Die zurückgelegte Distanz ist lesbar."],
+    "Potvrdi svaku stavku tek nakon što je provjeriš na originalnom dokazu.":["Tick each item only after checking it in the original evidence.","Markiere jeden Punkt erst, nachdem du ihn im Originalnachweis geprüft hast."],
+    "Pregled se odvija lokalno u pregledniku. Fajl se ne šalje organizatoru dok ne pošalješ obrazac.":["The preview runs locally in your browser. The file is not sent to the organiser until you submit the form.","Die Vorschau läuft lokal in deinem Browser. Die Datei wird erst mit dem Absenden des Formulars an den Veranstalter übermittelt."],
+    "JPG, PNG, WEBP ili PDF · do 10 MB":["JPG, PNG, WEBP or PDF · up to 10 MB","JPG, PNG, WEBP oder PDF · bis zu 10 MB"],
+    "Fajl je spreman. Pregledaj dokaz.":["Your file is ready. Review the evidence.","Deine Datei ist bereit. Prüfe den Nachweis."],
+    "Format fajla nije podržan. Koristi JPG, PNG, WEBP ili PDF.":["Unsupported file format. Use JPG, PNG, WEBP or PDF.","Nicht unterstütztes Dateiformat. Verwende JPG, PNG, WEBP oder PDF."],
+    "Odabrani fajl je prazan. Izaberi drugi dokaz.":["The selected file is empty. Choose another file.","Die ausgewählte Datei ist leer. Wähle einen anderen Nachweis."],
+    "Fajl je prevelik. Maksimalna veličina je 10 MB.":["The file is too large. The maximum size is 10 MB.","Die Datei ist zu groß. Die maximale Größe beträgt 10 MB."],
+    "Pregled PDF dokumenta":["PDF document preview","PDF-Dokumentvorschau"],
+    "Pregled odabranog dokaza aktivnosti":["Preview of the selected activity evidence","Vorschau des ausgewählten Aktivitätsnachweises"],
+    "Slika":["Image","Bild"],
+    "PDF dokument":["PDF document","PDF-Dokument"],
+    "Pregled slike nije dostupan. Otvori originalni fajl i provjeri podatke.":["Image preview is unavailable. Open the original file and check the details.","Die Bildvorschau ist nicht verfügbar. Öffne die Originaldatei und prüfe die Angaben."],
+    "Sve tri stavke su potvrđene. Dokaz je spreman za slanje.":["All three items are confirmed. The evidence is ready to submit.","Alle drei Punkte sind bestätigt. Der Nachweis kann eingereicht werden."],
+    "Pregled završen":["Review complete","Prüfung abgeschlossen"],
+    "Odaberi ispravan fajl da bi nastavili pregled.":["Choose a valid file to continue the review.","Wähle eine gültige Datei, um die Prüfung fortzusetzen."],
+    "Odaberi ispravan dokaz u JPG, PNG, WEBP ili PDF formatu do 10 MB.":["Choose valid evidence in JPG, PNG, WEBP or PDF format, up to 10 MB.","Wähle einen gültigen Nachweis im Format JPG, PNG, WEBP oder PDF mit maximal 10 MB."],
+    "Prije slanja potvrdi da se datum, vrsta aktivnosti i udaljenost jasno vide na dokazu.":["Before submitting, confirm that the date, activity type and distance are clearly visible in the evidence.","Bestätige vor dem Absenden, dass Datum, Aktivitätsart und Distanz im Nachweis klar zu erkennen sind."]
+  });
   const root = document.documentElement;
   window.raceTranslate = (source) => {
     const entry = translations[source];
