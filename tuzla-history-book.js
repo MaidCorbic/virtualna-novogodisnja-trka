@@ -19,6 +19,16 @@
 
   if (![cover, coverButton, book, pages, leftPage, rightPage, previousButton, nextButton, closeButton, soundButton, pageIndicator, swipeHint].every(Boolean)) return;
 
+  const coverImage = cover.querySelector("img");
+  if (coverImage) {
+    coverImage.addEventListener("error", () => {
+      if (coverImage.dataset.bookFallbackAttempted === "true") return;
+      coverImage.dataset.bookFallbackAttempted = "true";
+      coverImage.src = "https://tztz.ba/ba/wp-content/uploads/2018/07/Historija-Tuzle-Foto.jpg";
+      coverImage.alt = "Arhivski prikaz starog gradskog jezgra Tuzle";
+    });
+  }
+
   const tx = (value) => window.raceTranslate ? window.raceTranslate(value) : value;
   const pageData = [
     {
@@ -291,7 +301,6 @@
   })[character]);
 
   const pageMarkup = (item, pageIndex) => {
-    const pageLabel = String(pageIndex + 1).padStart(2, "0") + " / " + String(pageData.length).padStart(2, "0");
     const paragraphs = item.paragraphs.map((paragraph) => "<p>" + escapeHtml(tx(paragraph)) + "</p>").join("");
     const quote = item.quote ? '<p class="history-book-quote">“' + escapeHtml(tx(item.quote)) + "”</p>" : "";
     const fact = item.fact ? '<div class="history-book-fact"><strong>' + escapeHtml(tx(item.fact.number)) + '</strong><span>' + escapeHtml(tx(item.fact.label)) + "</span></div>" : "";
