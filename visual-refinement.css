@@ -2202,3 +2202,79 @@ html body #glavni-sadrzaj #prijava .registration-cta-link:focus-visible {
     min-height: 56px !important;
   }
 }
+
+
+/* Registration CTA: tighten the layout after removing price and benefit chips. */
+html body #glavni-sadrzaj #prijava .registration-cta-copy {
+  justify-content: flex-start !important;
+  gap: 0 !important;
+}
+html body #glavni-sadrzaj #prijava .registration-cta-topline {
+  margin-bottom: clamp(14px, 2.2vw, 22px) !important;
+}
+html body #glavni-sadrzaj #prijava .registration-cta-copy h2 {
+  margin-top: 0 !important;
+}
+html body #glavni-sadrzaj #prijava .registration-cta-copy > p:not(.registration-cta-recognition) {
+  margin-bottom: 16px !important;
+}
+
+/* High-contrast teal CTA buttons, readable on desktop and touch screens. */
+html body #glavni-sadrzaj #prijava .registration-cta-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  min-height: 52px !important;
+  padding: 14px 22px !important;
+  border: 1px solid #a7d5cc !important;
+  border-radius: 13px !important;
+  background: #a9ded3 !important;
+  color: #123d42 !important;
+  -webkit-text-fill-color: #123d42 !important;
+  font-weight: 850 !important;
+  box-shadow: 0 8px 20px rgba(0,0,0,.18) !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  touch-action: manipulation;
+}
+html body #glavni-sadrzaj #prijava .registration-cta-link:hover {
+  background: #c0eee3 !important;
+}
+html body #glavni-sadrzaj #prijava .registration-cta-link > span {
+  color: #123d42 !important;
+  -webkit-text-fill-color: #123d42 !important;
+}
+html body #glavni-sadrzaj #organizator .organizer-contact-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 50px !important;
+  padding: 13px 21px !important;
+  border: 1px solid #addbd0 !important;
+  border-radius: 12px !important;
+  background: #bce9de !important;
+  color: #153f44 !important;
+  -webkit-text-fill-color: #153f44 !important;
+  font-weight: 850 !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  box-shadow: 0 7px 19px rgba(0,0,0,.18) !important;
+  touch-action: manipulation;
+}
+html body #glavni-sadrzaj #organizator .organizer-contact-link:hover {
+  background: #d0f3e9 !important;
+}
+html body #glavni-sadrzaj #kontakt {
+  scroll-margin-top: 95px !important;
+}
+html {
+  scroll-behavior: smooth;
+}
+@media (max-width: 760px) {
+  html body #glavni-sadrzaj #prijava .registration-cta-link,
+  html body #glavni-sadrzaj #organizator .organizer-contact-link {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
