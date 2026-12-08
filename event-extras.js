@@ -22,7 +22,7 @@ const copy = {
     provisional: "Privremeni poredak",
     final: "Konačni poredak",
     footnote: "Ime i naziv kluba prikazuju se prema postojećoj saglasnosti za javni prikaz imena; bez saglasnosti koristi se oznaka učesnika, bez naziva kluba. Svi odobreni učesnici ulaze u poredak s 0 km i 0 aktivnosti.",
-    rank: "#", code: "Učesnik", country: "Odobrene aktivnosti", age: "Odobreni km", km: "Kilometri", sortBy: "Poredaj po", sortKm: "Kilometrima", sortActivities: "Broju aktivnosti", clubsTitle: "Najbrojniji klubovi · TOP 5", clubMembers: "odobrenih učesnika", clubKm: "odobrenih km", clubsEmpty: "Klubovi će se prikazati nakon odobrenja prijava."
+    rank: "#", code: "Učesnik", country: "Odobrene aktivnosti", age: "Odobreni km", km: "Kilometri", sortBy: "Poredaj po", sortKm: "Kilometrima", sortActivities: "Broju aktivnosti", clubsTitle: "Najbrojniji klubovi · TOP 5", clubMembers: "učesnika", clubKm: "odobreni kilometri", clubsEmpty: "Klubovi će se prikazati nakon odobrenja prijava."
   },
   en: {
     totals: "Live totals from approved registrations and verified activities.",
@@ -34,7 +34,7 @@ const copy = {
     provisional: "Provisional ranking",
     final: "Final ranking",
     footnote: "Names and club names are shown according to the existing public-name consent; otherwise, a participant label is used without a club name. Every approved participant enters the ranking with 0 km and 0 activities.",
-    rank: "#", code: "Participant", country: "Approved activities", age: "Approved km", km: "Kilometres", sortBy: "Rank by", sortKm: "Kilometres", sortActivities: "Activities", clubsTitle: "Largest clubs · TOP 5", clubMembers: "approved participants", clubKm: "approved km", clubsEmpty: "Clubs will appear after registrations are approved."
+    rank: "#", code: "Participant", country: "Approved activities", age: "Approved km", km: "Kilometres", sortBy: "Rank by", sortKm: "Kilometres", sortActivities: "Activities", clubsTitle: "Largest clubs · TOP 5", clubMembers: "participants", clubKm: "approved kilometres", clubsEmpty: "Clubs will appear after registrations are approved."
   },
   de: {
     totals: "Live-Summen aus bestätigten Anmeldungen und Aktivitäten.",
@@ -46,7 +46,7 @@ const copy = {
     provisional: "Vorläufige Rangliste",
     final: "Endgültige Rangliste",
     footnote: "Namen und Vereinsnamen werden gemäß der bestehenden Zustimmung zur öffentlichen Namensanzeige dargestellt; andernfalls wird eine Teilnehmenden-Kennung ohne Vereinsnamen verwendet. Alle bestätigten Teilnehmenden erscheinen mit 0 km und 0 Aktivitäten.",
-    rank: "#", code: "Teilnehmende", country: "Bestätigte Aktivitäten", age: "Bestätigte km", km: "Kilometer", sortBy: "Sortieren nach", sortKm: "Kilometern", sortActivities: "Aktivitäten", clubsTitle: "Größte Vereine · TOP 5", clubMembers: "bestätigte Teilnehmende", clubKm: "bestätigte km", clubsEmpty: "Vereine erscheinen nach der Bestätigung der Anmeldungen."
+    rank: "#", code: "Teilnehmende", country: "Bestätigte Aktivitäten", age: "Bestätigte km", km: "Kilometer", sortBy: "Sortieren nach", sortKm: "Kilometern", sortActivities: "Aktivitäten", clubsTitle: "Größte Vereine · TOP 5", clubMembers: "Teilnehmende", clubKm: "bestätigte Kilometer", clubsEmpty: "Vereine erscheinen nach der Bestätigung der Anmeldungen."
   }
 };
 
@@ -176,7 +176,7 @@ async function loadPublicClubRanking() {
       stats.className = "public-club-ranking-stats";
       const members = new Intl.NumberFormat(document.documentElement.lang || "bs").format(Number(club.participant_count || 0));
       const kilometres = new Intl.NumberFormat(document.documentElement.lang || "bs", { maximumFractionDigits: 2 }).format(Number(club.approved_km || 0));
-      stats.textContent = members + " " + labels.clubMembers + " · " + kilometres + " " + labels.clubKm;
+      stats.textContent = labels.clubMembers + ": " + members + " · " + labels.clubKm + ": " + kilometres + " km";
       item.append(rank, name, stats);
       clubRankingHost.append(item);
     });
