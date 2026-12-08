@@ -51,8 +51,8 @@
   <noscript><link rel="stylesheet" href="./public-notice.css?v=20261204-16"></noscript>
   <link rel="preload" as="style" href="./community-achievements.css?v=20261204-16" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./community-achievements.css?v=20261204-16"></noscript>
-  <link rel="preload" as="style" href="./public-community.css?v=20261205-04" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="./public-community.css?v=20261205-04"></noscript>
+  <link rel="preload" as="style" href="./public-community.css?v=20261208-01" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="./public-community.css?v=20261208-01"></noscript>
   <link rel="preload" as="style" href="./accessibility.css?v=20261207-03" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./accessibility.css?v=20261207-03"></noscript>
   
@@ -957,7 +957,16 @@
               <tbody data-leaderboard-body><tr><td colspan="5">Poredak još nije dostupan.</td></tr></tbody>
             </table>
           </div>
-          
+          <section class="public-club-ranking" aria-labelledby="public-club-ranking-title">
+            <div class="public-club-ranking-heading">
+              <span class="section-kicker">KLUBSKA STATISTIKA</span>
+              <h4 id="public-club-ranking-title" data-club-ranking-title>Najbrojniji klubovi · TOP 5</h4>
+              <p>Rangirano prema broju odobrenih prijava. Prikazan je i zbir kilometara iz odobrenih aktivnosti.</p>
+            </div>
+            <ol class="public-club-ranking-list" data-public-club-ranking-list aria-live="polite">
+              <li class="public-club-ranking-empty">Učitavanje klubova…</li>
+            </ol>
+          </section>
         </section>
 
         <section class="activity-feed-section" id="activity-feed" data-state="loading" aria-labelledby="activity-feed-title">
@@ -1002,14 +1011,6 @@
     <h3>Zid finishera</h3>
     <p>Prikazuju se samo učesnici kojima je organizator izdao i nije opozvao priznanje. Ime je javno samo uz saglasnost.</p>
     <div class="finisher-wall-grid" id="finisher-wall" aria-live="polite"><p class="community-empty">Učitavanje potvrđenih finishera…</p></div>
-  </article>
-  <article class="public-community-card" id="final-event-report" hidden>
-    <div class="section-kicker">ZVANIČNI REZULTATI</div>
-    <h3>Završni izvještaj događaja</h3>
-    <p>Objavljuje se nakon završetka produženog perioda i koristi samo odobrene, zbirne podatke.</p>
-    <div class="final-report-metrics" id="final-report-summary"></div>
-    <button class="button button-primary" id="download-final-report" type="button">Preuzmi završni izvještaj (CSV)</button>
-    <p id="final-report-status" role="status" aria-live="polite"></p>
   </article>
 </section>
 
@@ -1489,7 +1490,7 @@
       { selector: "#registracijski-obrazac", sources: ["./registration.js?v=20261205-07", "./participant-achievements.js?v=20261203-03"] },
       { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261205-07"] },
       { selector: "#dostava-aktivnosti", sources: ["./activity-submit.js?v=20261207-42"] },
-      { selector: "#rezultati", sources: ["./event-extras.js?v=20261208-08"] },
+      { selector: "#rezultati", sources: ["./event-extras.js?v=20261208-09"] },
       { selector: "#activity-feed", sources: ["./activity-feed.js?v=20261205-01"] },
       { selector: "[data-community-goal]", sources: ["./community-goal.js?v=20261203-04"] },
       { selector: "#volonteri", sources: ["./community-features.js?v=20261203-03"] },
