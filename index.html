@@ -83,7 +83,7 @@
   <link rel="stylesheet" href="./participant-progress-fixes.css?v=20261208-03">
   <link rel="stylesheet" href="./activity-proof-examples.css?v=20261208-01">
   <link rel="stylesheet" href="./activity-review-flow.css?v=20261208-05">
-  <link rel="stylesheet" href="./activity-section-polish.css?v=20261208-04">
+  <link rel="stylesheet" href="./activity-section-polish.css?v=20261208-05">
   <link rel="stylesheet" href="./tuzla-reading-book.css?v=20261208-06">
   <link rel="stylesheet" href="./faq-readability.css?v=20261208-01">
   
@@ -1271,7 +1271,76 @@
                 <label class="registration-field"><span>DATUM AKTIVNOSTI *</span><input name="activity_date" type="date" min="2026-12-15" max="2027-01-15" required></label>
               </div>
               <label class="registration-field"><span>NAČIN PRIJAVE *</span><select name="submission_method" required><option value="evidence">Uz dokaz aktivnosti (preporučeno)</option><option value="manual">Ručni unos bez prilaganja dokaza</option></select><small class="activity-distance-help">Odaberi slanje dokaza ili ručni unos. Ručni unos se posebno provjerava prije priznavanja kilometara.</small></label>
-              <label class="registration-field" id="activity-proof-field"><span>DOKAZ AKTIVNOSTI * (JPG, PNG, WEBP ILI PDF · MAX 10 MB)</span><input name="proof" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required><small class="activity-distance-help">Možeš priložiti snimak ekrana iz aplikacije ili uređaja koji prati tvoju aktivnost. Ako koristiš Stravu ili drugu aplikaciju, možeš priložiti snimak ekrana aktivnosti.</small></label>
+              <div class="activity-evidence-upload" id="activity-proof-field">
+                <label class="registration-field"><span>DOKAZ AKTIVNOSTI * (JPG, PNG, WEBP ILI PDF · MAX 10 MB)</span><input name="proof" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required aria-describedby="activity-proof-help activity-evidence-review-note"><small class="activity-distance-help" id="activity-proof-help">Možeš priložiti snimak ekrana iz aplikacije ili uređaja koji prati tvoju aktivnost. Ako koristiš Stravu ili drugu aplikaciju, možeš priložiti snimak ekrana aktivnosti.</small></label>
+                <section class="activity-evidence-review" id="activity-evidence-review" data-state="empty" aria-labelledby="activity-evidence-review-title" aria-describedby="activity-evidence-review-note" hidden>
+                  <header class="activity-evidence-review__header">
+                    <div class="activity-evidence-review__heading">
+                      <span class="activity-evidence-review__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false"><path d="M7 3.75h7l4.25 4.3v11.2A1.75 1.75 0 0 1 16.5 21h-9A1.75 1.75 0 0 1 5.75 19.25v-13.75A1.75 1.75 0 0 1 7.5 3.75Z"/><path d="M14 4v4.5h4.5M8.5 13h7M8.5 16.5h7"/></svg>
+                      </span>
+                      <div>
+                        <span class="activity-evidence-review__kicker">PROVJERA DOKAZA</span>
+                        <h3 id="activity-evidence-review-title">Pregled prije slanja</h3>
+                        <p>Pregledaj originalni fajl i potvrdi da su ključni podaci čitljivi.</p>
+                      </div>
+                    </div>
+                    <span class="activity-evidence-review__status" id="activity-evidence-review-status" data-state="empty">Čeka se fajl</span>
+                  </header>
+                  <div class="activity-evidence-review__layout">
+                    <div class="activity-evidence-preview" id="activity-evidence-preview">
+                      <div class="activity-evidence-preview__placeholder" id="activity-evidence-preview-placeholder">
+                        <span class="activity-evidence-preview__placeholder-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" focusable="false"><path d="M7 3.75h7l4.25 4.3v11.2A1.75 1.75 0 0 1 16.5 21h-9A1.75 1.75 0 0 1 5.75 19.25v-13.75A1.75 1.75 0 0 1 7.5 3.75Z"/><path d="M14 4v4.5h4.5M8.5 13h7M8.5 16.5h4"/></svg>
+                        </span>
+                        <strong>Pregled dokaza će se prikazati ovdje</strong>
+                        <span>Slika ili PDF ostaju na tvom uređaju tokom pregleda.</span>
+                      </div>
+                      <div class="activity-evidence-preview__content" id="activity-evidence-preview-content" hidden></div>
+                    </div>
+                    <div class="activity-evidence-review__details">
+                      <div class="activity-evidence-file">
+                        <span class="activity-evidence-file__eyebrow">ODABRANI FAJL</span>
+                        <strong id="activity-evidence-file-name">Nije odabran fajl</strong>
+                        <span id="activity-evidence-file-meta">JPG, PNG, WEBP ili PDF · do 10 MB</span>
+                        <div class="activity-evidence-file__actions">
+                          <a class="activity-evidence-open" id="activity-evidence-open" href="#" target="_blank" rel="noopener noreferrer" hidden>Otvori originalni fajl</a>
+                          <button class="activity-evidence-remove" id="activity-evidence-remove" type="button" hidden>Ukloni fajl</button>
+                        </div>
+                      </div>
+                      <div class="activity-evidence-checklist">
+                        <div class="activity-evidence-checklist__heading">
+                          <div>
+                            <span class="activity-evidence-file__eyebrow">BRZA KONTROLNA LISTA</span>
+                            <strong>Provjeri tri ključna podatka</strong>
+                          </div>
+                          <span class="activity-evidence-checklist__count" id="activity-evidence-review-count">0/3</span>
+                        </div>
+                        <div class="activity-evidence-checklist__items">
+                          <label class="activity-evidence-check">
+                            <input id="activity-evidence-check-date" type="checkbox" disabled>
+                            <span><strong>Datum aktivnosti</strong><small>Datum se jasno vidi na dokazu.</small></span>
+                          </label>
+                          <label class="activity-evidence-check">
+                            <input id="activity-evidence-check-type" type="checkbox" disabled>
+                            <span><strong>Vrsta aktivnosti</strong><small>Jasno je prikazano šta si radio/la.</small></span>
+                          </label>
+                          <label class="activity-evidence-check">
+                            <input id="activity-evidence-check-distance" type="checkbox" disabled>
+                            <span><strong>Udaljenost</strong><small>Pređeni kilometri su čitljivi.</small></span>
+                          </label>
+                        </div>
+                        <div class="activity-evidence-progress" aria-hidden="true"><span id="activity-evidence-review-progress"></span></div>
+                        <p class="activity-evidence-checklist__note" id="activity-evidence-review-progress-text">Potvrdi svaku stavku tek nakon što je provjeriš na originalnom dokazu.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="activity-evidence-review__privacy" id="activity-evidence-review-note">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10V7a5 5 0 0 1 10 0v3M5.5 10h13v10h-13z"/><path d="M12 14v2"/></svg>
+                    Pregled se odvija lokalno u pregledniku. Fajl se ne šalje organizatoru dok ne pošalješ obrazac.
+                  </p>
+                </section>
+              </div>
               <label class="registration-field" id="activity-participant-photo-field"><span>TVOJA FOTOGRAFIJA (OPCIONALNO · JPG, PNG ILI WEBP · MAX 5 MB)</span><input name="participant_photo" type="file" accept="image/jpeg,image/png,image/webp"><small class="activity-distance-help">Ako želiš, uz rezultat možeš poslati i svoju fotografiju. Ovo polje nije obavezno i fotografija nije uslov za učešće niti dokaz aktivnosti.</small></label>
               <label class="registration-field"><span id="activity-note-label">NAPOMENA (OPCIONALNO)</span><textarea name="participant_note" rows="3" maxlength="500" placeholder="Kratka napomena za organizatora"></textarea><small class="activity-distance-help" id="activity-manual-note-help" hidden>Za ručni unos obavezno opiši aktivnost i okolnosti (najmanje 10 znakova). Unos čeka posebnu provjeru organizatora.</small></label>
               <label class="registration-check"><input name="activity_declaration" type="checkbox" required><span>Potvrđujem da su uneseni podaci tačni i da imam pravo prijaviti ovu aktivnost. *</span></label>
@@ -1677,7 +1746,7 @@
   <script src="./mobile-header.js?v=20261205-05" defer></script>
   <script type="module" src="./script.js?v=20261207-05"></script>
   <script src="./site-meta.js?v=20261205-06" defer></script>
-  <script src="./i18n.js?v=20261208-11" defer></script>
+  <script src="./i18n.js?v=20261208-12" defer></script>
   <script src="./tuzla-history-book.js?v=20261208-06" defer></script>
   <script src="./hero-typewriter.js?v=20261208-01" defer></script>
   <script src="./new-year-progress.js?v=20261129-03" defer></script>
@@ -1703,7 +1772,7 @@
       { selector: "#public-event-notice", idle: true, sources: ["./public-notice.js?v=20261203-03"] },
       { selector: "#registracijski-obrazac", sources: ["./registration.js?v=20261205-07", "./participant-achievements.js?v=20261203-03"] },
       { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261205-07"] },
-      { selector: "#dostava-aktivnosti", sources: ["./activity-submit.js?v=20261207-42"] },
+      { selector: "#dostava-aktivnosti", sources: ["./activity-submit.js?v=20261208-01"] },
       { selector: "#rezultati", sources: ["./event-extras.js?v=20261208-11"] },
       { selector: "#activity-feed", sources: ["./activity-feed.js?v=20261205-01"] },
       { selector: "[data-community-goal]", sources: ["./community-goal.js?v=20261203-04"] },
