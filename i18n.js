@@ -740,7 +740,9 @@
     "Udaljenost nije čitljiva.":["The distance is not readable.","Die Distanz ist nicht lesbar."],
     "Nije navedeno o kojoj se aktivnosti radi.":["The activity type is not identified.","Die Aktivitätsart ist nicht angegeben."],
     "Važno:":["Important:","Wichtig:"],
-    "Ovi prikazi su ilustracije, ne stvarni rezultati. Pošalji originalni snimak ekrana iz aplikacije ili uređaja. Nemoj mijenjati podatke niti izrezivati dio koji prikazuje datum, vrstu aktivnosti ili udaljenost.":["These are illustrations, not real results. Submit the original screenshot from your app or device. Do not alter the data or crop out the date, activity type or distance.","Diese Darstellungen sind Illustrationen und keine echten Ergebnisse. Reiche den Original-Screenshot aus deiner App oder deinem Gerät ein. Verändere keine Angaben und schneide weder Datum noch Aktivitätsart oder Distanz aus dem Bild."]
+    "Ovi prikazi su ilustracije, ne stvarni rezultati. Pošalji originalni snimak ekrana iz aplikacije ili uređaja. Nemoj mijenjati podatke niti izrezivati dio koji prikazuje datum, vrstu aktivnosti ili udaljenost.":["These are illustrations, not real results. Submit the original screenshot from your app or device. Do not alter the data or crop out the date, activity type or distance.","Diese Darstellungen sind Illustrationen und keine echten Ergebnisse. Reiche den Original-Screenshot aus deiner App oder deinem Gerät ein. Verändere keine Angaben und schneide weder Datum noch Aktivitätsart oder Distanz aus dem Bild."],
+    "DATUM":["DATE","DATUM"],
+    "DEC":["DEC","DEZ"]
 });
   const root = document.documentElement;
   window.raceTranslate = (source) => {
