@@ -742,7 +742,20 @@
     "Važno:":["Important:","Wichtig:"],
     "Ovi prikazi su ilustracije, ne stvarni rezultati. Pošalji originalni snimak ekrana iz aplikacije ili uređaja. Nemoj mijenjati podatke niti izrezivati dio koji prikazuje datum, vrstu aktivnosti ili udaljenost.":["These are illustrations, not real results. Submit the original screenshot from your app or device. Do not alter the data or crop out the date, activity type or distance.","Diese Darstellungen sind Illustrationen und keine echten Ergebnisse. Reiche den Original-Screenshot aus deiner App oder deinem Gerät ein. Verändere keine Angaben und schneide weder Datum noch Aktivitätsart oder Distanz aus dem Bild."],
     "DATUM":["DATE","DATUM"],
-    "DEC":["DEC","DEZ"]
+    "DEC":["DEC","DEZ"],
+    "NAKON SLANJA AKTIVNOSTI":["AFTER YOU SUBMIT AN ACTIVITY","NACH DEM EINREICHEN EINER AKTIVITÄT"],
+    "Od prijave do digitalnog priznanja":["From submission to digital recognition","Von der Einreichung zur digitalen Auszeichnung"],
+    "Četiri jasna koraka: od slanja aktivnosti, preko pregleda organizatora, do priznatih kilometara i medalje.":["Four clear steps: submit your activity, let the organiser review it, collect approved kilometres and receive your award.","Vier klare Schritte: Aktivität einreichen, vom Veranstalter prüfen lassen, bestätigte Kilometer sammeln und die Auszeichnung erhalten."],
+    "Tok obrade aktivnosti":["Activity review process","Ablauf der Aktivitätsprüfung"],
+    "Dokaz se pregleda":["Your evidence is reviewed","Dein Nachweis wird geprüft"],
+    "Organizator provjerava podatke, dokaz i rok koji važi za tvoju prijavu. Ručni unos se posebno razmatra.":["The organiser checks the details, evidence and deadline that applies to your registration. Manual entries are reviewed separately.","Der Veranstalter prüft die Angaben, den Nachweis und die für deine Anmeldung geltende Frist. Manuelle Einträge werden gesondert geprüft."],
+    "Pratiš odluku":["Check the decision","Prüfe die Entscheidung"],
+    "U svom trkačkom napretku vidiš je li aktivnost na čekanju, odobrena ili odbijena.":["In your race progress area, you can see whether the activity is pending, approved or rejected.","In deinem Lauf-Fortschritt siehst du, ob die Aktivität ausstehend, bestätigt oder abgelehnt ist."],
+    "Provjeri status":["Check status","Status prüfen"],
+    "Ostvariš najmanje 4 km":["Reach at least 4 km","Erreiche mindestens 4 km"],
+    "Sabiraju se odobrene udaljenosti u roku koji važi za tvoj datum prijave. Nakon ispunjenja uslova dobijaš medalju i diplomu.":["Approved distances are added together within the deadline for your registration date. Once you meet the requirement, you receive a medal and certificate.","Bestätigte Distanzen werden innerhalb der für dein Anmeldedatum geltenden Frist addiert. Sobald du die Voraussetzung erfüllst, erhältst du eine Medaille und eine Urkunde."],
+    "Pogledaj priznanja":["View awards","Auszeichnungen ansehen"],
+    "Samo odobrene aktivnosti ulaze u kilometražu. Slanje aktivnosti ne znači da su kilometri već priznati.":["Only approved activities count towards your distance. Submitting an activity does not mean its kilometres have already been approved.","Nur bestätigte Aktivitäten zählen für deine Gesamtdistanz. Das Einreichen einer Aktivität bedeutet nicht, dass die Kilometer bereits anerkannt sind."]
 });
   const root = document.documentElement;
   window.raceTranslate = (source) => {
