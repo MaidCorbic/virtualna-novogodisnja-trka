@@ -3123,3 +3123,42 @@ html body #glavni-sadrzaj #rokovi .date-row.date-registration p {
   margin: 10px auto 0 !important;
   text-align: center !important;
 }
+
+
+/* Mobile correction: lock the first registration card content to the same centred column as every other timeline card. */
+@media (max-width: 760px) {
+  html body #glavni-sadrzaj #rokovi .date-row.date-registration {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    text-align: center !important;
+  }
+  html body #glavni-sadrzaj #rokovi .date-row.date-registration > div:last-child {
+    display: flex !important;
+    flex: 0 0 100% !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+  }
+  html body #glavni-sadrzaj #rokovi .date-row.date-registration .date-type,
+  html body #glavni-sadrzaj #rokovi .date-row.date-registration h3,
+  html body #glavni-sadrzaj #rokovi .date-row.date-registration p {
+    display: block !important;
+    align-self: center !important;
+    width: 100% !important;
+    max-width: 48ch !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+  }
+}
