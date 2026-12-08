@@ -991,6 +991,7 @@
     "PDF dokument":["PDF document","PDF-Dokument"],
     "Pregled slike nije dostupan. Otvori originalni fajl i provjeri podatke.":["Image preview is unavailable. Open the original file and check the details.","Die Bildvorschau ist nicht verfügbar. Öffne die Originaldatei und prüfe die Angaben."],
     "Sve tri stavke su potvrđene. Dokaz je spreman za slanje.":["All three items are confirmed. The evidence is ready to submit.","Alle drei Punkte sind bestätigt. Der Nachweis kann eingereicht werden."],
+    "Pregled završen":["Review complete","Prüfung abgeschlossen"],
     "Odaberi ispravan fajl da bi nastavili pregled.":["Choose a valid file to continue the review.","Wähle eine gültige Datei, um die Prüfung fortzusetzen."],
     "Odaberi ispravan dokaz u JPG, PNG, WEBP ili PDF formatu do 10 MB.":["Choose valid evidence in JPG, PNG, WEBP or PDF format, up to 10 MB.","Wähle einen gültigen Nachweis im Format JPG, PNG, WEBP oder PDF mit maximal 10 MB."],
     "Prije slanja potvrdi da se datum, vrsta aktivnosti i udaljenost jasno vide na dokazu.":["Before submitting, confirm that the date, activity type and distance are clearly visible in the evidence.","Bestätige vor dem Absenden, dass Datum, Aktivitätsart und Distanz im Nachweis klar zu erkennen sind."]
