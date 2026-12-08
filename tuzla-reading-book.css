@@ -1010,3 +1010,5 @@ html[data-palette="dark"] .tuzla-history-book-note{color:#b8c8d4!important}
 
 .tuzla-postcard-source-links{display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;gap:5px 12px!important;min-width:0!important}
 @media(max-width:760px){.tuzla-postcard-source-links{gap:4px 9px!important}}
+
+.tuzla-postcard-photo-fallback{position:absolute!important;inset:0!important;z-index:0!important;display:grid!important;place-items:center!important;padding:22px!important;background:radial-gradient(circle at 50% 40%,rgba(210,184,133,.3),transparent 55%),linear-gradient(145deg,#20394b,#101f2c)!important;color:#f6ead1!important;font-family:Georgia,"Times New Roman",serif!important;font-size:15px!important;font-style:italic!important;text-align:center!important}
