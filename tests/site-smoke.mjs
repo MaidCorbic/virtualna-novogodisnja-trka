@@ -813,6 +813,10 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.activityIcons, 0, `${label}: activity cards remain icon-free`);
   assert.equal(metrics.faqTopics, 4, `${label}: FAQ is organized into four topic groups`);
   assert.equal(metrics.faqQuestions, 21, `${label}: all twenty-one FAQ answers remain present`);
+  assert.equal(metrics.activityReviewStepCount, 4, `${label}: activity review process has four clear steps`);
+  assert.equal(metrics.activityReviewColumns, windowWidthForLabel(label) > 1100 ? 4 : windowWidthForLabel(label) > 760 ? 2 : 1, `${label}: activity review guide uses the planned desktop, tablet and mobile grids`);
+  assert.equal(metrics.activityReviewFlowFits, true, `${label}: activity review cards fit without horizontal overflow`);
+  assert.equal(metrics.activityReviewLinks, true, `${label}: activity review links lead to participant status and awards`);
   assert.ok(metrics.faqAnswerFontSize >= (windowWidthForLabel(label) <= 760 ? 14 : 15), `${label}: FAQ answer text remains readable at the intended size`);
   assert.ok(metrics.faqBoldSubparts >= 20, `${label}: FAQ answer key points are emphasized`);
   assert.equal(metrics.headerSocialLinks.length, 2, `${label}: Facebook and Instagram links are present in the mobile header`);
@@ -833,10 +837,6 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.activityProofExampleColumns, windowWidthForLabel(label) <= 760 ? 1 : 2, `${label}: activity proof examples use the responsive grid`);
   assert.equal(metrics.activityProofExamplesFit, true, `${label}: activity proof examples fit their container without horizontal overflow`);
   assert.equal(metrics.activityProofExamplesLabelled, true, `${label}: evidence examples are clearly explained as examples, with original proof required`);
-  assert.equal(metrics.activityReviewStepCount, 4, `${label}: activity review process has four clear steps`);
-  assert.equal(metrics.activityReviewColumns, windowWidthForLabel(label) > 1100 ? 4 : windowWidthForLabel(label) > 760 ? 2 : 1, `${label}: activity review guide uses the planned desktop, tablet and mobile grids`);
-  assert.equal(metrics.activityReviewFlowFits, true, `${label}: activity review cards fit without horizontal overflow`);
-  assert.equal(metrics.activityReviewLinks, true, `${label}: activity review links lead to participant status and awards`);
   assert.ok(metrics.privacyBodyFontSize >= (windowWidthForLabel(label) <= 760 ? 14 : 14.5), `${label}: privacy text is readable`);
   assert.equal(metrics.faqTopicColumns, windowWidthForLabel(label) <= 760 ? 1 : 2, `${label}: FAQ topic grid uses the correct responsive layout`);
   assert.equal(metrics.faqTopicsFit, true, `${label}: FAQ topic panels stay within the viewport`);
