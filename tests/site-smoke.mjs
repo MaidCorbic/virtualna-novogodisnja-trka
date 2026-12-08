@@ -730,6 +730,10 @@ async function inspect(label, contextOptions) {
     activityProofExampleColumns: (() => { const grid=document.querySelector("#dostava-aktivnosti .activity-proof-example-grid"); return grid?getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length:0; })(),
     activityProofExamplesFit: (() => { const root=document.querySelector("#dostava-aktivnosti .activity-proof-examples"); const cards=[...document.querySelectorAll("#dostava-aktivnosti .activity-proof-example")]; if(!root||cards.length!==2)return false; const rr=root.getBoundingClientRect(); return rr.width>0&&rr.left>=-1&&rr.right<=window.innerWidth+1&&cards.every(card=>{const r=card.getBoundingClientRect();return r.width>0&&r.left>=rr.left-1&&r.right<=rr.right+1&&card.scrollWidth<=card.clientWidth+2;}); })(),
     activityProofExamplesLabelled: (() => { const good=document.querySelector("#activity-proof-valid-title"),bad=document.querySelector("#activity-proof-invalid-title"),note=document.querySelector("#dostava-aktivnosti .activity-proof-example-note"); return !!good&&!!bad&&!!note&&/prihvatljiv/i.test(good.textContent)&&/nije dovoljan/i.test(bad.textContent)&&/originalni snimak/i.test(note.textContent); })(),
+    activityReviewStepCount: document.querySelectorAll("#dostava-aktivnosti .activity-review-flow .activity-review-steps > article").length,
+    activityReviewColumns: (() => { const grid=document.querySelector("#dostava-aktivnosti .activity-review-flow .activity-review-steps"); return grid?getComputedStyle(grid).gridTemplateColumns.split(/\\s+/).length:0; })(),
+    activityReviewFlowFits: (() => { const section=document.querySelector("#dostava-aktivnosti .activity-review-flow"),grid=section?.querySelector(".activity-review-steps"),cards=[...(grid?.querySelectorAll(":scope > article")||[])]; if(!section||!grid||cards.length!==4)return false; const s=section.getBoundingClientRect(); return s.width>0&&s.left>=-1&&s.right<=window.innerWidth+1&&cards.every(card=>{const r=card.getBoundingClientRect();return r.width>0&&r.left>=s.left-1&&r.right<=s.right+1&&card.scrollWidth<=card.clientWidth+2;}); })(),
+    activityReviewLinks: (() => { const status=document.querySelector(".activity-review-flow a[href='#provjera-statusa']"),awards=document.querySelector(".activity-review-flow a[href='#nagrade']"); return !!status&&!!awards; })(),
     activityContentSafe: (() => {
       const cards = [...document.querySelectorAll("#aktivnosti .activity-tile-premium")];
       return cards.length === 9 && cards.every(card => {
@@ -829,6 +833,10 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.activityProofExampleColumns, windowWidthForLabel(label) <= 760 ? 1 : 2, `${label}: activity proof examples use the responsive grid`);
   assert.equal(metrics.activityProofExamplesFit, true, `${label}: activity proof examples fit their container without horizontal overflow`);
   assert.equal(metrics.activityProofExamplesLabelled, true, `${label}: evidence examples are clearly explained as examples, with original proof required`);
+  assert.equal(metrics.activityReviewStepCount, 4, `${label}: activity review process has four clear steps`);
+  assert.equal(metrics.activityReviewColumns, windowWidthForLabel(label) > 1100 ? 4 : windowWidthForLabel(label) > 760 ? 2 : 1, `${label}: activity review guide uses the planned desktop, tablet and mobile grids`);
+  assert.equal(metrics.activityReviewFlowFits, true, `${label}: activity review cards fit without horizontal overflow`);
+  assert.equal(metrics.activityReviewLinks, true, `${label}: activity review links lead to participant status and awards`);
   assert.ok(metrics.privacyBodyFontSize >= (windowWidthForLabel(label) <= 760 ? 14 : 14.5), `${label}: privacy text is readable`);
   assert.equal(metrics.faqTopicColumns, windowWidthForLabel(label) <= 760 ? 1 : 2, `${label}: FAQ topic grid uses the correct responsive layout`);
   assert.equal(metrics.faqTopicsFit, true, `${label}: FAQ topic panels stay within the viewport`);
