@@ -1,12 +1,15 @@
-/* Unique participant colours are applied only to the left rank column. */
+/* Each participant's stable colour is applied only to the left rank column. */
 .public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td.leaderboard-participant-colour {
   --participant-hue: 210;
-  background: hsl(var(--participant-hue) 68% 84%) !important;
+  background-color: hsl(var(--participant-hue) 68% 84%) !important;
+  background-image: none !important;
   color: hsl(var(--participant-hue) 62% 23%) !important;
   border-bottom-color: hsl(var(--participant-hue) 34% 73%) !important;
   font-weight: 900 !important;
   text-align: center;
   box-shadow: inset -1px 0 0 hsl(var(--participant-hue) 35% 68%);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 @media (max-width: 760px) {
   .public-leaderboard .leaderboard-table tbody td.leaderboard-participant-colour {
@@ -18,8 +21,14 @@
 }
 html[data-theme="dark"] .public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td.leaderboard-participant-colour,
 html[data-palette="dark"] .public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td.leaderboard-participant-colour {
-  background: hsl(var(--participant-hue) 42% 34%) !important;
+  background-color: hsl(var(--participant-hue) 42% 34%) !important;
   color: hsl(var(--participant-hue) 90% 94%) !important;
   border-bottom-color: hsl(var(--participant-hue) 30% 25%) !important;
   box-shadow: inset -1px 0 0 hsl(var(--participant-hue) 35% 28%);
+}
+@media (forced-colors: active) {
+  .public-leaderboard .leaderboard-table tbody td.leaderboard-participant-colour {
+    border: 1px solid CanvasText !important;
+    forced-color-adjust: none;
+  }
 }
