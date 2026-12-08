@@ -3101,3 +3101,25 @@ html body #glavni-sadrzaj #rokovi .date-row.date-registration h3 {
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
 }
+
+
+/* Align the first timeline card's text column exactly like the other date cards. */
+html body #glavni-sadrzaj #rokovi .date-row.date-registration {
+  align-items: center !important;
+}
+html body #glavni-sadrzaj #rokovi .date-row.date-registration > div:last-child {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+  text-align: center !important;
+}
+html body #glavni-sadrzaj #rokovi .date-row.date-registration p {
+  width: 100% !important;
+  max-width: 48ch !important;
+  margin: 10px auto 0 !important;
+  text-align: center !important;
+}
