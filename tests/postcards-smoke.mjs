@@ -15,6 +15,7 @@ try {
       reducedMotion: "reduce"
     });
     const page = await context.newPage();
+
     await page.addInitScript(() => {
       window.__spokenPostcardMessages = [];
       window.__audioContextCreated = false;
@@ -32,44 +33,24 @@ try {
       window.AudioContext = class {
         constructor() { window.__audioContextCreated = true; }
       };
+      window.webkitAudioContext = window.AudioContext;
     });
-      window.SpeechSynthesisUtterance = class {
-        constructor(text) { this.text = text; this.listeners = {}; }
-        addEventListener(name, callback) { this.listeners[name] = callback; }
-      };
-      class MockAudioContext {
-        constructor() {
-          this.currentTime = 0;
-          this.state = "running";
-          this.destination = {};
-          this.created = true;
-        }
-        createGain() {
-          return {
-            gain: {
-              value: 1, setValueAtTime() {}, exponentialRampToValueAtTime() {},
-              cancelScheduledValues() {}, setTargetAtTime() {}
-            },
-            connect() {}
-          };
-        }
-        createOscillator() {
-          return {
-            type: "sine", frequency: { setValueAtTime() {} },
-            connect() {}, start: () => { window.__bellStarts += 1; }, stop() {}
-          };
-        }
-        resume() { return Promise.resolve(); }
-        close() { return Promise.resolve(); }
-      }
-      window.AudioContext = MockAudioContext;
-    });
+
     page.on("pageerror", error => failures.push(`postcards-${width}: ${error.message}`));
     const response = await page.goto(new URL("index.html", base).toString(), {
       waitUntil: "domcontentloaded",
       timeout: 30000
     });
     assert.ok(response && response.ok(), `postcards-${width}: homepage responds`);
+
+    const postcardScript = page.locator('script[src*="tuzla-postcards.js"]');
+    await postcardScript.waitFor({ state: "attached" });
+    assert.match(
+      await postcardScript.getAttribute("src"),
+      /tuzla-postcards\.js\?v=20261208-04$/,
+      `postcards-${width}: audio-free script uses a fresh cache version`
+    );
+
     const grid = page.locator("#tuzla-postcards-grid");
     await grid.locator(".tuzla-postcard").first().waitFor({ state: "attached", timeout: 10000 });
     assert.equal(await grid.locator(".tuzla-postcard").count(), 10, `postcards-${width}: exactly ten archive cards`);
@@ -80,7 +61,11 @@ try {
     );
     assert.equal(await grid.locator(".tuzla-postcard-photo[alt='']").count(), 0, `postcards-${width}: every archive image has descriptive alt text`);
     assert.equal(await grid.locator(".tuzla-postcard-source").count(), 10, `postcards-${width}: every card has an event/source link`);
-    assert.equal(await grid.locator(".tuzla-postcard-message").evaluateAll(nodes => nodes.every(node => getComputedStyle(node).textAlign === "center")), true, `postcards-${width}: Santa messages are centered`);
+    assert.equal(
+      await grid.locator(".tuzla-postcard-message").evaluateAll(nodes => nodes.every(node => getComputedStyle(node).textAlign === "center")),
+      true,
+      `postcards-${width}: Santa messages are centered`
+    );
 
     const archive2020 = grid.locator('.tuzla-postcard[data-postcard-year="2020"]');
     assert.equal(
@@ -116,21 +101,30 @@ try {
       };
     });
     assert.ok(layout.sectionScrollWidth <= layout.sectionWidth + 1, `postcards-${width}: no horizontal overflow in archive section`);
+
     if (mobile) {
       assert.ok(layout.cards.every(card => card.backHeight > 0 && card.backTop >= card.frontBottom - 1),
         `postcards-${width}: image and message are stacked and both visible`);
       assert.ok(layout.cards.every(card => card.backHidden === "false" && !card.backInert && card.flipButtonsHidden),
         `postcards-${width}: mobile exposes messages and hides desktop flip controls`);
+
       for (const card of await grid.locator(".tuzla-postcard").all()) {
         await card.click();
       }
       assert.equal(await page.evaluate(() => window.__spokenPostcardMessages.length), 0,
         `postcards-${width}: tapping cards does not trigger voice narration`);
       assert.equal(await page.evaluate(() => window.__audioContextCreated), false,
-        `postcards-${width}: tapping cards does not create background audio`);
+        `postcards-${width}: tapping cards does not create background music`);
+
+      const radioAudio = page.locator("#race-radio-audio");
+      assert.equal(await radioAudio.evaluate(audio => audio.paused), true,
+        `postcards-${width}: live radio does not autoplay`);
+      assert.equal(await radioAudio.getAttribute("src"), null,
+        `postcards-${width}: live radio has no stream until the visitor presses Play`);
     } else {
       const first = grid.locator(".tuzla-postcard").first();
-      assert.equal(await page.evaluate(() => window.__spokenPostcardMessages.length), 0, `postcards-${width}: speech is disabled on desktop`);
+      assert.equal(await page.evaluate(() => window.__spokenPostcardMessages.length), 0,
+        `postcards-${width}: speech is disabled on desktop`);
       assert.equal(await first.locator(".tuzla-postcard-back").getAttribute("aria-hidden"), "true",
         `postcards-${width}: desktop back starts hidden from assistive technology`);
       await first.locator(".tuzla-postcard-flip").first().click();
@@ -144,7 +138,7 @@ try {
     }
 
     await context.close();
-    console.log(`PASS postcards responsive/accessibility checks at ${width}px`);
+    console.log(`PASS postcards responsive/accessibility/audio checks at ${width}px`);
   }
   if (failures.length) throw new Error(failures.join("\n"));
 } finally {
