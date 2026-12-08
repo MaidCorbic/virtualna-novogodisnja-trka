@@ -1,0 +1,66 @@
+/* Light page theme: keep the participant dashboard internally consistent and readable.
+   The dashboard intentionally remains a dark card while the surrounding site is light. */
+html[data-theme="light"] #provjera-statusa.participant-status-card{
+  color:#f4f8fc!important;border:1px solid rgba(105,190,235,.42)!important;border-radius:24px!important;
+  background:radial-gradient(ellipse at 92% 0%,rgba(54,159,218,.22),transparent 40%),radial-gradient(ellipse at 0% 100%,rgba(211,170,96,.10),transparent 43%),linear-gradient(145deg,#081a2b 0%,#102b43 54%,#091a2b 100%)!important;
+  box-shadow:0 22px 52px rgba(1,12,24,.24),inset 0 1px rgba(255,255,255,.07)!important;
+}
+html[data-theme="light"] #provjera-statusa .registration-card-heading .section-kicker{color:#e3c88f!important;background:rgba(57,137,190,.16)!important;border:1px solid rgba(130,195,235,.3)!important}
+html[data-theme="light"] #provjera-statusa .registration-card-heading h2{color:#fff!important}
+html[data-theme="light"] #provjera-statusa .registration-card-heading>p{color:#c8d9e6!important;background:transparent!important;border:0!important}
+html[data-theme="light"] #provjera-statusa .participant-status-form{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+html[data-theme="light"] #provjera-statusa .participant-status-form .registration-field>span{color:#d4e2ed!important;font-size:10px!important;font-weight:850!important;letter-spacing:.12em!important}
+html[data-theme="light"] #provjera-statusa .participant-status-form input:not([type="checkbox"]),
+html[data-theme="light"] #provjera-statusa .participant-profile-form input,
+html[data-theme="light"] #provjera-statusa .participant-appeal-form textarea{color:#f5faff!important;caret-color:#fff!important;background:linear-gradient(135deg,#0b2236,#12344e)!important;border:1px solid rgba(148,194,222,.42)!important;border-radius:12px!important}
+html[data-theme="light"] #provjera-statusa .participant-status-form input::placeholder,
+html[data-theme="light"] #provjera-statusa .participant-profile-form input::placeholder,
+html[data-theme="light"] #provjera-statusa .participant-appeal-form textarea::placeholder{color:#a9bfce!important;opacity:1!important}
+html[data-theme="light"] #provjera-statusa .participant-status-form .registration-check{color:#d4e2ed!important}
+html[data-theme="light"] #provjera-statusa .participant-status-form .registration-submit,
+html[data-theme="light"] #provjera-statusa .participant-profile-form .registration-submit,
+html[data-theme="light"] #provjera-statusa .participant-appeal-submit{color:#fff!important;background:linear-gradient(105deg,#176e9e,#15547d 58%,#173d60)!important;border:1px solid rgba(161,220,248,.52)!important;box-shadow:0 10px 25px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.12)!important}
+html[data-theme="light"] #provjera-statusa .registration-form-status,
+html[data-theme="light"] #provjera-statusa .participant-status-note,
+html[data-theme="light"] #provjera-statusa .participant-appeal-status{color:#d0dfeb!important;border:1px solid rgba(174,211,237,.2)!important;background:rgba(4,18,31,.48)!important;border-radius:11px!important}
+html[data-theme="light"] #provjera-statusa .participant-status-legend{margin-top:26px!important;padding:22px 0 0!important;border:0!important;border-top:1px solid rgba(141,190,219,.22)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+html[data-theme="light"] #provjera-statusa .status-legend-heading h3,
+html[data-theme="light"] #provjera-statusa .status-legend-grid article strong,
+html[data-theme="light"] #provjera-statusa .participant-status-result h3,
+html[data-theme="light"] #provjera-statusa .participant-status-result h4,
+html[data-theme="light"] #provjera-statusa .participant-status-result strong{color:#f4f8fc!important}
+html[data-theme="light"] #provjera-statusa .status-legend-heading p,
+html[data-theme="light"] #provjera-statusa .status-legend-grid article p{color:#bdcedb!important}
+html[data-theme="light"] #provjera-statusa .status-legend-grid article{color:#eef5fa!important;border:1px solid rgba(164,205,234,.2)!important;border-radius:13px!important;background:linear-gradient(145deg,rgba(9,29,46,.92),rgba(16,49,72,.9))!important}
+html[data-theme="light"] #provjera-statusa .participant-status-result{color:#eef5fa!important}
+html[data-theme="light"] #provjera-statusa .participant-status-result :where(*){color:#eef5fa!important}
+html[data-theme="light"] #provjera-statusa .participant-status-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:11px!important}
+html[data-theme="light"] #provjera-statusa .participant-status-metric{min-width:0!important;padding:14px!important;border:1px solid rgba(164,205,234,.2)!important;border-radius:13px!important;background:linear-gradient(145deg,rgba(9,29,46,.92),rgba(16,49,72,.9))!important}
+html[data-theme="light"] #provjera-statusa .participant-status-metric span{color:#b9cbd9!important;font-size:10px!important;letter-spacing:.06em!important}
+html[data-theme="light"] #provjera-statusa .participant-status-metric strong{color:#f1d69e!important;font-size:19px!important;overflow-wrap:anywhere!important}
+html[data-theme="light"] #provjera-statusa .participant-progress,
+html[data-theme="light"] #provjera-statusa .participant-activity-item,
+html[data-theme="light"] #provjera-statusa .participant-appeal-form,
+html[data-theme="light"] #provjera-statusa .participant-badge{color:#eef5fa!important;border:1px solid rgba(164,205,234,.22)!important;border-radius:14px!important;background:rgba(3,16,29,.58)!important}
+html[data-theme="light"] #provjera-statusa .participant-badges,
+html[data-theme="light"] #provjera-statusa .participant-activity-history,
+html[data-theme="light"] #provjera-statusa .participant-profile-editor{color:#eef5fa!important;border-top:1px solid rgba(141,190,219,.2)!important}
+html[data-theme="light"] #provjera-statusa .participant-badges>p,
+html[data-theme="light"] #provjera-statusa .participant-activity-history p,
+html[data-theme="light"] #provjera-statusa .participant-profile-editor p{color:#bdcedb!important}
+html[data-theme="light"] #provjera-statusa .participant-badge-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;gap:10px!important}
+html[data-theme="light"] #provjera-statusa .participant-badge{display:grid!important;gap:7px!important;padding:13px!important}
+html[data-theme="light"] #provjera-statusa .participant-badge small,
+html[data-theme="light"] #provjera-statusa .participant-badge em,
+html[data-theme="light"] #provjera-statusa .participant-activity-item p{color:#bdcedb!important}
+html[data-theme="light"] #provjera-statusa .participant-activity-status{display:inline-flex!important;padding:4px 8px!important;border-radius:999px!important;color:#fff!important;background:#385b75!important;font-size:11px!important}
+html[data-theme="light"] #provjera-statusa .participant-activity-status.is-approved{background:#176b57!important}
+html[data-theme="light"] #provjera-statusa .participant-activity-status.is-rejected{background:#8b3b43!important}
+html[data-theme="light"] #provjera-statusa .participant-activity-status.is-pending{background:#805f2d!important}
+@media(max-width:760px){
+html[data-theme="light"] #provjera-statusa.participant-status-card{padding:20px 16px!important;border-radius:20px!important}
+html[data-theme="light"] #provjera-statusa .participant-status-form{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+html[data-theme="light"] #provjera-statusa .participant-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:420px){html[data-theme="light"] #provjera-statusa .participant-status-grid{grid-template-columns:minmax(0,1fr)!important}}
+@media(prefers-reduced-motion:reduce){html[data-theme="light"] #provjera-statusa *{transition:none!important}}
