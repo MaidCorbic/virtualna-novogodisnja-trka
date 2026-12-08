@@ -2893,3 +2893,56 @@ html[data-palette="dark"] #poredak .leaderboard-table tbody tr:nth-child(even) t
   #pitanja .faq-heading h2,
   #pitanja h2#faq-title { text-align: center !important; }
 }
+
+
+/* Light-theme heading palette: color every content heading by section.
+   Headings inside blue/dark framed panels retain their original foreground. */
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section :is(h1,h2,h3,h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section .section-heading :is(h1,h2,h3,h4) {
+  color: #286b91;
+  -webkit-text-fill-color: #286b91;
+}
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#pocetak :is(h1,h2,h3,h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#novagodina :is(h1,h2,h3,h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#ucesce :is(h1,h2,h3,h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#aktivnosti :is(h1,h2,h3,h4) {
+  color: #286b91; -webkit-text-fill-color: #286b91;
+}
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#organizator :is(h1,h2,h3,h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#pravila :is(h1,h2,h3,h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#rokovi :is(h1,h2,h3,h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#pitanja :is(h1,h2,h3,h4) {
+  color: #24796e; -webkit-text-fill-color: #24796e;
+}
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#nagrade :is(h1,h2,h3,h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#rezultati :is(h1,h2,h3,h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#poredak :is(h1,h2,h3,h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#activity-feed :is(h1,h2,h3,h4) {
+  color: #7656a2; -webkit-text-fill-color: #7656a2;
+}
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#odobreni-ucesnici :is(h1,h2,h3,h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#zona-za-ucesnike :is(h1,h2,h3,h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#prijavi-problem :is(h1,h2,h3,h4) {
+  color: #a7662d; -webkit-text-fill-color: #a7662d;
+}
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#dnevni-izazovi :is(h1,h2,h3,h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#volonteri :is(h1,h2,h3,h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#kontakt :is(h1,h2,h3,h4),
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#privatnost :is(h1,h2,h3,h4) {
+  color: #a34e61; -webkit-text-fill-color: #a34e61;
+}
+/* Preserve default white/light text in blue-framed and dark feature panels. */
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj :is(
+  .challenge-glow-card,
+  .challenge-late-period,
+  .challenge-distance-panel,
+  .date-row.featured,
+  .date-row.date-late,
+  .date-row.date-finish-path,
+  .rule-card.is-highlighted,
+  .blue-frame,
+  .blue-panel
+) :is(h1,h2,h3,h4) {
+  color: revert !important;
+  -webkit-text-fill-color: revert !important;
+}
