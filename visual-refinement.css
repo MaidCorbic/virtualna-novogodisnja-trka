@@ -3321,3 +3321,15 @@ html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth
   color:#d7c9f5 !important;
   -webkit-text-fill-color:#d7c9f5 !important;
 }
+
+
+@media (min-width:761px) {
+  html body #glavni-sadrzaj #rokovi .date-row.date-main-path .date-path-chip,
+  html body #glavni-sadrzaj #rokovi .date-row.date-extended-path .date-path-chip {
+    display:flex !important;
+    width:max-content !important;
+    max-width:100% !important;
+    margin-left:auto !important;
+    margin-right:auto !important;
+  }
+}
