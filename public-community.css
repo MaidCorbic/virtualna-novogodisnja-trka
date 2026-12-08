@@ -100,3 +100,19 @@
 #activity-feed .activity-feed-refresh span{display:inline-block!important;flex:0 0 auto!important;width:auto!important;white-space:nowrap!important}
 @media(max-width:900px){#activity-feed .activity-feed-heading{grid-template-columns:minmax(0,1fr)!important;row-gap:14px!important}#activity-feed .activity-feed-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;max-width:100%!important;justify-content:stretch!important;gap:8px!important}#activity-feed .activity-feed-invite,#activity-feed .activity-feed-refresh{width:100%!important;min-width:0!important;max-width:100%!important;min-height:42px!important;padding:0 8px!important;font-size:10px!important;gap:6px!important}#activity-feed .activity-feed-invite svg{width:15px!important;height:15px!important;flex:0 0 15px!important}}
 @media(max-width:360px){#activity-feed .activity-feed-actions{grid-template-columns:minmax(0,1fr)!important}#activity-feed .activity-feed-invite,#activity-feed .activity-feed-refresh{min-height:40px!important}}
+
+/* Responsive top-five club ranking below the live public leaderboard. */
+.public-club-ranking{display:grid;grid-template-columns:minmax(190px,.8fr) minmax(0,1.2fr);gap:18px;align-items:center;margin:20px 0 4px;padding:20px;border:1px solid rgba(157,176,194,.34);border-radius:18px;background:linear-gradient(145deg,rgba(247,250,252,.96),rgba(232,240,246,.88));}
+.public-club-ranking-heading h4{margin:5px 0 7px;color:#18344d;font:800 19px/1.25 Sora,Inter,sans-serif;}
+.public-club-ranking-heading p{margin:0;color:#64788a;font-size:12px;line-height:1.55;}
+.public-club-ranking-list{display:grid;gap:7px;margin:0;padding:0;list-style:none;min-width:0;}
+.public-club-ranking-row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:3px 10px;align-items:center;padding:10px 12px;border:1px solid rgba(164,182,198,.28);border-radius:12px;background:rgba(255,255,255,.78);}
+.public-club-ranking-rank{grid-row:span 2;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#e4edf4;color:#31536d;font-size:12px;font-weight:900;}
+.public-club-ranking-name{min-width:0;color:#18344d;font-size:13px;font-weight:850;overflow-wrap:anywhere;}
+.public-club-ranking-stats{color:#62788b;font-size:11px;line-height:1.4;}
+.public-club-ranking-empty{padding:12px;color:#64788a;font-size:12px;}
+@media(max-width:760px){.public-club-ranking{grid-template-columns:minmax(0,1fr);gap:13px;padding:15px;border-radius:15px}.public-club-ranking-heading h4{font-size:17px}.public-club-ranking-row{grid-template-columns:30px minmax(0,1fr);padding:10px}.public-club-ranking-name{font-size:13px}.public-club-ranking-stats{font-size:11px}}
+html[data-theme="dark"] .public-club-ranking,html[data-palette="dark"] .public-club-ranking{background:linear-gradient(145deg,#172f44,#12273a);border-color:#36516a}
+html[data-theme="dark"] .public-club-ranking-heading h4,html[data-palette="dark"] .public-club-ranking-heading h4,html[data-theme="dark"] .public-club-ranking-name,html[data-palette="dark"] .public-club-ranking-name{color:#e5eef5}
+html[data-theme="dark"] .public-club-ranking-heading p,html[data-palette="dark"] .public-club-ranking-heading p,html[data-theme="dark"] .public-club-ranking-stats,html[data-palette="dark"] .public-club-ranking-stats,html[data-theme="dark"] .public-club-ranking-empty,html[data-palette="dark"] .public-club-ranking-empty{color:#b7c7d4}
+html[data-theme="dark"] .public-club-ranking-row,html[data-palette="dark"] .public-club-ranking-row{background:rgba(255,255,255,.035);border-color:#36516a}
