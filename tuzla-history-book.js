@@ -383,8 +383,8 @@
       oscillator.start(now);
       oscillator.stop(now + .24);
     } else {
-      noiseBurst(ctx, now, .25, .105, 700, 5200);
-      noiseBurst(ctx, now + .075, .19, .055, 1100, 6800);
+      noiseBurst(ctx, now, .25, .075, 700, 5200);
+      noiseBurst(ctx, now + .075, .19, .035, 1100, 6800);
     }
   };
 
@@ -478,23 +478,79 @@
 
   const turnPage = (direction) => {
     if (!isOpen || isTurning) return;
-    const increment = isMobile() ? 1 : 2;
+
+    const mobile = isMobile();
+    const increment = mobile ? 1 : 2;
     const nextIndex = direction === "next" ? currentPage + increment : currentPage - increment;
     if (nextIndex < 0 || nextIndex >= pageData.length) return;
 
-    isTurning = true;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    pages.classList.remove("is-turning-next", "is-turning-prev");
-    void pages.offsetWidth;
-    pages.classList.add(direction === "next" ? "is-turning-next" : "is-turning-prev");
+    const isForward = direction === "next";
+    const frontMarkup = mobile
+      ? rightPage.innerHTML
+      : isForward ? rightPage.innerHTML : leftPage.innerHTML;
+    const reverseIndex = mobile
+      ? nextIndex
+      : isForward ? nextIndex : nextIndex + 1;
+
+    if (!frontMarkup || reverseIndex < 0 || reverseIndex >= pageData.length) return;
+
+    const frontSide = mobile
+      ? "tuzla-history-book-page-right"
+      : isForward ? "tuzla-history-book-page-right" : "tuzla-history-book-page-left";
+    const reverseSide = mobile
+      ? "tuzla-history-book-page-right"
+      : isForward ? "tuzla-history-book-page-left" : "tuzla-history-book-page-right";
+
+    const leaf = document.createElement("div");
+    leaf.className = [
+      "tuzla-book-turn-leaf",
+      isForward ? "is-forward" : "is-backward",
+      mobile ? "is-mobile" : "is-spread"
+    ].join(" ");
+
+    const makeFace = (markup, side, face) => (
+      '<div class="tuzla-book-turn-face is-' + face + '">' +
+        '<article class="tuzla-history-book-page ' + side + '">' + markup + "</article>" +
+      "</div>"
+    );
+
+    leaf.innerHTML =
+      makeFace(frontMarkup, frontSide, "front") +
+      makeFace(pageMarkup(pageData[reverseIndex], reverseIndex), reverseSide, "back");
+
+    isTurning = true;
+    pages.classList.add("is-page-turning");
+    pages.appendChild(leaf);
+
+    // Render the next spread underneath the turning leaf. The reverse of
+    // the current sheet becomes visible as the leaf travels across the spine.
+    currentPage = nextIndex;
+    render();
     paperSound("turn");
 
-    window.setTimeout(() => {
-      currentPage = nextIndex;
-      render();
-      pages.classList.remove("is-turning-next", "is-turning-prev");
+    let finished = false;
+    let fallbackTimer = null;
+    const finishTurn = () => {
+      if (finished) return;
+      finished = true;
+      if (fallbackTimer !== null) window.clearTimeout(fallbackTimer);
+      leaf.remove();
+      pages.classList.remove("is-page-turning");
       isTurning = false;
-    }, reducedMotion ? 0 : 570);
+    };
+
+    leaf.addEventListener("animationend", finishTurn, { once: true });
+    fallbackTimer = window.setTimeout(finishTurn, reducedMotion ? 90 : 860);
+
+    if (reducedMotion) {
+      leaf.classList.add("is-motion-reduced");
+    } else {
+      // Force style calculation so the initial sheet state is painted before
+      // the animation class is applied.
+      void leaf.offsetWidth;
+      leaf.classList.add("is-animating");
+    }
   };
 
   coverButton.addEventListener("click", openBook);
