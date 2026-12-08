@@ -81,6 +81,7 @@
   <link rel="stylesheet" href="./tuzla-video.css?v=20261208-01">
   <link rel="stylesheet" href="./participant-leaderboard-colors.css?v=20261208-10">
   <link rel="stylesheet" href="./participant-progress-fixes.css?v=20261208-03">
+  <link rel="stylesheet" href="./activity-proof-examples.css?v=20261208-01">
   
   
   <style id="leaderboard-mobile-table-fix">
@@ -1111,6 +1112,110 @@
               <article><span>02</span><div><strong>Jedna aktivnost po prijavi</strong><p>Svaku aktivnost prijavi zasebno. Kilometri iz više prihvaćenih aktivnosti sabiraju se do ukupno najmanje 4 km.</p></div></article>
               <article><span>03</span><div><strong>Dozvoljeni formati</strong><p>JPG, PNG, WEBP ili PDF do 10 MB; prilaganje je obavezno samo kada izabereš prijavu uz dokaz.</p></div></article>
             </div>
+
+            <section class="activity-proof-examples" aria-labelledby="activity-proof-examples-title">
+              <header class="activity-proof-examples-heading">
+                <span class="section-kicker">PRIMJER DOKAZA</span>
+                <h4 id="activity-proof-examples-title">Pogledaj kako izgleda dokaz koji se može provjeriti</h4>
+                <p>Na snimku moraju biti jasno vidljivi datum aktivnosti, vrsta aktivnosti i ukupna udaljenost.</p>
+              </header>
+
+              <div class="activity-proof-example-grid">
+                <article class="activity-proof-example activity-proof-example--valid" aria-labelledby="activity-proof-valid-title">
+                  <div class="activity-proof-example-topline">
+                    <span class="activity-proof-example-status">
+                      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.3 3.5 3.4 7.6-7.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      ISPRAVAN PRIMJER
+                    </span>
+                    <span class="activity-proof-example-illustration">ILUSTRACIJA</span>
+                  </div>
+
+                  <div class="activity-proof-app activity-proof-app--valid" aria-hidden="true">
+                    <div class="activity-proof-app-header">
+                      <span class="activity-proof-app-mark">M</span>
+                      <span class="activity-proof-app-brand"><strong>MOVE LOG</strong><small>SAŽETAK AKTIVNOSTI</small></span>
+                      <span class="activity-proof-app-menu">•••</span>
+                    </div>
+                    <div class="activity-proof-app-body">
+                      <div class="activity-proof-app-overline"><span>AKTIVNOST</span><span class="activity-proof-app-saved">SAČUVANO</span></div>
+                      <div class="activity-proof-app-type"><span>VRSTA AKTIVNOSTI</span><strong>Trčanje</strong></div>
+                      <div class="activity-proof-app-distance">
+                        <span>PREĐENA UDALJENOST</span>
+                        <strong>4,32 <small>km</small></strong>
+                      </div>
+                      <div class="activity-proof-app-date">
+                        <span class="activity-proof-app-date-icon">28<small>DEC</small></span>
+                        <span class="activity-proof-app-date-copy"><small>DATUM AKTIVNOSTI</small><strong>28.12.2026.</strong><em>07:42 · Ponedjeljak</em></span>
+                      </div>
+                      <div class="activity-proof-app-route">
+                        <svg viewBox="0 0 440 82" role="presentation">
+                          <path d="M0 18 78 30 128 8 201 29 258 14 329 34 440 18M0 64 65 49 145 68 210 48 285 67 360 48 440 61M45 0 62 82M178 0 164 82M310 0 294 82M395 0 382 82" fill="none" stroke="#dce7e9" stroke-width="5" stroke-linecap="round"/>
+                          <path d="M23 58C69 58 77 15 123 21s49 43 94 28 54-33 92-24 46 36 91 8" fill="none" stroke="#2b9c84" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                          <circle cx="23" cy="58" r="6" fill="#fff" stroke="#2b9c84" stroke-width="4"/>
+                          <circle cx="400" cy="33" r="7" fill="#2b9c84" stroke="#fff" stroke-width="3"/>
+                        </svg>
+                        <span>PRIMJER RUTE</span>
+                      </div>
+                    </div>
+                    <div class="activity-proof-app-footer"><span>PRIMJER PODATAKA</span><span>NIJE STVARNI REZULTAT</span></div>
+                  </div>
+
+                  <div class="activity-proof-example-copy">
+                    <h5 id="activity-proof-valid-title">Zašto je ovaj dokaz prihvatljiv?</h5>
+                    <ul>
+                      <li><span aria-hidden="true">✓</span> Datum aktivnosti je čitljiv.</li>
+                      <li><span aria-hidden="true">✓</span> Vrsta aktivnosti je jasno navedena.</li>
+                      <li><span aria-hidden="true">✓</span> Ukupna udaljenost je prikazana u kilometrima.</li>
+                    </ul>
+                  </div>
+                </article>
+
+                <article class="activity-proof-example activity-proof-example--invalid" aria-labelledby="activity-proof-invalid-title">
+                  <div class="activity-proof-example-topline">
+                    <span class="activity-proof-example-status">
+                      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5 15 15M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                      NEPOTPUN PRIMJER
+                    </span>
+                    <span class="activity-proof-example-illustration">ILUSTRACIJA</span>
+                  </div>
+
+                  <div class="activity-proof-app activity-proof-app--invalid" aria-hidden="true">
+                    <div class="activity-proof-app-header">
+                      <span class="activity-proof-app-mark">M</span>
+                      <span class="activity-proof-app-brand"><strong>MOVE LOG</strong><small>PREGLED AKTIVNOSTI</small></span>
+                      <span class="activity-proof-app-menu">•••</span>
+                    </div>
+                    <div class="activity-proof-app-body">
+                      <div class="activity-proof-app-overline"><span>IZREZAN SNIMAK</span><span class="activity-proof-app-missing">NEDOSTAJU PODACI</span></div>
+                      <div class="activity-proof-app-crop">
+                        <svg viewBox="0 0 440 82" role="presentation">
+                          <path d="M0 18 78 30 128 8 201 29 258 14 329 34 440 18M0 64 65 49 145 68 210 48 285 67 360 48 440 61M45 0 62 82M178 0 164 82M310 0 294 82M395 0 382 82" fill="none" stroke="#dce4e9" stroke-width="5" stroke-linecap="round"/>
+                          <path d="M28 57C77 50 83 17 134 26s57 41 105 22 65-27 101-13 45 31 76 13" fill="none" stroke="#8c9aa6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="activity-proof-app-crop-label">SAMO DIO EKRANA</span>
+                      </div>
+                      <div class="activity-proof-app-missing-grid">
+                        <div><small>VRSTA AKTIVNOSTI</small><strong>Nije navedena</strong></div>
+                        <div><small>UDALJENOST</small><strong>— km</strong></div>
+                        <div><small>DATUM</small><strong>Nije prikazan</strong></div>
+                      </div>
+                    </div>
+                    <div class="activity-proof-app-footer"><span>NEPOTPUN PRIKAZ</span><span>NE MOŽE SE PROVJERITI</span></div>
+                  </div>
+
+                  <div class="activity-proof-example-copy">
+                    <h5 id="activity-proof-invalid-title">Zašto ovaj dokaz nije dovoljan?</h5>
+                    <ul>
+                      <li><span aria-hidden="true">×</span> Datum aktivnosti nije vidljiv.</li>
+                      <li><span aria-hidden="true">×</span> Udaljenost nije čitljiva.</li>
+                      <li><span aria-hidden="true">×</span> Nije navedeno o kojoj se aktivnosti radi.</li>
+                    </ul>
+                  </div>
+                </article>
+              </div>
+
+              <p class="activity-proof-example-note"><strong>Važno:</strong> Ovi prikazi su ilustracije, ne stvarni rezultati. Pošalji originalni snimak ekrana iz aplikacije ili uređaja. Nemoj mijenjati podatke niti izrezivati dio koji prikazuje datum, vrstu aktivnosti ili udaljenost.</p>
+            </section>
           </div>
           <form id="activity-submit-form" class="activity-submit-form" novalidate>
             <fieldset disabled>
