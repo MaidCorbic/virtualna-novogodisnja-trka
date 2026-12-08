@@ -136,11 +136,19 @@
       const buttons = cardElement.querySelectorAll("[data-postcard-flip]");
       const front = cardElement.querySelector(".tuzla-postcard-front");
       const back = cardElement.querySelector(".tuzla-postcard-back");
+      front.inert = false;
+      back.inert = true;
+      front.addEventListener("click", (event) => {
+        if (event.target.closest("[data-postcard-flip]")) return;
+        buttons[0].click();
+      });
       buttons.forEach((button) => {
         button.addEventListener("click", () => {
           const flipped = cardElement.classList.toggle("is-flipped");
           front.setAttribute("aria-hidden", String(flipped));
           back.setAttribute("aria-hidden", String(!flipped));
+          front.inert = flipped;
+          back.inert = !flipped;
           buttons.forEach((item) => item.setAttribute("aria-pressed", String(flipped)));
           const target = cardElement.querySelector(flipped ? ".tuzla-postcard-flip-back" : ".tuzla-postcard-front [data-postcard-flip]");
           if (target) target.focus({ preventScroll: true });
