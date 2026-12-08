@@ -2986,3 +2986,15 @@ html body #glavni-sadrzaj section#organizator .organizer-points li::marker {
   content: "" !important;
   font-size: 0 !important;
 }
+
+
+/* Light theme only: give the organizer section its own visible background. */
+html body[data-theme="light"] #glavni-sadrzaj section#organizator .organizer-copy,
+html body.theme-light #glavni-sadrzaj section#organizator .organizer-copy,
+html body.light-theme #glavni-sadrzaj section#organizator .organizer-copy,
+html[data-theme="light"] body #glavni-sadrzaj section#organizator .organizer-copy {
+  background: linear-gradient(145deg, #dceef5 0%, #eaf5f9 52%, #d4e8f0 100%) !important;
+  border-color: #b7d4df !important;
+  color: #19364b !important;
+  box-shadow: 0 16px 36px rgba(24, 57, 76, .13), inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
