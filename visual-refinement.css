@@ -3566,3 +3566,39 @@ html body #glavni-sadrzaj #privatnost .privacy-note-body p {
     padding:13px 14px !important;
   }
 }
+
+
+/* Final club-list polish: names only, with theme-aware box surfaces. */
+html body #glavni-sadrzaj .public-club-ranking-row {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  text-align:center !important;
+}
+html body #glavni-sadrzaj .public-club-ranking-rank {
+  display:none !important;
+}
+html body #glavni-sadrzaj .public-club-ranking-name {
+  display:flex !important;
+  justify-content:center !important;
+  align-items:center !important;
+  width:100% !important;
+  min-height:36px !important;
+  text-align:center !important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj .public-club-ranking,
+html[data-palette="dark"] body #glavni-sadrzaj .public-club-ranking {
+  border-color:rgba(194,165,105,.36) !important;
+  background:linear-gradient(145deg,#172f44,#12283a) !important;
+  box-shadow:0 12px 30px rgba(0,0,0,.20),inset 0 1px rgba(255,255,255,.035) !important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj .public-club-ranking-row,
+html[data-palette="dark"] body #glavni-sadrzaj .public-club-ranking-row {
+  border-color:rgba(214,226,236,.16) !important;
+  background:linear-gradient(125deg,rgba(255,255,255,.065),rgba(255,255,255,.025)) !important;
+  box-shadow:0 5px 15px rgba(0,0,0,.14),inset 0 1px rgba(255,255,255,.035) !important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj .public-club-ranking-name,
+html[data-palette="dark"] body #glavni-sadrzaj .public-club-ranking-name {
+  color:#edf4f8 !important;
+}
