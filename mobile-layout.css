@@ -112,25 +112,50 @@
   .site-header .brand-edition-mark { font-size: 9px !important; }
   .site-header .menu-toggle { flex: 0 0 40px !important; width: 40px !important; height: 40px !important; }
 
+  /* Keep the four navigation sections visible beside/below the logo on phones.
+     They were previously hidden behind the hamburger, which made the categories
+     appear to have disappeared from the header. */
+  .site-header .header-inner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center !important;
+  }
+  .site-header .brand { grid-column: 1 !important; grid-row: 1 !important; }
+  .site-header .menu-toggle { grid-column: 2 !important; grid-row: 1 !important; }
   .site-header #glavna-navigacija {
-    position: absolute !important;
-    z-index: 100 !important;
-    top: calc(100% + 7px) !important;
-    left: 16px !important;
-    right: 16px !important;
-    width: auto !important;
+    position: static !important;
+    z-index: 1 !important;
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    display: grid !important;
+    width: 100% !important;
     max-width: none !important;
-    max-height: min(78dvh, 680px) !important;
+    max-height: none !important;
     grid-template-columns: minmax(0, 1fr) !important;
     align-content: start !important;
     justify-items: stretch !important;
-    gap: 2px !important;
-    margin: 0 !important;
-    padding: 12px !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    overscroll-behavior: contain !important;
+    gap: 5px !important;
+    margin: 6px 0 0 !important;
+    padding: 10px !important;
+    overflow: visible !important;
+    border: 1px solid #dce5ef !important;
     border-radius: 16px !important;
+    background: rgba(255,255,255,.96) !important;
+    box-shadow: 0 8px 24px rgba(11,25,48,.08) !important;
+  }
+  .site-header #glavna-navigacija .nav-mobile-group {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    padding: 7px 0 9px !important;
+  }
+  .site-header #glavna-navigacija .nav-mobile-heading {
+    grid-column: 1 / -1 !important;
+    display: block !important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
   }
   #glavna-navigacija .nav-mobile-group {
     grid-template-columns: minmax(0, 1fr) !important;
