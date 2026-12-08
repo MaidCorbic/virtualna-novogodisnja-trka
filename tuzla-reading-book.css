@@ -751,3 +751,7 @@ html[data-palette="dark"] .tuzla-history-book-note{color:#b8c8d4!important}
   .tuzla-history-book-pages.is-turning-next::after,
   .tuzla-history-book-pages.is-turning-prev::after{animation:none!important}
 }
+/* Honour the native hidden state when the hard cover has been opened. */
+#tuzla-history-book-cover[hidden]{
+  display:none!important;
+}
