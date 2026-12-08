@@ -78,9 +78,61 @@
   <link rel="preload" as="style" href="./organizer-registration-redesign.css?v=20261207-01" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./organizer-registration-redesign.css?v=20261207-01"></noscript>
   <link rel="stylesheet" href="./visual-refinement.css?v=20261208-56">
-  <link rel="stylesheet" href="./participant-leaderboard-colors.css?v=20261208-11">
+  <link rel="stylesheet" href="./participant-leaderboard-colors.css?v=20261208-10">
   
   
+  <style id="leaderboard-mobile-table-fix">
+    /* Final override: keep the club column readable on phones and tablets. */
+    @media (max-width: 900px) {
+      html body #poredak .leaderboard-table-wrap {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        overscroll-behavior-x: contain !important;
+      }
+      html body #poredak table.leaderboard-table {
+        display: table !important;
+        width: max-content !important;
+        min-width: 760px !important;
+        max-width: none !important;
+        table-layout: auto !important;
+      }
+      html body #poredak .leaderboard-table th,
+      html body #poredak .leaderboard-table td {
+        box-sizing: border-box !important;
+        padding: 12px 14px !important;
+        font-size: 13px !important;
+        line-height: 1.4 !important;
+        overflow-wrap: normal !important;
+        word-break: normal !important;
+      }
+      html body #poredak .leaderboard-table th:nth-child(1),
+      html body #poredak .leaderboard-table td:nth-child(1) { min-width:52px !important; width:52px !important; }
+      html body #poredak .leaderboard-table th:nth-child(2),
+      html body #poredak .leaderboard-table td:nth-child(2) { min-width:180px !important; }
+      html body #poredak .leaderboard-table th:nth-child(3),
+      html body #poredak .leaderboard-table td:nth-child(3) { min-width:175px !important; }
+      html body #poredak .leaderboard-table th:nth-child(4),
+      html body #poredak .leaderboard-table td:nth-child(4) { min-width:125px !important; white-space:nowrap !important; }
+      html body #poredak .leaderboard-table th:nth-child(5),
+      html body #poredak .leaderboard-table td:nth-child(5) {
+        min-width:190px !important;
+        width:190px !important;
+        max-width:230px !important;
+        white-space:normal !important;
+        overflow-wrap:break-word !important;
+        word-break:normal !important;
+        text-align:left !important;
+      }
+      html body #poredak .leaderboard-table td.leaderboard-club-cell {
+        font-size:13px !important;
+        font-weight:800 !important;
+      }
+    }
+  </style>
 
   <style id="dark-registration-form-contrast">
     @media (min-width:701px) {
