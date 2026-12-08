@@ -3036,3 +3036,22 @@ html body #glavni-sadrzaj #organizator .organizer-contact-link:hover {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+
+/* Organizer section: blue contact button, distinct from the navy panel. */
+html body #glavni-sadrzaj section#organizator .organizer-contact-link,
+html body #glavni-sadrzaj #organizator .organizer-contact-link {
+  background: #176b91 !important;
+  background-image: linear-gradient(135deg, #176b91 0%, #2386ad 100%) !important;
+  border: 1px solid #55a6c7 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  box-shadow: 0 9px 22px rgba(15, 79, 111, .28), inset 0 1px 0 rgba(255,255,255,.16) !important;
+}
+html body #glavni-sadrzaj section#organizator .organizer-contact-link:hover,
+html body #glavni-sadrzaj #organizator .organizer-contact-link:hover {
+  background: #2386ad !important;
+  background-image: linear-gradient(135deg, #1b789f 0%, #2b96bd 100%) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
