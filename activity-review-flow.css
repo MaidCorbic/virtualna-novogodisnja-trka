@@ -197,3 +197,25 @@ html[data-palette="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-rev
 @media(prefers-reduced-motion:reduce){
   html body #glavni-sadrzaj #dostava-aktivnosti .activity-review-flow *{transition:none!important;animation:none!important}
 }
+
+
+/* Small connectors make the desktop sequence read as one continuous flow. */
+@media(min-width:1101px){
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-review-flow .activity-review-steps::before{
+    display:none!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-review-flow .activity-review-steps>article:not(:last-child)::after{
+    content:""!important;position:absolute!important;top:37px!important;right:-13px!important;
+    width:13px!important;height:2px!important;background:rgba(139,154,163,.65)!important;
+  }
+}
+@media(max-width:760px){
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-review-flow .activity-review-steps::before{
+    left:32px!important;
+  }
+}
+@media(max-width:380px){
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-review-flow .activity-review-steps::before{
+    left:28px!important;
+  }
+}
