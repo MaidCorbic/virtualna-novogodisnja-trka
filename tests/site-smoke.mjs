@@ -860,8 +860,6 @@ async function inspect(label, contextOptions) {
    assert.equal(metrics.extendedCountdownUnitCount, 4, `${label}: extended deadline countdown keeps four time units`);
    assert.equal(metrics.extendedCountdownColumns, windowWidthForLabel(label) <= 760 ? 2 : 4, `${label}: extended deadline countdown uses four desktop tiles and a two-by-two phone grid`);
    assert.equal(metrics.extendedCountdownFits, true, `${label}: extended deadline countdown fits without overflow: ${JSON.stringify(metrics.extendedCountdownFitDebug)}`);
-  assert.ok(metrics.faqAnswerFontSize >= (windowWidthForLabel(label) <= 760 ? 14 : 15), `${label}: FAQ answer text remains readable at the intended size`);
-  assert.ok(metrics.faqBoldSubparts >= 20, `${label}: FAQ answer key points are emphasized`);
   assert.equal(metrics.headerSocialLinks.length, 2, `${label}: Facebook and Instagram links are present in the mobile header`);
   assert.deepEqual(metrics.headerSocialLinks.map(x=>x.href), ["https://www.facebook.com/xcelenge","https://www.instagram.com/itsmakisha"], `${label}: header social links open the organiser profiles`);
   assert.ok(metrics.headerSocialLinks.every(x=>x.label && (label.startsWith("desktop") || (x.rect.width>=31 && x.rect.height>=31))), `${label}: header social links retain accessible labels and mobile hit areas: ${JSON.stringify(metrics.headerSocialLinks)}`);
@@ -1081,6 +1079,8 @@ async function inspect(label, contextOptions) {
   await page.waitForFunction(() => !document.querySelector(".site-header")?.classList.contains("is-footer-visible"));
 
   await page.screenshot({ path: `artifacts/${label}.png`, fullPage: true });
+  assert.ok(metrics.faqAnswerFontSize >= (windowWidthForLabel(label) <= 760 ? 14 : 15), `${label}: FAQ answer text remains readable at the intended size`);
+  assert.ok(metrics.faqBoldSubparts >= 20, `${label}: FAQ answer key points are emphasized`);
   await context.close();
 }
 async function inspectAdminPasswordRecovery() {
