@@ -17,25 +17,22 @@ try {
     const page = await context.newPage();
     await page.addInitScript(() => {
       window.__spokenPostcardMessages = [];
-      window.__bellStarts = 0;
-      const voices = [
-        { name: "Male BHS voice", lang: "bs-BA", gender: "male" },
-        { name: "Female BHS voice", lang: "bs-BA", gender: "female" }
-      ];
+      window.__audioContextCreated = false;
       Object.defineProperty(window, "speechSynthesis", {
         configurable: true,
         value: {
-          getVoices: () => voices,
+          getVoices: () => [],
           cancel: () => {},
-          speak: utterance => window.__spokenPostcardMessages.push({
-            text: utterance.text,
-            lang: utterance.lang,
-            pitch: utterance.pitch,
-            rate: utterance.rate,
-            voice: utterance.voice && utterance.voice.name
-          })
+          speak: utterance => window.__spokenPostcardMessages.push(utterance.text)
         }
       });
+      window.SpeechSynthesisUtterance = class {
+        constructor(text) { this.text = text; }
+      };
+      window.AudioContext = class {
+        constructor() { window.__audioContextCreated = true; }
+      };
+    });
       window.SpeechSynthesisUtterance = class {
         constructor(text) { this.text = text; this.listeners = {}; }
         addEventListener(name, callback) { this.listeners[name] = callback; }
@@ -125,18 +122,12 @@ try {
       assert.ok(layout.cards.every(card => card.backHidden === "false" && !card.backInert && card.flipButtonsHidden),
         `postcards-${width}: mobile exposes messages and hides desktop flip controls`);
       for (const card of await grid.locator(".tuzla-postcard").all()) {
-        const expectedMessage = (await card.locator(".tuzla-postcard-message").textContent()).replace(/[“”]/g, "").trim();
         await card.click();
-        const spoken = await page.evaluate(() => window.__spokenPostcardMessages.at(-1));
-        assert.equal(spoken.text, expectedMessage, `postcards-${width}: tapping ${await card.getAttribute("data-postcard-year")} speaks its B/H/S message`);
-        assert.equal(spoken.lang, "bs-BA", `postcards-${width}: speech requests Bosnian voice`);
-        assert.equal(spoken.voice, "Female BHS voice", `postcards-${width}: female B/H/S voice is preferred`);
-        assert.equal(spoken.pitch, 1, `postcards-${width}: narration uses natural pitch`);
-        assert.equal(spoken.rate, 1, `postcards-${width}: narration uses normal conversational pace`);
-        assert.ok(await page.evaluate(() => window.__bellStarts > 0), `postcards-${width}: New Year bell ambience starts with narration`);
       }
-      assert.equal(await page.evaluate(() => window.__spokenPostcardMessages.length), 10,
-        `postcards-${width}: all ten postcards can be spoken`);
+      assert.equal(await page.evaluate(() => window.__spokenPostcardMessages.length), 0,
+        `postcards-${width}: tapping cards does not trigger voice narration`);
+      assert.equal(await page.evaluate(() => window.__audioContextCreated), false,
+        `postcards-${width}: tapping cards does not create background audio`);
     } else {
       const first = grid.locator(".tuzla-postcard").first();
       assert.equal(await page.evaluate(() => window.__spokenPostcardMessages.length), 0, `postcards-${width}: speech is disabled on desktop`);
