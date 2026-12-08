@@ -2002,3 +2002,20 @@ html body #glavni-sadrzaj section#rezultati > .wrap > #poredak {
     text-decoration: none !important;
   }
 }
+
+
+/* Hide the numbered 01/02/03 callout block in the issue-report section
+   on every screen size; the form then follows directly after the intro. */
+html body #glavni-sadrzaj #prijavi-problem .issue-report-copy .issue-report-points {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html body #glavni-sadrzaj #prijavi-problem.issue-report-section {
+  row-gap: 20px !important;
+}
+html body #glavni-sadrzaj #prijavi-problem .issue-report-copy {
+  margin-bottom: 0 !important;
+}
