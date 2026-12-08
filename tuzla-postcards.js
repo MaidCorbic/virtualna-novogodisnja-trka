@@ -9,7 +9,7 @@
     bs: {
       flip: "Okreni razglednicu", back: "Vrati razglednicu", santa: "Poruka Djeda Mraza",
       note: "Autorska poruka inspirisana godinom — nije historijski citat.",
-      source: "Izvor događaja i fotografije", image: "Arhivska fotografija",
+      source: "Izvor događaja", photoSource: "Foto-arhiva", image: "Arhivska fotografija",
       cards: [
         ["Početak novogodišnje tradicije","Prvi veliki doček na Trgu slobode uz Amela Ćurića i vatromet.","Tuzla je te noći pokazala da trg može biti dnevna soba cijelog grada.","Kad se ljudi okupe s osmijehom, nastane uspomena koju nijedan snijeg ne može prekriti. Čuvajte jedni druge i u novu godinu ponesite dobrotu."],
         ["The Frajle i praznični trg","The Frajle, lokalni izvođači i vatromet na Trgu slobode.","Pjesma je povezala više od deset hiljada okupljenih na gradskom trgu.","Neka vam svaki novi početak bude kao dobra pjesma — da se pjeva zajedno, od srca i bez žurbe. Ostavite mjesta za radost."],
@@ -26,7 +26,7 @@
     en: {
       flip: "Turn postcard", back: "Return postcard", santa: "Santa's message",
       note: "An original message inspired by the year — not a historical quote.",
-      source: "Event and photo source", image: "Archive photograph",
+      source: "Event source", photoSource: "Photo archive", image: "Archive photograph",
       cards: [
         ["The beginning of a New Year tradition","The first major public celebration at Freedom Square with Amel Ćurić and fireworks.","The square became a meeting place for the whole city.","When people gather with a smile, they create a memory no snowfall can cover. Look after one another and carry kindness into the new year."],
         ["The Frajle and the festive square","The Frajle, local performers and fireworks at Freedom Square.","More than ten thousand people gathered in the city square.","May every new beginning feel like a good song — shared, heartfelt and unhurried. Leave room for joy."],
@@ -43,7 +43,7 @@
     de: {
       flip: "Postkarte umdrehen", back: "Postkarte zurückdrehen", santa: "Botschaft vom Weihnachtsmann",
       note: "Eine eigens verfasste, vom Jahr inspirierte Botschaft — kein historisches Zitat.",
-      source: "Quelle des Ereignisses und des Fotos", image: "Archivfoto",
+      source: "Quelle des Ereignisses", photoSource: "Fotoarchiv", image: "Archivfoto",
       cards: [
         ["Der Beginn einer Neujahrstradition","Der erste große öffentliche Jahreswechsel auf dem Freiheitsplatz mit Amel Ćurić und Feuerwerk.","Der Platz wurde zum Treffpunkt der ganzen Stadt.","Wenn Menschen mit einem Lächeln zusammenkommen, entsteht eine Erinnerung, die kein Schnee bedecken kann. Passt aufeinander auf und nehmt Freundlichkeit mit ins neue Jahr."],
         ["The Frajle und der festliche Platz","The Frajle, lokale Künstler und Feuerwerk auf dem Freiheitsplatz.","Mehr als zehntausend Menschen versammelten sich auf dem Stadtplatz.","Möge jeder Neuanfang wie ein gutes Lied sein — gemeinsam, von Herzen und ohne Eile. Lasst Platz für Freude."],
@@ -64,7 +64,7 @@
     { year: "2017", image: "https://static.klix.ba/media/images/vijesti/b_180101006.jpg?v=1", alt: "Vatromet i publika na Trgu slobode u Tuzli", credit: "Foto: Darko Zabuš / Klix.ba", source: "https://www.klix.ba/magazin/muzika/tuzlaci-uz-grupu-the-frajle-i-spektakularan-vatromet-docekali-2018-godinu/180101006" },
     { year: "2018", image: "https://static.klix.ba/media/images/vijesti/b_190101001.jpg?v=1", alt: "Vatromet iznad publike na Trgu slobode tokom dočeka 2019.", credit: "Foto: D. Z. / Klix.ba", source: "https://www.klix.ba/magazin/tuzlaci-uz-plavi-orkestar-i-spektakularan-vatromet-usli-u-2019-godinu/190101001" },
     { year: "2019", image: "https://static.klix.ba/media/images/vijesti/b_200103062.jpg?v=1", alt: "Publika na Trgu slobode tokom dočeka 2020. godine", credit: "Foto: A. K. / Klix.ba", source: "https://www.klix.ba/vijesti/bih/tuzla-oborila-svoj-rekord-na-javnom-doceku-nove-godine/200103062" },
-    { year: "2020", image: "https://tztz.ba/ba/foto-tuzla-nocnom-u-novogodisnjem-odijelu/tzngd0008/", alt: "Praznično osvijetljen Trg slobode u Tuzli u zimskom periodu", credit: "Foto: Turistička zajednica grada Tuzle · arhiva", source: "https://www.klix.ba/vijesti/bih/vise-od-10-hiljada-tuzlaka-uz-zabranjeno-pusenje-docekalo-novu-godinu/230101001" },
+    { year: "2020", image: "https://tztz.ba/ba/foto-tuzla-nocnom-u-novogodisnjem-odijelu/tzngd0008/", alt: "Praznično osvijetljen Trg slobode u Tuzli u zimskom periodu", credit: "Foto: Turistička zajednica grada Tuzle · arhiva", source: "https://www.klix.ba/vijesti/bih/vise-od-10-hiljada-tuzlaka-uz-zabranjeno-pusenje-docekalo-novu-godinu/230101001", photoSource: "https://tztz.ba/ba/foto-tuzla-nocnom-u-novogodisnjem-odijelu/" },
     { year: "2021", image: "https://volimtuzlu.ba/images/stories/2021/12/NGdocek.jpg", alt: "Pripreme za javni doček 2022. godine na Trgu slobode", credit: "Foto: arhiva Volim Tuzlu", source: "https://volimtuzlu.ba/index.php/grad-tuzla/grad-tuzla-novosti/15001-javni-docek-nove-godine-u-tuzli" },
     { year: "2022", image: "https://static.klix.ba/media/images/vijesti/b_230101001.jpg?v=1", alt: "Vatromet i publika na Trgu slobode tokom dočeka 2023.", credit: "Foto: A. K. / Klix.ba", source: "https://www.klix.ba/vijesti/bih/vise-od-10-hiljada-tuzlaka-uz-zabranjeno-pusenje-docekalo-novu-godinu/230101001" },
     { year: "2023", image: "https://www.vijesti.ba/fajlovi/news_image/viber-slika-2023-12-31-23-53-14-995-copy_6591f53216423.jpg", alt: "Publika na Trgu slobode u Tuzli tokom dočeka 2024. godine", credit: "Foto: Vijesti.ba", source: "https://www.vijesti.ba/clanak/625570/pocela-zabava-u-tuzli-ocekuje-se-preko-10-hiljada-gradjana" },
@@ -120,10 +120,13 @@
                 <h3>${escapeHtml(card[0])}</h3>
                 <span class="tuzla-postcard-message-label">${strings.santa}</span>
                 <p class="tuzla-postcard-message">“${escapeHtml(card[3])}”</p>
-                <p class="tuzla-postcard-event">${escapeHtml(card[2])}</p>
+                <p class="tuzla-postcard-event">${escapeHtml(card[1])} ${escapeHtml(card[2])}</p>
               </div>
               <div class="tuzla-postcard-back-bottom">
-                <a class="tuzla-postcard-source" href="${record.source}" target="_blank" rel="noopener noreferrer">${sourceLabel} ↗</a>
+                <span class="tuzla-postcard-source-links">
+                  <a class="tuzla-postcard-source" href="${record.source}" target="_blank" rel="noopener noreferrer">${sourceLabel} ↗</a>
+                  ${record.photoSource ? `<a class="tuzla-postcard-source" href="${record.photoSource}" target="_blank" rel="noopener noreferrer">${strings.photoSource} ↗</a>` : ""}
+                </span>
                 <button class="tuzla-postcard-flip tuzla-postcard-flip-back" type="button" data-postcard-flip aria-pressed="true" aria-label="${strings.back}">${strings.back}</button>
               </div>
               <p class="tuzla-postcard-note">${strings.note}</p>
