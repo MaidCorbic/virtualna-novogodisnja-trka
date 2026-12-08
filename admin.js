@@ -979,7 +979,13 @@ function renderParticipants(){
  participantsBody.replaceChildren();
  if(!rows.length){const tr=document.createElement("tr"),td=cell("Nema učesnika koji odgovaraju odabranim kriterijima.","empty-cell");td.colSpan=10;tr.append(td);participantsBody.append(tr);return;}
  for(const p of rows){
-  const tr=document.createElement("tr"),name=element("span","primary-cell",p.full_name);name.append(element("span","secondary-cell",p.participant_code));tr.append(cell(name));
+  const tr=document.createElement("tr"),nameEditor=element("div","admin-participant-name-editor");
+  const nameParts=String(p.full_name||"").trim().split(/\s+/).filter(Boolean);
+  const firstName=element("input","admin-participant-name-input"),lastName=element("input","admin-participant-name-input");
+  firstName.type="text";firstName.maxLength=80;firstName.autocomplete="given-name";firstName.placeholder="Ime";firstName.value=nameParts.shift()||"";firstName.setAttribute("aria-label","Ime učesnika");
+  lastName.type="text";lastName.maxLength=100;lastName.autocomplete="family-name";lastName.placeholder="Prezime";lastName.value=nameParts.join(" ");lastName.setAttribute("aria-label","Prezime učesnika");
+  const nameSave=actionButton("Sačuvaj ime","secondary",()=>saveParticipantName(p,firstName,lastName,nameSave));
+  nameEditor.append(firstName,lastName,nameSave,element("span","secondary-cell",p.participant_code));tr.append(cell(nameEditor));
   const contact=document.createElement("div");contact.append(element("span","primary-cell",p.email),element("span","secondary-cell",p.is_minor?"Maloljetni učesnik":"Punoljetni učesnik"));
   if(p.is_minor&&p.guardian_name)contact.append(element("span","secondary-cell","Staratelj: "+p.guardian_name));contact.append(element("span","secondary-cell","Dob: "+(p.age??"—")+" godina"));tr.append(cell(contact));
   tr.append(cell(genderLabels[p.gender]||"Nije navedeno"));
@@ -1060,6 +1066,25 @@ function actionButton(label, kind, handler) {
     }
   });
   return button;
+}
+
+async function saveParticipantName(participant, firstInput, lastInput, button) {
+  if(!adminCan("registrations.manage")){setMessage(dashboardMessage,"Tvoj administratorski nalog nema ovlaštenje za uređivanje podataka učesnika.","error");return;}
+  const firstName=firstInput.value.trim().replace(/\s+/g," ");
+  const lastName=lastInput.value.trim().replace(/\s+/g," ");
+  if(!firstName||!lastName){setMessage(dashboardMessage,"Unesi i ime i prezime učesnika.","error");return;}
+  if(firstName.length>80||lastName.length>100){setMessage(dashboardMessage,"Ime može imati najviše 80, a prezime 100 znakova.","error");return;}
+  const fullName=firstName+" "+lastName;
+  const previousName=participant.full_name||"";
+  if(fullName===previousName){setMessage(dashboardMessage,"Ime i prezime nisu promijenjeni.");return;}
+  button.disabled=true;
+  const {error}=await raceSupabase.from("participants").update({full_name:fullName}).eq("id",participant.id);
+  button.disabled=false;
+  if(error){setMessage(dashboardMessage,"Ime i prezime nisu sačuvani: "+error.message,"error");return;}
+  participant.full_name=fullName;
+  await writeAuditLog("participant_name_update","participant",participant.id,"Ažurirano ime i prezime učesnika "+participant.participant_code,{participant_code:participant.participant_code,before:{full_name:previousName},after:{full_name:fullName}});
+  await loadParticipantsPage();
+  setMessage(dashboardMessage,"Ime i prezime su sačuvani. Javni poredak će prikazati novo ime pri sljedećem osvježavanju.","success");
 }
 
 async function saveParticipantClub(participant, input, button) {
