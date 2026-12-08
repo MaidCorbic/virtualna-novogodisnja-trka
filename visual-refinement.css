@@ -3017,3 +3017,22 @@ html[data-theme="light"] body #glavni-sadrzaj section#organizator .organizer-cop
   color: #f2f7fc !important;
   -webkit-text-fill-color: #f2f7fc !important;
 }
+
+
+/* Organizer contact button: solid deep navy. */
+html body #glavni-sadrzaj section#organizator .organizer-contact-link,
+html body #glavni-sadrzaj #organizator .organizer-contact-link {
+  background: #071b33 !important;
+  background-image: none !important;
+  border: 1px solid #244968 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  box-shadow: 0 9px 22px rgba(5, 20, 38, .25), inset 0 1px 0 rgba(255,255,255,.1) !important;
+}
+html body #glavni-sadrzaj section#organizator .organizer-contact-link:hover,
+html body #glavni-sadrzaj #organizator .organizer-contact-link:hover {
+  background: #102c4b !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
