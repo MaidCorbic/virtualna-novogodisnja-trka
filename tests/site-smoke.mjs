@@ -734,6 +734,9 @@ async function inspect(label, contextOptions) {
     activityReviewColumns: (() => { const grid=document.querySelector("#dostava-aktivnosti .activity-review-flow .activity-review-steps"); return grid?getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length:0; })(),
     activityReviewFlowFits: (() => { const section=document.querySelector("#dostava-aktivnosti .activity-review-flow"),grid=section?.querySelector(".activity-review-steps"),cards=[...(grid?.querySelectorAll(":scope > article")||[])]; if(!section||!grid||cards.length!==4)return false; const s=section.getBoundingClientRect(); return s.width>0&&s.left>=-1&&s.right<=window.innerWidth+1&&cards.every(card=>{const r=card.getBoundingClientRect();return r.width>0&&r.left>=s.left-1&&r.right<=s.right+1&&card.scrollWidth<=card.clientWidth+2;}); })(),
     activityReviewLinks: (() => { const status=document.querySelector(".activity-review-flow a[href='#provjera-statusa']"),awards=document.querySelector(".activity-review-flow a[href='#nagrade']"); return !!status&&!!awards; })(),
+     activityReviewBodyFontSize: (() => { const el=document.querySelector("#dostava-aktivnosti .activity-review-flow .activity-review-steps p"); return el?parseFloat(getComputedStyle(el).fontSize):0; })(),
+     activityReviewNoteFontSize: (() => { const el=document.querySelector("#dostava-aktivnosti .activity-review-flow .activity-review-note"); return el?parseFloat(getComputedStyle(el).fontSize):0; })(),
+     activityReviewMobileLinkHeight: (() => { const el=document.querySelector("#dostava-aktivnosti .activity-review-flow .activity-review-step-link"); return el?el.getBoundingClientRect().height:0; })(),
     activityContentSafe: (() => {
       const cards = [...document.querySelectorAll("#aktivnosti .activity-tile-premium")];
       return cards.length === 9 && cards.every(card => {
@@ -817,6 +820,9 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.activityReviewColumns, windowWidthForLabel(label) > 1100 ? 4 : windowWidthForLabel(label) > 760 ? 2 : 1, `${label}: activity review guide uses the planned desktop, tablet and mobile grids`);
   assert.equal(metrics.activityReviewFlowFits, true, `${label}: activity review cards fit without horizontal overflow`);
   assert.equal(metrics.activityReviewLinks, true, `${label}: activity review links lead to participant status and awards`);
+   assert.ok(metrics.activityReviewBodyFontSize >= (windowWidthForLabel(label) <= 760 ? 12.5 : 12), `${label}: activity review copy remains readable`);
+   assert.ok(metrics.activityReviewNoteFontSize >= 11.5, `${label}: activity review note remains readable`);
+   if(windowWidthForLabel(label) > 0 && windowWidthForLabel(label) <= 760) assert.ok(metrics.activityReviewMobileLinkHeight >= 40, `${label}: activity review links have comfortable touch height`);
   assert.ok(metrics.faqAnswerFontSize >= (windowWidthForLabel(label) <= 760 ? 14 : 15), `${label}: FAQ answer text remains readable at the intended size`);
   assert.ok(metrics.faqBoldSubparts >= 20, `${label}: FAQ answer key points are emphasized`);
   assert.equal(metrics.headerSocialLinks.length, 2, `${label}: Facebook and Instagram links are present in the mobile header`);
