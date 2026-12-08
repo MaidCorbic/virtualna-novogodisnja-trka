@@ -139,7 +139,40 @@ if (form) {
       giftOpen.className = "registration-result-gift";
       giftOpen.textContent = t("Otvori svoj trkački poklon");
       giftOpen.addEventListener("click", () => giftDialog.showModal());
-      result.append(heading, code, token, warning, copy, save, giftOpen);
+      const dicePalette = [
+        { face: "#ef476f", top: "#ff8aa3", side: "#bd294e" },
+        { face: "#06a6a6", top: "#5bd1c8", side: "#087b83" },
+        { face: "#4f7cff", top: "#91aaff", side: "#3154bd" },
+        { face: "#f4a62a", top: "#ffd078", side: "#bd7414" },
+        { face: "#8b5cf6", top: "#b89aff", side: "#6037bd" },
+        { face: "#20a464", top: "#73d69b", side: "#147346" },
+        { face: "#e45bba", top: "#f39bd8", side: "#a93787" },
+        { face: "#d15b36", top: "#f49a70", side: "#963b25" },
+        { face: "#3989a8", top: "#82c5dc", side: "#236078" },
+        { face: "#a1a92c", top: "#d0d66a", side: "#6c7418" },
+        { face: "#cf477d", top: "#f28fb2", side: "#96305a" },
+        { face: "#64748b", top: "#a5b4c6", side: "#3d4c61" }
+      ];
+      const participantNumber = Number(String(registration.participant_code).match(/(\\d+)$/)?.[1] || 0);
+      const diceColor = dicePalette[participantNumber % dicePalette.length];
+      const participantDice = document.createElement("div");
+      participantDice.className = "participant-color-dice";
+      participantDice.style.setProperty("--dice-face", diceColor.face);
+      participantDice.style.setProperty("--dice-top", diceColor.top);
+      participantDice.style.setProperty("--dice-side", diceColor.side);
+      participantDice.setAttribute("role", "img");
+      participantDice.setAttribute("aria-label", t("Tvoja jedinstvena boja učesnika"));
+      const diceTop = document.createElement("span");
+      diceTop.className = "participant-color-dice__top";
+      const diceFront = document.createElement("span");
+      diceFront.className = "participant-color-dice__front";
+      const diceSide = document.createElement("span");
+      diceSide.className = "participant-color-dice__side";
+      participantDice.append(diceTop, diceFront, diceSide);
+      const diceLabel = document.createElement("p");
+      diceLabel.className = "participant-color-dice-label";
+      diceLabel.textContent = t("Tvoja boja učesnika");
+      result.append(heading, participantDice, diceLabel, code, token, warning, copy, save, giftOpen);
 
       const giftDialog = document.createElement("dialog");
       giftDialog.className = "runner-gift-dialog";
