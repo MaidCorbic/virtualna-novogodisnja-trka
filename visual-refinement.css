@@ -2708,3 +2708,34 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-ch
   text-align: center !important;
   vertical-align: middle !important;
 }
+
+/* Temporary section collapse controls; refresh restores all sections expanded. */
+#glavni-sadrzaj > section.section-collapse-enabled { position:relative !important; }
+#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle {
+ position:absolute !important; z-index:30 !important; top:12px !important; right:12px !important;
+ display:inline-flex !important; align-items:center !important; justify-content:center !important; gap:6px !important;
+ min-width:36px !important; min-height:36px !important; padding:7px 10px !important;
+ border:1px solid rgba(86,126,151,.28) !important; border-radius:999px !important;
+ background:rgba(239,247,251,.96) !important; color:#244d65 !important; -webkit-text-fill-color:#244d65 !important;
+ box-shadow:0 3px 12px rgba(20,48,68,.10) !important; font:800 10px/1.1 Inter,sans-serif !important;
+ cursor:pointer !important; -webkit-tap-highlight-color:transparent;
+}
+#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle:focus-visible { outline:3px solid #2b829b !important; outline-offset:3px !important; }
+.section-collapse-arrow { display:inline-block; font-size:18px; line-height:.8; }
+.section-collapse-label { display:none; max-width:min(48vw,260px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed {
+ box-sizing:border-box !important; min-height:58px !important; max-height:76px !important; height:auto !important;
+ margin-block:10px !important; padding:10px 58px 10px 14px !important; overflow:hidden !important; border-radius:14px !important;
+}
+#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > :not(.section-collapse-toggle) { display:none !important; }
+#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle {
+ position:relative !important; inset:auto !important; display:inline-flex !important; max-width:100% !important;
+ min-height:38px !important; justify-content:flex-start !important; padding:8px 12px !important;
+}
+#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed .section-collapse-label { display:inline-block !important; }
+#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed .section-collapse-arrow { transform:rotate(180deg); }
+@media (max-width:760px) {
+ #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle { top:8px !important; right:8px !important; min-width:34px !important; min-height:34px !important; padding:6px 9px !important; }
+ #glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed { min-height:56px !important; max-height:70px !important; padding:8px 48px 8px 10px !important; }
+ #glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle { width:100% !important; }
+}
