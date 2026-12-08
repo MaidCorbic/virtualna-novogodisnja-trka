@@ -625,3 +625,23 @@ html[data-palette="dark"] body #glavni-sadrzaj .extended-countdown-shell{
     overflow-wrap:break-word!important;
   }
 }
+
+/* Give the four-step introduction the full desktop card width before locking it to one line. */
+@media(min-width:1024px){
+  html body #glavni-sadrzaj .activity-review-flow .activity-review-heading{
+    width:100%!important;
+    max-width:none!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+  html body #glavni-sadrzaj .activity-review-flow .activity-review-heading>p.activity-review-desktop-line{
+    display:block!important;
+    width:100%!important;
+    max-width:none!important;
+    white-space:nowrap!important;
+    text-wrap:nowrap!important;
+    overflow-wrap:normal!important;
+    font-size:12px!important;
+    letter-spacing:-.02em!important;
+  }
+}
