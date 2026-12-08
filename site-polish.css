@@ -3022,3 +3022,53 @@ html body #glavni-sadrzaj #volonteri .volunteer-form-heading > * {
     text-align: center !important;
   }
 }
+
+
+/* Requested visual refinements — 08 Dec 2026. */
+/* Finisher wall and organizer statement use white headings. */
+html body #glavni-sadrzaj #zid-finishera > h3,
+html body #glavni-sadrzaj #organizator #organizer-title,
+html body #glavni-sadrzaj #organizator #organizer-title em {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  background: none !important;
+  text-shadow: 0 2px 14px rgba(4,18,34,.3) !important;
+}
+/* Give the second hero line a distinct, quieter typographic treatment. */
+html body #glavni-sadrzaj #pocetak .hero-copy h1 em {
+  display: inline-block !important;
+  margin-top: .08em !important;
+  font-family: Inter, system-ui, sans-serif !important;
+  font-size: .72em !important;
+  font-weight: 650 !important;
+  letter-spacing: -.045em !important;
+  line-height: 1.08 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+/* Center the privacy summary label within its disclosure row. */
+html body #glavni-sadrzaj #privatnost .privacy-note-details > summary {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) auto !important;
+  align-items: center !important;
+}
+html body #glavni-sadrzaj #privatnost .privacy-note-details > summary .privacy-note-tag,
+html body #glavni-sadrzaj #privatnost .privacy-note-details > summary .privacy-note-title,
+html body #glavni-sadrzaj #privatnost .privacy-note-details > summary .privacy-note-hint {
+  grid-column: 1 !important;
+  width: 100% !important;
+  text-align: center !important;
+  justify-self: center !important;
+}
+html body #glavni-sadrzaj #privatnost .privacy-note-details > summary .privacy-note-toggle {
+  grid-column: 2 !important;
+  grid-row: 1 / span 3 !important;
+}
+@media (max-width:760px) {
+  html body #glavni-sadrzaj #pocetak .hero-copy h1 em {
+    font-size: .68em !important;
+  }
+  html body #glavni-sadrzaj #privatnost .privacy-note-details > summary {
+    padding-inline: 12px !important;
+  }
+}
