@@ -450,6 +450,12 @@ async function inspect(label, contextOptions) {
     await page.waitForFunction(() => !document.querySelector("#tuzla-history-book-opened")?.hidden && document.querySelector("#tuzla-history-book-right .tuzla-history-page-content h3")?.textContent.trim());
     assert.equal(await page.locator("#tuzla-history-book-opened").isVisible(), true, `${label}: the history book opens from its cover`);
     assert.equal(await page.locator("#tuzla-history-book-cover").isHidden(), true, `${label}: the hard cover is hidden while the book is open`);
+    const archivalPhoto = page.locator("#tuzla-history-book .tuzla-history-page-photo img").first();
+    const archivalPhotoSource = page.locator("#tuzla-history-book .tuzla-history-page-photo a").first();
+    const openingTextSource = page.locator("#tuzla-history-book .tuzla-history-page-source a").first();
+    assert.ok((await archivalPhoto.getAttribute("src"))?.endsWith("_002-nasl-300x240.jpg"), `${label}: opening chapter uses the verified Soni Square archive image`);
+    assert.equal(await archivalPhotoSource.getAttribute("href"), "https://untz.ba/en/dariah-tuzla/historical-photographs-of-tuzla/", `${label}: archival photo has its University of Tuzla source`);
+    assert.equal(await openingTextSource.getAttribute("href"), "https://grad.tuzla.ba/tuzla/historija-tuzle/", `${label}: historical text cites the City of Tuzla source`);
     const firstBookTitle = await page.locator("#tuzla-history-book-right .tuzla-history-page-content h3").textContent();
     assert.ok(firstBookTitle?.trim(), `${label}: the opening page contains the first historical chapter`);
     if (label === "mobile-390") {
