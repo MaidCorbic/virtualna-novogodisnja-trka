@@ -3055,3 +3055,18 @@ html body #glavni-sadrzaj #organizator .organizer-contact-link:hover {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+
+/* Organizer section: change the light ORGANIZATOR label pill to deep navy. */
+html body #glavni-sadrzaj section#organizator .section-kicker {
+  background: #071b33 !important;
+  background-image: none !important;
+  border: 1px solid #244968 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  box-shadow: 0 5px 14px rgba(5, 20, 38, .2) !important;
+}
+html body #glavni-sadrzaj section#organizator .section-kicker * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
