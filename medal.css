@@ -59,3 +59,42 @@ html[data-theme="dark"] #medal-theme-toggle{border-color:#48657d;background:#1a3
  .brand small{font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){#medal-theme-toggle{transition:none}}
+
+/* Premium presentation layer for the digital diploma page. */
+body{background:radial-gradient(ellipse at 12% 0%,rgba(191,211,224,.58),transparent 38%),radial-gradient(ellipse at 90% 80%,rgba(216,195,153,.2),transparent 35%),linear-gradient(180deg,#f7f9fc,#edf2f7)!important}
+header{backdrop-filter:blur(14px);box-shadow:0 5px 22px rgba(20,43,63,.045)}
+main{margin-top:clamp(38px,6vw,70px)!important}
+.intro{margin-bottom:34px!important}
+.intro .eyebrow{display:inline-flex;padding:8px 13px;border:1px solid #e5d8be;border-radius:999px;background:rgba(255,250,240,.85);box-shadow:0 5px 15px rgba(127,96,46,.07)}
+.intro h1{font-family:Inter,system-ui,sans-serif;font-weight:850;letter-spacing:-.055em}
+.intro p{max-width:630px;margin:14px auto 0;line-height:1.8}
+.verify-form{gap:15px!important;padding:clamp(20px,3vw,30px)!important;border:1px solid #dce5ed!important;border-radius:22px!important;box-shadow:0 22px 55px rgba(17,43,67,.1),inset 0 1px 0 #fff!important}
+.verify-form label{display:grid;gap:6px;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.verify-form input{min-height:50px;margin:0!important;padding:13px 14px!important;border-radius:11px!important;background:#fbfdff}
+.verify-form button{min-height:50px;border-radius:12px;font-size:13px;letter-spacing:.05em}
+.medal-private-name-note{margin:3px auto 0!important;padding:11px 13px;border:1px solid #e3eaf0;border-radius:11px;background:#f5f8fa;line-height:1.65}
+.medal-art{min-height:455px!important;padding:44px 25px!important;border-width:9px!important;border-radius:30px!important;background:radial-gradient(circle at 50% 26%,#315b7c,#122e49 57%,#091b30 100%)!important;box-shadow:0 28px 65px rgba(8,28,46,.28),inset 0 0 0 1px rgba(255,255,255,.18)!important}
+.medal-art:before,.medal-art:after{width:300px;height:300px;border-color:rgba(232,196,119,.24)!important}
+.medal-star{font-size:64px!important;text-shadow:0 0 28px rgba(232,196,119,.34)}
+.medal-art h2{font-weight:900;text-shadow:0 5px 24px rgba(0,0,0,.2)}
+.medal-name{max-width:90%;line-height:1.25}
+.medal-distance{margin-top:6px;padding:13px 25px;border:1px solid rgba(232,196,119,.35);border-radius:17px;background:rgba(255,255,255,.07);backdrop-filter:blur(8px)}
+.medal-code{padding:8px 12px;border:1px solid rgba(255,255,255,.13);border-radius:999px;background:rgba(255,255,255,.055)}
+.medal-actions{gap:12px;margin:22px 0!important}
+.medal-actions button{min-height:46px;padding:12px 18px;border-radius:11px;background:linear-gradient(135deg,#176f76,#145867);box-shadow:0 9px 20px rgba(19,91,101,.16);transition:transform .18s ease,filter .18s ease}
+.medal-actions button:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.medal-actions .secondary{background:#e8eef4!important;border:1px solid #d4dfe8!important}
+.privacy-note{max-width:680px;margin:0 auto;padding:14px 17px;border:1px solid #dce5eb;border-radius:13px;background:rgba(255,255,255,.68);line-height:1.7}
+html[data-theme="dark"] body{background:radial-gradient(ellipse at 10% 0%,rgba(43,102,136,.25),transparent 40%),linear-gradient(180deg,#081525,#0b1c30 58%,#081525)!important}
+html[data-theme="dark"] .verify-form{box-shadow:0 22px 52px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.05)!important}
+html[data-theme="dark"] .medal-private-name-note{background:#142d43;border-color:#36536b;color:#bdcbd8}
+html[data-theme="dark"] .privacy-note{background:rgba(20,42,61,.72);border-color:#35516a}
+@media(max-width:560px){
+main{margin-top:29px!important}.intro{margin-bottom:23px!important}
+.verify-form{border-radius:17px!important}
+.medal-art{min-height:370px!important;padding:28px 14px!important;border-width:6px!important;border-radius:21px!important}
+.medal-star{font-size:52px!important}.medal-distance{padding:10px 17px}
+.medal-actions{gap:9px;margin-top:16px!important}
+}
+@media(hover:none),(pointer:coarse){.medal-actions button:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.medal-actions button{transition:none}}
