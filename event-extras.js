@@ -163,21 +163,13 @@ async function loadPublicClubRanking() {
       clubRankingHost.append(empty);
       return;
     }
-    data.forEach((club, index) => {
+    data.forEach((club) => {
       const item = document.createElement("li");
       item.className = "public-club-ranking-row";
-      const rank = document.createElement("span");
-      rank.className = "public-club-ranking-rank";
-      rank.textContent = String(club.rank_no || index + 1);
       const name = document.createElement("strong");
       name.className = "public-club-ranking-name";
       name.textContent = club.club_name || "—";
-      const stats = document.createElement("span");
-      stats.className = "public-club-ranking-stats";
-      const members = new Intl.NumberFormat(document.documentElement.lang || "bs").format(Number(club.participant_count || 0));
-      const kilometres = new Intl.NumberFormat(document.documentElement.lang || "bs", { maximumFractionDigits: 2 }).format(Number(club.approved_km || 0));
-      stats.textContent = labels.clubMembers + ": " + members + " · " + labels.clubKm + ": " + kilometres + " km";
-      item.append(rank, name, stats);
+      item.append(name);
       clubRankingHost.append(item);
     });
   } catch (error) {
