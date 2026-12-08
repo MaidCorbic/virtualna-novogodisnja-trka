@@ -9,13 +9,13 @@ function init() {
   const title=(heading?.textContent||section.getAttribute("aria-label")||section.id||("Sekcija "+(i+1))).replace(/\s+/g," ").trim().slice(0,70);
   const button=document.createElement("button"); button.type="button"; button.className="section-collapse-toggle";
   button.setAttribute("aria-expanded","true"); button.setAttribute("aria-label","Sakrij sekciju: "+title); button.title="Sakrij sekciju: "+title;
-  button.innerHTML='<span class="section-collapse-label">Sakrij</span>';
+  button.textContent="SAKRIJ";
   button.addEventListener("click",()=>{
    const collapsed=section.classList.toggle("section-is-collapsed");
    button.setAttribute("aria-expanded",String(!collapsed));
    button.setAttribute("aria-label",(collapsed?"Prikaži":"Sakrij")+" sekciju: "+title);
    button.title=(collapsed?"Prikaži":"Sakrij")+" sekciju: "+title;
-   button.querySelector(".section-collapse-label").textContent=collapsed?"Prikaži":"Sakrij";
+   button.textContent=collapsed?"PRIKAŽI":"SAKRIJ";
   });
   section.classList.add("section-collapse-enabled"); section.insertBefore(button,section.firstChild);
  });
