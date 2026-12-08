@@ -830,7 +830,7 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.activityGridColumns, windowWidthForLabel(label) <= 380 ? 1 : windowWidthForLabel(label) <= 1023 ? 2 : 3, `${label}: nine activities use the correct responsive grid`);
   assert.equal(metrics.participantCardsFit, true, `${label}: participant cards stay within the viewport`);
   assert.equal(metrics.workflowShortcuts, 4, `${label}: all four workflow shortcuts are present`);
-  assert.equal(metrics.privacyDisclosures, 8, `${label}: all eight privacy sections are interactive disclosures`);
+  assert.equal(metrics.privacyDisclosures, 10, `${label}: all ten privacy sections are interactive disclosures`);
   assert.equal(metrics.privacyMobileCardCollapsed, true, `${label}: mobile privacy disclosure is visible but initially collapsed`);
   if (label === "desktop") {
     assert.equal(await page.locator(".hero-challenge-track > .hero-event-card").count(), 1, "desktop: only the main-period hero card remains");
