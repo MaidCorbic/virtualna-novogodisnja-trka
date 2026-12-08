@@ -2035,3 +2035,69 @@ html body #glavni-sadrzaj #volonteri .community-volunteer-form {
 html body #glavni-sadrzaj #volonteri .community-volunteer-copy {
   gap: 0 !important;
 }
+
+
+/* Final responsive alignment and typography refinements. */
+html body #glavni-sadrzaj #volonteri .community-volunteer-copy,
+html body #glavni-sadrzaj #volonteri .community-volunteer-copy > *,
+html body #glavni-sadrzaj #volonteri .community-volunteer-copy .volunteer-intro {
+  text-align: center !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+html body #glavni-sadrzaj #volonteri .community-volunteer-copy > .section-kicker {
+  margin-inline: auto !important;
+}
+html body #glavni-sadrzaj #volonteri .community-volunteer-copy > h2,
+html body #glavni-sadrzaj #volonteri .community-volunteer-copy > p {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: auto !important;
+}
+html body #glavni-sadrzaj #rokovi .date-explainer,
+html body #glavni-sadrzaj #rokovi .date-explainer strong {
+  font-weight: 850 !important;
+}
+html body #glavni-sadrzaj #rokovi .date-explainer {
+  text-align: center !important;
+}
+html body #glavni-sadrzaj #zid-finishera .finisher-award-copy > p {
+  font-size: clamp(14px, 1.05vw, 16px) !important;
+  line-height: 1.7 !important;
+}
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading,
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading > div:first-child,
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading :is(.section-kicker, h3, p) {
+  text-align: center !important;
+  justify-items: center !important;
+  justify-content: center !important;
+  margin-inline: auto !important;
+}
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-controls {
+  margin-inline: auto !important;
+  justify-self: center !important;
+  justify-items: center !important;
+}
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-switch {
+  display: flex !important;
+  justify-content: center !important;
+  margin-inline: auto !important;
+}
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option {
+  border-color: #b18a54 !important;
+  background: #f2e5cf !important;
+  color: #684b2c !important;
+}
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option.is-active {
+  border-color: #285b68 !important;
+  background: #285b68 !important;
+  color: #fff !important;
+}
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option:hover {
+  filter: brightness(.96) !important;
+}
