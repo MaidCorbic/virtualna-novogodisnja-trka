@@ -1,0 +1,276 @@
+/* Activity evidence examples — responsive, accessible app-style mockups. */
+#dostava-aktivnosti .activity-proof-examples,
+#dostava-aktivnosti .activity-proof-examples *{
+  box-sizing:border-box;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples{
+  width:100%!important;max-width:1080px!important;margin:30px auto 6px!important;
+  padding:clamp(18px,2.7vw,30px)!important;
+  border:1px solid rgba(171,145,101,.34)!important;border-radius:22px!important;
+  background:linear-gradient(145deg,#f4f8fb 0%,#fffaf1 100%)!important;
+  box-shadow:0 15px 36px rgba(22,48,69,.075),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  color:#18364d!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples-heading{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  width:100%!important;max-width:760px!important;margin:0 auto 22px!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples-heading .section-kicker{
+  margin:0 auto 9px!important;color:#9b7136!important;
+  font-size:10px!important;font-weight:900!important;letter-spacing:.14em!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples-heading h4{
+  width:100%!important;margin:0 auto 9px!important;color:#173952!important;
+  font-family:"Sora","Inter",sans-serif!important;font-size:clamp(19px,2vw,24px)!important;
+  font-weight:850!important;line-height:1.25!important;letter-spacing:-.035em!important;
+  text-align:center!important;text-wrap:balance!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples-heading p{
+  width:100%!important;max-width:64ch!important;margin:0 auto!important;
+  color:#5e7486!important;font-size:14px!important;font-weight:600!important;
+  line-height:1.7!important;text-align:center!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;gap:16px!important;width:100%!important;min-width:0!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  min-width:0!important;max-width:100%!important;padding:17px!important;
+  border:1px solid #dce6ec!important;border-radius:17px!important;
+  background:rgba(255,255,255,.96)!important;
+  box-shadow:0 8px 22px rgba(19,47,68,.055),inset 0 1px 0 #fff!important;
+  color:#203b52!important;overflow:hidden!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-topline{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:8px!important;min-width:0!important;margin:0 0 13px!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-status{
+  display:inline-flex!important;align-items:center!important;gap:6px!important;
+  min-width:0!important;padding:7px 10px!important;border:1px solid #b9e1d4!important;
+  border-radius:999px!important;background:#eaf7f1!important;color:#176c53!important;
+  font-size:10px!important;font-weight:900!important;letter-spacing:.055em!important;
+  line-height:1.2!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-status svg{
+  flex:0 0 15px!important;width:15px!important;height:15px!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-illustration{
+  flex:0 0 auto!important;color:#8192a0!important;font-size:9px!important;
+  font-weight:850!important;letter-spacing:.1em!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app{
+  width:100%!important;min-width:0!important;overflow:hidden!important;
+  border:1px solid #d9e3e9!important;border-radius:14px!important;
+  background:#fff!important;color:#1b3448!important;
+  box-shadow:0 5px 15px rgba(25,49,67,.08)!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-header{
+  display:flex!important;align-items:center!important;gap:9px!important;
+  min-width:0!important;min-height:55px!important;padding:10px 13px!important;
+  border-bottom:1px solid #e7edf1!important;background:#f8fafb!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-mark{
+  display:grid!important;place-items:center!important;flex:0 0 32px!important;
+  width:32px!important;height:32px!important;border-radius:10px!important;
+  background:linear-gradient(145deg,#183e57,#2d7181)!important;
+  color:#fff!important;font-size:15px!important;font-weight:900!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-brand{
+  display:flex!important;flex-direction:column!important;min-width:0!important;gap:2px!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-brand strong{
+  color:#193a53!important;font-size:11px!important;font-weight:950!important;letter-spacing:.1em!important;line-height:1.2!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-brand small{
+  color:#8293a1!important;font-size:8px!important;font-weight:800!important;letter-spacing:.095em!important;line-height:1.2!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-menu{
+  margin-left:auto!important;color:#7c8b96!important;font-size:17px!important;letter-spacing:2px!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-body{
+  display:flex!important;flex-direction:column!important;gap:11px!important;
+  min-width:0!important;padding:14px!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-overline{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
+  color:#758896!important;font-size:8px!important;font-weight:900!important;letter-spacing:.12em!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-saved{
+  padding:4px 7px!important;border-radius:999px!important;background:#eaf7f1!important;color:#24775d!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-type{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;
+  padding:0 0 10px!important;border-bottom:1px solid #e9eef1!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-type span,
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-distance>span,
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-date-copy>small,
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-missing-grid small{
+  display:block!important;color:#81919d!important;font-size:8px!important;
+  font-weight:850!important;letter-spacing:.095em!important;line-height:1.35!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-type strong{
+  color:#1b405a!important;font-size:13px!important;font-weight:900!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-distance{
+  display:flex!important;flex-direction:column!important;gap:2px!important;padding:1px 0 4px!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-distance strong{
+  color:#173e56!important;font-size:clamp(35px,4.2vw,48px)!important;
+  font-weight:950!important;letter-spacing:-.065em!important;line-height:1!important;
+  font-variant-numeric:tabular-nums!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-distance strong small{
+  color:#718697!important;font-size:15px!important;font-weight:800!important;letter-spacing:0!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-date{
+  display:flex!important;align-items:center!important;gap:10px!important;
+  padding:9px 10px!important;border:1px solid #e3ebef!important;border-radius:10px!important;
+  background:#f8fafb!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-date-icon{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 36px!important;width:36px!important;height:39px!important;border:1px solid #d5e4eb!important;
+  border-radius:8px!important;background:#fff!important;color:#1d536a!important;
+  font-size:15px!important;font-weight:950!important;line-height:1!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-date-icon small{
+  margin-top:3px!important;color:#9b7136!important;font-size:7px!important;font-weight:900!important;letter-spacing:.08em!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-date-copy{
+  display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-date-copy strong{
+  color:#1b405a!important;font-size:12px!important;font-weight:900!important;line-height:1.3!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-date-copy em{
+  color:#7b8e9b!important;font-size:9px!important;font-style:normal!important;font-weight:650!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-route{
+  position:relative!important;overflow:hidden!important;height:66px!important;
+  border:1px solid #e4ebee!important;border-radius:9px!important;background:#f4f8f7!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-route svg,
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-crop svg{
+  display:block!important;width:100%!important;height:100%!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-route>span{
+  position:absolute!important;right:7px!important;bottom:6px!important;
+  padding:3px 6px!important;border-radius:5px!important;background:rgba(255,255,255,.9)!important;
+  color:#6a7c89!important;font-size:7px!important;font-weight:900!important;letter-spacing:.08em!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-footer{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
+  min-width:0!important;padding:8px 12px!important;border-top:1px solid #e9eef1!important;background:#fbfcfd!important;
+  color:#8a9aa5!important;font-size:7px!important;font-weight:900!important;letter-spacing:.065em!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-copy{
+  min-width:0!important;margin:15px 1px 0!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-copy h5{
+  margin:0 0 9px!important;color:#1d4058!important;font-family:"Sora","Inter",sans-serif!important;
+  font-size:14px!important;font-weight:900!important;line-height:1.35!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-copy ul{
+  display:grid!important;gap:7px!important;margin:0!important;padding:0!important;list-style:none!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-copy li{
+  display:flex!important;align-items:flex-start!important;gap:8px!important;
+  min-width:0!important;color:#536b7d!important;font-size:12px!important;font-weight:650!important;line-height:1.5!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-copy li span{
+  display:grid!important;place-items:center!important;flex:0 0 17px!important;
+  width:17px!important;height:17px!important;margin-top:0!important;border-radius:50%!important;
+  background:#e8f6f0!important;color:#207657!important;font-size:11px!important;font-weight:950!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example--invalid .activity-proof-example-status{
+  border-color:#efc8c5!important;background:#fff0ef!important;color:#a8423c!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-missing{
+  padding:4px 7px!important;border-radius:999px!important;background:#fff0ef!important;color:#a8423c!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-crop{
+  position:relative!important;overflow:hidden!important;height:76px!important;
+  border:1px dashed #e0b4b0!important;border-radius:9px!important;background:#f5f7f8!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-crop-label{
+  position:absolute!important;right:7px!important;bottom:6px!important;padding:4px 7px!important;
+  border-radius:5px!important;background:rgba(255,240,239,.95)!important;color:#a8423c!important;
+  font-size:7px!important;font-weight:950!important;letter-spacing:.08em!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-missing-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-missing-grid>div{
+  display:flex!important;flex-direction:column!important;gap:4px!important;min-width:0!important;
+  padding:8px!important;border:1px dashed #e6c4c1!important;border-radius:8px!important;background:#fffafa!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-missing-grid>div:last-child{grid-column:1/-1!important}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-missing-grid strong{
+  color:#a34b45!important;font-size:11px!important;font-weight:900!important;line-height:1.35!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app--invalid .activity-proof-app-footer{
+  color:#a34b45!important;background:#fff8f7!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example--invalid .activity-proof-example-copy li span{
+  background:#fff0ef!important;color:#ad4942!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-note{
+  display:block!important;max-width:920px!important;margin:18px auto 0!important;
+  padding:13px 15px!important;border:1px solid rgba(178,148,91,.25)!important;border-radius:12px!important;
+  background:rgba(255,255,255,.68)!important;color:#536b7d!important;
+  font-size:12px!important;font-weight:600!important;line-height:1.7!important;text-align:center!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-note strong{
+  color:#8a652d!important;font-weight:900!important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples,
+html[data-palette="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples{
+  border-color:rgba(208,180,130,.3)!important;
+  background:linear-gradient(145deg,#102d43 0%,#19384b 100%)!important;
+  box-shadow:0 17px 36px rgba(0,0,0,.22)!important;color:#eef5fa!important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples-heading h4,
+html[data-palette="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples-heading h4{color:#f0d49b!important}
+html[data-theme="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples-heading p,
+html[data-palette="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples-heading p{color:#c1d0dc!important}
+html[data-theme="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example,
+html[data-palette="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example{
+  border-color:rgba(179,204,220,.22)!important;background:#17364b!important;color:#eff5f9!important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-copy h5,
+html[data-palette="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-copy h5{color:#f0d49b!important}
+html[data-theme="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-copy li,
+html[data-palette="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-copy li{color:#c7d5df!important}
+html[data-theme="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-note,
+html[data-palette="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-note{
+  border-color:rgba(208,180,130,.22)!important;background:rgba(4,18,31,.35)!important;color:#c7d5df!important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-note strong,
+html[data-palette="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-note strong{color:#f0d49b!important}
+@media(max-width:760px){
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples{
+    margin-top:23px!important;padding:15px!important;border-radius:17px!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples-heading{margin-bottom:17px!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples-heading h4{font-size:19px!important;line-height:1.3!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples-heading p{font-size:12.5px!important;line-height:1.65!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example{padding:13px!important;border-radius:14px!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-body{padding:12px!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-distance strong{font-size:42px!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-note{font-size:11.5px!important;padding:11px!important}
+}
+@media(max-width:380px){
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example{padding:11px!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-topline{align-items:flex-start!important;flex-direction:column!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-body{gap:9px!important;padding:10px!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-distance strong{font-size:38px!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-footer{font-size:6px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples *{transition:none!important;animation:none!important}
+}
