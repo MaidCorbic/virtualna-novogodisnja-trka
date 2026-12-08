@@ -1,0 +1,753 @@
+/* Tuzla history book + centered support and quick-guide headings. */
+
+/* Center the technical / organisational issue heading and the little status guide. */
+html body #glavni-sadrzaj #prijavi-problem .issue-report-copy{
+  align-items:center!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #prijavi-problem .issue-report-copy>.section-kicker{
+  margin:0 auto 15px!important;
+}
+html body #glavni-sadrzaj #prijavi-problem .issue-report-copy>h2{
+  max-width:none!important;
+  margin:0 auto 14px!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #prijavi-problem .issue-report-copy>p{
+  max-width:66ch!important;
+  margin:0 auto!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #prijavi-problem .issue-report-points{
+  width:100%!important;
+}
+html body #glavni-sadrzaj #prijavi-problem .issue-report-points>span{
+  justify-content:center!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #prijavi-problem .issue-report-card>.contact-form-top{
+  position:relative!important;
+  justify-content:center!important;
+  padding-right:38px!important;
+  text-align:center!important;
+  line-height:1.55!important;
+}
+html body #glavni-sadrzaj #prijavi-problem .issue-report-card>.contact-form-top>span{
+  position:absolute!important;
+  right:0!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-status-legend{
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .status-legend-heading{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .status-legend-heading>.section-kicker{
+  align-self:center!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .status-legend-heading h3,
+html body #glavni-sadrzaj #provjera-statusa .status-legend-heading p{
+  max-width:70ch!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .status-legend-grid article{
+  align-items:center!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .status-legend-grid article>div{
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .status-privacy-note{
+  max-width:78ch!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  text-align:center!important;
+}
+
+/* Separate the extended-period countdown from the open-registration banner. */
+html body #glavni-sadrzaj .extended-countdown-section{
+  margin-top:clamp(54px,6vw,82px)!important;
+}
+html body #glavni-sadrzaj .extended-countdown-shell .extended-countdown-remaining{
+  font-size:12px!important;
+  font-weight:900!important;
+  letter-spacing:.16em!important;
+  line-height:1.55!important;
+}
+@media(max-width:760px){
+  html body #glavni-sadrzaj #prijavi-problem .issue-report-copy{
+    align-items:center!important;
+    text-align:center!important;
+  }
+  html body #glavni-sadrzaj #prijavi-problem .issue-report-copy>p{
+    max-width:58ch!important;
+    text-align:center!important;
+  }
+  html body #glavni-sadrzaj #prijavi-problem .issue-report-card>.contact-form-top{
+    padding-right:34px!important;
+    font-size:9px!important;
+    letter-spacing:.09em!important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .status-legend-grid article{
+    text-align:center!important;
+  }
+  html body #glavni-sadrzaj .extended-countdown-section{
+    margin-top:36px!important;
+  }
+  html body #glavni-sadrzaj .extended-countdown-shell .extended-countdown-remaining{
+    font-size:10px!important;
+    letter-spacing:.13em!important;
+  }
+}
+
+/* The book is built as a small, tactile reading experience. */
+.tuzla-history-book-section{
+  position:relative!important;
+  width:min(1120px,calc(100% - 44px))!important;
+  max-width:1120px!important;
+  margin:clamp(26px,4vw,52px) auto clamp(36px,5vw,64px)!important;
+  padding:0!important;
+  scroll-margin-top:100px!important;
+}
+.tuzla-history-book-intro{
+  max-width:760px!important;
+  margin:0 auto 25px!important;
+  text-align:center!important;
+}
+.tuzla-history-book-kicker{
+  display:inline-flex!important;
+  align-items:center!important;
+  margin:0 auto 10px!important;
+  padding:7px 12px!important;
+  border:1px solid rgba(194,158,94,.42)!important;
+  border-radius:999px!important;
+  background:rgba(214,182,119,.12)!important;
+  color:#98713b!important;
+  font-size:9px!important;
+  font-weight:900!important;
+  letter-spacing:.17em!important;
+}
+.tuzla-history-book-intro h2{
+  margin:0 auto 10px!important;
+  color:#183b56!important;
+  font-family:"Sora","Inter",sans-serif!important;
+  font-size:clamp(27px,3.3vw,38px)!important;
+  font-weight:850!important;
+  line-height:1.13!important;
+  letter-spacing:-.045em!important;
+  text-align:center!important;
+  text-wrap:balance!important;
+}
+.tuzla-history-book-intro p{
+  max-width:65ch!important;
+  margin:0 auto!important;
+  color:#64798a!important;
+  font-size:13px!important;
+  line-height:1.75!important;
+  text-align:center!important;
+}
+.tuzla-history-book-stage{
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  min-height:500px!important;
+  padding:30px 20px!important;
+  overflow:hidden!important;
+  border:1px solid rgba(157,181,197,.3)!important;
+  border-radius:25px!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.7),transparent 49%),
+    radial-gradient(ellipse at 50% 100%,rgba(179,148,99,.13),transparent 55%),
+    linear-gradient(145deg,#e8edf0 0%,#dce5e9 46%,#e9e4d9 100%)!important;
+  box-shadow:0 20px 52px rgba(27,51,68,.11),inset 0 1px rgba(255,255,255,.85)!important;
+  perspective:1800px!important;
+}
+.tuzla-history-book-stage::before,
+.tuzla-history-book-stage::after{
+  content:""!important;
+  position:absolute!important;
+  z-index:0!important;
+  width:340px!important;
+  height:340px!important;
+  border:1px solid rgba(166,134,81,.12)!important;
+  border-radius:50%!important;
+  pointer-events:none!important;
+}
+.tuzla-history-book-stage::before{
+  top:-230px!important;
+  left:-130px!important;
+  box-shadow:0 0 0 25px rgba(166,134,81,.035),0 0 0 52px rgba(166,134,81,.025)!important;
+}
+.tuzla-history-book-stage::after{
+  right:-190px!important;
+  bottom:-245px!important;
+  box-shadow:0 0 0 25px rgba(166,134,81,.035),0 0 0 52px rgba(166,134,81,.025)!important;
+}
+.tuzla-history-book-cover{
+  position:relative!important;
+  z-index:1!important;
+  display:grid!important;
+  grid-template-columns:42% 58%!important;
+  width:min(760px,100%)!important;
+  min-height:410px!important;
+  overflow:hidden!important;
+  border:1px solid rgba(231,204,147,.58)!important;
+  border-radius:9px 19px 19px 9px!important;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.28),transparent 12%,rgba(255,255,255,.035) 13%,transparent 18%),
+    linear-gradient(135deg,#1a3448 0%,#10283d 48%,#1b3c52 100%)!important;
+  box-shadow:0 28px 46px rgba(12,28,41,.32),inset 7px 0 12px rgba(0,0,0,.27),inset 0 1px rgba(255,255,255,.17)!important;
+  transform:rotateY(-7deg) rotateX(2deg)!important;
+  transform-style:preserve-3d!important;
+  transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .35s ease!important;
+}
+.tuzla-history-book-cover::before{
+  content:""!important;
+  position:absolute!important;
+  inset:15px!important;
+  z-index:3!important;
+  border:1px solid rgba(222,190,126,.6)!important;
+  border-radius:3px 10px 10px 3px!important;
+  box-shadow:inset 0 0 0 4px rgba(226,193,128,.07),0 0 0 1px rgba(0,0,0,.08)!important;
+  pointer-events:none!important;
+}
+.tuzla-history-book-cover.is-opening{
+  opacity:0!important;
+  transform:translateX(-24px) rotateY(-80deg) scale(.93)!important;
+  pointer-events:none!important;
+}
+.tuzla-history-book-cover-art{
+  position:relative!important;
+  min-width:0!important;
+  min-height:100%!important;
+  overflow:hidden!important;
+  border-right:1px solid rgba(224,197,143,.5)!important;
+  background:#263e4b!important;
+}
+.tuzla-history-book-cover-art img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:410px!important;
+  object-fit:cover!important;
+  filter:sepia(.24) saturate(.72) contrast(1.04)!important;
+  opacity:.88!important;
+}
+.tuzla-history-book-cover-art::after{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  background:linear-gradient(90deg,rgba(8,24,36,.05),rgba(8,24,36,.14)),linear-gradient(0deg,rgba(9,25,37,.36),transparent 60%)!important;
+}
+.tuzla-history-book-cover-copy{
+  position:relative!important;
+  z-index:2!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  padding:clamp(25px,4vw,48px)!important;
+  color:#f8f1df!important;
+}
+.tuzla-history-book-cover-edition{
+  display:block!important;
+  margin:0 0 20px!important;
+  color:#e4c68b!important;
+  font-size:9px!important;
+  font-weight:900!important;
+  letter-spacing:.2em!important;
+  line-height:1.5!important;
+}
+.tuzla-history-book-cover-copy h3{
+  margin:0!important;
+  color:#fff4dc!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:clamp(30px,4vw,47px)!important;
+  font-weight:500!important;
+  line-height:1.02!important;
+  letter-spacing:-.045em!important;
+  text-shadow:0 2px 13px rgba(0,0,0,.22)!important;
+}
+.tuzla-history-book-cover-copy p{
+  margin:13px 0 26px!important;
+  color:#d8c69e!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:15px!important;
+  font-style:italic!important;
+  line-height:1.5!important;
+}
+.tuzla-history-book-open-button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:11px!important;
+  min-height:46px!important;
+  padding:11px 18px!important;
+  border:1px solid rgba(238,212,165,.74)!important;
+  border-radius:4px!important;
+  background:linear-gradient(145deg,#e8d3a6,#c9a96a)!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.23),inset 0 1px rgba(255,255,255,.65)!important;
+  color:#263b4c!important;
+  font-size:11px!important;
+  font-weight:900!important;
+  letter-spacing:.08em!important;
+  cursor:pointer!important;
+  transition:transform .18s ease,box-shadow .18s ease!important;
+}
+.tuzla-history-book-open-button:hover{
+  transform:translateY(-2px)!important;
+  box-shadow:0 12px 24px rgba(0,0,0,.29),inset 0 1px rgba(255,255,255,.65)!important;
+}
+.tuzla-history-book-open-button span{
+  font-size:16px!important;
+  line-height:1!important;
+}
+
+/* Open book: two textured pages, central gutter and a soft stack of paper edges. */
+.tuzla-history-book-open{
+  position:relative!important;
+  z-index:2!important;
+  width:min(1020px,100%)!important;
+  animation:history-book-open .75s cubic-bezier(.16,.75,.25,1) both!important;
+  transform-origin:center center!important;
+}
+.tuzla-history-book-open[hidden]{display:none!important}
+@keyframes history-book-open{
+  0%{opacity:0;transform:rotateY(-18deg) scale(.91)}
+  100%{opacity:1;transform:rotateY(0) scale(1)}
+}
+.tuzla-history-book-pages{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  min-height:440px!important;
+  overflow:hidden!important;
+  border:1px solid rgba(128,105,73,.34)!important;
+  border-radius:7px 9px 9px 7px!important;
+  background:#e7ddc8!important;
+  box-shadow:0 23px 42px rgba(31,40,43,.25),inset 0 0 0 5px rgba(255,255,255,.28)!important;
+  transform-style:preserve-3d!important;
+  touch-action:pan-y!important;
+}
+.tuzla-history-book-pages::before{
+  content:""!important;
+  position:absolute!important;
+  z-index:5!important;
+  top:0!important;
+  bottom:0!important;
+  left:50%!important;
+  width:24px!important;
+  transform:translateX(-50%)!important;
+  background:linear-gradient(90deg,rgba(73,53,30,.12),rgba(255,255,255,.56) 46%,rgba(73,53,30,.11))!important;
+  pointer-events:none!important;
+}
+.tuzla-history-book-page{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  min-height:440px!important;
+  padding:clamp(23px,3vw,39px)!important;
+  overflow:hidden!important;
+  background:
+    repeating-linear-gradient(0deg,rgba(115,91,54,.018) 0,rgba(115,91,54,.018) 1px,transparent 1px,transparent 5px),
+    radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.8),transparent 60%),
+    linear-gradient(135deg,#f7f0df 0%,#eee4cf 100%)!important;
+  color:#3d3b34!important;
+  box-sizing:border-box!important;
+  box-shadow:inset 0 0 25px rgba(122,94,55,.065)!important;
+}
+.tuzla-history-book-page-left{
+  padding-right:clamp(28px,4vw,54px)!important;
+  border-right:1px solid rgba(141,117,79,.17)!important;
+}
+.tuzla-history-book-page-right{
+  padding-left:clamp(28px,4vw,54px)!important;
+}
+.tuzla-history-book-page::after{
+  content:""!important;
+  position:absolute!important;
+  z-index:0!important;
+  inset:12px!important;
+  border:1px solid rgba(156,126,79,.13)!important;
+  pointer-events:none!important;
+}
+.tuzla-history-page-content{
+  position:relative!important;
+  z-index:1!important;
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  min-width:0!important;
+}
+.tuzla-history-page-number{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  margin:0 0 17px!important;
+  padding:0 0 9px!important;
+  border-bottom:1px solid rgba(153,124,77,.28)!important;
+  color:#96764b!important;
+  font-size:8px!important;
+  font-weight:900!important;
+  letter-spacing:.14em!important;
+  text-transform:uppercase!important;
+}
+.tuzla-history-page-number span:last-child{
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:12px!important;
+  font-style:italic!important;
+  font-weight:500!important;
+  letter-spacing:0!important;
+}
+.tuzla-history-page-content h3{
+  margin:0 0 13px!important;
+  color:#263f4e!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:clamp(23px,2.35vw,31px)!important;
+  font-weight:600!important;
+  line-height:1.1!important;
+  letter-spacing:-.025em!important;
+  text-wrap:balance!important;
+}
+.tuzla-history-page-content p{
+  margin:0 0 12px!important;
+  color:#565148!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:clamp(12px,1.08vw,14px)!important;
+  font-weight:500!important;
+  line-height:1.78!important;
+  text-align:left!important;
+  text-wrap:pretty!important;
+}
+.tuzla-history-page-content .history-book-quote{
+  margin:8px 0 16px!important;
+  padding:12px 0 12px 15px!important;
+  border-left:2px solid #b4935d!important;
+  color:#735c39!important;
+  font-size:15px!important;
+  font-style:italic!important;
+  line-height:1.55!important;
+}
+.tuzla-history-page-photo{
+  position:relative!important;
+  margin:3px 0 13px!important;
+  padding:6px!important;
+  border:1px solid rgba(159,134,91,.35)!important;
+  background:#fcf8ee!important;
+  box-shadow:0 6px 15px rgba(67,54,35,.11)!important;
+  transform:rotate(-.4deg)!important;
+}
+.tuzla-history-book-page-right .tuzla-history-page-photo{transform:rotate(.45deg)!important}
+.tuzla-history-page-photo img{
+  display:block!important;
+  width:100%!important;
+  height:clamp(145px,18vw,208px)!important;
+  object-fit:cover!important;
+  background:#d4c9b4!important;
+  filter:saturate(.86) contrast(1.02)!important;
+}
+.tuzla-history-page-photo figcaption{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:space-between!important;
+  gap:3px 8px!important;
+  padding:7px 4px 2px!important;
+  color:#706a5e!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:9px!important;
+  font-style:italic!important;
+  line-height:1.4!important;
+}
+.tuzla-history-page-photo figcaption a{
+  color:#8b6d3f!important;
+  font-family:Inter,sans-serif!important;
+  font-size:8px!important;
+  font-style:normal!important;
+  font-weight:800!important;
+  text-decoration:underline!important;
+  text-underline-offset:2px!important;
+}
+.tuzla-history-page-source{
+  margin:auto 0 0!important;
+  padding-top:12px!important;
+  color:#8a7b65!important;
+  font-family:Inter,sans-serif!important;
+  font-size:8px!important;
+  line-height:1.45!important;
+}
+.tuzla-history-page-source a{
+  color:#7f653f!important;
+  font-weight:800!important;
+  text-decoration:underline!important;
+  text-underline-offset:2px!important;
+}
+.tuzla-history-page-content .history-book-fact{
+  display:flex!important;
+  align-items:center!important;
+  gap:12px!important;
+  margin:5px 0 16px!important;
+  padding:11px 12px!important;
+  border:1px solid rgba(161,131,81,.28)!important;
+  border-radius:4px!important;
+  background:rgba(255,255,255,.36)!important;
+}
+.tuzla-history-page-content .history-book-fact strong{
+  flex:0 0 auto!important;
+  color:#9b7844!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:25px!important;
+  font-weight:600!important;
+}
+.tuzla-history-page-content .history-book-fact span{
+  color:#6d665a!important;
+  font-family:Inter,sans-serif!important;
+  font-size:9px!important;
+  font-weight:750!important;
+  line-height:1.45!important;
+}
+.tuzla-history-book-pages.is-turning-next::after,
+.tuzla-history-book-pages.is-turning-prev::after{
+  content:""!important;
+  position:absolute!important;
+  z-index:7!important;
+  top:0!important;
+  bottom:0!important;
+  width:50%!important;
+  background:
+    repeating-linear-gradient(0deg,rgba(115,91,54,.025) 0,rgba(115,91,54,.025) 1px,transparent 1px,transparent 5px),
+    linear-gradient(100deg,#f4ebd7,#fff9ea 48%,#d9c9aa)!important;
+  box-shadow:0 2px 18px rgba(64,49,27,.18)!important;
+  pointer-events:none!important;
+}
+.tuzla-history-book-pages.is-turning-next::after{
+  right:0!important;
+  transform-origin:left center!important;
+  animation:history-page-next .58s cubic-bezier(.45,.05,.35,1) both!important;
+}
+.tuzla-history-book-pages.is-turning-prev::after{
+  left:0!important;
+  transform-origin:right center!important;
+  animation:history-page-prev .58s cubic-bezier(.45,.05,.35,1) both!important;
+}
+@keyframes history-page-next{
+  0%{transform:rotateY(0);filter:brightness(1)}
+  48%{filter:brightness(.91)}
+  100%{transform:rotateY(-178deg);filter:brightness(1)}
+}
+@keyframes history-page-prev{
+  0%{transform:rotateY(0);filter:brightness(1)}
+  48%{filter:brightness(.91)}
+  100%{transform:rotateY(178deg);filter:brightness(1)}
+}
+.tuzla-history-book-controls{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex-wrap:wrap!important;
+  gap:10px!important;
+  padding:17px 8px 0!important;
+}
+.tuzla-history-book-control{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  min-width:112px!important;
+  min-height:42px!important;
+  padding:9px 13px!important;
+  border:1px solid rgba(153,123,74,.42)!important;
+  border-radius:5px!important;
+  background:linear-gradient(145deg,#fffaf0,#e8dcc3)!important;
+  box-shadow:0 3px 9px rgba(35,42,43,.09),inset 0 1px rgba(255,255,255,.85)!important;
+  color:#394b55!important;
+  font-size:10px!important;
+  font-weight:900!important;
+  letter-spacing:.04em!important;
+  cursor:pointer!important;
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease!important;
+}
+.tuzla-history-book-control:hover:not(:disabled){
+  transform:translateY(-1px)!important;
+  box-shadow:0 6px 14px rgba(35,42,43,.13),inset 0 1px rgba(255,255,255,.85)!important;
+}
+.tuzla-history-book-control:disabled{
+  opacity:.42!important;
+  cursor:not-allowed!important;
+}
+.tuzla-history-book-control:focus-visible,
+.tuzla-history-book-open-button:focus-visible{
+  outline:3px solid #4b8dad!important;
+  outline-offset:3px!important;
+}
+.tuzla-history-book-control.is-sound-on{
+  border-color:rgba(52,116,91,.45)!important;
+  background:linear-gradient(145deg,#edf7ef,#d7e8dc)!important;
+  color:#315b48!important;
+}
+.tuzla-history-book-control.is-close{
+  border-color:rgba(155,104,78,.35)!important;
+  background:linear-gradient(145deg,#f8eee6,#ead7c9)!important;
+  color:#744b3b!important;
+}
+.tuzla-history-book-page-indicator{
+  min-width:100px!important;
+  color:#6f6759!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:12px!important;
+  font-style:italic!important;
+  text-align:center!important;
+  font-variant-numeric:tabular-nums!important;
+}
+.tuzla-history-book-swipe-hint{
+  flex:1 0 100%!important;
+  margin:0!important;
+  color:#777062!important;
+  font-size:10px!important;
+  line-height:1.5!important;
+  text-align:center!important;
+}
+.tuzla-history-book-note{
+  max-width:800px!important;
+  margin:15px auto 0!important;
+  color:#65798a!important;
+  font-size:10px!important;
+  line-height:1.65!important;
+  text-align:center!important;
+}
+html[data-theme="dark"] .tuzla-history-book-stage,
+html[data-palette="dark"] .tuzla-history-book-stage{
+  border-color:rgba(139,177,201,.24)!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(73,111,137,.26),transparent 49%),
+    radial-gradient(ellipse at 50% 100%,rgba(179,148,99,.08),transparent 55%),
+    linear-gradient(145deg,#1b2d3b 0%,#223747 46%,#292f35 100%)!important;
+  box-shadow:0 20px 52px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.08)!important;
+}
+html[data-theme="dark"] .tuzla-history-book-intro h2,
+html[data-palette="dark"] .tuzla-history-book-intro h2{color:#f0d49b!important}
+html[data-theme="dark"] .tuzla-history-book-intro p,
+html[data-palette="dark"] .tuzla-history-book-intro p{color:#bfd0dd!important}
+html[data-theme="dark"] .tuzla-history-book-note,
+html[data-palette="dark"] .tuzla-history-book-note{color:#b8c8d4!important}
+@media(max-width:900px) and (min-width:761px){
+  .tuzla-history-book-stage{min-height:460px!important;padding:22px 15px!important}
+  .tuzla-history-book-pages,.tuzla-history-book-page{min-height:430px!important}
+  .tuzla-history-book-page{padding:24px 28px!important}
+  .tuzla-history-page-content p{font-size:12px!important}
+}
+@media(max-width:760px){
+  .tuzla-history-book-section{
+    width:calc(100% - 28px)!important;
+    margin:25px auto 34px!important;
+  }
+  .tuzla-history-book-intro{margin-bottom:17px!important}
+  .tuzla-history-book-intro h2{font-size:26px!important}
+  .tuzla-history-book-intro p{font-size:12px!important;line-height:1.7!important}
+  .tuzla-history-book-stage{
+    display:block!important;
+    min-height:0!important;
+    padding:15px 10px!important;
+    border-radius:18px!important;
+  }
+  .tuzla-history-book-cover{
+    grid-template-columns:minmax(0,1fr)!important;
+    width:min(430px,100%)!important;
+    min-height:0!important;
+    margin:0 auto!important;
+    border-radius:8px 13px 13px 8px!important;
+    transform:none!important;
+  }
+  .tuzla-history-book-cover-art{
+    min-height:190px!important;
+    height:190px!important;
+    border-right:0!important;
+    border-bottom:1px solid rgba(224,197,143,.5)!important;
+  }
+  .tuzla-history-book-cover-art img{
+    min-height:190px!important;
+    height:190px!important;
+    object-position:center 43%!important;
+  }
+  .tuzla-history-book-cover-copy{
+    min-height:240px!important;
+    align-items:center!important;
+    padding:24px 22px 27px!important;
+    text-align:center!important;
+  }
+  .tuzla-history-book-cover-edition{margin-bottom:13px!important;font-size:8px!important}
+  .tuzla-history-book-cover-copy h3{font-size:35px!important}
+  .tuzla-history-book-cover-copy p{margin:9px 0 19px!important}
+  .tuzla-history-book-open-button{width:100%!important;max-width:245px!important;min-height:48px!important}
+  .tuzla-history-book-open{width:100%!important}
+  .tuzla-history-book-pages{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    min-height:0!important;
+    border-radius:7px!important;
+  }
+  .tuzla-history-book-pages::before{display:none!important}
+  .tuzla-history-book-page{
+    display:flex!important;
+    min-height:525px!important;
+    padding:24px 21px 20px!important;
+    border:0!important;
+  }
+  .tuzla-history-book-page-left{display:none!important}
+  .tuzla-history-book-page-right{padding-left:21px!important}
+  .tuzla-history-page-content h3{font-size:27px!important}
+  .tuzla-history-page-content p{font-size:13px!important;line-height:1.76!important}
+  .tuzla-history-page-photo img{height:205px!important}
+  .tuzla-history-book-pages.is-turning-next::after,
+  .tuzla-history-book-pages.is-turning-prev::after{width:100%!important}
+  .tuzla-history-book-controls{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;
+    padding:13px 0 0!important;
+  }
+  .tuzla-history-book-control{
+    width:100%!important;
+    min-width:0!important;
+    min-height:44px!important;
+    padding:9px 8px!important;
+    font-size:10px!important;
+  }
+  .tuzla-history-book-page-indicator{
+    grid-column:1/-1!important;
+    grid-row:1!important;
+    padding:0 0 3px!important;
+  }
+  .tuzla-history-book-swipe-hint{grid-row:5!important}
+  .tuzla-history-book-note{font-size:9px!important;padding:0 4px!important}
+}
+@media(max-width:380px){
+  .tuzla-history-book-stage{padding:11px 8px!important}
+  .tuzla-history-book-cover-copy{padding:21px 16px!important}
+  .tuzla-history-book-page{min-height:550px!important;padding:21px 17px 18px!important}
+  .tuzla-history-book-page-right{padding-left:17px!important}
+  .tuzla-history-page-content h3{font-size:24px!important}
+  .tuzla-history-page-content p{font-size:12.5px!important}
+  .tuzla-history-page-photo img{height:180px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .tuzla-history-book-cover,
+  .tuzla-history-book-open,
+  .tuzla-history-book-open-button,
+  .tuzla-history-book-control{
+    animation:none!important;
+    transition:none!important;
+  }
+  .tuzla-history-book-pages.is-turning-next::after,
+  .tuzla-history-book-pages.is-turning-prev::after{animation:none!important}
+}
