@@ -19,7 +19,7 @@ const copy = {
     description: "Svi odobreni učesnici prikazuju se odmah nakon registracije, i prije prve aktivnosti. Kilometri i aktivnosti računaju se nakon odobrenja.",
     provisional: "Privremeni poredak",
     final: "Konačni poredak",
-    footnote: "Puno ime i prezime prikazuju se samo uz saglasnost za javni prikaz; bez saglasnosti koristi se oznaka učesnika. Svi odobreni učesnici ulaze u poredak s 0 km i 0 aktivnosti.",
+    footnote: "Ime i naziv kluba prikazuju se prema postojećoj saglasnosti za javni prikaz imena; bez saglasnosti koristi se oznaka učesnika, bez naziva kluba. Svi odobreni učesnici ulaze u poredak s 0 km i 0 aktivnosti.",
     rank: "#", code: "Učesnik", country: "Odobrene aktivnosti", age: "Odobreni km", km: "Kilometri", sortBy: "Poredaj po", sortKm: "Kilometrima", sortActivities: "Broju aktivnosti"
   },
   en: {
@@ -31,7 +31,7 @@ const copy = {
     description: "Every approved participant appears immediately after registration, even before their first activity. Kilometres and activities count after approval.",
     provisional: "Provisional ranking",
     final: "Final ranking",
-    footnote: "Full names are shown only with consent for public display; otherwise, a participant label is used. Every approved participant enters the ranking with 0 km and 0 activities.",
+    footnote: "Names and club names are shown according to the existing public-name consent; otherwise, a participant label is used without a club name. Every approved participant enters the ranking with 0 km and 0 activities.",
     rank: "#", code: "Participant", country: "Approved activities", age: "Approved km", km: "Kilometres", sortBy: "Rank by", sortKm: "Kilometres", sortActivities: "Activities"
   },
   de: {
@@ -43,7 +43,7 @@ const copy = {
     description: "Alle bestätigten Teilnehmenden erscheinen direkt nach der Anmeldung, auch vor der ersten Aktivität. Kilometer und Aktivitäten zählen nach der Prüfung.",
     provisional: "Vorläufige Rangliste",
     final: "Endgültige Rangliste",
-    footnote: "Vor- und Nachnamen werden nur mit Zustimmung zur öffentlichen Anzeige gezeigt; andernfalls wird eine Teilnehmenden-Kennung verwendet. Alle bestätigten Teilnehmenden erscheinen mit 0 km und 0 Aktivitäten.",
+    footnote: "Namen und Vereinsnamen werden gemäß der bestehenden Zustimmung zur öffentlichen Namensanzeige dargestellt; andernfalls wird eine Teilnehmenden-Kennung ohne Vereinsnamen verwendet. Alle bestätigten Teilnehmenden erscheinen mit 0 km und 0 Aktivitäten.",
     rank: "#", code: "Teilnehmende", country: "Bestätigte Aktivitäten", age: "Bestätigte km", km: "Kilometer", sortBy: "Sortieren nach", sortKm: "Kilometern", sortActivities: "Aktivitäten"
   }
 };
@@ -97,7 +97,18 @@ function renderLeaderboard(rows) {
       const cell = document.createElement("td");
       const header = document.querySelectorAll(".leaderboard-table thead th")[cellIndex];
       cell.dataset.label = header ? header.textContent.trim() : "";
-      cell.textContent = value;
+      if (cellIndex === 1) {
+        cell.textContent = value;
+        const clubName = String(entry.club_name || "").trim();
+        if (clubName) {
+          const club = document.createElement("strong");
+          club.className = "leaderboard-club-name";
+          club.textContent = clubName;
+          cell.append(document.createElement("br"), club);
+        }
+      } else {
+        cell.textContent = value;
+      }
       if (cellIndex === 0) {
         cell.className = "leaderboard-rank leaderboard-participant-colour";
         cell.style.setProperty("--participant-hue", String(participantHue));
