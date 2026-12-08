@@ -3192,3 +3192,132 @@ html body #glavni-sadrzaj #rokovi .date-row.date-registration p {
   margin-right:auto !important;
   text-align:center !important;
 }
+
+
+/* Desktop refinements requested: Tuzla video heading, deadline cards, FAQ and awards. */
+html body #glavni-sadrzaj #tuzla-video .tuzla-video-heading h2 {
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+  text-shadow:0 3px 18px rgba(0,0,0,.18) !important;
+}
+html body #glavni-sadrzaj #tuzla-video .tuzla-video-heading p {
+  max-width:100ch !important;
+}
+@media (min-width:761px) {
+  html body #glavni-sadrzaj #tuzla-video .tuzla-video-heading p {
+    white-space:nowrap !important;
+  }
+
+  /* Centre the full content area while keeping each numbered marker in the corner. */
+  html body #glavni-sadrzaj #rokovi .date-row.date-main-path,
+  html body #glavni-sadrzaj #rokovi .date-row.date-extended-path,
+  html body #glavni-sadrzaj #rokovi .date-row.date-finish-path {
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+  html body #glavni-sadrzaj #rokovi .date-row.date-main-path > .date-marker,
+  html body #glavni-sadrzaj #rokovi .date-row.date-extended-path > .date-marker,
+  html body #glavni-sadrzaj #rokovi .date-row.date-finish-path > .date-marker {
+    position:absolute !important;
+    top:17px !important;
+    left:18px !important;
+    grid-column:1 !important;
+    grid-row:1 !important;
+  }
+  html body #glavni-sadrzaj #rokovi .date-row.date-main-path > div:not(.date-marker),
+  html body #glavni-sadrzaj #rokovi .date-row.date-extended-path > div:not(.date-marker),
+  html body #glavni-sadrzaj #rokovi .date-row.date-finish-path > div:not(.date-marker) {
+    grid-column:1 !important;
+    width:100% !important;
+    text-align:center !important;
+  }
+  html body #glavni-sadrzaj #rokovi .date-row.date-main-path .date-path-chip,
+  html body #glavni-sadrzaj #rokovi .date-row.date-extended-path .date-path-chip {
+    margin-left:auto !important;
+    margin-right:auto !important;
+  }
+  html body #glavni-sadrzaj #rokovi .date-row.date-main-path .date-type,
+  html body #glavni-sadrzaj #rokovi .date-row.date-extended-path .date-type,
+  html body #glavni-sadrzaj #rokovi .date-row.date-finish-path .date-type,
+  html body #glavni-sadrzaj #rokovi .date-row.date-main-path h3,
+  html body #glavni-sadrzaj #rokovi .date-row.date-extended-path h3,
+  html body #glavni-sadrzaj #rokovi .date-row.date-finish-path h3,
+  html body #glavni-sadrzaj #rokovi .date-row.date-main-path p,
+  html body #glavni-sadrzaj #rokovi .date-row.date-extended-path p,
+  html body #glavni-sadrzaj #rokovi .date-row.date-finish-path p {
+    text-align:center !important;
+    margin-left:auto !important;
+    margin-right:auto !important;
+  }
+}
+
+/* The decorative snowflake above the FAQ heading is removed on every viewport. */
+html body #glavni-sadrzaj #pitanja .section-heading.centered::before {
+  content:none !important;
+  display:none !important;
+  width:0 !important;
+  height:0 !important;
+  margin:0 !important;
+}
+
+/* Distinct but restrained colour identities for the two digital awards. */
+html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) {
+  border-color:#a9d4ca !important;
+  background:linear-gradient(145deg,#f5fbf9 0%,#e8f4f1 100%) !important;
+  box-shadow:0 14px 34px rgba(29,105,91,.09),inset 0 1px rgba(255,255,255,.95) !important;
+}
+html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-media {
+  background:linear-gradient(145deg,#e1f0eb,#d0e7e0) !important;
+}
+html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-label,
+html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-copy h3 {
+  color:#26766b !important;
+  -webkit-text-fill-color:#26766b !important;
+}
+
+html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) {
+  border-color:#c7b8e1 !important;
+  background:linear-gradient(145deg,#fbf9fe 0%,#f0ebf8 100%) !important;
+  box-shadow:0 14px 34px rgba(91,68,137,.09),inset 0 1px rgba(255,255,255,.95) !important;
+}
+html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-media {
+  background:linear-gradient(145deg,#eee8f7,#e2d9f0) !important;
+}
+html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-label,
+html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-copy h3 {
+  color:#7256a2 !important;
+  -webkit-text-fill-color:#7256a2 !important;
+}
+
+html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1),
+html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) {
+  border-color:#477d78 !important;
+  background:linear-gradient(145deg,#173d42 0%,#15333c 100%) !important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-media,
+html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-media {
+  background:linear-gradient(145deg,#20504d,#1a4144) !important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-label,
+html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-copy h3,
+html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-label,
+html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-copy h3 {
+  color:#a9e1d7 !important;
+  -webkit-text-fill-color:#a9e1d7 !important;
+}
+
+html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2),
+html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) {
+  border-color:#786b9d !important;
+  background:linear-gradient(145deg,#332d4a 0%,#28263e 100%) !important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-media,
+html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-media {
+  background:linear-gradient(145deg,#44395d,#39304f) !important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-label,
+html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-copy h3,
+html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-label,
+html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-copy h3 {
+  color:#d7c9f5 !important;
+  -webkit-text-fill-color:#d7c9f5 !important;
+}
