@@ -15,6 +15,27 @@ try {
       reducedMotion: "reduce"
     });
     const page = await context.newPage();
+    await page.addInitScript(() => {
+      window.__spokenPostcardMessages = [];
+      const testVoice = { name: "Test BHS voice", lang: "bs-BA" };
+      Object.defineProperty(window, "speechSynthesis", {
+        configurable: true,
+        value: {
+          getVoices: () => [testVoice],
+          cancel: () => {},
+          speak: utterance => window.__spokenPostcardMessages.push({
+            text: utterance.text,
+            lang: utterance.lang,
+            pitch: utterance.pitch,
+            rate: utterance.rate,
+            voice: utterance.voice && utterance.voice.lang
+          })
+        }
+      });
+      window.SpeechSynthesisUtterance = class {
+        constructor(text) { this.text = text; }
+      };
+    });
     page.on("pageerror", error => failures.push(`postcards-${width}: ${error.message}`));
     const response = await page.goto(new URL("index.html", base).toString(), {
       waitUntil: "domcontentloaded",
@@ -31,6 +52,7 @@ try {
     );
     assert.equal(await grid.locator(".tuzla-postcard-photo[alt='']").count(), 0, `postcards-${width}: every archive image has descriptive alt text`);
     assert.equal(await grid.locator(".tuzla-postcard-source").count(), 10, `postcards-${width}: every card has an event/source link`);
+    assert.equal(await grid.locator(".tuzla-postcard-message").evaluateAll(nodes => nodes.every(node => getComputedStyle(node).textAlign === "center")), true, `postcards-${width}: Santa messages are centered`);
 
     const archive2020 = grid.locator('.tuzla-postcard[data-postcard-year="2020"]');
     assert.equal(
@@ -71,8 +93,21 @@ try {
         `postcards-${width}: image and message are stacked and both visible`);
       assert.ok(layout.cards.every(card => card.backHidden === "false" && !card.backInert && card.flipButtonsHidden),
         `postcards-${width}: mobile exposes messages and hides desktop flip controls`);
+      for (const card of await grid.locator(".tuzla-postcard").all()) {
+        const expectedMessage = (await card.locator(".tuzla-postcard-message").textContent()).replace(/[“”]/g, "").trim();
+        await card.click();
+        const spoken = await page.evaluate(() => window.__spokenPostcardMessages.at(-1));
+        assert.equal(spoken.text, expectedMessage, `postcards-${width}: tapping ${await card.getAttribute("data-postcard-year")} speaks its B/H/S message`);
+        assert.equal(spoken.lang, "bs-BA", `postcards-${width}: speech requests Bosnian voice`);
+        assert.equal(spoken.voice, "bs-BA", `postcards-${width}: installed B/H/S voice is selected`);
+        assert.equal(spoken.pitch, 0.78, `postcards-${width}: Santa voice uses lower pitch`);
+        assert.equal(spoken.rate, 0.9, `postcards-${width}: Santa voice uses slower pace`);
+      }
+      assert.equal(await page.evaluate(() => window.__spokenPostcardMessages.length), 10,
+        `postcards-${width}: all ten postcards can be spoken`);
     } else {
       const first = grid.locator(".tuzla-postcard").first();
+      assert.equal(await page.evaluate(() => window.__spokenPostcardMessages.length), 0, `postcards-${width}: speech is disabled on desktop`);
       assert.equal(await first.locator(".tuzla-postcard-back").getAttribute("aria-hidden"), "true",
         `postcards-${width}: desktop back starts hidden from assistive technology`);
       await first.locator(".tuzla-postcard-flip").first().click();

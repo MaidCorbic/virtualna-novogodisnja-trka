@@ -141,6 +141,31 @@
       const front = cardElement.querySelector(".tuzla-postcard-front");
       const back = cardElement.querySelector(".tuzla-postcard-back");
       if (compactLayout) cardElement.classList.remove("is-flipped");
+
+      // Speech is deliberately mobile-only and starts only after a user tap.
+      cardElement.addEventListener("click", (event) => {
+        if (!window.matchMedia("(max-width: 760px)").matches) return;
+        if (event.target.closest("a, button")) return;
+        if (!("speechSynthesis" in window) || typeof window.SpeechSynthesisUtterance !== "function") return;
+
+        const recordIndex = records.findIndex((record) => record.year === cardElement.dataset.postcardYear);
+        const message = copy.bs.cards[recordIndex] && copy.bs.cards[recordIndex][3];
+        if (!message) return;
+
+        const utterance = new SpeechSynthesisUtterance(message);
+        const voices = window.speechSynthesis.getVoices();
+        const bhsVoice = voices.find((voice) => /^bs([_-]|$)/i.test(voice.lang))
+          || voices.find((voice) => /^hr([_-]|$)/i.test(voice.lang))
+          || voices.find((voice) => /^sr([_-]|$)/i.test(voice.lang));
+        utterance.lang = bhsVoice ? bhsVoice.lang : "bs-BA";
+        if (bhsVoice) utterance.voice = bhsVoice;
+        utterance.pitch = 0.78;
+        utterance.rate = 0.9;
+        utterance.volume = 1;
+
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utterance);
+      });
       buttons.forEach((button) => { button.hidden = compactLayout; });
       front.setAttribute("aria-hidden", "false");
       back.setAttribute("aria-hidden", String(!compactLayout));
