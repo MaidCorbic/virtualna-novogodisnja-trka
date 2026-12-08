@@ -82,6 +82,7 @@
   <link rel="stylesheet" href="./participant-leaderboard-colors.css?v=20261208-10">
   <link rel="stylesheet" href="./participant-progress-fixes.css?v=20261208-03">
   <link rel="stylesheet" href="./activity-proof-examples.css?v=20261208-01">
+  <link rel="stylesheet" href="./activity-review-flow.css?v=20261208-01">
   
   
   <style id="leaderboard-mobile-table-fix">
@@ -1238,19 +1239,45 @@
           </form>
         </div>
 
-        <section class="activity-review-guide" aria-labelledby="activity-review-title">
+        <section class="activity-review-guide activity-review-flow" aria-labelledby="activity-review-title">
           <div class="activity-review-heading">
-            <span class="section-kicker">OD DOKAZA DO PRIZNANJA</span>
-            <h3 id="activity-review-title">Šta se dešava nakon slanja aktivnosti?</h3>
-            <p>Svaki rezultat prolazi kroz pregled kako bi evidencija bila jasna i jednaka za sve učesnike. Ručni unos bez dokaza uvijek čeka odluku organizatora.</p>
+            <span class="section-kicker">NAKON SLANJA AKTIVNOSTI</span>
+            <h3 id="activity-review-title">Od prijave do digitalnog priznanja</h3>
+            <p>Četiri jasna koraka: od slanja aktivnosti, preko pregleda organizatora, do priznatih kilometara i medalje.</p>
           </div>
-          <div class="activity-review-steps">
-            <article><span class="review-step-number">01</span><div><strong>Pošalješ aktivnost</strong><p>Uneseš vrstu aktivnosti, datum i udaljenost te odabereš prijavu uz dokaz ili ručni unos.</p></div></article>
-            <article><span class="review-step-number">02</span><div><strong>Organizator pregleda prijavu</strong><p>Provjeravaju se uneseni podaci, priloženi dokaz i usklađenost s pravilima i rokovima. Nijedna prijava ne dobija kilometre prije odobrenja.</p></div></article>
-            <article><span class="review-step-number">03</span><div><strong>Dobiješ status</strong><p>Nakon pregleda aktivnost se označava kao odobrena ili odbijena. Status možeš provjeriti na ovoj stranici.</p></div></article>
-            <article><span class="review-step-number">04</span><div><strong>Skupljaš kilometre</strong><p>Odobrene udaljenosti se sabiraju. Nakon najmanje 4 km u važećem roku ispunjavaš uslov za digitalno priznanje.</p></div></article>
+          <div class="activity-review-steps" aria-label="Tok obrade aktivnosti">
+            <article>
+              <span class="review-step-number">01</span>
+              <div>
+                <strong>Pošalješ aktivnost</strong>
+                <p>Uneseš vrstu, datum i udaljenost. Priložiš originalni dokaz ili odabereš ručni unos.</p>
+              </div>
+            </article>
+            <article>
+              <span class="review-step-number">02</span>
+              <div>
+                <strong>Dokaz se pregleda</strong>
+                <p>Organizator provjerava podatke, dokaz i rok koji važi za tvoju prijavu. Ručni unos se posebno razmatra.</p>
+              </div>
+            </article>
+            <article>
+              <span class="review-step-number">03</span>
+              <div>
+                <strong>Pratiš odluku</strong>
+                <p>U svom trkačkom napretku vidiš je li aktivnost na čekanju, odobrena ili odbijena.</p>
+                <a class="activity-review-step-link" href="#provjera-statusa">Provjeri status <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+            <article>
+              <span class="review-step-number">04</span>
+              <div>
+                <strong>Ostvariš najmanje 4 km</strong>
+                <p>Sabiraju se odobrene udaljenosti u roku koji važi za tvoj datum prijave. Nakon ispunjenja uslova dobijaš medalju i diplomu.</p>
+                <a class="activity-review-step-link" href="#nagrade">Pogledaj priznanja <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
           </div>
-          <p class="activity-review-note"><span aria-hidden="true"></span> Pregled se obavlja prema pravilima događaja. Slanje aktivnosti samo po sebi ne znači da je rezultat već odobren.</p>
+          <p class="activity-review-note"><span class="activity-review-note-mark" aria-hidden="true">i</span><span>Samo odobrene aktivnosti ulaze u kilometražu. Slanje aktivnosti ne znači da su kilometri već priznati.</span></p>
         </section>
         <div class="participant-status-card participant-panel" id="provjera-statusa">
           <div class="registration-card-heading">
