@@ -145,11 +145,12 @@
         "Danas memorijalno obilježje i Memorijalni centar čuvaju imena, dokumente i lične priče. Sjećanje na stradale dio je savremene historije grada i obaveza prema budućim generacijama.",
         "O ovom poglavlju govori se dostojanstveno: kroz činjenice, poštovanje prema žrtvama i čuvanje kulture mira."
       ],
-      image: "https://ratnizlocin.detektor.ba/assets/photos/region/original/1762848037-kapija-tuzla-regions.jpeg",
-      alt: "Memorijalno obilježje Kapija u centru Tuzle",
-      caption: "Memorijalno obilježje na Kapiji",
-      photoCredit: "BIRN / Detektor",
-      photoUrl: "https://ratnizlocin.detektor.ba/regija/tuzla-i-okolina/4",
+      image: "https://upload.wikimedia.org/wikipedia/commons/0/05/Kapija_2018.jpg",
+      alt: "Memorijal Kapija u Tuzli, fotografija iz 2018. godine",
+      caption: "Kapija (Gate) u Tuzli — memorijalno obilježje",
+      photoCredit: "KalyEV / Wikimedia Commons · CC BY-SA 4.0",
+      photoUrl: "https://commons.wikimedia.org/wiki/File:Kapija_2018.jpg",
+      photoFit: "contain",
       sourceLabel: "Memorijalni centar Kapija",
       sourceUrl: "https://memorijalnicentarkapija.ba/25-maj-1995/"
     },
@@ -198,7 +199,7 @@
     const quote = item.quote ? '<p class="history-book-quote">“' + escapeHtml(tx(item.quote)) + "”</p>" : "";
     const fact = item.fact ? '<div class="history-book-fact"><strong>' + escapeHtml(tx(item.fact.number)) + '</strong><span>' + escapeHtml(tx(item.fact.label)) + "</span></div>" : "";
     const image = item.image
-      ? '<figure class="tuzla-history-page-photo"><img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(tx(item.alt)) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption><span>' + escapeHtml(tx(item.caption)) + '</span><a href="' + escapeHtml(item.photoUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(tx("Izvor fotografije")) + ": " + escapeHtml(tx(item.photoCredit)) + "</a></figcaption></figure>"
+      ? '<figure class="tuzla-history-page-photo"><img class="' + (item.photoFit === "contain" ? "history-book-photo-contain" : "") + '" src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(tx(item.alt)) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption><span>' + escapeHtml(tx(item.caption)) + '</span><a href="' + escapeHtml(item.photoUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(tx("Izvor fotografije")) + ": " + escapeHtml(tx(item.photoCredit)) + "</a></figcaption></figure>"
       : "";
     const source = item.sourceUrl
       ? '<p class="tuzla-history-page-source">' + escapeHtml(tx("Izvor teksta")) + ': <a href="' + escapeHtml(item.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(tx(item.sourceLabel)) + "</a></p>"
