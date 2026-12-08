@@ -470,3 +470,7 @@ html[data-palette="dark"] #privatnost .privacy-contact-line a {
   #privatnost .privacy-note-details { break-inside:avoid; box-shadow:none; }
   #privatnost .privacy-card-content { display:block !important; }
 }
+
+
+/* Hide the introductory privacy overview on every device size. */
+#privatnost .privacy-overview { display: none !important; }
