@@ -2962,3 +2962,27 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-ch
     min-height: 36px !important;
   }
 }
+
+
+/* Organizer section: add a clearer blue background and remove decorative row numbers. */
+html body #glavni-sadrzaj section#organizator .organizer-copy {
+  background: linear-gradient(145deg, #d8eaf1 0%, #e6f2f6 58%, #d3e7ef 100%) !important;
+  border-color: #b8d4df !important;
+}
+html body #glavni-sadrzaj section#organizator .organizer-points {
+  list-style: none !important;
+  list-style-type: none !important;
+}
+html body #glavni-sadrzaj section#organizator .organizer-points li {
+  list-style: none !important;
+  list-style-type: none !important;
+}
+html body #glavni-sadrzaj section#organizator .organizer-points li::before,
+html body #glavni-sadrzaj section#organizator .organizer-points li::after {
+  content: none !important;
+  display: none !important;
+}
+html body #glavni-sadrzaj section#organizator .organizer-points li::marker {
+  content: "" !important;
+  font-size: 0 !important;
+}
