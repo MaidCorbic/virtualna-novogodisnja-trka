@@ -2009,3 +2009,12 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
     color:#fff !important;
   }
 }
+
+
+/* Desktop-only adjustment: nudge the TUZLA / VIRTUALNA TRKA brand left slightly.
+   The selector deliberately excludes touch-only/mobile layouts. */
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) {
+  .site-header .brand {
+    transform:translateX(-8px) !important;
+  }
+}
