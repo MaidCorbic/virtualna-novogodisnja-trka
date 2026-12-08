@@ -2646,3 +2646,19 @@ html body #glavni-sadrzaj section#organizator .organizer-photo-caption small {
     width: 100% !important;
   }
 }
+
+
+/* Final organizer correction: make the blue panel unmistakable and remove CTA arrow. */
+html body #glavni-sadrzaj section#organizator .organizer-copy {
+  background: #d9eaf4 !important;
+  background-image: linear-gradient(145deg, #d3e7f2 0%, #e5f1f7 52%, #d5e8f3 100%) !important;
+  border: 1px solid #a9cadb !important;
+  opacity: 1 !important;
+}
+html body #glavni-sadrzaj section#organizator .organizer-contact-link::after {
+  content: none !important;
+  display: none !important;
+}
+html body #glavni-sadrzaj section#organizator .organizer-contact-link {
+  gap: 0 !important;
+}
