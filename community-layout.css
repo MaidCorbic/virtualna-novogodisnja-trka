@@ -930,3 +930,15 @@ html[data-palette="dark"] #volonteri .community-form-status.is-success {
 @media (max-width: 360px) {
   .a11y-widget { width: 162px !important; }
 }
+
+
+/* Give the volunteer and ambassador section a distinct title accent. */
+#volonteri .community-volunteer-copy > h2 {
+  color:#347b75 !important;
+  -webkit-text-fill-color:#347b75 !important;
+}
+html[data-theme="dark"] #volonteri .community-volunteer-copy > h2,
+html[data-palette="dark"] #volonteri .community-volunteer-copy > h2 {
+  color:#9bd5c9 !important;
+  -webkit-text-fill-color:#9bd5c9 !important;
+}
