@@ -886,7 +886,6 @@
     "Sabiraju se odobrene udaljenosti u roku koji važi za tvoj datum prijave. Nakon ispunjenja uslova dobijaš medalju i diplomu.":["Approved distances are added together within the deadline for your registration date. Once you meet the requirement, you receive a medal and certificate.","Bestätigte Distanzen werden innerhalb der für dein Anmeldedatum geltenden Frist addiert. Sobald du die Voraussetzung erfüllst, erhältst du eine Medaille und eine Urkunde."],
     "Pogledaj priznanja":["View awards","Auszeichnungen ansehen"],
     "Samo odobrene aktivnosti ulaze u kilometražu. Slanje aktivnosti ne znači da su kilometri već priznati.":["Only approved activities count towards your distance. Submitting an activity does not mean its kilometres have already been approved.","Nur bestätigte Aktivitäten zählen für deine Gesamtdistanz. Das Einreichen einer Aktivität bedeutet nicht, dass die Kilometer bereits anerkannt sind."],
-    "Stranice 1–2 od 10":["Pages 1–2 of 10","Seiten 1–2 von 10"],
     "STARA ČARŠIJA":["OLD BAZAAR","ALTER BASAR"],
     "Ulica, pijaca i gradska svakodnevica":["Street, market and everyday city life","Straße, Markt und städtischer Alltag"],
     "Stare razglednice čaršije bilježe prostor u kojem su se ukrštali trgovina, susreti i svakodnevne gradske obaveze.":["Old postcards of the bazaar record a place where trade, encounters and everyday city life intersected.","Alte Postkarten des Basars zeigen einen Ort, an dem Handel, Begegnungen und der städtische Alltag zusammenkamen."],
