@@ -2698,3 +2698,13 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-ch
     white-space: nowrap !important;
   }
 }
+
+
+/* Center numeric values under approved activities and approved kilometers. */
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table thead th:nth-child(3),
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table thead th:nth-child(4),
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-child(3),
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-child(4) {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
