@@ -3072,3 +3072,62 @@ html body #glavni-sadrzaj #privatnost .privacy-note-details > summary .privacy-n
     padding-inline: 12px !important;
   }
 }
+
+
+/* Privacy text contrast, participant headings and submission-guide alignment — 08 Dec 2026. */
+/* Keep the main privacy title white; render all supporting copy in black. */
+html body #glavni-sadrzaj #privatnost :is(
+  .section-kicker, p, li, strong, span, summary, h3, h4, label, small, a,
+  dt, dd, .privacy-overview-number, .privacy-note-tag, .privacy-note-title,
+  .privacy-note-hint
+) {
+  color: #111 !important;
+  -webkit-text-fill-color: #111 !important;
+}
+html body #glavni-sadrzaj #privatnost .section-heading h2 {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+/* White headings in the participant status panel and status guide. */
+html body #glavni-sadrzaj #provjera-statusa .registration-card-heading h2,
+html body #glavni-sadrzaj #provjera-statusa .status-legend-heading h3 {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  background: none !important;
+  text-shadow: 0 2px 12px rgba(4,18,34,.28) !important;
+}
+/* Center the complete "before submitting results" introduction. */
+html body #glavni-sadrzaj .activity-proof-guide .activity-proof-guide-heading {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  margin-inline: auto !important;
+}
+html body #glavni-sadrzaj .activity-proof-guide .activity-proof-guide-heading > * {
+  width: 100% !important;
+  text-align: center !important;
+  margin-inline: auto !important;
+}
+/* Refine the second hero line: distinct serif face, compact line spacing. */
+html body #glavni-sadrzaj #pocetak .hero-copy h1 em {
+  display: inline !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: .76em !important;
+  font-style: italic !important;
+  font-weight: 600 !important;
+  letter-spacing: -.035em !important;
+  line-height: .94 !important;
+}
+@media (max-width:760px) {
+  html body #glavni-sadrzaj #pocetak .hero-copy h1 em {
+    font-size: .72em !important;
+    line-height: .92 !important;
+  }
+  html body #glavni-sadrzaj .activity-proof-guide .activity-proof-guide-heading {
+    padding-inline: 10px !important;
+    box-sizing: border-box !important;
+  }
+}
