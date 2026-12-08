@@ -121,7 +121,7 @@
     align-items: center !important;
   }
   .site-header .brand { grid-column: 1 !important; grid-row: 1 !important; }
-  .site-header .menu-toggle { grid-column: 2 !important; grid-row: 1 !important; }
+  .site-header .menu-toggle { display: none !important; }
   .site-header #glavna-navigacija {
     position: static !important;
     z-index: 1 !important;
