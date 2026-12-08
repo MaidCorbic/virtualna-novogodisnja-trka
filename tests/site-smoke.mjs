@@ -878,6 +878,7 @@ async function inspect(label, contextOptions) {
     await page.locator("#tuzla-history-book-open").click();
     await page.waitForFunction(() => !document.querySelector("#tuzla-history-book-opened")?.hidden && document.querySelector("#tuzla-history-book-right .tuzla-history-page-content h3")?.textContent.trim());
     assert.equal(await page.locator("#tuzla-history-book-opened").isVisible(), true, `${label}: the history book opens from its cover`);
+    assert.equal(await page.locator("#tuzla-history-book-cover").isHidden(), true, `${label}: the hard cover is hidden while the book is open`);
     const firstBookTitle = await page.locator("#tuzla-history-book-right .tuzla-history-page-content h3").textContent();
     assert.ok(firstBookTitle?.trim(), `${label}: the opening page contains the first historical chapter`);
     if (label === "mobile-390") {
