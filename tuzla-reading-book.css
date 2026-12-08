@@ -1007,3 +1007,6 @@ html[data-palette="dark"] .tuzla-history-book-note{color:#b8c8d4!important}
   .tuzla-postcard.is-flipped .tuzla-postcard-front{display:none!important}
   .tuzla-postcard.is-flipped .tuzla-postcard-back{transform:none!important}
 }
+
+.tuzla-postcard-source-links{display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;gap:5px 12px!important;min-width:0!important}
+@media(max-width:760px){.tuzla-postcard-source-links{gap:4px 9px!important}}
