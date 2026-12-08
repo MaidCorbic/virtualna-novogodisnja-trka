@@ -2147,3 +2147,58 @@ html body #glavni-sadrzaj #zid-finishera .finisher-award-copy > p {
   line-height: 1.75 !important;
   text-wrap: pretty !important;
 }
+
+
+/* Registration CTA: compact intro after removal of duplicate price/benefit cards. */
+html body #glavni-sadrzaj #prijava .registration-cta-copy {
+  justify-content: flex-start !important;
+  gap: clamp(12px, 1.6vw, 20px) !important;
+}
+html body #glavni-sadrzaj #prijava .registration-cta-copy > h2 {
+  margin-top: 0 !important;
+}
+html body #glavni-sadrzaj #prijava .registration-cta-recognition {
+  margin-top: 0 !important;
+}
+/* Accessible high-contrast CTA colors on desktop, tablet and phone. */
+html body #glavni-sadrzaj #organizator .organizer-contact-link,
+html body #glavni-sadrzaj #prijava .registration-cta-link {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  min-height: 54px !important;
+  padding: 13px 20px !important;
+  border: 1px solid #6ac4cf !important;
+  border-radius: 13px !important;
+  background: linear-gradient(135deg, #12657a 0%, #1b8190 100%) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font-weight: 850 !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  box-shadow: 0 9px 22px rgba(9, 51, 69, .22) !important;
+  box-sizing: border-box !important;
+}
+html body #glavni-sadrzaj #organizator .organizer-contact-link:hover,
+html body #glavni-sadrzaj #prijava .registration-cta-link:hover {
+  background: linear-gradient(135deg, #0e5163 0%, #176d7a 100%) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+html body #glavni-sadrzaj #prijava .registration-cta-link > span {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+html body #glavni-sadrzaj #organizator .organizer-contact-link:focus-visible,
+html body #glavni-sadrzaj #prijava .registration-cta-link:focus-visible {
+  outline: 3px solid #f6ca79 !important;
+  outline-offset: 3px !important;
+}
+@media (max-width: 760px) {
+  html body #glavni-sadrzaj #organizator .organizer-contact-link,
+  html body #glavni-sadrzaj #prijava .registration-cta-link {
+    width: 100% !important;
+    min-height: 56px !important;
+  }
+}
