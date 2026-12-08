@@ -3602,3 +3602,9 @@ html[data-theme="dark"] body #glavni-sadrzaj .public-club-ranking-name,
 html[data-palette="dark"] body #glavni-sadrzaj .public-club-ranking-name {
   color:#edf4f8 !important;
 }
+
+
+/* Header-only brand balance: move the emblem slightly left without shifting the wordmark or footer. */
+.site-header .brand-logo {
+  transform:translateX(-4px)!important;
+}
