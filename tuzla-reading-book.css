@@ -1012,3 +1012,22 @@ html[data-palette="dark"] .tuzla-history-book-note{color:#b8c8d4!important}
 @media(max-width:760px){.tuzla-postcard-source-links{gap:4px 9px!important}}
 
 .tuzla-postcard-photo-fallback{position:absolute!important;inset:0!important;z-index:0!important;display:grid!important;place-items:center!important;padding:22px!important;background:radial-gradient(circle at 50% 40%,rgba(210,184,133,.3),transparent 55%),linear-gradient(145deg,#20394b,#101f2c)!important;color:#f6ead1!important;font-family:Georgia,"Times New Roman",serif!important;font-size:15px!important;font-style:italic!important;text-align:center!important}
+
+
+/* Mobile postcards: keep the photograph, message and source actions visible together. */
+@media(max-width:760px){
+  .tuzla-postcard-inner{display:flex!important;flex-direction:column!important;min-height:0!important;gap:0!important;transform:none!important;transform-style:flat!important;transition:none!important}
+  .tuzla-postcard-face{position:relative!important;grid-area:auto!important;min-height:0!important;overflow:hidden!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important}
+  .tuzla-postcard-front{display:block!important;min-height:235px!important;height:235px!important;transform:none!important;border-bottom:0!important}
+  .tuzla-postcard-back{display:flex!important;min-height:0!important;padding:19px 19px 16px!important;transform:none!important;border-top:1px solid rgba(141,111,67,.25)!important}
+  .tuzla-postcard-flip{display:none!important}
+  .tuzla-postcard-front-copy{bottom:13px!important}
+  .tuzla-postcard-back-bottom{align-items:center!important;flex-wrap:wrap!important}
+  .tuzla-postcard-source-links{gap:8px 14px!important}
+  .tuzla-postcard-source{display:inline-flex!important;align-items:center!important;min-height:34px!important;padding:6px 2px!important}
+  .tuzla-postcard-note{margin-top:10px!important}
+}
+@media(max-width:380px){
+  .tuzla-postcard-front{min-height:210px!important;height:210px!important}
+  .tuzla-postcard-back{padding:17px 15px 14px!important}
+}
