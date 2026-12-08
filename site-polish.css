@@ -2849,3 +2849,47 @@ html[data-palette="dark"] #poredak .leaderboard-table tbody tr:nth-child(even) t
   #poredak .leaderboard-table tbody td { padding:11px 10px; }
 }
 @media (prefers-reduced-motion:reduce) { #poredak .leaderboard-sort-option { transition:none; } }
+
+
+/* Section heading color system and FAQ alignment — 08 Dec 2026. */
+#pitanja .faq-heading {
+  text-align: center !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+#pitanja .faq-heading h2,
+#pitanja h2#faq-title {
+  width: 100% !important;
+  text-align: center !important;
+  margin-inline: auto !important;
+}
+#novagodina > h2, #ucesce > h2, #prijava > h2, #aktivnosti > h2 {
+  color: #2376a8 !important;
+  -webkit-text-fill-color: #2376a8 !important;
+}
+#organizator > h2, #pravila > h2, #rokovi > h2, #pitanja h2#faq-title {
+  color: #218477 !important;
+  -webkit-text-fill-color: #218477 !important;
+}
+#nagrade > h2, #rezultati > h2, #poredak h2, #activity-feed > h2 {
+  color: #8a65b5 !important;
+  -webkit-text-fill-color: #8a65b5 !important;
+}
+#odobreni-ucesnici > h2, #zona-za-ucesnike > h2, #prijavi-problem > h2 {
+  color: #bd7835 !important;
+  -webkit-text-fill-color: #bd7835 !important;
+}
+#dnevni-izazovi > h2, #volonteri > h2, #kontakt > h2, #privatnost > h2 {
+  color: #b45d68 !important;
+  -webkit-text-fill-color: #b45d68 !important;
+}
+@media (max-width: 760px) {
+  #pitanja .faq-heading,
+  #pitanja .faq-heading h2,
+  #pitanja h2#faq-title { text-align: center !important; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  #pitanja .faq-heading,
+  #pitanja .faq-heading h2,
+  #pitanja h2#faq-title { text-align: center !important; }
+}
