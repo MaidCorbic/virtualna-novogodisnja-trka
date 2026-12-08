@@ -3162,3 +3162,33 @@ html body #glavni-sadrzaj #rokovi .date-row.date-registration p {
     box-sizing: border-box !important;
   }
 }
+
+
+/* Requested FAQ topic colours and registration timeline alignment. */
+#pitanja .faq-topic[aria-labelledby="faq-topic-registration"] .faq-topic-heading h3 { color:#24739a !important; }
+#pitanja .faq-topic[aria-labelledby="faq-topic-registration"] .faq-topic-kicker { color:#24739a !important; background:rgba(36,115,154,.10) !important; border-color:rgba(36,115,154,.22) !important; }
+#pitanja .faq-topic[aria-labelledby="faq-topic-activity"] .faq-topic-heading h3 { color:#26765f !important; }
+#pitanja .faq-topic[aria-labelledby="faq-topic-activity"] .faq-topic-kicker { color:#26765f !important; background:rgba(38,118,95,.10) !important; border-color:rgba(38,118,95,.22) !important; }
+#pitanja .faq-topic[aria-labelledby="faq-topic-proof"] .faq-topic-heading h3 { color:#a36d27 !important; }
+#pitanja .faq-topic[aria-labelledby="faq-topic-proof"] .faq-topic-kicker { color:#96621e !important; background:rgba(163,109,39,.11) !important; border-color:rgba(163,109,39,.24) !important; }
+#pitanja .faq-topic[aria-labelledby="faq-topic-finish"] .faq-topic-heading h3 { color:#75539a !important; }
+#pitanja .faq-topic[aria-labelledby="faq-topic-finish"] .faq-topic-kicker { color:#75539a !important; background:rgba(117,83,154,.10) !important; border-color:rgba(117,83,154,.22) !important; }
+
+/* Registration window card: centre its label, date and explanatory copy on every screen. */
+html body #glavni-sadrzaj #rokovi .date-row.date-registration > div:last-child {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-width:0 !important;
+  text-align:center !important;
+}
+html body #glavni-sadrzaj #rokovi .date-row.date-registration .date-type,
+html body #glavni-sadrzaj #rokovi .date-row.date-registration h3,
+html body #glavni-sadrzaj #rokovi .date-row.date-registration p {
+  width:100% !important;
+  max-width:48ch !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+  text-align:center !important;
+}
