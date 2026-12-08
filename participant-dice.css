@@ -1,0 +1,67 @@
+/* Stable participant colour marker shown in the registration confirmation. */
+#registracijski-obrazac .participant-color-dice {
+  --dice-face: #4f7cff;
+  --dice-top: #91aaff;
+  --dice-side: #3154bd;
+  position: relative;
+  width: 54px;
+  height: 50px;
+  margin: 18px auto 7px;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 7px 9px rgba(16, 35, 54, .2));
+}
+#registracijski-obrazac .participant-color-dice__front,
+#registracijski-obrazac .participant-color-dice__top,
+#registracijski-obrazac .participant-color-dice__side {
+  position: absolute;
+  display: block;
+}
+#registracijski-obrazac .participant-color-dice__front {
+  left: 5px;
+  bottom: 2px;
+  width: 35px;
+  height: 31px;
+  border: 1px solid rgba(0,0,0,.12);
+  border-radius: 5px 3px 5px 5px;
+  background: var(--dice-face);
+}
+#registracijski-obrazac .participant-color-dice__top {
+  top: 1px;
+  left: 9px;
+  width: 35px;
+  height: 18px;
+  transform: skewY(-25deg) rotate(0deg);
+  border: 1px solid rgba(0,0,0,.1);
+  border-radius: 4px 5px 2px 2px;
+  background: var(--dice-top);
+}
+#registracijski-obrazac .participant-color-dice__side {
+  right: 1px;
+  bottom: 5px;
+  width: 14px;
+  height: 29px;
+  transform: skewY(-28deg);
+  border: 1px solid rgba(0,0,0,.12);
+  border-radius: 2px 4px 4px 2px;
+  background: var(--dice-side);
+}
+#registracijski-obrazac .participant-color-dice-label {
+  margin: 0 0 14px;
+  color: #52677a;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+}
+html[data-theme="dark"] #registracijski-obrazac .participant-color-dice-label,
+html[data-palette="dark"] #registracijski-obrazac .participant-color-dice-label {
+  color: #c3d1de;
+}
+@media (max-width: 760px) {
+  #registracijski-obrazac .participant-color-dice {
+    width: 50px;
+    height: 47px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #registracijski-obrazac .participant-color-dice { transform: none; }
+}
