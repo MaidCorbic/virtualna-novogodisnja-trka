@@ -65,7 +65,7 @@
     { year: "2018", image: "https://static.klix.ba/media/images/vijesti/b_190101001.jpg?v=1", alt: "Vatromet iznad publike na Trgu slobode tokom dočeka 2019.", credit: "Foto: D. Z. / Klix.ba", source: "https://www.klix.ba/magazin/tuzlaci-uz-plavi-orkestar-i-spektakularan-vatromet-usli-u-2019-godinu/190101001" },
     { year: "2019", image: "https://static.klix.ba/media/images/vijesti/b_200103062.jpg?v=1", alt: "Publika na Trgu slobode tokom dočeka 2020. godine", credit: "Foto: A. K. / Klix.ba", source: "https://www.klix.ba/vijesti/bih/tuzla-oborila-svoj-rekord-na-javnom-doceku-nove-godine/200103062" },
     { year: "2020", image: "https://tztz.ba/ba/foto-tuzla-nocnom-u-novogodisnjem-odijelu/tzngd0008/", alt: "Praznično osvijetljen Trg slobode u Tuzli u zimskom periodu", credit: "Foto: Turistička zajednica grada Tuzle · arhiva", source: "https://www.klix.ba/vijesti/bih/vise-od-10-hiljada-tuzlaka-uz-zabranjeno-pusenje-docekalo-novu-godinu/230101001", photoSource: "https://tztz.ba/ba/foto-tuzla-nocnom-u-novogodisnjem-odijelu/" },
-    { year: "2021", image: "https://volimtuzlu.ba/images/stories/2021/12/NGdocek.jpg", alt: "Pripreme za javni doček 2022. godine na Trgu slobode", credit: "Foto: arhiva Volim Tuzlu", source: "https://volimtuzlu.ba/index.php/grad-tuzla/grad-tuzla-novosti/15001-javni-docek-nove-godine-u-tuzli" },
+    { year: "2021", image: "https://tztz.ba/ba/wp-content/uploads/2022/01/271042895_1080942886061917_6107155204431121738_n.jpg", alt: "Publika na Trgu slobode tokom dočeka Nove 2022. godine", credit: "Foto: Turistička zajednica grada Tuzle", source: "https://tztz.ba/ba/hiljade-gradana-na-trgu-slobode-u-tuzli-uz-vatromet-docekalo-novu-godinu/" },
     { year: "2022", image: "https://static.klix.ba/media/images/vijesti/b_230101001.jpg?v=1", alt: "Vatromet i publika na Trgu slobode tokom dočeka 2023.", credit: "Foto: A. K. / Klix.ba", source: "https://www.klix.ba/vijesti/bih/vise-od-10-hiljada-tuzlaka-uz-zabranjeno-pusenje-docekalo-novu-godinu/230101001" },
     { year: "2023", image: "https://www.vijesti.ba/fajlovi/news_image/viber-slika-2023-12-31-23-53-14-995-copy_6591f53216423.jpg", alt: "Publika na Trgu slobode u Tuzli tokom dočeka 2024. godine", credit: "Foto: Vijesti.ba", source: "https://www.vijesti.ba/clanak/625570/pocela-zabava-u-tuzli-ocekuje-se-preko-10-hiljada-gradjana" },
     { year: "2024", image: "https://tuzlalive.ba/wp-content/uploads/2025/01/docek-nova-godina-tuzla05-768x511.jpg", alt: "Publika na Trgu slobode tokom dočeka 2025. uz Crvenu jabuku", credit: "Foto: TuzlaLIVE.ba", source: "https://tuzlalive.ba/crvena-jabuka-uvela-tuzlake-u-2025-godinu-foto/" },
@@ -73,9 +73,9 @@
   ];
 
   const translations = {
-    bs: { kicker: "TUZLA · NOVOGODIŠNJA ARHIVA · 2016–2025", title: "Deset godina novogodišnjih uspomena.", intro: "Od prvih velikih okupljanja na Trgu slobode do zimskih večeri koje su nas podsjetile koliko znači biti zajedno. Okreni razglednicu i pročitaj poruku Djeda Mraza za tu godinu.", count: "10 razglednica · 2016–2025", hint: "Dodirni ili klikni fotografiju da je okreneš", footnote: "Fotografije su arhivski prikazi događaja i zimskog ambijenta, uz navedene izvore i autore. Poruke Djeda Mraza su autorski tekstovi inspirisani godinama i događajima, a ne historijski citati." },
-    en: { kicker: "TUZLA · NEW YEAR ARCHIVE · 2016–2025", title: "Ten years of New Year memories.", intro: "From the first large gatherings at Freedom Square to winter evenings that reminded us why being together matters. Turn a postcard to read Santa's message for that year.", count: "10 postcards · 2016–2025", hint: "Tap or click a photograph to turn it", footnote: "Photographs are archival views of events and the winter atmosphere, with sources and credits listed. Santa's messages are original texts inspired by each year, not historical quotations." },
-    de: { kicker: "TUZLA · NEUJAHRSARCHIV · 2016–2025", title: "Zehn Jahre voller Neujahrserinnerungen.", intro: "Von den ersten großen Treffen auf dem Freiheitsplatz bis zu Winterabenden, die uns daran erinnerten, wie wichtig Gemeinschaft ist. Drehe eine Postkarte um und lies die Botschaft des Weihnachtsmanns für dieses Jahr.", count: "10 Postkarten · 2016–2025", hint: "Tippe oder klicke auf ein Foto, um es umzudrehen", footnote: "Die Fotos zeigen archivierte Ereignisse und winterliche Eindrücke; Quellen und Bildnachweise sind angegeben. Die Botschaften des Weihnachtsmanns sind eigens verfasste Texte, keine historischen Zitate." }
+    bs: { kicker: "TUZLA · NOVOGODIŠNJA ARHIVA · 2016–2025", title: "Deset godina novogodišnjih uspomena.", intro: "Od prvih velikih okupljanja na Trgu slobode do zimskih večeri koje su nas podsjetile koliko znači biti zajedno. Svaka godina čuva svoju priču i poruku Djeda Mraza.", count: "10 razglednica · 2016–2025", hint: "Dodirni ili klikni fotografiju da je okreneš", footnote: "Fotografije su arhivski prikazi događaja i zimskog ambijenta, uz navedene izvore i autore. Poruke Djeda Mraza su autorski tekstovi inspirisani godinama i događajima, a ne historijski citati." },
+    en: { kicker: "TUZLA · NEW YEAR ARCHIVE · 2016–2025", title: "Ten years of New Year memories.", intro: "From the first large gatherings at Freedom Square to winter evenings that reminded us why being together matters. Each year holds its own story and Santa's message.", count: "10 postcards · 2016–2025", hint: "Tap or click a photograph to turn it", footnote: "Photographs are archival views of events and the winter atmosphere, with sources and credits listed. Santa's messages are original texts inspired by each year, not historical quotations." },
+    de: { kicker: "TUZLA · NEUJAHRSARCHIV · 2016–2025", title: "Zehn Jahre voller Neujahrserinnerungen.", intro: "Von den ersten großen Treffen auf dem Freiheitsplatz bis zu Winterabenden, die uns daran erinnerten, wie wichtig Gemeinschaft ist. Jedes Jahr bewahrt seine eigene Geschichte und Botschaft des Weihnachtsmanns.", count: "10 Postkarten · 2016–2025", hint: "Tippe oder klicke auf ein Foto, um es umzudrehen", footnote: "Die Fotos zeigen archivierte Ereignisse und winterliche Eindrücke; Quellen und Bildnachweise sind angegeben. Die Botschaften des Weihnachtsmanns sind eigens verfasste Texte, keine historischen Zitate." }
   };
 
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
@@ -135,18 +135,24 @@
         </article>`;
     }).join("");
 
+    const compactLayout = window.matchMedia("(max-width: 760px)").matches;
     grid.querySelectorAll(".tuzla-postcard").forEach((cardElement) => {
       const buttons = cardElement.querySelectorAll("[data-postcard-flip]");
       const front = cardElement.querySelector(".tuzla-postcard-front");
       const back = cardElement.querySelector(".tuzla-postcard-back");
+      if (compactLayout) cardElement.classList.remove("is-flipped");
+      buttons.forEach((button) => { button.hidden = compactLayout; });
+      front.setAttribute("aria-hidden", "false");
+      back.setAttribute("aria-hidden", String(!compactLayout));
       front.inert = false;
-      back.inert = true;
+      back.inert = !compactLayout;
       front.addEventListener("click", (event) => {
-        if (event.target.closest("[data-postcard-flip]")) return;
+        if (compactLayout || event.target.closest("[data-postcard-flip]")) return;
         buttons[0].click();
       });
       buttons.forEach((button) => {
         button.addEventListener("click", () => {
+          if (window.matchMedia("(max-width: 760px)").matches) return;
           const flipped = cardElement.classList.toggle("is-flipped");
           front.setAttribute("aria-hidden", String(flipped));
           back.setAttribute("aria-hidden", String(!flipped));
@@ -173,4 +179,7 @@
 
   render();
   window.addEventListener("race-language-change", render);
+  const postcardBreakpoint = window.matchMedia("(max-width: 760px)");
+  if (postcardBreakpoint.addEventListener) postcardBreakpoint.addEventListener("change", render);
+  else postcardBreakpoint.addListener(render);
 })();
