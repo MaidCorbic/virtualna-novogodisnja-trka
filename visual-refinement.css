@@ -2662,3 +2662,39 @@ html body #glavni-sadrzaj section#organizator .organizer-contact-link::after {
 html body #glavni-sadrzaj section#organizator .organizer-contact-link {
   gap: 0 !important;
 }
+
+
+/* Leaderboard ranks: keep two-digit places on one line and color every place distinctly. */
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:first-child {
+  box-sizing: border-box !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  padding-inline: 8px !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+  font-variant-numeric: tabular-nums !important;
+  font-weight: 900 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(1) td:first-child { background: #f8e7ad !important; color: #80550b !important; -webkit-text-fill-color: #80550b !important; }
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(2) td:first-child { background: #e3eaf4 !important; color: #405878 !important; -webkit-text-fill-color: #405878 !important; }
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(3) td:first-child { background: #f3ddcf !important; color: #8a4e2d !important; -webkit-text-fill-color: #8a4e2d !important; }
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(4) td:first-child { background: #dcefe8 !important; color: #24634d !important; -webkit-text-fill-color: #24634d !important; }
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(5) td:first-child { background: #e9e0f5 !important; color: #60458a !important; -webkit-text-fill-color: #60458a !important; }
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(6) td:first-child { background: #f8dfe5 !important; color: #91445a !important; -webkit-text-fill-color: #91445a !important; }
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(7) td:first-child { background: #dcecf5 !important; color: #28617b !important; -webkit-text-fill-color: #28617b !important; }
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(8) td:first-child { background: #f2e8d5 !important; color: #795b27 !important; -webkit-text-fill-color: #795b27 !important; }
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(9) td:first-child { background: #e0e9e2 !important; color: #42634a !important; -webkit-text-fill-color: #42634a !important; }
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr:nth-child(10) td:first-child { background: #e5e5f5 !important; color: #4f5086 !important; -webkit-text-fill-color: #4f5086 !important; }
+@media (max-width: 760px) {
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:first-child {
+    width: 48px !important;
+    min-width: 48px !important;
+    max-width: 48px !important;
+    padding-inline: 7px !important;
+    white-space: nowrap !important;
+  }
+}
