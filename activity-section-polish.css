@@ -1,0 +1,598 @@
+/* Activity evidence guidance + extended deadline countdown polish. */
+
+/* Align the submission panel with the activity-review section that follows it. */
+html body #glavni-sadrzaj #dostava-aktivnosti.activity-submit-card{
+  width:100%!important;
+  max-width:1040px!important;
+  margin:24px auto 0!important;
+  padding:clamp(24px,3.2vw,40px)!important;
+  border:1px solid rgba(130,163,188,.3)!important;
+  border-radius:24px!important;
+  background:
+    radial-gradient(ellipse at 2% 0%,rgba(199,220,236,.28),transparent 36%),
+    linear-gradient(145deg,#fff 0%,#f5f9fc 62%,#fbf7ee 100%)!important;
+  box-shadow:0 18px 48px rgba(16,43,65,.085)!important;
+  box-sizing:border-box!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  max-width:100%!important;
+  margin:0 auto 23px!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading .section-kicker{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin:0 auto 10px!important;
+  padding:7px 12px!important;
+  border:1px solid rgba(188,153,91,.35)!important;
+  border-radius:999px!important;
+  background:rgba(222,197,151,.15)!important;
+  color:#98723a!important;
+  font-size:9px!important;
+  font-weight:900!important;
+  letter-spacing:.14em!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading h2{
+  max-width:100%!important;
+  margin:0 auto 10px!important;
+  color:#193951!important;
+  font-family:"Sora","Inter",sans-serif!important;
+  font-size:clamp(27px,3vw,34px)!important;
+  font-weight:850!important;
+  line-height:1.16!important;
+  letter-spacing:-.04em!important;
+  text-align:center!important;
+  text-wrap:balance!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading .activity-submit-intro-line{
+  width:100%!important;
+  max-width:100%!important;
+  margin:0 auto!important;
+  color:#62798c!important;
+  font-size:13px!important;
+  font-weight:550!important;
+  line-height:1.7!important;
+  text-align:center!important;
+  text-wrap:pretty!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-submit-closed{
+  max-width:920px!important;
+  margin:0 auto 20px!important;
+  padding:15px 18px!important;
+  border-radius:13px!important;
+  box-shadow:0 6px 18px rgba(119,91,43,.055)!important;
+}
+
+/* Make the three evidence requirements read as a compact, separate checklist. */
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide{
+  width:100%!important;
+  max-width:100%!important;
+  margin:23px 0 25px!important;
+  padding:clamp(20px,2.8vw,30px)!important;
+  border:1px solid rgba(136,169,192,.3)!important;
+  border-radius:20px!important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(222,197,151,.16),transparent 34%),
+    linear-gradient(145deg,#f1f7fb 0%,#fbfdff 58%,#f8f4eb 100%)!important;
+  box-shadow:0 12px 30px rgba(22,52,74,.055)!important;
+  box-sizing:border-box!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide-heading{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  width:100%!important;
+  max-width:860px!important;
+  margin:0 auto 22px!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide-heading .section-kicker{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin:0 auto 8px!important;
+  color:#96703a!important;
+  font-size:9px!important;
+  font-weight:900!important;
+  letter-spacing:.15em!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide-heading h3{
+  max-width:100%!important;
+  margin:0 auto 9px!important;
+  color:#1b405a!important;
+  font-family:"Sora","Inter",sans-serif!important;
+  font-size:clamp(22px,2.3vw,28px)!important;
+  font-weight:850!important;
+  line-height:1.2!important;
+  letter-spacing:-.04em!important;
+  text-align:center!important;
+  text-wrap:balance!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide-heading>p{
+  width:100%!important;
+  max-width:760px!important;
+  margin:0 auto!important;
+  color:#657c8e!important;
+  font-size:13px!important;
+  font-weight:550!important;
+  line-height:1.7!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:12px!important;
+  width:100%!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>article{
+  display:flex!important;
+  align-items:flex-start!important;
+  gap:12px!important;
+  min-width:0!important;
+  padding:16px 15px!important;
+  border:1px solid rgba(143,171,192,.28)!important;
+  border-radius:15px!important;
+  background:rgba(255,255,255,.88)!important;
+  box-shadow:0 6px 17px rgba(23,52,73,.045)!important;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>article>span{
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 32px!important;
+  width:32px!important;
+  height:32px!important;
+  border:1px solid rgba(186,151,91,.35)!important;
+  border-radius:11px!important;
+  background:linear-gradient(145deg,#fff8e9,#f0e1c2)!important;
+  color:#76592f!important;
+  font-family:"Sora","Inter",sans-serif!important;
+  font-size:10px!important;
+  font-weight:950!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>article>div{
+  flex:1 1 auto!important;
+  min-width:0!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points strong{
+  display:block!important;
+  margin:1px 0 6px!important;
+  color:#1f4058!important;
+  font-size:12px!important;
+  font-weight:900!important;
+  line-height:1.4!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points p{
+  margin:0!important;
+  color:#62798b!important;
+  font-size:12px!important;
+  font-weight:550!important;
+  line-height:1.65!important;
+}
+
+/* The three requested supporting sentences stay on one line on desktop. */
+@media(min-width:1024px){
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-submit-intro-line{
+    white-space:nowrap!important;
+    overflow-wrap:normal!important;
+    font-size:12px!important;
+    letter-spacing:-.012em!important;
+    line-height:1.5!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples-heading .activity-proof-desktop-line{
+    width:100%!important;
+    max-width:none!important;
+    margin:0 auto!important;
+    white-space:nowrap!important;
+    overflow-wrap:normal!important;
+    font-size:13px!important;
+    line-height:1.45!important;
+  }
+  html body #glavni-sadrzaj .activity-review-flow .activity-review-desktop-line{
+    width:100%!important;
+    max-width:none!important;
+    margin:0 auto!important;
+    white-space:nowrap!important;
+    overflow-wrap:normal!important;
+    font-size:12.5px!important;
+    line-height:1.45!important;
+  }
+}
+@media(min-width:761px) and (max-width:1023px){
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>article:last-child{
+    grid-column:1/-1!important;
+  }
+}
+
+/* Dark palette for the new guidance hierarchy. */
+html[data-theme="dark"] body #glavni-sadrzaj #dostava-aktivnosti.activity-submit-card,
+html[data-palette="dark"] body #glavni-sadrzaj #dostava-aktivnosti.activity-submit-card{
+  border-color:rgba(135,177,203,.23)!important;
+  background:linear-gradient(145deg,#172e43 0%,#132a40 62%,#252f39 100%)!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.2)!important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading h2,
+html[data-palette="dark"] body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading h2{
+  color:#f0d49b!important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading .activity-submit-intro-line,
+html[data-palette="dark"] body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading .activity-submit-intro-line{
+  color:#c0cfdb!important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide,
+html[data-palette="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide{
+  border-color:rgba(133,177,203,.22)!important;
+  background:linear-gradient(145deg,#1b354b 0%,#172f44 64%,#273440 100%)!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.14)!important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide-heading h3,
+html[data-palette="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide-heading h3{
+  color:#f0d49b!important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide-heading>p,
+html[data-palette="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide-heading>p,
+html[data-theme="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points p,
+html[data-palette="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points p{
+  color:#c0cfdb!important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>article,
+html[data-palette="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>article{
+  border-color:rgba(140,178,201,.2)!important;
+  background:rgba(255,255,255,.045)!important;
+  box-shadow:0 6px 17px rgba(0,0,0,.1)!important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points strong,
+html[data-palette="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points strong{
+  color:#edf4fa!important;
+}
+@media(hover:hover) and (min-width:1024px){
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>article:hover{
+    transform:translateY(-2px)!important;
+    border-color:rgba(75,139,171,.42)!important;
+    box-shadow:0 11px 24px rgba(22,53,76,.085)!important;
+  }
+}
+
+/* Extended deadline: stronger visual focus and a clear route to evidence guidance. */
+html body #glavni-sadrzaj .extended-countdown-section{
+  width:100%!important;
+  max-width:1120px!important;
+  margin:30px auto 38px!important;
+  padding:0!important;
+}
+html body #glavni-sadrzaj .extended-countdown-shell{
+  display:grid!important;
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)!important;
+  align-items:center!important;
+  gap:clamp(26px,4vw,52px)!important;
+  width:100%!important;
+  padding:clamp(30px,4.2vw,50px)!important;
+  border:1px solid rgba(220,190,126,.48)!important;
+  border-radius:26px!important;
+  background:
+    radial-gradient(ellipse at 6% 0%,rgba(123,179,215,.17),transparent 43%),
+    radial-gradient(ellipse at 96% 100%,rgba(228,193,121,.16),transparent 39%),
+    linear-gradient(125deg,#0c2137 0%,#173a55 54%,#102941 100%)!important;
+  box-shadow:0 22px 56px rgba(10,30,49,.18),inset 0 1px rgba(255,255,255,.13)!important;
+}
+html body #glavni-sadrzaj .extended-countdown-shell::before{
+  content:""!important;
+  position:absolute!important;
+  z-index:0!important;
+  top:-170px!important;
+  left:37%!important;
+  width:350px!important;
+  height:350px!important;
+  border:1px solid rgba(232,199,132,.12)!important;
+  border-radius:50%!important;
+  box-shadow:0 0 0 24px rgba(232,199,132,.025),0 0 0 50px rgba(232,199,132,.018)!important;
+  pointer-events:none!important;
+}
+html body #glavni-sadrzaj .extended-countdown-shell .countdown-intro{
+  position:relative!important;
+  z-index:1!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  min-width:0!important;
+  text-align:left!important;
+}
+html body #glavni-sadrzaj .extended-countdown-shell .countdown-eyebrow{
+  display:inline-flex!important;
+  align-items:center!important;
+  width:auto!important;
+  margin:0 0 15px!important;
+  padding:8px 12px!important;
+  border:1px solid rgba(231,199,132,.32)!important;
+  border-radius:999px!important;
+  background:rgba(231,199,132,.1)!important;
+  color:#f0d49a!important;
+  font-size:9px!important;
+  font-weight:900!important;
+  letter-spacing:.15em!important;
+  line-height:1.3!important;
+}
+html body #glavni-sadrzaj .extended-countdown-shell .countdown-intro h2{
+  max-width:520px!important;
+  margin:0 0 12px!important;
+  color:#f7fafc!important;
+  font-family:"Sora","Inter",sans-serif!important;
+  font-size:clamp(30px,3.3vw,42px)!important;
+  font-weight:850!important;
+  line-height:1.12!important;
+  letter-spacing:-.045em!important;
+  text-align:left!important;
+  text-wrap:balance!important;
+}
+html body #glavni-sadrzaj .extended-countdown-shell .countdown-intro h2 em{
+  color:#edc978!important;
+  font-style:normal!important;
+}
+html body #glavni-sadrzaj .extended-countdown-shell .extended-countdown-copy{
+  max-width:420px!important;
+  margin:0 0 18px!important;
+  color:#c8d8e5!important;
+  font-size:13px!important;
+  font-weight:550!important;
+  line-height:1.75!important;
+  text-align:left!important;
+}
+html body #glavni-sadrzaj .extended-countdown-shell .extended-countdown-cta{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:9px!important;
+  min-height:42px!important;
+  padding:9px 15px!important;
+  border:1px solid rgba(238,211,157,.56)!important;
+  border-radius:11px!important;
+  background:linear-gradient(135deg,#f2dda9,#d7b56e)!important;
+  box-shadow:0 8px 20px rgba(3,18,31,.2)!important;
+  color:#20374a!important;
+  font-size:11px!important;
+  font-weight:900!important;
+  line-height:1.25!important;
+  text-decoration:none!important;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease!important;
+}
+html body #glavni-sadrzaj .extended-countdown-shell .extended-countdown-cta span{
+  font-size:15px!important;
+  line-height:1!important;
+  transition:transform .18s ease!important;
+}
+html body #glavni-sadrzaj .extended-countdown-shell .extended-countdown-cta:hover{
+  transform:translateY(-2px)!important;
+  background:linear-gradient(135deg,#f8e9c3,#e2c27e)!important;
+  box-shadow:0 12px 24px rgba(3,18,31,.27)!important;
+}
+html body #glavni-sadrzaj .extended-countdown-shell .extended-period-countdown{
+  position:relative!important;
+  z-index:1!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+  gap:12px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+}
+html body #glavni-sadrzaj .extended-countdown-shell .extended-countdown-remaining{
+  display:block!important;
+  width:100%!important;
+  color:#e7d09c!important;
+  font-size:9px!important;
+  font-weight:900!important;
+  letter-spacing:.17em!important;
+  line-height:1.4!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj .extended-countdown-shell .extended-period-countdown .countdown-units{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:10px!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+}
+html body #glavni-sadrzaj .extended-countdown-shell .extended-period-countdown .countdown-unit{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex-direction:column!important;
+  gap:6px!important;
+  min-width:0!important;
+  min-height:106px!important;
+  padding:15px 8px!important;
+  border:1px solid rgba(229,205,158,.26)!important;
+  border-radius:16px!important;
+  background:linear-gradient(150deg,rgba(255,255,255,.105),rgba(4,18,32,.38))!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.1),0 10px 22px rgba(1,13,25,.13)!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj .extended-countdown-shell .extended-period-countdown .countdown-unit strong{
+  color:#fff!important;
+  font-family:"Sora","Inter",sans-serif!important;
+  font-size:clamp(27px,3vw,39px)!important;
+  font-weight:850!important;
+  line-height:1!important;
+  letter-spacing:-.035em!important;
+  font-variant-numeric:tabular-nums!important;
+  font-feature-settings:"tnum"!important;
+}
+html body #glavni-sadrzaj .extended-countdown-shell .extended-period-countdown .countdown-unit small{
+  color:#c9d8e4!important;
+  font-size:8px!important;
+  font-weight:900!important;
+  letter-spacing:.12em!important;
+  line-height:1.3!important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj .extended-countdown-shell,
+html[data-palette="dark"] body #glavni-sadrzaj .extended-countdown-shell{
+  border-color:rgba(232,196,119,.32)!important;
+  background:
+    radial-gradient(ellipse at 6% 0%,rgba(123,179,215,.12),transparent 43%),
+    radial-gradient(ellipse at 96% 100%,rgba(228,193,121,.12),transparent 39%),
+    linear-gradient(125deg,#101f30 0%,#172d42 54%,#101f30 100%)!important;
+  box-shadow:0 22px 56px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.08)!important;
+}
+@media(max-width:900px){
+  html body #glavni-sadrzaj .extended-countdown-shell{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:24px!important;
+  }
+  html body #glavni-sadrzaj .extended-countdown-shell .countdown-intro{
+    align-items:center!important;
+    text-align:center!important;
+  }
+  html body #glavni-sadrzaj .extended-countdown-shell .countdown-intro h2,
+  html body #glavni-sadrzaj .extended-countdown-shell .extended-countdown-copy{
+    text-align:center!important;
+  }
+  html body #glavni-sadrzaj .extended-countdown-shell .countdown-intro h2{
+    max-width:100%!important;
+  }
+  html body #glavni-sadrzaj .extended-countdown-shell .extended-countdown-copy{
+    max-width:560px!important;
+  }
+}
+@media(max-width:760px){
+  html body #glavni-sadrzaj #dostava-aktivnosti.activity-submit-card{
+    margin:17px auto 0!important;
+    padding:20px 15px!important;
+    border-radius:19px!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading{
+    margin-bottom:17px!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading h2{
+    font-size:clamp(25px,6.5vw,30px)!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading .activity-submit-intro-line{
+    font-size:13px!important;
+    line-height:1.65!important;
+    text-wrap:pretty!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide{
+    margin:17px 0 20px!important;
+    padding:17px 13px!important;
+    border-radius:17px!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide-heading{
+    margin-bottom:17px!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide-heading h3{
+    font-size:21px!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide-heading>p{
+    font-size:13px!important;
+    line-height:1.65!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:9px!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>article{
+    padding:12px!important;
+    border-radius:13px!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points strong{
+    font-size:13px!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points p{
+    font-size:13px!important;
+    line-height:1.6!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples-heading .activity-proof-desktop-line,
+  html body #glavni-sadrzaj .activity-review-flow .activity-review-desktop-line{
+    white-space:normal!important;
+    overflow-wrap:break-word!important;
+    font-size:13px!important;
+    line-height:1.6!important;
+  }
+  html body #glavni-sadrzaj .extended-countdown-section{
+    width:calc(100% - 28px)!important;
+    margin:18px auto 26px!important;
+  }
+  html body #glavni-sadrzaj .extended-countdown-shell{
+    gap:18px!important;
+    padding:23px 16px!important;
+    border-radius:20px!important;
+  }
+  html body #glavni-sadrzaj .extended-countdown-shell .countdown-eyebrow{
+    margin-bottom:12px!important;
+    padding:7px 10px!important;
+    font-size:8px!important;
+    letter-spacing:.11em!important;
+    text-align:center!important;
+  }
+  html body #glavni-sadrzaj .extended-countdown-shell .countdown-intro h2{
+    font-size:clamp(25px,7vw,32px)!important;
+    line-height:1.14!important;
+  }
+  html body #glavni-sadrzaj .extended-countdown-shell .extended-countdown-copy{
+    font-size:12.5px!important;
+    line-height:1.65!important;
+    margin-bottom:14px!important;
+  }
+  html body #glavni-sadrzaj .extended-countdown-shell .extended-countdown-cta{
+    width:100%!important;
+    min-height:44px!important;
+    padding:10px 14px!important;
+    font-size:12px!important;
+  }
+  html body #glavni-sadrzaj .extended-countdown-shell .extended-period-countdown{
+    gap:10px!important;
+  }
+  html body #glavni-sadrzaj .extended-countdown-shell .extended-countdown-remaining{
+    font-size:8px!important;
+    letter-spacing:.13em!important;
+  }
+  html body #glavni-sadrzaj .extended-countdown-shell .extended-period-countdown .countdown-units{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:9px!important;
+    max-width:420px!important;
+    margin:0 auto!important;
+  }
+  html body #glavni-sadrzaj .extended-countdown-shell .extended-period-countdown .countdown-unit{
+    min-height:82px!important;
+    padding:12px 8px!important;
+    gap:5px!important;
+    border-radius:13px!important;
+  }
+  html body #glavni-sadrzaj .extended-countdown-shell .extended-period-countdown .countdown-unit strong{
+    font-size:clamp(27px,8vw,34px)!important;
+  }
+  html body #glavni-sadrzaj .extended-countdown-shell .extended-period-countdown .countdown-unit small{
+    font-size:8px!important;
+  }
+}
+@media(max-width:380px){
+  html body #glavni-sadrzaj #dostava-aktivnosti.activity-submit-card{
+    padding:17px 12px!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>article{
+    gap:9px!important;
+    padding:11px!important;
+  }
+  html body #glavni-sadrzaj .extended-countdown-shell{
+    padding:20px 13px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>article,
+  html body #glavni-sadrzaj .extended-countdown-shell .extended-countdown-cta,
+  html body #glavni-sadrzaj .extended-countdown-shell .extended-countdown-cta span{
+    transition:none!important;
+    animation:none!important;
+  }
+}
