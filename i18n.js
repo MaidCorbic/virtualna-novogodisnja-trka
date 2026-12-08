@@ -77,6 +77,8 @@
     "tvoj izazov.":["your challenge.","deine Herausforderung."],
     "Za učesnike koji se prijave od 4. do 15. januara, produženi period aktivnosti traje do 15. januara 2027. godine.":["For participants who register between 4 and 15 January, the extended activity period runs until 15 January 2027.","Für Teilnehmende, die sich zwischen dem 4. und 15. Januar anmelden, läuft der verlängerte Aktivitätszeitraum bis zum 15. Januar 2027."],
     "DO ZAVRŠETKA PRODUŽENOG PERIODA":["UNTIL THE EXTENDED PERIOD ENDS","BIS ZUM ENDE DES VERLÄNGERTEN ZEITRAUMS"],
+    "Odbrojavanje do završetka produženog perioda aktivnosti. Iskoristi preostalo vrijeme da završiš izazov i pripremiš dokaz.":["Countdown to the end of the extended activity period. Use the remaining time to complete your challenge and prepare your evidence.","Countdown bis zum Ende des verlängerten Aktivitätszeitraums. Nutze die verbleibende Zeit, um deine Herausforderung abzuschließen und deinen Nachweis vorzubereiten."],
+    "Pripremi dokaz aktivnosti":["Prepare your activity evidence","Bereite deinen Aktivitätsnachweis vor"],
     "PRODUŽENI PERIOD JE ZAVRŠEN":["THE EXTENDED PERIOD HAS ENDED","DER VERLÄNGERTE ZEITRAUM IST BEENDET"],
     "O organizatoru":["About the organiser","Über den Veranstalter"],
     "IDEJA IZ TUZLE":["AN IDEA FROM TUZLA","EINE IDEE AUS TUZLA"],
