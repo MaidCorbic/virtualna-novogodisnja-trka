@@ -2739,3 +2739,116 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-ch
  #glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed { min-height:56px !important; max-height:70px !important; padding:8px 48px 8px 10px !important; }
  #glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle { width:100% !important; }
 }
+
+/* Premium section toggles: subtle glass pill, clear icon and refined collapsed strip. */
+#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle {
+  top: 16px !important;
+  right: 16px !important;
+  min-width: 42px !important;
+  min-height: 42px !important;
+  padding: 5px 13px 5px 6px !important;
+  gap: 9px !important;
+  border: 1px solid rgba(111, 157, 181, .34) !important;
+  border-radius: 999px !important;
+  background: rgba(248, 252, 255, .9) !important;
+  color: #315b70 !important;
+  -webkit-text-fill-color: #315b70 !important;
+  box-shadow: 0 5px 18px rgba(24, 58, 78, .10), inset 0 1px 0 rgba(255,255,255,.95) !important;
+  backdrop-filter: blur(12px) saturate(1.25) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.25) !important;
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease !important;
+}
+#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle:hover {
+  background: #eaf5fa !important;
+  border-color: rgba(54, 126, 155, .52) !important;
+  box-shadow: 0 7px 20px rgba(24, 75, 98, .15) !important;
+  transform: translateY(-1px) !important;
+}
+#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle .section-collapse-arrow {
+  display: inline-grid !important;
+  place-items: center !important;
+  width: 29px !important;
+  height: 29px !important;
+  flex: 0 0 29px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(145deg, #d9edf5, #c5e1ec) !important;
+  color: #245c76 !important;
+  font-size: 19px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+  transition: transform .22s ease, background .22s ease !important;
+}
+#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle .section-collapse-label {
+  display: inline-block !important;
+  max-width: none !important;
+  color: inherit !important;
+  font-size: 9px !important;
+  font-weight: 900 !important;
+  letter-spacing: .09em !important;
+  text-transform: uppercase !important;
+}
+#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed {
+  min-height: 68px !important;
+  max-height: 78px !important;
+  margin-block: 12px !important;
+  padding: 10px 16px !important;
+  border: 1px solid rgba(112, 157, 180, .3) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(110deg, rgba(229, 242, 248, .96), rgba(246, 250, 252, .98)) !important;
+  box-shadow: 0 7px 22px rgba(28, 62, 80, .07), inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle {
+  width: 100% !important;
+  min-height: 46px !important;
+  padding: 5px 12px 5px 6px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  justify-content: flex-start !important;
+}
+#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle .section-collapse-label {
+  flex: 1 1 auto !important;
+  text-align: left !important;
+  font-size: 10px !important;
+  letter-spacing: .065em !important;
+}
+#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle .section-collapse-arrow {
+  transform: rotate(180deg) !important;
+  background: linear-gradient(145deg, #bcdce9, #d7edf5) !important;
+}
+@media (max-width: 760px) {
+  #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle {
+    top: 10px !important;
+    right: 10px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+    padding: 4px 10px 4px 5px !important;
+    gap: 7px !important;
+  }
+  #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle .section-collapse-arrow {
+    width: 28px !important;
+    height: 28px !important;
+    flex-basis: 28px !important;
+  }
+  #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle .section-collapse-label {
+    font-size: 8px !important;
+  }
+  #glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed {
+    min-height: 62px !important;
+    max-height: 72px !important;
+    margin-block: 9px !important;
+    padding: 7px 10px !important;
+    border-radius: 15px !important;
+  }
+  #glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle {
+    min-height: 46px !important;
+    width: 100% !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle,
+  #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle .section-collapse-arrow {
+    transition: none !important;
+  }
+}
