@@ -755,3 +755,14 @@ html[data-palette="dark"] .tuzla-history-book-note{color:#b8c8d4!important}
 #tuzla-history-book-cover[hidden]{
   display:none!important;
 }
+.tuzla-history-page-photo img.history-book-photo-contain{
+  height:clamp(190px,22vw,260px)!important;
+  object-fit:contain!important;
+  background:#e5e4e1!important;
+}
+@media(max-width:760px){
+  .tuzla-history-page-photo img.history-book-photo-contain{
+    height:270px!important;
+    object-fit:contain!important;
+  }
+}
