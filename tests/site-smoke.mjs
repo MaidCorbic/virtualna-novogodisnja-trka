@@ -511,6 +511,45 @@ async function inspect(label, contextOptions) {
     await page.locator("#glavna-navigacija .nav-admin").waitFor({state:"visible",timeout:5000});
   }
 
+  // Exercise the local proof preview without sending anything to Supabase.
+  const activityFieldset = page.locator("#activity-submit-form fieldset");
+  const proofInput = page.locator('#activity-submit-form input[name="proof"]');
+  if (await proofInput.count()) {
+    const wasDisabled = await activityFieldset.isDisabled();
+    await page.locator("#activity-submit-form").scrollIntoViewIfNeeded();
+    await activityFieldset.evaluate((node) => { node.disabled = false; });
+    const tinyPng = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADUlEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC", "base64");
+    await proofInput.setInputFiles({ name:"smoke-proof.png", mimeType:"image/png", buffer:tinyPng });
+    await page.waitForFunction(() => {
+      const review = document.querySelector("#activity-evidence-review");
+      const image = document.querySelector("#activity-evidence-preview-content img");
+      return !!review && !review.hidden && !!image && image.src.startsWith("blob:");
+    }, undefined, { timeout:5000 });
+    assert.equal(await page.locator("#activity-evidence-review .activity-evidence-check").count(), 3, label + ": evidence review checklist has date, activity type and distance");
+    for (const selector of ["#activity-evidence-check-date","#activity-evidence-check-type","#activity-evidence-check-distance"]) {
+      await page.locator(selector).check();
+    }
+    await page.waitForFunction(() => document.querySelector("#activity-evidence-review")?.dataset.checksComplete === "true");
+    const evidenceReviewLayout = await page.locator("#activity-evidence-review").evaluate((node) => {
+      const rect = (element) => { const r=element.getBoundingClientRect(); return {left:r.left,right:r.right,width:r.width}; };
+      return {
+        root:rect(node),
+        preview:rect(node.querySelector(".activity-evidence-preview")),
+        details:rect(node.querySelector(".activity-evidence-review__details")),
+        scrollWidth:node.scrollWidth,
+        clientWidth:node.clientWidth,
+        progress:node.querySelector("#activity-evidence-review-count")?.textContent
+      };
+    });
+    assert.ok(evidenceReviewLayout.root.width>0&&evidenceReviewLayout.root.left>=-1&&evidenceReviewLayout.root.right<=window.innerWidth+1, label + ": evidence review remains inside the viewport: " + JSON.stringify(evidenceReviewLayout));
+    assert.ok(evidenceReviewLayout.scrollWidth<=evidenceReviewLayout.clientWidth+2, label + ": evidence review has no internal horizontal overflow: " + JSON.stringify(evidenceReviewLayout));
+    assert.equal(evidenceReviewLayout.progress,"3/3", label + ": completing all three checks updates the progress indicator");
+    await page.locator("#activity-evidence-remove").click();
+    assert.equal(await page.locator("#activity-evidence-review").isHidden(),true, label + ": removing the file clears the local review");
+    await activityFieldset.evaluate((node, disabled) => { node.disabled = disabled; }, wasDisabled);
+  }
+  await page.evaluate(() => window.scrollTo({ top:0, behavior:"instant" }));
+
   const metrics = await page.evaluate(() => ({
     width: document.documentElement.clientWidth,
     scrollWidth: document.documentElement.scrollWidth,
@@ -765,6 +804,12 @@ async function inspect(label, contextOptions) {
     privacyStylesheetLinked: !!document.querySelector('link[href*="privacy-policy.css"]'),
     privacyOverviewCards: document.querySelectorAll("#privatnost .privacy-overview-card").length,
     privacyBodyFontSize: (() => { const el=document.querySelector("#privatnost .privacy-card-content p"); return el?parseFloat(getComputedStyle(el).fontSize):0; })(),
+    activityEvidenceReviewPresent: !!document.querySelector("#activity-evidence-review"),
+    activityEvidenceReviewVisible: (() => { const el=document.querySelector("#activity-evidence-review"); return !!el&&!el.hidden; })(),
+    activityEvidencePreviewImage: !!document.querySelector("#activity-evidence-preview-content img"),
+    activityEvidenceChecklistCount: document.querySelectorAll("#activity-evidence-review .activity-evidence-check").length,
+    activityEvidenceReviewFits: (() => { const el=document.querySelector("#activity-evidence-review"); if(!el||el.hidden)return false; const r=el.getBoundingClientRect(),p=el.querySelector(".activity-evidence-preview")?.getBoundingClientRect(),d=el.querySelector(".activity-evidence-review__details")?.getBoundingClientRect(); return r.width>0&&r.left>=-1&&r.right<=window.innerWidth+1&&el.scrollWidth<=el.clientWidth+2&&!!p&&!!d&&p.left>=r.left-1&&p.right<=r.right+1&&d.left>=r.left-1&&d.right<=r.right+1; })(),
+    activityEvidenceCssLoaded: !!document.querySelector('link[href*="activity-section-polish.css?v=20261208-05"]'),
     activityProofExampleCount: document.querySelectorAll("#dostava-aktivnosti .activity-proof-example").length,
     activityProofExampleColumns: (() => { const grid=document.querySelector("#dostava-aktivnosti .activity-proof-example-grid"); return grid?getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length:0; })(),
     activityProofExamplesFit: (() => { const root=document.querySelector("#dostava-aktivnosti .activity-proof-examples"); const cards=[...document.querySelectorAll("#dostava-aktivnosti .activity-proof-example")]; if(!root||cards.length!==2)return false; const rr=root.getBoundingClientRect(); return rr.width>0&&rr.left>=-1&&rr.right<=window.innerWidth+1&&cards.every(card=>{const r=card.getBoundingClientRect();return r.width>0&&r.left>=rr.left-1&&r.right<=rr.right+1&&card.scrollWidth<=card.clientWidth+2;}); })(),
@@ -913,6 +958,12 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.activityProofExampleColumns, windowWidthForLabel(label) <= 760 ? 1 : 2, `${label}: activity proof examples use the responsive grid`);
   assert.equal(metrics.activityProofExamplesFit, true, `${label}: activity proof examples fit their container without horizontal overflow`);
   assert.equal(metrics.activityProofExamplesLabelled, true, `${label}: evidence examples are clearly explained as examples, with original proof required`);
+  assert.equal(metrics.activityEvidenceReviewPresent, true, `${label}: local evidence review module is present`);
+  assert.equal(metrics.activityEvidenceReviewVisible, true, `${label}: evidence review opens after selecting an accepted file`);
+  assert.equal(metrics.activityEvidencePreviewImage, true, `${label}: selected image is previewed from a local object URL`);
+  assert.equal(metrics.activityEvidenceChecklistCount, 3, `${label}: date, activity type and distance checks are available`);
+  assert.equal(metrics.activityEvidenceReviewFits, true, `${label}: evidence review layout fits its responsive viewport`);
+  assert.equal(metrics.activityEvidenceCssLoaded, true, `${label}: dedicated responsive evidence styling is loaded`);
   assert.ok(metrics.privacyBodyFontSize >= (windowWidthForLabel(label) <= 760 ? 14 : 14.5), `${label}: privacy text is readable`);
   assert.equal(metrics.faqTopicColumns, windowWidthForLabel(label) <= 760 ? 1 : 2, `${label}: FAQ topic grid uses the correct responsive layout`);
   assert.equal(metrics.faqTopicsFit, true, `${label}: FAQ topic panels stay within the viewport`);
