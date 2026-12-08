@@ -652,3 +652,272 @@ html body #glavni-sadrzaj .extended-countdown-shell::after{
   right:0!important;
   max-width:100%!important;
 }
+
+
+/* Local evidence review: animated, touch-friendly and fully responsive. */
+@keyframes activity-evidence-enter {
+  from { opacity:0; transform:translateY(10px) scale(.992); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review{
+  position:relative!important;isolation:isolate!important;width:100%!important;
+  margin:16px 0 19px!important;padding:clamp(15px,2.2vw,22px)!important;
+  overflow:hidden!important;border:1px solid rgba(123,160,185,.38)!important;
+  border-radius:20px!important;
+  background:radial-gradient(ellipse at 100% 0%,rgba(215,190,143,.2),transparent 38%),
+    radial-gradient(ellipse at 0% 100%,rgba(118,164,190,.13),transparent 42%),
+    linear-gradient(145deg,#f7fbfe 0%,#edf5fa 54%,#fbf8f0 100%)!important;
+  box-shadow:0 14px 34px rgba(27,61,85,.09),inset 0 1px rgba(255,255,255,.9)!important;
+  box-sizing:border-box!important;animation:activity-evidence-enter .32s ease both!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review[hidden]{display:none!important}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review::before{
+  content:""!important;position:absolute!important;z-index:-1!important;top:-62px!important;right:-55px!important;
+  width:190px!important;height:190px!important;border:1px solid rgba(196,165,108,.16)!important;
+  border-radius:50%!important;box-shadow:0 0 0 18px rgba(196,165,108,.035),0 0 0 38px rgba(196,165,108,.025)!important;
+  pointer-events:none!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__header{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:14px!important;margin:0 0 17px!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__heading{
+  display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__icon{
+  display:grid!important;place-items:center!important;flex:0 0 44px!important;width:44px!important;height:44px!important;
+  border:1px solid rgba(178,148,94,.34)!important;border-radius:14px!important;
+  background:linear-gradient(145deg,#fff9eb,#ead8b4)!important;color:#72572e!important;
+  box-shadow:0 7px 16px rgba(106,80,43,.1),inset 0 1px rgba(255,255,255,.8)!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__icon svg{
+  width:22px!important;height:22px!important;fill:none!important;stroke:currentColor!important;
+  stroke-width:1.65!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__kicker,
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-file__eyebrow{
+  display:block!important;margin:0 0 4px!important;color:#96713d!important;
+  font-size:8px!important;font-weight:950!important;letter-spacing:.15em!important;line-height:1.35!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__heading h3{
+  margin:0 0 4px!important;color:#1c405a!important;font-family:"Sora","Inter",sans-serif!important;
+  font-size:clamp(17px,2vw,21px)!important;font-weight:850!important;line-height:1.2!important;letter-spacing:-.035em!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__heading p{
+  margin:0!important;color:#637b8e!important;font-size:11px!important;font-weight:550!important;line-height:1.5!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__status{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;
+  max-width:190px!important;min-height:30px!important;padding:6px 10px!important;
+  border:1px solid rgba(65,133,113,.2)!important;border-radius:999px!important;
+  background:rgba(225,243,235,.85)!important;color:#286a54!important;
+  font-size:9px!important;font-weight:900!important;line-height:1.3!important;text-align:center!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__status::before{
+  content:""!important;display:inline-block!important;flex:0 0 6px!important;width:6px!important;height:6px!important;
+  margin-right:6px!important;border-radius:50%!important;background:currentColor!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__status[data-state="invalid"]{
+  border-color:rgba(180,75,68,.22)!important;background:#fff0ee!important;color:#a6423c!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__layout{
+  display:grid!important;grid-template-columns:minmax(0,1.12fr) minmax(250px,.88fr)!important;
+  align-items:stretch!important;gap:15px!important;min-width:0!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-preview{
+  position:relative!important;display:grid!important;place-items:center!important;min-width:0!important;min-height:255px!important;
+  overflow:hidden!important;border:1px solid rgba(165,193,211,.24)!important;border-radius:15px!important;
+  background:radial-gradient(ellipse at 50% 35%,rgba(70,112,145,.34),transparent 56%),
+    linear-gradient(145deg,#071a2d,#102f49 65%,#081b2e)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.06),0 8px 20px rgba(13,37,58,.1)!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-preview__placeholder{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:9px!important;width:100%!important;min-height:255px!important;padding:20px!important;text-align:center!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-preview__placeholder[hidden],
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-preview__content[hidden]{display:none!important}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-preview__placeholder-icon{
+  display:grid!important;place-items:center!important;width:48px!important;height:48px!important;
+  border:1px solid rgba(226,197,145,.3)!important;border-radius:15px!important;
+  background:rgba(240,210,158,.1)!important;color:#e5ca96!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-preview__placeholder-icon svg{
+  width:25px!important;height:25px!important;fill:none!important;stroke:currentColor!important;
+  stroke-width:1.5!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-preview__placeholder strong{
+  max-width:290px!important;color:#f4f8fb!important;font-size:12px!important;font-weight:850!important;line-height:1.4!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-preview__placeholder>span:last-child{
+  max-width:290px!important;color:#bfd0df!important;font-size:10px!important;font-weight:550!important;line-height:1.5!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-preview__content{
+  display:grid!important;place-items:center!important;width:100%!important;min-width:0!important;
+  min-height:255px!important;padding:9px!important;box-sizing:border-box!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-preview__image{
+  display:block!important;width:auto!important;max-width:100%!important;height:auto!important;max-height:365px!important;
+  object-fit:contain!important;border-radius:8px!important;background:#fff!important;box-shadow:0 8px 22px rgba(0,0,0,.22)!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-preview__pdf{
+  display:block!important;width:100%!important;height:365px!important;max-height:60vh!important;
+  border:0!important;border-radius:8px!important;background:#fff!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__details{
+  display:flex!important;flex-direction:column!important;gap:12px!important;min-width:0!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-file,
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-checklist{
+  min-width:0!important;padding:13px!important;border:1px solid rgba(142,173,194,.29)!important;
+  border-radius:13px!important;background:rgba(255,255,255,.78)!important;box-shadow:0 5px 15px rgba(23,55,78,.035)!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-file>strong{
+  display:block!important;overflow-wrap:anywhere!important;color:#1d4058!important;font-size:12px!important;font-weight:850!important;line-height:1.45!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti #activity-evidence-file-meta{
+  display:block!important;margin-top:4px!important;color:#718698!important;font-size:10px!important;font-weight:650!important;line-height:1.4!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-file__actions{
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:8px!important;margin-top:10px!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-open,
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-remove{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:36px!important;
+  padding:7px 10px!important;border-radius:9px!important;font-size:10px!important;font-weight:850!important;line-height:1.25!important;
+  text-decoration:none!important;transition:transform .18s ease,box-shadow .18s ease,background .18s ease!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-open{
+  border:1px solid rgba(49,103,137,.22)!important;background:#edf5fa!important;color:#245472!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-remove{
+  border:1px solid rgba(175,83,76,.2)!important;background:#fff4f2!important;color:#a24943!important;cursor:pointer!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-open[hidden],
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-remove[hidden]{display:none!important}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-open:hover,
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-remove:hover{
+  transform:translateY(-1px)!important;box-shadow:0 5px 12px rgba(19,49,71,.1)!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-checklist__heading{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin-bottom:10px!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-checklist__heading>div{min-width:0!important}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-checklist__heading strong{
+  display:block!important;color:#1d4058!important;font-size:11px!important;font-weight:900!important;line-height:1.35!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-checklist__count{
+  display:grid!important;place-items:center!important;flex:0 0 39px!important;width:39px!important;height:32px!important;
+  border:1px solid rgba(195,166,115,.33)!important;border-radius:10px!important;background:#fbf4e5!important;
+  color:#805f31!important;font-size:11px!important;font-weight:950!important;font-variant-numeric:tabular-nums!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-checklist__items{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:7px!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-check{
+  display:grid!important;grid-template-columns:20px minmax(0,1fr)!important;align-items:center!important;gap:9px!important;
+  width:100%!important;min-height:49px!important;padding:8px 9px!important;box-sizing:border-box!important;
+  border:1px solid rgba(143,173,193,.25)!important;border-radius:10px!important;background:rgba(248,251,253,.88)!important;
+  cursor:pointer!important;transition:border-color .18s ease,background .18s ease,transform .18s ease!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-check:hover:not(:has(input:disabled)){
+  border-color:rgba(66,133,111,.43)!important;background:#f0f8f4!important;transform:translateX(2px)!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-check input{
+  width:18px!important;height:18px!important;margin:0!important;accent-color:#288365!important;cursor:pointer!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-check input:disabled{cursor:not-allowed!important;opacity:.55!important}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-check input:focus-visible{
+  outline:3px solid rgba(44,131,101,.28)!important;outline-offset:3px!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-check span{display:block!important;min-width:0!important}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-check strong{
+  display:block!important;color:#24465d!important;font-size:10px!important;font-weight:900!important;line-height:1.35!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-check small{
+  display:block!important;margin-top:2px!important;color:#6d8293!important;font-size:9px!important;font-weight:600!important;line-height:1.35!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-check:has(input:checked){
+  border-color:rgba(44,131,101,.4)!important;background:linear-gradient(110deg,#eef8f2,#fff)!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-progress{
+  width:100%!important;height:5px!important;margin-top:11px!important;overflow:hidden!important;border-radius:999px!important;background:#e5edf2!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-progress>span{
+  display:block!important;width:0;height:100%!important;border-radius:inherit!important;
+  background:linear-gradient(90deg,#2c9674,#b69a61)!important;transition:width .22s ease!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-checklist__note{
+  margin:8px 0 0!important;color:#728698!important;font-size:9px!important;font-weight:600!important;line-height:1.5!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__privacy{
+  display:flex!important;align-items:flex-start!important;gap:7px!important;margin:13px 0 0!important;
+  color:#6c8293!important;font-size:9px!important;font-weight:600!important;line-height:1.5!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__privacy svg{
+  flex:0 0 14px!important;width:14px!important;height:14px!important;margin-top:1px!important;
+  fill:none!important;stroke:#8b744c!important;stroke-width:1.6!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review[data-state="complete"]{
+  border-color:rgba(57,135,108,.48)!important;box-shadow:0 14px 34px rgba(34,104,79,.1),inset 0 1px rgba(255,255,255,.9)!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review[data-state="complete"] .activity-evidence-review__status{
+  border-color:rgba(65,133,113,.28)!important;background:#e2f4e9!important;color:#22694f!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review[data-state="invalid"]{
+  border-color:rgba(180,75,68,.38)!important;background:linear-gradient(145deg,#fff9f8,#fbefed)!important;
+}
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review[data-state="invalid"] .activity-evidence-review__status{
+  border-color:rgba(180,75,68,.22)!important;background:#fff0ee!important;color:#a6423c!important;
+}
+@media(max-width:900px){
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__layout{grid-template-columns:minmax(0,1fr)!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-preview,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-preview__placeholder,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-preview__content{min-height:230px!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__details{
+    display:grid!important;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important;align-items:start!important;
+  }
+}
+@media(max-width:600px){
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review{
+    margin:13px 0 16px!important;padding:13px!important;border-radius:16px!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__header{
+    align-items:flex-start!important;flex-direction:column!important;gap:10px!important;margin-bottom:12px!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__heading{align-items:flex-start!important;gap:9px!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__icon{flex-basis:38px!important;width:38px!important;height:38px!important;border-radius:12px!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__status{max-width:100%!important;min-height:28px!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-preview,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-preview__placeholder,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-preview__content{min-height:205px!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-preview__image{max-height:290px!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-preview__pdf{height:290px!important;max-height:55vh!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__details{
+    grid-template-columns:minmax(0,1fr)!important;gap:9px!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-file,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-checklist{padding:11px!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-check{min-height:52px!important;padding:9px!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-check strong{font-size:11px!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-check small{font-size:10px!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-open,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-remove{min-height:40px!important;font-size:10px!important}
+}
+@media(max-width:360px){
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__heading h3{font-size:16px!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review__heading p{font-size:10px!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-preview,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-preview__placeholder,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-preview__content{min-height:180px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-check,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-progress>span,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-open,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-remove{
+    animation:none!important;transition:none!important;
+  }
+}
