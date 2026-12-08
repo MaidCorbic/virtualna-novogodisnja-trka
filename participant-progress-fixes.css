@@ -168,3 +168,66 @@ html[data-palette="dark"] body #glavni-sadrzaj #pitanja .faq-topic .faq-item>p a
   html body #glavni-sadrzaj #pitanja .faq-topic .faq-item,
   html body #glavni-sadrzaj #pitanja .faq-topic .faq-item>summary{transition:none!important}
 }
+
+
+/* Centre every text element in the participant status guide on desktop and mobile. */
+html body #glavni-sadrzaj #provjera-statusa .participant-status-legend{
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .status-legend-heading{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  margin:0 auto 16px!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .status-legend-heading > *{
+  max-width:100%!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .status-legend-heading h3{
+  width:100%!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .status-legend-heading p{
+  max-width:68ch!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .status-legend-grid > article{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:8px!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .status-legend-grid > article > .status-dot{
+  display:block!important;
+  margin:0 auto 3px!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .status-legend-grid > article > div{
+  width:100%!important;
+  min-width:0!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .status-legend-grid > article > div > strong,
+html body #glavni-sadrzaj #provjera-statusa .status-legend-grid > article > div > p{
+  display:block!important;
+  width:100%!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .status-privacy-note{
+  max-width:760px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  text-align:center!important;
+}
+@media(max-width:760px){
+  html body #glavni-sadrzaj #provjera-statusa .status-legend-heading{margin-bottom:13px!important}
+  html body #glavni-sadrzaj #provjera-statusa .status-legend-grid > article{align-items:center!important;text-align:center!important}
+  html body #glavni-sadrzaj #provjera-statusa .status-privacy-note{text-align:center!important}
+}
