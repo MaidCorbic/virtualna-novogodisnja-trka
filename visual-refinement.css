@@ -3085,3 +3085,19 @@ html body #glavni-sadrzaj section#organizator .organizer-copy .organizer-topline
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+
+/* First registration milestone: centre the explanatory paragraph and use black date text. */
+html body #glavni-sadrzaj #rokovi .date-row.date-registration > div {
+  text-align: center !important;
+}
+html body #glavni-sadrzaj #rokovi .date-row.date-registration p {
+  width: 100% !important;
+  max-width: 52ch !important;
+  margin: 10px auto 0 !important;
+  text-align: center !important;
+}
+html body #glavni-sadrzaj #rokovi .date-row.date-registration h3 {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
