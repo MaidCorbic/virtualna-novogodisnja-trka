@@ -873,6 +873,26 @@ async function inspect(label, contextOptions) {
   if(windowWidthForLabel(label)>760) assert.ok(metrics.extendedCountdownTopGap >= 50, `${label}: extended countdown has enough separation from the open-registration banner`);
   assert.ok(metrics.extendedCountdownRemainingFontSize >= (windowWidthForLabel(label)<=760?10:12), `${label}: extended countdown label is enlarged and readable`);
   assert.ok(metrics.tuzlaBookPresent&&metrics.tuzlaBookAfterVideo&&metrics.tuzlaBookCssLinked&&metrics.tuzlaBookScriptLinked&&metrics.tuzlaBookCoverPresent&&metrics.tuzlaBookControlsPresent, `${label}: interactive history book is placed below the Tuzla video and all assets/controls are linked`);
+  if (label === "desktop" || label === "mobile-390") {
+    await page.locator("#tuzla-history-book").scrollIntoViewIfNeeded();
+    await page.locator("#tuzla-history-book-open").click();
+    await page.waitForFunction(() => !document.querySelector("#tuzla-history-book-opened")?.hidden && document.querySelector("#tuzla-history-book-right .tuzla-history-page-content h3")?.textContent.trim());
+    assert.equal(await page.locator("#tuzla-history-book-opened").isVisible(), true, `${label}: the history book opens from its cover`);
+    const firstBookTitle = await page.locator("#tuzla-history-book-right .tuzla-history-page-content h3").textContent();
+    assert.ok(firstBookTitle?.trim(), `${label}: the opening page contains the first historical chapter`);
+    if (label === "mobile-390") {
+      await page.locator("#tuzla-history-book-pages").evaluate((el) => { const start=new Event("touchstart",{bubbles:true}); Object.defineProperty(start,"changedTouches",{value:[{clientX:280,clientY:250}]}); el.dispatchEvent(start); const end=new Event("touchend",{bubbles:true}); Object.defineProperty(end,"changedTouches",{value:[{clientX:90,clientY:252}]}); el.dispatchEvent(end); });
+    } else {
+      await page.locator("#tuzla-history-book-next").click();
+    }
+    await page.waitForTimeout(650);
+    assert.notEqual((await page.locator("#tuzla-history-book-right .tuzla-history-page-content h3").textContent())?.trim(), firstBookTitle?.trim(), `${label}: the book advances to the next chapter by ${label.startsWith("mobile")?"swiping":"the next-page control"}`);
+    await page.locator("#tuzla-history-book-sound").click();
+    assert.equal(await page.locator("#tuzla-history-book-sound").getAttribute("aria-pressed"), "false", `${label}: paper sound effects can be disabled`);
+    await page.locator("#tuzla-history-book-close").click();
+    assert.equal(await page.locator("#tuzla-history-book-cover").isVisible(), true, `${label}: the book returns to its closed cover`);
+  }
+
   assert.ok(metrics.dateSectionPresent && metrics.dateSectionCentered, `${label}: key dates section is centered and visible`);
   assert.equal(metrics.dateSectionColumnCount, windowWidthForLabel(label) > 980 ? 2 : 1, `${label}: key dates use a stable desktop or stacked mobile layout`);
   assert.equal(metrics.dateRowCount, 4, `${label}: all four key date milestones are present`);
@@ -936,25 +956,6 @@ async function inspect(label, contextOptions) {
   if (await skyToggle.getAttribute("aria-pressed") !== "true") await skyToggle.click();
   assert.equal(await skyToggle.getAttribute("aria-pressed"), "true", `${label}: aurora toggle activates regardless of saved preference`);
   assert.ok(await page.locator("#starfield-layer .aurora-star").count() >= (windowWidthForLabel(label) <= 760 ? 25 : 45), `${label}: night sky uses a restrained responsive starfield`);
-  if (label === "desktop" || label === "mobile-390") {
-    await page.locator("#tuzla-history-book").scrollIntoViewIfNeeded();
-    await page.locator("#tuzla-history-book-open").click();
-    await page.waitForFunction(() => !document.querySelector("#tuzla-history-book-opened")?.hidden && document.querySelector("#tuzla-history-book-right .tuzla-history-page-content h3")?.textContent.trim());
-    assert.equal(await page.locator("#tuzla-history-book-opened").isVisible(), true, `${label}: the history book opens from its cover`);
-    const firstBookTitle = await page.locator("#tuzla-history-book-right .tuzla-history-page-content h3").textContent();
-    assert.ok(firstBookTitle?.trim(), `${label}: the opening page contains the first historical chapter`);
-    if (label === "mobile-390") {
-      await page.locator("#tuzla-history-book-pages").evaluate((el) => { const start=new Event("touchstart",{bubbles:true}); Object.defineProperty(start,"changedTouches",{value:[{clientX:280,clientY:250}]}); el.dispatchEvent(start); const end=new Event("touchend",{bubbles:true}); Object.defineProperty(end,"changedTouches",{value:[{clientX:90,clientY:252}]}); el.dispatchEvent(end); });
-    } else {
-      await page.locator("#tuzla-history-book-next").click();
-    }
-    await page.waitForTimeout(650);
-    assert.notEqual((await page.locator("#tuzla-history-book-right .tuzla-history-page-content h3").textContent())?.trim(), firstBookTitle?.trim(), `${label}: the book advances to the next chapter by ${label.startsWith("mobile")?"swiping":"the next-page control"}`);
-    await page.locator("#tuzla-history-book-sound").click();
-    assert.equal(await page.locator("#tuzla-history-book-sound").getAttribute("aria-pressed"), "false", `${label}: paper sound effects can be disabled`);
-    await page.locator("#tuzla-history-book-close").click();
-    assert.equal(await page.locator("#tuzla-history-book-cover").isVisible(), true, `${label}: the book returns to its closed cover`);
-  }
   assert.ok(metrics.contactFormPresent, `${label}: contact form is present`);
   assert.ok(metrics.contactFormEndpoint.endsWith("/functions/v1/submit-contact-message"), `${label}: contact form uses the shared secure Supabase endpoint`);
   assert.ok(metrics.globalSnowLayer, `${label}: snowfall layer covers the viewport globally`);
@@ -1293,12 +1294,22 @@ async function inspectAuxiliary(route, selector) {
 try {
   // Exercise the public homepage first so a separate admin-only regression cannot
   // prevent desktop, tablet and mobile participant-facing checks from running.
-  await inspect("desktop", { viewport: { width: 1440, height: 1000 } });
-  await inspect("desktop-compact", { viewport: { width: 1024, height: 900 } });
-  await inspect("desktop-tablet", { viewport: { width: 820, height: 900 } });
-  await inspect("mobile-iphone", { ...devices["iPhone 13"] });
-  for (const width of [320, 360, 390, 430, 760]) {
-    await inspect(`mobile-${width}`, { viewport: { width, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+  const viewportChecks = [
+    ["mobile-390", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }],
+    ["desktop", { viewport: { width: 1440, height: 1000 } }],
+    ["desktop-compact", { viewport: { width: 1024, height: 900 } }],
+    ["desktop-tablet", { viewport: { width: 820, height: 900 } }],
+    ["mobile-iphone", { ...devices["iPhone 13"] }],
+    ...[320, 360, 430, 760].map(width => [`mobile-${width}`, { viewport: { width, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }])
+  ];
+  for (const [label, settings] of viewportChecks) {
+    try {
+      await inspect(label, settings);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      failures.push(`${label}: ${message}`);
+      console.error(`CONTINUING AFTER ${label} FAILURE: ${message}`);
+    }
   }
   await inspectAuxiliary("admin.html", "#login-form");
   await inspectAdminPasswordRecovery();
