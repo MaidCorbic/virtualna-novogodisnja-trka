@@ -227,3 +227,26 @@ html[data-theme="dark"] .public-club-ranking-row,html[data-palette="dark"] .publ
     color: #b7c8d5;
   }
 }
+
+
+/* Medal and personalized diploma descriptions: bold explanatory paragraphs. */
+#nagrade .finisher-award-copy > p {
+  font-weight: 750 !important;
+}
+
+/* Club statistics: centre and emphasize each club name and its labelled totals. */
+.public-club-ranking-row {
+  text-align: center !important;
+}
+.public-club-ranking-name {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  font-weight: 900 !important;
+}
+.public-club-ranking-stats {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  font-weight: 650 !important;
+}
