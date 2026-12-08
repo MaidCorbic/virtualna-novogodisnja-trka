@@ -2487,3 +2487,28 @@ html body #race-radio .race-radio__details select option {
   background: #17384d !important;
   color: #fff !important;
 }
+
+
+/* Mobile hero copy: give the activity invitation a cleaner, more deliberate rhythm. */
+@media (max-width: 760px) {
+  html body #glavni-sadrzaj .hero .hero-lead {
+    max-width: 34ch !important;
+    margin-inline: auto !important;
+    text-wrap: balance !important;
+    line-height: 1.55 !important;
+    letter-spacing: .005em !important;
+  }
+  html body #glavni-sadrzaj .hero .hero-typewriter-text {
+    display: inline !important;
+  }
+}
+
+/* Restore the organizer information card in the light theme. */
+html body[data-theme="light"] #glavni-sadrzaj #organizator .organizer-copy,
+html body.theme-light #glavni-sadrzaj #organizator .organizer-copy,
+html body.light-theme #glavni-sadrzaj #organizator .organizer-copy,
+html[data-theme="light"] body #glavni-sadrzaj #organizator .organizer-copy {
+  background: linear-gradient(145deg, #edf6fa 0%, #ffffff 100%) !important;
+  border: 1px solid rgba(74, 129, 148, .24) !important;
+  box-shadow: 0 18px 42px rgba(24, 57, 76, .11), inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
