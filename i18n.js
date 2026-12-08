@@ -695,14 +695,16 @@
     "Digitalna diploma dostupna nakon pregleda i odobravanja potrebne udaljenosti.":["A digital certificate available after the required distance has been reviewed and approved.","Eine digitale Urkunde, sobald die erforderliche Distanz geprüft und bestätigt wurde."],
     "Medalju i diplomu dobija svaki učesnik koji ispuni uslove izazova. Javna rang-lista je odvojena od ovih priznanja.":["Every participant who completes the challenge receives a medal and certificate. The public leaderboard is separate from these finisher awards.","Jede Person, die die Herausforderung erfolgreich abschließt, erhält eine Medaille und Urkunde. Die öffentliche Rangliste ist von diesen Auszeichnungen getrennt."],
     "O organizatoru":["About the organiser","Über den Veranstalter"],
-    "01.12.2026. do 15.01.2027.":["1 Dec 2026 to 15 Jan 2027","01.12.2026. bis 15.01.2027."]
-"Iz Tuzle kreće poziv na novogodišnji izazov koji povezuje ljude širom svijeta.":["A New Year challenge starts in Tuzla, bringing people together from around the world.","Von Tuzla aus startet eine Neujahrsherausforderung, die Menschen weltweit verbindet."],
+    "01.12.2026. do 15.01.2027.":["1 Dec 2026 to 15 Jan 2027","01.12.2026. bis 15.01.2027."],
+    "Iz Tuzle kreće poziv na novogodišnji izazov koji povezuje ljude širom svijeta.":["A New Year challenge starts in Tuzla, bringing people together from around the world.","Von Tuzla aus startet eine Neujahrsherausforderung, die Menschen weltweit verbindet."],
     "Odaberi aktivnost koja ti najviše odgovara, ostvari najmanje 4 km i svaki kilometar pretvori u korak prema svom cilju.":["Choose the activity that suits you best, complete at least 4 km and turn every kilometre into a step towards your goal.","Wähle die Aktivität, die am besten zu dir passt, absolviere mindestens 4 km und mach jeden Kilometer zu einem Schritt auf dein Ziel hin."],
     "GRAD NA ZRNU SOLI":["THE CITY ON A GRAIN OF SALT","DIE STADT AUF EINEM KORN SALZ"],
     "Tuzla, grad koji pokreće.":["Tuzla, a city that moves you.","Tuzla, eine Stadt, die bewegt."],
     "Upoznaj Tuzlu iz drugačije perspektive — grad bogate priče, prepoznatljivih jezera i energije koja povezuje ljude.":["Discover Tuzla from a different perspective — a city of rich stories, distinctive lakes and an energy that brings people together.","Entdecke Tuzla aus einer anderen Perspektive — eine Stadt voller Geschichten, mit ihren charakteristischen Seen und einer Energie, die Menschen verbindet."],
     "Video se automatski pokreće bez zvuka. Zvuk možeš uključiti u playeru.":["The video starts automatically without sound. You can turn the sound on in the player.","Das Video startet automatisch ohne Ton. Den Ton kannst du im Player einschalten."],
-    "Brzina reprodukcije":["Playback speed","Wiedergabegeschwindigkeit"]
+    "Brzina reprodukcije":["Playback speed","Wiedergabegeschwindigkeit"],
+    "Brzina reprodukcije videa":["Video playback speed","Videowiedergabegeschwindigkeit"],
+    "Tuzla i njena ljepota iz druge perspektive — Turistička zajednica grada Tuzla":["Tuzla and its beauty from a different perspective — Tuzla Tourist Board","Tuzla und ihre Schönheit aus einer anderen Perspektive — Tourismusverband Tuzla"]
 });
   const root = document.documentElement;
   window.raceTranslate = (source) => {
