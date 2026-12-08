@@ -221,8 +221,8 @@
   }
 }
 
-/* A deliberate line break and breathing room prevent the New Year heading
-   from crowding the countdown units. */
+/* Keep the phrase on one line on desktop and add a visible word gap
+   before "ponoći" without pushing the second word onto another line. */
 .new-year-countdown {
   margin-top:clamp(28px,4vw,48px)!important;
   padding-top:clamp(36px,4vw,48px)!important;
@@ -231,23 +231,34 @@
   line-height:1.08!important;
 }
 .new-year-countdown__content h2 .new-year-countdown__first-line {
-  display:block!important;
+  display:inline!important;
 }
 .new-year-countdown__content h2 em {
-  display:block!important;
-  margin-top:7px!important;
+  display:inline-block!important;
+  margin:0 0 0 .34em!important;
+}
+@media(min-width:768px) {
+  .new-year-countdown__content h2 {
+    white-space:nowrap!important;
+  }
 }
 .new-year-countdown__content > p:not(.new-year-countdown__final) {
   margin-top:18px!important;
   margin-bottom:27px!important;
+}
+.registration-form-status {
+  text-align:center!important;
 }
 @media(max-width:600px) {
   .new-year-countdown {
     margin-top:24px!important;
     padding-top:24px!important;
   }
+  .new-year-countdown__content h2 {
+    white-space:normal!important;
+  }
   .new-year-countdown__content h2 em {
-    margin-top:5px!important;
+    margin-left:.26em!important;
   }
   .new-year-countdown__content > p:not(.new-year-countdown__final) {
     margin-top:13px!important;
