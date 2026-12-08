@@ -3131,3 +3131,68 @@ html body #glavni-sadrzaj #pocetak .hero-copy h1 em {
     box-sizing: border-box !important;
   }
 }
+
+
+/* Requested contrast, spacing and hero indicator refinements — 08 Dec 2026. */
+/* Privacy section title: black; supporting privacy copy remains black. */
+html body #glavni-sadrzaj #privatnost .section-heading h2 {
+  color: #111 !important;
+  -webkit-text-fill-color: #111 !important;
+}
+/* All rules-section text stays white across desktop, tablet and mobile. */
+html body #glavni-sadrzaj #pravila,
+html body #glavni-sadrzaj #pravila :is(h1,h2,h3,h4,p,span,strong,em,li,a,small,b,label) {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+/* Increase the breathing room after the volunteer introduction paragraph. */
+html body #glavni-sadrzaj #volonteri .volunteer-intro {
+  margin-bottom: 26px !important;
+}
+@media (max-width:760px) {
+  html body #glavni-sadrzaj #volonteri .volunteer-intro {
+    margin-bottom: 22px !important;
+  }
+}
+/* Emphasize the verifiable-distance requirement. */
+html body #glavni-sadrzaj .activity-proof-panel > div > strong {
+  display: inline-block !important;
+  font-size: clamp(16px,1.25vw,19px) !important;
+  font-weight: 850 !important;
+  line-height: 1.4 !important;
+}
+html body #glavni-sadrzaj .activity-proof-panel > div > p {
+  font-size: clamp(14px,1.05vw,16px) !important;
+  font-weight: 700 !important;
+  line-height: 1.65 !important;
+}
+/* Pulse the location indicator in the hero on every viewport. */
+html body #glavni-sadrzaj #pocetak .location-tag .location-dot {
+  position: relative !important;
+  animation: hero-location-pulse 1.8s ease-in-out infinite !important;
+  transform-origin: center !important;
+}
+html body #glavni-sadrzaj #pocetak .location-tag .location-dot::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: -5px !important;
+  border: 2px solid currentColor !important;
+  border-radius: 50% !important;
+  opacity: 0 !important;
+  animation: hero-location-ring 1.8s ease-out infinite !important;
+  pointer-events: none !important;
+}
+@keyframes hero-location-pulse {
+  0%,100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.22); filter: brightness(1.35); }
+}
+@keyframes hero-location-ring {
+  0% { transform: scale(.55); opacity: .7; }
+  75%,100% { transform: scale(1.8); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body #glavni-sadrzaj #pocetak .location-tag .location-dot,
+  html body #glavni-sadrzaj #pocetak .location-tag .location-dot::after {
+    animation: none !important;
+  }
+}
