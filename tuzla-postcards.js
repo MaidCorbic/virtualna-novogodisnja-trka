@@ -163,6 +163,10 @@
         photo.removeAttribute("src");
         photo.alt = strings.image + ": " + cardElement.dataset.postcardYear;
         photo.parentElement.classList.add("has-photo-fallback");
+        const fallback = document.createElement("span");
+        fallback.className = "tuzla-postcard-photo-fallback";
+        fallback.textContent = strings.image + " · " + cardElement.dataset.postcardYear;
+        photo.parentElement.appendChild(fallback);
       }, { once: true });
     });
   };
