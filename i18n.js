@@ -937,6 +937,9 @@
     "Turistička zajednica Tuzle — Slana Banja i Gradski park":["Tuzla Tourist Board — Slana Banja and City Park","Tourismusverband Tuzla — Slana Banja und Stadtpark"],
     "Arhivski prikaz starog gradskog jezgra Tuzle":["Archival view of Tuzla’s old city centre","Historische Ansicht der Altstadt von Tuzla"],
     "Arhivska fotografija Tuzle nije dostupna u ovom trenutku.":["The archival photograph of Tuzla is not available at the moment.","Das Archivfoto von Tuzla ist derzeit nicht verfügbar."]
+    "Visit B&H":["Visit B&H","Visit B&H"],
+    "Discover Bosnia & Herzegovina":["Discover Bosnia & Herzegovina","Discover Bosnia & Herzegowina"],
+    "Brate":["Brate","Brate"],
 });
   const root = document.documentElement;
   window.raceTranslate = (source) => {
