@@ -77,7 +77,7 @@
   <link rel="stylesheet" href="./interface-finish.css?v=20261207-20">
   <link rel="preload" as="style" href="./organizer-registration-redesign.css?v=20261207-01" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./organizer-registration-redesign.css?v=20261207-01"></noscript>
-  <link rel="stylesheet" href="./visual-refinement.css?v=20261208-69">
+  <link rel="stylesheet" href="./visual-refinement.css?v=20261208-70">
   <link rel="stylesheet" href="./tuzla-video.css?v=20261208-01">
   <link rel="stylesheet" href="./participant-leaderboard-colors.css?v=20261208-10">
   
@@ -992,7 +992,7 @@
             <div class="public-club-ranking-heading">
               <span class="section-kicker">KLUBSKA STATISTIKA</span>
               <h4 id="public-club-ranking-title" data-club-ranking-title>Najbrojniji klubovi · TOP 5</h4>
-              <p>Rangirano prema broju odobrenih prijava. Prikazan je i zbir kilometara iz odobrenih aktivnosti.</p>
+              
             </div>
             <ol class="public-club-ranking-list" data-public-club-ranking-list aria-live="polite">
               <li class="public-club-ranking-empty">Učitavanje klubova…</li>
@@ -1150,7 +1150,7 @@
           <div class="registration-card-heading">
             <div class="section-kicker">PODRŠKA UČESNICIMA</div>
             <h2>Moj trkački napredak</h2>
-            <p>Unesi jedinstveni kod i privatni pristupni token. Prikazat će se odobreni kilometri, aktivnosti na čekanju i evidencija svake poslane aktivnosti.</p>
+            <p>Unesi jedinstveni kod i privatni pristupni token. Na jednom mjestu pregledaj odobrene kilometre, aktivnosti na čekanju i evidenciju svih poslanih aktivnosti.</p>
           </div>
           <form id="participant-status-form" class="participant-status-form">
             <label class="registration-field"><span>JEDINSTVENI KOD *</span><input name="participant_code" type="text" maxlength="32" pattern="VNT27-[0-9]{6}" required autocomplete="off" autocapitalize="characters" placeholder="Npr. VNT27-000001"></label>
@@ -1316,23 +1316,24 @@
             <summary><span>07</span><h3>Pravni osnov i maloljetnici</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
             <div class="privacy-card-content"><p>Pravni osnov obrade treba posmatrati zasebno prema svrsi i vrsti podataka; sama potvrda pravila ne predstavlja univerzalnu saglasnost za svaku moguću obradu. Posebna saglasnost traži se za dobrovoljnu javnu objavu punog imena, fotografije ili lične priče i nije uslov za učešće. Učešće je trenutno ograničeno na punoljetne osobe jer sistem ne provodi nezavisnu provjeru identiteta i saglasnosti roditelja ili staratelja. Prijave osoba mlađih od 18 godina neće biti prihvaćene samo na osnovu checkbox potvrde.</p></div>
           </details>
-          <details class="privacy-card privacy-card-desktop-only">
+          <details class="privacy-card">
             <summary><span>08</span><h3>Kolačići i lokalna pohrana</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
             <div class="privacy-card-content"><p>Stranica ne koristi kolačiće za oglašavanje niti alate za praćenje ponašanja posjetilaca. Preglednik može lokalno sačuvati izabrane tehničke postavke prikaza, kao što su jezik, uključen ili isključen snijeg i noćni efekat aurore sa zvijezdama. Te postavke služe samo da se zapamti tvoj izbor na ovom uređaju. Ako učesnik izričito uključi opciju „Zapamti pristup“, kod i privatni token mogu se čuvati u sessionStorage-u samo tokom sesije trenutne kartice i uklanjaju se zatvaranjem kartice ili isključivanjem opcije. Ovu opciju koristi samo na privatnom uređaju. Vanjski resursi, poput fontova, vremenskih podataka i fotografija, učitavaju se kada su potrebni za prikaz stranice. Brisanjem podataka web-stranice u pregledniku možeš ukloniti lokalne postavke; prijava i osnovne funkcije stranice ostaju dostupne.</p></div>
+          </details>
+          <details class="privacy-card">
+            <summary><span>09</span><h3>Volonterski i ambasadorski program</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
+            <div class="privacy-card-content"><p>Podaci iz prijave za volonterski i ambasadorski program koriste se samo za procjenu prijave i kontaktiranje kandidata. Pristup imaju organizator i ovlaštena administracija; prijave se ne objavljuju javno. Podaci se čuvaju samo koliko je potrebno za obradu i organizaciju programa, a zatim se brišu ili anonimiziraju u skladu s pravilima čuvanja podataka.</p></div>
           </details>
         </div>
         <details class="privacy-note-details">
           <summary>
             <span class="privacy-note-tag">SAŽETAK PRIVATNOSTI</span>
-            <span class="privacy-note-title">Kako se koriste i čuvaju podaci?</span>
-            <span class="privacy-note-hint">Otvori za detalje</span>
+            <span class="privacy-note-title">Kako koristimo podatke?</span>
             <span class="privacy-note-toggle" aria-hidden="true">+</span>
           </summary>
           <div class="privacy-note-body">
-            <p>Ovaj pregled je namijenjen da učesnicima jasno objasni ko organizuje događaj, koje se kategorije podataka koriste, zbog čega su potrebne, ko im može pristupiti i koliko se čuvaju. Pojedinačni odjeljci otvaraju se klikom na naslov, tako da možeš pročitati detalje koji se odnose na prijavu, rezultate, komunikaciju, privatne priloge i prava u vezi s ličnim podacima.</p>
-            <p>Prijave za volonterski i ambasadorski program koriste se isključivo za procjenu prijave i kontaktiranje kandidata; dostupne su samo ovlaštenoj administraciji i ne objavljuju se javno. Podaci se čuvaju samo onoliko koliko je potrebno za obradu i organizaciju programa, a zatim se brišu ili anonimiziraju u skladu s pravilima čuvanja podataka.</p>
-            <p>Fotografija uz aktivnost je dobrovoljna, nije uslov za učešće i pohranjuje se privatno zajedno s dokazom aktivnosti. U javnom poretku prikazuju se odobreni kilometri i aktivnosti. Ime i prezime te naziv sportskog kluba prikazuju se zajedno kada je učesnik dao postojeću dobrovoljnu saglasnost za javni prikaz imena; bez te saglasnosti koristi se učesnička oznaka, a naziv kluba se ne prikazuje. Opcionalni podatak o spolu koristi se samo za internu administraciju i ne prikazuje se javno.</p>
-            <p>Ime i prezime, e-mail adresa, mjesto, pristupni token, motivaciona poruka i dokazi aktivnosti nisu dio javnog prikaza. Dokazi i fotografije dostupni su samo u okviru ovlaštene administracije i nisu javno dostupni.</p>
+            <p>Podaci o prijavi i aktivnostima koriste se za organizaciju događaja, provjeru rezultata, komunikaciju i izdavanje priznanja. Pristup imaju organizator i ovlaštena administracija.</p>
+            <p>Fotografije i dokazi aktivnosti ostaju privatni. U javnom prikazu su odobreni kilometri i aktivnosti; puno ime i naziv kluba prikazuju se samo uz posebnu dobrovoljnu saglasnost. Bez nje se koristi učesnička oznaka. E-mail, mjesto i pristupni token nisu javni, a podatak o spolu koristi se samo interno.</p>
             <p class="privacy-note-disclaimer">Ovaj informativni prikaz ne predstavlja pravno mišljenje niti zamjenjuje nezavisnu stručnu provjeru usklađenosti s važećim propisima; u slučaju potrebe, mjerodavne su potpune informacije o obradi i važeći propisi.</p>
           </div>
         </details>
