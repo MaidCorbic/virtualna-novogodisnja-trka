@@ -2998,3 +2998,22 @@ html[data-theme="light"] body #glavni-sadrzaj section#organizator .organizer-cop
   color: #19364b !important;
   box-shadow: 0 16px 36px rgba(24, 57, 76, .13), inset 0 1px 0 rgba(255,255,255,.9) !important;
 }
+
+
+/* Light theme organizer section: requested deep navy background. */
+html body[data-theme="light"] #glavni-sadrzaj section#organizator .organizer-copy,
+html body.theme-light #glavni-sadrzaj section#organizator .organizer-copy,
+html body.light-theme #glavni-sadrzaj section#organizator .organizer-copy,
+html[data-theme="light"] body #glavni-sadrzaj section#organizator .organizer-copy {
+  background: linear-gradient(145deg, #071b33 0%, #0b2948 56%, #123b5b 100%) !important;
+  border-color: #254d6b !important;
+  color: #f2f7fc !important;
+  box-shadow: 0 16px 36px rgba(5, 20, 38, .24), inset 0 1px 0 rgba(255,255,255,.10) !important;
+}
+html body[data-theme="light"] #glavni-sadrzaj section#organizator .organizer-copy *,
+html body.theme-light #glavni-sadrzaj section#organizator .organizer-copy *,
+html body.light-theme #glavni-sadrzaj section#organizator .organizer-copy *,
+html[data-theme="light"] body #glavni-sadrzaj section#organizator .organizer-copy * {
+  color: #f2f7fc !important;
+  -webkit-text-fill-color: #f2f7fc !important;
+}
