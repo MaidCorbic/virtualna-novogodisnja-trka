@@ -12,21 +12,29 @@
   const status = root.querySelector("#race-radio-status");
   const volume = root.querySelector("#race-radio-volume");
   const volumeLabel = root.querySelector("#race-radio-volume-label");
+  const stationSelect = root.querySelector("#race-radio-station");
   const eyebrow = root.querySelector(".race-radio__eyebrow");
   const externalLink = root.querySelector(".race-radio__external-link");
-  if (!audio || !dragHandle || !playButton || !expandButton || !minimizeButton || !restoreButton || !details || !status || !volume || !volumeLabel || !eyebrow || !externalLink) return;
+  if (!audio || !dragHandle || !playButton || !expandButton || !minimizeButton || !restoreButton || !details || !status || !volume || !volumeLabel || !stationSelect || !eyebrow || !externalLink) return;
 
-  // Keep the player focused on the primary station until other stream endpoints are verified.
+  // HTTPS streams only. Station endpoints are listed as working HTTPS streams by FreqTrail/Radio Browser;
+  // Radio Sarajevo's broadcaster also published its secure stream address.
   const STATIONS = [
-    { name: "COOL FM", url: "https://live.coolradio.rs/cool128", website: "https://coolradio.rs/player/" }
+    { name: "COOL FM", url: "https://live.coolradio.rs/cool128", website: "https://coolradio.rs/player/" },
+    { name: "Radio Sarajevo", url: "https://securestreams5.autopo.st:1853", website: "https://radiosarajevo.ba/" },
+    { name: "Radio Sehara", url: "https://cast.name.ba:8000/;", website: "https://radiosehara.net/" },
+    { name: "TNT Radio Tuzla", url: "https://server1.tnt.ba/proxy/tnttuzla?mp=/stream1", website: "https://tntradio.ba/" },
+    { name: "Radio M Plus", url: "https://team-data.ba:10000/stream", website: "https://radiom.ba/" },
+    { name: "RADIO MIX", url: "https://stream.rsgmedia.ba/listen/radio_mix/radio.mp3", website: "https://rsgmedia.ba/" },
+    { name: "Antena Radio", url: "https://radio.tnt.ba/radio/8020/live?1616060583", website: "https://www.antena-radio.ba/" }
   ];
   audio.preload = "none";
   audio.volume = Number(volume.value || 0.65);
 
   const words = {
-    bs: { title:"COOL FM · RADIO UŽIVO", idle:"Spremno za slušanje", connecting:"Povezivanje sa stanicom…", live:"Emitovanje uživo", paused:"Reprodukcija pauzirana", error:"Radio trenutno nije dostupan", play:"Pokreni radio", pause:"Pauziraj radio", expand:"Otvori kontrole radija", collapse:"Sakrij kontrole radija", minimize:"Minimiziraj radio", restore:"Vrati radio player", volume:"Jačina zvuka", open:"Otvori web stranicu stanice" },
-    en: { title:"COOL FM · LIVE RADIO", idle:"Ready to listen", connecting:"Connecting to station…", live:"Live broadcast", paused:"Playback paused", error:"Radio is currently unavailable", play:"Play radio", pause:"Pause radio", expand:"Open radio controls", collapse:"Hide radio controls", minimize:"Minimize radio", restore:"Restore radio player", volume:"Volume", open:"Open station website" },
-    de: { title:"COOL FM · LIVE-RADIO", idle:"Bereit zum Anhören", connecting:"Verbindung wird hergestellt…", live:"Live-Übertragung", paused:"Wiedergabe pausiert", error:"Radio ist derzeit nicht verfügbar", play:"Radio abspielen", pause:"Radio pausieren", expand:"Radiosteuerung öffnen", collapse:"Radiosteuerung schließen", minimize:"Radio minimieren", restore:"Radio-Player wiederherstellen", volume:"Lautstärke", open:"Sender-Website öffnen" }
+    bs: { title:"RADIO UŽIVO", station:"Odaberi stanicu", idle:"Spremno za slušanje", connecting:"Povezivanje sa stanicom…", live:"Emitovanje uživo", paused:"Reprodukcija pauzirana", error:"Radio trenutno nije dostupan", play:"Pokreni radio", pause:"Pauziraj radio", expand:"Otvori kontrole radija", collapse:"Sakrij kontrole radija", minimize:"Minimiziraj radio", restore:"Vrati radio player", volume:"Jačina zvuka", open:"Otvori web stranicu stanice" },
+    en: { title:"LIVE RADIO", station:"Choose a station", idle:"Ready to listen", connecting:"Connecting to station…", live:"Live broadcast", paused:"Playback paused", error:"Radio is currently unavailable", play:"Play radio", pause:"Pause radio", expand:"Open radio controls", collapse:"Hide radio controls", minimize:"Minimize radio", restore:"Restore radio player", volume:"Volume", open:"Open station website" },
+    de: { title:"LIVE-RADIO", station:"Sender auswählen", idle:"Bereit zum Anhören", connecting:"Verbindung wird hergestellt…", live:"Live-Übertragung", paused:"Wiedergabe pausiert", error:"Radio ist derzeit nicht verfügbar", play:"Radio abspielen", pause:"Radio pausieren", expand:"Radiosteuerung öffnen", collapse:"Radiosteuerung schließen", minimize:"Radio minimieren", restore:"Radio-Player wiederherstellen", volume:"Lautstärke", open:"Sender-Website öffnen" }
   };
   let state = "idle";
   let currentStationIndex = 0;
@@ -53,6 +61,9 @@
     expandButton.setAttribute("aria-label", details.hidden ? copy.expand : copy.collapse);
     expandButton.setAttribute("title", details.hidden ? copy.expand : copy.collapse);
     volumeLabel.textContent = copy.volume;
+    const stationLabel = root.querySelector("#race-radio-station-label");
+    if (stationLabel) stationLabel.textContent = copy.station;
+    stationSelect.value = String(currentStationIndex);
     eyebrow.textContent = copy.title;
     const station = STATIONS[currentStationIndex];
     eyebrow.textContent = station.name + (language() === "en" ? " · LIVE RADIO" : language() === "de" ? " · LIVE-RADIO" : " · RADIO UŽIVO");
@@ -104,6 +115,20 @@
   });
   volume.addEventListener("input", () => {
     audio.volume = Number(volume.value);
+  });
+  stationSelect.addEventListener("change", () => {
+    const nextIndex = Number(stationSelect.value);
+    if (!Number.isInteger(nextIndex) || !STATIONS[nextIndex]) return;
+    const shouldResume = !audio.paused;
+    switchingStation = true;
+    audio.pause();
+    currentStationIndex = nextIndex;
+    audio.src = STATIONS[currentStationIndex].url;
+    audio.load();
+    state = "idle";
+    render();
+    if (shouldResume) startPlayback();
+    else switchingStation = false;
   });
   audio.addEventListener("playing", () => { switchingStation = false; state = "live"; render(); });
   audio.addEventListener("waiting", () => {
