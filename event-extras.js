@@ -91,7 +91,6 @@ function renderLeaderboard(rows) {
     const participantLabel = String(entry.display_name || "Učesnik");
     const participantHue = participantHues.get(participantLabel) ?? 210;
     row.classList.add("leaderboard-participant-row");
-    row.style.setProperty("--participant-hue", String(participantHue));
     const values = [
       String(entry.rank_no ?? (index + 1)),
       entry.display_name || "Učesnik",
@@ -103,7 +102,10 @@ function renderLeaderboard(rows) {
       const header = document.querySelectorAll(".leaderboard-table thead th")[cellIndex];
       cell.dataset.label = header ? header.textContent.trim() : "";
       cell.textContent = value;
-      if (cellIndex === 0) cell.className = "leaderboard-rank";
+      if (cellIndex === 0) {
+        cell.className = "leaderboard-rank leaderboard-participant-colour";
+        cell.style.setProperty("--participant-hue", String(participantHue));
+      }
       if (cellIndex === 3) cell.className = "leaderboard-distance";
       row.append(cell);
     });
