@@ -2278,3 +2278,64 @@ html {
     box-sizing: border-box !important;
   }
 }
+
+
+/* Center organizer information and its contact action across viewports. */
+html body #glavni-sadrzaj #organizator .organizer-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+html body #glavni-sadrzaj #organizator .organizer-copy > :is(.section-kicker, h2, p, .organizer-points, .organizer-footer) {
+  width: 100% !important;
+  margin-inline: auto !important;
+  text-align: center !important;
+}
+html body #glavni-sadrzaj #organizator .organizer-points {
+  padding-left: 0 !important;
+  list-style-position: inside !important;
+}
+html body #glavni-sadrzaj #organizator .organizer-footer {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+}
+html body #glavni-sadrzaj #organizator .organizer-contact-link {
+  margin-inline: auto !important;
+}
+
+/* Public leaderboard: black typography and a distinct warm button palette. */
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading,
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading :is(.section-kicker, h3, p),
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-label,
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table :is(th, td) {
+  color: #111 !important;
+  -webkit-text-fill-color: #111 !important;
+}
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option {
+  border: 1px solid #c49b60 !important;
+  background: #f3dfbd !important;
+  color: #382918 !important;
+  -webkit-text-fill-color: #382918 !important;
+}
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option.is-active {
+  border-color: #8d4d60 !important;
+  background: #8d4d60 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option:hover {
+  filter: brightness(.96) !important;
+}
+
+/* "Od prijave do priznanja": make supporting copy black, preserve the title. */
+html body #glavni-sadrzaj #ucesce .steps-grid .step-copy h3,
+html body #glavni-sadrzaj #ucesce .steps-grid .step-copy p,
+html body #glavni-sadrzaj #ucesce .race-workflow-quicklinks :is(strong, small),
+html body #glavni-sadrzaj #ucesce .race-workflow-quicklinks a {
+  color: #111 !important;
+  -webkit-text-fill-color: #111 !important;
+}
