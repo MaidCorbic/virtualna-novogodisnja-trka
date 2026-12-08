@@ -596,3 +596,32 @@ html[data-palette="dark"] body #glavni-sadrzaj .extended-countdown-shell{
     animation:none!important;
   }
 }
+
+/* Final desktop line control: text-wrap and white-space both affect wrapping. */
+@media(min-width:1024px){
+  html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading p.activity-submit-intro-line{
+    white-space:nowrap!important;
+    text-wrap:nowrap!important;
+    overflow-wrap:normal!important;
+    font-size:12px!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples .activity-proof-examples-heading p.activity-proof-desktop-line{
+    white-space:nowrap!important;
+    text-wrap:nowrap!important;
+    overflow-wrap:normal!important;
+  }
+  html body #glavni-sadrzaj .activity-review-flow .activity-review-heading>p.activity-review-desktop-line{
+    white-space:nowrap!important;
+    text-wrap:nowrap!important;
+    overflow-wrap:normal!important;
+  }
+}
+@media(max-width:1023px){
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-submit-intro-line,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples-heading p.activity-proof-desktop-line,
+  html body #glavni-sadrzaj .activity-review-flow .activity-review-heading>p.activity-review-desktop-line{
+    white-space:normal!important;
+    text-wrap:pretty!important;
+    overflow-wrap:break-word!important;
+  }
+}
