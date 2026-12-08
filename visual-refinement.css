@@ -2339,3 +2339,98 @@ html body #glavni-sadrzaj #ucesce .race-workflow-quicklinks a {
   color: #111 !important;
   -webkit-text-fill-color: #111 !important;
 }
+
+
+/* Give the activity-count sort option a distinct color on desktop and mobile. */
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option[data-leaderboard-sort="activities"] {
+  border-color: #2d7780 !important;
+  background: #d9f0ed !important;
+  color: #174c52 !important;
+  -webkit-text-fill-color: #174c52 !important;
+}
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option[data-leaderboard-sort="activities"].is-active,
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option[data-leaderboard-sort="activities"][aria-pressed="true"] {
+  border-color: #246b73 !important;
+  background: #246b73 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+/* Distinct colors for each numbered milestone on the left side of the timeline. */
+html body #glavni-sadrzaj #rokovi .date-registration .date-marker {
+  background: #dcecf5 !important;
+  border-color: #9fc5da !important;
+  color: #24536d !important;
+  -webkit-text-fill-color: #24536d !important;
+}
+html body #glavni-sadrzaj #rokovi .date-main-path .date-marker {
+  background: #f4e2c2 !important;
+  border-color: #d7b16d !important;
+  color: #79511f !important;
+  -webkit-text-fill-color: #79511f !important;
+}
+html body #glavni-sadrzaj #rokovi .date-extended-path .date-marker {
+  background: #eadff2 !important;
+  border-color: #b99acb !important;
+  color: #67447e !important;
+  -webkit-text-fill-color: #67447e !important;
+}
+html body #glavni-sadrzaj #rokovi .date-finish-path .date-marker {
+  background: #dceee3 !important;
+  border-color: #9fc9ae !important;
+  color: #285d3b !important;
+  -webkit-text-fill-color: #285d3b !important;
+}
+
+/* Refine organizer card and keep its heading, content and CTA centered. */
+html body #glavni-sadrzaj #organizator .organizer-layout {
+  align-items: center !important;
+  gap: clamp(24px, 4vw, 48px) !important;
+}
+html body #glavni-sadrzaj #organizator .organizer-copy {
+  padding: clamp(24px, 3.4vw, 40px) !important;
+  border: 1px solid rgba(74, 129, 148, .22) !important;
+  border-radius: 24px !important;
+  background: linear-gradient(145deg, rgba(239, 247, 250, .98), rgba(255, 255, 255, .98)) !important;
+  box-shadow: 0 18px 42px rgba(24, 57, 76, .10), inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+html body #glavni-sadrzaj #organizator .organizer-topline {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  margin-bottom: 14px !important;
+}
+html body #glavni-sadrzaj #organizator .organizer-topline .section-kicker {
+  text-align: center !important;
+  margin-inline: auto !important;
+}
+html body #glavni-sadrzaj #organizator .organizer-copy > h2,
+html body #glavni-sadrzaj #organizator .organizer-copy > p {
+  text-align: center !important;
+}
+html body #glavni-sadrzaj #organizator .organizer-points {
+  width: fit-content !important;
+  max-width: 100% !important;
+  margin: 18px auto !important;
+  text-align: left !important;
+}
+html body #glavni-sadrzaj #organizator .organizer-footer {
+  padding-top: 18px !important;
+  border-top: 1px solid rgba(50, 93, 112, .15) !important;
+}
+@media (max-width: 760px) {
+  html body #glavni-sadrzaj #organizator .organizer-copy {
+    padding: 22px 18px !important;
+    border-radius: 20px !important;
+    box-shadow: 0 12px 28px rgba(24, 57, 76, .09), inset 0 1px 0 rgba(255,255,255,.9) !important;
+  }
+  html body #glavni-sadrzaj #organizator .organizer-points {
+    width: 100% !important;
+    padding-inline: 0 !important;
+    text-align: left !important;
+  }
+  html body #glavni-sadrzaj #organizator .organizer-footer {
+    gap: 12px !important;
+  }
+}
