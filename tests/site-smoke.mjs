@@ -1215,13 +1215,8 @@ async function inspectAuxiliary(route, selector) {
 }
 
 try {
-  await inspectAuxiliary("admin.html", "#login-form");
-  await inspectAdminPasswordRecovery();
-  console.log("PASS: password recovery is isolated from admin pagination and updates the password.");
-  await inspectAdminMobile();
-  console.log("PASS: admin login page, module loading and mobile layout checks.");
-  await inspectAdminResponsiveWidths();
-  console.log("PASS: admin login and dashboard responsive checks at 320–1440px.");
+  // Exercise the public homepage first so a separate admin-only regression cannot
+  // prevent desktop, tablet and mobile participant-facing checks from running.
   await inspect("desktop", { viewport: { width: 1440, height: 1000 } });
   await inspect("desktop-compact", { viewport: { width: 1024, height: 900 } });
   await inspect("desktop-tablet", { viewport: { width: 820, height: 900 } });
@@ -1229,6 +1224,13 @@ try {
   for (const width of [320, 360, 390, 430, 760]) {
     await inspect(`mobile-${width}`, { viewport: { width, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
   }
+  await inspectAuxiliary("admin.html", "#login-form");
+  await inspectAdminPasswordRecovery();
+  console.log("PASS: password recovery is isolated from admin pagination and updates the password.");
+  await inspectAdminMobile();
+  console.log("PASS: admin login page, module loading and mobile layout checks.");
+  await inspectAdminResponsiveWidths();
+  console.log("PASS: admin login and dashboard responsive checks at 320–1440px.");
   await inspectAuxiliary("medal.html", "#medal-form");
   await inspectAuxiliary("verify.html?id=00000000-0000-4000-8000-000000000000", "#verification-status");
   await inspectAuxiliary("reset-password.html", "#reset-form");
