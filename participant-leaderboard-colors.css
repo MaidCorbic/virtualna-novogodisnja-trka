@@ -32,3 +32,19 @@ html[data-palette="dark"] .public-leaderboard .leaderboard-table tbody tr.leader
     forced-color-adjust: none;
   }
 }
+
+
+/* Club name is displayed beneath the participant name and emphasized on every screen size. */
+.public-leaderboard .leaderboard-table .leaderboard-club-name {
+  display: inline-block;
+  margin-top: 3px;
+  color: var(--ink, #17324b);
+  font-size: .88em;
+  font-weight: 850;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+html[data-theme="dark"] .public-leaderboard .leaderboard-table .leaderboard-club-name,
+html[data-palette="dark"] .public-leaderboard .leaderboard-table .leaderboard-club-name {
+  color: #e8f1f8;
+}
