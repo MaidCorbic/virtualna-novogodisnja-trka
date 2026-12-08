@@ -14,8 +14,7 @@
   const volumeLabel = root.querySelector("#race-radio-volume-label");
   const stationSelect = root.querySelector("#race-radio-station");
   const eyebrow = root.querySelector(".race-radio__eyebrow");
-  const externalLink = root.querySelector(".race-radio__external-link");
-  if (!audio || !dragHandle || !playButton || !expandButton || !minimizeButton || !restoreButton || !details || !status || !volume || !volumeLabel || !stationSelect || !eyebrow || !externalLink) return;
+  if (!audio || !dragHandle || !playButton || !expandButton || !minimizeButton || !restoreButton || !details || !status || !volume || !volumeLabel || !stationSelect || !eyebrow) return;
 
   // HTTPS streams only. Station endpoints are listed as working HTTPS streams by FreqTrail/Radio Browser;
   // Radio Sarajevo's broadcaster also published its secure stream address.
@@ -67,8 +66,6 @@
     eyebrow.textContent = copy.title;
     const station = STATIONS[currentStationIndex];
     eyebrow.textContent = station.name + (language() === "en" ? " · LIVE RADIO" : language() === "de" ? " · LIVE-RADIO" : " · RADIO UŽIVO");
-    externalLink.textContent = copy.open;
-    externalLink.href = station.website;
   }
   async function startPlayback() {
     const streamUrl = STATIONS[currentStationIndex].url;
@@ -119,7 +116,6 @@
   stationSelect.addEventListener("change", () => {
     const nextIndex = Number(stationSelect.value);
     if (!Number.isInteger(nextIndex) || !STATIONS[nextIndex]) return;
-    const shouldResume = !audio.paused;
     switchingStation = true;
     audio.pause();
     currentStationIndex = nextIndex;
@@ -127,8 +123,7 @@
     audio.load();
     state = "idle";
     render();
-    if (shouldResume) startPlayback();
-    else switchingStation = false;
+    startPlayback();
   });
   audio.addEventListener("playing", () => { switchingStation = false; state = "live"; render(); });
   audio.addEventListener("waiting", () => {
