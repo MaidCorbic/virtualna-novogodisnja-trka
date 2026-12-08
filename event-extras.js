@@ -61,7 +61,7 @@ function renderLeaderboard(rows) {
   if (!sortedRows.length) {
     const row = document.createElement("tr");
     const cell = document.createElement("td");
-    cell.colSpan = 4;
+    cell.colSpan = 5;
     cell.textContent = labels.empty;
     row.append(cell);
     leaderboardBody.append(row);
@@ -91,21 +91,17 @@ function renderLeaderboard(rows) {
       String(entry.rank_no ?? (index + 1)),
       entry.display_name || "Učesnik",
       new Intl.NumberFormat(document.documentElement.lang || "bs").format(Number(entry.activity_count || 0)),
-      new Intl.NumberFormat(document.documentElement.lang || "bs", { maximumFractionDigits: 2 }).format(Number(entry.total_km || 0))
+      new Intl.NumberFormat(document.documentElement.lang || "bs", { maximumFractionDigits: 2 }).format(Number(entry.total_km || 0)),
+      String(entry.club_name || "").trim()
     ];
     values.forEach((value, cellIndex) => {
       const cell = document.createElement("td");
       const header = document.querySelectorAll(".leaderboard-table thead th")[cellIndex];
       cell.dataset.label = header ? header.textContent.trim() : "";
-      if (cellIndex === 1) {
-        cell.textContent = value;
-        const clubName = String(entry.club_name || "").trim();
-        if (clubName) {
-          const club = document.createElement("strong");
-          club.className = "leaderboard-club-name";
-          club.textContent = clubName;
-          cell.append(document.createElement("br"), club);
-        }
+      if (cellIndex === 4) {
+        cell.className = "leaderboard-club-cell";
+        cell.textContent = value || "—";
+        if (value) cell.classList.add("leaderboard-club-name");
       } else {
         cell.textContent = value;
       }
@@ -142,7 +138,7 @@ function renderLeaderboardLanguage() {
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-pressed", String(active));
   });
-  [labels.rank, labels.code, labels.country, labels.age].forEach((value, index) => {
+  [labels.rank, labels.code, labels.country, labels.age, document.documentElement.lang === "en" ? "Club" : document.documentElement.lang === "de" ? "Verein" : "Klub"].forEach((value, index) => {
     if (headers[index]) headers[index].textContent = value;
   });
   if (leaderboardDescription) leaderboardDescription.textContent = labels.description;
