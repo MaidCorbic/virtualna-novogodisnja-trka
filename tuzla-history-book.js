@@ -57,13 +57,13 @@
         "Oko bunara, posla i trgovine razvijalo se naselje. Soni trg ostao je jedan od najvažnijih simbola veze između Tuzle i soli."
       ],
       fact: { number: "1476", label: "godina modernizacije sonog bunara na današnjem Sonom trgu" },
-      image: "https://tztz.ba/ba/wp-content/uploads/2018/07/Historija-Tuzle-Foto.jpg",
-      alt: "Kolaž historijskih razglednica i pogleda na Tuzlu",
-      caption: "Arhivski prikazi starog gradskog jezgra",
-      photoCredit: "Turistička zajednica grada Tuzla",
-      photoUrl: "https://tztz.ba/ba/historija-tuzle/",
-      sourceLabel: "Grad Tuzla — Grad na zrnu soli",
-      sourceUrl: "https://grad.tuzla.ba/tuzla/grad-na-zrnu-soli/"
+      image: "https://tuzlalive.ba/wp-content/uploads/2024/04/Fontana-na-sonom-trgu-2.jpg",
+      alt: "Fontana u obliku neolitske posude za iskuhavanje soli na Sonom trgu u Tuzli",
+      caption: "Fontana na Sonom trgu, obnovljenom 2004. godine",
+      photoCredit: "MPt / TuzlaLIVE.ba",
+      photoUrl: "https://tuzlalive.ba/radnici-sik-a-uredjuju-fontanu-na-sonom-trgu-foto/",
+      sourceLabel: "TuzlaLIVE — Fontana na Sonom trgu",
+      sourceUrl: "https://tuzlalive.ba/radnici-sik-a-uredjuju-fontanu-na-sonom-trgu-foto/"
     },
     {
       eyebrow: "INDUSTRIJSKO NASLIJEĐE",
@@ -122,13 +122,13 @@
         "Tokom 20. stoljeća promjene tla postale su ozbiljan urbanistički izazov. Sedamdesetih godina slijeganje je bilo posebno izraženo, a grad je izgubio brojne stambene, privredne i kulturne objekte.",
         "Ova složena priča podsjeća da prirodni resurs može biti i blagoslov i odgovornost: razvoj mora čuvati prostor u kojem ljudi žive."
       ],
-      image: "https://tztz.ba/ba/wp-content/uploads/2018/07/Historija-Tuzle-Foto.jpg",
-      alt: "Arhivski kolaž starih urbanih pejzaža Tuzle",
-      caption: "Arhivski pogledi na grad koji se mijenjao",
-      photoCredit: "Turistička zajednica grada Tuzla",
-      photoUrl: "https://tztz.ba/ba/historija-tuzle/",
-      sourceLabel: "Turistička zajednica Tuzle — Historija Tuzle",
-      sourceUrl: "https://tztz.ba/ba/historija-tuzle/"
+      image: "https://untz.ba/wp-content/uploads/2025/04/panorama-sa-juga-nasl-300x195.jpg",
+      alt: "Historijska panoramska razglednica Tuzle snimljene s južne strane početkom 20. stoljeća",
+      caption: "Panorama Tuzle s juga, početak 20. stoljeća",
+      photoCredit: "Arhiv Tuzlanskog kantona / Univerzitet u Tuzli",
+      photoUrl: "https://untz.ba/en/dariah-tuzla/historical-photographs-of-tuzla/",
+      sourceLabel: "Univerzitet u Tuzli — Historijske fotografije Tuzle",
+      sourceUrl: "https://untz.ba/en/dariah-tuzla/historical-photographs-of-tuzla/"
     },
     {
       eyebrow: "NOVA PRIČA SOLI",
@@ -139,13 +139,13 @@
         "Panonika je primjer kako grad može pronaći novo značenje u resursu koji ga je istovremeno oblikovao i stavio pred teške izazove."
       ],
       fact: { number: "2003", label: "otvoreno prvo Panonsko slano jezero" },
-      image: "https://media.brate.com/images/europa/bosnia-i-hercegowina/tuzla/tuzla-2.jpeg",
-      alt: "Panonska slana jezera u Tuzli, snimljena iz zraka",
-      caption: "Panonska jezera — savremeni simbol Tuzle",
-      photoCredit: "Brate",
-      photoUrl: "https://brate.com/europe/bosnia-and-herzegovina/tuzla/",
-      sourceLabel: "Grad Tuzla — Panonska jezera",
-      sourceUrl: "https://grad.tuzla.ba/turizam/panonska-jezera/"
+      image: "https://tztz.ba/ba/wp-content/uploads/2024/07/naslovna.jpg",
+      alt: "Posjetioci se kupaju u slanoj vodi na Panonskim jezerima u Tuzli",
+      caption: "Panonska jezera tokom ljetne sezone",
+      photoCredit: "Foto: Maggi / Turistička zajednica grada Tuzla",
+      photoUrl: "https://tztz.ba/ba/pogledajte-kako-je-na-panonskim-jezerima-u-tuzli/",
+      sourceLabel: "Turistička zajednica Tuzle — Panonska jezera",
+      sourceUrl: "https://tztz.ba/ba/pogledajte-kako-je-na-panonskim-jezerima-u-tuzli/"
     },
     {
       eyebrow: "KULTURA SJEĆANJA",
@@ -286,13 +286,13 @@
         "Posjeti Muzej soli, prošetaj starim gradskim jezgrom, zastani na Sonom trgu i upoznaj kulturne ustanove koje čuvaju umjetnost i dokumente ovog kraja.",
         "Historija grada najljepše se čuva kada je istražujemo pažljivo, dijelimo provjerene priče i poštujemo ljude koji su je živjeli."
       ],
-      image: "https://tztz.ba/ba/wp-content/uploads/2018/07/Historija-Tuzle-Foto.jpg",
-      alt: "Stare razglednice koje prikazuju historijske dijelove Tuzle",
-      caption: "Razglednice kao mali prozori u prošlost",
-      photoCredit: "Turistička zajednica grada Tuzla",
-      photoUrl: "https://tztz.ba/ba/historija-tuzle/",
-      sourceLabel: "Izvori: Grad Tuzla · Turistička zajednica Tuzle · Rudnik soli · Univerzitet u Tuzli",
-      sourceUrl: "https://grad.tuzla.ba/tuzla/grad-na-zrnu-soli/"
+      image: "https://untz.ba/wp-content/uploads/2025/04/Bosna-Bosnia-Tuzla-Postcard-Ansichtskarte-Razglednica-nasl-1-300x200.jpg",
+      alt: "Historijska razglednica Grand Hotela i ulice u Tuzli s početka 20. stoljeća",
+      caption: "Grand Hotel na historijskoj razglednici Tuzle",
+      photoCredit: "Arhiv Tuzlanskog kantona / Univerzitet u Tuzli",
+      photoUrl: "https://untz.ba/en/dariah-tuzla/historical-photographs-of-tuzla/",
+      sourceLabel: "Univerzitet u Tuzli — Historijske fotografije Tuzle",
+      sourceUrl: "https://untz.ba/en/dariah-tuzla/historical-photographs-of-tuzla/"
     }
   ];
 
