@@ -89,7 +89,11 @@
   // navigation when the browser did not preserve the page from its BFCache.
   const navigationType = navigation?.type || "";
   const isHistoryReturn = navigationType === "back_forward";
-  if (!isReload && !isHistoryReturn) return;
+  // A normal reload/new visit must always begin at the page header.
+  // Restoring an old session position on reload can land near the footer and
+  // make the header and the top navigation/categories appear to have vanished.
+  // Keep restoration only for browser back/forward navigation.
+  if (!isHistoryReturn) return;
   const saved = readSavedPosition();
   if (!saved) return;
 
