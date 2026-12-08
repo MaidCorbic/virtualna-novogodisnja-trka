@@ -775,3 +775,153 @@ html[data-palette="dark"] .tuzla-history-book-note{color:#b8c8d4!important}
     text-align:center!important;
   }
 }
+
+
+/* December 2026 refinement: a more tactile book, with folios in the lower-left corner. */
+.tuzla-history-book-stage {
+  padding:clamp(28px,3.6vw,42px) clamp(18px,2.6vw,30px)!important;
+  background:
+    radial-gradient(ellipse at 50% 100%,rgba(69,48,28,.12),transparent 48%),
+    radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.78),transparent 54%),
+    linear-gradient(145deg,#e6e8e4 0%,#d9e0df 48%,#e9e2d5 100%)!important;
+}
+.tuzla-history-book-cover {
+  border-color:rgba(222,190,126,.74)!important;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.38) 0,rgba(255,255,255,.08) 3%,transparent 6%,transparent 100%),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0,rgba(255,255,255,.018) 1px,transparent 1px,transparent 5px),
+    linear-gradient(135deg,#203d51 0%,#10283d 48%,#1b3c52 100%)!important;
+  box-shadow:
+    0 34px 52px rgba(12,28,41,.35),
+    0 7px 0 -2px #b5a07a,
+    0 11px 0 -4px #eee4cf,
+    inset 7px 0 13px rgba(0,0,0,.34),
+    inset 0 1px rgba(255,255,255,.2)!important;
+}
+.tuzla-history-book-cover::after {
+  content:""!important;
+  position:absolute!important;
+  z-index:4!important;
+  top:0!important;
+  bottom:0!important;
+  left:0!important;
+  width:17px!important;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.3),rgba(255,255,255,.09) 45%,rgba(0,0,0,.08))!important;
+  box-shadow:inset -1px 0 rgba(237,212,163,.22),inset 1px 0 rgba(0,0,0,.18)!important;
+  pointer-events:none!important;
+}
+.tuzla-history-book-cover-art {
+  box-shadow:inset -7px 0 12px rgba(8,20,29,.22)!important;
+}
+.tuzla-history-book-cover-art img {
+  filter:sepia(.16) saturate(.82) contrast(1.06)!important;
+  opacity:.94!important;
+}
+.tuzla-history-book-cover-copy {
+  background:
+    radial-gradient(ellipse at 90% 10%,rgba(224,193,133,.12),transparent 42%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0,rgba(255,255,255,.012) 1px,transparent 1px,transparent 4px)!important;
+}
+.tuzla-history-book-pages {
+  overflow:visible!important;
+  border:1px solid rgba(120,99,68,.42)!important;
+  border-bottom-width:5px!important;
+  border-bottom-color:#d0c2a5!important;
+  border-radius:5px 8px 8px 5px!important;
+  background:#d9cdb5!important;
+  box-shadow:
+    0 28px 45px rgba(31,40,43,.28),
+    0 4px 0 rgba(183,164,131,.66),
+    0 8px 0 rgba(245,238,220,.82),
+    inset 0 0 0 5px rgba(255,255,255,.24)!important;
+}
+.tuzla-history-book-pages::before {
+  width:30px!important;
+  background:
+    linear-gradient(90deg,rgba(67,48,29,.22),rgba(255,255,255,.62) 42%,rgba(111,85,48,.2) 53%,rgba(255,255,255,.28) 68%,rgba(67,48,29,.16))!important;
+  box-shadow:0 0 11px rgba(70,52,30,.12)!important;
+}
+.tuzla-history-book-page {
+  background:
+    repeating-linear-gradient(0deg,rgba(115,91,54,.025) 0,rgba(115,91,54,.025) 1px,transparent 1px,transparent 5px),
+    repeating-linear-gradient(90deg,rgba(115,91,54,.012) 0,rgba(115,91,54,.012) 1px,transparent 1px,transparent 7px),
+    radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.9),transparent 64%),
+    linear-gradient(135deg,#fbf5e8 0%,#f0e7d4 100%)!important;
+  box-shadow:
+    inset 0 0 24px rgba(122,94,55,.075),
+    inset 0 1px rgba(255,255,255,.78)!important;
+}
+.tuzla-history-book-page-left {
+  box-shadow:
+    inset -8px 0 14px rgba(100,76,44,.055),
+    inset 0 0 24px rgba(122,94,55,.075),
+    inset 0 1px rgba(255,255,255,.78)!important;
+}
+.tuzla-history-book-page-right {
+  box-shadow:
+    inset 8px 0 14px rgba(100,76,44,.055),
+    inset 0 0 24px rgba(122,94,55,.075),
+    inset 0 1px rgba(255,255,255,.78)!important;
+}
+.tuzla-history-page-number {
+  display:block!important;
+  margin:0 0 17px!important;
+  padding:0 0 9px!important;
+  text-align:left!important;
+}
+.tuzla-history-page-number span:last-child {
+  color:#96764b!important;
+  font-family:Inter,sans-serif!important;
+  font-size:8px!important;
+  font-style:normal!important;
+  font-weight:900!important;
+  letter-spacing:.14em!important;
+}
+.tuzla-history-page-folio {
+  display:block!important;
+  align-self:flex-start!important;
+  min-width:54px!important;
+  margin:12px 0 0!important;
+  padding:7px 0 0!important;
+  border-top:1px solid rgba(153,124,77,.28)!important;
+  color:#8b7657!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:10px!important;
+  font-style:italic!important;
+  font-variant-numeric:tabular-nums!important;
+  letter-spacing:.09em!important;
+  line-height:1.2!important;
+  text-align:left!important;
+}
+.history-book-photo-fallback {
+  display:grid!important;
+  min-height:180px!important;
+  place-items:center!important;
+  padding:18px!important;
+  border:1px solid rgba(153,124,77,.22)!important;
+  background:
+    repeating-linear-gradient(135deg,rgba(115,91,54,.04) 0,rgba(115,91,54,.04) 1px,transparent 1px,transparent 7px),
+    linear-gradient(145deg,#eee4d1,#faf4e7)!important;
+  color:#75664e!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:13px!important;
+  font-style:italic!important;
+  line-height:1.6!important;
+  text-align:center!important;
+}
+@media(max-width:760px) {
+  .tuzla-history-book-cover::after { width:12px!important; }
+  .tuzla-history-book-pages {
+    overflow:hidden!important;
+    border-bottom-width:4px!important;
+    box-shadow:0 18px 30px rgba(31,40,43,.22),0 4px 0 rgba(183,164,131,.58),inset 0 0 0 4px rgba(255,255,255,.22)!important;
+  }
+  .tuzla-history-book-page {
+    background:
+      repeating-linear-gradient(0deg,rgba(115,91,54,.025) 0,rgba(115,91,54,.025) 1px,transparent 1px,transparent 5px),
+      radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.9),transparent 64%),
+      linear-gradient(135deg,#fbf5e8 0%,#f0e7d4 100%)!important;
+  }
+  .tuzla-history-page-folio { margin-top:12px!important; }
+}
