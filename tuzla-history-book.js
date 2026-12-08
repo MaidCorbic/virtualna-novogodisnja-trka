@@ -30,11 +30,11 @@
         "Ime Tuzla vezuje se za tursku riječ tuz — so. Tako je so postala mnogo više od robe: postala je dio imena, privrede i identiteta grada."
       ],
       quote: "Grad je svoje ime ponio iz onoga što je čuvao ispod zemlje.",
-      image: "https://i0.wp.com/bosnianhistory.com/wp-content/uploads/2019/04/tuzlacitycenter.png?fit=1200%2C766&ssl=1",
-      alt: "Historijska razglednica starog centra Tuzle",
-      caption: "Stari centar Tuzle na historijskoj razglednici",
-      photoCredit: "Bosnian History",
-      photoUrl: "https://bosnianhistory.com/2019/04/03/tuzla-bosnias-salt-of-the-earth/",
+      image: "https://untz.ba/wp-content/uploads/2025/04/ALBUM-STARIH-GRADJANA-TUZLE-drustveni-zivot-i-razonoda-gradjana-pocetkom-XX-vijeka_002-nasl.jpg",
+      alt: "Historijska fotografija Sonog trga u Tuzli s početka 20. stoljeća",
+      caption: "Soni trg u Tuzli početkom 20. stoljeća",
+      photoCredit: "Arhiva Tuzlanskog kantona / Univerzitet u Tuzli",
+      photoUrl: "https://untz.ba/en/dariah-tuzla/historical-photographs-of-tuzla/",
       sourceLabel: "Univerzitet u Tuzli — monografija",
       sourceUrl: "https://untz.ba/wp-content/uploads/2021/02/Monografija_Univerziteta_u_Tuzli_eng.pdf#page=19"
     },
@@ -64,11 +64,11 @@
         "Stara solana Kreka danas čuva dio tog industrijskog naslijeđa kroz muzejski prostor i priču o radu koji je oblikovao grad."
       ],
       fact: { number: "1885", label: "početak industrijske proizvodnje soli u Tuzli" },
-      image: "https://www.erih.de/fileadmin/Mediendatenbank/Photos/2_I_WANT_TO_GO_THERE/Standorte/T/Tuzla_Stara-Solana.jpg",
-      alt: "Zgrada stare solane u Tuzli s visokim industrijskim dimnjakom",
-      caption: "Stara solana — industrijsko naslijeđe Tuzle",
-      photoCredit: "European Route of Industrial Heritage",
-      photoUrl: "https://www.erih.de/da-will-ich-hin/museum-solana",
+      image: "https://cdn.radiosrebrenik.ba/Foto_1.jpg",
+      alt: "Crno-bijela historijska fotografija solane u Kreki s kraja 19. stoljeća",
+      caption: "Solana u Kreki krajem 19. stoljeća",
+      photoCredit: "Radio Srebrenik",
+      photoUrl: "https://www.radiosrebrenik.ba/nacionalni-spomenici-tuzlanskog-kantona-1/",
       sourceLabel: "Rudnik soli Tuzla — historijat",
       sourceUrl: "https://rudniksoli.ba/historijat"
     },
@@ -162,11 +162,11 @@
         "Kada upoznamo prošlost, bolje razumijemo zbog čega je Tuzla grad na zrnu soli — i zašto je njena priča vrijedna čuvanja."
       ],
       quote: "Tuzla se mijenja, ali pamti šta je izgradilo.",
-      image: "https://gte-gcms.images.tshiftcdn.com/AI0DIWHkBQZyx6oBkSd3hz/resize%3Dwidth%3A2048%2Cfit%3Amax/YQrs9pCTPuR7DJJ1YicQ",
-      alt: "Panoramski pogled na Tuzlu s gradskim krovovima i okolnim brdima",
-      caption: "Panorama današnje Tuzle",
-      photoCredit: "Guide to Europe",
-      photoUrl: "https://guidetoeurope.eu/bosnia-herzegovina/destinations",
+      image: "https://drivemagazine.sk/site/assets/files/221375/tuzla.jpg",
+      alt: "Zračni pogled na Panonska jezera i gradsko jezgro Tuzle",
+      caption: "Panonika i gradsko jezgro iz zraka",
+      photoCredit: "Drive Magazine",
+      photoUrl: "https://drivemagazine.sk/check-in/wizz-air-bratislava-co-vidiet-tuzla-kisinov-ohrid-pristina/",
       sourceLabel: "Turistička zajednica grada Tuzla — historija i znamenitosti",
       sourceUrl: "https://tztz.ba/ba/historija-tuzle/"
     },
@@ -416,7 +416,7 @@
 
   window.addEventListener("race-language-change", () => {
     if (isOpen) render();
-    coverButton.textContent = tx("Otvori knjigu");
+    coverButton.innerHTML = escapeHtml(tx("Otvori knjigu")) + ' <span aria-hidden="true">↗</span>';
   });
 
   render();
