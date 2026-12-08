@@ -3196,3 +3196,48 @@ html body #glavni-sadrzaj #pocetak .location-tag .location-dot::after {
     animation: none !important;
   }
 }
+
+
+/* Center the volunteer and ambassador introduction copy; keep rule ranges on one line. */
+html body #glavni-sadrzaj #volonteri .community-volunteer-copy {
+  text-align: center !important;
+}
+html body #glavni-sadrzaj #volonteri .community-volunteer-copy > :is(.section-kicker, h2, p),
+html body #glavni-sadrzaj #volonteri .community-volunteer-copy .volunteer-process-kicker,
+html body #glavni-sadrzaj #volonteri .community-volunteer-copy .volunteer-process > p {
+  text-align: center !important;
+}
+html body #glavni-sadrzaj #volonteri .volunteer-contributions {
+  justify-content: center !important;
+  justify-items: center !important;
+  text-align: center !important;
+  padding-inline: 0 !important;
+}
+html body #glavni-sadrzaj #volonteri .volunteer-contributions li {
+  text-align: center !important;
+}
+html body #glavni-sadrzaj #volonteri .volunteer-process {
+  text-align: center !important;
+}
+html body #glavni-sadrzaj #volonteri .volunteer-process-list {
+  text-align: center !important;
+}
+html body #glavni-sadrzaj #volonteri .volunteer-process-list li > div {
+  text-align: center !important;
+}
+html body #glavni-sadrzaj #pravila .rules-group-heading > span {
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+  width: max-content !important;
+  min-width: 66px !important;
+  padding-inline: 8px !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
+}
+@media (max-width: 760px) {
+  html body #glavni-sadrzaj #pravila .rules-group-heading > span {
+    min-width: 56px !important;
+    padding-inline: 7px !important;
+  }
+}
