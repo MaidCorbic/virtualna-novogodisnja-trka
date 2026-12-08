@@ -17,24 +17,55 @@ try {
     const page = await context.newPage();
     await page.addInitScript(() => {
       window.__spokenPostcardMessages = [];
-      const testVoice = { name: "Test BHS voice", lang: "bs-BA" };
+      window.__bellStarts = 0;
+      const voices = [
+        { name: "Male BHS voice", lang: "bs-BA", gender: "male" },
+        { name: "Female BHS voice", lang: "bs-BA", gender: "female" }
+      ];
       Object.defineProperty(window, "speechSynthesis", {
         configurable: true,
         value: {
-          getVoices: () => [testVoice],
+          getVoices: () => voices,
           cancel: () => {},
           speak: utterance => window.__spokenPostcardMessages.push({
             text: utterance.text,
             lang: utterance.lang,
             pitch: utterance.pitch,
             rate: utterance.rate,
-            voice: utterance.voice && utterance.voice.lang
+            voice: utterance.voice && utterance.voice.name
           })
         }
       });
       window.SpeechSynthesisUtterance = class {
-        constructor(text) { this.text = text; }
+        constructor(text) { this.text = text; this.listeners = {}; }
+        addEventListener(name, callback) { this.listeners[name] = callback; }
       };
+      class MockAudioContext {
+        constructor() {
+          this.currentTime = 0;
+          this.state = "running";
+          this.destination = {};
+          this.created = true;
+        }
+        createGain() {
+          return {
+            gain: {
+              value: 1, setValueAtTime() {}, exponentialRampToValueAtTime() {},
+              cancelScheduledValues() {}, setTargetAtTime() {}
+            },
+            connect() {}
+          };
+        }
+        createOscillator() {
+          return {
+            type: "sine", frequency: { setValueAtTime() {} },
+            connect() {}, start: () => { window.__bellStarts += 1; }, stop() {}
+          };
+        }
+        resume() { return Promise.resolve(); }
+        close() { return Promise.resolve(); }
+      }
+      window.AudioContext = MockAudioContext;
     });
     page.on("pageerror", error => failures.push(`postcards-${width}: ${error.message}`));
     const response = await page.goto(new URL("index.html", base).toString(), {
@@ -99,9 +130,10 @@ try {
         const spoken = await page.evaluate(() => window.__spokenPostcardMessages.at(-1));
         assert.equal(spoken.text, expectedMessage, `postcards-${width}: tapping ${await card.getAttribute("data-postcard-year")} speaks its B/H/S message`);
         assert.equal(spoken.lang, "bs-BA", `postcards-${width}: speech requests Bosnian voice`);
-        assert.equal(spoken.voice, "bs-BA", `postcards-${width}: installed B/H/S voice is selected`);
-        assert.equal(spoken.pitch, 0.78, `postcards-${width}: Santa voice uses lower pitch`);
-        assert.equal(spoken.rate, 0.9, `postcards-${width}: Santa voice uses slower pace`);
+        assert.equal(spoken.voice, "Female BHS voice", `postcards-${width}: female B/H/S voice is preferred`);
+        assert.equal(spoken.pitch, 1, `postcards-${width}: narration uses natural pitch`);
+        assert.equal(spoken.rate, 1, `postcards-${width}: narration uses normal conversational pace`);
+        assert.ok(await page.evaluate(() => window.__bellStarts > 0), `postcards-${width}: New Year bell ambience starts with narration`);
       }
       assert.equal(await page.evaluate(() => window.__spokenPostcardMessages.length), 10,
         `postcards-${width}: all ten postcards can be spoken`);
