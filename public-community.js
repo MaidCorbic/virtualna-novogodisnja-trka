@@ -60,20 +60,5 @@ async function loadEventCalendar(){
  const byDate=new Map((data||[]).map(item=>[item.challenge_date,item]));host.replaceChildren();const start=new Date("2026-12-15T12:00:00"),end=new Date("2027-01-15T12:00:00");
  for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){const key=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-"),item=byDate.get(key),cell=el("article","event-calendar-day"+(item?" has-challenge":""));cell.append(el("time","",dateLabel(key)),el("strong","",String(d.getDate())));if(item)cell.append(el("span","",item.title),el("small","",item.description));else cell.append(el("small","calendar-rest","Dan za vlastiti ritam"));host.append(cell);}
 }
-function csvCell(value){return '"'+String(value??"").replace(/"/g,'""')+'"';}
-async function loadFinalReport(){
- const section=$("#final-event-report");if(!section)return;section.hidden=true;
- const localParts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Sarajevo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
- const today=Object.fromEntries(localParts.map(part=>[part.type,part.value]));
- const localDay=`${today.year}-${today.month}-${today.day}`;
- // The report becomes relevant only after the announced event period ends.
- if(localDay<="2027-01-15")return;
- const status=$("#final-report-status"),button=$("#download-final-report");
- try{const {data,error}=await raceSupabase.rpc("get_public_event_report");if(error)throw error;const report=data||{};if(report.available!==true){section.hidden=true;if(status)status.textContent="Završni izvještaj bit će dostupan nakon "+(report.available_from||"završetka događaja")+".";return;}section.hidden=false;const summary=[["Pokazatelj","Vrijednost"],["Odobreni učesnici",report.participants],["Aktivni učesnici",report.active_participants],["Države",report.countries],["Odobrene aktivnosti",report.activities],["Odobreni kilometri",report.approved_km],["Potvrđeni finisheri",report.finishers]];
- $("#final-report-summary")?.replaceChildren(...summary.slice(1).map(([label,value])=>{const row=el("div","final-report-metric");row.append(el("span","",label),el("strong","",value??"—"));return row;}));
- if(button)button.onclick=()=>{const rows=[...summary,...(report.by_activity||[]).map(x=>["Aktivnost: "+x.activity_type,String(x.activities)+" aktivnosti / "+x.kilometres+" km"]),...(report.by_day||[]).map(x=>["Datum: "+x.date,String(x.activities)+" aktivnosti / "+x.kilometres+" km"])],blob=new Blob(["\ufeff"+rows.map(row=>row.map(csvCell).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="zavrsni-izvjestaj-virtualna-trka-tuzla-2026-2027.csv";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
- if(status)status.textContent="Završni zbirni izvještaj je generisan iz odobrenih podataka.";
- }catch(error){if(status)status.textContent="Završni izvještaj trenutno nije dostupan.";console.warn("Final event report unavailable",error);}
-}
-async function loadAll(){const results=await Promise.allSettled([loadCountryMap(),loadFinisherWall(),loadEventCalendar(),loadFinalReport()]);results.forEach(r=>{if(r.status==="rejected")console.warn("Javna funkcija zajednice nije dostupna.",r.reason);});}
+async function loadAll(){const results=await Promise.allSettled([loadCountryMap(),loadFinisherWall(),loadEventCalendar()]);results.forEach(r=>{if(r.status==="rejected")console.warn("Javna funkcija zajednice nije dostupna.",r.reason);});}
 loadAll();window.addEventListener("race-language-change",loadAll);
