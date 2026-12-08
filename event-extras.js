@@ -67,15 +67,29 @@ function renderLeaderboard(rows) {
     leaderboardBody.append(row);
     return;
   }
+  // Allocate hues in canonical participant-name order, not ranking order.
+  // This keeps each visible participant's colour distinct and stable when the
+  // leaderboard is switched between kilometres and activity count.
+  const participantLabels = [...new Set(sortedRows.map(entry => String(entry.display_name || "Učesnik")))]
+    .sort((a, b) => a.localeCompare(b, document.documentElement.lang || "bs"));
+  const participantHues = new Map();
+  const usedHues = new Set();
+  participantLabels.forEach(label => {
+    let colorHash = 2166136261;
+    for (let charIndex = 0; charIndex < label.length; charIndex += 1) {
+      colorHash ^= label.charCodeAt(charIndex);
+      colorHash = Math.imul(colorHash, 16777619);
+    }
+    let hue = (colorHash >>> 0) % 360;
+    while (usedHues.has(hue)) hue = (hue + 1) % 360;
+    usedHues.add(hue);
+    participantHues.set(label, hue);
+  });
+
   sortedRows.forEach((entry, index) => {
     const row = document.createElement("tr");
     const participantLabel = String(entry.display_name || "Učesnik");
-    let colorHash = 2166136261;
-    for (let charIndex = 0; charIndex < participantLabel.length; charIndex += 1) {
-      colorHash ^= participantLabel.charCodeAt(charIndex);
-      colorHash = Math.imul(colorHash, 16777619);
-    }
-    const participantHue = (colorHash >>> 0) % 360;
+    const participantHue = participantHues.get(participantLabel) ?? 210;
     row.classList.add("leaderboard-participant-row");
     row.style.setProperty("--participant-hue", String(participantHue));
     const values = [
