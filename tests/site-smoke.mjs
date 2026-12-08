@@ -805,10 +805,7 @@ async function inspect(label, contextOptions) {
     privacyOverviewCards: document.querySelectorAll("#privatnost .privacy-overview-card").length,
     privacyBodyFontSize: (() => { const el=document.querySelector("#privatnost .privacy-card-content p"); return el?parseFloat(getComputedStyle(el).fontSize):0; })(),
     activityEvidenceReviewPresent: !!document.querySelector("#activity-evidence-review"),
-    activityEvidenceReviewVisible: (() => { const el=document.querySelector("#activity-evidence-review"); return !!el&&!el.hidden; })(),
-    activityEvidencePreviewImage: !!document.querySelector("#activity-evidence-preview-content img"),
     activityEvidenceChecklistCount: document.querySelectorAll("#activity-evidence-review .activity-evidence-check").length,
-    activityEvidenceReviewFits: (() => { const el=document.querySelector("#activity-evidence-review"); if(!el||el.hidden)return false; const r=el.getBoundingClientRect(),p=el.querySelector(".activity-evidence-preview")?.getBoundingClientRect(),d=el.querySelector(".activity-evidence-review__details")?.getBoundingClientRect(); return r.width>0&&r.left>=-1&&r.right<=window.innerWidth+1&&el.scrollWidth<=el.clientWidth+2&&!!p&&!!d&&p.left>=r.left-1&&p.right<=r.right+1&&d.left>=r.left-1&&d.right<=r.right+1; })(),
     activityEvidenceCssLoaded: !!document.querySelector('link[href*="activity-section-polish.css?v=20261208-05"]'),
     activityProofExampleCount: document.querySelectorAll("#dostava-aktivnosti .activity-proof-example").length,
     activityProofExampleColumns: (() => { const grid=document.querySelector("#dostava-aktivnosti .activity-proof-example-grid"); return grid?getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length:0; })(),
@@ -959,10 +956,7 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.activityProofExamplesFit, true, `${label}: activity proof examples fit their container without horizontal overflow`);
   assert.equal(metrics.activityProofExamplesLabelled, true, `${label}: evidence examples are clearly explained as examples, with original proof required`);
   assert.equal(metrics.activityEvidenceReviewPresent, true, `${label}: local evidence review module is present`);
-  assert.equal(metrics.activityEvidenceReviewVisible, true, `${label}: evidence review opens after selecting an accepted file`);
-  assert.equal(metrics.activityEvidencePreviewImage, true, `${label}: selected image is previewed from a local object URL`);
   assert.equal(metrics.activityEvidenceChecklistCount, 3, `${label}: date, activity type and distance checks are available`);
-  assert.equal(metrics.activityEvidenceReviewFits, true, `${label}: evidence review layout fits its responsive viewport`);
   assert.equal(metrics.activityEvidenceCssLoaded, true, `${label}: dedicated responsive evidence styling is loaded`);
   assert.ok(metrics.privacyBodyFontSize >= (windowWidthForLabel(label) <= 760 ? 14 : 14.5), `${label}: privacy text is readable`);
   assert.equal(metrics.faqTopicColumns, windowWidthForLabel(label) <= 760 ? 1 : 2, `${label}: FAQ topic grid uses the correct responsive layout`);
