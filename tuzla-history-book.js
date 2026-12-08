@@ -26,17 +26,17 @@
       title: "Ime koje čuva trag",
       paragraphs: [
         "Historija Tuzle ne počinje jednom građevinom, već prirodnim bogatstvom koje je privlačilo ljude: slanom vodom i naslagama kamene soli.",
-        "U djelu De administrando imperio, nastalom u 10. stoljeću, spominje se naselje Salines. Univerzitetska monografija Tuzle taj zapis navodi kao jedan od najranijih pisanih tragova o ovom prostoru.",
+        "Grad se kroz historiju pojavljivao pod različitim imenima: Castron de Salenes, Salenes, Ad Salinas, Soli, Memlehatejn, Memleha-i Zir i Tuz. Ti nazivi, u jezicima svojih vremena, čuvaju trag veze Tuzle sa solju.",
         "Ime Tuzla vezuje se za tursku riječ tuz — so. Tako je so postala mnogo više od robe: postala je dio imena, privrede i identiteta grada."
       ],
       quote: "Grad je svoje ime ponio iz onoga što je čuvao ispod zemlje.",
-      image: "https://untz.ba/wp-content/uploads/2025/04/ALBUM-STARIH-GRADJANA-TUZLE-drustveni-zivot-i-razonoda-gradjana-pocetkom-XX-vijeka_002-nasl.jpg",
+      image: "https://untz.ba/wp-content/uploads/2025/04/ALBUM-STARIH-GRADJANA-TUZLE-drustveni-zivot-i-razonoda-gradjana-pocetkom-XX-vijeka_002-nasl-300x240.jpg",
       alt: "Historijska fotografija Sonog trga u Tuzli s početka 20. stoljeća",
       caption: "Soni trg u Tuzli početkom 20. stoljeća",
       photoCredit: "Arhiva Tuzlanskog kantona / Univerzitet u Tuzli",
       photoUrl: "https://untz.ba/en/dariah-tuzla/historical-photographs-of-tuzla/",
-      sourceLabel: "Univerzitet u Tuzli — monografija",
-      sourceUrl: "https://untz.ba/wp-content/uploads/2021/02/Monografija_Univerziteta_u_Tuzli_eng.pdf#page=19"
+      sourceLabel: "Grad Tuzla — Historija Tuzle",
+      sourceUrl: "https://grad.tuzla.ba/tuzla/historija-tuzle/"
     },
     {
       eyebrow: "OSMANSKI PERIOD",
