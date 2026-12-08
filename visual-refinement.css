@@ -2101,3 +2101,49 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option.is-active
 html body #glavni-sadrzaj #rezultati #poredak .leaderboard-sort-option:hover {
   filter: brightness(.96) !important;
 }
+
+
+/* Hide the temporary leaderboard status chip while preserving its live data hook. */
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-state {
+  display: none !important;
+}
+
+/* Refine the issue-report introduction on desktop and mobile. */
+html body #glavni-sadrzaj #prijavi-problem .issue-report-copy > p {
+  max-width: 52ch !important;
+  margin: 0 !important;
+  color: #4f687d !important;
+  font-size: clamp(14px, 1.08vw, 16px) !important;
+  font-weight: 550 !important;
+  line-height: 1.85 !important;
+  letter-spacing: .005em !important;
+  text-wrap: pretty !important;
+}
+@media (max-width: 980px) {
+  html body #glavni-sadrzaj #prijavi-problem .issue-report-copy > p {
+    max-width: 62ch !important;
+    font-size: 15px !important;
+    line-height: 1.8 !important;
+  }
+}
+@media (max-width: 600px) {
+  html body #glavni-sadrzaj #prijavi-problem .issue-report-copy > p {
+    max-width: none !important;
+    font-size: 14px !important;
+    line-height: 1.8 !important;
+    letter-spacing: 0 !important;
+  }
+}
+
+/* Give the volunteer form heading a distinct accent color. */
+html body #glavni-sadrzaj #volonteri .volunteer-form-heading h3 {
+  color: #9b526e !important;
+  -webkit-text-fill-color: #9b526e !important;
+}
+
+/* Improve readability of the two award descriptions on every viewport. */
+html body #glavni-sadrzaj #zid-finishera .finisher-award-copy > p {
+  font-size: clamp(14px, 1.05vw, 16px) !important;
+  line-height: 1.75 !important;
+  text-wrap: pretty !important;
+}
