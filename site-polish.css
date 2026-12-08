@@ -3241,3 +3241,47 @@ html body #glavni-sadrzaj #pravila .rules-group-heading > span {
     padding-inline: 7px !important;
   }
 }
+
+
+/* FAQ title accent, slightly larger copy for evidence and recognition topics,
+   and a tighter support-form layout without the three supporting callouts. */
+html body #glavni-sadrzaj #pitanja .faq-heading h2 {
+  color: #7656a2 !important;
+  -webkit-text-fill-color: #7656a2 !important;
+}
+html body #glavni-sadrzaj #pitanja .faq-topic[aria-labelledby="faq-topic-proof"] .faq-topic-header p,
+html body #glavni-sadrzaj #pitanja .faq-topic[aria-labelledby="faq-topic-finish"] .faq-topic-header p {
+  font-size: 12px !important;
+}
+html body #glavni-sadrzaj #pitanja .faq-topic[aria-labelledby="faq-topic-proof"] .faq-item > summary,
+html body #glavni-sadrzaj #pitanja .faq-topic[aria-labelledby="faq-topic-finish"] .faq-item > summary {
+  font-size: 13px !important;
+}
+html body #glavni-sadrzaj #pitanja .faq-topic[aria-labelledby="faq-topic-proof"] .faq-item > p,
+html body #glavni-sadrzaj #pitanja .faq-topic[aria-labelledby="faq-topic-finish"] .faq-item > p {
+  font-size: 13px !important;
+  line-height: 1.75 !important;
+}
+/* The activity form is not open yet: emphasize its explanatory line. */
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-submit-closed > span {
+  font-weight: 750 !important;
+}
+/* Remove the three issue-report callouts and use the freed space to bring
+   the form closer to the explanatory copy on every viewport. */
+html body #glavni-sadrzaj #prijavi-problem .issue-report-points {
+  display: none !important;
+}
+html body #glavni-sadrzaj #prijavi-problem.issue-report-section {
+  grid-template-columns: minmax(220px, .62fr) minmax(0, 1.38fr) !important;
+  gap: clamp(18px, 2.4vw, 30px) !important;
+}
+html body #glavni-sadrzaj #prijavi-problem .issue-report-card {
+  align-self: center !important;
+  margin-top: 0 !important;
+}
+@media (max-width: 980px) {
+  html body #glavni-sadrzaj #prijavi-problem.issue-report-section {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 20px !important;
+  }
+}
