@@ -7,9 +7,9 @@
   if (!paragraph || !output) return;
 
   const copy = {
-    bs: "Trči, hodaj ili plivaj. Ostvari 4 km, bilo gdje u svijetu. Svaki kilometar je korak bliže tvom cilju.",
-    en: "Run, walk or swim. Complete 4 km, anywhere in the world. Every kilometre brings you closer to your goal.",
-    de: "Laufe, gehe oder schwimme. Schaffe 4 km, egal wo auf der Welt. Jeder Kilometer bringt dich deinem Ziel näher."
+    bs: "Iz Tuzle kreće poziv na novogodišnji izazov koji povezuje ljude širom svijeta. Odaberi aktivnost koja ti najviše odgovara, ostvari najmanje 4 km i svaki kilometar pretvori u korak prema svom cilju.",
+    en: "A New Year challenge starts in Tuzla, bringing people together from around the world. Choose the activity that suits you best, complete at least 4 km and turn every kilometre into a step towards your goal.",
+    de: "Von Tuzla aus startet eine Neujahrsherausforderung, die Menschen weltweit verbindet. Wähle die Aktivität, die am besten zu dir passt, absolviere mindestens 4 km und mach jeden Kilometer zu einem Schritt auf dein Ziel hin."
   };
 
   function render() {
