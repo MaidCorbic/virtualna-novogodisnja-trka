@@ -171,6 +171,103 @@
       sourceLabel: "Turistička zajednica grada Tuzla — historija i znamenitosti",
       sourceUrl: "https://tztz.ba/ba/historija-tuzle/"
     },
+
+    {
+      eyebrow: "STARA ČARŠIJA",
+      title: "Ulica, pijaca i gradska svakodnevica",
+      paragraphs: [
+        "Stare razglednice čaršije bilježe prostor u kojem su se ukrštali trgovina, susreti i svakodnevne gradske obaveze.",
+        "Univerzitet u Tuzli ovu fotografiju opisuje kao staru tuzlansku čaršiju na mjestu gdje se Turalibegova ulica susreće s Trgom Kapija.",
+        "Sačuvani prizor vrijedan je zato što pokazuje grad iz perspektive njegovih stanovnika — kroz ulice kojima se prolazilo, radnje koje su se otvarale i ljude koji su činili čaršiju."
+      ],
+      image: "https://untz.ba/wp-content/uploads/2025/04/carsija-nasl-300x192.jpg",
+      alt: "Historijska razglednica stare čaršije u Tuzli s prolaznicima i gradskim kućama",
+      caption: "Stara čaršija na spoju Turalibegove ulice i Trga Kapija",
+      photoCredit: "Arhiv Tuzlanskog kantona / Univerzitet u Tuzli",
+      photoUrl: "https://untz.ba/en/dariah-tuzla/historical-photographs-of-tuzla/",
+      sourceLabel: "Univerzitet u Tuzli — Historijske fotografije Tuzle",
+      sourceUrl: "https://untz.ba/en/dariah-tuzla/historical-photographs-of-tuzla/"
+    },
+    {
+      eyebrow: "GRADSKI TRGOVI",
+      title: "Apelov trg: pijaca 1901. godine",
+      paragraphs: [
+        "Jedna razglednica iz 1901. godine prikazuje petkovnu pijacu na Apelovom trgu, prostoru koji danas poznajemo kao Trg slobode.",
+        "Na fotografiji se vidi otvoreni trg, gradske fasade i okupljanje ljudi. Takvi prizori podsjećaju da trgovi nisu samo arhitektonske cjeline nego i mjesta razmjene, susreta i javnog života.",
+        "Današnji izgled trga znatno je drugačiji, ali njegova uloga gradskog okupljališta ostaje važan dio identiteta Tuzle."
+      ],
+      image: "https://untz.ba/wp-content/uploads/2025/04/Apelov-plaz-nasl-300x193.jpg",
+      alt: "Historijska razglednica petkovne pijace na Apelovom trgu u Tuzli",
+      caption: "Petkovna pijaca na Apelovom trgu, 1901. godina",
+      photoCredit: "Arhiva Tuzlanskog kantona / Univerzitet u Tuzli",
+      photoUrl: "https://untz.ba/en/dariah-tuzla/historical-photographs-of-tuzla/",
+      sourceLabel: "Univerzitet u Tuzli — Historijske fotografije Tuzle",
+      sourceUrl: "https://untz.ba/en/dariah-tuzla/historical-photographs-of-tuzla/"
+    },
+    {
+      eyebrow: "ULICE I ARHITEKTURA",
+      title: "Binertova ulica, današnja Turalibegova",
+      paragraphs: [
+        "Na razglednici iz ranog 20. stoljeća prikazana je Binertova ulica, današnja Turalibegova ulica. Univerzitet u Tuzli bilježi oba naziva uz historijsku fotografiju.",
+        "Nizovi kuća, spratne fasade i nizovi izloga pokazuju kako je izgledala jedna od gradskih ulica u periodu kada se Tuzla ubrzano mijenjala.",
+        "Promjene naziva i izgleda ulica dio su gradske historije: u njima se mogu pratiti različite uprave, stilovi gradnje i način na koji se javni prostor prilagođavao novom vremenu."
+      ],
+      image: "https://untz.ba/wp-content/uploads/2025/04/binartova-ulica_32767511491_o-nasl-300x193.jpg",
+      alt: "Sepija razglednica Binertove ulice, danas Turalibegove ulice, u Tuzli",
+      caption: "Binertova ulica, danas Turalibegova, početkom 20. stoljeća",
+      photoCredit: "FuturistBiH / Univerzitet u Tuzli",
+      photoUrl: "https://untz.ba/en/dariah-tuzla/historical-photographs-of-tuzla/",
+      sourceLabel: "Univerzitet u Tuzli — Historijske fotografije Tuzle",
+      sourceUrl: "https://untz.ba/en/dariah-tuzla/historical-photographs-of-tuzla/"
+    },
+    {
+      eyebrow: "DOLAZAK U GRAD",
+      title: "Željeznička stanica: prvi pogled na Tuzlu",
+      paragraphs: [
+        "Razglednica željezničke stanice čuva jedan od prizora kroz koje su putnici upoznavali Tuzlu početkom 20. stoljeća.",
+        "Univerzitet u Tuzli navodi da su upravo na ovu stanicu vozom dolazile i prve žene liječnice koje su u gradu započinjale svoj profesionalni i društveni život.",
+        "Stanica je zato više od saobraćajne građevine na staroj fotografiji: ona je podsjetnik na putovanja, dolaske i veze Tuzle s drugim sredinama."
+      ],
+      image: "https://untz.ba/wp-content/uploads/2025/04/zeljeznicka-stanica-nasl-300x196.jpg",
+      alt: "Historijska razglednica željezničke stanice u Tuzli s početka 20. stoljeća",
+      caption: "Tuzlanska željeznička stanica na historijskoj razglednici",
+      photoCredit: "Arhiv Tuzlanskog kantona / Univerzitet u Tuzli",
+      photoUrl: "https://untz.ba/en/dariah-tuzla/historical-photographs-of-tuzla/",
+      sourceLabel: "Univerzitet u Tuzli — Historijske fotografije Tuzle",
+      sourceUrl: "https://untz.ba/en/dariah-tuzla/historical-photographs-of-tuzla/"
+    },
+    {
+      eyebrow: "TUZLA DANAS",
+      title: "Trg slobode: otvoreni salon grada",
+      paragraphs: [
+        "Trg slobode je najveći gradski trg u Bosni i Hercegovini. Njegov današnji izgled povezuje prostranu pješačku površinu, fontanu i obnovljenu baroknu zgradu.",
+        "Turistička zajednica Tuzle navodi da je barokna građevina vjerna replika objekta podignutog 1900. godine, dok fontanu krase ornamenti inspirisani srednjovjekovnim stećcima.",
+        "Trg je uređen za susrete i različite manifestacije. Danju je gradska pozornica, a uvečer se njegov prostor preobražava svjetlom fontane i okolnih ulica."
+      ],
+      image: "https://tztz.ba/ba/wp-content/uploads/2018/07/trg-slobode.jpg",
+      alt: "Fontana na Trgu slobode u Tuzli osvijetljena u večernjim satima",
+      caption: "Večernji prizor fontane na Trgu slobode",
+      photoCredit: "Turistička zajednica grada Tuzla",
+      photoUrl: "https://tztz.ba/ba/ljeto-u-tuzli-lokacije-koje-svaki-turista-treba-posjetiti/",
+      sourceLabel: "Turistička zajednica Tuzle — Trg slobode",
+      sourceUrl: "https://tztz.ba/ba/ljeto-u-tuzli-lokacije-koje-svaki-turista-treba-posjetiti/"
+    },
+    {
+      eyebrow: "ZELENO LICE GRADA",
+      title: "Slana Banja: park, sjećanje i predah",
+      paragraphs: [
+        "Slana Banja je jedno od prepoznatljivih zelenih područja Tuzle. Parkovske staze, drveće i vidikovci pružaju mirniji ritam nedaleko od gradskog središta.",
+        "Prema Turističkoj zajednici grada Tuzle, memorijalni kompleks obuhvata više spomen-obilježja, aleju dugu oko 250 metara i niz staza koje vode kroz prostor sjećanja.",
+        "U blizini se nastavlja šetnja prema Centralnom gradskom parku i spomeniku Tvrtku I Kotromaniću. Ovaj dio grada povezuje odmor u prirodi s pažljivim odnosom prema historiji."
+      ],
+      image: "https://tztz.ba/ba/wp-content/uploads/2018/07/suncano-proljece-vremenska-prognoza-tuzla-slana-banja.jpg",
+      alt: "Zelena šetnica kroz park Slana Banja u Tuzli obasjana proljetnim suncem",
+      caption: "Šetnica i zelenilo kompleksa Slana Banja",
+      photoCredit: "Turistička zajednica grada Tuzla",
+      photoUrl: "https://tztz.ba/ba/ljeto-u-tuzli-lokacije-koje-svaki-turista-treba-posjetiti/",
+      sourceLabel: "Turistička zajednica Tuzle — Slana Banja i Gradski park",
+      sourceUrl: "https://tztz.ba/ba/ljeto-u-tuzli-lokacije-koje-svaki-turista-treba-posjetiti/"
+    },
     {
       eyebrow: "KRAJ LISTANJA · POČETAK ISTRAŽIVANJA",
       title: "Nastavi upoznavati Tuzlu",
@@ -204,7 +301,7 @@
     const source = item.sourceUrl
       ? '<p class="tuzla-history-page-source">' + escapeHtml(tx("Izvor teksta")) + ': <a href="' + escapeHtml(item.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(tx(item.sourceLabel)) + "</a></p>"
       : "";
-    return '<div class="tuzla-history-page-content"><div class="tuzla-history-page-number"><span>' + escapeHtml(tx(item.eyebrow)) + '</span><span>' + pageLabel + "</span></div><h3>" + escapeHtml(tx(item.title)) + "</h3>" + paragraphs + quote + fact + image + source + "</div>";
+    return '<div class="tuzla-history-page-content"><div class="tuzla-history-page-number"><span>' + escapeHtml(tx(item.eyebrow)) + '</span></div><h3>' + escapeHtml(tx(item.title)) + '</h3>' + paragraphs + quote + fact + image + source + '<span class="tuzla-history-page-folio" aria-label="' + escapeHtml(tx("Stranica")) + ' ' + String(pageIndex + 1) + ' ' + escapeHtml(tx("od")) + ' ' + String(pageData.length) + '">' + String(pageIndex + 1).padStart(2, "0") + ' / ' + String(pageData.length).padStart(2, "0") + '</span></div>';
   };
 
   const isMobile = () => window.matchMedia("(max-width: 760px)").matches;
@@ -293,6 +390,34 @@
     leftPage.hidden = mobile || leftIndex < 0 || leftIndex >= pageData.length;
     rightPage.hidden = rightIndex < 0 || rightIndex >= pageData.length;
     pages.classList.toggle("is-single-page", mobile);
+
+    const fallbackImage = "https://tztz.ba/ba/wp-content/uploads/2018/07/Historija-Tuzle-Foto.jpg";
+    pages.querySelectorAll(".tuzla-history-page-photo img").forEach((img) => {
+      if (img.dataset.bookFallbackBound === "true") return;
+      img.dataset.bookFallbackBound = "true";
+      img.addEventListener("error", () => {
+        if (img.dataset.bookFallbackAttempted !== "true") {
+          img.dataset.bookFallbackAttempted = "true";
+          img.src = fallbackImage;
+          img.alt = tx("Arhivski prikaz starog gradskog jezgra Tuzle");
+          const figure = img.closest("figure");
+          const caption = figure?.querySelector("figcaption span");
+          const sourceLink = figure?.querySelector("figcaption a");
+          if (caption) caption.textContent = tx("Arhivski prikaz starog gradskog jezgra Tuzle");
+          if (sourceLink) {
+            sourceLink.href = "https://tztz.ba/ba/historija-tuzle/";
+            sourceLink.textContent = tx("Izvor fotografije") + ": " + tx("Turistička zajednica grada Tuzla");
+          }
+        } else {
+          const fallback = document.createElement("div");
+          fallback.className = "history-book-photo-fallback";
+          fallback.setAttribute("role", "img");
+          fallback.setAttribute("aria-label", tx("Arhivski prikaz starog gradskog jezgra Tuzle"));
+          fallback.textContent = tx("Arhivska fotografija Tuzle nije dostupna u ovom trenutku.");
+          img.replaceWith(fallback);
+        }
+      });
+    });
 
     const lastVisible = Math.min(pageData.length, currentPage + (mobile ? 1 : 2));
     pageIndicator.textContent = mobile
