@@ -645,3 +645,10 @@ html[data-palette="dark"] body #glavni-sadrzaj .extended-countdown-shell{
     letter-spacing:-.02em!important;
   }
 }
+
+/* Keep the legacy decorative countdown ring inside the shell; it otherwise
+   increases scrollWidth by 50px even though the visible timer tiles fit. */
+html body #glavni-sadrzaj .extended-countdown-shell::after{
+  right:0!important;
+  max-width:100%!important;
+}
