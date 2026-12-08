@@ -42,7 +42,7 @@
       eyebrow: "OSMANSKI PERIOD",
       title: "Soni trg i stari bunar",
       paragraphs: [
-        "Za vrijeme osmanske uprave proizvodnja soli postala je organizovanija. Bunar na današnjem Sonom trgu modernizovan je 1476. godine, a Tuzla je naredne godine proglašena carskim hasom.",
+        "Za vrijeme osmanske uprave proizvodnja soli postala je organizovanija. Na današnjem Sonom trgu 1476. godine iskopan je soni bunar, a Tuzla je naredne godine proglašena carskim hasom.",
         "Na trgu se slana voda iskuhavala u velikim tavama. Prema historijskom prikazu Grada Tuzle, u jednom periodu bilo ih je i do osamdeset.",
         "Oko bunara, posla i trgovine razvijalo se naselje. Soni trg ostao je jedan od najvažnijih simbola veze između Tuzle i soli."
       ],
