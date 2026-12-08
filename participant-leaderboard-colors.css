@@ -47,9 +47,30 @@ html[data-palette="dark"] .public-leaderboard .leaderboard-table tbody tr.leader
   overflow-wrap: anywhere;
 }
 @media (max-width: 760px) {
+  /* Keep the full leaderboard readable on phones; swipe horizontally instead of
+     compressing five columns into the viewport width. */
+  .public-leaderboard .leaderboard-table {
+    width: max-content !important;
+    min-width: 650px !important;
+    table-layout: auto !important;
+  }
+  .public-leaderboard .leaderboard-table th,
+  .public-leaderboard .leaderboard-table td {
+    padding: 12px 13px !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
   .public-leaderboard .leaderboard-table th:last-child,
   .public-leaderboard .leaderboard-table td.leaderboard-club-cell {
-    min-width: 132px;
-    white-space: normal;
+    min-width: 180px !important;
+    max-width: 220px !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+  }
+  .public-leaderboard .leaderboard-table-wrap {
+    max-width: 100%;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-inline: contain;
   }
 }
