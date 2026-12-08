@@ -77,7 +77,8 @@
   <link rel="stylesheet" href="./interface-finish.css?v=20261207-20">
   <link rel="preload" as="style" href="./organizer-registration-redesign.css?v=20261207-01" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./organizer-registration-redesign.css?v=20261207-01"></noscript>
-  <link rel="stylesheet" href="./visual-refinement.css?v=20261208-66">
+  <link rel="stylesheet" href="./visual-refinement.css?v=20261208-67">
+  <link rel="stylesheet" href="./tuzla-video.css?v=20261208-01">
   <link rel="stylesheet" href="./participant-leaderboard-colors.css?v=20261208-10">
   
   
@@ -363,7 +364,7 @@
           
           <div class="location-tag"><span class="location-dot"></span> TUZLA, BOSNA I HERCEGOVINA</div>
           <h1>Pokreni se.<br><em>U Novu godinu.</em></h1>
-          <p class="hero-lead hero-typewriter" id="hero-lead-typewriter" aria-live="off" aria-label="Kreni svojim tempom. Ostvari najmanje 4 km kroz jednu ili više prihvaćenih aktivnosti, bilo gdje u svijetu."><span class="hero-typewriter-text" aria-hidden="true">Trči, hodaj ili plivaj — ti biraš svoj ritam. Ostvari 4 km, bilo gdje u svijetu. Svaki kilometar je korak bliže tvom cilju.</span></p>
+          <p class="hero-lead hero-typewriter" id="hero-lead-typewriter" aria-live="off" aria-label="Iz Tuzle kreće poziv na novogodišnji izazov koji povezuje ljude širom svijeta. Odaberi aktivnost koja ti najviše odgovara, ostvari najmanje 4 km i svaki kilometar pretvori u korak prema svom cilju."><span class="hero-typewriter-text" aria-hidden="true">Iz Tuzle kreće poziv na novogodišnji izazov koji povezuje ljude širom svijeta. Odaberi aktivnost koja ti najviše odgovara, ostvari najmanje 4 km i svaki kilometar pretvori u korak prema svom cilju.</span></p>
           <div class="hero-actions">
             <a class="button button-register-open" href="#registracijski-obrazac">PRIJAVE SU OTVORENE</a>
             <a class="button button-how-to" href="#ucesce">Kako učestvovati</a>
@@ -425,6 +426,38 @@
               <button class="hero-carousel-dot" type="button" data-carousel-dot="4" aria-label="Peti novogodišnji prizor" aria-current="false"></button>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+        <section class="tuzla-video-section" id="tuzla-video" aria-labelledby="tuzla-video-title">
+      <div class="tuzla-video-card">
+        <header class="tuzla-video-heading">
+          <span class="tuzla-video-kicker">GRAD NA ZRNU SOLI</span>
+          <h2 id="tuzla-video-title">Tuzla, grad koji pokreće.</h2>
+          <p>Upoznaj Tuzlu iz drugačije perspektive — grad bogate priče, prepoznatljivih jezera i energije koja povezuje ljude.</p>
+        </header>
+        <div class="tuzla-video-frame-wrap">
+          <iframe
+            id="tuzla-video-frame"
+            src="https://www.youtube-nocookie.com/embed/ClWG7HBEw1M?autoplay=1&amp;mute=1&amp;controls=1&amp;loop=1&amp;playlist=ClWG7HBEw1M&amp;playsinline=1&amp;rel=0&amp;modestbranding=1&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fmaidcorbic.github.io"
+            title="Tuzla i njena ljepota iz druge perspektive — Turistička zajednica grada Tuzla"
+            loading="eager"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+        </div>
+        <div class="tuzla-video-controls">
+          <small>Video se automatski pokreće bez zvuka. Zvuk možeš uključiti u playeru.</small>
+          <label for="tuzla-video-speed">Brzina reprodukcije</label>
+          <select id="tuzla-video-speed" aria-label="Brzina reprodukcije videa">
+            <option value="0.5">0,5×</option>
+            <option value="0.75">0,75×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.25">1,25×</option>
+            <option value="1.5">1,5×</option>
+            <option value="2">2×</option>
+          </select>
         </div>
       </div>
     </section>
@@ -1467,6 +1500,7 @@
   <script src="./hero-typewriter.js?v=20261204-02" defer></script>
   <script src="./new-year-progress.js?v=20261129-03" defer></script>
   <script src="./new-year-countdown.js?v=20261130-01" defer></script>
+  <script src="./tuzla-video.js?v=20261208-01" defer></script>
   <script src="./radio-player.js?v=20261208-01" defer></script>
   <script type="module">
     // Feedback dialog is non-critical; load it when the browser is idle.
