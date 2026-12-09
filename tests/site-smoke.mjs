@@ -683,9 +683,11 @@ async function inspect(label, contextOptions) {
      videoStartButtonCentered: (() => { const wrap=document.querySelector("#tuzla-video-frame-wrap"),button=document.querySelector("#tuzla-video-load"); if(!wrap||!button)return false; const w=wrap.getBoundingClientRect(),b=button.getBoundingClientRect(),s=getComputedStyle(button); return Math.abs((w.left+w.right-b.left-b.right)/2)<=2&&Math.abs((w.top+w.bottom-b.top-b.bottom)/2)<=2&&s.alignItems==="center"&&s.justifyContent==="center"; })(),
      postcardIntroRemoved: !document.querySelector("#tuzla-postcards .tuzla-postcards-intro p"),
       tuzlaStoryParagraphRemoved: !document.querySelector("#tuzla-history-book .tuzla-history-book-intro p"),
-      holidayCountdownSlides: document.querySelectorAll("#holiday-countdowns [data-holiday-slide]").length,
-      holidayCountdownControls: !!document.querySelector("#holiday-countdowns [data-holiday-prev]")&&!!document.querySelector("#holiday-countdowns [data-holiday-next]"),
-      holidayCountdownScriptLinked: !!document.querySelector('script[src*="holiday-countdown.js"]'),
+      countdownCarouselSlides: document.querySelectorAll("#novagodina [data-countdown-slide].new-year-countdown__panel").length,
+      countdownCarouselControls: !!document.querySelector("#novagodina [data-countdown-prev]")&&!!document.querySelector("#novagodina [data-countdown-next]"),
+      countdownCarouselScriptLinked: !!document.querySelector('script[src*="new-year-countdown.js?v=20261209-02"]')&&!document.querySelector('script[src*="holiday-countdown.js"]'),
+      countdownPanelsShareBaseStyle: (() => { const panels=[...document.querySelectorAll("#novagodina [data-countdown-slide]")]; if(panels.length!==3)return false; const styles=panels.map(panel=>getComputedStyle(panel)); return styles.every(s=>s.borderRadius===styles[0].borderRadius&&s.minHeight===styles[0].minHeight&&s.padding===styles[0].padding); })(),
+      countdownPanelsHaveDifferentBackgrounds: (() => { const panels=[...document.querySelectorAll("#novagodina [data-countdown-slide]")]; return panels.length===3&&new Set(panels.map(panel=>getComputedStyle(panel).backgroundImage)).size===3; })(),
      postcardDesktopHeightsEqual: (() => { if(window.innerWidth<=760)return true; const cards=[...document.querySelectorAll("#tuzla-postcards .tuzla-postcard-inner")]; if(cards.length!==10)return false; const heights=cards.map(card=>card.getBoundingClientRect().height); return Math.max(...heights)-Math.min(...heights)<=1; })(),
      newYearTitleSpacing: (() => { const title=document.querySelector("#new-year-title"); return !!title&&title.textContent.replace(/\s+/g," ").trim()==="Odbrojavamo do ponoći."; })(),
      footerUpdatedPresent: !!document.querySelector(".footer-updated-meta #footer-updated-date")&&!document.querySelector("#footer-version-value"),
@@ -957,8 +959,10 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.videoStartButtonCentered, true, `${label}: manual video start control is centred in the player frame`);
   assert.equal(metrics.postcardIntroRemoved, true, `${label}: the extra postcards introduction paragraph is absent`);
   assert.equal(metrics.tuzlaStoryParagraphRemoved, true, `${label}: the paragraph under the Tuzla story heading is removed`);
-  assert.equal(metrics.holidayCountdownSlides, 2, `${label}: separate Catholic and Orthodox Christmas countdowns are present`);
-  assert.equal(metrics.holidayCountdownControls&&metrics.holidayCountdownScriptLinked, true, `${label}: holiday countdown carousel controls and script are loaded`);
+  assert.equal(metrics.countdownCarouselSlides, 3, `${label}: New Year, Catholic Christmas and Orthodox Christmas each have a full-size countdown panel`);
+  assert.equal(metrics.countdownCarouselControls&&metrics.countdownCarouselScriptLinked, true, `${label}: full-size countdown carousel controls and script are loaded`);
+  assert.equal(metrics.countdownPanelsShareBaseStyle, true, `${label}: all event panels share the same original countdown geometry and styling`);
+  assert.equal(metrics.countdownPanelsHaveDifferentBackgrounds, true, `${label}: each event panel has its own background colour`);
   assert.equal(metrics.postcardDesktopHeightsEqual, true, `${label}: archive postcards share equal desktop heights`);
   assert.equal(metrics.newYearTitleSpacing, true, `${label}: countdown heading contains one natural word space`);
   assert.equal(metrics.footerUpdatedPresent, true, `${label}: footer shows only the latest update date and no version identifier`);
