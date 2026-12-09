@@ -46,7 +46,7 @@
   }
 
   window.addEventListener("race-language-change", () => {
-    const date = updatedNode.textContent.match(/\\d{2}\\.\\d{2}\\.\\d{4}\\.?/);
+    const date = updatedNode.textContent.match(/\d{2}\.\d{2}\.\d{4}\.?/);
     if (date) updatedNode.textContent = updatedLabel() + " " + date[0];
   });
 })();
