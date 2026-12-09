@@ -737,3 +737,10 @@ html[data-palette] .new-year-countdown__panel--orthodox {
     color:#fff!important;
   }
 }
+
+
+/* Christmas countdown unit labels use full white for consistent contrast. */
+#novagodina .new-year-countdown__panel--christmas .new-year-countdown__unit span,
+#novagodina .new-year-countdown__panel--orthodox .new-year-countdown__unit span {
+  color:#fff!important;
+}
