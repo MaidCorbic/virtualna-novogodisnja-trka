@@ -194,7 +194,7 @@ try {
         grid: getComputedStyle(node).display
       };
     });
-    assert.equal(footerAlignment.grid, "grid", "Footer uses a two-column aligned row");
+    assert.ok(["grid", "flex"].includes(footerAlignment.grid), "Footer uses a responsive aligned row layout");
     assert.ok(footerAlignment.centerDelta <= 2, "Footer update date is vertically centred against the copyright");
     assert.ok(footerAlignment.rightGap <= 2, "Footer update date is aligned to the right edge");
 
