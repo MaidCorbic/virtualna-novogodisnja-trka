@@ -60,6 +60,44 @@ try {
     assert.equal(new Set(visualStyles.map(style => style.background)).size, 3,
       "Each full-size countdown panel has a distinct background");
 
+    const holidayStyles = await slides.nth(1).evaluateAll(nodes => nodes.map(node => {
+      const unit = node.querySelector(".new-year-countdown__unit");
+      const number = unit.querySelector("strong");
+      const label = unit.querySelector("span");
+      return {
+        title: getComputedStyle(node.querySelector("[data-countdown-title]")).color,
+        copy: getComputedStyle(node.querySelector("[data-countdown-copy]")).color,
+        number: getComputedStyle(number).color,
+        label: getComputedStyle(label).color,
+        unitRadius: getComputedStyle(unit).borderRadius,
+        unitBackground: getComputedStyle(unit).backgroundImage,
+        unitBackdrop: getComputedStyle(unit).backdropFilter
+      };
+    }));
+    const orthodoxStyles = await slides.nth(2).evaluate(node => {
+      const unit = node.querySelector(".new-year-countdown__unit");
+      return {
+        title: getComputedStyle(node.querySelector("[data-countdown-title]")).color,
+        copy: getComputedStyle(node.querySelector("[data-countdown-copy]")).color,
+        number: getComputedStyle(unit.querySelector("strong")).color,
+        label: getComputedStyle(unit.querySelector("span")).color,
+        unitRadius: getComputedStyle(unit).borderRadius,
+        unitBackground: getComputedStyle(unit).backgroundImage,
+        unitBackdrop: getComputedStyle(unit).backdropFilter
+      };
+    });
+    for (const holiday of [...holidayStyles, orthodoxStyles]) {
+      for (const key of ["title", "copy", "number", "label"]) {
+        assert.equal(holiday[key], "rgb(255, 255, 255)", "Christmas countdown " + key + " is white");
+      }
+      assert.ok(holiday.unitRadius === "16px" || holiday.unitRadius === "14px",
+        "Christmas timer tiles have rounded glass styling");
+      assert.ok(holiday.unitBackground.includes("linear-gradient"),
+        "Christmas timer tiles use a translucent gradient");
+      assert.ok(holiday.unitBackdrop.includes("blur"),
+        "Christmas timer tiles have a subtle glass blur");
+    }
+
     const navigation = carousel.locator("[data-countdown-position]");
     const previous = carousel.locator("[data-countdown-prev]");
     const next = carousel.locator("[data-countdown-next]");
