@@ -572,3 +572,105 @@ body:has(#login-panel:not([hidden])) .login-panel{width:min(1000px,100%);margin:
 @media(prefers-reduced-motion:reduce){
   .work-queue-card{transition:none}
 }
+
+
+/* SPORTS CLUB CENTRE — readable table and compact mobile club cards */
+.club-center-panel{
+  background:linear-gradient(155deg,color-mix(in srgb,var(--blue-bg) 30%,var(--paper)) 0,var(--paper) 230px);
+}
+.club-center-panel>.section-heading{align-items:flex-end;margin-bottom:16px}
+.club-center-panel>.section-heading h2{font-size:clamp(19px,2vw,23px)}
+.club-center-panel>.table-footnote{max-width:760px;margin:0 0 15px;font-size:12px}
+.club-center-panel .table-wrap{
+  overflow:auto;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:var(--paper);
+  box-shadow:0 4px 16px rgba(17,38,59,.035);
+}
+.club-center-panel .admin-enhanced-table{width:100%;border-collapse:separate;border-spacing:0}
+.club-center-panel .admin-enhanced-table thead th{
+  padding:13px 15px;
+  background:var(--paper-soft);
+  color:var(--muted);
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.club-center-panel .admin-enhanced-table tbody td{
+  padding:13px 15px;
+  border-top:1px solid var(--line);
+  color:var(--ink-soft);
+  font-size:12px;
+  vertical-align:middle;
+}
+.club-center-panel .admin-enhanced-table tbody tr:nth-child(even){background:color-mix(in srgb,var(--paper-soft) 68%,var(--paper))}
+.club-center-panel .admin-enhanced-table tbody tr:hover{background:var(--blue-bg)}
+.club-center-panel .admin-enhanced-table .club-name-cell{color:var(--ink);font-size:13px;font-weight:750}
+.club-center-panel .admin-heading-actions{gap:9px}
+.club-center-panel .admin-heading-actions .button{min-height:42px;border-radius:10px}
+@media(max-width:680px){
+ .club-center-panel{padding:16px!important;border-radius:16px}
+ .club-center-panel>.section-heading{align-items:flex-start;flex-direction:column;gap:11px;padding-bottom:14px}
+ .club-center-panel>.section-heading h2{font-size:20px}
+ .club-center-panel .admin-heading-actions{width:100%;align-items:center;justify-content:space-between;gap:8px}
+ .club-center-panel .admin-heading-actions .button{min-height:42px;padding:9px 12px}
+ .club-center-panel>.table-footnote{margin-bottom:13px;font-size:11px;line-height:1.6}
+ .club-center-panel .table-wrap{overflow:visible;border:0;background:transparent;box-shadow:none}
+ .club-center-panel .admin-enhanced-table,
+ .club-center-panel .admin-enhanced-table tbody{display:block;width:100%;min-width:0}
+ .club-center-panel .admin-enhanced-table thead{display:none}
+ .club-center-panel .admin-enhanced-table tbody{display:grid;grid-template-columns:1fr;gap:9px}
+ .club-center-panel .admin-enhanced-table tbody tr{
+   display:grid;
+   grid-template-columns:repeat(2,minmax(0,1fr));
+   gap:0 12px;
+   overflow:hidden;
+   padding:0 12px;
+   border:1px solid var(--line);
+   border-radius:13px;
+   background:var(--paper);
+   box-shadow:0 3px 11px rgba(17,38,59,.035);
+ }
+ .club-center-panel .admin-enhanced-table tbody tr:nth-child(even){background:var(--paper)}
+ .club-center-panel .admin-enhanced-table tbody tr:hover{background:var(--paper)}
+ .club-center-panel .admin-enhanced-table tbody td{
+   display:flex;
+   min-width:0;
+   align-items:baseline;
+   justify-content:space-between;
+   gap:8px;
+   padding:9px 0;
+   border:0;
+   border-top:1px solid var(--line);
+   font-size:12px;
+   text-align:right;
+ }
+ .club-center-panel .admin-enhanced-table tbody td:before{
+   content:attr(data-label);
+   flex:0 1 auto;
+   color:var(--muted);
+   font-size:9px;
+   font-weight:800;
+   letter-spacing:.045em;
+   line-height:1.35;
+   text-align:left;
+   text-transform:uppercase;
+ }
+ .club-center-panel .admin-enhanced-table tbody td.club-name-cell{
+   grid-column:1/-1;
+   padding:13px 0 11px;
+   border-top:0;
+   color:var(--ink);
+   font-size:14px;
+   font-weight:800;
+   text-align:left;
+ }
+ .club-center-panel .admin-enhanced-table tbody td.club-name-cell:before{content:"KLUB";color:var(--gold)}
+ .club-center-panel .admin-enhanced-table tbody td.club-members-cell{font-weight:750}
+ .club-center-panel .admin-enhanced-table tbody td.club-km-cell{font-weight:750;color:var(--navy)}
+ .club-center-panel .admin-enhanced-table tbody td.empty-cell{display:block;grid-column:1/-1;padding:18px;text-align:center}
+ .club-center-panel .admin-enhanced-table tbody td.empty-cell:before{display:none}
+}
