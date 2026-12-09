@@ -589,7 +589,7 @@ async function loadClubCenter(){
  clubCenterRows=(data||[]).map(g=>({name:g.name,members:Number(g.members||0),km:Number(g.km||0),countries:g.countries||""}));
  body.replaceChildren();$("#club-center-count").textContent=clubCenterRows.length+" klubova";
  if(!clubCenterRows.length){const tr=document.createElement("tr"),td=cell("Još nema odobrenih učesnika koji su naveli sportski klub.","empty-cell");td.colSpan=5;tr.append(td);body.append(tr);return;}
- for(const g of clubCenterRows){const tr=document.createElement("tr");tr.append(cell(g.name),cell(g.members),cell(new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(g.km)+" km"),cell(g.countries||"—"),cell(new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(g.members?g.km/g.members:0)+" km"));body.append(tr);}
+ for(const g of clubCenterRows){const tr=document.createElement("tr");const values=[g.name,g.members,new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(g.km)+" km",g.countries||"—",new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(g.members?g.km/g.members:0)+" km"];values.forEach((value,index)=>{const td=cell(value);td.dataset.label=["Sportski klub","Članovi","Odobreni kilometri","Države","Prosjek km / član"][index];if(index===0)td.classList.add("club-name-cell");if(index===1)td.classList.add("club-members-cell");if(index===2)td.classList.add("club-km-cell");tr.append(td);});body.append(tr);}
 }
 async function loadDiplomaCenter(){
  const section=$("#admin-diplomas"),body=$("#diploma-center-body");if(!body)return;if(!adminCan("diplomas.manage")){if(section)section.hidden=true;diplomaCenterRows=[];return;}if(section)section.hidden=false;
