@@ -108,8 +108,8 @@ try {
     if (mobile) {
       assert.equal(await previous.isVisible(), false, "Previous arrow is hidden on phones");
       assert.equal(await next.isVisible(), false, "Next arrow is hidden on phones");
-      assert.match(await carousel.locator(".new-year-countdown__swipe-hint").textContent(), /Prevuci prstom/,
-        "Phone hint explains swipe-only navigation");
+      assert.equal(await carousel.locator(".new-year-countdown__swipe-hint").count(), 0,
+        "No navigation helper text is shown beneath the countdown");
       assert.equal(await viewport.evaluate(node => getComputedStyle(node).touchAction), "pan-y",
         "Horizontal swipe support preserves vertical page scrolling");
       await viewport.evaluate(node => {
@@ -148,6 +148,11 @@ try {
       const arrowBox = await next.boundingBox();
       assert.ok(arrowBox && arrowBox.width >= 48 && arrowBox.height >= 48,
         "Desktop navigation arrows are enlarged to at least 48px");
+      const navBox = await carousel.locator(".new-year-countdown__navigation").boundingBox();
+      const viewportBox = await viewport.boundingBox();
+      assert.ok(navBox && viewportBox &&
+        Math.abs((navBox.x + navBox.width / 2) - (viewportBox.x + viewportBox.width / 2)) <= 1,
+        "Desktop countdown arrows and counter are centred under the panel");
       await next.click();
       assert.equal(await navigation.textContent(), "02 / 03");
       assert.equal(await slides.nth(1).getAttribute("aria-hidden"), "false");
@@ -161,6 +166,22 @@ try {
       assert.equal(await navigation.textContent(), "01 / 03", "Next navigation loops back to New Year");
       await previous.click();
       assert.equal(await navigation.textContent(), "03 / 03", "Previous navigation loops to the last countdown");
+    }
+
+    const medalCopyWeight = await page.locator(".medal-action-copy > p").evaluate(node => Number(getComputedStyle(node).fontWeight));
+    assert.ok(medalCopyWeight >= 700, "Medal status and personalized certificate sentence is bold");
+
+    if (!mobile) {
+      const shortcutBackgrounds = await page.locator("#zona-za-ucesnike .participant-action").evaluateAll(nodes =>
+        nodes.map(node => getComputedStyle(node).backgroundImage)
+      );
+      assert.equal(shortcutBackgrounds.length, 3, "The participant zone has three shortcut cards");
+      assert.ok(shortcutBackgrounds[1].includes("linear-gradient"),
+        "Middle participant shortcut retains a gradient");
+      assert.notEqual(shortcutBackgrounds[1], shortcutBackgrounds[0],
+        "Middle participant shortcut is visually distinct from the first");
+      assert.notEqual(shortcutBackgrounds[1], shortcutBackgrounds[2],
+        "Middle participant shortcut is visually distinct from the third");
     }
 
     const footerAlignment = await page.locator(".site-footer .footer-bottom").evaluate(node => {
