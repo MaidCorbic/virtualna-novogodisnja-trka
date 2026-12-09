@@ -161,7 +161,7 @@
 
 
 
-  <link rel="stylesheet" href="./requested-polish.css?v=20261209-01">
+  <link rel="stylesheet" href="./requested-polish.css?v=20261209-02">
 </head>
 <body>
 
@@ -441,7 +441,6 @@
       <header class="tuzla-history-book-intro">
         <span class="tuzla-history-book-kicker">ŽIVA BAŠTINA · DIGITALNO IZDANJE</span>
         <h2 id="tuzla-history-book-title">Otvori priču o Tuzli.</h2>
-        <p>Prolistaj malu ilustrovanu hroniku grada na zrnu soli — od Salinesa i starih solana do Panonike i Tuzle danas.</p>
       </header>
 
       <div class="tuzla-history-book-stage">
@@ -530,6 +529,47 @@
             <div class="new-year-countdown__unit"><strong data-ny-minutes>00</strong><span data-ny-minutes-label>MINUTA</span></div>
             <div class="new-year-countdown__unit"><strong data-ny-seconds>00</strong><span data-ny-seconds-label>SEKUNDI</span></div>
           </div>
+          <section class="holiday-countdowns" id="holiday-countdowns" aria-label="Božićna odbrojavanja">
+            <div class="holiday-countdowns__topline">
+              <span class="holiday-countdowns__section-label">SLJEDEĆI PRAZNICI</span>
+              <div class="holiday-countdowns__navigation" aria-label="Navigacija božićnih odbrojavanja">
+                <button class="holiday-countdowns__arrow" type="button" data-holiday-prev aria-label="Prethodni praznik">←</button>
+                <span class="holiday-countdowns__position" data-holiday-position aria-live="polite">01 / 02</span>
+                <button class="holiday-countdowns__arrow" type="button" data-holiday-next aria-label="Sljedeći praznik">→</button>
+              </div>
+            </div>
+            <div class="holiday-countdowns__viewport" data-holiday-viewport tabindex="0" aria-roledescription="carousel" aria-label="Klizna božićna odbrojavanja">
+              <article class="holiday-countdowns__slide holiday-countdowns__slide--western is-active" data-holiday-slide data-holiday-kind="western" data-holiday-target="2026-12-25T00:00:00+01:00" aria-roledescription="slide" aria-label="1 od 2">
+                <div class="holiday-countdowns__slide-heading"><div>
+                  <span class="holiday-countdowns__eyebrow" data-holiday-eyebrow>BOŽIĆ · 25. DECEMBAR</span>
+                  <h3 data-holiday-title>Katolički Božić</h3>
+                </div><time class="holiday-countdowns__date" data-holiday-date datetime="2026-12-25">25.12.2026.</time></div>
+                <div class="holiday-countdowns__timer" role="timer" aria-label="Odbrojavanje do Katoličkog Božića">
+                  <div class="holiday-countdowns__unit"><strong data-holiday-days>00</strong><span data-holiday-days-label>DANA</span></div>
+                  <div class="holiday-countdowns__unit"><strong data-holiday-hours>00</strong><span data-holiday-hours-label>SATI</span></div>
+                  <div class="holiday-countdowns__unit"><strong data-holiday-minutes>00</strong><span data-holiday-minutes-label>MINUTA</span></div>
+                  <div class="holiday-countdowns__unit"><strong data-holiday-seconds>00</strong><span data-holiday-seconds-label>SEKUNDI</span></div>
+                </div>
+                <p class="holiday-countdowns__caption" data-holiday-caption>Božić po gregorijanskom kalendaru</p>
+                <p class="holiday-countdowns__finished" data-holiday-finished hidden>Sretan Božić!</p>
+              </article>
+              <article class="holiday-countdowns__slide holiday-countdowns__slide--orthodox" data-holiday-slide data-holiday-kind="orthodox" data-holiday-target="2027-01-07T00:00:00+01:00" aria-roledescription="slide" aria-label="2 od 2" aria-hidden="true" inert>
+                <div class="holiday-countdowns__slide-heading"><div>
+                  <span class="holiday-countdowns__eyebrow" data-holiday-eyebrow>BOŽIĆ · 7. JANUAR</span>
+                  <h3 data-holiday-title>Pravoslavni Božić</h3>
+                </div><time class="holiday-countdowns__date" data-holiday-date datetime="2027-01-07">07.01.2027.</time></div>
+                <div class="holiday-countdowns__timer" role="timer" aria-label="Odbrojavanje do Pravoslavnog Božića">
+                  <div class="holiday-countdowns__unit"><strong data-holiday-days>00</strong><span data-holiday-days-label>DANA</span></div>
+                  <div class="holiday-countdowns__unit"><strong data-holiday-hours>00</strong><span data-holiday-hours-label>SATI</span></div>
+                  <div class="holiday-countdowns__unit"><strong data-holiday-minutes>00</strong><span data-holiday-minutes-label>MINUTA</span></div>
+                  <div class="holiday-countdowns__unit"><strong data-holiday-seconds>00</strong><span data-holiday-seconds-label>SEKUNDI</span></div>
+                </div>
+                <p class="holiday-countdowns__caption" data-holiday-caption>Po julijanskom kalendaru · 25. decembar</p>
+                <p class="holiday-countdowns__finished" data-holiday-finished hidden>Sretan Božić!</p>
+              </article>
+            </div>
+            <p class="holiday-countdowns__swipe-hint">Listaj strelicama ili prevuci prstom.</p>
+          </section>
           <p class="new-year-countdown__final" data-ny-final hidden>SRETNA NOVA 2027. GODINA!</p>
         </div>
       </div>
@@ -1648,9 +1688,7 @@
 
     <div class="footer-bottom wrap">
       <span class="footer-copyright">© 2026/2027 Prva virtualna novogodišnja trka u Tuzli</span>
-      <div class="footer-site-version" id="footer-site-version" aria-label="Verzija stranice i datum ažuriranja">
-        <span class="footer-site-version__label">VERZIJA</span>
-        <strong id="footer-version-value">v5aed1a9</strong>
+      <div class="footer-updated-meta" aria-label="Datum posljednjeg ažuriranja">
         <span id="footer-updated-date">Ažurirano 09.12.2026.</span>
       </div>
     </div>
@@ -1767,6 +1805,7 @@
   <script src="./hero-typewriter.js?v=20261208-01" defer></script>
   <script src="./new-year-progress.js?v=20261129-03" defer></script>
   <script src="./new-year-countdown.js?v=20261130-01" defer></script>
+  <script src="./holiday-countdown.js?v=20261209-01" defer></script>
   <script src="./tuzla-video.js?v=20261208-02" defer></script>
   <script src="./radio-player.js?v=20261208-01" defer></script>
   <script type="module">
@@ -1779,7 +1818,7 @@
     }
   </script>
   <script src="./share-event.js?v=20261205-02" defer></script>
-  <script src="./footer-version.js?v=20261209-01" defer></script>
+  <script src="./footer-version.js?v=20261209-02" defer></script>
   <script src="./theme-ui.js?v=20261205-02" defer></script>
   <script src="./sky-effects.js?v=20261207-05" defer></script>
   <script type="module">
