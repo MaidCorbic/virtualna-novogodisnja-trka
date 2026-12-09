@@ -18,6 +18,7 @@
       previous: "Prethodno odbrojavanje",
       next: "Sljedeće odbrojavanje",
       swipe: "Listaj strelicama ili prevuci prstom.",
+      swipeMobile: "Prevuci prstom za sljedeće odbrojavanje.",
       units: ["DANA", "SATI", "MINUTA", "SEKUNDI"],
       events: {
         "new-year": {
@@ -48,6 +49,7 @@
       previous: "Previous countdown",
       next: "Next countdown",
       swipe: "Use the arrows or swipe to browse.",
+      swipeMobile: "Swipe to see the next countdown.",
       units: ["DAYS", "HOURS", "MINUTES", "SECONDS"],
       events: {
         "new-year": {
@@ -78,6 +80,7 @@
       previous: "Vorheriger Countdown",
       next: "Nächster Countdown",
       swipe: "Mit den Pfeilen blättern oder wischen.",
+      swipeMobile: "Wische zum nächsten Countdown.",
       units: ["TAGE", "STUNDEN", "MINUTEN", "SEKUNDEN"],
       events: {
         "new-year": {
@@ -142,7 +145,7 @@
     previousButton.setAttribute("aria-label", t.previous);
     nextButton.setAttribute("aria-label", t.next);
     const hint = carousel.querySelector(".new-year-countdown__swipe-hint");
-    if (hint) hint.textContent = t.swipe;
+    if (hint) hint.textContent = mobile.matches ? t.swipeMobile : t.swipe;
 
     events.forEach(event => {
       const copy = t.events[event.kind];
@@ -328,6 +331,11 @@
   viewport.addEventListener("pointercancel", () => { swipeStart = null; }, { passive: true });
   window.addEventListener("resize", () => { if (running) resizeCanvas(); }, { passive: true });
   window.addEventListener("race-language-change", applyLanguage);
+  if (typeof mobile.addEventListener === "function") {
+    mobile.addEventListener("change", applyLanguage);
+  } else if (typeof mobile.addListener === "function") {
+    mobile.addListener(applyLanguage);
+  }
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stopFireworks();
     else syncFireworks();
