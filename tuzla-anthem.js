@@ -5,7 +5,7 @@
   const wrap = document.getElementById("tuzla-anthem-player-wrap");
   const loading = document.getElementById("tuzla-anthem-loading");
   const status = document.getElementById("tuzla-anthem-status");
-  if (!wrap || !loading || !status) return;
+  if (!wrap || !loading) return;
 
   const videoId = "JkNcIGeDqgE";
   const player = document.createElement("iframe");
@@ -17,7 +17,7 @@
 
   player.addEventListener("load", () => {
     loading.remove();
-    status.textContent = "Himna je spremna. Ako automatsko pokretanje nije dozvoljeno, pokreni je dugmetom Play.";
+    if (status) status.textContent = "Himna je spremna. Ako automatsko pokretanje nije dozvoljeno, pokreni je dugmetom Play.";
   }, { once: true });
 
   const params = new URLSearchParams({
