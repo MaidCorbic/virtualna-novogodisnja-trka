@@ -1,5 +1,6 @@
 // Public, read-only event data. Loaded independently from the Supabase client bootstrap.
 import { raceSupabase } from "./supabase-client.js";
+import { getPublicEventStats } from "./public-event-stats.js";
 
 const statsRoot = document.querySelector(".community-stats");
 
@@ -8,8 +9,7 @@ async function loadLiveStats() {
 
   const status = document.querySelector("[data-stats-updated]");
   try {
-    const { data, error } = await raceSupabase.rpc("get_public_event_stats");
-    if (error) throw error;
+    const data = await getPublicEventStats();
 
     const participants = Number(data?.participants);
     const kilometres = Number(data?.kilometres);

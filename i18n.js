@@ -995,6 +995,21 @@
     "Odaberi ispravan fajl da bi nastavili pregled.":["Choose a valid file to continue the review.","Wähle eine gültige Datei, um die Prüfung fortzusetzen."],
     "Odaberi ispravan dokaz u JPG, PNG, WEBP ili PDF formatu do 10 MB.":["Choose valid evidence in JPG, PNG, WEBP or PDF format, up to 10 MB.","Wähle einen gültigen Nachweis im Format JPG, PNG, WEBP oder PDF mit maximal 10 MB."],
     "Prije slanja potvrdi da se datum, vrsta aktivnosti i udaljenost jasno vide na dokazu.":["Before submitting, confirm that the date, activity type and distance are clearly visible in the evidence.","Bestätige vor dem Absenden, dass Datum, Aktivitätsart und Distanz im Nachweis klar zu erkennen sind."]
+
+    "TUZLA · TRG SLOBODE · ZAJEDNIČKA PRIČA":["TUZLA · FREEDOM SQUARE · OUR SHARED STORY","TUZLA · PLATZ DER FREIHEIT · UNSERE GEMEINSAME GESCHICHTE"],
+    "Fontana želja":["Wish Fountain","Wunschbrunnen"],
+    "Svaki potvrđeni kilometar donosi novu kap svjetlosti. Zajedno punimo fontanu i ostavljamo trag prve virtualne novogodišnje trke u Tuzli.":["Every verified kilometre adds a new drop of light. Together, we fill the fountain and leave a mark from Tuzla’s first virtual New Year’s race.","Jeder bestätigte Kilometer bringt einen neuen Lichttropfen. Gemeinsam füllen wir den Brunnen und hinterlassen eine Spur beim ersten virtuellen Neujahrslauf von Tuzla."],
+    "ODOBRENI KILOMETRI":["APPROVED KILOMETRES","BESTÄTIGTE KILOMETER"],
+    "Potvrđeni rezultati zajednice":["Verified community results","Bestätigte Gemeinschaftsergebnisse"],
+    "ODOBRENI UČESNICI":["APPROVED PARTICIPANTS","BESTÄTIGTE TEILNEHMENDE"],
+    "Potvrđene prijave za trku":["Approved race registrations","Bestätigte Rennanmeldungen"],
+    "ZAJEDNIČKI NAPREDAK":["COMMUNITY PROGRESS","GEMEINSAMER FORTSCHRITT"],
+    "Napredak prema zajedničkom cilju":["Progress toward the community goal","Fortschritt zum gemeinsamen Ziel"],
+    "Minimalni zajednički cilj: 4 km × broj odobrenih učesnika. Trenutni cilj:":["Shared minimum target: 4 km × the number of approved participants. Current target:","Gemeinsames Mindestziel: 4 km × Anzahl der bestätigten Teilnehmenden. Aktuelles Ziel:"],
+    "Umjetnička ilustracija Trga Slobode, središnje fontane i njenih stećak ornamenata.":["An artistic illustration of Freedom Square, its central fountain and stećak-inspired ornament.","Eine künstlerische Illustration des Freiheitsplatzes, seines zentralen Brunnens und der Stećak-Ornamente."],
+    "Prikaz koristi samo zbirne podatke. Ne objavljujemo imena niti pojedinačne aktivnosti.":["This display uses aggregate data only. Names and individual activities are not published.","Die Anzeige verwendet nur aggregierte Daten. Namen und einzelne Aktivitäten werden nicht veröffentlicht."],
+    "Pogledaj rezultate zajednice":["View community results","Gemeinschaftsergebnisse ansehen"]
+
   });
   const root = document.documentElement;
   window.raceTranslate = (source) => {
