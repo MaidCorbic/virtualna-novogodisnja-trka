@@ -152,9 +152,8 @@ async function writeAuditLog(action, entityType, entityId, summary, metadata = {
     p_summary: summary, p_metadata: metadata
   });
   if (error) {
-    auditAvailable = false;
     const status = $("#audit-status");
-    if (status) status.textContent = "Evidencija nije dostupna. Provjeri migraciju admin_control_centre.";
+    if (status) status.textContent = "Zapis radnje nije sačuvan: " + (error.message || "provjeri vezu i ovlasti").slice(0,240) + ". Evidencija će ostati dostupna za novi pokušaj.";
     return;
   }
   await loadAuditLog();
@@ -168,8 +167,7 @@ async function loadAuditLog() {
     .select("id,actor_email,action,entity_type,entity_id,summary,metadata,created_at")
     .order("created_at", { ascending: false }).limit(100);
   if (error) {
-    auditAvailable = false;
-    if (status) status.textContent = "Historija nije dostupna. Provjeri migraciju admin_control_centre.";
+    if (status) status.textContent = "Historija trenutno nije dostupna: " + (error.message || "provjeri vezu i ovlasti").slice(0,240) + ". Pokušaj ponovo.";
     renderAuditLogs(); return;
   }
   auditLogs = data || [];
@@ -205,13 +203,12 @@ function renderAuditLogs() {
 async function loadChecklist() {
   const section=$("#admin-checklist");if(!adminCan("is_super_admin")){if(section)section.hidden=true;return;}if(section)section.hidden=false;
   const list = $("#admin-checklist-list");
-  if (!list || !checklistAvailable) return;
+  if (!list) return;
   const { data, error } = await raceSupabase.from("admin_event_checklist")
     .select("task_key,label,completed,updated_at,updated_by").order("task_key");
   if (error) {
-    checklistAvailable = false;
-    $("#checklist-progress").textContent = "Migracija potrebna";
-    list.replaceChildren(element("p","empty-state","Kontrolna lista nije dostupna. Primijeni migraciju admin_control_centre u Supabase bazi."));
+    $("#checklist-progress").textContent = "Privremeno nedostupna";
+    list.replaceChildren(element("p","empty-state","Kontrolna lista trenutno nije dostupna: " + (error.message || "provjeri vezu i ovlasti") + ". Pokušaj osvježiti sekciju."));
     return;
   }
   checklistItems = data || [];
@@ -341,13 +338,13 @@ async function loadSystemHealth(){
  const section=$("#admin-system-health"),host=$("#admin-health-grid");if(!host)return;if(!adminCan("system.read")){if(section)section.hidden=true;return;}if(section)section.hidden=false;host.replaceChildren(element("p","empty-state","Provjera dostupnosti…"));
  const checks=[["Učesnici","participants"],["Aktivnosti","activity_submissions"],["Kontakt inbox","contact_messages"],["Obavijesti","admin_notifications"],["E-mail red","email_outbox"],["Sigurnosni dnevnik","admin_security_events"]];
  const results=await Promise.all(checks.map(async([label,table])=>{const {count,error}=await raceSupabase.from(table).select("id",{count:"exact",head:true});return{label,ok:!error,count,error:error?.message};}));
- let mfaText="MFA status nije dostupan";try{const m=await raceSupabase.auth.mfa.getAuthenticatorAssuranceLevel(),current=m.data?.currentLevel||"aal1",next=m.data?.nextLevel||current;mfaText=current==="aal2"?"MFA aktivan (AAL2)":next==="aal2"?"MFA je upisan; sesija još nije AAL2":"MFA nije aktiviran";$("#admin-mfa-status").textContent=mfaText;await recordSecurityEvent("mfa_status",{current_level:current,next_level:next});}catch{$("#admin-mfa-status").textContent=mfaText;}
+ let mfaText="MFA status nije dostupan",mfaCurrentLevel="aal1";try{const m=await raceSupabase.auth.mfa.getAuthenticatorAssuranceLevel(),current=m.data?.currentLevel||"aal1",next=m.data?.nextLevel||current;mfaCurrentLevel=current;mfaText=current==="aal2"?"MFA aktivan (AAL2)":next==="aal2"?"MFA je upisan; sesija još nije AAL2":"MFA nije aktiviran";$("#admin-mfa-status").textContent=mfaText;}catch{$("#admin-mfa-status").textContent=mfaText;}
  const posture=$("#security-posture-grid");
  if(posture){
   posture.replaceChildren();
   const aal2=currentLevel=>currentLevel==="aal2";
   const items=[
-   {label:"MFA zaštita",value:mfaText,good:aal2((await raceSupabase.auth.mfa.getAuthenticatorAssuranceLevel()).data?.currentLevel||"aal1"),detail:"TOTP faktor i nivo potvrde trenutne sesije."},
+   {label:"MFA zaštita",value:mfaText,good:aal2(mfaCurrentLevel),detail:"TOTP faktor i nivo potvrde trenutne sesije."},
    {label:"Automatska odjava",value:"Aktivna",good:true,detail:"Sesija se zatvara nakon 12 sati neaktivnosti."},
    {label:"Prijavljeni račun",value:currentUser?.email||"Administrator",good:!!currentUser,detail:"Identitet potvrđen kroz administratorsku autorizaciju."}
   ];
@@ -1568,6 +1565,7 @@ $("#contact-message-refresh")?.addEventListener("click", async () => {
 
 ["#audit-search","#audit-action-filter","#audit-date-from","#audit-date-to"].forEach(selector=>$(selector)?.addEventListener(selector==="#audit-search"?"input":"change",renderAuditLogs));
 $("#audit-refresh")?.addEventListener("click",loadAuditLog);
+$("#checklist-refresh")?.addEventListener("click",()=>loadChecklist().catch(error=>setMessage($("#checklist-message"),"Kontrolna lista nije učitana: "+error.message,"error")));
 $("#audit-export")?.addEventListener("click",()=>{
  const query=($("#audit-search")?.value||"").trim().toLocaleLowerCase("bs"),filter=$("#audit-action-filter")?.value||"all",from=$("#audit-date-from")?.value||"",to=$("#audit-date-to")?.value||"";
  const rows=auditLogs.filter(item=>{const haystack=[item.actor_email,item.action,item.entity_type,item.entity_id,item.summary,JSON.stringify(item.metadata||{})].filter(Boolean).join(" ").toLocaleLowerCase("bs"),day=String(item.created_at||"").slice(0,10);return(filter==="all"||item.entity_type===filter)&&haystack.includes(query)&&(!from||day>=from)&&(!to||day<=to);});
