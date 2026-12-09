@@ -477,3 +477,10 @@
   .tuzla-anthem__loading { min-height:190px!important; font-size:12px!important; }
   .tuzla-anthem-card .tuzla-anthem__status { margin-top:11px!important; font-size:10px!important; }
 }
+
+
+/* Keep the anthem headline clearly white on every theme. */
+html body .tuzla-anthem-card .tuzla-anthem__heading h2#tuzla-anthem-title {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
