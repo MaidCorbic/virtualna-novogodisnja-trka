@@ -96,15 +96,21 @@ async function loadVolunteers(){
     const note=el("textarea","community-admin-note");note.maxLength=1000;note.rows=2;note.placeholder="Upiši internu napomenu ili ostavi prazno…";note.setAttribute("aria-label","Interna napomena za "+item.full_name);note.value=item.admin_note||"";
     select.setAttribute("aria-label","Status prijave za "+item.full_name);const noteClear=el("button","button button-quiet community-admin-note-clear","Obriši napomenu");noteClear.type="button";noteClear.addEventListener("click",()=>{note.value="";note.focus();});statusCell.append(select,note,noteClear);tr.append(statusCell);
     const save=el("button","button button-primary","Sačuvaj");save.type="button";save.addEventListener("click",async()=>{
-      save.disabled=true;
-      const {data:userData}=await raceSupabase.auth.getUser();
-      const {error:updateError}=await raceSupabase.from("event_volunteer_applications").update({
-        status:select.value,admin_note:note.value.trim()||null,reviewed_by:userData?.user?.id||null,reviewed_at:new Date().toISOString()
-      }).eq("id",item.id);
-      save.disabled=false;
-      if(updateError){setStatus("#admin-volunteer-message","Izmjena nije sačuvana: "+updateError.message,"error");return;}
-      await audit("volunteer_application_updated","volunteer_application",item.id,"Ažuriran status prijave volontera",{status:select.value});
-      setStatus("#admin-volunteer-message","Status prijave je ažuriran.","success");
+      if(!authorized||save.disabled)return;
+      save.disabled=true;setStatus("#admin-volunteer-message","Čuvam promjene prijave…");
+      try{
+        const {data:userData,error:userError}=await raceSupabase.auth.getUser();if(userError)throw userError;
+        if(!userData?.user)throw new Error("Administratorska sesija je istekla.");
+        const nextStatus=select.value,nextNote=note.value.trim()||null;
+        const {error:updateError}=await raceSupabase.from("event_volunteer_applications").update({
+          status:nextStatus,admin_note:nextNote,reviewed_by:userData.user.id,reviewed_at:new Date().toISOString()
+        }).eq("id",item.id);
+        if(updateError)throw updateError;
+        item.status=nextStatus;item.admin_note=nextNote;
+        await audit("volunteer_application_updated","volunteer_application",item.id,"Ažuriran status prijave volontera",{status:nextStatus});
+        setStatus("#admin-volunteer-message","Status i interna napomena su sačuvani.","success");
+      }catch(error){setStatus("#admin-volunteer-message","Izmjena nije sačuvana: "+(error?.message||"Provjeri vezu i ovlasti."),"error");}
+      finally{save.disabled=false;}
     });
     tr.append(el("td"));tr.cells[4].append(save);volunteerBody.append(tr);
   }
