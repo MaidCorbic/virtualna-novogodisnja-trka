@@ -13,7 +13,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <link rel="icon" href="./assets/favicon.svg?v=20261203-07" type="image/svg+xml" sizes="any">
   <link rel="shortcut icon" href="./assets/favicon.svg?v=20261203-07" type="image/svg+xml">
-  <link rel="stylesheet" href="./admin.css?v=20261209-03">
+  <link rel="stylesheet" href="./admin.css?v=20261209-04">
 </head>
 <body>
   <header class="admin-header">
@@ -192,8 +192,15 @@
       </section>
       <section class="panel data-panel" id="admin-quality">
         <div class="section-heading"><div><p class="eyebrow">PROVJERA PODATAKA</p><h2>Kontrola kvaliteta aktivnosti</h2></div><span class="section-meta" id="quality-center-count">Provjera nakon prijave</span></div>
-        <p class="table-footnote">Upozorenja su pomoć administratoru, a ne automatsko odbijanje aktivnosti. Svaki slučaj treba ručno provjeriti. Pregled se učitava u stranicama po 100 aktivnosti, bez fiksnog ograničenja na najnovije zapise. Upozorenja su pomoć administratoru, a ne automatsko odbijanje.</p>
+        <p class="table-footnote">Automatska provjera označava zapise koji traže ljudsku pažnju. Upozorenja nisu automatsko odbijanje: otvori detalje, pregledaj dokaz i kontrolnu listu prije odluke.</p>
+        <div class="quality-toolbar">
+          <label class="quality-search-label">Pretraga učesnika / koda / aktivnosti<input id="quality-search" type="search" placeholder="Npr. VNT27-000001 ili ime učesnika"></label>
+          <label>Status odluke<select id="quality-status-filter"><option value="all">Svi statusi</option><option value="pending">Na čekanju</option><option value="approved">Odobreno</option><option value="rejected">Odbijeno</option></select></label>
+          <label>Vrsta upozorenja<select id="quality-issue-filter"><option value="all">Sva upozorenja</option><option value="missing_evidence">Nedostaje dokaz</option><option value="manual_entry">Ručni unos bez dokaza</option><option value="outside_period">Datum izvan roka</option><option value="high_distance">Velika distanca</option><option value="duplicate">Mogući duplikat</option><option value="overdue">Kašnjenje pregleda</option><option value="strava_metadata">Strava podaci</option></select></label>
+          <button class="button button-quiet" id="quality-refresh" type="button">Ponovi provjeru</button>
+        </div>
         <div class="quality-summary-grid" id="quality-center-summary"><p class="empty-state">Kontrole će se pokrenuti nakon prijave.</p></div>
+        <div class="quality-toolbar-meta"><span id="quality-center-updated">Provjera nakon prijave</span><span id="quality-filter-note">Provjera obuhvata sve zapise na ovoj stranici.</span></div>
         <div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Učesnik</th><th>Aktivnost</th><th>Datum</th><th>Udaljenost</th><th>Upozorenje</th><th>Radnja</th></tr></thead><tbody id="quality-center-body"><tr><td colspan="6" class="empty-cell">Podaci će biti učitani.</td></tr></tbody></table></div>
         <div class="table-pagination" id="quality-center-pagination" aria-label="Stranice kontrole kvaliteta"></div>
       </section>
