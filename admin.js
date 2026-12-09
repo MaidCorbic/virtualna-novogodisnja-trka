@@ -680,6 +680,22 @@ async function loadQualityCenter(){
  if(filterNote)filterNote.textContent=issueFilter==="all"?"Provjera obuhvata sve zapise na ovoj stranici.":"Prikazani su samo zapisi s odabranim upozorenjem na ovoj stranici.";
  renderPagination($("#quality-center-pagination"),qualityTotal,qualityPage,QUALITY_PAGE_SIZE,next=>{qualityPage=next;loadQualityCenter().catch(showDashboardLoadError);});
 }
+
+let qualitySearchTimer=null;
+$("#quality-search")?.addEventListener("input",()=>{
+ clearTimeout(qualitySearchTimer);
+ qualitySearchTimer=setTimeout(()=>{qualityPage=0;loadQualityCenter().catch(showDashboardLoadError);},350);
+});
+$("#quality-search")?.addEventListener("keydown",event=>{
+ if(event.key==="Enter"){event.preventDefault();clearTimeout(qualitySearchTimer);qualityPage=0;loadQualityCenter().catch(showDashboardLoadError);}
+});
+$("#quality-status-filter")?.addEventListener("change",()=>{qualityPage=0;loadQualityCenter().catch(showDashboardLoadError);});
+$("#quality-issue-filter")?.addEventListener("change",()=>{qualityPage=0;loadQualityCenter().catch(showDashboardLoadError);});
+$("#quality-refresh")?.addEventListener("click",()=>{
+ const button=$("#quality-refresh");if(button)button.disabled=true;
+ loadQualityCenter().catch(showDashboardLoadError).finally(()=>{if(button)button.disabled=false;});
+});
+
 async function loadAdminPermissions(){const {data,error}=await raceSupabase.rpc("admin_get_my_permissions");if(error)throw error;adminPermissions=data||{};}
 function adminCan(permission){return adminPermissions[permission]===true;}
 async function loadAssignableAdmins(){const {data,error}=await raceSupabase.rpc("admin_list_assignable_users");assignableAdmins=error?[]:(data||[]);if(contactMessages.length)renderContactMessages();}
