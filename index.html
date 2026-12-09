@@ -516,63 +516,60 @@
       <p class="tuzla-postcards-footnote" data-postcards-i18n="footnote">Fotografije su arhivski prikazi događaja i zimskog ambijenta, uz navedene izvore i autore. Poruke Djeda Mraza su autorski tekstovi inspirisani godinama i događajima, a ne historijski citati.</p>
     </section>
 
-    <section class="new-year-countdown wrap" id="novagodina" aria-labelledby="new-year-title">
-      <div class="new-year-countdown__panel">
+    <section class="new-year-countdown wrap" id="novagodina" aria-label="Odbrojavanje do narednih praznika">
+      <div class="new-year-countdown__viewport" data-countdown-viewport tabindex="0" role="group" aria-roledescription="carousel" aria-label="Odbrojavanja za Novu godinu i Božić">
+      <article class="new-year-countdown__panel new-year-countdown__panel--new-year is-active" data-countdown-slide data-countdown-kind="new-year" data-countdown-target="2027-01-01T00:00:00+01:00" aria-hidden="false">
         <canvas class="new-year-countdown__fireworks" id="new-year-fireworks" aria-hidden="true"></canvas>
         <div class="new-year-countdown__content">
-          <span class="new-year-countdown__eyebrow" data-ny-eyebrow>NOVA GODINA · 2027</span>
-          <h2 id="new-year-title" data-ny-title>Odbrojavamo do <em>ponoći.</em></h2>
-          <p data-ny-copy>Još malo do novog početka. Dočekajmo 2027. zajedno iz Tuzle!</p>
-          <div class="new-year-countdown__timer" id="new-year-countdown" data-target="2027-01-01T00:00:00+01:00" role="timer" aria-label="Odbrojavanje do Nove godine">
-            <div class="new-year-countdown__unit"><strong data-ny-days>00</strong><span data-ny-days-label>DANA</span></div>
-            <div class="new-year-countdown__unit"><strong data-ny-hours>00</strong><span data-ny-hours-label>SATI</span></div>
-            <div class="new-year-countdown__unit"><strong data-ny-minutes>00</strong><span data-ny-minutes-label>MINUTA</span></div>
-            <div class="new-year-countdown__unit"><strong data-ny-seconds>00</strong><span data-ny-seconds-label>SEKUNDI</span></div>
+          <span class="new-year-countdown__eyebrow" data-countdown-eyebrow>NOVA GODINA · 2027</span>
+          <h2 id="new-year-title" data-countdown-title>Odbrojavamo do <em>ponoći.</em></h2>
+          <p data-countdown-copy>Još malo do novog početka. Dočekajmo 2027. zajedno iz Tuzle!</p>
+          <div class="new-year-countdown__timer" id="new-year-countdown" data-countdown-timer role="timer" aria-label="NOVA GODINA · 2027">
+            <div class="new-year-countdown__unit"><strong data-countdown-days>00</strong><span>DANA</span></div>
+            <div class="new-year-countdown__unit"><strong data-countdown-hours>00</strong><span>SATI</span></div>
+            <div class="new-year-countdown__unit"><strong data-countdown-minutes>00</strong><span>MINUTA</span></div>
+            <div class="new-year-countdown__unit"><strong data-countdown-seconds>00</strong><span>SEKUNDI</span></div>
           </div>
-          <section class="holiday-countdowns" id="holiday-countdowns" aria-label="Božićna odbrojavanja">
-            <div class="holiday-countdowns__topline">
-              <span class="holiday-countdowns__section-label">SLJEDEĆI PRAZNICI</span>
-              <div class="holiday-countdowns__navigation" aria-label="Navigacija božićnih odbrojavanja">
-                <button class="holiday-countdowns__arrow" type="button" data-holiday-prev aria-label="Prethodni praznik">←</button>
-                <span class="holiday-countdowns__position" data-holiday-position aria-live="polite">01 / 02</span>
-                <button class="holiday-countdowns__arrow" type="button" data-holiday-next aria-label="Sljedeći praznik">→</button>
-              </div>
-            </div>
-            <div class="holiday-countdowns__viewport" data-holiday-viewport tabindex="0" aria-roledescription="carousel" aria-label="Klizna božićna odbrojavanja">
-              <article class="holiday-countdowns__slide holiday-countdowns__slide--western is-active" data-holiday-slide data-holiday-kind="western" data-holiday-target="2026-12-25T00:00:00+01:00" aria-roledescription="slide" aria-label="1 od 2">
-                <div class="holiday-countdowns__slide-heading"><div>
-                  <span class="holiday-countdowns__eyebrow" data-holiday-eyebrow>BOŽIĆ · 25. DECEMBAR</span>
-                  <h3 data-holiday-title>Katolički Božić</h3>
-                </div><time class="holiday-countdowns__date" data-holiday-date datetime="2026-12-25">25.12.2026.</time></div>
-                <div class="holiday-countdowns__timer" role="timer" aria-label="Odbrojavanje do Katoličkog Božića">
-                  <div class="holiday-countdowns__unit"><strong data-holiday-days>00</strong><span data-holiday-days-label>DANA</span></div>
-                  <div class="holiday-countdowns__unit"><strong data-holiday-hours>00</strong><span data-holiday-hours-label>SATI</span></div>
-                  <div class="holiday-countdowns__unit"><strong data-holiday-minutes>00</strong><span data-holiday-minutes-label>MINUTA</span></div>
-                  <div class="holiday-countdowns__unit"><strong data-holiday-seconds>00</strong><span data-holiday-seconds-label>SEKUNDI</span></div>
-                </div>
-                <p class="holiday-countdowns__caption" data-holiday-caption>Božić po gregorijanskom kalendaru</p>
-                <p class="holiday-countdowns__finished" data-holiday-finished hidden>Sretan Božić!</p>
-              </article>
-              <article class="holiday-countdowns__slide holiday-countdowns__slide--orthodox" data-holiday-slide data-holiday-kind="orthodox" data-holiday-target="2027-01-07T00:00:00+01:00" aria-roledescription="slide" aria-label="2 od 2" aria-hidden="true" inert>
-                <div class="holiday-countdowns__slide-heading"><div>
-                  <span class="holiday-countdowns__eyebrow" data-holiday-eyebrow>BOŽIĆ · 7. JANUAR</span>
-                  <h3 data-holiday-title>Pravoslavni Božić</h3>
-                </div><time class="holiday-countdowns__date" data-holiday-date datetime="2027-01-07">07.01.2027.</time></div>
-                <div class="holiday-countdowns__timer" role="timer" aria-label="Odbrojavanje do Pravoslavnog Božića">
-                  <div class="holiday-countdowns__unit"><strong data-holiday-days>00</strong><span data-holiday-days-label>DANA</span></div>
-                  <div class="holiday-countdowns__unit"><strong data-holiday-hours>00</strong><span data-holiday-hours-label>SATI</span></div>
-                  <div class="holiday-countdowns__unit"><strong data-holiday-minutes>00</strong><span data-holiday-minutes-label>MINUTA</span></div>
-                  <div class="holiday-countdowns__unit"><strong data-holiday-seconds>00</strong><span data-holiday-seconds-label>SEKUNDI</span></div>
-                </div>
-                <p class="holiday-countdowns__caption" data-holiday-caption>Po julijanskom kalendaru · 25. decembar</p>
-                <p class="holiday-countdowns__finished" data-holiday-finished hidden>Sretan Božić!</p>
-              </article>
-            </div>
-            <p class="holiday-countdowns__swipe-hint">Listaj strelicama ili prevuci prstom.</p>
-          </section>
-          <p class="new-year-countdown__final" data-ny-final hidden>SRETNA NOVA 2027. GODINA!</p>
+          <p class="new-year-countdown__final" data-countdown-final hidden>SRETNA NOVA 2027. GODINA!</p>
         </div>
+      </article>
+      <article class="new-year-countdown__panel new-year-countdown__panel--christmas" data-countdown-slide data-countdown-kind="christmas" data-countdown-target="2026-12-25T00:00:00+01:00" aria-hidden="true" inert>
+        <canvas class="new-year-countdown__fireworks" id="catholic-fireworks" aria-hidden="true"></canvas>
+        <div class="new-year-countdown__content">
+          <span class="new-year-countdown__eyebrow" data-countdown-eyebrow>KATOLIČKI BOŽIĆ · 25. DECEMBAR</span>
+          <h2 data-countdown-title>Odbrojavamo do <em>Božića.</em></h2>
+          <p data-countdown-copy>Još malo do Božića. Želimo ti mirne i radosne praznike.</p>
+          <div class="new-year-countdown__timer" data-countdown-timer role="timer" aria-label="KATOLIČKI BOŽIĆ · 25. DECEMBAR">
+            <div class="new-year-countdown__unit"><strong data-countdown-days>00</strong><span>DANA</span></div>
+            <div class="new-year-countdown__unit"><strong data-countdown-hours>00</strong><span>SATI</span></div>
+            <div class="new-year-countdown__unit"><strong data-countdown-minutes>00</strong><span>MINUTA</span></div>
+            <div class="new-year-countdown__unit"><strong data-countdown-seconds>00</strong><span>SEKUNDI</span></div>
+          </div>
+          <p class="new-year-countdown__final" data-countdown-final hidden>SRETAN BOŽIĆ!</p>
+        </div>
+      </article>
+      <article class="new-year-countdown__panel new-year-countdown__panel--orthodox" data-countdown-slide data-countdown-kind="orthodox" data-countdown-target="2027-01-07T00:00:00+01:00" aria-hidden="true" inert>
+        <canvas class="new-year-countdown__fireworks" id="orthodox-fireworks" aria-hidden="true"></canvas>
+        <div class="new-year-countdown__content">
+          <span class="new-year-countdown__eyebrow" data-countdown-eyebrow>PRAVOSLAVNI BOŽIĆ · 7. JANUAR</span>
+          <h2 data-countdown-title>Odbrojavamo do <em>Božića.</em></h2>
+          <p data-countdown-copy>Odbrojavanje do Božića po julijanskom kalendaru.</p>
+          <div class="new-year-countdown__timer" data-countdown-timer role="timer" aria-label="PRAVOSLAVNI BOŽIĆ · 7. JANUAR">
+            <div class="new-year-countdown__unit"><strong data-countdown-days>00</strong><span>DANA</span></div>
+            <div class="new-year-countdown__unit"><strong data-countdown-hours>00</strong><span>SATI</span></div>
+            <div class="new-year-countdown__unit"><strong data-countdown-minutes>00</strong><span>MINUTA</span></div>
+            <div class="new-year-countdown__unit"><strong data-countdown-seconds>00</strong><span>SEKUNDI</span></div>
+          </div>
+          <p class="new-year-countdown__final" data-countdown-final hidden>SRETAN PRAVOSLAVNI BOŽIĆ!</p>
+        </div>
+      </article>
       </div>
+      <div class="new-year-countdown__navigation" aria-label="Navigacija odbrojavanjima">
+        <button class="new-year-countdown__arrow" type="button" data-countdown-prev aria-label="Prethodno odbrojavanje">←</button>
+        <span class="new-year-countdown__position" data-countdown-position aria-live="polite">01 / 03</span>
+        <button class="new-year-countdown__arrow" type="button" data-countdown-next aria-label="Sljedeće odbrojavanje">→</button>
+      </div>
+      <p class="new-year-countdown__swipe-hint">Listaj strelicama ili prevuci prstom.</p>
     </section>
 
     <section class="countdown-section wrap registration-open-banner" aria-label="Prijave za trku su otvorene">
@@ -1804,8 +1801,7 @@
   <script src="./tuzla-postcards.js?v=20261208-04" defer></script>
   <script src="./hero-typewriter.js?v=20261208-01" defer></script>
   <script src="./new-year-progress.js?v=20261129-03" defer></script>
-  <script src="./new-year-countdown.js?v=20261130-01" defer></script>
-  <script src="./holiday-countdown.js?v=20261209-01" defer></script>
+  <script src="./new-year-countdown.js?v=20261209-02" defer></script>
   <script src="./tuzla-video.js?v=20261208-02" defer></script>
   <script src="./radio-player.js?v=20261208-01" defer></script>
   <script type="module">
