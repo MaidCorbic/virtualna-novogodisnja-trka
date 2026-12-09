@@ -744,3 +744,45 @@ html[data-palette] .new-year-countdown__panel--orthodox {
 #novagodina .new-year-countdown__panel--orthodox .new-year-countdown__unit span {
   color:#fff!important;
 }
+
+
+/* Remove button-like hover tiles from header text links; participant CTAs remain untouched. */
+@media (hover:hover) and (pointer:fine) and (min-width:761px) {
+  .site-header #glavna-navigacija .nav-group-explore > a:hover {
+    border-color:transparent!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    transform:none!important;
+    filter:none!important;
+  }
+}
+
+/* Finisher wall: deep Tuzla navy instead of a white card, consistent with the video panel. */
+html body .public-community-insights > #zid-finishera {
+  border-color:rgba(219,192,133,.38)!important;
+  background:
+    radial-gradient(ellipse at 94% 0%,rgba(222,188,119,.16),transparent 42%),
+    linear-gradient(145deg,#10283d 0%,#173b53 58%,#102a42 100%)!important;
+  color:#f5f8fc!important;
+  box-shadow:0 18px 42px rgba(9,29,47,.22),inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+html body .public-community-insights > #zid-finishera .section-kicker {
+  color:#edcf91!important;
+}
+html body .public-community-insights > #zid-finishera h3 {
+  color:#fffaf0!important;
+}
+html body .public-community-insights > #zid-finishera > p {
+  color:#c4d4e1!important;
+}
+html body .public-community-insights > #zid-finishera .finisher-wall-card {
+  border-color:rgba(231,189,105,.32)!important;
+  background:linear-gradient(145deg,rgba(231,189,105,.13),rgba(6,22,38,.36))!important;
+  color:#f4f7fb!important;
+}
+html body .public-community-insights > #zid-finishera .finisher-wall-card strong {
+  color:#fffaf0!important;
+}
+html body .public-community-insights > #zid-finishera .finisher-wall-card small {
+  color:#c3d2df!important;
+}
