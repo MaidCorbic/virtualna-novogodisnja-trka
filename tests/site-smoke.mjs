@@ -682,9 +682,13 @@ async function inspect(label, contextOptions) {
      videoManualStartPresent: (() => { const wrap=document.querySelector("#tuzla-video-frame-wrap"),button=document.querySelector("#tuzla-video-load"); return !!wrap&&!!button&&!document.querySelector("#tuzla-video-frame"); })(),
      videoStartButtonCentered: (() => { const wrap=document.querySelector("#tuzla-video-frame-wrap"),button=document.querySelector("#tuzla-video-load"); if(!wrap||!button)return false; const w=wrap.getBoundingClientRect(),b=button.getBoundingClientRect(),s=getComputedStyle(button); return Math.abs((w.left+w.right-b.left-b.right)/2)<=2&&Math.abs((w.top+w.bottom-b.top-b.bottom)/2)<=2&&s.alignItems==="center"&&s.justifyContent==="center"; })(),
      postcardIntroRemoved: !document.querySelector("#tuzla-postcards .tuzla-postcards-intro p"),
+      tuzlaStoryParagraphRemoved: !document.querySelector("#tuzla-history-book .tuzla-history-book-intro p"),
+      holidayCountdownSlides: document.querySelectorAll("#holiday-countdowns [data-holiday-slide]").length,
+      holidayCountdownControls: !!document.querySelector("#holiday-countdowns [data-holiday-prev]")&&!!document.querySelector("#holiday-countdowns [data-holiday-next]"),
+      holidayCountdownScriptLinked: !!document.querySelector('script[src*="holiday-countdown.js"]'),
      postcardDesktopHeightsEqual: (() => { if(window.innerWidth<=760)return true; const cards=[...document.querySelectorAll("#tuzla-postcards .tuzla-postcard-inner")]; if(cards.length!==10)return false; const heights=cards.map(card=>card.getBoundingClientRect().height); return Math.max(...heights)-Math.min(...heights)<=1; })(),
      newYearTitleSpacing: (() => { const title=document.querySelector("#new-year-title"); return !!title&&title.textContent.replace(/\s+/g," ").trim()==="Odbrojavamo do ponoći."; })(),
-     footerVersionPresent: !!document.querySelector("#footer-site-version #footer-version-value")&&!!document.querySelector("#footer-updated-date"),
+     footerUpdatedPresent: !!document.querySelector(".footer-updated-meta #footer-updated-date")&&!document.querySelector("#footer-version-value"),
     dateSectionPresent: !!document.querySelector("#rokovi.dates-section"),
     dateSectionCentered: (() => { const el=document.querySelector("#rokovi"); if(!el)return false; const r=el.getBoundingClientRect(); return r.width>0&&Math.abs((r.left+r.right)/2-window.innerWidth/2)<=6&&r.left>=-1&&r.right<=window.innerWidth+1; })(),
     dateSectionColumnCount: (() => { const el=document.querySelector("#rokovi"); return el?getComputedStyle(el).gridTemplateColumns.split(/\s+/).length:0; })(),
@@ -952,9 +956,12 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.videoManualStartPresent, true, `${label}: video player remains unloaded until the visitor presses Play`);
   assert.equal(metrics.videoStartButtonCentered, true, `${label}: manual video start control is centred in the player frame`);
   assert.equal(metrics.postcardIntroRemoved, true, `${label}: the extra postcards introduction paragraph is absent`);
+  assert.equal(metrics.tuzlaStoryParagraphRemoved, true, `${label}: the paragraph under the Tuzla story heading is removed`);
+  assert.equal(metrics.holidayCountdownSlides, 2, `${label}: separate Catholic and Orthodox Christmas countdowns are present`);
+  assert.equal(metrics.holidayCountdownControls&&metrics.holidayCountdownScriptLinked, true, `${label}: holiday countdown carousel controls and script are loaded`);
   assert.equal(metrics.postcardDesktopHeightsEqual, true, `${label}: archive postcards share equal desktop heights`);
   assert.equal(metrics.newYearTitleSpacing, true, `${label}: countdown heading contains one natural word space`);
-  assert.equal(metrics.footerVersionPresent, true, `${label}: footer displays the site version and update date`);
+  assert.equal(metrics.footerUpdatedPresent, true, `${label}: footer shows only the latest update date and no version identifier`);
 
   assert.ok(metrics.dateSectionPresent && metrics.dateSectionCentered, `${label}: key dates section is centered and visible`);
   assert.equal(metrics.dateSectionColumnCount, windowWidthForLabel(label) > 980 ? 2 : 1, `${label}: key dates use a stable desktop or stacked mobile layout`);
