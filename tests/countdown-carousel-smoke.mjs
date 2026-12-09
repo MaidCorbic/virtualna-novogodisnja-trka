@@ -66,6 +66,7 @@ try {
       const label = unit.querySelector("span");
       return {
         title: getComputedStyle(node.querySelector("[data-countdown-title]")).color,
+        titleAccent: getComputedStyle(node.querySelector("[data-countdown-title] em")).color,
         copy: getComputedStyle(node.querySelector("[data-countdown-copy]")).color,
         number: getComputedStyle(number).color,
         label: getComputedStyle(label).color,
@@ -78,6 +79,7 @@ try {
       const unit = node.querySelector(".new-year-countdown__unit");
       return {
         title: getComputedStyle(node.querySelector("[data-countdown-title]")).color,
+        titleAccent: getComputedStyle(node.querySelector("[data-countdown-title] em")).color,
         copy: getComputedStyle(node.querySelector("[data-countdown-copy]")).color,
         number: getComputedStyle(unit.querySelector("strong")).color,
         label: getComputedStyle(unit.querySelector("span")).color,
@@ -87,7 +89,7 @@ try {
       };
     });
     for (const holiday of [...holidayStyles, orthodoxStyles]) {
-      for (const key of ["title", "copy", "number", "label"]) {
+      for (const key of ["title", "titleAccent", "copy", "number", "label"]) {
         assert.equal(holiday[key], "rgb(255, 255, 255)", "Christmas countdown " + key + " is white");
       }
       assert.ok(holiday.unitRadius === "16px" || holiday.unitRadius === "14px",
@@ -103,26 +105,11 @@ try {
     const next = carousel.locator("[data-countdown-next]");
     assert.equal(await navigation.textContent(), "01 / 03");
 
-    await next.click();
-    assert.equal(await navigation.textContent(), "02 / 03");
-    assert.equal(await slides.nth(1).getAttribute("aria-hidden"), "false");
-    assert.equal(await slides.nth(0).getAttribute("aria-hidden"), "true");
-
-    await next.click();
-    assert.equal(await navigation.textContent(), "03 / 03");
-    assert.equal(await slides.nth(2).locator("[data-countdown-eyebrow]").textContent(), "PRAVOSLAVNI BOŽIĆ · 7. JANUAR");
-
-    await next.click();
-    assert.equal(await navigation.textContent(), "01 / 03", "Next navigation loops back to New Year");
-
-    await previous.click();
-    assert.equal(await navigation.textContent(), "03 / 03", "Previous navigation loops to the last countdown");
-
-    // Return to the first panel so the mobile swipe test has a known starting point.
-    await next.click();
-    assert.equal(await navigation.textContent(), "01 / 03");
-
     if (mobile) {
+      assert.equal(await previous.isVisible(), false, "Previous arrow is hidden on phones");
+      assert.equal(await next.isVisible(), false, "Next arrow is hidden on phones");
+      assert.match(await carousel.locator(".new-year-countdown__swipe-hint").textContent(), /Prevuci prstom/,
+        "Phone hint explains swipe-only navigation");
       assert.equal(await viewport.evaluate(node => getComputedStyle(node).touchAction), "pan-y",
         "Horizontal swipe support preserves vertical page scrolling");
       await viewport.evaluate(node => {
@@ -155,7 +142,42 @@ try {
         }));
       });
       assert.equal(await navigation.textContent(), "01 / 03", "A right swipe returns to New Year");
+    } else {
+      assert.equal(await previous.isVisible(), true, "Previous arrow is visible on desktop");
+      assert.equal(await next.isVisible(), true, "Next arrow is visible on desktop");
+      const arrowBox = await next.boundingBox();
+      assert.ok(arrowBox && arrowBox.width >= 48 && arrowBox.height >= 48,
+        "Desktop navigation arrows are enlarged to at least 48px");
+      await next.click();
+      assert.equal(await navigation.textContent(), "02 / 03");
+      assert.equal(await slides.nth(1).getAttribute("aria-hidden"), "false");
+      assert.equal(await slides.nth(0).getAttribute("aria-hidden"), "true");
+
+      await next.click();
+      assert.equal(await navigation.textContent(), "03 / 03");
+      assert.equal(await slides.nth(2).locator("[data-countdown-eyebrow]").textContent(), "PRAVOSLAVNI BOŽIĆ · 7. JANUAR");
+
+      await next.click();
+      assert.equal(await navigation.textContent(), "01 / 03", "Next navigation loops back to New Year");
+      await previous.click();
+      assert.equal(await navigation.textContent(), "03 / 03", "Previous navigation loops to the last countdown");
     }
+
+    const footerAlignment = await page.locator(".site-footer .footer-bottom").evaluate(node => {
+      const copyright = node.querySelector(".footer-copyright").getBoundingClientRect();
+      const date = node.querySelector("#footer-updated-date").getBoundingClientRect();
+      const row = node.getBoundingClientRect();
+      return {
+        centerDelta: Math.abs((copyright.top + copyright.height / 2) - (date.top + date.height / 2)),
+        rightGap: Math.abs(row.right - date.right),
+        grid: getComputedStyle(node).display
+      };
+    });
+    assert.equal(footerAlignment.grid, "grid", "Footer uses a two-column aligned row");
+    assert.ok(footerAlignment.centerDelta <= 2, "Footer update date is vertically centred against the copyright");
+    assert.ok(footerAlignment.rightGap <= 2, "Footer update date is aligned to the right edge");
+
+
 
     await context.close();
     console.log("PASS full-size countdown carousel at " + width + "px");
