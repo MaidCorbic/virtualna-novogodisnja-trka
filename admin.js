@@ -182,10 +182,13 @@ function renderAuditLogs() {
   if (!body) return;
   const query = ($("#audit-search")?.value || "").trim().toLocaleLowerCase("bs");
   const filter = $("#audit-action-filter")?.value || "all";
+  const from = $("#audit-date-from")?.value || "", to = $("#audit-date-to")?.value || "";
   const rows = auditLogs.filter(item => {
-    const haystack = [item.actor_email,item.action,item.entity_type,item.summary].filter(Boolean).join(" ").toLocaleLowerCase("bs");
-    return (filter === "all" || item.entity_type === filter) && haystack.includes(query);
+    const haystack = [item.actor_email,item.action,item.entity_type,item.entity_id,item.summary,JSON.stringify(item.metadata||{})].filter(Boolean).join(" ").toLocaleLowerCase("bs");
+    const day = String(item.created_at||"").slice(0,10);
+    return (filter === "all" || item.entity_type === filter) && haystack.includes(query) && (!from || day >= from) && (!to || day <= to);
   });
+  const status=$("#audit-status");if(status)status.textContent="Prikaz "+rows.length+" od "+auditLogs.length+" učitanih radnji · posljednjih 100 zapisa iz baze.";
   body.replaceChildren();
   if (!rows.length) {
     const tr = document.createElement("tr"), td = cell(auditAvailable ? "Još nema evidentiranih radnji ili nema rezultata pretrage." : "Historija će biti dostupna nakon aktiviranja migracije.", "empty-cell");
@@ -194,7 +197,7 @@ function renderAuditLogs() {
   for (const item of rows) {
     const tr = document.createElement("tr");
     const area = ({participant:"Učesnik",activity:"Aktivnost",message:"Poruka",checklist:"Kontrolna lista"})[item.entity_type] || item.entity_type;
-    const description=element("div","");description.append(element("span","",item.summary));const meta=item.metadata||{};if(meta.before||meta.after){const detail=element("small","secondary-cell","Prije: "+JSON.stringify(meta.before||{})+" · Nakon: "+JSON.stringify(meta.after||{}));description.append(detail);}tr.append(cell(formatDate(item.created_at,true)),cell(item.actor_email || "Administrator"),cell(area),cell(description));
+    const description=element("div","audit-description");description.append(element("strong","",item.summary||item.action));description.append(element("small","secondary-cell","Radnja: "+item.action+" · ID zapisa: "+(item.entity_id||"—")));const meta=item.metadata||{};if(Object.keys(meta).length){const detail=element("details","audit-metadata");detail.append(element("summary","","Detalji promjene"),element("pre","",JSON.stringify(meta,null,2)));description.append(detail);}tr.append(cell(formatDate(item.created_at,true)),cell(item.actor_email || "Administrator"),cell(area),cell(description));
     setResponsiveCellLabels(tr,["Datum i vrijeme","Administrator","Oblast","Opis radnje"]); body.append(tr);
   }
 }
@@ -1563,9 +1566,13 @@ $("#contact-message-refresh")?.addEventListener("click", async () => {
 });
 
 
-$("#audit-search")?.addEventListener("input",renderAuditLogs);
-$("#audit-action-filter")?.addEventListener("change",renderAuditLogs);
+["#audit-search","#audit-action-filter","#audit-date-from","#audit-date-to"].forEach(selector=>$(selector)?.addEventListener(selector==="#audit-search"?"input":"change",renderAuditLogs));
 $("#audit-refresh")?.addEventListener("click",loadAuditLog);
+$("#audit-export")?.addEventListener("click",()=>{
+ const query=($("#audit-search")?.value||"").trim().toLocaleLowerCase("bs"),filter=$("#audit-action-filter")?.value||"all",from=$("#audit-date-from")?.value||"",to=$("#audit-date-to")?.value||"";
+ const rows=auditLogs.filter(item=>{const haystack=[item.actor_email,item.action,item.entity_type,item.entity_id,item.summary,JSON.stringify(item.metadata||{})].filter(Boolean).join(" ").toLocaleLowerCase("bs"),day=String(item.created_at||"").slice(0,10);return(filter==="all"||item.entity_type===filter)&&haystack.includes(query)&&(!from||day>=from)&&(!to||day<=to);});
+ downloadCsv("audit-trail-"+new Date().toISOString().slice(0,10)+".csv",[["Vrijeme","Administrator","Oblast","Radnja","ID zapisa","Opis","Metapodaci"],...rows.map(x=>[formatDate(x.created_at,true),x.actor_email,x.entity_type,x.action,x.entity_id,x.summary,JSON.stringify(x.metadata||{})])]);
+});
 $("#notifications-refresh")?.addEventListener("click",loadAdminNotifications);
 $("#email-outbox-refresh")?.addEventListener("click",loadEmailOutbox);
 $("#system-health-refresh")?.addEventListener("click",loadSystemHealth);
