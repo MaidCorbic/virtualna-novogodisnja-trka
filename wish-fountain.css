@@ -389,3 +389,29 @@
     transition:none!important;
   }
 }
+
+
+/* Natural water streams: continuous strokes, with restrained motion only in view. */
+.wish-fountain-art__water-jet {
+  stroke-dasharray:none!important;
+  stroke-dashoffset:0!important;
+  filter:drop-shadow(0 1px 1px rgba(13,38,48,.35))!important;
+  opacity:.86!important;
+}
+.wish-fountain-section.is-in-view:not(.is-paused) .wish-fountain-art__water-jet {
+  animation:wish-fountain-jet-shimmer 2.8s ease-in-out infinite!important;
+}
+.wish-fountain-section.is-in-view:not(.is-paused) .wish-fountain-art__water-jet:nth-child(3n) {
+  animation-delay:-.9s!important;
+  animation-duration:3.4s!important;
+}
+@keyframes wish-fountain-jet-shimmer {
+  0%,100% { opacity:.76; }
+  50% { opacity:1; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #fontana-zelja .wish-fountain-art__water-jet {
+    animation:none!important;
+    opacity:.9!important;
+  }
+}
