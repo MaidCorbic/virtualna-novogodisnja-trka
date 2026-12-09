@@ -584,16 +584,22 @@ let qualityPage=0,qualityTotal=0;
 const QUALITY_PAGE_SIZE=100;
 async function loadWorkQueue(){
  const host=$("#admin-work-grid");if(!host)return;
+ let failedEmailsCount=null;
+ if(adminCan("is_super_admin")){
+  const {count,error}=await raceSupabase.from("email_outbox").select("id",{count:"exact",head:true}).eq("status","failed");
+  if(error)throw error;
+  failedEmailsCount=count||0;
+ }
  const items=[
   {label:"Registracije na čekanju",count:Number(dashboardSummary.participants_pending||0),target:"#admin-participants",hint:"Pregledaj nove prijave"},
   {label:"Aktivnosti na čekanju",count:Number(dashboardSummary.activities_pending||0),target:"#admin-activities",hint:"Provjeri dokaze i kilometražu"},
-  {label:"Nove poruke",count:Number(dashboardSummary.contact_new||0),target:"#admin-messages",hint:"Odgovori na upite učesnika"},
-  {label:"Neuspješni e-mailovi",count:emailOutboxRows.filter(x=>x.status==="failed").length,target:"#admin-email-center",hint:"Provjeri dostavu i ponovi slanje"},
-  {label:"Diplome za odobrenje",count:diplomaCenterRows.filter(x=>!x.achievement_approved).length,target:"#admin-diplomas",hint:"Učesnici s najmanje 4 odobrena km"}
+  {label:"Nove poruke",count:Number(dashboardSummary.contact_new||0),target:"#admin-messages",hint:"Odgovori na upite učesnika"}
  ];
+ if(failedEmailsCount!==null)items.push({label:"Neuspješni e-mailovi",count:failedEmailsCount,target:"#admin-email-center",hint:"Provjeri dostavu i ponovi slanje"});
+ if(adminCan("diplomas.manage"))items.push({label:"Diplome za odobrenje",count:diplomaCenterRows.filter(x=>!x.achievement_approved).length,target:"#admin-diplomas",hint:"Učesnici koji ispunjavaju uslov za diplomu"});
  host.replaceChildren();
  for(const item of items){const card=element("button","work-queue-card");card.type="button";card.append(element("strong","work-queue-count",String(item.count)),element("span","work-queue-label",item.label),element("small","",item.hint));card.addEventListener("click",()=>document.querySelector(item.target)?.scrollIntoView({behavior:"smooth",block:"start"}));host.append(card);}
- $("#work-queue-updated").textContent="Ažurirano: "+formatDate(new Date().toISOString(),true);
+ const updated=$("#work-queue-updated");if(updated)updated.textContent="Ažurirano: "+formatDate(new Date().toISOString(),true);
 }
 async function loadClubCenter(){
  const body=$("#club-center-body");if(!body)return;
