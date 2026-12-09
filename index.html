@@ -78,7 +78,7 @@
   <link rel="preload" as="style" href="./organizer-registration-redesign.css?v=20261207-01" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./organizer-registration-redesign.css?v=20261207-01"></noscript>
   <link rel="stylesheet" href="./visual-refinement.css?v=20261208-72">
-  <link rel="stylesheet" href="./tuzla-video.css?v=20261208-02">
+  <link rel="stylesheet" href="./tuzla-video.css?v=20261209-01">
   <link rel="stylesheet" href="./participant-leaderboard-colors.css?v=20261208-10">
   <link rel="stylesheet" href="./participant-progress-fixes.css?v=20261208-03">
   <link rel="stylesheet" href="./activity-proof-examples.css?v=20261208-01">
@@ -162,7 +162,6 @@
 
 
   <link rel="stylesheet" href="./requested-polish.css?v=20261209-07">
-  <link rel="stylesheet" href="./tuzla-puzzle.css?v=20261209-01">
 </head>
 <body>
 
@@ -265,7 +264,6 @@
           <a href="#pravila">Pravila</a>
           <a href="#poredak">Poredak i rezultati</a>
           <a href="#zid-finishera">Zid finishera</a>
-          <a href="#tuzla-puzzle">Tuzla, dio po dio</a>
           <a href="#rokovi">Rokovi i kalendar</a>
         </div>
         <div class="nav-mobile-group nav-group-participant">
@@ -506,6 +504,23 @@
             <option value="2">2×</option>
           </select>
         </div>
+        <aside class="tuzla-anthem" aria-label="Himna virtualne trke">
+          <div class="tuzla-anthem__identity">
+            <span class="tuzla-anthem__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M9 18V5l11-2v13M9 18c0 1.7-1.8 3-4 3s-4-1.1-4-2.7S2.8 15.5 5 15.5s4 1.1 4 2.5Zm11-2c0 1.7-1.8 3-4 3s-4-1.1-4-2.7 1.8-2.8 4-2.8 4 1.1 4 2.5ZM9 8l11-2"/></svg>
+            </span>
+            <span class="tuzla-anthem__copy">
+              <span class="tuzla-anthem__eyebrow">HIMNA VIRTUALNE TRKE</span>
+              <strong>Grad na zrnu soli</strong>
+              <small>Pjesma posvećena Tuzli</small>
+            </span>
+          </div>
+          <a class="tuzla-anthem__link" href="https://www.youtube.com/watch?v=DvyW8oVLUcY" target="_blank" rel="noopener noreferrer" aria-label="Poslušaj pjesmu Grad na zrnu soli na YouTubeu">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.6 7.2a2.9 2.9 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.9 2.9 0 0 0-2 2A30 30 0 0 0 2 12a30 30 0 0 0 .4 4.8 2.9 2.9 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.9 2.9 0 0 0 2-2A30 30 0 0 0 22 12a30 30 0 0 0-.4-4.8ZM10 15.3V8.7l5.7 3.3-5.7 3.3Z"/></svg>
+            <span>Slušaj na YouTubeu</span>
+            <span class="tuzla-anthem__arrow" aria-hidden="true">↗</span>
+          </a>
+        </aside>
       </div>
     </section>
 
@@ -1140,70 +1155,7 @@
   </article>
 </section>
 
-<section class="tuzla-puzzle-section section wrap" id="tuzla-puzzle" data-tuzla-puzzle data-state="loading" aria-labelledby="tuzla-puzzle-title">
-  <div class="tuzla-puzzle-card">
-    <div class="tuzla-puzzle-layout">
-      <header class="tuzla-puzzle-intro">
-        <span class="tuzla-puzzle-kicker">TUZLA · POGLED IZ ZLOKOVCA</span>
-        <h2 id="tuzla-puzzle-title">Tuzla, dio po dio</h2>
-        <p class="tuzla-puzzle-lead">Svaka potvrđena prijava otkriva jedan dio prave panorame Tuzle. Slika se sama sklapa kako naša zajednica raste — bez klikova i dodatnih koraka.</p>
-      </header>
 
-      <figure class="tuzla-puzzle-art" aria-labelledby="tuzla-puzzle-caption">
-        <div class="tuzla-puzzle-art__frame">
-          <img
-            class="tuzla-puzzle-photo"
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/TZEKLR_2018.jpg/1280px-TZEKLR_2018.jpg"
-            alt="Panoramski pogled na Tuzlu iz naselja Zlokovac, s gradskim naseljem i okolnim brdima." data-alt-en="Panoramic view of Tuzla from Zlokovac, with the city and surrounding hills." data-alt-de="Panoramablick auf Tuzla vom Stadtteil Zlokovac mit der Stadt und den umliegenden Hügeln."
-            width="1280"
-            height="483"
-            loading="lazy"
-            decoding="async"
-            fetchpriority="low">
-          <div class="tuzla-puzzle-grid" data-puzzle-grid aria-hidden="true" hidden></div>
-          <span class="tuzla-puzzle-location">TUZLA · PANORAMA GRADA</span>
-          <span class="tuzla-puzzle-image-progress" data-puzzle-image-progress>— / 60</span>
-        </div>
-        <figcaption id="tuzla-puzzle-caption">
-          Panorama Tuzle iz naselja Zlokovac. Fotografija: Irfan Huseinovic /
-          <a href="https://commons.wikimedia.org/wiki/File:TZEKLR_2018.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
-          · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
-          Fotografija je prikazana bez izmjena.
-        </figcaption>
-      </figure>
-
-      <div class="tuzla-puzzle-stats" aria-label="Napredak zajednice">
-        <article class="tuzla-puzzle-metric">
-          <span>POTVRĐENE PRIJAVE</span>
-          <strong data-puzzle-participants>—</strong>
-          <small>Jedan učesnik otkriva jedan dio</small>
-        </article>
-        <article class="tuzla-puzzle-metric tuzla-puzzle-metric--progress">
-          <div class="tuzla-puzzle-progress__heading">
-            <span>OTKRIVENI DIJELOVI</span>
-            <strong data-puzzle-count>— / 60</strong>
-          </div>
-          <div class="tuzla-puzzle-progress__track" role="progressbar" aria-label="Otkriveni dijelovi panorame Tuzle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-puzzle-progress-track>
-            <span class="tuzla-puzzle-progress__bar" data-puzzle-progress-bar></span>
-          </div>
-          <div class="tuzla-puzzle-milestones" aria-hidden="true">
-            <span data-puzzle-milestone="15">15</span>
-            <span data-puzzle-milestone="30">30</span>
-            <span data-puzzle-milestone="45">45</span>
-            <span data-puzzle-milestone="60">60</span>
-          </div>
-          <small>Etape zajedničkog otkrivanja panorame</small>
-        </article>
-      </div>
-
-      <div class="tuzla-puzzle-footer">
-        <p class="tuzla-puzzle-status" data-puzzle-status role="status" aria-live="polite">Panorama čeka prve potvrđene prijave.</p>
-        <p class="tuzla-puzzle-privacy">Prikaz koristi samo zbirni broj potvrđenih učesnika. Ne prikazujemo imena ni pojedinačne prijave.</p>
-        <a class="tuzla-puzzle-link" href="#poredak">Pogledaj rezultate zajednice <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="public-participants-section section wrap" id="odobreni-ucesnici" aria-labelledby="public-participants-title">
   <div class="section-heading">
@@ -1896,7 +1848,6 @@
       { selector: "#activity-feed", sources: ["./activity-feed.js?v=20261205-01"] },
       { selector: "[data-community-goal]", sources: ["./community-goal.js?v=20261203-04"] },
       { selector: "#volonteri", sources: ["./community-features.js?v=20261203-03"] },
-      { selector: "#tuzla-puzzle", sources: ["./tuzla-puzzle.js?v=20261209-01"] },
       { selector: "#zid-finishera", sources: ["./public-community.js?v=20261205-01"] }
     ];
     const started = new Set();
