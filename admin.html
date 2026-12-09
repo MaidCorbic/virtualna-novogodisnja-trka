@@ -13,7 +13,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <link rel="icon" href="./assets/favicon.svg?v=20261203-07" type="image/svg+xml" sizes="any">
   <link rel="shortcut icon" href="./assets/favicon.svg?v=20261203-07" type="image/svg+xml">
-  <link rel="stylesheet" href="./admin.css?v=20261209-04">
+  <link rel="stylesheet" href="./admin.css?v=20261209-05">
 </head>
 <body>
   <header class="admin-header">
@@ -204,7 +204,7 @@
         <div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Učesnik</th><th>Aktivnost</th><th>Datum</th><th>Udaljenost</th><th>Upozorenje</th><th>Radnja</th></tr></thead><tbody id="quality-center-body"><tr><td colspan="6" class="empty-cell">Podaci će biti učitani.</td></tr></tbody></table></div>
         <div class="table-pagination" id="quality-center-pagination" aria-label="Stranice kontrole kvaliteta"></div>
       </section>
-      <section class="admin-analytics" id="admin-analytics" aria-labelledby="admin-analytics-title">
+      <section class="admin-analytics event-analytics-panel" id="admin-analytics" aria-labelledby="admin-analytics-title">
         <div class="section-heading">
           <div><p class="eyebrow">ANALITIKA DOGAĐAJA</p><h2 id="admin-analytics-title">Kretanje i rezultati</h2></div>
           <span class="section-meta">Ažurira se pri osvježavanju podataka</span>
@@ -215,7 +215,7 @@
           <article class="analytics-card"><h3>Odobrene aktivnosti</h3><p>Kilometri po vrsti aktivnosti</p><div class="analytics-chart analytics-chart-horizontal" id="analytics-activity-chart" role="img" aria-label="Grafikon odobrenih kilometara po vrsti aktivnosti"></div></article>
         </div>
       </section>
-      <section class="panel data-panel" id="admin-advanced-analytics"><div class="section-heading"><div><p class="eyebrow">NAPREDNA ANALITIKA</p><h2>Države i najbolji rezultati</h2></div><button class="button button-quiet" id="advanced-analytics-refresh" type="button">Osvježi analitiku</button></div><div class="advanced-analytics-grid"><div><h3>Top 10 učesnika po kilometrima</h3><div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Učesnik</th><th>Kod</th><th>Odobreni km</th><th>Aktivnosti</th></tr></thead><tbody id="analytics-top-finishers"><tr><td colspan="4" class="empty-cell">Učitavanje…</td></tr></tbody></table></div></div><div><h3>Rezultati po državama</h3><div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Država</th><th>Učesnici</th><th>Odobreni km</th></tr></thead><tbody id="analytics-countries"><tr><td colspan="3" class="empty-cell">Učitavanje…</td></tr></tbody></table></div></div></div></section>
+      <section class="panel data-panel advanced-analytics-panel" id="admin-advanced-analytics"><div class="section-heading"><div><p class="eyebrow">NAPREDNA ANALITIKA</p><h2>Države i najbolji rezultati</h2></div><button class="button button-quiet" id="advanced-analytics-refresh" type="button">Osvježi analitiku</button></div><div class="advanced-analytics-grid"><article class="analytics-ranking-card"><div class="analytics-subheading"><span class="analytics-card-icon">TOP</span><div><h3>Najbolji rezultati</h3><p>Top 10 učesnika po odobrenim kilometrima</p></div></div><div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Učesnik</th><th>Kod</th><th>Odobreni km</th><th>Aktivnosti</th></tr></thead><tbody id="analytics-top-finishers"><tr><td colspan="4" class="empty-cell">Učitavanje…</td></tr></tbody></table></div></article><article class="analytics-ranking-card analytics-country-card"><div class="analytics-subheading"><span class="analytics-card-icon">SV</span><div><h3>Rezultati po državama</h3><p>Učešće i ukupni odobreni kilometri</p></div></div><div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Država</th><th>Učesnici</th><th>Odobreni km</th></tr></thead><tbody id="analytics-countries"><tr><td colspan="3" class="empty-cell">Učitavanje…</td></tr></tbody></table></div></article></div></section>
 
 
       <aside class="admin-registration-note" aria-label="Način prijave učesnika">
