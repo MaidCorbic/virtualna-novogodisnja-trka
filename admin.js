@@ -702,7 +702,36 @@ async function loadAssignableAdmins(){const {data,error}=await raceSupabase.rpc(
 const roleLabels={registration_admin:"Registracije i diplome",activity_moderator:"Moderator aktivnosti",support:"Podrška učesnicima",auditor:"Revizor",read_only:"Samo čitanje"};
 async function loadAdminRoleCenter(){const host=$("#admin-roles");if(!host)return;const {data:isSuper,error:superError}=await raceSupabase.rpc("is_event_super_admin");if(superError||isSuper!==true){host.hidden=true;return;}host.hidden=false;const {data,error}=await raceSupabase.rpc("admin_list_user_roles");if(error){setMessage($("#admin-role-message"),"Uloge nisu učitane: "+error.message,"error");return;}const body=$("#admin-role-body");body.replaceChildren();if(!(data||[]).length){const tr=document.createElement("tr"),td=cell("Nema dodatnih administratorskih uloga.","empty-cell");td.colSpan=4;tr.append(td);body.append(tr);return;}for(const item of data){const tr=document.createElement("tr"),remove=actionButton("Ukloni","reject",async()=>{if(!confirm("Ukloniti administratorsku ulogu za "+item.email+"?"))return;remove.disabled=true;const {error:e}=await raceSupabase.rpc("admin_remove_user_role",{p_email:item.email});if(e){setMessage($("#admin-role-message"),e.message,"error");remove.disabled=false;return;}await writeAuditLog("admin_role_removed","admin",item.user_id,"Uklonjena uloga za "+item.email,{role:item.role_key});await loadAdminRoleCenter();await loadAssignableAdmins();});tr.append(cell(item.email),cell(roleLabels[item.role_key]||item.role_key),cell(formatDate(item.assigned_at,true)),cell(remove));body.append(tr);}}
 $("#admin-role-form")?.addEventListener("submit",async event=>{event.preventDefault();const email=$("#admin-role-email").value.trim(),role=$("#admin-role-select").value,button=$("#admin-role-form button[type=submit]");button.disabled=true;try{const {error}=await raceSupabase.rpc("admin_set_user_role",{p_email:email,p_role_key:role});if(error)throw error;await writeAuditLog("admin_role_assigned","admin",email,"Dodijeljena administratorska uloga",{role});$("#admin-role-email").value="";setMessage($("#admin-role-message"),"Uloga je dodijeljena / ažurirana.","success");await loadAdminRoleCenter();await loadAssignableAdmins();}catch(e){setMessage($("#admin-role-message"),"Uloga nije sačuvana: "+e.message,"error");}finally{button.disabled=false;}});
-async function loadAdvancedAnalytics(){const top=$("#analytics-top-finishers"),countries=$("#analytics-countries");if(!top||!countries)return;const {data,error}=await raceSupabase.rpc("admin_advanced_analytics");if(error){top.replaceChildren();countries.replaceChildren();const a=document.createElement("tr"),ac=cell("Analitika nije dostupna za ovu ulogu.","empty-cell");ac.colSpan=4;a.append(ac);top.append(a);const b=document.createElement("tr"),bc=cell("Analitika nije dostupna za ovu ulogu.","empty-cell");bc.colSpan=3;b.append(bc);countries.append(b);return;}const rows=data||{};top.replaceChildren();for(const p of rows.top_finishers||[]){const tr=document.createElement("tr");tr.append(cell(p.full_name),cell(p.participant_code),cell(Number(p.approved_km).toFixed(2)+" km"),cell(p.activity_count));top.append(tr);}if(!top.children.length){const tr=document.createElement("tr"),td=cell("Još nema završenih aktivnosti.","empty-cell");td.colSpan=4;tr.append(td);top.append(tr);}countries.replaceChildren();for(const p of rows.countries||[]){const tr=document.createElement("tr");tr.append(cell(p.country),cell(p.participants),cell(Number(p.approved_km).toFixed(2)+" km"));countries.append(tr);}if(!countries.children.length){const tr=document.createElement("tr"),td=cell("Još nema podataka po državama.","empty-cell");td.colSpan=3;tr.append(td);countries.append(tr);}}
+async function loadAdvancedAnalytics(){
+ const top=$("#analytics-top-finishers"),countries=$("#analytics-countries");if(!top||!countries)return;
+ const {data,error}=await raceSupabase.rpc("admin_advanced_analytics");
+ if(error){
+  top.replaceChildren();countries.replaceChildren();
+  const a=document.createElement("tr"),ac=cell("Analitika nije dostupna za ovu ulogu.","empty-cell");ac.colSpan=4;a.append(ac);top.append(a);
+  const b=document.createElement("tr"),bc=cell("Analitika nije dostupna za ovu ulogu.","empty-cell");bc.colSpan=3;b.append(bc);countries.append(b);return;
+ }
+ const rows=data||{};top.replaceChildren();
+ (rows.top_finishers||[]).forEach((p,index)=>{
+  const tr=document.createElement("tr");
+  const rank=element("span","analytics-rank",String(index+1).padStart(2,"0"));
+  const name=element("div","analytics-person-cell");name.append(element("strong","",p.full_name||"—"),element("small","",p.participant_code||""));
+  const km=element("strong","analytics-metric",Number(p.approved_km||0).toFixed(2)+" km");
+  tr.append(cell(rank,"analytics-rank-cell"),cell(name,"analytics-name-cell"),cell(km,"analytics-km-cell"),cell(p.activity_count,"analytics-count-cell"));
+  setResponsiveCellLabels(tr,["Rang","Učesnik / kod","Odobreni kilometri","Aktivnosti"]);top.append(tr);
+ });
+ if(!top.children.length){const tr=document.createElement("tr"),td=cell("Još nema završenih aktivnosti.","empty-cell");td.colSpan=4;tr.append(td);top.append(tr);}
+ countries.replaceChildren();
+ (rows.countries||[]).forEach((p,index)=>{
+  const tr=document.createElement("tr");
+  const rank=element("span","analytics-rank analytics-country-rank",String(index+1).padStart(2,"0"));
+  const name=element("div","analytics-person-cell");name.append(element("strong","",p.country||"—"));
+  const participants=element("strong","analytics-metric",String(p.participants||0));
+  const km=element("strong","analytics-metric analytics-country-km",Number(p.approved_km||0).toFixed(2)+" km");
+  tr.append(cell(rank,"analytics-rank-cell"),cell(name,"analytics-name-cell"),cell(participants,"analytics-count-cell"),cell(km,"analytics-km-cell"));
+  setResponsiveCellLabels(tr,["Rang","Država","Učesnici","Odobreni kilometri"]);countries.append(tr);
+ });
+ if(!countries.children.length){const tr=document.createElement("tr"),td=cell("Još nema podataka po državama.","empty-cell");td.colSpan=4;tr.append(td);countries.append(tr);}
+}
 $("#advanced-analytics-refresh")?.addEventListener("click",()=>loadAdvancedAnalytics().catch(showDashboardLoadError));
 let publicNoticeRows=[];
 const noticeTypeLabels={info:"Informacija",success:"Pozitivna",warning:"Upozorenje",urgent:"Hitna"};
