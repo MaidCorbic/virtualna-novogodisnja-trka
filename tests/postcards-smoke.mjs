@@ -127,14 +127,25 @@ try {
         `postcards-${width}: speech is disabled on desktop`);
       assert.equal(await first.locator(".tuzla-postcard-back").getAttribute("aria-hidden"), "true",
         `postcards-${width}: desktop back starts hidden from assistive technology`);
-      await first.locator(".tuzla-postcard-flip").first().click();
-      assert.equal(await first.evaluate(node => node.classList.contains("is-flipped")), true,
-        `postcards-${width}: desktop card flips`);
+      assert.equal(await first.locator(".tuzla-postcard-flip").count(), 0,
+        `postcards-${width}: desktop flip buttons are removed`);
+      await first.hover();
+      await page.waitForFunction(() => {
+        const card = document.querySelector("#tuzla-postcards-grid .tuzla-postcard");
+        const back = card?.querySelector(".tuzla-postcard-back");
+        const inner = card?.querySelector(".tuzla-postcard-inner");
+        return back?.getAttribute("aria-hidden") === "false" && !back.inert &&
+          inner && getComputedStyle(inner).transform !== "none";
+      });
       assert.equal(await first.locator(".tuzla-postcard-back").getAttribute("aria-hidden"), "false",
-        `postcards-${width}: flipped content becomes accessible`);
-      await first.locator(".tuzla-postcard-flip-back").click();
-      assert.equal(await first.evaluate(node => node.classList.contains("is-flipped")), false,
-        `postcards-${width}: desktop card flips back`);
+        `postcards-${width}: hovering reveals and exposes the reverse`);
+      await page.mouse.move(5, 5);
+      await page.waitForFunction(() => {
+        const back = document.querySelector("#tuzla-postcards-grid .tuzla-postcard .tuzla-postcard-back");
+        return back?.getAttribute("aria-hidden") === "true" && back.inert;
+      });
+      assert.equal(await first.locator(".tuzla-postcard-back").getAttribute("aria-hidden"), "true",
+        `postcards-${width}: leaving the card hides the reverse again`);
     }
 
     await context.close();
