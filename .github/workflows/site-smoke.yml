@@ -44,6 +44,8 @@ jobs:
           BASE_URL=http://127.0.0.1:4173/ node tests/site-smoke.mjs
       - name: Run postcard archive checks
         run: BASE_URL=http://127.0.0.1:4173/ node tests/postcards-smoke.mjs
+      - name: Run holiday countdown carousel checks
+        run: BASE_URL=http://127.0.0.1:4173/ node tests/holiday-countdown-smoke.mjs
       - name: Upload browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
