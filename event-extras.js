@@ -163,13 +163,65 @@ async function loadPublicClubRanking() {
       clubRankingHost.append(empty);
       return;
     }
-    data.forEach((club) => {
+
+    // Collapse case, Unicode and whitespace variants into one club entry.
+    // The database ranking is based on approved registrations; if a normalized
+    // name appears more than once, combine its counts before sorting the list.
+    const uniqueClubs = new Map();
+    data.forEach((entry) => {
+      const clubName = String(entry?.club_name || "")
+        .normalize("NFKC")
+        .trim()
+        .replace(/\\s+/g, " ");
+      if (!clubName) return;
+      const key = clubName.toLocaleLowerCase("bs-BA");
+      const participantCount = Math.max(0, Number(entry.participant_count) || 0);
+      const approvedKm = Math.max(0, Number(entry.approved_km) || 0);
+      const existing = uniqueClubs.get(key);
+      if (existing) {
+        existing.participant_count += participantCount;
+        existing.approved_km += approvedKm;
+        if (participantCount > existing.display_count) {
+          existing.club_name = clubName;
+          existing.display_count = participantCount;
+        }
+      } else {
+        uniqueClubs.set(key, {
+          club_name: clubName,
+          participant_count: participantCount,
+          approved_km: approvedKm,
+          display_count: participantCount
+        });
+      }
+    });
+
+    const rankedClubs = [...uniqueClubs.values()]
+      .sort((a, b) =>
+        b.participant_count - a.participant_count ||
+        b.approved_km - a.approved_km ||
+        a.club_name.localeCompare(b.club_name, document.documentElement.lang || "bs")
+      )
+      .slice(0, 5);
+
+    if (!rankedClubs.length) {
+      const empty = document.createElement("li");
+      empty.className = "public-club-ranking-empty";
+      empty.textContent = labels.clubsEmpty;
+      clubRankingHost.append(empty);
+      return;
+    }
+
+    rankedClubs.forEach((club) => {
       const item = document.createElement("li");
       item.className = "public-club-ranking-row";
       const name = document.createElement("strong");
       name.className = "public-club-ranking-name";
-      name.textContent = club.club_name || "—";
-      item.append(name);
+      name.textContent = club.club_name;
+      const members = document.createElement("span");
+      members.className = "public-club-ranking-stats";
+      members.textContent = new Intl.NumberFormat(document.documentElement.lang || "bs")
+        .format(club.participant_count) + " " + labels.clubMembers;
+      item.append(name, members);
       clubRankingHost.append(item);
     });
   } catch (error) {
