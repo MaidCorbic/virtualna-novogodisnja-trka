@@ -272,3 +272,135 @@
   display:none!important;
   content:none!important;
 }
+
+
+/* December 2026 homepage refinements. */
+/* The video remains click-to-load; keep the play action visually centred on desktop and mobile. */
+#tuzla-video-frame-wrap {
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+}
+#tuzla-video-frame-wrap > .tuzla-video-load {
+  position:absolute!important;
+  z-index:2!important;
+  inset:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  text-align:center!important;
+}
+#tuzla-video-frame-wrap > iframe {
+  position:absolute!important;
+  inset:0!important;
+  z-index:1!important;
+}
+
+/* Desktop archive cards share the same row and face height; mobile layout is untouched. */
+@media(min-width:761px) {
+  #tuzla-postcards .tuzla-postcards-grid {
+    align-items:stretch!important;
+  }
+  #tuzla-postcards .tuzla-postcard {
+    display:flex!important;
+    align-self:stretch!important;
+    min-width:0!important;
+  }
+  #tuzla-postcards .tuzla-postcard-inner {
+    display:grid!important;
+    flex:1 1 auto!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:320px!important;
+  }
+  #tuzla-postcards .tuzla-postcard-face {
+    width:100%!important;
+    height:100%!important;
+    min-height:320px!important;
+  }
+}
+
+/* Keep the countdown heading as one phrase. The only word gap is the natural space
+   between "do" and "ponoći"; vertical breathing room belongs after the heading. */
+#new-year-title {
+  display:block!important;
+  margin:0 0 12px!important;
+  white-space:normal!important;
+}
+#new-year-title .new-year-countdown__first-line,
+#new-year-title em {
+  display:inline!important;
+  margin:0!important;
+  padding:0!important;
+}
+.new-year-countdown__content > p:not(.new-year-countdown__final) {
+  margin-top:0!important;
+}
+
+/* Footer copyright remains prominent while the live build marker sits at the right. */
+.site-footer .footer-bottom {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px 22px!important;
+}
+.site-footer .footer-bottom .footer-copyright {
+  display:inline-block!important;
+  font-size:clamp(16px,1.35vw,19px)!important;
+  font-weight:800!important;
+  line-height:1.55!important;
+}
+.site-footer .footer-site-version {
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  flex-wrap:wrap!important;
+  gap:4px 8px!important;
+  margin-left:auto!important;
+  color:#b7c7d7!important;
+  font:600 10px/1.4 Inter,sans-serif!important;
+  text-align:right!important;
+  white-space:nowrap!important;
+}
+.site-footer .footer-site-version__label {
+  color:#8ea6bc!important;
+  font-size:8px!important;
+  font-weight:900!important;
+  letter-spacing:.14em!important;
+}
+.site-footer .footer-site-version strong {
+  color:#f0d59e!important;
+  font-size:10px!important;
+  font-weight:900!important;
+  letter-spacing:.03em!important;
+}
+.site-footer .footer-site-version #footer-updated-date {
+  color:#b7c7d7!important;
+  font-size:10px!important;
+  font-weight:600!important;
+}
+@media(max-width:760px) {
+  .site-footer .footer-bottom {
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    justify-content:center!important;
+    gap:8px!important;
+  }
+  .site-footer .footer-bottom .footer-copyright {
+    font-size:15px!important;
+    text-align:left!important;
+  }
+  .site-footer .footer-site-version {
+    align-self:flex-end!important;
+    max-width:100%!important;
+    margin-left:0!important;
+    text-align:right!important;
+    justify-content:flex-end!important;
+  }
+}
