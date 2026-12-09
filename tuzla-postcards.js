@@ -7,7 +7,7 @@
 
   const copy = {
     bs: {
-      flip: "Okreni razglednicu", back: "Vrati razglednicu", santa: "Poruka Djeda Mraza",
+      santa: "Poruka Djeda Mraza",
       note: "Autorska poruka inspirisana godinom — nije historijski citat.",
       source: "Izvor događaja", photoSource: "Foto-arhiva", image: "Arhivska fotografija",
       cards: [
@@ -24,7 +24,7 @@
       ]
     },
     en: {
-      flip: "Turn postcard", back: "Return postcard", santa: "Santa's message",
+      santa: "Santa's message",
       note: "An original message inspired by the year — not a historical quote.",
       source: "Event source", photoSource: "Photo archive", image: "Archive photograph",
       cards: [
@@ -41,7 +41,7 @@
       ]
     },
     de: {
-      flip: "Postkarte umdrehen", back: "Postkarte zurückdrehen", santa: "Botschaft vom Weihnachtsmann",
+      santa: "Botschaft vom Weihnachtsmann",
       note: "Eine eigens verfasste, vom Jahr inspirierte Botschaft — kein historisches Zitat.",
       source: "Quelle des Ereignisses", photoSource: "Fotoarchiv", image: "Archivfoto",
       cards: [
@@ -73,9 +73,9 @@
   ];
 
   const translations = {
-    bs: { kicker: "TUZLA · NOVOGODIŠNJA ARHIVA · 2016–2025", title: "Deset godina novogodišnjih uspomena.", intro: "Od prvih velikih okupljanja na Trgu slobode do zimskih večeri koje su nas podsjetile koliko znači biti zajedno. Svaka godina čuva svoju priču i poruku Djeda Mraza.", count: "10 razglednica · 2016–2025", hint: "Dodirni ili klikni fotografiju da je okreneš", footnote: "Fotografije su arhivski prikazi događaja i zimskog ambijenta, uz navedene izvore i autore. Poruke Djeda Mraza su autorski tekstovi inspirisani godinama i događajima, a ne historijski citati." },
-    en: { kicker: "TUZLA · NEW YEAR ARCHIVE · 2016–2025", title: "Ten years of New Year memories.", intro: "From the first large gatherings at Freedom Square to winter evenings that reminded us why being together matters. Each year holds its own story and Santa's message.", count: "10 postcards · 2016–2025", hint: "Tap or click a photograph to turn it", footnote: "Photographs are archival views of events and the winter atmosphere, with sources and credits listed. Santa's messages are original texts inspired by each year, not historical quotations." },
-    de: { kicker: "TUZLA · NEUJAHRSARCHIV · 2016–2025", title: "Zehn Jahre voller Neujahrserinnerungen.", intro: "Von den ersten großen Treffen auf dem Freiheitsplatz bis zu Winterabenden, die uns daran erinnerten, wie wichtig Gemeinschaft ist. Jedes Jahr bewahrt seine eigene Geschichte und Botschaft des Weihnachtsmanns.", count: "10 Postkarten · 2016–2025", hint: "Tippe oder klicke auf ein Foto, um es umzudrehen", footnote: "Die Fotos zeigen archivierte Ereignisse und winterliche Eindrücke; Quellen und Bildnachweise sind angegeben. Die Botschaften des Weihnachtsmanns sind eigens verfasste Texte, keine historischen Zitate." }
+    bs: { kicker: "TUZLA · NOVOGODIŠNJA ARHIVA · 2016–2025", title: "Deset godina novogodišnjih uspomena.", intro: "Od prvih velikih okupljanja na Trgu slobode do zimskih večeri koje su nas podsjetile koliko znači biti zajedno. Svaka godina čuva svoju priču i poruku Djeda Mraza.", count: "10 razglednica · 2016–2025", hint: "Pređi mišem preko razglednice da otkriješ poruku", footnote: "Fotografije su arhivski prikazi događaja i zimskog ambijenta, uz navedene izvore i autore. Poruke Djeda Mraza su autorski tekstovi inspirisani godinama i događajima, a ne historijski citati." },
+    en: { kicker: "TUZLA · NEW YEAR ARCHIVE · 2016–2025", title: "Ten years of New Year memories.", intro: "From the first large gatherings at Freedom Square to winter evenings that reminded us why being together matters. Each year holds its own story and Santa's message.", count: "10 postcards · 2016–2025", hint: "Hover over a postcard to reveal its message", footnote: "Photographs are archival views of events and the winter atmosphere, with sources and credits listed. Santa's messages are original texts inspired by each year, not historical quotations." },
+    de: { kicker: "TUZLA · NEUJAHRSARCHIV · 2016–2025", title: "Zehn Jahre voller Neujahrserinnerungen.", intro: "Von den ersten großen Treffen auf dem Freiheitsplatz bis zu Winterabenden, die uns daran erinnerten, wie wichtig Gemeinschaft ist. Jedes Jahr bewahrt seine eigene Geschichte und Botschaft des Weihnachtsmanns.", count: "10 Postkarten · 2016–2025", hint: "Bewege den Mauszeiger über die Postkarte, um die Botschaft zu entdecken", footnote: "Die Fotos zeigen archivierte Ereignisse und winterliche Eindrücke; Quellen und Bildnachweise sind angegeben. Die Botschaften des Weihnachtsmanns sind eigens verfasste Texte, keine historischen Zitate." }
   };
 
   const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
@@ -103,14 +103,11 @@
         <article class="tuzla-postcard" data-postcard-year="${record.year}">
           <div class="tuzla-postcard-inner">
             <div class="tuzla-postcard-face tuzla-postcard-front">
-              <img class="tuzla-postcard-photo" src="${record.image}" alt="${escapeHtml(record.alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <img class="tuzla-postcard-photo" src="${record.image}" alt="${escapeHtml(record.alt)}" width="640" height="420" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer">
               <span class="tuzla-postcard-photo-credit">${escapeHtml(record.credit)}</span>
               <div class="tuzla-postcard-front-copy">
                 <span class="tuzla-postcard-year">${record.year}</span>
                 <strong class="tuzla-postcard-title">${escapeHtml(card[0])}</strong>
-                <button class="tuzla-postcard-flip" type="button" data-postcard-flip aria-pressed="false" aria-label="${strings.flip}">
-                  <span aria-hidden="true">↻</span> ${strings.flip}
-                </button>
               </div>
             </div>
             <div class="tuzla-postcard-face tuzla-postcard-back" aria-hidden="true">
@@ -127,7 +124,6 @@
                   <a class="tuzla-postcard-source" href="${record.source}" target="_blank" rel="noopener noreferrer">${sourceLabel} ↗</a>
                   ${record.photoSource ? `<a class="tuzla-postcard-source" href="${record.photoSource}" target="_blank" rel="noopener noreferrer">${strings.photoSource} ↗</a>` : ""}
                 </span>
-                <button class="tuzla-postcard-flip tuzla-postcard-flip-back" type="button" data-postcard-flip aria-pressed="true" aria-label="${strings.back}">${strings.back}</button>
               </div>
               <p class="tuzla-postcard-note">${strings.note}</p>
             </div>
@@ -135,36 +131,32 @@
         </article>`;
     }).join("");
 
-    const compactLayout = window.matchMedia("(max-width: 760px)").matches;
+    const hoverEnabled = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     grid.querySelectorAll(".tuzla-postcard").forEach((cardElement) => {
-      const buttons = cardElement.querySelectorAll("[data-postcard-flip]");
       const front = cardElement.querySelector(".tuzla-postcard-front");
       const back = cardElement.querySelector(".tuzla-postcard-back");
-      if (compactLayout) cardElement.classList.remove("is-flipped");
-
-      buttons.forEach((button) => { button.hidden = compactLayout; });
-      front.setAttribute("aria-hidden", "false");
-      back.setAttribute("aria-hidden", String(!compactLayout));
-      front.inert = false;
-      back.inert = !compactLayout;
-      front.addEventListener("click", (event) => {
-        if (compactLayout || event.target.closest("[data-postcard-flip]")) return;
-        buttons[0].click();
-      });
-      buttons.forEach((button) => {
-        button.addEventListener("click", () => {
-          if (window.matchMedia("(max-width: 760px)").matches) return;
-          const flipped = cardElement.classList.toggle("is-flipped");
-          front.setAttribute("aria-hidden", String(flipped));
-          back.setAttribute("aria-hidden", String(!flipped));
-          front.inert = flipped;
-          back.inert = !flipped;
-          buttons.forEach((item) => item.setAttribute("aria-pressed", String(flipped)));
-          const target = cardElement.querySelector(flipped ? ".tuzla-postcard-flip-back" : ".tuzla-postcard-front [data-postcard-flip]");
-          if (target) target.focus({ preventScroll: true });
-        });
-      });
       const photo = cardElement.querySelector(".tuzla-postcard-photo");
+
+      // Desktop: expose the reverse only while the pointer is over the card.
+      // Touch devices: keep both sides readable without requiring a click.
+      if (hoverEnabled) {
+        back.setAttribute("aria-hidden", "true");
+        back.inert = true;
+        cardElement.addEventListener("mouseenter", () => {
+          back.setAttribute("aria-hidden", "false");
+          back.inert = false;
+        });
+        cardElement.addEventListener("mouseleave", () => {
+          back.setAttribute("aria-hidden", "true");
+          back.inert = true;
+        });
+      } else {
+        front.setAttribute("aria-hidden", "false");
+        back.setAttribute("aria-hidden", "false");
+        front.inert = false;
+        back.inert = false;
+      }
+
       photo.addEventListener("error", () => {
         photo.classList.add("is-unavailable");
         photo.removeAttribute("src");
@@ -180,7 +172,4 @@
 
   render();
   window.addEventListener("race-language-change", render);
-  const postcardBreakpoint = window.matchMedia("(max-width: 760px)");
-  if (postcardBreakpoint.addEventListener) postcardBreakpoint.addEventListener("change", render);
-  else postcardBreakpoint.addListener(render);
 })();
