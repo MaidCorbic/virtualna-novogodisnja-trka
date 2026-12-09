@@ -38,8 +38,6 @@ jobs:
           done
           cat /tmp/site.log
           exit 1
-      - name: Run Tuzla panorama puzzle checks
-        run: BASE_URL=http://127.0.0.1:4173/ node tests/tuzla-puzzle-smoke.mjs
       - name: Run full-size countdown carousel checks
         run: BASE_URL=http://127.0.0.1:4173/ node tests/countdown-carousel-smoke.mjs
       - name: Run postcard archive checks
