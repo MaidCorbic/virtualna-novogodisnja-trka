@@ -504,23 +504,23 @@
             <option value="2">2×</option>
           </select>
         </div>
-        <aside class="tuzla-anthem" aria-label="Himna virtualne trke">
-          <div class="tuzla-anthem__identity">
-            <span class="tuzla-anthem__mark" aria-hidden="true">
-              <svg viewBox="0 0 24 24" focusable="false"><path d="M9 18V5l11-2v13M9 18c0 1.7-1.8 3-4 3s-4-1.1-4-2.7S2.8 15.5 5 15.5s4 1.1 4 2.5Zm11-2c0 1.7-1.8 3-4 3s-4-1.1-4-2.7 1.8-2.8 4-2.8 4 1.1 4 2.5ZM9 8l11-2"/></svg>
-            </span>
-            <span class="tuzla-anthem__copy">
-              <span class="tuzla-anthem__eyebrow">HIMNA VIRTUALNE TRKE</span>
-              <strong>Grad na zrnu soli</strong>
-              <small>Pjesma posvećena Tuzli</small>
-            </span>
+        <section class="tuzla-anthem" id="tuzla-anthem" aria-labelledby="tuzla-anthem-title">
+          <header class="tuzla-anthem__heading">
+            <span class="tuzla-video-kicker">HIMNA VIRTUALNE TRKE</span>
+            <h2 id="tuzla-anthem-title">Grad na zrnu soli</h2>
+            <p>Muzička posveta Tuzli i energiji koja nas okuplja na startu.</p>
+          </header>
+          <div class="tuzla-anthem__player-wrap" id="tuzla-anthem-player-wrap">
+            <button class="tuzla-anthem__load" id="tuzla-anthem-load" type="button" aria-describedby="tuzla-anthem-status">
+              <span class="tuzla-anthem__play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.5c0-.8.9-1.3 1.6-.8l9.1 6.3a1.2 1.2 0 0 1 0 2l-9.1 6.3c-.7.5-1.6 0-1.6-.8z"/></svg>
+              </span>
+              <span class="tuzla-anthem__load-label">Poslušaj himnu</span>
+              <small>Reprodukcija počinje tek nakon tvog klika.</small>
+            </button>
           </div>
-          <a class="tuzla-anthem__link" href="https://www.youtube.com/watch?v=DvyW8oVLUcY" target="_blank" rel="noopener noreferrer" aria-label="Poslušaj pjesmu Grad na zrnu soli na YouTubeu">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.6 7.2a2.9 2.9 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.9 2.9 0 0 0-2 2A30 30 0 0 0 2 12a30 30 0 0 0 .4 4.8 2.9 2.9 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.9 2.9 0 0 0 2-2A30 30 0 0 0 22 12a30 30 0 0 0-.4-4.8ZM10 15.3V8.7l5.7 3.3-5.7 3.3Z"/></svg>
-            <span>Slušaj na YouTubeu</span>
-            <span class="tuzla-anthem__arrow" aria-hidden="true">↗</span>
-          </a>
-        </aside>
+          <p class="tuzla-anthem__status" id="tuzla-anthem-status" role="status" aria-live="polite">Himna se ne učitava dok ne odabereš reprodukciju.</p>
+        </section>
       </div>
     </section>
 
@@ -1822,6 +1822,7 @@
   <script src="./new-year-progress.js?v=20261129-03" defer></script>
   <script src="./new-year-countdown.js?v=20261209-04" defer></script>
   <script src="./tuzla-video.js?v=20261208-02" defer></script>
+  <script src="./tuzla-anthem.js?v=20261209-01" defer></script>
   <script src="./radio-player.js?v=20261208-01" defer></script>
   <script type="module">
     // Feedback dialog is non-critical; load it when the browser is idle.
