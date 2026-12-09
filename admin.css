@@ -997,3 +997,55 @@ body:has(#login-panel:not([hidden])) .login-panel{width:min(1000px,100%);margin:
  .email-outbox-table tbody td.empty-cell{display:block;grid-column:1/-1;padding:16px;text-align:center}
  .email-outbox-table tbody td.empty-cell:before{display:none}
 }
+
+
+/* TECHNICAL OVERSIGHT — service status dashboard */
+.system-health-panel{
+ position:relative;overflow:hidden;
+ background:linear-gradient(145deg,color-mix(in srgb,var(--green-bg) 24%,var(--paper)) 0,var(--paper) 230px);
+}
+.system-health-panel>.section-heading{align-items:center;margin-bottom:16px}
+.system-health-panel>.section-heading h2{font-size:clamp(20px,2vw,25px)}
+.system-health-panel>.section-heading:before{
+ content:"LIVE CHECKS";display:inline-flex;align-items:center;order:2;margin-left:auto;
+ padding:6px 9px;border:1px solid var(--line);border-radius:99px;background:var(--paper);
+ color:var(--muted);font-size:8px;font-weight:850;letter-spacing:.08em;
+}
+.system-health-panel #system-health-refresh{order:3;min-height:40px;border-radius:10px}
+.system-health-panel .health-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 15px;
+}
+.system-health-panel .health-item{
+ display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 10px;
+ min-width:0;min-height:91px;padding:13px;border:1px solid var(--line);border-radius:13px;
+ background:var(--paper);box-shadow:0 3px 13px rgba(17,38,59,.03);
+}
+.system-health-panel .health-indicator{
+ grid-column:1/-1;width:max-content;max-width:100%;padding:4px 8px;border-radius:99px;
+ font-size:8px;font-weight:900;letter-spacing:.06em;
+}
+.system-health-panel .health-indicator.is-ok{background:var(--green-bg);color:var(--green)}
+.system-health-panel .health-indicator.is-error{background:var(--red-bg);color:var(--red)}
+.system-health-panel .health-indicator.is-warning{background:var(--amber-bg);color:var(--amber)}
+.system-health-panel .health-item>strong{grid-column:1/-1;color:var(--ink);font-size:12px;line-height:1.35}
+.system-health-panel .health-item>small{grid-column:1/-1;color:var(--muted);font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.system-health-panel .health-metrics{
+ display:block;margin:0;padding:15px 16px;border:1px solid color-mix(in srgb,var(--blue) 22%,var(--line));
+ border-radius:13px;background:var(--blue-bg);color:var(--ink-soft);
+ font-size:11px;line-height:1.85;overflow-wrap:anywhere;
+}
+.system-health-panel #system-health-note{
+ margin:0 0 12px;padding:9px 11px;border-radius:9px;background:var(--paper-soft);
+ color:var(--muted);font-size:10px;line-height:1.6;
+}
+@media(max-width:850px){.system-health-panel .health-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+ .system-health-panel{padding:16px!important;border-radius:16px}
+ .system-health-panel>.section-heading{display:grid;grid-template-columns:1fr auto;gap:10px}
+ .system-health-panel>.section-heading:before{grid-column:1;grid-row:2;margin:0}
+ .system-health-panel #system-health-refresh{grid-column:2;grid-row:1/3;width:auto;align-self:center}
+ .system-health-panel .health-grid{grid-template-columns:1fr;gap:8px}
+ .system-health-panel .health-item{grid-template-columns:1fr;gap:6px;min-height:0;padding:12px}
+ .system-health-panel .health-indicator,.system-health-panel .health-item>strong,.system-health-panel .health-item>small{grid-column:1}
+ .system-health-panel .health-metrics{padding:12px;font-size:10px}
+}
