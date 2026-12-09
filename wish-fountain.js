@@ -140,10 +140,9 @@ import { getPublicEventStats } from "./public-event-stats.js";
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        root.classList.add("is-in-view");
-        observer.unobserve(root);
-        loadStats();
+        const inView = entry.isIntersecting;
+        root.classList.toggle("is-in-view", inView);
+        if (inView) loadStats();
       });
     }, { rootMargin: "160px 0px", threshold: 0.05 });
     observer.observe(root);

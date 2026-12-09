@@ -82,7 +82,19 @@ try {
       "The fountain section does not create horizontal overflow");
     assert.ok(layout.sceneWidth <= layout.viewportWidth,
       "The scene never exceeds the device viewport");
-    assert.equal(getCalls(), 1, "The shared aggregate query runs only once for the page");
+
+    // Decorative SVG motion is active only while the scene is near the viewport.
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForFunction(() => {
+      const node = document.querySelector("#fontana-zelja");
+      return node && !node.classList.contains("is-in-view");
+    }, null, { timeout: 5000 });
+    assert.equal(await section.evaluate(node => node.classList.contains("is-in-view")), false,
+      "Fountain animations pause when the section leaves the viewport");
+
+    await section.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector("#fontana-zelja")?.classList.contains("is-in-view"), null, { timeout: 5000 });
+    assert.equal(getCalls(), 1, "Re-entering the viewport does not make another statistics request");
     await context.close();
     console.log("PASS Wish Fountain responsive layout and live stats at " + width + "px");
   }
