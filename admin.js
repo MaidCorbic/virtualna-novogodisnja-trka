@@ -608,32 +608,76 @@ async function loadDiplomaCenter(){
  for(const p of diplomaCenterRows){const tr=document.createElement("tr"),person=element("div","");person.append(element("strong","",p.full_name),element("small","secondary-cell",p.achievement_approved?"Diploma odobrena":"Čeka odluku"));const cert=p.certificate&&!p.certificate.revoked_at?p.certificate.certificate_number:(p.certificate?.revoked_at?"Povučena":"—");const action=actionButton(p.achievement_approved?"Poništi odobrenje":"Izdaj diplomu",p.achievement_approved?"reject":"approve",async()=>{await updateAchievement(p,!p.achievement_approved);});action.disabled=!adminCan("diplomas.manage");tr.append(cell(person),cell(p.participant_code),cell(new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(p.approved_km)+" km"),cell(p.achievement_approved?"Odobrena":"Nije odobrena"),cell(cert),cell(action));body.append(tr);}
 }
 async function loadQualityCenter(){
- const section=$("#admin-quality"),body=$("#quality-center-body");if(!body)return;if(!adminCan("activities.read")){if(section)section.hidden=true;return;}if(section)section.hidden=false;
- const query=raceSupabase.from("activity_submissions")
-  .select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,review_status,participants!activity_submissions_participant_id_fkey(full_name,participant_code,created_at)",{count:"exact"})
-  .order("activity_date",{ascending:false}).order("id",{ascending:false});
- const {data,error,count}=await withOffsetLimit(query,qualityPage*QUALITY_PAGE_SIZE,QUALITY_PAGE_SIZE);
+ const section=$("#admin-quality"),body=$("#quality-center-body");if(!body)return;
+ if(!adminCan("activities.read")){if(section)section.hidden=true;return;}if(section)section.hidden=false;
+ const term=safeFilterText($("#quality-search")?.value||"");
+ const status=$("#quality-status-filter")?.value||"all";
+ const issueFilter=$("#quality-issue-filter")?.value||"all";
+ let q=raceSupabase.from("activity_submissions")
+  .select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,submission_method,source_provider,source_activity_id,source_athlete_id,review_status,created_at,review_note,participant_note,moderation_checklist,evidence_review_status,participants!activity_submissions_participant_id_fkey(full_name,participant_code,created_at)",{count:"exact"});
+ if(status!=="all")q=q.eq("review_status",status);
+ if(term){
+  const {data:matched,error:matchError}=await raceSupabase.from("participants").select("id").or(["full_name","participant_code"].map(k=>k+".ilike.%"+term+"%").join(",")).limit(1000);
+  if(matchError)throw matchError;
+  const ids=(matched||[]).map(x=>x.id);
+  const ors=["participant_note.ilike.%"+term+"%","activity_type.ilike.%"+term+"%"];
+  if(ids.length)ors.push("participant_id.in.("+ids.join(",")+")");
+  q=q.or(ors.join(","));
+ }
+ const {data,error,count}=await withOffsetLimit(q.order("activity_date",{ascending:false}).order("id",{ascending:false}),qualityPage*QUALITY_PAGE_SIZE,QUALITY_PAGE_SIZE);
  if(error)throw error;
  const rows=data||[];qualityTotal=count||0;
  const duplicateResult=rows.length?await raceSupabase.rpc("admin_activity_duplicate_flags",{p_activity_ids:rows.map(x=>x.id)}):{data:[],error:null};
  if(duplicateResult.error)throw duplicateResult.error;
  const duplicateIds=new Set((duplicateResult.data||[]).filter(x=>x.is_duplicate).map(x=>x.activity_id));
  const flags=[];
- for(const x of rows){const p=Array.isArray(x.participants)?x.participants[0]:x.participants||{},warnings=[];
-  if(!(x.proof_object_path||x.photo_object_path))warnings.push("Nedostaje dokaz");
-  if(String(x.activity_date)<EVENT_START_DATE||String(x.activity_date)>participantActivityDeadline(p))warnings.push("Datum izvan roka učesnika");
-  if(Number(x.distance_km)>50)warnings.push("Neuobičajeno velika distanca (>50 km)");
-  if(duplicateIds.has(x.id))warnings.push("Mogući duplikat istog dana");
-  if(warnings.length)flags.push({id:x.id,person:p.full_name||"Nepoznat učesnik",code:p.participant_code||"",type:activityLabels[x.activity_type]||x.activity_type,date:x.activity_date,km:Number(x.distance_km),status:x.review_status,warnings:warnings.join(" · ")});
+ for(const activity of rows){
+  const p=Array.isArray(activity.participants)?activity.participants[0]:activity.participants||{};
+  const warnings=[];
+  if(!(activity.proof_object_path||activity.photo_object_path)&&activity.submission_method!=="manual")warnings.push({key:"missing_evidence",label:"Nedostaje dokaz"});
+  if(activity.submission_method==="manual"&&!(activity.proof_object_path||activity.photo_object_path))warnings.push({key:"manual_entry",label:"Ručni unos bez dokaza"});
+  const deadline=participantActivityDeadline(p);
+  if(String(activity.activity_date)<EVENT_START_DATE||String(activity.activity_date)>deadline)warnings.push({key:"outside_period",label:"Datum izvan roka učesnika"});
+  if(Number(activity.distance_km)>50)warnings.push({key:"high_distance",label:"Neuobičajeno velika distanca (>50 km)"});
+  if(duplicateIds.has(activity.id))warnings.push({key:"duplicate",label:"Mogući duplikat — provjeri isti datum/dokaz"});
+  const waitingHours=Math.max(0,(Date.now()-new Date(activity.created_at).getTime())/3600000);
+  if(activity.review_status==="pending"&&waitingHours>=24)warnings.push({key:"overdue",label:waitingHours>=48?"Čeka preko 48 sati":"Čeka preko 24 sata"});
+  if(activity.source_provider==="strava"&&(!activity.source_activity_id||!activity.source_athlete_id))warnings.push({key:"strava_metadata",label:"Nedostaju Strava identifikatori"});
+  if(warnings.length)flags.push({id:activity.id,person:p.full_name||"Nepoznat učesnik",code:p.participant_code||"",type:activityLabels[activity.activity_type]||activity.activity_type,date:activity.activity_date,km:Number(activity.distance_km),status:activity.review_status,warnings,activity});
  }
  qualityCenterRows=flags;
+ const visibleFlags=issueFilter==="all"?flags:flags.filter(x=>x.warnings.some(w=>w.key===issueFilter));
  const summary=$("#quality-center-summary");summary.replaceChildren();
- const counts=[["Provjereno na stranici",rows.length],["Upozorenja",flags.length],["Nedostaje dokaz",flags.filter(x=>x.warnings.includes("Nedostaje dokaz")).length],["Mogući duplikati",flags.filter(x=>x.warnings.includes("duplikat")).length]];
- for(const [label,value] of counts){const card=element("div","quality-summary-card");card.append(element("strong","",String(value)),element("small","",label));summary.append(card);}
- $("#quality-center-count").textContent=flags.length+" upozorenja · "+qualityTotal+" aktivnosti ukupno";
+ const counts=[
+  ["Provjereno na stranici",rows.length,"neutral"],
+  ["Upozorenja",flags.length,"warning"],
+  ["Nedostaje dokaz",flags.filter(x=>x.warnings.some(w=>["missing_evidence","manual_entry"].includes(w.key))).length,"danger"],
+  ["Mogući duplikati",flags.filter(x=>x.warnings.some(w=>w.key==="duplicate")).length,"warning"],
+  ["Rok obrade prekoračen",flags.filter(x=>x.warnings.some(w=>w.key==="overdue")).length,"danger"]
+ ];
+ for(const [label,value,tone] of counts){const card=element("div","quality-summary-card quality-summary-"+tone);card.append(element("strong","",String(value)),element("small","",label));summary.append(card);}
+ const countLabel=$("#quality-center-count");
+ if(countLabel)countLabel.textContent=flags.length+" upozorenja · "+qualityTotal+" aktivnosti";
+ const updated=$("#quality-center-updated");if(updated)updated.textContent="Provjereno: "+formatDate(new Date().toISOString(),true);
  body.replaceChildren();
- if(!flags.length){const tr=document.createElement("tr"),td=cell(rows.length?"Nema upozorenja na ovoj stranici.":"Nema evidentiranih aktivnosti.","empty-cell");td.colSpan=6;tr.append(td);body.append(tr);}
- for(const x of flags){const tr=document.createElement("tr"),person=element("div","");person.append(element("strong","",x.person),element("small","secondary-cell",x.code));const action=actionButton("Otvori aktivnosti","secondary",()=>{const search=$("#activity-search");if(search){search.value=x.code||x.person;activityPage=0;loadActivitiesPage().catch(showDashboardLoadError);}document.querySelector("#admin-activities")?.scrollIntoView({behavior:"smooth"});});tr.append(cell(person),cell(x.type),cell(formatDate(x.date)),cell(x.km+" km"),cell(element("span","review-warning",x.warnings)),cell(action));body.append(tr);}
+ if(!visibleFlags.length){
+  const tr=document.createElement("tr"),td=cell(rows.length?(flags.length?"Nema upozorenja za odabrani filter na ovoj stranici.":"Nema upozorenja na ovoj stranici."):"Nema aktivnosti koje odgovaraju filterima.","empty-cell");
+  td.colSpan=6;tr.append(td);body.append(tr);
+ }
+ for(const x of visibleFlags){
+  const tr=document.createElement("tr"),person=element("div","quality-person");
+  person.append(element("strong","",x.person),element("small","secondary-cell",x.code||"Bez koda"));
+  const issueList=element("div","quality-warning-list");
+  for(const warning of x.warnings)issueList.append(element("span","quality-warning-chip quality-warning-"+warning.key,warning.label));
+  const status=statusPill(x.status);
+  const action=actionButton("Detaljno provjeri","secondary",()=>openActivityDetails(x.activity));
+  tr.append(cell(person),cell(x.type),cell(formatDate(x.date)),cell(new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(x.km)+" km"),cell(issueList),cell(element("div","quality-row-actions",null)));
+  tr.lastElementChild.replaceChildren(status,action);
+  setResponsiveCellLabels(tr,["Učesnik","Aktivnost","Datum","Udaljenost","Nalazi provjere","Status / radnja"]);
+  body.append(tr);
+ }
+ const filterNote=$("#quality-filter-note");
+ if(filterNote)filterNote.textContent=issueFilter==="all"?"Provjera obuhvata sve zapise na ovoj stranici.":"Prikazani su samo zapisi s odabranim upozorenjem na ovoj stranici.";
  renderPagination($("#quality-center-pagination"),qualityTotal,qualityPage,QUALITY_PAGE_SIZE,next=>{qualityPage=next;loadQualityCenter().catch(showDashboardLoadError);});
 }
 async function loadAdminPermissions(){const {data,error}=await raceSupabase.rpc("admin_get_my_permissions");if(error)throw error;adminPermissions=data||{};}
