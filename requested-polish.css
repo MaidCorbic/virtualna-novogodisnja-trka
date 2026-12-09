@@ -496,3 +496,80 @@ html[data-palette] .new-year-countdown__panel--orthodox {
     font-size:9px!important;
   }
 }
+
+
+/* Christmas countdowns: crisp white typography and a refined glass timer. */
+.new-year-countdown__panel:is(.new-year-countdown__panel--christmas, .new-year-countdown__panel--orthodox) .new-year-countdown__eyebrow,
+.new-year-countdown__panel:is(.new-year-countdown__panel--christmas, .new-year-countdown__panel--orthodox) .new-year-countdown__content h2,
+.new-year-countdown__panel:is(.new-year-countdown__panel--christmas, .new-year-countdown__panel--orthodox) .new-year-countdown__content h2 em,
+.new-year-countdown__panel:is(.new-year-countdown__panel--christmas, .new-year-countdown__panel--orthodox) .new-year-countdown__content > p:not(.new-year-countdown__final),
+.new-year-countdown__panel:is(.new-year-countdown__panel--christmas, .new-year-countdown__panel--orthodox) .new-year-countdown__unit strong,
+.new-year-countdown__panel:is(.new-year-countdown__panel--christmas, .new-year-countdown__panel--orthodox) .new-year-countdown__unit span,
+.new-year-countdown__panel:is(.new-year-countdown__panel--christmas, .new-year-countdown__panel--orthodox) .new-year-countdown__final {
+  color:#fff!important;
+}
+
+.new-year-countdown__panel:is(.new-year-countdown__panel--christmas, .new-year-countdown__panel--orthodox) .new-year-countdown__timer {
+  gap:12px!important;
+  margin-top:21px!important;
+}
+
+.new-year-countdown__panel:is(.new-year-countdown__panel--christmas, .new-year-countdown__panel--orthodox) .new-year-countdown__unit {
+  position:relative!important;
+  overflow:hidden!important;
+  padding:clamp(13px,2vw,18px) 9px 15px!important;
+  border:1px solid rgba(255,255,255,.36)!important;
+  border-radius:16px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.065))!important;
+  color:#fff!important;
+  box-shadow:0 12px 26px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.2)!important;
+  -webkit-backdrop-filter:blur(9px)!important;
+  backdrop-filter:blur(9px)!important;
+}
+
+.new-year-countdown__panel:is(.new-year-countdown__panel--christmas, .new-year-countdown__panel--orthodox) .new-year-countdown__unit::before {
+  content:""!important;
+  position:absolute!important;
+  top:0!important;
+  left:18%!important;
+  width:64%!important;
+  height:1px!important;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.82),transparent)!important;
+  pointer-events:none!important;
+}
+
+.new-year-countdown__panel:is(.new-year-countdown__panel--christmas, .new-year-countdown__panel--orthodox) .new-year-countdown__unit strong {
+  color:#fff!important;
+  font-family:"Sora",Inter,sans-serif!important;
+  font-size:clamp(27px,4.5vw,43px)!important;
+  font-weight:800!important;
+  letter-spacing:-.045em!important;
+  line-height:1.08!important;
+  text-shadow:0 2px 16px rgba(255,255,255,.16)!important;
+}
+
+.new-year-countdown__panel:is(.new-year-countdown__panel--christmas, .new-year-countdown__panel--orthodox) .new-year-countdown__unit span {
+  margin-top:8px!important;
+  color:rgba(255,255,255,.92)!important;
+  font-size:9px!important;
+  font-weight:800!important;
+  letter-spacing:.13em!important;
+}
+
+@media(max-width:600px) {
+  .new-year-countdown__panel:is(.new-year-countdown__panel--christmas, .new-year-countdown__panel--orthodox) .new-year-countdown__timer {
+    gap:9px!important;
+    margin-top:18px!important;
+  }
+  .new-year-countdown__panel:is(.new-year-countdown__panel--christmas, .new-year-countdown__panel--orthodox) .new-year-countdown__unit {
+    border-radius:14px!important;
+    padding:13px 7px 12px!important;
+  }
+  .new-year-countdown__panel:is(.new-year-countdown__panel--christmas, .new-year-countdown__panel--orthodox) .new-year-countdown__unit strong {
+    font-size:clamp(25px,7vw,36px)!important;
+  }
+  .new-year-countdown__panel:is(.new-year-countdown__panel--christmas, .new-year-countdown__panel--orthodox) .new-year-countdown__unit span {
+    font-size:8px!important;
+    letter-spacing:.1em!important;
+  }
+}
