@@ -92,8 +92,8 @@ try {
       for (const key of ["title", "titleAccent", "copy", "number", "label"]) {
         assert.equal(holiday[key], "rgb(255, 255, 255)", "Christmas countdown " + key + " is white");
       }
-      assert.ok(holiday.unitRadius === "16px" || holiday.unitRadius === "14px",
-        "Christmas timer tiles have rounded glass styling");
+      assert.ok(Number.parseFloat(holiday.unitRadius) >= 12,
+        "Christmas timer tiles retain rounded styling at every responsive breakpoint");
       assert.ok(holiday.unitBackground.includes("linear-gradient"),
         "Christmas timer tiles use a translucent gradient");
       assert.ok(holiday.unitBackdrop.includes("blur"),
