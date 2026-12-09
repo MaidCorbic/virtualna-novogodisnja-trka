@@ -45,6 +45,17 @@ try {
 
     assert.equal(await section.locator("svg.wish-fountain-art__drawing").count(), 1,
       "One scalable hand-drawn vector scene is rendered");
+    assert.equal(await section.locator('svg [data-wish-landmark="barok"]').count(), 1,
+      "The historic Barok façade is represented in the square scene");
+    assert.equal(await section.locator('svg [data-wish-landmark="carsijska-dzamija"]').count(), 1,
+      "The Čaršijska mosque silhouette is represented in the square scene");
+    assert.equal(await section.locator("svg [data-wish-fountain-basin]").count(), 1,
+      "The central circular fountain basin is rendered");
+    assert.equal(await section.locator("svg .wish-fountain-art__stecak-rosettes > g").count(), 7,
+      "Stećak-inspired stone rosettes are carved around the fountain wall");
+    assert.equal(await section.locator("svg .wish-fountain-art__water-jet").count(), 13,
+      "The basin contains a natural group of separate water jets");
+
     assert.equal(await section.locator("canvas").count(), 0,
       "The fountain does not use a canvas or continuous drawing loop");
     assert.equal(await section.locator("form,input,textarea,select").count(), 0,
