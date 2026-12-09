@@ -205,3 +205,115 @@
 @media (prefers-reduced-motion:reduce) {
   .tuzla-video-load { transition:none !important; }
 }
+
+
+/* Official Tuzla song — compact anthem strip paired with the city video. */
+.tuzla-anthem {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:18px!important;
+  margin:16px 0 0!important;
+  padding:13px 15px!important;
+  border:1px solid rgba(219,192,133,.3)!important;
+  border-radius:15px!important;
+  background:linear-gradient(110deg,rgba(224,191,125,.1),rgba(20,53,79,.62))!important;
+}
+.tuzla-anthem__identity {
+  display:flex!important;
+  align-items:center!important;
+  gap:12px!important;
+  min-width:0!important;
+}
+.tuzla-anthem__mark {
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 42px!important;
+  width:42px!important;
+  height:42px!important;
+  border:1px solid rgba(238,210,153,.46)!important;
+  border-radius:12px!important;
+  background:rgba(232,198,132,.13)!important;
+  color:#f0d49e!important;
+}
+.tuzla-anthem__mark svg {
+  display:block!important;
+  width:21px!important;
+  height:21px!important;
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:1.7!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+.tuzla-anthem__copy {
+  display:grid!important;
+  gap:3px!important;
+  min-width:0!important;
+}
+.tuzla-anthem__eyebrow {
+  color:#e8c98f!important;
+  font:850 8px/1.3 Inter,sans-serif!important;
+  letter-spacing:.16em!important;
+}
+.tuzla-anthem__copy strong {
+  color:#fffaf0!important;
+  font:800 clamp(14px,1.4vw,17px)/1.2 Sora,Inter,sans-serif!important;
+  letter-spacing:-.02em!important;
+}
+.tuzla-anthem__copy small {
+  color:#bacddd!important;
+  font:500 10px/1.4 Inter,sans-serif!important;
+}
+.tuzla-anthem__link {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 auto!important;
+  gap:9px!important;
+  min-height:42px!important;
+  padding:9px 13px!important;
+  border:1px solid rgba(238,210,153,.48)!important;
+  border-radius:11px!important;
+  background:linear-gradient(135deg,#f0d69e,#cda663)!important;
+  color:#142c43!important;
+  font:850 10px/1.2 Inter,sans-serif!important;
+  text-decoration:none!important;
+  box-shadow:0 6px 16px rgba(0,0,0,.15),inset 0 1px rgba(255,255,255,.45)!important;
+  transition:filter .18s ease,transform .18s ease,box-shadow .18s ease!important;
+}
+.tuzla-anthem__link svg {
+  display:block!important;
+  width:17px!important;
+  height:17px!important;
+  fill:currentColor!important;
+}
+.tuzla-anthem__arrow {
+  font-size:15px!important;
+  line-height:1!important;
+}
+.tuzla-anthem__link:hover {
+  filter:brightness(1.07)!important;
+  transform:translateY(-1px)!important;
+  box-shadow:0 9px 19px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.5)!important;
+}
+.tuzla-anthem__link:focus-visible {
+  outline:3px solid #fff1cf!important;
+  outline-offset:3px!important;
+}
+@media(max-width:760px) {
+  .tuzla-anthem {
+    align-items:stretch!important;
+    flex-direction:column!important;
+    gap:12px!important;
+    margin-top:13px!important;
+    padding:12px!important;
+    border-radius:13px!important;
+  }
+  .tuzla-anthem__identity { gap:10px!important; }
+  .tuzla-anthem__mark { flex-basis:38px!important; width:38px!important; height:38px!important; }
+  .tuzla-anthem__link { width:100%!important; box-sizing:border-box!important; min-height:42px!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .tuzla-anthem__link { transition:none!important; }
+}
