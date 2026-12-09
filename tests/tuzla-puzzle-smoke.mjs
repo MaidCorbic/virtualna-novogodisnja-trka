@@ -138,11 +138,12 @@ try {
       animationDuration: getComputedStyle(node).animationDuration
     }))
   }));
-  console.log("PUZZLE_REDUCED_MOTION_DIAGNOSTICS", JSON.stringify(motionDiagnostics));
+  
   assert.ok(motionDiagnostics.mediaMatches, "The browser reports the reduced-motion preference");
   assert.ok(motionDiagnostics.elements.every(item =>
-    item.transitionDuration.split(",").every(duration => parseFloat(duration) === 0)
-  ), "Reduced-motion preference disables puzzle transitions");
+    item.transitionProperty === "none" &&
+    item.animationDuration.split(",").every(duration => parseFloat(duration) <= 0.001)
+  ), "Reduced-motion preference disables puzzle transitions and animations");
   await reducedContext.close();
   console.log("PASS Tuzla puzzle reduced-motion accessibility");
 } finally {
