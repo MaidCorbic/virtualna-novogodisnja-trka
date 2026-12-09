@@ -573,3 +573,98 @@ html[data-palette] .new-year-countdown__panel--orthodox {
     letter-spacing:.1em!important;
   }
 }
+
+
+/* Final Christmas title correction: force BOTH text nodes in the title to white
+   even when the active colour palette has a more specific accent-colour rule. */
+#novagodina .new-year-countdown__panel--christmas .new-year-countdown__content h2,
+#novagodina .new-year-countdown__panel--christmas .new-year-countdown__content h2 em,
+#novagodina .new-year-countdown__panel--orthodox .new-year-countdown__content h2,
+#novagodina .new-year-countdown__panel--orthodox .new-year-countdown__content h2 em {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  text-shadow:0 2px 18px rgba(255,255,255,.13)!important;
+}
+
+/* Larger, easier-to-hit countdown controls on desktop. */
+@media(min-width:761px) {
+  #novagodina .new-year-countdown__navigation {
+    gap:17px!important;
+    margin-top:16px!important;
+  }
+  #novagodina .new-year-countdown__arrow {
+    width:48px!important;
+    height:48px!important;
+    min-width:48px!important;
+    font-size:25px!important;
+    border-width:1.5px!important;
+  }
+  #novagodina .new-year-countdown__position {
+    min-width:56px!important;
+    font-size:10px!important;
+    letter-spacing:.14em!important;
+  }
+}
+
+/* On phones, swipe is the only navigation action; keep the slide counter informative. */
+@media(max-width:760px) {
+  #novagodina .new-year-countdown__arrow {
+    display:none!important;
+  }
+  #novagodina .new-year-countdown__navigation {
+    gap:0!important;
+    margin-top:9px!important;
+  }
+  #novagodina .new-year-countdown__position {
+    min-width:0!important;
+    font-size:9px!important;
+  }
+}
+
+/* Keep the automatic update date on the same footer row, right-aligned and
+   vertically centred against the copyright text, including when that text wraps. */
+.site-footer .footer-bottom {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important;
+  justify-content:initial!important;
+  flex-wrap:initial!important;
+  gap:8px 16px!important;
+}
+.site-footer .footer-bottom .footer-copyright {
+  display:block!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
+  text-align:left!important;
+  overflow-wrap:break-word!important;
+}
+.site-footer .footer-bottom .footer-updated-meta {
+  justify-self:end!important;
+  align-self:center!important;
+  min-width:max-content!important;
+  margin:0!important;
+  text-align:right!important;
+  white-space:nowrap!important;
+}
+.site-footer .footer-bottom .footer-updated-meta #footer-updated-date {
+  display:inline-block!important;
+  white-space:nowrap!important;
+  text-align:right!important;
+}
+@media(max-width:760px) {
+  .site-footer .footer-bottom {
+    grid-template-columns:minmax(0,1fr) auto!important;
+    align-items:center!important;
+    gap:6px 8px!important;
+  }
+  .site-footer .footer-bottom .footer-copyright {
+    font-size:10px!important;
+    line-height:1.35!important;
+  }
+  .site-footer .footer-bottom .footer-updated-meta,
+  .site-footer .footer-bottom .footer-updated-meta #footer-updated-date {
+    font-size:9px!important;
+    line-height:1.35!important;
+  }
+}
