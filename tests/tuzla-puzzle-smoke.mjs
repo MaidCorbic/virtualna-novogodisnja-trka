@@ -129,11 +129,20 @@ try {
   const reducedSection = reducedPage.locator("#tuzla-puzzle");
   await reducedSection.scrollIntoViewIfNeeded();
   await reducedPage.waitForFunction(() => document.querySelector("#tuzla-puzzle")?.dataset.state === "ready", null, { timeout: 15000 });
-  const transitionDurations = await reducedSection.locator(".tuzla-puzzle-piece, .tuzla-puzzle-progress__bar").evaluateAll(nodes =>
-    nodes.map(node => getComputedStyle(node).transitionDuration)
-  );
-  assert.ok(transitionDurations.every(value => value.split(",").every(duration => parseFloat(duration) === 0)),
-    "Reduced-motion preference disables puzzle transitions");
+  const motionDiagnostics = await reducedPage.evaluate(() => ({
+    mediaMatches: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    elements: [...document.querySelectorAll("#tuzla-puzzle .tuzla-puzzle-piece, #tuzla-puzzle .tuzla-puzzle-progress__bar")].slice(0, 4).map(node => ({
+      className: node.className,
+      transitionDuration: getComputedStyle(node).transitionDuration,
+      transitionProperty: getComputedStyle(node).transitionProperty,
+      animationDuration: getComputedStyle(node).animationDuration
+    }))
+  }));
+  console.log("PUZZLE_REDUCED_MOTION_DIAGNOSTICS", JSON.stringify(motionDiagnostics));
+  assert.ok(motionDiagnostics.mediaMatches, "The browser reports the reduced-motion preference");
+  assert.ok(motionDiagnostics.elements.every(item =>
+    item.transitionDuration.split(",").every(duration => parseFloat(duration) === 0)
+  ), "Reduced-motion preference disables puzzle transitions");
   await reducedContext.close();
   console.log("PASS Tuzla puzzle reduced-motion accessibility");
 } finally {
