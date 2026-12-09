@@ -818,3 +818,114 @@ body:has(#login-panel:not([hidden])) .login-panel{width:min(1000px,100%);margin:
  .quality-warning-list{min-width:0}
  .quality-row-actions{min-width:0}
 }
+
+
+/* EVENT ANALYTICS — editorial dashboard, clear charts and ranked data */
+.event-analytics-panel{
+ position:relative;overflow:hidden;
+ background:linear-gradient(145deg,color-mix(in srgb,var(--blue-bg) 30%,var(--paper)) 0,var(--paper) 250px);
+}
+.event-analytics-panel>.section-heading{align-items:flex-end;margin-bottom:17px}
+.event-analytics-panel>.section-heading h2,.advanced-analytics-panel>.section-heading h2{font-size:clamp(20px,2vw,25px)}
+.event-analytics-panel .section-meta{padding:7px 11px;border:1px solid var(--line);border-radius:99px;background:var(--paper);font-weight:650}
+.analytics-summary{
+ margin:0 0 17px;padding:13px 15px;border:1px solid color-mix(in srgb,var(--blue) 18%,var(--line));
+ border-radius:12px;background:color-mix(in srgb,var(--blue-bg) 54%,var(--paper));
+ color:var(--ink-soft);font-size:12px;line-height:1.65;
+}
+.event-analytics-panel .analytics-grid{gap:13px}
+.event-analytics-panel .analytics-card{
+ min-width:0;padding:17px;border:1px solid var(--line);border-radius:15px;background:var(--paper);
+ box-shadow:0 4px 16px rgba(17,38,59,.035);
+}
+.event-analytics-panel .analytics-card h3{margin:0;color:var(--ink);font:750 14px/1.35 Sora,Inter,sans-serif}
+.event-analytics-panel .analytics-card>p{margin:5px 0 0;color:var(--muted);font-size:10px}
+.event-analytics-panel .analytics-chart{min-height:166px;margin-top:17px;gap:7px}
+.event-analytics-panel .chart-track{height:116px;border-radius:7px;background:var(--paper-muted)}
+.event-analytics-panel .chart-fill{width:70%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--blue),color-mix(in srgb,var(--blue) 70%,var(--gold)))}
+.event-analytics-panel .chart-value{font-size:10px}
+.event-analytics-panel .chart-bar small{font-size:9px}
+.event-analytics-panel .chart-horizontal-row{grid-template-columns:105px minmax(0,1fr) 58px;gap:9px}
+.event-analytics-panel .chart-horizontal-label{font-size:11px;font-weight:650}
+.event-analytics-panel .chart-horizontal-track{height:11px;background:var(--paper-muted)}
+.event-analytics-panel .chart-horizontal-fill{background:linear-gradient(90deg,var(--blue),var(--gold))}
+.event-analytics-panel .chart-horizontal-value{font-size:10px;font-weight:800;font-variant-numeric:tabular-nums}
+.advanced-analytics-panel{
+ background:linear-gradient(145deg,color-mix(in srgb,var(--gold-soft) 26%,var(--paper)) 0,var(--paper) 240px);
+}
+.advanced-analytics-panel>.section-heading{align-items:center}
+.advanced-analytics-panel>.section-heading .button{min-height:42px;border-radius:10px}
+.advanced-analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.analytics-ranking-card{
+ min-width:0;padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--paper);
+ box-shadow:0 4px 16px rgba(17,38,59,.035);
+}
+.analytics-subheading{display:flex;align-items:center;gap:11px;margin-bottom:13px}
+.analytics-card-icon{
+ display:grid;width:40px;height:40px;flex:none;place-items:center;border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));
+ border-radius:12px;background:var(--gold-soft);color:var(--navy);font:850 10px Sora,Inter,sans-serif;letter-spacing:.04em;
+}
+.analytics-subheading h3{margin:0;color:var(--ink);font:750 14px/1.3 Sora,Inter,sans-serif}
+.analytics-subheading p{margin:4px 0 0;color:var(--muted);font-size:10px;line-height:1.4}
+.analytics-ranking-card .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:11px;background:var(--paper)}
+.analytics-ranking-card .admin-enhanced-table{width:100%;border-collapse:separate;border-spacing:0}
+.analytics-ranking-card .admin-enhanced-table thead th{
+ padding:11px 10px;background:var(--paper-soft);color:var(--muted);font-size:8px;font-weight:850;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;
+}
+.analytics-ranking-card .admin-enhanced-table tbody td{
+ padding:11px 10px;border-top:1px solid var(--line);color:var(--ink-soft);font-size:11px;vertical-align:middle;font-variant-numeric:tabular-nums;
+}
+.analytics-ranking-card .admin-enhanced-table tbody tr:nth-child(even){background:var(--paper-soft)}
+.analytics-rank{
+ display:inline-grid;width:27px;height:27px;place-items:center;border-radius:9px;background:var(--paper-muted);
+ color:var(--muted);font:800 10px Sora,Inter,sans-serif;
+}
+.analytics-ranking-card tbody tr:nth-child(1) .analytics-rank{background:var(--gold-soft);color:var(--navy)}
+.analytics-ranking-card tbody tr:nth-child(2) .analytics-rank{background:var(--blue-bg);color:var(--blue)}
+.analytics-ranking-card tbody tr:nth-child(3) .analytics-rank{background:var(--green-bg);color:var(--green)}
+.analytics-person-cell{display:grid;gap:3px;min-width:100px}
+.analytics-person-cell strong{color:var(--ink);font-size:11px;font-weight:800;line-height:1.35}
+.analytics-person-cell small{color:var(--muted);font-size:9px}
+.analytics-metric{color:var(--ink);font-weight:850;white-space:nowrap}
+.analytics-km-cell .analytics-metric{color:var(--green);font-size:12px}
+.analytics-count-cell{text-align:center;font-weight:750}
+@media(max-width:850px){
+ .advanced-analytics-grid{grid-template-columns:1fr}
+ .event-analytics-panel .analytics-grid{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+ .event-analytics-panel,.advanced-analytics-panel{padding:16px!important;border-radius:16px}
+ .event-analytics-panel>.section-heading{align-items:flex-start;flex-direction:column;gap:7px}
+ .event-analytics-panel .section-meta{font-size:9px}
+ .event-analytics-panel .analytics-grid{grid-template-columns:1fr;gap:10px}
+ .event-analytics-panel .analytics-card{padding:14px;border-radius:13px}
+ .event-analytics-panel .analytics-chart{min-height:150px}
+ .event-analytics-panel .chart-track{height:102px}
+ .event-analytics-panel .chart-horizontal-row{grid-template-columns:88px minmax(0,1fr) 50px;gap:7px}
+ .event-analytics-panel .chart-horizontal-label{font-size:10px}
+ .advanced-analytics-panel>.section-heading{align-items:flex-start;flex-direction:column;gap:10px}
+ .advanced-analytics-panel>.section-heading .button{width:100%}
+ .advanced-analytics-grid{grid-template-columns:1fr;gap:10px}
+ .analytics-ranking-card{padding:13px;border-radius:13px}
+ .analytics-ranking-card .table-wrap{overflow:visible;border:0;background:transparent}
+ .analytics-ranking-card .admin-enhanced-table,
+ .analytics-ranking-card .admin-enhanced-table tbody{display:block;width:100%;min-width:0}
+ .analytics-ranking-card .admin-enhanced-table thead{display:none}
+ .analytics-ranking-card .admin-enhanced-table tbody{display:grid;gap:8px}
+ .analytics-ranking-card .admin-enhanced-table tbody tr{
+  display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:8px;
+  padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--paper)!important;
+ }
+ .analytics-ranking-card .admin-enhanced-table tbody td{
+  display:block;min-width:0;padding:0;border:0;background:transparent;font-size:11px;text-align:left;
+ }
+ .analytics-ranking-card .admin-enhanced-table tbody td:before{display:block;margin-bottom:4px;color:var(--muted);font-size:8px;font-weight:800;letter-spacing:.05em;content:attr(data-label);text-transform:uppercase}
+ .analytics-ranking-card .admin-enhanced-table tbody td.analytics-rank-cell{grid-column:1;grid-row:1/3}
+ .analytics-ranking-card .admin-enhanced-table tbody td.analytics-rank-cell:before{display:none}
+ .analytics-ranking-card .admin-enhanced-table tbody td.analytics-name-cell{grid-column:2;grid-row:1}
+ .analytics-ranking-card .admin-enhanced-table tbody td.analytics-km-cell{grid-column:3;grid-row:1;text-align:right}
+ .analytics-ranking-card .admin-enhanced-table tbody td.analytics-count-cell{grid-column:2/-1;grid-row:2;display:flex;gap:6px;align-items:baseline;color:var(--muted);font-size:10px}
+ .analytics-ranking-card .admin-enhanced-table tbody td.analytics-count-cell:before{display:inline;margin:0;content:attr(data-label)+":"}
+ .analytics-ranking-card .admin-enhanced-table tbody td.empty-cell{display:block;grid-column:1/-1;padding:16px;text-align:center}
+ .analytics-ranking-card .admin-enhanced-table tbody td.empty-cell:before{display:none}
+}
