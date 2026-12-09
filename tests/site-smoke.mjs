@@ -674,7 +674,7 @@ async function inspect(label, contextOptions) {
      extendedCountdownTopGap: (() => { const banner=document.querySelector(".registration-open-banner"),countdown=document.querySelector(".extended-countdown-section"); if(!banner||!countdown)return 0; return Math.round(countdown.getBoundingClientRect().top-banner.getBoundingClientRect().bottom); })(),
      extendedCountdownRemainingFontSize: (() => { const el=document.querySelector(".extended-countdown-remaining"); return el?parseFloat(getComputedStyle(el).fontSize):0; })(),
      tuzlaBookPresent: !!document.querySelector("#tuzla-history-book.tuzla-history-book-section"),
-     tuzlaBookAfterVideo: (() => { const video=document.querySelector("#tuzla-video"),book=document.querySelector("#tuzla-history-book"); return !!video&&!!book&&!!(video.compareDocumentPosition(book)&Node.DOCUMENT_POSITION_FOLLOWING); })(),
+     tuzlaBookBeforeVideo: (() => { const video=document.querySelector("#tuzla-video"),book=document.querySelector("#tuzla-history-book"); return !!video&&!!book&&!!(book.compareDocumentPosition(video)&Node.DOCUMENT_POSITION_FOLLOWING); })(),
      tuzlaBookCssLinked: !!document.querySelector('link[href*="tuzla-reading-book.css"]'),
      tuzlaBookScriptLinked: !!document.querySelector('script[src*="tuzla-history-book.js"]'),
      tuzlaBookCoverPresent: !!document.querySelector("#tuzla-history-book-cover img"),
@@ -942,7 +942,7 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.quickGuideCentered, true, `${label}: participant status quick guide heading is centered`);
   if(windowWidthForLabel(label)>760) assert.ok(metrics.extendedCountdownTopGap >= 50, `${label}: extended countdown has enough separation from the open-registration banner`);
   assert.ok(metrics.extendedCountdownRemainingFontSize >= (windowWidthForLabel(label)<=760?10:12), `${label}: extended countdown label is enlarged and readable`);
-  assert.ok(metrics.tuzlaBookPresent&&metrics.tuzlaBookAfterVideo&&metrics.tuzlaBookCssLinked&&metrics.tuzlaBookScriptLinked&&metrics.tuzlaBookCoverPresent&&metrics.tuzlaBookControlsPresent, `${label}: interactive history book is placed below the Tuzla video and all assets/controls are linked`);
+  assert.ok(metrics.tuzlaBookPresent&&metrics.tuzlaBookBeforeVideo&&metrics.tuzlaBookCssLinked&&metrics.tuzlaBookScriptLinked&&metrics.tuzlaBookCoverPresent&&metrics.tuzlaBookControlsPresent, `${label}: interactive history book is placed above the Tuzla video and all assets/controls are linked`);
 
   assert.ok(metrics.dateSectionPresent && metrics.dateSectionCentered, `${label}: key dates section is centered and visible`);
   assert.equal(metrics.dateSectionColumnCount, windowWidthForLabel(label) > 980 ? 2 : 1, `${label}: key dates use a stable desktop or stacked mobile layout`);
