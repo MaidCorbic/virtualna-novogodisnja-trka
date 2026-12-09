@@ -74,12 +74,13 @@ try {
       "The authentic panorama source is used");
     assert.equal(await section.locator('a[href*="creativecommons.org/licenses/by-sa/4.0"]').count(), 1,
       "The image license is attributed");
-    const interactiveNodes = await section.locator("canvas,form,input,textarea,select,button").evaluateAll(nodes =>
-      nodes.map(node => ({ tag: node.tagName, id: node.id, className: String(node.className), html: node.outerHTML.slice(0, 240) }))
+    const sectionButtons = await section.locator("button").evaluateAll(nodes =>
+      nodes.map(node => ({ className: String(node.className), text: node.textContent.trim() }))
     );
-    console.log("PUZZLE_INTERACTION_NODE_DIAGNOSTICS", JSON.stringify(interactiveNodes));
-    assert.equal(interactiveNodes.length, 0,
-      "No user interaction or additional personal data is required");
+    assert.ok(sectionButtons.every(button => button.className.split(/\s+/).includes("section-collapse-toggle")),
+      "The puzzle adds no interactive buttons; only the site-wide section collapse control is present");
+    assert.equal(await section.locator("canvas,form,input,textarea,select").count(), 0,
+      "The puzzle requires no user input or additional personal data");
 
     const layout = await section.evaluate(node => {
       const frame = node.querySelector(".tuzla-puzzle-art__frame").getBoundingClientRect();
