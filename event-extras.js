@@ -172,7 +172,7 @@ async function loadPublicClubRanking() {
       const clubName = String(entry?.club_name || "")
         .normalize("NFKC")
         .trim()
-        .replace(/\\s+/g, " ");
+        .replace(/\s+/g, " ");
       if (!clubName) return;
       const key = clubName.toLocaleLowerCase("bs-BA");
       const participantCount = Math.max(0, Number(entry.participant_count) || 0);
