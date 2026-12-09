@@ -683,7 +683,7 @@ async function inspect(label, contextOptions) {
      videoStartButtonCentered: (() => { const wrap=document.querySelector("#tuzla-video-frame-wrap"),button=document.querySelector("#tuzla-video-load"); if(!wrap||!button)return false; const w=wrap.getBoundingClientRect(),b=button.getBoundingClientRect(),s=getComputedStyle(button); return Math.abs((w.left+w.right-b.left-b.right)/2)<=2&&Math.abs((w.top+w.bottom-b.top-b.bottom)/2)<=2&&s.alignItems==="center"&&s.justifyContent==="center"; })(),
      postcardIntroRemoved: !document.querySelector("#tuzla-postcards .tuzla-postcards-intro p"),
      postcardDesktopHeightsEqual: (() => { if(window.innerWidth<=760)return true; const cards=[...document.querySelectorAll("#tuzla-postcards .tuzla-postcard-inner")]; if(cards.length!==10)return false; const heights=cards.map(card=>card.getBoundingClientRect().height); return Math.max(...heights)-Math.min(...heights)<=1; })(),
-     newYearTitleSpacing: (() => { const title=document.querySelector("#new-year-title"); return !!title&&title.textContent.replace(/\\s+/g," ").trim()==="Odbrojavamo do ponoći."; })(),
+     newYearTitleSpacing: (() => { const title=document.querySelector("#new-year-title"); return !!title&&title.textContent.replace(/\s+/g," ").trim()==="Odbrojavamo do ponoći."; })(),
      footerVersionPresent: !!document.querySelector("#footer-site-version #footer-version-value")&&!!document.querySelector("#footer-updated-date"),
     dateSectionPresent: !!document.querySelector("#rokovi.dates-section"),
     dateSectionCentered: (() => { const el=document.querySelector("#rokovi"); if(!el)return false; const r=el.getBoundingClientRect(); return r.width>0&&Math.abs((r.left+r.right)/2-window.innerWidth/2)<=6&&r.left>=-1&&r.right<=window.innerWidth+1; })(),
