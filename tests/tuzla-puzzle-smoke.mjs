@@ -74,7 +74,11 @@ try {
       "The authentic panorama source is used");
     assert.equal(await section.locator('a[href*="creativecommons.org/licenses/by-sa/4.0"]').count(), 1,
       "The image license is attributed");
-    assert.equal(await section.locator("canvas,form,input,textarea,select,button").count(), 0,
+    const interactiveNodes = await section.locator("canvas,form,input,textarea,select,button").evaluateAll(nodes =>
+      nodes.map(node => ({ tag: node.tagName, id: node.id, className: String(node.className), html: node.outerHTML.slice(0, 240) }))
+    );
+    console.log("PUZZLE_INTERACTION_NODE_DIAGNOSTICS", JSON.stringify(interactiveNodes));
+    assert.equal(interactiveNodes.length, 0,
       "No user interaction or additional personal data is required");
 
     const layout = await section.evaluate(node => {
