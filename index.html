@@ -504,23 +504,21 @@
             <option value="2">2×</option>
           </select>
         </div>
-        <section class="tuzla-anthem" id="tuzla-anthem" aria-labelledby="tuzla-anthem-title">
-          <header class="tuzla-anthem__heading">
-            <span class="tuzla-video-kicker">HIMNA VIRTUALNE TRKE</span>
-            <h2 id="tuzla-anthem-title">Grad na zrnu soli</h2>
-            <p>Muzička posveta Tuzli i energiji koja nas okuplja na startu.</p>
-          </header>
-          <div class="tuzla-anthem__player-wrap" id="tuzla-anthem-player-wrap">
-            <button class="tuzla-anthem__load" id="tuzla-anthem-load" type="button" aria-describedby="tuzla-anthem-status">
-              <span class="tuzla-anthem__play" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.5c0-.8.9-1.3 1.6-.8l9.1 6.3a1.2 1.2 0 0 1 0 2l-9.1 6.3c-.7.5-1.6 0-1.6-.8z"/></svg>
-              </span>
-              <span class="tuzla-anthem__load-label">Poslušaj himnu</span>
-              <small>Reprodukcija počinje tek nakon tvog klika.</small>
-            </button>
-          </div>
-          <p class="tuzla-anthem__status" id="tuzla-anthem-status" role="status" aria-live="polite">Himna se ne učitava dok ne odabereš reprodukciju.</p>
-        </section>
+
+      </div>
+    </section>
+
+    <section class="tuzla-anthem-section" id="tuzla-anthem" aria-labelledby="tuzla-anthem-title">
+      <div class="tuzla-anthem-card">
+        <header class="tuzla-anthem__heading">
+          <span class="tuzla-video-kicker">HIMNA VIRTUALNE TRKE</span>
+          <h2 id="tuzla-anthem-title">Trčimo zajedno. Slavimo Tuzlu.</h2>
+          <p>Zvuk naše trke, energija našeg grada. Poslušaj himnu Virtualne novogodišnje trke.</p>
+        </header>
+        <div class="tuzla-anthem__player-wrap" id="tuzla-anthem-player-wrap">
+          <div class="tuzla-anthem__loading" id="tuzla-anthem-loading" role="status">Učitavanje himne…</div>
+        </div>
+        <p class="tuzla-anthem__status" id="tuzla-anthem-status" role="status" aria-live="polite">Pokušavamo automatski pokrenuti himnu. Ako preglednik blokira reprodukciju, pritisni Play u playeru.</p>
       </div>
     </section>
 
