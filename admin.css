@@ -674,3 +674,84 @@ body:has(#login-panel:not([hidden])) .login-panel{width:min(1000px,100%);margin:
  .club-center-panel .admin-enhanced-table tbody td.empty-cell{display:block;grid-column:1/-1;padding:18px;text-align:center}
  .club-center-panel .admin-enhanced-table tbody td.empty-cell:before{display:none}
 }
+
+
+/* CLUB CARDS — second-pass hierarchy, metric tiles and touch-friendly spacing */
+.club-center-panel .section-meta{
+  padding:7px 11px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--paper);
+  font-size:10px;
+  font-weight:750;
+}
+.club-center-panel .admin-enhanced-table tbody tr{transition:background .16s ease}
+.club-center-panel .admin-enhanced-table tbody td{font-variant-numeric:tabular-nums}
+.club-center-panel .admin-enhanced-table tbody td.club-km-cell{color:var(--green);font-weight:800}
+@media(max-width:680px){
+ .club-center-panel .admin-enhanced-table tbody{gap:11px}
+ .club-center-panel .admin-enhanced-table tbody tr{
+   gap:0 10px;
+   padding:0 13px 11px;
+   border-radius:15px;
+   box-shadow:0 4px 14px rgba(17,38,59,.045);
+ }
+ .club-center-panel .admin-enhanced-table tbody td{
+   min-height:62px;
+   flex-direction:column;
+   align-items:flex-start;
+   justify-content:center;
+   gap:5px;
+   padding:9px 9px;
+   border:1px solid var(--line);
+   border-radius:10px;
+   background:var(--paper-soft);
+   text-align:left;
+ }
+ .club-center-panel .admin-enhanced-table tbody td:before{
+   flex:none;
+   font-size:8px;
+   letter-spacing:.07em;
+ }
+ .club-center-panel .admin-enhanced-table tbody td.club-name-cell{
+   min-height:0;
+   margin:0 -1px;
+   padding:14px 0 12px;
+   border:0;
+   background:transparent;
+   font-size:14px;
+   line-height:1.4;
+   overflow-wrap:anywhere;
+ }
+ .club-center-panel .admin-enhanced-table tbody td.club-name-cell:before{font-size:8px}
+ .club-center-panel .admin-enhanced-table tbody td.club-members-cell,
+ .club-center-panel .admin-enhanced-table tbody td.club-km-cell{
+   min-height:68px;
+   font-size:16px;
+   font-weight:850;
+ }
+ .club-center-panel .admin-enhanced-table tbody td.club-km-cell{
+   border-color:color-mix(in srgb,var(--green) 22%,var(--line));
+   background:color-mix(in srgb,var(--green-bg) 58%,var(--paper));
+   color:var(--green);
+ }
+ .club-center-panel .admin-enhanced-table tbody td:not(.club-name-cell):not(.club-members-cell):not(.club-km-cell){
+   overflow-wrap:anywhere;
+   font-size:11px;
+ }
+ .club-center-panel .admin-enhanced-table tbody td.empty-cell{
+   display:block;
+   min-height:0;
+   padding:18px;
+   border:1px solid var(--line);
+   background:var(--paper);
+   text-align:center;
+ }
+}
+@media(max-width:380px){
+ .club-center-panel{padding:13px!important}
+ .club-center-panel .admin-enhanced-table tbody tr{gap:0 7px;padding-inline:10px}
+ .club-center-panel .admin-enhanced-table tbody td{padding:8px 7px}
+ .club-center-panel .admin-enhanced-table tbody td.club-members-cell,
+ .club-center-panel .admin-enhanced-table tbody td.club-km-cell{font-size:14px}
+}
