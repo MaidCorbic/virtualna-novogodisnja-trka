@@ -925,7 +925,7 @@ body:has(#login-panel:not([hidden])) .login-panel{width:min(1000px,100%);margin:
  .analytics-ranking-card .admin-enhanced-table tbody td.analytics-name-cell{grid-column:2;grid-row:1}
  .analytics-ranking-card .admin-enhanced-table tbody td.analytics-km-cell{grid-column:3;grid-row:1;text-align:right}
  .analytics-ranking-card .admin-enhanced-table tbody td.analytics-count-cell{grid-column:2/-1;grid-row:2;display:flex;gap:6px;align-items:baseline;color:var(--muted);font-size:10px}
- .analytics-ranking-card .admin-enhanced-table tbody td.analytics-count-cell:before{display:inline;margin:0;content:attr(data-label)+":"}
+ .analytics-ranking-card .admin-enhanced-table tbody td.analytics-count-cell:before{display:inline;margin:0;content:attr(data-label)}
  .analytics-ranking-card .admin-enhanced-table tbody td.empty-cell{display:block;grid-column:1/-1;padding:16px;text-align:center}
  .analytics-ranking-card .admin-enhanced-table tbody td.empty-cell:before{display:none}
 }
