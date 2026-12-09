@@ -26,7 +26,7 @@
     try {
       const response = await fetch(endpoint, {
         headers: { Accept: "application/vnd.github+json" },
-        cache: "force-cache"
+        cache: "no-store"
       });
       if (!response.ok) throw new Error("GitHub version lookup failed");
       const commits = await response.json();
