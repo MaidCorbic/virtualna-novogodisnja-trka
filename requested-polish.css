@@ -315,13 +315,15 @@
     display:grid!important;
     flex:1 1 auto!important;
     width:100%!important;
-    height:100%!important;
+    height:320px!important;
     min-height:320px!important;
+    max-height:320px!important;
   }
   #tuzla-postcards .tuzla-postcard-face {
     width:100%!important;
-    height:100%!important;
+    height:320px!important;
     min-height:320px!important;
+    max-height:320px!important;
   }
 }
 
