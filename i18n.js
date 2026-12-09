@@ -996,18 +996,9 @@
     "Odaberi ispravan dokaz u JPG, PNG, WEBP ili PDF formatu do 10 MB.":["Choose valid evidence in JPG, PNG, WEBP or PDF format, up to 10 MB.","Wähle einen gültigen Nachweis im Format JPG, PNG, WEBP oder PDF mit maximal 10 MB."],
     "Prije slanja potvrdi da se datum, vrsta aktivnosti i udaljenost jasno vide na dokazu.":["Before submitting, confirm that the date, activity type and distance are clearly visible in the evidence.","Bestätige vor dem Absenden, dass Datum, Aktivitätsart und Distanz im Nachweis klar zu erkennen sind."],
 
-    "TUZLA · POGLED IZ ZLOKOVCA":["TUZLA · VIEW FROM ZLOKOVAC","TUZLA · BLICK VON ZLOKOVAC"],
-    "Tuzla, dio po dio":["Tuzla, piece by piece","Tuzla, Stück für Stück"],
-    "Svaka potvrđena prijava otkriva jedan dio prave panorame Tuzle. Slika se sama sklapa kako naša zajednica raste — bez klikova i dodatnih koraka.":["Every confirmed registration reveals one piece of the real Tuzla panorama. The picture assembles itself as our community grows — no clicks or extra steps needed.","Jede bestätigte Anmeldung enthüllt ein Stück des echten Tuzla-Panoramas. Das Bild setzt sich zusammen, während unsere Gemeinschaft wächst — ganz ohne Klicks oder zusätzliche Schritte."],
-    "TUZLA · PANORAMA GRADA":["TUZLA · CITY PANORAMA","TUZLA · STADTPANORAMA"],
-    "POTVRĐENE PRIJAVE":["CONFIRMED REGISTRATIONS","BESTÄTIGTE ANMELDUNGEN"],
-    "Jedan učesnik otkriva jedan dio":["One participant reveals one piece","Eine teilnehmende Person enthüllt ein Teil"],
-    "OTKRIVENI DIJELOVI":["PIECES REVEALED","AUFGEDECKTE TEILE"],
-    "Etape zajedničkog otkrivanja panorame":["Community panorama milestones","Gemeinsame Panorama-Meilensteine"],
-    "Panorama Tuzle iz naselja Zlokovac. Fotografija: Irfan Huseinovic /":["Panorama of Tuzla from the Zlokovac neighbourhood. Photo: Irfan Huseinovic /","Panorama von Tuzla aus dem Stadtteil Zlokovac. Foto: Irfan Huseinovic /"],
-    "Fotografija je prikazana bez izmjena.":["The photograph is shown without modifications.","Das Foto wird unverändert angezeigt."],
-    "Prikaz koristi samo zbirni broj potvrđenih učesnika. Ne prikazujemo imena ni pojedinačne prijave.":["This display uses only the aggregate number of confirmed participants. Names and individual registrations are not shown.","Diese Anzeige verwendet nur die Gesamtzahl der bestätigten Teilnehmenden. Namen und einzelne Anmeldungen werden nicht angezeigt."],
-    "Pogledaj rezultate zajednice":["View community results","Gemeinschaftsergebnisse ansehen"]
+    "HIMNA VIRTUALNE TRKE":["VIRTUAL RACE ANTHEM","HYMNE DES VIRTUELLEN LAUFS"],
+    "Pjesma posvećena Tuzli":["A song dedicated to Tuzla","Ein Lied, das Tuzla gewidmet ist"],
+    "Slušaj na YouTubeu":["Listen on YouTube","Auf YouTube anhören"]
 
   });
   const root = document.documentElement;
