@@ -516,12 +516,14 @@
           <p>Zvuk naše trke, energija našeg grada. Poslušaj himnu Virtualne novogodišnje trke.</p>
         </header>
         <div class="tuzla-anthem__player-wrap" id="tuzla-anthem-player-wrap">
-          <div class="tuzla-anthem__loading" id="tuzla-anthem-loading" role="status">Učitavanje himne…</div>
+          <button class="tuzla-anthem__load" id="tuzla-anthem-load" type="button" aria-label="Pokreni himnu u ovom prozoru">
+            <span class="tuzla-anthem__play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.5c0-.8.9-1.3 1.6-.8l9.1 6.3a1.2 1.2 0 0 1 0 2l-9.1 6.3c-.7.5-1.6 0-1.6-.8z"/></svg>
+            </span>
+            <span class="tuzla-anthem__load-label">Pokreni himnu u ovom prozoru</span>
+            <small>Reprodukcija se otvara ovdje, bez preusmjeravanja.</small>
+          </button>
         </div>
-        <a class="tuzla-anthem__youtube-link" href="https://www.youtube.com/watch?v=JkNcIGeDqgE" target="_blank" rel="noopener noreferrer" aria-label="Otvori himnu Virtualne novogodišnje trke na YouTubeu">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
-          <span>POKRENI HIMNU NA YOUTUBE-u</span>
-        </a>
       </div>
     </section>
 
@@ -1823,7 +1825,7 @@
   <script src="./new-year-progress.js?v=20261129-03" defer></script>
   <script src="./new-year-countdown.js?v=20261209-04" defer></script>
   <script src="./tuzla-video.js?v=20261208-02" defer></script>
-  <script src="./tuzla-anthem.js?v=20261209-01" defer></script>
+  <script src="./tuzla-anthem.js?v=20261209-02" defer></script>
   <script src="./radio-player.js?v=20261208-01" defer></script>
   <script type="module">
     // Feedback dialog is non-critical; load it when the browser is idle.
