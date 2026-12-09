@@ -370,3 +370,110 @@
   .tuzla-anthem__play { width:52px!important; height:52px!important; }
 }
 @media(prefers-reduced-motion:reduce) { .tuzla-anthem__load { transition:none!important; } }
+
+
+/* Standalone, full-width Virtual Race anthem section */
+.tuzla-anthem-section {
+  position:relative!important;
+  width:min(1120px,calc(100% - 40px))!important;
+  margin:clamp(30px,5vw,64px) auto!important;
+  padding:0!important;
+}
+.tuzla-anthem-card {
+  position:relative!important;
+  overflow:hidden!important;
+  padding:clamp(24px,4vw,48px)!important;
+  border:1px solid rgba(155,190,218,.34)!important;
+  border-radius:26px!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(89,151,205,.28),transparent 55%),
+    radial-gradient(ellipse at 100% 100%,rgba(197,153,79,.13),transparent 45%),
+    linear-gradient(140deg,#07182b 0%,#102f4b 54%,#091d32 100%)!important;
+  box-shadow:0 22px 60px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.08)!important;
+  color:#f4f8fc!important;
+}
+.tuzla-anthem-card:before {
+  content:""!important;
+  position:absolute!important;
+  inset:12px!important;
+  border:1px solid rgba(255,255,255,.07)!important;
+  border-radius:18px!important;
+  pointer-events:none!important;
+}
+.tuzla-anthem-card .tuzla-anthem__heading {
+  position:relative!important;
+  max-width:760px!important;
+  margin:0 auto clamp(20px,3vw,32px)!important;
+  text-align:center!important;
+}
+.tuzla-anthem-card .tuzla-anthem__heading h2 {
+  margin:12px 0 10px!important;
+  color:#fff!important;
+  font:850 clamp(28px,4.2vw,46px)/1.08 Sora,Inter,sans-serif!important;
+  letter-spacing:-.045em!important;
+}
+.tuzla-anthem-card .tuzla-anthem__heading p {
+  max-width:590px!important;
+  margin:0 auto!important;
+  color:#c6d5e4!important;
+  font:500 clamp(13px,1.5vw,15px)/1.7 Inter,sans-serif!important;
+}
+.tuzla-anthem-card .tuzla-anthem__player-wrap {
+  position:relative!important;
+  z-index:1!important;
+  overflow:hidden!important;
+  width:min(900px,100%)!important;
+  margin:0 auto!important;
+  aspect-ratio:16/9!important;
+  min-height:300px!important;
+  border:1px solid rgba(194,215,235,.28)!important;
+  border-radius:18px!important;
+  background:#020b16!important;
+  box-shadow:0 18px 42px rgba(0,0,0,.32)!important;
+}
+.tuzla-anthem-card .tuzla-anthem__player-wrap iframe {
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  border:0!important;
+}
+.tuzla-anthem__loading {
+  display:grid!important;
+  place-items:center!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:300px!important;
+  color:#d5e4f1!important;
+  font:600 13px/1.5 Inter,sans-serif!important;
+  background:radial-gradient(ellipse at center,rgba(76,132,177,.22),transparent 60%),#07182b!important;
+}
+.tuzla-anthem-card .tuzla-anthem__status {
+  position:relative!important;
+  margin:14px auto 0!important;
+  max-width:760px!important;
+  color:#bdcede!important;
+  text-align:center!important;
+  font:500 11px/1.6 Inter,sans-serif!important;
+}
+@media(max-width:760px) {
+  .tuzla-anthem-section {
+    width:calc(100% - 24px)!important;
+    margin:30px auto!important;
+  }
+  .tuzla-anthem-card {
+    padding:23px 14px 19px!important;
+    border-radius:20px!important;
+  }
+  .tuzla-anthem-card:before { inset:7px!important; border-radius:14px!important; }
+  .tuzla-anthem-card .tuzla-anthem__heading { margin-bottom:19px!important; }
+  .tuzla-anthem-card .tuzla-anthem__heading h2 { font-size:clamp(25px,7vw,34px)!important; }
+  .tuzla-anthem-card .tuzla-anthem__heading p { font-size:12px!important; }
+  .tuzla-anthem-card .tuzla-anthem__player-wrap {
+    width:100%!important;
+    min-height:190px!important;
+    aspect-ratio:16/9!important;
+    border-radius:12px!important;
+  }
+  .tuzla-anthem__loading { min-height:190px!important; font-size:12px!important; }
+  .tuzla-anthem-card .tuzla-anthem__status { margin-top:11px!important; font-size:10px!important; }
+}
