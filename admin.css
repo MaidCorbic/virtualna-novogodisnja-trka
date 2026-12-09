@@ -1092,3 +1092,156 @@ body:has(#login-panel:not([hidden])) .login-panel{width:min(1000px,100%);margin:
 .audit-metadata summary{color:var(--blue);font-size:9px;font-weight:800;cursor:pointer}
 .audit-metadata pre{max-width:440px;max-height:220px;overflow:auto;margin:7px 0 0;padding:9px;border-radius:7px;background:var(--paper-soft);color:var(--ink-soft);font:9px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:760px){.operations-reminders{grid-template-columns:1fr}.audit-advanced-toolbar{grid-template-columns:1fr}.audit-advanced-toolbar>*{grid-column:1!important;grid-row:auto!important}}
+
+
+/* EVENT COMMAND CENTRE — focused visual refresh */
+#admin-dashboard,
+.dashboard{--event-accent:var(--gold)}
+.dashboard-heading{
+  min-height:166px;padding:34px 38px;border-radius:20px;
+  background:
+    radial-gradient(ellipse at 92% 0%,color-mix(in srgb,var(--gold-soft) 82%,transparent),transparent 42%),
+    linear-gradient(120deg,var(--paper) 0%,var(--paper) 68%,var(--paper-soft) 100%);
+}
+.dashboard-heading:after{width:38%;height:4px}
+.dashboard-heading h1{font-size:clamp(32px,3.8vw,48px);letter-spacing:-.055em}
+.dashboard-heading .intro{max-width:650px;font-size:13px}
+.admin-metrics-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:4px 0 0;padding:0 2px}
+.admin-metrics-heading h2{font-size:22px}
+.stats-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat-card{
+  min-height:132px;padding:18px 19px 16px;border-radius:15px;
+  background:linear-gradient(145deg,var(--paper) 0%,var(--paper-soft) 100%);
+  box-shadow:0 5px 18px rgba(17,38,59,.045);
+}
+.stat-card:before{width:4px}
+.stat-card span{font-size:9px;letter-spacing:.1em}
+.stat-card strong{margin:13px 0 6px;font-size:clamp(27px,2.6vw,35px);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.stat-card small{font-size:10px}
+.stat-card-highlight{border-color:color-mix(in srgb,var(--gold) 55%,var(--line));}
+
+/* Diploma centre */
+#admin-diplomas{
+  position:relative;overflow:hidden;border-top:3px solid var(--gold);
+  background:linear-gradient(150deg,color-mix(in srgb,var(--gold-soft) 28%,var(--paper)) 0,var(--paper) 250px);
+}
+#admin-diplomas>.section-heading{align-items:center;margin-bottom:12px}
+#admin-diplomas>.section-heading h2{font-size:clamp(21px,2vw,26px)}
+#admin-diplomas .section-meta{
+  padding:7px 10px;border:1px solid var(--line);border-radius:99px;
+  background:var(--paper);font-size:10px;font-weight:850;font-variant-numeric:tabular-nums;
+}
+#admin-diplomas>.table-footnote{
+  margin:0 0 15px;padding:11px 13px;border-left:3px solid var(--gold);
+  border-radius:0 9px 9px 0;background:var(--gold-soft);color:var(--ink-soft);
+}
+#admin-diplomas .table-wrap{border-radius:13px}
+#admin-diplomas table{min-width:760px}
+#admin-diplomas thead th{padding:13px 14px}
+#admin-diplomas tbody td{padding:13px 14px}
+#admin-diplomas tbody tr:hover{background:var(--gold-soft)}
+
+/* Event dynamics */
+#activity-trends-panel{
+  position:relative;overflow:hidden;padding:19px;border:1px solid color-mix(in srgb,var(--blue) 22%,var(--line));
+  border-radius:15px;background:linear-gradient(150deg,color-mix(in srgb,var(--blue-bg) 35%,var(--paper)) 0,var(--paper) 230px);
+  box-shadow:var(--shadow);
+}
+#activity-trends-panel>.section-heading{align-items:center;margin-bottom:14px}
+#activity-trends-panel .section-heading h3{font-size:19px}
+#activity-trends-panel .activity-trend-filters{
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px;
+}
+#activity-trends-panel .activity-trend-filters label{
+  display:grid;gap:6px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);
+}
+#activity-trends-panel .activity-trend-filters input{min-height:38px}
+#activity-trends-panel .activity-trend-summary{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 13px;padding:12px 13px;
+  border:1px solid color-mix(in srgb,var(--blue) 22%,var(--line));border-radius:11px;
+  background:var(--blue-bg);color:var(--ink);font-size:11px;font-weight:750;line-height:1.6;
+}
+#activity-trends-panel .activity-trend-chart{
+  min-height:180px;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--paper);
+}
+#activity-trends-panel .table-footnote{margin-top:12px}
+
+/* Accountability and audit */
+#admin-audit{
+  border-top:3px solid var(--blue);
+  background:linear-gradient(150deg,color-mix(in srgb,var(--blue-bg) 23%,var(--paper)) 0,var(--paper) 220px);
+}
+#admin-audit>.section-heading{align-items:flex-start}
+#admin-audit>.section-heading h2{font-size:clamp(20px,2vw,25px)}
+#admin-audit .admin-section-intro{max-width:620px;font-size:11px}
+#admin-audit #audit-status{
+  margin:0 0 13px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;
+  background:var(--paper-soft);font-size:10px;
+}
+#admin-audit .audit-advanced-toolbar{
+  grid-template-columns:minmax(220px,1.5fr) minmax(150px,1fr) repeat(2,minmax(135px,.7fr));
+  gap:10px;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--paper-soft);
+}
+#admin-audit .audit-advanced-toolbar label{display:grid;gap:6px}
+#admin-audit .audit-table-wrap{border-radius:12px}
+#admin-audit .audit-table{min-width:820px}
+#admin-audit .audit-table thead th{padding:13px}
+#admin-audit .audit-table tbody td{padding:13px;line-height:1.55}
+#admin-audit .audit-table tbody tr:hover{background:var(--blue-bg)}
+
+/* Readiness test */
+#admin-operations-centre .operations-card-wide:has(#operations-check-results){
+  position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--green) 30%,var(--line));
+  border-top:3px solid var(--green);border-radius:15px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--green-bg) 30%,var(--paper)) 0,var(--paper) 240px);
+  box-shadow:var(--shadow);
+}
+#admin-operations-centre .operations-card-wide:has(#operations-check-results)>.section-heading{
+  align-items:center;margin-bottom:14px;padding-bottom:13px;
+}
+#admin-operations-centre .operations-card-wide:has(#operations-check-results) .section-heading h3{
+  font:750 clamp(19px,2vw,24px)/1.25 Sora,Inter,sans-serif;letter-spacing:-.035em;
+}
+#operations-run-checks{min-height:43px;padding-inline:17px}
+#operations-check-results{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;
+}
+#operations-check-results>.empty-state{grid-column:1/-1}
+#operations-check-results .readiness-check,
+#operations-check-results .check-result,
+#operations-check-results [class*="check-item"]{
+  min-width:0;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:var(--paper);
+}
+#operations-check-results strong{overflow-wrap:anywhere}
+#operations-check-status{margin-top:11px;padding:0 2px}
+@media(max-width:900px){
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #admin-audit .audit-advanced-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  .dashboard-heading{align-items:flex-start;flex-direction:column;gap:15px;min-height:0;padding:23px 20px;border-radius:16px}
+  .dashboard-heading h1{font-size:32px}
+  .admin-metrics-heading{align-items:flex-start;flex-direction:column;gap:4px}
+  .admin-metrics-heading h2{font-size:20px}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .stat-card{min-height:112px;padding:13px;border-radius:12px}
+  .stat-card strong{margin:10px 0 5px;font-size:26px}
+  .stat-card span{font-size:8px}
+  .stat-card small{font-size:9px}
+  #admin-diplomas{padding:16px!important;border-radius:15px}
+  #admin-diplomas>.section-heading{align-items:flex-start;flex-direction:column;gap:9px}
+  #admin-diplomas .admin-heading-actions{width:100%;justify-content:space-between}
+  #admin-diplomas .admin-heading-actions .button{flex:1}
+  #activity-trends-panel{padding:14px;border-radius:13px}
+  #activity-trends-panel>.section-heading{align-items:flex-start}
+  #activity-trends-panel .activity-trend-filters{grid-template-columns:1fr}
+  #activity-trends-panel .activity-trend-chart{min-height:145px;padding:9px}
+  #admin-audit{padding:16px!important;border-radius:15px}
+  #admin-audit>.section-heading{flex-direction:column;align-items:flex-start}
+  #admin-audit .admin-heading-actions{width:100%}
+  #admin-audit .admin-heading-actions .button{flex:1}
+  #admin-audit .audit-advanced-toolbar{grid-template-columns:1fr;padding:10px}
+  #operations-check-results{grid-template-columns:1fr}
+  #admin-operations-centre .operations-card-wide:has(#operations-check-results)>.section-heading{align-items:flex-start;flex-direction:column}
+  #operations-run-checks{width:100%}
+}
