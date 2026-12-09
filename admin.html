@@ -410,12 +410,14 @@
       </section>
 
       <section class="panel data-panel" id="admin-audit">
-        <div class="section-heading"><div><p class="eyebrow">SIGURNOST I ODGOVORNOST</p><h2>Historija administratorskih radnji</h2></div><button class="button button-quiet" id="audit-refresh" type="button">Osvježi historiju</button></div>
+        <div class="section-heading"><div><p class="eyebrow">SIGURNOST I ODGOVORNOST</p><h2>Historija administratorskih radnji</h2><p class="admin-section-intro">Pretraživanje, filtriranje i izvoz evidentiranih promjena. Prikaz obuhvata posljednjih 100 zapisa.</p></div><div class="admin-heading-actions"><button class="button button-quiet" id="audit-export" type="button">Izvezi CSV</button><button class="button button-quiet" id="audit-refresh" type="button">Osvježi historiju</button></div></div>
         <p class="table-footnote" id="audit-status">Evidencija se učitava.</p>
-        <div class="toolbar audit-toolbar">
-          <label class="search-label" for="audit-search">Pretraga evidencije</label><input id="audit-search" type="search" placeholder="Radnja, administrator ili opis">
-          <label class="filter-label" for="audit-action-filter">Vrsta radnje</label>
-          <select id="audit-action-filter"><option value="all">Sve radnje</option><option value="participant">Učesnici</option><option value="activity">Aktivnosti</option><option value="message">Poruke</option><option value="checklist">Kontrolna lista</option></select>
+        <div class="toolbar audit-toolbar audit-advanced-toolbar">
+          <label class="search-label" for="audit-search">Pretraga evidencije</label><input id="audit-search" type="search" placeholder="Radnja, administrator, opis ili ID">
+          <label class="filter-label" for="audit-action-filter">Oblast</label>
+          <select id="audit-action-filter"><option value="all">Sve oblasti</option><option value="participant">Učesnici</option><option value="activity">Aktivnosti</option><option value="message">Poruke</option><option value="checklist">Kontrolna lista</option></select>
+          <label for="audit-date-from">Od datuma</label><input id="audit-date-from" type="date">
+          <label for="audit-date-to">Do datuma</label><input id="audit-date-to" type="date">
         </div>
         <div class="table-wrap audit-table-wrap"><table class="audit-table"><thead><tr><th>Datum i vrijeme</th><th>Administrator</th><th>Oblast</th><th>Opis radnje</th></tr></thead><tbody id="admin-audit-body"><tr><td colspan="4" class="empty-cell">Evidencija još nije učitana.</td></tr></tbody></table></div>
       </section>
@@ -440,7 +442,7 @@
           <article class="operations-card"><h3>Sigurnosni izvoz podataka</h3><p>Preuzmi JSON snapshot učesnika, aktivnosti, poruka, diploma i postavki. Privatni pristupni tokeni se ne izvoze.</p><button class="button button-primary" id="operations-backup-export" type="button">Preuzmi operativni izvoz</button><p class="status-message" id="operations-backup-status" role="status" aria-live="polite"></p><p class="table-footnote">Ovo nije potpuna kopija PostgreSQL baze ili Storage dokaza. Za oporavak koristi Supabase Database Backups / PITR i zasebnu kopiju Storage datoteka.</p></article>
           <article class="operations-card"><h3>Priprema e-mail kampanje</h3><form id="operations-campaign-form" class="operations-form"><label>Primaoci<select name="audience"><option value="all">Svi učesnici</option><option value="approved">Odobrene prijave</option><option value="pending">Prijave na čekanju</option></select></label><label>Naslov poruke<input name="subject" maxlength="140" required></label><label>Tekst poruke<textarea name="message" rows="4" maxlength="5000" required></textarea></label><button class="button button-primary" type="submit">Pripremi listu i tekst</button></form><p class="status-message" id="operations-campaign-status" role="status" aria-live="polite"></p><p class="table-footnote">Priprema CSV primalaca i teksta kampanje. Automatsko slanje nije uključeno jer postojeći e-mail red podržava samo sistemske predloške.</p></article>
           <article class="operations-card operations-card-wide"><div class="section-heading"><div><p class="eyebrow">PROVJERA PRIJE OBJAVE</p><h3>Test spremnosti sistema</h3></div><button class="button button-quiet" id="operations-run-checks" type="button">Pokreni sve provjere</button></div><div class="operations-checks" id="operations-check-results"><p class="empty-state">Provjere još nisu pokrenute.</p></div><p class="status-message" id="operations-check-status" role="status" aria-live="polite"></p></article>
-          <article class="operations-card operations-card-wide"><h3>Operativni podsjetnici</h3><div class="operations-reminders" id="operations-reminders"><p class="empty-state">Podsjetnici će se učitati nakon prijave.</p></div><p class="table-footnote">Podsjetnici se računaju iz trenutnog stanja prijava, aktivnosti i poruka. Ne šalju se automatski e-mailom.</p></article>
+          <article class="operations-card operations-card-wide operations-reminders-card"><div class="section-heading"><div><p class="eyebrow">DNEVNI OPERATIVNI PREGLED</p><h3>Operativni podsjetnici</h3></div><span class="section-meta" id="operations-reminders-updated">Čeka se provjera</span></div><div class="operations-reminders-summary" id="operations-reminders-summary"><span>Učitavanje otvorenih stavki…</span></div><div class="operations-reminders" id="operations-reminders"><p class="empty-state">Podsjetnici će se učitati nakon prijave.</p></div><p class="table-footnote">Brojevi se računaju iz trenutnog stanja baze. Klikni na karticu da otvoriš odgovarajuću listu. Ovo su podsjetnici unutar panela, ne automatske poruke ili obavijesti.</p></article>
         </div>
       </section>
     </section>
@@ -455,10 +457,10 @@
     </dialog>
   </main>
   <footer class="admin-footer">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</footer>
-  <script type="module" src="./admin.js?v=20261208-01"></script>
+  <script type="module" src="./admin.js?v=20261209-09"></script>
   <script type="module" src="./admin-layout.js?v=20261205-03"></script>
   <script type="module" src="./community-admin.js?v=20261205-02"></script>
   <script type="module" src="./community-goal-admin.js?v=20261202-01"></script>
-  <script type="module" src="./admin-operations.js?v=20261205-02"></script>
+  <script type="module" src="./admin-operations.js?v=20261209-09"></script>
 </body>
 </html>
