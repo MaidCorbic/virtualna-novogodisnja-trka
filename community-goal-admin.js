@@ -33,7 +33,9 @@ form?.addEventListener("submit",async(event)=>{
       target_km:target,headline,updated_at:new Date().toISOString(),updated_by:userData?.user?.id||null
     }).eq("id",1);
     if(error)throw error;
-    message("Zajednički kilometarski cilj je ažuriran.","success");
+    const {error:auditError}=await raceSupabase.rpc("admin_write_audit_log",{p_action:"community_goal_updated",p_entity_type:"community_goal",p_entity_id:"1",p_summary:"Ažuriran zajednički kilometarski cilj",p_metadata:{target_km:target,headline}});
+    if(auditError)message("Cilj je sačuvan, ali historija radnji nije ažurirana: "+auditError.message,"error");
+    else message("Zajednički kilometarski cilj je ažuriran i evidentiran.","success");
   }catch(error){message(error?.message||"Cilj nije moguće sačuvati.","error");}
   finally{save.disabled=false;}
 });
