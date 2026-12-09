@@ -786,3 +786,14 @@ html body .public-community-insights > #zid-finishera .finisher-wall-card strong
 html body .public-community-insights > #zid-finishera .finisher-wall-card small {
   color:#c3d2df!important;
 }
+
+
+/* Keep every text element in the participant-zone "Pošalji aktivnost" card white. */
+html body #glavni-sadrzaj section#zona-za-ucesnike .participant-action.participant-action-activity,
+html body #glavni-sadrzaj section#zona-za-ucesnike .participant-action.participant-action-activity strong,
+html body #glavni-sadrzaj section#zona-za-ucesnike .participant-action.participant-action-activity .participant-action-number,
+html body #glavni-sadrzaj section#zona-za-ucesnike .participant-action.participant-action-activity .participant-action-description,
+html body #glavni-sadrzaj section#zona-za-ucesnike .participant-action.participant-action-activity .participant-action-cta {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
