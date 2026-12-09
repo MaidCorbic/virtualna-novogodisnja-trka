@@ -1017,6 +1017,14 @@ function renderParticipants(){
    element("span","secondary-cell",activityCount+(activityCount===1?" prijavljena aktivnost":" prijavljenih aktivnosti")));
   tr.append(cell(distance),cell(statusPill(p.registration_status)));
   const actions=element("div","row-actions");
+  const consentLabel=element("label","participant-consent-control");
+  const consentCheckbox=element("input","participant-consent-checkbox");
+  consentCheckbox.type="checkbox";consentCheckbox.checked=p.public_name_consent===true;consentCheckbox.disabled=!adminCan("registrations.manage");
+  consentCheckbox.setAttribute("aria-label","Saglasnost za javni prikaz punog imena za "+p.full_name);
+  consentCheckbox.addEventListener("change",()=>updatePublicNameConsent(p,consentCheckbox,consentCheckbox.checked));
+  consentLabel.append(consentCheckbox,element("span","","Saglasnost za javno ime"));
+  consentLabel.append(element("small","participant-consent-state",p.public_name_consent===true?"Evidentirana":"Nije data"));
+  actions.append(consentLabel);
   if(p.registration_status!=="approved")actions.append(actionButton("Odobri","approve",()=>updateParticipant(p,"approved")));
   if(p.registration_status!=="rejected")actions.append(actionButton("Odbij","reject",()=>updateParticipant(p,"rejected")));
   if(p.registration_status!=="pending")actions.append(actionButton("Vrati na čekanje","",()=>updateParticipant(p,"pending")));
