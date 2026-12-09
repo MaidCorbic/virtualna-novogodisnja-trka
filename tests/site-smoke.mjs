@@ -679,6 +679,12 @@ async function inspect(label, contextOptions) {
      tuzlaBookScriptLinked: !!document.querySelector('script[src*="tuzla-history-book.js"]'),
      tuzlaBookCoverPresent: !!document.querySelector("#tuzla-history-book-cover img"),
      tuzlaBookControlsPresent: ["#tuzla-history-book-open","#tuzla-history-book-previous","#tuzla-history-book-next","#tuzla-history-book-sound","#tuzla-history-book-close"].every(selector=>!!document.querySelector(selector)),
+     videoManualStartPresent: (() => { const wrap=document.querySelector("#tuzla-video-frame-wrap"),button=document.querySelector("#tuzla-video-load"); return !!wrap&&!!button&&!document.querySelector("#tuzla-video-frame"); })(),
+     videoStartButtonCentered: (() => { const wrap=document.querySelector("#tuzla-video-frame-wrap"),button=document.querySelector("#tuzla-video-load"); if(!wrap||!button)return false; const w=wrap.getBoundingClientRect(),b=button.getBoundingClientRect(),s=getComputedStyle(button); return Math.abs((w.left+w.right-b.left-b.right)/2)<=2&&Math.abs((w.top+w.bottom-b.top-b.bottom)/2)<=2&&s.alignItems==="center"&&s.justifyContent==="center"; })(),
+     postcardIntroRemoved: !document.querySelector("#tuzla-postcards .tuzla-postcards-intro p"),
+     postcardDesktopHeightsEqual: (() => { if(window.innerWidth<=760)return true; const cards=[...document.querySelectorAll("#tuzla-postcards .tuzla-postcard-inner")]; if(cards.length!==10)return false; const heights=cards.map(card=>card.getBoundingClientRect().height); return Math.max(...heights)-Math.min(...heights)<=1; })(),
+     newYearTitleSpacing: (() => { const title=document.querySelector("#new-year-title"); return !!title&&title.textContent.replace(/\\s+/g," ").trim()==="Odbrojavamo do ponoći."; })(),
+     footerVersionPresent: !!document.querySelector("#footer-site-version #footer-version-value")&&!!document.querySelector("#footer-updated-date"),
     dateSectionPresent: !!document.querySelector("#rokovi.dates-section"),
     dateSectionCentered: (() => { const el=document.querySelector("#rokovi"); if(!el)return false; const r=el.getBoundingClientRect(); return r.width>0&&Math.abs((r.left+r.right)/2-window.innerWidth/2)<=6&&r.left>=-1&&r.right<=window.innerWidth+1; })(),
     dateSectionColumnCount: (() => { const el=document.querySelector("#rokovi"); return el?getComputedStyle(el).gridTemplateColumns.split(/\s+/).length:0; })(),
@@ -943,6 +949,12 @@ async function inspect(label, contextOptions) {
   if(windowWidthForLabel(label)>760) assert.ok(metrics.extendedCountdownTopGap >= 50, `${label}: extended countdown has enough separation from the open-registration banner`);
   assert.ok(metrics.extendedCountdownRemainingFontSize >= (windowWidthForLabel(label)<=760?10:12), `${label}: extended countdown label is enlarged and readable`);
   assert.ok(metrics.tuzlaBookPresent&&metrics.tuzlaBookBeforeVideo&&metrics.tuzlaBookCssLinked&&metrics.tuzlaBookScriptLinked&&metrics.tuzlaBookCoverPresent&&metrics.tuzlaBookControlsPresent, `${label}: interactive history book is placed above the Tuzla video and all assets/controls are linked`);
+  assert.equal(metrics.videoManualStartPresent, true, `${label}: video player remains unloaded until the visitor presses Play`);
+  assert.equal(metrics.videoStartButtonCentered, true, `${label}: manual video start control is centred in the player frame`);
+  assert.equal(metrics.postcardIntroRemoved, true, `${label}: the extra postcards introduction paragraph is absent`);
+  assert.equal(metrics.postcardDesktopHeightsEqual, true, `${label}: archive postcards share equal desktop heights`);
+  assert.equal(metrics.newYearTitleSpacing, true, `${label}: countdown heading contains one natural word space`);
+  assert.equal(metrics.footerVersionPresent, true, `${label}: footer displays the site version and update date`);
 
   assert.ok(metrics.dateSectionPresent && metrics.dateSectionCentered, `${label}: key dates section is centered and visible`);
   assert.equal(metrics.dateSectionColumnCount, windowWidthForLabel(label) > 980 ? 2 : 1, `${label}: key dates use a stable desktop or stacked mobile layout`);
