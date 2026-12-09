@@ -1074,3 +1074,21 @@ body:has(#login-panel:not([hidden])) .login-panel{width:min(1000px,100%);margin:
 .security-log-heading .eyebrow{margin-bottom:4px}
 .security-disclaimer{margin-top:12px;padding:11px 13px;border-left:3px solid var(--amber);background:var(--amber-bg);border-radius:0 8px 8px 0}
 @media(max-width:760px){.security-posture-grid{grid-template-columns:1fr}.security-controls-grid{grid-template-columns:1fr}.security-log-heading{align-items:flex-start;flex-direction:column}.advanced-security-panel .section-heading{flex-direction:column}}
+
+/* Operational reminders and audit trail */
+.operations-reminders-card>.section-heading{margin-bottom:12px}
+.operations-reminders-summary{display:flex;align-items:baseline;gap:9px;margin:8px 0 13px;padding:12px 14px;border-radius:10px;background:var(--paper-soft);color:var(--muted);font-size:11px}
+.operations-reminders-summary strong{color:var(--ink);font:700 25px Sora,Inter,sans-serif}
+.operations-reminders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.operations-reminder{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:5px;padding:14px;border:1px solid var(--line);border-radius:11px;background:var(--paper);text-decoration:none;transition:border-color .15s,transform .15s}
+.operations-reminder:hover{border-color:var(--blue);transform:translateY(-1px)}
+.operations-reminder-top{color:var(--muted);font-size:8px;font-weight:900;letter-spacing:.12em}
+.operations-reminder strong{color:var(--ink);font:700 26px Sora,Inter,sans-serif}
+.operations-reminder-label{color:var(--ink);font-size:11px;font-weight:800}
+.operations-reminder small{color:var(--muted);font-size:9px;line-height:1.5}
+.operations-reminder.has-pending{border-left:3px solid var(--amber)}.operations-reminder.is-clear{border-left:3px solid var(--green)}
+.audit-advanced-toolbar{grid-template-columns:minmax(180px,1.5fr) minmax(130px,1fr) repeat(2,minmax(130px,.7fr))}
+.audit-description{display:grid;gap:5px;min-width:220px;white-space:normal}
+.audit-metadata summary{color:var(--blue);font-size:9px;font-weight:800;cursor:pointer}
+.audit-metadata pre{max-width:440px;max-height:220px;overflow:auto;margin:7px 0 0;padding:9px;border-radius:7px;background:var(--paper-soft);color:var(--ink-soft);font:9px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:760px){.operations-reminders{grid-template-columns:1fr}.audit-advanced-toolbar{grid-template-columns:1fr}.audit-advanced-toolbar>*{grid-column:1!important;grid-row:auto!important}}
