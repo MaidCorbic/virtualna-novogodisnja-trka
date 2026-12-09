@@ -975,22 +975,19 @@ function getFilteredParticipants() {
   });
 }
 
-async function updatePublicNameConsent(participant, nextValue, button){
- if(!adminCan("registrations.manage")){setMessage(dashboardMessage,"Nemaš dozvolu za upravljanje saglasnostima.","error");return;}
- if(nextValue){
-  const confirmation=window.confirm("Potvrdi da je učesnik "+participant.full_name+" izričito dao saglasnost da se njegovo puno ime prikazuje na javnoj listi učesnika. Saglasnost nije dozvoljeno označiti samo na osnovu prijave ili pretpostavke.");
-  if(!confirmation)return;
- }
- button.disabled=true;
+async function updatePublicNameConsent(participant, checkbox, nextValue){
+ const previous=participant.public_name_consent===true;
+ if(!adminCan("registrations.manage")){checkbox.checked=previous;setMessage(dashboardMessage,"Nemaš dozvolu za upravljanje saglasnostima.","error");return;}
+ if(nextValue&&!window.confirm("Potvrdi da je učesnik "+participant.full_name+" izričito dao saglasnost za javni prikaz punog imena. Nemoj označiti saglasnost bez njegove potvrde.")){checkbox.checked=previous;return;}
+ checkbox.disabled=true;
  try{
   const {error}=await raceSupabase.from("participants").update({public_name_consent:nextValue}).eq("id",participant.id);
   if(error)throw error;
-  const before=participant.public_name_consent===true;
   participant.public_name_consent=nextValue;
-  await writeAuditLog("participant_public_name_consent","participant",participant.id,nextValue?"Evidentirana izričita saglasnost za javni prikaz punog imena":"Povučena saglasnost za javni prikaz punog imena",{before:{public_name_consent:before},after:{public_name_consent:nextValue},participant_code:participant.participant_code});
-  setMessage(dashboardMessage,nextValue?"Saglasnost je sačuvana. Puno ime će biti prikazano na javnoj listi.":"Saglasnost je isključena. Javni prikaz će koristiti inicijale.","success");
-  await loadParticipantsPage();
- }catch(error){setMessage(dashboardMessage,"Saglasnost nije promijenjena: "+(error?.message||"greška u vezi"),"error");button.disabled=false;}
+  await writeAuditLog("participant_public_name_consent","participant",participant.id,nextValue?"Evidentirana izričita saglasnost za javni prikaz punog imena":"Povučena saglasnost za javni prikaz punog imena",{before:{public_name_consent:previous},after:{public_name_consent:nextValue},participant_code:participant.participant_code});
+  setMessage(dashboardMessage,nextValue?"Saglasnost je sačuvana. Javni spisak prikazuje puno ime nakon osvježavanja stranice.":"Saglasnost je isključena. Javni spisak prikazuje inicijale nakon osvježavanja stranice.","success");
+ }catch(error){checkbox.checked=previous;setMessage(dashboardMessage,"Saglasnost nije promijenjena: "+(error?.message||"greška u vezi"),"error");}
+ finally{checkbox.disabled=false;}
 }
 function renderParticipants(){
  const rows=participants,totalRows=participantTotal;
