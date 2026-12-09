@@ -378,3 +378,14 @@
     scroll-behavior:auto!important;
   }
 }
+
+
+/* Higher-specificity reduced-motion override for the in-view animation selectors. */
+@media(prefers-reduced-motion:reduce) {
+  #fontana-zelja .wish-fountain-art__water-jet,
+  #fontana-zelja .wish-fountain-art__sparkle,
+  #fontana-zelja .wish-fountain-progress__bar {
+    animation:none!important;
+    transition:none!important;
+  }
+}
