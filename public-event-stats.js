@@ -3,9 +3,9 @@ import { raceSupabase } from "./supabase-client.js";
 let cachedStats = null;
 let pendingRequest = null;
 
-// Share one privacy-safe aggregate request between public stats and the automatic Tuzla panorama.
-export function getPublicEventStats({ refresh = false } = {}) {
-  if (!refresh && cachedStats) return Promise.resolve(cachedStats);
+// Share one privacy-safe aggregate request across the public statistics panels.
+export function getPublicEventStats() {
+  if (cachedStats) return Promise.resolve(cachedStats);
   if (pendingRequest) return pendingRequest;
 
   pendingRequest = raceSupabase.rpc("get_public_event_stats")
@@ -20,13 +20,10 @@ export function getPublicEventStats({ refresh = false } = {}) {
       cachedStats = Object.freeze({ participants, kilometres });
       return cachedStats;
     })
-    .finally(() => {
+    .catch((error) => {
       pendingRequest = null;
+      throw error;
     });
 
   return pendingRequest;
-}
-
-export function refreshPublicEventStats() {
-  return getPublicEventStats({ refresh: true });
 }
