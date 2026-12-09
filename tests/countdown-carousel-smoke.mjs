@@ -1,0 +1,127 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+
+const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
+const browser = await chromium.launch({ headless: true });
+
+try {
+  for (const width of [1440, 390]) {
+    const mobile = width <= 760;
+    const context = await browser.newContext({
+      viewport: { width, height: 900 },
+      isMobile: mobile,
+      hasTouch: mobile
+    });
+    const page = await context.newPage();
+    page.on("pageerror", error => { throw error; });
+
+    const response = await page.goto(new URL("index.html", base).toString(), {
+      waitUntil: "domcontentloaded",
+      timeout: 30000
+    });
+    assert.ok(response && response.ok(), "Homepage responds");
+
+    const carousel = page.locator("#novagodina");
+    const viewport = carousel.locator("[data-countdown-viewport]");
+    const slides = carousel.locator("[data-countdown-slide]");
+    await viewport.waitFor({ state: "visible" });
+    await page.waitForFunction(() => document.querySelectorAll("#novagodina [data-countdown-slide]").length === 3);
+
+    assert.equal(await slides.count(), 3, "Three full-size countdown panels are present");
+    assert.equal(await slides.nth(0).getAttribute("data-countdown-target"), "2027-01-01T00:00:00+01:00");
+    assert.equal(await slides.nth(1).getAttribute("data-countdown-target"), "2026-12-25T00:00:00+01:00");
+    assert.equal(await slides.nth(2).getAttribute("data-countdown-target"), "2027-01-07T00:00:00+01:00");
+
+    for (const slide of await slides.all()) {
+      assert.equal(await slide.evaluate(node => node.classList.contains("new-year-countdown__panel")), true,
+        "Each event is a full-size original countdown panel");
+      assert.equal(await slide.locator(".new-year-countdown__timer .new-year-countdown__unit").count(), 4,
+        "Each panel has the same four countdown units");
+      assert.equal(await slide.locator(".new-year-countdown__content").count(), 1,
+        "Each panel uses the original countdown content layout");
+    }
+
+    const visualStyles = await slides.evaluateAll(nodes => nodes.map(node => {
+      const style = getComputedStyle(node);
+      const heading = getComputedStyle(node.querySelector("[data-countdown-title]"));
+      return {
+        radius: style.borderRadius,
+        minHeight: style.minHeight,
+        padding: style.padding,
+        headingFont: heading.fontFamily,
+        headingSize: heading.fontSize,
+        background: style.backgroundImage
+      };
+    }));
+    for (const key of ["radius", "minHeight", "padding", "headingFont", "headingSize"]) {
+      assert.ok(visualStyles.every(style => style[key] === visualStyles[0][key]),
+        "All countdown panels share the original CSS property: " + key);
+    }
+    assert.equal(new Set(visualStyles.map(style => style.background)).size, 3,
+      "Each full-size countdown panel has a distinct background");
+
+    const navigation = carousel.locator("[data-countdown-position]");
+    const previous = carousel.locator("[data-countdown-prev]");
+    const next = carousel.locator("[data-countdown-next]");
+    assert.equal(await navigation.textContent(), "01 / 03");
+
+    await next.click();
+    assert.equal(await navigation.textContent(), "02 / 03");
+    assert.equal(await slides.nth(1).getAttribute("aria-hidden"), "false");
+    assert.equal(await slides.nth(0).getAttribute("aria-hidden"), "true");
+
+    await next.click();
+    assert.equal(await navigation.textContent(), "03 / 03");
+    assert.equal(await slides.nth(2).locator("[data-countdown-eyebrow]").textContent(), "PRAVOSLAVNI BOŽIĆ · 7. JANUAR");
+
+    await next.click();
+    assert.equal(await navigation.textContent(), "01 / 03", "Next navigation loops back to New Year");
+
+    await previous.click();
+    assert.equal(await navigation.textContent(), "03 / 03", "Previous navigation loops to the last countdown");
+
+    // Return to the first panel so the mobile swipe test has a known starting point.
+    await next.click();
+    assert.equal(await navigation.textContent(), "01 / 03");
+
+    if (mobile) {
+      assert.equal(await viewport.evaluate(node => getComputedStyle(node).touchAction), "pan-y",
+        "Horizontal swipe support preserves vertical page scrolling");
+      await viewport.evaluate(node => {
+        const rect = node.getBoundingClientRect();
+        const startX = rect.left + rect.width * .82;
+        const endX = rect.left + rect.width * .18;
+        const y = rect.top + rect.height / 2;
+        node.dispatchEvent(new PointerEvent("pointerdown", {
+          bubbles: true, pointerId: 7, pointerType: "touch", isPrimary: true,
+          clientX: startX, clientY: y
+        }));
+        node.dispatchEvent(new PointerEvent("pointerup", {
+          bubbles: true, pointerId: 7, pointerType: "touch", isPrimary: true,
+          clientX: endX, clientY: y
+        }));
+      });
+      assert.equal(await navigation.textContent(), "02 / 03", "A left swipe advances to Catholic Christmas");
+      await viewport.evaluate(node => {
+        const rect = node.getBoundingClientRect();
+        const startX = rect.left + rect.width * .18;
+        const endX = rect.left + rect.width * .82;
+        const y = rect.top + rect.height / 2;
+        node.dispatchEvent(new PointerEvent("pointerdown", {
+          bubbles: true, pointerId: 8, pointerType: "touch", isPrimary: true,
+          clientX: startX, clientY: y
+        }));
+        node.dispatchEvent(new PointerEvent("pointerup", {
+          bubbles: true, pointerId: 8, pointerType: "touch", isPrimary: true,
+          clientX: endX, clientY: y
+        }));
+      });
+      assert.equal(await navigation.textContent(), "01 / 03", "A right swipe returns to New Year");
+    }
+
+    await context.close();
+    console.log("PASS full-size countdown carousel at " + width + "px");
+  }
+} finally {
+  await browser.close();
+}
