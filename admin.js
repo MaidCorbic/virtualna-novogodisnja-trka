@@ -482,7 +482,7 @@ function debounce(fn,wait=250){let timer;return(...args)=>{clearTimeout(timer);t
 function showDashboardLoadError(error){setMessage(dashboardMessage,"Podaci nisu učitani: "+(error?.message||"greška u vezi"),"error");}
 function safeFilterText(value){return String(value||"").trim().replace(/[^a-zA-Z0-9À-ž\s@._-]/g," ").replace(/\s+/g," ").slice(0,80);}
 function buildParticipantsQuery({withCount=false}={}){
- let q=raceSupabase.from("participants").select("id,participant_code,full_name,email,city,country,club_name,age,gender,is_minor,guardian_name,guardian_email,registration_status,achievement_approved,created_at",{count:withCount?"exact":undefined});
+ let q=raceSupabase.from("participants").select("id,participant_code,full_name,email,city,country,club_name,age,gender,is_minor,guardian_name,guardian_email,registration_status,achievement_approved,public_name_consent,created_at",{count:withCount?"exact":undefined});
  const status=$("#participant-filter")?.value||"all",age=$("#participant-age-filter")?.value||"all",from=$("#participant-date-from")?.value||"",to=$("#participant-date-to")?.value||"",term=safeFilterText($("#participant-search")?.value);
  if(status!=="all")q=q.eq("registration_status",status);
  const ages={"18–24 godine":[18,24],"25–34 godine":[25,34],"35–44 godine":[35,44],"45–54 godine":[45,54],"55–64 godine":[55,64],"65+ godina":[65,130]};
@@ -674,7 +674,11 @@ async function loadPublicNoticeCenter(){
    await writeAuditLog("public_notice_deleted","event_notice",item.id,"Obrisana javna objava",{title:item.title});
    await loadPublicNoticeCenter();setMessage($("#public-notice-status"),"Javna objava je obrisana.","success");
   });
-  const actions=element("div","row-actions");actions.append(toggle,remove);
+  const actions=element("div","row-actions");
+  const consentStatus=element("span",p.public_name_consent===true?"status-pill status-approved":"status-pill status-rejected",p.public_name_consent===true?"Javno ime: saglasnost evidentirana":"Javno ime: bez saglasnosti");
+  const consentButton=actionButton(p.public_name_consent===true?"Ukloni saglasnost":"Evidentiraj saglasnost",p.public_name_consent===true?"reject":"secondary",()=>updatePublicNameConsent(p,p.public_name_consent!==true,consentButton));
+  consentButton.disabled=!adminCan("registrations.manage");
+  actions.append(consentStatus,consentButton);actions.append(toggle,remove);
   tr.append(cell(copy),cell(noticeTypeLabels[item.notice_type]||item.notice_type),cell(formatDate(item.starts_at,true)),cell(item.ends_at?formatDate(item.ends_at,true):"Bez roka"),cell(status),cell(actions));body.append(tr);
  }
 }
@@ -971,6 +975,23 @@ function getFilteredParticipants() {
   });
 }
 
+async function updatePublicNameConsent(participant, nextValue, button){
+ if(!adminCan("registrations.manage")){setMessage(dashboardMessage,"Nemaš dozvolu za upravljanje saglasnostima.","error");return;}
+ if(nextValue){
+  const confirmation=window.confirm("Potvrdi da je učesnik "+participant.full_name+" izričito dao saglasnost da se njegovo puno ime prikazuje na javnoj listi učesnika. Saglasnost nije dozvoljeno označiti samo na osnovu prijave ili pretpostavke.");
+  if(!confirmation)return;
+ }
+ button.disabled=true;
+ try{
+  const {error}=await raceSupabase.from("participants").update({public_name_consent:nextValue}).eq("id",participant.id);
+  if(error)throw error;
+  const before=participant.public_name_consent===true;
+  participant.public_name_consent=nextValue;
+  await writeAuditLog("participant_public_name_consent","participant",participant.id,nextValue?"Evidentirana izričita saglasnost za javni prikaz punog imena":"Povučena saglasnost za javni prikaz punog imena",{before:{public_name_consent:before},after:{public_name_consent:nextValue},participant_code:participant.participant_code});
+  setMessage(dashboardMessage,nextValue?"Saglasnost je sačuvana. Puno ime će biti prikazano na javnoj listi.":"Saglasnost je isključena. Javni prikaz će koristiti inicijale.","success");
+  await loadParticipantsPage();
+ }catch(error){setMessage(dashboardMessage,"Saglasnost nije promijenjena: "+(error?.message||"greška u vezi"),"error");button.disabled=false;}
+}
 function renderParticipants(){
  const rows=participants,totalRows=participantTotal;
  participantPage=Math.min(participantPage,Math.max(0,Math.ceil(totalRows/ADMIN_PAGE_SIZE)-1));
