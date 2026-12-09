@@ -921,3 +921,72 @@ html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review[data-sta
     animation:none!important;transition:none!important;
   }
 }
+
+
+/* Final desktop and mobile refinements for the activity submission area. */
+@media(min-width:1024px){
+  html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading p.activity-submit-intro-line,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples .activity-proof-examples-heading p.activity-proof-desktop-line,
+  html body #glavni-sadrzaj .activity-review-flow .activity-review-heading>p.activity-review-desktop-line{
+    width:100%!important;
+    max-width:860px!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    white-space:normal!important;
+    text-wrap:pretty!important;
+    overflow-wrap:normal!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading p.activity-submit-intro-line{
+    font-size:13px!important;
+    line-height:1.65!important;
+    letter-spacing:0!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples .activity-proof-examples-heading p.activity-proof-desktop-line,
+  html body #glavni-sadrzaj .activity-review-flow .activity-review-heading>p.activity-review-desktop-line{
+    font-size:13px!important;
+    line-height:1.65!important;
+  }
+}
+
+@media(max-width:760px){
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-submit-closed{
+    margin-bottom:17px!important;
+    padding:14px 13px!important;
+    font-size:12px!important;
+    line-height:1.65!important;
+    overflow-wrap:anywhere!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .registration-field>span{
+    font-size:11px!important;
+    line-height:1.5!important;
+    letter-spacing:.06em!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-distance-help{
+    font-size:11px!important;
+    line-height:1.6!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-submit-form .registration-submit{
+    min-height:52px!important;
+    padding:13px 12px!important;
+    font-size:12px!important;
+    line-height:1.4!important;
+    letter-spacing:.035em!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .registration-form-status{
+    margin:10px 0 0!important;
+    font-size:11px!important;
+    line-height:1.55!important;
+    text-align:center!important;
+    overflow-wrap:anywhere!important;
+  }
+}
+
+@media(max-width:380px){
+  html body #glavni-sadrzaj #dostava-aktivnosti .registration-field>span{
+    font-size:10.5px!important;
+    letter-spacing:.045em!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-submit-form .registration-submit{
+    font-size:11px!important;
+  }
+}
