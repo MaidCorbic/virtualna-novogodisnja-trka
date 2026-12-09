@@ -339,6 +339,18 @@ async function loadSystemHealth(){
  const checks=[["Učesnici","participants"],["Aktivnosti","activity_submissions"],["Kontakt inbox","contact_messages"],["Obavijesti","admin_notifications"],["E-mail red","email_outbox"],["Sigurnosni dnevnik","admin_security_events"]];
  const results=await Promise.all(checks.map(async([label,table])=>{const {count,error}=await raceSupabase.from(table).select("id",{count:"exact",head:true});return{label,ok:!error,count,error:error?.message};}));
  let mfaText="MFA status nije dostupan";try{const m=await raceSupabase.auth.mfa.getAuthenticatorAssuranceLevel(),current=m.data?.currentLevel||"aal1",next=m.data?.nextLevel||current;mfaText=current==="aal2"?"MFA aktivan (AAL2)":next==="aal2"?"MFA je upisan; sesija još nije AAL2":"MFA nije aktiviran";$("#admin-mfa-status").textContent=mfaText;await recordSecurityEvent("mfa_status",{current_level:current,next_level:next});}catch{$("#admin-mfa-status").textContent=mfaText;}
+ const posture=$("#security-posture-grid");
+ if(posture){
+  posture.replaceChildren();
+  const aal2=currentLevel=>currentLevel==="aal2";
+  const items=[
+   {label:"MFA zaštita",value:mfaText,good:aal2((await raceSupabase.auth.mfa.getAuthenticatorAssuranceLevel()).data?.currentLevel||"aal1"),detail:"TOTP faktor i nivo potvrde trenutne sesije."},
+   {label:"Automatska odjava",value:"Aktivna",good:true,detail:"Sesija se zatvara nakon 12 sati neaktivnosti."},
+   {label:"Prijavljeni račun",value:currentUser?.email||"Administrator",good:!!currentUser,detail:"Identitet potvrđen kroz administratorsku autorizaciju."}
+  ];
+  for(const item of items){const card=element("article","security-posture-card");card.append(element("span","security-posture-kicker",item.good?"ZAŠTITA AKTIVNA":"POTREBNA PAŽNJA"),element("strong","",item.label),element("p","",item.value),element("small","",item.detail));card.classList.toggle("is-warning",!item.good);posture.append(card);}
+  const enroll=$("#mfa-enroll-button");if(enroll){enroll.textContent=mfaText.includes("aktivan")?"MFA je aktivan":"Postavi MFA";enroll.disabled=mfaText.includes("aktivan");}
+ }
  const rpcChecks=await Promise.all([
   ["Javna statistika",()=>raceSupabase.rpc("get_public_event_stats")],
   ["Javni imenik učesnika",()=>raceSupabase.rpc("get_public_approved_participants")]
@@ -367,9 +379,9 @@ $("#mfa-enroll-button")?.addEventListener("click",beginMfaEnrollment);$("#mfa-ve
 async function loadAdminSecurityEvents(){
  const section=$("#admin-security"),body=$("#admin-security-events");if(!body)return;if(!adminCan("system.read")){if(section)section.hidden=true;return;}if(section)section.hidden=false;const {data,error}=await raceSupabase.from("admin_security_events").select("actor_email,event_type,details,created_at").order("created_at",{ascending:false}).limit(30);body.replaceChildren();
  if(error){const tr=document.createElement("tr"),td=cell("Sigurnosni dnevnik nije dostupan.","empty-cell");td.colSpan=4;tr.append(td);body.append(tr);return;}
- adminSecurityRows=data||[];const names={login:"Prijava",logout:"Odjava",session_timeout:"Automatska odjava",mfa_status:"Provjera MFA",reauthentication:"Ponovna potvrda identiteta"};
+ adminSecurityRows=data||[];const names={login:"Prijava",logout:"Odjava",session_timeout:"Automatska odjava",mfa_status:"Provjera MFA",reauthentication:"Ponovna potvrda identiteta",password_recovery:"Oporavak lozinke",mfa_challenge:"MFA provjera",authorization_denied:"Odbijen pristup"};
  if(!adminSecurityRows.length){const tr=document.createElement("tr"),td=cell("Još nema evidentiranih sigurnosnih događaja.","empty-cell");td.colSpan=4;tr.append(td);body.append(tr);return;}
- for(const x of adminSecurityRows){const tr=document.createElement("tr");tr.append(cell(formatDate(x.created_at,true)),cell(x.actor_email||"Administrator"),cell(names[x.event_type]||x.event_type),cell(JSON.stringify(x.details||{})));setResponsiveCellLabels(tr,["Vrijeme","Administrator","Događaj","Detalji"]);body.append(tr);}
+ for(const x of adminSecurityRows){const tr=document.createElement("tr");tr.append(cell(formatDate(x.created_at,true)),cell(x.actor_email||"Administrator"),cell(names[x.event_type]||x.event_type),cell(Object.entries(x.details||{}).map(([key,value])=>key.replace(/_/g," ")+": "+(typeof value==="string"?value:JSON.stringify(value))).join(" · ")||"Bez dodatnih detalja"));setResponsiveCellLabels(tr,["Vrijeme","Administrator","Događaj","Detalji"]);body.append(tr);}
 }
 async function loadAdminOperations(){
  const results=await Promise.allSettled([loadAdminNotifications(),loadEmailOutbox(),loadSystemHealth(),loadAdminSecurityEvents()]);
