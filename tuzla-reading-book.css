@@ -954,20 +954,24 @@ html[data-palette="dark"] .tuzla-history-book-note{color:#b8c8d4!important}
 .tuzla-postcards-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(15px,2vw,24px)!important;max-width:980px!important;margin:0 auto!important}
 .tuzla-postcard{min-width:0!important;perspective:1400px!important}
 .tuzla-postcard-inner{position:relative!important;display:grid!important;min-height:300px!important;transform-style:preserve-3d!important;transition:transform .72s cubic-bezier(.2,.72,.2,1)!important}
-.tuzla-postcard.is-flipped .tuzla-postcard-inner{transform:rotateY(180deg)!important}
+@media(hover:hover) and (pointer:fine){
+  .tuzla-postcard:hover .tuzla-postcard-inner{transform:rotateY(180deg)!important}
+  .tuzla-postcard:hover .tuzla-postcard-photo{transform:scale(1.035)!important;filter:sepia(.08) saturate(.95) contrast(1.04)!important}
+}
+@media(hover:none),(pointer:coarse){
+  .tuzla-postcard-inner{transform:none!important;transform-style:flat!important;transition:none!important}
+}
 .tuzla-postcard-face{grid-area:1/1!important;position:relative!important;min-height:300px!important;overflow:hidden!important;border:9px solid #f8f3e8!important;border-radius:5px!important;background:#f8f3e8!important;box-shadow:0 13px 26px rgba(46,42,32,.18),0 2px 5px rgba(46,42,32,.1)!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}
 .tuzla-postcard-front{transform:rotateY(0deg)!important}
 .tuzla-postcard-back{display:flex!important;flex-direction:column!important;justify-content:space-between!important;transform:rotateY(180deg)!important;padding:22px 23px 18px!important;background:
   repeating-linear-gradient(0deg,rgba(112,88,55,.025) 0,rgba(112,88,55,.025) 1px,transparent 1px,transparent 5px),
   linear-gradient(135deg,#fffaf0 0%,#eee3ce 100%)!important;color:#364553!important}
-.tuzla-postcard-photo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;filter:sepia(.12) saturate(.86) contrast(1.04)!important;transition:transform .8s ease,filter .5s ease!important}
+.tuzla-postcard-photo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:16/10!important;object-fit:cover!important;filter:sepia(.12) saturate(.86) contrast(1.04)!important;transition:transform .8s ease,filter .5s ease!important}
 .tuzla-postcard-front::after{content:""!important;position:absolute!important;inset:0!important;background:linear-gradient(180deg,rgba(8,19,29,.08) 20%,rgba(8,19,29,.76) 100%)!important;pointer-events:none!important}
 .tuzla-postcard-photo-credit{position:absolute!important;z-index:2!important;top:10px!important;left:11px!important;max-width:calc(100% - 22px)!important;padding:5px 8px!important;border-radius:2px!important;background:rgba(8,22,32,.66)!important;color:#fff!important;font-size:8px!important;font-weight:800!important;letter-spacing:.07em!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important}
 .tuzla-postcard-front-copy{position:absolute!important;z-index:2!important;right:17px!important;bottom:16px!important;left:17px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important;color:#fff!important;text-align:left!important}
 .tuzla-postcard-year{font-family:Georgia,"Times New Roman",serif!important;font-size:clamp(35px,4.6vw,52px)!important;font-weight:700!important;line-height:.95!important;letter-spacing:-.05em!important;text-shadow:0 2px 8px rgba(0,0,0,.4)!important}
 .tuzla-postcard-title{max-width:34ch!important;font-size:13px!important;font-weight:850!important;line-height:1.35!important;text-shadow:0 1px 5px rgba(0,0,0,.5)!important}
-.tuzla-postcard-flip{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:36px!important;margin-top:7px!important;padding:8px 12px!important;border:1px solid rgba(255,255,255,.68)!important;border-radius:2px!important;background:rgba(16,35,47,.72)!important;color:#fff!important;font-size:9px!important;font-weight:900!important;letter-spacing:.08em!important;text-transform:uppercase!important;cursor:pointer!important;touch-action:manipulation!important}
-.tuzla-postcard-flip:focus-visible{outline:3px solid #d3ae69!important;outline-offset:3px!important}
 .tuzla-postcard-back-top{position:relative!important;z-index:1!important}
 .tuzla-postcard-back-year{display:block!important;margin:0 0 5px!important;color:#8c6c3c!important;font-family:Georgia,"Times New Roman",serif!important;font-size:32px!important;font-weight:700!important;line-height:1!important}
 .tuzla-postcard-back h3{margin:0 0 11px!important;color:#243f52!important;font-family:Georgia,"Times New Roman",serif!important;font-size:19px!important;font-weight:700!important;line-height:1.2!important}
@@ -978,7 +982,6 @@ html[data-palette="dark"] .tuzla-history-book-note{color:#b8c8d4!important}
 .tuzla-postcard-source{color:#806238!important;font-size:9px!important;font-weight:850!important;text-decoration:underline!important;text-underline-offset:3px!important}
 .tuzla-postcard-source:hover{color:#4c5f6a!important}
 .tuzla-postcard-source:focus-visible{outline:3px solid #b58b4d!important;outline-offset:3px!important;border-radius:2px!important}
-.tuzla-postcard-flip-back{flex:0 0 auto!important;min-height:32px!important;margin:0!important;padding:6px 9px!important;border-color:rgba(124,97,58,.42)!important;background:rgba(255,255,255,.6)!important;color:#66543b!important}
 .tuzla-postcard-watermark{position:absolute!important;right:12px!important;bottom:58px!important;z-index:0!important;display:flex!important;align-items:center!important;gap:8px!important;opacity:.105!important;pointer-events:none!important;transform:rotate(-9deg)!important;color:#163a50!important;font-family:Georgia,"Times New Roman",serif!important;font-size:clamp(19px,2.3vw,28px)!important;font-weight:800!important;letter-spacing:.13em!important;white-space:nowrap!important}
 .tuzla-postcard-watermark::before{content:"T"!important;display:grid!important;width:30px!important;height:30px!important;place-items:center!important;border:2px solid currentColor!important;border-radius:50%!important;font-size:18px!important;letter-spacing:0!important}
 .tuzla-postcard-note{position:relative!important;z-index:1!important;margin:8px 0 0!important;color:#927f63!important;font-size:8px!important;line-height:1.45!important}
@@ -1004,9 +1007,6 @@ html[data-palette="dark"] .tuzla-history-book-note{color:#b8c8d4!important}
 }
 @media(prefers-reduced-motion:reduce){
   .tuzla-postcard-inner,.tuzla-postcard-photo{transition:none!important}
-  .tuzla-postcard.is-flipped .tuzla-postcard-inner{transform:none!important}
-  .tuzla-postcard.is-flipped .tuzla-postcard-front{display:none!important}
-  .tuzla-postcard.is-flipped .tuzla-postcard-back{transform:none!important}
 }
 
 .tuzla-postcard-source-links{display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;gap:5px 12px!important;min-width:0!important}
@@ -1021,7 +1021,6 @@ html[data-palette="dark"] .tuzla-history-book-note{color:#b8c8d4!important}
   .tuzla-postcard-face{position:relative!important;grid-area:auto!important;min-height:0!important;overflow:hidden!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important}
   .tuzla-postcard-front{display:block!important;min-height:235px!important;height:235px!important;transform:none!important;border-bottom:0!important}
   .tuzla-postcard-back{display:flex!important;min-height:0!important;padding:19px 19px 16px!important;transform:none!important;border-top:1px solid rgba(141,111,67,.25)!important}
-  .tuzla-postcard-flip{display:none!important}
   .tuzla-postcard-front-copy{bottom:13px!important}
   .tuzla-postcard-back-bottom{align-items:center!important;flex-wrap:wrap!important}
   .tuzla-postcard-source-links{gap:8px 14px!important}
