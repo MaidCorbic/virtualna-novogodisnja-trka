@@ -10,7 +10,6 @@ const leaderboardFootnote = document.querySelector("[data-leaderboard-footnote]"
 const clubRankingHost = document.querySelector("[data-public-club-ranking-list]");
 const clubRankingTitle = document.querySelector("[data-club-ranking-title]");
 let leaderboardRows = [];
-let leaderboardVisibleCount = 5;
 let leaderboardOffset = 0;
 let leaderboardHasMore = true;
 let leaderboardLoadingMore = false;
@@ -297,45 +296,97 @@ async function loadPublicClubRanking() {
   }
 }
 
-async function loadFinalResults({ append = false } = {}) {
+async function requestLeaderboardRows(offset, limit) {
+  const { data, error } = await raceSupabase.rpc("get_public_rankings", {
+    p_sort_by: leaderboardSortBy,
+    p_limit: limit,
+    p_offset: offset
+  });
+  if (error) throw error;
+  if (!Array.isArray(data)) throw new Error("Invalid leaderboard response");
+  return data;
+}
+
+function getLeaderboardTotal(rows, fallback) {
+  const count = Number(rows?.[0]?.total_count);
+  return Number.isFinite(count) && count >= 0 ? count : fallback;
+}
+
+async function loadFinalResults({ append = false, preserveLoaded = false } = {}) {
   if (!leaderboardBody) return;
   const labels = localeCopy();
   renderLeaderboardLanguage();
   const requestId = ++leaderboardRequestId;
-  if (!append) {
+  const loadedCount = leaderboardOffset;
+
+  leaderboardLoadingMore = append || preserveLoaded;
+  if (!append && !preserveLoaded) {
+    leaderboardHasMore = false;
     leaderboardOffset = 0;
-    leaderboardHasMore = true;
-    leaderboardVisibleCount = LEADERBOARD_PAGE_SIZE;
-    previousLeaderboardKeys = null;
     leaderboardRows = [];
+    previousLeaderboardKeys = null;
     leaderboardBody.replaceChildren();
-    leaderboardLoadingMore = false;
     if (leaderboardStatus) leaderboardStatus.textContent = labels.loading;
   } else {
-    leaderboardLoadingMore = true;
     updateLeaderboardVisibility();
   }
 
   try {
-    const { data, error } = await raceSupabase.rpc("get_public_rankings", {
-      p_sort_by: leaderboardSortBy,
-      p_limit: LEADERBOARD_PAGE_SIZE,
-      p_offset: leaderboardOffset
-    });
-    if (requestId !== leaderboardRequestId) return;
-    if (error) throw error;
-    if (!Array.isArray(data)) throw new Error("Invalid leaderboard response");
+    if (append) {
+      const page = await requestLeaderboardRows(leaderboardOffset, LEADERBOARD_PAGE_SIZE + 1);
+      if (requestId !== leaderboardRequestId) return;
+      const rows = page.slice(0, LEADERBOARD_PAGE_SIZE);
+      const total = getLeaderboardTotal(page, leaderboardOffset + rows.length + (page.length > LEADERBOARD_PAGE_SIZE ? 1 : 0));
 
-    leaderboardRows = append ? [...leaderboardRows, ...data] : data;
-    leaderboardOffset += data.length;
-    leaderboardHasMore = data.length === LEADERBOARD_PAGE_SIZE;
-    renderLeaderboard(data);
-    if (leaderboardStatus) leaderboardStatus.textContent = "";
+      if (rows.length) {
+        leaderboardRows = [...leaderboardRows, ...rows];
+        leaderboardOffset += rows.length;
+        renderLeaderboard(rows);
+      }
+      leaderboardHasMore = leaderboardOffset < total;
+      if (leaderboardStatus) leaderboardStatus.textContent = "";
+    } else if (preserveLoaded && loadedCount > 0) {
+      // Refresh every row already revealed without collapsing the list back to five.
+      // Fetch in server-sized batches so this remains safe for larger events too.
+      const refreshedRows = [];
+      let total = loadedCount;
+      while (refreshedRows.length < loadedCount) {
+        const remaining = loadedCount - refreshedRows.length;
+        const batchSize = Math.min(50, remaining);
+        const page = await requestLeaderboardRows(refreshedRows.length, batchSize);
+        if (requestId !== leaderboardRequestId) return;
+        if (!page.length) break;
+        total = getLeaderboardTotal(page, total);
+        refreshedRows.push(...page.slice(0, remaining));
+        if (page.length < batchSize) break;
+      }
+
+      if (requestId !== leaderboardRequestId) return;
+      const previousKeys = previousLeaderboardKeys;
+      leaderboardBody.replaceChildren();
+      previousLeaderboardKeys = previousKeys;
+      leaderboardRows = refreshedRows;
+      leaderboardOffset = refreshedRows.length;
+      leaderboardHasMore = leaderboardOffset < total;
+      renderLeaderboard(refreshedRows);
+      if (leaderboardStatus) leaderboardStatus.textContent = "";
+    } else {
+      const page = await requestLeaderboardRows(0, LEADERBOARD_PAGE_SIZE + 1);
+      if (requestId !== leaderboardRequestId) return;
+      const rows = page.slice(0, LEADERBOARD_PAGE_SIZE);
+      const total = getLeaderboardTotal(page, rows.length + (page.length > LEADERBOARD_PAGE_SIZE ? 1 : 0));
+
+      leaderboardRows = rows;
+      leaderboardOffset = rows.length;
+      leaderboardHasMore = leaderboardOffset < total;
+      renderLeaderboard(rows);
+      if (leaderboardStatus) leaderboardStatus.textContent = "";
+    }
   } catch (error) {
     if (requestId !== leaderboardRequestId) return;
     console.warn("Public leaderboard is unavailable.", error);
-    if (!append && leaderboardStatus) leaderboardStatus.textContent = labels.error;
-    else if (leaderboardStatus) leaderboardStatus.textContent = labels.error;
+    if (leaderboardStatus) leaderboardStatus.textContent = labels.error;
+    if (!append && !preserveLoaded) leaderboardHasMore = false;
   } finally {
     if (requestId === leaderboardRequestId) {
       leaderboardLoadingMore = false;
@@ -354,9 +405,9 @@ leaderboardSortButtons.forEach(button => {
     loadFinalResults();
   });
 });
-window.addEventListener("race-language-change", () => { renderLeaderboardLanguage(); updateLeaderboardVisibility(); loadFinalResults(); loadPublicClubRanking(); });
+window.addEventListener("race-language-change", () => { renderLeaderboardLanguage(); updateLeaderboardVisibility(); loadFinalResults({ preserveLoaded: true }); loadPublicClubRanking(); });
 window.addEventListener("resize", updateLeaderboardVisibility);
 // Refresh the public ranking periodically so newly approved activities appear without a reload.
 window.setInterval(() => {
-  if (document.visibilityState === "visible") { loadFinalResults(); loadPublicClubRanking(); }
+  if (document.visibilityState === "visible") { loadFinalResults({ preserveLoaded: true }); loadPublicClubRanking(); }
 }, 60000);
