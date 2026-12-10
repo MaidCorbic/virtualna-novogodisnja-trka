@@ -98,7 +98,7 @@ async function loadMoreLeaderboard() {
 
 
 const BIB_TEMPLATE_URL = new URL("./assets/file_00000000edc481f58d09a4f4dd19bb61.png", import.meta.url).href;
-const BIB_PATCH_URL = new URL("./assets/participant-bib-patch.webp", import.meta.url).href;
+const BIB_PATCH_URL = new URL("./assets/participant-bib-patch-clean.svg?v=20261210-05", import.meta.url).href;
 let bibImagesPromise;
 
 function loadBibImage(url) {
