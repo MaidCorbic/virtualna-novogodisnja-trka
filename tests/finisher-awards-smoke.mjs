@@ -69,6 +69,9 @@ try {
             insidePanel: r.left >= panel.left - 1 && r.right <= panel.right + 1 &&
               r.top >= panel.top - 1 && r.bottom <= panel.bottom + 1,
             objectFit: getComputedStyle(image).objectFit,
+            display: getComputedStyle(image).display,
+            visibility: getComputedStyle(image).visibility,
+            opacity: getComputedStyle(image).opacity,
             loaded: image.complete && image.naturalWidth > 0
           };
         })
@@ -87,10 +90,11 @@ try {
       `awards-${width}: correct number of card rows: ${JSON.stringify(metrics.cardRects)}`);
     assert.ok(metrics.gridWidth <= metrics.pageWidth + 1,
       `awards-${width}: award grid fits the viewport`);
-    const expectedPanelHeight = width <= 640 ? 162 : width <= 1024 ? 176 : 184;
+    const expectedPanelHeight = width <= 640 ? 162 : 184;
     assert.ok(metrics.panels.every(height => Math.abs(height - expectedPanelHeight) <= 1),
       `awards-${width}: compact coloured panels use the intended height: ${JSON.stringify(metrics.panels)}`);
-    assert.ok(metrics.images.every(image => image.loaded && image.insidePanel && image.objectFit === "contain"),
+    assert.ok(metrics.images.every(image => image.loaded && image.insidePanel && image.objectFit === "contain" &&
+      image.display !== "none" && image.visibility === "visible" && Number(image.opacity) > 0),
       `awards-${width}: all artwork loads and remains fully visible: ${JSON.stringify(metrics.images)}`);
     assert.ok(metrics.images.every(image => image.height >= (mobile ? 145 : 158)),
       `awards-${width}: award images are visibly larger than the previous reduced sizing: ${JSON.stringify(metrics.images)}`);
