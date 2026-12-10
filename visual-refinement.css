@@ -3608,3 +3608,71 @@ html[data-palette="dark"] body #glavni-sadrzaj .public-club-ranking-name {
 .site-header .brand-logo {
   transform:translateX(-4px)!important;
 }
+
+/* Unified responsive layout for all three finisher award cards. */
+html body #glavni-sadrzaj #nagrade .finisher-awards-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: clamp(16px, 2vw, 26px) !important;
+  width: 100% !important;
+  max-width: 1180px !important;
+  margin-inline: auto !important;
+}
+html body #glavni-sadrzaj #nagrade .finisher-awards-grid > .finisher-award-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-self: stretch !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-start-number-media {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  aspect-ratio: 3 / 2 !important;
+  min-height: 0 !important;
+  padding: clamp(12px, 1.5vw, 20px) !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-start-number-media img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-award-copy {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+@media (max-width: 1024px) {
+  html body #glavni-sadrzaj #nagrade .finisher-awards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    max-width: 820px !important;
+  }
+}
+@media (max-width: 640px) {
+  html body #glavni-sadrzaj #nagrade .finisher-awards-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    max-width: 480px !important;
+    gap: 16px !important;
+  }
+  html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-start-number-media {
+    aspect-ratio: 3 / 2 !important;
+    padding: 12px !important;
+  }
+  html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-award-copy {
+    padding-inline: 18px !important;
+  }
+}
