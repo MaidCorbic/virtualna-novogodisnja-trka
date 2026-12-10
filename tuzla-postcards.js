@@ -138,20 +138,36 @@
     expandToggle.className = "tuzla-postcards-expand";
     expandToggle.setAttribute("aria-controls", "tuzla-postcards-grid");
     const expandLabels = {
-      bs: ["Prikaži svih 10 razglednica", "Prikaži manje"],
-      en: ["Show all 10 postcards", "Show fewer"],
-      de: ["Alle 10 Postkarten anzeigen", "Weniger anzeigen"]
+      bs: (remaining) => remaining > 0 ? `Prikaži još ${Math.min(3, remaining)} razglednice` : "Sve razglednice su prikazane",
+      en: (remaining) => remaining > 0 ? `Show ${Math.min(3, remaining)} more postcards` : "All postcards are shown",
+      de: (remaining) => remaining > 0 ? `Weitere ${Math.min(3, remaining)} Postkarten anzeigen` : "Alle Postkarten werden angezeigt"
     };
-    const labelsForToggle = expandLabels[language] || expandLabels.bs;
-    const alreadyExpanded = root.classList.contains("is-expanded");
-    expandToggle.setAttribute("aria-expanded", String(alreadyExpanded));
-    expandToggle.textContent = alreadyExpanded ? labelsForToggle[1] : labelsForToggle[0];
+    const labelForMore = expandLabels[language] || expandLabels.bs;
+    const isMobile = window.matchMedia("(max-width: 700px)").matches;
+    let visibleCount = Number(root.dataset.visiblePostcards || 3);
+    if (!Number.isFinite(visibleCount) || visibleCount < 3) visibleCount = 3;
+    visibleCount = Math.min(records.length, visibleCount);
+
+    const updatePostcardVisibility = () => {
+      root.dataset.visiblePostcards = String(visibleCount);
+      grid.querySelectorAll(".tuzla-postcard").forEach((cardElement, index) => {
+        const hidden = isMobile && index >= visibleCount;
+        cardElement.classList.toggle("is-postcard-hidden", hidden);
+        cardElement.setAttribute("aria-hidden", String(hidden));
+      });
+      const remaining = Math.max(0, records.length - visibleCount);
+      expandToggle.textContent = labelForMore(remaining);
+      expandToggle.setAttribute("aria-label", expandToggle.textContent);
+      expandToggle.setAttribute("aria-expanded", String(remaining === 0));
+      expandToggle.hidden = !isMobile || remaining === 0;
+    };
+
     expandToggle.addEventListener("click", () => {
-      const expanded = root.classList.toggle("is-expanded");
-      expandToggle.setAttribute("aria-expanded", String(expanded));
-      expandToggle.textContent = expanded ? labelsForToggle[1] : labelsForToggle[0];
+      visibleCount = Math.min(records.length, visibleCount + 3);
+      updatePostcardVisibility();
     });
     grid.insertAdjacentElement("afterend", expandToggle);
+    updatePostcardVisibility();
 
     const hoverEnabled = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     grid.querySelectorAll(".tuzla-postcard").forEach((cardElement) => {
