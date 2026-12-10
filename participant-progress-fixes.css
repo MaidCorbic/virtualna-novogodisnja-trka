@@ -231,3 +231,41 @@ html body #glavni-sadrzaj #provjera-statusa .status-privacy-note{
   html body #glavni-sadrzaj #provjera-statusa .status-legend-grid > article{align-items:center!important;text-align:center!important}
   html body #glavni-sadrzaj #provjera-statusa .status-privacy-note{text-align:center!important}
 }
+
+
+/* Finisher start number — same compact recognition-card language, distinct fill only. */
+html body #glavni-sadrzaj #provjera-statusa .participant-start-number-card{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  width:100%!important;
+  margin:12px 0 0!important;
+  padding:14px 16px!important;
+  border:1px solid rgba(164,205,234,.28)!important;
+  border-radius:14px!important;
+  background:linear-gradient(145deg,#eaf3fb 0%,#dceaf6 100%)!important;
+  color:#173653!important;
+  text-align:center!important;
+  box-shadow:0 8px 22px rgba(8,25,43,.10)!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-start-number-card .participant-start-number-label{
+  color:#45647f!important;
+  font-size:10px!important;
+  font-weight:850!important;
+  letter-spacing:.12em!important;
+  line-height:1.5!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-start-number-card .participant-start-number-value{
+  color:#102d4b!important;
+  font-size:clamp(38px,7vw,54px)!important;
+  font-weight:900!important;
+  letter-spacing:.04em!important;
+  line-height:1!important;
+  font-variant-numeric:tabular-nums!important;
+}
+@media(max-width:600px){
+  html body #glavni-sadrzaj #provjera-statusa .participant-start-number-card{padding:12px!important}
+  html body #glavni-sadrzaj #provjera-statusa .participant-start-number-card .participant-start-number-label{font-size:9px!important}
+}
