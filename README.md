@@ -38,10 +38,8 @@ Podržani jezici su bosanski, engleski i njemački. Dostupni su svijetli i tamni
 ```text
 .
 ├── assets/
-│   ├── diploma.svg
 │   ├── favicon.svg
 │   ├── logo.svg
-│   ├── medalja.svg
 │   ├── panonika-winter-illustration.svg
 │   └── tuzla-winter.svg
 ├── index.html
