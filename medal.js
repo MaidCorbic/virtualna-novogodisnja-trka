@@ -45,7 +45,7 @@ const escapeXml = (value) => String(value).replace(/[<>&'"]/g, (char) => ({
 
 function buildCertificateSvg() {
   const name = escapeXml(medalData.name);
-  const artworkUrl = new URL("./assets/diploma-stvarna.webp", location.href).href;
+  const artworkUrl = new URL("./assets/file_00000000edc481f58d09a4f4dd19bb61.png?v=20261210-02", location.href).href;
   return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1536" height="1024" viewBox="0 0 1536 1024"><image href="' + escapeXml(artworkUrl) + '" xlink:href="' + escapeXml(artworkUrl) + '" width="1536" height="1024" preserveAspectRatio="xMidYMid meet"/><rect x="390" y="650" width="760" height="112" rx="14" fill="#fff" fill-opacity=".93"/><text x="770" y="728" fill="#102b55" font-family="Georgia,serif" font-size="62" font-weight="bold" text-anchor="middle">' + name + '</text></svg>';
 }
 function buildMedalSvg() {
