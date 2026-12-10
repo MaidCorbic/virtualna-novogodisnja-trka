@@ -7,6 +7,7 @@ html body #glavni-sadrzaj section#nagrade .finisher-awards-grid {
   grid-template-columns:repeat(3,minmax(0,1fr)) !important;
   align-items:stretch !important;
   gap:22px !important;
+  grid-auto-flow:row !important;
   width:100% !important;
   max-width:1180px !important;
   margin:28px auto 0 !important;
@@ -19,6 +20,10 @@ html body #glavni-sadrzaj section#nagrade .finisher-awards-grid > .finisher-awar
   width:100% !important;
   min-width:0 !important;
   height:100% !important;
+  grid-column:auto !important;
+  grid-row:auto !important;
+  grid-area:auto !important;
+  justify-self:stretch !important;
   box-sizing:border-box !important;
   overflow:hidden !important;
   border:1px solid #d7e2e9 !important;
@@ -146,14 +151,9 @@ html body #glavni-sadrzaj section#nagrade .section-heading.centered > p {
   }
   html body #glavni-sadrzaj section#nagrade .finisher-awards-grid > .finisher-award-card:last-child {
     grid-column:1 / -1 !important;
+    grid-row:auto !important;
     width:min(100%,400px) !important;
     justify-self:center !important;
-  }
-  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-media,
-  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-start-number-media {
-    flex-basis:176px !important;
-    height:176px !important;
-    min-height:176px !important;
   }
 }
 
