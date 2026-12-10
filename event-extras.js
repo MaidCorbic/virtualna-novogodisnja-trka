@@ -108,6 +108,10 @@ function renderLeaderboard(rows) {
       if (key && !previousLeaderboardKeys.has(key)) {
         newlySeenParticipantKeys.add(key);
         leaderboardVisibleCount = Math.max(leaderboardVisibleCount, Math.ceil((index + 1) / 5) * 5);
+        window.setTimeout(() => {
+          newlySeenParticipantKeys.delete(key);
+          renderLeaderboard(leaderboardRows);
+        }, 120000);
       }
     });
   }
