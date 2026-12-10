@@ -1,0 +1,97 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+
+const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
+const allRows = Array.from({ length: 11 }, (_, index) => ({
+  rank_no: index + 1,
+  display_name: "Test participant " + (index + 1),
+  total_km: (30 - index).toFixed(2),
+  activity_count: 11 - index,
+  colour_key: "test-key-" + (index + 1),
+  colour_hue: (index * 37) % 360,
+  club_name: "Test club",
+  total_count: 11
+}));
+
+const browser = await chromium.launch({ headless: true });
+try {
+  for (const width of [1440, 390]) {
+    const mobile = width <= 760;
+    const context = await browser.newContext({
+      viewport: { width, height: 900 },
+      isMobile: mobile,
+      hasTouch: mobile,
+      reducedMotion: "reduce"
+    });
+    const page = await context.newPage();
+    const requests = [];
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+
+    await page.route("**/rest/v1/rpc/get_public_rankings", async route => {
+      const payload = JSON.parse(route.request().postData() || "{}");
+      requests.push(payload);
+      const offset = Math.max(0, Number(payload.p_offset) || 0);
+      const limit = Math.max(1, Number(payload.p_limit) || 6);
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify(allRows.slice(offset, offset + limit))
+      });
+    });
+    await page.route("**/rest/v1/rpc/get_public_club_leaderboard", route =>
+      route.fulfill({ status: 200, contentType: "application/json", body: "[]" })
+    );
+
+    const response = await page.goto(new URL("index.html", base).toString(), {
+      waitUntil: "domcontentloaded",
+      timeout: 30000
+    });
+    assert.ok(response && response.ok(), "leaderboard-" + width + ": homepage responds");
+
+    await page.locator("#rezultati").scrollIntoViewIfNeeded();
+    await page.waitForFunction(
+      () => document.querySelectorAll("#poredak tbody tr.leaderboard-participant-row").length === 5,
+      null,
+      { timeout: 15000 }
+    );
+
+    const button = page.locator("#poredak .leaderboard-expand-more");
+    await button.waitFor({ state: "visible", timeout: 5000 });
+    assert.match(await button.textContent(), /5/, "leaderboard-" + width + ": load-more button explains the next batch");
+
+    await button.click();
+    await page.waitForFunction(
+      () => document.querySelectorAll("#poredak tbody tr.leaderboard-participant-row").length === 10,
+      null,
+      { timeout: 10000 }
+    );
+    assert.equal(await page.locator("#poredak tbody tr.leaderboard-participant-row").first().locator("td").first().textContent(), "1");
+    assert.equal(await page.locator("#poredak tbody tr.leaderboard-participant-row").last().locator("td").first().textContent(), "10");
+
+    await button.click();
+    await page.waitForFunction(
+      () => document.querySelectorAll("#poredak tbody tr.leaderboard-participant-row").length === 11,
+      null,
+      { timeout: 10000 }
+    );
+    await page.waitForFunction(() => document.querySelector("#poredak .leaderboard-expand-more")?.hidden === true);
+    assert.equal(await page.locator("#poredak tbody tr").count(), 11, "leaderboard-" + width + ": no empty placeholder row is appended");
+
+    const beforeRefresh = requests.length;
+    const refresh = page.waitForResponse(response => response.url().includes("/rest/v1/rpc/get_public_rankings"));
+    await page.evaluate(() => window.dispatchEvent(new Event("race-language-change")));
+    await refresh;
+    assert.ok(requests.length > beforeRefresh, "leaderboard-" + width + ": refresh request runs");
+    assert.equal(
+      await page.locator("#poredak tbody tr.leaderboard-participant-row").count(),
+      11,
+      "leaderboard-" + width + ": refresh does not collapse the already loaded list"
+    );
+    assert.deepEqual(errors, [], "leaderboard-" + width + ": no uncaught browser errors");
+    console.log("PASS public leaderboard pagination at " + width + "px");
+    await context.close();
+  }
+} finally {
+  await browser.close();
+}
