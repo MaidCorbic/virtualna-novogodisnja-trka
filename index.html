@@ -182,7 +182,7 @@
         background: #d7b978 !important; border: 2px solid rgba(13,35,61,.8) !important; border-radius: 99px !important;
       }
     }
-    /* On mobile, show three postcards first and let visitors expand the archive. */
+    /* Progressive mobile archive: all postcards stay in the DOM; reveal three more per tap. */
     .tuzla-postcards-expand {
       display: none;
       margin: 18px auto 4px;
@@ -198,8 +198,7 @@
     }
     @media (max-width: 700px) {
       .tuzla-postcards-expand { display: block; }
-      #tuzla-postcards:not(.is-expanded) .tuzla-postcard:nth-child(n+4) { display: none !important; }
-      #tuzla-postcards.is-expanded .tuzla-postcard { display: block !important; }
+      #tuzla-postcards .tuzla-postcard.is-postcard-hidden { display: none !important; }
     }
   </style>
 
