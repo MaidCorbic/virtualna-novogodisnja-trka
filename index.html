@@ -463,6 +463,38 @@
       margin-right:auto !important;
       line-height:1.7 !important;
     }
+
+    /* Shorter colour/artwork panels on desktop and mobile; leave card copy untouched. */
+    html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-award-media,
+    html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-start-number-media {
+      flex-basis:165px !important;
+      height:165px !important;
+      min-height:165px !important;
+      padding:12px 16px !important;
+    }
+    html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-award-media img,
+    html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-start-number-media img {
+      max-height:136px !important;
+    }
+    html body #glavni-sadrzaj #nagrade #finisher-start-number-award .finisher-start-number-media img {
+      max-height:118px !important;
+    }
+    @media (max-width:640px) {
+      html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-award-media,
+      html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-start-number-media {
+        flex-basis:145px !important;
+        height:145px !important;
+        min-height:145px !important;
+        padding:10px 12px !important;
+      }
+      html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-award-media img,
+      html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-start-number-media img {
+        max-height:120px !important;
+      }
+      html body #glavni-sadrzaj #nagrade #finisher-start-number-award .finisher-start-number-media img {
+        max-height:104px !important;
+      }
+    }
 </style>
 
 </head>
