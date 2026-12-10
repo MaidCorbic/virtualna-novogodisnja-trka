@@ -109,8 +109,7 @@ document.addEventListener("race-participant-achievements", (event) => {
     ctx.fillText("SVAKI KORAK JE NOVI POČETAK",w/2,footerY);
     ctx.fillStyle="#c6d2df";ctx.font="20px Arial";ctx.letterSpacing="1px";
     ctx.fillText("maidcorbic.github.io/virtualna-novogodisnja-trka",w/2,footerY+44);
-    ctx.fillStyle="rgba(255,255,255,.58)";ctx.font="17px Arial";ctx.letterSpacing="2px";
-    ctx.fillText("UČESNIČKI KOD  "+String(record.participant_code||""),w/2,footerY+80);
+
     canvas.style.aspectRatio=w+"/"+h;
   };
 
@@ -124,7 +123,7 @@ document.addEventListener("race-participant-achievements", (event) => {
   const downloadButton=addButton(t("Preuzmi PNG"),"",()=>{
     draw();canvas.toBlob((blob)=>{if(!blob){status.textContent=t("Karticu nije moguće izvesti.");return;}
       const url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;
-      link.download="virtualna-trka-"+String(record.participant_code||"rezultat").toLowerCase()+"-"+format+".png";
+      link.download="virtualna-trka-rezultat-"+format+".png";
       link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);status.textContent=t("Kartica je preuzeta.");},"image/png");
   });
   const shareButton=addButton(t("Podijeli rezultat"),"primary",async()=>{
