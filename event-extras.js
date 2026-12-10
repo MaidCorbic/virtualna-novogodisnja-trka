@@ -28,7 +28,7 @@ const copy = {
     provisional: "Privremeni poredak",
     final: "Konačni poredak",
     footnote: "Ime i naziv kluba prikazuju se prema postojećoj saglasnosti za javni prikaz imena; bez saglasnosti koristi se oznaka učesnika, bez naziva kluba. Svi odobreni učesnici ulaze u poredak s 0 km i 0 aktivnosti.",
-    rank: "#", code: "Učesnik", country: "Odobrene aktivnosti", age: "Odobreni km", km: "Kilometri", sortBy: "Poredaj po", sortKm: "Kilometrima", sortActivities: "Broju aktivnosti", clubsTitle: "Najbrojniji klubovi · TOP 5", clubMembers: "učesnika", clubKm: "odobreni kilometri", clubsEmpty: "Klubovi će se prikazati nakon odobrenja prijava.", showMore: "Prikaži još", newParticipant: "NOVO"
+    rank: "#", code: "Učesnik", country: "Odobrene aktivnosti", age: "Odobreni km", km: "Kilometri", sortBy: "Poredaj po", sortKm: "Kilometrima", sortActivities: "Broju aktivnosti", clubsTitle: "Najbrojniji klubovi · TOP 5", clubMembers: "učesnika", clubKm: "odobreni kilometri", clubsEmpty: "Klubovi će se prikazati nakon odobrenja prijava.", showMore: "Prikaži još", newParticipant: "NOVO", downloadBib: "Preuzmi startni broj", bibLoading: "Priprema startnog broja…", bibError: "Startni broj trenutno nije moguće pripremiti."
   },
   en: {
     totals: "Live totals from approved registrations and verified activities.",
@@ -40,7 +40,7 @@ const copy = {
     provisional: "Provisional ranking",
     final: "Final ranking",
     footnote: "Names and club names are shown according to the existing public-name consent; otherwise, a participant label is used without a club name. Every approved participant enters the ranking with 0 km and 0 activities.",
-    rank: "#", code: "Participant", country: "Approved activities", age: "Approved km", km: "Kilometres", sortBy: "Rank by", sortKm: "Kilometres", sortActivities: "Activities", clubsTitle: "Largest clubs · TOP 5", clubMembers: "participants", clubKm: "approved kilometres", clubsEmpty: "Clubs will appear after registrations are approved.", showMore: "Show", newParticipant: "NEW"
+    rank: "#", code: "Participant", country: "Approved activities", age: "Approved km", km: "Kilometres", sortBy: "Rank by", sortKm: "Kilometres", sortActivities: "Activities", clubsTitle: "Largest clubs · TOP 5", clubMembers: "participants", clubKm: "approved kilometres", clubsEmpty: "Clubs will appear after registrations are approved.", showMore: "Show", newParticipant: "NEW", downloadBib: "Download race bib", bibLoading: "Preparing race bib…", bibError: "The race bib could not be created."
   },
   de: {
     totals: "Live-Summen aus bestätigten Anmeldungen und Aktivitäten.",
@@ -52,7 +52,7 @@ const copy = {
     provisional: "Vorläufige Rangliste",
     final: "Endgültige Rangliste",
     footnote: "Namen und Vereinsnamen werden gemäß der bestehenden Zustimmung zur öffentlichen Namensanzeige dargestellt; andernfalls wird eine Teilnehmenden-Kennung ohne Vereinsnamen verwendet. Alle bestätigten Teilnehmenden erscheinen mit 0 km und 0 Aktivitäten.",
-    rank: "#", code: "Teilnehmende", country: "Bestätigte Aktivitäten", age: "Bestätigte km", km: "Kilometer", sortBy: "Sortieren nach", sortKm: "Kilometern", sortActivities: "Aktivitäten", clubsTitle: "Größte Vereine · TOP 5", clubMembers: "Teilnehmende", clubKm: "bestätigte Kilometer", clubsEmpty: "Vereine erscheinen nach der Bestätigung der Anmeldungen.", showMore: "Mehr anzeigen", newParticipant: "NEU"
+    rank: "#", code: "Teilnehmende", country: "Bestätigte Aktivitäten", age: "Bestätigte km", km: "Kilometer", sortBy: "Sortieren nach", sortKm: "Kilometern", sortActivities: "Aktivitäten", clubsTitle: "Größte Vereine · TOP 5", clubMembers: "Teilnehmende", clubKm: "bestätigte Kilometer", clubsEmpty: "Vereine erscheinen nach der Bestätigung der Anmeldungen.", showMore: "Mehr anzeigen", newParticipant: "NEU", downloadBib: "Startnummer herunterladen", bibLoading: "Startnummer wird erstellt…", bibError: "Die Startnummer konnte nicht erstellt werden."
   }
 };
 
@@ -94,6 +94,118 @@ function updateLeaderboardVisibility() {
 async function loadMoreLeaderboard() {
   if (leaderboardLoadingMore || !leaderboardHasMore) return;
   loadFinalResults({ append: true });
+}
+
+
+const BIB_TEMPLATE_URL = new URL("./assets/file_00000000edc481f58d09a4f4dd19bb61.png", import.meta.url).href;
+const BIB_PATCH_URL = new URL("./assets/participant-bib-patch.webp", import.meta.url).href;
+let bibImagesPromise;
+
+function loadBibImage(url) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error("Race bib artwork could not be loaded."));
+    image.src = url;
+  });
+}
+
+function getBibImages() {
+  if (!bibImagesPromise) {
+    bibImagesPromise = Promise.all([
+      loadBibImage(BIB_TEMPLATE_URL),
+      loadBibImage(BIB_PATCH_URL)
+    ]).catch((error) => {
+      bibImagesPromise = null;
+      throw error;
+    });
+  }
+  return bibImagesPromise;
+}
+
+function fitCanvasText(context, text, family, initialSize, maxWidth, minSize, weight = 900) {
+  let size = initialSize;
+  while (size > minSize) {
+    context.font = `italic ${weight} ${size}px ${family}`;
+    if (context.measureText(text).width <= maxWidth) break;
+    size -= 2;
+  }
+  return size;
+}
+
+async function downloadParticipantBib(bibValue, displayName, button) {
+  const labels = localeCopy();
+  if (button.disabled) return;
+  button.disabled = true;
+  button.classList.add("is-loading");
+  button.title = labels.bibLoading;
+  try {
+    const [template, cleanPatch] = await getBibImages();
+    const canvas = document.createElement("canvas");
+    canvas.width = 1536;
+    canvas.height = 1024;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Canvas is not available.");
+
+    context.drawImage(template, 0, 0, canvas.width, canvas.height);
+    context.drawImage(cleanPatch, 330, 480, 860, 420);
+
+    const bib = String(Number(bibValue)).padStart(3, "0");
+    context.fillStyle = "#0b2140";
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+    fitCanvasText(context, bib, '"Arial Black", Arial, sans-serif', 285, 590, 190);
+    context.fillText(bib, 760, 625);
+
+    const safeName = String(displayName || "Učesnik").trim().slice(0, 120);
+    context.fillStyle = "#0b2140";
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+    fitCanvasText(context, safeName, 'Georgia, "Times New Roman", serif', 86, 800, 38);
+    context.fillText(safeName, 760, 845);
+
+    const blob = await new Promise((resolve, reject) => {
+      canvas.toBlob((result) => result ? resolve(result) : reject(new Error("PNG export failed.")), "image/png");
+    });
+    const objectUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    const filenameName = safeName.normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-zA-Z0-9]+/g, "-")
+      .replace(/^-|-$/g, "") || "ucesnik";
+    link.href = objectUrl;
+    link.download = `Startni-broj-${bib}-${filenameName}.png`;
+    link.hidden = true;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+  } catch (error) {
+    console.warn("Race bib download failed.", error);
+    button.title = labels.bibError;
+    button.setAttribute("aria-label", labels.bibError);
+    button.classList.add("has-error");
+  } finally {
+    button.disabled = false;
+    button.classList.remove("is-loading");
+    if (!button.classList.contains("has-error")) {
+      button.title = labels.downloadBib;
+      button.setAttribute("aria-label", labels.downloadBib);
+    }
+  }
+}
+
+function createBibDownloadButton(entry) {
+  const labels = localeCopy();
+  const bib = String(Number(entry.bib_number)).padStart(3, "0");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "leaderboard-bib-download";
+  button.title = labels.downloadBib;
+  button.setAttribute("aria-label", labels.downloadBib + " " + bib);
+  button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>';
+  button.addEventListener("click", () => downloadParticipantBib(entry.bib_number, entry.display_name || "Učesnik", button));
+  return button;
 }
 
 function renderLeaderboard(rows) {
@@ -155,6 +267,9 @@ function renderLeaderboard(rows) {
         if (value) cell.classList.add("leaderboard-club-name");
       } else {
         cell.textContent = value;
+        if (cellIndex === 1 && Number.isInteger(Number(entry.bib_number)) && Number(entry.bib_number) > 0) {
+          cell.append(" ", createBibDownloadButton(entry));
+        }
       }
       if (cellIndex === 1 && isNew) {
         const marker = document.createElement("span");

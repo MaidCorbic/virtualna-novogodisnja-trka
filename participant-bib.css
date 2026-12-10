@@ -1,0 +1,55 @@
+.leaderboard-bib-download {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-inline-start: 7px;
+  padding: 0;
+  vertical-align: middle;
+  border: 1px solid rgba(19, 61, 111, .28);
+  border-radius: 8px;
+  background: rgba(235, 245, 255, .92);
+  color: #164c82;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.leaderboard-bib-download svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.leaderboard-bib-download:hover:not(:disabled) {
+  background: #dceeff;
+  border-color: #4b83ba;
+  transform: translateY(-1px);
+}
+.leaderboard-bib-download:focus-visible {
+  outline: 3px solid rgba(48, 128, 205, .48);
+  outline-offset: 2px;
+}
+.leaderboard-bib-download:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+.leaderboard-bib-download.is-loading svg {
+  animation: participant-bib-pulse .8s ease-in-out infinite alternate;
+}
+.leaderboard-bib-download.has-error {
+  border-color: #b54d4d;
+  color: #a52e2e;
+}
+@keyframes participant-bib-pulse {
+  from { opacity: .45; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leaderboard-bib-download,
+  .leaderboard-bib-download.is-loading svg {
+    animation: none;
+    transition: none;
+  }
+}
