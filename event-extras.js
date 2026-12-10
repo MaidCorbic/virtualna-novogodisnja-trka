@@ -137,6 +137,7 @@ async function downloadParticipantBib(bibValue, displayName, button) {
   const labels = localeCopy();
   if (button.disabled) return;
   button.disabled = true;
+  button.classList.remove("has-error");
   button.classList.add("is-loading");
   button.title = labels.bibLoading;
   try {
@@ -185,12 +186,19 @@ async function downloadParticipantBib(bibValue, displayName, button) {
     button.title = labels.bibError;
     button.setAttribute("aria-label", labels.bibError);
     button.classList.add("has-error");
+    window.setTimeout(() => {
+      button.classList.remove("has-error");
+      if (!button.disabled) {
+        button.title = labels.downloadBib + " " + String(Number(bibValue)).padStart(3, "0");
+        button.setAttribute("aria-label", button.title);
+      }
+    }, 4000);
   } finally {
     button.disabled = false;
     button.classList.remove("is-loading");
     if (!button.classList.contains("has-error")) {
-      button.title = labels.downloadBib;
-      button.setAttribute("aria-label", labels.downloadBib);
+      button.title = labels.downloadBib + " " + String(Number(bibValue)).padStart(3, "0");
+      button.setAttribute("aria-label", button.title);
     }
   }
 }
@@ -201,8 +209,8 @@ function createBibDownloadButton(entry) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "leaderboard-bib-download";
-  button.title = labels.downloadBib;
-  button.setAttribute("aria-label", labels.downloadBib + " " + bib);
+  button.title = labels.downloadBib + " " + bib;
+  button.setAttribute("aria-label", button.title);
   button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>';
   button.addEventListener("click", () => downloadParticipantBib(entry.bib_number, entry.display_name || "Učesnik", button));
   return button;
