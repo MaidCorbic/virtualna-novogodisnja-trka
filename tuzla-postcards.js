@@ -131,6 +131,27 @@
         </article>`;
     }).join("");
 
+    const previousToggle = root.querySelector(".tuzla-postcards-expand");
+    previousToggle?.remove();
+    const expandToggle = document.createElement("button");
+    expandToggle.type = "button";
+    expandToggle.className = "tuzla-postcards-expand";
+    expandToggle.setAttribute("aria-controls", "tuzla-postcards-grid");
+    expandToggle.setAttribute("aria-expanded", "false");
+    const expandLabels = {
+      bs: ["Prikaži svih 10 razglednica", "Prikaži manje"],
+      en: ["Show all 10 postcards", "Show fewer"],
+      de: ["Alle 10 Postkarten anzeigen", "Weniger anzeigen"]
+    };
+    const labelsForToggle = expandLabels[language] || expandLabels.bs;
+    expandToggle.textContent = labelsForToggle[0];
+    expandToggle.addEventListener("click", () => {
+      const expanded = root.classList.toggle("is-expanded");
+      expandToggle.setAttribute("aria-expanded", String(expanded));
+      expandToggle.textContent = expanded ? labelsForToggle[1] : labelsForToggle[0];
+    });
+    grid.insertAdjacentElement("afterend", expandToggle);
+
     const hoverEnabled = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     grid.querySelectorAll(".tuzla-postcard").forEach((cardElement) => {
       const front = cardElement.querySelector(".tuzla-postcard-front");
