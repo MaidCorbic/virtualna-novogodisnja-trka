@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 650">
-<defs><linearGradient id="r" x2="1" y2="1"><stop stop-color="#b94750"/><stop offset="1" stop-color="#7e2634"/></linearGradient><linearGradient id="g" x2="1" y2="1"><stop stop-color="#fff0c4"/><stop offset=".5" stop-color="#e8c477"/><stop offset="1" stop-color="#a97831"/></linearGradient><filter id="s"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0b1930" flood-opacity=".22"/></filter></defs>
-<path d="M195 25h90l20 190H175z" fill="url(#r)"/><path d="M315 25h90l20 165-105 25z" fill="#163353"/><path d="M195 25l100 0-18 170-75 0z" fill="#d85d63" opacity=".55"/>
-<g filter="url(#s)"><circle cx="300" cy="365" r="184" fill="#0b1930"/><circle cx="300" cy="365" r="164" fill="url(#g)"/><circle cx="300" cy="365" r="148" fill="#102541"/><circle cx="300" cy="365" r="134" fill="none" stroke="#e8c477" stroke-width="3"/><circle cx="300" cy="365" r="118" fill="none" stroke="#e8c477" stroke-width="1.5" stroke-dasharray="3 8"/></g>
-<g fill="#e8c477" text-anchor="middle" font-family="Georgia,serif"><text x="300" y="285" font-size="22" letter-spacing="5">TUZLA</text><text x="300" y="405" font-size="44" font-weight="bold">4 KM+</text><text x="300" y="445" font-size="18" letter-spacing="3">FINISHER</text><text x="300" y="500" font-size="15" letter-spacing="3">2026 / 2027</text></g>
-<g stroke="#e8c477" stroke-width="4" fill="none" stroke-linecap="round"><path d="M300 310v-40m-20 20h40M300 455v-20m-10 10h20"/><path d="M235 350l-12-12m142 12 12-12M235 420l-12 12m142-12 12 12"/></g>
-<path d="M300 325l11 22 24 3-18 17 4 24-21-12-21 12 4-24-18-17 24-3z" fill="#f6dfa5"/>
-</svg>
