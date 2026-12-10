@@ -320,6 +320,22 @@ if (form) {
         diplomaLink.href = "./medal.html?code=" + encodeURIComponent(record.participant_code);
         diplomaLink.textContent = t("Otvori digitalnu finisher karticu i diplomu");
         result.append(diplomaLink);
+
+        // Startni broj je isti jedinstveni serijski broj iz koda učesnika.
+        const serial = String(record.participant_code || "").match(/(\\d+)$/)?.[1];
+        if (serial) {
+          const startNumberCard = document.createElement("div");
+          startNumberCard.className = "participant-start-number-card";
+          startNumberCard.setAttribute("aria-label", t("Startni broj priznanja za završen izazov"));
+          const startNumberLabel = document.createElement("span");
+          startNumberLabel.className = "participant-start-number-label";
+          startNumberLabel.textContent = t("STARTNI BROJ · PRIZNANJE ZA ZAVRŠEN IZAZOV");
+          const startNumberValue = document.createElement("strong");
+          startNumberValue.className = "participant-start-number-value";
+          startNumberValue.textContent = String(Number(serial)).padStart(3, "0");
+          startNumberCard.append(startNumberLabel, startNumberValue);
+          result.append(startNumberCard);
+        }
       }
       const note = document.createElement("p");
       note.className = "participant-status-note";
