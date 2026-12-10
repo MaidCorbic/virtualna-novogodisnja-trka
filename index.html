@@ -162,6 +162,47 @@
 
 
   <link rel="stylesheet" href="./requested-polish.css?v=20261209-08">
+
+  <style id="mobile-usability-refinements">
+    /* Keep the public leaderboard table horizontally scrollable with a visible track on phones. */
+    @media (max-width: 900px) {
+      html body #poredak .leaderboard-table-wrap {
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        scrollbar-width: thin !important;
+        scrollbar-color: #d7b978 rgba(255,255,255,.14) !important;
+        padding-bottom: 5px !important;
+        -webkit-overflow-scrolling: touch !important;
+      }
+      html body #poredak .leaderboard-table-wrap::-webkit-scrollbar { height: 9px !important; }
+      html body #poredak .leaderboard-table-wrap::-webkit-scrollbar-track {
+        background: rgba(255,255,255,.14) !important; border-radius: 99px !important;
+      }
+      html body #poredak .leaderboard-table-wrap::-webkit-scrollbar-thumb {
+        background: #d7b978 !important; border: 2px solid rgba(13,35,61,.8) !important; border-radius: 99px !important;
+      }
+    }
+    /* On mobile, show three postcards first and let visitors expand the archive. */
+    .tuzla-postcards-expand {
+      display: none;
+      margin: 18px auto 4px;
+      min-height: 46px;
+      padding: 11px 22px;
+      border: 1px solid rgba(183,145,76,.55);
+      border-radius: 999px;
+      background: linear-gradient(135deg,#173b59,#126f70);
+      color: #fff;
+      font: 800 13px/1.2 Inter,system-ui,sans-serif;
+      box-shadow: 0 8px 22px rgba(12,45,66,.14);
+      cursor: pointer;
+    }
+    @media (max-width: 700px) {
+      .tuzla-postcards-expand { display: block; }
+      #tuzla-postcards:not(.is-expanded) .tuzla-postcard:nth-child(n+4) { display: none !important; }
+      #tuzla-postcards.is-expanded .tuzla-postcard { display: block !important; }
+    }
+  </style>
+
 </head>
 <body>
 
@@ -1058,7 +1099,7 @@
       <article class="finisher-award-card finisher-start-number-award" id="finisher-start-number-award" aria-label="Startni broj priznanja za završen izazov">
         <div class="finisher-award-media finisher-start-number-media">
           <img src="./assets/file_00000000edc481f58d09a4f4dd19bb61.png" alt="Zimski dizajn startnog broja Virtualne novogodišnje trke u Tuzli" width="1536" height="1024" loading="lazy" decoding="async">
-          <strong class="finisher-start-number-value" data-finisher-start-number>001</strong>
+          
         </div>
         <div class="finisher-award-copy">
           <span class="finisher-award-label">DIGITALNO PRIZNANJE</span>
