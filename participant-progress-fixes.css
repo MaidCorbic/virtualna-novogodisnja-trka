@@ -293,3 +293,46 @@ html body #glavni-sadrzaj #provjera-statusa .participant-start-number-card .part
   letter-spacing:.06em;
   font-variant-numeric:tabular-nums;
 }
+
+
+/* Startni broj je treća nagradna kartica, sa istim rasporedom kao medalja i diploma. */
+#nagrade .finisher-start-number-award[hidden]{display:none!important}
+#nagrade .finisher-start-number-award{
+  background:linear-gradient(145deg,#e7f3f8 0%,#d9eaf3 100%);
+  border-color:rgba(53,116,151,.24);
+}
+#nagrade .finisher-start-number-media{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(145deg,#cfe6f7,#f5fbff)!important;
+}
+#nagrade .finisher-start-number-media img{
+  display:block;
+  width:100%;
+  max-width:100%!important;
+  max-height:none!important;
+  height:auto;
+  object-fit:contain;
+  border-radius:10px;
+}
+#nagrade .finisher-start-number-value{
+  position:absolute;
+  left:50%;
+  top:76%;
+  transform:translate(-50%,-50%);
+  display:block;
+  color:#132d53;
+  font-size:clamp(30px,5vw,48px);
+  font-weight:950;
+  letter-spacing:.07em;
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 1px 0 rgba(255,255,255,.7);
+  pointer-events:none;
+}
+@media(max-width:760px){
+  #nagrade .finisher-start-number-award{grid-template-columns:minmax(0,1fr)!important}
+  #nagrade .finisher-start-number-media{min-height:0!important}
+  #nagrade .finisher-start-number-media img{max-width:100%!important}
+  #nagrade .finisher-start-number-value{font-size:clamp(30px,8vw,44px)}
+}
