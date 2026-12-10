@@ -1,55 +1,81 @@
-.leaderboard-bib-download {
-  display: inline-grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  margin-inline-start: 7px;
-  padding: 0;
-  vertical-align: middle;
-  border: 1px solid rgba(19, 61, 111, .28);
-  border-radius: 8px;
-  background: rgba(235, 245, 255, .92);
-  color: #164c82;
-  cursor: pointer;
-  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+/* Icon-only action for each participant's downloadable race bib.
+   The button remains accessible and tappable; visually it is only the bib icon. */
+#rezultati .leaderboard-table td .leaderboard-bib-download {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  vertical-align: -0.28em !important;
+  width: 30px !important;
+  min-width: 30px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  margin: 0 0 0 5px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #f1d18c !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  touch-action: manipulation;
+  transition: transform .16s ease, filter .16s ease, opacity .16s ease;
 }
-.leaderboard-bib-download svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+#rezultati .leaderboard-table td .leaderboard-bib-icon {
+  display: block !important;
+  width: 25px !important;
+  height: 29px !important;
+  flex: 0 0 auto !important;
+  overflow: visible;
 }
-.leaderboard-bib-download:hover:not(:disabled) {
-  background: #dceeff;
-  border-color: #4b83ba;
-  transform: translateY(-1px);
+#rezultati .leaderboard-table td .leaderboard-bib-download:hover:not(:disabled) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transform: translateY(-1px) scale(1.06);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .26));
 }
-.leaderboard-bib-download:focus-visible {
-  outline: 3px solid rgba(48, 128, 205, .48);
+#rezultati .leaderboard-table td .leaderboard-bib-download:focus-visible {
+  outline: 2px solid #f1d18c !important;
   outline-offset: 2px;
+  border-radius: 4px !important;
 }
-.leaderboard-bib-download:disabled {
-  cursor: wait;
-  opacity: .65;
+#rezultati .leaderboard-table td .leaderboard-bib-download:disabled {
+  opacity: .58 !important;
+  cursor: wait !important;
 }
-.leaderboard-bib-download.is-loading svg {
+#rezultati .leaderboard-table td .leaderboard-bib-download.is-loading .leaderboard-bib-icon {
   animation: participant-bib-pulse .8s ease-in-out infinite alternate;
 }
-.leaderboard-bib-download.has-error {
-  border-color: #b54d4d;
-  color: #a52e2e;
+#rezultati .leaderboard-table td .leaderboard-bib-download.has-error .leaderboard-bib-icon path:first-child {
+  fill: #e58e8e;
+  stroke: #e58e8e;
 }
 @keyframes participant-bib-pulse {
-  from { opacity: .45; }
+  from { opacity: .55; }
   to { opacity: 1; }
 }
+@media (max-width: 900px) {
+  #rezultati .leaderboard-table td .leaderboard-bib-download {
+    width: 28px !important;
+    min-width: 28px !important;
+    height: 31px !important;
+    min-height: 31px !important;
+    margin-inline-start: 4px !important;
+    vertical-align: -0.3em !important;
+  }
+  #rezultati .leaderboard-table td .leaderboard-bib-icon {
+    width: 24px !important;
+    height: 28px !important;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .leaderboard-bib-download,
-  .leaderboard-bib-download.is-loading svg {
-    animation: none;
-    transition: none;
+  #rezultati .leaderboard-table td .leaderboard-bib-download,
+  #rezultati .leaderboard-table td .leaderboard-bib-download.is-loading .leaderboard-bib-icon {
+    animation: none !important;
+    transition: none !important;
   }
 }
