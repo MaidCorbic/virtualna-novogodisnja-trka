@@ -10,7 +10,8 @@ const allRows = Array.from({ length: 11 }, (_, index) => ({
   colour_key: "test-key-" + (index + 1),
   colour_hue: (index * 37) % 360,
   club_name: "Test club",
-  total_count: 11
+  total_count: 11,
+  is_new: index === 6
 }));
 
 const browser = await chromium.launch({ headless: true });
@@ -55,6 +56,11 @@ try {
       null,
       { timeout: 15000 }
     );
+    assert.equal(
+      await page.locator("#poredak .leaderboard-new-badge").count(),
+      0,
+      "leaderboard-" + width + ": existing first-page participants are not marked NEW"
+    );
 
     const button = page.locator("#poredak .leaderboard-expand-more");
     await button.waitFor({ state: "visible", timeout: 5000 });
@@ -68,6 +74,16 @@ try {
     );
     assert.equal(await page.locator("#poredak tbody tr.leaderboard-participant-row").first().locator("td").first().textContent(), "1");
     assert.equal(await page.locator("#poredak tbody tr.leaderboard-participant-row").last().locator("td").first().textContent(), "10");
+    assert.equal(
+      await page.locator("#poredak .leaderboard-new-badge").count(),
+      1,
+      "leaderboard-" + width + ": exactly one genuinely recent registration gets the NEW badge"
+    );
+    assert.equal(
+      await page.locator("#poredak tbody tr.leaderboard-participant-row").nth(6).locator(".leaderboard-new-badge").count(),
+      1,
+      "leaderboard-" + width + ": NEW badge belongs to the new participant, not the whole loaded page"
+    );
 
     await button.click();
     await page.waitForFunction(
