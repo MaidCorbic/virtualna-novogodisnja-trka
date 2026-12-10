@@ -143,7 +143,7 @@
       de: (remaining) => remaining > 0 ? `Weitere ${Math.min(3, remaining)} Postkarten anzeigen` : "Alle Postkarten werden angezeigt"
     };
     const labelForMore = expandLabels[language] || expandLabels.bs;
-    const isMobile = window.matchMedia("(max-width: 700px)").matches;
+    const isMobile = window.matchMedia("(max-width: 900px), (pointer: coarse)").matches;
     let visibleCount = Number(root.dataset.visiblePostcards || 3);
     if (!Number.isFinite(visibleCount) || visibleCount < 3) visibleCount = 3;
     visibleCount = Math.min(records.length, visibleCount);
@@ -153,6 +153,9 @@
       grid.querySelectorAll(".tuzla-postcard").forEach((cardElement, index) => {
         const hidden = isMobile && index >= visibleCount;
         cardElement.classList.toggle("is-postcard-hidden", hidden);
+        cardElement.hidden = hidden;
+        if (hidden) { cardElement.style.setProperty("display", "none", "important"); }
+        else { cardElement.style.removeProperty("display"); }
         cardElement.setAttribute("aria-hidden", String(hidden));
       });
       const remaining = Math.max(0, records.length - visibleCount);
