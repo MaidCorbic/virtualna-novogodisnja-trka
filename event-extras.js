@@ -10,6 +10,10 @@ const leaderboardFootnote = document.querySelector("[data-leaderboard-footnote]"
 const clubRankingHost = document.querySelector("[data-public-club-ranking-list]");
 const clubRankingTitle = document.querySelector("[data-club-ranking-title]");
 let leaderboardRows = [];
+let leaderboardVisibleCount = 5;
+let previousLeaderboardKeys = null;
+const newlySeenParticipantKeys = new Set();
+let leaderboardExpandButton = null;
 
 const copy = {
   bs: {
@@ -22,7 +26,7 @@ const copy = {
     provisional: "Privremeni poredak",
     final: "Konačni poredak",
     footnote: "Ime i naziv kluba prikazuju se prema postojećoj saglasnosti za javni prikaz imena; bez saglasnosti koristi se oznaka učesnika, bez naziva kluba. Svi odobreni učesnici ulaze u poredak s 0 km i 0 aktivnosti.",
-    rank: "#", code: "Učesnik", country: "Odobrene aktivnosti", age: "Odobreni km", km: "Kilometri", sortBy: "Poredaj po", sortKm: "Kilometrima", sortActivities: "Broju aktivnosti", clubsTitle: "Najbrojniji klubovi · TOP 5", clubMembers: "učesnika", clubKm: "odobreni kilometri", clubsEmpty: "Klubovi će se prikazati nakon odobrenja prijava."
+    rank: "#", code: "Učesnik", country: "Odobrene aktivnosti", age: "Odobreni km", km: "Kilometri", sortBy: "Poredaj po", sortKm: "Kilometrima", sortActivities: "Broju aktivnosti", clubsTitle: "Najbrojniji klubovi · TOP 5", clubMembers: "učesnika", clubKm: "odobreni kilometri", clubsEmpty: "Klubovi će se prikazati nakon odobrenja prijava.", showMore: "Prikaži još", newParticipant: "NOVO"
   },
   en: {
     totals: "Live totals from approved registrations and verified activities.",
@@ -34,7 +38,7 @@ const copy = {
     provisional: "Provisional ranking",
     final: "Final ranking",
     footnote: "Names and club names are shown according to the existing public-name consent; otherwise, a participant label is used without a club name. Every approved participant enters the ranking with 0 km and 0 activities.",
-    rank: "#", code: "Participant", country: "Approved activities", age: "Approved km", km: "Kilometres", sortBy: "Rank by", sortKm: "Kilometres", sortActivities: "Activities", clubsTitle: "Largest clubs · TOP 5", clubMembers: "participants", clubKm: "approved kilometres", clubsEmpty: "Clubs will appear after registrations are approved."
+    rank: "#", code: "Participant", country: "Approved activities", age: "Approved km", km: "Kilometres", sortBy: "Rank by", sortKm: "Kilometres", sortActivities: "Activities", clubsTitle: "Largest clubs · TOP 5", clubMembers: "participants", clubKm: "approved kilometres", clubsEmpty: "Clubs will appear after registrations are approved.", showMore: "Show", newParticipant: "NEW"
   },
   de: {
     totals: "Live-Summen aus bestätigten Anmeldungen und Aktivitäten.",
@@ -46,7 +50,7 @@ const copy = {
     provisional: "Vorläufige Rangliste",
     final: "Endgültige Rangliste",
     footnote: "Namen und Vereinsnamen werden gemäß der bestehenden Zustimmung zur öffentlichen Namensanzeige dargestellt; andernfalls wird eine Teilnehmenden-Kennung ohne Vereinsnamen verwendet. Alle bestätigten Teilnehmenden erscheinen mit 0 km und 0 Aktivitäten.",
-    rank: "#", code: "Teilnehmende", country: "Bestätigte Aktivitäten", age: "Bestätigte km", km: "Kilometer", sortBy: "Sortieren nach", sortKm: "Kilometern", sortActivities: "Aktivitäten", clubsTitle: "Größte Vereine · TOP 5", clubMembers: "Teilnehmende", clubKm: "bestätigte Kilometer", clubsEmpty: "Vereine erscheinen nach der Bestätigung der Anmeldungen."
+    rank: "#", code: "Teilnehmende", country: "Bestätigte Aktivitäten", age: "Bestätigte km", km: "Kilometer", sortBy: "Sortieren nach", sortKm: "Kilometern", sortActivities: "Aktivitäten", clubsTitle: "Größte Vereine · TOP 5", clubMembers: "Teilnehmende", clubKm: "bestätigte Kilometer", clubsEmpty: "Vereine erscheinen nach der Bestätigung der Anmeldungen.", showMore: "Mehr anzeigen", newParticipant: "NEU"
   }
 };
 
@@ -54,11 +58,60 @@ function localeCopy() {
   return copy[document.documentElement.lang] || copy.bs;
 }
 
+function isMobileLeaderboard() {
+  return window.matchMedia("(max-width: 900px), (pointer: coarse)").matches;
+}
+
+function ensureLeaderboardExpandButton() {
+  if (!leaderboardBody || leaderboardExpandButton) return;
+  const tableWrap = leaderboardBody.closest(".leaderboard-table-wrap");
+  if (!tableWrap) return;
+  leaderboardExpandButton = document.createElement("button");
+  leaderboardExpandButton.type = "button";
+  leaderboardExpandButton.className = "leaderboard-expand-more";
+  leaderboardExpandButton.addEventListener("click", () => {
+    leaderboardVisibleCount = Math.min(leaderboardRows.length, leaderboardVisibleCount + 5);
+    updateLeaderboardVisibility();
+  });
+  tableWrap.insertAdjacentElement("afterend", leaderboardExpandButton);
+}
+
+function updateLeaderboardVisibility() {
+  if (!leaderboardBody) return;
+  ensureLeaderboardExpandButton();
+  const mobile = isMobileLeaderboard();
+  const rows = [...leaderboardBody.querySelectorAll("tr.leaderboard-participant-row")];
+  rows.forEach((row, index) => {
+    const hidden = mobile && index >= leaderboardVisibleCount;
+    row.hidden = hidden;
+    if (hidden) row.style.setProperty("display", "none", "important");
+    else row.style.removeProperty("display");
+  });
+  if (!leaderboardExpandButton) return;
+  const remaining = Math.max(0, rows.length - leaderboardVisibleCount);
+  leaderboardExpandButton.hidden = !mobile || remaining === 0;
+  leaderboardExpandButton.textContent = remaining > 0
+    ? localeCopy().showMore + " " + Math.min(5, remaining) + " (" + remaining + ")"
+    : "";
+}
+
 function renderLeaderboard(rows) {
   if (!leaderboardBody) return;
   leaderboardRows = Array.isArray(rows) ? rows : [];
   const sortedRows = leaderboardRows;
   const labels = localeCopy();
+  const participantKeyFor = (entry) => String(entry.colour_key || entry.display_name || "");
+  const currentKeys = new Set(sortedRows.map(participantKeyFor).filter(Boolean));
+  if (previousLeaderboardKeys) {
+    sortedRows.forEach((entry, index) => {
+      const key = participantKeyFor(entry);
+      if (key && !previousLeaderboardKeys.has(key)) {
+        newlySeenParticipantKeys.add(key);
+        leaderboardVisibleCount = Math.max(leaderboardVisibleCount, Math.ceil((index + 1) / 5) * 5);
+      }
+    });
+  }
+  previousLeaderboardKeys = currentKeys;
   leaderboardBody.replaceChildren();
   if (!sortedRows.length) {
     const row = document.createElement("tr");
@@ -67,11 +120,9 @@ function renderLeaderboard(rows) {
     cell.textContent = labels.empty;
     row.append(cell);
     leaderboardBody.append(row);
+    updateLeaderboardVisibility();
     return;
   }
-  // Derive each participant's colour directly from their permanent private key.
-  // This means future registrations receive a colour automatically on every device,
-  // and adding a new participant never changes colours already assigned.
   const participantHueFor = (key) => {
     let colorHash = 2166136261;
     for (let charIndex = 0; charIndex < key.length; charIndex += 1) {
@@ -83,12 +134,14 @@ function renderLeaderboard(rows) {
 
   sortedRows.forEach((entry, index) => {
     const row = document.createElement("tr");
-    const participantKey = String(entry.colour_key || entry.display_name || "Učesnik");
+    const participantKey = participantKeyFor(entry) || "Učesnik";
+    const isNew = newlySeenParticipantKeys.has(participantKey);
     const serverHue = Number(entry.colour_hue);
     const participantHue = Number.isInteger(serverHue) && serverHue >= 0 && serverHue < 360
       ? serverHue
       : participantHueFor(participantKey);
     row.classList.add("leaderboard-participant-row");
+    if (isNew) row.classList.add("leaderboard-participant-new");
     const values = [
       String(entry.rank_no ?? (index + 1)),
       entry.display_name || "Učesnik",
@@ -107,26 +160,29 @@ function renderLeaderboard(rows) {
       } else {
         cell.textContent = value;
       }
+      if (cellIndex === 1 && isNew) {
+        const marker = document.createElement("span");
+        marker.className = "leaderboard-new-badge";
+        marker.textContent = labels.newParticipant;
+        cell.append(" ", marker);
+      }
       if (cellIndex === 0) {
         cell.className = "leaderboard-rank leaderboard-participant-colour";
         cell.style.setProperty("--participant-hue", String(participantHue));
-        // Theme/mobile rules in the bundled stylesheet use !important backgrounds.
-        // Set the participant colour as an inline important declaration so it wins
-        // consistently in Android Chrome, iOS Safari and desktop browsers.
-        const rankBackground = `hsl(${participantHue} 68% 84%)`;
-        const rankForeground = `hsl(${participantHue} 62% 23%)`;
+        const rankBackground = "hsl(" + participantHue + " 68% 84%)";
+        const rankForeground = "hsl(" + participantHue + " 62% 23%)";
         cell.style.setProperty("background-color", rankBackground, "important");
         cell.style.setProperty("background-image", "none", "important");
         cell.style.setProperty("color", rankForeground, "important");
-        cell.style.setProperty("border-bottom-color", `hsl(${participantHue} 34% 73%)`, "important");
+        cell.style.setProperty("border-bottom-color", "hsl(" + participantHue + " 34% 73%)", "important");
       }
       if (cellIndex === 3) cell.className = "leaderboard-distance";
       row.append(cell);
     });
     leaderboardBody.append(row);
   });
+  updateLeaderboardVisibility();
 }
-
 function renderLeaderboardLanguage() {
   if (!leaderboardBody) return;
   const labels = localeCopy();
@@ -270,7 +326,8 @@ leaderboardSortButtons.forEach(button => {
     loadFinalResults();
   });
 });
-window.addEventListener("race-language-change", () => { loadFinalResults(); loadPublicClubRanking(); });
+window.addEventListener("race-language-change", () => { renderLeaderboardLanguage(); updateLeaderboardVisibility(); loadFinalResults(); loadPublicClubRanking(); });
+window.addEventListener("resize", updateLeaderboardVisibility);
 // Refresh the public ranking periodically so newly approved activities appear without a reload.
 window.setInterval(() => {
   if (document.visibilityState === "visible") { loadFinalResults(); loadPublicClubRanking(); }
