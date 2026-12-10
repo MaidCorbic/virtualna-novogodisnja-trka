@@ -29,7 +29,7 @@ try {
     assert.ok(response && response.ok(), `awards-${width}: homepage responds`);
 
     await page.waitForFunction(() => {
-      const link = document.querySelector('link[href*="finisher-awards-layout.css?v=20261210-01"]');
+      const link = document.querySelector('link[href*="finisher-awards-layout.css?v=20261210-02"]');
       return !!link && !!link.sheet;
     }, undefined, { timeout: 15000 });
 
@@ -51,9 +51,14 @@ try {
       const images = [...document.querySelectorAll("#nagrade .finisher-award-media img")];
       return {
         cardCount: cards.length,
-        gridColumns: getComputedStyle(grid).gridTemplateColumns.trim().split(" ").length,
+        gridDisplay: getComputedStyle(grid).display,
+        gridColumns: getComputedStyle(grid).gridTemplateColumns,
         gridWidth: grid.getBoundingClientRect().width,
         pageWidth: document.documentElement.clientWidth,
+        cardRects: cards.map(card => {
+          const r = card.getBoundingClientRect();
+          return { top: Math.round(r.top), left: Math.round(r.left), width: Math.round(r.width) };
+        }),
         panels: media.map(node => Math.round(node.getBoundingClientRect().height)),
         images: images.map((image, i) => {
           const r = image.getBoundingClientRect();
@@ -71,8 +76,15 @@ try {
     });
 
     assert.equal(metrics.cardCount, 3, `awards-${width}: all three award cards are present`);
-    assert.equal(metrics.gridColumns, width <= 640 ? 1 : width <= 1024 ? 2 : 3,
-      `awards-${width}: correct responsive card columns`);
+    await section.screenshot({ path: `artifacts/finisher-awards-${width}px.png` });
+    const rows = [...new Set(metrics.cardRects.map(rect => rect.top))];
+    const firstRowCount = metrics.cardRects.filter(rect => Math.abs(rect.top - metrics.cardRects[0].top) <= 2).length;
+    const expectedFirstRowCount = width <= 640 ? 1 : width <= 1024 ? 2 : 3;
+    assert.equal(metrics.gridDisplay, "grid", `awards-${width}: award container uses CSS grid`);
+    assert.equal(firstRowCount, expectedFirstRowCount,
+      `awards-${width}: correct number of cards in the first row: ${JSON.stringify(metrics.cardRects)}`);
+    assert.equal(rows.length, width <= 640 ? 3 : width <= 1024 ? 2 : 1,
+      `awards-${width}: correct number of card rows: ${JSON.stringify(metrics.cardRects)}`);
     assert.ok(metrics.gridWidth <= metrics.pageWidth + 1,
       `awards-${width}: award grid fits the viewport`);
     const expectedPanelHeight = width <= 640 ? 162 : width <= 1024 ? 176 : 184;
@@ -84,7 +96,6 @@ try {
       `awards-${width}: award images are visibly larger than the previous reduced sizing: ${JSON.stringify(metrics.images)}`);
     assert.equal(pageErrors.length, 0, `awards-${width}: no uncaught page errors`);
 
-    await section.screenshot({ path: `artifacts/finisher-awards-${width}px.png` });
     console.log(`PASS finisher award layout at ${width}px: ${JSON.stringify(metrics)}`);
     await context.close();
   }
