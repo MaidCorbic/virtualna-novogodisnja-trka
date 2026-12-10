@@ -45,13 +45,8 @@ const escapeXml = (value) => String(value).replace(/[<>&'"]/g, (char) => ({
 
 function buildCertificateSvg() {
   const name = escapeXml(medalData.name);
-  const code = escapeXml(medalData.code);
-  const km = escapeXml(new Intl.NumberFormat("bs-BA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(medalData.km));
   const artworkUrl = new URL("./assets/diploma-stvarna.webp", location.href).href;
-  const qr = medalData.qrDataUrl
-    ? '<rect x="1165" y="745" width="175" height="175" rx="12" fill="#fff" stroke="#1c4776" stroke-width="3"/><image href="' + escapeXml(medalData.qrDataUrl) + '" x="1175" y="755" width="155" height="155" preserveAspectRatio="xMidYMid meet"/>'
-    : "";
-  return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1536" height="1024" viewBox="0 0 1536 1024"><image href="' + escapeXml(artworkUrl) + '" xlink:href="' + escapeXml(artworkUrl) + '" width="1536" height="1024" preserveAspectRatio="xMidYMid meet"/><rect x="390" y="650" width="760" height="112" rx="14" fill="#fff" fill-opacity=".88"/><text x="770" y="728" fill="#102b55" font-family="Georgia,serif" font-size="62" font-weight="bold" text-anchor="middle">' + name + '</text><text x="770" y="820" fill="#17324e" font-family="Arial,sans-serif" font-size="23" font-weight="bold" letter-spacing="2" text-anchor="middle">' + km + ' KM · ' + code + '</text>' + qr + '</svg>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1536" height="1024" viewBox="0 0 1536 1024"><image href="' + escapeXml(artworkUrl) + '" xlink:href="' + escapeXml(artworkUrl) + '" width="1536" height="1024" preserveAspectRatio="xMidYMid meet"/><rect x="390" y="650" width="760" height="112" rx="14" fill="#fff" fill-opacity=".93"/><text x="770" y="728" fill="#102b55" font-family="Georgia,serif" font-size="62" font-weight="bold" text-anchor="middle">' + name + '</text></svg>';
 }
 function buildMedalSvg() {
   const name = escapeXml(medalData.name);
