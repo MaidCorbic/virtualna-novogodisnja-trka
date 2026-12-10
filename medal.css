@@ -138,7 +138,10 @@ main{margin-top:29px!important}.intro{margin-bottom:23px!important}
   font: 800 clamp(13px,3.4vw,38px)/1.08 Georgia,serif;
   text-align: center;
 }
-.medal-art-certificate .certificate-meta {
+.medal-art-certificate .certificate-meta { display: none !important; }
+.medal-art-certificate .certificate-code { display: none !important; }
+.medal-art-certificate .medal-qr-block { display: none !important; }
+.medal-art-certificate .certificate-meta-unused {
   position: absolute;
   left: 30%;
   top: 79%;
