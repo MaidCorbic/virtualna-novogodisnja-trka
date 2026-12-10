@@ -8,6 +8,7 @@ const allRows = Array.from({ length: 11 }, (_, index) => ({
   total_km: (30 - index).toFixed(2),
   activity_count: 11 - index,
   colour_key: "test-key-" + (index + 1),
+  bib_number: index + 1,
   colour_hue: (index * 37) % 360,
   club_name: "Test club",
   total_count: 11,
@@ -61,6 +62,31 @@ try {
       0,
       "leaderboard-" + width + ": existing first-page participants are not marked NEW"
     );
+    assert.equal(
+      await page.locator("#poredak .leaderboard-bib-download").count(),
+      5,
+      "leaderboard-" + width + ": every participant has a downloadable bib icon"
+    );
+    const bibLayout = await page.locator("#poredak .leaderboard-name-and-bib").first().evaluate(group => {
+      const name = group.querySelector(".leaderboard-participant-name");
+      const button = group.querySelector(".leaderboard-bib-download");
+      const groupStyle = getComputedStyle(group);
+      const nameRect = name.getBoundingClientRect();
+      const buttonRect = button.getBoundingClientRect();
+      return {
+        display: groupStyle.display,
+        direction: groupStyle.flexDirection,
+        gap: parseFloat(groupStyle.columnGap),
+        horizontalGap: buttonRect.left - nameRect.right,
+        buttonWidth: buttonRect.width,
+        overlaps: buttonRect.left < nameRect.right - 1
+      };
+    });
+    assert.equal(bibLayout.display, "inline-flex", "leaderboard-" + width + ": name and bib use one aligned inline group");
+    assert.equal(bibLayout.direction, "row", "leaderboard-" + width + ": bib stays on the same row as the name");
+    assert.ok(bibLayout.horizontalGap >= 0 && bibLayout.horizontalGap <= 12, "leaderboard-" + width + ": bib sits neatly beside the name");
+    assert.ok(bibLayout.buttonWidth >= 34, "leaderboard-" + width + ": bib icon keeps a clear touch target");
+    assert.equal(bibLayout.overlaps, false, "leaderboard-" + width + ": name and bib do not overlap");
 
     const button = page.locator("#poredak .leaderboard-expand-more");
     await button.waitFor({ state: "visible", timeout: 5000 });
