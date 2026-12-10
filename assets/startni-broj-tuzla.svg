@@ -8,6 +8,6 @@
 <g fill="#fff" opacity=".95"><path d="M0 430Q110 385 210 430T420 425T650 420T900 415V600H0Z"/><path d="M0 490Q120 450 240 490T480 480T720 485T900 470V600H0Z" fill="#eaf5ff"/></g>
 <g stroke="#17365f" stroke-width="5" fill="none" opacity=".7"><path d="M70 415v-92m-30 92h60m-48-20h36m-31-20h26m-20-20h15"/><path d="M830 420v-105m-34 105h68m-54-22h40m-45-22h50m-36-22h24"/></g>
 <text x="450" y="370" fill="#17365f" font-family="Arial,sans-serif" font-size="25" font-weight="800" letter-spacing="8" text-anchor="middle">MOJ STARTNI BROJ</text>
-<rect x="190" y="390" width="520" height="140" rx="24" fill="#fff" stroke="#79b4e7" stroke-width="5"/><text x="450" y="480" fill="#132d53" font-family="Arial,sans-serif" font-size="100" font-weight="900" text-anchor="middle">VNT</text>
+<rect x="190" y="390" width="520" height="140" rx="24" fill="#fff" stroke="#79b4e7" stroke-width="5"/>
 <g fill="#1765ad"><path d="M100 220v56m-28-28h56m-48-20 40 40m0-40-40 40" stroke="#1765ad" stroke-width="7" fill="none"/><path d="M800 205v56m-28-28h56m-48-20 40 40m0-40-40 40" stroke="#1765ad" stroke-width="7" fill="none"/></g>
 <text x="450" y="565" fill="#17365f" font-family="Georgia,serif" font-size="26" font-style="italic" text-anchor="middle">IME I PREZIME · TUZLA</text></svg>
