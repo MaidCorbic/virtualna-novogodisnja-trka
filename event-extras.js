@@ -211,7 +211,7 @@ function createBibDownloadButton(entry) {
   button.className = "leaderboard-bib-download";
   button.title = labels.downloadBib + " " + bib;
   button.setAttribute("aria-label", button.title);
-  button.innerHTML = '<svg class="leaderboard-bib-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 4.5h20a2 2 0 0 1 2 2v4.1a4.4 4.4 0 0 0 0 8.8v4.1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4.1a4.4 4.4 0 0 0 0-8.8V6.5a2 2 0 0 1 2-2Z" fill="#f4d58b" stroke="#173451" stroke-width="1.8" stroke-linejoin="round"/><path d="M10.5 6.2v19.6" fill="none" stroke="#173451" stroke-width="1.25" stroke-dasharray="1.5 2" opacity=".7"/><path d="M18.2 12.8 16.9 22.4M23 12.8 21.7 22.4M15.7 16.2h9.7M15.2 19.5h9.7" fill="none" stroke="#10243d" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.1 23.3h9.7" fill="none" stroke="#173451" stroke-width="1.2" stroke-linecap="round" opacity=".55"/></svg>';
+  button.innerHTML = '<svg class="leaderboard-bib-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 4.5h20a2 2 0 0 1 2 2v4.1a4.4 4.4 0 0 0 0 8.8v4.1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4.1a4.4 4.4 0 0 0 0-8.8V6.5a2 2 0 0 1 2-2Z" fill="#f4d58b" stroke="#173451" stroke-width="1.8" stroke-linejoin="round"/><path d="M10.5 6.2v19.6" fill="none" stroke="#173451" stroke-width="1.25" stroke-dasharray="1.5 2" opacity=".7"/><path d="M15.1 23.3h9.7" fill="none" stroke="#173451" stroke-width="1.2" stroke-linecap="round" opacity=".55"/></svg>';
   button.addEventListener("click", () => downloadParticipantBib(entry.bib_number, entry.display_name || "Učesnik", button));
   return button;
 }
