@@ -51,7 +51,7 @@ try {
       const images = [...document.querySelectorAll("#nagrade .finisher-award-media img")];
       return {
         cardCount: cards.length,
-        gridColumns: getComputedStyle(grid).gridTemplateColumns.trim().split(/\\s+/).length,
+        gridColumns: getComputedStyle(grid).gridTemplateColumns.trim().split(" ").length,
         gridWidth: grid.getBoundingClientRect().width,
         pageWidth: document.documentElement.clientWidth,
         panels: media.map(node => Math.round(node.getBoundingClientRect().height)),
