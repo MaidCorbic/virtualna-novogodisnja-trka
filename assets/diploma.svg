@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500">
-<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#edf2f8"/></linearGradient><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#f4dfa9"/><stop offset="1" stop-color="#b58b43"/></linearGradient></defs>
-<rect x="22" y="22" width="656" height="456" rx="8" fill="url(#bg)" stroke="#d9c18f" stroke-width="3"/><rect x="36" y="36" width="628" height="428" rx="5" fill="none" stroke="#173454" stroke-width="2"/><rect x="48" y="48" width="604" height="404" rx="3" fill="none" stroke="#d9c18f"/>
-<g fill="#102541" text-anchor="middle" font-family="Georgia,serif"><text x="350" y="112" font-size="18" letter-spacing="5">TUZLA · BOSNA I HERCEGOVINA</text><text x="350" y="180" font-size="37" font-weight="bold">DIPLOMA</text><text x="350" y="220" font-size="16" letter-spacing="3">VIRTUALNA NOVOGODIŠNJA TRKA</text><text x="350" y="286" font-size="18" font-style="italic" fill="#6c7b90">Dodjeljuje se učesniku/učesnici</text><text x="350" y="335" font-size="29" font-weight="bold" fill="#b08743">IME I PREZIME</text><text x="350" y="376" font-size="15">za uspješno ostvaren izazov od najmanje 4 km</text><text x="350" y="412" font-size="13" letter-spacing="2">2026 / 2027</text></g>
-<g stroke="url(#gold)" stroke-width="3" fill="none"><path d="M90 85h55M555 85h55M90 420h55M555 420h55"/></g>
-<circle cx="350" cy="75" r="17" fill="#102541"/><path d="M350 63l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#e8c477"/>
-</svg>
