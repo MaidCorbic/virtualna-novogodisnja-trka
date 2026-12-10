@@ -96,14 +96,13 @@ function updateLeaderboardVisibility() {
 
 async function loadMoreLeaderboard() {
   if (leaderboardLoadingMore || !leaderboardHasMore) return;
-  leaderboardVisibleCount += LEADERBOARD_PAGE_SIZE;
-  await loadFinalResults({ append: true });
+  loadFinalResults({ append: true });
 }
 
 function renderLeaderboard(rows) {
   if (!leaderboardBody) return;
-  leaderboardRows = Array.isArray(rows) ? rows : [];
-  const sortedRows = leaderboardRows;
+  const pageRows = Array.isArray(rows) ? rows : [];
+  const sortedRows = pageRows;
   const labels = localeCopy();
   const participantKeyFor = (entry) => String(entry.colour_key || entry.display_name || "");
   const currentKeys = new Set(sortedRows.map(participantKeyFor).filter(Boolean));
