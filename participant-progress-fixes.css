@@ -298,6 +298,7 @@ html body #glavni-sadrzaj #provjera-statusa .participant-start-number-card .part
 /* Startni broj je treća nagradna kartica, sa istim rasporedom kao medalja i diploma. */
 #nagrade .finisher-start-number-award[hidden]{display:none!important}
 #nagrade .finisher-start-number-award{
+  grid-column:1/-1;
   background:linear-gradient(145deg,#e7f3f8 0%,#d9eaf3 100%);
   border-color:rgba(53,116,151,.24);
 }
