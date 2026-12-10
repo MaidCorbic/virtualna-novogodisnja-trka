@@ -343,7 +343,127 @@
         line-height:1.6 !important;
       }
     }
-  </style>
+  
+    /* Unified premium finish for all three award cards. */
+    html body #glavni-sadrzaj #nagrade .finisher-award-card,
+    html body #glavni-sadrzaj #nagrade .finisher-awards-grid > .finisher-award-card {
+      border:1px solid #d7e2e9 !important;
+      background:linear-gradient(155deg,#fbfcfd 0%,#f1f5f7 100%) !important;
+      box-shadow:0 14px 32px rgba(16,38,62,.075),inset 0 1px 0 rgba(255,255,255,.96) !important;
+    }
+
+    /* Individual winter-inspired accents stay within the artwork panel and label. */
+    html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-media {
+      background:linear-gradient(145deg,#e8f3ef 0%,#dcece6 100%) !important;
+    }
+    html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-media {
+      background:linear-gradient(145deg,#f5f0e5 0%,#eee4cf 100%) !important;
+    }
+    html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(3) .finisher-award-media {
+      background:linear-gradient(145deg,#eaf2f7 0%,#dce8f1 100%) !important;
+    }
+    html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-award-label {
+      display:inline-flex !important;
+      align-items:center !important;
+      justify-content:center !important;
+      padding:6px 10px !important;
+      border:1px solid transparent !important;
+      border-radius:999px !important;
+      font-size:9px !important;
+      font-weight:850 !important;
+      letter-spacing:.12em !important;
+      line-height:1.2 !important;
+    }
+    html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-label {
+      color:#287568 !important;
+      background:#e5f1ed !important;
+      border-color:#c9e1d8 !important;
+    }
+    html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-label {
+      color:#896b36 !important;
+      background:#f4eddd !important;
+      border-color:#e8d9b8 !important;
+    }
+    html body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(3) .finisher-award-label {
+      color:#456d89 !important;
+      background:#e7eff5 !important;
+      border-color:#cfdeea !important;
+    }
+    html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-award-copy h3 {
+      color:#173653 !important;
+      -webkit-text-fill-color:#173653 !important;
+    }
+    html body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-award-copy p {
+      color:#5b6d7d !important;
+    }
+    html body #glavni-sadrzaj #nagrade .awards-note {
+      border:1px solid #dbe5eb !important;
+      border-radius:14px !important;
+      background:#f5f8fa !important;
+      color:#586d7e !important;
+    }
+
+    /* Dark theme: same shared card surface, with readable individual accents. */
+    html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card,
+    html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card {
+      border-color:#344d62 !important;
+      background:linear-gradient(155deg,#192f43 0%,#14283a 100%) !important;
+      box-shadow:0 18px 38px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.045) !important;
+    }
+    html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-media,
+    html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-media {
+      background:linear-gradient(145deg,#21443f,#1b3939) !important;
+    }
+    html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-media,
+    html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-media {
+      background:linear-gradient(145deg,#49402f,#3b352b) !important;
+    }
+    html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(3) .finisher-award-media,
+    html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(3) .finisher-award-media {
+      background:linear-gradient(145deg,#294154,#22374a) !important;
+    }
+    html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-label,
+    html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(1) .finisher-award-label {
+      color:#a9dfd3 !important;
+      background:#20433e !important;
+      border-color:#37675e !important;
+    }
+    html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-label,
+    html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(2) .finisher-award-label {
+      color:#ead7ad !important;
+      background:#49402f !important;
+      border-color:#776344 !important;
+    }
+    html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(3) .finisher-award-label,
+    html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card:nth-child(3) .finisher-award-label {
+      color:#c0dced !important;
+      background:#294154 !important;
+      border-color:#45647d !important;
+    }
+    html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-award-copy h3,
+    html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-award-copy h3 {
+      color:#f0f5f8 !important;
+      -webkit-text-fill-color:#f0f5f8 !important;
+    }
+    html[data-theme="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-award-copy p,
+    html[data-palette="dark"] body #glavni-sadrzaj #nagrade .finisher-award-card .finisher-award-copy p {
+      color:#c2d0db !important;
+    }
+    html[data-theme="dark"] body #glavni-sadrzaj #nagrade .awards-note,
+    html[data-palette="dark"] body #glavni-sadrzaj #nagrade .awards-note {
+      border-color:#344f67 !important;
+      background:#13283d !important;
+      color:#c7d4df !important;
+    }
+
+    /* Keep the section introduction visually separated from the card grid. */
+    html body #glavni-sadrzaj #nagrade .section-heading.centered > p {
+      max-width:760px !important;
+      margin-left:auto !important;
+      margin-right:auto !important;
+      line-height:1.7 !important;
+    }
+</style>
 
 </head>
 <body>
