@@ -118,12 +118,14 @@ function renderLeaderboard(rows) {
   const rowsToRender = sortedRows.filter((entry) => !existingRows.has(participantKeyFor(entry)));
   if (!leaderboardBody.querySelector("tr.leaderboard-participant-row")) leaderboardBody.replaceChildren();
   if (!sortedRows.length) {
-    const row = document.createElement("tr");
-    const cell = document.createElement("td");
-    cell.colSpan = 5;
-    cell.textContent = labels.empty;
-    row.append(cell);
-    leaderboardBody.append(row);
+    if (!leaderboardBody.querySelector("tr.leaderboard-participant-row")) {
+      const row = document.createElement("tr");
+      const cell = document.createElement("td");
+      cell.colSpan = 5;
+      cell.textContent = labels.empty;
+      row.append(cell);
+      leaderboardBody.append(row);
+    }
     updateLeaderboardVisibility();
     return;
   }
@@ -314,6 +316,7 @@ function getLeaderboardTotal(rows, fallback) {
 
 async function loadFinalResults({ append = false, preserveLoaded = false } = {}) {
   if (!leaderboardBody) return;
+  if (leaderboardLoadingMore && (append || preserveLoaded)) return;
   const labels = localeCopy();
   renderLeaderboardLanguage();
   const requestId = ++leaderboardRequestId;
