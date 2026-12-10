@@ -211,7 +211,7 @@ function createBibDownloadButton(entry) {
   button.className = "leaderboard-bib-download";
   button.title = labels.downloadBib + " " + bib;
   button.setAttribute("aria-label", button.title);
-  button.innerHTML = '<svg class="leaderboard-bib-icon" viewBox="0 0 28 32" aria-hidden="true" focusable="false"><path d="M6 2.5h16a2 2 0 0 1 2 2v23a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-23a2 2 0 0 1 2-2Z" fill="#f1d18c" stroke="#f1d18c" stroke-width="1.2"/><path d="M9 3.6v3.1m10-3.1v3.1" stroke="#10243d" stroke-width="1.4" stroke-linecap="round"/><circle cx="9" cy="9" r="1.1" fill="#10243d"/><circle cx="19" cy="9" r="1.1" fill="#10243d"/><text x="14" y="20.5" fill="#10243d" font-family="Arial,sans-serif" font-size="7.6" font-weight="900" letter-spacing="-.5" text-anchor="middle">001</text><path d="M8 24.5h12" stroke="#10243d" stroke-width="1" stroke-linecap="round" opacity=".38"/></svg>';
+  button.innerHTML = '<svg class="leaderboard-bib-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 4.5h20a2 2 0 0 1 2 2v4.1a4.4 4.4 0 0 0 0 8.8v4.1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4.1a4.4 4.4 0 0 0 0-8.8V6.5a2 2 0 0 1 2-2Z" fill="#f4d58b" stroke="#173451" stroke-width="1.8" stroke-linejoin="round"/><path d="M10.5 6.2v19.6" fill="none" stroke="#173451" stroke-width="1.25" stroke-dasharray="1.5 2" opacity=".7"/><text x="20" y="20.2" fill="#10243d" font-family="Arial,sans-serif" font-size="13.5" font-weight="900" text-anchor="middle">#</text><path d="M15.1 23.3h9.7" fill="none" stroke="#173451" stroke-width="1.2" stroke-linecap="round" opacity=".55"/></svg>';
   button.addEventListener("click", () => downloadParticipantBib(entry.bib_number, entry.display_name || "Učesnik", button));
   return button;
 }
