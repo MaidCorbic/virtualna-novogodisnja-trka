@@ -326,7 +326,6 @@ if (form) {
         const awardCard = document.getElementById("finisher-start-number-award");
         if (awardCard && serial) {
           const value = awardCard.querySelector("[data-finisher-start-number]");
-          if (value) value.textContent = String(Number(serial)).padStart(3, "0");
           awardCard.hidden = false;
         }
       }
