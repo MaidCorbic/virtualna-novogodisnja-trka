@@ -184,7 +184,12 @@
       0%,100% { box-shadow: inset 0 0 0 0 rgba(32,145,103,0); }
       35% { box-shadow: inset 0 0 0 2px rgba(32,145,103,.28); }
     }
-    @media (max-width: 900px) { .leaderboard-expand-more:not([hidden]) { display: block !important; } }
+    /* The public leaderboard uses progressive loading on desktop and mobile. */
+    .leaderboard-expand-more:not([hidden]) { display: block !important; }
+    .leaderboard-expand-more:disabled { opacity: .72; cursor: progress; }
+    @media (min-width: 901px) {
+      .leaderboard-expand-more { margin: 18px auto 4px; }
+    }
     @media (prefers-reduced-motion: reduce) { .leaderboard-participant-new > td { animation: none !important; } }
 
     /* Keep the public leaderboard table horizontally scrollable with a visible track on phones. */
