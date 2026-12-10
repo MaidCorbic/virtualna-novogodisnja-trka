@@ -11,6 +11,11 @@ const clubRankingHost = document.querySelector("[data-public-club-ranking-list]"
 const clubRankingTitle = document.querySelector("[data-club-ranking-title]");
 let leaderboardRows = [];
 let leaderboardVisibleCount = 5;
+let leaderboardOffset = 0;
+let leaderboardHasMore = true;
+let leaderboardLoadingMore = false;
+let leaderboardRequestId = 0;
+const LEADERBOARD_PAGE_SIZE = 5;
 let previousLeaderboardKeys = null;
 const newlySeenParticipantKeys = new Set();
 let leaderboardExpandButton = null;
@@ -58,10 +63,6 @@ function localeCopy() {
   return copy[document.documentElement.lang] || copy.bs;
 }
 
-function isMobileLeaderboard() {
-  return window.matchMedia("(max-width: 900px), (pointer: coarse)").matches;
-}
-
 function ensureLeaderboardExpandButton() {
   if (!leaderboardBody || leaderboardExpandButton) return;
   const tableWrap = leaderboardBody.closest(".leaderboard-table-wrap");
@@ -69,30 +70,34 @@ function ensureLeaderboardExpandButton() {
   leaderboardExpandButton = document.createElement("button");
   leaderboardExpandButton.type = "button";
   leaderboardExpandButton.className = "leaderboard-expand-more";
-  leaderboardExpandButton.addEventListener("click", () => {
-    leaderboardVisibleCount = Math.min(leaderboardRows.length, leaderboardVisibleCount + 5);
-    updateLeaderboardVisibility();
-  });
+  leaderboardExpandButton.addEventListener("click", loadMoreLeaderboard);
   tableWrap.insertAdjacentElement("afterend", leaderboardExpandButton);
 }
 
 function updateLeaderboardVisibility() {
   if (!leaderboardBody) return;
   ensureLeaderboardExpandButton();
-  const mobile = isMobileLeaderboard();
   const rows = [...leaderboardBody.querySelectorAll("tr.leaderboard-participant-row")];
-  rows.forEach((row, index) => {
-    const hidden = mobile && index >= leaderboardVisibleCount;
-    row.hidden = hidden;
-    if (hidden) row.style.setProperty("display", "none", "important");
-    else row.style.removeProperty("display");
+  rows.forEach((row) => {
+    row.hidden = false;
+    row.style.removeProperty("display");
   });
   if (!leaderboardExpandButton) return;
-  const remaining = Math.max(0, rows.length - leaderboardVisibleCount);
-  leaderboardExpandButton.hidden = !mobile || remaining === 0;
-  leaderboardExpandButton.textContent = remaining > 0
-    ? localeCopy().showMore + " " + Math.min(5, remaining) + " (" + remaining + ")"
-    : "";
+  const labels = localeCopy();
+  const remaining = leaderboardHasMore;
+  leaderboardExpandButton.hidden = !remaining;
+  leaderboardExpandButton.disabled = leaderboardLoadingMore;
+  leaderboardExpandButton.textContent = leaderboardLoadingMore
+    ? (document.documentElement.lang === "en" ? "Loading…" : document.documentElement.lang === "de" ? "Wird geladen…" : "Učitavanje…")
+    : (document.documentElement.lang === "en" ? "Load 5 more" : document.documentElement.lang === "de" ? "Weitere 5 laden" : "Učitaj još 5");
+  leaderboardExpandButton.setAttribute("aria-label", leaderboardExpandButton.textContent);
+  leaderboardExpandButton.setAttribute("aria-busy", String(leaderboardLoadingMore));
+}
+
+async function loadMoreLeaderboard() {
+  if (leaderboardLoadingMore || !leaderboardHasMore) return;
+  leaderboardVisibleCount += LEADERBOARD_PAGE_SIZE;
+  await loadFinalResults({ append: true });
 }
 
 function renderLeaderboard(rows) {
@@ -102,21 +107,18 @@ function renderLeaderboard(rows) {
   const labels = localeCopy();
   const participantKeyFor = (entry) => String(entry.colour_key || entry.display_name || "");
   const currentKeys = new Set(sortedRows.map(participantKeyFor).filter(Boolean));
-  if (previousLeaderboardKeys) {
-    sortedRows.forEach((entry, index) => {
+  if (!previousLeaderboardKeys) {
+    previousLeaderboardKeys = currentKeys;
+  } else {
+    sortedRows.forEach((entry) => {
       const key = participantKeyFor(entry);
-      if (key && !previousLeaderboardKeys.has(key)) {
-        newlySeenParticipantKeys.add(key);
-        leaderboardVisibleCount = Math.max(leaderboardVisibleCount, Math.ceil((index + 1) / 5) * 5);
-        window.setTimeout(() => {
-          newlySeenParticipantKeys.delete(key);
-          renderLeaderboard(leaderboardRows);
-        }, 120000);
-      }
+      if (key && !previousLeaderboardKeys.has(key)) newlySeenParticipantKeys.add(key);
     });
+    previousLeaderboardKeys = new Set([...previousLeaderboardKeys, ...currentKeys]);
   }
-  previousLeaderboardKeys = currentKeys;
-  leaderboardBody.replaceChildren();
+  const existingRows = new Set([...leaderboardBody.querySelectorAll("tr.leaderboard-participant-row")].map((row) => row.dataset.participantKey));
+  const rowsToRender = sortedRows.filter((entry) => !existingRows.has(participantKeyFor(entry)));
+  if (!leaderboardBody.querySelector("tr.leaderboard-participant-row")) leaderboardBody.replaceChildren();
   if (!sortedRows.length) {
     const row = document.createElement("tr");
     const cell = document.createElement("td");
@@ -136,7 +138,8 @@ function renderLeaderboard(rows) {
     return (colorHash >>> 0) % 360;
   };
 
-  sortedRows.forEach((entry, index) => {
+  rowsToRender.forEach((entry) => {
+    const index = Number(entry.rank_no || 1) - 1;
     const row = document.createElement("tr");
     const participantKey = participantKeyFor(entry) || "Učesnik";
     const isNew = newlySeenParticipantKeys.has(participantKey);
@@ -145,6 +148,7 @@ function renderLeaderboard(rows) {
       ? serverHue
       : participantHueFor(participantKey);
     row.classList.add("leaderboard-participant-row");
+    row.dataset.participantKey = participantKey;
     if (isNew) row.classList.add("leaderboard-participant-new");
     const values = [
       String(entry.rank_no ?? (index + 1)),
@@ -294,29 +298,50 @@ async function loadPublicClubRanking() {
   }
 }
 
-async function loadFinalResults() {
+async function loadFinalResults({ append = false } = {}) {
   if (!leaderboardBody) return;
   const labels = localeCopy();
   renderLeaderboardLanguage();
-  if (leaderboardStatus) leaderboardStatus.textContent = labels.loading;
-
-  // The public page only displays the ranking. Hidden community totals and club
-  // directories are not queried, reducing initial requests and periodic traffic.
-  let rankingResult;
-  try {
-    rankingResult = await raceSupabase.rpc("get_public_rankings", { p_sort_by: leaderboardSortBy });
-  } catch (error) {
-    console.warn("Public leaderboard is unavailable.", error);
-    if (leaderboardStatus) leaderboardStatus.textContent = labels.error;
-    return;
+  const requestId = ++leaderboardRequestId;
+  if (!append) {
+    leaderboardOffset = 0;
+    leaderboardHasMore = true;
+    leaderboardVisibleCount = LEADERBOARD_PAGE_SIZE;
+    previousLeaderboardKeys = null;
+    leaderboardRows = [];
+    leaderboardBody.replaceChildren();
+    leaderboardLoadingMore = false;
+    if (leaderboardStatus) leaderboardStatus.textContent = labels.loading;
+  } else {
+    leaderboardLoadingMore = true;
+    updateLeaderboardVisibility();
   }
 
-  if (rankingResult && !rankingResult.error && Array.isArray(rankingResult.data)) {
-    renderLeaderboard(rankingResult.data);
+  try {
+    const { data, error } = await raceSupabase.rpc("get_public_rankings", {
+      p_sort_by: leaderboardSortBy,
+      p_limit: LEADERBOARD_PAGE_SIZE,
+      p_offset: leaderboardOffset
+    });
+    if (requestId !== leaderboardRequestId) return;
+    if (error) throw error;
+    if (!Array.isArray(data)) throw new Error("Invalid leaderboard response");
+
+    leaderboardRows = append ? [...leaderboardRows, ...data] : data;
+    leaderboardOffset += data.length;
+    leaderboardHasMore = data.length === LEADERBOARD_PAGE_SIZE;
+    renderLeaderboard(data);
     if (leaderboardStatus) leaderboardStatus.textContent = "";
-  } else {
-    console.warn("Public leaderboard is unavailable.", rankingResult?.error || "Unknown response");
-    if (leaderboardStatus) leaderboardStatus.textContent = labels.error;
+  } catch (error) {
+    if (requestId !== leaderboardRequestId) return;
+    console.warn("Public leaderboard is unavailable.", error);
+    if (!append && leaderboardStatus) leaderboardStatus.textContent = labels.error;
+    else if (leaderboardStatus) leaderboardStatus.textContent = labels.error;
+  } finally {
+    if (requestId === leaderboardRequestId) {
+      leaderboardLoadingMore = false;
+      updateLeaderboardVisibility();
+    }
   }
 }
 loadFinalResults();
