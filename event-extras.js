@@ -15,8 +15,6 @@ let leaderboardHasMore = true;
 let leaderboardLoadingMore = false;
 let leaderboardRequestId = 0;
 const LEADERBOARD_PAGE_SIZE = 5;
-let previousLeaderboardKeys = null;
-const newlySeenParticipantKeys = new Set();
 let leaderboardExpandButton = null;
 
 const copy = {
@@ -104,16 +102,6 @@ function renderLeaderboard(rows) {
   const sortedRows = pageRows;
   const labels = localeCopy();
   const participantKeyFor = (entry) => String(entry.colour_key || entry.display_name || "");
-  const currentKeys = new Set(sortedRows.map(participantKeyFor).filter(Boolean));
-  if (!previousLeaderboardKeys) {
-    previousLeaderboardKeys = currentKeys;
-  } else {
-    sortedRows.forEach((entry) => {
-      const key = participantKeyFor(entry);
-      if (key && !previousLeaderboardKeys.has(key)) newlySeenParticipantKeys.add(key);
-    });
-    previousLeaderboardKeys = new Set([...previousLeaderboardKeys, ...currentKeys]);
-  }
   const existingRows = new Set([...leaderboardBody.querySelectorAll("tr.leaderboard-participant-row")].map((row) => row.dataset.participantKey));
   const rowsToRender = sortedRows.filter((entry) => !existingRows.has(participantKeyFor(entry)));
   if (!leaderboardBody.querySelector("tr.leaderboard-participant-row")) leaderboardBody.replaceChildren();
@@ -142,7 +130,7 @@ function renderLeaderboard(rows) {
     const index = Number(entry.rank_no || 1) - 1;
     const row = document.createElement("tr");
     const participantKey = participantKeyFor(entry) || "Učesnik";
-    const isNew = newlySeenParticipantKeys.has(participantKey);
+    const isNew = entry.is_new === true || entry.is_new === "true";
     const serverHue = Number(entry.colour_hue);
     const participantHue = Number.isInteger(serverHue) && serverHue >= 0 && serverHue < 360
       ? serverHue
@@ -327,8 +315,7 @@ async function loadFinalResults({ append = false, preserveLoaded = false } = {})
     leaderboardHasMore = false;
     leaderboardOffset = 0;
     leaderboardRows = [];
-    previousLeaderboardKeys = null;
-    leaderboardBody.replaceChildren();
+                leaderboardBody.replaceChildren();
     if (leaderboardStatus) leaderboardStatus.textContent = labels.loading;
   } else {
     updateLeaderboardVisibility();
@@ -365,9 +352,7 @@ async function loadFinalResults({ append = false, preserveLoaded = false } = {})
       }
 
       if (requestId !== leaderboardRequestId) return;
-      const previousKeys = previousLeaderboardKeys;
       leaderboardBody.replaceChildren();
-      previousLeaderboardKeys = previousKeys;
       leaderboardRows = refreshedRows;
       leaderboardOffset = refreshedRows.length;
       leaderboardHasMore = leaderboardOffset < total;
