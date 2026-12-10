@@ -40,8 +40,6 @@ Podržani jezici su bosanski, engleski i njemački. Dostupni su svijetli i tamni
 ├── assets/
 │   ├── favicon.svg
 │   ├── logo.svg
-│   ├── panonika-winter-illustration.svg
-│   └── tuzla-winter.svg
 ├── index.html
 ├── admin.html
 ├── admin.css
