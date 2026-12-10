@@ -137,14 +137,15 @@
     expandToggle.type = "button";
     expandToggle.className = "tuzla-postcards-expand";
     expandToggle.setAttribute("aria-controls", "tuzla-postcards-grid");
-    expandToggle.setAttribute("aria-expanded", "false");
     const expandLabels = {
       bs: ["Prikaži svih 10 razglednica", "Prikaži manje"],
       en: ["Show all 10 postcards", "Show fewer"],
       de: ["Alle 10 Postkarten anzeigen", "Weniger anzeigen"]
     };
     const labelsForToggle = expandLabels[language] || expandLabels.bs;
-    expandToggle.textContent = labelsForToggle[0];
+    const alreadyExpanded = root.classList.contains("is-expanded");
+    expandToggle.setAttribute("aria-expanded", String(alreadyExpanded));
+    expandToggle.textContent = alreadyExpanded ? labelsForToggle[1] : labelsForToggle[0];
     expandToggle.addEventListener("click", () => {
       const expanded = root.classList.toggle("is-expanded");
       expandToggle.setAttribute("aria-expanded", String(expanded));
