@@ -269,21 +269,30 @@ function renderLeaderboard(rows) {
       const cell = document.createElement("td");
       const header = document.querySelectorAll(".leaderboard-table thead th")[cellIndex];
       cell.dataset.label = header ? header.textContent.trim() : "";
+      let participantNameWrap = null;
       if (cellIndex === 4) {
         cell.className = "leaderboard-club-cell";
         cell.textContent = value || "—";
         if (value) cell.classList.add("leaderboard-club-name");
+      } else if (cellIndex === 1) {
+        participantNameWrap = document.createElement("span");
+        participantNameWrap.className = "leaderboard-name-and-bib";
+        const participantName = document.createElement("span");
+        participantName.className = "leaderboard-participant-name";
+        participantName.textContent = value;
+        participantNameWrap.append(participantName);
+        if (Number.isInteger(Number(entry.bib_number)) && Number(entry.bib_number) > 0) {
+          participantNameWrap.append(createBibDownloadButton(entry));
+        }
+        cell.append(participantNameWrap);
       } else {
         cell.textContent = value;
-        if (cellIndex === 1 && Number.isInteger(Number(entry.bib_number)) && Number(entry.bib_number) > 0) {
-          cell.append(" ", createBibDownloadButton(entry));
-        }
       }
       if (cellIndex === 1 && isNew) {
         const marker = document.createElement("span");
         marker.className = "leaderboard-new-badge";
         marker.textContent = labels.newParticipant;
-        cell.append(" ", marker);
+        participantNameWrap.append(marker);
       }
       if (cellIndex === 0) {
         cell.className = "leaderboard-rank leaderboard-participant-colour";
