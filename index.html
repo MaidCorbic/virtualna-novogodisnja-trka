@@ -233,7 +233,7 @@
 
   <link rel="stylesheet" href="./finisher-awards-layout.css?v=20261210-02">
   <link rel="stylesheet" href="./faq-event-redesign.css?v=20261210-02">
-  <link rel="stylesheet" href="./privacy-policy.css?v=20261211-08">
+  <link rel="stylesheet" href="./privacy-policy.css?v=20261211-09">
 
 </head>
 <body>
@@ -499,12 +499,30 @@
       <span class="ny-challenge-sports-note">BEZ PROPISANOG TEMPA</span>
     </div>
     <div class="ny-challenge-sports-list" aria-label="Primjeri prihvaćenih aktivnosti">
-      <span>TRČANJE</span>
-      <span>HODANJE</span>
-      <span>BICIKLIZAM</span>
-      <span>PLIVANJE</span>
-      <span>PLANINARENJE</span>
-      <span>JOŠ AKTIVNOSTI</span>
+      <span class="ny-challenge-sport-chip">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.5" cy="4.5" r="2" /><path d="m12.5 9 3-2 2.5 2 2.5 1M12.5 9l-2 4 3 2 2.5-3 2.5 2M13.5 15l-3 4M16 12l3 5 2 1" /></svg>
+        <span>TRČANJE</span>
+      </span>
+      <span class="ny-challenge-sport-chip">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2" /><path d="M12 7.5v6M12 10l-3 3M12 10l3 3M12 13.5 9 19M12 13.5l4 5" /></svg>
+        <span>HODANJE</span>
+      </span>
+      <span class="ny-challenge-sport-chip">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="m6 17 4-7h4l4 7M10 10l-2-2M10 10l4 7M14 10l4-2M10 10h4" /></svg>
+        <span>BICIKLIZAM</span>
+      </span>
+      <span class="ny-challenge-sport-chip">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.5" cy="6" r="2"/><path d="M3 14c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0M8 10l4-3 3 2" /></svg>
+        <span>PLIVANJE</span>
+      </span>
+      <span class="ny-challenge-sport-chip">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 19 6.5-10 3.5 5 2.5-3L21.5 19H2.5Z"/><path d="m8 19 4.5-6 4 6M16.5 5.5v3M15 7h3" /></svg>
+        <span>PLANINARENJE</span>
+      </span>
+      <span class="ny-challenge-sport-chip">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" /><circle cx="12" cy="12" r="8.5" /></svg>
+        <span>JOŠ AKTIVNOSTI</span>
+      </span>
     </div>
   </section>
   <div class="ny-challenge-periods">
@@ -1780,10 +1798,6 @@
         <div class="ny-privacy-eyebrow"><span class="ny-privacy-eyebrow-mark" aria-hidden="true"></span> ZAŠTITA LIČNIH PODATAKA <span class="ny-privacy-eyebrow-divider">/</span> VIRTUALNA TRKA 2026/27</div>
         <h2 id="privacy-main-title">Tvoji podaci.<br><em>Tvoja kontrola.</em></h2>
         <p>Jasno objašnjavamo koje podatke koristimo, zašto su nam potrebni, ko im može pristupiti i koliko ih čuvamo. Bez skrivenih pravila i nejasnih formulacija.</p>
-        <div class="ny-privacy-hero-points" aria-label="Osnovna načela privatnosti">
-          <span><b aria-hidden="true">✓</b> Samo za potrebe događaja</span>
-          <span><b aria-hidden="true">✓</b> Privatni dokazi aktivnosti</span>
-        </div>
       </div>
       <div class="ny-privacy-hero-visual" aria-hidden="true">
         <div class="ny-privacy-orbit ny-privacy-orbit-one"></div>
@@ -2148,5 +2162,24 @@
   <script src="./section-transitions.js?v=20261207-03" defer></script>
   <script src="./section-collapse.js?v=20261208-03" defer></script>
   
+  <script>
+    (() => {
+      const nav = document.querySelector("#privatnost .ny-privacy-nav");
+      if (!nav) return;
+      nav.addEventListener("click", (event) => {
+        const link = event.target.closest('a[href^="#privacy-topic-"]');
+        if (!link || !nav.contains(link)) return;
+        const id = link.getAttribute("href").slice(1);
+        const card = document.getElementById(id);
+        if (!card || !card.matches("#privatnost .privacy-card")) return;
+        document.querySelectorAll("#privatnost .privacy-card.is-nav-highlight")
+          .forEach((item) => item.classList.remove("is-nav-highlight"));
+        card.open = true;
+        card.classList.add("is-nav-highlight");
+        window.setTimeout(() => card.classList.remove("is-nav-highlight"), 2200);
+      });
+    })();
+  </script>
+
 </body>
 </html>
