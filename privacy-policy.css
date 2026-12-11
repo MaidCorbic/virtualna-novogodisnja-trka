@@ -2681,3 +2681,112 @@ html[data-palette="dark"] #privatnost .privacy-contact-line a { border-color:#43
   text-align:center !important;
 }
 
+/* Six participation steps — a distinct, coordinated colour for each card. */
+#ucesce .steps-grid-six > .step-card {
+  --workflow-bg-start:#f7fbff;
+  --workflow-bg-end:#edf6ff;
+  --workflow-border:rgba(99,157,204,.36);
+  --workflow-number-bg:#e0efff;
+  --workflow-number-border:#bad7f2;
+  --workflow-accent:#28658f;
+  border-color:var(--workflow-border) !important;
+  background:linear-gradient(145deg,var(--workflow-bg-start),var(--workflow-bg-end)) !important;
+  box-shadow:0 11px 28px rgba(28,69,102,.065),inset 0 1px rgba(255,255,255,.85) !important;
+}
+#ucesce .steps-grid-six > .step-card:nth-child(2) {
+  --workflow-bg-start:#f5fcf8;
+  --workflow-bg-end:#e9f7f0;
+  --workflow-border:rgba(75,165,127,.34);
+  --workflow-number-bg:#daf2e6;
+  --workflow-number-border:#b8e2ce;
+  --workflow-accent:#247557;
+}
+#ucesce .steps-grid-six > .step-card:nth-child(3) {
+  --workflow-bg-start:#faf8ff;
+  --workflow-bg-end:#f0ebff;
+  --workflow-border:rgba(139,111,203,.32);
+  --workflow-number-bg:#e8e0ff;
+  --workflow-number-border:#d0c1f3;
+  --workflow-accent:#7053a8;
+}
+#ucesce .steps-grid-six > .step-card:nth-child(4) {
+  --workflow-bg-start:#fff9f6;
+  --workflow-bg-end:#fff0e9;
+  --workflow-border:rgba(202,126,99,.32);
+  --workflow-number-bg:#ffe3d8;
+  --workflow-number-border:#f2c5b5;
+  --workflow-accent:#a95743;
+}
+#ucesce .steps-grid-six > .step-card:nth-child(5) {
+  --workflow-bg-start:#fffcf2;
+  --workflow-bg-end:#fbf3df;
+  --workflow-border:rgba(191,153,74,.35);
+  --workflow-number-bg:#f7ebc9;
+  --workflow-number-border:#e9d59f;
+  --workflow-accent:#8d6a2c;
+}
+#ucesce .steps-grid-six > .step-card:nth-child(6) {
+  --workflow-bg-start:#fff8fb;
+  --workflow-bg-end:#faedf3;
+  --workflow-border:rgba(190,112,150,.32);
+  --workflow-number-bg:#f7deea;
+  --workflow-number-border:#eabfd2;
+  --workflow-accent:#a75376;
+}
+#ucesce .steps-grid-six > .step-card .step-number {
+  border-color:var(--workflow-number-border) !important;
+  background:var(--workflow-number-bg) !important;
+  color:var(--workflow-accent) !important;
+}
+@media (hover:hover) {
+  #ucesce .steps-grid-six > .step-card:hover {
+    border-color:var(--workflow-accent) !important;
+    box-shadow:0 16px 34px rgba(28,69,102,.11),inset 0 1px rgba(255,255,255,.9) !important;
+  }
+}
+html[data-theme="dark"] #ucesce .steps-grid-six > .step-card,
+html[data-palette="dark"] #ucesce .steps-grid-six > .step-card {
+  --workflow-bg-start:#183047;
+  --workflow-bg-end:#13283e;
+  --workflow-border:rgba(103,169,214,.38);
+  --workflow-number-bg:#204361;
+  --workflow-number-border:#376687;
+  --workflow-accent:#a9d9ff;
+  box-shadow:0 13px 30px rgba(0,0,0,.17),inset 0 1px rgba(255,255,255,.045) !important;
+}
+html[data-theme="dark"] #ucesce .steps-grid-six > .step-card:nth-child(2),
+html[data-palette="dark"] #ucesce .steps-grid-six > .step-card:nth-child(2) {
+  --workflow-bg-start:#193a35;--workflow-bg-end:#142f2e;
+  --workflow-border:rgba(91,190,147,.38);--workflow-number-bg:#205047;
+  --workflow-number-border:#387766;--workflow-accent:#a5ebc9;
+}
+html[data-theme="dark"] #ucesce .steps-grid-six > .step-card:nth-child(3),
+html[data-palette="dark"] #ucesce .steps-grid-six > .step-card:nth-child(3) {
+  --workflow-bg-start:#302b4a;--workflow-bg-end:#24243e;
+  --workflow-border:rgba(155,132,218,.4);--workflow-number-bg:#403864;
+  --workflow-number-border:#675795;--workflow-accent:#d0c0ff;
+}
+html[data-theme="dark"] #ucesce .steps-grid-six > .step-card:nth-child(4),
+html[data-palette="dark"] #ucesce .steps-grid-six > .step-card:nth-child(4) {
+  --workflow-bg-start:#452f2d;--workflow-bg-end:#35262e;
+  --workflow-border:rgba(219,142,115,.38);--workflow-number-bg:#5d3b37;
+  --workflow-number-border:#87564b;--workflow-accent:#ffc0a9;
+}
+html[data-theme="dark"] #ucesce .steps-grid-six > .step-card:nth-child(5),
+html[data-palette="dark"] #ucesce .steps-grid-six > .step-card:nth-child(5) {
+  --workflow-bg-start:#403823;--workflow-bg-end:#302b22;
+  --workflow-border:rgba(206,174,97,.4);--workflow-number-bg:#574824;
+  --workflow-number-border:#846d3c;--workflow-accent:#f4d88e;
+}
+html[data-theme="dark"] #ucesce .steps-grid-six > .step-card:nth-child(6),
+html[data-palette="dark"] #ucesce .steps-grid-six > .step-card:nth-child(6) {
+  --workflow-bg-start:#432d3c;--workflow-bg-end:#332638;
+  --workflow-border:rgba(206,133,171,.38);--workflow-number-bg:#59364c;
+  --workflow-number-border:#80516d;--workflow-accent:#f3b9d2;
+}
+html[data-theme="dark"] body #glavni-sadrzaj #ucesce .steps-grid-six > .step-card .step-copy h3,
+html[data-palette="dark"] body #glavni-sadrzaj #ucesce .steps-grid-six > .step-card .step-copy h3 {
+  color:#f2f7fb !important;
+  -webkit-text-fill-color:#f2f7fb !important;
+}
+
