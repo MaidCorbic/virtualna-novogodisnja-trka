@@ -3329,3 +3329,80 @@ html body #glavni-sadrzaj #prijavi-problem #issue-report-status.is-error {
     transition:none !important;
   }
 }
+
+
+/* Phone privacy layout: hide the three quick-fact cards and the principle visual. */
+@media (max-width:760px) {
+  html body #glavni-sadrzaj #privatnost .ny-privacy-highlights,
+  html body #glavni-sadrzaj #privatnost .ny-privacy-visual-caption {
+    display:none !important;
+  }
+}
+
+/* Low-power presentation for touch-first phones and tablets (iOS/iPadOS/Android).
+   Keep content and controls intact while reducing continuous GPU-heavy effects. */
+@media (hover:none) and (pointer:coarse) {
+  html {
+    scroll-behavior:auto !important;
+    -webkit-text-size-adjust:100%;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration:0.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.001ms !important;
+    scroll-behavior:auto !important;
+  }
+
+  * {
+    -webkit-tap-highlight-color:rgba(90,150,220,.12);
+  }
+
+  html body #glavni-sadrzaj *,
+  html body .site-header *,
+  html body .site-footer * {
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+  }
+
+  html body #glavni-sadrzaj section,
+  html body #glavni-sadrzaj .card,
+  html body #glavni-sadrzaj .contact-form-card,
+  html body #glavni-sadrzaj .issue-report-card,
+  html body #glavni-sadrzaj .ny-privacy-aside-card,
+  html body #glavni-sadrzaj .privacy-card {
+    background-attachment:scroll !important;
+  }
+
+  html body #glavni-sadrzaj section#prijavi-problem.issue-report-section,
+  html body #glavni-sadrzaj section#kontakt.contact-section,
+  html body #glavni-sadrzaj .issue-report-card,
+  html body #glavni-sadrzaj .contact-form-card {
+    box-shadow:0 8px 24px rgba(5,14,32,.12) !important;
+  }
+
+  html body #glavni-sadrzaj .ny-privacy-orbit,
+  html body #glavni-sadrzaj .ny-privacy-visual-star,
+  html body #glavni-sadrzaj .ny-privacy-shield-glow {
+    animation:none !important;
+    filter:none !important;
+  }
+
+  html body #glavni-sadrzaj img,
+  html body #glavni-sadrzaj svg {
+    filter:none !important;
+  }
+}
+
+/* Respect the operating-system reduced-motion setting on every device. */
+@media (prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    animation:none !important;
+    transition:none !important;
+    scroll-behavior:auto !important;
+  }
+}
