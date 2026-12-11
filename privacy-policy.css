@@ -2475,3 +2475,50 @@ html[data-palette="dark"] #privatnost .privacy-contact-line a { border-color:#43
   #pocetak .ny-challenge-card::after { animation:none !important; }
   #pocetak .ny-challenge-footer a { transition:none !important; }
 }
+
+
+/* Requested final card refinements: clean headline, no duplicate explanatory copy. */
+#pocetak .ny-challenge-kicker { display:none !important; }
+#pocetak .ny-challenge-intro { padding-top:20px !important; }
+#pocetak .ny-challenge-intro h2 {
+  margin-top:0 !important;
+  color:#ffffff !important;
+}
+#pocetak .ny-challenge-intro h2 em {
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+  text-shadow:0 2px 24px rgba(65,239,220,.13) !important;
+}
+#pocetak .ny-challenge-goal-copy > em,
+#pocetak .ny-challenge-medal-copy > em { display:none !important; }
+
+@media (max-width:760px) {
+  #pocetak .ny-challenge-intro { padding:17px 0 15px !important; }
+  #pocetak .ny-challenge-intro h2,
+  #pocetak .ny-challenge-intro h2 em {
+    color:#ffffff !important;
+    -webkit-text-fill-color:#ffffff !important;
+  }
+  #pocetak .ny-challenge-benefit {
+    flex-direction:column !important;
+    justify-content:center !important;
+    align-items:center !important;
+    gap:7px !important;
+    min-height:92px;
+    padding:11px 8px !important;
+    text-align:center !important;
+  }
+  #pocetak .ny-challenge-benefit > span:last-child {
+    display:grid !important;
+    justify-items:center !important;
+    width:100% !important;
+    gap:4px !important;
+    text-align:center !important;
+  }
+  #pocetak .ny-challenge-benefit small,
+  #pocetak .ny-challenge-benefit strong {
+    display:block !important;
+    width:100% !important;
+    text-align:center !important;
+  }
+}
