@@ -3046,48 +3046,8 @@ html body #glavni-sadrzaj #pocetak .hero-copy h1 em {
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }
-/* Center the privacy summary label within its disclosure row. */
-html body #glavni-sadrzaj #privatnost .privacy-note-details > summary {
-  display: grid !important;
-  grid-template-columns: minmax(0,1fr) auto !important;
-  align-items: center !important;
-}
-html body #glavni-sadrzaj #privatnost .privacy-note-details > summary .privacy-note-tag,
-html body #glavni-sadrzaj #privatnost .privacy-note-details > summary .privacy-note-title,
-html body #glavni-sadrzaj #privatnost .privacy-note-details > summary .privacy-note-hint {
-  grid-column: 1 !important;
-  width: 100% !important;
-  text-align: center !important;
-  justify-self: center !important;
-}
-html body #glavni-sadrzaj #privatnost .privacy-note-details > summary .privacy-note-toggle {
-  grid-column: 2 !important;
-  grid-row: 1 / span 3 !important;
-}
-@media (max-width:760px) {
-  html body #glavni-sadrzaj #pocetak .hero-copy h1 em {
-    font-size: .68em !important;
-  }
-  html body #glavni-sadrzaj #privatnost .privacy-note-details > summary {
-    padding-inline: 12px !important;
-  }
-}
-
-
 /* Privacy text contrast, participant headings and submission-guide alignment — 08 Dec 2026. */
 /* Keep the main privacy title white; render all supporting copy in black. */
-html body #glavni-sadrzaj #privatnost :is(
-  .section-kicker, p, li, strong, span, summary, h3, h4, label, small, a,
-  dt, dd, .privacy-overview-number, .privacy-note-tag, .privacy-note-title,
-  .privacy-note-hint
-) {
-  color: #111 !important;
-  -webkit-text-fill-color: #111 !important;
-}
-html body #glavni-sadrzaj #privatnost .section-heading h2 {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-}
 /* White headings in the participant status panel and status guide. */
 html body #glavni-sadrzaj #provjera-statusa .registration-card-heading h2,
 html body #glavni-sadrzaj #provjera-statusa .status-legend-heading h3 {
@@ -3134,11 +3094,6 @@ html body #glavni-sadrzaj #pocetak .hero-copy h1 em {
 
 
 /* Requested contrast, spacing and hero indicator refinements — 08 Dec 2026. */
-/* Privacy section title: black; supporting privacy copy remains black. */
-html body #glavni-sadrzaj #privatnost .section-heading h2 {
-  color: #111 !important;
-  -webkit-text-fill-color: #111 !important;
-}
 /* All rules-section text stays white across desktop, tablet and mobile. */
 html body #glavni-sadrzaj #pravila,
 html body #glavni-sadrzaj #pravila :is(h1,h2,h3,h4,p,span,strong,em,li,a,small,b,label) {
