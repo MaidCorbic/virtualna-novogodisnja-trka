@@ -1429,3 +1429,219 @@ html[data-palette="dark"] #privatnost .privacy-contact-line a { border-color:#43
   #pocetak .ny-challenge-medal-copy { max-width:84px; }
   #pocetak .ny-challenge-medal-copy em { font-size:7px !important; }
 }
+
+
+/* Desktop privacy layout polish — clearer topic cards and reading rhythm. */
+@media (min-width:1200px) {
+  #privatnost .ny-privacy-shell {
+    width:min(1320px,calc(100% - 72px));
+    max-width:1320px;
+  }
+  #privatnost .ny-privacy-hero {
+    grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);
+    gap:clamp(26px,3.5vw,48px);
+    min-height:350px;
+    padding:clamp(42px,4.2vw,66px);
+    border-radius:32px;
+  }
+  #privatnost .ny-privacy-highlights {
+    gap:16px;
+    margin:19px 0 38px;
+  }
+  #privatnost .ny-privacy-highlight {
+    align-items:center;
+    min-height:112px;
+    padding:21px 22px;
+    border-radius:19px;
+    background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(248,251,253,.78));
+    box-shadow:0 12px 28px rgba(27,58,81,.05),inset 0 1px rgba(255,255,255,.95);
+  }
+  #privatnost .ny-privacy-layout {
+    grid-template-columns:270px minmax(0,1fr);
+    gap:30px;
+  }
+  #privatnost .ny-privacy-aside-card {
+    top:112px;
+    padding:22px 18px 18px;
+    border-radius:22px;
+    box-shadow:0 16px 36px rgba(26,59,83,.065);
+  }
+  #privatnost .ny-privacy-nav { gap:5px;margin:14px 0 17px; }
+  #privatnost .ny-privacy-nav a {
+    min-height:39px;
+    grid-template-columns:27px minmax(0,1fr);
+    gap:9px;
+    padding:7px 8px;
+    border-radius:10px;
+    font-size:10px;
+  }
+  #privatnost .ny-privacy-nav a span {
+    width:26px;height:26px;border-radius:8px;font-size:9px;
+  }
+  #privatnost .ny-privacy-main-heading {
+    margin-bottom:17px;
+    padding:0 3px 15px;
+  }
+  #privatnost .ny-privacy-main-heading h3 {
+    font-size:clamp(25px,2.1vw,31px);
+    line-height:1.18;
+  }
+  #privatnost .ny-privacy-main-heading > span {
+    padding:7px 11px;
+    font-size:9px;
+  }
+  #privatnost .privacy-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:start;
+    gap:12px;
+  }
+  #privatnost .privacy-card {
+    border-radius:16px;
+    box-shadow:0 7px 20px rgba(24,58,83,.045);
+  }
+  #privatnost .privacy-card > summary {
+    grid-template-columns:36px minmax(0,1fr) 28px;
+    gap:11px;
+    min-height:80px;
+    padding:14px 15px;
+  }
+  #privatnost .privacy-card > summary > span:first-child {
+    width:35px;height:35px;border-radius:10px;font-size:9px;
+  }
+  #privatnost .privacy-card > summary h3 {
+    font-size:13px;
+    line-height:1.45;
+  }
+  #privatnost .privacy-card[open] {
+    grid-column:1 / -1;
+    border-radius:18px;
+  }
+  #privatnost .privacy-card[open] > summary {
+    min-height:74px;
+    padding-inline:18px;
+  }
+  #privatnost .privacy-card-content {
+    padding:19px 30px 25px 67px;
+  }
+  #privatnost .privacy-card-content p {
+    max-width:92ch;
+    font-size:14px;
+    line-height:1.85;
+  }
+  #privatnost .privacy-card-content p + p { margin-top:14px; }
+  #privatnost .ny-privacy-summary-wrap,
+  #privatnost .ny-privacy-contact { margin-top:17px; }
+}
+
+/* Small and medium desktop: improve reading comfort without changing the one-column flow. */
+@media (min-width:761px) and (max-width:1199px) {
+  #privatnost .ny-privacy-main-heading h3 { font-size:clamp(22px,2.2vw,28px); }
+  #privatnost .privacy-card > summary h3 { font-size:14px; }
+  #privatnost .privacy-card-content { padding:18px 24px 22px 66px; }
+  #privatnost .privacy-card-content p { font-size:13.5px;line-height:1.85; }
+  #privatnost .ny-privacy-highlight { min-height:86px; }
+}
+
+/* Mobile alignment pass — centre display headings, keep long-form reading left-aligned. */
+@media (max-width:760px) {
+  #pocetak .ny-challenge-top {
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:9px;
+  }
+  #pocetak .ny-challenge-brand {
+    justify-content:center;
+    width:100%;
+    flex:0 1 auto;
+    text-align:center;
+  }
+  #pocetak .ny-challenge-edition { align-self:center; }
+  #pocetak .ny-challenge-intro {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+  #pocetak .ny-challenge-kicker,
+  #pocetak .ny-challenge-intro h2,
+  #pocetak .ny-challenge-intro p {
+    width:100%;
+    text-align:center;
+  }
+  #pocetak .ny-challenge-intro p { margin-inline:auto; }
+  #pocetak .ny-challenge-goal-copy {
+    justify-items:center;
+    text-align:center;
+  }
+  #pocetak .ny-challenge-goal-copy > span { text-align:center; }
+  #pocetak .ny-challenge-goal-copy > strong { justify-content:center; }
+  #pocetak .ny-challenge-medal {
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    text-align:center;
+  }
+  #pocetak .ny-challenge-medal-copy {
+    justify-items:center;
+    text-align:center;
+  }
+  #pocetak .ny-challenge-medal-copy small,
+  #pocetak .ny-challenge-medal-copy strong,
+  #pocetak .ny-challenge-medal-copy em { text-align:center; }
+  #pocetak .ny-challenge-period {
+    justify-items:center;
+    text-align:center;
+  }
+  #pocetak .ny-challenge-period > span,
+  #pocetak .ny-challenge-period > strong { width:100%;text-align:center; }
+  #pocetak .ny-challenge-footer { align-items:center;text-align:center; }
+  #pocetak .ny-challenge-footer > span { justify-content:center;text-align:center; }
+
+  #privatnost .ny-privacy-hero-copy {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+  #privatnost .ny-privacy-eyebrow {
+    justify-content:center;
+    text-align:center;
+  }
+  #privatnost .ny-privacy-hero h2,
+  #privatnost .ny-privacy-hero-copy > p { text-align:center; }
+  #privatnost .ny-privacy-hero-copy > p { margin-inline:auto; }
+  #privatnost .ny-privacy-hero-points {
+    justify-content:center;
+    align-items:center;
+  }
+  #privatnost .ny-privacy-main-heading {
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+  }
+  #privatnost .ny-privacy-main-heading > div {
+    justify-items:center;
+    text-align:center;
+  }
+  #privatnost .ny-privacy-main-heading h3,
+  #privatnost .ny-privacy-main-heading small { text-align:center; }
+  #privatnost .ny-privacy-main-heading > span { align-self:center; }
+}
+
+@media (max-width:430px) {
+  #pocetak .ny-challenge-goal-premium {
+    gap:7px !important;
+    padding-inline:12px !important;
+  }
+  #pocetak .ny-challenge-medal-copy { max-width:100%; }
+  #pocetak .ny-challenge-medal-copy strong { max-width:100%; }
+  #privatnost .ny-privacy-hero-points { flex-direction:column; }
+}
+
+@media (max-width:340px) {
+  #pocetak .ny-challenge-medal { max-width:44%; }
+  #pocetak .ny-challenge-medal-copy { max-width:100%; }
+}
