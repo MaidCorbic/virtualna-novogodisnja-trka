@@ -2790,3 +2790,70 @@ html[data-palette="dark"] body #glavni-sadrzaj #ucesce .steps-grid-six > .step-c
   -webkit-text-fill-color:#f2f7fb !important;
 }
 
+/* Nine activity cards — distinct background colours on desktop and mobile. */
+html body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(1) {
+  background:#edf5ff !important;
+}
+html body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(2) {
+  background:#eaf7ef !important;
+}
+html body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(3) {
+  background:#f1edff !important;
+}
+html body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(4) {
+  background:#fff0e9 !important;
+}
+html body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(5) {
+  background:#fff7df !important;
+}
+html body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(6) {
+  background:#fbedf3 !important;
+}
+html body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(7) {
+  background:#e7f6f5 !important;
+}
+html body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(8) {
+  background:#eff5e8 !important;
+}
+html body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(9) {
+  background:#edf0ff !important;
+}
+
+/* Dark theme equivalents keep each activity recognizable with comfortable contrast. */
+html[data-theme="dark"] body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(1),
+html[data-palette="dark"] body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(1) {
+  background:#1b3854 !important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(2),
+html[data-palette="dark"] body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(2) {
+  background:#193d32 !important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(3),
+html[data-palette="dark"] body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(3) {
+  background:#322b51 !important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(4),
+html[data-palette="dark"] body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(4) {
+  background:#4a3028 !important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(5),
+html[data-palette="dark"] body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(5) {
+  background:#463b22 !important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(6),
+html[data-palette="dark"] body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(6) {
+  background:#45283a !important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(7),
+html[data-palette="dark"] body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(7) {
+  background:#1b4147 !important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(8),
+html[data-palette="dark"] body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(8) {
+  background:#344027 !important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(9),
+html[data-palette="dark"] body #glavni-sadrzaj section#aktivnosti .activity-grid-premium > .activity-tile-premium:nth-child(9) {
+  background:#293252 !important;
+}
+
