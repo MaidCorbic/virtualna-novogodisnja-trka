@@ -2927,8 +2927,7 @@ html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > secti
 }
 html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#dnevni-izazovi :is(h1,h2,h3,h4),
 html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#volonteri :is(h1,h2,h3,h4),
-html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#kontakt :is(h1,h2,h3,h4),
-html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#privatnost :is(h1,h2,h3,h4) {
+html:not([data-theme="dark"]):not([data-palette="dark"]) #glavni-sadrzaj > section#kontakt :is(h1,h2,h3,h4) {
   color: #a34e61; -webkit-text-fill-color: #a34e61;
 }
 /* Preserve default white/light text in blue-framed and dark feature panels. */
