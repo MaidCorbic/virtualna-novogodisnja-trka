@@ -1602,26 +1602,6 @@ picture img,
     text-align: left !important;
   }
 
-  html body #glavni-sadrzaj section#privatnost .section-heading,
-  html body #glavni-sadrzaj section#privatnost .section-heading :is(h2, p),
-  html body #glavni-sadrzaj section#privatnost .privacy-overview-card,
-  html body #glavni-sadrzaj section#privatnost .privacy-overview-card > div,
-  html body #glavni-sadrzaj section#privatnost .privacy-overview-card :is(h3, p),
-  html body #glavni-sadrzaj section#privatnost .privacy-card summary,
-  html body #glavni-sadrzaj section#privatnost .privacy-card-content,
-  html body #glavni-sadrzaj section#privatnost .privacy-card-content :is(h3, p, li) {
-    text-align: left !important;
-  }
-
-  html body #glavni-sadrzaj section#privatnost .privacy-overview-card {
-    align-items: flex-start !important;
-    justify-content: flex-start !important;
-  }
-
-  html body #glavni-sadrzaj section#privatnost .privacy-overview-card > div {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-  }
 }
 
 
