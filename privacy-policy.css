@@ -2522,3 +2522,149 @@ html[data-palette="dark"] #privatnost .privacy-contact-line a { border-color:#43
     text-align:center !important;
   }
 }
+
+
+/* Final hero typography and sport-chip treatment. */
+#pocetak .ny-challenge-intro h2,
+#pocetak .ny-challenge-intro h2 em {
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+}
+#pocetak .ny-challenge-sports-list {
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:8px !important;
+}
+#pocetak .ny-challenge-sports-list .ny-challenge-sport-chip {
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:8px !important;
+  min-width:0 !important;
+  min-height:46px !important;
+  padding:8px 9px !important;
+  border:1px solid rgba(109,214,225,.25) !important;
+  border-radius:11px !important;
+  color:#e8f5ff !important;
+  background:linear-gradient(135deg,rgba(34,117,153,.2),rgba(105,83,176,.15)) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.06),0 4px 12px rgba(0,8,28,.12) !important;
+  font-size:10px !important;
+  font-weight:850 !important;
+  letter-spacing:.035em !important;
+  line-height:1.2 !important;
+  white-space:normal !important;
+  text-align:center !important;
+  transition:border-color .2s ease,background .2s ease,box-shadow .2s ease,transform .2s ease !important;
+}
+#pocetak .ny-challenge-sports-list .ny-challenge-sport-chip svg {
+  display:block !important;
+  flex:0 0 21px !important;
+  width:21px !important;
+  height:21px !important;
+  fill:none !important;
+  stroke:currentColor !important;
+  stroke-width:1.7 !important;
+  stroke-linecap:round !important;
+  stroke-linejoin:round !important;
+  filter:drop-shadow(0 0 5px currentColor);
+}
+#pocetak .ny-challenge-sports-list .ny-challenge-sport-chip > span {
+  display:block !important;
+  min-width:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  color:inherit !important;
+  background:none !important;
+  box-shadow:none !important;
+  font:inherit !important;
+  line-height:inherit !important;
+  letter-spacing:inherit !important;
+  white-space:normal !important;
+  text-align:inherit !important;
+}
+#pocetak .ny-challenge-sports-list .ny-challenge-sport-chip:nth-child(3n+1) {
+  color:#8bffe5 !important;
+  border-color:rgba(81,243,211,.35) !important;
+  background:linear-gradient(135deg,rgba(24,169,145,.19),rgba(34,117,153,.12)) !important;
+}
+#pocetak .ny-challenge-sports-list .ny-challenge-sport-chip:nth-child(3n+2) {
+  color:#a8caff !important;
+  border-color:rgba(111,163,255,.35) !important;
+  background:linear-gradient(135deg,rgba(56,106,183,.2),rgba(70,83,158,.14)) !important;
+}
+#pocetak .ny-challenge-sports-list .ny-challenge-sport-chip:nth-child(3n) {
+  color:#d0aaff !important;
+  border-color:rgba(177,127,255,.35) !important;
+  background:linear-gradient(135deg,rgba(121,72,180,.18),rgba(64,90,165,.14)) !important;
+}
+#pocetak .ny-challenge-sports-list .ny-challenge-sport-chip:hover {
+  transform:translateY(-2px);
+  border-color:rgba(139,246,239,.62) !important;
+  box-shadow:0 0 18px rgba(58,224,219,.12),inset 0 1px rgba(255,255,255,.09) !important;
+}
+#privatnost .ny-privacy-hero h2,
+#privatnost .ny-privacy-hero h2 em {
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+}
+
+/* Guide visitors to the answer they selected with a brief, accessible glow. */
+#privatnost .privacy-card {
+  scroll-margin-top:112px;
+}
+#privatnost .privacy-card.is-nav-highlight {
+  position:relative;
+  z-index:2;
+  border-color:#62dfe1 !important;
+  box-shadow:
+    0 0 0 2px rgba(85,232,222,.28),
+    0 0 25px rgba(58,222,219,.3),
+    0 12px 32px rgba(24,58,83,.1) !important;
+  animation:privacyAnswerPulse 2.2s ease-out both;
+}
+#privatnost .privacy-card.is-nav-highlight > summary {
+  background:linear-gradient(100deg,rgba(54,221,214,.16),rgba(113,102,255,.11),transparent) !important;
+}
+#privatnost .privacy-card.is-nav-highlight .privacy-toggle-icon {
+  color:#72fff0 !important;
+  border-color:rgba(83,236,225,.65) !important;
+  box-shadow:0 0 13px rgba(83,236,225,.26);
+}
+@keyframes privacyAnswerPulse {
+  0% { box-shadow:0 0 0 0 rgba(83,236,225,0),0 5px 17px rgba(24,58,83,.035); }
+  22% { box-shadow:0 0 0 3px rgba(83,236,225,.4),0 0 34px rgba(83,236,225,.38),0 12px 27px rgba(24,58,83,.075); }
+  100% { box-shadow:0 0 0 2px rgba(83,236,225,.24),0 0 22px rgba(83,236,225,.2),0 12px 27px rgba(24,58,83,.075); }
+}
+@media (max-width:760px) {
+  #pocetak .ny-challenge-sports-list { gap:7px !important; }
+  #pocetak .ny-challenge-sports-list .ny-challenge-sport-chip {
+    min-height:42px !important;
+    gap:6px !important;
+    padding:7px 6px !important;
+    font-size:9px !important;
+  }
+  #pocetak .ny-challenge-sports-list .ny-challenge-sport-chip svg {
+    flex-basis:19px !important;
+    width:19px !important;
+    height:19px !important;
+  }
+}
+@media (max-width:390px) {
+  #pocetak .ny-challenge-sports-list { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  #pocetak .ny-challenge-sports-list .ny-challenge-sport-chip {
+    min-height:43px !important;
+    font-size:9px !important;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  #pocetak .ny-challenge-sports-list .ny-challenge-sport-chip,
+  #privatnost .privacy-card.is-nav-highlight {
+    animation:none !important;
+    transition:none !important;
+  }
+  #privatnost .privacy-card.is-nav-highlight {
+    box-shadow:0 0 0 2px rgba(83,236,225,.34),0 0 16px rgba(83,236,225,.18) !important;
+  }
+}
