@@ -3406,3 +3406,378 @@ html body #glavni-sadrzaj #prijavi-problem #issue-report-status.is-error {
     scroll-behavior:auto !important;
   }
 }
+
+
+/* Privacy mobile cleanup and clearer detailed-policy entry point. */
+@media (max-width:760px) {
+  html body #glavni-sadrzaj #privatnost .ny-privacy-eyebrow,
+  html body #glavni-sadrzaj #privatnost .ny-privacy-hero-visual {
+    display:none !important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-hero {
+    margin-bottom:0 !important;
+    padding-bottom:0 !important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-main {
+    margin-top:30px !important;
+    padding-top:0 !important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-main-heading {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:flex-start !important;
+    justify-content:flex-start !important;
+    gap:14px !important;
+    margin:0 0 22px !important;
+    padding:0 !important;
+    border:0 !important;
+    background:transparent !important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-main-heading > div {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:flex-start !important;
+    gap:12px !important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-main-heading small {
+    display:inline-flex !important;
+    align-items:center !important;
+    width:fit-content !important;
+    min-height:36px !important;
+    margin:0 !important;
+    padding:8px 15px !important;
+    border:1px solid rgba(83,220,244,.52) !important;
+    border-radius:10px !important;
+    color:#9af0ff !important;
+    background:linear-gradient(110deg,rgba(15,112,157,.32),rgba(76,53,174,.24)) !important;
+    box-shadow:0 0 0 1px rgba(83,220,244,.07),0 5px 16px rgba(0,0,0,.12) !important;
+    font-size:13px !important;
+    font-weight:900 !important;
+    letter-spacing:.12em !important;
+    line-height:1.2 !important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-main-heading h3 {
+    margin:0 !important;
+    font-size:clamp(21px,5.7vw,27px) !important;
+    line-height:1.25 !important;
+  }
+  html body #glavni-sadrzaj #privatnost .ny-privacy-main-heading > span {
+    margin:0 !important;
+  }
+}
+
+/* Participant progress — complete visual override, preserving all form and result behavior. */
+html body #glavni-sadrzaj #provjera-statusa.participant-status-card {
+  position:relative !important;
+  isolation:isolate !important;
+  overflow:hidden !important;
+  box-sizing:border-box !important;
+  width:min(100% - 32px,1120px) !important;
+  margin:38px auto !important;
+  padding:clamp(24px,3.4vw,42px) !important;
+  border:1px solid rgba(72,213,245,.42) !important;
+  border-radius:24px !important;
+  color:#eaf7ff !important;
+  background:
+    radial-gradient(ellipse at 92% 0%,rgba(24,153,205,.18),transparent 42%),
+    radial-gradient(ellipse at 0% 100%,rgba(85,73,198,.13),transparent 42%),
+    linear-gradient(145deg,#081827 0%,#10283d 58%,#0b1c31 100%) !important;
+  box-shadow:0 14px 34px rgba(2,12,26,.17),inset 0 1px rgba(255,255,255,.07) !important;
+}
+html body #glavni-sadrzaj #provjera-statusa.participant-status-card::before,
+html body #glavni-sadrzaj #provjera-statusa.participant-status-card::after {
+  content:none !important;
+  display:none !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .registration-card-heading {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:100% !important;
+  max-width:760px !important;
+  margin:0 auto 28px !important;
+  text-align:center !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .registration-card-heading .section-kicker {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:fit-content !important;
+  margin:0 0 13px !important;
+  padding:7px 12px !important;
+  border:1px solid rgba(78,218,241,.38) !important;
+  border-radius:999px !important;
+  color:#8deaff !important;
+  background:rgba(27,147,182,.12) !important;
+  font-size:9px !important;
+  font-weight:900 !important;
+  letter-spacing:.16em !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .registration-card-heading h2 {
+  margin:0 0 12px !important;
+  color:#f4fbff !important;
+  font-family:"Sora","Inter",sans-serif !important;
+  font-size:clamp(29px,3.6vw,42px) !important;
+  font-weight:850 !important;
+  letter-spacing:-.045em !important;
+  line-height:1.12 !important;
+  text-shadow:none !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .registration-card-heading > p {
+  max-width:66ch !important;
+  margin:0 auto !important;
+  color:#b8ccdc !important;
+  font-size:14px !important;
+  line-height:1.75 !important;
+  background:transparent !important;
+  border:0 !important;
+  text-align:center !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-status-form {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:16px !important;
+  width:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-status-form .registration-field {
+  display:flex !important;
+  flex-direction:column !important;
+  gap:8px !important;
+  min-width:0 !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-status-form .registration-field > span {
+  color:#b9d3e3 !important;
+  font-size:10px !important;
+  font-weight:850 !important;
+  letter-spacing:.12em !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-status-form input:not([type="checkbox"]) {
+  box-sizing:border-box !important;
+  width:100% !important;
+  min-height:52px !important;
+  padding:13px 15px !important;
+  border:1px solid rgba(132,188,216,.3) !important;
+  border-radius:12px !important;
+  color:#f3faff !important;
+  caret-color:#8deaff !important;
+  background:#0b2033 !important;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.16) !important;
+  font:500 14px/1.4 Inter,system-ui,sans-serif !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-status-form input::placeholder {
+  color:#829bad !important;
+  opacity:1 !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-status-form input:focus {
+  outline:0 !important;
+  border-color:#61dff2 !important;
+  box-shadow:0 0 0 3px rgba(67,202,230,.13) !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-status-form .registration-check {
+  grid-column:1/-1 !important;
+  display:flex !important;
+  align-items:flex-start !important;
+  gap:10px !important;
+  margin:0 !important;
+  color:#b9cbd8 !important;
+  font-size:12px !important;
+  line-height:1.6 !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-status-form .registration-check input {
+  flex:0 0 17px !important;
+  width:17px !important;
+  height:17px !important;
+  margin:2px 0 0 !important;
+  accent-color:#55d6ed !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-status-form .registration-submit {
+  grid-column:1/-1 !important;
+  justify-self:center !important;
+  width:min(100%,340px) !important;
+  min-height:52px !important;
+  margin:4px auto 0 !important;
+  border:1px solid rgba(125,236,255,.6) !important;
+  border-radius:12px !important;
+  color:#062538 !important;
+  background:linear-gradient(105deg,#75e8f4,#8cb9ff) !important;
+  box-shadow:0 7px 18px rgba(40,177,215,.13) !important;
+  font-size:11px !important;
+  font-weight:950 !important;
+  letter-spacing:.13em !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .registration-form-status,
+html body #glavni-sadrzaj #provjera-statusa #participant-status-message {
+  box-sizing:border-box !important;
+  width:100% !important;
+  margin:18px 0 0 !important;
+  padding:11px 14px !important;
+  border:1px solid rgba(119,177,207,.2) !important;
+  border-radius:10px !important;
+  color:#b8ccda !important;
+  background:rgba(4,17,30,.34) !important;
+  font-size:12px !important;
+  line-height:1.6 !important;
+  text-align:center !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-status-result {
+  color:#eaf7ff !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-status-grid {
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:12px !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-status-metric,
+html body #glavni-sadrzaj #provjera-statusa .participant-progress,
+html body #glavni-sadrzaj #provjera-statusa .participant-activity-item,
+html body #glavni-sadrzaj #provjera-statusa .participant-appeal-form,
+html body #glavni-sadrzaj #provjera-statusa .participant-badge,
+html body #glavni-sadrzaj #provjera-statusa .participant-status-legend .status-legend-grid > article {
+  box-sizing:border-box !important;
+  min-width:0 !important;
+  padding:15px !important;
+  border:1px solid rgba(119,190,222,.22) !important;
+  border-radius:14px !important;
+  color:#e8f5fc !important;
+  background:linear-gradient(145deg,rgba(13,38,58,.94),rgba(10,29,47,.94)) !important;
+  box-shadow:0 5px 15px rgba(0,0,0,.09) !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-status-metric span {
+  color:#a9c4d6 !important;
+  font-size:10px !important;
+  letter-spacing:.07em !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-status-metric strong {
+  color:#8deaff !important;
+  font-size:clamp(19px,2.2vw,25px) !important;
+  overflow-wrap:anywhere !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-status-result :where(*) {
+  color:inherit;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-status-result h3,
+html body #glavni-sadrzaj #provjera-statusa .participant-status-result h4,
+html body #glavni-sadrzaj #provjera-statusa .participant-status-legend h3,
+html body #glavni-sadrzaj #provjera-statusa .participant-status-legend strong {
+  color:#f0f8ff !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-status-legend {
+  margin-top:28px !important;
+  padding:22px 0 0 !important;
+  border:0 !important;
+  border-top:1px solid rgba(111,191,222,.2) !important;
+  border-radius:0 !important;
+  color:#eaf7ff !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .status-legend-heading p,
+html body #glavni-sadrzaj #provjera-statusa .status-legend-grid article p,
+html body #glavni-sadrzaj #provjera-statusa .participant-activity-item p,
+html body #glavni-sadrzaj #provjera-statusa .participant-badge small,
+html body #glavni-sadrzaj #provjera-statusa .participant-badge em {
+  color:#b7cbd9 !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .status-legend-grid article {
+  text-align:center !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-activity-status {
+  display:inline-flex !important;
+  padding:4px 9px !important;
+  border-radius:999px !important;
+  color:#062638 !important;
+  background:#80ddec !important;
+  font-size:11px !important;
+  font-weight:850 !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-activity-status.is-approved {
+  color:#062b20 !important;
+  background:#78e0b1 !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-activity-status.is-rejected {
+  color:#fff !important;
+  background:#bc6e7a !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-activity-status.is-pending {
+  color:#30230b !important;
+  background:#e7c77c !important;
+}
+/* Remove decorative icons and pseudo-illustrations from this section only. */
+html body #glavni-sadrzaj #provjera-statusa svg,
+html body #glavni-sadrzaj #provjera-statusa .status-dot,
+html body #glavni-sadrzaj #provjera-statusa [class*="icon"],
+html body #glavni-sadrzaj #provjera-statusa [class*="Icon"] {
+  display:none !important;
+}
+html body #glavni-sadrzaj #provjera-statusa *::before,
+html body #glavni-sadrzaj #provjera-statusa *::after {
+  animation:none !important;
+  filter:none !important;
+}
+@media (max-width:760px) {
+  html body #glavni-sadrzaj #provjera-statusa.participant-status-card {
+    width:calc(100% - 24px) !important;
+    margin:28px auto !important;
+    padding:22px 16px !important;
+    border-radius:20px !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .registration-card-heading {
+    margin-bottom:22px !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .registration-card-heading h2 {
+    font-size:clamp(27px,7vw,34px) !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .registration-card-heading > p {
+    max-width:44ch !important;
+    font-size:13px !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .participant-status-form {
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:14px !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .participant-status-form .registration-check,
+  html body #glavni-sadrzaj #provjera-statusa .participant-status-form .registration-submit {
+    grid-column:1 !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .participant-status-form input:not([type="checkbox"]) {
+    min-height:50px !important;
+    font-size:16px !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .participant-status-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .participant-status-legend {
+    margin-top:24px !important;
+    padding-top:20px !important;
+  }
+}
+@media (max-width:420px) {
+  html body #glavni-sadrzaj #provjera-statusa .participant-status-grid {
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  html body #glavni-sadrzaj #provjera-statusa,
+  html body #glavni-sadrzaj #provjera-statusa * {
+    animation:none !important;
+    transition:none !important;
+    scroll-behavior:auto !important;
+  }
+}
+@media (hover:none) and (pointer:coarse) {
+  html body #glavni-sadrzaj #provjera-statusa,
+  html body #glavni-sadrzaj #provjera-statusa * {
+    animation:none !important;
+    transition:none !important;
+    filter:none !important;
+    backdrop-filter:none !important;
+    -webkit-backdrop-filter:none !important;
+  }
+}
