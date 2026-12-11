@@ -1456,6 +1456,12 @@ html[data-palette="dark"] #privatnost .privacy-contact-line a { border-color:#43
     background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(248,251,253,.78));
     box-shadow:0 12px 28px rgba(27,58,81,.05),inset 0 1px rgba(255,255,255,.95);
   }
+  html[data-theme="dark"] #privatnost .ny-privacy-highlight,
+  html[data-palette="dark"] #privatnost .ny-privacy-highlight {
+    border-color:#35536a;
+    background:linear-gradient(145deg,rgba(31,67,92,.96),rgba(22,51,73,.92));
+    box-shadow:0 12px 28px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.035);
+  }
   #privatnost .ny-privacy-layout {
     grid-template-columns:270px minmax(0,1fr);
     gap:30px;
