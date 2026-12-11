@@ -14,7 +14,7 @@ let leaderboardOffset = 0;
 let leaderboardHasMore = true;
 let leaderboardLoadingMore = false;
 let leaderboardRequestId = 0;
-const LEADERBOARD_PAGE_SIZE = 5;
+const LEADERBOARD_PAGE_SIZE = 10;
 let leaderboardExpandButton = null;
 
 const copy = {
@@ -86,7 +86,7 @@ function updateLeaderboardVisibility() {
   leaderboardExpandButton.disabled = leaderboardLoadingMore;
   leaderboardExpandButton.textContent = leaderboardLoadingMore
     ? (document.documentElement.lang === "en" ? "Loading…" : document.documentElement.lang === "de" ? "Wird geladen…" : "Učitavanje…")
-    : (document.documentElement.lang === "en" ? "Load 5 more" : document.documentElement.lang === "de" ? "Weitere 5 laden" : "Učitaj još 5");
+    : (document.documentElement.lang === "en" ? "Load 10 more" : document.documentElement.lang === "de" ? "Weitere 10 laden" : "Učitaj još 10");
   leaderboardExpandButton.setAttribute("aria-label", leaderboardExpandButton.textContent);
   leaderboardExpandButton.setAttribute("aria-busy", String(leaderboardLoadingMore));
 }
