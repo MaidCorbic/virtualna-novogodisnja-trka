@@ -2668,3 +2668,16 @@ html[data-palette="dark"] #privatnost .privacy-contact-line a { border-color:#43
     box-shadow:0 0 0 2px rgba(83,236,225,.34),0 0 16px rgba(83,236,225,.18) !important;
   }
 }
+
+/* Precisely align the six activity options without changing their dimensions. */
+#pocetak .ny-challenge-sports-list .ny-challenge-sport-chip {
+  display:grid !important;
+  grid-template-columns:21px minmax(0,1fr) !important;
+  align-items:center !important;
+  justify-content:stretch !important;
+}
+#pocetak .ny-challenge-sports-list .ny-challenge-sport-chip > span {
+  width:100% !important;
+  text-align:center !important;
+}
+
