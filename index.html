@@ -66,10 +66,7 @@
   <link rel="preload" as="style" href="./race-workflow.css?v=20261205-35" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./race-workflow.css?v=20261205-35"></noscript>
   <link rel="preload" as="style" href="./participant-sections.css?v=20261207-09" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="./participant-sections.css?v=20261207-09"></noscript>
-  <link rel="preload" as="style" href="./privacy-policy.css?v=20261211-01" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="./privacy-policy.css?v=20261208-01"></noscript>
-  <link rel="preload" as="style" href="./community-layout.css?v=20261208-01" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="./participant-sections.css?v=20261207-09"></noscript><link rel="preload" as="style" href="./community-layout.css?v=20261208-01" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./community-layout.css?v=20261208-01"></noscript>
   <link rel="preload" as="style" href="./support-dates.css?v=20261204-02" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./support-dates.css?v=20261204-02"></noscript>
@@ -236,6 +233,7 @@
 
   <link rel="stylesheet" href="./finisher-awards-layout.css?v=20261210-02">
   <link rel="stylesheet" href="./faq-event-redesign.css?v=20261210-02">
+  <link rel="stylesheet" href="./privacy-policy.css?v=20261211-02">
 
 </head>
 <body>
@@ -456,37 +454,57 @@
         </div>
         <div class="hero-challenge-carousel" id="hero-challenge-carousel" aria-label="Informacije o izazovu">
           <div class="hero-challenge-track" id="hero-challenge-track">
-            <aside class="hero-event-card challenge-glow-card" aria-label="Osnovne informacije o virtualnom sportskom izazovu">
-            <div class="challenge-card-head">
-            <span class="challenge-card-brand">VIRTUALNI SPORTSKI IZAZOV</span>
-            
-            </div>
-            <div class="challenge-main-period">
-            <p class="card-label challenge-period-label">GLAVNI PERIOD AKTIVNOSTI</p>
-            <div class="hero-dates challenge-dates"><span class="challenge-date">15.12.2026.</span><span class="challenge-date-separator" aria-hidden="true">do</span><span class="challenge-date">03.01.2027.</span></div>
-            </div>
-            <div class="challenge-distance-panel">
-            <div class="challenge-distance-copy" role="group" aria-label="Minimalna distanca: 4 kilometra">
-            <span>MINIMALNA DISTANCA</span>
-            <strong><span class="challenge-count" data-count-target="4" aria-hidden="true">0</span> <small aria-hidden="true">KM</small></strong>
-            </div>
-            </div>
-            <div class="challenge-late-period">
-            <span>PRODUŽENI PERIOD</span>
-            <strong>04.01. do 15.01.2027.</strong>
-            
-            </div>
-            <div class="challenge-card-facts" aria-label="Uslovi učešća">
-              <div class="challenge-fact challenge-fact-price">
-                <span class="challenge-fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.75v18.5M16.5 7.25c-.8-1.1-2.1-1.65-4.35-1.65-2.4 0-4.1 1.1-4.1 2.85 0 4.45 8.3 1.9 8.3 6.35 0 1.8-1.7 3.05-4.2 3.05-2.1 0-3.7-.65-4.75-1.9"/></svg></span>
-                <span class="challenge-fact-copy"><small>KOTIZACIJA</small><strong>Potpuno besplatno</strong></span>
-              </div>
-              <div class="challenge-fact challenge-fact-global">
-                <span class="challenge-fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9.25"/><path d="M2.9 12h18.2M12 2.75c2.25 2.4 3.35 5.5 3.35 9.25S14.25 18.85 12 21.25C9.75 18.85 8.65 15.75 8.65 12S9.75 5.15 12 2.75Z"/></svg></span>
-                <span class="challenge-fact-copy"><small>UČEŠĆE</small><strong>Bilo gdje u svijetu</strong></span>
-              </div>
-            </div>
-            </aside>
+            <aside class="hero-event-card ny-challenge-card" aria-label="Virtualni novogodišnji sportski izazov">
+  <div class="ny-challenge-top">
+    <div class="ny-challenge-brand"><span class="ny-challenge-live" aria-hidden="true"></span><span>VIRTUALNI NOVOGODIŠNJI IZAZOV</span></div>
+    <div class="ny-challenge-edition">SEZONA <strong>26<span>/</span>27</strong></div>
+  </div>
+  <div class="ny-challenge-intro">
+    <span class="ny-challenge-kicker">JEDAN CILJ. TVOJ TEMPO.</span>
+    <h2>Nova godina.<br><em>Novi kilometri.</em></h2>
+    <p>Pokreni se na svoj način i pridruži se ljudima širom svijeta.</p>
+  </div>
+  <div class="ny-challenge-goal">
+    <div class="ny-challenge-goal-copy">
+      <span>MINIMALNA DISTANCA</span>
+      <strong><span class="challenge-count" data-count-target="4" aria-hidden="true">0</span><small>KM</small></strong>
+      <em>Za digitalno priznanje</em>
+    </div>
+    <div class="ny-challenge-route-art" aria-hidden="true">
+      <svg viewBox="0 0 132 112" fill="none">
+        <path d="M8 86c18-2 20-46 40-46s17 35 35 35 18-43 41-43" stroke="url(#nyRouteGradient)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 6"/>
+        <circle cx="8" cy="86" r="5" fill="#e8c98b"/><circle cx="83" cy="75" r="4" fill="#80c4d9"/><circle cx="124" cy="32" r="6" fill="#e8c98b"/>
+        <path d="M104 13 124 32 104 51" stroke="#e8c98b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs><linearGradient id="nyRouteGradient" x1="8" y1="86" x2="124" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#e8c98b"/><stop offset=".52" stop-color="#78bdd3"/><stop offset="1" stop-color="#e8c98b"/></linearGradient></defs>
+      </svg>
+      <span>SVAKI KORAK SE RAČUNA</span>
+    </div>
+  </div>
+  <div class="ny-challenge-periods">
+    <div class="ny-challenge-period ny-challenge-period-main">
+      <span>GLAVNI PERIOD</span>
+      <strong>15.12.2026. <i>→</i> 03.01.2027.</strong>
+    </div>
+    <div class="ny-challenge-period ny-challenge-period-extra">
+      <span>PRODUŽENI PERIOD</span>
+      <strong>04.01. <i>→</i> 15.01.2027.</strong>
+    </div>
+  </div>
+  <div class="ny-challenge-benefits" aria-label="Uslovi učešća">
+    <div class="ny-challenge-benefit">
+      <span class="ny-challenge-benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.75v18.5M16.5 7.25c-.8-1.1-2.1-1.65-4.35-1.65-2.4 0-4.1 1.1-4.1 2.85 0 4.45 8.3 1.9 8.3 6.35 0 1.8-1.7 3.05-4.2 3.05-2.1 0-3.7-.65-4.75-1.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+      <span><small>KOTIZACIJA</small><strong>Potpuno besplatno</strong></span>
+    </div>
+    <div class="ny-challenge-benefit">
+      <span class="ny-challenge-benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.25" stroke="currentColor" stroke-width="1.7"/><path d="M2.9 12h18.2M12 2.75c2.25 2.4 3.35 5.5 3.35 9.25S14.25 18.85 12 21.25C9.75 18.85 8.65 15.75 8.65 12S9.75 5.15 12 2.75Z" stroke="currentColor" stroke-width="1.5"/></svg></span>
+      <span><small>UČEŠĆE</small><strong>Bilo gdje u svijetu</strong></span>
+    </div>
+  </div>
+  <div class="ny-challenge-footer">
+    <span><i aria-hidden="true"></i> PRIJAVE SU OTVORENE</span>
+    <a href="#ucesce">KAKO UČESTVOVATI <b aria-hidden="true">↗</b></a>
+  </div>
+</aside>
             
           </div>
           
@@ -1728,70 +1746,126 @@
 
 <section class="contact-section section wrap" id="kontakt"><div class="contact-copy"><div class="section-kicker">OSTANIMO POVEZANI</div><h2>Imamo li nešto <em>za dogovoriti?</em></h2><p><strong>Pošalji pitanje, prijedlog ili poruku organizatoru. Poruka stiže direktno u zaštićeni administratorski sandučić. Odgovor šaljemo na e-mail adresu koju ostaviš u obrascu.</strong></p></div><div class="contact-form-card"><div class="contact-form-top">POŠALJI PORUKU <span>✳</span></div><form id="contact-form" data-endpoint="/functions/v1/submit-contact-message" method="POST"><input type="hidden" name="category" value="general"><input type="text" name="_honey" tabindex="-1" autocomplete="off" class="contact-honey" aria-hidden="true"><div class="contact-fields-row"><label class="contact-field"><span>IME I PREZIME</span><input name="name" type="text" autocomplete="name" placeholder="Kako se zoveš?" minlength="2" maxlength="90" required></label><label class="contact-field"><span>E-MAIL ADRESA</span><input name="email" type="email" autocomplete="email" placeholder="ime@email.com" maxlength="160" required></label></div><label class="contact-field"><span>TEMA PORUKE</span><input name="subject" type="text" placeholder="O čemu želiš razgovarati?" minlength="3" maxlength="120" required></label><label class="contact-field"><span>PORUKA</span><textarea name="message" rows="5" minlength="10" maxlength="4000" placeholder="Napiši svoju poruku..." required></textarea></label><label class="contact-consent"><input type="checkbox" name="privacy_consent" value="Da" required><span>Pročitao/la sam <a href="#privatnost">politiku privatnosti</a> i saglasan/na sam da se podaci koriste radi odgovora na moj upit.</span></label><button class="contact-submit" type="submit" aria-label="Pošalji poruku organizatoru">POŠALJI PORUKU <b>↗</b></button><p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite"></p></form></div></section>
     
-<section class="privacy-section section" id="privatnost">
-      <div class="wrap privacy-inner">
-        <div class="section-heading">
-          <div class="section-kicker">ZAŠTITA PODATAKA</div>
-          <h2>Politika privatnosti</h2>
-          <p>Transparentno objašnjenje podataka koji su potrebni za organizaciju virtualne trke.</p>
+<section class="privacy-section section" id="privatnost" aria-labelledby="privacy-main-title">
+  <div class="ny-privacy-shell wrap">
+    <header class="ny-privacy-hero">
+      <div class="ny-privacy-hero-copy">
+        <div class="ny-privacy-eyebrow"><span class="ny-privacy-eyebrow-mark" aria-hidden="true"></span> ZAŠTITA LIČNIH PODATAKA <span class="ny-privacy-eyebrow-divider">/</span> VIRTUALNA TRKA 2026/27</div>
+        <h2 id="privacy-main-title">Tvoji podaci.<br><em>Tvoja kontrola.</em></h2>
+        <p>Jasno objašnjavamo koje podatke koristimo, zašto su nam potrebni, ko im može pristupiti i koliko ih čuvamo. Bez skrivenih pravila i nejasnih formulacija.</p>
+        <div class="ny-privacy-hero-points" aria-label="Osnovna načela privatnosti">
+          <span><b aria-hidden="true">✓</b> Samo za potrebe događaja</span>
+          <span><b aria-hidden="true">✓</b> Privatni dokazi aktivnosti</span>
         </div>
-        <div class="privacy-overview" aria-label="Osnovne informacije o privatnosti">
-          <article class="privacy-overview-card">
-            <span class="privacy-overview-number">01</span>
-            <div><h3>Jasna odgovornost</h3><p>Organizator i ovlaštena administracija obrađuju podatke povezane s događajem.</p></div>
-          </article>
-          <article class="privacy-overview-card">
-            <span class="privacy-overview-number">02</span>
-            <div><h3>Ograničena namjena</h3><p>Podaci se koriste za prijavu, provjeru aktivnosti, komunikaciju i izdavanje priznanja.</p></div>
-          </article>
-          <article class="privacy-overview-card">
-            <span class="privacy-overview-number">03</span>
-            <div><h3>Definisani rokovi</h3><p>Rokovi čuvanja zavise od vrste podataka i potrebe da se završe obaveze događaja.</p></div>
-          </article>
+      </div>
+      <div class="ny-privacy-hero-visual" aria-hidden="true">
+        <div class="ny-privacy-orbit ny-privacy-orbit-one"></div>
+        <div class="ny-privacy-orbit ny-privacy-orbit-two"></div>
+        <div class="ny-privacy-shield">
+          <svg viewBox="0 0 120 120" fill="none">
+            <path d="M60 12 96 26v29c0 25-14 42-36 54C38 97 24 80 24 55V26L60 12Z" stroke="currentColor" stroke-width="2.3"/>
+            <path d="m43 59 11 11 24-25" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M60 24v-2" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span class="ny-privacy-shield-glow"></span>
+        </div>
+        <div class="ny-privacy-visual-caption">
+          <span class="ny-privacy-visual-caption-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 14v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <span><small>NAŠE NAČELO</small><strong>Privatnost po dizajnu</strong><em>Pristup samo kada je potreban.</em></span>
+        </div>
+        <span class="ny-privacy-visual-star ny-privacy-star-one"></span>
+        <span class="ny-privacy-visual-star ny-privacy-star-two"></span>
+        <span class="ny-privacy-visual-star ny-privacy-star-three"></span>
+      </div>
+    </header>
+
+    <div class="ny-privacy-highlights" aria-label="Ključne informacije o privatnosti">
+      <article class="ny-privacy-highlight">
+        <span class="ny-privacy-highlight-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.5 12 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="ny-privacy-highlight-copy"><small>SVRHA</small><strong>Samo za događaj</strong><em>Prijave, rezultati, komunikacija i priznanja.</em></span>
+      </article>
+      <article class="ny-privacy-highlight">
+        <span class="ny-privacy-highlight-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <span class="ny-privacy-highlight-copy"><small>PRIVATNOST</small><strong>Dokazi nisu javni</strong><em>Fotografije i prilozi dostupni su samo ovlaštenima.</em></span>
+      </article>
+      <article class="ny-privacy-highlight">
+        <span class="ny-privacy-highlight-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="ny-privacy-highlight-copy"><small>ČUVANJE PODATAKA</small><strong>Određeni rokovi</strong><em>Prijave 12 mjeseci; dokazi 90 dana nakon objave konačnih rezultata.</em></span>
+      </article>
+    </div>
+
+    <div class="ny-privacy-layout">
+      <aside class="ny-privacy-aside" aria-label="Sadržaj politike privatnosti">
+        <div class="ny-privacy-aside-card">
+          <div class="ny-privacy-aside-heading"><small>BRZA NAVIGACIJA</small><strong>Pronađi odgovor</strong><span>10 tema · jasno i pregledno</span></div>
+          <nav class="ny-privacy-nav">
+            <a href="#privacy-topic-01"><span>01</span> Odgovornost za podatke</a>
+            <a href="#privacy-topic-02"><span>02</span> Koje podatke prikupljamo</a>
+            <a href="#privacy-topic-03"><span>03</span> Zašto ih obrađujemo</a>
+            <a href="#privacy-topic-04"><span>04</span> Pristup i pružaoci usluga</a>
+            <a href="#privacy-topic-05"><span>05</span> Rokovi čuvanja</a>
+            <a href="#privacy-topic-06"><span>06</span> Tvoja prava</a>
+            <a href="#privacy-topic-07"><span>07</span> Pravni osnov i dob</a>
+            <a href="#privacy-topic-08"><span>08</span> Kolačići i uređaj</a>
+            <a href="#privacy-topic-09"><span>09</span> Volonteri i ambasadori</a>
+            <a href="#privacy-topic-10"><span>10</span> Zaštita pristupa</a>
+          </nav>
+          <div class="ny-privacy-aside-note">
+            <span class="ny-privacy-aside-note-icon" aria-hidden="true">!</span>
+            <p><strong>Važno:</strong> Privatni pristupni token nikada ne dijeli s drugima i ne objavljuj ga.</p>
+          </div>
+          <a class="ny-privacy-aside-mail" href="mailto:detrix233@gmail.com"><span>Kontakt za privatnost</span><b>detrix233@gmail.com <i aria-hidden="true">↗</i></b></a>
+        </div>
+      </aside>
+
+      <div class="ny-privacy-main">
+        <div class="ny-privacy-main-heading">
+          <div><small>DETALJNA POLITIKA</small><h3>Kako postupamo s podacima</h3></div>
+          <span>10 OBLASTI</span>
         </div>
         <div class="privacy-grid">
-          <details class="privacy-card">
+          <details class="privacy-card" id="privacy-topic-01">
             <summary><span>01</span><h3>Ko je odgovoran za podatke?</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
             <div class="privacy-card-content"><p>Organizator događaja je Maid Čorbić i odgovoran je za organizaciju prijava, komunikaciju, pregled aktivnosti i izdavanje digitalnih priznanja. Za pitanja o obradi podataka ili ostvarivanje prava možeš se obratiti na <a href="mailto:detrix233@gmail.com">detrix233@gmail.com</a>. Podaci se koriste samo u svrhe povezane s događajem i u obimu koji je potreban da se prijava evidentira, rezultat provjeri i učesnik obavijesti o važnim koracima.</p></div>
           </details>
-          <details class="privacy-card">
+          <details class="privacy-card" id="privacy-topic-02">
             <summary><span>02</span><h3>Koji podaci se mogu prikupljati?</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
             <div class="privacy-card-content"><p>Podaci mogu uključivati ime i prezime, e-mail adresu, mjesto ili državu, broj navršenih godina, potvrdu punoljetnosti, status prijave i jedinstveni učesnički kod. Dobrovoljno se može navesti sportski klub; opcionalni podatak o spolu koristi se samo za internu administraciju i ne prikazuje se javno. Za evidentiranje rezultata obrađuju se vrsta aktivnosti, datum, udaljenost, napomena učesnika i dokaz aktivnosti. Screenshot ili fotografija uz aktivnost ili prijavu problema ostaju dobrovoljni prilozi; prihvataju se JPG, PNG ili WEBP do 6 MB i pohranjuju se privatno. Prijave su namijenjene punoljetnim osobama, pa se podaci maloljetnika i roditelja/staratelja ne prikupljaju.</p></div>
           </details>
-          <details class="privacy-card">
+          <details class="privacy-card" id="privacy-topic-03">
             <summary><span>03</span><h3>U koje svrhe se podaci obrađuju?</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
             <div class="privacy-card-content"><p>Podaci se koriste za konkretne korake organizacije događaja: zaprimanje prijave, dodjelu učesničkog koda i privatnog tokena, slanje obavještenja i vođenje statusa prijave. Podaci o aktivnostima služe za provjeru datuma, vrste i udaljenosti, obračun odobrenih kilometara i utvrđivanje da li je ostvaren minimum od 4 km. Organizator ručno pregleda dostavljene dokaze i može zatražiti pojašnjenje kada podaci nisu čitljivi ili potpuni. Kontaktni podaci koriste se za odgovore na pitanja i rješavanje problema s prijavom ili slanjem rezultata. Motivaciona poruka dobrodošlice služi kao prateća komunikacija, a ne kao kriterij za procjenu učesnika. Podaci se ne prodaju, ne koriste za oglašavanje trećih lica i ne obrađuju za nepovezane marketinške poruke.</p></div>
           </details>
-          <details class="privacy-card">
+          <details class="privacy-card" id="privacy-topic-04">
             <summary><span>04</span><h3>Ko može pristupiti podacima?</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
             <div class="privacy-card-content"><p>Pristup podacima imaju organizator i ovlašteni administratori kroz zaštićeni administrativni panel. Za registracije, pregled napretka, evidenciju rezultata, privatnu pohranu dokaza i zaprimanje poruka koristi se Supabase; projekat je smješten u regiji eu-west-1 (Irska). Kontakt-poruke i prijave problema nalaze se u zasebnoj privatnoj evidenciji. Prilozi uz aktivnosti i prijave problema nisu javni; administrator ih otvara putem privremenog linka koji vrijedi pet minuta. Ne dijele se pristupni tokeni učesnika. Stranica dodatno koristi Google Fonts za fontove, Open-Meteo za vremenske podatke te slike s Wikimedia Commons i tztz.ba. Ti pružaoci mogu primiti tehničke podatke zahtjeva, kao što su IP adresa i podaci o pregledniku ili uređaju. Podaci koje uneseš u obrazac šalju se odgovarajućem pružaocu samo radi funkcije koju si pokrenuo/la. Za transakcijske obavijesti o prijavi i aktivnostima, e-mail adresa, ime primaoca i sadržaj obavijesti obrađuju se putem Resend servisa za dostavu e-maila. U javnom prikazu nalaze se ograničeni podaci odobrenih učesnika; puno ime i prezime prikazuje se samo uz posebnu dobrovoljnu saglasnost, a bez nje se koriste inicijali. E-mail adresa, mjesto, privatni tokeni i dokazi aktivnosti ne objavljuju se javno.</p></div>
           </details>
-          <details class="privacy-card">
+          <details class="privacy-card" id="privacy-topic-05">
             <summary><span>05</span><h3>Koliko dugo se čuvaju?</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
             <div class="privacy-card-content"><p>Takmičenje se završava 15.01.2027. u 23:59 po vremenu u Bosni i Hercegovini. Prijavni podaci čuvaju se 12 mjeseci nakon završetka događaja. Dokazi aktivnosti i dobrovoljne fotografije uz aktivnost čuvaju se 90 dana nakon stvarne objave konačnih rezultata. Kontakt-poruke i prijave problema čuvaju se 12 mjeseci od posljednje komunikacije ili zatvaranja zahtjeva; priložene slike uklanjaju se zajedno s prijavom ili po isteku tog roka. Rokovi su namijenjeni da se podaci ne čuvaju duže nego što je potrebno za provjeru rezultata, odgovor na zahtjeve i završetak organizacijskih obaveza. Nakon isteka roka podaci se brišu ili anonimiziraju, osim kada je duže čuvanje potrebno zbog zakonske obaveze ili pravnih zahtjeva. Zahtjev za brisanje možeš poslati organizatoru, uz poštovanje eventualnih zakonskih obaveza i izuzetaka.</p></div>
           </details>
-          <details class="privacy-card">
+          <details class="privacy-card" id="privacy-topic-06">
             <summary><span>06</span><h3>Tvoja prava i pitanja</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
             <div class="privacy-card-content"><p>Možeš zatražiti informaciju o tome da li se tvoji podaci obrađuju, pristup podacima, ispravku netačnih ili nepotpunih podataka, brisanje ili ograničenje obrade, kao i ostvariti pravo na prenosivost ili prigovor kada su za to ispunjeni zakonski uslovi. U zahtjevu navedi dovoljno podataka da organizator može pronaći konkretnu prijavu, ali nemoj slati svoj privatni pristupni token.</p><p>Možeš se obratiti i <a href="https://azlp.ba/" target="_blank" rel="noopener">Agenciji za zaštitu ličnih podataka u BiH</a> ili nadležnom sudu. Za pitanja i ostvarivanje prava obrati se organizatoru na <a href="mailto:detrix233@gmail.com">detrix233@gmail.com</a>.</p></div>
           </details>
-          <details class="privacy-card">
+          <details class="privacy-card" id="privacy-topic-07">
             <summary><span>07</span><h3>Pravni osnov i maloljetnici</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
             <div class="privacy-card-content"><p>Pravni osnov obrade treba posmatrati zasebno prema svrsi i vrsti podataka; sama potvrda pravila ne predstavlja univerzalnu saglasnost za svaku moguću obradu. Posebna saglasnost traži se za dobrovoljnu javnu objavu punog imena, fotografije ili lične priče i nije uslov za učešće. Učešće je trenutno ograničeno na punoljetne osobe jer sistem ne provodi nezavisnu provjeru identiteta i saglasnosti roditelja ili staratelja. Prijave osoba mlađih od 18 godina neće biti prihvaćene samo na osnovu checkbox potvrde.</p></div>
           </details>
-          <details class="privacy-card">
+          <details class="privacy-card" id="privacy-topic-08">
             <summary><span>08</span><h3>Kolačići i lokalna pohrana</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
             <div class="privacy-card-content"><p>Stranica ne koristi kolačiće za oglašavanje niti alate za praćenje ponašanja posjetilaca. Preglednik može lokalno sačuvati izabrane tehničke postavke prikaza, kao što su jezik, uključen ili isključen snijeg i noćni efekat aurore sa zvijezdama. Te postavke služe samo da se zapamti tvoj izbor na ovom uređaju. Ako učesnik izričito uključi opciju „Zapamti pristup“, kod i privatni token mogu se čuvati u sessionStorage-u samo tokom sesije trenutne kartice i uklanjaju se zatvaranjem kartice ili isključivanjem opcije. Ovu opciju koristi samo na privatnom uređaju. Vanjski resursi, poput fontova, vremenskih podataka i fotografija, učitavaju se kada su potrebni za prikaz stranice. Brisanjem podataka web-stranice u pregledniku možeš ukloniti lokalne postavke; prijava i osnovne funkcije stranice ostaju dostupne.</p></div>
           </details>
-          <details class="privacy-card">
+          <details class="privacy-card" id="privacy-topic-09">
             <summary><span>09</span><h3>Volonterski i ambasadorski program</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
             <div class="privacy-card-content"><p>Podaci iz prijave za volonterski i ambasadorski program koriste se samo za procjenu prijave i kontaktiranje kandidata. Pristup imaju organizator i ovlaštena administracija; prijave se ne objavljuju javno. Podaci se čuvaju samo koliko je potrebno za obradu i organizaciju programa, a zatim se brišu ili anonimiziraju u skladu s pravilima čuvanja podataka.</p></div>
           </details>
-          <details class="privacy-card">
+          <details class="privacy-card" id="privacy-topic-10">
             <summary><span>10</span><h3>Zaštita pristupnih podataka</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
             <div class="privacy-card-content"><p>Pristupni token je privatan — ne dijeli ga i ne objavljuj. Javno se prikazuju samo podaci predviđeni pravilima događaja i datom saglasnošću; kontaktni podaci i dokazi aktivnosti ostaju privatni.</p></div>
           </details>
         </div>
-        <details class="privacy-note-details">
+        <div class="ny-privacy-summary-wrap"><details class="privacy-note-details">
           <summary>
             <span class="privacy-note-tag">SAŽETAK PRIVATNOSTI</span>
             <span class="privacy-note-title">Kako koristimo podatke?</span>
@@ -1802,13 +1876,15 @@
             <p>Fotografije i dokazi aktivnosti ostaju privatni. U javnom prikazu su odobreni kilometri i aktivnosti; puno ime i naziv kluba prikazuju se samo uz posebnu dobrovoljnu saglasnost. Bez nje se koristi učesnička oznaka. E-mail, mjesto i pristupni token nisu javni, a podatak o spolu koristi se samo interno.</p>
             <p class="privacy-note-disclaimer">Ovaj informativni prikaz ne predstavlja pravno mišljenje niti zamjenjuje nezavisnu stručnu provjeru usklađenosti s važećim propisima; u slučaju potrebe, mjerodavne su potpune informacije o obradi i važeći propisi.</p>
           </div>
-        </details>
-        <div class="privacy-contact-line">
+        </details></div>
+        <div class="ny-privacy-contact"><div class="privacy-contact-line">
           <p><strong>Imaš pitanje o obradi ličnih podataka?</strong> Za pojašnjenje ili ostvarivanje svojih prava obrati se direktno organizatoru.</p>
           <a href="mailto:detrix233@gmail.com">detrix233@gmail.com</a>
-        </div>
+        </div></div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
   </main>
 
   
