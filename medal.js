@@ -3,7 +3,26 @@ const form = document.querySelector("#medal-form");
 const statusNode = document.querySelector("#medal-status");
 const result = document.querySelector("#medal-result");
 const button = document.querySelector("#verify-button");
+const tokenInput = form?.elements.namedItem("token");
+const tokenVisibilityToggle = document.querySelector("#toggle-token-visibility");
+const verificationShortcut = document.querySelector("#medal-verification-shortcut");
 let medalData = null;
+
+function setStatus(message, state = "info") {
+  if (!statusNode) return;
+  statusNode.textContent = message || "";
+  statusNode.dataset.state = message ? state : "";
+}
+
+if (tokenVisibilityToggle && tokenInput) {
+  tokenVisibilityToggle.addEventListener("click", () => {
+    const reveal = tokenInput.type === "password";
+    tokenInput.type = reveal ? "text" : "password";
+    tokenVisibilityToggle.textContent = reveal ? "Sakrij" : "Prikaži";
+    tokenVisibilityToggle.setAttribute("aria-pressed", String(reveal));
+    tokenVisibilityToggle.setAttribute("aria-label", reveal ? "Sakrij pristupni token" : "Prikaži pristupni token");
+  });
+}
 const presetCode = new URLSearchParams(location.search).get("code");
 if (presetCode && form?.elements.namedItem("code")) form.elements.namedItem("code").value = presetCode.toUpperCase();
 
@@ -34,6 +53,9 @@ function makeQrDataUrl(value) {
     }
     const image = container.querySelector("img");
     return image && image.src.startsWith("data:image/") ? image.src : null;
+  } catch (error) {
+    console.warn("QR code could not be generated; the public verification link remains available.", error);
+    return null;
   } finally {
     container.remove();
   }
@@ -62,7 +84,9 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!form.reportValidity()) return;
   result.hidden = true;
-  statusNode.textContent = "Provjera podataka…";
+  medalData = null;
+  if (verificationShortcut) verificationShortcut.hidden = true;
+  setStatus("Provjera podataka…", "info");
   button.disabled = true;
   const data = new FormData(form);
   const code = String(data.get("code") || "").trim().toUpperCase();
@@ -97,19 +121,20 @@ form.addEventListener("submit", async (event) => {
     const qrBlock = document.querySelector("#medal-qr-block");
     const qrImage = document.querySelector("#medal-qr");
     const verificationLink = document.querySelector("#medal-verification-link");
+    if (verificationLink) verificationLink.href = verifyUrl.toString();
+    if (verificationShortcut) verificationShortcut.hidden = false;
     if (qrDataUrl) {
       qrImage.src = qrDataUrl;
-      verificationLink.href = verifyUrl.toString();
       qrBlock.hidden = false;
     } else {
       qrBlock.hidden = true;
     }
     result.hidden = false;
-    statusNode.textContent = qrDataUrl
-      ? "Cilj je odobren. Finisher kartica, diploma i QR provjera su spremni."
-      : "Cilj je odobren. Kartica je spremna; QR servis trenutno nije dostupan. Koristi javni link: " + verifyUrl.toString();
+    setStatus(qrDataUrl
+      ? "Cilj je odobren. Diploma, finisher kartica i QR provjera su spremni."
+      : "Cilj je odobren. Kartica je spremna, a QR servis trenutno nije dostupan. Koristi link za javnu provjeru ispod diplome.", "success");
   } catch (error) {
-    statusNode.textContent = error?.message || "Provjera trenutno nije uspjela.";
+    setStatus(error?.message || "Provjera trenutno nije uspjela.", "error");
   } finally {
     button.disabled = false;
   }
@@ -147,10 +172,14 @@ document.querySelector("#share-medal").addEventListener("click", async () => {
     } else if (navigator.share) {
       await navigator.share({ title: "Virtualna novogodišnja trka u Tuzli", text: "Javna provjera moje finisher kartice: " + medalData.verifyUrl, url: medalData.verifyUrl });
     } else {
-      await navigator.clipboard.writeText(medalData.verifyUrl);
-      statusNode.textContent = "Link za javnu provjeru je kopiran. SVG karticu preuzmi putem dijeljenja.";
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(medalData.verifyUrl);
+        setStatus("Link za javnu provjeru je kopiran.", "success");
+      } else {
+        setStatus("Dijeljenje nije podržano u ovom pregledniku. Kopiraj link za javnu provjeru ispod diplome.", "info");
+      }
     }
   } catch (error) {
-    if (error?.name !== "AbortError") statusNode.textContent = "Dijeljenje nije uspjelo. Preuzmi diplomu i podijeli link za provjeru.";
+    if (error?.name !== "AbortError") setStatus("Dijeljenje nije uspjelo. Preuzmi karticu i podijeli link za javnu provjeru.", "error");
   }
 });
