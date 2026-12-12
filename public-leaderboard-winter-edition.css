@@ -261,3 +261,194 @@ html[data-palette="light"] #poredak .leaderboard-podium-heading h4,html[data-the
 html[data-palette="light"] #poredak .leaderboard-podium-heading p,html[data-theme="light"] #poredak .leaderboard-podium-heading p,html[data-palette="light"] #poredak .leaderboard-podium-place,html[data-theme="light"] #poredak .leaderboard-podium-place,html[data-palette="light"] #poredak .leaderboard-podium-unit,html[data-theme="light"] #poredak .leaderboard-podium-unit,html[data-palette="light"] #poredak .leaderboard-podium-club,html[data-theme="light"] #poredak .leaderboard-podium-club { color:#65798d; }
 html[data-palette="light"] #poredak .leaderboard-podium-card,html[data-theme="light"] #poredak .leaderboard-podium-card { background:rgba(255,255,255,.72); }
 html[data-palette="light"] #poredak .leaderboard-podium-card--1,html[data-theme="light"] #poredak .leaderboard-podium-card--1 { background:linear-gradient(160deg,rgba(224,190,132,.26),rgba(255,255,255,.82)); }
+
+/* Winter Edition refinement: clearer identity and a more deliberate section hierarchy. */
+#poredak.public-leaderboard {
+  padding: clamp(22px, 3.2vw, 42px) !important;
+  border-radius: 26px !important;
+  background:
+    radial-gradient(ellipse at 88% 0%, rgba(111, 190, 222, .19), transparent 31%),
+    radial-gradient(ellipse at 5% 85%, rgba(103, 153, 196, .18), transparent 36%),
+    linear-gradient(142deg, rgba(10, 27, 49, .99), rgba(19, 43, 68, .98) 58%, rgba(26, 49, 70, .98)) !important;
+}
+#poredak > .leaderboard-heading {
+  align-items: end;
+  gap: clamp(20px, 3vw, 38px);
+  padding: 2px 0 24px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(177, 211, 231, .20);
+}
+#poredak .leaderboard-heading .section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #b8ddec !important;
+  font-family: inherit;
+  font-weight: 800;
+  letter-spacing: .19em;
+  text-shadow: 0 1px 16px rgba(125, 195, 225, .20);
+}
+#poredak .leaderboard-heading .section-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #78bddb, rgba(120, 189, 219, .18));
+}
+#poredak .leaderboard-heading .section-kicker::after {
+  content: "WINTER EDITION";
+  color: #9bd5ed;
+  font: inherit;
+  font-size: .92em;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  text-shadow: 0 0 18px rgba(105, 190, 226, .24);
+}
+#poredak .leaderboard-heading h3 {
+  margin-top: 13px;
+  color: #f5f9fc;
+  font-family: Sora, Inter, sans-serif;
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: 1.12;
+  text-shadow: 0 3px 24px rgba(130, 190, 220, .18);
+}
+#poredak .leaderboard-heading h3::after {
+  content: "";
+  display: block;
+  width: 58px;
+  height: 3px;
+  margin-top: 14px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #8bcde5, rgba(139, 205, 229, .08));
+}
+#poredak .leaderboard-heading p {
+  max-width: 680px;
+  margin-top: 13px;
+  color: rgba(224, 236, 245, .82);
+  line-height: 1.72;
+}
+#poredak .leaderboard-controls {
+  padding: 15px;
+  border: 1px solid rgba(190, 216, 233, .17);
+  border-radius: 17px;
+  background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+}
+#poredak .leaderboard-sort-label {
+  color: rgba(218, 233, 244, .72);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+#poredak .leaderboard-sort-option.is-active {
+  background: linear-gradient(135deg, rgba(115, 190, 222, .28), rgba(115, 190, 222, .12));
+  color: #c7edfb;
+  box-shadow: inset 0 0 0 1px rgba(137, 208, 235, .32);
+}
+#poredak .leaderboard-state {
+  border-color: rgba(139, 199, 224, .42);
+  background: rgba(111, 183, 214, .10);
+  color: #b8e2f2;
+}
+#poredak > .leaderboard-status {
+  margin: 0 0 12px;
+  color: rgba(215, 231, 242, .76);
+}
+#poredak .leaderboard-table-wrap {
+  border: 1px solid rgba(174, 207, 228, .23);
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(4, 18, 33, .28);
+  box-shadow: 0 12px 32px rgba(3, 14, 27, .13), inset 0 1px 0 rgba(255,255,255,.045);
+}
+#poredak .leaderboard-table thead th {
+  background: linear-gradient(180deg, rgba(117, 177, 207, .18), rgba(117, 177, 207, .09));
+  color: #c5e5f2;
+  letter-spacing: .045em;
+}
+#poredak .public-club-ranking {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(177, 211, 231, .20);
+}
+#poredak .public-club-ranking-heading .section-kicker {
+  color: #a9d7e9 !important;
+}
+#poredak .public-club-ranking-heading h4 {
+  color: #f1f7fb;
+  letter-spacing: .035em;
+}
+#poredak .public-club-ranking-list > li {
+  border-color: rgba(177, 211, 231, .17);
+}
+@media (max-width: 760px) {
+  #poredak.public-leaderboard {
+    padding: 22px 16px !important;
+    border-radius: 21px !important;
+  }
+  #poredak > .leaderboard-heading {
+    align-items: stretch;
+    gap: 18px;
+    padding-bottom: 19px;
+  }
+  #poredak .leaderboard-heading .section-kicker {
+    gap: 7px;
+    letter-spacing: .12em;
+  }
+  #poredak .leaderboard-heading .section-kicker::after {
+    font-size: .88em;
+    letter-spacing: .12em;
+  }
+  #poredak .leaderboard-heading h3 {
+    font-size: clamp(24px, 7vw, 30px);
+  }
+  #poredak .leaderboard-controls {
+    padding: 12px;
+  }
+}
+@media (max-width: 380px) {
+  #poredak .leaderboard-heading .section-kicker {
+    font-size: 10px;
+    letter-spacing: .08em;
+  }
+  #poredak .leaderboard-heading .section-kicker::after {
+    font-size: .84em;
+    letter-spacing: .08em;
+  }
+}
+
+/* Light palette: preserve the same icy-blue identity without dark surfaces. */
+html[data-palette="light"] #poredak .leaderboard-heading .section-kicker,
+html[data-theme="light"] #poredak .leaderboard-heading .section-kicker {
+  color: #557f99 !important;
+}
+html[data-palette="light"] #poredak .leaderboard-heading .section-kicker::after,
+html[data-theme="light"] #poredak .leaderboard-heading .section-kicker::after {
+  color: #347fa5;
+  text-shadow: none;
+}
+html[data-palette="light"] #poredak .leaderboard-heading h3,
+html[data-theme="light"] #poredak .leaderboard-heading h3,
+html[data-palette="light"] #poredak .public-club-ranking-heading h4,
+html[data-theme="light"] #poredak .public-club-ranking-heading h4 {
+  color: #18344f;
+}
+html[data-palette="light"] #poredak .leaderboard-controls,
+html[data-theme="light"] #poredak .leaderboard-controls {
+  border-color: rgba(135, 169, 194, .28);
+  background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(231,241,248,.72));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95);
+}
+html[data-palette="light"] #poredak .leaderboard-sort-label,
+html[data-theme="light"] #poredak .leaderboard-sort-label {
+  color: #60798d;
+}
+html[data-palette="light"] #poredak .leaderboard-sort-option.is-active,
+html[data-theme="light"] #poredak .leaderboard-sort-option.is-active {
+  color: #285d79;
+  background: linear-gradient(135deg, rgba(115,190,222,.28), rgba(115,190,222,.12));
+}
