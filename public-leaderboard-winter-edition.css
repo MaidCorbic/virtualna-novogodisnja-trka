@@ -232,7 +232,8 @@ html[data-theme="light"] #poredak .leaderboard-table thead th {
 #poredak .leaderboard-podium-heading p { margin:0; color:rgba(224,234,244,.7); font-size:12px; line-height:1.55; }
 #poredak .leaderboard-podium-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; align-items:stretch; }
 #poredak .leaderboard-podium-card { position:relative; display:flex; min-width:0; min-height:154px; flex-direction:column; align-items:center; justify-content:center; gap:5px; padding:14px 10px 12px; border:1px solid rgba(207,220,234,.18); border-radius:15px; background:rgba(5,19,35,.32); text-align:center; }
-#poredak .leaderboard-podium-card--1 { min-height:174px; transform:translateY(-7px); border-color:rgba(231,199,133,.58); background:linear-gradient(160deg,rgba(193,151,78,.22),rgba(5,19,35,.42)); box-shadow:0 8px 24px rgba(4,15,28,.18),inset 0 1px 0 rgba(255,235,190,.14); }\n#poredak .leaderboard-podium-card--2,#poredak .leaderboard-podium-card--3 { transform:translateY(4px); }
+#poredak .leaderboard-podium-card--1 { min-height:174px; transform:translateY(-7px); border-color:rgba(231,199,133,.58); background:linear-gradient(160deg,rgba(193,151,78,.22),rgba(5,19,35,.42)); box-shadow:0 8px 24px rgba(4,15,28,.18),inset 0 1px 0 rgba(255,235,190,.14); }
+#poredak .leaderboard-podium-card--2,#poredak .leaderboard-podium-card--3 { transform:translateY(4px); }
 #poredak .leaderboard-podium-medal { color:#e8c77f; font-size:22px; line-height:1; }
 #poredak .leaderboard-podium-card--2 .leaderboard-podium-medal { color:#c6d5e3; }
 #poredak .leaderboard-podium-card--3 .leaderboard-podium-medal { color:#c99a70; }
