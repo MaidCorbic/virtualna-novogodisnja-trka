@@ -217,7 +217,73 @@ function createBibDownloadButton(entry) {
   return button;
 }
 
+function renderLeaderboardPodium() {
+  const podium = document.querySelector("[data-leaderboard-podium]");
+  const host = document.querySelector("[data-leaderboard-podium-list]");
+  const mode = document.querySelector("[data-leaderboard-podium-mode]");
+  if (!podium || !host) return;
+
+  const language = document.documentElement.lang;
+  const labels = {
+    bs: { km: "Vodeći učesnici prema odobrenim kilometrima.", activities: "Vodeći učesnici prema broju odobrenih aktivnosti.", place: ["1. MJESTO", "2. MJESTO", "3. MJESTO"], km: "odobrenih km", activities: "aktivnosti", empty: "Lideri će se prikazati čim budu dostupni odobreni rezultati." },
+    en: { km: "Leading participants by approved kilometres.", activities: "Leading participants by approved activities.", place: ["1ST PLACE", "2ND PLACE", "3RD PLACE"], km: "approved km", activities: "activities", empty: "The podium will appear when approved results are available." },
+    de: { km: "Führende Teilnehmende nach bestätigten Kilometern.", activities: "Führende Teilnehmende nach bestätigten Aktivitäten.", place: ["1. PLATZ", "2. PLATZ", "3. PLATZ"], km: "bestätigte km", activities: "Aktivitäten", empty: "Das Podium erscheint, sobald bestätigte Ergebnisse vorliegen." }
+  }[language] || {
+    km: "Vodeći učesnici prema odobrenim kilometrima.", activities: "Vodeći učesnici prema broju odobrenih aktivnosti.", place: ["1. MJESTO", "2. MJESTO", "3. MJESTO"], km: "odobrenih km", activities: "aktivnosti", empty: "Lideri će se prikazati čim budu dostupni odobreni rezultati."
+  };
+  if (mode) mode.textContent = leaderboardSortBy === "activities" ? labels.activities : labels.km;
+
+  const leaders = (Array.isArray(leaderboardRows) ? leaderboardRows : []).slice(0, 3);
+  host.replaceChildren();
+  if (!leaders.length) {
+    const empty = document.createElement("p");
+    empty.className = "leaderboard-podium-empty";
+    empty.textContent = labels.empty;
+    host.append(empty);
+    return;
+  }
+
+  leaders.forEach((entry, index) => {
+    const card = document.createElement("article");
+    card.className = "leaderboard-podium-card leaderboard-podium-card--" + (index + 1);
+    card.dataset.rank = String(index + 1);
+
+    const medal = document.createElement("span");
+    medal.className = "leaderboard-podium-medal";
+    medal.setAttribute("aria-hidden", "true");
+    medal.textContent = ["✦", "◆", "✧"][index];
+
+    const place = document.createElement("span");
+    place.className = "leaderboard-podium-place";
+    place.textContent = labels.place[index];
+
+    const name = document.createElement("strong");
+    name.className = "leaderboard-podium-name";
+    name.textContent = String(entry.display_name || "Učesnik");
+
+    const value = document.createElement("strong");
+    value.className = "leaderboard-podium-value";
+    const number = leaderboardSortBy === "activities" ? Number(entry.activity_count || 0) : Number(entry.total_km || 0);
+    value.textContent = new Intl.NumberFormat(language || "bs", {
+      maximumFractionDigits: leaderboardSortBy === "activities" ? 0 : 2
+    }).format(Number.isFinite(number) ? number : 0);
+
+    const unit = document.createElement("span");
+    unit.className = "leaderboard-podium-unit";
+    unit.textContent = leaderboardSortBy === "activities" ? labels.activities : labels.km;
+
+    const club = document.createElement("span");
+    club.className = "leaderboard-podium-club";
+    club.textContent = String(entry.club_name || "").trim();
+
+    card.append(medal, place, name, value, unit);
+    if (club.textContent) card.append(club);
+    host.append(card);
+  });
+}
+
 function renderLeaderboard(rows) {
+  renderLeaderboardPodium();
   if (!leaderboardBody) return;
   const pageRows = Array.isArray(rows) ? rows : [];
   const sortedRows = pageRows;
@@ -329,6 +395,7 @@ function renderLeaderboardLanguage() {
     if (headers[index]) headers[index].textContent = value;
   });
   if (leaderboardDescription) leaderboardDescription.textContent = labels.description;
+  renderLeaderboardPodium();
   if (leaderboardState) leaderboardState.textContent = labels.provisional;
   if (leaderboardFootnote) leaderboardFootnote.textContent = labels.footnote;
   if (clubRankingTitle) clubRankingTitle.textContent = labels.clubsTitle;
