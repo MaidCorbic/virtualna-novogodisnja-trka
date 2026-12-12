@@ -1,0 +1,169 @@
+/* Focused desktop/header, participant journey, awards zoom and archive utility refinements. */
+
+/* Desktop/tablet brand alignment only. Phone header remains untouched. */
+@media (hover:hover) and (pointer:fine) and (min-width:761px) {
+  .site-header .header-inner { align-items:center!important; }
+  .site-header .brand {
+    display:inline-flex!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:11px!important;
+    min-height:62px!important;
+    margin:0!important;
+    padding:4px 8px 4px 0!important;
+    transform:none!important;
+    position:relative!important;
+    top:0!important;
+    left:0!important;
+  }
+  .site-header .brand-logo {
+    display:block!important;
+    flex:0 0 54px!important;
+    width:54px!important;
+    height:54px!important;
+    max-width:54px!important;
+    margin:0!important;
+    object-fit:contain!important;
+    object-position:center!important;
+    transform:none!important;
+    align-self:center!important;
+  }
+  .site-header .brand-copy {
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:center!important;
+    align-items:flex-start!important;
+    gap:3px!important;
+    min-width:0!important;
+    margin:0!important;
+    line-height:1.1!important;
+    text-align:left!important;
+  }
+  .site-header .brand-copy strong { display:block!important; margin:0!important; }
+  .site-header .brand-copy small { display:block!important; margin:0!important; white-space:nowrap!important; }
+}
+@media (hover:hover) and (pointer:fine) and (min-width:1280px) {
+  .site-header .brand { min-height:58px!important; gap:10px!important; }
+  .site-header .brand-logo {
+    flex-basis:48px!important;width:48px!important;height:48px!important;
+    max-width:48px!important;
+  }
+}
+
+/* Four distinct stages: restrained colour coding, not four identical white cards. */
+html body #glavni-sadrzaj .activity-review-flow .activity-review-steps>article:nth-child(1) {
+  border-color:rgba(49,126,157,.30)!important;
+  background:linear-gradient(150deg,#edf8fc 0%,#dceef5 100%)!important;
+}
+html body #glavni-sadrzaj .activity-review-flow .activity-review-steps>article:nth-child(1) .review-step-number {
+  border-color:#8ab9cb!important;background:linear-gradient(145deg,#fff,#cce7f0)!important;color:#245f78!important;
+}
+html body #glavni-sadrzaj .activity-review-flow .activity-review-steps>article:nth-child(2) {
+  border-color:rgba(173,128,53,.32)!important;
+  background:linear-gradient(150deg,#fff8e9 0%,#f5e8c9 100%)!important;
+}
+html body #glavni-sadrzaj .activity-review-flow .activity-review-steps>article:nth-child(2) .review-step-number {
+  border-color:#d5b779!important;background:linear-gradient(145deg,#fffdf5,#f0dcae)!important;color:#795a2c!important;
+}
+html body #glavni-sadrzaj .activity-review-flow .activity-review-steps>article:nth-child(3) {
+  border-color:rgba(75,143,108,.30)!important;
+  background:linear-gradient(150deg,#eff9f1 0%,#dcefe0 100%)!important;
+}
+html body #glavni-sadrzaj .activity-review-flow .activity-review-steps>article:nth-child(3) .review-step-number {
+  border-color:#9bc8a8!important;background:linear-gradient(145deg,#fff,#d3ebd9)!important;color:#286744!important;
+}
+html body #glavni-sadrzaj .activity-review-flow .activity-review-steps>article:nth-child(4) {
+  border-color:rgba(133,94,158,.30)!important;
+  background:linear-gradient(150deg,#f7f1fb 0%,#e9def2 100%)!important;
+}
+html body #glavni-sadrzaj .activity-review-flow .activity-review-steps>article:nth-child(4) .review-step-number {
+  border-color:#bea5cf!important;background:linear-gradient(145deg,#fff,#e4d5ef)!important;color:#674783!important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj .activity-review-flow .activity-review-steps>article:nth-child(1),
+html[data-palette="dark"] body #glavni-sadrzaj .activity-review-flow .activity-review-steps>article:nth-child(1) {background:linear-gradient(150deg,#193d50,#1a3548)!important;border-color:#376b80!important}
+html[data-theme="dark"] body #glavni-sadrzaj .activity-review-flow .activity-review-steps>article:nth-child(2),
+html[data-palette="dark"] body #glavni-sadrzaj .activity-review-flow .activity-review-steps>article:nth-child(2) {background:linear-gradient(150deg,#4a3b25,#392f23)!important;border-color:#806b45!important}
+html[data-theme="dark"] body #glavni-sadrzaj .activity-review-flow .activity-review-steps>article:nth-child(3),
+html[data-palette="dark"] body #glavni-sadrzaj .activity-review-flow .activity-review-steps>article:nth-child(3) {background:linear-gradient(150deg,#1d4436,#1a382e)!important;border-color:#3d765c!important}
+html[data-theme="dark"] body #glavni-sadrzaj .activity-review-flow .activity-review-steps>article:nth-child(4),
+html[data-palette="dark"] body #glavni-sadrzaj .activity-review-flow .activity-review-steps>article:nth-child(4) {background:linear-gradient(150deg,#3c2e4b,#30273e)!important;border-color:#705589!important}
+
+/* Award artwork zoom is deliberately limited to desktop hover/focus devices. */
+@media (hover:hover) and (pointer:fine) and (min-width:761px) {
+  html body #glavni-sadrzaj section#nagrade .finisher-awards-grid>.finisher-award-card {
+    overflow:visible!important;
+  }
+  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-media,
+  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-start-number-media {
+    position:relative!important;
+    z-index:1!important;
+    overflow:visible!important;
+    transition:z-index 0s!important;
+  }
+  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-media img,
+  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-start-number-media img {
+    position:relative!important;
+    z-index:1!important;
+    cursor:zoom-in!important;
+    transform:scale(1)!important;
+    transform-origin:center!important;
+    transition:transform .24s ease,filter .24s ease!important;
+    filter:drop-shadow(0 5px 9px rgba(15,35,55,.10))!important;
+  }
+  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-media:hover,
+  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-start-number-media:hover,
+  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-media:focus-within,
+  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-start-number-media:focus-within {z-index:8!important}
+  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-media:hover img,
+  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-start-number-media:hover img,
+  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-media:focus-within img,
+  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-start-number-media:focus-within img {
+    z-index:9!important;transform:scale(1.42)!important;
+    filter:drop-shadow(0 15px 24px rgba(8,25,42,.28))!important;
+  }
+}
+
+/* Useful archive companion: a local-only 4 km progress calculator. */
+.tuzla-archive-tool {
+  width:min(1160px,calc(100% - 44px));
+  margin:34px auto 0;
+  padding:clamp(22px,3vw,34px);
+  border:1px solid rgba(132,166,190,.32);
+  border-radius:22px;
+  background:linear-gradient(145deg,#f2f8fc 0%,#e6f0f6 55%,#f8f4e9 100%);
+  box-shadow:0 16px 38px rgba(18,48,72,.08);
+  color:#183650;
+  box-sizing:border-box;
+}
+.tuzla-archive-tool__heading {max-width:720px;margin:0 auto 22px;text-align:center}
+.tuzla-archive-tool__kicker {display:inline-block;margin-bottom:8px;color:#8a6a36;font-size:9px;font-weight:900;letter-spacing:.16em}
+.tuzla-archive-tool__heading h3 {margin:0 0 8px;color:#193b55;font:800 clamp(22px,2.5vw,29px)/1.2 Sora,Inter,sans-serif;letter-spacing:-.035em}
+.tuzla-archive-tool__heading p {margin:0;color:#647b8e;font-size:13px;line-height:1.65}
+.tuzla-archive-tool__panel {display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.72fr);gap:22px;align-items:center;max-width:820px;margin:0 auto;padding:20px;border:1px solid rgba(132,166,190,.3);border-radius:17px;background:rgba(255,255,255,.76)}
+.tuzla-archive-tool__field label {display:block;margin-bottom:8px;color:#36556e;font-size:11px;font-weight:850;letter-spacing:.06em}
+.tuzla-archive-tool__field input {width:100%;min-height:48px;padding:10px 13px;border:1px solid #b9cbd8;border-radius:10px;background:#fff;color:#173653;font:700 18px Inter,sans-serif;box-sizing:border-box}
+.tuzla-archive-tool__field small {display:block;margin-top:7px;color:#708397;font-size:10px;line-height:1.5}
+.tuzla-archive-tool__result {padding:15px;border:1px solid rgba(58,125,151,.22);border-radius:13px;background:linear-gradient(145deg,#edf7fa,#e0eef3);text-align:center}
+.tuzla-archive-tool__result span {display:block;color:#58758a;font-size:10px;font-weight:850;letter-spacing:.08em}
+.tuzla-archive-tool__result strong {display:block;margin:6px 0;color:#1d6078;font:850 clamp(28px,4vw,38px)/1 Sora,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.tuzla-archive-tool__result small {display:block;color:#58758a;font-size:11px;line-height:1.5}
+.tuzla-archive-tool__bar {height:9px;margin-top:12px;overflow:hidden;border-radius:99px;background:#d0e0e8}
+.tuzla-archive-tool__bar span {display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#4d9bb0,#27755f);transition:width .2s ease}
+.tuzla-archive-tool__privacy {max-width:820px;margin:12px auto 0;color:#708397;font-size:10px;line-height:1.5;text-align:center}
+html[data-theme="dark"] .tuzla-archive-tool,html[data-palette="dark"] .tuzla-archive-tool {border-color:rgba(130,171,197,.28);background:linear-gradient(145deg,#172f45,#14293d 65%,#242f39);color:#eef5fa}
+html[data-theme="dark"] .tuzla-archive-tool__heading h3,html[data-palette="dark"] .tuzla-archive-tool__heading h3 {color:#f0d49b}
+html[data-theme="dark"] .tuzla-archive-tool__heading p,html[data-palette="dark"] .tuzla-archive-tool__heading p {color:#bbccda}
+html[data-theme="dark"] .tuzla-archive-tool__panel,html[data-palette="dark"] .tuzla-archive-tool__panel {border-color:rgba(143,180,204,.2);background:rgba(255,255,255,.045)}
+html[data-theme="dark"] .tuzla-archive-tool__field label,html[data-palette="dark"] .tuzla-archive-tool__field label {color:#d8e6ef}
+html[data-theme="dark"] .tuzla-archive-tool__field input,html[data-palette="dark"] .tuzla-archive-tool__field input {border-color:#536d82;background:#10283e;color:#f1f7fc;color-scheme:dark}
+html[data-theme="dark"] .tuzla-archive-tool__result,html[data-palette="dark"] .tuzla-archive-tool__result {border-color:rgba(125,183,209,.25);background:linear-gradient(145deg,#1c4054,#1a3548)}
+html[data-theme="dark"] .tuzla-archive-tool__result span,html[data-palette="dark"] .tuzla-archive-tool__result span,html[data-theme="dark"] .tuzla-archive-tool__result small,html[data-palette="dark"] .tuzla-archive-tool__result small {color:#b9d0dd}
+html[data-theme="dark"] .tuzla-archive-tool__result strong,html[data-palette="dark"] .tuzla-archive-tool__result strong {color:#a9d8ec}
+html[data-theme="dark"] .tuzla-archive-tool__privacy,html[data-palette="dark"] .tuzla-archive-tool__privacy {color:#a9bdcc}
+@media(max-width:760px) {
+  .tuzla-archive-tool {width:calc(100% - 30px);margin-top:24px;padding:19px 14px;border-radius:18px}
+  .tuzla-archive-tool__panel {grid-template-columns:minmax(0,1fr);gap:14px;padding:14px}
+  .tuzla-archive-tool__heading h3 {font-size:22px}
+}
+@media(prefers-reduced-motion:reduce) {.tuzla-archive-tool__bar span {transition:none}}
