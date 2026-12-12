@@ -15,9 +15,16 @@
     let id;
     try { id = decodeURIComponent(raw.slice(1)); } catch (_) { id = raw.slice(1); }
     const target = document.getElementById(id);
-    if (!target || seen.has(id)) return;
+    if (!target || !main.contains(target) || seen.has(id)) return;
     seen.add(id);
     entries.push({ id, target });
+  });
+
+  // Navigation groups are organized by purpose, not page order. Sort targets
+  // by their actual position in the document before determining the active one.
+  entries.sort((a, b) => {
+    if (a.target === b.target) return 0;
+    return a.target.compareDocumentPosition(b.target) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
   });
 
   if (!entries.length) return;
