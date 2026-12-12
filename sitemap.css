@@ -200,3 +200,31 @@ a:focus-visible { outline: 3px solid #8cc9ef; outline-offset: 4px; border-radius
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Updated information architecture: balanced columns on desktop, stacked cards on phones. */
+@media (min-width:1040px) {
+  .sitemap-groups {grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .sitemap-group {padding:24px 21px 22px}
+}
+@media (min-width:621px) and (max-width:1039px) {
+  .sitemap-groups {grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+}
+@media (max-width:620px) {
+  .sitemap-header {width:calc(100% - 32px);gap:10px}
+  .sitemap-brand {min-width:0;gap:8px;font-size:7.5px;letter-spacing:.08em}
+  .sitemap-brand-logo {width:40px;height:40px;flex-basis:40px}
+  .sitemap-back-link {flex:0 0 auto;font-size:10px}
+  .sitemap-main {width:calc(100% - 32px);margin:37px auto 44px}
+  .sitemap-groups {grid-template-columns:minmax(0,1fr);gap:10px}
+  .sitemap-group {padding:18px 16px 15px}
+  .sitemap-group h2 {font-size:11px;margin-bottom:12px}
+  .sitemap-group a {min-height:44px;font-size:12px}
+  .sitemap-actions {gap:9px}
+}
+@media (max-width:360px) {
+  .sitemap-header {width:calc(100% - 24px)}
+  .sitemap-brand {font-size:7px;letter-spacing:.045em}
+  .sitemap-brand-logo {width:36px;height:36px;flex-basis:36px}
+  .sitemap-back-link {font-size:9px}
+  .sitemap-main {width:calc(100% - 24px)}
+}
