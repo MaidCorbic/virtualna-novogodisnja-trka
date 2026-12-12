@@ -24,11 +24,11 @@ const copy = {
     loading: "Učitavanje javnog poretka…",
     empty: "Još nema registrovanih učesnika.",
     error: "Javni poredak trenutno nije dostupan. Pokušaj ponovo kasnije.",
-    description: "Svi odobreni učesnici prikazuju se odmah nakon registracije, i prije prve aktivnosti. Kilometri i aktivnosti računaju se nakon odobrenja.",
+    description: "Prati svoj plasman i takmiči se s učesnicima iz cijelog svijeta. Rang-lista prikazuje odobrene učesnike i njihove potvrđene rezultate. Svaki odobreni kilometar i aktivnost ulaze u poredak nakon provjere organizatora. Poredak se ažurira kako novi rezultati budu odobravani.",
     provisional: "Privremeni poredak",
     final: "Konačni poredak",
     footnote: "Ime i naziv kluba prikazuju se prema postojećoj saglasnosti za javni prikaz imena; bez saglasnosti koristi se oznaka učesnika, bez naziva kluba. Svi odobreni učesnici ulaze u poredak s 0 km i 0 aktivnosti.",
-    rank: "#", code: "Učesnik", country: "Odobrene aktivnosti", age: "Odobreni km", km: "Kilometri", sortBy: "Poredaj po", sortKm: "Kilometrima", sortActivities: "Broju aktivnosti", clubsTitle: "Najbrojniji klubovi · TOP 5", clubMembers: "učesnika", clubKm: "odobreni kilometri", clubsEmpty: "Klubovi će se prikazati nakon odobrenja prijava.", showMore: "Prikaži još", newParticipant: "NOVO", downloadBib: "Preuzmi startni broj", bibLoading: "Priprema startnog broja…", bibError: "Startni broj trenutno nije moguće pripremiti."
+    rank: "#", code: "Učesnik", country: "Odobrene aktivnosti", age: "Odobreni km", km: "Kilometri", sortBy: "Rangiraj prema", sortKm: "Kilometrima", sortActivities: "Broju aktivnosti", clubsTitle: "Najbrojniji klubovi · TOP 5", clubMembers: "učesnika", clubKm: "odobreni kilometri", clubsEmpty: "Klubovi će se prikazati nakon odobrenja prijava.", showMore: "Prikaži još", newParticipant: "NOVO", downloadBib: "Preuzmi startni broj", bibLoading: "Priprema startnog broja…", bibError: "Startni broj trenutno nije moguće pripremiti."
   },
   en: {
     totals: "Live totals from approved registrations and verified activities.",
@@ -36,7 +36,7 @@ const copy = {
     loading: "Loading public leaderboard…",
     empty: "No participants have registered yet.",
     error: "The public leaderboard is temporarily unavailable. Please try again later.",
-    description: "Every approved participant appears immediately after registration, even before their first activity. Kilometres and activities count after approval.",
+    description: "Track your position and compete with participants from around the world. The leaderboard shows approved participants and their verified results. Each kilometre and activity is added after review by the organizer. The ranking is updated as new results are approved.",
     provisional: "Provisional ranking",
     final: "Final ranking",
     footnote: "Names and club names are shown according to the existing public-name consent; otherwise, a participant label is used without a club name. Every approved participant enters the ranking with 0 km and 0 activities.",
@@ -48,11 +48,11 @@ const copy = {
     loading: "Öffentliche Rangliste wird geladen…",
     empty: "Noch keine Teilnehmenden registriert.",
     error: "Die öffentliche Rangliste ist vorübergehend nicht verfügbar. Bitte später erneut versuchen.",
-    description: "Alle bestätigten Teilnehmenden erscheinen direkt nach der Anmeldung, auch vor der ersten Aktivität. Kilometer und Aktivitäten zählen nach der Prüfung.",
+    description: "Verfolge deine Platzierung und tritt gegen Teilnehmende aus aller Welt an. Die Rangliste zeigt bestätigte Teilnehmende und ihre geprüften Ergebnisse. Jeder Kilometer und jede Aktivität wird nach der Prüfung durch die Organisation berücksichtigt. Die Rangliste wird aktualisiert, sobald neue Ergebnisse bestätigt sind.",
     provisional: "Vorläufige Rangliste",
     final: "Endgültige Rangliste",
     footnote: "Namen und Vereinsnamen werden gemäß der bestehenden Zustimmung zur öffentlichen Namensanzeige dargestellt; andernfalls wird eine Teilnehmenden-Kennung ohne Vereinsnamen verwendet. Alle bestätigten Teilnehmenden erscheinen mit 0 km und 0 Aktivitäten.",
-    rank: "#", code: "Teilnehmende", country: "Bestätigte Aktivitäten", age: "Bestätigte km", km: "Kilometer", sortBy: "Sortieren nach", sortKm: "Kilometern", sortActivities: "Aktivitäten", clubsTitle: "Größte Vereine · TOP 5", clubMembers: "Teilnehmende", clubKm: "bestätigte Kilometer", clubsEmpty: "Vereine erscheinen nach der Bestätigung der Anmeldungen.", showMore: "Mehr anzeigen", newParticipant: "NEU", downloadBib: "Startnummer herunterladen", bibLoading: "Startnummer wird erstellt…", bibError: "Die Startnummer konnte nicht erstellt werden."
+    rank: "#", code: "Teilnehmende", country: "Bestätigte Aktivitäten", age: "Bestätigte km", km: "Kilometer", sortBy: "Rangfolge nach", sortKm: "Kilometern", sortActivities: "Aktivitäten", clubsTitle: "Größte Vereine · TOP 5", clubMembers: "Teilnehmende", clubKm: "bestätigte Kilometer", clubsEmpty: "Vereine erscheinen nach der Bestätigung der Anmeldungen.", showMore: "Mehr anzeigen", newParticipant: "NEU", downloadBib: "Startnummer herunterladen", bibLoading: "Startnummer wird erstellt…", bibError: "Die Startnummer konnte nicht erstellt werden."
   }
 };
 
@@ -221,17 +221,21 @@ function renderLeaderboardPodium() {
   const podium = document.querySelector("[data-leaderboard-podium]");
   const host = document.querySelector("[data-leaderboard-podium-list]");
   const mode = document.querySelector("[data-leaderboard-podium-mode]");
+  const kicker = document.querySelector("[data-leaderboard-podium-kicker]");
+  const title = document.querySelector("[data-leaderboard-podium-title]");
   if (!podium || !host) return;
 
   const language = document.documentElement.lang;
   const labels = {
-    bs: { km: "Vodeći učesnici prema odobrenim kilometrima.", activities: "Vodeći učesnici prema broju odobrenih aktivnosti.", place: ["1. MJESTO", "2. MJESTO", "3. MJESTO"], km: "odobrenih km", activities: "aktivnosti", empty: "Lideri će se prikazati čim budu dostupni odobreni rezultati." },
-    en: { km: "Leading participants by approved kilometres.", activities: "Leading participants by approved activities.", place: ["1ST PLACE", "2ND PLACE", "3RD PLACE"], km: "approved km", activities: "activities", empty: "The podium will appear when approved results are available." },
-    de: { km: "Führende Teilnehmende nach bestätigten Kilometern.", activities: "Führende Teilnehmende nach bestätigten Aktivitäten.", place: ["1. PLATZ", "2. PLATZ", "3. PLATZ"], km: "bestätigte km", activities: "Aktivitäten", empty: "Das Podium erscheint, sobald bestätigte Ergebnisse vorliegen." }
+    bs: { kicker: "NAJBOLJI REZULTATI", title: "Trenutni TOP 3", kmMode: "TOP 3 prema potvrđenim kilometrima.", activitiesMode: "TOP 3 prema broju potvrđenih aktivnosti.", place: ["1. MJESTO", "2. MJESTO", "3. MJESTO"], kmUnit: "potvrđenih km", activitiesUnit: "aktivnosti", empty: "Lideri će se prikazati čim budu dostupni odobreni rezultati." },
+    en: { kicker: "TOP RESULTS", title: "Current TOP 3", kmMode: "TOP 3 by verified kilometres.", activitiesMode: "TOP 3 by verified activities.", place: ["1ST PLACE", "2ND PLACE", "3RD PLACE"], kmUnit: "verified km", activitiesUnit: "activities", empty: "The podium will appear when approved results are available." },
+    de: { kicker: "DIE BESTEN ERGEBNISSE", title: "Aktuelle TOP 3", kmMode: "TOP 3 nach bestätigten Kilometern.", activitiesMode: "TOP 3 nach bestätigten Aktivitäten.", place: ["1. PLATZ", "2. PLATZ", "3. PLATZ"], kmUnit: "geprüfte km", activitiesUnit: "Aktivitäten", empty: "Das Podium erscheint, sobald bestätigte Ergebnisse vorliegen." }
   }[language] || {
-    km: "Vodeći učesnici prema odobrenim kilometrima.", activities: "Vodeći učesnici prema broju odobrenih aktivnosti.", place: ["1. MJESTO", "2. MJESTO", "3. MJESTO"], km: "odobrenih km", activities: "aktivnosti", empty: "Lideri će se prikazati čim budu dostupni odobreni rezultati."
+    kicker: "NAJBOLJI REZULTATI", title: "Trenutni TOP 3", kmMode: "TOP 3 prema potvrđenim kilometrima.", activitiesMode: "TOP 3 prema broju potvrđenih aktivnosti.", place: ["1. MJESTO", "2. MJESTO", "3. MJESTO"], kmUnit: "potvrđenih km", activitiesUnit: "aktivnosti", empty: "Lideri će se prikazati čim budu dostupni odobreni rezultati."
   };
-  if (mode) mode.textContent = leaderboardSortBy === "activities" ? labels.activities : labels.km;
+  if (kicker) kicker.textContent = labels.kicker;
+  if (title) title.textContent = labels.title;
+  if (mode) mode.textContent = leaderboardSortBy === "activities" ? labels.activitiesMode : labels.kmMode;
 
   const leaders = (Array.isArray(leaderboardRows) ? leaderboardRows : []).slice(0, 3);
   host.replaceChildren();
@@ -270,7 +274,7 @@ function renderLeaderboardPodium() {
 
     const unit = document.createElement("span");
     unit.className = "leaderboard-podium-unit";
-    unit.textContent = leaderboardSortBy === "activities" ? labels.activities : labels.km;
+    unit.textContent = leaderboardSortBy === "activities" ? labels.activitiesUnit : labels.kmUnit;
 
     const club = document.createElement("span");
     club.className = "leaderboard-podium-club";
