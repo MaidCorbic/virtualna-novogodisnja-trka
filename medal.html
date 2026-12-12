@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0b1930">
   <title>Provjera i preuzimanje digitalne diplome | Virtualna novogodišnja trka Tuzla</title>
   <link rel="icon" href="./assets/favicon.svg?v=20261203-07" type="image/svg+xml" sizes="any">
-  <link rel="stylesheet" href="./medal.css?v=20261210-01">
+  <link rel="stylesheet" href="./medal.css?v=20261212-01">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("race-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
 </head>
 <body>
@@ -19,14 +19,32 @@
       <p>Unesi kod učesnika i privatni pristupni token koji si dobio/la nakon registracije. Diploma je dostupna tek kada su aktivnosti odobrene, ostvaren minimum od 4 km i administrator potvrdio završetak cilja.</p>
     </section>
     <form id="medal-form" class="verify-form">
-      <label>Kod učesnika<input name="code" required maxlength="24" placeholder="VNT27-000001" autocomplete="off"></label>
-      <label>Pristupni token<input name="token" required minlength="32" maxlength="128" placeholder="Token iz potvrde prijave" autocomplete="off"></label>
-      <p class="medal-private-name-note">Kartica koristi ime iz prijave samo ako si dao/la saglasnost za javni prikaz. U suprotnom se prikazuje učesnički kod.</p>
-      <button type="submit" id="verify-button">Provjeri rezultat</button>
-      <p id="medal-status" role="status" aria-live="polite"></p>
+      <div class="verify-form-heading">
+        <span class="form-step">SIGURNA PROVJERA · 01</span>
+        <h2>Pristup tvom priznanju</h2>
+        <p>Podaci se koriste samo za provjeru tvog rezultata.</p>
+      </div>
+      <label for="medal-code-input">Kod učesnika</label>
+      <input id="medal-code-input" name="code" type="text" required maxlength="24" placeholder="VNT27-000001" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <div class="token-field">
+        <label for="medal-token-input">Privatni pristupni token</label>
+        <div class="token-input-wrap">
+          <input id="medal-token-input" name="token" type="password" required minlength="32" maxlength="128" placeholder="Unesi token iz potvrde prijave" autocomplete="off" autocapitalize="none" spellcheck="false">
+          <button type="button" id="toggle-token-visibility" aria-controls="medal-token-input" aria-pressed="false">Prikaži</button>
+        </div>
+      </div>
+      <p class="medal-private-name-note">Ime se prikazuje samo ako si dao/la saglasnost za javni prikaz. U suprotnom diploma prikazuje učesnički kod. Tvoj token nikada se ne prikazuje na diplomi niti u javnom linku.</p>
+      <button type="submit" id="verify-button"><span>Provjeri moj rezultat</span><span aria-hidden="true">↗</span></button>
+      <p id="medal-status" role="status" aria-live="polite" aria-atomic="true"></p>
     </form>
     <section id="medal-result" class="medal-result" hidden>
-      <div class="medal-art medal-art-certificate" id="medal-art">\n        <img class="medal-certificate-image" src="./assets/diploma.png?v=20261210-03" alt="Diploma Virtualne novogodišnje trke Tuzla">
+      <div class="medal-result-heading">
+        <span class="result-kicker">CILJ JE POTVRĐEN</span>
+        <h2>Tvoje priznanje je spremno.</h2>
+        <p>Preuzmi diplomu ili podijeli svoju finisher karticu.</p>
+      </div>
+      <div class="medal-art medal-art-certificate" id="medal-art">
+        <img class="medal-certificate-image" src="./assets/diploma.png?v=20261210-03" alt="Diploma Virtualne novogodišnje trke Tuzla">
         
         
         
@@ -34,10 +52,11 @@
         <p class="medal-name" id="medal-name"></p>
         <div class="medal-distance certificate-meta"><strong id="medal-distance">4.00</strong><span>ODOBRENI KILOMETRI</span></div>
         <div class="medal-code certificate-code" id="medal-code"></div>
-        <div class="medal-qr-block" id="medal-qr-block" hidden><img id="medal-qr" alt="QR kod za javnu provjeru digitalne finisher kartice"><span>SKENIRAJ ZA JAVNU PROVJERU</span><a id="medal-verification-link" href="#" target="_blank" rel="noopener noreferrer">Otvori javnu provjeru</a></div>
+        <div class="medal-qr-block" id="medal-qr-block" hidden><img id="medal-qr" alt="QR kod za javnu provjeru digitalne finisher kartice"><span>JAVNA PROVJERA</span></div>
         
       </div>
-      <div class="medal-actions"><button type="button" id="download-medal">Preuzmi diplomu (SVG)</button><button type="button" id="download-finisher-card" class="secondary">Preuzmi finisher karticu (SVG)</button><button type="button" id="share-medal" class="secondary">Podijeli</button></div>
+      <p class="medal-verification-shortcut" id="medal-verification-shortcut" hidden>Javna provjera autentičnosti: <a id="medal-verification-link" href="#" target="_blank" rel="noopener noreferrer">Otvori provjeru priznanja ↗</a></p>
+      <div class="medal-actions"><button type="button" id="download-medal">Preuzmi diplomu (SVG)</button><button type="button" id="download-finisher-card" class="secondary">Preuzmi finisher karticu (SVG)</button><button type="button" id="share-medal" class="secondary">Podijeli karticu</button></div>
       <p class="privacy-note">QR kod vodi na javnu provjeru autentičnosti. Pristupni token se ne prikazuje niti dodaje u link. Ako povučeš odobrenje priznanja, javna provjera više neće potvrđivati karticu.</p>
     </section>
   </main>
