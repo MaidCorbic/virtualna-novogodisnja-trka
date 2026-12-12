@@ -236,6 +236,7 @@
   <link rel="stylesheet" href="./privacy-policy.css?v=20261212-05">
   <link rel="stylesheet" href="./public-leaderboard-winter-edition.css?v=20261212-15">
   <link rel="stylesheet" href="./section-scrollspy.css?v=20261212-02">
+  <link rel="stylesheet" href="./requested-desktop-awards-archive.css?v=20261212-01">
 
 
 
@@ -1315,6 +1316,27 @@
       </header>
 <div class="tuzla-postcards-grid" id="tuzla-postcards-grid" aria-live="polite"></div>
       <p class="tuzla-postcards-footnote" data-postcards-i18n="footnote">Fotografije su arhivski prikazi događaja i zimskog ambijenta, uz navedene izvore i autore. Poruke Djeda Mraza su autorski tekstovi inspirisani godinama i događajima, a ne historijski citati.</p>
+      <section class="tuzla-archive-tool" aria-labelledby="tuzla-archive-tool-title">
+        <div class="tuzla-archive-tool__heading">
+          <span class="tuzla-archive-tool__kicker">MALI ALAT ZA UČESNIKE</span>
+          <h3 id="tuzla-archive-tool-title">Koliko ti još nedostaje do 4 km?</h3>
+          <p>Unesi zbir kilometara koje ti je organizator već odobrio i odmah provjeri koliko ti je ostalo do završetka izazova.</p>
+        </div>
+        <div class="tuzla-archive-tool__panel">
+          <div class="tuzla-archive-tool__field">
+            <label for="archive-approved-km">TVOJI ODOBRENI KILOMETRI</label>
+            <input id="archive-approved-km" type="number" min="0" max="1000" step="0.1" value="0" inputmode="decimal">
+            <small>Unesi samo kilometre sa statusom „Odobreno“ iz svog trkačkog napretka. Ovaj kalkulator ne šalje niti mijenja tvoje podatke.</small>
+          </div>
+          <div class="tuzla-archive-tool__result" aria-live="polite" aria-atomic="true">
+            <span id="archive-km-result-label">DO CILJA TI JE OSTALO</span>
+            <strong id="archive-km-remaining">4,0 km</strong>
+            <small id="archive-km-result-note">Cilj izazova je najmanje 4 odobrena kilometra.</small>
+            <div class="tuzla-archive-tool__bar" role="progressbar" aria-label="Napredak prema cilju od 4 kilometra" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="archive-km-progress"><span id="archive-km-progress-fill"></span></div>
+          </div>
+        </div>
+        <p class="tuzla-archive-tool__privacy">Izračun se radi samo u tvom pregledniku. Za zvanični status uvijek koristi odjeljak „Moj trkački napredak“.</p>
+      </section>
     </section>
 
     <section class="register-section section wrap participant-zone" id="zona-za-ucesnike" aria-labelledby="participant-zone-title">
@@ -2105,5 +2127,32 @@
 
 
 
+  <script id="archive-kilometre-calculator">
+    (() => {
+      const input = document.getElementById('archive-approved-km');
+      const remaining = document.getElementById('archive-km-remaining');
+      const label = document.getElementById('archive-km-result-label');
+      const note = document.getElementById('archive-km-result-note');
+      const progress = document.getElementById('archive-km-progress');
+      const fill = document.getElementById('archive-km-progress-fill');
+      if (!input || !remaining || !label || !note || !progress || !fill) return;
+      const format = value => value.toLocaleString('bs-BA', {minimumFractionDigits:1, maximumFractionDigits:1});
+      const update = () => {
+        const entered = Number(input.value);
+        const km = Number.isFinite(entered) ? Math.max(0, Math.min(1000, entered)) : 0;
+        const left = Math.max(0, 4 - km);
+        const percent = Math.min(100, (km / 4) * 100);
+        remaining.textContent = left > 0 ? format(left) + ' km' : 'Cilj ostvaren';
+        label.textContent = left > 0 ? 'DO CILJA TI JE OSTALO' : 'ČESTITAMO';
+        note.textContent = left > 0
+          ? 'Odobreno ' + format(km) + ' od potrebna 4,0 km.'
+          : 'Imaš ' + format(km - 4) + ' km više od minimalnog uslova.';
+        fill.style.width = percent + '%';
+        progress.setAttribute('aria-valuenow', String(Math.min(4, km)));
+      };
+      input.addEventListener('input', update);
+      update();
+    })();
+  </script>
 </body>
 </html>
