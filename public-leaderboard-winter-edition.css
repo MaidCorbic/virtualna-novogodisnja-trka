@@ -1,4 +1,4 @@
-/* Winter Edition — visual-only treatment for the existing public leaderboard.
+/* Visual-only treatment for the existing public leaderboard.
    Intentionally does not alter markup, table geometry, ranking logic or controls. */
 
 #poredak.public-leaderboard {
@@ -55,14 +55,6 @@
   color: #d8bd8c !important;
   letter-spacing: .19em;
   text-shadow: 0 1px 14px rgba(230, 199, 147, .15);
-}
-
-#poredak .leaderboard-heading .section-kicker::after {
-  content: "  ·  WINTER EDITION";
-  color: rgba(228, 211, 180, .78);
-  font-size: .78em;
-  letter-spacing: .14em;
-  white-space: nowrap;
 }
 
 #poredak .leaderboard-heading h3 {
@@ -146,9 +138,6 @@
 @media (max-width: 760px) {
   #poredak.public-leaderboard::after {
     opacity: .10;
-  }
-  #poredak .leaderboard-heading .section-kicker::after {
-    letter-spacing: .09em;
   }
 }
 
@@ -262,7 +251,7 @@ html[data-palette="light"] #poredak .leaderboard-podium-heading p,html[data-them
 html[data-palette="light"] #poredak .leaderboard-podium-card,html[data-theme="light"] #poredak .leaderboard-podium-card { background:rgba(255,255,255,.72); }
 html[data-palette="light"] #poredak .leaderboard-podium-card--1,html[data-theme="light"] #poredak .leaderboard-podium-card--1 { background:linear-gradient(160deg,rgba(224,190,132,.26),rgba(255,255,255,.82)); }
 
-/* Winter Edition refinement: clearer identity and a more deliberate section hierarchy. */
+/* Refinement: clearer identity and a more deliberate section hierarchy. */
 #poredak.public-leaderboard {
   padding: clamp(22px, 3.2vw, 42px) !important;
   border-radius: 26px !important;
@@ -295,15 +284,6 @@ html[data-palette="light"] #poredak .leaderboard-podium-card--1,html[data-theme=
   height: 2px;
   border-radius: 2px;
   background: linear-gradient(90deg, #78bddb, rgba(120, 189, 219, .18));
-}
-#poredak .leaderboard-heading .section-kicker::after {
-  content: "WINTER EDITION";
-  color: #9bd5ed;
-  font: inherit;
-  font-size: .92em;
-  letter-spacing: inherit;
-  white-space: nowrap;
-  text-shadow: 0 0 18px rgba(105, 190, 226, .24);
 }
 #poredak .leaderboard-heading h3 {
   margin-top: 13px;
@@ -399,10 +379,6 @@ html[data-palette="light"] #poredak .leaderboard-podium-card--1,html[data-theme=
     gap: 7px;
     letter-spacing: .12em;
   }
-  #poredak .leaderboard-heading .section-kicker::after {
-    font-size: .88em;
-    letter-spacing: .12em;
-  }
   #poredak .leaderboard-heading h3 {
     font-size: clamp(24px, 7vw, 30px);
   }
@@ -415,21 +391,12 @@ html[data-palette="light"] #poredak .leaderboard-podium-card--1,html[data-theme=
     font-size: 10px;
     letter-spacing: .08em;
   }
-  #poredak .leaderboard-heading .section-kicker::after {
-    font-size: .84em;
-    letter-spacing: .08em;
-  }
 }
 
 /* Light palette: preserve the same icy-blue identity without dark surfaces. */
 html[data-palette="light"] #poredak .leaderboard-heading .section-kicker,
 html[data-theme="light"] #poredak .leaderboard-heading .section-kicker {
   color: #557f99 !important;
-}
-html[data-palette="light"] #poredak .leaderboard-heading .section-kicker::after,
-html[data-theme="light"] #poredak .leaderboard-heading .section-kicker::after {
-  color: #347fa5;
-  text-shadow: none;
 }
 html[data-palette="light"] #poredak .leaderboard-heading h3,
 html[data-theme="light"] #poredak .leaderboard-heading h3,
