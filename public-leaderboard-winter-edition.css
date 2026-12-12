@@ -215,3 +215,48 @@ html[data-theme="light"] #poredak .leaderboard-table thead th {
   color: #6d5838;
   border-bottom-color: rgba(174,151,113,.25);
 }
+
+
+/* Live podium: a new content layer driven by the same approved leaderboard data. */
+#poredak .leaderboard-podium {
+  position: relative; z-index: 1; display: grid;
+  grid-template-columns: minmax(170px, .72fr) minmax(0, 1.8fr);
+  gap: 20px; align-items: center; margin: 24px 0 18px; padding: 20px;
+  overflow: hidden; border: 1px solid rgba(220,198,160,.22); border-radius: 20px;
+  background: radial-gradient(circle at 82% 0%,rgba(226,190,126,.14),transparent 35%),linear-gradient(125deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
+}
+#poredak .leaderboard-podium-heading { min-width: 0; }
+#poredak .leaderboard-podium-kicker { display:inline-block; margin-bottom:8px; color:#d8bd8c; font-size:10px; font-weight:900; letter-spacing:.17em; }
+#poredak .leaderboard-podium-heading h4 { margin:0 0 7px; color:#f5f7fa; font:800 clamp(19px,2vw,25px)/1.12 Sora,Inter,sans-serif; letter-spacing:-.035em; }
+#poredak .leaderboard-podium-heading p { margin:0; color:rgba(224,234,244,.7); font-size:12px; line-height:1.55; }
+#poredak .leaderboard-podium-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; align-items:stretch; }
+#poredak .leaderboard-podium-card { position:relative; display:flex; min-width:0; min-height:154px; flex-direction:column; align-items:center; justify-content:center; gap:5px; padding:14px 10px 12px; border:1px solid rgba(207,220,234,.18); border-radius:15px; background:rgba(5,19,35,.32); text-align:center; }
+#poredak .leaderboard-podium-card--1 { border-color:rgba(231,199,133,.58); background:linear-gradient(160deg,rgba(193,151,78,.22),rgba(5,19,35,.42)); box-shadow:0 8px 24px rgba(4,15,28,.18),inset 0 1px 0 rgba(255,235,190,.14); }
+#poredak .leaderboard-podium-medal { color:#e8c77f; font-size:22px; line-height:1; }
+#poredak .leaderboard-podium-card--2 .leaderboard-podium-medal { color:#c6d5e3; }
+#poredak .leaderboard-podium-card--3 .leaderboard-podium-medal { color:#c99a70; }
+#poredak .leaderboard-podium-place { color:rgba(226,235,244,.67); font-size:9px; font-weight:900; letter-spacing:.12em; }
+#poredak .leaderboard-podium-name { width:100%; overflow:hidden; color:#f5f7fa; font-size:13px; font-weight:800; text-overflow:ellipsis; white-space:nowrap; }
+#poredak .leaderboard-podium-value { color:#f0d7a5; font:800 22px/1.1 Sora,Inter,sans-serif; font-variant-numeric:tabular-nums; }
+#poredak .leaderboard-podium-unit,#poredak .leaderboard-podium-club { color:rgba(224,234,244,.62); font-size:10px; line-height:1.35; }
+#poredak .leaderboard-podium-club { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#poredak .leaderboard-podium-empty,#poredak .leaderboard-podium-loading { grid-column:1/-1; margin:0; padding:16px; color:rgba(224,234,244,.68); font-size:12px; text-align:center; }
+@media (max-width:760px) {
+  #poredak .leaderboard-podium { grid-template-columns:1fr; gap:14px; margin:18px 0 14px; padding:16px 12px; }
+  #poredak .leaderboard-podium-heading { text-align:center; }
+  #poredak .leaderboard-podium-grid { gap:7px; }
+  #poredak .leaderboard-podium-card { min-height:138px; padding:11px 6px; }
+  #poredak .leaderboard-podium-name { font-size:11px; }
+  #poredak .leaderboard-podium-value { font-size:18px; }
+  #poredak .leaderboard-podium-place { font-size:8px; letter-spacing:.07em; }
+}
+@media (max-width:380px) {
+  #poredak .leaderboard-podium-grid { grid-template-columns:1fr; }
+  #poredak .leaderboard-podium-card { min-height:112px; }
+}
+html[data-palette="light"] #poredak .leaderboard-podium,html[data-theme="light"] #poredak .leaderboard-podium { border-color:rgba(145,165,186,.35); background:linear-gradient(125deg,rgba(255,255,255,.84),rgba(232,241,249,.82)); }
+html[data-palette="light"] #poredak .leaderboard-podium-heading h4,html[data-theme="light"] #poredak .leaderboard-podium-heading h4,html[data-palette="light"] #poredak .leaderboard-podium-name,html[data-theme="light"] #poredak .leaderboard-podium-name { color:#18344f; }
+html[data-palette="light"] #poredak .leaderboard-podium-heading p,html[data-theme="light"] #poredak .leaderboard-podium-heading p,html[data-palette="light"] #poredak .leaderboard-podium-place,html[data-theme="light"] #poredak .leaderboard-podium-place,html[data-palette="light"] #poredak .leaderboard-podium-unit,html[data-theme="light"] #poredak .leaderboard-podium-unit,html[data-palette="light"] #poredak .leaderboard-podium-club,html[data-theme="light"] #poredak .leaderboard-podium-club { color:#65798d; }
+html[data-palette="light"] #poredak .leaderboard-podium-card,html[data-theme="light"] #poredak .leaderboard-podium-card { background:rgba(255,255,255,.72); }
+html[data-palette="light"] #poredak .leaderboard-podium-card--1,html[data-theme="light"] #poredak .leaderboard-podium-card--1 { background:linear-gradient(160deg,rgba(224,190,132,.26),rgba(255,255,255,.82)); }
