@@ -1,0 +1,217 @@
+/* Winter Edition — visual-only treatment for the existing public leaderboard.
+   Intentionally does not alter markup, table geometry, ranking logic or controls. */
+
+#poredak.public-leaderboard {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(205, 220, 235, .25) !important;
+  background:
+    radial-gradient(ellipse at 84% 4%, rgba(226, 190, 126, .17), transparent 27%),
+    radial-gradient(ellipse at 8% 92%, rgba(103, 153, 196, .17), transparent 34%),
+    linear-gradient(142deg, rgba(10, 27, 49, .985), rgba(19, 43, 68, .97) 58%, rgba(26, 49, 70, .96)) !important;
+  box-shadow:
+    0 22px 58px rgba(4, 18, 34, .22),
+    inset 0 1px 0 rgba(255, 255, 255, .09),
+    0 0 0 1px rgba(214, 190, 145, .045);
+}
+
+#poredak.public-leaderboard::before,
+#poredak.public-leaderboard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+#poredak.public-leaderboard::before {
+  background:
+    radial-gradient(circle at 82% 12%, rgba(255, 226, 174, .22) 0, rgba(255, 226, 174, .075) 7%, transparent 22%),
+    radial-gradient(ellipse at 50% 112%, rgba(160, 194, 220, .12), transparent 42%);
+  opacity: .9;
+}
+
+#poredak.public-leaderboard::after {
+  background-image:
+    radial-gradient(circle, rgba(245, 248, 252, .58) 0 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(223, 234, 244, .38) 0 1px, transparent 1.7px);
+  background-size: 73px 79px, 113px 107px;
+  background-position: 11px 17px, 42px 51px;
+  opacity: .15;
+  -webkit-mask-image: linear-gradient(115deg, transparent 5%, #000 42%, #000 100%);
+  mask-image: linear-gradient(115deg, transparent 5%, #000 42%, #000 100%);
+}
+
+#poredak > .leaderboard-heading,
+#poredak > .leaderboard-status,
+#poredak > .leaderboard-table-wrap,
+#poredak > .public-club-ranking {
+  position: relative;
+  z-index: 1;
+}
+
+#poredak .leaderboard-heading .section-kicker {
+  color: #d8bd8c !important;
+  letter-spacing: .19em;
+  text-shadow: 0 1px 14px rgba(230, 199, 147, .15);
+}
+
+#poredak .leaderboard-heading .section-kicker::after {
+  content: "  ·  WINTER EDITION";
+  color: rgba(228, 211, 180, .78);
+  font-size: .78em;
+  letter-spacing: .14em;
+  white-space: nowrap;
+}
+
+#poredak .leaderboard-heading h3 {
+  text-shadow: 0 2px 22px rgba(175, 205, 230, .16);
+}
+
+#poredak .leaderboard-heading p {
+  color: rgba(224, 234, 244, .78);
+}
+
+#poredak .leaderboard-sort-switch {
+  border: 1px solid rgba(208, 221, 235, .22);
+  background: rgba(4, 17, 32, .34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .055);
+}
+
+#poredak .leaderboard-sort-option {
+  transition: background-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+
+#poredak .leaderboard-sort-option.is-active {
+  background: linear-gradient(135deg, rgba(219, 190, 137, .23), rgba(219, 190, 137, .10));
+  color: #f3dfb8;
+  box-shadow: inset 0 0 0 1px rgba(220, 194, 151, .24);
+}
+
+#poredak .leaderboard-state {
+  border-color: rgba(221, 194, 150, .42);
+  background: rgba(216, 186, 133, .075);
+  color: #ead5ad;
+}
+
+#poredak .leaderboard-status {
+  color: rgba(220, 232, 243, .76);
+}
+
+#poredak .leaderboard-table-wrap {
+  border-color: rgba(194, 216, 235, .22);
+  background: rgba(5, 19, 35, .22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .045);
+}
+
+#poredak .leaderboard-table thead th {
+  background: rgba(213, 190, 151, .105);
+  color: #e7d5b4;
+  border-bottom-color: rgba(220, 198, 160, .22);
+}
+
+#poredak .leaderboard-table tbody tr {
+  transition: background-color .18s ease;
+}
+
+#poredak .leaderboard-table tbody tr:hover {
+  background: rgba(213, 190, 151, .085);
+}
+
+#poredak .public-club-ranking {
+  border-top: 1px solid rgba(207, 220, 234, .14);
+}
+
+#poredak .public-club-ranking-heading .section-kicker {
+  color: #d8bd8c !important;
+}
+
+#poredak .public-club-ranking-list > li {
+  border-color: rgba(205, 220, 235, .13);
+}
+
+#poredak :focus-visible {
+  outline-color: #e3c995;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  #poredak .leaderboard-sort-option:not(.is-active):hover {
+    background: rgba(220, 232, 244, .09);
+    color: #fff;
+  }
+}
+
+@media (max-width: 760px) {
+  #poredak.public-leaderboard::after {
+    opacity: .10;
+  }
+  #poredak .leaderboard-heading .section-kicker::after {
+    letter-spacing: .09em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #poredak .leaderboard-sort-option,
+  #poredak .leaderboard-table tbody tr {
+    transition: none !important;
+  }
+}
+
+/* The site supports a light palette; retain it while keeping the winter accent. */
+html[data-palette="light"] #poredak.public-leaderboard,
+html[data-theme="light"] #poredak.public-leaderboard {
+  border-color: rgba(143, 163, 184, .30) !important;
+  background:
+    radial-gradient(ellipse at 84% 4%, rgba(224, 190, 132, .20), transparent 28%),
+    radial-gradient(ellipse at 8% 92%, rgba(156, 190, 218, .20), transparent 36%),
+    linear-gradient(142deg, #f8fbff, #edf4fa 58%, #e7eff6) !important;
+  box-shadow: 0 18px 46px rgba(40, 65, 91, .10), inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+html[data-palette="light"] #poredak .leaderboard-heading .section-kicker,
+html[data-theme="light"] #poredak .leaderboard-heading .section-kicker,
+html[data-palette="light"] #poredak .public-club-ranking-heading .section-kicker,
+html[data-theme="light"] #poredak .public-club-ranking-heading .section-kicker {
+  color: #8a6a38 !important;
+}
+
+html[data-palette="light"] #poredak .leaderboard-heading p,
+html[data-theme="light"] #poredak .leaderboard-heading p,
+html[data-palette="light"] #poredak .leaderboard-status,
+html[data-theme="light"] #poredak .leaderboard-status {
+  color: #607286 !important;
+}
+
+html[data-palette="light"] #poredak .leaderboard-sort-switch,
+html[data-theme="light"] #poredak .leaderboard-sort-switch {
+  background: rgba(255,255,255,.72);
+  border-color: rgba(135,157,180,.32);
+}
+
+html[data-palette="light"] #poredak .leaderboard-sort-option.is-active,
+html[data-theme="light"] #poredak .leaderboard-sort-option.is-active {
+  color: #775a2e;
+  background: linear-gradient(135deg, rgba(219,190,137,.30), rgba(219,190,137,.13));
+}
+
+html[data-palette="light"] #poredak .leaderboard-state,
+html[data-theme="light"] #poredak .leaderboard-state {
+  color: #795b2d;
+  background: rgba(219,190,137,.14);
+  border-color: rgba(174,139,83,.42);
+}
+
+html[data-palette="light"] #poredak .leaderboard-table-wrap,
+html[data-theme="light"] #poredak .leaderboard-table-wrap {
+  background: rgba(255,255,255,.62);
+  border-color: rgba(145,165,186,.34);
+}
+
+html[data-palette="light"] #poredak .leaderboard-table thead th,
+html[data-theme="light"] #poredak .leaderboard-table thead th {
+  background: rgba(215,195,160,.20);
+  color: #6d5838;
+  border-bottom-color: rgba(174,151,113,.25);
+}
