@@ -16,6 +16,71 @@ let leaderboardLoadingMore = false;
 let leaderboardRequestId = 0;
 const LEADERBOARD_PAGE_SIZE = 10;
 let leaderboardExpandButton = null;
+const LEADERBOARD_MOVEMENT_STORAGE_KEY = "vntr-2026-27-public-leaderboard-ranks-v1";
+let leaderboardMovementByKey = new Map();
+
+function recordLeaderboardMovement(rows, { merge = false } = {}) {
+  if (!merge) leaderboardMovementByKey = new Map();
+  if (!Array.isArray(rows) || !rows.length) return;
+
+  let saved = {};
+  try {
+    saved = JSON.parse(window.localStorage.getItem(LEADERBOARD_MOVEMENT_STORAGE_KEY) || "{}") || {};
+  } catch {
+    saved = {};
+  }
+
+  const modeSnapshot = saved[leaderboardSortBy] && typeof saved[leaderboardSortBy] === "object"
+    ? { ...saved[leaderboardSortBy] }
+    : {};
+
+  rows.forEach((entry) => {
+    const key = String(entry.colour_key || "").trim();
+    const currentRank = Number(entry.rank_no);
+    if (!key || !Number.isInteger(currentRank) || currentRank < 1) return;
+
+    const previousRank = Number(modeSnapshot[key]);
+    if (Number.isInteger(previousRank) && previousRank > 0) {
+      const difference = previousRank - currentRank;
+      if (difference > 0) {
+        leaderboardMovementByKey.set(key, { direction: "up", places: difference });
+      } else if (difference < 0) {
+        leaderboardMovementByKey.set(key, { direction: "down", places: Math.abs(difference) });
+      } else {
+        leaderboardMovementByKey.delete(key);
+      }
+    } else {
+      leaderboardMovementByKey.delete(key);
+    }
+
+    modeSnapshot[key] = currentRank;
+  });
+
+  saved[leaderboardSortBy] = modeSnapshot;
+  try {
+    window.localStorage.setItem(LEADERBOARD_MOVEMENT_STORAGE_KEY, JSON.stringify(saved));
+  } catch {
+    // The ranking remains usable when browser storage is disabled or unavailable.
+  }
+}
+
+function getLeaderboardMovementLabel(movement) {
+  const language = document.documentElement.lang || "bs";
+  const places = Number(movement?.places) || 0;
+  if (language === "en") {
+    return movement.direction === "up"
+      ? `Moved up ${places} ${places === 1 ? "place" : "places"} since the previous visit.`
+      : `Moved down ${places} ${places === 1 ? "place" : "places"} since the previous visit.`;
+  }
+  if (language === "de") {
+    return movement.direction === "up"
+      ? `Seit dem letzten Besuch um ${places} ${places === 1 ? "Platz" : "Plätze"} gestiegen.`
+      : `Seit dem letzten Besuch um ${places} ${places === 1 ? "Platz" : "Plätze"} gefallen.`;
+  }
+  return movement.direction === "up"
+    ? `Napredovao za ${places} mjesta od prethodnog pregleda.`
+    : `Nazadovao za ${places} mjesta od prethodnog pregleda.`;
+}
 
 const copy = {
   bs: {
@@ -24,7 +89,7 @@ const copy = {
     loading: "Učitavanje javnog poretka…",
     empty: "Još nema registrovanih učesnika.",
     error: "Javni poredak trenutno nije dostupan. Pokušaj ponovo kasnije.",
-    description: "Prati svoj plasman i takmiči se s učesnicima iz cijelog svijeta. Rang-lista prikazuje odobrene učesnike i njihove potvrđene rezultate. Svaki odobreni kilometar i aktivnost ulaze u poredak nakon provjere organizatora. Poredak se ažurira kako novi rezultati budu odobravani.",
+    description: "Prati svoj plasman i takmiči se s učesnicima iz cijelog svijeta. Rang-lista prikazuje odobrene učesnike i njihove potvrđene rezultate. Svaki odobreni kilometar i aktivnost ulaze u poredak nakon provjere organizatora. Poredak se ažurira kako novi rezultati budu odobravani. Strelica uz broj mjesta prikazuje promjenu od prethodnog pregleda na ovom uređaju; prvi pregled postavlja početno stanje.",
     provisional: "Privremeni poredak",
     final: "Konačni poredak",
     footnote: "Ime i naziv kluba prikazuju se prema postojećoj saglasnosti za javni prikaz imena; bez saglasnosti koristi se oznaka učesnika, bez naziva kluba. Svi odobreni učesnici ulaze u poredak s 0 km i 0 aktivnosti.",
@@ -36,7 +101,7 @@ const copy = {
     loading: "Loading public leaderboard…",
     empty: "No participants have registered yet.",
     error: "The public leaderboard is temporarily unavailable. Please try again later.",
-    description: "Track your position and compete with participants from around the world. The leaderboard shows approved participants and their verified results. Each kilometre and activity is added after review by the organizer. The ranking is updated as new results are approved.",
+    description: "Track your position and compete with participants from around the world. The leaderboard shows approved participants and their verified results. Each kilometre and activity is added after review by the organizer. The ranking is updated as new results are approved. The arrow beside a rank shows movement since the previous visit on this device; the first visit sets the baseline.",
     provisional: "Provisional ranking",
     final: "Final ranking",
     footnote: "Names and club names are shown according to the existing public-name consent; otherwise, a participant label is used without a club name. Every approved participant enters the ranking with 0 km and 0 activities.",
@@ -48,7 +113,7 @@ const copy = {
     loading: "Öffentliche Rangliste wird geladen…",
     empty: "Noch keine Teilnehmenden registriert.",
     error: "Die öffentliche Rangliste ist vorübergehend nicht verfügbar. Bitte später erneut versuchen.",
-    description: "Verfolge deine Platzierung und tritt gegen Teilnehmende aus aller Welt an. Die Rangliste zeigt bestätigte Teilnehmende und ihre geprüften Ergebnisse. Jeder Kilometer und jede Aktivität wird nach der Prüfung durch die Organisation berücksichtigt. Die Rangliste wird aktualisiert, sobald neue Ergebnisse bestätigt sind.",
+    description: "Verfolge deine Platzierung und tritt gegen Teilnehmende aus aller Welt an. Die Rangliste zeigt bestätigte Teilnehmende und ihre geprüften Ergebnisse. Jeder Kilometer und jede Aktivität wird nach der Prüfung durch die Organisation berücksichtigt. Die Rangliste wird aktualisiert, sobald neue Ergebnisse bestätigt sind. Der Pfeil neben dem Rang zeigt die Veränderung seit dem letzten Besuch auf diesem Gerät; beim ersten Besuch wird der Ausgangsstand gespeichert.",
     provisional: "Vorläufige Rangliste",
     final: "Endgültige Rangliste",
     footnote: "Namen und Vereinsnamen werden gemäß der bestehenden Zustimmung zur öffentlichen Namensanzeige dargestellt; andernfalls wird eine Teilnehmenden-Kennung ohne Vereinsnamen verwendet. Alle bestätigten Teilnehmenden erscheinen mit 0 km und 0 Aktivitäten.",
@@ -356,6 +421,22 @@ function renderLeaderboard(rows) {
           participantNameWrap.append(createBibDownloadButton(entry));
         }
         cell.append(participantNameWrap);
+      } else if (cellIndex === 0) {
+        const rankNumber = document.createElement("span");
+        rankNumber.className = "leaderboard-rank-number";
+        rankNumber.textContent = value;
+        cell.append(rankNumber);
+
+        const movement = leaderboardMovementByKey.get(String(entry.colour_key || ""));
+        if (movement && ["up", "down"].includes(movement.direction) && movement.places > 0) {
+          const marker = document.createElement("span");
+          const movementLabel = getLeaderboardMovementLabel(movement);
+          marker.className = "leaderboard-rank-change leaderboard-rank-change--" + movement.direction;
+          marker.textContent = (movement.direction === "up" ? "↑" : "↓") + Math.min(99, movement.places) + (movement.places > 99 ? "+" : "");
+          marker.setAttribute("aria-label", movementLabel);
+          marker.setAttribute("title", movementLabel);
+          cell.append(marker);
+        }
       } else {
         cell.textContent = value;
       }
@@ -535,6 +616,7 @@ async function loadFinalResults({ append = false, preserveLoaded = false } = {})
       if (rows.length) {
         leaderboardRows = [...leaderboardRows, ...rows];
         leaderboardOffset += rows.length;
+        recordLeaderboardMovement(rows, { merge: true });
         renderLeaderboard(rows);
       }
       leaderboardHasMore = leaderboardOffset < total;
@@ -560,6 +642,7 @@ async function loadFinalResults({ append = false, preserveLoaded = false } = {})
       leaderboardRows = refreshedRows;
       leaderboardOffset = refreshedRows.length;
       leaderboardHasMore = leaderboardOffset < total;
+      recordLeaderboardMovement(refreshedRows);
       renderLeaderboard(refreshedRows);
       if (leaderboardStatus) leaderboardStatus.textContent = "";
     } else {
@@ -571,6 +654,7 @@ async function loadFinalResults({ append = false, preserveLoaded = false } = {})
       leaderboardRows = rows;
       leaderboardOffset = rows.length;
       leaderboardHasMore = leaderboardOffset < total;
+      recordLeaderboardMovement(rows);
       renderLeaderboard(rows);
       if (leaderboardStatus) leaderboardStatus.textContent = "";
     }
@@ -593,6 +677,7 @@ leaderboardSortButtons.forEach(button => {
     const next = button.dataset.leaderboardSort;
     if (!["km", "activities"].includes(next) || next === leaderboardSortBy) return;
     leaderboardSortBy = next;
+    leaderboardMovementByKey = new Map();
     renderLeaderboardLanguage();
     loadFinalResults();
   });
