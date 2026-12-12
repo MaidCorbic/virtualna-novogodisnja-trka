@@ -4634,3 +4634,165 @@ html[data-palette="dark"] .public-club-ranking-list > .public-club-ranking-row:n
   #pocetak .hero-timeline,
   #pocetak .hero-timeline * { animation:none !important; transition:none !important; }
 }
+
+
+/* Premium hero timeline card — deeper contrast, cleaner hierarchy and numbered milestones. */
+#pocetak .hero-timeline {
+  isolation:isolate !important;
+  max-width:440px !important;
+  padding:27px 27px 25px !important;
+  border:1px solid rgba(202,222,235,.22) !important;
+  border-radius:21px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(107,155,179,.19) 0%,transparent 43%),
+    linear-gradient(145deg,rgba(8,27,44,.97) 0%,rgba(13,43,63,.96) 56%,rgba(17,55,73,.95) 100%) !important;
+  color:#f5f8fa !important;
+  box-shadow:0 24px 58px rgba(0,10,23,.30),inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+#pocetak .hero-timeline::before {
+  z-index:2 !important;
+  left:27px !important;
+  width:76px !important;
+  height:3px !important;
+  background:linear-gradient(90deg,#e1c28b 0%,#a98754 100%) !important;
+}
+#pocetak .hero-timeline::after {
+  content:"26 / 27" !important;
+  position:absolute !important;
+  z-index:-1 !important;
+  top:13px !important;
+  right:20px !important;
+  color:rgba(229,239,245,.075) !important;
+  font-size:43px !important;
+  font-weight:950 !important;
+  line-height:1 !important;
+  letter-spacing:-.08em !important;
+  pointer-events:none !important;
+}
+#pocetak .hero-timeline-heading {
+  position:relative !important;
+  gap:8px !important;
+  margin:0 0 20px !important;
+  padding:0 0 17px !important;
+  border-bottom:1px solid rgba(208,226,237,.16) !important;
+}
+#pocetak .hero-timeline-kicker {
+  color:#d8b77f !important;
+  font-size:9px !important;
+  font-weight:850 !important;
+  letter-spacing:.19em !important;
+}
+#pocetak .hero-timeline-heading h2 {
+  max-width:290px !important;
+  color:#f7fafc !important;
+  font-size:clamp(21px,2vw,25px) !important;
+  font-weight:820 !important;
+  line-height:1.16 !important;
+  letter-spacing:-.045em !important;
+}
+#pocetak .hero-timeline-list {
+  position:relative !important;
+  margin:0 !important;
+  padding:1px 0 0 39px !important;
+  border:0 !important;
+  counter-reset:hero-milestone !important;
+}
+#pocetak .hero-timeline-list::before {
+  content:"" !important;
+  position:absolute !important;
+  top:12px !important;
+  bottom:13px !important;
+  left:11px !important;
+  width:1px !important;
+  background:linear-gradient(180deg,rgba(221,190,137,.82),rgba(221,190,137,.20)) !important;
+}
+#pocetak .hero-timeline-list li {
+  counter-increment:hero-milestone !important;
+  gap:5px !important;
+  padding:1px 0 17px !important;
+  margin:0 0 15px !important;
+  border-bottom:1px solid rgba(207,225,236,.12) !important;
+}
+#pocetak .hero-timeline-list li:last-child {
+  margin-bottom:0 !important;
+  padding-bottom:0 !important;
+  border-bottom:0 !important;
+}
+#pocetak .hero-timeline-list li::before {
+  content:counter(hero-milestone,decimal-leading-zero) !important;
+  top:0 !important;
+  left:-39px !important;
+  display:grid !important;
+  place-items:center !important;
+  width:23px !important;
+  height:23px !important;
+  border:1px solid rgba(220,190,140,.58) !important;
+  border-radius:50% !important;
+  background:#17394f !important;
+  color:#e5c796 !important;
+  box-shadow:0 0 0 5px rgba(219,188,137,.07) !important;
+  font-size:8px !important;
+  font-weight:900 !important;
+  letter-spacing:-.02em !important;
+}
+#pocetak .hero-timeline-list time {
+  color:#fff !important;
+  font-size:18px !important;
+  font-weight:850 !important;
+  letter-spacing:-.035em !important;
+  line-height:1.18 !important;
+}
+#pocetak .hero-timeline-list p {
+  color:#b7c8d3 !important;
+  font-size:12px !important;
+  font-weight:550 !important;
+  line-height:1.5 !important;
+}
+@media (min-width:1040px) {
+  #pocetak .hero-timeline { max-width:440px !important; }
+}
+@media (max-width:1039px) {
+  #pocetak .hero-timeline {
+    max-width:620px !important;
+    justify-self:start !important;
+  }
+}
+@media (max-width:760px) {
+  #pocetak .hero-timeline {
+    max-width:100% !important;
+    padding:22px 20px 21px !important;
+    border-radius:18px !important;
+  }
+  #pocetak .hero-timeline::before { left:20px !important; }
+  #pocetak .hero-timeline::after {
+    top:15px !important;
+    right:17px !important;
+    font-size:35px !important;
+  }
+  #pocetak .hero-timeline-heading {
+    margin-bottom:17px !important;
+    padding-bottom:14px !important;
+  }
+  #pocetak .hero-timeline-heading h2 {
+    max-width:235px !important;
+    font-size:21px !important;
+  }
+  #pocetak .hero-timeline-list { padding-left:36px !important; }
+  #pocetak .hero-timeline-list::before { left:10px !important; }
+  #pocetak .hero-timeline-list li {
+    padding-bottom:14px !important;
+    margin-bottom:13px !important;
+  }
+  #pocetak .hero-timeline-list li::before {
+    left:-36px !important;
+    width:21px !important;
+    height:21px !important;
+    font-size:8px !important;
+  }
+  #pocetak .hero-timeline-list time { font-size:17px !important; }
+  #pocetak .hero-timeline-list p { font-size:12px !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #pocetak .hero-timeline,
+  #pocetak .hero-timeline * { animation:none !important; transition:none !important; }
+}
