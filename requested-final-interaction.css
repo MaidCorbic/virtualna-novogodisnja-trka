@@ -121,7 +121,9 @@ html[data-palette="dark"] #registracijski-obrazac #registration-form .registrati
 /* Rebuild the 01 / 03 countdown navigator as three deliberate desktop segments. */
 @media (hover:hover) and (pointer:fine) and (min-width:761px) {
   .new-year-countdown__navigation {
-    display:inline-flex!important;
+    display:flex!important;
+    width:max-content!important;
+    max-width:100%!important;
     align-items:center!important;
     justify-content:center!important;
     gap:8px!important;
