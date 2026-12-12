@@ -331,3 +331,12 @@ html body #glavni-sadrzaj .finisher-wall-award-cta .button-medal:hover {
 @media (prefers-reduced-motion: reduce) {
   html body #glavni-sadrzaj .finisher-wall-award-cta .button-medal { transition: none !important; }
 }
+
+
+/* Keep the recognition call-to-action headline on a single line at all widths. */
+html body #glavni-sadrzaj .finisher-wall-award-cta .medal-action-copy h3 {
+  font-size: clamp(12px, 1.7vw, 18px) !important;
+  line-height: 1.25 !important;
+  letter-spacing: -.035em !important;
+  white-space: nowrap !important;
+}
