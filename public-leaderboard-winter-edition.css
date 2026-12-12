@@ -464,3 +464,163 @@ html[data-theme="light"] #poredak .leaderboard-sort-option.is-active {
     font-size: 8px;
   }
 }
+
+
+/* REAL ICE FINISH — restrained photographic ice treatment, shared by desktop and mobile.
+   CSS-only and static: no snowflakes, illustrations, continuous animation or layout changes. */
+#poredak.public-leaderboard {
+  overflow: hidden;
+  border-color: rgba(170, 211, 232, .42) !important;
+  background:
+    radial-gradient(ellipse at 78% 2%, rgba(190, 231, 247, .24), transparent 34%),
+    radial-gradient(ellipse at 12% 78%, rgba(92, 157, 194, .20), transparent 42%),
+    linear-gradient(132deg, #102b43 0%, #183c56 48%, #10283e 100%) !important;
+  box-shadow:
+    0 24px 64px rgba(5, 24, 41, .22),
+    inset 0 1px 0 rgba(239, 250, 255, .22),
+    inset 0 0 0 1px rgba(185, 222, 240, .08) !important;
+}
+#poredak.public-leaderboard::before {
+  background:
+    linear-gradient(118deg, transparent 0 24%, rgba(225, 246, 255, .055) 24.2%, transparent 25.2% 61%, rgba(197, 231, 246, .045) 61.2%, transparent 62%),
+    radial-gradient(ellipse at 18% 12%, rgba(228, 247, 255, .12), transparent 32%),
+    radial-gradient(ellipse at 92% 82%, rgba(116, 184, 215, .13), transparent 38%);
+  opacity: .95;
+}
+#poredak.public-leaderboard::after {
+  background:
+    repeating-linear-gradient(153deg, transparent 0 34px, rgba(223, 244, 253, .025) 35px, transparent 37px 74px),
+    radial-gradient(ellipse at 35% 48%, rgba(232, 248, 255, .055), transparent 48%),
+    linear-gradient(115deg, rgba(255,255,255,.035), transparent 35%, rgba(255,255,255,.025) 72%, transparent);
+  background-size: auto;
+  background-position: center;
+  opacity: .72;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+#poredak .leaderboard-heading,
+#poredak .leaderboard-status,
+#poredak .leaderboard-table-wrap,
+#poredak .public-club-ranking,
+#poredak .leaderboard-podium {
+  position: relative;
+  z-index: 1;
+}
+#poredak .leaderboard-controls,
+#poredak .leaderboard-podium-card {
+  border-color: rgba(192, 226, 243, .24);
+  background: linear-gradient(145deg, rgba(226, 245, 253, .105), rgba(126, 180, 207, .045));
+  box-shadow: inset 0 1px 0 rgba(245, 252, 255, .11);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+#poredak .leaderboard-table-wrap {
+  border-color: rgba(183, 220, 239, .34);
+  background: linear-gradient(145deg, rgba(223, 242, 251, .105), rgba(5, 23, 39, .28));
+  box-shadow: inset 0 1px 0 rgba(245, 252, 255, .12), 0 14px 34px rgba(3, 17, 30, .14);
+}
+#poredak .leaderboard-table thead th {
+  background: linear-gradient(180deg, rgba(191, 226, 242, .19), rgba(123, 177, 204, .105));
+  color: #d9f0fa;
+  border-bottom-color: rgba(190, 225, 241, .25);
+}
+#poredak .leaderboard-table tbody tr:hover {
+  background: rgba(178, 222, 241, .095);
+}
+#poredak .leaderboard-podium {
+  border-color: rgba(188, 224, 241, .28);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(194, 230, 246, .14), transparent 58%),
+    linear-gradient(135deg, rgba(222, 243, 252, .075), rgba(8, 28, 45, .16));
+}
+#poredak .leaderboard-podium-card--1 {
+  border-color: rgba(230, 205, 155, .62);
+  background: linear-gradient(155deg, rgba(220, 194, 145, .22), rgba(181, 220, 239, .075));
+}
+#poredak .public-club-ranking {
+  border-top-color: rgba(184, 221, 239, .24);
+}
+#poredak .public-club-ranking-list > li {
+  background: rgba(210, 237, 249, .055);
+  border-color: rgba(184, 221, 239, .22);
+}
+
+/* Light theme: frosted ice over a pale blue-white surface, with dark readable text. */
+html[data-palette="light"] #poredak.public-leaderboard,
+html[data-theme="light"] #poredak.public-leaderboard {
+  border-color: rgba(133, 180, 205, .48) !important;
+  background:
+    radial-gradient(ellipse at 82% 0%, rgba(255,255,255,.96), transparent 38%),
+    radial-gradient(ellipse at 8% 82%, rgba(150, 202, 225, .28), transparent 42%),
+    linear-gradient(132deg, #eaf5fb 0%, #f7fbfd 48%, #e2eff6 100%) !important;
+  box-shadow: 0 22px 54px rgba(44, 91, 119, .13), inset 0 1px 0 rgba(255,255,255,.98);
+}
+html[data-palette="light"] #poredak.public-leaderboard::before,
+html[data-theme="light"] #poredak.public-leaderboard::before {
+  background:
+    linear-gradient(118deg, transparent 0 24%, rgba(255,255,255,.42) 24.2%, transparent 25.2% 61%, rgba(117,174,202,.08) 61.2%, transparent 62%),
+    radial-gradient(ellipse at 18% 12%, rgba(255,255,255,.78), transparent 32%),
+    radial-gradient(ellipse at 92% 82%, rgba(108, 174, 205, .13), transparent 38%);
+}
+html[data-palette="light"] #poredak.public-leaderboard::after,
+html[data-theme="light"] #poredak.public-leaderboard::after {
+  background:
+    repeating-linear-gradient(153deg, transparent 0 34px, rgba(91, 150, 181, .035) 35px, transparent 37px 74px),
+    radial-gradient(ellipse at 35% 48%, rgba(255,255,255,.5), transparent 48%);
+  opacity: .9;
+}
+html[data-palette="light"] #poredak .leaderboard-controls,
+html[data-theme="light"] #poredak .leaderboard-controls,
+html[data-palette="light"] #poredak .leaderboard-podium-card,
+html[data-theme="light"] #poredak .leaderboard-podium-card {
+  border-color: rgba(125, 174, 199, .34);
+  background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(222, 240, 249, .72));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.98);
+}
+html[data-palette="light"] #poredak .leaderboard-table-wrap,
+html[data-theme="light"] #poredak .leaderboard-table-wrap {
+  border-color: rgba(125, 174, 199, .42);
+  background: rgba(255,255,255,.68);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 12px 28px rgba(51, 94, 119, .07);
+}
+html[data-palette="light"] #poredak .leaderboard-table thead th,
+html[data-theme="light"] #poredak .leaderboard-table thead th {
+  background: linear-gradient(180deg, rgba(174, 216, 235, .48), rgba(204, 231, 243, .38));
+  color: #315b73;
+  border-bottom-color: rgba(125, 174, 199, .36);
+}
+html[data-palette="light"] #poredak .leaderboard-table tbody tr:hover,
+html[data-theme="light"] #poredak .leaderboard-table tbody tr:hover {
+  background: rgba(141, 199, 225, .13);
+}
+html[data-palette="light"] #poredak .leaderboard-podium,
+html[data-theme="light"] #poredak .leaderboard-podium {
+  border-color: rgba(125, 174, 199, .34);
+  background: linear-gradient(135deg, rgba(255,255,255,.78), rgba(219, 239, 249, .72));
+}
+html[data-palette="light"] #poredak .public-club-ranking,
+html[data-theme="light"] #poredak .public-club-ranking {
+  border-top-color: rgba(125, 174, 199, .32);
+}
+html[data-palette="light"] #poredak .public-club-ranking-list > li,
+html[data-theme="light"] #poredak .public-club-ranking-list > li {
+  background: rgba(255,255,255,.72);
+  border-color: rgba(125, 174, 199, .28);
+}
+
+/* Small screens keep the same ice finish without adding effects or changing swipe behavior. */
+@media (max-width: 760px) {
+  #poredak.public-leaderboard {
+    background-size: auto;
+    box-shadow: 0 14px 34px rgba(5, 24, 41, .16), inset 0 1px 0 rgba(239,250,255,.18) !important;
+  }
+  #poredak.public-leaderboard::after { opacity: .48; }
+  #poredak .leaderboard-table-wrap {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #poredak .leaderboard-table tbody tr,
+  #poredak .leaderboard-sort-option { transition: none !important; }
+}
