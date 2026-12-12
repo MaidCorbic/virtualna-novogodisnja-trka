@@ -1232,6 +1232,16 @@
             <div><span class="section-kicker">JAVNI POREDAK</span><h3 id="leaderboard-title">Poredak učesnika</h3><p data-leaderboard-description>Svi odobreni učesnici prikazuju se odmah nakon registracije, i prije prve aktivnosti. Kilometri i aktivnosti računaju se nakon odobrenja.</p></div>
             <div class="leaderboard-controls"><span class="leaderboard-sort-label" data-leaderboard-sort-label>Poredaj po</span><div class="leaderboard-sort-switch" role="group" aria-label="Način rangiranja"><button type="button" class="leaderboard-sort-option is-active" data-leaderboard-sort="km" aria-pressed="true">Kilometrima</button><button type="button" class="leaderboard-sort-option" data-leaderboard-sort="activities" aria-pressed="false">Broju aktivnosti</button></div><span class="leaderboard-state" data-leaderboard-state>Privremeni poredak</span></div>
           </div>
+          <section class="leaderboard-podium" data-leaderboard-podium aria-label="Trenutni lideri javnog poretka">
+            <div class="leaderboard-podium-heading">
+              <span class="leaderboard-podium-kicker">TRENUTNI LIDERI</span>
+              <h4>Na pobjedničkom postolju</h4>
+              <p data-leaderboard-podium-mode>Vodeći učesnici prema odobrenim kilometrima.</p>
+            </div>
+            <div class="leaderboard-podium-grid" data-leaderboard-podium-list aria-live="polite">
+              <p class="leaderboard-podium-loading">Učitavanje vodećih učesnika…</p>
+            </div>
+          </section>
           <p class="leaderboard-status" data-leaderboard-status role="status" aria-live="polite">Učitavanje poretka…</p>
           <div class="leaderboard-table-wrap" role="region" aria-label="Tabela rang-liste; na telefonu se može pomjerati lijevo i desno" tabindex="0">
             <table class="leaderboard-table">
