@@ -237,6 +237,81 @@
   <link rel="stylesheet" href="./public-leaderboard-winter-edition.css?v=20261212-15">
   <link rel="stylesheet" href="./section-scrollspy.css?v=20261212-02">
 
+
+  <style id="registration-snowball-effect">
+    /* A lightweight winter surprise aimed at the registration card. */
+    #registracijski-obrazac.registration-snowball-glow {
+      position: relative;
+      isolation: isolate;
+      animation: registrationSnowGlow 1.8s ease-out;
+      outline: 1px solid rgba(186, 229, 255, .72);
+      box-shadow:
+        0 0 0 5px rgba(164, 220, 255, .12),
+        0 0 28px 9px rgba(125, 204, 255, .42),
+        0 0 62px 15px rgba(180, 231, 255, .2),
+        var(--registration-card-shadow, 0 18px 48px rgba(4, 22, 42, .18));
+    }
+    @keyframes registrationSnowGlow {
+      0% { filter: brightness(1); }
+      18% { filter: brightness(1.16); }
+      100% { filter: brightness(1); }
+    }
+    .registration-snowball-projectile {
+      position: fixed;
+      z-index: 9998;
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 29% 23%, #fff 0 10%, #f7fdff 11% 25%, #cce8f8 43%, #8db9d4 70%, #5f8eae 100%);
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: 0 3px 10px rgba(13,44,72,.28), inset -4px -5px 8px rgba(40,91,125,.2), inset 3px 3px 7px rgba(255,255,255,.9);
+      will-change: transform;
+    }
+    .registration-snowball-projectile::before,
+    .registration-snowball-projectile::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.8);
+      filter: blur(1px);
+    }
+    .registration-snowball-projectile::before { left: -8px; top: 4px; }
+    .registration-snowball-projectile::after { left: -13px; bottom: 3px; width: 5px; height: 5px; }
+    .registration-snow-impact {
+      position: fixed;
+      z-index: 9997;
+      width: 12px;
+      height: 12px;
+      border: 2px solid rgba(231,248,255,.95);
+      border-radius: 50%;
+      pointer-events: none;
+      box-shadow: 0 0 14px 5px rgba(155,220,255,.7), inset 0 0 8px rgba(255,255,255,.9);
+    }
+    .registration-snow-particle {
+      position: fixed;
+      z-index: 9999;
+      width: var(--snow-size, 6px);
+      height: var(--snow-size, 6px);
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle at 35% 30%, #fff, #d8f1ff 68%, #9ac9e4);
+      box-shadow: 0 0 7px rgba(212,241,255,.8);
+    }
+    @media (max-width: 600px) {
+      .registration-snowball-projectile { width: 27px; height: 27px; }
+      #registracijski-obrazac.registration-snowball-glow {
+        box-shadow: 0 0 0 4px rgba(164,220,255,.12), 0 0 22px 7px rgba(125,204,255,.38), 0 0 42px 10px rgba(180,231,255,.18);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #registracijski-obrazac.registration-snowball-glow { animation: none !important; }
+    }
+  </style>
+
 </head>
 <body>
 
@@ -2096,6 +2171,97 @@
         card.classList.add("is-nav-highlight");
         window.setTimeout(() => card.classList.remove("is-nav-highlight"), 2200);
       });
+    })();
+  </script>
+
+
+  <script id="registration-snowball-effect-script">
+    (() => {
+      const card = document.getElementById("registracijski-obrazac");
+      if (!card || !("animate" in Element.prototype)) return;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (reduceMotion.matches) return;
+      let timer = 0;
+      let active = false;
+      const random = (min, max) => Math.random() * (max - min) + min;
+      const schedule = () => {
+        window.clearTimeout(timer);
+        if (document.hidden || reduceMotion.matches) return;
+        timer = window.setTimeout(launchSnowball, random(15000, 20000));
+      };
+      const launchSnowball = () => {
+        if (active || document.hidden || reduceMotion.matches) return schedule();
+        const rect = card.getBoundingClientRect();
+        const visible = rect.bottom > 30 && rect.top < window.innerHeight - 30 &&
+          rect.right > 20 && rect.left < window.innerWidth - 20;
+        if (!visible || card.contains(document.activeElement)) return schedule();
+
+        active = true;
+        const fromLeft = Math.random() > .5;
+        const startX = fromLeft ? -48 : window.innerWidth + 14;
+        const startY = Math.max(24, Math.min(window.innerHeight - 60, rect.top + random(35, Math.min(150, Math.max(55, rect.height - 20)))));
+        const impactX = Math.max(rect.left + 28, Math.min(rect.right - 28, rect.left + rect.width * random(.3, .72)));
+        const impactY = Math.max(rect.top + 22, Math.min(rect.bottom - 22, rect.top + Math.min(42, rect.height * .18)));
+        const ball = document.createElement("span");
+        ball.className = "registration-snowball-projectile";
+        ball.setAttribute("aria-hidden", "true");
+        ball.style.left = startX + "px";
+        ball.style.top = startY + "px";
+        document.body.appendChild(ball);
+        const dx = impactX - startX;
+        const dy = impactY - startY;
+        const flight = ball.animate([
+          { transform: "translate(0,0) rotate(0deg) scale(1)" },
+          { transform: `translate(${dx * .48}px,${dy * .48 - 34}px) rotate(230deg) scale(.92)`, offset: .48 },
+          { transform: `translate(${dx}px,${dy}px) rotate(520deg) scale(.68)` }
+        ], { duration: random(760, 980), easing: "cubic-bezier(.22,.72,.25,1)", fill: "forwards" });
+
+        flight.onfinish = () => {
+          ball.remove();
+          const impact = document.createElement("span");
+          impact.className = "registration-snow-impact";
+          impact.setAttribute("aria-hidden", "true");
+          impact.style.left = (impactX - 6) + "px";
+          impact.style.top = (impactY - 6) + "px";
+          document.body.appendChild(impact);
+          impact.animate([
+            { transform: "translate(-50%,-50%) scale(.25)", opacity: 1 },
+            { transform: "translate(-50%,-50%) scale(5.5)", opacity: 0 }
+          ], { duration: 460, easing: "ease-out" }).onfinish = () => impact.remove();
+
+          for (let i = 0; i < 15; i++) {
+            const particle = document.createElement("i");
+            particle.className = "registration-snow-particle";
+            particle.setAttribute("aria-hidden", "true");
+            const size = random(3, 8);
+            particle.style.setProperty("--snow-size", size + "px");
+            particle.style.left = impactX + "px";
+            particle.style.top = impactY + "px";
+            document.body.appendChild(particle);
+            const angle = (Math.PI * 2 * i / 15) + random(-.2, .2);
+            const distance = random(24, 82);
+            particle.animate([
+              { transform: "translate(-50%,-50%) scale(.5)", opacity: 1 },
+              { transform: `translate(${Math.cos(angle) * distance}px,${Math.sin(angle) * distance}px) scale(.15)`, opacity: 0 }
+            ], { duration: random(420, 720), easing: "cubic-bezier(.12,.7,.25,1)" }).onfinish = () => particle.remove();
+          }
+
+          card.classList.remove("registration-snowball-glow");
+          void card.offsetWidth;
+          card.classList.add("registration-snowball-glow");
+          window.setTimeout(() => card.classList.remove("registration-snowball-glow"), 1900);
+          window.setTimeout(() => { active = false; schedule(); }, 650);
+        };
+      };
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) window.clearTimeout(timer);
+        else schedule();
+      });
+      reduceMotion.addEventListener?.("change", () => {
+        if (reduceMotion.matches) window.clearTimeout(timer);
+        else schedule();
+      });
+      schedule();
     })();
   </script>
 
