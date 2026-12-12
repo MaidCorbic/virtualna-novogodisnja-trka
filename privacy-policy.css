@@ -4796,3 +4796,11 @@ html[data-palette="dark"] .public-club-ranking-list > .public-club-ranking-row:n
   #pocetak .hero-timeline,
   #pocetak .hero-timeline * { animation:none !important; transition:none !important; }
 }
+
+
+/* Ensure the race timeline title remains pure white over the dark panel. */
+#pocetak .hero-timeline-heading h2 {
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  text-shadow:0 1px 12px rgba(0,0,0,.16) !important;
+}
