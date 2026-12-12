@@ -239,3 +239,91 @@ html[data-palette="dark"] body #glavni-sadrzaj section#nagrade .awards-note {
   background:#13283d !important;
   color:#c7d4df !important;
 }
+
+/* Highlight the medal / recognition CTA immediately below the finisher wall. */
+html body #glavni-sadrzaj .public-community-insights > .finisher-wall-award-cta {
+  position: relative !important;
+  isolation: isolate !important;
+  grid-column: 1 / -1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 26px !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 5px 0 0 !important;
+  padding: clamp(24px, 3.5vw, 38px) !important;
+  overflow: visible !important;
+  border: 1px solid rgba(125, 195, 226, .42) !important;
+  border-radius: 24px !important;
+  background:
+    radial-gradient(ellipse at 14% 50%, rgba(92, 190, 232, .24), transparent 42%),
+    radial-gradient(ellipse at 88% 0%, rgba(153, 190, 255, .16), transparent 38%),
+    linear-gradient(125deg, #102a43 0%, #173b58 52%, #102b45 100%) !important;
+  box-shadow: 0 18px 48px rgba(6, 25, 46, .24), 0 0 34px rgba(92, 180, 225, .18), inset 0 1px 0 rgba(255,255,255,.11) !important;
+}
+html body #glavni-sadrzaj .public-community-insights > .finisher-wall-award-cta::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -12px;
+  border-radius: 30px;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(94, 190, 235, .22), transparent 68%);
+  filter: blur(15px);
+}
+html body #glavni-sadrzaj .finisher-wall-award-cta .medal-action-copy {
+  min-width: 0;
+  max-width: 720px;
+}
+html body #glavni-sadrzaj .finisher-wall-award-cta .medal-action-kicker {
+  color: #a9def3 !important;
+  text-shadow: 0 0 18px rgba(107, 200, 239, .38);
+  letter-spacing: .16em;
+}
+html body #glavni-sadrzaj .finisher-wall-award-cta .medal-action-copy h3 {
+  margin: 9px 0 8px !important;
+  color: #f5fbff !important;
+  -webkit-text-fill-color: #f5fbff !important;
+  font-family: var(--font-heading, "Sora", sans-serif);
+  font-size: clamp(21px, 2.6vw, 30px);
+  line-height: 1.2;
+}
+html body #glavni-sadrzaj .finisher-wall-award-cta .medal-action-copy p {
+  margin: 0 !important;
+  color: rgba(222, 239, 249, .82) !important;
+  line-height: 1.65;
+}
+html body #glavni-sadrzaj .finisher-wall-award-cta .button-medal {
+  flex: 0 0 auto;
+  border: 1px solid rgba(190, 232, 250, .58) !important;
+  background: linear-gradient(135deg, #bceafa, #76c1e2) !important;
+  color: #102d45 !important;
+  box-shadow: 0 8px 24px rgba(83, 177, 219, .24), inset 0 1px 0 rgba(255,255,255,.7) !important;
+}
+html body #glavni-sadrzaj .finisher-wall-award-cta .button-medal:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(83, 177, 219, .34), 0 0 22px rgba(126, 207, 239, .24) !important;
+}
+@media (max-width: 760px) {
+  html body #glavni-sadrzaj .public-community-insights > .finisher-wall-award-cta {
+    grid-column: 1 / -1 !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 18px !important;
+    margin-top: 0 !important;
+    padding: 23px 19px !important;
+    border-radius: 21px !important;
+  }
+  html body #glavni-sadrzaj .finisher-wall-award-cta .medal-action-copy h3 {
+    font-size: 22px;
+  }
+  html body #glavni-sadrzaj .finisher-wall-award-cta .button-medal {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body #glavni-sadrzaj .finisher-wall-award-cta .button-medal { transition: none !important; }
+}
