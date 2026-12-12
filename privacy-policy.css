@@ -4416,3 +4416,60 @@ html[data-palette="dark"] .public-club-ranking-list > .public-club-ranking-row:n
     white-space:nowrap !important;
   }
 }
+
+
+/* Latest adjustment: move only the header logo image left.
+   Keep the wordmark in its own space so it never collides with navigation text/actions. */
+@media (min-width:761px) {
+  .site-header .header-inner > .brand {
+    position:relative !important;
+    left:0 !important;
+    transform:none !important;
+    margin-left:0 !important;
+    gap:18px !important;
+  }
+  .site-header .header-inner > .brand .brand-logo {
+    position:relative !important;
+    left:-16px !important;
+    transform:none !important;
+    flex:0 0 62px !important;
+    width:62px !important;
+    height:62px !important;
+    margin-right:-16px !important;
+  }
+  .site-header .header-inner > .brand .brand-copy {
+    position:relative !important;
+    z-index:1 !important;
+    margin-left:0 !important;
+  }
+}
+
+/* Hero information panel removed entirely; let the main message use one
+   balanced column rather than preserving an empty card column. */
+#pocetak .hero-content {
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  align-items:center !important;
+  justify-items:start !important;
+}
+#pocetak .hero-copy {
+  width:100% !important;
+  max-width:820px !important;
+  min-width:0 !important;
+  justify-self:start !important;
+}
+#pocetak .hero-challenge-carousel,
+#pocetak .hero-challenge-track,
+#pocetak .ny-challenge-card {
+  display:none !important;
+}
+@media (max-width:760px) {
+  #pocetak .hero-content {
+    grid-template-columns:minmax(0,1fr) !important;
+    justify-items:stretch !important;
+  }
+  #pocetak .hero-copy {
+    width:100% !important;
+    max-width:100% !important;
+  }
+}
