@@ -1001,6 +1001,16 @@
     "Slušaj na YouTubeu":["Listen on YouTube","Auf YouTube anhören"]
 
   });
+
+
+  Object.assign(translations, {
+    "KALENDAR DOGAĐAJA": ["EVENT SCHEDULE","VERANSTALTUNGSZEITPLAN"],
+    "Vremenski okvir trke": ["Race timeline","Zeitplan des Laufs"],
+    "Početak bilježenja aktivnosti": ["Activity tracking begins","Beginn der Aktivitätserfassung"],
+    "Završetak glavnog perioda": ["Main period ends","Ende des Hauptzeitraums"],
+    "Završetak produženog perioda": ["Extended period ends","Ende des verlängerten Zeitraums"]
+  });
+
   const root = document.documentElement;
   window.raceTranslate = (source) => {
     const entry = translations[source];
