@@ -25,13 +25,15 @@ function recordLeaderboardMovement(rows, { merge = false } = {}) {
 
   let saved = {};
   try {
-    saved = JSON.parse(window.localStorage.getItem(LEADERBOARD_MOVEMENT_STORAGE_KEY) || "{}") || {};
+    const parsed = JSON.parse(window.localStorage.getItem(LEADERBOARD_MOVEMENT_STORAGE_KEY) || "{}");
+    saved = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
   } catch {
     saved = {};
   }
 
-  const modeSnapshot = saved[leaderboardSortBy] && typeof saved[leaderboardSortBy] === "object"
-    ? { ...saved[leaderboardSortBy] }
+  const previousModeSnapshot = saved[leaderboardSortBy];
+  const modeSnapshot = previousModeSnapshot && typeof previousModeSnapshot === "object" && !Array.isArray(previousModeSnapshot)
+    ? { ...previousModeSnapshot }
     : {};
 
   rows.forEach((entry) => {
