@@ -227,15 +227,15 @@ function renderLeaderboardPodium() {
 
   const language = document.documentElement.lang;
   const labels = {
-    bs: { kicker: "NAJBOLJI REZULTATI", title: "Trenutni TOP 3", km: "TOP 3 prema potvrđenim kilometrima.", activities: "TOP 3 prema broju potvrđenih aktivnosti.", place: ["1. MJESTO", "2. MJESTO", "3. MJESTO"], km: "potvrđenih km", activities: "aktivnosti", empty: "Lideri će se prikazati čim budu dostupni odobreni rezultati." },
-    en: { kicker: "TOP RESULTS", title: "Current TOP 3", km: "TOP 3 by verified kilometres.", activities: "TOP 3 by verified activities.", place: ["1ST PLACE", "2ND PLACE", "3RD PLACE"], km: "verified km", activities: "activities", empty: "The podium will appear when approved results are available." },
-    de: { kicker: "DIE BESTEN ERGEBNISSE", title: "Aktuelle TOP 3", km: "TOP 3 nach bestätigten Kilometern.", activities: "TOP 3 nach bestätigten Aktivitäten.", place: ["1. PLATZ", "2. PLATZ", "3. PLATZ"], km: "geprüfte km", activities: "Aktivitäten", empty: "Das Podium erscheint, sobald bestätigte Ergebnisse vorliegen." }
+    bs: { kicker: "NAJBOLJI REZULTATI", title: "Trenutni TOP 3", kmMode: "TOP 3 prema potvrđenim kilometrima.", activitiesMode: "TOP 3 prema broju potvrđenih aktivnosti.", place: ["1. MJESTO", "2. MJESTO", "3. MJESTO"], kmUnit: "potvrđenih km", activitiesUnit: "aktivnosti", empty: "Lideri će se prikazati čim budu dostupni odobreni rezultati." },
+    en: { kicker: "TOP RESULTS", title: "Current TOP 3", kmMode: "TOP 3 by verified kilometres.", activitiesMode: "TOP 3 by verified activities.", place: ["1ST PLACE", "2ND PLACE", "3RD PLACE"], kmUnit: "verified km", activitiesUnit: "activities", empty: "The podium will appear when approved results are available." },
+    de: { kicker: "DIE BESTEN ERGEBNISSE", title: "Aktuelle TOP 3", kmMode: "TOP 3 nach bestätigten Kilometern.", activitiesMode: "TOP 3 nach bestätigten Aktivitäten.", place: ["1. PLATZ", "2. PLATZ", "3. PLATZ"], kmUnit: "geprüfte km", activitiesUnit: "Aktivitäten", empty: "Das Podium erscheint, sobald bestätigte Ergebnisse vorliegen." }
   }[language] || {
-    kicker: "NAJBOLJI REZULTATI", title: "Trenutni TOP 3", km: "TOP 3 prema potvrđenim kilometrima.", activities: "TOP 3 prema broju potvrđenih aktivnosti.", place: ["1. MJESTO", "2. MJESTO", "3. MJESTO"], km: "potvrđenih km", activities: "aktivnosti", empty: "Lideri će se prikazati čim budu dostupni odobreni rezultati."
+    kicker: "NAJBOLJI REZULTATI", title: "Trenutni TOP 3", kmMode: "TOP 3 prema potvrđenim kilometrima.", activitiesMode: "TOP 3 prema broju potvrđenih aktivnosti.", place: ["1. MJESTO", "2. MJESTO", "3. MJESTO"], kmUnit: "potvrđenih km", activitiesUnit: "aktivnosti", empty: "Lideri će se prikazati čim budu dostupni odobreni rezultati."
   };
   if (kicker) kicker.textContent = labels.kicker;
   if (title) title.textContent = labels.title;
-  if (mode) mode.textContent = leaderboardSortBy === "activities" ? labels.activities : labels.km;
+  if (mode) mode.textContent = leaderboardSortBy === "activities" ? labels.activitiesMode : labels.kmMode;
 
   const leaders = (Array.isArray(leaderboardRows) ? leaderboardRows : []).slice(0, 3);
   host.replaceChildren();
@@ -274,7 +274,7 @@ function renderLeaderboardPodium() {
 
     const unit = document.createElement("span");
     unit.className = "leaderboard-podium-unit";
-    unit.textContent = leaderboardSortBy === "activities" ? labels.activities : labels.km;
+    unit.textContent = leaderboardSortBy === "activities" ? labels.activitiesUnit : labels.kmUnit;
 
     const club = document.createElement("span");
     club.className = "leaderboard-podium-club";
