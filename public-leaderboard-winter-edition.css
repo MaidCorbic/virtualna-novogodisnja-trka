@@ -419,3 +419,48 @@ html[data-theme="light"] #poredak .leaderboard-sort-option.is-active {
   color: #285d79;
   background: linear-gradient(135deg, rgba(115,190,222,.28), rgba(115,190,222,.12));
 }
+
+
+/* Rank movement stays inside the existing rank cell: no extra column or table width. */
+#poredak .leaderboard-table td.leaderboard-rank {
+  white-space: nowrap !important;
+  text-align: center !important;
+  font-variant-numeric: tabular-nums;
+}
+#poredak .leaderboard-rank-number {
+  display: inline-block;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+#poredak .leaderboard-rank-change {
+  display: inline-flex;
+  min-width: 18px;
+  height: 17px;
+  align-items: center;
+  justify-content: center;
+  margin-inline-start: 4px;
+  padding: 0 3px;
+  border: 1px solid rgba(38, 62, 80, .10);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .92);
+  color: #4c6070;
+  font: 900 9px/1 Inter, system-ui, sans-serif;
+  letter-spacing: -.035em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+#poredak .leaderboard-rank-change--up { color: #126b47; }
+#poredak .leaderboard-rank-change--down { color: #a5323b; }
+
+@media (max-width: 900px) {
+  html body #poredak .leaderboard-table td.leaderboard-rank {
+    padding-inline: 5px !important;
+  }
+  #poredak .leaderboard-rank-change {
+    min-width: 15px;
+    height: 15px;
+    margin-inline-start: 2px;
+    padding-inline: 2px;
+    font-size: 8px;
+  }
+}
