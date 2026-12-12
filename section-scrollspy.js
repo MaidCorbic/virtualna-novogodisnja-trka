@@ -44,7 +44,8 @@
   let ticking = false;
 
   const setActive = (id) => {
-    if (!id || id === activeId) return;
+    if (!id) return;
+    const changed = id !== activeId;
     activeId = id;
 
     links.forEach((link) => {
@@ -57,6 +58,18 @@
       if (active) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     });
+
+    // Keep the address-bar fragment synchronized with the section in view.
+    // replaceState avoids adding one browser-history entry for every section
+    // crossed while scrolling and does not trigger a page reload or hashchange.
+    const nextHash = "#" + encodeURIComponent(id);
+    if (changed && window.location.hash !== nextHash) {
+      window.history.replaceState(
+        window.history.state,
+        "",
+        window.location.pathname + window.location.search + nextHash
+      );
+    }
   };
 
   const updateActiveSection = () => {
