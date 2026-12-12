@@ -237,6 +237,7 @@
   <link rel="stylesheet" href="./public-leaderboard-winter-edition.css?v=20261212-15">
   <link rel="stylesheet" href="./section-scrollspy.css?v=20261212-02">
   <link rel="stylesheet" href="./requested-desktop-awards-archive.css?v=20261212-01">
+  <link rel="stylesheet" href="./requested-final-interaction.css?v=20261212-01">
 
 
 
@@ -1186,6 +1187,27 @@
     <p>Prikaz zemalja iz kojih dolaze odobreni učesnici. Lokacije pojedinaca se ne prikazuju.</p>
     <div class="world-map-layout"><div id="participant-world-map" aria-live="polite"><p class="community-empty">Učitavanje mape zajednice…</p></div><ul class="country-map-list" id="participant-country-list"></ul></div>
   </article>
+  <section class="tuzla-archive-tool" id="tuzla-archive-tool" aria-labelledby="tuzla-archive-tool-title">
+        <div class="tuzla-archive-tool__heading">
+          <span class="tuzla-archive-tool__kicker">MALI ALAT ZA UČESNIKE</span>
+          <h3 id="tuzla-archive-tool-title">Koliko ti još nedostaje do 4 km?</h3>
+          <p>Unesi zbir kilometara koje ti je organizator već odobrio i odmah provjeri koliko ti je ostalo do završetka izazova.</p>
+        </div>
+        <div class="tuzla-archive-tool__panel">
+          <div class="tuzla-archive-tool__field">
+            <label for="archive-approved-km">TVOJI ODOBRENI KILOMETRI</label>
+            <input id="archive-approved-km" type="number" min="0" max="1000" step="0.1" value="0" inputmode="decimal">
+            <small>Unesi samo kilometre sa statusom „Odobreno“ iz svog trkačkog napretka. Ovaj kalkulator ne šalje niti mijenja tvoje podatke.</small>
+          </div>
+          <div class="tuzla-archive-tool__result" aria-live="polite" aria-atomic="true">
+            <span id="archive-km-result-label">DO CILJA TI JE OSTALO</span>
+            <strong id="archive-km-remaining">4,0 km</strong>
+            <small id="archive-km-result-note">Cilj izazova je najmanje 4 odobrena kilometra.</small>
+            <div class="tuzla-archive-tool__bar" role="progressbar" aria-label="Napredak prema cilju od 4 kilometra" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="archive-km-progress"><span id="archive-km-progress-fill"></span></div>
+          </div>
+        </div>
+        <p class="tuzla-archive-tool__privacy">Izračun se radi samo u tvom pregledniku. Za zvanični status uvijek koristi odjeljak „Moj trkački napredak“.</p>
+      </section>
   <article class="public-community-card" id="zid-finishera">
     <div class="section-kicker">POTVRĐENI USPJESI</div>
     <h3>Zid finishera</h3>
@@ -1316,27 +1338,7 @@
       </header>
 <div class="tuzla-postcards-grid" id="tuzla-postcards-grid" aria-live="polite"></div>
       <p class="tuzla-postcards-footnote" data-postcards-i18n="footnote">Fotografije su arhivski prikazi događaja i zimskog ambijenta, uz navedene izvore i autore. Poruke Djeda Mraza su autorski tekstovi inspirisani godinama i događajima, a ne historijski citati.</p>
-      <section class="tuzla-archive-tool" aria-labelledby="tuzla-archive-tool-title">
-        <div class="tuzla-archive-tool__heading">
-          <span class="tuzla-archive-tool__kicker">MALI ALAT ZA UČESNIKE</span>
-          <h3 id="tuzla-archive-tool-title">Koliko ti još nedostaje do 4 km?</h3>
-          <p>Unesi zbir kilometara koje ti je organizator već odobrio i odmah provjeri koliko ti je ostalo do završetka izazova.</p>
-        </div>
-        <div class="tuzla-archive-tool__panel">
-          <div class="tuzla-archive-tool__field">
-            <label for="archive-approved-km">TVOJI ODOBRENI KILOMETRI</label>
-            <input id="archive-approved-km" type="number" min="0" max="1000" step="0.1" value="0" inputmode="decimal">
-            <small>Unesi samo kilometre sa statusom „Odobreno“ iz svog trkačkog napretka. Ovaj kalkulator ne šalje niti mijenja tvoje podatke.</small>
-          </div>
-          <div class="tuzla-archive-tool__result" aria-live="polite" aria-atomic="true">
-            <span id="archive-km-result-label">DO CILJA TI JE OSTALO</span>
-            <strong id="archive-km-remaining">4,0 km</strong>
-            <small id="archive-km-result-note">Cilj izazova je najmanje 4 odobrena kilometra.</small>
-            <div class="tuzla-archive-tool__bar" role="progressbar" aria-label="Napredak prema cilju od 4 kilometra" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="archive-km-progress"><span id="archive-km-progress-fill"></span></div>
-          </div>
-        </div>
-        <p class="tuzla-archive-tool__privacy">Izračun se radi samo u tvom pregledniku. Za zvanični status uvijek koristi odjeljak „Moj trkački napredak“.</p>
-      </section>
+      
     </section>
 
     <section class="register-section section wrap participant-zone" id="zona-za-ucesnike" aria-labelledby="participant-zone-title">
@@ -1344,26 +1346,32 @@
       <div class="participant-zone-heading">
         <div class="section-kicker">VIRTUALNA NOVOGODIŠNJA TRKA · 2026/2027</div>
         <h2 id="participant-zone-title">Zona za <em>učesnike.</em></h2>
-        <p>Odaberi šta želiš uraditi. Tri najvažnije funkcije nalaze se na jednom mjestu.</p>
+        <p>Četiri jasna koraka vode te od prijave do digitalnog priznanja — sve važne funkcije nalaze se na jednom mjestu.</p>
       </div>
-      <nav class="participant-quick-nav" aria-label="Brza navigacija za učesnike">
+      <nav class="participant-quick-nav" aria-label="Četiri koraka za učesnike">
         <a class="participant-action participant-action-register" href="#registracijski-obrazac">
-          <span class="participant-action-number">01 · NOVI UČESNICI</span>
+          <span class="participant-action-number">01 · PRIJAVA</span>
           <strong>Prijava učesnika</strong>
-          <span class="participant-action-description">Registruj se i započni izazov.</span>
-          <span class="participant-action-cta">Idi na prijavu</span>
+          <span class="participant-action-description">Unesi osnovne podatke i započni svoj izazov.</span>
+          <span class="participant-action-cta">Popuni prijavu</span>
         </a>
         <a class="participant-action participant-action-activity" href="#dostava-aktivnosti">
-          <span class="participant-action-number">02 · DOSTAVA REZULTATA</span>
+          <span class="participant-action-number">02 · DOSTAVA AKTIVNOSTI</span>
           <strong>Pošalji aktivnost</strong>
-          <span class="participant-action-description">Dostavi kilometre i dokaz aktivnosti.</span>
+          <span class="participant-action-description">Dostavi ostvarene kilometre i dokaz aktivnosti.</span>
           <span class="participant-action-cta">Pošalji aktivnost</span>
         </a>
         <a class="participant-action participant-action-status" href="#provjera-statusa">
-          <span class="participant-action-number">03 · PRAĆENJE</span>
-          <strong>Provjeri prijavu</strong>
-          <span class="participant-action-description">Provjeri status prijave i aktivnosti.</span>
-          <span class="participant-action-cta">Provjeri status</span>
+          <span class="participant-action-number">03 · PRAĆENJE NAPRETKA</span>
+          <strong>Prati svoj napredak</strong>
+          <span class="participant-action-description">Pregledaj status prijave i odobrene kilometre.</span>
+          <span class="participant-action-cta">Provjeri napredak</span>
+        </a>
+        <a class="participant-action participant-action-award" href="./medal.html">
+          <span class="participant-action-number">04 · DIGITALNO PRIZNANJE</span>
+          <strong>Preuzmi priznanje</strong>
+          <span class="participant-action-description">Provjeri dostupnost medalje i personalizovane diplome.</span>
+          <span class="participant-action-cta">Otvori priznanje</span>
         </a>
       </nav>
       </div>
