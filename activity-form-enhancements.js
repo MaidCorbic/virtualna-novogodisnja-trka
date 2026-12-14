@@ -34,7 +34,7 @@
     codeInput.autocapitalize = "characters";
     codeInput.spellcheck = false;
     codeInput.addEventListener("blur", () => {
-      codeInput.value = codeInput.value.toUpperCase().replace(/\\s+/g, "");
+      codeInput.value = codeInput.value.toUpperCase().replace(/\s+/g, "");
     });
   }
   const tokenInput = field("access_token");
