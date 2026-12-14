@@ -21,7 +21,7 @@
       ${people.map((person,index)=>`
         <article class="tuzla-person-card">
           <div class="tuzla-person-photo-wrap">
-            <img class="tuzla-person-photo" src="${esc(person.image)}" alt="${esc(person.alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            <img class="tuzla-person-photo" src="${esc(person.image)}" alt="${esc(person.alt)}" loading="lazy" decoding="async">
             <span class="tuzla-person-number">TUZLA · 0${index+1}</span>
             <span class="tuzla-person-tag">${esc(person.role)}</span>
           </div>
@@ -35,8 +35,14 @@
     <p class="tuzla-people-foot">Biografske informacije i dodatno čitanje dostupni su kroz izvore na svakoj kartici. Fotografije su arhivske ili medijske ilustracije; autorska prava pripadaju navedenim izdavačima.</p>
   `;
   root.querySelectorAll(".tuzla-person-photo").forEach(img => img.addEventListener("error", () => {
-    img.style.opacity = "0";
-    img.parentElement.style.background = "linear-gradient(135deg,#24465a,#142b40)";
-    img.alt = "Portret trenutno nije dostupan";
+    const wrap = img.parentElement;
+    const initials = (img.alt || "Tuzla").split(/\\s+/).filter(Boolean).slice(0,2).map(part => part[0]).join("").toUpperCase();
+    img.remove();
+    wrap.classList.add("tuzla-person-photo-missing");
+    const fallback = document.createElement("span");
+    fallback.className = "tuzla-person-photo-fallback";
+    fallback.setAttribute("aria-hidden", "true");
+    fallback.textContent = initials;
+    wrap.appendChild(fallback);
   }, {once:true}));
 })();
