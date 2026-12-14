@@ -1039,3 +1039,83 @@
   #provjera-statusa .participant-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   #provjera-statusa .participant-status-metric{padding:11px 9px!important}
 }
+
+
+/* Memorial cover: use an actual press photograph, with the editorial credit visible. */
+.baric-notice__flyer{
+  display:flex!important;
+  flex-direction:column!important;
+  background:#e8dcc4!important;
+}
+.baric-notice__flyer img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:3 / 2!important;
+  object-fit:cover!important;
+  object-position:center 56%!important;
+  filter:sepia(.16) saturate(.72) contrast(.97)!important;
+}
+.baric-notice__flyer-copy{
+  position:relative!important;
+  inset:auto!important;
+  min-height:145px!important;
+  display:flex!important;
+  flex:1 0 auto!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:18px 22px 20px!important;
+  text-align:center!important;
+  background:
+    linear-gradient(90deg,rgba(89,67,43,.13),transparent 24%,transparent 76%,rgba(89,67,43,.13)),
+    linear-gradient(180deg,#efe5d2,#dfcfb2)!important;
+  border-top:1px solid rgba(91,68,42,.3)!important;
+}
+.baric-notice__flyer-copy>span{
+  display:inline-block!important;
+  padding:5px 9px!important;
+  border-top:1px solid rgba(91,68,42,.4)!important;
+  border-bottom:1px solid rgba(91,68,42,.4)!important;
+  color:#6d5236!important;
+}
+.baric-notice__flyer-copy h2{
+  margin:9px 0 6px!important;
+  font-size:35px!important;
+  letter-spacing:.16em!important;
+}
+.baric-notice__flyer-copy p{
+  max-width:34ch!important;
+  font-size:11px!important;
+  font-weight:600!important;
+}
+.baric-notice__flyer-copy small{
+  margin-top:8px!important;
+  padding-top:6px!important;
+  border-top:1px solid rgba(91,68,42,.27)!important;
+}
+.baric-notice__caption{
+  margin:7px 2px 0!important;
+  color:#756044!important;
+  font-size:8px!important;
+  line-height:1.5!important;
+}
+.baric-notice__caption a{
+  color:#4a6570!important;
+  font-weight:850!important;
+  text-decoration:underline!important;
+  text-underline-offset:2px!important;
+}
+@media(max-width:600px){
+  .baric-notice__flyer img{
+    height:auto!important;
+    aspect-ratio:3 / 2!important;
+    max-height:clamp(170px,29vh,245px)!important;
+    object-fit:cover!important;
+  }
+  .baric-notice__flyer-copy{
+    min-height:132px!important;
+    padding:15px 16px 17px!important;
+  }
+  .baric-notice__flyer-copy h2{font-size:31px!important}
+}
