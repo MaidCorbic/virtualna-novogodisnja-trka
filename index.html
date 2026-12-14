@@ -799,6 +799,17 @@
             <h2>Prijavi aktivnost</h2>
             <p class="activity-submit-intro-line">Nakon odobrene registracije prijavi jednu aktivnost po obrascu. Unesi datum, vrstu i stvarnu udaljenost, a zatim priloži dokaz ili odaberi ručni unos. Validne aktivnosti se automatski prihvataju nakon serverske provjere i ulaze u kilometražu.</p>
           </div>
+            <div class="activity-form-progress" id="activity-form-progress" aria-label="Napredak popunjavanja prijave">
+              <div class="activity-form-progress__top"><div><span class="activity-form-progress__eyebrow">TVOJA PRIJAVA</span><strong>Tri kratka koraka do prijave</strong></div><span class="activity-form-progress__count" id="activity-form-progress-count">0/3</span></div>
+              <div class="activity-form-progress__track" aria-hidden="true"><span id="activity-form-progress-bar"></span></div>
+              <ol class="activity-form-progress__steps">
+                <li id="activity-form-step-1" data-state="current"><span>01</span><div><strong>Podaci</strong><small>Pristup, aktivnost i datum</small></div></li>
+                <li id="activity-form-step-2" data-state="pending"><span>02</span><div><strong>Dokaz</strong><small>Fajl ili ručni unos</small></div></li>
+                <li id="activity-form-step-3" data-state="pending"><span>03</span><div><strong>Potvrda</strong><small>Provjera i slanje</small></div></li>
+              </ol>
+              <p class="activity-form-progress__hint" id="activity-form-progress-hint" aria-live="polite">Popuni osnovne podatke da pređeš na sljedeći korak.</p>
+              <p class="activity-form-progress__privacy">Nedovršeni tekstualni unos čuva se u ovoj kartici do 12 sati. Kod, token i priloženi fajlovi se ne čuvaju.</p>
+            </div>
           <div class="activity-submit-closed" id="activity-submit-closed" role="status">
             <strong>Prijava aktivnosti još nije otvorena.</strong>
             <span>Obrazac će se automatski otključati 15.12.2026. i biti dostupan do 15.01.2027. Do tada pripremi snimak ekrana ili drugi dokaz i sačuvaj jedinstveni kod učesnika i pristupni token koje si dobio/la nakon registracije.</span>
@@ -917,17 +928,7 @@
             </details>
           </div>
           <form id="activity-submit-form" class="activity-submit-form" novalidate>
-            <div class="activity-form-progress" id="activity-form-progress" aria-label="Napredak popunjavanja prijave">
-              <div class="activity-form-progress__top"><div><span class="activity-form-progress__eyebrow">TVOJA PRIJAVA</span><strong>Tri kratka koraka do prijave</strong></div><span class="activity-form-progress__count" id="activity-form-progress-count">0/3</span></div>
-              <div class="activity-form-progress__track" aria-hidden="true"><span id="activity-form-progress-bar"></span></div>
-              <ol class="activity-form-progress__steps">
-                <li id="activity-form-step-1" data-state="current"><span>01</span><div><strong>Podaci</strong><small>Pristup, aktivnost i datum</small></div></li>
-                <li id="activity-form-step-2" data-state="pending"><span>02</span><div><strong>Dokaz</strong><small>Fajl ili ručni unos</small></div></li>
-                <li id="activity-form-step-3" data-state="pending"><span>03</span><div><strong>Potvrda</strong><small>Provjera i slanje</small></div></li>
-              </ol>
-              <p class="activity-form-progress__hint" id="activity-form-progress-hint" aria-live="polite">Popuni osnovne podatke da pređeš na sljedeći korak.</p>
-              <p class="activity-form-progress__privacy">Nedovršeni tekstualni unos čuva se u ovoj kartici do 12 sati. Kod, token i priloženi fajlovi se ne čuvaju.</p>
-            </div>
+
             <fieldset disabled>
               <section class="activity-email-auth" id="activity-email-auth" aria-labelledby="activity-email-auth-title">
                 <span class="activity-email-auth__eyebrow">JEDNOSTAVNIJI PRISTUP</span>
