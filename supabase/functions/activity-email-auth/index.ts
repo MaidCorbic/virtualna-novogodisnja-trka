@@ -40,10 +40,8 @@ Deno.serve(async (req) => {
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  const resendKey = Deno.env.get("RESEND_API_KEY");
-  const from = Deno.env.get("RESEND_FROM_EMAIL");
-  if (!supabaseUrl || !serviceKey || !resendKey || !from) {
-    console.error("Activity email verification is not configured: required server secrets are missing.");
+  if (!supabaseUrl || !serviceKey) {
+    console.error("Activity email verification is not configured: Supabase secrets are missing.");
     return json(503, { error: "E-mail potvrda trenutno nije dostupna. Pokušaj kasnije ili koristi postojeći kod i token." });
   }
 
@@ -53,7 +51,31 @@ Deno.serve(async (req) => {
     console.info(JSON.stringify({ event: "activity_email_auth_started", trace_id: traceId, action }));
     const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
 
+    if (action === "revoke") {
+      const sessionToken = String(body?.session_token || "").trim();
+      if (!/^[0-9a-f]{64}$/.test(sessionToken)) {
+        return json(400, { error: "Sesija nije ispravna ili je već završena." });
+      }
+      const tokenHash = await keyedHash(serviceKey, "activity-email-session:" + sessionToken);
+      const { error: revokeError } = await admin.from("participant_activity_email_sessions")
+        .update({ revoked_at: new Date().toISOString() })
+        .eq("token_hash", tokenHash)
+        .is("revoked_at", null);
+      if (revokeError) {
+        console.error("Activity email session revocation failed:", revokeError.message);
+        return json(503, { error: "Sesiju trenutno nije moguće završiti. Pokušaj ponovo." });
+      }
+      console.info(JSON.stringify({ event: "activity_email_session_revoked", trace_id: traceId }));
+      return json(200, { success: true, message: "E-mail sesija je završena." });
+    }
+
     if (action === "request") {
+      const resendKey = Deno.env.get("RESEND_API_KEY");
+      const from = Deno.env.get("RESEND_FROM_EMAIL");
+      if (!resendKey || !from) {
+        console.error("Activity email delivery is not configured: Resend secrets are missing.");
+        return json(503, { error: "E-mail potvrda trenutno nije dostupna. Pokušaj kasnije ili koristi postojeći kod i token." });
+      }
       const email = String(body?.email || "").trim().toLowerCase();
       if (email.length < 5 || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         return json(400, { error: "Unesi ispravnu e-mail adresu." });
@@ -86,7 +108,10 @@ Deno.serve(async (req) => {
         console.error("Participant email lookup failed:", lookupError.message);
         return json(503, { error: "Provjera prijave trenutno nije dostupna." });
       }
-      if (!participant) return json(200, { success: true, message: genericMessage });
+      // Always return the same response shape for known and unknown addresses.
+      // Unknown addresses receive an unpersisted challenge ID; verification then
+      // follows the same generic failure path without revealing account existence.
+      if (!participant) return json(200, { success: true, challenge_id: crypto.randomUUID(), message: genericMessage });
 
       const otp = String(crypto.getRandomValues(new Uint32Array(1))[0] % 900000 + 100000);
       const challengeId = crypto.randomUUID();
