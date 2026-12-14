@@ -25,3 +25,27 @@
 @media(max-width:850px){.tuzla-people-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.tuzla-person-card{min-height:340px}.tuzla-person-photo-wrap{height:190px}.tuzla-person-copy{padding:15px}.tuzla-person-copy h3{font-size:17px}}
 @media(max-width:520px){.tuzla-people-section{border-radius:22px;padding:38px 14px;margin:26px 12px}.tuzla-people-grid{gap:10px}.tuzla-person-card{min-height:320px;border-radius:16px}.tuzla-person-photo-wrap{height:155px}.tuzla-person-copy{padding:12px}.tuzla-person-copy h3{font-size:15px}.tuzla-person-copy p{font-size:11px;line-height:1.55}.tuzla-person-tag{right:8px;bottom:8px;padding:5px 7px;font-size:8px}.tuzla-person-number{top:10px;left:10px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.tuzla-person-card,.tuzla-person-photo{transition:none}.tuzla-person-card:hover{transform:none}}
+
+
+/* Refined editorial treatment */
+.tuzla-people-section{padding-top:clamp(54px,6vw,88px);padding-bottom:clamp(48px,5vw,70px)}
+.tuzla-people-head{margin-bottom:38px}
+.tuzla-people-kicker{font-size:10px;letter-spacing:.22em}
+.tuzla-people-head h2{font-size:clamp(30px,4.3vw,48px);letter-spacing:-.05em}
+.tuzla-people-head p{font-size:14px;max-width:590px}
+.tuzla-people-grid{gap:20px}
+.tuzla-person-card{min-height:390px;border-radius:22px;border-color:rgba(226,203,159,.25);background:linear-gradient(155deg,rgba(255,255,255,.105),rgba(255,255,255,.035));box-shadow:0 14px 34px rgba(0,0,0,.2)}
+.tuzla-person-card:before{content:"";position:absolute;z-index:2;top:0;left:18px;right:18px;height:2px;background:linear-gradient(90deg,transparent,#d7b778,transparent);opacity:.75}
+.tuzla-person-photo-wrap{height:236px;background:linear-gradient(135deg,#34586a,#132c43)}
+.tuzla-person-photo{object-position:center 24%;filter:saturate(.9) contrast(1.03)}
+.tuzla-person-photo-wrap:after{inset:42% 0 0;background:linear-gradient(180deg,transparent,rgba(7,23,39,.72))}
+.tuzla-person-number{top:15px;left:15px;padding:7px 9px;border:1px solid rgba(255,255,255,.25);border-radius:8px;background:rgba(7,23,39,.45);font-size:9px;letter-spacing:.16em;backdrop-filter:blur(7px)}
+.tuzla-person-tag{right:14px;bottom:13px;padding:7px 11px;border-color:rgba(237,211,160,.38);background:rgba(7,23,39,.78);font-size:9px;letter-spacing:.14em}
+.tuzla-person-copy{padding:19px 20px 20px}
+.tuzla-person-copy h3{font-size:clamp(17px,1.5vw,20px);line-height:1.22;margin-bottom:9px}
+.tuzla-person-copy p{font-size:12px;line-height:1.75;color:#cbd7df;margin-bottom:18px}
+.tuzla-person-link{padding-top:10px;border-top:1px solid rgba(225,206,167,.16);width:100%;font-size:9px;letter-spacing:.12em}
+.tuzla-person-link span{margin-left:auto;font-size:14px}
+.tuzla-person-card:hover{transform:translateY(-6px);border-color:rgba(225,199,143,.72);box-shadow:0 23px 42px rgba(0,0,0,.3)}
+@media(max-width:850px){.tuzla-people-grid{gap:14px}.tuzla-person-card{min-height:365px}.tuzla-person-photo-wrap{height:205px}.tuzla-person-copy{padding:16px}}
+@media(max-width:520px){.tuzla-people-section{padding:38px 13px 34px}.tuzla-people-head{margin-bottom:25px}.tuzla-people-grid{gap:11px}.tuzla-person-card{min-height:350px;border-radius:17px}.tuzla-person-photo-wrap{height:168px}.tuzla-person-copy{padding:13px 12px 14px}.tuzla-person-copy h3{font-size:15px;line-height:1.25}.tuzla-person-copy p{font-size:11px;line-height:1.62;margin-bottom:13px}.tuzla-person-link{font-size:8px;letter-spacing:.08em}.tuzla-person-number{font-size:8px;padding:6px 7px}.tuzla-person-tag{font-size:8px;padding:6px 8px}}
