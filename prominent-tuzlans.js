@@ -36,7 +36,7 @@
   `;
   root.querySelectorAll(".tuzla-person-photo").forEach(img => img.addEventListener("error", () => {
     const wrap = img.parentElement;
-    const initials = (img.alt || "Tuzla").split(/\\s+/).filter(Boolean).slice(0,2).map(part => part[0]).join("").toUpperCase();
+    const initials = (img.alt || "Tuzla").split(/\s+/).filter(Boolean).slice(0,2).map(part => part[0]).join("").toUpperCase();
     img.remove();
     wrap.classList.add("tuzla-person-photo-missing");
     const fallback = document.createElement("span");
