@@ -21,7 +21,7 @@ import { raceSupabase } from "./supabase-client.js";
     const cached = cache.get(sortBy);
     if (cached && Date.now() - cached.at < 120000) return cached.rows;
     const all = [];
-    const pageSize = 100;
+    const pageSize = 50;
     let total = Infinity;
     for (let offset = 0; offset < total && offset < 10000; offset += pageSize) {
       const { data, error } = await raceSupabase.rpc("get_public_rankings", {
