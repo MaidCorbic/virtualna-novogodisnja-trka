@@ -35,9 +35,17 @@
       codeInput.value = codeInput.value.toUpperCase().replace(/\\s+/g, "");
     });
   }
+  const addFieldHint = (label, message, className) => {
+    if (!label || label.querySelector("." + className)) return;
+    const hint = document.createElement("small");
+    hint.className = className;
+    hint.textContent = message;
+    label.append(hint);
+  };
+  addFieldHint(codeLabel, "Format koda: VNT27-000001. Slova se automatski pretvaraju u velika.", "activity-credential-hint");
+  addFieldHint(tokenLabel, "Token je privatan i služi za potvrdu da si vlasnik prijave.", "activity-credential-hint");
   const noteCounter = document.createElement("span");
   noteCounter.className = "activity-note-counter";
-  noteCounter.setAttribute("aria-live", "polite");
   const updateNoteCounter = () => {
     if (!noteInput) return;
     noteCounter.textContent = noteInput.value.length + "/500 znakova";
