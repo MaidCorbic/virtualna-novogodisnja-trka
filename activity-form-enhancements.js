@@ -266,6 +266,11 @@
 
   form.addEventListener("submit", (event) => {
     if (previewConfirmed) return;
+    if (activeStep < 2) {
+      event.preventDefault();
+      if (validateActiveStep()) showStep(activeStep + 1);
+      return;
+    }
     if (!validateActiveStep() || !form.reportValidity()) return;
     event.preventDefault();
     event.stopImmediatePropagation();
