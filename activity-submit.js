@@ -273,6 +273,39 @@ if (form) {
   methodSelect?.addEventListener("change", syncSubmissionMethod);
   syncSubmissionMethod();
 
+  // Live progress reflects actual completion of the three submission stages.
+  const progressCount = document.querySelector("#activity-form-progress-count");
+  const progressBar = document.querySelector("#activity-form-progress-bar");
+  const progressHint = document.querySelector("#activity-form-progress-hint");
+  const progressSteps = [1, 2, 3].map((n) => document.querySelector("#activity-form-step-" + n));
+  const activityField = form.elements.namedItem("activity_type");
+  const distanceField = form.elements.namedItem("distance_km");
+  const dateField = form.elements.namedItem("activity_date");
+  const codeField = form.elements.namedItem("participant_code");
+  const tokenField = form.elements.namedItem("access_token");
+  const declarationField = form.elements.namedItem("activity_declaration");
+  const updateFormProgress = () => {
+    const basicsReady = Boolean(codeField?.value.trim() && tokenField?.value.trim() && activityField?.value && Number(distanceField?.value) > 0 && dateField?.value);
+    const manual = methodSelect?.value === "manual";
+    const proofReady = manual ? String(noteInput?.value || "").trim().length >= 10 : Boolean(validEvidence && evidenceChecks.length === 3 && evidenceChecks.every((item) => item.checked));
+    const states = [basicsReady, basicsReady && proofReady, basicsReady && proofReady && Boolean(declarationField?.checked)];
+    const completed = states.filter(Boolean).length;
+    if (progressCount) progressCount.textContent = completed + "/3";
+    if (progressBar) progressBar.style.width = (completed / 3 * 100) + "%";
+    progressSteps.forEach((step, i) => { if (step) step.dataset.state = states[i] ? "complete" : (i === 0 || states[i - 1]) ? "current" : "pending"; });
+    if (progressHint) progressHint.textContent = !basicsReady
+      ? t("Korak 1: unesi kod i token učesnika, vrstu aktivnosti, udaljenost i datum.")
+      : !proofReady
+        ? (manual ? t("Korak 2: opiši ručno unesenu aktivnost u napomeni (najmanje 10 znakova).") : t("Korak 2: priloži dokaz i potvrdi da su datum, vrsta aktivnosti i kilometraža čitljivi."))
+        : !declarationField?.checked
+          ? t("Korak 3: potvrdi tačnost podataka i pošalji prijavu na pregled.")
+          : t("Sve je popunjeno. Prijava je spremna za slanje.");
+  };
+  form.addEventListener("input", updateFormProgress);
+  form.addEventListener("change", updateFormProgress);
+  evidenceChecks.forEach((checkbox) => checkbox.addEventListener("change", updateFormProgress));
+  updateFormProgress();
+
   let activityWindowOpen = false;
   const closedNotice = document.querySelector("#activity-submit-closed");
   fieldset.disabled = true;
