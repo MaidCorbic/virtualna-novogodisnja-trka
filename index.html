@@ -238,11 +238,12 @@
   <link rel="stylesheet" href="./section-scrollspy.css?v=20261212-02">
   <link rel="stylesheet" href="./requested-desktop-awards-archive.css?v=20261212-01">
   <link rel="stylesheet" href="./requested-final-interaction.css?v=20261212-02">
-  <link rel="stylesheet" href="./volunteer-brand-refinement.css?v=20261214-02">
+  <link rel="stylesheet" href="./volunteer-brand-refinement.css?v=20261214-03">
 
 
 
 
+  <link rel="stylesheet" href="./experience-refinement.css?v=20261214-01">
 </head>
 <body>
 
@@ -427,7 +428,12 @@
   </div>
 
 
-  <main id="glavni-sadrzaj">
+      <aside class="site-welcome" id="site-welcome" role="status" aria-live="polite" aria-label="Dobrodošlica">
+      <div class="site-welcome-mark" aria-hidden="true">✦</div>
+      <div class="site-welcome-copy"><span>DOBRO DOŠAO / DOBRO DOŠLA</span><strong>Dobro došao/la na Virtualnu novogodišnju trku!</strong><p>Iz Tuzle zajedno ulazimo u novu godinu — korak po korak.</p></div>
+      <button type="button" class="site-welcome-close" id="site-welcome-close" aria-label="Zatvori poruku dobrodošlice">×</button>
+    </aside>
+<main id="glavni-sadrzaj">
     <section class="hero" id="pocetak">
       <div class="hero-carousel" id="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Novogodišnja Tuzla">
         <div class="hero-carousel-slide is-active" data-title="Praznični sjaj Gradskog parka" data-title-en="Festive lights in the City Park" data-title-de="Festliche Lichter im Stadtpark" data-credit='<a href="https://tztz.ba/ba/tuzla-uskoro-u-novodisnjem-ruhu-pocelo-ukrasavanje-grada/" target="_blank" rel="noopener">Foto: BH Reporter / Mersiha Bajrić-Bešić</a> · <a href="https://tztz.ba/ba/tuzla-uskoro-u-novodisnjem-ruhu-pocelo-ukrasavanje-grada/" target="_blank" rel="noopener">Izvor: Turistička zajednica grada Tuzla</a>' data-credit-en='<a href="https://tztz.ba/ba/tuzla-uskoro-u-novodisnjem-ruhu-pocelo-ukrasavanje-grada/" target="_blank" rel="noopener">Photo: BH Reporter / Mersiha Bajrić-Bešić</a> · <a href="https://tztz.ba/ba/tuzla-uskoro-u-novodisnjem-ruhu-pocelo-ukrasavanje-grada/" target="_blank" rel="noopener">Source: Tuzla Tourist Board</a>' data-credit-de='<a href="https://tztz.ba/ba/tuzla-uskoro-u-novodisnjem-ruhu-pocelo-ukrasavanje-grada/" target="_blank" rel="noopener">Foto: BH Reporter / Mersiha Bajrić-Bešić</a> · <a href="https://tztz.ba/ba/tuzla-uskoro-u-novodisnjem-ruhu-pocelo-ukrasavanje-grada/" target="_blank" rel="noopener">Quelle: Tourismusverband Tuzla</a>' aria-hidden="false">
@@ -487,7 +493,17 @@
             </ol>
           </aside>
         </div>
-        <div class="hero-bottomline">
+        <div class="hero-city-photo-pair" aria-label="Dodatne fotografije stvarnih lokacija u Tuzli">
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/The_city_of_Tuzla.jpg/640px-The_city_of_Tuzla.jpg" alt="Panorama centra Tuzle, autentična fotografija grada" loading="lazy" decoding="async">
+          <figcaption><a href="https://commons.wikimedia.org/wiki/File:The_city_of_Tuzla.jpg" target="_blank" rel="noopener">Panorama Tuzle · Louis-F. Stahl · CC BY-SA 3.0 DE</a></figcaption>
+        </figure>
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/TrgSlobode_IPW.jpg/640px-TrgSlobode_IPW.jpg" alt="Trg slobode u Tuzli, autentična fotografija" loading="lazy" decoding="async">
+          <figcaption><a href="https://commons.wikimedia.org/wiki/File:TrgSlobode_IPW.jpg" target="_blank" rel="noopener">Trg slobode · KalyEV. · CC BY-SA 4.0</a></figcaption>
+        </figure>
+      </div>
+      <div class="hero-bottomline">
         <div class="wrap hero-carousel-bar">
           <div class="hero-slide-copy">
             <span class="hero-slide-kicker">PRAZNIČNA TUZLA</span>
@@ -1049,6 +1065,14 @@
             <summary>Hoće li moje puno ime biti prikazano na startnom broju?</summary>
             <p><strong>Puno ime prikazuje se samo uz tvoju saglasnost za javni prikaz imena.</strong> Ako saglasnost nije data, koristi se anonimizirani prikaz učesnika, u skladu s pravilima privatnosti i javne rang-liste.</p>
           </details>
+          <details class="faq-item">
+            <summary>Mogu li digitalnu medalju i diplomu preuzeti na telefonu?</summary>
+            <p><strong>Da.</strong> Stranica digitalnog priznanja prilagođena je i mobilnim uređajima. Nakon što organizator potvrdi uslove, otvori <a href="./medal.html">stranicu priznanja</a> na telefonu i prati upute za pregled ili preuzimanje.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Mogu li podijeliti svoje digitalno priznanje?</summary>
+            <p><strong>Da.</strong> Nakon preuzimanja možeš sačuvati medalju ili diplomu na svom uređaju i podijeliti ih kao uspomenu na završeni izazov. Prije objave provjeri da li dokument sadrži podatke koje želiš javno prikazati.</p>
+          </details>
         </div>
       </section>
     </div>
@@ -1347,9 +1371,9 @@
       <div class="participant-zone-heading">
         <div class="section-kicker">VIRTUALNA NOVOGODIŠNJA TRKA · 2026/2027</div>
         <h2 id="participant-zone-title">Zona za <em>učesnike.</em></h2>
-        <p>Četiri jasna koraka vode te od prijave do digitalnog priznanja — sve važne funkcije nalaze se na jednom mjestu.</p>
+        <p>Šest korisnih prečica vode te od prijave do digitalnog priznanja — sve važne funkcije i informacije nalaze se na jednom mjestu.</p>
       </div>
-      <nav class="participant-quick-nav" aria-label="Četiri koraka za učesnike">
+      <nav class="participant-quick-nav" aria-label="Šest korisnih prečica za učesnike">
         <a class="participant-action participant-action-register" href="#registracijski-obrazac">
           <span class="participant-action-number">01 · PRIJAVA</span>
           <strong>Prijava učesnika</strong>
@@ -1373,6 +1397,18 @@
           <strong>Preuzmi priznanje</strong>
           <span class="participant-action-description">Provjeri dostupnost medalje i personalizovane diplome.</span>
           <span class="participant-action-cta">Otvori priznanje</span>
+        </a>
+        <a class="participant-action participant-action-rules" href="#pravila">
+          <span class="participant-action-number">05 · PRAVILA I ROKOVI</span>
+          <strong>Pravila i rokovi</strong>
+          <span class="participant-action-description">Provjeri uslove, datume i važne informacije prije slanja aktivnosti.</span>
+          <span class="participant-action-cta">Pogledaj pravila</span>
+        </a>
+        <a class="participant-action participant-action-help" href="#pitanja">
+          <span class="participant-action-number">06 · POMOĆ I PODRŠKA</span>
+          <strong>Pronađi odgovor</strong>
+          <span class="participant-action-description">Brzo pronađi odgovore na česta pitanja i načine kontakta.</span>
+          <span class="participant-action-cta">Otvori pitanja</span>
         </a>
       </nav>
       </div>
@@ -2038,6 +2074,7 @@
   <script src="./tuzla-history-book.js?v=20261208-06" defer></script>
   <script src="./tuzla-postcards.js?v=20261208-04" defer></script>
   <script src="./hero-typewriter.js?v=20261208-01" defer></script>
+  <script src="./experience-refinement.js?v=20261214-01" defer></script>
   <script src="./new-year-progress.js?v=20261129-03" defer></script>
   <script src="./new-year-countdown.js?v=20261209-04" defer></script>
   <script src="./tuzla-video.js?v=20261208-02" defer></script>
