@@ -58,7 +58,9 @@ if (form) {
   });
   emailSendButton?.addEventListener("click", async () => {
     const email = String(activityEmail?.value || "").trim().toLowerCase();
+    activityEmail?.setCustomValidity("");
     if (!activityEmail?.checkValidity()) { activityEmail?.reportValidity(); activityEmail?.focus(); return; }
+    activityEmail?.setCustomValidity(t("Potvrdi e-mail adresu ili otvori opciju za kod i token."));
     emailSendButton.disabled = true;
     setEmailStatus("Šaljemo kod na registrovanu e-mail adresu…");
     try {
