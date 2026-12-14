@@ -1,0 +1,903 @@
+/* Final responsive refinement — header, participant tools, finisher wall and event timeline. */
+
+/* Header: reserve its own space in normal document flow and keep the brand self-contained. */
+.site-header{
+  position:relative!important;
+  z-index:120!important;
+  isolation:isolate!important;
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+}
+.site-header .santa-runway,
+.site-header .brand-edition-separator,
+.site-header .brand-edition-mark{display:none!important}
+.site-header .brand{
+  position:relative!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex:0 1 auto!important;
+  gap:12px!important;
+  width:max-content!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  transform:none!important;
+  text-decoration:none!important;
+}
+.site-header .brand-logo{
+  display:block!important;
+  flex:0 0 58px!important;
+  width:58px!important;
+  height:58px!important;
+  max-width:58px!important;
+  max-height:58px!important;
+  object-fit:contain!important;
+  position:static!important;
+  transform:none!important;
+}
+.site-header .brand-copy{
+  display:grid!important;
+  gap:3px!important;
+  min-width:0!important;
+  max-width:150px!important;
+  line-height:1.1!important;
+  white-space:normal!important;
+}
+.site-header .brand-copy strong{
+  display:block!important;
+  color:#17334c!important;
+  font-size:12px!important;
+  font-weight:900!important;
+  letter-spacing:.17em!important;
+  line-height:1.15!important;
+}
+.site-header .brand-copy small{
+  display:block!important;
+  color:#6c7f91!important;
+  font-size:9px!important;
+  font-weight:800!important;
+  letter-spacing:.13em!important;
+  line-height:1.35!important;
+}
+html[data-theme="dark"] .site-header .brand-copy strong{color:#f1f5f9!important}
+html[data-theme="dark"] .site-header .brand-copy small{color:#afbfce!important}
+
+/* Wide desktop: two deliberately separated columns; the navigation may wrap,
+   but it can never sit on top of the logo or the page content. */
+@media(min-width:1280px){
+  .site-header{height:auto!important;min-height:84px!important}
+  .site-header>.header-inner{
+    display:grid!important;
+    grid-template-columns:minmax(178px,220px) minmax(0,1fr)!important;
+    align-items:center!important;
+    gap:12px 24px!important;
+    width:min(100% - 48px,1480px)!important;
+    max-width:1480px!important;
+    height:auto!important;
+    min-height:84px!important;
+    padding:12px 0!important;
+    overflow:visible!important;
+    box-sizing:border-box!important;
+  }
+  .site-header .brand{grid-column:1!important;grid-row:1!important}
+  .site-header .brand-logo{flex-basis:60px!important;width:60px!important;height:60px!important;max-width:60px!important;max-height:60px!important}
+  .site-header .brand-copy{max-width:145px!important}
+  .site-header .brand-copy strong{font-size:12px!important}
+  .site-header .brand-copy small{font-size:9px!important}
+  .site-header .menu-toggle{display:none!important}
+  .site-header .mobile-header-social{display:none!important}
+  .site-header #glavna-navigacija{
+    position:static!important;
+    inset:auto!important;
+    z-index:auto!important;
+    grid-column:2!important;
+    grid-row:1!important;
+    display:flex!important;
+    flex:1 1 auto!important;
+    flex-flow:row wrap!important;
+    align-items:center!important;
+    align-content:center!important;
+    justify-content:flex-end!important;
+    gap:7px 12px!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    max-height:none!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:visible!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    transform:none!important;
+  }
+  .site-header #glavna-navigacija>.nav-mobile-group{
+    display:flex!important;
+    flex:0 1 auto!important;
+    flex-flow:row wrap!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    gap:3px 5px!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    background:transparent!important;
+  }
+  .site-header #glavna-navigacija .nav-mobile-heading{display:none!important}
+  .site-header #glavna-navigacija a{
+    display:inline-flex!important;
+    flex:0 1 auto!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-height:32px!important;
+    max-width:100%!important;
+    margin:0!important;
+    padding:6px 7px!important;
+    border-radius:8px!important;
+    font-size:10px!important;
+    line-height:1.25!important;
+    white-space:normal!important;
+    text-align:center!important;
+  }
+  .site-header #glavna-navigacija .nav-tools{
+    display:flex!important;
+    flex-flow:row wrap!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    gap:5px!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+  }
+  .site-header #glavna-navigacija .nav-tools>button,
+  .site-header #glavna-navigacija .language-picker{flex:0 0 auto!important}
+}
+@media(min-width:1280px) and (max-width:1439px){
+  .site-header>.header-inner{grid-template-columns:minmax(160px,185px) minmax(0,1fr)!important;gap:10px 16px!important}
+  .site-header .brand{gap:9px!important}
+  .site-header .brand-logo{flex-basis:52px!important;width:52px!important;height:52px!important;max-width:52px!important;max-height:52px!important}
+  .site-header .brand-copy strong{font-size:10px!important;letter-spacing:.14em!important}
+  .site-header .brand-copy small{font-size:8px!important;letter-spacing:.1em!important}
+  .site-header #glavna-navigacija{gap:5px 7px!important}
+  .site-header #glavna-navigacija a{font-size:9px!important;padding:5px 5px!important}
+}
+
+/* Tablet and phone: compact logo row, no decorative elements floating over content. */
+@media(max-width:1279px){
+  .site-header{height:auto!important;min-height:66px!important}
+  .site-header>.header-inner{
+    height:auto!important;
+    min-height:66px!important;
+    padding-top:8px!important;
+    padding-bottom:8px!important;
+    align-items:center!important;
+    overflow:visible!important;
+  }
+  .site-header .brand{gap:9px!important;max-width:min(58vw,360px)!important}
+  .site-header .brand-logo{
+    flex-basis:48px!important;
+    width:48px!important;
+    height:48px!important;
+    max-width:48px!important;
+    max-height:48px!important;
+  }
+  .site-header .brand-copy{max-width:150px!important}
+  .site-header .brand-copy strong{font-size:11px!important;letter-spacing:.14em!important}
+  .site-header .brand-copy small{font-size:8px!important;letter-spacing:.1em!important}
+  .site-header .menu-toggle{flex:0 0 42px!important;width:42px!important;height:42px!important}
+  .site-header #glavna-navigacija.is-open{
+    z-index:1500!important;
+    max-height:min(76vh,680px)!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+  }
+}
+@media(max-width:760px){
+  .site-header{min-height:64px!important}
+  .site-header>.header-inner{min-height:64px!important;gap:6px!important}
+  .site-header .brand{gap:7px!important;max-width:calc(100vw - 150px)!important}
+  .site-header .brand-logo{flex-basis:43px!important;width:43px!important;height:43px!important;max-width:43px!important;max-height:43px!important}
+  .site-header .brand-copy{max-width:118px!important;gap:2px!important}
+  .site-header .brand-copy strong{font-size:10px!important;letter-spacing:.12em!important}
+  .site-header .brand-copy small{font-size:7.5px!important;letter-spacing:.09em!important}
+  .site-header .menu-toggle{flex-basis:40px!important;width:40px!important;height:40px!important}
+}
+@media(max-width:370px){
+  .site-header .brand{max-width:calc(100vw - 136px)!important}
+  .site-header .brand-logo{flex-basis:39px!important;width:39px!important;height:39px!important;max-width:39px!important;max-height:39px!important}
+  .site-header .brand-copy strong{font-size:9px!important}
+  .site-header .brand-copy small{font-size:7px!important}
+}
+
+/* Consistent vertical rhythm for the public-community tools. */
+.public-community-insights{
+  gap:clamp(20px,2.5vw,30px)!important;
+}
+#tuzla-archive-tool,
+#zid-finishera{
+  box-sizing:border-box!important;
+  min-width:0!important;
+  scroll-margin-top:110px!important;
+}
+
+/* Participant toolkit — premium dark workspace, separated into clear tasks. */
+#tuzla-archive-tool{
+  position:relative!important;
+  isolation:isolate!important;
+  width:min(100%,1040px)!important;
+  max-width:1040px!important;
+  margin:0 auto 30px!important;
+  padding:clamp(22px,3.3vw,38px)!important;
+  overflow:hidden!important;
+  border:1px solid rgba(198,178,135,.4)!important;
+  border-radius:25px!important;
+  color:#edf5fb!important;
+  background:
+    radial-gradient(ellipse at 10% 0%,rgba(60,136,172,.22),transparent 42%),
+    radial-gradient(ellipse at 100% 100%,rgba(187,145,75,.12),transparent 38%),
+    linear-gradient(145deg,#0c2137 0%,#102d46 55%,#0c243b 100%)!important;
+  box-shadow:0 22px 56px rgba(4,20,37,.22),inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+#tuzla-archive-tool::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  opacity:.18;
+  background-image:radial-gradient(rgba(239,215,172,.65) .65px,transparent .65px);
+  background-size:21px 21px;
+  mask-image:linear-gradient(130deg,#000,transparent 70%);
+}
+#tuzla-archive-tool .tuzla-archive-tool__heading{
+  max-width:760px!important;
+  margin:0 auto 24px!important;
+  text-align:center!important;
+}
+#tuzla-archive-tool .tuzla-archive-tool__kicker{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  margin-bottom:9px!important;
+  color:#e8c98d!important;
+  font-size:9px!important;
+  font-weight:900!important;
+  letter-spacing:.2em!important;
+}
+#tuzla-archive-tool .tuzla-archive-tool__kicker::before,
+#tuzla-archive-tool .tuzla-archive-tool__kicker::after{
+  content:"";
+  width:18px;
+  height:1px;
+  background:rgba(232,201,141,.65);
+}
+#tuzla-archive-tool .tuzla-archive-tool__heading h3{
+  margin:0 0 10px!important;
+  color:#fff!important;
+  font-size:clamp(24px,3vw,34px)!important;
+  line-height:1.13!important;
+  letter-spacing:-.035em!important;
+  text-wrap:balance!important;
+}
+#tuzla-archive-tool .tuzla-archive-tool__heading p{
+  max-width:65ch!important;
+  margin:0 auto!important;
+  color:#bdccda!important;
+  font-size:13px!important;
+  line-height:1.7!important;
+}
+#tuzla-archive-tool .tuzla-archive-tool__panel{
+  display:grid!important;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;
+  align-items:stretch!important;
+  gap:14px!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#tuzla-archive-tool .tuzla-archive-tool__field,
+#tuzla-archive-tool .tuzla-archive-tool__result{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  min-width:0!important;
+  padding:clamp(17px,2.2vw,24px)!important;
+  border:1px solid rgba(189,210,228,.17)!important;
+  border-radius:18px!important;
+  background:rgba(255,255,255,.055)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+#tuzla-archive-tool .tuzla-archive-tool__field label{
+  display:block!important;
+  margin-bottom:9px!important;
+  color:#c2d5e4!important;
+  font-size:9px!important;
+  font-weight:900!important;
+  letter-spacing:.13em!important;
+}
+#tuzla-archive-tool .tuzla-archive-tool__field input{
+  width:100%!important;
+  min-height:54px!important;
+  padding:10px 14px!important;
+  border:1px solid rgba(182,209,229,.3)!important;
+  border-radius:12px!important;
+  background:#102a42!important;
+  color:#fff!important;
+  color-scheme:dark!important;
+  font:800 25px/1.2 Inter,system-ui,sans-serif!important;
+  font-variant-numeric:tabular-nums!important;
+}
+#tuzla-archive-tool .tuzla-archive-tool__field small{
+  margin-top:10px!important;
+  color:#aebfd0!important;
+  font-size:11px!important;
+  line-height:1.55!important;
+}
+#tuzla-archive-tool .tuzla-archive-tool__result>span{
+  color:#c1d2df!important;
+  font-size:9px!important;
+  font-weight:900!important;
+  letter-spacing:.15em!important;
+}
+#tuzla-archive-tool .tuzla-archive-tool__result>strong{
+  display:block!important;
+  margin:8px 0!important;
+  color:#f2d49b!important;
+  font-size:clamp(29px,4vw,42px)!important;
+  font-weight:850!important;
+  line-height:1.08!important;
+  letter-spacing:-.04em!important;
+  font-variant-numeric:tabular-nums!important;
+}
+#tuzla-archive-tool .tuzla-archive-tool__result>small{
+  color:#b9cbd9!important;
+  font-size:11px!important;
+  line-height:1.55!important;
+}
+#tuzla-archive-tool .tuzla-archive-tool__bar{
+  height:9px!important;
+  margin-top:18px!important;
+  overflow:hidden!important;
+  border-radius:999px!important;
+  background:rgba(255,255,255,.12)!important;
+}
+#tuzla-archive-tool .tuzla-archive-tool__bar span{
+  display:block!important;
+  width:0;
+  height:100%!important;
+  border-radius:inherit!important;
+  background:linear-gradient(90deg,#4ba9a0,#e8c98d)!important;
+  box-shadow:0 0 18px rgba(93,198,178,.38)!important;
+  transition:width .35s ease!important;
+}
+#tuzla-archive-tool .tuzla-archive-tool__privacy{
+  margin:14px 0 0!important;
+  color:#a9bdcc!important;
+  font-size:10px!important;
+  line-height:1.6!important;
+  text-align:center!important;
+}
+
+/* Pace calculator: clear inputs on the left, readable outputs on the right. */
+#tuzla-pace-tool{
+  position:relative!important;
+  margin-top:26px!important;
+  padding:clamp(18px,2.8vw,28px)!important;
+  border:1px solid rgba(192,213,230,.2)!important;
+  border-radius:20px!important;
+  background:linear-gradient(140deg,rgba(5,22,38,.55),rgba(17,52,74,.72))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.055)!important;
+}
+.tuzla-pace-tool__heading{
+  display:flex!important;
+  align-items:flex-start!important;
+  justify-content:space-between!important;
+  gap:16px!important;
+  margin-bottom:20px!important;
+}
+.tuzla-pace-tool__eyebrow{
+  display:block!important;
+  margin-bottom:7px!important;
+  color:#e4c88f!important;
+  font-size:9px!important;
+  font-weight:900!important;
+  letter-spacing:.18em!important;
+}
+.tuzla-pace-tool__heading h4{
+  margin:0 0 7px!important;
+  color:#f5f8fc!important;
+  font-size:clamp(18px,2.2vw,24px)!important;
+  line-height:1.2!important;
+  letter-spacing:-.025em!important;
+}
+.tuzla-pace-tool__heading p{
+  max-width:65ch!important;
+  margin:0!important;
+  color:#b8cbd9!important;
+  font-size:12px!important;
+  line-height:1.65!important;
+}
+.tuzla-pace-tool__mark{
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 56px!important;
+  width:56px!important;
+  height:56px!important;
+  border:1px solid rgba(225,197,139,.38)!important;
+  border-radius:16px!important;
+  background:linear-gradient(145deg,rgba(221,192,135,.17),rgba(221,192,135,.035))!important;
+  color:#f1d5a0!important;
+  font-size:11px!important;
+  font-weight:900!important;
+  letter-spacing:.08em!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.13)!important;
+}
+.tuzla-pace-tool__workspace{
+  display:grid!important;
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important;
+  align-items:stretch!important;
+  gap:14px!important;
+}
+.tuzla-pace-tool__inputs{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-content:start!important;
+  gap:13px!important;
+  padding:17px!important;
+  border:1px solid rgba(197,217,231,.14)!important;
+  border-radius:15px!important;
+  background:rgba(255,255,255,.045)!important;
+}
+.tuzla-pace-tool__field{display:grid!important;gap:7px!important;min-width:0!important}
+.tuzla-pace-tool__field--distance{grid-column:1/-1!important}
+.tuzla-pace-tool__field label{
+  color:#c4d3df!important;
+  font-size:9px!important;
+  font-weight:900!important;
+  letter-spacing:.12em!important;
+}
+.tuzla-pace-tool__input-wrap{
+  display:flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  min-width:0!important;
+  min-height:46px!important;
+  padding:0 11px!important;
+  border:1px solid rgba(179,207,225,.24)!important;
+  border-radius:10px!important;
+  background:#102a41!important;
+}
+.tuzla-pace-tool__input-wrap:focus-within{
+  border-color:#83b9d1!important;
+  box-shadow:0 0 0 3px rgba(108,176,210,.13)!important;
+}
+.tuzla-pace-tool__input-wrap input{
+  width:100%!important;
+  min-width:0!important;
+  min-height:42px!important;
+  padding:8px 0!important;
+  border:0!important;
+  outline:0!important;
+  background:transparent!important;
+  color:#fff!important;
+  color-scheme:dark!important;
+  font:750 18px/1.2 Inter,system-ui,sans-serif!important;
+  font-variant-numeric:tabular-nums!important;
+}
+.tuzla-pace-tool__input-wrap span{
+  flex:0 0 auto!important;
+  color:#a9c0d0!important;
+  font-size:10px!important;
+  font-weight:800!important;
+}
+.tuzla-pace-tool__input-hint{
+  grid-column:1/-1!important;
+  margin:0!important;
+  color:#9fb3c4!important;
+  font-size:10px!important;
+  line-height:1.5!important;
+}
+.tuzla-pace-tool__results{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-content:start!important;
+  gap:10px!important;
+  min-width:0!important;
+}
+.tuzla-pace-tool__metric{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  min-width:0!important;
+  min-height:95px!important;
+  padding:15px!important;
+  border:1px solid rgba(199,219,233,.15)!important;
+  border-radius:14px!important;
+  background:rgba(255,255,255,.055)!important;
+}
+.tuzla-pace-tool__metric>span{
+  color:#b8cbda!important;
+  font-size:8px!important;
+  font-weight:900!important;
+  letter-spacing:.13em!important;
+}
+.tuzla-pace-tool__metric>strong{
+  display:block!important;
+  margin-top:8px!important;
+  color:#f0d39a!important;
+  font-size:clamp(23px,2.5vw,31px)!important;
+  line-height:1.08!important;
+  letter-spacing:-.035em!important;
+  font-variant-numeric:tabular-nums!important;
+  white-space:nowrap!important;
+}
+.tuzla-pace-tool__metric>strong small{
+  display:inline!important;
+  color:#b9cbd7!important;
+  font-size:10px!important;
+  font-weight:700!important;
+  letter-spacing:0!important;
+}
+.tuzla-pace-tool__rank{
+  grid-column:1/-1!important;
+  min-width:0!important;
+  padding:16px!important;
+  border:1px solid rgba(226,199,147,.3)!important;
+  border-radius:14px!important;
+  background:linear-gradient(125deg,rgba(194,155,91,.13),rgba(255,255,255,.045))!important;
+}
+.tuzla-pace-tool__rank-top{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex-wrap:wrap!important;
+  gap:7px!important;
+  color:#c1d2de!important;
+  font-size:8px!important;
+  font-weight:900!important;
+  letter-spacing:.12em!important;
+}
+.tuzla-pace-tool__rank-tag{
+  color:#f0d39a!important;
+  font-variant-numeric:tabular-nums!important;
+}
+.tuzla-pace-tool__rank>strong{
+  display:block!important;
+  margin:8px 0 5px!important;
+  color:#fff!important;
+  font-size:19px!important;
+  line-height:1.2!important;
+}
+.tuzla-pace-tool__rank>p{
+  margin:0!important;
+  color:#b7c9d7!important;
+  font-size:10px!important;
+  line-height:1.55!important;
+}
+.tuzla-pace-tool__meter{
+  height:6px!important;
+  margin-top:13px!important;
+  overflow:hidden!important;
+  border-radius:999px!important;
+  background:rgba(255,255,255,.12)!important;
+}
+.tuzla-pace-tool__meter span{
+  display:block!important;
+  width:55%;
+  height:100%!important;
+  border-radius:inherit!important;
+  background:linear-gradient(90deg,#4b8e99,#e8c98d)!important;
+  box-shadow:0 0 14px rgba(117,193,188,.3)!important;
+  transition:width .3s ease!important;
+}
+.tuzla-pace-tool__disclaimer{
+  margin:14px 0 0!important;
+  color:#94aabd!important;
+  font-size:9px!important;
+  line-height:1.6!important;
+}
+
+/* Finisher wall — stronger editorial hierarchy, premium cards and more breathing room. */
+#zid-finishera{
+  position:relative!important;
+  isolation:isolate!important;
+  width:min(100%,1120px)!important;
+  max-width:1120px!important;
+  margin:0 auto!important;
+  padding:clamp(24px,3.6vw,40px)!important;
+  overflow:hidden!important;
+  border:1px solid rgba(199,181,143,.34)!important;
+  border-radius:26px!important;
+  background:
+    radial-gradient(ellipse at 85% 4%,rgba(63,135,171,.2),transparent 37%),
+    radial-gradient(ellipse at 14% 100%,rgba(194,155,91,.11),transparent 40%),
+    linear-gradient(145deg,#0d263d 0%,#102e47 55%,#0b2136 100%)!important;
+  box-shadow:0 24px 55px rgba(5,22,40,.19),inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+#zid-finishera::before{
+  content:"FINISHER CLUB · TUZLA 2026/27"!important;
+  display:block!important;
+  width:max-content!important;
+  max-width:100%!important;
+  margin:0 auto 13px!important;
+  padding:7px 12px!important;
+  border:1px solid rgba(226,199,147,.29)!important;
+  border-radius:999px!important;
+  background:rgba(226,199,147,.07)!important;
+  color:#ecd39e!important;
+  font-size:8px!important;
+  font-weight:900!important;
+  letter-spacing:.17em!important;
+  text-align:center!important;
+}
+#zid-finishera>.section-kicker{
+  margin:0 0 8px!important;
+  color:#d8bd87!important;
+  font-size:9px!important;
+  font-weight:900!important;
+  letter-spacing:.2em!important;
+  text-align:center!important;
+}
+#zid-finishera>h3{
+  margin:0 0 9px!important;
+  color:#f7f9fc!important;
+  font-size:clamp(25px,3.1vw,36px)!important;
+  font-weight:850!important;
+  line-height:1.12!important;
+  letter-spacing:-.04em!important;
+  text-align:center!important;
+}
+#zid-finishera>p{
+  max-width:68ch!important;
+  margin:0 auto 22px!important;
+  color:#bdcbd7!important;
+  font-size:12px!important;
+  line-height:1.7!important;
+  text-align:center!important;
+}
+#zid-finishera .finisher-wall-grid{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr))!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+  gap:13px!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0 auto!important;
+}
+#zid-finishera .finisher-wall-card{
+  position:relative!important;
+  display:grid!important;
+  align-content:start!important;
+  gap:8px!important;
+  min-width:0!important;
+  min-height:136px!important;
+  padding:19px!important;
+  overflow:hidden!important;
+  border:1px solid rgba(211,201,173,.2)!important;
+  border-radius:17px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025))!important;
+  box-shadow:0 12px 25px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.065)!important;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important;
+}
+#zid-finishera .finisher-wall-card::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:14px;
+  right:14px;
+  height:2px;
+  border-radius:0 0 999px 999px;
+  background:linear-gradient(90deg,transparent,#e8c98d,transparent);
+  opacity:.75;
+}
+#zid-finishera .finisher-wall-card:hover{
+  transform:translateY(-3px)!important;
+  border-color:rgba(232,201,141,.55)!important;
+  box-shadow:0 18px 32px rgba(0,0,0,.19),0 0 18px rgba(232,201,141,.07)!important;
+}
+#zid-finishera .finisher-wall-mark{
+  color:#e7cd9b!important;
+  font-size:8px!important;
+  font-weight:900!important;
+  letter-spacing:.18em!important;
+}
+#zid-finishera .finisher-wall-card strong{
+  color:#f5f8fb!important;
+  font-size:14px!important;
+  font-weight:800!important;
+  line-height:1.35!important;
+  overflow-wrap:anywhere!important;
+}
+#zid-finishera .finisher-wall-card b{
+  color:#f0d39a!important;
+  font-size:clamp(22px,2.5vw,28px)!important;
+  font-weight:900!important;
+  line-height:1.05!important;
+  font-variant-numeric:tabular-nums!important;
+}
+#zid-finishera .finisher-wall-card small{
+  color:#afc1d0!important;
+  font-size:10px!important;
+  line-height:1.5!important;
+}
+#zid-finishera .community-empty{
+  grid-column:1/-1!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:22px!important;
+  border:1px dashed rgba(220,203,169,.35)!important;
+  border-radius:15px!important;
+  color:#c6d4df!important;
+  background:rgba(255,255,255,.035)!important;
+  text-align:center!important;
+}
+
+/* Event timeline — luminous milestones, clear dates and deliberate mobile stacking. */
+.hero-timeline{
+  position:relative!important;
+  isolation:isolate!important;
+  width:100%!important;
+  max-width:440px!important;
+  min-width:0!important;
+  margin-inline:auto!important;
+  padding:clamp(19px,2.5vw,27px)!important;
+  overflow:hidden!important;
+  border:1px solid rgba(221,194,145,.42)!important;
+  border-radius:22px!important;
+  color:#f4f8fb!important;
+  background:
+    radial-gradient(ellipse at 92% 0%,rgba(88,159,186,.22),transparent 44%),
+    linear-gradient(145deg,rgba(8,28,47,.96),rgba(17,52,70,.94))!important;
+  box-shadow:0 18px 42px rgba(4,18,33,.22),inset 0 1px 0 rgba(255,255,255,.09)!important;
+  backdrop-filter:blur(12px)!important;
+  animation:heroTimelineGlow 8s ease-in-out infinite!important;
+}
+.hero-timeline::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  opacity:.17;
+  background-image:radial-gradient(rgba(255,255,255,.72) .65px,transparent .65px);
+  background-size:18px 18px;
+  mask-image:linear-gradient(135deg,#000,transparent 68%);
+}
+.hero-timeline-heading{
+  margin:0 0 20px!important;
+  padding:0 0 15px!important;
+  border-bottom:1px solid rgba(217,202,174,.19)!important;
+}
+.hero-timeline-kicker{
+  display:block!important;
+  margin:0 0 7px!important;
+  color:#e5c88f!important;
+  font-size:8px!important;
+  font-weight:900!important;
+  letter-spacing:.2em!important;
+}
+.hero-timeline-heading h2{
+  margin:0!important;
+  color:#fff!important;
+  font-size:clamp(20px,2.3vw,26px)!important;
+  line-height:1.15!important;
+  letter-spacing:-.03em!important;
+  text-wrap:balance!important;
+}
+.hero-timeline-list{
+  position:relative!important;
+  display:grid!important;
+  gap:0!important;
+  margin:0!important;
+  padding:0 0 0 21px!important;
+  list-style:none!important;
+}
+.hero-timeline-list::before{
+  content:"";
+  position:absolute;
+  top:9px;
+  bottom:10px;
+  left:5px;
+  width:1px;
+  background:linear-gradient(180deg,rgba(232,201,141,.8),rgba(94,158,183,.35))!important;
+}
+.hero-timeline-list li{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:minmax(100px,.58fr) minmax(0,1fr)!important;
+  align-items:start!important;
+  gap:12px!important;
+  min-width:0!important;
+  padding:0 0 17px!important;
+}
+.hero-timeline-list li:last-child{padding-bottom:0!important}
+.hero-timeline-list li::before{
+  content:"";
+  position:absolute;
+  top:3px;
+  left:-21px;
+  width:10px;
+  height:10px;
+  border:2px solid #e6c88d;
+  border-radius:50%;
+  background:#16394f;
+  box-shadow:0 0 0 4px rgba(230,200,141,.1),0 0 13px rgba(230,200,141,.4);
+}
+.hero-timeline-list time{
+  display:block!important;
+  color:#f0d5a1!important;
+  font-size:11px!important;
+  font-weight:900!important;
+  line-height:1.45!important;
+  font-variant-numeric:tabular-nums!important;
+  white-space:nowrap!important;
+}
+.hero-timeline-list p{
+  margin:0!important;
+  color:#d0dce5!important;
+  font-size:11px!important;
+  line-height:1.55!important;
+  overflow-wrap:anywhere!important;
+}
+@keyframes heroTimelineGlow{
+  0%,100%{box-shadow:0 18px 42px rgba(4,18,33,.22),inset 0 1px 0 rgba(255,255,255,.09)}
+  50%{box-shadow:0 21px 48px rgba(4,18,33,.27),0 0 25px rgba(111,171,187,.11),inset 0 1px 0 rgba(255,255,255,.12)}
+}
+
+/* Comfortable spacing and stacking for smaller laptops, tablets and phones. */
+@media(max-width:900px){
+  #tuzla-archive-tool{margin-bottom:22px!important}
+  #tuzla-archive-tool .tuzla-archive-tool__panel{grid-template-columns:minmax(0,1fr)!important}
+  .tuzla-pace-tool__workspace{grid-template-columns:minmax(0,1fr)!important}
+  .hero-timeline{max-width:100%!important;margin-top:22px!important}
+}
+@media(max-width:600px){
+  #tuzla-archive-tool{
+    width:100%!important;
+    padding:19px 15px!important;
+    border-radius:19px!important;
+  }
+  #tuzla-archive-tool .tuzla-archive-tool__heading{margin-bottom:18px!important}
+  #tuzla-archive-tool .tuzla-archive-tool__heading h3{font-size:24px!important}
+  #tuzla-archive-tool .tuzla-archive-tool__field,
+  #tuzla-archive-tool .tuzla-archive-tool__result{padding:16px!important}
+  #tuzla-pace-tool{margin-top:19px!important;padding:16px!important;border-radius:17px!important}
+  .tuzla-pace-tool__heading{gap:10px!important;margin-bottom:15px!important}
+  .tuzla-pace-tool__mark{flex-basis:45px!important;width:45px!important;height:45px!important;border-radius:13px!important;font-size:9px!important}
+  .tuzla-pace-tool__inputs{gap:10px!important;padding:12px!important}
+  .tuzla-pace-tool__input-wrap{min-height:44px!important;padding-inline:8px!important}
+  .tuzla-pace-tool__input-wrap input{font-size:16px!important}
+  .tuzla-pace-tool__metric{min-height:84px!important;padding:12px!important}
+  .tuzla-pace-tool__rank{padding:13px!important}
+  .tuzla-pace-tool__rank>strong{font-size:17px!important}
+  #zid-finishera{padding:22px 15px!important;border-radius:20px!important}
+  #zid-finishera .finisher-wall-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  #zid-finishera .finisher-wall-card{min-height:116px!important;padding:14px 12px!important;border-radius:14px!important}
+  #zid-finishera .finisher-wall-card strong{font-size:12px!important}
+  #zid-finishera .finisher-wall-card b{font-size:22px!important}
+  .hero-timeline{margin-top:20px!important;padding:18px!important;border-radius:18px!important}
+  .hero-timeline-heading{margin-bottom:15px!important;padding-bottom:12px!important}
+  .hero-timeline-list li{grid-template-columns:minmax(0,1fr)!important;gap:3px!important;padding-bottom:14px!important}
+  .hero-timeline-list time{font-size:11px!important}
+  .hero-timeline-list p{font-size:11px!important}
+}
+@media(max-width:360px){
+  .tuzla-pace-tool__results{grid-template-columns:minmax(0,1fr)!important}
+  .tuzla-pace-tool__rank{grid-column:1!important}
+  .tuzla-pace-tool__metric{min-height:72px!important}
+  #zid-finishera .finisher-wall-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-timeline{animation:none!important}
+  #tuzla-archive-tool .tuzla-archive-tool__bar span,
+  .tuzla-pace-tool__meter span,
+  #zid-finishera .finisher-wall-card{transition:none!important}
+}
