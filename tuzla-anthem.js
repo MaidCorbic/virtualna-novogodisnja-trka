@@ -1,5 +1,4 @@
-/* Responsive two-track YouTube playlist. Audible autoplay is attempted only
-   once the player is at least 50% visible; browsers may require a user gesture. */
+/* Responsive two-track YouTube playlist. Playback starts only after a user action. */
 (() => {
   "use strict";
   const section=document.getElementById("tuzla-anthem");
@@ -49,7 +48,8 @@
   };
   const showAutoplayFallback=()=>{
     startButton.hidden=false;
-    setStatus("Preglednik je blokirao automatski zvuk. Dodirni „Pokreni zvuk“ da nastaviš.");
+    startButton.textContent="Pokreni muziku";
+    setStatus("Dodirni „Pokreni muziku“ kada želiš početi slušati.");
   };
   const createPlayer=async()=>{
     if(playerCreated||!sectionVisible)return;
@@ -64,14 +64,15 @@
         height:"100%",
         videoId:ids[0],
         playerVars:{
-          autoplay:1,controls:0,disablekb:1,fs:0,iv_load_policy:3,
+          autoplay:0,controls:0,disablekb:1,fs:0,iv_load_policy:3,
           loop:1,playlist:ids.slice(1).join(","),playsinline:1,rel:0,
           enablejsapi:1,origin:window.location.origin
         },
         events:{
-          onReady:(event)=>{
-            event.target.playVideo();
-            setStatus("Playlist je spremna. Sljedeći video će početi automatski.");
+          onReady:()=>{
+            startButton.hidden=false;
+            startButton.textContent="Pokreni muziku";
+            setStatus("Playlist je spremna. Muzika se neće pokrenuti automatski.");
           },
           onStateChange:(event)=>{
             if(event.data===YT.PlayerState.PLAYING){
@@ -86,6 +87,7 @@
           onError:()=>{
             setStatus("Ovaj video trenutno nije dostupan za ugrađenu reprodukciju. Odaberi drugi video.");
             startButton.hidden=false;
+            startButton.textContent="Pokreni muziku";
           }
         }
       });
