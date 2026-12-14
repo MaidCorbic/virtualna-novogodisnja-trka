@@ -81,7 +81,7 @@
   <link rel="stylesheet" href="./participant-progress-fixes.css?v=20261210-03">
   <link rel="stylesheet" href="./activity-proof-examples.css?v=20261208-01">
   <link rel="stylesheet" href="./activity-review-flow.css?v=20261208-05">
-  <link rel="stylesheet" href="./activity-section-polish.css?v=20261214-01">
+  <link rel="stylesheet" href="./activity-section-polish.css?v=20261214-02">
   <link rel="stylesheet" href="./tuzla-reading-book.css?v=20261210-01">
   <link rel="stylesheet" href="./faq-readability.css?v=20261208-01">
   
@@ -1615,6 +1615,16 @@
             </section>
           </div>
           <form id="activity-submit-form" class="activity-submit-form" novalidate>
+            <div class="activity-form-progress" id="activity-form-progress" aria-label="Napredak popunjavanja prijave">
+              <div class="activity-form-progress__top"><div><span class="activity-form-progress__eyebrow">TVOJA PRIJAVA</span><strong>Tri kratka koraka do prijave</strong></div><span class="activity-form-progress__count" id="activity-form-progress-count">0/3</span></div>
+              <div class="activity-form-progress__track" aria-hidden="true"><span id="activity-form-progress-bar"></span></div>
+              <ol class="activity-form-progress__steps">
+                <li id="activity-form-step-1" data-state="current"><span>01</span><div><strong>Podaci</strong><small>Kod, aktivnost i datum</small></div></li>
+                <li id="activity-form-step-2" data-state="pending"><span>02</span><div><strong>Dokaz</strong><small>Fajl ili ručni unos</small></div></li>
+                <li id="activity-form-step-3" data-state="pending"><span>03</span><div><strong>Potvrda</strong><small>Provjera i slanje</small></div></li>
+              </ol>
+              <p class="activity-form-progress__hint" id="activity-form-progress-hint" aria-live="polite">Popuni osnovne podatke da pređeš na sljedeći korak.</p>
+            </div>
             <fieldset disabled>
               <label class="registration-field"><span>JEDINSTVENI KOD UČESNIKA *</span><input name="participant_code" type="text" maxlength="32" pattern="VNT27-[0-9]{6}" required autocomplete="off" placeholder="Npr. VNT27-000001"></label>
               <label class="registration-field"><span>PRISTUPNI TOKEN *</span><input name="access_token" type="password" minlength="32" maxlength="200" required autocomplete="off" spellcheck="false" placeholder="Token dobijen prilikom registracije"></label>
