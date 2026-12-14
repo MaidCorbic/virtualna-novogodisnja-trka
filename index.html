@@ -81,7 +81,7 @@
   <link rel="stylesheet" href="./participant-progress-fixes.css?v=20261210-03">
   <link rel="stylesheet" href="./activity-proof-examples.css?v=20261208-01">
   <link rel="stylesheet" href="./activity-review-flow.css?v=20261208-05">
-  <link rel="stylesheet" href="./activity-section-polish.css?v=20261214-08">
+  <link rel="stylesheet" href="./activity-section-polish.css?v=20261214-09">
   <link rel="stylesheet" href="./tuzla-reading-book.css?v=20261210-01">
   <link rel="stylesheet" href="./faq-readability.css?v=20261208-01">
   
@@ -929,8 +929,28 @@
               <p class="activity-form-progress__privacy">Nedovršeni tekstualni unos čuva se u ovoj kartici do 12 sati. Kod, token i priloženi fajlovi se ne čuvaju.</p>
             </div>
             <fieldset disabled>
-              <label class="registration-field"><span>JEDINSTVENI KOD UČESNIKA *</span><input name="participant_code" type="text" maxlength="32" pattern="VNT27-[0-9]{6}" required autocomplete="off" placeholder="Npr. VNT27-000001"></label>
-              <label class="registration-field"><span>PRISTUPNI TOKEN *</span><input name="access_token" type="password" minlength="32" maxlength="200" required autocomplete="off" spellcheck="false" placeholder="Token dobijen prilikom registracije"></label>
+              <section class="activity-email-auth" id="activity-email-auth" aria-labelledby="activity-email-auth-title">
+                <span class="activity-email-auth__eyebrow">JEDNOSTAVNIJI PRISTUP</span>
+                <h4 id="activity-email-auth-title">Nemam kod ni token</h4>
+                <p>Unesi e-mail adresu koju si koristio/la prilikom registracije. Poslat ćemo ti jednokratni kod za potvrdu.</p>
+                <label class="registration-field"><span>E-MAIL ADRESA ZA REGISTRACIJU *</span><input name="activity_email" type="email" maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" required placeholder="ime@email.com"></label>
+                <div class="activity-email-auth__actions">
+                  <button class="activity-email-auth__button" id="activity-email-send" type="button">POŠALJI KOD NA E-MAIL</button>
+                </div>
+                <div id="activity-email-code-step" hidden>
+                  <label class="registration-field"><span>ŠESTOCIFRENI KOD IZ E-MAILA *</span><input name="activity_email_code" id="activity-email-code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" disabled placeholder="Npr. 123456"></label>
+                  <button class="activity-email-auth__button activity-email-auth__button--secondary" id="activity-email-verify" type="button" disabled>POTVRDI E-MAIL</button>
+                </div>
+                <p class="activity-email-auth__status" id="activity-email-status" role="status" aria-live="polite">Kod važi 10 minuta i može se iskoristiti samo jednom.</p>
+                <input type="hidden" name="email_session_token" id="activity-email-session-token">
+              </section>
+              <details class="activity-legacy-access" id="activity-legacy-access">
+                <summary>Već imam učesnički kod i pristupni token</summary>
+                <div class="activity-legacy-access__fields">
+                  <label class="registration-field"><span>JEDINSTVENI KOD UČESNIKA *</span><input name="participant_code" type="text" maxlength="32" pattern="VNT27-[0-9]{6}" required disabled autocomplete="off" placeholder="Npr. VNT27-000001"></label>
+                  <label class="registration-field"><span>PRISTUPNI TOKEN *</span><input name="access_token" type="password" minlength="32" maxlength="200" required disabled autocomplete="off" spellcheck="false" placeholder="Token dobijen prilikom registracije"></label>
+                </div>
+              </details>
               <div class="activity-submit-fields">
                 <label class="registration-field"><span>VRSTA AKTIVNOSTI *</span><select name="activity_type" required><option value="">Odaberi aktivnost</option><option value="running">Trčanje</option><option value="running">Trail trčanje</option><option value="walking">Hodanje</option><option value="hiking">Planinarenje</option><option value="cycling">Biciklizam</option><option value="swimming">Plivanje</option><option value="ferata">Ferata</option><option value="other">Veslanje</option><option value="other">Ostale aktivnosti</option></select><small class="activity-distance-help">Trail trčanje se evidentira kao trčanje, a veslanje i druge posebne aktivnosti kao ostale aktivnosti.</small></label>
                 <label class="registration-field"><span>PREĐENA UDALJENOST (KM) *</span><input name="distance_km" type="number" min="0.01" max="1000" step="0.01" required inputmode="decimal" placeholder="Npr. 2.50"><small class="activity-distance-help">4 km je minimum za završetak izazova, a ne ograničenje. Slobodno prijavi i više kilometara — unesi stvarnu udaljenost ove aktivnosti (do 1.000 km).</small></label>
@@ -2196,7 +2216,7 @@
       { selector: "#public-event-notice", idle: true, sources: ["./public-notice.js?v=20261203-03"] },
       { selector: "#registracijski-obrazac", sources: ["./registration.js?v=20261205-07", "./participant-achievements.js?v=20261203-03"] },
       { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261214-04"] },
-      { selector: "#dostava-aktivnosti", sources: ["./activity-form-enhancements.js?v=20261214-10", "./activity-submit.js?v=20261214-06"] },
+      { selector: "#dostava-aktivnosti", sources: ["./activity-form-enhancements.js?v=20261214-11", "./activity-submit.js?v=20261214-07"] },
       { selector: "#rezultati", sources: ["./event-extras.js?v=20261212-01"] },
       { selector: "#activity-feed", sources: ["./activity-feed.js?v=20261205-01"] },
       { selector: "[data-community-goal]", sources: ["./community-goal.js?v=20261203-04"] },
