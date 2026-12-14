@@ -58,13 +58,11 @@ html body #tuzla-notable-people :where(h1,h2,h3,h4,p,span,small,strong,em,li,a){
 }
 html body #tuzla-notable-people .tuzla-people-kicker,
 html body #tuzla-notable-people .tuzla-person-tag,
-html body #tuzla-notable-people .tuzla-person-link{
-  color:#f0d49b !important;
-}
+html body #tuzla-notable-people .tuzla-person-link,
 html body #tuzla-notable-people .tuzla-people-head p,
 html body #tuzla-notable-people .tuzla-person-copy p,
 html body #tuzla-notable-people .tuzla-people-foot{
-  color:#e3ebf1 !important;
+  color:#fff !important;
 }
 html body #tuzla-notable-people .tuzla-person-card{
   background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.055)) !important;
