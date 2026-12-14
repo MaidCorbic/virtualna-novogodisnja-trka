@@ -519,13 +519,24 @@ if (form) {
 
     data.delete("activity_declaration");
     button.disabled = true;
+    button.setAttribute("aria-busy", "true");
     message.classList.remove("activity-submit-error");
     message.textContent = submissionMethod === "manual" ? t("Sigurno šaljemo ručni unos na dodatnu provjeru…") : t("Sigurno šaljemo aktivnost i dokaz…");
     result.hidden = true;
     result.textContent = "";
 
     try {
-      const { data: response, error } = await raceSupabase.functions.invoke("submit-activity", { body: data });
+      let invocation;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        invocation = await raceSupabase.functions.invoke("submit-activity", { body: data });
+        if (!invocation.error) break;
+        const status = Number(invocation.error?.context?.status || invocation.error?.status || 0);
+        const retryable = !status || [500, 502, 503, 504].includes(status);
+        if (!retryable || attempt === 2) throw invocation.error;
+        message.textContent = t("Veza je privremeno prekinuta. Sigurno ponavljamo isti zahtjev…") + " (" + (attempt + 2) + "/3)";
+        await new Promise((resolve) => setTimeout(resolve, 700 * (attempt + 1)));
+      }
+      const { data: response, error } = invocation || {};
       if (error) throw error;
       if (!response?.success) throw new Error(response?.error || t("Aktivnost nije poslata."));
       result.textContent = response.message || t("Aktivnost je zaprimljena i čeka pregled. Kilometri se računaju tek nakon odobrenja.");
@@ -581,6 +592,7 @@ if (form) {
       message.textContent = error?.context?.error || error?.message || t("Slanje nije uspjelo. Pokušaj ponovo.");
     } finally {
       button.disabled = false;
+      button.removeAttribute("aria-busy");
     }
   });
 }
