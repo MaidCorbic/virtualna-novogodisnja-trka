@@ -1201,3 +1201,16 @@ html[data-theme="dark"] #dostava-aktivnosti .activity-note-counter,
 html[data-palette="dark"] #dostava-aktivnosti .activity-note-counter{
   color:#a9bdcc!important;
 }
+
+
+#dostava-aktivnosti .activity-credential-hint{
+  display:block!important;
+  margin:7px 2px 0!important;
+  color:#718493!important;
+  font-size:10px!important;
+  line-height:1.5!important;
+}
+html[data-theme="dark"] #dostava-aktivnosti .activity-credential-hint,
+html[data-palette="dark"] #dostava-aktivnosti .activity-credential-hint{
+  color:#a9bdcc!important;
+}
