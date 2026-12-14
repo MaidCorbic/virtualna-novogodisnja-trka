@@ -335,6 +335,25 @@ if (form) {
         ? t("Kilometri se računaju tek nakon odobrenja administratora. Pristupni token je zapamćen samo u sesiji ove kartice i uklanja se zatvaranjem kartice.")
         : t("Kilometri se računaju tek nakon odobrenja administratora. Pristupni token nije sačuvan u sesiji preglednika.");
       result.append(note);
+
+      const endSession = document.createElement("button");
+      endSession.type = "button";
+      endSession.className = "participant-session-end";
+      endSession.textContent = t("Završi sesiju");
+      endSession.setAttribute("aria-label", t("Završi sesiju i ukloni zapamćeni pristup sa ovog uređaja"));
+      endSession.addEventListener("click", () => {
+        try { sessionStorage.removeItem(sessionKey); } catch {}
+        form.elements.namedItem("participant_code").value = "";
+        form.elements.namedItem("access_token").value = "";
+        if (remember) remember.checked = false;
+        result.hidden = true;
+        result.replaceChildren();
+        message.classList.remove("participant-status-error");
+        message.textContent = t("Sesija je završena. Tvoji podaci nisu obrisani; za ponovni pristup unesi kod i token.");
+        document.dispatchEvent(new CustomEvent("race-participant-session-ended"));
+        form.elements.namedItem("participant_code")?.focus();
+      });
+      result.append(endSession);
       result.hidden = false;
       document.dispatchEvent(new CustomEvent("race-participant-progress-updated", { detail: { record: { participant_code: record.participant_code, registration_status: record.registration_status, approved_kilometres: record.approved_kilometres, remaining_kilometres: record.remaining_kilometres, approved_activities: record.approved_activities, pending_activities: record.pending_activities } } }));
       message.textContent = t("Podaci su uspješno učitani.");
