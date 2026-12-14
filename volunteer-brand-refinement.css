@@ -330,3 +330,45 @@ html[data-palette="dark"] #volonteri .community-volunteer-form .volunteer-consen
     color:#e9f0f6!important;
   }
 }
+
+
+/* Registration details: a restrained winter-tinted surface, with the form
+   controls kept clean and highly legible. */
+#glavni-sadrzaj #registracijski-obrazac.registration-card {
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  border:1px solid rgba(177,151,103,.34)!important;
+  background:
+    radial-gradient(ellipse at 92% 4%,rgba(194,220,224,.32),transparent 38%),
+    radial-gradient(ellipse at 5% 100%,rgba(222,208,177,.17),transparent 42%),
+    linear-gradient(145deg,#fbfcfd 0%,#f3f7f8 54%,#f8f7f2 100%)!important;
+  box-shadow:0 16px 38px rgba(24,54,75,.09),inset 0 1px 0 rgba(255,255,255,.9)!important;
+}
+#glavni-sadrzaj #registracijski-obrazac.registration-card::before {
+  content:""!important;
+  position:absolute!important;
+  z-index:-1!important;
+  inset:0 0 auto!important;
+  height:3px!important;
+  background:linear-gradient(90deg,rgba(49,137,130,.7),rgba(190,158,99,.55),rgba(49,137,130,.12))!important;
+  pointer-events:none!important;
+}
+#glavni-sadrzaj #registracijski-obrazac .registration-card-heading {
+  position:relative!important;
+}
+html[data-theme="dark"] #glavni-sadrzaj #registracijski-obrazac.registration-card,
+html[data-palette="dark"] #glavni-sadrzaj #registracijski-obrazac.registration-card {
+  border-color:rgba(128,165,174,.3)!important;
+  background:
+    radial-gradient(ellipse at 92% 4%,rgba(55,111,122,.2),transparent 40%),
+    radial-gradient(ellipse at 5% 100%,rgba(141,119,77,.1),transparent 42%),
+    linear-gradient(145deg,#142c40 0%,#10283a 56%,#172d3c 100%)!important;
+  box-shadow:0 16px 38px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.055)!important;
+}
+@media(max-width:760px) {
+  #glavni-sadrzaj #registracijski-obrazac.registration-card {
+    border-radius:19px!important;
+    box-shadow:0 10px 26px rgba(24,54,75,.08),inset 0 1px 0 rgba(255,255,255,.85)!important;
+  }
+}
