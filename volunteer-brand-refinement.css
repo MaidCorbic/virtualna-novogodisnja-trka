@@ -1,0 +1,259 @@
+/* December 2026 visual pass: volunteer form, brand safe zone and race-period glow. */
+
+/* Volunteer section: a distinct evergreen colorway, using the contact form's
+   restrained card, field, focus and action language on desktop and mobile. */
+#volonteri.community-volunteer-section {
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  border:1px solid rgba(86,151,139,.42)!important;
+  border-radius:26px!important;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(116,190,171,.19),transparent 38%),
+    radial-gradient(ellipse at 100% 100%,rgba(211,185,125,.12),transparent 36%),
+    linear-gradient(135deg,#103b3b 0%,#123b46 56%,#172f43 100%)!important;
+  box-shadow:0 22px 58px rgba(7,34,42,.18),inset 0 1px rgba(255,255,255,.08)!important;
+}
+#volonteri.community-volunteer-section::before {
+  content:""!important;
+  position:absolute!important;
+  z-index:-1!important;
+  inset:12px!important;
+  border:1px solid rgba(216,237,228,.11)!important;
+  border-radius:18px!important;
+  pointer-events:none!important;
+}
+#volonteri .community-volunteer-copy > .section-kicker {
+  border-color:rgba(178,220,203,.34)!important;
+  background:rgba(198,232,215,.09)!important;
+  color:#b9dfcf!important;
+}
+#volonteri .community-volunteer-copy > h2 {
+  color:#f5fbf8!important;
+  text-shadow:0 3px 22px rgba(0,0,0,.16)!important;
+}
+#volonteri .volunteer-intro {
+  color:#c8ded8!important;
+}
+#volonteri .volunteer-contributions > li {
+  border-color:rgba(188,220,211,.17)!important;
+  border-radius:12px!important;
+  background:rgba(235,248,242,.075)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.045)!important;
+}
+#volonteri .volunteer-contributions > li::before {
+  border-color:rgba(181,222,205,.26)!important;
+  background:rgba(174,220,200,.12)!important;
+  color:#bfe6d4!important;
+}
+#volonteri .volunteer-contributions > li strong {
+  color:#edf8f3!important;
+}
+#volonteri .volunteer-process {
+  border-color:rgba(187,221,210,.2)!important;
+  border-radius:15px!important;
+  background:rgba(4,27,34,.25)!important;
+}
+#volonteri .volunteer-process-kicker { color:#a9d6c5!important; }
+#volonteri .volunteer-process-list > li > span {
+  border:1px solid rgba(196,229,214,.18)!important;
+  background:#1c5b55!important;
+  color:#f5fbf8!important;
+}
+#volonteri .volunteer-process-list strong { color:#edf8f3!important; }
+#volonteri .volunteer-process-list small,
+#volonteri .volunteer-process > p { color:#bfd5ce!important; }
+#volonteri .volunteer-process > p { border-color:rgba(190,220,210,.2)!important; }
+
+/* The application panel keeps the same soft, elevated geometry as Contact. */
+#volonteri .community-volunteer-form {
+  position:relative!important;
+  border:1px solid rgba(255,255,255,.88)!important;
+  border-radius:18px!important;
+  background:linear-gradient(145deg,#f9fcfa 0%,#edf6f1 100%)!important;
+  box-shadow:0 24px 58px rgba(1,20,25,.22)!important;
+  padding:clamp(22px,3.2vw,34px)!important;
+}
+#volonteri .community-volunteer-form::before {
+  height:4px!important;
+  background:linear-gradient(90deg,#2b8173,#78bba4 58%,#d6bd83)!important;
+}
+#volonteri .volunteer-form-heading {
+  border-color:#dce9e2!important;
+}
+#volonteri .volunteer-form-kicker { color:#397c6d!important; }
+#volonteri .volunteer-form-heading h3 { color:#173e3c!important; }
+#volonteri .volunteer-form-heading p { color:#6d817b!important; }
+#volonteri .volunteer-field { color:#47675f!important; }
+#volonteri .volunteer-field > span { color:#617a72!important; }
+#volonteri .community-volunteer-form .volunteer-field :is(input,select,textarea) {
+  min-height:48px!important;
+  border:1px solid #d7e4dd!important;
+  border-radius:9px!important;
+  background:#fff!important;
+  color:#193c39!important;
+  font:inherit!important;
+  font-size:13px!important;
+  box-shadow:inset 0 1px 2px rgba(14,48,40,.025)!important;
+  transition:border-color .18s ease,box-shadow .18s ease!important;
+}
+#volonteri .community-volunteer-form .volunteer-field textarea { min-height:104px!important; }
+#volonteri .community-volunteer-form .volunteer-field :is(input,select,textarea):focus {
+  border-color:#4b9b87!important;
+  box-shadow:0 0 0 3px rgba(63,151,127,.14)!important;
+  outline:0!important;
+}
+#volonteri .community-volunteer-form .volunteer-field :is(input,textarea)::placeholder {
+  color:#91a49c!important;
+}
+#volonteri .community-volunteer-form .volunteer-consent {
+  border-color:#dce8e1!important;
+  border-radius:10px!important;
+  background:#f0f6f2!important;
+  color:#63776f!important;
+}
+#volonteri .volunteer-consent a { color:#34796b!important; }
+#volonteri .community-volunteer-form .community-submit {
+  min-height:50px!important;
+  border:1px solid #276e64!important;
+  border-radius:9px!important;
+  background:linear-gradient(110deg,#2b8173,#1d665e)!important;
+  color:#fff!important;
+  box-shadow:0 8px 20px rgba(23,91,79,.16)!important;
+  letter-spacing:.1em!important;
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease!important;
+}
+#volonteri .community-volunteer-form .community-submit:hover:not(:disabled) {
+  background:linear-gradient(110deg,#359482,#246f66)!important;
+  box-shadow:0 12px 25px rgba(23,91,79,.24)!important;
+  transform:translateY(-1px)!important;
+}
+#volonteri .community-form-status { color:#60786f!important; }
+
+/* Dark theme keeps the same evergreen identity without washing out form fields. */
+html[data-theme="dark"] #volonteri .community-volunteer-form,
+html[data-palette="dark"] #volonteri .community-volunteer-form {
+  border-color:#355b58!important;
+  background:linear-gradient(145deg,#193a3b,#18313c)!important;
+}
+html[data-theme="dark"] #volonteri .volunteer-form-heading,
+html[data-palette="dark"] #volonteri .volunteer-form-heading { border-color:#365653!important; }
+html[data-theme="dark"] #volonteri .volunteer-form-heading h3,
+html[data-palette="dark"] #volonteri .volunteer-form-heading h3 { color:#f1f8f4!important; }
+html[data-theme="dark"] #volonteri .volunteer-form-heading p,
+html[data-palette="dark"] #volonteri .volunteer-form-heading p,
+html[data-theme="dark"] #volonteri .volunteer-field,
+html[data-palette="dark"] #volonteri .volunteer-field,
+html[data-theme="dark"] #volonteri .volunteer-field > span,
+html[data-palette="dark"] #volonteri .volunteer-field > span { color:#c3d9d0!important; }
+html[data-theme="dark"] #volonteri .community-volunteer-form .volunteer-field :is(input,select,textarea),
+html[data-palette="dark"] #volonteri .community-volunteer-form .volunteer-field :is(input,select,textarea) {
+  border-color:#45665e!important;
+  background:#102a2d!important;
+  color:#f0f7f3!important;
+}
+html[data-theme="dark"] #volonteri .community-volunteer-form .volunteer-consent,
+html[data-palette="dark"] #volonteri .community-volunteer-form .volunteer-consent {
+  border-color:#45645d!important;
+  background:#1a3b39!important;
+  color:#d1e1da!important;
+}
+
+/* Header identity: increase breathing room and respect device safe insets. */
+.site-header .header-inner {
+  padding-left:max(clamp(24px,4vw,62px),env(safe-area-inset-left,0px))!important;
+  padding-right:max(clamp(24px,4vw,62px),env(safe-area-inset-right,0px))!important;
+}
+.site-header .brand {
+  flex:0 1 auto!important;
+  min-width:0!important;
+  gap:16px!important;
+}
+.site-header .brand-logo {
+  flex:0 0 auto!important;
+  width:clamp(62px,5.2vw,76px)!important;
+  max-width:76px!important;
+  max-height:76px!important;
+  height:auto!important;
+  object-fit:contain!important;
+}
+.site-header .brand-copy {
+  min-width:0!important;
+  padding-left:3px!important;
+}
+.site-header .brand-copy strong { letter-spacing:.2em!important; }
+.site-header .brand-copy small { letter-spacing:.16em!important; }
+@media(max-width:760px) {
+  .site-header .header-inner {
+    padding-left:max(18px,env(safe-area-inset-left,0px))!important;
+    padding-right:max(18px,env(safe-area-inset-right,0px))!important;
+  }
+  .site-header .brand { gap:12px!important; }
+  .site-header .brand-logo {
+    width:clamp(48px,13vw,60px)!important;
+    max-width:60px!important;
+    max-height:60px!important;
+  }
+  .site-header .brand-copy { padding-left:2px!important; }
+}
+@media(max-width:390px) {
+  .site-header .header-inner {
+    padding-left:max(16px,env(safe-area-inset-left,0px))!important;
+    padding-right:max(16px,env(safe-area-inset-right,0px))!important;
+  }
+  .site-header .brand { gap:10px!important; }
+  .site-header .brand-logo { width:46px!important; max-height:46px!important; }
+}
+
+/* Make the race dates feel like the focal point: soft blue-white glow, a
+   restrained ambient halo and a gentle pulse rather than a distracting flash. */
+#pocetak .challenge-glow-card .challenge-dates {
+  position:relative!important;
+  isolation:isolate!important;
+  padding:5px 2px!important;
+  color:#fff!important;
+  text-shadow:0 0 10px rgba(160,210,255,.25),0 0 23px rgba(91,166,239,.22)!important;
+}
+#pocetak .challenge-glow-card .challenge-date {
+  color:#f5fbff!important;
+  text-shadow:0 0 9px rgba(169,218,255,.38),0 0 20px rgba(87,166,239,.22)!important;
+}
+#pocetak .challenge-glow-card .challenge-date-separator {
+  color:#d7eaff!important;
+  text-shadow:0 0 9px rgba(141,199,255,.7),0 0 20px rgba(94,165,237,.42)!important;
+}
+#pocetak .challenge-glow-card .challenge-main-period {
+  border:1px solid rgba(137,190,235,.24)!important;
+  border-radius:13px!important;
+  background:linear-gradient(110deg,rgba(44,104,157,.17),rgba(255,255,255,.035),rgba(44,104,157,.12))!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.08),0 0 24px rgba(69,145,212,.09)!important;
+}
+@keyframes race-period-soft-glow {
+  0%,100% { text-shadow:0 0 9px rgba(169,218,255,.25),0 0 18px rgba(87,166,239,.14); }
+  50% { text-shadow:0 0 13px rgba(169,218,255,.48),0 0 28px rgba(87,166,239,.3); }
+}
+#pocetak .challenge-glow-card .challenge-date {
+  animation:race-period-soft-glow 4.8s ease-in-out infinite!important;
+}
+@media(max-width:760px) {
+  #volonteri.community-volunteer-section {
+    width:calc(100% - 28px)!important;
+    padding:20px 15px!important;
+    border-radius:20px!important;
+  }
+  #volonteri .community-volunteer-form {
+    padding:20px 16px!important;
+    border-radius:16px!important;
+    gap:12px!important;
+  }
+  #volonteri .community-volunteer-form .volunteer-field :is(input,select,textarea) {
+    min-height:48px!important;
+    font-size:16px!important;
+  }
+  #volonteri .community-volunteer-form .volunteer-field textarea { min-height:100px!important; }
+  #pocetak .challenge-glow-card .challenge-dates { gap:8px 11px!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #pocetak .challenge-glow-card .challenge-date { animation:none!important; }
+  #volonteri .community-volunteer-form .community-submit { transition:none!important; }
+}
