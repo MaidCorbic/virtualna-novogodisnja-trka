@@ -1180,38 +1180,8 @@ html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review[data-sta
 .activity-submit-result .activity-submit-status-link{display:flex;width:max-content;max-width:100%}
 
 
-/* Activity form finishing touches: credential reveal, note counter and clearer focus states. */
-#dostava-aktivnosti .activity-token-control{
-  display:flex!important;
-  align-items:stretch!important;
-  gap:8px!important;
-  min-width:0!important;
-}
-#dostava-aktivnosti .activity-token-control input{
-  flex:1 1 auto!important;
-  width:100%!important;
-  min-width:0!important;
-}
-#dostava-aktivnosti .activity-token-toggle{
-  flex:0 0 auto!important;
-  min-width:78px!important;
-  min-height:46px!important;
-  padding:9px 12px!important;
-  border:1px solid #cbd9e2!important;
-  border-radius:10px!important;
-  background:#edf3f6!important;
-  color:#24485d!important;
-  font:800 11px/1.2 Inter,system-ui,sans-serif!important;
-  cursor:pointer!important;
-}
-#dostava-aktivnosti .activity-token-toggle:hover{
-  border-color:#4d987f!important;
-  background:#e4f1ed!important;
-}
-#dostava-aktivnosti .activity-token-toggle:focus-visible{
-  outline:3px solid rgba(54,128,111,.24)!important;
-  outline-offset:2px!important;
-}
+
+/* Activity form finishing touches: clearer focus states and a live note counter. */
 #dostava-aktivnosti .activity-note-counter{
   display:block!important;
   margin:6px 2px 0!important;
@@ -1227,17 +1197,7 @@ html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review[data-sta
   border-color:rgba(57,133,113,.55)!important;
   box-shadow:0 0 0 3px rgba(57,133,113,.08)!important;
 }
-html[data-theme="dark"] #dostava-aktivnosti .activity-token-toggle,
-html[data-palette="dark"] #dostava-aktivnosti .activity-token-toggle{
-  border-color:rgba(165,192,211,.3)!important;
-  background:#203c51!important;
-  color:#edf5fa!important;
-}
 html[data-theme="dark"] #dostava-aktivnosti .activity-note-counter,
 html[data-palette="dark"] #dostava-aktivnosti .activity-note-counter{
   color:#a9bdcc!important;
-}
-@media(max-width:380px){
-  #dostava-aktivnosti .activity-token-control{gap:6px!important}
-  #dostava-aktivnosti .activity-token-toggle{min-width:66px!important;padding-inline:8px!important}
 }
