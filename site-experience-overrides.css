@@ -1000,3 +1000,42 @@
   .baric-notice__navigation button{min-height:42px!important}
 }
 @media(prefers-reduced-motion:reduce){.baric-notice{animation:none!important}}
+
+/* Additional hierarchy for the private participant results and live filters. */
+#provjera-statusa .participant-status-result{
+  margin-top:18px!important;padding:clamp(16px,2.3vw,25px)!important;border:1px solid rgba(150,194,218,.28)!important;
+  border-radius:20px!important;background:radial-gradient(ellipse at 92% 0%,rgba(83,150,184,.16),transparent 34%),linear-gradient(145deg,rgba(6,25,42,.96),rgba(12,43,62,.95))!important;
+  box-shadow:0 18px 38px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.07)!important;color:#edf5f9!important;
+}
+#provjera-statusa .participant-status-result>h3{
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;margin:0 0 16px!important;
+  color:#fff!important;font-size:clamp(19px,2.5vw,26px)!important;font-weight:900!important;letter-spacing:-.03em!important;
+}
+#provjera-statusa .participant-progress{
+  padding:16px!important;border:1px solid rgba(229,201,151,.22)!important;border-radius:15px!important;
+  background:linear-gradient(130deg,rgba(229,201,151,.11),rgba(255,255,255,.035))!important;
+}
+#provjera-statusa .participant-progress-copy{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+#provjera-statusa .participant-progress-copy strong{color:#f2d8a5!important;font-size:14px!important}
+#provjera-statusa .participant-progress-copy span{color:#fff!important;font-size:13px!important;font-weight:850!important;font-variant-numeric:tabular-nums!important}
+#provjera-statusa .participant-progress-track{height:11px!important;margin:12px 0 8px!important;overflow:hidden!important;border-radius:99px!important;background:rgba(255,255,255,.13)!important}
+#provjera-statusa .participant-progress-track>span{display:block!important;height:100%!important;border-radius:inherit!important;background:linear-gradient(90deg,#72c6c5,#e5c995)!important;box-shadow:0 0 16px rgba(114,198,197,.28)!important}
+#provjera-statusa .participant-progress>p{margin:0!important;color:#cad9e3!important;font-size:10px!important}
+#provjera-statusa .participant-status-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;margin:13px 0!important}
+#provjera-statusa .participant-status-metric{display:grid!important;align-content:space-between!important;gap:7px!important;min-width:0!important;padding:13px!important;border:1px solid rgba(167,202,221,.17)!important;border-radius:12px!important;background:rgba(255,255,255,.045)!important}
+#provjera-statusa .participant-status-metric>span{color:#adc1cf!important;font-size:8px!important;font-weight:850!important;letter-spacing:.08em!important;line-height:1.45!important}
+#provjera-statusa .participant-status-metric>strong{color:#fff!important;font-size:clamp(13px,1.8vw,18px)!important;font-weight:900!important;overflow-wrap:anywhere!important}
+#provjera-statusa .participant-activity-history,
+#provjera-statusa .participant-profile-editor{margin-top:16px!important;padding:15px!important;border:1px solid rgba(160,198,218,.17)!important;border-radius:15px!important;background:rgba(255,255,255,.035)!important}
+#provjera-statusa .participant-activity-history h4,
+#provjera-statusa .participant-profile-editor h4{margin:0 0 11px!important;color:#f0d5a1!important;font-size:15px!important;font-weight:900!important}
+#provjera-statusa .participant-activity-item[hidden]{display:none!important}
+#provjera-statusa .participant-activity-item{padding:12px!important;border:1px solid rgba(167,202,221,.13)!important;border-radius:11px!important;background:rgba(2,18,32,.42)!important}
+#provjera-statusa .participant-activity-item+.participant-activity-item{margin-top:8px!important}
+#provjera-statusa .participant-badges{margin-top:16px!important}
+#provjera-statusa .participant-badges h4{color:#f0d5a1!important;font-size:15px!important}
+@media(max-width:700px){
+  #provjera-statusa .participant-status-result{padding:13px!important;border-radius:15px!important}
+  #provjera-statusa .participant-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #provjera-statusa .participant-status-metric{padding:11px 9px!important}
+}
