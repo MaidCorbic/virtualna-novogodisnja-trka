@@ -51,9 +51,38 @@ async function loadCountryMap(){
  renderCountryMap(Array.isArray(data)?data:[]);
 }
 async function loadFinisherWall(){
- const host=$("#finisher-wall");if(!host)return;const {data,error}=await raceSupabase.rpc("get_public_finisher_wall");if(error)throw error;host.replaceChildren();
- if(!Array.isArray(data)||!data.length){host.append(el("p","community-empty","Zid finishera se automatski ažurira kada učesnik ostvari najmanje 4 odobrena kilometra."));return;}
- data.forEach(person=>{const card=el("article","finisher-wall-card");card.append(el("span","finisher-wall-mark","FINISHER"),el("strong","",person.display_name||"Učesnik"),el("b","",km(person.approved_km)+" km"),el("small","", "Potvrđeno "+new Intl.DateTimeFormat("bs-BA",{day:"2-digit",month:"long",year:"numeric"}).format(new Date(person.issued_at))));host.append(card);});
+ const host=$("#finisher-wall");if(!host)return;
+ const {data,error}=await raceSupabase.rpc("get_public_finisher_wall");if(error)throw error;
+ host.replaceChildren();
+ if(!Array.isArray(data)||!data.length){
+  host.append(el("p","community-empty","Zid finishera se automatski ažurira čim učesnik ostvari najmanje 4 odobrena kilometra."));
+  return;
+ }
+ const table=el("table","finisher-wall-table");
+ const thead=el("thead","");
+ const headRow=el("tr","");
+ ["BIB","Ime i prezime","Odobreno km","Diploma"].forEach(label=>headRow.append(el("th","",label)));
+ thead.append(headRow);
+ const tbody=el("tbody","");
+ data.forEach(person=>{
+  const row=el("tr","");
+  row.append(el("td","finisher-wall-bib",String(person.bib_number??"—").padStart(3,"0")));
+  const nameCell=el("td","finisher-wall-name");
+  nameCell.append(el("strong","",person.display_name||"Učesnik"));
+  const issued=person.issued_at?new Intl.DateTimeFormat("bs-BA",{day:"2-digit",month:"long",year:"numeric"}).format(new Date(person.issued_at)):"";
+  if(issued)nameCell.append(el("small","", "Diploma izdata "+issued));
+  row.append(nameCell,el("td","finisher-wall-km",km(person.approved_km)+" km"));
+  const diplomaCell=el("td","finisher-wall-diploma");
+  const diplomaLink=el("a","finisher-wall-diploma-link","🏅");
+  diplomaLink.href="./medal.html";
+  diplomaLink.title="Otvori stranicu za preuzimanje personalizovane diplome. Potrebni su kod učesnika i pristupni token.";
+  diplomaLink.setAttribute("aria-label","Preuzimanje diplome za BIB "+String(person.bib_number??""));
+  diplomaCell.append(diplomaLink);
+  row.append(diplomaCell);
+  tbody.append(row);
+ });
+ table.append(thead,tbody);
+ host.append(table);
 }
 async function loadEventCalendar(){
  const host=$("#event-calendar-grid");if(!host)return;const {data,error}=await raceSupabase.from("event_daily_challenges").select("id,title,description,challenge_date,category").eq("is_published",true).gte("challenge_date","2026-12-15").lte("challenge_date","2027-01-15").order("challenge_date",{ascending:true}).limit(40);if(error)throw error;
