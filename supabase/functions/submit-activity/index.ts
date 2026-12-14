@@ -21,6 +21,14 @@ function localSarajevoDate(): string {
   return `${part("year")}-${part("month")}-${part("day")}`;
 }
 
+function localSarajevoDateFromTimestamp(value: string): string {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Sarajevo", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(new Date(value));
+  const part = (type: string) => parts.find((item) => item.type === type)?.value ?? "";
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}
+
 function addDaysToDateKey(dateKey: string, days: number): string {
   const date = new Date(dateKey + "T00:00:00.000Z");
   date.setUTCDate(date.getUTCDate() + days);
@@ -108,6 +116,8 @@ Deno.serve(async (req) => {
     const form = await new Response(bodyBuffer, { headers: { "Content-Type": contentType } }).formData();
     const code = String(form.get("participant_code") || "").trim().toUpperCase();
     const token = String(form.get("access_token") || "").trim();
+    const emailSessionToken = String(form.get("email_session_token") || "").trim();
+    const requestId = String(form.get("submission_request_id") || "").trim();
     const type = String(form.get("activity_type") || "");
     const distance = Number(form.get("distance_km"));
     const date = String(form.get("activity_date") || "");
@@ -116,8 +126,14 @@ Deno.serve(async (req) => {
     const proof = form.get("proof");
     const participantPhoto = form.get("participant_photo");
 
-    if (!/^VNT27-[0-9]{6}$/.test(code) || token.length < 32 || token.length > 200) {
-      return json(400, { error: "Unesi ispravan učesnički kod i pristupni token." });
+    if (!emailSessionToken && (!/^VNT27-[0-9]{6}$/.test(code) || token.length < 32 || token.length > 200)) {
+      return json(400, { error: "Potvrdi e-mail adresu ili unesi ispravan učesnički kod i pristupni token." });
+    }
+    if (emailSessionToken && !/^[0-9a-f]{64}$/.test(emailSessionToken)) {
+      return json(400, { error: "E-mail potvrda nije ispravna. Potvrdi adresu ponovo." });
+    }
+    if (!/^[0-9a-f-]{36}$/i.test(requestId)) {
+      return json(400, { error: "Zahtjev nije ispravan. Osvježi obrazac i pokušaj ponovo." });
     }
     if (!["evidence", "manual"].includes(submissionMethod)) return json(400, { error: "Odabran je neispravan način prijave." });
     if (!["running","walking","hiking","cycling","swimming","ferata","other"].includes(type)) {
@@ -175,16 +191,46 @@ Deno.serve(async (req) => {
     if (today < eventStartDate || today > eventEndDate) {
       return json(403, { error: "Period dostave aktivnosti nije otvoren." });
     }
-    const { data: verified, error: verifyError } = await admin.rpc("verify_participant_for_activity_v2", {
-      p_participant_code: code,
-      p_access_token: token
-    });
-    if (verifyError) {
-      console.error("Participant verification RPC failed:", verifyError.message);
-      return json(500, { error: "Provjera učesnika trenutno nije moguća." });
+    let participant: { participant_id?: string; registration_status?: string; registration_date?: string } | null = null;
+    if (emailSessionToken) {
+      const sessionHash = await keyedHash(serviceKey, "activity-email-session:" + emailSessionToken);
+      const { data: session, error: sessionError } = await admin.from("participant_activity_email_sessions")
+        .select("participant_id")
+        .eq("token_hash", sessionHash)
+        .is("revoked_at", null)
+        .gt("expires_at", new Date().toISOString())
+        .maybeSingle();
+      if (sessionError) {
+        console.error("Activity email session lookup failed:", sessionError.message);
+        return json(500, { error: "Provjera e-mail pristupa trenutno nije moguća." });
+      }
+      if (session?.participant_id) {
+        const { data: profile, error: profileError } = await admin.from("participants")
+          .select("id,registration_status,created_at")
+          .eq("id", session.participant_id)
+          .maybeSingle();
+        if (profileError) {
+          console.error("Participant profile lookup failed:", profileError.message);
+          return json(500, { error: "Provjera učesnika trenutno nije moguća." });
+        }
+        if (profile) participant = {
+          participant_id: profile.id,
+          registration_status: profile.registration_status,
+          registration_date: localSarajevoDateFromTimestamp(profile.created_at)
+        };
+      }
+    } else {
+      const { data: verified, error: verifyError } = await admin.rpc("verify_participant_for_activity_v2", {
+        p_participant_code: code,
+        p_access_token: token
+      });
+      if (verifyError) {
+        console.error("Participant verification RPC failed:", verifyError.message);
+        return json(500, { error: "Provjera učesnika trenutno nije moguća." });
+      }
+      participant = Array.isArray(verified) ? verified[0] : verified;
     }
-    const participant = Array.isArray(verified) ? verified[0] : verified;
-    if (!participant?.participant_id) return json(401, { error: "Kod ili pristupni token nisu ispravni." });
+    if (!participant?.participant_id) return json(401, { error: "Podaci za potvrdu učesnika nisu ispravni ili je pristup istekao." });
     if (participant.registration_status !== "approved") {
       return json(403, { error: "Prijava mora biti odobrena prije dostave aktivnosti." });
     }
@@ -244,6 +290,25 @@ Deno.serve(async (req) => {
       photoExtension = ({ "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp" } as Record<string,string>)[participantPhoto.type];
     }
 
+    await admin.from("activity_submission_requests").delete()
+      .lt("created_at", new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString());
+    const { error: requestInsertError } = await admin.from("activity_submission_requests").insert({
+      request_id: requestId, participant_id: participant.participant_id
+    });
+    if (requestInsertError) {
+      if (requestInsertError.code === "23505") {
+        const { data: previous, error: previousError } = await admin.from("activity_submission_requests")
+          .select("participant_id,submission_id").eq("request_id", requestId).maybeSingle();
+        if (!previousError && previous?.participant_id === participant.participant_id && previous.submission_id) {
+          return json(200, { success: true, duplicate: true, submission_id: previous.submission_id,
+            review_status: "pending", message: "Ova aktivnost je već zaprimljena. Ne moraš je slati ponovo." });
+        }
+        return json(409, { error: "Ovaj zahtjev se već obrađuje. Sačekaj kratko i provjeri status aktivnosti." });
+      }
+      console.error("Activity request reservation failed:", requestInsertError.message);
+      return json(503, { error: "Zahtjev trenutno nije moguće sigurno evidentirati. Pokušaj ponovo." });
+    }
+
     let objectPath: string | null = null;
     if (submissionMethod === "evidence" && proof instanceof File && bytes) {
       const extension = ({ "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp", "application/pdf":"pdf" } as Record<string,string>)[proof.type];
@@ -252,6 +317,7 @@ Deno.serve(async (req) => {
         contentType: proof.type, upsert: false
       });
       if (uploadError) {
+        await admin.from("activity_submission_requests").delete().eq("request_id", requestId);
         console.error("Private evidence upload failed:", uploadError.message);
         return json(500, { error: "Dokaz nije moguće sačuvati. Pokušaj ponovo." });
       }
@@ -265,12 +331,13 @@ Deno.serve(async (req) => {
       });
       if (photoUploadError) {
         if (objectPath) await admin.storage.from("activity-proofs").remove([objectPath]);
+        await admin.from("activity_submission_requests").delete().eq("request_id", requestId);
         console.error("Optional participant photo upload failed:", photoUploadError.message);
         return json(500, { error: "Fotografiju nije moguće sačuvati. Pokušaj ponovo ili pošalji aktivnost bez nje." });
       }
     }
 
-    const { error: insertError } = await admin.from("activity_submissions").insert({
+    const { data: submission, error: insertError } = await admin.from("activity_submissions").insert({
       participant_id: participant.participant_id,
       activity_type: type,
       distance_km: distance,
@@ -280,14 +347,26 @@ Deno.serve(async (req) => {
       photo_object_path: photoObjectPath,
       participant_note: note || null,
       review_status: "pending"
-    });
-    if (insertError) {
+    }).select("id").single();
+    if (insertError || !submission?.id) {
       await admin.storage.from("activity-proofs").remove([...(objectPath ? [objectPath] : []), ...(photoObjectPath ? [photoObjectPath] : [])]);
-      console.error("Activity record insert failed:", insertError.message);
+      await admin.from("activity_submission_requests").delete().eq("request_id", requestId);
+      console.error("Activity record insert failed:", insertError?.message || "Submission id missing");
       return json(500, { error: "Prijava aktivnosti nije sačuvana. Pokušaj ponovo." });
     }
 
-    return json(201, { success: true, message: submissionMethod === "manual" ? "Ručni unos je automatski prihvaćen. Kilometri se odmah računaju u rezultat trke." : "Aktivnost je automatski prihvaćena. Kilometri se odmah računaju u rezultat trke." });
+    const { error: requestLinkError } = await admin.from("activity_submission_requests")
+      .update({ submission_id: submission.id }).eq("request_id", requestId);
+    if (requestLinkError) console.error("Activity request link failed:", requestLinkError.message);
+
+    return json(201, {
+      success: true,
+      submission_id: submission.id,
+      review_status: "pending",
+      message: submissionMethod === "manual"
+        ? "Ručni unos je zaprimljen i čeka dodatnu provjeru. Kilometri se računaju tek nakon odobrenja."
+        : "Aktivnost je uspješno zaprimljena i čeka pregled organizatora. Kilometri se računaju tek nakon odobrenja."
+    });
   } catch (error) {
     console.error("Activity submission failed:", error instanceof Error ? error.message : "unknown error");
     return json(400, { error: "Podaci nisu mogli biti obrađeni. Provjeri obrazac i pokušaj ponovo." });
