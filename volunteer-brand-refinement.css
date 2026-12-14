@@ -257,3 +257,76 @@ html[data-palette="dark"] #volonteri .community-volunteer-form .volunteer-consen
   #pocetak .challenge-glow-card .challenge-date { animation:none!important; }
   #volonteri .community-volunteer-form .community-submit { transition:none!important; }
 }
+
+
+/* Header section navigation: text links only, never button/pill styling. */
+#glavna-navigacija > .nav-mobile-group > a,
+#glavna-navigacija > a:not(.nav-admin),
+#glavna-navigacija .nav-workflow,
+#glavna-navigacija .nav-cta {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  min-height:0!important;
+  width:auto!important;
+  margin:0!important;
+  padding:7px 0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:var(--vr-text,#e9eef5)!important;
+  font-size:11px!important;
+  font-weight:650!important;
+  line-height:1.35!important;
+  letter-spacing:.015em!important;
+  text-decoration:none!important;
+  transform:none!important;
+  filter:none!important;
+  white-space:normal!important;
+}
+#glavna-navigacija > .nav-mobile-group > a:hover,
+#glavna-navigacija > a:not(.nav-admin):hover,
+#glavna-navigacija .nav-workflow:hover,
+#glavna-navigacija .nav-cta:hover {
+  color:#75c8b0!important;
+  background:transparent!important;
+  text-decoration:underline!important;
+  text-underline-offset:4px!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+#glavna-navigacija .nav-workflow-activity,
+#glavna-navigacija .nav-workflow-status,
+#glavna-navigacija .nav-workflow-register,
+#glavna-navigacija .nav-workflow-award {
+  border:0!important;
+  background:transparent!important;
+  color:var(--vr-text,#e9eef5)!important;
+  box-shadow:none!important;
+}
+#glavna-navigacija a:focus-visible {
+  outline:2px solid #75c8b0!important;
+  outline-offset:3px!important;
+  border-radius:2px!important;
+}
+@media(max-width:1180px) {
+  #glavna-navigacija > .nav-mobile-group > a,
+  #glavna-navigacija .nav-workflow {
+    display:flex!important;
+    width:100%!important;
+    min-height:0!important;
+    padding:9px 2px!important;
+    justify-content:flex-start!important;
+    text-align:left!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    color:var(--vr-text,#24364a)!important;
+    box-shadow:none!important;
+  }
+  html[data-theme="dark"] #glavna-navigacija > .nav-mobile-group > a,
+  html[data-theme="dark"] #glavna-navigacija .nav-workflow {
+    color:#e9f0f6!important;
+  }
+}
