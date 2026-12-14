@@ -940,6 +940,7 @@
                 <div id="activity-email-code-step" hidden>
                   <label class="registration-field"><span>ŠESTOCIFRENI KOD IZ E-MAILA *</span><input name="activity_email_code" id="activity-email-code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" disabled placeholder="Npr. 123456"></label>
                   <button class="activity-email-auth__button activity-email-auth__button--secondary" id="activity-email-verify" type="button" disabled>POTVRDI E-MAIL</button>
+                  <button class="activity-email-auth__button activity-email-auth__button--secondary" id="activity-email-revoke" type="button" hidden>ZAVRŠI E-MAIL SESIJU</button>
                 </div>
                 <p class="activity-email-auth__status" id="activity-email-status" role="status" aria-live="polite">Kod važi 10 minuta i može se iskoristiti samo jednom.</p>
                 <input type="hidden" name="email_session_token" id="activity-email-session-token">
@@ -2216,7 +2217,7 @@
       { selector: "#public-event-notice", idle: true, sources: ["./public-notice.js?v=20261203-03"] },
       { selector: "#registracijski-obrazac", sources: ["./registration.js?v=20261214-08", "./participant-achievements.js?v=20261203-03"] },
       { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261214-04"] },
-      { selector: "#dostava-aktivnosti", sources: ["./activity-form-enhancements.js?v=20261214-14", "./activity-submit.js?v=20261214-16"] },
+      { selector: "#dostava-aktivnosti", sources: ["./activity-form-enhancements.js?v=20261214-14", "./activity-submit.js?v=20261214-17"] },
       { selector: "#rezultati", sources: ["./event-extras.js?v=20261212-01"] },
       { selector: "#activity-feed", sources: ["./activity-feed.js?v=20261205-01"] },
       { selector: "[data-community-goal]", sources: ["./community-goal.js?v=20261203-04"] },
