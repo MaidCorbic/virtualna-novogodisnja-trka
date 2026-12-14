@@ -105,14 +105,17 @@
   const nav = document.createElement("nav");
   nav.className = "activity-wizard-nav";
   nav.setAttribute("aria-label", "Kretanje kroz prijavu");
+  nav.setAttribute("role", "group");
   const back = document.createElement("button");
   back.type = "button";
   back.className = "activity-wizard-nav__back";
   back.textContent = "Nazad";
+  back.setAttribute("aria-label", "Vrati se na prethodni korak");
   const next = document.createElement("button");
   next.type = "button";
   next.className = "activity-wizard-nav__next";
   next.textContent = "Nastavi na dokaz";
+  next.setAttribute("aria-label", "Nastavi na sljedeći korak");
   nav.append(back, next);
   panels.forEach((panel) => wizard.append(panel));
   wizard.append(nav);
@@ -129,6 +132,10 @@
     panels.forEach((panel, index) => {
       panel.hidden = index !== activeStep;
     });
+    // Keep navigation inside the visible step, directly after its fields.
+    // This prevents the controls from appearing detached or below the form card.
+    panels[activeStep].append(nav);
+    nav.dataset.activeStep = String(activeStep + 1);
     back.hidden = activeStep === 0;
     next.hidden = activeStep === 2;
     next.textContent = activeStep === 0 ? "Nastavi na dokaz" : "Nastavi na potvrdu";
