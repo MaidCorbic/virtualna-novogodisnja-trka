@@ -24,6 +24,7 @@
   const activityFields = form.querySelector(".activity-submit-fields");
   const methodLabel = findLabel(methodSelect);
   const photoLabel = document.querySelector("#activity-participant-photo-field");
+  const proofGuide = document.querySelector(".activity-proof-guide");
   const noteLabel = findLabel(noteInput);
   const declarationLabel = field("activity_declaration")?.closest("label.registration-check");
   if (!fieldset || !submitButton || !codeLabel || !tokenLabel || !emailAuth || !legacyAccess || !activityFields || !methodLabel || !proofField || !photoLabel || !noteLabel || !declarationLabel) return;
@@ -99,6 +100,7 @@
   });
 
   panels[0].append(emailAuth, legacyAccess, activityFields);
+  if (proofGuide) panels[1].append(proofGuide);
   panels[1].append(methodLabel, proofField, photoLabel, noteLabel);
   panels[2].append(declarationLabel, submitButton);
 
