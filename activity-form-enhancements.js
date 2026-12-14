@@ -19,12 +19,14 @@
   const findLabel = (control) => control?.closest("label.registration-field");
   const codeLabel = findLabel(field("participant_code"));
   const tokenLabel = findLabel(field("access_token"));
+  const emailAuth = document.querySelector("#activity-email-auth");
+  const legacyAccess = document.querySelector("#activity-legacy-access");
   const activityFields = form.querySelector(".activity-submit-fields");
   const methodLabel = findLabel(methodSelect);
   const photoLabel = document.querySelector("#activity-participant-photo-field");
   const noteLabel = findLabel(noteInput);
   const declarationLabel = field("activity_declaration")?.closest("label.registration-check");
-  if (!fieldset || !submitButton || !codeLabel || !tokenLabel || !activityFields || !methodLabel || !proofField || !photoLabel || !noteLabel || !declarationLabel) return;
+  if (!fieldset || !submitButton || !codeLabel || !tokenLabel || !emailAuth || !legacyAccess || !activityFields || !methodLabel || !proofField || !photoLabel || !noteLabel || !declarationLabel) return;
 
   // Normalize the public participant code while keeping the private token unchanged.
   const codeInput = field("participant_code");
@@ -35,6 +37,15 @@
       codeInput.value = codeInput.value.toUpperCase().replace(/\\s+/g, "");
     });
   }
+  const tokenInput = field("access_token");
+  const legacyMode = () => legacyAccess.open;
+  const syncLegacyAccess = () => {
+    const enabled = legacyMode();
+    if (codeInput) { codeInput.disabled = !enabled; codeInput.required = enabled; }
+    if (tokenInput) { tokenInput.disabled = !enabled; tokenInput.required = enabled; }
+  };
+  legacyAccess.addEventListener("toggle", syncLegacyAccess);
+  syncLegacyAccess();
   const addFieldHint = (label, message, className) => {
     if (!label || label.querySelector("." + className)) return;
     const hint = document.createElement("small");
@@ -87,7 +98,7 @@
     return panel;
   });
 
-  panels[0].append(codeLabel, tokenLabel, activityFields);
+  panels[0].append(emailAuth, legacyAccess, activityFields);
   panels[1].append(methodLabel, proofField, photoLabel, noteLabel);
   panels[2].append(declarationLabel, submitButton);
 
