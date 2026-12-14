@@ -69,7 +69,10 @@ Deno.serve(async (req) => {
         console.error("Email auth rate limit failed:", limitError.message);
         return json(503, { error: "Potvrdu trenutno nije moguće sigurno obraditi." });
       }
-      if (allowed !== true) return json(429, { error: "Previše pokušaja. Sačekaj i pokušaj ponovo." });
+      if (allowed !== true) {
+        console.warn(JSON.stringify({ event: "activity_email_auth_rate_limited", trace_id: traceId, action }));
+        return json(429, { error: "Previše pokušaja. Sačekaj i pokušaj ponovo." });
+      }
 
       await admin.from("participant_activity_email_challenges").delete().lt("expires_at", new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString());
       await admin.from("participant_activity_email_sessions").delete().lt("expires_at", new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString());
