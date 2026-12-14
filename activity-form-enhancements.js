@@ -1,28 +1,173 @@
-// Activity submission experience: review-before-send, safe session draft and upload drop zone.
+// Activity form wizard, review gate, local draft recovery and accessible upload drop zone.
 (() => {
   "use strict";
-
   const form = document.querySelector("#activity-submit-form");
   if (!form) return;
 
   const field = (name) => form.elements.namedItem(name);
-  const submitButton = form.querySelector('button[type="submit"]');
+  const fieldset = form.querySelector("fieldset");
   const proofInput = field("proof");
   const methodSelect = field("submission_method");
   const noteInput = field("participant_note");
   const proofField = document.querySelector("#activity-proof-field");
-  const draftKey = "vnt27-activity-draft-v1";
+  const progress = document.querySelector("#activity-form-progress");
+  const draftKey = "vnt27-activity-draft-v2";
+  const submitButton = form.querySelector('button[type="submit"]');
+  let activeStep = 0;
   let previewConfirmed = false;
 
-  // A draft contains only non-secret text fields. Never persist access tokens, codes, files or photos.
-  const draftFields = ["activity_type", "distance_km", "activity_date", "submission_method", "participant_note"];
+  const findLabel = (control) => control?.closest("label.registration-field");
+  const codeLabel = findLabel(field("participant_code"));
+  const tokenLabel = findLabel(field("access_token"));
+  const activityFields = form.querySelector(".activity-submit-fields");
+  const methodLabel = findLabel(methodSelect);
+  const photoLabel = document.querySelector("#activity-participant-photo-field");
+  const noteLabel = findLabel(noteInput);
+  const declarationLabel = findLabel(field("activity_declaration"));
+  if (!fieldset || !submitButton || !codeLabel || !tokenLabel || !activityFields || !methodLabel || !proofField || !photoLabel || !noteLabel || !declarationLabel) return;
+
+  const wizard = document.createElement("div");
+  wizard.className = "activity-form-wizard";
+  wizard.id = "activity-form-wizard";
+  wizard.setAttribute("aria-label", "Obrazac za prijavu aktivnosti u tri koraka");
+  wizard.hidden = true;
+
+  const steps = [
+    { title: "Podaci o aktivnosti", hint: "Unesi pristupne podatke i podatke o jednoj aktivnosti." },
+    { title: "Dokaz i dodatne informacije", hint: "Priloži dokaz ili izaberi ručni unos. Fotografija je opcionalna." },
+    { title: "Pregled i potvrda", hint: "Provjeri sažetak i potvrdi slanje organizatoru." }
+  ];
+  const panels = steps.map((step, index) => {
+    const panel = document.createElement("section");
+    panel.className = "activity-wizard-panel";
+    panel.dataset.step = String(index + 1);
+    panel.setAttribute("aria-labelledby", "activity-wizard-title-" + (index + 1));
+    const heading = document.createElement("div");
+    heading.className = "activity-wizard-panel__heading";
+    const eyebrow = document.createElement("span");
+    eyebrow.textContent = "KORAK 0" + (index + 1);
+    const title = document.createElement("h3");
+    title.id = "activity-wizard-title-" + (index + 1);
+    title.textContent = step.title;
+    const hint = document.createElement("p");
+    hint.textContent = step.hint;
+    heading.append(eyebrow, title, hint);
+    panel.append(heading);
+    return panel;
+  });
+
+  panels[0].append(codeLabel, tokenLabel, activityFields);
+  panels[1].append(methodLabel, proofField, photoLabel, noteLabel);
+  panels[2].append(declarationLabel, submitButton);
+
+  const nav = document.createElement("nav");
+  nav.className = "activity-wizard-nav";
+  nav.setAttribute("aria-label", "Kretanje kroz prijavu");
+  const back = document.createElement("button");
+  back.type = "button";
+  back.className = "activity-wizard-nav__back";
+  back.textContent = "Nazad";
+  const next = document.createElement("button");
+  next.type = "button";
+  next.className = "activity-wizard-nav__next";
+  next.textContent = "Nastavi na dokaz";
+  nav.append(back, next);
+  panels.forEach((panel) => wizard.append(panel));
+  wizard.append(nav);
+  fieldset.insertBefore(wizard, fieldset.firstChild);
+  if (progress) fieldset.insertBefore(progress, wizard);
+
+  const progressCount = document.querySelector("#activity-form-progress-count");
+  const progressBar = document.querySelector("#activity-form-progress-bar");
+  const progressHint = document.querySelector("#activity-form-progress-hint");
+  const progressSteps = [1,2,3].map((n) => document.querySelector("#activity-form-step-" + n));
+
+  const updateWizardState = () => {
+    form.dataset.wizardStep = String(activeStep + 1);
+    panels.forEach((panel, index) => {
+      panel.hidden = index !== activeStep;
+      panel.querySelectorAll("input,select,textarea,button").forEach((control) => {
+        control.disabled = index > activeStep;
+      });
+    });
+    back.hidden = activeStep === 0;
+    next.hidden = activeStep === 2;
+    next.textContent = activeStep === 0 ? "Nastavi na dokaz" : "Nastavi na potvrdu";
+    if (progressCount) progressCount.textContent = (activeStep + 1) + "/3";
+    if (progressBar) progressBar.style.width = (activeStep / 2 * 100) + "%";
+    progressSteps.forEach((item, index) => {
+      if (!item) return;
+      item.dataset.state = index < activeStep ? "complete" : index === activeStep ? "current" : "pending";
+      if (index === activeStep) item.setAttribute("aria-current", "step");
+      else item.removeAttribute("aria-current");
+    });
+    if (progressHint) progressHint.textContent = steps[activeStep].hint;
+  };
+
+  const validateActiveStep = () => {
+    const controls = [...panels[activeStep].querySelectorAll("input,select,textarea")].filter((control) => !control.disabled);
+    const invalid = controls.find((control) => !control.checkValidity());
+    if (invalid) {
+      invalid.reportValidity();
+      invalid.focus();
+      return false;
+    }
+    if (activeStep === 1 && methodSelect.value !== "manual") {
+      const review = document.querySelector("#activity-evidence-review");
+      if (review?.dataset.checksComplete !== "true") {
+        const message = document.querySelector("#activity-submit-message");
+        if (message) message.textContent = "Prije nastavka potvrdi da se datum, vrsta aktivnosti i udaljenost jasno vide na dokazu.";
+        document.querySelector("#activity-evidence-review")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        document.querySelector("#activity-evidence-check-date")?.focus();
+        return false;
+      }
+    }
+    return true;
+  };
+
+  const showStep = (index) => {
+    activeStep = Math.max(0, Math.min(2, index));
+    updateWizardState();
+    if (activeStep === 2) {
+      // Re-enable previous, already validated fields so the final native form validation and FormData include them.
+      panels.forEach((panel) => panel.querySelectorAll("input,select,textarea").forEach((control) => { control.disabled = false; }));
+    }
+    const heading = panels[activeStep].querySelector("h3");
+    heading?.setAttribute("tabindex", "-1");
+    heading?.focus({ preventScroll: true });
+    panels[activeStep].scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  back.addEventListener("click", () => showStep(activeStep - 1));
+  next.addEventListener("click", () => {
+    if (!validateActiveStep()) return;
+    showStep(activeStep + 1);
+  });
+
+  form.addEventListener("activity-window-state", (event) => {
+    const open = event.detail?.open === true;
+    wizard.hidden = !open;
+    if (progress) progress.hidden = !open;
+    if (open) showStep(0);
+  });
+  // The activity controller dispatches this after central event settings resolve.
+  wizard.hidden = true;
+  if (progress) progress.hidden = true;
+  updateWizardState();
+
+  // Safe draft: only activity text fields; never participant credentials, evidence or photos.
+  const draftFields = ["activity_type","distance_km","activity_date","submission_method","participant_note"];
   const draftBanner = document.createElement("aside");
   draftBanner.className = "activity-draft-banner";
   draftBanner.hidden = true;
   draftBanner.setAttribute("aria-live", "polite");
-  draftBanner.innerHTML = '<div><strong>Pronađen je nedovršen unos</strong><p>Možeš nastaviti gdje si stao/la. Dokaz i fotografiju potrebno je ponovo priložiti.</p></div><div class="activity-draft-actions"><button type="button" data-draft-restore>Nastavi unos</button><button type="button" data-draft-discard>Odbaci</button></div>';
+  draftBanner.innerHTML = '<div><strong>Pronađen je nedovršen unos</strong><p>Možeš nastaviti gdje si stao/la. Kod, token, dokaz i fotografiju potrebno je ponovo unijeti ili priložiti.</p></div><div class="activity-draft-actions"><button type="button" data-draft-restore>Nastavi unos</button><button type="button" data-draft-discard>Odbaci</button></div>';
   form.parentNode.insertBefore(draftBanner, form);
 
+  const clearDraft = () => {
+    try { sessionStorage.removeItem(draftKey); } catch {}
+    draftBanner.hidden = true;
+  };
   const readDraft = () => {
     try {
       const saved = JSON.parse(sessionStorage.getItem(draftKey) || "null");
@@ -33,55 +178,49 @@
       return saved;
     } catch { return null; }
   };
-
-  const draft = readDraft();
-  if (draft && draft.values && typeof draft.values === "object") draftBanner.hidden = false;
-
   const saveDraft = () => {
     const values = {};
     draftFields.forEach((name) => {
       const control = field(name);
       if (control) values[name] = String(control.value || "");
     });
-    if (!values.activity_type && !values.distance_km && !values.activity_date && !values.participant_note) { clearDraft(); return; }
+    if (!values.activity_type && !values.distance_km && !values.activity_date && !values.participant_note) {
+      clearDraft();
+      return;
+    }
     try { sessionStorage.setItem(draftKey, JSON.stringify({ savedAt: Date.now(), values })); } catch {}
   };
-
-  const clearDraft = () => {
-    try { sessionStorage.removeItem(draftKey); } catch {}
-    draftBanner.hidden = true;
-  };
-
+  const savedDraft = readDraft();
+  if (savedDraft?.values && typeof savedDraft.values === "object") draftBanner.hidden = false;
   draftBanner.querySelector("[data-draft-restore]").addEventListener("click", () => {
     draftFields.forEach((name) => {
       const control = field(name);
-      if (control && Object.prototype.hasOwnProperty.call(draft.values, name)) control.value = draft.values[name];
+      if (control && Object.prototype.hasOwnProperty.call(savedDraft.values, name)) control.value = savedDraft.values[name];
     });
-    methodSelect?.dispatchEvent(new Event("change", { bubbles: true }));
+    methodSelect.dispatchEvent(new Event("change", { bubbles: true }));
     draftFields.forEach((name) => field(name)?.dispatchEvent(new Event("input", { bubbles: true })));
     draftBanner.hidden = true;
+    showStep(0);
     const hint = document.querySelector("#activity-form-progress-hint");
     if (hint) hint.textContent = "Sačuvani podaci su vraćeni. Ponovo priloži dokaz ako je odabran taj način prijave.";
-    form.scrollIntoView({ behavior: "smooth", block: "start" });
   });
   draftBanner.querySelector("[data-draft-discard]").addEventListener("click", clearDraft);
-
   form.addEventListener("input", saveDraft);
   form.addEventListener("change", saveDraft);
   document.addEventListener("activity-submission-success", clearDraft);
 
-  // Add an accessible drag-and-drop target while keeping the native file input as the source of truth.
+  // Accessible drag-and-drop; the existing file controller remains responsible for validation and preview.
   if (proofField && proofInput) {
     proofField.classList.add("activity-proof-dropzone");
-    const dropHint = document.createElement("p");
-    dropHint.className = "activity-proof-dropzone-hint";
-    dropHint.textContent = "Odaberi fajl ili ga prevuci u ovo polje.";
-    proofField.append(dropHint);
+    const hint = document.createElement("p");
+    hint.className = "activity-proof-dropzone-hint";
+    hint.textContent = "Odaberi fajl ili ga prevuci u ovo polje.";
+    proofField.append(hint);
     proofField.addEventListener("dragover", (event) => {
       event.preventDefault();
       proofField.classList.add("is-dragging");
     });
-    ["dragleave", "dragend"].forEach((name) => proofField.addEventListener(name, () => proofField.classList.remove("is-dragging")));
+    ["dragleave","dragend"].forEach((name) => proofField.addEventListener(name, () => proofField.classList.remove("is-dragging")));
     proofField.addEventListener("drop", (event) => {
       event.preventDefault();
       proofField.classList.remove("is-dragging");
@@ -95,16 +234,14 @@
     });
   }
 
-  // Build the review card with DOM text nodes (no participant-entered HTML is interpreted).
+  // Final review is registered before the submission controller, so the first submit cannot reach the backend.
   const review = document.createElement("section");
   review.className = "activity-final-review";
   review.hidden = true;
   review.setAttribute("aria-labelledby", "activity-final-review-title");
   review.innerHTML = '<div class="activity-final-review__top"><div><span class="activity-final-review__eyebrow">POSLJEDNJA PROVJERA</span><h3 id="activity-final-review-title">Pregled tvoje prijave</h3><p>Provjeri podatke prije nego što ih pošalješ organizatoru.</p></div><span class="activity-final-review__badge">Pregled</span></div><dl class="activity-final-review__details"></dl><p class="activity-final-review__notice">Slanje ne znači automatsko odobrenje. Kilometri se računaju tek nakon pregleda organizatora.</p><button class="activity-final-review__edit" type="button">Vrati se na izmjene</button>';
-  const submitParent = submitButton?.parentNode;
-  if (submitParent && submitButton) submitParent.insertBefore(review, submitButton);
+  panels[2].insertBefore(review, submitButton);
   const details = review.querySelector("dl");
-
   const addDetail = (label, value) => {
     const wrapper = document.createElement("div");
     const term = document.createElement("dt");
@@ -114,62 +251,46 @@
     wrapper.append(term, description);
     details.append(wrapper);
   };
-
   const hideReview = () => {
     previewConfirmed = false;
-    form.dataset.previewConfirmed = "false";
     review.hidden = true;
     if (submitButton) submitButton.textContent = "POŠALJI AKTIVNOST NA PROVJERU";
   };
   review.querySelector("button").addEventListener("click", () => {
     hideReview();
+    showStep(0);
     field("activity_type")?.focus();
   });
-
-  form.addEventListener("input", () => {
-    if (previewConfirmed) hideReview();
-  });
-  form.addEventListener("change", () => {
-    if (previewConfirmed) hideReview();
-  });
+  form.addEventListener("input", () => { if (previewConfirmed) hideReview(); });
+  form.addEventListener("change", () => { if (previewConfirmed) hideReview(); });
 
   form.addEventListener("submit", (event) => {
     if (previewConfirmed) return;
-
-    // Let the existing submission controller display its detailed validation errors.
-    const manual = methodSelect?.value === "manual";
-    const file = proofInput?.files?.[0];
-    const checksComplete = document.querySelector("#activity-evidence-review")?.dataset.checksComplete === "true";
-    const proofReady = manual
-      ? String(noteInput?.value || "").trim().length >= 10
-      : Boolean(file && file.size > 0 && file.size <= 10 * 1024 * 1024 && checksComplete);
-    if (!form.reportValidity() || !proofReady) return;
-
+    if (!validateActiveStep() || !form.reportValidity()) return;
     event.preventDefault();
     event.stopImmediatePropagation();
     details.replaceChildren();
     const activity = field("activity_type");
-    const activityLabel = activity?.selectedOptions?.[0]?.textContent?.trim() || "Aktivnost";
     const dateValue = field("activity_date")?.value || "";
     let dateLabel = dateValue;
-    if (dateValue) {
-      const date = new Date(dateValue + "T12:00:00");
-      dateLabel = new Intl.DateTimeFormat("bs-BA", { dateStyle: "long" }).format(date);
-    }
-    addDetail("Vrsta aktivnosti", activityLabel);
+    if (dateValue) dateLabel = new Intl.DateTimeFormat("bs-BA", { dateStyle: "long" }).format(new Date(dateValue + "T12:00:00"));
+    addDetail("Vrsta aktivnosti", activity?.selectedOptions?.[0]?.textContent?.trim() || "Aktivnost");
     addDetail("Datum", dateLabel);
     addDetail("Udaljenost", String(field("distance_km")?.value || "—") + " km");
-    addDetail("Način prijave", manual ? "Ručni unos – dodatna provjera" : "Dokaz: " + file.name);
-    if (manual && noteInput?.value.trim()) addDetail("Napomena", noteInput.value.trim());
+    const manual = methodSelect.value === "manual";
+    const file = proofInput.files?.[0];
+    addDetail("Način prijave", manual ? "Ručni unos – dodatna provjera" : "Dokaz: " + (file?.name || "Priloženi dokaz"));
+    if (manual && noteInput.value.trim()) addDetail("Napomena", noteInput.value.trim());
     if (!manual) addDetail("Kontrola dokaza", "Datum, vrsta aktivnosti i udaljenost potvrđeni");
-
     previewConfirmed = true;
-    form.dataset.previewConfirmed = "true";
     review.hidden = false;
-    if (submitButton) submitButton.textContent = "POTVRDI I POŠALJI NA PREGLED";
+    submitButton.textContent = "POTVRDI I POŠALJI NA PREGLED";
     review.scrollIntoView({ behavior: "smooth", block: "center" });
   });
 
-  // Restore the normal state after the form's successful reset.
-  form.addEventListener("reset", () => window.setTimeout(hideReview, 0));
+  form.addEventListener("reset", () => window.setTimeout(() => {
+    hideReview();
+    clearDraft();
+    showStep(0);
+  }, 0));
 })();
