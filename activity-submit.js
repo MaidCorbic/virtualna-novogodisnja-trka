@@ -23,6 +23,7 @@ if (form) {
   const emailSessionToken = form.elements.namedItem("email_session_token");
   const emailSendButton = document.querySelector("#activity-email-send");
   const emailVerifyButton = document.querySelector("#activity-email-verify");
+  const emailRevokeButton = document.querySelector("#activity-email-revoke");
   const emailCodeStep = document.querySelector("#activity-email-code-step");
   const emailStatus = document.querySelector("#activity-email-status");
   let emailChallengeId = "";
@@ -33,12 +34,32 @@ if (form) {
     emailStatus.textContent = t(text);
     emailStatus.dataset.state = error ? "error" : "info";
   };
+  const revokeEmailSession = async (sessionToken, silent = false) => {
+    if (!sessionToken) return true;
+    try {
+      const { data, error } = await raceSupabase.functions.invoke("activity-email-auth", {
+        body: { action: "revoke", session_token: sessionToken }
+      });
+      if (error) throw error;
+      if (!data?.success) throw new Error(data?.error || "Sesiju trenutno nije moguće završiti.");
+      if (emailSessionToken?.value === sessionToken) emailSessionToken.value = "";
+      if (emailRevokeButton) emailRevokeButton.hidden = true;
+      if (activityEmail) activityEmail.readOnly = false;
+      return true;
+    } catch (error) {
+      if (!silent) setEmailStatus(error?.message || "Sesiju trenutno nije moguće završiti. Pokušaj ponovo.", true);
+      return false;
+    }
+  };
   const resetEmailVerification = () => {
+    const previousSessionToken = String(emailSessionToken?.value || "");
+    if (previousSessionToken) void revokeEmailSession(previousSessionToken, true);
     emailChallengeId = "";
     if (emailSessionToken) emailSessionToken.value = "";
     if (emailCode) { emailCode.value = ""; emailCode.disabled = true; emailCode.required = false; }
     if (emailCodeStep) emailCodeStep.hidden = true;
     if (emailVerifyButton) emailVerifyButton.disabled = true;
+    if (emailRevokeButton) emailRevokeButton.hidden = true;
     if (activityEmail) {
       activityEmail.readOnly = false;
       activityEmail.setCustomValidity(legacyAccess?.open ? "" : t("Potvrdi e-mail adresu ili otvori opciju za kod i token."));
@@ -101,6 +122,7 @@ if (form) {
       if (!data?.success || !data?.session_token) throw new Error(data?.error || t("Kod nije moguće potvrditi."));
       emailSessionToken.value = data.session_token;
       emailChallengeId = "";
+      if (emailRevokeButton) emailRevokeButton.hidden = false;
       emailCode.disabled = true;
       emailCode.required = false;
       activityEmail.readOnly = true;
@@ -112,6 +134,24 @@ if (form) {
       try { const payload = await error?.context?.json?.(); if (payload?.error) messageText = payload.error; } catch {}
       setEmailStatus(messageText, true);
       emailVerifyButton.disabled = false;
+    }
+  });
+  emailRevokeButton?.addEventListener("click", async () => {
+    const sessionToken = String(emailSessionToken?.value || "");
+    if (!sessionToken) {
+      if (emailRevokeButton) emailRevokeButton.hidden = true;
+      return;
+    }
+    emailRevokeButton.disabled = true;
+    setEmailStatus("Završavamo potvrđenu e-mail sesiju…");
+    const revoked = await revokeEmailSession(sessionToken, false);
+    emailRevokeButton.disabled = false;
+    if (revoked) {
+      if (emailCode) { emailCode.value = ""; emailCode.disabled = true; emailCode.required = false; }
+      if (emailCodeStep) emailCodeStep.hidden = true;
+      if (emailVerifyButton) emailVerifyButton.disabled = true;
+      if (activityEmail) activityEmail.setCustomValidity(t("Potvrdi e-mail adresu ili otvori opciju za kod i token."));
+      setEmailStatus("E-mail sesija je završena. Za novu prijavu aktivnosti ponovo potvrdi e-mail.");
     }
   });
   if (activityEmail && !legacyAccess?.open) activityEmail.setCustomValidity(t("Potvrdi e-mail adresu ili otvori opciju za kod i token."));
