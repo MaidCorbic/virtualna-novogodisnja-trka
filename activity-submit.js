@@ -491,13 +491,20 @@ if (form) {
     }
 
     const photo = data.get("participant_photo");
-    const fileFingerprint = (item) => item instanceof File && item.size > 0
-      ? [item.name, item.size, item.lastModified].join(":") : "";
+    const fileFingerprint = async (item) => {
+      if (!(item instanceof File) || item.size < 1) return "";
+      const digest = await crypto.subtle.digest("SHA-256", await item.arrayBuffer());
+      const hash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+      return [item.type || "application/octet-stream", item.size, hash].join(":");
+    };
+    const [proofFingerprint, photoFingerprint] = await Promise.all([
+      fileFingerprint(file), fileFingerprint(photo)
+    ]);
     const requestSignature = JSON.stringify([
       data.get("participant_code"), data.get("access_token"), data.get("email_session_token"),
       data.get("activity_type"), data.get("distance_km"), data.get("activity_date"),
       data.get("submission_method"), data.get("participant_note"),
-      fileFingerprint(file), fileFingerprint(photo)
+      proofFingerprint, photoFingerprint
     ]);
     if (requestSignature !== pendingRequestSignature) {
       pendingRequestSignature = requestSignature;
