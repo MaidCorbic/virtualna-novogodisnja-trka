@@ -1,7 +1,7 @@
 /* Participant mini-tool — visual hierarchy and responsive refinement */
 #tuzla-archive-tool{
   --tool-ink:#18394b;--tool-muted:#718491;--tool-teal:#187b70;--tool-gold:#b18b54;
-  width:min(100% - 28px,1080px);margin:34px auto 42px!important;padding:clamp(18px,3vw,30px)!important;
+  width:min(calc(100% - 28px),1080px);margin:34px auto 42px!important;padding:clamp(18px,3vw,30px)!important;
   position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(161,139,102,.25)!important;
   border-radius:26px!important;background:linear-gradient(145deg,#fbf8f0 0%,#f3f8f8 48%,#f5f8fc 100%)!important;
   box-shadow:0 20px 55px rgba(23,54,72,.09),inset 0 1px 0 rgba(255,255,255,.9)!important;
@@ -105,7 +105,20 @@
  html:not([data-theme="light"]) #tuzla-archive-tool .tuzla-pace-tool__inputs,
  html:not([data-theme="light"]) #tuzla-archive-tool .tuzla-pace-projections{background:#1c303a!important}
  html:not([data-theme="light"]) #tuzla-archive-tool .tuzla-pace-tool__metric,
- html:not([data-theme="dark"]) #tuzla-archive-tool .tuzla-pace-projections__grid article{background:#263e49!important;border-color:rgba(153,180,192,.18)!important}
+ html:not([data-theme="light"]) #tuzla-archive-tool .tuzla-pace-projections__grid article{background:#263e49!important;border-color:rgba(153,180,192,.18)!important}
  html:not([data-theme="light"]) #tuzla-archive-tool .tuzla-pace-tool__metric strong,
  html:not([data-theme="light"]) #tuzla-archive-tool .tuzla-pace-tool__rank>strong{color:#d8eee8!important}
 }
+
+
+/* Final visibility and explicit dark-theme contrast fixes */
+#tuzla-archive-tool,#tuzla-archive-tool *{box-sizing:border-box}
+#tuzla-archive-tool{display:block!important;visibility:visible!important}
+#tuzla-archive-tool .tuzla-archive-tool__heading,#tuzla-archive-tool .tuzla-archive-tool__panel,#tuzla-archive-tool .tuzla-pace-tool,#tuzla-archive-tool .tuzla-pace-tool__workspace,#tuzla-archive-tool .tuzla-pace-tool__inputs,#tuzla-archive-tool .tuzla-pace-tool__results,#tuzla-archive-tool .tuzla-pace-projections,#tuzla-archive-tool .tuzla-pace-projections__grid{min-width:0!important}
+html[data-theme="dark"] #tuzla-archive-tool,html[data-palette="dark"] #tuzla-archive-tool{color-scheme:dark;background:linear-gradient(145deg,#1b2c36,#20343d 55%,#1b303b)!important;border-color:rgba(153,180,192,.2)!important}
+html[data-theme="dark"] #tuzla-archive-tool .tuzla-archive-tool__heading h3,html[data-palette="dark"] #tuzla-archive-tool .tuzla-archive-tool__heading h3,html[data-theme="dark"] #tuzla-archive-tool .tuzla-pace-tool__heading h4,html[data-palette="dark"] #tuzla-archive-tool .tuzla-pace-tool__heading h4,html[data-theme="dark"] #tuzla-archive-tool .tuzla-pace-tool__rank>strong,html[data-palette="dark"] #tuzla-archive-tool .tuzla-pace-tool__rank>strong{color:#edf5f8!important}
+html[data-theme="dark"] #tuzla-archive-tool .tuzla-pace-tool__rank p,html[data-palette="dark"] #tuzla-archive-tool .tuzla-pace-tool__rank p,html[data-theme="dark"] #tuzla-archive-tool .tuzla-pace-tool__rank-top,html[data-palette="dark"] #tuzla-archive-tool .tuzla-pace-tool__rank-top,html[data-theme="dark"] #tuzla-archive-tool .tuzla-pace-projections__heading small,html[data-palette="dark"] #tuzla-archive-tool .tuzla-pace-projections__heading small,html[data-theme="dark"] #tuzla-archive-tool .tuzla-pace-projections__grid article span,html[data-palette="dark"] #tuzla-archive-tool .tuzla-pace-projections__grid article span{color:#bdcbd3!important}
+html[data-theme="dark"] #tuzla-archive-tool .tuzla-pace-tool__metric,html[data-palette="dark"] #tuzla-archive-tool .tuzla-pace-tool__metric,html[data-theme="dark"] #tuzla-archive-tool .tuzla-pace-projections__grid article,html[data-palette="dark"] #tuzla-archive-tool .tuzla-pace-projections__grid article{background:#263e49!important;border-color:rgba(153,180,192,.2)!important}
+html[data-theme="dark"] #tuzla-archive-tool .tuzla-pace-tool__inputs,html[data-palette="dark"] #tuzla-archive-tool .tuzla-pace-tool__inputs,html[data-theme="dark"] #tuzla-archive-tool .tuzla-pace-projections,html[data-palette="dark"] #tuzla-archive-tool .tuzla-pace-projections{background:#1c303a!important;border-color:rgba(153,180,192,.2)!important}
+html[data-theme="dark"] #tuzla-archive-tool input,html[data-palette="dark"] #tuzla-archive-tool input{color:#edf5f8!important;background-color:#263e49!important;border-color:rgba(153,180,192,.32)!important}
+@media(max-width:390px){#tuzla-archive-tool .tuzla-pace-tool__rank-top{flex-wrap:wrap!important}#tuzla-archive-tool .tuzla-pace-tool__rank-tag{white-space:normal!important}#tuzla-archive-tool .tuzla-pace-projections__grid article span{overflow-wrap:anywhere!important}}
