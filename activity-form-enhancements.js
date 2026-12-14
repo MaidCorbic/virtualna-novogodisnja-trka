@@ -184,7 +184,11 @@
     try { sessionStorage.setItem(draftKey, JSON.stringify({ savedAt: Date.now(), values })); } catch {}
   };
   const savedDraft = readDraft();
-  if (savedDraft?.values && typeof savedDraft.values === "object") draftBanner.hidden = false;
+  const hasSavedDraft = Boolean(savedDraft?.values && typeof savedDraft.values === "object");
+  draftBanner.hidden = true;
+  form.addEventListener("activity-window-state", (event) => {
+    draftBanner.hidden = !(event.detail?.open === true && hasSavedDraft);
+  });
   draftBanner.querySelector("[data-draft-restore]").addEventListener("click", () => {
     draftFields.forEach((name) => {
       const control = field(name);
