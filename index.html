@@ -244,7 +244,7 @@
 
 
   <link rel="stylesheet" href="./experience-refinement.css?v=20261214-02">
-  <link rel="stylesheet" href="./site-experience-overrides.css?v=20261214-03">
+  <link rel="stylesheet" href="./site-experience-overrides.css?v=20261214-04">
 </head>
 <body>
 
@@ -1150,6 +1150,15 @@
             <div class="leaderboard-controls"><span class="leaderboard-sort-label" data-leaderboard-sort-label>Rangiraj prema</span><div class="leaderboard-sort-switch" role="group" aria-label="Način rangiranja"><button type="button" class="leaderboard-sort-option is-active" data-leaderboard-sort="km" aria-pressed="true">Kilometrima</button><button type="button" class="leaderboard-sort-option" data-leaderboard-sort="activities" aria-pressed="false">Broju aktivnosti</button></div><span class="leaderboard-state" data-leaderboard-state>Privremeni poredak</span></div>
           </div>
 <p class="leaderboard-status" data-leaderboard-status role="status" aria-live="polite">Učitavanje poretka…</p>
+          <div class="leaderboard-search" role="search" aria-label="Pretraga javnog poretka">
+            <label for="leaderboard-search-input">PRONAĐI UČESNIKA</label>
+            <div class="leaderboard-search__field">
+              <input id="leaderboard-search-input" type="search" autocomplete="off" placeholder="Upiši ime ili prezime učesnika…" aria-controls="leaderboard-search-results">
+              <button type="button" id="leaderboard-search-clear" aria-label="Obriši pretragu" hidden>×</button>
+            </div>
+            <p id="leaderboard-search-status" class="leaderboard-search__status" role="status" aria-live="polite">Pretražuju se javno prikazana imena učesnika.</p>
+            <div id="leaderboard-search-results" class="leaderboard-search__results" hidden aria-live="polite"></div>
+          </div>
           <div class="leaderboard-table-wrap" role="region" aria-label="Tabela rang-liste; na telefonu se može pomjerati lijevo i desno" tabindex="0">
             <table class="leaderboard-table">
               <thead><tr><th scope="col">#</th><th scope="col">Učesnik</th><th scope="col">Odobrene aktivnosti</th><th scope="col">Odobreni km</th><th scope="col">Klub</th></tr></thead>
@@ -1238,7 +1247,7 @@
             <div class="tuzla-pace-tool__inputs">
               <div class="tuzla-pace-tool__field tuzla-pace-tool__field--distance">
                 <label for="pace-distance">PREĐENA DISTANCA</label>
-                <div class="tuzla-pace-tool__input-wrap"><input id="pace-distance" type="number" min="0.1" max="500" step="0.1" value="5" inputmode="decimal"><span>km</span></div>
+                <div class="tuzla-pace-tool__input-wrap"><input id="pace-distance" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="5" placeholder="npr. 5,5"><span>km</span></div>
               </div>
               <div class="tuzla-pace-tool__field">
                 <label for="pace-time-minutes">VRIJEME · MINUTE</label>
@@ -1265,6 +1274,17 @@
                 <p id="pace-rank-note">Ujednačen rekreativni ritam. Dobar temelj za razvoj izdržljivosti.</p>
                 <div class="tuzla-pace-tool__meter" role="progressbar" aria-label="Orijentaciona kategorija tempa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" id="pace-meter"><span id="pace-meter-fill"></span></div>
               </div>
+            </div>
+          </div>
+          <div class="tuzla-pace-projections" aria-live="polite" aria-atomic="true">
+            <div class="tuzla-pace-projections__heading">
+              <span>PROJEKCIJA ZAVRŠNOG VREMENA</span>
+              <small>Procjena na osnovu unesenog prosječnog tempa</small>
+            </div>
+            <div class="tuzla-pace-projections__grid">
+              <article><span>5 KM</span><strong id="pace-predict-5k">—</strong></article>
+              <article><span>10 KM</span><strong id="pace-predict-10k">—</strong></article>
+              <article><span>POLUmaraton · 21,1 KM</span><strong id="pace-predict-half">—</strong></article>
             </div>
           </div>
           <p class="tuzla-pace-tool__disclaimer">Procjena je informativna i zasniva se samo na unesenom prosječnom tempu. Nije službeni plasman niti stručna procjena forme; ne uzima u obzir dob, spol, teren, uslove ili dužinu takmičarske staze.</p>
@@ -2074,7 +2094,10 @@
   <script src="./tuzla-postcards.js?v=20261208-04" defer></script>
   <script src="./hero-typewriter.js?v=20261208-01" defer></script>
 <script src="./new-year-progress.js?v=20261129-03" defer></script>
-  <script src="./participant-performance-tool.js?v=20261214-01" defer></script>
+  <script src="./participant-performance-tool.js?v=20261214-02" defer></script>
+  <script type="module" src="./participant-dashboard-enhancements.js?v=20261214-01"></script>
+  <script type="module" src="./leaderboard-search.js?v=20261214-01"></script>
+  <script src="./baric-notice.js?v=20261214-01" defer></script>
   <script src="./new-year-countdown.js?v=20261209-04" defer></script>
   <script src="./tuzla-video.js?v=20261208-02" defer></script>
   <script src="./tuzla-anthem.js?v=20261209-02" defer></script>
@@ -2198,5 +2221,43 @@
       update();
     })();
   </script>
+
+  <aside class="baric-notice" id="baric-notice" role="dialog" aria-label="Memorijalna obavijest povodom tragedije u Bariču" aria-modal="false" hidden>
+    <div class="baric-notice__topline">
+      <span>POSEBNA OBAVIJEST · 12.12.2026.</span>
+      <button type="button" class="baric-notice__close" id="baric-notice-close" aria-label="Zatvori obavijest">×</button>
+    </div>
+    <div class="baric-notice__pages">
+      <section class="baric-notice__page is-active" data-baric-page="0" aria-label="Memorijalna naslovna stranica">
+        <div class="baric-notice__flyer">
+          <img src="./assets/baric-memorijalni-flyer.jpg" alt="Simbolična memorijalna ilustracija svijeće i bijelih karanfila na starinskom papiru; nije dokumentarna fotografija." width="420" height="630" loading="lazy" decoding="async">
+          <div class="baric-notice__flyer-copy">
+            <span>U SJEĆANJE I SOLIDARNOST</span>
+            <h2>BARIČ</h2>
+            <p>U znak sjećanja na nastradale. Uz porodice, povrijeđene i sve stanovnike pogođene tragedijom.</p>
+            <small>12. DECEMBAR 2026.</small>
+          </div>
+        </div>
+        <p class="baric-notice__caption">Simbolična memorijalna ilustracija izrađena za ovu obavijest.</p>
+      </section>
+      <section class="baric-notice__page" data-baric-page="1" aria-label="Informacije o događaju">
+        <span class="baric-notice__eyebrow">BARIČ · OBRENOVAC</span>
+        <h2>Sjećanje, dostojanstvo i solidarnost.</h2>
+        <p>U subotu, 12. decembra 2026, snažna eksplozija dogodila se u fabrici „Prva iskra – namenska proizvodnja“ u Bariču. Nadležne službe pokrenule su evakuaciju lokalnog stanovništva i intervenciju na terenu.</p>
+        <p>Naše misli su uz porodice nastradalih, povrijeđene, stanovnike Bariča i sve koji pomažu pogođenoj zajednici.</p>
+        <div class="baric-notice__source">
+          <span>IZVOR INFORMACIJA</span>
+          <a href="https://www.mod.gov.rs/lat/23842/saopstenje" target="_blank" rel="noopener noreferrer">Ministarstvo odbrane Republike Srbije · saopštenje od 12.12.2026.</a>
+        </div>
+        <p class="baric-notice__note">Broj stradalih i druge promjenjive podatke namjerno ne navodimo u ovoj memorijalnoj objavi. Za aktuelne informacije pratite nadležne institucije.</p>
+      </section>
+    </div>
+    <div class="baric-notice__navigation">
+      <button type="button" id="baric-notice-prev" disabled>← Prethodna</button>
+      <span id="baric-notice-page-count" aria-live="polite">01 / 02</span>
+      <button type="button" id="baric-notice-next">Sljedeća →</button>
+    </div>
+  </aside>
+
 </body>
 </html>
