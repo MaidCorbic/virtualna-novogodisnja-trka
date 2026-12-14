@@ -1,0 +1,1 @@
+-- The submit-activity Edge Function uses the service_role client to\n-- inspect existing submissions for idempotency and persist new submissions.\n-- Grant only the server-side role the required table privileges.\nGRANT SELECT, INSERT, UPDATE, DELETE\nON TABLE public.activity_submissions\nTO service_role;\n
