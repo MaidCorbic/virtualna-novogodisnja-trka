@@ -1,4 +1,4 @@
-/* Responsive three-track YouTube playlist. Audible autoplay is attempted only
+/* Responsive two-track YouTube playlist. Audible autoplay is attempted only
    once the player is at least 50% visible; browsers may require a user gesture. */
 (() => {
   "use strict";
@@ -10,9 +10,9 @@
   const next=document.getElementById("tuzla-playlist-next");
   const counter=document.getElementById("tuzla-playlist-counter");
   const tracks=Array.from(document.querySelectorAll(".tuzla-playlist-track"));
-  if(!section||!host||!status||!startButton||!previous||!next||!counter||tracks.length!==3)return;
+  if(!section||!host||!status||!startButton||!previous||!next||!counter||tracks.length!==2)return;
 
-  const ids=["Vp7_Bjuuxm0","_0cYWopeKws","-WtxylOpv3U"];
+  const ids=["Vp7_Bjuuxm0","_0cYWopeKws"];
   let player=null;
   let playerCreated=false;
   let activeIndex=0;
