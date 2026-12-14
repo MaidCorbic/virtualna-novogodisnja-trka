@@ -1055,15 +1055,15 @@
             <article>
               <span class="review-step-number">02</span>
               <div>
-                <strong>Dokaz se pregleda</strong>
-                <p>Organizator provjerava podatke, dokaz i rok koji važi za tvoju prijavu. Ručni unos se posebno razmatra.</p>
+                <strong>Automatska provjera</strong>
+                <p>Sistem provjerava obavezne podatke, dozvoljeni format dokaza i rok koji važi za tvoju prijavu. Ručni unos se evidentira kroz isti postupak.</p>
               </div>
             </article>
             <article>
               <span class="review-step-number">03</span>
               <div>
-                <strong>Pratiš odluku</strong>
-                <p>U svom trkačkom napretku vidiš je li aktivnost na čekanju, odobrena ili odbijena.</p>
+                <strong>Pratiš status</strong>
+                <p>Validne aktivnosti se automatski prihvataju. Status i priznate kilometre možeš pratiti u svom trkačkom napretku.</p>
                 <a class="activity-review-step-link" href="#provjera-statusa">Provjeri status <span aria-hidden="true">→</span></a>
               </div>
             </article>
@@ -1076,7 +1076,7 @@
               </div>
             </article>
           </div>
-          <p class="activity-review-note"><span class="activity-review-note-mark" aria-hidden="true">i</span><span>Samo odobrene aktivnosti ulaze u kilometražu. Slanje aktivnosti ne znači da su kilometri već priznati.</span></p>
+          <p class="activity-review-note"><span class="activity-review-note-mark" aria-hidden="true">i</span><span>Validne aktivnosti se automatski prihvataju i ulaze u kilometražu. Organizator može naknadno provjeriti prijavu i korigovati status ako uoči nepravilnost.</span></p>
         </details>
         <div class="participant-status-card participant-panel" id="provjera-statusa">
           <div class="registration-card-heading">
@@ -1101,7 +1101,7 @@
               <article><span class="status-dot status-approved"></span><div><strong>Odobrena</strong><p>Prijava je prihvaćena. Možeš učestvovati u skladu s rokom koji važi za tvoju prijavu.</p></div></article>
               <article><span class="status-dot status-rejected"></span><div><strong>Odbijena</strong><p>Prijava nije prihvaćena. Ako smatraš da je došlo do greške, obrati se organizatoru.</p></div></article>
             </div>
-            <p class="status-privacy-note">Status registracije nije isto što i status pojedinačne aktivnosti. Svaka poslata aktivnost zasebno čeka pregled, a kilometri se računaju tek nakon odobrenja.</p>
+            <p class="status-privacy-note">Status registracije nije isto što i status pojedinačne aktivnosti. Validne aktivnosti se automatski prihvataju i kilometri se odmah računaju u rezultatima.</p>
           </details>
         </div>
     
@@ -1418,7 +1418,7 @@
           </details>
           <details class="faq-item">
             <summary>Šta ako je aktivnost na čekanju ili dokaz nije prihvaćen?</summary>
-            <p><strong>Aktivnost se računa tek nakon odobrenja organizatora.</strong> Ako je dokaz nečitljiv ili nedostaje podatak, organizator može zatražiti pojašnjenje. Status i eventualnu napomenu provjeri u svojem pregledu napretka.</p>
+            <p><strong>Validna aktivnost se automatski prihvata nakon serverske provjere.</strong> Ako dokaz nije čitljiv ili uočiš grešku, obrati se organizatoru. Status može biti naknadno korigovan, a kilometražu i status provjeri u svojem pregledu napretka.</p>
           </details>
           <details class="faq-item">
             <summary>Da li moram poslati fotografiju sebe ili lokacije?</summary>
@@ -1692,7 +1692,7 @@
   <div class="community-challenge-grid" id="daily-challenges-list" aria-live="polite">
     <p class="community-empty">Dnevni izazovi će se prikazati kada ih organizator objavi.</p>
   </div>
-  <p class="community-footnote">Učešće u posebnim izazovima je potpuno dobrovoljno. Kilometraža se i dalje prijavljuje kroz uobičajeni obrazac za aktivnosti i računa se tek nakon odobrenja.</p>
+  <p class="community-footnote">Učešće u posebnim izazovima je potpuno dobrovoljno. Validne aktivnosti prijavljene kroz uobičajeni obrazac automatski se prihvataju i ulaze u kilometražu.</p>
 </section>
 
 <section class="homepage-section-group tuzla-content-group" aria-labelledby="tuzla-content-group-title">
