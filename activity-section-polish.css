@@ -1173,3 +1173,8 @@ html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review[data-sta
   .activity-proof-examples-summary,.activity-post-submit-summary,.participant-status-legend-summary{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.activity-proof-dropzone,.activity-wizard-nav button{transition:none!important}}
+
+.activity-submit-result[data-review-status="pending"]{border-color:rgba(188,145,65,.32);background:linear-gradient(135deg,#fffdf7,#f6fafb)}
+.activity-submit-status-pill{display:inline-flex;align-items:center;gap:7px;width:max-content;max-width:100%;margin-top:12px;padding:7px 11px;border:1px solid rgba(183,145,76,.28);border-radius:999px;background:#f7edd9;color:#795b2d;font:900 10px/1.25 Inter,system-ui,sans-serif}
+.activity-submit-status-pill::before{content:"";width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#bd8b3f;box-shadow:0 0 0 3px rgba(189,139,63,.13)}
+.activity-submit-result .activity-submit-status-link{display:flex;width:max-content;max-width:100%}
