@@ -1119,3 +1119,26 @@
   }
   .baric-notice__flyer-copy h2{font-size:31px!important}
 }
+
+
+/* A little breathing room around the documentary photo credit. */
+.baric-notice__caption{
+  box-sizing:border-box!important;
+  margin:11px 3px 5px!important;
+  padding:9px 12px!important;
+  border:1px solid rgba(117,96,68,.2)!important;
+  border-radius:8px!important;
+  background:rgba(255,250,239,.62)!important;
+  line-height:1.65!important;
+}
+.baric-notice__caption a{
+  display:inline-block!important;
+  margin:2px 0!important;
+}
+@media(max-width:600px){
+  .baric-notice__caption{
+    margin:9px 2px 4px!important;
+    padding:9px 10px!important;
+    line-height:1.6!important;
+  }
+}
