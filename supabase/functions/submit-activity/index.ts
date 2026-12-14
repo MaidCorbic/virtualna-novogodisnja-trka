@@ -445,9 +445,32 @@ Deno.serve(async (req) => {
     if (insertError || !submission?.id) {
       await admin.storage.from("activity-proofs").remove([...(objectPath ? [objectPath] : []), ...(photoObjectPath ? [photoObjectPath] : [])]);
       await admin.from("activity_submission_requests").delete().eq("request_id", requestId);
-      if (insertError?.code === "23505" && proofSha256) {
-        console.warn(JSON.stringify({ event: "activity_duplicate_proof_race_blocked", trace_id: traceId }));
-        return json(409, { error: "Ovaj dokaz je već korišten za ranije poslanu aktivnost. Provjeri prethodnu prijavu ili priloži ispravan dokaz." });
+      if (insertError?.code === "23505") {
+        const { data: existingByRequest, error: requestConflictLookupError } = await admin.from("activity_submissions")
+          .select("id,review_status")
+          .eq("participant_id", participant.participant_id)
+          .eq("submission_request_id", requestId)
+          .maybeSingle();
+        if (requestConflictLookupError) {
+          console.error(JSON.stringify({ event: "activity_idempotency_conflict_lookup_failed", trace_id: traceId, message: requestConflictLookupError.message }));
+          return json(503, { error: "Provjera prethodnog slanja trenutno nije dostupna. Pokušaj ponovo." });
+        }
+        if (existingByRequest?.id) {
+          const existingStatus = String(existingByRequest.review_status || "pending");
+          return json(200, {
+            success: true,
+            duplicate: true,
+            submission_id: existingByRequest.id,
+            review_status: existingStatus,
+            message: existingStatus === "approved"
+              ? "Ova aktivnost je već prihvaćena. Kilometri su evidentirani u rezultatima."
+              : "Ova aktivnost je već zaprimljena. Ne moraš je slati ponovo."
+          });
+        }
+        if (proofSha256) {
+          console.warn(JSON.stringify({ event: "activity_duplicate_proof_race_blocked", trace_id: traceId }));
+          return json(409, { error: "Ovaj dokaz je već korišten za ranije poslanu aktivnost. Provjeri prethodnu prijavu ili priloži ispravan dokaz." });
+        }
       }
       console.error(JSON.stringify({ event: "activity_record_insert_failed", trace_id: traceId, message: insertError?.message || "Submission id missing" }));
       return json(500, { error: "Prijava aktivnosti nije sačuvana. Pokušaj ponovo." });
