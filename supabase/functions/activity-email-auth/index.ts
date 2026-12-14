@@ -167,6 +167,6 @@ Deno.serve(async (req) => {
     return json(400, { error: "Nepoznata radnja." });
   } catch (error) {
     console.error("Activity email auth failed:", error instanceof Error ? error.message : "unknown error");
-    return json(400, { error: "Zahtjev nije moguće obraditi." });
+    return json(500, { error: "Došlo je do privremene greške pri potvrdi e-maila. Pokušaj ponovo." });
   }
 });
