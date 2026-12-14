@@ -89,12 +89,13 @@
     meter.setAttribute("aria-valuenow", "0");
     meterFill.style.width = "0%";
     projectionOutputs.forEach((output) => { if (output) output.textContent = "—"; });
+    [distanceInput, minutesInput, secondsInput].forEach((input) => input.setAttribute("aria-invalid", "true"));
   };
 
   const update = () => {
     const distance = parseNumber(distanceInput.value);
-    const minutes = parseNumber(minutesInput.value);
-    const seconds = parseNumber(secondsInput.value);
+    const minutes = String(minutesInput.value).trim() === "" ? 0 : parseNumber(minutesInput.value);
+    const seconds = String(secondsInput.value).trim() === "" ? 0 : parseNumber(secondsInput.value);
 
     if (!Number.isFinite(distance) || distance < 0.1 || distance > 500) {
       showInvalid("Unesi distancu od 0,1 do 500 km. Možeš koristiti tačku ili zarez, npr. 5,5.");
