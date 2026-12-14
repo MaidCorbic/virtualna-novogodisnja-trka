@@ -441,7 +441,7 @@ Deno.serve(async (req) => {
       participant_note: note || null,
       proof_sha256: proofSha256,
       review_status: "pending"
-    }).select("id").single();
+    }).select("id,review_status").single();
     if (insertError || !submission?.id) {
       await admin.storage.from("activity-proofs").remove([...(objectPath ? [objectPath] : []), ...(photoObjectPath ? [photoObjectPath] : [])]);
       await admin.from("activity_submission_requests").delete().eq("request_id", requestId);
@@ -467,14 +467,20 @@ Deno.serve(async (req) => {
       console.error(JSON.stringify({ event: "activity_request_link_failed", trace_id: traceId, submission_id: submission.id, message: requestLinkError.message }));
     }
 
-    console.info(JSON.stringify({ event: "activity_submission_succeeded", trace_id: traceId, submission_id: submission.id }));
+    const finalReviewStatus = String(submission.review_status || "pending");
+    const successMessage = finalReviewStatus === "approved"
+      ? (submissionMethod === "manual"
+        ? "Ručni unos je automatski prihvaćen. Kilometri su priznati u rezultatima."
+        : "Aktivnost je automatski prihvaćena. Kilometri su priznati u rezultatima.")
+      : (submissionMethod === "manual"
+        ? "Ručni unos je zaprimljen i čeka dodatnu provjeru. Kilometri se računaju tek nakon odobrenja."
+        : "Aktivnost je zaprimljena i čeka pregled organizatora. Kilometri se računaju tek nakon odobrenja.");
+    console.info(JSON.stringify({ event: "activity_submission_succeeded", trace_id: traceId, submission_id: submission.id, review_status: finalReviewStatus }));
     return json(201, {
       success: true,
       submission_id: submission.id,
-      review_status: "pending",
-      message: submissionMethod === "manual"
-        ? "Ručni unos je zaprimljen i čeka dodatnu provjeru. Kilometri se računaju tek nakon odobrenja."
-        : "Aktivnost je uspješno zaprimljena i čeka pregled organizatora. Kilometri se računaju tek nakon odobrenja."
+      review_status: finalReviewStatus,
+      message: successMessage
     });
   } catch (error) {
     console.error(JSON.stringify({ event: "activity_submission_failed", message: error instanceof Error ? error.message : "unknown error" }));
