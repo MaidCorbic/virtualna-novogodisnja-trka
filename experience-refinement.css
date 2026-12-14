@@ -1,0 +1,74 @@
+
+/* Visitor welcome, participant shortcut repairs, desktop photo pair and section polish. */
+.site-welcome{
+  position:fixed;z-index:9998;top:calc(18px + env(safe-area-inset-top));left:50%;
+  display:grid;grid-template-columns:42px minmax(0,1fr) 30px;align-items:center;gap:12px;
+  width:min(560px,calc(100vw - 28px));padding:15px 16px;
+  border:1px solid rgba(215,195,151,.48);border-radius:16px;
+  background:linear-gradient(125deg,rgba(18,43,63,.97),rgba(25,65,76,.97));
+  color:#f6fbff;box-shadow:0 18px 48px rgba(5,22,38,.3),inset 0 1px rgba(255,255,255,.12);
+  backdrop-filter:blur(14px);transform:translate(-50%,-18px);opacity:0;pointer-events:none;
+  transition:opacity .35s ease,transform .35s ease;
+}
+.site-welcome.is-visible{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.site-welcome-mark{display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(230,202,145,.42);border-radius:50%;background:rgba(226,194,129,.13);color:#f0d59d;font-size:21px}
+.site-welcome-copy{min-width:0}.site-welcome-copy>span{display:block;margin-bottom:4px;color:#e6c98e;font-size:9px;font-weight:900;letter-spacing:.16em}
+.site-welcome-copy strong{display:block;color:#fff;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.site-welcome-copy p{margin:3px 0 0;color:#cbdce6;font-size:11px;line-height:1.5}
+.site-welcome-close{align-self:start;border:0;background:transparent;color:#dce8ef;font-size:24px;line-height:1;cursor:pointer}
+@media(max-width:600px){.site-welcome{top:calc(10px + env(safe-area-inset-top));grid-template-columns:34px minmax(0,1fr) 24px;gap:9px;padding:12px;border-radius:14px}.site-welcome-mark{width:32px;height:32px;font-size:17px}.site-welcome-copy strong{font-size:12px}.site-welcome-copy p{font-size:10px}.site-welcome-copy>span{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.site-welcome{transition:none!important}}
+/* The extra Tuzla photographs are genuine, attributed Commons photographs and desktop-only. */
+.hero-city-photo-pair{position:absolute;z-index:4;right:max(28px,calc((100vw - 1240px)/2));bottom:112px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:min(310px,25vw);pointer-events:auto}
+.hero-city-photo-pair figure{min-width:0;margin:0;padding:5px;border:1px solid rgba(255,255,255,.3);border-radius:11px;background:rgba(10,30,46,.72);box-shadow:0 9px 24px rgba(0,0,0,.2);backdrop-filter:blur(8px)}
+.hero-city-photo-pair img{display:block;width:100%;height:66px;object-fit:cover;border-radius:7px}
+.hero-city-photo-pair figcaption{padding:5px 2px 1px;color:#eaf2f7;font-size:7px;line-height:1.35}
+.hero-city-photo-pair figcaption a{color:inherit;text-decoration:none}
+.hero-city-photo-pair figcaption a:hover{text-decoration:underline}
+@media(max-width:1050px){.hero-city-photo-pair{display:none!important}}
+/* Participant shortcuts: all six cards stay inside their own grid cells. */
+#zona-za-ucesnike .participant-quick-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important;gap:16px!important;width:100%!important;min-width:0!important}
+#zona-za-ucesnike .participant-quick-nav>.participant-action{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;min-width:0!important;max-width:100%!important;width:100%!important;height:auto!important;min-height:205px!important;padding:22px!important;box-sizing:border-box!important;overflow:hidden!important;overflow-wrap:anywhere!important;white-space:normal!important}
+#zona-za-ucesnike .participant-action-number,#zona-za-ucesnike .participant-action strong,#zona-za-ucesnike .participant-action-description,#zona-za-ucesnike .participant-action-cta{display:block!important;min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important}
+#zona-za-ucesnike .participant-action strong{font-size:clamp(17px,1.45vw,21px)!important;line-height:1.25!important;margin:12px 0 8px!important}
+#zona-za-ucesnike .participant-action-description{font-size:13px!important;line-height:1.6!important;flex:1 1 auto!important}
+#zona-za-ucesnike .participant-action-cta{margin-top:15px!important;max-width:100%!important}
+#zona-za-ucesnike .participant-action-rules{--action:#4b8b83!important;--action-soft:rgba(75,139,131,.12)!important}
+#zona-za-ucesnike .participant-action-help{--action:#b18b4d!important;--action-soft:rgba(177,139,77,.13)!important}
+@media(max-width:900px){#zona-za-ucesnike .participant-quick-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important}}
+@media(max-width:600px){#zona-za-ucesnike .participant-quick-nav{grid-template-columns:minmax(0,1fr)!important;max-width:520px!important;margin-inline:auto!important;gap:12px!important}#zona-za-ucesnike .participant-quick-nav>.participant-action{min-height:0!important;padding:18px!important}#zona-za-ucesnike .participant-action strong{font-size:18px!important}}
+/* Digital achievement callout: balanced copy and a contained action on every screen. */
+.public-community-insights>.finisher-wall-award-cta{min-width:0!important;max-width:920px!important;box-sizing:border-box!important;overflow:hidden!important}
+.finisher-wall-award-cta .medal-action-copy{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important}
+.finisher-wall-award-cta .medal-action-copy h3,.finisher-wall-award-cta .medal-action-copy p{max-width:100%!important;overflow-wrap:anywhere!important;word-break:normal!important}
+.finisher-wall-award-cta .button-medal{max-width:100%!important;white-space:normal!important;text-align:center!important;line-height:1.35!important}
+@media(max-width:760px){.public-community-insights>.finisher-wall-award-cta{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:16px!important;padding:20px!important;border-radius:18px!important}.finisher-wall-award-cta .button-medal{width:100%!important;box-sizing:border-box!important}}
+/* Volunteer and ambassador section: clean white surface with dark, accessible typography. */
+#volonteri.community-volunteer-section{background:linear-gradient(145deg,#fff 0%,#f8fafb 100%)!important;border:1px solid #e0e7ec!important;box-shadow:0 18px 48px rgba(24,48,68,.08)!important}
+#volonteri.community-volunteer-section::before{border-color:rgba(65,102,126,.09)!important}
+#volonteri .community-volunteer-copy>.section-kicker{color:#567b83!important;background:#edf4f3!important;border-color:#d5e5e2!important}
+#volonteri .community-volunteer-copy>h2{color:#17354c!important;text-shadow:none!important}
+#volonteri .volunteer-intro{color:#5d7181!important}
+#volonteri .volunteer-contributions>li{background:#f3f7f8!important;border-color:#e0e8eb!important;color:#536a78!important;box-shadow:none!important}
+#volonteri .volunteer-contributions>li strong{color:#294b5c!important}
+#volonteri .volunteer-contributions>li::before{color:#397b72!important;background:#e5f1ed!important;border-color:#cfe2dc!important}
+#volonteri .volunteer-process{background:#f1f6f6!important;border-color:#dce8e8!important;color:#47616e!important}
+#volonteri .volunteer-process-kicker{color:#3c7772!important}
+#volonteri .volunteer-process-list strong{color:#28495a!important}
+#volonteri .volunteer-process-list small,#volonteri .volunteer-process>p{color:#687d88!important}
+#volonteri .volunteer-process>p{border-color:#dbe6e7!important}
+@media(max-width:760px){#volonteri.community-volunteer-section{padding:22px 16px!important;border-radius:18px!important}#volonteri .community-volunteer-copy>h2{color:#17354c!important}}
+/* Organizer: restrained editorial frame, refined photo and consistent copy rhythm. */
+#organizator.organizer-section{background:radial-gradient(ellipse at 12% 12%,rgba(190,164,112,.12),transparent 34%),linear-gradient(180deg,#eef2f5,#e8edf1)!important;padding-block:clamp(52px,7vw,88px)!important}
+#organizator>.organizer-layout{overflow:hidden!important;border:1px solid rgba(255,255,255,.62)!important;border-radius:25px!important;box-shadow:0 24px 58px rgba(19,43,62,.16)!important}
+#organizator .organizer-photo-wrap{min-height:480px!important}
+#organizator .organizer-photo-wrap img{transition:transform .6s ease!important}
+#organizator .organizer-layout:hover .organizer-photo-wrap img{transform:scale(1.025)!important}
+#organizator .organizer-copy{background:linear-gradient(145deg,#17354b 0%,#102b40 100%)!important}
+#organizator .organizer-copy>p{max-width:58ch!important;font-size:14.5px!important;line-height:1.85!important}
+#organizator .organizer-points li{padding-block:15px!important}
+#organizator .organizer-contact-link{align-self:flex-start!important;border-radius:9px!important;box-shadow:0 8px 20px rgba(4,18,30,.16)!important}
+@media(max-width:760px){#organizator.organizer-section{padding-block:42px!important}#organizator>.organizer-layout{width:calc(100% - 28px)!important;border-radius:19px!important}#organizator .organizer-photo-wrap,#organizator .organizer-photo-wrap img{min-height:320px!important}#organizator .organizer-copy{padding:25px 21px!important}#organizator .organizer-copy h2{font-size:clamp(27px,7vw,36px)!important}}
+/* FAQ additions inherit the existing topic card styling, with reliable wrapping. */
+#pitanja .faq-topic .faq-item>summary{min-width:0!important;overflow-wrap:anywhere!important}
+#pitanja .faq-topic .faq-item>p{overflow-wrap:anywhere!important}
