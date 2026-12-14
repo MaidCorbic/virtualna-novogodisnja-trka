@@ -287,7 +287,7 @@ Deno.serve(async (req) => {
       return json(500, { error: "Prijava aktivnosti nije sačuvana. Pokušaj ponovo." });
     }
 
-    return json(201, { success: true, message: submissionMethod === "manual" ? "Ručni unos je uspješno dostavljen i čeka posebnu provjeru organizatora. Kilometri se ne priznaju dok aktivnost ne bude odobrena." : "Aktivnost je uspješno dostavljena i čeka pregled organizatora." });
+    return json(201, { success: true, message: submissionMethod === "manual" ? "Ručni unos je automatski prihvaćen. Kilometri se odmah računaju u rezultat trke." : "Aktivnost je automatski prihvaćena. Kilometri se odmah računaju u rezultat trke." });
   } catch (error) {
     console.error("Activity submission failed:", error instanceof Error ? error.message : "unknown error");
     return json(400, { error: "Podaci nisu mogli biti obrađeni. Provjeri obrazac i pokušaj ponovo." });
