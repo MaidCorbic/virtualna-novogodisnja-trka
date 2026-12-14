@@ -244,6 +244,7 @@
 
 
   <link rel="stylesheet" href="./experience-refinement.css?v=20261214-02">
+  <link rel="stylesheet" href="./site-experience-overrides.css?v=20261214-01">
 </head>
 <body>
 
@@ -492,7 +493,6 @@
             </ol>
           </aside>
         </div>
-div>
       <div class="hero-bottomline">
         <div class="wrap hero-carousel-bar">
           <div class="hero-slide-copy">
@@ -1223,6 +1223,51 @@ div>
             <div class="tuzla-archive-tool__bar" role="progressbar" aria-label="Napredak prema cilju od 4 kilometra" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="archive-km-progress"><span id="archive-km-progress-fill"></span></div>
           </div>
         </div>
+
+        <section class="tuzla-pace-tool" id="tuzla-pace-tool" aria-labelledby="tuzla-pace-title">
+          <header class="tuzla-pace-tool__heading">
+            <div>
+              <span class="tuzla-pace-tool__eyebrow">PACE LAB · LIČNA ANALIZA</span>
+              <h4 id="tuzla-pace-title">Izračunaj tempo i trkački profil</h4>
+              <p>Unesi dužinu dionice i vrijeme. Dobit ćeš tempo po kilometru, prosječnu brzinu i orijentacionu kategoriju.</p>
+            </div>
+            <span class="tuzla-pace-tool__mark" aria-hidden="true">PACE</span>
+          </header>
+          <div class="tuzla-pace-tool__workspace">
+            <div class="tuzla-pace-tool__inputs">
+              <div class="tuzla-pace-tool__field tuzla-pace-tool__field--distance">
+                <label for="pace-distance">PREĐENA DISTANCA</label>
+                <div class="tuzla-pace-tool__input-wrap"><input id="pace-distance" type="number" min="0.1" max="500" step="0.1" value="5" inputmode="decimal"><span>km</span></div>
+              </div>
+              <div class="tuzla-pace-tool__field">
+                <label for="pace-time-minutes">VRIJEME · MINUTE</label>
+                <div class="tuzla-pace-tool__input-wrap"><input id="pace-time-minutes" type="number" min="0" max="999" step="1" value="30" inputmode="numeric"><span>min</span></div>
+              </div>
+              <div class="tuzla-pace-tool__field">
+                <label for="pace-time-seconds">SEKUNDE</label>
+                <div class="tuzla-pace-tool__input-wrap"><input id="pace-time-seconds" type="number" min="0" max="59" step="1" value="0" inputmode="numeric"><span>sec</span></div>
+              </div>
+              <p class="tuzla-pace-tool__input-hint">Primjer: 5 km za 30 minuta i 0 sekundi.</p>
+            </div>
+            <div class="tuzla-pace-tool__results" aria-live="polite" aria-atomic="true">
+              <div class="tuzla-pace-tool__metric">
+                <span>PROSJEČNI TEMPO</span>
+                <strong id="pace-value">6:00 <small>min/km</small></strong>
+              </div>
+              <div class="tuzla-pace-tool__metric">
+                <span>PROSJEČNA BRZINA</span>
+                <strong id="speed-value">10,0 <small>km/h</small></strong>
+              </div>
+              <div class="tuzla-pace-tool__rank" id="pace-rank" data-level="steady">
+                <div class="tuzla-pace-tool__rank-top"><span>ORIJENTACIONI TRKAČKI PROFIL</span><span class="tuzla-pace-tool__rank-tag" id="pace-rank-tag">04 · STABILAN</span></div>
+                <strong id="pace-rank-title">Stabilan rekreativac</strong>
+                <p id="pace-rank-note">Ujednačen rekreativni ritam. Dobar temelj za razvoj izdržljivosti.</p>
+                <div class="tuzla-pace-tool__meter" role="progressbar" aria-label="Orijentaciona kategorija tempa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" id="pace-meter"><span id="pace-meter-fill"></span></div>
+              </div>
+            </div>
+          </div>
+          <p class="tuzla-pace-tool__disclaimer">Procjena je informativna i zasniva se samo na unesenom prosječnom tempu. Nije službeni plasman niti stručna procjena forme; ne uzima u obzir dob, spol, teren, uslove ili dužinu takmičarske staze.</p>
+        </section>
         <p class="tuzla-archive-tool__privacy">Izračun se radi samo u tvom pregledniku. Za zvanični status uvijek koristi odjeljak „Moj trkački napredak“.</p>
       </section>
   <article class="public-community-card" id="zid-finishera">
@@ -1958,46 +2003,7 @@ div>
   </footer>
 
 
-  <section class="race-radio" id="race-radio" aria-label="Internet radio stanice" data-state="idle" data-playing="false" data-minimized="true">
-    <audio id="race-radio-audio" preload="none" playsinline></audio>
-    <div class="race-radio__card">
-      <button class="race-radio__station-icon race-radio__drag-handle" type="button" aria-label="Pomjeri radio player. Prevuci ili koristi strelice." title="Prevuci da pomjeriš radio player" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight">
-        <svg class="radio-icon-mobile" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V9m-4 10h8M9 9l3-6 3 6M5.2 12.5a9.5 9.5 0 0 0 0 7M18.8 12.5a9.5 9.5 0 0 1 0 7M2.5 9a13 13 0 0 0 0 11M21.5 9a13 13 0 0 1 0 11"/></svg><svg class="radio-icon-desktop" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.5 5.5a9.2 9.2 0 0 0 0 13M18.5 5.5a9.2 9.2 0 0 1 0 13"/></svg>
-      </button>
-      <span class="race-radio__copy">
-        <span class="race-radio__eyebrow">COOL FM · RADIO UŽIVO</span>
-        <span class="race-radio__status" id="race-radio-status" role="status" aria-live="polite">Spremno za slušanje</span>
-      </span>
-      <button class="race-radio__play" id="race-radio-play" type="button" aria-label="Pokreni radio" aria-pressed="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="race-radio__play-glyph" d="m8 5 11 7-11 7z"/><path class="race-radio__pause-glyph" d="M7 5h4v14H7zM15 5h4v14h-4z"/></svg>
-      </button>
-      <button class="race-radio__minimize" id="race-radio-minimize" type="button" aria-label="Minimiziraj radio" title="Minimiziraj radio">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg>
-      </button>
-      <button class="race-radio__expand" id="race-radio-expand" type="button" aria-label="Otvori kontrole radija" aria-expanded="false" aria-controls="race-radio-details" title="Otvori kontrole radija">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
-      </button>
-      <div class="race-radio__details" id="race-radio-details" hidden>
-        <label for="race-radio-station" id="race-radio-station-label">Odaberi stanicu</label>
-        <select id="race-radio-station" aria-label="Odaberi radio stanicu">
-          <option value="0">COOL FM</option>
-          <option value="1">Radio Sarajevo</option>
-          <option value="2">Radio Sehara</option>
-          <option value="3">TNT Radio Tuzla</option>
-          <option value="4">Radio M Plus</option>
-          <option value="5">Radio MIX</option>
-          <option value="6">Antena Radio</option>
-        </select>
-        <label for="race-radio-volume" id="race-radio-volume-label">Jačina zvuka</label>
-        <input id="race-radio-volume" type="range" min="0" max="1" step="0.05" value="0.65">
-      </div>
-    </div>
-      <button class="race-radio__restore" id="race-radio-restore" type="button" aria-label="Vrati radio player. Koristi strelice za pomjeranje." title="Vrati radio player" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10a8 8 0 0 1 16 0M7 13a5 5 0 0 1 10 0M10 16a2 2 0 0 1 4 0"/><path d="M12 19v2"/></svg>
-        <span>RADIO</span>
-        <i class="race-radio__restore-indicator" aria-hidden="true"></i>
-      </button>
-  </section>
+  
 
 
   
@@ -2067,11 +2073,11 @@ div>
   <script src="./tuzla-postcards.js?v=20261208-04" defer></script>
   <script src="./hero-typewriter.js?v=20261208-01" defer></script>
 <script src="./new-year-progress.js?v=20261129-03" defer></script>
+  <script src="./participant-performance-tool.js?v=20261214-01" defer></script>
   <script src="./new-year-countdown.js?v=20261209-04" defer></script>
   <script src="./tuzla-video.js?v=20261208-02" defer></script>
   <script src="./tuzla-anthem.js?v=20261209-02" defer></script>
-  <script src="./radio-player.js?v=20261208-01" defer></script>
-  <script type="module">
+<script type="module">
     // Feedback dialog is non-critical; load it when the browser is idle.
     const loadFeedback = () => import("./pilot-feedback.js?v=20261205-02").catch(() => {});
     if ("requestIdleCallback" in window) {
