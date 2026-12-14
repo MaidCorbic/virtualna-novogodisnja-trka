@@ -84,3 +84,14 @@ html body #tuzla-notable-people .tuzla-person-photo-fallback{
   html body #tuzla-notable-people .tuzla-person-copy p{font-size:12px!important;line-height:1.6!important}
   html body #tuzla-notable-people .tuzla-person-link{font-size:9px!important}
 }
+
+
+/* Explicitly lock the section heading and all six names to pure white. */
+html body section#tuzla-notable-people .tuzla-people-head h2,
+html body section#tuzla-notable-people .tuzla-person-copy h3,
+html body section#tuzla-notable-people .tuzla-person-copy h3 a{
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+  opacity:1 !important;
+  text-shadow:0 1px 12px rgba(0,0,0,.22) !important;
+}
