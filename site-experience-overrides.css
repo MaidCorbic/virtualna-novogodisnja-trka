@@ -1464,3 +1464,373 @@ html[data-theme="light"] #poredak .leaderboard-search__empty {
   .hero-timeline-list { padding-left: 27px !important; }
   .hero-timeline-list li::before { left: -27px !important; }
 }
+
+
+/* PUBLIC LEADERBOARD SEARCH — premium winter search panel */
+#poredak .leaderboard-search {
+  position: relative !important;
+  isolation: isolate !important;
+  display: grid !important;
+  gap: 0 !important;
+  width: 100% !important;
+  max-width: 780px !important;
+  margin: 25px auto 22px !important;
+  padding: clamp(18px, 2.6vw, 27px) !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(218, 194, 151, .34) !important;
+  border-radius: 22px !important;
+  background:
+    radial-gradient(ellipse at 8% -20%, rgba(91, 164, 194, .22), transparent 48%),
+    radial-gradient(ellipse at 100% 0%, rgba(225, 190, 127, .16), transparent 38%),
+    linear-gradient(145deg, #071a2b 0%, #0c2a40 52%, #102f43 100%) !important;
+  box-shadow:
+    0 20px 48px rgba(2, 13, 25, .24),
+    inset 0 1px 0 rgba(255,255,255,.10),
+    inset 0 -1px 0 rgba(255,255,255,.025) !important;
+}
+#poredak .leaderboard-search::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: -1 !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  opacity: .25 !important;
+  background-image: radial-gradient(rgba(255,255,255,.7) .7px, transparent .7px) !important;
+  background-size: 19px 19px !important;
+  mask-image: linear-gradient(125deg, #000, transparent 62%) !important;
+}
+#poredak .leaderboard-search::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 22px !important;
+  right: 22px !important;
+  height: 1px !important;
+  pointer-events: none !important;
+  background: linear-gradient(90deg, transparent, rgba(239,211,164,.75), transparent) !important;
+}
+#poredak .leaderboard-search > label {
+  display: flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+  margin: 0 0 13px !important;
+  color: #f0d7aa !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  letter-spacing: .19em !important;
+  line-height: 1.3 !important;
+}
+#poredak .leaderboard-search > label::before {
+  content: "⌕" !important;
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  height: 34px !important;
+  border: 1px solid rgba(239,215,175,.35) !important;
+  border-radius: 11px !important;
+  color: #f2d9ad !important;
+  background: linear-gradient(145deg, rgba(238,211,165,.18), rgba(238,211,165,.045)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 5px 14px rgba(0,0,0,.13) !important;
+  font-size: 25px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+}
+#poredak .leaderboard-search__field {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 6px !important;
+  border: 1px solid rgba(173,201,219,.30) !important;
+  border-radius: 17px !important;
+  background: rgba(1,13,24,.43) !important;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,.17), 0 8px 22px rgba(0,0,0,.13) !important;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease !important;
+}
+#poredak .leaderboard-search__field:focus-within {
+  border-color: rgba(239,207,151,.78) !important;
+  background: rgba(1,13,24,.58) !important;
+  box-shadow: 0 0 0 4px rgba(229,195,139,.13), 0 10px 27px rgba(0,0,0,.2), inset 0 2px 8px rgba(0,0,0,.17) !important;
+}
+#poredak .leaderboard-search__field input {
+  display: block !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 54px !important;
+  margin: 0 !important;
+  padding: 0 16px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  outline: 0 !important;
+  appearance: none !important;
+  background: linear-gradient(180deg, #fff 0%, #f0f5f8 100%) !important;
+  color: #102b42 !important;
+  font-family: inherit !important;
+  font-size: 15px !important;
+  font-weight: 650 !important;
+  letter-spacing: .005em !important;
+  box-shadow: inset 0 1px 2px rgba(13,39,58,.08), 0 2px 7px rgba(0,0,0,.08) !important;
+  transition: background .18s ease, box-shadow .18s ease !important;
+}
+#poredak .leaderboard-search__field input::placeholder {
+  color: #74879a !important;
+  opacity: 1 !important;
+  font-weight: 450 !important;
+}
+#poredak .leaderboard-search__field input:focus {
+  outline: 0 !important;
+  box-shadow: inset 0 1px 2px rgba(13,39,58,.08), 0 0 0 2px rgba(239,207,151,.48) !important;
+}
+#poredak .leaderboard-search__field input::-webkit-search-cancel-button {
+  cursor: pointer !important;
+}
+#poredak .leaderboard-search__field button {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  height: 44px !important;
+  margin: 0 4px 0 0 !important;
+  padding: 0 !important;
+  border: 1px solid rgba(238,211,165,.36) !important;
+  border-radius: 12px !important;
+  background: linear-gradient(145deg, rgba(238,211,165,.2), rgba(238,211,165,.07)) !important;
+  color: #f7e4c2 !important;
+  font-size: 25px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease !important;
+}
+#poredak .leaderboard-search__field button:hover {
+  transform: rotate(90deg) !important;
+  border-color: rgba(245,220,180,.8) !important;
+  background: rgba(238,211,165,.24) !important;
+}
+#poredak .leaderboard-search__field button:focus-visible {
+  outline: 2px solid #f0d7aa !important;
+  outline-offset: 3px !important;
+}
+#poredak .leaderboard-search__status {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 9px !important;
+  min-height: 17px !important;
+  margin: 12px 3px 0 !important;
+  color: rgba(211,227,238,.78) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.55 !important;
+}
+#poredak .leaderboard-search__status::before {
+  content: "" !important;
+  flex: 0 0 7px !important;
+  width: 7px !important;
+  height: 7px !important;
+  margin-top: 4px !important;
+  border-radius: 50% !important;
+  background: #8bd0b3 !important;
+  box-shadow: 0 0 0 4px rgba(139,208,179,.12), 0 0 12px rgba(139,208,179,.42) !important;
+}
+#poredak .leaderboard-search__results {
+  display: grid !important;
+  gap: 9px !important;
+  margin-top: 16px !important;
+}
+#poredak .leaderboard-search__results[hidden] { display: none !important; }
+#poredak .leaderboard-search__summary {
+  padding: 0 3px 3px !important;
+  color: #f1d9ad !important;
+  font-size: 11px !important;
+  font-weight: 850 !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+}
+#poredak .leaderboard-search-result {
+  display: grid !important;
+  grid-template-columns: 44px minmax(0,1fr) auto !important;
+  align-items: center !important;
+  gap: 13px !important;
+  min-width: 0 !important;
+  padding: 13px 15px !important;
+  border: 1px solid rgba(181,207,224,.2) !important;
+  border-radius: 15px !important;
+  background: linear-gradient(110deg, rgba(3,17,31,.76), rgba(18,46,66,.76)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.055), 0 5px 15px rgba(0,0,0,.09) !important;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease !important;
+}
+#poredak .leaderboard-search-result:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(235,204,153,.52) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 10px 22px rgba(0,0,0,.16) !important;
+}
+#poredak .leaderboard-search-result__rank {
+  display: grid !important;
+  place-items: center !important;
+  min-height: 40px !important;
+  border: 1px solid rgba(235,211,165,.38) !important;
+  border-radius: 12px !important;
+  background: linear-gradient(145deg, rgba(235,211,165,.22), rgba(235,211,165,.07)) !important;
+  color: #f4dcae !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+#poredak .leaderboard-search-result__main { min-width: 0 !important; }
+#poredak .leaderboard-search-result__main strong {
+  display: block !important;
+  overflow-wrap: anywhere !important;
+  color: #f4f8fb !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+}
+#poredak .leaderboard-search-result__main small {
+  display: block !important;
+  margin-top: 3px !important;
+  color: #a9bdcc !important;
+  font-size: 10px !important;
+  line-height: 1.4 !important;
+}
+#poredak .leaderboard-search-result__stats {
+  display: grid !important;
+  justify-items: end !important;
+  gap: 3px !important;
+  white-space: nowrap !important;
+}
+#poredak .leaderboard-search-result__stats strong {
+  color: #f0d6a7 !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+#poredak .leaderboard-search-result__stats small {
+  color: #a9bdcc !important;
+  font-size: 10px !important;
+}
+#poredak .leaderboard-search__empty {
+  margin: 0 !important;
+  padding: 14px 15px !important;
+  border: 1px solid rgba(181,207,224,.17) !important;
+  border-radius: 13px !important;
+  background: rgba(2,15,26,.43) !important;
+  color: #d2e0e9 !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+}
+#poredak .leaderboard-search :focus-visible {
+  outline: 2px solid #efd39f !important;
+  outline-offset: 3px !important;
+}
+@media (max-width: 600px) {
+  #poredak .leaderboard-search {
+    margin: 19px 0 17px !important;
+    padding: 16px 13px 15px !important;
+    border-radius: 18px !important;
+  }
+  #poredak .leaderboard-search > label {
+    gap: 9px !important;
+    margin-bottom: 11px !important;
+    font-size: 9px !important;
+    letter-spacing: .16em !important;
+  }
+  #poredak .leaderboard-search > label::before {
+    flex-basis: 31px !important;
+    width: 31px !important;
+    height: 31px !important;
+  }
+  #poredak .leaderboard-search__field {
+    gap: 5px !important;
+    padding: 5px !important;
+    border-radius: 14px !important;
+  }
+  #poredak .leaderboard-search__field input {
+    min-height: 49px !important;
+    padding-inline: 11px !important;
+    font-size: 14px !important;
+  }
+  #poredak .leaderboard-search__field input::placeholder {
+    font-size: 12px !important;
+  }
+  #poredak .leaderboard-search__field button {
+    flex-basis: 39px !important;
+    width: 39px !important;
+    height: 39px !important;
+    margin-right: 2px !important;
+  }
+  #poredak .leaderboard-search__status {
+    margin-top: 10px !important;
+    font-size: 10px !important;
+  }
+  #poredak .leaderboard-search-result {
+    grid-template-columns: 38px minmax(0,1fr) !important;
+    gap: 9px !important;
+    padding: 11px !important;
+  }
+  #poredak .leaderboard-search-result__rank {
+    grid-row: span 2 !important;
+    min-height: 36px !important;
+  }
+  #poredak .leaderboard-search-result__stats {
+    grid-column: 2 !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-items: start !important;
+    align-items: baseline !important;
+    gap: 5px 9px !important;
+    white-space: normal !important;
+  }
+}
+@media (max-width: 360px) {
+  #poredak .leaderboard-search { padding-inline: 11px !important; }
+  #poredak .leaderboard-search__field input { padding-inline: 8px !important; }
+  #poredak .leaderboard-search__field input::placeholder { font-size: 11px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #poredak .leaderboard-search *,
+  #poredak .leaderboard-search *::before,
+  #poredak .leaderboard-search *::after { transition: none !important; animation: none !important; }
+}
+html[data-palette="light"] #poredak .leaderboard-search,
+html[data-theme="light"] #poredak .leaderboard-search {
+  border-color: rgba(132,158,183,.38) !important;
+  background:
+    radial-gradient(ellipse at 8% -20%, rgba(91,164,194,.13), transparent 48%),
+    radial-gradient(ellipse at 100% 0%, rgba(225,190,127,.18), transparent 38%),
+    linear-gradient(145deg, #f9fcfe, #eaf2f7) !important;
+  box-shadow: 0 16px 36px rgba(40,65,91,.10), inset 0 1px 0 #fff !important;
+}
+html[data-palette="light"] #poredak .leaderboard-search > label,
+html[data-theme="light"] #poredak .leaderboard-search > label { color: #8b6937 !important; }
+html[data-palette="light"] #poredak .leaderboard-search__status,
+html[data-theme="light"] #poredak .leaderboard-search__status { color: #60768a !important; }
+html[data-palette="light"] #poredak .leaderboard-search__field,
+html[data-theme="light"] #poredak .leaderboard-search__field {
+  border-color: rgba(120,151,176,.32) !important;
+  background: rgba(31,65,91,.055) !important;
+}
+html[data-palette="light"] #poredak .leaderboard-search-result,
+html[data-theme="light"] #poredak .leaderboard-search-result {
+  border-color: rgba(145,165,186,.32) !important;
+  background: linear-gradient(110deg, #fff, #f3f7fa) !important;
+  box-shadow: 0 5px 16px rgba(40,65,91,.07) !important;
+}
+html[data-palette="light"] #poredak .leaderboard-search-result__main strong,
+html[data-theme="light"] #poredak .leaderboard-search-result__main strong { color: #18344f !important; }
+html[data-palette="light"] #poredak .leaderboard-search-result__main small,
+html[data-theme="light"] #poredak .leaderboard-search-result__main small,
+html[data-palette="light"] #poredak .leaderboard-search-result__stats small,
+html[data-theme="light"] #poredak .leaderboard-search-result__stats small { color: #65798d !important; }
+html[data-palette="light"] #poredak .leaderboard-search-result__stats strong,
+html[data-theme="light"] #poredak .leaderboard-search-result__stats strong { color: #8a6a38 !important; }
+html[data-palette="light"] #poredak .leaderboard-search__empty,
+html[data-theme="light"] #poredak .leaderboard-search__empty {
+  border-color: rgba(145,165,186,.28) !important;
+  background: rgba(255,255,255,.78) !important;
+  color: #52697e !important;
+}
