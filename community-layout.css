@@ -942,3 +942,50 @@ html[data-palette="dark"] #volonteri .community-volunteer-copy > h2 {
   color:#9bd5c9 !important;
   -webkit-text-fill-color:#9bd5c9 !important;
 }
+
+
+/* Finisher wall: compact, accessible table with BIB and certificate access. */
+#zid-finishera .finisher-wall-grid { display:block !important; }
+#zid-finishera .finisher-wall-table {
+  width:100%; border-collapse:separate; border-spacing:0;
+  overflow:hidden; border:1px solid rgba(125,160,184,.28);
+  border-radius:14px; background:rgba(255,255,255,.72);
+  font-size:13px; text-align:left;
+}
+#zid-finishera .finisher-wall-table th {
+  padding:12px 13px; color:#61798c; background:rgba(220,233,241,.52);
+  font-size:10px; font-weight:900; letter-spacing:.09em; text-transform:uppercase;
+}
+#zid-finishera .finisher-wall-table td {
+  padding:13px; border-top:1px solid rgba(125,160,184,.18);
+  color:#17364e; vertical-align:middle;
+}
+#zid-finishera .finisher-wall-bib {
+  width:68px; font-variant-numeric:tabular-nums; font-weight:900; letter-spacing:.04em;
+}
+#zid-finishera .finisher-wall-name strong { display:block; font-weight:850; }
+#zid-finishera .finisher-wall-name small { display:block; margin-top:3px; color:#718496; font-size:10px; }
+#zid-finishera .finisher-wall-km { white-space:nowrap; font-weight:850; font-variant-numeric:tabular-nums; }
+#zid-finishera .finisher-wall-diploma { width:72px; text-align:center !important; }
+#zid-finishera .finisher-wall-diploma-link {
+  display:inline-grid; place-items:center; width:36px; height:36px;
+  border:1px solid rgba(177,139,75,.42); border-radius:50%;
+  background:rgba(231,204,150,.2); text-decoration:none; font-size:19px;
+}
+#zid-finishera .finisher-wall-diploma-link:focus-visible {
+  outline:3px solid rgba(32,125,145,.45); outline-offset:3px;
+}
+html[data-theme="dark"] #zid-finishera .finisher-wall-table,
+html[data-palette="dark"] #zid-finishera .finisher-wall-table { background:rgba(16,37,55,.8); border-color:rgba(125,160,184,.22); }
+html[data-theme="dark"] #zid-finishera .finisher-wall-table th,
+html[data-palette="dark"] #zid-finishera .finisher-wall-table th { color:#b9cbd8; background:rgba(71,103,126,.24); }
+html[data-theme="dark"] #zid-finishera .finisher-wall-table td,
+html[data-palette="dark"] #zid-finishera .finisher-wall-table td { color:#edf4f8; }
+html[data-theme="dark"] #zid-finishera .finisher-wall-name small,
+html[data-palette="dark"] #zid-finishera .finisher-wall-name small { color:#b0c1cf; }
+@media(max-width:520px) {
+  #zid-finishera .finisher-wall-table th,
+  #zid-finishera .finisher-wall-table td { padding:10px 7px; font-size:11px; }
+  #zid-finishera .finisher-wall-bib { width:46px; }
+  #zid-finishera .finisher-wall-diploma { width:48px; }
+}
