@@ -86,7 +86,7 @@ Deno.serve(async (req) => {
         console.error("Participant email lookup failed:", lookupError.message);
         return json(503, { error: "Provjera prijave trenutno nije dostupna." });
       }
-      if (!participant) return json(200, { success: true, challenge_id: crypto.randomUUID(), message: genericMessage });
+      if (!participant) return json(200, { success: true, message: genericMessage });
 
       const otp = String(crypto.getRandomValues(new Uint32Array(1))[0] % 900000 + 100000);
       const challengeId = crypto.randomUUID();
