@@ -65,7 +65,7 @@
         videoId:ids[0],
         playerVars:{
           autoplay:1,controls:0,disablekb:1,fs:0,iv_load_policy:3,
-          loop:1,playlist:ids.join(","),playsinline:1,rel:0,
+          loop:1,playlist:ids.slice(1).join(","),playsinline:1,rel:0,
           enablejsapi:1,origin:window.location.origin
         },
         events:{
@@ -99,8 +99,7 @@
     activeIndex=Math.max(0,Math.min(ids.length-1,index));
     updateSelection();
     if(!player){if(sectionVisible)createPlayer();return;}
-    player.loadVideoById(ids[activeIndex]);
-    player.playVideo();
+    player.loadPlaylist(ids,activeIndex,0);
     startButton.hidden=true;
     setStatus("Učitavamo video "+(activeIndex+1)+"…");
   };
