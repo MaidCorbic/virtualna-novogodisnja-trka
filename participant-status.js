@@ -354,7 +354,6 @@ if (form) {
     if (!codeField || !tokenField) return;
     codeField.value = String(detail.participantCode);
     tokenField.value = String(detail.accessToken);
-    if (remember) remember.checked = false;
     form.requestSubmit();
   });
 
