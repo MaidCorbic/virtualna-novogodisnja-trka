@@ -123,7 +123,7 @@ form.addEventListener("submit", async (event) => {
     if (!record || record.registration_status !== "approved") throw new Error("Prijava još nije odobrena ili podaci nisu ispravni.");
     const km = Number(record.approved_kilometres || 0);
     if (km < 4) throw new Error("Za finisher karticu potrebno je najmanje 4 km odobrenih aktivnosti. Trenutno je evidentirano " + km.toFixed(2) + " km.");
-    if (record.achievement_approved !== true || !record.verification_id) throw new Error("Uslov od 4 km je ispunjen, ali administrator još nije potvrdio završetak cilja.");
+    if (record.achievement_approved !== true || !record.verification_id) throw new Error("Uslov od 4 km je ispunjen, ali automatska potvrda još nije sinhronizovana. Osvježi stranicu za nekoliko trenutaka.");
 
     const verifyUrl = new URL("./verify.html", location.href);
     verifyUrl.searchParams.set("id", record.verification_id);
