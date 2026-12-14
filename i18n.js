@@ -1,6 +1,10 @@
 (() => {
   "use strict";
   const translations = {
+    "Potvrdi e-mail ili unesi kod i token, pa dodaj podatke o aktivnosti.":["Verify your email or enter your code and token, then add your activity details.","Bestätige deine E-Mail oder gib Code und Token ein und ergänze anschließend deine Aktivitätsdaten."],
+    "Pristupni token je privatan — ne dijeli ga i ne objavljuj. Potreban je za provjeru statusa; aktivnosti možeš prijavljivati i jednokratnom potvrdom e-maila.":["Your access token is private — do not share or publish it. It is required to check your status; you can also submit activities using one-time email verification.","Dein Zugangstoken ist privat – teile oder veröffentliche ihn nicht. Du benötigst ihn zur Statusprüfung; Aktivitäten kannst du auch mit einer einmaligen E-Mail-Bestätigung melden."],
+    "Čuvaj ove podatke privatno. Token se prikazuje samo jednom i potreban je za provjeru statusa. Aktivnosti možeš prijavljivati i jednokratnom potvrdom e-maila.":["Keep these details private. The token is shown only once and is required to check your status. You can also submit activities using one-time email verification.","Bewahre diese Daten privat auf. Der Token wird nur einmal angezeigt und ist zur Statusprüfung erforderlich. Aktivitäten kannst du auch mit einer einmaligen E-Mail-Bestätigung melden."],
+
     "Nemam kod ni token":["I don’t have a code or token","Ich habe keinen Code und kein Token"],
     "Unesi e-mail adresu koju si koristio/la prilikom registracije. Poslat ćemo ti jednokratni kod za potvrdu.":["Enter the email address you used to register. We’ll send you a one-time verification code.","Gib die E-Mail-Adresse ein, die du bei der Registrierung verwendet hast. Wir senden dir einen einmaligen Bestätigungscode."],
     "E-MAIL ADRESA ZA REGISTRACIJU *":["REGISTRATION EMAIL ADDRESS *","E-MAIL-ADRESSE DER REGISTRIERUNG *"],
