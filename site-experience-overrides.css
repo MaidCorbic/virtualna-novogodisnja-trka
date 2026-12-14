@@ -1155,3 +1155,37 @@
   html body #glavni-sadrzaj .hero-timeline-list li::before{top:0!important;left:50%!important;transform:translateX(-50%)!important}
   html body #glavni-sadrzaj .hero-timeline-list time,html body #glavni-sadrzaj .hero-timeline-list p{width:100%!important;margin:0 auto!important;text-align:center!important}
 }
+
+/* Fix mobile clipping in the activity-proof example cards. The grid was 100% wide
+   while also carrying 16px inline margins, making it overflow its padded parent. */
+@media(max-width:760px){
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples{
+    min-width:0!important;
+    overflow:hidden!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples>.activity-proof-example-grid{
+    width:auto!important;
+    max-width:none!important;
+    min-width:0!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-route,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-crop{
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-route svg,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-crop svg{
+    width:100%!important;
+    max-width:100%!important;
+  }
+}
