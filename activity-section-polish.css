@@ -1214,3 +1214,31 @@ html[data-theme="dark"] #dostava-aktivnosti .activity-credential-hint,
 html[data-palette="dark"] #dostava-aktivnosti .activity-credential-hint{
   color:#a9bdcc!important;
 }
+
+
+/* Email-based participant identity verification. */
+html body #dostava-aktivnosti .activity-email-auth{
+  display:grid;gap:12px;padding:18px;border:1px solid rgba(54,117,151,.24);
+  border-radius:16px;background:linear-gradient(145deg,rgba(229,241,248,.72),rgba(250,252,253,.96));
+}
+html body #dostava-aktivnosti .activity-email-auth__eyebrow{font-size:10px;font-weight:850;letter-spacing:.13em;color:#39718d}
+html body #dostava-aktivnosti .activity-email-auth h4{margin:0;font-size:18px;color:#18354a}
+html body #dostava-aktivnosti .activity-email-auth p{margin:0;line-height:1.55;color:#52697a}
+html body #dostava-aktivnosti .activity-email-auth__actions{display:flex;flex-wrap:wrap;gap:8px}
+html body #dostava-aktivnosti .activity-email-auth__button{
+  min-height:44px;padding:10px 16px;border:0;border-radius:10px;background:#173f59;color:#fff;
+  font:800 11px/1.2 inherit;letter-spacing:.04em;cursor:pointer
+}
+html body #dostava-aktivnosti .activity-email-auth__button:disabled{opacity:.55;cursor:wait}
+html body #dostava-aktivnosti .activity-email-auth__button--secondary{margin-top:8px;background:#356d87}
+html body #dostava-aktivnosti .activity-email-auth__status{font-size:13px}
+html body #dostava-aktivnosti .activity-email-auth__status[data-state="error"]{color:#a62c36}
+html body #dostava-aktivnosti .activity-legacy-access{
+  padding:14px 16px;border:1px solid rgba(115,139,156,.3);border-radius:14px;background:rgba(128,151,166,.07)
+}
+html body #dostava-aktivnosti .activity-legacy-access summary{cursor:pointer;font-weight:800;color:var(--text,#263b4b)}
+html body #dostava-aktivnosti .activity-legacy-access__fields{display:grid;gap:12px;padding-top:14px}
+html[data-theme="dark"] body #dostava-aktivnosti .activity-email-auth{background:linear-gradient(145deg,rgba(21,49,68,.95),rgba(18,37,53,.98));border-color:rgba(116,169,197,.35)}
+html[data-theme="dark"] body #dostava-aktivnosti .activity-email-auth h4{color:#edf6fb}
+html[data-theme="dark"] body #dostava-aktivnosti .activity-email-auth p{color:#bdcbd6}
+html[data-theme="dark"] body #dostava-aktivnosti .activity-legacy-access{background:rgba(255,255,255,.035);border-color:rgba(158,184,201,.25)}
