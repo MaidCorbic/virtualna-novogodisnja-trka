@@ -543,7 +543,14 @@ if (form) {
       result.dataset.reviewStatus = String(response.review_status || "pending");
       const statusBadge = document.createElement("span");
       statusBadge.className = "activity-submit-status-pill";
-      statusBadge.textContent = t("Na čekanju · pregled organizatora");
+      const reviewStatus = String(response.review_status || "pending").toLowerCase();
+      const reviewStatusLabels = {
+        pending: "Na čekanju · pregled organizatora",
+        approved: "Aktivnost odobrena",
+        rejected: "Aktivnost odbijena"
+      };
+      statusBadge.dataset.status = reviewStatus;
+      statusBadge.textContent = t(reviewStatusLabels[reviewStatus] || reviewStatusLabels.pending);
       const statusLink = document.createElement("a");
       statusLink.className = "activity-submit-status-link";
       statusLink.href = "#provjera-statusa";
