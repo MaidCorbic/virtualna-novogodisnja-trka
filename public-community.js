@@ -52,7 +52,7 @@ async function loadCountryMap(){
 }
 async function loadFinisherWall(){
  const host=$("#finisher-wall");if(!host)return;const {data,error}=await raceSupabase.rpc("get_public_finisher_wall");if(error)throw error;host.replaceChildren();
- if(!Array.isArray(data)||!data.length){host.append(el("p","community-empty","Zid uspjeha će se popuniti nakon što organizator potvrdi prve finishere."));return;}
+ if(!Array.isArray(data)||!data.length){host.append(el("p","community-empty","Zid finishera se automatski ažurira kada učesnik ostvari najmanje 4 odobrena kilometra."));return;}
  data.forEach(person=>{const card=el("article","finisher-wall-card");card.append(el("span","finisher-wall-mark","FINISHER"),el("strong","",person.display_name||"Učesnik"),el("b","",km(person.approved_km)+" km"),el("small","", "Potvrđeno "+new Intl.DateTimeFormat("bs-BA",{day:"2-digit",month:"long",year:"numeric"}).format(new Date(person.issued_at))));host.append(card);});
 }
 async function loadEventCalendar(){
