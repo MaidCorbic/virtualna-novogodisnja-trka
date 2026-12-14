@@ -326,23 +326,6 @@ Deno.serve(async (req) => {
       }
     }
 
-    if (proofSha256) {
-      const { data: duplicateProof, error: duplicateProofError } = await admin.from("activity_submissions")
-        .select("id")
-        .eq("participant_id", participant.participant_id)
-        .eq("proof_sha256", proofSha256)
-        .limit(1)
-        .maybeSingle();
-      if (duplicateProofError) {
-        console.error(JSON.stringify({ event: "activity_duplicate_check_failed", trace_id: traceId, message: duplicateProofError.message }));
-        return json(503, { error: "Provjera dupliranog dokaza trenutno nije dostupna. Pokušaj ponovo." });
-      }
-      if (duplicateProof?.id) {
-        console.warn(JSON.stringify({ event: "activity_duplicate_proof_blocked", trace_id: traceId }));
-        return json(409, { error: "Ovaj dokaz je već korišten za ranije poslanu aktivnost. Provjeri prethodnu prijavu ili priloži ispravan dokaz." });
-      }
-    }
-
     const ip = getClientIp(req);
     if (!ip) {
       await admin.from("activity_submission_requests").delete().eq("request_id", requestId);
@@ -366,6 +349,43 @@ Deno.serve(async (req) => {
       await admin.from("activity_submission_requests").delete().eq("request_id", requestId);
       return json(429, { error: "Dosegnut je dozvoljeni broj slanja. Pokušaj ponovo kasnije." });
     }
+
+    const { data: recoveredSubmission, error: recoveredSubmissionError } = await admin.from("activity_submissions")
+      .select("id")
+      .eq("participant_id", participant.participant_id)
+      .eq("submission_request_id", requestId)
+      .maybeSingle();
+    if (recoveredSubmissionError) {
+      await admin.from("activity_submission_requests").delete().eq("request_id", requestId);
+      console.error(JSON.stringify({ event: "activity_idempotency_lookup_failed", trace_id: traceId, message: recoveredSubmissionError.message }));
+      return json(503, { error: "Provjera prethodnog slanja trenutno nije dostupna. Pokušaj ponovo." });
+    }
+    if (recoveredSubmission?.id) {
+      await admin.from("activity_submission_requests").update({ submission_id: recoveredSubmission.id }).eq("request_id", requestId);
+      return json(200, { success: true, duplicate: true, submission_id: recoveredSubmission.id,
+        review_status: "pending", message: "Ova aktivnost je već zaprimljena. Ne moraš je slati ponovo." });
+    }
+
+    if (proofSha256) {
+      const { data: duplicateProof, error: duplicateProofError } = await admin.from("activity_submissions")
+        .select("id")
+        .eq("participant_id", participant.participant_id)
+        .eq("proof_sha256", proofSha256)
+        .limit(1)
+        .maybeSingle();
+      if (duplicateProofError) {
+        await admin.from("activity_submission_requests").delete().eq("request_id", requestId);
+        console.error(JSON.stringify({ event: "activity_duplicate_check_failed", trace_id: traceId, message: duplicateProofError.message }));
+        return json(503, { error: "Provjera dupliranog dokaza trenutno nije dostupna. Pokušaj ponovo." });
+      }
+      if (duplicateProof?.id) {
+        await admin.from("activity_submission_requests").delete().eq("request_id", requestId);
+        console.warn(JSON.stringify({ event: "activity_duplicate_proof_blocked", trace_id: traceId }));
+        return json(409, { error: "Ovaj dokaz je već korišten za ranije poslanu aktivnost. Provjeri prethodnu prijavu ili priloži ispravan dokaz." });
+      }
+    }
+
+
 
 
 
