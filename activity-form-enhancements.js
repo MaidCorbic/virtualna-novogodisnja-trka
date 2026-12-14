@@ -43,7 +43,7 @@
       const control = field(name);
       if (control) values[name] = String(control.value || "");
     });
-    if (!values.activity_type && !values.distance_km && !values.activity_date && !values.participant_note) return;
+    if (!values.activity_type && !values.distance_km && !values.activity_date && !values.participant_note) { clearDraft(); return; }
     try { sessionStorage.setItem(draftKey, JSON.stringify({ savedAt: Date.now(), values })); } catch {}
   };
 
