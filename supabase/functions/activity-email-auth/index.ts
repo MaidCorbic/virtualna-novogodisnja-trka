@@ -145,7 +145,7 @@ Deno.serve(async (req) => {
         return json(503, { error: "E-mail trenutno nije moguće poslati. Pokušaj kasnije ili koristi postojeći kod i token." });
       }
       console.info(JSON.stringify({ event: "activity_otp_delivery_succeeded", trace_id: traceId }));
-      return json(200, { success: true, challenge_id: challengeId, message: "Ako postoji odobrena prijava s ovom adresom, kod je poslan. Važi 10 minuta." });
+      return json(200, { success: true, challenge_id: challengeId, message: genericMessage });
     }
 
     if (action === "verify") {
