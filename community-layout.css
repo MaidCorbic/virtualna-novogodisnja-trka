@@ -989,3 +989,24 @@ html[data-palette="dark"] #zid-finishera .finisher-wall-name small { color:#b0c1
   #zid-finishera .finisher-wall-bib { width:46px; }
   #zid-finishera .finisher-wall-diploma { width:48px; }
 }
+
+
+/* Direct finisher downloads: diploma + medal, with token-based fallback retained. */
+#zid-finishera .finisher-wall-diploma { width:132px; }
+#zid-finishera .finisher-wall-diploma-link {
+  padding:0; color:inherit; cursor:pointer; font-family:inherit;
+}
+#zid-finishera .finisher-wall-diploma-link:disabled {
+  cursor:wait; opacity:.6;
+}
+#zid-finishera .finisher-wall-token-link {
+  display:block; margin-top:5px; color:#55748b; font-size:9px;
+  font-weight:750; line-height:1.35; text-decoration:underline;
+  text-underline-offset:2px; white-space:nowrap;
+}
+html[data-theme="dark"] #zid-finishera .finisher-wall-token-link,
+html[data-palette="dark"] #zid-finishera .finisher-wall-token-link { color:#c0d3e0; }
+@media(max-width:520px) {
+  #zid-finishera .finisher-wall-diploma { width:92px; }
+  #zid-finishera .finisher-wall-token-link { font-size:8px; white-space:normal; }
+}
