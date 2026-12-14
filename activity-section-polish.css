@@ -1227,7 +1227,7 @@ html body #dostava-aktivnosti .activity-email-auth p{margin:0;line-height:1.55;c
 html body #dostava-aktivnosti .activity-email-auth__actions{display:flex;flex-wrap:wrap;gap:8px}
 html body #dostava-aktivnosti .activity-email-auth__button{
   min-height:44px;padding:10px 16px;border:0;border-radius:10px;background:#173f59;color:#fff;
-  font:800 11px/1.2 inherit;letter-spacing:.04em;cursor:pointer
+  font-family:inherit;font-size:11px;font-weight:800;line-height:1.2;letter-spacing:.04em;cursor:pointer
 }
 html body #dostava-aktivnosti .activity-email-auth__button:disabled{opacity:.55;cursor:wait}
 html body #dostava-aktivnosti .activity-email-auth__button--secondary{margin-top:8px;background:#356d87}
