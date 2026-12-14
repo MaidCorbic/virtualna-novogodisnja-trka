@@ -26,6 +26,8 @@ if (form) {
   const emailCodeStep = document.querySelector("#activity-email-code-step");
   const emailStatus = document.querySelector("#activity-email-status");
   let emailChallengeId = "";
+  let pendingRequestSignature = "";
+  let pendingRequestId = "";
   const setEmailStatus = (text, error = false) => {
     if (!emailStatus) return;
     emailStatus.textContent = t(text);
@@ -404,7 +406,7 @@ if (form) {
     if (progressBar) progressBar.style.width = (completed / 3 * 100) + "%";
     progressSteps.forEach((step, i) => { if (step) step.dataset.state = states[i] ? "complete" : (i === 0 || states[i - 1]) ? "current" : "pending"; });
     if (progressHint) progressHint.textContent = !basicsReady
-      ? t("Korak 1: unesi kod i token učesnika, vrstu aktivnosti, udaljenost i datum.")
+      ? t("Korak 1: potvrdi e-mail ili unesi kod i token, zatim odaberi vrstu aktivnosti, udaljenost i datum.")
       : !proofReady
         ? (manual ? t("Korak 2: opiši ručno unesenu aktivnost u napomeni (najmanje 10 znakova).") : t("Korak 2: priloži dokaz i potvrdi da su datum, vrsta aktivnosti i kilometraža čitljivi."))
         : !declarationField?.checked
@@ -489,6 +491,20 @@ if (form) {
     }
 
     const photo = data.get("participant_photo");
+    const fileFingerprint = (item) => item instanceof File && item.size > 0
+      ? [item.name, item.size, item.lastModified].join(":") : "";
+    const requestSignature = JSON.stringify([
+      data.get("participant_code"), data.get("access_token"), data.get("email_session_token"),
+      data.get("activity_type"), data.get("distance_km"), data.get("activity_date"),
+      data.get("submission_method"), data.get("participant_note"),
+      fileFingerprint(file), fileFingerprint(photo)
+    ]);
+    if (requestSignature !== pendingRequestSignature) {
+      pendingRequestSignature = requestSignature;
+      pendingRequestId = crypto.randomUUID();
+    }
+    data.set("submission_request_id", pendingRequestId);
+
     if (submissionMethod === "manual" && String(data.get("participant_note") || "").trim().length < 10) {
       message.textContent = t("Za ručni unos napiši napomenu od najmanje 10 znakova kako bi organizator imao dodatni kontekst.");
       message.classList.add("activity-submit-error");
@@ -526,18 +542,36 @@ if (form) {
       message.textContent = t("Uspješno poslano.");
       const participantCode = String(data.get("participant_code") || "");
       const accessToken = String(data.get("access_token") || "");
+      const confirmedEmail = String(activityEmail?.value || "");
+      const confirmedEmailSession = String(emailSessionToken?.value || "");
       form.reset();
       form.elements.namedItem("participant_code").value = participantCode;
       form.elements.namedItem("access_token").value = accessToken;
+      if (emailSessionToken) emailSessionToken.value = confirmedEmailSession;
+      if (activityEmail) {
+        activityEmail.value = confirmedEmail;
+        activityEmail.readOnly = Boolean(confirmedEmailSession);
+        activityEmail.disabled = Boolean(legacyAccess?.open);
+        activityEmail.required = !legacyAccess?.open;
+        activityEmail.setCustomValidity(legacyAccess?.open ? "" : confirmedEmailSession
+          ? "" : t("Potvrdi e-mail adresu ili otvori opciju za kod i token."));
+      }
+      if (emailCode) { emailCode.value = ""; emailCode.disabled = true; emailCode.required = false; }
+      if (emailCodeStep) emailCodeStep.hidden = true;
+      if (emailVerifyButton) emailVerifyButton.disabled = true;
+      emailChallengeId = "";
+      if (confirmedEmailSession) setEmailStatus("E-mail je potvrđen. Možeš poslati sljedeću aktivnost.");
+      pendingRequestSignature = "";
+      pendingRequestId = "";
       syncSubmissionMethod();
       resetEvidenceReview();
       document.dispatchEvent(new CustomEvent("activity-submission-success", {
-        detail: { participantCode, accessToken }
+        detail: { participantCode, accessToken, emailSessionToken: String(emailSessionToken?.value || "") }
       }));
       try {
         await import("./participant-status.js?v=20261214-04");
         document.dispatchEvent(new CustomEvent("activity-submission-success", {
-          detail: { participantCode, accessToken, refreshStatus: true }
+          detail: { participantCode, accessToken, emailSessionToken: String(emailSessionToken?.value || ""), refreshStatus: true }
         }));
       } catch (statusError) {
         console.warn("Participant progress could not be refreshed automatically.", statusError);
