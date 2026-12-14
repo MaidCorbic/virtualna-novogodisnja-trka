@@ -93,7 +93,7 @@ if (form) {
 
       const warning = document.createElement("p");
       warning.className = "registration-result-warning";
-      warning.textContent = t("Sačuvaj kod i token na sigurnom mjestu. Token se prikazuje samo jednom i organizator ga ne može ponovo prikazati.");
+      warning.textContent = t("Sačuvaj kod i token na sigurnom mjestu. Token se prikazuje samo jednom i organizator ga ne može ponovo prikazati. Potreban je za provjeru statusa; aktivnosti možeš prijavljivati i jednokratnom potvrdom e-maila.");
 
       const save = document.createElement("button");
       save.type = "button";
@@ -106,7 +106,7 @@ if (form) {
           "Učesnički kod: " + registration.participant_code,
           "Pristupni token: " + registration.access_token,
           "",
-          "Čuvaj ove podatke privatno. Token se prikazuje samo jednom i potreban je za provjeru statusa i slanje aktivnosti."
+          "Čuvaj ove podatke privatno. Token se prikazuje samo jednom i potreban je za provjeru statusa. Aktivnosti možeš prijavljivati i jednokratnom potvrdom e-maila."
         ].join("\n");
         const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
         const url = URL.createObjectURL(blob);
