@@ -49,3 +49,40 @@
 .tuzla-person-card:hover{transform:translateY(-6px);border-color:rgba(225,199,143,.72);box-shadow:0 23px 42px rgba(0,0,0,.3)}
 @media(max-width:850px){.tuzla-people-grid{gap:14px}.tuzla-person-card{min-height:365px}.tuzla-person-photo-wrap{height:205px}.tuzla-person-copy{padding:16px}}
 @media(max-width:520px){.tuzla-people-section{padding:38px 13px 34px}.tuzla-people-head{margin-bottom:25px}.tuzla-people-grid{gap:11px}.tuzla-person-card{min-height:350px;border-radius:17px}.tuzla-person-photo-wrap{height:168px}.tuzla-person-copy{padding:13px 12px 14px}.tuzla-person-copy h3{font-size:15px;line-height:1.25}.tuzla-person-copy p{font-size:11px;line-height:1.62;margin-bottom:13px}.tuzla-person-link{font-size:8px;letter-spacing:.08em}.tuzla-person-number{font-size:8px;padding:6px 7px}.tuzla-person-tag{font-size:8px;padding:6px 8px}}
+
+
+/* Contrast and containment fix: every text node in this feature stays white. */
+html body #tuzla-notable-people,
+html body #tuzla-notable-people :where(h1,h2,h3,h4,p,span,small,strong,em,li,a){
+  color:#fff !important;
+}
+html body #tuzla-notable-people .tuzla-people-kicker,
+html body #tuzla-notable-people .tuzla-person-tag,
+html body #tuzla-notable-people .tuzla-person-link{
+  color:#f0d49b !important;
+}
+html body #tuzla-notable-people .tuzla-people-head p,
+html body #tuzla-notable-people .tuzla-person-copy p,
+html body #tuzla-notable-people .tuzla-people-foot{
+  color:#e3ebf1 !important;
+}
+html body #tuzla-notable-people .tuzla-person-card{
+  background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.055)) !important;
+}
+html body #tuzla-notable-people .tuzla-person-photo{
+  display:block;width:100%;height:100%;object-fit:cover;
+}
+html body #tuzla-notable-people .tuzla-person-photo-wrap{
+  flex:0 0 auto;min-height:168px;
+}
+html body #tuzla-notable-people .tuzla-person-photo-missing{
+  display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#3d6478,#102b43 70%)!important;
+}
+html body #tuzla-notable-people .tuzla-person-photo-fallback{
+  font:800 48px/1 Sora,Inter,sans-serif!important;letter-spacing:.08em;color:#f0d49b!important;
+}
+@media(max-width:520px){
+  html body #tuzla-notable-people .tuzla-person-copy h3{font-size:clamp(14px,3.7vw,16px)!important}
+  html body #tuzla-notable-people .tuzla-person-copy p{font-size:12px!important;line-height:1.6!important}
+  html body #tuzla-notable-people .tuzla-person-link{font-size:9px!important}
+}
