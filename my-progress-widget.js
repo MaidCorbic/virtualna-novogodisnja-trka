@@ -142,6 +142,14 @@ import { raceSupabase } from "./supabase-client.js";
   });
   close.addEventListener("click", () => setExpanded(false));
   refreshButton.addEventListener("click", refresh);
+  document.addEventListener("race-participant-session-ended", () => {
+    try { sessionStorage.removeItem(sessionKey); } catch {}
+    hasSession = false;
+    currentRecord = null;
+    refreshButton.hidden = true;
+    render(null);
+    setExpanded(false);
+  });
   document.addEventListener("race-participant-progress-updated", event => {
     if (!event.detail?.record) return;
     hasSession = (() => {
