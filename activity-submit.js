@@ -392,7 +392,7 @@ if (form) {
       const { data: response, error } = await raceSupabase.functions.invoke("submit-activity", { body: data });
       if (error) throw error;
       if (!response?.success) throw new Error(response?.error || t("Aktivnost nije poslata."));
-      result.textContent = response.message || t("Aktivnost je dostavljena na pregled.");
+      result.textContent = response.message || t("Aktivnost je zaprimljena i čeka pregled. Kilometri se računaju tek nakon odobrenja.");
       result.hidden = false;
       message.textContent = t("Uspješno poslano.");
       const participantCode = String(data.get("participant_code") || "");
