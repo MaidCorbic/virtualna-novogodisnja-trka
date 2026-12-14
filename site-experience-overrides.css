@@ -1410,3 +1410,57 @@ html[data-theme="light"] #poredak .leaderboard-search__empty {
   background: rgba(255,255,255,.72) !important;
   border-color: rgba(145,165,186,.26) !important;
 }
+
+
+/* Mobile timeline marker alignment: reserve a clear gutter for the milestone dots. */
+@media (max-width: 600px) {
+  .hero-timeline {
+    padding: 19px 17px 19px 16px !important;
+  }
+  .hero-timeline-list {
+    padding-left: 29px !important;
+  }
+  .hero-timeline-list::before {
+    left: 6px !important;
+    top: 8px !important;
+    bottom: 9px !important;
+  }
+  .hero-timeline-list li {
+    position: relative !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 4px !important;
+    padding: 0 0 16px !important;
+  }
+  .hero-timeline-list li::before {
+    left: -29px !important;
+    top: 2px !important;
+    width: 11px !important;
+    height: 11px !important;
+    border-width: 2px !important;
+    box-shadow: 0 0 0 4px rgba(230,200,141,.12), 0 0 10px rgba(230,200,141,.3) !important;
+  }
+  .hero-timeline-list time,
+  .hero-timeline-list p {
+    position: relative !important;
+    z-index: 1 !important;
+    display: block !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+  .hero-timeline-list time {
+    margin: 0 0 1px !important;
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+  }
+  .hero-timeline-list p {
+    margin: 0 !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+  }
+}
+@media (max-width: 360px) {
+  .hero-timeline { padding-inline: 14px !important; }
+  .hero-timeline-list { padding-left: 27px !important; }
+  .hero-timeline-list li::before { left: -27px !important; }
+}
