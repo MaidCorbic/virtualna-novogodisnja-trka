@@ -410,7 +410,7 @@ if (form) {
       : !proofReady
         ? (manual ? t("Korak 2: opiši ručno unesenu aktivnost u napomeni (najmanje 10 znakova).") : t("Korak 2: priloži dokaz i potvrdi da su datum, vrsta aktivnosti i kilometraža čitljivi."))
         : !declarationField?.checked
-          ? t("Korak 3: potvrdi tačnost podataka i pošalji prijavu na pregled.")
+          ? t("Korak 3: potvrdi tačnost podataka i pošalji aktivnost.")
           : t("Sve je popunjeno. Prijava je spremna za slanje.");
   };
   form.addEventListener("input", updateFormProgress);
@@ -545,7 +545,7 @@ if (form) {
       const { data: response, error } = invocation || {};
       if (error) throw error;
       if (!response?.success) throw new Error(response?.error || t("Aktivnost nije poslata."));
-      result.textContent = response.message || t("Aktivnost je zaprimljena i čeka pregled. Kilometri se računaju tek nakon odobrenja.");
+      result.textContent = response.message || t("Aktivnost je automatski prihvaćena nakon serverske provjere. Kilometri su priznati u rezultatima.");
       result.dataset.reviewStatus = String(response.review_status || "pending");
       const statusBadge = document.createElement("span");
       statusBadge.className = "activity-submit-status-pill";
