@@ -411,7 +411,7 @@ if (form) {
         detail: { participantCode, accessToken }
       }));
       try {
-        await import("./participant-status.js?v=20261214-03");
+        await import("./participant-status.js?v=20261214-04");
         document.dispatchEvent(new CustomEvent("activity-submission-success", {
           detail: { participantCode, accessToken, refreshStatus: true }
         }));
