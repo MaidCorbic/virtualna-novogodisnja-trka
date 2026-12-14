@@ -1242,3 +1242,73 @@ html[data-theme="dark"] body #dostava-aktivnosti .activity-email-auth{background
 html[data-theme="dark"] body #dostava-aktivnosti .activity-email-auth h4{color:#edf6fb}
 html[data-theme="dark"] body #dostava-aktivnosti .activity-email-auth p{color:#bdcbd6}
 html[data-theme="dark"] body #dostava-aktivnosti .activity-legacy-access{background:rgba(255,255,255,.035);border-color:rgba(158,184,201,.25)}
+
+
+/* Reliable step navigation: keep controls attached to the currently visible panel. */
+#dostava-aktivnosti .activity-form-wizard { display:block!important; min-width:0!important; }
+#dostava-aktivnosti .activity-wizard-panel:not([hidden]) { display:block!important; }
+#dostava-aktivnosti .activity-wizard-nav {
+  position:relative!important;
+  z-index:2!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  width:100%!important;
+  margin:18px 0 0!important;
+  padding:14px 0 2px!important;
+  border-top:1px solid rgba(125,151,166,.22)!important;
+  background:transparent!important;
+}
+#dostava-aktivnosti .activity-wizard-nav[hidden] { display:none!important; }
+#dostava-aktivnosti .activity-wizard-nav button {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:132px!important;
+  min-height:48px!important;
+  padding:12px 19px!important;
+  border-radius:12px!important;
+  font:850 12px/1.2 Inter,system-ui,sans-serif!important;
+  letter-spacing:.025em!important;
+  cursor:pointer!important;
+  touch-action:manipulation!important;
+}
+#dostava-aktivnosti .activity-wizard-nav button[hidden] { display:none!important; }
+#dostava-aktivnosti .activity-wizard-nav__back {
+  border:1px solid rgba(40,85,111,.25)!important;
+  background:#fff!important;
+  color:#24465b!important;
+}
+#dostava-aktivnosti .activity-wizard-nav__next {
+  margin-left:auto!important;
+  border:1px solid #176d68!important;
+  background:linear-gradient(135deg,#176d68,#15566b)!important;
+  color:#fff!important;
+  box-shadow:0 8px 18px rgba(23,109,104,.19)!important;
+}
+#dostava-aktivnosti .activity-wizard-nav button:active { transform:translateY(1px)!important; }
+#dostava-aktivnosti .activity-wizard-nav button:focus-visible {
+  outline:3px solid #d9b66f!important;
+  outline-offset:3px!important;
+}
+@media(max-width:760px) {
+  #dostava-aktivnosti .activity-wizard-nav {
+    position:sticky!important;
+    bottom:0!important;
+    margin:16px -2px 0!important;
+    padding:12px 2px calc(10px + env(safe-area-inset-bottom,0px))!important;
+    background:linear-gradient(180deg,rgba(255,255,255,.88),#fff 28%)!important;
+    box-shadow:0 -8px 18px rgba(20,48,67,.06)!important;
+  }
+  #dostava-aktivnosti .activity-wizard-nav button {
+    flex:1 1 0!important;
+    min-width:0!important;
+    min-height:50px!important;
+    padding:12px 10px!important;
+    font-size:12px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #dostava-aktivnosti .activity-wizard-nav button { transition:none!important; }
+}
