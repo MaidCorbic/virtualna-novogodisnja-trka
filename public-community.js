@@ -50,6 +50,37 @@ async function loadCountryMap(){
  if(error)throw error;
  renderCountryMap(Array.isArray(data)?data:[]);
 }
+
+const escapeSvgText = (value) => String(value ?? "").replace(/[<>&'"]/g, (char) => ({
+ "<":"&lt;",">":"&gt;","&":"&amp;","'":"&apos;",'"':"&quot;"
+}[char]));
+function downloadSvgFile(filename, svg) {
+ const blob = new Blob([svg], {type:"image/svg+xml;charset=utf-8"});
+ const url = URL.createObjectURL(blob);
+ const link = document.createElement("a");
+ link.href = url;
+ link.download = filename;
+ link.style.display = "none";
+ document.body.append(link);
+ link.click();
+ link.remove();
+ window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+function finisherCertificateSvg(person) {
+ const name = escapeSvgText(person.display_name || "Učesnik");
+ const longest = Math.max(...String(person.display_name || "Učesnik").split(" ").map(part=>part.length),1);
+ const fontSize = String(person.display_name || "").length>30 || longest>16 ? 44 : String(person.display_name || "").length>24 ? 50 : String(person.display_name || "").length>18 ? 56 : 62;
+ const artworkUrl = new URL("./assets/diploma.png?v=20261210-03", location.href).href;
+ const bib = String(person.bib_number ?? "").padStart(3,"0");
+ const distance = km(person.approved_km);
+ return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1536" height="1024" viewBox="0 0 1536 1024"><image href="'+escapeSvgText(artworkUrl)+'" xlink:href="'+escapeSvgText(artworkUrl)+'" width="1536" height="1024" preserveAspectRatio="xMidYMid meet"/><rect x="300" y="625" width="936" height="175" rx="14" fill="#fff" fill-opacity=".94"/><text x="768" y="700" fill="#102b55" font-family="Georgia,serif" font-size="'+fontSize+'" font-weight="bold" text-anchor="middle" textLength="860" lengthAdjust="spacingAndGlyphs">'+name+'</text><text x="768" y="750" fill="#294968" font-family="Arial,sans-serif" font-size="24" text-anchor="middle">BIB '+escapeSvgText(bib)+' · '+escapeSvgText(distance)+' km</text></svg>';
+}
+function finisherMedalSvg(person) {
+ const name = escapeSvgText(person.display_name || "Učesnik");
+ const bib = String(person.bib_number ?? "").padStart(3,"0");
+ const distance = escapeSvgText(km(person.approved_km));
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900"><defs><radialGradient id="bg"><stop stop-color="#244b72"/><stop offset="1" stop-color="#0b1930"/></radialGradient><linearGradient id="gold"><stop stop-color="#fff0bd"/><stop offset="1" stop-color="#b88d4e"/></linearGradient></defs><rect width="1200" height="900" rx="48" fill="url(#bg)"/><rect x="24" y="24" width="1152" height="852" rx="36" fill="none" stroke="url(#gold)" stroke-width="12"/><text x="600" y="130" fill="#e8c477" font-family="Arial" font-size="28" font-weight="bold" letter-spacing="8" text-anchor="middle">TUZLA · 2026 / 2027</text><text x="600" y="270" fill="#e8c477" font-size="100" text-anchor="middle">✦</text><text x="600" y="365" fill="#c9d6e5" font-family="Arial" font-size="24" letter-spacing="8" text-anchor="middle">VIRTUALNA NOVOGODIŠNJA TRKA</text><text x="600" y="490" fill="#f4dfad" font-family="Arial" font-size="100" font-weight="bold" letter-spacing="12" text-anchor="middle">FINISHER</text><text x="600" y="575" fill="#fff" font-family="Arial" font-size="42" font-weight="bold" text-anchor="middle">'+name+'</text><text x="600" y="690" fill="#fff" font-size="64" font-weight="bold" text-anchor="middle">'+distance+' KM</text><text x="600" y="740" fill="#c9d6e5" font-family="Arial" font-size="20" letter-spacing="5" text-anchor="middle">ODOBRENI KILOMETRI</text><text x="600" y="815" fill="#e8c477" font-family="Arial" font-size="22" letter-spacing="6" text-anchor="middle">IZ TUZLE · ZA CIJELI SVIJET · BIB '+escapeSvgText(bib)+'</text></svg>';
+}
 async function loadFinisherWall(){
  const host=$("#finisher-wall");if(!host)return;
  const {data,error}=await raceSupabase.rpc("get_public_finisher_wall");if(error)throw error;
@@ -61,29 +92,45 @@ async function loadFinisherWall(){
  const table=el("table","finisher-wall-table");
  const thead=el("thead","");
  const headRow=el("tr","");
- ["BIB","Ime i prezime","Odobreno km","Diploma"].forEach(label=>headRow.append(el("th","",label)));
+ ["BIB","Ime i prezime","Odobreno km","Diploma i medalja"].forEach(label=>headRow.append(el("th","",label)));
  thead.append(headRow);
  const tbody=el("tbody","");
  data.forEach(person=>{
   const row=el("tr","");
-  row.append(el("td","finisher-wall-bib",String(person.bib_number??"—").padStart(3,"0")));
+  const bib=String(person.bib_number??"—").padStart(3,"0");
+  row.append(el("td","finisher-wall-bib",bib));
   const nameCell=el("td","finisher-wall-name");
   nameCell.append(el("strong","",person.display_name||"Učesnik"));
   const issued=person.issued_at?new Intl.DateTimeFormat("bs-BA",{day:"2-digit",month:"long",year:"numeric"}).format(new Date(person.issued_at)):"";
   if(issued)nameCell.append(el("small","", "Diploma izdata "+issued));
   row.append(nameCell,el("td","finisher-wall-km",km(person.approved_km)+" km"));
   const diplomaCell=el("td","finisher-wall-diploma");
-  const diplomaLink=el("a","finisher-wall-diploma-link","🏅");
-  diplomaLink.href="./medal.html";
-  diplomaLink.title="Otvori stranicu za preuzimanje personalizovane diplome. Potrebni su kod učesnika i pristupni token.";
-  diplomaLink.setAttribute("aria-label","Preuzimanje diplome za BIB "+String(person.bib_number??""));
-  diplomaCell.append(diplomaLink);
+  const downloadButton=el("button","finisher-wall-diploma-link","🏅");
+  downloadButton.type="button";
+  downloadButton.title="Preuzmi personalizovanu diplomu i finisher medalju";
+  downloadButton.setAttribute("aria-label","Preuzmi diplomu i medalju za BIB "+bib);
+  downloadButton.addEventListener("click",()=>{
+   downloadButton.disabled=true;
+   downloadButton.setAttribute("aria-busy","true");
+   try {
+    const fileId="BIB-"+bib;
+    downloadSvgFile("diploma-"+fileId+".svg",finisherCertificateSvg(person));
+    window.setTimeout(()=>downloadSvgFile("finisher-medalja-"+fileId+".svg",finisherMedalSvg(person)),250);
+   } finally {
+    window.setTimeout(()=>{downloadButton.disabled=false;downloadButton.removeAttribute("aria-busy");},900);
+   }
+  });
+  const tokenLink=el("a","finisher-wall-token-link","Preuzmi uz token");
+  tokenLink.href="./medal.html";
+  tokenLink.title="Otvori sigurnu provjeru i preuzimanje uz privatni pristupni token";
+  diplomaCell.append(downloadButton,tokenLink);
   row.append(diplomaCell);
   tbody.append(row);
  });
  table.append(thead,tbody);
  host.append(table);
 }
+
 async function loadEventCalendar(){
  const host=$("#event-calendar-grid");if(!host)return;const {data,error}=await raceSupabase.from("event_daily_challenges").select("id,title,description,challenge_date,category").eq("is_published",true).gte("challenge_date","2026-12-15").lte("challenge_date","2027-01-15").order("challenge_date",{ascending:true}).limit(40);if(error)throw error;
  const byDate=new Map((data||[]).map(item=>[item.challenge_date,item]));host.replaceChildren();const start=new Date("2026-12-15T12:00:00"),end=new Date("2027-01-15T12:00:00");
