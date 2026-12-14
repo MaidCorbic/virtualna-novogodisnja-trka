@@ -77,7 +77,7 @@
   const steps = [
     { title: "Podaci o aktivnosti", hint: "Potvrdi e-mail ili unesi kod i token, pa dodaj podatke o aktivnosti." },
     { title: "Dokaz i dodatne informacije", hint: "Priloži dokaz ili izaberi ručni unos. Fotografija je opcionalna." },
-    { title: "Pregled i potvrda", hint: "Provjeri sažetak i potvrdi slanje organizatoru." }
+    { title: "Pregled i potvrda", hint: "Provjeri sažetak i potvrdi slanje aktivnosti." }
   ];
   const panels = steps.map((step, index) => {
     const panel = document.createElement("section");
@@ -278,7 +278,7 @@
   review.className = "activity-final-review";
   review.hidden = true;
   review.setAttribute("aria-labelledby", "activity-final-review-title");
-  review.innerHTML = '<div class="activity-final-review__top"><div><span class="activity-final-review__eyebrow">POSLJEDNJA PROVJERA</span><h3 id="activity-final-review-title">Pregled tvoje prijave</h3><p>Provjeri podatke prije nego što ih pošalješ organizatoru.</p></div><span class="activity-final-review__badge">Pregled</span></div><dl class="activity-final-review__details"></dl><p class="activity-final-review__notice">Slanje ne znači automatsko odobrenje. Kilometri se računaju tek nakon pregleda organizatora.</p><button class="activity-final-review__edit" type="button">Vrati se na izmjene</button>';
+  review.innerHTML = '<div class="activity-final-review__top"><div><span class="activity-final-review__eyebrow">POSLJEDNJA PROVJERA</span><h3 id="activity-final-review-title">Pregled tvoje prijave</h3><p>Provjeri podatke prije slanja aktivnosti.</p></div><span class="activity-final-review__badge">Pregled</span></div><dl class="activity-final-review__details"></dl><p class="activity-final-review__notice">Validna aktivnost se automatski prihvata nakon serverske provjere. Organizator može naknadno korigovati status ako uoči nepravilnost.</p><button class="activity-final-review__edit" type="button">Vrati se na izmjene</button>';
   panels[2].insertBefore(review, submitButton);
   const details = review.querySelector("dl");
   const addDetail = (label, value) => {
@@ -293,7 +293,7 @@
   const hideReview = () => {
     previewConfirmed = false;
     review.hidden = true;
-    if (submitButton) submitButton.textContent = "POŠALJI AKTIVNOST NA PROVJERU";
+    if (submitButton) submitButton.textContent = "POŠALJI AKTIVNOST";
   };
   review.querySelector("button").addEventListener("click", () => {
     hideReview();
@@ -323,12 +323,12 @@
     addDetail("Udaljenost", String(field("distance_km")?.value || "—") + " km");
     const manual = methodSelect.value === "manual";
     const file = proofInput.files?.[0];
-    addDetail("Način prijave", manual ? "Ručni unos – dodatna provjera" : "Dokaz: " + (file?.name || "Priloženi dokaz"));
+    addDetail("Način prijave", manual ? "Ručni unos" : "Dokaz: " + (file?.name || "Priloženi dokaz"));
     if (manual && noteInput.value.trim()) addDetail("Napomena", noteInput.value.trim());
     if (!manual) addDetail("Kontrola dokaza", "Datum, vrsta aktivnosti i udaljenost potvrđeni");
     previewConfirmed = true;
     review.hidden = false;
-    submitButton.textContent = "POTVRDI I POŠALJI NA PREGLED";
+    submitButton.textContent = "POTVRDI I POŠALJI";
     review.scrollIntoView({ behavior: "smooth", block: "center" });
   });
 
