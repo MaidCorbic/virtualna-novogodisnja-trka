@@ -1084,7 +1084,87 @@
             <p class="status-privacy-note">Status registracije nije isto što i status pojedinačne aktivnosti. Svaka poslata aktivnost zasebno čeka pregled, a kilometri se računaju tek nakon odobrenja.</p>
           </details>
         </div>
-    </section>
+    
+
+<section class="tuzla-archive-tool" id="tuzla-archive-tool" aria-labelledby="tuzla-archive-tool-title">
+        <div class="tuzla-archive-tool__heading">
+          <span class="tuzla-archive-tool__kicker">MALI ALAT ZA UČESNIKE</span>
+          <h3 id="tuzla-archive-tool-title">Tvoj napredak. Tvoj tempo.</h3>
+          <p>Prati odobrene kilometre, izračunaj tempo i prosječnu brzinu te otkrij orijentacioni trkački profil na jednom mjestu.</p>
+        </div>
+        <div class="tuzla-archive-tool__panel">
+          <div class="tuzla-archive-tool__field">
+            <label for="archive-approved-km">TVOJI ODOBRENI KILOMETRI</label>
+            <input id="archive-approved-km" type="number" min="0" max="1000" step="0.1" value="0" inputmode="decimal">
+            <small>Unesi samo kilometre sa statusom „Odobreno“ iz svog trkačkog napretka. Ovaj kalkulator ne šalje niti mijenja tvoje podatke.</small>
+          </div>
+          <div class="tuzla-archive-tool__result" aria-live="polite" aria-atomic="true">
+            <span id="archive-km-result-label">DO CILJA TI JE OSTALO</span>
+            <strong id="archive-km-remaining">4,0 km</strong>
+            <small id="archive-km-result-note">Cilj izazova je najmanje 4 odobrena kilometra.</small>
+            <div class="tuzla-archive-tool__bar" role="progressbar" aria-label="Napredak prema cilju od 4 kilometra" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="archive-km-progress"><span id="archive-km-progress-fill"></span></div>
+          </div>
+        </div>
+
+        <section class="tuzla-pace-tool" id="tuzla-pace-tool" aria-labelledby="tuzla-pace-title">
+          <header class="tuzla-pace-tool__heading">
+            <div>
+              <span class="tuzla-pace-tool__eyebrow">PACE LAB · LIČNA ANALIZA</span>
+              <h4 id="tuzla-pace-title">Izračunaj tempo i trkački profil</h4>
+              <p>Unesi dužinu dionice i vrijeme. Dobit ćeš tempo po kilometru, prosječnu brzinu i orijentacionu kategoriju.</p>
+            </div>
+            <span class="tuzla-pace-tool__mark" aria-hidden="true">PACE</span>
+          </header>
+          <div class="tuzla-pace-tool__workspace">
+            <div class="tuzla-pace-tool__inputs">
+              <div class="tuzla-pace-tool__field tuzla-pace-tool__field--distance">
+                <label for="pace-distance">PREĐENA DISTANCA</label>
+                <div class="tuzla-pace-tool__input-wrap"><input id="pace-distance" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="5" placeholder="npr. 5,5"><span>km</span></div>
+              </div>
+              <div class="tuzla-pace-tool__field">
+                <label for="pace-time-minutes">VRIJEME · MINUTE</label>
+                <div class="tuzla-pace-tool__input-wrap"><input id="pace-time-minutes" type="number" min="0" max="999" step="1" value="30" inputmode="numeric"><span>min</span></div>
+              </div>
+              <div class="tuzla-pace-tool__field">
+                <label for="pace-time-seconds">SEKUNDE</label>
+                <div class="tuzla-pace-tool__input-wrap"><input id="pace-time-seconds" type="number" min="0" max="59" step="1" value="0" inputmode="numeric"><span>sec</span></div>
+              </div>
+              <p class="tuzla-pace-tool__input-hint">Primjer: 5 km za 30 minuta i 0 sekundi.</p>
+            </div>
+            <div class="tuzla-pace-tool__results" aria-live="polite" aria-atomic="true">
+              <div class="tuzla-pace-tool__metric">
+                <span>PROSJEČNI TEMPO</span>
+                <strong id="pace-value">6:00 <small>min/km</small></strong>
+              </div>
+              <div class="tuzla-pace-tool__metric">
+                <span>PROSJEČNA BRZINA</span>
+                <strong id="speed-value">10,0 <small>km/h</small></strong>
+              </div>
+              <div class="tuzla-pace-tool__rank" id="pace-rank" data-level="steady">
+                <div class="tuzla-pace-tool__rank-top"><span>ORIJENTACIONI TRKAČKI PROFIL</span><span class="tuzla-pace-tool__rank-tag" id="pace-rank-tag">04 · STABILAN</span></div>
+                <strong id="pace-rank-title">Stabilan rekreativac</strong>
+                <p id="pace-rank-note">Ujednačen rekreativni ritam. Dobar temelj za razvoj izdržljivosti.</p>
+                <div class="tuzla-pace-tool__meter" role="progressbar" aria-label="Orijentaciona kategorija tempa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" id="pace-meter"><span id="pace-meter-fill"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="tuzla-pace-projections" aria-live="polite" aria-atomic="true">
+            <div class="tuzla-pace-projections__heading">
+              <span>PROJEKCIJA ZAVRŠNOG VREMENA</span>
+              <small>Procjena na osnovu unesenog prosječnog tempa</small>
+            </div>
+            <div class="tuzla-pace-projections__grid">
+              <article><span>5 KM</span><strong id="pace-predict-5k">—</strong></article>
+              <article><span>10 KM</span><strong id="pace-predict-10k">—</strong></article>
+              <article><span>POLUmaraton · 21,1 KM</span><strong id="pace-predict-half">—</strong></article>
+            </div>
+          </div>
+          <p class="tuzla-pace-tool__disclaimer">Procjena je informativna i zasniva se samo na unesenom prosječnom tempu. Nije službeni plasman niti stručna procjena forme; ne uzima u obzir dob, spol, teren, uslove ili dužinu takmičarske staze.</p>
+        </section>
+        <p class="tuzla-archive-tool__privacy">Izračun se radi samo u tvom pregledniku. Za zvanični status uvijek koristi odjeljak „Moj trkački napredak“.</p>
+      </section>
+
+</section>
 
 
 
@@ -1486,6 +1566,9 @@
       </div>
     
 
+
+
+
 <section class="public-participants-section section wrap" id="odobreni-ucesnici" aria-labelledby="public-participants-title">
   <div class="section-heading">
     <div class="section-kicker">ZAJEDNICA UČESNIKA</div>
@@ -1500,8 +1583,6 @@
   </div>
   <p class="public-participants-updated" id="public-participants-updated" aria-live="polite">Podaci se automatski učitavaju iz evidencije prijava.</p>
 </section>
-</section>
-
 
 <section class="public-community-insights section wrap" aria-label="Međunarodna zajednica i uspjesi učesnika">
   <article class="public-community-card" id="mapa-uspjeha">
@@ -1510,83 +1591,7 @@
     <p>Prikaz zemalja iz kojih dolaze odobreni učesnici. Lokacije pojedinaca se ne prikazuju.</p>
     <div class="world-map-layout"><div id="participant-world-map" aria-live="polite"><p class="community-empty">Učitavanje mape zajednice…</p></div><ul class="country-map-list" id="participant-country-list"></ul></div>
   </article>
-  <section class="tuzla-archive-tool" id="tuzla-archive-tool" aria-labelledby="tuzla-archive-tool-title">
-        <div class="tuzla-archive-tool__heading">
-          <span class="tuzla-archive-tool__kicker">MALI ALAT ZA UČESNIKE</span>
-          <h3 id="tuzla-archive-tool-title">Tvoj napredak. Tvoj tempo.</h3>
-          <p>Prati odobrene kilometre, izračunaj tempo i prosječnu brzinu te otkrij orijentacioni trkački profil na jednom mjestu.</p>
-        </div>
-        <div class="tuzla-archive-tool__panel">
-          <div class="tuzla-archive-tool__field">
-            <label for="archive-approved-km">TVOJI ODOBRENI KILOMETRI</label>
-            <input id="archive-approved-km" type="number" min="0" max="1000" step="0.1" value="0" inputmode="decimal">
-            <small>Unesi samo kilometre sa statusom „Odobreno“ iz svog trkačkog napretka. Ovaj kalkulator ne šalje niti mijenja tvoje podatke.</small>
-          </div>
-          <div class="tuzla-archive-tool__result" aria-live="polite" aria-atomic="true">
-            <span id="archive-km-result-label">DO CILJA TI JE OSTALO</span>
-            <strong id="archive-km-remaining">4,0 km</strong>
-            <small id="archive-km-result-note">Cilj izazova je najmanje 4 odobrena kilometra.</small>
-            <div class="tuzla-archive-tool__bar" role="progressbar" aria-label="Napredak prema cilju od 4 kilometra" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="archive-km-progress"><span id="archive-km-progress-fill"></span></div>
-          </div>
-        </div>
-
-        <section class="tuzla-pace-tool" id="tuzla-pace-tool" aria-labelledby="tuzla-pace-title">
-          <header class="tuzla-pace-tool__heading">
-            <div>
-              <span class="tuzla-pace-tool__eyebrow">PACE LAB · LIČNA ANALIZA</span>
-              <h4 id="tuzla-pace-title">Izračunaj tempo i trkački profil</h4>
-              <p>Unesi dužinu dionice i vrijeme. Dobit ćeš tempo po kilometru, prosječnu brzinu i orijentacionu kategoriju.</p>
-            </div>
-            <span class="tuzla-pace-tool__mark" aria-hidden="true">PACE</span>
-          </header>
-          <div class="tuzla-pace-tool__workspace">
-            <div class="tuzla-pace-tool__inputs">
-              <div class="tuzla-pace-tool__field tuzla-pace-tool__field--distance">
-                <label for="pace-distance">PREĐENA DISTANCA</label>
-                <div class="tuzla-pace-tool__input-wrap"><input id="pace-distance" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="5" placeholder="npr. 5,5"><span>km</span></div>
-              </div>
-              <div class="tuzla-pace-tool__field">
-                <label for="pace-time-minutes">VRIJEME · MINUTE</label>
-                <div class="tuzla-pace-tool__input-wrap"><input id="pace-time-minutes" type="number" min="0" max="999" step="1" value="30" inputmode="numeric"><span>min</span></div>
-              </div>
-              <div class="tuzla-pace-tool__field">
-                <label for="pace-time-seconds">SEKUNDE</label>
-                <div class="tuzla-pace-tool__input-wrap"><input id="pace-time-seconds" type="number" min="0" max="59" step="1" value="0" inputmode="numeric"><span>sec</span></div>
-              </div>
-              <p class="tuzla-pace-tool__input-hint">Primjer: 5 km za 30 minuta i 0 sekundi.</p>
-            </div>
-            <div class="tuzla-pace-tool__results" aria-live="polite" aria-atomic="true">
-              <div class="tuzla-pace-tool__metric">
-                <span>PROSJEČNI TEMPO</span>
-                <strong id="pace-value">6:00 <small>min/km</small></strong>
-              </div>
-              <div class="tuzla-pace-tool__metric">
-                <span>PROSJEČNA BRZINA</span>
-                <strong id="speed-value">10,0 <small>km/h</small></strong>
-              </div>
-              <div class="tuzla-pace-tool__rank" id="pace-rank" data-level="steady">
-                <div class="tuzla-pace-tool__rank-top"><span>ORIJENTACIONI TRKAČKI PROFIL</span><span class="tuzla-pace-tool__rank-tag" id="pace-rank-tag">04 · STABILAN</span></div>
-                <strong id="pace-rank-title">Stabilan rekreativac</strong>
-                <p id="pace-rank-note">Ujednačen rekreativni ritam. Dobar temelj za razvoj izdržljivosti.</p>
-                <div class="tuzla-pace-tool__meter" role="progressbar" aria-label="Orijentaciona kategorija tempa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" id="pace-meter"><span id="pace-meter-fill"></span></div>
-              </div>
-            </div>
-          </div>
-          <div class="tuzla-pace-projections" aria-live="polite" aria-atomic="true">
-            <div class="tuzla-pace-projections__heading">
-              <span>PROJEKCIJA ZAVRŠNOG VREMENA</span>
-              <small>Procjena na osnovu unesenog prosječnog tempa</small>
-            </div>
-            <div class="tuzla-pace-projections__grid">
-              <article><span>5 KM</span><strong id="pace-predict-5k">—</strong></article>
-              <article><span>10 KM</span><strong id="pace-predict-10k">—</strong></article>
-              <article><span>POLUmaraton · 21,1 KM</span><strong id="pace-predict-half">—</strong></article>
-            </div>
-          </div>
-          <p class="tuzla-pace-tool__disclaimer">Procjena je informativna i zasniva se samo na unesenom prosječnom tempu. Nije službeni plasman niti stručna procjena forme; ne uzima u obzir dob, spol, teren, uslove ili dužinu takmičarske staze.</p>
-        </section>
-        <p class="tuzla-archive-tool__privacy">Izračun se radi samo u tvom pregledniku. Za zvanični status uvijek koristi odjeljak „Moj trkački napredak“.</p>
-      </section>
+  
   <article class="public-community-card" id="zid-finishera">
     <div class="section-kicker">POTVRĐENI USPJESI</div>
     <h3>Zid finishera</h3>
@@ -1602,6 +1607,11 @@
     <a class="button button-medal" href="./medal.html">Provjeri svoju digitalnu medalju <span aria-hidden="true">→</span></a>
   </section>
 </section>
+
+</section>
+
+
+
 
 
 
@@ -1649,6 +1659,20 @@
     </div>
     <p class="awards-note">Medalju i diplomu dobija svaki učesnik koji ispuni uslove izazova. Javna rang-lista je odvojena od ovih priznanja.</p>
   </div>
+</section>
+
+<section class="community-section section wrap" id="dnevni-izazovi" aria-labelledby="community-title">
+  <div class="section-kicker">MALI KORACI · VELIKI REZULTATI</div>
+  <h2 id="community-title">Dnevni posebni izazovi</h2>
+  <p class="community-intro">Dobrovoljni zadaci koji unose dodatnu motivaciju. Ne zamjenjuju niti mijenjaju osnovni uslov događaja od najmanje 4 km.</p>
+  <div class="section-kicker calendar-kicker">KALENDAR DOGAĐAJA · 15.12.2026–15.01.2027</div>
+  <h3>Sportski kalendar</h3>
+  <p class="community-intro">Objavljeni dnevni izazovi označeni su zlatnom bojom. Ostali dani ostaju otvoreni za tvoj vlastiti sportski ritam.</p>
+  <div class="event-calendar-grid" id="event-calendar-grid" aria-live="polite"><p class="community-empty">Učitavanje kalendara…</p></div>
+  <div class="community-challenge-grid" id="daily-challenges-list" aria-live="polite">
+    <p class="community-empty">Dnevni izazovi će se prikazati kada ih organizator objavi.</p>
+  </div>
+  <p class="community-footnote">Učešće u posebnim izazovima je potpuno dobrovoljno. Kilometraža se i dalje prijavljuje kroz uobičajeni obrazac za aktivnosti i računa se tek nakon odobrenja.</p>
 </section>
 
 <section class="homepage-section-group tuzla-content-group" aria-labelledby="tuzla-content-group-title">
@@ -1775,27 +1799,12 @@
 </section>
 
 
-<section class="community-section section wrap" id="dnevni-izazovi" aria-labelledby="community-title">
-  <div class="section-kicker">MALI KORACI · VELIKI REZULTATI</div>
-  <h2 id="community-title">Dnevni posebni izazovi</h2>
-  <p class="community-intro">Dobrovoljni zadaci koji unose dodatnu motivaciju. Ne zamjenjuju niti mijenjaju osnovni uslov događaja od najmanje 4 km.</p>
-  <div class="section-kicker calendar-kicker">KALENDAR DOGAĐAJA · 15.12.2026–15.01.2027</div>
-  <h3>Sportski kalendar</h3>
-  <p class="community-intro">Objavljeni dnevni izazovi označeni su zlatnom bojom. Ostali dani ostaju otvoreni za tvoj vlastiti sportski ritam.</p>
-  <div class="event-calendar-grid" id="event-calendar-grid" aria-live="polite"><p class="community-empty">Učitavanje kalendara…</p></div>
-  <div class="community-challenge-grid" id="daily-challenges-list" aria-live="polite">
-    <p class="community-empty">Dnevni izazovi će se prikazati kada ih organizator objavi.</p>
-  </div>
-  <p class="community-footnote">Učešće u posebnim izazovima je potpuno dobrovoljno. Kilometraža se i dalje prijavljuje kroz uobičajeni obrazac za aktivnosti i računa se tek nakon odobrenja.</p>
-</section>
+
 
     
 
 
-<section class="issue-report-section section wrap" id="prijavi-problem" aria-labelledby="issue-report-title">
-  <div class="issue-report-copy"><div class="section-kicker">PODRŠKA UČESNICIMA</div><h2 id="issue-report-title">Prijavi <em>problem.</em></h2><p>Ako imaš poteškoću s registracijom, slanjem aktivnosti, dokazom ili provjerom statusa, opiši problem. Prijava će biti evidentirana u administratorskom panelu, a odgovor ćemo poslati na navedenu e-mail adresu.</p><div class="issue-report-points"><span>Svaka prijava dobija evidenciju u sistemu.</span><span>Status možeš pratiti u administratorskom panelu.</span><span>Odgovor stiže na tvoju e-mail adresu.</span></div></div>
-  <div class="contact-form-card issue-report-card"><div class="contact-form-top">PRIJAVA TEHNIČKOG ILI ORGANIZACIONOG PROBLEMA <span>!</span></div><form id="issue-report-form" data-endpoint="/functions/v1/submit-contact-message" method="POST"><input type="text" name="_honey" tabindex="-1" autocomplete="off" class="contact-honey" aria-hidden="true"><input type="hidden" name="category" value="problem"><div class="contact-fields-row"><label class="contact-field"><span>IME I PREZIME</span><input name="name" type="text" autocomplete="name" placeholder="Kako se zoveš?" minlength="2" maxlength="90" required></label><label class="contact-field"><span>E-MAIL ADRESA</span><input name="email" type="email" autocomplete="email" placeholder="ime@email.com" maxlength="160" required></label></div><label class="contact-field problem-type-field"><span>VRSTA PROBLEMA</span><select name="problem_type" required><option value="">Odaberi kategoriju</option><option>Registracija i pristup</option><option>Slanje aktivnosti ili dokaza</option><option>Provjera statusa</option><option>Rezultati i priznanja</option><option>Tehnička greška na stranici</option><option>Drugo</option></select></label><label class="contact-field problem-subject-field"><span>NASLOV PROBLEMA</span><input name="subject" type="text" placeholder="Ukratko opiši poteškoću" minlength="3" maxlength="120" required></label><label class="contact-field problem-description-field"><span>OPIS PROBLEMA</span><textarea name="message" rows="5" minlength="10" maxlength="4000" placeholder="Šta se dogodilo? Napiši korake i eventualnu poruku greške. Ne šalji lozinke ni pristupni token." required></textarea></label><label class="contact-field problem-attachment-field"><span>FOTOGRAFIJA ILI SCREENSHOT (OPCIONALNO)</span><input type="file" name="attachment" accept="image/jpeg,image/png,image/webp"><small id="problem-attachment-info" class="attachment-help">Dodaj sliku ekrana ili fotografiju koja pomaže da razumijemo problem. JPG, PNG ili WEBP · najviše 6 MB.</small></label><label class="contact-consent"><input type="checkbox" name="privacy_consent" value="Da" required><span>Pročitao/la sam <a href="#privatnost">politiku privatnosti</a> i saglasan/na sam da se podaci koriste radi obrade prijave i odgovora. *</span></label><button class="contact-submit" type="submit" aria-label="Pošalji prijavu problema">POŠALJI PRIJAVU PROBLEMA</button><p class="contact-form-status" id="issue-report-status" role="status" aria-live="polite"></p></form></div>
-</section>
+
 
     
 
@@ -1903,6 +1912,11 @@
   </form>
 </section>
 
+
+<section class="issue-report-section section wrap" id="prijavi-problem" aria-labelledby="issue-report-title">
+  <div class="issue-report-copy"><div class="section-kicker">PODRŠKA UČESNICIMA</div><h2 id="issue-report-title">Prijavi <em>problem.</em></h2><p>Ako imaš poteškoću s registracijom, slanjem aktivnosti, dokazom ili provjerom statusa, opiši problem. Prijava će biti evidentirana u administratorskom panelu, a odgovor ćemo poslati na navedenu e-mail adresu.</p><div class="issue-report-points"><span>Svaka prijava dobija evidenciju u sistemu.</span><span>Status možeš pratiti u administratorskom panelu.</span><span>Odgovor stiže na tvoju e-mail adresu.</span></div></div>
+  <div class="contact-form-card issue-report-card"><div class="contact-form-top">PRIJAVA TEHNIČKOG ILI ORGANIZACIONOG PROBLEMA <span>!</span></div><form id="issue-report-form" data-endpoint="/functions/v1/submit-contact-message" method="POST"><input type="text" name="_honey" tabindex="-1" autocomplete="off" class="contact-honey" aria-hidden="true"><input type="hidden" name="category" value="problem"><div class="contact-fields-row"><label class="contact-field"><span>IME I PREZIME</span><input name="name" type="text" autocomplete="name" placeholder="Kako se zoveš?" minlength="2" maxlength="90" required></label><label class="contact-field"><span>E-MAIL ADRESA</span><input name="email" type="email" autocomplete="email" placeholder="ime@email.com" maxlength="160" required></label></div><label class="contact-field problem-type-field"><span>VRSTA PROBLEMA</span><select name="problem_type" required><option value="">Odaberi kategoriju</option><option>Registracija i pristup</option><option>Slanje aktivnosti ili dokaza</option><option>Provjera statusa</option><option>Rezultati i priznanja</option><option>Tehnička greška na stranici</option><option>Drugo</option></select></label><label class="contact-field problem-subject-field"><span>NASLOV PROBLEMA</span><input name="subject" type="text" placeholder="Ukratko opiši poteškoću" minlength="3" maxlength="120" required></label><label class="contact-field problem-description-field"><span>OPIS PROBLEMA</span><textarea name="message" rows="5" minlength="10" maxlength="4000" placeholder="Šta se dogodilo? Napiši korake i eventualnu poruku greške. Ne šalji lozinke ni pristupni token." required></textarea></label><label class="contact-field problem-attachment-field"><span>FOTOGRAFIJA ILI SCREENSHOT (OPCIONALNO)</span><input type="file" name="attachment" accept="image/jpeg,image/png,image/webp"><small id="problem-attachment-info" class="attachment-help">Dodaj sliku ekrana ili fotografiju koja pomaže da razumijemo problem. JPG, PNG ili WEBP · najviše 6 MB.</small></label><label class="contact-consent"><input type="checkbox" name="privacy_consent" value="Da" required><span>Pročitao/la sam <a href="#privatnost">politiku privatnosti</a> i saglasan/na sam da se podaci koriste radi obrade prijave i odgovora. *</span></label><button class="contact-submit" type="submit" aria-label="Pošalji prijavu problema">POŠALJI PRIJAVU PROBLEMA</button><p class="contact-form-status" id="issue-report-status" role="status" aria-live="polite"></p></form></div>
+</section>
 
 <section class="contact-section section wrap" id="kontakt"><div class="contact-copy"><div class="section-kicker">OSTANIMO POVEZANI</div><h2>Imamo li nešto <em>za dogovoriti?</em></h2><p><strong>Pošalji pitanje, prijedlog ili poruku organizatoru. Poruka stiže direktno u zaštićeni administratorski sandučić. Odgovor šaljemo na e-mail adresu koju ostaviš u obrascu.</strong></p></div><div class="contact-form-card"><div class="contact-form-top">POŠALJI PORUKU <span>✳</span></div><form id="contact-form" data-endpoint="/functions/v1/submit-contact-message" method="POST"><input type="hidden" name="category" value="general"><input type="text" name="_honey" tabindex="-1" autocomplete="off" class="contact-honey" aria-hidden="true"><div class="contact-fields-row"><label class="contact-field"><span>IME I PREZIME</span><input name="name" type="text" autocomplete="name" placeholder="Kako se zoveš?" minlength="2" maxlength="90" required></label><label class="contact-field"><span>E-MAIL ADRESA</span><input name="email" type="email" autocomplete="email" placeholder="ime@email.com" maxlength="160" required></label></div><label class="contact-field"><span>TEMA PORUKE</span><input name="subject" type="text" placeholder="O čemu želiš razgovarati?" minlength="3" maxlength="120" required></label><label class="contact-field"><span>PORUKA</span><textarea name="message" rows="5" minlength="10" maxlength="4000" placeholder="Napiši svoju poruku..." required></textarea></label><label class="contact-consent"><input type="checkbox" name="privacy_consent" value="Da" required><span>Pročitao/la sam <a href="#privatnost">politiku privatnosti</a> i saglasan/na sam da se podaci koriste radi odgovora na moj upit.</span></label><button class="contact-submit" type="submit" aria-label="Pošalji poruku organizatoru">POŠALJI PORUKU <b>↗</b></button><p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite"></p></form></div></section>
 </section>
