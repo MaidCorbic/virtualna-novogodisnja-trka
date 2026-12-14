@@ -73,6 +73,10 @@
   // Add an accessible drag-and-drop target while keeping the native file input as the source of truth.
   if (proofField && proofInput) {
     proofField.classList.add("activity-proof-dropzone");
+    const dropHint = document.createElement("p");
+    dropHint.className = "activity-proof-dropzone-hint";
+    dropHint.textContent = "Odaberi fajl ili ga prevuci u ovo polje.";
+    proofField.append(dropHint);
     proofField.addEventListener("dragover", (event) => {
       event.preventDefault();
       proofField.classList.add("is-dragging");
