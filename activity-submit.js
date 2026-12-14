@@ -589,7 +589,12 @@ if (form) {
       }
     } catch (error) {
       message.classList.add("activity-submit-error");
-      message.textContent = error?.context?.error || error?.message || t("Slanje nije uspjelo. Pokušaj ponovo.");
+      let messageText = error?.message || t("Slanje nije uspjelo. Pokušaj ponovo.");
+      try {
+        const payload = await error?.context?.clone?.().json?.();
+        if (payload?.error) messageText = payload.error;
+      } catch {}
+      message.textContent = messageText;
     } finally {
       button.disabled = false;
       button.removeAttribute("aria-busy");
