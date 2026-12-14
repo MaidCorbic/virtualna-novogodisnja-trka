@@ -275,7 +275,9 @@ Deno.serve(async (req) => {
     if (submissionMethod === "evidence" && proof instanceof File) {
       bytes = new Uint8Array(await proof.arrayBuffer());
       if (!validFileSignature(bytes, proofMimeType)) return json(400, { error: "Sadržaj fajla ne odgovara odabranom formatu." });
-      const digest = await crypto.subtle.digest("SHA-256", bytes);
+      const digestBuffer = new ArrayBuffer(bytes.byteLength);
+      new Uint8Array(digestBuffer).set(bytes);
+      const digest = await crypto.subtle.digest("SHA-256", digestBuffer);
       proofSha256 = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
     }
 
