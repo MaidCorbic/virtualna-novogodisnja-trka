@@ -81,7 +81,7 @@
   <link rel="stylesheet" href="./participant-progress-fixes.css?v=20261210-03">
   <link rel="stylesheet" href="./activity-proof-examples.css?v=20261208-01">
   <link rel="stylesheet" href="./activity-review-flow.css?v=20261208-05">
-  <link rel="stylesheet" href="./activity-section-polish.css?v=20261214-04">
+  <link rel="stylesheet" href="./activity-section-polish.css?v=20261214-05">
   <link rel="stylesheet" href="./tuzla-reading-book.css?v=20261210-01">
   <link rel="stylesheet" href="./faq-readability.css?v=20261208-01">
   
@@ -1492,7 +1492,7 @@
           <div class="registration-card-heading">
             <div class="section-kicker">TVOJ REZULTAT · DOKAZ AKTIVNOSTI</div>
             <h2>Prijavi aktivnost</h2>
-            <p class="activity-submit-intro-line">Nakon odobrene registracije, prijavi svaku aktivnost zasebno. Unesi datum, vrstu aktivnosti i pređenu udaljenost, a zatim priloži dokaz ili odaberi ručni unos. Prihvataju se trčanje, hodanje, planinarenje, biciklizam, plivanje i druge dozvoljene aktivnosti.</p>
+            <p class="activity-submit-intro-line">Prijavi jednu aktivnost po obrascu. Unesi datum, vrstu i stvarnu udaljenost, a zatim priloži dokaz ili odaberi ručni unos. Kilometri se računaju tek nakon pregleda organizatora.</p>
           </div>
           <div class="activity-submit-closed" id="activity-submit-closed" role="status">
             <strong>Prijava aktivnosti još nije otvorena.</strong>
@@ -1501,16 +1501,13 @@
           <div class="activity-proof-guide" aria-label="Upute za pripremu dokaza aktivnosti">
             <div class="activity-proof-guide-heading">
               <span class="section-kicker">PRIJE SLANJA REZULTATA</span>
-              <h3>Kako prijaviti aktivnost u 3 koraka?</h3>
-              <p>Prijava je jednostavna: unesi podatke o jednoj aktivnosti, odaberi način prijave i pošalji rezultat na provjeru. Kilometri se priznaju nakon odobrenja organizatora.</p>
-            </div>
-            <div class="activity-proof-points">
-              <article><span>01</span><div><strong>Unesi podatke o aktivnosti</strong><p>Upiši datum, odaberi vrstu aktivnosti i unesi stvarnu pređenu udaljenost u kilometrima. Prijavljuje se jedna aktivnost po obrascu.</p></div></article>
-              <article><span>02</span><div><strong>Priloži dokaz ili odaberi ručni unos</strong><p>Preporučujemo originalni snimak ekrana iz aplikacije ili uređaja. Ako nemaš dokaz, odaberi ručni unos i jasno opiši aktivnost; takva prijava prolazi posebnu provjeru.</p></div></article>
-              <article><span>03</span><div><strong>Pošalji prijavu i sačekaj provjeru</strong><p>Za dokaz prihvatamo JPG, PNG, WEBP ili PDF do 10 MB. Nakon slanja organizator provjerava prijavu; odobreni kilometri sabiraju se prema cilju od najmanje 4 km.</p></div></article>
+              <h3>Pripremi podatke i dokaz</h3>
+              <p>Obrazac te vodi kroz tri koraka. Za dokaz pripremi originalni snimak ekrana na kojem se jasno vide datum, vrsta aktivnosti i udaljenost.</p>
             </div>
 
-            <section class="activity-proof-examples" aria-labelledby="activity-proof-examples-title">
+
+            <details class="activity-proof-examples">
+              <summary class="activity-proof-examples-summary">Pogledaj primjere ispravnog i nepotpunog dokaza</summary>
               <header class="activity-proof-examples-heading">
                 <span class="section-kicker">PRIMJER DOKAZA</span>
                 <h4 id="activity-proof-examples-title">Pogledaj kako izgleda dokaz koji se može provjeriti</h4>
@@ -1612,7 +1609,7 @@
               </div>
 
               <p class="activity-proof-example-note"><strong>Važno:</strong> Ovi prikazi su ilustracije, ne stvarni rezultati. Pošalji originalni snimak ekrana iz aplikacije ili uređaja. Nemoj mijenjati podatke niti izrezivati dio koji prikazuje datum, vrstu aktivnosti ili udaljenost.</p>
-            </section>
+            </details>
           </div>
           <form id="activity-submit-form" class="activity-submit-form" novalidate>
             <div class="activity-form-progress" id="activity-form-progress" aria-label="Napredak popunjavanja prijave">
@@ -1715,7 +1712,8 @@
           </form>
         </div>
 
-        <section class="activity-review-guide activity-review-flow" aria-labelledby="activity-review-title">
+        <details class="activity-review-guide activity-review-flow activity-post-submit-details">
+          <summary class="activity-post-submit-summary">Šta se dešava nakon slanja?</summary>
           <div class="activity-review-heading">
             <span class="section-kicker">NAKON SLANJA AKTIVNOSTI</span>
             <h3 id="activity-review-title">Od prijave do digitalnog priznanja</h3>
@@ -1754,7 +1752,7 @@
             </article>
           </div>
           <p class="activity-review-note"><span class="activity-review-note-mark" aria-hidden="true">i</span><span>Samo odobrene aktivnosti ulaze u kilometražu. Slanje aktivnosti ne znači da su kilometri već priznati.</span></p>
-        </section>
+        </details>
         <div class="participant-status-card participant-panel" id="provjera-statusa">
           <div class="registration-card-heading">
             <div class="section-kicker">PODRŠKA UČESNICIMA</div>
@@ -1770,8 +1768,9 @@
           <p class="registration-form-status" id="participant-status-message" aria-live="polite">Kod i token čuvaj na sigurnom mjestu.</p>
           <div class="participant-status-result" id="participant-status-result" hidden aria-live="polite"></div>
 
-          <div class="participant-status-legend" aria-label="Objašnjenje statusa prijave">
-            <div class="status-legend-heading"><span class="section-kicker">MALI VODIČ</span><h3>Šta znače statusi prijave?</h3><p>Ovdje se prikazuje status tvoje registracije. Napredak aktivnosti i kilometri prikazani su odvojeno u rezultatu provjere.</p></div>
+          <details class="participant-status-legend">
+            <summary class="participant-status-legend-summary">Objašnjenje statusa registracije i aktivnosti</summary>
+            <div class="status-legend-heading"><span class="section-kicker">MALI VODIČ</span><h3>Šta znače statusi prijave?</h3><p>Ovdje se prikazuje status tvoje registracije. Napredak aktivnosti i kilometri prikazani su odvojeno u rezultatu provjere.</p></details>
             <div class="status-legend-grid">
               <article><span class="status-dot status-pending"></span><div><strong>Na čekanju</strong><p>Prijava je zaprimljena i čeka pregled organizatora.</p></div></article>
               <article><span class="status-dot status-approved"></span><div><strong>Odobrena</strong><p>Prijava je prihvaćena. Možeš učestvovati u skladu s rokom koji važi za tvoju prijavu.</p></div></article>
@@ -2150,7 +2149,7 @@
       { selector: "#public-event-notice", idle: true, sources: ["./public-notice.js?v=20261203-03"] },
       { selector: "#registracijski-obrazac", sources: ["./registration.js?v=20261205-07", "./participant-achievements.js?v=20261203-03"] },
       { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261214-04"] },
-      { selector: "#dostava-aktivnosti", sources: ["./activity-submit.js?v=20261214-04", "./activity-form-enhancements.js?v=20261214-03"] },
+      { selector: "#dostava-aktivnosti", sources: ["./activity-form-enhancements.js?v=20261214-04", "./activity-submit.js?v=20261214-05"] },
       { selector: "#rezultati", sources: ["./event-extras.js?v=20261212-01"] },
       { selector: "#activity-feed", sources: ["./activity-feed.js?v=20261205-01"] },
       { selector: "[data-community-goal]", sources: ["./community-goal.js?v=20261203-04"] },
@@ -2161,10 +2160,14 @@
     const loadJob = (job) => {
       if (!job || job.sources.every((source) => started.has(source))) return;
       job.sources.forEach((source) => started.add(source));
-      Promise.all(job.sources.map((source) => import(source))).catch((error) => {
-        job.sources.forEach((source) => started.delete(source));
-        console.warn("Dio stranice nije trenutno dostupan.", error);
-      });
+      (async () => {
+        try {
+          for (const source of job.sources) await import(source);
+        } catch (error) {
+          job.sources.forEach((source) => started.delete(source));
+          console.warn("Dio stranice nije trenutno dostupan.", error);
+        }
+      })();
     };
     // Load section controllers shortly before their content enters the viewport.
     // This keeps below-the-fold forms and community modules out of the initial request burst.
