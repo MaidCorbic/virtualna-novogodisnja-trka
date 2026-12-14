@@ -75,7 +75,7 @@
   wizard.hidden = true;
 
   const steps = [
-    { title: "Podaci o aktivnosti", hint: "Unesi pristupne podatke i podatke o jednoj aktivnosti." },
+    { title: "Podaci o aktivnosti", hint: "Potvrdi e-mail ili unesi kod i token, pa dodaj podatke o aktivnosti." },
     { title: "Dokaz i dodatne informacije", hint: "Priloži dokaz ili izaberi ručni unos. Fotografija je opcionalna." },
     { title: "Pregled i potvrda", hint: "Provjeri sažetak i potvrdi slanje organizatoru." }
   ];
