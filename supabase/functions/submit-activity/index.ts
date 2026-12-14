@@ -118,6 +118,8 @@ Deno.serve(async (req) => {
     const token = String(form.get("access_token") || "").trim();
     const emailSessionToken = String(form.get("email_session_token") || "").trim();
     const requestId = String(form.get("submission_request_id") || "").trim();
+    const traceId = crypto.randomUUID();
+    console.info(JSON.stringify({ event: "activity_submission_started", trace_id: traceId, request_id: requestId }));
     const type = String(form.get("activity_type") || "");
     const distance = Number(form.get("distance_km"));
     const date = String(form.get("activity_date") || "");
@@ -259,9 +261,12 @@ Deno.serve(async (req) => {
     }
 
     let bytes: Uint8Array | null = null;
+    let proofSha256: string | null = null;
     if (submissionMethod === "evidence" && proof instanceof File) {
       bytes = new Uint8Array(await proof.arrayBuffer());
       if (!validFileSignature(bytes, proof.type)) return json(400, { error: "Sadržaj fajla ne odgovara odabranom formatu." });
+      const digest = await crypto.subtle.digest("SHA-256", bytes);
+      proofSha256 = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
     }
 
     let photoBytes: Uint8Array | null = null;
@@ -270,6 +275,23 @@ Deno.serve(async (req) => {
       photoBytes = new Uint8Array(await participantPhoto.arrayBuffer());
       if (!validFileSignature(photoBytes, participantPhoto.type)) return json(400, { error: "Sadržaj fotografije ne odgovara odabranom formatu." });
       photoExtension = ({ "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp" } as Record<string,string>)[participantPhoto.type];
+    }
+
+    if (proofSha256) {
+      const { data: duplicateProof, error: duplicateProofError } = await admin.from("activity_submissions")
+        .select("id")
+        .eq("participant_id", participant.participant_id)
+        .eq("proof_sha256", proofSha256)
+        .limit(1)
+        .maybeSingle();
+      if (duplicateProofError) {
+        console.error(JSON.stringify({ event: "activity_duplicate_check_failed", trace_id: traceId, message: duplicateProofError.message }));
+        return json(503, { error: "Provjera dupliranog dokaza trenutno nije dostupna. Pokušaj ponovo." });
+      }
+      if (duplicateProof?.id) {
+        console.warn(JSON.stringify({ event: "activity_duplicate_proof_blocked", trace_id: traceId }));
+        return json(409, { error: "Ovaj dokaz je već korišten za ranije poslanu aktivnost. Provjeri prethodnu prijavu ili priloži ispravan dokaz." });
+      }
     }
 
     await admin.from("activity_submission_requests").delete()
@@ -308,7 +330,11 @@ Deno.serve(async (req) => {
     }
 
     const ip = getClientIp(req);
-    if (!ip) await admin.from("activity_submission_requests").delete().eq("request_id", requestId); return json(503, { error: "Sigurnosna provjera trenutno nije dostupna. Pokušaj kasnije." });
+    if (!ip) {
+      await admin.from("activity_submission_requests").delete().eq("request_id", requestId);
+      console.error(JSON.stringify({ event: "activity_ip_check_unavailable", trace_id: traceId }));
+      return json(503, { error: "Sigurnosna provjera trenutno nije dostupna. Pokušaj kasnije." });
+    }
     const [ipHash, participantHash] = await Promise.all([
       keyedHash(serviceKey, "activity-ip:" + ip),
       keyedHash(serviceKey, "activity-participant:" + participant.participant_id)
@@ -364,19 +390,28 @@ Deno.serve(async (req) => {
       submission_method: submissionMethod,
       photo_object_path: photoObjectPath,
       participant_note: note || null,
+      proof_sha256: proofSha256,
       review_status: "pending"
     }).select("id").single();
     if (insertError || !submission?.id) {
       await admin.storage.from("activity-proofs").remove([...(objectPath ? [objectPath] : []), ...(photoObjectPath ? [photoObjectPath] : [])]);
       await admin.from("activity_submission_requests").delete().eq("request_id", requestId);
-      console.error("Activity record insert failed:", insertError?.message || "Submission id missing");
+      if (insertError?.code === "23505" && proofSha256) {
+        console.warn(JSON.stringify({ event: "activity_duplicate_proof_race_blocked", trace_id: traceId }));
+        return json(409, { error: "Ovaj dokaz je već korišten za ranije poslanu aktivnost. Provjeri prethodnu prijavu ili priloži ispravan dokaz." });
+      }
+      console.error(JSON.stringify({ event: "activity_record_insert_failed", trace_id: traceId, message: insertError?.message || "Submission id missing" }));
       return json(500, { error: "Prijava aktivnosti nije sačuvana. Pokušaj ponovo." });
     }
 
     const { error: requestLinkError } = await admin.from("activity_submission_requests")
       .update({ submission_id: submission.id }).eq("request_id", requestId);
-    if (requestLinkError) console.error("Activity request link failed:", requestLinkError.message);
+    if (requestLinkError) {
+      console.error(JSON.stringify({ event: "activity_request_link_failed", trace_id: traceId, message: requestLinkError.message }));
+      return json(503, { error: "Aktivnost je sačuvana, ali potvrda statusa kasni. Nemoj slati novi obrazac; osvježi status za nekoliko trenutaka." });
+    }
 
+    console.info(JSON.stringify({ event: "activity_submission_succeeded", trace_id: traceId, submission_id: submission.id }));
     return json(201, {
       success: true,
       submission_id: submission.id,
@@ -386,7 +421,7 @@ Deno.serve(async (req) => {
         : "Aktivnost je uspješno zaprimljena i čeka pregled organizatora. Kilometri se računaju tek nakon odobrenja."
     });
   } catch (error) {
-    console.error("Activity submission failed:", error instanceof Error ? error.message : "unknown error");
+    console.error(JSON.stringify({ event: "activity_submission_failed", message: error instanceof Error ? error.message : "unknown error" }));
     return json(400, { error: "Podaci nisu mogli biti obrađeni. Provjeri obrazac i pokušaj ponovo." });
   }
 });
