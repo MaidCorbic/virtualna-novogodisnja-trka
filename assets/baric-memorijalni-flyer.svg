@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 630" role="img" aria-labelledby="title desc">
+<title id="title">Memorijalni motiv za Barič</title>
+<desc id="desc">Simbolična ilustracija svijeće i bijelih karanfila na starinskom papiru; nije dokumentarna fotografija.</desc>
+<defs>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eee5d1"/><stop offset=".48" stop-color="#d7c8a9"/><stop offset="1" stop-color="#f0e4cb"/></linearGradient>
+  <linearGradient id="candle" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#b9a784"/><stop offset=".48" stop-color="#f8efd9"/><stop offset="1" stop-color="#c8b58e"/></linearGradient>
+  <linearGradient id="wax" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e9dfc7"/><stop offset="1" stop-color="#b9a987"/></linearGradient>
+  <radialGradient id="flame"><stop stop-color="#fff7c9"/><stop offset=".45" stop-color="#efc276"/><stop offset="1" stop-color="#b9763a" stop-opacity="0"/></radialGradient>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".76" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .15"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="420" height="630" fill="url(#paper)"/>
+<rect x="17" y="17" width="386" height="596" rx="2" fill="none" stroke="#756044" stroke-opacity=".58" stroke-width="1.2"/>
+<rect x="25" y="25" width="370" height="580" rx="1" fill="none" stroke="#8a7355" stroke-opacity=".35" stroke-dasharray="3 6"/>
+<g opacity=".12" filter="url(#soft)" fill="#69553d"><ellipse cx="115" cy="135" rx="95" ry="46"/><ellipse cx="310" cy="190" rx="105" ry="50"/><ellipse cx="210" cy="560" rx="175" ry="45"/></g>
+<g opacity=".18" stroke="#6b563b" fill="none"><path d="M45 210h330M45 219h330M45 226h330" stroke-width=".7"/><path d="M45 468h330" stroke-width="1"/></g>
+<g transform="translate(210 318)">
+  <ellipse cx="0" cy="160" rx="112" ry="22" fill="#65513c" opacity=".18" filter="url(#soft)"/>
+  <g stroke="#59634d" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M-5 143Q-56 74-94 37M0 151Q-27 70-34 12M7 145Q38 63 90 31M-17 151Q-18 91-74 68M20 148Q48 98 66 73"/>
+    <path d="M-65 79q-33-28-51-16 10 27 51 16M-37 95q-24-29-43-20 7 28 43 20M47 97q29-28 46-19-12 27-46 19M64 67q29-24 45-14-10 26-45 14" fill="#748267" stroke-width="1.2"/>
+  </g>
+  <g transform="translate(-90 35)" fill="#f5efdf" stroke="#a99a7c" stroke-width="1">
+    <path d="M0 0c-29-30-51-3-29 12-31-1-26 33 2 27-11 24 21 37 34 11 18 22 46 3 29-20 25-17 6-43-17-31 0-31-34-33-38 1z"/>
+    <path d="M0 0q-10 23 0 47M-29 12q27 5 29 35M-27 39q15-18 27-17M36 19Q11 17 2 46" fill="none"/>
+    <circle cx="0" cy="14" r="9" fill="#b9a57e"/>
+  </g>
+  <g transform="translate(-29 10) scale(.86)" fill="#f8f1e2" stroke="#a99a7c" stroke-width="1">
+    <path d="M0 0c-29-30-51-3-29 12-31-1-26 33 2 27-11 24 21 37 34 11 18 22 46 3 29-20 25-17 6-43-17-31 0-31-34-33-38 1z"/>
+    <path d="M0 0q-10 23 0 47M-29 12q27 5 29 35M-27 39q15-18 27-17M36 19Q11 17 2 46" fill="none"/>
+    <circle cx="0" cy="14" r="9" fill="#b9a57e"/>
+  </g>
+  <g transform="translate(86 32) scale(.94)" fill="#f8f1e2" stroke="#a99a7c" stroke-width="1">
+    <path d="M0 0c-29-30-51-3-29 12-31-1-26 33 2 27-11 24 21 37 34 11 18 22 46 3 29-20 25-17 6-43-17-31 0-31-34-33-38 1z"/>
+    <path d="M0 0q-10 23 0 47M-29 12q27 5 29 35M-27 39q15-18 27-17M36 19Q11 17 2 46" fill="none"/>
+    <circle cx="0" cy="14" r="9" fill="#b9a57e"/>
+  </g>
+  <g transform="translate(-54 83) scale(.68)" fill="#f7efdc" stroke="#a99a7c" stroke-width="1">
+    <path d="M0 0c-29-30-51-3-29 12-31-1-26 33 2 27-11 24 21 37 34 11 18 22 46 3 29-20 25-17 6-43-17-31 0-31-34-33-38 1z"/>
+    <circle cy="14" r="9" fill="#b9a57e"/>
+  </g>
+  <g transform="translate(55 80) scale(.66)" fill="#f7efdc" stroke="#a99a7c" stroke-width="1">
+    <path d="M0 0c-29-30-51-3-29 12-31-1-26 33 2 27-11 24 21 37 34 11 18 22 46 3 29-20 25-17 6-43-17-31 0-31-34-33-38 1z"/>
+    <circle cy="14" r="9" fill="#b9a57e"/>
+  </g>
+  <g transform="translate(0 44)">
+    <ellipse cx="0" cy="-9" rx="34" ry="9" fill="#8d7a58"/>
+    <path d="M-29-8h58v102q-29 16-58 0z" fill="url(#candle)" stroke="#998765" stroke-width="1.5"/>
+    <path d="M-29 22q12 8 22 1t20 1 16-1M-29 65q12 7 22 0t20 0 16 0" fill="none" stroke="#c2b18f" stroke-width="2" opacity=".8"/>
+    <path d="M0-14v-14" stroke="#51402f" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="0" cy="-45" rx="27" ry="34" fill="url(#flame)" opacity=".9"/>
+    <path d="M0-22C-19-42 2-62 3-74 22-50 17-34 0-22z" fill="#d59a4b" stroke="#9e6d37" stroke-width="1"/>
+    <path d="M1-28C-6-40 4-50 5-56 13-42 10-32 1-28z" fill="#fff0bc"/>
+  </g>
+</g>
+<g fill="#7b6548" opacity=".24" filter="url(#grain)"><rect width="420" height="630"/></g>
+</svg>
