@@ -59,7 +59,8 @@ begin
       -- A revoked certificate is an explicit administrative decision; never silently reinstate it.
       if found and certificate.revoked_at is null then
         update public.participant_certificates
-           set approved_km = v_total
+           set approved_km = v_total,
+               certificate_number = coalesce(certificate_number, 'VNT27-' || lpad(id::text, 6, '0'))
          where id = certificate.id;
 
         update public.participants
@@ -87,6 +88,13 @@ begin
   if tg_op = 'DELETE' then return old; else return new; end if;
 end;
 $function$;
+
+-- Include activity-date edits in the same eligibility recalculation.
+drop trigger if exists reset_achievement_if_below_target_trigger on public.activity_submissions;
+create trigger reset_achievement_if_below_target_trigger
+after insert or update of review_status, distance_km, activity_date, participant_id or delete
+on public.activity_submissions
+for each row execute function public.reset_achievement_if_below_target();
 
 -- Backfill participants who already meet the threshold, so the wall is complete immediately.
 do $backfill$
