@@ -258,24 +258,6 @@ Deno.serve(async (req) => {
       return json(400, { error: "Datum aktivnosti ne može biti u budućnosti." });
     }
 
-    const ip = getClientIp(req);
-    if (!ip) return json(503, { error: "Sigurnosna provjera trenutno nije dostupna. Pokušaj kasnije." });
-    const [ipHash, participantHash] = await Promise.all([
-      keyedHash(serviceKey, "activity-ip:" + ip),
-      keyedHash(serviceKey, "activity-participant:" + participant.participant_id)
-    ]);
-    const { data: allowed, error: limitError } = await admin.rpc("consume_activity_submission_rate_limit", {
-      p_ip_hash: ipHash,
-      p_participant_hash: participantHash
-    });
-    if (limitError) {
-      console.error("Activity rate-limit check failed:", limitError.message);
-      return json(503, { error: "Slanje aktivnosti trenutno nije moguće sigurno obraditi. Pokušaj kasnije." });
-    }
-    if (allowed !== true) {
-      return json(429, { error: "Dosegnut je dozvoljeni broj slanja. Pokušaj ponovo kasnije." });
-    }
-
     let bytes: Uint8Array | null = null;
     if (submissionMethod === "evidence" && proof instanceof File) {
       bytes = new Uint8Array(await proof.arrayBuffer());
@@ -298,16 +280,52 @@ Deno.serve(async (req) => {
     if (requestInsertError) {
       if (requestInsertError.code === "23505") {
         const { data: previous, error: previousError } = await admin.from("activity_submission_requests")
-          .select("participant_id,submission_id").eq("request_id", requestId).maybeSingle();
+          .select("participant_id,submission_id,created_at").eq("request_id", requestId).maybeSingle();
         if (!previousError && previous?.participant_id === participant.participant_id && previous.submission_id) {
           return json(200, { success: true, duplicate: true, submission_id: previous.submission_id,
             review_status: "pending", message: "Ova aktivnost je već zaprimljena. Ne moraš je slati ponovo." });
         }
-        return json(409, { error: "Ovaj zahtjev se već obrađuje. Sačekaj kratko i provjeri status aktivnosti." });
+        const staleBefore = Date.now() - 10 * 60 * 1000;
+        if (!previousError && previous?.participant_id === participant.participant_id &&
+            !previous.submission_id && new Date(previous.created_at).getTime() < staleBefore) {
+          await admin.from("activity_submission_requests").delete().eq("request_id", requestId)
+            .is("submission_id", null).lt("created_at", new Date(staleBefore).toISOString());
+          const { error: reclaimedError } = await admin.from("activity_submission_requests").insert({
+            request_id: requestId, participant_id: participant.participant_id
+          });
+          if (!reclaimedError) {
+            // Reclaimed a reservation left incomplete by an interrupted request.
+          } else {
+            return json(409, { error: "Ovaj zahtjev se već obrađuje. Sačekaj kratko i provjeri status aktivnosti." });
+          }
+        } else {
+          return json(409, { error: "Ovaj zahtjev se već obrađuje. Sačekaj kratko i provjeri status aktivnosti." });
+        }
+      } else {
+        console.error("Activity request reservation failed:", requestInsertError.message);
+        return json(503, { error: "Zahtjev trenutno nije moguće sigurno evidentirati. Pokušaj ponovo." });
       }
-      console.error("Activity request reservation failed:", requestInsertError.message);
-      return json(503, { error: "Zahtjev trenutno nije moguće sigurno evidentirati. Pokušaj ponovo." });
     }
+
+    const ip = getClientIp(req);
+    if (!ip) await admin.from("activity_submission_requests").delete().eq("request_id", requestId); return json(503, { error: "Sigurnosna provjera trenutno nije dostupna. Pokušaj kasnije." });
+    const [ipHash, participantHash] = await Promise.all([
+      keyedHash(serviceKey, "activity-ip:" + ip),
+      keyedHash(serviceKey, "activity-participant:" + participant.participant_id)
+    ]);
+    const { data: allowed, error: limitError } = await admin.rpc("consume_activity_submission_rate_limit", {
+      p_ip_hash: ipHash,
+      p_participant_hash: participantHash
+    });
+    if (limitError) {
+      console.error("Activity rate-limit check failed:", limitError.message);
+      await admin.from("activity_submission_requests").delete().eq("request_id", requestId); return json(503, { error: "Slanje aktivnosti trenutno nije moguće sigurno obraditi. Pokušaj kasnije." });
+    }
+    if (allowed !== true) {
+      await admin.from("activity_submission_requests").delete().eq("request_id", requestId); return json(429, { error: "Dosegnut je dozvoljeni broj slanja. Pokušaj ponovo kasnije." });
+    }
+
+
 
     let objectPath: string | null = null;
     if (submissionMethod === "evidence" && proof instanceof File && bytes) {
