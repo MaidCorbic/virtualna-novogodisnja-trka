@@ -337,3 +337,520 @@ html body #glavni-sadrzaj #provjera-statusa .participant-start-number-card .part
   #nagrade .finisher-start-number-media img{max-width:100%!important}
   #nagrade .finisher-start-number-value{font-size:clamp(30px,8vw,44px)}
 }
+
+
+/* PARTICIPANT DASHBOARD — focused premium redesign */
+html body #glavni-sadrzaj #provjera-statusa.participant-status-card {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  padding: clamp(22px, 3.5vw, 38px) !important;
+  border: 1px solid rgba(198, 170, 119, .36) !important;
+  border-radius: 26px !important;
+  background:
+    radial-gradient(ellipse at 94% 0%, rgba(91,166,207,.23), transparent 38%),
+    radial-gradient(ellipse at 0% 100%, rgba(216,181,119,.11), transparent 42%),
+    linear-gradient(145deg,#071a2b 0%,#102d45 54%,#0b2237 100%) !important;
+  box-shadow: 0 24px 58px rgba(4,18,32,.20), inset 0 1px 0 rgba(255,255,255,.10) !important;
+}
+html body #glavni-sadrzaj #provjera-statusa.participant-status-card::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: -1 !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  opacity: .22 !important;
+  background-image: radial-gradient(rgba(255,255,255,.65) .7px,transparent .7px) !important;
+  background-size: 21px 21px !important;
+  mask-image: linear-gradient(130deg,#000,transparent 60%) !important;
+}
+#provjera-statusa .registration-card-heading {
+  max-width: 760px !important;
+  margin: 0 auto 25px !important;
+  text-align: center !important;
+}
+#provjera-statusa .registration-card-heading .section-kicker {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 27px !important;
+  padding: 6px 12px !important;
+  border: 1px solid rgba(228,199,148,.34) !important;
+  border-radius: 999px !important;
+  background: rgba(225,195,140,.10) !important;
+  color: #efd6a6 !important;
+  font-size: 9px !important;
+  font-weight: 900 !important;
+  letter-spacing: .17em !important;
+}
+#provjera-statusa .registration-card-heading h2 {
+  margin: 13px 0 10px !important;
+  color: #fff !important;
+  font-family: "Sora","Inter",sans-serif !important;
+  font-size: clamp(27px,4vw,39px) !important;
+  font-weight: 900 !important;
+  letter-spacing: -.045em !important;
+  line-height: 1.12 !important;
+  text-wrap: balance !important;
+}
+#provjera-statusa .registration-card-heading > p {
+  max-width: 64ch !important;
+  margin: 0 auto !important;
+  color: #c2d2df !important;
+  font-size: 13px !important;
+  line-height: 1.75 !important;
+}
+#provjera-statusa .participant-status-form {
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  gap: 15px !important;
+  max-width: 860px !important;
+  margin: 0 auto !important;
+  padding: 19px !important;
+  border: 1px solid rgba(174,205,227,.19) !important;
+  border-radius: 19px !important;
+  background: rgba(2,15,27,.36) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.055) !important;
+}
+#provjera-statusa .participant-status-form .registration-field {
+  position: relative !important;
+  min-width: 0 !important;
+  gap: 8px !important;
+}
+#provjera-statusa .participant-status-form .registration-field > span {
+  color: #d8e4ed !important;
+  font-size: 9px !important;
+  font-weight: 900 !important;
+  letter-spacing: .13em !important;
+}
+#provjera-statusa .participant-status-form input:not([type="checkbox"]) {
+  min-height: 49px !important;
+  box-sizing: border-box !important;
+  padding: 12px 14px !important;
+  border: 1px solid rgba(154,190,214,.34) !important;
+  border-radius: 12px !important;
+  background: linear-gradient(180deg,#173750,#102b43) !important;
+  color: #f5f9fc !important;
+  font-size: 13px !important;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.13) !important;
+}
+#provjera-statusa .participant-status-form input:not([type="checkbox"])::placeholder {
+  color: #9db2c2 !important;
+  opacity: 1 !important;
+}
+#provjera-statusa .participant-status-form input:not([type="checkbox"]):focus {
+  border-color: #e8c98e !important;
+  box-shadow: 0 0 0 4px rgba(232,201,142,.13) !important;
+  outline: 0 !important;
+}
+#provjera-statusa .participant-status-form .registration-check {
+  grid-column: 1 / -1 !important;
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  border: 1px solid rgba(174,205,227,.13) !important;
+  border-radius: 11px !important;
+  background: rgba(255,255,255,.035) !important;
+  color: #cbd9e4 !important;
+  font-size: 11px !important;
+  line-height: 1.55 !important;
+}
+#provjera-statusa .participant-status-form .registration-submit {
+  grid-column: 1 / -1 !important;
+  min-height: 49px !important;
+  margin: 0 !important;
+  border: 1px solid rgba(255,230,186,.55) !important;
+  border-radius: 13px !important;
+  background: linear-gradient(105deg,#f0d49b,#d2a85f 58%,#e7c786) !important;
+  color: #142e45 !important;
+  font-size: 11px !important;
+  font-weight: 950 !important;
+  letter-spacing: .1em !important;
+  box-shadow: 0 9px 22px rgba(0,0,0,.19), inset 0 1px 0 rgba(255,255,255,.45) !important;
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease !important;
+}
+#provjera-statusa .participant-status-form .registration-submit:hover:not(:disabled) {
+  transform: translateY(-2px) !important;
+  filter: brightness(1.045) !important;
+  box-shadow: 0 13px 26px rgba(0,0,0,.23) !important;
+}
+#provjera-statusa .participant-status-form .registration-submit:disabled {
+  opacity: .68 !important;
+  cursor: wait !important;
+}
+#provjera-statusa .participant-live-hint {
+  display: block !important;
+  margin-top: 2px !important;
+  color: #a9bdcc !important;
+  font-size: 10px !important;
+  line-height: 1.45 !important;
+}
+#provjera-statusa .registration-field.is-valid .participant-live-hint { color: #9bd8bd !important; }
+#provjera-statusa .registration-field.is-invalid .participant-live-hint { color: #ffb6a9 !important; }
+#provjera-statusa .participant-token-toggle {
+  align-self: flex-start !important;
+  min-height: 30px !important;
+  margin: 2px 0 0 !important;
+  padding: 5px 10px !important;
+  border: 1px solid rgba(218,194,151,.34) !important;
+  border-radius: 9px !important;
+  background: rgba(255,255,255,.07) !important;
+  color: #efd6a6 !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+}
+#provjera-statusa #participant-status-message {
+  max-width: 860px !important;
+  margin: 13px auto 0 !important;
+  color: #b9cbd8 !important;
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+}
+#provjera-statusa #participant-status-result {
+  display: grid !important;
+  gap: 18px !important;
+  margin: 25px 0 0 !important;
+  padding: clamp(14px,2.5vw,23px) !important;
+  border: 1px solid rgba(208,185,143,.32) !important;
+  border-radius: 21px !important;
+  background: linear-gradient(145deg,rgba(3,17,30,.48),rgba(13,39,59,.58)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.065),0 12px 30px rgba(0,0,0,.13) !important;
+  animation: participant-result-in .35s ease both !important;
+}
+#provjera-statusa #participant-status-result[hidden] { display: none !important; }
+#provjera-statusa #participant-status-result > h3 {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  color: #fff !important;
+  font-size: clamp(17px,2.4vw,22px) !important;
+  font-weight: 900 !important;
+  letter-spacing: -.025em !important;
+}
+#provjera-statusa .participant-copy-code {
+  min-height: 31px !important;
+  padding: 6px 10px !important;
+  border: 1px solid rgba(229,203,158,.4) !important;
+  border-radius: 9px !important;
+  background: rgba(229,203,158,.10) !important;
+  color: #f0d6a5 !important;
+  font-size: 9px !important;
+  font-weight: 850 !important;
+}
+#provjera-statusa .participant-progress {
+  position: relative !important;
+  display: grid !important;
+  gap: 12px !important;
+  margin: 0 !important;
+  padding: 18px !important;
+  border: 1px solid rgba(222,196,151,.30) !important;
+  border-radius: 17px !important;
+  background:
+    radial-gradient(ellipse at 100% 0,rgba(223,190,129,.12),transparent 45%),
+    linear-gradient(135deg,rgba(18,53,77,.95),rgba(8,30,48,.95)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+#provjera-statusa .participant-progress-copy {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 7px 12px !important;
+}
+#provjera-statusa .participant-progress-copy strong {
+  color: #f4dfba !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+}
+#provjera-statusa .participant-progress-copy > span:not(.participant-progress-percent) {
+  color: #fff !important;
+  font-size: 16px !important;
+  font-weight: 900 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+#provjera-statusa .participant-progress-percent {
+  color: #b9cbd8 !important;
+  font-size: 10px !important;
+  font-weight: 850 !important;
+}
+#provjera-statusa .participant-progress-track {
+  position: relative !important;
+  height: 13px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255,255,255,.16) !important;
+  border-radius: 999px !important;
+  background: rgba(1,12,23,.78) !important;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.22) !important;
+}
+#provjera-statusa .participant-progress-track > span {
+  position: relative !important;
+  display: block !important;
+  height: 100% !important;
+  border-radius: inherit !important;
+  background: linear-gradient(90deg,#65b4df 0%,#8fc9d2 52%,#f0d294 100%) !important;
+  box-shadow: 0 0 17px rgba(224,194,137,.32) !important;
+  transition: width .85s cubic-bezier(.2,.75,.2,1) !important;
+}
+#provjera-statusa .participant-progress-track > span::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(100deg,transparent,rgba(255,255,255,.36),transparent) !important;
+  animation: participant-progress-shine 2.8s ease-in-out infinite !important;
+}
+#provjera-statusa .participant-progress-milestones {
+  display: grid !important;
+  grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+  gap: 5px !important;
+  margin-top: -4px !important;
+}
+#provjera-statusa .participant-progress-milestones span {
+  position: relative !important;
+  padding-top: 10px !important;
+  color: #93aabd !important;
+  font-size: 9px !important;
+  font-weight: 750 !important;
+  text-align: center !important;
+}
+#provjera-statusa .participant-progress-milestones span::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 50% !important;
+  width: 5px !important;
+  height: 5px !important;
+  border-radius: 50% !important;
+  background: #627f95 !important;
+  transform: translateX(-50%) !important;
+}
+#provjera-statusa .participant-progress-milestones span.is-reached { color: #f0d7a7 !important; }
+#provjera-statusa .participant-progress-milestones span.is-reached::before {
+  background: #efd39b !important;
+  box-shadow: 0 0 0 3px rgba(239,211,155,.13),0 0 10px rgba(239,211,155,.38) !important;
+}
+#provjera-statusa .participant-progress-next {
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  border-left: 2px solid #e4c58c !important;
+  border-radius: 0 9px 9px 0 !important;
+  background: rgba(226,197,143,.075) !important;
+  color: #c8d7e2 !important;
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+}
+#provjera-statusa .participant-progress-state {
+  justify-self: start !important;
+  padding: 6px 10px !important;
+  border: 1px solid rgba(229,203,158,.32) !important;
+  border-radius: 999px !important;
+  background: rgba(229,203,158,.09) !important;
+  color: #f1d8a8 !important;
+  font-size: 9px !important;
+  font-weight: 900 !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+}
+#provjera-statusa .participant-status-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  gap: 10px !important;
+}
+#provjera-statusa .participant-status-metric {
+  position: relative !important;
+  display: grid !important;
+  align-content: start !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  min-height: 88px !important;
+  padding: 14px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(177,207,228,.19) !important;
+  border-radius: 14px !important;
+  background: linear-gradient(145deg,rgba(21,55,79,.83),rgba(8,29,47,.85)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.055) !important;
+}
+#provjera-statusa .participant-status-metric::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 14px auto !important;
+  height: 2px !important;
+  border-radius: 0 0 4px 4px !important;
+  background: linear-gradient(90deg,transparent,rgba(226,198,147,.65),transparent) !important;
+}
+#provjera-statusa .participant-status-metric span {
+  color: #aebfcd !important;
+  font-size: 9px !important;
+  font-weight: 850 !important;
+  letter-spacing: .09em !important;
+  line-height: 1.45 !important;
+}
+#provjera-statusa .participant-status-metric strong {
+  color: #f3dba9 !important;
+  font-size: clamp(15px,2vw,20px) !important;
+  font-weight: 900 !important;
+  line-height: 1.25 !important;
+  overflow-wrap: anywhere !important;
+  font-variant-numeric: tabular-nums !important;
+}
+#provjera-statusa .participant-badges,
+#provjera-statusa .participant-activity-history,
+#provjera-statusa .participant-profile-editor {
+  display: grid !important;
+  gap: 13px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 18px !important;
+  border: 1px solid rgba(177,207,228,.18) !important;
+  border-radius: 17px !important;
+  background: rgba(3,17,30,.34) !important;
+}
+#provjera-statusa #participant-status-result h4 {
+  margin: 0 !important;
+  color: #f0d8ac !important;
+  font-size: 15px !important;
+  font-weight: 900 !important;
+  letter-spacing: -.015em !important;
+}
+#provjera-statusa .participant-badges > p {
+  margin: -5px 0 0 !important;
+  color: #b8cad8 !important;
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+}
+#provjera-statusa .participant-badge-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  gap: 9px !important;
+}
+#provjera-statusa .participant-badge {
+  display: grid !important;
+  align-content: start !important;
+  justify-items: start !important;
+  gap: 7px !important;
+  min-width: 0 !important;
+  padding: 13px !important;
+  border: 1px solid rgba(177,207,228,.19) !important;
+  border-radius: 13px !important;
+  background: rgba(255,255,255,.045) !important;
+}
+#provjera-statusa .participant-badge.is-earned {
+  border-color: rgba(227,195,137,.43) !important;
+  background: linear-gradient(145deg,rgba(223,192,136,.13),rgba(255,255,255,.035)) !important;
+}
+#provjera-statusa .participant-badge-icon {
+  display: grid !important;
+  place-items: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  border: 1px solid rgba(224,196,145,.3) !important;
+  border-radius: 11px !important;
+  background: rgba(224,196,145,.10) !important;
+  color: #f0d8a9 !important;
+  font-size: 17px !important;
+}
+#provjera-statusa .participant-badge strong { color: #f4f7fa !important; font-size: 11px !important; }
+#provjera-statusa .participant-badge small { color: #aebfcd !important; font-size: 10px !important; line-height: 1.5 !important; }
+#provjera-statusa .participant-badge em { color: #e9c98e !important; font-size: 9px !important; font-style: normal !important; font-weight: 850 !important; }
+#provjera-statusa .participant-activity-summary {
+  display: grid !important;
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  gap: 8px !important;
+}
+#provjera-statusa .participant-activity-summary__item {
+  display: grid !important;
+  gap: 4px !important;
+  padding: 10px !important;
+  border: 1px solid rgba(177,207,228,.16) !important;
+  border-radius: 11px !important;
+  background: rgba(255,255,255,.045) !important;
+}
+#provjera-statusa .participant-activity-summary__item strong {
+  color: #fff !important;
+  font-size: 18px !important;
+  font-weight: 900 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+#provjera-statusa .participant-activity-summary__item span { color: #b7c8d5 !important; font-size: 9px !important; font-weight: 800 !important; }
+#provjera-statusa .participant-activity-summary__item.is-approved strong { color: #9bd9b9 !important; }
+#provjera-statusa .participant-activity-summary__item.is-pending strong { color: #f0d49b !important; }
+#provjera-statusa .participant-activity-summary__item.is-rejected strong { color: #ffb2a5 !important; }
+#provjera-statusa .participant-activity-tools {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) 150px 150px !important;
+  gap: 8px !important;
+}
+#provjera-statusa .participant-activity-tools input,
+#provjera-statusa .participant-activity-tools select {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 40px !important;
+  box-sizing: border-box !important;
+  padding: 8px 10px !important;
+  border: 1px solid rgba(169,199,219,.27) !important;
+  border-radius: 10px !important;
+  background: #102d44 !important;
+  color: #edf4f8 !important;
+  font-size: 10px !important;
+}
+#provjera-statusa .participant-activity-filter-count {
+  margin: -5px 0 0 !important;
+  color: #aebfcd !important;
+  font-size: 10px !important;
+}
+#provjera-statusa .participant-activity-item {
+  padding: 13px !important;
+  border: 1px solid rgba(177,207,228,.16) !important;
+  border-radius: 12px !important;
+  background: rgba(255,255,255,.04) !important;
+}
+#provjera-statusa .participant-activity-item[hidden] { display: none !important; }
+#provjera-statusa .participant-activity-top { display: flex !important; flex-wrap: wrap !important; justify-content: space-between !important; align-items: center !important; gap: 8px !important; }
+#provjera-statusa .participant-activity-top > strong { color: #f3f7fa !important; font-size: 12px !important; }
+#provjera-statusa .participant-activity-item > p { color: #b8cad7 !important; font-size: 10px !important; line-height: 1.55 !important; }
+#provjera-statusa .participant-activity-status {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 24px !important;
+  padding: 4px 8px !important;
+  border: 1px solid rgba(190,210,225,.2) !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.06) !important;
+  color: #dbe7ef !important;
+  font-size: 9px !important;
+  font-weight: 850 !important;
+}
+#provjera-statusa .participant-activity-status.is-approved { color: #9bd9b9 !important; border-color: rgba(130,207,169,.32) !important; background: rgba(93,174,131,.10) !important; }
+#provjera-statusa .participant-activity-status.is-pending { color: #f0d49b !important; border-color: rgba(232,199,139,.32) !important; background: rgba(212,169,94,.10) !important; }
+#provjera-statusa .participant-activity-status.is-rejected { color: #ffb2a5 !important; border-color: rgba(255,150,135,.30) !important; background: rgba(201,86,74,.10) !important; }
+@keyframes participant-result-in { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes participant-progress-shine { 0%,55% { transform: translateX(-110%); } 100% { transform: translateX(110%); } }
+@media(max-width:760px) {
+  html body #glavni-sadrzaj #provjera-statusa.participant-status-card { padding: 18px 13px !important; border-radius: 20px !important; }
+  #provjera-statusa .registration-card-heading { margin-bottom: 18px !important; }
+  #provjera-statusa .participant-status-form { grid-template-columns: minmax(0,1fr) !important; gap: 12px !important; padding: 13px !important; }
+  #provjera-statusa .participant-status-form .registration-check,
+  #provjera-statusa .participant-status-form .registration-submit { grid-column: 1 !important; }
+  #provjera-statusa #participant-status-result { gap: 12px !important; padding: 12px !important; }
+  #provjera-statusa .participant-progress { padding: 14px !important; }
+  #provjera-statusa .participant-status-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 8px !important; }
+  #provjera-statusa .participant-status-metric { min-height: 76px !important; padding: 11px !important; }
+  #provjera-statusa .participant-badge-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  #provjera-statusa .participant-activity-tools { grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important; }
+  #provjera-statusa .participant-activity-tools input { grid-column: 1 / -1 !important; }
+  #provjera-statusa .participant-badges,
+  #provjera-statusa .participant-activity-history,
+  #provjera-statusa .participant-profile-editor { padding: 13px !important; }
+}
+@media(max-width:390px) {
+  #provjera-statusa .participant-status-grid { grid-template-columns: minmax(0,1fr) !important; }
+  #provjera-statusa .participant-badge-grid { grid-template-columns: minmax(0,1fr) !important; }
+  #provjera-statusa .participant-activity-tools { grid-template-columns: minmax(0,1fr) !important; }
+  #provjera-statusa .participant-activity-tools input { grid-column: 1 !important; }
+  #provjera-statusa .participant-progress-copy { align-items: flex-start !important; flex-direction: column !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #provjera-statusa #participant-status-result,
+  #provjera-statusa .participant-progress-track > span,
+  #provjera-statusa .participant-progress-track > span::after { animation: none !important; transition: none !important; }
+}
