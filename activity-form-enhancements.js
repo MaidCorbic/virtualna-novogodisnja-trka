@@ -86,9 +86,6 @@
     form.dataset.wizardStep = String(activeStep + 1);
     panels.forEach((panel, index) => {
       panel.hidden = index !== activeStep;
-      panel.querySelectorAll("input,select,textarea,button").forEach((control) => {
-        control.disabled = index > activeStep;
-      });
     });
     back.hidden = activeStep === 0;
     next.hidden = activeStep === 2;
@@ -128,10 +125,6 @@
   const showStep = (index) => {
     activeStep = Math.max(0, Math.min(2, index));
     updateWizardState();
-    if (activeStep === 2) {
-      // Re-enable previous, already validated fields so the final native form validation and FormData include them.
-      panels.forEach((panel) => panel.querySelectorAll("input,select,textarea").forEach((control) => { control.disabled = false; }));
-    }
     const heading = panels[activeStep].querySelector("h3");
     heading?.setAttribute("tabindex", "-1");
     heading?.focus({ preventScroll: true });
