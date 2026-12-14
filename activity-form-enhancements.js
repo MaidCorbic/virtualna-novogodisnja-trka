@@ -26,36 +26,14 @@
   const declarationLabel = field("activity_declaration")?.closest("label.registration-check");
   if (!fieldset || !submitButton || !codeLabel || !tokenLabel || !activityFields || !methodLabel || !proofField || !photoLabel || !noteLabel || !declarationLabel) return;
 
-  // Make participant credentials easier to enter without exposing the token by default.
+  // Normalize the public participant code while keeping the private token unchanged.
   const codeInput = field("participant_code");
-  const tokenInput = field("access_token");
   if (codeInput) {
     codeInput.autocapitalize = "characters";
     codeInput.spellcheck = false;
     codeInput.addEventListener("blur", () => {
       codeInput.value = codeInput.value.toUpperCase().replace(/\\s+/g, "");
     });
-  }
-  if (tokenInput && tokenLabel) {
-    const tokenWrap = document.createElement("div");
-    tokenWrap.className = "activity-token-control";
-    tokenInput.parentNode.insertBefore(tokenWrap, tokenInput);
-    tokenWrap.append(tokenInput);
-    const revealToken = document.createElement("button");
-    revealToken.type = "button";
-    revealToken.className = "activity-token-toggle";
-    revealToken.textContent = "Prikaži";
-    revealToken.setAttribute("aria-label", "Prikaži pristupni token");
-    revealToken.setAttribute("aria-pressed", "false");
-    revealToken.addEventListener("click", () => {
-      const visible = tokenInput.type === "password";
-      tokenInput.type = visible ? "text" : "password";
-      revealToken.textContent = visible ? "Sakrij" : "Prikaži";
-      revealToken.setAttribute("aria-label", visible ? "Sakrij pristupni token" : "Prikaži pristupni token");
-      revealToken.setAttribute("aria-pressed", String(visible));
-      tokenInput.focus();
-    });
-    tokenWrap.append(revealToken);
   }
   const noteCounter = document.createElement("span");
   noteCounter.className = "activity-note-counter";
