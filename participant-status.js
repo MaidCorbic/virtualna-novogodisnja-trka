@@ -346,4 +346,16 @@ if (form) {
       button.disabled = false;
     }
   });
+  document.addEventListener("activity-submission-success", (event) => {
+    const detail = event.detail || {};
+    if (!detail.refreshStatus || !detail.participantCode || !detail.accessToken) return;
+    const codeField = form.elements.namedItem("participant_code");
+    const tokenField = form.elements.namedItem("access_token");
+    if (!codeField || !tokenField) return;
+    codeField.value = String(detail.participantCode);
+    tokenField.value = String(detail.accessToken);
+    if (remember) remember.checked = false;
+    form.requestSubmit();
+  });
+
 }
