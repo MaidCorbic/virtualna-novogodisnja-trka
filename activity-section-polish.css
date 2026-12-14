@@ -1178,3 +1178,66 @@ html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review[data-sta
 .activity-submit-status-pill{display:inline-flex;align-items:center;gap:7px;width:max-content;max-width:100%;margin-top:12px;padding:7px 11px;border:1px solid rgba(183,145,76,.28);border-radius:999px;background:#f7edd9;color:#795b2d;font:900 10px/1.25 Inter,system-ui,sans-serif}
 .activity-submit-status-pill::before{content:"";width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#bd8b3f;box-shadow:0 0 0 3px rgba(189,139,63,.13)}
 .activity-submit-result .activity-submit-status-link{display:flex;width:max-content;max-width:100%}
+
+
+/* Activity form finishing touches: credential reveal, note counter and clearer focus states. */
+#dostava-aktivnosti .activity-token-control{
+  display:flex!important;
+  align-items:stretch!important;
+  gap:8px!important;
+  min-width:0!important;
+}
+#dostava-aktivnosti .activity-token-control input{
+  flex:1 1 auto!important;
+  width:100%!important;
+  min-width:0!important;
+}
+#dostava-aktivnosti .activity-token-toggle{
+  flex:0 0 auto!important;
+  min-width:78px!important;
+  min-height:46px!important;
+  padding:9px 12px!important;
+  border:1px solid #cbd9e2!important;
+  border-radius:10px!important;
+  background:#edf3f6!important;
+  color:#24485d!important;
+  font:800 11px/1.2 Inter,system-ui,sans-serif!important;
+  cursor:pointer!important;
+}
+#dostava-aktivnosti .activity-token-toggle:hover{
+  border-color:#4d987f!important;
+  background:#e4f1ed!important;
+}
+#dostava-aktivnosti .activity-token-toggle:focus-visible{
+  outline:3px solid rgba(54,128,111,.24)!important;
+  outline-offset:2px!important;
+}
+#dostava-aktivnosti .activity-note-counter{
+  display:block!important;
+  margin:6px 2px 0!important;
+  color:#718493!important;
+  font:700 10px/1.4 Inter,system-ui,sans-serif!important;
+  text-align:right!important;
+  font-variant-numeric:tabular-nums!important;
+}
+#dostava-aktivnosti .activity-note-counter[data-near-limit="true"]{
+  color:#936a2e!important;
+}
+#dostava-aktivnosti .registration-field:focus-within{
+  border-color:rgba(57,133,113,.55)!important;
+  box-shadow:0 0 0 3px rgba(57,133,113,.08)!important;
+}
+html[data-theme="dark"] #dostava-aktivnosti .activity-token-toggle,
+html[data-palette="dark"] #dostava-aktivnosti .activity-token-toggle{
+  border-color:rgba(165,192,211,.3)!important;
+  background:#203c51!important;
+  color:#edf5fa!important;
+}
+html[data-theme="dark"] #dostava-aktivnosti .activity-note-counter,
+html[data-palette="dark"] #dostava-aktivnosti .activity-note-counter{
+  color:#a9bdcc!important;
+}
+@media(max-width:380px){
+  #dostava-aktivnosti .activity-token-control{gap:6px!important}
+  #dostava-aktivnosti .activity-token-toggle{min-width:66px!important;padding-inline:8px!important}
+}
