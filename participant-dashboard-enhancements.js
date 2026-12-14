@@ -1,5 +1,3 @@
-import { raceSupabase } from "./supabase-client.js";
-
 (() => {
   const form = document.querySelector("#participant-status-form");
   if (!form) return;
@@ -164,10 +162,7 @@ import { raceSupabase } from "./supabase-client.js";
           row.hidden = !(matchesText && matchesStatus);
           return !row.hidden;
         });
-        const sorted = [...rows].sort((a, b) => {
-          const comparison = a.dataset.activityDate.localeCompare(b.dataset.activityDate);
-          return sort.value === "oldest" ? comparison : -comparison;
-        });
+        const sorted = sort.value === "oldest" ? [...rows].reverse() : rows;
         sorted.forEach((row) => historyList.append(row));
         countLine.textContent = "Prikazano " + visible.length + " od " + rows.length + " aktivnosti.";
       };
