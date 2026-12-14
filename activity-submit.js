@@ -154,17 +154,6 @@ if (form) {
     const file = proofInput?.files?.[0];
     if (!file) {
       resetEvidenceReview();
-      document.dispatchEvent(new CustomEvent("activity-submission-success", {
-        detail: { participantCode, accessToken }
-      }));
-      try {
-        await import("./participant-status.js?v=20261214-03");
-        document.dispatchEvent(new CustomEvent("activity-submission-success", {
-          detail: { participantCode, accessToken, refreshStatus: true }
-        }));
-      } catch (statusError) {
-        console.warn("Participant progress could not be refreshed automatically.", statusError);
-      }
       return;
     }
 
@@ -413,6 +402,17 @@ if (form) {
       form.elements.namedItem("access_token").value = accessToken;
       syncSubmissionMethod();
       resetEvidenceReview();
+      document.dispatchEvent(new CustomEvent("activity-submission-success", {
+        detail: { participantCode, accessToken }
+      }));
+      try {
+        await import("./participant-status.js?v=20261214-03");
+        document.dispatchEvent(new CustomEvent("activity-submission-success", {
+          detail: { participantCode, accessToken, refreshStatus: true }
+        }));
+      } catch (statusError) {
+        console.warn("Participant progress could not be refreshed automatically.", statusError);
+      }
     } catch (error) {
       message.classList.add("activity-submit-error");
       message.textContent = error?.context?.error || error?.message || t("Slanje nije uspjelo. Pokušaj ponovo.");
