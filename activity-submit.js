@@ -413,11 +413,15 @@ if (form) {
       if (error) throw error;
       if (!response?.success) throw new Error(response?.error || t("Aktivnost nije poslata."));
       result.textContent = response.message || t("Aktivnost je zaprimljena i čeka pregled. Kilometri se računaju tek nakon odobrenja.");
+      result.dataset.reviewStatus = String(response.review_status || "pending");
+      const statusBadge = document.createElement("span");
+      statusBadge.className = "activity-submit-status-pill";
+      statusBadge.textContent = t("Na čekanju · pregled organizatora");
       const statusLink = document.createElement("a");
       statusLink.className = "activity-submit-status-link";
       statusLink.href = "#provjera-statusa";
       statusLink.textContent = t("Otvori moj trkački napredak");
-      result.append(statusLink);
+      result.append(statusBadge, statusLink);
       result.hidden = false;
       message.textContent = t("Uspješno poslano.");
       const participantCode = String(data.get("participant_code") || "");
