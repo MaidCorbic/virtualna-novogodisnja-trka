@@ -854,3 +854,21 @@ html body #glavni-sadrzaj #provjera-statusa.participant-status-card::before {
   #provjera-statusa .participant-progress-track > span,
   #provjera-statusa .participant-progress-track > span::after { animation: none !important; transition: none !important; }
 }
+
+/* Participant session-end action: clearly destructive-to-session, never to participant records. */
+#provjera-statusa .participant-session-end {
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-height:48px!important;margin:18px 0 0!important;padding:12px 18px!important;
+ border:1px solid #b42332!important;border-radius:13px!important;
+ background:linear-gradient(135deg,#d93645 0%,#b91f32 58%,#991b2b 100%)!important;
+ color:#fff!important;font:900 11px/1.2 Inter,system-ui,sans-serif!important;
+ letter-spacing:.09em!important;text-transform:uppercase!important;
+ box-shadow:0 8px 19px rgba(170,28,48,.20),inset 0 1px 0 rgba(255,255,255,.22)!important;
+ cursor:pointer!important;touch-action:manipulation!important;
+ transition:transform .16s ease,filter .16s ease,box-shadow .16s ease!important;
+}
+#provjera-statusa .participant-session-end:hover{filter:brightness(1.06)!important;transform:translateY(-1px)!important;box-shadow:0 11px 23px rgba(170,28,48,.26)!important}
+#provjera-statusa .participant-session-end:active{transform:translateY(1px)!important}
+#provjera-statusa .participant-session-end:focus-visible{outline:3px solid #f4a3ad!important;outline-offset:3px!important}
+@media(max-width:760px){#provjera-statusa .participant-session-end{min-height:52px!important;margin-top:15px!important;border-radius:12px!important;font-size:12px!important}}
+@media(prefers-reduced-motion:reduce){#provjera-statusa .participant-session-end{transition:none!important}}
