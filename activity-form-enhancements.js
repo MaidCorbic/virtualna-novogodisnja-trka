@@ -23,7 +23,7 @@
   const methodLabel = findLabel(methodSelect);
   const photoLabel = document.querySelector("#activity-participant-photo-field");
   const noteLabel = findLabel(noteInput);
-  const declarationLabel = findLabel(field("activity_declaration"));
+  const declarationLabel = field("activity_declaration")?.closest("label.registration-check");
   if (!fieldset || !submitButton || !codeLabel || !tokenLabel || !activityFields || !methodLabel || !proofField || !photoLabel || !noteLabel || !declarationLabel) return;
 
   const wizard = document.createElement("div");
