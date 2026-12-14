@@ -65,10 +65,31 @@ const escapeXml = (value) => String(value).replace(/[<>&'"]/g, (char) => ({
   "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;"
 }[char]));
 
+function normalizeCertificateName(value) {
+  return String(value || "")
+    .trim()
+    .replace(/\\s+/g, " ")
+    .split(" ")
+    .filter(Boolean)
+    .map((part) => part.length > 1
+      ? part.charAt(0).toLocaleUpperCase("bs-BA") + part.slice(1)
+      : part.toLocaleUpperCase("bs-BA"))
+    .join(" ");
+}
+
+function fitCertificateName(name) {
+  const longest = Math.max(...name.split(" ").map((part) => part.length), 1);
+  if (name.length > 30 || longest > 16) return 44;
+  if (name.length > 24) return 50;
+  if (name.length > 18) return 56;
+  return 62;
+}
+
 function buildCertificateSvg() {
-  const name = escapeXml(medalData.name);
+  const name = escapeXml(normalizeCertificateName(medalData.name));
+  const fontSize = fitCertificateName(normalizeCertificateName(medalData.name));
   const artworkUrl = new URL("./assets/diploma.png?v=20261210-03", location.href).href;
-  return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1536" height="1024" viewBox="0 0 1536 1024"><image href="' + escapeXml(artworkUrl) + '" xlink:href="' + escapeXml(artworkUrl) + '" width="1536" height="1024" preserveAspectRatio="xMidYMid meet"/><rect x="390" y="650" width="760" height="112" rx="14" fill="#fff" fill-opacity=".93"/><text x="770" y="728" fill="#102b55" font-family="Georgia,serif" font-size="62" font-weight="bold" text-anchor="middle">' + name + '</text></svg>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1536" height="1024" viewBox="0 0 1536 1024"><image href="' + escapeXml(artworkUrl) + '" xlink:href="' + escapeXml(artworkUrl) + '" width="1536" height="1024" preserveAspectRatio="xMidYMid meet"/><rect x="340" y="650" width="860" height="112" rx="14" fill="#fff" fill-opacity=".93"/><text x="770" y="728" fill="#102b55" font-family="Georgia,serif" font-size="' + fontSize + '" font-weight="bold" text-anchor="middle" textLength="800" lengthAdjust="spacingAndGlyphs">' + name + '</text></svg>';
 }
 function buildMedalSvg() {
   const name = escapeXml(medalData.name);
