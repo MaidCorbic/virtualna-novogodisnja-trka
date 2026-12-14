@@ -1,6 +1,26 @@
 (() => {
   "use strict";
   const translations = {
+    "Nemam kod ni token":["I don’t have a code or token","Ich habe keinen Code und kein Token"],
+    "Unesi e-mail adresu koju si koristio/la prilikom registracije. Poslat ćemo ti jednokratni kod za potvrdu.":["Enter the email address you used to register. We’ll send you a one-time verification code.","Gib die E-Mail-Adresse ein, die du bei der Registrierung verwendet hast. Wir senden dir einen einmaligen Bestätigungscode."],
+    "E-MAIL ADRESA ZA REGISTRACIJU *":["REGISTRATION EMAIL ADDRESS *","E-MAIL-ADRESSE DER REGISTRIERUNG *"],
+    "POŠALJI KOD NA E-MAIL":["SEND CODE BY EMAIL","CODE PER E-MAIL SENDEN"],
+    "ŠESTOCIFRENI KOD IZ E-MAILA *":["SIX-DIGIT EMAIL CODE *","SECHSSTELLIGER E-MAIL-CODE *"],
+    "POTVRDI E-MAIL":["VERIFY EMAIL","E-MAIL BESTÄTIGEN"],
+    "Kod važi 10 minuta i može se iskoristiti samo jednom.":["The code is valid for 10 minutes and can only be used once.","Der Code ist 10 Minuten gültig und kann nur einmal verwendet werden."],
+    "Već imam učesnički kod i pristupni token":["I already have my participant code and access token","Ich habe bereits meinen Teilnahmecode und Zugangstoken"],
+    "Potvrdi e-mail adresu ili otvori opciju za kod i token.":["Verify your email address or open the code and token option.","Bestätige deine E-Mail-Adresse oder öffne die Option für Code und Token."],
+    "Koristiš postojeći kod i token. E-mail potvrda nije potrebna.":["You are using your existing code and token. Email verification is not required.","Du verwendest deinen bestehenden Code und Token. Eine E-Mail-Bestätigung ist nicht erforderlich."],
+    "Unesi registrovani e-mail i zatraži jednokratni kod.":["Enter your registered email and request a one-time code.","Gib deine registrierte E-Mail-Adresse ein und fordere einen einmaligen Code an."],
+    "Šaljemo kod na registrovanu e-mail adresu…":["Sending a code to the registered email address…","Wir senden einen Code an die registrierte E-Mail-Adresse…"],
+    "Provjeravamo kod…":["Verifying the code…","Code wird überprüft…"],
+    "Unesi šestocifreni kod iz e-maila.":["Enter the six-digit code from the email.","Gib den sechsstelligen Code aus der E-Mail ein."],
+    "E-mail je potvrđen. Sada možeš nastaviti s prijavom aktivnosti.":["Email verified. You can now continue with your activity submission.","E-Mail bestätigt. Du kannst jetzt mit deiner Aktivitätsmeldung fortfahren."],
+    "Kod trenutno nije moguće poslati.":["The code cannot be sent right now.","Der Code kann derzeit nicht gesendet werden."],
+    "Kod nije moguće potvrditi.":["The code could not be verified.","Der Code konnte nicht bestätigt werden."],
+    "Ako postoji odobrena prijava s ovom e-mail adresom, poslat ćemo jednokratni kod. Provjeri i neželjenu poštu.":["If an approved registration exists for this email address, we’ll send a one-time code. Check your spam folder too.","Wenn eine genehmigte Anmeldung mit dieser E-Mail-Adresse existiert, senden wir einen einmaligen Code. Prüfe auch den Spam-Ordner."],
+    "Ako postoji odobrena prijava s ovom adresom, kod je poslan. Provjeri i neželjenu poštu.":["If an approved registration exists for this address, the code has been sent. Check your spam folder too.","Wenn eine genehmigte Anmeldung mit dieser Adresse existiert, wurde der Code gesendet. Prüfe auch den Spam-Ordner."],
+
     "Poredak":["Leaderboard","Rangliste"],
     "Pristupačnost":["Accessibility","Barrierefreiheit"],
     "Podešavanja prikaza":["Display settings","Anzeigeeinstellungen"],
