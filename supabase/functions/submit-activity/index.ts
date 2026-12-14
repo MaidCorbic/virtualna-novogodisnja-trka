@@ -287,7 +287,7 @@ Deno.serve(async (req) => {
         const { data: previous, error: previousError } = await admin.from("activity_submission_requests")
           .select("participant_id,submission_id,created_at").eq("request_id", requestId).maybeSingle();
         const { data: requestSubmission, error: requestSubmissionError } = await admin.from("activity_submissions")
-          .select("id")
+          .select("id,review_status")
           .eq("participant_id", participant.participant_id)
           .eq("submission_request_id", requestId)
           .maybeSingle();
@@ -298,11 +298,13 @@ Deno.serve(async (req) => {
         if (requestSubmission?.id) {
           await admin.from("activity_submission_requests").update({ submission_id: requestSubmission.id }).eq("request_id", requestId);
           return json(200, { success: true, duplicate: true, submission_id: requestSubmission.id,
-            review_status: "pending", message: "Ova aktivnost je već zaprimljena. Ne moraš je slati ponovo." });
+            review_status: requestSubmission.review_status || "pending", message: "Ova aktivnost je već zaprimljena. Ne moraš je slati ponovo." });
         }
         if (!previousError && previous?.participant_id === participant.participant_id && previous.submission_id) {
+          const { data: previousSubmission } = await admin.from("activity_submissions")
+            .select("review_status").eq("id", previous.submission_id).maybeSingle();
           return json(200, { success: true, duplicate: true, submission_id: previous.submission_id,
-            review_status: "pending", message: "Ova aktivnost je već zaprimljena. Ne moraš je slati ponovo." });
+            review_status: previousSubmission?.review_status || "pending", message: "Ova aktivnost je već zaprimljena. Ne moraš je slati ponovo." });
         }
         const staleBefore = Date.now() - 10 * 60 * 1000;
         if (!previousError && previous?.participant_id === participant.participant_id &&
@@ -351,7 +353,7 @@ Deno.serve(async (req) => {
     }
 
     const { data: recoveredSubmission, error: recoveredSubmissionError } = await admin.from("activity_submissions")
-      .select("id")
+      .select("id,review_status")
       .eq("participant_id", participant.participant_id)
       .eq("submission_request_id", requestId)
       .maybeSingle();
@@ -363,7 +365,7 @@ Deno.serve(async (req) => {
     if (recoveredSubmission?.id) {
       await admin.from("activity_submission_requests").update({ submission_id: recoveredSubmission.id }).eq("request_id", requestId);
       return json(200, { success: true, duplicate: true, submission_id: recoveredSubmission.id,
-        review_status: "pending", message: "Ova aktivnost je već zaprimljena. Ne moraš je slati ponovo." });
+        review_status: recoveredSubmission.review_status || "pending", message: "Ova aktivnost je već zaprimljena. Ne moraš je slati ponovo." });
     }
 
     if (proofSha256) {
