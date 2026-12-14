@@ -1398,19 +1398,37 @@
     <section class="tuzla-anthem-section" id="tuzla-anthem" aria-labelledby="tuzla-anthem-title">
       <div class="tuzla-anthem-card">
         <header class="tuzla-anthem__heading">
-          <span class="tuzla-video-kicker">HIMNA VIRTUALNE TRKE</span>
-          <h2 id="tuzla-anthem-title">Trčimo zajedno. Slavimo Tuzlu.</h2>
-          <p>Zvuk naše trke, energija našeg grada. Poslušaj himnu Virtualne novogodišnje trke.</p>
+          <span class="tuzla-video-kicker">MUZIKA VIRTUALNE TRKE</span>
+          <h2 id="tuzla-anthem-title">Pusti ritam. Nastavi svoj izazov.</h2>
+          <p>Tri odabrana YouTube videa na jednom mjestu. Lista se može pregledati i birati bez napuštanja stranice.</p>
         </header>
-        <div class="tuzla-anthem__player-wrap" id="tuzla-anthem-player-wrap">
-          <button class="tuzla-anthem__load" id="tuzla-anthem-load" type="button" aria-label="Pokreni himnu u ovom prozoru">
-            <span class="tuzla-anthem__play" aria-hidden="true">
-              <svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.5c0-.8.9-1.3 1.6-.8l9.1 6.3a1.2 1.2 0 0 1 0 2l-9.1 6.3c-.7.5-1.6 0-1.6-.8z"/></svg>
-            </span>
-            <span class="tuzla-anthem__load-label">Pokreni himnu u ovom prozoru</span>
-            <small>Reprodukcija se otvara ovdje, bez preusmjeravanja.</small>
+        <div class="tuzla-anthem__player-wrap" id="tuzla-anthem-player-wrap" aria-label="YouTube muzički player">
+          <div class="tuzla-anthem__loading" id="tuzla-anthem-loading">Player će se učitati kada dođeš do ove sekcije.</div>
+        </div>
+        <div class="tuzla-playlist-status" id="tuzla-playlist-status" role="status" aria-live="polite">Pripremamo playlistu…</div>
+        <div class="tuzla-playlist-actions">
+          <button type="button" id="tuzla-playlist-start" class="tuzla-playlist-start" hidden>Pokreni zvuk</button>
+          <div class="tuzla-playlist-nav" aria-label="Kontrole liste">
+            <button type="button" id="tuzla-playlist-prev" aria-label="Prethodni video">← Prethodni</button>
+            <span id="tuzla-playlist-counter" aria-live="polite">1 / 3</span>
+            <button type="button" id="tuzla-playlist-next" aria-label="Sljedeći video">Sljedeći →</button>
+          </div>
+        </div>
+        <div class="tuzla-playlist-tracklist" id="tuzla-playlist-tracklist" aria-label="Odaberi video">
+          <button type="button" class="tuzla-playlist-track is-active" data-track-index="0" aria-pressed="true">
+            <img src="https://i.ytimg.com/vi/TmOvRDA3Fkc/hqdefault.jpg" alt="" loading="lazy">
+            <span><small>VIDEO 01</small><strong>Prvi video</strong></span>
+          </button>
+          <button type="button" class="tuzla-playlist-track" data-track-index="1" aria-pressed="false">
+            <img src="https://i.ytimg.com/vi/ptSVqT6weEM/hqdefault.jpg" alt="" loading="lazy">
+            <span><small>VIDEO 02</small><strong>Drugi video</strong></span>
+          </button>
+          <button type="button" class="tuzla-playlist-track" data-track-index="2" aria-pressed="false">
+            <img src="https://i.ytimg.com/vi/-WtxylOpv3U/hqdefault.jpg" alt="" loading="lazy">
+            <span><small>VIDEO 03</small><strong>Treći video</strong></span>
           </button>
         </div>
+        <p class="tuzla-playlist-note">Na mobitelu prevuci listu lijevo ili desno. Ako uređaj blokira automatski zvuk, jednom dodirni „Pokreni zvuk“.</p>
       </div>
     </section>
 
@@ -2100,7 +2118,7 @@
   <script src="./baric-notice.js?v=20261214-02" defer></script>
   <script src="./new-year-countdown.js?v=20261209-04" defer></script>
   <script src="./tuzla-video.js?v=20261208-02" defer></script>
-  <script src="./tuzla-anthem.js?v=20261209-02" defer></script>
+  <script src="./tuzla-anthem.js?v=20261214-03" defer></script>
   <script src="./race-music.js?v=20261214-02" defer></script>
 <script type="module">
     // Feedback dialog is non-critical; load it when the browser is idle.
