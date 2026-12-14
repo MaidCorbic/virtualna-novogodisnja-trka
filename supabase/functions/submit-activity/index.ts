@@ -155,7 +155,17 @@ Deno.serve(async (req) => {
       return json(400, { error: "Dodaj dokaz u dozvoljenom formatu, veličine do 10 MB." });
     }
     const allowedFileTypes = ["image/jpeg","image/png","image/webp","application/pdf"];
-    if (submissionMethod === "evidence" && !allowedFileTypes.includes((proof as File).type)) return json(400, { error: "Dozvoljeni su JPG, PNG, WEBP ili PDF fajlovi." });
+    const mimeByExtension: Record<string, string> = {
+      jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", pdf: "application/pdf"
+    };
+    const proofMimeType = proof instanceof File
+      ? (allowedFileTypes.includes(proof.type)
+        ? proof.type
+        : mimeByExtension[proof.name.split(".").pop()?.toLowerCase() || ""] || "")
+      : "";
+    if (submissionMethod === "evidence" && !allowedFileTypes.includes(proofMimeType)) {
+      return json(400, { error: "Dozvoljeni su JPG, PNG, WEBP ili PDF fajlovi." });
+    }
     if (participantPhoto instanceof File && participantPhoto.size > 0) {
       if (participantPhoto.size > 5 * 1024 * 1024) return json(400, { error: "Fotografija može biti velika najviše 5 MB." });
       if (!["image/jpeg", "image/png", "image/webp"].includes(participantPhoto.type)) return json(400, { error: "Fotografija mora biti JPG, PNG ili WEBP." });
@@ -264,7 +274,7 @@ Deno.serve(async (req) => {
     let proofSha256: string | null = null;
     if (submissionMethod === "evidence" && proof instanceof File) {
       bytes = new Uint8Array(await proof.arrayBuffer());
-      if (!validFileSignature(bytes, proof.type)) return json(400, { error: "Sadržaj fajla ne odgovara odabranom formatu." });
+      if (!validFileSignature(bytes, proofMimeType)) return json(400, { error: "Sadržaj fajla ne odgovara odabranom formatu." });
       const digest = await crypto.subtle.digest("SHA-256", bytes);
       proofSha256 = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
     }
@@ -393,10 +403,10 @@ Deno.serve(async (req) => {
 
     let objectPath: string | null = null;
     if (submissionMethod === "evidence" && proof instanceof File && bytes) {
-      const extension = ({ "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp", "application/pdf":"pdf" } as Record<string,string>)[proof.type];
+      const extension = ({ "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp", "application/pdf":"pdf" } as Record<string,string>)[proofMimeType];
       objectPath = `${participant.participant_id}/${crypto.randomUUID()}.${extension}`;
       const { error: uploadError } = await admin.storage.from("activity-proofs").upload(objectPath, bytes, {
-        contentType: proof.type, upsert: false
+        contentType: proofMimeType, upsert: false
       });
       if (uploadError) {
         await admin.from("activity_submission_requests").delete().eq("request_id", requestId);
