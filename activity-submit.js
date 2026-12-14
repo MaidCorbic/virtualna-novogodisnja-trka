@@ -469,7 +469,7 @@ if (form) {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!activityWindowOpen || !form.reportValidity()) return;
+    if (!activityWindowOpen || button.disabled || !form.reportValidity()) return;
     const data = new FormData(form);
     const submissionMethod = String(data.get("submission_method") || "evidence");
     const file = data.get("proof");
@@ -491,27 +491,6 @@ if (form) {
     }
 
     const photo = data.get("participant_photo");
-    const fileFingerprint = async (item) => {
-      if (!(item instanceof File) || item.size < 1) return "";
-      const digest = await crypto.subtle.digest("SHA-256", await item.arrayBuffer());
-      const hash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
-      return [item.type || "application/octet-stream", item.size, hash].join(":");
-    };
-    const [proofFingerprint, photoFingerprint] = await Promise.all([
-      fileFingerprint(file), fileFingerprint(photo)
-    ]);
-    const requestSignature = JSON.stringify([
-      data.get("participant_code"), data.get("access_token"), data.get("email_session_token"),
-      data.get("activity_type"), data.get("distance_km"), data.get("activity_date"),
-      data.get("submission_method"), data.get("participant_note"),
-      proofFingerprint, photoFingerprint
-    ]);
-    if (requestSignature !== pendingRequestSignature) {
-      pendingRequestSignature = requestSignature;
-      pendingRequestId = crypto.randomUUID();
-    }
-    data.set("submission_request_id", pendingRequestId);
-
     if (submissionMethod === "manual" && String(data.get("participant_note") || "").trim().length < 10) {
       message.textContent = t("Za ručni unos napiši napomenu od najmanje 10 znakova kako bi organizator imao dodatni kontekst.");
       message.classList.add("activity-submit-error");
@@ -533,6 +512,26 @@ if (form) {
     result.textContent = "";
 
     try {
+      const fileFingerprint = async (item) => {
+        if (!(item instanceof File) || item.size < 1) return "";
+        const digest = await crypto.subtle.digest("SHA-256", await item.arrayBuffer());
+        const hash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+        return [item.type || "application/octet-stream", item.size, hash].join(":");
+      };
+      const [proofFingerprint, photoFingerprint] = await Promise.all([
+        fileFingerprint(file), fileFingerprint(photo)
+      ]);
+      const requestSignature = JSON.stringify([
+        data.get("participant_code"), data.get("access_token"), data.get("email_session_token"),
+        data.get("activity_type"), data.get("distance_km"), data.get("activity_date"),
+        data.get("submission_method"), data.get("participant_note"),
+        proofFingerprint, photoFingerprint
+      ]);
+      if (requestSignature !== pendingRequestSignature) {
+        pendingRequestSignature = requestSignature;
+        pendingRequestId = crypto.randomUUID();
+      }
+      data.set("submission_request_id", pendingRequestId);
       let invocation;
       for (let attempt = 0; attempt < 3; attempt++) {
         invocation = await raceSupabase.functions.invoke("submit-activity", { body: data });
