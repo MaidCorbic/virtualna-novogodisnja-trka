@@ -285,6 +285,16 @@ if (form) {
   const tokenField = form.elements.namedItem("access_token");
   const declarationField = form.elements.namedItem("activity_declaration");
   const updateFormProgress = () => {
+    if (form.dataset.wizardStep) {
+      const currentStep = Math.max(1, Math.min(3, Number(form.dataset.wizardStep) || 1));
+      if (progressCount) progressCount.textContent = currentStep + "/3";
+      if (progressBar) progressBar.style.width = ((currentStep - 1) / 2 * 100) + "%";
+      progressSteps.forEach((step, index) => {
+        if (!step) return;
+        step.dataset.state = index + 1 < currentStep ? "complete" : index + 1 === currentStep ? "current" : "pending";
+      });
+      return;
+    }
     const basicsReady = Boolean(codeField?.value.trim() && tokenField?.value.trim() && activityField?.value && Number(distanceField?.value) > 0 && dateField?.value);
     const manual = methodSelect?.value === "manual";
     const proofReady = manual ? String(noteInput?.value || "").trim().length >= 10 : Boolean(validEvidence && evidenceChecks.length === 3 && evidenceChecks.every((item) => item.checked));
@@ -326,6 +336,11 @@ if (form) {
     fieldset.disabled = !activityWindowOpen;
     form.dataset.eventSettingsLoaded = "true";
     form.dataset.activityWindowOpen = String(activityWindowOpen);
+    form.dispatchEvent(new CustomEvent("activity-window-state", { detail: { open: activityWindowOpen } }));
+    const wizard = document.querySelector("#activity-form-wizard");
+    const progress = document.querySelector("#activity-form-progress");
+    if (wizard) wizard.hidden = !activityWindowOpen;
+    if (progress) progress.hidden = !activityWindowOpen;
     if (closedNotice) closedNotice.hidden = activityWindowOpen;
     if (activityWindowOpen) {
       message.classList.remove("activity-submit-error");
@@ -339,6 +354,11 @@ if (form) {
     fieldset.disabled = true;
     form.dataset.eventSettingsLoaded = "true";
     form.dataset.activityWindowOpen = "false";
+    form.dispatchEvent(new CustomEvent("activity-window-state", { detail: { open: false } }));
+    const wizard = document.querySelector("#activity-form-wizard");
+    const progress = document.querySelector("#activity-form-progress");
+    if (wizard) wizard.hidden = true;
+    if (progress) progress.hidden = true;
     if (closedNotice) closedNotice.hidden = false;
     message.classList.add("activity-submit-error");
     message.textContent = t("Centralne postavke događaja trenutno nisu dostupne. Pokušaj kasnije.");
