@@ -348,7 +348,9 @@ Deno.serve(async (req) => {
       await admin.from("activity_submission_requests").delete().eq("request_id", requestId); return json(503, { error: "Slanje aktivnosti trenutno nije moguće sigurno obraditi. Pokušaj kasnije." });
     }
     if (allowed !== true) {
-      await admin.from("activity_submission_requests").delete().eq("request_id", requestId); return json(429, { error: "Dosegnut je dozvoljeni broj slanja. Pokušaj ponovo kasnije." });
+      console.warn(JSON.stringify({ event: "activity_submission_rate_limited", trace_id: traceId }));
+      await admin.from("activity_submission_requests").delete().eq("request_id", requestId);
+      return json(429, { error: "Dosegnut je dozvoljeni broj slanja. Pokušaj ponovo kasnije." });
     }
 
 
