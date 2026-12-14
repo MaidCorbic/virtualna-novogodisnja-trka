@@ -277,23 +277,6 @@ Deno.serve(async (req) => {
       photoExtension = ({ "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp" } as Record<string,string>)[participantPhoto.type];
     }
 
-    if (proofSha256) {
-      const { data: duplicateProof, error: duplicateProofError } = await admin.from("activity_submissions")
-        .select("id")
-        .eq("participant_id", participant.participant_id)
-        .eq("proof_sha256", proofSha256)
-        .limit(1)
-        .maybeSingle();
-      if (duplicateProofError) {
-        console.error(JSON.stringify({ event: "activity_duplicate_check_failed", trace_id: traceId, message: duplicateProofError.message }));
-        return json(503, { error: "Provjera dupliranog dokaza trenutno nije dostupna. Pokušaj ponovo." });
-      }
-      if (duplicateProof?.id) {
-        console.warn(JSON.stringify({ event: "activity_duplicate_proof_blocked", trace_id: traceId }));
-        return json(409, { error: "Ovaj dokaz je već korišten za ranije poslanu aktivnost. Provjeri prethodnu prijavu ili priloži ispravan dokaz." });
-      }
-    }
-
     await admin.from("activity_submission_requests").delete()
       .lt("created_at", new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString());
     const { error: requestInsertError } = await admin.from("activity_submission_requests").insert({
@@ -303,6 +286,20 @@ Deno.serve(async (req) => {
       if (requestInsertError.code === "23505") {
         const { data: previous, error: previousError } = await admin.from("activity_submission_requests")
           .select("participant_id,submission_id,created_at").eq("request_id", requestId).maybeSingle();
+        const { data: requestSubmission, error: requestSubmissionError } = await admin.from("activity_submissions")
+          .select("id")
+          .eq("participant_id", participant.participant_id)
+          .eq("submission_request_id", requestId)
+          .maybeSingle();
+        if (requestSubmissionError) {
+          console.error(JSON.stringify({ event: "activity_idempotency_recovery_failed", trace_id: traceId, message: requestSubmissionError.message }));
+          return json(503, { error: "Provjera prethodnog slanja trenutno nije dostupna. Pokušaj ponovo." });
+        }
+        if (requestSubmission?.id) {
+          await admin.from("activity_submission_requests").update({ submission_id: requestSubmission.id }).eq("request_id", requestId);
+          return json(200, { success: true, duplicate: true, submission_id: requestSubmission.id,
+            review_status: "pending", message: "Ova aktivnost je već zaprimljena. Ne moraš je slati ponovo." });
+        }
         if (!previousError && previous?.participant_id === participant.participant_id && previous.submission_id) {
           return json(200, { success: true, duplicate: true, submission_id: previous.submission_id,
             review_status: "pending", message: "Ova aktivnost je već zaprimljena. Ne moraš je slati ponovo." });
@@ -326,6 +323,23 @@ Deno.serve(async (req) => {
       } else {
         console.error("Activity request reservation failed:", requestInsertError.message);
         return json(503, { error: "Zahtjev trenutno nije moguće sigurno evidentirati. Pokušaj ponovo." });
+      }
+    }
+
+    if (proofSha256) {
+      const { data: duplicateProof, error: duplicateProofError } = await admin.from("activity_submissions")
+        .select("id")
+        .eq("participant_id", participant.participant_id)
+        .eq("proof_sha256", proofSha256)
+        .limit(1)
+        .maybeSingle();
+      if (duplicateProofError) {
+        console.error(JSON.stringify({ event: "activity_duplicate_check_failed", trace_id: traceId, message: duplicateProofError.message }));
+        return json(503, { error: "Provjera dupliranog dokaza trenutno nije dostupna. Pokušaj ponovo." });
+      }
+      if (duplicateProof?.id) {
+        console.warn(JSON.stringify({ event: "activity_duplicate_proof_blocked", trace_id: traceId }));
+        return json(409, { error: "Ovaj dokaz je već korišten za ranije poslanu aktivnost. Provjeri prethodnu prijavu ili priloži ispravan dokaz." });
       }
     }
 
@@ -384,6 +398,7 @@ Deno.serve(async (req) => {
     }
 
     const { data: submission, error: insertError } = await admin.from("activity_submissions").insert({
+      submission_request_id: requestId,
       participant_id: participant.participant_id,
       activity_type: type,
       distance_km: distance,
@@ -406,11 +421,18 @@ Deno.serve(async (req) => {
       return json(500, { error: "Prijava aktivnosti nije sačuvana. Pokušaj ponovo." });
     }
 
-    const { error: requestLinkError } = await admin.from("activity_submission_requests")
-      .update({ submission_id: submission.id }).eq("request_id", requestId);
+    let requestLinkError: { message: string } | null = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const { error } = await admin.from("activity_submission_requests")
+        .update({ submission_id: submission.id }).eq("request_id", requestId);
+      requestLinkError = error;
+      if (!error) break;
+      await new Promise((resolve) => setTimeout(resolve, 150 * (attempt + 1)));
+    }
     if (requestLinkError) {
-      console.error(JSON.stringify({ event: "activity_request_link_failed", trace_id: traceId, message: requestLinkError.message }));
-      return json(503, { error: "Aktivnost je sačuvana, ali potvrda statusa kasni. Nemoj slati novi obrazac; osvježi status za nekoliko trenutaka." });
+      // The submission row carries its own unique request id, so a retry can still
+      // recover the saved submission even if this secondary link update failed.
+      console.error(JSON.stringify({ event: "activity_request_link_failed", trace_id: traceId, submission_id: submission.id, message: requestLinkError.message }));
     }
 
     console.info(JSON.stringify({ event: "activity_submission_succeeded", trace_id: traceId, submission_id: submission.id }));
@@ -424,6 +446,6 @@ Deno.serve(async (req) => {
     });
   } catch (error) {
     console.error(JSON.stringify({ event: "activity_submission_failed", message: error instanceof Error ? error.message : "unknown error" }));
-    return json(400, { error: "Podaci nisu mogli biti obrađeni. Provjeri obrazac i pokušaj ponovo." });
+    return json(500, { error: "Došlo je do privremene serverske greške. Pokušaj ponovo." });
   }
 });
