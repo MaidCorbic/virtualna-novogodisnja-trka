@@ -1,0 +1,169 @@
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const allowedOrigin = "https://maidcorbic.github.io";
+const corsHeaders = {
+  "Access-Control-Allow-Origin": allowedOrigin,
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Vary": "Origin"
+};
+const json = (status: number, payload: Record<string, unknown>) =>
+  new Response(JSON.stringify(payload), { status, headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+
+async function keyedHash(secret: string, value: string): Promise<string> {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(signature), b => b.toString(16).padStart(2, "0")).join("");
+}
+function getClientIp(req: Request): string | null {
+  const value = req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return value && value.length <= 64 ? value : null;
+}
+function randomHex(bytes: number): string {
+  const data = crypto.getRandomValues(new Uint8Array(bytes));
+  return Array.from(data, b => b.toString(16).padStart(2, "0")).join("");
+}
+function safeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+const genericMessage = "Ako postoji odobrena prijava s ovom e-mail adresom, poslat ćemo jednokratni kod. Provjeri i neželjenu poštu.";
+
+Deno.serve(async (req) => {
+  const origin = req.headers.get("origin");
+  if (req.method === "OPTIONS") return origin === allowedOrigin ? new Response("ok", { headers: corsHeaders }) : new Response("Forbidden", { status: 403 });
+  if (origin !== allowedOrigin) return json(403, { error: "Nedozvoljen izvor zahtjeva." });
+  if (req.method !== "POST") return json(405, { error: "Metoda nije dozvoljena." });
+  const traceId = crypto.randomUUID();
+
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const resendKey = Deno.env.get("RESEND_API_KEY");
+  const from = Deno.env.get("RESEND_FROM_EMAIL");
+  if (!supabaseUrl || !serviceKey || !resendKey || !from) {
+    console.error("Activity email verification is not configured: required server secrets are missing.");
+    return json(503, { error: "E-mail potvrda trenutno nije dostupna. Pokušaj kasnije ili koristi postojeći kod i token." });
+  }
+
+  try {
+    const body = await req.json();
+    const action = String(body?.action || "");
+    console.info(JSON.stringify({ event: "activity_email_auth_started", trace_id: traceId, action }));
+    const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+
+    if (action === "request") {
+      const email = String(body?.email || "").trim().toLowerCase();
+      if (email.length < 5 || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return json(400, { error: "Unesi ispravnu e-mail adresu." });
+      }
+      const ip = getClientIp(req);
+      if (!ip) return json(503, { error: "Sigurnosna provjera trenutno nije dostupna." });
+      const [ipHash, emailHash] = await Promise.all([
+        keyedHash(serviceKey, "activity-email-ip:" + ip),
+        keyedHash(serviceKey, "activity-email-address:" + email)
+      ]);
+      const { data: allowed, error: limitError } = await admin.rpc("consume_activity_email_auth_rate_limit", { p_ip_hash: ipHash, p_email_hash: emailHash });
+      if (limitError) {
+        console.error("Email auth rate limit failed:", limitError.message);
+        return json(503, { error: "Potvrdu trenutno nije moguće sigurno obraditi." });
+      }
+      if (allowed !== true) return json(429, { error: "Previše pokušaja. Sačekaj i pokušaj ponovo." });
+
+      await admin.from("participant_activity_email_challenges").delete().lt("expires_at", new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString());
+      await admin.from("participant_activity_email_sessions").delete().lt("expires_at", new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString());
+
+      const { data: participant, error: lookupError } = await admin.from("participants")
+        .select("id,full_name,email")
+        .eq("email", email)
+        .eq("registration_status", "approved")
+        .maybeSingle();
+      if (lookupError) {
+        console.error("Participant email lookup failed:", lookupError.message);
+        return json(503, { error: "Provjera prijave trenutno nije dostupna." });
+      }
+      if (!participant) return json(200, { success: true, challenge_id: crypto.randomUUID(), message: genericMessage });
+
+      const otp = String(crypto.getRandomValues(new Uint32Array(1))[0] % 900000 + 100000);
+      const challengeId = crypto.randomUUID();
+      const codeHash = await keyedHash(serviceKey, "activity-email-otp:" + challengeId + ":" + otp);
+      await admin.from("participant_activity_email_challenges")
+        .update({ consumed_at: new Date().toISOString() })
+        .eq("participant_id", participant.id)
+        .is("consumed_at", null);
+
+      const { error: insertError } = await admin.from("participant_activity_email_challenges").insert({
+        id: challengeId, participant_id: participant.id, email_hash: emailHash,
+        code_hash: codeHash, ip_hash: ipHash,
+        expires_at: new Date(Date.now() + 10 * 60 * 1000).toISOString()
+      });
+      if (insertError) {
+        console.error("Email OTP challenge insert failed:", insertError.message);
+        return json(503, { error: "Nije moguće pokrenuti potvrdu. Pokušaj kasnije." });
+      }
+
+      const escapedName = String(participant.full_name || "učesniče").replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]!));
+      const html = `<!doctype html><html lang="bs"><body style="margin:0;background:#f4f7fb;font-family:Arial,sans-serif;color:#17243a"><main style="max-width:560px;margin:28px auto;padding:32px;background:#fff;border-radius:16px"><p style="color:#a77c32;font-size:12px;font-weight:bold;letter-spacing:2px">VIRTUALNA NOVOGODIŠNJA TRKA · TUZLA</p><h1 style="font-size:22px">Potvrda e-mail adrese</h1><p>Zdravo, ${escapedName}.</p><p>Unesi ovaj jednokratni kod na stranici za prijavu aktivnosti:</p><p style="font-size:32px;font-weight:800;letter-spacing:8px;padding:16px;background:#f3f6fa;border-radius:10px;text-align:center">${otp}</p><p>Kod važi 10 minuta i može se iskoristiti samo jednom. Ako nisi tražio/la kod, zanemari ovu poruku.</p><p style="font-size:12px;color:#6c7a8e">Ne prosljeđuj kod drugim osobama.</p></main></body></html>`;
+      const sent = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + resendKey, "Content-Type": "application/json" },
+        body: JSON.stringify({ from, to: [email], subject: "Tvoj kod za prijavu aktivnosti · VNT27", html })
+      });
+      const sentBody = await sent.json().catch(() => ({}));
+      if (!sent.ok) {
+        await admin.from("participant_activity_email_challenges").update({ consumed_at: new Date().toISOString() }).eq("id", challengeId);
+        console.error(JSON.stringify({ event: "activity_otp_delivery_failed", trace_id: traceId, status: sent.status, message: sentBody?.message || "Resend delivery failed" }));
+        return json(503, { error: "E-mail trenutno nije moguće poslati. Pokušaj kasnije ili koristi postojeći kod i token." });
+      }
+      console.info(JSON.stringify({ event: "activity_otp_delivery_succeeded", trace_id: traceId }));
+      return json(200, { success: true, challenge_id: challengeId, message: "Ako postoji odobrena prijava s ovom adresom, kod je poslan. Važi 10 minuta." });
+    }
+
+    if (action === "verify") {
+      const challengeId = String(body?.challenge_id || "");
+      const otp = String(body?.code || "").trim();
+      if (!/^[0-9a-f-]{36}$/i.test(challengeId) || !/^\d{6}$/.test(otp)) return json(400, { error: "Unesi šestocifreni kod iz e-maila." });
+      const { data: challenge, error: challengeError } = await admin.from("participant_activity_email_challenges")
+        .select("id,participant_id,code_hash,expires_at,attempts,consumed_at")
+        .eq("id", challengeId).maybeSingle();
+      if (challengeError || !challenge || challenge.consumed_at || new Date(challenge.expires_at).getTime() <= Date.now() || challenge.attempts >= 5) {
+        console.warn(JSON.stringify({ event: "activity_otp_verification_rejected", trace_id: traceId, reason: challengeError ? "lookup_error" : "missing_expired_or_consumed" }));
+        return json(401, { error: "Kod nije ispravan ili je istekao. Zatraži novi kod." });
+      }
+      const expected = await keyedHash(serviceKey, "activity-email-otp:" + challengeId + ":" + otp);
+      if (!safeEqual(expected, challenge.code_hash)) {
+        const { data: bumped } = await admin.from("participant_activity_email_challenges")
+          .update({ attempts: challenge.attempts + 1 })
+          .eq("id", challengeId).eq("attempts", challenge.attempts).is("consumed_at", null)
+          .select("id").maybeSingle();
+        if (!bumped) return json(401, { error: "Kod nije ispravan ili je istekao. Zatraži novi kod." });
+        return json(401, { error: challenge.attempts + 1 >= 5 ? "Dosegnut je broj pokušaja. Zatraži novi kod." : "Kod nije ispravan. Provjeri e-mail i pokušaj ponovo." });
+      }
+
+      const now = new Date().toISOString();
+      const { data: consumed, error: consumeError } = await admin.from("participant_activity_email_challenges")
+        .update({ consumed_at: now })
+        .eq("id", challengeId).eq("attempts", challenge.attempts).is("consumed_at", null).gt("expires_at", now).select("participant_id").maybeSingle();
+      if (consumeError || !consumed?.participant_id) return json(401, { error: "Kod je već iskorišten ili je istekao. Zatraži novi kod." });
+
+      const sessionToken = randomHex(32);
+      const tokenHash = await keyedHash(serviceKey, "activity-email-session:" + sessionToken);
+      const { error: sessionError } = await admin.from("participant_activity_email_sessions").insert({
+        token_hash: tokenHash, participant_id: consumed.participant_id,
+        expires_at: new Date(Date.now() + 30 * 60 * 1000).toISOString()
+      });
+      if (sessionError) {
+        console.error("Activity email session insert failed:", sessionError.message);
+        return json(503, { error: "Potvrda je prošla, ali pristup nije moguće otvoriti. Zatraži novi kod." });
+      }
+      console.info(JSON.stringify({ event: "activity_otp_verification_succeeded", trace_id: traceId }));
+      return json(200, { success: true, session_token: sessionToken, expires_in: 1800, message: "E-mail je potvrđen. Sada možeš poslati aktivnost." });
+    }
+
+    return json(400, { error: "Nepoznata radnja." });
+  } catch (error) {
+    console.error("Activity email auth failed:", error instanceof Error ? error.message : "unknown error");
+    return json(400, { error: "Zahtjev nije moguće obraditi." });
+  }
+});
