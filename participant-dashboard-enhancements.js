@@ -191,6 +191,47 @@
         : "Minimalni cilj je dostignut. Nastavi pratiti nove odobrene aktivnosti.";
       progress.append(next);
     }
+
+    if (progress && !progress.dataset.visualEnhanced) {
+      progress.dataset.visualEnhanced = "true";
+      const rawKm = [...result.querySelectorAll(".participant-status-metric")]
+        .find(metric => /ODOBRENI KILOMETRI/i.test(metric.querySelector("span")?.textContent || ""))
+        ?.querySelector("strong")?.textContent || "0";
+      const approvedKm = Math.max(0, Number(rawKm.replace(",", ".").replace(/[^0-9.]/g, "")) || 0);
+      const percentage = Math.min(100, Math.max(0, approvedKm / 4 * 100));
+      progress.dataset.progressLevel = approvedKm >= 4 ? "complete" : approvedKm >= 2 ? "halfway" : "building";
+      const copy = progress.querySelector(".participant-progress-copy");
+      if (copy) {
+        const percent = document.createElement("span");
+        percent.className = "participant-progress-percent";
+        percent.textContent = Math.round(percentage) + "% ostvareno";
+        copy.append(percent);
+      }
+      const track = progress.querySelector(".participant-progress-track");
+      if (track) {
+        track.setAttribute("aria-valuenow", String(Math.min(4, approvedKm)));
+        track.setAttribute("aria-valuetext", approvedKm.toLocaleString("bs-BA", { maximumFractionDigits: 2 }) + " od 4 kilometra");
+      }
+      const milestones = document.createElement("div");
+      milestones.className = "participant-progress-milestones";
+      milestones.setAttribute("aria-label", "Prekretnice cilja od četiri kilometra");
+      [1, 2, 3, 4].forEach(km => {
+        const point = document.createElement("span");
+        point.textContent = km + " km";
+        if (approvedKm >= km) point.classList.add("is-reached");
+        milestones.append(point);
+      });
+      track?.insertAdjacentElement("afterend", milestones);
+      const state = document.createElement("span");
+      state.className = "participant-progress-state";
+      state.textContent = approvedKm >= 4 ? "CILJ OSTVAREN" : approvedKm >= 2 ? "NA DOBROM PUTU" : "NAPREDAK KA CILJU";
+      progress.append(state);
+    }
+
+    result.classList.add("is-loaded");
+    result.querySelectorAll(".participant-status-metric").forEach((metric, index) => {
+      metric.style.setProperty("--metric-order", String(index));
+    });
   });
   observer.observe(result, { childList: true, subtree: true });
 })();
