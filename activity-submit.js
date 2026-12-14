@@ -16,6 +16,99 @@ if (form) {
   const noteInput = form.elements.namedItem("participant_note");
   const noteLabel = document.querySelector("#activity-note-label");
   const manualNoteHelp = document.querySelector("#activity-manual-note-help");
+  const emailAuth = document.querySelector("#activity-email-auth");
+  const legacyAccess = document.querySelector("#activity-legacy-access");
+  const activityEmail = form.elements.namedItem("activity_email");
+  const emailCode = form.elements.namedItem("activity_email_code");
+  const emailSessionToken = form.elements.namedItem("email_session_token");
+  const emailSendButton = document.querySelector("#activity-email-send");
+  const emailVerifyButton = document.querySelector("#activity-email-verify");
+  const emailCodeStep = document.querySelector("#activity-email-code-step");
+  const emailStatus = document.querySelector("#activity-email-status");
+  let emailChallengeId = "";
+  const setEmailStatus = (text, error = false) => {
+    if (!emailStatus) return;
+    emailStatus.textContent = t(text);
+    emailStatus.dataset.state = error ? "error" : "info";
+  };
+  const resetEmailVerification = () => {
+    emailChallengeId = "";
+    if (emailSessionToken) emailSessionToken.value = "";
+    if (emailCode) { emailCode.value = ""; emailCode.disabled = true; emailCode.required = false; }
+    if (emailCodeStep) emailCodeStep.hidden = true;
+    if (emailVerifyButton) emailVerifyButton.disabled = true;
+    if (activityEmail) {
+      activityEmail.readOnly = false;
+      activityEmail.setCustomValidity(legacyAccess?.open ? "" : t("Potvrdi e-mail adresu ili otvori opciju za kod i token."));
+    }
+  };
+  legacyAccess?.addEventListener("toggle", () => {
+    resetEmailVerification();
+    if (activityEmail) {
+      activityEmail.disabled = legacyAccess.open;
+      activityEmail.required = !legacyAccess.open;
+      activityEmail.setCustomValidity(legacyAccess.open ? "" : t("Potvrdi e-mail adresu ili otvori opciju za kod i token."));
+    }
+    if (legacyAccess.open) setEmailStatus("Koristiš postojeći kod i token. E-mail potvrda nije potrebna.");
+    else setEmailStatus("Unesi registrovani e-mail i zatraži jednokratni kod.");
+  });
+  activityEmail?.addEventListener("input", () => {
+    if (emailSessionToken?.value) resetEmailVerification();
+    if (!legacyAccess?.open) activityEmail.setCustomValidity(t("Potvrdi e-mail adresu ili otvori opciju za kod i token."));
+  });
+  emailSendButton?.addEventListener("click", async () => {
+    const email = String(activityEmail?.value || "").trim().toLowerCase();
+    if (!activityEmail?.checkValidity()) { activityEmail?.reportValidity(); activityEmail?.focus(); return; }
+    emailSendButton.disabled = true;
+    setEmailStatus("Šaljemo kod na registrovanu e-mail adresu…");
+    try {
+      const { data, error } = await raceSupabase.functions.invoke("activity-email-auth", { body: { action: "request", email } });
+      if (error) throw error;
+      if (!data?.success) throw new Error(data?.error || t("Kod trenutno nije moguće poslati."));
+      emailChallengeId = data.challenge_id || "";
+      if (emailChallengeId) {
+        if (emailCodeStep) emailCodeStep.hidden = false;
+        if (emailCode) { emailCode.disabled = false; emailCode.required = true; emailCode.focus(); }
+        if (emailVerifyButton) emailVerifyButton.disabled = false;
+        setEmailStatus(data.message || "Ako postoji odobrena prijava s ovom adresom, kod je poslan. Provjeri i neželjenu poštu.");
+      } else {
+        setEmailStatus(data.message || "Ako postoji odobrena prijava s ovom adresom, kod je poslan. Provjeri i neželjenu poštu.");
+      }
+    } catch (error) {
+      let messageText = error?.message || "Kod trenutno nije moguće poslati.";
+      try { const payload = await error?.context?.json?.(); if (payload?.error) messageText = payload.error; } catch {}
+      setEmailStatus(messageText, true);
+    } finally {
+      emailSendButton.disabled = false;
+    }
+  });
+  emailVerifyButton?.addEventListener("click", async () => {
+    const code = String(emailCode?.value || "").trim();
+    if (!emailChallengeId || !/^\\d{6}$/.test(code)) { emailCode?.setCustomValidity(t("Unesi šestocifreni kod iz e-maila.")); emailCode?.reportValidity(); return; }
+    emailCode?.setCustomValidity("");
+    emailVerifyButton.disabled = true;
+    setEmailStatus("Provjeravamo kod…");
+    try {
+      const { data, error } = await raceSupabase.functions.invoke("activity-email-auth", { body: { action: "verify", challenge_id: emailChallengeId, code } });
+      if (error) throw error;
+      if (!data?.success || !data?.session_token) throw new Error(data?.error || t("Kod nije moguće potvrditi."));
+      emailSessionToken.value = data.session_token;
+      emailChallengeId = "";
+      emailCode.disabled = true;
+      emailCode.required = false;
+      activityEmail.readOnly = true;
+      activityEmail.setCustomValidity("");
+      setEmailStatus("E-mail je potvrđen. Sada možeš nastaviti s prijavom aktivnosti.");
+      form.dispatchEvent(new Event("change", { bubbles: true }));
+    } catch (error) {
+      let messageText = error?.message || "Kod nije moguće potvrditi.";
+      try { const payload = await error?.context?.json?.(); if (payload?.error) messageText = payload.error; } catch {}
+      setEmailStatus(messageText, true);
+      emailVerifyButton.disabled = false;
+    }
+  });
+  if (activityEmail && !legacyAccess?.open) activityEmail.setCustomValidity(t("Potvrdi e-mail adresu ili otvori opciju za kod i token."));
+
 
   const evidenceReview = document.querySelector("#activity-evidence-review");
   const evidenceStatus = document.querySelector("#activity-evidence-review-status");
