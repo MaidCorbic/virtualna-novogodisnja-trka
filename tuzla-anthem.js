@@ -12,7 +12,7 @@
   const tracks=Array.from(document.querySelectorAll(".tuzla-playlist-track"));
   if(!section||!host||!status||!startButton||!previous||!next||!counter||tracks.length!==3)return;
 
-  const ids=["TmOvRDA3Fkc","ptSVqT6weEM","-WtxylOpv3U"];
+  const ids=["Vp7_Bjuuxm0","_0cYWopeKws","-WtxylOpv3U"];
   let player=null;
   let playerCreated=false;
   let activeIndex=0;
