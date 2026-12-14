@@ -53,7 +53,10 @@ if (form) {
     else setEmailStatus("Unesi registrovani e-mail i zatraži jednokratni kod.");
   });
   activityEmail?.addEventListener("input", () => {
-    if (emailSessionToken?.value) resetEmailVerification();
+    if (emailSessionToken?.value || emailChallengeId) {
+      resetEmailVerification();
+      setEmailStatus("E-mail adresa je promijenjena. Zatraži novi kod.");
+    }
     if (!legacyAccess?.open) activityEmail.setCustomValidity(t("Potvrdi e-mail adresu ili otvori opciju za kod i token."));
   });
   emailSendButton?.addEventListener("click", async () => {
@@ -86,7 +89,7 @@ if (form) {
   });
   emailVerifyButton?.addEventListener("click", async () => {
     const code = String(emailCode?.value || "").trim();
-    if (!emailChallengeId || !/^\\d{6}$/.test(code)) { emailCode?.setCustomValidity(t("Unesi šestocifreni kod iz e-maila.")); emailCode?.reportValidity(); return; }
+    if (!emailChallengeId || !/^[0-9]{6}$/.test(code)) { emailCode?.setCustomValidity(t("Unesi šestocifreni kod iz e-maila.")); emailCode?.reportValidity(); return; }
     emailCode?.setCustomValidity("");
     emailVerifyButton.disabled = true;
     setEmailStatus("Provjeravamo kod…");
@@ -390,7 +393,9 @@ if (form) {
       });
       return;
     }
-    const basicsReady = Boolean(codeField?.value.trim() && tokenField?.value.trim() && activityField?.value && Number(distanceField?.value) > 0 && dateField?.value);
+    const hasEmailAccess = Boolean(emailSessionToken?.value);
+    const hasLegacyAccess = Boolean(codeField?.value.trim() && tokenField?.value.trim());
+    const basicsReady = Boolean((hasEmailAccess || hasLegacyAccess) && activityField?.value && Number(distanceField?.value) > 0 && dateField?.value);
     const manual = methodSelect?.value === "manual";
     const proofReady = manual ? String(noteInput?.value || "").trim().length >= 10 : Boolean(validEvidence && evidenceChecks.length === 3 && evidenceChecks.every((item) => item.checked));
     const states = [basicsReady, basicsReady && proofReady, basicsReady && proofReady && Boolean(declarationField?.checked)];
