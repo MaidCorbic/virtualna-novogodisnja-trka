@@ -990,3 +990,15 @@ html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review[data-sta
     font-size:11px!important;
   }
 }
+
+
+/* Mobile reading order for the activity submission instructions. */
+@media(max-width:760px){
+  html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading h2,html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading .activity-submit-intro-line{width:100%!important;margin-inline:auto!important;text-align:center!important;text-wrap:pretty!important;white-space:normal!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide-heading{padding-inline:4px!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>article{align-items:flex-start!important;padding:14px 13px!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points strong{font-size:13px!important;line-height:1.4!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points p{font-size:12px!important;line-height:1.65!important}
+}
