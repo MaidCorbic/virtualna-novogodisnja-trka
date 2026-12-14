@@ -154,6 +154,17 @@ if (form) {
     const file = proofInput?.files?.[0];
     if (!file) {
       resetEvidenceReview();
+      document.dispatchEvent(new CustomEvent("activity-submission-success", {
+        detail: { participantCode, accessToken }
+      }));
+      try {
+        await import("./participant-status.js");
+        document.dispatchEvent(new CustomEvent("activity-submission-success", {
+          detail: { participantCode, accessToken, refreshStatus: true }
+        }));
+      } catch (statusError) {
+        console.warn("Participant progress could not be refreshed automatically.", statusError);
+      }
       return;
     }
 
