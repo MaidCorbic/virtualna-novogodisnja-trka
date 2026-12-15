@@ -400,6 +400,9 @@ if (form) {
   const activityField = form.elements.namedItem("activity_type");
   const distanceField = form.elements.namedItem("distance_km");
   const dateField = form.elements.namedItem("activity_date");
+  const activityFields = form.querySelector(".activity-submit-fields");
+  const distanceLabel = distanceField?.closest("label.registration-field");
+  const dateLabel = dateField?.closest("label.registration-field");
   const codeField = form.elements.namedItem("participant_code");
   const tokenField = form.elements.namedItem("access_token");
   const declarationField = form.elements.namedItem("activity_declaration");
@@ -410,6 +413,21 @@ if (form) {
     const active = quickActive();
     if (quickEntry) quickEntry.hidden = !active;
     if (quickName) { quickName.disabled = !active; quickName.required = active; }
+    if (activityFields) activityFields.hidden = active;
+    if (distanceLabel && quickEntry && activityFields) {
+      if (active && distanceLabel.parentElement !== quickEntry) quickEntry.append(distanceLabel);
+      else if (!active && distanceLabel.parentElement !== activityFields) activityFields.insertBefore(distanceLabel, dateLabel || null);
+    }
+    if (activityField) {
+      activityField.disabled = active;
+      activityField.required = !active;
+      if (active) activityField.value = "other";
+    }
+    if (dateField) {
+      dateField.disabled = active;
+      dateField.required = !active;
+      if (active) dateField.value = getSarajevoDateKey();
+    }
     if (emailAuth) emailAuth.hidden = active;
     if (legacyAccess) legacyAccess.hidden = active;
     if (activityEmail) {
@@ -433,7 +451,7 @@ if (form) {
     if (noteLabel) noteLabel.textContent = manual ? "NAPOMENA ZA ORGANIZATORA *" : "NAPOMENA (OPCIONALNO)";
     if (manualNoteHelp) manualNoteHelp.hidden = !manual;
     const progressHint = document.querySelector("#activity-form-progress-hint");
-    if (quickActive() && progressHint) progressHint.textContent = t("Korak 1: unesi ime i prezime, vrstu aktivnosti, kilometre i datum.");
+    if (quickActive() && progressHint) progressHint.textContent = t("Unesi ime i broj kilometara. Organizator će provjeriti prijavu.");
     updateFormProgress();
   };
   methodSelect?.addEventListener("change", syncQuickEntry);
@@ -452,7 +470,9 @@ if (form) {
     const hasEmailAccess = Boolean(emailSessionToken?.value);
     const hasLegacyAccess = Boolean(codeField?.value.trim() && tokenField?.value.trim());
     const hasQuickAccess = Boolean(quickActive() && String(quickName?.value || "").trim().length >= 2);
-    const basicsReady = Boolean((hasEmailAccess || hasLegacyAccess || hasQuickAccess) && activityField?.value && Number(distanceField?.value) > 0 && dateField?.value);
+    const basicsReady = quickActive()
+      ? Boolean(hasQuickAccess && Number(distanceField?.value) > 0)
+      : Boolean((hasEmailAccess || hasLegacyAccess) && activityField?.value && Number(distanceField?.value) > 0 && dateField?.value);
     const manual = methodSelect?.value === "manual";
     const proofReady = quickActive() ? hasQuickAccess : manual ? String(noteInput?.value || "").trim().length >= 10 : Boolean(validEvidence && evidenceChecks.length === 3 && evidenceChecks.every((item) => item.checked));
     const states = [basicsReady, basicsReady && proofReady, basicsReady && proofReady && Boolean(declarationField?.checked)];
@@ -461,7 +481,7 @@ if (form) {
     if (progressBar) progressBar.style.width = (completed / 3 * 100) + "%";
     progressSteps.forEach((step, i) => { if (step) step.dataset.state = states[i] ? "complete" : (i === 0 || states[i - 1]) ? "current" : "pending"; });
     if (progressHint) progressHint.textContent = !basicsReady
-      ? (quickActive() ? t("Korak 1: unesi ime i prezime, vrstu aktivnosti, udaljenost i datum.") : t("Korak 1: potvrdi e-mail ili unesi kod i token, zatim odaberi vrstu aktivnosti, udaljenost i datum."))
+      ? (quickActive() ? t("Korak 1: unesi ime i broj kilometara.") : t("Korak 1: potvrdi e-mail ili unesi kod i token, zatim odaberi vrstu aktivnosti, udaljenost i datum."))
       : !proofReady
         ? (quickActive() ? t("Korak 2: potvrdi da su ime i kilometraža tačni.") : manual ? t("Korak 2: opiši ručno unesenu aktivnost u napomeni (najmanje 10 znakova).") : t("Korak 2: priloži dokaz i potvrdi da su datum, vrsta aktivnosti i kilometraža čitljivi."))
         : !declarationField?.checked
@@ -557,6 +577,8 @@ if (form) {
       data.delete("participant_code"); data.delete("access_token"); data.delete("email_session_token");
       data.delete("activity_email"); data.delete("activity_email_code"); data.delete("proof"); data.delete("participant_note");
       data.set("submission_method", "quick");
+      data.set("activity_type", "other");
+      data.set("activity_date", getSarajevoDateKey());
     }
     if (submissionMethod === "manual" && String(data.get("participant_note") || "").trim().length < 10) {
       message.textContent = t("Za ručni unos napiši napomenu od najmanje 10 znakova kako bi organizator imao dodatni kontekst.");
