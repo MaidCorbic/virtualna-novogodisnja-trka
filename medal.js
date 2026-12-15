@@ -1,5 +1,5 @@
 import { raceSupabase } from "./supabase-client.js";
-import { createCleanCertificateCanvas } from "./certificate-art-cleanup.js?v=20261215-01";
+import { createCleanCertificateCanvas } from "./certificate-art-cleanup.js?v=20261215-02";
 const form = document.querySelector("#medal-form");
 const statusNode = document.querySelector("#medal-status");
 const result = document.querySelector("#medal-result");
