@@ -90,19 +90,15 @@ try {
         };
       });
       console.log("LEADERBOARD_MOBILE_LAYOUT", JSON.stringify(cardLayout));
-      assert.equal(cardLayout.tableDisplay, "block", "leaderboard-390: mobile table uses participant cards");
-      assert.equal(cardLayout.headClip, "inset(50%)", "leaderboard-390: desktop column headings are visually clipped while card labels remain available");
-      assert.equal(cardLayout.bodyDisplay, "grid", "leaderboard-390: participant cards are stacked vertically");
-      assert.equal(cardLayout.rowDisplay, "grid", "leaderboard-390: each participant is rendered as a grid card");
+      assert.equal(cardLayout.tableDisplay, "table", "leaderboard-390: mobile retains the accessible data table");
+      assert.equal(cardLayout.bodyDisplay, "table-row-group", "leaderboard-390: participant rows retain table semantics");
+      assert.equal(cardLayout.rowDisplay, "table-row", "leaderboard-390: each participant remains a table row");
       assert.equal(cardLayout.cellCount, 5, "leaderboard-390: all five participant fields remain present");
-      assert.ok(cardLayout.gridAreas.includes('"rank name name"'), "leaderboard-390: rank and name share the first card row");
-      assert.ok(cardLayout.gridAreas.includes('"club club club"'), "leaderboard-390: club occupies a full-width card row");
-      assert.equal(cardLayout.clubHasLabel, true, "leaderboard-390: club value has a visible label");
-      assert.ok(cardLayout.pageScrollWidth <= cardLayout.viewportWidth + 1, "leaderboard-390: the whole page has no horizontal overflow");
-      assert.ok(cardLayout.cellRects.every(rect => rect.left >= cardLayout.rowRect.left - 1 && rect.right <= cardLayout.rowRect.right + 1), "leaderboard-390: no card field extends beyond the card boundaries");
-      assert.ok(cardLayout.rowRect.left >= cardLayout.wrapRect.left - 1 && cardLayout.rowRect.right <= cardLayout.wrapRect.right + 1, "leaderboard-390: participant card stays inside its container");
-      assert.ok(cardLayout.cellRects.every(rect => rect.width > 0 && rect.height > 0), "leaderboard-390: all five fields have visible dimensions");
-      assert.equal(cardLayout.participantNameAndBib, "flex", "leaderboard-390: participant name and download controls wrap cleanly");
+      assert.ok(cardLayout.wrapScrollWidth >= cardLayout.wrapWidth, "leaderboard-390: the table can scroll inside its own viewport");
+      assert.ok(cardLayout.wrapRect.left >= -1 && cardLayout.wrapRect.right <= cardLayout.viewportWidth + 1, "leaderboard-390: the scroll viewport stays inside the phone screen");
+      assert.ok(cardLayout.pageScrollWidth <= cardLayout.viewportWidth + 1, "leaderboard-390: horizontal table scrolling does not overflow the page");
+      assert.ok(cardLayout.cellRects.every(rect => rect.width > 0 && rect.height > 0), "leaderboard-390: all five table fields have visible dimensions");
+      assert.equal(cardLayout.participantNameAndBib, "inline-flex", "leaderboard-390: participant name and download controls remain aligned");
       await mkdir("artifacts", { recursive: true });
       await page.locator("#poredak").screenshot({ path: "artifacts/public-leaderboard-mobile-390.png" });
     }
