@@ -1,0 +1,148 @@
+/* Final visual adjustments requested for desktop and mobile. */
+
+/* Participant pace tool headings stay crisp white on every breakpoint. */
+html body #glavni-sadrzaj #tuzla-archive-tool .tuzla-archive-tool__heading h3,
+html body #glavni-sadrzaj #tuzla-archive-tool .tuzla-pace-tool__heading h4{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  text-shadow:0 2px 22px rgba(93,233,255,.2)!important;
+}
+
+/* Remove any legacy footer copy from the compact participant tool. */
+html body #glavni-sadrzaj #tuzla-archive-tool .tuzla-pace-tool__disclaimer,
+html body #glavni-sadrzaj #tuzla-archive-tool .tuzla-archive-tool__privacy{
+  display:none!important;
+}
+
+/* Public leaderboard title: matching gradient treatment on desktop and mobile. */
+html body #poredak .leaderboard-heading h3,
+html body #poredak .leaderboard-heading .section-kicker{
+  display:inline-block!important;
+  width:fit-content!important;
+  max-width:100%!important;
+  background:linear-gradient(100deg,#fff0bf 0%,#f1c96f 28%,#9fe8ff 66%,#c5a8ff 100%)!important;
+  background-clip:text!important;
+  -webkit-background-clip:text!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  text-shadow:0 0 24px rgba(126,205,255,.13)!important;
+}
+html body #poredak .leaderboard-heading h3{
+  font-weight:950!important;
+}
+
+/* FINISHERS: one consistent visual state for wide tables and stacked mobile rows. */
+html body #poredak .leaderboard-table tbody tr.leaderboard-participant-finisher{
+  background:linear-gradient(90deg,rgba(28,135,101,.2),rgba(31,105,100,.11))!important;
+  box-shadow:inset 3px 0 0 #55e0aa!important;
+}
+html body #poredak .leaderboard-table tbody tr.leaderboard-participant-finisher:hover{
+  background:linear-gradient(90deg,rgba(35,164,119,.27),rgba(31,105,100,.16))!important;
+}
+html body #poredak .leaderboard-participant-finisher .leaderboard-participant-name{
+  color:#b9ffdf!important;
+  text-decoration:line-through!important;
+  text-decoration-color:rgba(115,238,183,.75)!important;
+  text-decoration-thickness:1.5px!important;
+}
+html body #poredak .leaderboard-finisher-badge{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:22px!important;
+  margin-inline-start:8px!important;
+  padding:4px 9px!important;
+  border:1px solid rgba(105,242,185,.55)!important;
+  border-radius:999px!important;
+  background:linear-gradient(135deg,#0f765b,#1eaa78)!important;
+  color:#fff!important;
+  font-size:9px!important;
+  font-weight:950!important;
+  letter-spacing:.12em!important;
+  line-height:1!important;
+  box-shadow:0 0 15px rgba(59,225,157,.2)!important;
+  vertical-align:middle!important;
+}
+html body #poredak .leaderboard-participant-finisher td{
+  border-bottom-color:rgba(104,218,171,.23)!important;
+}
+@media(max-width:900px){
+  html body #poredak .leaderboard-table tbody tr.leaderboard-participant-finisher{
+    border-inline-start:3px solid #55e0aa!important;
+  }
+  html body #poredak .leaderboard-participant-finisher .leaderboard-finisher-badge{
+    min-height:20px!important;margin-inline-start:6px!important;padding:3px 8px!important;font-size:8px!important;
+  }
+}
+
+/* Support card: balanced width and more compact fields, preserving the mobile stack. */
+html body #prijavi-problem.issue-report-section{
+  display:grid!important;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;
+  align-items:center!important;
+  gap:clamp(22px,3vw,42px)!important;
+}
+html body #prijavi-problem .issue-report-card{
+  width:100%!important;
+  min-width:0!important;
+  max-width:720px!important;
+  justify-self:stretch!important;
+  padding:clamp(18px,2.2vw,27px)!important;
+  box-sizing:border-box!important;
+}
+html body #prijavi-problem #issue-report-form{
+  display:grid!important;
+  gap:11px!important;
+}
+html body #prijavi-problem #issue-report-form .contact-fields-row{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:11px!important;
+}
+html body #prijavi-problem #issue-report-form .contact-field{
+  min-width:0!important;margin:0!important;
+}
+html body #prijavi-problem #issue-report-form .contact-field input:not([type=file]),
+html body #prijavi-problem #issue-report-form .contact-field select{
+  min-height:44px!important;
+}
+html body #prijavi-problem #issue-report-form .contact-field textarea{
+  min-height:104px!important;max-height:180px!important;resize:vertical!important;
+}
+html body #prijavi-problem #issue-report-form .contact-consent{
+  margin:2px 0!important;
+}
+html body #prijavi-problem #issue-report-form .contact-submit{
+  min-height:48px!important;
+}
+@media(max-width:760px){
+  html body #prijavi-problem.issue-report-section{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:18px!important;
+  }
+  html body #prijavi-problem .issue-report-card{
+    width:100%!important;max-width:100%!important;padding:18px 15px!important;
+  }
+  html body #prijavi-problem #issue-report-form .contact-fields-row{
+    grid-template-columns:minmax(0,1fr)!important;gap:10px!important;
+  }
+}
+
+/* Dark theme is disabled; the compact BETA marker replaces the old switch. */
+html body .theme-beta-label{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:28px!important;
+  margin:0 4px!important;
+  padding:5px 10px!important;
+  border:1px solid rgba(232,196,119,.48)!important;
+  border-radius:999px!important;
+  background:linear-gradient(135deg,rgba(232,196,119,.2),rgba(93,150,190,.16))!important;
+  color:#f4d99e!important;
+  font:900 9px/1 Inter,system-ui,sans-serif!important;
+  letter-spacing:.16em!important;
+  box-shadow:0 0 16px rgba(232,196,119,.1)!important;
+}
+html body .theme-menu,
+html body .theme-toggle{display:none!important}
