@@ -180,7 +180,7 @@ if (form) {
       let badgeRows = [];
       if (record.registration_status === "approved") {
         const badgeResponse = await raceSupabase.rpc("get_participant_badges", {
-          p_participant_code: code, p_access_token: token
+          p_participant_code: resolvedCode, p_access_token: token
         });
         if (badgeResponse.error) throw badgeResponse.error;
         badgeRows = Array.isArray(badgeResponse.data) ? badgeResponse.data : [];
