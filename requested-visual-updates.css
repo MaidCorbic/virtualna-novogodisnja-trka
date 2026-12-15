@@ -1055,3 +1055,36 @@ html body #poredak .leaderboard-name-and-bib .leaderboard-new-badge {
     font-size: 9px !important;
   }
 }
+
+
+/* On phones, lead with the complete public leaderboard panel. Keep its own
+   heading, controls, table and club ranking together; place the section intro
+   and shared-goal panel underneath it. Desktop ordering is unchanged. */
+@media (max-width: 760px) {
+  html body #glavni-sadrzaj section#rezultati > .wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+  }
+  html body #glavni-sadrzaj section#rezultati > .wrap > #poredak {
+    order: -2 !important;
+    position: relative !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-top: 0 !important;
+    margin-bottom: 22px !important;
+  }
+  html body #glavni-sadrzaj section#rezultati > .wrap > .section-heading {
+    order: -1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-top: 0 !important;
+    margin-bottom: 18px !important;
+  }
+  html body #glavni-sadrzaj section#rezultati > .wrap > .community-goal {
+    order: 0 !important;
+    width: 100% !important;
+  }
+}
