@@ -412,9 +412,6 @@ if (form) {
     if (manualNoteHelp) manualNoteHelp.hidden = !manual;
   };
 
-  methodSelect?.addEventListener("change", syncSubmissionMethod);
-  syncSubmissionMethod();
-
   // Live progress reflects actual completion of the three submission stages.
   const progressCount = document.querySelector("#activity-form-progress-count");
   const progressBar = document.querySelector("#activity-form-progress-bar");
