@@ -57,6 +57,44 @@ try {
       null,
       { timeout: 15000 }
     );
+    if (mobile) {
+      const tableLayout = await page.locator("#poredak .leaderboard-table-wrap").evaluate(wrap => {
+        const table = wrap.querySelector("table");
+        const head = table?.querySelector("thead");
+        const body = table?.querySelector("tbody");
+        const row = body?.querySelector("tr");
+        const rank = row?.querySelector("td:nth-child(1)");
+        const participant = row?.querySelector("td:nth-child(2)");
+        return {
+          wrapperWidth: wrap.clientWidth,
+          wrapperScrollWidth: wrap.scrollWidth,
+          tableDisplay: table ? getComputedStyle(table).display : "",
+          headDisplay: head ? getComputedStyle(head).display : "",
+          bodyDisplay: body ? getComputedStyle(body).display : "",
+          rowDisplay: row ? getComputedStyle(row).display : "",
+          cellDisplay: rank ? getComputedStyle(rank).display : "",
+          rankPosition: rank ? getComputedStyle(rank).position : "",
+          participantPosition: participant ? getComputedStyle(participant).position : "",
+          leaderboardWidth: wrap.closest("#poredak")?.clientWidth || 0,
+          leaderboardScrollWidth: wrap.closest("#poredak")?.scrollWidth || 0
+        };
+      });
+      assert.ok(
+        tableLayout.wrapperScrollWidth > tableLayout.wrapperWidth + 50,
+        "leaderboard-390: table has an inner horizontal scroll area"
+      );
+      assert.equal(tableLayout.tableDisplay, "table", "leaderboard-390: table is not converted to a block");
+      assert.equal(tableLayout.headDisplay, "table-header-group", "leaderboard-390: column headings remain visible");
+      assert.equal(tableLayout.bodyDisplay, "table-row-group", "leaderboard-390: table body keeps native table layout");
+      assert.equal(tableLayout.rowDisplay, "table-row", "leaderboard-390: participant rows keep native table layout");
+      assert.equal(tableLayout.cellDisplay, "table-cell", "leaderboard-390: participant cells keep native table layout");
+      assert.equal(tableLayout.rankPosition, "sticky", "leaderboard-390: rank remains visible during horizontal scroll");
+      assert.equal(tableLayout.participantPosition, "sticky", "leaderboard-390: participant name remains visible during horizontal scroll");
+      assert.ok(
+        tableLayout.leaderboardScrollWidth <= tableLayout.leaderboardWidth + 1,
+        "leaderboard-390: horizontal table overflow stays inside the leaderboard card"
+      );
+    }
     assert.equal(
       await page.locator("#poredak .leaderboard-new-badge").count(),
       1,
