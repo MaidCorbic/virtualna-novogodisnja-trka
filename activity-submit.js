@@ -653,7 +653,7 @@ if (form) {
       const { data: response, error } = invocation || {};
       if (error) throw error;
       if (!response?.success) throw new Error(response?.error || t("Aktivnost nije poslata."));
-      result.textContent = response.message || t("Aktivnost je automatski prihvaćena nakon serverske provjere. Kilometri su priznati u rezultatima.");
+      result.textContent = response.message || t("Aktivnost je zaprimljena i čeka pregled organizatora. Kilometri se dodaju rezultatima tek nakon odobrenja.");
       result.dataset.reviewStatus = String(response.review_status || "pending");
       const statusBadge = document.createElement("span");
       statusBadge.className = "activity-submit-status-pill";
