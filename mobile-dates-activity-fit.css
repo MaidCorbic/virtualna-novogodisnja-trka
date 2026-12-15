@@ -25,7 +25,7 @@
   /* Registration card 01: centre the label and lift the text group slightly. */
   html body #glavni-sadrzaj #rokovi .date-row.date-registration > div:not(.date-marker) {
     align-self: start !important;
-    transform: translateY(-9px) !important;
+    transform: translateY(-15px) !important;
   }
 
   html body #glavni-sadrzaj #rokovi .date-row.date-registration .date-type {
