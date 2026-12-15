@@ -2033,3 +2033,24 @@ input[type="checkbox"] {
     grid-column: 1 / -1 !important;
   }
 }
+
+
+/* Open the mobile drawer from the hamburger expanded state, even without a JS is-open class. */
+@media (max-width: 760px) {
+  html body .site-header .menu-toggle[aria-expanded="true"] + #glavna-navigacija {
+    display: grid !important;
+    position: fixed !important;
+    top: calc(68px + env(safe-area-inset-top, 0px)) !important;
+    left: 16px !important;
+    right: 16px !important;
+    width: auto !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+    z-index: 1200 !important;
+  }
+  html body .site-header .menu-toggle[aria-expanded="true"] + #glavna-navigacija .nav-group-settings > .nav-admin {
+    width: 100% !important;
+    min-width: 0 !important;
+    grid-column: 1 / -1 !important;
+  }
+}
