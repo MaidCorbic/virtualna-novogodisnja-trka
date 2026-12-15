@@ -2056,13 +2056,19 @@ n>
   <script src="./theme-ui.js?v=20261205-02" defer></script>
   <script src="./sky-effects.js?v=20261207-05" defer></script>
   <script type="module">
+    // The activity form is a core action. Initialize it reliably after the DOM is parsed,
+    // rather than relying on the section's IntersectionObserver to trigger a lazy import.
+    await import("./activity-form-enhancements.js?v=20261215-16");
+    await import("./activity-submit.js?v=20261215-20");
+  </script>
+  <script type="module">
     // Load data-heavy features shortly before their sections enter the viewport.
     const jobs = [
       { selector: ".community-stats", sources: ["./public-data.js?v=20261205-01"] },
       { selector: "#public-event-notice", idle: true, sources: ["./public-notice.js?v=20261203-03"] },
       { selector: "#registracijski-obrazac", sources: ["./registration.js?v=20261214-08", "./participant-achievements.js?v=20261203-03"] },
       { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261215-02"] },
-      { selector: "#dostava-aktivnosti", sources: ["./activity-form-enhancements.js?v=20261215-16", "./activity-submit.js?v=20261215-19"] },
+      // Activity form is initialized statically below; it must not depend on scroll observer timing.
       { selector: "#rezultati", sources: ["./event-extras.js?v=20261215-07"] },
       { selector: "#activity-feed", sources: ["./activity-feed.js?v=20261205-01"] },
       { selector: "[data-community-goal]", sources: ["./community-goal.js?v=20261203-04"] },
