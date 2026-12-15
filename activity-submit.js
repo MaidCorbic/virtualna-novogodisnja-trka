@@ -408,6 +408,32 @@ if (form) {
   const declarationField = form.elements.namedItem("activity_declaration");
   const quickEntry = document.querySelector("#activity-quick-entry");
   const quickName = document.querySelector("#activity-quick-name");
+  const participantOptions = document.querySelector("#activity-participant-options");
+  const participantListStatus = document.querySelector("#activity-participant-list-status");
+  let approvedParticipantNames = [];
+  let participantNamesLoaded = false;
+  const normalizeParticipantName = (value) => String(value || "").trim().toLocaleLowerCase("bs");
+  const loadApprovedParticipantNames = async () => {
+    if (!quickName || !participantOptions) return;
+    if (participantListStatus) participantListStatus.textContent = "Učitavam listu odobrenih učesnika…";
+    const { data, error } = await raceSupabase.rpc("list_activity_participants");
+    if (error || !Array.isArray(data)) {
+      if (participantListStatus) participantListStatus.textContent = "Lista učesnika trenutno nije dostupna. Pokušaj ponovo kasnije.";
+      console.warn("Could not load approved activity participants:", error?.message || "Invalid response");
+      return;
+    }
+    approvedParticipantNames = data.map((row) => String(row.full_name || "").trim()).filter(Boolean);
+    participantOptions.replaceChildren(...approvedParticipantNames.map((name) => {
+      const option = document.createElement("option");
+      option.value = name;
+      return option;
+    }));
+    participantNamesLoaded = true;
+    if (participantListStatus) participantListStatus.textContent = approvedParticipantNames.length
+      ? "Počni pisati ime ili odaberi učesnika sa liste."
+      : "Trenutno nema učesnika dostupnih za odabir.";
+    quickName.dispatchEvent(new Event("input", { bubbles: true }));
+  };
   const quickActive = () => methodSelect?.value === "quick";
   const manualActive = () => methodSelect?.value === "manual";
   const nameBasedActive = () => quickActive() || manualActive();
@@ -421,8 +447,13 @@ if (form) {
     const quickDescription = quickEntry?.querySelector("p");
     if (quickTitle) quickTitle.textContent = manual ? "Ručni unos bez dokaza" : "Prijavi kilometre bez dokaza";
     if (quickDescription) quickDescription.textContent = manual
-      ? "Unesi ime i prezime tačno kako je navedeno pri registraciji. Organizator će pregledati tvoju aktivnost i napomenu prije odobrenja kilometara."
+      ? "Počni pisati ime i odaberi učesnika sa liste odobrenih prijava. E-mail potvrda nije potrebna; organizator pregleda unos prije odobrenja kilometara."
       : "Unesi ime i prezime tačno kako je navedeno pri registraciji i broj kilometara. Datum se automatski postavlja na danas, a vrsta aktivnosti na „Ostale aktivnosti“. Organizator provjerava unos prije dodavanja kilometara u rezultate.";
+    if (quickName) {
+      quickName.placeholder = manual ? "Pretraži i odaberi učesnika" : "Unesi ime i prezime";
+      quickName.setAttribute("list", manual ? "activity-participant-options" : "");
+    }
+    if (participantListStatus) participantListStatus.hidden = !manual;
     if (activityFields) activityFields.hidden = active;
     if (distanceLabel && quickEntry && activityFields) {
       if (active && distanceLabel.parentElement !== quickEntry) quickEntry.append(distanceLabel);
@@ -485,6 +516,8 @@ if (form) {
     updateFormProgress();
   };
   methodSelect?.addEventListener("change", syncQuickEntry);
+  loadApprovedParticipantNames();
+  quickName?.addEventListener("input", updateFormProgress);
 
   const updateFormProgress = () => {
     // The wizard controller owns progress while the multi-step form is active.
@@ -493,7 +526,9 @@ if (form) {
     const hasEmailAccess = Boolean(emailSessionToken?.value);
     const hasLegacyAccess = Boolean(codeField?.value.trim() && tokenField?.value.trim());
     const manual = manualActive();
-    const nameAccess = Boolean(nameBasedActive() && String(quickName?.value || "").trim().length >= 2);
+    const typedParticipantName = String(quickName?.value || "").trim();
+    const manualNameSelected = participantNamesLoaded && approvedParticipantNames.some((name) => normalizeParticipantName(name) === normalizeParticipantName(typedParticipantName));
+    const nameAccess = Boolean(nameBasedActive() && typedParticipantName.length >= 2 && (!manualActive() || manualNameSelected));
     const basicsReady = quickActive()
       ? Boolean(nameAccess && Number(distanceField?.value) > 0)
       : manual
@@ -576,10 +611,20 @@ if (form) {
     const file = data.get("proof");
 
     if ((submissionMethod === "quick" || submissionMethod === "manual") && String(data.get("participant_name") || "").trim().length < 2) {
-      message.textContent = t("Unesi ime i prezime učesnika.");
+      message.textContent = t("Odaberi ime i prezime učesnika.");
       message.classList.add("activity-submit-error");
       quickName?.focus();
       return;
+    }
+    if (submissionMethod === "manual") {
+      const selectedName = approvedParticipantNames.find((name) => normalizeParticipantName(name) === normalizeParticipantName(data.get("participant_name")));
+      if (!participantNamesLoaded || !selectedName) {
+        message.textContent = t("Odaberi učesnika sa ponuđene liste. Ručni unos imena nije dostupan.");
+        message.classList.add("activity-submit-error");
+        quickName?.focus();
+        return;
+      }
+      data.set("participant_name", selectedName);
     }
     if (submissionMethod === "evidence") {
       if (!(file instanceof File) || file.size < 1 || file.size > MAX_PROOF_BYTES || !validEvidence) {
