@@ -297,3 +297,6 @@ html[data-theme="dark"] .registration-result-chat-invite {
  .race-messenger-attachment-preview {max-height:220px!important;}
  .race-messenger-attach {width:38px!important;height:40px!important;flex-basis:38px!important;}
 }
+
+.race-messenger-launcher {position:relative!important;}
+.race-messenger-unread {position:absolute!important;top:-5px!important;right:-5px!important;}
