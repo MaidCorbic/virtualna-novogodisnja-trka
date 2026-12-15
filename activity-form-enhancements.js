@@ -28,7 +28,7 @@
   const proofGuide = document.querySelector(".activity-proof-guide");
   const noteLabel = findLabel(noteInput);
   const declarationLabel = field("activity_declaration")?.closest("label.registration-check");
-  if (!fieldset || !submitButton || !codeLabel || !tokenLabel || !emailAuth || !legacyAccess || !activityFields || !methodLabel || !proofField || !photoLabel || !noteLabel || !declarationLabel) return;
+  if (!fieldset || !submitButton || !codeLabel || !tokenLabel || !legacyAccess || !activityFields || !methodLabel || !proofField || !photoLabel || !noteLabel || !declarationLabel) return;
 
   // Normalize the public participant code while keeping the private token unchanged.
   const codeInput = field("participant_code");
@@ -77,7 +77,7 @@
   wizard.hidden = true;
 
   const steps = [
-    { title: "Podaci o aktivnosti", hint: "Potvrdi e-mail ili unesi kod i token, pa dodaj podatke o aktivnosti." },
+    { title: "Podaci o aktivnosti", hint: "Za slanje uz dokaz unesi kod i token. Za ručni ili brzi unos odaberi učesnika sa liste." },
     { title: "Dokaz i dodatne informacije", hint: "Priloži dokaz ili izaberi ručni unos. Fotografija je opcionalna." },
     { title: "Pregled i potvrda", hint: "Provjeri sažetak i potvrdi slanje aktivnosti." }
   ];
@@ -100,7 +100,7 @@
     return panel;
   });
 
-  panels[0].append(emailAuth, legacyAccess, methodLabel, quickEntry, activityFields);
+  panels[0].append(legacyAccess, methodLabel, quickEntry, activityFields);
   if (proofGuide) panels[1].append(proofGuide);
   panels[1].append(proofField, photoLabel, noteLabel);
   panels[2].append(declarationLabel, submitButton);
