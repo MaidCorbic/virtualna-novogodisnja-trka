@@ -1083,83 +1083,7 @@
         </div>
     
 
-<section class="tuzla-archive-tool" id="tuzla-archive-tool" aria-labelledby="tuzla-archive-tool-title">
-        <div class="tuzla-archive-tool__heading">
-          <span class="tuzla-archive-tool__kicker">MALI ALAT ZA UČESNIKE</span>
-          <h3 id="tuzla-archive-tool-title">Tvoj napredak. Tvoj tempo.</h3>
-          <p>Prati odobrene kilometre, izračunaj tempo i prosječnu brzinu te otkrij orijentacioni trkački profil na jednom mjestu.</p>
-        </div>
-        <div class="tuzla-archive-tool__panel">
-          <div class="tuzla-archive-tool__field">
-            <label for="archive-approved-km">TVOJI ODOBRENI KILOMETRI</label>
-            <input id="archive-approved-km" type="number" min="0" max="1000" step="0.1" value="0" inputmode="decimal">
-            <small>Unesi samo kilometre sa statusom „Odobreno“ iz svog trkačkog napretka. Ovaj kalkulator ne šalje niti mijenja tvoje podatke.</small>
-            <button class="tuzla-archive-tool__sync" id="archive-sync-approved" type="button" disabled>Preuzmi kilometre iz mog napretka</button>
-            <small class="tuzla-archive-tool__sync-status" id="archive-sync-status" role="status" aria-live="polite">Prvo provjeri svoj status u odjeljku iznad.</small>
-          </div>
-          <div class="tuzla-archive-tool__result" aria-live="polite" aria-atomic="true">
-            <span id="archive-km-result-label">DO CILJA TI JE OSTALO</span>
-            <strong id="archive-km-remaining">4,0 km</strong>
-            <small id="archive-km-result-note">Cilj izazova je najmanje 4 odobrena kilometra.</small>
-            <div class="tuzla-archive-tool__bar" role="progressbar" aria-label="Napredak prema cilju od 4 kilometra" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="archive-km-progress"><span id="archive-km-progress-fill"></span></div>
-          </div>
-        </div>
 
-        <details class="tuzla-pace-tool tuzla-pace-tool--compact" id="tuzla-pace-tool">
-          <summary class="tuzla-pace-tool__heading">
-            <div>
-              <span class="tuzla-pace-tool__eyebrow">PACE LAB · LIČNA ANALIZA</span>
-              <h4 id="tuzla-pace-title">Izračunaj tempo i trkački profil</h4>
-              <p>Unesi dužinu dionice i vrijeme. Dobit ćeš tempo po kilometru, prosječnu brzinu i orijentacionu kategoriju.</p>
-            </div>
-            <span class="tuzla-pace-tool__mark" aria-hidden="true">PACE</span>
-          </summary>
-          <div class="tuzla-pace-tool__workspace">
-            <div class="tuzla-pace-tool__inputs">
-              <div class="tuzla-pace-tool__field tuzla-pace-tool__field--distance">
-                <label for="pace-distance">PREĐENA DISTANCA</label>
-                <div class="tuzla-pace-tool__input-wrap"><input id="pace-distance" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="5" placeholder="npr. 5,5"><span>km</span></div>
-              </div>
-              <div class="tuzla-pace-tool__field">
-                <label for="pace-time-minutes">VRIJEME · MINUTE</label>
-                <div class="tuzla-pace-tool__input-wrap"><input id="pace-time-minutes" type="number" min="0" max="999" step="1" value="30" inputmode="numeric"><span>min</span></div>
-              </div>
-              <div class="tuzla-pace-tool__field">
-                <label for="pace-time-seconds">SEKUNDE</label>
-                <div class="tuzla-pace-tool__input-wrap"><input id="pace-time-seconds" type="number" min="0" max="59" step="1" value="0" inputmode="numeric"><span>sec</span></div>
-              </div>
-              <p class="tuzla-pace-tool__input-hint">Primjer: 5 km za 30 minuta i 0 sekundi.</p>
-            </div>
-            <div class="tuzla-pace-tool__results" aria-live="polite" aria-atomic="true">
-              <div class="tuzla-pace-tool__metric">
-                <span>PROSJEČNI TEMPO</span>
-                <strong id="pace-value">6:00 <small>min/km</small></strong>
-              </div>
-              <div class="tuzla-pace-tool__metric">
-                <span>PROSJEČNA BRZINA</span>
-                <strong id="speed-value">10,0 <small>km/h</small></strong>
-              </div>
-              <div class="tuzla-pace-tool__rank" id="pace-rank" data-level="steady">
-                <div class="tuzla-pace-tool__rank-top"><span>ORIJENTACIONI TRKAČKI PROFIL</span><span class="tuzla-pace-tool__rank-tag" id="pace-rank-tag">04 · STABILAN</span></div>
-                <strong id="pace-rank-title">Stabilan rekreativac</strong>
-                <p id="pace-rank-note">Ujednačen rekreativni ritam. Dobar temelj za razvoj izdržljivosti.</p>
-                <div class="tuzla-pace-tool__meter" role="progressbar" aria-label="Orijentaciona kategorija tempa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" id="pace-meter"><span id="pace-meter-fill"></span></div>
-              </div>
-            </div>
-          </div>
-          <div class="tuzla-pace-projections" aria-live="polite" aria-atomic="true">
-            <div class="tuzla-pace-projections__heading">
-              <span>PROJEKCIJA ZAVRŠNOG VREMENA</span>
-              
-            </div>
-            <div class="tuzla-pace-projections__grid">
-              <article><span>5 KM</span><strong id="pace-predict-5k">—</strong></article>
-              <article><span>10 KM</span><strong id="pace-predict-10k">—</strong></article>
-              <article><span>POLUmaraton · 21,1 KM</span><strong id="pace-predict-half">—</strong></article>
-            </div>
-          </div>
-        </details>
-      </section>
 
 </section>
 
@@ -2109,8 +2033,6 @@ n>
   <script src="./prominent-tuzlans.js?v=20261214-02" defer></script>
   <script src="./hero-typewriter.js?v=20261208-01" defer></script>
 <script src="./new-year-progress.js?v=20261129-03" defer></script>
-  <script src="./participant-performance-tool.js?v=20261214-02" defer></script>
-  <script src="./participant-mini-tool.js?v=20261215-01" defer></script>
   <script type="module" src="./participant-dashboard-enhancements.js?v=20261214-03"></script>
   <script type="module" src="./leaderboard-search.js?v=20261215-03"></script>
   
@@ -2216,33 +2138,6 @@ n>
 
 
 
-  <script id="archive-kilometre-calculator">
-    (() => {
-      const input = document.getElementById('archive-approved-km');
-      const remaining = document.getElementById('archive-km-remaining');
-      const label = document.getElementById('archive-km-result-label');
-      const note = document.getElementById('archive-km-result-note');
-      const progress = document.getElementById('archive-km-progress');
-      const fill = document.getElementById('archive-km-progress-fill');
-      if (!input || !remaining || !label || !note || !progress || !fill) return;
-      const format = value => value.toLocaleString('bs-BA', {minimumFractionDigits:1, maximumFractionDigits:1});
-      const update = () => {
-        const entered = Number(input.value);
-        const km = Number.isFinite(entered) ? Math.max(0, Math.min(1000, entered)) : 0;
-        const left = Math.max(0, 4 - km);
-        const percent = Math.min(100, (km / 4) * 100);
-        remaining.textContent = left > 0 ? format(left) + ' km' : 'Cilj ostvaren';
-        label.textContent = left > 0 ? 'DO CILJA TI JE OSTALO' : 'ČESTITAMO';
-        note.textContent = left > 0
-          ? 'Odobreno ' + format(km) + ' od potrebna 4,0 km.'
-          : 'Imaš ' + format(km - 4) + ' km više od minimalnog uslova.';
-        fill.style.width = percent + '%';
-        progress.setAttribute('aria-valuenow', String(Math.min(4, km)));
-      };
-      input.addEventListener('input', update);
-      update();
-    })();
-  </script>
 
   <aside class="baric-notice" id="baric-notice" role="dialog" aria-label="Memorijalna obavijest povodom tragedije u Bariču" aria-modal="false" hidden>
     <div class="baric-notice__topline">
