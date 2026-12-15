@@ -239,19 +239,19 @@ Deno.serve(async (req: Request) => {
       if (body?.session_token) {
         const session = await getParticipantSession(body.session_token);
         if (session.error) return session.error;
+        const unreadResult = await db.from("race_chat_messages").select("id",{count:"exact",head:true}).eq("room_key","main").is("seen_at",null).is("hidden_at",null).neq("participant_id",session.participant.id);
+        if (unreadResult.error) throw unreadResult.error;
         const seenAt = new Date().toISOString();
         const { error: seenError } = await db.from("race_chat_messages")
           .update({ seen_at: seenAt })
           .eq("room_key", "main").is("seen_at", null).is("hidden_at", null)
           .or("participant_id.is.null,participant_id.neq." + session.participant.id);
         if (seenError) throw seenError;
-        const [messages, typingResult, unreadResult] = await Promise.all([
+        const [messages, typingResult] = await Promise.all([
           listMessages(session.participant.id, false),
-          db.from("race_chat_typing").select("participant_id").neq("participant_id",session.participant.id).gt("updated_at",new Date(Date.now()-12000).toISOString()),
-          db.from("race_chat_messages").select("id",{count:"exact",head:true}).eq("room_key","main").is("seen_at",null).is("hidden_at",null).neq("participant_id",session.participant.id)
+          db.from("race_chat_typing").select("participant_id").neq("participant_id",session.participant.id).gt("updated_at",new Date(Date.now()-12000).toISOString())
         ]);
         if (typingResult.error) throw typingResult.error;
-        if (unreadResult.error) throw unreadResult.error;
         return json(200, { success: true, messages, typing_count:(typingResult.data||[]).length, unread_count:unreadResult.count||0 });
       }
       const admin = await getAdmin();
