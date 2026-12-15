@@ -2018,3 +2018,23 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
     transform:translateX(-8px) !important;
   }
 }
+
+
+/* Compact the desktop navigation at tablet-width desktop viewports. */
+@media (hover: hover) and (pointer: fine) and (min-width: 951px) and (max-width: 1279px) {
+  .site-header .header-inner { gap: 8px !important; }
+  .site-header .brand { flex: 0 0 132px !important; width: 132px !important; min-width: 132px !important; max-width: 132px !important; gap: 7px !important; }
+  .site-header .brand-logo { flex: 0 0 38px !important; width: 38px !important; height: 38px !important; }
+  .site-header .brand-copy strong { font-size: 12px !important; }
+  .site-header .brand-copy small { font-size: 7px !important; }
+  .site-header #glavna-navigacija { flex: 1 1 0 !important; min-width: 0 !important; gap: 2px !important; }
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#ucesce"],
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#pravila"],
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#poredak"],
+  .site-header #glavna-navigacija .nav-group-participant > a.nav-workflow-register { padding-inline: 4px !important; font-size: 9px !important; }
+  .site-header #glavna-navigacija .nav-group-settings { gap: 3px !important; margin-left: 3px !important; }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools { gap: 2px !important; }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > button { flex-basis: 28px !important; width: 28px !important; min-width: 28px !important; }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > .language-picker,
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools .language-picker select { flex-basis: 44px !important; width: 44px !important; min-width: 44px !important; }
+}
