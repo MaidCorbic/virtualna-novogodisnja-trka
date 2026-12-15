@@ -1,0 +1,109 @@
+/* Admin control centre refresh — desktop and mobile */
+.admin-header{padding-inline:max(18px,calc((100vw - 1600px)/2));box-shadow:0 5px 24px rgba(9,27,45,.045)}
+.admin-brand img{width:44px;height:44px}
+.admin-shell{width:min(1680px,calc(100% - 40px));margin:24px auto 64px}
+.dashboard-heading{border-radius:22px;background:radial-gradient(ellipse at 88% 0%,color-mix(in srgb,var(--gold-soft) 80%,transparent),transparent 42%),var(--paper)}
+.dashboard-heading h1{letter-spacing:-.06em}
+.admin-workspace{grid-template-columns:260px minmax(0,1fr);gap:20px}
+.admin-sidebar{border-radius:17px;box-shadow:0 18px 40px rgba(8,25,42,.16)}
+.admin-sidebar-head{padding:19px 15px 14px}
+.admin-sidebar-search input{border-radius:10px}
+.admin-quick-nav{gap:13px;padding:5px 11px 16px}
+.admin-quick-nav a{min-height:40px;padding:9px 10px;border-radius:9px;font-size:10px}
+.admin-content-column{gap:16px}
+.stats-grid{gap:12px}
+.stat-card{border-radius:15px;transition:transform .18s,border-color .18s,box-shadow .18s}
+.stat-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--gold) 45%,var(--line));box-shadow:var(--shadow-strong)}
+.data-panel,.admin-analytics{padding:22px;border-radius:17px}
+.section-heading{gap:16px}
+.section-heading h2{letter-spacing:-.035em}
+.toolbar,.quality-toolbar,.audit-toolbar,.contact-inbox-toolbar{padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--paper-soft)}
+.table-wrap{max-width:100%;border:1px solid var(--line);border-radius:13px;overscroll-behavior-x:contain}
+.table-wrap table{border-collapse:separate;border-spacing:0}
+.table-wrap thead th{position:sticky;top:0;z-index:1;background:var(--paper-soft)}
+.table-wrap tbody tr{transition:background .12s}
+.table-wrap tbody tr:hover{background:var(--blue-bg)}
+.admin-shell input:not([type=checkbox]):not([type=radio]):not([type=hidden]),.admin-shell select,.admin-shell textarea{border-radius:10px}
+.admin-shell .button{min-height:42px;border-radius:10px}
+.admin-shell .button-primary{box-shadow:0 7px 18px rgba(16,43,69,.16)}
+.admin-shell .button:active{transform:translateY(1px)}
+.admin-footer{padding:20px;text-align:center;color:var(--muted);font-size:10px}
+@media(max-width:1100px){
+ .admin-workspace{grid-template-columns:220px minmax(0,1fr);gap:14px}
+ .data-panel,.admin-analytics{padding:17px}
+ .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+ .admin-shell{width:min(100% - 28px,760px);margin:16px auto 42px}
+ .admin-workspace{grid-template-columns:minmax(0,1fr);gap:12px}
+ .admin-sidebar{position:relative;top:auto;max-height:none;overflow:visible}
+ .admin-sidebar-head{min-height:58px}
+ .admin-mobile-nav-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:39px;padding:8px 12px;border:1px solid rgba(255,255,255,.2);border-radius:9px;background:rgba(255,255,255,.08);color:#fff;font-size:10px;font-weight:800}
+ .admin-sidebar-search{padding-bottom:12px}
+ .admin-quick-nav{display:none;max-height:min(58vh,460px);overflow:auto;padding:4px 12px 14px}
+ .admin-sidebar.is-open .admin-quick-nav{display:grid}
+ .admin-nav-group-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .admin-quick-nav a{min-height:42px}
+ .dashboard-heading{min-height:0;padding:24px;border-radius:17px}
+ .admin-content-column{gap:12px}
+}
+@media(max-width:680px){
+ .admin-header{min-height:60px;padding:8px 12px;gap:8px}
+ .admin-brand{gap:7px}
+ .admin-brand img{width:34px;height:34px}
+ .admin-brand strong{font-size:10px}
+ .admin-brand small{font-size:7px}
+ .admin-header-actions{gap:6px}
+ .admin-header-actions .button,.admin-header-actions .back-link{min-height:35px;padding:7px 9px;font-size:9px}
+ .admin-shell{width:calc(100% - 20px);margin:12px auto 32px}
+ .dashboard-heading{align-items:flex-start;gap:12px;padding:18px 16px}
+ .dashboard-heading h1{font-size:29px}
+ .dashboard-heading .intro{font-size:11px}
+ .dashboard-heading>#logout-button{width:100%}
+ .admin-heading-refresh{width:100%}
+ .admin-sidebar{border-radius:13px}
+ .admin-sidebar-head{padding:12px}
+ .admin-sidebar-search{padding-inline:11px}
+ .admin-nav-group-links{grid-template-columns:1fr}
+ .admin-quick-nav{gap:10px}
+ .admin-quick-nav a{min-height:40px}
+ .admin-content-column{gap:10px}
+ .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .stat-card{min-height:104px;padding:12px;border-radius:12px}
+ .stat-card strong{font-size:24px}
+ .stat-card span{font-size:7px;letter-spacing:.07em}
+ .stat-card small{font-size:8px}
+ .data-panel,.admin-analytics{padding:14px!important;border-radius:14px}
+ .section-heading{align-items:flex-start;flex-direction:column;gap:9px;margin-bottom:12px}
+ .section-heading h2{font-size:18px}
+ .section-meta{font-size:9px}
+ .admin-heading-actions{width:100%;align-items:stretch}
+ .admin-heading-actions .button{flex:1}
+ .toolbar,.quality-toolbar,.audit-toolbar,.contact-inbox-toolbar{grid-template-columns:minmax(0,1fr)!important;gap:9px;padding:10px}
+ .toolbar>*{grid-column:1!important;grid-row:auto!important}
+ .toolbar label,.quality-toolbar label{display:grid;gap:5px}
+ .admin-shell input:not([type=checkbox]):not([type=radio]):not([type=hidden]),.admin-shell select{min-height:43px;font-size:16px}
+ .admin-shell textarea{font-size:16px}
+ .table-wrap{border-radius:10px}
+ .table-wrap table{min-width:680px}
+ .table-pagination{display:flex;flex-wrap:wrap;gap:6px}
+ .table-pagination>*{min-height:38px}
+ .row-actions,.admin-heading-actions{flex-wrap:wrap}
+ .row-actions .button{flex:1}
+ .public-notice-form,.community-goal-admin-form,.operations-form,.operations-form-row{grid-template-columns:minmax(0,1fr)}
+ .public-notice-message-field,.operations-card-wide{grid-column:1}
+ .admin-work-grid,.operations-grid,.analytics-grid,.advanced-analytics-grid,.health-grid,.quality-summary-grid,.community-admin-grid,.activity-tools-grid{grid-template-columns:minmax(0,1fr)}
+ .activity-bulk-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}
+ .activity-bulk-toolbar>*{min-width:0}
+ .activity-bulk-toolbar .activity-select-all,.activity-bulk-toolbar>span{grid-column:1/-1}
+}
+@media(max-width:390px){
+ .admin-header-actions .admin-theme-toggle{max-width:105px;white-space:normal;line-height:1.15}
+ .admin-header-actions .back-link{font-size:8px}
+ .stats-grid{grid-template-columns:1fr 1fr}
+ .stat-card{min-height:98px;padding:10px}
+ .stat-card strong{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){
+ .admin-shell *, .admin-header *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
