@@ -2222,3 +2222,17 @@ html[data-theme="light"] #poredak .leaderboard-search__empty {
   #poredak .leaderboard-search__field input{min-height:50px!important;padding:11px 12px!important;font-size:15px!important}
   #poredak .leaderboard-search__field button{flex-basis:40px!important;width:40px!important;height:40px!important}
 }
+
+
+/* LEADERBOARD SEARCH — highlight participant kilometres with a warmer premium accent */
+#poredak .leaderboard-search-result__stats strong{
+  color:#f0d39a!important;
+  background:linear-gradient(180deg,#fff0c9 0%,#f0d39a 48%,#d8ad68 100%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  text-shadow:0 2px 12px rgba(222,183,112,.12)!important;
+}
+#poredak .leaderboard-search-result__stats small{
+  color:#e1d4bb!important;
+}
