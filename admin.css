@@ -431,7 +431,7 @@ body:has(#login-panel:not([hidden])) .login-panel{width:min(1000px,100%);margin:
   #login-panel .password-input-wrap{position:relative!important;width:100%!important}
   #login-panel .password-toggle{position:absolute!important;right:6px!important;min-height:40px!important;min-width:40px!important}
   #login-panel #login-button{width:100%!important;min-height:48px!important;margin-top:7px!important}
-  #login-panel .password-recovery-link{width:100%!important;min-height:36px!important}
+  #login-panel .password-recovery-link{width:100%!important;min-height:40px!important}
   #login-panel .security-note{margin-top:13px!important;padding-top:10px!important;font-size:9px!important}
   #login-panel .login-form-panel .status-message{margin-top:8px!important}
 }
