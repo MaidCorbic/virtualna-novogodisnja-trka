@@ -152,20 +152,32 @@ Deno.serve(async (req: Request) => {
 
     async function listMessages(participantId: string | null, adminMode: boolean) {
       let query = db.from("race_chat_messages")
-        .select("id,room_key,sender_role,participant_id,sender_label,body,pinned_at,hidden_at,created_at,seen_at,avatar_url")
+        .select("id,room_key,sender_role,participant_id,sender_label,body,pinned_at,hidden_at,created_at,seen_at")
         .eq("room_key", "main").order("created_at", { ascending: false }).limit(500);
       if (!adminMode) query = query.is("hidden_at", null);
       const { data, error } = await query;
       if (error) throw error;
-      return (data || []).reverse().map((row: Record<string, any>) => ({
+      const rows = (data || []).reverse();
+      const participantIds = [...new Set(rows.map((row: Record<string, any>) => row.participant_id).filter(Boolean))];
+      const avatarById: Record<string, string> = {};
+      const nameById: Record<string, string> = {};
+      if (participantIds.length) {
+        const { data: profiles, error: profileError } = await db.from("participants").select("id,full_name,chat_avatar_url").in("id", participantIds);
+        if (profileError) throw profileError;
+        for (const profile of profiles || []) {
+          if (profile.chat_avatar_url) avatarById[profile.id] = profile.chat_avatar_url;
+          if (profile.full_name) nameById[profile.id] = profile.full_name;
+        }
+      }
+      return rows.map((row: Record<string, any>) => ({
         id: row.id,
         sender_role: row.sender_role,
-        sender_label: row.sender_label,
+        sender_label: nameById[row.participant_id] || row.sender_label,
+        avatar_url: avatarById[row.participant_id] || null,
         body: row.body,
         pinned_at: row.pinned_at,
         created_at: row.created_at,
         seen_at: row.seen_at,
-        avatar_url: row.avatar_url,
         ...(adminMode ? { hidden_at: row.hidden_at, participant_id: row.participant_id } : {}),
         is_mine: participantId ? row.participant_id === participantId : false
       }));
