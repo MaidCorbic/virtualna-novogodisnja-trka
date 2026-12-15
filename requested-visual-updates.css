@@ -1,0 +1,206 @@
+/* Final visual pass: activity tiles, participant status and notable Tuzlans. */
+
+/* "Pokret nema samo jedan oblik" — legible white heading inside a softly rounded feature panel. */
+html body #glavni-sadrzaj #aktivnosti.activities-section{
+  width:min(100% - 40px,1240px)!important;
+  max-width:1240px!important;
+  margin:38px auto 30px!important;
+  padding:clamp(28px,4vw,48px)!important;
+  border:1px solid rgba(210,187,137,.32)!important;
+  border-radius:32px!important;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(63,132,139,.28),transparent 42%),
+    radial-gradient(ellipse at 100% 100%,rgba(193,155,89,.12),transparent 37%),
+    linear-gradient(135deg,#0b1d32 0%,#12344a 56%,#0d263b 100%)!important;
+  box-shadow:0 22px 54px rgba(6,25,43,.16),inset 0 1px rgba(255,255,255,.08)!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+html body #glavni-sadrzaj #aktivnosti .activity-heading-premium{
+  max-width:850px!important;
+  margin:0 auto 30px!important;
+}
+html body #glavni-sadrzaj #aktivnosti .activity-heading-premium h2{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  text-shadow:0 2px 20px rgba(0,0,0,.2)!important;
+}
+html body #glavni-sadrzaj #aktivnosti .activity-heading-premium>p{
+  color:#d6e3ec!important;
+  max-width:720px!important;
+  margin-inline:auto!important;
+}
+html body #glavni-sadrzaj #aktivnosti .activity-proof-panel{
+  border:1px solid rgba(225,205,165,.24)!important;
+  border-radius:18px!important;
+  background:rgba(255,255,255,.075)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.07)!important;
+}
+html body #glavni-sadrzaj #aktivnosti .activity-proof-panel strong{
+  color:#fff!important;
+}
+html body #glavni-sadrzaj #aktivnosti .activity-proof-panel p{
+  color:#d5e2e9!important;
+}
+
+/* Hero carousel: each scene fills both wide desktop and narrow mobile viewports cleanly. */
+#pocetak .hero-carousel-slide{background:#0a2039!important}
+#pocetak .hero-carousel-slide img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center 48%!important;
+}
+#pocetak .hero-carousel-slide:nth-child(2) img{object-position:center 46%!important}
+#pocetak .hero-carousel-slide:nth-child(3) img{object-position:center 52%!important}
+#pocetak .hero-carousel-slide:nth-child(5) img{object-position:center 48%!important}
+#pocetak .hero-carousel-slide:nth-child(8) img{object-position:center 45%!important}
+@media(max-width:760px){
+  #pocetak .hero-carousel-slide img{object-position:center 48%!important}
+  #pocetak .hero-carousel-slide:nth-child(2) img{object-position:center 54%!important}
+  #pocetak .hero-carousel-slide:nth-child(3) img{object-position:center 48%!important}
+  #pocetak .hero-carousel-slide:nth-child(5) img{object-position:center 50%!important}
+  #pocetak .hero-carousel-slide:nth-child(8) img{object-position:center 42%!important}
+  #pocetak .hero-carousel-slide.is-active img{transform:scale(1.055)!important}
+}
+
+/* Desktop: center the access-token control beneath the BIB/code field. */
+html body #glavni-sadrzaj #provjera-statusa .participant-status-form>.participant-status-token-field{
+  grid-column:1 / -1!important;
+  width:min(100%,520px)!important;
+  justify-self:center!important;
+  margin-inline:auto!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-status-token-field>span{
+  justify-content:center!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-token-control{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  width:100%!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-token-control>input{
+  width:100%!important;
+  padding-right:92px!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-token-toggle{
+  position:absolute!important;
+  right:8px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:66px!important;
+  min-height:34px!important;
+  padding:6px 9px!important;
+  border:1px solid rgba(97,133,155,.24)!important;
+  border-radius:8px!important;
+  background:#eef4f7!important;
+  color:#244a60!important;
+  font:800 10px/1.1 Inter,system-ui,sans-serif!important;
+  cursor:pointer!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-token-toggle:hover{
+  background:#e2edf2!important;
+  border-color:#9db8c5!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-token-toggle:focus-visible{
+  outline:2px solid #b89050!important;
+  outline-offset:2px!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-bib-hint{
+  color:#6c8190!important;
+  font-size:10px!important;
+  line-height:1.45!important;
+  font-weight:550!important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj #provjera-statusa .participant-token-toggle{
+  border-color:#405c70!important;
+  background:#263e50!important;
+  color:#e5f0f6!important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj #provjera-statusa .participant-bib-hint{
+  color:#b9cad5!important;
+}
+@media(max-width:760px){
+  html body #glavni-sadrzaj #provjera-statusa .participant-status-form>.participant-status-token-field{
+    grid-column:1!important;
+    width:100%!important;
+    max-width:520px!important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .participant-status-token-field>span{
+    justify-content:flex-start!important;
+    text-align:left!important;
+  }
+}
+
+/* Tuzlanska imena: warmer, more dimensional hover on desktop; clear press feedback on touch. */
+html body #tuzla-notable-people .tuzla-person-card{
+  transform:translateY(0);
+  transform-origin:center bottom;
+  transition:
+    transform .34s cubic-bezier(.2,.75,.25,1),
+    border-color .28s ease,
+    box-shadow .34s ease,
+    background .3s ease!important;
+  will-change:transform;
+}
+html body #tuzla-notable-people .tuzla-person-photo{
+  transition:transform .65s cubic-bezier(.2,.75,.25,1),filter .4s ease!important;
+}
+html body #tuzla-notable-people .tuzla-person-copy h3{
+  transition:color .25s ease,text-shadow .25s ease!important;
+}
+@media(hover:hover) and (pointer:fine){
+  html body #tuzla-notable-people .tuzla-person-card:hover,
+  html body #tuzla-notable-people .tuzla-person-card:focus-within{
+    transform:translateY(-9px) scale(1.012)!important;
+    border-color:rgba(240,211,151,.88)!important;
+    background:linear-gradient(155deg,rgba(255,255,255,.17),rgba(255,255,255,.065))!important;
+    box-shadow:0 28px 54px rgba(0,0,0,.34),0 0 0 1px rgba(221,191,131,.12)!important;
+  }
+  html body #tuzla-notable-people .tuzla-person-card:hover .tuzla-person-photo,
+  html body #tuzla-notable-people .tuzla-person-card:focus-within .tuzla-person-photo{
+    transform:scale(1.085)!important;
+    filter:saturate(1.13) contrast(1.05)!important;
+  }
+  html body #tuzla-notable-people .tuzla-person-card:hover .tuzla-person-copy h3,
+  html body #tuzla-notable-people .tuzla-person-card:focus-within .tuzla-person-copy h3{
+    color:#f4d99f!important;
+    -webkit-text-fill-color:#f4d99f!important;
+    text-shadow:0 0 18px rgba(229,190,117,.18)!important;
+  }
+  html body #tuzla-notable-people .tuzla-person-link{
+    transition:color .2s ease,letter-spacing .2s ease!important;
+  }
+  html body #tuzla-notable-people .tuzla-person-card:hover .tuzla-person-link{
+    color:#ffe7b5!important;
+    letter-spacing:.14em!important;
+  }
+}
+@media(hover:none){
+  html body #tuzla-notable-people .tuzla-person-card:active{
+    transform:scale(.985)!important;
+    border-color:rgba(240,211,151,.9)!important;
+    box-shadow:0 12px 28px rgba(0,0,0,.3),0 0 0 2px rgba(221,191,131,.13)!important;
+  }
+  html body #tuzla-notable-people .tuzla-person-card:active .tuzla-person-photo{
+    filter:saturate(1.1)!important;
+  }
+  html body #tuzla-notable-people .tuzla-person-link:active{
+    color:#ffe7b5!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html body #tuzla-notable-people .tuzla-person-card,
+  html body #tuzla-notable-people .tuzla-person-photo,
+  html body #tuzla-notable-people .tuzla-person-copy h3,
+  html body #tuzla-notable-people .tuzla-person-link{
+    transition:none!important;
+    will-change:auto!important;
+  }
+}
