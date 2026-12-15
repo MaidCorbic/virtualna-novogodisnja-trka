@@ -2,6 +2,7 @@ import { raceSupabase } from "./supabase-client.js";
 
 const panel = document.querySelector("#admin-race-chat");
 const chatNavLink = document.querySelector('.admin-quick-nav a[href="#admin-race-chat"]');
+const recoveryCallbackInUrl = /type=recovery|[?&]code=/i.test(window.location.hash + window.location.search);
 const messagesHost = document.querySelector("#admin-race-chat-messages");
 const reportsHost = document.querySelector("#admin-race-chat-reports");
 const status = document.querySelector("#admin-race-chat-status");
@@ -196,13 +197,21 @@ form?.addEventListener("submit", async event => {
   }
 });
 refreshButton?.addEventListener("click", () => load());
-raceSupabase.auth.onAuthStateChange(() => {
-  window.setTimeout(async () => {
-    await checkPermission();
-    if (authorized) await load();
-  }, 0);
-});
-checkPermission().then(ok => { if (ok) load(); }).catch(() => {
+if (recoveryCallbackInUrl) {
+  // Password recovery flow must not trigger chat/admin permission RPC calls.
+  stop();
   if (panel) panel.hidden = true;
-  setStatus("Pristup moderatorskom chatu trenutno nije moguće provjeriti.", "error");
-});
+  if (chatNavLink) chatNavLink.hidden = true;
+} else {
+  raceSupabase.auth.onAuthStateChange(() => {
+    window.setTimeout(async () => {
+      await checkPermission();
+      if (authorized) await load();
+    }, 0);
+  });
+  checkPermission().then(ok => { if (ok) load(); }).catch(() => {
+    if (panel) panel.hidden = true;
+    if (chatNavLink) chatNavLink.hidden = true;
+    setStatus("Pristup moderatorskom chatu trenutno nije moguće provjeriti.", "error");
+  });
+}
