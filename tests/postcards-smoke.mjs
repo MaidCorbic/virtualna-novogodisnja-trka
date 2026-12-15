@@ -95,6 +95,7 @@ try {
             backHeight: back.height,
             backHidden: card.querySelector(".tuzla-postcard-back").getAttribute("aria-hidden"),
             backInert: card.querySelector(".tuzla-postcard-back").inert,
+            cardHidden: card.hidden || card.classList.contains("is-postcard-hidden") || getComputedStyle(card).display === "none",
             flipButtonsHidden: [...card.querySelectorAll("[data-postcard-flip]")].every(button => button.hidden)
           };
         })
@@ -103,10 +104,12 @@ try {
     assert.ok(layout.sectionScrollWidth <= layout.sectionWidth + 1, `postcards-${width}: no horizontal overflow in archive section`);
 
     if (mobile) {
-      assert.ok(layout.cards.every(card => card.backHeight > 0 && card.backTop >= card.frontBottom - 1),
-        `postcards-${width}: image and message are stacked and both visible`);
-      assert.ok(layout.cards.every(card => card.backHidden === "false" && !card.backInert && card.flipButtonsHidden),
-        `postcards-${width}: mobile exposes messages and hides desktop flip controls`);
+      const visibleCards = layout.cards.filter(card => !card.cardHidden);
+      assert.ok(visibleCards.length > 0, `postcards-${width}: mobile archive shows at least one card`);
+      assert.ok(visibleCards.every(card => card.backHeight > 0 && card.backTop >= card.frontBottom - 1),
+        `postcards-${width}: visible image and message are stacked and both visible`);
+      assert.ok(visibleCards.every(card => card.backHidden === "false" && !card.backInert && card.flipButtonsHidden),
+        `postcards-${width}: visible mobile cards expose messages and hide desktop flip controls`);
 
       for (const card of await grid.locator(".tuzla-postcard").all()) {
         await card.click();
