@@ -29,7 +29,7 @@ jobs:
         run: npm install --no-save playwright
       - name: Install Chromium
         if: always()
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install chromium
       - name: Start static site
         if: always()
         run: |
