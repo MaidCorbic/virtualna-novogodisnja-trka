@@ -2054,3 +2054,35 @@ input[type="checkbox"] {
     grid-column: 1 / -1 !important;
   }
 }
+
+
+/* Ensure the phone drawer and its descendants stay measurable while expanded. */
+@media (max-width:760px) {
+  html body .site-header:not(.is-footer-visible) #glavna-navigacija.is-open,
+  html body .site-header #glavna-navigacija.is-open[aria-hidden="false"] {
+    display:grid !important;
+    visibility:visible !important;
+    opacity:1 !important;
+    position:fixed !important;
+    top:calc(68px + env(safe-area-inset-top, 0px)) !important;
+    left:16px !important;
+    right:16px !important;
+    width:auto !important;
+    max-width:none !important;
+    height:auto !important;
+    min-height:0 !important;
+    max-height:min(68vh,520px) !important;
+    transform:none !important;
+    pointer-events:auto !important;
+    z-index:1200 !important;
+  }
+  html body .site-header #glavna-navigacija.is-open .nav-group-settings,
+  html body .site-header #glavna-navigacija.is-open .nav-group-settings > .nav-admin {
+    display:flex !important;
+    visibility:visible !important;
+    opacity:1 !important;
+    width:100% !important;
+    min-width:0 !important;
+    box-sizing:border-box !important;
+  }
+}

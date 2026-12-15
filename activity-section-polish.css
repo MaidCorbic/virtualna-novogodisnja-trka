@@ -175,14 +175,15 @@ html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points p{
   line-height:1.65!important;
 }
 
-/* The three requested supporting sentences stay on one line on desktop. */
+/* Let the activity submission instructions wrap naturally within their card. */
 @media(min-width:1024px){
   html body #glavni-sadrzaj #dostava-aktivnosti .activity-submit-intro-line{
-    white-space:nowrap!important;
-    overflow-wrap:normal!important;
-    font-size:12px!important;
-    letter-spacing:-.012em!important;
-    line-height:1.5!important;
+    white-space:normal!important;
+    text-wrap:pretty!important;
+    overflow-wrap:break-word!important;
+    font-size:13px!important;
+    letter-spacing:0!important;
+    line-height:1.65!important;
   }
   html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples-heading .activity-proof-desktop-line{
     width:100%!important;

@@ -46,6 +46,25 @@
     frame = window.requestAnimationFrame(checkFooter);
   };
 
+  const syncOpenMenu = () => {
+    window.requestAnimationFrame(() => {
+      const isOpen = menu?.classList.contains("is-open") || menuButton?.getAttribute("aria-expanded") === "true";
+      if (isOpen) {
+        header.classList.remove("is-footer-visible");
+        header.setAttribute("aria-hidden", "false");
+        if ("inert" in header) header.inert = false;
+      } else {
+        lastFooterState = null;
+        scheduleCheck();
+      }
+    });
+  };
+  menuButton?.addEventListener("click", syncOpenMenu);
+  if (menu && "MutationObserver" in window) {
+    const menuStateObserver = new MutationObserver(syncOpenMenu);
+    menuStateObserver.observe(menu, { attributes: true, attributeFilter: ["class"] });
+  }
+
   window.addEventListener("scroll", scheduleCheck, { passive: true });
   window.addEventListener("resize", scheduleCheck, { passive: true });
   window.addEventListener("pageshow", scheduleCheck);

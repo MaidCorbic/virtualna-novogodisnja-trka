@@ -4065,3 +4065,14 @@ html[data-palette="light"] #nagrade .finisher-award-label{
 #poredak .public-club-ranking-list{grid-template-columns:minmax(0,1fr);gap:8px!important}
 }
 @media(prefers-reduced-motion:reduce){#provjera-statusa *,#poredak .public-club-ranking *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* The sticky header must not slide away while its navigation drawer is open. */
+@media (max-width:760px) {
+  html body .site-header:has(.menu-toggle[aria-expanded="true"]) {
+    transform:translateY(0) !important;
+    visibility:visible !important;
+    opacity:1 !important;
+    pointer-events:auto !important;
+  }
+}
