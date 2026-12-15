@@ -76,6 +76,7 @@ export async function mountRaceChat({ host, participantCode, accessToken }) {
     if (stopped) return;
     stopped = true;
     if (timer) window.clearInterval(timer);
+    if (sessionToken) invoke({ action: "revoke", session_token: sessionToken }).catch(() => {});
     document.removeEventListener("race-participant-session-ended", stop);
     document.removeEventListener("visibilitychange", onVisibility);
     window.removeEventListener("beforeunload", stop);
