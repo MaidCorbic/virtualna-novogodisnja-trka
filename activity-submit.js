@@ -588,7 +588,7 @@ if (form) {
         : t("Slanje aktivnosti trenutno nije otvoreno prema rokovima događaja.");
     }
   }).catch((error) => {
-    fieldset.disabled = true;
+    fieldset.disabled = false;
     form.dataset.eventSettingsLoaded = "true";
     form.dataset.activityWindowOpen = "false";
     form.dispatchEvent(new CustomEvent("activity-window-state", { detail: { open: false } }));
