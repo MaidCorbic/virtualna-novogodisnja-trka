@@ -90,7 +90,7 @@ html[data-palette="dark"] .public-leaderboard .leaderboard-table tbody tr.leader
   }
   html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table {
     width: max-content !important;
-    min-width: 760px !important;
+    min-width: 0 !important;
     table-layout: auto !important;
   }
   html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table th,
