@@ -41,6 +41,18 @@ Deno.serve(async (req) => {
   const admin = createClient(supabaseUrl, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false }
   });
+
+  // Remove expired one-time chat sessions and old hashed-IP login throttles.
+  const staleSessionCutoff = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000).toISOString();
+  const staleAuthCutoff = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000).toISOString();
+  const [chatSessionCleanup, chatAuthCleanup] = await Promise.all([
+    admin.from("race_chat_sessions").delete().lt("expires_at", staleSessionCutoff),
+    admin.from("race_chat_auth_attempts").delete().lt("window_started_at", staleAuthCutoff)
+  ]);
+  if (chatSessionCleanup.error || chatAuthCleanup.error) {
+    console.error("Chat session retention cleanup failed:", chatSessionCleanup.error?.message || chatAuthCleanup.error?.message);
+    return json(500, { error: "Expired chat session metadata could not be cleaned up." });
+  }
   const contactCutoff = addUtcMonths(now, -12);
   let contactMessagesDeleted = 0;
   while (true) {
@@ -98,11 +110,13 @@ Deno.serve(async (req) => {
 
   const evidenceCutoff = new Date(resultsPublished.getTime() + 90 * 24 * 60 * 60 * 1000);
   const participantCutoff = addUtcMonths(eventEnd, 12);
+  let chatMessagesDeleted = 0;
   if (now < evidenceCutoff) {
     return json(200, {
       success: true,
       contact_messages_deleted: contactMessagesDeleted,
       evidence_deleted: 0,
+      chat_messages_deleted: chatMessagesDeleted,
       participants_deleted: 0,
       next_evidence_cleanup_at: evidenceCutoff.toISOString(),
       next_participant_cleanup_at: participantCutoff.toISOString()
@@ -142,6 +156,27 @@ Deno.serve(async (req) => {
     evidenceDeleted += rows.length;
   }
 
+  // Chat text and its linked reports are removed 90 days after actual result publication.
+  while (true) {
+    const { data: chatRows, error: chatQueryError } = await admin.from("race_chat_messages")
+      .select("id")
+      .lt("created_at", evidenceCutoff.toISOString())
+      .order("created_at", { ascending: true })
+      .limit(500);
+    if (chatQueryError) {
+      console.error("Chat message retention query failed:", chatQueryError.message);
+      return json(500, { error: "Could not load expired chat messages." });
+    }
+    if (!chatRows?.length) break;
+    const chatIds = chatRows.map((row) => row.id);
+    const { error: chatDeleteError } = await admin.from("race_chat_messages").delete().in("id", chatIds);
+    if (chatDeleteError) {
+      console.error("Chat message retention deletion failed:", chatDeleteError.message);
+      return json(500, { error: "Expired chat messages could not be deleted." });
+    }
+    chatMessagesDeleted += chatRows.length;
+  }
+
   let participantsDeleted = 0;
   if (now >= participantCutoff && now >= evidenceCutoff) {
     while (true) {
@@ -169,6 +204,7 @@ Deno.serve(async (req) => {
     success: true,
     contact_messages_deleted: contactMessagesDeleted,
     evidence_deleted: evidenceDeleted,
+    chat_messages_deleted: chatMessagesDeleted,
     participants_deleted: participantsDeleted,
     evidence_cutoff: evidenceCutoff.toISOString(),
     participant_cutoff: participantCutoff.toISOString()
