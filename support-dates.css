@@ -155,7 +155,10 @@
 #prijavi-problem .issue-report-card > .contact-form-top {
   display: flex !important;
   align-items: center !important;
-  justify-content: space-between !important;
+  justify-content: center !important;
+  text-align: center !important;
+  position: relative !important;
+  padding-right: 36px !important;
   gap: 12px !important;
   margin: 0 0 19px !important;
   padding: 3px 0 14px !important;
@@ -167,6 +170,9 @@
   line-height: 1.5 !important;
 }
 #prijavi-problem .issue-report-card > .contact-form-top > span {
+  position: absolute !important;
+  right: 0 !important;
+  top: 0 !important;
   flex: 0 0 27px;
   display: grid;
   place-items: center;

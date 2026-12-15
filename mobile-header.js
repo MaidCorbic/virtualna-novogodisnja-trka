@@ -15,8 +15,8 @@
     const isVisible = Boolean(visible);
     if (isVisible === lastFooterState) return;
     lastFooterState = isVisible;
-    header.classList.toggle("is-footer-visible", isVisible);
     const preserveOpenMenu = isVisible && menu?.classList.contains("is-open");
+    header.classList.toggle("is-footer-visible", isVisible && !preserveOpenMenu);
     header.setAttribute("aria-hidden", String(isVisible && !preserveOpenMenu));
     if ("inert" in header) header.inert = isVisible && !preserveOpenMenu;
 

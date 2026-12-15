@@ -600,8 +600,8 @@ html[data-palette="dark"] body #glavni-sadrzaj .extended-countdown-shell{
 /* Final desktop line control: text-wrap and white-space both affect wrapping. */
 @media(min-width:1024px){
   html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading p.activity-submit-intro-line{
-    white-space:nowrap!important;
-    text-wrap:nowrap!important;
+    white-space:normal!important;
+    text-wrap:pretty!important;
     overflow-wrap:normal!important;
     font-size:12px!important;
   }
