@@ -241,12 +241,14 @@ Deno.serve(async (req: Request) => {
         if (session.error) return session.error;
         const unreadResult = await db.from("race_chat_messages").select("id",{count:"exact",head:true}).eq("room_key","main").is("seen_at",null).is("hidden_at",null).neq("participant_id",session.participant.id);
         if (unreadResult.error) throw unreadResult.error;
-        const seenAt = new Date().toISOString();
-        const { error: seenError } = await db.from("race_chat_messages")
-          .update({ seen_at: seenAt })
-          .eq("room_key", "main").is("seen_at", null).is("hidden_at", null)
-          .or("participant_id.is.null,participant_id.neq." + session.participant.id);
-        if (seenError) throw seenError;
+        if (body?.mark_seen !== false) {
+          const seenAt = new Date().toISOString();
+          const { error: seenError } = await db.from("race_chat_messages")
+            .update({ seen_at: seenAt })
+            .eq("room_key", "main").is("seen_at", null).is("hidden_at", null)
+            .or("participant_id.is.null,participant_id.neq." + session.participant.id);
+          if (seenError) throw seenError;
+        }
         const [messages, typingResult] = await Promise.all([
           listMessages(session.participant.id, false),
           db.from("race_chat_typing").select("participant_id").neq("participant_id",session.participant.id).gt("updated_at",new Date(Date.now()-12000).toISOString())
@@ -315,7 +317,7 @@ Deno.serve(async (req: Request) => {
       }
       const { data: message, error: insertError } = await db.from("race_chat_messages").insert({
         room_key: "main", sender_role: senderRole, participant_id: participantId, admin_id: adminId,
-        sender_label: senderLabel, body: messageText,
+        sender_label: senderLabel, body: messageText || "📷 Fotografija",
         reply_to: body?.reply_to || null,
         attachment_url: body?.attachment_url || null,
         attachment_type: body?.attachment_type || null,
