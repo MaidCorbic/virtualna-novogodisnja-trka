@@ -511,3 +511,10 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools #theme-toggle.is-active {
   color: #17314b !important;
   -webkit-text-fill-color: #17314b !important;
 }
+
+
+/* Preserve the intended translucent glass effect on holiday countdown tiles. */
+html body .new-year-countdown__unit {
+  -webkit-backdrop-filter: blur(3px) !important;
+  backdrop-filter: blur(3px) !important;
+}
