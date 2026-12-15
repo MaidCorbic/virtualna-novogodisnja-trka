@@ -409,10 +409,20 @@ if (form) {
   const quickEntry = document.querySelector("#activity-quick-entry");
   const quickName = document.querySelector("#activity-quick-name");
   const quickActive = () => methodSelect?.value === "quick";
+  const manualActive = () => methodSelect?.value === "manual";
+  const nameBasedActive = () => quickActive() || manualActive();
   const syncQuickEntry = () => {
     const active = quickActive();
-    if (quickEntry) quickEntry.hidden = !active;
-    if (quickName) { quickName.disabled = !active; quickName.required = active; }
+    const manual = manualActive();
+    const nameBased = active || manual;
+    if (quickEntry) quickEntry.hidden = !nameBased;
+    if (quickName) { quickName.disabled = !nameBased; quickName.required = nameBased; }
+    const quickTitle = document.querySelector("#activity-quick-title");
+    const quickDescription = quickEntry?.querySelector("p");
+    if (quickTitle) quickTitle.textContent = manual ? "Ručni unos bez dokaza" : "Prijavi kilometre bez dokaza";
+    if (quickDescription) quickDescription.textContent = manual
+      ? "Unesi ime i prezime tačno kako je navedeno pri registraciji. Organizator će pregledati tvoju aktivnost i napomenu prije odobrenja kilometara."
+      : "Unesi ime i prezime tačno kako je navedeno pri registraciji i broj kilometara. Datum se automatski postavlja na danas, a vrsta aktivnosti na „Ostale aktivnosti“. Organizator provjerava unos prije dodavanja kilometara u rezultate.";
     if (activityFields) activityFields.hidden = active;
     if (distanceLabel && quickEntry && activityFields) {
       if (active && distanceLabel.parentElement !== quickEntry) quickEntry.append(distanceLabel);
@@ -428,30 +438,35 @@ if (form) {
       dateField.required = !active;
       if (active) dateField.value = getSarajevoDateKey();
     }
-    if (emailAuth) emailAuth.hidden = active;
-    if (legacyAccess) legacyAccess.hidden = active;
+    if (emailAuth) {
+      emailAuth.hidden = nameBased;
+      emailAuth.querySelectorAll("input,button").forEach((control) => { control.disabled = nameBased || (control.id === "activity-email-code" && !emailChallengeId); });
+    }
+    if (legacyAccess) {
+      legacyAccess.hidden = nameBased;
+      legacyAccess.querySelectorAll("input").forEach((control) => { control.disabled = nameBased || !legacyAccess.open; });
+    }
     // A quick name-and-distance submission must not be blocked by stale or
     // incomplete credentials hidden from the participant in this mode.
     if (activityEmail) {
-      activityEmail.disabled = active || Boolean(legacyAccess?.open);
-      activityEmail.required = !active && !legacyAccess?.open && !emailSessionToken?.value;
-      activityEmail.setCustomValidity(active || legacyAccess?.open || emailSessionToken?.value ? "" : t("Potvrdi e-mail adresu ili otvori opciju za kod i token."));
+      activityEmail.disabled = nameBased || Boolean(legacyAccess?.open);
+      activityEmail.required = !nameBased && !legacyAccess?.open && !emailSessionToken?.value;
+      activityEmail.setCustomValidity(nameBased || legacyAccess?.open || emailSessionToken?.value ? "" : t("Potvrdi e-mail adresu ili otvori opciju za kod i token."));
     }
     if (emailCode) {
-      emailCode.disabled = active || !emailChallengeId;
-      emailCode.required = !active && Boolean(emailChallengeId);
+      emailCode.disabled = nameBased || !emailChallengeId;
+      emailCode.required = !nameBased && Boolean(emailChallengeId);
     }
-    if (emailVerifyButton) emailVerifyButton.disabled = active || !emailChallengeId;
+    if (emailVerifyButton) emailVerifyButton.disabled = nameBased || !emailChallengeId;
     if (codeField) {
-      codeField.disabled = active || !legacyAccess?.open;
-      codeField.required = !active && Boolean(legacyAccess?.open);
+      codeField.disabled = nameBased || !legacyAccess?.open;
+      codeField.required = !nameBased && Boolean(legacyAccess?.open);
     }
     if (tokenField) {
-      tokenField.disabled = active || !legacyAccess?.open;
-      tokenField.required = !active && Boolean(legacyAccess?.open);
+      tokenField.disabled = nameBased || !legacyAccess?.open;
+      tokenField.required = !nameBased && Boolean(legacyAccess?.open);
     }
-    const manual = methodSelect?.value === "manual";
-    const quick = methodSelect?.value === "quick";
+    const quick = active;
     if (proofInput) {
       proofInput.required = !manual && !quick;
       if (manual || quick) { proofInput.value = ""; resetEvidenceReview(); }
@@ -476,10 +491,13 @@ if (form) {
     if (form.dataset.wizardStep) return;
     const hasEmailAccess = Boolean(emailSessionToken?.value);
     const hasLegacyAccess = Boolean(codeField?.value.trim() && tokenField?.value.trim());
-    const hasQuickAccess = Boolean(quickActive() && String(quickName?.value || "").trim().length >= 2);
+    const manual = manualActive();
+    const nameAccess = Boolean(nameBasedActive() && String(quickName?.value || "").trim().length >= 2);
     const basicsReady = quickActive()
-      ? Boolean(hasQuickAccess && Number(distanceField?.value) > 0)
-      : Boolean((hasEmailAccess || hasLegacyAccess) && activityField?.value && Number(distanceField?.value) > 0 && dateField?.value);
+      ? Boolean(nameAccess && Number(distanceField?.value) > 0)
+      : manual
+        ? Boolean(nameAccess && activityField?.value && Number(distanceField?.value) > 0 && dateField?.value)
+        : Boolean((hasEmailAccess || hasLegacyAccess) && activityField?.value && Number(distanceField?.value) > 0 && dateField?.value);
     const manual = methodSelect?.value === "manual";
     const proofReady = quickActive() ? hasQuickAccess : manual ? String(noteInput?.value || "").trim().length >= 10 : Boolean(validEvidence && evidenceChecks.length === 3 && evidenceChecks.every((item) => item.checked));
     const states = [basicsReady, basicsReady && proofReady, basicsReady && proofReady && Boolean(declarationField?.checked)];
@@ -557,7 +575,7 @@ if (form) {
     const submissionMethod = String(data.get("submission_method") || "evidence");
     const file = data.get("proof");
 
-    if (submissionMethod === "quick" && String(data.get("participant_name") || "").trim().length < 2) {
+    if ((submissionMethod === "quick" || submissionMethod === "manual") && String(data.get("participant_name") || "").trim().length < 2) {
       message.textContent = t("Unesi ime i prezime učesnika.");
       message.classList.add("activity-submit-error");
       quickName?.focus();
@@ -580,9 +598,12 @@ if (form) {
     }
 
     const photo = data.get("participant_photo");
-    if (quickActive()) {
+    if (nameBasedActive()) {
       data.delete("participant_code"); data.delete("access_token"); data.delete("email_session_token");
-      data.delete("activity_email"); data.delete("activity_email_code"); data.delete("proof"); data.delete("participant_note");
+      data.delete("activity_email"); data.delete("activity_email_code");
+    }
+    if (quickActive()) {
+      data.delete("proof"); data.delete("participant_note");
       data.set("submission_method", "quick");
       data.set("activity_type", "other");
       data.set("activity_date", getSarajevoDateKey());
