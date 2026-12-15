@@ -25,10 +25,13 @@ jobs:
       - name: Type-check Supabase Edge Functions
         run: deno check supabase/functions/*/index.ts
       - name: Install browser test dependency
+        if: always()
         run: npm install --no-save playwright
       - name: Install Chromium
+        if: always()
         run: npx playwright install --with-deps chromium
       - name: Start static site
+        if: always()
         run: |
           python3 -m http.server 4173 --directory . > /tmp/site.log 2>&1 &
           echo $! > /tmp/site.pid
