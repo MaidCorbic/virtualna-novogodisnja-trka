@@ -1256,3 +1256,10 @@ body:has(#login-panel:not([hidden])) .login-panel{width:min(1000px,100%);margin:
 html[data-admin-theme="light"] #login-panel .login-form-heading .intro {
   color: #475569 !important;
 }
+
+
+html[data-admin-theme="dark"] .admin-header-actions .admin-theme-toggle {
+  background: #2e3d4d !important;
+  border-color: #455a70 !important;
+  color: #eaf2f8 !important;
+}
