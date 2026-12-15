@@ -56,3 +56,19 @@
  .race-messenger-panel { animation:raceMessengerIn .16s ease-out!important; }
  @keyframes raceMessengerIn { from { opacity:0; transform:translateY(8px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
 }
+
+.registration-result-chat-invite {
+  margin: 16px 0 0 !important;
+  padding: 13px 15px !important;
+  border: 1px solid rgba(40,128,132,.25) !important;
+  border-radius: 12px !important;
+  background: linear-gradient(120deg,rgba(225,242,240,.9),rgba(235,244,248,.9)) !important;
+  color: #285a68 !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+}
+html[data-theme="dark"] .registration-result-chat-invite {
+  border-color: rgba(117,157,184,.25) !important;
+  background: rgba(20,65,75,.3) !important;
+  color: #c4e4e3 !important;
+}
