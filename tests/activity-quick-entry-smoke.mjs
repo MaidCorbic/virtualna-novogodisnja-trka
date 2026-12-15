@@ -36,7 +36,22 @@ try {
   const quick = page.locator("#activity-quick-entry");
   const name = page.locator("#activity-quick-name");
   await method.selectOption("quick");
-  await quick.waitFor({ state: "visible" });
+  await page.waitForFunction(() => {
+    const panel = document.querySelector("#activity-quick-entry");
+    return Boolean(panel && !panel.hidden);
+  }, null, { timeout: 5000 }).catch(() => {});
+  const wizardState = await form.evaluate(form => ({
+    method: form.elements.namedItem("submission_method")?.value,
+    quickHidden: document.querySelector("#activity-quick-entry")?.hidden,
+    wizardStep: form.dataset.wizardStep,
+    wizardVisible: !document.querySelector("#activity-form-wizard")?.hidden,
+    methodParent: form.elements.namedItem("submission_method")?.closest(".activity-wizard-panel")?.dataset.step
+  }));
+  if (wizardState.quickHidden) {
+    console.error("Quick option did not open:", wizardState);
+    await page.screenshot({ path: "artifacts/quick-entry-failure.png", fullPage: true });
+  }
+  await quick.waitFor({ state: "visible", timeout: 5000 });
   assert.equal(await name.isEnabled(), true);
   assert.equal(await name.getAttribute("required"), "");
   assert.ok(await quick.evaluate(el => el.closest('.activity-wizard-panel[data-step="1"]')));
