@@ -80,7 +80,8 @@ export async function mountRaceChat({ host, participantCode, accessToken }) {
   composeFooter.append(hint, counter, send);
   form.append(textarea, composeFooter);
   root.append(header, pinned, feed, status, form);
-  host.append(root);
+  const historySection = host.querySelector('.participant-activity-history');
+  host.insertBefore(root, historySection || host.firstChild);
 
   let sessionToken = "";
   let stopped = false;
