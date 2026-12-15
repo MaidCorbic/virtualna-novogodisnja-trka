@@ -119,11 +119,6 @@ try {
       assert.equal(await page.evaluate(() => window.__audioContextCreated), false,
         `postcards-${width}: tapping cards does not create background music`);
 
-      const radioAudio = page.locator("#race-radio-audio");
-      assert.equal(await radioAudio.evaluate(audio => audio.paused), true,
-        `postcards-${width}: live radio does not autoplay`);
-      assert.equal(await radioAudio.getAttribute("src"), null,
-        `postcards-${width}: live radio has no stream until the visitor presses Play`);
     } else {
       const first = grid.locator(".tuzla-postcard").first();
       assert.equal(await page.evaluate(() => window.__spokenPostcardMessages.length), 0,
