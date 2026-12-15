@@ -1102,3 +1102,20 @@ html body #poredak .leaderboard-name-and-bib .leaderboard-new-badge {
     margin: 0 !important;
   }
 }
+
+
+/* Mobile only: centre the leaderboard kicker and title within the panel. */
+@media (max-width: 760px) {
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading > div:first-child {
+    align-items: center !important;
+    text-align: center !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading > div:first-child > .section-kicker {
+    align-self: center !important;
+    margin-inline: auto !important;
+    text-align: center !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading > div:first-child > h3 {
+    text-align: center !important;
+  }
+}
