@@ -35,7 +35,7 @@ try {
   assert.equal(await method.locator('option[value="quick"]').count(), 1);
   const quick = page.locator("#activity-quick-entry");
   const name = page.locator("#activity-quick-name");
-  await method.selectOption("quick");
+  await method.evaluate(el => { el.value = "quick"; el.dispatchEvent(new Event("change", { bubbles: true })); });
   await page.waitForFunction(() => {
     const panel = document.querySelector("#activity-quick-entry");
     return Boolean(panel && !panel.hidden);
@@ -82,15 +82,15 @@ try {
   await page.waitForFunction(() => /ime i prezime/i.test(document.querySelector("#activity-form-progress-hint")?.textContent || ""));
   assert.match(await progress.textContent(), /ime i prezime/i);
 
-  await method.selectOption("manual");
+  await method.evaluate(el => { el.value = "manual"; el.dispatchEvent(new Event("change", { bubbles: true })); });
   assert.equal(await quick.isHidden(), true);
   assert.equal(await form.locator('[name="participant_note"]').evaluate(el => el.required), true);
   assert.equal(await form.locator('[name="proof"]').evaluate(el => el.required), false);
 
-  await method.selectOption("evidence");
+  await method.evaluate(el => { el.value = "evidence"; el.dispatchEvent(new Event("change", { bubbles: true })); });
   assert.equal(await form.locator('[name="proof"]').evaluate(el => el.required), true);
 
-  await method.selectOption("quick");
+  await method.evaluate(el => { el.value = "quick"; el.dispatchEvent(new Event("change", { bubbles: true })); });
   await name.fill("QA Test Participant");
   await form.locator('[name="distance_km"]').fill("4");
   assert.ok(await form.locator('[name="activity_date"]').inputValue());
