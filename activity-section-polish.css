@@ -2115,3 +2115,13 @@ html[data-theme="dark"] #dostava-aktivnosti #activity-form-wizard .activity-subm
     box-shadow:0 5px 18px rgba(18,48,64,.10)!important;
   }
 }
+
+
+/* Unified activity submission — clear, single-flow mobile layout. */
+#dostava-aktivnosti .activity-unified-intro{margin:0 0 16px;padding:16px;border:1px solid rgba(54,117,151,.2);border-radius:14px;background:linear-gradient(145deg,rgba(229,241,248,.72),rgba(250,252,253,.96));}
+#dostava-aktivnosti .activity-unified-intro p{margin:0;color:#52697a;line-height:1.55;}
+#dostava-aktivnosti .activity-unified-intro p+p{margin-top:5px;}
+#dostava-aktivnosti .activity-unified-intro strong{color:#18354a;}
+@media(max-width:640px){#dostava-aktivnosti .activity-submit-fields{grid-template-columns:minmax(0,1fr)!important;}#dostava-aktivnosti .activity-unified-intro{padding:14px;}}
+html[data-theme="dark"] #dostava-aktivnosti .activity-unified-intro{background:linear-gradient(145deg,#1b2d38,#20343d);border-color:rgba(150,179,193,.2);}
+html[data-theme="dark"] #dostava-aktivnosti .activity-unified-intro p,html[data-theme="dark"] #dostava-aktivnosti .activity-unified-intro strong{color:#d6e3e9;}
