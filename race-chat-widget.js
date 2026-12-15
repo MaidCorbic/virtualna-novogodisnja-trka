@@ -1,0 +1,209 @@
+import { raceSupabase } from "./supabase-client.js";
+
+const make = (tag, cls = "", value = "") => {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (value) el.textContent = value;
+  return el;
+};
+const fmt = (value) => {
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? "" : new Intl.DateTimeFormat("bs-BA", { day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit" }).format(d);
+};
+async function invoke(body) {
+  const { data, error } = await raceSupabase.functions.invoke("race-chat", { body });
+  if (error) throw error;
+  if (data?.error) throw new Error(data.error);
+  return data;
+}
+
+function mount() {
+  if (document.querySelector("#race-chat-messenger")) return;
+  const shell = make("div", "race-messenger");
+  shell.id = "race-chat-messenger";
+  const launcher = make("button", "race-messenger-launcher");
+  launcher.type = "button";
+  launcher.setAttribute("aria-label", "Otvori chat trkača");
+  launcher.setAttribute("aria-expanded", "false");
+  launcher.append(make("span", "race-messenger-launcher-icon", "✉"), make("span", "race-messenger-launcher-label", "Chat trkača"));
+  const panel = make("section", "race-messenger-panel");
+  panel.hidden = true;
+  panel.setAttribute("aria-label", "Zajednički chat trkača");
+  const top = make("header", "race-messenger-top");
+  const avatar = make("span", "race-messenger-avatar", "V");
+  const heading = make("div", "race-messenger-heading");
+  heading.append(make("strong", "", "Zajednica trkača"), make("small", "", "Virtualna novogodišnja trka · beta"));
+  const close = make("button", "race-messenger-close", "×");
+  close.type = "button"; close.setAttribute("aria-label", "Zatvori chat");
+  top.append(avatar, heading, close);
+  const pinned = make("aside", "race-messenger-pinned");
+  pinned.hidden = true;
+  pinned.append(make("strong", "", "VAŽNA PORUKA ORGANIZATORA"), make("p", "race-messenger-pinned-body"));
+  const auth = make("div", "race-messenger-auth");
+  auth.append(make("div", "race-messenger-auth-mark", "✉"), make("h3", "", "Pridruži se razgovoru"), make("p", "", "Prijavi se e-mail adresom koju si koristio/la prilikom registracije za trku. Poslat ćemo ti sigurnosni link za pristup."));
+  const authForm = make("form", "race-messenger-auth-form");
+  const email = make("input", "race-messenger-email");
+  email.type = "email"; email.required = true; email.maxLength = 254; email.autocomplete = "email"; email.placeholder = "Tvoja e-mail adresa";
+  email.setAttribute("aria-label", "E-mail adresa korištena za registraciju");
+  const authButton = make("button", "race-messenger-auth-button", "Pošalji link za prijavu");
+  authButton.type = "submit";
+  authForm.append(email, authButton);
+  const authStatus = make("p", "race-messenger-auth-status");
+  authStatus.setAttribute("role", "status"); authStatus.setAttribute("aria-live", "polite");
+  auth.append(authForm, authStatus);
+  const chat = make("div", "race-messenger-chat");
+  chat.hidden = true;
+  const feed = make("div", "race-messenger-feed");
+  feed.setAttribute("role", "log"); feed.setAttribute("aria-live", "polite"); feed.setAttribute("aria-relevant", "additions text");
+  const status = make("p", "race-messenger-status"); status.setAttribute("role", "status");
+  const compose = make("form", "race-messenger-compose");
+  const input = make("textarea", "race-messenger-input");
+  input.rows = 1; input.maxLength = 600; input.required = true; input.placeholder = "Napiši poruku…";
+  input.setAttribute("aria-label", "Napiši poruku u chat");
+  const send = make("button", "race-messenger-send", "➤"); send.type = "submit"; send.setAttribute("aria-label", "Pošalji poruku");
+  compose.append(input, send);
+  const footer = make("div", "race-messenger-footer");
+  footer.append(make("span", "", "Piši pristojno i ne dijeli lične podatke."));
+  const logout = make("button", "race-messenger-logout", "Odjava"); logout.type = "button";
+  footer.append(logout);
+  chat.append(feed, status, compose, footer);
+  panel.append(top, pinned, auth, chat);
+  shell.append(launcher, panel);
+  document.body.append(shell);
+
+  let sessionToken = "";
+  let poller = null;
+  let active = false;
+  let busy = false;
+  let lastId = "";
+  let first = true;
+  let authSubscription = null;
+
+  const setStatus = (message, error = false) => { status.textContent = message; status.dataset.error = String(error); };
+  const setOpen = (open) => {
+    panel.hidden = !open;
+    launcher.setAttribute("aria-expanded", String(open));
+    launcher.classList.toggle("is-open", open);
+    if (open && active) input.focus();
+  };
+  const revoke = async () => {
+    if (poller) clearInterval(poller);
+    poller = null;
+    const token = sessionToken; sessionToken = ""; active = false;
+    if (token) { try { await invoke({ action:"revoke", session_token:token }); } catch {} }
+  };
+  const render = (messages) => {
+    const bottom = first || feed.scrollHeight - feed.scrollTop - feed.clientHeight < 80;
+    const oldTop = feed.scrollTop;
+    feed.replaceChildren();
+    if (!messages.length) feed.append(make("p", "race-messenger-empty", "Još nema poruka. Započni razgovor s trkačima."));
+    const pinnedMessage = messages.find(m => m.pinned_at);
+    pinned.hidden = !pinnedMessage;
+    pinned.querySelector(".race-messenger-pinned-body").textContent = pinnedMessage?.body || "";
+    for (const item of messages) {
+      const row = make("article", "race-messenger-message" + (item.sender_role === "organizer" ? " is-organizer" : "") + (item.is_mine ? " is-mine" : ""));
+      const bubble = make("div", "race-messenger-bubble");
+      const meta = make("div", "race-messenger-meta");
+      meta.append(make("strong", "", item.sender_label || (item.sender_role === "organizer" ? "Organizator" : "Trkač")), make("time", "", fmt(item.created_at)));
+      bubble.append(meta, make("p", "", item.body || ""));
+      row.append(bubble);
+      if (!item.is_mine) {
+        const report = make("button", "race-messenger-report", "Prijavi poruku"); report.type = "button";
+        report.addEventListener("click", async () => {
+          report.disabled = true;
+          try { await invoke({ action:"report", session_token:sessionToken, message_id:item.id, reason:"Prijava zbog spama ili neprimjerenog sadržaja." }); report.textContent = "Prijavljeno"; setStatus("Prijava je proslijeđena moderatoru."); }
+          catch(e) { report.disabled = false; setStatus(e.message || "Prijava nije uspjela.", true); }
+        });
+        row.append(report);
+      }
+      feed.append(row);
+    }
+    if (bottom) feed.scrollTop = feed.scrollHeight; else feed.scrollTop = oldTop;
+    first = false;
+  };
+  const load = async () => {
+    if (!active || !sessionToken || busy) return;
+    try {
+      const result = await invoke({ action:"list", session_token:sessionToken });
+      if (!active) return;
+      const messages = Array.isArray(result.messages) ? result.messages : [];
+      render(messages);
+      lastId = messages.at(-1)?.id || "";
+      setStatus("Povezano · poruke se osvježavaju automatski.");
+    } catch(e) {
+      setStatus(e.message || "Veza je privremeno prekinuta.", true);
+    }
+  };
+  const startSession = async () => {
+    if (busy || active) return;
+    busy = true;
+    authButton.disabled = true;
+    authStatus.textContent = "Provjeravamo prijavu…";
+    try {
+      const result = await invoke({ action:"session" });
+      sessionToken = String(result.session_token || "");
+      if (!/^[0-9a-f]{64}$/i.test(sessionToken)) throw new Error("Chat sesija nije ispravno otvorena.");
+      active = true; auth.hidden = true; chat.hidden = false;
+      setStatus("Dobro došao/la, " + String(result.sender_label || "trkaču") + ".");
+      await load();
+      poller = setInterval(() => { if (!document.hidden) load(); }, 5000);
+    } catch(e) {
+      auth.hidden = false; chat.hidden = true;
+      authStatus.textContent = e.message || "Ova e-mail adresa nema aktivnu prijavu za trku.";
+      authStatus.dataset.error = "true";
+    } finally { busy = false; authButton.disabled = false; }
+  };
+
+  authForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!authForm.reportValidity()) return;
+    authButton.disabled = true; authStatus.textContent = "Šaljemo sigurnosni link…"; authStatus.dataset.error = "false";
+    try {
+      const { error } = await raceSupabase.auth.signInWithOtp({
+        email: email.value.trim().toLowerCase(),
+        options: { shouldCreateUser: true, emailRedirectTo: window.location.origin + window.location.pathname }
+      });
+      if (error) throw error;
+      authStatus.textContent = "Link za prijavu je poslan. Otvori e-mail na ovom uređaju i klikni link. Nakon povratka na stranicu chat će se otvoriti automatski.";
+    } catch(e) {
+      authStatus.textContent = e.message || "Link nije moguće poslati. Pokušaj ponovo.";
+      authStatus.dataset.error = "true";
+    } finally { authButton.disabled = false; }
+  });
+  compose.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const message = input.value.trim();
+    if (!message || !active || busy) return;
+    busy = true; send.disabled = true; input.disabled = true; setStatus("Šaljemo poruku…");
+    try {
+      await invoke({ action:"send", session_token:sessionToken, message });
+      input.value = ""; await load(); setStatus("Poruka je poslana.");
+    } catch(e) { setStatus(e.message || "Poruku nije moguće poslati.", true); }
+    finally { busy = false; send.disabled = false; input.disabled = false; input.focus(); }
+  });
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); compose.requestSubmit(); }
+  });
+  launcher.addEventListener("click", () => setOpen(panel.hidden));
+  close.addEventListener("click", () => setOpen(false));
+  logout.addEventListener("click", async () => {
+    await revoke();
+    await raceSupabase.auth.signOut();
+    chat.hidden = true; auth.hidden = false; authStatus.textContent = "Odjavljen/a si iz chata.";
+  });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && active) load(); });
+  raceSupabase.auth.getSession().then(({ data }) => { if (data?.session?.access_token) startSession(); });
+  const { data } = raceSupabase.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_IN" && session?.access_token) setTimeout(startSession, 0);
+    if (event === "SIGNED_OUT") {
+      revoke(); auth.hidden = false; chat.hidden = true;
+    }
+  });
+  authSubscription = data?.subscription || null;
+  window.addEventListener("beforeunload", () => {
+    if (poller) clearInterval(poller);
+    authSubscription?.unsubscribe();
+  }, { once:true });
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once:true });
+else mount();
