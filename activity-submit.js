@@ -480,7 +480,8 @@ if (form) {
     if (noteLabel) noteLabel.textContent = manual ? "NAPOMENA ZA ORGANIZATORA *" : "NAPOMENA (OPCIONALNO)";
     if (manualNoteHelp) manualNoteHelp.hidden = !manual;
     const progressHint = document.querySelector("#activity-form-progress-hint");
-    if (quickActive() && progressHint) progressHint.textContent = t("Unesi ime i broj kilometara. Organizator će provjeriti prijavu.");
+    if (progressHint && manual) progressHint.textContent = t("Unesi ime učesnika, podatke aktivnosti i napomenu. E-mail potvrda nije potrebna; organizator odobrava prijavu.");
+    else if (quickActive() && progressHint) progressHint.textContent = t("Unesi ime i broj kilometara. Organizator će provjeriti prijavu.");
     updateFormProgress();
   };
   methodSelect?.addEventListener("change", syncQuickEntry);
@@ -506,7 +507,7 @@ if (form) {
     if (progressBar) progressBar.style.width = (completed / 3 * 100) + "%";
     progressSteps.forEach((step, i) => { if (step) step.dataset.state = states[i] ? "complete" : (i === 0 || states[i - 1]) ? "current" : "pending"; });
     if (progressHint) progressHint.textContent = !basicsReady
-      ? (quickActive() ? t("Korak 1: unesi ime i broj kilometara.") : t("Korak 1: potvrdi e-mail ili unesi kod i token, zatim odaberi vrstu aktivnosti, udaljenost i datum."))
+      ? (quickActive() ? t("Korak 1: unesi ime i broj kilometara.") : manual ? t("Korak 1: unesi ime, vrstu aktivnosti, udaljenost i datum.") : t("Korak 1: potvrdi e-mail ili unesi kod i token, zatim odaberi vrstu aktivnosti, udaljenost i datum."))
       : !proofReady
         ? (quickActive() ? t("Korak 2: potvrdi da su ime i kilometraža tačni.") : manual ? t("Korak 2: opiši ručno unesenu aktivnost u napomeni (najmanje 10 znakova).") : t("Korak 2: priloži dokaz i potvrdi da su datum, vrsta aktivnosti i kilometraža čitljivi."))
         : !declarationField?.checked
