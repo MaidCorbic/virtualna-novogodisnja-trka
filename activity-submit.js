@@ -541,7 +541,7 @@ if (form) {
     if (progressBar) progressBar.style.width = (completed / 3 * 100) + "%";
     progressSteps.forEach((step, i) => { if (step) step.dataset.state = states[i] ? "complete" : (i === 0 || states[i - 1]) ? "current" : "pending"; });
     if (progressHint) progressHint.textContent = !basicsReady
-      ? (quickActive() ? t("Korak 1: unesi ime i broj kilometara.") : manual ? t("Korak 1: unesi ime, vrstu aktivnosti, udaljenost i datum.") : t("Korak 1: potvrdi e-mail ili unesi kod i token, zatim odaberi vrstu aktivnosti, udaljenost i datum."))
+      ? (quickActive() ? t("Korak 1: unesi ime i broj kilometara.") : manual ? t("Korak 1: unesi ime, vrstu aktivnosti, udaljenost i datum.") : t("Korak 1: odaberi način prijave. Uz dokaz koristi kod i token; za ručni ili brzi unos odaberi učesnika sa liste."))
       : !proofReady
         ? (quickActive() ? t("Korak 2: potvrdi da su ime i kilometraža tačni.") : manual ? t("Korak 2: opiši ručno unesenu aktivnost u napomeni (najmanje 10 znakova).") : t("Korak 2: priloži dokaz i potvrdi da su datum, vrsta aktivnosti i kilometraža čitljivi."))
         : !declarationField?.checked
