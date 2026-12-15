@@ -1251,3 +1251,8 @@ body:has(#login-panel:not([hidden])) .login-panel{width:min(1000px,100%);margin:
 #login-panel .login-brand-panel {
   background-color: #102b46 !important;
 }
+
+
+html[data-admin-theme="light"] #login-panel .login-form-heading .intro {
+  color: #475569 !important;
+}
