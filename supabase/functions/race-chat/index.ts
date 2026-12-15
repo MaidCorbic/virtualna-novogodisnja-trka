@@ -152,12 +152,26 @@ Deno.serve(async (req: Request) => {
 
     async function listMessages(participantId: string | null, adminMode: boolean) {
       let query = db.from("race_chat_messages")
-        .select("id,room_key,sender_role,participant_id,sender_label,body,pinned_at,hidden_at,created_at,seen_at")
+        .select("id,room_key,sender_role,participant_id,sender_label,body,reply_to,attachment_url,attachment_type,is_announcement,pinned_at,hidden_at,created_at,seen_at")
         .eq("room_key", "main").order("created_at", { ascending: false }).limit(500);
       if (!adminMode) query = query.is("hidden_at", null);
       const { data, error } = await query;
       if (error) throw error;
       const rows = (data || []).reverse();
+      const messageIds = rows.map((row: Record<string, any>) => row.id);
+      const replyIds = [...new Set(rows.map((row: Record<string, any>) => row.reply_to).filter(Boolean))];
+      const [reactionResult, replyResult] = await Promise.all([
+        messageIds.length ? db.from("race_chat_reactions").select("message_id,participant_id,reaction").in("message_id", messageIds) : Promise.resolve({ data: [], error: null }),
+        replyIds.length ? db.from("race_chat_messages").select("id,body,sender_label").in("id", replyIds) : Promise.resolve({ data: [], error: null })
+      ]);
+      if (reactionResult.error) throw reactionResult.error;
+      if (replyResult.error) throw replyResult.error;
+      const reactionsByMessage: Record<string, any[]> = {};
+      for (const reaction of reactionResult.data || []) {
+        (reactionsByMessage[reaction.message_id] ||= []).push({ emoji: reaction.reaction, count: 1, mine: participantId === reaction.participant_id });
+      }
+      const replyById: Record<string, any> = {};
+      for (const reply of replyResult.data || []) replyById[reply.id] = reply;
       const participantIds = [...new Set(rows.map((row: Record<string, any>) => row.participant_id).filter(Boolean))];
       const avatarById: Record<string, string> = {};
       const nameById: Record<string, string> = {};
@@ -175,6 +189,12 @@ Deno.serve(async (req: Request) => {
         sender_label: nameById[row.participant_id] || row.sender_label,
         avatar_url: avatarById[row.participant_id] || null,
         body: row.body,
+        reply_to: row.reply_to || null,
+        reply_preview: row.reply_to && replyById[row.reply_to] ? { body: replyById[row.reply_to].body, sender_label: replyById[row.reply_to].sender_label } : null,
+        attachment_url: row.attachment_url || null,
+        attachment_type: row.attachment_type || null,
+        is_announcement: row.is_announcement === true,
+        reactions: Object.values((reactionsByMessage[row.id] || []).reduce((acc: any, item: any) => { const key=item.emoji; if(!acc[key]) acc[key]={emoji:key,count:0,mine:false}; acc[key].count++; acc[key].mine ||= item.mine; return acc; }, {})),
         pinned_at: row.pinned_at,
         created_at: row.created_at,
         seen_at: row.seen_at,
@@ -271,17 +291,70 @@ Deno.serve(async (req: Request) => {
 
       const { data: message, error: insertError } = await db.from("race_chat_messages").insert({
         room_key: "main", sender_role: senderRole, participant_id: participantId, admin_id: adminId,
-        sender_label: senderLabel, body: messageText
-      }).select("id,sender_role,sender_label,body,pinned_at,created_at,participant_id").single();
+        sender_label: senderLabel, body: messageText,
+        reply_to: body?.reply_to || null,
+        attachment_url: body?.attachment_url || null,
+        attachment_type: body?.attachment_type || null,
+        is_announcement: senderRole === "organizer" && body?.is_announcement === true
+      }).select("id,sender_role,sender_label,body,pinned_at,created_at,participant_id,reply_to,attachment_url,attachment_type,is_announcement").single();
       if (insertError) {
         console.error("Race chat message insert failed:", insertError.message);
         return json(503, { error: "Poruku trenutno nije moguće poslati." });
       }
       return json(200, { success: true, message: {
         id: message.id, sender_role: message.sender_role, sender_label: message.sender_label,
-        body: message.body, pinned_at: message.pinned_at, created_at: message.created_at,
+        body: message.body, reply_to: message.reply_to, attachment_url: message.attachment_url, attachment_type: message.attachment_type, is_announcement: message.is_announcement, reactions: [], pinned_at: message.pinned_at, created_at: message.created_at,
         is_mine: participantId ? message.participant_id === participantId : true
       } });
+    }
+
+    if (action === "typing") {
+      const session = await getParticipantSession(body?.session_token);
+      if (session.error) return session.error;
+      if (body?.typing === true) {
+        const { error } = await db.from("race_chat_typing").upsert({ participant_id: session.participant.id, updated_at: new Date().toISOString() });
+        if (error) throw error;
+      } else {
+        const { error } = await db.from("race_chat_typing").delete().eq("participant_id", session.participant.id);
+        if (error) throw error;
+      }
+      const { data, error } = await db.from("race_chat_typing").select("participant_id,updated_at").neq("participant_id", session.participant.id).gt("updated_at", new Date(Date.now()-12000).toISOString());
+      if (error) throw error;
+      return json(200, { success:true, typing_count:(data||[]).length });
+    }
+
+    if (action === "react") {
+      const session = await getParticipantSession(body?.session_token);
+      if (session.error) return session.error;
+      const messageId = String(body?.message_id || "");
+      const reaction = String(body?.reaction || "");
+      if (!["👍","❤️","😂","🔥","👏"].includes(reaction)) return json(400,{error:"Reakcija nije podržana."});
+      const { data: existing, error: findError } = await db.from("race_chat_reactions").select("id").eq("message_id",messageId).eq("participant_id",session.participant.id).eq("reaction",reaction).maybeSingle();
+      if (findError) throw findError;
+      if (existing) {
+        const { error } = await db.from("race_chat_reactions").delete().eq("id",existing.id);
+        if (error) throw error;
+      } else {
+        const { error } = await db.from("race_chat_reactions").insert({message_id:messageId,participant_id:session.participant.id,reaction});
+        if (error) throw error;
+      }
+      return json(200,{success:true});
+    }
+
+    if (action === "attachment_upload") {
+      const session = await getParticipantSession(body?.session_token);
+      if (session.error) return session.error;
+      const mime = String(body?.mime_type || "").toLowerCase();
+      const ext = mime === "image/jpeg" ? "jpg" : mime === "image/png" ? "png" : mime === "image/webp" ? "webp" : "";
+      const encoded = String(body?.image_base64 || "").replace(/^data:[^;]+;base64,/, "");
+      if (!ext || !encoded || encoded.length > 7100000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) return json(400,{error:"Odaberi JPG, PNG ili WebP sliku do 5 MB."});
+      const binary = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+      if (binary.byteLength > 5*1024*1024) return json(413,{error:"Fotografija može imati najviše 5 MB."});
+      const path = session.participant.id + "/" + crypto.randomUUID() + "." + ext;
+      const { error } = await db.storage.from("race-chat-attachments").upload(path,binary,{contentType:mime,upsert:false,cacheControl:"3600"});
+      if (error) throw error;
+      const { data } = db.storage.from("race-chat-attachments").getPublicUrl(path);
+      return json(200,{success:true,attachment_url:data.publicUrl,attachment_type:"image"});
     }
 
     if (action === "avatar_upload") {
