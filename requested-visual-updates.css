@@ -1057,34 +1057,48 @@ html body #poredak .leaderboard-name-and-bib .leaderboard-new-badge {
 }
 
 
-/* On phones, lead with the complete public leaderboard panel. Keep its own
-   heading, controls, table and club ranking together; place the section intro
-   and shared-goal panel underneath it. Desktop ordering is unchanged. */
+
+/* Mobile leaderboard header: keep the card in the section's normal flow,
+   but place the "JAVNI POREDAK" kicker first inside the card itself. */
 @media (max-width: 760px) {
-  html body #glavni-sadrzaj section#rezultati > .wrap {
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
     justify-content: flex-start !important;
+    gap: 12px !important;
+    padding-top: 0 !important;
   }
-  html body #glavni-sadrzaj section#rezultati > .wrap > #poredak {
-    order: -2 !important;
-    position: relative !important;
-    align-self: stretch !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin-top: 0 !important;
-    margin-bottom: 22px !important;
-  }
-  html body #glavni-sadrzaj section#rezultati > .wrap > .section-heading {
-    order: -1 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin-top: 0 !important;
-    margin-bottom: 18px !important;
-  }
-  html body #glavni-sadrzaj section#rezultati > .wrap > .community-goal {
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading > div:first-child {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
     order: 0 !important;
     width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading > div:first-child > .section-kicker {
+    display: inline-flex !important;
+    order: -1 !important;
+    align-self: flex-start !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 0 8px !important;
+    padding: 6px 11px !important;
+    text-align: left !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading > div:first-child > h3 {
+    order: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    text-align: left !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading > .leaderboard-controls {
+    order: 1 !important;
+    width: 100% !important;
+    margin: 0 !important;
   }
 }
