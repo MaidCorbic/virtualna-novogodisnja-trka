@@ -70,7 +70,19 @@ function cleanCertificateImageElement(image) {
     try {
       const canvas = createCleanCertificateCanvas(image);
       const cleanedImage = canvas.toDataURL("image/png");
-      image.dataset.certificateArtifactCleaned = "true";
+
+      // The source image is replaced asynchronously. Mark it clean only after
+      // the replacement PNG has loaded so UI and browser tests never read the
+      // original, uncorrected pixels during the transition.
+      image.dataset.certificateArtifactCleaned = "pending";
+      image.addEventListener("load", () => {
+        if (image.dataset.certificateArtifactCleaned === "pending") {
+          image.dataset.certificateArtifactCleaned = "true";
+        }
+      }, { once: true });
+      image.addEventListener("error", () => {
+        image.dataset.certificateArtifactCleaned = "error";
+      }, { once: true });
       image.src = cleanedImage;
     } catch (error) {
       console.warn("Sitni artefakt na predlošku diplome nije uklonjen.", error);
