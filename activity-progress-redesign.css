@@ -122,3 +122,91 @@ html[data-palette="dark"] #dostava-aktivnosti .activity-form-progress__hint{colo
 @media(prefers-reduced-motion:reduce){
   #dostava-aktivnosti .activity-form-progress *{transition:none!important}
 }
+
+
+/* Alignment pass: balanced text, consistent step tiles, and comfortable mobile rhythm. */
+#dostava-aktivnosti .activity-form-progress__top{
+  align-items:center!important;
+}
+#dostava-aktivnosti .activity-form-progress__top>div{
+  flex:1 1 auto!important;min-width:0!important;align-content:center!important;
+}
+#dostava-aktivnosti .activity-form-progress__top strong{
+  display:block!important;margin:0!important;text-align:left!important;
+}
+#dostava-aktivnosti .activity-form-progress__count{
+  align-self:center!important;line-height:1!important;
+}
+#dostava-aktivnosti .activity-form-progress__steps{
+  align-items:stretch!important;
+}
+#dostava-aktivnosti .activity-form-progress__steps li{
+  box-sizing:border-box!important;align-items:center!important;justify-content:flex-start!important;
+  min-height:88px!important;height:100%!important;padding:15px!important;
+}
+#dostava-aktivnosti .activity-form-progress__steps li>span{
+  margin:0!important;align-self:center!important;
+}
+#dostava-aktivnosti .activity-form-progress__steps li>div{
+  flex:1 1 auto!important;align-self:center!important;align-content:center!important;
+  justify-items:start!important;text-align:left!important;
+}
+#dostava-aktivnosti .activity-form-progress__steps strong,
+#dostava-aktivnosti .activity-form-progress__steps small{
+  display:block!important;width:100%!important;margin:0!important;text-align:left!important;
+  overflow-wrap:normal!important;word-break:normal!important;
+}
+#dostava-aktivnosti .activity-form-progress__hint{
+  max-width:760px!important;margin:18px auto 0!important;text-align:center!important;
+}
+#dostava-aktivnosti .activity-form-progress__privacy{
+  max-width:760px!important;margin:8px auto 0!important;text-align:center!important;
+}
+@media(max-width:700px){
+  #dostava-aktivnosti .activity-form-progress{
+    padding:19px 16px 17px!important;
+  }
+  #dostava-aktivnosti .activity-form-progress__top{
+    align-items:center!important;gap:12px!important;
+  }
+  #dostava-aktivnosti .activity-form-progress__top>div{gap:7px!important}
+  #dostava-aktivnosti .activity-form-progress__top strong{
+    font-size:clamp(20px,5.5vw,23px)!important;line-height:1.18!important;
+  }
+  #dostava-aktivnosti .activity-form-progress__steps{
+    grid-template-columns:minmax(0,1fr)!important;gap:9px!important;
+  }
+  #dostava-aktivnosti .activity-form-progress__steps li{
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    justify-content:flex-start!important;gap:14px!important;min-height:76px!important;
+    height:auto!important;padding:13px 15px!important;text-align:left!important;
+  }
+  #dostava-aktivnosti .activity-form-progress__steps li>span{
+    flex:0 0 42px!important;width:42px!important;height:42px!important;
+  }
+  #dostava-aktivnosti .activity-form-progress__steps li>div{
+    display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+    align-items:flex-start!important;justify-content:center!important;gap:5px!important;
+    min-width:0!important;text-align:left!important;
+  }
+  #dostava-aktivnosti .activity-form-progress__steps strong{
+    font-size:16px!important;line-height:1.2!important;text-align:left!important;
+  }
+  #dostava-aktivnosti .activity-form-progress__steps small{
+    font-size:13px!important;line-height:1.4!important;text-align:left!important;
+  }
+  #dostava-aktivnosti .activity-form-progress__hint{
+    margin:15px 0 0!important;font-size:14px!important;line-height:1.5!important;
+    text-align:left!important;
+  }
+  #dostava-aktivnosti .activity-form-progress__privacy{
+    margin:8px 0 0!important;font-size:12px!important;line-height:1.5!important;
+    text-align:left!important;
+  }
+}
+@media(max-width:380px){
+  #dostava-aktivnosti .activity-form-progress__steps li{gap:11px!important;padding:12px!important}
+  #dostava-aktivnosti .activity-form-progress__steps li>span{flex-basis:38px!important;width:38px!important;height:38px!important}
+  #dostava-aktivnosti .activity-form-progress__steps strong{font-size:15px!important}
+  #dostava-aktivnosti .activity-form-progress__steps small{font-size:13px!important}
+}
