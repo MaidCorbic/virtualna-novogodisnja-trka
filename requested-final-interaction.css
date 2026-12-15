@@ -265,4 +265,4 @@ html[data-palette="dark"] #registracijski-obrazac #registration-form .registrati
 
 
 /* Keep the registration eligibility statement clearly distinguishable. */
-.registration-cta-recognition { font-weight: 700 !important; }
+html body #prijava .registration-cta-copy > p.registration-cta-recognition { font-weight: 700 !important; }
