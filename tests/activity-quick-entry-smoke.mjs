@@ -2,108 +2,125 @@ import { chromium } from "playwright";
 import assert from "node:assert/strict";
 
 const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
+const projectUrl = "https://cuuroeapokapqdxclxku.supabase.co";
 const browser = await chromium.launch({ headless: true });
+
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const pageErrors = [];
+  let submittedBody = "";
+
   page.on("pageerror", error => pageErrors.push(error.message));
+
+  // Isolate the form regression test from production data and avoid sending a real activity.
+  await page.route(`${projectUrl}/rest/v1/event_control_settings**`, route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify([{
+      event_name: "Virtualna novogodišnja trka",
+      event_start_date: "2026-12-15",
+      event_end_date: "2027-01-15",
+      registration_start_date: "2026-12-01",
+      registration_end_date: "2027-01-15",
+      min_distance_km: 4,
+      maintenance_mode: false,
+      maintenance_message: ""
+    }])
+  }));
+  await page.route(`${projectUrl}/rest/v1/rpc/list_activity_participants`, route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify([
+      { full_name: "QA Test Participant" },
+      { full_name: "Another Test Participant" }
+    ])
+  }));
+  await page.route(`${projectUrl}/functions/v1/submit-activity`, async route => {
+    submittedBody = (await route.request().postDataBuffer()).toString("utf8");
+    await route.fulfill({
+      status: 201,
+      contentType: "application/json",
+      body: JSON.stringify({
+        success: true,
+        submission_id: "f4000000-0000-4000-8000-000000000001",
+        review_status: "pending",
+        message: "Ručna prijava je zaprimljena i čeka pregled organizatora."
+      })
+    });
+  });
+
   await page.goto(base, { waitUntil: "domcontentloaded" });
   await page.locator("#dostava-aktivnosti").scrollIntoViewIfNeeded();
+
   const form = page.locator("#activity-submit-form");
   await form.waitFor({ state: "attached", timeout: 15000 });
   await page.waitForFunction(() => {
     const form = document.querySelector("#activity-submit-form");
-    return Boolean(form && form.querySelector('[name="submission_method"]') && document.querySelector("#activity-quick-entry"));
+    const names = document.querySelector("#activity-quick-name");
+    return form?.dataset.eventSettingsLoaded === "true"
+      && form?.dataset.activityWindowOpen === "true"
+      && names?.options.length > 1
+      && form?.dataset.activityFormReady === "true";
   }, null, { timeout: 20000 });
-  // The static CI server has no production Supabase settings. Open the form
-  // only for UI testing, without modifying backend settings or submitting.
-  // Avoid depending on a remote Supabase response in this isolated browser test.
-  await form.evaluate(form => {
-    const fieldset = form.querySelector("fieldset");
-    if (fieldset) fieldset.disabled = false;
-    form.dataset.activityWindowOpen = "true";
-    const wizard = document.querySelector("#activity-form-wizard");
-    const progress = document.querySelector("#activity-form-progress");
-    const closed = document.querySelector("#activity-submit-closed");
-    if (wizard) wizard.hidden = false;
-    if (progress) progress.hidden = false;
-    if (closed) closed.hidden = true;
-    form.dispatchEvent(new CustomEvent("activity-window-state", { detail: { open: true } }));
+
+  const state = await form.evaluate(form => {
+    const field = name => form.elements.namedItem(name);
+    const names = document.querySelector("#activity-quick-name");
+    return {
+      method: field("submission_method")?.value,
+      nameVisible: !!names && !names.closest("#activity-quick-entry")?.hidden,
+      nameEnabled: !!names && !names.disabled,
+      nameRequired: !!names?.required,
+      activityTypeEnabled: !field("activity_type")?.disabled,
+      activityTypeRequired: !!field("activity_type")?.required,
+      distanceRequired: !!field("distance_km")?.required,
+      dateRequired: !!field("activity_date")?.required,
+      proofRequired: !!field("proof")?.required,
+      noteRequired: !!field("participant_note")?.required,
+      declarationRequired: !!field("activity_declaration")?.required,
+      credentialFieldsPresent: !!field("participant_code") || !!field("access_token")
+    };
   });
 
-  const method = form.locator('[name="submission_method"]');
-  assert.equal(await method.locator('option[value="quick"]').count(), 1);
-  const quick = page.locator("#activity-quick-entry");
-  const name = page.locator("#activity-quick-name");
-  await method.evaluate(el => { el.value = "quick"; el.dispatchEvent(new Event("change", { bubbles: true })); });
-  await page.waitForFunction(() => {
-    const panel = document.querySelector("#activity-quick-entry");
-    return Boolean(panel && !panel.hidden);
-  }, null, { timeout: 5000 }).catch(() => {});
-  const wizardState = await form.evaluate(form => ({
-    method: form.elements.namedItem("submission_method")?.value,
-    quickHidden: document.querySelector("#activity-quick-entry")?.hidden,
-    wizardStep: form.dataset.wizardStep,
-    wizardVisible: !document.querySelector("#activity-form-wizard")?.hidden,
-    methodParent: form.elements.namedItem("submission_method")?.closest(".activity-wizard-panel")?.dataset.step
-  }));
-  if (wizardState.quickHidden) {
-    console.error("Quick option did not open:", wizardState);
-    await page.screenshot({ path: "artifacts/quick-entry-failure.png", fullPage: true });
-  }
-  await quick.waitFor({ state: "visible", timeout: 5000 });
-  assert.equal(await name.isEnabled(), true);
-  assert.equal(await name.getAttribute("required"), "");
-  assert.ok(await quick.evaluate(el => el.closest('.activity-wizard-panel[data-step="1"]')));
-
-  const state = await form.evaluate(f => ({
-    proofRequired: f.elements.namedItem("proof").required,
-    noteRequired: f.elements.namedItem("participant_note").required,
-    emailRequired: f.elements.namedItem("activity_email").required,
-    codeRequired: f.elements.namedItem("participant_code").required,
-    tokenRequired: f.elements.namedItem("access_token").required,
-    typeDisabled: f.elements.namedItem("activity_type").disabled,
-    dateDisabled: f.elements.namedItem("activity_date").disabled,
-    activityFieldsHidden: document.querySelector(".activity-submit-fields").hidden,
-    emailHidden: document.querySelector("#activity-email-auth").hidden,
-    codeTokenHidden: document.querySelector("#activity-legacy-access").hidden,
-    proofHidden: document.querySelector("#activity-proof-field").hidden,
-    quickRequiredFields: [...document.querySelector("#activity-quick-entry").querySelectorAll("input:required")].map(el => el.name)
-  }));
   assert.deepEqual(state, {
-    proofRequired:false, noteRequired:false, emailRequired:false, codeRequired:false, tokenRequired:false,
-    typeDisabled:true, dateDisabled:true, activityFieldsHidden:true,
-    emailHidden:true, codeTokenHidden:true, proofHidden:true,
-    quickRequiredFields:["participant_name","distance_km"]
+    method: "manual",
+    nameVisible: true,
+    nameEnabled: true,
+    nameRequired: true,
+    activityTypeEnabled: true,
+    activityTypeRequired: true,
+    distanceRequired: true,
+    dateRequired: true,
+    proofRequired: false,
+    noteRequired: false,
+    declarationRequired: true,
+    credentialFieldsPresent: false
   });
 
-  await name.fill("QA Test Participant");
-  const progress = page.locator("#activity-form-progress-hint");
-  await page.waitForFunction(() => /ime i broj kilometara/i.test(document.querySelector("#activity-form-progress-hint")?.textContent || ""));
-  assert.match(await progress.textContent(), /ime i broj kilometara/i);
-
-  await method.evaluate(el => { el.value = "manual"; el.dispatchEvent(new Event("change", { bubbles: true })); });
-  assert.equal(await quick.isHidden(), true);
-  assert.equal(await form.locator('[name="participant_note"]').evaluate(el => el.required), true);
-  assert.equal(await form.locator('[name="proof"]').evaluate(el => el.required), false);
-
-  await method.evaluate(el => { el.value = "evidence"; el.dispatchEvent(new Event("change", { bubbles: true })); });
-  assert.equal(await form.locator('[name="proof"]').evaluate(el => el.required), true);
-
-  await method.evaluate(el => { el.value = "quick"; el.dispatchEvent(new Event("change", { bubbles: true })); });
-  await name.fill("QA Test Participant");
+  await page.locator("#activity-quick-name").selectOption({ label: "QA Test Participant" });
+  await form.locator('[name="activity_type"]').selectOption("running");
   await form.locator('[name="distance_km"]').fill("4");
-  assert.ok(await form.locator('[name="activity_date"]').inputValue());
-  assert.equal(await form.locator('[name="activity_type"]').inputValue(), "other");
-  const next = page.locator(".activity-wizard-nav__next");
-  await next.click();
-  assert.equal(await page.locator('.activity-wizard-panel[data-step="2"]').isVisible(), false);
-  assert.equal(await page.locator('.activity-wizard-panel[data-step="3"]').isVisible(), true);
-  assert.equal(await page.locator("#activity-form-progress-count").textContent(), "2/2");
-  assert.equal(await page.locator("#activity-form-step-2").isHidden(), true);
-  assert.match(await progress.textContent(), /pregled|potvr/i);
-  assert.equal(pageErrors.length, 0, "No browser runtime errors: " + pageErrors.join("; "));
-  console.log("PASS: quick mode requires name plus standard activity details only, and advances without proof; manual and evidence requirements remain intact.");
+  await form.locator('[name="activity_date"]').fill("2026-12-15");
+  await form.locator('[name="activity_declaration"]').check();
+
+  assert.equal(await form.evaluate(node => node.reportValidity()), true,
+    "the visible manual form is valid without an optional note or proof");
+
+  await form.locator('button[type="submit"]').click();
+  await page.locator("#activity-submit-result:not([hidden])").waitFor({ timeout: 10000 });
+
+  assert.match(submittedBody, /name="submission_method"\r?\n\r?\nmanual/);
+  assert.match(submittedBody, /QA Test Participant/);
+  assert.match(submittedBody, /name="participant_name"/);
+  assert.doesNotMatch(submittedBody, /name="participant_code"/);
+  assert.doesNotMatch(submittedBody, /name="access_token"/);
+
+  assert.equal(await page.locator("#activity-submit-result").getAttribute("data-review-status"), "pending");
+  assert.match(await page.locator("#activity-submit-result .activity-submit-status-pill").textContent(), /Na čekanju/);
+  assert.match(await page.locator("#activity-submit-message").textContent(), /Uspješno poslano/);
+  assert.equal(pageErrors.length, 0, "no browser runtime errors: " + pageErrors.join("; "));
+
+  console.log("PASS: manual activity form initializes, sends without non-existent credentials, and confirms pending review.");
 } finally {
   await browser.close();
 }
