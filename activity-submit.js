@@ -423,11 +423,9 @@ if (form) {
       return;
     }
     approvedParticipantNames = data.map((row) => String(row.full_name || "").trim()).filter(Boolean);
-    participantOptions.replaceChildren(...approvedParticipantNames.map((name) => {
-      const option = document.createElement("option");
-      option.value = name;
-      return option;
-    }));
+    const participantSelectOptions = [new Option("Odaberi ime i prezime", ""), ...approvedParticipantNames.map((name) => new Option(name, name))];
+    participantOptions.replaceChildren(...participantSelectOptions);
+    quickName.replaceChildren(...participantSelectOptions.map((option) => option.cloneNode(true)));
     participantNamesLoaded = true;
     if (participantListStatus) participantListStatus.textContent = approvedParticipantNames.length
       ? "Počni pisati ime ili odaberi učesnika sa liste."
