@@ -17,7 +17,7 @@ try {
   }, null, { timeout: 20000 });
   // The static CI server has no production Supabase settings. Open the form
   // only for UI testing, without modifying backend settings or submitting.
-  await page.waitForFunction(() => document.querySelector("#activity-submit-form")?.dataset.eventSettingsLoaded === "true", null, { timeout: 20000 });
+  // Avoid depending on a remote Supabase response in this isolated browser test.
   await form.evaluate(form => {
     const fieldset = form.querySelector("fieldset");
     if (fieldset) fieldset.disabled = false;
