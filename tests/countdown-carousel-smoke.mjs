@@ -72,7 +72,8 @@ try {
         label: getComputedStyle(label).color,
         unitRadius: getComputedStyle(unit).borderRadius,
         unitBackground: getComputedStyle(unit).backgroundImage,
-        unitBackdrop: [getComputedStyle(unit).backdropFilter, getComputedStyle(unit).webkitBackdropFilter].join(" | ")
+        unitBackdrop: [getComputedStyle(unit).backdropFilter, getComputedStyle(unit).webkitBackdropFilter].join(" | "),
+        backdropSupported: CSS.supports("backdrop-filter", "blur(3px)")
       };
     }));
     const orthodoxStyles = await slides.nth(2).evaluate(node => {
@@ -96,8 +97,8 @@ try {
         "Christmas timer tiles retain rounded styling at every responsive breakpoint");
       assert.ok(holiday.unitBackground.includes("linear-gradient"),
         "Christmas timer tiles use a translucent gradient");
-      assert.ok(holiday.unitBackdrop.includes("blur"),
-        "Christmas timer tiles have a subtle glass blur: " + holiday.unitBackdrop);
+      assert.ok(!holiday.backdropSupported || holiday.unitBackdrop.includes("blur"),
+        "Christmas timer tiles use glass blur when supported: " + holiday.unitBackdrop);
     }
 
     const navigation = carousel.locator("[data-countdown-position]");
