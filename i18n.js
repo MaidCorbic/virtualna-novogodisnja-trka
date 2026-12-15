@@ -1117,9 +1117,22 @@
     const ogTitle = document.querySelector('meta[property="og:title"]'); if(ogTitle) ogTitle.content = document.title;
     const ogDescription = document.querySelector('meta[property="og:description"]'); if(ogDescription) ogDescription.content = description;
     if(selector) selector.setAttribute("aria-label",selected==="en"?"Choose language":selected==="de"?"Sprache wählen":"Odaberi jezik");
-    const labels = selected === "en" ? {theme:"Theme",dark:"Choose a theme",light:"Choose a theme",menu:"Main navigation",countdown:"Countdown to registration opening"} : selected === "de" ? {theme:"Design",dark:"Design auswählen",light:"Design auswählen",menu:"Hauptnavigation",countdown:"Countdown bis zum Anmeldestart"} : {theme:"Tema",dark:"Odaberi temu",light:"Odaberi temu",menu:"Glavna navigacija",countdown:"Odbrojavanje do otvaranja prijava"};
     const isDark = root.dataset.theme === "dark";
-    if (themeButton) { themeButton.setAttribute("aria-label", labels.dark); const t=themeButton.querySelector(".theme-label"); if(t)t.textContent=labels.theme; }
+    const labels = selected === "en"
+      ? {theme:"Theme",dark:"Dark theme",light:"Light theme",enable:"Enable dark theme",disable:"Enable light theme",menu:"Main navigation",countdown:"Countdown to registration opening"}
+      : selected === "de"
+        ? {theme:"Design",dark:"Dunkles Design",light:"Helles Design",enable:"Dunkles Design einschalten",disable:"Helles Design einschalten",menu:"Hauptnavigation",countdown:"Countdown bis zum Anmeldestart"}
+        : {theme:"Tema",dark:"Tamna tema",light:"Svijetla tema",enable:"Uključi tamnu temu",disable:"Uključi svijetlu temu",menu:"Glavna navigacija",countdown:"Odbrojavanje do otvaranja prijava"};
+    if (themeButton) {
+      const label = themeButton.querySelector(".theme-label");
+      const icon = themeButton.querySelector(".theme-icon");
+      themeButton.setAttribute("aria-label", isDark ? labels.disable : labels.enable);
+      themeButton.title = isDark ? labels.disable : labels.enable;
+      themeButton.setAttribute("aria-pressed", String(isDark));
+      if (label) label.textContent = isDark ? labels.dark : labels.light;
+      if (icon) icon.dataset.mode = isDark ? "dark" : "light";
+      themeButton.classList.toggle("is-active", isDark);
+    }
     const nav = document.querySelector("#glavna-navigacija"); if(nav) nav.setAttribute("aria-label",labels.menu);
     const countdown = document.querySelector(".registration-countdown"); if(countdown) countdown.setAttribute("aria-label",labels.countdown);
 
@@ -1146,7 +1159,8 @@
   applyLanguage(savedLang);
 
   const themeChoices = [
-    { id: "light", bs: "Svijetla", en: "Light", de: "Hell", icon: "☀" }
+    { id: "light", bs: "Svijetla", en: "Light", de: "Hell", icon: "○" },
+    { id: "dark", bs: "Tamna", en: "Dark", de: "Dunkel", icon: "◐" }
   ];
   const themeMenu = document.createElement("div");
   themeMenu.className = "theme-menu";
