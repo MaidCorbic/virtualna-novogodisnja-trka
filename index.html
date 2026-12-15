@@ -259,7 +259,7 @@
 
   <link rel="stylesheet" href="./participant-status-compact.css?v=20261215-01">
   <link rel="stylesheet" href="./activity-submit-visibility.css?v=20261215-01">
-  <link rel="stylesheet" href="./requested-visual-updates.css?v=20261215-01">
+  <link rel="stylesheet" href="./requested-visual-updates.css?v=20261215-02">
 </head>
 <body>
 
@@ -2034,7 +2034,7 @@ n>
   <script src="./mobile-header.js?v=20261205-05" defer></script>
   <script type="module" src="./script.js?v=20261207-05"></script>
   <script src="./site-meta.js?v=20261205-06" defer></script>
-  <script src="./i18n.js?v=20261215-06" defer></script>
+  <script src="./i18n.js?v=20261215-07" defer></script>
   <script src="./tuzla-history-book.js?v=20261208-06" defer></script>
   <script src="./tuzla-postcards.js?v=20261208-04" defer></script>
   <script src="./prominent-tuzlans.js?v=20261214-02" defer></script>
@@ -2065,7 +2065,7 @@ n>
     // The activity form is a core action. Initialize it reliably after the DOM is parsed,
     // rather than relying on the section's IntersectionObserver to trigger a lazy import.
     await import("./activity-form-enhancements.js?v=20261215-16");
-    await import("./activity-submit.js?v=20261215-20");
+    await import("./activity-submit.js?v=20261215-21");
   </script>
   <script type="module">
     // Load data-heavy features shortly before their sections enter the viewport.
@@ -2073,7 +2073,7 @@ n>
       { selector: ".community-stats", sources: ["./public-data.js?v=20261205-01"] },
       { selector: "#public-event-notice", idle: true, sources: ["./public-notice.js?v=20261203-03"] },
       { selector: "#registracijski-obrazac", sources: ["./registration.js?v=20261214-08", "./participant-achievements.js?v=20261203-03"] },
-      { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261215-02"] },
+      { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261215-03"] },
       // Activity form is initialized statically below; it must not depend on scroll observer timing.
       { selector: "#rezultati", sources: ["./event-extras.js?v=20261215-07"] },
       { selector: "#activity-feed", sources: ["./activity-feed.js?v=20261205-01"] },
