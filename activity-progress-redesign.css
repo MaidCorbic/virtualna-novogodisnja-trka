@@ -1,0 +1,124 @@
+/* New progress component: "Tri kratka koraka do prijave" — desktop + mobile. */
+#dostava-aktivnosti .activity-form-progress{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  width:min(100%,940px)!important;margin:0 auto 22px!important;padding:25px 26px 21px!important;
+  border:1px solid #dce7e8!important;border-radius:23px!important;
+  background:linear-gradient(145deg,#fff 0%,#f3f8f7 58%,#f8f6ef 100%)!important;
+  box-shadow:0 16px 38px rgba(28,61,77,.09)!important;
+}
+#dostava-aktivnosti .activity-form-progress:before{
+  content:""!important;position:absolute!important;z-index:-1!important;inset:0 auto 0 0!important;width:6px!important;
+  background:linear-gradient(180deg,#d1b578,#248675)!important;
+}
+#dostava-aktivnosti .activity-form-progress__top{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;
+}
+#dostava-aktivnosti .activity-form-progress__top>div{display:grid!important;gap:8px!important}
+#dostava-aktivnosti .activity-form-progress__eyebrow{
+  color:#8c744b!important;font-size:12px!important;font-weight:900!important;letter-spacing:.15em!important;
+}
+#dostava-aktivnosti .activity-form-progress__top strong{
+  color:#1d3d50!important;font-size:clamp(21px,2.5vw,27px)!important;font-weight:900!important;
+  line-height:1.2!important;letter-spacing:-.035em!important;
+}
+#dostava-aktivnosti .activity-form-progress__count{
+  display:grid!important;place-items:center!important;flex:0 0 64px!important;min-height:56px!important;
+  border:1px solid #e4dcc8!important;border-radius:16px!important;background:#fff!important;
+  color:#765f37!important;font-size:20px!important;font-weight:950!important;font-variant-numeric:tabular-nums!important;
+}
+#dostava-aktivnosti .activity-form-progress__track{
+  height:9px!important;margin:21px 0 19px!important;overflow:hidden!important;border-radius:99px!important;
+  background:#e2e9e8!important;
+}
+#dostava-aktivnosti .activity-form-progress__track span{
+  display:block!important;width:0;height:100%!important;border-radius:inherit!important;
+  background:linear-gradient(90deg,#1a716c,#42a18a)!important;transition:width .3s ease!important;
+}
+#dostava-aktivnosti .activity-form-progress__steps{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;
+  margin:0!important;padding:0!important;list-style:none!important;
+}
+#dostava-aktivnosti .activity-form-progress__steps li{
+  display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important;min-height:78px!important;
+  padding:13px!important;border:1px solid #e0e8e9!important;border-radius:16px!important;
+  background:rgba(255,255,255,.88)!important;text-align:left!important;
+  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+}
+#dostava-aktivnosti .activity-form-progress__steps li>span{
+  display:grid!important;place-items:center!important;flex:0 0 42px!important;width:42px!important;height:42px!important;
+  border-radius:13px!important;background:#edf1f2!important;color:#607581!important;
+  font-size:15px!important;font-weight:950!important;
+}
+#dostava-aktivnosti .activity-form-progress__steps li>div{
+  display:grid!important;justify-items:start!important;gap:5px!important;min-width:0!important;
+}
+#dostava-aktivnosti .activity-form-progress__steps strong{
+  color:#28495a!important;font-size:16px!important;font-weight:900!important;line-height:1.2!important;
+}
+#dostava-aktivnosti .activity-form-progress__steps small{
+  color:#687e89!important;font-size:13px!important;font-weight:600!important;line-height:1.35!important;
+}
+#dostava-aktivnosti .activity-form-progress__steps li[data-state="current"]{
+  border-color:#8bbdaf!important;background:linear-gradient(145deg,#eaf6f0,#f5fbf8)!important;
+  box-shadow:0 7px 18px rgba(32,123,102,.09)!important;
+}
+#dostava-aktivnosti .activity-form-progress__steps li[data-state="current"]>span,
+#dostava-aktivnosti .activity-form-progress__steps li[data-state="complete"]>span{
+  background:linear-gradient(145deg,#248875,#176b68)!important;color:#fff!important;
+}
+#dostava-aktivnosti .activity-form-progress__steps li[data-state="current"] strong,
+#dostava-aktivnosti .activity-form-progress__steps li[data-state="complete"] strong{color:#17685e!important}
+#dostava-aktivnosti .activity-form-progress__hint{
+  margin:17px 0 0!important;color:#476775!important;font-size:15px!important;font-weight:700!important;
+  line-height:1.55!important;text-align:center!important;
+}
+#dostava-aktivnosti .activity-form-progress__privacy{
+  margin:9px 0 0!important;color:#71828a!important;font-size:12px!important;font-weight:500!important;
+  line-height:1.5!important;text-align:center!important;
+}
+@media(max-width:700px){
+  #dostava-aktivnosti .activity-form-progress{
+    margin:0 0 18px!important;padding:20px 17px 17px!important;border-radius:20px!important;
+  }
+  #dostava-aktivnosti .activity-form-progress__eyebrow{font-size:12px!important}
+  #dostava-aktivnosti .activity-form-progress__top strong{font-size:23px!important}
+  #dostava-aktivnosti .activity-form-progress__count{flex-basis:58px!important;min-height:52px!important;font-size:19px!important}
+  #dostava-aktivnosti .activity-form-progress__track{margin:17px 0 15px!important}
+  #dostava-aktivnosti .activity-form-progress__steps{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+  #dostava-aktivnosti .activity-form-progress__steps li{
+    min-height:68px!important;padding:11px 13px!important;border-radius:14px!important;
+  }
+  #dostava-aktivnosti .activity-form-progress__steps li>span{
+    flex-basis:42px!important;width:42px!important;height:42px!important;font-size:15px!important;
+  }
+  #dostava-aktivnosti .activity-form-progress__steps li>div{gap:4px!important}
+  #dostava-aktivnosti .activity-form-progress__steps strong{font-size:16px!important}
+  #dostava-aktivnosti .activity-form-progress__steps small{font-size:13px!important;line-height:1.4!important}
+  #dostava-aktivnosti .activity-form-progress__hint{margin-top:14px!important;font-size:14px!important;text-align:left!important}
+  #dostava-aktivnosti .activity-form-progress__privacy{font-size:12px!important;text-align:left!important}
+}
+@media(max-width:380px){
+  #dostava-aktivnosti .activity-form-progress{padding:17px 13px 15px!important}
+  #dostava-aktivnosti .activity-form-progress__top strong{font-size:21px!important}
+  #dostava-aktivnosti .activity-form-progress__steps strong{font-size:15px!important}
+  #dostava-aktivnosti .activity-form-progress__steps small{font-size:13px!important}
+}
+html[data-theme="dark"] #dostava-aktivnosti .activity-form-progress,
+html[data-palette="dark"] #dostava-aktivnosti .activity-form-progress{
+  border-color:#365365!important;background:linear-gradient(145deg,#183246,#1d3744)!important;
+}
+html[data-theme="dark"] #dostava-aktivnosti .activity-form-progress__top strong,
+html[data-palette="dark"] #dostava-aktivnosti .activity-form-progress__top strong{color:#edf5f7!important}
+html[data-theme="dark"] #dostava-aktivnosti .activity-form-progress__steps li,
+html[data-palette="dark"] #dostava-aktivnosti .activity-form-progress__steps li{
+  border-color:#3c5868!important;background:#1c3948!important;
+}
+html[data-theme="dark"] #dostava-aktivnosti .activity-form-progress__steps strong,
+html[data-palette="dark"] #dostava-aktivnosti .activity-form-progress__steps strong{color:#e0edf0!important}
+html[data-theme="dark"] #dostava-aktivnosti .activity-form-progress__steps small,
+html[data-palette="dark"] #dostava-aktivnosti .activity-form-progress__steps small,
+html[data-theme="dark"] #dostava-aktivnosti .activity-form-progress__hint,
+html[data-palette="dark"] #dostava-aktivnosti .activity-form-progress__hint{color:#b9cbd2!important}
+@media(prefers-reduced-motion:reduce){
+  #dostava-aktivnosti .activity-form-progress *{transition:none!important}
+}
