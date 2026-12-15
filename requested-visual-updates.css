@@ -204,3 +204,14 @@ html body #tuzla-notable-people .tuzla-person-copy h3{
     will-change:auto!important;
   }
 }
+
+/* Preserve field dimensions after wrapping the access-token input for its reveal control. */
+html body #glavni-sadrzaj #provjera-statusa .participant-token-control>input{
+  display:block!important;height:50px!important;min-height:50px!important;max-height:50px!important;
+  box-sizing:border-box!important;border-radius:11px!important;font-size:13px!important;line-height:1.2!important;
+}
+@media(max-width:760px){
+  html body #glavni-sadrzaj #provjera-statusa .participant-token-control>input{
+    height:49px!important;min-height:49px!important;max-height:49px!important;
+  }
+}
