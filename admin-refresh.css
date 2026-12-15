@@ -112,3 +112,16 @@
 .race-chat-admin-reply{margin:5px 0;padding:7px 10px;border-left:3px solid #76aaa9;background:#eef6f5;border-radius:5px;color:#526c75;font-size:12px}
 .race-chat-admin-photo{display:block;max-width:min(100%,320px);max-height:240px;object-fit:cover;border-radius:10px;margin:8px 0}
 .race-chat-admin-reactions{font-size:12px;color:#52717c;margin:6px 0}
+
+
+/* Prevent wide admin tables and grid children from expanding the mobile dashboard. */
+@media (max-width: 680px) {
+  #dashboard, #dashboard .admin-workspace, #dashboard .admin-content-column,
+  #dashboard .admin-content-column > *, #dashboard .data-panel,
+  #dashboard .admin-analytics, #dashboard .admin-work-grid,
+  #dashboard .admin-ops-grid, #dashboard .advanced-analytics-grid {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
