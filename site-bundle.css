@@ -15063,3 +15063,17 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
     margin-right: 0 !important;
   }
 }
+
+
+/* Improve contrast for the active theme control on the dark palette. */
+html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active {
+  color: #17314b !important;
+  -webkit-text-fill-color: #17314b !important;
+}
+
+
+/* Keep the New Year countdown tiles translucent in every palette. */
+html body .new-year-countdown__unit {
+  -webkit-backdrop-filter: blur(3px) !important;
+  backdrop-filter: blur(3px) !important;
+}

@@ -167,6 +167,7 @@ function mount() {
     if (open && active) input.focus();
   };
   const revoke = async () => {
+    window.dispatchEvent(new CustomEvent("race-chat-session-ended"));
     if (poller) clearInterval(poller);
     poller = null;
     const token = sessionToken; sessionToken = ""; active = false;
@@ -182,6 +183,7 @@ function mount() {
     pinned.querySelector(".race-messenger-pinned-body").textContent = pinnedMessage?.body || "";
     for (const item of messages) {
       const row = make("article", "race-messenger-message" + (item.sender_role === "organizer" ? " is-organizer" : "") + (item.is_mine ? " is-mine" : ""));
+      row.dataset.messageId = item.id;
       const bubble = make("div", "race-messenger-bubble");
       const meta = make("div", "race-messenger-meta");
       const senderName = make(item.is_mine ? "button" : "strong", item.is_mine ? "race-messenger-own-name" : "", item.sender_label || (item.sender_role === "organizer" ? "Organizator" : "Trkač"));
@@ -218,9 +220,11 @@ function mount() {
         bubble.append(reactionRow);
       }
       if (item.is_mine) {
-        const receipt = make("span", "race-messenger-receipt", item.seen_at ? "✓✓" : "✓");
-        receipt.setAttribute("aria-label", item.seen_at ? "Viđeno" : "Poslano");
-        receipt.title = item.seen_at ? "Viđeno" : "Poslano";
+        const readCount = Number(item.read_count || 0);
+        const wasRead = readCount > 0 || Boolean(item.seen_at);
+        const receipt = make("span", "race-messenger-receipt", wasRead ? "✓✓" : "✓");
+        receipt.setAttribute("aria-label", wasRead ? "Pročitano" : "Poslano");
+        receipt.title = readCount > 0 ? "Pročitano od " + readCount + " učesnika" : (item.seen_at ? "Pročitano" : "Poslano");
         bubble.append(receipt);
       }
       row.append(bubble);
@@ -286,6 +290,7 @@ function mount() {
       profileButton.textContent = "Profil: " + currentProfileName + " · Promijeni sliku";
       setStatus("Dobro došao/la, " + currentProfileName + ".");
       await load();
+      window.dispatchEvent(new CustomEvent("race-chat-session-ready", { detail: { invoke, sessionToken, profile: { label: currentProfileName, avatarUrl: currentAvatarUrl } } }));
       poller = setInterval(() => { if (!document.hidden) load(); }, 5000);
     } catch(e) {
       auth.hidden = false; chat.hidden = true;

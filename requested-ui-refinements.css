@@ -504,3 +504,77 @@ html[data-theme="dark"] #provjera-statusa .participant-token-control > .particip
     transition: none !important;
   }
 }
+
+
+/* Maintain WCAG contrast for the active dark-theme control after all visual overrides. */
+html[data-theme="dark"] #glavna-navigacija .nav-tools #theme-toggle.is-active {
+  color: #17314b !important;
+  -webkit-text-fill-color: #17314b !important;
+}
+
+
+/* Preserve the intended translucent glass effect on holiday countdown tiles. */
+html body .new-year-countdown__unit {
+  -webkit-backdrop-filter: blur(3px) !important;
+  backdrop-filter: blur(3px) !important;
+}
+
+
+/* Ensure decorative icons are removed from compact mobile controls after all visual overrides. */
+@media (max-width: 760px) {
+  html body .button-register-open [aria-hidden="true"],
+  html body .button-glass [aria-hidden="true"],
+  html body .registration-submit [aria-hidden="true"],
+  html body .contact-submit [aria-hidden="true"],
+  html body .challenge-card-switch [aria-hidden="true"],
+  html body #snow-toggle [aria-hidden="true"],
+  html body #sky-toggle [aria-hidden="true"],
+  html body #music-toggle [aria-hidden="true"],
+  html body #theme-toggle [aria-hidden="true"] {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
+
+
+/* High-specificity mobile icon hiding wins against desktop control decoration rules. */
+@media (max-width: 760px) {
+  html body #glavna-navigacija .nav-group-settings .nav-tools .snow-toggle-icon[aria-hidden="true"],
+  html body #glavna-navigacija .nav-group-settings .nav-tools .sky-toggle-icon[aria-hidden="true"],
+  html body #glavna-navigacija .nav-group-settings .nav-tools .theme-icon[aria-hidden="true"],
+  html body #glavna-navigacija .nav-group-settings .nav-tools .music-toggle-icon[aria-hidden="true"] {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
+
+
+/* Keep long desktop submission guidance on a single line at the large-screen breakpoint. */
+@media (min-width: 1024px) {
+  html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading p.activity-submit-intro-line,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples .activity-proof-examples-heading p.activity-proof-desktop-line,
+  html body #glavni-sadrzaj .activity-review-flow .activity-review-heading > p.activity-review-desktop-line {
+    white-space: nowrap !important;
+    text-wrap: nowrap !important;
+    overflow-wrap: normal !important;
+  }
+}
+
+
+@media (min-width: 1024px) {
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples-heading p.activity-proof-desktop-line,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples p.activity-proof-desktop-line,
+  html body #glavni-sadrzaj .activity-review-flow .activity-review-heading p.activity-review-desktop-line {
+    white-space: nowrap !important;
+    text-wrap: nowrap !important;
+    overflow-wrap: normal !important;
+  }
+}
+
+
+/* Center the explanatory copy in the issue-report section across responsive layouts. */
+html body #glavni-sadrzaj #prijavi-problem .issue-report-copy,
+html body #glavni-sadrzaj #prijavi-problem .issue-report-copy h2,
+html body #glavni-sadrzaj #prijavi-problem .issue-report-copy > p {
+  text-align: center !important;
+}

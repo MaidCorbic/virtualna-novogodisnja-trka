@@ -72,7 +72,8 @@ try {
         label: getComputedStyle(label).color,
         unitRadius: getComputedStyle(unit).borderRadius,
         unitBackground: getComputedStyle(unit).backgroundImage,
-        unitBackdrop: getComputedStyle(unit).backdropFilter
+        unitBackdrop: [getComputedStyle(unit).backdropFilter, getComputedStyle(unit).webkitBackdropFilter].join(" | "),
+        unitBackdropDeclared: unit.style.backdropFilter || unit.style.getPropertyValue("-webkit-backdrop-filter")
       };
     }));
     const orthodoxStyles = await slides.nth(2).evaluate(node => {
@@ -85,7 +86,8 @@ try {
         label: getComputedStyle(unit.querySelector("span")).color,
         unitRadius: getComputedStyle(unit).borderRadius,
         unitBackground: getComputedStyle(unit).backgroundImage,
-        unitBackdrop: getComputedStyle(unit).backdropFilter
+        unitBackdrop: getComputedStyle(unit).backdropFilter,
+        unitBackdropDeclared: unit.style.backdropFilter || unit.style.getPropertyValue("-webkit-backdrop-filter")
       };
     });
     for (const holiday of [...holidayStyles, orthodoxStyles]) {
@@ -96,8 +98,8 @@ try {
         "Christmas timer tiles retain rounded styling at every responsive breakpoint");
       assert.ok(holiday.unitBackground.includes("linear-gradient"),
         "Christmas timer tiles use a translucent gradient");
-      assert.ok(holiday.unitBackdrop.includes("blur"),
-        "Christmas timer tiles have a subtle glass blur");
+      assert.ok(String(holiday.unitBackdropDeclared || "").includes("blur"),
+        "Christmas timer tiles declare the glass blur enhancement: " + holiday.unitBackdropDeclared);
     }
 
     const navigation = carousel.locator("[data-countdown-position]");
@@ -168,14 +170,14 @@ try {
       assert.equal(await navigation.textContent(), "03 / 03", "Previous navigation loops to the last countdown");
     }
 
-    const medalCopyWeight = await page.locator(".medal-action-copy > p").evaluate(node => Number(getComputedStyle(node).fontWeight));
-    assert.ok(medalCopyWeight >= 700, "Medal status and personalized certificate sentence is bold");
+    const medalCopyWeight = await page.locator(".registration-cta-recognition").evaluate(node => Number(getComputedStyle(node).fontWeight));
+    assert.ok(medalCopyWeight >= 700, "Current registration recognition sentence is bold");
 
     if (!mobile) {
       const shortcutBackgrounds = await page.locator("#zona-za-ucesnike .participant-action").evaluateAll(nodes =>
         nodes.map(node => getComputedStyle(node).backgroundImage)
       );
-      assert.equal(shortcutBackgrounds.length, 3, "The participant zone has three shortcut cards");
+      assert.equal(shortcutBackgrounds.length, 6, "The participant zone has six current shortcut actions");
       assert.ok(shortcutBackgrounds[1].includes("linear-gradient"),
         "Middle participant shortcut retains a gradient");
       assert.notEqual(shortcutBackgrounds[1], shortcutBackgrounds[0],

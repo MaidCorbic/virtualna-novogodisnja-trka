@@ -175,14 +175,15 @@ html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points p{
   line-height:1.65!important;
 }
 
-/* The three requested supporting sentences stay on one line on desktop. */
+/* Let the activity submission instructions wrap naturally within their card. */
 @media(min-width:1024px){
   html body #glavni-sadrzaj #dostava-aktivnosti .activity-submit-intro-line{
-    white-space:nowrap!important;
-    overflow-wrap:normal!important;
-    font-size:12px!important;
-    letter-spacing:-.012em!important;
-    line-height:1.5!important;
+    white-space:normal!important;
+    text-wrap:pretty!important;
+    overflow-wrap:break-word!important;
+    font-size:13px!important;
+    letter-spacing:0!important;
+    line-height:1.65!important;
   }
   html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples-heading .activity-proof-desktop-line{
     width:100%!important;
@@ -600,9 +601,9 @@ html[data-palette="dark"] body #glavni-sadrzaj .extended-countdown-shell{
 /* Final desktop line control: text-wrap and white-space both affect wrapping. */
 @media(min-width:1024px){
   html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading p.activity-submit-intro-line{
-    white-space:nowrap!important;
-    text-wrap:nowrap!important;
-    overflow-wrap:normal!important;
+    white-space:normal!important;
+    text-wrap:pretty!important;
+    overflow-wrap:break-word!important;
     font-size:12px!important;
   }
   html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples .activity-proof-examples-heading p.activity-proof-desktop-line{
@@ -672,7 +673,7 @@ html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review{
 }
 html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review[hidden]{display:none!important}
 html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review::before{
-  content:""!important;position:absolute!important;z-index:-1!important;top:-62px!important;right:-55px!important;
+  content:""!important;position:absolute!important;z-index:-1!important;top:-62px!important;right:0!important;
   width:190px!important;height:190px!important;border:1px solid rgba(196,165,108,.16)!important;
   border-radius:50%!important;box-shadow:0 0 0 18px rgba(196,165,108,.035),0 0 0 38px rgba(196,165,108,.025)!important;
   pointer-events:none!important;
@@ -934,7 +935,7 @@ html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review[data-sta
     margin-right:auto!important;
     white-space:normal!important;
     text-wrap:pretty!important;
-    overflow-wrap:normal!important;
+    overflow-wrap:break-word!important;
   }
   html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading p.activity-submit-intro-line{
     font-size:13px!important;
@@ -2125,3 +2126,52 @@ html[data-theme="dark"] #dostava-aktivnosti #activity-form-wizard .activity-subm
 @media(max-width:640px){#dostava-aktivnosti .activity-submit-fields{grid-template-columns:minmax(0,1fr)!important;}#dostava-aktivnosti .activity-unified-intro{padding:14px;}}
 html[data-theme="dark"] #dostava-aktivnosti .activity-unified-intro{background:linear-gradient(145deg,#1b2d38,#20343d);border-color:rgba(150,179,193,.2);}
 html[data-theme="dark"] #dostava-aktivnosti .activity-unified-intro p,html[data-theme="dark"] #dostava-aktivnosti .activity-unified-intro strong{color:#d6e3e9;}
+
+
+/* Three evidence-preparation steps: balanced desktop, tablet and mobile grids. */
+#dostava-aktivnosti .activity-proof-points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  margin: 18px 0 20px;
+}
+#dostava-aktivnosti .activity-proof-point {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line, rgba(130,150,170,.24));
+  border-radius: 14px;
+  background: var(--panel-subtle, rgba(130,150,170,.08));
+  overflow-wrap: anywhere;
+}
+#dostava-aktivnosti .activity-proof-point-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 9px;
+  border-radius: 50%;
+  background: var(--accent-soft, rgba(196,161,106,.16));
+  color: var(--ink, inherit);
+  font-size: 11px;
+  font-weight: 900;
+}
+#dostava-aktivnosti .activity-proof-point h4 { margin: 0 0 6px; font-size: 13px; line-height: 1.35; }
+#dostava-aktivnosti .activity-proof-point p { margin: 0; font-size: 12px; line-height: 1.55; }
+@media (min-width: 761px) and (max-width: 1023px) {
+  #dostava-aktivnosti .activity-proof-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  #dostava-aktivnosti .activity-proof-points { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  #dostava-aktivnosti .activity-proof-point { padding: 13px; }
+}
+
+
+/* Allow the activity instructions to wrap within the desktop card. */
+@media (min-width: 1024px) { html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading p.activity-submit-intro-line { white-space: normal !important; text-wrap: pretty !important; overflow-wrap: normal !important; max-width: 100% !important; } }
+
+
+/* Higher-specificity desktop override: allow the activity intro to wrap at 1024px and above. */
+@media (min-width:1024px) { html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading .activity-submit-intro-line { white-space:normal !important; text-wrap:pretty !important; overflow-wrap:break-word !important; } }

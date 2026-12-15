@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import webpush from "npm:web-push@3.6.7";
 
 const allowedOrigin = "https://maidcorbic.github.io";
 const corsHeaders = {
@@ -33,6 +34,30 @@ function cleanText(value: unknown): string {
   return String(value ?? "").normalize("NFC")
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim();
 }
+
+async function sendPushToParticipants(db: any, participantIds: string[], title: string, body: string) {
+  const publicKey = Deno.env.get("VAPID_PUBLIC_KEY") || "";
+  const privateKey = Deno.env.get("VAPID_PRIVATE_KEY") || "";
+  const subject = Deno.env.get("VAPID_SUBJECT") || "";
+  if (!publicKey || !privateKey || !subject || !participantIds.length) return;
+  const { data: subscriptions, error } = await db.from("race_chat_push_subscriptions")
+    .select("id,endpoint,p256dh,auth").in("participant_id", participantIds).eq("enabled", true);
+  if (error) throw error;
+  if (!subscriptions?.length) return;
+  webpush.setVapidDetails(subject, publicKey, privateKey);
+  const payload = JSON.stringify({ title, body, url: "./", tag: "race-chat" });
+  const results = await Promise.allSettled(subscriptions.map((subscription: any) =>
+    webpush.sendNotification({ endpoint: subscription.endpoint, keys: { p256dh: subscription.p256dh, auth: subscription.auth } }, payload)
+  ));
+  const staleIds = subscriptions.filter((_: any, index: number) => {
+    const result: any = results[index];
+    return result.status === "rejected" && [404, 410].includes(Number(result.reason?.statusCode));
+  }).map((item: any) => item.id);
+  if (staleIds.length) await db.from("race_chat_push_subscriptions").update({ enabled: false }).in("id", staleIds);
+  const failed = results.filter(result => result.status === "rejected").length;
+  if (failed) console.warn("Race chat push delivery failures:", failed);
+}
+
 function bibLabel(value: unknown, fallback: string): string {
   const bib = Number(value);
   return Number.isInteger(bib) && bib > 0 ? "Trkač #" + String(bib).padStart(4, "0") : "Trkač " + fallback;
@@ -160,13 +185,21 @@ Deno.serve(async (req: Request) => {
       const rows = (data || []).reverse();
       const messageIds = rows.map((row: Record<string, any>) => row.id);
       const replyIds = [...new Set(rows.map((row: Record<string, any>) => row.reply_to).filter(Boolean))];
-      const [reactionResult, replyResult] = await Promise.all([
+      const [reactionResult, replyResult, readResult] = await Promise.all([
         messageIds.length ? db.from("race_chat_reactions").select("message_id,participant_id,reaction").in("message_id", messageIds) : Promise.resolve({ data: [], error: null }),
-        replyIds.length ? db.from("race_chat_messages").select("id,body,sender_label").in("id", replyIds) : Promise.resolve({ data: [], error: null })
+        replyIds.length ? db.from("race_chat_messages").select("id,body,sender_label").in("id", replyIds) : Promise.resolve({ data: [], error: null }),
+        messageIds.length ? db.from("race_chat_message_reads").select("message_id,participant_id").in("message_id", messageIds) : Promise.resolve({ data: [], error: null })
       ]);
       if (reactionResult.error) throw reactionResult.error;
       if (replyResult.error) throw replyResult.error;
+      if (readResult.error) throw readResult.error;
       const reactionsByMessage: Record<string, any[]> = {};
+      const readsByMessage: Record<string, { count: number; mine: boolean }> = {};
+      for (const read of readResult.data || []) {
+        const state = (readsByMessage[read.message_id] ||= { count: 0, mine: false });
+        state.count++;
+        state.mine ||= participantId === read.participant_id;
+      }
       for (const reaction of reactionResult.data || []) {
         (reactionsByMessage[reaction.message_id] ||= []).push({ emoji: reaction.reaction, count: 1, mine: participantId === reaction.participant_id });
       }
@@ -198,9 +231,207 @@ Deno.serve(async (req: Request) => {
         pinned_at: row.pinned_at,
         created_at: row.created_at,
         seen_at: row.seen_at,
+        read_count: readsByMessage[row.id]?.count || 0,
+        read_by_me: readsByMessage[row.id]?.mine || false,
         ...(adminMode ? { hidden_at: row.hidden_at, participant_id: row.participant_id } : {}),
         is_mine: participantId ? row.participant_id === participantId : false
       }));
+    }
+
+
+    if (action === "search") {
+      const session = await getParticipantSession(body?.session_token);
+      if (session.error) return session.error;
+      const term = cleanText(body?.query);
+      if (term.length < 2 || term.length > 80) return json(400, { error: "Pretraga mora imati od 2 do 80 znakova." });
+      const { data, error } = await db.from("race_chat_messages")
+        .select("id,sender_role,sender_label,body,created_at,participant_id")
+        .eq("room_key", "main").is("hidden_at", null)
+        .ilike("body", "%" + term + "%")
+        .order("created_at", { ascending: false }).limit(30);
+      if (error) throw error;
+      return json(200, { success: true, results: (data || []).map(row => ({
+        id: row.id, sender_role: row.sender_role, sender_label: row.sender_label,
+        body: row.body, created_at: row.created_at, is_mine: row.participant_id === session.participant.id
+      })) });
+    }
+
+    if (action === "presence") {
+      const session = await getParticipantSession(body?.session_token);
+      if (session.error) return session.error;
+      const { error: upsertError } = await db.from("race_chat_presence")
+        .upsert({ participant_id: session.participant.id, last_seen_at: new Date().toISOString() }, { onConflict: "participant_id" });
+      if (upsertError) throw upsertError;
+      const cutoff = new Date(Date.now() - 90 * 1000).toISOString();
+      const { count, error: countError } = await db.from("race_chat_presence")
+        .select("participant_id", { count: "exact", head: true }).gt("last_seen_at", cutoff);
+      if (countError) throw countError;
+      return json(200, { success: true, online_count: count || 0 });
+    }
+
+    if (action === "dm_start") {
+      const session = await getParticipantSession(body?.session_token);
+      if (session.error) return session.error;
+      const targetCode = cleanText(body?.participant_code).toUpperCase().replace(/\\s+/g, "");
+      if (!targetCode || targetCode.length > 32) return json(400, { error: "Unesi ispravan startni kod učesnika." });
+      const { data: target, error: targetError } = await db.from("participants")
+        .select("id,participant_code,bib_number,full_name,registration_status")
+        .eq("participant_code", targetCode).eq("registration_status", "approved").maybeSingle();
+      if (targetError) throw targetError;
+      if (!target || target.id === session.participant.id) return json(404, { error: "Učesnik nije pronađen ili nije moguće otvoriti razgovor." });
+      const [low, high] = [session.participant.id, target.id].sort();
+      const { data: existing, error: findError } = await db.from("race_chat_conversations")
+        .select("id,participant_low,participant_high").eq("participant_low", low).eq("participant_high", high).maybeSingle();
+      if (findError) throw findError;
+      let conversation = existing;
+      if (!conversation) {
+        const { data: created, error: createError } = await db.from("race_chat_conversations")
+          .insert({ participant_low: low, participant_high: high }).select("id,participant_low,participant_high").single();
+        if (createError && createError.code !== "23505") throw createError;
+        if (createError?.code === "23505") {
+          const { data: raced, error: racedError } = await db.from("race_chat_conversations")
+            .select("id,participant_low,participant_high").eq("participant_low", low).eq("participant_high", high).single();
+          if (racedError) throw racedError;
+          conversation = raced;
+        } else conversation = created;
+      }
+      if (!conversation) return json(503, { error: "Privatni razgovor trenutno nije moguće otvoriti." });
+      return json(200, { success: true, conversation_id: conversation.id, participant: {
+        participant_code: target.participant_code,
+        label: cleanText(target.full_name) || bibLabel(target.bib_number, target.participant_code)
+      } });
+    }
+
+    if (action === "dm_list") {
+      const session = await getParticipantSession(body?.session_token);
+      if (session.error) return session.error;
+      const { data: conversations, error: conversationsError } = await db.from("race_chat_conversations")
+        .select("id,participant_low,participant_high,last_message_at")
+        .or("participant_low.eq." + session.participant.id + ",participant_high.eq." + session.participant.id)
+        .order("last_message_at", { ascending: false }).limit(50);
+      if (conversationsError) throw conversationsError;
+      const ids = (conversations || []).map(row => row.id);
+      if (!ids.length) return json(200, { success: true, conversations: [] });
+      const otherIds = [...new Set((conversations || []).map(row => row.participant_low === session.participant.id ? row.participant_high : row.participant_low))];
+      const [{ data: profiles, error: profilesError }, { data: lastMessages, error: lastError }] = await Promise.all([
+        db.from("participants").select("id,participant_code,bib_number,full_name,chat_avatar_url").in("id", otherIds),
+        db.from("race_chat_direct_messages").select("id,conversation_id,body,attachment_type,created_at,sender_participant_id")
+          .in("conversation_id", ids).is("deleted_at", null).order("created_at", { ascending: false }).limit(200)
+      ]);
+      if (profilesError) throw profilesError;
+      if (lastError) throw lastError;
+      const profileMap = Object.fromEntries((profiles || []).map(p => [p.id, p]));
+      const lastMap: Record<string, any> = {};
+      for (const message of lastMessages || []) if (!lastMap[message.conversation_id]) lastMap[message.conversation_id] = message;
+      return json(200, { success: true, conversations: (conversations || []).map(c => {
+        const otherId = c.participant_low === session.participant.id ? c.participant_high : c.participant_low;
+        const p = profileMap[otherId] || {};
+        const last = lastMap[c.id];
+        return { id: c.id, participant_code: p.participant_code || "", label: cleanText(p.full_name) || bibLabel(p.bib_number, p.participant_code || "učesnik"),
+          avatar_url: p.chat_avatar_url || null, last_message: last ? (last.attachment_type === "voice" ? "Glasovna poruka" : last.body) : "",
+          last_message_at: last?.created_at || c.last_message_at };
+      }) });
+    }
+
+    if (action === "dm_messages") {
+      const session = await getParticipantSession(body?.session_token);
+      if (session.error) return session.error;
+      const conversationId = String(body?.conversation_id || "");
+      if (!/^[0-9a-f-]{36}$/i.test(conversationId)) return json(400, { error: "Razgovor nije ispravan." });
+      const { data: conversation, error: conversationError } = await db.from("race_chat_conversations")
+        .select("id,participant_low,participant_high").eq("id", conversationId).maybeSingle();
+      if (conversationError) throw conversationError;
+      if (!conversation || ![conversation.participant_low, conversation.participant_high].includes(session.participant.id)) return json(404, { error: "Razgovor nije pronađen." });
+      const { data: rows, error: rowsError } = await db.from("race_chat_direct_messages")
+        .select("id,sender_participant_id,body,attachment_path,attachment_type,created_at,edited_at,deleted_at")
+        .eq("conversation_id", conversationId).is("deleted_at", null)
+        .order("created_at", { ascending: false }).limit(100);
+      if (rowsError) throw rowsError;
+      const messages = (rows || []).reverse();
+      const paths = messages.filter(m => m.attachment_path).map(m => m.attachment_path);
+      const signed = paths.length ? await db.storage.from("race-chat-voice").createSignedUrls(paths, 900) : { data: [], error: null };
+      if (signed.error) throw signed.error;
+      const urlMap = Object.fromEntries((signed.data || []).map(item => [item.path, item.signedUrl]));
+      const incomingIds = messages.filter(m => m.sender_participant_id !== session.participant.id).map(m => m.id);
+      if (incomingIds.length) {
+        const { error: readError } = await db.from("race_chat_direct_reads").upsert(incomingIds.map(id => ({ message_id: id, participant_id: session.participant.id, read_at: new Date().toISOString() })), { onConflict: "message_id,participant_id" });
+        if (readError) throw readError;
+      }
+      return json(200, { success: true, messages: messages.map(m => ({
+        id: m.id, body: m.body, sender_participant_id: m.sender_participant_id,
+        is_mine: m.sender_participant_id === session.participant.id, created_at: m.created_at,
+        edited_at: m.edited_at, attachment_type: m.attachment_type,
+        attachment_url: m.attachment_path ? urlMap[m.attachment_path] || null : null
+      })) });
+    }
+
+    if (action === "dm_send") {
+      const session = await getParticipantSession(body?.session_token);
+      if (session.error) return session.error;
+      const conversationId = String(body?.conversation_id || "");
+      const messageText = cleanText(body?.message);
+      const voicePath = String(body?.voice_path || "");
+      if (!/^[0-9a-f-]{36}$/i.test(conversationId) || messageText.length > 600 || (!messageText && !voicePath)) return json(400, { error: "Poruka nije ispravna." });
+      const { data: conversation, error: conversationError } = await db.from("race_chat_conversations")
+        .select("id,participant_low,participant_high").eq("id", conversationId).maybeSingle();
+      if (conversationError) throw conversationError;
+      if (!conversation || ![conversation.participant_low, conversation.participant_high].includes(session.participant.id)) return json(404, { error: "Razgovor nije pronađen." });
+      if (voicePath && !voicePath.startsWith(session.participant.id + "/")) return json(400, { error: "Glasovna poruka nije ispravna." });
+      const since = new Date(Date.now() - 60 * 1000).toISOString();
+      const { count, error: rateError } = await db.from("race_chat_direct_messages").select("id", { count: "exact", head: true })
+        .eq("sender_participant_id", session.participant.id).gte("created_at", since);
+      if (rateError) throw rateError;
+      if ((count || 0) >= 8) return json(429, { error: "Previše poruka u kratkom vremenu. Sačekaj jednu minutu." });
+      const { data: inserted, error: insertError } = await db.from("race_chat_direct_messages").insert({
+        conversation_id: conversationId, sender_participant_id: session.participant.id,
+        body: messageText, attachment_path: voicePath || null, attachment_type: voicePath ? "voice" : null
+      }).select("id,body,created_at").single();
+      if (insertError) throw insertError;
+      const { error: updateError } = await db.from("race_chat_conversations").update({ last_message_at: inserted.created_at }).eq("id", conversationId);
+      if (updateError) throw updateError;
+      const recipientId = conversation.participant_low === session.participant.id ? conversation.participant_high : conversation.participant_low;
+      await sendPushToParticipants(db, [recipientId], "Privatna poruka", messageText || "Stigla je glasovna poruka.").catch(error => console.warn("Direct-message push failed:", error?.message || "unknown"));
+      return json(200, { success: true, message: inserted });
+    }
+
+    if (action === "voice_upload") {
+      const session = await getParticipantSession(body?.session_token);
+      if (session.error) return session.error;
+      const mime = String(body?.mime_type || "").toLowerCase().split(";")[0];
+      const ext = mime === "audio/webm" ? "webm" : mime === "audio/ogg" ? "ogg" : mime === "audio/mp4" ? "m4a" : mime === "audio/mpeg" ? "mp3" : "";
+      const encoded = String(body?.audio_base64 || "").replace(/^data:[^;]+;base64,/, "");
+      if (!ext || !encoded || encoded.length > 7100000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) return json(400, { error: "Podržani su WebM, OGG, MP4 ili MP3 snimci do 5 MB." });
+      const binary = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+      if (binary.byteLength > 5 * 1024 * 1024) return json(413, { error: "Glasovna poruka može imati najviše 5 MB." });
+      const path = session.participant.id + "/" + crypto.randomUUID() + "." + ext;
+      const { error } = await db.storage.from("race-chat-voice").upload(path, binary, { contentType: mime, upsert: false, cacheControl: "3600" });
+      if (error) throw error;
+      return json(200, { success: true, voice_path: path });
+    }
+
+    if (action === "push_subscribe") {
+      const session = await getParticipantSession(body?.session_token);
+      if (session.error) return session.error;
+      const subscription = body?.subscription;
+      const endpoint = String(subscription?.endpoint || "");
+      const p256dh = String(subscription?.keys?.p256dh || "");
+      const auth = String(subscription?.keys?.auth || "");
+      if (endpoint.length < 20 || endpoint.length > 2048 || !p256dh || !auth) return json(400, { error: "Push pretplata nije ispravna." });
+      const { error } = await db.from("race_chat_push_subscriptions").upsert({
+        participant_id: session.participant.id, endpoint, p256dh, auth, enabled: true, updated_at: new Date().toISOString()
+      }, { onConflict: "endpoint" });
+      if (error) throw error;
+      return json(200, { success: true, registered: true, delivery_configured: Boolean(Deno.env.get("VAPID_PUBLIC_KEY") && Deno.env.get("VAPID_PRIVATE_KEY") && Deno.env.get("VAPID_SUBJECT")) });
+    }
+
+    if (action === "push_unsubscribe") {
+      const session = await getParticipantSession(body?.session_token);
+      if (session.error) return session.error;
+      const endpoint = String(body?.endpoint || "");
+      const { error } = await db.from("race_chat_push_subscriptions").update({ enabled: false, updated_at: new Date().toISOString() })
+        .eq("participant_id", session.participant.id).eq("endpoint", endpoint);
+      if (error) throw error;
+      return json(200, { success: true });
     }
 
     if (action === "session") {
@@ -239,22 +470,22 @@ Deno.serve(async (req: Request) => {
       if (body?.session_token) {
         const session = await getParticipantSession(body.session_token);
         if (session.error) return session.error;
-        const unreadResult = await db.from("race_chat_messages").select("id",{count:"exact",head:true}).eq("room_key","main").is("seen_at",null).is("hidden_at",null).or("participant_id.is.null,participant_id.neq."+session.participant.id);
-        if (unreadResult.error) throw unreadResult.error;
+        let messages = await listMessages(session.participant.id, false);
         if (body?.mark_seen !== false) {
-          const seenAt = new Date().toISOString();
-          const { error: seenError } = await db.from("race_chat_messages")
-            .update({ seen_at: seenAt })
-            .eq("room_key", "main").is("seen_at", null).is("hidden_at", null)
-            .or("participant_id.is.null,participant_id.neq." + session.participant.id);
-          if (seenError) throw seenError;
+          const unreadIds = messages.filter(item => !item.is_mine && !item.read_by_me).map(item => item.id);
+          if (unreadIds.length) {
+            const { error: readError } = await db.from("race_chat_message_reads").upsert(
+              unreadIds.map(message_id => ({ message_id, participant_id: session.participant.id, read_at: new Date().toISOString() })),
+              { onConflict: "message_id,participant_id" }
+            );
+            if (readError) throw readError;
+            messages = await listMessages(session.participant.id, false);
+          }
         }
-        const [messages, typingResult] = await Promise.all([
-          listMessages(session.participant.id, false),
-          db.from("race_chat_typing").select("participant_id").neq("participant_id",session.participant.id).gt("updated_at",new Date(Date.now()-12000).toISOString())
-        ]);
+        const unreadCount = messages.filter(item => !item.is_mine && !item.read_by_me).length;
+        const typingResult = await db.from("race_chat_typing").select("participant_id").neq("participant_id",session.participant.id).gt("updated_at",new Date(Date.now()-12000).toISOString());
         if (typingResult.error) throw typingResult.error;
-        return json(200, { success: true, messages, typing_count:(typingResult.data||[]).length, unread_count:unreadResult.count||0 });
+        return json(200, { success: true, messages, typing_count:(typingResult.data||[]).length, unread_count:unreadCount });
       }
       const admin = await getAdmin();
       if (admin.error) return admin.error;
@@ -326,6 +557,15 @@ Deno.serve(async (req: Request) => {
       if (insertError) {
         console.error("Race chat message insert failed:", insertError.message);
         return json(503, { error: "Poruku trenutno nije moguće poslati." });
+      }
+      if (senderRole === "organizer") {
+        const { data: recipients, error: recipientsError } = await db.from("participants").select("id").eq("registration_status", "approved");
+        if (recipientsError) console.warn("Could not load chat push recipients:", recipientsError.message);
+        else await sendPushToParticipants(db, (recipients || []).map((row: any) => row.id), "Objava organizatora", messageText || "Nova fotografija u zajedničkom chatu.").catch(error => console.warn("Chat push failed:", error?.message || "unknown"));
+      } else {
+        const { data: recipients, error: recipientsError } = await db.from("participants").select("id").eq("registration_status", "approved").neq("id", participantId);
+        if (recipientsError) console.warn("Could not load chat push recipients:", recipientsError.message);
+        else await sendPushToParticipants(db, (recipients || []).map((row: any) => row.id), "Nova poruka u zajedničkom chatu", senderLabel + ": " + (messageText || "Fotografija")).catch(error => console.warn("Chat push failed:", error?.message || "unknown"));
       }
       return json(200, { success: true, message: {
         id: message.id, sender_role: message.sender_role, sender_label: message.sender_label,

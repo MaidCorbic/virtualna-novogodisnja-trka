@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   browser-smoke:
@@ -25,10 +26,13 @@ jobs:
       - name: Type-check Supabase Edge Functions
         run: deno check supabase/functions/*/index.ts
       - name: Install browser test dependency
+        if: always()
         run: npm install --no-save playwright
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        if: always()
+        run: npx playwright install chromium
       - name: Start static site
+        if: always()
         run: |
           python3 -m http.server 4173 --directory . > /tmp/site.log 2>&1 &
           echo $! > /tmp/site.pid
@@ -58,6 +62,9 @@ jobs:
       - name: Run quick activity entry form checks
         if: always()
         run: BASE_URL=http://127.0.0.1:4173/ node tests/activity-quick-entry-smoke.mjs
+      - name: Run chat community feature contract checks
+        if: always()
+        run: node tests/race-chat-community-smoke.mjs
       - name: Upload browser screenshots
         if: always()
         uses: actions/upload-artifact@v4

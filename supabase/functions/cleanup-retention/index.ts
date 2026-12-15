@@ -111,12 +111,16 @@ Deno.serve(async (req) => {
   const evidenceCutoff = new Date(resultsPublished.getTime() + 90 * 24 * 60 * 60 * 1000);
   const participantCutoff = addUtcMonths(eventEnd, 12);
   let chatMessagesDeleted = 0;
+  let directMessagesDeleted = 0;
+  let voiceFilesDeleted = 0;
   if (now < evidenceCutoff) {
     return json(200, {
       success: true,
       contact_messages_deleted: contactMessagesDeleted,
       evidence_deleted: 0,
       chat_messages_deleted: chatMessagesDeleted,
+      direct_messages_deleted: directMessagesDeleted,
+      voice_files_deleted: voiceFilesDeleted,
       participants_deleted: 0,
       next_evidence_cleanup_at: evidenceCutoff.toISOString(),
       next_participant_cleanup_at: participantCutoff.toISOString()
@@ -177,6 +181,46 @@ Deno.serve(async (req) => {
     chatMessagesDeleted += chatRows.length;
   }
 
+  // Private direct messages and voice recordings follow the same 90-day post-publication retention.
+  while (true) {
+    const { data: directRows, error: directQueryError } = await admin.from("race_chat_direct_messages")
+      .select("id,attachment_path")
+      .lt("created_at", evidenceCutoff.toISOString())
+      .order("created_at", { ascending: true })
+      .limit(500);
+    if (directQueryError) {
+      console.error("Direct-message retention query failed:", directQueryError.message);
+      return json(500, { error: "Could not load expired private messages." });
+    }
+    if (!directRows?.length) break;
+    const voicePaths = directRows.map(row => row.attachment_path).filter((path): path is string => Boolean(path));
+    if (voicePaths.length) {
+      const { error: voiceDeleteError } = await admin.storage.from("race-chat-voice").remove(voicePaths);
+      if (voiceDeleteError) {
+        console.error("Voice retention Storage deletion failed:", voiceDeleteError.message);
+        return json(500, { error: "Expired voice recordings could not be deleted; private message rows were retained." });
+      }
+      voiceFilesDeleted += voicePaths.length;
+    }
+    const ids = directRows.map(row => row.id);
+    const { error: directDeleteError } = await admin.from("race_chat_direct_messages").delete().in("id", ids);
+    if (directDeleteError) {
+      console.error("Direct-message retention deletion failed:", directDeleteError.message);
+      return json(500, { error: "Voice files were deleted but expired private message records remain." });
+    }
+    directMessagesDeleted += directRows.length;
+  }
+
+  const [conversationCleanup, presenceCleanup, pushCleanup] = await Promise.all([
+    admin.from("race_chat_conversations").delete().lt("last_message_at", evidenceCutoff.toISOString()),
+    admin.from("race_chat_presence").delete().lt("last_seen_at", evidenceCutoff.toISOString()),
+    admin.from("race_chat_push_subscriptions").delete().lt("created_at", evidenceCutoff.toISOString())
+  ]);
+  if (conversationCleanup.error || presenceCleanup.error || pushCleanup.error) {
+    console.error("Chat community retention cleanup failed:", conversationCleanup.error?.message || presenceCleanup.error?.message || pushCleanup.error?.message);
+    return json(500, { error: "Expired chat community metadata could not be cleaned up." });
+  }
+
   let participantsDeleted = 0;
   if (now >= participantCutoff && now >= evidenceCutoff) {
     while (true) {
@@ -205,6 +249,8 @@ Deno.serve(async (req) => {
     contact_messages_deleted: contactMessagesDeleted,
     evidence_deleted: evidenceDeleted,
     chat_messages_deleted: chatMessagesDeleted,
+    direct_messages_deleted: directMessagesDeleted,
+    voice_files_deleted: voiceFilesDeleted,
     participants_deleted: participantsDeleted,
     evidence_cutoff: evidenceCutoff.toISOString(),
     participant_cutoff: participantCutoff.toISOString()

@@ -1,0 +1,38 @@
+
+/* Community chat additions: shared responsive controls for desktop and mobile. */
+.race-chat-community-tools{display:grid;gap:10px;margin:0 0 12px;padding:12px;border:1px solid rgba(187,151,91,.28);border-radius:16px;background:rgba(12,31,52,.48)}
+.race-chat-online{margin:0;color:#6fd6a6;font-size:12px;font-weight:800}
+.race-chat-search,.race-chat-dm-start{display:flex;gap:8px;min-width:0}
+.race-chat-search-input,.race-chat-dm-start input,.race-chat-dm-compose textarea{flex:1;min-width:0;width:100%;border:1px solid rgba(187,151,91,.35);border-radius:11px;padding:10px 12px;background:rgba(255,255,255,.08);color:inherit;font:inherit}
+.race-chat-search button,.race-chat-dm-start button,.race-chat-dm-compose button,.race-chat-push-button{border:1px solid rgba(187,151,91,.45);border-radius:11px;padding:9px 12px;background:linear-gradient(135deg,#173b59,#126f70);color:#fff;font:700 12px/1.2 system-ui,sans-serif;cursor:pointer}
+.race-chat-search button:disabled,.race-chat-dm-start button:disabled,.race-chat-dm-compose button:disabled{opacity:.55;cursor:wait}
+.race-chat-search-results{display:grid;gap:6px;max-height:220px;overflow:auto}
+.race-chat-search-hit,.race-chat-dm-item{display:grid;gap:3px;text-align:left;padding:9px 11px;border:1px solid rgba(187,151,91,.2);border-radius:10px;background:rgba(255,255,255,.045);color:inherit;cursor:pointer}
+.race-chat-search-hit span,.race-chat-dm-item small{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.race-chat-dm-panel{display:grid;gap:8px}
+.race-chat-dm-panel h4{margin:2px 0;font-size:13px}
+.race-chat-dm-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:160px;overflow:auto}
+.race-chat-dm-status{margin:0;font-size:11px;opacity:.78}
+.race-chat-dm-window{display:grid;gap:8px;padding:10px;border:1px solid rgba(187,151,91,.3);border-radius:12px;background:rgba(0,0,0,.12)}
+.race-chat-dm-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.race-chat-dm-header button{border:0;background:transparent;color:inherit;cursor:pointer}
+.race-chat-dm-feed{display:grid;gap:7px;max-height:260px;overflow:auto}
+.race-chat-dm-message{justify-self:start;max-width:88%;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.08);overflow-wrap:anywhere}
+.race-chat-dm-message.is-mine{justify-self:end;background:rgba(34,117,109,.28)}
+.race-chat-dm-message time,.race-chat-dm-message small{display:block;font-size:10px;opacity:.7}
+.race-chat-dm-message p{margin:4px 0 0;white-space:pre-wrap}
+.race-chat-dm-message audio{display:block;max-width:100%;width:240px;margin-top:5px}
+.race-chat-dm-compose{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.race-chat-dm-compose textarea{min-height:40px;max-height:100px;resize:vertical}
+.race-chat-dm-compose button:last-child{grid-column:1/-1}
+.race-chat-push-button{justify-self:start}
+.race-chat-push-button:disabled{opacity:.6;cursor:not-allowed}
+@media(max-width:640px){
+ .race-chat-community-tools{padding:9px;border-radius:13px}
+ .race-chat-search,.race-chat-dm-start{flex-wrap:wrap}
+ .race-chat-search button,.race-chat-dm-start button{flex:0 0 auto}
+ .race-chat-dm-list{grid-template-columns:1fr}
+ .race-chat-dm-compose{grid-template-columns:minmax(0,1fr) auto}
+ .race-chat-dm-compose button:last-child{grid-column:1/-1;min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){.race-chat-community-tools *{scroll-behavior:auto!important;transition:none!important}}

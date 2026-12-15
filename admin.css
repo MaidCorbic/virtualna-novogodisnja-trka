@@ -431,7 +431,7 @@ body:has(#login-panel:not([hidden])) .login-panel{width:min(1000px,100%);margin:
   #login-panel .password-input-wrap{position:relative!important;width:100%!important}
   #login-panel .password-toggle{position:absolute!important;right:6px!important;min-height:40px!important;min-width:40px!important}
   #login-panel #login-button{width:100%!important;min-height:48px!important;margin-top:7px!important}
-  #login-panel .password-recovery-link{width:100%!important;min-height:36px!important}
+  #login-panel .password-recovery-link{width:100%!important;min-height:40px!important}
   #login-panel .security-note{margin-top:13px!important;padding-top:10px!important;font-size:9px!important}
   #login-panel .login-form-panel .status-message{margin-top:8px!important}
 }
@@ -1244,4 +1244,31 @@ body:has(#login-panel:not([hidden])) .login-panel{width:min(1000px,100%);margin:
   #operations-check-results{grid-template-columns:1fr}
   #admin-operations-centre .operations-card-wide:has(#operations-check-results)>.section-heading{align-items:flex-start;flex-direction:column}
   #operations-run-checks{width:100%}
+}
+
+
+/* Keep the dark brand panel's base color explicit beneath its gradient in both themes. */
+#login-panel .login-brand-panel {
+  background-color: #102b46 !important;
+}
+
+
+html[data-admin-theme="light"] #login-panel .login-form-heading .intro {
+  color: #475569 !important;
+}
+
+
+html[data-admin-theme="dark"] .admin-header-actions .admin-theme-toggle {
+  background: #2e3d4d !important;
+  border-color: #455a70 !important;
+  color: #eaf2f8 !important;
+}
+
+
+html[data-admin-theme="dark"] #admin-theme-toggle {
+  background: #2e3d4d !important;
+  background-color: #2e3d4d !important;
+  background-image: none !important;
+  border-color: #455a70 !important;
+  color: #eaf2f8 !important;
 }

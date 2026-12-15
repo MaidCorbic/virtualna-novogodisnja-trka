@@ -13,6 +13,21 @@ function setAdminTheme(theme) {
     adminThemeButton.textContent = dark ? "Uključi svijetlu temu" : "Uključi tamnu temu";
     adminThemeButton.setAttribute("aria-pressed", String(dark));
     adminThemeButton.setAttribute("aria-label", dark ? "Uključi svijetlu temu" : "Uključi tamnu temu");
+    if (dark) {
+      adminThemeButton.style.setProperty("background", "#2e3d4d", "important");
+      adminThemeButton.style.setProperty("background-color", "#2e3d4d", "important");
+      adminThemeButton.style.setProperty("background-image", "none", "important");
+      adminThemeButton.style.setProperty("transition", "none", "important");
+      adminThemeButton.style.setProperty("border-color", "#455a70", "important");
+      adminThemeButton.style.setProperty("color", "#eaf2f8", "important");
+    } else {
+      adminThemeButton.style.setProperty("background", "#f8fafc", "important");
+      adminThemeButton.style.setProperty("background-color", "#f8fafc", "important");
+      adminThemeButton.style.setProperty("background-image", "none", "important");
+      adminThemeButton.style.setProperty("transition", "none", "important");
+      adminThemeButton.style.setProperty("border-color", "#cbd5e1", "important");
+      adminThemeButton.style.setProperty("color", "#34495e", "important");
+    }
   }
   try { localStorage.setItem("race-admin-theme", dark ? "dark" : "light"); } catch {}
 }

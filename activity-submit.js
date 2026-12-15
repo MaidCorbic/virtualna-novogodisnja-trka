@@ -255,6 +255,7 @@ if (form) {
       evidenceOpen.removeAttribute("href");
       evidenceOpen.hidden = true;
     }
+    if (evidenceRemove) evidenceRemove.hidden = true;
   };
 
   const resetEvidenceReview = () => {
@@ -346,6 +347,7 @@ if (form) {
       evidenceOpen.href = evidenceObjectUrl;
       evidenceOpen.hidden = false;
     }
+    if (evidenceRemove) evidenceRemove.hidden = false;
     if (evidencePreview) evidencePreview.hidden = false;
     if (evidencePlaceholder) evidencePlaceholder.hidden = true;
 

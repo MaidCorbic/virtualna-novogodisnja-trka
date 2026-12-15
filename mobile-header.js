@@ -15,16 +15,22 @@
     const isVisible = Boolean(visible);
     if (isVisible === lastFooterState) return;
     lastFooterState = isVisible;
+    const preserveOpenMenu = isVisible && menu?.classList.contains("is-open");
     header.classList.toggle("is-footer-visible", isVisible);
-    header.setAttribute("aria-hidden", String(isVisible));
-    if ("inert" in header) header.inert = isVisible;
+    if (preserveOpenMenu) header.classList.remove("is-footer-visible");
+    header.setAttribute("aria-hidden", String(isVisible && !preserveOpenMenu));
+    if ("inert" in header) header.inert = isVisible && !preserveOpenMenu;
 
     if (isVisible) {
-      if (menu && menuButton) {
+      const menuIsOpen = menu?.classList.contains("is-open");
+      if (menu && menuButton && !menuIsOpen) {
         menu.classList.remove("is-open");
         menuButton.setAttribute("aria-expanded", "false");
+      } else if (menuIsOpen) {
+        // Footer geometry can overlap a long mobile drawer while it is open; keep the drawer visible.
+        header.classList.remove("is-footer-visible");
       }
-      if (accessibilityPanel) accessibilityPanel.open = false;
+      if (accessibilityPanel && !preserveOpenMenu) accessibilityPanel.open = false;
     }
   };
 
@@ -39,6 +45,25 @@
     if (frame) return;
     frame = window.requestAnimationFrame(checkFooter);
   };
+
+  const syncOpenMenu = () => {
+    window.requestAnimationFrame(() => {
+      const isOpen = menu?.classList.contains("is-open") || menuButton?.getAttribute("aria-expanded") === "true";
+      if (isOpen) {
+        header.classList.remove("is-footer-visible");
+        header.setAttribute("aria-hidden", "false");
+        if ("inert" in header) header.inert = false;
+      } else {
+        lastFooterState = null;
+        scheduleCheck();
+      }
+    });
+  };
+  menuButton?.addEventListener("click", syncOpenMenu);
+  if (menu && "MutationObserver" in window) {
+    const menuStateObserver = new MutationObserver(syncOpenMenu);
+    menuStateObserver.observe(menu, { attributes: true, attributeFilter: ["class"] });
+  }
 
   window.addEventListener("scroll", scheduleCheck, { passive: true });
   window.addEventListener("resize", scheduleCheck, { passive: true });
