@@ -14,6 +14,7 @@
   <link rel="icon" href="./assets/favicon.svg?v=20261203-07" type="image/svg+xml" sizes="any">
   <link rel="shortcut icon" href="./assets/favicon.svg?v=20261203-07" type="image/svg+xml">
   <link rel="stylesheet" href="./admin.css?v=20261209-10">
+  <link rel="stylesheet" href="./race-chat.css?v=20261215-01">
   <link rel="stylesheet" href="./admin-refresh.css?v=20261215-01">
 </head>
 <body>
@@ -93,6 +94,7 @@
       <nav class="admin-quick-nav" aria-label="Brzi pristup administraciji">
         <a href="#admin-participants">Registracije <span id="quick-pending-participants">—</span></a>
         <a href="#admin-work-queue">Operativni zadaci</a>
+        <a href="#admin-race-chat">Zajednički chat</a>
         <a href="#admin-public-notices">Javne objave</a>
         <a href="#admin-clubs">Sportski klubovi</a>
         <a href="#admin-diplomas">Centar diploma</a>
@@ -137,6 +139,22 @@
       <section class="panel data-panel admin-work-queue" id="admin-work-queue">
         <div class="section-heading"><div><p class="eyebrow">OPERATIVNI CENTAR</p><h2>Zadaci koji čekaju reakciju</h2></div><span class="section-meta" id="work-queue-updated">Nakon učitavanja</span></div>
         <div class="admin-work-grid" id="admin-work-grid"><p class="empty-state">Zadaci će biti prikazani nakon prijave.</p></div>
+      </section>
+      <section class="panel data-panel race-chat-admin-panel" id="admin-race-chat" hidden>
+        <div class="section-heading">
+          <div><p class="eyebrow">ZAJEDNICA UŽIVO</p><h2>Moderiranje zajedničkog chata</h2><p class="admin-section-intro">Poruke trkača i organizatora, pinovane objave i prijave neprimjerenog sadržaja.</p></div>
+          <div class="admin-heading-actions"><span class="section-meta" id="admin-race-chat-count">—</span><button class="button button-quiet" id="admin-race-chat-refresh" type="button">Osvježi</button></div>
+        </div>
+        <form class="race-chat-admin-compose" id="admin-race-chat-compose">
+          <label for="admin-race-chat-input">Poruka organizatora</label>
+          <textarea id="admin-race-chat-input" maxlength="600" rows="2" required placeholder="Napiši važnu informaciju ili poruku trkačima…"></textarea>
+          <div><small>Poruka će biti prikazana u posebnom zlatnom gradijentu kao poruka organizatora.</small><button class="button button-primary" type="submit">Objavi poruku</button></div>
+        </form>
+        <div class="race-chat-admin-columns">
+          <div class="race-chat-admin-column"><h3>Razgovor</h3><div class="race-chat-admin-messages" id="admin-race-chat-messages"><p class="race-chat-admin-empty">Poruke će biti učitane nakon provjere ovlasti.</p></div></div>
+          <aside class="race-chat-admin-column"><h3>Prijavljene poruke</h3><div class="race-chat-admin-reports" id="admin-race-chat-reports"><p class="race-chat-admin-empty">Prijave će biti prikazane ovdje.</p></div></aside>
+        </div>
+        <p class="status-message" id="admin-race-chat-status" role="status" aria-live="polite"></p>
       </section>
       <section class="panel data-panel public-notice-admin-panel" id="admin-public-notices" hidden>
         <div class="section-heading"><div><p class="eyebrow">KOMUNIKACIJA S UČESNICIMA</p><h2>Javne objave organizatora</h2></div><span class="section-meta">Prikazuju se na početnoj stranici</span></div>
@@ -459,6 +477,7 @@
   </main>
   <footer class="admin-footer">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</footer>
   <script type="module" src="./admin.js?v=20261209-11"></script>
+  <script type="module" src="./race-chat-admin.js?v=20261215-01"></script>
   <script type="module" src="./admin-layout.js?v=20261205-03"></script>
   <script type="module" src="./community-admin.js?v=20261209-03"></script>
   <script type="module" src="./community-goal-admin.js?v=20261209-02"></script>
