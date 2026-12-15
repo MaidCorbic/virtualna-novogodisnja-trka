@@ -45,11 +45,13 @@ function mount() {
   const close = make("button", "race-messenger-close", "×");
   close.type = "button"; close.setAttribute("aria-label", "Zatvori chat");
   const settings = make("div", "race-messenger-settings");
+  const clearButton = make("button", "race-messenger-setting race-messenger-clear", "Očisti chat");
+  clearButton.type = "button"; clearButton.hidden = true;
   const activityToggle = make("button", "race-messenger-setting", "● Aktivnost: ON");
   const soundToggle = make("button", "race-messenger-setting", "♫ Zvuk: ON");
   const muteToggle = make("button", "race-messenger-setting", "Zzz Utišano: OFF");
   [activityToggle, soundToggle, muteToggle].forEach(button => { button.type = "button"; });
-  settings.append(activityToggle, soundToggle, muteToggle);
+  settings.append(activityToggle, soundToggle, muteToggle, clearButton);
   top.append(avatar, heading, close);
   const pinned = make("aside", "race-messenger-pinned");
   pinned.hidden = true;
@@ -71,6 +73,12 @@ function mount() {
   const feed = make("div", "race-messenger-feed");
   feed.setAttribute("role", "log"); feed.setAttribute("aria-live", "polite"); feed.setAttribute("aria-relevant", "additions text");
   const status = make("p", "race-messenger-status"); status.setAttribute("role", "status");
+  const profileBar = make("div", "race-messenger-profilebar");
+  const profileButton = make("button", "race-messenger-profile", "Ime i prezime");
+  profileButton.type = "button"; profileButton.title = "Klikni za promjenu profilne fotografije";
+  const photoInput = make("input", "race-messenger-photo-input");
+  photoInput.type = "file"; photoInput.accept = "image/jpeg,image/png,image/webp"; photoInput.hidden = true;
+  profileBar.append(profileButton, photoInput);
   const compose = make("form", "race-messenger-compose");
   const input = make("textarea", "race-messenger-input");
   input.rows = 1; input.maxLength = 600; input.required = true; input.placeholder = "Napiši poruku…";
@@ -81,7 +89,7 @@ function mount() {
   footer.append(make("span", "", "Piši pristojno i ne dijeli lične podatke."));
   const logout = make("button", "race-messenger-logout", "Odjava"); logout.type = "button";
   footer.append(logout);
-  chat.append(feed, status, compose, footer);
+  chat.append(feed, status, profileBar, compose, footer);
   panel.append(top, settings, pinned, auth, chat);
   shell.append(launcher, panel);
   document.body.append(shell);
@@ -98,6 +106,9 @@ function mount() {
   try { preferences = { ...preferences, ...JSON.parse(localStorage.getItem(prefKey) || "{}") }; } catch {}
   let previousMessageIds = new Set();
   let firstMessageLoad = true;
+  let canClearChat = false;
+  let currentProfileName = "Ime i prezime";
+  let currentAvatarUrl = "";
   const savePreferences = () => { try { localStorage.setItem(prefKey, JSON.stringify(preferences)); } catch {} };
   const updatePreferenceButtons = () => {
     activityToggle.textContent = preferences.activity ? "● Aktivnost: ON" : "○ Aktivnost: OFF";
@@ -157,7 +168,14 @@ function mount() {
       const row = make("article", "race-messenger-message" + (item.sender_role === "organizer" ? " is-organizer" : "") + (item.is_mine ? " is-mine" : ""));
       const bubble = make("div", "race-messenger-bubble");
       const meta = make("div", "race-messenger-meta");
-      meta.append(make("strong", "", item.sender_label || (item.sender_role === "organizer" ? "Organizator" : "Trkač")), make("time", "", fmt(item.created_at)));
+      const senderName = make(item.is_mine ? "button" : "strong", item.is_mine ? "race-messenger-own-name" : "", item.sender_label || (item.sender_role === "organizer" ? "Organizator" : "Trkač"));
+      if (item.is_mine) { senderName.type = "button"; senderName.title = "Klikni za promjenu profilne fotografije"; senderName.addEventListener("click", () => photoInput.click()); }
+      if (item.avatar_url) {
+        const photo = make("img", "race-messenger-message-avatar");
+        photo.src = item.avatar_url; photo.alt = ""; photo.loading = "lazy";
+        meta.append(photo);
+      }
+      meta.append(senderName, make("time", "", fmt(item.created_at)));
       bubble.append(meta, make("p", "", item.body || ""));
       if (item.is_mine) {
         const receipt = make("span", "race-messenger-receipt", item.seen_at ? "✓✓" : "✓");
@@ -207,7 +225,12 @@ function mount() {
       sessionToken = String(result.session_token || "");
       if (!/^[0-9a-f]{64}$/i.test(sessionToken)) throw new Error("Chat sesija nije ispravno otvorena.");
       active = true; firstMessageLoad = true; previousMessageIds = new Set(); auth.hidden = true; chat.hidden = false;
-      setStatus("Dobro došao/la, " + String(result.sender_label || "trkaču") + ".");
+      currentProfileName = String(result.sender_label || "Ime i prezime");
+      currentAvatarUrl = String(result.avatar_url || "");
+      canClearChat = result.can_clear === true;
+      clearButton.hidden = !canClearChat;
+      profileButton.textContent = "Profil: " + currentProfileName + " · Promijeni sliku";
+      setStatus("Dobro došao/la, " + currentProfileName + ".");
       await load();
       poller = setInterval(() => { if (!document.hidden) load(); }, 5000);
     } catch(e) {
@@ -237,6 +260,42 @@ function mount() {
       authStatus.dataset.error = "true";
     } finally { authButton.disabled = false; }
   });
+  profileButton.addEventListener("click", () => photoInput.click());
+  photoInput.addEventListener("change", async () => {
+    const file = photoInput.files?.[0];
+    photoInput.value = "";
+    if (!file || !active) return;
+    if (!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 2 * 1024 * 1024) {
+      setStatus("Odaberi JPG, PNG ili WebP sliku do 2 MB.", true); return;
+    }
+    profileButton.disabled = true; setStatus("Pripremamo profilnu fotografiju…");
+    try {
+      const bitmap = await createImageBitmap(file);
+      const scale = Math.min(1, 512 / Math.max(bitmap.width, bitmap.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+      canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+      canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      bitmap.close?.();
+      const dataUrl = canvas.toDataURL("image/jpeg", .82);
+      const result = await invoke({ action:"avatar_upload", session_token:sessionToken, mime_type:"image/jpeg", image_base64:dataUrl.split(",")[1] });
+      currentAvatarUrl = result.avatar_url || "";
+      setStatus("Profilna fotografija je sačuvana.");
+      await load();
+    } catch (e) { setStatus(e.message || "Fotografiju nije moguće sačuvati.", true); }
+    finally { profileButton.disabled = false; }
+  });
+  clearButton.addEventListener("click", async () => {
+    if (!canClearChat || !window.confirm("Trajno obrisati sve poruke iz zajedničkog chata za sve korisnike? Ova radnja se ne može poništiti.")) return;
+    clearButton.disabled = true;
+    try {
+      await invoke({ action:"clear" });
+      await load();
+      setStatus("Historija chata je trajno očišćena.");
+    } catch (e) { setStatus(e.message || "Chat nije moguće očistiti.", true); }
+    finally { clearButton.disabled = false; }
+  });
+
   compose.addEventListener("submit", async (event) => {
     event.preventDefault();
     const message = input.value.trim();
