@@ -77,6 +77,9 @@ function renderMessages(items) {
     if (item.pinned_at) head.append(node("span", "race-chat-role", "PINOVANO"));
     head.append(node("time", "", dateLabel(item.created_at)));
     const text = node("p", "race-chat-admin-message-text", item.body || "");
+    if (item.is_announcement) card.append(node("span","race-chat-admin-official","SLUŽBENO · OBJAVA ORGANIZATORA"));
+    if (item.reply_preview) card.append(node("blockquote","race-chat-admin-reply",item.reply_preview.sender_label + ": " + item.reply_preview.body));
+    if (item.attachment_url) { const photo=node("img","race-chat-admin-photo"); photo.src=item.attachment_url; photo.alt="Fotografija iz chata"; card.append(photo); }
     const actions = node("div", "race-chat-admin-actions");
     const pin = node("button", "", item.pinned_at ? "Ukloni pin" : "Pinuj");
     pin.type = "button";
@@ -91,7 +94,9 @@ function renderMessages(items) {
       mute.addEventListener("click", () => muteUser(item, mute));
       actions.append(mute);
     }
-    card.append(head, text, actions);
+    card.append(head, text);
+    if (item.reactions?.length) card.append(node("p","race-chat-admin-reactions",item.reactions.map(r=>r.emoji+" "+r.count).join(" · ")));
+    card.append(actions);
     messagesHost.append(card);
   }
 }
@@ -186,7 +191,7 @@ form?.addEventListener("submit", async event => {
   if (!message || !authorized || !sendButton) return;
   sendButton.disabled = true;
   try {
-    await invoke({ action: "send", message });
+    await invoke({ action: "send", message, is_announcement: true });
     if (input) input.value = "";
     setStatus("Poruka organizatora je objavljena.", "success");
     await load();
