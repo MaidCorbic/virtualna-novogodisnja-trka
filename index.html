@@ -81,6 +81,7 @@
   <link rel="stylesheet" href="./participant-leaderboard-colors.css?v=20261208-10">
   <link rel="stylesheet" href="./participant-progress-fixes.css?v=20261215-01">
   <link rel="stylesheet" href="./participant-neon-tool.css?v=20261215-01">
+  <link rel="stylesheet" href="./requested-interface-final.css?v=20261215-01">
 
   <link rel="stylesheet" href="./activity-proof-examples.css?v=20261215-02">
   <link rel="stylesheet" href="./activity-review-flow.css?v=20261208-05">
@@ -248,7 +249,7 @@
 
 
   <link rel="stylesheet" href="./experience-refinement.css?v=20261214-02">
-  <link rel="stylesheet" href="./site-experience-overrides.css?v=20261215-16">
+  <link rel="stylesheet" href="./site-experience-overrides.css?v=20261215-17">
   <link rel="stylesheet" href="./prominent-tuzlans.css?v=20261214-03">
   <link rel="stylesheet" href="./activity-step-one-layout.css?v=20261215-01">
 
@@ -387,7 +388,7 @@
               <span>Pristupačnost</span>
             </button>
 
-            <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Uključi tamnu temu" aria-pressed="false"><span class="theme-icon nav-tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></span><span class="theme-label" id="theme-toggle-label">Tamna tema</span></button>
+            <span class="theme-beta-label" aria-label="Svijetla tema je aktivna; tamna tema je u beta fazi">BETA</span>
             <button class="nav-share-event" type="button" id="nav-share-event" aria-label="Podijeli praznični izazov">
               <span class="nav-share-event-icon nav-tool-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"/></svg>
@@ -1157,7 +1158,7 @@
           <div class="tuzla-pace-projections" aria-live="polite" aria-atomic="true">
             <div class="tuzla-pace-projections__heading">
               <span>PROJEKCIJA ZAVRŠNOG VREMENA</span>
-              <small>Procjena na osnovu unesenog prosječnog tempa</small>
+              
             </div>
             <div class="tuzla-pace-projections__grid">
               <article><span>5 KM</span><strong id="pace-predict-5k">—</strong></article>
@@ -1165,9 +1166,7 @@
               <article><span>POLUmaraton · 21,1 KM</span><strong id="pace-predict-half">—</strong></article>
             </div>
           </div>
-          <p class="tuzla-pace-tool__disclaimer">Procjena je informativna i zasniva se samo na unesenom prosječnom tempu. Nije službeni plasman niti stručna procjena forme; ne uzima u obzir dob, spol, teren, uslove ili dužinu takmičarske staze.</p>
         </details>
-        <p class="tuzla-archive-tool__privacy">Izračun se radi samo u tvom pregledniku. Za zvanični status uvijek koristi odjeljak „Moj trkački napredak“.</p>
       </section>
 
 </section>
@@ -1512,7 +1511,7 @@
         <p class="event-results-note" data-final-status hidden>Brojevi se ažuriraju nakon provjere prijava i aktivnosti.</p>
         <section class="public-leaderboard" id="poredak" aria-labelledby="leaderboard-title">
           <div class="leaderboard-heading">
-            <div><span class="section-kicker">JAVNI POREDAK</span><h3 id="leaderboard-title">Poredak učesnika</h3><p data-leaderboard-description>Prati svoj plasman i takmiči se s učesnicima iz cijelog svijeta. Rang-lista prikazuje odobrene učesnike i njihove potvrđene rezultate. Svaki odobreni kilometar i aktivnost ulaze u poredak nakon provjere organizatora. Poredak se ažurira kako novi rezultati budu odobravani.</p></div>
+            <div><span class="section-kicker">JAVNI POREDAK</span><h3 id="leaderboard-title">Poredak učesnika</h3></div>
             <div class="leaderboard-controls"><span class="leaderboard-sort-label" data-leaderboard-sort-label>Rangiraj prema</span><div class="leaderboard-sort-switch" role="group" aria-label="Način rangiranja"><button type="button" class="leaderboard-sort-option is-active" data-leaderboard-sort="km" aria-pressed="true">Kilometrima</button><button type="button" class="leaderboard-sort-option" data-leaderboard-sort="activities" aria-pressed="false">Broju aktivnosti</button></div><span class="leaderboard-state" data-leaderboard-state>Privremeni poredak</span></div>
           </div>
 
