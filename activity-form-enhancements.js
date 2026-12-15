@@ -355,7 +355,8 @@
     const manual = methodSelect.value === "manual";
     const quick = methodSelect.value === "quick";
     const file = proofInput.files?.[0];
-    addDetail("Način prijave", quick ? "Brzi unos — čeka provjeru organizatora" : manual ? "Ručni unos" : "Dokaz: " + (file?.name || "Priloženi dokaz"));
+    if (manual || quick) addDetail("Učesnik", String(field("participant_name")?.value || "").trim());
+    addDetail("Način prijave", quick ? "Brzi unos — čeka provjeru organizatora" : manual ? "Ručni unos — čeka provjeru organizatora" : "Dokaz: " + (file?.name || "Priloženi dokaz"));
     if (manual && noteInput.value.trim()) addDetail("Napomena", noteInput.value.trim());
     if (!manual && !quick) addDetail("Kontrola dokaza", "Datum, vrsta aktivnosti i udaljenost potvrđeni");
     const reviewNotice = review.querySelector(".activity-final-review__notice");
