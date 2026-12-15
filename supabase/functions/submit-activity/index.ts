@@ -117,6 +117,7 @@ Deno.serve(async (req) => {
     const code = String(form.get("participant_code") || "").trim().toUpperCase();
     const token = String(form.get("access_token") || "").trim();
     const emailSessionToken = String(form.get("email_session_token") || "").trim();
+    const participantName = String(form.get("participant_name") || "").trim().replace(/\\s+/g, " ");
     const requestId = String(form.get("submission_request_id") || "").trim();
     const traceId = crypto.randomUUID();
     console.info(JSON.stringify({ event: "activity_submission_started", trace_id: traceId, request_id: requestId }));
@@ -128,16 +129,18 @@ Deno.serve(async (req) => {
     const proof = form.get("proof");
     const participantPhoto = form.get("participant_photo");
 
-    if (!emailSessionToken && (!/^VNT27-[0-9]{6}$/.test(code) || token.length < 32 || token.length > 200)) {
+    const quickMode = submissionMethod === "quick";
+    if (quickMode && (participantName.length < 2 || participantName.length > 120 || emailSessionToken || code || token)) return json(400, { error: "Unesi ime i prezime učesnika." });
+    if (!quickMode && !emailSessionToken && (!/^VNT27-[0-9]{6}$/.test(code) || token.length < 32 || token.length > 200)) {
       return json(400, { error: "Potvrdi e-mail adresu ili unesi ispravan učesnički kod i pristupni token." });
     }
-    if (emailSessionToken && !/^[0-9a-f]{64}$/.test(emailSessionToken)) {
+    if (!quickMode && emailSessionToken && !/^[0-9a-f]{64}$/.test(emailSessionToken)) {
       return json(400, { error: "E-mail potvrda nije ispravna. Potvrdi adresu ponovo." });
     }
     if (!/^[0-9a-f-]{36}$/i.test(requestId)) {
       return json(400, { error: "Zahtjev nije ispravan. Osvježi obrazac i pokušaj ponovo." });
     }
-    if (!["evidence", "manual"].includes(submissionMethod)) return json(400, { error: "Odabran je neispravan način prijave." });
+    if (!["evidence", "manual", "quick"].includes(submissionMethod)) return json(400, { error: "Odabran je neispravan način prijave." });
     if (!["running","walking","hiking","cycling","swimming","ferata","other"].includes(type)) {
       return json(400, { error: "Odabrana vrsta aktivnosti nije podržana." });
     }
@@ -204,7 +207,14 @@ Deno.serve(async (req) => {
       return json(403, { error: "Period dostave aktivnosti nije otvoren." });
     }
     let participant: { participant_id?: string; registration_status?: string; registration_date?: string } | null = null;
-    if (emailSessionToken) {
+    if (quickMode) {
+      const { data: matches, error: matchError } = await admin.rpc("resolve_quick_activity_participant", { p_full_name: participantName });
+      if (matchError) { console.error("Quick activity participant lookup failed:", matchError.message); return json(503, { error: "Provjera imena učesnika trenutno nije dostupna." }); }
+      if (!Array.isArray(matches) || matches.length === 0) return json(404, { error: "Ime nije pronađeno među odobrenim učesnicima. Provjeri unos ili koristi potvrdu e-maila." });
+      if (matches.length !== 1) return json(409, { error: "Postoji više učesnika s ovim imenom. Koristi potvrdu e-maila ili učesnički kod i token." });
+      const match = matches[0];
+      participant = { participant_id: match.participant_id, registration_status: match.registration_status, registration_date: String(match.registration_date || "") };
+    } else if (emailSessionToken) {
       const sessionHash = await keyedHash(serviceKey, "activity-email-session:" + emailSessionToken);
       const { data: session, error: sessionError } = await admin.from("participant_activity_email_sessions")
         .select("participant_id")
@@ -494,10 +504,10 @@ Deno.serve(async (req) => {
 
     const finalReviewStatus = String(submission.review_status || "pending");
     const successMessage = finalReviewStatus === "approved"
-      ? (submissionMethod === "manual"
+      ? (submissionMethod === "manual" || submissionMethod === "quick"
         ? "Ručni unos je automatski prihvaćen. Kilometri su priznati u rezultatima."
         : "Aktivnost je automatski prihvaćena. Kilometri su priznati u rezultatima.")
-      : (submissionMethod === "manual"
+      : (submissionMethod === "manual" || submissionMethod === "quick"
         ? "Ručni unos je zaprimljen i čeka dodatnu provjeru. Kilometri se računaju tek nakon odobrenja."
         : "Aktivnost je zaprimljena i čeka pregled organizatora. Kilometri se računaju tek nakon odobrenja.");
     console.info(JSON.stringify({ event: "activity_submission_succeeded", trace_id: traceId, submission_id: submission.id, review_status: finalReviewStatus }));
