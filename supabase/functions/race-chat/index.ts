@@ -239,7 +239,7 @@ Deno.serve(async (req: Request) => {
       if (body?.session_token) {
         const session = await getParticipantSession(body.session_token);
         if (session.error) return session.error;
-        const unreadResult = await db.from("race_chat_messages").select("id",{count:"exact",head:true}).eq("room_key","main").is("seen_at",null).is("hidden_at",null).neq("participant_id",session.participant.id);
+        const unreadResult = await db.from("race_chat_messages").select("id",{count:"exact",head:true}).eq("room_key","main").is("seen_at",null).is("hidden_at",null).or("participant_id.is.null,participant_id.neq."+session.participant.id);
         if (unreadResult.error) throw unreadResult.error;
         if (body?.mark_seen !== false) {
           const seenAt = new Date().toISOString();
