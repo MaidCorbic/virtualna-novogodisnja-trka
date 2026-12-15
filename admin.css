@@ -1263,3 +1263,12 @@ html[data-admin-theme="dark"] .admin-header-actions .admin-theme-toggle {
   border-color: #455a70 !important;
   color: #eaf2f8 !important;
 }
+
+
+html[data-admin-theme="dark"] #admin-theme-toggle {
+  background: #2e3d4d !important;
+  background-color: #2e3d4d !important;
+  background-image: none !important;
+  border-color: #455a70 !important;
+  color: #eaf2f8 !important;
+}
