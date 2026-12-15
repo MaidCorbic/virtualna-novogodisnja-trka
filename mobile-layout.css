@@ -2013,3 +2013,23 @@ input[type="checkbox"] {
     display: none !important;
   }
 }
+
+
+/* Keep the opened mobile menu anchored to the viewport with a measurable full-width content area. */
+@media (max-width: 760px) {
+  html body .site-header #glavna-navigacija.is-open {
+    position: fixed !important;
+    top: calc(68px + env(safe-area-inset-top, 0px)) !important;
+    left: 16px !important;
+    right: 16px !important;
+    width: auto !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+    z-index: 1200 !important;
+  }
+  html body .site-header #glavna-navigacija.is-open .nav-group-settings > .nav-admin {
+    width: 100% !important;
+    min-width: 0 !important;
+    grid-column: 1 / -1 !important;
+  }
+}
