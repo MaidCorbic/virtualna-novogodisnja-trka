@@ -1,5 +1,4 @@
 import { raceSupabase } from "./supabase-client.js";
-import { createCleanCertificateCanvas } from "./certificate-art-cleanup.js?v=20261215-02";
 const form = document.querySelector("#medal-form");
 const statusNode = document.querySelector("#medal-status");
 const result = document.querySelector("#medal-result");
@@ -175,9 +174,14 @@ document.querySelector("#download-medal").addEventListener("click", async () => 
       image.onload = resolve;
       image.onerror = () => reject(new Error("Predložak diplome trenutno nije dostupan."));
     });
-    const canvas = createCleanCertificateCanvas(image);
+    const canvas = document.createElement("canvas");
+    canvas.width = 1536;
+    canvas.height = 1024;
     const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) throw new Error("Nije moguće pripremiti diplomu za preuzimanje.");
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
     const name = normalizeCertificateName(medalData.name);
     const maxWidth = 800;
     const words = name.split(/\s+/);
@@ -206,12 +210,13 @@ document.querySelector("#download-medal").addEventListener("click", async () => 
       lines = [lines.slice(0, lines.length - 1).join(" "), lines[lines.length - 1]];
       while (fontSize > 22 && Math.max(...lines.map(line => (setFont(fontSize), ctx.measureText(line).width))) > maxWidth) fontSize -= 1;
     }
+    if (lines.length > 1) fontSize = Math.min(fontSize, 36);
     ctx.fillStyle = "rgba(255,255,255,.94)";
-    ctx.fillRect(338, 650, 860, 116);
+    ctx.fillRect(338, 660, 860, 90);
     setFont(fontSize);
     ctx.fillStyle = "#102b55";
-    const lineHeight = Math.min(62, fontSize * 1.15);
-    const startY = 708 - ((lines.length - 1) * lineHeight) / 2;
+    const lineHeight = lines.length > 1 ? Math.min(42, fontSize * 1.1) : Math.min(62, fontSize * 1.15);
+    const startY = 705 - ((lines.length - 1) * lineHeight) / 2;
     lines.forEach((line, index) => ctx.fillText(line, 768, startY + index * lineHeight, maxWidth));
     const blob = await new Promise((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error("Diplomu nije moguće izvesti.")), "image/png"));
     const url = URL.createObjectURL(blob);
