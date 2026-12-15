@@ -2125,3 +2125,44 @@ html[data-theme="dark"] #dostava-aktivnosti #activity-form-wizard .activity-subm
 @media(max-width:640px){#dostava-aktivnosti .activity-submit-fields{grid-template-columns:minmax(0,1fr)!important;}#dostava-aktivnosti .activity-unified-intro{padding:14px;}}
 html[data-theme="dark"] #dostava-aktivnosti .activity-unified-intro{background:linear-gradient(145deg,#1b2d38,#20343d);border-color:rgba(150,179,193,.2);}
 html[data-theme="dark"] #dostava-aktivnosti .activity-unified-intro p,html[data-theme="dark"] #dostava-aktivnosti .activity-unified-intro strong{color:#d6e3e9;}
+
+
+/* Three evidence-preparation steps: balanced desktop, tablet and mobile grids. */
+#dostava-aktivnosti .activity-proof-points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  margin: 18px 0 20px;
+}
+#dostava-aktivnosti .activity-proof-point {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line, rgba(130,150,170,.24));
+  border-radius: 14px;
+  background: var(--panel-subtle, rgba(130,150,170,.08));
+  overflow-wrap: anywhere;
+}
+#dostava-aktivnosti .activity-proof-point-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 9px;
+  border-radius: 50%;
+  background: var(--accent-soft, rgba(196,161,106,.16));
+  color: var(--ink, inherit);
+  font-size: 11px;
+  font-weight: 900;
+}
+#dostava-aktivnosti .activity-proof-point h4 { margin: 0 0 6px; font-size: 13px; line-height: 1.35; }
+#dostava-aktivnosti .activity-proof-point p { margin: 0; font-size: 12px; line-height: 1.55; }
+@media (min-width: 761px) and (max-width: 1023px) {
+  #dostava-aktivnosti .activity-proof-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  #dostava-aktivnosti .activity-proof-points { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  #dostava-aktivnosti .activity-proof-point { padding: 13px; }
+}
