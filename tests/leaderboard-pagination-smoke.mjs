@@ -71,7 +71,7 @@ try {
           wrapWidth: wrap.clientWidth,
           wrapScrollWidth: wrap.scrollWidth,
           tableDisplay: table ? getComputedStyle(table).display : "",
-          headDisplay: head ? getComputedStyle(head).display : "",
+          headClip: head ? getComputedStyle(head).clipPath : "",
           bodyDisplay: body ? getComputedStyle(body).display : "",
           rowDisplay: row ? getComputedStyle(row).display : "",
           gridAreas: row ? getComputedStyle(row).gridTemplateAreas : "",
@@ -88,7 +88,7 @@ try {
         };
       });
       assert.equal(cardLayout.tableDisplay, "block", "leaderboard-390: mobile table uses participant cards");
-      assert.equal(cardLayout.headDisplay, "none", "leaderboard-390: card values replace desktop column headings");
+      assert.equal(cardLayout.headClip, "inset(50%)", "leaderboard-390: desktop column headings are visually clipped while card labels remain available");
       assert.equal(cardLayout.bodyDisplay, "grid", "leaderboard-390: participant cards are stacked vertically");
       assert.equal(cardLayout.rowDisplay, "grid", "leaderboard-390: each participant is rendered as a grid card");
       assert.equal(cardLayout.cellCount, 5, "leaderboard-390: all five participant fields remain present");
