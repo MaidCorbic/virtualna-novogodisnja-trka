@@ -1,4 +1,5 @@
 import { raceSupabase } from "./supabase-client.js";
+import { createCleanCertificateCanvas } from "./certificate-art-cleanup.js?v=20261215-01";
 const form = document.querySelector("#medal-form");
 const statusNode = document.querySelector("#medal-status");
 const result = document.querySelector("#medal-result");
@@ -169,42 +170,14 @@ document.querySelector("#download-medal").addEventListener("click", async () => 
   button.disabled = true;
   try {
     const image = new Image();
-    image.src = new URL("./assets/diploma.png?v=20261215-01", location.href).href;
+    image.src = new URL("./assets/diploma.png?v=20261215-03", location.href).href;
     await new Promise((resolve, reject) => {
       image.onload = resolve;
       image.onerror = () => reject(new Error("Predložak diplome trenutno nije dostupan."));
     });
-    const canvas = document.createElement("canvas");
-    canvas.width = 1536;
-    canvas.height = 1024;
+    const canvas = createCleanCertificateCanvas(image);
     const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) throw new Error("Nije moguće pripremiti diplomu za preuzimanje.");
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-    // Clear only the name placeholder area with pixels sampled from the
-    // surrounding certificate background, rather than painting a white box.
-    const patch = ctx.getImageData(338, 650, 860, 116);
-    const pixels = patch.data;
-    const sample = (x, y) => {
-      const offset = (y * 860 + x) * 4;
-      return [pixels[offset], pixels[offset + 1], pixels[offset + 2]];
-    };
-    // Interpolate the top and bottom edges so the certificate texture and
-    // background remain visually continuous through the name field.
-    for (let y = 0; y < 116; y++) {
-      const t = y / 115;
-      for (let x = 0; x < 860; x++) {
-        const left = sample(x, 0);
-        const right = sample(x, 115);
-        const offset = (y * 860 + x) * 4;
-        pixels[offset] = Math.round(left[0] * (1 - t) + right[0] * t);
-        pixels[offset + 1] = Math.round(left[1] * (1 - t) + right[1] * t);
-        pixels[offset + 2] = Math.round(left[2] * (1 - t) + right[2] * t);
-        pixels[offset + 3] = 255;
-      }
-    }
-    ctx.putImageData(patch, 338, 650);
     const name = normalizeCertificateName(medalData.name);
     const maxWidth = 800;
     const words = name.split(/\s+/);
