@@ -2166,3 +2166,7 @@ html[data-theme="dark"] #dostava-aktivnosti .activity-unified-intro p,html[data-
   #dostava-aktivnosti .activity-proof-points { grid-template-columns: minmax(0, 1fr); gap: 9px; }
   #dostava-aktivnosti .activity-proof-point { padding: 13px; }
 }
+
+
+/* Allow the activity instructions to wrap within the desktop card. */
+@media (min-width: 1024px) { html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading p.activity-submit-intro-line { white-space: normal !important; text-wrap: pretty !important; overflow-wrap: normal !important; max-width: 100% !important; } }

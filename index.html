@@ -2151,8 +2151,8 @@ n>
       else support.style.removeProperty("display");
     }
     if (adminCta) {
-      if (!mobile) adminCta.style.setProperty("display", "none", "important");
-      else adminCta.style.removeProperty("display");
+      if (mobile) adminCta.style.removeProperty("display");
+      else adminCta.style.setProperty("display", "none", "important");
     }
     if (nav) {
       if (menuOpen) {
