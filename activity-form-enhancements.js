@@ -100,7 +100,7 @@
     return panel;
   });
 
-  panels[0].append(legacyAccess, methodLabel, quickEntry, activityFields);
+  panels[0].append(methodLabel, legacyAccess, quickEntry, activityFields);
   if (proofGuide) panels[1].append(proofGuide);
   panels[1].append(proofField, photoLabel, noteLabel);
   panels[2].append(declarationLabel, submitButton);
