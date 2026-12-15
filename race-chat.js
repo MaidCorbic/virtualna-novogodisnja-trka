@@ -31,6 +31,25 @@ export async function mountRaceChat({ host, participantCode, accessToken }) {
   const intro = make("p", "race-chat-intro", "Razmijeni iskustva, podrži druge trkače i prati važne poruke organizatora.");
   header.append(eyebrow, title, intro);
 
+  const guide = make("div", "race-chat-guide");
+  guide.setAttribute("aria-label", "Kako koristiti zajednički chat");
+  const guideItems = [
+    ["📢", "Obavijesti organizatora", "Prati zakačene poruke i važne informacije o trci."],
+    ["🤝", "Podrška trkačima", "Podijeli iskustvo, motivaciju i čestitaj drugim učesnicima."],
+    ["🛡️", "Sigurna komunikacija", "Ne objavljuj lične podatke. Neprimjerene poruke možeš prijaviti."]
+  ];
+  for (const [icon, heading, copy] of guideItems) {
+    const item = make("article", "race-chat-guide-item");
+    const symbol = make("span", "race-chat-guide-icon", icon);
+    symbol.setAttribute("aria-hidden", "true");
+    const textBlock = make("div", "race-chat-guide-copy");
+    textBlock.append(make("strong", "", heading), make("p", "", copy));
+    item.append(symbol, textBlock);
+    guide.append(item);
+  }
+  const betaNote = make("p", "race-chat-beta-note", "BETA FAZA · Chat je u probnom radu. Ako primijetiš problem ili imaš prijedlog, javi organizatoru kroz opciju „Prijavi problem“.");
+  header.append(guide, betaNote);
+
   const pinned = make("aside", "race-chat-pinned");
   pinned.hidden = true;
   pinned.setAttribute("aria-label", "Zakačena poruka organizatora");
@@ -66,6 +85,7 @@ export async function mountRaceChat({ host, participantCode, accessToken }) {
   let sessionToken = "";
   let stopped = false;
   let timer = null;
+  let launcher = null;
   let firstRender = true;
   let lastCount = 0;
   const setStatus = (message, kind = "") => {
@@ -76,6 +96,7 @@ export async function mountRaceChat({ host, participantCode, accessToken }) {
     if (stopped) return;
     stopped = true;
     if (timer) window.clearInterval(timer);
+    if (launcher) launcher.remove();
     if (sessionToken) invoke({ action: "revoke", session_token: sessionToken }).catch(() => {});
     document.removeEventListener("race-participant-session-ended", stop);
     document.removeEventListener("visibilitychange", onVisibility);
@@ -210,6 +231,16 @@ export async function mountRaceChat({ host, participantCode, accessToken }) {
     sessionToken = String(session.session_token || "");
     if (!/^[0-9a-f]{64}$/i.test(sessionToken)) throw new Error("Chat sesija nije ispravno otvorena.");
     setStatus("Dobro došao/la, " + String(session.sender_label || "trkaču") + ".", "success");
+    launcher = make("button", "race-chat-launcher", "💬 Chat trkača");
+    launcher.type = "button";
+    launcher.setAttribute("aria-label", "Otvori zajednički chat trkača");
+    launcher.setAttribute("aria-controls", "race-chat-title");
+    launcher.addEventListener("click", () => {
+      root.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      title.setAttribute("tabindex", "-1");
+      title.focus({ preventScroll: true });
+    });
+    document.body.append(launcher);
     await loadMessages(false);
     timer = window.setInterval(() => {
       if (!document.hidden && !stopped) loadMessages(false).catch(() => {});
