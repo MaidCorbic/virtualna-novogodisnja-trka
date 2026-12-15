@@ -117,7 +117,7 @@ Deno.serve(async (req: Request) => {
     }
 
     async function authenticatedParticipant(): Promise<any> {
-      const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\\s+/i, "").trim();
+      const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "").trim();
       if (!jwt || jwt.length < 40) return { error: json(401, { error: "Prijavi se e-mail adresom kojom si registrovan/a za trku." }) };
       const { data: authData, error: authError } = await db.auth.getUser(jwt);
       const email = String(authData?.user?.email || "").trim().toLowerCase();
