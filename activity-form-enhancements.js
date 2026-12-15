@@ -139,19 +139,24 @@
     // This prevents the controls from appearing detached or below the form card.
     panels[activeStep].append(nav);
     nav.dataset.activeStep = String(activeStep + 1);
+    const quick = methodSelect.value === "quick";
     back.hidden = activeStep === 0;
     next.hidden = activeStep === 2;
-    next.textContent = activeStep === 0 ? "Nastavi na dokaz" : "Nastavi na potvrdu";
-    if (progressCount) progressCount.textContent = (activeStep + 1) + "/3";
-    if (progressBar) progressBar.style.width = (activeStep / 2 * 100) + "%";
+    next.textContent = quick ? "Nastavi na potvrdu" : activeStep === 0 ? "Nastavi na dokaz" : "Nastavi na potvrdu";
+    if (progressCount) progressCount.textContent = quick ? (activeStep === 0 ? "1/2" : "2/2") : (activeStep + 1) + "/3";
+    if (progressBar) progressBar.style.width = quick ? (activeStep === 0 ? "0%" : "100%") : (activeStep / 2 * 100) + "%";
     progressSteps.forEach((item, index) => {
       if (!item) return;
-      item.dataset.state = index < activeStep ? "complete" : index === activeStep ? "current" : "pending";
-      if (index === activeStep) item.setAttribute("aria-current", "step");
+      item.hidden = quick && index === 1;
+      if (item.hidden) return;
+      const logicalIndex = quick ? (index === 0 ? 0 : 1) : index;
+      const currentStep = quick ? (activeStep === 0 ? 0 : 1) : activeStep;
+      item.dataset.state = logicalIndex < currentStep ? "complete" : logicalIndex === currentStep ? "current" : "pending";
+      if (logicalIndex === currentStep) item.setAttribute("aria-current", "step");
       else item.removeAttribute("aria-current");
     });
-    if (progressHint) progressHint.textContent = activeStep === 0 && methodSelect.value === "quick"
-      ? "Unesi ime i prezime, vrstu aktivnosti, udaljenost i datum."
+    if (progressHint) progressHint.textContent = quick && activeStep === 0
+      ? "Unesi ime i broj kilometara. Organizator će provjeriti prijavu."
       : steps[activeStep].hint;
   };
   methodSelect.addEventListener("change", updateWizardState);
@@ -194,10 +199,11 @@
     panels[activeStep].scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  back.addEventListener("click", () => showStep(activeStep - 1));
+  back.addEventListener("click", () => showStep(methodSelect.value === "quick" ? 0 : activeStep - 1));
   next.addEventListener("click", () => {
     if (!validateActiveStep()) return;
-    showStep(activeStep + 1);
+    if (methodSelect.value === "quick" && activeStep === 0) showStep(2);
+    else showStep(activeStep + 1);
   });
 
   form.addEventListener("activity-window-state", (event) => {
