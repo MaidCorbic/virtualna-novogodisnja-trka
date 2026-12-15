@@ -62,11 +62,20 @@ try {
     emailRequired: f.elements.namedItem("activity_email").required,
     codeRequired: f.elements.namedItem("participant_code").required,
     tokenRequired: f.elements.namedItem("access_token").required,
+    typeDisabled: f.elements.namedItem("activity_type").disabled,
+    dateDisabled: f.elements.namedItem("activity_date").disabled,
+    activityFieldsHidden: document.querySelector(".activity-submit-fields").hidden,
     emailHidden: document.querySelector("#activity-email-auth").hidden,
     codeTokenHidden: document.querySelector("#activity-legacy-access").hidden,
-    proofHidden: document.querySelector("#activity-proof-field").hidden
+    proofHidden: document.querySelector("#activity-proof-field").hidden,
+    quickRequiredFields: [...document.querySelector("#activity-quick-entry").querySelectorAll("input:required")].map(el => el.name)
   }));
-  assert.deepEqual(state, { proofRequired:false, noteRequired:false, emailRequired:false, codeRequired:false, tokenRequired:false, emailHidden:true, codeTokenHidden:true, proofHidden:true });
+  assert.deepEqual(state, {
+    proofRequired:false, noteRequired:false, emailRequired:false, codeRequired:false, tokenRequired:false,
+    typeDisabled:true, dateDisabled:true, activityFieldsHidden:true,
+    emailHidden:true, codeTokenHidden:true, proofHidden:true,
+    quickRequiredFields:["participant_name","distance_km"]
+  });
 
   await name.fill("QA Test Participant");
   const progress = page.locator("#activity-form-progress-hint");
@@ -83,16 +92,15 @@ try {
 
   await method.selectOption("quick");
   await name.fill("QA Test Participant");
-  await form.locator('[name="activity_type"]').selectOption("running");
   await form.locator('[name="distance_km"]').fill("4");
-  const date = form.locator('[name="activity_date"]');
-  await date.fill(await date.getAttribute("min") || "2026-12-15");
+  assert.ok(await form.locator('[name="activity_date"]').inputValue());
+  assert.equal(await form.locator('[name="activity_type"]').inputValue(), "other");
   const next = page.locator(".activity-wizard-nav__next");
   await next.click();
-  assert.equal(await page.locator('.activity-wizard-panel[data-step="2"]').isVisible(), true);
-  assert.equal(await page.locator("#activity-proof-field").isHidden(), true);
-  await next.click();
+  assert.equal(await page.locator('.activity-wizard-panel[data-step="2"]').isVisible(), false);
   assert.equal(await page.locator('.activity-wizard-panel[data-step="3"]').isVisible(), true);
+  assert.equal(await page.locator("#activity-form-progress-count").textContent(), "2/2");
+  assert.equal(await page.locator("#activity-form-step-2").isHidden(), true);
   assert.match(await progress.textContent(), /pregled|potvr/i);
   assert.equal(pageErrors.length, 0, "No browser runtime errors: " + pageErrors.join("; "));
   console.log("PASS: quick mode requires name plus standard activity details only, and advances without proof; manual and evidence requirements remain intact.");
