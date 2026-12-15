@@ -23,6 +23,15 @@ if (tokenVisibilityToggle && tokenInput) {
     tokenVisibilityToggle.setAttribute("aria-label", reveal ? "Sakrij pristupni token" : "Prikaži pristupni token");
   });
 }
+try {
+  const savedSession = JSON.parse(sessionStorage.getItem("vnt27-participant-session") || "null");
+  if (savedSession && typeof savedSession.code === "string" && typeof savedSession.token === "string") {
+    const codeField = form?.elements.namedItem("code");
+    const accessField = form?.elements.namedItem("token");
+    if (codeField && !codeField.value) codeField.value = savedSession.code.toUpperCase();
+    if (accessField && !accessField.value) accessField.value = savedSession.token;
+  }
+} catch {}
 const presetCode = new URLSearchParams(location.search).get("code");
 if (presetCode && form?.elements.namedItem("code")) form.elements.namedItem("code").value = presetCode.toUpperCase();
 
