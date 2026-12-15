@@ -15,6 +15,11 @@ import { raceSupabase } from "./supabase-client.js";
   let timer = 0;
   let requestId = 0;
 
+  function setStatus(message, state = "hint") {
+    status.textContent = message;
+    status.dataset.state = state;
+  }
+
   const normalize = (value) => String(value || "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -131,14 +136,14 @@ import { raceSupabase } from "./supabase-client.js";
     if (normalized.length < 2) {
       results.hidden = true;
       results.replaceChildren();
-      status.textContent = query
+      setStatus(query
         ? "Unesi najmanje dva slova za pretragu."
-        : "Pretražuju se javno prikazana imena učesnika.";
+        : "Pretražuju se javno prikazana imena učesnika.", "hint");
       input.removeAttribute("aria-busy");
       return;
     }
 
-    status.textContent = "Pretražujemo javni poredak…";
+    setStatus("Pretražujemo javni poredak…", "loading");
     results.hidden = true;
 
     try {
@@ -151,9 +156,9 @@ import { raceSupabase } from "./supabase-client.js";
       );
 
       render(matches, query);
-      status.textContent = matches.length
+      setStatus(matches.length
         ? "Rezultati su pronađeni u javnoj rang-listi (" + (sortBy === "km" ? "prema kilometrima" : "prema aktivnostima") + ")."
-        : "Nema podudaranja u trenutno objavljenim javnim podacima.";
+        : "Nema podudaranja u trenutno objavljenim javnim podacima.", matches.length ? "success" : "empty");
     } catch (error) {
       if (id !== requestId) return;
       console.warn("Leaderboard name search failed.", error);
@@ -164,7 +169,7 @@ import { raceSupabase } from "./supabase-client.js";
       errorMessage.textContent = "Pretraga trenutno nije dostupna. Osvježi stranicu i pokušaj ponovo.";
       results.append(errorMessage);
       results.hidden = false;
-      status.textContent = "Greška pri učitavanju javnog poretka.";
+      setStatus("Greška pri učitavanju javnog poretka.", "error");
     } finally {
       if (id === requestId) input.removeAttribute("aria-busy");
     }
