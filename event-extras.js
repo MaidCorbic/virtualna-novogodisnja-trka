@@ -1,4 +1,5 @@
 import { raceSupabase } from "./supabase-client.js";
+import { createCleanCertificateCanvas } from "./certificate-art-cleanup.js?v=20261215-01";
 
 const leaderboardSortButtons = [...document.querySelectorAll("[data-leaderboard-sort]")];
 let leaderboardSortBy = "km";
@@ -271,7 +272,7 @@ async function downloadParticipantBib(bibValue, displayName, button) {
 }
 
 
-const DIPLOMA_TEMPLATE_URL = new URL("./assets/diploma.png?v=20261215-02", import.meta.url).href;
+const DIPLOMA_TEMPLATE_URL = new URL("./assets/diploma.png?v=20261215-03", import.meta.url).href;
 let diplomaTemplatePromise;
 function getDiplomaTemplate() {
   if (!diplomaTemplatePromise) {
@@ -302,13 +303,21 @@ async function downloadParticipantDiploma(displayName, button) {
   button.classList.add("is-loading");
   try {
     const template = await getDiplomaTemplate();
+    const cleanTemplate = createCleanCertificateCanvas(template);
     const canvas = document.createElement("canvas");
     canvas.width = 1536; canvas.height = 1024;
     const context = canvas.getContext("2d");
     if (!context) throw new Error("PNG izvoz nije dostupan.");
-    context.drawImage(template, 0, 0, canvas.width, canvas.height);
-    const name = String(displayName || "Učesnik").split(" ").filter(Boolean).join(" ").trim().slice(0, 120);
-    const words = name.split(" ");
+    context.drawImage(cleanTemplate, 0, 0, canvas.width, canvas.height);
+
+    // Keep the participant-specific name on every downloaded public diploma.
+    // The leaderboard only supplies the consent-safe public display name.
+    const name = String(displayName || "Učesnik")
+      .normalize("NFKC")
+      .trim()
+      .replace(/\s+/g, " ")
+      .slice(0, 120);
+    const words = name.split(/\s+/);
     let lines = [name], fontSize = 62;
     const maxWidth = 860;
     const setFont = () => { context.font = '700 ' + fontSize + 'px Georgia, "Times New Roman", serif'; };
