@@ -518,3 +518,20 @@ html body .new-year-countdown__unit {
   -webkit-backdrop-filter: blur(3px) !important;
   backdrop-filter: blur(3px) !important;
 }
+
+
+/* Ensure decorative icons are removed from compact mobile controls after all visual overrides. */
+@media (max-width: 760px) {
+  html body .button-register-open [aria-hidden="true"],
+  html body .button-glass [aria-hidden="true"],
+  html body .registration-submit [aria-hidden="true"],
+  html body .contact-submit [aria-hidden="true"],
+  html body .challenge-card-switch [aria-hidden="true"],
+  html body #snow-toggle [aria-hidden="true"],
+  html body #sky-toggle [aria-hidden="true"],
+  html body #music-toggle [aria-hidden="true"],
+  html body #theme-toggle [aria-hidden="true"] {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
