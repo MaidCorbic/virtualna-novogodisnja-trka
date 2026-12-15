@@ -411,24 +411,63 @@ if (form) {
   const participantListStatus = document.querySelector("#activity-participant-list-status");
   let approvedParticipantNames = [];
   let participantNamesLoaded = false;
+  const PARTICIPANT_CACHE_KEY = "vnt_activity_participants_v1";
+  const PARTICIPANT_CACHE_TTL = 6 * 60 * 60 * 1000;
   const normalizeParticipantName = (value) => String(value || "").trim().toLocaleLowerCase("bs");
-  const loadApprovedParticipantNames = async () => {
-    if (!quickName) return;
-    if (participantListStatus) participantListStatus.textContent = "Učitavam listu odobrenih učesnika…";
-    const { data, error } = await raceSupabase.rpc("list_activity_participants");
-    if (error || !Array.isArray(data)) {
-      if (participantListStatus) participantListStatus.textContent = "Lista učesnika trenutno nije dostupna. Pokušaj ponovo kasnije.";
-      console.warn("Could not load approved activity participants:", error?.message || "Invalid response");
-      return;
-    }
-    approvedParticipantNames = data.map((row) => String(row.full_name || "").trim()).filter(Boolean);
-    const participantSelectOptions = [new Option("Odaberi ime i prezime", ""), ...approvedParticipantNames.map((name) => new Option(name, name))];
-    quickName.replaceChildren(...participantSelectOptions.map((option) => option.cloneNode(true)));
-    participantNamesLoaded = true;
+  const renderParticipantNames = (names) => {
+    approvedParticipantNames = [...new Set(names.map((name) => String(name || "").trim()).filter(Boolean))];
+    quickName.replaceChildren(
+      new Option("Odaberi ime i prezime", ""),
+      ...approvedParticipantNames.map((name) => new Option(name, name))
+    );
+    participantNamesLoaded = approvedParticipantNames.length > 0;
+    quickName.disabled = false;
     if (participantListStatus) participantListStatus.textContent = approvedParticipantNames.length
-      ? "Počni pisati ime ili odaberi učesnika sa liste."
+      ? "Odaberi svoje ime sa liste odobrenih učesnika."
       : "Trenutno nema učesnika dostupnih za odabir.";
     quickName.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+  const readParticipantCache = () => {
+    try {
+      const cached = JSON.parse(localStorage.getItem(PARTICIPANT_CACHE_KEY) || "null");
+      if (!cached || !Array.isArray(cached.names) || !Number.isFinite(cached.savedAt)) return null;
+      if (Date.now() - cached.savedAt > PARTICIPANT_CACHE_TTL) return null;
+      return cached.names;
+    } catch { return null; }
+  };
+  const loadApprovedParticipantNames = async () => {
+    if (!quickName) return;
+    const cachedNames = readParticipantCache();
+    if (cachedNames?.length) {
+      renderParticipantNames(cachedNames);
+      if (participantListStatus) participantListStatus.textContent = "Lista učesnika je prikazana. Provjeravamo ima li izmjena…";
+    } else if (participantListStatus) {
+      participantListStatus.textContent = "Učitavamo listu odobrenih učesnika…";
+    }
+    // Do not leave the form in a permanent loading state on a slow mobile connection.
+    let timeoutId;
+    try {
+      const timeout = new Promise((_, reject) => {
+        timeoutId = window.setTimeout(() => reject(new Error("timeout")), 8000);
+      });
+      const request = raceSupabase.rpc("list_activity_participants");
+      const { data, error } = await Promise.race([request, timeout]);
+      if (error || !Array.isArray(data)) throw error || new Error("Invalid participant response");
+      const names = data.map((row) => String(row.full_name || "").trim()).filter(Boolean);
+      renderParticipantNames(names);
+      try { localStorage.setItem(PARTICIPANT_CACHE_KEY, JSON.stringify({ names, savedAt: Date.now() })); } catch {}
+    } catch (error) {
+      console.warn("Could not refresh approved activity participants:", error?.message || "Invalid response");
+      if (cachedNames?.length) {
+        if (participantListStatus) participantListStatus.textContent = "Prikazana je posljednja sačuvana lista učesnika.";
+      } else {
+        quickName.replaceChildren(new Option("Lista trenutno nije dostupna", ""));
+        quickName.disabled = true;
+        if (participantListStatus) participantListStatus.textContent = "Učitavanje traje predugo ili veza nije dostupna. Osvježi stranicu i pokušaj ponovo.";
+      }
+    } finally {
+      if (timeoutId) window.clearTimeout(timeoutId);
+    }
   };
   const quickActive = () => methodSelect?.value === "quick";
   const manualActive = () => methodSelect?.value === "manual";
