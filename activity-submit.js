@@ -437,7 +437,6 @@ if (form) {
     updateFormProgress();
   };
   methodSelect?.addEventListener("change", syncQuickEntry);
-  syncQuickEntry();
 
   const updateFormProgress = () => {
     if (form.dataset.wizardStep) {
