@@ -162,8 +162,12 @@
   methodSelect.addEventListener("change", updateWizardState);
   const syncMethodPlacement = () => {
     const quick = methodSelect.value === "quick";
-    if (quick) panels[0].append(methodLabel);
-    else panels[1].insertBefore(methodLabel, proofField);
+    if (quick) {
+      panels[0].append(methodLabel);
+      if (activeStep !== 0) showStep(0);
+    } else {
+      panels[1].insertBefore(methodLabel, proofField);
+    }
     updateWizardState();
   };
   methodSelect.addEventListener("change", syncMethodPlacement);
