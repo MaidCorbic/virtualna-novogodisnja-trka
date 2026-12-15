@@ -11,7 +11,10 @@ try {
   await page.locator("#dostava-aktivnosti").scrollIntoViewIfNeeded();
   const form = page.locator("#activity-submit-form");
   await form.waitFor({ state: "attached", timeout: 15000 });
-  await page.waitForFunction(() => document.querySelector("#activity-submit-form")?.dataset.eventSettingsLoaded === "true", null, { timeout: 20000 });
+  await page.waitForFunction(() => {
+    const form = document.querySelector("#activity-submit-form");
+    return Boolean(form && form.querySelector('[name="submission_method"]') && document.querySelector("#activity-quick-entry"));
+  }, null, { timeout: 20000 });
 
   const method = form.locator('[name="submission_method"]');
   assert.equal(await method.locator('option[value="quick"]').count(), 1);
