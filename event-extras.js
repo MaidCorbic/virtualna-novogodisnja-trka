@@ -521,6 +521,12 @@ function renderLeaderboard(rows) {
           finishBadge.className = "leaderboard-finisher-badge";
           finishBadge.textContent = "FINISHER";
           finishBadge.setAttribute("aria-label", "FINISHER – cilj od najmanje 4 odobrena kilometra je ostvaren");
+          // Inline important text colours protect the badge from inherited
+          // theme/gradient text-fill rules on desktop and mobile.
+          finishBadge.style.setProperty("color", "#ffffff", "important");
+          finishBadge.style.setProperty("-webkit-text-fill-color", "#ffffff", "important");
+          finishBadge.style.setProperty("background-clip", "border-box", "important");
+          finishBadge.style.setProperty("-webkit-background-clip", "border-box", "important");
           participantNameWrap.append(finishBadge);
         }
         if (Number.isInteger(Number(entry.bib_number)) && Number(entry.bib_number) > 0) {
