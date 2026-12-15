@@ -968,7 +968,7 @@
                 <span class="activity-email-auth__eyebrow">JEDNOSTAVAN UNOS</span>
                 <h4 id="activity-quick-title">Prijavi kilometre bez dokaza</h4>
                 <p>Unesi samo ime i prezime tačno kako je navedeno pri registraciji i broj kilometara. Datum se automatski postavlja na danas, a vrsta aktivnosti na „Ostale aktivnosti“. Organizator provjerava unos prije dodavanja kilometara u rezultate.</p>
-                <label class="registration-field"><span>IME I PREZIME *</span><input id="activity-quick-name" name="participant_name" type="text" maxlength="120" autocomplete="name" placeholder="Unesi ime i prezime" disabled></label>
+                <label class="registration-field"><span>IME I PREZIME *</span><input id="activity-quick-name" name="participant_name" type="text" maxlength="120" autocomplete="off" placeholder="Pretraži i odaberi učesnika" list="activity-participant-options" disabled><datalist id="activity-participant-options"></datalist><small id="activity-participant-list-status" class="activity-distance-help" hidden>Učitavam listu odobrenih učesnika…</small></label>
               </section>
               <div class="activity-submit-fields">
                 <label class="registration-field"><span>VRSTA AKTIVNOSTI *</span><select name="activity_type" required><option value="">Odaberi aktivnost</option><option value="running">Trčanje</option><option value="running">Trail trčanje</option><option value="walking">Hodanje</option><option value="hiking">Planinarenje</option><option value="cycling">Biciklizam</option><option value="swimming">Plivanje</option><option value="ferata">Ferata</option><option value="other">Veslanje</option><option value="other">Ostale aktivnosti</option></select><small class="activity-distance-help">Trail trčanje se evidentira kao trčanje, a veslanje i druge posebne aktivnosti kao ostale aktivnosti.</small></label>
@@ -2224,7 +2224,7 @@ n>
       { selector: "#public-event-notice", idle: true, sources: ["./public-notice.js?v=20261203-03"] },
       { selector: "#registracijski-obrazac", sources: ["./registration.js?v=20261214-08", "./participant-achievements.js?v=20261203-03"] },
       { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261215-02"] },
-      { selector: "#dostava-aktivnosti", sources: ["./activity-form-enhancements.js?v=20261215-11", "./activity-submit.js?v=20261215-10"] },
+      { selector: "#dostava-aktivnosti", sources: ["./activity-form-enhancements.js?v=20261215-11", "./activity-submit.js?v=20261215-11"] },
       { selector: "#rezultati", sources: ["./event-extras.js?v=20261215-03"] },
       { selector: "#activity-feed", sources: ["./activity-feed.js?v=20261205-01"] },
       { selector: "[data-community-goal]", sources: ["./community-goal.js?v=20261203-04"] },
