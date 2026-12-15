@@ -149,7 +149,11 @@ function mount() {
       poller = setInterval(() => { if (!document.hidden) load(); }, 5000);
     } catch(e) {
       auth.hidden = false; chat.hidden = true;
-      authStatus.textContent = e.message || "Ova e-mail adresa nema aktivnu prijavu za trku.";
+      const message = e.message || "Ova e-mail adresa nema aktivnu prijavu za trku.";
+      if (/nije povezana s odobrenom prijavom|e-mail prijava nije potvrđena/i.test(message)) {
+        await raceSupabase.auth.signOut();
+      }
+      authStatus.textContent = message;
       authStatus.dataset.error = "true";
     } finally { busy = false; authButton.disabled = false; }
   };
