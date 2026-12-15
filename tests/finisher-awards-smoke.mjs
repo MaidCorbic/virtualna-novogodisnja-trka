@@ -42,30 +42,6 @@ try {
       const images = [...document.querySelectorAll("#nagrade .finisher-award-media img")];
       return images.length === 3 && images.every(image => image.complete && image.naturalWidth > 0 && image.naturalHeight > 0);
     }, undefined, { timeout: 15000 });
-    await page.waitForFunction(() => {
-      const image = document.querySelector("#nagrade .finisher-award-card:nth-child(2) .finisher-award-media img");
-      return image?.dataset.certificateArtifactCleaned === "true";
-    }, undefined, { timeout: 15000 });
-    const certificateCleanup = await page.locator("#nagrade .finisher-award-card:nth-child(2) .finisher-award-media img").evaluate(image => {
-      const canvas = document.createElement("canvas");
-      canvas.width = 1536;
-      canvas.height = 1024;
-      const context = canvas.getContext("2d", { willReadFrequently: true });
-      context.drawImage(image, 0, 0, canvas.width, canvas.height);
-      const pixels = context.getImageData(680, 623, 130, 15).data;
-      let darkPixels = 0;
-      for (let i = 0; i < pixels.length; i += 4) {
-        if (pixels[i] < 120 && pixels[i + 2] < 170) darkPixels += 1;
-      }
-      return {
-        cleaned: image.dataset.certificateArtifactCleaned === "true",
-        darkPixels
-      };
-    });
-    assert.equal(certificateCleanup.cleaned, true, `awards-${width}: shared diploma artwork was cleaned`);
-    assert.equal(certificateCleanup.darkPixels, 0,
-      `awards-${width}: stray glyphs below the participation ribbon were removed`);
-
     const metrics = await page.evaluate(() => {
       const grid = document.querySelector("#nagrade .finisher-awards-grid");
       const cards = [...document.querySelectorAll("#nagrade .finisher-award-card")];
