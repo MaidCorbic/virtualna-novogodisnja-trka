@@ -610,7 +610,7 @@ if (form) {
     const submissionMethod = String(data.get("submission_method") || "evidence");
     const file = data.get("proof");
 
-    if ((submissionMethod === "quick" || submissionMethod === "manual") && String(data.get("participant_name") || "").trim().length < 2) {
+    if (String(data.get("participant_name") || "").trim().length < 2) {
       message.textContent = t("Odaberi ime i prezime učesnika.");
       message.classList.add("activity-submit-error");
       quickName?.focus();
@@ -626,15 +626,15 @@ if (form) {
       }
       data.set("participant_name", selectedName);
     }
-    if (submissionMethod === "evidence") {
-      if (!(file instanceof File) || file.size < 1 || file.size > MAX_PROOF_BYTES || !validEvidence) {
-        message.textContent = t("Odaberi ispravan dokaz u JPG, PNG, WEBP ili PDF formatu do 10 MB.");
+    if (file instanceof File && file.size > 0) {
+      if (file.size > MAX_PROOF_BYTES || !validEvidence) {
+        message.textContent = t("Dokaz mora biti JPG, PNG, WEBP ili PDF i ne smije biti veći od 10 MB.");
         message.classList.add("activity-submit-error");
         proofInput?.focus();
         return;
       }
       if (!updateEvidenceChecklist()) {
-        message.textContent = t("Prije slanja potvrdi da se datum, vrsta aktivnosti i udaljenost jasno vide na dokazu.");
+        message.textContent = t("Ako prilažeš dokaz, potvrdi da se datum, vrsta aktivnosti i udaljenost jasno vide.");
         message.classList.add("activity-submit-error");
         evidenceChecks.find((checkbox) => !checkbox.checked)?.focus();
         evidenceReview?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -643,7 +643,7 @@ if (form) {
     }
 
     const photo = data.get("participant_photo");
-    if (nameBasedActive()) {
+    if (true) {
       data.delete("participant_code"); data.delete("access_token"); data.delete("email_session_token");
       data.delete("activity_email"); data.delete("activity_email_code");
     }
@@ -653,8 +653,8 @@ if (form) {
       data.set("activity_type", "other");
       data.set("activity_date", getSarajevoDateKey());
     }
-    if (submissionMethod === "manual" && String(data.get("participant_note") || "").trim().length < 10) {
-      message.textContent = t("Za ručni unos napiši napomenu od najmanje 10 znakova kako bi organizator imao dodatni kontekst.");
+    if (String(data.get("participant_note") || "").trim().length > 500) {
+      message.textContent = t("Napomena može sadržavati najviše 500 znakova.");
       message.classList.add("activity-submit-error");
       return;
     }
@@ -669,7 +669,7 @@ if (form) {
     button.disabled = true;
     button.setAttribute("aria-busy", "true");
     message.classList.remove("activity-submit-error");
-    message.textContent = submissionMethod === "manual" ? t("Sigurno šaljemo ručni unos na dodatnu provjeru…") : t("Sigurno šaljemo aktivnost i dokaz…");
+    message.textContent = t("Sigurno šaljemo aktivnost organizatoru na provjeru…");
     result.hidden = true;
     result.textContent = "";
 
