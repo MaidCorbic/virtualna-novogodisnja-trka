@@ -502,13 +502,13 @@ if (form) {
       proofInput.required = !manual && !quick;
       if (manual || quick) { proofInput.value = ""; resetEvidenceReview(); }
     }
-    if (proofField) proofField.hidden = manual || quick;
+    if (proofField) proofField.hidden = quick;
     if (noteInput) {
-      noteInput.required = manual;
-      noteInput.minLength = manual ? 10 : 0;
+      noteInput.required = false;
+      noteInput.minLength = 0;
       if (quick) noteInput.value = "";
     }
-    if (noteLabel) noteLabel.textContent = manual ? "NAPOMENA ZA ORGANIZATORA *" : "NAPOMENA (OPCIONALNO)";
+    if (noteLabel) noteLabel.textContent = "NAPOMENA (OPCIONALNO)";
     if (manualNoteHelp) manualNoteHelp.hidden = !manual;
     const progressHint = document.querySelector("#activity-form-progress-hint");
     if (progressHint && manual) progressHint.textContent = t("Unesi ime učesnika, podatke aktivnosti i napomenu. E-mail potvrda nije potrebna; organizator odobrava prijavu.");
