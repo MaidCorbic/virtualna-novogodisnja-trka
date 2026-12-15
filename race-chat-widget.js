@@ -44,6 +44,12 @@ function mount() {
   heading.append(make("strong", "", "Zajednica trkača"), make("small", "", "Virtualna novogodišnja trka · beta"));
   const close = make("button", "race-messenger-close", "×");
   close.type = "button"; close.setAttribute("aria-label", "Zatvori chat");
+  const settings = make("div", "race-messenger-settings");
+  const activityToggle = make("button", "race-messenger-setting", "● Aktivnost: ON");
+  const soundToggle = make("button", "race-messenger-setting", "♫ Zvuk: ON");
+  const muteToggle = make("button", "race-messenger-setting", "Zzz Utišano: OFF");
+  [activityToggle, soundToggle, muteToggle].forEach(button => { button.type = "button"; });
+  settings.append(activityToggle, soundToggle, muteToggle);
   top.append(avatar, heading, close);
   const pinned = make("aside", "race-messenger-pinned");
   pinned.hidden = true;
@@ -76,7 +82,7 @@ function mount() {
   const logout = make("button", "race-messenger-logout", "Odjava"); logout.type = "button";
   footer.append(logout);
   chat.append(feed, status, compose, footer);
-  panel.append(top, pinned, auth, chat);
+  panel.append(top, settings, pinned, auth, chat);
   shell.append(launcher, panel);
   document.body.append(shell);
 
@@ -87,6 +93,44 @@ function mount() {
   let lastId = "";
   let first = true;
   let authSubscription = null;
+  const prefKey = "race-chat-preferences";
+  let preferences = { activity:true, sound:true, muted:false };
+  try { preferences = { ...preferences, ...JSON.parse(localStorage.getItem(prefKey) || "{}") }; } catch {}
+  let previousMessageIds = new Set();
+  let firstMessageLoad = true;
+  const savePreferences = () => { try { localStorage.setItem(prefKey, JSON.stringify(preferences)); } catch {} };
+  const updatePreferenceButtons = () => {
+    activityToggle.textContent = preferences.activity ? "● Aktivnost: ON" : "○ Aktivnost: OFF";
+    soundToggle.textContent = preferences.sound ? "♫ Zvuk: ON" : "♫ Zvuk: OFF";
+    muteToggle.textContent = preferences.muted ? "Zzz Utišano: ON" : "Zzz Utišano: OFF";
+    activityToggle.classList.toggle("is-enabled", preferences.activity);
+    soundToggle.classList.toggle("is-enabled", preferences.sound);
+    muteToggle.classList.toggle("is-enabled", preferences.muted);
+    activityToggle.setAttribute("aria-pressed", String(preferences.activity));
+    soundToggle.setAttribute("aria-pressed", String(preferences.sound));
+    muteToggle.setAttribute("aria-pressed", String(preferences.muted));
+  };
+  const playMessageSound = () => {
+    if (!preferences.activity || !preferences.sound || preferences.muted) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx(), oscillator = ctx.createOscillator(), gain = ctx.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(740, ctx.currentTime);
+      oscillator.frequency.exponentialRampToValueAtTime(520, ctx.currentTime + .12);
+      gain.gain.setValueAtTime(.0001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.09, ctx.currentTime + .015);
+      gain.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + .18);
+      oscillator.connect(gain); gain.connect(ctx.destination);
+      oscillator.start(); oscillator.stop(ctx.currentTime + .19);
+      oscillator.onended = () => ctx.close();
+    } catch {}
+  };
+  updatePreferenceButtons();
+  activityToggle.addEventListener("click", () => { preferences.activity = !preferences.activity; savePreferences(); updatePreferenceButtons(); });
+  soundToggle.addEventListener("click", () => { preferences.sound = !preferences.sound; savePreferences(); updatePreferenceButtons(); });
+  muteToggle.addEventListener("click", () => { preferences.muted = !preferences.muted; savePreferences(); updatePreferenceButtons(); });
 
   const setStatus = (message, error = false) => { status.textContent = message; status.dataset.error = String(error); };
   const setOpen = (open) => {
@@ -142,6 +186,10 @@ function mount() {
       const result = await invoke({ action:"list", session_token:sessionToken });
       if (!active) return;
       const messages = Array.isArray(result.messages) ? result.messages : [];
+      const hasNewIncoming = !firstMessageLoad && messages.some(m => !previousMessageIds.has(m.id) && !m.is_mine);
+      if (hasNewIncoming && !document.hidden) playMessageSound();
+      previousMessageIds = new Set(messages.map(m => m.id));
+      firstMessageLoad = false;
       render(messages);
       lastId = messages.at(-1)?.id || "";
       setStatus("Povezano · poruke se osvježavaju automatski.");
@@ -158,7 +206,7 @@ function mount() {
       const result = await invoke({ action:"session" });
       sessionToken = String(result.session_token || "");
       if (!/^[0-9a-f]{64}$/i.test(sessionToken)) throw new Error("Chat sesija nije ispravno otvorena.");
-      active = true; auth.hidden = true; chat.hidden = false;
+      active = true; firstMessageLoad = true; previousMessageIds = new Set(); auth.hidden = true; chat.hidden = false;
       setStatus("Dobro došao/la, " + String(result.sender_label || "trkaču") + ".");
       await load();
       poller = setInterval(() => { if (!document.hidden) load(); }, 5000);
