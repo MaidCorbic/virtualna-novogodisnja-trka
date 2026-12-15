@@ -8,6 +8,16 @@ if (form) {
   const result = document.querySelector("#participant-status-result");
   const button = form.querySelector('button[type="submit"]');
   const remember = form.elements.namedItem("remember_participant_session");
+  const tokenInput = form.elements.namedItem("access_token");
+  const tokenToggle = form.querySelector(".participant-token-toggle");
+  tokenToggle?.addEventListener("click", () => {
+    if (!tokenInput) return;
+    const reveal = tokenInput.type === "password";
+    tokenInput.type = reveal ? "text" : "password";
+    tokenToggle.textContent = t(reveal ? "Sakrij" : "Prikaži");
+    tokenToggle.setAttribute("aria-pressed", String(reveal));
+    tokenToggle.setAttribute("aria-label", t(reveal ? "Sakrij pristupni token" : "Prikaži pristupni token"));
+  });
   const sessionKey = "vnt27-participant-session";
   try {
     const saved = JSON.parse(sessionStorage.getItem(sessionKey) || "null");
@@ -155,14 +165,15 @@ if (form) {
       if (error) throw error;
       const record = Array.isArray(data) ? data[0] : data;
       if (!record || !record.participant_code) throw new Error(t("Podaci nisu pronađeni. Provjeri kod i token."));
+      const resolvedCode = String(record.participant_code).trim().toUpperCase();
       if (remember?.checked) {
-        try { sessionStorage.setItem(sessionKey, JSON.stringify({ code, token })); }
+        try { sessionStorage.setItem(sessionKey, JSON.stringify({ code: resolvedCode, token })); }
         catch { message.textContent = t("Preglednik ne dozvoljava čuvanje sesije. Nastavi bez pamćenja pristupa."); }
       } else {
         try { sessionStorage.removeItem(sessionKey); } catch {}
       }
       const profileResponse = await raceSupabase.rpc("get_participant_profile", {
-        p_participant_code: code, p_access_token: token
+        p_participant_code: resolvedCode, p_access_token: token
       });
       if (profileResponse.error) throw profileResponse.error;
       const profile = profileResponse.data;
@@ -250,7 +261,7 @@ if (form) {
       }
       badgeSection.append(badgeHeading,badgeIntro,badgeGrid);
 
-      result.append(heading, progress, grid, badgeSection, renderActivityHistory(record.activity_history, code, token));
+      result.append(heading, progress, grid, badgeSection, renderActivityHistory(record.activity_history, resolvedCode, token));
 
       const profileSection = document.createElement("section");
       profileSection.className = "participant-profile-editor";
@@ -292,7 +303,7 @@ if (form) {
         saveProfile.disabled = true; profileFeedback.textContent = t("Čuvamo izmjene…");
         try {
           const { data: updated, error: updateError } = await raceSupabase.rpc("update_participant_profile", {
-            p_participant_code: code,
+            p_participant_code: resolvedCode,
             p_access_token: token,
             p_city: profileForm.elements.namedItem("city").value.trim(),
             p_country: profileForm.elements.namedItem("country").value.trim(),
