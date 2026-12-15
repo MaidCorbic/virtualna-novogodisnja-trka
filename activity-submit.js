@@ -442,6 +442,8 @@ if (form) {
     if (codeField) codeField.required = !active && Boolean(legacyAccess?.open);
     if (tokenField) tokenField.required = !active && Boolean(legacyAccess?.open);
     syncSubmissionMethod();
+    const progressHint = document.querySelector("#activity-form-progress-hint");
+    if (quickActive() && progressHint) progressHint.textContent = t("Korak 1: unesi ime i prezime, vrstu aktivnosti, kilometre i datum.");
     updateFormProgress();
   };
   quickName?.addEventListener("input", updateFormProgress);
@@ -472,7 +474,7 @@ if (form) {
     if (progressHint) progressHint.textContent = !basicsReady
       ? t("Korak 1: potvrdi e-mail ili unesi kod i token, zatim odaberi vrstu aktivnosti, udaljenost i datum.")
       : !proofReady
-        ? (manual ? t("Korak 2: opiši ručno unesenu aktivnost u napomeni (najmanje 10 znakova).") : t("Korak 2: priloži dokaz i potvrdi da su datum, vrsta aktivnosti i kilometraža čitljivi."))
+        ? (quickActive() ? t("Korak 2: potvrdi da su ime i kilometraža tačni.") : manual ? t("Korak 2: opiši ručno unesenu aktivnost u napomeni (najmanje 10 znakova).") : t("Korak 2: priloži dokaz i potvrdi da su datum, vrsta aktivnosti i kilometraža čitljivi."))
         : !declarationField?.checked
           ? t("Korak 3: potvrdi tačnost podataka i pošalji aktivnost.")
           : t("Sve je popunjeno. Prijava je spremna za slanje.");
