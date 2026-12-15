@@ -100,9 +100,9 @@
     return panel;
   });
 
-  panels[0].append(emailAuth, legacyAccess, quickEntry, activityFields);
+  panels[0].append(emailAuth, legacyAccess, methodLabel, quickEntry, activityFields);
   if (proofGuide) panels[1].append(proofGuide);
-  panels[1].append(methodLabel, proofField, photoLabel, noteLabel);
+  panels[1].append(proofField, photoLabel, noteLabel);
   panels[2].append(declarationLabel, submitButton);
 
   const nav = document.createElement("nav");
