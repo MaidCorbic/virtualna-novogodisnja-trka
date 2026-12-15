@@ -1,6 +1,5 @@
 // Private participant dashboard. The access token is sent only to the authenticated status RPC.
 import { raceSupabase } from "./supabase-client.js";
-import { mountRaceChat } from "./race-chat.js?v=20261215-04";
 
 const t = (value) => window.raceTranslate ? window.raceTranslate(value) : value;
 const form = document.querySelector("#participant-status-form");
@@ -366,15 +365,7 @@ if (form) {
       });
       result.append(endSession);
       result.hidden = false;
-      if (record.registration_status === "approved") {
-        const chatHome = document.querySelector("#race-chat-home-host");
-        if (chatHome) {
-          chatHome.replaceChildren();
-          mountRaceChat({ host: chatHome, participantCode: resolvedCode, accessToken: token }).catch(() => {
-            chatHome.textContent = t("Chat trenutno nije dostupan. Pokušaj ponovo kasnije.");
-          });
-        }
-      }
+
       document.dispatchEvent(new CustomEvent("race-participant-progress-updated", { detail: { record: { participant_code: record.participant_code, registration_status: record.registration_status, approved_kilometres: record.approved_kilometres, remaining_kilometres: record.remaining_kilometres, approved_activities: record.approved_activities, pending_activities: record.pending_activities } } }));
       message.textContent = t("Podaci su uspješno učitani.");
       if (!remember?.checked) form.elements.namedItem("access_token").value = "";
