@@ -672,7 +672,7 @@ html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review{
 }
 html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review[hidden]{display:none!important}
 html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review::before{
-  content:""!important;position:absolute!important;z-index:-1!important;top:-62px!important;right:-55px!important;
+  content:""!important;position:absolute!important;z-index:-1!important;top:-62px!important;right:0!important;
   width:190px!important;height:190px!important;border:1px solid rgba(196,165,108,.16)!important;
   border-radius:50%!important;box-shadow:0 0 0 18px rgba(196,165,108,.035),0 0 0 38px rgba(196,165,108,.025)!important;
   pointer-events:none!important;
