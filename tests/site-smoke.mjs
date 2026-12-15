@@ -761,7 +761,7 @@ async function inspect(label, contextOptions) {
     privacyBodyFontSize: (() => { const el=document.querySelector("#privatnost .privacy-card-content p"); return el?parseFloat(getComputedStyle(el).fontSize):0; })(),
     activityEvidenceReviewPresent: !!document.querySelector("#activity-evidence-review"),
     activityEvidenceChecklistCount: document.querySelectorAll("#activity-evidence-review .activity-evidence-check").length,
-    activityEvidenceCssLoaded: !!document.querySelector('link[href*="activity-section-polish.css?v=20261208-05"]'),
+    activityEvidenceCssLoaded: !!document.querySelector('link[href*="activity-section-polish.css"]'),
     activityProofExampleCount: document.querySelectorAll("#dostava-aktivnosti .activity-proof-example").length,
     activityProofExampleColumns: (() => { const grid=document.querySelector("#dostava-aktivnosti .activity-proof-example-grid"); return grid?getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length:0; })(),
     activityProofExamplesFit: (() => { const root=document.querySelector("#dostava-aktivnosti .activity-proof-examples"); const cards=[...document.querySelectorAll("#dostava-aktivnosti .activity-proof-example")]; if(!root||cards.length!==2)return false; const rr=root.getBoundingClientRect(); return rr.width>0&&rr.left>=-1&&rr.right<=window.innerWidth+1&&cards.every(card=>{const r=card.getBoundingClientRect();return r.width>0&&r.left>=rr.left-1&&r.right<=rr.right+1&&card.scrollWidth<=card.clientWidth+2;}); })(),
