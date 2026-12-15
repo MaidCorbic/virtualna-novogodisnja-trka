@@ -73,7 +73,7 @@ Nakon primjene migracija, objavi Edge Functions `register-participant` i `submit
 
 ## 6. Automatsko brisanje podataka po rokovima
 
-Funkcija `cleanup-retention` uklanja dokaze i opcionalne fotografije 90 dana nakon konačne objave rezultata, a prijavne podatke 12 mjeseci nakon završetka događaja. Brisanje fajlova ide kroz Supabase Storage API; tek nakon uspješnog uklanjanja fajlova brišu se pripadajući redovi aktivnosti.
+Funkcija `cleanup-retention` uklanja dokaze i opcionalne fotografije 90 dana nakon konačne objave rezultata, poruke i prijave zajedničkog chata nakon istog roka, a prijavne podatke 12 mjeseci nakon završetka događaja. Istekle chat sesije i hashirani zapisi pokušaja prijave čiste se zasebnim kraćim rokovima. Brisanje fajlova ide kroz Supabase Storage API; tek nakon uspješnog uklanjanja fajlova brišu se pripadajući redovi aktivnosti.
 
 1. Objavi `supabase/functions/cleanup-retention/index.ts` kao Edge Function `cleanup-retention`.
 2. U Edge Function secrets postavi:
