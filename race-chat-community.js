@@ -134,7 +134,9 @@ function mount({ invoke, sessionToken }) {
         hit.append(el("strong", "", item.sender_label + " · " + time(item.created_at)), el("span", "", item.body));
         hit.addEventListener("click", () => {
           searchResults.hidden = true;
-          document.querySelector(".race-messenger-feed")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          const feed = document.querySelector(".race-messenger-feed");
+          const target = Array.from(feed?.children || []).find(node => node.dataset.messageId === item.id);
+          target?.scrollIntoView({ behavior: "smooth", block: "center" });
         });
         searchResults.append(hit);
       }
@@ -211,7 +213,10 @@ function mount({ invoke, sessionToken }) {
   heartbeat();
   presenceTimer = window.setInterval(heartbeat, 30000);
   loadConversations().catch(() => {});
-  controller.signal.addEventListener("abort", stopPresence, { once: true });
+  controller.signal.addEventListener("abort", () => {
+    stopPresence();
+    if (mediaRecorder?.state === "recording") mediaRecorder.stop();
+  }, { once: true });
   window.addEventListener("race-chat-session-ended", () => { controller.abort(); tools.remove(); }, { once: true });
 }
 window.addEventListener("race-chat-session-ready", event => {
