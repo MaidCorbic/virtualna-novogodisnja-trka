@@ -22,6 +22,7 @@
   const emailAuth = document.querySelector("#activity-email-auth");
   const legacyAccess = document.querySelector("#activity-legacy-access");
   const activityFields = form.querySelector(".activity-submit-fields");
+  const quickEntry = document.querySelector("#activity-quick-entry");
   const methodLabel = findLabel(methodSelect);
   const photoLabel = document.querySelector("#activity-participant-photo-field");
   const proofGuide = document.querySelector(".activity-proof-guide");
@@ -99,7 +100,7 @@
     return panel;
   });
 
-  panels[0].append(emailAuth, legacyAccess, activityFields);
+  panels[0].append(emailAuth, legacyAccess, quickEntry, activityFields);
   if (proofGuide) panels[1].append(proofGuide);
   panels[1].append(methodLabel, proofField, photoLabel, noteLabel);
   panels[2].append(declarationLabel, submitButton);
@@ -108,6 +109,8 @@
   nav.className = "activity-wizard-nav";
   nav.setAttribute("aria-label", "Kretanje kroz prijavu");
   nav.setAttribute("role", "group");
+  methodSelect.addEventListener("change", updateWizardState);
+
   const back = document.createElement("button");
   back.type = "button";
   back.className = "activity-wizard-nav__back";
@@ -149,7 +152,9 @@
       if (index === activeStep) item.setAttribute("aria-current", "step");
       else item.removeAttribute("aria-current");
     });
-    if (progressHint) progressHint.textContent = steps[activeStep].hint;
+    if (progressHint) progressHint.textContent = activeStep === 0 && methodSelect.value === "quick"
+      ? "Unesi ime i prezime, vrstu aktivnosti, udaljenost i datum."
+      : steps[activeStep].hint;
   };
 
   const validateActiveStep = () => {
@@ -160,7 +165,7 @@
       invalid.focus();
       return false;
     }
-    if (activeStep === 1 && methodSelect.value !== "manual") {
+    if (activeStep === 1 && methodSelect.value !== "manual" && methodSelect.value !== "quick") {
       const review = document.querySelector("#activity-evidence-review");
       if (review?.dataset.checksComplete !== "true") {
         const message = document.querySelector("#activity-submit-message");
@@ -331,10 +336,15 @@
     addDetail("Datum", dateLabel);
     addDetail("Udaljenost", String(field("distance_km")?.value || "—") + " km");
     const manual = methodSelect.value === "manual";
+    const quick = methodSelect.value === "quick";
     const file = proofInput.files?.[0];
-    addDetail("Način prijave", manual ? "Ručni unos" : "Dokaz: " + (file?.name || "Priloženi dokaz"));
+    addDetail("Način prijave", quick ? "Brzi unos — čeka provjeru organizatora" : manual ? "Ručni unos" : "Dokaz: " + (file?.name || "Priloženi dokaz"));
     if (manual && noteInput.value.trim()) addDetail("Napomena", noteInput.value.trim());
-    if (!manual) addDetail("Kontrola dokaza", "Datum, vrsta aktivnosti i udaljenost potvrđeni");
+    if (!manual && !quick) addDetail("Kontrola dokaza", "Datum, vrsta aktivnosti i udaljenost potvrđeni");
+    const reviewNotice = review.querySelector(".activity-final-review__notice");
+    if (reviewNotice) reviewNotice.textContent = quick
+      ? "Brzi unos će provjeriti organizator. Kilometri se dodaju rezultatima tek nakon odobrenja."
+      : "Validna aktivnost se automatski prihvata nakon serverske provjere. Organizator može naknadno korigovati status ako uoči nepravilnost.";
     previewConfirmed = true;
     review.hidden = false;
     submitButton.textContent = "POTVRDI I POŠALJI";
