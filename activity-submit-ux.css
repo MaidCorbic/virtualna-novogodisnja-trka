@@ -138,3 +138,120 @@ html[data-theme=dark] #dostava-aktivnosti .activity-submit-form .registration-ch
 html[data-palette=dark] #dostava-aktivnosti .activity-submit-form .registration-check{background:rgba(31,125,101,.13)!important;color:#d3e9df!important}
 html[data-theme=dark] #dostava-aktivnosti #activity-submit-message,
 html[data-palette=dark] #dostava-aktivnosti #activity-submit-message{background:#1b3444!important;color:#c4d4de!important}
+
+
+/* Stronger visible redesign: participant activity panel and first-step experience. */
+#dostava-aktivnosti{
+  overflow:hidden!important;padding:clamp(18px,3vw,34px)!important;
+  border:1px solid rgba(64,111,126,.16)!important;border-radius:26px!important;
+  background:linear-gradient(155deg,#ffffff 0%,#f7fbfa 54%,#f5f8fc 100%)!important;
+  box-shadow:0 22px 60px rgba(27,62,79,.09)!important;
+}
+#dostava-aktivnosti .registration-card-heading{padding:8px 4px 22px!important}
+#dostava-aktivnosti .registration-card-heading .section-kicker{
+  display:inline-flex!important;padding:8px 13px!important;border:1px solid #e8dfc9!important;
+  border-radius:999px!important;background:#fbf7ed!important;color:#927448!important;
+  font-size:10px!important;letter-spacing:.14em!important;font-weight:900!important;
+}
+#dostava-aktivnosti .registration-card-heading h2{
+  margin:13px 0 9px!important;color:#9a6235!important;font-size:clamp(29px,5vw,43px)!important;
+  line-height:1.08!important;letter-spacing:-.045em!important;font-weight:950!important;
+}
+#dostava-aktivnosti .registration-card-heading>p{
+  max-width:690px!important;margin:0 auto!important;color:#667985!important;
+  font-size:14px!important;line-height:1.7!important;font-weight:600!important;
+}
+#dostava-aktivnosti .activity-submit-form{gap:20px!important}
+#dostava-aktivnosti .activity-submit-form .activity-proof-guide{
+  padding:clamp(17px,3vw,26px)!important;border:1px solid #e1e9e8!important;
+  border-radius:20px!important;background:#f7faf9!important;
+}
+#dostava-aktivnosti .activity-submit-form .activity-email-auth{
+  position:relative!important;overflow:hidden!important;padding:clamp(19px,3vw,28px)!important;
+  border:1px solid #dce8e8!important;border-radius:20px!important;
+  background:linear-gradient(145deg,#f5fbfa,#f8fafc)!important;
+  box-shadow:0 9px 26px rgba(28,71,82,.055)!important;text-align:center!important;
+}
+#dostava-aktivnosti .activity-submit-form .activity-email-auth:before{
+  content:""!important;position:absolute!important;left:0!important;top:0!important;bottom:0!important;width:5px!important;
+  background:linear-gradient(180deg,#d3b778,#2d927e)!important;
+}
+#dostava-aktivnosti .activity-email-auth__eyebrow{
+  display:inline-flex!important;padding:6px 10px!important;border-radius:999px!important;
+  background:#e5f1ef!important;color:#39766f!important;font-size:10px!important;
+  font-weight:900!important;letter-spacing:.13em!important;
+}
+#dostava-aktivnosti .activity-submit-form .activity-email-auth h4{
+  margin:13px 0 7px!important;color:#98643a!important;font-size:clamp(21px,4vw,27px)!important;
+  line-height:1.2!important;font-weight:900!important;
+}
+#dostava-aktivnosti .activity-submit-form .activity-email-auth>p{
+  max-width:560px!important;margin:0 auto 17px!important;color:#627580!important;
+  font-size:13px!important;line-height:1.65!important;font-weight:600!important;
+}
+#dostava-aktivnosti .activity-submit-form .activity-email-auth .registration-field{
+  max-width:560px!important;margin:0 auto!important;padding:14px!important;border:1px solid #e2e9eb!important;
+  border-radius:15px!important;background:#fff!important;text-align:left!important;
+}
+#dostava-aktivnosti .activity-submit-form .activity-email-auth .registration-field>span{
+  color:#4e6875!important;font-size:10px!important;letter-spacing:.09em!important;
+}
+#dostava-aktivnosti .activity-submit-form .activity-email-auth input[type=email]{
+  min-height:54px!important;border-radius:12px!important;background:#f7fafb!important;
+  font-size:15px!important;
+}
+#dostava-aktivnosti .activity-email-auth__actions{display:flex!important;justify-content:center!important;margin-top:15px!important}
+#dostava-aktivnosti .activity-submit-form .activity-email-auth__button{
+  min-height:51px!important;padding:13px 22px!important;border:0!important;border-radius:13px!important;
+  background:linear-gradient(115deg,#17465b,#176f70)!important;color:#fff!important;
+  font-size:12px!important;font-weight:900!important;letter-spacing:.055em!important;
+  box-shadow:0 8px 18px rgba(23,86,96,.18)!important;cursor:pointer!important;
+}
+#dostava-aktivnosti .activity-submit-form .activity-email-auth__button:hover:not(:disabled){filter:brightness(1.08)!important;transform:translateY(-1px)!important}
+#dostava-aktivnosti .activity-submit-form .activity-email-auth__status{margin:13px 0 0!important;color:#71838b!important;font-size:11px!important}
+#dostava-aktivnosti .activity-submit-form .activity-legacy-access{
+  border:1px solid #e1e9eb!important;border-radius:15px!important;background:#fbfcfd!important;
+}
+#dostava-aktivnosti .activity-submit-form .activity-legacy-access>summary{
+  padding:5px 2px!important;color:#285e68!important;font-size:13px!important;font-weight:850!important;
+}
+#dostava-aktivnosti .activity-submit-fields{
+  padding:clamp(15px,2.5vw,22px)!important;border:1px solid #e1e9eb!important;
+  border-radius:19px!important;background:linear-gradient(145deg,#f8fbfc,#f6faf8)!important;
+}
+#dostava-aktivnosti .activity-submit-form .registration-field>span{
+  color:#476372!important;font-size:10px!important;letter-spacing:.09em!important;
+}
+#dostava-aktivnosti .activity-submit-form input:not([type=checkbox]):not([type=radio]),
+#dostava-aktivnosti .activity-submit-form select,
+#dostava-aktivnosti .activity-submit-form textarea{
+  min-height:53px!important;border:1px solid #dce6e9!important;border-radius:13px!important;
+  background:#fff!important;font-size:14px!important;
+}
+#dostava-aktivnosti .activity-submit-form .activity-evidence-upload{
+  border:1px dashed #9eb9bc!important;border-radius:18px!important;background:#f6faf9!important;
+}
+#dostava-aktivnosti .activity-submit-form .registration-submit{
+  min-height:62px!important;border-radius:15px!important;font-size:14px!important;letter-spacing:.1em!important;
+}
+@media(max-width:650px){
+  #dostava-aktivnosti{padding:15px!important;border-radius:20px!important}
+  #dostava-aktivnosti .registration-card-heading{padding:5px 0 16px!important}
+  #dostava-aktivnosti .registration-card-heading h2{font-size:31px!important}
+  #dostava-aktivnosti .registration-card-heading>p{font-size:13px!important;line-height:1.55!important}
+  #dostava-aktivnosti .activity-submit-form .activity-email-auth{padding:19px 14px!important}
+  #dostava-aktivnosti .activity-submit-form .activity-email-auth .registration-field{padding:11px!important}
+  #dostava-aktivnosti .activity-submit-form .activity-email-auth__button{width:100%!important}
+}
+html[data-theme=dark] #dostava-aktivnosti,
+html[data-palette=dark] #dostava-aktivnosti{background:linear-gradient(155deg,#132c40,#10283a 55%,#172d3c)!important;border-color:#345064!important}
+html[data-theme=dark] #dostava-aktivnosti .activity-submit-form .activity-email-auth,
+html[data-palette=dark] #dostava-aktivnosti .activity-submit-form .activity-email-auth,
+html[data-theme=dark] #dostava-aktivnosti .activity-submit-fields,
+html[data-palette=dark] #dostava-aktivnosti .activity-submit-fields,
+html[data-theme=dark] #dostava-aktivnosti .activity-submit-form .activity-legacy-access,
+html[data-palette=dark] #dostava-aktivnosti .activity-submit-form .activity-legacy-access,
+html[data-theme=dark] #dostava-aktivnosti .activity-submit-form .activity-evidence-upload,
+html[data-palette=dark] #dostava-aktivnosti .activity-submit-form .activity-evidence-upload{background:#152f42!important;border-color:#3b596b!important}
+html[data-theme=dark] #dostava-aktivnosti .activity-submit-form .activity-email-auth .registration-field,
+html[data-palette=dark] #dostava-aktivnosti .activity-submit-form .activity-email-auth .registration-field{background:#10283e!important;border-color:#3b5870!important}
