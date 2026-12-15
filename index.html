@@ -958,12 +958,19 @@
                   <label class="registration-field"><span>PRISTUPNI TOKEN *</span><input name="access_token" type="password" minlength="32" maxlength="200" required disabled autocomplete="off" spellcheck="false" placeholder="Token dobijen prilikom registracije"></label>
                 </div>
               </details>
+              <section id="activity-quick-entry" class="activity-quick-entry" hidden aria-labelledby="activity-quick-title">
+                <span class="activity-email-auth__eyebrow">JEDNOSTAVAN UNOS</span>
+                <h4 id="activity-quick-title">Prijavi kilometre bez dokaza</h4>
+                <p>Unesi ime i prezime tačno kako je navedeno pri registraciji. Organizator potvrđuje unos prije dodavanja kilometara u rezultate.</p>
+                <label class="registration-field"><span>IME I PREZIME *</span><input id="activity-quick-name" name="participant_name" type="text" maxlength="120" autocomplete="name" placeholder="Unesi ime i prezime" disabled></label>
+              </section>
               <div class="activity-submit-fields">
                 <label class="registration-field"><span>VRSTA AKTIVNOSTI *</span><select name="activity_type" required><option value="">Odaberi aktivnost</option><option value="running">Trčanje</option><option value="running">Trail trčanje</option><option value="walking">Hodanje</option><option value="hiking">Planinarenje</option><option value="cycling">Biciklizam</option><option value="swimming">Plivanje</option><option value="ferata">Ferata</option><option value="other">Veslanje</option><option value="other">Ostale aktivnosti</option></select><small class="activity-distance-help">Trail trčanje se evidentira kao trčanje, a veslanje i druge posebne aktivnosti kao ostale aktivnosti.</small></label>
                 <label class="registration-field"><span>PREĐENA UDALJENOST (KM) *</span><input name="distance_km" type="number" min="0.01" max="1000" step="0.01" required inputmode="decimal" placeholder="Npr. 2.50"><small class="activity-distance-help">4 km je minimum za završetak izazova, a ne ograničenje. Slobodno prijavi i više kilometara — unesi stvarnu udaljenost ove aktivnosti (do 1.000 km).</small></label>
                 <label class="registration-field"><span>DATUM AKTIVNOSTI *</span><input name="activity_date" type="date" min="2026-12-15" max="2027-01-15" required></label>
               </div>
-              <label class="registration-field"><span>NAČIN PRIJAVE *</span><select name="submission_method" required><option value="evidence">Uz dokaz aktivnosti (preporučeno)</option><option value="manual">Ručni unos bez prilaganja dokaza</option></select><small class="activity-distance-help">Odaberi slanje dokaza ili ručni unos. Ručni unos se posebno provjerava prije priznavanja kilometara.</small></label>
+              <label class="registration-field"><span>NAČIN PRIJAVE *</span><select name="submission_method" required><option value="evidence">Uz dokaz aktivnosti (preporučeno)</option><option value="manual">Ručni unos bez prilaganja dokaza</option>
+<option value="quick">Brzi unos (ime i kilometri)</option></select><small class="activity-distance-help">Odaberi slanje dokaza ili ručni unos. Ručni unos se posebno provjerava prije priznavanja kilometara.</small></label>
               <div class="activity-evidence-upload" id="activity-proof-field">
                 <label class="registration-field"><span>DOKAZ AKTIVNOSTI * (JPG, PNG, WEBP ILI PDF · MAX 10 MB)</span><input name="proof" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required aria-describedby="activity-proof-help activity-evidence-review-note"><small class="activity-distance-help" id="activity-proof-help">Možeš priložiti snimak ekrana iz aplikacije ili uređaja koji prati tvoju aktivnost. Ako koristiš Stravu ili drugu aplikaciju, možeš priložiti snimak ekrana aktivnosti.</small></label>
                 <section class="activity-evidence-review" id="activity-evidence-review" data-state="empty" aria-labelledby="activity-evidence-review-title" aria-describedby="activity-evidence-review-note" hidden>
