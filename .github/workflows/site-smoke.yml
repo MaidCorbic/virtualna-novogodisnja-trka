@@ -53,9 +53,6 @@ jobs:
       - name: Run quick activity entry form checks
         if: always()
         run: BASE_URL=http://127.0.0.1:4173/ node tests/activity-quick-entry-smoke.mjs
-      - name: Run quick activity entry form checks
-        if: always()
-        run: BASE_URL=http://127.0.0.1:4173/ node tests/activity-quick-entry-smoke.mjs
       - name: Upload browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
