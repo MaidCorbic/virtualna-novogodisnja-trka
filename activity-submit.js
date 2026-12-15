@@ -408,13 +408,12 @@ if (form) {
   const declarationField = form.elements.namedItem("activity_declaration");
   const quickEntry = document.querySelector("#activity-quick-entry");
   const quickName = document.querySelector("#activity-quick-name");
-  const participantOptions = document.querySelector("#activity-participant-options");
   const participantListStatus = document.querySelector("#activity-participant-list-status");
   let approvedParticipantNames = [];
   let participantNamesLoaded = false;
   const normalizeParticipantName = (value) => String(value || "").trim().toLocaleLowerCase("bs");
   const loadApprovedParticipantNames = async () => {
-    if (!quickName || !participantOptions) return;
+    if (!quickName) return;
     if (participantListStatus) participantListStatus.textContent = "Učitavam listu odobrenih učesnika…";
     const { data, error } = await raceSupabase.rpc("list_activity_participants");
     if (error || !Array.isArray(data)) {
@@ -424,7 +423,6 @@ if (form) {
     }
     approvedParticipantNames = data.map((row) => String(row.full_name || "").trim()).filter(Boolean);
     const participantSelectOptions = [new Option("Odaberi ime i prezime", ""), ...approvedParticipantNames.map((name) => new Option(name, name))];
-    participantOptions.replaceChildren(...participantSelectOptions);
     quickName.replaceChildren(...participantSelectOptions.map((option) => option.cloneNode(true)));
     participantNamesLoaded = true;
     if (participantListStatus) participantListStatus.textContent = approvedParticipantNames.length
@@ -450,7 +448,6 @@ if (form) {
       : "Unesi ime i prezime tačno kako je navedeno pri registraciji i broj kilometara. Datum se automatski postavlja na danas, a vrsta aktivnosti na „Ostale aktivnosti“. Organizator provjerava unos prije dodavanja kilometara u rezultate.";
     if (quickName) {
       quickName.placeholder = manual ? "Pretraži i odaberi učesnika" : "Unesi ime i prezime";
-      quickName.setAttribute("list", manual ? "activity-participant-options" : "");
     }
     if (participantListStatus) participantListStatus.hidden = !manual;
     if (activityFields) activityFields.hidden = false;
