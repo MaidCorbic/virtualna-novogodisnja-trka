@@ -111,7 +111,7 @@ try {
       assert.ok(visibleCards.every(card => card.backHidden === "false" && !card.backInert && card.flipButtonsHidden),
         `postcards-${width}: visible mobile cards expose messages and hide desktop flip controls`);
 
-      for (const card of await grid.locator(".tuzla-postcard").all()) {
+      for (const card of await grid.locator(".tuzla-postcard:visible").all()) {
         await card.click();
       }
       assert.equal(await page.evaluate(() => window.__spokenPostcardMessages.length), 0,
