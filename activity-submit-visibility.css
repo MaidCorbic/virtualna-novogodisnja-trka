@@ -1,0 +1,27 @@
+/* Make activity submission the primary action on desktop and mobile. */
+#dostava-aktivnosti.activity-submit-card{position:relative!important;isolation:isolate!important;margin:22px auto 30px!important;border:2px solid #b9d2d4!important;border-radius:26px!important;background:linear-gradient(145deg,#fff 0%,#f4faf9 62%,#fbf7ed 100%)!important;box-shadow:0 22px 56px rgba(24,59,76,.14),0 3px 0 rgba(29,112,103,.12)!important}
+#dostava-aktivnosti.activity-submit-card:before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:7px;border-radius:24px 24px 0 0;background:linear-gradient(90deg,#1d776f 0%,#c6a66b 100%)}
+#dostava-aktivnosti .registration-card-heading{margin-bottom:20px!important}
+#dostava-aktivnosti .registration-card-heading .section-kicker{color:#176c65!important;background:#e6f3ef!important;border-color:#b9d9d0!important;font-weight:900!important;letter-spacing:.12em!important}
+#dostava-aktivnosti .registration-card-heading h2{font-size:clamp(30px,3.2vw,40px)!important;color:#173b50!important}
+#dostava-aktivnosti .activity-submit-intro-line{max-width:760px!important;font-size:15px!important;line-height:1.65!important;color:#425f70!important}
+#dostava-aktivnosti .activity-unified-intro{max-width:940px;margin:0 auto 18px;padding:16px 19px;border:1px solid #c9dfd9;border-radius:16px;background:#edf7f3;color:#244e50;text-align:left}
+#dostava-aktivnosti .activity-unified-intro p{margin:3px 0!important;line-height:1.55!important}
+#dostava-aktivnosti .activity-unified-intro p:first-child{font-size:16px!important;color:#155e58!important}
+#dostava-aktivnosti .activity-submit-expectation{display:grid;gap:4px;margin:22px 0 12px;padding:14px 16px;border-left:4px solid #b58d4c;border-radius:10px;background:#fbf5e9;color:#455b68;font-size:13px;line-height:1.55}
+#dostava-aktivnosti .activity-submit-expectation strong{color:#6d542d;font-size:13px}
+#dostava-aktivnosti .activity-submit-form button[type="submit"]{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:58px!important;margin:0!important;border-radius:14px!important;background:linear-gradient(110deg,#176d66,#258a79)!important;color:#fff!important;font-size:15px!important;font-weight:900!important;letter-spacing:.055em!important;box-shadow:0 10px 22px rgba(23,109,102,.22)!important}
+#dostava-aktivnosti .activity-submit-form button[type="submit"]:hover{filter:brightness(1.06);transform:translateY(-1px)}
+#dostava-aktivnosti .activity-submit-form button[type="submit"]:focus-visible{outline:3px solid #d0ad70!important;outline-offset:3px}
+#dostava-aktivnosti #activity-submit-message{margin-top:14px!important;font-weight:700!important}
+@media(max-width:760px){
+#dostava-aktivnosti.activity-submit-card{width:100%!important;margin:14px auto 22px!important;padding:20px 15px!important;border-radius:19px!important;box-shadow:0 12px 30px rgba(24,59,76,.12)!important}
+#dostava-aktivnosti.activity-submit-card:before{border-radius:17px 17px 0 0}
+#dostava-aktivnosti .registration-card-heading{align-items:flex-start!important;text-align:left!important;margin-bottom:15px!important}
+#dostava-aktivnosti .registration-card-heading .section-kicker{margin-left:0!important}
+#dostava-aktivnosti .registration-card-heading h2{font-size:29px!important;text-align:left!important}
+#dostava-aktivnosti .activity-submit-intro-line{text-align:left!important;font-size:14px!important}
+#dostava-aktivnosti .activity-unified-intro{padding:13px 14px;margin-bottom:15px}
+#dostava-aktivnosti .activity-submit-expectation{margin:17px 0 10px;padding:12px 13px;font-size:12px}
+#dostava-aktivnosti .activity-submit-form button[type="submit"]{min-height:56px!important;font-size:14px!important}
+}
