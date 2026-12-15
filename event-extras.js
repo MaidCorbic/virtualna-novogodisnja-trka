@@ -329,11 +329,20 @@ async function downloadParticipantDiploma(displayName, button) {
     }
     if (lines.length > 2) lines = [lines.slice(0, -1).join(" "), lines[lines.length - 1]];
     setFont();
-    context.fillStyle = "rgba(255,255,255,.94)"; context.fillRect(338, 650, 860, 116);
+    // Softly erase the pre-printed name without a hard white rectangle.
+    const nameFade = context.createRadialGradient(768, 704, 80, 768, 704, 390);
+    nameFade.addColorStop(0, "rgba(249,251,255,1)");
+    nameFade.addColorStop(0.72, "rgba(249,251,255,.98)");
+    nameFade.addColorStop(1, "rgba(249,251,255,0)");
+    context.fillStyle = nameFade;
+    context.fillRect(350, 635, 836, 138);
     context.fillStyle = "#102b55";
+    context.shadowColor = "rgba(255,255,255,.7)";
+    context.shadowBlur = 2;
     const lineHeight = Math.min(68, fontSize * 1.12);
-    const firstY = 708 - ((lines.length - 1) * lineHeight) / 2;
+    const firstY = 704 - ((lines.length - 1) * lineHeight) / 2;
     lines.forEach((line, index) => context.fillText(line, 768, firstY + index * lineHeight, maxWidth));
+    context.shadowBlur = 0;
     const blob = await new Promise((resolve, reject) => canvas.toBlob(result => result ? resolve(result) : reject(new Error("Diplomu nije moguće izvesti.")), "image/png"));
     const url = URL.createObjectURL(blob), link = document.createElement("a");
     link.href = url;
