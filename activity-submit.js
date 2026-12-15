@@ -471,16 +471,9 @@ if (form) {
   methodSelect?.addEventListener("change", syncQuickEntry);
 
   const updateFormProgress = () => {
-    if (form.dataset.wizardStep) {
-      const currentStep = Math.max(1, Math.min(3, Number(form.dataset.wizardStep) || 1));
-      if (progressCount) progressCount.textContent = currentStep + "/3";
-      if (progressBar) progressBar.style.width = ((currentStep - 1) / 2 * 100) + "%";
-      progressSteps.forEach((step, index) => {
-        if (!step) return;
-        step.dataset.state = index + 1 < currentStep ? "complete" : index + 1 === currentStep ? "current" : "pending";
-      });
-      return;
-    }
+    // The wizard controller owns progress while the multi-step form is active.
+    // Do not overwrite its 2-step quick-entry counter with a hard-coded 3-step value.
+    if (form.dataset.wizardStep) return;
     const hasEmailAccess = Boolean(emailSessionToken?.value);
     const hasLegacyAccess = Boolean(codeField?.value.trim() && tokenField?.value.trim());
     const hasQuickAccess = Boolean(quickActive() && String(quickName?.value || "").trim().length >= 2);
@@ -703,7 +696,9 @@ if (form) {
       if (confirmedEmailSession) setEmailStatus("E-mail je potvrđen. Možeš poslati sljedeću aktivnost.");
       pendingRequestSignature = "";
       pendingRequestId = "";
-      syncSubmissionMethod();
+      // Reset the selected mode and notify both mode controllers.
+      // The previous syncSubmissionMethod() call referenced no defined function.
+      methodSelect?.dispatchEvent(new Event("change", { bubbles: true }));
       resetEvidenceReview();
       document.dispatchEvent(new CustomEvent("activity-submission-success", {
         detail: { participantCode, accessToken, emailSessionToken: String(emailSessionToken?.value || "") }
