@@ -109,8 +109,6 @@
   nav.className = "activity-wizard-nav";
   nav.setAttribute("aria-label", "Kretanje kroz prijavu");
   nav.setAttribute("role", "group");
-  methodSelect.addEventListener("change", updateWizardState);
-
   const back = document.createElement("button");
   back.type = "button";
   back.className = "activity-wizard-nav__back";
@@ -130,6 +128,7 @@
   const progressCount = document.querySelector("#activity-form-progress-count");
   const progressBar = document.querySelector("#activity-form-progress-bar");
   const progressHint = document.querySelector("#activity-form-progress-hint");
+  methodSelect.addEventListener("change", updateWizardState);
   const progressSteps = [1,2,3].map((n) => document.querySelector("#activity-form-step-" + n));
 
   const updateWizardState = () => {
