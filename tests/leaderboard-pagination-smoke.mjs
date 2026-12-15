@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { mkdir } from "node:fs/promises";
 import assert from "node:assert/strict";
 
 const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
@@ -58,42 +59,48 @@ try {
       { timeout: 15000 }
     );
     if (mobile) {
-      const tableLayout = await page.locator("#poredak .leaderboard-table-wrap").evaluate(wrap => {
+      const cardLayout = await page.locator("#poredak .leaderboard-table-wrap").evaluate(wrap => {
         const table = wrap.querySelector("table");
         const head = table?.querySelector("thead");
         const body = table?.querySelector("tbody");
         const row = body?.querySelector("tr");
-        const rank = row?.querySelector("td:nth-child(1)");
-        const participant = row?.querySelector("td:nth-child(2)");
+        const cells = row ? [...row.querySelectorAll(":scope > td")] : [];
+        const rowRect = row?.getBoundingClientRect();
+        const wrapRect = wrap.getBoundingClientRect();
         return {
-          wrapperWidth: wrap.clientWidth,
-          wrapperScrollWidth: wrap.scrollWidth,
+          wrapWidth: wrap.clientWidth,
+          wrapScrollWidth: wrap.scrollWidth,
           tableDisplay: table ? getComputedStyle(table).display : "",
           headDisplay: head ? getComputedStyle(head).display : "",
           bodyDisplay: body ? getComputedStyle(body).display : "",
           rowDisplay: row ? getComputedStyle(row).display : "",
-          cellDisplay: rank ? getComputedStyle(rank).display : "",
-          rankPosition: rank ? getComputedStyle(rank).position : "",
-          participantPosition: participant ? getComputedStyle(participant).position : "",
-          leaderboardWidth: wrap.closest("#poredak")?.clientWidth || 0,
-          leaderboardScrollWidth: wrap.closest("#poredak")?.scrollWidth || 0
+          gridAreas: row ? getComputedStyle(row).gridTemplateAreas : "",
+          cellCount: cells.length,
+          cellRects: cells.map(cell => {
+            const rect = cell.getBoundingClientRect();
+            return { left: rect.left, right: rect.right, width: rect.width, height: rect.height };
+          }),
+          rowRect: rowRect ? { left: rowRect.left, right: rowRect.right, width: rowRect.width } : null,
+          wrapRect: { left: wrapRect.left, right: wrapRect.right, width: wrapRect.width },
+          participantNameAndBib: row?.querySelector(".leaderboard-name-and-bib")
+            ? getComputedStyle(row.querySelector(".leaderboard-name-and-bib")).display : "",
+          clubHasLabel: Boolean(cells[4]?.dataset.label)
         };
       });
-      assert.ok(
-        tableLayout.wrapperScrollWidth > tableLayout.wrapperWidth + 50,
-        "leaderboard-390: table has an inner horizontal scroll area"
-      );
-      assert.equal(tableLayout.tableDisplay, "table", "leaderboard-390: table is not converted to a block");
-      assert.equal(tableLayout.headDisplay, "table-header-group", "leaderboard-390: column headings remain visible");
-      assert.equal(tableLayout.bodyDisplay, "table-row-group", "leaderboard-390: table body keeps native table layout");
-      assert.equal(tableLayout.rowDisplay, "table-row", "leaderboard-390: participant rows keep native table layout");
-      assert.equal(tableLayout.cellDisplay, "table-cell", "leaderboard-390: participant cells keep native table layout");
-      assert.equal(tableLayout.rankPosition, "sticky", "leaderboard-390: rank remains visible during horizontal scroll");
-      assert.equal(tableLayout.participantPosition, "sticky", "leaderboard-390: participant name remains visible during horizontal scroll");
-      assert.ok(
-        tableLayout.leaderboardScrollWidth <= tableLayout.leaderboardWidth + 1,
-        "leaderboard-390: horizontal table overflow stays inside the leaderboard card"
-      );
+      assert.equal(cardLayout.tableDisplay, "block", "leaderboard-390: mobile table uses participant cards");
+      assert.equal(cardLayout.headDisplay, "none", "leaderboard-390: card values replace desktop column headings");
+      assert.equal(cardLayout.bodyDisplay, "grid", "leaderboard-390: participant cards are stacked vertically");
+      assert.equal(cardLayout.rowDisplay, "grid", "leaderboard-390: each participant is rendered as a grid card");
+      assert.equal(cardLayout.cellCount, 5, "leaderboard-390: all five participant fields remain present");
+      assert.ok(cardLayout.gridAreas.includes('"rank name name"'), "leaderboard-390: rank and name share the first card row");
+      assert.ok(cardLayout.gridAreas.includes('"club club club"'), "leaderboard-390: club occupies a full-width card row");
+      assert.equal(cardLayout.clubHasLabel, true, "leaderboard-390: club value has a visible label");
+      assert.ok(cardLayout.wrapScrollWidth <= cardLayout.wrapWidth + 1, "leaderboard-390: cards do not require horizontal scrolling");
+      assert.ok(cardLayout.rowRect.left >= cardLayout.wrapRect.left - 1 && cardLayout.rowRect.right <= cardLayout.wrapRect.right + 1, "leaderboard-390: participant card stays inside its container");
+      assert.ok(cardLayout.cellRects.every(rect => rect.width > 0 && rect.height > 0), "leaderboard-390: all five fields have visible dimensions");
+      assert.equal(cardLayout.participantNameAndBib, "flex", "leaderboard-390: participant name and download controls wrap cleanly");
+      await mkdir("artifacts", { recursive: true });
+      await page.locator("#poredak").screenshot({ path: "artifacts/public-leaderboard-mobile-390.png" });
     }
     assert.equal(
       await page.locator("#poredak .leaderboard-new-badge").count(),
@@ -155,15 +162,16 @@ try {
       const name = group.querySelector(".leaderboard-participant-name");
       const button = group.querySelector(".leaderboard-bib-download");
       const groupStyle = getComputedStyle(group);
-      const nameRect = name.getBoundingClientRect();
+      const preceding = button.previousElementSibling || name;
+      const precedingRect = preceding.getBoundingClientRect();
       const buttonRect = button.getBoundingClientRect();
       return {
         display: groupStyle.display,
         direction: groupStyle.flexDirection,
         gap: parseFloat(groupStyle.columnGap),
-        horizontalGap: buttonRect.left - nameRect.right,
+        horizontalGap: buttonRect.left - precedingRect.right,
         buttonWidth: buttonRect.width,
-        overlaps: buttonRect.left < nameRect.right - 1
+        overlaps: buttonRect.left < precedingRect.right - 1
       };
     });
     assert.equal(bibLayout.display, "inline-flex", "leaderboard-" + width + ": name and bib use one aligned inline group");
