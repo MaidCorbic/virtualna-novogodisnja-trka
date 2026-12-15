@@ -424,6 +424,30 @@ if (form) {
   const codeField = form.elements.namedItem("participant_code");
   const tokenField = form.elements.namedItem("access_token");
   const declarationField = form.elements.namedItem("activity_declaration");
+  const quickEntry = document.querySelector("#activity-quick-entry");
+  const quickName = document.querySelector("#activity-quick-name");
+  const quickActive = () => methodSelect?.value === "quick";
+  const syncQuickEntry = () => {
+    const active = quickActive();
+    if (quickEntry) quickEntry.hidden = !active;
+    if (quickName) { quickName.disabled = !active; quickName.required = active; }
+    if (emailAuth) emailAuth.hidden = active;
+    if (legacyAccess) legacyAccess.hidden = active;
+    if (activityEmail) {
+      activityEmail.required = !active && !legacyAccess?.open && !emailSessionToken?.value;
+      activityEmail.setCustomValidity(active || legacyAccess?.open || emailSessionToken?.value ? "" : t("Potvrdi e-mail adresu ili otvori opciju za kod i token."));
+    }
+    if (codeField) codeField.required = !active && Boolean(legacyAccess?.open);
+    if (tokenField) tokenField.required = !active && Boolean(legacyAccess?.open);
+    if (proofInput && active) { proofInput.required = false; proofInput.value = ""; resetEvidenceReview(); }
+    if (noteInput) { noteInput.required = !active && methodSelect?.value === "manual"; noteInput.minLength = !active && methodSelect?.value === "manual" ? 10 : 0; if (active) noteInput.value = ""; }
+    if (manualNoteHelp) manualNoteHelp.hidden = active || methodSelect?.value !== "manual";
+    updateFormProgress();
+  };
+  quickName?.addEventListener("input", updateFormProgress);
+  methodSelect?.addEventListener("change", syncQuickEntry);
+  syncQuickEntry();
+
   const updateFormProgress = () => {
     if (form.dataset.wizardStep) {
       const currentStep = Math.max(1, Math.min(3, Number(form.dataset.wizardStep) || 1));
@@ -437,9 +461,10 @@ if (form) {
     }
     const hasEmailAccess = Boolean(emailSessionToken?.value);
     const hasLegacyAccess = Boolean(codeField?.value.trim() && tokenField?.value.trim());
-    const basicsReady = Boolean((hasEmailAccess || hasLegacyAccess) && activityField?.value && Number(distanceField?.value) > 0 && dateField?.value);
+    const hasQuickAccess = Boolean(quickActive() && String(quickName?.value || "").trim().length >= 2);
+    const basicsReady = Boolean((hasEmailAccess || hasLegacyAccess || hasQuickAccess) && activityField?.value && Number(distanceField?.value) > 0 && dateField?.value);
     const manual = methodSelect?.value === "manual";
-    const proofReady = manual ? String(noteInput?.value || "").trim().length >= 10 : Boolean(validEvidence && evidenceChecks.length === 3 && evidenceChecks.every((item) => item.checked));
+    const proofReady = quickActive() ? hasQuickAccess : manual ? String(noteInput?.value || "").trim().length >= 10 : Boolean(validEvidence && evidenceChecks.length === 3 && evidenceChecks.every((item) => item.checked));
     const states = [basicsReady, basicsReady && proofReady, basicsReady && proofReady && Boolean(declarationField?.checked)];
     const completed = states.filter(Boolean).length;
     if (progressCount) progressCount.textContent = completed + "/3";
@@ -514,6 +539,12 @@ if (form) {
     const submissionMethod = String(data.get("submission_method") || "evidence");
     const file = data.get("proof");
 
+    if (submissionMethod === "quick" && String(data.get("participant_name") || "").trim().length < 2) {
+      message.textContent = t("Unesi ime i prezime učesnika.");
+      message.classList.add("activity-submit-error");
+      quickName?.focus();
+      return;
+    }
     if (submissionMethod === "evidence") {
       if (!(file instanceof File) || file.size < 1 || file.size > MAX_PROOF_BYTES || !validEvidence) {
         message.textContent = t("Odaberi ispravan dokaz u JPG, PNG, WEBP ili PDF formatu do 10 MB.");
@@ -531,6 +562,11 @@ if (form) {
     }
 
     const photo = data.get("participant_photo");
+    if (quickActive()) {
+      data.delete("participant_code"); data.delete("access_token"); data.delete("email_session_token");
+      data.delete("activity_email"); data.delete("activity_email_code"); data.delete("proof"); data.delete("participant_note");
+      data.set("submission_method", "quick");
+    }
     if (submissionMethod === "manual" && String(data.get("participant_note") || "").trim().length < 10) {
       message.textContent = t("Za ručni unos napiši napomenu od najmanje 10 znakova kako bi organizator imao dodatni kontekst.");
       message.classList.add("activity-submit-error");
@@ -562,7 +598,7 @@ if (form) {
         fileFingerprint(file), fileFingerprint(photo)
       ]);
       const requestSignature = JSON.stringify([
-        data.get("participant_code"), data.get("access_token"), data.get("email_session_token"),
+        data.get("participant_name"), data.get("participant_code"), data.get("access_token"), data.get("email_session_token"),
         data.get("activity_type"), data.get("distance_km"), data.get("activity_date"),
         data.get("submission_method"), data.get("participant_note"),
         proofFingerprint, photoFingerprint
@@ -622,6 +658,7 @@ if (form) {
       const confirmedEmailSession = String(emailSessionToken?.value || "");
       form.reset();
       form.elements.namedItem("participant_code").value = participantCode;
+      syncQuickEntry();
       form.elements.namedItem("access_token").value = accessToken;
       if (emailSessionToken) emailSessionToken.value = confirmedEmailSession;
       if (activityEmail) {
