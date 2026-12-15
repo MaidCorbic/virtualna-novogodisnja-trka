@@ -446,7 +446,6 @@ if (form) {
     if (quickActive() && progressHint) progressHint.textContent = t("Korak 1: unesi ime i prezime, vrstu aktivnosti, kilometre i datum.");
     updateFormProgress();
   };
-  quickName?.addEventListener("input", updateFormProgress);
   methodSelect?.addEventListener("change", syncQuickEntry);
 
   const updateFormProgress = () => {
@@ -482,6 +481,7 @@ if (form) {
   form.addEventListener("input", updateFormProgress);
   form.addEventListener("change", updateFormProgress);
   evidenceChecks.forEach((checkbox) => checkbox.addEventListener("change", updateFormProgress));
+  quickName?.addEventListener("input", updateFormProgress);
   syncQuickEntry();
 
   let activityWindowOpen = false;
