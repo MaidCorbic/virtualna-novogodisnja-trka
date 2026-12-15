@@ -80,7 +80,8 @@
   <link rel="stylesheet" href="./tuzla-video.css?v=20261214-04">
   <link rel="stylesheet" href="./participant-leaderboard-colors.css?v=20261208-10">
   <link rel="stylesheet" href="./participant-progress-fixes.css?v=20261215-01">
-  <link rel="stylesheet" href="./participant-mini-tool-redesign.css?v=20261215-02">
+  <link rel="stylesheet" href="./participant-neon-tool.css?v=20261215-01">
+
   <link rel="stylesheet" href="./activity-proof-examples.css?v=20261208-01">
   <link rel="stylesheet" href="./activity-review-flow.css?v=20261208-05">
   <link rel="stylesheet" href="./activity-section-polish.css?v=20261215-10">
@@ -250,7 +251,7 @@
   <link rel="stylesheet" href="./site-experience-overrides.css?v=20261215-16">
   <link rel="stylesheet" href="./prominent-tuzlans.css?v=20261214-03">
   <link rel="stylesheet" href="./activity-step-one-layout.css?v=20261215-01">
-  <link rel="stylesheet" href="./participant-mini-tool-premium.css?v=20261215-04">
+
 </head>
 <body>
 
@@ -1100,6 +1101,8 @@
             <label for="archive-approved-km">TVOJI ODOBRENI KILOMETRI</label>
             <input id="archive-approved-km" type="number" min="0" max="1000" step="0.1" value="0" inputmode="decimal">
             <small>Unesi samo kilometre sa statusom „Odobreno“ iz svog trkačkog napretka. Ovaj kalkulator ne šalje niti mijenja tvoje podatke.</small>
+            <button class="tuzla-archive-tool__sync" id="archive-sync-approved" type="button" disabled>Preuzmi kilometre iz mog napretka</button>
+            <small class="tuzla-archive-tool__sync-status" id="archive-sync-status" role="status" aria-live="polite">Prvo provjeri svoj status u odjeljku iznad.</small>
           </div>
           <div class="tuzla-archive-tool__result" aria-live="polite" aria-atomic="true">
             <span id="archive-km-result-label">DO CILJA TI JE OSTALO</span>
@@ -1109,15 +1112,15 @@
           </div>
         </div>
 
-        <section class="tuzla-pace-tool" id="tuzla-pace-tool" aria-labelledby="tuzla-pace-title">
-          <header class="tuzla-pace-tool__heading">
+        <details class="tuzla-pace-tool tuzla-pace-tool--compact" id="tuzla-pace-tool">
+          <summary class="tuzla-pace-tool__heading">
             <div>
               <span class="tuzla-pace-tool__eyebrow">PACE LAB · LIČNA ANALIZA</span>
               <h4 id="tuzla-pace-title">Izračunaj tempo i trkački profil</h4>
               <p>Unesi dužinu dionice i vrijeme. Dobit ćeš tempo po kilometru, prosječnu brzinu i orijentacionu kategoriju.</p>
             </div>
             <span class="tuzla-pace-tool__mark" aria-hidden="true">PACE</span>
-          </header>
+          </summary>
           <div class="tuzla-pace-tool__workspace">
             <div class="tuzla-pace-tool__inputs">
               <div class="tuzla-pace-tool__field tuzla-pace-tool__field--distance">
@@ -1163,7 +1166,7 @@
             </div>
           </div>
           <p class="tuzla-pace-tool__disclaimer">Procjena je informativna i zasniva se samo na unesenom prosječnom tempu. Nije službeni plasman niti stručna procjena forme; ne uzima u obzir dob, spol, teren, uslove ili dužinu takmičarske staze.</p>
-        </section>
+        </details>
         <p class="tuzla-archive-tool__privacy">Izračun se radi samo u tvom pregledniku. Za zvanični status uvijek koristi odjeljak „Moj trkački napredak“.</p>
       </section>
 
@@ -2161,6 +2164,7 @@ n>
   <script src="./hero-typewriter.js?v=20261208-01" defer></script>
 <script src="./new-year-progress.js?v=20261129-03" defer></script>
   <script src="./participant-performance-tool.js?v=20261214-02" defer></script>
+  <script src="./participant-mini-tool.js?v=20261215-01" defer></script>
   <script type="module" src="./participant-dashboard-enhancements.js?v=20261214-03"></script>
   <script type="module" src="./leaderboard-search.js?v=20261215-03"></script>
   
