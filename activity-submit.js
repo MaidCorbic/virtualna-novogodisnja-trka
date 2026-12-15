@@ -588,10 +588,12 @@ if (form) {
         : t("Slanje aktivnosti trenutno nije otvoreno prema rokovima događaja.");
     }
   }).catch((error) => {
+    // Keep the form usable; the Edge Function remains authoritative for event-window checks.
+    activityWindowOpen = true;
     fieldset.disabled = false;
     form.dataset.eventSettingsLoaded = "true";
-    form.dataset.activityWindowOpen = "false";
-    form.dispatchEvent(new CustomEvent("activity-window-state", { detail: { open: false } }));
+    form.dataset.activityWindowOpen = "true";
+    form.dispatchEvent(new CustomEvent("activity-window-state", { detail: { open: true } }));
     const wizard = document.querySelector("#activity-form-wizard");
     const progress = document.querySelector("#activity-form-progress");
     if (wizard) wizard.hidden = true;
