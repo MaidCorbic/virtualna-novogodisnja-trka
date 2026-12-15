@@ -535,3 +535,15 @@ html body .new-year-countdown__unit {
     visibility: hidden !important;
   }
 }
+
+
+/* High-specificity mobile icon hiding wins against desktop control decoration rules. */
+@media (max-width: 760px) {
+  html body #glavna-navigacija .nav-group-settings .nav-tools .snow-toggle-icon[aria-hidden="true"],
+  html body #glavna-navigacija .nav-group-settings .nav-tools .sky-toggle-icon[aria-hidden="true"],
+  html body #glavna-navigacija .nav-group-settings .nav-tools .theme-icon[aria-hidden="true"],
+  html body #glavna-navigacija .nav-group-settings .nav-tools .music-toggle-icon[aria-hidden="true"] {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
