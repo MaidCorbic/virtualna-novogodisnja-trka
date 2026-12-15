@@ -481,9 +481,9 @@ if (form) {
     if (quickName) { quickName.disabled = false; quickName.required = true; }
     const quickTitle = document.querySelector("#activity-quick-title");
     const quickDescription = quickEntry?.querySelector("p");
-    if (quickTitle) quickTitle.textContent = manual ? "Ručni unos bez dokaza" : "Prijavi kilometre bez dokaza";
+    if (quickTitle) quickTitle.textContent = manual ? "Ko šalje aktivnost?" : "Prijavi kilometre bez dokaza";
     if (quickDescription) quickDescription.textContent = manual
-      ? "Počni pisati ime i odaberi učesnika sa liste odobrenih prijava. E-mail potvrda nije potrebna; organizator pregleda unos prije odobrenja kilometara."
+      ? "Odaberi svoje ime sa liste, unesi vrstu aktivnosti, datum i udaljenost. Dokaz možeš priložiti, ali nije obavezan. Organizator pregleda prijavu prije priznavanja kilometara."
       : "Unesi ime i prezime tačno kako je navedeno pri registraciji i broj kilometara. Datum se automatski postavlja na danas, a vrsta aktivnosti na „Ostale aktivnosti“. Organizator provjerava unos prije dodavanja kilometara u rezultate.";
     if (quickName) {
       quickName.placeholder = manual ? "Pretraži i odaberi učesnika" : "Unesi ime i prezime";
@@ -546,13 +546,12 @@ if (form) {
     if (noteLabel) noteLabel.textContent = "NAPOMENA (OPCIONALNO)";
     if (manualNoteHelp) manualNoteHelp.hidden = !manual;
     const progressHint = document.querySelector("#activity-form-progress-hint");
-    if (progressHint && manual) progressHint.textContent = t("Unesi ime učesnika, podatke aktivnosti i napomenu. E-mail potvrda nije potrebna; organizator odobrava prijavu.");
+    if (progressHint && manual) progressHint.textContent = t("Odaberi učesnika, unesi podatke aktivnosti i potvrdi tačnost. Napomena i dokaz nisu obavezni; organizator pregleda prijavu.");
     else if (quickActive() && progressHint) progressHint.textContent = t("Unesi ime i broj kilometara. Organizator će provjeriti prijavu.");
     updateFormProgress();
   };
   methodSelect?.addEventListener("change", syncQuickEntry);
   loadApprovedParticipantNames();
-  quickName?.addEventListener("input", updateFormProgress);
 
   const updateFormProgress = () => {
     // The wizard controller owns progress while the multi-step form is active.
@@ -569,7 +568,7 @@ if (form) {
       : manual
         ? Boolean(nameAccess && activityField?.value && Number(distanceField?.value) > 0 && dateField?.value)
         : Boolean((hasEmailAccess || hasLegacyAccess) && activityField?.value && Number(distanceField?.value) > 0 && dateField?.value);
-    const proofReady = quickActive() ? nameAccess : manual ? String(noteInput?.value || "").trim().length >= 10 : Boolean(validEvidence && evidenceChecks.length === 3 && evidenceChecks.every((item) => item.checked));
+    const proofReady = quickActive() ? nameAccess : manual ? true : Boolean(validEvidence && evidenceChecks.length === 3 && evidenceChecks.every((item) => item.checked));
     const states = [basicsReady, basicsReady && proofReady, basicsReady && proofReady && Boolean(declarationField?.checked)];
     const completed = states.filter(Boolean).length;
     if (progressCount) progressCount.textContent = completed + "/3";
@@ -578,7 +577,7 @@ if (form) {
     if (progressHint) progressHint.textContent = !basicsReady
       ? (quickActive() ? t("Korak 1: unesi ime i broj kilometara.") : manual ? t("Korak 1: unesi ime, vrstu aktivnosti, udaljenost i datum.") : t("Korak 1: odaberi način prijave. Uz dokaz koristi kod i token; za ručni ili brzi unos odaberi učesnika sa liste."))
       : !proofReady
-        ? (quickActive() ? t("Korak 2: potvrdi da su ime i kilometraža tačni.") : manual ? t("Korak 2: opiši ručno unesenu aktivnost u napomeni (najmanje 10 znakova).") : t("Korak 2: priloži dokaz i potvrdi da su datum, vrsta aktivnosti i kilometraža čitljivi."))
+        ? (quickActive() ? t("Korak 2: potvrdi da su ime i kilometraža tačni.") : manual ? t("Korak 2: potvrdi tačnost podataka. Napomena i dokaz su opcionalni.") : t("Korak 2: priloži dokaz i potvrdi da su datum, vrsta aktivnosti i kilometraža čitljivi."))
         : !declarationField?.checked
           ? t("Korak 3: potvrdi tačnost podataka i pošalji aktivnost.")
           : t("Sve je popunjeno. Prijava je spremna za slanje.");
@@ -781,9 +780,11 @@ if (form) {
       const confirmedEmail = String(activityEmail?.value || "");
       const confirmedEmailSession = String(emailSessionToken?.value || "");
       form.reset();
-      form.elements.namedItem("participant_code").value = participantCode;
+      const participantCodeField = form.elements.namedItem("participant_code");
+      const accessTokenField = form.elements.namedItem("access_token");
+      if (participantCodeField) participantCodeField.value = participantCode;
+      if (accessTokenField) accessTokenField.value = accessToken;
       syncQuickEntry();
-      form.elements.namedItem("access_token").value = accessToken;
       if (emailSessionToken) emailSessionToken.value = confirmedEmailSession;
       if (activityEmail) {
         activityEmail.value = confirmedEmail;
