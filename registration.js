@@ -139,7 +139,10 @@ if (form) {
       giftOpen.className = "registration-result-gift";
       giftOpen.textContent = t("Otvori svoj trkački poklon");
       giftOpen.addEventListener("click", () => giftDialog.showModal());
-      result.append(heading, code, token, warning, copy, save, giftOpen);
+      const chatInvite = document.createElement("p");
+      chatInvite.className = "registration-result-chat-invite";
+      chatInvite.textContent = t("Želiš razgovarati s ostalim učesnicima? Otvori plutajući Chat trkača na stranici i potvrdi e-mail adresu korištenu za registraciju putem sigurnosnog linka.");
+      result.append(heading, code, token, warning, copy, save, giftOpen, chatInvite);
 
       const giftDialog = document.createElement("dialog");
       giftDialog.className = "runner-gift-dialog";
