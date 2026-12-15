@@ -1013,3 +1013,45 @@ html body #glavni-sadrzaj .hero-timeline-list p {
     color: #d8ffeb !important;
   }
 }
+
+
+/* Participant labels use the same green badge treatment on desktop and mobile.
+   Keep both FINISHER and NOVO text optically centred in their own pill. */
+html body #poredak .leaderboard-name-and-bib {
+  align-items: center !important;
+}
+html body #poredak .leaderboard-name-and-bib .leaderboard-finisher-badge,
+html body #poredak .leaderboard-name-and-bib .leaderboard-new-badge {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  min-width: 92px !important;
+  min-height: 27px !important;
+  margin: 0 0 0 8px !important;
+  padding: 5px 12px !important;
+  border: 1px solid rgba(105,242,185,.62) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg,#0f765b,#1eaa78) !important;
+  color: #ffffff !important;
+  font-size: 9px !important;
+  font-weight: 950 !important;
+  line-height: 1 !important;
+  letter-spacing: .10em !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  box-shadow: 0 2px 9px rgba(15,118,91,.18) !important;
+  vertical-align: middle !important;
+}
+@media (max-width: 900px) {
+  html body #poredak .leaderboard-name-and-bib .leaderboard-finisher-badge,
+  html body #poredak .leaderboard-name-and-bib .leaderboard-new-badge {
+    min-width: 92px !important;
+    min-height: 27px !important;
+    margin-inline-start: 7px !important;
+    padding: 5px 11px !important;
+    font-size: 9px !important;
+  }
+}
