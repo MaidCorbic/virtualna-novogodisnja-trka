@@ -559,3 +559,14 @@ html body .new-year-countdown__unit {
     overflow-wrap: normal !important;
   }
 }
+
+
+@media (min-width: 1024px) {
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples-heading p.activity-proof-desktop-line,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples p.activity-proof-desktop-line,
+  html body #glavni-sadrzaj .activity-review-flow .activity-review-heading p.activity-review-desktop-line {
+    white-space: nowrap !important;
+    text-wrap: nowrap !important;
+    overflow-wrap: normal !important;
+  }
+}
