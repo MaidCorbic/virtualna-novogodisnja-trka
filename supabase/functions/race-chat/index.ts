@@ -1,0 +1,344 @@
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const allowedOrigin = "https://maidcorbic.github.io";
+const corsHeaders = {
+  "Access-Control-Allow-Origin": allowedOrigin,
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-api-version",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Vary": "Origin"
+};
+const json = (status: number, payload: Record<string, unknown>) =>
+  new Response(JSON.stringify(payload), {
+    status,
+    headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
+  });
+
+function getClientIp(req: Request): string | null {
+  const value = req.headers.get("cf-connecting-ip")
+    || req.headers.get("x-real-ip")
+    || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return value && value.length <= 64 ? value : null;
+}
+function randomHex(bytes: number): string {
+  const data = crypto.getRandomValues(new Uint8Array(bytes));
+  return Array.from(data, b => b.toString(16).padStart(2, "0")).join("");
+}
+async function keyedHash(secret: string, value: string): Promise<string> {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(signature), b => b.toString(16).padStart(2, "0")).join("");
+}
+function cleanText(value: unknown): string {
+  return String(value ?? "").normalize("NFC")
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim();
+}
+function bibLabel(value: unknown, fallback: string): string {
+  const bib = Number(value);
+  return Number.isInteger(bib) && bib > 0 ? "Trkač #" + String(bib).padStart(4, "0") : "Trkač " + fallback;
+}
+
+Deno.serve(async (req: Request) => {
+  const origin = req.headers.get("origin");
+  if (req.method === "OPTIONS") {
+    return origin === allowedOrigin ? new Response("ok", { headers: corsHeaders }) : new Response("Forbidden", { status: 403 });
+  }
+  if (origin !== allowedOrigin) return json(403, { error: "Nedozvoljen izvor zahtjeva." });
+  if (req.method !== "POST") return json(405, { error: "Metoda nije dozvoljena." });
+
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!supabaseUrl || !serviceKey) {
+    console.error("Race chat is not configured: required Supabase secrets are missing.");
+    return json(503, { error: "Chat trenutno nije dostupan." });
+  }
+  const db = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+
+  try {
+    const body = await req.json();
+    const action = String(body?.action || "");
+
+    async function participantSession(): Promise<any> {
+      const ip = getClientIp(req);
+      if (!ip) return { error: json(503, { error: "Sigurnosna provjera trenutno nije dostupna." }) };
+      const ipHash = await keyedHash(serviceKey, "race-chat-auth-ip:" + ip);
+      const { data: allowed, error: limitError } = await db.rpc("consume_race_chat_auth_attempt", { p_ip_hash: ipHash });
+      if (limitError || allowed !== true) return { error: json(429, { error: "Previše pokušaja prijave u chat. Pokušaj ponovo za jedan sat." }) };
+
+      const code = cleanText(body?.participant_code).toUpperCase().replace(/\s+/g, "");
+      const accessToken = String(body?.access_token || "").trim();
+      if (!code || code.length > 32 || accessToken.length < 32 || accessToken.length > 200) {
+        return { error: json(401, { error: "Kod ili pristupni token nisu ispravni." }) };
+      }
+      const { data: status, error: statusError } = await db.rpc("get_participant_status", {
+        p_participant_code: code, p_access_token: accessToken
+      });
+      const record = Array.isArray(status) ? status[0] : status;
+      if (statusError || !record?.participant_code || record.registration_status !== "approved") {
+        return { error: json(403, { error: "Za chat je potreban odobren status prijave." }) };
+      }
+      const { data: participant, error: participantError } = await db.from("participants")
+        .select("id,participant_code,bib_number,registration_status")
+        .eq("participant_code", String(record.participant_code))
+        .eq("registration_status", "approved")
+        .maybeSingle();
+      if (participantError || !participant?.id) {
+        console.error("Race chat participant lookup failed:", participantError?.message || "not found");
+        return { error: json(503, { error: "Pristup chatu trenutno nije moguće potvrditi." }) };
+      }
+      const sessionToken = randomHex(32);
+      const tokenHash = await keyedHash(serviceKey, "race-chat-session:" + sessionToken);
+      await db.from("race_chat_sessions").delete().lt("expires_at", new Date(Date.now() - 86400000).toISOString());
+      const { error: sessionError } = await db.from("race_chat_sessions").insert({
+        token_hash: tokenHash, participant_id: participant.id,
+        expires_at: new Date(Date.now() + 4 * 60 * 60 * 1000).toISOString()
+      });
+      if (sessionError) {
+        console.error("Race chat session creation failed:", sessionError.message);
+        return { error: json(503, { error: "Chat sesiju trenutno nije moguće otvoriti." }) };
+      }
+      return { participant, sessionToken, senderLabel: bibLabel(participant.bib_number, participant.participant_code) };
+    }
+
+    async function getParticipantSession(value: unknown): Promise<any> {
+      const token = String(value || "").trim();
+      if (!/^[0-9a-f]{64}$/i.test(token)) return { error: json(401, { error: "Chat sesija nije ispravna. Ponovo provjeri status prijave." }) };
+      const tokenHash = await keyedHash(serviceKey, "race-chat-session:" + token);
+      const { data: session, error: sessionError } = await db.from("race_chat_sessions")
+        .select("participant_id,expires_at,revoked_at").eq("token_hash", tokenHash).maybeSingle();
+      if (sessionError || !session || session.revoked_at || new Date(session.expires_at).getTime() <= Date.now()) {
+        return { error: json(401, { error: "Chat sesija je istekla. Ponovo provjeri svoj status prijave." }) };
+      }
+      const { data: participant, error: participantError } = await db.from("participants")
+        .select("id,participant_code,bib_number,registration_status")
+        .eq("id", session.participant_id).eq("registration_status", "approved").maybeSingle();
+      if (participantError || !participant?.id) return { error: json(403, { error: "Pristup chatu više nije dostupan." }) };
+      return { participant, senderLabel: bibLabel(participant.bib_number, participant.participant_code) };
+    }
+
+    async function getAdmin(): Promise<any> {
+      const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "").trim();
+      if (!jwt || jwt.length < 40) return { error: json(401, { error: "Potrebna je administratorska prijava." }) };
+      const { data: userData, error: userError } = await db.auth.getUser(jwt);
+      if (userError || !userData?.user?.id) return { error: json(401, { error: "Administratorska sesija nije važeća." }) };
+      const scoped = createClient(supabaseUrl, serviceKey, {
+        auth: { persistSession: false, autoRefreshToken: false },
+        global: { headers: { Authorization: "Bearer " + jwt } }
+      });
+      const { data: permitted, error: permissionError } = await scoped.rpc("has_event_admin_permission", { p_permission: "support.manage" });
+      if (permissionError || permitted !== true) return { error: json(403, { error: "Nemaš ovlasti za moderiranje chata." }) };
+      return { user: userData.user };
+    }
+
+    async function listMessages(participantId: string | null, adminMode: boolean) {
+      let query = db.from("race_chat_messages")
+        .select("id,room_key,sender_role,participant_id,sender_label,body,pinned_at,hidden_at,created_at")
+        .eq("room_key", "main").order("created_at", { ascending: false }).limit(adminMode ? 150 : 100);
+      if (!adminMode) query = query.is("hidden_at", null);
+      const { data, error } = await query;
+      if (error) throw error;
+      return (data || []).reverse().map((row: Record<string, any>) => ({
+        id: row.id,
+        sender_role: row.sender_role,
+        sender_label: row.sender_label,
+        body: row.body,
+        pinned_at: row.pinned_at,
+        created_at: row.created_at,
+        ...(adminMode ? { hidden_at: row.hidden_at, participant_id: row.participant_id } : {}),
+        is_mine: participantId ? row.participant_id === participantId : false
+      }));
+    }
+
+    if (action === "session") {
+      const result = await participantSession();
+      if (result.error) return result.error;
+      return json(200, { success: true, session_token: result.sessionToken, sender_label: result.senderLabel, expires_in: 14400 });
+    }
+
+    if (action === "list") {
+      if (body?.session_token) {
+        const session = await getParticipantSession(body.session_token);
+        if (session.error) return session.error;
+        return json(200, { success: true, messages: await listMessages(session.participant.id, false) });
+      }
+      const admin = await getAdmin();
+      if (admin.error) return admin.error;
+      return json(200, { success: true, messages: await listMessages(null, true) });
+    }
+
+    if (action === "send") {
+      const messageText = cleanText(body?.message);
+      if (!messageText || messageText.length > 600) return json(400, { error: "Poruka mora imati između 1 i 600 znakova." });
+      let senderRole: "runner" | "organizer";
+      let participantId: string | null = null;
+      let adminId: string | null = null;
+      let senderLabel: string;
+
+      if (body?.session_token) {
+        const session = await getParticipantSession(body.session_token);
+        if (session.error) return session.error;
+        participantId = session.participant.id;
+        senderRole = "runner";
+        senderLabel = session.senderLabel;
+        const { data: mute } = await db.from("race_chat_mutes").select("muted_until,reason")
+          .eq("participant_id", participantId).maybeSingle();
+        if (mute && new Date(mute.muted_until).getTime() > Date.now()) {
+          return json(423, { error: "Slanje poruka je privremeno ograničeno do " + new Date(mute.muted_until).toLocaleString("bs-BA") + "." });
+        }
+        const since = new Date(Date.now() - 60 * 1000).toISOString();
+        const { count, error: countError } = await db.from("race_chat_messages")
+          .select("id", { count: "exact", head: true }).eq("participant_id", participantId).gte("created_at", since);
+        if (countError) throw countError;
+        if ((count || 0) >= 8) return json(429, { error: "Poslao/la si više poruka u kratkom vremenu. Sačekaj jednu minutu." });
+      } else {
+        const admin = await getAdmin();
+        if (admin.error) return admin.error;
+        adminId = admin.user.id;
+        senderRole = "organizer";
+        senderLabel = "Organizator";
+        const since = new Date(Date.now() - 60 * 1000).toISOString();
+        const { count, error: countError } = await db.from("race_chat_messages")
+          .select("id", { count: "exact", head: true }).eq("admin_id", adminId).gte("created_at", since);
+        if (countError) throw countError;
+        if ((count || 0) >= 12) return json(429, { error: "Ograničenje slanja poruka. Pokušaj ponovo za jednu minutu." });
+      }
+
+      const { data: message, error: insertError } = await db.from("race_chat_messages").insert({
+        room_key: "main", sender_role: senderRole, participant_id: participantId, admin_id: adminId,
+        sender_label: senderLabel, body: messageText
+      }).select("id,sender_role,sender_label,body,pinned_at,created_at,participant_id").single();
+      if (insertError) {
+        console.error("Race chat message insert failed:", insertError.message);
+        return json(503, { error: "Poruku trenutno nije moguće poslati." });
+      }
+      return json(200, { success: true, message: {
+        id: message.id, sender_role: message.sender_role, sender_label: message.sender_label,
+        body: message.body, pinned_at: message.pinned_at, created_at: message.created_at,
+        is_mine: participantId ? message.participant_id === participantId : true
+      } });
+    }
+
+    if (action === "report") {
+      const session = await getParticipantSession(body?.session_token);
+      if (session.error) return session.error;
+      const messageId = String(body?.message_id || "");
+      if (!/^[0-9a-f-]{36}$/i.test(messageId)) return json(400, { error: "Poruka nije pronađena." });
+      const reason = cleanText(body?.reason || "Neprimjerena poruka");
+      if (reason.length < 3 || reason.length > 300) return json(400, { error: "Razlog prijave mora imati od 3 do 300 znakova." });
+      const { data: target, error: targetError } = await db.from("race_chat_messages")
+        .select("id,participant_id,hidden_at").eq("id", messageId).maybeSingle();
+      if (targetError || !target || target.hidden_at || target.participant_id === session.participant.id) {
+        return json(404, { error: "Poruka nije dostupna za prijavu." });
+      }
+      const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+      const { count, error: countError } = await db.from("race_chat_reports")
+        .select("id", { count: "exact", head: true }).eq("reporter_participant_id", session.participant.id).gte("created_at", since);
+      if (countError) throw countError;
+      if ((count || 0) >= 8) return json(429, { error: "Dosegnut je dnevni limit prijava." });
+      const { error: reportError } = await db.from("race_chat_reports").insert({
+        message_id: messageId, reporter_participant_id: session.participant.id, reason
+      });
+      if (reportError) {
+        if (reportError.code === "23505") return json(409, { error: "Ovu poruku si već prijavio/la." });
+        throw reportError;
+      }
+      return json(200, { success: true, message: "Prijava je proslijeđena moderatoru." });
+    }
+
+    if (action === "admin_list") {
+      const admin = await getAdmin();
+      if (admin.error) return admin.error;
+      const [messages, reportsResult] = await Promise.all([
+        listMessages(null, true),
+        db.from("race_chat_reports").select("id,message_id,reporter_participant_id,reason,status,created_at")
+          .eq("status", "open").order("created_at", { ascending: false }).limit(100)
+      ]);
+      if (reportsResult.error) throw reportsResult.error;
+      return json(200, { success: true, messages, reports: reportsResult.data || [] });
+    }
+
+    if (action === "moderate") {
+      const admin = await getAdmin();
+      if (admin.error) return admin.error;
+      const messageId = String(body?.message_id || "");
+      const operation = String(body?.operation || "");
+      if (!/^[0-9a-f-]{36}$/i.test(messageId) || !["pin", "unpin", "hide", "unhide"].includes(operation)) {
+        return json(400, { error: "Radnja moderiranja nije podržana." });
+      }
+      const patch: Record<string, unknown> = {};
+      if (operation === "pin") {
+        const { error: clearError } = await db.from("race_chat_messages").update({ pinned_at: null, pinned_by: null })
+          .eq("room_key", "main").not("pinned_at", "is", null);
+        if (clearError) throw clearError;
+        patch.pinned_at = new Date().toISOString();
+        patch.pinned_by = admin.user.id;
+      }
+      if (operation === "unpin") { patch.pinned_at = null; patch.pinned_by = null; }
+      if (operation === "hide") {
+        patch.hidden_at = new Date().toISOString();
+        patch.hidden_by = admin.user.id;
+        patch.pinned_at = null;
+        patch.pinned_by = null;
+      }
+      if (operation === "unhide") { patch.hidden_at = null; patch.hidden_by = null; }
+      let update = db.from("race_chat_messages").update(patch).eq("id", messageId);
+      if (operation === "pin") update = update.is("hidden_at", null);
+      const { data: changed, error: updateError } = await update.select("id").maybeSingle();
+      if (updateError) throw updateError;
+      if (!changed) return json(404, { error: "Poruka nije pronađena ili je skrivena." });
+      return json(200, { success: true });
+    }
+
+    if (action === "mute") {
+      const admin = await getAdmin();
+      if (admin.error) return admin.error;
+      const messageId = String(body?.message_id || "");
+      const minutes = Number(body?.minutes);
+      if (!/^[0-9a-f-]{36}$/i.test(messageId) || ![15, 60, 1440, 10080].includes(minutes)) {
+        return json(400, { error: "Podaci za ograničenje nisu ispravni." });
+      }
+      const { data: target, error: targetError } = await db.from("race_chat_messages")
+        .select("participant_id,sender_role").eq("id", messageId).maybeSingle();
+      if (targetError || !target || target.sender_role !== "runner" || !target.participant_id) {
+        return json(400, { error: "Ovaj autor se ne može ograničiti." });
+      }
+      const mutedUntil = new Date(Date.now() + minutes * 60 * 1000).toISOString();
+      const { error: muteError } = await db.from("race_chat_mutes").upsert({
+        participant_id: target.participant_id, muted_until: mutedUntil,
+        reason: "Privremeno ograničenje nakon moderatorske procjene.", created_by: admin.user.id
+      }, { onConflict: "participant_id" });
+      if (muteError) throw muteError;
+      return json(200, { success: true, muted_until: mutedUntil });
+    }
+
+    if (action === "unmute") {
+      const admin = await getAdmin();
+      if (admin.error) return admin.error;
+      const participantId = String(body?.participant_id || "");
+      if (!/^[0-9a-f-]{36}$/i.test(participantId)) return json(400, { error: "Učesnik nije pronađen." });
+      const { error: deleteError } = await db.from("race_chat_mutes").delete().eq("participant_id", participantId);
+      if (deleteError) throw deleteError;
+      return json(200, { success: true });
+    }
+
+    if (action === "resolve_report") {
+      const admin = await getAdmin();
+      if (admin.error) return admin.error;
+      const reportId = String(body?.report_id || "");
+      const status = String(body?.status || "resolved");
+      if (!/^[0-9a-f-]{36}$/i.test(reportId) || !["resolved", "dismissed"].includes(status)) {
+        return json(400, { error: "Prijava nije pronađena." });
+      }
+      const { error: resolveError } = await db.from("race_chat_reports").update({
+        status, resolved_at: new Date().toISOString(), resolved_by: admin.user.id
+      }).eq("id", reportId).eq("status", "open");
+      if (resolveError) throw resolveError;
+      return json(200, { success: true });
+    }
+
+    return json(400, { error: "Nepoznata radnja." });
+  } catch (error) {
+    console.error("Race chat request failed:", error instanceof Error ? error.message : "unknown error");
+    return json(500, { error: "Došlo je do privremene greške u chatu. Pokušaj ponovo." });
+  }
+});
