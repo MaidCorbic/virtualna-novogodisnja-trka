@@ -183,6 +183,7 @@ function mount() {
     pinned.querySelector(".race-messenger-pinned-body").textContent = pinnedMessage?.body || "";
     for (const item of messages) {
       const row = make("article", "race-messenger-message" + (item.sender_role === "organizer" ? " is-organizer" : "") + (item.is_mine ? " is-mine" : ""));
+      row.dataset.messageId = item.id;
       const bubble = make("div", "race-messenger-bubble");
       const meta = make("div", "race-messenger-meta");
       const senderName = make(item.is_mine ? "button" : "strong", item.is_mine ? "race-messenger-own-name" : "", item.sender_label || (item.sender_role === "organizer" ? "Organizator" : "Trkač"));
