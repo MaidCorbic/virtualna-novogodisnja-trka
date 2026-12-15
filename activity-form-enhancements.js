@@ -140,9 +140,10 @@
     panels[activeStep].append(nav);
     nav.dataset.activeStep = String(activeStep + 1);
     const quick = methodSelect.value === "quick";
+    const manual = methodSelect.value === "manual";
     back.hidden = activeStep === 0;
     next.hidden = activeStep === 2;
-    next.textContent = quick ? "Nastavi na potvrdu" : activeStep === 0 ? "Nastavi na dokaz" : "Nastavi na potvrdu";
+    next.textContent = quick ? "Nastavi na potvrdu" : activeStep === 0 ? (manual ? "Nastavi na napomenu" : "Nastavi na dokaz") : "Nastavi na potvrdu";
     if (progressCount) progressCount.textContent = quick ? (activeStep === 0 ? "1/2" : "2/2") : (activeStep + 1) + "/3";
     if (progressBar) progressBar.style.width = quick ? (activeStep === 0 ? "0%" : "100%") : (activeStep / 2 * 100) + "%";
     progressSteps.forEach((item, index) => {
@@ -157,7 +158,11 @@
     });
     if (progressHint) progressHint.textContent = quick && activeStep === 0
       ? "Unesi ime i broj kilometara. Organizator će provjeriti prijavu."
-      : steps[activeStep].hint;
+      : manual && activeStep === 0
+        ? "Unesi ime učesnika i podatke aktivnosti. E-mail potvrda nije potrebna."
+        : manual && activeStep === 1
+          ? "Dodaj napomenu od najmanje 10 znakova. Organizator odobrava ručni unos."
+          : steps[activeStep].hint;
   };
   methodSelect.addEventListener("change", updateWizardState);
   const syncMethodPlacement = () => {
