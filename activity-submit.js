@@ -446,7 +446,6 @@ if (form) {
   };
   quickName?.addEventListener("input", updateFormProgress);
   methodSelect?.addEventListener("change", syncQuickEntry);
-  syncQuickEntry();
 
   const updateFormProgress = () => {
     if (form.dataset.wizardStep) {
@@ -481,7 +480,7 @@ if (form) {
   form.addEventListener("input", updateFormProgress);
   form.addEventListener("change", updateFormProgress);
   evidenceChecks.forEach((checkbox) => checkbox.addEventListener("change", updateFormProgress));
-  updateFormProgress();
+  syncQuickEntry();
 
   let activityWindowOpen = false;
   const closedNotice = document.querySelector("#activity-submit-closed");
