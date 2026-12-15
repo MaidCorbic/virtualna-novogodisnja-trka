@@ -262,3 +262,7 @@ html[data-palette="dark"] #registracijski-obrazac #registration-form .registrati
     gap:11px!important;
   }
 }
+
+
+/* Keep the registration eligibility statement clearly distinguishable. */
+.registration-cta-recognition { font-weight: 700 !important; }
