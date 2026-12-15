@@ -219,9 +219,11 @@ function mount() {
         bubble.append(reactionRow);
       }
       if (item.is_mine) {
-        const receipt = make("span", "race-messenger-receipt", item.seen_at ? "✓✓" : "✓");
-        receipt.setAttribute("aria-label", item.seen_at ? "Viđeno" : "Poslano");
-        receipt.title = item.seen_at ? "Viđeno" : "Poslano";
+        const readCount = Number(item.read_count || 0);
+        const wasRead = readCount > 0 || Boolean(item.seen_at);
+        const receipt = make("span", "race-messenger-receipt", wasRead ? "✓✓" : "✓");
+        receipt.setAttribute("aria-label", wasRead ? "Pročitano" : "Poslano");
+        receipt.title = readCount > 0 ? "Pročitano od " + readCount + " učesnika" : (item.seen_at ? "Pročitano" : "Poslano");
         bubble.append(receipt);
       }
       row.append(bubble);
