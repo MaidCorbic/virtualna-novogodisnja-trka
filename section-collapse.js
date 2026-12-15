@@ -1,24 +1,67 @@
 (() => {
-"use strict";
-function init() {
- const main=document.querySelector("#glavni-sadrzaj"); if(!main) return;
- Array.from(main.children).filter(s=>s.tagName==="SECTION" && s.id!=="race-radio" && !s.hasAttribute("data-no-collapse")).forEach((section,i)=>{
-  if(section.querySelector(":scope > .section-collapse-toggle")) return;
-  const target=section.getAttribute("aria-labelledby");
-  const heading=target?document.getElementById(target):section.querySelector("h1,h2,h3,h4");
-  const title=(heading?.textContent||section.getAttribute("aria-label")||section.id||("Sekcija "+(i+1))).replace(/\s+/g," ").trim().slice(0,70);
-  const button=document.createElement("button"); button.type="button"; button.className="section-collapse-toggle";
-  button.setAttribute("aria-expanded","true"); button.setAttribute("aria-label","Sakrij sekciju: "+title); button.title="Sakrij sekciju: "+title;
-  button.textContent="SAKRIJ";
-  button.addEventListener("click",()=>{
-   const collapsed=section.classList.toggle("section-is-collapsed");
-   button.setAttribute("aria-expanded",String(!collapsed));
-   button.setAttribute("aria-label",(collapsed?"Prikaži":"Sakrij")+" sekciju: "+title);
-   button.title=(collapsed?"Prikaži":"Sakrij")+" sekciju: "+title;
-   button.textContent=collapsed?"PRIKAŽI":"SAKRIJ";
-  });
-  section.classList.add("section-collapse-enabled"); section.insertBefore(button,section.firstChild);
- });
-}
-if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init,{once:true}); else init();
+  "use strict";
+
+  function makeToggle(panel, type, headingSelector, index) {
+    const buttonClass = type + "-collapse-toggle";
+    if (!panel || panel.querySelector(":scope > ." + buttonClass)) return;
+
+    const heading = headingSelector ? panel.querySelector(":scope > " + headingSelector) : null;
+    const titleNode = heading?.querySelector("h1,h2,h3,h4") || heading || panel.querySelector("h1,h2,h3,h4");
+    const title = (titleNode?.textContent || panel.getAttribute("aria-label") || panel.id || ("Panel " + index))
+      .replace(/\s+/g, " ").trim().slice(0, 70);
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = buttonClass;
+    button.textContent = "SAKRIJ";
+    button.setAttribute("aria-expanded", "true");
+    button.setAttribute("aria-label", "Sakrij: " + title);
+    button.title = "Sakrij: " + title;
+
+    button.addEventListener("click", () => {
+      const collapsed = panel.classList.toggle(type + "-is-collapsed");
+      button.setAttribute("aria-expanded", String(!collapsed));
+      button.textContent = collapsed ? "PRIKAŽI" : "SAKRIJ";
+      button.setAttribute("aria-label", (collapsed ? "Prikaži: " : "Sakrij: ") + title);
+      button.title = (collapsed ? "Prikaži: " : "Sakrij: ") + title;
+    });
+
+    panel.classList.add(type + "-collapse-enabled");
+    panel.insertBefore(button, panel.firstChild);
+  }
+
+  function init() {
+    const main = document.querySelector("#glavni-sadrzaj");
+    if (!main) return;
+
+    // Top-level sections keep their existing section-level hide/show control.
+    Array.from(main.children)
+      .filter(section =>
+        section.tagName === "SECTION" &&
+        section.id !== "race-radio" &&
+        !section.hasAttribute("data-no-collapse")
+      )
+      .forEach((section, index) => makeToggle(section, "section", null, index + 1));
+
+    // Add hide/show controls to important inner panels that are not direct
+    // children of <main>, while retaining their headings when collapsed.
+    const innerPanels = [
+      ...main.querySelectorAll(".participant-panel"),
+      ...main.querySelectorAll(".tuzla-anthem-card")
+    ];
+
+    innerPanels.forEach((panel, index) => {
+      if (panel.closest("[data-no-collapse]")) return;
+      const headingSelector = panel.classList.contains("participant-panel")
+        ? ".registration-card-heading"
+        : ".tuzla-anthem__heading";
+      makeToggle(panel, "panel", headingSelector, index + 1);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
 })();
