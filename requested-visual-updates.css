@@ -2,7 +2,7 @@
 
 /* "Pokret nema samo jedan oblik" — legible white heading inside a softly rounded feature panel. */
 html body #glavni-sadrzaj #aktivnosti.activities-section{
-  width:min(100% - 40px,1240px)!important;
+  width:calc(100% - 40px)!important;
   max-width:1240px!important;
   margin:38px auto 30px!important;
   padding:clamp(28px,4vw,48px)!important;
