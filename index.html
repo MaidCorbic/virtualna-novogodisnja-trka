@@ -249,7 +249,6 @@
   <link rel="stylesheet" href="./site-experience-overrides.css?v=20261214-10">
   <link rel="stylesheet" href="./prominent-tuzlans.css?v=20261214-03">
   <link rel="stylesheet" href="./activity-step-one-layout.css?v=20261215-01">
-  <link rel="stylesheet" href="./finisher-wall-restore.css?v=20261215-01">
 </head>
 <body>
 
@@ -351,7 +350,7 @@
           <a href="#aktivnosti">Aktivnosti</a>
           <a href="#pravila">Pravila</a>
           <a href="#poredak">Poredak i rezultati</a>
-          <a href="#zid-finishera">Zid finishera</a>
+
           <a href="#rokovi">Rokovi i kalendar</a>
         </div>
         <div class="nav-mobile-group nav-group-participant">
@@ -1619,20 +1618,7 @@
     <div class="world-map-layout"><div id="participant-world-map" aria-live="polite"><p class="community-empty">Učitavanje mape zajednice…</p></div><ul class="country-map-list" id="participant-country-list"></ul></div>
   </article>
   
-  <article class="public-community-card" id="zid-finishera">
-    <div class="section-kicker">POTVRĐENI USPJESI</div>
-    <h3>Zid finishera</h3>
-    <p>Automatski se prikazuju učesnici s najmanje 4 odobrena kilometra. Tabela prikazuje startni BIB, ime i prezime (uz saglasnost za javni prikaz) i pristup diplomi.</p>
-    <div class="finisher-wall-grid" id="finisher-wall" aria-live="polite"><p class="community-empty">Učitavanje potvrđenih finishera…</p></div>
-  </article>
-  <section class="event-results-action medal-action-card finisher-wall-award-cta" aria-label="Provjera digitalne medalje">
-    <div class="medal-action-copy">
-      <span class="medal-action-kicker">TVOJ USPJEH · DIGITALNO PRIZNANJE</span>
-      <h3>Vrijeme je da preuzmeš svoje priznanje.</h3>
-      <p>Provjeri status svoje digitalne medalje i personalizovane diplome na jednom mjestu.</p>
-    </div>
-    <a class="button button-medal" href="./medal.html">Provjeri svoju digitalnu medalju <span aria-hidden="true">→</span></a>
-  </section>
+n>
 </section>
 
 </section>
@@ -2228,7 +2214,7 @@
       { selector: "#activity-feed", sources: ["./activity-feed.js?v=20261205-01"] },
       { selector: "[data-community-goal]", sources: ["./community-goal.js?v=20261203-04"] },
       { selector: "#volonteri", sources: ["./community-features.js?v=20261203-03"] },
-      { selector: "#zid-finishera", sources: ["./public-community.js?v=20261215-01"] }
+      { selector: "#event-calendar-grid", sources: ["./public-community.js?v=20261215-02"] }
     ];
     const started = new Set();
     const loadJob = (job) => {
