@@ -1587,3 +1587,12 @@ html[data-theme="dark"] #dostava-aktivnosti .activity-form-progress__steps li[da
  #dostava-aktivnosti .activity-form-progress__steps li,
  #dostava-aktivnosti .activity-wizard-nav button{transition:none!important}
 }
+
+/* Quick activity mode */
+html body #dostava-aktivnosti .activity-quick-entry{display:grid;gap:10px;padding:18px;border:1px solid rgba(54,117,151,.24);border-radius:16px;background:linear-gradient(145deg,rgba(229,241,248,.72),rgba(250,252,253,.96))}
+html body #dostava-aktivnosti .activity-quick-entry[hidden]{display:none!important}
+html body #dostava-aktivnosti .activity-quick-entry h4{margin:0;color:#18354a;font-size:18px}
+html body #dostava-aktivnosti .activity-quick-entry p{margin:0;color:#52697a;line-height:1.55}
+html[data-theme="dark"] body #dostava-aktivnosti .activity-quick-entry{background:linear-gradient(145deg,#1b2d38,#20343d);border-color:rgba(150,179,193,.2)}
+html[data-theme="dark"] body #dostava-aktivnosti .activity-quick-entry h4{color:#e7f0f5}
+html[data-theme="dark"] body #dostava-aktivnosti .activity-quick-entry p{color:#b7c7d0}
