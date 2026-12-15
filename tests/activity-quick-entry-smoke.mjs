@@ -52,6 +52,7 @@ try {
 
   await name.fill("Provjera Brzog Unosa");
   assert.equal(await name.inputValue(), "Provjera Brzog Unosa");
+  assert.ok(await quick.evaluate(node => node.closest('[data-step="1"]')), "quick identity field belongs to the first wizard step");
   assert.match(await page.locator("#activity-form-progress-hint").textContent(), /ime i prezime/i);
 
   await method.selectOption("manual");
@@ -61,7 +62,24 @@ try {
 
   await method.selectOption("evidence");
   assert.equal(await form.locator('[name="proof"]').evaluate(el => el.required), true, "evidence mode still requires proof");
-  console.log("PASS: quick, manual and evidence submission modes initialize and validate independently.");
+
+  await method.selectOption("quick");
+  await name.fill("Provjera Brzog Unosa");
+  await form.locator('[name="activity_type"]').selectOption("running");
+  await form.locator('[name="distance_km"]').fill("3");
+  const activityDate = form.locator('[name="activity_date"]');
+  const earliestDate = await activityDate.getAttribute("min");
+  await activityDate.fill(earliestDate || "2026-12-15");
+  await page.locator(".activity-wizard-panel[data-step=\"1\"]").waitFor({state:"visible"});
+  const next = page.locator(".activity-wizard-nav__next");
+  await next.click();
+  assert.equal(await page.locator('[data-step="2"]').isVisible(), true, "quick mode can advance without evidence");
+  assert.equal(await page.locator("#activity-proof-field").isHidden(), true, "proof upload is hidden in quick mode");
+  await next.click();
+  assert.equal(await page.locator('[data-step="3"]').isVisible(), true, "quick mode can reach the final review step");
+  assert.match(await page.locator("#activity-form-progress-hint").textContent(), /pregled|potvr/i);
+
+  console.log("PASS: quick, manual and evidence methods initialize independently; quick mode advances without proof.");
 } finally {
   await browser.close();
 }
