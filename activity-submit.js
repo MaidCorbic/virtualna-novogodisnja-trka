@@ -394,17 +394,19 @@ if (form) {
 
   const syncSubmissionMethod = () => {
     const manual = methodSelect?.value === "manual";
+    const quick = methodSelect?.value === "quick";
     if (proofInput) {
-      proofInput.required = !manual;
-      if (manual) {
+      proofInput.required = !manual && !quick;
+      if (manual || quick) {
         proofInput.value = "";
         resetEvidenceReview();
       }
     }
-    if (proofField) proofField.hidden = manual;
+    if (proofField) proofField.hidden = manual || quick;
     if (noteInput) {
       noteInput.required = manual;
       noteInput.minLength = manual ? 10 : 0;
+      if (quick) noteInput.value = "";
     }
     if (noteLabel) noteLabel.textContent = manual ? "NAPOMENA ZA ORGANIZATORA *" : "NAPOMENA (OPCIONALNO)";
     if (manualNoteHelp) manualNoteHelp.hidden = !manual;
@@ -439,9 +441,7 @@ if (form) {
     }
     if (codeField) codeField.required = !active && Boolean(legacyAccess?.open);
     if (tokenField) tokenField.required = !active && Boolean(legacyAccess?.open);
-    if (proofInput && active) { proofInput.required = false; proofInput.value = ""; resetEvidenceReview(); }
-    if (noteInput) { noteInput.required = !active && methodSelect?.value === "manual"; noteInput.minLength = !active && methodSelect?.value === "manual" ? 10 : 0; if (active) noteInput.value = ""; }
-    if (manualNoteHelp) manualNoteHelp.hidden = active || methodSelect?.value !== "manual";
+    syncSubmissionMethod();
     updateFormProgress();
   };
   quickName?.addEventListener("input", updateFormProgress);
