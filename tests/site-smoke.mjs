@@ -481,7 +481,7 @@ async function inspect(label, contextOptions) {
         progress:node.querySelector("#activity-evidence-review-count")?.textContent
       };
     });
-    assert.ok(evidenceReviewLayout.root.width>0&&evidenceReviewLayout.root.left>=-1&&evidenceReviewLayout.root.right<=window.innerWidth+1, label + ": evidence review remains inside the viewport: " + JSON.stringify(evidenceReviewLayout));
+    assert.ok(evidenceReviewLayout.root.width>0&&evidenceReviewLayout.root.left>=-1&&evidenceReviewLayout.root.right<=windowWidthForLabel(label)+1, label + ": evidence review remains inside the viewport: " + JSON.stringify(evidenceReviewLayout));
     assert.ok(evidenceReviewLayout.scrollWidth<=evidenceReviewLayout.clientWidth+2, label + ": evidence review has no internal horizontal overflow: " + JSON.stringify(evidenceReviewLayout));
     assert.equal(evidenceReviewLayout.progress,"3/3", label + ": completing all three checks updates the progress indicator");
     await page.locator("#activity-evidence-remove").click();
@@ -1153,7 +1153,9 @@ async function inspectAdminMobile() {
     width: document.documentElement.clientWidth,
     scrollWidth: document.documentElement.scrollWidth,
     panels: ["#admin-analytics","#admin-checklist","#admin-participants","#admin-activities","#admin-messages","#admin-audit"]
-      .map(selector => { const r=document.querySelector(selector).getBoundingClientRect(); return {left:r.left,right:r.right,width:r.width}; })
+      .map(selector => { const r=document.querySelector(selector).getBoundingClientRect(); return {left:r.left,right:r.right,width:r.width}; }),
+    containers: ["#dashboard",".admin-shell",".admin-workspace",".admin-content-column","#admin-participants","#admin-participants .table-wrap","#participants-body"]
+      .map(selector => { const node=document.querySelector(selector); if(!node)return {selector,missing:true}; const r=node.getBoundingClientRect(),style=getComputedStyle(node); return {selector,left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),scrollWidth:node.scrollWidth,clientWidth:node.clientWidth,minWidth:style.minWidth,maxWidth:style.maxWidth,display:style.display,overflowX:style.overflowX,gridColumns:style.gridTemplateColumns}; })
   }));
   if (dashboardLayout.scrollWidth > dashboardLayout.width + 1) {
     const overflowNodes = await page.evaluate(() => [...document.querySelectorAll("#dashboard *")].map(node => {
@@ -1162,6 +1164,7 @@ async function inspectAdminMobile() {
     }).filter(node => node.width > 0 && (node.left < -1 || node.right > innerWidth + 1 || node.scrollWidth > node.clientWidth + 2)).sort((a,b)=>(b.right-innerWidth)-(a.right-innerWidth)).slice(0,20));
     console.log("ADMIN_DASHBOARD_OVERFLOW", JSON.stringify(overflowNodes));
   }
+  console.log("ADMIN_DASHBOARD_CONTAINERS", JSON.stringify(dashboardLayout.containers));
   assert.ok(dashboardLayout.scrollWidth <= dashboardLayout.width + 1, "admin-mobile: full dashboard has no horizontal overflow");
   assert.ok(dashboardLayout.panels.every(panel => panel.width > 0 && panel.left >= -1 && panel.right <= dashboardLayout.width + 1), "admin-mobile: all control centre panels fit the viewport");
   assert.ok(await page.locator(".admin-workspace .admin-sidebar").count() === 1, "admin-mobile: dashboard uses a single responsive workspace sidebar");
