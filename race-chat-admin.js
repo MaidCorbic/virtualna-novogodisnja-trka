@@ -1,6 +1,7 @@
 import { raceSupabase } from "./supabase-client.js";
 
 const panel = document.querySelector("#admin-race-chat");
+const chatNavLink = document.querySelector('.admin-quick-nav a[href="#admin-race-chat"]');
 const messagesHost = document.querySelector("#admin-race-chat-messages");
 const reportsHost = document.querySelector("#admin-race-chat-reports");
 const status = document.querySelector("#admin-race-chat-status");
@@ -44,16 +45,19 @@ async function checkPermission() {
   if (!sessionData?.session) {
     stop();
     if (panel) panel.hidden = true;
+    if (chatNavLink) chatNavLink.hidden = true;
     return false;
   }
   const { data, error } = await raceSupabase.rpc("has_event_admin_permission", { p_permission: "support.manage" });
   if (error || data !== true) {
     stop();
     if (panel) panel.hidden = true;
+    if (chatNavLink) chatNavLink.hidden = true;
     return false;
   }
   authorized = true;
   if (panel) panel.hidden = false;
+  if (chatNavLink) chatNavLink.hidden = false;
   if (!timer) timer = window.setInterval(() => load().catch(() => {}), 10000);
   return true;
 }
