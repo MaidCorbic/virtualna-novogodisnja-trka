@@ -125,3 +125,24 @@
     box-sizing: border-box !important;
   }
 }
+
+
+/* Keep mobile admin tables inside their own scroll containers instead of widening the page. */
+@media (max-width: 680px) {
+  #dashboard .admin-workspace,
+  #dashboard .admin-content-column,
+  #dashboard .admin-content-column > *,
+  #dashboard .admin-work-grid > *,
+  #dashboard .admin-ops-grid > *,
+  #dashboard .admin-analytics > *,
+  #dashboard .data-panel,
+  #dashboard .table-wrap,
+  #dashboard .audit-table-wrap {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #dashboard .table-wrap,
+  #dashboard .audit-table-wrap { overflow-x: auto !important; }
+}
