@@ -13,6 +13,10 @@ function setAdminTheme(theme) {
     adminThemeButton.textContent = dark ? "Uključi svijetlu temu" : "Uključi tamnu temu";
     adminThemeButton.setAttribute("aria-pressed", String(dark));
     adminThemeButton.setAttribute("aria-label", dark ? "Uključi svijetlu temu" : "Uključi tamnu temu");
+    adminThemeButton.style.backgroundColor = dark ? "#2e3d4d" : "";
+    adminThemeButton.style.backgroundImage = dark ? "none" : "";
+    adminThemeButton.style.borderColor = dark ? "#455a70" : "";
+    adminThemeButton.style.color = dark ? "#eaf2f8" : "";
   }
   try { localStorage.setItem("race-admin-theme", dark ? "dark" : "light"); } catch {}
 }
