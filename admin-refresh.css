@@ -2,7 +2,7 @@
 .admin-header{padding-inline:max(18px,calc((100vw - 1600px)/2));box-shadow:0 5px 24px rgba(9,27,45,.045)}
 .admin-brand img{width:44px;height:44px}
 .admin-shell{width:min(1680px,calc(100% - 40px));margin:24px auto 64px}
-.dashboard-heading{border-radius:22px;background:radial-gradient(ellipse at 88% 0%,color-mix(in srgb,var(--gold-soft) 80%,transparent),transparent 42%),var(--paper)}
+.dashboard-heading{border-radius:22px;background:radial-gradient(ellipse at 88% 0%,color-mix(in srgb,var(--gold-soft) 80%,transparent),transparent 42%),var(--paper);background-color:var(--paper)!important}
 .dashboard-heading h1{letter-spacing:-.06em}
 .admin-workspace{grid-template-columns:260px minmax(0,1fr);gap:20px}
 .admin-sidebar{border-radius:17px;box-shadow:0 18px 40px rgba(8,25,42,.16)}
