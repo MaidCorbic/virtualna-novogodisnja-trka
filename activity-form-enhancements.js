@@ -128,7 +128,6 @@
   const progressCount = document.querySelector("#activity-form-progress-count");
   const progressBar = document.querySelector("#activity-form-progress-bar");
   const progressHint = document.querySelector("#activity-form-progress-hint");
-  methodSelect.addEventListener("change", updateWizardState);
   const progressSteps = [1,2,3].map((n) => document.querySelector("#activity-form-step-" + n));
 
   const updateWizardState = () => {
@@ -155,6 +154,7 @@
       ? "Unesi ime i prezime, vrstu aktivnosti, udaljenost i datum."
       : steps[activeStep].hint;
   };
+  methodSelect.addEventListener("change", updateWizardState);
 
   const validateActiveStep = () => {
     const controls = [...panels[activeStep].querySelectorAll("input,select,textarea")].filter((control) => !control.disabled);
