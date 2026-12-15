@@ -117,6 +117,11 @@ Deno.serve(async (req: Request) => {
     }
 
     async function authenticatedParticipant(): Promise<any> {
+      const ip = getClientIp(req);
+      if (!ip) return { error: json(503, { error: "Sigurnosna provjera trenutno nije dostupna." }) };
+      const ipHash = await keyedHash(serviceKey, "race-chat-auth-ip:" + ip);
+      const { data: allowed, error: limitError } = await db.rpc("consume_race_chat_auth_attempt", { p_ip_hash: ipHash });
+      if (limitError || allowed !== true) return { error: json(429, { error: "Previše pokušaja pristupa chatu. Pokušaj ponovo za jedan sat." }) };
       const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "").trim();
       if (!jwt || jwt.length < 40) return { error: json(401, { error: "Prijavi se e-mail adresom kojom si registrovan/a za trku." }) };
       const { data: authData, error: authError } = await db.auth.getUser(jwt);
