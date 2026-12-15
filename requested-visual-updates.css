@@ -685,3 +685,105 @@ html body #glavni-sadrzaj .hero-timeline-list p {
     margin-top: 0 !important;
   }
 }
+
+
+/* Mobile header: keep the three quick-access icons together at the right edge. */
+@media (max-width: 760px) {
+  html body .site-header .header-inner {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+  }
+  html body .site-header .brand {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+  html body .site-header .mobile-header-social {
+    position: static !important;
+    inset: auto !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 5px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 0 0 auto !important;
+    padding: 0 !important;
+  }
+  html body .site-header .mobile-header-social .mobile-header-social-link,
+  html body .site-header .mobile-header-social .mobile-header-a11y {
+    display: grid !important;
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    min-width: 32px !important;
+    max-width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    margin: 0 !important;
+  }
+  html body .site-header .menu-toggle {
+    display: flex !important;
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    margin: 0 0 0 3px !important;
+  }
+
+  /* Theme selection is intentionally no longer shown inside the phone menu. */
+  html body .site-header #glavna-navigacija .nav-group-settings .nav-tools > #theme-toggle {
+    display: none !important;
+  }
+}
+@media (max-width: 380px) {
+  html body .site-header .header-inner { gap: 4px !important; }
+  html body .site-header .brand-logo {
+    flex-basis: 36px !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    height: 36px !important;
+    max-height: 36px !important;
+  }
+  html body .site-header .brand-copy strong {
+    font-size: 10px !important;
+    letter-spacing: .06em !important;
+  }
+  html body .site-header .brand-copy small {
+    font-size: 6.3px !important;
+    letter-spacing: .025em !important;
+  }
+  html body .site-header .brand-edition-separator,
+  html body .site-header .brand-edition-mark {
+    display: none !important;
+  }
+  html body .site-header .mobile-header-social { gap: 3px !important; }
+  html body .site-header .mobile-header-social .mobile-header-social-link,
+  html body .site-header .mobile-header-social .mobile-header-a11y {
+    flex-basis: 29px !important;
+    width: 29px !important;
+    min-width: 29px !important;
+    max-width: 29px !important;
+    height: 29px !important;
+    min-height: 29px !important;
+  }
+  html body .site-header .menu-toggle {
+    flex-basis: 36px !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    margin-left: 2px !important;
+  }
+  /* Keep all three quick-access icons visible even on very narrow phones. */
+  html body .site-header .mobile-header-facebook,
+  html body .site-header .mobile-header-instagram {
+    display: grid !important;
+  }
+}
