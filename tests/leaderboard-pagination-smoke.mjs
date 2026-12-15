@@ -53,7 +53,7 @@ try {
 
     await page.locator("#rezultati").scrollIntoViewIfNeeded();
     await page.waitForFunction(
-      () => document.querySelectorAll("#poredak tbody tr.leaderboard-participant-row").length === 5,
+      () => document.querySelectorAll("#poredak tbody tr.leaderboard-participant-row").length === 10,
       null,
       { timeout: 15000 }
     );
@@ -64,17 +64,17 @@ try {
     );
     assert.equal(
       await page.locator("#poredak .leaderboard-bib-download").count(),
-      5,
+      10,
       "leaderboard-" + width + ": every participant has a downloadable bib icon"
     );
     assert.equal(
       await page.locator("#poredak .leaderboard-diploma-icon").count(),
-      5,
+      10,
       "leaderboard-" + width + ": every participant has a diploma control"
     );
     assert.equal(
       await page.locator("#poredak .leaderboard-diploma-icon.is-available").count(),
-      5,
+      10,
       "leaderboard-" + width + ": users with at least 4 km can download the personalized diploma"
     );
 
@@ -121,16 +121,16 @@ try {
 
     const button = page.locator("#poredak .leaderboard-expand-more");
     await button.waitFor({ state: "visible", timeout: 5000 });
-    assert.match(await button.textContent(), /5/, "leaderboard-" + width + ": load-more button explains the next batch");
+    assert.match(await button.textContent(), /10/, "leaderboard-" + width + ": load-more button explains the next batch");
 
     await button.click();
     await page.waitForFunction(
-      () => document.querySelectorAll("#poredak tbody tr.leaderboard-participant-row").length === 10,
+      () => document.querySelectorAll("#poredak tbody tr.leaderboard-participant-row").length === 11,
       null,
       { timeout: 10000 }
     );
     assert.equal(await page.locator("#poredak tbody tr.leaderboard-participant-row").first().locator("td").first().textContent(), "1");
-    assert.equal(await page.locator("#poredak tbody tr.leaderboard-participant-row").last().locator("td").first().textContent(), "10");
+    assert.equal(await page.locator("#poredak tbody tr.leaderboard-participant-row").last().locator("td").first().textContent(), "11");
     assert.equal(
       await page.locator("#poredak .leaderboard-new-badge").count(),
       1,
@@ -142,12 +142,6 @@ try {
       "leaderboard-" + width + ": NEW badge belongs to the new participant, not the whole loaded page"
     );
 
-    await button.click();
-    await page.waitForFunction(
-      () => document.querySelectorAll("#poredak tbody tr.leaderboard-participant-row").length === 11,
-      null,
-      { timeout: 10000 }
-    );
     await page.waitForFunction(() => document.querySelector("#poredak .leaderboard-expand-more")?.hidden === true);
     assert.equal(await page.locator("#poredak tbody tr").count(), 11, "leaderboard-" + width + ": no empty placeholder row is appended");
 
