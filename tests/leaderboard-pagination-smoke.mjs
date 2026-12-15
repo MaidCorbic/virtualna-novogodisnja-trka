@@ -67,6 +67,37 @@ try {
       5,
       "leaderboard-" + width + ": every participant has a downloadable bib icon"
     );
+    assert.equal(
+      await page.locator("#poredak .leaderboard-diploma-icon").count(),
+      5,
+      "leaderboard-" + width + ": every participant has a diploma control"
+    );
+    assert.equal(
+      await page.locator("#poredak .leaderboard-diploma-icon.is-available").count(),
+      5,
+      "leaderboard-" + width + ": users with at least 4 km can download the personalized diploma"
+    );
+
+    await page.evaluate(() => {
+      window.__certificateNamesDrawn = [];
+      const originalFillText = CanvasRenderingContext2D.prototype.fillText;
+      CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
+        window.__certificateNamesDrawn.push(String(text));
+        return originalFillText.call(this, text, ...args);
+      };
+    });
+    const diplomaDownloadPromise = page.waitForEvent("download", { timeout: 10000 });
+    await page.locator("#poredak .leaderboard-diploma-icon.is-available").first().click();
+    const diplomaDownload = await diplomaDownloadPromise;
+    assert.equal(
+      diplomaDownload.suggestedFilename(),
+      "diploma-test-participant-1.png",
+      "leaderboard-" + width + ": downloaded diploma keeps the participant's name in the filename"
+    );
+    assert.ok(
+      await page.evaluate(() => window.__certificateNamesDrawn.includes("Test participant 1")),
+      "leaderboard-" + width + ": downloaded diploma prints the participant's own displayed full name"
+    );
     const bibLayout = await page.locator("#poredak .leaderboard-name-and-bib").first().evaluate(group => {
       const name = group.querySelector(".leaderboard-participant-name");
       const button = group.querySelector(".leaderboard-bib-download");
