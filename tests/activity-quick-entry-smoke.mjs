@@ -56,11 +56,11 @@ try {
 
   await method.selectOption("manual");
   assert.equal(await quick.isHidden(), true, "quick panel closes when leaving quick mode");
-  assert.equal(await form.locator('[name="proof"]').isRequired(), false, "manual mode does not require proof");
-  assert.equal(await form.locator('[name="participant_note"]').isRequired(), true, "manual mode still requires its note");
+  assert.equal(await form.locator('[name="proof"]').evaluate(el => el.required), false, "manual mode does not require proof");
+  assert.equal(await form.locator('[name="participant_note"]').evaluate(el => el.required), true, "manual mode still requires its note");
 
   await method.selectOption("evidence");
-  assert.equal(await form.locator('[name="proof"]').isRequired(), true, "evidence mode still requires proof");
+  assert.equal(await form.locator('[name="proof"]').evaluate(el => el.required), true, "evidence mode still requires proof");
   console.log("PASS: quick, manual and evidence submission modes initialize and validate independently.");
 } finally {
   await browser.close();
