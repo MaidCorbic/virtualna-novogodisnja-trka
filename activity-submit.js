@@ -430,12 +430,26 @@ if (form) {
     }
     if (emailAuth) emailAuth.hidden = active;
     if (legacyAccess) legacyAccess.hidden = active;
+    // A quick name-and-distance submission must not be blocked by stale or
+    // incomplete credentials hidden from the participant in this mode.
     if (activityEmail) {
+      activityEmail.disabled = active || Boolean(legacyAccess?.open);
       activityEmail.required = !active && !legacyAccess?.open && !emailSessionToken?.value;
       activityEmail.setCustomValidity(active || legacyAccess?.open || emailSessionToken?.value ? "" : t("Potvrdi e-mail adresu ili otvori opciju za kod i token."));
     }
-    if (codeField) codeField.required = !active && Boolean(legacyAccess?.open);
-    if (tokenField) tokenField.required = !active && Boolean(legacyAccess?.open);
+    if (emailCode) {
+      emailCode.disabled = active || !emailChallengeId;
+      emailCode.required = !active && Boolean(emailChallengeId);
+    }
+    if (emailVerifyButton) emailVerifyButton.disabled = active || !emailChallengeId;
+    if (codeField) {
+      codeField.disabled = active || !legacyAccess?.open;
+      codeField.required = !active && Boolean(legacyAccess?.open);
+    }
+    if (tokenField) {
+      tokenField.disabled = active || !legacyAccess?.open;
+      tokenField.required = !active && Boolean(legacyAccess?.open);
+    }
     const manual = methodSelect?.value === "manual";
     const quick = methodSelect?.value === "quick";
     if (proofInput) {
