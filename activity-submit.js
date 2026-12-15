@@ -499,8 +499,7 @@ if (form) {
       : manual
         ? Boolean(nameAccess && activityField?.value && Number(distanceField?.value) > 0 && dateField?.value)
         : Boolean((hasEmailAccess || hasLegacyAccess) && activityField?.value && Number(distanceField?.value) > 0 && dateField?.value);
-    const manual = methodSelect?.value === "manual";
-    const proofReady = quickActive() ? hasQuickAccess : manual ? String(noteInput?.value || "").trim().length >= 10 : Boolean(validEvidence && evidenceChecks.length === 3 && evidenceChecks.every((item) => item.checked));
+    const proofReady = quickActive() ? nameAccess : manual ? String(noteInput?.value || "").trim().length >= 10 : Boolean(validEvidence && evidenceChecks.length === 3 && evidenceChecks.every((item) => item.checked));
     const states = [basicsReady, basicsReady && proofReady, basicsReady && proofReady && Boolean(declarationField?.checked)];
     const completed = states.filter(Boolean).length;
     if (progressCount) progressCount.textContent = completed + "/3";
