@@ -167,6 +167,7 @@ function mount() {
     if (open && active) input.focus();
   };
   const revoke = async () => {
+    window.dispatchEvent(new CustomEvent("race-chat-session-ended"));
     if (poller) clearInterval(poller);
     poller = null;
     const token = sessionToken; sessionToken = ""; active = false;
@@ -286,6 +287,7 @@ function mount() {
       profileButton.textContent = "Profil: " + currentProfileName + " · Promijeni sliku";
       setStatus("Dobro došao/la, " + currentProfileName + ".");
       await load();
+      window.dispatchEvent(new CustomEvent("race-chat-session-ready", { detail: { invoke, sessionToken, profile: { label: currentProfileName, avatarUrl: currentAvatarUrl } } }));
       poller = setInterval(() => { if (!document.hidden) load(); }, 5000);
     } catch(e) {
       auth.hidden = false; chat.hidden = true;
