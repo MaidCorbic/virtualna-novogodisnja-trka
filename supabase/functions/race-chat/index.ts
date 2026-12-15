@@ -46,8 +46,8 @@ Deno.serve(async (req: Request) => {
   if (origin !== allowedOrigin) return json(403, { error: "Nedozvoljen izvor zahtjeva." });
   if (req.method !== "POST") return json(405, { error: "Metoda nije dozvoljena." });
 
-  const supabaseUrl = Deno.env.get("SUPABASE_URL");
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const supabaseUrl: string = Deno.env.get("SUPABASE_URL") || "";
+  const serviceKey: string = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
   if (!supabaseUrl || !serviceKey) {
     console.error("Race chat is not configured: required Supabase secrets are missing.");
     return json(503, { error: "Chat trenutno nije dostupan." });
