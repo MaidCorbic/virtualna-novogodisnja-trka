@@ -193,3 +193,45 @@ html[data-theme="dark"] .registration-result-chat-invite {
 @media(prefers-reduced-motion:reduce) {
   .race-messenger-launcher,.race-messenger-close,.race-messenger-send { transition:none!important; }
 }
+
+/* Rounded composer frame and compact preference controls */
+.race-messenger-settings {
+  display:flex!important;flex-wrap:wrap!important;gap:6px!important;
+  padding:9px 12px!important;background:#edf4f6!important;
+  border-bottom:1px solid #dce7eb!important;
+}
+.race-messenger-setting {
+  min-height:30px!important;padding:0 10px!important;
+  border:1px solid #d3e0e5!important;border-radius:999px!important;
+  background:#fff!important;color:#607987!important;
+  font:700 9px/1 Inter,sans-serif!important;cursor:pointer!important;
+  transition:background .15s ease,border-color .15s ease!important;
+}
+.race-messenger-setting.is-enabled {
+  border-color:#b7dcd5!important;background:#e2f3ee!important;color:#176c62!important;
+}
+.race-messenger-setting:focus-visible {outline:2px solid #238b8b!important;outline-offset:2px!important;}
+.race-messenger-compose {
+  margin:10px 12px!important;padding:7px!important;
+  gap:8px!important;border:1px solid #d2e0e6!important;
+  border-radius:22px!important;background:#f7fafb!important;
+  box-shadow:0 3px 12px rgba(18,57,76,.06)!important;
+}
+.race-messenger-input {
+  min-width:0!important;min-height:42px!important;
+  padding:10px 13px!important;border:0!important;
+  border-radius:17px!important;background:transparent!important;
+  box-shadow:none!important;
+}
+.race-messenger-input:focus {outline:none!important;border:0!important;box-shadow:none!important;}
+.race-messenger-send {border-radius:50%!important;}
+.race-messenger-compose:focus-within {
+  border-color:#70b4b2!important;
+  box-shadow:0 0 0 3px rgba(44,143,145,.11)!important;
+}
+@media(max-width:640px) {
+ .race-messenger-settings {padding:10px 12px!important;gap:7px!important;}
+ .race-messenger-setting {min-height:34px!important;padding:0 12px!important;font-size:10px!important;}
+ .race-messenger-compose {margin:10px 12px!important;padding:6px!important;border-radius:24px!important;}
+ .race-messenger-input {min-height:44px!important;font-size:14px!important;}
+}
