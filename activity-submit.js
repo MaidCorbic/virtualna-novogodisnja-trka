@@ -643,10 +643,11 @@ if (form) {
     }
 
     const photo = data.get("participant_photo");
-    if (true) {
-      data.delete("participant_code"); data.delete("access_token"); data.delete("email_session_token");
-      data.delete("activity_email"); data.delete("activity_email_code");
-    }
+    data.delete("participant_code");
+    data.delete("access_token");
+    data.delete("email_session_token");
+    data.delete("activity_email");
+    data.delete("activity_email_code");
     if (quickActive()) {
       data.delete("proof"); data.delete("participant_note");
       data.set("submission_method", "quick");
