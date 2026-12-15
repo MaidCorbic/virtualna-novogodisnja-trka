@@ -175,7 +175,7 @@ try {
       const shortcutBackgrounds = await page.locator("#zona-za-ucesnike .participant-action").evaluateAll(nodes =>
         nodes.map(node => getComputedStyle(node).backgroundImage)
       );
-      assert.equal(shortcutBackgrounds.length, 3, "The participant zone has three shortcut cards");
+      assert.equal(shortcutBackgrounds.length, 6, "The participant zone has six current shortcut actions");
       assert.ok(shortcutBackgrounds[1].includes("linear-gradient"),
         "Middle participant shortcut retains a gradient");
       assert.notEqual(shortcutBackgrounds[1], shortcutBackgrounds[0],
