@@ -803,10 +803,7 @@
             <h2>Prijavi aktivnost</h2>
             <p class="activity-submit-intro-line">Nakon odobrene registracije unesi datum, vrstu i udaljenost aktivnosti, pa priloži dokaz ili odaberi ručni unos. Validni kilometri ulaze u rezultat nakon serverske provjere.</p>
           </div>
-          <div class="activity-submit-closed" id="activity-submit-closed" role="status">
-            <strong>Prijava aktivnosti još nije otvorena.</strong>
-            <span>Obrazac će se automatski otključati 15.12.2026. i biti dostupan do 15.01.2027. Do tada pripremi snimak ekrana ili drugi dokaz i sačuvaj jedinstveni kod učesnika i pristupni token koje si dobio/la nakon registracije.</span>
-          </div>
+
           <form id="activity-submit-form" class="activity-submit-form" novalidate>
           <div class="activity-proof-guide" aria-label="Upute za pripremu dokaza aktivnosti">
             <div class="activity-proof-guide-heading">
@@ -2188,7 +2185,7 @@ n>
       { selector: "#public-event-notice", idle: true, sources: ["./public-notice.js?v=20261203-03"] },
       { selector: "#registracijski-obrazac", sources: ["./registration.js?v=20261214-08", "./participant-achievements.js?v=20261203-03"] },
       { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261215-02"] },
-      { selector: "#dostava-aktivnosti", sources: ["./activity-form-enhancements.js?v=20261215-15", "./activity-submit.js?v=20261215-15"] },
+      { selector: "#dostava-aktivnosti", sources: ["./activity-form-enhancements.js?v=20261215-15", "./activity-submit.js?v=20261215-16"] },
       { selector: "#rezultati", sources: ["./event-extras.js?v=20261215-03"] },
       { selector: "#activity-feed", sources: ["./activity-feed.js?v=20261205-01"] },
       { selector: "[data-community-goal]", sources: ["./community-goal.js?v=20261203-04"] },
