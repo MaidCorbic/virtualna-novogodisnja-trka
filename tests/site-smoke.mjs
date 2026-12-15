@@ -1312,7 +1312,7 @@ try {
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       failures.push(`${label}: ${message}`);
-      console.error(`CONTINUING AFTER ${label} FAILURE: ${message}`);
+      console.error(`CONTINUING AFTER ${label} FAILURE: ${error?.stack || message}`);
     }
   }
   await inspectAuxiliary("admin.html", "#login-form");
