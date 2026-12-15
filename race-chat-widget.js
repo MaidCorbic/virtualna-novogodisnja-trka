@@ -34,7 +34,9 @@ function mount() {
   launcherIcon.append(iconPath);
   const launcherIconWrap = make("span", "race-messenger-launcher-icon");
   launcherIconWrap.append(launcherIcon);
-  launcher.append(launcherIconWrap, make("span", "race-messenger-launcher-label", "Chat trkača"));
+  const launcherLabel = make("span", "race-messenger-launcher-label", "Chat trkača");
+  const unreadBadge = make("span","race-messenger-unread",""); unreadBadge.hidden = true;
+  launcher.append(launcherIconWrap, launcherLabel, unreadBadge);
   const panel = make("section", "race-messenger-panel");
   panel.hidden = true;
   panel.setAttribute("aria-label", "Zajednički chat trkača");
@@ -79,17 +81,27 @@ function mount() {
   const photoInput = make("input", "race-messenger-photo-input");
   photoInput.type = "file"; photoInput.accept = "image/jpeg,image/png,image/webp"; photoInput.hidden = true;
   profileBar.append(profileButton, photoInput);
+  const replyBar = make("div","race-messenger-replybar"); replyBar.hidden = true;
+  const replyText = make("span","","");
+  const cancelReply = make("button","","×"); cancelReply.type="button"; cancelReply.setAttribute("aria-label","Odustani od odgovora");
+  replyBar.append(replyText,cancelReply);
+  const announceLabel = make("label","race-messenger-announce");
+  const announceToggle = make("input"); announceToggle.type="checkbox";
+  announceLabel.append(announceToggle,make("span","","Objava organizatora")); announceLabel.hidden=true;
   const compose = make("form", "race-messenger-compose");
+  const attachButton = make("button","race-messenger-attach","＋"); attachButton.type="button"; attachButton.setAttribute("aria-label","Dodaj fotografiju");
+  const attachmentInput = make("input","race-messenger-attachment-input"); attachmentInput.type="file"; attachmentInput.accept="image/jpeg,image/png,image/webp"; attachmentInput.hidden=true;
   const input = make("textarea", "race-messenger-input");
   input.rows = 1; input.maxLength = 600; input.required = true; input.placeholder = "Napiši poruku…";
   input.setAttribute("aria-label", "Napiši poruku u chat");
   const send = make("button", "race-messenger-send", "➤"); send.type = "submit"; send.setAttribute("aria-label", "Pošalji poruku");
-  compose.append(input, send);
+  compose.append(attachButton, input, send, attachmentInput);
   const footer = make("div", "race-messenger-footer");
   footer.append(make("span", "", "Piši pristojno i ne dijeli lične podatke."));
   const logout = make("button", "race-messenger-logout", "Odjava"); logout.type = "button";
   footer.append(logout);
-  chat.append(feed, status, profileBar, compose, footer);
+  const typingIndicator = make("p","race-messenger-typing",""); typingIndicator.hidden=true;
+  chat.append(feed, status, typingIndicator, profileBar, announceLabel, replyBar, compose, footer);
   panel.append(top, settings, pinned, auth, chat);
   shell.append(launcher, panel);
   document.body.append(shell);
@@ -109,6 +121,10 @@ function mount() {
   let canClearChat = false;
   let currentProfileName = "Ime i prezime";
   let currentAvatarUrl = "";
+  let currentReply = null;
+  let pendingAttachment = null;
+  let typingTimer = null;
+  let canAnnounce = false;
   const savePreferences = () => { try { localStorage.setItem(prefKey, JSON.stringify(preferences)); } catch {} };
   const updatePreferenceButtons = () => {
     activityToggle.textContent = preferences.activity ? "● Aktivnost: ON" : "○ Aktivnost: OFF";
@@ -176,7 +192,31 @@ function mount() {
         meta.append(photo);
       }
       meta.append(senderName, make("time", "", fmt(item.created_at)));
-      bubble.append(meta, make("p", "", item.body || ""));
+      bubble.append(meta);
+      if (item.is_announcement) {
+        const official = make("span","race-messenger-official-tag","SLUŽBENO · ORGANIZATOR");
+        bubble.append(official);
+      }
+      if (item.reply_preview) {
+        const quoted = make("div","race-messenger-quoted",item.reply_preview.sender_label + ": " + item.reply_preview.body);
+        bubble.append(quoted);
+      }
+      if (item.body && item.body !== "📷 Fotografija") bubble.append(make("p", "", item.body));
+      if (item.attachment_url) {
+        const image = make("img","race-messenger-attachment-preview");
+        image.src=item.attachment_url; image.alt="Fotografija u chatu"; image.loading="lazy";
+        image.addEventListener("click",()=>window.open(item.attachment_url,"_blank","noopener"));
+        bubble.append(image);
+      }
+      if (item.reactions?.length) {
+        const reactionRow=make("div","race-messenger-reactions");
+        for (const reaction of item.reactions) {
+          const chip=make("button","race-messenger-reaction"+(reaction.mine?" is-mine":""),reaction.emoji+" "+reaction.count);
+          chip.type="button"; chip.addEventListener("click",async()=>{try{await invoke({action:"react",session_token:sessionToken,message_id:item.id,reaction:reaction.emoji});await load();}catch(e){setStatus(e.message,true);}});
+          reactionRow.append(chip);
+        }
+        bubble.append(reactionRow);
+      }
       if (item.is_mine) {
         const receipt = make("span", "race-messenger-receipt", item.seen_at ? "✓✓" : "✓");
         receipt.setAttribute("aria-label", item.seen_at ? "Viđeno" : "Poslano");
@@ -184,6 +224,13 @@ function mount() {
         bubble.append(receipt);
       }
       row.append(bubble);
+      const actions=make("div","race-messenger-message-actions");
+      const replyButton=make("button","","Odgovori"); replyButton.type="button";
+      replyButton.addEventListener("click",()=>{currentReply={id:item.id,label:item.sender_label,body:item.body};replyText.textContent="Odgovor na "+item.sender_label+": "+(item.body||"Fotografija");replyBar.hidden=false;input.focus();});
+      actions.append(replyButton);
+      const reactionPicker=make("div","race-messenger-reaction-picker");
+      for(const emoji of ["👍","❤️","😂","🔥","👏"]){const b=make("button","",emoji);b.type="button";b.setAttribute("aria-label","Reakcija "+emoji);b.addEventListener("click",async()=>{try{await invoke({action:"react",session_token:sessionToken,message_id:item.id,reaction:emoji});await load();}catch(e){setStatus(e.message,true);}});reactionPicker.append(b);}
+      actions.append(reactionPicker); row.append(actions);
       if (!item.is_mine) {
         const report = make("button", "race-messenger-report", "Prijavi poruku"); report.type = "button";
         report.addEventListener("click", async () => {
@@ -199,7 +246,7 @@ function mount() {
     first = false;
   };
   const load = async () => {
-    if (!active || !sessionToken || busy) return;
+    if (!active || !sessionToken) return;
     try {
       const result = await invoke({ action:"list", session_token:sessionToken });
       if (!active) return;
@@ -209,7 +256,12 @@ function mount() {
       previousMessageIds = new Set(messages.map(m => m.id));
       firstMessageLoad = false;
       render(messages);
-      lastId = messages.at(-1)?.id || "";
+      const typingCount = Number(result.typing_count || 0);
+      typingIndicator.hidden = typingCount < 1;
+      typingIndicator.textContent = typingCount === 1 ? "Neko upravo piše…" : typingCount + " učesnika upravo piše…";
+      const unread = Number(result.unread_count || 0);
+      unreadBadge.hidden = unread < 1;
+      unreadBadge.textContent = unread > 99 ? "99+" : String(unread);
       setStatus("Povezano · poruke se osvježavaju automatski.");
     } catch(e) {
       setStatus(e.message || "Veza je privremeno prekinuta.", true);
@@ -228,7 +280,9 @@ function mount() {
       currentProfileName = String(result.sender_label || "Ime i prezime");
       currentAvatarUrl = String(result.avatar_url || "");
       canClearChat = result.can_clear === true;
+      canAnnounce = canClearChat;
       clearButton.hidden = !canClearChat;
+      announceLabel.hidden = !canAnnounce;
       profileButton.textContent = "Profil: " + currentProfileName + " · Promijeni sliku";
       setStatus("Dobro došao/la, " + currentProfileName + ".");
       await load();
@@ -296,14 +350,41 @@ function mount() {
     finally { clearButton.disabled = false; }
   });
 
+  cancelReply.addEventListener("click",()=>{currentReply=null;replyBar.hidden=true;});
+  attachButton.addEventListener("click",()=>attachmentInput.click());
+  attachmentInput.addEventListener("change",async()=>{
+    const file=attachmentInput.files?.[0]; attachmentInput.value="";
+    if(!file||!active)return;
+    if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){setStatus("Odaberi JPG, PNG ili WebP fotografiju do 5 MB.",true);return;}
+    attachButton.disabled=true;setStatus("Učitavamo fotografiju…");
+    try{
+      const bitmap=await createImageBitmap(file);const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));
+      const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+      canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();
+      const data=canvas.toDataURL("image/jpeg",.82);
+      const uploaded=await invoke({action:"attachment_upload",session_token:sessionToken,mime_type:"image/jpeg",image_base64:data.split(",")[1]});
+      pendingAttachment={url:uploaded.attachment_url};setStatus("Fotografija je dodana. Pošalji poruku da je objaviš.");
+    }catch(e){setStatus(e.message||"Fotografiju nije moguće učitati.",true);}
+    finally{attachButton.disabled=false;}
+  });
+  let typingLastSent=0;
+  input.addEventListener("input",()=>{
+    if(!active)return;
+    const now=Date.now();
+    if(now-typingLastSent>2500){typingLastSent=now;invoke({action:"typing",session_token:sessionToken,typing:true}).catch(()=>{});}
+    clearTimeout(typingTimer);
+    typingTimer=setTimeout(()=>invoke({action:"typing",session_token:sessionToken,typing:false}).catch(()=>{}),3500);
+  });
+  input.addEventListener("blur",()=>{clearTimeout(typingTimer);if(active)invoke({action:"typing",session_token:sessionToken,typing:false}).catch(()=>{});});
+
   compose.addEventListener("submit", async (event) => {
     event.preventDefault();
     const message = input.value.trim();
-    if (!message || !active || busy) return;
+    if ((!message && !pendingAttachment) || !active || busy) return;
     busy = true; send.disabled = true; input.disabled = true; setStatus("Šaljemo poruku…");
     try {
-      await invoke({ action:"send", session_token:sessionToken, message });
-      input.value = ""; await load(); setStatus("Poruka je poslana.");
+      await invoke({ action:"send", session_token:sessionToken, message, reply_to:currentReply?.id||null, attachment_url:pendingAttachment?.url||null, is_announcement:canAnnounce&&announceToggle.checked });
+      input.value = ""; currentReply=null; replyBar.hidden=true; pendingAttachment=null; announceToggle.checked=false; await invoke({action:"typing",session_token:sessionToken,typing:false}); await load(); setStatus("Poruka je poslana.");
     } catch(e) { setStatus(e.message || "Poruku nije moguće poslati.", true); }
     finally { busy = false; send.disabled = false; input.disabled = false; input.focus(); }
   });
