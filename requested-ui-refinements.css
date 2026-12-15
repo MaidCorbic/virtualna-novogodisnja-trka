@@ -570,3 +570,11 @@ html body .new-year-countdown__unit {
     overflow-wrap: normal !important;
   }
 }
+
+
+/* Center the explanatory copy in the issue-report section across responsive layouts. */
+html body #glavni-sadrzaj #prijavi-problem .issue-report-copy,
+html body #glavni-sadrzaj #prijavi-problem .issue-report-copy h2,
+html body #glavni-sadrzaj #prijavi-problem .issue-report-copy > p {
+  text-align: center !important;
+}
