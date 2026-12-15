@@ -1997,3 +1997,19 @@ input[type="checkbox"] {
 }
 
 
+
+
+/* Hide decorative icons inside mobile action controls; text labels remain visible. */
+@media (max-width: 760px) {
+  .button-register-open [aria-hidden="true"],
+  .button-glass [aria-hidden="true"],
+  .registration-submit [aria-hidden="true"],
+  .contact-submit [aria-hidden="true"],
+  .challenge-card-switch [aria-hidden="true"],
+  #snow-toggle [aria-hidden="true"],
+  #sky-toggle [aria-hidden="true"],
+  #music-toggle [aria-hidden="true"],
+  #theme-toggle [aria-hidden="true"] {
+    display: none !important;
+  }
+}
