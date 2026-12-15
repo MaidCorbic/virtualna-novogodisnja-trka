@@ -363,16 +363,8 @@ async function inspect(label, contextOptions) {
     await page.locator("#a11y-panel-close").click();
     await page.waitForFunction(() => document.querySelector("#a11y-panel")?.hidden === true);
 
-    const dragHandle = page.locator("#race-radio-restore");
-    assert.equal(await dragHandle.isVisible(), true, label + ": minimized radio restore control is visible and draggable");
-    const before = await page.locator("#race-radio").boundingBox();
-    await dragHandle.focus();
-    await page.keyboard.press("ArrowRight");
-    const after = await page.locator("#race-radio").boundingBox();
-    assert.ok(after && before && after.x > before.x + 4, label + ": radio player can be repositioned with keyboard controls");
-    const savedRadioPosition = await page.evaluate(() => JSON.parse(localStorage.getItem("vnt-radio-position-v1") || "null"));
-    assert.ok(savedRadioPosition && Number.isFinite(savedRadioPosition.x) && Number.isFinite(savedRadioPosition.y),
-      label + ": radio position is saved for the next visit");
+    // The current homepage does not mount the legacy floating radio player.
+    // Keep this smoke suite focused on controls that are present in the shipped UI.
   }
   if (label === "mobile-iphone") {
     await page.emulateMedia({ reducedMotion: "reduce" });
