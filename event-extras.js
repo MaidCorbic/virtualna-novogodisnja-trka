@@ -1,5 +1,4 @@
 import { raceSupabase } from "./supabase-client.js";
-import { createCleanCertificateCanvas } from "./certificate-art-cleanup.js?v=20261215-02";
 
 const leaderboardSortButtons = [...document.querySelectorAll("[data-leaderboard-sort]")];
 let leaderboardSortBy = "km";
@@ -303,12 +302,11 @@ async function downloadParticipantDiploma(displayName, button) {
   button.classList.add("is-loading");
   try {
     const template = await getDiplomaTemplate();
-    const cleanTemplate = createCleanCertificateCanvas(template);
     const canvas = document.createElement("canvas");
     canvas.width = 1536; canvas.height = 1024;
     const context = canvas.getContext("2d");
     if (!context) throw new Error("PNG izvoz nije dostupan.");
-    context.drawImage(cleanTemplate, 0, 0, canvas.width, canvas.height);
+    context.drawImage(template, 0, 0, canvas.width, canvas.height);
 
     // Keep the participant-specific name on every downloaded public diploma.
     // The leaderboard only supplies the consent-safe public display name.
@@ -319,7 +317,7 @@ async function downloadParticipantDiploma(displayName, button) {
       .slice(0, 120);
     const words = name.split(/\s+/);
     let lines = [name], fontSize = 62;
-    const maxWidth = 860;
+    const maxWidth = 820;
     const setFont = () => { context.font = '700 ' + fontSize + 'px Georgia, "Times New Roman", serif'; };
     context.textAlign = "center"; context.textBaseline = "middle"; setFont();
     if (context.measureText(name).width > maxWidth && words.length > 1) {
@@ -337,6 +335,7 @@ async function downloadParticipantDiploma(displayName, button) {
       fontSize--;
     }
     if (lines.length > 2) lines = [lines.slice(0, -1).join(" "), lines[lines.length - 1]];
+    if (lines.length > 1) fontSize = Math.min(fontSize, 36);
     setFont();
     // Softly erase the pre-printed name without a hard white rectangle.
     const nameFade = context.createRadialGradient(768, 704, 80, 768, 704, 390);
@@ -344,11 +343,11 @@ async function downloadParticipantDiploma(displayName, button) {
     nameFade.addColorStop(0.72, "rgba(249,251,255,.98)");
     nameFade.addColorStop(1, "rgba(249,251,255,0)");
     context.fillStyle = nameFade;
-    context.fillRect(350, 635, 836, 138);
+    context.fillRect(350, 660, 836, 90);
     context.fillStyle = "#102b55";
     context.shadowColor = "rgba(255,255,255,.7)";
     context.shadowBlur = 2;
-    const lineHeight = Math.min(68, fontSize * 1.12);
+    const lineHeight = lines.length > 1 ? Math.min(42, fontSize * 1.1) : Math.min(68, fontSize * 1.12);
     const firstY = 704 - ((lines.length - 1) * lineHeight) / 2;
     lines.forEach((line, index) => context.fillText(line, 768, firstY + index * lineHeight, maxWidth));
     context.shadowBlur = 0;
