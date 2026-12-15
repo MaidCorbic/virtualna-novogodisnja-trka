@@ -72,7 +72,7 @@ try {
         label: getComputedStyle(label).color,
         unitRadius: getComputedStyle(unit).borderRadius,
         unitBackground: getComputedStyle(unit).backgroundImage,
-        unitBackdrop: getComputedStyle(unit).backdropFilter
+        unitBackdrop: [getComputedStyle(unit).backdropFilter, getComputedStyle(unit).webkitBackdropFilter].join(" | ")
       };
     }));
     const orthodoxStyles = await slides.nth(2).evaluate(node => {
@@ -97,7 +97,7 @@ try {
       assert.ok(holiday.unitBackground.includes("linear-gradient"),
         "Christmas timer tiles use a translucent gradient");
       assert.ok(holiday.unitBackdrop.includes("blur"),
-        "Christmas timer tiles have a subtle glass blur");
+        "Christmas timer tiles have a subtle glass blur: " + holiday.unitBackdrop);
     }
 
     const navigation = carousel.locator("[data-countdown-position]");
