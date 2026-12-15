@@ -86,7 +86,8 @@ try {
         label: getComputedStyle(unit.querySelector("span")).color,
         unitRadius: getComputedStyle(unit).borderRadius,
         unitBackground: getComputedStyle(unit).backgroundImage,
-        unitBackdrop: getComputedStyle(unit).backdropFilter
+        unitBackdrop: getComputedStyle(unit).backdropFilter,
+        unitBackdropDeclared: unit.style.backdropFilter || unit.style.getPropertyValue("-webkit-backdrop-filter")
       };
     });
     for (const holiday of [...holidayStyles, orthodoxStyles]) {
