@@ -2069,3 +2069,49 @@ html[data-theme="dark"] #dostava-aktivnosti #activity-form-wizard .activity-subm
 html[data-theme="dark"] #dostava-aktivnosti #activity-form-wizard .activity-submit-fields>.registration-field select{
   background:#122630!important
 }
+
+
+/* Simplified mobile flow: remove repeated headings and flatten nested surfaces. */
+@media (max-width:600px){
+  #dostava-aktivnosti .activity-wizard-panel[data-step="1"]>.activity-wizard-panel__heading{
+    display:none!important;
+  }
+  #dostava-aktivnosti .activity-wizard-panel[data-step="1"]{
+    padding:5px 0 12px!important;
+    border:0!important;border-radius:0!important;
+    background:transparent!important;box-shadow:none!important;
+  }
+  #dostava-aktivnosti #activity-email-auth{
+    padding:13px 14px!important;
+    border:1px solid #e0ece8!important;
+    box-shadow:none!important;
+  }
+  #dostava-aktivnosti #activity-email-auth .registration-field{
+    margin:2px 0 0!important;padding:0!important;
+    border:0!important;background:transparent!important;
+  }
+  #dostava-aktivnosti #activity-email-auth input{
+    min-height:48px!important;
+  }
+  #dostava-aktivnosti #activity-email-auth .activity-email-auth__button{
+    min-height:49px!important;box-shadow:none!important;
+  }
+  #dostava-aktivnosti #activity-legacy-access{
+    border:1px solid #e4eaea!important;
+    box-shadow:none!important;
+  }
+  #dostava-aktivnosti #activity-form-wizard .activity-wizard-panel[data-step="1"]>label.registration-field{
+    padding:11px 12px!important;margin-bottom:8px!important;
+    border-color:#e8eeee!important;box-shadow:none!important;
+  }
+  #dostava-aktivnosti #activity-form-wizard .activity-submit-fields>.registration-field{
+    padding:11px 12px!important;
+    border-color:#e8eeee!important;box-shadow:none!important;
+  }
+  #dostava-aktivnosti #activity-form-wizard .activity-wizard-panel[data-step="1"] .activity-quick-entry{
+    border:1px solid #dcebe5!important;box-shadow:none!important;
+  }
+  #dostava-aktivnosti .activity-wizard-nav{
+    box-shadow:0 5px 18px rgba(18,48,64,.10)!important;
+  }
+}
