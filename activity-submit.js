@@ -392,26 +392,6 @@ if (form) {
     updateEvidenceChecklist();
   });
 
-  const syncSubmissionMethod = () => {
-    const manual = methodSelect?.value === "manual";
-    const quick = methodSelect?.value === "quick";
-    if (proofInput) {
-      proofInput.required = !manual && !quick;
-      if (manual || quick) {
-        proofInput.value = "";
-        resetEvidenceReview();
-      }
-    }
-    if (proofField) proofField.hidden = manual || quick;
-    if (noteInput) {
-      noteInput.required = manual;
-      noteInput.minLength = manual ? 10 : 0;
-      if (quick) noteInput.value = "";
-    }
-    if (noteLabel) noteLabel.textContent = manual ? "NAPOMENA ZA ORGANIZATORA *" : "NAPOMENA (OPCIONALNO)";
-    if (manualNoteHelp) manualNoteHelp.hidden = !manual;
-  };
-
   // Live progress reflects actual completion of the three submission stages.
   const progressCount = document.querySelector("#activity-form-progress-count");
   const progressBar = document.querySelector("#activity-form-progress-bar");
@@ -444,6 +424,7 @@ if (form) {
     updateFormProgress();
   };
   methodSelect?.addEventListener("change", syncQuickEntry);
+  syncQuickEntry();
 
   const updateFormProgress = () => {
     if (form.dataset.wizardStep) {
