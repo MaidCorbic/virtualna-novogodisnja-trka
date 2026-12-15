@@ -168,8 +168,8 @@ try {
       assert.equal(await navigation.textContent(), "03 / 03", "Previous navigation loops to the last countdown");
     }
 
-    const medalCopyWeight = await page.locator(".medal-action-copy > p").evaluate(node => Number(getComputedStyle(node).fontWeight));
-    assert.ok(medalCopyWeight >= 700, "Medal status and personalized certificate sentence is bold");
+    const medalCopyWeight = await page.locator(".registration-cta-recognition").evaluate(node => Number(getComputedStyle(node).fontWeight));
+    assert.ok(medalCopyWeight >= 700, "Current registration recognition sentence is bold");
 
     if (!mobile) {
       const shortcutBackgrounds = await page.locator("#zona-za-ucesnike .participant-action").evaluateAll(nodes =>
