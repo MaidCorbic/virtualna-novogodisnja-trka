@@ -25,7 +25,16 @@ function mount() {
   launcher.type = "button";
   launcher.setAttribute("aria-label", "Otvori chat trkača");
   launcher.setAttribute("aria-expanded", "false");
-  launcher.append(make("span", "race-messenger-launcher-icon", "✉"), make("span", "race-messenger-launcher-label", "Chat trkača"));
+  const launcherIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  launcherIcon.setAttribute("viewBox", "0 0 24 24");
+  launcherIcon.setAttribute("aria-hidden", "true");
+  launcherIcon.classList.add("race-messenger-icon-svg");
+  const iconPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  iconPath.setAttribute("d", "M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z");
+  launcherIcon.append(iconPath);
+  const launcherIconWrap = make("span", "race-messenger-launcher-icon");
+  launcherIconWrap.append(launcherIcon);
+  launcher.append(launcherIconWrap, make("span", "race-messenger-launcher-label", "Chat trkača"));
   const panel = make("section", "race-messenger-panel");
   panel.hidden = true;
   panel.setAttribute("aria-label", "Zajednički chat trkača");
@@ -106,6 +115,12 @@ function mount() {
       const meta = make("div", "race-messenger-meta");
       meta.append(make("strong", "", item.sender_label || (item.sender_role === "organizer" ? "Organizator" : "Trkač")), make("time", "", fmt(item.created_at)));
       bubble.append(meta, make("p", "", item.body || ""));
+      if (item.is_mine) {
+        const receipt = make("span", "race-messenger-receipt", item.seen_at ? "✓✓" : "✓");
+        receipt.setAttribute("aria-label", item.seen_at ? "Viđeno" : "Poslano");
+        receipt.title = item.seen_at ? "Viđeno" : "Poslano";
+        bubble.append(receipt);
+      }
       row.append(bubble);
       if (!item.is_mine) {
         const report = make("button", "race-messenger-report", "Prijavi poruku"); report.type = "button";
@@ -188,7 +203,55 @@ function mount() {
   input.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); compose.requestSubmit(); }
   });
-  launcher.addEventListener("click", () => setOpen(panel.hidden));
+  let dragged = false;
+  let dragState = null;
+  const isMobile = () => window.matchMedia("(max-width: 640px)").matches;
+  try {
+    const saved = JSON.parse(localStorage.getItem("race-chat-launcher-position") || "null");
+    if (isMobile() && saved && Number.isFinite(saved.left) && Number.isFinite(saved.top)) {
+      shell.style.left = Math.max(8, Math.min(window.innerWidth - 76, saved.left)) + "px";
+      shell.style.top = Math.max(8, Math.min(window.innerHeight - 76, saved.top)) + "px";
+      shell.style.right = "auto"; shell.style.bottom = "auto";
+    }
+  } catch {}
+  launcher.addEventListener("pointerdown", (event) => {
+    if (!isMobile() || event.button !== 0) return;
+    dragged = false;
+    const rect = shell.getBoundingClientRect();
+    dragState = { id:event.pointerId, x:event.clientX, y:event.clientY, left:rect.left, top:rect.top };
+    launcher.setPointerCapture?.(event.pointerId);
+  });
+  launcher.addEventListener("pointermove", (event) => {
+    if (!dragState || dragState.id !== event.pointerId || !isMobile()) return;
+    const dx = event.clientX - dragState.x, dy = event.clientY - dragState.y;
+    if (!dragged && Math.hypot(dx, dy) < 7) return;
+    dragged = true;
+    const left = Math.max(8, Math.min(window.innerWidth - 76, dragState.left + dx));
+    const top = Math.max(8, Math.min(window.innerHeight - 76, dragState.top + dy));
+    shell.style.left = left + "px"; shell.style.top = top + "px";
+    shell.style.right = "auto"; shell.style.bottom = "auto";
+  });
+  const finishDrag = (event) => {
+    if (!dragState || dragState.id !== event.pointerId) return;
+    if (dragged) {
+      const rect = shell.getBoundingClientRect();
+      try { localStorage.setItem("race-chat-launcher-position", JSON.stringify({left:rect.left,top:rect.top})); } catch {}
+      setTimeout(() => { dragged = false; }, 80);
+    }
+    dragState = null;
+  };
+  launcher.addEventListener("pointerup", finishDrag);
+  launcher.addEventListener("pointercancel", finishDrag);
+  launcher.addEventListener("click", (event) => {
+    if (dragged) { event.preventDefault(); return; }
+    setOpen(panel.hidden);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !panel.hidden) {
+      setOpen(false);
+      launcher.focus();
+    }
+  });
   close.addEventListener("click", () => setOpen(false));
   logout.addEventListener("click", async () => {
     await revoke();
