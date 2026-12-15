@@ -1995,3 +1995,23 @@ input[type="checkbox"] {
     font-size:11px !important;
   }
 }
+
+
+/* Final phone leaderboard reset: do not shrink five columns into unreadable text
+   and do not impose a fixed-width swipe table. The winter stylesheet owns the card layout. */
+@media (max-width: 760px) {
+  html body #poredak .leaderboard-table-wrap {
+    overflow: visible !important;
+    padding-bottom: 0 !important;
+  }
+  html body #poredak .leaderboard-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: auto !important;
+  }
+  html body #poredak .leaderboard-table th,
+  html body #poredak .leaderboard-table td {
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+  }
+}
