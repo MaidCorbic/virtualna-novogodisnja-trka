@@ -2142,16 +2142,40 @@ n>
     const mobile = width <= 760;
     const compactDesktop = width >= 951 && width <= 1279;
     const nav = document.querySelector("#glavna-navigacija");
+    const menuToggle = document.querySelector(".menu-toggle");
+    const menuOpen = mobile && menuToggle?.getAttribute("aria-expanded") === "true";
     const support = nav?.querySelector(".nav-group-support");
+    const adminCta = nav?.querySelector(".nav-admin");
     if (support) {
       if (compactDesktop) support.style.setProperty("display", "none", "important");
       else support.style.removeProperty("display");
+    }
+    if (adminCta) {
+      if (!mobile) adminCta.style.setProperty("display", "none", "important");
+      else adminCta.style.removeProperty("display");
+    }
+    if (nav) {
+      if (menuOpen) {
+        nav.style.setProperty("display", "grid", "important");
+        nav.style.setProperty("position", "fixed", "important");
+        nav.style.setProperty("top", "calc(68px + env(safe-area-inset-top, 0px))", "important");
+        nav.style.setProperty("left", "16px", "important");
+        nav.style.setProperty("right", "auto", "important");
+        nav.style.setProperty("width", "calc(100vw - 32px)", "important");
+        nav.style.setProperty("max-width", "none", "important");
+        nav.style.setProperty("box-sizing", "border-box", "important");
+        nav.style.setProperty("z-index", "1200", "important");
+      } else {
+        ["display","position","top","left","right","width","max-width","box-sizing","z-index"].forEach(property => nav.style.removeProperty(property));
+      }
     }
     document.querySelectorAll("#glavna-navigacija .nav-tools .nav-tool-icon[aria-hidden=\"true\"]").forEach((icon) => {
       if (mobile) icon.style.setProperty("display", "none", "important");
       else icon.style.removeProperty("display");
     });
   };
+  const menuToggle = document.querySelector(".menu-toggle");
+  if (menuToggle) new MutationObserver(syncResponsiveNavigation).observe(menuToggle, { attributes: true, attributeFilter: ["aria-expanded"] });
   syncResponsiveNavigation();
   window.addEventListener("resize", syncResponsiveNavigation, { passive: true });
 })();
