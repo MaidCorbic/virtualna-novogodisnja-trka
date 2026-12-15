@@ -519,8 +519,8 @@ function renderLeaderboard(rows) {
         if (isFinisher) {
           const finishBadge = document.createElement("span");
           finishBadge.className = "leaderboard-finisher-badge";
-          finishBadge.textContent = "FIN";
-          finishBadge.setAttribute("aria-label", "Cilj od najmanje 4 odobrena kilometra je ostvaren");
+          finishBadge.textContent = "FINISHER";
+          finishBadge.setAttribute("aria-label", "FINISHER – cilj od najmanje 4 odobrena kilometra je ostvaren");
           participantNameWrap.append(finishBadge);
         }
         if (Number.isInteger(Number(entry.bib_number)) && Number(entry.bib_number) > 0) {
@@ -547,7 +547,7 @@ function renderLeaderboard(rows) {
       } else {
         cell.textContent = value;
       }
-      if (cellIndex === 1 && isNew) {
+      if (cellIndex === 1 && isNew && !isFinisher) {
         const marker = document.createElement("span");
         marker.className = "leaderboard-new-badge";
         marker.textContent = labels.newParticipant;
