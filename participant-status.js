@@ -1,6 +1,6 @@
 // Private participant dashboard. The access token is sent only to the authenticated status RPC.
 import { raceSupabase } from "./supabase-client.js";
-import { mountRaceChat } from "./race-chat.js?v=20261215-02";
+import { mountRaceChat } from "./race-chat.js?v=20261215-03";
 
 const t = (value) => window.raceTranslate ? window.raceTranslate(value) : value;
 const form = document.querySelector("#participant-status-form");
