@@ -152,7 +152,7 @@ Deno.serve(async (req: Request) => {
 
     async function listMessages(participantId: string | null, adminMode: boolean) {
       let query = db.from("race_chat_messages")
-        .select("id,room_key,sender_role,participant_id,sender_label,body,pinned_at,hidden_at,created_at")
+        .select("id,room_key,sender_role,participant_id,sender_label,body,pinned_at,hidden_at,created_at,seen_at")
         .eq("room_key", "main").order("created_at", { ascending: false }).limit(adminMode ? 150 : 100);
       if (!adminMode) query = query.is("hidden_at", null);
       const { data, error } = await query;
@@ -164,6 +164,7 @@ Deno.serve(async (req: Request) => {
         body: row.body,
         pinned_at: row.pinned_at,
         created_at: row.created_at,
+        seen_at: row.seen_at,
         ...(adminMode ? { hidden_at: row.hidden_at, participant_id: row.participant_id } : {}),
         is_mine: participantId ? row.participant_id === participantId : false
       }));
@@ -202,6 +203,12 @@ Deno.serve(async (req: Request) => {
       if (body?.session_token) {
         const session = await getParticipantSession(body.session_token);
         if (session.error) return session.error;
+        const seenAt = new Date().toISOString();
+        const { error: seenError } = await db.from("race_chat_messages")
+          .update({ seen_at: seenAt })
+          .eq("room_key", "main").is("seen_at", null).is("hidden_at", null)
+          .or("participant_id.is.null,participant_id.neq." + session.participant.id);
+        if (seenError) throw seenError;
         return json(200, { success: true, messages: await listMessages(session.participant.id, false) });
       }
       const admin = await getAdmin();
