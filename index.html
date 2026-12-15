@@ -1535,6 +1535,24 @@
             <div><span class="section-kicker">JAVNI POREDAK</span><h3 id="leaderboard-title">Poredak učesnika</h3><p data-leaderboard-description>Prati svoj plasman i takmiči se s učesnicima iz cijelog svijeta. Rang-lista prikazuje odobrene učesnike i njihove potvrđene rezultate. Svaki odobreni kilometar i aktivnost ulaze u poredak nakon provjere organizatora. Poredak se ažurira kako novi rezultati budu odobravani.</p></div>
             <div class="leaderboard-controls"><span class="leaderboard-sort-label" data-leaderboard-sort-label>Rangiraj prema</span><div class="leaderboard-sort-switch" role="group" aria-label="Način rangiranja"><button type="button" class="leaderboard-sort-option is-active" data-leaderboard-sort="km" aria-pressed="true">Kilometrima</button><button type="button" class="leaderboard-sort-option" data-leaderboard-sort="activities" aria-pressed="false">Broju aktivnosti</button></div><span class="leaderboard-state" data-leaderboard-state>Privremeni poredak</span></div>
           </div>
+            <nav class="leaderboard-quick-actions" aria-label="Brze opcije javnog poretka">
+              <a class="leaderboard-quick-action leaderboard-quick-action--tickets" href="#ulaznice" aria-label="Ulaznice">
+                <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                  <path d="M8 13.5A4.5 4.5 0 0 0 12.5 18v12A4.5 4.5 0 0 0 8 34.5V38h32v-3.5a4.5 4.5 0 0 1 0-9v-11a4.5 4.5 0 0 1 0-9V6H8v7.5Z" fill="currentColor" opacity=".16"/>
+                  <path d="M8 13.5A4.5 4.5 0 0 0 12.5 18v12A4.5 4.5 0 0 0 8 34.5V38h32v-3.5a4.5 4.5 0 0 1 0-9v-11a4.5 4.5 0 0 1 0-9V6H8v7.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M19 10v4m0 5v4m0 5v4m0 3v3M25 16h9m-9 7h9m-9 7h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg><span>Ulaznice</span>
+              </a>
+              <a class="leaderboard-quick-action leaderboard-quick-action--certificate" href="./medal.html" aria-label="Diploma i certifikat">
+                <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                  <defs><linearGradient id="leaderboard-medal-gold" x1="8" y1="5" x2="39" y2="44"><stop stop-color="#fff0b2"/><stop offset=".5" stop-color="#e5b443"/><stop offset="1" stop-color="#a66b13"/></linearGradient></defs>
+                  <path d="m16 29-4 15 11-5 6 6 1-16" fill="url(#leaderboard-medal-gold)" stroke="#a66b13" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="m24 3 5 4 6 0 2 6 5 4-2 6 2 6-6 4-3 6-7-1-6 3-4-6-6-2 0-7-4-5 4-6 1-6 7-1Z" fill="url(#leaderboard-medal-gold)" stroke="#a66b13" stroke-width="1.5" stroke-linejoin="round"/>
+                  <circle cx="24" cy="21" r="11" fill="none" stroke="#fff4ce" stroke-width="1.8"/><circle cx="24" cy="21" r="8.5" fill="none" stroke="#fff4ce" stroke-width=".8"/>
+                  <path d="m24 13 2.3 5.1 5.7.7-4.2 3.9 1.2 5.6-5-2.8-5 2.8 1.2-5.6-4.2-3.9 5.7-.7L24 13Z" fill="#fff8df"/>
+                </svg><span>Diploma</span>
+              </a>
+            </nav>
 <p class="leaderboard-status" data-leaderboard-status role="status" aria-live="polite">Učitavanje poretka…</p>
           <div class="leaderboard-search" role="search" aria-label="Pretraga javnog poretka">
             <label for="leaderboard-search-input">PRONAĐI UČESNIKA</label>
