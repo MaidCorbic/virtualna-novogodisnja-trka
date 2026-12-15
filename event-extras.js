@@ -270,6 +270,84 @@ async function downloadParticipantBib(bibValue, displayName, button) {
   }
 }
 
+
+const DIPLOMA_TEMPLATE_URL = new URL("./assets/diploma.png?v=20261215-02", import.meta.url).href;
+let diplomaTemplatePromise;
+function getDiplomaTemplate() {
+  if (!diplomaTemplatePromise) {
+    diplomaTemplatePromise = new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = () => reject(new Error("Predložak diplome nije dostupan."));
+      image.src = DIPLOMA_TEMPLATE_URL;
+    }).catch(error => { diplomaTemplatePromise = null; throw error; });
+  }
+  return diplomaTemplatePromise;
+}
+function createDiplomaButton(entry) {
+  const eligible = Number(entry.total_km) >= 4;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "leaderboard-diploma-icon " + (eligible ? "is-available" : "is-locked");
+  button.disabled = !eligible;
+  button.title = eligible ? "Preuzmi diplomu · cilj od 4 km ostvaren" : "Diploma dostupna nakon 4 odobrena km";
+  button.setAttribute("aria-label", button.title);
+  button.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 3.5h12l5 5V21H8z" fill="#fff9e9" stroke="#9b7029" stroke-width="1.7" stroke-linejoin="round"/><path d="M20 3.8v5h5M11.5 13h9M11.5 16.5h7" fill="none" stroke="#9b7029" stroke-width="1.5" stroke-linecap="round"/><circle cx="21.5" cy="23" r="5.1" fill="#e7c477" stroke="#9b7029" stroke-width="1.4"/><path d="m19 27-1 3.3 3.5-1.4 3.5 1.4-1-3.3" fill="#d9ad58" stroke="#9b7029" stroke-width="1" stroke-linejoin="round"/><path d="m21.5 20.2.8 1.7 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3z" fill="#fff8e5"/></svg>';
+  if (eligible) button.addEventListener("click", () => downloadParticipantDiploma(entry.display_name || "Učesnik", button));
+  return button;
+}
+async function downloadParticipantDiploma(displayName, button) {
+  if (button.disabled) return;
+  button.disabled = true;
+  button.classList.add("is-loading");
+  try {
+    const template = await getDiplomaTemplate();
+    const canvas = document.createElement("canvas");
+    canvas.width = 1536; canvas.height = 1024;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("PNG izvoz nije dostupan.");
+    context.drawImage(template, 0, 0, canvas.width, canvas.height);
+    const name = String(displayName || "Učesnik").split(" ").filter(Boolean).join(" ").trim().slice(0, 120);
+    const words = name.split(" ");
+    let lines = [name], fontSize = 62;
+    const maxWidth = 860;
+    const setFont = () => { context.font = '700 ' + fontSize + 'px Georgia, "Times New Roman", serif'; };
+    context.textAlign = "center"; context.textBaseline = "middle"; setFont();
+    if (context.measureText(name).width > maxWidth && words.length > 1) {
+      lines = []; let line = "";
+      for (const word of words) {
+        const candidate = line ? line + " " + word : word;
+        if (line && context.measureText(candidate).width > maxWidth) { lines.push(line); line = word; }
+        else line = candidate;
+      }
+      if (line) lines.push(line);
+    }
+    while (fontSize > 24) {
+      setFont();
+      if (Math.max(...lines.map(line => context.measureText(line).width)) <= maxWidth) break;
+      fontSize--;
+    }
+    if (lines.length > 2) lines = [lines.slice(0, -1).join(" "), lines[lines.length - 1]];
+    setFont();
+    context.fillStyle = "rgba(255,255,255,.94)"; context.fillRect(338, 650, 860, 116);
+    context.fillStyle = "#102b55";
+    const lineHeight = Math.min(68, fontSize * 1.12);
+    const firstY = 708 - ((lines.length - 1) * lineHeight) / 2;
+    lines.forEach((line, index) => context.fillText(line, 768, firstY + index * lineHeight, maxWidth));
+    const blob = await new Promise((resolve, reject) => canvas.toBlob(result => result ? resolve(result) : reject(new Error("Diplomu nije moguće izvesti.")), "image/png"));
+    const url = URL.createObjectURL(blob), link = document.createElement("a");
+    link.href = url;
+    link.download = "diploma-" + name.toLowerCase().split(" ").join("-") + ".png";
+    document.body.append(link); link.click(); link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+  } catch (error) {
+    console.warn("Diploma download failed.", error);
+    button.title = error && error.message ? error.message : "Preuzimanje diplome nije uspjelo.";
+  } finally {
+    button.disabled = false; button.classList.remove("is-loading");
+  }
+}
+
 function createBibDownloadButton(entry) {
   const labels = localeCopy();
   const bib = String(Number(entry.bib_number)).padStart(3, "0");
@@ -422,6 +500,7 @@ function renderLeaderboard(rows) {
         if (Number.isInteger(Number(entry.bib_number)) && Number(entry.bib_number) > 0) {
           participantNameWrap.append(createBibDownloadButton(entry));
         }
+        participantNameWrap.append(createDiplomaButton(entry));
         cell.append(participantNameWrap);
       } else if (cellIndex === 0) {
         const rankNumber = document.createElement("span");
