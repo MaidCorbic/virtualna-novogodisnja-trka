@@ -215,3 +215,315 @@ html body #glavni-sadrzaj #provjera-statusa .participant-token-control>input{
     height:49px!important;min-height:49px!important;max-height:49px!important;
   }
 }
+
+
+/* Requested final refinements — mobile menu, sports timeline and panel controls. */
+
+/* The label "Neki od načina učešća" stays white on the dark activities panel. */
+html body #glavni-sadrzaj #aktivnosti .activity-heading-premium .section-kicker{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+
+/* Sports-style timeline: clear hierarchy, large numeric dates and no decorative emoji. */
+html body #glavni-sadrzaj .hero-timeline{
+  max-width:460px!important;
+  padding:clamp(22px,2.4vw,29px)!important;
+  border:1px solid rgba(104,169,190,.38)!important;
+  border-radius:25px!important;
+  background:linear-gradient(135deg,rgba(26,70,93,.98),rgba(9,32,54,.98) 62%,rgba(12,43,59,.98))!important;
+  box-shadow:0 24px 54px rgba(3,19,34,.28),inset 0 1px rgba(255,255,255,.12)!important;
+  animation:none!important;
+}
+html body #glavni-sadrzaj .hero-timeline::before{
+  opacity:.1!important;
+  background-image:
+    linear-gradient(135deg,transparent 0 49.7%,rgba(255,255,255,.16) 50%,transparent 50.3%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 28px)!important;
+  background-size:100% 100%,100% 28px!important;
+}
+html body #glavni-sadrzaj .hero-timeline-heading{
+  display:flex!important;
+  align-items:flex-end!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  margin-bottom:20px!important;
+  padding-bottom:15px!important;
+  border-bottom:1px solid rgba(194,221,231,.18)!important;
+}
+html body #glavni-sadrzaj .hero-timeline-kicker{
+  color:#8ed2dc!important;
+  font-size:9px!important;
+  letter-spacing:.18em!important;
+}
+html body #glavni-sadrzaj .hero-timeline-heading h2{
+  max-width:260px!important;
+  color:#fff!important;
+  font-size:clamp(22px,2.35vw,28px)!important;
+  font-weight:850!important;
+  line-height:1.1!important;
+  letter-spacing:-.035em!important;
+}
+html body #glavni-sadrzaj .hero-timeline-list{
+  display:grid!important;
+  gap:9px!important;
+  padding:0!important;
+}
+html body #glavni-sadrzaj .hero-timeline-list::before{
+  left:46px!important;
+  top:13px!important;
+  bottom:13px!important;
+  background:linear-gradient(180deg,rgba(111,208,217,.72),rgba(111,208,217,.15))!important;
+}
+html body #glavni-sadrzaj .hero-timeline-list li{
+  display:grid!important;
+  grid-template-columns:78px minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:16px!important;
+  min-height:68px!important;
+  padding:8px 10px!important;
+  border:1px solid rgba(171,210,224,.13)!important;
+  border-radius:15px!important;
+  background:linear-gradient(110deg,rgba(255,255,255,.075),rgba(255,255,255,.025))!important;
+}
+html body #glavni-sadrzaj .hero-timeline-list li::before{
+  left:41px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  width:10px!important;
+  height:10px!important;
+  border:2px solid #8dd8dc!important;
+  background:#153f57!important;
+  box-shadow:0 0 0 4px rgba(112,208,216,.12)!important;
+}
+html body #glavni-sadrzaj .hero-timeline-date{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex-direction:column!important;
+  gap:1px!important;
+  width:100%!important;
+  min-height:54px!important;
+  padding:5px 2px!important;
+  border:1px solid rgba(128,199,208,.27)!important;
+  border-radius:12px!important;
+  background:linear-gradient(155deg,rgba(74,153,169,.25),rgba(20,67,89,.38))!important;
+  color:#fff!important;
+  white-space:normal!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj .hero-timeline-day{
+  display:block!important;
+  color:#fff!important;
+  font:850 26px/1 Sora,Inter,sans-serif!important;
+  letter-spacing:-.045em!important;
+  font-variant-numeric:tabular-nums!important;
+}
+html body #glavni-sadrzaj .hero-timeline-date-meta{
+  display:block!important;
+  color:#9ed3dc!important;
+  font:800 9px/1.25 Inter,system-ui,sans-serif!important;
+  letter-spacing:.06em!important;
+  font-variant-numeric:tabular-nums!important;
+}
+html body #glavni-sadrzaj .hero-timeline-list p{
+  margin:0!important;
+  color:#e0ebf2!important;
+  font-size:12px!important;
+  font-weight:650!important;
+  line-height:1.5!important;
+  text-align:left!important;
+}
+@media(max-width:760px){
+  html body #glavni-sadrzaj .hero-timeline{
+    width:calc(100% - 24px)!important;
+    max-width:500px!important;
+    margin:19px auto 0!important;
+    padding:18px 15px!important;
+    border-radius:21px!important;
+  }
+  html body #glavni-sadrzaj .hero-timeline-heading{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    flex-direction:column!important;
+    gap:5px!important;
+    margin-bottom:14px!important;
+    padding-bottom:13px!important;
+    text-align:center!important;
+  }
+  html body #glavni-sadrzaj .hero-timeline-heading h2{
+    max-width:100%!important;
+    font-size:23px!important;
+    text-align:center!important;
+  }
+  html body #glavni-sadrzaj .hero-timeline-list{gap:8px!important}
+  html body #glavni-sadrzaj .hero-timeline-list::before{
+    left:42px!important;
+    top:12px!important;
+    bottom:12px!important;
+  }
+  html body #glavni-sadrzaj .hero-timeline-list li{
+    grid-template-columns:72px minmax(0,1fr)!important;
+    gap:13px!important;
+    min-height:66px!important;
+    padding:7px!important;
+    text-align:left!important;
+  }
+  html body #glavni-sadrzaj .hero-timeline-list li::before{
+    left:37px!important;
+    top:50%!important;
+    transform:translateY(-50%)!important;
+  }
+  html body #glavni-sadrzaj .hero-timeline-date{min-height:52px!important}
+  html body #glavni-sadrzaj .hero-timeline-day{font-size:25px!important}
+  html body #glavni-sadrzaj .hero-timeline-list p{
+    width:auto!important;
+    font-size:11px!important;
+    text-align:left!important;
+  }
+}
+@media(max-width:360px){
+  html body #glavni-sadrzaj .hero-timeline-list li{
+    grid-template-columns:66px minmax(0,1fr)!important;
+    gap:10px!important;
+  }
+  html body #glavni-sadrzaj .hero-timeline-list::before{left:39px!important}
+  html body #glavni-sadrzaj .hero-timeline-list li::before{left:34px!important}
+}
+
+/* Registration panel lower on desktop, with only a small shift on phones. */
+@media(min-width:761px){
+  html body #glavni-sadrzaj #registracijski-obrazac.registration-card{
+    margin-top:clamp(34px,3.5vw,50px)!important;
+  }
+}
+@media(max-width:760px){
+  html body #glavni-sadrzaj #registracijski-obrazac.registration-card{
+    margin-top:23px!important;
+  }
+}
+
+/* Shared, visible controls for collapsible sections and inner panels. */
+html body #glavni-sadrzaj .section-collapse-enabled,
+html body #glavni-sadrzaj .panel-collapse-enabled{
+  position:relative!important;
+}
+html body #glavni-sadrzaj .section-collapse-toggle,
+html body #glavni-sadrzaj .panel-collapse-toggle{
+  position:absolute!important;
+  z-index:30!important;
+  top:12px!important;
+  right:14px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:68px!important;
+  min-height:29px!important;
+  margin:0!important;
+  padding:6px 10px!important;
+  border:1px solid rgba(155,187,203,.42)!important;
+  border-radius:999px!important;
+  background:rgba(12,40,59,.88)!important;
+  color:#fff!important;
+  font:850 9px/1 Inter,system-ui,sans-serif!important;
+  letter-spacing:.1em!important;
+  text-decoration:none!important;
+  box-shadow:0 4px 12px rgba(4,20,35,.16)!important;
+  cursor:pointer!important;
+  backdrop-filter:blur(8px)!important;
+  -webkit-backdrop-filter:blur(8px)!important;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease!important;
+}
+html body #glavni-sadrzaj .section-collapse-toggle:hover,
+html body #glavni-sadrzaj .panel-collapse-toggle:hover{
+  transform:translateY(-1px)!important;
+  border-color:rgba(150,218,224,.8)!important;
+  background:#174e65!important;
+}
+html body #glavni-sadrzaj .section-collapse-toggle:focus-visible,
+html body #glavni-sadrzaj .panel-collapse-toggle:focus-visible{
+  outline:3px solid rgba(222,192,133,.9)!important;
+  outline-offset:3px!important;
+}
+html body #glavni-sadrzaj .participant-panel.panel-collapse-enabled{
+  padding-top:clamp(27px,3vw,36px)!important;
+}
+html body #glavni-sadrzaj .participant-panel.panel-is-collapsed{
+  min-height:76px!important;
+  padding-bottom:18px!important;
+}
+html body #glavni-sadrzaj .participant-panel.panel-is-collapsed > :not(.panel-collapse-toggle):not(.registration-card-heading){
+  display:none!important;
+}
+html body #glavni-sadrzaj .participant-panel.panel-is-collapsed > .registration-card-heading{
+  margin:0!important;
+  padding:0 94px 0 0!important;
+  border:0!important;
+}
+html body #glavni-sadrzaj .participant-panel.panel-is-collapsed > .registration-card-heading > p{
+  display:none!important;
+}
+html body #glavni-sadrzaj .tuzla-anthem-card.panel-is-collapsed > :not(.panel-collapse-toggle):not(.tuzla-anthem__heading){
+  display:none!important;
+}
+html body #glavni-sadrzaj .tuzla-anthem-card.panel-is-collapsed > .tuzla-anthem__heading{
+  padding-right:94px!important;
+}
+@media(max-width:760px){
+  html body #glavni-sadrzaj .section-collapse-toggle,
+  html body #glavni-sadrzaj .panel-collapse-toggle{
+    top:9px!important;
+    right:9px!important;
+    min-width:62px!important;
+    min-height:28px!important;
+    padding:5px 8px!important;
+    font-size:8px!important;
+  }
+  html body #glavni-sadrzaj .participant-panel.panel-collapse-enabled{
+    padding-top:29px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html body #glavni-sadrzaj .section-collapse-toggle,
+  html body #glavni-sadrzaj .panel-collapse-toggle{transition:none!important}
+}
+
+/* Dark-theme choice appears inside the hamburger menu, not in a separate toolbar. */
+@media(min-width:1280px){
+  #glavna-navigacija .nav-tools #theme-toggle{display:none!important}
+}
+@media(max-width:1279px){
+  #glavna-navigacija .nav-tools #theme-toggle{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:9px!important;
+    min-width:0!important;
+    width:100%!important;
+    min-height:42px!important;
+    padding:8px 12px!important;
+    border-radius:12px!important;
+    color:#153b53!important;
+  }
+  #glavna-navigacija .nav-tools #theme-toggle .theme-label{display:inline!important}
+  #glavna-navigacija .nav-tools #theme-toggle .theme-icon{
+    display:grid!important;
+    place-items:center!important;
+    flex:0 0 21px!important;
+    width:21px!important;
+    height:21px!important;
+    font-size:16px!important;
+  }
+  #glavna-navigacija .nav-tools #theme-toggle .theme-icon svg{
+    display:block!important;
+    width:18px!important;
+    height:18px!important;
+    fill:none!important;
+    stroke:currentColor!important;
+    stroke-width:1.8!important;
+    stroke-linecap:round!important;
+    stroke-linejoin:round!important;
+  }
+  html[data-theme="dark"] #glavna-navigacija .nav-tools #theme-toggle{color:#f0d8a4!important}
+}
