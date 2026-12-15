@@ -21,7 +21,12 @@ function setAdminTheme(theme) {
       adminThemeButton.style.setProperty("border-color", "#455a70", "important");
       adminThemeButton.style.setProperty("color", "#eaf2f8", "important");
     } else {
-      ["background", "background-color", "background-image", "border-color", "color", "transition"].forEach(property => adminThemeButton.style.removeProperty(property));
+      adminThemeButton.style.setProperty("background", "#f8fafc", "important");
+      adminThemeButton.style.setProperty("background-color", "#f8fafc", "important");
+      adminThemeButton.style.setProperty("background-image", "none", "important");
+      adminThemeButton.style.setProperty("transition", "none", "important");
+      adminThemeButton.style.setProperty("border-color", "#cbd5e1", "important");
+      adminThemeButton.style.setProperty("color", "#34495e", "important");
     }
   }
   try { localStorage.setItem("race-admin-theme", dark ? "dark" : "light"); } catch {}
