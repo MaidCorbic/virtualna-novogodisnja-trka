@@ -717,7 +717,7 @@
 }
 
 /* Medium desktop/tablet landscape: preserve comfortable labels without crowding. */
-@media (hover: hover) and (pointer: fine) and (min-width: 951px) and (max-width: 1279px) {
+@media (min-width: 951px) and (max-width: 1279px) {
   .site-header .header-inner { min-height:72px !important; }
   .site-header #glavna-navigacija {
     grid-template-columns:repeat(2,minmax(0,1fr)) !important;
@@ -2038,4 +2038,13 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
   .site-header #glavna-navigacija .nav-group-settings > .nav-tools > button { flex-basis: 28px !important; width: 28px !important; min-width: 28px !important; }
   .site-header #glavna-navigacija .nav-group-settings > .nav-tools > .language-picker,
   .site-header #glavna-navigacija .nav-group-settings > .nav-tools .language-picker select { flex-basis: 44px !important; width: 44px !important; min-width: 44px !important; }
+}
+
+
+/* Show the same decorative controls again on desktop; hidden attribute is mobile-only. */
+@media (min-width: 761px) {
+  html body #glavna-navigacija .nav-tools .nav-tool-icon[hidden] {
+    display: inline-flex !important;
+    visibility: visible !important;
+  }
 }
