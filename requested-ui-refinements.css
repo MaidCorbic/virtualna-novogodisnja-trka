@@ -507,7 +507,7 @@ html[data-theme="dark"] #provjera-statusa .participant-token-control > .particip
 
 
 /* Maintain WCAG contrast for the active dark-theme control after all visual overrides. */
-html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active {
+html[data-theme="dark"] #glavna-navigacija .nav-tools #theme-toggle.is-active {
   color: #17314b !important;
   -webkit-text-fill-color: #17314b !important;
 }
