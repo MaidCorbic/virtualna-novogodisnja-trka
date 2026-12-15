@@ -58,7 +58,7 @@
   <link rel="preload" as="style" href="./accessibility.css?v=20261207-03" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./accessibility.css?v=20261207-03"></noscript>
   
-  <link rel="stylesheet" href="./desktop-layout.css?v=20261215-04">
+  <link rel="stylesheet" href="./desktop-layout.css?v=20261215-05">
   <link rel="stylesheet" href="./homepage-enhancements.css?v=20261204-23">
   <link rel="stylesheet" href="./site-polish.css?v=20261211-03">
   <link rel="preload" as="style" href="./awards-podiums.css?v=20261204-16" onload="this.onload=null;this.rel='stylesheet'">
@@ -726,23 +726,7 @@
                   </div>
       
       
-                  <div class="activity-proof-points" aria-label="Tri koraka pripreme dokaza">
-  <article class="activity-proof-point">
-    <span class="activity-proof-point-number">01</span>
-    <h4>Odaberi aktivnost</h4>
-    <p>Izaberi prihvaćenu sportsku aktivnost i završi je u skladu s pravilima trke.</p>
-  </article>
-  <article class="activity-proof-point">
-    <span class="activity-proof-point-number">02</span>
-    <h4>Sačuvaj podatke</h4>
-    <p>Provjeri da snimak prikazuje datum, vrstu aktivnosti i ukupnu pređenu udaljenost.</p>
-  </article>
-  <article class="activity-proof-point">
-    <span class="activity-proof-point-number">03</span>
-    <h4>Pošalji na pregled</h4>
-    <p>Unesi udaljenost i priloži dokaz. Organizator pregleda prijavu i ažurira tvoj napredak.</p>
-  </article>
-</div>
+                  
 
 <details class="activity-proof-examples" open>
                     <summary class="activity-proof-examples-summary">Pogledaj primjere ispravnog i nepotpunog dokaza</summary>
@@ -856,6 +840,24 @@
             <h2>Prijavi aktivnost</h2>
             <p class="activity-submit-intro-line">Nakon odobrene registracije unesi datum, vrstu i udaljenost aktivnosti, pa priloži dokaz ili odaberi ručni unos. Validni kilometri ulaze u rezultat nakon serverske provjere.</p>
           </div>
+
+          <div class="activity-proof-points" aria-label="Tri koraka pripreme dokaza">
+  <article class="activity-proof-point">
+    <span class="activity-proof-point-number">01</span>
+    <h4>Odaberi aktivnost</h4>
+    <p>Izaberi prihvaćenu sportsku aktivnost i završi je u skladu s pravilima trke.</p>
+  </article>
+  <article class="activity-proof-point">
+    <span class="activity-proof-point-number">02</span>
+    <h4>Sačuvaj podatke</h4>
+    <p>Provjeri da snimak prikazuje datum, vrstu aktivnosti i ukupnu pređenu udaljenost.</p>
+  </article>
+  <article class="activity-proof-point">
+    <span class="activity-proof-point-number">03</span>
+    <h4>Pošalji na pregled</h4>
+    <p>Unesi udaljenost i priloži dokaz. Organizator pregleda prijavu i ažurira tvoj napredak.</p>
+  </article>
+</div>
 
           <form id="activity-submit-form" class="activity-submit-form" novalidate>
 
@@ -2131,5 +2133,18 @@ n>
 
 <script type="module" src="./race-chat-widget.js?v=20261215-20"></script>
 <script type="module" src="./race-chat-community.js?v=20261215-20"></script>
+<script>
+(() => {
+  const syncDecorativeNavigationIcons = () => {
+    const mobile = window.matchMedia("(max-width: 760px)").matches;
+    document.querySelectorAll("#glavna-navigacija .nav-tools .nav-tool-icon[aria-hidden=\"true\"]").forEach((icon) => {
+      if (mobile) icon.style.setProperty("display", "none", "important");
+      else icon.style.removeProperty("display");
+    });
+  };
+  syncDecorativeNavigationIcons();
+  window.addEventListener("resize", syncDecorativeNavigationIcons, { passive: true });
+})();
+</script>
 </body>
 </html>
