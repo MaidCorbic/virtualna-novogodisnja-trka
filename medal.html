@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0b1930">
   <title>Provjera i preuzimanje digitalne diplome | Virtualna novogodišnja trka Tuzla</title>
   <link rel="icon" href="./assets/favicon.svg?v=20261203-07" type="image/svg+xml" sizes="any">
-  <link rel="stylesheet" href="./medal.css?v=20261212-01">
+  <link rel="stylesheet" href="./medal.css?v=20261215-01">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("race-theme")==="dark"?"dark":"light"}catch{document.documentElement.dataset.theme="light"}</script>
 </head>
 <body>
@@ -16,7 +16,7 @@
     <section class="intro">
       <span class="eyebrow">PRIZNANJE ZA TVOJ POKRET</span>
       <h1>Provjeri i preuzmi svoju <em>digitalnu diplomu.</em></h1>
-      <p>Unesi kod učesnika i privatni pristupni token koji si dobio/la nakon registracije. Diploma je dostupna tek kada su aktivnosti odobrene, ostvaren minimum od 4 km i administrator potvrdio završetak cilja.</p>
+      <p>Unesi kod učesnika i privatni pristupni token koji si dobio/la nakon registracije. Diploma postaje dostupna čim imaš najmanje 4 odobrena kilometra. Unesi svoj kod i privatni token; ime i prezime će se automatski ispisati na praznom predlošku diplome.</p>
     </section>
     <form id="medal-form" class="verify-form">
       <div class="verify-form-heading">
@@ -56,7 +56,7 @@
         
       </div>
       <p class="medal-verification-shortcut" id="medal-verification-shortcut" hidden>Javna provjera autentičnosti: <a id="medal-verification-link" href="#" target="_blank" rel="noopener noreferrer">Otvori provjeru priznanja ↗</a></p>
-      <div class="medal-actions"><button type="button" id="download-medal">Preuzmi diplomu (SVG)</button><button type="button" id="download-finisher-card" class="secondary">Preuzmi finisher karticu (SVG)</button><button type="button" id="share-medal" class="secondary">Podijeli karticu</button></div>
+      <div class="medal-actions"><button type="button" id="download-medal">Preuzmi diplomu (PNG)</button><button type="button" id="download-finisher-card" class="secondary">Preuzmi finisher karticu (SVG)</button><button type="button" id="share-medal" class="secondary">Podijeli karticu</button></div>
       <p class="privacy-note">QR kod vodi na javnu provjeru autentičnosti. Pristupni token se ne prikazuje niti dodaje u link. Ako povučeš odobrenje priznanja, javna provjera više neće potvrđivati karticu.</p>
     </section>
   </main>
@@ -83,6 +83,6 @@
     })();
   </script>
   <script src="./assets/qrcode.min.js?v=20261201-01"></script>
-  <script type="module" src="./medal.js?v=20261210-01"></script>
+  <script type="module" src="./medal.js?v=20261215-01"></script>
 </body>
 </html>
