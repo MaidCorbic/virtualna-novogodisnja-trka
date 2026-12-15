@@ -147,6 +147,7 @@ if (form) {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
+    document.dispatchEvent(new CustomEvent("race-participant-session-ended"));
     const values = new FormData(form);
     const code = String(values.get("participant_code") || "").trim().toUpperCase();
     const token = String(values.get("access_token") || "").trim();
