@@ -3,6 +3,13 @@ import { raceSupabase } from "./supabase-client.js";
 import { getSarajevoDateKey, isDateWithinRange, loadEventSettings } from "./event-config.js";
 
 const t = (value) => window.raceTranslate ? window.raceTranslate(value) : value;
+// Keep the actual submission form before the long proof examples so participants see the action first.
+const submissionCard = document.querySelector("#dostava-aktivnosti");
+const proofGuide = document.querySelector(".activity-proof-guide");
+if (submissionCard && proofGuide && submissionCard.parentElement === proofGuide.parentElement) {
+  proofGuide.parentElement.insertBefore(submissionCard, proofGuide);
+}
+
 const form = document.querySelector("#activity-submit-form");
 
 if (form) {
