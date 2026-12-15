@@ -245,7 +245,14 @@ Deno.serve(async (req: Request) => {
           .eq("room_key", "main").is("seen_at", null).is("hidden_at", null)
           .or("participant_id.is.null,participant_id.neq." + session.participant.id);
         if (seenError) throw seenError;
-        return json(200, { success: true, messages: await listMessages(session.participant.id, false) });
+        const [messages, typingResult, unreadResult] = await Promise.all([
+          listMessages(session.participant.id, false),
+          db.from("race_chat_typing").select("participant_id").neq("participant_id",session.participant.id).gt("updated_at",new Date(Date.now()-12000).toISOString()),
+          db.from("race_chat_messages").select("id",{count:"exact",head:true}).eq("room_key","main").is("seen_at",null).is("hidden_at",null).neq("participant_id",session.participant.id)
+        ]);
+        if (typingResult.error) throw typingResult.error;
+        if (unreadResult.error) throw unreadResult.error;
+        return json(200, { success: true, messages, typing_count:(typingResult.data||[]).length, unread_count:unreadResult.count||0 });
       }
       const admin = await getAdmin();
       if (admin.error) return admin.error;
@@ -254,7 +261,9 @@ Deno.serve(async (req: Request) => {
 
     if (action === "send") {
       const messageText = cleanText(body?.message);
-      if (!messageText || messageText.length > 600) return json(400, { error: "Poruka mora imati između 1 i 600 znakova." });
+      const attachmentUrl = String(body?.attachment_url || "");
+      const validAttachment = attachmentUrl.startsWith(supabaseUrl + "/storage/v1/object/public/race-chat-attachments/");
+      if ((!messageText && !validAttachment) || messageText.length > 600 || (attachmentUrl && !validAttachment)) return json(400, { error: "Poruka ili fotografija nije ispravna." });
       let senderRole: "runner" | "organizer";
       let participantId: string | null = null;
       let adminId: string | null = null;
@@ -266,16 +275,26 @@ Deno.serve(async (req: Request) => {
         participantId = session.participant.id;
         senderRole = "runner";
         senderLabel = session.senderLabel;
+        if (body?.is_announcement === true) {
+          const admin = await getAdmin();
+          if (admin.error) return admin.error;
+          adminId = admin.user.id;
+          participantId = null;
+          senderRole = "organizer";
+          senderLabel = "Organizator";
+        }
         const { data: mute } = await db.from("race_chat_mutes").select("muted_until,reason")
           .eq("participant_id", participantId).maybeSingle();
-        if (mute && new Date(mute.muted_until).getTime() > Date.now()) {
+        if (senderRole === "runner" && mute && new Date(mute.muted_until).getTime() > Date.now()) {
           return json(423, { error: "Slanje poruka je privremeno ograničeno do " + new Date(mute.muted_until).toLocaleString("bs-BA") + "." });
         }
         const since = new Date(Date.now() - 60 * 1000).toISOString();
-        const { count, error: countError } = await db.from("race_chat_messages")
-          .select("id", { count: "exact", head: true }).eq("participant_id", participantId).gte("created_at", since);
-        if (countError) throw countError;
-        if ((count || 0) >= 8) return json(429, { error: "Poslao/la si više poruka u kratkom vremenu. Sačekaj jednu minutu." });
+        if (senderRole === "runner") {
+          const { count, error: countError } = await db.from("race_chat_messages")
+            .select("id", { count: "exact", head: true }).eq("participant_id", participantId).gte("created_at", since);
+          if (countError) throw countError;
+          if ((count || 0) >= 8) return json(429, { error: "Poslao/la si više poruka u kratkom vremenu. Sačekaj jednu minutu." });
+        }
       } else {
         const admin = await getAdmin();
         if (admin.error) return admin.error;
@@ -289,6 +308,11 @@ Deno.serve(async (req: Request) => {
         if ((count || 0) >= 12) return json(429, { error: "Ograničenje slanja poruka. Pokušaj ponovo za jednu minutu." });
       }
 
+      if (body?.reply_to) {
+        const { data: parent, error: parentError } = await db.from("race_chat_messages").select("id").eq("id",body.reply_to).eq("room_key","main").is("hidden_at",null).maybeSingle();
+        if (parentError) throw parentError;
+        if (!parent) return json(400,{error:"Poruka na koju odgovaraš više nije dostupna."});
+      }
       const { data: message, error: insertError } = await db.from("race_chat_messages").insert({
         room_key: "main", sender_role: senderRole, participant_id: participantId, admin_id: adminId,
         sender_label: senderLabel, body: messageText,
