@@ -573,14 +573,26 @@ if (form) {
       }
       data.set("submission_request_id", pendingRequestId);
       let invocation;
-      for (let attempt = 0; attempt < 3; attempt++) {
+      const maxAttempts = 5;
+      for (let attempt = 0; attempt < maxAttempts; attempt++) {
         invocation = await raceSupabase.functions.invoke("submit-activity", { body: data });
         if (!invocation.error) break;
         const status = Number(invocation.error?.context?.status || invocation.error?.status || 0);
-        const retryable = !status || [500, 502, 503, 504].includes(status);
-        if (!retryable || attempt === 2) throw invocation.error;
-        message.textContent = t("Veza je privremeno prekinuta. Sigurno ponavljamo isti zahtjev…") + " (" + (attempt + 2) + "/3)";
-        await new Promise((resolve) => setTimeout(resolve, 700 * (attempt + 1)));
+        let errorPayload = null;
+        try {
+          const context = invocation.error?.context;
+          if (context?.clone) errorPayload = await context.clone().json();
+          else if (context?.json) errorPayload = await context.json();
+        } catch {}
+        const processingConflict = status === 409 &&
+          /već obrađuje/i.test(String(errorPayload?.error || invocation.error?.message || ""));
+        const retryable = !status || [500, 502, 503, 504].includes(status) || processingConflict;
+        if (!retryable || attempt === maxAttempts - 1) throw invocation.error;
+        const waitMs = processingConflict ? 1200 + attempt * 900 : 900 + attempt * 1100;
+        message.textContent = processingConflict
+          ? t("Zahtjev se još obrađuje. Provjeravamo da li je aktivnost već sačuvana…") + " (" + (attempt + 2) + "/" + maxAttempts + ")"
+          : t("Veza je privremeno prekinuta. Sigurno ponavljamo isti zahtjev…") + " (" + (attempt + 2) + "/" + maxAttempts + ")";
+        await new Promise((resolve) => setTimeout(resolve, waitMs));
       }
       const { data: response, error } = invocation || {};
       if (error) throw error;
