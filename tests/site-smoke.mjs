@@ -451,6 +451,10 @@ async function inspect(label, contextOptions) {
     await page.locator("#glavna-navigacija .nav-admin").waitFor({state:"visible",timeout:5000});
   }
 
+  // Dismiss the non-modal memorial notice so it cannot intercept the local form interaction.
+  const memorialNoticeClose = page.locator("#baric-notice-close");
+  if (await memorialNoticeClose.isVisible()) await memorialNoticeClose.click();
+
   // Exercise the local proof preview without sending anything to Supabase.
   const activityFieldset = page.locator("#activity-submit-form fieldset");
   const proofInput = page.locator('#activity-submit-form input[name="proof"]');
