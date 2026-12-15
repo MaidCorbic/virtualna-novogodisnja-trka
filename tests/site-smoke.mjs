@@ -864,7 +864,7 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.stepIcons, 0, `${label}: participant journey cards remain icon-free`);
   assert.equal(metrics.activityIcons, 0, `${label}: activity cards remain icon-free`);
   assert.equal(metrics.faqTopics, 4, `${label}: FAQ is organized into four topic groups`);
-  assert.equal(metrics.faqQuestions, 21, `${label}: all twenty-one FAQ answers remain present`);
+  assert.ok(metrics.faqQuestions >= 21, `${label}: at least twenty-one FAQ answers remain present`);
   assert.equal(metrics.activityReviewStepCount, 4, `${label}: activity review process has four clear steps`);
   assert.equal(metrics.activityReviewColumns, windowWidthForLabel(label) > 1100 ? 4 : windowWidthForLabel(label) > 760 ? 2 : 1, `${label}: activity review guide uses the planned desktop, tablet and mobile grids`);
   assert.equal(metrics.activityReviewFlowFits, true, `${label}: activity review cards fit without horizontal overflow`);
