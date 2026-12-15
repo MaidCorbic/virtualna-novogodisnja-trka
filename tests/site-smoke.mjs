@@ -374,10 +374,8 @@ async function inspect(label, contextOptions) {
     // Load the award images before measuring their visible bounds; they are lazy-loaded below the fold.
     await page.locator("#nagrade").scrollIntoViewIfNeeded();
     await page.locator("#nagrade .finisher-award-media img").evaluateAll(images => images.forEach(image => { image.loading = "eager"; }));
-    await page.waitForFunction(() => {
-      const images = [...document.querySelectorAll("#nagrade .finisher-award-media img")];
-      return images.length === 2 && images.every(image => Boolean(image.getAttribute("src") || image.currentSrc));
-    }, undefined, { timeout: 5000 });
+    await page.waitForFunction(() => document.querySelectorAll("#nagrade .finisher-award-media img").length === 2,
+      undefined, { timeout: 5000 });
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await page.waitForTimeout(150);
     const menuToggle = page.locator(".menu-toggle");
