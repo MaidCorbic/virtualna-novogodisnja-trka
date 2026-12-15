@@ -1,0 +1,58 @@
+/* Messenger-style floating group chat, independent of participant progress. */
+.race-messenger { position:fixed!important; z-index:10020!important; right:max(22px,env(safe-area-inset-right))!important; bottom:max(22px,env(safe-area-inset-bottom))!important; font-family:Inter,system-ui,sans-serif!important; }
+.race-messenger-launcher { display:flex!important; align-items:center!important; gap:10px!important; min-height:56px!important; padding:0 20px!important; border:1px solid rgba(255,255,255,.25)!important; border-radius:999px!important; color:#fff!important; background:linear-gradient(130deg,#123a5a,#167b80)!important; box-shadow:0 12px 34px rgba(8,34,52,.34)!important; cursor:pointer!important; font:800 13px/1 Inter,sans-serif!important; }
+.race-messenger-launcher-icon { display:grid!important; place-items:center!important; width:29px!important; height:29px!important; border-radius:50%!important; background:rgba(255,255,255,.17)!important; font-size:17px!important; }
+.race-messenger-launcher.is-open { opacity:.9!important; }
+.race-messenger-panel { position:absolute!important; right:0!important; bottom:72px!important; display:flex!important; flex-direction:column!important; width:min(390px,calc(100vw - 32px))!important; height:min(610px,calc(100dvh - 120px))!important; overflow:hidden!important; border:1px solid rgba(111,151,176,.34)!important; border-radius:20px!important; background:#f6fafc!important; box-shadow:0 22px 70px rgba(5,27,43,.3)!important; color:#18374d!important; }
+.race-messenger-panel[hidden],.race-messenger-auth[hidden],.race-messenger-chat[hidden] { display:none!important; }
+.race-messenger-top { display:flex!important; align-items:center!important; gap:11px!important; padding:15px 16px!important; background:linear-gradient(120deg,#123b5d,#176f78)!important; color:#fff!important; }
+.race-messenger-avatar { display:grid!important; place-items:center!important; width:39px!important; height:39px!important; flex:0 0 39px!important; border:1px solid rgba(255,255,255,.4)!important; border-radius:50%!important; background:rgba(255,255,255,.15)!important; font:900 19px Sora,Inter,sans-serif!important; }
+.race-messenger-heading { display:grid!important; gap:3px!important; flex:1!important; min-width:0!important; }
+.race-messenger-heading strong { font:800 14px/1.2 Sora,Inter,sans-serif!important; }
+.race-messenger-heading small { color:#d2e5ed!important; font-size:10px!important; }
+.race-messenger-close { width:34px!important; height:34px!important; border:0!important; border-radius:50%!important; background:rgba(255,255,255,.14)!important; color:#fff!important; font-size:24px!important; cursor:pointer!important; }
+.race-messenger-auth { display:flex!important; flex:1!important; flex-direction:column!important; justify-content:center!important; align-items:center!important; padding:26px!important; text-align:center!important; }
+.race-messenger-auth-mark { display:grid!important; place-items:center!important; width:58px!important; height:58px!important; border-radius:20px!important; background:#e0eef2!important; color:#1a6975!important; font-size:25px!important; }
+.race-messenger-auth h3 { margin:16px 0 6px!important; color:#173c54!important; font:800 20px/1.2 Sora,Inter,sans-serif!important; }
+.race-messenger-auth>p { max-width:290px!important; margin:0 0 18px!important; color:#637b8b!important; font-size:11px!important; line-height:1.65!important; }
+.race-messenger-auth-form { display:grid!important; gap:9px!important; width:100%!important; max-width:300px!important; }
+.race-messenger-email { width:100%!important; min-height:46px!important; padding:0 13px!important; border:1px solid #cbdbe3!important; border-radius:12px!important; background:#fff!important; color:#17394f!important; font:13px Inter,sans-serif!important; }
+.race-messenger-auth-button { min-height:46px!important; border:0!important; border-radius:12px!important; background:linear-gradient(120deg,#164668,#168083)!important; color:#fff!important; font:800 12px Inter,sans-serif!important; cursor:pointer!important; }
+.race-messenger-auth-status { min-height:32px!important; max-width:310px!important; margin:12px 0 0!important; color:#39736d!important; font-size:10px!important; line-height:1.55!important; }
+.race-messenger-auth-status[data-error="true"] { color:#b34242!important; }
+.race-messenger-chat { display:flex!important; flex:1!important; flex-direction:column!important; min-height:0!important; }
+.race-messenger-pinned { padding:10px 14px!important; border-bottom:1px solid #ead7a9!important; background:#fff2d2!important; color:#594a2e!important; }
+.race-messenger-pinned[hidden] { display:none!important; }
+.race-messenger-pinned strong { display:block!important; margin-bottom:3px!important; color:#906a2c!important; font-size:8px!important; letter-spacing:.12em!important; }
+.race-messenger-pinned p { margin:0!important; font-size:11px!important; line-height:1.45!important; white-space:pre-wrap!important; }
+.race-messenger-feed { display:flex!important; flex:1!important; flex-direction:column!important; gap:11px!important; min-height:0!important; overflow:auto!important; padding:15px 12px!important; background:linear-gradient(180deg,#f1f6f8,#eaf1f5)!important; overscroll-behavior:contain!important; }
+.race-messenger-empty { margin:auto!important; color:#8295a2!important; font-size:11px!important; }
+.race-messenger-message { display:flex!important; flex-direction:column!important; align-items:flex-start!important; gap:3px!important; width:88%!important; }
+.race-messenger-message.is-mine { align-self:flex-end!important; align-items:flex-end!important; }
+.race-messenger-bubble { max-width:100%!important; padding:9px 12px!important; border:1px solid #dce6eb!important; border-radius:14px 14px 14px 4px!important; background:#fff!important; box-shadow:0 2px 6px rgba(20,53,72,.06)!important; }
+.race-messenger-message.is-mine .race-messenger-bubble { border-color:#b8dcdd!important; border-radius:14px 14px 4px 14px!important; background:linear-gradient(135deg,#d9f1ef,#cce9e8)!important; }
+.race-messenger-message.is-organizer .race-messenger-bubble { border-color:#e6ca8e!important; background:linear-gradient(135deg,#fff3d8,#f5e2b7)!important; }
+.race-messenger-meta { display:flex!important; align-items:center!important; gap:8px!important; margin-bottom:4px!important; }
+.race-messenger-meta strong { color:#31536a!important; font-size:9px!important; font-weight:850!important; }
+.race-messenger-meta time { color:#91a1aa!important; font-size:8px!important; }
+.race-messenger-bubble p { margin:0!important; color:#294455!important; font-size:11px!important; line-height:1.5!important; white-space:pre-wrap!important; overflow-wrap:anywhere!important; }
+.race-messenger-report { padding:2px 5px!important; border:0!important; background:transparent!important; color:#8a9aa4!important; font-size:8px!important; cursor:pointer!important; }
+.race-messenger-status { min-height:20px!important; margin:0!important; padding:4px 12px!important; background:#f7fafb!important; color:#558178!important; font-size:9px!important; }
+.race-messenger-status[data-error="true"] { color:#b34242!important; }
+.race-messenger-compose { display:flex!important; align-items:flex-end!important; gap:8px!important; padding:10px 12px!important; border-top:1px solid #dce6eb!important; background:#fff!important; }
+.race-messenger-input { flex:1!important; min-height:40px!important; max-height:100px!important; resize:vertical!important; padding:11px 13px!important; border:1px solid #d5e1e7!important; border-radius:18px!important; background:#f4f8fa!important; color:#1e3d51!important; font:12px/1.4 Inter,sans-serif!important; }
+.race-messenger-send { width:40px!important; height:40px!important; flex:0 0 40px!important; border:0!important; border-radius:50%!important; background:linear-gradient(135deg,#15506c,#168080)!important; color:#fff!important; font-size:18px!important; cursor:pointer!important; }
+.race-messenger-footer { display:flex!important; justify-content:space-between!important; gap:8px!important; padding:0 13px 9px!important; background:#fff!important; color:#94a3ac!important; font-size:8px!important; }
+.race-messenger-logout { border:0!important; background:transparent!important; color:#6d8795!important; font-size:8px!important; cursor:pointer!important; }
+@media(max-width:640px) {
+ .race-messenger { right:12px!important; bottom:max(12px,env(safe-area-inset-bottom))!important; }
+ .race-messenger-launcher { width:56px!important; height:56px!important; min-height:56px!important; justify-content:center!important; padding:0!important; }
+ .race-messenger-launcher-label { display:none!important; }
+ .race-messenger-panel { position:fixed!important; inset:0!important; width:100vw!important; height:100dvh!important; max-height:100dvh!important; border:0!important; border-radius:0!important; }
+ .race-messenger-top { padding-top:max(15px,env(safe-area-inset-top))!important; }
+ .race-messenger-compose { padding-bottom:max(10px,env(safe-area-inset-bottom))!important; }
+}
+@media(prefers-reduced-motion:no-preference) {
+ .race-messenger-panel { animation:raceMessengerIn .16s ease-out!important; }
+ @keyframes raceMessengerIn { from { opacity:0; transform:translateY(8px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
+}
