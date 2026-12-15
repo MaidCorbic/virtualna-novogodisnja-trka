@@ -484,6 +484,7 @@ function renderLeaderboard(rows) {
     const row = document.createElement("tr");
     const participantKey = participantKeyFor(entry) || "Učesnik";
     const isNew = entry.is_new === true || entry.is_new === "true";
+    const isFinisher = Number(entry.total_km) >= 4;
     const serverHue = Number(entry.colour_hue);
     const participantHue = Number.isInteger(serverHue) && serverHue >= 0 && serverHue < 360
       ? serverHue
@@ -491,6 +492,7 @@ function renderLeaderboard(rows) {
     row.classList.add("leaderboard-participant-row");
     row.dataset.participantKey = participantKey;
     if (isNew) row.classList.add("leaderboard-participant-new");
+    if (isFinisher) row.classList.add("leaderboard-participant-finisher");
     const values = [
       String(entry.rank_no ?? (index + 1)),
       entry.display_name || "Učesnik",
@@ -514,6 +516,13 @@ function renderLeaderboard(rows) {
         participantName.className = "leaderboard-participant-name";
         participantName.textContent = value;
         participantNameWrap.append(participantName);
+        if (isFinisher) {
+          const finishBadge = document.createElement("span");
+          finishBadge.className = "leaderboard-finisher-badge";
+          finishBadge.textContent = "FIN";
+          finishBadge.setAttribute("aria-label", "Cilj od najmanje 4 odobrena kilometra je ostvaren");
+          participantNameWrap.append(finishBadge);
+        }
         if (Number.isInteger(Number(entry.bib_number)) && Number(entry.bib_number) > 0) {
           participantNameWrap.append(createBibDownloadButton(entry));
         }
