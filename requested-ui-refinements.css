@@ -1,0 +1,506 @@
+/* Targeted visual refinement: hero race timeline, participant forms and mobile navigation.
+   Does not change navigation behavior or form submission logic. */
+
+/* MOBILE: give the hero timeline title stronger hierarchy and a deliberate position. */
+@media (max-width: 600px) {
+  html body #glavni-sadrzaj .hero-timeline {
+    box-sizing: border-box !important;
+    width: min(100%, 440px) !important;
+    max-width: 440px !important;
+    margin: 18px auto 0 !important;
+    padding: 20px 17px 18px !important;
+    align-self: center !important;
+  }
+
+  html body #glavni-sadrzaj .hero-timeline-heading {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    margin: 0 0 16px !important;
+    padding: 0 0 13px !important;
+    text-align: center !important;
+  }
+
+  html body #glavni-sadrzaj .hero-timeline-heading h2 {
+    width: 100% !important;
+    margin: 0 !important;
+    font-size: clamp(25px, 7.1vw, 30px) !important;
+    font-weight: 850 !important;
+    line-height: 1.12 !important;
+    letter-spacing: -.035em !important;
+    text-align: center !important;
+    text-wrap: balance !important;
+  }
+
+  html body #glavni-sadrzaj .hero-timeline-kicker {
+    width: 100% !important;
+    margin: 0 0 5px !important;
+    font-size: 9px !important;
+    line-height: 1.35 !important;
+    letter-spacing: .18em !important;
+    text-align: center !important;
+  }
+
+  html body #glavni-sadrzaj .hero-timeline-list time {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+  }
+
+  html body #glavni-sadrzaj .hero-timeline-list p {
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+  }
+}
+
+/* DESKTOP: consistent label rows and control widths in paired form fields.
+   Scoped to the actual multi-column form groups to avoid unrelated components. */
+@media (min-width: 761px) {
+  #registracijski-obrazac .registration-fields-simple,
+  #dostava-aktivnosti .activity-submit-form .activity-submit-fields,
+  #kontakt #contact-form .contact-fields-row,
+  #prijavi-problem #issue-report-form .contact-fields-row {
+    align-items: stretch !important;
+    grid-auto-rows: minmax(0, auto) !important;
+  }
+
+  #registracijski-obrazac .registration-fields-simple > .registration-field,
+  #dostava-aktivnosti .activity-submit-form .activity-submit-fields > .registration-field,
+  #kontakt #contact-form .contact-fields-row > .contact-field,
+  #prijavi-problem #issue-report-form .contact-fields-row > .contact-field {
+    display: grid !important;
+    grid-template-rows: minmax(34px, auto) auto auto !important;
+    align-content: start !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  #registracijski-obrazac .registration-fields-simple > .registration-field > span,
+  #dostava-aktivnosti .activity-submit-form .activity-submit-fields > .registration-field > span,
+  #kontakt #contact-form .contact-fields-row > .contact-field > span,
+  #prijavi-problem #issue-report-form .contact-fields-row > .contact-field > span {
+    display: flex !important;
+    align-items: flex-end !important;
+    min-height: 34px !important;
+    margin: 0 !important;
+    line-height: 1.35 !important;
+    text-wrap: balance !important;
+  }
+
+  #registracijski-obrazac .registration-fields-simple > .registration-field > input,
+  #registracijski-obrazac .registration-fields-simple > .registration-field > select,
+  #registracijski-obrazac .registration-fields-simple > .registration-field > textarea,
+  #dostava-aktivnosti .activity-submit-form .activity-submit-fields > .registration-field > input,
+  #dostava-aktivnosti .activity-submit-form .activity-submit-fields > .registration-field > select,
+  #kontakt #contact-form .contact-fields-row > .contact-field > input,
+  #kontakt #contact-form .contact-fields-row > .contact-field > select,
+  #prijavi-problem #issue-report-form .contact-fields-row > .contact-field > input,
+  #prijavi-problem #issue-report-form .contact-fields-row > .contact-field > select {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    justify-self: stretch !important;
+  }
+
+  #provjera-statusa .participant-status-form {
+    align-items: start !important;
+  }
+
+  #provjera-statusa .participant-status-form > .registration-field {
+    display: grid !important;
+    grid-template-rows: minmax(30px, auto) auto auto !important;
+    align-content: start !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+  }
+
+  #provjera-statusa .participant-status-form > .registration-field > span {
+    display: flex !important;
+    align-items: flex-end !important;
+    min-height: 30px !important;
+    margin: 0 !important;
+    line-height: 1.35 !important;
+  }
+}
+
+/* One integrated reveal control beside the password field, on desktop and mobile. */
+#provjera-statusa .participant-token-control {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+#provjera-statusa .participant-token-control > input {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 52px !important;
+  box-sizing: border-box !important;
+}
+
+#provjera-statusa .participant-token-control > .participant-token-toggle {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: stretch !important;
+  min-width: 108px !important;
+  min-height: 52px !important;
+  margin: 0 !important;
+  padding: 0 13px !important;
+  border: 1px solid rgba(173, 201, 220, .34) !important;
+  border-radius: 12px !important;
+  background: linear-gradient(145deg, #234860, #17364f) !important;
+  color: #f5f9fc !important;
+  font-family: inherit !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: .01em !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  box-shadow: 0 5px 14px rgba(4, 20, 34, .13) !important;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease !important;
+}
+
+#provjera-statusa .participant-token-control > .participant-token-toggle:hover {
+  border-color: rgba(226, 199, 147, .72) !important;
+  background: linear-gradient(145deg, #2c5870, #1b4059) !important;
+}
+
+#provjera-statusa .participant-token-control > .participant-token-toggle:focus-visible {
+  outline: 3px solid rgba(226, 199, 147, .5) !important;
+  outline-offset: 2px !important;
+}
+
+html[data-theme="dark"] #provjera-statusa .participant-token-control > .participant-token-toggle {
+  border-color: rgba(226, 199, 147, .48) !important;
+  background: linear-gradient(145deg, #284a60, #1b354a) !important;
+  color: #f6e4bf !important;
+}
+
+/* MOBILE: compact but full-height token reveal control. */
+@media (max-width: 600px) {
+  #provjera-statusa .participant-token-control {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    gap: 7px !important;
+  }
+
+  #provjera-statusa .participant-token-control > .participant-token-toggle {
+    min-width: 94px !important;
+    min-height: 48px !important;
+    padding-inline: 10px !important;
+    font-size: 10px !important;
+  }
+
+  #provjera-statusa .participant-token-control > input {
+    min-height: 48px !important;
+  }
+}
+
+/* MOBILE HAMBURGER: a single, scrollable navigation panel with clear groups. */
+@media (max-width: 760px) {
+  .site-header {
+    position: sticky !important;
+    z-index: 1500 !important;
+    isolation: isolate !important;
+  }
+
+  .site-header .header-inner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto auto !important;
+    grid-template-rows: auto !important;
+    align-items: center !important;
+    gap: 7px !important;
+    position: relative !important;
+  }
+
+  .site-header .brand-edition-separator,
+  .site-header .brand-edition-mark {
+    display: none !important;
+  }
+
+  .site-header .brand {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+  }
+
+  .site-header .mobile-header-social {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    min-width: 0 !important;
+  }
+
+  .site-header .menu-toggle {
+    display: flex !important;
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 46px !important;
+    width: 46px !important;
+    min-width: 46px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 5px !important;
+    border: 1px solid rgba(202, 170, 111, .64) !important;
+    border-radius: 14px !important;
+    background: linear-gradient(145deg, #173852, #0b2034) !important;
+    box-shadow: 0 7px 18px rgba(6, 23, 39, .2) !important;
+  }
+
+  .site-header .menu-toggle > span {
+    width: 19px !important;
+    height: 2px !important;
+    border-radius: 3px !important;
+    background: #e8c98f !important;
+  }
+
+  .site-header #glavna-navigacija,
+  .site-header #glavna-navigacija.is-open {
+    position: absolute !important;
+    inset: auto 12px auto 12px !important;
+    top: calc(100% + 9px) !important;
+    z-index: 1600 !important;
+    display: none !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-content: start !important;
+    justify-items: stretch !important;
+    gap: 9px !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: min(78dvh, 720px) !important;
+    margin: 0 !important;
+    padding: 11px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    border: 1px solid rgba(177, 198, 215, .55) !important;
+    border-radius: 20px !important;
+    background: linear-gradient(155deg, rgba(250, 252, 253, .985), rgba(237, 244, 248, .985)) !important;
+    box-shadow: 0 20px 48px rgba(4, 18, 32, .3), inset 0 1px 0 rgba(255,255,255,.96) !important;
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+  }
+
+  .site-header #glavna-navigacija.is-open {
+    display: grid !important;
+  }
+
+  #glavna-navigacija .nav-mobile-group {
+    display: grid !important;
+    grid-column: 1 / -1 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 10px !important;
+    border: 1px solid rgba(159, 181, 198, .36) !important;
+    border-radius: 14px !important;
+    background: rgba(255, 255, 255, .76) !important;
+  }
+
+  #glavna-navigacija .nav-mobile-heading {
+    display: block !important;
+    grid-column: 1 / -1 !important;
+    margin: 0 0 2px !important;
+    padding: 2px 3px 5px !important;
+    color: #8c6c37 !important;
+    font-size: 9px !important;
+    font-weight: 900 !important;
+    letter-spacing: .17em !important;
+    line-height: 1.3 !important;
+  }
+
+  #glavna-navigacija .nav-mobile-group > a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 9px 10px !important;
+    border: 1px solid rgba(194, 207, 217, .68) !important;
+    border-radius: 10px !important;
+    background: linear-gradient(145deg, #fff, #f4f8fa) !important;
+    color: #18364f !important;
+    font-family: inherit !important;
+    font-size: 11px !important;
+    font-weight: 750 !important;
+    line-height: 1.3 !important;
+    text-align: left !important;
+    text-decoration: none !important;
+    overflow-wrap: anywhere !important;
+    box-shadow: 0 2px 6px rgba(14, 43, 63, .045) !important;
+    transition: border-color .18s ease, background .18s ease, transform .18s ease !important;
+  }
+
+  #glavna-navigacija .nav-mobile-group > a:hover,
+  #glavna-navigacija .nav-mobile-group > a:focus-visible {
+    border-color: #9db5c6 !important;
+    background: #edf4f8 !important;
+  }
+
+  #glavna-navigacija .nav-group-participant > .nav-workflow-register {
+    border-color: #c7a367 !important;
+    background: linear-gradient(135deg, #e8d3a4, #d6b675) !important;
+    color: #20354a !important;
+    font-weight: 900 !important;
+  }
+
+  #glavna-navigacija .nav-group-participant > .nav-workflow-activity,
+  #glavna-navigacija .nav-group-participant > .nav-workflow-status {
+    border-color: rgba(87, 142, 169, .42) !important;
+    background: linear-gradient(145deg, #eef6f9, #e3eef4) !important;
+  }
+
+  #glavna-navigacija .nav-group-settings {
+    display: grid !important;
+    grid-column: 1 / -1 !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 7px !important;
+    padding-bottom: 9px !important;
+    border-bottom: 0 !important;
+    background: transparent !important;
+    border-color: transparent !important;
+  }
+
+  #glavna-navigacija .nav-group-settings .nav-tools {
+    display: grid !important;
+    grid-column: 1 / -1 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 7px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 2px 0 !important;
+  }
+
+  #glavna-navigacija .nav-group-settings .nav-tools > button,
+  #glavna-navigacija .nav-group-settings .nav-tools .language-picker,
+  #glavna-navigacija .nav-group-settings .nav-tools .language-picker select {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    box-sizing: border-box !important;
+    border-radius: 10px !important;
+    font-family: inherit !important;
+    font-size: 10px !important;
+    font-weight: 750 !important;
+  }
+
+  #glavna-navigacija .nav-group-settings .nav-tools .language-picker {
+    grid-column: 1 / -1 !important;
+    padding: 0 9px !important;
+    border: 1px solid rgba(194, 207, 217, .68) !important;
+    background: #fff !important;
+  }
+
+  #glavna-navigacija .nav-group-settings .nav-tools .language-picker select {
+    background: transparent !important;
+  }
+
+  #glavna-navigacija .nav-group-settings > .nav-admin {
+    display: flex !important;
+    grid-column: 1 / -1 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 10px 12px !important;
+    border: 1px solid #203f58 !important;
+    border-radius: 10px !important;
+    background: #17364f !important;
+    color: #fff !important;
+    font-size: 11px !important;
+    font-weight: 850 !important;
+    text-align: center !important;
+  }
+
+  html[data-theme="dark"] .site-header #glavna-navigacija,
+  html[data-palette="dark"] .site-header #glavna-navigacija {
+    border-color: rgba(131, 163, 187, .48) !important;
+    background: linear-gradient(155deg, rgba(15, 32, 49, .985), rgba(10, 24, 39, .985)) !important;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, .46), inset 0 1px 0 rgba(255,255,255,.06) !important;
+  }
+
+  html[data-theme="dark"] #glavna-navigacija .nav-mobile-group,
+  html[data-palette="dark"] #glavna-navigacija .nav-mobile-group {
+    border-color: rgba(125, 158, 183, .27) !important;
+    background: rgba(24, 47, 67, .72) !important;
+  }
+
+  html[data-theme="dark"] #glavna-navigacija .nav-mobile-group > a,
+  html[data-palette="dark"] #glavna-navigacija .nav-mobile-group > a {
+    border-color: rgba(124, 157, 182, .3) !important;
+    background: linear-gradient(145deg, #1b354b, #142b40) !important;
+    color: #eaf2f8 !important;
+    box-shadow: none !important;
+  }
+
+  html[data-theme="dark"] #glavna-navigacija .nav-mobile-group > a:hover,
+  html[data-theme="dark"] #glavna-navigacija .nav-mobile-group > a:focus-visible,
+  html[data-palette="dark"] #glavna-navigacija .nav-mobile-group > a:hover,
+  html[data-palette="dark"] #glavna-navigacija .nav-mobile-group > a:focus-visible {
+    border-color: rgba(218, 189, 132, .72) !important;
+    background: #24435a !important;
+  }
+
+  html[data-theme="dark"] #glavna-navigacija .nav-mobile-heading,
+  html[data-palette="dark"] #glavna-navigacija .nav-mobile-heading {
+    color: #e4c98f !important;
+  }
+
+  html[data-theme="dark"] #glavna-navigacija .nav-group-settings .nav-tools .language-picker,
+  html[data-palette="dark"] #glavna-navigacija .nav-group-settings .nav-tools .language-picker {
+    border-color: rgba(124, 157, 182, .35) !important;
+    background: #1b354b !important;
+    color: #eaf2f8 !important;
+  }
+
+  html[data-theme="dark"] #glavna-navigacija .nav-group-settings .nav-tools .language-picker select,
+  html[data-palette="dark"] #glavna-navigacija .nav-group-settings .nav-tools .language-picker select {
+    color: #eaf2f8 !important;
+  }
+
+  html[data-theme="dark"] #glavna-navigacija .nav-group-settings > .nav-admin,
+  html[data-palette="dark"] #glavna-navigacija .nav-group-settings > .nav-admin {
+    border-color: rgba(218, 189, 132, .55) !important;
+    background: linear-gradient(135deg, #e6c98f, #cfae69) !important;
+    color: #172d42 !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-header .header-inner { gap: 5px !important; }
+  #glavna-navigacija .nav-mobile-group { gap: 5px !important; padding: 8px !important; }
+  #glavna-navigacija .nav-mobile-group > a { min-height: 40px !important; padding: 8px !important; font-size: 10.5px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header .menu-toggle > span,
+  #glavna-navigacija .nav-mobile-group > a,
+  #provjera-statusa .participant-token-control > .participant-token-toggle {
+    transition: none !important;
+  }
+}
