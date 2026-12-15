@@ -1979,3 +1979,93 @@ html[data-theme="dark"] #dostava-aktivnosti #activity-email-auth>p:not(.activity
 html[data-theme="dark"] #dostava-aktivnosti #activity-email-auth .registration-field>span{color:#d1e2e2!important}
 html[data-theme="dark"] #dostava-aktivnosti #activity-email-auth input[type="email"],html[data-theme="dark"] #dostava-aktivnosti #activity-email-auth input[inputmode="numeric"],html[data-theme="dark"] #dostava-aktivnosti .activity-wizard-panel[data-step="1"]>.registration-field,html[data-theme="dark"] #dostava-aktivnosti .activity-wizard-panel[data-step="1"] .activity-submit-fields>.registration-field{background:#1d3440!important;border-color:rgba(150,179,193,.2)!important}
 html[data-theme="dark"] #dostava-aktivnosti .activity-wizard-panel[data-step="1"]>.registration-field select,html[data-theme="dark"] #dostava-aktivnosti .activity-wizard-panel[data-step="1"] .activity-submit-fields>.registration-field select,html[data-theme="dark"] #dostava-aktivnosti .activity-wizard-panel[data-step="1"] .activity-submit-fields>.registration-field input{background:#122630!important}
+
+
+/* Final mobile pass: one coherent form, not a stack of nested panels. */
+@media (max-width:600px){
+  #dostava-aktivnosti #activity-form-wizard .activity-wizard-panel[data-step="1"]{
+    padding:13px 11px!important;
+    border:1px solid #e4ebeb!important;
+    border-radius:16px!important;
+    background:#fbfdfd!important;
+    box-shadow:none!important;
+  }
+  #dostava-aktivnosti #activity-email-auth{
+    gap:9px!important;
+    margin:0 0 9px!important;
+    padding:13px!important;
+    border-radius:13px!important;
+    background:#f1f8f6!important;
+  }
+  #dostava-aktivnosti #activity-email-auth h4{font-size:18px!important}
+  #dostava-aktivnosti #activity-email-auth>p:not(.activity-email-auth__status){
+    max-width:48ch!important;font-size:11px!important;line-height:1.45!important
+  }
+  #dostava-aktivnosti #activity-email-auth .activity-email-auth__status{
+    font-size:10px!important;color:#60777a!important
+  }
+  #dostava-aktivnosti #activity-legacy-access{
+    margin:0 0 9px!important;
+    border:1px solid #dfe8e8!important;
+    border-radius:11px!important;
+    background:#fff!important;
+  }
+  #dostava-aktivnosti #activity-legacy-access>summary{
+    min-height:48px!important;
+    padding:10px 13px!important;
+    font-size:11px!important;
+    color:#315d62!important;
+  }
+  #dostava-aktivnosti #activity-form-wizard .activity-wizard-panel[data-step="1"]>label.registration-field{
+    display:grid!important;
+    gap:8px!important;
+    margin:0 0 10px!important;
+    padding:12px 13px!important;
+    border:1px solid #e2e9e9!important;
+    border-radius:11px!important;
+    background:#fff!important;
+    box-shadow:none!important;
+  }
+  #dostava-aktivnosti #activity-form-wizard .activity-wizard-panel[data-step="1"]>label.registration-field>span,
+  #dostava-aktivnosti #activity-form-wizard .activity-wizard-panel[data-step="1"] .activity-submit-fields .registration-field>span{
+    margin:0!important;font-size:10px!important;color:#405b67!important
+  }
+  #dostava-aktivnosti #activity-form-wizard .activity-submit-fields{
+    display:grid!important;gap:9px!important;
+    margin:9px 0 0!important;padding:0!important;
+    border:0!important;border-radius:0!important;
+    background:transparent!important;box-shadow:none!important
+  }
+  #dostava-aktivnosti #activity-form-wizard .activity-submit-fields>.registration-field{
+    display:grid!important;gap:8px!important;
+    margin:0!important;padding:12px 13px!important;
+    border:1px solid #e2e9e9!important;border-radius:11px!important;
+    background:#fff!important;box-shadow:none!important
+  }
+  #dostava-aktivnosti #activity-form-wizard .activity-submit-fields>.registration-field input,
+  #dostava-aktivnosti #activity-form-wizard .activity-submit-fields>.registration-field select{
+    min-height:49px!important;border-radius:10px!important;
+    background:#f8fbfb!important
+  }
+  #dostava-aktivnosti #activity-form-wizard .activity-submit-fields>.registration-field .activity-distance-help{
+    font-size:10px!important;line-height:1.45!important
+  }
+  #dostava-aktivnosti #activity-form-wizard .activity-wizard-panel[data-step="1"] .activity-quick-entry{
+    margin:0 0 10px!important
+  }
+  #dostava-aktivnosti #activity-form-wizard .activity-wizard-panel[data-step="1"] .activity-wizard-nav{
+    margin-top:12px!important
+  }
+}
+html[data-theme="dark"] #dostava-aktivnosti #activity-form-wizard .activity-wizard-panel[data-step="1"]{
+  background:#172a36!important;border-color:rgba(150,179,193,.2)!important
+}
+html[data-theme="dark"] #dostava-aktivnosti #activity-form-wizard .activity-wizard-panel[data-step="1"]>label.registration-field,
+html[data-theme="dark"] #dostava-aktivnosti #activity-form-wizard .activity-submit-fields>.registration-field,
+html[data-theme="dark"] #dostava-aktivnosti #activity-legacy-access{
+  background:#1d3440!important;border-color:rgba(150,179,193,.2)!important
+}
+html[data-theme="dark"] #dostava-aktivnosti #activity-form-wizard .activity-submit-fields>.registration-field input,
+html[data-theme="dark"] #dostava-aktivnosti #activity-form-wizard .activity-submit-fields>.registration-field select{
+  background:#122630!important
+}
