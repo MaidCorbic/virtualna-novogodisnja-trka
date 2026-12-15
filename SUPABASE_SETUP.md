@@ -142,3 +142,23 @@ Migracija `202611300005_lock_down_registration_rpcs.sql` dodatno ograničava `re
 The public pilot survey is stored in `public.pilot_feedback`. It contains four ratings (1–5), an optional improvement note (up to 200 characters), a survey version, and a server timestamp. It does not store participant names or email addresses. The table has RLS enabled and is not readable by public users; submissions are accepted only through the `submit-pilot-feedback` Edge Function. A separate, restricted table stores keyed IP hashes for rate limiting (up to three submissions per network per hour); raw IP addresses are not saved.
 
 Deploy `supabase/functions/submit-pilot-feedback/index.ts` as `submit-pilot-feedback` with `verify_jwt = false`. Its server environment uses the existing `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` secrets. Never copy the service-role key to the frontend.
+
+
+## 13. Napredni zajednički chat
+
+Nadogradnja chata dodaje privatne razgovore između odobrenih učesnika, pretragu zajedničkih poruka, broj trenutno aktivnih učesnika, glasovne poruke u privatnim razgovorima i individualne potvrde čitanja. Privatne poruke i glasovni fajlovi obrađuju se isključivo kroz Edge Function `race-chat`; tabele imaju uključen RLS i nemaju direktan pristup za `anon` ili `authenticated`. Bucket `race-chat-voice` je privatan, a linkovi za reprodukciju ističu nakon 15 minuta.
+
+### Web Push konfiguracija
+
+Za stvarnu dostavu push obavijesti potrebno je jednom generisati VAPID par ključeva, npr. komandom `npx web-push generate-vapid-keys` u pouzdanom lokalnom okruženju. Privatni ključ nikada ne stavljati u repozitorij.
+
+U Supabase Dashboardu → Edge Functions → Secrets postaviti:
+- `VAPID_PUBLIC_KEY` – javni VAPID ključ;
+- `VAPID_PRIVATE_KEY` – privatni VAPID ključ;
+- `VAPID_SUBJECT` – kontakt u formatu `mailto:kontakt@tvoja-domena`.
+
+U `supabase-config.js` postaviti istu vrijednost javnog ključa u `RACE_CHAT_VAPID_PUBLIC_KEY`. Zatim objaviti Edge Function `race-chat` i stranicu. Učesnik mora eksplicitno uključiti obavijesti u pregledniku. Push dostava zavisi od podrške preglednika i dozvole korisnika; iOS zahtijeva da web-aplikacija bude dodana na početni ekran i da korisnik uključi obavijesti. Bez VAPID tajni, pretplata se ne može aktivirati i server ne šalje push poruke.
+
+### Mobilno i desktop ponašanje
+
+Isti widget i isti backend koriste se na desktopu i telefonu. Snimanje glasa zahtijeva HTTPS, dozvolu mikrofona i podršku za `MediaRecorder`. Ako preglednik ne podržava snimanje, tekstualne privatne poruke i ostale funkcije ostaju dostupne.
