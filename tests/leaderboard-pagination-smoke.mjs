@@ -70,6 +70,8 @@ try {
         return {
           wrapWidth: wrap.clientWidth,
           wrapScrollWidth: wrap.scrollWidth,
+          viewportWidth: document.documentElement.clientWidth,
+          pageScrollWidth: document.documentElement.scrollWidth,
           tableDisplay: table ? getComputedStyle(table).display : "",
           headClip: head ? getComputedStyle(head).clipPath : "",
           bodyDisplay: body ? getComputedStyle(body).display : "",
@@ -87,6 +89,7 @@ try {
           clubHasLabel: Boolean(cells[4]?.dataset.label)
         };
       });
+      console.log("LEADERBOARD_MOBILE_LAYOUT", JSON.stringify(cardLayout));
       assert.equal(cardLayout.tableDisplay, "block", "leaderboard-390: mobile table uses participant cards");
       assert.equal(cardLayout.headClip, "inset(50%)", "leaderboard-390: desktop column headings are visually clipped while card labels remain available");
       assert.equal(cardLayout.bodyDisplay, "grid", "leaderboard-390: participant cards are stacked vertically");
@@ -95,7 +98,8 @@ try {
       assert.ok(cardLayout.gridAreas.includes('"rank name name"'), "leaderboard-390: rank and name share the first card row");
       assert.ok(cardLayout.gridAreas.includes('"club club club"'), "leaderboard-390: club occupies a full-width card row");
       assert.equal(cardLayout.clubHasLabel, true, "leaderboard-390: club value has a visible label");
-      assert.ok(cardLayout.wrapScrollWidth <= cardLayout.wrapWidth + 1, "leaderboard-390: cards do not require horizontal scrolling");
+      assert.ok(cardLayout.pageScrollWidth <= cardLayout.viewportWidth + 1, "leaderboard-390: the whole page has no horizontal overflow");
+      assert.ok(cardLayout.cellRects.every(rect => rect.left >= cardLayout.rowRect.left - 1 && rect.right <= cardLayout.rowRect.right + 1), "leaderboard-390: no card field extends beyond the card boundaries");
       assert.ok(cardLayout.rowRect.left >= cardLayout.wrapRect.left - 1 && cardLayout.rowRect.right <= cardLayout.wrapRect.right + 1, "leaderboard-390: participant card stays inside its container");
       assert.ok(cardLayout.cellRects.every(rect => rect.width > 0 && rect.height > 0), "leaderboard-390: all five fields have visible dimensions");
       assert.equal(cardLayout.participantNameAndBib, "flex", "leaderboard-390: participant name and download controls wrap cleanly");
