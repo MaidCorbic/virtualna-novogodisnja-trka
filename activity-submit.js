@@ -418,7 +418,20 @@ if (form) {
     }
     if (codeField) codeField.required = !active && Boolean(legacyAccess?.open);
     if (tokenField) tokenField.required = !active && Boolean(legacyAccess?.open);
-    syncSubmissionMethod();
+    const manual = methodSelect?.value === "manual";
+    const quick = methodSelect?.value === "quick";
+    if (proofInput) {
+      proofInput.required = !manual && !quick;
+      if (manual || quick) { proofInput.value = ""; resetEvidenceReview(); }
+    }
+    if (proofField) proofField.hidden = manual || quick;
+    if (noteInput) {
+      noteInput.required = manual;
+      noteInput.minLength = manual ? 10 : 0;
+      if (quick) noteInput.value = "";
+    }
+    if (noteLabel) noteLabel.textContent = manual ? "NAPOMENA ZA ORGANIZATORA *" : "NAPOMENA (OPCIONALNO)";
+    if (manualNoteHelp) manualNoteHelp.hidden = !manual;
     const progressHint = document.querySelector("#activity-form-progress-hint");
     if (quickActive() && progressHint) progressHint.textContent = t("Korak 1: unesi ime i prezime, vrstu aktivnosti, kilometre i datum.");
     updateFormProgress();
