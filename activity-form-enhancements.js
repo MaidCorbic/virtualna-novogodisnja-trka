@@ -165,14 +165,11 @@
           : steps[activeStep].hint;
   };
   methodSelect.addEventListener("change", updateWizardState);
+  // Keep the submission-method selector in step 1 for every method.
+  // Participants must choose manual/quick before the credential fields are validated.
+  panels[0].insertBefore(methodLabel, panels[0].firstChild.nextSibling);
   const syncMethodPlacement = () => {
-    const quick = methodSelect.value === "quick";
-    if (quick) {
-      panels[0].append(methodLabel);
-      if (activeStep !== 0) showStep(0);
-    } else {
-      panels[1].insertBefore(methodLabel, proofField);
-    }
+    if (activeStep !== 0) showStep(0);
     updateWizardState();
   };
   methodSelect.addEventListener("change", syncMethodPlacement);
