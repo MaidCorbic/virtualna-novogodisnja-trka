@@ -221,3 +221,15 @@ html body #tuzla-archive-tool :where(h1,h2,h3,h4,h5,h6,p,span,strong,small,label
 html body #tuzla-archive-tool :where(input,textarea,select){color:#17384e!important;-webkit-text-fill-color:#17384e!important}
 html body #tuzla-archive-tool :where(input,textarea,select)::placeholder{color:#718696!important;-webkit-text-fill-color:#718696!important}
 html body #tuzla-archive-tool .tuzla-pace-tool__input-wrap span{color:#526d7d!important}
+
+
+/* FINAL CONTRAST — all copy inside Moj trkački alat is white; editable fields stay dark-on-light */
+html body #tuzla-archive-tool,
+html body #tuzla-archive-tool :where(h1,h2,h3,h4,h5,h6,p,span,strong,b,small,label,em,i,li,dt,dd,legend,figcaption){
+  color:#fff!important;
+}
+html body #tuzla-archive-tool #archive-approved-km,
+html body #tuzla-archive-tool .tuzla-pace-tool__input-wrap input{
+  color:#17384e!important;
+  -webkit-text-fill-color:#17384e!important;
+}
