@@ -343,7 +343,7 @@ async function inspect(label, contextOptions) {
     }, true);
   });
   page.on("console", message => {
-    if (message.type() === "error" && !/https:\/\/api\.github\.com\/repos\/MaidCorbic\/virtualna-novogodisnja-trka\/commits\?per_page=1/.test(message.location().url || "")) {
+    if (message.type() === "error" && !/https:\/\/api\.github\.com\/repos\/MaidCorbic\/virtualna-novogodisnja-trka\/commits\?per_page=1/.test(message.location().url || "") && !/https:\/\/sportsport\.ba\/assets\/pictures\//i.test(message.location().url || "")) {
       const location = message.location();
       failures.push(`${label}: console error: ${message.text()} at ${location.url || "unknown"}:${location.lineNumber || 0}:${location.columnNumber || 0}`);
     }

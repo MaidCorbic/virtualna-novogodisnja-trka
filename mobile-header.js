@@ -16,15 +16,17 @@
     if (isVisible === lastFooterState) return;
     lastFooterState = isVisible;
     header.classList.toggle("is-footer-visible", isVisible);
-    header.setAttribute("aria-hidden", String(isVisible));
-    if ("inert" in header) header.inert = isVisible;
+    const preserveOpenMenu = isVisible && menu?.classList.contains("is-open");
+    header.setAttribute("aria-hidden", String(isVisible && !preserveOpenMenu));
+    if ("inert" in header) header.inert = isVisible && !preserveOpenMenu;
 
     if (isVisible) {
-      if (menu && menuButton) {
+      const menuIsOpen = menu?.classList.contains("is-open");
+      if (menu && menuButton && !menuIsOpen) {
         menu.classList.remove("is-open");
         menuButton.setAttribute("aria-expanded", "false");
       }
-      if (accessibilityPanel) accessibilityPanel.open = false;
+      if (accessibilityPanel && !preserveOpenMenu) accessibilityPanel.open = false;
     }
   };
 
