@@ -627,19 +627,31 @@ html[data-theme="light"] #poredak .public-club-ranking-list > li {
 
 
 
-/* Gold certificate icon aligned directly after each participant's ticket icon. */
-#poredak .leaderboard-diploma-icon{
- display:inline-flex;align-items:center;justify-content:center;
- width:38px;height:38px;flex:0 0 38px;margin:0 0 0 10px;padding:6px;
- border:1px solid rgba(193,151,78,.46);border-radius:11px;
- color:#9b7029;background:linear-gradient(145deg,#fffdf6,#f4e6c7);
- box-shadow:0 2px 8px rgba(35,55,75,.09);vertical-align:middle;
- cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,opacity .18s ease;
+
+/* Gold certificate icon: visible beside the bib in every participant row. */
+#poredak .leaderboard-name-and-bib{
+ display:inline-flex!important;align-items:center!important;gap:0!important;
+ flex-wrap:nowrap!important;max-width:100%;
 }
-#poredak .leaderboard-diploma-icon svg{display:block;width:26px;height:26px}
-#poredak .leaderboard-diploma-icon.is-available:hover{transform:translateY(-2px);box-shadow:0 5px 13px rgba(35,55,75,.16)}
-#poredak .leaderboard-diploma-icon.is-locked{opacity:.38;filter:grayscale(.45);cursor:not-allowed}
+#poredak .leaderboard-diploma-icon{
+ display:inline-flex!important;visibility:visible!important;opacity:1!important;
+ align-items:center!important;justify-content:center!important;
+ width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
+ flex:0 0 40px!important;margin:0 0 0 11px!important;padding:6px!important;
+ border:1px solid #c9a45c!important;border-radius:12px!important;
+ color:#946a25!important;background:linear-gradient(145deg,#fffdf6,#f1dfb5)!important;
+ box-shadow:0 2px 9px rgba(35,55,75,.12)!important;
+ vertical-align:middle!important;cursor:pointer;
+}
+#poredak .leaderboard-diploma-icon svg{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;
+}
+#poredak .leaderboard-diploma-icon.is-available:hover{transform:translateY(-2px);box-shadow:0 5px 13px rgba(35,55,75,.18)!important}
+#poredak .leaderboard-diploma-icon.is-locked{opacity:.42!important;filter:grayscale(.35);cursor:not-allowed}
 #poredak .leaderboard-diploma-icon:focus-visible{outline:3px solid #3b8d91;outline-offset:3px}
-#poredak .leaderboard-name-and-bib{display:inline-flex;align-items:center;gap:0;flex-wrap:nowrap}
 #poredak .leaderboard-diploma-icon:disabled{pointer-events:none}
-@media(max-width:700px){#poredak .leaderboard-diploma-icon{width:36px;height:36px;flex-basis:36px;margin-left:9px}}
+@media(max-width:700px){
+ #poredak .leaderboard-diploma-icon{width:37px!important;height:37px!important;min-width:37px!important;min-height:37px!important;flex-basis:37px!important;margin-left:9px!important}
+ #poredak .leaderboard-diploma-icon svg{width:26px!important;height:26px!important}
+}
