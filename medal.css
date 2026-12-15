@@ -302,11 +302,11 @@ main { width: min(920px, calc(100% - 40px)); margin: clamp(38px, 6vw, 72px) auto
 .medal-art-certificate .medal-name {
   position: absolute;
   z-index: 1;
-  top: 64%;
+  top: 65.2%;
   left: 25.4%;
   display: flex;
   width: 49.5%;
-  min-height: 8%;
+  min-height: 6.5%;
   align-items: center;
   justify-content: center;
   margin: 0;
