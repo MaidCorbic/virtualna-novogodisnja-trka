@@ -1,0 +1,183 @@
+/* MOBILE DATE CARDS + ACTIVITY EVIDENCE EXAMPLES — edge and type refinement.
+   Mobile-only visual adjustments. No markup or behavior changes. */
+
+@media (max-width: 760px) {
+  /* Keep the date timeline cards inside the dates panel. */
+  html body #glavni-sadrzaj #rokovi.dates-section,
+  html body #glavni-sadrzaj #rokovi .date-timeline,
+  html body #glavni-sadrzaj #rokovi .date-row {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  html body #glavni-sadrzaj #rokovi .date-row {
+    grid-template-columns: 34px minmax(0, 1fr) !important;
+    align-items: start !important;
+    column-gap: 10px !important;
+  }
+
+  html body #glavni-sadrzaj #rokovi .date-row > div:not(.date-marker) {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  /* The 01 registration label should have the same visual weight as nearby
+     date labels, without oversized tracking or awkward wrapping. */
+  html body #glavni-sadrzaj #rokovi .date-row.date-registration .date-type {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 0 6px !important;
+    color: #8e6b36 !important;
+    font: 850 9px/1.4 Inter, system-ui, sans-serif !important;
+    letter-spacing: .055em !important;
+    text-align: left !important;
+    white-space: normal !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    text-wrap: pretty !important;
+  }
+
+  html[data-theme="dark"] body #glavni-sadrzaj #rokovi .date-row.date-registration .date-type,
+  html[data-palette="dark"] body #glavni-sadrzaj #rokovi .date-row.date-registration .date-type {
+    color: #b7d1e2 !important;
+  }
+
+  /* Activity proof outer panel: ensure its padding is included in its width. */
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+    padding: 15px 11px !important;
+    overflow: hidden !important;
+  }
+
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples * {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+  }
+
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 18px 0 4px !important;
+    padding: 12px 10px !important;
+    border-radius: 15px !important;
+    overflow: hidden !important;
+  }
+
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples > .activity-proof-examples-heading,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples > .activity-proof-example-grid,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples > .activity-proof-example-note {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples > .activity-proof-examples-heading {
+    margin-top: 3px !important;
+    margin-bottom: 13px !important;
+    padding-inline: 2px !important;
+  }
+
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples > .activity-proof-example-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 11px !important;
+    border-radius: 13px !important;
+    overflow: hidden !important;
+  }
+
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example-topline {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 7px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-route,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-crop {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-header {
+    min-width: 0 !important;
+    padding: 9px 10px !important;
+  }
+
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-body {
+    min-width: 0 !important;
+    gap: 9px !important;
+    padding: 10px !important;
+  }
+
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-route svg,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-app-crop svg {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples > .activity-proof-example-note {
+    margin-top: 12px !important;
+    margin-bottom: 2px !important;
+    padding: 10px !important;
+    font-size: 10.5px !important;
+    line-height: 1.55 !important;
+  }
+}
+
+@media (max-width: 380px) {
+  html body #glavni-sadrzaj #rokovi .date-row.date-registration .date-type {
+    font-size: 8.7px !important;
+    letter-spacing: .045em !important;
+  }
+
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide {
+    padding-inline: 9px !important;
+  }
+
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples {
+    padding: 10px 8px !important;
+  }
+
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-example {
+    padding: 9px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples *,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples *::before,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
