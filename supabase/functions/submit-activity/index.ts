@@ -117,7 +117,7 @@ Deno.serve(async (req) => {
     const code = String(form.get("participant_code") || "").trim().toUpperCase();
     const token = String(form.get("access_token") || "").trim();
     const emailSessionToken = String(form.get("email_session_token") || "").trim();
-    const participantName = String(form.get("participant_name") || "").trim().replace(/\\s+/g, " ");
+    const participantName = String(form.get("participant_name") || "").trim().replace(/\s+/g, " ");
     const requestId = String(form.get("submission_request_id") || "").trim();
     const traceId = crypto.randomUUID();
     console.info(JSON.stringify({ event: "activity_submission_started", trace_id: traceId, request_id: requestId }));
