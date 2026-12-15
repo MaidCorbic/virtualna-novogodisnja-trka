@@ -539,7 +539,7 @@ async function inspect(label, contextOptions) {
       const header = document.querySelector(".site-header");
       const groups = [...document.querySelectorAll("#glavna-navigacija > .nav-mobile-group:not(.nav-group-support)")];
       const rect = node => { const r=node.getBoundingClientRect(); const s=getComputedStyle(node); return {display:s.display,left:Math.round(r.left),right:Math.round(r.right),top:Math.round(r.top),bottom:Math.round(r.bottom),width:Math.round(r.width),gridColumn:s.gridColumn}; };
-      return { viewport:window.innerWidth, nav:nav?{...rect(nav),clientWidth:nav.clientWidth,scrollWidth:nav.scrollWidth}:null, header:header?{...rect(header),clientWidth:header.clientWidth,scrollWidth:header.scrollWidth}:null, groups:groups.map(rect) };
+      const children=nav?[...nav.children].map(node=>({...rect(node),className:node.className,clientWidth:node.clientWidth,scrollWidth:node.scrollWidth,children:[...node.children].map(child=>({...rect(child),className:child.className,clientWidth:child.clientWidth,scrollWidth:child.scrollWidth}))})):[]; return { viewport:window.innerWidth, nav:nav?{...rect(nav),clientWidth:nav.clientWidth,scrollWidth:nav.scrollWidth}:null, header:header?{...rect(header),clientWidth:header.clientWidth,scrollWidth:header.scrollWidth}:null, groups:groups.map(rect), children };
     })(),
     desktopNavigationHealthy: (() => {
       if (window.innerWidth <= 760) return true;
