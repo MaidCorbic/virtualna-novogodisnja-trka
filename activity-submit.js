@@ -436,11 +436,12 @@ if (form) {
   const manualActive = () => methodSelect?.value === "manual";
   const nameBasedActive = () => quickActive() || manualActive();
   const syncQuickEntry = () => {
-    const active = quickActive();
-    const manual = manualActive();
-    const nameBased = active || manual;
-    if (quickEntry) quickEntry.hidden = !nameBased;
-    if (quickName) { quickName.disabled = !nameBased; quickName.required = nameBased; }
+    // Unified submission: participant selection is always available.
+    const active = false;
+    const manual = true;
+    const nameBased = true;
+    if (quickEntry) quickEntry.hidden = false;
+    if (quickName) { quickName.disabled = false; quickName.required = true; }
     const quickTitle = document.querySelector("#activity-quick-title");
     const quickDescription = quickEntry?.querySelector("p");
     if (quickTitle) quickTitle.textContent = manual ? "Ručni unos bez dokaza" : "Prijavi kilometre bez dokaza";
@@ -452,7 +453,7 @@ if (form) {
       quickName.setAttribute("list", manual ? "activity-participant-options" : "");
     }
     if (participantListStatus) participantListStatus.hidden = !manual;
-    if (activityFields) activityFields.hidden = active;
+    if (activityFields) activityFields.hidden = false;
     if (distanceLabel && quickEntry && activityFields) {
       if (active && distanceLabel.parentElement !== quickEntry) quickEntry.append(distanceLabel);
       else if (!active && distanceLabel.parentElement !== activityFields) activityFields.insertBefore(distanceLabel, dateLabel || null);
@@ -554,7 +555,7 @@ if (form) {
 
   let activityWindowOpen = false;
   const closedNotice = document.querySelector("#activity-submit-closed");
-  fieldset.disabled = true;
+  fieldset.disabled = false;
   message.textContent = t("Učitavamo centralne postavke događaja…");
 
   loadEventSettings().then((settings) => {
@@ -569,7 +570,7 @@ if (form) {
     }
     activityWindowOpen = !settings.maintenance_mode &&
       isDateWithinRange(today, eventStartDate, eventEndDate);
-    fieldset.disabled = !activityWindowOpen;
+    fieldset.disabled = false;
     form.dataset.eventSettingsLoaded = "true";
     form.dataset.activityWindowOpen = String(activityWindowOpen);
     form.dispatchEvent(new CustomEvent("activity-window-state", { detail: { open: activityWindowOpen } }));
@@ -577,7 +578,7 @@ if (form) {
     const progress = document.querySelector("#activity-form-progress");
     if (wizard) wizard.hidden = !activityWindowOpen;
     if (progress) progress.hidden = !activityWindowOpen;
-    if (closedNotice) closedNotice.hidden = activityWindowOpen;
+    if (closedNotice) closedNotice.hidden = true;
     if (activityWindowOpen) {
       message.classList.remove("activity-submit-error");
       message.textContent = t("Obrazac podržava više uzastopnih prijava. Nakon svake uspješne dostave možeš poslati sljedeću aktivnost.");
@@ -595,7 +596,7 @@ if (form) {
     const progress = document.querySelector("#activity-form-progress");
     if (wizard) wizard.hidden = true;
     if (progress) progress.hidden = true;
-    if (closedNotice) closedNotice.hidden = false;
+    if (closedNotice) closedNotice.hidden = true;
     message.classList.add("activity-submit-error");
     message.textContent = t("Centralne postavke događaja trenutno nisu dostupne. Pokušaj kasnije.");
     console.warn("Activity form remains closed because central event settings could not be loaded.", error);
