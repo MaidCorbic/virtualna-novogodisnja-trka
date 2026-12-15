@@ -155,6 +155,18 @@ Deno.serve(async (req: Request) => {
       return json(200, { success: true, session_token: result.sessionToken, sender_label: result.senderLabel, expires_in: 14400 });
     }
 
+    if (action === "revoke") {
+      const token = String(body?.session_token || "").trim();
+      if (!/^[0-9a-f]{64}$/i.test(token)) return json(400, { error: "Chat sesija nije ispravna." });
+      const tokenHash = await keyedHash(serviceKey, "race-chat-session:" + token);
+      const { error: revokeError } = await db.from("race_chat_sessions")
+        .update({ revoked_at: new Date().toISOString() })
+        .eq("token_hash", tokenHash)
+        .is("revoked_at", null);
+      if (revokeError) throw revokeError;
+      return json(200, { success: true });
+    }
+
     if (action === "list") {
       if (body?.session_token) {
         const session = await getParticipantSession(body.session_token);
