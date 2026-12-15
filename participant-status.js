@@ -314,19 +314,17 @@ if (form) {
         }));
       }
 
-      if (record.achievement_approved === true && record.verification_id) {
+      if (approvedKm >= 4) {
         const diplomaLink = document.createElement("a");
         diplomaLink.className = "participant-diploma-link";
         diplomaLink.href = "./medal.html?code=" + encodeURIComponent(record.participant_code);
-        diplomaLink.textContent = t("Otvori digitalnu finisher karticu i diplomu");
+        diplomaLink.textContent = t("Preuzmi personalizovanu diplomu i finisher karticu");
         result.append(diplomaLink);
 
-        // Prikaz startnog broja u javnoj sekciji priznanja nakon privatne provjere.
-        const serial = String(record.participant_code || "").match(/(\d+)$/)?.[1];
-        const awardCard = document.getElementById("finisher-start-number-award");
-        if (awardCard && serial) {
-          const value = awardCard.querySelector("[data-finisher-start-number]");
-          awardCard.hidden = false;
+        // Startni broj se prikazuje samo ako je serverski izdata potvrda.
+        if (record.achievement_approved === true && record.verification_id) {
+          const awardCard = document.getElementById("finisher-start-number-award");
+          if (awardCard) awardCard.hidden = false;
         }
       }
       const note = document.createElement("p");
