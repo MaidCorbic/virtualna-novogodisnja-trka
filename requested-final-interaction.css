@@ -274,3 +274,17 @@ html body #registracijski-obrazac #registration-form .registration-field select,
 html body #registracijski-obrazac #registration-form .registration-field textarea {
   background-color: #ffffff !important;
 }
+
+
+/* Use an opaque dark base for dark-theme registration controls; keep readable foreground text. */
+html[data-theme="dark"] #registracijski-obrazac #registration-form .registration-field input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-palette="dark"] #registracijski-obrazac #registration-form .registration-field input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-theme="dark"] #registracijski-obrazac #registration-form .registration-field select,
+html[data-palette="dark"] #registracijski-obrazac #registration-form .registration-field select,
+html[data-theme="dark"] #registracijski-obrazac #registration-form .registration-field textarea,
+html[data-palette="dark"] #registracijski-obrazac #registration-form .registration-field textarea {
+  background: #10263a !important;
+  background-color: #10263a !important;
+  background-image: none !important;
+  color: #f0f6fb !important;
+}
