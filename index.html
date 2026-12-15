@@ -212,7 +212,7 @@
   <link rel="stylesheet" href="./participant-search-redesign.css?v=20261215-01">
   <link rel="stylesheet" href="./mobile-dates-activity-fit.css?v=20261215-04">
   <link rel="stylesheet" href="./requested-ui-refinements.css?v=20261215-01">
-  <link rel="stylesheet" href="./race-chat.css?v=20261215-03">
+  <link rel="stylesheet" href="./race-chat-widget.css?v=20261215-01">
 </head>
 <body>
 
@@ -448,23 +448,6 @@
               <button class="hero-carousel-dot" type="button" data-carousel-dot="6" aria-label="I love Tuzla" aria-current="false"></button>
               <button class="hero-carousel-dot" type="button" data-carousel-dot="7" aria-label="Jalska džamija" aria-current="false"></button>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section race-chat-home-section" id="zajednica" aria-labelledby="race-chat-home-title">
-      <div class="wrap">
-        <div class="race-chat-home-heading">
-          <span class="section-kicker">ZAJEDNICA TRKAČA · BETA</span>
-          <h2 id="race-chat-home-title">Druženje, podrška i važne informacije na jednom mjestu.</h2>
-          <p>Pridruži se zajedničkom razgovoru učesnika. Organizator ovdje objavljuje važne informacije, a trkači mogu razmjenjivati iskustva i međusobno se bodriti.</p>
-        </div>
-        <div id="race-chat-home-host" class="race-chat-home-host">
-          <div class="race-chat-home-locked">
-            <strong>Chat je dostupan odobrenim učesnicima.</strong>
-            <p>Prijavi se u „Moj trkački napredak“ da otvoriš razgovor. Nakon prijave, chat će se prikazati ovdje na početnoj stranici.</p>
-            <a href="#provjera-statusa" class="race-chat-home-login">Prijava učesnika</a>
           </div>
         </div>
       </div>
@@ -2007,7 +1990,7 @@ n>
       { selector: ".community-stats", sources: ["./public-data.js?v=20261205-01"] },
       { selector: "#public-event-notice", idle: true, sources: ["./public-notice.js?v=20261203-03"] },
       { selector: "#registracijski-obrazac", sources: ["./registration.js?v=20261214-08", "./participant-achievements.js?v=20261203-03"] },
-      { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261215-07"] },
+      { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261215-08"] },
       // Activity form is initialized statically below; it must not depend on scroll observer timing.
       { selector: "#rezultati", sources: ["./event-extras.js?v=20261215-09"] },
       { selector: "#activity-feed", sources: ["./activity-feed.js?v=20261205-01"] },
@@ -2125,5 +2108,6 @@ n>
     </div>
   </aside>
 
+<script type="module" src="./race-chat-widget.js?v=20261215-01"></script>
 </body>
 </html>
