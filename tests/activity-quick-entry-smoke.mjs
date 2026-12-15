@@ -69,7 +69,7 @@ try {
   await method.selectOption("quick");
   await name.fill("QA Test Participant");
   await form.locator('[name="activity_type"]').selectOption("running");
-  await form.locator('[name="distance_km"]').fill("3");
+  await form.locator('[name="distance_km"]').fill("4");
   const date = form.locator('[name="activity_date"]');
   await date.fill(await date.getAttribute("min") || "2026-12-15");
   const next = page.locator(".activity-wizard-nav__next");
