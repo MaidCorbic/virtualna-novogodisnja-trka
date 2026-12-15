@@ -1245,3 +1245,9 @@ body:has(#login-panel:not([hidden])) .login-panel{width:min(1000px,100%);margin:
   #admin-operations-centre .operations-card-wide:has(#operations-check-results)>.section-heading{align-items:flex-start;flex-direction:column}
   #operations-run-checks{width:100%}
 }
+
+
+/* Keep the dark brand panel's base color explicit beneath its gradient in both themes. */
+#login-panel .login-brand-panel {
+  background-color: #102b46 !important;
+}
