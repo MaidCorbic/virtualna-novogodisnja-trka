@@ -626,20 +626,20 @@ html[data-theme="light"] #poredak .public-club-ranking-list > li {
 }
 
 
-/* Compact award action inside each eligible participant row. */
-#poredak .leaderboard-row-diploma{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:42px;height:42px;margin:0 0 0 9px;padding:8px;
-  border:1px solid rgba(193,151,78,.48);border-radius:13px;
-  color:#936b2b;background:linear-gradient(145deg,#fffaf0,#f1e4c9);
-  box-shadow:0 3px 10px rgba(35,55,75,.10);
-  cursor:pointer;vertical-align:middle;
-  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+
+/* Gold certificate icon aligned directly after each participant's ticket icon. */
+#poredak .leaderboard-diploma-icon{
+ display:inline-flex;align-items:center;justify-content:center;
+ width:38px;height:38px;flex:0 0 38px;margin:0 0 0 10px;padding:6px;
+ border:1px solid rgba(193,151,78,.46);border-radius:11px;
+ color:#9b7029;background:linear-gradient(145deg,#fffdf6,#f4e6c7);
+ box-shadow:0 2px 8px rgba(35,55,75,.09);vertical-align:middle;
+ cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,opacity .18s ease;
 }
-#poredak .leaderboard-row-diploma svg{display:block;width:25px;height:25px;flex:0 0 25px}
-#poredak .leaderboard-row-diploma:hover{transform:translateY(-2px);background:#fff3d9;box-shadow:0 6px 15px rgba(35,55,75,.16)}
-#poredak .leaderboard-row-diploma:focus-visible{outline:3px solid #3b8d91;outline-offset:3px}
-#poredak .leaderboard-row-diploma:disabled{opacity:.55;cursor:wait}
-@media(max-width:700px){
- #poredak .leaderboard-row-diploma{width:40px;height:40px;margin-left:7px}
-}
+#poredak .leaderboard-diploma-icon svg{display:block;width:26px;height:26px}
+#poredak .leaderboard-diploma-icon.is-available:hover{transform:translateY(-2px);box-shadow:0 5px 13px rgba(35,55,75,.16)}
+#poredak .leaderboard-diploma-icon.is-locked{opacity:.38;filter:grayscale(.45);cursor:not-allowed}
+#poredak .leaderboard-diploma-icon:focus-visible{outline:3px solid #3b8d91;outline-offset:3px}
+#poredak .leaderboard-name-and-bib{display:inline-flex;align-items:center;gap:0;flex-wrap:nowrap}
+#poredak .leaderboard-diploma-icon:disabled{pointer-events:none}
+@media(max-width:700px){#poredak .leaderboard-diploma-icon{width:36px;height:36px;flex-basis:36px;margin-left:9px}}
