@@ -2023,6 +2023,7 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
 /* Compact the desktop navigation at tablet-width desktop viewports. */
 @media (hover: hover) and (pointer: fine) and (min-width: 951px) and (max-width: 1279px) {
   .site-header .header-inner { gap: 8px !important; }
+  .site-header #glavna-navigacija .nav-group-support { display: none !important; }
   .site-header .brand { flex: 0 0 132px !important; width: 132px !important; min-width: 132px !important; max-width: 132px !important; gap: 7px !important; }
   .site-header .brand-logo { flex: 0 0 38px !important; width: 38px !important; height: 38px !important; }
   .site-header .brand-copy strong { font-size: 12px !important; }
