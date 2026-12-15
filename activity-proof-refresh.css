@@ -1,0 +1,38 @@
+/* Activity proof examples moved above the submission card */
+.activity-proof-guide{
+ display:block;width:min(100%,1120px);margin:0 auto 18px;padding:clamp(16px,2.4vw,26px);
+ border:1px solid var(--line,#dfe6ed);border-radius:18px;
+ background:var(--paper,#fff);box-shadow:0 12px 34px rgba(12,34,54,.07);
+}
+.activity-proof-guide-heading{max-width:760px;margin:0 auto 16px;text-align:center}
+.activity-proof-guide-heading h3{margin:5px 0 8px}
+.activity-proof-guide-heading p{margin:0;color:var(--muted,#667789);line-height:1.65}
+.activity-proof-examples{margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.activity-proof-examples-summary{
+ display:flex;align-items:center;justify-content:center;gap:9px;width:max-content;max-width:100%;
+ margin:0 auto 14px;padding:10px 15px;border:1px solid var(--line,#dfe6ed);border-radius:999px;
+ background:var(--paper-soft,#f6f8fa);color:var(--ink,#14263a);font-size:12px;font-weight:800;cursor:pointer;list-style:none;
+}
+.activity-proof-examples-summary::-webkit-details-marker{display:none}
+.activity-proof-examples-summary:after{content:"+";font-size:17px;line-height:1;color:var(--blue,#2c6c9a)}
+.activity-proof-examples[open]>.activity-proof-examples-summary:after{content:"−"}
+.activity-proof-examples-heading{margin:0 auto 15px;text-align:center}
+.activity-proof-examples-heading h4{margin:4px 0 7px}
+.activity-proof-examples-heading p{margin:0;color:var(--muted,#667789);font-size:12px;line-height:1.6}
+.activity-proof-example-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.activity-proof-example{min-width:0;padding:15px;border:1px solid var(--line,#dfe6ed);border-radius:14px;background:var(--paper-soft,#f7f9fb)}
+.activity-proof-example--valid{border-top:3px solid #23845b}
+.activity-proof-example--invalid{border-top:3px solid #b84b4b}
+.activity-proof-example-copy ul{padding:0;list-style:none}
+.activity-proof-example-copy li{display:flex;gap:8px;align-items:flex-start}
+.activity-proof-example-note{margin:14px 0 0;padding:11px 13px;border-radius:10px;background:var(--paper-soft,#f6f8fa);font-size:11px;line-height:1.65}
+.activity-submit-card{margin-top:0}
+#activity-submit-message:empty{display:none}
+@media(max-width:760px){
+ .activity-proof-guide{width:100%;margin:0 auto 13px;padding:14px;border-radius:14px}
+ .activity-proof-guide-heading{margin-bottom:12px;text-align:left}
+ .activity-proof-examples-summary{width:100%;justify-content:space-between;border-radius:10px;text-align:left}
+ .activity-proof-example-grid{grid-template-columns:1fr;gap:10px}
+ .activity-proof-example{padding:12px}
+ .activity-proof-example-note{font-size:10px}
+}
