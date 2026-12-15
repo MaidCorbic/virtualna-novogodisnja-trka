@@ -130,11 +130,14 @@ Deno.serve(async (req) => {
     const participantPhoto = form.get("participant_photo");
 
     const quickMode = submissionMethod === "quick";
-    if (quickMode && (participantName.length < 2 || participantName.length > 120 || emailSessionToken || code || token)) return json(400, { error: "Unesi ime i prezime učesnika." });
-    if (!quickMode && !emailSessionToken && (!/^VNT27-[0-9]{6}$/.test(code) || token.length < 32 || token.length > 200)) {
+    const nameBasedMode = quickMode || submissionMethod === "manual";
+    if (nameBasedMode && (participantName.length < 2 || participantName.length > 120 || emailSessionToken || code || token)) {
+      return json(400, { error: "Odaberi ime i prezime učesnika sa ponuđene liste." });
+    }
+    if (!nameBasedMode && !emailSessionToken && (!/^VNT27-[0-9]{6}$/.test(code) || token.length < 32 || token.length > 200)) {
       return json(400, { error: "Potvrdi e-mail adresu ili unesi ispravan učesnički kod i pristupni token." });
     }
-    if (!quickMode && emailSessionToken && !/^[0-9a-f]{64}$/.test(emailSessionToken)) {
+    if (!nameBasedMode && emailSessionToken && !/^[0-9a-f]{64}$/.test(emailSessionToken)) {
       return json(400, { error: "E-mail potvrda nije ispravna. Potvrdi adresu ponovo." });
     }
     if (!/^[0-9a-f-]{36}$/i.test(requestId)) {
@@ -153,7 +156,6 @@ Deno.serve(async (req) => {
       return json(400, { error: "Datum aktivnosti nije ispravan." });
     }
     if (note.length > 500) return json(400, { error: "Napomena može sadržavati najviše 500 znakova." });
-    if (submissionMethod === "manual" && note.length < 10) return json(400, { error: "Za ručni unos napiši napomenu od najmanje 10 znakova." });
     if (submissionMethod === "evidence" && (!(proof instanceof File) || proof.size < 1 || proof.size > 10 * 1024 * 1024)) {
       return json(400, { error: "Dodaj dokaz u dozvoljenom formatu, veličine do 10 MB." });
     }
@@ -166,8 +168,9 @@ Deno.serve(async (req) => {
         ? proof.type
         : mimeByExtension[proof.name.split(".").pop()?.toLowerCase() || ""] || "")
       : "";
-    if (submissionMethod === "evidence" && !allowedFileTypes.includes(proofMimeType)) {
-      return json(400, { error: "Dozvoljeni su JPG, PNG, WEBP ili PDF fajlovi." });
+    if (proof instanceof File && proof.size > 0 &&
+        (proof.size > 10 * 1024 * 1024 || !allowedFileTypes.includes(proofMimeType))) {
+      return json(400, { error: "Dokaz mora biti JPG, PNG, WEBP ili PDF i ne smije biti veći od 10 MB." });
     }
     if (participantPhoto instanceof File && participantPhoto.size > 0) {
       if (participantPhoto.size > 5 * 1024 * 1024) return json(400, { error: "Fotografija može biti velika najviše 5 MB." });
@@ -207,9 +210,9 @@ Deno.serve(async (req) => {
       return json(403, { error: "Period dostave aktivnosti nije otvoren." });
     }
     let participant: { participant_id?: string; registration_status?: string; registration_date?: string } | null = null;
-    if (quickMode) {
+    if (nameBasedMode) {
       const { data: matches, error: matchError } = await admin.rpc("resolve_quick_activity_participant", { p_full_name: participantName });
-      if (matchError) { console.error("Quick activity participant lookup failed:", matchError.message); return json(503, { error: "Provjera imena učesnika trenutno nije dostupna." }); }
+      if (matchError) { console.error("Name-based activity participant lookup failed:", matchError.message); return json(503, { error: "Provjera imena učesnika trenutno nije dostupna." }); }
       if (!Array.isArray(matches) || matches.length === 0) return json(404, { error: "Ime nije pronađeno među odobrenim učesnicima. Provjeri unos ili koristi potvrdu e-maila." });
       if (matches.length !== 1) return json(409, { error: "Postoji više učesnika s ovim imenom. Koristi potvrdu e-maila ili učesnički kod i token." });
       const match = matches[0];
@@ -282,7 +285,7 @@ Deno.serve(async (req) => {
 
     let bytes: Uint8Array | null = null;
     let proofSha256: string | null = null;
-    if (submissionMethod === "evidence" && proof instanceof File) {
+    if (proof instanceof File && proof.size > 0) {
       bytes = new Uint8Array(await proof.arrayBuffer());
       if (!validFileSignature(bytes, proofMimeType)) return json(400, { error: "Sadržaj fajla ne odgovara odabranom formatu." });
       const digestBuffer = new ArrayBuffer(bytes.byteLength);
@@ -414,7 +417,7 @@ Deno.serve(async (req) => {
 
 
     let objectPath: string | null = null;
-    if (submissionMethod === "evidence" && proof instanceof File && bytes) {
+    if (proof instanceof File && proof.size > 0 && bytes) {
       const extension = ({ "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp", "application/pdf":"pdf" } as Record<string,string>)[proofMimeType];
       objectPath = `${participant.participant_id}/${crypto.randomUUID()}.${extension}`;
       const { error: uploadError } = await admin.storage.from("activity-proofs").upload(objectPath, bytes, {
