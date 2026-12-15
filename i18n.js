@@ -1139,8 +1139,7 @@
   applyLanguage(savedLang);
 
   const themeChoices = [
-    { id: "light", bs: "Svijetla", en: "Light", de: "Hell", icon: "☀" },
-    { id: "dark", bs: "Tamna", en: "Dark", de: "Dunkel", icon: "☾" }
+    { id: "light", bs: "Svijetla", en: "Light", de: "Hell", icon: "☀" }
   ];
   const themeMenu = document.createElement("div");
   themeMenu.className = "theme-menu";
