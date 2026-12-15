@@ -158,10 +158,9 @@
   justify-content: center !important;
   text-align: center !important;
   position: relative !important;
-  padding-right: 36px !important;
   gap: 12px !important;
   margin: 0 0 19px !important;
-  padding: 3px 0 14px !important;
+  padding: 3px 36px 14px !important;
   border-bottom: 1px solid rgba(91, 137, 166, .2) !important;
   color: #8c6b39 !important;
   font-size: 9px !important;

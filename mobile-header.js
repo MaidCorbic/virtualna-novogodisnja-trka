@@ -16,7 +16,8 @@
     if (isVisible === lastFooterState) return;
     lastFooterState = isVisible;
     const preserveOpenMenu = isVisible && menu?.classList.contains("is-open");
-    header.classList.toggle("is-footer-visible", isVisible && !preserveOpenMenu);
+    header.classList.toggle("is-footer-visible", isVisible);
+    if (preserveOpenMenu) header.classList.remove("is-footer-visible");
     header.setAttribute("aria-hidden", String(isVisible && !preserveOpenMenu));
     if ("inert" in header) header.inert = isVisible && !preserveOpenMenu;
 
@@ -25,6 +26,9 @@
       if (menu && menuButton && !menuIsOpen) {
         menu.classList.remove("is-open");
         menuButton.setAttribute("aria-expanded", "false");
+      } else if (menuIsOpen) {
+        // Footer geometry can overlap a long mobile drawer while it is open; keep the drawer visible.
+        header.classList.remove("is-footer-visible");
       }
       if (accessibilityPanel && !preserveOpenMenu) accessibilityPanel.open = false;
     }

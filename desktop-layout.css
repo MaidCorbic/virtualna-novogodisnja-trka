@@ -2075,3 +2075,11 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
 
 /* Tablet drawer administration link: visible, full-width and touch-friendly. */
 @media (min-width: 761px) and (max-width: 1279px) { .site-header #glavna-navigacija .nav-group-settings > .nav-admin { display:inline-flex!important; width:100%!important; min-height:44px!important; box-sizing:border-box!important; align-items:center!important; justify-content:center!important; margin:8px 0 0!important; padding:10px 14px!important; border:1px solid #d6e2ec!important; border-radius:9px!important; background:linear-gradient(135deg,#173b59,#126f70)!important; color:#fff!important; font-weight:800!important; } }
+
+
+/* The mobile drawer is a modal-like panel; do not allow footer visibility styles to collapse it. */
+@media (max-width:1279px) {
+ .site-header:has(#glavna-navigacija.is-open) { visibility:visible !important; opacity:1 !important; pointer-events:auto !important; }
+ .site-header #glavna-navigacija.is-open { display:grid !important; visibility:visible !important; opacity:1 !important; transform:none !important; pointer-events:auto !important; }
+ .site-header #glavna-navigacija.is-open .nav-mobile-group { visibility:visible !important; opacity:1 !important; }
+}

@@ -602,7 +602,7 @@ html[data-palette="dark"] body #glavni-sadrzaj .extended-countdown-shell{
   html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading p.activity-submit-intro-line{
     white-space:normal!important;
     text-wrap:pretty!important;
-    overflow-wrap:normal!important;
+    overflow-wrap:break-word!important;
     font-size:12px!important;
   }
   html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-examples .activity-proof-examples-heading p.activity-proof-desktop-line{
@@ -934,7 +934,7 @@ html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review[data-sta
     margin-right:auto!important;
     white-space:normal!important;
     text-wrap:pretty!important;
-    overflow-wrap:normal!important;
+    overflow-wrap:break-word!important;
   }
   html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading p.activity-submit-intro-line{
     font-size:13px!important;
