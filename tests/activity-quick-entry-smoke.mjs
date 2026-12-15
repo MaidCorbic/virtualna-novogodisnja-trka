@@ -64,6 +64,7 @@ try {
   assert.equal(await form.locator('[name="proof"]').evaluate(el => el.required), true, "evidence mode still requires proof");
 
   await method.selectOption("quick");
+  await form.locator(".activity-wizard-panel[data-step=\"1\"]").waitFor({state:"visible"});
   await name.fill("Provjera Brzog Unosa");
   await form.locator('[name="activity_type"]').selectOption("running");
   await form.locator('[name="distance_km"]').fill("3");
