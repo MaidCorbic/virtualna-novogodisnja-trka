@@ -77,20 +77,6 @@ function normalizeCertificateName(value) {
     .join(" ");
 }
 
-function fitCertificateName(name) {
-  const longest = Math.max(...name.split(" ").map((part) => part.length), 1);
-  if (name.length > 30 || longest > 16) return 44;
-  if (name.length > 24) return 50;
-  if (name.length > 18) return 56;
-  return 62;
-}
-
-function buildCertificateSvg() {
-  const name = escapeXml(normalizeCertificateName(medalData.name));
-  const fontSize = fitCertificateName(normalizeCertificateName(medalData.name));
-  const artworkUrl = new URL("./assets/diploma.png?v=20261210-03", location.href).href;
-  return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1536" height="1024" viewBox="0 0 1536 1024"><image href="' + escapeXml(artworkUrl) + '" xlink:href="' + escapeXml(artworkUrl) + '" width="1536" height="1024" preserveAspectRatio="xMidYMid meet"/><rect x="340" y="650" width="860" height="112" rx="14" fill="#fff" fill-opacity=".93"/><text x="770" y="728" fill="#102b55" font-family="Georgia,serif" font-size="' + fontSize + '" font-weight="bold" text-anchor="middle" textLength="800" lengthAdjust="spacingAndGlyphs">' + name + '</text></svg>';
-}
 function buildMedalSvg() {
   const name = escapeXml(medalData.name);
   const code = escapeXml(medalData.code);
@@ -123,17 +109,24 @@ form.addEventListener("submit", async (event) => {
     if (!record || record.registration_status !== "approved") throw new Error("Prijava još nije odobrena ili podaci nisu ispravni.");
     const km = Number(record.approved_kilometres || 0);
     if (km < 4) throw new Error("Za finisher karticu potrebno je najmanje 4 km odobrenih aktivnosti. Trenutno je evidentirano " + km.toFixed(2) + " km.");
-    if (record.achievement_approved !== true || !record.verification_id) throw new Error("Uslov od 4 km je ispunjen, ali automatska potvrda još nije sinhronizovana. Osvježi stranicu za nekoliko trenutaka.");
+    const profileResponse = await raceSupabase.rpc("get_participant_profile", {
+      p_participant_code: code,
+      p_access_token: token
+    });
+    if (profileResponse.error) throw profileResponse.error;
+    const profile = profileResponse.data || {};
+    const fullName = String(profile.full_name || record.display_name || ("Učesnik " + code)).trim();
 
-    const verifyUrl = new URL("./verify.html", location.href);
-    verifyUrl.searchParams.set("id", record.verification_id);
-    const qrDataUrl = makeQrDataUrl(verifyUrl.toString());
+    const verifyUrl = record.verification_id
+      ? new URL("./verify.html?id=" + encodeURIComponent(record.verification_id), location.href).toString()
+      : "";
+    const qrDataUrl = verifyUrl ? makeQrDataUrl(verifyUrl) : null;
 
     medalData = {
-      name: String(record.display_name || ("Učesnik " + code)),
+      name: fullName,
       code,
       km,
-      verifyUrl: verifyUrl.toString(),
+      verifyUrl,
       qrDataUrl
     };
     document.querySelector("#medal-name").textContent = medalData.name;
@@ -142,8 +135,8 @@ form.addEventListener("submit", async (event) => {
     const qrBlock = document.querySelector("#medal-qr-block");
     const qrImage = document.querySelector("#medal-qr");
     const verificationLink = document.querySelector("#medal-verification-link");
-    if (verificationLink) verificationLink.href = verifyUrl.toString();
-    if (verificationShortcut) verificationShortcut.hidden = false;
+    if (verificationLink && verifyUrl) verificationLink.href = verifyUrl;
+    if (verificationShortcut) verificationShortcut.hidden = !verifyUrl;
     if (qrDataUrl) {
       qrImage.src = qrDataUrl;
       qrBlock.hidden = false;
@@ -152,8 +145,8 @@ form.addEventListener("submit", async (event) => {
     }
     result.hidden = false;
     setStatus(qrDataUrl
-      ? "Cilj je odobren. Diploma, finisher kartica i QR provjera su spremni."
-      : "Cilj je odobren. Kartica je spremna, a QR servis trenutno nije dostupan. Koristi link za javnu provjeru ispod diplome.", "success");
+      ? "Cilj je ostvaren. Personalizovana diploma i finisher kartica su spremni."
+      : "Cilj je ostvaren. Diploma i finisher kartica su spremni.", "success");
   } catch (error) {
     setStatus(error?.message || "Provjera trenutno nije uspjela.", "error");
   } finally {
@@ -161,15 +154,70 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
-document.querySelector("#download-medal").addEventListener("click", () => {
+document.querySelector("#download-medal").addEventListener("click", async () => {
   if (!medalData) return;
-  const blob = new Blob([buildCertificateSvg()], { type: "image/svg+xml;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "diploma-" + medalData.code + ".svg";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const button = document.querySelector("#download-medal");
+  button.disabled = true;
+  try {
+    const image = new Image();
+    image.src = new URL("./assets/diploma.png?v=20261215-01", location.href).href;
+    await new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = () => reject(new Error("Predložak diplome trenutno nije dostupan."));
+    });
+    const canvas = document.createElement("canvas");
+    canvas.width = 1536;
+    canvas.height = 1024;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const name = normalizeCertificateName(medalData.name);
+    const maxWidth = 800;
+    const words = name.split(/\s+/);
+    let lines = [name];
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    let fontSize = 62;
+    const setFont = (size) => { ctx.font = "700 " + size + 'px Georgia, "Times New Roman", serif'; };
+    setFont(fontSize);
+    if (ctx.measureText(name).width > maxWidth && words.length > 1) {
+      lines = [];
+      let line = "";
+      for (const word of words) {
+        const candidate = line ? line + " " + word : word;
+        if (line && ctx.measureText(candidate).width > maxWidth) {
+          lines.push(line);
+          line = word;
+        } else line = candidate;
+      }
+      if (line) lines.push(line);
+    }
+    while (fontSize > 25 && Math.max(...lines.map(line => (setFont(fontSize), ctx.measureText(line).width))) > maxWidth) {
+      fontSize -= 1;
+    }
+    if (lines.length > 2) {
+      lines = [lines.slice(0, lines.length - 1).join(" "), lines[lines.length - 1]];
+      while (fontSize > 22 && Math.max(...lines.map(line => (setFont(fontSize), ctx.measureText(line).width))) > maxWidth) fontSize -= 1;
+    }
+    ctx.fillStyle = "rgba(255,255,255,.94)";
+    ctx.fillRect(338, 650, 860, 116);
+    setFont(fontSize);
+    ctx.fillStyle = "#102b55";
+    const lineHeight = Math.min(62, fontSize * 1.15);
+    const startY = 708 - ((lines.length - 1) * lineHeight) / 2;
+    lines.forEach((line, index) => ctx.fillText(line, 768, startY + index * lineHeight, maxWidth));
+    const blob = await new Promise((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error("Diplomu nije moguće izvesti.")), "image/png"));
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "diploma-" + medalData.code + ".png";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1200);
+    setStatus("Personalizovana diploma je preuzeta u PNG formatu.", "success");
+  } catch (error) {
+    setStatus(error?.message || "Preuzimanje diplome nije uspjelo.", "error");
+  } finally {
+    button.disabled = false;
+  }
 });
 
 document.querySelector("#download-finisher-card").addEventListener("click", () => {
