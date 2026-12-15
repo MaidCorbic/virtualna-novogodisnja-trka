@@ -61,3 +61,24 @@
   #aktivnosti.activities-section{padding-block:48px!important}
   .participant-zone .participant-action{background:linear-gradient(145deg,var(--action-soft) 0%,#fff 82%)!important}
 }
+
+
+/* Requested finishing adjustments: white activity heading and square black card frames. */
+#aktivnosti .activity-heading-premium .section-kicker,
+#aktivnosti .activity-heading-premium h2 {
+  color:#fff!important;
+}
+#aktivnosti .activity-tile-premium {
+  border:1px solid #111!important;
+  border-radius:4px!important;
+}
+
+/* Give the registration/deadline block a little more breathing room after activities. */
+.homepage-section-group.registration-countdown-group {
+  margin-top:clamp(30px,4vw,48px)!important;
+}
+@media(max-width:760px){
+  .homepage-section-group.registration-countdown-group {
+    margin-top:30px!important;
+  }
+}
