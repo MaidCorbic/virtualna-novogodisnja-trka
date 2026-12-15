@@ -79,8 +79,8 @@ try {
 
   await name.fill("QA Test Participant");
   const progress = page.locator("#activity-form-progress-hint");
-  await page.waitForFunction(() => /ime i prezime/i.test(document.querySelector("#activity-form-progress-hint")?.textContent || ""));
-  assert.match(await progress.textContent(), /ime i prezime/i);
+  await page.waitForFunction(() => /ime i broj kilometara/i.test(document.querySelector("#activity-form-progress-hint")?.textContent || ""));
+  assert.match(await progress.textContent(), /ime i broj kilometara/i);
 
   await method.evaluate(el => { el.value = "manual"; el.dispatchEvent(new Event("change", { bubbles: true })); });
   assert.equal(await quick.isHidden(), true);
