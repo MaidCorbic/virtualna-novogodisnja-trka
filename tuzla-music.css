@@ -1,0 +1,123 @@
+/* Quiet, centered music feature — desktop and mobile. */
+.tuzla-anthem-section{
+  width:min(980px,calc(100% - 44px))!important;
+  margin:clamp(28px,4vw,48px) auto!important;
+}
+.tuzla-anthem-card{
+  position:relative!important;
+  overflow:hidden!important;
+  padding:clamp(22px,3.4vw,36px)!important;
+  border:1px solid rgba(183,148,91,.3)!important;
+  border-radius:22px!important;
+  background:radial-gradient(ellipse at 50% 0%,rgba(204,167,104,.13),transparent 55%),linear-gradient(145deg,#fbfaf6,#f2f0e9)!important;
+  box-shadow:0 14px 38px rgba(46,40,29,.075),inset 0 1px #fff!important;
+  color:#25384a!important;
+}
+.tuzla-anthem-card:before{content:none!important}
+.tuzla-anthem-card .tuzla-anthem__heading{
+  max-width:650px!important;
+  margin:0 auto 20px!important;
+  text-align:center!important;
+}
+.tuzla-music-kicker{
+  display:inline-flex!important;
+  align-items:center!important;
+  padding:6px 10px!important;
+  border:1px solid rgba(162,121,58,.24)!important;
+  border-radius:999px!important;
+  background:#f3ead8!important;
+  color:#8b642e!important;
+  font:850 9px/1.3 Inter,sans-serif!important;
+  letter-spacing:.13em!important;
+}
+.tuzla-anthem-card .tuzla-anthem__heading h2{
+  margin:11px 0 7px!important;
+  color:#26394a!important;
+  font:850 clamp(24px,3.2vw,34px)/1.13 Sora,Inter,sans-serif!important;
+  letter-spacing:-.04em!important;
+}
+.tuzla-anthem-card .tuzla-anthem__heading p{
+  margin:0 auto!important;
+  color:#687887!important;
+  font:500 13px/1.65 Inter,sans-serif!important;
+}
+.tuzla-music-player{
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  overflow:hidden!important;
+  width:min(720px,100%)!important;
+  aspect-ratio:16/7!important;
+  min-height:210px!important;
+  margin:0 auto!important;
+  border:1px solid rgba(137,112,75,.28)!important;
+  border-radius:17px!important;
+  background:
+    radial-gradient(circle at 50% 48%,rgba(213,177,112,.23),transparent 24%),
+    radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.1),transparent 58%),
+    linear-gradient(140deg,#1b3345,#263f4c 56%,#182d3c)!important;
+  box-shadow:0 12px 28px rgba(32,43,50,.15),inset 0 1px rgba(255,255,255,.08)!important;
+}
+.tuzla-music-player:after{
+  content:"TUZLA · BOSNA I HERCEGOVINA"!important;
+  position:absolute!important;
+  left:0!important;right:0!important;bottom:16px!important;
+  color:rgba(239,224,197,.72)!important;
+  font:800 8px/1.2 Inter,sans-serif!important;
+  letter-spacing:.2em!important;
+  text-align:center!important;
+  pointer-events:none!important;
+}
+.tuzla-music-play{
+  position:relative!important;
+  z-index:1!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:10px!important;
+  min-width:150px!important;
+  min-height:126px!important;
+  padding:14px 22px!important;
+  border:0!important;
+  background:transparent!important;
+  color:#fff!important;
+  cursor:pointer!important;
+  font:750 12px/1.3 Inter,sans-serif!important;
+}
+.tuzla-music-play__icon{
+  display:grid!important;
+  place-items:center!important;
+  width:66px!important;height:66px!important;
+  border:1px solid rgba(255,255,255,.62)!important;
+  border-radius:50%!important;
+  background:linear-gradient(145deg,#f1d9a8,#c69a54)!important;
+  color:#24394a!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.72)!important;
+  transition:transform .18s ease,filter .18s ease!important;
+}
+.tuzla-music-play__icon svg{width:25px!important;height:25px!important;margin-left:3px!important;fill:currentColor!important}
+.tuzla-music-play__label{color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.35)!important}
+.tuzla-music-play:hover .tuzla-music-play__icon{transform:scale(1.06)!important;filter:brightness(1.06)!important}
+.tuzla-music-play:focus-visible{outline:3px solid #f4dba9!important;outline-offset:-5px!important;border-radius:14px!important}
+.tuzla-music-player iframe{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;border:0!important}
+.tuzla-music-player.is-playing{background:#000!important}
+.tuzla-music-player.is-playing:after{display:none!important}
+.tuzla-music-status{
+  margin:10px auto 0!important;
+  color:#788592!important;
+  text-align:center!important;
+  font:500 10px/1.5 Inter,sans-serif!important;
+}
+@media(max-width:760px){
+  .tuzla-anthem-section{width:calc(100% - 28px)!important;margin:24px auto!important}
+  .tuzla-anthem-card{padding:19px 13px 16px!important;border-radius:18px!important}
+  .tuzla-anthem-card .tuzla-anthem__heading{margin-bottom:15px!important}
+  .tuzla-anthem-card .tuzla-anthem__heading h2{font-size:clamp(23px,6.5vw,29px)!important}
+  .tuzla-anthem-card .tuzla-anthem__heading p{font-size:12px!important}
+  .tuzla-music-player{aspect-ratio:4/3!important;min-height:190px!important;border-radius:13px!important}
+  .tuzla-music-play{min-height:120px!important}
+  .tuzla-music-play__icon{width:60px!important;height:60px!important}
+  .tuzla-music-player:after{bottom:12px!important;font-size:7px!important}
+}
+@media(prefers-reduced-motion:reduce){.tuzla-music-play__icon{transition:none!important}}
