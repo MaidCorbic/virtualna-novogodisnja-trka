@@ -110,10 +110,10 @@ Deno.serve(async (req: Request) => {
         return { error: json(401, { error: "Chat sesija je istekla. Ponovo provjeri svoj status prijave." }) };
       }
       const { data: participant, error: participantError } = await db.from("participants")
-        .select("id,participant_code,bib_number,registration_status")
+        .select("id,participant_code,bib_number,full_name,chat_avatar_url,registration_status")
         .eq("id", session.participant_id).eq("registration_status", "approved").maybeSingle();
       if (participantError || !participant?.id) return { error: json(403, { error: "Pristup chatu više nije dostupan." }) };
-      return { participant, senderLabel: bibLabel(participant.bib_number, participant.participant_code) };
+      return { participant, senderLabel: cleanText(participant.full_name) || bibLabel(participant.bib_number, participant.participant_code) };
     }
 
     async function authenticatedParticipant(): Promise<any> {
@@ -128,12 +128,12 @@ Deno.serve(async (req: Request) => {
       const email = String(authData?.user?.email || "").trim().toLowerCase();
       if (authError || !email) return { error: json(401, { error: "E-mail prijava nije potvrđena. Otvori link koji smo poslali na e-mail." }) };
       const { data: participant, error: participantError } = await db.from("participants")
-        .select("id,participant_code,bib_number,registration_status")
+        .select("id,participant_code,bib_number,full_name,chat_avatar_url,registration_status")
         .eq("email", email).eq("registration_status", "approved").maybeSingle();
       if (participantError || !participant?.id) {
         return { error: json(403, { error: "Ova e-mail adresa nije povezana s odobrenom prijavom za trku." }) };
       }
-      return { participant, senderLabel: bibLabel(participant.bib_number, participant.participant_code) };
+      return { participant, senderLabel: cleanText(participant.full_name) || bibLabel(participant.bib_number, participant.participant_code) };
     }
 
     async function getAdmin(): Promise<any> {
@@ -152,8 +152,8 @@ Deno.serve(async (req: Request) => {
 
     async function listMessages(participantId: string | null, adminMode: boolean) {
       let query = db.from("race_chat_messages")
-        .select("id,room_key,sender_role,participant_id,sender_label,body,pinned_at,hidden_at,created_at,seen_at")
-        .eq("room_key", "main").order("created_at", { ascending: false }).limit(adminMode ? 150 : 100);
+        .select("id,room_key,sender_role,participant_id,sender_label,body,pinned_at,hidden_at,created_at,seen_at,avatar_url")
+        .eq("room_key", "main").order("created_at", { ascending: false }).limit(500);
       if (!adminMode) query = query.is("hidden_at", null);
       const { data, error } = await query;
       if (error) throw error;
@@ -165,6 +165,7 @@ Deno.serve(async (req: Request) => {
         pinned_at: row.pinned_at,
         created_at: row.created_at,
         seen_at: row.seen_at,
+        avatar_url: row.avatar_url,
         ...(adminMode ? { hidden_at: row.hidden_at, participant_id: row.participant_id } : {}),
         is_mine: participantId ? row.participant_id === participantId : false
       }));
@@ -184,7 +185,10 @@ Deno.serve(async (req: Request) => {
         console.error("Race chat email session creation failed:", sessionError.message);
         return json(503, { error: "Chat sesiju trenutno nije moguće otvoriti." });
       }
-      return json(200, { success: true, session_token: sessionToken, sender_label: result.senderLabel, expires_in: 14400 });
+      const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\\s+/i, "").trim();
+      const scoped = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false }, global: { headers: { Authorization: "Bearer " + jwt } } });
+      const { data: canClear } = await scoped.rpc("has_event_admin_permission", { p_permission: "support.manage" });
+      return json(200, { success: true, session_token: sessionToken, sender_label: result.senderLabel, avatar_url: result.participant.chat_avatar_url || null, can_clear: canClear === true, expires_in: 14400 });
     }
 
     if (action === "revoke") {
@@ -266,6 +270,40 @@ Deno.serve(async (req: Request) => {
         body: message.body, pinned_at: message.pinned_at, created_at: message.created_at,
         is_mine: participantId ? message.participant_id === participantId : true
       } });
+    }
+
+    if (action === "avatar_upload") {
+      const session = await getParticipantSession(body?.session_token);
+      if (session.error) return session.error;
+      const mime = String(body?.mime_type || "").toLowerCase();
+      const ext = mime === "image/jpeg" ? "jpg" : mime === "image/png" ? "png" : mime === "image/webp" ? "webp" : "";
+      const encoded = String(body?.image_base64 || "").replace(/^data:[^;]+;base64,/, "");
+      if (!ext || !encoded || encoded.length > 2800000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) return json(400, { error: "Odaberi JPG, PNG ili WebP sliku do 2 MB." });
+      const binary = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+      if (binary.byteLength > 2 * 1024 * 1024) return json(413, { error: "Slika može imati najviše 2 MB." });
+      const path = session.participant.id + "." + ext;
+      const { error: uploadError } = await db.storage.from("race-chat-avatars").upload(path, binary, { contentType: mime, upsert: true, cacheControl: "3600" });
+      if (uploadError) throw uploadError;
+      const { data: publicData } = db.storage.from("race-chat-avatars").getPublicUrl(path);
+      const avatarUrl = publicData.publicUrl + "?v=" + Date.now();
+      const { error: updateError } = await db.from("participants").update({ chat_avatar_url: avatarUrl }).eq("id", session.participant.id);
+      if (updateError) throw updateError;
+      return json(200, { success: true, avatar_url: avatarUrl });
+    }
+
+    if (action === "clear") {
+      const admin = await getAdmin();
+      if (admin.error) return admin.error;
+      const { data: rows, error: rowsError } = await db.from("race_chat_messages").select("id").eq("room_key", "main");
+      if (rowsError) throw rowsError;
+      const ids = (rows || []).map((row: any) => row.id);
+      if (ids.length) {
+        const { error: reportsError } = await db.from("race_chat_reports").delete().in("message_id", ids);
+        if (reportsError) throw reportsError;
+      }
+      const { error: clearError } = await db.from("race_chat_messages").delete().eq("room_key", "main");
+      if (clearError) throw clearError;
+      return json(200, { success: true, cleared: ids.length });
     }
 
     if (action === "report") {
