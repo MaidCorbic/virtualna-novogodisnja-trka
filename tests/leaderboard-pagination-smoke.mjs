@@ -59,8 +59,13 @@ try {
     );
     assert.equal(
       await page.locator("#poredak .leaderboard-new-badge").count(),
-      0,
-      "leaderboard-" + width + ": existing first-page participants are not marked NEW"
+      1,
+      "leaderboard-" + width + ": the genuinely new participant is marked on the first page"
+    );
+    assert.equal(
+      await page.locator("#poredak tbody tr.leaderboard-participant-row").nth(6).locator(".leaderboard-new-badge").count(),
+      1,
+      "leaderboard-" + width + ": the NEW badge belongs to the actual recently registered participant"
     );
     assert.equal(
       await page.locator("#poredak .leaderboard-bib-download").count(),
