@@ -309,7 +309,7 @@
   review.className = "activity-final-review";
   review.hidden = true;
   review.setAttribute("aria-labelledby", "activity-final-review-title");
-  review.innerHTML = '<div class="activity-final-review__top"><div><span class="activity-final-review__eyebrow">POSLJEDNJA PROVJERA</span><h3 id="activity-final-review-title">Pregled tvoje prijave</h3><p>Provjeri podatke prije slanja aktivnosti.</p></div><span class="activity-final-review__badge">Pregled</span></div><dl class="activity-final-review__details"></dl><p class="activity-final-review__notice">Validna aktivnost se automatski prihvata nakon serverske provjere. Organizator može naknadno korigovati status ako uoči nepravilnost.</p><button class="activity-final-review__edit" type="button">Vrati se na izmjene</button>';
+  review.innerHTML = '<div class="activity-final-review__top"><div><span class="activity-final-review__eyebrow">POSLJEDNJA PROVJERA</span><h3 id="activity-final-review-title">Pregled tvoje prijave</h3><p>Provjeri podatke prije slanja aktivnosti.</p></div><span class="activity-final-review__badge">Pregled</span></div><dl class="activity-final-review__details"></dl><p class="activity-final-review__notice">Nakon slanja aktivnost ide na pregled organizatora. Kilometri se dodaju rezultatima tek nakon odobrenja.</p><button class="activity-final-review__edit" type="button">Vrati se na izmjene</button>';
   panels[2].insertBefore(review, submitButton);
   const details = review.querySelector("dl");
   const addDetail = (label, value) => {
@@ -361,7 +361,7 @@
     const reviewNotice = review.querySelector(".activity-final-review__notice");
     if (reviewNotice) reviewNotice.textContent = quick
       ? "Brzi unos će provjeriti organizator. Kilometri se dodaju rezultatima tek nakon odobrenja."
-      : "Validna aktivnost se automatski prihvata nakon serverske provjere. Organizator može naknadno korigovati status ako uoči nepravilnost.";
+      : "Aktivnost ide na pregled organizatora. Kilometri se dodaju rezultatima tek nakon odobrenja.";
     previewConfirmed = true;
     review.hidden = false;
     submitButton.textContent = "POTVRDI I POŠALJI";
