@@ -16,13 +16,17 @@
   tokenHint.setAttribute("aria-live", "polite");
   tokenField?.append(tokenHint);
 
-  const tokenToggle = document.createElement("button");
+  let tokenToggle = tokenField?.querySelector(".participant-token-toggle");
+  if (!tokenToggle) {
+    tokenToggle = document.createElement("button");
+    tokenToggle.type = "button";
+    tokenToggle.className = "participant-token-toggle";
+    tokenField?.append(tokenToggle);
+  }
   tokenToggle.type = "button";
-  tokenToggle.className = "participant-token-toggle";
   tokenToggle.textContent = "Prikaži token";
   tokenToggle.setAttribute("aria-pressed", "false");
   tokenToggle.setAttribute("aria-label", "Prikaži ili sakrij pristupni token");
-  tokenField?.append(tokenToggle);
 
   const updateCode = () => {
     let value = String(codeInput.value || "").toUpperCase().replace(/\s+/g, "");
