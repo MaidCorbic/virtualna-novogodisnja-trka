@@ -967,3 +967,49 @@ html body #glavni-sadrzaj .hero-timeline-list p {
     color: #1d3b54 !important;
   }
 }
+
+
+/* Mobile leaderboard surfaces: clean white for regular participants and a
+   clear soft-green finish state. The ranked-number colour remains unchanged. */
+@media (max-width: 900px) {
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table-wrap {
+    background: transparent !important;
+    border-color: rgba(130,160,180,.20) !important;
+    box-shadow: none !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr {
+    background: transparent !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr > td:not(.leaderboard-participant-colour) {
+    background: #ffffff !important;
+    color: #24394b !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr.leaderboard-participant-finisher > td:not(.leaderboard-participant-colour) {
+    background: #e2f5e9 !important;
+    color: #174b35 !important;
+    border-bottom-color: #b9e3ca !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr.leaderboard-participant-finisher > td:nth-child(2) {
+    color: #12452f !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr.leaderboard-participant-finisher > td:nth-child(4) {
+    color: #116342 !important;
+  }
+
+  html[data-palette="dark"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr > td:not(.leaderboard-participant-colour),
+  html[data-theme="dark"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr > td:not(.leaderboard-participant-colour) {
+    background: rgba(255,255,255,.075) !important;
+    color: #edf4f9 !important;
+    border-bottom-color: rgba(255,255,255,.10) !important;
+  }
+  html[data-palette="dark"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr.leaderboard-participant-finisher > td:not(.leaderboard-participant-colour),
+  html[data-theme="dark"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr.leaderboard-participant-finisher > td:not(.leaderboard-participant-colour) {
+    background: rgba(38,158,105,.25) !important;
+    color: #d8ffeb !important;
+    border-bottom-color: rgba(108,224,165,.28) !important;
+  }
+  html[data-palette="dark"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr.leaderboard-participant-finisher > td:nth-child(2),
+  html[data-theme="dark"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr.leaderboard-participant-finisher > td:nth-child(2) {
+    color: #d8ffeb !important;
+  }
+}
