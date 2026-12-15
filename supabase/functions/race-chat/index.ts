@@ -267,6 +267,10 @@ Deno.serve(async (req: Request) => {
       }
       const patch: Record<string, unknown> = {};
       if (operation === "pin") {
+        const { data: target, error: targetError } = await db.from("race_chat_messages")
+          .select("id").eq("id", messageId).is("hidden_at", null).maybeSingle();
+        if (targetError) throw targetError;
+        if (!target) return json(404, { error: "Poruka nije pronađena ili je skrivena." });
         const { error: clearError } = await db.from("race_chat_messages").update({ pinned_at: null, pinned_by: null })
           .eq("room_key", "main").not("pinned_at", "is", null);
         if (clearError) throw clearError;
