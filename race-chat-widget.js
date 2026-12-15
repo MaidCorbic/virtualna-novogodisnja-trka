@@ -248,7 +248,7 @@ function mount() {
   const load = async () => {
     if (!active || !sessionToken) return;
     try {
-      const result = await invoke({ action:"list", session_token:sessionToken });
+      const result = await invoke({ action:"list", session_token:sessionToken, mark_seen:!panel.hidden });
       if (!active) return;
       const messages = Array.isArray(result.messages) ? result.messages : [];
       const hasNewIncoming = !firstMessageLoad && messages.some(m => !previousMessageIds.has(m.id) && !m.is_mine);
