@@ -935,31 +935,16 @@
 
 
             <fieldset disabled>
-              <section class="activity-email-auth" id="activity-email-auth" aria-labelledby="activity-email-auth-title">
-                <span class="activity-email-auth__eyebrow">JEDNOSTAVNIJI PRISTUP</span>
-                <h4 id="activity-email-auth-title">Nemam kod ni token</h4>
-                <p>Unesi e-mail adresu koju si koristio/la prilikom registracije. Poslat ćemo ti jednokratni kod za potvrdu.</p>
-                <label class="registration-field"><span>E-MAIL ADRESA ZA REGISTRACIJU *</span><input name="activity_email" type="email" maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" required placeholder="ime@email.com"></label>
-                <div class="activity-email-auth__actions">
-                  <button class="activity-email-auth__button" id="activity-email-send" type="button">POŠALJI KOD NA E-MAIL</button>
-                </div>
-                <div id="activity-email-code-step" hidden>
-                  <label class="registration-field"><span>ŠESTOCIFRENI KOD IZ E-MAILA *</span><input name="activity_email_code" id="activity-email-code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" disabled placeholder="Npr. 123456"></label>
-                  <button class="activity-email-auth__button activity-email-auth__button--secondary" id="activity-email-verify" type="button" disabled>POTVRDI E-MAIL</button>
-                  <button class="activity-email-auth__button activity-email-auth__button--secondary" id="activity-email-revoke" type="button" hidden>ZAVRŠI E-MAIL SESIJU</button>
-                </div>
-                <p class="activity-email-auth__status" id="activity-email-status" role="status" aria-live="polite">Kod važi 10 minuta i može se iskoristiti samo jednom.</p>
-                <input type="hidden" name="email_session_token" id="activity-email-session-token">
-              </section>
-              <details class="activity-legacy-access" id="activity-legacy-access">
-                <summary>Već imam učesnički kod i pristupni token</summary>
+              <details class="activity-legacy-access" id="activity-legacy-access" open>
+                <summary>Prijava uz dokaz — unesi kod i pristupni token</summary>
                 <div class="activity-legacy-access__fields">
                   <label class="registration-field"><span>JEDINSTVENI KOD UČESNIKA *</span><input name="participant_code" type="text" maxlength="32" pattern="VNT27-[0-9]{6}" required disabled autocomplete="off" placeholder="Npr. VNT27-000001"></label>
                   <label class="registration-field"><span>PRISTUPNI TOKEN *</span><input name="access_token" type="password" minlength="32" maxlength="200" required disabled autocomplete="off" spellcheck="false" placeholder="Token dobijen prilikom registracije"></label>
                 </div>
               </details>
+
               <label class="registration-field"><span>NAČIN PRIJAVE *</span><select name="submission_method" required><option value="evidence">Uz dokaz aktivnosti (preporučeno)</option><option value="manual">Ručni unos bez prilaganja dokaza</option>
-<option value="quick">Brzi unos (ime i kilometri)</option></select><small class="activity-distance-help">Ručni unos traži ime, podatke aktivnosti i napomenu — bez e-mail potvrde, uz pregled organizatora. Brzi unos traži samo ime i kilometražu.</small></label>
+<option value="quick">Brzi unos (ime i kilometri)</option></select><small class="activity-distance-help">Uz dokaz: učesnički kod i token. Ručni unos: izbor učesnika, detalji i napomena. Brzi unos: izbor učesnika i kilometri. Sve prijave pregledava organizator.</small></label>
 <section id="activity-quick-entry" class="activity-quick-entry" hidden aria-labelledby="activity-quick-title">
 
 
@@ -2224,7 +2209,7 @@ n>
       { selector: "#public-event-notice", idle: true, sources: ["./public-notice.js?v=20261203-03"] },
       { selector: "#registracijski-obrazac", sources: ["./registration.js?v=20261214-08", "./participant-achievements.js?v=20261203-03"] },
       { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261215-02"] },
-      { selector: "#dostava-aktivnosti", sources: ["./activity-form-enhancements.js?v=20261215-11", "./activity-submit.js?v=20261215-11"] },
+      { selector: "#dostava-aktivnosti", sources: ["./activity-form-enhancements.js?v=20261215-11", "./activity-submit.js?v=20261215-12"] },
       { selector: "#rezultati", sources: ["./event-extras.js?v=20261215-03"] },
       { selector: "#activity-feed", sources: ["./activity-feed.js?v=20261205-01"] },
       { selector: "[data-community-goal]", sources: ["./community-goal.js?v=20261203-04"] },
