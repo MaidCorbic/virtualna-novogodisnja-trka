@@ -155,6 +155,14 @@
       : steps[activeStep].hint;
   };
   methodSelect.addEventListener("change", updateWizardState);
+  const syncMethodPlacement = () => {
+    const quick = methodSelect.value === "quick";
+    if (quick) panels[0].append(methodLabel);
+    else panels[1].insertBefore(methodLabel, proofField);
+    updateWizardState();
+  };
+  methodSelect.addEventListener("change", syncMethodPlacement);
+
 
   const validateActiveStep = () => {
     const controls = [...panels[activeStep].querySelectorAll("input,select,textarea")].filter((control) => !control.disabled);
