@@ -244,11 +244,10 @@ Deno.serve(async (req: Request) => {
       if (session.error) return session.error;
       const term = cleanText(body?.query);
       if (term.length < 2 || term.length > 80) return json(400, { error: "Pretraga mora imati od 2 do 80 znakova." });
-      const escaped = term.replace(/[\\%_]/g, "\\    if (action === "session") {");
       const { data, error } = await db.from("race_chat_messages")
         .select("id,sender_role,sender_label,body,created_at,participant_id")
         .eq("room_key", "main").is("hidden_at", null)
-        .ilike("body", "%" + escaped + "%")
+        .ilike("body", "%" + term + "%")
         .order("created_at", { ascending: false }).limit(30);
       if (error) throw error;
       return json(200, { success: true, results: (data || []).map(row => ({
