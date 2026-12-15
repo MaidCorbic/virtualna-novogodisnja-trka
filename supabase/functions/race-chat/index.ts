@@ -160,13 +160,21 @@ Deno.serve(async (req: Request) => {
       const rows = (data || []).reverse();
       const messageIds = rows.map((row: Record<string, any>) => row.id);
       const replyIds = [...new Set(rows.map((row: Record<string, any>) => row.reply_to).filter(Boolean))];
-      const [reactionResult, replyResult] = await Promise.all([
+      const [reactionResult, replyResult, readResult] = await Promise.all([
         messageIds.length ? db.from("race_chat_reactions").select("message_id,participant_id,reaction").in("message_id", messageIds) : Promise.resolve({ data: [], error: null }),
-        replyIds.length ? db.from("race_chat_messages").select("id,body,sender_label").in("id", replyIds) : Promise.resolve({ data: [], error: null })
+        replyIds.length ? db.from("race_chat_messages").select("id,body,sender_label").in("id", replyIds) : Promise.resolve({ data: [], error: null }),
+        messageIds.length ? db.from("race_chat_message_reads").select("message_id,participant_id").in("message_id", messageIds) : Promise.resolve({ data: [], error: null })
       ]);
       if (reactionResult.error) throw reactionResult.error;
       if (replyResult.error) throw replyResult.error;
+      if (readResult.error) throw readResult.error;
       const reactionsByMessage: Record<string, any[]> = {};
+      const readsByMessage: Record<string, { count: number; mine: boolean }> = {};
+      for (const read of readResult.data || []) {
+        const state = (readsByMessage[read.message_id] ||= { count: 0, mine: false });
+        state.count++;
+        state.mine ||= participantId === read.participant_id;
+      }
       for (const reaction of reactionResult.data || []) {
         (reactionsByMessage[reaction.message_id] ||= []).push({ emoji: reaction.reaction, count: 1, mine: participantId === reaction.participant_id });
       }
@@ -198,6 +206,8 @@ Deno.serve(async (req: Request) => {
         pinned_at: row.pinned_at,
         created_at: row.created_at,
         seen_at: row.seen_at,
+        read_count: readsByMessage[row.id]?.count || 0,
+        read_by_me: readsByMessage[row.id]?.mine || false,
         ...(adminMode ? { hidden_at: row.hidden_at, participant_id: row.participant_id } : {}),
         is_mine: participantId ? row.participant_id === participantId : false
       }));
@@ -433,22 +443,22 @@ Deno.serve(async (req: Request) => {
       if (body?.session_token) {
         const session = await getParticipantSession(body.session_token);
         if (session.error) return session.error;
-        const unreadResult = await db.from("race_chat_messages").select("id",{count:"exact",head:true}).eq("room_key","main").is("seen_at",null).is("hidden_at",null).or("participant_id.is.null,participant_id.neq."+session.participant.id);
-        if (unreadResult.error) throw unreadResult.error;
+        let messages = await listMessages(session.participant.id, false);
         if (body?.mark_seen !== false) {
-          const seenAt = new Date().toISOString();
-          const { error: seenError } = await db.from("race_chat_messages")
-            .update({ seen_at: seenAt })
-            .eq("room_key", "main").is("seen_at", null).is("hidden_at", null)
-            .or("participant_id.is.null,participant_id.neq." + session.participant.id);
-          if (seenError) throw seenError;
+          const unreadIds = messages.filter(item => !item.is_mine && !item.read_by_me).map(item => item.id);
+          if (unreadIds.length) {
+            const { error: readError } = await db.from("race_chat_message_reads").upsert(
+              unreadIds.map(message_id => ({ message_id, participant_id: session.participant.id, read_at: new Date().toISOString() })),
+              { onConflict: "message_id,participant_id" }
+            );
+            if (readError) throw readError;
+            messages = await listMessages(session.participant.id, false);
+          }
         }
-        const [messages, typingResult] = await Promise.all([
-          listMessages(session.participant.id, false),
-          db.from("race_chat_typing").select("participant_id").neq("participant_id",session.participant.id).gt("updated_at",new Date(Date.now()-12000).toISOString())
-        ]);
+        const unreadCount = messages.filter(item => !item.is_mine && !item.read_by_me).length;
+        const typingResult = await db.from("race_chat_typing").select("participant_id").neq("participant_id",session.participant.id).gt("updated_at",new Date(Date.now()-12000).toISOString());
         if (typingResult.error) throw typingResult.error;
-        return json(200, { success: true, messages, typing_count:(typingResult.data||[]).length, unread_count:unreadResult.count||0 });
+        return json(200, { success: true, messages, typing_count:(typingResult.data||[]).length, unread_count:unreadCount });
       }
       const admin = await getAdmin();
       if (admin.error) return admin.error;
