@@ -3,84 +3,66 @@ import assert from "node:assert/strict";
 
 const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
 const browser = await chromium.launch({ headless: true });
-
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  page.on("pageerror", error => { throw error; });
+  const pageErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
   await page.goto(base, { waitUntil: "domcontentloaded" });
-
-  const section = page.locator("#dostava-aktivnosti");
-  await section.scrollIntoViewIfNeeded();
-  await page.locator("#activity-submit-form").waitFor({ state: "attached", timeout: 15000 });
-  await page.waitForFunction(() => {
-    const form = document.querySelector("#activity-submit-form");
-    return form?.dataset.eventSettingsLoaded === "true";
-  }, null, { timeout: 20000 });
-
+  await page.locator("#dostava-aktivnosti").scrollIntoViewIfNeeded();
   const form = page.locator("#activity-submit-form");
+  await form.waitFor({ state: "attached", timeout: 15000 });
+  await page.waitForFunction(() => document.querySelector("#activity-submit-form")?.dataset.eventSettingsLoaded === "true", null, { timeout: 20000 });
+
   const method = form.locator('[name="submission_method"]');
-  assert.equal(await method.locator('option[value="quick"]').count(), 1, "third submission option exists");
-
-  await method.selectOption("quick");
+  assert.equal(await method.locator('option[value="quick"]').count(), 1);
   const quick = page.locator("#activity-quick-entry");
-  await quick.waitFor({ state: "visible" });
   const name = page.locator("#activity-quick-name");
-  assert.equal(await name.isVisible(), true, "name field is visible");
-  assert.equal(await name.isEnabled(), true, "name field is enabled");
-  assert.equal(await name.getAttribute("required"), "", "name is required");
+  await method.selectOption("quick");
+  await quick.waitFor({ state: "visible" });
+  assert.equal(await name.isEnabled(), true);
+  assert.equal(await name.getAttribute("required"), "");
+  assert.ok(await quick.evaluate(el => el.closest('.activity-wizard-panel[data-step="1"]')));
 
-  const quickState = await form.evaluate(form => ({
-    proofRequired: form.elements.namedItem("proof").required,
-    noteRequired: form.elements.namedItem("participant_note").required,
-    emailRequired: form.elements.namedItem("activity_email").required,
-    codeRequired: form.elements.namedItem("participant_code").required,
-    tokenRequired: form.elements.namedItem("access_token").required,
-    emailSectionHidden: document.querySelector("#activity-email-auth").hidden,
-    legacySectionHidden: document.querySelector("#activity-legacy-access").hidden,
-    proofSectionHidden: document.querySelector("#activity-proof-field").hidden
+  const state = await form.evaluate(f => ({
+    proofRequired: f.elements.namedItem("proof").required,
+    noteRequired: f.elements.namedItem("participant_note").required,
+    emailRequired: f.elements.namedItem("activity_email").required,
+    codeRequired: f.elements.namedItem("participant_code").required,
+    tokenRequired: f.elements.namedItem("access_token").required,
+    emailHidden: document.querySelector("#activity-email-auth").hidden,
+    codeTokenHidden: document.querySelector("#activity-legacy-access").hidden,
+    proofHidden: document.querySelector("#activity-proof-field").hidden
   }));
-  assert.deepEqual(quickState, {
-    proofRequired: false,
-    noteRequired: false,
-    emailRequired: false,
-    codeRequired: false,
-    tokenRequired: false,
-    emailSectionHidden: true,
-    legacySectionHidden: true,
-    proofSectionHidden: true
-  }, "quick mode must require only the participant name (besides common activity fields)");
+  assert.deepEqual(state, { proofRequired:false, noteRequired:false, emailRequired:false, codeRequired:false, tokenRequired:false, emailHidden:true, codeTokenHidden:true, proofHidden:true });
 
-  await name.fill("Provjera Brzog Unosa");
-  assert.equal(await name.inputValue(), "Provjera Brzog Unosa");
-  assert.ok(await quick.evaluate(node => node.closest('[data-step="1"]')), "quick identity field belongs to the first wizard step");
-  assert.match(await page.locator("#activity-form-progress-hint").textContent(), /ime i prezime/i);
+  await name.fill("QA Test Participant");
+  const progress = page.locator("#activity-form-progress-hint");
+  await page.waitForFunction(() => /ime i prezime/i.test(document.querySelector("#activity-form-progress-hint")?.textContent || ""));
+  assert.match(await progress.textContent(), /ime i prezime/i);
 
   await method.selectOption("manual");
-  assert.equal(await quick.isHidden(), true, "quick panel closes when leaving quick mode");
-  assert.equal(await form.locator('[name="proof"]').evaluate(el => el.required), false, "manual mode does not require proof");
-  assert.equal(await form.locator('[name="participant_note"]').evaluate(el => el.required), true, "manual mode still requires its note");
+  assert.equal(await quick.isHidden(), true);
+  assert.equal(await form.locator('[name="participant_note"]').evaluate(el => el.required), true);
+  assert.equal(await form.locator('[name="proof"]').evaluate(el => el.required), false);
 
   await method.selectOption("evidence");
-  assert.equal(await form.locator('[name="proof"]').evaluate(el => el.required), true, "evidence mode still requires proof");
+  assert.equal(await form.locator('[name="proof"]').evaluate(el => el.required), true);
 
   await method.selectOption("quick");
-  await form.locator(".activity-wizard-panel[data-step=\"1\"]").waitFor({state:"visible"});
-  await name.fill("Provjera Brzog Unosa");
+  await name.fill("QA Test Participant");
   await form.locator('[name="activity_type"]').selectOption("running");
   await form.locator('[name="distance_km"]').fill("3");
-  const activityDate = form.locator('[name="activity_date"]');
-  const earliestDate = await activityDate.getAttribute("min");
-  await activityDate.fill(earliestDate || "2026-12-15");
-  await page.locator(".activity-wizard-panel[data-step=\"1\"]").waitFor({state:"visible"});
+  const date = form.locator('[name="activity_date"]');
+  await date.fill(await date.getAttribute("min") || "2026-12-15");
   const next = page.locator(".activity-wizard-nav__next");
   await next.click();
-  assert.equal(await page.locator('[data-step="2"]').isVisible(), true, "quick mode can advance without evidence");
-  assert.equal(await page.locator("#activity-proof-field").isHidden(), true, "proof upload is hidden in quick mode");
+  assert.equal(await page.locator('.activity-wizard-panel[data-step="2"]').isVisible(), true);
+  assert.equal(await page.locator("#activity-proof-field").isHidden(), true);
   await next.click();
-  assert.equal(await page.locator('[data-step="3"]').isVisible(), true, "quick mode can reach the final review step");
-  assert.match(await page.locator("#activity-form-progress-hint").textContent(), /pregled|potvr/i);
-
-  console.log("PASS: quick, manual and evidence methods initialize independently; quick mode advances without proof.");
+  assert.equal(await page.locator('.activity-wizard-panel[data-step="3"]').isVisible(), true);
+  assert.match(await progress.textContent(), /pregled|potvr/i);
+  assert.equal(pageErrors.length, 0, "No browser runtime errors: " + pageErrors.join("; "));
+  console.log("PASS: quick mode requires name plus standard activity details only, and advances without proof; manual and evidence requirements remain intact.");
 } finally {
   await browser.close();
 }
