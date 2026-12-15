@@ -80,10 +80,16 @@ try {
 
     await page.evaluate(() => {
       window.__certificateNamesDrawn = [];
+      window.__certificateNameAreas = [];
       const originalFillText = CanvasRenderingContext2D.prototype.fillText;
+      const originalFillRect = CanvasRenderingContext2D.prototype.fillRect;
       CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
         window.__certificateNamesDrawn.push(String(text));
         return originalFillText.call(this, text, ...args);
+      };
+      CanvasRenderingContext2D.prototype.fillRect = function (x, y, width, height) {
+        window.__certificateNameAreas.push({ x, y, width, height });
+        return originalFillRect.call(this, x, y, width, height);
       };
     });
     const diplomaDownloadPromise = page.waitForEvent("download", { timeout: 10000 });
@@ -97,6 +103,10 @@ try {
     assert.ok(
       await page.evaluate(() => window.__certificateNamesDrawn.includes("Test participant 1")),
       "leaderboard-" + width + ": downloaded diploma prints the participant's own displayed full name"
+    );
+    assert.ok(
+      await page.evaluate(() => window.__certificateNameAreas.some(area => area.y === 660 && area.height === 90)),
+      "leaderboard-" + width + ": the name overlay stays below the 'dodjeljuje se' subtitle"
     );
     const bibLayout = await page.locator("#poredak .leaderboard-name-and-bib").first().evaluate(group => {
       const name = group.querySelector(".leaderboard-participant-name");
