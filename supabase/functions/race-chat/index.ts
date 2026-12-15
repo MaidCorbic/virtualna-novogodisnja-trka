@@ -295,6 +295,7 @@ Deno.serve(async (req: Request) => {
           conversation = raced;
         } else conversation = created;
       }
+      if (!conversation) return json(503, { error: "Privatni razgovor trenutno nije moguće otvoriti." });
       return json(200, { success: true, conversation_id: conversation.id, participant: {
         participant_code: target.participant_code,
         label: cleanText(target.full_name) || bibLabel(target.bib_number, target.participant_code)
@@ -320,7 +321,7 @@ Deno.serve(async (req: Request) => {
       if (profilesError) throw profilesError;
       if (lastError) throw lastError;
       const profileMap = Object.fromEntries((profiles || []).map(p => [p.id, p]));
-      const lastMap = {};
+      const lastMap: Record<string, any> = {};
       for (const message of lastMessages || []) if (!lastMap[message.conversation_id]) lastMap[message.conversation_id] = message;
       return json(200, { success: true, conversations: (conversations || []).map(c => {
         const otherId = c.participant_low === session.participant.id ? c.participant_high : c.participant_low;
