@@ -111,6 +111,8 @@ Deno.serve(async (req) => {
   const evidenceCutoff = new Date(resultsPublished.getTime() + 90 * 24 * 60 * 60 * 1000);
   const participantCutoff = addUtcMonths(eventEnd, 12);
   let chatMessagesDeleted = 0;
+  let directMessagesDeleted = 0;
+  let voiceFilesDeleted = 0;
   if (now < evidenceCutoff) {
     return json(200, {
       success: true,
@@ -180,8 +182,6 @@ Deno.serve(async (req) => {
   }
 
   // Private direct messages and voice recordings follow the same 90-day post-publication retention.
-  let directMessagesDeleted = 0;
-  let voiceFilesDeleted = 0;
   while (true) {
     const { data: directRows, error: directQueryError } = await admin.from("race_chat_direct_messages")
       .select("id,attachment_path")
