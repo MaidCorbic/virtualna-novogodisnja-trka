@@ -116,6 +116,21 @@ Deno.serve(async (req: Request) => {
       return { participant, senderLabel: bibLabel(participant.bib_number, participant.participant_code) };
     }
 
+    async function authenticatedParticipant(): Promise<any> {
+      const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\\s+/i, "").trim();
+      if (!jwt || jwt.length < 40) return { error: json(401, { error: "Prijavi se e-mail adresom kojom si registrovan/a za trku." }) };
+      const { data: authData, error: authError } = await db.auth.getUser(jwt);
+      const email = String(authData?.user?.email || "").trim().toLowerCase();
+      if (authError || !email) return { error: json(401, { error: "E-mail prijava nije potvrđena. Otvori link koji smo poslali na e-mail." }) };
+      const { data: participant, error: participantError } = await db.from("participants")
+        .select("id,participant_code,bib_number,registration_status")
+        .eq("email", email).eq("registration_status", "approved").maybeSingle();
+      if (participantError || !participant?.id) {
+        return { error: json(403, { error: "Ova e-mail adresa nije povezana s odobrenom prijavom za trku." }) };
+      }
+      return { participant, senderLabel: bibLabel(participant.bib_number, participant.participant_code) };
+    }
+
     async function getAdmin(): Promise<any> {
       const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "").trim();
       if (!jwt || jwt.length < 40) return { error: json(401, { error: "Potrebna je administratorska prijava." }) };
@@ -150,9 +165,20 @@ Deno.serve(async (req: Request) => {
     }
 
     if (action === "session") {
-      const result = await participantSession();
+      const result = await authenticatedParticipant();
       if (result.error) return result.error;
-      return json(200, { success: true, session_token: result.sessionToken, sender_label: result.senderLabel, expires_in: 14400 });
+      const sessionToken = randomHex(32);
+      const tokenHash = await keyedHash(serviceKey, "race-chat-session:" + sessionToken);
+      await db.from("race_chat_sessions").delete().lt("expires_at", new Date(Date.now() - 86400000).toISOString());
+      const { error: sessionError } = await db.from("race_chat_sessions").insert({
+        token_hash: tokenHash, participant_id: result.participant.id,
+        expires_at: new Date(Date.now() + 4 * 60 * 60 * 1000).toISOString()
+      });
+      if (sessionError) {
+        console.error("Race chat email session creation failed:", sessionError.message);
+        return json(503, { error: "Chat sesiju trenutno nije moguće otvoriti." });
+      }
+      return json(200, { success: true, session_token: sessionToken, sender_label: result.senderLabel, expires_in: 14400 });
     }
 
     if (action === "revoke") {
