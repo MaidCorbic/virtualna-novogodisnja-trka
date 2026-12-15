@@ -15,6 +15,21 @@ try {
     const form = document.querySelector("#activity-submit-form");
     return Boolean(form && form.querySelector('[name="submission_method"]') && document.querySelector("#activity-quick-entry"));
   }, null, { timeout: 20000 });
+  // The static CI server has no production Supabase settings. Open the form
+  // only for UI testing, without modifying backend settings or submitting.
+  await page.waitForFunction(() => document.querySelector("#activity-submit-form")?.dataset.eventSettingsLoaded === "true", null, { timeout: 20000 });
+  await form.evaluate(form => {
+    const fieldset = form.querySelector("fieldset");
+    if (fieldset) fieldset.disabled = false;
+    form.dataset.activityWindowOpen = "true";
+    const wizard = document.querySelector("#activity-form-wizard");
+    const progress = document.querySelector("#activity-form-progress");
+    const closed = document.querySelector("#activity-submit-closed");
+    if (wizard) wizard.hidden = false;
+    if (progress) progress.hidden = false;
+    if (closed) closed.hidden = true;
+    form.dispatchEvent(new CustomEvent("activity-window-state", { detail: { open: true } }));
+  });
 
   const method = form.locator('[name="submission_method"]');
   assert.equal(await method.locator('option[value="quick"]').count(), 1);
