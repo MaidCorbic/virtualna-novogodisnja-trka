@@ -258,24 +258,29 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
     };
     window.addEventListener("scroll", updateBackToTop, { passive: true });
     window.addEventListener("race-language-change", updateBackToTopLabel);
-    backToTop.addEventListener("click", (event) => {
-      event.preventDefault();
-      const behavior = prefersReducedMotion ? "auto" : "smooth";
-      // Scroll the document scrolling element explicitly; this is more reliable
-      // across iOS Safari, Android Chrome and browsers with body/html scroll quirks.
-      const root = document.scrollingElement || document.documentElement;
-      try {
-        root.scrollTo({ top: 0, left: 0, behavior });
-        document.documentElement.scrollTo({ top: 0, left: 0, behavior });
-        document.body.scrollTo({ top: 0, left: 0, behavior });
-        window.scrollTo({ top: 0, left: 0, behavior });
-      } catch (_) {
-        root.scrollTop = 0;
-        document.documentElement.scrollTop = 0;
-        document.body.scrollTop = 0;
-        window.scrollTo(0, 0);
+    const returnToPageTop = (event) => {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
       }
-    });
+      // This control is intentionally immediate: avoid CSS smooth-scroll rules
+      // and browser-specific scrollingElement differences on mobile.
+      const root = document.scrollingElement || document.documentElement;
+      const html = document.documentElement;
+      const body = document.body;
+      html.style.setProperty("scroll-behavior", "auto", "important");
+      if (body) body.style.setProperty("scroll-behavior", "auto", "important");
+      root.scrollTop = 0;
+      html.scrollTop = 0;
+      if (body) body.scrollTop = 0;
+      window.scrollTo(0, 0);
+      const topTarget = document.getElementById("pocetak");
+      if (topTarget && (window.scrollY > 0 || root.scrollTop > 0)) {
+        topTarget.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+    };
+    backToTop.addEventListener("click", returnToPageTop);
+    backToTop.addEventListener("touchend", returnToPageTop, { passive: false });
     updateBackToTop();
     updateBackToTopLabel();
   }
