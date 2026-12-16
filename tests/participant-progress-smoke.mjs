@@ -157,7 +157,9 @@ try {
       color: getComputedStyle(el).color,
       background: getComputedStyle(el).backgroundColor
     }));
-    assert.equal(headingColor, "rgb(244, 248, 251)", "participant section heading has readable contrast");
+    const headingContrast = contrastRatio(headingColor, "rgb(16, 42, 62)");
+    assert.ok(headingContrast >= 4.5,
+      "participant section heading contrast is at least 4.5:1 (actual " + headingContrast.toFixed(2) + ":1; color " + headingColor + ")");
     assert.notEqual(panelBackground, "none", "participant panel uses its dedicated race background");
     const inputContrast = contrastRatio(inputStyle.color, inputStyle.background);
     assert.ok(inputContrast >= 4.5,

@@ -355,6 +355,12 @@ async function inspect(label, contextOptions) {
     }
   });
   await page.goto(base, { waitUntil: "domcontentloaded", timeout: 30000 });
+  if (windowWidthForLabel(label) > 0 && windowWidthForLabel(label) <= 760) {
+    const menuButton = page.locator(".menu-toggle");
+    await menuButton.waitFor({ state: "visible", timeout: 8000 });
+    if (await menuButton.getAttribute("aria-expanded") !== "true") await menuButton.click();
+    await page.locator("#glavna-navigacija.is-open .nav-admin").waitFor({ state: "visible", timeout: 8000 });
+  }
   await page.waitForTimeout(1200);
   if (label.startsWith("mobile")) {
     const accessibilityButton = page.locator("#nav-a11y-open");
@@ -674,7 +680,7 @@ async function inspect(label, contextOptions) {
     })(),
     compactMobileDate: (() => { return window.innerWidth > 760 || getComputedStyle(document.querySelector(".site-meta-bar")).display === "none"; })(),
     mobileButtonIconsHidden: (() => { if (window.innerWidth > 760) return true; const selectors = [".button-register-open", ".button-glass", ".registration-submit", ".contact-submit", ".challenge-card-switch", "#snow-toggle", "#sky-toggle", "#music-toggle", "#theme-toggle"]; return selectors.every(selector => { const el = document.querySelector(selector); return !el || Array.from(el.querySelectorAll('[aria-hidden="true"]')).every(icon => getComputedStyle(icon).display === "none"); }); })(),
-    mobileAdminButtonFullWidth: (() => { if (window.innerWidth > 760) return true; const el = document.querySelector("#glavna-navigacija .nav-admin"); const menu = document.querySelector("#glavna-navigacija"); if (!el || !menu) return {ok:false,reason:"missing admin link or menu"}; const r = el.getBoundingClientRect(); const nav = menu.getBoundingClientRect(); const style = getComputedStyle(el); const menuStyle = getComputedStyle(menu); const expectedWidth = menu.clientWidth - parseFloat(menuStyle.paddingLeft) - parseFloat(menuStyle.paddingRight); return {ok:!el.hidden && style.display !== "none" && style.visibility !== "hidden" && r.width > 0 && Math.abs(r.width - expectedWidth) <= 3 && r.height >= 44 && style.backgroundImage !== "none",link:{width:r.width,height:r.height,left:r.left,right:r.right},menu:{width:nav.width,clientWidth:menu.clientWidth,contentWidth:expectedWidth,paddingLeft:menuStyle.paddingLeft,paddingRight:menuStyle.paddingRight,scrollWidth:menu.scrollWidth},style:{display:style.display,width:style.width,background:style.backgroundColor,backgroundImage:style.backgroundImage,position:style.position},parent:el.parentElement?.className}; })(),
+    mobileAdminButtonFullWidth: (() => { if (window.innerWidth > 760) return true; const el = document.querySelector("#glavna-navigacija .nav-admin"); const menu = document.querySelector("#glavna-navigacija"); if (!el || !menu) return {ok:false,reason:"missing admin link or menu"}; const r = el.getBoundingClientRect(); const nav = menu.getBoundingClientRect(); const style = getComputedStyle(el); const menuStyle = getComputedStyle(menu); const expectedWidth = menu.clientWidth - parseFloat(menuStyle.paddingLeft) - parseFloat(menuStyle.paddingRight); return {ok:menu.classList.contains("is-open") && !el.hidden && style.display !== "none" && style.visibility !== "hidden" && r.width > 0 && Math.abs(r.width - expectedWidth) <= 3 && r.height >= 44 && style.backgroundImage !== "none",menuOpen:menu.classList.contains("is-open"),link:{width:r.width,height:r.height,left:r.left,right:r.right},menu:{width:nav.width,clientWidth:menu.clientWidth,contentWidth:expectedWidth,paddingLeft:menuStyle.paddingLeft,paddingRight:menuStyle.paddingRight,scrollWidth:menu.scrollWidth},style:{display:style.display,width:style.width,background:style.backgroundColor,backgroundImage:style.backgroundImage,position:style.position},parent:el.parentElement?.className}; })(),
     mobileStepNumbersAtTopRight: (() => { if (window.innerWidth > 760) return true; return [...document.querySelectorAll(".steps-grid-six .step-card")].every(card => { const n = card.querySelector(".step-number"); if (!n) return false; const c = card.getBoundingClientRect(), r = n.getBoundingClientRect(); return r.top >= c.top && r.right <= c.right + 1 && r.right > c.left + c.width * .65; }); })(),
     mobileButtonTextIssues: (() => {
       if (window.innerWidth > 760) return [];
@@ -766,6 +772,9 @@ async function inspect(label, contextOptions) {
     activityProofExampleColumns: (() => { const grid=document.querySelector("#dostava-aktivnosti .activity-proof-example-grid"); return grid?getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length:0; })(),
     activityProofExamplesFit: (() => { const root=document.querySelector("#dostava-aktivnosti .activity-proof-examples"); const cards=[...document.querySelectorAll("#dostava-aktivnosti .activity-proof-example")]; if(!root||cards.length!==2)return false; const rr=root.getBoundingClientRect(); return rr.width>0&&rr.left>=-1&&rr.right<=window.innerWidth+1&&cards.every(card=>{const r=card.getBoundingClientRect();return r.width>0&&r.left>=rr.left-1&&r.right<=rr.right+1&&card.scrollWidth<=card.clientWidth+2;}); })(),
     activityProofExamplesLabelled: (() => { const good=document.querySelector("#activity-proof-valid-title"),bad=document.querySelector("#activity-proof-invalid-title"),note=document.querySelector("#dostava-aktivnosti .activity-proof-example-note"); return !!good&&!!bad&&!!note&&/prihvatljiv/i.test(good.textContent)&&/nije dovoljan/i.test(bad.textContent)&&/originalni snimak/i.test(note.textContent); })(),
+    activityEvidenceReviewPresent: (() => { const review=document.querySelector("#activity-evidence-review"); return !!review&&!!review.querySelector("#activity-evidence-preview")&&!!review.querySelector("#activity-evidence-file-name"); })(),
+    activityEvidenceReviewChecklist: document.querySelectorAll("#activity-evidence-review .activity-evidence-checklist__items .activity-evidence-check").length,
+    activityEvidenceReviewLocalOnly: (() => { const note=document.querySelector("#activity-evidence-review-note"); return !!note&&/lokalno u pregledniku/i.test(note.textContent)&&/ne šalje organizatoru dok ne pošalješ/i.test(note.textContent); })(),
      activityProofPointsCount: document.querySelectorAll("#dostava-aktivnosti .activity-proof-points > article").length,
      activityProofPointsColumns: (() => { const grid=document.querySelector("#dostava-aktivnosti .activity-proof-points"); return grid?getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length:0; })(),
      activityProofPointsFit: (() => { const root=document.querySelector("#dostava-aktivnosti .activity-proof-points"); if(!root)return false; const rr=root.getBoundingClientRect(); return rr.width>0&&rr.left>=-1&&rr.right<=window.innerWidth+1&&[...root.children].every(card=>{const r=card.getBoundingClientRect();return r.width>0&&r.left>=rr.left-1&&r.right<=rr.right+1&&card.scrollWidth<=card.clientWidth+2;}); })(),
@@ -866,13 +875,9 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.activityIcons, 0, `${label}: activity cards remain icon-free`);
   assert.equal(metrics.faqTopics, 4, `${label}: FAQ is organized into four topic groups`);
   assert.ok(metrics.faqQuestions >= 21, `${label}: at least twenty-one FAQ answers remain present`);
-  assert.equal(metrics.activityReviewStepCount, 4, `${label}: activity review process has four clear steps`);
-  assert.equal(metrics.activityReviewColumns, windowWidthForLabel(label) > 1100 ? 4 : windowWidthForLabel(label) > 760 ? 2 : 1, `${label}: activity review guide uses the planned desktop, tablet and mobile grids`);
-  assert.equal(metrics.activityReviewFlowFits, true, `${label}: activity review cards fit without horizontal overflow`);
-  assert.equal(metrics.activityReviewLinks, true, `${label}: activity review links lead to participant status and awards`);
-   assert.ok(metrics.activityReviewBodyFontSize >= (windowWidthForLabel(label) <= 760 ? 12.5 : 12), `${label}: activity review copy remains readable`);
-   assert.ok(metrics.activityReviewNoteFontSize >= 11.5, `${label}: activity review note remains readable`);
-   if(windowWidthForLabel(label) > 0 && windowWidthForLabel(label) <= 760) assert.ok(metrics.activityReviewMobileLinkHeight >= 40, `${label}: activity review links have comfortable touch height`);
+  assert.equal(metrics.activityEvidenceReviewPresent, true, `${label}: local evidence review is available before activity submission`);
+  assert.equal(metrics.activityEvidenceReviewChecklist, 3, `${label}: evidence review includes date, activity type and distance checks`);
+  assert.equal(metrics.activityEvidenceReviewLocalOnly, true, `${label}: evidence preview is explicitly local until the form is submitted`);
    assert.equal(metrics.activityProofPointsCount, 3, `${label}: all three activity evidence preparation steps are present`);
    assert.equal(metrics.activityProofPointsColumns, windowWidthForLabel(label) > 1023 ? 3 : windowWidthForLabel(label) > 760 ? 2 : 1, `${label}: evidence preparation cards use the desktop, tablet and phone grid`);
    assert.equal(metrics.activityProofPointsFit, true, `${label}: evidence preparation cards fit their panel`);
