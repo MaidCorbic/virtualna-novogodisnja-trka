@@ -10,9 +10,6 @@ create table if not exists public.race_chat_direct_reactions (
     unique (message_id, participant_id, reaction)
 );
 
-create index if not exists race_chat_direct_reactions_message_idx
-  on public.race_chat_direct_reactions(message_id);
-
 alter table public.race_chat_direct_reactions enable row level security;
 
 -- The browser must never access this table directly. The Edge Function validates
