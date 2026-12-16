@@ -389,10 +389,12 @@ if (form && legacyForm) {
       const fitnessTitle = document.createElement("h4");
       fitnessTitle.textContent = "VDOT procjena";
       const fitnessNote = document.createElement("p");
-      fitnessNote.textContent = "VDOT je izračunat Daniels–Gilbert formulom iz najboljeg odobrenog trčanja s evidentiranim vremenom (1,5–42,2 km; 2 min–10 h). Nije laboratorijsko mjerenje VO₂max.";
-      fitnessCopy.append(fitnessEyebrow, fitnessTitle, fitnessNote);
       const fitnessValue = document.createElement("strong");
       const vdot = numberValue(data.vdot_score ?? data.estimated_vo2max);
+      fitnessNote.textContent = vdot !== null && vdot >= 10 && vdot <= 90
+        ? "VDOT je izračunat Daniels–Gilbert formulom iz najboljeg odobrenog trčanja s evidentiranim vremenom (1,5–42,2 km; 2 min–10 h). To je procjena iz aktivnosti, ne laboratorijsko mjerenje VO₂max."
+        : "VDOT nije dostupan jer još nema odobrenog trčanja s evidentiranim vremenom. Kada se vrijeme unese pri prijavi aktivnosti, procjena će se pojaviti automatski.";
+      fitnessCopy.append(fitnessEyebrow, fitnessTitle, fitnessNote);
       fitnessValue.textContent = vdot !== null && vdot >= 10 && vdot <= 90 ? formatDecimal(vdot, 1) : "—";
       fitness.append(fitnessCopy, fitnessValue);
 
@@ -422,7 +424,7 @@ if (form && legacyForm) {
       const eventEnd = dateFromIso(data.event_end_date) ||
         dateFromIso(activities.length ? activities[0].date : "");
       const now = new Date();
-      const todayUtc = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+      const todayUtc = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate(), 12));
       const chartThrough = eventEnd && eventEnd < todayUtc ? eventEnd : todayUtc;
       const weekStartFor = (value) => {
         const date = new Date(value);
