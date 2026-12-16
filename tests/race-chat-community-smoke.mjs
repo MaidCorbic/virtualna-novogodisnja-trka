@@ -159,7 +159,7 @@ assert.ok(status.includes("window.raceParticipantChatSession = { code: resolvedC
 assert.ok(!html.includes("sigurnosnim linkom poslanim na e-mail adresu korištenu pri registraciji"), "Privacy copy must describe participant-session chat access accurately");
 
 
-const chatProfileMigration = read("supabase/migrations/20261216180000_race_chat_attachment_names_guest_avatars.sql");
+const chatProfileMigration = await readFile(new URL("../supabase/migrations/20261216180000_race_chat_attachment_names_guest_avatars.sql", import.meta.url), "utf8");
 assert.ok(chatProfileMigration.includes("add column if not exists attachment_name text"), "Chat messages must persist original attachment filenames");
 assert.ok(chatProfileMigration.includes("add column if not exists avatar_url text"), "Guest chat sessions must persist profile avatar URLs");
 
