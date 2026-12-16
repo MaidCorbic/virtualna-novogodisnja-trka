@@ -2027,6 +2027,8 @@ n>
   <script type="module">
     // Primary participant progress UI loads immediately, independently of the legacy form.
     await import("./participant-dashboard-login.js?v=20261216-11");
+    // The public leaderboard is core page content; initialize it directly, not through an observer on a collapsible section.
+    await import("./event-extras.js?v=20261216-02");
     // Load data-heavy features shortly before their sections enter the viewport.
     const jobs = [
       { selector: ".community-stats", sources: ["./public-data.js?v=20261205-01"] },
@@ -2034,7 +2036,6 @@ n>
       { selector: "#registracijski-obrazac", sources: ["./registration.js?v=20261216-01", "./participant-achievements.js?v=20261203-03"] },
       { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261216-01"] },
       // Activity form is initialized statically below; it must not depend on scroll observer timing.
-      { selector: "#rezultati", sources: ["./event-extras.js?v=20261216-01"] },
       { selector: "#activity-feed", sources: ["./activity-feed.js?v=20261205-01"] },
       { selector: "[data-community-goal]", sources: ["./community-goal.js?v=20261203-04"] },
       { selector: "#volonteri", sources: ["./community-features.js?v=20261203-03"] },
