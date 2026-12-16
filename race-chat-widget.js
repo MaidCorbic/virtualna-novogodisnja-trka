@@ -155,9 +155,9 @@ function mount() {
   const profileEditor = make("div", "race-messenger-profile-editor");
   profileEditor.hidden = true;
   const profileNameInput = make("input", "race-messenger-profile-name");
-  profileNameInput.type = "text"; profileNameInput.maxLength = 32; profileNameInput.minLength = 5;
+  profileNameInput.type = "text"; profileNameInput.maxLength = 32; profileNameInput.minLength = 2;
   profileNameInput.autocomplete = "nickname"; profileNameInput.setAttribute("aria-label", "Novo ime gosta");
-  profileNameInput.placeholder = "Unesi ime (5–32 znaka)";
+  profileNameInput.placeholder = "Unesi ime (2–32 znaka)";
   const saveProfileName = make("button", "race-messenger-profile-save", "Sačuvaj");
   saveProfileName.type = "button";
   const cancelProfileName = make("button", "race-messenger-profile-cancel", "Odustani");
@@ -420,10 +420,10 @@ function mount() {
         reactionToggle.addEventListener("click", () => { reactionPicker.hidden = !reactionPicker.hidden; reactionToggle.setAttribute("aria-expanded",String(!reactionPicker.hidden)); });
         actions.append(reactionToggle, reactionPicker); row.append(actions);
         let pressTimer = null, pressMoved = false, longPressed = false;
-        bubble.addEventListener("pointerdown", event => { if (event.button !== 0) return; pressMoved = false; longPressed = false; pressTimer = window.setTimeout(() => { longPressed = true; reactionPicker.hidden = false; row.classList.add("has-reaction-picker"); }, 520); });
+        bubble.addEventListener("pointerdown", event => { if (event.button !== 0) return; pressMoved = false; longPressed = false; pressTimer = window.setTimeout(() => { longPressed = true; reactionPicker.hidden = false; reactionToggle.setAttribute("aria-expanded","true"); row.classList.add("has-reaction-picker"); }, 520); });
         bubble.addEventListener("pointermove", event => { if (pressTimer && Math.hypot(event.movementX || 0, event.movementY || 0) > 8) { pressMoved = true; clearTimeout(pressTimer); pressTimer = null; } });
         ["pointerup","pointercancel","pointerleave"].forEach(name => bubble.addEventListener(name, () => { if (pressTimer) clearTimeout(pressTimer); pressTimer = null; }));
-        bubble.addEventListener("contextmenu", event => { event.preventDefault(); reactionPicker.hidden = false; row.classList.add("has-reaction-picker"); });
+        bubble.addEventListener("contextmenu", event => { event.preventDefault(); reactionPicker.hidden = false; reactionToggle.setAttribute("aria-expanded","true"); row.classList.add("has-reaction-picker"); });
       }
       if (!guestMode && !item.is_mine) {
         const report = make("button", "race-messenger-report", "Prijavi poruku"); report.type = "button";
@@ -687,7 +687,7 @@ function mount() {
   const saveGuestProfileName = async () => {
     if (!active || !guestMode || saveProfileName.disabled) return;
     const nickname = profileNameInput.value.trim().split(/\s+/).filter(Boolean).join(" ").slice(0, 32);
-    if (nickname.length < 5) { setStatus("Ime mora imati najmanje 5 znakova.", true); profileNameInput.focus(); return; }
+    if (nickname.length < 2) { setStatus("Ime mora imati najmanje 2 znaka.", true); profileNameInput.focus(); return; }
     saveProfileName.disabled = true;
     cancelProfileName.disabled = true;
     try {
