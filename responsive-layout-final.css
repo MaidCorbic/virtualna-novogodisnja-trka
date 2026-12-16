@@ -818,3 +818,30 @@ html body .extended-countdown-shell .countdown-intro {
     display: inline-flex !important;
   }
 }
+
+ 
+/* Mobile menu: center text/content inside existing controls without changing layout positions. */
+@media (max-width: 760px) {
+  html body #glavna-navigacija.is-open > .nav-mobile-group > .nav-mobile-heading {
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  html body #glavna-navigacija.is-open > .nav-mobile-group > a,
+  html body #glavna-navigacija.is-open > .nav-mobile-group > a.nav-workflow,
+  html body #glavna-navigacija.is-open .nav-group-settings > .nav-admin {
+    text-align: center !important;
+    justify-content: center !important;
+  }
+
+  html body #glavna-navigacija.is-open .nav-group-settings > .nav-tools > button,
+  html body #glavna-navigacija.is-open .nav-group-settings > .nav-tools > .language-picker {
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  html body #glavna-navigacija.is-open .nav-group-settings > .nav-tools > .language-picker select {
+    text-align: center !important;
+    text-align-last: center !important;
+  }
+}
