@@ -25,3 +25,14 @@
 #dostava-aktivnosti .activity-submit-expectation{margin:17px 0 10px;padding:12px 13px;font-size:12px}
 #dostava-aktivnosti .activity-submit-form button[type="submit"]{min-height:56px!important;font-size:14px!important}
 }
+
+/* Keep the activity form focused: show the form's "Jednostavna prijava" box,
+   while hiding the redundant introduction and steps above it on every viewport. */
+#zona-za-ucesnike > .activity-proof-guide,
+#zona-za-ucesnike #dostava-aktivnosti > .registration-card-heading,
+#zona-za-ucesnike #dostava-aktivnosti > .activity-proof-points {
+  display:none!important;
+}
+#zona-za-ucesnike #dostava-aktivnosti.activity-submit-card {
+  margin-top:12px!important;
+}
