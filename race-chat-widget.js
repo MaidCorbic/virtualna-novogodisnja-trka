@@ -213,6 +213,7 @@ function mount() {
 
   const setStatus = (message, error = false) => { status.textContent = message; status.dataset.error = String(error); status.hidden = !message; };
   const setOpen = (open) => {
+    if (open) getChatAudioContext(); // Unlock browser audio from the user-initiated open/tap gesture.
     panel.hidden = !open;
     launcher.setAttribute("aria-expanded", String(open));
     launcher.classList.toggle("is-open", open);
