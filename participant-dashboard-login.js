@@ -23,6 +23,7 @@ if (form && legacyForm) {
   let requestSequence = 0;
   let selectedParticipantCode = "";
   let progressRefreshTimer = 0;
+  let activeOptionIndex = -1;
 
   const normalizeQuery = (value) => String(value || "").trim().replace(/\s+/g, " ");
   const clearSelection = () => {
@@ -36,6 +37,9 @@ if (form && legacyForm) {
   const clearResults = () => {
     results.replaceChildren();
     results.hidden = true;
+    activeOptionIndex = -1;
+    search?.setAttribute("aria-expanded", "false");
+    search?.removeAttribute("aria-activedescendant");
   };
   const resetChallenge = () => {
     challengeId = "";
@@ -217,6 +221,9 @@ if (form && legacyForm) {
     }
   };
   const chooseParticipant = (person) => {
+    activeOptionIndex = -1;
+    search?.setAttribute("aria-expanded", "false");
+    search?.removeAttribute("aria-activedescendant");
     selectedParticipantCode = String(person.participant_code || ""); clearResults();
     selectedView.textContent = "Odabran učesnik: " + String(person.display_name || ""); selectedView.hidden = false;
     search.value = String(person.display_name || ""); resetChallenge(); requestButton.hidden = false;
@@ -245,8 +252,11 @@ if (form && legacyForm) {
       const people = Array.isArray(data?.participants) ? data.participants : [];
       const validPeople = people.filter((person) => person?.participant_code && String(person.display_name || "").trim());
       clearResults();
-      for (const person of validPeople) {
+      validPeople.forEach((person, index) => {
         const option = document.createElement("button");
+        option.id = "participant-directory-option-" + index;
+        option.dataset.optionIndex = String(index);
+        option.setAttribute("aria-selected", "false");
         option.type = "button";
         option.className = "participant-directory-option";
         option.setAttribute("role", "option");
@@ -261,16 +271,18 @@ if (form && legacyForm) {
         }
         option.addEventListener("click", () => chooseParticipant(person));
         results.append(option);
-      }
+      });
       if (!validPeople.length) {
         const empty = document.createElement("p");
         empty.className = "participant-directory-empty";
         empty.textContent = "Nema javno prikazanih imena koja odgovaraju ovom unosu. Provjeri pravopis ili koristi e-mail adresu.";
         results.append(empty);
         results.hidden = false;
+        search?.setAttribute("aria-expanded", "true");
         say("Pretraga je završena. Nema podudaranja za uneseni pojam.");
       } else {
         results.hidden = false;
+        search?.setAttribute("aria-expanded", "true");
         say("Pronađeno: " + validPeople.length + ". Odaberi svoje ime sa liste.");
       }
     } catch (error) {
@@ -282,6 +294,42 @@ if (form && legacyForm) {
         : (error?.message || "Pretraga trenutno nije dostupna. Pokušaj ponovo."), true);
     }
   };
+
+  const setActiveOption = (index) => {
+    const options = [...results.querySelectorAll(".participant-directory-option")];
+    if (!options.length) return;
+    activeOptionIndex = (index + options.length) % options.length;
+    options.forEach((option, i) => {
+      const active = i === activeOptionIndex;
+      option.setAttribute("aria-selected", String(active));
+      option.classList.toggle("is-keyboard-active", active);
+    });
+    const active = options[activeOptionIndex];
+    search?.setAttribute("aria-activedescendant", active.id);
+    active.scrollIntoView({ block: "nearest" });
+  };
+
+  search?.addEventListener("keydown", (event) => {
+    if (results.hidden) return;
+    const options = [...results.querySelectorAll(".participant-directory-option")];
+    if (!options.length) {
+      if (event.key === "Escape") clearResults();
+      return;
+    }
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setActiveOption(activeOptionIndex + 1);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setActiveOption(activeOptionIndex < 0 ? options.length - 1 : activeOptionIndex - 1);
+    } else if (event.key === "Enter" && activeOptionIndex >= 0) {
+      event.preventDefault();
+      options[activeOptionIndex].click();
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      clearResults();
+    }
+  });
 
   search?.addEventListener("input", () => {
     clearTimeout(timer);
