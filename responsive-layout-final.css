@@ -1063,3 +1063,134 @@ html[data-theme="dark"] #glavni-sadrzaj #ucesce .steps-grid.steps-grid-six > .st
     transition: none !important;
   }
 }
+
+
+/* Mobile-only redesign: activity choices become a premium, compact glass grid. */
+@media (max-width: 760px) {
+  html body #glavni-sadrzaj #aktivnosti .activity-grid-premium,
+  html body #glavni-sadrzaj section.activities-section .activity-grid-premium,
+  html body #glavni-sadrzaj .activities-section .activity-grid-premium {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 22px auto 0 !important;
+    align-items: stretch !important;
+  }
+  html body #glavni-sadrzaj .activity-grid-premium > .activity-tile-premium {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-end !important;
+    gap: 13px !important;
+    min-width: 0 !important;
+    min-height: 126px !important;
+    padding: 16px !important;
+    overflow: hidden !important;
+    isolation: isolate !important;
+    border: 1px solid rgba(177, 151, 103, .30) !important;
+    border-radius: 19px !important;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(255,255,255,.94), transparent 56%),
+      linear-gradient(145deg, rgba(255,255,255,.88), rgba(234,242,249,.72)) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(1.4) !important;
+    backdrop-filter: blur(16px) saturate(1.4) !important;
+    box-shadow: 0 13px 28px rgba(21,47,70,.09), inset 0 1px 0 rgba(255,255,255,.94) !important;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease !important;
+  }
+  html body #glavni-sadrzaj .activity-grid-premium > .activity-tile-premium::before {
+    display: grid !important;
+    place-items: center !important;
+    width: 43px !important;
+    height: 43px !important;
+    flex: 0 0 43px !important;
+    border: 1px solid rgba(183,148,83,.26) !important;
+    border-radius: 14px !important;
+    background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(238,224,193,.72)) !important;
+    color: #8e6b32 !important;
+    font-size: 22px !important;
+    line-height: 1 !important;
+    box-shadow: 0 5px 14px rgba(112,83,38,.10), inset 0 1px 0 rgba(255,255,255,.96) !important;
+  }
+  html body #glavni-sadrzaj .activity-grid-premium > .activity-tile-premium:nth-child(1)::before { content: "🏃" !important; }
+  html body #glavni-sadrzaj .activity-grid-premium > .activity-tile-premium:nth-child(2)::before { content: "🚶" !important; }
+  html body #glavni-sadrzaj .activity-grid-premium > .activity-tile-premium:nth-child(3)::before { content: "🚴" !important; }
+  html body #glavni-sadrzaj .activity-grid-premium > .activity-tile-premium:nth-child(4)::before { content: "🏊" !important; }
+  html body #glavni-sadrzaj .activity-grid-premium > .activity-tile-premium:nth-child(5)::before { content: "🥾" !important; }
+  html body #glavni-sadrzaj .activity-grid-premium > .activity-tile-premium:nth-child(6)::before { content: "✨" !important; }
+  html body #glavni-sadrzaj .activity-grid-premium > .activity-tile-premium:nth-child(7)::before { content: "🧗" !important; }
+  html body #glavni-sadrzaj .activity-grid-premium > .activity-tile-premium:nth-child(8)::before { content: "⛰️" !important; }
+  html body #glavni-sadrzaj .activity-grid-premium > .activity-tile-premium:nth-child(9)::before { content: "🚣" !important; }
+  html body #glavni-sadrzaj .activity-grid-premium > .activity-tile-premium strong {
+    position: relative !important;
+    z-index: 1 !important;
+    color: #17334d !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -.015em !important;
+  }
+  html body #glavni-sadrzaj .activity-grid-premium > .activity-tile-premium::after {
+    content: "" !important;
+    position: absolute !important;
+    z-index: -1 !important;
+    width: 95px !important;
+    height: 95px !important;
+    right: -45px !important;
+    top: -48px !important;
+    border-radius: 50% !important;
+    background: rgba(211,179,117,.16) !important;
+    filter: blur(18px) !important;
+  }
+  html body #glavni-sadrzaj .activity-proof-panel {
+    margin-top: 16px !important;
+    padding: 17px !important;
+    border: 1px solid rgba(183,151,94,.28) !important;
+    border-radius: 18px !important;
+    background: linear-gradient(145deg, rgba(255,250,239,.88), rgba(244,247,250,.82)) !important;
+    box-shadow: 0 10px 24px rgba(21,47,70,.07), inset 0 1px 0 rgba(255,255,255,.92) !important;
+  }
+  html body #glavni-sadrzaj .activity-proof-panel strong {
+    color: #8b682f !important;
+    font-weight: 850 !important;
+  }
+  html body #glavni-sadrzaj .activity-proof-panel p {
+    color: #52677b !important;
+    font-size: 12px !important;
+    line-height: 1.65 !important;
+  }
+  html[data-theme="dark"] body #glavni-sadrzaj .activity-grid-premium > .activity-tile-premium {
+    border-color: rgba(167,197,220,.22) !important;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(113,160,194,.18), transparent 56%),
+      linear-gradient(145deg, rgba(29,57,81,.82), rgba(11,29,48,.88)) !important;
+    box-shadow: 0 15px 32px rgba(0,0,0,.26), inset 0 1px 0 rgba(229,242,255,.13) !important;
+  }
+  html[data-theme="dark"] body #glavni-sadrzaj .activity-grid-premium > .activity-tile-premium::before {
+    border-color: rgba(231,198,133,.24) !important;
+    background: linear-gradient(145deg, rgba(245,223,178,.20), rgba(194,151,77,.12)) !important;
+    color: #f2d99f !important;
+  }
+  html[data-theme="dark"] body #glavni-sadrzaj .activity-grid-premium > .activity-tile-premium strong {
+    color: #edf5fc !important;
+  }
+  html[data-theme="dark"] body #glavni-sadrzaj .activity-proof-panel {
+    border-color: rgba(167,197,220,.22) !important;
+    background: linear-gradient(145deg, rgba(29,57,81,.82), rgba(11,29,48,.90)) !important;
+    box-shadow: 0 12px 28px rgba(0,0,0,.22), inset 0 1px 0 rgba(229,242,255,.10) !important;
+  }
+  html[data-theme="dark"] body #glavni-sadrzaj .activity-proof-panel strong { color: #f0d28d !important; }
+  html[data-theme="dark"] body #glavni-sadrzaj .activity-proof-panel p { color: #c1d1df !important; }
+}
+@media (max-width: 380px) {
+  html body #glavni-sadrzaj .activity-grid-premium { gap: 9px !important; }
+  html body #glavni-sadrzaj .activity-grid-premium > .activity-tile-premium {
+    min-height: 116px !important;
+    padding: 13px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body #glavni-sadrzaj .activity-grid-premium > .activity-tile-premium { transition: none !important; }
+}
