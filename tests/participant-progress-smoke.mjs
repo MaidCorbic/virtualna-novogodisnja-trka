@@ -92,8 +92,12 @@ try {
     await page.goto(base, { waitUntil: "domcontentloaded" });
     // The website-wide organizer notice is independent of this section; dismiss it
     // in the visual test so it cannot cover the dashboard being reviewed.
-    const noticeClose = page.locator("#baric-notice-close");
-    if (await noticeClose.isVisible().catch(() => false)) await noticeClose.click();
+    await page.locator("#baric-notice").evaluate(el => {
+      if (el) {
+        el.hidden = true;
+        el.setAttribute("aria-hidden", "true");
+      }
+    });
     const panel = page.locator("#provjera-statusa");
     await panel.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
     const search = page.locator('#participant-email-login-form input[name="participant_search"]');
