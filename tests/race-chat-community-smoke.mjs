@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [widget, status, community, edge, migration, directReactionsMigration, serviceRoleMigration, guestMigration, guestFeaturesMigration, html, css, messengerCss, worker] = await Promise.all([
+const [widget, status, community, edge, migration, directReactionsMigration, serviceRoleMigration, guestMigration, guestFeaturesMigration, retention, html, css, messengerCss, worker] = await Promise.all([
   readFile(new URL("../race-chat-widget.js", import.meta.url), "utf8"),
   readFile(new URL("../participant-status.js", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-community.js", import.meta.url), "utf8"),
@@ -11,6 +11,7 @@ const [widget, status, community, edge, migration, directReactionsMigration, ser
   readFile(new URL("../supabase/migrations/20261216122105_restore_race_chat_service_role_grants.sql", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261216140000_race_chat_anonymous_guests.sql", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261216160000_race_chat_guest_features.sql", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/functions/cleanup-retention/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-community.css", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-messenger.css", import.meta.url), "utf8"),
@@ -93,6 +94,9 @@ assert.ok(edge.includes('guest_session_id: guestSessionId'), "Guest reactions mu
 assert.ok(edge.includes('guestSessionId === reaction.guest_session_id'), "Guest reaction state must be returned to its originating guest");
 assert.ok(guestFeaturesMigration.includes('race_chat_reactions_guest_unique'), "Guest reactions must have a unique per-message index");
 assert.ok(guestFeaturesMigration.includes('guest_session_id'), "Guest reactions must remain isolated from participant identities");
+assert.ok(retention.includes('admin.from("race_chat_guest_sessions").delete()'), "Expired guest sessions must follow the chat retention policy");
+assert.ok(retention.includes('admin.storage.from("race-chat-attachments").remove(attachmentPaths)'), "Shared-chat image attachments must be deleted with expired chat messages");
+
 
 
 assert.ok(!widget.includes("Tvoja e-mail adresa"), "The chat widget must not ask for an email address");
