@@ -300,6 +300,9 @@ Deno.serve(async (req: Request) => {
       const systemMessages = (systemEvents || []).map((event: any) => ({
         id: "system-" + event.id, sender_role: "system", sender_label: "Zajednica",
         body: event.event_type === "join" ? event.sender_label + " se pridružio/la razgovoru." : "Nova aktivnost u zajednici.",
+        avatar_url: null, reply_to: null, reply_preview: null,
+        attachment_url: null, attachment_type: null, attachment_name: null,
+        is_announcement: false, pinned_at: null, seen_at: null, read_count: 0, read_by_me: false,
         created_at: event.created_at, reactions: [], is_system: true, is_mine: false
       }));
       return [...formattedMessages, ...systemMessages].sort((a: any, b: any) =>
