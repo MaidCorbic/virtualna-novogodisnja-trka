@@ -73,7 +73,7 @@ Deno.serve(async (req) => {
     }
 
     if (action === "directory") {
-      const query = String(body?.query || "").trim().replace(/\\s+/g, " ");
+      const query = String(body?.query || "").trim().replace(/\s+/g, " ");
       if (query.length < 2 || query.length > 80) return json(400, { error: "Unesi najmanje dva znaka za pretragu." });
       const ip = getClientIp(req);
       if (!ip) return json(503, { error: "Sigurnosna provjera trenutno nije dostupna." });
@@ -119,7 +119,7 @@ Deno.serve(async (req) => {
       if (!resendKey || !from) return json(503, { error: "E-mail potvrda trenutno nije dostupna. Pokušaj kasnije ili koristi postojeći kod i token." });
       const participantCode = String(body?.participant_code || "").trim().toUpperCase();
       const suppliedEmail = String(body?.email || "").trim().toLowerCase();
-      if ((!participantCode && (suppliedEmail.length < 5 || suppliedEmail.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(suppliedEmail))) ||
+      if ((!participantCode && (suppliedEmail.length < 5 || suppliedEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(suppliedEmail))) ||
           (participantCode && !/^VNT27-[0-9]{6}$/.test(participantCode))) {
         return json(400, { error: "Odaberi učesnika ili unesi registrovanu e-mail adresu." });
       }
