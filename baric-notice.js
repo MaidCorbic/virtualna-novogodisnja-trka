@@ -6,6 +6,7 @@
   const prev = document.getElementById("baric-notice-prev");
   const next = document.getElementById("baric-notice-next");
   const count = document.getElementById("baric-notice-page-count");
+  const topline = panel.querySelector(".baric-notice__topline > span");
   const pages = [...panel.querySelectorAll("[data-baric-page]")];
   let current = 0;
 
@@ -18,6 +19,7 @@
     prev.disabled = current === 0;
     next.disabled = current === pages.length - 1;
     count.textContent = String(current + 1).padStart(2, "0") + " / " + String(pages.length).padStart(2, "0");
+    if (topline) topline.textContent = current === 2 ? "OBAVIJEST ORGANIZATORA" : "POSEBNA OBAVIJEST · 12.12.2026.";
   };
   const dismiss = () => {
     // Close only for the current page view. A reload starts a fresh view
