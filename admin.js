@@ -336,9 +336,10 @@ async function openParticipantDetails(participant) {
       if(!adminCan("activities.submit_manual")){setMessage(status,"Nemaš dozvolu za ručni unos aktivnosti.","error");return;}
       submit.disabled=true;setMessage(status,"Čuvanje aktivnosti…");
       try{
+        const requestId=crypto.randomUUID();
         const {data,error}=await raceSupabase.functions.invoke("admin-submit-activity",{body:{
           participant_id:participant.id,activity_type:type.value,distance_km:Number(distance.value),
-          activity_date:date.value,participant_note:note.value.trim()
+          activity_date:date.value,participant_note:note.value.trim(),submission_request_id:requestId
         }});
         if(error)throw error;
         if(!data?.success||!data?.submission_id)throw new Error(data?.error||"Serverska potvrda unosa nije vraćena.");
