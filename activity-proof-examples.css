@@ -274,3 +274,28 @@ html[data-palette="dark"] body #glavni-sadrzaj .activity-proof-guide .activity-p
 @media(prefers-reduced-motion:reduce){
   html body #glavni-sadrzaj .activity-proof-guide .activity-proof-examples *{transition:none!important;animation:none!important}
 }
+
+
+/* Clear visual label for the illustrated examples (never a placeholder word). */
+html body #glavni-sadrzaj .activity-proof-guide .activity-proof-example-illustration {
+  display:inline-flex!important;align-items:center!important;gap:7px!important;
+  flex:0 0 auto!important;padding:6px 9px!important;border:1px solid #d8e5ec!important;
+  border-radius:999px!important;background:#f3f7fa!important;color:#526d80!important;
+  font-size:8px!important;font-weight:900!important;letter-spacing:.09em!important;
+  line-height:1!important;white-space:nowrap!important;
+}
+html body #glavni-sadrzaj .activity-proof-guide .activity-proof-example-illustration svg {
+  display:block!important;width:15px!important;height:15px!important;flex:0 0 15px!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+html body #glavni-sadrzaj .activity-proof-guide .activity-proof-example--valid .activity-proof-example-illustration {
+  border-color:#b9e1d4!important;background:#eaf7f1!important;color:#176c53!important;
+}
+html body #glavni-sadrzaj .activity-proof-guide .activity-proof-example--invalid .activity-proof-example-illustration {
+  border-color:#efc8c5!important;background:#fff0ef!important;color:#a8423c!important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj .activity-proof-guide .activity-proof-example-illustration,
+html[data-palette="dark"] body #glavni-sadrzaj .activity-proof-guide .activity-proof-example-illustration {
+  border-color:rgba(179,204,220,.28)!important;background:#102c40!important;color:#c7d5df!important;
+}
