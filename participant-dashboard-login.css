@@ -772,3 +772,236 @@ html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form .parti
 #provjera-statusa .public-progress-card__training-day.is-future{
   border-style:dashed;background:#fbfcfc;color:#a8b4ba;opacity:.75;
 }
+
+
+/* VNT27 Race Performance Center — private A/B/C analytics experience. */
+#provjera-statusa .participant-performance-center{
+  --perf-ink:#14364e;
+  --perf-muted:#718793;
+  --perf-line:#dfe9ed;
+  --perf-teal:#218982;
+  --perf-gold:#c69f60;
+  display:grid;gap:17px;width:100%;margin:22px 0 20px;padding:clamp(17px,2.8vw,26px);
+  border:1px solid #d8e5e9;border-radius:24px;
+  background:
+    radial-gradient(ellipse at 100% 0,rgba(197,159,96,.12),transparent 32%),
+    linear-gradient(155deg,#fff 0%,#f8fbfc 62%,#f1f7f7 100%);
+  color:var(--perf-ink);box-shadow:0 18px 48px rgba(15,48,69,.09);
+  box-sizing:border-box;
+}
+#provjera-statusa .vnt-perf-header{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:0 0 17px;border-bottom:1px solid var(--perf-line);
+}
+#provjera-statusa .vnt-perf-header__copy{min-width:0}
+#provjera-statusa .vnt-perf-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;margin:0 0 8px;
+  color:#9a753e;font-size:9px;font-weight:950;letter-spacing:.17em;
+}
+#provjera-statusa .vnt-perf-eyebrow::before{
+  content:"";width:17px;height:2px;border-radius:2px;background:linear-gradient(90deg,#c69f60,#ead5ae);
+}
+#provjera-statusa .vnt-perf-title{
+  margin:0!important;color:#12384f!important;font-size:clamp(23px,2.8vw,31px)!important;
+  line-height:1.12!important;font-weight:900!important;letter-spacing:-.05em!important;
+}
+#provjera-statusa .vnt-perf-intro{
+  margin:7px 0 0!important;color:#738894!important;font-size:11px!important;line-height:1.55!important;
+}
+#provjera-statusa .vnt-perf-bib{
+  flex:none;display:grid;justify-items:center;gap:3px;min-width:64px;padding:10px 12px;
+  border:1px solid #e5dcc9;border-radius:14px;background:linear-gradient(145deg,#fffaf0,#fff);
+}
+#provjera-statusa .vnt-perf-bib span{color:#9a7c50;font-size:8px;font-weight:900;letter-spacing:.15em}
+#provjera-statusa .vnt-perf-bib strong{color:#173c54;font-size:21px;font-weight:900;font-variant-numeric:tabular-nums}
+#provjera-statusa .vnt-perf-toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+#provjera-statusa .vnt-perf-toolbar>strong{
+  color:#33566a;font-size:11px;font-weight:850;letter-spacing:.04em;
+}
+#provjera-statusa .vnt-perf-ranges{
+  display:flex;align-items:center;gap:5px;flex-wrap:wrap;
+  padding:4px;border:1px solid #e1e9ed;border-radius:13px;background:#eef3f4;
+}
+#provjera-statusa .vnt-perf-range{
+  min-height:34px;padding:7px 11px;border:1px solid transparent;border-radius:9px;
+  background:transparent;color:#637b88;font:800 10px/1.15 Inter,system-ui,sans-serif;
+  cursor:pointer;touch-action:manipulation;transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+}
+#provjera-statusa .vnt-perf-range[aria-pressed="true"]{
+  border-color:#d5e2e4;background:#fff;color:#176b68;
+  box-shadow:0 2px 6px rgba(18,58,77,.07);
+}
+#provjera-statusa .vnt-perf-range:focus-visible,
+#provjera-statusa .vnt-perf-hit:focus-visible,
+#provjera-statusa .vnt-perf-legend__item:focus-visible{
+  outline:2px solid #c49b5c;outline-offset:2px;
+}
+#provjera-statusa .vnt-perf-summary-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+}
+#provjera-statusa .vnt-perf-stat{
+  display:grid;align-content:start;gap:7px;min-width:0;min-height:100px;padding:15px;
+  border:1px solid #e0e9ed;border-radius:15px;background:linear-gradient(155deg,#fff,#f9fbfc);
+  box-shadow:0 5px 16px rgba(20,54,77,.035);
+}
+#provjera-statusa .vnt-perf-stat.is-primary{
+  border-color:#c7dfdd;background:linear-gradient(145deg,#edf8f6,#fff);
+}
+#provjera-statusa .vnt-perf-stat__label{
+  color:#7b909a;font-size:9px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;
+}
+#provjera-statusa .vnt-perf-stat__value{
+  color:#173e55;font-size:clamp(20px,2.2vw,28px);line-height:1;font-weight:900;
+  letter-spacing:-.05em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+}
+#provjera-statusa .vnt-perf-stat__hint{
+  color:#83949d;font-size:9px;line-height:1.45;
+}
+#provjera-statusa .vnt-perf-compare{
+  margin:-7px 0 0;color:#81939c;font-size:9px;line-height:1.4;
+}
+#provjera-statusa .vnt-perf-chart-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;
+}
+#provjera-statusa .vnt-perf-panel{
+  display:grid;align-content:start;gap:8px;min-width:0;padding:16px 14px 13px;
+  border:1px solid #e0e9ed;border-radius:17px;
+  background:linear-gradient(155deg,#fff,#f9fbfc);
+  box-shadow:0 5px 16px rgba(20,54,77,.03);
+}
+#provjera-statusa .vnt-perf-daily{grid-column:1/-1}
+#provjera-statusa .vnt-perf-panel__title{
+  margin:0!important;color:#173e55!important;font-size:14px!important;font-weight:900!important;
+}
+#provjera-statusa .vnt-perf-panel__desc{
+  margin:0!important;color:#85969e!important;font-size:10px!important;line-height:1.45!important;
+}
+#provjera-statusa .vnt-perf-chart{
+  display:block;width:100%;height:auto;overflow:visible;margin:4px 0 0;
+}
+#provjera-statusa .vnt-perf-gridline{stroke:#e8eef0;stroke-width:1;stroke-dasharray:3 5}
+#provjera-statusa .vnt-perf-axis{
+  fill:#8b9ba3;font-size:10px;font-family:Inter,system-ui,sans-serif;
+}
+#provjera-statusa .vnt-perf-bar{
+  fill:#248e87;opacity:.88;transform-box:fill-box;transform-origin:center bottom;
+  animation:vnt-perf-bar-in .55s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes vnt-perf-bar-in{from{transform:scaleY(.08);opacity:.15}to{transform:scaleY(1);opacity:.88}}
+#provjera-statusa .vnt-perf-zero{fill:#c5d3d8}
+#provjera-statusa .vnt-perf-hit{fill:transparent;stroke:transparent;cursor:pointer}
+#provjera-statusa .vnt-perf-hit.is-selected{
+  fill:rgba(35,137,130,.09);stroke:rgba(35,137,130,.38);stroke-width:1.4;
+}
+#provjera-statusa .vnt-perf-chart-detail{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;
+  margin-top:2px;padding:8px 10px;border:1px solid #e3ebed;border-radius:9px;background:#f7fafb;
+}
+#provjera-statusa .vnt-perf-chart-detail strong{
+  color:#214f60;font-size:10px;font-weight:900;font-variant-numeric:tabular-nums;
+}
+#provjera-statusa .vnt-perf-chart-detail span{color:#7d9099;font-size:9px;text-align:right}
+#provjera-statusa .vnt-perf-donut{display:block;width:100%;max-width:210px;height:auto;margin:2px auto 0;overflow:visible}
+#provjera-statusa .vnt-perf-donut-segment{transition:opacity .18s ease,stroke-dasharray .6s ease;animation:vnt-perf-donut-in .7s ease both}
+#provjera-statusa .vnt-perf-donut-segment.is-muted{opacity:.2}
+@keyframes vnt-perf-donut-in{from{opacity:.1}to{opacity:1}}
+#provjera-statusa .vnt-perf-donut-total{fill:#183e55;font-size:21px;font-weight:900;font-family:Inter,system-ui,sans-serif}
+#provjera-statusa .vnt-perf-donut-label{fill:#8799a1;font-size:8px;font-weight:900;letter-spacing:.12em;font-family:Inter,system-ui,sans-serif}
+#provjera-statusa .vnt-perf-legend{display:grid;gap:4px}
+#provjera-statusa .vnt-perf-legend__item{
+  display:grid;grid-template-columns:9px minmax(0,1fr) auto;align-items:center;gap:8px;
+  width:100%;padding:7px 6px;border:0;border-radius:8px;background:transparent;
+  color:inherit;text-align:left;cursor:pointer;
+}
+#provjera-statusa .vnt-perf-legend__item:hover,
+#provjera-statusa .vnt-perf-legend__item.is-selected{background:#edf5f4}
+#provjera-statusa .vnt-perf-legend__dot{width:8px;height:8px;border-radius:50%}
+#provjera-statusa .vnt-perf-legend__item strong{color:#476271;font-size:10px;font-weight:800}
+#provjera-statusa .vnt-perf-legend__item>span:last-child{color:#83949c;font-size:9px;font-variant-numeric:tabular-nums}
+#provjera-statusa .vnt-perf-empty{
+  margin:0;padding:13px;border:1px dashed #d8e4e8;border-radius:11px;
+  background:#f9fbfc;color:#7d909a;font-size:11px;line-height:1.55;
+}
+#provjera-statusa .vnt-perf-records,
+#provjera-statusa .vnt-perf-insights{display:grid;gap:10px}
+#provjera-statusa .vnt-perf-section-title{
+  margin:0!important;color:#173e55!important;font-size:16px!important;font-weight:900!important;
+}
+#provjera-statusa .vnt-perf-section-desc{
+  margin:-5px 0 1px!important;color:#82939c!important;font-size:10px!important;line-height:1.45!important;
+}
+#provjera-statusa .vnt-perf-record-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#provjera-statusa .vnt-perf-record{
+  position:relative;display:grid;align-content:start;gap:7px;min-width:0;min-height:100px;
+  padding:14px;border:1px solid #e4e9e7;border-radius:14px;
+  background:linear-gradient(150deg,#fffaf1,#fff 70%);
+}
+#provjera-statusa .vnt-perf-record::before{
+  content:"";position:absolute;left:14px;top:0;width:24px;height:2px;
+  border-radius:0 0 3px 3px;background:linear-gradient(90deg,#c69f60,#e5d3ac);
+}
+#provjera-statusa .vnt-perf-record__label{
+  color:#8b795b;font-size:8px;font-weight:950;letter-spacing:.1em;text-transform:uppercase;
+}
+#provjera-statusa .vnt-perf-record__value{
+  color:#173e55;font-size:clamp(17px,2vw,23px);font-weight:900;letter-spacing:-.045em;
+  line-height:1.12;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+}
+#provjera-statusa .vnt-perf-record__hint{color:#85949a;font-size:9px;line-height:1.45}
+#provjera-statusa .vnt-perf-insight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#provjera-statusa .vnt-perf-insight{
+  display:grid;align-content:start;gap:6px;min-width:0;padding:13px 14px;
+  border:1px solid #dfe9e8;border-radius:13px;background:linear-gradient(145deg,#f3f9f7,#fff);
+}
+#provjera-statusa .vnt-perf-insight.is-positive{border-color:#c5e1d4;background:linear-gradient(145deg,#eff8f1,#fff)}
+#provjera-statusa .vnt-perf-insight__title{color:#256c68;font-size:10px;font-weight:900}
+#provjera-statusa .vnt-perf-insight__detail{margin:0!important;color:#6f858b!important;font-size:10px!important;line-height:1.5!important}
+#provjera-statusa .vnt-perf-privacy{
+  margin:0!important;padding-top:12px;border-top:1px solid #e7edef;
+  color:#93a0a6!important;font-size:9px!important;line-height:1.5!important;
+}
+#provjera-statusa .vnt-perf-unavailable{
+  display:grid;gap:7px;padding:18px;border:1px dashed #d8e4e8;border-radius:16px;background:#f9fbfc;
+}
+#provjera-statusa .vnt-perf-unavailable h4{margin:0!important;color:#214b60!important;font-size:14px!important}
+#provjera-statusa .vnt-perf-unavailable p{margin:0!important;color:#718690!important;font-size:11px!important;line-height:1.5!important}
+@media(max-width:760px){
+  #provjera-statusa .participant-performance-center{gap:14px;margin:17px 0;padding:15px;border-radius:19px}
+  #provjera-statusa .vnt-perf-header{align-items:flex-start;gap:8px}
+  #provjera-statusa .vnt-perf-title{font-size:23px!important}
+  #provjera-statusa .vnt-perf-bib{min-width:52px;padding:8px}
+  #provjera-statusa .vnt-perf-bib strong{font-size:18px}
+  #provjera-statusa .vnt-perf-toolbar{align-items:flex-start;flex-direction:column}
+  #provjera-statusa .vnt-perf-ranges{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  #provjera-statusa .vnt-perf-range{min-width:0;padding:7px 4px;font-size:9px}
+  #provjera-statusa .vnt-perf-summary-grid{gap:7px}
+  #provjera-statusa .vnt-perf-stat{min-height:88px;padding:11px 10px}
+  #provjera-statusa .vnt-perf-stat__label{font-size:8px}
+  #provjera-statusa .vnt-perf-stat__value{font-size:20px}
+  #provjera-statusa .vnt-perf-stat__hint{font-size:8px}
+  #provjera-statusa .vnt-perf-chart-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+  #provjera-statusa .vnt-perf-daily{grid-column:auto}
+  #provjera-statusa .vnt-perf-panel{padding:13px 11px}
+  #provjera-statusa .vnt-perf-chart-detail{align-items:flex-start;flex-direction:column;gap:4px}
+  #provjera-statusa .vnt-perf-chart-detail span{text-align:left}
+  #provjera-statusa .vnt-perf-record-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  #provjera-statusa .vnt-perf-record{min-height:93px;padding:12px 10px}
+  #provjera-statusa .vnt-perf-record__label{font-size:7px}
+  #provjera-statusa .vnt-perf-record__value{font-size:19px}
+  #provjera-statusa .vnt-perf-insight-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:360px){
+  #provjera-statusa .participant-performance-center{padding:12px}
+  #provjera-statusa .vnt-perf-summary-grid{grid-template-columns:minmax(0,1fr)}
+  #provjera-statusa .vnt-perf-stat{min-height:76px}
+  #provjera-statusa .vnt-perf-range{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  #provjera-statusa .participant-performance-center *,
+  #provjera-statusa .participant-performance-center *::before,
+  #provjera-statusa .participant-performance-center *::after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;
+  }
+}
