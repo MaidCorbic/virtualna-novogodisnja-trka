@@ -25,9 +25,9 @@ if (form && legacyForm) {
     select.replaceChildren(new Option(t("Odaberi svoje ime i prezime"), ""));
     if (query.trim().length < 2) return;
     try {
-      const { data, error } = await raceSupabase.rpc("search_public_participant_directory", { p_query: query.trim() });
+      const { data, error } = await raceSupabase.functions.invoke("activity-email-auth", { body: { action: "directory", query: query.trim() } });
       if (error) throw error;
-      for (const person of (Array.isArray(data) ? data : [])) {
+      for (const person of (Array.isArray(data?.participants) ? data.participants : [])) {
         const option = new Option(person.display_name + " · BIB " + person.bib_number, person.participant_code);
         select.add(option);
       }
