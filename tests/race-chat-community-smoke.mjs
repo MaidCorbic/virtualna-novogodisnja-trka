@@ -73,6 +73,15 @@ assert.ok(edge.includes("profile.public_name_consent === true") && edge.includes
 assert.ok(edge.includes("eq(\"bib_number\", Number(targetCode))"), "Private chat creation must accept numeric BIB numbers too");
 assert.ok(css.includes("@media(max-width:640px)"), "Legacy responsive chat styles must remain available");
 assert.ok(worker.includes('addEventListener("push"'), "Service worker must handle push events");
+assert.ok(widget.includes('action:"delete"') && widget.includes("race-messenger-delete-message"), "Users must be able to delete their own shared-room messages");
+assert.ok(edge.includes('if (action === "delete")') && edge.includes("ownsMessage"), "The Edge Function must verify message ownership before deletion");
+assert.ok(widget.includes("race-messenger-settings-panel") && widget.includes("darkMode") && widget.includes("bgColors"), "The shared chat must provide appearance settings with dark mode and custom gradients");
+assert.ok(widget.includes("reduceMotion") && widget.includes("largeText"), "The chat settings must include accessibility controls");
+assert.ok(widget.includes("file.name") && widget.includes("attachment_name"), "Original attachment filenames must persist across devices");
+assert.ok(edge.includes("attachment_name: attachmentName") && edge.includes("attachment_name: row.attachment_name"), "Attachment filenames must be stored and returned by the Edge Function");
+assert.ok(widget.includes("file.size > 30 * 1024 * 1024") && widget.includes('action:"avatar_upload"'), "Guest profile images up to 30 MB must be accepted and optimized before upload");
+assert.ok(edge.includes('guest/" + guest.id') && edge.includes('update({ avatar_url: avatarUrl })'), "Guest avatars must be stored against the validated guest session");
+assert.ok(widget.includes("setTimeout(() => { longPressed = true") || widget.includes("520"), "Long-press reaction picker must be available on touch devices");
 assert.ok(widget.includes("race-messenger-attachment-pending"), "Uploaded attachments must show a pre-send preview");
 assert.ok(widget.includes("clearPendingAttachment"), "Users must be able to remove a pending attachment");
 assert.ok(widget.includes("openAttachmentPreview(item.attachment_url)"), "Sent chat images must open an in-chat lightbox preview");
@@ -148,5 +157,10 @@ assert.ok(html.includes("automatski dodijeljenim nadimkom"), "Privacy copy must 
 assert.ok(widget.includes("window.raceParticipantChatSession"), "Verified participant credentials must be available in-memory if the event fires before chat initializes");
 assert.ok(status.includes("window.raceParticipantChatSession = { code: resolvedCode, token }"), "Participant login must expose an ephemeral same-tab chat session");
 assert.ok(!html.includes("sigurnosnim linkom poslanim na e-mail adresu korištenu pri registraciji"), "Privacy copy must describe participant-session chat access accurately");
+
+
+const chatProfileMigration = read("supabase/migrations/20261216180000_race_chat_attachment_names_guest_avatars.sql");
+assert.ok(chatProfileMigration.includes("add column if not exists attachment_name text"), "Chat messages must persist original attachment filenames");
+assert.ok(chatProfileMigration.includes("add column if not exists avatar_url text"), "Guest chat sessions must persist profile avatar URLs");
 
 console.log("Race chat community feature contract checks passed.");
