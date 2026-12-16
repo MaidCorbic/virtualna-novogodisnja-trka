@@ -135,7 +135,7 @@ try {
     assert.match(visualTheme.backdropFilter, /blur/,
       "the outer panel uses a frosted glass backdrop");
     const isLightText = color => {
-      const channels = String(color).match(/\\d+/g)?.slice(0, 3).map(Number) || [];
+      const channels = String(color).match(/[0-9]+/g)?.slice(0, 3).map(Number) || [];
       return channels.length === 3 && channels.every(channel => channel >= 220);
     };
     assert.ok(isLightText(visualTheme.title.color),
