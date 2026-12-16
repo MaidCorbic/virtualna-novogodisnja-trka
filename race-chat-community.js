@@ -173,6 +173,24 @@ function mount({ invoke, sessionToken }) {
   let currentConversation = "";
   let conversations = [];
   let conversationSignature = "";
+  const dmAttachmentCache = new Map();
+  const stableVoiceUrl = message => {
+    if (!message.attachment_url) return "";
+    const cached = dmAttachmentCache.get(message.id);
+    if (cached && cached.expiresAt > Date.now() + 60_000) return cached.url;
+    let expiresAt = Date.now() + 12 * 60_000;
+    try {
+      const token = new URL(message.attachment_url).searchParams.get("token") || "";
+      const payload = token.split(".")[1] || "";
+      if (payload) {
+        const normalized = payload.replace(/-/g, "+").replace(/_/g, "/");
+        const decoded = JSON.parse(atob(normalized + "=".repeat((4 - normalized.length % 4) % 4)));
+        if (Number(decoded.exp) > 0) expiresAt = Number(decoded.exp) * 1000;
+      }
+    } catch {}
+    dmAttachmentCache.set(message.id, { url: message.attachment_url, expiresAt });
+    return message.attachment_url;
+  };
   let dmMessageSignature = "";
   let dmFirstRender = true;
   let heartbeatTimer = null;
@@ -287,8 +305,12 @@ function mount({ invoke, sessionToken }) {
   }
 
   function renderDmMessages(messages, forceBottom = false) {
-    const signature = JSON.stringify(messages.map(message => [
-      message.id, message.body, message.created_at, message.is_mine, message.attachment_type
+    const prepared = messages.map(message => ({
+      ...message,
+      resolvedAttachmentUrl: message.attachment_type === "voice" ? stableVoiceUrl(message) : ""
+    }));
+    const signature = JSON.stringify(prepared.map(message => [
+      message.id, message.body, message.created_at, message.is_mine, message.attachment_type, message.resolvedAttachmentUrl
     ]));
     if (signature === dmMessageSignature) return;
     const wasNearBottom = dmFirstRender || dmFeed.scrollHeight - dmFeed.scrollTop - dmFeed.clientHeight < 72;
@@ -299,7 +321,7 @@ function mount({ invoke, sessionToken }) {
       dmFeed.append(el("p", "race-chat-dm-feed-empty", "Ovo je početak vašeg razgovora. Pošalji prvu poruku."));
     }
     let previousDay = "";
-    for (const message of messages) {
+    for (const message of prepared) {
       const day = String(message.created_at || "").slice(0, 10);
       if (day && day !== previousDay) {
         dmFeed.append(el("div", "race-chat-dm-day", formatDay(message.created_at)));
@@ -308,11 +330,11 @@ function mount({ invoke, sessionToken }) {
       const row = el("article", "race-chat-dm-message" + (message.is_mine ? " is-mine" : ""));
       const bubble = el("div", "race-chat-dm-bubble");
       if (message.body) bubble.append(el("p", "", message.body));
-      if (message.attachment_type === "voice" && message.attachment_url) {
+      if (message.attachment_type === "voice" && message.resolvedAttachmentUrl) {
         const audio = el("audio", "race-chat-dm-audio");
         audio.controls = true;
         audio.preload = "none";
-        audio.src = message.attachment_url;
+        audio.src = message.resolvedAttachmentUrl;
         audio.setAttribute("aria-label", "Glasovna poruka");
         bubble.append(audio);
       }
