@@ -42,6 +42,12 @@ jobs:
           done
           cat /tmp/site.log
           exit 1
+      - name: Run chat community feature contract checks
+        if: always()
+        run: node tests/race-chat-community-smoke.mjs
+      - name: Run private chat reactions desktop and mobile checks
+        if: always()
+        run: BASE_URL=http://127.0.0.1:4173/ node tests/race-chat-reactions-smoke.mjs
       - name: Run full-size countdown carousel checks
         if: always()
         run: BASE_URL=http://127.0.0.1:4173/ node tests/countdown-carousel-smoke.mjs
@@ -65,12 +71,6 @@ jobs:
       - name: Run participant progress desktop and mobile checks
         if: always()
         run: BASE_URL=http://127.0.0.1:4173/ node tests/participant-progress-smoke.mjs
-      - name: Run chat community feature contract checks
-        if: always()
-        run: node tests/race-chat-community-smoke.mjs
-      - name: Run private chat reactions desktop and mobile checks
-        if: always()
-        run: BASE_URL=http://127.0.0.1:4173/ node tests/race-chat-reactions-smoke.mjs
       - name: Upload browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
