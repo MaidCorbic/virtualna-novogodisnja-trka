@@ -28,6 +28,7 @@ if (form && legacyForm) {
     selectedParticipantCode = "";
     selectedView.hidden = true;
     selectedView.textContent = "";
+    form.querySelector("[data-public-progress-card]")?.remove();
   };
   const clearResults = () => {
     results.replaceChildren();
@@ -43,15 +44,77 @@ if (form && legacyForm) {
     message.textContent = t(value);
     message.dataset.state = error ? "error" : "info";
   };
+  const ensurePublicCard = () => {
+    let card = form.querySelector("[data-public-progress-card]");
+    if (!card) {
+      card = document.createElement("section");
+      card.className = "public-progress-card";
+      card.dataset.publicProgressCard = "true";
+      card.setAttribute("aria-live", "polite");
+      selectedView.insertAdjacentElement("afterend", card);
+    }
+    return card;
+  };
+  const formatDuration = (seconds) => {
+    if (!Number.isFinite(Number(seconds)) || Number(seconds) <= 0) return "—";
+    const n = Math.round(Number(seconds)), h = Math.floor(n / 3600), m = Math.floor((n % 3600) / 60), s = n % 60;
+    return h ? h + ":" + String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0") : m + ":" + String(s).padStart(2,"0");
+  };
+  const formatPace = (seconds) => {
+    if (!Number.isFinite(Number(seconds)) || Number(seconds) <= 0) return "—";
+    const n = Math.round(Number(seconds));
+    return Math.floor(n / 60) + ":" + String(n % 60).padStart(2,"0") + " min/km";
+  };
+  const loadPublicProgress = async (person) => {
+    const card = ensurePublicCard(); card.replaceChildren();
+    const loading = document.createElement("p"); loading.textContent = "Učitavamo odobrene aktivnosti i trkačke pokazatelje…"; card.append(loading);
+    const bib = Number(person.bib_number);
+    if (!Number.isInteger(bib) || bib <= 0) { card.textContent = "Javna kartica napretka trenutno nije dostupna za ovaj profil."; return; }
+    try {
+      const { data, error } = await raceSupabase.rpc("get_public_participant_activity_card", { p_bib_number: bib });
+      if (error) throw error;
+      if (!data) { card.textContent = "Javna kartica nije dostupna. Ime možda nije odobreno za javni prikaz."; return; }
+      const heading = document.createElement("h3"); heading.textContent = "Trkački napredak · " + String(data.display_name || person.display_name);
+      const intro = document.createElement("p"); intro.className = "public-progress-card__meta";
+      intro.textContent = "BIB " + String(data.bib_number || bib) + (data.club_name ? " · " + data.club_name : "");
+      const metrics = document.createElement("div"); metrics.className = "public-progress-card__metrics";
+      const addMetric = (label, value, hint = "") => {
+        const item = document.createElement("article"); item.className = "public-progress-card__metric";
+        const strong = document.createElement("strong"); strong.textContent = value;
+        const caption = document.createElement("span"); caption.textContent = label; item.append(strong, caption);
+        if (hint) { const small = document.createElement("small"); small.textContent = hint; item.append(small); }
+        metrics.append(item);
+      };
+      addMetric("ODOBRENI KILOMETRI", Number(data.total_km || 0).toLocaleString("bs-BA", { maximumFractionDigits: 2 }) + " km");
+      addMetric("ODOBRENE AKTIVNOSTI", String(Number(data.activity_count || 0)));
+      addMetric("PROSJEČNI PACE", formatPace(data.average_pace_seconds_per_km), "Samo trčanje s evidentiranim trajanjem");
+      const speed = Number(data.average_speed_kmh);
+      addMetric("PROSJEČNA BRZINA", Number.isFinite(speed) && speed > 0 ? speed.toLocaleString("bs-BA", { maximumFractionDigits: 2 }) + " km/h" : "—");
+      const vo2 = Number(data.estimated_vo2max);
+      addMetric("PROCJENA VO₂MAX", Number.isFinite(vo2) && vo2 > 0 ? vo2.toFixed(1) + " ml/kg/min" : "—", "Procjena iz vremenski evidentiranih trkačkih rezultata; nije laboratorijsko mjerenje");
+      const historyTitle = document.createElement("h4"); historyTitle.textContent = "Odobrene aktivnosti";
+      const list = document.createElement("div"); list.className = "public-progress-card__history";
+      const activities = Array.isArray(data.activities) ? data.activities : [];
+      if (!activities.length) { const empty = document.createElement("p"); empty.textContent = "Još nema odobrenih aktivnosti. Kilometraža i broj aktivnosti su trenutno 0."; list.append(empty); }
+      else activities.forEach((activity) => {
+        const row = document.createElement("article"), name = document.createElement("strong"), meta = document.createElement("span");
+        const labels = { running: "Trčanje", walking: "Hodanje", hiking: "Planinarenje", cycling: "Biciklizam", swimming: "Plivanje", ferata: "Ferata", other: "Ostalo" };
+        name.textContent = labels[activity.activity_type] || "Aktivnost";
+        const date = activity.activity_date ? new Intl.DateTimeFormat("bs-BA", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(String(activity.activity_date) + "T12:00:00Z")) : "—";
+        meta.textContent = date + " · " + Number(activity.distance_km || 0).toLocaleString("bs-BA", { maximumFractionDigits: 2 }) + " km" + (activity.duration_seconds ? " · " + formatDuration(activity.duration_seconds) : "");
+        row.append(name, meta); list.append(row);
+      });
+      const privacy = document.createElement("p"); privacy.className = "public-progress-card__privacy";
+      privacy.textContent = "Prikazane su samo odobrene aktivnosti. Statistike se automatski ažuriraju nakon odobrenja organizatora.";
+      card.replaceChildren(heading, intro, metrics, historyTitle, list, privacy);
+    } catch (error) { card.textContent = error?.message || "Trenutno nije moguće učitati trkački napredak."; }
+  };
   const chooseParticipant = (person) => {
-    selectedParticipantCode = String(person.participant_code || "");
-    clearResults();
-    selectedView.textContent = "Odabran učesnik: " + String(person.display_name || "");
-    selectedView.hidden = false;
-    search.value = String(person.display_name || "");
-    resetChallenge();
-    say("Odabran je učesnik. Sada možeš zatražiti kod za prijavu.");
-    requestButton.focus();
+    selectedParticipantCode = String(person.participant_code || ""); clearResults();
+    selectedView.textContent = "Odabran učesnik: " + String(person.display_name || ""); selectedView.hidden = false;
+    search.value = String(person.display_name || ""); resetChallenge(); requestButton.hidden = false;
+    say("Javni trkački napredak je učitan. E-mail prijava je odvojena opcija za privatni profil.");
+    void loadPublicProgress(person);
   };
 
   const fillDirectory = async (query, sequence) => {
