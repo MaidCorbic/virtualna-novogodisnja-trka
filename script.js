@@ -258,29 +258,8 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
     };
     window.addEventListener("scroll", updateBackToTop, { passive: true });
     window.addEventListener("race-language-change", updateBackToTopLabel);
-    const returnToPageTop = (event) => {
-      if (event) {
-        event.preventDefault();
-        event.stopPropagation();
-      }
-      // This control is intentionally immediate: avoid CSS smooth-scroll rules
-      // and browser-specific scrollingElement differences on mobile.
-      const root = document.scrollingElement || document.documentElement;
-      const html = document.documentElement;
-      const body = document.body;
-      html.style.setProperty("scroll-behavior", "auto", "important");
-      if (body) body.style.setProperty("scroll-behavior", "auto", "important");
-      root.scrollTop = 0;
-      html.scrollTop = 0;
-      if (body) body.scrollTop = 0;
-      window.scrollTo(0, 0);
-      const topTarget = document.getElementById("pocetak");
-      if (topTarget && (window.scrollY > 0 || root.scrollTop > 0)) {
-        topTarget.scrollIntoView({ block: "start", behavior: "instant" });
-      }
-    };
-    backToTop.addEventListener("click", returnToPageTop);
-    backToTop.addEventListener("touchend", returnToPageTop, { passive: false });
+    // Navigation itself is a native #pocetak link in index.html. Keep this
+    // script limited to visibility and labels so no JS/touch handler can cancel it.
     updateBackToTop();
     updateBackToTopLabel();
   }
