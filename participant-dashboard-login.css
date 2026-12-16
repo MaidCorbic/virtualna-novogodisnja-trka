@@ -762,3 +762,13 @@ html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form .parti
   outline:2px solid #b99255;outline-offset:2px;
 }
 #provjera-statusa .race-chart-donut-segment.is-muted{opacity:.2}
+
+#provjera-statusa .race-chart-point-hit.is-selected{
+  fill:rgba(214,179,108,.22);stroke:rgba(29,133,128,.65);stroke-width:2;
+}
+#provjera-statusa .public-progress-card__chart-legend-row{
+  border:0;font:inherit;color:inherit;
+}
+#provjera-statusa .public-progress-card__training-day.is-future{
+  border-style:dashed;background:#fbfcfc;color:#a8b4ba;opacity:.75;
+}
