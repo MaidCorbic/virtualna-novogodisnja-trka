@@ -918,3 +918,29 @@ html body .extended-countdown-shell .countdown-intro {
     transition: none !important;
   }
 }
+
+
+/* Theme-aware text color while a mobile navigation item is pressed. */
+@media (max-width: 760px) {
+  html body #glavna-navigacija.is-open .nav-mobile-group > a:active,
+  html body #glavna-navigacija.is-open .nav-mobile-group > a:active *,
+  html body #glavna-navigacija.is-open .nav-mobile-group > a:focus,
+  html body #glavna-navigacija.is-open .nav-mobile-group > a:focus *,
+  html body #glavna-navigacija.is-open .nav-mobile-group > a:focus-visible,
+  html body #glavna-navigacija.is-open .nav-mobile-group > a:focus-visible * {
+    color: #8b682f !important;
+    -webkit-text-fill-color: #8b682f !important;
+    text-decoration: none !important;
+  }
+
+  html[data-theme="dark"] body #glavna-navigacija.is-open .nav-mobile-group > a:active,
+  html[data-theme="dark"] body #glavna-navigacija.is-open .nav-mobile-group > a:active *,
+  html[data-theme="dark"] body #glavna-navigacija.is-open .nav-mobile-group > a:focus,
+  html[data-theme="dark"] body #glavna-navigacija.is-open .nav-mobile-group > a:focus *,
+  html[data-theme="dark"] body #glavna-navigacija.is-open .nav-mobile-group > a:focus-visible,
+  html[data-theme="dark"] body #glavna-navigacija.is-open .nav-mobile-group > a:focus-visible * {
+    color: #f0d28d !important;
+    -webkit-text-fill-color: #f0d28d !important;
+    text-decoration: none !important;
+  }
+}
