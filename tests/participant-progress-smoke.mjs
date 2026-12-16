@@ -79,15 +79,16 @@ try {
           bib_number: 1,
           event_start_date: "2026-12-15",
           event_end_date: "2027-01-15",
-          total_km: 12.5,
-          activity_count: 2,
-          running_km_with_time: 5,
-          running_duration_seconds: 1500,
+          total_km: 14.5,
+          activity_count: 3,
+          running_km_with_time: 7,
+          running_duration_seconds: 2100,
           average_pace_seconds_per_km: 300,
           average_speed_kmh: 12,
           vdot_score: 38.3,
           estimated_vo2max: 38.3,
           activities: [
+            { activity_type: "running", distance_km: 2, activity_date: "2026-12-15", duration_seconds: 600 },
             { activity_type: "running", distance_km: 5, activity_date: "2026-12-16", duration_seconds: 1500 },
             { activity_type: "walking", distance_km: 7.5, activity_date: "2026-12-17", duration_seconds: null }
           ]
@@ -137,7 +138,7 @@ try {
         "; pageErrors=" + JSON.stringify(errors));
     }
     const renderedCardText = await card.innerText();
-    assert.match(renderedCardText, /12[,.]5\s?km/i,
+    assert.match(renderedCardText, /14[,.]5\s?km/i,
       "total distance is displayed from the server response; rendered card: " + renderedCardText);
     await card.getByText("VDOT procjena").waitFor({ state: "visible" });
     await card.locator(".public-progress-card__chart-panel").nth(0).waitFor({ state: "visible" });
@@ -146,7 +147,7 @@ try {
     assert.equal(await card.locator(".public-progress-card__chart-panel").nth(1).locator(".race-chart-line").count(), 1, "pace history is rendered as a trend line");
     assert.ok(await card.locator(".public-progress-card__chart-panel").nth(2).locator(".race-chart-donut-segment").count() > 0, "activity mix is rendered as a distance-weighted donut");
     assert.match(await card.innerText(), /38,3/, "the detailed card shows the same VDOT estimate as participant search");
-    assert.equal(await card.locator(".public-progress-card__history article").count(), 2, "history matches returned approved activities");
+    assert.equal(await card.locator(".public-progress-card__history article").count(), 3, "history matches returned approved activities");
     assert.match(await card.innerText(), /5:00 min\/km/, "running pace is presented from the supplied duration and distance");
     assert.match(await card.innerText(), /12 km\/h/, "running speed is presented from the approved running data");
 
