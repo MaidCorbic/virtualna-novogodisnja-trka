@@ -45,12 +45,13 @@ Deno.serve(async (req) => {
   // Remove expired one-time chat sessions and old hashed-IP login throttles.
   const staleSessionCutoff = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000).toISOString();
   const staleAuthCutoff = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000).toISOString();
-  const [chatSessionCleanup, chatAuthCleanup] = await Promise.all([
+  const [chatSessionCleanup, guestSessionCleanup, chatAuthCleanup] = await Promise.all([
     admin.from("race_chat_sessions").delete().lt("expires_at", staleSessionCutoff),
+    admin.from("race_chat_guest_sessions").delete().lt("expires_at", staleSessionCutoff),
     admin.from("race_chat_auth_attempts").delete().lt("window_started_at", staleAuthCutoff)
   ]);
-  if (chatSessionCleanup.error || chatAuthCleanup.error) {
-    console.error("Chat session retention cleanup failed:", chatSessionCleanup.error?.message || chatAuthCleanup.error?.message);
+  if (chatSessionCleanup.error || guestSessionCleanup.error || chatAuthCleanup.error) {
+    console.error("Chat session retention cleanup failed:", chatSessionCleanup.error?.message || guestSessionCleanup.error?.message || chatAuthCleanup.error?.message);
     return json(500, { error: "Expired chat session metadata could not be cleaned up." });
   }
   const contactCutoff = addUtcMonths(now, -12);
@@ -163,7 +164,7 @@ Deno.serve(async (req) => {
   // Chat text and its linked reports are removed 90 days after actual result publication.
   while (true) {
     const { data: chatRows, error: chatQueryError } = await admin.from("race_chat_messages")
-      .select("id")
+      .select("id,attachment_url")
       .lt("created_at", evidenceCutoff.toISOString())
       .order("created_at", { ascending: true })
       .limit(500);
@@ -173,6 +174,19 @@ Deno.serve(async (req) => {
     }
     if (!chatRows?.length) break;
     const chatIds = chatRows.map((row) => row.id);
+    const attachmentPaths = chatRows.map((row) => {
+      const url = String(row.attachment_url || "");
+      const marker = "/storage/v1/object/public/race-chat-attachments/";
+      const markerIndex = url.indexOf(marker);
+      return markerIndex >= 0 ? decodeURIComponent(url.slice(markerIndex + marker.length).split("?")[0]) : "";
+    }).filter(Boolean);
+    if (attachmentPaths.length) {
+      const { error: attachmentDeleteError } = await admin.storage.from("race-chat-attachments").remove(attachmentPaths);
+      if (attachmentDeleteError) {
+        console.error("Chat attachment retention deletion failed:", attachmentDeleteError.message);
+        return json(500, { error: "Expired chat attachments could not be deleted; chat records were retained." });
+      }
+    }
     const { error: chatDeleteError } = await admin.from("race_chat_messages").delete().in("id", chatIds);
     if (chatDeleteError) {
       console.error("Chat message retention deletion failed:", chatDeleteError.message);
