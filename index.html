@@ -2025,7 +2025,9 @@ n>
     await import("./activity-submit.js?v=20261216-02");
   </script>
   <script type="module">
-    // Primary participant progress UI loads immediately, independently of the legacy form.\n    await import("./participant-dashboard-login.js?v=20261216-11");\n    // Load data-heavy features shortly before their sections enter the viewport.
+    // Primary participant progress UI loads immediately, independently of the legacy form.
+    await import("./participant-dashboard-login.js?v=20261216-11");
+    // Load data-heavy features shortly before their sections enter the viewport.
     const jobs = [
       { selector: ".community-stats", sources: ["./public-data.js?v=20261205-01"] },
       { selector: "#public-event-notice", idle: true, sources: ["./public-notice.js?v=20261203-03"] },
