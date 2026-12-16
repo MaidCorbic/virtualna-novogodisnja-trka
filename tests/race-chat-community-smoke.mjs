@@ -156,7 +156,8 @@ assert.ok(edge.includes("hasParticipantCredentials ? await participantSession() 
 assert.ok(guestMigration.includes("public.race_chat_guest_sessions"), "Anonymous chat must use isolated guest sessions");
 assert.ok(guestMigration.includes("guest_session_id"), "Guest messages must be separated from participant identities");
 assert.ok(edge.includes('if (body?.resume_guest_session_token)'), "The Edge Function must resume an existing anonymous guest session without creating another one");
-assert.ok(edge.includes("getGuestSession(body.resume_guest_session_token)"), "Guest session resumption must validate the stored token server-side");
+const guestResumeHandler = edge.slice(edge.indexOf("if (body?.resume_guest_session_token)"), edge.indexOf("if (body?.guest === true)"));
+assert.ok(guestResumeHandler.includes('keyedHash(serviceKey, "race-chat-guest-session:" + token)') && guestResumeHandler.includes('.eq("token_hash", tokenHash).maybeSingle()') && guestResumeHandler.includes("resumed.revoked_at"), "Guest session resumption must hash and validate the stored token server-side, rejecting revoked sessions");
 assert.ok(widget.includes("vnt27-chat-guest-session"), "The browser must persist a guest chat session for reuse across page reloads");
 assert.ok(widget.includes("resume_guest_session_token:rememberedGuest.token"), "The widget must reuse a valid guest session instead of opening a new one");
 assert.ok(widget.includes("localStorage.setItem(rememberedGuestSessionKey"), "A successful guest session must be remembered until its server expiry");
