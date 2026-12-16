@@ -199,7 +199,7 @@ Deno.serve(async (req: Request) => {
       const messageIds = rows.map((row: Record<string, any>) => row.id);
       const replyIds = [...new Set(rows.map((row: Record<string, any>) => row.reply_to).filter(Boolean))];
       const [reactionResult, replyResult, readResult] = await Promise.all([
-        messageIds.length ? db.from("race_chat_reactions").select("message_id,participant_id,reaction").in("message_id", messageIds) : Promise.resolve({ data: [], error: null }),
+        messageIds.length ? db.from("race_chat_reactions").select("message_id,participant_id,guest_session_id,reaction").in("message_id", messageIds) : Promise.resolve({ data: [], error: null }),
         replyIds.length ? db.from("race_chat_messages").select("id,body,sender_label,participant_id,sender_role").in("id", replyIds) : Promise.resolve({ data: [], error: null }),
         messageIds.length ? db.from("race_chat_message_reads").select("message_id,participant_id").in("message_id", messageIds) : Promise.resolve({ data: [], error: null })
       ]);
@@ -214,7 +214,7 @@ Deno.serve(async (req: Request) => {
         state.mine ||= participantId === read.participant_id;
       }
       for (const reaction of reactionResult.data || []) {
-        (reactionsByMessage[reaction.message_id] ||= []).push({ emoji: reaction.reaction, count: 1, mine: participantId === reaction.participant_id });
+        (reactionsByMessage[reaction.message_id] ||= []).push({ emoji: reaction.reaction, count: 1, mine: participantId ? participantId === reaction.participant_id : guestSessionId ? guestSessionId === reaction.guest_session_id : false });
       }
       const replyById: Record<string, any> = {};
       for (const reply of replyResult.data || []) replyById[reply.id] = reply;
@@ -641,6 +641,8 @@ Deno.serve(async (req: Request) => {
         if (session.error) {
           const guest = await getGuestSession(body.session_token);
           if (guest.error) return guest.error;
+          const guestAttachmentPrefix = supabaseUrl + "/storage/v1/object/public/race-chat-attachments/guest/" + guest.id + "/";
+          if (attachmentUrl && !attachmentUrl.startsWith(guestAttachmentPrefix)) return json(400, { error: "Fotografija nije vezana za ovu gostujuću sesiju." });
           const since = new Date(Date.now() - 60 * 1000).toISOString();
           const { count, error: rateError } = await db.from("race_chat_messages")
             .select("id", { count: "exact", head: true }).eq("guest_session_id", guest.id).gte("created_at", since);
@@ -649,7 +651,7 @@ Deno.serve(async (req: Request) => {
           const { data: guestMessage, error: guestInsertError } = await db.from("race_chat_messages").insert({
             room_key: "main", sender_role: "guest", participant_id: null, admin_id: null, guest_session_id: guest.id,
             sender_label: guest.nickname, body: messageText || "📷 Fotografija", reply_to: body?.reply_to || null,
-            attachment_url: null, attachment_type: null, is_announcement: false
+            attachment_url: attachmentUrl || null, attachment_type: attachmentUrl ? "image" : null, is_announcement: false
           }).select("id,sender_role,sender_label,body,pinned_at,created_at,participant_id,guest_session_id,reply_to,attachment_url,attachment_type,is_announcement").single();
           if (guestInsertError) {
             console.error("Race chat guest message insert failed:", guestInsertError.message);
@@ -657,7 +659,7 @@ Deno.serve(async (req: Request) => {
           }
           return json(200, { success: true, message: {
             id: guestMessage.id, sender_role: guestMessage.sender_role, sender_label: guestMessage.sender_label,
-            body: guestMessage.body, reply_to: guestMessage.reply_to, attachment_url: null, attachment_type: null,
+            body: guestMessage.body, reply_to: guestMessage.reply_to, attachment_url: guestMessage.attachment_url, attachment_type: guestMessage.attachment_type,
             is_announcement: false, reactions: [], pinned_at: guestMessage.pinned_at, created_at: guestMessage.created_at, is_mine: true
           } });
         }
@@ -746,18 +748,33 @@ Deno.serve(async (req: Request) => {
     }
 
     if (action === "react") {
-      const session = await getParticipantSession(body?.session_token);
-      if (session.error) return session.error;
       const messageId = String(body?.message_id || "");
       const reaction = String(body?.reaction || "");
+      if (!/^[0-9a-f-]{36}$/i.test(messageId)) return json(400, { error: "Poruka nije ispravna." });
       if (!["👍","❤️","😂","🔥","👏"].includes(reaction)) return json(400,{error:"Reakcija nije podržana."});
-      const { data: existing, error: findError } = await db.from("race_chat_reactions").select("id").eq("message_id",messageId).eq("participant_id",session.participant.id).eq("reaction",reaction).maybeSingle();
+      const session = await getParticipantSession(body?.session_token);
+      let participantId: string | null = null;
+      let guestSessionId: string | null = null;
+      if (session.error) {
+        const guest = await getGuestSession(body?.session_token);
+        if (guest.error) return guest.error;
+        guestSessionId = guest.id;
+      } else participantId = session.participant.id;
+      const { data: message, error: messageError } = await db.from("race_chat_messages")
+        .select("id").eq("id", messageId).eq("room_key", "main").is("hidden_at", null).maybeSingle();
+      if (messageError) throw messageError;
+      if (!message) return json(404, { error: "Poruka nije pronađena." });
+      let findQuery = db.from("race_chat_reactions").select("id").eq("message_id", messageId).eq("reaction", reaction);
+      findQuery = participantId ? findQuery.eq("participant_id", participantId) : findQuery.eq("guest_session_id", guestSessionId);
+      const { data: existing, error: findError } = await findQuery.maybeSingle();
       if (findError) throw findError;
       if (existing) {
-        const { error } = await db.from("race_chat_reactions").delete().eq("id",existing.id);
+        const { error } = await db.from("race_chat_reactions").delete().eq("id", existing.id);
         if (error) throw error;
       } else {
-        const { error } = await db.from("race_chat_reactions").insert({message_id:messageId,participant_id:session.participant.id,reaction});
+        const { error } = await db.from("race_chat_reactions").insert({
+          message_id: messageId, participant_id: participantId, guest_session_id: guestSessionId, reaction
+        });
         if (error) throw error;
       }
       return json(200,{success:true});
@@ -765,14 +782,19 @@ Deno.serve(async (req: Request) => {
 
     if (action === "attachment_upload") {
       const session = await getParticipantSession(body?.session_token);
-      if (session.error) return session.error;
+      let pathPrefix = "";
+      if (session.error) {
+        const guest = await getGuestSession(body?.session_token);
+        if (guest.error) return guest.error;
+        pathPrefix = "guest/" + guest.id + "/";
+      } else pathPrefix = session.participant.id + "/";
       const mime = String(body?.mime_type || "").toLowerCase();
       const ext = mime === "image/jpeg" ? "jpg" : mime === "image/png" ? "png" : mime === "image/webp" ? "webp" : "";
       const encoded = String(body?.image_base64 || "").replace(/^data:[^;]+;base64,/, "");
       if (!ext || !encoded || encoded.length > 7100000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) return json(400,{error:"Odaberi JPG, PNG ili WebP sliku do 5 MB."});
       const binary = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
       if (binary.byteLength > 5*1024*1024) return json(413,{error:"Fotografija može imati najviše 5 MB."});
-      const path = session.participant.id + "/" + crypto.randomUUID() + "." + ext;
+      const path = pathPrefix + crypto.randomUUID() + "." + ext;
       const { error } = await db.storage.from("race-chat-attachments").upload(path,binary,{contentType:mime,upsert:false,cacheControl:"3600"});
       if (error) throw error;
       const { data } = db.storage.from("race-chat-attachments").getPublicUrl(path);
