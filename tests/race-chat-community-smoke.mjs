@@ -1,24 +1,34 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [widget, community, edge, migration, html, css, messengerCss, worker] = await Promise.all([
+const [widget, community, edge, migration, directReactionsMigration, html, css, messengerCss, worker] = await Promise.all([
   readFile(new URL("../race-chat-widget.js", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-community.js", import.meta.url), "utf8"),
   readFile(new URL("../supabase/functions/race-chat/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261215220000_race_chat_community_features.sql", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/migrations/20261216115000_race_chat_direct_reactions.sql", import.meta.url), "utf8"),
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-community.css", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-messenger.css", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-sw.js", import.meta.url), "utf8")
 ]);
 
-for (const action of ["search", "presence", "dm_start", "dm_list", "dm_messages", "dm_send", "voice_upload", "push_subscribe", "push_unsubscribe"]) {
+for (const action of ["search", "presence", "dm_start", "dm_list", "dm_messages", "dm_send", "dm_react", "voice_upload", "push_subscribe", "push_unsubscribe"]) {
   assert.ok(edge.includes(`action === "${action}"`), `Missing Edge Function action: ${action}`);
 }
 for (const table of ["race_chat_conversations", "race_chat_direct_messages", "race_chat_direct_reads", "race_chat_presence", "race_chat_push_subscriptions"]) {
   assert.ok(migration.includes(`public.${table}`), `Missing migration table: ${table}`);
 }
 assert.ok(edge.includes("createSignedUrls"), "Voice notes must use expiring signed URLs");
+assert.ok(directReactionsMigration.includes("public.race_chat_direct_reactions"), "Private-message reactions table must be created");
+assert.ok(directReactionsMigration.includes("enable row level security"), "Private-message reactions must have RLS enabled");
+assert.ok(directReactionsMigration.includes("revoke all on table public.race_chat_direct_reactions from anon, authenticated"), "Direct reactions must not be accessible from browser roles");
+assert.ok(directReactionsMigration.includes("grant all on table public.race_chat_direct_reactions to service_role"), "Direct reactions must be writable only through the service role");
+assert.ok(directReactionsMigration.includes("unique (message_id, participant_id, reaction)"), "A participant can add each reaction at most once per message");
+assert.ok(edge.includes('db.from("race_chat_direct_reactions")'), "The Edge Function must persist private-message reactions");
+assert.ok(community.includes('action: "dm_react"'), "The private-message reaction UI must call the authenticated reaction action");
+assert.ok(community.includes("race-chat-dm-reaction-picker"), "Private messages must expose a reaction picker");
+assert.ok(messengerCss.includes(".race-chat-dm-reaction-picker"), "Private-message reactions must have dedicated responsive styles");
 assert.ok(edge.includes("sendPushToParticipants"), "Push delivery helper must be present");
 assert.ok(widget.includes("race-chat-session-ready"), "Widget must expose session lifecycle event");
 assert.ok(community.includes("MediaRecorder"), "Voice recording UI must use MediaRecorder");
