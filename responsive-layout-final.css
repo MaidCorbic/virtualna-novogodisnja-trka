@@ -1,0 +1,225 @@
+/* Final responsive repairs verified against the browser smoke-test viewports. */
+
+/* Keep tablet and compact-desktop navigation groups content-sized. The
+   previous flex layout let the settings toolbar claim the entire nav width. */
+@media (min-width: 761px) and (max-width: 1279px) {
+  html body .site-header .header-inner {
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:clamp(6px,1vw,12px)!important;
+    min-width:0!important;
+  }
+  html body .site-header .brand {
+    flex:0 1 clamp(112px,16vw,156px)!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:156px!important;
+  }
+  html body .site-header .menu-toggle { display:none!important; }
+  html body .site-header #glavna-navigacija {
+    display:flex!important;
+    flex:1 1 0!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:clamp(5px,.8vw,10px)!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:visible!important;
+    position:static!important;
+    transform:none!important;
+  }
+  html body .site-header #glavna-navigacija > .nav-mobile-group {
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:2px!important;
+    width:max-content!important;
+    min-width:0!important;
+    max-width:100%!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    background:transparent!important;
+  }
+  html body .site-header #glavna-navigacija .nav-mobile-heading,
+  html body .site-header #glavna-navigacija .nav-group-support { display:none!important; }
+  html body .site-header #glavna-navigacija .nav-group-explore > a { display:none!important; }
+  html body .site-header #glavna-navigacija .nav-group-explore > a[href="#ucesce"],
+  html body .site-header #glavna-navigacija .nav-group-explore > a[href="#pravila"],
+  html body .site-header #glavna-navigacija .nav-group-explore > a[href="#poredak"],
+  html body .site-header #glavna-navigacija .nav-group-participant > a.nav-workflow-register {
+    display:inline-flex!important;
+  }
+  html body .site-header #glavna-navigacija .nav-group-participant > a:not(.nav-workflow-register) {
+    display:none!important;
+  }
+  html body .site-header #glavna-navigacija .nav-mobile-group > a {
+    flex:0 0 auto!important;
+    width:auto!important;
+    min-width:0!important;
+    min-height:34px!important;
+    padding:5px clamp(3px,.45vw,7px)!important;
+    font-size:clamp(8px,.9vw,11px)!important;
+    line-height:1.15!important;
+    white-space:nowrap!important;
+  }
+  html body .site-header #glavna-navigacija > .nav-group-settings {
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    width:max-content!important;
+    min-width:0!important;
+    max-width:100%!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  html body .site-header #glavna-navigacija .nav-group-settings > .nav-tools {
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:3px!important;
+    width:max-content!important;
+    min-width:0!important;
+    max-width:100%!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  html body .site-header #glavna-navigacija .nav-group-settings > .nav-tools > button {
+    display:inline-flex!important;
+    flex:0 0 29px!important;
+    width:29px!important;
+    min-width:29px!important;
+    height:29px!important;
+    min-height:29px!important;
+    align-items:center!important;
+    justify-content:center!important;
+    padding:0!important;
+  }
+  html body .site-header #glavna-navigacija .nav-group-settings > .nav-tools > button > span:not(:first-child) { display:none!important; }
+  html body .site-header #glavna-navigacija .nav-group-settings > .nav-tools > .language-picker {
+    display:inline-flex!important;
+    flex:0 0 42px!important;
+    width:42px!important;
+    min-width:42px!important;
+  }
+  html body .site-header #glavna-navigacija .nav-group-settings > .nav-tools .language-picker select {
+    width:42px!important;
+    min-width:42px!important;
+    min-height:29px!important;
+    padding-inline:2px!important;
+    font-size:9px!important;
+  }
+  html body .site-header #glavna-navigacija .nav-group-settings > .nav-admin { display:none!important; }
+}
+
+/* Mobile drawer: make every section a single full-width row and keep the
+   administration CTA spanning the complete settings column. */
+@media (max-width: 760px) {
+  html body .site-header #glavna-navigacija.is-open {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-auto-flow:row!important;
+    align-items:stretch!important;
+    justify-items:stretch!important;
+    box-sizing:border-box!important;
+    overflow-x:hidden!important;
+  }
+  html body .site-header #glavna-navigacija.is-open > .nav-mobile-group {
+    display:grid!important;
+    grid-column:1 / -1!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    justify-self:stretch!important;
+    align-self:stretch!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  html body .site-header #glavna-navigacija.is-open > .nav-group-settings {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    padding-left:0!important;
+    padding-right:0!important;
+    box-sizing:border-box!important;
+  }
+  html body .site-header #glavna-navigacija.is-open > .nav-group-settings > .nav-tools {
+    display:grid!important;
+    grid-column:1 / -1!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  html body .site-header #glavna-navigacija.is-open > .nav-group-settings > .nav-admin {
+    display:flex!important;
+    position:relative!important;
+    inset:auto!important;
+    grid-column:1 / -1!important;
+    justify-self:stretch!important;
+    align-self:stretch!important;
+    flex:1 1 100%!important;
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    min-height:46px!important;
+    margin:8px 0 2px!important;
+    padding:10px 12px!important;
+    box-sizing:border-box!important;
+    align-items:center!important;
+    justify-content:center!important;
+    text-align:center!important;
+    border:1px solid #d6e2ec!important;
+    border-radius:9px!important;
+    background:linear-gradient(135deg,#173b59,#126f70)!important;
+    color:#fff!important;
+    font-weight:800!important;
+  }
+}
+
+/* The three guidance cards are intentionally stacked: this prevents long
+   explanatory copy from creating intrinsic-width overflow at desktop sizes. */
+html body #activity-proof-guide .activity-proof-points {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  gap:10px!important;
+  box-sizing:border-box!important;
+}
+html body #activity-proof-guide .activity-proof-points > li {
+  display:flex!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+}
+html body #activity-proof-guide .activity-proof-points > li > div {
+  flex:1 1 0!important;
+  width:0!important;
+  min-width:0!important;
+  max-width:100%!important;
+  overflow-wrap:anywhere!important;
+}
+html body #activity-proof-guide .activity-proof-points > li strong,
+html body #activity-proof-guide .activity-proof-points > li p {
+  max-width:100%!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
