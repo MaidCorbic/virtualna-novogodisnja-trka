@@ -89,4 +89,8 @@ assert.ok(widget.includes('action:"session", participant_code:credentials.code, 
 assert.ok(status.includes('new CustomEvent("race-participant-authenticated"'), "Approved participant status must publish the verified session to chat");
 assert.ok(edge.includes("hasParticipantCredentials ? await participantSession() : await authenticatedParticipant()"), "The Edge Function must validate participant credentials before creating a chat session");
 
+assert.ok(widget.includes("window.raceParticipantChatSession"), "Verified participant credentials must be available in-memory if the event fires before chat initializes");
+assert.ok(status.includes("window.raceParticipantChatSession = { code: resolvedCode, token }"), "Participant login must expose an ephemeral same-tab chat session");
+assert.ok(!html.includes("sigurnosnim linkom poslanim na e-mail adresu korištenu pri registraciji"), "Privacy copy must describe participant-session chat access accurately");
+
 console.log("Race chat community feature contract checks passed.");
