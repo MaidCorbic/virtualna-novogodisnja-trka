@@ -83,6 +83,7 @@ if (form && legacyForm) {
       requestButton.disabled = false;
     }
   });
+  document.addEventListener("race-participant-dashboard-logout", () => { form.hidden = false; code.value = ""; codeStep.hidden = true; });
   verifyButton?.addEventListener("click", async () => {
     const enteredCode = String(code.value || "").trim();
     if (!challengeId || !/^\d{6}$/.test(enteredCode)) {
@@ -109,10 +110,9 @@ if (form && legacyForm) {
       const remember = legacyForm.elements.namedItem("remember_participant_session");
       if (remember) remember.checked = false;
       challengeId = "";
-      form.hidden = true;
       say("E-mail je potvrđen. Učitavamo tvoj lični trkački napredak.");
+      document.addEventListener("race-participant-progress-updated", () => { form.hidden = true; }, { once: true });
       legacyForm.requestSubmit();
-      form.hidden = false;
     } catch (error) {
       let detail = error?.message || "Kod nije moguće potvrditi.";
       try { const payload = await error?.context?.json?.(); if (payload?.error) detail = payload.error; } catch {}
