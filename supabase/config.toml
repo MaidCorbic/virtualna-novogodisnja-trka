@@ -16,3 +16,6 @@ verify_jwt = false
 
 [functions.strava-integration]
 verify_jwt = false
+
+[functions.admin-submit-activity]
+verify_jwt = false

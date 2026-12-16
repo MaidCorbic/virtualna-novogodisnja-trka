@@ -311,6 +311,52 @@ async function openParticipantDetails(participant) {
   if(auditError||!(auditRows||[]).length)auditHost.append(element("p","empty-state","Nema dodatnih evidentiranih odluka."));
   else for(const item of auditRows){const row=element("article","participant-history-item");row.append(element("strong","",item.summary),element("small","",formatDate(item.created_at,true)+" · "+(item.actor_email||"Administrator")));const meta=item.metadata||{};if(meta.before||meta.after)row.append(element("small","", "Prije: "+JSON.stringify(meta.before||{})+" · Nakon: "+JSON.stringify(meta.after||{})));auditHost.append(row);}
   content.append(auditTitle,auditHost);
+
+  if (adminCan("activities.submit_manual")) {
+    const section=element("section","admin-manual-activity");
+    section.append(element("h3","participant-history-title","Ručni unos aktivnosti"));
+    section.append(element("p","table-footnote","Unos se evidentira direktno za ovog trkača i automatski čeka pregled organizatora."));
+    const form=element("form","admin-manual-activity-form");
+    const typeLabel=element("label","","Vrsta aktivnosti");
+    const type=element("select","");type.name="activity_type";type.required=true;
+    for(const [value,label] of Object.entries(activityLabels))type.add(new Option(label,value));
+    typeLabel.append(type);
+    const distanceLabel=element("label","","Udaljenost (km)");
+    const distance=element("input","");distance.name="distance_km";distance.type="number";distance.min="0.01";distance.max="1000";distance.step="0.01";distance.inputMode="decimal";distance.required=true;distanceLabel.append(distance);
+    const dateLabel=element("label","","Datum aktivnosti");
+    const date=element("input","");date.name="activity_date";date.type="date";date.required=true;date.value=dateKeyInTuzla(new Date().toISOString());dateLabel.append(date);
+    const noteLabel=element("label","admin-manual-activity-note","Napomena (opcionalno)");
+    const note=element("textarea","");note.name="participant_note";note.rows=2;note.maxLength=500;note.placeholder="Napomena organizatora…";noteLabel.append(note);
+    const submit=element("button","button button-primary","Sačuvaj ručni unos");submit.type="submit";
+    const status=element("p","status-message");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
+    form.append(typeLabel,distanceLabel,dateLabel,noteLabel,submit,status);
+    form.addEventListener("submit",async event=>{
+      event.preventDefault();
+      if(submit.disabled||!form.reportValidity())return;
+      if(!adminCan("activities.submit_manual")){setMessage(status,"Nemaš dozvolu za ručni unos aktivnosti.","error");return;}
+      submit.disabled=true;setMessage(status,"Čuvanje aktivnosti…");
+      try{
+        const requestId=crypto.randomUUID();
+        const {data,error}=await raceSupabase.functions.invoke("admin-submit-activity",{body:{
+          participant_id:participant.id,activity_type:type.value,distance_km:Number(distance.value),
+          activity_date:date.value,participant_note:note.value.trim(),submission_request_id:requestId
+        }});
+        if(error)throw error;
+        if(!data?.success||!data?.submission_id)throw new Error(data?.error||"Serverska potvrda unosa nije vraćena.");
+        await writeAuditLog("admin_manual_activity_created","activity",data.submission_id,"Administrator je ručno evidentirao aktivnost za trkača",{
+          participant_id:participant.id,participant_code:participant.participant_code,distance_km:Number(distance.value),
+          activity_type:type.value,activity_date:date.value
+        });
+        setMessage(status,"Aktivnost je zaprimljena i čeka pregled organizatora.","success");
+        form.reset();date.value=dateKeyInTuzla(new Date().toISOString());
+        await openParticipantDetails(participant);
+        await loadParticipantsPage();await loadActivitiesPage();await loadDashboardSummary();renderStats();
+      }catch(error){setMessage(status,"Unos nije sačuvan: "+(error?.message||"greška u vezi"),"error");}
+      finally{submit.disabled=false;}
+    });
+    section.append(form);content.append(section);
+  }
+
   if(typeof dialog.showModal==="function")dialog.showModal();else dialog.setAttribute("open","");
 }
 
