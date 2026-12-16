@@ -36,6 +36,7 @@ function mount({ invoke, sessionToken }) {
   if (!chat || !panel) return;
 
   const topbar = panel.querySelector(".race-messenger-top");
+  topbar?.querySelector(".race-messenger-theme-toggle")?.remove();
   const closeButton = topbar?.querySelector(".race-messenger-close");
   const themeToggle = topbar ? el("button", "race-messenger-theme-toggle") : null;
   let selectedTheme = "light";
@@ -64,7 +65,6 @@ function mount({ invoke, sessionToken }) {
     originalChatNodes = [...chat.childNodes];
     originalPinnedNode = panel.querySelector(".race-messenger-pinned");
   } else {
-    themeToggle?.remove();
     chat.replaceChildren(...originalChatNodes);
     if (originalPinnedNode && originalPinnedNode.parentElement !== panel) {
       const auth = panel.querySelector(".race-messenger-auth");
@@ -708,6 +708,7 @@ function mount({ invoke, sessionToken }) {
     if (mediaRecorder?.state === "recording") mediaRecorder.stop();
     recordingStream?.getTracks().forEach(track => track.stop());
     recordingStream = null;
+    themeToggle?.remove();
     chat.replaceChildren(...originalChatNodes);
     if (originalPinnedNode && originalPinnedNode.parentElement !== panel) {
       const auth = panel.querySelector(".race-messenger-auth");
