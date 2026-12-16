@@ -781,3 +781,22 @@ html body #activity-proof-guide#activity-proof-guide ol.activity-proof-points > 
 .extended-countdown-cta:focus-visible { outline: 3px solid #18324a !important; outline-offset: 3px !important; }
 html[data-theme="dark"] .extended-countdown-cta,
 html[data-palette="dark"] .extended-countdown-cta { background: #f0c36e !important; color: #18324a !important; }
+
+
+/* Prevent the extended countdown CTA from setting a grid item's min-content width. */
+html body .extended-countdown-shell .countdown-intro {
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.extended-countdown-cta {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 760px) {
+  .extended-countdown-cta { width: 100% !important; }
+}
