@@ -126,6 +126,18 @@ Deno.serve(async (req: Request) => {
       return { participant, sessionToken, senderLabel: bibLabel(participant.bib_number, participant.participant_code) };
     }
 
+    async function getGuestSession(value: unknown): Promise<any> {
+      const token = String(value || "").trim();
+      if (!/^[0-9a-f]{64}$/i.test(token)) return { error: json(401, { error: "Chat sesija nije ispravna." }) };
+      const tokenHash = await keyedHash(serviceKey, "race-chat-guest-session:" + token);
+      const { data: guest, error } = await db.from("race_chat_guest_sessions")
+        .select("id,nickname,expires_at,revoked_at").eq("token_hash", tokenHash).maybeSingle();
+      if (error || !guest || guest.revoked_at || new Date(guest.expires_at).getTime() <= Date.now()) {
+        return { error: json(401, { error: "Gostujuća chat sesija je istekla. Ponovo otvori chat." }) };
+      }
+      return { id: guest.id, nickname: guest.nickname, senderLabel: guest.nickname };
+    }
+
     async function getParticipantSession(value: unknown): Promise<any> {
       const token = String(value || "").trim();
       if (!/^[0-9a-f]{64}$/i.test(token)) return { error: json(401, { error: "Chat sesija nije ispravna. Ponovo provjeri status prijave." }) };
@@ -176,9 +188,9 @@ Deno.serve(async (req: Request) => {
       return { user: userData.user };
     }
 
-    async function listMessages(participantId: string | null, adminMode: boolean) {
+    async function listMessages(participantId: string | null, adminMode: boolean, guestSessionId: string | null = null) {
       let query = db.from("race_chat_messages")
-        .select("id,room_key,sender_role,participant_id,sender_label,body,reply_to,attachment_url,attachment_type,is_announcement,pinned_at,hidden_at,created_at,seen_at")
+        .select("id,room_key,sender_role,participant_id,guest_session_id,sender_label,body,reply_to,attachment_url,attachment_type,is_announcement,pinned_at,hidden_at,created_at,seen_at")
         .eq("room_key", "main").order("created_at", { ascending: false }).limit(500);
       if (!adminMode) query = query.is("hidden_at", null);
       const { data, error } = await query;
@@ -242,7 +254,7 @@ Deno.serve(async (req: Request) => {
         read_count: readsByMessage[row.id]?.count || 0,
         read_by_me: readsByMessage[row.id]?.mine || false,
         ...(adminMode ? { hidden_at: row.hidden_at, participant_id: row.participant_id } : {}),
-        is_mine: participantId ? row.participant_id === participantId : false
+        is_mine: participantId ? row.participant_id === participantId : guestSessionId ? row.guest_session_id === guestSessionId : false
       }));
     }
 
@@ -524,6 +536,24 @@ Deno.serve(async (req: Request) => {
     }
 
     if (action === "session") {
+      if (body?.guest === true) {
+        const ip = getClientIp(req);
+        if (!ip) return json(503, { error: "Sigurnosna provjera trenutno nije dostupna." });
+        const ipHash = await keyedHash(serviceKey, "race-chat-auth-ip:" + ip);
+        const { data: allowed, error: limitError } = await db.rpc("consume_race_chat_auth_attempt", { p_ip_hash: ipHash });
+        if (limitError || allowed !== true) return json(429, { error: "Previše pokušaja otvaranja chata. Pokušaj ponovo kasnije." });
+        const sessionToken = randomHex(32);
+        const tokenHash = await keyedHash(serviceKey, "race-chat-guest-session:" + sessionToken);
+        const nickname = "Gost-" + randomHex(2).toUpperCase();
+        const { error: guestError } = await db.from("race_chat_guest_sessions").insert({
+          token_hash: tokenHash, nickname, expires_at: new Date(Date.now() + 4 * 60 * 60 * 1000).toISOString()
+        });
+        if (guestError) {
+          console.error("Race chat guest session creation failed:", guestError.message);
+          return json(503, { error: "Gostujući chat trenutno nije moguće otvoriti." });
+        }
+        return json(200, { success: true, guest_mode: true, session_token: sessionToken, sender_label: nickname, avatar_url: null, can_clear: false, expires_in: 14400 });
+      }
       const hasParticipantCredentials = Boolean(body?.participant_code || body?.access_token);
       const result = hasParticipantCredentials ? await participantSession() : await authenticatedParticipant();
       if (result.error) return result.error;
@@ -554,18 +584,25 @@ Deno.serve(async (req: Request) => {
       const token = String(body?.session_token || "").trim();
       if (!/^[0-9a-f]{64}$/i.test(token)) return json(400, { error: "Chat sesija nije ispravna." });
       const tokenHash = await keyedHash(serviceKey, "race-chat-session:" + token);
-      const { error: revokeError } = await db.from("race_chat_sessions")
-        .update({ revoked_at: new Date().toISOString() })
-        .eq("token_hash", tokenHash)
-        .is("revoked_at", null);
+      const revokedAt = new Date().toISOString();
+      const [{ error: revokeError }, { error: guestRevokeError }] = await Promise.all([
+        db.from("race_chat_sessions").update({ revoked_at: revokedAt }).eq("token_hash", tokenHash).is("revoked_at", null),
+        db.from("race_chat_guest_sessions").update({ revoked_at: revokedAt }).eq("token_hash", await keyedHash(serviceKey, "race-chat-guest-session:" + token)).is("revoked_at", null)
+      ]);
       if (revokeError) throw revokeError;
+      if (guestRevokeError) throw guestRevokeError;
       return json(200, { success: true });
     }
 
     if (action === "list") {
       if (body?.session_token) {
         const session = await getParticipantSession(body.session_token);
-        if (session.error) return session.error;
+        if (session.error) {
+          const guest = await getGuestSession(body.session_token);
+          if (guest.error) return guest.error;
+          const messages = await listMessages(null, false, guest.id);
+          return json(200, { success: true, guest_mode: true, messages, typing_count: 0, unread_count: 0 });
+        }
         let messages = await listMessages(session.participant.id, false);
         if (body?.mark_seen !== false) {
           const unreadIds = messages.filter(item => !item.is_mine && !item.read_by_me).map(item => item.id);
@@ -598,9 +635,32 @@ Deno.serve(async (req: Request) => {
       let adminId: string | null = null;
       let senderLabel: string;
 
+      let guestSessionId: string | null = null;
       if (body?.session_token) {
         const session = await getParticipantSession(body.session_token);
-        if (session.error) return session.error;
+        if (session.error) {
+          const guest = await getGuestSession(body.session_token);
+          if (guest.error) return guest.error;
+          const since = new Date(Date.now() - 60 * 1000).toISOString();
+          const { count, error: rateError } = await db.from("race_chat_messages")
+            .select("id", { count: "exact", head: true }).eq("guest_session_id", guest.id).gte("created_at", since);
+          if (rateError) throw rateError;
+          if ((count || 0) >= 5) return json(429, { error: "Poslao/la si više poruka u kratkom vremenu. Sačekaj jednu minutu." });
+          const { data: guestMessage, error: guestInsertError } = await db.from("race_chat_messages").insert({
+            room_key: "main", sender_role: "guest", participant_id: null, admin_id: null, guest_session_id: guest.id,
+            sender_label: guest.nickname, body: messageText || "📷 Fotografija", reply_to: body?.reply_to || null,
+            attachment_url: null, attachment_type: null, is_announcement: false
+          }).select("id,sender_role,sender_label,body,pinned_at,created_at,participant_id,guest_session_id,reply_to,attachment_url,attachment_type,is_announcement").single();
+          if (guestInsertError) {
+            console.error("Race chat guest message insert failed:", guestInsertError.message);
+            return json(503, { error: "Poruku trenutno nije moguće poslati." });
+          }
+          return json(200, { success: true, message: {
+            id: guestMessage.id, sender_role: guestMessage.sender_role, sender_label: guestMessage.sender_label,
+            body: guestMessage.body, reply_to: guestMessage.reply_to, attachment_url: null, attachment_type: null,
+            is_announcement: false, reactions: [], pinned_at: guestMessage.pinned_at, created_at: guestMessage.created_at, is_mine: true
+          } });
+        }
         participantId = session.participant.id;
         senderRole = "runner";
         senderLabel = session.senderLabel;
