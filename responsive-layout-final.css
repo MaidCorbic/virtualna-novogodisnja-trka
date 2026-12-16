@@ -229,3 +229,78 @@ html body #activity-proof-guide .activity-proof-points > li p {
     grid-template-columns:minmax(0,1fr)!important;
   }
 }
+
+
+/* Final specificity pass: the mobile drawer's settings group is a grid item
+   inside the open navigation. Force the CTA itself to occupy that grid track. */
+@media (max-width:760px) {
+  html body .site-header #glavna-navigacija.is-open > .nav-mobile-group.nav-group-settings {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    justify-items:stretch!important;
+    align-items:stretch!important;
+    justify-self:stretch!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  html body .site-header #glavna-navigacija.is-open > .nav-mobile-group.nav-group-settings > .nav-admin,
+  html body .site-header #glavna-navigacija.is-open > .nav-mobile-group.nav-group-settings > a.nav-admin {
+    display:flex!important;
+    grid-column:1 / -1!important;
+    justify-self:stretch!important;
+    align-self:stretch!important;
+    flex:0 0 auto!important;
+    width:100%!important;
+    min-width:100%!important;
+    max-width:100%!important;
+    margin-inline:0!important;
+    box-sizing:border-box!important;
+  }
+}
+
+/* Use a two-track card layout so the numbered marker cannot squeeze the copy.
+   Explicit wrapping and clipping keep each card inside its grid cell. */
+html body #activity-proof-guide .activity-proof-points > li {
+  display:grid!important;
+  grid-template-columns:34px minmax(0,1fr)!important;
+  align-items:start!important;
+  column-gap:12px!important;
+  min-width:0!important;
+  width:100%!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+html body #activity-proof-guide .activity-proof-points > li > span {
+  grid-column:1!important;
+  min-width:0!important;
+}
+html body #activity-proof-guide .activity-proof-points > li > div {
+  grid-column:2!important;
+  min-width:0!important;
+  width:100%!important;
+  max-width:100%!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+html body #activity-proof-guide .activity-proof-points > li strong,
+html body #activity-proof-guide .activity-proof-points > li p {
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+}
+@media (min-width:761px) and (max-width:1023px) {
+  html body body #activity-proof-guide .activity-proof-points {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media (max-width:760px) {
+  html body body #activity-proof-guide .activity-proof-points {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
