@@ -54,7 +54,7 @@ try {
           headers: corsHeaders,
           body: JSON.stringify({
             success: true,
-            participants: [{ participant_code: "VNT27-000001", display_name: "Test Učesnik", bib_number: 1 }]
+            participants: [{ participant_code: "VNT27-000001", display_name: "Test Učesnik", bib_number: 1, vdot_score: 38.3 }]
           })
         });
       }
@@ -74,15 +74,18 @@ try {
         body: JSON.stringify({
           display_name: "Test Učesnik",
           bib_number: 1,
+          event_start_date: "2026-12-15",
+          event_end_date: "2027-01-15",
           total_km: 12.5,
           activity_count: 2,
           running_km_with_time: 5,
-          running_duration_seconds: 1800,
-          average_pace_seconds_per_km: 360,
-          average_speed_kmh: 10,
-          estimated_vo2max: 45.2,
+          running_duration_seconds: 1500,
+          average_pace_seconds_per_km: 300,
+          average_speed_kmh: 12,
+          vdot_score: 38.3,
+          estimated_vo2max: 38.3,
           activities: [
-            { activity_type: "running", distance_km: 5, activity_date: "2026-12-16", duration_seconds: 1800 },
+            { activity_type: "running", distance_km: 5, activity_date: "2026-12-16", duration_seconds: 1500 },
             { activity_type: "walking", distance_km: 7.5, activity_date: "2026-12-17", duration_seconds: null }
           ]
         })
@@ -106,6 +109,9 @@ try {
     const option = page.locator(".participant-directory-option");
     await option.waitFor({ state: "visible", timeout: 8000 });
     assert.match(await option.innerText(), /Test Učesnik/);
+    assert.match(await option.innerText(), /VDOT 38,3/, "participant suggestions include the calculated VDOT score");
+    const optionNameStyle = await option.locator(".participant-directory-option__name").evaluate(el => ({ color: getComputedStyle(el).color, background: getComputedStyle(el.parentElement.parentElement).backgroundColor }));
+    assert.ok(contrastRatio(optionNameStyle.color, optionNameStyle.background) >= 4.5, "participant name in the selection list has readable contrast");
     await option.click();
 
     const card = page.locator(".public-progress-card");
@@ -126,10 +132,14 @@ try {
       "total distance is displayed from the server response; rendered card: " + renderedCardText);
     await card.getByText("VDOT procjena").waitFor({ state: "visible" });
     await card.locator(".public-progress-card__chart-panel").nth(0).waitFor({ state: "visible" });
-    assert.equal(await card.locator(".public-progress-card__chart-panel").count(), 2, "two data-backed charts render");
+    assert.equal(await card.locator(".public-progress-card__chart-panel").count(), 3, "weekly volume, pace trend and activity mix charts render");
+    assert.ok(await card.locator(".public-progress-card__chart-panel").nth(0).locator(".race-chart-column").count() > 0, "weekly volume is shown as a time-based column chart");
+    assert.equal(await card.locator(".public-progress-card__chart-panel").nth(1).locator(".race-chart-line").count(), 1, "pace history is rendered as a trend line");
+    assert.ok(await card.locator(".public-progress-card__chart-panel").nth(2).locator(".race-chart-donut-segment").count() > 0, "activity mix is rendered as a distance-weighted donut");
+    assert.match(await card.innerText(), /38,3/, "the detailed card shows the same VDOT estimate as participant search");
     assert.equal(await card.locator(".public-progress-card__history article").count(), 2, "history matches returned approved activities");
-    assert.match(await card.innerText(), /6:00 min\/km/, "running pace is presented from the supplied duration and distance");
-    assert.match(await card.innerText(), /10 km\/h/, "running speed is presented from the approved running data");
+    assert.match(await card.innerText(), /5:00 min\/km/, "running pace is presented from the supplied duration and distance");
+    assert.match(await card.innerText(), /12 km\/h/, "running speed is presented from the approved running data");
 
     const headingColor = await panel.locator(".registration-card-heading h2").evaluate(el => getComputedStyle(el).color);
     const panelBackground = await panel.evaluate(el => getComputedStyle(el).backgroundImage);
