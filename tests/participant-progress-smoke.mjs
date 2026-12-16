@@ -90,7 +90,7 @@ try {
     await page.waitForFunction(() => {
       const progressCard = document.querySelector(".public-progress-card");
       return progressCard && progressCard.dataset.state !== "loading";
-    }, { timeout: 8000 }).catch(() => null);
+    }, null, { timeout: 8000 }).catch(() => null);
     const cardState = await card.getAttribute("data-state");
     if (cardState !== "ready") {
       throw new Error("Participant progress did not load: state=" + cardState +
