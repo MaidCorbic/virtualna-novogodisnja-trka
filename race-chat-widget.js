@@ -298,7 +298,7 @@ function mount() {
     panel.hidden = !open;
     launcher.setAttribute("aria-expanded", String(open));
     launcher.classList.toggle("is-open", open);
-    if (open && active) { connectRealtime(); input.focus(); }
+    if (open) { connectRealtime(); if (active) input.focus(); }
     if (!open) disconnectRealtime();
   };
   const revoke = () => {
@@ -475,7 +475,7 @@ function mount() {
     return loadPromise;
   };
   connectRealtime = () => {
-    if (!active || realtimeChannel) return;
+    if (realtimeChannel) return;
     try {
       realtimeChannel = raceSupabase.channel("race-chat:main", { config: { private: true } })
         .on("broadcast", { event: "chat_changed" }, () => { if (active && !document.hidden) void load(); })
