@@ -1043,7 +1043,7 @@ if (form && legacyForm) {
       legacyForm.elements.namedItem("participant_code").value = identity.participant_code;
       legacyForm.elements.namedItem("access_token").value = data.session_token;
       const remember = legacyForm.elements.namedItem("remember_participant_session");
-      if (remember) remember.checked = false;
+      if (remember) remember.checked = true;
       challengeId = "";
       say("E-mail je potvrđen. Učitavamo tvoj lični trkački napredak.");
       document.addEventListener("race-participant-progress-updated", () => { form.hidden = true; }, { once: true });
