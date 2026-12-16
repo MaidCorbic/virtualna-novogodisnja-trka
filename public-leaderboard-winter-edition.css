@@ -746,3 +746,28 @@ html[data-theme="light"] #poredak .public-club-ranking-list > li {
   }
   html body #poredak .leaderboard-table-wrap::-webkit-scrollbar { height: 8px !important; }
 }
+
+
+/* New participants / newly approved result rows: keep all table copy white. */
+#poredak .leaderboard-table tbody tr.leaderboard-participant-new > td,
+#poredak .leaderboard-table tbody tr.leaderboard-participant-new > td :not(svg):not(path) {
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#poredak .leaderboard-table tbody tr.leaderboard-participant-new .leaderboard-new-badge {
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  background:rgba(255,255,255,.15)!important;
+  border:1px solid rgba(255,255,255,.52)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+#poredak .leaderboard-table tbody tr.leaderboard-participant-new td.leaderboard-participant-colour {
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+html[data-palette="light"] #poredak .leaderboard-table tbody tr.leaderboard-participant-new > td,
+html[data-theme="light"] #poredak .leaderboard-table tbody tr.leaderboard-participant-new > td {
+  background-color:#244662!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
