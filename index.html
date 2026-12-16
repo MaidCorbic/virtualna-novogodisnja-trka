@@ -49,6 +49,7 @@
   <link rel="stylesheet" href="./site-bundle.css?v=20261215-12">
   <link rel="stylesheet" href="./activity-proof-refresh.css?v=20261215-01">
   <link rel="stylesheet" href="./participant-bib.css?v=20261210-05">
+  <link rel="stylesheet" href="./participant-dashboard-login.css?v=20261216-01">
   <link rel="preload" as="style" href="./public-notice.css?v=20261204-16" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./public-notice.css?v=20261204-16"></noscript>
   <link rel="preload" as="style" href="./community-achievements.css?v=20261204-16" onload="this.onload=null;this.rel='stylesheet'">
@@ -1005,14 +1006,29 @@
           <div class="registration-card-heading">
             <div class="section-kicker">PODRŠKA UČESNICIMA</div>
             <h2>Moj trkački napredak</h2>
-            <p>Unesi jedinstveni kod i privatni pristupni token. Na jednom mjestu pregledaj odobrene kilometre, aktivnosti na čekanju i evidenciju svih poslanih aktivnosti.</p>
+            <p>Pronađi svoje ime, potvrdi e-mail adresu jednokratnim kodom i pregledaj kilometre, aktivnosti i lični trkački profil.</p>
           </div>
+          <form id="participant-email-login-form" class="participant-email-login" novalidate>
+            <label><span>PRONAĐI SVOJE IME I PREZIME</span><input name="participant_search" type="search" autocomplete="off" placeholder="Počni unositi ime ili prezime" aria-label="Pretraži javno prikazana imena učesnika"></label>
+            <label><span>ODABERI UČESNIKA</span><select name="participant_code"><option value="">Odaberi svoje ime i prezime</option></select></label>
+            <button class="participant-email-secondary" type="button" data-email-fallback aria-expanded="false">Ne vidim svoje ime — koristi e-mail</button>
+            <label data-email-wrap hidden><span>E-MAIL KORIŠTEN PRI REGISTRACIJI</span><input name="participant_email" type="email" autocomplete="email" placeholder="ime@primjer.com"></label>
+            <button class="participant-email-primary" type="button" data-request-code>POŠALJI MI KOD ZA PRIJAVU</button>
+            <div data-code-step hidden>
+              <label><span>ŠESTOCIFRENI KOD IZ E-MAILA</span><input name="verification_code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000"></label>
+              <button class="participant-email-primary" type="button" data-verify-code disabled>POTVRDI I OTVORI PROFIL</button>
+            </div>
+            <p data-login-message aria-live="polite">Odaberi ime koje je javno prikazano ili koristi registrovanu e-mail adresu.</p>
+          </form>
+          <details class="participant-legacy-login">
+            <summary>Imam stari jedinstveni kod i pristupni token</summary>
           <form id="participant-status-form" class="participant-status-form">
             <label class="registration-field"><span>JEDINSTVENI KOD / BIB *</span><input name="participant_code" type="text" maxlength="32" required autocomplete="off" autocapitalize="characters" placeholder="VNT27-000001 ili samo BIB broj"><small class="participant-bib-hint">Možeš unijeti jedinstveni kod ili samo broj sa startnog BIB-a.</small></label>
             <label class="registration-field participant-status-token-field"><span>PRISTUPNI TOKEN *</span><div class="participant-token-control"><input name="access_token" type="password" minlength="32" maxlength="200" required autocomplete="off" spellcheck="false" placeholder="Unesi svoj pristupni token"><button class="participant-token-toggle" type="button" aria-pressed="false" aria-label="Prikaži pristupni token">Prikaži</button></div></label>
             <label class="registration-check"><input type="checkbox" name="remember_participant_session"><span>Zapamti pristup u ovoj kartici preglednika (do zatvaranja kartice)</span></label>
             <button class="registration-submit" type="submit">PROVJERI STATUS</button>
           </form>
+          </details>
           <p class="registration-form-status" id="participant-status-message" aria-live="polite">Kod i token čuvaj na sigurnom mjestu.</p>
           <div class="participant-status-result" id="participant-status-result" hidden aria-live="polite"></div>
 
@@ -2011,7 +2027,7 @@ n>
       { selector: ".community-stats", sources: ["./public-data.js?v=20261205-01"] },
       { selector: "#public-event-notice", idle: true, sources: ["./public-notice.js?v=20261203-03"] },
       { selector: "#registracijski-obrazac", sources: ["./registration.js?v=20261216-01", "./participant-achievements.js?v=20261203-03"] },
-      { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261215-08"] },
+      { selector: "#participant-status-form", sources: ["./participant-dashboard-login.js?v=20261216-01", "./participant-status.js?v=20261216-01"] },
       // Activity form is initialized statically below; it must not depend on scroll observer timing.
       { selector: "#rezultati", sources: ["./event-extras.js?v=20261216-01"] },
       { selector: "#activity-feed", sources: ["./activity-feed.js?v=20261205-01"] },
