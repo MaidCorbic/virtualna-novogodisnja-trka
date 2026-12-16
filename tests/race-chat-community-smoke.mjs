@@ -69,7 +69,7 @@ assert.ok(community.includes("race-chat-tab"), "Shared chat and private messages
 assert.ok(community.includes("setInterval(refreshPrivate, 8000)"), "Active private conversations must refresh automatically");
 assert.ok(messengerCss.includes("@media(max-width:640px)"), "Messenger mobile layout must be present");
 assert.ok(messengerCss.includes(".race-chat-dm-panel.has-open-conversation"), "Mobile private threads must switch between list and thread");
-assert.ok(!edge.includes("full_name"), "Runner chat responses must not read or expose participant full names");
+assert.ok(edge.includes("profile.public_name_consent === true") && edge.includes("safeName || bibLabel"), "Runner full names must only be exposed with public-name consent; otherwise use the privacy-safe participant label.");
 assert.ok(edge.includes("eq(\"bib_number\", Number(targetCode))"), "Private chat creation must accept numeric BIB numbers too");
 assert.ok(css.includes("@media(max-width:640px)"), "Legacy responsive chat styles must remain available");
 assert.ok(worker.includes('addEventListener("push"'), "Service worker must handle push events");
