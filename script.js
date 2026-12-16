@@ -240,6 +240,20 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
     });
   }
 
+  // Phone hero shortcut: land on the public ranking below the sticky header.
+  document.querySelectorAll(".button-public-ranking-mobile").forEach((rankingLink) => {
+    rankingLink.addEventListener("click", (event) => {
+      const ranking = document.querySelector("#poredak");
+      if (!ranking) return;
+      event.preventDefault();
+      const header = document.querySelector(".site-header");
+      const headerOffset = header ? header.getBoundingClientRect().height : 0;
+      const top = Math.max(0, window.scrollY + ranking.getBoundingClientRect().top - headerOffset - 10);
+      window.scrollTo({ top, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      history.replaceState(null, "", "#poredak");
+    });
+  });
+
   // Ice-styled back-to-top control: hidden near the top, shown after meaningful scrolling.
   const backToTop = document.querySelector("#back-to-top");
   if (backToTop) {
@@ -258,8 +272,14 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
     };
     window.addEventListener("scroll", updateBackToTop, { passive: true });
     window.addEventListener("race-language-change", updateBackToTopLabel);
-    backToTop.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+    backToTop.addEventListener("click", (event) => {
+      event.preventDefault();
+      const hero = document.querySelector("#pocetak");
+      if (!hero) return;
+      const header = document.querySelector(".site-header");
+      const headerOffset = header ? header.getBoundingClientRect().height : 0;
+      const top = Math.max(0, window.scrollY + hero.getBoundingClientRect().top - headerOffset - 8);
+      window.scrollTo({ top, behavior: prefersReducedMotion ? "auto" : "smooth" });
     });
     updateBackToTop();
     updateBackToTopLabel();
