@@ -1194,3 +1194,12 @@ html[data-theme="dark"] #glavni-sadrzaj #ucesce .steps-grid.steps-grid-six > .st
 @media (prefers-reduced-motion: reduce) {
   html body #glavni-sadrzaj .activity-grid-premium > .activity-tile-premium { transition: none !important; }
 }
+
+
+/* Keep the mobile activity cards clean: remove decorative emoji icons only. */
+@media (max-width:760px) {
+  html body #glavni-sadrzaj .activity-grid-premium > .activity-tile-premium::before {
+    content:none!important;
+    display:none!important;
+  }
+}
