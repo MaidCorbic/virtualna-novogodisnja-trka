@@ -22,12 +22,10 @@ if (form && legacyForm) {
   let searchSequence = 0;
   let requestSequence = 0;
   let selectedParticipantCode = "";
-  let selectedParticipantName = "";
 
   const normalizeQuery = (value) => String(value || "").trim().replace(/\s+/g, " ");
   const clearSelection = () => {
     selectedParticipantCode = "";
-    selectedParticipantName = "";
     selectedView.hidden = true;
     selectedView.textContent = "";
   };
@@ -47,11 +45,10 @@ if (form && legacyForm) {
   };
   const chooseParticipant = (person) => {
     selectedParticipantCode = String(person.participant_code || "");
-    selectedParticipantName = String(person.display_name || "");
     clearResults();
-    selectedView.textContent = "Odabran učesnik: " + selectedParticipantName;
+    selectedView.textContent = "Odabran učesnik: " + String(person.display_name || "");
     selectedView.hidden = false;
-    search.value = selectedParticipantName;
+    search.value = String(person.display_name || "");
     resetChallenge();
     say("Odabran je učesnik. Sada možeš zatražiti kod za prijavu.");
     requestButton.focus();
@@ -71,10 +68,9 @@ if (form && legacyForm) {
       });
       if (error) throw error;
       if (sequence !== searchSequence || normalizeQuery(search.value) !== query) return;
-
       const people = Array.isArray(data?.participants) ? data.participants : [];
-      clearResults();
       const validPeople = people.filter((person) => person?.participant_code && String(person.display_name || "").trim());
+      clearResults();
       for (const person of validPeople) {
         const option = document.createElement("button");
         option.type = "button";
@@ -86,11 +82,11 @@ if (form && legacyForm) {
         results.append(option);
       }
       if (!validPeople.length) {
-        results.hidden = false;
         const empty = document.createElement("p");
         empty.className = "participant-directory-empty";
         empty.textContent = "Nema javno prikazanih imena koja odgovaraju ovom unosu. Provjeri pravopis ili koristi e-mail adresu.";
         results.append(empty);
+        results.hidden = false;
         say("Pretraga je završena. Nema podudaranja za uneseni pojam.");
       } else {
         results.hidden = false;
