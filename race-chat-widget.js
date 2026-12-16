@@ -77,7 +77,7 @@ function mount() {
   const auth = make("div", "race-messenger-auth");
   auth.append(make("div", "race-messenger-auth-mark", "✓"), make("h3", "", "Pristup chatu"), make("p", "", "Chat je otvoren za sve posjetioce. Ako nisi prijavljen/a kao učesnik, ulaziš kao gost s automatskim nadimkom. Prijava učesnika omogućava i privatne poruke i profil."));
   const authForm = make("div", "race-messenger-auth-form");
-  const authButton = make("button", "race-messenger-auth-button", "Otvori prijavu učesnika");
+  const authButton = make("button", "race-messenger-auth-button", "Pokušaj ponovo");
   authButton.type = "button";
   authForm.append(authButton);
   const authStatus = make("p", "race-messenger-auth-status");
@@ -452,9 +452,9 @@ function mount() {
     participantCredentials = { code:String(detail.participantCode), token:String(detail.accessToken) };
     window.raceParticipantChatSession = participantCredentials;
     chatAutoLoginBlocked = false;
-    if (!panel.hidden && guestMode) {
+    if (guestMode) {
       void revoke().then(() => { guestMode = false; void startSession(); });
-    } else if (!panel.hidden && !active) void startSession();
+    } else if (!active) void startSession();
   });
   document.addEventListener("race-participant-session-ended", () => {
     if (guestMode) return;
