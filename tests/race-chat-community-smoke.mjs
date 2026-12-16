@@ -33,6 +33,7 @@ assert.ok(edge.includes("aggregate.count++"), "Private-message reaction counts m
 assert.ok(edge.includes("aggregate.mine ||= row.participant_id === session.participant.id"), "The current participant's reaction state must be returned");
 assert.ok(edge.includes('db.from("race_chat_direct_reactions")'), "The Edge Function must persist private-message reactions");
 assert.ok(community.includes('action: "dm_react"'), "The private-message reaction UI must call the authenticated reaction action");
+assert.ok(community.includes("requestSequence !== dmMessageRequestSequence"), "Stale private-message refreshes must not overwrite newer thread state");
 assert.ok(community.includes("race-chat-dm-reaction-picker"), "Private messages must expose a reaction picker");
 assert.ok(messengerCss.includes(".race-chat-dm-reaction-picker"), "Private-message reactions must have dedicated responsive styles");
 assert.ok(edge.includes("sendPushToParticipants"), "Push delivery helper must be present");
