@@ -325,7 +325,7 @@ function mount() {
       const canEditOwnProfile = item.is_mine && !guestMode && senderRole === "runner";
       const senderName = make(canEditOwnProfile ? "button" : "strong", canEditOwnProfile ? "race-messenger-own-name" : "", item.sender_label || (senderRole === "organizer" ? "Organizator" : senderRole === "guest" ? "Gost" : "Trkač"));
       if (canEditOwnProfile) { senderName.type = "button"; senderName.title = "Klikni za promjenu profilne fotografije"; senderName.addEventListener("click", () => photoInput.click()); }
-      const messageAvatar = make("span", "race-messenger-message-avatar", String(item.sender_label || roleLabel).trim().split(/\\s+/).slice(0, 2).map(part => part.charAt(0)).join("").toUpperCase() || "•");
+      const messageAvatar = make("span", "race-messenger-message-avatar", String(item.sender_label || roleLabel).trim().split(/\s+/).slice(0, 2).map(part => part.charAt(0)).join("").toUpperCase() || "•");
       messageAvatar.setAttribute("aria-hidden", "true");
       if (item.avatar_url) {
         const photo = make("img", "", "");
