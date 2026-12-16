@@ -95,14 +95,22 @@ function mount() {
   pinned.hidden = true;
   pinned.append(make("strong", "", "VAŽNA PORUKA ORGANIZATORA"), make("p", "race-messenger-pinned-body"));
   const auth = make("div", "race-messenger-auth");
-  auth.append(make("div", "race-messenger-auth-mark", "✓"), make("h3", "", "Pristup chatu"), make("p", "", "Chat je otvoren za sve posjetioce. Ako nisi prijavljen/a kao učesnik, ulaziš kao gost s automatskim nadimkom. Prijava učesnika omogućava i privatne poruke i profil."));
+  auth.append(make("div", "race-messenger-auth-mark", "✓"), make("h3", "", "Dobro došao/la u zajednicu!"));
+  const authIntro = make("p", "", "Uđi kao gost ili nastavi s potvrđenim profilom učesnika.");
   const authForm = make("div", "race-messenger-auth-form");
+  const guestNameLabel = make("label", "race-messenger-guest-name-label", "Kako želiš da te zovemo?");
+  const guestNameInput = make("input", "race-messenger-guest-name");
+  guestNameInput.type = "text"; guestNameInput.maxLength = 32; guestNameInput.minLength = 2;
+  guestNameInput.autocomplete = "nickname"; guestNameInput.placeholder = "Unesi ime ili nadimak";
+  guestNameInput.setAttribute("aria-label", "Ime prikazano u chatu");
+  guestNameLabel.htmlFor = "race-chat-guest-name"; guestNameInput.id = "race-chat-guest-name";
+  guestNameLabel.hidden = true; guestNameInput.hidden = true;
   const authButton = make("button", "race-messenger-auth-button", "Pokušaj ponovo");
   authButton.type = "button";
-  authForm.append(authButton);
+  authForm.append(guestNameLabel, guestNameInput, authButton);
   const authStatus = make("p", "race-messenger-auth-status");
   authStatus.setAttribute("role", "status"); authStatus.setAttribute("aria-live", "polite");
-  auth.append(authForm, authStatus);
+  auth.append(authIntro, authForm, authStatus);
   const attachmentPreview = make("div", "race-messenger-attachment-pending");
   attachmentPreview.hidden = true;
   const pendingThumb = make("img", "race-messenger-attachment-pending-thumb");
@@ -211,6 +219,10 @@ function mount() {
   let pendingPreviewObjectUrl = "";
   let voiceRecorder = null, voiceStream = null, voiceChunks = [], voiceBlob = null, voiceObjectUrl = "", voiceStartedAt = 0, voiceClock = null, voiceDiscarding = false;
   let typingTimer = null;
+  let realtimeChannel = null;
+  let realtimeReady = false;
+  let connectRealtime = () => {};
+  let disconnectRealtime = () => {};
   let canAnnounce = false;
   const savePreferences = () => { try { localStorage.setItem(prefKey, JSON.stringify(preferences)); } catch {} };
   const applyAppearance = () => {
@@ -282,11 +294,12 @@ function mount() {
 
   const setStatus = (message, error = false) => { status.textContent = message; status.dataset.error = String(error); status.hidden = !message; };
   const setOpen = (open) => {
-    if (open) getChatAudioContext(); // Unlock browser audio from the user-initiated open/tap gesture.
+    if (open) getChatAudioContext();
     panel.hidden = !open;
     launcher.setAttribute("aria-expanded", String(open));
     launcher.classList.toggle("is-open", open);
-    if (open && active) input.focus();
+    if (open && active) { connectRealtime(); input.focus(); }
+    if (!open) disconnectRealtime();
   };
   const revoke = () => {
     cancelVoiceRecording(); clearVoicePreview();
@@ -294,6 +307,7 @@ function mount() {
     window.dispatchEvent(new CustomEvent("race-chat-session-ended"));
     if (poller) clearInterval(poller);
     poller = null;
+    disconnectRealtime();
     const token = sessionToken; sessionToken = ""; active = false;
     revokePromise = (async () => {
       if (token) { try { await invoke({ action:"revoke", session_token:token }); } catch {} }
@@ -304,7 +318,7 @@ function mount() {
     const signature = JSON.stringify(messages.map(item => [
       item.id, item.body, item.created_at, item.is_mine, item.pinned_at,
       item.read_count, item.read_by_me, item.attachment_url, item.attachment_type, item.attachment_name, item.avatar_url,
-      item.reply_to, item.reactions
+      item.reply_to, item.reactions, item.is_system
     ]));
     if (signature === renderedMessageSignature) return;
     renderedMessageSignature = signature;
@@ -316,6 +330,14 @@ function mount() {
     pinned.hidden = !pinnedMessage;
     pinned.querySelector(".race-messenger-pinned-body").textContent = pinnedMessage?.body || "";
     for (const item of messages) {
+      if (item.is_system) {
+        const systemRow = make("article", "race-messenger-system-event");
+        const systemPill = make("div", "race-messenger-system-event-pill");
+        systemPill.append(make("span", "race-messenger-system-event-icon", "✦"), make("span", "race-messenger-system-event-copy", item.body), make("time", "", fmt(item.created_at)));
+        systemRow.append(systemPill);
+        feed.append(systemRow);
+        continue;
+      }
       const senderRole = item.sender_role === "guest" ? "guest" : item.sender_role === "organizer" ? "organizer" : "runner";
       const roleLabel = senderRole === "guest" ? "GOST" : senderRole === "organizer" ? "ORGANIZATOR" : "TRKAČ";
       const row = make("article", "race-messenger-message is-" + senderRole + (item.is_mine ? " is-mine" : ""));
@@ -392,9 +414,10 @@ function mount() {
         replyButton.addEventListener("click",()=>{currentReply={id:item.id,label:item.sender_label,body:item.body};replyText.textContent="Odgovor na "+item.sender_label+": "+(item.body||"Fotografija");replyBar.hidden=false;input.focus();});
         actions.append(replyButton);
         const reactionPicker=make("div","race-messenger-reaction-picker"); reactionPicker.hidden = true;
-        const react = async emoji => { try { await invoke({action:"react",session_token:sessionToken,message_id:item.id,reaction:emoji}); reactionPicker.hidden = true; await load(); } catch(e) { setStatus(e.message,true); } };
-        for(const emoji of ["👍","❤️","😂","🔥","👏","😍","😮","😢","🙏","💯"]){const b=make("button","",emoji);b.type="button";b.setAttribute("aria-label","Reakcija "+emoji);b.addEventListener("click",()=>react(emoji));reactionPicker.append(b);}
-        const reactionToggle = make("button", "race-messenger-action", "Reakcija"); reactionToggle.type = "button"; reactionToggle.addEventListener("click", () => { reactionPicker.hidden = !reactionPicker.hidden; });
+        const react = async emoji => { try { await invoke({action:"react",session_token:sessionToken,message_id:item.id,reaction:emoji}); reactionPicker.hidden = true; reactionToggle.setAttribute("aria-expanded","false"); await load(); } catch(e) { setStatus(e.message,true); } };
+        for(const emoji of ["❤️","👍","🔥","😂","👏","🎉","💪","😍","😮","🙏","💯","😢"]){const b=make("button","",emoji);b.type="button";b.setAttribute("aria-label","Reakcija "+emoji);b.addEventListener("click",()=>react(emoji));reactionPicker.append(b);}
+        const reactionToggle = make("button", "race-messenger-action race-messenger-reaction-open", "＋"); reactionToggle.type = "button"; reactionToggle.setAttribute("aria-label","Dodaj reakciju"); reactionToggle.setAttribute("aria-expanded","false"); reactionToggle.title = "Dodaj reakciju";
+        reactionToggle.addEventListener("click", () => { reactionPicker.hidden = !reactionPicker.hidden; reactionToggle.setAttribute("aria-expanded",String(!reactionPicker.hidden)); });
         actions.append(reactionToggle, reactionPicker); row.append(actions);
         let pressTimer = null, pressMoved = false, longPressed = false;
         bubble.addEventListener("pointerdown", event => { if (event.button !== 0) return; pressMoved = false; longPressed = false; pressTimer = window.setTimeout(() => { longPressed = true; reactionPicker.hidden = false; row.classList.add("has-reaction-picker"); }, 520); });
@@ -432,9 +455,13 @@ function mount() {
         const typingCount = Number(result.typing_count || 0);
         typingIndicator.hidden = typingCount < 1;
         const typingNames = Array.isArray(result.typing_names) ? result.typing_names.filter(Boolean) : [];
-      typingIndicator.textContent = typingNames.length
-        ? typingNames.slice(0, 3).join(", ") + (typingNames.length === 1 ? " piše…" : " pišu…")
-        : (typingCount === 1 ? "Neko upravo piše…" : typingCount + " učesnika upravo piše…");
+        const visibleTypingNames = typingNames.slice(0, 3);
+        const typingCopy = visibleTypingNames.length
+          ? visibleTypingNames.join(", ") + (typingCount > visibleTypingNames.length ? " i još " + (typingCount - visibleTypingNames.length) : "") + (typingCount === 1 ? " piše" : " pišu")
+          : (typingCount === 1 ? "Neko piše" : typingCount + " učesnika piše");
+        const typingDots = make("span", "race-messenger-typing-dots");
+        for (let dot = 0; dot < 3; dot++) typingDots.append(make("i"));
+        typingIndicator.replaceChildren(make("span", "race-messenger-typing-copy", typingCopy), typingDots);
         const unread = Number(result.unread_count || 0);
         unreadBadge.hidden = unread < 1;
         unreadBadge.textContent = unread > 99 ? "99+" : String(unread);
@@ -446,6 +473,21 @@ function mount() {
       }
     })();
     return loadPromise;
+  };
+  connectRealtime = () => {
+    if (!active || realtimeChannel) return;
+    try {
+      realtimeChannel = raceSupabase.channel("race-chat:main", { config: { private: true } })
+        .on("broadcast", { event: "chat_changed" }, () => { if (active && !document.hidden) void load(); })
+        .subscribe(status => {
+          realtimeReady = status === "SUBSCRIBED";
+          if (realtimeReady && active && !document.hidden) void load();
+        });
+    } catch { realtimeChannel = null; realtimeReady = false; }
+  };
+  disconnectRealtime = () => {
+    const channel = realtimeChannel; realtimeChannel = null; realtimeReady = false;
+    if (channel) void raceSupabase.removeChannel(channel);
   };
   const getParticipantCredentials = () => {
     const inMemory = window.raceParticipantChatSession;
