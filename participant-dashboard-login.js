@@ -535,6 +535,49 @@ if (form && legacyForm) {
         makeActivityMixChart(typeEntries)
       );
 
+      const trainingLog = document.createElement("section");
+      trainingLog.className = "public-progress-card__training-log";
+      const trainingHeading = document.createElement("div");
+      trainingHeading.className = "public-progress-card__history-heading";
+      const trainingTitle = document.createElement("h4");
+      trainingTitle.textContent = "Trenažni kalendar";
+      const trainingCount = document.createElement("span");
+      trainingCount.textContent = "Pregled po danima";
+      trainingHeading.append(trainingTitle, trainingCount);
+      const dayGrid = document.createElement("div");
+      dayGrid.className = "public-progress-card__training-days";
+      const dayNames = ["Pon", "Uto", "Sri", "Čet", "Pet", "Sub", "Ned"];
+      dayNames.forEach(name => {
+        const label = document.createElement("span");
+        label.className = "public-progress-card__training-day-name";
+        label.textContent = name;
+        dayGrid.append(label);
+      });
+      const firstCalendar = eventStart ? new Date(eventStart) : null;
+      const lastCalendar = chartThrough ? new Date(chartThrough) : null;
+      if (firstCalendar && lastCalendar && lastCalendar >= firstCalendar) {
+        const calendarStart = weekStartFor(firstCalendar);
+        const activityByDate = new Map();
+        activities.forEach(activity => {
+          activityByDate.set(activity.date, (activityByDate.get(activity.date) || 0) + activity.distance);
+        });
+        const calendarEnd = new Date(weekStartFor(lastCalendar));
+        calendarEnd.setUTCDate(calendarEnd.getUTCDate() + 6);
+        for (let day = new Date(calendarStart), count = 0; day <= calendarEnd && count < 42; day.setUTCDate(day.getUTCDate() + 1), count += 1) {
+          const key = day.toISOString().slice(0, 10);
+          const cell = document.createElement("span");
+          cell.className = "public-progress-card__training-day";
+          const km = activityByDate.get(key) || 0;
+          if (key < data.event_start_date || key > chartThrough.toISOString().slice(0, 10)) cell.classList.add("is-outside");
+          else if (km > 0) cell.classList.add("has-activity");
+          cell.textContent = String(day.getUTCDate());
+          cell.title = formatShortDate(key) + (km > 0 ? " · " + formatKm(km) : " · Bez odobrene aktivnosti");
+          cell.setAttribute("aria-label", cell.title);
+          dayGrid.append(cell);
+        }
+      }
+      trainingLog.append(trainingHeading, dayGrid);
+
       const history = document.createElement("section");
       history.className = "public-progress-card__history-section";
       const historyHeading = document.createElement("div");
@@ -580,7 +623,7 @@ if (form && legacyForm) {
       footer.className = "public-progress-card__privacy";
       footer.textContent = "Prikazane su isključivo odobrene aktivnosti iz perioda trke. Podaci se osvježavaju automatski svakih 60 sekundi dok je profil otvoren.";
       card.dataset.state = "ready";
-      card.replaceChildren(headingRow, goal, metrics, fitness, charts, history, footer);
+      card.replaceChildren(headingRow, goal, metrics, fitness, charts, trainingLog, history, footer);
     } catch (error) {
       card.dataset.state = "error";
       const message = document.createElement("p");
