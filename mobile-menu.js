@@ -67,8 +67,8 @@
           navigation.classList.remove("is-open");
           menuButton.setAttribute("aria-expanded", "false");
           const lang = document.documentElement.lang || "bs";
-          const labels = {bs:"Otvori meni",en:"Open menu",de:"Menü öffnen"};
-          menuButton.setAttribute("aria-label", labels[lang] || labels.bs);
+          const menuLabels = {bs:"Otvori meni",en:"Open menu",de:"Menü öffnen"};
+          menuButton.setAttribute("aria-label", menuLabels[lang] || menuLabels.bs);
         }
       });
     });
