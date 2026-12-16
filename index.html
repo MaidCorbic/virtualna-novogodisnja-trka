@@ -49,7 +49,7 @@
   <link rel="stylesheet" href="./site-bundle.css?v=20261215-12">
   <link rel="stylesheet" href="./activity-proof-refresh.css?v=20261215-01">
   <link rel="stylesheet" href="./participant-bib.css?v=20261210-05">
-  <link rel="stylesheet" href="./participant-dashboard-login.css?v=20261216-07">
+  <link rel="stylesheet" href="./participant-dashboard-login.css?v=20261216-08">
   <link rel="preload" as="style" href="./public-notice.css?v=20261204-16" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./public-notice.css?v=20261204-16"></noscript>
   <link rel="preload" as="style" href="./community-achievements.css?v=20261204-16" onload="this.onload=null;this.rel='stylesheet'">
@@ -1010,8 +1010,9 @@
             <p>Pronađi javno prikazano ime i odmah pregledaj odobrene kilometre, aktivnosti, pace, brzinu i dostupnu procjenu VO₂max. E-mail kod služi samo za odvojeni privatni profil.</p>
           </div>
           <form id="participant-email-login-form" class="participant-email-login" novalidate>
-            <label><span>PRETRAGA PO IMENU I PREZIMENU</span><input name="participant_search" type="search" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" placeholder="Počni unositi ime ili prezime…" aria-label="Pretraži javno prikazana imena učesnika"></label>
-            <div data-directory-results class="participant-directory-results" role="listbox" aria-label="Rezultati pretrage učesnika" hidden></div>
+            <label><span>PRETRAGA PO IMENU I PREZIMENU</span><input name="participant_search" type="search" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" placeholder="Unesi najmanje dva slova imena ili prezimena…" aria-label="Pretraži javno prikazana imena učesnika" aria-controls="participant-directory-results" aria-expanded="false" aria-autocomplete="list"></label>
+            <small class="participant-search-hint">Lista prijavljenih učesnika pojavit će se automatski nakon prva dva slova. Odaberi svoje ime da otvoriš javni napredak.</small>
+            <div id="participant-directory-results" data-directory-results class="participant-directory-results" role="listbox" aria-label="Rezultati pretrage učesnika" hidden></div>
             <p data-selected-participant class="participant-selected-name" aria-live="polite" hidden></p>
             <button class="participant-email-secondary" type="button" data-email-fallback aria-expanded="false">Ne vidim svoje ime — koristi e-mail</button>
             <label data-email-wrap hidden><span>E-MAIL KORIŠTEN PRI REGISTRACIJI</span><input name="participant_email" type="email" autocomplete="email" placeholder="ime@primjer.com"></label>
@@ -2028,7 +2029,7 @@ n>
     // Keep the participant dashboard and public leaderboard independent: a failure in one
     // core module must never prevent the other from initializing.
     try {
-      await import("./participant-dashboard-login.js?v=20261216-12");
+      await import("./participant-dashboard-login.js?v=20261216-13");
     } catch (error) {
       console.warn("Trkački napredak trenutno nije dostupan.", error);
     }
