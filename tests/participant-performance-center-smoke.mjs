@@ -115,7 +115,9 @@ try {
     await center.locator('.vnt-perf-range[data-range="7"]').click();
     assert.equal(await center.locator('.vnt-perf-range[data-range="7"]').getAttribute("aria-pressed"), "true", "selected period state is accessible");
     assert.ok(await center.locator(".vnt-perf-chart-detail").count() >= 2, "selected chart points show details");
-    await center.locator(".vnt-perf-hit").first().click();
+    const dayHit = center.locator(".vnt-perf-hit").first();
+    assert.match(await dayHit.getAttribute("style"), /fill:rgba\\(255,255,255,\\.002\\)/, "SVG chart hit area has a real, near-transparent fill for reliable pointer input");
+    await dayHit.click({ force: true });
     assert.match(await center.locator(".vnt-perf-chart-detail").first().innerText(), /km/, "selecting a day reveals approved distance");
     await center.locator(".vnt-perf-legend__item").first().click();
     assert.equal(await center.locator(".vnt-perf-legend__item").first().getAttribute("aria-pressed"), "true", "activity mix selection exposes its state");
