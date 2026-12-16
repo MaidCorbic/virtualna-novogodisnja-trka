@@ -800,3 +800,21 @@ html body .extended-countdown-shell .countdown-intro {
 @media (max-width: 760px) {
   .extended-countdown-cta { width: 100% !important; }
 }
+
+
+/* Mobile header: keep the three requested shortcuts visible at all phone widths. */
+@media (max-width: 760px) {
+  html body header.site-header nav.mobile-header-social > a.mobile-header-facebook,
+  html body header.site-header nav.mobile-header-social > a.mobile-header-instagram,
+  html body header.site-header nav.mobile-header-social > button.mobile-header-a11y {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+}
+@media (max-width: 359px) {
+  html body header.site-header nav.mobile-header-social > a.mobile-header-facebook,
+  html body header.site-header nav.mobile-header-social > a.mobile-header-instagram {
+    display: inline-flex !important;
+  }
+}
