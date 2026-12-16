@@ -60,4 +60,9 @@ assert.ok(!edge.includes("full_name"), "Runner chat responses must not read or e
 assert.ok(edge.includes("eq(\"bib_number\", Number(targetCode))"), "Private chat creation must accept numeric BIB numbers too");
 assert.ok(css.includes("@media(max-width:640px)"), "Legacy responsive chat styles must remain available");
 assert.ok(worker.includes('addEventListener("push"'), "Service worker must handle push events");
+assert.ok(widget.includes("race-messenger-attachment-pending"), "Uploaded attachments must show a pre-send preview");
+assert.ok(widget.includes("clearPendingAttachment"), "Users must be able to remove a pending attachment");
+assert.ok(widget.includes("openAttachmentPreview(item.attachment_url)"), "Sent chat images must open an in-chat lightbox preview");
+assert.ok(widget.includes('event.key === "Escape"'), "The attachment lightbox must close with Escape");
+assert.ok(messengerCss.includes(".race-messenger-lightbox"), "The attachment lightbox must have responsive visual styling");
 console.log("Race chat community feature contract checks passed.");
