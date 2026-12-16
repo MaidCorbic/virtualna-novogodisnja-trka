@@ -374,7 +374,13 @@ function mount() {
         const { data: authData } = await raceSupabase.auth.getSession();
         payload = authData?.session?.access_token ? { action:"session" } : { action:"session", guest:true };
       }
-      const result = await invoke(payload);
+      let result;
+      try {
+        result = await invoke(payload);
+      } catch (error) {
+        if (!credentials && payload.guest !== true) result = await invoke({ action:"session", guest:true });
+        else throw error;
+      }
       sessionToken = String(result.session_token || "");
       if (!/^[0-9a-f]{64}$/i.test(sessionToken)) throw new Error("Chat sesija nije ispravno otvorena.");
       active = true; guestMode = result.guest_mode === true; firstMessageLoad = true; previousMessageIds = new Set(); renderedMessageSignature = null; auth.hidden = true; chat.hidden = false;
