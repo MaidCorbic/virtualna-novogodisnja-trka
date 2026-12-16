@@ -610,7 +610,7 @@ function mount() {
   cancelProfileName.addEventListener("click", closeProfileEditor);
   const saveGuestProfileName = async () => {
     if (!active || !guestMode || saveProfileName.disabled) return;
-    const nickname = profileNameInput.value.trim().split(/\\s+/).filter(Boolean).join(" ").slice(0, 32);
+    const nickname = profileNameInput.value.trim().split(/\s+/).filter(Boolean).join(" ").slice(0, 32);
     if (nickname.length < 5) { setStatus("Ime mora imati najmanje 5 znakova.", true); profileNameInput.focus(); return; }
     saveProfileName.disabled = true;
     cancelProfileName.disabled = true;
