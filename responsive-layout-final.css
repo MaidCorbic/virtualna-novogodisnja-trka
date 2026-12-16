@@ -1218,3 +1218,11 @@ html[data-theme="dark"] #glavni-sadrzaj #ucesce .steps-grid.steps-grid-six > .st
     font-size:15px!important;
   }
 }
+
+
+/* Hide the pre-submission activity guide on phones only. */
+@media (max-width:760px) {
+  html body #activity-proof-guide {
+    display:none!important;
+  }
+}
