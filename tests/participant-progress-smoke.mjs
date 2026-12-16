@@ -1,5 +1,8 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
+import { mkdirSync } from "node:fs";
+
+mkdirSync("artifacts", { recursive: true });
 
 const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
 const browser = await chromium.launch({ headless: true });
@@ -91,6 +94,7 @@ try {
     const panelBox = await panel.boundingBox();
     assert.ok(panelBox && panelBox.width <= viewport.width, "participant panel fits the viewport without horizontal overflow");
     assert.deepEqual(errors, [], "participant progress has no browser runtime errors");
+    await panel.screenshot({ path: `artifacts/participant-progress-${viewport.width}.png` });
     await page.close();
   }
   console.log("PASS: participant search, real-data dashboard rendering, chart data, text contrast and responsive layout on desktop and mobile.");
