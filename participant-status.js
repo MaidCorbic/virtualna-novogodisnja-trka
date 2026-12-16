@@ -169,6 +169,7 @@ if (form) {
       if (!record || !record.participant_code) throw new Error(t("Podaci nisu pronađeni. Provjeri kod i token."));
       const resolvedCode = String(record.participant_code).trim().toUpperCase();
       if (record.registration_status === "approved") {
+        window.raceParticipantChatSession = { code: resolvedCode, token };
         window.dispatchEvent(new CustomEvent("race-participant-authenticated", {
           detail: { participantCode: resolvedCode, accessToken: token }
         }));
@@ -412,6 +413,7 @@ if (form) {
         result.replaceChildren();
         message.classList.remove("participant-status-error");
         message.textContent = t("Sesija je završena. Tvoji podaci nisu obrisani; za ponovni pristup unesi kod i token.");
+        window.raceParticipantChatSession = null;
         document.dispatchEvent(new CustomEvent("race-participant-session-ended"));
         document.dispatchEvent(new CustomEvent("race-participant-dashboard-logout"));
         form.elements.namedItem("participant_code")?.focus();
