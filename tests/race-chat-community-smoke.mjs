@@ -158,4 +158,9 @@ assert.ok(widget.includes("window.raceParticipantChatSession"), "Verified partic
 assert.ok(status.includes("window.raceParticipantChatSession = { code: resolvedCode, token }"), "Participant login must expose an ephemeral same-tab chat session");
 assert.ok(!html.includes("sigurnosnim linkom poslanim na e-mail adresu korištenu pri registraciji"), "Privacy copy must describe participant-session chat access accurately");
 
+
+const chatProfileMigration = read("supabase/migrations/20261216180000_race_chat_attachment_names_guest_avatars.sql");
+assert.ok(chatProfileMigration.includes("add column if not exists attachment_name text"), "Chat messages must persist original attachment filenames");
+assert.ok(chatProfileMigration.includes("add column if not exists avatar_url text"), "Guest chat sessions must persist profile avatar URLs");
+
 console.log("Race chat community feature contract checks passed.");
