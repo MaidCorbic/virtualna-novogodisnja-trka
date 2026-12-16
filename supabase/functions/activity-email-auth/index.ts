@@ -83,18 +83,12 @@ Deno.serve(async (req) => {
       ]);
       const { data: allowed, error: limitError } = await admin.rpc("consume_activity_email_auth_rate_limit", { p_ip_hash: ipHash, p_email_hash: queryHash });
       if (limitError || allowed !== true) return json(429, { error: "Previše pretraga. Sačekaj i pokušaj ponovo." });
-      const { data: participants, error: directoryError } = await admin.from("participants")
-        .select("participant_code,full_name,bib_number")
-        .eq("registration_status", "approved")
-        .eq("public_name_consent", true)
-        .ilike("full_name", "%" + query + "%")
-        .order("full_name", { ascending: true })
-        .limit(15);
+      const { data: participants, error: directoryError } = await admin.rpc("search_public_participant_directory", { p_query: query });
       if (directoryError) {
         console.error("Public participant directory failed:", directoryError.message);
         return json(503, { error: "Pretraga trenutno nije dostupna." });
       }
-      return json(200, { success: true, participants: participants || [] });
+      return json(200, { success: true, participants: Array.isArray(participants) ? participants : [] });
     }
 
     if (action === "dashboard_identity") {
@@ -125,9 +119,18 @@ Deno.serve(async (req) => {
       }
       const ip = getClientIp(req);
       if (!ip) return json(503, { error: "Sigurnosna provjera trenutno nije dostupna." });
-      let lookup = admin.from("participants").select("id,full_name,email").limit(1);
-      lookup = participantCode ? lookup.eq("participant_code", participantCode) : lookup.eq("email", suppliedEmail);
-      const { data: participant, error: lookupError } = await lookup.maybeSingle();
+      let participant = null;
+      let lookupError = null;
+      if (participantCode) {
+        const lookup = await admin.from("participants").select("id,full_name,email")
+          .eq("participant_code", participantCode).maybeSingle();
+        participant = lookup.data;
+        lookupError = lookup.error;
+      } else {
+        const lookup = await admin.rpc("find_participant_for_dashboard_email", { p_email: suppliedEmail });
+        participant = Array.isArray(lookup.data) ? (lookup.data[0] || null) : lookup.data;
+        lookupError = lookup.error;
+      }
       if (lookupError) {
         console.error("Dashboard participant lookup failed:", lookupError.message);
         return json(503, { error: "Provjera prijave trenutno nije dostupna." });
