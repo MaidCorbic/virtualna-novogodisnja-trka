@@ -149,6 +149,7 @@ function mount() {
   let lastId = "";
   let first = true;
   let authSubscription = null;
+  let revokePromise = null;
   const prefKey = "race-chat-preferences";
   let preferences = { activity:true, sound:true, muted:false };
   try { preferences = { ...preferences, ...JSON.parse(localStorage.getItem(prefKey) || "{}") }; } catch {}
@@ -221,12 +222,16 @@ function mount() {
     launcher.classList.toggle("is-open", open);
     if (open && active) input.focus();
   };
-  const revoke = async () => {
+  const revoke = () => {
+    if (revokePromise) return revokePromise;
     window.dispatchEvent(new CustomEvent("race-chat-session-ended"));
     if (poller) clearInterval(poller);
     poller = null;
     const token = sessionToken; sessionToken = ""; active = false;
-    if (token) { try { await invoke({ action:"revoke", session_token:token }); } catch {} }
+    revokePromise = (async () => {
+      if (token) { try { await invoke({ action:"revoke", session_token:token }); } catch {} }
+    })().finally(() => { revokePromise = null; });
+    return revokePromise;
   };
   const render = (messages) => {
     const signature = JSON.stringify(messages.map(item => [
@@ -379,6 +384,7 @@ function mount() {
     } catch { return null; }
   };
   const startSession = async () => {
+    if (revokePromise) await revokePromise;
     if (busy || active || chatAutoLoginBlocked) return;
     busy = true;
     authButton.disabled = true;
@@ -452,9 +458,12 @@ function mount() {
     participantCredentials = { code:String(detail.participantCode), token:String(detail.accessToken) };
     window.raceParticipantChatSession = participantCredentials;
     chatAutoLoginBlocked = false;
-    if (guestMode) {
-      void revoke().then(() => { guestMode = false; void startSession(); });
-    } else if (!active) void startSession();
+    if (guestMode && active) {
+      guestMode = false;
+      void revoke().then(() => { if (!panel.hidden) void startSession(); });
+    } else if (!active && !panel.hidden) {
+      void startSession();
+    }
   });
   document.addEventListener("race-participant-session-ended", () => {
     if (guestMode) return;
@@ -677,11 +686,10 @@ function mount() {
     authStatus.textContent = wasGuest ? "Izašao/la si iz chata. Klikni ponovo za novi gostujući ulazak." : "Odjavljen/a si iz chata. Za ponovni ulazak prijavi se u Zoni za učesnike.";
   });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && active) load(); });
-  const { data } = raceSupabase.auth.onAuthStateChange((event, session) => {
-    if (event === "SIGNED_IN" && session?.access_token) setTimeout(startSession, 0);
+  const { data } = raceSupabase.auth.onAuthStateChange((event) => {
     if (event === "SIGNED_OUT" && !guestMode) {
       try { localStorage.removeItem(rememberedChatSessionKey); } catch {}
-      revoke(); auth.hidden = false; chat.hidden = true;
+      void revoke(); auth.hidden = false; chat.hidden = true;
     }
   });
   authSubscription = data?.subscription || null;

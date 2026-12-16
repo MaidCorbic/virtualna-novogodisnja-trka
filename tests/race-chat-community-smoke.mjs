@@ -110,6 +110,13 @@ assert.ok(edge.includes("30 * 24 * 60 * 60 * 1000"), "Participant chat sessions 
 assert.ok(edge.includes("result.sessionToken ? 2592000 : 14400"), "Only code/token participant sessions receive the extended lifetime");
 
 assert.ok(widget.includes("race-participant-authenticated"), "The participant login flow must hand its verified session to chat");
+assert.ok(widget.includes("let revokePromise = null"), "Chat session revocation must be serialized to avoid overlapping reopen cycles");
+assert.ok(widget.includes("if (revokePromise) return revokePromise"), "Concurrent logout and session-end events must share one revoke operation");
+assert.ok(widget.includes("if (revokePromise) await revokePromise"), "A new chat session must wait for the previous session to finish revoking");
+const participantAuthHandler = widget.slice(widget.indexOf('window.addEventListener("race-participant-authenticated"'), widget.indexOf('document.addEventListener("race-participant-session-ended"'));
+assert.ok(participantAuthHandler.includes("!panel.hidden"), "Participant verification must not silently open chat when the panel is closed");
+const authStateHandler = widget.slice(widget.indexOf("raceSupabase.auth.onAuthStateChange"), widget.indexOf("authSubscription ="));
+assert.ok(!authStateHandler.includes('event === "SIGNED_IN"'), "Supabase sign-in must not independently create a second chat session");
 assert.ok(widget.includes('action:"session", participant_code:credentials.code, access_token:credentials.token'), "Chat session creation must use verified participant credentials");
 assert.ok(status.includes('new CustomEvent("race-participant-authenticated"'), "Approved participant status must publish the verified session to chat");
 assert.ok(edge.includes("hasParticipantCredentials ? await participantSession() : await authenticatedParticipant()"), "The Edge Function must validate participant credentials before creating a chat session");
