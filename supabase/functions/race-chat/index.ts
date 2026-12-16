@@ -257,8 +257,19 @@ Deno.serve(async (req: Request) => {
         .ilike("body", "%" + term + "%")
         .order("created_at", { ascending: false }).limit(30);
       if (error) throw error;
+      const participantIds = [...new Set((data || []).map(row => row.participant_id).filter(Boolean))];
+      const labelsByParticipant: Record<string, string> = {};
+      if (participantIds.length) {
+        const { data: participants, error: participantsError } = await db.from("participants")
+          .select("id,participant_code,bib_number").in("id", participantIds);
+        if (participantsError) throw participantsError;
+        for (const participant of participants || []) {
+          labelsByParticipant[participant.id] = bibLabel(participant.bib_number, participant.participant_code);
+        }
+      }
       return json(200, { success: true, results: (data || []).map(row => ({
-        id: row.id, sender_role: row.sender_role, sender_label: row.sender_label,
+        id: row.id, sender_role: row.sender_role,
+        sender_label: row.participant_id ? (labelsByParticipant[row.participant_id] || bibLabel(null, "učesnik")) : "Organizator",
         body: row.body, created_at: row.created_at, is_mine: row.participant_id === session.participant.id
       })) });
     }
