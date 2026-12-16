@@ -101,3 +101,28 @@ html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form input:
   -webkit-box-shadow:0 0 0 1000px #f2f6f8 inset!important;
   caret-color:#176e8c!important;
 }
+
+
+/* Live participant directory results replace the old detached select dropdown. */
+html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form .participant-directory-results{
+  display:grid!important;gap:6px!important;max-height:280px!important;overflow:auto!important;
+  padding:7px!important;border:1px solid #c5d4de!important;border-radius:12px!important;background:#fff!important;
+}
+html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form .participant-directory-results[hidden],
+html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form .participant-selected-name[hidden]{display:none!important}
+html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form .participant-directory-option{
+  display:block!important;width:100%!important;min-height:44px!important;padding:10px 12px!important;
+  border:1px solid #e0e8ee!important;border-radius:8px!important;background:#f3f7fa!important;
+  color:#17364d!important;text-align:left!important;font:600 14px/1.35 Inter,system-ui,sans-serif!important;
+}
+html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form .participant-directory-option:hover,
+html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form .participant-directory-option:focus{
+  border-color:#287b9c!important;background:#e7f2f7!important;outline:2px solid rgba(40,123,156,.16)!important;
+}
+html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form .participant-directory-empty{
+  margin:0!important;padding:10px!important;color:#526b7d!important;font-size:13px!important;line-height:1.45!important;
+}
+html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form .participant-selected-name{
+  margin:0!important;padding:11px 13px!important;border:1px solid #9bc9b2!important;border-radius:10px!important;
+  background:#edf8f1!important;color:#1d6540!important;font-size:13px!important;font-weight:700!important;
+}
