@@ -131,11 +131,12 @@ if (form && legacyForm) {
         return section;
       }
 
-      const width = 640;
-      const left = 166;
-      const right = 64;
-      const top = 18;
-      const rowHeight = 34;
+      const compactChart = window.innerWidth <= 560;
+      const width = compactChart ? 400 : 640;
+      const left = compactChart ? 126 : 166;
+      const right = compactChart ? 38 : 64;
+      const top = compactChart ? 16 : 18;
+      const rowHeight = compactChart ? 38 : 34;
       const height = top + entries.length * rowHeight + 18;
       const plotWidth = width - left - right;
       const maxValue = Math.max(...entries.map((entry) => entry.value), 0.1);
@@ -281,7 +282,7 @@ if (form && legacyForm) {
       fitness.className = "public-progress-card__fitness";
       const fitnessCopy = document.createElement("div");
       const fitnessEyebrow = document.createElement("span");
-      fitnessEyebrow.textContent = "RUNNING FITNESS INDEX";
+      fitnessEyebrow.textContent = "TRKAČKA FORMA · INDEKS";
       const fitnessTitle = document.createElement("h4");
       fitnessTitle.textContent = "VDOT procjena";
       const fitnessNote = document.createElement("p");
