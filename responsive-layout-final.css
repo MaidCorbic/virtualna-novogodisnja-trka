@@ -1219,3 +1219,52 @@ html[data-theme="dark"] #glavni-sadrzaj #ucesce .steps-grid.steps-grid-six > .st
   }
 }
 
+
+
+/* FAQ: premium glass treatment for the four topic cards. */
+html body #pitanja .faq-topic-grid > .faq-topic {
+  position: relative !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(185, 199, 214, .48) !important;
+  border-radius: 24px !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.82), rgba(239,245,250,.66)) !important;
+  box-shadow: 0 16px 38px rgba(35, 58, 78, .10), inset 0 1px 0 rgba(255,255,255,.88) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.25) !important;
+  backdrop-filter: blur(18px) saturate(1.25) !important;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease !important;
+}
+html body #pitanja .faq-topic-grid > .faq-topic:hover {
+  transform: translateY(-3px) !important;
+  border-color: rgba(177, 132, 70, .42) !important;
+  box-shadow: 0 20px 44px rgba(35, 58, 78, .14), inset 0 1px 0 rgba(255,255,255,.92) !important;
+}
+html body #pitanja .faq-topic-grid > .faq-topic .faq-topic-header {
+  background: linear-gradient(135deg, rgba(255,255,255,.42), rgba(229,238,246,.22)) !important;
+}
+html[data-theme="dark"] body #pitanja .faq-topic-grid > .faq-topic {
+  border-color: rgba(165,190,211,.24) !important;
+  background: linear-gradient(145deg, rgba(35,59,80,.82), rgba(13,31,49,.88)) !important;
+  box-shadow: 0 16px 38px rgba(0,0,0,.24), inset 0 1px 0 rgba(235,245,255,.10) !important;
+}
+html[data-theme="dark"] body #pitanja .faq-topic-grid > .faq-topic .faq-topic-header {
+  background: linear-gradient(135deg, rgba(255,255,255,.06), rgba(0,0,0,.04)) !important;
+}
+@media (max-width:760px) {
+  html body #pitanja .faq-heading {
+    text-align: center !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  html body #pitanja .faq-heading > * {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+  }
+  html body #pitanja .faq-topic-grid > .faq-topic {
+    border-radius: 20px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body #pitanja .faq-topic-grid > .faq-topic { transition: none !important; }
+  html body #pitanja .faq-topic-grid > .faq-topic:hover { transform: none !important; }
+}
