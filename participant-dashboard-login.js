@@ -17,7 +17,7 @@ if (form && legacyForm) {
   let challengeId = "";
   let timer = 0;
   let searchSequence = 0;
-  const normalizeQuery = (value) => String(value || "").trim().replace(/\\s+/g, " ");
+  const normalizeQuery = (value) => String(value || "").trim().replace(/\s+/g, " ");
   const resetDirectory = () => {
     select.replaceChildren(new Option(t("Odaberi svoje ime i prezime"), ""));
   };
