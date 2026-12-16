@@ -150,9 +150,9 @@ if (form && legacyForm) {
       return section;
     };
     const makeWeeklyVolumeChart = (entries) => {
-      const section = makeChartShell("Sedmični obim", "Kilometri iz odobrenih aktivnosti po kalendarskoj sedmici. Sedmice bez aktivnosti prikazane su kao nula.");
+      const section = makeChartShell("Sedmični obim", "Odaberite sedmicu za pregled kilometraže i odobrenih aktivnosti.");
       if (!entries.length) return addChartEmptyState(section, "Sedmični obim će se prikazati nakon prve odobrene aktivnosti.");
-      const width = 500, height = 230, left = 48, right = 18, top = 18, bottom = 48;
+      const width = 500, height = 238, left = 48, right = 18, top = 20, bottom = 48;
       const plotWidth = width - left - right, plotHeight = height - top - bottom;
       const maxValue = Math.max(0, ...entries.map(entry => entry.value));
       const tickStep = maxValue > 20 ? 10 : maxValue > 10 ? 5 : maxValue > 5 ? 2 : 1;
@@ -160,10 +160,10 @@ if (form && legacyForm) {
       const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       svg.classList.add("public-progress-card__chart-svg");
       svg.setAttribute("viewBox", "0 0 " + width + " " + height);
-      svg.setAttribute("role", "img");
-      svg.setAttribute("aria-label", "Sedmični obim: " + entries.map(entry => entry.label + " " + formatKm(entry.value)).join("; "));
+      svg.setAttribute("role", "group");
+      svg.setAttribute("aria-label", "Interaktivni sedmični obim. Odaberite stub za detalje.");
       appendSvg(svg, "title", {}, "Sedmični obim");
-      appendSvg(svg, "desc", {}, "Stubičasti grafikon odobrene kilometraže po sedmicama.");
+      appendSvg(svg, "desc", {}, "Interaktivni stubičasti grafikon odobrene kilometraže po kalendarskim sedmicama.");
       for (let tick = 0; tick <= 4; tick += 1) {
         const value = scaleMax * tick / 4;
         const y = top + plotHeight - plotHeight * tick / 4;
@@ -172,6 +172,26 @@ if (form && legacyForm) {
       }
       const slot = plotWidth / entries.length;
       const barWidth = Math.min(42, Math.max(13, slot * 0.46));
+      const detail = document.createElement("div");
+      detail.className = "public-progress-card__chart-detail";
+      detail.setAttribute("aria-live", "polite");
+      const selectWeek = (index) => {
+        const entry = entries[index];
+        svg.querySelectorAll(".race-chart-bar-hit").forEach((node, i) => {
+          node.classList.toggle("is-selected", i === index);
+          node.setAttribute("aria-pressed", String(i === index));
+        });
+        const rangeLabel = entry.start && entry.end ? formatWeekRange(entry.start, entry.end) : entry.label;
+        const weekActivities = entry.activities || [];
+        detail.replaceChildren();
+        const strong = document.createElement("strong");
+        strong.textContent = rangeLabel + " · " + formatKm(entry.value);
+        const caption = document.createElement("span");
+        caption.textContent = weekActivities.length
+          ? weekActivities.length + (weekActivities.length === 1 ? " odobrena aktivnost" : " odobrenih aktivnosti")
+          : "Bez odobrenih aktivnosti";
+        detail.append(strong, caption);
+      };
       entries.forEach((entry, index) => {
         const x = left + slot * index + (slot - barWidth) / 2;
         const barHeight = plotHeight * entry.value / scaleMax;
@@ -183,12 +203,23 @@ if (form && legacyForm) {
           appendSvg(svg, "circle", { cx: x + barWidth / 2, cy: top + plotHeight - 1, r: 2.5, class: "race-chart-zero" });
         }
         appendSvg(svg, "text", { x: x + barWidth / 2, y: height - 24, "text-anchor": "middle", class: "race-chart-category" }, entry.label);
+        const hit = appendSvg(svg, "rect", {
+          x: left + slot * index + 2, y: top, width: Math.max(12, slot - 4), height: plotHeight + 10,
+          rx: 7, class: "race-chart-bar-hit", tabindex: 0, role: "button",
+          "aria-label": entry.label + ": " + formatKm(entry.value) + ". Odaberi sedmicu.",
+          "aria-pressed": "false"
+        });
+        hit.addEventListener("click", () => selectWeek(index));
+        hit.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectWeek(index); }
+        });
       });
-      section.append(svg);
+      section.append(svg, detail);
       const unit = document.createElement("span");
       unit.className = "public-progress-card__chart-unit";
-      unit.textContent = "Kilometri sedmično (km)";
+      unit.textContent = "Kilometri sedmično (km) · dodirnite stub za detalje";
       section.append(unit);
+      if (entries.length) selectWeek(entries.reduce((best, entry, index) => entry.value >= entries[best].value ? index : best, 0));
       return section;
     };
     const makePaceTrendChart = (entries) => {
