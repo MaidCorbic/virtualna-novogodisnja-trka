@@ -341,6 +341,11 @@ function mount() {
     return loadPromise;
   };
   const getParticipantCredentials = () => {
+    const inMemory = window.raceParticipantChatSession;
+    if (inMemory?.code && inMemory?.token) {
+      participantCredentials = { code:String(inMemory.code), token:String(inMemory.token) };
+      return participantCredentials;
+    }
     if (participantCredentials?.code && participantCredentials?.token) return participantCredentials;
     try {
       const saved = JSON.parse(sessionStorage.getItem("vnt27-participant-session") || "null");
@@ -394,11 +399,13 @@ function mount() {
     const detail = event.detail || {};
     if (!detail.participantCode || !detail.accessToken) return;
     participantCredentials = { code:String(detail.participantCode), token:String(detail.accessToken) };
+    window.raceParticipantChatSession = participantCredentials;
     chatAutoLoginBlocked = false;
     if (!panel.hidden && !active) void startSession();
   });
   document.addEventListener("race-participant-session-ended", () => {
     participantCredentials = null;
+    window.raceParticipantChatSession = null;
     chatAutoLoginBlocked = true;
     void revoke();
     auth.hidden = false; chat.hidden = true;
@@ -603,6 +610,7 @@ function mount() {
   logout.addEventListener("click", async () => {
     chatAutoLoginBlocked = true;
     participantCredentials = null;
+    window.raceParticipantChatSession = null;
     await revoke();
     chat.hidden = true; auth.hidden = false; authStatus.textContent = "Odjavljen/a si iz chata. Za ponovni ulazak prijavi se u Zoni za učesnike.";
   });
