@@ -131,12 +131,11 @@ if (form && legacyForm) {
         return section;
       }
 
-      const compactChart = window.innerWidth <= 560;
-      const width = compactChart ? 400 : 640;
-      const left = compactChart ? 126 : 166;
-      const right = compactChart ? 38 : 64;
-      const top = compactChart ? 16 : 18;
-      const rowHeight = compactChart ? 38 : 34;
+      const width = 400;
+      const left = 126;
+      const right = 38;
+      const top = 16;
+      const rowHeight = 38;
       const height = top + entries.length * rowHeight + 18;
       const plotWidth = width - left - right;
       const maxValue = Math.max(...entries.map((entry) => entry.value), 0.1);
