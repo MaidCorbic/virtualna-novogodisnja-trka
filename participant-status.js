@@ -283,33 +283,29 @@ if (form) {
       }
       badgeSection.append(badgeHeading,badgeIntro,badgeGrid);
 
+      let performanceSection = null;
       if (record.registration_status === "approved") {
         if (performanceData) {
           try {
-            result.append(createParticipantPerformanceCenter(performanceData));
+            performanceSection = createParticipantPerformanceCenter(performanceData);
           } catch (renderError) {
             console.warn("Race Performance Center nije moguće prikazati.", renderError);
-            const unavailable = document.createElement("section");
-            unavailable.className = "participant-performance-center vnt-perf-unavailable";
-            const unavailableTitle = document.createElement("h4");
-            unavailableTitle.textContent = t("Trkačka analitika");
-            const unavailableText = document.createElement("p");
-            unavailableText.textContent = t("Analitika trenutno nije dostupna. Osnovni pregled i evidencija aktivnosti ostaju dostupni.");
-            unavailable.append(unavailableTitle, unavailableText);
-            result.append(unavailable);
+            performanceLoadFailed = true;
           }
-        } else if (performanceLoadFailed) {
-          const unavailable = document.createElement("section");
-          unavailable.className = "participant-performance-center vnt-perf-unavailable";
+        }
+        if (!performanceSection && performanceLoadFailed) {
+          performanceSection = document.createElement("section");
+          performanceSection.className = "participant-performance-center vnt-perf-unavailable";
           const unavailableTitle = document.createElement("h4");
           unavailableTitle.textContent = t("Trkačka analitika");
           const unavailableText = document.createElement("p");
           unavailableText.textContent = t("Analitika trenutno nije dostupna. Osnovni pregled i evidencija aktivnosti ostaju dostupni.");
-          unavailable.append(unavailableTitle, unavailableText);
-          result.append(unavailable);
+          performanceSection.append(unavailableTitle, unavailableText);
         }
       }
-      result.append(heading, progress, grid, badgeSection, renderActivityHistory(record.activity_history, resolvedCode, token));
+      result.append(heading, progress, grid);
+      if (performanceSection) result.append(performanceSection);
+      result.append(badgeSection, renderActivityHistory(record.activity_history, resolvedCode, token));
 
       const profileSection = document.createElement("section");
       profileSection.className = "participant-profile-editor";
