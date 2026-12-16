@@ -73,7 +73,7 @@ assert.ok(edge.includes("profile.public_name_consent === true") && edge.includes
 assert.ok(edge.includes("eq(\"bib_number\", Number(targetCode))"), "Private chat creation must accept numeric BIB numbers too");
 assert.ok(css.includes("@media(max-width:640px)"), "Legacy responsive chat styles must remain available");
 assert.ok(worker.includes('addEventListener("push"'), "Service worker must handle push events");
-assert.ok(widget.includes("action:"delete"") && widget.includes("race-messenger-delete-message"), "Users must be able to delete their own shared-room messages");
+assert.ok(widget.includes('action:"delete"') && widget.includes("race-messenger-delete-message"), "Users must be able to delete their own shared-room messages");
 assert.ok(edge.includes('if (action === "delete")') && edge.includes("ownsMessage"), "The Edge Function must verify message ownership before deletion");
 assert.ok(widget.includes("race-messenger-settings-panel") && widget.includes("darkMode") && widget.includes("bgColors"), "The shared chat must provide appearance settings with dark mode and custom gradients");
 assert.ok(widget.includes("reduceMotion") && widget.includes("largeText"), "The chat settings must include accessibility controls");
