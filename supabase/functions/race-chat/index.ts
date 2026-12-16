@@ -649,7 +649,15 @@ Deno.serve(async (req: Request) => {
           const guest = await getGuestSession(body.session_token);
           if (guest.error) return guest.error;
           const messages = await listMessages(null, false, guest.id);
-          return json(200, { success: true, guest_mode: true, messages, typing_count: 0, unread_count: 0 });
+          const cutoff = new Date(Date.now()-12000).toISOString();
+          const { data: typingRows, error: typingError } = await db.from("race_chat_guest_typing").select("guest_session_id").neq("guest_session_id", guest.id).gt("updated_at", cutoff);
+          if (typingError) throw typingError;
+          const typingIds = (typingRows || []).map((row: any) => row.guest_session_id);
+          const { data: typingGuests, error: typingNamesError } = typingIds.length
+            ? await db.from("race_chat_guest_sessions").select("id,nickname").in("id", typingIds)
+            : { data: [], error: null };
+          if (typingNamesError) throw typingNamesError;
+          return json(200, { success: true, guest_mode: true, messages, typing_count: (typingGuests || []).length, typing_names: (typingGuests || []).map((row: any) => row.nickname), unread_count: 0 });
         }
         let messages = await listMessages(session.participant.id, false);
         if (body?.mark_seen !== false) {
@@ -664,9 +672,26 @@ Deno.serve(async (req: Request) => {
           }
         }
         const unreadCount = messages.filter(item => !item.is_mine && !item.read_by_me).length;
-        const typingResult = await db.from("race_chat_typing").select("participant_id").neq("participant_id",session.participant.id).gt("updated_at",new Date(Date.now()-12000).toISOString());
+        const cutoff = new Date(Date.now()-12000).toISOString();
+        const [typingResult, guestTypingResult] = await Promise.all([
+          db.from("race_chat_typing").select("participant_id").neq("participant_id",session.participant.id).gt("updated_at",cutoff),
+          db.from("race_chat_guest_typing").select("guest_session_id").gt("updated_at",cutoff)
+        ]);
         if (typingResult.error) throw typingResult.error;
-        return json(200, { success: true, messages, typing_count:(typingResult.data||[]).length, unread_count:unreadCount });
+        if (guestTypingResult.error) throw guestTypingResult.error;
+        const participantIds = (typingResult.data || []).map((row: any) => row.participant_id);
+        const guestIds = (guestTypingResult.data || []).map((row: any) => row.guest_session_id);
+        const [typingParticipants, typingGuests] = await Promise.all([
+          participantIds.length ? db.from("participants").select("id,bib_number,participant_code").in("id", participantIds) : Promise.resolve({ data: [], error: null }),
+          guestIds.length ? db.from("race_chat_guest_sessions").select("id,nickname").in("id", guestIds) : Promise.resolve({ data: [], error: null })
+        ]);
+        if (typingParticipants.error) throw typingParticipants.error;
+        if (typingGuests.error) throw typingGuests.error;
+        const typingNames = [
+          ...(typingParticipants.data || []).map((row: any) => bibLabel(row.bib_number, row.participant_code)),
+          ...(typingGuests.data || []).map((row: any) => row.nickname)
+        ];
+        return json(200, { success: true, messages, typing_count: typingNames.length, typing_names: typingNames, unread_count:unreadCount });
       }
       const admin = await getAdmin();
       if (admin.error) return admin.error;
@@ -789,7 +814,26 @@ Deno.serve(async (req: Request) => {
 
     if (action === "typing") {
       const session = await getParticipantSession(body?.session_token);
-      if (session.error) return session.error;
+      if (session.error) {
+        const guest = await getGuestSession(body?.session_token);
+        if (guest.error) return guest.error;
+        if (body?.typing === true) {
+          const { error } = await db.from("race_chat_guest_typing").upsert({ guest_session_id: guest.id, updated_at: new Date().toISOString() }, { onConflict: "guest_session_id" });
+          if (error) throw error;
+        } else {
+          const { error } = await db.from("race_chat_guest_typing").delete().eq("guest_session_id", guest.id);
+          if (error) throw error;
+        }
+        const cutoff = new Date(Date.now()-12000).toISOString();
+        const { data, error } = await db.from("race_chat_guest_typing").select("guest_session_id").neq("guest_session_id", guest.id).gt("updated_at", cutoff);
+        if (error) throw error;
+        const ids = (data || []).map((row: any) => row.guest_session_id);
+        const { data: guests, error: namesError } = ids.length
+          ? await db.from("race_chat_guest_sessions").select("id,nickname").in("id", ids)
+          : { data: [], error: null };
+        if (namesError) throw namesError;
+        return json(200, { success: true, typing_count: (guests || []).length, typing_names: (guests || []).map((row: any) => row.nickname) });
+      }
       if (body?.typing === true) {
         const { error } = await db.from("race_chat_typing").upsert({ participant_id: session.participant.id, updated_at: new Date().toISOString() });
         if (error) throw error;
@@ -797,9 +841,26 @@ Deno.serve(async (req: Request) => {
         const { error } = await db.from("race_chat_typing").delete().eq("participant_id", session.participant.id);
         if (error) throw error;
       }
-      const { data, error } = await db.from("race_chat_typing").select("participant_id,updated_at").neq("participant_id", session.participant.id).gt("updated_at", new Date(Date.now()-12000).toISOString());
-      if (error) throw error;
-      return json(200, { success:true, typing_count:(data||[]).length });
+      const cutoff = new Date(Date.now()-12000).toISOString();
+      const [participantTyping, guestTyping] = await Promise.all([
+        db.from("race_chat_typing").select("participant_id").neq("participant_id", session.participant.id).gt("updated_at", cutoff),
+        db.from("race_chat_guest_typing").select("guest_session_id").gt("updated_at", cutoff)
+      ]);
+      if (participantTyping.error) throw participantTyping.error;
+      if (guestTyping.error) throw guestTyping.error;
+      const participantIds = (participantTyping.data || []).map((row: any) => row.participant_id);
+      const guestIds = (guestTyping.data || []).map((row: any) => row.guest_session_id);
+      const [participants, guests] = await Promise.all([
+        participantIds.length ? db.from("participants").select("id,bib_number,participant_code").in("id", participantIds) : Promise.resolve({ data: [], error: null }),
+        guestIds.length ? db.from("race_chat_guest_sessions").select("id,nickname").in("id", guestIds) : Promise.resolve({ data: [], error: null })
+      ]);
+      if (participants.error) throw participants.error;
+      if (guests.error) throw guests.error;
+      const typingNames = [
+        ...(participants.data || []).map((row: any) => bibLabel(row.bib_number, row.participant_code)),
+        ...(guests.data || []).map((row: any) => row.nickname)
+      ];
+      return json(200, { success: true, typing_count: typingNames.length, typing_names: typingNames });
     }
 
     if (action === "delete") {
