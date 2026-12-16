@@ -316,7 +316,10 @@ if (form && legacyForm) {
       legend.className = "public-progress-card__chart-legend";
       const selectType = (index) => {
         svg.querySelectorAll(".race-chart-donut-segment").forEach((node, i) => node.classList.toggle("is-muted", i !== index));
-        legend.querySelectorAll(".public-progress-card__chart-legend-row").forEach((node, i) => node.classList.toggle("is-selected", i === index));
+        legend.querySelectorAll(".public-progress-card__chart-legend-row").forEach((node, i) => {
+          node.classList.toggle("is-selected", i === index);
+          node.setAttribute("aria-pressed", String(i === index));
+        });
       };
       entries.forEach((entry, index) => {
         const row = document.createElement("button");
