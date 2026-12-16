@@ -17,6 +17,7 @@ if (form && legacyForm) {
   let challengeId = "";
   let timer = 0;
   let searchSequence = 0;
+  let requestSequence = 0;
   const normalizeQuery = (value) => String(value || "").trim().replace(/\s+/g, " ");
   const resetDirectory = () => {
     select.replaceChildren(new Option(t("Odaberi svoje ime i prezime"), ""));
@@ -64,6 +65,8 @@ if (form && legacyForm) {
   search?.addEventListener("input", () => {
     clearTimeout(timer);
     searchSequence += 1;
+    requestSequence += 1;
+    requestButton.disabled = false;
     const sequence = searchSequence;
     const query = normalizeQuery(search.value);
     select.value = "";
@@ -90,6 +93,8 @@ if (form && legacyForm) {
     const show = emailWrap.hidden;
     if (show) {
       searchSequence += 1;
+      requestSequence += 1;
+      requestButton.disabled = false;
       clearTimeout(timer);
       search.value = "";
       select.value = "";
@@ -117,12 +122,14 @@ if (form && legacyForm) {
       return;
     }
     requestButton.disabled = true;
+    const currentRequest = ++requestSequence;
     say("Šaljemo jednokratni kod na e-mail adresu iz registracije…");
     try {
       const { data, error } = await raceSupabase.functions.invoke("activity-email-auth", {
         body: { action: "request_dashboard", participant_code: participantCode || undefined, email: suppliedEmail || undefined }
       });
       if (error) throw error;
+      if (currentRequest !== requestSequence) return;
       if (!data?.success || !data?.challenge_id) throw new Error(data?.error || "Kod trenutno nije moguće poslati.");
       challengeId = data.challenge_id;
       codeStep.hidden = false;
@@ -132,11 +139,12 @@ if (form && legacyForm) {
       code.focus();
       say(data.message || "Ako podaci odgovaraju prijavi, kod je poslan. Provjeri i neželjenu poštu.");
     } catch (error) {
+      if (currentRequest !== requestSequence) return;
       let detail = error?.message || "Kod trenutno nije moguće poslati.";
       try { const payload = await error?.context?.json?.(); if (payload?.error) detail = payload.error; } catch {}
       say(detail, true);
     } finally {
-      requestButton.disabled = false;
+      if (currentRequest === requestSequence) requestButton.disabled = false;
     }
   });
   document.addEventListener("race-participant-dashboard-logout", () => { form.hidden = false; code.value = ""; codeStep.hidden = true; });
@@ -148,18 +156,21 @@ if (form && legacyForm) {
       return;
     }
     verifyButton.disabled = true;
+    const currentVerification = ++requestSequence;
     say("Provjeravamo kod i otvaramo tvoj profil…");
     try {
       const { data, error } = await raceSupabase.functions.invoke("activity-email-auth", {
         body: { action: "verify", challenge_id: challengeId, code: enteredCode }
       });
       if (error) throw error;
+      if (currentVerification !== requestSequence) return;
       if (!data?.success || !data?.session_token) throw new Error(data?.error || "Kod nije moguće potvrditi.");
       const participantCode = select.value || "";
       // Email fallback returns the participant's code only inside the verified session.
       const { data: identity, error: identityError } = await raceSupabase.functions.invoke("activity-email-auth", {
         body: { action: "dashboard_identity", session_token: data.session_token }
       });
+      if (currentVerification !== requestSequence) return;
       if (identityError || !identity?.participant_code) throw identityError || new Error("Nije moguće učitati prijavu.");
       legacyForm.elements.namedItem("participant_code").value = identity.participant_code || participantCode;
       legacyForm.elements.namedItem("access_token").value = data.session_token;
@@ -170,6 +181,7 @@ if (form && legacyForm) {
       document.addEventListener("race-participant-progress-updated", () => { form.hidden = true; }, { once: true });
       legacyForm.requestSubmit();
     } catch (error) {
+      if (currentVerification !== requestSequence) return;
       let detail = error?.message || "Kod nije moguće potvrditi.";
       try { const payload = await error?.context?.json?.(); if (payload?.error) detail = payload.error; } catch {}
       say(detail, true);
