@@ -845,3 +845,31 @@ html body .extended-countdown-shell .countdown-intro {
     text-align-last: center !important;
   }
 }
+
+
+/* Forced mobile drawer alignment. Preserve all existing grid tracks, gaps,
+   widths, heights and item order; center only the text/content. */
+@media screen and (max-width: 760px) {
+  html body #glavna-navigacija.is-open .nav-mobile-group > a,
+  html body #glavna-navigacija.is-open .nav-mobile-group > a *,
+  html body #glavna-navigacija.is-open .nav-mobile-group > .nav-mobile-heading,
+  html body #glavna-navigacija.is-open .nav-group-settings > .nav-tools > button,
+  html body #glavna-navigacija.is-open .nav-group-settings > .nav-tools > button *,
+  html body #glavna-navigacija.is-open .nav-group-settings > .nav-tools > .language-picker,
+  html body #glavna-navigacija.is-open .nav-group-settings > .nav-tools > .language-picker select,
+  html body #glavna-navigacija.is-open .nav-group-settings > .nav-admin {
+    text-align: center !important;
+    text-align-last: center !important;
+  }
+
+  html body #glavna-navigacija.is-open .nav-mobile-group > a,
+  html body #glavna-navigacija.is-open .nav-group-settings > .nav-tools > button,
+  html body #glavna-navigacija.is-open .nav-group-settings > .nav-admin {
+    justify-content: center !important;
+  }
+
+  html body #glavna-navigacija.is-open .nav-mobile-group > .nav-mobile-heading {
+    justify-self: stretch !important;
+    width: 100% !important;
+  }
+}
