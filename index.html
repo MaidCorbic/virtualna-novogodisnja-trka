@@ -390,7 +390,7 @@
   <link rel="stylesheet" href="./participant-progress-contrast.css?v=20261216-07">
   <link rel="stylesheet" href="./race-performance-premium.css?v=20261216-02">
   <link rel="stylesheet" href="./participant-progress-analytics.css?v=20261216-01">
-  <link rel="stylesheet" href="./responsive-layout-final.css?v=20261216-17">
+  <link rel="stylesheet" href="./responsive-layout-final.css?v=20261216-18">
 </head>
 <body>
 
@@ -2452,6 +2452,38 @@ html body .extended-countdown-shell .countdown-intro {
 @media (max-width: 760px) {
   .extended-countdown-cta { width: 100% !important; }
 }
+
+/* Final override: the activity-delivery guide CTA must never fall back to gold. */
+@keyframes activity-guide-cta-pulse-final {
+  0%, 100% { transform: translateY(0); box-shadow: 0 5px 18px rgba(12, 105, 125, .22), 0 0 0 0 rgba(70, 190, 195, 0); }
+  50% { transform: translateY(-1px); box-shadow: 0 8px 23px rgba(12, 105, 125, .30), 0 0 0 5px rgba(70, 190, 195, .13); }
+}
+html body .extended-countdown-shell a.extended-countdown-cta,
+html body a.extended-countdown-cta,
+html[data-theme="dark"] body a.extended-countdown-cta,
+html[data-palette="dark"] body a.extended-countdown-cta {
+  background: linear-gradient(135deg, #087f91 0%, #16a6a0 52%, #38b8ae 100%) !important;
+  background-color: #087f91 !important;
+  border: 1px solid rgba(157, 239, 235, .88) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  -webkit-backdrop-filter: blur(14px) saturate(155%) !important;
+  backdrop-filter: blur(14px) saturate(155%) !important;
+  box-shadow: 0 5px 18px rgba(12, 105, 125, .22) !important;
+  animation: activity-guide-cta-pulse-final 3.2s ease-in-out infinite !important;
+  transition: filter .2s ease, box-shadow .2s ease !important;
+}
+html body a.extended-countdown-cta:hover,
+html body a.extended-countdown-cta:active {
+  background: linear-gradient(135deg, #087f91 0%, #16a6a0 52%, #38b8ae 100%) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  filter: brightness(1.07) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body a.extended-countdown-cta { animation: none !important; }
+}
+
 </style>
 </body>
 </html>
