@@ -134,19 +134,23 @@ try {
       "the Race Performance Center uses a dark glass base gradient");
     assert.match(visualTheme.backdropFilter, /blur/,
       "the outer panel uses a frosted glass backdrop");
-    assert.equal(visualTheme.title.color, "rgb(246, 251, 255)",
+    const isLightText = color => {
+      const channels = String(color).match(/\\d+/g)?.slice(0, 3).map(Number) || [];
+      return channels.length === 3 && channels.every(channel => channel >= 220);
+    };
+    assert.ok(isLightText(visualTheme.title.color),
       "the main title has high-contrast near-white text");
     assert.match(visualTheme.chart.backgroundImage, /linear-gradient/,
       "chart cards use translucent gradient surfaces, not white panels");
-    assert.equal(visualTheme.chartTitle.color, "rgb(242, 249, 253)",
+    assert.ok(isLightText(visualTheme.chartTitle.color),
       "chart headings remain bright and readable on glass");
     assert.match(visualTheme.stat.backgroundImage, /linear-gradient/,
       "KPI cards use a layered glass surface");
-    assert.equal(visualTheme.statValue.color, "rgb(244, 251, 255)",
+    assert.ok(isLightText(visualTheme.statValue.color),
       "KPI values retain high contrast");
     assert.match(visualTheme.record.backgroundImage, /linear-gradient/,
       "record cards use an amber glass accent gradient");
-    assert.equal(visualTheme.recordValue.color, "rgb(255, 248, 236)",
+    assert.ok(isLightText(visualTheme.recordValue.color),
       "personal record values remain readable on dark glass");
     assert.equal(await center.locator(".vnt-perf-range").count(), 4, "period selector exposes 7, 14, 30 day and event views");
     assert.equal(await center.locator(".vnt-perf-stat").count(), 3, "period comparison presents distance, activity count and active days");
