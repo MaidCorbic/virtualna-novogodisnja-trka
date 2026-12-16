@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [widget, status, community, edge, migration, directReactionsMigration, serviceRoleMigration, guestMigration, guestFeaturesMigration, retention, html, css, messengerCss, worker] = await Promise.all([
+const [widget, status, community, edge, migration, directReactionsMigration, serviceRoleMigration, guestMigration, guestFeaturesMigration, chatIdentityMigration, retention, html, css, messengerCss, worker] = await Promise.all([
   readFile(new URL("../race-chat-widget.js", import.meta.url), "utf8"),
   readFile(new URL("../participant-status.js", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-community.js", import.meta.url), "utf8"),
@@ -11,6 +11,7 @@ const [widget, status, community, edge, migration, directReactionsMigration, ser
   readFile(new URL("../supabase/migrations/20261216122105_restore_race_chat_service_role_grants.sql", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261216140000_race_chat_anonymous_guests.sql", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261216160000_race_chat_guest_features.sql", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/migrations/20261216210000_race_chat_identity_system_events_realtime.sql", import.meta.url), "utf8"),
   readFile(new URL("../supabase/functions/cleanup-retention/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-community.css", import.meta.url), "utf8"),
@@ -168,7 +169,22 @@ assert.ok(edge.includes('sender_role: "guest"'), "Guest messages must use a dist
 assert.ok(widget.includes('{ action:"session", guest:true }'), "Visitors without participant credentials must enter as guests");
 assert.ok(widget.includes("guestMode = result.guest_mode === true"), "The widget must activate the guest-only interface");
 assert.ok(!html.includes("race-chat-widget.js?v=20261216-07"), "The anonymous chat widget must bypass the previous cached asset");
-assert.ok(html.includes("automatski dodijeljenim nadimkom"), "Privacy copy must disclose anonymous guest access");
+assert.ok(html.includes("posjetioci prije ulaska biraju ime ili nadimak"), "Privacy copy must disclose the guest-selected display name");
+assert.ok(chatIdentityMigration.includes("public.race_chat_system_events") && chatIdentityMigration.includes("event_key text not null unique"), "Join notices must be stored as idempotent system events");
+assert.ok(chatIdentityMigration.includes("realtime.send") && chatIdentityMigration.includes("race-chat:main"), "Chat changes must broadcast through the shared Realtime topic");
+assert.ok(chatIdentityMigration.includes("to anon, authenticated") && chatIdentityMigration.includes("extension = 'broadcast'"), "Public chat Realtime access must be read-only and topic-scoped");
+assert.ok(chatIdentityMigration.includes("public.race_chat_guest_typing"), "Guest typing state must have its own protected table");
+assert.ok(edge.includes("recordJoinEvent") && edge.includes("guest:"), "New guest sessions must create one idempotent join event");
+assert.ok(edge.includes("Unesi ime od 2 do 32 znaka"), "The Edge Function must require a validated guest display name");
+assert.ok(widget.includes("showGuestNameGate") && widget.includes("guestNameInput"), "New guests must choose a display name before entering chat");
+assert.ok(widget.includes('nickname:String(result.sender_label || selectedGuestName)'), "Guest display names must persist with the remembered session");
+assert.ok(widget.includes('raceSupabase.channel("race-chat:main"') && widget.includes('event: "chat_changed"'), "The shared chat must subscribe to realtime updates");
+assert.ok(widget.includes("race-messenger-typing-dots") && widget.includes("typingCount - visibleTypingNames.length"), "Typing feedback must animate and support multiple simultaneous writers");
+assert.ok(widget.includes('"🎉"') && edge.includes('"🎉"'), "Shared reactions must support the expanded emoji set");
+assert.ok(messengerCss.includes(".race-messenger-system-event-pill") && messengerCss.includes("@keyframes race-chat-typing-dot"), "System join notices and animated typing need dedicated responsive styles");
+assert.ok(retention.includes('from("race_chat_system_events")') && retention.includes("systemEventRetentionError"), "Join notices must follow the 90-day chat retention policy");
+
+
 
 assert.ok(widget.includes("window.raceParticipantChatSession"), "Verified participant credentials must be available in-memory if the event fires before chat initializes");
 assert.ok(status.includes("window.raceParticipantChatSession = { code: resolvedCode, token }"), "Participant login must expose an ephemeral same-tab chat session");
