@@ -16,33 +16,89 @@ if (form && legacyForm) {
   const message = form.querySelector("[data-login-message]");
   let challengeId = "";
   let timer = 0;
+  let searchSequence = 0;
+  const normalizeQuery = (value) => String(value || "").trim().replace(/\\s+/g, " ");
+  const resetDirectory = () => {
+    select.replaceChildren(new Option(t("Odaberi svoje ime i prezime"), ""));
+  };
 
   const say = (text, error = false) => {
     message.textContent = t(text);
     message.dataset.state = error ? "error" : "info";
   };
-  const fillDirectory = async (query) => {
-    select.replaceChildren(new Option(t("Odaberi svoje ime i prezime"), ""));
-    if (query.trim().length < 2) return;
+  const fillDirectory = async (query, sequence) => {
+    if (sequence !== searchSequence) return;
+    if (query.length < 2) {
+      say("Unesi najmanje dva slova imena ili prezimena za pretragu.");
+      return;
+    }
+    say("Tražimo učesnike…");
     try {
-      const { data, error } = await raceSupabase.functions.invoke("activity-email-auth", { body: { action: "directory", query: query.trim() } });
+      const { data, error } = await raceSupabase.functions.invoke("activity-email-auth", {
+        body: { action: "directory", query }
+      });
       if (error) throw error;
-      for (const person of (Array.isArray(data?.participants) ? data.participants : [])) {
-        const option = new Option(person.display_name + " · BIB " + person.bib_number, person.participant_code);
+      if (sequence !== searchSequence || normalizeQuery(search.value) !== query) return;
+      const people = Array.isArray(data?.participants) ? data.participants : [];
+      resetDirectory();
+      for (const person of people) {
+        const name = String(person.display_name || "").trim();
+        if (!name || !person.participant_code) continue;
+        const option = new Option(name + (person.bib_number ? " · BIB " + person.bib_number : ""), person.participant_code);
         select.add(option);
       }
-      if (select.options.length === 1) say("Nema javno prikazanih imena koja odgovaraju pretrazi. Možeš nastaviti putem e-mail adrese.");
+      if (!select.options.length || select.options.length === 1) {
+        say("Nema javno prikazanih imena koja odgovaraju pretrazi. Provjeri unos ili koristi e-mail adresu.");
+      } else {
+        say("Pronađeno je " + (select.options.length - 1) + " učesnika. Odaberi svoje ime i prezime iz liste.");
+        select.focus();
+      }
     } catch (error) {
-      say(error?.message || "Pretraga trenutno nije dostupna. Pokušaj ponovo.", true);
+      if (sequence !== searchSequence) return;
+      const status = error?.context?.status;
+      say(status === 429
+        ? "Previše pretraga u kratkom periodu. Sačekaj malo pa pokušaj ponovo."
+        : (error?.message || "Pretraga trenutno nije dostupna. Pokušaj ponovo."), true);
     }
   };
   search?.addEventListener("input", () => {
     clearTimeout(timer);
-    timer = setTimeout(() => fillDirectory(search.value), 220);
+    searchSequence += 1;
+    const sequence = searchSequence;
+    const query = normalizeQuery(search.value);
+    select.value = "";
+    resetDirectory();
+    challengeId = "";
+    codeStep.hidden = true;
+    code.value = "";
+    verifyButton.disabled = true;
+    if (query.length < 2) {
+      say("Unesi najmanje dva slova imena ili prezimena za pretragu.");
+      return;
+    }
+    say("Pretraga će se pokrenuti kada završiš unos…");
+    timer = setTimeout(() => fillDirectory(query, sequence), 500);
+  });
+  select?.addEventListener("change", () => {
+    if (select.value) {
+      searchSequence += 1;
+      clearTimeout(timer);
+      say("Odabran je učesnik. Sada možeš zatražiti kod za prijavu.");
+    }
   });
   emailToggle?.addEventListener("click", () => {
     const show = emailWrap.hidden;
-    if (show) select.value = "";
+    if (show) {
+      searchSequence += 1;
+      clearTimeout(timer);
+      search.value = "";
+      select.value = "";
+      resetDirectory();
+      challengeId = "";
+      codeStep.hidden = true;
+      code.value = "";
+      verifyButton.disabled = true;
+    }
     emailWrap.hidden = !show;
     email.required = show;
     emailToggle.setAttribute("aria-expanded", String(show));
