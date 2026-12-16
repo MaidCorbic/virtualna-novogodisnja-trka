@@ -96,12 +96,25 @@ if (form && legacyForm) {
       const number = Number(value);
       return Number.isFinite(number) ? number : null;
     };
-    const formatKm = (value) => Number(value).toLocaleString("bs-BA", { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + " km";
+    // Force Bosnian decimal/date formatting even on browsers without bs-BA locale data.
+    const formatDecimal = (value, maximumFractionDigits = 2) => {
+      const number = Number(value);
+      if (!Number.isFinite(number)) return "—";
+      const rounded = number.toFixed(maximumFractionDigits);
+      return rounded.replace(/\.?0+$/, "").replace(".", ",");
+    };
+    const formatKm = (value) => formatDecimal(value, 2) + " km";
     const formatShortDate = (value) => {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value || ""))) return "Datum nije dostupan";
-      const date = new Date(String(value) + "T12:00:00Z");
-      if (Number.isNaN(date.getTime())) return "Datum nije dostupan";
-      return new Intl.DateTimeFormat("bs-BA", { day: "2-digit", month: "2-digit", timeZone: "UTC" }).format(date);
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ""));
+      if (!match) return "Datum nije dostupan";
+      return match[3] + "." + match[2] + "." + match[1] + ".";
+    };
+    const formatWeekRange = (start, end) => {
+      const first = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(start || ""));
+      const last = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(end || ""));
+      if (!first || !last) return "Sedmica";
+      if (first[1] === last[1] && first[2] === last[2]) return first[3] + "–" + last[3] + "." + first[2] + ".";
+      return first[3] + "." + first[2] + ".–" + last[3] + "." + last[2] + ".";
     };
     const appendSvg = (parent, name, attributes = {}, textContent = "") => {
       const node = document.createElementNS("http://www.w3.org/2000/svg", name);
@@ -151,7 +164,7 @@ if (form && legacyForm) {
         const x = left + plotWidth * fraction;
         appendSvg(svg, "line", { x1: x, y1: top - 4, x2: x, y2: height - 14, class: "race-chart-gridline" });
         appendSvg(svg, "text", { x, y: height - 1, "text-anchor": "middle", class: "race-chart-axis-label" },
-          (scaleMax * fraction).toLocaleString("bs-BA", { maximumFractionDigits: 1 }));
+          formatDecimal(scaleMax * fraction, 1));
       });
       entries.forEach((entry, index) => {
         const y = top + index * rowHeight;
@@ -162,7 +175,7 @@ if (form && legacyForm) {
           class: accent ? "race-chart-bar race-chart-bar--gold" : "race-chart-bar"
         });
         appendSvg(svg, "text", { x: Math.min(width - 4, left + barWidth + 9), y: y + 17, class: "race-chart-value" },
-          entry.value.toLocaleString("bs-BA", { maximumFractionDigits: 2 }));
+          formatDecimal(entry.value, 2));
       });
       section.append(svg);
       const unit = document.createElement("span");
@@ -230,7 +243,7 @@ if (form && legacyForm) {
       const goalLabel = document.createElement("strong");
       goalLabel.textContent = "NAPREDAK PREMA CILJU · 4 KM";
       const goalValue = document.createElement("span");
-      goalValue.textContent = totalKm.toLocaleString("bs-BA", { maximumFractionDigits: 2 }) + " / 4 km";
+      goalValue.textContent = formatDecimal(totalKm, 2) + " / 4 km";
       goalTop.append(goalLabel, goalValue);
       const track = document.createElement("div");
       track.className = "public-progress-card__goal-track";
@@ -245,7 +258,7 @@ if (form && legacyForm) {
       const goalNote = document.createElement("p");
       goalNote.textContent = totalKm >= targetKm
         ? "Minimalni cilj trke je ostvaren na osnovu odobrenih aktivnosti."
-        : "Do minimalnog cilja preostaje " + (targetKm - totalKm).toLocaleString("bs-BA", { maximumFractionDigits: 2 }) + " km.";
+        : "Do minimalnog cilja preostaje " + formatDecimal(targetKm - totalKm, 2) + " km.";
       goal.append(goalTop, track, goalNote);
 
       const metrics = document.createElement("div");
@@ -273,7 +286,7 @@ if (form && legacyForm) {
       addMetric("AKTIVNI DANI", String(activeDays), "Različiti datumi aktivnosti");
       addMetric("PROSJEČNI PACE", paceValue && paceValue > 0 ? formatPace(paceValue) : "—", "Samo trčanja s evidentiranim vremenom");
       addMetric("PROSJEČNA BRZINA", speedValue && speedValue > 0
-        ? speedValue.toLocaleString("bs-BA", { maximumFractionDigits: 2 }) + " km/h" : "—",
+        ? formatDecimal(speedValue, 2) + " km/h" : "—",
         "Iz ukupnog vremena i kilometraže trčanja");
       addMetric("NAJDUŽA AKTIVNOST", activities.length ? formatKm(longestActivity) : "—", "Najduža pojedinačna odobrena aktivnost");
 
@@ -289,7 +302,7 @@ if (form && legacyForm) {
       fitnessCopy.append(fitnessEyebrow, fitnessTitle, fitnessNote);
       const fitnessValue = document.createElement("strong");
       const vdot = numberValue(data.estimated_vo2max);
-      fitnessValue.textContent = vdot !== null && vdot >= 10 && vdot <= 90 ? vdot.toFixed(1) : "—";
+      fitnessValue.textContent = vdot !== null && vdot >= 10 && vdot <= 90 ? formatDecimal(vdot, 1) : "—";
       fitness.append(fitnessCopy, fitnessValue);
 
       const weekly = new Map();
@@ -309,7 +322,7 @@ if (form && legacyForm) {
         const startDate = new Date(week + "T12:00:00Z");
         const endDate = new Date(startDate);
         endDate.setUTCDate(endDate.getUTCDate() + 6);
-        const label = formatShortDate(week) + "–" + formatShortDate(endDate.toISOString().slice(0, 10));
+        const label = formatWeekRange(week, endDate.toISOString().slice(0, 10));
         return { label, value };
       });
       const typeEntries = [...typeTotals.entries()].sort((a, b) => b[1] - a[1]).map(([label, value]) => ({ label, value }));
