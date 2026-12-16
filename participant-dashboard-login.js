@@ -22,9 +22,12 @@ if (form && legacyForm) {
   let searchSequence = 0;
   let requestSequence = 0;
   let selectedParticipantCode = "";
+  let progressRefreshTimer = 0;
 
   const normalizeQuery = (value) => String(value || "").trim().replace(/\s+/g, " ");
   const clearSelection = () => {
+    if (progressRefreshTimer) window.clearInterval(progressRefreshTimer);
+    progressRefreshTimer = 0;
     selectedParticipantCode = "";
     selectedView.hidden = true;
     selectedView.textContent = "";
@@ -115,6 +118,10 @@ if (form && legacyForm) {
     search.value = String(person.display_name || ""); resetChallenge(); requestButton.hidden = false;
     say("Javni trkački napredak je učitan. E-mail prijava je odvojena opcija za privatni profil.");
     void loadPublicProgress(person);
+    if (progressRefreshTimer) window.clearInterval(progressRefreshTimer);
+    progressRefreshTimer = window.setInterval(() => {
+      if (!document.hidden && selectedParticipantCode === String(person.participant_code || "")) void loadPublicProgress(person);
+    }, 60000);
   };
 
   const fillDirectory = async (query, sequence) => {
