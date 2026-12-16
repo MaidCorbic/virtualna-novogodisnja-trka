@@ -65,4 +65,14 @@ assert.ok(widget.includes("clearPendingAttachment"), "Users must be able to remo
 assert.ok(widget.includes("openAttachmentPreview(item.attachment_url)"), "Sent chat images must open an in-chat lightbox preview");
 assert.ok(widget.includes('event.key === "Escape"'), "The attachment lightbox must close with Escape");
 assert.ok(messengerCss.includes(".race-messenger-lightbox"), "The attachment lightbox must have responsive visual styling");
+
+assert.ok(!widget.includes("Piši pristojno i ne dijeli lične podatke."), "The composer footer privacy reminder must be removed");
+assert.ok(!widget.includes("Povezano · poruke se osvježavaju automatski."), "The connected auto-refresh status must not be shown");
+assert.ok(widget.includes('status.hidden = !message'), "Empty status messages must be hidden");
+assert.ok(widget.includes('playUiSound("typing")'), "Typing should play a keyboard-style sound");
+assert.ok(widget.includes('playUiSound("send")'), "Successful message sends should play a sound");
+assert.ok(widget.includes('playUiSound("activity")'), "Incoming activity sounds must have their own setting");
+assert.ok(widget.includes('preferences.muted') && widget.includes('preferences.sound') && widget.includes('preferences.activity'), "All sound controls must gate their corresponding audio");
+assert.ok(messengerCss.includes(".race-messenger-logout{") && messengerCss.includes("min-height:48px"), "Logout must have larger desktop and mobile touch targets");
+assert.ok(messengerCss.includes(".race-messenger-setting{min-height:42px"), "Settings controls must have larger mobile touch targets");
 console.log("Race chat community feature contract checks passed.");

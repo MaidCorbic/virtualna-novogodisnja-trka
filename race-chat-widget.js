@@ -65,7 +65,10 @@ function mount() {
   const activityToggle = make("button", "race-messenger-setting", "● Aktivnost: ON");
   const soundToggle = make("button", "race-messenger-setting", "♫ Zvuk: ON");
   const muteToggle = make("button", "race-messenger-setting", "Zzz Utišano: OFF");
-  [activityToggle, soundToggle, muteToggle].forEach(button => { button.type = "button"; });
+  activityToggle.title = "Uključi ili isključi zvuk za nove dolazne poruke";
+  soundToggle.title = "Uključi ili isključi zvuk tipkanja i slanja poruka";
+  muteToggle.title = "Privremeno utišaj sve zvukove chata";
+  [activityToggle, soundToggle, muteToggle].forEach(button => { button.type = "button"; button.setAttribute("aria-live", "polite"); });
   settings.append(activityToggle, soundToggle, muteToggle, clearButton);
   top.append(avatar, heading, close);
   const pinned = make("aside", "race-messenger-pinned");
@@ -128,8 +131,7 @@ function mount() {
   const send = make("button", "race-messenger-send", "➤"); send.type = "submit"; send.setAttribute("aria-label", "Pošalji poruku");
   compose.append(attachButton, input, send, attachmentInput);
   const footer = make("div", "race-messenger-footer");
-  footer.append(make("span", "", "Piši pristojno i ne dijeli lične podatke."));
-  const logout = make("button", "race-messenger-logout", "Odjava"); logout.type = "button";
+  const logout = make("button", "race-messenger-logout", "Odjava"); logout.type = "button"; logout.setAttribute("aria-label", "Odjava iz chata");
   footer.append(logout);
   const typingIndicator = make("p","race-messenger-typing",""); typingIndicator.hidden=true;
   chat.append(feed, status, typingIndicator, profileBar, announceLabel, replyBar, attachmentPreview, compose, footer);
@@ -170,29 +172,46 @@ function mount() {
     soundToggle.setAttribute("aria-pressed", String(preferences.sound));
     muteToggle.setAttribute("aria-pressed", String(preferences.muted));
   };
-  const playMessageSound = () => {
-    if (!preferences.activity || !preferences.sound || preferences.muted) return;
+  let chatAudioContext = null;
+  const getChatAudioContext = () => {
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx(), oscillator = ctx.createOscillator(), gain = ctx.createGain();
-      oscillator.type = "sine";
-      oscillator.frequency.setValueAtTime(740, ctx.currentTime);
-      oscillator.frequency.exponentialRampToValueAtTime(520, ctx.currentTime + .12);
-      gain.gain.setValueAtTime(.0001, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(.09, ctx.currentTime + .015);
-      gain.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + .18);
-      oscillator.connect(gain); gain.connect(ctx.destination);
-      oscillator.start(); oscillator.stop(ctx.currentTime + .19);
-      oscillator.onended = () => ctx.close();
+      if (!AudioCtx) return null;
+      if (!chatAudioContext) chatAudioContext = new AudioCtx();
+      if (chatAudioContext.state === "suspended") chatAudioContext.resume().catch(() => {});
+      return chatAudioContext;
+    } catch { return null; }
+  };
+  const playUiSound = (kind) => {
+    if (preferences.muted) return;
+    if (kind === "activity" && !preferences.activity) return;
+    if ((kind === "typing" || kind === "send") && !preferences.sound) return;
+    const ctx = getChatAudioContext();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const notes = kind === "typing" ? [{ f: 1180, at: 0, d: .035, v: .022 }] :
+        kind === "send" ? [{ f: 660, at: 0, d: .075, v: .045 }, { f: 880, at: .065, d: .11, v: .04 }] :
+        [{ f: 740, at: 0, d: .16, v: .045 }, { f: 560, at: .12, d: .16, v: .035 }];
+      for (const note of notes) {
+        const oscillator = ctx.createOscillator(), gain = ctx.createGain();
+        oscillator.type = kind === "typing" ? "triangle" : "sine";
+        oscillator.frequency.setValueAtTime(note.f, now + note.at);
+        if (kind === "activity") oscillator.frequency.exponentialRampToValueAtTime(510, now + note.at + note.d);
+        gain.gain.setValueAtTime(.0001, now + note.at);
+        gain.gain.exponentialRampToValueAtTime(note.v, now + note.at + .008);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + note.at + note.d);
+        oscillator.connect(gain); gain.connect(ctx.destination);
+        oscillator.start(now + note.at); oscillator.stop(now + note.at + note.d + .01);
+      }
     } catch {}
   };
   updatePreferenceButtons();
-  activityToggle.addEventListener("click", () => { preferences.activity = !preferences.activity; savePreferences(); updatePreferenceButtons(); });
-  soundToggle.addEventListener("click", () => { preferences.sound = !preferences.sound; savePreferences(); updatePreferenceButtons(); });
-  muteToggle.addEventListener("click", () => { preferences.muted = !preferences.muted; savePreferences(); updatePreferenceButtons(); });
+  activityToggle.addEventListener("click", () => { preferences.activity = !preferences.activity; savePreferences(); updatePreferenceButtons(); if (preferences.activity) playUiSound("activity"); });
+  soundToggle.addEventListener("click", () => { preferences.sound = !preferences.sound; savePreferences(); updatePreferenceButtons(); if (preferences.sound) playUiSound("send"); });
+  muteToggle.addEventListener("click", () => { preferences.muted = !preferences.muted; savePreferences(); updatePreferenceButtons(); if (!preferences.muted) playUiSound("send"); });
 
-  const setStatus = (message, error = false) => { status.textContent = message; status.dataset.error = String(error); };
+  const setStatus = (message, error = false) => { status.textContent = message; status.dataset.error = String(error); status.hidden = !message; };
   const setOpen = (open) => {
     panel.hidden = !open;
     launcher.setAttribute("aria-expanded", String(open));
@@ -300,7 +319,7 @@ function mount() {
         if (!active) return;
         const messages = Array.isArray(result.messages) ? result.messages : [];
         const hasNewIncoming = !firstMessageLoad && messages.some(m => !previousMessageIds.has(m.id) && !m.is_mine);
-        if (hasNewIncoming && !document.hidden) playMessageSound();
+        if (hasNewIncoming && !document.hidden) playUiSound("activity");
         previousMessageIds = new Set(messages.map(m => m.id));
         firstMessageLoad = false;
         render(messages);
@@ -310,7 +329,7 @@ function mount() {
         const unread = Number(result.unread_count || 0);
         unreadBadge.hidden = unread < 1;
         unreadBadge.textContent = unread > 99 ? "99+" : String(unread);
-        setStatus("Povezano · poruke se osvježavaju automatski.");
+        setStatus("");
       } catch(e) {
         setStatus(e.message || "Veza je privremeno prekinuta.", true);
       } finally {
@@ -431,6 +450,12 @@ function mount() {
     finally{attachButton.disabled=false;}
   });
   let typingLastSent=0;
+  let lastTypingSoundAt=0;
+  input.addEventListener("beforeinput", event => {
+    if (!active || !event.inputType?.startsWith("insert") || event.inputType === "insertFromPaste") return;
+    const now = Date.now();
+    if (now - lastTypingSoundAt > 38) { lastTypingSoundAt = now; playUiSound("typing"); }
+  });
   input.addEventListener("input",()=>{
     if(!active)return;
     const now=Date.now();
@@ -447,6 +472,7 @@ function mount() {
     busy = true; send.disabled = true; input.disabled = true; setStatus("Šaljemo poruku…");
     try {
       await invoke({ action:"send", session_token:sessionToken, message, reply_to:currentReply?.id||null, attachment_url:pendingAttachment?.url||null, attachment_type:pendingAttachment?.type||null, is_announcement:canAnnounce&&announceToggle.checked });
+      playUiSound("send");
       input.value = ""; currentReply=null; replyBar.hidden=true; clearPendingAttachment(); announceToggle.checked=false; await invoke({action:"typing",session_token:sessionToken,typing:false}); await load(); setStatus("Poruka je poslana.");
     } catch(e) { setStatus(e.message || "Poruku nije moguće poslati.", true); }
     finally { busy = false; send.disabled = false; input.disabled = false; input.focus(); }
