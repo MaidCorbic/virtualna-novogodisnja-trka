@@ -124,6 +124,14 @@ Deno.serve(async (req) => {
     const type = String(form.get("activity_type") || "");
     const distance = Number(form.get("distance_km"));
     const date = String(form.get("activity_date") || "");
+    const durationRaw = String(form.get("duration") || "").trim();
+    let durationSeconds: number | null = null;
+    if (durationRaw) {
+      const durationMatch = durationRaw.match(/^(?:(\d{1,3}):)?([0-5]?\d):([0-5]\d)$/);
+      if (!durationMatch) return json(400, { error: "Trajanje unesi u formatu MM:SS ili HH:MM:SS." });
+      durationSeconds = (Number(durationMatch[1] || 0) * 3600) + (Number(durationMatch[2]) * 60) + Number(durationMatch[3]);
+      if (durationSeconds < 1 || durationSeconds > 864000) return json(400, { error: "Trajanje mora biti između 1 sekunde i 240 sati." });
+    }
     const note = String(form.get("participant_note") || "").trim();
     const submissionMethod = String(form.get("submission_method") || "evidence");
     const proof = form.get("proof");
@@ -450,6 +458,7 @@ Deno.serve(async (req) => {
       activity_type: type,
       distance_km: distance,
       activity_date: date,
+      duration_seconds: durationSeconds,
       proof_object_path: objectPath,
       submission_method: submissionMethod,
       photo_object_path: photoObjectPath,
