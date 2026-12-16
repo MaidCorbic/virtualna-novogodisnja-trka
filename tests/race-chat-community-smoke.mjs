@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [widget, status, community, edge, migration, directReactionsMigration, serviceRoleMigration, guestMigration, html, css, messengerCss, worker] = await Promise.all([
+const [widget, status, community, edge, migration, directReactionsMigration, serviceRoleMigration, guestMigration, guestFeaturesMigration, retention, html, css, messengerCss, worker] = await Promise.all([
   readFile(new URL("../race-chat-widget.js", import.meta.url), "utf8"),
   readFile(new URL("../participant-status.js", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-community.js", import.meta.url), "utf8"),
@@ -10,6 +10,8 @@ const [widget, status, community, edge, migration, directReactionsMigration, ser
   readFile(new URL("../supabase/migrations/20261216115000_race_chat_direct_reactions.sql", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261216122105_restore_race_chat_service_role_grants.sql", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261216140000_race_chat_anonymous_guests.sql", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/migrations/20261216160000_race_chat_guest_features.sql", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/functions/cleanup-retention/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-community.css", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-messenger.css", import.meta.url), "utf8"),
@@ -83,6 +85,19 @@ assert.ok(widget.includes('pendingMetaLabel.textContent = "Pripremamo fotografij
 assert.ok(widget.includes("if (!bitmap)"), "Image processing must fall back when createImageBitmap is unavailable");
 assert.ok(widget.includes("v: .065"), "Typing key sounds must be clearly audible without being excessively loud");
 assert.ok(widget.includes("playTypingKeySound"), "Typing sounds must support keyboard and beforeinput events");
+assert.ok(!widget.includes('if (!active || guestMode || event.ctrlKey'), "Guest users must also get local typing-key sounds");
+assert.ok(!widget.includes('if (item.reactions?.length && !guestMode)'), "Guest users must see shared-room reactions");
+assert.ok(widget.includes('if (item.reactions?.length)'), "Shared-room reactions must render for both access modes");
+assert.ok(widget.includes('attachButton.hidden = false'), "Guest users must have access to shared-room image attachments");
+assert.ok(edge.includes('guestAttachmentPrefix'), "Guest photo attachments must be scoped to the active guest session");
+assert.ok(edge.includes('guest_session_id: guestSessionId'), "Guest reactions must be stored against the guest session identity");
+assert.ok(edge.includes('guestSessionId === reaction.guest_session_id'), "Guest reaction state must be returned to its originating guest");
+assert.ok(guestFeaturesMigration.includes('race_chat_reactions_guest_unique'), "Guest reactions must have a unique per-message index");
+assert.ok(guestFeaturesMigration.includes('guest_session_id'), "Guest reactions must remain isolated from participant identities");
+assert.ok(retention.includes('admin.from("race_chat_guest_sessions").delete()'), "Expired guest sessions must follow the chat retention policy");
+assert.ok(retention.includes('admin.storage.from("race-chat-attachments").remove(attachmentPaths)'), "Shared-chat image attachments must be deleted with expired chat messages");
+
+
 
 assert.ok(!widget.includes("Tvoja e-mail adresa"), "The chat widget must not ask for an email address");
 assert.ok(widget.includes("vnt27-participant-session"), "The chat widget must reuse an existing participant tab session");
