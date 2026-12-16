@@ -412,3 +412,338 @@ html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form .parti
   #provjera-statusa .public-progress-card__spinner{animation:none}
   #provjera-statusa .public-progress-card__goal-track span{transition:none}
 }
+
+
+/* Premium race performance dashboard — interaction, depth and responsive rhythm. */
+#provjera-statusa .public-progress-card{
+  --race-ink:#122f45;
+  --race-muted:#60798a;
+  --race-line:#dce7ed;
+  --race-teal:#167c78;
+  --race-gold:#c49a50;
+  background:
+    radial-gradient(ellipse at 94% 0%,rgba(206,174,111,.13),transparent 30%),
+    linear-gradient(155deg,#ffffff 0%,#f8fbfd 62%,#f1f7f8 100%)!important;
+  border:1px solid #d4e2e9!important;
+  border-radius:26px!important;
+  box-shadow:0 24px 64px rgba(14,44,65,.13),0 3px 10px rgba(14,44,65,.04)!important;
+}
+#provjera-statusa .public-progress-card__heading{
+  align-items:center!important;
+  padding:4px 0 20px!important;
+  border-bottom:1px solid var(--race-line)!important;
+}
+#provjera-statusa .public-progress-card__eyebrow{
+  display:inline-flex!important;align-items:center;gap:8px;
+  margin-bottom:10px!important;color:#9a7338!important;font-size:10px!important;
+  letter-spacing:.17em!important;font-weight:900!important;
+}
+#provjera-statusa .public-progress-card__eyebrow::before{
+  content:"";width:19px;height:2px;border-radius:3px;background:linear-gradient(90deg,#c49a50,#e7d2a9);
+}
+#provjera-statusa .public-progress-card__heading h3{
+  font-size:clamp(24px,3vw,34px)!important;letter-spacing:-.055em!important;
+  font-weight:850!important;color:#102f46!important;
+}
+#provjera-statusa .public-progress-card__meta{
+  color:#6b8190!important;font-size:12px!important;font-weight:700!important;letter-spacing:.04em;
+}
+#provjera-statusa .public-progress-card__status{
+  padding:9px 13px!important;border-color:#d8e6e7!important;
+  background:#eff7f5!important;color:#2f706e!important;font-size:9px!important;
+  letter-spacing:.12em!important;white-space:nowrap;
+}
+#provjera-statusa .public-progress-card__status.is-complete{
+  border-color:#b6deca!important;background:#eaf7ef!important;color:#216b47!important;
+}
+#provjera-statusa .public-progress-card__goal{
+  position:relative!important;overflow:hidden!important;
+  margin:20px 0 18px!important;padding:20px 21px!important;
+  border:1px solid #e8ddc8!important;border-radius:19px!important;
+  background:linear-gradient(115deg,#fffaf0 0%,#fff 52%,#f1f8f7 100%)!important;
+  box-shadow:0 9px 28px rgba(69,76,64,.055)!important;
+}
+#provjera-statusa .public-progress-card__goal::after{
+  content:"";position:absolute;right:-32px;top:-60px;width:160px;height:160px;
+  border:1px solid rgba(190,151,84,.15);border-radius:50%;
+  box-shadow:0 0 0 18px rgba(190,151,84,.035),0 0 0 38px rgba(190,151,84,.025);
+  pointer-events:none;
+}
+#provjera-statusa .public-progress-card__goal-top{
+  position:relative;z-index:1;margin-bottom:14px!important;
+  font-size:12px!important;color:#365264!important;
+}
+#provjera-statusa .public-progress-card__goal-top strong{
+  font-size:10px;letter-spacing:.12em;color:#8b7045;
+}
+#provjera-statusa .public-progress-card__goal-top span{
+  font-size:17px;color:#173f58!important;letter-spacing:-.03em;
+}
+#provjera-statusa .public-progress-card__goal-track{
+  position:relative;z-index:1;height:12px!important;
+  border:1px solid rgba(23,77,91,.08);background:#e5ecec!important;
+}
+#provjera-statusa .public-progress-card__goal-track span{
+  position:relative;overflow:hidden;
+  background:linear-gradient(90deg,#1e827e 0%,#4da99a 58%,#d6b36c 100%)!important;
+  box-shadow:0 2px 10px rgba(32,126,119,.18);
+}
+#provjera-statusa .public-progress-card__goal-track span::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.42) 48%,transparent 72%);
+  transform:translateX(-100%);animation:race-goal-shimmer 2.7s ease-in-out infinite;
+}
+@keyframes race-goal-shimmer{to{transform:translateX(100%)}}
+#provjera-statusa .public-progress-card__goal p{
+  position:relative;z-index:1;margin-top:11px!important;color:#6a7d86!important;font-size:12px!important;
+}
+#provjera-statusa .public-progress-card__metrics{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:12px!important;margin:0 0 24px!important;
+}
+#provjera-statusa .public-progress-card__metric{
+  position:relative;overflow:hidden;min-height:112px!important;
+  padding:17px 17px 15px!important;border:1px solid #e0e9ee!important;
+  border-radius:17px!important;background:linear-gradient(155deg,#fff,#f9fbfc)!important;
+  box-shadow:0 5px 16px rgba(22,54,75,.035)!important;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+}
+#provjera-statusa .public-progress-card__metric::after{
+  content:"";position:absolute;left:17px;top:0;width:28px;height:2px;
+  border-radius:0 0 4px 4px;background:linear-gradient(90deg,#1d8b84,#d2ad69);
+}
+#provjera-statusa .public-progress-card__metric:hover{
+  transform:translateY(-3px);border-color:#c5d9de!important;
+  box-shadow:0 12px 24px rgba(22,54,75,.08)!important;
+}
+#provjera-statusa .public-progress-card__metric span{
+  color:#708493!important;font-size:9px!important;letter-spacing:.1em!important;font-weight:850!important;
+}
+#provjera-statusa .public-progress-card__metric strong{
+  color:#133b55!important;font-size:clamp(22px,2.3vw,30px)!important;
+  letter-spacing:-.055em!important;font-weight:850!important;font-variant-numeric:tabular-nums;
+}
+#provjera-statusa .public-progress-card__metric small{
+  color:#8797a1!important;font-size:10px!important;line-height:1.45!important;
+}
+#provjera-statusa .public-progress-card__metric.is-distance{
+  border-color:#c4dcdd!important;background:linear-gradient(145deg,#eef8f7,#fff)!important;
+}
+#provjera-statusa .public-progress-card__fitness{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:20px!important;margin:0 0 24px!important;padding:20px 22px!important;
+  border:1px solid #d5e6e7!important;border-radius:19px!important;
+  background:radial-gradient(circle at 100% 0,rgba(53,147,139,.13),transparent 42%),linear-gradient(120deg,#eff8f7,#f9fcfc)!important;
+}
+#provjera-statusa .public-progress-card__fitness [class=""]{min-width:0}
+#provjera-statusa .public-progress-card__fitness span{
+  display:block;color:#4f8580!important;font-size:9px!important;font-weight:900!important;letter-spacing:.15em!important;
+}
+#provjera-statusa .public-progress-card__fitness h4{
+  margin:6px 0 6px!important;color:#153f52!important;font-size:17px!important;
+}
+#provjera-statusa .public-progress-card__fitness p{
+  max-width:650px;margin:0!important;color:#69818b!important;font-size:11px!important;line-height:1.6!important;
+}
+#provjera-statusa .public-progress-card__fitness>strong{
+  display:grid;place-items:center;flex:0 0 82px;width:82px;height:82px;
+  border:1px solid rgba(196,154,80,.38);border-radius:50%;
+  background:radial-gradient(circle,#fff 42%,#f9f3e6 100%);
+  color:#173e54!important;font-size:27px!important;font-weight:900!important;
+  box-shadow:0 5px 20px rgba(34,84,87,.07),inset 0 0 0 5px rgba(255,255,255,.72);
+  font-variant-numeric:tabular-nums;
+}
+#provjera-statusa .public-progress-card__chart-toolbar{
+  display:flex;align-items:end;justify-content:space-between;gap:16px;
+  margin:6px 0 2px;padding:0 2px;
+}
+#provjera-statusa .public-progress-card__chart-toolbar-copy{display:grid;gap:5px}
+#provjera-statusa .public-progress-card__chart-toolbar-copy span{
+  color:#a27e45;font-size:9px;font-weight:900;letter-spacing:.16em;
+}
+#provjera-statusa .public-progress-card__chart-toolbar-copy strong{
+  color:#143a52;font-size:23px;font-weight:850;letter-spacing:-.045em;
+}
+#provjera-statusa .public-progress-card__chart-range{
+  padding:7px 10px;border:1px solid #e1e9ed;border-radius:999px;
+  background:#fff;color:#758793;font-size:10px;font-weight:750;white-space:nowrap;
+}
+#provjera-statusa .public-progress-card__charts{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:14px!important;margin-top:12px!important;
+}
+#provjera-statusa .public-progress-card__chart-panel{
+  min-width:0!important;padding:18px 17px 15px!important;
+  border:1px solid #e0e9ee!important;border-radius:18px!important;
+  background:linear-gradient(155deg,#fff,#f9fbfc)!important;
+  box-shadow:0 6px 20px rgba(22,54,75,.035)!important;
+  transition:border-color .2s ease,box-shadow .2s ease!important;
+}
+#provjera-statusa .public-progress-card__chart-panel:first-of-type{
+  grid-column:1/-1;
+}
+#provjera-statusa .public-progress-card__chart-panel:hover{
+  border-color:#c8dade!important;box-shadow:0 12px 28px rgba(22,54,75,.065)!important;
+}
+#provjera-statusa .public-progress-card__chart-heading h4{
+  margin:0 0 5px!important;color:#153c54!important;font-size:15px!important;font-weight:850!important;
+}
+#provjera-statusa .public-progress-card__chart-heading p{
+  max-width:580px;margin:0!important;color:#82929c!important;font-size:10px!important;line-height:1.5!important;
+}
+#provjera-statusa .public-progress-card__chart-svg{
+  display:block;width:100%;height:auto;overflow:visible;margin:8px 0 0;
+}
+#provjera-statusa .race-chart-gridline{stroke:#e7edf0!important;stroke-width:1!important;stroke-dasharray:3 5}
+#provjera-statusa .race-chart-axis-label{fill:#8a9aa4!important;font-size:10px!important;font-family:Inter,system-ui,sans-serif}
+#provjera-statusa .race-chart-category{fill:#738893!important;font-size:10px!important;font-family:Inter,system-ui,sans-serif}
+#provjera-statusa .race-chart-value{fill:#1c6668!important;font-size:10px!important;font-weight:850!important;font-family:Inter,system-ui,sans-serif}
+#provjera-statusa .race-chart-column{
+  fill:url(#raceColumnGradient);fill:#278d88!important;opacity:.88;
+  transform-box:fill-box;transform-origin:center bottom;animation:race-chart-bar-in .7s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes race-chart-bar-in{from{transform:scaleY(.08);opacity:.15}to{transform:scaleY(1);opacity:.88}}
+#provjera-statusa .race-chart-bar-hit{
+  fill:transparent;stroke:transparent;cursor:pointer;outline:none;
+}
+#provjera-statusa .race-chart-bar-hit:focus-visible{
+  stroke:#c69b54;stroke-width:2;stroke-dasharray:4 3;
+}
+#provjera-statusa .race-chart-bar-hit.is-selected{
+  fill:rgba(40,139,132,.08);stroke:rgba(35,128,123,.35);stroke-width:1.5;
+}
+#provjera-statusa .race-chart-line{
+  fill:none!important;stroke:#1d8580!important;stroke-width:3.2!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+  stroke-dasharray:700;stroke-dashoffset:700;animation:race-chart-line-in 1.15s ease forwards;
+}
+@keyframes race-chart-line-in{to{stroke-dashoffset:0}}
+#provjera-statusa .race-chart-point{
+  fill:#fff!important;stroke:#1c8580!important;stroke-width:2.8!important;
+  transition:r .16s ease,fill .16s ease!important;
+}
+#provjera-statusa .race-chart-point-hit{fill:transparent;stroke:transparent;cursor:pointer;outline:none}
+#provjera-statusa .race-chart-point-hit:focus-visible{stroke:#c49a50;stroke-width:2;stroke-dasharray:3 2}
+#provjera-statusa .race-chart-point-hit.is-selected+.race-chart-point{r:7;fill:#f4dca9!important}
+#provjera-statusa .race-chart-donut-segment{
+  transition:stroke-dasharray .7s ease,stroke-dashoffset .7s ease,opacity .2s ease;
+  animation:race-donut-in .9s ease both;
+}
+@keyframes race-donut-in{from{opacity:.15}to{opacity:1}}
+#provjera-statusa .race-chart-donut-total{fill:#173d54!important;font-size:21px!important;font-weight:900!important;font-family:Inter,system-ui,sans-serif}
+#provjera-statusa .race-chart-donut-label{fill:#8a9aa4!important;font-size:8px!important;font-weight:850!important;letter-spacing:.12em;font-family:Inter,system-ui,sans-serif}
+#provjera-statusa .public-progress-card__chart-detail{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  min-height:39px;margin:5px 0 0;padding:9px 11px;border:1px solid #e3ebee;
+  border-radius:10px;background:#f7fafb;
+}
+#provjera-statusa .public-progress-card__chart-detail strong{
+  color:#214d60;font-size:11px;font-weight:850;font-variant-numeric:tabular-nums;
+}
+#provjera-statusa .public-progress-card__chart-detail span{
+  color:#738792;font-size:10px;text-align:right;
+}
+#provjera-statusa .public-progress-card__chart-unit{
+  display:block;margin-top:8px;color:#8b9aa3!important;font-size:9px!important;line-height:1.4;
+}
+#provjera-statusa .public-progress-card__chart-legend{
+  display:grid;gap:8px;margin:5px 4px 0;
+}
+#provjera-statusa .public-progress-card__chart-legend-row{
+  display:grid;grid-template-columns:9px minmax(0,1fr) auto;align-items:center;gap:8px;
+}
+#provjera-statusa .public-progress-card__chart-legend-swatch{width:8px;height:8px;border-radius:50%}
+#provjera-statusa .public-progress-card__chart-legend-row strong{
+  color:#405d6d;font-size:10px;font-weight:750;
+}
+#provjera-statusa .public-progress-card__chart-legend-row>span:last-child{
+  color:#7d8e98;font-size:10px;font-variant-numeric:tabular-nums;
+}
+#provjera-statusa .public-progress-card__training-log{
+  margin:17px 0 8px;padding:18px;border:1px solid #e0e9ee;border-radius:18px;
+  background:linear-gradient(150deg,#fff,#f8fbfc);
+}
+#provjera-statusa .public-progress-card__training-log .public-progress-card__history-heading{margin:0 0 14px}
+#provjera-statusa .public-progress-card__training-log h4{margin:0!important;color:#153c54!important;font-size:15px!important}
+#provjera-statusa .public-progress-card__training-days{
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;
+}
+#provjera-statusa .public-progress-card__training-day-name{
+  color:#8899a2;font-size:9px;font-weight:850;text-align:center;padding:0 0 5px;
+}
+#provjera-statusa .public-progress-card__training-day{
+  display:grid;place-items:center;min-height:37px;border:1px solid #e8eef0;
+  border-radius:9px;background:#f9fbfc;color:#72858f;font-size:10px;font-weight:700;
+}
+#provjera-statusa .public-progress-card__training-day.has-activity{
+  border-color:#b9dcd4;background:linear-gradient(145deg,#e4f4ef,#cce9e0);
+  color:#176b61;font-weight:900;box-shadow:inset 0 -2px 0 rgba(20,120,106,.08);
+}
+#provjera-statusa .public-progress-card__training-day.is-outside{
+  opacity:.35;background:#f4f6f7;
+}
+#provjera-statusa .public-progress-card__history-section{margin-top:19px}
+#provjera-statusa .public-progress-card__history-heading h4{
+  color:#163e56!important;font-size:16px!important;font-weight:850!important;
+}
+#provjera-statusa .public-progress-card__history-heading span{color:#84949e!important}
+#provjera-statusa .public-progress-card__history{gap:7px!important}
+#provjera-statusa .public-progress-card__history article{
+  padding:13px 15px!important;border:1px solid #e5ecef!important;border-radius:13px!important;
+  background:rgba(255,255,255,.88)!important;transition:transform .16s ease,border-color .16s ease;
+}
+#provjera-statusa .public-progress-card__history article:hover{
+  transform:translateX(3px);border-color:#cbdde1!important;
+}
+#provjera-statusa .public-progress-card__activity-detail strong{color:#244a5d!important;font-size:12px!important}
+#provjera-statusa .public-progress-card__activity-detail span{color:#8797a0!important;font-size:10px!important}
+#provjera-statusa .public-progress-card__activity-result strong{color:#1b7772!important;font-size:14px!important}
+#provjera-statusa .public-progress-card__privacy{
+  margin-top:20px!important;padding-top:15px!important;border-top:1px solid #e4ecef!important;
+  color:#84949d!important;font-size:10px!important;line-height:1.6!important;
+}
+@media(max-width:760px){
+  #provjera-statusa .public-progress-card{padding:17px!important;border-radius:20px!important}
+  #provjera-statusa .public-progress-card__heading{align-items:flex-start!important;gap:10px!important}
+  #provjera-statusa .public-progress-card__heading h3{font-size:24px!important}
+  #provjera-statusa .public-progress-card__status{max-width:108px;white-space:normal;text-align:center;line-height:1.35}
+  #provjera-statusa .public-progress-card__goal{padding:16px!important}
+  #provjera-statusa .public-progress-card__goal-top{align-items:flex-start!important;flex-direction:column!important;gap:6px!important}
+  #provjera-statusa .public-progress-card__goal-top span{font-size:18px!important}
+  #provjera-statusa .public-progress-card__metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  #provjera-statusa .public-progress-card__metric{min-height:98px!important;padding:14px 13px!important;border-radius:14px!important}
+  #provjera-statusa .public-progress-card__metric strong{font-size:23px!important}
+  #provjera-statusa .public-progress-card__fitness{align-items:center!important;padding:16px!important;gap:10px!important}
+  #provjera-statusa .public-progress-card__fitness>strong{flex-basis:66px;width:66px;height:66px;font-size:22px!important}
+  #provjera-statusa .public-progress-card__fitness p{font-size:10px!important}
+  #provjera-statusa .public-progress-card__charts{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+  #provjera-statusa .public-progress-card__chart-panel,
+  #provjera-statusa .public-progress-card__chart-panel:first-of-type{grid-column:auto!important;padding:15px 12px 13px!important}
+  #provjera-statusa .public-progress-card__chart-toolbar-copy strong{font-size:20px!important}
+  #provjera-statusa .public-progress-card__chart-toolbar{align-items:center!important}
+  #provjera-statusa .public-progress-card__chart-range{font-size:9px!important}
+  #provjera-statusa .public-progress-card__chart-detail{align-items:flex-start!important;flex-direction:column!important;gap:4px!important}
+  #provjera-statusa .public-progress-card__chart-detail span{text-align:left!important}
+  #provjera-statusa .public-progress-card__training-log{padding:14px!important}
+  #provjera-statusa .public-progress-card__training-days{gap:5px!important}
+  #provjera-statusa .public-progress-card__training-day{min-height:34px;border-radius:8px}
+  #provjera-statusa .public-progress-card__history article{align-items:center!important;flex-direction:row!important}
+}
+@media(max-width:390px){
+  #provjera-statusa .public-progress-card{padding:13px!important}
+  #provjera-statusa .public-progress-card__heading h3{font-size:21px!important}
+  #provjera-statusa .public-progress-card__metrics{gap:7px!important}
+  #provjera-statusa .public-progress-card__metric{padding:12px 10px!important}
+  #provjera-statusa .public-progress-card__metric span{font-size:8px!important}
+  #provjera-statusa .public-progress-card__metric strong{font-size:20px!important}
+  #provjera-statusa .public-progress-card__fitness>strong{flex-basis:58px;width:58px;height:58px;font-size:19px!important}
+  #provjera-statusa .public-progress-card__training-day{min-height:31px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  #provjera-statusa .public-progress-card *,
+  #provjera-statusa .public-progress-card *::before,
+  #provjera-statusa .public-progress-card *::after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    scroll-behavior:auto!important;transition-duration:.01ms!important;
+  }
+}
