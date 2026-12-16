@@ -758,6 +758,10 @@ html[data-theme="light"] #poredak .public-club-ranking-list > li {
   text-decoration-thickness:1.5px!important;
   text-decoration-line:line-through!important;
 }
+/* Hide the separate NEW marker for participants who have already finished. */
+#poredak .leaderboard-table tbody tr.leaderboard-participant-finisher .leaderboard-new-badge {
+  display:none!important;
+}
 #poredak .leaderboard-table tbody tr.leaderboard-participant-new:not(.leaderboard-participant-finisher) .leaderboard-new-badge {
   color:#176343!important;
   -webkit-text-fill-color:#176343!important;
