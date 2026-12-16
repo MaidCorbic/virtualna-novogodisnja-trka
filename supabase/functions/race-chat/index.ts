@@ -104,7 +104,7 @@ Deno.serve(async (req: Request) => {
         return { error: json(403, { error: "Za chat je potreban odobren status prijave." }) };
       }
       const { data: participant, error: participantError } = await db.from("participants")
-        .select("id,participant_code,bib_number,registration_status")
+        .select("id,participant_code,bib_number,chat_avatar_url,registration_status")
         .eq("participant_code", String(record.participant_code))
         .eq("registration_status", "approved")
         .maybeSingle();
@@ -524,23 +524,30 @@ Deno.serve(async (req: Request) => {
     }
 
     if (action === "session") {
-      const result = await authenticatedParticipant();
+      const hasParticipantCredentials = Boolean(body?.participant_code || body?.access_token);
+      const result = hasParticipantCredentials ? await participantSession() : await authenticatedParticipant();
       if (result.error) return result.error;
-      const sessionToken = randomHex(32);
-      const tokenHash = await keyedHash(serviceKey, "race-chat-session:" + sessionToken);
-      await db.from("race_chat_sessions").delete().lt("expires_at", new Date(Date.now() - 86400000).toISOString());
-      const { error: sessionError } = await db.from("race_chat_sessions").insert({
-        token_hash: tokenHash, participant_id: result.participant.id,
-        expires_at: new Date(Date.now() + 4 * 60 * 60 * 1000).toISOString()
-      });
-      if (sessionError) {
-        console.error("Race chat email session creation failed:", sessionError.message);
-        return json(503, { error: "Chat sesiju trenutno nije moguće otvoriti." });
+      const sessionToken = result.sessionToken || randomHex(32);
+      if (!result.sessionToken) {
+        const tokenHash = await keyedHash(serviceKey, "race-chat-session:" + sessionToken);
+        await db.from("race_chat_sessions").delete().lt("expires_at", new Date(Date.now() - 86400000).toISOString());
+        const { error: sessionError } = await db.from("race_chat_sessions").insert({
+          token_hash: tokenHash, participant_id: result.participant.id,
+          expires_at: new Date(Date.now() + 4 * 60 * 60 * 1000).toISOString()
+        });
+        if (sessionError) {
+          console.error("Race chat session creation failed:", sessionError.message);
+          return json(503, { error: "Chat sesiju trenutno nije moguće otvoriti." });
+        }
       }
+      let canClear = false;
       const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\\s+/i, "").trim();
-      const scoped = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false }, global: { headers: { Authorization: "Bearer " + jwt } } });
-      const { data: canClear } = await scoped.rpc("has_event_admin_permission", { p_permission: "support.manage" });
-      return json(200, { success: true, session_token: sessionToken, sender_label: result.senderLabel, avatar_url: result.participant.chat_avatar_url || null, can_clear: canClear === true, expires_in: 14400 });
+      if (!hasParticipantCredentials && jwt) {
+        const scoped = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false }, global: { headers: { Authorization: "Bearer " + jwt } } });
+        const permission = await scoped.rpc("has_event_admin_permission", { p_permission: "support.manage" });
+        canClear = permission.data === true;
+      }
+      return json(200, { success: true, session_token: sessionToken, sender_label: result.senderLabel, avatar_url: result.participant.chat_avatar_url || null, can_clear: canClear, expires_in: 14400 });
     }
 
     if (action === "revoke") {
