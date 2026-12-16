@@ -156,7 +156,7 @@ try {
     assert.ok(await card.locator(".race-chart-point-hit").count() > 0, "pace points expose interactive selection targets");
     await card.locator(".race-chart-point-hit").last().click();
     assert.match(await card.locator(".public-progress-card__chart-detail").nth(1).innerText(), /5:00 min\/km/, "selecting a pace point reveals the selected run");
-    assert.ok(await card.locator(".public-progress-card__training-day").count() >= 28, "training calendar renders the full event period");
+    assert.equal(await card.locator(".public-progress-card__training-day").count(), 0, "training calendar is intentionally excluded from the participant progress card");
     assert.equal(await card.locator(".public-progress-card__chart-legend-row").count(), 2, "activity chart legend is interactive");
     await card.locator(".public-progress-card__chart-legend-row").first().click();
     assert.equal(await card.locator(".public-progress-card__chart-legend-row").first().getAttribute("aria-pressed"), "true", "activity mix selection exposes its state accessibly");
@@ -167,7 +167,7 @@ try {
       color: getComputedStyle(el).color,
       background: getComputedStyle(el).backgroundColor
     }));
-    assert.equal(headingColor, "rgb(244, 248, 251)", "participant section heading has readable contrast");
+    assert.equal(headingColor, "rgb(251, 253, 255)", "participant section heading uses the high-contrast graphite theme");
     assert.notEqual(panelBackground, "none", "participant panel uses its dedicated race background");
     const inputContrast = contrastRatio(inputStyle.color, inputStyle.background);
     assert.ok(inputContrast >= 4.5,
