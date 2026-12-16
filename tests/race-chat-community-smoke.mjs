@@ -76,3 +76,10 @@ assert.ok(widget.includes('preferences.muted') && widget.includes('preferences.s
 assert.ok(messengerCss.includes(".race-messenger-logout{") && messengerCss.includes("min-height:48px"), "Logout must have larger desktop and mobile touch targets");
 assert.ok(messengerCss.includes(".race-messenger-setting{min-height:42px"), "Settings controls must have larger mobile touch targets");
 console.log("Race chat community feature contract checks passed.");
+
+assert.ok(widget.includes("pendingThumb.src = pendingPreviewObjectUrl"), "A local attachment thumbnail must appear before upload completes");
+assert.ok(widget.includes("URL.createObjectURL(file)"), "Attachment previews must work immediately on web and mobile");
+assert.ok(widget.includes('pendingMetaLabel.textContent = "Pripremamo fotografiju…"'), "The pending preview must communicate its upload state");
+assert.ok(widget.includes("if (!bitmap)"), "Image processing must fall back when createImageBitmap is unavailable");
+assert.ok(widget.includes("v: .065"), "Typing key sounds must be clearly audible without being excessively loud");
+assert.ok(widget.includes("playTypingKeySound"), "Typing sounds must support keyboard and beforeinput events");
