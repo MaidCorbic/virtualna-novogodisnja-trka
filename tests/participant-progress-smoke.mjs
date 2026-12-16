@@ -54,7 +54,10 @@ try {
           headers: corsHeaders,
           body: JSON.stringify({
             success: true,
-            participants: [{ participant_code: "VNT27-000001", display_name: "Test Učesnik", bib_number: 1, vdot_score: 38.3 }]
+            participants: [
+              { participant_code: "VNT27-000001", display_name: "Test Učesnik", bib_number: 1, vdot_score: 38.3 },
+              { participant_code: "VNT27-000002", display_name: "Učesnik Bez Vremena", bib_number: 2, vdot_score: null }
+            ]
           })
         });
       }
@@ -106,12 +109,18 @@ try {
     const search = page.locator('#participant-email-login-form input[name="participant_search"]');
     await search.scrollIntoViewIfNeeded();
     await search.fill("te");
-    const option = page.locator(".participant-directory-option");
-    await option.waitFor({ state: "visible", timeout: 8000 });
+    const options = page.locator(".participant-directory-option");
+    await options.first().waitFor({ state: "visible", timeout: 8000 });
+    assert.equal(await options.count(), 2, "directory shows both matching public participants");
+    const option = options.first();
     assert.match(await option.innerText(), /Test Učesnik/);
     assert.match(await option.innerText(), /VDOT 38,3/, "participant suggestions include the calculated VDOT score");
     const optionNameStyle = await option.locator(".participant-directory-option__name").evaluate(el => ({ color: getComputedStyle(el).color, background: getComputedStyle(el.parentElement.parentElement).backgroundColor }));
     assert.ok(contrastRatio(optionNameStyle.color, optionNameStyle.background) >= 4.5, "participant name in the selection list has readable contrast");
+    const unavailableVdot = options.nth(1).locator(".participant-directory-option__vdot");
+    assert.equal(await unavailableVdot.innerText(), "VDOT —", "participants without timed running do not receive an invented score");
+    const unavailableStyle = await unavailableVdot.evaluate(el => ({ color: getComputedStyle(el).color, background: getComputedStyle(el).backgroundColor }));
+    assert.ok(contrastRatio(unavailableStyle.color, unavailableStyle.background) >= 4.5, "unavailable VDOT chip remains readable");
     await option.click();
 
     const card = page.locator(".public-progress-card");
