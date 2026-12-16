@@ -363,7 +363,7 @@ function mount() {
     if (busy || active || chatAutoLoginBlocked) return;
     busy = true;
     authButton.disabled = true;
-    authStatus.textContent = "Provjeravamo tvoju prijavu…";
+    authStatus.textContent = "Otvaramo chat…";
     authStatus.dataset.error = "false";
     try {
       const credentials = getParticipantCredentials();
