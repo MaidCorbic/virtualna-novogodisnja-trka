@@ -69,7 +69,7 @@ if (form && legacyForm) {
     return Math.floor(n / 60) + ":" + String(n % 60).padStart(2,"0") + " min/km";
   };
   const loadPublicProgress = async (person) => {
-    const card = ensurePublicCard(); card.replaceChildren();
+    const card = ensurePublicCard(); card.replaceChildren();\n    card.dataset.state = "loading";
     const loading = document.createElement("p"); loading.textContent = "Učitavamo odobrene aktivnosti i trkačke pokazatelje…"; card.append(loading);
     const participantCode = String(person.participant_code || "").trim();
     if (!/^VNT27-[0-9]{6}$/.test(participantCode)) { card.textContent = "Javna kartica napretka trenutno nije dostupna za ovaj profil."; return; }
@@ -109,8 +109,8 @@ if (form && legacyForm) {
       });
       const privacy = document.createElement("p"); privacy.className = "public-progress-card__privacy";
       privacy.textContent = "Prikazane su samo odobrene aktivnosti. Statistike se automatski ažuriraju nakon odobrenja organizatora.";
-      card.replaceChildren(heading, intro, metrics, historyTitle, list, privacy);
-    } catch (error) { card.textContent = error?.message || "Trenutno nije moguće učitati trkački napredak."; }
+      card.dataset.state = "ready";\n      card.replaceChildren(heading, intro, metrics, historyTitle, list, privacy);
+    } catch (error) { card.dataset.state = "error"; card.textContent = error?.message || "Trenutno nije moguće učitati trkački napredak."; }
   };
   const chooseParticipant = (person) => {
     selectedParticipantCode = String(person.participant_code || ""); clearResults();
@@ -146,8 +146,15 @@ if (form && legacyForm) {
         option.type = "button";
         option.className = "participant-directory-option";
         option.setAttribute("role", "option");
-        option.textContent = String(person.display_name).trim() +
-          (person.bib_number ? " · BIB " + person.bib_number : "");
+        const name = document.createElement("span");
+        name.textContent = String(person.display_name).trim();
+        option.append(name);
+        if (person.bib_number) {
+          const bib = document.createElement("small");
+          bib.textContent = "BIB " + person.bib_number;
+          bib.style.cssText = "flex:none;color:#6b8293;font-size:11px;font-weight:700";
+          option.append(bib);
+        }
         option.addEventListener("click", () => chooseParticipant(person));
         results.append(option);
       }
@@ -160,7 +167,7 @@ if (form && legacyForm) {
         say("Pretraga je završena. Nema podudaranja za uneseni pojam.");
       } else {
         results.hidden = false;
-        say("Pronađeno učesnika: " + validPeople.length + ". Klikni na svoje ime da ga odabereš.");
+        say("Pronađeno: " + validPeople.length + ". Odaberi svoje ime sa liste.");
       }
     } catch (error) {
       if (sequence !== searchSequence) return;
@@ -187,7 +194,7 @@ if (form && legacyForm) {
       return;
     }
     say("Pretraga će se pokrenuti nakon kratke pauze…");
-    timer = setTimeout(() => fillDirectory(query, sequence), 350);
+    timer = setTimeout(() => fillDirectory(query, sequence), 220);
   });
 
   emailToggle?.addEventListener("click", () => {
