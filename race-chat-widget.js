@@ -83,6 +83,24 @@ function mount() {
   const authStatus = make("p", "race-messenger-auth-status");
   authStatus.setAttribute("role", "status"); authStatus.setAttribute("aria-live", "polite");
   auth.append(authForm, authStatus);
+  const attachmentPreview = make("div", "race-messenger-attachment-pending");
+  attachmentPreview.hidden = true;
+  const pendingThumb = make("img", "race-messenger-attachment-pending-thumb");
+  pendingThumb.alt = "Pregled fotografije za slanje";
+  const pendingMeta = make("div", "race-messenger-attachment-pending-meta");
+  pendingMeta.append(make("strong", "", "Fotografija spremna za slanje"), make("small", "", "Pregled priloga"));
+  const removeAttachment = make("button", "race-messenger-attachment-remove", "Ukloni");
+  removeAttachment.type = "button";
+  removeAttachment.setAttribute("aria-label", "Ukloni fotografiju iz poruke");
+  attachmentPreview.append(pendingThumb, pendingMeta, removeAttachment);
+
+  const lightbox = make("div", "race-messenger-lightbox");
+  lightbox.hidden = true;
+  lightbox.setAttribute("role", "dialog"); lightbox.setAttribute("aria-modal", "true"); lightbox.setAttribute("aria-label", "Pregled fotografije");
+  const lightboxClose = make("button", "race-messenger-lightbox-close", "×"); lightboxClose.type = "button"; lightboxClose.setAttribute("aria-label", "Zatvori pregled fotografije");
+  const lightboxImage = make("img", "race-messenger-lightbox-image"); lightboxImage.alt = "Uvećana fotografija iz chata";
+  lightbox.append(lightboxClose, lightboxImage);
+
   const chat = make("div", "race-messenger-chat");
   chat.hidden = true;
   const feed = make("div", "race-messenger-feed");
@@ -114,8 +132,8 @@ function mount() {
   const logout = make("button", "race-messenger-logout", "Odjava"); logout.type = "button";
   footer.append(logout);
   const typingIndicator = make("p","race-messenger-typing",""); typingIndicator.hidden=true;
-  chat.append(feed, status, typingIndicator, profileBar, announceLabel, replyBar, compose, footer);
-  panel.append(top, settings, pinned, auth, chat);
+  chat.append(feed, status, typingIndicator, profileBar, announceLabel, replyBar, attachmentPreview, compose, footer);
+  panel.append(top, settings, pinned, auth, chat, lightbox);
   shell.append(launcher, panel);
   document.body.append(shell);
 
@@ -191,7 +209,7 @@ function mount() {
   const render = (messages) => {
     const signature = JSON.stringify(messages.map(item => [
       item.id, item.body, item.created_at, item.is_mine, item.pinned_at,
-      item.read_count, item.read_by_me, item.attachment_url, item.avatar_url,
+      item.read_count, item.read_by_me, item.attachment_url, item.attachment_type, item.avatar_url,
       item.reply_to, item.reactions
     ]));
     if (signature === renderedMessageSignature) return;
@@ -229,7 +247,9 @@ function mount() {
       if (item.attachment_url) {
         const image = make("img","race-messenger-attachment-preview");
         image.src=item.attachment_url; image.alt="Fotografija u chatu"; image.loading="lazy";
-        image.addEventListener("click",()=>window.open(item.attachment_url,"_blank","noopener"));
+        image.tabIndex = 0; image.setAttribute("role", "button"); image.setAttribute("aria-label", "Otvori uvećani pregled fotografije");
+        image.addEventListener("click",()=>openAttachmentPreview(item.attachment_url));
+        image.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openAttachmentPreview(item.attachment_url);}});
         bubble.append(image);
       }
       if (item.reactions?.length) {
@@ -383,6 +403,14 @@ function mount() {
     finally { clearButton.disabled = false; }
   });
 
+  const openAttachmentPreview = (url) => { if (!url) return; lightboxImage.src = url; lightbox.hidden = false; lightboxClose.focus(); };
+  const closeAttachmentPreview = () => { lightbox.hidden = true; lightboxImage.removeAttribute("src"); };
+  lightboxClose.addEventListener("click", closeAttachmentPreview);
+  lightbox.addEventListener("click", event => { if (event.target === lightbox) closeAttachmentPreview(); });
+  document.addEventListener("keydown", event => { if (event.key === "Escape" && !lightbox.hidden) closeAttachmentPreview(); });
+  const clearPendingAttachment = () => { pendingAttachment = null; pendingThumb.removeAttribute("src"); attachmentPreview.hidden = true; };
+  removeAttachment.addEventListener("click", clearPendingAttachment);
+
   cancelReply.addEventListener("click",()=>{currentReply=null;replyBar.hidden=true;});
   attachButton.addEventListener("click",()=>attachmentInput.click());
   attachmentInput.addEventListener("change",async()=>{
@@ -396,7 +424,9 @@ function mount() {
       canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();
       const data=canvas.toDataURL("image/jpeg",.82);
       const uploaded=await invoke({action:"attachment_upload",session_token:sessionToken,mime_type:"image/jpeg",image_base64:data.split(",")[1]});
-      pendingAttachment={url:uploaded.attachment_url};setStatus("Fotografija je dodana. Pošalji poruku da je objaviš.");
+      pendingAttachment={url:uploaded.attachment_url,type:uploaded.attachment_type||"image"};
+      pendingThumb.src = uploaded.attachment_url; attachmentPreview.hidden = false;
+      setStatus("Fotografija je spremna. Možeš dodati tekst ili je odmah poslati.");
     }catch(e){setStatus(e.message||"Fotografiju nije moguće učitati.",true);}
     finally{attachButton.disabled=false;}
   });
@@ -416,8 +446,8 @@ function mount() {
     if ((!message && !pendingAttachment) || !active || busy) return;
     busy = true; send.disabled = true; input.disabled = true; setStatus("Šaljemo poruku…");
     try {
-      await invoke({ action:"send", session_token:sessionToken, message, reply_to:currentReply?.id||null, attachment_url:pendingAttachment?.url||null, is_announcement:canAnnounce&&announceToggle.checked });
-      input.value = ""; currentReply=null; replyBar.hidden=true; pendingAttachment=null; announceToggle.checked=false; await invoke({action:"typing",session_token:sessionToken,typing:false}); await load(); setStatus("Poruka je poslana.");
+      await invoke({ action:"send", session_token:sessionToken, message, reply_to:currentReply?.id||null, attachment_url:pendingAttachment?.url||null, attachment_type:pendingAttachment?.type||null, is_announcement:canAnnounce&&announceToggle.checked });
+      input.value = ""; currentReply=null; replyBar.hidden=true; clearPendingAttachment(); announceToggle.checked=false; await invoke({action:"typing",session_token:sessionToken,typing:false}); await load(); setStatus("Poruka je poslana.");
     } catch(e) { setStatus(e.message || "Poruku nije moguće poslati.", true); }
     finally { busy = false; send.disabled = false; input.disabled = false; input.focus(); }
   });
