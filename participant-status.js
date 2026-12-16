@@ -1,5 +1,6 @@
 // Private participant dashboard. The access token is sent only to the authenticated status RPC.
 import { raceSupabase } from "./supabase-client.js";
+import { createParticipantPerformanceCenter } from "./participant-performance-center.mjs";
 
 const t = (value) => window.raceTranslate ? window.raceTranslate(value) : value;
 const form = document.querySelector("#participant-status-form");
@@ -179,12 +180,32 @@ if (form) {
       if (profileResponse.error) throw profileResponse.error;
       const profile = profileResponse.data;
       let badgeRows = [];
+      let performanceData = null;
+      let performanceLoadFailed = false;
       if (record.registration_status === "approved") {
         const badgeResponse = await raceSupabase.rpc("get_participant_badges", {
           p_participant_code: resolvedCode, p_access_token: token
         });
         if (badgeResponse.error) throw badgeResponse.error;
         badgeRows = Array.isArray(badgeResponse.data) ? badgeResponse.data : [];
+
+        // Performance metrics are a separate token-gated RPC so they remain available
+        // even when a participant has not consented to public name display.
+        try {
+          const performanceResponse = await raceSupabase.rpc("get_participant_performance_card", {
+            p_participant_code: resolvedCode,
+            p_access_token: token
+          });
+          if (performanceResponse.error) throw performanceResponse.error;
+          if (performanceResponse.data && typeof performanceResponse.data === "object" && !Array.isArray(performanceResponse.data)) {
+            performanceData = performanceResponse.data;
+          } else {
+            performanceLoadFailed = true;
+          }
+        } catch (performanceError) {
+          performanceLoadFailed = true;
+          console.warn("Race Performance Center trenutno nije dostupan.", performanceError);
+        }
       }
 
       const heading = document.createElement("h3");
@@ -262,6 +283,32 @@ if (form) {
       }
       badgeSection.append(badgeHeading,badgeIntro,badgeGrid);
 
+      if (record.registration_status === "approved") {
+        if (performanceData) {
+          try {
+            result.append(createParticipantPerformanceCenter(performanceData));
+          } catch (renderError) {
+            console.warn("Race Performance Center nije moguće prikazati.", renderError);
+            const unavailable = document.createElement("section");
+            unavailable.className = "participant-performance-center vnt-perf-unavailable";
+            const unavailableTitle = document.createElement("h4");
+            unavailableTitle.textContent = t("Trkačka analitika");
+            const unavailableText = document.createElement("p");
+            unavailableText.textContent = t("Analitika trenutno nije dostupna. Osnovni pregled i evidencija aktivnosti ostaju dostupni.");
+            unavailable.append(unavailableTitle, unavailableText);
+            result.append(unavailable);
+          }
+        } else if (performanceLoadFailed) {
+          const unavailable = document.createElement("section");
+          unavailable.className = "participant-performance-center vnt-perf-unavailable";
+          const unavailableTitle = document.createElement("h4");
+          unavailableTitle.textContent = t("Trkačka analitika");
+          const unavailableText = document.createElement("p");
+          unavailableText.textContent = t("Analitika trenutno nije dostupna. Osnovni pregled i evidencija aktivnosti ostaju dostupni.");
+          unavailable.append(unavailableTitle, unavailableText);
+          result.append(unavailable);
+        }
+      }
       result.append(heading, progress, grid, badgeSection, renderActivityHistory(record.activity_history, resolvedCode, token));
 
       const profileSection = document.createElement("section");
