@@ -750,7 +750,7 @@ if (form) {
       ]);
       const requestSignature = JSON.stringify([
         data.get("participant_name"), data.get("participant_code"), data.get("access_token"), data.get("email_session_token"),
-        data.get("activity_type"), data.get("distance_km"), data.get("activity_date"),
+        data.get("activity_type"), data.get("distance_km"), data.get("activity_date"), data.get("duration"),
         data.get("submission_method"), data.get("participant_note"),
         proofFingerprint, photoFingerprint
       ]);
