@@ -7,8 +7,10 @@ on:
       - "index.html"
       - "participant-dashboard-login.js"
       - "participant-dashboard-login.css"
+      - "participant-dashboard-login.css"
       - "participant-progress-contrast.css"
       - "tests/participant-progress-smoke.mjs"
+      - "tests/participant-progress-interactions-smoke.mjs"
       - "tests/participant-progress-interactions-smoke.mjs"
       - ".github/workflows/participant-progress-smoke.yml"
   pull_request:
