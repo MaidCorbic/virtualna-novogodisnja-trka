@@ -492,7 +492,20 @@ if (form && legacyForm) {
 
       const charts = document.createElement("div");
       charts.className = "public-progress-card__charts";
-      charts.append(
+      const chartToolbar = document.createElement("div");
+      chartToolbar.className = "public-progress-card__chart-toolbar";
+      const chartIntro = document.createElement("div");
+      chartIntro.className = "public-progress-card__chart-toolbar-copy";
+      const chartEyebrow = document.createElement("span");
+      chartEyebrow.textContent = "ANALITIKA NAPRETKA";
+      const chartTitle = document.createElement("strong");
+      chartTitle.textContent = "Tvoji trendovi";
+      chartIntro.append(chartEyebrow, chartTitle);
+      const chartRange = document.createElement("span");
+      chartRange.className = "public-progress-card__chart-range";
+      chartRange.textContent = "Period događaja";
+      chartToolbar.append(chartIntro, chartRange);
+      charts.append(chartToolbar,
         makeWeeklyVolumeChart(weeklyEntries),
         makePaceTrendChart(paceEntries),
         makeActivityMixChart(typeEntries)
