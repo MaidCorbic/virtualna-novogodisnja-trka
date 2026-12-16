@@ -319,7 +319,7 @@
 #race-chat-messenger .race-messenger-recording-dot{width:8px!important;height:8px!important;border-radius:50%!important;background:#d84d45!important;animation:race-chat-record-pulse 1s ease-in-out infinite}
 #race-chat-messenger .race-messenger-recording-status time{margin-left:auto!important;font-variant-numeric:tabular-nums!important;font-weight:900!important}
 @keyframes race-chat-record-pulse{50%{opacity:.4;transform:scale(.86)}}
-#race-chat-messenger .race-messenger-compose{grid-template-columns:42px minmax(0,1fr) 42px 42px auto!important;align-items:end!important}
+#race-chat-messenger .race-messenger-compose{display:grid!important;grid-template-columns:42px minmax(0,1fr) 42px 42px auto!important;align-items:end!important}
 #race-chat-messenger .race-messenger-attach{grid-column:1!important}
 #race-chat-messenger .race-messenger-input{grid-column:2!important;min-width:0!important}
 #race-chat-messenger .race-messenger-voice-button{grid-column:3!important}
