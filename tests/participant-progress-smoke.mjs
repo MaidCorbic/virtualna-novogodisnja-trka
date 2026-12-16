@@ -6,6 +6,19 @@ mkdirSync("artifacts", { recursive: true });
 
 const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
 const browser = await chromium.launch({ headless: true });
+const luminance = (rgb) => {
+  const channels = String(rgb).match(/[0-9.]+/g)?.slice(0, 3).map(Number) || [];
+  const linear = channels.map(value => {
+    const channel = value / 255;
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return linear.length === 3 ? 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2] : 0;
+};
+const contrastRatio = (foreground, background) => {
+  const a = luminance(foreground);
+  const b = luminance(background);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+};
 const corsHeaders = {
   "access-control-allow-origin": "*",
   "access-control-allow-methods": "POST, OPTIONS",
@@ -111,10 +124,15 @@ try {
     const panel = page.locator("#provjera-statusa");
     const headingColor = await panel.locator(".registration-card-heading h2").evaluate(el => getComputedStyle(el).color);
     const panelBackground = await panel.evaluate(el => getComputedStyle(el).backgroundImage);
-    const inputColor = await search.evaluate(el => getComputedStyle(el).color);
+    const inputStyle = await search.evaluate(el => ({
+      color: getComputedStyle(el).color,
+      background: getComputedStyle(el).backgroundColor
+    }));
     assert.equal(headingColor, "rgb(244, 248, 251)", "participant section heading has readable contrast");
     assert.notEqual(panelBackground, "none", "participant panel uses its dedicated race background");
-    assert.equal(inputColor, "rgb(21, 54, 77)", "search input text remains readable while typing");
+    const inputContrast = contrastRatio(inputStyle.color, inputStyle.background);
+    assert.ok(inputContrast >= 4.5,
+      "search input text contrast is at least 4.5:1 (actual " + inputContrast.toFixed(2) + ":1)");
     const panelBox = await panel.boundingBox();
     assert.ok(panelBox && panelBox.width <= viewport.width, "participant panel fits the viewport without horizontal overflow");
     assert.deepEqual(errors, [], "participant progress has no browser runtime errors");
