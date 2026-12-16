@@ -1354,3 +1354,30 @@ html[data-palette="dark"] body a.extended-countdown-cta {
     stroke:currentColor!important;
   }
 }
+
+
+/* Slightly larger brand mark on phones and tablets. */
+@media (max-width: 760px) {
+  html body header.site-header .brand-logo {
+    width: 50px !important;
+    height: 50px !important;
+    max-height: 50px !important;
+    flex: 0 0 50px !important;
+  }
+}
+@media (max-width: 380px) {
+  html body header.site-header .brand-logo {
+    width: 44px !important;
+    height: 44px !important;
+    max-height: 44px !important;
+    flex: 0 0 44px !important;
+  }
+}
+@media (min-width: 761px) and (max-width: 1279px) {
+  html body header.site-header .brand-logo {
+    width: 56px !important;
+    height: 56px !important;
+    max-height: 56px !important;
+    flex: 0 0 56px !important;
+  }
+}
