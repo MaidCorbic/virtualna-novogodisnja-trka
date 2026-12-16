@@ -75,14 +75,11 @@ function mount() {
   pinned.hidden = true;
   pinned.append(make("strong", "", "VAŽNA PORUKA ORGANIZATORA"), make("p", "race-messenger-pinned-body"));
   const auth = make("div", "race-messenger-auth");
-  auth.append(make("div", "race-messenger-auth-mark", "✉"), make("h3", "", "Pridruži se razgovoru"), make("p", "", "Prijavi se e-mail adresom koju si koristio/la prilikom registracije za trku. Poslat ćemo ti sigurnosni link za pristup."));
-  const authForm = make("form", "race-messenger-auth-form");
-  const email = make("input", "race-messenger-email");
-  email.type = "email"; email.required = true; email.maxLength = 254; email.autocomplete = "email"; email.placeholder = "Tvoja e-mail adresa";
-  email.setAttribute("aria-label", "E-mail adresa korištena za registraciju");
-  const authButton = make("button", "race-messenger-auth-button", "Pošalji link za prijavu");
-  authButton.type = "submit";
-  authForm.append(email, authButton);
+  auth.append(make("div", "race-messenger-auth-mark", "✓"), make("h3", "", "Pristup chatu"), make("p", "", "Ako si već prijavljen/a u Zoni za učesnike, chat će prepoznati tvoju sesiju i otvoriti se automatski. Ako nisi, prvo potvrdi svoju prijavu u Zoni za učesnike."));
+  const authForm = make("div", "race-messenger-auth-form");
+  const authButton = make("button", "race-messenger-auth-button", "Otvori prijavu učesnika");
+  authButton.type = "button";
+  authForm.append(authButton);
   const authStatus = make("p", "race-messenger-auth-status");
   authStatus.setAttribute("role", "status"); authStatus.setAttribute("aria-live", "polite");
   auth.append(authForm, authStatus);
@@ -141,6 +138,8 @@ function mount() {
   document.body.append(shell);
 
   let sessionToken = "";
+  let participantCredentials = null;
+  let chatAutoLoginBlocked = false;
   let poller = null;
   let loadPromise = null;
   let renderedMessageSignature = null;
@@ -341,17 +340,33 @@ function mount() {
     })();
     return loadPromise;
   };
+  const getParticipantCredentials = () => {
+    if (participantCredentials?.code && participantCredentials?.token) return participantCredentials;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("vnt27-participant-session") || "null");
+      if (saved && typeof saved.code === "string" && typeof saved.token === "string") {
+        participantCredentials = { code: saved.code, token: saved.token };
+        return participantCredentials;
+      }
+    } catch {}
+    return null;
+  };
   const startSession = async () => {
-    if (busy || active) return;
+    if (busy || active || chatAutoLoginBlocked) return;
     busy = true;
     authButton.disabled = true;
-    authStatus.textContent = "Provjeravamo prijavu…";
+    authStatus.textContent = "Provjeravamo tvoju prijavu…";
+    authStatus.dataset.error = "false";
     try {
-      const result = await invoke({ action:"session" });
+      const credentials = getParticipantCredentials();
+      const payload = credentials
+        ? { action:"session", participant_code:credentials.code, access_token:credentials.token }
+        : { action:"session" };
+      const result = await invoke(payload);
       sessionToken = String(result.session_token || "");
       if (!/^[0-9a-f]{64}$/i.test(sessionToken)) throw new Error("Chat sesija nije ispravno otvorena.");
       active = true; firstMessageLoad = true; previousMessageIds = new Set(); renderedMessageSignature = null; auth.hidden = true; chat.hidden = false;
-      currentProfileName = String(result.sender_label || "Ime i prezime");
+      currentProfileName = String(result.sender_label || "Učesnik");
       currentAvatarUrl = String(result.avatar_url || "");
       canClearChat = result.can_clear === true;
       canAnnounce = canClearChat;
@@ -364,30 +379,30 @@ function mount() {
       poller = setInterval(() => { if (!document.hidden) load(); }, 5000);
     } catch(e) {
       auth.hidden = false; chat.hidden = true;
-      const message = e.message || "Ova e-mail adresa nema aktivnu prijavu za trku.";
-      if (/nije povezana s odobrenom prijavom|e-mail prijava nije potvrđena/i.test(message)) {
-        await raceSupabase.auth.signOut();
-      }
-      authStatus.textContent = message;
+      const message = e.message || "Prvo potvrdi svoju prijavu u Zoni za učesnike.";
+      authStatus.textContent = /Prijavi se e-mail adresom|E-mail prijava nije potvrđena/i.test(message)
+        ? "Prvo se prijavi u Zoni za učesnike. Chat će zatim koristiti tu potvrđenu sesiju, bez ponovnog unosa e-maila."
+        : message;
       authStatus.dataset.error = "true";
     } finally { busy = false; authButton.disabled = false; }
   };
-
-  authForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (!authForm.reportValidity()) return;
-    authButton.disabled = true; authStatus.textContent = "Šaljemo sigurnosni link…"; authStatus.dataset.error = "false";
-    try {
-      const { error } = await raceSupabase.auth.signInWithOtp({
-        email: email.value.trim().toLowerCase(),
-        options: { shouldCreateUser: true, emailRedirectTo: window.location.origin + window.location.pathname }
-      });
-      if (error) throw error;
-      authStatus.textContent = "Link za prijavu je poslan. Otvori e-mail na ovom uređaju i klikni link. Nakon povratka na stranicu chat će se otvoriti automatski.";
-    } catch(e) {
-      authStatus.textContent = e.message || "Link nije moguće poslati. Pokušaj ponovo.";
-      authStatus.dataset.error = "true";
-    } finally { authButton.disabled = false; }
+  authButton.addEventListener("click", () => {
+    setOpen(false);
+    document.querySelector("#provjera-statusa")?.scrollIntoView({ behavior:"smooth", block:"start" });
+  });
+  window.addEventListener("race-participant-authenticated", event => {
+    const detail = event.detail || {};
+    if (!detail.participantCode || !detail.accessToken) return;
+    participantCredentials = { code:String(detail.participantCode), token:String(detail.accessToken) };
+    chatAutoLoginBlocked = false;
+    if (!panel.hidden && !active) void startSession();
+  });
+  document.addEventListener("race-participant-session-ended", () => {
+    participantCredentials = null;
+    chatAutoLoginBlocked = true;
+    void revoke();
+    auth.hidden = false; chat.hidden = true;
+    authStatus.textContent = "Sesija učesnika je završena. Ponovo se prijavi u Zoni za učesnike za pristup chatu.";
   });
   profileButton.addEventListener("click", () => photoInput.click());
   photoInput.addEventListener("change", async () => {
@@ -574,7 +589,9 @@ function mount() {
   launcher.addEventListener("pointercancel", finishDrag);
   launcher.addEventListener("click", (event) => {
     if (dragged) { event.preventDefault(); return; }
-    setOpen(panel.hidden);
+    const opening = panel.hidden;
+    setOpen(opening);
+    if (opening && !active) void startSession();
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !panel.hidden) {
@@ -584,9 +601,10 @@ function mount() {
   });
   close.addEventListener("click", () => setOpen(false));
   logout.addEventListener("click", async () => {
+    chatAutoLoginBlocked = true;
+    participantCredentials = null;
     await revoke();
-    await raceSupabase.auth.signOut();
-    chat.hidden = true; auth.hidden = false; authStatus.textContent = "Odjavljen/a si iz chata.";
+    chat.hidden = true; auth.hidden = false; authStatus.textContent = "Odjavljen/a si iz chata. Za ponovni ulazak prijavi se u Zoni za učesnike.";
   });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && active) load(); });
   raceSupabase.auth.getSession().then(({ data }) => { if (data?.session?.access_token) startSession(); });
