@@ -378,7 +378,7 @@ function mount() {
       try {
         result = await invoke(payload);
       } catch (error) {
-        if (!credentials && payload.guest !== true) result = await invoke({ action:"session", guest:true });
+        if (payload.guest !== true) result = await invoke({ action:"session", guest:true });
         else throw error;
       }
       sessionToken = String(result.session_token || "");
@@ -419,9 +419,12 @@ function mount() {
     participantCredentials = { code:String(detail.participantCode), token:String(detail.accessToken) };
     window.raceParticipantChatSession = participantCredentials;
     chatAutoLoginBlocked = false;
-    if (!panel.hidden && !active) void startSession();
+    if (!panel.hidden && guestMode) {
+      void revoke().then(() => { guestMode = false; void startSession(); });
+    } else if (!panel.hidden && !active) void startSession();
   });
   document.addEventListener("race-participant-session-ended", () => {
+    if (guestMode) return;
     participantCredentials = null;
     window.raceParticipantChatSession = null;
     chatAutoLoginBlocked = true;
@@ -641,7 +644,7 @@ function mount() {
   document.addEventListener("visibilitychange", () => { if (!document.hidden && active) load(); });
   const { data } = raceSupabase.auth.onAuthStateChange((event, session) => {
     if (event === "SIGNED_IN" && session?.access_token) setTimeout(startSession, 0);
-    if (event === "SIGNED_OUT") {
+    if (event === "SIGNED_OUT" && !guestMode) {
       revoke(); auth.hidden = false; chat.hidden = true;
     }
   });
