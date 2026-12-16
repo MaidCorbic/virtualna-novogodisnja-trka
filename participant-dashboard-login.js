@@ -441,6 +441,9 @@ if (form && legacyForm) {
         date.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7));
         const weekKey = date.toISOString().slice(0, 10);
         weekly.set(weekKey, (weekly.get(weekKey) || 0) + activity.distance);
+        const bucket = weekly.get(weekKey + "::activities") || [];
+        bucket.push(activity);
+        weekly.set(weekKey + "::activities", bucket);
         const duration = numberValue(activity.duration_seconds);
         if (activity.activity_type === "running" && duration > 0 && activity.distance > 0) {
           timedRuns.push({ date: activity.date, distance: activity.distance, paceSeconds: duration / activity.distance });
@@ -469,7 +472,16 @@ if (form && legacyForm) {
         const lastWeek = weekStartFor(chartThrough);
         while (cursor <= lastWeek && weeklyEntries.length < 16) {
           const key = cursor.toISOString().slice(0, 10);
-          weeklyEntries.push({ label: formatShortDate(key).slice(0, 6), value: weekly.get(key) || 0 });
+          const weekEnd = new Date(cursor);
+          weekEnd.setUTCDate(weekEnd.getUTCDate() + 6);
+          const boundedEnd = eventEnd && weekEnd > eventEnd ? eventEnd : weekEnd;
+          weeklyEntries.push({
+            label: formatShortDate(key).slice(0, 6),
+            start: key,
+            end: boundedEnd.toISOString().slice(0, 10),
+            value: weekly.get(key) || 0,
+            activities: weekly.get(key + "::activities") || []
+          });
           cursor.setUTCDate(cursor.getUTCDate() + 7);
         }
       }
