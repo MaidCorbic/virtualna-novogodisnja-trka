@@ -306,6 +306,11 @@ async function inspect(label, contextOptions) {
   const page = await context.newPage();
   // Isolate the UI test from Open-Meteo rate limits while still exercising
   // the real weather and air-quality response handling in site-meta.js.
+  await page.route("https://api.github.com/repos/MaidCorbic/virtualna-novogodisnja-trka/commits?per_page=1", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify([{ commit: { committer: { date: "2026-12-16T17:00:00Z" } } }])
+  }));
   await page.route("https://api.open-meteo.com/**", route => route.fulfill({
     status: 200,
     contentType: "application/json",
