@@ -565,7 +565,6 @@ async function inspect(label, contextOptions) {
       }
       const groups = [...document.querySelectorAll("#glavna-navigacija > .nav-mobile-group:not(.nav-group-support)")];
       if (groups.length !== 3) return false;
-      const navRect = nav.getBoundingClientRect();
       const headerRect = header.getBoundingClientRect();
       const rects = groups.map(group => group.getBoundingClientRect());
       const visible = rects.every(rect => rect.width > 0 && rect.left >= headerRect.left - 1 && rect.right <= headerRect.right + 1);
@@ -574,25 +573,6 @@ async function inspect(label, contextOptions) {
       ));
       return getComputedStyle(nav).display === "flex" && groups.every(group => getComputedStyle(group).display === "contents") &&
         nav.scrollWidth <= nav.clientWidth + 1 && header.scrollWidth <= header.clientWidth + 1 && visible && nonOverlapping;
-    })(),
-      if (window.innerWidth <= 760) return true;
-      const nav = document.querySelector("#glavna-navigacija");
-      const header = document.querySelector(".site-header");
-      const groups = [...document.querySelectorAll("#glavna-navigacija > .nav-mobile-group:not(.nav-group-support)")];
-      if (!nav || !header || groups.length !== 3) return false;
-      const navRect = nav.getBoundingClientRect();
-      const headerRect = header.getBoundingClientRect();
-      const rects = groups.map(group => group.getBoundingClientRect());
-      // The first group intentionally uses the header's left gutter; test the real clipping boundary, not the nav box.
-      const visible = rects.every(rect => rect.width > 0 && rect.left >= headerRect.left - 1 && rect.right <= headerRect.right + 1);
-      const nonOverlapping = rects.every((rect, index) => rects.slice(index + 1).every(other =>
-        rect.right <= other.left + 1 || other.right <= rect.left + 1 || rect.bottom <= other.top + 1 || other.bottom <= rect.top + 1
-      ));
-      return getComputedStyle(nav).display === "flex"
-        && groups.every(group => getComputedStyle(group).display === "flex")
-        && nav.scrollWidth <= nav.clientWidth + 1
-        && header.scrollWidth <= header.clientWidth + 1
-        && visible && nonOverlapping;
     })(),
     missingAnchors: [...document.querySelectorAll('a[href^="#"]')]
       .map(a => a.getAttribute("href").slice(1))
