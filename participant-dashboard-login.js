@@ -554,11 +554,8 @@ if (form && legacyForm) {
       fitness.append(fitnessCopy, fitnessValue);
 
       const weekly = new Map();
-      const typeTotals = new Map();
       const timedRuns = [];
       activities.forEach((activity) => {
-        const label = labels[activity.activity_type] || "Ostalo";
-        typeTotals.set(label, (typeTotals.get(label) || 0) + activity.distance);
         if (!/^\d{4}-\d{2}-\d{2}$/.test(activity.date)) return;
         const date = new Date(activity.date + "T12:00:00Z");
         if (Number.isNaN(date.getTime())) return;
@@ -683,7 +680,7 @@ if (form && legacyForm) {
         const firstDate = selectedWeeks[0]?.start || null;
         const lastDate = selectedWeeks[selectedWeeks.length - 1]?.end || chartThrough?.toISOString().slice(0, 10) || null;
         const selectedActivities = activities.filter(activity => {
-          if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(activity.date)) return selectedOption.weeks === null;
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(activity.date)) return selectedOption.weeks === null;
           return (!firstDate || activity.date >= firstDate) && (!lastDate || activity.date <= lastDate);
         });
         const selectedPace = paceEntries.filter(entry =>
@@ -747,7 +744,11 @@ if (form && legacyForm) {
 
         rangeButtons.forEach((button, key) => button.setAttribute("aria-pressed", String(key === selectedOption.key)));
         chartRange.textContent = selectedWeeks.length
-          ? "PRIKAZ: " + (selectedOption.weeks === null ? "CIJELI PERIOD" : "POSLJEDNJIH " + selectedWeeks.length + (selectedWeeks.length === 1 ? " SEDMICA" : " SEDMICA"))
+          ? "PRIKAZ: " + (selectedOption.weeks === null
+            ? "CIJELI PERIOD"
+            : (selectedWeeks.length === 1
+              ? "POSLJEDNJA SEDMICA"
+              : (selectedWeeks.length < 5 ? "POSLJEDNJE " + selectedWeeks.length + " SEDMICE" : "POSLJEDNJIH " + selectedWeeks.length + " SEDMICA")))
           : "NEMA DATIRANIH AKTIVNOSTI";
         chartGrid.replaceChildren(
           makeWeeklyVolumeChart(selectedWeeks),
