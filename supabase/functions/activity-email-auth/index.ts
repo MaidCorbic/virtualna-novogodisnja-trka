@@ -281,7 +281,7 @@ Deno.serve(async (req) => {
       const tokenHash = await keyedHash(serviceKey, "activity-email-session:" + sessionToken);
       const { error: sessionError } = await admin.from("participant_activity_email_sessions").insert({
         token_hash: tokenHash, participant_id: consumed.participant_id,
-        expires_at: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString()
+        expires_at: new Date(Date.now() + 30 * 60 * 1000).toISOString()
       });
       if (sessionError) {
         console.error("Activity email session insert failed:", sessionError.message);
@@ -291,7 +291,7 @@ Deno.serve(async (req) => {
       const { error: dashboardSessionError } = await admin.from("participant_dashboard_sessions").insert({
         token_hash: dashboardTokenHash,
         participant_id: consumed.participant_id,
-        expires_at: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString()
+        expires_at: new Date(Date.now() + 30 * 60 * 1000).toISOString()
       });
       if (dashboardSessionError) {
         await admin.from("participant_activity_email_sessions").update({ revoked_at: new Date().toISOString() }).eq("token_hash", tokenHash);
@@ -299,7 +299,7 @@ Deno.serve(async (req) => {
         return json(503, { error: "Potvrda je prošla, ali profil trenutno nije moguće otvoriti. Zatraži novi kod." });
       }
       console.info(JSON.stringify({ event: "activity_otp_verification_succeeded", trace_id: traceId }));
-      return json(200, { success: true, session_token: sessionToken, expires_in: 2592000, message: "E-mail je potvrđen. Sada možeš poslati aktivnost." });
+      return json(200, { success: true, session_token: sessionToken, expires_in: 1800, message: "E-mail je potvrđen. Sada možeš poslati aktivnost." });
     }
 
     return json(400, { error: "Nepoznata radnja." });
