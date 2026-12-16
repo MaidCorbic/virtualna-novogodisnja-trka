@@ -390,7 +390,7 @@
   <link rel="stylesheet" href="./participant-progress-contrast.css?v=20261216-07">
   <link rel="stylesheet" href="./race-performance-premium.css?v=20261216-02">
   <link rel="stylesheet" href="./participant-progress-analytics.css?v=20261216-01">
-  <link rel="stylesheet" href="./responsive-layout-final.css?v=20261216-19">
+  <link rel="stylesheet" href="./responsive-layout-final.css?v=20261216-20">
 </head>
 <body>
 
@@ -2481,6 +2481,32 @@ html body a.extended-countdown-cta:active {
 }
 @media (prefers-reduced-motion: reduce) {
   html body a.extended-countdown-cta { animation: none !important; }
+}
+
+
+/* New Year 2027 countdown: unified emerald/teal palette on every device. */
+html body #novagodina .new-year-countdown__panel--new-year {
+  background: linear-gradient(135deg, #075b58 0%, #087f78 48%, #123f59 100%) !important;
+  background-color: #075b58 !important;
+  border: 1px solid rgba(150, 235, 220, .48) !important;
+  box-shadow: 0 18px 48px rgba(3, 63, 65, .24) !important;
+}
+html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__unit {
+  background: linear-gradient(145deg, rgba(225, 255, 248, .20), rgba(8, 49, 66, .48)) !important;
+  border: 1px solid rgba(190, 246, 231, .42) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18) !important;
+}
+html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__unit strong,
+html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__unit span,
+html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__content,
+html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__content h2,
+html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__content p {
+  color: #f5fffc !important;
+  -webkit-text-fill-color: #f5fffc !important;
+}
+html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__eyebrow {
+  color: #b8f1dc !important;
+  -webkit-text-fill-color: #b8f1dc !important;
 }
 
 </style>
