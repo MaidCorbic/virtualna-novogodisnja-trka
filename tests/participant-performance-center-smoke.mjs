@@ -117,8 +117,15 @@ try {
     assert.ok(await center.locator(".vnt-perf-chart-detail").count() >= 2, "selected chart points show details");
     const dayHit = center.locator(".vnt-perf-hit").first();
     assert.ok((await dayHit.getAttribute("style") || "").includes("fill:rgba(255,255,255,.002)"), "SVG chart hit area has a real, near-transparent fill for reliable pointer input");
-    await dayHit.click({ force: true });
+    await dayHit.evaluate((element) => element.dispatchEvent(new MouseEvent("click", {
+      bubbles: true, cancelable: true, view: window
+    })));
+    assert.equal(await dayHit.getAttribute("aria-pressed"), "true", "the chart click handler marks the selected day");
     assert.match(await center.locator(".vnt-perf-chart-detail").first().innerText(), /km/, "selecting a day reveals approved distance");
+    await dayHit.evaluate((element) => element.dispatchEvent(new KeyboardEvent("keydown", {
+      key: "Enter", bubbles: true, cancelable: true
+    })));
+    assert.equal(await dayHit.getAttribute("aria-pressed"), "true", "the keyboard handler preserves the selected day state");
     await center.locator(".vnt-perf-legend__item").first().click();
     assert.equal(await center.locator(".vnt-perf-legend__item").first().getAttribute("aria-pressed"), "true", "activity mix selection exposes its state");
 
