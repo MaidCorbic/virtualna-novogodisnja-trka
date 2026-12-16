@@ -168,6 +168,11 @@ if (form) {
       const record = Array.isArray(data) ? data[0] : data;
       if (!record || !record.participant_code) throw new Error(t("Podaci nisu pronađeni. Provjeri kod i token."));
       const resolvedCode = String(record.participant_code).trim().toUpperCase();
+      if (record.registration_status === "approved") {
+        window.dispatchEvent(new CustomEvent("race-participant-authenticated", {
+          detail: { participantCode: resolvedCode, accessToken: token }
+        }));
+      }
       if (remember?.checked) {
         try { sessionStorage.setItem(sessionKey, JSON.stringify({ code: resolvedCode, token })); }
         catch { message.textContent = t("Preglednik ne dozvoljava čuvanje sesije. Nastavi bez pamćenja pristupa."); }
