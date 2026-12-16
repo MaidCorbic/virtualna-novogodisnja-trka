@@ -5,21 +5,27 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "participant-status.js"
       - "participant-dashboard-login.js"
       - "participant-dashboard-login.css"
-      - "participant-dashboard-login.css"
-      - "participant-progress-contrast.css"
-      - "tests/participant-progress-smoke.mjs"
+      - "participant-performance-center.mjs"
+      - "supabase/migrations/*participant_performance_center_analytics.sql"
       - "tests/participant-progress-interactions-smoke.mjs"
-      - "tests/participant-progress-interactions-smoke.mjs"
+      - "tests/participant-performance-center.test.mjs"
+      - "tests/participant-performance-center-smoke.mjs"
       - ".github/workflows/participant-progress-smoke.yml"
   pull_request:
     branches: [main]
     paths:
       - "index.html"
+      - "participant-status.js"
       - "participant-dashboard-login.js"
-      - "participant-progress-contrast.css"
-      - "tests/participant-progress-smoke.mjs"
+      - "participant-dashboard-login.css"
+      - "participant-performance-center.mjs"
+      - "supabase/migrations/*participant_performance_center_analytics.sql"
+      - "tests/participant-progress-interactions-smoke.mjs"
+      - "tests/participant-performance-center.test.mjs"
+      - "tests/participant-performance-center-smoke.mjs"
       - ".github/workflows/participant-progress-smoke.yml"
   workflow_dispatch:
 
@@ -29,7 +35,7 @@ permissions:
 jobs:
   participant-progress:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -49,12 +55,16 @@ jobs:
           done
           cat /tmp/site.log
           exit 1
-      - name: Verify race dashboard on desktop and mobile
+      - name: Verify analytics calculations and edge cases
+        run: node tests/participant-performance-center.test.mjs
+      - name: Verify public dashboard charts on desktop and mobile
         run: BASE_URL=http://127.0.0.1:4173/ node tests/participant-progress-interactions-smoke.mjs
+      - name: Verify private Race Performance Center on desktop and mobile
+        run: BASE_URL=http://127.0.0.1:4173/ node tests/participant-performance-center-smoke.mjs
       - name: Upload desktop and mobile screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: participant-progress-desktop-mobile
-          path: artifacts/participant-progress-*.png
+          name: participant-performance-center-desktop-mobile
+          path: artifacts/participant-*.png
           if-no-files-found: ignore
