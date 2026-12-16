@@ -784,25 +784,59 @@ if (form) {
       const { data: response, error } = invocation || {};
       if (error) throw error;
       if (!response?.success) throw new Error(response?.error || t("Aktivnost nije poslata."));
-      result.textContent = response.message || t("Aktivnost je zaprimljena i čeka pregled organizatora. Kilometri se dodaju rezultatima tek nakon odobrenja.");
-      result.dataset.reviewStatus = String(response.review_status || "pending");
+      const rawReviewStatus = String(response.review_status || "pending").toLowerCase();
+      const reviewStatus = ["pending", "approved", "rejected"].includes(rawReviewStatus) ? rawReviewStatus : "pending";
+      const reviewStatusLabels = {
+        pending: "Zaprimljeno · čeka pregled organizatora",
+        approved: "Aktivnost odobrena",
+        rejected: "Aktivnost nije odobrena"
+      };
+      const confirmationTitles = {
+        pending: "Prijava aktivnosti je potvrđena!",
+        approved: "Aktivnost je odobrena!",
+        rejected: "Aktivnost nije odobrena"
+      };
+      const confirmationMessages = {
+        pending: "Uspješno smo zaprimili tvoju aktivnost. Organizator će pregledati prijavu. Kilometri će biti uračunati u tvoj rezultat nakon odobrenja.",
+        approved: "Organizator je pregledao aktivnost i odobrio je. Odobreni kilometri ulaze u tvoj napredak.",
+        rejected: "Organizator nije odobrio ovu aktivnost. Otvori svoj trkački napredak za detalje ili se obrati organizatoru."
+      };
+
+      result.replaceChildren();
+      result.dataset.reviewStatus = reviewStatus;
+      result.classList.toggle("is-pending", reviewStatus === "pending");
+      result.classList.toggle("is-approved", reviewStatus === "approved");
+      result.classList.toggle("is-rejected", reviewStatus === "rejected");
+
+      const confirmationHeader = document.createElement("div");
+      confirmationHeader.className = "activity-submit-result__header";
+      const confirmationIcon = document.createElement("span");
+      confirmationIcon.className = "activity-submit-result__icon";
+      confirmationIcon.setAttribute("aria-hidden", "true");
+      confirmationIcon.textContent = reviewStatus === "rejected" ? "!" : "✓";
+      const confirmationTitle = document.createElement("h3");
+      confirmationTitle.className = "activity-submit-result__title";
+      confirmationTitle.textContent = t(confirmationTitles[reviewStatus]);
+      confirmationHeader.append(confirmationIcon, confirmationTitle);
+
+      const confirmationCopy = document.createElement("p");
+      confirmationCopy.className = "activity-submit-result__copy";
+      confirmationCopy.textContent = response.message || t(confirmationMessages[reviewStatus]);
+
       const statusBadge = document.createElement("span");
       statusBadge.className = "activity-submit-status-pill";
-      const reviewStatus = String(response.review_status || "pending").toLowerCase();
-      const reviewStatusLabels = {
-        pending: "Na čekanju · pregled organizatora",
-        approved: "Aktivnost odobrena",
-        rejected: "Aktivnost odbijena"
-      };
       statusBadge.dataset.status = reviewStatus;
-      statusBadge.textContent = t(reviewStatusLabels[reviewStatus] || reviewStatusLabels.pending);
+      statusBadge.textContent = t(reviewStatusLabels[reviewStatus]);
+
       const statusLink = document.createElement("a");
       statusLink.className = "activity-submit-status-link";
       statusLink.href = "#provjera-statusa";
       statusLink.textContent = t("Otvori moj trkački napredak");
-      result.append(statusBadge, statusLink);
+      result.append(confirmationHeader, confirmationCopy, statusBadge, statusLink);
       result.hidden = false;
-      message.textContent = t("Uspješno poslano.");
+      message.textContent = "";
+      result.focus({ preventScroll: true });
+      window.requestAnimationFrame(() => result.scrollIntoView({ behavior: "smooth", block: "center" }));
       const participantCode = String(data.get("participant_code") || "");
       const accessToken = String(data.get("access_token") || "");
       const confirmedEmail = String(activityEmail?.value || "");
