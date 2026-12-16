@@ -800,11 +800,8 @@ if (form && legacyForm) {
       }
       history.append(historyHeading, list);
 
-      const footer = document.createElement("p");
-      footer.className = "public-progress-card__privacy";
-      footer.textContent = "Prikazane su isključivo odobrene aktivnosti iz perioda trke. Podaci se učitavaju na zahtjev i ne zahtijevaju e-mail prijavu.";
       card.dataset.state = "ready";
-      card.replaceChildren(headingRow, goal, metrics, fitness, charts, history, footer);
+      card.replaceChildren(headingRow, goal, metrics, fitness, charts, history);
     } catch (error) {
       card.dataset.state = "error";
       const message = document.createElement("p");
