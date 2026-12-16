@@ -98,7 +98,9 @@ try {
         "; network=" + JSON.stringify(networkEvents) +
         "; pageErrors=" + JSON.stringify(errors));
     }
-    await card.getByText(/12,5/).waitFor({ state: "visible", timeout: 8000 });
+    const renderedCardText = await card.innerText();
+    assert.match(renderedCardText, /12[,.]5\\s?km/i,
+      "total distance is displayed from the server response; rendered card: " + renderedCardText);
     await card.getByText("VDOT procjena").waitFor({ state: "visible" });
     await card.locator(".public-progress-card__chart-panel").nth(0).waitFor({ state: "visible" });
     assert.equal(await card.locator(".public-progress-card__chart-panel").count(), 2, "two data-backed charts render");
