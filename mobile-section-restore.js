@@ -102,19 +102,11 @@
   restorationPending = true;
 
   let cancelled = false;
-  let correctionTimer = 0;
-  let resizeObserver = null;
 
   const stopCorrection = () => {
     if (cancelled) return;
     cancelled = true;
     restorationPending = false;
-    if (correctionTimer) window.clearTimeout(correctionTimer);
-    resizeObserver?.disconnect();
-    window.removeEventListener("touchstart", stopCorrection, true);
-    window.removeEventListener("wheel", stopCorrection, true);
-    window.removeEventListener("pointerdown", stopCorrection, true);
-    window.removeEventListener("keydown", stopCorrection, true);
   };
 
   const restorePosition = () => {
@@ -124,24 +116,18 @@
     const offset = Math.min(Math.max(0, saved.offset), maxOffset);
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     window.scrollTo({ top: Math.min(maxScroll, Math.max(0, sectionTop + offset)), behavior: "auto" });
+    restorationPending = false;
+    cancelled = true;
   };
 
   const startCorrectionWindow = () => {
     if (cancelled) return;
+    // Restore once only. A ResizeObserver repeatedly calling scrollTo() for
+    // several seconds can fight the user's finger and make upward scrolling
+    // feel locked on mobile browsers while images/fonts finish loading.
     restorePosition();
     document.querySelector(".site-header")?.classList.add("santa-return-arrival");
     window.setTimeout(() => document.querySelector(".site-header")?.classList.remove("santa-return-arrival"), 1450);
-
-    // Re-correct shifts from fonts, images and deferred section content.
-    if ("ResizeObserver" in window) {
-      resizeObserver = new ResizeObserver(restorePosition);
-      resizeObserver.observe(main);
-    }
-    correctionTimer = window.setTimeout(stopCorrection, 4200);
-    window.addEventListener("touchstart", stopCorrection, { once: true, capture: true, passive: true });
-    window.addEventListener("wheel", stopCorrection, { once: true, capture: true, passive: true });
-    window.addEventListener("pointerdown", stopCorrection, { once: true, capture: true });
-    window.addEventListener("keydown", stopCorrection, { once: true, capture: true });
   };
 
   window.addEventListener("pageshow", event => {
