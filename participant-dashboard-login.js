@@ -249,12 +249,36 @@ if (form && legacyForm) {
       }
       const points = entries.map((entry, index) => xFor(index) + "," + yFor(entry.paceSeconds)).join(" ");
       if (entries.length > 1) appendSvg(svg, "polyline", { points, class: "race-chart-line" });
+      const paceDetail = document.createElement("div");
+      paceDetail.className = "public-progress-card__chart-detail";
+      paceDetail.setAttribute("aria-live", "polite");
+      const selectPace = (index) => {
+        const entry = entries[index];
+        svg.querySelectorAll(".race-chart-point-hit").forEach((node, i) => {
+          node.classList.toggle("is-selected", i === index);
+          node.setAttribute("aria-pressed", String(i === index));
+        });
+        paceDetail.replaceChildren();
+        const strong = document.createElement("strong");
+        strong.textContent = formatShortDate(entry.date) + " · " + formatPace(entry.paceSeconds);
+        const caption = document.createElement("span");
+        caption.textContent = formatKm(entry.distance) + " · " + formatDuration(entry.paceSeconds * entry.distance);
+        paceDetail.append(strong, caption);
+      };
       entries.forEach((entry, index) => {
         const x = xFor(index), y = yFor(entry.paceSeconds);
         appendSvg(svg, "circle", { cx: x, cy: y, r: 5, class: "race-chart-point" });
         appendSvg(svg, "text", { x, y: height - 21, "text-anchor": "middle", class: "race-chart-category" }, formatShortDate(entry.date).slice(0, 6));
+        const hit = appendSvg(svg, "circle", { cx: x, cy: y, r: 15, class: "race-chart-point-hit", tabindex: 0, role: "button",
+          "aria-label": formatShortDate(entry.date) + ", " + formatPace(entry.paceSeconds) + ". Odaberi rezultat.",
+          "aria-pressed": "false" });
+        hit.addEventListener("click", () => selectPace(index));
+        hit.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectPace(index); }
+        });
       });
-      section.append(svg);
+      section.append(svg, paceDetail);
+      selectPace(entries.length - 1);
       const unit = document.createElement("span");
       unit.className = "public-progress-card__chart-unit";
       unit.textContent = entries.length === 1 ? "Jedan evidentirani rezultat — trend se jasnije vidi nakon više trčanja." : "Tempo (min/km) · viša tačka = brže trčanje";
