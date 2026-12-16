@@ -103,6 +103,51 @@ try {
     const center = result.locator(".participant-performance-center").first();
     await center.waitFor({ state: "visible", timeout: 10000 });
     await center.getByText("Tvoja trkačka analitika").waitFor({ state: "visible" });
+    const visualTheme = await center.evaluate(el => {
+      const styleOf = selector => {
+        const node = el.querySelector(selector);
+        if (!node) return null;
+        const style = getComputedStyle(node);
+        return {
+          color: style.color,
+          backgroundColor: style.backgroundColor,
+          backgroundImage: style.backgroundImage,
+          backdropFilter: style.backdropFilter || style.webkitBackdropFilter
+        };
+      };
+      const outer = getComputedStyle(el);
+      return {
+        backgroundImage: outer.backgroundImage,
+        backdropFilter: outer.backdropFilter || outer.webkitBackdropFilter,
+        title: styleOf(".vnt-perf-title"),
+        chart: styleOf(".vnt-perf-panel"),
+        chartTitle: styleOf(".vnt-perf-panel__title"),
+        stat: styleOf(".vnt-perf-stat"),
+        statValue: styleOf(".vnt-perf-stat__value"),
+        record: styleOf(".vnt-perf-record"),
+        recordValue: styleOf(".vnt-perf-record__value")
+      };
+    });
+    assert.match(visualTheme.backgroundImage, /radial-gradient/,
+      "the Race Performance Center uses layered ambient gradients");
+    assert.match(visualTheme.backgroundImage, /linear-gradient/,
+      "the Race Performance Center uses a dark glass base gradient");
+    assert.match(visualTheme.backdropFilter, /blur/,
+      "the outer panel uses a frosted glass backdrop");
+    assert.equal(visualTheme.title.color, "rgb(246, 251, 255)",
+      "the main title has high-contrast near-white text");
+    assert.match(visualTheme.chart.backgroundImage, /linear-gradient/,
+      "chart cards use translucent gradient surfaces, not white panels");
+    assert.equal(visualTheme.chartTitle.color, "rgb(242, 249, 253)",
+      "chart headings remain bright and readable on glass");
+    assert.match(visualTheme.stat.backgroundImage, /linear-gradient/,
+      "KPI cards use a layered glass surface");
+    assert.equal(visualTheme.statValue.color, "rgb(244, 251, 255)",
+      "KPI values retain high contrast");
+    assert.match(visualTheme.record.backgroundImage, /linear-gradient/,
+      "record cards use an amber glass accent gradient");
+    assert.equal(visualTheme.recordValue.color, "rgb(255, 248, 236)",
+      "personal record values remain readable on dark glass");
     assert.equal(await center.locator(".vnt-perf-range").count(), 4, "period selector exposes 7, 14, 30 day and event views");
     assert.equal(await center.locator(".vnt-perf-stat").count(), 3, "period comparison presents distance, activity count and active days");
     assert.equal(await center.locator(".vnt-perf-record").count(), 6, "personal records section has six data-backed records");
