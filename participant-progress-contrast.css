@@ -1,0 +1,79 @@
+/* Readability fix for the participant progress section.
+   The page had a legacy high-specificity rule forcing white headings over
+   the newer light participant panel. Keep the visual treatment consistent
+   across desktop, tablet and mobile. */
+html body #glavni-sadrzaj #provjera-statusa .registration-card-heading h2,
+html body #glavni-sadrzaj #provjera-statusa .registration-card-heading h2 * {
+  color:#15354d!important;
+  -webkit-text-fill-color:#15354d!important;
+  background:transparent!important;
+  text-shadow:none!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .registration-card-heading .section-kicker {
+  color:#526f84!important;
+  -webkit-text-fill-color:#526f84!important;
+  background:#eaf1f6!important;
+  border-color:#d8e4eb!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .registration-card-heading>p {
+  color:#586f80!important;
+  -webkit-text-fill-color:#586f80!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-email-login label>span,
+html body #glavni-sadrzaj #provjera-statusa .participant-search-hint,
+html body #glavni-sadrzaj #provjera-statusa .participant-email-login [data-login-message] {
+  color:#405a6d!important;
+  -webkit-text-fill-color:#405a6d!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-email-login [data-login-message][data-state="error"] {
+  color:#a33434!important;
+  -webkit-text-fill-color:#a33434!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-email-login .participant-email-secondary {
+  color:#24475e!important;
+  -webkit-text-fill-color:#24475e!important;
+  background:#fff!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-directory-option,
+html body #glavni-sadrzaj #provjera-statusa .participant-directory-option span {
+  color:#17364d!important;
+  -webkit-text-fill-color:#17364d!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-directory-empty {
+  color:#526b7d!important;
+  -webkit-text-fill-color:#526b7d!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card {
+  color:#17364d!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card h3,
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card h4,
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__metric strong,
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__history strong {
+  color:#15354d!important;
+  -webkit-text-fill-color:#15354d!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__meta,
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__privacy,
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__metric span,
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__metric small,
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__activity-detail span,
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__activity-result small,
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__history-empty {
+  color:#586f80!important;
+  -webkit-text-fill-color:#586f80!important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__activity-result strong {
+  color:#1c6175!important;
+  -webkit-text-fill-color:#1c6175!important;
+}
+@media(max-width:680px) {
+  html body #glavni-sadrzaj #provjera-statusa .registration-card-heading h2 {
+    font-size:clamp(25px,7vw,32px)!important;
+    line-height:1.15!important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .registration-card-heading>p {
+    font-size:13px!important;
+    line-height:1.65!important;
+  }
+}
