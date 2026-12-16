@@ -101,6 +101,11 @@ assert.ok(retention.includes('admin.storage.from("race-chat-attachments").remove
 
 assert.ok(!widget.includes("Tvoja e-mail adresa"), "The chat widget must not ask for an email address");
 assert.ok(widget.includes("vnt27-participant-session"), "The chat widget must reuse an existing participant tab session");
+assert.ok(widget.includes('make("button", "race-messenger-participant-login", "Prijava učesnika")'), "Guest chat must expose a direct participant sign-in action");
+assert.ok(widget.includes('participantLoginButton.hidden = !guestMode'), "The participant sign-in action must be visible only to guest sessions");
+assert.ok(widget.includes('if (participantLoginRequested)'), "A participant login started from the guest chat must return to the upgraded participant session");
+assert.ok(widget.includes('participantLoginButton.addEventListener("click", requestParticipantLogin)'), "The guest chat sign-in action must reuse the existing participant-zone login flow");
+
 assert.ok(widget.includes("race-participant-authenticated"), "The participant login flow must hand its verified session to chat");
 assert.ok(widget.includes('action:"session", participant_code:credentials.code, access_token:credentials.token'), "Chat session creation must use verified participant credentials");
 assert.ok(status.includes('new CustomEvent("race-participant-authenticated"'), "Approved participant status must publish the verified session to chat");
