@@ -146,10 +146,65 @@ if (form && legacyForm) {
       section.append(empty);
       return section;
     };
+    const attachChartScroller = (section, svg, label) => {
+      const viewport = document.createElement("div");
+      viewport.className = "public-progress-card__chart-scroll";
+      viewport.setAttribute("role", "region");
+      viewport.setAttribute("aria-label", label + " — pomjerajte horizontalno za pregled svih podataka");
+      viewport.tabIndex = 0;
+      viewport.append(svg);
+
+      const controls = document.createElement("div");
+      controls.className = "public-progress-card__chart-nav";
+      controls.hidden = true;
+      const back = document.createElement("button");
+      back.type = "button";
+      back.className = "public-progress-card__chart-nav-button";
+      back.textContent = "PRETHODNO";
+      back.setAttribute("aria-label", "Pomjeri grafikon ulijevo");
+      const forward = document.createElement("button");
+      forward.type = "button";
+      forward.className = "public-progress-card__chart-nav-button";
+      forward.textContent = "SLJEDEĆE";
+      forward.setAttribute("aria-label", "Pomjeri grafikon udesno");
+      controls.append(back, forward);
+
+      const updateControls = () => {
+        const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+        controls.hidden = maxScroll < 8;
+        back.disabled = viewport.scrollLeft <= 3;
+        forward.disabled = viewport.scrollLeft >= maxScroll - 3;
+      };
+      back.addEventListener("click", () => viewport.scrollBy({ left: -Math.max(220, viewport.clientWidth * .72), behavior: "smooth" }));
+      forward.addEventListener("click", () => viewport.scrollBy({ left: Math.max(220, viewport.clientWidth * .72), behavior: "smooth" }));
+      viewport.addEventListener("scroll", updateControls, { passive: true });
+      viewport.addEventListener("wheel", event => {
+        if (Math.abs(event.deltaY) > Math.abs(event.deltaX) && viewport.scrollWidth > viewport.clientWidth + 4) {
+          viewport.scrollLeft += event.deltaY;
+          event.preventDefault();
+        }
+      }, { passive: false });
+      if (typeof ResizeObserver === "function") {
+        const observer = new ResizeObserver(updateControls);
+        observer.observe(viewport);
+      }
+      section.append(viewport, controls);
+      requestAnimationFrame(updateControls);
+      return viewport;
+    };
+    const moveChartFocus = (svg, selector, index, direction) => {
+      const hits = [...svg.querySelectorAll(selector)];
+      const next = Math.max(0, Math.min(hits.length - 1, index + direction));
+      if (hits[next]) {
+        hits[next].focus();
+        hits[next].scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
+    };
+
     const makeWeeklyVolumeChart = (entries) => {
       const section = makeChartShell("Sedmični obim", "Odaberite sedmicu za pregled kilometraže i odobrenih aktivnosti.");
       if (!entries.length) return addChartEmptyState(section, "Sedmični obim će se prikazati nakon prve odobrene aktivnosti.");
-      const width = 500, height = 238, left = 48, right = 18, top = 20, bottom = 48;
+      const width = Math.max(500, 48 + 18 + Math.max(entries.length, 7) * 66), height = 238, left = 48, right = 18, top = 20, bottom = 48;
       const plotWidth = width - left - right, plotHeight = height - top - bottom;
       const maxValue = Math.max(0, ...entries.map(entry => entry.value));
       const tickStep = maxValue > 20 ? 10 : maxValue > 10 ? 5 : maxValue > 5 ? 2 : 1;
@@ -157,6 +212,8 @@ if (form && legacyForm) {
       const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       svg.classList.add("public-progress-card__chart-svg");
       svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+      svg.style.setProperty("width", width + "px", "important");
+      svg.style.setProperty("max-width", "none", "important");
       svg.setAttribute("role", "group");
       svg.setAttribute("aria-label", "Interaktivni sedmični obim. Odaberite stub za detalje.");
       appendSvg(svg, "title", {}, "Sedmični obim");
@@ -207,11 +264,19 @@ if (form && legacyForm) {
           "aria-pressed": "false"
         });
         hit.addEventListener("click", () => selectWeek(index));
+        hit.addEventListener("focus", () => selectWeek(index));
+        hit.addEventListener("pointerenter", event => { if (event.pointerType === "mouse") selectWeek(index); });
+        hit.addEventListener("click", () => selectWeek(index));
         hit.addEventListener("keydown", event => {
           if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectWeek(index); }
+          else if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+            event.preventDefault();
+            moveChartFocus(svg, ".race-chart-bar-hit", index, event.key === "ArrowRight" ? 1 : -1);
+          }
         });
       });
-      section.append(svg, detail);
+      attachChartScroller(section, svg, "Sedmični obim");
+      section.append(detail);
       const unit = document.createElement("span");
       unit.className = "public-progress-card__chart-unit";
       unit.textContent = "Kilometri sedmično (km) · dodirnite stub za detalje";
@@ -222,7 +287,7 @@ if (form && legacyForm) {
     const makePaceTrendChart = (entries) => {
       const section = makeChartShell("Tempo trčanja", "Prosječni pace po pojedinačnom odobrenom trčanju s evidentiranim trajanjem. Niža vrijednost znači brže trčanje.");
       if (!entries.length) return addChartEmptyState(section, "Pace grafikon čeka odobreno trčanje s unesenim trajanjem. Bez vremena ne procjenjujemo tempo.");
-      const width = 500, height = 230, left = 48, right = 18, top = 20, bottom = 45;
+      const width = Math.max(500, 48 + 18 + Math.max(entries.length - 1, 6) * 74), height = 230, left = 48, right = 18, top = 20, bottom = 45;
       const plotWidth = width - left - right, plotHeight = height - top - bottom;
       const paces = entries.map(entry => entry.paceSeconds);
       const minPace = Math.min(...paces), maxPace = Math.max(...paces);
@@ -234,7 +299,9 @@ if (form && legacyForm) {
       const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       svg.classList.add("public-progress-card__chart-svg");
       svg.setAttribute("viewBox", "0 0 " + width + " " + height);
-      svg.setAttribute("role", "img");
+      svg.style.setProperty("width", width + "px", "important");
+      svg.style.setProperty("max-width", "none", "important");
+      svg.setAttribute("role", "group");
       svg.setAttribute("aria-label", "Tempo trčanja: " + entries.map(entry => formatShortDate(entry.date) + " " + formatPace(entry.paceSeconds)).join("; "));
       appendSvg(svg, "title", {}, "Tempo trčanja");
       appendSvg(svg, "desc", {}, "Linijski grafikon pace-a po odobrenim trčanjima; brži tempo je više na grafikonu.");
@@ -269,12 +336,19 @@ if (form && legacyForm) {
         const hit = appendSvg(svg, "circle", { cx: x, cy: y, r: 15, class: "race-chart-point-hit", tabindex: 0, role: "button",
           "aria-label": formatShortDate(entry.date) + ", " + formatPace(entry.paceSeconds) + ". Odaberi rezultat.",
           "aria-pressed": "false" });
+        hit.addEventListener("focus", () => selectPace(index));
+        hit.addEventListener("pointerenter", event => { if (event.pointerType === "mouse") selectPace(index); });
         hit.addEventListener("click", () => selectPace(index));
         hit.addEventListener("keydown", event => {
           if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectPace(index); }
+          else if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+            event.preventDefault();
+            moveChartFocus(svg, ".race-chart-point-hit", index, event.key === "ArrowRight" ? 1 : -1);
+          }
         });
       });
-      section.append(svg, paceDetail);
+      attachChartScroller(section, svg, "Tempo trčanja");
+      section.append(paceDetail);
       selectPace(entries.length - 1);
       const unit = document.createElement("span");
       unit.className = "public-progress-card__chart-unit";
@@ -299,10 +373,21 @@ if (form && legacyForm) {
       let offset = 0;
       entries.forEach((entry, index) => {
         const segment = total > 0 ? circumference * entry.value / total : 0;
-        appendSvg(svg, "circle", {
+        const arc = appendSvg(svg, "circle", {
           cx: 110, cy: 93, r: radius, fill: "none", stroke: palette[index % palette.length],
           "stroke-width": 22, "stroke-dasharray": segment + " " + (circumference - segment),
-          "stroke-dashoffset": -offset, transform: "rotate(-90 110 93)", class: "race-chart-donut-segment"
+          "stroke-dashoffset": -offset, transform: "rotate(-90 110 93)", class: "race-chart-donut-segment",
+          tabindex: 0, role: "button", "aria-pressed": "false",
+          "aria-label": entry.label + ": " + formatKm(entry.value) + " kilometara. Odaberi vrstu aktivnosti."
+        });
+        arc.addEventListener("click", () => selectType(index));
+        arc.addEventListener("focus", () => selectType(index));
+        arc.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectType(index); }
+          else if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+            event.preventDefault();
+            moveChartFocus(svg, ".race-chart-donut-segment", index, event.key === "ArrowRight" ? 1 : -1);
+          }
         });
         offset += segment;
       });
@@ -312,7 +397,10 @@ if (form && legacyForm) {
       const legend = document.createElement("div");
       legend.className = "public-progress-card__chart-legend";
       const selectType = (index) => {
-        svg.querySelectorAll(".race-chart-donut-segment").forEach((node, i) => node.classList.toggle("is-muted", i !== index));
+        svg.querySelectorAll(".race-chart-donut-segment").forEach((node, i) => {
+          node.classList.toggle("is-muted", i !== index);
+          node.setAttribute("aria-pressed", String(i === index));
+        });
         legend.querySelectorAll(".public-progress-card__chart-legend-row").forEach((node, i) => {
           node.classList.toggle("is-selected", i === index);
           node.setAttribute("aria-pressed", String(i === index));
@@ -548,50 +636,6 @@ if (form && legacyForm) {
         makeActivityMixChart(typeEntries)
       );
 
-      const trainingLog = document.createElement("section");
-      trainingLog.className = "public-progress-card__training-log";
-      const trainingHeading = document.createElement("div");
-      trainingHeading.className = "public-progress-card__history-heading";
-      const trainingTitle = document.createElement("h4");
-      trainingTitle.textContent = "Trenažni kalendar";
-      const trainingCount = document.createElement("span");
-      trainingCount.textContent = "Pregled po danima";
-      trainingHeading.append(trainingTitle, trainingCount);
-      const dayGrid = document.createElement("div");
-      dayGrid.className = "public-progress-card__training-days";
-      const dayNames = ["Pon", "Uto", "Sri", "Čet", "Pet", "Sub", "Ned"];
-      dayNames.forEach(name => {
-        const label = document.createElement("span");
-        label.className = "public-progress-card__training-day-name";
-        label.textContent = name;
-        dayGrid.append(label);
-      });
-      const firstCalendar = eventStart ? new Date(eventStart) : null;
-      const calendarThrough = eventEnd || chartThrough;
-      const lastCalendar = calendarThrough ? new Date(calendarThrough) : null;
-      if (firstCalendar && lastCalendar && lastCalendar >= firstCalendar) {
-        const calendarStart = weekStartFor(firstCalendar);
-        const activityByDate = new Map();
-        activities.forEach(activity => {
-          activityByDate.set(activity.date, (activityByDate.get(activity.date) || 0) + activity.distance);
-        });
-        const calendarEnd = new Date(weekStartFor(lastCalendar));
-        calendarEnd.setUTCDate(calendarEnd.getUTCDate() + 6);
-        for (let day = new Date(calendarStart), count = 0; day <= calendarEnd && count < 42; day.setUTCDate(day.getUTCDate() + 1), count += 1) {
-          const key = day.toISOString().slice(0, 10);
-          const cell = document.createElement("span");
-          cell.className = "public-progress-card__training-day";
-          const km = activityByDate.get(key) || 0;
-          if (key < data.event_start_date || key > data.event_end_date) cell.classList.add("is-outside");
-          else if (key > chartThrough.toISOString().slice(0, 10)) cell.classList.add("is-future");
-          else if (km > 0) cell.classList.add("has-activity");
-          cell.textContent = String(day.getUTCDate());
-          cell.title = formatShortDate(key) + (km > 0 ? " · " + formatKm(km) : " · Bez odobrene aktivnosti");
-          cell.setAttribute("aria-label", cell.title);
-          dayGrid.append(cell);
-        }
-      }
-      trainingLog.append(trainingHeading, dayGrid);
 
       const history = document.createElement("section");
       history.className = "public-progress-card__history-section";
@@ -638,7 +682,7 @@ if (form && legacyForm) {
       footer.className = "public-progress-card__privacy";
       footer.textContent = "Prikazane su isključivo odobrene aktivnosti iz perioda trke. Podaci se učitavaju na zahtjev i ne zahtijevaju e-mail prijavu.";
       card.dataset.state = "ready";
-      card.replaceChildren(headingRow, goal, metrics, fitness, charts, trainingLog, history, footer);
+      card.replaceChildren(headingRow, goal, metrics, fitness, charts, history, footer);
     } catch (error) {
       card.dataset.state = "error";
       const message = document.createElement("p");
