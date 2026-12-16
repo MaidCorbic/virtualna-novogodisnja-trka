@@ -826,3 +826,38 @@ html[data-theme="light"] #poredak .public-club-ranking-list > li {
     animation:none!important;
   }
 }
+
+
+/* Mobile finisher alignment: keep the label neatly aligned with the participant name. */
+@media (max-width:900px) {
+  html body #poredak .leaderboard-table tbody td:nth-child(2) .leaderboard-name-and-bib {
+    display:inline-flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    flex-wrap:wrap!important;
+    column-gap:8px!important;
+    row-gap:5px!important;
+    vertical-align:middle!important;
+    line-height:1.35!important;
+  }
+  html body #poredak .leaderboard-table tbody td:nth-child(2) .leaderboard-participant-name {
+    display:inline-block!important;
+    line-height:1.35!important;
+    vertical-align:middle!important;
+  }
+  html body #poredak .leaderboard-table tbody td:nth-child(2) .leaderboard-finisher-badge {
+    display:inline-flex!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    justify-content:center!important;
+    margin:0!important;
+    padding:5px 10px!important;
+    min-height:25px!important;
+    font-size:10px!important;
+    line-height:1!important;
+    letter-spacing:.055em!important;
+    vertical-align:middle!important;
+    transform-origin:center!important;
+  }
+}
