@@ -352,6 +352,10 @@ if (form) {
       endSession.textContent = t("Završi sesiju");
       endSession.setAttribute("aria-label", t("Završi sesiju i ukloni zapamćeni pristup sa ovog uređaja"));
       endSession.addEventListener("click", () => {
+        const activeToken = String(form.elements.namedItem("access_token")?.value || "");
+        if (/^[0-9a-f]{64}$/.test(activeToken)) {
+          void raceSupabase.functions.invoke("activity-email-auth", { body: { action: "revoke", session_token: activeToken } });
+        }
         try { sessionStorage.removeItem(sessionKey); } catch {}
         form.elements.namedItem("participant_code").value = "";
         form.elements.namedItem("access_token").value = "";
