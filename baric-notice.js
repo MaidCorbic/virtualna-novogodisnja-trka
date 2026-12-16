@@ -19,7 +19,7 @@
     prev.disabled = current === 0;
     next.disabled = current === pages.length - 1;
     count.textContent = String(current + 1).padStart(2, "0") + " / " + String(pages.length).padStart(2, "0");
-    if (topline) topline.textContent = current === 2 ? "OBAVIJEST ORGANIZATORA" : "POSEBNA OBAVIJEST · 12.12.2026.";
+    if (topline) topline.textContent = pages[current]?.dataset.noticeLabel || "OBAVIJEST ORGANIZATORA";
   };
   const dismiss = () => {
     // Close only for the current page view. A reload starts a fresh view
