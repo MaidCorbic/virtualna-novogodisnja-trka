@@ -712,7 +712,6 @@
     max-height: min(70dvh, 560px) !important;
     overflow-y: auto !important;
   }
-  .back-to-top { right: 14px !important; bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important; }
 }
 
 @media (max-width: 420px) {
