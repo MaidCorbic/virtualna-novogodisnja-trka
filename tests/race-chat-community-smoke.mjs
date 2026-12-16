@@ -82,4 +82,15 @@ assert.ok(widget.includes("if (!bitmap)"), "Image processing must fall back when
 assert.ok(widget.includes("v: .065"), "Typing key sounds must be clearly audible without being excessively loud");
 assert.ok(widget.includes("playTypingKeySound"), "Typing sounds must support keyboard and beforeinput events");
 
+assert.ok(!widget.includes("Tvoja e-mail adresa"), "The chat widget must not ask for an email address");
+assert.ok(widget.includes("vnt27-participant-session"), "The chat widget must reuse an existing participant tab session");
+assert.ok(widget.includes("race-participant-authenticated"), "The participant login flow must hand its verified session to chat");
+assert.ok(widget.includes('action:"session", participant_code:credentials.code, access_token:credentials.token'), "Chat session creation must use verified participant credentials");
+assert.ok(status.includes('new CustomEvent("race-participant-authenticated"'), "Approved participant status must publish the verified session to chat");
+assert.ok(edge.includes("hasParticipantCredentials ? await participantSession() : await authenticatedParticipant()"), "The Edge Function must validate participant credentials before creating a chat session");
+
+assert.ok(widget.includes("window.raceParticipantChatSession"), "Verified participant credentials must be available in-memory if the event fires before chat initializes");
+assert.ok(status.includes("window.raceParticipantChatSession = { code: resolvedCode, token }"), "Participant login must expose an ephemeral same-tab chat session");
+assert.ok(!html.includes("sigurnosnim linkom poslanim na e-mail adresu korištenu pri registraciji"), "Privacy copy must describe participant-session chat access accurately");
+
 console.log("Race chat community feature contract checks passed.");
