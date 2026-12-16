@@ -365,6 +365,7 @@ if (form) {
         message.classList.remove("participant-status-error");
         message.textContent = t("Sesija je završena. Tvoji podaci nisu obrisani; za ponovni pristup unesi kod i token.");
         document.dispatchEvent(new CustomEvent("race-participant-session-ended"));
+        document.dispatchEvent(new CustomEvent("race-participant-dashboard-logout"));
         form.elements.namedItem("participant_code")?.focus();
       });
       result.append(endSession);
