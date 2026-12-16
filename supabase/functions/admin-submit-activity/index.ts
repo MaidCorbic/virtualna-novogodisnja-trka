@@ -17,11 +17,13 @@ Deno.serve(async req=>{
  try{
   const body=await req.json(),participantId=String(body?.participant_id||""),type=String(body?.activity_type||"");
   const distance=Number(body?.distance_km),date=String(body?.activity_date||""),note=String(body?.participant_note||"").trim();
+  const requestId=String(body?.submission_request_id||"");
   if(!/^[0-9a-f-]{36}$/i.test(participantId))return json(400,{error:"Odabran je neispravan trkač."});
   if(!types.includes(type))return json(400,{error:"Odabrana vrsta aktivnosti nije podržana."});
   if(!Number.isFinite(distance)||distance<.01||distance>1000)return json(400,{error:"Udaljenost mora biti između 0,01 i 1.000 km."});
   if(!validDate(date))return json(400,{error:"Datum aktivnosti nije ispravan."});
   if(note.length>500)return json(400,{error:"Napomena može imati najviše 500 znakova."});
+  if(!/^[0-9a-f-]{36}$/i.test(requestId))return json(400,{error:"Identifikator zahtjeva nije ispravan. Pokušaj ponovo."});
   const caller=createClient(url,anon,{global:{headers:{Authorization:"Bearer "+jwt}},auth:{persistSession:false,autoRefreshToken:false}});
   const {data:user,error:userError}=await caller.auth.getUser(jwt);
   if(userError||!user?.user)return json(401,{error:"Administratorska sesija nije važeća."});
@@ -45,12 +47,35 @@ Deno.serve(async req=>{
   const activityStart=registered<=mainEnd?es:ext.toISOString().slice(0,10),activityEnd=registered<=mainEnd?mainEnd:ee;
   if(date<activityStart||date>activityEnd)return json(400,{error:"Za ovog trkača priznaju se aktivnosti od "+activityStart+" do "+activityEnd+"."});
   if(date>sarajevoDate(new Date()))return json(400,{error:"Datum aktivnosti ne može biti u budućnosti."});
+  const {data:existingRequest,error:existingError}=await db.from("activity_submission_requests")
+   .select("participant_id,submission_id,created_at").eq("request_id",requestId).maybeSingle();
+  if(existingError)return json(503,{error:"Provjera prethodnog slanja nije dostupna. Pokušaj ponovo."});
+  if(existingRequest){
+   if(existingRequest.participant_id!==p.id)return json(409,{error:"Identifikator je već iskorišten za drugog trkača."});
+   if(existingRequest.submission_id)return json(200,{success:true,duplicate:true,submission_id:existingRequest.submission_id,review_status:"pending",participant_code:p.participant_code,message:"Ovaj unos je već zaprimljen i čeka pregled organizatora."});
+   const staleBefore=Date.now()-10*60*1000;
+   if(new Date(existingRequest.created_at).getTime()>=staleBefore)return json(409,{error:"Ovaj unos se već obrađuje. Sačekaj i osvježi karton trkača."});
+   await db.from("activity_submission_requests").delete().eq("request_id",requestId).is("submission_id",null);
+  }
+  const {error:reservationError}=await db.from("activity_submission_requests").insert({request_id:requestId,participant_id:p.id});
+  if(reservationError){
+   if(reservationError.code==="23505")return json(409,{error:"Ovaj unos se već obrađuje. Osvježi karton trkača."});
+   console.error("Manual activity reservation failed:",reservationError.message);
+   return json(503,{error:"Unos trenutno nije moguće sigurno evidentirati."});
+  }
   const {data:row,error:insertError}=await db.from("activity_submissions").insert({
-   participant_id:p.id,activity_type:type,distance_km:distance,activity_date:date,participant_note:note||null,
-   submission_method:"manual",review_status:"pending",reviewed_by:null,reviewed_at:null,
-   review_note:"Ručni unos administratora — obavezna provjera organizatora."
+   submission_request_id:requestId,participant_id:p.id,activity_type:type,distance_km:distance,
+   activity_date:date,participant_note:note||null,submission_method:"manual",review_status:"pending",
+   reviewed_by:null,reviewed_at:null,review_note:"Ručni unos administratora — obavezna provjera organizatora."
   }).select("id,review_status").single();
-  if(insertError||!row?.id){console.error("Manual activity insert failed:",insertError?.message||"no row");if(insertError?.code==="23505")return json(409,{error:"Ovaj unos je duplikat postojeće aktivnosti."});return json(500,{error:"Aktivnost nije sačuvana. Pokušaj ponovo."});}
+  if(insertError||!row?.id){
+   await db.from("activity_submission_requests").delete().eq("request_id",requestId);
+   console.error("Manual activity insert failed:",insertError?.message||"no row");
+   if(insertError?.code==="23505")return json(409,{error:"Ovaj unos je duplikat postojeće aktivnosti."});
+   return json(500,{error:"Aktivnost nije sačuvana. Pokušaj ponovo."});
+  }
+  const {error:linkError}=await db.from("activity_submission_requests").update({submission_id:row.id}).eq("request_id",requestId).eq("participant_id",p.id);
+  if(linkError)console.error("Manual activity idempotency link failed:",linkError.message);
   return json(201,{success:true,submission_id:row.id,review_status:"pending",participant_code:p.participant_code,message:"Aktivnost je zaprimljena i čeka pregled organizatora."});
  }catch(error){console.error("Admin manual activity failed:",error instanceof Error?error.message:"unknown");return json(400,{error:"Podaci nisu mogli biti obrađeni. Provjeri obrazac i pokušaj ponovo."});}
 });
