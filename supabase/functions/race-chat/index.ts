@@ -139,10 +139,14 @@ Deno.serve(async (req: Request) => {
       // Guest identity is tied to this high-entropy bearer token. Extend its
       // lifetime on use so an old client-side expiry timestamp cannot lock out
       // a returning guest or make profile/avatar updates fail unexpectedly.
-      const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
-      const { error: renewError } = await db.from("race_chat_guest_sessions")
-        .update({ expires_at: expiresAt }).eq("id", guest.id).is("revoked_at", null);
-      if (renewError) throw renewError;
+      const currentExpiry = new Date(guest.expires_at).getTime();
+      let expiresAt = guest.expires_at;
+      if (!Number.isFinite(currentExpiry) || currentExpiry <= Date.now() + 7 * 24 * 60 * 60 * 1000) {
+        expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+        const { error: renewError } = await db.from("race_chat_guest_sessions")
+          .update({ expires_at: expiresAt }).eq("id", guest.id).is("revoked_at", null);
+        if (renewError) throw renewError;
+      }
       return { id: guest.id, nickname: guest.nickname, avatarUrl: guest.avatar_url || null, senderLabel: guest.nickname, expiresAt };
     }
 
