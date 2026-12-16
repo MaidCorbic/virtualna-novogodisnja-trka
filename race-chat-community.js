@@ -173,6 +173,7 @@ function mount({ invoke, sessionToken }) {
   let currentConversation = "";
   let conversations = [];
   let conversationSignature = "";
+  let dmMessageRequestSequence = 0;
   const dmAttachmentCache = new Map();
   const stableVoiceUrl = message => {
     if (!message.attachment_url) return "";
@@ -237,6 +238,7 @@ function mount({ invoke, sessionToken }) {
     dmInput.value = "";
     dmMessageSignature = "";
     dmFirstRender = true;
+    dmMessageRequestSequence++;
   }
 
   async function heartbeat() {
@@ -304,13 +306,36 @@ function mount({ invoke, sessionToken }) {
     renderConversationList();
   }
 
+  async function toggleDmReaction(messageId, emoji, trigger) {
+    if (!currentConversation || trigger.disabled || isAborted()) return;
+    const conversationId = currentConversation;
+    trigger.disabled = true;
+    try {
+      await invoke({
+        action: "dm_react",
+        session_token: sessionToken,
+        conversation_id: conversationId,
+        message_id: messageId,
+        reaction: emoji
+      });
+      if (isAborted() || conversationId !== currentConversation) return;
+      await loadDmMessages(false);
+    } catch (error) {
+      setStatus(error.message || "Reakciju nije moguće sačuvati.", true);
+    } finally {
+      if (trigger.isConnected) trigger.disabled = false;
+    }
+  }
+
   function renderDmMessages(messages, forceBottom = false) {
     const prepared = messages.map(message => ({
       ...message,
       resolvedAttachmentUrl: message.attachment_type === "voice" ? stableVoiceUrl(message) : ""
     }));
     const signature = JSON.stringify(prepared.map(message => [
-      message.id, message.body, message.created_at, message.is_mine, message.attachment_type, message.resolvedAttachmentUrl
+      message.id, message.body, message.created_at, message.is_mine, message.attachment_type,
+      message.resolvedAttachmentUrl,
+      (message.reactions || []).map(reaction => [reaction.emoji, reaction.count, reaction.mine])
     ]));
     if (signature === dmMessageSignature) return;
     const wasNearBottom = dmFirstRender || dmFeed.scrollHeight - dmFeed.scrollTop - dmFeed.clientHeight < 72;
@@ -338,10 +363,46 @@ function mount({ invoke, sessionToken }) {
         audio.setAttribute("aria-label", "Glasovna poruka");
         bubble.append(audio);
       }
+      const reactionTools = el("div", "race-chat-dm-reaction-tools");
+      for (const reaction of message.reactions || []) {
+        const chip = el("button",
+          "race-chat-dm-reaction" + (reaction.mine ? " is-mine" : ""),
+          reaction.emoji + " " + reaction.count
+        );
+        chip.type = "button";
+        chip.setAttribute("aria-pressed", String(reaction.mine));
+        chip.setAttribute("aria-label", reaction.emoji + ", " + reaction.count + " reakcija");
+        chip.addEventListener("click", () => toggleDmReaction(message.id, reaction.emoji, chip));
+        reactionTools.append(chip);
+      }
+
+      const addReaction = el("button", "race-chat-dm-add-reaction", "＋");
+      addReaction.type = "button";
+      addReaction.setAttribute("aria-label", "Dodaj reakciju na poruku");
+      addReaction.setAttribute("aria-expanded", "false");
+      const reactionPicker = el("div", "race-chat-dm-reaction-picker");
+      reactionPicker.hidden = true;
+      addReaction.addEventListener("click", () => {
+        reactionPicker.hidden = !reactionPicker.hidden;
+        addReaction.setAttribute("aria-expanded", String(!reactionPicker.hidden));
+      });
+      for (const emoji of ["👍", "❤️", "😂", "🔥", "👏"]) {
+        const choice = el("button", "race-chat-dm-reaction-choice", emoji);
+        choice.type = "button";
+        choice.setAttribute("aria-label", "Reaguj sa " + emoji);
+        choice.addEventListener("click", () => {
+          reactionPicker.hidden = true;
+          addReaction.setAttribute("aria-expanded", "false");
+          toggleDmReaction(message.id, emoji, choice);
+        });
+        reactionPicker.append(choice);
+      }
+      reactionTools.append(addReaction, reactionPicker);
+
       const meta = el("div", "race-chat-dm-message-meta");
       meta.append(el("time", "", formatTime(message.created_at)));
       if (message.edited_at) meta.append(el("span", "", "Uređeno"));
-      row.append(bubble, meta);
+      row.append(bubble, reactionTools, meta);
       dmFeed.append(row);
     }
     if (forceBottom || wasNearBottom) dmFeed.scrollTop = dmFeed.scrollHeight;
@@ -352,12 +413,13 @@ function mount({ invoke, sessionToken }) {
   async function loadDmMessages(forceBottom = false) {
     if (!currentConversation) return;
     const conversationId = currentConversation;
+    const requestSequence = ++dmMessageRequestSequence;
     const result = await invoke({
       action: "dm_messages",
       session_token: sessionToken,
       conversation_id: conversationId
     });
-    if (isAborted() || conversationId !== currentConversation) return;
+    if (isAborted() || conversationId !== currentConversation || requestSequence !== dmMessageRequestSequence) return;
     renderDmMessages(Array.isArray(result.messages) ? result.messages : [], forceBottom);
   }
 

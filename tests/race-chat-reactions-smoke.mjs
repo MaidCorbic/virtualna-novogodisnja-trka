@@ -1,0 +1,85 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+
+const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
+const fixtureUrl = new URL("tests/fixtures/race-chat-reactions.html", base).toString();
+const browser = await chromium.launch({ headless: true });
+
+async function runViewport(viewport, label) {
+  const page = await browser.newPage({ viewport });
+  const pageErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+
+  try {
+    await page.goto(fixtureUrl, { waitUntil: "domcontentloaded" });
+    await page.locator(".race-chat-nav").waitFor({ state: "visible" });
+
+    await page.locator(".race-chat-tab").nth(1).click();
+    await page.locator(".race-chat-dm-item").waitFor({ state: "visible" });
+    await page.locator(".race-chat-dm-item").click();
+    await page.locator(".race-chat-dm-message").waitFor({ state: "visible" });
+
+    const panel = page.locator(".race-messenger-panel");
+    const panelBox = await panel.boundingBox();
+    assert.ok(panelBox && panelBox.width <= viewport.width + 1,
+      label + ": chat panel fits the viewport");
+
+    if (viewport.width <= 640) {
+      assert.equal(await page.locator(".race-chat-dm-sidebar").isVisible(), false,
+        label + ": mobile thread view hides the conversation list");
+      assert.equal(await page.locator(".race-chat-dm-main").isVisible(), true,
+        label + ": mobile thread view shows the open conversation");
+      await page.locator(".race-chat-dm-back").click();
+      assert.equal(await page.locator(".race-chat-dm-sidebar").isVisible(), true,
+        label + ": back button returns to the conversation list");
+      assert.equal(await page.locator(".race-chat-dm-main").isVisible(), false,
+        label + ": mobile list view hides the thread");
+      await page.locator(".race-chat-dm-item").click();
+      await page.locator(".race-chat-dm-message").waitFor({ state: "visible" });
+    } else {
+      const layout = await page.locator(".race-chat-dm-layout").evaluate(node => ({
+        display: getComputedStyle(node).display,
+        columns: getComputedStyle(node).gridTemplateColumns,
+        sidebar: node.querySelector(".race-chat-dm-sidebar").getBoundingClientRect().width,
+        main: node.querySelector(".race-chat-dm-main").getBoundingClientRect().width
+      }));
+      assert.equal(layout.display, "grid", label + ": desktop uses a two-column Messenger layout");
+      assert.ok(layout.sidebar > 0 && layout.main > 0, label + ": desktop list and message pane are both visible");
+    }
+
+    const thumbsUp = page.locator(".race-chat-dm-reaction").filter({ hasText: "👍 2" });
+    await thumbsUp.waitFor({ state: "visible" });
+    await page.locator(".race-chat-dm-add-reaction").click();
+    await page.locator(".race-chat-dm-reaction-picker").waitFor({ state: "visible" });
+    await page.locator(".race-chat-dm-reaction-choice").filter({ hasText: "❤️" }).click();
+
+    const heartReaction = page.locator(".race-chat-dm-reaction").filter({ hasText: "❤️ 1" });
+    await heartReaction.waitFor({ state: "visible" });
+    assert.equal(await heartReaction.getAttribute("aria-pressed"), "true",
+      label + ": added reaction is marked as the current participant's reaction");
+
+    await heartReaction.click();
+    await page.waitForFunction(() =>
+      !Array.from(document.querySelectorAll(".race-chat-dm-reaction"))
+        .some(node => node.textContent.includes("❤️"))
+    );
+    const calls = await page.evaluate(() => window.__raceChatCalls.filter(call => call.action === "dm_react"));
+    assert.equal(calls.length, 2, label + ": adding and removing a reaction call the backend exactly once each");
+    assert.ok(calls.every(call =>
+      call.conversation_id === "11111111-1111-4111-8111-111111111111" &&
+      call.message_id === "22222222-2222-4222-8222-222222222222" &&
+      call.reaction === "❤️"
+    ), label + ": reaction requests are scoped to the selected message and conversation");
+    assert.deepEqual(pageErrors, [], label + ": private reactions render without browser runtime errors");
+  } finally {
+    await page.close();
+  }
+}
+
+try {
+  await runViewport({ width: 1440, height: 900 }, "desktop");
+  await runViewport({ width: 390, height: 844 }, "mobile");
+  console.log("PASS: private chat reactions, conversation switching and responsive layout on desktop and mobile.");
+} finally {
+  await browser.close();
+}

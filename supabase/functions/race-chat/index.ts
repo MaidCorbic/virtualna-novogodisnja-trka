@@ -374,20 +374,83 @@ Deno.serve(async (req: Request) => {
       if (rowsError) throw rowsError;
       const messages = (rows || []).reverse();
       const paths = messages.filter(m => m.attachment_path).map(m => m.attachment_path);
-      const signed = paths.length ? await db.storage.from("race-chat-voice").createSignedUrls(paths, 900) : { data: [], error: null };
+      const messageIds = messages.map(m => m.id);
+      const [signed, reactionResult] = await Promise.all([
+        paths.length
+          ? db.storage.from("race-chat-voice").createSignedUrls(paths, 900)
+          : Promise.resolve({ data: [], error: null }),
+        messageIds.length
+          ? db.from("race_chat_direct_reactions").select("message_id,participant_id,reaction").in("message_id", messageIds)
+          : Promise.resolve({ data: [], error: null })
+      ]);
       if (signed.error) throw signed.error;
+      if (reactionResult.error) throw reactionResult.error;
       const urlMap = Object.fromEntries((signed.data || []).map(item => [item.path, item.signedUrl]));
+      const reactionsByMessage: Record<string, { emoji: string; count: number; mine: boolean }[]> = {};
+      for (const row of reactionResult.data || []) {
+        const reactions = reactionsByMessage[row.message_id] ||= [];
+        let aggregate = reactions.find(item => item.emoji === row.reaction);
+        if (!aggregate) {
+          aggregate = { emoji: row.reaction, count: 0, mine: false };
+          reactions.push(aggregate);
+        }
+        aggregate.count++;
+        aggregate.mine ||= row.participant_id === session.participant.id;
+      }
       const incomingIds = messages.filter(m => m.sender_participant_id !== session.participant.id).map(m => m.id);
       if (incomingIds.length) {
         const { error: readError } = await db.from("race_chat_direct_reads").upsert(incomingIds.map(id => ({ message_id: id, participant_id: session.participant.id, read_at: new Date().toISOString() })), { onConflict: "message_id,participant_id" });
         if (readError) throw readError;
       }
+      const reactionOrder = ["👍", "❤️", "😂", "🔥", "👏"];
       return json(200, { success: true, messages: messages.map(m => ({
         id: m.id, body: m.body, sender_participant_id: m.sender_participant_id,
         is_mine: m.sender_participant_id === session.participant.id, created_at: m.created_at,
         edited_at: m.edited_at, attachment_type: m.attachment_type,
-        attachment_url: m.attachment_path ? urlMap[m.attachment_path] || null : null
+        attachment_url: m.attachment_path ? urlMap[m.attachment_path] || null : null,
+        reactions: (reactionsByMessage[m.id] || []).sort((a, b) => reactionOrder.indexOf(a.emoji) - reactionOrder.indexOf(b.emoji))
       })) });
+    }
+
+    if (action === "dm_react") {
+      const session = await getParticipantSession(body?.session_token);
+      if (session.error) return session.error;
+      const conversationId = String(body?.conversation_id || "");
+      const messageId = String(body?.message_id || "");
+      const reaction = String(body?.reaction || "");
+      const allowedReactions = ["👍", "❤️", "😂", "🔥", "👏"];
+      if (!/^[0-9a-f-]{36}$/i.test(conversationId) || !/^[0-9a-f-]{36}$/i.test(messageId)) {
+        return json(400, { error: "Poruka ili razgovor nisu ispravni." });
+      }
+      if (!allowedReactions.includes(reaction)) return json(400, { error: "Ova reakcija nije podržana." });
+
+      const { data: conversation, error: conversationError } = await db.from("race_chat_conversations")
+        .select("id,participant_low,participant_high").eq("id", conversationId).maybeSingle();
+      if (conversationError) throw conversationError;
+      if (!conversation || ![conversation.participant_low, conversation.participant_high].includes(session.participant.id)) {
+        return json(404, { error: "Privatni razgovor nije pronađen." });
+      }
+
+      const { data: message, error: messageError } = await db.from("race_chat_direct_messages")
+        .select("id").eq("id", messageId).eq("conversation_id", conversationId).is("deleted_at", null).maybeSingle();
+      if (messageError) throw messageError;
+      if (!message) return json(404, { error: "Poruka više nije dostupna." });
+
+      const { data: existing, error: findError } = await db.from("race_chat_direct_reactions")
+        .select("id").eq("message_id", messageId).eq("participant_id", session.participant.id).eq("reaction", reaction).maybeSingle();
+      if (findError) throw findError;
+
+      if (existing) {
+        const { error: deleteError } = await db.from("race_chat_direct_reactions").delete().eq("id", existing.id);
+        if (deleteError) throw deleteError;
+        return json(200, { success: true, active: false });
+      }
+
+      const { error: insertError } = await db.from("race_chat_direct_reactions").insert({
+        message_id: messageId, participant_id: session.participant.id, reaction
+      });
+      if (insertError && insertError.code !== "23505") throw insertError;
+      return json(200, { success: true, active: true });
     }
 
     if (action === "dm_send") {
