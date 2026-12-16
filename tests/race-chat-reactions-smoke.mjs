@@ -11,7 +11,7 @@ async function runViewport(viewport, label) {
   page.on("pageerror", error => pageErrors.push(error.message));
 
   try {
-    await page.goto(fixtureUrl, { waitUntil: "networkidle" });
+    await page.goto(fixtureUrl, { waitUntil: "domcontentloaded" });
     await page.locator(".race-chat-nav").waitFor({ state: "visible" });
 
     await page.locator(".race-chat-tab").nth(1).click();
