@@ -15036,15 +15036,22 @@ html[data-theme="dark"] #glavna-navigacija .nav-tools .theme-toggle.is-active .t
     min-width: 0 !important;
     box-sizing: border-box !important;
   }
+  #glavna-navigacija > .nav-mobile-group.nav-group-settings > .nav-tools > .nav-admin,
   #glavna-navigacija > .nav-mobile-group.nav-group-settings > .nav-admin {
     display: flex !important;
+    position: relative !important;
+    inset: auto !important;
     grid-column: 1 / -1 !important;
+    grid-row: auto !important;
     width: 100% !important;
     max-width: none !important;
     min-width: 0 !important;
+    min-height: 46px !important;
+    margin: 8px 0 2px !important;
     justify-self: stretch !important;
     align-self: stretch !important;
     box-sizing: border-box !important;
+    z-index: 0 !important;
   }
 }
 
