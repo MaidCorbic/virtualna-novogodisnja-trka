@@ -76,7 +76,7 @@ if (form && legacyForm) {
       if (!data) { card.textContent = "Javna kartica nije dostupna. Ime možda nije odobreno za javni prikaz."; return; }
       const heading = document.createElement("h3"); heading.textContent = "Trkački napredak · " + String(data.display_name || person.display_name);
       const intro = document.createElement("p"); intro.className = "public-progress-card__meta";
-      intro.textContent = "BIB " + String(data.bib_number || bib) + (data.club_name ? " · " + data.club_name : "");
+      intro.textContent = "BIB " + String(data.bib_number || "—") + (data.club_name ? " · " + data.club_name : "");
       const metrics = document.createElement("div"); metrics.className = "public-progress-card__metrics";
       const addMetric = (label, value, hint = "") => {
         const item = document.createElement("article"); item.className = "public-progress-card__metric";
