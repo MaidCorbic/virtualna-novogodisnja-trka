@@ -592,14 +592,14 @@ html body #glavni-sadrzaj #provjera-statusa .public-progress-card__donut {
   margin:0 auto!important;
   overflow:visible!important;
 }
-html body #glavni-sadrzaj #provjera-statusa .public-progress-card__donut-total {
+html body #glavni-sadrzaj #provjera-statusa .race-chart-donut-total {
   fill:#f1d49a!important;
   font-family:Sora,Inter,sans-serif!important;
   font-size:27px!important;
   font-weight:900!important;
   font-variant-numeric:tabular-nums!important;
 }
-html body #glavni-sadrzaj #provjera-statusa .public-progress-card__donut-label {
+html body #glavni-sadrzaj #provjera-statusa .race-chart-donut-label {
   fill:#a9bfcd!important;
   font-size:8px!important;
   font-weight:850!important;
