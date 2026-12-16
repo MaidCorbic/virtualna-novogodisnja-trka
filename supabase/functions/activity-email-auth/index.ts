@@ -72,6 +72,31 @@ Deno.serve(async (req) => {
       return json(200, { success: true, message: "E-mail sesija je završena." });
     }
 
+    if (action === "directory") {
+      const query = String(body?.query || "").trim().replace(/\\s+/g, " ");
+      if (query.length < 2 || query.length > 80) return json(400, { error: "Unesi najmanje dva znaka za pretragu." });
+      const ip = getClientIp(req);
+      if (!ip) return json(503, { error: "Sigurnosna provjera trenutno nije dostupna." });
+      const [ipHash, queryHash] = await Promise.all([
+        keyedHash(serviceKey, "activity-email-ip:" + ip),
+        keyedHash(serviceKey, "activity-email-address:directory:" + query.toLocaleLowerCase("bs"))
+      ]);
+      const { data: allowed, error: limitError } = await admin.rpc("consume_activity_email_auth_rate_limit", { p_ip_hash: ipHash, p_email_hash: queryHash });
+      if (limitError || allowed !== true) return json(429, { error: "Previše pretraga. Sačekaj i pokušaj ponovo." });
+      const { data: participants, error: directoryError } = await admin.from("participants")
+        .select("participant_code,full_name,bib_number")
+        .eq("registration_status", "approved")
+        .eq("public_name_consent", true)
+        .ilike("full_name", "%" + query + "%")
+        .order("full_name", { ascending: true })
+        .limit(15);
+      if (directoryError) {
+        console.error("Public participant directory failed:", directoryError.message);
+        return json(503, { error: "Pretraga trenutno nije dostupna." });
+      }
+      return json(200, { success: true, participants: participants || [] });
+    }
+
     if (action === "dashboard_identity") {
       const sessionToken = String(body?.session_token || "").trim();
       if (!/^[0-9a-f]{64}$/.test(sessionToken)) return json(401, { error: "Sesija nije ispravna ili je istekla." });
