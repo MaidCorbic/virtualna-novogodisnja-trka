@@ -439,7 +439,17 @@ function formatDecimal(value, language, digits = 1) {
 }
 function formatDate(value, language, options = { day: "2-digit", month: "short" }) {
   if (!validDate(value)) return "—";
-  return new Intl.DateTimeFormat(language === "de" ? "de-DE" : language === "en" ? "en-GB" : "bs-BA", {
+  if (language === "bs") {
+    const [year, month, day] = value.split("-").map(Number);
+    const months = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
+    const weekdays = ["ned", "pon", "uto", "sri", "čet", "pet", "sub"];
+    const date = new Date(Date.UTC(year, month - 1, day, 12));
+    const dayLabel = String(day).padStart(options.day === "2-digit" ? 2 : 1, "0") + ".";
+    const base = dayLabel + " " + months[month - 1];
+    const withYear = options.year ? base + " " + year : base;
+    return options.weekday ? weekdays[date.getUTCDay()] + ", " + withYear : withYear;
+  }
+  return new Intl.DateTimeFormat(language === "de" ? "de-DE" : "en-GB", {
     ...options, timeZone: "UTC"
   }).format(new Date(value + "T12:00:00Z"));
 }
