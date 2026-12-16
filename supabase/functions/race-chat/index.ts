@@ -63,6 +63,15 @@ function bibLabel(value: unknown, fallback: string): string {
   return Number.isInteger(bib) && bib > 0 ? "Trkač #" + String(bib).padStart(4, "0") : "Trkač " + fallback;
 }
 
+async function recordJoinEvent(db: any, eventKey: string, senderLabel: string) {
+  const label = cleanText(senderLabel).slice(0, 80);
+  if (label.length < 2) return;
+  const { error } = await db.from("race_chat_system_events").upsert({
+    event_key: eventKey, event_type: "join", sender_label: label
+  }, { onConflict: "event_key", ignoreDuplicates: true });
+  if (error) throw error;
+}
+
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") {
@@ -260,7 +269,7 @@ Deno.serve(async (req: Request) => {
           labelById[profile.id] = safeName || bibLabel(profile.bib_number, profile.participant_code);
         }
       }
-      return rows.map((row: Record<string, any>) => ({
+      const formattedMessages = rows.map((row: Record<string, any>) => ({
         id: row.id,
         sender_role: row.sender_role,
         sender_label: labelById[row.participant_id] || row.sender_label,
@@ -275,6 +284,7 @@ Deno.serve(async (req: Request) => {
         attachment_type: row.attachment_type || null,
         attachment_name: row.attachment_name || null,
         is_announcement: row.is_announcement === true,
+        is_system: false,
         reactions: Object.values((reactionsByMessage[row.id] || []).reduce((acc: any, item: any) => { const key=item.emoji; if(!acc[key]) acc[key]={emoji:key,count:0,mine:false}; acc[key].count++; acc[key].mine ||= item.mine; return acc; }, {})),
         pinned_at: row.pinned_at,
         created_at: row.created_at,
@@ -284,6 +294,17 @@ Deno.serve(async (req: Request) => {
         ...(adminMode ? { hidden_at: row.hidden_at, participant_id: row.participant_id } : {}),
         is_mine: participantId ? row.participant_id === participantId : guestSessionId ? row.guest_session_id === guestSessionId : false
       }));
+      const { data: systemEvents, error: systemEventsError } = await db.from("race_chat_system_events")
+        .select("id,event_type,sender_label,created_at").order("created_at", { ascending: false }).limit(500);
+      if (systemEventsError) throw systemEventsError;
+      const systemMessages = (systemEvents || []).map((event: any) => ({
+        id: "system-" + event.id, sender_role: "system", sender_label: "Zajednica",
+        body: event.event_type === "join" ? event.sender_label + " se pridružio/la razgovoru." : "Nova aktivnost u zajednici.",
+        created_at: event.created_at, reactions: [], is_system: true, is_mine: false
+      }));
+      return [...formattedMessages, ...systemMessages].sort((a: any, b: any) =>
+        new Date(a.created_at).getTime() - new Date(b.created_at).getTime()
+      );
     }
 
 
@@ -600,17 +621,19 @@ Deno.serve(async (req: Request) => {
         const ipHash = await keyedHash(serviceKey, "race-chat-auth-ip:" + ip);
         const { data: allowed, error: limitError } = await db.rpc("consume_race_chat_auth_attempt", { p_ip_hash: ipHash });
         if (limitError || allowed !== true) return json(429, { error: "Previše pokušaja otvaranja chata. Pokušaj ponovo kasnije." });
+        const nickname = cleanText(body?.nickname).split(/\s+/).filter(Boolean).join(" ").slice(0, 32);
+        if (nickname.length < 2 || nickname.length > 32) return json(400, { error: "Unesi ime od 2 do 32 znaka prije ulaska u chat." });
         const sessionToken = randomHex(32);
         const tokenHash = await keyedHash(serviceKey, "race-chat-guest-session:" + sessionToken);
         await db.from("race_chat_guest_sessions").delete().lt("expires_at", new Date(Date.now() - 86400000).toISOString());
-        const nickname = "Gost-" + randomHex(3).toUpperCase();
-        const { error: guestError } = await db.from("race_chat_guest_sessions").insert({
+        const { data: newGuest, error: guestError } = await db.from("race_chat_guest_sessions").insert({
           token_hash: tokenHash, nickname, expires_at: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString()
-        });
+        }).select("id").single();
         if (guestError) {
           console.error("Race chat guest session creation failed:", guestError.message);
           return json(503, { error: "Gostujući chat trenutno nije moguće otvoriti." });
         }
+        await recordJoinEvent(db, "guest:" + newGuest.id, nickname);
         return json(200, { success: true, guest_mode: true, session_token: sessionToken, sender_label: nickname, avatar_url: null, can_clear: false, expires_in: 2592000 });
       }
       const hasParticipantCredentials = Boolean(body?.participant_code || body?.access_token);
@@ -636,6 +659,8 @@ Deno.serve(async (req: Request) => {
         const permission = await scoped.rpc("has_event_admin_permission", { p_permission: "support.manage" });
         canClear = permission.data === true;
       }
+      const participantEventKey = "participant:" + result.participant.id + ":" + await keyedHash(serviceKey, "race-chat-session:" + sessionToken);
+      await recordJoinEvent(db, participantEventKey, result.senderLabel);
       return json(200, { success: true, session_token: sessionToken, sender_label: result.senderLabel, avatar_url: result.participant.chat_avatar_url || null, can_clear: canClear, expires_in: result.sessionToken ? 2592000 : 14400 });
     }
 
@@ -917,7 +942,7 @@ Deno.serve(async (req: Request) => {
       const messageId = String(body?.message_id || "");
       const reaction = String(body?.reaction || "");
       if (!/^[0-9a-f-]{36}$/i.test(messageId)) return json(400, { error: "Poruka nije ispravna." });
-      if (!["👍","❤️","😂","🔥","👏","😍","😮","😢","🙏","💯"].includes(reaction)) return json(400,{error:"Reakcija nije podržana."});
+      if (!["👍","❤️","😂","🔥","👏","😍","🎉","💪","😮","🙏","💯","😢"].includes(reaction)) return json(400,{error:"Reakcija nije podržana."});
       const session = await getParticipantSession(body?.session_token);
       let participantId: string | null = null;
       let guestSessionId: string | null = null;
@@ -971,7 +996,7 @@ Deno.serve(async (req: Request) => {
       const guest = await getGuestSession(body?.session_token);
       if (guest.error) return guest.error;
       const nickname = cleanText(body?.nickname).split(" ").filter(Boolean).join(" ").trim();
-      if (nickname.length < 5 || nickname.length > 32) return json(400, { error: "Ime mora imati između 5 i 32 znaka." });
+      if (nickname.length < 2 || nickname.length > 32) return json(400, { error: "Ime mora imati između 2 i 32 znaka." });
       const { error: updateError } = await db.from("race_chat_guest_sessions").update({ nickname }).eq("id", guest.id);
       if (updateError) throw updateError;
       return json(200, { success: true, nickname });
@@ -1020,6 +1045,8 @@ Deno.serve(async (req: Request) => {
       }
       const { error: clearError } = await db.from("race_chat_messages").delete().eq("room_key", "main");
       if (clearError) throw clearError;
+      const { error: systemClearError } = await db.from("race_chat_system_events").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+      if (systemClearError) throw systemClearError;
       return json(200, { success: true, cleared: ids.length });
     }
 
