@@ -75,7 +75,7 @@ function mount() {
   pinned.hidden = true;
   pinned.append(make("strong", "", "VAŽNA PORUKA ORGANIZATORA"), make("p", "race-messenger-pinned-body"));
   const auth = make("div", "race-messenger-auth");
-  auth.append(make("div", "race-messenger-auth-mark", "✓"), make("h3", "", "Pristup chatu"), make("p", "", "Ako si već prijavljen/a u Zoni za učesnike, chat će prepoznati tvoju sesiju i otvoriti se automatski. Ako nisi, prvo potvrdi svoju prijavu u Zoni za učesnike."));
+  auth.append(make("div", "race-messenger-auth-mark", "✓"), make("h3", "", "Pristup chatu"), make("p", "", "Chat je otvoren za sve posjetioce. Ako nisi prijavljen/a kao učesnik, ulaziš kao gost s automatskim nadimkom. Prijava učesnika omogućava i privatne poruke i profil."));
   const authForm = make("div", "race-messenger-auth-form");
   const authButton = make("button", "race-messenger-auth-button", "Otvori prijavu učesnika");
   authButton.type = "button";
@@ -427,10 +427,10 @@ function mount() {
     if (guestMode) return;
     participantCredentials = null;
     window.raceParticipantChatSession = null;
-    chatAutoLoginBlocked = true;
+    chatAutoLoginBlocked = false;
     void revoke();
     auth.hidden = false; chat.hidden = true;
-    authStatus.textContent = "Sesija učesnika je završena. Ponovo se prijavi u Zoni za učesnike za pristup chatu.";
+    authStatus.textContent = "Sesija učesnika je završena. Možeš nastaviti kao gost ili se ponovo prijaviti u Zoni za učesnike.";
   });
   profileButton.addEventListener("click", () => photoInput.click());
   photoInput.addEventListener("change", async () => {
