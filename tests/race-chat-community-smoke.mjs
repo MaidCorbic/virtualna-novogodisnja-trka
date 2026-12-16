@@ -122,6 +122,11 @@ assert.ok(status.includes('new CustomEvent("race-participant-authenticated"'), "
 assert.ok(edge.includes("hasParticipantCredentials ? await participantSession() : await authenticatedParticipant()"), "The Edge Function must validate participant credentials before creating a chat session");
 assert.ok(guestMigration.includes("public.race_chat_guest_sessions"), "Anonymous chat must use isolated guest sessions");
 assert.ok(guestMigration.includes("guest_session_id"), "Guest messages must be separated from participant identities");
+assert.ok(edge.includes('if (body?.resume_guest_session_token)'), "The Edge Function must resume an existing anonymous guest session without creating another one");
+assert.ok(edge.includes("getGuestSession(body.resume_guest_session_token)"), "Guest session resumption must validate the stored token server-side");
+assert.ok(widget.includes("vnt27-chat-guest-session"), "The browser must persist a guest chat session for reuse across page reloads");
+assert.ok(widget.includes("resume_guest_session_token:rememberedGuest.token"), "The widget must reuse a valid guest session instead of opening a new one");
+assert.ok(widget.includes("localStorage.setItem(rememberedGuestSessionKey"), "A successful guest session must be remembered until its server expiry");
 assert.ok(edge.includes('if (body?.guest === true)'), "The Edge Function must create explicit anonymous guest sessions");
 assert.ok(edge.includes("race-chat-guest-session:"), "Guest session tokens must be hashed server-side");
 assert.ok(edge.includes("guest_mode: true"), "Guest sessions must be marked as anonymous in the response");
