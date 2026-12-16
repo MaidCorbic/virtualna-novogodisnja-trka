@@ -187,8 +187,8 @@ html body #glavni-sadrzaj #provjera-statusa .participant-directory-option__meta 
   flex:none!important;
 }
 html body #glavni-sadrzaj #provjera-statusa .participant-directory-option__bib {
-  color:#667d8d!important;
-  -webkit-text-fill-color:#667d8d!important;
+  color:#506576!important;
+  -webkit-text-fill-color:#506576!important;
   font-size:9px!important;
   font-weight:800!important;
   letter-spacing:.08em!important;
@@ -216,8 +216,8 @@ html body #glavni-sadrzaj #provjera-statusa .participant-directory-option__vdot.
 html body #glavni-sadrzaj #provjera-statusa .participant-directory-option__vdot.is-unavailable {
   border-color:#dfe6eb!important;
   background:#f0f4f7!important;
-  color:#5f7482!important;
-  -webkit-text-fill-color:#5f7482!important;
+  color:#475b6b!important;
+  -webkit-text-fill-color:#475b6b!important;
 }
 html body #glavni-sadrzaj #provjera-statusa .participant-directory-option::after {
   content:"›";
