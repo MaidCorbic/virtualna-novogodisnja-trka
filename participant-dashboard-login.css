@@ -1320,3 +1320,42 @@ html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form .parti
     background-color:#102f48!important;
   }
 }
+
+
+/* VNT27 Race Performance Center — mobile readability refinements */
+#provjera-statusa .participant-performance-center .vnt-perf-range{
+  white-space:nowrap!important;
+}
+#provjera-statusa .participant-performance-center .vnt-perf-stat__value{
+  white-space:nowrap!important;
+  overflow-wrap:normal!important;
+}
+@media(max-width:760px){
+  #provjera-statusa .participant-performance-center .vnt-perf-ranges{
+    gap:4px!important;
+    padding:4px!important;
+  }
+  #provjera-statusa .participant-performance-center .vnt-perf-range{
+    padding:8px 2px!important;
+    font-size:8px!important;
+    letter-spacing:-.025em!important;
+    line-height:1!important;
+  }
+  #provjera-statusa .participant-performance-center .vnt-perf-stat{
+    padding:10px 8px!important;
+  }
+  #provjera-statusa .participant-performance-center .vnt-perf-stat__label{
+    font-size:7px!important;
+    letter-spacing:.045em!important;
+    line-height:1.2!important;
+  }
+  #provjera-statusa .participant-performance-center .vnt-perf-stat__value{
+    font-size:16px!important;
+    letter-spacing:-.055em!important;
+  }
+}
+@media(max-width:360px){
+  #provjera-statusa .participant-performance-center .vnt-perf-stat__value{
+    font-size:18px!important;
+  }
+}
