@@ -79,40 +79,148 @@ if (form && legacyForm) {
     const loading = document.createElement("div");
     loading.className = "public-progress-card__loading";
     loading.setAttribute("role", "status");
-    loading.innerHTML = '<span class="public-progress-card__spinner" aria-hidden="true"></span><span>Učitavamo odobrene aktivnosti i trkačke pokazatelje…</span>';
+    loading.innerHTML = '<span class="public-progress-card__spinner" aria-hidden="true"></span><span>Učitavamo odobrene aktivnosti i trkačku statistiku…</span>';
     card.append(loading);
 
     const participantCode = String(person.participant_code || "").trim();
     if (!/^VNT27-[0-9]{6}$/.test(participantCode)) {
       card.dataset.state = "error";
-      card.textContent = "Javna kartica napretka trenutno nije dostupna za ovaj profil.";
+      const error = document.createElement("p");
+      error.className = "public-progress-card__error";
+      error.textContent = "Javna kartica napretka trenutno nije dostupna za ovaj profil.";
+      card.replaceChildren(error);
       return;
     }
+
+    const numberValue = (value) => {
+      const number = Number(value);
+      return Number.isFinite(number) ? number : null;
+    };
+    const formatKm = (value) => Number(value).toLocaleString("bs-BA", { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + " km";
+    const formatShortDate = (value) => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value || ""))) return "Datum nije dostupan";
+      const date = new Date(String(value) + "T12:00:00Z");
+      if (Number.isNaN(date.getTime())) return "Datum nije dostupan";
+      return new Intl.DateTimeFormat("bs-BA", { day: "2-digit", month: "2-digit", timeZone: "UTC" }).format(date);
+    };
+    const appendSvg = (parent, name, attributes = {}, textContent = "") => {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+      Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, String(value)));
+      if (textContent) node.textContent = textContent;
+      parent.append(node);
+      return node;
+    };
+
+    const makeBarChart = (titleText, descriptionText, entries, accent = false) => {
+      const section = document.createElement("section");
+      section.className = "public-progress-card__chart-panel";
+      const heading = document.createElement("div");
+      heading.className = "public-progress-card__chart-heading";
+      const title = document.createElement("h4");
+      title.textContent = titleText;
+      const description = document.createElement("p");
+      description.textContent = descriptionText;
+      heading.append(title, description);
+      section.append(heading);
+
+      if (!entries.length) {
+        const empty = document.createElement("p");
+        empty.className = "public-progress-card__chart-empty";
+        empty.textContent = "Grafikon će se prikazati nakon prve odobrene aktivnosti.";
+        section.append(empty);
+        return section;
+      }
+
+      const width = 640;
+      const left = 166;
+      const right = 64;
+      const top = 18;
+      const rowHeight = 34;
+      const height = top + entries.length * rowHeight + 18;
+      const plotWidth = width - left - right;
+      const maxValue = Math.max(...entries.map((entry) => entry.value), 0.1);
+      const scaleMax = maxValue <= 2 ? Math.ceil(maxValue * 2) / 2 : Math.ceil(maxValue / 2) * 2;
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.classList.add("public-progress-card__chart-svg");
+      svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+      svg.setAttribute("role", "img");
+      svg.setAttribute("aria-label", titleText + ". " + entries.map((entry) => entry.label + ": " + formatKm(entry.value)).join("; "));
+      appendSvg(svg, "title", {}, titleText);
+      appendSvg(svg, "desc", {}, descriptionText + ". Vrijednosti su iz odobrenih aktivnosti učesnika.");
+      [0, 0.5, 1].forEach((fraction) => {
+        const x = left + plotWidth * fraction;
+        appendSvg(svg, "line", { x1: x, y1: top - 4, x2: x, y2: height - 14, class: "race-chart-gridline" });
+        appendSvg(svg, "text", { x, y: height - 1, "text-anchor": "middle", class: "race-chart-axis-label" },
+          (scaleMax * fraction).toLocaleString("bs-BA", { maximumFractionDigits: 1 }));
+      });
+      entries.forEach((entry, index) => {
+        const y = top + index * rowHeight;
+        const barWidth = Math.max(2, plotWidth * (entry.value / scaleMax));
+        appendSvg(svg, "text", { x: left - 12, y: y + 17, "text-anchor": "end", class: "race-chart-category" }, entry.label);
+        appendSvg(svg, "rect", {
+          x: left, y: y + 4, width: barWidth, height: 17, rx: 6,
+          class: accent ? "race-chart-bar race-chart-bar--gold" : "race-chart-bar"
+        });
+        appendSvg(svg, "text", { x: Math.min(width - 4, left + barWidth + 9), y: y + 17, class: "race-chart-value" },
+          entry.value.toLocaleString("bs-BA", { maximumFractionDigits: 2 }));
+      });
+      section.append(svg);
+      const unit = document.createElement("span");
+      unit.className = "public-progress-card__chart-unit";
+      unit.textContent = "Kilometri (km)";
+      section.append(unit);
+      return section;
+    };
 
     try {
       const { data, error } = await raceSupabase.rpc("get_public_participant_activity_card", { p_participant_code: participantCode });
       if (error) throw error;
-      if (!data) throw new Error("Javna kartica nije dostupna. Ime možda nije odobreno za javni prikaz.");
+      if (!data || typeof data !== "object" || Array.isArray(data)) {
+        throw new Error("Javna kartica nije dostupna. Ime možda nije odobreno za javni prikaz.");
+      }
 
-      const totalKm = Math.max(0, Number(data.total_km) || 0);
-      const activityCount = Math.max(0, Number(data.activity_count) || 0);
+      const labels = {
+        running: "Trčanje",
+        walking: "Hodanje",
+        hiking: "Planinarenje",
+        cycling: "Biciklizam",
+        swimming: "Plivanje",
+        ferata: "Ferata",
+        other: "Ostalo"
+      };
+      const activities = (Array.isArray(data.activities) ? data.activities : [])
+        .map((activity) => ({
+          ...activity,
+          distance: numberValue(activity.distance_km),
+          date: String(activity.activity_date || "")
+        }))
+        .filter((activity) => activity.distance > 0)
+        .sort((a, b) => b.date.localeCompare(a.date));
+      const serverTotal = numberValue(data.total_km);
+      const calculatedTotal = activities.reduce((sum, activity) => sum + activity.distance, 0);
+      const totalKm = Math.max(0, serverTotal === null ? calculatedTotal : serverTotal);
+      const activityCount = activities.length;
+      const activeDays = new Set(activities.map((activity) => activity.date).filter((date) => /^\d{4}-\d{2}-\d{2}$/.test(date))).size;
+      const longestActivity = activities.reduce((longest, activity) => Math.max(longest, activity.distance), 0);
       const targetKm = 4;
       const targetPercent = Math.min(100, Math.round((totalKm / targetKm) * 100));
+
       const headingRow = document.createElement("div");
       headingRow.className = "public-progress-card__heading";
       const headingGroup = document.createElement("div");
       const eyebrow = document.createElement("span");
       eyebrow.className = "public-progress-card__eyebrow";
-      eyebrow.textContent = "LIČNI REZULTAT · JAVNI PREGLED";
+      eyebrow.textContent = "VNT27 · RACE PERFORMANCE";
       const heading = document.createElement("h3");
       heading.textContent = String(data.display_name || person.display_name || "Trkački napredak");
       const intro = document.createElement("p");
       intro.className = "public-progress-card__meta";
-      intro.textContent = "BIB " + String(data.bib_number || person.bib_number || "—") + (data.club_name ? " · " + data.club_name : "");
+      intro.textContent = "STARTNI BROJ " + String(data.bib_number || person.bib_number || "—") +
+        (data.club_name ? "  ·  " + String(data.club_name) : "");
       headingGroup.append(eyebrow, heading, intro);
       const status = document.createElement("span");
       status.className = "public-progress-card__status" + (totalKm >= targetKm ? " is-complete" : "");
-      status.textContent = totalKm >= targetKm ? "CILJ OSTVAREN" : "U TOKU";
+      status.textContent = totalKm >= targetKm ? "CILJ OSTVAREN" : "TRKA U TOKU";
       headingRow.append(headingGroup, status);
 
       const goal = document.createElement("section");
@@ -120,7 +228,7 @@ if (form && legacyForm) {
       const goalTop = document.createElement("div");
       goalTop.className = "public-progress-card__goal-top";
       const goalLabel = document.createElement("strong");
-      goalLabel.textContent = "Tvoj cilj · 4 km";
+      goalLabel.textContent = "NAPREDAK PREMA CILJU · 4 KM";
       const goalValue = document.createElement("span");
       goalValue.textContent = totalKm.toLocaleString("bs-BA", { maximumFractionDigits: 2 }) + " / 4 km";
       goalTop.append(goalLabel, goalValue);
@@ -136,8 +244,8 @@ if (form && legacyForm) {
       track.append(fill);
       const goalNote = document.createElement("p");
       goalNote.textContent = totalKm >= targetKm
-        ? "Čestitamo — ostvario/la si minimalni cilj trke."
-        : "Preostalo do minimalnog cilja: " + (targetKm - totalKm).toLocaleString("bs-BA", { maximumFractionDigits: 2 }) + " km.";
+        ? "Minimalni cilj trke je ostvaren na osnovu odobrenih aktivnosti."
+        : "Do minimalnog cilja preostaje " + (targetKm - totalKm).toLocaleString("bs-BA", { maximumFractionDigits: 2 }) + " km.";
       goal.append(goalTop, track, goalNote);
 
       const metrics = document.createElement("div");
@@ -157,28 +265,77 @@ if (form && legacyForm) {
         }
         metrics.append(item);
       };
-      addMetric("UKUPNO KILOMETARA", totalKm.toLocaleString("bs-BA", { maximumFractionDigits: 2 }) + " km", "Samo odobrene aktivnosti", "is-distance");
-      addMetric("ODOBRENE AKTIVNOSTI", String(activityCount), "Potvrđeno od organizatora");
-      addMetric("PROSJEČNI PACE", formatPace(data.average_pace_seconds_per_km), "Samo trčanje s evidentiranim trajanjem");
-      const speed = Number(data.average_speed_kmh);
-      addMetric("PROSJEČNA BRZINA", Number.isFinite(speed) && speed > 0 ? speed.toLocaleString("bs-BA", { maximumFractionDigits: 2 }) + " km/h" : "—", "Na osnovu evidentiranog trajanja");
-      const vo2 = Number(data.estimated_vo2max);
-      addMetric("PROCJENA VO₂MAX", Number.isFinite(vo2) && vo2 > 0 ? vo2.toFixed(1) + " ml/kg/min" : "—", "Procjena, nije laboratorijsko mjerenje");
 
+      const paceValue = numberValue(data.average_pace_seconds_per_km);
+      const speedValue = numberValue(data.average_speed_kmh);
+      addMetric("UKUPNA KILOMETRAŽA", formatKm(totalKm), "Zbir odobrenih aktivnosti", "is-distance");
+      addMetric("ODOBRENE AKTIVNOSTI", String(activityCount), "Potvrđene od organizatora");
+      addMetric("AKTIVNI DANI", String(activeDays), "Različiti datumi aktivnosti");
+      addMetric("PROSJEČNI PACE", paceValue && paceValue > 0 ? formatPace(paceValue) : "—", "Samo trčanja s evidentiranim vremenom");
+      addMetric("PROSJEČNA BRZINA", speedValue && speedValue > 0
+        ? speedValue.toLocaleString("bs-BA", { maximumFractionDigits: 2 }) + " km/h" : "—",
+        "Iz ukupnog vremena i kilometraže trčanja");
+      addMetric("NAJDUŽA AKTIVNOST", activities.length ? formatKm(longestActivity) : "—", "Najduža pojedinačna odobrena aktivnost");
+
+      const fitness = document.createElement("section");
+      fitness.className = "public-progress-card__fitness";
+      const fitnessCopy = document.createElement("div");
+      const fitnessEyebrow = document.createElement("span");
+      fitnessEyebrow.textContent = "RUNNING FITNESS INDEX";
+      const fitnessTitle = document.createElement("h4");
+      fitnessTitle.textContent = "VDOT procjena";
+      const fitnessNote = document.createElement("p");
+      fitnessNote.textContent = "Daniels–Gilbert indeks izveden iz najboljeg evidentiranog trčanja s vremenom. Nije laboratorijsko mjerenje VO₂max.";
+      fitnessCopy.append(fitnessEyebrow, fitnessTitle, fitnessNote);
+      const fitnessValue = document.createElement("strong");
+      const vdot = numberValue(data.estimated_vo2max);
+      fitnessValue.textContent = vdot !== null && vdot >= 10 && vdot <= 90 ? vdot.toFixed(1) : "—";
+      fitness.append(fitnessCopy, fitnessValue);
+
+      const weekly = new Map();
+      const typeTotals = new Map();
+      activities.forEach((activity) => {
+        const label = labels[activity.activity_type] || "Ostalo";
+        typeTotals.set(label, (typeTotals.get(label) || 0) + activity.distance);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(activity.date)) return;
+        const date = new Date(activity.date + "T12:00:00Z");
+        if (Number.isNaN(date.getTime())) return;
+        const mondayOffset = (date.getUTCDay() + 6) % 7;
+        date.setUTCDate(date.getUTCDate() - mondayOffset);
+        const key = date.toISOString().slice(0, 10);
+        weekly.set(key, (weekly.get(key) || 0) + activity.distance);
+      });
+      const weeklyEntries = [...weekly.entries()].sort(([a], [b]) => a.localeCompare(b)).slice(-8).map(([week, value]) => {
+        const startDate = new Date(week + "T12:00:00Z");
+        const endDate = new Date(startDate);
+        endDate.setUTCDate(endDate.getUTCDate() + 6);
+        const label = formatShortDate(week) + "–" + formatShortDate(endDate.toISOString().slice(0, 10));
+        return { label, value };
+      });
+      const typeEntries = [...typeTotals.entries()].sort((a, b) => b[1] - a[1]).map(([label, value]) => ({ label, value }));
+
+      const charts = document.createElement("div");
+      charts.className = "public-progress-card__charts";
+      charts.append(
+        makeBarChart("Sedmični obim", "Zbir odobrenih kilometara po kalendarskoj sedmici.", weeklyEntries, true),
+        makeBarChart("Kilometraža po vrsti", "Raspodjela kilometara prema vrsti odobrene aktivnosti.", typeEntries, false)
+      );
+
+      const history = document.createElement("section");
+      history.className = "public-progress-card__history-section";
       const historyHeading = document.createElement("div");
       historyHeading.className = "public-progress-card__history-heading";
       const historyTitle = document.createElement("h4");
       historyTitle.textContent = "Historija aktivnosti";
       const historyCount = document.createElement("span");
-      historyCount.textContent = activityCount + (activityCount === 1 ? " aktivnost" : " aktivnosti");
+      historyCount.textContent = activityCount + (activityCount === 1 ? " odobrena aktivnost" : " odobrenih aktivnosti");
       historyHeading.append(historyTitle, historyCount);
       const list = document.createElement("div");
       list.className = "public-progress-card__history";
-      const activities = Array.isArray(data.activities) ? data.activities : [];
       if (!activities.length) {
         const empty = document.createElement("p");
         empty.className = "public-progress-card__history-empty";
-        empty.textContent = "Još nema odobrenih aktivnosti. Kada prva aktivnost bude potvrđena, pojavit će se ovdje.";
+        empty.textContent = "Još nema odobrenih aktivnosti. Kada organizator potvrdi prvu aktivnost, statistika i grafikoni će se automatski popuniti.";
         list.append(empty);
       } else {
         activities.forEach((activity) => {
@@ -186,16 +343,13 @@ if (form && legacyForm) {
           const detail = document.createElement("div");
           detail.className = "public-progress-card__activity-detail";
           const name = document.createElement("strong");
-          const labels = { running: "Trčanje", walking: "Hodanje", hiking: "Planinarenje", cycling: "Biciklizam", swimming: "Plivanje", ferata: "Ferata", other: "Ostalo" };
           name.textContent = labels[activity.activity_type] || "Aktivnost";
           const date = document.createElement("span");
-          date.textContent = activity.activity_date
-            ? new Intl.DateTimeFormat("bs-BA", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(String(activity.activity_date) + "T12:00:00Z"))
-            : "Datum nije dostupan";
+          date.textContent = formatShortDate(activity.date);
           detail.append(name, date);
           const distance = document.createElement("strong");
           distance.className = "public-progress-card__activity-distance";
-          distance.textContent = Number(activity.distance_km || 0).toLocaleString("bs-BA", { maximumFractionDigits: 2 }) + " km";
+          distance.textContent = formatKm(activity.distance);
           const duration = activity.duration_seconds ? document.createElement("small") : null;
           if (duration) duration.textContent = formatDuration(activity.duration_seconds);
           const result = document.createElement("div");
@@ -206,12 +360,13 @@ if (form && legacyForm) {
           list.append(row);
         });
       }
+      history.append(historyHeading, list);
 
-      const privacy = document.createElement("p");
-      privacy.className = "public-progress-card__privacy";
-      privacy.textContent = "Prikazane su samo odobrene aktivnosti. Statistike se automatski ažuriraju nakon odobrenja organizatora.";
+      const footer = document.createElement("p");
+      footer.className = "public-progress-card__privacy";
+      footer.textContent = "Prikazane su isključivo odobrene aktivnosti iz perioda trke. Podaci se osvježavaju automatski svakih 60 sekundi dok je profil otvoren.";
       card.dataset.state = "ready";
-      card.replaceChildren(headingRow, goal, metrics, historyHeading, list, privacy);
+      card.replaceChildren(headingRow, goal, metrics, fitness, charts, history, footer);
     } catch (error) {
       card.dataset.state = "error";
       const message = document.createElement("p");
@@ -220,6 +375,7 @@ if (form && legacyForm) {
       card.replaceChildren(message);
     }
   };
+
   const chooseParticipant = (person) => {
     activeOptionIndex = -1;
     search?.setAttribute("aria-expanded", "false");
