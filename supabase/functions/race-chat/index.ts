@@ -132,8 +132,9 @@ Deno.serve(async (req: Request) => {
       const tokenHash = await keyedHash(serviceKey, "race-chat-guest-session:" + token);
       const { data: guest, error } = await db.from("race_chat_guest_sessions")
         .select("id,nickname,avatar_url,expires_at,revoked_at").eq("token_hash", tokenHash).maybeSingle();
-      if (error || !guest || guest.revoked_at || new Date(guest.expires_at).getTime() <= Date.now()) {
-        return { error: json(401, { error: "Gostujuća chat sesija je istekla. Ponovo otvori chat." }) };
+      if (error) throw error;
+      if (!guest || guest.revoked_at || new Date(guest.expires_at).getTime() <= Date.now()) {
+        return { error: json(401, { error: "Gostujuća chat sesija je istekla ili je odjavljena. Otvori novu sesiju." }) };
       }
       return { id: guest.id, nickname: guest.nickname, avatarUrl: guest.avatar_url || null, senderLabel: guest.nickname, expiresAt: guest.expires_at };
     }
@@ -567,12 +568,19 @@ Deno.serve(async (req: Request) => {
         });
       }
       if (body?.resume_guest_session_token) {
-        const resumed = await getGuestSession(body.resume_guest_session_token);
-        if (resumed.error) return resumed.error;
-        const expiresIn = Math.max(1, Math.floor((new Date(resumed.expiresAt).getTime() - Date.now()) / 1000));
+        const token = String(body.resume_guest_session_token || "").trim();
+        if (!/^[0-9a-f]{64}$/i.test(token)) return json(401, { error: "Gostujuća chat sesija nije ispravna. Otvori novu sesiju." });
+        const tokenHash = await keyedHash(serviceKey, "race-chat-guest-session:" + token);
+        const { data: resumed, error: resumeError } = await db.from("race_chat_guest_sessions")
+          .select("id,nickname,avatar_url,revoked_at").eq("token_hash", tokenHash).maybeSingle();
+        if (resumeError) throw resumeError;
+        if (!resumed || resumed.revoked_at) return json(401, { error: "Gostujuća chat sesija je odjavljena. Otvori novu sesiju." });
+        const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+        const { error: renewError } = await db.from("race_chat_guest_sessions").update({ expires_at: expiresAt }).eq("id", resumed.id).is("revoked_at", null);
+        if (renewError) throw renewError;
         return json(200, {
-          success: true, guest_mode: true, session_token: String(body.resume_guest_session_token),
-          sender_label: resumed.senderLabel, avatar_url: resumed.avatarUrl, can_clear: false, expires_in: expiresIn
+          success: true, guest_mode: true, session_token: token,
+          sender_label: resumed.nickname, avatar_url: resumed.avatar_url || null, can_clear: false, expires_in: 2592000
         });
       }
       if (body?.guest === true) {
@@ -586,13 +594,13 @@ Deno.serve(async (req: Request) => {
         await db.from("race_chat_guest_sessions").delete().lt("expires_at", new Date(Date.now() - 86400000).toISOString());
         const nickname = "Gost-" + randomHex(3).toUpperCase();
         const { error: guestError } = await db.from("race_chat_guest_sessions").insert({
-          token_hash: tokenHash, nickname, expires_at: new Date(Date.now() + 4 * 60 * 60 * 1000).toISOString()
+          token_hash: tokenHash, nickname, expires_at: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString()
         });
         if (guestError) {
           console.error("Race chat guest session creation failed:", guestError.message);
           return json(503, { error: "Gostujući chat trenutno nije moguće otvoriti." });
         }
-        return json(200, { success: true, guest_mode: true, session_token: sessionToken, sender_label: nickname, avatar_url: null, can_clear: false, expires_in: 14400 });
+        return json(200, { success: true, guest_mode: true, session_token: sessionToken, sender_label: nickname, avatar_url: null, can_clear: false, expires_in: 2592000 });
       }
       const hasParticipantCredentials = Boolean(body?.participant_code || body?.access_token);
       const result = hasParticipantCredentials ? await participantSession() : await authenticatedParticipant();
@@ -885,6 +893,16 @@ Deno.serve(async (req: Request) => {
       if (error) throw error;
       const { data } = db.storage.from("race-chat-attachments").getPublicUrl(path);
       return json(200,{success:true,attachment_url:data.publicUrl,attachment_type:"image"});
+    }
+
+    if (action === "guest_profile_update") {
+      const guest = await getGuestSession(body?.session_token);
+      if (guest.error) return guest.error;
+      const nickname = cleanText(body?.nickname).split(" ").filter(Boolean).join(" ").trim();
+      if (nickname.length < 5 || nickname.length > 32) return json(400, { error: "Ime mora imati između 5 i 32 znaka." });
+      const { error: updateError } = await db.from("race_chat_guest_sessions").update({ nickname }).eq("id", guest.id);
+      if (updateError) throw updateError;
+      return json(200, { success: true, nickname });
     }
 
     if (action === "avatar_upload") {
