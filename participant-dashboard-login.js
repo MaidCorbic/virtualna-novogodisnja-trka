@@ -263,7 +263,6 @@ if (form && legacyForm) {
           "aria-label": entry.label + ": " + formatKm(entry.value) + ". Odaberi sedmicu.",
           "aria-pressed": "false"
         });
-        hit.addEventListener("click", () => selectWeek(index));
         hit.addEventListener("focus", () => selectWeek(index));
         hit.addEventListener("pointerenter", event => { if (event.pointerType === "mouse") selectWeek(index); });
         hit.addEventListener("click", () => selectWeek(index));
