@@ -131,11 +131,11 @@ Deno.serve(async (req: Request) => {
       if (!/^[0-9a-f]{64}$/i.test(token)) return { error: json(401, { error: "Chat sesija nije ispravna." }) };
       const tokenHash = await keyedHash(serviceKey, "race-chat-guest-session:" + token);
       const { data: guest, error } = await db.from("race_chat_guest_sessions")
-        .select("id,nickname,expires_at,revoked_at").eq("token_hash", tokenHash).maybeSingle();
+        .select("id,nickname,avatar_url,expires_at,revoked_at").eq("token_hash", tokenHash).maybeSingle();
       if (error || !guest || guest.revoked_at || new Date(guest.expires_at).getTime() <= Date.now()) {
         return { error: json(401, { error: "Gostujuća chat sesija je istekla. Ponovo otvori chat." }) };
       }
-      return { id: guest.id, nickname: guest.nickname, senderLabel: guest.nickname, expiresAt: guest.expires_at };
+      return { id: guest.id, nickname: guest.nickname, avatarUrl: guest.avatar_url || null, senderLabel: guest.nickname, expiresAt: guest.expires_at };
     }
 
     async function getParticipantSession(value: unknown): Promise<any> {
@@ -190,7 +190,7 @@ Deno.serve(async (req: Request) => {
 
     async function listMessages(participantId: string | null, adminMode: boolean, guestSessionId: string | null = null) {
       let query = db.from("race_chat_messages")
-        .select("id,room_key,sender_role,participant_id,guest_session_id,sender_label,body,reply_to,attachment_url,attachment_type,is_announcement,pinned_at,hidden_at,created_at,seen_at")
+        .select("id,room_key,sender_role,participant_id,guest_session_id,sender_label,body,reply_to,attachment_url,attachment_type,attachment_name,is_announcement,pinned_at,hidden_at,created_at,seen_at")
         .eq("room_key", "main").order("created_at", { ascending: false }).limit(500);
       if (!adminMode) query = query.is("hidden_at", null);
       const { data, error } = await query;
@@ -230,6 +230,13 @@ Deno.serve(async (req: Request) => {
         ...(replyResult.data || []).map((reply: Record<string, any>) => reply.participant_id)
       ].filter(Boolean))];
       const avatarById: Record<string, string> = {};
+      const guestAvatarById: Record<string, string> = {};
+      const guestIds = [...new Set(rows.map((row: Record<string, any>) => row.guest_session_id).filter(Boolean))];
+      if (guestIds.length) {
+        const { data: guestProfiles, error: guestProfilesError } = await db.from("race_chat_guest_sessions").select("id,avatar_url").in("id", guestIds);
+        if (guestProfilesError) throw guestProfilesError;
+        for (const profile of guestProfiles || []) if (profile.avatar_url) guestAvatarById[profile.id] = profile.avatar_url;
+      }
       const labelById: Record<string, string> = {};
       if (participantIds.length) {
         const { data: profiles, error: profileError } = await db.from("participants")
@@ -245,7 +252,7 @@ Deno.serve(async (req: Request) => {
         id: row.id,
         sender_role: row.sender_role,
         sender_label: labelById[row.participant_id] || row.sender_label,
-        avatar_url: avatarById[row.participant_id] || null,
+        avatar_url: avatarById[row.participant_id] || guestAvatarById[row.guest_session_id] || null,
         body: row.body,
         reply_to: row.reply_to || null,
         reply_preview: row.reply_to && replyById[row.reply_to] ? {
@@ -254,6 +261,7 @@ Deno.serve(async (req: Request) => {
         } : null,
         attachment_url: row.attachment_type === "voice" ? (voiceUrlByMessage[row.id] || null) : (row.attachment_url || null),
         attachment_type: row.attachment_type || null,
+        attachment_name: row.attachment_name || null,
         is_announcement: row.is_announcement === true,
         reactions: Object.values((reactionsByMessage[row.id] || []).reduce((acc: any, item: any) => { const key=item.emoji; if(!acc[key]) acc[key]={emoji:key,count:0,mine:false}; acc[key].count++; acc[key].mine ||= item.mine; return acc; }, {})),
         pinned_at: row.pinned_at,
@@ -564,7 +572,7 @@ Deno.serve(async (req: Request) => {
         const expiresIn = Math.max(1, Math.floor((new Date(resumed.expiresAt).getTime() - Date.now()) / 1000));
         return json(200, {
           success: true, guest_mode: true, session_token: String(body.resume_guest_session_token),
-          sender_label: resumed.senderLabel, avatar_url: null, can_clear: false, expires_in: expiresIn
+          sender_label: resumed.senderLabel, avatar_url: resumed.avatarUrl, can_clear: false, expires_in: expiresIn
         });
       }
       if (body?.guest === true) {
@@ -660,6 +668,7 @@ Deno.serve(async (req: Request) => {
     if (action === "send") {
       const messageText = cleanText(body?.message);
       const attachmentUrl = String(body?.attachment_url || "");
+      const attachmentName = String(body?.attachment_name || "").replace(/[\\/\\u0000-\\u001f]/g, "").trim().slice(0, 180);
       const voicePath = String(body?.voice_path || "");
       const attachmentType = String(body?.attachment_type || (attachmentUrl ? "image" : ""));
       const validAttachment = attachmentType === "image" && attachmentUrl.startsWith(supabaseUrl + "/storage/v1/object/public/race-chat-attachments/");
@@ -686,15 +695,15 @@ Deno.serve(async (req: Request) => {
           const { data: guestMessage, error: guestInsertError } = await db.from("race_chat_messages").insert({
             room_key: "main", sender_role: "guest", participant_id: null, admin_id: null, guest_session_id: guest.id,
             sender_label: guest.nickname, body: messageText || (validVoice ? "🎙 Glasovna poruka" : "📷 Fotografija"), reply_to: body?.reply_to || null,
-            attachment_url: validVoice ? voicePath : attachmentUrl || null, attachment_type: validVoice ? "voice" : attachmentUrl ? "image" : null, is_announcement: false
-          }).select("id,sender_role,sender_label,body,pinned_at,created_at,participant_id,guest_session_id,reply_to,attachment_url,attachment_type,is_announcement").single();
+            attachment_url: validVoice ? voicePath : attachmentUrl || null, attachment_type: validVoice ? "voice" : attachmentUrl ? "image" : null, attachment_name: validAttachment ? attachmentName || null : null, is_announcement: false
+          }).select("id,sender_role,sender_label,body,pinned_at,created_at,participant_id,guest_session_id,reply_to,attachment_url,attachment_type,attachment_name,is_announcement").single();
           if (guestInsertError) {
             console.error("Race chat guest message insert failed:", guestInsertError.message);
             return json(503, { error: "Poruku trenutno nije moguće poslati." });
           }
           return json(200, { success: true, message: {
             id: guestMessage.id, sender_role: guestMessage.sender_role, sender_label: guestMessage.sender_label,
-            body: guestMessage.body, reply_to: guestMessage.reply_to, attachment_url: guestMessage.attachment_url, attachment_type: guestMessage.attachment_type,
+            body: guestMessage.body, reply_to: guestMessage.reply_to, attachment_url: guestMessage.attachment_url, attachment_type: guestMessage.attachment_type, attachment_name: guestMessage.attachment_name,
             is_announcement: false, reactions: [], pinned_at: guestMessage.pinned_at, created_at: guestMessage.created_at, is_mine: true
           } });
         }
@@ -747,8 +756,9 @@ Deno.serve(async (req: Request) => {
         reply_to: body?.reply_to || null,
         attachment_url: validVoice ? voicePath : attachmentUrl || null,
         attachment_type: validVoice ? "voice" : attachmentUrl ? "image" : null,
+        attachment_name: validAttachment ? attachmentName || null : null,
         is_announcement: senderRole === "organizer" && body?.is_announcement === true
-      }).select("id,sender_role,sender_label,body,pinned_at,created_at,participant_id,reply_to,attachment_url,attachment_type,is_announcement").single();
+      }).select("id,sender_role,sender_label,body,pinned_at,created_at,participant_id,reply_to,attachment_url,attachment_type,attachment_name,is_announcement").single();
       if (insertError) {
         console.error("Race chat message insert failed:", insertError.message);
         return json(503, { error: "Poruku trenutno nije moguće poslati." });
@@ -764,7 +774,7 @@ Deno.serve(async (req: Request) => {
       }
       return json(200, { success: true, message: {
         id: message.id, sender_role: message.sender_role, sender_label: message.sender_label,
-        body: message.body, reply_to: message.reply_to, attachment_url: message.attachment_url, attachment_type: message.attachment_type, is_announcement: message.is_announcement, reactions: [], pinned_at: message.pinned_at, created_at: message.created_at,
+        body: message.body, reply_to: message.reply_to, attachment_url: message.attachment_url, attachment_type: message.attachment_type, attachment_name: message.attachment_name, is_announcement: message.is_announcement, reactions: [], pinned_at: message.pinned_at, created_at: message.created_at,
         is_mine: participantId ? message.participant_id === participantId : true
       } });
     }
@@ -782,6 +792,45 @@ Deno.serve(async (req: Request) => {
       const { data, error } = await db.from("race_chat_typing").select("participant_id,updated_at").neq("participant_id", session.participant.id).gt("updated_at", new Date(Date.now()-12000).toISOString());
       if (error) throw error;
       return json(200, { success:true, typing_count:(data||[]).length });
+    }
+
+    if (action === "delete") {
+      const messageId = String(body?.message_id || "");
+      if (!/^[0-9a-f-]{36}$/i.test(messageId)) return json(400, { error: "Poruka nije ispravna." });
+      const participantSession = await getParticipantSession(body?.session_token);
+      let participantId: string | null = null;
+      let guestSessionId: string | null = null;
+      if (participantSession.error) {
+        const guest = await getGuestSession(body?.session_token);
+        if (guest.error) return guest.error;
+        guestSessionId = guest.id;
+      } else participantId = participantSession.participant.id;
+      const { data: target, error: targetError } = await db.from("race_chat_messages")
+        .select("id,participant_id,guest_session_id,attachment_url,attachment_type")
+        .eq("id", messageId).eq("room_key", "main").is("hidden_at", null).maybeSingle();
+      if (targetError) throw targetError;
+      if (!target) return json(404, { error: "Poruka više nije dostupna." });
+      const ownsMessage = participantId ? target.participant_id === participantId : target.guest_session_id === guestSessionId;
+      if (!ownsMessage) return json(403, { error: "Možeš obrisati samo vlastite poruke." });
+      const { error: deleteError } = await db.from("race_chat_messages").update({
+        hidden_at: new Date().toISOString(), hidden_by: participantId,
+        body: "Poruka je obrisana.", attachment_url: null, attachment_type: null, attachment_name: null
+      }).eq("id", messageId);
+      if (deleteError) throw deleteError;
+      const fileUrl = String(target.attachment_url || "");
+      if (target.attachment_type === "voice" && fileUrl) {
+        const { error } = await db.storage.from("race-chat-voice").remove([fileUrl]);
+        if (error) console.warn("Deleted voice attachment cleanup failed:", error.message);
+      } else if (target.attachment_type === "image" && fileUrl) {
+        const marker = "/storage/v1/object/public/race-chat-attachments/";
+        const at = fileUrl.indexOf(marker);
+        if (at >= 0) {
+          const path = decodeURIComponent(fileUrl.slice(at + marker.length).split("?")[0]);
+          const { error } = await db.storage.from("race-chat-attachments").remove([path]);
+          if (error) console.warn("Deleted image attachment cleanup failed:", error.message);
+        }
+      }
+      return json(200, { success: true, deleted: true });
     }
 
     if (action === "react") {
@@ -840,20 +889,32 @@ Deno.serve(async (req: Request) => {
 
     if (action === "avatar_upload") {
       const session = await getParticipantSession(body?.session_token);
-      if (session.error) return session.error;
+      let ownerPrefix = "";
+      let participantId = "";
+      let guestId = "";
+      if (session.error) {
+        const guest = await getGuestSession(body?.session_token);
+        if (guest.error) return guest.error;
+        guestId = guest.id; ownerPrefix = "guest/" + guest.id;
+      } else { participantId = session.participant.id; ownerPrefix = participantId; }
       const mime = String(body?.mime_type || "").toLowerCase();
       const ext = mime === "image/jpeg" ? "jpg" : mime === "image/png" ? "png" : mime === "image/webp" ? "webp" : "";
       const encoded = String(body?.image_base64 || "").replace(/^data:[^;]+;base64,/, "");
-      if (!ext || !encoded || encoded.length > 2800000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) return json(400, { error: "Odaberi JPG, PNG ili WebP sliku do 2 MB." });
+      if (!ext || !encoded || encoded.length > 2800000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) return json(400, { error: "Odaberi JPG, PNG ili WebP sliku do 30 MB. Slika će biti optimizirana prije slanja." });
       const binary = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
       if (binary.byteLength > 2 * 1024 * 1024) return json(413, { error: "Slika može imati najviše 2 MB." });
-      const path = session.participant.id + "." + ext;
+      const path = ownerPrefix + "." + ext;
       const { error: uploadError } = await db.storage.from("race-chat-avatars").upload(path, binary, { contentType: mime, upsert: true, cacheControl: "3600" });
       if (uploadError) throw uploadError;
       const { data: publicData } = db.storage.from("race-chat-avatars").getPublicUrl(path);
       const avatarUrl = publicData.publicUrl + "?v=" + Date.now();
-      const { error: updateError } = await db.from("participants").update({ chat_avatar_url: avatarUrl }).eq("id", session.participant.id);
-      if (updateError) throw updateError;
+      if (participantId) {
+        const { error: updateError } = await db.from("participants").update({ chat_avatar_url: avatarUrl }).eq("id", participantId);
+        if (updateError) throw updateError;
+      } else {
+        const { error: updateError } = await db.from("race_chat_guest_sessions").update({ avatar_url: avatarUrl }).eq("id", guestId);
+        if (updateError) throw updateError;
+      }
       return json(200, { success: true, avatar_url: avatarUrl });
     }
 
