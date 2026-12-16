@@ -69,6 +69,16 @@ function renderMessages(items) {
     return;
   }
   for (const item of items) {
+    if (item.is_system) {
+      const systemCard = node("article", "race-chat-admin-message is-system");
+      systemCard.id = "admin-race-chat-" + item.id;
+      const systemHead = node("div", "race-chat-admin-message-head");
+      systemHead.append(node("strong", "", "SISTEMSKA OBAVIJEST"));
+      systemHead.append(node("time", "", dateLabel(item.created_at)));
+      systemCard.append(systemHead, node("p", "race-chat-admin-message-text", item.body || ""));
+      messagesHost.append(systemCard);
+      continue;
+    }
     const card = node("article", "race-chat-admin-message" + (item.sender_role === "organizer" ? " is-organizer" : "") + (item.hidden_at ? " is-hidden" : ""));
     card.id = "admin-race-chat-" + item.id;
     const head = node("div", "race-chat-admin-message-head");
