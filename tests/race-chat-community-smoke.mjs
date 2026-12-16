@@ -25,6 +25,12 @@ assert.ok(directReactionsMigration.includes("enable row level security"), "Priva
 assert.ok(directReactionsMigration.includes("revoke all on table public.race_chat_direct_reactions from anon, authenticated"), "Direct reactions must not be accessible from browser roles");
 assert.ok(directReactionsMigration.includes("grant all on table public.race_chat_direct_reactions to service_role"), "Direct reactions must be writable only through the service role");
 assert.ok(directReactionsMigration.includes("unique (message_id, participant_id, reaction)"), "A participant can add each reaction at most once per message");
+const dmReactionAction = edge.slice(edge.indexOf('if (action === "dm_react")'), edge.indexOf('if (action === "dm_send")'));
+assert.ok(dmReactionAction.includes("conversation.participant_low") && dmReactionAction.includes("conversation.participant_high"), "Private reaction writes must require membership in the conversation");
+assert.ok(dmReactionAction.includes('.eq("id", messageId).eq("conversation_id", conversationId)'), "Private reactions must target a message inside the selected conversation");
+assert.ok(dmReactionAction.includes("allowedReactions.includes(reaction)"), "Private reactions must enforce the supported emoji allowlist");
+assert.ok(edge.includes("aggregate.count++"), "Private-message reaction counts must be aggregated");
+assert.ok(edge.includes("aggregate.mine ||= row.participant_id === session.participant.id"), "The current participant's reaction state must be returned");
 assert.ok(edge.includes('db.from("race_chat_direct_reactions")'), "The Edge Function must persist private-message reactions");
 assert.ok(community.includes('action: "dm_react"'), "The private-message reaction UI must call the authenticated reaction action");
 assert.ok(community.includes("race-chat-dm-reaction-picker"), "Private messages must expose a reaction picker");
