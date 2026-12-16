@@ -1,13 +1,14 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [widget, community, edge, migration, html, css, worker] = await Promise.all([
+const [widget, community, edge, migration, html, css, messengerCss, worker] = await Promise.all([
   readFile(new URL("../race-chat-widget.js", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-community.js", import.meta.url), "utf8"),
   readFile(new URL("../supabase/functions/race-chat/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261215220000_race_chat_community_features.sql", import.meta.url), "utf8"),
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-community.css", import.meta.url), "utf8"),
+  readFile(new URL("../race-chat-messenger.css", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-sw.js", import.meta.url), "utf8")
 ]);
 
@@ -24,6 +25,14 @@ assert.ok(community.includes("MediaRecorder"), "Voice recording UI must use Medi
 assert.ok(community.includes("PushManager"), "Push subscription UI must be present");
 assert.ok(community.includes("race-chat-session-ended"), "Community UI must clean up on logout");
 assert.ok(html.includes("race-chat-community.js"), "Community module must load on web and mobile");
-assert.ok(css.includes("@media(max-width:640px)"), "Mobile chat styles must be present");
+assert.ok(html.includes("race-chat-messenger.css"), "Messenger workspace CSS must be linked");
+assert.ok(community.includes("race-chat-dm-layout"), "Private chat must use the Messenger conversation workspace");
+assert.ok(community.includes("race-chat-tab"), "Shared chat and private messages must be separated into tabs");
+assert.ok(community.includes("setInterval(refreshPrivate, 8000)"), "Active private conversations must refresh automatically");
+assert.ok(messengerCss.includes("@media(max-width:640px)"), "Messenger mobile layout must be present");
+assert.ok(messengerCss.includes(".race-chat-dm-panel.has-open-conversation"), "Mobile private threads must switch between list and thread");
+assert.ok(!edge.includes("full_name"), "Runner chat responses must not read or expose participant full names");
+assert.ok(edge.includes("eq(\"bib_number\", Number(targetCode))"), "Private chat creation must accept numeric BIB numbers too");
+assert.ok(css.includes("@media(max-width:640px)"), "Legacy responsive chat styles must remain available");
 assert.ok(worker.includes('addEventListener("push"'), "Service worker must handle push events");
 console.log("Race chat community feature contract checks passed.");
