@@ -1203,3 +1203,18 @@ html[data-theme="dark"] #glavni-sadrzaj #ucesce .steps-grid.steps-grid-six > .st
     display:none!important;
   }
 }
+
+
+/* Mobile activity cards: center labels and increase their size slightly. */
+@media (max-width:760px) {
+  html body #glavni-sadrzaj .activity-grid-premium > .activity-tile-premium {
+    align-items:center!important;
+    justify-content:center!important;
+    text-align:center!important;
+  }
+  html body #glavni-sadrzaj .activity-grid-premium > .activity-tile-premium strong {
+    width:100%!important;
+    text-align:center!important;
+    font-size:15px!important;
+  }
+}
