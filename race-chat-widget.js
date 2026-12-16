@@ -406,10 +406,10 @@ function mount() {
       const remembered = getRememberedChatSession();
       let payload;
       const rememberedGuest = getRememberedGuestSession();
-      if (credentials) {
-        payload = { action:"session", participant_code:credentials.code, access_token:credentials.token };
-      } else if (remembered) {
+      if (remembered) {
         payload = { action:"session", resume_session_token:remembered.token };
+      } else if (credentials) {
+        payload = { action:"session", participant_code:credentials.code, access_token:credentials.token };
       } else if (rememberedGuest) {
         payload = { action:"session", resume_guest_session_token:rememberedGuest.token };
       } else {
