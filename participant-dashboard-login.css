@@ -891,7 +891,7 @@ html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form .parti
 }
 @keyframes vnt-perf-bar-in{from{transform:scaleY(.08);opacity:.15}to{transform:scaleY(1);opacity:.88}}
 #provjera-statusa .vnt-perf-zero{fill:#c5d3d8}
-#provjera-statusa .vnt-perf-hit{fill:transparent;stroke:transparent;cursor:pointer}
+#provjera-statusa .vnt-perf-hit{fill:rgba(0,0,0,.001);stroke:transparent;cursor:pointer;pointer-events:all}
 #provjera-statusa .vnt-perf-hit.is-selected{
   fill:rgba(35,137,130,.09);stroke:rgba(35,137,130,.38);stroke-width:1.4;
 }
