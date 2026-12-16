@@ -1,0 +1,360 @@
+/* Participant progress — graphite glass shell and analytics workspace.
+   Loaded after the legacy and premium dashboard styles. */
+html body #glavni-sadrzaj #provjera-statusa.participant-status-card {
+  border: 1px solid transparent !important;
+  border-radius: 28px !important;
+  background:
+    radial-gradient(ellipse at 88% 0%, rgba(53,151,153,.10), transparent 36%) padding-box,
+    radial-gradient(ellipse at 0% 100%, rgba(178,137,76,.075), transparent 38%) padding-box,
+    linear-gradient(145deg,#05070b 0%,#080d13 48%,#0b1118 100%) padding-box,
+    linear-gradient(125deg,#030405 0%,#4a515a 26%,#151c23 48%,#1e7774 72%,#a27d4e 90%,#030405 100%) border-box !important;
+  color: #f4f8fc !important;
+  box-shadow:
+    0 28px 72px rgba(0,0,0,.42),
+    inset 0 1px 0 rgba(255,255,255,.08),
+    inset 0 0 0 1px rgba(255,255,255,.025) !important;
+}
+html body #glavni-sadrzaj #provjera-statusa.participant-status-card::before {
+  height: 2px !important;
+  opacity: .78 !important;
+  background: linear-gradient(90deg,rgba(211,175,113,.82),rgba(83,209,194,.74),rgba(211,175,113,.38)) !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .registration-card-heading {
+  max-width: 960px !important;
+  margin-bottom: 24px !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .registration-card-heading .section-kicker {
+  border-color: rgba(208,177,122,.30) !important;
+  background: rgba(255,255,255,.035) !important;
+  color: #e6c68f !important;
+  -webkit-text-fill-color: #e6c68f !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .registration-card-heading h2 {
+  color: #fbfdff !important;
+  -webkit-text-fill-color: #fbfdff !important;
+  text-shadow: 0 3px 25px rgba(0,0,0,.46) !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .registration-card-heading > p {
+  color: #c2ced8 !important;
+  -webkit-text-fill-color: #c2ced8 !important;
+  max-width: 820px !important;
+}
+html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form {
+  width: min(100%,960px) !important;
+  border: 1px solid rgba(177,199,215,.16) !important;
+  border-radius: 20px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(55,157,155,.075),transparent 42%),
+    linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018)) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.055),0 16px 34px rgba(0,0,0,.20) !important;
+}
+html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form label > span {
+  color: #dbe5ec !important;
+  -webkit-text-fill-color: #dbe5ec !important;
+}
+html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form .participant-search-hint,
+html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form [data-login-message] {
+  color: #b8c6d1 !important;
+  -webkit-text-fill-color: #b8c6d1 !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-legacy-login,
+html body #glavni-sadrzaj #provjera-statusa .participant-status-legend {
+  border: 1px solid rgba(173,198,214,.16) !important;
+  border-radius: 15px !important;
+  background: rgba(255,255,255,.025) !important;
+  color: #dbe5ed !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .participant-legacy-login > summary,
+html body #glavni-sadrzaj #provjera-statusa .participant-status-legend-summary {
+  color: #e9f0f5 !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .registration-form-status {
+  color: #b8c7d2 !important;
+}
+
+/* Main public performance canvas: a slightly lifted graphite surface inside the darker section. */
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card {
+  width: min(100%,1000px) !important;
+  max-width: 1000px !important;
+  margin: 22px auto 0 !important;
+  padding: clamp(19px,2.8vw,31px) !important;
+  border: 1px solid transparent !important;
+  border-radius: 25px !important;
+  background:
+    radial-gradient(ellipse at 94% 0%,rgba(45,170,163,.11),transparent 34%) padding-box,
+    radial-gradient(ellipse at 0% 100%,rgba(179,139,78,.07),transparent 38%) padding-box,
+    linear-gradient(150deg,#101820 0%,#0a1017 58%,#101821 100%) padding-box,
+    linear-gradient(130deg,#040608,#414c56 29%,#141d26 55%,#287f79 77%,#93744b 93%,#040608) border-box !important;
+  box-shadow: 0 24px 58px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.09) !important;
+}
+
+/* Analytics layout: toolbar, selected-period insights, then a deliberate chart grid. */
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__charts {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  gap: 15px !important;
+  margin-top: 22px !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__chart-toolbar {
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 14px 18px !important;
+  margin: 0 !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__chart-toolbar-copy {
+  display: grid !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__chart-toolbar-copy strong {
+  color: #fbfdff !important;
+  -webkit-text-fill-color: #fbfdff !important;
+  font-size: clamp(22px,2.5vw,29px) !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__chart-range {
+  display: block !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #c0ccd5 !important;
+  -webkit-text-fill-color: #c0ccd5 !important;
+  font-size: 9px !important;
+  font-weight: 850 !important;
+  letter-spacing: .105em !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__range-controls {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+  max-width: 100% !important;
+  padding: 5px !important;
+  border: 1px solid rgba(184,207,220,.18) !important;
+  border-radius: 14px !important;
+  background: rgba(0,0,0,.28) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.04) !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__range-button {
+  min-height: 38px !important;
+  padding: 8px 13px !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  color: #b9c8d3 !important;
+  -webkit-text-fill-color: #b9c8d3 !important;
+  font: 850 9px/1.1 Inter,system-ui,sans-serif !important;
+  letter-spacing: .075em !important;
+  cursor: pointer !important;
+  touch-action: manipulation !important;
+  transition: color .18s ease,background .18s ease,border-color .18s ease,transform .18s ease !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__range-button:hover {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  background: rgba(255,255,255,.07) !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__range-button[aria-pressed="true"] {
+  border-color: rgba(93,223,208,.42) !important;
+  background: linear-gradient(135deg,rgba(58,183,171,.25),rgba(255,255,255,.085)) !important;
+  color: #f5fffe !important;
+  -webkit-text-fill-color: #f5fffe !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.10),0 5px 16px rgba(0,0,0,.18) !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__range-button:focus-visible {
+  outline: 2px solid #edc987 !important;
+  outline-offset: 3px !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__insights {
+  display: grid !important;
+  grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+  align-items: stretch !important;
+  gap: 9px !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__insight {
+  position: relative !important;
+  display: grid !important;
+  align-content: start !important;
+  gap: 7px !important;
+  min-width: 0 !important;
+  min-height: 106px !important;
+  padding: 14px !important;
+  border: 1px solid transparent !important;
+  border-radius: 15px !important;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018)) padding-box,
+    linear-gradient(130deg,#030507,rgba(110,129,142,.50),#151e26,#040607) border-box !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.065),0 10px 24px rgba(0,0,0,.17) !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__insight.is-primary {
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(67,205,191,.10),transparent 60%) padding-box,
+    linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.02)) padding-box,
+    linear-gradient(130deg,#050708,#277b75,#17232c,#050708) border-box !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__insight.is-positive {
+  border-color: rgba(85,206,160,.34) !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__insight.is-caution {
+  border-color: rgba(219,174,112,.30) !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__insight-label {
+  color: #c6d2da !important;
+  -webkit-text-fill-color: #c6d2da !important;
+  font-size: 8px !important;
+  font-weight: 900 !important;
+  letter-spacing: .10em !important;
+  line-height: 1.35 !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__insight-value {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font-family: Sora,Inter,sans-serif !important;
+  font-size: clamp(18px,1.8vw,23px) !important;
+  font-weight: 900 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.04em !important;
+  overflow-wrap: anywhere !important;
+  font-variant-numeric: tabular-nums !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__insight-note {
+  color: #adbdc8 !important;
+  -webkit-text-fill-color: #adbdc8 !important;
+  font-size: 9px !important;
+  line-height: 1.45 !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__best-week {
+  grid-column: 1 / -1 !important;
+  margin: 0 !important;
+  padding: 9px 12px !important;
+  border: 1px solid rgba(218,184,128,.18) !important;
+  border-radius: 10px !important;
+  background: rgba(198,158,93,.055) !important;
+  color: #e5c68e !important;
+  -webkit-text-fill-color: #e5c68e !important;
+  font-size: 9px !important;
+  font-weight: 850 !important;
+  letter-spacing: .075em !important;
+  line-height: 1.5 !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__chart-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__chart-grid > .public-progress-card__chart-panel:first-child {
+  grid-column: 1 / -1 !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__chart-panel {
+  min-width: 0 !important;
+  padding: 18px !important;
+  border: 1px solid transparent !important;
+  border-radius: 18px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(62,177,172,.07),transparent 52%) padding-box,
+    linear-gradient(150deg,#151d25,#0b1016 72%,#111a22) padding-box,
+    linear-gradient(135deg,#030507,#3e4b56 34%,#17212a 68%,#07090c) border-box !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.07),0 13px 28px rgba(0,0,0,.19) !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__chart-heading h4 {
+  color: #f7fbfe !important;
+  -webkit-text-fill-color: #f7fbfe !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__chart-heading p {
+  color: #c0ccd5 !important;
+  -webkit-text-fill-color: #c0ccd5 !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__history-section {
+  margin-top: 24px !important;
+}
+html body #glavni-sadrzaj #provjera-statusa .public-progress-card__history-section > .public-progress-card__history-heading {
+  margin-bottom: 12px !important;
+}
+@media (max-width: 900px) {
+  html body #glavni-sadrzaj #provjera-statusa.participant-status-card {
+    padding: clamp(18px,3vw,25px) !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .public-progress-card__insights {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  }
+}
+@media (max-width: 680px) {
+  html body #glavni-sadrzaj #provjera-statusa.participant-status-card {
+    margin-top: 17px !important;
+    border-radius: 22px !important;
+    padding: 15px !important;
+    background:
+      radial-gradient(ellipse at 90% 0%,rgba(53,151,153,.085),transparent 35%) padding-box,
+      linear-gradient(150deg,#05070b 0%,#080d13 56%,#0b1118 100%) padding-box,
+      linear-gradient(125deg,#030405,#424c55 35%,#131d25 66%,#1e7774 84%,#030405) border-box !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form {
+    padding: 14px !important;
+    border-radius: 16px !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .public-progress-card {
+    padding: 16px !important;
+    border-radius: 20px !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .public-progress-card__chart-toolbar {
+    align-items: stretch !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .public-progress-card__range-controls {
+    display: grid !important;
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+    width: 100% !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .public-progress-card__range-button {
+    min-width: 0 !important;
+    min-height: 42px !important;
+    padding: 8px 4px !important;
+    font-size: 8px !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .public-progress-card__insights {
+    gap: 8px !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .public-progress-card__insight {
+    min-height: 98px !important;
+    padding: 12px !important;
+    border-radius: 13px !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .public-progress-card__insight-value {
+    font-size: 19px !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .public-progress-card__chart-grid {
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 10px !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .public-progress-card__chart-grid > .public-progress-card__chart-panel:first-child {
+    grid-column: auto !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .public-progress-card__chart-panel {
+    padding: 14px 12px !important;
+    border-radius: 15px !important;
+  }
+}
+@media (max-width: 380px) {
+  html body #glavni-sadrzaj #provjera-statusa.participant-status-card {
+    padding: 12px !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .public-progress-card__insight {
+    padding: 10px !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .public-progress-card__insight-label {
+    font-size: 7px !important;
+  }
+  html body #glavni-sadrzaj #provjera-statusa .public-progress-card__insight-value {
+    font-size: 17px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body #glavni-sadrzaj #provjera-statusa .public-progress-card__range-button {
+    transition: none !important;
+  }
+}
