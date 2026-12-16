@@ -804,12 +804,14 @@ html[data-theme="light"] #poredak .public-club-ranking-list > li {
 }
 @keyframes finisherGlowPulse {
   0%,100% {
+    transform:translateZ(0) scale(1);
     box-shadow:0 0 0 1px rgba(28,190,128,.18),0 0 8px rgba(20,190,126,.42),0 0 15px rgba(20,190,126,.22),inset 0 1px 0 rgba(255,255,255,.25);
     filter:saturate(1);
   }
   50% {
-    box-shadow:0 0 0 2px rgba(28,220,145,.3),0 0 15px rgba(20,220,142,.72),0 0 29px rgba(20,190,126,.42),inset 0 1px 0 rgba(255,255,255,.4);
-    filter:saturate(1.18);
+    transform:translateZ(0) scale(1.09);
+    box-shadow:0 0 0 3px rgba(28,220,145,.38),0 0 17px rgba(20,220,142,.82),0 0 32px rgba(20,190,126,.5),inset 0 1px 0 rgba(255,255,255,.48);
+    filter:saturate(1.22);
   }
 }
 @keyframes finisherShineSweep {
