@@ -20,15 +20,8 @@ if (form) {
     tokenToggle.setAttribute("aria-label", t(reveal ? "Sakrij pristupni token" : "Prikaži pristupni token"));
   });
   const sessionKey = "vnt27-participant-session";
-  const persistentSessionKey = "vnt27-participant-identity";
-  const participantSessionLifetime = 30 * 24 * 60 * 60 * 1000;
   try {
-    let saved = JSON.parse(localStorage.getItem(persistentSessionKey) || "null");
-    if (saved?.expiresAt && Number(saved.expiresAt) <= Date.now()) {
-      localStorage.removeItem(persistentSessionKey);
-      saved = null;
-    }
-    if (!saved) saved = JSON.parse(sessionStorage.getItem(sessionKey) || "null");
+    const saved = JSON.parse(sessionStorage.getItem(sessionKey) || "null");
     if (saved && typeof saved.code === "string" && typeof saved.token === "string") {
       form.elements.namedItem("participant_code").value = saved.code;
       form.elements.namedItem("access_token").value = saved.token;
@@ -182,13 +175,10 @@ if (form) {
         }));
       }
       if (remember?.checked) {
-        try {
-          const savedSession = { code: resolvedCode, token, expiresAt: Date.now() + participantSessionLifetime };
-          localStorage.setItem(persistentSessionKey, JSON.stringify(savedSession));
-          sessionStorage.setItem(sessionKey, JSON.stringify(savedSession));
-        } catch { message.textContent = t("Preglednik ne dozvoljava pamćenje pristupa. Nastavi bez automatske prijave."); }
+        try { sessionStorage.setItem(sessionKey, JSON.stringify({ code: resolvedCode, token })); }
+        catch { message.textContent = t("Preglednik ne dozvoljava čuvanje sesije. Nastavi bez pamćenja pristupa."); }
       } else {
-        try { localStorage.removeItem(persistentSessionKey); sessionStorage.removeItem(sessionKey); } catch {}
+        try { sessionStorage.removeItem(sessionKey); } catch {}
       }
       const profileResponse = await raceSupabase.rpc("get_participant_profile", {
         p_participant_code: resolvedCode, p_access_token: token
@@ -401,8 +391,8 @@ if (form) {
       const note = document.createElement("p");
       note.className = "participant-status-note";
       note.textContent = remember?.checked
-        ? t("Kilometri se računaju tek nakon odobrenja administratora. Potvrđena sesija je zapamćena na ovom uređaju do 30 dana ili do odjave.")
-        : t("Kilometri se računaju tek nakon odobrenja administratora. Pristup nije zapamćen na ovom uređaju.");
+        ? t("Kilometri se računaju tek nakon odobrenja administratora. Pristupni token je zapamćen samo u sesiji ove kartice i uklanja se zatvaranjem kartice.")
+        : t("Kilometri se računaju tek nakon odobrenja administratora. Pristupni token nije sačuvan u sesiji preglednika.");
       result.append(note);
 
       const endSession = document.createElement("button");
@@ -415,7 +405,7 @@ if (form) {
         if (/^[0-9a-f]{64}$/.test(activeToken)) {
           void raceSupabase.functions.invoke("activity-email-auth", { body: { action: "revoke", session_token: activeToken } });
         }
-        try { localStorage.removeItem(persistentSessionKey); sessionStorage.removeItem(sessionKey); } catch {}
+        try { sessionStorage.removeItem(sessionKey); } catch {}
         form.elements.namedItem("participant_code").value = "";
         form.elements.namedItem("access_token").value = "";
         if (remember) remember.checked = false;
