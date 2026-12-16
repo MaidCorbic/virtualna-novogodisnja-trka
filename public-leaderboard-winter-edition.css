@@ -865,3 +865,9 @@ html[data-theme="light"] #poredak .public-club-ranking-list > li {
     transform-origin:center!important;
   }
 }
+
+/* Mobile specificity fix: never show the NEW marker beside a participant who has finished.
+   Newly registered non-finishers keep the existing automatic NEW marker. */
+html body #poredak .leaderboard-table tbody tr.leaderboard-participant-finisher td:nth-child(2) .leaderboard-new-badge {
+  display: none !important;
+}
