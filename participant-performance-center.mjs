@@ -419,8 +419,9 @@ export function getPerformancePeriod(analysis, rangeKey, today = localTodayIso()
   const current = aggregatePeriod(analysis.activities, startDay, endDay);
   const previousEnd = startDay - 1;
   const previousStart = previousEnd - days + 1;
-  const previous = previousEnd >= analysis.startDay
-    ? aggregatePeriod(analysis.activities, Math.max(analysis.startDay, previousStart), previousEnd)
+  // Only compare equal-length windows fully contained in the event period.
+  const previous = previousStart >= analysis.startDay
+    ? aggregatePeriod(analysis.activities, previousStart, previousEnd)
     : null;
   return { current, previous, key: rangeKey, days: endDay - startDay + 1 };
 }
@@ -738,7 +739,6 @@ export function createParticipantPerformanceCenter(payload, options = {}) {
 
     const recordsSection = makeElement("section", "vnt-perf-records");
     recordsSection.append(
-      makeElement("div", "vnt-perf-section-heading", ""),
       makeElement("h4", "vnt-perf-section-title", copy.recordsTitle),
       makeElement("p", "vnt-perf-section-desc", copy.recordsIntro)
     );
