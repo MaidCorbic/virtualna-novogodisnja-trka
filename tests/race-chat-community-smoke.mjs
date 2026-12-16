@@ -52,6 +52,11 @@ assert.ok(edge.includes("sendPushToParticipants"), "Push delivery helper must be
 assert.ok(widget.includes("race-chat-session-ready"), "Widget must expose session lifecycle event");
 assert.ok(community.includes("MediaRecorder"), "Voice recording UI must use MediaRecorder");
 assert.ok(widget.includes("race-messenger-voice-button"), "The shared room must expose a voice recording control");
+assert.ok(widget.includes("guest_profile_update") && widget.includes("Ime gosta:"), "Guests must be able to rename their persistent chat profile");
+assert.ok(widget.includes("photoButton.addEventListener") && widget.includes("race-messenger-profile-photo"), "Guests must have a separate profile photo control");
+assert.ok(edge.includes("race_chat_guest_typing") && edge.includes("typing_names"), "Guest typing indicators must be persisted and return sender names");
+assert.ok(edge.includes("guest_profile_update") && edge.includes("expires_in: 2592000"), "Guest identity and sessions must persist for 30 days");
+
 assert.ok(widget.includes("messageAvatar") && widget.includes("item.avatar_url"), "Every shared-room message must show a profile photo or initials fallback");
 assert.ok(widget.includes('recordingTime.textContent = formatVoiceTime(elapsed) + " / 00:45"'), "Voice recording must show elapsed time against its 45-second limit");
 assert.ok(widget.includes('"Trajanje " + formatVoiceTime'), "Voice preview must show its duration before sending");

@@ -430,3 +430,9 @@
 #race-chat-messenger .race-messenger-unread{display:grid!important;place-items:center!important;min-width:20px!important;height:20px!important;padding:0 5px!important;border:2px solid #fff!important;border-radius:999px!important;background:#e34e55!important;color:#fff!important;font:900 10px/1 Inter,system-ui,sans-serif!important;box-shadow:0 2px 8px rgba(0,0,0,.2)!important}
 #race-chat-messenger .race-messenger-unread[hidden]{display:none!important}
 @media(max-width:640px){#race-chat-messenger .race-chat-online{width:auto!important;min-width:0!important;justify-content:center!important;flex:0 0 auto!important}#race-chat-messenger .race-chat-group-toolbar{align-items:center!important}}
+
+
+/* Guest profile controls: name and avatar can be changed independently. */
+#race-chat-messenger .race-messenger-profilebar{display:flex!important;align-items:center!important;gap:7px!important;flex-wrap:wrap!important}
+#race-chat-messenger .race-messenger-profile-photo{min-height:29px!important;padding:5px 10px!important;border:1px solid #d6e4e8!important;border-radius:99px!important;background:#eef6f5!important;color:#286e6a!important;font-size:10px!important;font-weight:800!important;cursor:pointer!important}
+#race-chat-messenger .race-messenger-profile-photo[hidden]{display:none!important}
