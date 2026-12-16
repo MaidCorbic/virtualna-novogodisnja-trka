@@ -813,7 +813,7 @@ Deno.serve(async (req: Request) => {
       const ownsMessage = participantId ? target.participant_id === participantId : target.guest_session_id === guestSessionId;
       if (!ownsMessage) return json(403, { error: "Možeš obrisati samo vlastite poruke." });
       const { error: deleteError } = await db.from("race_chat_messages").update({
-        hidden_at: new Date().toISOString(), hidden_by: participantId,
+        hidden_at: new Date().toISOString(), hidden_by: null,
         body: "Poruka je obrisana.", attachment_url: null, attachment_type: null, attachment_name: null
       }).eq("id", messageId);
       if (deleteError) throw deleteError;
