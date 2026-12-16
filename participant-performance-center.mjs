@@ -840,4 +840,3 @@ export function createParticipantPerformanceCenter(payload, options = {}) {
   return root;
 }
 
-export { getPerformancePeriod };
