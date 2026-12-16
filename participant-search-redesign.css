@@ -585,3 +585,37 @@ html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__privacy{
  html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__activity{align-items:flex-start!important}
 }
+
+
+/* Activity card header: centered participant identity, close control pinned right. */
+html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__header{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:54px!important;
+  padding:0 58px 14px!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__header>div{
+  flex:1 1 100%!important;
+  min-width:0!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak .public-participant-card h4{
+  margin:0 0 4px!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__bib{
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__close{
+  position:absolute!important;
+  top:0!important;
+  right:0!important;
+}
+@media(max-width:600px){
+  html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__header{
+    min-height:48px!important;
+    padding:0 54px 12px!important;
+  }
+}
