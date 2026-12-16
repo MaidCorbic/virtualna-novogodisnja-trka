@@ -112,7 +112,10 @@ try {
           color: style.color,
           backgroundColor: style.backgroundColor,
           backgroundImage: style.backgroundImage,
-          backdropFilter: style.backdropFilter || style.webkitBackdropFilter
+          backdropFilter: style.backdropFilter || style.webkitBackdropFilter,
+          whiteSpace: style.whiteSpace,
+          fontSize: style.fontSize,
+          overflowWrap: style.overflowWrap
         };
       };
       const outer = getComputedStyle(el);
@@ -125,7 +128,8 @@ try {
         stat: styleOf(".vnt-perf-stat"),
         statValue: styleOf(".vnt-perf-stat__value"),
         record: styleOf(".vnt-perf-record"),
-        recordValue: styleOf(".vnt-perf-record__value")
+        recordValue: styleOf(".vnt-perf-record__value"),
+        range: styleOf(".vnt-perf-range")
       };
     });
     assert.match(visualTheme.backgroundImage, /radial-gradient/,
@@ -152,6 +156,14 @@ try {
       "record cards use an amber glass accent gradient");
     assert.ok(isLightText(visualTheme.recordValue.color),
       "personal record values remain readable on dark glass");
+    assert.equal(visualTheme.range.whiteSpace, "nowrap",
+      "period labels stay on one line on mobile and desktop");
+    assert.equal(visualTheme.statValue.whiteSpace, "nowrap",
+      "KPI values never split inside their numeric unit");
+    if (viewport.width <= 760) {
+      assert.equal(visualTheme.statValue.fontSize, "16px",
+        "mobile KPI values use a compact readable size");
+    }
     assert.equal(await center.locator(".vnt-perf-range").count(), 4, "period selector exposes 7, 14, 30 day and event views");
     assert.equal(await center.locator(".vnt-perf-stat").count(), 3, "period comparison presents distance, activity count and active days");
     assert.equal(await center.locator(".vnt-perf-record").count(), 6, "personal records section has six data-backed records");
