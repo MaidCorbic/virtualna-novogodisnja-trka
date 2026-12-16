@@ -91,7 +91,8 @@ function mount() {
   const pendingThumb = make("img", "race-messenger-attachment-pending-thumb");
   pendingThumb.alt = "Pregled fotografije za slanje";
   const pendingMeta = make("div", "race-messenger-attachment-pending-meta");
-  pendingMeta.append(make("strong", "", "Fotografija spremna za slanje"), make("small", "", "Pregled priloga"));
+  const pendingMetaLabel = make("small", "", "Pregled priloga");
+  pendingMeta.append(make("strong", "", "Fotografija spremna za slanje"), pendingMetaLabel);
   const removeAttachment = make("button", "race-messenger-attachment-remove", "Ukloni");
   removeAttachment.type = "button";
   removeAttachment.setAttribute("aria-label", "Ukloni fotografiju iz poruke");
@@ -158,6 +159,7 @@ function mount() {
   let currentAvatarUrl = "";
   let currentReply = null;
   let pendingAttachment = null;
+  let pendingPreviewObjectUrl = "";
   let typingTimer = null;
   let canAnnounce = false;
   const savePreferences = () => { try { localStorage.setItem(prefKey, JSON.stringify(preferences)); } catch {} };
@@ -190,7 +192,7 @@ function mount() {
     if (!ctx) return;
     try {
       const now = ctx.currentTime;
-      const notes = kind === "typing" ? [{ f: 1180, at: 0, d: .035, v: .022 }] :
+      const notes = kind === "typing" ? [{ f: 1320, at: 0, d: .045, v: .065 }] :
         kind === "send" ? [{ f: 660, at: 0, d: .075, v: .045 }, { f: 880, at: .065, d: .11, v: .04 }] :
         [{ f: 740, at: 0, d: .16, v: .045 }, { f: 560, at: .12, d: .16, v: .035 }];
       for (const note of notes) {
@@ -428,7 +430,14 @@ function mount() {
   lightboxClose.addEventListener("click", closeAttachmentPreview);
   lightbox.addEventListener("click", event => { if (event.target === lightbox) closeAttachmentPreview(); });
   document.addEventListener("keydown", event => { if (event.key === "Escape" && !lightbox.hidden) closeAttachmentPreview(); });
-  const clearPendingAttachment = () => { pendingAttachment = null; pendingThumb.removeAttribute("src"); attachmentPreview.hidden = true; };
+  const clearPendingAttachment = () => {
+    pendingAttachment = null;
+    pendingThumb.removeAttribute("src");
+    attachmentPreview.hidden = true;
+    if (pendingPreviewObjectUrl) URL.revokeObjectURL(pendingPreviewObjectUrl);
+    pendingPreviewObjectUrl = "";
+    pendingMetaLabel.textContent = "Pregled priloga";
+  };
   removeAttachment.addEventListener("click", clearPendingAttachment);
 
   cancelReply.addEventListener("click",()=>{currentReply=null;replyBar.hidden=true;});
@@ -437,25 +446,68 @@ function mount() {
     const file=attachmentInput.files?.[0]; attachmentInput.value="";
     if(!file||!active)return;
     if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){setStatus("Odaberi JPG, PNG ili WebP fotografiju do 5 MB.",true);return;}
-    attachButton.disabled=true;setStatus("Učitavamo fotografiju…");
-    try{
-      const bitmap=await createImageBitmap(file);const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));
-      const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
-      canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();
+    attachButton.disabled=true;
+    removeAttachment.disabled=true;
+    pendingMetaLabel.textContent = "Pripremamo fotografiju…";
+    try {
+      // Show a local thumbnail immediately; do not make the user wait for the upload.
+      pendingPreviewObjectUrl = URL.createObjectURL(file);
+      pendingThumb.src = pendingPreviewObjectUrl;
+      attachmentPreview.hidden = false;
+      setStatus("Pregled fotografije je spreman. Učitavamo privitak…");
+
+      let bitmap;
+      if (typeof createImageBitmap === "function") {
+        try { bitmap = await createImageBitmap(file); } catch {}
+      }
+      if (!bitmap) {
+        bitmap = await new Promise((resolve, reject) => {
+          const image = new Image();
+          image.onload = () => resolve(image);
+          image.onerror = () => reject(new Error("Fotografiju nije moguće otvoriti na ovom uređaju."));
+          image.src = pendingPreviewObjectUrl;
+        });
+      }
+      const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));
+      const canvas=document.createElement("canvas");
+      canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+      canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+      const context=canvas.getContext("2d");
+      if (!context) throw new Error("Priprema fotografije nije uspjela.");
+      context.drawImage(bitmap,0,0,canvas.width,canvas.height);
+      bitmap.close?.();
       const data=canvas.toDataURL("image/jpeg",.82);
       const uploaded=await invoke({action:"attachment_upload",session_token:sessionToken,mime_type:"image/jpeg",image_base64:data.split(",")[1]});
       pendingAttachment={url:uploaded.attachment_url,type:uploaded.attachment_type||"image"};
-      pendingThumb.src = uploaded.attachment_url; attachmentPreview.hidden = false;
+      pendingThumb.src = uploaded.attachment_url;
+      if (pendingPreviewObjectUrl) URL.revokeObjectURL(pendingPreviewObjectUrl);
+      pendingPreviewObjectUrl = "";
+      pendingMetaLabel.textContent = "Pregled priloga";
       setStatus("Fotografija je spremna. Možeš dodati tekst ili je odmah poslati.");
-    }catch(e){setStatus(e.message||"Fotografiju nije moguće učitati.",true);}
-    finally{attachButton.disabled=false;}
+    } catch(e) {
+      clearPendingAttachment();
+      setStatus(e.message||"Fotografiju nije moguće učitati.",true);
+    } finally {
+      attachButton.disabled=false;
+      removeAttachment.disabled=false;
+    }
   });
   let typingLastSent=0;
   let lastTypingSoundAt=0;
+  const playTypingKeySound = () => {
+    const now = Date.now();
+    if (now - lastTypingSoundAt > 45) {
+      lastTypingSoundAt = now;
+      playUiSound("typing");
+    }
+  };
+  input.addEventListener("keydown", event => {
+    if (!active || event.ctrlKey || event.metaKey || event.altKey || event.key.length !== 1) return;
+    playTypingKeySound();
+  });
   input.addEventListener("beforeinput", event => {
     if (!active || !event.inputType?.startsWith("insert") || event.inputType === "insertFromPaste") return;
-    const now = Date.now();
-    if (now - lastTypingSoundAt > 38) { lastTypingSoundAt = now; playUiSound("typing"); }
+    playTypingKeySound();
   });
   input.addEventListener("input",()=>{
     if(!active)return;
