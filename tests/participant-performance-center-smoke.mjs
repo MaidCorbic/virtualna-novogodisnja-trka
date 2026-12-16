@@ -1,0 +1,168 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import { mkdirSync } from "node:fs";
+
+mkdirSync("artifacts", { recursive: true });
+const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
+const browser = await chromium.launch({ headless: true });
+const corsHeaders = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-methods": "POST, OPTIONS",
+  "access-control-allow-headers": "authorization, apikey, content-type, x-client-info, accept-profile, content-profile, prefer, x-supabase-api-version",
+  "content-type": "application/json; charset=utf-8"
+};
+const sampleActivities = [
+  { activity_type: "running", distance_km: 5, activity_date: "2026-12-15", duration_seconds: 1500 },
+  { activity_type: "walking", distance_km: 2, activity_date: "2026-12-16", duration_seconds: null },
+  { activity_type: "hiking", distance_km: 3, activity_date: "2026-12-17", duration_seconds: null },
+  { activity_type: "cycling", distance_km: 8, activity_date: "2026-12-18", duration_seconds: null },
+  { activity_type: "running", distance_km: 4, activity_date: "2026-12-19", duration_seconds: 1040 },
+  { activity_type: "running", distance_km: 5, activity_date: "2026-12-20", duration_seconds: 1250 },
+  { activity_type: "walking", distance_km: 1.5, activity_date: "2026-12-21", duration_seconds: null },
+  { activity_type: "swimming", distance_km: 2, activity_date: "2026-12-22", duration_seconds: null }
+];
+const performancePayload = {
+  participant_code: "VNT27-000321",
+  display_name: "Učesnik VNT27-000321",
+  bib_number: 321,
+  club_name: "Test klub",
+  event_start_date: "2026-12-15",
+  event_end_date: "2027-01-15",
+  target_km: 4,
+  total_km: 30.5,
+  activity_count: 8,
+  active_days: 8,
+  average_pace_seconds_per_km: 250,
+  average_speed_kmh: 14.4,
+  vdot_score: 42.6,
+  activities: sampleActivities
+};
+
+async function installRoutes(page, empty = false) {
+  await page.route("**/rest/v1/rpc/get_participant_status*", route => route.fulfill({
+    status: 200, headers: corsHeaders,
+    body: JSON.stringify({
+      participant_code: "VNT27-000321",
+      display_name: "Učesnik VNT27-000321",
+      registration_status: "approved",
+      club_name: "Test klub",
+      pending_activities: 0,
+      approved_activities: empty ? 0 : 8,
+      approved_kilometres: empty ? 0 : 30.5,
+      remaining_kilometres: empty ? 4 : 0,
+      achievement_approved: false,
+      verification_id: null,
+      activity_history: []
+    })
+  }));
+  await page.route("**/rest/v1/rpc/get_participant_profile*", route => route.fulfill({
+    status: 200, headers: corsHeaders,
+    body: JSON.stringify({ city: "Tuzla", country: "Bosna i Hercegovina", club_name: "Test klub", public_name_consent: false })
+  }));
+  await page.route("**/rest/v1/rpc/get_participant_badges*", route => route.fulfill({
+    status: 200, headers: corsHeaders, body: "[]"
+  }));
+  await page.route("**/rest/v1/rpc/get_participant_performance_card*", route => route.fulfill({
+    status: 200, headers: corsHeaders,
+    body: JSON.stringify(empty ? {
+      participant_code: "VNT27-000321",
+      display_name: "Učesnik VNT27-000321",
+      bib_number: 321,
+      event_start_date: "2026-12-15",
+      event_end_date: "2027-01-15",
+      target_km: 4,
+      total_km: 0,
+      activity_count: 0,
+      active_days: 0,
+      vdot_score: null,
+      activities: []
+    } : performancePayload)
+  }));
+}
+
+try {
+  for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844 }]) {
+    const page = await browser.newPage({ viewport });
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await installRoutes(page);
+    await page.goto(base, { waitUntil: "domcontentloaded" });
+    await page.locator("#baric-notice").evaluate(el => {
+      if (el) { el.hidden = true; el.setAttribute("aria-hidden", "true"); }
+    });
+    const panel = page.locator("#provjera-statusa");
+    await panel.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
+    const legacy = page.locator("details.participant-legacy-login");
+    await legacy.locator("summary").click();
+    await page.locator('#participant-status-form input[name="participant_code"]').fill("VNT27-000321");
+    await page.locator('#participant-status-form input[name="access_token"]').fill("a".repeat(64));
+    await page.locator('#participant-status-form button[type="submit"]').click();
+
+    const result = page.locator("#participant-status-result");
+    await result.waitFor({ state: "visible", timeout: 10000 });
+    const center = result.locator(".participant-performance-center").first();
+    await center.waitFor({ state: "visible", timeout: 10000 });
+    await center.getByText("Tvoja trkačka analitika").waitFor({ state: "visible" });
+    assert.equal(await center.locator(".vnt-perf-range").count(), 4, "period selector exposes 7, 14, 30 day and event views");
+    assert.equal(await center.locator(".vnt-perf-stat").count(), 3, "period comparison presents distance, activity count and active days");
+    assert.equal(await center.locator(".vnt-perf-record").count(), 6, "personal records section has six data-backed records");
+    assert.equal(await center.locator(".vnt-perf-insight").count() >= 3, true, "race insights are generated from approved activity data");
+    assert.ok(await center.locator(".vnt-perf-hit").count() > 0, "daily and weekly charts expose interactive touch/keyboard targets");
+    assert.ok(await center.locator(".vnt-perf-legend__item").count() >= 4, "activity mix has interactive categories");
+    assert.match(await center.innerText(), /42,6/, "VDOT estimate is shown from the secure RPC response");
+
+    await center.locator('.vnt-perf-range[data-range="7"]').click();
+    assert.equal(await center.locator('.vnt-perf-range[data-range="7"]').getAttribute("aria-pressed"), "true", "selected period state is accessible");
+    assert.ok(await center.locator(".vnt-perf-chart-detail").count() >= 2, "selected chart points show details");
+    await center.locator(".vnt-perf-hit").first().click();
+    assert.match(await center.locator(".vnt-perf-chart-detail").first().innerText(), /km/, "selecting a day reveals approved distance");
+    await center.locator(".vnt-perf-legend__item").first().click();
+    assert.equal(await center.locator(".vnt-perf-legend__item").first().getAttribute("aria-pressed"), "true", "activity mix selection exposes its state");
+
+    await page.evaluate(() => {
+      document.documentElement.lang = "en";
+      document.dispatchEvent(new Event("race-language-change"));
+    });
+    await center.getByText("Your running analytics").waitFor({ state: "visible" });
+    await page.evaluate(() => {
+      document.documentElement.lang = "de";
+      document.dispatchEvent(new Event("race-language-change"));
+    });
+    await center.getByText("Deine Laufanalyse").waitFor({ state: "visible" });
+    await page.evaluate(() => {
+      document.documentElement.lang = "bs";
+      document.dispatchEvent(new Event("race-language-change"));
+    });
+    await center.getByText("Tvoja trkačka analitika").waitFor({ state: "visible" });
+
+    const centerBox = await center.boundingBox();
+    assert.ok(centerBox && centerBox.width <= viewport.width, "performance center fits the desktop/mobile viewport");
+    const overflow = await center.evaluate(el => el.scrollWidth > el.clientWidth + 1);
+    assert.equal(overflow, false, "performance center has no internal horizontal overflow");
+    assert.deepEqual(errors, [], "private analytics panel has no browser runtime errors");
+    await panel.screenshot({ path: `artifacts/participant-performance-${viewport.width}.png` });
+    await page.close();
+  }
+
+  const emptyPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const emptyErrors = [];
+  emptyPage.on("pageerror", error => emptyErrors.push(error.message));
+  await installRoutes(emptyPage, true);
+  await emptyPage.goto(base, { waitUntil: "domcontentloaded" });
+  await emptyPage.locator("#baric-notice").evaluate(el => { if (el) el.hidden = true; });
+  await emptyPage.locator("#provjera-statusa").evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
+  await emptyPage.locator("details.participant-legacy-login summary").click();
+  await emptyPage.locator('#participant-status-form input[name="participant_code"]').fill("VNT27-000321");
+  await emptyPage.locator('#participant-status-form input[name="access_token"]').fill("a".repeat(64));
+  await emptyPage.locator('#participant-status-form button[type="submit"]').click();
+  const emptyCenter = emptyPage.locator("#participant-status-result .participant-performance-center").first();
+  await emptyCenter.waitFor({ state: "visible", timeout: 10000 });
+  assert.equal(await emptyCenter.locator(".vnt-perf-record").count(), 6, "empty profiles retain stable record layout");
+  assert.ok(await emptyCenter.locator(".vnt-perf-empty").count() >= 2, "empty profiles receive explicit chart states");
+  assert.deepEqual(emptyErrors, [], "empty data does not cause runtime errors");
+  await emptyPage.close();
+
+  console.log("PASS: private token-authenticated Race Performance Center, periods, charts, records, insights, localization, responsive layout and empty-state behavior.");
+} finally {
+  await browser.close();
+}
