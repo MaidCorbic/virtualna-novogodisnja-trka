@@ -22,7 +22,6 @@ if (form && legacyForm) {
   let searchSequence = 0;
   let requestSequence = 0;
   let selectedParticipantCode = "";
-  let progressRefreshTimer = 0;
   let activeOptionIndex = -1;
 
   const normalizeQuery = (value) => String(value || "").trim().replace(/\s+/g, " ");
@@ -32,8 +31,6 @@ if (form && legacyForm) {
     return Number.isFinite(score) && score >= 10 && score <= 90 ? score.toFixed(1).replace(".", ",") : null;
   };
   const clearSelection = () => {
-    if (progressRefreshTimer) window.clearInterval(progressRefreshTimer);
-    progressRefreshTimer = 0;
     selectedParticipantCode = "";
     selectedView.hidden = true;
     selectedView.textContent = "";
@@ -639,7 +636,7 @@ if (form && legacyForm) {
 
       const footer = document.createElement("p");
       footer.className = "public-progress-card__privacy";
-      footer.textContent = "Prikazane su isključivo odobrene aktivnosti iz perioda trke. Podaci se osvježavaju automatski svakih 60 sekundi dok je profil otvoren.";
+      footer.textContent = "Prikazane su isključivo odobrene aktivnosti iz perioda trke. Podaci se učitavaju na zahtjev i ne zahtijevaju e-mail prijavu.";
       card.dataset.state = "ready";
       card.replaceChildren(headingRow, goal, metrics, fitness, charts, trainingLog, history, footer);
     } catch (error) {
@@ -660,10 +657,7 @@ if (form && legacyForm) {
     search.value = String(person.display_name || ""); resetChallenge(); requestButton.hidden = false;
     say("Javni trkački napredak je učitan. E-mail prijava je odvojena opcija za privatni profil.");
     void loadPublicProgress(person);
-    if (progressRefreshTimer) window.clearInterval(progressRefreshTimer);
-    progressRefreshTimer = window.setInterval(() => {
-      if (!document.hidden && selectedParticipantCode === String(person.participant_code || "")) void loadPublicProgress(person);
-    }, 60000);
+
   };
 
   const fillDirectory = async (query, sequence) => {
@@ -792,7 +786,7 @@ if (form && legacyForm) {
       return;
     }
     say("Pretraga će se pokrenuti nakon kratke pauze…");
-    timer = setTimeout(() => fillDirectory(query, sequence), 220);
+    timer = setTimeout(() => fillDirectory(query, sequence), 650);
   });
 
   emailToggle?.addEventListener("click", () => {
