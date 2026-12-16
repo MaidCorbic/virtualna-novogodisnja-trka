@@ -609,13 +609,11 @@ if (form && legacyForm) {
           cursor.setUTCDate(cursor.getUTCDate() + 7);
         }
       }
-      const paceEntries = timedRuns.sort((a, b) => a.date.localeCompare(b.date)).slice(-8);
-      const typeEntries = [...typeTotals.entries()]
-        .sort((a, b) => b[1] - a[1])
-        .map(([label, value]) => ({ label, value }));
+      const paceEntries = timedRuns.sort((a, b) => a.date.localeCompare(b.date));
 
-      const charts = document.createElement("div");
+      const charts = document.createElement("section");
       charts.className = "public-progress-card__charts";
+      charts.setAttribute("aria-label", "Interaktivna analitika napretka");
       const chartToolbar = document.createElement("div");
       chartToolbar.className = "public-progress-card__chart-toolbar";
       const chartIntro = document.createElement("div");
@@ -624,16 +622,140 @@ if (form && legacyForm) {
       chartEyebrow.textContent = "ANALITIKA NAPRETKA";
       const chartTitle = document.createElement("strong");
       chartTitle.textContent = "Tvoji trendovi";
-      chartIntro.append(chartEyebrow, chartTitle);
       const chartRange = document.createElement("span");
       chartRange.className = "public-progress-card__chart-range";
-      chartRange.textContent = "Period događaja";
-      chartToolbar.append(chartIntro, chartRange);
-      charts.append(chartToolbar,
-        makeWeeklyVolumeChart(weeklyEntries),
-        makePaceTrendChart(paceEntries),
-        makeActivityMixChart(typeEntries)
-      );
+      chartRange.setAttribute("aria-live", "polite");
+      chartRange.textContent = "Odaberi period analize";
+      chartIntro.append(chartEyebrow, chartTitle, chartRange);
+
+      const rangeControls = document.createElement("div");
+      rangeControls.className = "public-progress-card__range-controls";
+      rangeControls.setAttribute("role", "group");
+      rangeControls.setAttribute("aria-label", "Period analize");
+      const rangeOptions = [
+        { key: "4", label: "4 SEDMICE", weeks: 4 },
+        { key: "8", label: "8 SEDMICA", weeks: 8 },
+        { key: "all", label: "SVE", weeks: null }
+      ];
+      const rangeButtons = new Map();
+      rangeOptions.forEach(option => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "public-progress-card__range-button";
+        button.textContent = option.label;
+        button.dataset.range = option.key;
+        button.setAttribute("aria-pressed", "false");
+        button.addEventListener("click", () => renderAnalytics(option.key));
+        rangeButtons.set(option.key, button);
+        rangeControls.append(button);
+      });
+      chartToolbar.append(chartIntro, rangeControls);
+
+      const insightGrid = document.createElement("div");
+      insightGrid.className = "public-progress-card__insights";
+      insightGrid.setAttribute("aria-label", "Sažetak odabranog perioda");
+      insightGrid.setAttribute("aria-live", "polite");
+      const chartGrid = document.createElement("div");
+      chartGrid.className = "public-progress-card__chart-grid";
+      charts.append(chartToolbar, insightGrid, chartGrid);
+
+      const addInsight = (label, value, hint, modifier = "") => {
+        const item = document.createElement("article");
+        item.className = "public-progress-card__insight" + (modifier ? " " + modifier : "");
+        const caption = document.createElement("span");
+        caption.className = "public-progress-card__insight-label";
+        caption.textContent = label;
+        const strong = document.createElement("strong");
+        strong.className = "public-progress-card__insight-value";
+        strong.textContent = value;
+        const note = document.createElement("small");
+        note.className = "public-progress-card__insight-note";
+        note.textContent = hint;
+        item.append(caption, strong, note);
+        insightGrid.append(item);
+      };
+
+      const renderAnalytics = (rangeKey) => {
+        const selectedOption = rangeOptions.find(option => option.key === rangeKey) || rangeOptions[0];
+        const selectedWeeks = selectedOption.weeks === null
+          ? weeklyEntries
+          : weeklyEntries.slice(-selectedOption.weeks);
+        const firstDate = selectedWeeks[0]?.start || null;
+        const lastDate = selectedWeeks[selectedWeeks.length - 1]?.end || chartThrough?.toISOString().slice(0, 10) || null;
+        const selectedActivities = activities.filter(activity => {
+          if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(activity.date)) return selectedOption.weeks === null;
+          return (!firstDate || activity.date >= firstDate) && (!lastDate || activity.date <= lastDate);
+        });
+        const selectedPace = paceEntries.filter(entry =>
+          (!firstDate || entry.date >= firstDate) && (!lastDate || entry.date <= lastDate)
+        );
+        const selectedTypes = new Map();
+        selectedActivities.forEach(activity => {
+          const label = labels[activity.activity_type] || "Ostalo";
+          selectedTypes.set(label, (selectedTypes.get(label) || 0) + activity.distance);
+        });
+        const typeEntries = [...selectedTypes.entries()]
+          .sort((a, b) => b[1] - a[1])
+          .map(([label, value]) => ({ label, value }));
+
+        const periodKm = selectedWeeks.length
+          ? selectedWeeks.reduce((sum, entry) => sum + entry.value, 0)
+          : selectedActivities.reduce((sum, activity) => sum + activity.distance, 0);
+        const activeDateCount = new Set(selectedActivities.map(activity => activity.date).filter(Boolean)).size;
+        const activeWeekCount = selectedWeeks.filter(entry => entry.value > 0).length;
+        const bestWeek = selectedWeeks.reduce((best, entry) => !best || entry.value > best.value ? entry : best, null);
+        const startIndex = weeklyEntries.length - selectedWeeks.length;
+        const previousWeeks = selectedOption.weeks === null || !selectedWeeks.length
+          ? []
+          : weeklyEntries.slice(Math.max(0, startIndex - selectedWeeks.length), startIndex);
+        const hasComparablePeriod = selectedWeeks.length > 0 && previousWeeks.length === selectedWeeks.length;
+        const previousKm = previousWeeks.reduce((sum, entry) => sum + entry.value, 0);
+        let changeValue = "—";
+        let changeHint = "Nema dovoljno prethodnih sedmica za poređenje.";
+        let changeModifier = "";
+        if (hasComparablePeriod) {
+          const deltaKm = periodKm - previousKm;
+          if (previousKm > 0) {
+            const percentage = Math.round((deltaKm / previousKm) * 100);
+            changeValue = (deltaKm > 0 ? "+" : "") + formatKm(deltaKm);
+            changeHint = (percentage > 0 ? "+" : "") + percentage + "% u odnosu na prethodni period";
+            changeModifier = deltaKm > 0 ? "is-positive" : (deltaKm < 0 ? "is-caution" : "");
+          } else if (periodKm > 0) {
+            changeValue = "+" + formatKm(periodKm);
+            changeHint = "Povratak aktivnosti nakon perioda bez kilometraže.";
+            changeModifier = "is-positive";
+          } else {
+            changeValue = "0 km";
+            changeHint = "Bez odobrene kilometraže u oba perioda.";
+          }
+        }
+        insightGrid.replaceChildren();
+        addInsight("UKUPNO U PERIODU", formatKm(periodKm), selectedWeeks.length
+          ? "Odobrena kilometraža za " + selectedWeeks.length + (selectedWeeks.length === 1 ? " sedmicu." : " sedmica.")
+          : "Nema datiranih sedmica za odabrani interval.", "is-primary");
+        addInsight("PROMJENA OBIMA", changeValue, changeHint, changeModifier);
+        addInsight("AKTIVNE SEDMICE", selectedWeeks.length ? activeWeekCount + " / " + selectedWeeks.length : "—",
+          selectedWeeks.length ? "Sedmice s najmanje jednom odobrenom aktivnošću." : "Sedmični podaci nisu dostupni.");
+        addInsight("PROSJEK PO AKTIVNOM DANU", activeDateCount ? formatKm(periodKm / activeDateCount) : "—",
+          activeDateCount ? "Na osnovu " + activeDateCount + (activeDateCount === 1 ? " aktivnog dana." : " aktivnih dana.") : "Pojavit će se nakon prve aktivnosti s datumom.");
+        if (bestWeek && bestWeek.value > 0) {
+          const best = document.createElement("p");
+          best.className = "public-progress-card__best-week";
+          best.textContent = "NAJJAČA SEDMICA · " + formatWeekRange(bestWeek.start, bestWeek.end) + " · " + formatKm(bestWeek.value);
+          insightGrid.append(best);
+        }
+
+        rangeButtons.forEach((button, key) => button.setAttribute("aria-pressed", String(key === selectedOption.key)));
+        chartRange.textContent = selectedWeeks.length
+          ? "PRIKAZ: " + (selectedOption.weeks === null ? "CIJELI PERIOD" : "POSLJEDNJIH " + selectedWeeks.length + (selectedWeeks.length === 1 ? " SEDMICA" : " SEDMICA"))
+          : "NEMA DATIRANIH AKTIVNOSTI";
+        chartGrid.replaceChildren(
+          makeWeeklyVolumeChart(selectedWeeks),
+          makePaceTrendChart(selectedPace),
+          makeActivityMixChart(typeEntries)
+        );
+      };
+      renderAnalytics("4");
 
 
       const history = document.createElement("section");
