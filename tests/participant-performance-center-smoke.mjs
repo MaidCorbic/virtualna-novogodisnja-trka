@@ -109,7 +109,8 @@ try {
     assert.equal(await center.locator(".vnt-perf-insight").count() >= 3, true, "race insights are generated from approved activity data");
     assert.ok(await center.locator(".vnt-perf-hit").count() > 0, "daily and weekly charts expose interactive touch/keyboard targets");
     assert.ok(await center.locator(".vnt-perf-legend__item").count() >= 4, "activity mix has interactive categories");
-    assert.match(await center.innerText(), /42,6/, "VDOT estimate is shown from the secure RPC response");
+    assert.match(await center.innerText(), /42[,.]6/, "VDOT estimate is shown from the secure RPC response in the active locale");
+    assert.doesNotMatch(await center.innerText(), /M12/, "Bosnian dates use readable month abbreviations rather than unsupported ICU placeholders");
 
     await center.locator('.vnt-perf-range[data-range="7"]').click();
     assert.equal(await center.locator('.vnt-perf-range[data-range="7"]').getAttribute("aria-pressed"), "true", "selected period state is accessible");
