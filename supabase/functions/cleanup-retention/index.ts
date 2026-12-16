@@ -204,6 +204,13 @@ Deno.serve(async (req) => {
     chatMessagesDeleted += chatRows.length;
   }
 
+  const { error: systemEventRetentionError } = await admin.from("race_chat_system_events")
+    .delete().lt("created_at", evidenceCutoff.toISOString());
+  if (systemEventRetentionError) {
+    console.error("Chat system-event retention cleanup failed:", systemEventRetentionError.message);
+    return json(500, { error: "Expired chat system events could not be deleted." });
+  }
+
   // Private direct messages and voice recordings follow the same 90-day post-publication retention.
   while (true) {
     const { data: directRows, error: directQueryError } = await admin.from("race_chat_direct_messages")
