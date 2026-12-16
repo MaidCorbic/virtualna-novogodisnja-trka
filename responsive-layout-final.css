@@ -426,3 +426,6 @@ html body #activity-proof-guide .activity-proof-points > li p {
     grid-template-columns:minmax(0,1fr)!important;
   }
 }
+
+/* Social shortcuts are intentionally mobile-header-only. */
+html body .site-header .mobile-header-social { display:none!important; }
