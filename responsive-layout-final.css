@@ -1268,3 +1268,33 @@ html[data-theme="dark"] body #pitanja .faq-topic-grid > .faq-topic .faq-topic-he
   html body #pitanja .faq-topic-grid > .faq-topic { transition: none !important; }
   html body #pitanja .faq-topic-grid > .faq-topic:hover { transform: none !important; }
 }
+
+
+/* Mobile-only glass treatment and restrained pulse for the activity delivery guide CTA. */
+@keyframes activity-guide-cta-pulse {
+  0%, 100% {
+    box-shadow: 0 5px 16px rgba(25, 115, 133, .16), 0 0 0 0 rgba(93, 190, 196, 0);
+  }
+  50% {
+    box-shadow: 0 7px 20px rgba(25, 115, 133, .22), 0 0 0 4px rgba(93, 190, 196, .10);
+  }
+}
+@media (max-width: 760px) {
+  html body .extended-countdown-cta {
+    border: 1px solid rgba(157, 224, 226, .72) !important;
+    background: linear-gradient(135deg, rgba(36, 133, 151, .88), rgba(54, 165, 160, .82)) !important;
+    color: #ffffff !important;
+    -webkit-backdrop-filter: blur(12px) saturate(145%) !important;
+    backdrop-filter: blur(12px) saturate(145%) !important;
+    box-shadow: 0 5px 16px rgba(25, 115, 133, .16) !important;
+    animation: activity-guide-cta-pulse 3.8s ease-in-out infinite !important;
+  }
+  html[data-theme="dark"] body .extended-countdown-cta,
+  html[data-palette="dark"] body .extended-countdown-cta {
+    background: linear-gradient(135deg, rgba(41, 135, 155, .88), rgba(49, 153, 151, .84)) !important;
+    color: #ffffff !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .extended-countdown-cta { animation: none !important; }
+}
