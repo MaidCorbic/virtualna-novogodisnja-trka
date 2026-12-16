@@ -138,3 +138,92 @@
 @media(prefers-reduced-motion:reduce){
  #race-chat-messenger *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+
+/* Private-message reactions */
+#race-chat-messenger .race-chat-dm-reaction-tools {
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:5px!important;
+  max-width:100%!important;
+  margin-top:2px!important;
+}
+#race-chat-messenger .race-chat-dm-reaction,
+#race-chat-messenger .race-chat-dm-add-reaction,
+#race-chat-messenger .race-chat-dm-reaction-choice {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:29px!important;
+  min-height:27px!important;
+  padding:4px 8px!important;
+  border:1px solid #d7e3e8!important;
+  border-radius:999px!important;
+  background:rgba(255,255,255,.9)!important;
+  color:#395b6e!important;
+  font:750 10px/1.1 Inter,system-ui,sans-serif!important;
+  cursor:pointer!important;
+  touch-action:manipulation!important;
+  transition:background .14s ease,border-color .14s ease,transform .14s ease!important;
+}
+#race-chat-messenger .race-chat-dm-reaction.is-mine {
+  border-color:#8bc7bd!important;
+  background:#e3f4ef!important;
+  color:#176f69!important;
+}
+#race-chat-messenger .race-chat-dm-reaction:hover,
+#race-chat-messenger .race-chat-dm-add-reaction:hover,
+#race-chat-messenger .race-chat-dm-reaction-choice:hover {
+  border-color:#9fc8c9!important;
+  background:#edf7f6!important;
+}
+#race-chat-messenger .race-chat-dm-reaction:disabled,
+#race-chat-messenger .race-chat-dm-reaction-choice:disabled {
+  opacity:.55!important;
+  cursor:wait!important;
+}
+#race-chat-messenger .race-chat-dm-add-reaction {
+  min-width:27px!important;
+  width:27px!important;
+  padding:0!important;
+  border-style:dashed!important;
+  background:transparent!important;
+  color:#6d8995!important;
+  font-size:14px!important;
+}
+#race-chat-messenger .race-chat-dm-reaction-picker {
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:4px!important;
+  padding:3px 5px!important;
+  border:1px solid #dce7eb!important;
+  border-radius:999px!important;
+  background:#fff!important;
+  box-shadow:0 4px 14px rgba(21,48,65,.08)!important;
+}
+#race-chat-messenger .race-chat-dm-reaction-picker[hidden] {
+  display:none!important;
+}
+#race-chat-messenger .race-chat-dm-reaction-choice {
+  min-width:29px!important;
+  min-height:29px!important;
+  padding:3px!important;
+  border:0!important;
+  background:transparent!important;
+  font-size:15px!important;
+}
+@media(max-width:640px) {
+  #race-chat-messenger .race-chat-dm-reaction-tools {
+    gap:6px!important;
+  }
+  #race-chat-messenger .race-chat-dm-reaction,
+  #race-chat-messenger .race-chat-dm-add-reaction,
+  #race-chat-messenger .race-chat-dm-reaction-choice {
+    min-height:32px!important;
+  }
+  #race-chat-messenger .race-chat-dm-add-reaction {
+    min-width:32px!important;
+    width:32px!important;
+  }
+}
