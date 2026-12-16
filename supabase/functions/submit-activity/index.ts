@@ -268,8 +268,13 @@ Deno.serve(async (req) => {
       return json(403, { error: "Prijava mora biti odobrena prije dostave aktivnosti." });
     }
     const registrationDate = String(participant.registration_date || "");
-    if (!validDateKey(registrationDate) ||
-        registrationDate < registrationStartDate || registrationDate > registrationEndDate) {
+    // Manual entries are created by the organizer/admin against a selected, approved
+    // participant. Their date eligibility is checked against the event activity window,
+    // not the public registration window. Self-service submissions retain the original
+    // registration cohort rules.
+    const manualEntry = submissionMethod === "manual";
+    if (!manualEntry && (!validDateKey(registrationDate) ||
+        registrationDate < registrationStartDate || registrationDate > registrationEndDate)) {
       return json(403, { error: "Datum registracije nije u dozvoljenom periodu događaja." });
     }
 
@@ -277,7 +282,7 @@ Deno.serve(async (req) => {
     const derivedMainPeriodEnd = addDaysToDateKey(eventStartDate, 19);
     const mainPeriodEnd = derivedMainPeriodEnd < eventEndDate ? derivedMainPeriodEnd : eventEndDate;
     const extendedPeriodStart = addDaysToDateKey(mainPeriodEnd, 1);
-    const mainPeriod = registrationDate <= mainPeriodEnd;
+    const mainPeriod = manualEntry || registrationDate <= mainPeriodEnd;
     const activityStart = mainPeriod ? eventStartDate : extendedPeriodStart;
     const activityDeadline = mainPeriod ? mainPeriodEnd : eventEndDate;
     if (date < activityStart || date > activityDeadline) {
