@@ -194,3 +194,8 @@ html[data-theme="dark"] .race-chat-home-heading p { color:#a9bdcb!important; }
 html[data-theme="dark"] .race-chat-home-locked { border-color:rgba(117,157,184,.25)!important; background:rgba(10,27,42,.75)!important; }
 html[data-theme="dark"] .race-chat-home-locked strong { color:#e6f0f6!important; }
 html[data-theme="dark"] .race-chat-home-locked p { color:#a8bdcb!important; }
+
+/* System join notices in the administrator's shared-chat timeline. */
+.race-chat-admin-message.is-system{margin:10px auto!important;max-width:620px!important;border:1px solid #d6e8e2!important;border-radius:14px!important;background:linear-gradient(135deg,#f3faf7,#edf5f4)!important;box-shadow:none!important}
+.race-chat-admin-message.is-system .race-chat-admin-message-head{justify-content:center!important;color:#568078!important}
+.race-chat-admin-message.is-system .race-chat-admin-message-text{text-align:center!important;color:#426b66!important;font-size:12px!important;font-weight:750!important}
