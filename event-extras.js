@@ -553,7 +553,7 @@ function renderLeaderboard(rows) {
       } else {
         cell.textContent = value;
       }
-      if (cellIndex === 1 && isNew) {
+      if (cellIndex === 1 && isNew && !isFinisher) {
         const marker = document.createElement("span");
         marker.className = "leaderboard-new-badge";
         marker.textContent = labels.newParticipant;
