@@ -90,6 +90,12 @@ try {
     });
 
     await page.goto(base, { waitUntil: "domcontentloaded" });
+    // The website-wide organizer notice is independent of this section; dismiss it
+    // in the visual test so it cannot cover the dashboard being reviewed.
+    const noticeClose = page.locator("#baric-notice-close");
+    if (await noticeClose.isVisible().catch(() => false)) await noticeClose.click();
+    const panel = page.locator("#provjera-statusa");
+    await panel.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
     const search = page.locator('#participant-email-login-form input[name="participant_search"]');
     await search.scrollIntoViewIfNeeded();
     await search.fill("te");
@@ -121,7 +127,6 @@ try {
     assert.match(await card.innerText(), /6:00 min\/km/, "running pace is presented from the supplied duration and distance");
     assert.match(await card.innerText(), /10 km\/h/, "running speed is presented from the approved running data");
 
-    const panel = page.locator("#provjera-statusa");
     const headingColor = await panel.locator(".registration-card-heading h2").evaluate(el => getComputedStyle(el).color);
     const panelBackground = await panel.evaluate(el => getComputedStyle(el).backgroundImage);
     const inputStyle = await search.evaluate(el => ({
