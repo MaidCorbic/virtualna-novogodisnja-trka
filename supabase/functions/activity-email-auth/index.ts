@@ -61,12 +61,75 @@ Deno.serve(async (req) => {
         .update({ revoked_at: new Date().toISOString() })
         .eq("token_hash", tokenHash)
         .is("revoked_at", null);
+      const dashboardHash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sessionToken))), b => b.toString(16).padStart(2, "0")).join("");
+      await admin.from("participant_dashboard_sessions").update({ revoked_at: new Date().toISOString() })
+        .eq("token_hash", dashboardHash).is("revoked_at", null);
       if (revokeError) {
         console.error("Activity email session revocation failed:", revokeError.message);
         return json(503, { error: "Sesiju trenutno nije moguće završiti. Pokušaj ponovo." });
       }
       console.info(JSON.stringify({ event: "activity_email_session_revoked", trace_id: traceId }));
       return json(200, { success: true, message: "E-mail sesija je završena." });
+    }
+
+    if (action === "request_dashboard") {
+      const resendKey = Deno.env.get("RESEND_API_KEY");
+      const from = Deno.env.get("RESEND_FROM_EMAIL");
+      if (!resendKey || !from) return json(503, { error: "E-mail potvrda trenutno nije dostupna. Pokušaj kasnije ili koristi postojeći kod i token." });
+      const participantCode = String(body?.participant_code || "").trim().toUpperCase();
+      const suppliedEmail = String(body?.email || "").trim().toLowerCase();
+      if ((!participantCode && (suppliedEmail.length < 5 || suppliedEmail.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(suppliedEmail))) ||
+          (participantCode && !/^VNT27-[0-9]{6}$/.test(participantCode))) {
+        return json(400, { error: "Odaberi učesnika ili unesi registrovanu e-mail adresu." });
+      }
+      const ip = getClientIp(req);
+      if (!ip) return json(503, { error: "Sigurnosna provjera trenutno nije dostupna." });
+      let lookup = admin.from("participants").select("id,full_name,email").limit(1);
+      lookup = participantCode ? lookup.eq("participant_code", participantCode) : lookup.eq("email", suppliedEmail);
+      const { data: participant, error: lookupError } = await lookup.maybeSingle();
+      if (lookupError) {
+        console.error("Dashboard participant lookup failed:", lookupError.message);
+        return json(503, { error: "Provjera prijave trenutno nije dostupna." });
+      }
+      const email = participant?.email || suppliedEmail || "unknown@invalid.local";
+      const [ipHash, emailHash] = await Promise.all([
+        keyedHash(serviceKey, "activity-email-ip:" + ip),
+        keyedHash(serviceKey, "activity-email-address:" + email)
+      ]);
+      const { data: allowed, error: limitError } = await admin.rpc("consume_activity_email_auth_rate_limit", { p_ip_hash: ipHash, p_email_hash: emailHash });
+      if (limitError) {
+        console.error("Dashboard email rate limit failed:", limitError.message);
+        return json(503, { error: "Potvrdu trenutno nije moguće sigurno obraditi." });
+      }
+      if (allowed !== true) return json(429, { error: "Previše pokušaja. Sačekaj i pokušaj ponovo." });
+      const genericDashboardMessage = "Ako podaci odgovaraju prijavi, poslat ćemo jednokratni kod na registrovanu e-mail adresu. Provjeri i neželjenu poštu.";
+      if (!participant) return json(200, { success: true, challenge_id: crypto.randomUUID(), message: genericDashboardMessage });
+      const otp = String(crypto.getRandomValues(new Uint32Array(1))[0] % 900000 + 100000);
+      const challengeId = crypto.randomUUID();
+      const codeHash = await keyedHash(serviceKey, "activity-email-otp:" + challengeId + ":" + otp);
+      await admin.from("participant_activity_email_challenges").update({ consumed_at: new Date().toISOString() })
+        .eq("participant_id", participant.id).is("consumed_at", null);
+      const { error: insertError } = await admin.from("participant_activity_email_challenges").insert({
+        id: challengeId, participant_id: participant.id, email_hash: emailHash, code_hash: codeHash,
+        ip_hash: ipHash, expires_at: new Date(Date.now() + 10 * 60 * 1000).toISOString()
+      });
+      if (insertError) {
+        console.error("Dashboard OTP challenge insert failed:", insertError.message);
+        return json(503, { error: "Nije moguće pokrenuti potvrdu. Pokušaj kasnije." });
+      }
+      const escapedName = String(participant.full_name || "učesniče").replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]!));
+      const html = `<!doctype html><html lang="bs"><body style="margin:0;background:#f4f7fb;font-family:Arial,sans-serif;color:#17243a"><main style="max-width:560px;margin:28px auto;padding:32px;background:#fff;border-radius:16px"><p style="color:#a77c32;font-size:12px;font-weight:bold;letter-spacing:2px">VIRTUALNA NOVOGODIŠNJA TRKA · TUZLA</p><h1 style="font-size:22px">Pristup tvom trkačkom profilu</h1><p>Zdravo, ${escapedName}.</p><p>Unesi ovaj jednokratni kod za pristup svom trkačkom napretku:</p><p style="font-size:32px;font-weight:800;letter-spacing:8px;padding:16px;background:#f3f6fa;border-radius:10px;text-align:center">${otp}</p><p>Kod važi 10 minuta i može se iskoristiti samo jednom. Ako nisi tražio/la kod, zanemari ovu poruku.</p><p style="font-size:12px;color:#6c7a8e">Ne prosljeđuj kod drugim osobama.</p></main></body></html>`;
+      const sent = await fetch("https://api.resend.com/emails", {
+        method: "POST", headers: { Authorization: "Bearer " + resendKey, "Content-Type": "application/json" },
+        body: JSON.stringify({ from, to: [email], subject: "Kod za pristup trkačkom profilu · VNT27", html })
+      });
+      const sentBody = await sent.json().catch(() => ({}));
+      if (!sent.ok) {
+        await admin.from("participant_activity_email_challenges").update({ consumed_at: new Date().toISOString() }).eq("id", challengeId);
+        console.error(JSON.stringify({ event: "dashboard_otp_delivery_failed", trace_id: traceId, status: sent.status, message: sentBody?.message || "Resend delivery failed" }));
+        return json(503, { error: "E-mail trenutno nije moguće poslati. Pokušaj kasnije ili koristi postojeći kod i token." });
+      }
+      return json(200, { success: true, challenge_id: challengeId, message: genericDashboardMessage });
     }
 
     if (action === "request") {
@@ -184,6 +247,17 @@ Deno.serve(async (req) => {
       if (sessionError) {
         console.error("Activity email session insert failed:", sessionError.message);
         return json(503, { error: "Potvrda je prošla, ali pristup nije moguće otvoriti. Zatraži novi kod." });
+      }
+      const dashboardTokenHash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sessionToken))), b => b.toString(16).padStart(2, "0")).join("");
+      const { error: dashboardSessionError } = await admin.from("participant_dashboard_sessions").insert({
+        token_hash: dashboardTokenHash,
+        participant_id: consumed.participant_id,
+        expires_at: new Date(Date.now() + 30 * 60 * 1000).toISOString()
+      });
+      if (dashboardSessionError) {
+        await admin.from("participant_activity_email_sessions").update({ revoked_at: new Date().toISOString() }).eq("token_hash", tokenHash);
+        console.error("Participant dashboard session insert failed:", dashboardSessionError.message);
+        return json(503, { error: "Potvrda je prošla, ali profil trenutno nije moguće otvoriti. Zatraži novi kod." });
       }
       console.info(JSON.stringify({ event: "activity_otp_verification_succeeded", trace_id: traceId }));
       return json(200, { success: true, session_token: sessionToken, expires_in: 1800, message: "E-mail je potvrđen. Sada možeš poslati aktivnost." });
