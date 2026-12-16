@@ -345,3 +345,65 @@
  #race-chat-messenger .race-messenger-logout{min-height:44px!important}
 }
 @media(prefers-reduced-motion:reduce){#race-chat-messenger .race-messenger-voice-button.is-recording,#race-chat-messenger .race-messenger-recording-dot{animation:none!important}}
+
+
+/* Messenger-style shared chat settings, reactions and attachment identity. */
+#race-chat-messenger .race-messenger-settings-open{display:grid!important;place-items:center!important;flex:0 0 38px!important;width:38px!important;height:38px!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:12px!important;background:rgba(255,255,255,.13)!important;color:inherit!important;font-size:18px!important;cursor:pointer!important;touch-action:manipulation!important}
+#race-chat-messenger .race-messenger-settings-open.is-open{background:rgba(255,255,255,.28)!important;transform:rotate(25deg)!important}
+#race-chat-messenger .race-messenger-settings-panel{display:grid!important;gap:12px!important;flex:0 0 auto!important;max-height:min(48vh,430px)!important;overflow:auto!important;padding:13px 15px!important;border-bottom:1px solid #dce7e9!important;background:linear-gradient(145deg,#f8fbfc,#edf5f4)!important;box-shadow:0 5px 16px rgba(20,55,67,.06)!important}
+#race-chat-messenger .race-messenger-settings-panel[hidden]{display:none!important}
+#race-chat-messenger .race-messenger-settings-panel .race-messenger-settings{display:flex!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:7px!important;padding:0!important;background:transparent!important}
+#race-chat-messenger .race-messenger-settings-panel .race-messenger-setting{min-height:38px!important;border-radius:999px!important}
+#race-chat-messenger .race-messenger-appearance{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;padding-top:10px!important;border-top:1px solid #dce7e9!important}
+#race-chat-messenger .race-messenger-appearance h3{grid-column:1/-1!important;margin:0!important;color:#284d5d!important;font:850 12px/1.2 Inter,system-ui,sans-serif!important}
+#race-chat-messenger .race-messenger-option{display:flex!important;align-items:center!important;gap:7px!important;min-height:34px!important;color:#45616d!important;font:650 10px/1.25 Inter,system-ui,sans-serif!important;cursor:pointer!important}
+#race-chat-messenger .race-messenger-option input{width:16px!important;height:16px!important;accent-color:#168078!important}
+#race-chat-messenger .race-messenger-colors-title{grid-column:1/-1!important;margin:0!important;color:#607b85!important;font:750 10px/1.2 Inter,system-ui,sans-serif!important}
+#race-chat-messenger .race-messenger-colors{grid-column:1/-1!important;display:flex!important;gap:12px!important;flex-wrap:wrap!important}
+#race-chat-messenger .race-messenger-color{display:flex!important;align-items:center!important;gap:7px!important;color:#45616d!important;font:700 10px/1 Inter,system-ui,sans-serif!important}
+#race-chat-messenger .race-messenger-color input{width:34px!important;height:30px!important;padding:2px!important;border:1px solid #d4e0e4!important;border-radius:8px!important;background:#fff!important;cursor:pointer!important}
+#race-chat-messenger .race-messenger-feed{background:var(--race-chat-user-gradient,linear-gradient(135deg,#f4f8fb,#eaf5f2,#fff))!important}
+#race-chat-messenger .race-messenger-message-actions{align-items:center!important;gap:7px!important;flex-wrap:wrap!important}
+#race-chat-messenger .race-messenger-action,#race-chat-messenger .race-messenger-delete-message{min-height:30px!important;padding:5px 9px!important;border:1px solid #d6e2e7!important;border-radius:999px!important;background:rgba(255,255,255,.9)!important;color:#486574!important;font:750 9px/1 Inter,system-ui,sans-serif!important;cursor:pointer!important;touch-action:manipulation!important}
+#race-chat-messenger .race-messenger-delete-message{border-color:#f0d3d0!important;background:#fff7f6!important;color:#ad514a!important}
+#race-chat-messenger .race-messenger-delete-message:disabled{opacity:.5!important}
+#race-chat-messenger .race-messenger-reaction-picker{display:flex!important;align-items:center!important;gap:4px!important;flex-wrap:wrap!important;padding:5px 7px!important;border:1px solid #dce7eb!important;border-radius:999px!important;background:rgba(255,255,255,.98)!important;box-shadow:0 8px 24px rgba(16,42,57,.16)!important}
+#race-chat-messenger .race-messenger-reaction-picker[hidden]{display:none!important}
+#race-chat-messenger .race-messenger-reaction-picker button{display:grid!important;place-items:center!important;width:31px!important;height:31px!important;border:0!important;border-radius:50%!important;background:transparent!important;font-size:17px!important;cursor:pointer!important;transition:transform .13s ease,background .13s ease!important}
+#race-chat-messenger .race-messenger-reaction-picker button:hover{transform:scale(1.2)!important;background:#edf5f5!important}
+#race-chat-messenger .race-messenger-message.has-reaction-picker{z-index:5!important}
+#race-chat-messenger .race-messenger-bubble{touch-action:pan-y!important;-webkit-user-select:none!important;user-select:none!important}
+#race-chat-messenger .race-messenger-attachment-name{display:inline-flex!important;max-width:100%!important;overflow-wrap:anywhere!important;margin-top:7px!important;padding:5px 8px!important;border:1px solid rgba(73,110,127,.18)!important;border-radius:8px!important;background:rgba(255,255,255,.75)!important;color:#356778!important;font-size:10px!important;font-weight:750!important;text-decoration:none!important}
+#race-chat-messenger .race-messenger-attachment-name:hover{text-decoration:underline!important}
+#race-chat-messenger .race-messenger-profilebar{gap:8px!important}
+#race-chat-messenger .race-messenger-profile{max-width:100%!important;min-height:38px!important;padding:7px 11px!important;border-radius:999px!important}
+#race-chat-messenger .race-messenger.is-large-text .race-messenger-bubble p{font-size:1.12em!important;line-height:1.55!important}
+#race-chat-messenger .race-messenger.is-large-text .race-messenger-meta{font-size:1.05em!important}
+#race-chat-messenger .race-messenger.is-dark .race-messenger-panel{background:#17242d!important;color:#e6eef2!important;border-color:#344752!important}
+#race-chat-messenger .race-messenger.is-dark .race-messenger-chat,
+#race-chat-messenger .race-messenger.is-dark .race-messenger-feed{background:#1d2b35!important;color:#e6eef2!important}
+#race-chat-messenger .race-messenger.is-dark .race-messenger-message:not(.is-mine) .race-messenger-bubble{background:#293b47!important;border-color:#405663!important;color:#e6eef2!important}
+#race-chat-messenger .race-messenger.is-dark .race-messenger-message.is-mine .race-messenger-bubble{background:#176c69!important;color:#fff!important}
+#race-chat-messenger .race-messenger.is-dark .race-messenger-settings-panel{background:#22343f!important;border-color:#405663!important}
+#race-chat-messenger .race-messenger.is-dark .race-messenger-appearance h3,
+#race-chat-messenger .race-messenger.is-dark .race-messenger-option,
+#race-chat-messenger .race-messenger.is-dark .race-messenger-color,
+#race-chat-messenger .race-messenger.is-dark .race-messenger-colors-title{color:#d9e8ec!important}
+#race-chat-messenger .race-messenger.is-dark .race-messenger-settings-panel .race-messenger-setting{background:#2c414d!important;color:#e5eff2!important;border-color:#4a606b!important}
+#race-chat-messenger .race-messenger.is-dark .race-messenger-reaction-picker{background:#263944!important;border-color:#536a76!important}
+#race-chat-messenger .race-messenger.is-dark .race-messenger-action,
+#race-chat-messenger .race-messenger.is-dark .race-messenger-delete-message,
+#race-chat-messenger .race-messenger.is-dark .race-messenger-attachment-name{background:#2d424e!important;color:#e5eff2!important;border-color:#4b6570!important}
+#race-chat-messenger .race-messenger.is-reduced-motion *,
+#race-chat-messenger .race-messenger.is-reduced-motion *::before,
+#race-chat-messenger .race-messenger.is-reduced-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(max-width:640px){
+ #race-chat-messenger .race-messenger-settings-open{width:36px!important;height:36px!important;flex-basis:36px!important}
+ #race-chat-messenger .race-messenger-settings-panel{max-height:43vh!important;padding:11px 12px!important}
+ #race-chat-messenger .race-messenger-appearance{grid-template-columns:1fr 1fr!important;gap:7px!important}
+ #race-chat-messenger .race-messenger-appearance h3,#race-chat-messenger .race-messenger-colors-title,#race-chat-messenger .race-messenger-colors{grid-column:1/-1!important}
+ #race-chat-messenger .race-messenger-option{min-height:38px!important;font-size:11px!important}
+ #race-chat-messenger .race-messenger-reaction-picker{max-width:min(90vw,340px)!important;border-radius:18px!important}
+ #race-chat-messenger .race-messenger-reaction-picker button{width:34px!important;height:34px!important;font-size:19px!important}
+ #race-chat-messenger .race-messenger-delete-message{min-height:34px!important}
+}
