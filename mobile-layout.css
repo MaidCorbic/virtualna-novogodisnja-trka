@@ -2219,3 +2219,37 @@ input[type="checkbox"] {
 @media (prefers-reduced-motion:reduce) {
   html:focus-within { scroll-behavior:auto!important; }
 }
+
+
+/* Center the FAQ section heading on phones, including its kicker and intro. */
+@media (max-width:760px) {
+  #pitanja .faq-heading {
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    max-width:100%!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    padding-left:12px!important;
+    padding-right:12px!important;
+    text-align:center!important;
+  }
+  #pitanja .faq-heading > .section-kicker,
+  #pitanja .faq-heading > h2,
+  #pitanja .faq-heading > p {
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    text-align:center!important;
+  }
+  #pitanja .faq-heading > .section-kicker {
+    align-self:center!important;
+  }
+  #pitanja .faq-heading > h2 {
+    text-wrap:balance;
+  }
+}
