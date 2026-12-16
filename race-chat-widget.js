@@ -535,7 +535,21 @@ function mount() {
       return saved;
     } catch { return null; }
   };
-  const startSession = async () => {
+  const showGuestNameGate = (message = "Unesi ime koje će ostalim članovima biti prikazano uz tvoje poruke.") => {
+    auth.hidden = false; chat.hidden = true;
+    authIntro.textContent = "Prije ulaska u razgovor predstavi se ostalim trkačima.";
+    guestNameLabel.hidden = false; guestNameInput.hidden = false;
+    authButton.textContent = "Uđi u chat";
+    authStatus.textContent = message; authStatus.dataset.error = "false";
+    guestNameInput.focus({ preventScroll: true });
+  };
+  const hideGuestNameGate = () => {
+    guestNameLabel.hidden = true; guestNameInput.hidden = true;
+    authIntro.textContent = "Uđi kao gost ili nastavi s potvrđenim profilom učesnika.";
+    authButton.textContent = "Pokušaj ponovo";
+  };
+  const normalizeGuestName = value => String(value || "").normalize("NFC").replace(/\s+/g, " ").trim().slice(0, 32);
+  const startSession = async (guestNickname = "") => {
     if (revokePromise) await revokePromise;
     if (busy || active || chatAutoLoginBlocked) return;
     busy = true;
@@ -557,6 +571,8 @@ function mount() {
         const { data: authData } = await raceSupabase.auth.getSession();
         payload = authData?.session?.access_token ? { action:"session" } : { action:"session", guest:true };
       }
+      const selectedGuestName = normalizeGuestName(guestNickname || rememberedGuest?.nickname || "");
+      if (payload.guest === true && !selectedGuestName) { showGuestNameGate(); return; }
       let result;
       try {
         result = await invoke(payload);
@@ -567,14 +583,19 @@ function mount() {
           if (credentials) result = await invoke({ action:"session", participant_code:credentials.code, access_token:credentials.token });
           else {
             const { data: authData } = await raceSupabase.auth.getSession();
-            result = await invoke(authData?.session?.access_token ? { action:"session" } : { action:"session", guest:true });
+            const fallbackPayload = authData?.session?.access_token ? { action:"session" } : { action:"session", guest:true, nickname:selectedGuestName };
+            if (fallbackPayload.guest && !selectedGuestName) { showGuestNameGate(); return; }
+            result = await invoke(fallbackPayload);
           }
         } else if (payload.resume_guest_session_token) {
           if (!/Gostujuća chat sesija je istekla|Chat sesija nije ispravna/i.test(error.message || "")) throw error;
           localStorage.removeItem(rememberedGuestSessionKey);
-          result = await invoke({ action:"session", guest:true });
-        } else if (payload.guest !== true) result = await invoke({ action:"session", guest:true });
-        else throw error;
+          if (!selectedGuestName) { showGuestNameGate("Prethodna gostujuća sesija je istekla. Unesi ime za novi ulazak."); return; }
+          result = await invoke({ action:"session", guest:true, nickname:selectedGuestName });
+        } else if (payload.guest !== true) {
+          if (!selectedGuestName) { showGuestNameGate(); return; }
+          result = await invoke({ action:"session", guest:true, nickname:selectedGuestName });
+        } else throw error;
       }
       sessionToken = String(result.session_token || "");
       if (!/^[0-9a-f]{64}$/i.test(sessionToken)) throw new Error("Chat sesija nije ispravno otvorena.");
@@ -586,10 +607,13 @@ function mount() {
         try {
           localStorage.removeItem(rememberedChatSessionKey);
           localStorage.setItem(rememberedGuestSessionKey, JSON.stringify({
-            token:sessionToken, expiresAt:Date.now() + Number(result.expires_in || 14400) * 1000
+            token:sessionToken, expiresAt:Date.now() + Number(result.expires_in || 14400) * 1000,
+            nickname:String(result.sender_label || selectedGuestName)
           }));
         } catch {}
       }
+      hideGuestNameGate();
+      guestNameInput.value = "";
       profileBar.hidden = false;
       announceLabel.hidden = guestMode || !canAnnounce;
       attachButton.hidden = false;
@@ -606,7 +630,8 @@ function mount() {
       if (!guestMode) {
         window.dispatchEvent(new CustomEvent("race-chat-session-ready", { detail: { invoke, sessionToken, profile: { label: currentProfileName, avatarUrl: currentAvatarUrl } } }));
       }
-      poller = setInterval(() => { if (!document.hidden) load(); }, 5000);
+      if (!panel.hidden) connectRealtime();
+      poller = setInterval(() => { if (!document.hidden && (!realtimeReady || panel.hidden)) load(); }, 4000);
     } catch(e) {
       auth.hidden = false; chat.hidden = true;
       const message = e.message || "Prvo potvrdi svoju prijavu u Zoni za učesnike.";
@@ -616,7 +641,16 @@ function mount() {
       authStatus.dataset.error = "true";
     } finally { busy = false; authButton.disabled = false; }
   };
-  authButton.addEventListener("click", () => startSession());
+  authButton.addEventListener("click", () => {
+    if (!guestNameInput.hidden) {
+      const nickname = normalizeGuestName(guestNameInput.value);
+      if (nickname.length < 2) { authStatus.textContent = "Unesi ime od najmanje 2 znaka."; authStatus.dataset.error = "true"; guestNameInput.focus(); return; }
+      void startSession(nickname);
+    } else void startSession();
+  });
+  guestNameInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") { event.preventDefault(); authButton.click(); }
+  });
   window.addEventListener("race-participant-authenticated", event => {
     const detail = event.detail || {};
     if (!detail.participantCode || !detail.accessToken) return;
@@ -930,7 +964,8 @@ function mount() {
     attachButton.hidden = false;
     announceLabel.hidden = !canAnnounce;
     chat.hidden = true; auth.hidden = false;
-    authStatus.textContent = wasGuest ? "Izašao/la si iz chata. Klikni ponovo za novi gostujući ulazak." : "Odjavljen/a si iz chata. Za ponovni ulazak prijavi se u Zoni za učesnike.";
+    if (wasGuest) showGuestNameGate("Izašao/la si iz chata. Unesi ime za novi ulazak u zajednicu.");
+    else { hideGuestNameGate(); authStatus.textContent = "Odjavljen/a si iz chata. Za ponovni ulazak prijavi se u Zoni za učesnike."; }
   });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && active) load(); });
   const { data } = raceSupabase.auth.onAuthStateChange((event) => {
