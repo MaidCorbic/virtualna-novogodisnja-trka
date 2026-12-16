@@ -2025,10 +2025,19 @@ n>
     await import("./activity-submit.js?v=20261216-02");
   </script>
   <script type="module">
-    // Primary participant progress UI loads immediately, independently of the legacy form.
-    await import("./participant-dashboard-login.js?v=20261216-12");
+    // Keep the participant dashboard and public leaderboard independent: a failure in one
+    // core module must never prevent the other from initializing.
+    try {
+      await import("./participant-dashboard-login.js?v=20261216-12");
+    } catch (error) {
+      console.warn("Trkački napredak trenutno nije dostupan.", error);
+    }
     // The public leaderboard is core page content; initialize it directly, not through an observer on a collapsible section.
-    await import("./event-extras.js?v=20261216-02");
+    try {
+      await import("./event-extras.js?v=20261216-02");
+    } catch (error) {
+      console.warn("Javni poredak trenutno nije dostupan.", error);
+    }
     // Load data-heavy features shortly before their sections enter the viewport.
     const jobs = [
       { selector: ".community-stats", sources: ["./public-data.js?v=20261205-01"] },
