@@ -420,6 +420,7 @@ if (form) {
   const participantListStatus = document.querySelector("#activity-participant-list-status");
   let approvedParticipantNames = [];
   let participantNamesLoaded = false;
+  let participantRetryButton = null;
   const PARTICIPANT_CACHE_KEY = "vnt_activity_participants_v1";
   const PARTICIPANT_CACHE_TTL = 6 * 60 * 60 * 1000;
   const normalizeParticipantName = (value) => String(value || "").trim().toLocaleLowerCase("bs");
@@ -464,6 +465,8 @@ if (form) {
       if (error || !Array.isArray(data)) throw error || new Error("Invalid participant response");
       const names = data.map((row) => String(row.full_name || "").trim()).filter(Boolean);
       renderParticipantNames(names);
+      participantRetryButton?.remove();
+      participantRetryButton = null;
       try { localStorage.setItem(PARTICIPANT_CACHE_KEY, JSON.stringify({ names, savedAt: Date.now() })); } catch {}
     } catch (error) {
       console.warn("Could not refresh approved activity participants:", error?.message || "Invalid response");
@@ -472,7 +475,23 @@ if (form) {
       } else {
         quickName.replaceChildren(new Option("Lista trenutno nije dostupna", ""));
         quickName.disabled = true;
-        if (participantListStatus) participantListStatus.textContent = "Učitavanje traje predugo ili veza nije dostupna. Osvježi stranicu i pokušaj ponovo.";
+        if (participantListStatus) participantListStatus.textContent = "Lista učesnika nije učitana. Pokušaj ponovo bez osvježavanja stranice.";
+        if (!participantRetryButton && quickEntry) {
+          participantRetryButton = document.createElement("button");
+          participantRetryButton.type = "button";
+          participantRetryButton.className = "activity-participant-retry";
+          participantRetryButton.textContent = "Pokušaj ponovo učitati listu";
+          participantRetryButton.addEventListener("click", async () => {
+            participantRetryButton.disabled = true;
+            participantRetryButton.textContent = "Učitavanje liste…";
+            await loadApprovedParticipantNames();
+            if (participantRetryButton?.isConnected) {
+              participantRetryButton.disabled = false;
+              participantRetryButton.textContent = "Pokušaj ponovo učitati listu";
+            }
+          });
+          quickEntry.append(participantRetryButton);
+        }
       }
     } finally {
       if (timeoutId) window.clearTimeout(timeoutId);
