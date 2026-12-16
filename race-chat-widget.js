@@ -588,7 +588,7 @@ function mount() {
             result = await invoke(fallbackPayload);
           }
         } else if (payload.resume_guest_session_token) {
-          if (!/Gostujuća chat sesija je istekla|Chat sesija nije ispravna/i.test(error.message || "")) throw error;
+          if (!/Gostujuća chat sesija je istekla|Gostujuća chat sesija je odjavljena|Chat sesija nije ispravna/i.test(error.message || "")) throw error;
           localStorage.removeItem(rememberedGuestSessionKey);
           if (!selectedGuestName) { showGuestNameGate("Prethodna gostujuća sesija je istekla. Unesi ime za novi ulazak."); return; }
           result = await invoke({ action:"session", guest:true, nickname:selectedGuestName });
