@@ -3,42 +3,97 @@ import assert from "node:assert/strict";
 
 const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
 const browser = await chromium.launch({ headless: true });
+const corsHeaders = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-methods": "POST, OPTIONS",
+  "access-control-allow-headers": "authorization, apikey, content-type, x-client-info, accept-profile, content-profile, prefer, x-supabase-api-version",
+  "content-type": "application/json; charset=utf-8"
+};
+
 try {
   for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844 }]) {
     const page = await browser.newPage({ viewport });
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
-    await page.route("**/functions/v1/activity-email-auth", async route => {
-      if (route.request().method() !== "POST") return route.fulfill({ status: 200, body: "" });
+
+    await page.route("**/functions/v1/activity-email-auth**", async route => {
+      if (route.request().method() === "OPTIONS") {
+        return route.fulfill({ status: 200, headers: corsHeaders, body: "" });
+      }
       const body = route.request().postDataJSON();
       if (body.action === "directory") {
-        return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({
-          success: true, participants: [{ participant_code: "VNT27-000001", display_name: "Test Učesnik", bib_number: 1 }]
-        }) });
+        return route.fulfill({
+          status: 200,
+          headers: corsHeaders,
+          body: JSON.stringify({
+            success: true,
+            participants: [{ participant_code: "VNT27-000001", display_name: "Test Učesnik", bib_number: 1 }]
+          })
+        });
       }
-      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: false }) });
+      return route.fulfill({
+        status: 200, headers: corsHeaders,
+        body: JSON.stringify({ success: false, error: "Unexpected test action" })
+      });
     });
-    await page.route("**/rest/v1/rpc/get_public_participant_activity_card", route => route.fulfill({
-      status: 200, contentType: "application/json", body: JSON.stringify({
-        display_name: "Test Učesnik", bib_number: 1, total_km: 12.5, activity_count: 2,
-        average_pace_seconds_per_km: 360, average_speed_kmh: 10, estimated_vo2max: 45.2,
-        activities: []
-      })
-    }));
+
+    await page.route("**/rpc/get_public_participant_activity_card**", async route => {
+      if (route.request().method() === "OPTIONS") {
+        return route.fulfill({ status: 200, headers: corsHeaders, body: "" });
+      }
+      return route.fulfill({
+        status: 200,
+        headers: corsHeaders,
+        body: JSON.stringify({
+          display_name: "Test Učesnik",
+          bib_number: 1,
+          total_km: 12.5,
+          activity_count: 2,
+          running_km_with_time: 5,
+          running_duration_seconds: 1800,
+          average_pace_seconds_per_km: 360,
+          average_speed_kmh: 10,
+          estimated_vo2max: 45.2,
+          activities: [
+            { activity_type: "running", distance_km: 5, activity_date: "2026-12-16", duration_seconds: 1800 },
+            { activity_type: "walking", distance_km: 7.5, activity_date: "2026-12-17", duration_seconds: null }
+          ]
+        })
+      });
+    });
+
     await page.goto(base, { waitUntil: "domcontentloaded" });
     const search = page.locator('#participant-email-login-form input[name="participant_search"]');
     await search.scrollIntoViewIfNeeded();
     await search.fill("te");
-    await page.locator(".participant-directory-option").waitFor({ state: "visible", timeout: 8000 });
-    await page.locator(".participant-directory-option").click();
-    await page.locator(".public-progress-card").waitFor({ state: "visible", timeout: 8000 });
-    await page.getByText("12,5 km").waitFor({ state: "visible" }).catch(async () => {
-      await page.locator(".public-progress-card").getByText(/12,5/).waitFor({ state: "visible" });
-    });
+    const option = page.locator(".participant-directory-option");
+    await option.waitFor({ state: "visible", timeout: 8000 });
+    assert.match(await option.innerText(), /Test Učesnik/);
+    await option.click();
+
+    const card = page.locator(".public-progress-card");
+    await card.waitFor({ state: "visible", timeout: 8000 });
+    await card.getByText(/12,5/).waitFor({ state: "visible", timeout: 8000 });
+    await card.getByText("VDOT procjena").waitFor({ state: "visible" });
+    await card.locator(".public-progress-card__chart-panel").nth(0).waitFor({ state: "visible" });
+    assert.equal(await card.locator(".public-progress-card__chart-panel").count(), 2, "two data-backed charts render");
+    assert.equal(await card.locator(".public-progress-card__history article").count(), 2, "history matches returned approved activities");
+    assert.match(await card.innerText(), /6:00 min\/km/, "running pace is presented from the supplied duration and distance");
+    assert.match(await card.innerText(), /10 km\/h/, "running speed is presented from the approved running data");
+
+    const panel = page.locator("#provjera-statusa");
+    const headingColor = await panel.locator(".registration-card-heading h2").evaluate(el => getComputedStyle(el).color);
+    const panelBackground = await panel.evaluate(el => getComputedStyle(el).backgroundImage);
+    const inputColor = await search.evaluate(el => getComputedStyle(el).color);
+    assert.equal(headingColor, "rgb(244, 248, 251)", "participant section heading has readable contrast");
+    assert.notEqual(panelBackground, "none", "participant panel uses its dedicated race background");
+    assert.equal(inputColor, "rgb(21, 54, 77)", "search input text remains readable while typing");
+    const panelBox = await panel.boundingBox();
+    assert.ok(panelBox && panelBox.width <= viewport.width, "participant panel fits the viewport without horizontal overflow");
     assert.deepEqual(errors, [], "participant progress has no browser runtime errors");
     await page.close();
   }
-  console.log("PASS: participant name search, selectable suggestions and progress card render on desktop and mobile.");
+  console.log("PASS: participant search, real-data dashboard rendering, chart data, text contrast and responsive layout on desktop and mobile.");
 } finally {
   await browser.close();
 }
