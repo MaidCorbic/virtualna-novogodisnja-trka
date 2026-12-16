@@ -57,10 +57,6 @@ function mount() {
   const avatar = make("span", "race-messenger-avatar", "V");
   const heading = make("div", "race-messenger-heading");
   heading.append(make("strong", "", "Zajednica trkača"), make("small", "", "Virtualna novogodišnja trka · beta"));
-  const participantLoginButton = make("button", "race-messenger-participant-login", "Prijava učesnika");
-  participantLoginButton.type = "button";
-  participantLoginButton.hidden = true;
-  participantLoginButton.title = "Prijavi se u Zoni za učesnike da bi se tvoje poruke prikazivale pod startnim brojem";
   const close = make("button", "race-messenger-close", "×");
   close.type = "button"; close.setAttribute("aria-label", "Zatvori chat");
   const settings = make("div", "race-messenger-settings");
@@ -74,14 +70,14 @@ function mount() {
   muteToggle.title = "Privremeno utišaj sve zvukove chata";
   [activityToggle, soundToggle, muteToggle].forEach(button => { button.type = "button"; button.setAttribute("aria-live", "polite"); });
   settings.append(activityToggle, soundToggle, muteToggle, clearButton);
-  top.append(avatar, heading, participantLoginButton, close);
+  top.append(avatar, heading, close);
   const pinned = make("aside", "race-messenger-pinned");
   pinned.hidden = true;
   pinned.append(make("strong", "", "VAŽNA PORUKA ORGANIZATORA"), make("p", "race-messenger-pinned-body"));
   const auth = make("div", "race-messenger-auth");
   auth.append(make("div", "race-messenger-auth-mark", "✓"), make("h3", "", "Pristup chatu"), make("p", "", "Chat je otvoren za sve posjetioce. Ako nisi prijavljen/a kao učesnik, ulaziš kao gost s automatskim nadimkom. Prijava učesnika omogućava i privatne poruke i profil."));
   const authForm = make("div", "race-messenger-auth-form");
-  const authButton = make("button", "race-messenger-auth-button", "Otvori prijavu učesnika");
+  const authButton = make("button", "race-messenger-auth-button", "Pokušaj ponovo");
   authButton.type = "button";
   authForm.append(authButton);
   const authStatus = make("p", "race-messenger-auth-status");
@@ -145,7 +141,6 @@ function mount() {
   let participantCredentials = null;
   let guestMode = false;
   let chatAutoLoginBlocked = false;
-  let participantLoginRequested = false;
   let poller = null;
   let loadPromise = null;
   let renderedMessageSignature = null;
@@ -358,11 +353,30 @@ function mount() {
     try {
       const saved = JSON.parse(sessionStorage.getItem("vnt27-participant-session") || "null");
       if (saved && typeof saved.code === "string" && typeof saved.token === "string") {
-        participantCredentials = { code: saved.code, token: saved.token };
-        return participantCredentials;
+        if (saved.expiresAt && Number(saved.expiresAt) <= Date.now()) {
+          sessionStorage.removeItem("vnt27-participant-session");
+        } else {
+          participantCredentials = { code: saved.code, token: saved.token };
+          return participantCredentials;
+        }
       }
     } catch {}
     return null;
+  };
+  const rememberedChatSessionKey = "vnt27-chat-participant-session";
+  const getRememberedChatSession = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(rememberedChatSessionKey) || "null");
+      if (!saved || !/^[0-9a-f]{64}$/i.test(String(saved.token || ""))) {
+        localStorage.removeItem(rememberedChatSessionKey);
+        return null;
+      }
+      if (saved.expiresAt && Number(saved.expiresAt) <= Date.now()) {
+        localStorage.removeItem(rememberedChatSessionKey);
+        return null;
+      }
+      return saved;
+    } catch { return null; }
   };
   const startSession = async () => {
     if (busy || active || chatAutoLoginBlocked) return;
@@ -372,8 +386,11 @@ function mount() {
     authStatus.dataset.error = "false";
     try {
       const credentials = getParticipantCredentials();
+      const remembered = getRememberedChatSession();
       let payload;
-      if (credentials) {
+      if (remembered) {
+        payload = { action:"session", resume_session_token:remembered.token };
+      } else if (credentials) {
         payload = { action:"session", participant_code:credentials.code, access_token:credentials.token };
       } else {
         const { data: authData } = await raceSupabase.auth.getSession();
@@ -383,13 +400,26 @@ function mount() {
       try {
         result = await invoke(payload);
       } catch (error) {
-        if (payload.guest !== true) result = await invoke({ action:"session", guest:true });
+        if (payload.resume_session_token) {
+          if (!/Chat sesija je istekla|Chat sesija nije ispravna|Pristup chatu više nije dostupan/i.test(error.message || "")) throw error;
+          localStorage.removeItem(rememberedChatSessionKey);
+          if (credentials) result = await invoke({ action:"session", participant_code:credentials.code, access_token:credentials.token });
+          else {
+            const { data: authData } = await raceSupabase.auth.getSession();
+            result = await invoke(authData?.session?.access_token ? { action:"session" } : { action:"session", guest:true });
+          }
+        } else if (payload.guest !== true) result = await invoke({ action:"session", guest:true });
         else throw error;
       }
       sessionToken = String(result.session_token || "");
       if (!/^[0-9a-f]{64}$/i.test(sessionToken)) throw new Error("Chat sesija nije ispravno otvorena.");
       active = true; guestMode = result.guest_mode === true;
-      participantLoginButton.hidden = !guestMode; firstMessageLoad = true; previousMessageIds = new Set(); renderedMessageSignature = null; auth.hidden = true; chat.hidden = false;
+      firstMessageLoad = true; previousMessageIds = new Set(); renderedMessageSignature = null; auth.hidden = true; chat.hidden = false;
+      if (!guestMode && Number(result.expires_in) >= 2592000 && result.can_clear !== true) {
+        try { localStorage.setItem(rememberedChatSessionKey, JSON.stringify({ token:sessionToken, expiresAt:Date.now() + Number(result.expires_in) * 1000 })); } catch {}
+      } else if (guestMode) {
+        try { localStorage.removeItem(rememberedChatSessionKey); } catch {}
+      }
       profileBar.hidden = guestMode;
       announceLabel.hidden = guestMode || !canAnnounce;
       attachButton.hidden = false;
@@ -415,31 +445,22 @@ function mount() {
       authStatus.dataset.error = "true";
     } finally { busy = false; authButton.disabled = false; }
   };
-  const requestParticipantLogin = () => {
-    participantLoginRequested = true;
-    setOpen(false);
-    document.querySelector("#provjera-statusa")?.scrollIntoView({ behavior:"smooth", block:"start" });
-  };
-  authButton.addEventListener("click", requestParticipantLogin);
-  participantLoginButton.addEventListener("click", requestParticipantLogin);
+  authButton.addEventListener("click", () => startSession());
   window.addEventListener("race-participant-authenticated", event => {
     const detail = event.detail || {};
     if (!detail.participantCode || !detail.accessToken) return;
     participantCredentials = { code:String(detail.participantCode), token:String(detail.accessToken) };
     window.raceParticipantChatSession = participantCredentials;
     chatAutoLoginBlocked = false;
-    if (participantLoginRequested) {
-      participantLoginRequested = false;
-      setOpen(true);
-    }
-    if (!panel.hidden && guestMode) {
+    if (guestMode) {
       void revoke().then(() => { guestMode = false; void startSession(); });
-    } else if (!panel.hidden && !active) void startSession();
+    } else if (!active) void startSession();
   });
   document.addEventListener("race-participant-session-ended", () => {
     if (guestMode) return;
     participantCredentials = null;
     window.raceParticipantChatSession = null;
+    try { localStorage.removeItem(rememberedChatSessionKey); } catch {}
     chatAutoLoginBlocked = false;
     void revoke();
     auth.hidden = false; chat.hidden = true;
@@ -646,9 +667,9 @@ function mount() {
     chatAutoLoginBlocked = !wasGuest;
     participantCredentials = null;
     window.raceParticipantChatSession = null;
+    try { localStorage.removeItem(rememberedChatSessionKey); } catch {}
     await revoke();
     guestMode = false;
-    participantLoginButton.hidden = true;
     profileBar.hidden = false;
     attachButton.hidden = false;
     announceLabel.hidden = !canAnnounce;
@@ -659,6 +680,7 @@ function mount() {
   const { data } = raceSupabase.auth.onAuthStateChange((event, session) => {
     if (event === "SIGNED_IN" && session?.access_token) setTimeout(startSession, 0);
     if (event === "SIGNED_OUT" && !guestMode) {
+      try { localStorage.removeItem(rememberedChatSessionKey); } catch {}
       revoke(); auth.hidden = false; chat.hidden = true;
     }
   });

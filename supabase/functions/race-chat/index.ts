@@ -117,7 +117,7 @@ Deno.serve(async (req: Request) => {
       await db.from("race_chat_sessions").delete().lt("expires_at", new Date(Date.now() - 86400000).toISOString());
       const { error: sessionError } = await db.from("race_chat_sessions").insert({
         token_hash: tokenHash, participant_id: participant.id,
-        expires_at: new Date(Date.now() + 4 * 60 * 60 * 1000).toISOString()
+        expires_at: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString()
       });
       if (sessionError) {
         console.error("Race chat session creation failed:", sessionError.message);
@@ -536,6 +536,15 @@ Deno.serve(async (req: Request) => {
     }
 
     if (action === "session") {
+      if (body?.resume_session_token) {
+        const resumed = await getParticipantSession(body.resume_session_token);
+        if (resumed.error) return resumed.error;
+        return json(200, {
+          success: true, guest_mode: false, session_token: String(body.resume_session_token),
+          sender_label: resumed.senderLabel, avatar_url: resumed.participant.chat_avatar_url || null,
+          can_clear: false, expires_in: 2592000
+        });
+      }
       if (body?.guest === true) {
         const ip = getClientIp(req);
         if (!ip) return json(503, { error: "Sigurnosna provjera trenutno nije dostupna." });
@@ -578,7 +587,7 @@ Deno.serve(async (req: Request) => {
         const permission = await scoped.rpc("has_event_admin_permission", { p_permission: "support.manage" });
         canClear = permission.data === true;
       }
-      return json(200, { success: true, session_token: sessionToken, sender_label: result.senderLabel, avatar_url: result.participant.chat_avatar_url || null, can_clear: canClear, expires_in: 14400 });
+      return json(200, { success: true, session_token: sessionToken, sender_label: result.senderLabel, avatar_url: result.participant.chat_avatar_url || null, can_clear: canClear, expires_in: result.sessionToken ? 2592000 : 14400 });
     }
 
     if (action === "revoke") {

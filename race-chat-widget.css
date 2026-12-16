@@ -301,11 +301,7 @@ html[data-theme="dark"] .registration-result-chat-invite {
 .race-messenger-launcher {position:relative!important;}
 .race-messenger-unread {position:absolute!important;top:-5px!important;right:-5px!important;}
 
-.race-messenger-participant-login { min-height:32px!important; padding:0 10px!important; border:1px solid rgba(255,255,255,.52)!important; border-radius:999px!important; background:rgba(255,255,255,.13)!important; color:#fff!important; font:800 10px Inter,sans-serif!important; white-space:nowrap!important; cursor:pointer!important; }
-.race-messenger-participant-login[hidden] { display:none!important; }
-.race-messenger-participant-login:focus-visible { outline:2px solid #fff!important; outline-offset:2px!important; }
 @media(max-width:420px) {
   .race-messenger-top { gap:7px!important; padding:12px 10px!important; }
-  .race-messenger-participant-login { min-height:30px!important; padding:0 7px!important; font-size:9px!important; }
   .race-messenger-avatar { width:34px!important; height:34px!important; flex-basis:34px!important; }
 }
