@@ -78,7 +78,7 @@ assert.ok(edge.includes('if (action === "delete")') && edge.includes("ownsMessag
 assert.ok(widget.includes("race-messenger-settings-panel") && widget.includes("darkMode") && widget.includes("bgColors"), "The shared chat must provide appearance settings with dark mode and custom gradients");
 assert.ok(widget.includes("reduceMotion") && widget.includes("largeText"), "The chat settings must include accessibility controls");
 assert.ok(widget.includes("file.name") && widget.includes("attachment_name"), "Original attachment filenames must persist across devices");
-assert.ok(edge.includes("attachment_name: attachmentName") && edge.includes("attachment_name: row.attachment_name"), "Attachment filenames must be stored and returned by the Edge Function");
+assert.ok(edge.includes("attachment_name: validAttachment ? attachmentName || null : null") && edge.includes("attachment_name: row.attachment_name"), "Validated original attachment filenames must be stored and returned by the Edge Function");
 assert.ok(widget.includes("file.size > 30 * 1024 * 1024") && widget.includes('action:"avatar_upload"'), "Guest profile images up to 30 MB must be accepted and optimized before upload");
 assert.ok(edge.includes('guest/" + guest.id') && edge.includes('update({ avatar_url: avatarUrl })'), "Guest avatars must be stored against the validated guest session");
 assert.ok(widget.includes("setTimeout(() => { longPressed = true") || widget.includes("520"), "Long-press reaction picker must be available on touch devices");
