@@ -387,6 +387,7 @@
 
   <link rel="stylesheet" href="./participant-progress-contrast.css?v=20261216-07">
   <link rel="stylesheet" href="./race-performance-premium.css?v=20261216-02">
+  <link rel="stylesheet" href="./participant-progress-analytics.css?v=20261216-01">
 </head>
 <body>
 
@@ -2031,7 +2032,7 @@ n>
     // Keep the participant dashboard and public leaderboard independent: a failure in one
     // core module must never prevent the other from initializing.
     try {
-      await import("./participant-dashboard-login.js?v=20261216-23");
+      await import("./participant-dashboard-login.js?v=20261216-24");
     } catch (error) {
       console.warn("Trkački napredak trenutno nije dostupan.", error);
     }
