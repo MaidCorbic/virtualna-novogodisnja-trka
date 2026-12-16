@@ -35,6 +35,32 @@ function mount({ invoke, sessionToken }) {
   const panel = chat?.closest(".race-messenger-panel");
   if (!chat || !panel) return;
 
+  const topbar = panel.querySelector(".race-messenger-top");
+  topbar?.querySelector(".race-messenger-theme-toggle")?.remove();
+  const closeButton = topbar?.querySelector(".race-messenger-close");
+  const themeToggle = topbar ? el("button", "race-messenger-theme-toggle") : null;
+  let selectedTheme = "light";
+  try { selectedTheme = localStorage.getItem("race-chat-theme") === "dark" ? "dark" : "light"; } catch {}
+  const applyTheme = theme => {
+    if (!themeToggle) return;
+    selectedTheme = theme === "dark" ? "dark" : "light";
+    panel.dataset.theme = selectedTheme;
+    themeToggle.textContent = selectedTheme === "dark" ? "☀" : "☾";
+    themeToggle.setAttribute("aria-label", selectedTheme === "dark" ? "Uključi svijetlu temu" : "Uključi tamnu temu");
+    themeToggle.setAttribute("aria-pressed", String(selectedTheme === "dark"));
+    themeToggle.title = selectedTheme === "dark" ? "Prebaci na svijetlu temu" : "Prebaci na tamnu temu";
+  };
+  if (themeToggle) {
+    themeToggle.type = "button";
+    themeToggle.classList.add("race-messenger-theme-toggle");
+    topbar.insertBefore(themeToggle, closeButton || null);
+    applyTheme(selectedTheme);
+    themeToggle.addEventListener("click", () => {
+      applyTheme(selectedTheme === "dark" ? "light" : "dark");
+      try { localStorage.setItem("race-chat-theme", selectedTheme); } catch {}
+    }, { signal: controller.signal });
+  }
+
   if (!originalChatNodes) {
     originalChatNodes = [...chat.childNodes];
     originalPinnedNode = panel.querySelector(".race-messenger-pinned");
@@ -682,6 +708,7 @@ function mount({ invoke, sessionToken }) {
     if (mediaRecorder?.state === "recording") mediaRecorder.stop();
     recordingStream?.getTracks().forEach(track => track.stop());
     recordingStream = null;
+    themeToggle?.remove();
     chat.replaceChildren(...originalChatNodes);
     if (originalPinnedNode && originalPinnedNode.parentElement !== panel) {
       const auth = panel.querySelector(".race-messenger-auth");
