@@ -747,3 +747,18 @@ html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form .parti
     scroll-behavior:auto!important;transition-duration:.01ms!important;
   }
 }
+
+
+/* Interactive chart controls */
+#provjera-statusa .public-progress-card__chart-legend-row{
+  width:100%;padding:7px 3px;border:0;border-radius:7px;background:transparent;
+  text-align:left;cursor:pointer;transition:background .16s ease,opacity .16s ease;
+}
+#provjera-statusa .public-progress-card__chart-legend-row:hover,
+#provjera-statusa .public-progress-card__chart-legend-row.is-selected{
+  background:#edf5f4;
+}
+#provjera-statusa .public-progress-card__chart-legend-row:focus-visible{
+  outline:2px solid #b99255;outline-offset:2px;
+}
+#provjera-statusa .race-chart-donut-segment.is-muted{opacity:.2}
