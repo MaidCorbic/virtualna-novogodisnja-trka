@@ -115,3 +115,16 @@
 @media(max-width:760px) {
   #activity-quick-entry .activity-participant-retry { width:100%;min-height:48px; }
 }
+
+
+/* Keep the submit target easy to hit on touch screens. */
+@media (hover:none) and (pointer:coarse) {
+  #dostava-aktivnosti .activity-submit-form button[type="submit"] {
+    position:relative!important;
+    z-index:3!important;
+    min-height:58px!important;
+    touch-action:manipulation!important;
+    pointer-events:auto!important;
+    -webkit-tap-highlight-color:rgba(255,255,255,.18);
+  }
+}
