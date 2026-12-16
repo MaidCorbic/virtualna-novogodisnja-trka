@@ -79,9 +79,10 @@ Deno.serve(async (req: Request) => {
   }
   const db = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
 
+  let action = "unknown";
   try {
     const body = await req.json();
-    const action = String(body?.action || "");
+    action = String(body?.action || "");
 
     async function participantSession(): Promise<any> {
       const ip = getClientIp(req);
@@ -869,7 +870,15 @@ Deno.serve(async (req: Request) => {
 
     return json(400, { error: "Nepoznata radnja." });
   } catch (error) {
-    console.error("Race chat request failed:", error instanceof Error ? error.message : "unknown error");
+    const errorRecord = (error && typeof error === "object" ? error : {}) as Record<string, unknown>;
+    const errorMessage = typeof errorRecord.message === "string"
+      ? errorRecord.message
+      : error instanceof Error ? error.message : String(error);
+    console.error("Race chat request failed:", JSON.stringify({
+      action,
+      code: typeof errorRecord.code === "string" ? errorRecord.code : undefined,
+      message: errorMessage
+    }));
     return json(500, { error: "Došlo je do privremene greške u chatu. Pokušaj ponovo." });
   }
 });
