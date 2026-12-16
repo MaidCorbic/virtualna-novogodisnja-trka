@@ -314,9 +314,15 @@ if (form && legacyForm) {
       section.append(svg);
       const legend = document.createElement("div");
       legend.className = "public-progress-card__chart-legend";
+      const selectType = (index) => {
+        svg.querySelectorAll(".race-chart-donut-segment").forEach((node, i) => node.classList.toggle("is-muted", i !== index));
+        legend.querySelectorAll(".public-progress-card__chart-legend-row").forEach((node, i) => node.classList.toggle("is-selected", i === index));
+      };
       entries.forEach((entry, index) => {
-        const row = document.createElement("div");
+        const row = document.createElement("button");
+        row.type = "button";
         row.className = "public-progress-card__chart-legend-row";
+        row.setAttribute("aria-pressed", "false");
         const swatch = document.createElement("span");
         swatch.className = "public-progress-card__chart-legend-swatch";
         swatch.style.backgroundColor = palette[index % palette.length];
@@ -325,7 +331,14 @@ if (form && legacyForm) {
         const value = document.createElement("span");
         value.textContent = formatKm(entry.value) + " · " + (total > 0 ? Math.round(entry.value / total * 100) : 0) + "%";
         row.append(swatch, label, value);
+        row.addEventListener("click", () => {
+          selectType(index);
+          row.setAttribute("aria-pressed", "true");
+        });
         legend.append(row);
+      });
+      legend.querySelectorAll(".public-progress-card__chart-legend-row").forEach((node, index) => {
+        node.addEventListener("focus", () => selectType(index));
       });
       section.append(legend);
       return section;
