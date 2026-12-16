@@ -20,12 +20,12 @@ try {
     const networkEvents = [];
     page.on("pageerror", error => errors.push(error.message));
     page.on("request", request => {
-      if (/activity-email-auth|rpc\\/get_public_participant_activity_card/.test(request.url())) {
+      if (/activity-email-auth|rpc\/get_public_participant_activity_card/.test(request.url())) {
         networkEvents.push({ type: "request", method: request.method(), url: request.url() });
       }
     });
     page.on("requestfailed", request => {
-      if (/activity-email-auth|rpc\\/get_public_participant_activity_card/.test(request.url())) {
+      if (/activity-email-auth|rpc\/get_public_participant_activity_card/.test(request.url())) {
         networkEvents.push({ type: "failed", method: request.method(), url: request.url(), error: request.failure()?.errorText });
       }
     });
