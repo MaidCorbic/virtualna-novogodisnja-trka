@@ -716,6 +716,7 @@ Deno.serve(async (req: Request) => {
           return json(423, { error: "Slanje poruka je privremeno ograničeno do " + new Date(mute.muted_until).toLocaleString("bs-BA") + "." });
         }
         const since = new Date(Date.now() - 60 * 1000).toISOString();
+        if (voicePath) return json(400, { error: "Organizator ne može koristiti tuđi glasovni snimak." });
         if (senderRole === "runner") {
           const { count, error: countError } = await db.from("race_chat_messages")
             .select("id", { count: "exact", head: true }).eq("participant_id", participantId).gte("created_at", since);
@@ -759,7 +760,7 @@ Deno.serve(async (req: Request) => {
       } else {
         const { data: recipients, error: recipientsError } = await db.from("participants").select("id").eq("registration_status", "approved").neq("id", participantId);
         if (recipientsError) console.warn("Could not load chat push recipients:", recipientsError.message);
-        else await sendPushToParticipants(db, (recipients || []).map((row: any) => row.id), "Nova poruka u zajedničkom chatu", senderLabel + ": " + (messageText || "Fotografija")).catch(error => console.warn("Chat push failed:", error?.message || "unknown"));
+        else await sendPushToParticipants(db, (recipients || []).map((row: any) => row.id), "Nova poruka u zajedničkom chatu", senderLabel + ": " + (messageText || (validVoice ? "Glasovna poruka" : "Fotografija"))).catch(error => console.warn("Chat push failed:", error?.message || "unknown"));
       }
       return json(200, { success: true, message: {
         id: message.id, sender_role: message.sender_role, sender_label: message.sender_label,
