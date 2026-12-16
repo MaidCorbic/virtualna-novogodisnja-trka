@@ -139,6 +139,7 @@ function mount() {
 
   let sessionToken = "";
   let participantCredentials = null;
+  let guestMode = false;
   let chatAutoLoginBlocked = false;
   let poller = null;
   let loadPromise = null;
@@ -273,7 +274,7 @@ function mount() {
         image.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openAttachmentPreview(item.attachment_url);}});
         bubble.append(image);
       }
-      if (item.reactions?.length) {
+      if (item.reactions?.length && !guestMode) {
         const reactionRow=make("div","race-messenger-reactions");
         for (const reaction of item.reactions) {
           const chip=make("button","race-messenger-reaction"+(reaction.mine?" is-mine":""),reaction.emoji+" "+reaction.count);
@@ -291,14 +292,16 @@ function mount() {
         bubble.append(receipt);
       }
       row.append(bubble);
-      const actions=make("div","race-messenger-message-actions");
-      const replyButton=make("button","","Odgovori"); replyButton.type="button";
-      replyButton.addEventListener("click",()=>{currentReply={id:item.id,label:item.sender_label,body:item.body};replyText.textContent="Odgovor na "+item.sender_label+": "+(item.body||"Fotografija");replyBar.hidden=false;input.focus();});
-      actions.append(replyButton);
-      const reactionPicker=make("div","race-messenger-reaction-picker");
-      for(const emoji of ["👍","❤️","😂","🔥","👏"]){const b=make("button","",emoji);b.type="button";b.setAttribute("aria-label","Reakcija "+emoji);b.addEventListener("click",async()=>{try{await invoke({action:"react",session_token:sessionToken,message_id:item.id,reaction:emoji});await load();}catch(e){setStatus(e.message,true);}});reactionPicker.append(b);}
-      actions.append(reactionPicker); row.append(actions);
-      if (!item.is_mine) {
+      if (!guestMode) {
+        const actions=make("div","race-messenger-message-actions");
+        const replyButton=make("button","","Odgovori"); replyButton.type="button";
+        replyButton.addEventListener("click",()=>{currentReply={id:item.id,label:item.sender_label,body:item.body};replyText.textContent="Odgovor na "+item.sender_label+": "+(item.body||"Fotografija");replyBar.hidden=false;input.focus();});
+        actions.append(replyButton);
+        const reactionPicker=make("div","race-messenger-reaction-picker");
+        for(const emoji of ["👍","❤️","😂","🔥","👏"]){const b=make("button","",emoji);b.type="button";b.setAttribute("aria-label","Reakcija "+emoji);b.addEventListener("click",async()=>{try{await invoke({action:"react",session_token:sessionToken,message_id:item.id,reaction:emoji});await load();}catch(e){setStatus(e.message,true);}});reactionPicker.append(b);}
+        actions.append(reactionPicker); row.append(actions);
+      }
+      if (!guestMode && !item.is_mine) {
         const report = make("button", "race-messenger-report", "Prijavi poruku"); report.type = "button";
         report.addEventListener("click", async () => {
           report.disabled = true;
@@ -364,13 +367,20 @@ function mount() {
     authStatus.dataset.error = "false";
     try {
       const credentials = getParticipantCredentials();
-      const payload = credentials
-        ? { action:"session", participant_code:credentials.code, access_token:credentials.token }
-        : { action:"session" };
+      let payload;
+      if (credentials) {
+        payload = { action:"session", participant_code:credentials.code, access_token:credentials.token };
+      } else {
+        const { data: authData } = await raceSupabase.auth.getSession();
+        payload = authData?.session?.access_token ? { action:"session" } : { action:"session", guest:true };
+      }
       const result = await invoke(payload);
       sessionToken = String(result.session_token || "");
       if (!/^[0-9a-f]{64}$/i.test(sessionToken)) throw new Error("Chat sesija nije ispravno otvorena.");
-      active = true; firstMessageLoad = true; previousMessageIds = new Set(); renderedMessageSignature = null; auth.hidden = true; chat.hidden = false;
+      active = true; guestMode = result.guest_mode === true; firstMessageLoad = true; previousMessageIds = new Set(); renderedMessageSignature = null; auth.hidden = true; chat.hidden = false;
+      profileBar.hidden = guestMode;
+      announceLabel.hidden = guestMode || !canAnnounce;
+      attachButton.hidden = guestMode;
       currentProfileName = String(result.sender_label || "Učesnik");
       currentAvatarUrl = String(result.avatar_url || "");
       canClearChat = result.can_clear === true;
@@ -380,7 +390,9 @@ function mount() {
       profileButton.textContent = "Profil: " + currentProfileName + " · Promijeni sliku";
       setStatus("Dobro došao/la, " + currentProfileName + ".");
       await load();
-      window.dispatchEvent(new CustomEvent("race-chat-session-ready", { detail: { invoke, sessionToken, profile: { label: currentProfileName, avatarUrl: currentAvatarUrl } } }));
+      if (!guestMode) {
+        window.dispatchEvent(new CustomEvent("race-chat-session-ready", { detail: { invoke, sessionToken, profile: { label: currentProfileName, avatarUrl: currentAvatarUrl } } }));
+      }
       poller = setInterval(() => { if (!document.hidden) load(); }, 5000);
     } catch(e) {
       auth.hidden = false; chat.hidden = true;
@@ -524,21 +536,21 @@ function mount() {
     }
   };
   input.addEventListener("keydown", event => {
-    if (!active || event.ctrlKey || event.metaKey || event.altKey || event.key.length !== 1) return;
+    if (!active || guestMode || event.ctrlKey || event.metaKey || event.altKey || event.key.length !== 1) return;
     playTypingKeySound();
   });
   input.addEventListener("beforeinput", event => {
-    if (!active || !event.inputType?.startsWith("insert") || event.inputType === "insertFromPaste") return;
+    if (!active || guestMode || !event.inputType?.startsWith("insert") || event.inputType === "insertFromPaste") return;
     playTypingKeySound();
   });
   input.addEventListener("input",()=>{
-    if(!active)return;
+    if(!active || guestMode)return;
     const now=Date.now();
     if(now-typingLastSent>2500){typingLastSent=now;invoke({action:"typing",session_token:sessionToken,typing:true}).catch(()=>{});}
     clearTimeout(typingTimer);
     typingTimer=setTimeout(()=>invoke({action:"typing",session_token:sessionToken,typing:false}).catch(()=>{}),3500);
   });
-  input.addEventListener("blur",()=>{clearTimeout(typingTimer);if(active)invoke({action:"typing",session_token:sessionToken,typing:false}).catch(()=>{});});
+  input.addEventListener("blur",()=>{clearTimeout(typingTimer);if(active && !guestMode)invoke({action:"typing",session_token:sessionToken,typing:false}).catch(()=>{});});
 
   compose.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -608,14 +620,19 @@ function mount() {
   });
   close.addEventListener("click", () => setOpen(false));
   logout.addEventListener("click", async () => {
-    chatAutoLoginBlocked = true;
+    const wasGuest = guestMode;
+    chatAutoLoginBlocked = !wasGuest;
     participantCredentials = null;
     window.raceParticipantChatSession = null;
     await revoke();
-    chat.hidden = true; auth.hidden = false; authStatus.textContent = "Odjavljen/a si iz chata. Za ponovni ulazak prijavi se u Zoni za učesnike.";
+    guestMode = false;
+    profileBar.hidden = false;
+    attachButton.hidden = false;
+    announceLabel.hidden = !canAnnounce;
+    chat.hidden = true; auth.hidden = false;
+    authStatus.textContent = wasGuest ? "Izašao/la si iz chata. Klikni ponovo za novi gostujući ulazak." : "Odjavljen/a si iz chata. Za ponovni ulazak prijavi se u Zoni za učesnike.";
   });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && active) load(); });
-  raceSupabase.auth.getSession().then(({ data }) => { if (data?.session?.access_token) startSession(); });
   const { data } = raceSupabase.auth.onAuthStateChange((event, session) => {
     if (event === "SIGNED_IN" && session?.access_token) setTimeout(startSession, 0);
     if (event === "SIGNED_OUT") {
