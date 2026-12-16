@@ -570,7 +570,8 @@ if (form && legacyForm) {
         dayGrid.append(label);
       });
       const firstCalendar = eventStart ? new Date(eventStart) : null;
-      const lastCalendar = chartThrough ? new Date(chartThrough) : null;
+      const calendarThrough = eventEnd || chartThrough;
+      const lastCalendar = calendarThrough ? new Date(calendarThrough) : null;
       if (firstCalendar && lastCalendar && lastCalendar >= firstCalendar) {
         const calendarStart = weekStartFor(firstCalendar);
         const activityByDate = new Map();
@@ -584,7 +585,8 @@ if (form && legacyForm) {
           const cell = document.createElement("span");
           cell.className = "public-progress-card__training-day";
           const km = activityByDate.get(key) || 0;
-          if (key < data.event_start_date || key > chartThrough.toISOString().slice(0, 10)) cell.classList.add("is-outside");
+          if (key < data.event_start_date || key > data.event_end_date) cell.classList.add("is-outside");
+          else if (key > chartThrough.toISOString().slice(0, 10)) cell.classList.add("is-future");
           else if (km > 0) cell.classList.add("has-activity");
           cell.textContent = String(day.getUTCDate());
           cell.title = formatShortDate(key) + (km > 0 ? " · " + formatKm(km) : " · Bez odobrene aktivnosti");
