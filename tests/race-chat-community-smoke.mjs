@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [widget, status, community, edge, migration, directReactionsMigration, serviceRoleMigration, guestMigration, guestFeaturesMigration, chatIdentityMigration, realtimeFailSafeMigration, retention, html, css, messengerCss, worker] = await Promise.all([
+const [widget, adminChat, status, community, edge, migration, directReactionsMigration, serviceRoleMigration, guestMigration, guestFeaturesMigration, chatIdentityMigration, realtimeFailSafeMigration, retention, html, css, messengerCss, worker] = await Promise.all([
   readFile(new URL("../race-chat-widget.js", import.meta.url), "utf8"),
+  readFile(new URL("../race-chat-admin.js", import.meta.url), "utf8"),
   readFile(new URL("../participant-status.js", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-community.js", import.meta.url), "utf8"),
   readFile(new URL("../supabase/functions/race-chat/index.ts", import.meta.url), "utf8"),
@@ -184,6 +185,7 @@ assert.ok(widget.includes('raceSupabase.channel("race-chat:main"') && widget.inc
 assert.ok(widget.includes("race-messenger-typing-dots") && widget.includes("typingCount - visibleTypingNames.length"), "Typing feedback must animate and support multiple simultaneous writers");
 assert.ok(widget.includes('"🎉"') && edge.includes('"🎉"'), "Shared reactions must support the expanded emoji set");
 assert.ok(messengerCss.includes(".race-messenger-system-event-pill") && messengerCss.includes("@keyframes race-chat-typing-dot"), "System join notices and animated typing need dedicated responsive styles");
+assert.ok(adminChat.includes("if (item.is_system)") && adminChat.includes("SISTEMSKA OBAVIJEST"), "The admin timeline must render join notices without moderation controls");
 assert.ok(retention.includes('from("race_chat_system_events")') && retention.includes("systemEventRetentionError"), "Join notices must follow the 90-day chat retention policy");
 
 
