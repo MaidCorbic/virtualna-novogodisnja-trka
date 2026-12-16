@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [widget, status, community, edge, migration, directReactionsMigration, serviceRoleMigration, html, css, messengerCss, worker] = await Promise.all([
+const [widget, status, community, edge, migration, directReactionsMigration, serviceRoleMigration, guestMigration, html, css, messengerCss, worker] = await Promise.all([
   readFile(new URL("../race-chat-widget.js", import.meta.url), "utf8"),
   readFile(new URL("../participant-status.js", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-community.js", import.meta.url), "utf8"),
@@ -9,6 +9,7 @@ const [widget, status, community, edge, migration, directReactionsMigration, ser
   readFile(new URL("../supabase/migrations/20261215220000_race_chat_community_features.sql", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261216115000_race_chat_direct_reactions.sql", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261216122105_restore_race_chat_service_role_grants.sql", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/migrations/20261216140000_race_chat_anonymous_guests.sql", import.meta.url), "utf8"),
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-community.css", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-messenger.css", import.meta.url), "utf8"),
@@ -89,6 +90,16 @@ assert.ok(widget.includes("race-participant-authenticated"), "The participant lo
 assert.ok(widget.includes('action:"session", participant_code:credentials.code, access_token:credentials.token'), "Chat session creation must use verified participant credentials");
 assert.ok(status.includes('new CustomEvent("race-participant-authenticated"'), "Approved participant status must publish the verified session to chat");
 assert.ok(edge.includes("hasParticipantCredentials ? await participantSession() : await authenticatedParticipant()"), "The Edge Function must validate participant credentials before creating a chat session");
+assert.ok(guestMigration.includes("public.race_chat_guest_sessions"), "Anonymous chat must use isolated guest sessions");
+assert.ok(guestMigration.includes("guest_session_id"), "Guest messages must be separated from participant identities");
+assert.ok(edge.includes('if (body?.guest === true)'), "The Edge Function must create explicit anonymous guest sessions");
+assert.ok(edge.includes("race-chat-guest-session:"), "Guest session tokens must be hashed server-side");
+assert.ok(edge.includes("guest_mode: true"), "Guest sessions must be marked as anonymous in the response");
+assert.ok(edge.includes('sender_role: "guest"'), "Guest messages must use a distinct guest sender role");
+assert.ok(widget.includes('{ action:"session", guest:true }'), "Visitors without participant credentials must enter as guests");
+assert.ok(widget.includes("guestMode = result.guest_mode === true"), "The widget must activate the guest-only interface");
+assert.ok(!html.includes("race-chat-widget.js?v=20261216-07"), "The anonymous chat widget must bypass the previous cached asset");
+assert.ok(html.includes("automatski dodijeljenim nadimkom"), "Privacy copy must disclose anonymous guest access");
 
 assert.ok(widget.includes("window.raceParticipantChatSession"), "Verified participant credentials must be available in-memory if the event fires before chat initializes");
 assert.ok(status.includes("window.raceParticipantChatSession = { code: resolvedCode, token }"), "Participant login must expose an ephemeral same-tab chat session");
