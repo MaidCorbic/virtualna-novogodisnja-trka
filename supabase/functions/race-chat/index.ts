@@ -135,7 +135,7 @@ Deno.serve(async (req: Request) => {
       if (error || !guest || guest.revoked_at || new Date(guest.expires_at).getTime() <= Date.now()) {
         return { error: json(401, { error: "Gostujuća chat sesija je istekla. Ponovo otvori chat." }) };
       }
-      return { id: guest.id, nickname: guest.nickname, senderLabel: guest.nickname };
+      return { id: guest.id, nickname: guest.nickname, senderLabel: guest.nickname, expiresAt: guest.expires_at };
     }
 
     async function getParticipantSession(value: unknown): Promise<any> {
@@ -543,6 +543,15 @@ Deno.serve(async (req: Request) => {
           success: true, guest_mode: false, session_token: String(body.resume_session_token),
           sender_label: resumed.senderLabel, avatar_url: resumed.participant.chat_avatar_url || null,
           can_clear: false, expires_in: 2592000
+        });
+      }
+      if (body?.resume_guest_session_token) {
+        const resumed = await getGuestSession(body.resume_guest_session_token);
+        if (resumed.error) return resumed.error;
+        const expiresIn = Math.max(1, Math.floor((new Date(resumed.expiresAt).getTime() - Date.now()) / 1000));
+        return json(200, {
+          success: true, guest_mode: true, session_token: String(body.resume_guest_session_token),
+          sender_label: resumed.senderLabel, avatar_url: null, can_clear: false, expires_in: expiresIn
         });
       }
       if (body?.guest === true) {
