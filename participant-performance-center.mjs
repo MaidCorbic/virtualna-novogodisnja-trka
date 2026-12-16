@@ -287,6 +287,7 @@ export function analyzeParticipantPerformance(payload, today = localTodayIso()) 
   const eventEnd = validDate(payload?.event_end_date) ? payload.event_end_date : null;
   const startDay = eventStart ? dayNumber(eventStart) : null;
   const endDay = eventEnd ? dayNumber(eventEnd) : null;
+  const todayDay = dayNumber(today) ?? dayNumber(localTodayIso());
   const normalized = (Array.isArray(payload?.activities) ? payload.activities : []).map((item) => {
     const distance = safeNumber(item?.distance_km, 0.001, 1000);
     const day = dayNumber(String(item?.activity_date || ""));
@@ -295,6 +296,7 @@ export function analyzeParticipantPerformance(payload, today = localTodayIso()) 
     if (distance === null || day === null) return null;
     if (startDay !== null && day < startDay) return null;
     if (endDay !== null && day > endDay) return null;
+    if (todayDay !== null && day > todayDay) return null;
     return {
       type,
       distance: round2(distance),
@@ -365,7 +367,6 @@ export function analyzeParticipantPerformance(payload, today = localTodayIso()) 
   const typeTotals = new Map();
   for (const activity of normalized) typeTotals.set(activity.type, (typeTotals.get(activity.type) || 0) + activity.distance);
   const mostActiveType = [...typeTotals.entries()].sort((a, b) => b[1] - a[1])[0] || null;
-  const todayDay = dayNumber(today) ?? dayNumber(localTodayIso());
   const throughDay = endDay === null ? todayDay : Math.min(todayDay, endDay);
   const effectiveStart = startDay === null ? (normalized[0]?.day ?? throughDay) : startDay;
   return {
