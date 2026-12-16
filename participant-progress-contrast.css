@@ -194,13 +194,13 @@ html body #glavni-sadrzaj #provjera-statusa .participant-selected-name {
   gap:9px!important;
   margin:0!important;
   padding:11px 13px!important;
-  border:1px solid rgba(113,199,157,.38)!important;
+  border:1px solid #b9dfc7!important;
   border-radius:10px!important;
-  background:rgba(43,125,91,.18)!important;
-  color:#c5f0d7!important;
-  -webkit-text-fill-color:#c5f0d7!important;
+  background:#eaf7ef!important;
+  color:#17633c!important;
+  -webkit-text-fill-color:#17633c!important;
   font-size:13px!important;
-  font-weight:750!important;
+  font-weight:800!important;
 }
 html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form button {
   min-height:47px!important;
