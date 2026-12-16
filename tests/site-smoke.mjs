@@ -339,7 +339,13 @@ async function inspect(label, contextOptions) {
         column: event.colno || 0,
         stack: event.error?.stack || ""
       };
-      console.error("SMOKE_WINDOW_ERROR", JSON.stringify(detail));
+      // Cross-origin script exceptions may be intentionally opaque (no source or stack).
+      // Keep them visible as warnings; same-origin uncaught exceptions are still captured by pageerror.
+      if (detail.message === "Script error" && !detail.source && !detail.stack) {
+        console.warn("SMOKE_OPAQUE_SCRIPT_ERROR", JSON.stringify(detail));
+      } else {
+        console.error("SMOKE_WINDOW_ERROR", JSON.stringify(detail));
+      }
     }, true);
   });
   page.on("console", message => {
@@ -789,7 +795,7 @@ async function inspect(label, contextOptions) {
      activitySubmitPanelDebug: (() => { const el=document.querySelector("#dostava-aktivnosti"); if(!el)return null; return {width:el.clientWidth,scrollWidth:el.scrollWidth,children:[...el.children].map(node=>({className:node.className,id:node.id,width:node.clientWidth,scrollWidth:node.scrollWidth} ))}; })(),
      activitySubmitIntroDesktopLineFits: (() => { const el=document.querySelector("#dostava-aktivnosti .activity-submit-intro-line"); if(!el)return false; if(window.innerWidth<1024)return true; const st=getComputedStyle(el); return el.scrollWidth<=el.clientWidth+1; })(),
      activitySubmitIntroDesktopLineDebug: (() => { const el=document.querySelector("#dostava-aktivnosti .activity-submit-intro-line"),card=document.querySelector("#dostava-aktivnosti"); if(!el)return null; const st=getComputedStyle(el),r=el.getBoundingClientRect(),cr=card?.getBoundingClientRect(); const found=[]; for(const sheet of document.styleSheets){try{const walk=rules=>{for(const rule of rules){if(rule.selectorText?.includes("activity-submit-intro-line"))found.push({selector:rule.selectorText,css:rule.style.cssText,media:rule.parentRule?.conditionText||"",matches:!rule.parentRule?.conditionText||matchMedia(rule.parentRule.conditionText).matches});if(rule.cssRules)walk(rule.cssRules);}};walk(sheet.cssRules);}catch{}} return {whiteSpace:st.whiteSpace,fontSize:st.fontSize,maxWidth:st.maxWidth,width:r.width,clientWidth:el.clientWidth,scrollWidth:el.scrollWidth,cardWidth:cr?.width,cardClientWidth:card?.clientWidth,matches:el.matches("html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading .activity-submit-intro-line"),media1024:matchMedia("(min-width:1024px)").matches,found}; })(),
-     activityProofDesktopLineFits: (() => { const el=document.querySelector("#dostava-aktivnosti .activity-proof-desktop-line"); if(!el)return false; if(window.innerWidth<1024)return true; const st=getComputedStyle(el); return st.whiteSpace==="nowrap"&&el.scrollWidth<=el.clientWidth+1; })(),
+     activityProofDesktopLineFits: (() => { const el=document.querySelector("#activity-proof-guide .activity-proof-guide-heading > p"); if(!el)return false; if(window.innerWidth<1024)return true; const st=getComputedStyle(el); return st.whiteSpace==="nowrap"&&el.scrollWidth<=el.clientWidth+1; })(),
      extendedCountdownCopyPresent: !!document.querySelector(".extended-countdown-copy")?.textContent.trim(),
      extendedCountdownLink: document.querySelector(".extended-countdown-cta")?.getAttribute("href")==="#dostava-aktivnosti",
      extendedCountdownUnitCount: document.querySelectorAll("#extended-period-countdown .countdown-unit").length,
@@ -882,7 +888,7 @@ async function inspect(label, contextOptions) {
    assert.equal(metrics.activityProofPointsFit, true, `${label}: evidence preparation cards fit their panel`);
    assert.equal(metrics.activitySubmitPanelFits, true, `${label}: activity submission and guidance panel fits the viewport: ${JSON.stringify(metrics.activitySubmitPanelDebug)}`);
    assert.equal(metrics.activitySubmitIntroDesktopLineFits, true, `${label}: activity submission explanation is a single line on desktop: ${JSON.stringify(metrics.activitySubmitIntroDesktopLineDebug)}`);
-   assert.equal(metrics.activityProofDesktopLineFits, true, `${label}: screenshot requirements are a single line on desktop`);
+   assert.equal(metrics.activityProofDesktopLineFits, true, `${label}: activity preparation guidance is a single line on desktop`);
    assert.equal(metrics.extendedCountdownCopyPresent, true, `${label}: extended deadline countdown has explanatory copy`);
    assert.equal(metrics.extendedCountdownLink, true, `${label}: extended deadline countdown links to evidence instructions`);
    assert.equal(metrics.extendedCountdownUnitCount, 4, `${label}: extended deadline countdown keeps four time units`);
