@@ -164,7 +164,7 @@ Deno.serve(async (req) => {
   // Chat text and its linked reports are removed 90 days after actual result publication.
   while (true) {
     const { data: chatRows, error: chatQueryError } = await admin.from("race_chat_messages")
-      .select("id,attachment_url")
+      .select("id,attachment_url,attachment_type")
       .lt("created_at", evidenceCutoff.toISOString())
       .order("created_at", { ascending: true })
       .limit(500);
@@ -174,18 +174,27 @@ Deno.serve(async (req) => {
     }
     if (!chatRows?.length) break;
     const chatIds = chatRows.map((row) => row.id);
-    const attachmentPaths = chatRows.map((row) => {
+    const attachmentPaths = chatRows.filter(row => row.attachment_type !== "voice").map((row) => {
       const url = String(row.attachment_url || "");
       const marker = "/storage/v1/object/public/race-chat-attachments/";
       const markerIndex = url.indexOf(marker);
       return markerIndex >= 0 ? decodeURIComponent(url.slice(markerIndex + marker.length).split("?")[0]) : "";
     }).filter(Boolean);
+    const sharedVoicePaths = chatRows.filter(row => row.attachment_type === "voice").map(row => String(row.attachment_url || "")).filter(Boolean);
     if (attachmentPaths.length) {
       const { error: attachmentDeleteError } = await admin.storage.from("race-chat-attachments").remove(attachmentPaths);
       if (attachmentDeleteError) {
         console.error("Chat attachment retention deletion failed:", attachmentDeleteError.message);
         return json(500, { error: "Expired chat attachments could not be deleted; chat records were retained." });
       }
+    }
+    if (sharedVoicePaths.length) {
+      const { error: voiceDeleteError } = await admin.storage.from("race-chat-voice").remove(sharedVoicePaths);
+      if (voiceDeleteError) {
+        console.error("Shared voice retention deletion failed:", voiceDeleteError.message);
+        return json(500, { error: "Expired shared voice recordings could not be deleted; chat records were retained." });
+      }
+      voiceFilesDeleted += sharedVoicePaths.length;
     }
     const { error: chatDeleteError } = await admin.from("race_chat_messages").delete().in("id", chatIds);
     if (chatDeleteError) {
