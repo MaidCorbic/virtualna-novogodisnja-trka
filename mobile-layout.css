@@ -2253,30 +2253,3 @@ input[type="checkbox"] {
     text-wrap:balance;
   }
 }
-
-
-/* Mobile tap reliability: decorative layers must never sit above interactive controls. */
-@media (max-width: 760px) {
-  html body *::before,
-  html body *::after {
-    pointer-events: none !important;
-  }
-  html body .aurora-sky-layer,
-  html body .snow-layer,
-  html body .santa-runway,
-  html body .hero-carousel::before,
-  html body .hero-carousel::after {
-    pointer-events: none !important;
-  }
-  html body button,
-  html body a,
-  html body input,
-  html body select,
-  html body textarea,
-  html body summary,
-  html body [role="button"] {
-    pointer-events: auto !important;
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-  }
-}
