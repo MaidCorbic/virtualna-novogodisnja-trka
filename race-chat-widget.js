@@ -94,6 +94,20 @@ function mount() {
   removeAttachment.type = "button";
   removeAttachment.setAttribute("aria-label", "Ukloni fotografiju iz poruke");
   attachmentPreview.append(pendingThumb, pendingMeta, removeAttachment);
+  const voicePreview = make("div", "race-messenger-voice-pending"); voicePreview.hidden = true;
+  const voicePreviewAudio = make("audio", "race-messenger-voice-preview"); voicePreviewAudio.controls = true; voicePreviewAudio.preload = "metadata";
+  const voicePreviewMeta = make("div", "race-messenger-voice-pending-meta");
+  const voicePreviewTitle = make("strong", "", "Glasovna poruka spremna");
+  const voicePreviewHint = make("small", "", "Preslušaj prije slanja · najviše 45 sekundi"); voicePreviewMeta.append(voicePreviewTitle, voicePreviewHint);
+  const voicePreviewActions = make("div", "race-messenger-voice-pending-actions");
+  const voiceCancel = make("button", "", "Obriši"); voiceCancel.type = "button";
+  const voiceSend = make("button", "", "Pošalji"); voiceSend.type = "button"; voicePreviewActions.append(voiceCancel, voiceSend);
+  voicePreview.append(voicePreviewAudio, voicePreviewMeta, voicePreviewActions);
+  const recordingStatus = make("div", "race-messenger-recording-status"); recordingStatus.hidden = true;
+  recordingStatus.setAttribute("role", "status"); recordingStatus.setAttribute("aria-live", "polite");
+  const recordingDot = make("span", "race-messenger-recording-dot");
+  const recordingLabel = make("strong", "", "Snimanje glasovne poruke");
+  const recordingTime = make("time", "", "00:00"); recordingStatus.append(recordingDot, recordingLabel, recordingTime);
 
   const lightbox = make("div", "race-messenger-lightbox");
   lightbox.hidden = true;
@@ -123,16 +137,17 @@ function mount() {
   const compose = make("form", "race-messenger-compose");
   const attachButton = make("button","race-messenger-attach","＋"); attachButton.type="button"; attachButton.setAttribute("aria-label","Dodaj fotografiju");
   const attachmentInput = make("input","race-messenger-attachment-input"); attachmentInput.type="file"; attachmentInput.accept="image/jpeg,image/png,image/webp"; attachmentInput.hidden=true;
+  const voiceButton = make("button", "race-messenger-voice-button", "●"); voiceButton.type = "button"; voiceButton.setAttribute("aria-label", "Snimi glasovnu poruku"); voiceButton.title = "Snimi glasovnu poruku (do 45 sekundi)";
   const input = make("textarea", "race-messenger-input");
-  input.rows = 1; input.maxLength = 600; input.required = true; input.placeholder = "Napiši poruku…";
+  input.rows = 1; input.maxLength = 600; input.required = false; input.placeholder = "Napiši poruku…";
   input.setAttribute("aria-label", "Napiši poruku u chat");
   const send = make("button", "race-messenger-send", "➤"); send.type = "submit"; send.setAttribute("aria-label", "Pošalji poruku");
-  compose.append(attachButton, input, send, attachmentInput);
+  compose.append(attachButton, input, voiceButton, send, attachmentInput);
   const footer = make("div", "race-messenger-footer");
   const logout = make("button", "race-messenger-logout", "Odjava"); logout.type = "button"; logout.setAttribute("aria-label", "Odjava iz chata");
   footer.append(logout);
   const typingIndicator = make("p","race-messenger-typing",""); typingIndicator.hidden=true;
-  chat.append(feed, status, typingIndicator, profileBar, announceLabel, replyBar, attachmentPreview, compose, footer);
+  chat.append(feed, status, typingIndicator, profileBar, announceLabel, replyBar, attachmentPreview, voicePreview, recordingStatus, compose, footer);
   panel.append(top, settings, pinned, auth, chat, lightbox);
   shell.append(launcher, panel);
   document.body.append(shell);
@@ -161,6 +176,7 @@ function mount() {
   let currentReply = null;
   let pendingAttachment = null;
   let pendingPreviewObjectUrl = "";
+  let voiceRecorder = null, voiceStream = null, voiceChunks = [], voiceBlob = null, voiceObjectUrl = "", voiceStartedAt = 0, voiceClock = null, voiceDiscarding = false;
   let typingTimer = null;
   let canAnnounce = false;
   const savePreferences = () => { try { localStorage.setItem(prefKey, JSON.stringify(preferences)); } catch {} };
@@ -223,6 +239,7 @@ function mount() {
     if (open && active) input.focus();
   };
   const revoke = () => {
+    cancelVoiceRecording(); clearVoicePreview();
     if (revokePromise) return revokePromise;
     window.dispatchEvent(new CustomEvent("race-chat-session-ended"));
     if (poller) clearInterval(poller);
@@ -249,18 +266,21 @@ function mount() {
     pinned.hidden = !pinnedMessage;
     pinned.querySelector(".race-messenger-pinned-body").textContent = pinnedMessage?.body || "";
     for (const item of messages) {
-      const row = make("article", "race-messenger-message" + (item.sender_role === "organizer" ? " is-organizer" : "") + (item.is_mine ? " is-mine" : ""));
+      const senderRole = item.sender_role === "guest" ? "guest" : item.sender_role === "organizer" ? "organizer" : "runner";
+      const roleLabel = senderRole === "guest" ? "GOST" : senderRole === "organizer" ? "ORGANIZATOR" : "TRKAČ";
+      const row = make("article", "race-messenger-message is-" + senderRole + (item.is_mine ? " is-mine" : ""));
       row.dataset.messageId = item.id;
       const bubble = make("div", "race-messenger-bubble");
       const meta = make("div", "race-messenger-meta");
-      const senderName = make(item.is_mine ? "button" : "strong", item.is_mine ? "race-messenger-own-name" : "", item.sender_label || (item.sender_role === "organizer" ? "Organizator" : "Trkač"));
-      if (item.is_mine) { senderName.type = "button"; senderName.title = "Klikni za promjenu profilne fotografije"; senderName.addEventListener("click", () => photoInput.click()); }
+      const canEditOwnProfile = item.is_mine && !guestMode && senderRole === "runner";
+      const senderName = make(canEditOwnProfile ? "button" : "strong", canEditOwnProfile ? "race-messenger-own-name" : "", item.sender_label || (senderRole === "organizer" ? "Organizator" : senderRole === "guest" ? "Gost" : "Trkač"));
+      if (canEditOwnProfile) { senderName.type = "button"; senderName.title = "Klikni za promjenu profilne fotografije"; senderName.addEventListener("click", () => photoInput.click()); }
       if (item.avatar_url) {
         const photo = make("img", "race-messenger-message-avatar");
         photo.src = item.avatar_url; photo.alt = ""; photo.loading = "lazy";
         meta.append(photo);
       }
-      meta.append(senderName, make("time", "", fmt(item.created_at)));
+      meta.append(senderName, make("span", "race-messenger-role-tag is-" + senderRole, roleLabel), make("time", "", fmt(item.created_at)));
       bubble.append(meta);
       if (item.is_announcement) {
         const official = make("span","race-messenger-official-tag","SLUŽBENO · ORGANIZATOR");
@@ -271,7 +291,10 @@ function mount() {
         bubble.append(quoted);
       }
       if (item.body && item.body !== "📷 Fotografija") bubble.append(make("p", "", item.body));
-      if (item.attachment_url) {
+      if (item.attachment_url && item.attachment_type === "voice") {
+        const audio = make("audio", "race-messenger-message-audio"); audio.controls = true; audio.preload = "none"; audio.src = item.attachment_url;
+        audio.setAttribute("aria-label", "Glasovna poruka od " + (item.sender_label || roleLabel)); bubble.append(audio);
+      } else if (item.attachment_url) {
         const image = make("img","race-messenger-attachment-preview");
         image.src=item.attachment_url; image.alt="Fotografija u chatu"; image.loading="lazy";
         image.tabIndex = 0; image.setAttribute("role", "button"); image.setAttribute("aria-label", "Otvori uvećani pregled fotografije");
@@ -548,6 +571,48 @@ function mount() {
     pendingMetaLabel.textContent = "Pregled priloga";
   };
   removeAttachment.addEventListener("click", clearPendingAttachment);
+  const stopVoiceTracks = () => { voiceStream?.getTracks().forEach(track => track.stop()); voiceStream = null; };
+  const stopVoiceClock = () => { if (voiceClock) window.clearInterval(voiceClock); voiceClock = null; };
+  const formatVoiceTime = seconds => String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
+  const clearVoicePreview = () => { voiceBlob = null; voicePreviewAudio.pause(); voicePreviewAudio.removeAttribute("src"); voicePreviewAudio.load(); if (voiceObjectUrl) URL.revokeObjectURL(voiceObjectUrl); voiceObjectUrl = ""; voicePreview.hidden = true; };
+  const stopVoiceRecording = () => { if (voiceRecorder?.state === "recording") voiceRecorder.stop(); stopVoiceClock(); };
+  const cancelVoiceRecording = () => { if (voiceRecorder?.state === "recording") { voiceDiscarding = true; voiceRecorder.stop(); } stopVoiceClock(); stopVoiceTracks(); voiceRecorder = null; voiceChunks = []; recordingStatus.hidden = true; voiceButton.classList.remove("is-recording"); voiceButton.textContent = "●"; voiceButton.setAttribute("aria-label", "Snimi glasovnu poruku"); };
+  voiceCancel.addEventListener("click", () => { clearVoicePreview(); setStatus("Glasovna poruka je obrisana."); });
+  voiceSend.addEventListener("click", async () => {
+    if (!voiceBlob || !active || busy) return;
+    if (voiceBlob.size > 5 * 1024 * 1024) { setStatus("Glasovna poruka može imati najviše 5 MB.", true); return; }
+    busy = true; voiceSend.disabled = true; voiceButton.disabled = true; send.disabled = true; setStatus("Učitavamo glasovnu poruku…");
+    try {
+      const dataUrl = await new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(String(reader.result)); reader.onerror = () => reject(new Error("Snimak nije moguće pripremiti.")); reader.readAsDataURL(voiceBlob); });
+      const uploaded = await invoke({ action: "voice_upload", session_token: sessionToken, mime_type: voiceBlob.type.split(";")[0] || "audio/webm", audio_base64: dataUrl.split(",")[1] });
+      await invoke({ action: "send", session_token: sessionToken, message: input.value.trim(), reply_to: currentReply?.id || null, voice_path: uploaded.voice_path, attachment_type: "voice", is_announcement: false });
+      input.value = ""; currentReply = null; replyBar.hidden = true; clearVoicePreview(); playUiSound("send"); await load(); setStatus("Glasovna poruka je poslana.");
+    } catch (error) { setStatus(error.message || "Glasovnu poruku nije moguće poslati.", true); }
+    finally { busy = false; voiceSend.disabled = false; voiceButton.disabled = false; send.disabled = false; }
+  });
+  voiceButton.addEventListener("click", async () => {
+    if (voiceRecorder?.state === "recording") { stopVoiceRecording(); return; }
+    if (voiceBlob) { setStatus("Prvo pošalji ili obriši pripremljenu glasovnu poruku."); return; }
+    if (pendingAttachment) { setStatus("Prvo ukloni ili pošalji fotografiju.", true); return; }
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { setStatus("Ovaj preglednik ne podržava snimanje glasa.", true); return; }
+    try {
+      voiceStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+      const mimeType = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/mp4"].find(type => MediaRecorder.isTypeSupported(type)) || "";
+      voiceRecorder = new MediaRecorder(voiceStream, mimeType ? { mimeType } : undefined); voiceChunks = []; voiceStartedAt = Date.now();
+      voiceRecorder.addEventListener("dataavailable", event => { if (event.data?.size) voiceChunks.push(event.data); });
+      voiceRecorder.addEventListener("stop", () => {
+        if (voiceDiscarding) { voiceDiscarding = false; stopVoiceTracks(); return; }
+        stopVoiceTracks(); stopVoiceClock(); recordingStatus.hidden = true; voiceButton.classList.remove("is-recording"); voiceButton.textContent = "●"; voiceButton.setAttribute("aria-label", "Snimi glasovnu poruku");
+        voiceBlob = new Blob(voiceChunks, { type: voiceRecorder?.mimeType || "audio/webm" }); voiceRecorder = null; voiceChunks = [];
+        if (!voiceBlob.size || voiceBlob.size > 5 * 1024 * 1024) { const tooLarge = voiceBlob.size > 5 * 1024 * 1024; clearVoicePreview(); setStatus(tooLarge ? "Snimak je veći od 5 MB. Snimi kraću poruku." : "Snimak je prazan. Pokušaj ponovo.", true); return; }
+        voiceObjectUrl = URL.createObjectURL(voiceBlob); voicePreviewAudio.src = voiceObjectUrl; voicePreview.hidden = false;
+        voicePreviewHint.textContent = formatVoiceTime(Math.max(1, Math.round((Date.now() - voiceStartedAt) / 1000))) + " · preslušaj prije slanja"; setStatus("Snimak je spreman. Preslušaj ga, pa pošalji ili obriši.");
+      }, { once: true });
+      voiceRecorder.start(250); recordingStatus.hidden = false; voiceButton.classList.add("is-recording"); voiceButton.textContent = "■"; voiceButton.setAttribute("aria-label", "Zaustavi snimanje");
+      const tick = () => { const elapsed = Math.min(45, Math.floor((Date.now() - voiceStartedAt) / 1000)); recordingTime.textContent = formatVoiceTime(elapsed); if (elapsed >= 45) stopVoiceRecording(); };
+      tick(); voiceClock = window.setInterval(tick, 250); setStatus("Snimanje je aktivno. Pritisni dugme ponovo za završetak.");
+    } catch (error) { stopVoiceTracks(); setStatus(error.name === "NotAllowedError" ? "Dozvoli pristup mikrofonu u postavkama preglednika." : error.message || "Nije moguće pokrenuti snimanje.", true); }
+  });
 
   cancelReply.addEventListener("click",()=>{currentReply=null;replyBar.hidden=true;});
   attachButton.addEventListener("click",()=>attachmentInput.click());
@@ -630,7 +695,7 @@ function mount() {
   compose.addEventListener("submit", async (event) => {
     event.preventDefault();
     const message = input.value.trim();
-    if ((!message && !pendingAttachment) || !active || busy) return;
+    if ((!message && !pendingAttachment) || !active || busy || voiceBlob || voiceRecorder?.state === "recording") return;
     busy = true; send.disabled = true; input.disabled = true; setStatus("Šaljemo poruku…");
     try {
       await invoke({ action:"send", session_token:sessionToken, message, reply_to:currentReply?.id||null, attachment_url:pendingAttachment?.url||null, attachment_type:pendingAttachment?.type||null, is_announcement:canAnnounce&&announceToggle.checked });

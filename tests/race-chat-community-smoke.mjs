@@ -51,6 +51,15 @@ assert.ok(messengerCss.includes(".race-chat-dm-reaction-picker"), "Private-messa
 assert.ok(edge.includes("sendPushToParticipants"), "Push delivery helper must be present");
 assert.ok(widget.includes("race-chat-session-ready"), "Widget must expose session lifecycle event");
 assert.ok(community.includes("MediaRecorder"), "Voice recording UI must use MediaRecorder");
+assert.ok(widget.includes("race-messenger-voice-button"), "The shared room must expose a voice recording control");
+assert.ok(widget.includes('action: "voice_upload"'), "The shared room must upload voice notes through the Edge Function");
+assert.ok(widget.includes('attachment_type === "voice"'), "Shared voice messages must render with an audio player");
+assert.ok(widget.includes("voiceBlob.size > 5 * 1024 * 1024"), "Shared voice notes must enforce the 5 MB client limit");
+assert.ok(widget.includes("elapsed >= 45"), "Shared voice notes must stop after 45 seconds");
+assert.ok(edge.includes('attachment_type === "voice"') && edge.includes('createSignedUrls'), "Shared voice recordings must be served through expiring signed URLs");
+assert.ok(edge.includes('voicePathPrefix = "guest/" + guest.id + "/"'), "Guest voice uploads must be isolated to their guest session");
+assert.ok(edge.includes('public_name_consent'), "Runner names must respect public-name consent");
+assert.ok(retention.includes("sharedVoicePaths") && retention.includes('from("race-chat-voice").remove(sharedVoicePaths)'), "Shared voice files must be removed by chat retention");
 assert.ok(community.includes("PushManager"), "Push subscription UI must be present");
 assert.ok(community.includes("race-chat-session-ended"), "Community UI must clean up on logout");
 assert.ok(html.includes("race-chat-community.js"), "Community module must load on web and mobile");
@@ -60,7 +69,7 @@ assert.ok(community.includes("race-chat-tab"), "Shared chat and private messages
 assert.ok(community.includes("setInterval(refreshPrivate, 8000)"), "Active private conversations must refresh automatically");
 assert.ok(messengerCss.includes("@media(max-width:640px)"), "Messenger mobile layout must be present");
 assert.ok(messengerCss.includes(".race-chat-dm-panel.has-open-conversation"), "Mobile private threads must switch between list and thread");
-assert.ok(!edge.includes("full_name"), "Runner chat responses must not read or expose participant full names");
+assert.ok(edge.includes("profile.public_name_consent === true") && edge.includes("safeName || bibLabel"), "Runner full names must only be exposed with public-name consent; otherwise use the privacy-safe participant label.");
 assert.ok(edge.includes("eq(\"bib_number\", Number(targetCode))"), "Private chat creation must accept numeric BIB numbers too");
 assert.ok(css.includes("@media(max-width:640px)"), "Legacy responsive chat styles must remain available");
 assert.ok(worker.includes('addEventListener("push"'), "Service worker must handle push events");

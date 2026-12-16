@@ -196,6 +196,13 @@ Deno.serve(async (req: Request) => {
       const { data, error } = await query;
       if (error) throw error;
       const rows = (data || []).reverse();
+      const voiceRows = rows.filter((row: Record<string, any>) => row.attachment_type === "voice" && row.attachment_url);
+      const voiceUrlByMessage: Record<string, string> = {};
+      if (voiceRows.length) {
+        const signed = await db.storage.from("race-chat-voice").createSignedUrls(voiceRows.map((row: Record<string, any>) => row.attachment_url), 900);
+        if (signed.error) throw signed.error;
+        for (const item of signed.data || []) { const matched = voiceRows.find((row: Record<string, any>) => row.attachment_url === item.path); if (matched && item.signedUrl) voiceUrlByMessage[matched.id] = item.signedUrl; }
+      }
       const messageIds = rows.map((row: Record<string, any>) => row.id);
       const replyIds = [...new Set(rows.map((row: Record<string, any>) => row.reply_to).filter(Boolean))];
       const [reactionResult, replyResult, readResult] = await Promise.all([
@@ -226,11 +233,12 @@ Deno.serve(async (req: Request) => {
       const labelById: Record<string, string> = {};
       if (participantIds.length) {
         const { data: profiles, error: profileError } = await db.from("participants")
-          .select("id,participant_code,bib_number,chat_avatar_url").in("id", participantIds);
+          .select("id,participant_code,bib_number,chat_avatar_url,full_name,public_name_consent").in("id", participantIds);
         if (profileError) throw profileError;
         for (const profile of profiles || []) {
           if (profile.chat_avatar_url) avatarById[profile.id] = profile.chat_avatar_url;
-          labelById[profile.id] = bibLabel(profile.bib_number, profile.participant_code);
+          const safeName = profile.public_name_consent === true ? String(profile.full_name || "").trim() : "";
+          labelById[profile.id] = safeName || bibLabel(profile.bib_number, profile.participant_code);
         }
       }
       return rows.map((row: Record<string, any>) => ({
@@ -244,7 +252,7 @@ Deno.serve(async (req: Request) => {
           body: replyById[row.reply_to].body,
           sender_label: labelById[replyById[row.reply_to].participant_id] || replyById[row.reply_to].sender_label
         } : null,
-        attachment_url: row.attachment_url || null,
+        attachment_url: row.attachment_type === "voice" ? (voiceUrlByMessage[row.id] || null) : (row.attachment_url || null),
         attachment_type: row.attachment_type || null,
         is_announcement: row.is_announcement === true,
         reactions: Object.values((reactionsByMessage[row.id] || []).reduce((acc: any, item: any) => { const key=item.emoji; if(!acc[key]) acc[key]={emoji:key,count:0,mine:false}; acc[key].count++; acc[key].mine ||= item.mine; return acc; }, {})),
@@ -497,14 +505,19 @@ Deno.serve(async (req: Request) => {
 
     if (action === "voice_upload") {
       const session = await getParticipantSession(body?.session_token);
-      if (session.error) return session.error;
+      let voicePathPrefix = "";
+      if (session.error) {
+        const guest = await getGuestSession(body?.session_token);
+        if (guest.error) return guest.error;
+        voicePathPrefix = "guest/" + guest.id + "/";
+      } else voicePathPrefix = session.participant.id + "/";
       const mime = String(body?.mime_type || "").toLowerCase().split(";")[0];
       const ext = mime === "audio/webm" ? "webm" : mime === "audio/ogg" ? "ogg" : mime === "audio/mp4" ? "m4a" : mime === "audio/mpeg" ? "mp3" : "";
       const encoded = String(body?.audio_base64 || "").replace(/^data:[^;]+;base64,/, "");
       if (!ext || !encoded || encoded.length > 7100000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) return json(400, { error: "Podržani su WebM, OGG, MP4 ili MP3 snimci do 5 MB." });
       const binary = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
       if (binary.byteLength > 5 * 1024 * 1024) return json(413, { error: "Glasovna poruka može imati najviše 5 MB." });
-      const path = session.participant.id + "/" + crypto.randomUUID() + "." + ext;
+      const path = voicePathPrefix + crypto.randomUUID() + "." + ext;
       const { error } = await db.storage.from("race-chat-voice").upload(path, binary, { contentType: mime, upsert: false, cacheControl: "3600" });
       if (error) throw error;
       return json(200, { success: true, voice_path: path });
@@ -647,8 +660,11 @@ Deno.serve(async (req: Request) => {
     if (action === "send") {
       const messageText = cleanText(body?.message);
       const attachmentUrl = String(body?.attachment_url || "");
-      const validAttachment = attachmentUrl.startsWith(supabaseUrl + "/storage/v1/object/public/race-chat-attachments/");
-      if ((!messageText && !validAttachment) || messageText.length > 600 || (attachmentUrl && !validAttachment)) return json(400, { error: "Poruka ili fotografija nije ispravna." });
+      const voicePath = String(body?.voice_path || "");
+      const attachmentType = String(body?.attachment_type || (attachmentUrl ? "image" : ""));
+      const validAttachment = attachmentType === "image" && attachmentUrl.startsWith(supabaseUrl + "/storage/v1/object/public/race-chat-attachments/");
+      const validVoice = attachmentType === "voice" && /^(?:guest\/)?[0-9a-f-]{36}\/[0-9a-f-]{36}\.(?:webm|ogg|m4a|mp3)$/i.test(voicePath);
+      if ((!messageText && !validAttachment && !validVoice) || messageText.length > 600 || (attachmentUrl && !validAttachment) || (voicePath && !validVoice)) return json(400, { error: "Poruka, fotografija ili glasovni snimak nije ispravan." });
       let senderRole: "runner" | "organizer";
       let participantId: string | null = null;
       let adminId: string | null = null;
@@ -661,6 +677,7 @@ Deno.serve(async (req: Request) => {
           if (guest.error) return guest.error;
           const guestAttachmentPrefix = supabaseUrl + "/storage/v1/object/public/race-chat-attachments/guest/" + guest.id + "/";
           if (attachmentUrl && !attachmentUrl.startsWith(guestAttachmentPrefix)) return json(400, { error: "Fotografija nije vezana za ovu gostujuću sesiju." });
+          if (validVoice && !voicePath.startsWith("guest/" + guest.id + "/")) return json(400, { error: "Glasovni snimak nije vezan za ovu gostujuću sesiju." });
           const since = new Date(Date.now() - 60 * 1000).toISOString();
           const { count, error: rateError } = await db.from("race_chat_messages")
             .select("id", { count: "exact", head: true }).eq("guest_session_id", guest.id).gte("created_at", since);
@@ -668,8 +685,8 @@ Deno.serve(async (req: Request) => {
           if ((count || 0) >= 5) return json(429, { error: "Poslao/la si više poruka u kratkom vremenu. Sačekaj jednu minutu." });
           const { data: guestMessage, error: guestInsertError } = await db.from("race_chat_messages").insert({
             room_key: "main", sender_role: "guest", participant_id: null, admin_id: null, guest_session_id: guest.id,
-            sender_label: guest.nickname, body: messageText || "📷 Fotografija", reply_to: body?.reply_to || null,
-            attachment_url: attachmentUrl || null, attachment_type: attachmentUrl ? "image" : null, is_announcement: false
+            sender_label: guest.nickname, body: messageText || (validVoice ? "🎙 Glasovna poruka" : "📷 Fotografija"), reply_to: body?.reply_to || null,
+            attachment_url: validVoice ? voicePath : attachmentUrl || null, attachment_type: validVoice ? "voice" : attachmentUrl ? "image" : null, is_announcement: false
           }).select("id,sender_role,sender_label,body,pinned_at,created_at,participant_id,guest_session_id,reply_to,attachment_url,attachment_type,is_announcement").single();
           if (guestInsertError) {
             console.error("Race chat guest message insert failed:", guestInsertError.message);
@@ -682,6 +699,7 @@ Deno.serve(async (req: Request) => {
           } });
         }
         participantId = session.participant.id;
+        if (validVoice && !voicePath.startsWith(participantId + "/")) return json(400, { error: "Glasovni snimak nije vezan za tvoj nalog." });
         senderRole = "runner";
         senderLabel = session.senderLabel;
         if (body?.is_announcement === true) {
@@ -710,6 +728,7 @@ Deno.serve(async (req: Request) => {
         adminId = admin.user.id;
         senderRole = "organizer";
         senderLabel = "Organizator";
+        if (voicePath) return json(400, { error: "Organizator ne može koristiti tuđi glasovni snimak." });
         const since = new Date(Date.now() - 60 * 1000).toISOString();
         const { count, error: countError } = await db.from("race_chat_messages")
           .select("id", { count: "exact", head: true }).eq("admin_id", adminId).gte("created_at", since);
@@ -724,10 +743,10 @@ Deno.serve(async (req: Request) => {
       }
       const { data: message, error: insertError } = await db.from("race_chat_messages").insert({
         room_key: "main", sender_role: senderRole, participant_id: participantId, admin_id: adminId,
-        sender_label: senderLabel, body: messageText || "📷 Fotografija",
+        sender_label: senderLabel, body: messageText || (validVoice ? "🎙 Glasovna poruka" : "📷 Fotografija"),
         reply_to: body?.reply_to || null,
-        attachment_url: body?.attachment_url || null,
-        attachment_type: body?.attachment_type || null,
+        attachment_url: validVoice ? voicePath : attachmentUrl || null,
+        attachment_type: validVoice ? "voice" : attachmentUrl ? "image" : null,
         is_announcement: senderRole === "organizer" && body?.is_announcement === true
       }).select("id,sender_role,sender_label,body,pinned_at,created_at,participant_id,reply_to,attachment_url,attachment_type,is_announcement").single();
       if (insertError) {
@@ -741,7 +760,7 @@ Deno.serve(async (req: Request) => {
       } else {
         const { data: recipients, error: recipientsError } = await db.from("participants").select("id").eq("registration_status", "approved").neq("id", participantId);
         if (recipientsError) console.warn("Could not load chat push recipients:", recipientsError.message);
-        else await sendPushToParticipants(db, (recipients || []).map((row: any) => row.id), "Nova poruka u zajedničkom chatu", senderLabel + ": " + (messageText || "Fotografija")).catch(error => console.warn("Chat push failed:", error?.message || "unknown"));
+        else await sendPushToParticipants(db, (recipients || []).map((row: any) => row.id), "Nova poruka u zajedničkom chatu", senderLabel + ": " + (messageText || (validVoice ? "Glasovna poruka" : "Fotografija"))).catch(error => console.warn("Chat push failed:", error?.message || "unknown"));
       }
       return json(200, { success: true, message: {
         id: message.id, sender_role: message.sender_role, sender_label: message.sender_label,
