@@ -312,11 +312,14 @@ function mount() {
       const canEditOwnProfile = item.is_mine && !guestMode && senderRole === "runner";
       const senderName = make(canEditOwnProfile ? "button" : "strong", canEditOwnProfile ? "race-messenger-own-name" : "", item.sender_label || (senderRole === "organizer" ? "Organizator" : senderRole === "guest" ? "Gost" : "Trkač"));
       if (canEditOwnProfile) { senderName.type = "button"; senderName.title = "Klikni za promjenu profilne fotografije"; senderName.addEventListener("click", () => photoInput.click()); }
+      const messageAvatar = make("span", "race-messenger-message-avatar", String(item.sender_label || roleLabel).trim().split(/\\s+/).slice(0, 2).map(part => part.charAt(0)).join("").toUpperCase() || "•");
+      messageAvatar.setAttribute("aria-hidden", "true");
       if (item.avatar_url) {
-        const photo = make("img", "race-messenger-message-avatar");
+        const photo = make("img", "", "");
         photo.src = item.avatar_url; photo.alt = ""; photo.loading = "lazy";
-        meta.append(photo);
+        messageAvatar.textContent = ""; messageAvatar.append(photo);
       }
+      meta.append(messageAvatar);
       meta.append(senderName, make("span", "race-messenger-role-tag is-" + senderRole, roleLabel), make("time", "", fmt(item.created_at)));
       bubble.append(meta);
       if (item.is_announcement) {
@@ -665,10 +668,10 @@ function mount() {
         voiceBlob = new Blob(voiceChunks, { type: voiceRecorder?.mimeType || "audio/webm" }); voiceRecorder = null; voiceChunks = [];
         if (!voiceBlob.size || voiceBlob.size > 5 * 1024 * 1024) { const tooLarge = voiceBlob.size > 5 * 1024 * 1024; clearVoicePreview(); setStatus(tooLarge ? "Snimak je veći od 5 MB. Snimi kraću poruku." : "Snimak je prazan. Pokušaj ponovo.", true); return; }
         voiceObjectUrl = URL.createObjectURL(voiceBlob); voicePreviewAudio.src = voiceObjectUrl; voicePreview.hidden = false;
-        voicePreviewHint.textContent = formatVoiceTime(Math.max(1, Math.round((Date.now() - voiceStartedAt) / 1000))) + " · preslušaj prije slanja"; setStatus("Snimak je spreman. Preslušaj ga, pa pošalji ili obriši.");
+        voicePreviewHint.textContent = "Trajanje " + formatVoiceTime(Math.max(1, Math.round((Date.now() - voiceStartedAt) / 1000))) + " · preslušaj prije slanja"; setStatus("Snimak je spreman. Preslušaj ga, pa pošalji ili obriši.");
       }, { once: true });
       voiceRecorder.start(250); recordingStatus.hidden = false; voiceButton.classList.add("is-recording"); voiceButton.textContent = "■"; voiceButton.setAttribute("aria-label", "Zaustavi snimanje");
-      const tick = () => { const elapsed = Math.min(45, Math.floor((Date.now() - voiceStartedAt) / 1000)); recordingTime.textContent = formatVoiceTime(elapsed); if (elapsed >= 45) stopVoiceRecording(); };
+      const tick = () => { const elapsed = Math.min(45, Math.floor((Date.now() - voiceStartedAt) / 1000)); recordingTime.textContent = formatVoiceTime(elapsed) + " / 00:45"; recordingLabel.textContent = "SNIMANJE GLASOVNE PORUKE"; if (elapsed >= 45) stopVoiceRecording(); };
       tick(); voiceClock = window.setInterval(tick, 250); setStatus("Snimanje je aktivno. Pritisni dugme ponovo za završetak.");
     } catch (error) { stopVoiceTracks(); setStatus(error.name === "NotAllowedError" ? "Dozvoli pristup mikrofonu u postavkama preglednika." : error.message || "Nije moguće pokrenuti snimanje.", true); }
   });
