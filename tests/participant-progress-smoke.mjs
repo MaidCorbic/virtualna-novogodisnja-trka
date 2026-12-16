@@ -99,7 +99,7 @@ try {
         "; pageErrors=" + JSON.stringify(errors));
     }
     const renderedCardText = await card.innerText();
-    assert.match(renderedCardText, /12[,.]5\\s?km/i,
+    assert.match(renderedCardText, /12[,.]5\s?km/i,
       "total distance is displayed from the server response; rendered card: " + renderedCardText);
     await card.getByText("VDOT procjena").waitFor({ state: "visible" });
     await card.locator(".public-progress-card__chart-panel").nth(0).waitFor({ state: "visible" });
