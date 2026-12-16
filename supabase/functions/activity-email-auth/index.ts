@@ -83,7 +83,7 @@ Deno.serve(async (req) => {
       ]);
       const { data: allowed, error: limitError } = await admin.rpc("consume_activity_email_auth_rate_limit", { p_ip_hash: ipHash, p_email_hash: queryHash });
       if (limitError || allowed !== true) return json(429, { error: "Previše pretraga. Sačekaj i pokušaj ponovo." });
-      const { data: participants, error: directoryError } = await admin.rpc("search_public_participant_directory", { p_query: query });
+      const { data: participants, error: directoryError } = await admin.rpc("search_public_participant_directory_with_vdot", { p_query: query });
       if (directoryError) {
         console.error("Public participant directory failed:", directoryError.message);
         return json(503, { error: "Pretraga trenutno nije dostupna." });
