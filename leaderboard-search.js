@@ -5,7 +5,8 @@ import { raceSupabase } from "./supabase-client.js";
   const results = document.getElementById("leaderboard-search-results");
   const status = document.getElementById("leaderboard-search-status");
   const clear = document.getElementById("leaderboard-search-clear");
-  if (!input || !results || !status || !clear) return;
+  const detail = document.getElementById("leaderboard-participant-card");
+  if (!input || !results || !status || !clear || !detail) return;
 
   const cache = new Map();
   const PAGE_SIZE = 50;
@@ -14,6 +15,7 @@ import { raceSupabase } from "./supabase-client.js";
   const CACHE_TTL = 120000;
   let timer = 0;
   let requestId = 0;
+  let detailRequestId = 0;
 
   function setStatus(message, state = "hint") {
     status.textContent = message;
@@ -81,8 +83,13 @@ import { raceSupabase } from "./supabase-client.js";
     results.append(heading);
 
     matches.slice(0, MAX_VISIBLE_RESULTS).forEach((entry) => {
-      const card = document.createElement("article");
+      const card = document.createElement("button");
+      card.type = "button";
       card.className = "leaderboard-search-result";
+      card.setAttribute("aria-controls", "leaderboard-participant-card");
+      card.setAttribute("aria-expanded", "false");
+      card.setAttribute("aria-label", "Otvori javnu karticu aktivnosti za " + String(entry.display_name || "učesnika"));
+      card.addEventListener("click", () => loadParticipantCard(entry, card));
 
       const rank = document.createElement("span");
       rank.className = "leaderboard-search-result__rank";
@@ -124,10 +131,135 @@ import { raceSupabase } from "./supabase-client.js";
     results.hidden = false;
   }
 
+
+  const activityLabels = { running:"Trčanje", walking:"Hodanje", hiking:"Planinarenje", cycling:"Biciklizam", swimming:"Plivanje", other:"Ostalo" };
+
+  function renderParticipantCard(record) {
+    detail.replaceChildren();
+    const header = document.createElement("div");
+    header.className = "public-participant-card__header";
+    const titleWrap = document.createElement("div");
+    const eyebrow = document.createElement("span");
+    eyebrow.className = "public-participant-card__eyebrow";
+    eyebrow.textContent = "JAVNA KARTICA UČESNIKA";
+    const title = document.createElement("h4");
+    title.textContent = String(record.display_name || "Učesnik");
+    const bib = document.createElement("p");
+    bib.className = "public-participant-card__bib";
+    bib.textContent = "BIB " + String(record.bib_number);
+    titleWrap.append(eyebrow, title, bib);
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "public-participant-card__close";
+    close.textContent = "Zatvori";
+    close.addEventListener("click", () => { detail.hidden = true; detail.replaceChildren(); });
+    header.append(titleWrap, close);
+
+    const stats = document.createElement("div");
+    stats.className = "public-participant-card__stats";
+    const addStat = (label, value) => {
+      const item = document.createElement("div");
+      item.className = "public-participant-card__stat";
+      const small = document.createElement("span");
+      small.textContent = label;
+      const strong = document.createElement("strong");
+      strong.textContent = value;
+      item.append(small, strong);
+      stats.append(item);
+    };
+    addStat("ODOBRENI KILOMETRI", formatNumber(record.total_km) + " km");
+    addStat("ODOBRENE AKTIVNOSTI", String(Number(record.activity_count) || 0));
+    if (record.club_name) addStat("KLUB", String(record.club_name));
+
+    const history = document.createElement("div");
+    history.className = "public-participant-card__history";
+    const historyTitle = document.createElement("h5");
+    historyTitle.textContent = "Evidencija odobrenih aktivnosti";
+    history.append(historyTitle);
+    const items = Array.isArray(record.activities) ? record.activities : [];
+    if (!items.length) {
+      const empty = document.createElement("p");
+      empty.className = "public-participant-card__empty";
+      empty.textContent = "Ovaj učesnik još nema javno evidentiranih odobrenih aktivnosti.";
+      history.append(empty);
+    } else {
+      const list = document.createElement("div");
+      list.className = "public-participant-card__list";
+      items.forEach((activity) => {
+        const row = document.createElement("article");
+        row.className = "public-participant-card__activity";
+        const main = document.createElement("div");
+        const type = document.createElement("strong");
+        type.textContent = activityLabels[activity.activity_type] || "Aktivnost";
+        const date = document.createElement("time");
+        date.dateTime = String(activity.activity_date || "");
+        date.textContent = activity.activity_date
+          ? new Intl.DateTimeFormat("bs-BA", { dateStyle:"medium", timeZone:"UTC" }).format(new Date(String(activity.activity_date) + "T12:00:00Z"))
+          : "Datum nije naveden";
+        main.append(type, date);
+        const distance = document.createElement("strong");
+        distance.className = "public-participant-card__distance";
+        distance.textContent = formatNumber(activity.distance_km) + " km";
+        row.append(main, distance);
+        list.append(row);
+      });
+      history.append(list);
+    }
+    const note = document.createElement("p");
+    note.className = "public-participant-card__privacy";
+    note.textContent = "Prikazane su samo aktivnosti koje je organizator odobrio. Privatni podaci i aktivnosti na čekanju nisu javno dostupni.";
+    detail.append(header, stats, history, note);
+    detail.hidden = false;
+  }
+
+  async function loadParticipantCard(entry, selectedButton) {
+    const id = ++detailRequestId;
+    const bibNumber = Number(entry.bib_number);
+    if (!Number.isInteger(bibNumber) || bibNumber <= 0) {
+      detail.replaceChildren();
+      const error = document.createElement("p");
+      error.className = "public-participant-card__empty is-error";
+      error.textContent = "Javna kartica ovog učesnika trenutno nije dostupna.";
+      detail.append(error);
+      detail.hidden = false;
+      return;
+    }
+    results.querySelectorAll(".leaderboard-search-result").forEach(button => {
+      button.setAttribute("aria-expanded", String(button === selectedButton));
+      button.classList.toggle("is-selected", button === selectedButton);
+    });
+    detail.replaceChildren();
+    const loading = document.createElement("p");
+    loading.className = "public-participant-card__loading";
+    loading.textContent = "Učitavamo javnu karticu aktivnosti…";
+    detail.append(loading);
+    detail.hidden = false;
+    try {
+      const { data, error } = await raceSupabase.rpc("get_public_participant_activity_card", { p_bib_number: bibNumber });
+      if (error) throw error;
+      if (id !== detailRequestId) return;
+      if (!data || !data.display_name) throw new Error("Public participant card not found");
+      renderParticipantCard(data);
+      detail.scrollIntoView({ behavior:"smooth", block:"nearest" });
+    } catch (error) {
+      if (id !== detailRequestId) return;
+      console.warn("Public participant activity card unavailable.", error);
+      detail.replaceChildren();
+      const message = document.createElement("p");
+      message.className = "public-participant-card__empty is-error";
+      message.textContent = "Karticu aktivnosti trenutno nije moguće učitati. Pokušaj ponovo.";
+      detail.append(message);
+      detail.hidden = false;
+    }
+  }
+
   async function search() {
     const query = input.value.trim();
     const normalized = normalize(query);
     const id = ++requestId;
+    detailRequestId += 1;
+    detail.hidden = true;
+    detail.replaceChildren();
     const sortBy = getSort();
 
     clear.hidden = !query;
@@ -150,10 +282,12 @@ import { raceSupabase } from "./supabase-client.js";
       const rows = await getAllPublicRows(sortBy);
       if (id !== requestId) return;
 
-      const matches = rows.filter((entry) =>
-        normalize(entry.display_name).includes(normalized) ||
-        normalize(entry.club_name).includes(normalized)
-      );
+      const tokens = normalized.split(" ").filter(Boolean);
+      const matches = rows.filter((entry) => {
+        const name = normalize(entry.display_name);
+        const club = normalize(entry.club_name);
+        return tokens.every(token => name.includes(token)) || club.includes(normalized);
+      });
 
       render(matches, query);
       setStatus(matches.length
@@ -180,10 +314,18 @@ import { raceSupabase } from "./supabase-client.js";
     timer = window.setTimeout(search, 260);
   }
 
-  input.addEventListener("input", scheduleSearch);
+  input.addEventListener("input", () => {
+    detailRequestId += 1;
+    detail.hidden = true;
+    detail.replaceChildren();
+    scheduleSearch();
+  });
 
   clear.addEventListener("click", () => {
     input.value = "";
+    detailRequestId += 1;
+    detail.hidden = true;
+    detail.replaceChildren();
     window.clearTimeout(timer);
     search();
     input.focus();
