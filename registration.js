@@ -10,7 +10,14 @@ if (form) {
   const result = document.querySelector("#registration-result");
   fieldset.disabled = true;
   status.textContent = t("Učitavamo rokove za registraciju…");
-  loadEventSettings().then((settings) => {
+  let settingsTimeoutId;
+  const settingsRequest = Promise.race([
+    loadEventSettings(),
+    new Promise((_, reject) => {
+      settingsTimeoutId = window.setTimeout(() => reject(new Error("timeout")), 8000);
+    })
+  ]);
+  settingsRequest.then((settings) => {
     const today = getSarajevoDateKey();
     const registrationOpen = !settings.maintenance_mode &&
       isDateWithinRange(today, settings.registration_start_date, settings.registration_end_date);
@@ -23,16 +30,25 @@ if (form) {
         ? settings.maintenance_message
         : t("Registracija trenutno nije otvorena prema objavljenim rokovima.");
   }).catch((error) => {
-    fieldset.disabled = true;
+    // Do not trap visitors behind a disabled form when the settings request stalls.
+    // Inputs remain editable; submission stays blocked until the schedule is verified.
+    fieldset.disabled = false;
     form.dataset.eventSettingsLoaded = "true";
     form.dataset.registrationOpen = "false";
-    status.textContent = t("Rokove registracije trenutno nije moguće provjeriti. Pokušaj kasnije.");
-    console.warn("Registration form remains closed because event settings could not be loaded.", error);
+    status.textContent = t("Podatke možeš unijeti, ali trenutno ne možemo potvrditi rokove. Slanje će biti dostupno čim provjera uspije; pokušaj osvježiti stranicu.");
+    console.warn("Registration schedule could not be verified; form inputs remain editable.", error);
+  }).finally(() => {
+    if (settingsTimeoutId) window.clearTimeout(settingsTimeoutId);
   });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (fieldset.disabled || !form.reportValidity()) return;
+    if (fieldset.disabled) return;
+    if (form.dataset.registrationOpen !== "true") {
+      status.textContent = t("Ne možemo trenutno potvrditi da je registracija otvorena. Podaci su sačuvani u obrascu; osvježi stranicu i pokušaj ponovo.");
+      return;
+    }
+    if (!form.reportValidity()) return;
 
     const values = new FormData(form);
     const email = String(values.get("email") || "").trim().toLowerCase();
