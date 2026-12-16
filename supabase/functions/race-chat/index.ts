@@ -716,7 +716,6 @@ Deno.serve(async (req: Request) => {
           return json(423, { error: "Slanje poruka je privremeno ograničeno do " + new Date(mute.muted_until).toLocaleString("bs-BA") + "." });
         }
         const since = new Date(Date.now() - 60 * 1000).toISOString();
-        if (voicePath) return json(400, { error: "Organizator ne može koristiti tuđi glasovni snimak." });
         if (senderRole === "runner") {
           const { count, error: countError } = await db.from("race_chat_messages")
             .select("id", { count: "exact", head: true }).eq("participant_id", participantId).gte("created_at", since);
@@ -729,6 +728,7 @@ Deno.serve(async (req: Request) => {
         adminId = admin.user.id;
         senderRole = "organizer";
         senderLabel = "Organizator";
+        if (voicePath) return json(400, { error: "Organizator ne može koristiti tuđi glasovni snimak." });
         const since = new Date(Date.now() - 60 * 1000).toISOString();
         const { count, error: countError } = await db.from("race_chat_messages")
           .select("id", { count: "exact", head: true }).eq("admin_id", adminId).gte("created_at", since);
