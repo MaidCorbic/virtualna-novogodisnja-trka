@@ -36,3 +36,54 @@
 #zona-za-ucesnike #dostava-aktivnosti.activity-submit-card {
   margin-top:12px!important;
 }
+
+
+/* Keep the post-submission explanation expanded and readable on every screen. */
+#zona-za-ucesnike details.activity-post-submit-details {
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+#zona-za-ucesnike details.activity-post-submit-details > summary {
+  display:list-item!important;
+  visibility:visible!important;
+  cursor:default!important;
+}
+#zona-za-ucesnike details.activity-post-submit-details[open] > .activity-review-heading,
+#zona-za-ucesnike details.activity-post-submit-details[open] > .activity-review-steps,
+#zona-za-ucesnike details.activity-post-submit-details[open] > .activity-review-note {
+  display:block!important;
+  visibility:visible!important;
+}
+#zona-za-ucesnike details.activity-post-submit-details[open] > .activity-review-steps {
+  display:grid!important;
+}
+@media(max-width:760px) {
+  #zona-za-ucesnike details.activity-post-submit-details {
+    width:100%!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+    margin:16px auto 22px!important;
+    padding:14px 12px!important;
+    overflow:visible!important;
+  }
+  #zona-za-ucesnike details.activity-post-submit-details > summary {
+    white-space:normal!important;
+    line-height:1.45!important;
+    overflow-wrap:anywhere!important;
+  }
+  #zona-za-ucesnike details.activity-post-submit-details .activity-review-steps {
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:12px!important;
+  }
+  #zona-za-ucesnike details.activity-post-submit-details .activity-review-steps > article {
+    min-width:0!important;
+    width:100%!important;
+    box-sizing:border-box!important;
+  }
+  #zona-za-ucesnike details.activity-post-submit-details .activity-review-heading,
+  #zona-za-ucesnike details.activity-post-submit-details .activity-review-note {
+    min-width:0!important;
+    overflow-wrap:anywhere!important;
+  }
+}
