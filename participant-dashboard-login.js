@@ -68,10 +68,10 @@ if (form && legacyForm) {
   const loadPublicProgress = async (person) => {
     const card = ensurePublicCard(); card.replaceChildren();
     const loading = document.createElement("p"); loading.textContent = "Učitavamo odobrene aktivnosti i trkačke pokazatelje…"; card.append(loading);
-    const bib = Number(person.bib_number);
-    if (!Number.isInteger(bib) || bib <= 0) { card.textContent = "Javna kartica napretka trenutno nije dostupna za ovaj profil."; return; }
+    const participantCode = String(person.participant_code || "").trim();
+    if (!/^VNT27-[0-9]{6}$/.test(participantCode)) { card.textContent = "Javna kartica napretka trenutno nije dostupna za ovaj profil."; return; }
     try {
-      const { data, error } = await raceSupabase.rpc("get_public_participant_activity_card", { p_bib_number: bib });
+      const { data, error } = await raceSupabase.rpc("get_public_participant_activity_card", { p_participant_code: participantCode });
       if (error) throw error;
       if (!data) { card.textContent = "Javna kartica nije dostupna. Ime možda nije odobreno za javni prikaz."; return; }
       const heading = document.createElement("h3"); heading.textContent = "Trkački napredak · " + String(data.display_name || person.display_name);
