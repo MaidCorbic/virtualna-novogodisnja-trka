@@ -1,13 +1,11 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [widget, status, login, community, edge, authEdge, migration, directReactionsMigration, serviceRoleMigration, guestMigration, guestFeaturesMigration, retention, html, css, messengerCss, worker] = await Promise.all([
+const [widget, status, community, edge, migration, directReactionsMigration, serviceRoleMigration, guestMigration, guestFeaturesMigration, retention, html, css, messengerCss, worker] = await Promise.all([
   readFile(new URL("../race-chat-widget.js", import.meta.url), "utf8"),
   readFile(new URL("../participant-status.js", import.meta.url), "utf8"),
-  readFile(new URL("../participant-dashboard-login.js", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-community.js", import.meta.url), "utf8"),
   readFile(new URL("../supabase/functions/race-chat/index.ts", import.meta.url), "utf8"),
-  readFile(new URL("../supabase/functions/activity-email-auth/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261215220000_race_chat_community_features.sql", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261216115000_race_chat_direct_reactions.sql", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261216122105_restore_race_chat_service_role_grants.sql", import.meta.url), "utf8"),
@@ -104,10 +102,12 @@ assert.ok(retention.includes('admin.storage.from("race-chat-attachments").remove
 assert.ok(!widget.includes("Tvoja e-mail adresa"), "The chat widget must not ask for an email address");
 assert.ok(widget.includes("vnt27-participant-session"), "The chat widget must reuse an existing participant tab session");
 assert.ok(!widget.includes("race-messenger-participant-login"), "Chat must not expose a separate participant-zone sign-in button");
-assert.ok(widget.includes('localStorage.getItem("vnt27-participant-identity")'), "Chat must automatically reuse a previously verified persistent participant identity");
-assert.ok(status.includes("localStorage.setItem(persistentSessionKey"), "Verified participant sessions must be remembered on this device");
-assert.ok(login.includes("remember.checked = true"), "Successful email OTP verification must persist the participant session automatically");
-assert.ok(authEdge.includes("30 * 24 * 60 * 60 * 1000"), "Email-verified participant sessions must remain valid for 30 days");
+assert.ok(widget.includes('localStorage.getItem(rememberedChatSessionKey)'), "Chat must automatically load its remembered chat-only identity");
+assert.ok(widget.includes('resume_session_token:remembered.token'), "Chat must resume a remembered server-validated participant session");
+assert.ok(widget.includes('localStorage.setItem(rememberedChatSessionKey'), "A verified participant chat session must be remembered on this device");
+assert.ok(edge.includes("resume_session_token"), "The Edge Function must resolve a remembered chat session to its participant in the database");
+assert.ok(edge.includes("30 * 24 * 60 * 60 * 1000"), "Participant chat sessions must remain valid for 30 days");
+assert.ok(edge.includes("result.sessionToken ? 2592000 : 14400"), "Only code/token participant sessions receive the extended lifetime");
 
 assert.ok(widget.includes("race-participant-authenticated"), "The participant login flow must hand its verified session to chat");
 assert.ok(widget.includes('action:"session", participant_code:credentials.code, access_token:credentials.token'), "Chat session creation must use verified participant credentials");
