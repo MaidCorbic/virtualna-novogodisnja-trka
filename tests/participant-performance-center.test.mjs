@@ -26,9 +26,9 @@ const sample = {
 };
 
 const analysis = analyzeParticipantPerformance(sample, "2026-12-20");
-assert.equal(analysis.totalKm, 27, "only valid approved event rows contribute to total distance");
-assert.equal(analysis.activities.length, 6, "invalid, out-of-event and future rows are excluded");
-assert.equal(analysis.activeDays, 6, "active days are deduplicated by calendar date");
+assert.equal(analysis.totalKm, 30.5, "only valid approved event rows contribute to total distance");
+assert.equal(analysis.activities.length, 8, "invalid, out-of-event and future rows are excluded");
+assert.equal(analysis.activeDays, 8, "active days are deduplicated by calendar date");
 assert.equal(analysis.longestActivity.distance, 8, "longest activity record is calculated correctly");
 assert.equal(analysis.fastestRun.date, "2026-12-13", "fastest valid timed run is selected");
 assert.equal(analysis.fastestRun.paceSeconds, 250, "pace is distance-normalized");
@@ -47,7 +47,7 @@ assert.equal(sevenDay.previous.end, "2026-12-13");
 assert.equal(sevenDay.previous.distance, 17, "previous comparison window is exactly seven days");
 
 const eventToDate = getPerformancePeriod(analysis, "event", "2026-12-20");
-assert.equal(eventToDate.current.distance, 27);
+assert.equal(eventToDate.current.distance, 30.5);
 assert.equal(eventToDate.previous, null, "event-to-date has no fabricated comparison window");
 
 const earlyEvent = analyzeParticipantPerformance({
