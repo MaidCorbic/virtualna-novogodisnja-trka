@@ -208,7 +208,7 @@
     <link rel="stylesheet" href="./header-search-countdown-refinement.css?v=20261215-02">
 
   <link rel="stylesheet" href="./participant-status-compact.css?v=20261215-01">
-  <link rel="stylesheet" href="./activity-submit-visibility.css?v=20261216-06">
+  <link rel="stylesheet" href="./activity-submit-visibility.css?v=20261216-07">
   <link rel="stylesheet" href="./requested-visual-updates.css?v=20261215-13">
   <link rel="stylesheet" href="./participant-search-redesign.css?v=20261216-01">
   <link rel="stylesheet" href="./mobile-dates-activity-fit.css?v=20261215-04">
@@ -900,6 +900,7 @@
 
 
               <form id="activity-submit-form" class="activity-submit-form" novalidate>
+            <div class="activity-submit-result" id="activity-submit-result" tabindex="-1" hidden aria-live="polite" aria-atomic="true"></div>
             <fieldset>
               <input type="hidden" name="submission_method" value="manual">
               <section id="activity-quick-entry" class="activity-quick-entry" aria-labelledby="activity-quick-title">
@@ -990,7 +991,6 @@
               <button class="registration-submit" type="submit">POŠALJI AKTIVNOST</button>
             </fieldset>
             <p class="registration-form-status" id="activity-submit-message" aria-live="polite"></p>
-            <div class="activity-submit-result" id="activity-submit-result" hidden aria-live="polite"></div>
           </form>
         </div>
 
