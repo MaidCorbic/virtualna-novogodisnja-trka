@@ -108,6 +108,8 @@ function mount() {
 
   let sessionToken = "";
   let poller = null;
+  let loadPromise = null;
+  let renderedMessageSignature = null;
   let active = false;
   let busy = false;
   let lastId = "";
@@ -174,6 +176,13 @@ function mount() {
     if (token) { try { await invoke({ action:"revoke", session_token:token }); } catch {} }
   };
   const render = (messages) => {
+    const signature = JSON.stringify(messages.map(item => [
+      item.id, item.body, item.created_at, item.is_mine, item.pinned_at,
+      item.read_count, item.read_by_me, item.attachment_url, item.avatar_url,
+      item.reply_to, item.reactions
+    ]));
+    if (signature === renderedMessageSignature) return;
+    renderedMessageSignature = signature;
     const bottom = first || feed.scrollHeight - feed.scrollTop - feed.clientHeight < 80;
     const oldTop = feed.scrollTop;
     feed.replaceChildren();
@@ -249,27 +258,33 @@ function mount() {
     if (bottom) feed.scrollTop = feed.scrollHeight; else feed.scrollTop = oldTop;
     first = false;
   };
-  const load = async () => {
-    if (!active || !sessionToken) return;
-    try {
-      const result = await invoke({ action:"list", session_token:sessionToken, mark_seen:!panel.hidden });
-      if (!active) return;
-      const messages = Array.isArray(result.messages) ? result.messages : [];
-      const hasNewIncoming = !firstMessageLoad && messages.some(m => !previousMessageIds.has(m.id) && !m.is_mine);
-      if (hasNewIncoming && !document.hidden) playMessageSound();
-      previousMessageIds = new Set(messages.map(m => m.id));
-      firstMessageLoad = false;
-      render(messages);
-      const typingCount = Number(result.typing_count || 0);
-      typingIndicator.hidden = typingCount < 1;
-      typingIndicator.textContent = typingCount === 1 ? "Neko upravo piše…" : typingCount + " učesnika upravo piše…";
-      const unread = Number(result.unread_count || 0);
-      unreadBadge.hidden = unread < 1;
-      unreadBadge.textContent = unread > 99 ? "99+" : String(unread);
-      setStatus("Povezano · poruke se osvježavaju automatski.");
-    } catch(e) {
-      setStatus(e.message || "Veza je privremeno prekinuta.", true);
-    }
+  const load = () => {
+    if (!active || !sessionToken) return Promise.resolve();
+    if (loadPromise) return loadPromise;
+    loadPromise = (async () => {
+      try {
+        const result = await invoke({ action:"list", session_token:sessionToken, mark_seen:!panel.hidden });
+        if (!active) return;
+        const messages = Array.isArray(result.messages) ? result.messages : [];
+        const hasNewIncoming = !firstMessageLoad && messages.some(m => !previousMessageIds.has(m.id) && !m.is_mine);
+        if (hasNewIncoming && !document.hidden) playMessageSound();
+        previousMessageIds = new Set(messages.map(m => m.id));
+        firstMessageLoad = false;
+        render(messages);
+        const typingCount = Number(result.typing_count || 0);
+        typingIndicator.hidden = typingCount < 1;
+        typingIndicator.textContent = typingCount === 1 ? "Neko upravo piše…" : typingCount + " učesnika upravo piše…";
+        const unread = Number(result.unread_count || 0);
+        unreadBadge.hidden = unread < 1;
+        unreadBadge.textContent = unread > 99 ? "99+" : String(unread);
+        setStatus("Povezano · poruke se osvježavaju automatski.");
+      } catch(e) {
+        setStatus(e.message || "Veza je privremeno prekinuta.", true);
+      } finally {
+        loadPromise = null;
+      }
+    })();
+    return loadPromise;
   };
   const startSession = async () => {
     if (busy || active) return;
@@ -280,7 +295,7 @@ function mount() {
       const result = await invoke({ action:"session" });
       sessionToken = String(result.session_token || "");
       if (!/^[0-9a-f]{64}$/i.test(sessionToken)) throw new Error("Chat sesija nije ispravno otvorena.");
-      active = true; firstMessageLoad = true; previousMessageIds = new Set(); auth.hidden = true; chat.hidden = false;
+      active = true; firstMessageLoad = true; previousMessageIds = new Set(); renderedMessageSignature = null; auth.hidden = true; chat.hidden = false;
       currentProfileName = String(result.sender_label || "Ime i prezime");
       currentAvatarUrl = String(result.avatar_url || "");
       canClearChat = result.can_clear === true;
