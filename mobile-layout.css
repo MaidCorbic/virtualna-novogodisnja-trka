@@ -2254,3 +2254,37 @@ input[type="checkbox"] {
   }
 }
 
+
+
+/* Give the public leaderboard its own soft aurora glow, matching the event's featured card. */
+#glavni-sadrzaj #rezultati #poredak {
+  position: relative !important;
+  isolation: isolate !important;
+  border: 1px solid rgba(151, 129, 231, .42) !important;
+  box-shadow:
+    0 0 0 1px rgba(92, 190, 220, .10),
+    0 12px 34px rgba(39, 27, 91, .20),
+    0 0 28px rgba(124, 91, 205, .22),
+    0 0 54px rgba(61, 170, 194, .12),
+    inset 0 1px 0 rgba(255, 255, 255, .12) !important;
+}
+#glavni-sadrzaj #rezultati #poredak::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: -1 !important;
+  inset: -2px !important;
+  border-radius: inherit !important;
+  pointer-events: none !important;
+  background: linear-gradient(125deg, rgba(151, 111, 225, .16), transparent 38%, rgba(66, 188, 205, .12)) !important;
+  filter: blur(15px) !important;
+  opacity: .8 !important;
+}
+@media (max-width: 760px) {
+  #glavni-sadrzaj #rezultati #poredak {
+    box-shadow:
+      0 0 0 1px rgba(92, 190, 220, .10),
+      0 8px 22px rgba(39, 27, 91, .18),
+      0 0 22px rgba(124, 91, 205, .18),
+      inset 0 1px 0 rgba(255, 255, 255, .10) !important;
+  }
+}
