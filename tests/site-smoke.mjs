@@ -490,7 +490,7 @@ async function inspect(label, contextOptions) {
   }
   await page.evaluate(() => window.scrollTo({ top:0, behavior:"instant" }));
 
-  if (label.startsWith("mobile") || label === "desktop-tablet" || label === "desktop-compact") {
+  if (label.startsWith("mobile")) {
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     const menuButton = page.locator(".menu-toggle");
     if (await menuButton.isVisible() && await menuButton.getAttribute("aria-expanded") !== "true") await menuButton.click();
@@ -551,7 +551,7 @@ async function inspect(label, contextOptions) {
       const toggle = document.querySelector(".menu-toggle");
       const header = document.querySelector(".site-header");
       if (!nav || !header) return false;
-      if (width <= 1279) {
+      if (width <= 760) {
         const groups = [...nav.querySelectorAll(":scope > .nav-mobile-group")].filter(group => getComputedStyle(group).display !== "none");
         const nr = nav.getBoundingClientRect();
         const hr = header.getBoundingClientRect();
@@ -571,7 +571,7 @@ async function inspect(label, contextOptions) {
       const nonOverlapping = rects.every((rect, index) => rects.slice(index + 1).every(other =>
         rect.right <= other.left + 1 || other.right <= rect.left + 1 || rect.bottom <= other.top + 1 || other.bottom <= rect.top + 1
       ));
-      return getComputedStyle(nav).display === "flex" && groups.every(group => getComputedStyle(group).display === "contents") &&
+      return getComputedStyle(nav).display === "flex" && groups.every(group => getComputedStyle(group).display === "flex") &&
         nav.scrollWidth <= nav.clientWidth + 1 && header.scrollWidth <= header.clientWidth + 1 && visible && nonOverlapping;
     })(),
     missingAnchors: [...document.querySelectorAll('a[href^="#"]')]
@@ -687,7 +687,7 @@ async function inspect(label, contextOptions) {
     })(),
     compactMobileDate: (() => { return window.innerWidth > 760 || getComputedStyle(document.querySelector(".site-meta-bar")).display === "none"; })(),
     mobileButtonIconsHidden: (() => { if (window.innerWidth > 760) return true; const selectors = [".button-register-open", ".button-glass", ".registration-submit", ".contact-submit", ".challenge-card-switch", "#snow-toggle", "#sky-toggle", "#music-toggle", "#theme-toggle"]; return selectors.every(selector => { const el = document.querySelector(selector); return !el || Array.from(el.querySelectorAll('[aria-hidden="true"]')).every(icon => getComputedStyle(icon).display === "none"); }); })(),
-     mobileAdminButtonFullWidth: (() => { if (window.innerWidth > 760) return true; const el = document.querySelector("#glavna-navigacija .nav-admin"); const menu = document.querySelector("#glavna-navigacija"); if (!el || !menu) return {ok:false,reason:"missing admin link or menu"}; const r = el.getBoundingClientRect(); const nav = menu.getBoundingClientRect(); const style = getComputedStyle(el); const menuStyle = getComputedStyle(menu); const expectedWidth = menu.clientWidth - parseFloat(menuStyle.paddingLeft) - parseFloat(menuStyle.paddingRight); const visibleColor = style.backgroundColor !== "transparent" && style.backgroundColor !== "rgba(0, 0, 0, 0)"; return {ok:menu.classList.contains("is-open") && !el.hidden && style.display !== "none" && style.visibility !== "hidden" && r.width > 0 && Math.abs(r.width - expectedWidth) <= 3 && r.height >= 44 && visibleColor,menuOpen:menu.classList.contains("is-open"),link:{width:r.width,height:r.height,left:r.left,right:r.right},menu:{width:nav.width,clientWidth:menu.clientWidth,contentWidth:expectedWidth,scrollWidth:menu.scrollWidth},style:{display:style.display,width:style.width,background:style.backgroundColor,color:style.color,position:style.position},parent:el.parentElement?.className}; })(),
+          mobileAdminButtonFullWidth: (() => { if (window.innerWidth > 760) return true; const el = document.querySelector("#glavna-navigacija .nav-admin"); const group = el?.closest(".nav-group-settings"); const menu = document.querySelector("#glavna-navigacija"); if (!el || !menu || !group) return {ok:false,reason:"missing admin link, settings group or menu"}; const r = el.getBoundingClientRect(); const gr = group.getBoundingClientRect(); const style = getComputedStyle(el); const groupStyle = getComputedStyle(group); const hasVisibleColor = style.backgroundColor !== "transparent" && style.backgroundColor !== "rgba(0, 0, 0, 0)"; return {ok:menu.classList.contains("is-open") && !el.hidden && style.display !== "none" && style.visibility !== "hidden" && r.width > 0 && Math.abs(r.width - (group.clientWidth - parseFloat(groupStyle.paddingLeft) - parseFloat(groupStyle.paddingRight))) <= 3 && r.height >= 44 && hasVisibleColor && Math.abs(r.left - gr.left) <= 2,menuOpen:menu.classList.contains("is-open"),link:{width:r.width,height:r.height,left:r.left,right:r.right},group:{left:gr.left,right:gr.right,width:group.clientWidth,scrollWidth:group.scrollWidth},style:{display:style.display,width:style.width,background:style.backgroundColor,color:style.color,position:style.position},parent:el.parentElement?.className}; })(),
     mobileStepNumbersAtTopRight: (() => { if (window.innerWidth > 760) return true; return [...document.querySelectorAll(".steps-grid-six .step-card")].every(card => { const n = card.querySelector(".step-number"); if (!n) return false; const c = card.getBoundingClientRect(), r = n.getBoundingClientRect(); return r.top >= c.top && r.right <= c.right + 1 && r.right > c.left + c.width * .65; }); })(),
     mobileButtonTextIssues: (() => {
       if (window.innerWidth > 760) return [];

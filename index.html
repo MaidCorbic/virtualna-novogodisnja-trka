@@ -923,6 +923,26 @@
                   </ol>
                 </div>
 
+      <style id="mobile-admin-link-full-width-fix">
+        @media (max-width:760px) {
+          #glavna-navigacija.is-open > .nav-group-settings {
+            grid-column:1 / -1!important;
+            width:100%!important;
+            min-width:0!important;
+            display:grid!important;
+            grid-template-columns:minmax(0,1fr)!important;
+          }
+          #glavna-navigacija.is-open > .nav-group-settings > .nav-admin {
+            display:flex!important;
+            width:100%!important;
+            min-width:0!important;
+            min-height:44px!important;
+            grid-column:1!important;
+            justify-content:center!important;
+            box-sizing:border-box!important;
+          }
+        }
+      </style>
       <div class="activity-submit-card participant-panel" id="dostava-aktivnosti">
           <div class="registration-card-heading">
             <div class="section-kicker">TVOJ REZULTAT · DOKAZ AKTIVNOSTI</div>
