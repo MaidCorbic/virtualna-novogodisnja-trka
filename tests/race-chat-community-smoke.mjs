@@ -52,6 +52,9 @@ assert.ok(edge.includes("sendPushToParticipants"), "Push delivery helper must be
 assert.ok(widget.includes("race-chat-session-ready"), "Widget must expose session lifecycle event");
 assert.ok(community.includes("MediaRecorder"), "Voice recording UI must use MediaRecorder");
 assert.ok(widget.includes("race-messenger-voice-button"), "The shared room must expose a voice recording control");
+assert.ok(widget.includes("messageAvatar") && widget.includes("item.avatar_url"), "Every shared-room message must show a profile photo or initials fallback");
+assert.ok(widget.includes('recordingTime.textContent = formatVoiceTime(elapsed) + " / 00:45"'), "Voice recording must show elapsed time against its 45-second limit");
+assert.ok(widget.includes('"Trajanje " + formatVoiceTime'), "Voice preview must show its duration before sending");
 assert.ok(widget.includes('action: "voice_upload"'), "The shared room must upload voice notes through the Edge Function");
 assert.ok(widget.includes('attachment_type === "voice"'), "Shared voice messages must render with an audio player");
 assert.ok(widget.includes("voiceBlob.size > 5 * 1024 * 1024"), "Shared voice notes must enforce the 5 MB client limit");
@@ -61,6 +64,8 @@ assert.ok(edge.includes('voicePathPrefix = "guest/" + guest.id + "/"'), "Guest v
 assert.ok(edge.includes('public_name_consent'), "Runner names must respect public-name consent");
 assert.ok(retention.includes("sharedVoicePaths") && retention.includes('from("race-chat-voice").remove(sharedVoicePaths)'), "Shared voice files must be removed by chat retention");
 assert.ok(community.includes("PushManager"), "Push subscription UI must be present");
+assert.ok(community.includes('" učesnik online"') && community.includes('" učesnika online"'), "The shared chat must clearly show the live online participant count");
+assert.ok(widget.includes("unreadBadge.textContent"), "Unread message counts must remain visible on the chat launcher");
 assert.ok(community.includes("race-chat-session-ended"), "Community UI must clean up on logout");
 assert.ok(html.includes("race-chat-community.js"), "Community module must load on web and mobile");
 assert.ok(html.includes("race-chat-messenger.css"), "Messenger workspace CSS must be linked");

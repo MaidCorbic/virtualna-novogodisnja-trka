@@ -271,7 +271,7 @@ function mount({ invoke, sessionToken }) {
     try {
       const result = await invoke({ action: "presence", session_token: sessionToken });
       if (isAborted()) return;
-      online.textContent = result.online_count + (result.online_count === 1 ? " učesnik aktivan" : " učesnika aktivno");
+      online.textContent = result.online_count + (result.online_count === 1 ? " učesnik online" : " učesnika online");
       online.dataset.online = "true";
     } catch {
       if (!isAborted()) {
