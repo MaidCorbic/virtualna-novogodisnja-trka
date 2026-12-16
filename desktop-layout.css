@@ -2083,29 +2083,3 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
  .site-header #glavna-navigacija.is-open { display:grid !important; visibility:visible !important; opacity:1 !important; transform:none !important; pointer-events:auto !important; }
  .site-header #glavna-navigacija.is-open .nav-mobile-group { visibility:visible !important; opacity:1 !important; }
 }
-
-
-/* Compact desktop/tablet header: reserve horizontal space for navigation groups. */
-@media (hover:hover) and (pointer:fine) and (min-width:761px) and (max-width:1279px) {
-  .site-header .brand-edition-separator,
-  .site-header .brand-edition-mark { display:none!important; }
-  .site-header .header-inner {
-    flex-wrap:nowrap!important;
-    align-items:center!important;
-    gap:10px!important;
-  }
-  .site-header #glavna-navigacija {
-    flex:1 1 0!important;
-    min-width:0!important;
-  }
-  .site-header #glavna-navigacija > .nav-group-explore {
-    flex:1 1 auto!important;
-    min-width:0!important;
-    justify-content:flex-start!important;
-  }
-  .site-header #glavna-navigacija > .nav-group-participant { flex:0 1 auto!important; }
-  .site-header #glavna-navigacija > .nav-group-settings {
-    flex:0 0 auto!important;
-    margin-left:auto!important;
-  }
-}
