@@ -42,6 +42,7 @@ if (form && legacyForm) {
   });
   emailToggle?.addEventListener("click", () => {
     const show = emailWrap.hidden;
+    if (show) select.value = "";
     emailWrap.hidden = !show;
     email.required = show;
     emailToggle.setAttribute("aria-expanded", String(show));
