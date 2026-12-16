@@ -619,3 +619,15 @@ html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__close{
     padding:0 54px 12px!important;
   }
 }
+
+
+/* Center metric labels and values inside activity summary boxes. */
+html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__stat{
+  align-items:center!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__stat span,
+html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__stat strong{
+  width:100%!important;
+  text-align:center!important;
+}
