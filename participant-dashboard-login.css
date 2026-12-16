@@ -1,0 +1,16 @@
+/* Email-first participant dashboard access. Responsive on desktop and mobile. */
+#provjera-statusa .participant-email-login{width:min(100%,800px);margin:0 auto 14px;padding:16px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(7,22,42,.28);display:grid;gap:12px;box-sizing:border-box}
+#provjera-statusa .participant-email-login label{display:grid;gap:6px;min-width:0}
+#provjera-statusa .participant-email-login label>span{font-size:10px;font-weight:800;letter-spacing:.1em}
+#provjera-statusa .participant-email-login input,#provjera-statusa .participant-email-login select{width:100%;min-width:0;min-height:48px;padding:10px 13px;border:1px solid rgba(120,170,205,.35);border-radius:10px;background:#edf4ff;color:#14253a;font:inherit;box-sizing:border-box}
+#provjera-statusa .participant-email-login button{min-height:46px;border:0;border-radius:10px;padding:10px 15px;font:inherit;font-weight:800;cursor:pointer;touch-action:manipulation}
+#provjera-statusa .participant-email-login button:disabled{opacity:.55;cursor:wait}
+#provjera-statusa .participant-email-login .participant-email-primary{background:linear-gradient(100deg,#6de0ed,#83b9ff);color:#09243d}
+#provjera-statusa .participant-email-login .participant-email-secondary{background:transparent;border:1px solid rgba(255,255,255,.22);color:inherit}
+#provjera-statusa .participant-email-login [data-code-step][hidden],#provjera-statusa .participant-email-login [data-email-wrap][hidden]{display:none!important}
+#provjera-statusa .participant-email-login [data-login-message]{margin:0;font-size:12px;line-height:1.5;color:#d4e6f7}
+#provjera-statusa .participant-email-login [data-login-message][data-state="error"]{color:#ffb8b8}
+#provjera-statusa .participant-legacy-login{width:min(100%,800px);margin:0 auto 12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 14px}
+#provjera-statusa .participant-legacy-login>summary{cursor:pointer;font-size:11px;font-weight:700}
+#provjera-statusa .participant-legacy-login[open] .participant-status-form{margin-top:10px!important}
+@media(max-width:760px){#provjera-statusa .participant-email-login{padding:12px;gap:10px}#provjera-statusa .participant-email-login button{width:100%;min-height:48px}#provjera-statusa .participant-email-login input,#provjera-statusa .participant-email-login select{font-size:16px;min-height:50px}}
