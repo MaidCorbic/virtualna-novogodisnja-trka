@@ -1298,3 +1298,15 @@ html[data-theme="dark"] body #pitanja .faq-topic-grid > .faq-topic .faq-topic-he
 @media (prefers-reduced-motion: reduce) {
   html body .extended-countdown-cta { animation: none !important; }
 }
+
+/* Global teal glass override for the activity delivery guide CTA. */
+html body .extended-countdown-shell a.extended-countdown-cta,
+html body a.extended-countdown-cta,
+html[data-theme="dark"] body a.extended-countdown-cta,
+html[data-palette="dark"] body a.extended-countdown-cta {
+  background: linear-gradient(135deg, #087f91 0%, #16a6a0 52%, #38b8ae 100%) !important;
+  background-color: #087f91 !important;
+  border-color: rgba(157,239,235,.88) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
