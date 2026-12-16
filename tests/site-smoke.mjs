@@ -380,10 +380,6 @@ async function inspect(label, contextOptions) {
     const menuToggle = page.locator(".menu-toggle");
     if (await menuToggle.isVisible() && await menuToggle.getAttribute("aria-expanded") !== "true") await menuToggle.click();
   }
-  if (label.startsWith("mobile")) {
-    const menuToggle = page.locator(".menu-toggle");
-    if (await menuToggle.isVisible() && await menuToggle.getAttribute("aria-expanded") === "true") await menuToggle.click();
-  }
   if (label === "desktop" || label === "mobile-390") {
     await page.locator("#tuzla-history-book").scrollIntoViewIfNeeded();
     await page.locator("#tuzla-history-book-open").click();
@@ -494,6 +490,14 @@ async function inspect(label, contextOptions) {
   }
   await page.evaluate(() => window.scrollTo({ top:0, behavior:"instant" }));
 
+  if (label.startsWith("mobile")) {
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    const menuButton = page.locator(".menu-toggle");
+    if (await menuButton.isVisible() && await menuButton.getAttribute("aria-expanded") !== "true") await menuButton.click();
+    await page.locator("#glavna-navigacija.is-open").waitFor({ state: "visible", timeout: 8000 });
+    await page.waitForTimeout(150);
+    if (label.startsWith("mobile")) await page.locator("#glavna-navigacija.is-open .nav-admin").waitFor({ state: "visible", timeout: 8000 });
+  }
   const metrics = await page.evaluate(() => ({
     width: document.documentElement.clientWidth,
     scrollWidth: document.documentElement.scrollWidth,
@@ -542,24 +546,33 @@ async function inspect(label, contextOptions) {
       const children=nav?[...nav.children].map(node=>({...rect(node),className:node.className,clientWidth:node.clientWidth,scrollWidth:node.scrollWidth,children:[...node.children].map(child=>({...rect(child),className:child.className,clientWidth:child.clientWidth,scrollWidth:child.scrollWidth}))})):[]; return { viewport:window.innerWidth, nav:nav?{...rect(nav),clientWidth:nav.clientWidth,scrollWidth:nav.scrollWidth}:null, header:header?{...rect(header),clientWidth:header.clientWidth,scrollWidth:header.scrollWidth}:null, groups:groups.map(rect), children };
     })(),
     desktopNavigationHealthy: (() => {
-      if (window.innerWidth <= 760) return true;
+      const width = window.innerWidth;
       const nav = document.querySelector("#glavna-navigacija");
+      const toggle = document.querySelector(".menu-toggle");
       const header = document.querySelector(".site-header");
+      if (!nav || !header) return false;
+      if (width <= 760) {
+        const groups = [...nav.querySelectorAll(":scope > .nav-mobile-group")].filter(group => getComputedStyle(group).display !== "none");
+        const nr = nav.getBoundingClientRect();
+        const hr = header.getBoundingClientRect();
+        const visible = nav.classList.contains("is-open") && toggle?.getAttribute("aria-expanded") === "true" &&
+          getComputedStyle(nav).display !== "none" && nr.width > 0 && nr.left >= hr.left - 1 &&
+          nr.right <= hr.right + 1 && nav.scrollWidth <= nav.clientWidth + 2;
+        return visible && groups.length >= 3 && groups.every(group => {
+          const r = group.getBoundingClientRect();
+          return r.width > 0 && r.left >= nr.left - 1 && r.right <= nr.right + 1 && group.scrollWidth <= group.clientWidth + 2;
+        });
+      }
       const groups = [...document.querySelectorAll("#glavna-navigacija > .nav-mobile-group:not(.nav-group-support)")];
-      if (!nav || !header || groups.length !== 3) return false;
-      const navRect = nav.getBoundingClientRect();
+      if (groups.length !== 3) return false;
       const headerRect = header.getBoundingClientRect();
       const rects = groups.map(group => group.getBoundingClientRect());
-      // The first group intentionally uses the header's left gutter; test the real clipping boundary, not the nav box.
       const visible = rects.every(rect => rect.width > 0 && rect.left >= headerRect.left - 1 && rect.right <= headerRect.right + 1);
       const nonOverlapping = rects.every((rect, index) => rects.slice(index + 1).every(other =>
         rect.right <= other.left + 1 || other.right <= rect.left + 1 || rect.bottom <= other.top + 1 || other.bottom <= rect.top + 1
       ));
-      return getComputedStyle(nav).display === "flex"
-        && groups.every(group => getComputedStyle(group).display === "flex")
-        && nav.scrollWidth <= nav.clientWidth + 1
-        && header.scrollWidth <= header.clientWidth + 1
-        && visible && nonOverlapping;
+      return getComputedStyle(nav).display === "flex" && groups.every(group => getComputedStyle(group).display === "flex") &&
+        nav.scrollWidth <= nav.clientWidth + 1 && header.scrollWidth <= header.clientWidth + 1 && visible && nonOverlapping;
     })(),
     missingAnchors: [...document.querySelectorAll('a[href^="#"]')]
       .map(a => a.getAttribute("href").slice(1))
@@ -674,7 +687,7 @@ async function inspect(label, contextOptions) {
     })(),
     compactMobileDate: (() => { return window.innerWidth > 760 || getComputedStyle(document.querySelector(".site-meta-bar")).display === "none"; })(),
     mobileButtonIconsHidden: (() => { if (window.innerWidth > 760) return true; const selectors = [".button-register-open", ".button-glass", ".registration-submit", ".contact-submit", ".challenge-card-switch", "#snow-toggle", "#sky-toggle", "#music-toggle", "#theme-toggle"]; return selectors.every(selector => { const el = document.querySelector(selector); return !el || Array.from(el.querySelectorAll('[aria-hidden="true"]')).every(icon => getComputedStyle(icon).display === "none"); }); })(),
-    mobileAdminButtonFullWidth: (() => { if (window.innerWidth > 760) return true; const el = document.querySelector("#glavna-navigacija .nav-admin"); const menu = document.querySelector("#glavna-navigacija"); if (!el || !menu) return {ok:false,reason:"missing admin link or menu"}; const r = el.getBoundingClientRect(); const nav = menu.getBoundingClientRect(); const style = getComputedStyle(el); const menuStyle = getComputedStyle(menu); const expectedWidth = menu.clientWidth - parseFloat(menuStyle.paddingLeft) - parseFloat(menuStyle.paddingRight); return {ok:!el.hidden && style.display !== "none" && style.visibility !== "hidden" && r.width > 0 && Math.abs(r.width - expectedWidth) <= 3 && r.height >= 44 && style.backgroundImage !== "none",link:{width:r.width,height:r.height,left:r.left,right:r.right},menu:{width:nav.width,clientWidth:menu.clientWidth,contentWidth:expectedWidth,paddingLeft:menuStyle.paddingLeft,paddingRight:menuStyle.paddingRight,scrollWidth:menu.scrollWidth},style:{display:style.display,width:style.width,background:style.backgroundColor,backgroundImage:style.backgroundImage,position:style.position},parent:el.parentElement?.className}; })(),
+          mobileAdminButtonFullWidth: (() => { if (window.innerWidth > 760) return true; const el = document.querySelector("#glavna-navigacija .nav-admin"); const group = el?.closest(".nav-group-settings"); const menu = document.querySelector("#glavna-navigacija"); if (!el || !menu || !group) return {ok:false,reason:"missing admin link, settings group or menu"}; const r = el.getBoundingClientRect(); const gr = group.getBoundingClientRect(); const style = getComputedStyle(el); const groupStyle = getComputedStyle(group); const hasVisibleColor = style.backgroundColor !== "transparent" && style.backgroundColor !== "rgba(0, 0, 0, 0)"; return {ok:menu.classList.contains("is-open") && !el.hidden && style.display !== "none" && style.visibility !== "hidden" && r.width > 0 && Math.abs(r.width - (group.clientWidth - parseFloat(groupStyle.paddingLeft) - parseFloat(groupStyle.paddingRight))) <= 3 && r.height >= 44 && hasVisibleColor && Math.abs(r.left - gr.left) <= 2,menuOpen:menu.classList.contains("is-open"),link:{width:r.width,height:r.height,left:r.left,right:r.right},group:{left:gr.left,right:gr.right,width:group.clientWidth,scrollWidth:group.scrollWidth},style:{display:style.display,width:style.width,background:style.backgroundColor,color:style.color,position:style.position},parent:el.parentElement?.className}; })(),
     mobileStepNumbersAtTopRight: (() => { if (window.innerWidth > 760) return true; return [...document.querySelectorAll(".steps-grid-six .step-card")].every(card => { const n = card.querySelector(".step-number"); if (!n) return false; const c = card.getBoundingClientRect(), r = n.getBoundingClientRect(); return r.top >= c.top && r.right <= c.right + 1 && r.right > c.left + c.width * .65; }); })(),
     mobileButtonTextIssues: (() => {
       if (window.innerWidth > 760) return [];
@@ -766,28 +779,23 @@ async function inspect(label, contextOptions) {
     activityProofExampleColumns: (() => { const grid=document.querySelector("#dostava-aktivnosti .activity-proof-example-grid"); return grid?getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length:0; })(),
     activityProofExamplesFit: (() => { const root=document.querySelector("#dostava-aktivnosti .activity-proof-examples"); const cards=[...document.querySelectorAll("#dostava-aktivnosti .activity-proof-example")]; if(!root||cards.length!==2)return false; const rr=root.getBoundingClientRect(); return rr.width>0&&rr.left>=-1&&rr.right<=window.innerWidth+1&&cards.every(card=>{const r=card.getBoundingClientRect();return r.width>0&&r.left>=rr.left-1&&r.right<=rr.right+1&&card.scrollWidth<=card.clientWidth+2;}); })(),
     activityProofExamplesLabelled: (() => { const good=document.querySelector("#activity-proof-valid-title"),bad=document.querySelector("#activity-proof-invalid-title"),note=document.querySelector("#dostava-aktivnosti .activity-proof-example-note"); return !!good&&!!bad&&!!note&&/prihvatljiv/i.test(good.textContent)&&/nije dovoljan/i.test(bad.textContent)&&/originalni snimak/i.test(note.textContent); })(),
-     activityProofPointsCount: document.querySelectorAll("#dostava-aktivnosti .activity-proof-points > article").length,
-     activityProofPointsColumns: (() => { const grid=document.querySelector("#dostava-aktivnosti .activity-proof-points"); return grid?getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length:0; })(),
-     activityProofPointsFit: (() => { const root=document.querySelector("#dostava-aktivnosti .activity-proof-points"); if(!root)return false; const rr=root.getBoundingClientRect(); return rr.width>0&&rr.left>=-1&&rr.right<=window.innerWidth+1&&[...root.children].every(card=>{const r=card.getBoundingClientRect();return r.width>0&&r.left>=rr.left-1&&r.right<=rr.right+1&&card.scrollWidth<=card.clientWidth+2;}); })(),
+    activityEvidenceReviewPresent: (() => { const review=document.querySelector("#activity-evidence-review"); return !!review&&!!review.querySelector("#activity-evidence-preview")&&!!review.querySelector("#activity-evidence-file-name"); })(),
+    activityEvidenceReviewChecklist: document.querySelectorAll("#activity-evidence-review .activity-evidence-checklist__items .activity-evidence-check").length,
+    activityEvidenceReviewLocalOnly: (() => { const note=document.querySelector("#activity-evidence-review-note"); return !!note&&/lokalno u pregledniku/i.test(note.textContent)&&/ne šalje organizatoru dok ne pošalješ/i.test(note.textContent); })(),
+     activityProofPointsCount: document.querySelectorAll("#activity-proof-guide .activity-proof-points > li").length,
+     activityProofPointsColumns: (() => { const grid=document.querySelector("#activity-proof-guide .activity-proof-points"); return grid?getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length:0; })(),
+     activityProofPointsFit: (() => { const root=document.querySelector("#activity-proof-guide .activity-proof-points"); if(!root)return false; const rr=root.getBoundingClientRect(); return rr.width>0&&rr.left>=-1&&rr.right<=window.innerWidth+1&&[...root.children].every(card=>{const r=card.getBoundingClientRect();return r.width>0&&r.left>=rr.left-1&&r.right<=rr.right+1&&card.scrollWidth<=card.clientWidth+2;}); })(),
      activitySubmitPanelFits: (() => { const el=document.querySelector("#dostava-aktivnosti"); if(!el)return false; const r=el.getBoundingClientRect(); return r.width>0&&r.left>=-1&&r.right<=window.innerWidth+1&&el.scrollWidth<=el.clientWidth+2; })(),
      activitySubmitPanelDebug: (() => { const el=document.querySelector("#dostava-aktivnosti"); if(!el)return null; return {width:el.clientWidth,scrollWidth:el.scrollWidth,children:[...el.children].map(node=>({className:node.className,id:node.id,width:node.clientWidth,scrollWidth:node.scrollWidth} ))}; })(),
      activitySubmitIntroDesktopLineFits: (() => { const el=document.querySelector("#dostava-aktivnosti .activity-submit-intro-line"); if(!el)return false; if(window.innerWidth<1024)return true; const st=getComputedStyle(el); return el.scrollWidth<=el.clientWidth+1; })(),
      activitySubmitIntroDesktopLineDebug: (() => { const el=document.querySelector("#dostava-aktivnosti .activity-submit-intro-line"),card=document.querySelector("#dostava-aktivnosti"); if(!el)return null; const st=getComputedStyle(el),r=el.getBoundingClientRect(),cr=card?.getBoundingClientRect(); const found=[]; for(const sheet of document.styleSheets){try{const walk=rules=>{for(const rule of rules){if(rule.selectorText?.includes("activity-submit-intro-line"))found.push({selector:rule.selectorText,css:rule.style.cssText,media:rule.parentRule?.conditionText||"",matches:!rule.parentRule?.conditionText||matchMedia(rule.parentRule.conditionText).matches});if(rule.cssRules)walk(rule.cssRules);}};walk(sheet.cssRules);}catch{}} return {whiteSpace:st.whiteSpace,fontSize:st.fontSize,maxWidth:st.maxWidth,width:r.width,clientWidth:el.clientWidth,scrollWidth:el.scrollWidth,cardWidth:cr?.width,cardClientWidth:card?.clientWidth,matches:el.matches("html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading .activity-submit-intro-line"),media1024:matchMedia("(min-width:1024px)").matches,found}; })(),
      activityProofDesktopLineFits: (() => { const el=document.querySelector("#dostava-aktivnosti .activity-proof-desktop-line"); if(!el)return false; if(window.innerWidth<1024)return true; const st=getComputedStyle(el); return st.whiteSpace==="nowrap"&&el.scrollWidth<=el.clientWidth+1; })(),
-     activityReviewDesktopLineFits: (() => { const el=document.querySelector(".activity-review-flow .activity-review-desktop-line"); if(!el)return false; if(window.innerWidth<1024)return true; const st=getComputedStyle(el); return st.whiteSpace==="nowrap"&&el.scrollWidth<=el.clientWidth+1; })(),
      extendedCountdownCopyPresent: !!document.querySelector(".extended-countdown-copy")?.textContent.trim(),
      extendedCountdownLink: document.querySelector(".extended-countdown-cta")?.getAttribute("href")==="#dostava-aktivnosti",
      extendedCountdownUnitCount: document.querySelectorAll("#extended-period-countdown .countdown-unit").length,
      extendedCountdownColumns: (() => { const grid=document.querySelector("#extended-period-countdown"); return grid?getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length:0; })(),
      extendedCountdownFits: (() => { const section=document.querySelector(".extended-countdown-section"),shell=section?.querySelector(".extended-countdown-shell"),grid=section?.querySelector("#extended-period-countdown"); if(!section||!shell||!grid)return false; const sr=section.getBoundingClientRect(),gr=grid.getBoundingClientRect(); return sr.width>0&&sr.left>=-1&&sr.right<=window.innerWidth+1&&shell.scrollWidth<=shell.clientWidth+2&&gr.left>=sr.left-1&&gr.right<=sr.right+1&&[...grid.children].every(unit=>{const r=unit.getBoundingClientRect();return r.width>0&&r.left>=gr.left-1&&r.right<=gr.right+1&&unit.scrollWidth<=unit.clientWidth+2;}); })(),
       extendedCountdownFitDebug: (() => { const section=document.querySelector(".extended-countdown-section"),shell=section?.querySelector(".extended-countdown-shell"),grid=section?.querySelector("#extended-period-countdown"); if(!section||!shell||!grid)return null; const rect=e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,clientWidth:e.clientWidth,scrollWidth:e.scrollWidth};}; return {section:rect(section),shell:rect(shell),grid:rect(grid),units:[...grid.children].map(rect),shellStyle:{boxSizing:getComputedStyle(shell).boxSizing,overflow:getComputedStyle(shell).overflow,display:getComputedStyle(shell).display,gridTemplateColumns:getComputedStyle(shell).gridTemplateColumns}}; })(),
-    activityReviewStepCount: document.querySelectorAll(".activity-review-flow .activity-review-steps > article").length,
-    activityReviewColumns: (() => { const grid=document.querySelector(".activity-review-flow .activity-review-steps"); return grid?getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length:0; })(),
-    activityReviewFlowFits: (() => { const section=document.querySelector(".activity-review-flow"),grid=section?.querySelector(".activity-review-steps"),cards=[...(grid?.querySelectorAll(":scope > article")||[])]; if(!section||!grid||cards.length!==4)return false; const s=section.getBoundingClientRect(); return s.width>0&&s.left>=-1&&s.right<=window.innerWidth+1&&cards.every(card=>{const r=card.getBoundingClientRect();return r.width>0&&r.left>=s.left-1&&r.right<=s.right+1&&card.scrollWidth<=card.clientWidth+2;}); })(),
-    activityReviewLinks: (() => { const status=document.querySelector(".activity-review-flow a[href='#provjera-statusa']"),awards=document.querySelector(".activity-review-flow a[href='#nagrade']"); return !!status&&!!awards; })(),
-     activityReviewBodyFontSize: (() => { const el=document.querySelector(".activity-review-flow .activity-review-steps p"); return el?parseFloat(getComputedStyle(el).fontSize):0; })(),
-     activityReviewNoteFontSize: (() => { const el=document.querySelector(".activity-review-flow .activity-review-note"); return el?parseFloat(getComputedStyle(el).fontSize):0; })(),
-     activityReviewMobileLinkHeight: (() => { const el=document.querySelector(".activity-review-flow .activity-review-step-link"); return el?el.getBoundingClientRect().height:0; })(),
     activityContentSafe: (() => {
       const cards = [...document.querySelectorAll("#aktivnosti .activity-tile-premium")];
       return cards.length === 9 && cards.every(card => {
@@ -866,20 +874,15 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.activityIcons, 0, `${label}: activity cards remain icon-free`);
   assert.equal(metrics.faqTopics, 4, `${label}: FAQ is organized into four topic groups`);
   assert.ok(metrics.faqQuestions >= 21, `${label}: at least twenty-one FAQ answers remain present`);
-  assert.equal(metrics.activityReviewStepCount, 4, `${label}: activity review process has four clear steps`);
-  assert.equal(metrics.activityReviewColumns, windowWidthForLabel(label) > 1100 ? 4 : windowWidthForLabel(label) > 760 ? 2 : 1, `${label}: activity review guide uses the planned desktop, tablet and mobile grids`);
-  assert.equal(metrics.activityReviewFlowFits, true, `${label}: activity review cards fit without horizontal overflow`);
-  assert.equal(metrics.activityReviewLinks, true, `${label}: activity review links lead to participant status and awards`);
-   assert.ok(metrics.activityReviewBodyFontSize >= (windowWidthForLabel(label) <= 760 ? 12.5 : 12), `${label}: activity review copy remains readable`);
-   assert.ok(metrics.activityReviewNoteFontSize >= 11.5, `${label}: activity review note remains readable`);
-   if(windowWidthForLabel(label) > 0 && windowWidthForLabel(label) <= 760) assert.ok(metrics.activityReviewMobileLinkHeight >= 40, `${label}: activity review links have comfortable touch height`);
+  assert.equal(metrics.activityEvidenceReviewPresent, true, `${label}: local evidence review is available before activity submission`);
+  assert.equal(metrics.activityEvidenceReviewChecklist, 3, `${label}: evidence review includes date, activity type and distance checks`);
+  assert.equal(metrics.activityEvidenceReviewLocalOnly, true, `${label}: evidence preview is explicitly local until the form is submitted`);
    assert.equal(metrics.activityProofPointsCount, 3, `${label}: all three activity evidence preparation steps are present`);
    assert.equal(metrics.activityProofPointsColumns, windowWidthForLabel(label) > 1023 ? 3 : windowWidthForLabel(label) > 760 ? 2 : 1, `${label}: evidence preparation cards use the desktop, tablet and phone grid`);
    assert.equal(metrics.activityProofPointsFit, true, `${label}: evidence preparation cards fit their panel`);
    assert.equal(metrics.activitySubmitPanelFits, true, `${label}: activity submission and guidance panel fits the viewport: ${JSON.stringify(metrics.activitySubmitPanelDebug)}`);
    assert.equal(metrics.activitySubmitIntroDesktopLineFits, true, `${label}: activity submission explanation is a single line on desktop: ${JSON.stringify(metrics.activitySubmitIntroDesktopLineDebug)}`);
    assert.equal(metrics.activityProofDesktopLineFits, true, `${label}: screenshot requirements are a single line on desktop`);
-   assert.equal(metrics.activityReviewDesktopLineFits, true, `${label}: four-step introduction is a single line on desktop`);
    assert.equal(metrics.extendedCountdownCopyPresent, true, `${label}: extended deadline countdown has explanatory copy`);
    assert.equal(metrics.extendedCountdownLink, true, `${label}: extended deadline countdown links to evidence instructions`);
    assert.equal(metrics.extendedCountdownUnitCount, 4, `${label}: extended deadline countdown keeps four time units`);

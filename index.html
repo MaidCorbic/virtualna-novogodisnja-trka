@@ -892,19 +892,40 @@
       </nav>
       </div>
       
-                <div class="activity-proof-guide" aria-label="Upute za pripremu dokaza aktivnosti">
+
+      
+                <div class="activity-proof-guide" id="activity-proof-guide" aria-label="Upute za pripremu dokaza aktivnosti">
                   <div class="activity-proof-guide-heading">
                     <span class="section-kicker">PRIJE SLANJA REZULTATA</span>
                     <h3>Pripremi podatke i dokaz</h3>
-                    <p>Unesi podatke o aktivnosti. Ako imaš snimak ekrana ili drugi dokaz, možeš ga priložiti — nije obavezan.</p>
+                    <p>Prije slanja provjeri da se uneseni podaci poklapaju s originalnim zapisom aktivnosti.</p>
                   </div>
-      
-      
-                  
-
-
+                  <ol class="activity-proof-points" aria-label="Tri koraka za pripremu aktivnosti">
+                    <li>
+                      <span aria-hidden="true">01</span>
+                      <div>
+                        <strong>Provjeri datum</strong>
+                        <p>Datum u obrascu mora odgovarati danu kada je aktivnost zaista obavljena.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span aria-hidden="true">02</span>
+                      <div>
+                        <strong>Provjeri vrstu i udaljenost</strong>
+                        <p>Upiši stvarnu aktivnost i kilometražu prikazanu u aplikaciji ili uređaju.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span aria-hidden="true">03</span>
+                      <div>
+                        <strong>Priloži originalni dokaz</strong>
+                        <p>Dokaz nije obavezan. Po želji dodaj originalni snimak ekrana ili PDF bez izmjene podataka.</p>
+                      </div>
+                    </li>
+                  </ol>
                 </div>
 
+      
       <div class="activity-submit-card participant-panel" id="dostava-aktivnosti">
           <div class="registration-card-heading">
             <div class="section-kicker">TVOJ REZULTAT · DOKAZ AKTIVNOSTI</div>
@@ -2242,5 +2263,115 @@ n>
   window.addEventListener("resize", syncResponsiveNavigation, { passive: true });
 })();
 </script>
+
+<style id="mobile-admin-link-full-width-fix">
+        @media (max-width:760px) {
+          #glavna-navigacija.is-open {
+            display:grid!important;
+            grid-template-columns:minmax(0,1fr)!important;
+            grid-auto-flow:row!important;
+            align-content:start!important;
+            align-items:stretch!important;
+          }
+          #glavna-navigacija.is-open > .nav-mobile-group {
+            display:grid!important;
+            grid-column:1 / -1!important;
+            grid-template-columns:minmax(0,1fr)!important;
+            justify-self:stretch!important;
+            width:100%!important;
+            min-width:0!important;
+          }
+          #glavna-navigacija.is-open > .nav-group-settings {
+            padding-left:0!important;
+            padding-right:0!important;
+          }
+          #glavna-navigacija.is-open > .nav-group-settings > .nav-tools {
+            display:grid!important;
+            grid-column:1 / -1!important;
+            grid-template-columns:repeat(2,minmax(0,1fr))!important;
+            width:100%!important;
+            min-width:0!important;
+          }
+          #glavna-navigacija.is-open > .nav-group-settings > .nav-admin {
+            display:flex!important;
+            position:relative!important;
+            inset:auto!important;
+            width:100%!important;
+            max-width:none!important;
+            min-width:0!important;
+            min-height:44px!important;
+            grid-column:1 / -1!important;
+            justify-self:stretch!important;
+            align-self:stretch!important;
+            margin:8px 0 2px!important;
+            justify-content:center!important;
+            box-sizing:border-box!important;
+          }
+        }
+      </style>
+<style id="activity-proof-preparation-steps">
+        #dostava-aktivnosti .activity-proof-points {
+          display:grid!important;
+          grid-template-columns:repeat(3,minmax(0,1fr))!important;
+          gap:12px!important;
+          margin:18px 0 0!important;
+          padding:0!important;
+          list-style:none!important;
+        }
+        #dostava-aktivnosti .activity-proof-points > li {
+          display:flex!important;
+          align-items:flex-start!important;
+          gap:12px!important;
+          min-width:0!important;
+          padding:14px!important;
+          border:1px solid rgba(84,126,157,.22)!important;
+          border-radius:13px!important;
+          background:rgba(235,243,249,.72)!important;
+          box-sizing:border-box!important;
+        }
+        #dostava-aktivnosti .activity-proof-points > li > span {
+          display:grid!important;
+          place-items:center!important;
+          flex:0 0 34px!important;
+          width:34px!important;
+          height:34px!important;
+          border-radius:10px!important;
+          background:#dceaf4!important;
+          color:#244e6d!important;
+          font-size:11px!important;
+          font-weight:900!important;
+        }
+        #dostava-aktivnosti .activity-proof-points > li strong {
+          display:block!important;
+          margin:0 0 5px!important;
+          color:#24445d!important;
+          font-size:12px!important;
+          line-height:1.35!important;
+        }
+        #dostava-aktivnosti .activity-proof-points > li p {
+          margin:0!important;
+          color:#536b7d!important;
+          font-size:11px!important;
+          line-height:1.55!important;
+        }
+        html[data-theme="dark"] #dostava-aktivnosti .activity-proof-points > li,
+        html[data-palette="dark"] #dostava-aktivnosti .activity-proof-points > li {
+          border-color:rgba(179,204,220,.2)!important;
+          background:#17364b!important;
+        }
+        html[data-theme="dark"] #dostava-aktivnosti .activity-proof-points > li > span,
+        html[data-palette="dark"] #dostava-aktivnosti .activity-proof-points > li > span {
+          background:#244b68!important;
+          color:#eff6fb!important;
+        }
+        html[data-theme="dark"] #dostava-aktivnosti .activity-proof-points > li strong,
+        html[data-palette="dark"] #dostava-aktivnosti .activity-proof-points > li strong { color:#f0d49b!important; }
+        html[data-theme="dark"] #dostava-aktivnosti .activity-proof-points > li p,
+        html[data-palette="dark"] #dostava-aktivnosti .activity-proof-points > li p { color:#c7d5df!important; }
+        @media(max-width:760px) {
+          #dostava-aktivnosti .activity-proof-points { grid-template-columns:minmax(0,1fr)!important; }
+          #dostava-aktivnosti .activity-proof-points > li { padding:12px!important; }
+        }
+      </style>
 </body>
 </html>
