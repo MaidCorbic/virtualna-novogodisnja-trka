@@ -2083,3 +2083,128 @@ html[data-theme][data-palette] .extended-countdown-section .countdown-unit {
  .site-header #glavna-navigacija.is-open { display:grid !important; visibility:visible !important; opacity:1 !important; transform:none !important; pointer-events:auto !important; }
  .site-header #glavna-navigacija.is-open .nav-mobile-group { visibility:visible !important; opacity:1 !important; }
 }
+
+
+/* Responsive header repair: tablet/compact desktop keeps the three primary
+   navigation groups inside the header; secondary destinations stay available
+   from the page and support links remain in the expanded mobile menu. */
+@media (min-width:761px) and (max-width:1279px) {
+  .site-header .header-inner {
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:10px!important;
+    min-width:0!important;
+  }
+  .site-header .menu-toggle { display:none!important; }
+  .site-header #glavna-navigacija {
+    position:static!important;
+    inset:auto!important;
+    display:flex!important;
+    flex:1 1 auto!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:clamp(5px,1vw,12px)!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+    max-height:none!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:visible!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    transform:none!important;
+  }
+  .site-header #glavna-navigacija > .nav-mobile-group {
+    display:flex!important;
+    flex:0 1 auto!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:2px!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    background:transparent!important;
+  }
+  .site-header #glavna-navigacija .nav-mobile-heading { display:none!important; }
+  .site-header #glavna-navigacija .nav-group-support { display:none!important; }
+  .site-header #glavna-navigacija .nav-group-explore > a {
+    display:none!important;
+  }
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#ucesce"],
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#pravila"],
+  .site-header #glavna-navigacija .nav-group-explore > a[href="#poredak"] {
+    display:inline-flex!important;
+  }
+  .site-header #glavna-navigacija .nav-group-participant > a {
+    display:none!important;
+  }
+  .site-header #glavna-navigacija .nav-group-participant > a.nav-workflow-register {
+    display:inline-flex!important;
+  }
+  .site-header #glavna-navigacija .nav-mobile-group > a {
+    flex:0 0 auto!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-height:34px!important;
+    padding:5px clamp(3px,.45vw,7px)!important;
+    font-size:clamp(8px,.9vw,11px)!important;
+    line-height:1.15!important;
+    white-space:nowrap!important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings {
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    gap:3px!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools {
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    gap:3px!important;
+    width:auto!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > button {
+    display:inline-flex!important;
+    flex:0 0 29px!important;
+    width:29px!important;
+    min-width:29px!important;
+    height:29px!important;
+    min-height:29px!important;
+    align-items:center!important;
+    justify-content:center!important;
+    padding:0!important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > button > span:not(:first-child) {
+    display:none!important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools > .language-picker {
+    display:inline-flex!important;
+    flex:0 0 42px!important;
+    width:42px!important;
+    min-width:42px!important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings > .nav-tools .language-picker select {
+    width:42px!important;
+    min-width:42px!important;
+    min-height:29px!important;
+    padding-inline:2px!important;
+    font-size:9px!important;
+  }
+  .site-header #glavna-navigacija .nav-group-settings .nav-admin { display:none!important; }
+}

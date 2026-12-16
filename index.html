@@ -59,7 +59,7 @@
   <link rel="preload" as="style" href="./accessibility.css?v=20261207-03" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./accessibility.css?v=20261207-03"></noscript>
   
-  <link rel="stylesheet" href="./desktop-layout.css?v=20261215-06">
+  <link rel="stylesheet" href="./desktop-layout.css?v=20261216-01">
   <link rel="stylesheet" href="./homepage-enhancements.css?v=20261204-23">
   <link rel="stylesheet" href="./site-polish.css?v=20261216-01">
   <link rel="preload" as="style" href="./awards-podiums.css?v=20261204-16" onload="this.onload=null;this.rel='stylesheet'">
@@ -390,6 +390,7 @@
   <link rel="stylesheet" href="./participant-progress-contrast.css?v=20261216-07">
   <link rel="stylesheet" href="./race-performance-premium.css?v=20261216-02">
   <link rel="stylesheet" href="./participant-progress-analytics.css?v=20261216-01">
+  <link rel="stylesheet" href="./responsive-layout-final.css?v=20261216-04">
 </head>
 <body>
 
@@ -786,6 +787,7 @@
           <span class="countdown-eyebrow">PRODUŽENI ROK · 04.01. - 15.01.2027.</span>
           <h2>Još vremena za <em>tvoj izazov.</em></h2>
           <p class="extended-countdown-copy">Odbrojavanje do završetka produženog perioda aktivnosti. Iskoristi preostalo vrijeme da završiš izazov i pripremiš dokaz.</p>
+          <a class="extended-countdown-cta" href="#dostava-aktivnosti">Upute za dostavu aktivnosti</a>
           
         </div>
         <div class="registration-countdown extended-period-countdown">
@@ -2285,6 +2287,12 @@ n>
             padding-left:0!important;
             padding-right:0!important;
           }
+          #glavna-navigacija.is-open > .nav-group-settings {
+            display:grid!important;
+            grid-template-columns:minmax(0,1fr)!important;
+            width:100%!important;
+            min-width:0!important;
+          }
           #glavna-navigacija.is-open > .nav-group-settings > .nav-tools {
             display:grid!important;
             grid-column:1 / -1!important;
@@ -2292,7 +2300,7 @@ n>
             width:100%!important;
             min-width:0!important;
           }
-          #glavna-navigacija.is-open > .nav-group-settings > .nav-admin {
+          #glavna-navigacija.is-open .nav-group-settings .nav-admin {
             display:flex!important;
             position:relative!important;
             inset:auto!important;
@@ -2309,6 +2317,79 @@ n>
           }
         }
       </style>
+<style id="activity-proof-guide-responsive-fix">
+  #activity-proof-guide .activity-proof-points {
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    align-items:stretch!important;
+    gap:12px!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:18px 0 20px!important;
+    padding:0!important;
+    list-style:none!important;
+    box-sizing:border-box!important;
+  }
+  #activity-proof-guide .activity-proof-points > li {
+    display:flex!important;
+    align-items:flex-start!important;
+    gap:12px!important;
+    min-width:0!important;
+    width:auto!important;
+    max-width:100%!important;
+    padding:14px!important;
+    border:1px solid rgba(84,126,157,.22)!important;
+    border-radius:13px!important;
+    background:rgba(235,243,249,.72)!important;
+    box-sizing:border-box!important;
+    overflow-wrap:anywhere!important;
+  }
+  #activity-proof-guide .activity-proof-points > li > span {
+    display:grid!important;
+    place-items:center!important;
+    flex:0 0 34px!important;
+    width:34px!important;
+    height:34px!important;
+    border-radius:10px!important;
+    background:#dceaf4!important;
+    color:#244e6d!important;
+    font-size:11px!important;
+    font-weight:900!important;
+  }
+  #activity-proof-guide .activity-proof-points > li > div { min-width:0!important; }
+  #activity-proof-guide .activity-proof-points > li strong {
+    display:block!important;
+    margin:0 0 5px!important;
+    color:#24445d!important;
+    font-size:12px!important;
+    line-height:1.35!important;
+    overflow-wrap:anywhere!important;
+  }
+  #activity-proof-guide .activity-proof-points > li p {
+    margin:0!important;
+    color:#536b7d!important;
+    font-size:11px!important;
+    line-height:1.55!important;
+    overflow-wrap:anywhere!important;
+  }
+  @media (min-width:761px) and (max-width:1023px) {
+    #activity-proof-guide .activity-proof-points { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+    #activity-proof-guide .activity-proof-points > li:last-child { grid-column:1 / -1!important; }
+  }
+  @media (max-width:760px) {
+    #activity-proof-guide .activity-proof-points { grid-template-columns:minmax(0,1fr)!important; gap:9px!important; }
+    #activity-proof-guide .activity-proof-points > li { padding:12px!important; }
+  }
+  html[data-theme="dark"] #activity-proof-guide .activity-proof-points > li,
+  html[data-palette="dark"] #activity-proof-guide .activity-proof-points > li { border-color:rgba(179,204,220,.2)!important; background:#17364b!important; }
+  html[data-theme="dark"] #activity-proof-guide .activity-proof-points > li > span,
+  html[data-palette="dark"] #activity-proof-guide .activity-proof-points > li > span { background:#244b68!important; color:#eff6fb!important; }
+  html[data-theme="dark"] #activity-proof-guide .activity-proof-points > li strong,
+  html[data-palette="dark"] #activity-proof-guide .activity-proof-points > li strong { color:#f0d49b!important; }
+  html[data-theme="dark"] #activity-proof-guide .activity-proof-points > li p,
+  html[data-palette="dark"] #activity-proof-guide .activity-proof-points > li p { color:#c7d5df!important; }
+</style>
+
 <style id="activity-proof-preparation-steps">
         #dostava-aktivnosti .activity-proof-points {
           display:grid!important;
@@ -2373,5 +2454,39 @@ n>
           #dostava-aktivnosti .activity-proof-points > li { padding:12px!important; }
         }
       </style>
+
+<style id="final-smoke-layout-corrections">
+@media (min-width: 1024px) {
+  html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading .activity-submit-intro-line {
+    font-size: 12px !important;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+  }
+}
+html body #glavni-sadrzaj #prijavi-problem .issue-report-card > .contact-form-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+}
+html body .extended-countdown-shell .countdown-intro {
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.extended-countdown-cta {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 760px) {
+  .extended-countdown-cta { width: 100% !important; }
+}
+</style>
 </body>
 </html>

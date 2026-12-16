@@ -1,0 +1,802 @@
+/* Final responsive repairs verified against the browser smoke-test viewports. */
+
+/* Keep tablet and compact-desktop navigation groups content-sized. The
+   previous flex layout let the settings toolbar claim the entire nav width. */
+@media (min-width: 761px) and (max-width: 1279px) {
+  html body .site-header .header-inner {
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:clamp(6px,1vw,12px)!important;
+    min-width:0!important;
+  }
+  html body .site-header .brand {
+    flex:0 1 clamp(112px,16vw,156px)!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:156px!important;
+  }
+  html body .site-header .menu-toggle { display:none!important; }
+  html body .site-header #glavna-navigacija {
+    display:flex!important;
+    flex:1 1 0!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:clamp(5px,.8vw,10px)!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:visible!important;
+    position:static!important;
+    transform:none!important;
+  }
+  html body .site-header #glavna-navigacija > .nav-mobile-group {
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:2px!important;
+    width:max-content!important;
+    min-width:0!important;
+    max-width:100%!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    background:transparent!important;
+  }
+  html body .site-header #glavna-navigacija .nav-mobile-heading,
+  html body .site-header #glavna-navigacija .nav-group-support { display:none!important; }
+  html body .site-header #glavna-navigacija .nav-group-explore > a { display:none!important; }
+  html body .site-header #glavna-navigacija .nav-group-explore > a[href="#ucesce"],
+  html body .site-header #glavna-navigacija .nav-group-explore > a[href="#pravila"],
+  html body .site-header #glavna-navigacija .nav-group-explore > a[href="#poredak"],
+  html body .site-header #glavna-navigacija .nav-group-participant > a.nav-workflow-register {
+    display:inline-flex!important;
+  }
+  html body .site-header #glavna-navigacija .nav-group-participant > a:not(.nav-workflow-register) {
+    display:none!important;
+  }
+  html body .site-header #glavna-navigacija .nav-mobile-group > a {
+    flex:0 0 auto!important;
+    width:auto!important;
+    min-width:0!important;
+    min-height:34px!important;
+    padding:5px clamp(3px,.45vw,7px)!important;
+    font-size:clamp(8px,.9vw,11px)!important;
+    line-height:1.15!important;
+    white-space:nowrap!important;
+  }
+  html body .site-header #glavna-navigacija > .nav-group-settings {
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    width:max-content!important;
+    min-width:0!important;
+    max-width:100%!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  html body .site-header #glavna-navigacija .nav-group-settings > .nav-tools {
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:3px!important;
+    width:max-content!important;
+    min-width:0!important;
+    max-width:100%!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  html body .site-header #glavna-navigacija .nav-group-settings > .nav-tools > button {
+    display:inline-flex!important;
+    flex:0 0 29px!important;
+    width:29px!important;
+    min-width:29px!important;
+    height:29px!important;
+    min-height:29px!important;
+    align-items:center!important;
+    justify-content:center!important;
+    padding:0!important;
+  }
+  html body .site-header #glavna-navigacija .nav-group-settings > .nav-tools > button > span:not(:first-child) { display:none!important; }
+  html body .site-header #glavna-navigacija .nav-group-settings > .nav-tools > .language-picker {
+    display:inline-flex!important;
+    flex:0 0 42px!important;
+    width:42px!important;
+    min-width:42px!important;
+  }
+  html body .site-header #glavna-navigacija .nav-group-settings > .nav-tools .language-picker select {
+    width:42px!important;
+    min-width:42px!important;
+    min-height:29px!important;
+    padding-inline:2px!important;
+    font-size:9px!important;
+  }
+  html body .site-header #glavna-navigacija .nav-group-settings > .nav-admin { display:none!important; }
+}
+
+/* Mobile drawer: keep the administration action visibly styled and full width. */
+@media (max-width: 760px) {
+  html body #glavna-navigacija.is-open {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-auto-flow:row!important;
+    align-items:stretch!important;
+    justify-items:stretch!important;
+    box-sizing:border-box!important;
+    overflow-x:hidden!important;
+  }
+  html body #glavna-navigacija.is-open > .nav-mobile-group {
+    display:grid!important;
+    grid-column:1 / -1!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    justify-self:stretch!important;
+    align-self:stretch!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  html body #glavna-navigacija.is-open > .nav-group-settings {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    padding-left:0!important;
+    padding-right:0!important;
+    box-sizing:border-box!important;
+  }
+  html body #glavna-navigacija.is-open .nav-group-settings > .nav-admin,
+  html body #glavna-navigacija.is-open .nav-admin {
+    display:flex!important;
+    position:relative!important;
+    inset:auto!important;
+    grid-column:1 / -1!important;
+    justify-self:stretch!important;
+    align-self:stretch!important;
+    flex:1 1 100%!important;
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    min-height:46px!important;
+    margin:8px 0 2px!important;
+    padding:10px 12px!important;
+    box-sizing:border-box!important;
+    align-items:center!important;
+    justify-content:center!important;
+    text-align:center!important;
+    border:1px solid #d6e2ec!important;
+    border-radius:9px!important;
+    background-color:#173b59!important;
+    background-image:linear-gradient(135deg,#173b59,#126f70)!important;
+    color:#fff!important;
+    font-weight:800!important;
+  }
+}
+
+/* Preserve the intended three / two / one-column guidance-card hierarchy. */
+html body #activity-proof-guide {
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+html body #activity-proof-guide .activity-proof-points {
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:12px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  padding-left:0!important;
+}
+html body #activity-proof-guide .activity-proof-points > li {
+  display:flex!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+html body #activity-proof-guide .activity-proof-points > li > div {
+  flex:1 1 0!important;
+  min-width:0!important;
+  max-width:100%!important;
+  overflow-wrap:anywhere!important;
+}
+html body #activity-proof-guide .activity-proof-points > li strong,
+html body #activity-proof-guide .activity-proof-points > li p {
+  max-width:100%!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+@media (min-width:761px) and (max-width:1023px) {
+  html body #activity-proof-guide .activity-proof-points {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media (max-width:760px) {
+  html body #activity-proof-guide .activity-proof-points {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+
+
+/* Final specificity pass: the mobile drawer's settings group is a grid item
+   inside the open navigation. Force the CTA itself to occupy that grid track. */
+@media (max-width:760px) {
+  html body .site-header #glavna-navigacija.is-open > .nav-mobile-group.nav-group-settings {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    justify-items:stretch!important;
+    align-items:stretch!important;
+    justify-self:stretch!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  html body .site-header #glavna-navigacija.is-open > .nav-mobile-group.nav-group-settings > .nav-admin,
+  html body .site-header #glavna-navigacija.is-open > .nav-mobile-group.nav-group-settings > a.nav-admin {
+    display:flex!important;
+    grid-column:1 / -1!important;
+    justify-self:stretch!important;
+    align-self:stretch!important;
+    flex:0 0 auto!important;
+    width:100%!important;
+    min-width:100%!important;
+    max-width:100%!important;
+    margin-inline:0!important;
+    box-sizing:border-box!important;
+  }
+}
+
+/* Use a two-track card layout so the numbered marker cannot squeeze the copy.
+   Explicit wrapping and clipping keep each card inside its grid cell. */
+html body #activity-proof-guide .activity-proof-points > li {
+  display:grid!important;
+  grid-template-columns:34px minmax(0,1fr)!important;
+  align-items:start!important;
+  column-gap:12px!important;
+  min-width:0!important;
+  width:100%!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+html body #activity-proof-guide .activity-proof-points > li > span {
+  grid-column:1!important;
+  min-width:0!important;
+}
+html body #activity-proof-guide .activity-proof-points > li > div {
+  grid-column:2!important;
+  min-width:0!important;
+  width:100%!important;
+  max-width:100%!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+html body #activity-proof-guide .activity-proof-points > li strong,
+html body #activity-proof-guide .activity-proof-points > li p {
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+}
+@media (min-width:761px) and (max-width:1023px) {
+  html body body #activity-proof-guide .activity-proof-points {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media (max-width:760px) {
+  html body body #activity-proof-guide .activity-proof-points {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+
+
+/* Mobile header: provide a real 48px hamburger target and expose the two
+   organiser social links in the header, not only in the page footer. */
+@media (max-width:760px) {
+  html body .site-header .header-inner {
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    gap:clamp(4px,1.4vw,9px)!important;
+    min-width:0!important;
+  }
+  html body .site-header .menu-toggle {
+    display:flex!important;
+    flex:0 0 48px!important;
+    width:48px!important;
+    min-width:48px!important;
+    height:48px!important;
+    min-height:48px!important;
+    margin-left:0!important;
+    align-items:center!important;
+    justify-content:center!important;
+    box-sizing:border-box!important;
+  }
+  html body .site-header .mobile-header-social {
+    display:flex!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:4px!important;
+    min-width:0!important;
+    margin-left:auto!important;
+  }
+  html body .site-header .mobile-header-social > a,
+  html body .site-header .mobile-header-social > button {
+    display:inline-flex!important;
+    flex:0 0 32px!important;
+    width:32px!important;
+    min-width:32px!important;
+    height:32px!important;
+    min-height:32px!important;
+    align-items:center!important;
+    justify-content:center!important;
+    padding:0!important;
+    border:1px solid rgba(65,105,139,.35)!important;
+    border-radius:9px!important;
+    background:linear-gradient(145deg,#f3f8fc,#dceaf5)!important;
+    color:#244d6d!important;
+    box-sizing:border-box!important;
+  }
+  html body .site-header .mobile-header-social svg {
+    display:block!important;
+    width:17px!important;
+    height:17px!important;
+    fill:currentColor!important;
+    stroke:currentColor!important;
+    stroke-width:1.5!important;
+  }
+}
+@media (max-width:360px) {
+  html body .site-header .brand-logo {
+    width:42px!important;
+    max-height:42px!important;
+    flex:0 0 42px!important;
+  }
+  html body .site-header .brand-copy strong { font-size:10px!important; }
+  html body .site-header .brand-copy small { font-size:6px!important; }
+  html body .site-header .brand-edition-separator,
+  html body .site-header .brand-edition-mark { display:none!important; }
+  html body .site-header .mobile-header-social { gap:3px!important; }
+  html body .site-header .mobile-header-social > a,
+  html body .site-header .mobile-header-social > button {
+    flex-basis:31px!important;
+    width:31px!important;
+    min-width:31px!important;
+    height:31px!important;
+    min-height:31px!important;
+  }
+  html body .site-header .menu-toggle {
+    flex-basis:44px!important;
+    width:44px!important;
+    min-width:44px!important;
+    height:44px!important;
+    min-height:44px!important;
+  }
+}
+
+/* Correctly scope the evidence grid at all three breakpoints. */
+html body #activity-proof-guide .activity-proof-points {
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+html body #activity-proof-guide .activity-proof-points > li {
+  min-width:0!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+html body #activity-proof-guide .activity-proof-points > li > span,
+html body #activity-proof-guide .activity-proof-points > li > div,
+html body #activity-proof-guide .activity-proof-points > li strong,
+html body #activity-proof-guide .activity-proof-points > li p {
+  min-width:0!important;
+  max-width:100%!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  box-sizing:border-box!important;
+}
+@media (min-width:761px) and (max-width:1023px) {
+  html body #activity-proof-guide .activity-proof-points {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media (max-width:760px) {
+  html body #activity-proof-guide .activity-proof-points {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+
+/* Social shortcuts are intentionally mobile-header-only. */
+.site-header .mobile-header-social { display:none!important; }
+
+
+/* Final browser-smoke corrections: the social-link test checks the computed
+   background-color, not only the gradient image. Keep the links measurable
+   and inside the header on the narrowest supported phone widths. */
+@media (max-width:760px) {
+  html body header.site-header nav.mobile-header-social {
+    display:flex!important;
+    visibility:visible!important;
+    opacity:1!important;
+    position:static!important;
+    inset:auto!important;
+    flex:0 0 auto!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:max-content!important;
+    max-height:none!important;
+    margin:0 0 0 auto!important;
+    padding:0!important;
+    border:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    overflow:visible!important;
+  }
+  html body header.site-header nav.mobile-header-social > a.mobile-header-social-link {
+    display:inline-flex!important;
+    flex:0 0 32px!important;
+    width:32px!important;
+    min-width:32px!important;
+    max-width:32px!important;
+    height:32px!important;
+    min-height:32px!important;
+    align-items:center!important;
+    justify-content:center!important;
+    padding:0!important;
+    border:1px solid rgba(65,105,139,.35)!important;
+    border-radius:9px!important;
+    background-color:#e8f1f8!important;
+    background-image:linear-gradient(145deg,#f3f8fc,#dceaf5)!important;
+    color:#244d6d!important;
+    box-sizing:border-box!important;
+  }
+  html body header.site-header nav.mobile-header-social > a.mobile-header-social-link svg {
+    display:block!important;
+    width:17px!important;
+    height:17px!important;
+    fill:currentColor!important;
+    stroke:currentColor!important;
+  }
+  html body header.site-header .header-inner {
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:5px!important;
+    min-width:0!important;
+  }
+  html body header.site-header .brand {
+    flex:0 1 auto!important;
+    min-width:0!important;
+    max-width:none!important;
+  }
+  html body header.site-header .menu-toggle {
+    display:flex!important;
+    flex:0 0 44px!important;
+    width:44px!important;
+    min-width:44px!important;
+    height:44px!important;
+    min-height:44px!important;
+    margin:0 0 0 2px!important;
+  }
+}
+@media (max-width:380px) {
+  html body header.site-header .brand-logo {
+    flex:0 0 34px!important;
+    width:34px!important;
+    min-width:34px!important;
+    max-width:34px!important;
+    height:34px!important;
+    max-height:34px!important;
+  }
+  html body header.site-header .brand-copy strong {font-size:10px!important;letter-spacing:.04em!important;}
+  html body header.site-header .brand-copy small {font-size:6px!important;letter-spacing:0!important;}
+  html body header.site-header .brand-edition-separator,
+  html body header.site-header .brand-edition-mark {display:none!important;}
+  html body header.site-header nav.mobile-header-social {gap:3px!important;}
+  html body header.site-header nav.mobile-header-social > a.mobile-header-social-link {
+    flex-basis:31px!important;
+    width:31px!important;
+    min-width:31px!important;
+    max-width:31px!important;
+    height:31px!important;
+    min-height:31px!important;
+  }
+  html body header.site-header .menu-toggle {
+    flex-basis:42px!important;
+    width:42px!important;
+    min-width:42px!important;
+    height:42px!important;
+    min-height:42px!important;
+  }
+}
+
+/* This guide is also styled by a later inline block scoped to
+   #dostava-aktivnosti. Two IDs here intentionally win that cascade. */
+html body #dostava-aktivnosti #activity-proof-guide ol.activity-proof-points {
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:10px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:18px 0 20px!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+}
+html body #dostava-aktivnosti #activity-proof-guide ol.activity-proof-points > li {
+  display:grid!important;
+  grid-template-columns:30px minmax(0,1fr)!important;
+  align-items:start!important;
+  column-gap:8px!important;
+  min-width:0!important;
+  width:100%!important;
+  max-width:100%!important;
+  padding:12px!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+html body #dostava-aktivnosti #activity-proof-guide ol.activity-proof-points > li > span {
+  grid-column:1!important;
+  flex:none!important;
+  min-width:0!important;
+}
+html body #dostava-aktivnosti #activity-proof-guide ol.activity-proof-points > li > div {
+  grid-column:2!important;
+  min-width:0!important;
+  width:100%!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+}
+html body #dostava-aktivnosti #activity-proof-guide ol.activity-proof-points > li strong,
+html body #dostava-aktivnosti #activity-proof-guide ol.activity-proof-points > li p {
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  box-sizing:border-box!important;
+}
+@media (min-width:761px) and (max-width:1023px) {
+  html body #dostava-aktivnosti #activity-proof-guide ol.activity-proof-points {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media (max-width:760px) {
+  html body #dostava-aktivnosti #activity-proof-guide ol.activity-proof-points {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+
+
+/* Final cascade correction: the activity section has a later inline style
+   block. Repeated section IDs intentionally give this external override
+   enough specificity to preserve the 3 / 2 / 1 responsive grid. */
+html body #dostava-aktivnosti#dostava-aktivnosti #activity-proof-guide#activity-proof-guide ol.activity-proof-points {
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin-inline:0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+}
+html body #dostava-aktivnosti#dostava-aktivnosti #activity-proof-guide#activity-proof-guide ol.activity-proof-points > li {
+  display:grid!important;
+  grid-template-columns:30px minmax(0,1fr)!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+}
+html body #dostava-aktivnosti#dostava-aktivnosti #activity-proof-guide#activity-proof-guide ol.activity-proof-points > li > span {
+  grid-column:1!important;
+  min-width:0!important;
+}
+html body #dostava-aktivnosti#dostava-aktivnosti #activity-proof-guide#activity-proof-guide ol.activity-proof-points > li > div {
+  grid-column:2!important;
+  min-width:0!important;
+  width:100%!important;
+  max-width:100%!important;
+  overflow-wrap:anywhere!important;
+}
+@media (min-width:761px) and (max-width:1023px) {
+  html body #dostava-aktivnosti#dostava-aktivnosti #activity-proof-guide#activity-proof-guide ol.activity-proof-points {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media (max-width:760px) {
+  html body #dostava-aktivnosti#dostava-aktivnosti #activity-proof-guide#activity-proof-guide ol.activity-proof-points {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+@media (max-width:380px) {
+  html body header.site-header .menu-toggle {
+    flex-basis:44px!important;
+    width:44px!important;
+    min-width:44px!important;
+    height:44px!important;
+    min-height:44px!important;
+  }
+}
+
+
+/* The preparation guide is a sibling immediately before #dostava-aktivnosti,
+   not a descendant of the submission card. Target the guide directly. */
+html body #activity-proof-guide#activity-proof-guide {
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+html body #activity-proof-guide#activity-proof-guide ol.activity-proof-points {
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:12px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:18px 0 0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  list-style:none!important;
+}
+html body #activity-proof-guide#activity-proof-guide ol.activity-proof-points > li {
+  display:grid!important;
+  grid-template-columns:34px minmax(0,1fr)!important;
+  align-items:start!important;
+  gap:10px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:12px!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+}
+html body #activity-proof-guide#activity-proof-guide ol.activity-proof-points > li > span {
+  display:grid!important;
+  grid-column:1!important;
+  flex:none!important;
+  width:34px!important;
+  min-width:34px!important;
+  max-width:34px!important;
+  box-sizing:border-box!important;
+}
+html body #activity-proof-guide#activity-proof-guide ol.activity-proof-points > li > div {
+  display:block!important;
+  grid-column:2!important;
+  min-width:0!important;
+  width:100%!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+html body #activity-proof-guide#activity-proof-guide ol.activity-proof-points > li strong,
+html body #activity-proof-guide#activity-proof-guide ol.activity-proof-points > li p {
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  box-sizing:border-box!important;
+}
+@media (min-width:761px) and (max-width:1023px) {
+  html body #activity-proof-guide#activity-proof-guide ol.activity-proof-points {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  html body #activity-proof-guide#activity-proof-guide ol.activity-proof-points > li:last-child {
+    grid-column:1 / -1!important;
+  }
+}
+@media (max-width:760px) {
+  html body #activity-proof-guide#activity-proof-guide ol.activity-proof-points {
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:9px!important;
+  }
+  html body #activity-proof-guide#activity-proof-guide ol.activity-proof-points > li {
+    grid-template-columns:34px minmax(0,1fr)!important;
+    padding:12px!important;
+  }
+}
+
+
+/* Keep the activity guidance readable on desktop without stale selectors. */
+@media (min-width: 1024px) {
+  html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading {
+    width: 100% !important;
+    max-width: none !important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading .activity-submit-intro-line {
+    white-space: nowrap !important;
+    text-wrap: nowrap !important;
+    overflow-wrap: normal !important;
+    font-size: 12px !important;
+  }
+  html body #glavni-sadrzaj #activity-proof-guide .activity-proof-guide-heading > p {
+    width: 100% !important;
+    max-width: none !important;
+    white-space: nowrap !important;
+    text-wrap: nowrap !important;
+    overflow-wrap: normal !important;
+    font-size: 13px !important;
+  }
+}
+
+
+/* Clear, keyboard-accessible action for the extended activity deadline. */
+.extended-countdown-cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 44px !important;
+  margin-top: 14px !important;
+  padding: 10px 18px !important;
+  border: 1px solid #b47b2a !important;
+  border-radius: 999px !important;
+  background: #f0c36e !important;
+  color: #18324a !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+  text-decoration: none !important;
+  box-sizing: border-box !important;
+}
+.extended-countdown-cta:hover { background: #ffda8b !important; color: #10263a !important; }
+.extended-countdown-cta:focus-visible { outline: 3px solid #18324a !important; outline-offset: 3px !important; }
+html[data-theme="dark"] .extended-countdown-cta,
+html[data-palette="dark"] .extended-countdown-cta { background: #f0c36e !important; color: #18324a !important; }
+
+
+/* Prevent the extended countdown CTA from setting a grid item's min-content width. */
+html body .extended-countdown-shell .countdown-intro {
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.extended-countdown-cta {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 760px) {
+  .extended-countdown-cta { width: 100% !important; }
+}
