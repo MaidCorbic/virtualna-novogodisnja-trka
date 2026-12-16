@@ -17,7 +17,18 @@ try {
   for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844 }]) {
     const page = await browser.newPage({ viewport });
     const errors = [];
+    const networkEvents = [];
     page.on("pageerror", error => errors.push(error.message));
+    page.on("request", request => {
+      if (/activity-email-auth|rpc\\/get_public_participant_activity_card/.test(request.url())) {
+        networkEvents.push({ type: "request", method: request.method(), url: request.url() });
+      }
+    });
+    page.on("requestfailed", request => {
+      if (/activity-email-auth|rpc\\/get_public_participant_activity_card/.test(request.url())) {
+        networkEvents.push({ type: "failed", method: request.method(), url: request.url(), error: request.failure()?.errorText });
+      }
+    });
 
     await page.route("**/functions/v1/activity-email-auth**", async route => {
       if (route.request().method() === "OPTIONS") {
@@ -40,7 +51,7 @@ try {
       });
     });
 
-    await page.route("**/rpc/get_public_participant_activity_card**", async route => {
+    await page.route("**/rest/v1/rpc/get_public_participant_activity_card*", async route => {
       if (route.request().method() === "OPTIONS") {
         return route.fulfill({ status: 200, headers: corsHeaders, body: "" });
       }
@@ -76,6 +87,17 @@ try {
 
     const card = page.locator(".public-progress-card");
     await card.waitFor({ state: "visible", timeout: 8000 });
+    await page.waitForFunction(() => {
+      const progressCard = document.querySelector(".public-progress-card");
+      return progressCard && progressCard.dataset.state !== "loading";
+    }, { timeout: 8000 }).catch(() => null);
+    const cardState = await card.getAttribute("data-state");
+    if (cardState !== "ready") {
+      throw new Error("Participant progress did not load: state=" + cardState +
+        "; message=" + (await card.innerText()) +
+        "; network=" + JSON.stringify(networkEvents) +
+        "; pageErrors=" + JSON.stringify(errors));
+    }
     await card.getByText(/12,5/).waitFor({ state: "visible", timeout: 8000 });
     await card.getByText("VDOT procjena").waitFor({ state: "visible" });
     await card.locator(".public-progress-card__chart-panel").nth(0).waitFor({ state: "visible" });
