@@ -53,6 +53,11 @@ assert.ok(widget.includes("race-chat-session-ready"), "Widget must expose sessio
 assert.ok(community.includes("MediaRecorder"), "Voice recording UI must use MediaRecorder");
 assert.ok(widget.includes("race-messenger-voice-button"), "The shared room must expose a voice recording control");
 assert.ok(widget.includes("guest_profile_update") && widget.includes("Ime gosta:"), "Guests must be able to rename their persistent chat profile");
+assert.ok(!widget.includes("window.prompt("), "Guest profile editing must not use a blocking native prompt on mobile");
+assert.ok(widget.includes("profileEditor") && widget.includes("saveGuestProfileName"), "Guest nickname changes must use an explicit inline editor and save action");
+assert.ok(widget.includes("photoButton.disabled = true") && widget.includes("finally { photoButton.disabled = false; }"), "Avatar upload must disable and re-enable its own control without blocking nickname editing");
+assert.ok(edge.includes("currentExpiry <= Date.now() + 7 * 24 * 60 * 60 * 1000"), "Guest sessions must renew on use before expiry rather than rejecting a remembered identity solely by its old expiry");
+
 assert.ok(widget.includes("photoButton.addEventListener") && widget.includes("race-messenger-profile-photo"), "Guests must have a separate profile photo control");
 assert.ok(edge.includes("race_chat_guest_typing") && edge.includes("typing_names"), "Guest typing indicators must be persisted and return sender names");
 assert.ok(edge.includes("guest_profile_update") && edge.includes("expires_in: 2592000"), "Guest identity and sessions must persist for 30 days");
@@ -151,7 +156,8 @@ assert.ok(edge.includes("hasParticipantCredentials ? await participantSession() 
 assert.ok(guestMigration.includes("public.race_chat_guest_sessions"), "Anonymous chat must use isolated guest sessions");
 assert.ok(guestMigration.includes("guest_session_id"), "Guest messages must be separated from participant identities");
 assert.ok(edge.includes('if (body?.resume_guest_session_token)'), "The Edge Function must resume an existing anonymous guest session without creating another one");
-assert.ok(edge.includes("getGuestSession(body.resume_guest_session_token)"), "Guest session resumption must validate the stored token server-side");
+const guestResumeHandler = edge.slice(edge.indexOf("if (body?.resume_guest_session_token)"), edge.indexOf("if (body?.guest === true)"));
+assert.ok(guestResumeHandler.includes('keyedHash(serviceKey, "race-chat-guest-session:" + token)') && guestResumeHandler.includes('.eq("token_hash", tokenHash).maybeSingle()') && guestResumeHandler.includes("resumed.revoked_at"), "Guest session resumption must hash and validate the stored token server-side, rejecting revoked sessions");
 assert.ok(widget.includes("vnt27-chat-guest-session"), "The browser must persist a guest chat session for reuse across page reloads");
 assert.ok(widget.includes("resume_guest_session_token:rememberedGuest.token"), "The widget must reuse a valid guest session instead of opening a new one");
 assert.ok(widget.includes("localStorage.setItem(rememberedGuestSessionKey"), "A successful guest session must be remembered until its server expiry");

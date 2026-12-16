@@ -113,6 +113,11 @@ try {
       "leaderboard-" + width + ": the NEW badge belongs to the actual recently registered participant"
     );
     assert.equal(
+      await page.locator("#poredak tbody tr.leaderboard-participant-row").nth(6).locator(".leaderboard-finisher-badge").count(),
+      1,
+      "leaderboard-" + width + ": a recent finisher keeps both the NEW and FINISHER badges"
+    );
+    assert.equal(
       await page.locator("#poredak .leaderboard-bib-download").count(),
       10,
       "leaderboard-" + width + ": every participant has a downloadable bib icon"
