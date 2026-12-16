@@ -240,30 +240,6 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
     });
   }
 
-  // Ice-styled back-to-top control: hidden near the top, shown after meaningful scrolling.
-  const backToTop = document.querySelector("#back-to-top");
-  if (backToTop) {
-    const updateBackToTop = () => {
-      backToTop.classList.toggle("is-visible", window.scrollY > 300);
-    };
-    const updateBackToTopLabel = () => {
-      const lang = document.documentElement.lang || "bs";
-      const labels = {
-        bs: "Vrati se na vrh stranice",
-        en: "Back to top",
-        de: "Zurück nach oben"
-      };
-      backToTop.setAttribute("aria-label", labels[lang] || labels.bs);
-      backToTop.setAttribute("title", labels[lang] || labels.bs);
-    };
-    window.addEventListener("scroll", updateBackToTop, { passive: true });
-    window.addEventListener("race-language-change", updateBackToTopLabel);
-    // Navigation itself is a native #pocetak link in index.html. Keep this
-    // script limited to visibility and labels so no JS/touch handler can cancel it.
-    updateBackToTop();
-    updateBackToTopLabel();
-  }
-
   // Activate each winter transition only when it enters the viewport.
   // Each transition plays once; no scroll polling or continuous background animation.
   const winterTransitionTargets = document.querySelectorAll(".winter-transition");
