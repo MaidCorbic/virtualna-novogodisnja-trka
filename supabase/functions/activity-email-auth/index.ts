@@ -72,6 +72,22 @@ Deno.serve(async (req) => {
       return json(200, { success: true, message: "E-mail sesija je završena." });
     }
 
+    if (action === "dashboard_identity") {
+      const sessionToken = String(body?.session_token || "").trim();
+      if (!/^[0-9a-f]{64}$/.test(sessionToken)) return json(401, { error: "Sesija nije ispravna ili je istekla." });
+      const tokenHash = await keyedHash(serviceKey, "activity-email-session:" + sessionToken);
+      const { data: session, error: sessionError } = await admin.from("participant_activity_email_sessions")
+        .select("participant_id,expires_at,revoked_at")
+        .eq("token_hash", tokenHash).maybeSingle();
+      if (sessionError || !session || session.revoked_at || new Date(session.expires_at).getTime() <= Date.now()) {
+        return json(401, { error: "Sesija nije ispravna ili je istekla." });
+      }
+      const { data: participant, error: participantError } = await admin.from("participants")
+        .select("participant_code").eq("id", session.participant_id).maybeSingle();
+      if (participantError || !participant?.participant_code) return json(401, { error: "Prijavu nije moguće učitati." });
+      return json(200, { success: true, participant_code: participant.participant_code });
+    }
+
     if (action === "request_dashboard") {
       const resendKey = Deno.env.get("RESEND_API_KEY");
       const from = Deno.env.get("RESEND_FROM_EMAIL");
