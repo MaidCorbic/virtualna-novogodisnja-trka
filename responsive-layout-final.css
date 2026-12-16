@@ -123,10 +123,9 @@
   html body .site-header #glavna-navigacija .nav-group-settings > .nav-admin { display:none!important; }
 }
 
-/* Mobile drawer: make every section a single full-width row and keep the
-   administration CTA spanning the complete settings column. */
+/* Mobile drawer: keep the administration action visibly styled and full width. */
 @media (max-width: 760px) {
-  html body .site-header #glavna-navigacija.is-open {
+  html body #glavna-navigacija.is-open {
     display:grid!important;
     grid-template-columns:minmax(0,1fr)!important;
     grid-auto-flow:row!important;
@@ -135,7 +134,7 @@
     box-sizing:border-box!important;
     overflow-x:hidden!important;
   }
-  html body .site-header #glavna-navigacija.is-open > .nav-mobile-group {
+  html body #glavna-navigacija.is-open > .nav-mobile-group {
     display:grid!important;
     grid-column:1 / -1!important;
     grid-template-columns:repeat(2,minmax(0,1fr))!important;
@@ -146,7 +145,7 @@
     max-width:100%!important;
     box-sizing:border-box!important;
   }
-  html body .site-header #glavna-navigacija.is-open > .nav-group-settings {
+  html body #glavna-navigacija.is-open > .nav-group-settings {
     display:grid!important;
     grid-template-columns:minmax(0,1fr)!important;
     width:100%!important;
@@ -156,16 +155,8 @@
     padding-right:0!important;
     box-sizing:border-box!important;
   }
-  html body .site-header #glavna-navigacija.is-open > .nav-group-settings > .nav-tools {
-    display:grid!important;
-    grid-column:1 / -1!important;
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    width:100%!important;
-    min-width:0!important;
-    max-width:100%!important;
-    box-sizing:border-box!important;
-  }
-  html body .site-header #glavna-navigacija.is-open > .nav-group-settings > .nav-admin {
+  html body #glavna-navigacija.is-open .nav-group-settings > .nav-admin,
+  html body #glavna-navigacija.is-open .nav-admin {
     display:flex!important;
     position:relative!important;
     inset:auto!important;
@@ -185,34 +176,39 @@
     text-align:center!important;
     border:1px solid #d6e2ec!important;
     border-radius:9px!important;
-    background:linear-gradient(135deg,#173b59,#126f70)!important;
+    background-color:#173b59!important;
+    background-image:linear-gradient(135deg,#173b59,#126f70)!important;
     color:#fff!important;
     font-weight:800!important;
   }
 }
 
-/* The three guidance cards are intentionally stacked: this prevents long
-   explanatory copy from creating intrinsic-width overflow at desktop sizes. */
-html body #activity-proof-guide .activity-proof-points {
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr)!important;
+/* Preserve the intended three / two / one-column guidance-card hierarchy. */
+html body #activity-proof-guide {
   width:100%!important;
   min-width:0!important;
   max-width:100%!important;
-  gap:10px!important;
   box-sizing:border-box!important;
+}
+html body #activity-proof-guide .activity-proof-points {
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:12px!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  padding-left:0!important;
 }
 html body #activity-proof-guide .activity-proof-points > li {
   display:flex!important;
-  width:100%!important;
   min-width:0!important;
   max-width:100%!important;
   box-sizing:border-box!important;
-  overflow:hidden!important;
 }
 html body #activity-proof-guide .activity-proof-points > li > div {
   flex:1 1 0!important;
-  width:0!important;
   min-width:0!important;
   max-width:100%!important;
   overflow-wrap:anywhere!important;
@@ -222,4 +218,14 @@ html body #activity-proof-guide .activity-proof-points > li p {
   max-width:100%!important;
   overflow-wrap:anywhere!important;
   word-break:normal!important;
+}
+@media (min-width:761px) and (max-width:1023px) {
+  html body #activity-proof-guide .activity-proof-points {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media (max-width:760px) {
+  html body #activity-proof-guide .activity-proof-points {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
 }
