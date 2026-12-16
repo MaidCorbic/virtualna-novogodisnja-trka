@@ -544,7 +544,8 @@ Deno.serve(async (req: Request) => {
         if (limitError || allowed !== true) return json(429, { error: "Previše pokušaja otvaranja chata. Pokušaj ponovo kasnije." });
         const sessionToken = randomHex(32);
         const tokenHash = await keyedHash(serviceKey, "race-chat-guest-session:" + sessionToken);
-        const nickname = "Gost-" + randomHex(2).toUpperCase();
+        await db.from("race_chat_guest_sessions").delete().lt("expires_at", new Date(Date.now() - 86400000).toISOString());
+        const nickname = "Gost-" + randomHex(3).toUpperCase();
         const { error: guestError } = await db.from("race_chat_guest_sessions").insert({
           token_hash: tokenHash, nickname, expires_at: new Date(Date.now() + 4 * 60 * 60 * 1000).toISOString()
         });
@@ -635,7 +636,6 @@ Deno.serve(async (req: Request) => {
       let adminId: string | null = null;
       let senderLabel: string;
 
-      let guestSessionId: string | null = null;
       if (body?.session_token) {
         const session = await getParticipantSession(body.session_token);
         if (session.error) {
