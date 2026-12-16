@@ -112,6 +112,15 @@ try {
   assert.match(submittedBody, /name="submission_method"\r?\n\r?\nmanual/);
   assert.match(submittedBody, /QA Test Participant/);
   assert.match(submittedBody, /name="participant_name"/);
+  assert.match(submittedBody, /name="activity_date"/);
+  // Keep a regression guard for manual submissions that bypass the public
+  // registration-date cohort while retaining the event activity window.
+  const edgeSource = await (await import("node:fs/promises")).readFile(
+    new URL("../supabase/functions/submit-activity/index.ts", import.meta.url), "utf8"
+  );
+  assert.match(edgeSource, /const manualEntry = submissionMethod === "manual"/);
+  assert.match(edgeSource, /if \(!manualEntry && \(!validDateKey\(registrationDate\)/);
+  assert.match(edgeSource, /const mainPeriod = manualEntry \|\| registrationDate <= mainPeriodEnd/);
   assert.doesNotMatch(submittedBody, /name="participant_code"/);
   assert.doesNotMatch(submittedBody, /name="access_token"/);
 
