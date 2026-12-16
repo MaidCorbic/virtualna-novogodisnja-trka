@@ -734,3 +734,26 @@ html body #activity-proof-guide#activity-proof-guide ol.activity-proof-points > 
     padding:12px!important;
   }
 }
+
+
+/* Keep the activity guidance readable on desktop without stale selectors. */
+@media (min-width: 1024px) {
+  html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading {
+    width: 100% !important;
+    max-width: none !important;
+  }
+  html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading .activity-submit-intro-line {
+    white-space: nowrap !important;
+    text-wrap: nowrap !important;
+    overflow-wrap: normal !important;
+    font-size: 13px !important;
+  }
+  html body #glavni-sadrzaj #activity-proof-guide .activity-proof-guide-heading > p {
+    width: 100% !important;
+    max-width: none !important;
+    white-space: nowrap !important;
+    text-wrap: nowrap !important;
+    overflow-wrap: normal !important;
+    font-size: 13px !important;
+  }
+}
