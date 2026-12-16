@@ -135,10 +135,10 @@ Deno.serve(async (req: Request) => {
         return { error: json(401, { error: "Chat sesija je istekla. Ponovo provjeri svoj status prijave." }) };
       }
       const { data: participant, error: participantError } = await db.from("participants")
-        .select("id,participant_code,bib_number,full_name,chat_avatar_url,registration_status")
+        .select("id,participant_code,bib_number,chat_avatar_url,registration_status")
         .eq("id", session.participant_id).eq("registration_status", "approved").maybeSingle();
       if (participantError || !participant?.id) return { error: json(403, { error: "Pristup chatu više nije dostupan." }) };
-      return { participant, senderLabel: cleanText(participant.full_name) || bibLabel(participant.bib_number, participant.participant_code) };
+      return { participant, senderLabel: bibLabel(participant.bib_number, participant.participant_code) };
     }
 
     async function authenticatedParticipant(): Promise<any> {
@@ -153,12 +153,12 @@ Deno.serve(async (req: Request) => {
       const email = String(authData?.user?.email || "").trim().toLowerCase();
       if (authError || !email) return { error: json(401, { error: "E-mail prijava nije potvrđena. Otvori link koji smo poslali na e-mail." }) };
       const { data: participant, error: participantError } = await db.from("participants")
-        .select("id,participant_code,bib_number,full_name,chat_avatar_url,registration_status")
+        .select("id,participant_code,bib_number,chat_avatar_url,registration_status")
         .eq("email", email).eq("registration_status", "approved").maybeSingle();
       if (participantError || !participant?.id) {
         return { error: json(403, { error: "Ova e-mail adresa nije povezana s odobrenom prijavom za trku." }) };
       }
-      return { participant, senderLabel: cleanText(participant.full_name) || bibLabel(participant.bib_number, participant.participant_code) };
+      return { participant, senderLabel: bibLabel(participant.bib_number, participant.participant_code) };
     }
 
     async function getAdmin(): Promise<any> {
@@ -187,7 +187,7 @@ Deno.serve(async (req: Request) => {
       const replyIds = [...new Set(rows.map((row: Record<string, any>) => row.reply_to).filter(Boolean))];
       const [reactionResult, replyResult, readResult] = await Promise.all([
         messageIds.length ? db.from("race_chat_reactions").select("message_id,participant_id,reaction").in("message_id", messageIds) : Promise.resolve({ data: [], error: null }),
-        replyIds.length ? db.from("race_chat_messages").select("id,body,sender_label").in("id", replyIds) : Promise.resolve({ data: [], error: null }),
+        replyIds.length ? db.from("race_chat_messages").select("id,body,sender_label,participant_id,sender_role").in("id", replyIds) : Promise.resolve({ data: [], error: null }),
         messageIds.length ? db.from("race_chat_message_reads").select("message_id,participant_id").in("message_id", messageIds) : Promise.resolve({ data: [], error: null })
       ]);
       if (reactionResult.error) throw reactionResult.error;
@@ -205,25 +205,32 @@ Deno.serve(async (req: Request) => {
       }
       const replyById: Record<string, any> = {};
       for (const reply of replyResult.data || []) replyById[reply.id] = reply;
-      const participantIds = [...new Set(rows.map((row: Record<string, any>) => row.participant_id).filter(Boolean))];
+      const participantIds = [...new Set([
+        ...rows.map((row: Record<string, any>) => row.participant_id),
+        ...(replyResult.data || []).map((reply: Record<string, any>) => reply.participant_id)
+      ].filter(Boolean))];
       const avatarById: Record<string, string> = {};
-      const nameById: Record<string, string> = {};
+      const labelById: Record<string, string> = {};
       if (participantIds.length) {
-        const { data: profiles, error: profileError } = await db.from("participants").select("id,full_name,chat_avatar_url").in("id", participantIds);
+        const { data: profiles, error: profileError } = await db.from("participants")
+          .select("id,participant_code,bib_number,chat_avatar_url").in("id", participantIds);
         if (profileError) throw profileError;
         for (const profile of profiles || []) {
           if (profile.chat_avatar_url) avatarById[profile.id] = profile.chat_avatar_url;
-          if (profile.full_name) nameById[profile.id] = profile.full_name;
+          labelById[profile.id] = bibLabel(profile.bib_number, profile.participant_code);
         }
       }
       return rows.map((row: Record<string, any>) => ({
         id: row.id,
         sender_role: row.sender_role,
-        sender_label: nameById[row.participant_id] || row.sender_label,
+        sender_label: labelById[row.participant_id] || row.sender_label,
         avatar_url: avatarById[row.participant_id] || null,
         body: row.body,
         reply_to: row.reply_to || null,
-        reply_preview: row.reply_to && replyById[row.reply_to] ? { body: replyById[row.reply_to].body, sender_label: replyById[row.reply_to].sender_label } : null,
+        reply_preview: row.reply_to && replyById[row.reply_to] ? {
+          body: replyById[row.reply_to].body,
+          sender_label: labelById[replyById[row.reply_to].participant_id] || replyById[row.reply_to].sender_label
+        } : null,
         attachment_url: row.attachment_url || null,
         attachment_type: row.attachment_type || null,
         is_announcement: row.is_announcement === true,
@@ -272,12 +279,19 @@ Deno.serve(async (req: Request) => {
     if (action === "dm_start") {
       const session = await getParticipantSession(body?.session_token);
       if (session.error) return session.error;
-      const targetCode = cleanText(body?.participant_code).toUpperCase().replace(/\\s+/g, "");
-      if (!targetCode || targetCode.length > 32) return json(400, { error: "Unesi ispravan startni kod učesnika." });
-      const { data: target, error: targetError } = await db.from("participants")
-        .select("id,participant_code,bib_number,full_name,registration_status")
+      const targetCode = cleanText(body?.participant_code).toUpperCase().replace(/\s+/g, "");
+      if (!targetCode || targetCode.length > 32) return json(400, { error: "Unesi ispravan startni kod ili BIB broj učesnika." });
+      let { data: target, error: targetError } = await db.from("participants")
+        .select("id,participant_code,bib_number,registration_status")
         .eq("participant_code", targetCode).eq("registration_status", "approved").maybeSingle();
       if (targetError) throw targetError;
+      if (!target && /^\d+$/.test(targetCode)) {
+        const byBib = await db.from("participants")
+          .select("id,participant_code,bib_number,registration_status")
+          .eq("bib_number", Number(targetCode)).eq("registration_status", "approved").maybeSingle();
+        if (byBib.error) throw byBib.error;
+        target = byBib.data;
+      }
       if (!target || target.id === session.participant.id) return json(404, { error: "Učesnik nije pronađen ili nije moguće otvoriti razgovor." });
       const [low, high] = [session.participant.id, target.id].sort();
       const { data: existing, error: findError } = await db.from("race_chat_conversations")
@@ -298,7 +312,7 @@ Deno.serve(async (req: Request) => {
       if (!conversation) return json(503, { error: "Privatni razgovor trenutno nije moguće otvoriti." });
       return json(200, { success: true, conversation_id: conversation.id, participant: {
         participant_code: target.participant_code,
-        label: cleanText(target.full_name) || bibLabel(target.bib_number, target.participant_code)
+        label: bibLabel(target.bib_number, target.participant_code)
       } });
     }
 
@@ -314,7 +328,7 @@ Deno.serve(async (req: Request) => {
       if (!ids.length) return json(200, { success: true, conversations: [] });
       const otherIds = [...new Set((conversations || []).map(row => row.participant_low === session.participant.id ? row.participant_high : row.participant_low))];
       const [{ data: profiles, error: profilesError }, { data: lastMessages, error: lastError }] = await Promise.all([
-        db.from("participants").select("id,participant_code,bib_number,full_name,chat_avatar_url").in("id", otherIds),
+        db.from("participants").select("id,participant_code,bib_number,chat_avatar_url").in("id", otherIds),
         db.from("race_chat_direct_messages").select("id,conversation_id,body,attachment_type,created_at,sender_participant_id")
           .in("conversation_id", ids).is("deleted_at", null).order("created_at", { ascending: false }).limit(200)
       ]);
@@ -327,7 +341,7 @@ Deno.serve(async (req: Request) => {
         const otherId = c.participant_low === session.participant.id ? c.participant_high : c.participant_low;
         const p = profileMap[otherId] || {};
         const last = lastMap[c.id];
-        return { id: c.id, participant_code: p.participant_code || "", label: cleanText(p.full_name) || bibLabel(p.bib_number, p.participant_code || "učesnik"),
+        return { id: c.id, participant_code: p.participant_code || "", label: bibLabel(p.bib_number, p.participant_code || "učesnik"),
           avatar_url: p.chat_avatar_url || null, last_message: last ? (last.attachment_type === "voice" ? "Glasovna poruka" : last.body) : "",
           last_message_at: last?.created_at || c.last_message_at };
       }) });
