@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [widget, community, edge, migration, directReactionsMigration, html, css, messengerCss, worker] = await Promise.all([
+const [widget, community, edge, migration, directReactionsMigration, serviceRoleMigration, html, css, messengerCss, worker] = await Promise.all([
   readFile(new URL("../race-chat-widget.js", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-community.js", import.meta.url), "utf8"),
   readFile(new URL("../supabase/functions/race-chat/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261215220000_race_chat_community_features.sql", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261216115000_race_chat_direct_reactions.sql", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/migrations/20261216121800_restore_race_chat_service_role_grants.sql", import.meta.url), "utf8"),
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-community.css", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-messenger.css", import.meta.url), "utf8"),
@@ -25,6 +26,13 @@ assert.ok(directReactionsMigration.includes("enable row level security"), "Priva
 assert.ok(directReactionsMigration.includes("revoke all on table public.race_chat_direct_reactions from anon, authenticated"), "Direct reactions must not be accessible from browser roles");
 assert.ok(directReactionsMigration.includes("grant all on table public.race_chat_direct_reactions to service_role"), "Direct reactions must be writable only through the service role");
 assert.ok(directReactionsMigration.includes("unique (message_id, participant_id, reaction)"), "A participant can add each reaction at most once per message");
+for (const table of ["race_chat_reactions", "race_chat_typing"]) {
+  assert.ok(serviceRoleMigration.includes(`alter table public.${table} enable row level security`), `${table} must retain RLS`);
+  assert.ok(serviceRoleMigration.includes(`revoke all on table public.${table} from anon, authenticated`), `${table} must remain inaccessible to browser roles`);
+  assert.ok(serviceRoleMigration.includes(`grant all on table public.${table} to service_role`), `${table} must grant server-side Edge Function access`);
+}
+assert.ok(widget.includes("await response.json()"), "The chat client must read localized Edge Function error payloads");
+assert.ok(edge.includes("action,") && edge.includes("errorRecord.code") && edge.includes("errorMessage"), "Edge Function errors must log action and safe database error details");
 const dmReactionAction = edge.slice(edge.indexOf('if (action === "dm_react")'), edge.indexOf('if (action === "dm_send")'));
 assert.ok(dmReactionAction.includes("conversation.participant_low") && dmReactionAction.includes("conversation.participant_high"), "Private reaction writes must require membership in the conversation");
 assert.ok(dmReactionAction.includes('.eq("id", messageId).eq("conversation_id", conversationId)'), "Private reactions must target a message inside the selected conversation");
