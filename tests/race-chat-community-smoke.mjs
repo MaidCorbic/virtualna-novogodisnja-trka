@@ -7,7 +7,7 @@ const [widget, community, edge, migration, directReactionsMigration, serviceRole
   readFile(new URL("../supabase/functions/race-chat/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261215220000_race_chat_community_features.sql", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261216115000_race_chat_direct_reactions.sql", import.meta.url), "utf8"),
-  readFile(new URL("../supabase/migrations/20261216121800_restore_race_chat_service_role_grants.sql", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/migrations/20261216122105_restore_race_chat_service_role_grants.sql", import.meta.url), "utf8"),
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-community.css", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-messenger.css", import.meta.url), "utf8"),
