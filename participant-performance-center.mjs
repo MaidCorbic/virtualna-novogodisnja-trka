@@ -550,7 +550,7 @@ function makeDailyChart(analysis, period, copy, language) {
     }
     const hit = makeSvg(svg, "rect", {
       x: left + slot * index + 1, y: top, width: Math.max(5, slot - 2), height: plotHeight + 8, rx: 3,
-      class: "vnt-perf-hit", tabindex: 0, role: "button", "aria-pressed": "false",
+      class: "vnt-perf-hit", style: "fill:rgba(255,255,255,.002)!important;pointer-events:all!important;", tabindex: 0, role: "button", "aria-pressed": "false",
       "aria-label": copy.selectDay + " " + formatDate(entry.date, language) + ": " + formatKm(entry.value, language)
     });
     hit.addEventListener("click", () => selectDay(index));
@@ -610,7 +610,7 @@ function makeWeeklyChart(analysis, copy, language) {
     makeSvg(svg, "text", { x: x + barWidth / 2, y: height - 15, "text-anchor": "middle", class: "vnt-perf-axis" }, formatDate(dateFromDay(item.start), language, { day: "2-digit", month: "short" }));
     const hit = makeSvg(svg, "rect", {
       x: left + slot * index + 1, y: top, width: Math.max(8, slot - 2), height: plotHeight + 8, rx: 4,
-      class: "vnt-perf-hit", tabindex: 0, role: "button", "aria-pressed": "false",
+      class: "vnt-perf-hit", style: "fill:rgba(255,255,255,.002)!important;pointer-events:all!important;", tabindex: 0, role: "button", "aria-pressed": "false",
       "aria-label": copy.selectWeek + " " + formatRange(dateFromDay(item.start), dateFromDay(item.end), language) + ": " + formatKm(item.value, language)
     });
     hit.addEventListener("click", () => selectWeek(index));
