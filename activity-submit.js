@@ -828,11 +828,7 @@ if (form) {
       statusBadge.dataset.status = reviewStatus;
       statusBadge.textContent = t(reviewStatusLabels[reviewStatus]);
 
-      const statusLink = document.createElement("a");
-      statusLink.className = "activity-submit-status-link";
-      statusLink.href = "#provjera-statusa";
-      statusLink.textContent = t("Otvori moj trkački napredak");
-      result.append(confirmationHeader, confirmationCopy, statusBadge, statusLink);
+      result.append(confirmationHeader, confirmationCopy, statusBadge);
       result.hidden = false;
       message.textContent = "";
       result.focus({ preventScroll: true });
