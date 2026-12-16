@@ -351,17 +351,6 @@ function mount() {
     }
     if (participantCredentials?.code && participantCredentials?.token) return participantCredentials;
     try {
-      const persistent = JSON.parse(localStorage.getItem("vnt27-participant-identity") || "null");
-      if (persistent && typeof persistent.code === "string" && typeof persistent.token === "string") {
-        if (persistent.expiresAt && Number(persistent.expiresAt) <= Date.now()) {
-          localStorage.removeItem("vnt27-participant-identity");
-        } else {
-          participantCredentials = { code: persistent.code, token: persistent.token };
-          return participantCredentials;
-        }
-      }
-    } catch {}
-    try {
       const saved = JSON.parse(sessionStorage.getItem("vnt27-participant-session") || "null");
       if (saved && typeof saved.code === "string" && typeof saved.token === "string") {
         if (saved.expiresAt && Number(saved.expiresAt) <= Date.now()) {
@@ -374,6 +363,21 @@ function mount() {
     } catch {}
     return null;
   };
+  const rememberedChatSessionKey = "vnt27-chat-participant-session";
+  const getRememberedChatSession = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(rememberedChatSessionKey) || "null");
+      if (!saved || !/^[0-9a-f]{64}$/i.test(String(saved.token || ""))) {
+        localStorage.removeItem(rememberedChatSessionKey);
+        return null;
+      }
+      if (saved.expiresAt && Number(saved.expiresAt) <= Date.now()) {
+        localStorage.removeItem(rememberedChatSessionKey);
+        return null;
+      }
+      return saved;
+    } catch { return null; }
+  };
   const startSession = async () => {
     if (busy || active || chatAutoLoginBlocked) return;
     busy = true;
@@ -382,8 +386,11 @@ function mount() {
     authStatus.dataset.error = "false";
     try {
       const credentials = getParticipantCredentials();
+      const remembered = getRememberedChatSession();
       let payload;
-      if (credentials) {
+      if (remembered) {
+        payload = { action:"session", resume_session_token:remembered.token };
+      } else if (credentials) {
         payload = { action:"session", participant_code:credentials.code, access_token:credentials.token };
       } else {
         const { data: authData } = await raceSupabase.auth.getSession();
@@ -393,13 +400,26 @@ function mount() {
       try {
         result = await invoke(payload);
       } catch (error) {
-        if (payload.guest !== true) result = await invoke({ action:"session", guest:true });
+        if (payload.resume_session_token) {
+          if (!/Chat sesija je istekla|Chat sesija nije ispravna|Pristup chatu više nije dostupan/i.test(error.message || "")) throw error;
+          localStorage.removeItem(rememberedChatSessionKey);
+          if (credentials) result = await invoke({ action:"session", participant_code:credentials.code, access_token:credentials.token });
+          else {
+            const { data: authData } = await raceSupabase.auth.getSession();
+            result = await invoke(authData?.session?.access_token ? { action:"session" } : { action:"session", guest:true });
+          }
+        } else if (payload.guest !== true) result = await invoke({ action:"session", guest:true });
         else throw error;
       }
       sessionToken = String(result.session_token || "");
       if (!/^[0-9a-f]{64}$/i.test(sessionToken)) throw new Error("Chat sesija nije ispravno otvorena.");
       active = true; guestMode = result.guest_mode === true;
       firstMessageLoad = true; previousMessageIds = new Set(); renderedMessageSignature = null; auth.hidden = true; chat.hidden = false;
+      if (!guestMode && Number(result.expires_in) >= 2592000 && result.can_clear !== true) {
+        try { localStorage.setItem(rememberedChatSessionKey, JSON.stringify({ token:sessionToken, expiresAt:Date.now() + Number(result.expires_in) * 1000 })); } catch {}
+      } else if (guestMode) {
+        try { localStorage.removeItem(rememberedChatSessionKey); } catch {}
+      }
       profileBar.hidden = guestMode;
       announceLabel.hidden = guestMode || !canAnnounce;
       attachButton.hidden = false;
@@ -440,6 +460,7 @@ function mount() {
     if (guestMode) return;
     participantCredentials = null;
     window.raceParticipantChatSession = null;
+    try { localStorage.removeItem(rememberedChatSessionKey); } catch {}
     chatAutoLoginBlocked = false;
     void revoke();
     auth.hidden = false; chat.hidden = true;
@@ -646,6 +667,7 @@ function mount() {
     chatAutoLoginBlocked = !wasGuest;
     participantCredentials = null;
     window.raceParticipantChatSession = null;
+    try { localStorage.removeItem(rememberedChatSessionKey); } catch {}
     await revoke();
     guestMode = false;
     profileBar.hidden = false;
@@ -658,6 +680,7 @@ function mount() {
   const { data } = raceSupabase.auth.onAuthStateChange((event, session) => {
     if (event === "SIGNED_IN" && session?.access_token) setTimeout(startSession, 0);
     if (event === "SIGNED_OUT" && !guestMode) {
+      try { localStorage.removeItem(rememberedChatSessionKey); } catch {}
       revoke(); auth.hidden = false; chat.hidden = true;
     }
   });
