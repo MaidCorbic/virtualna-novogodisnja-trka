@@ -837,7 +837,7 @@ Deno.serve(async (req: Request) => {
       const messageId = String(body?.message_id || "");
       const reaction = String(body?.reaction || "");
       if (!/^[0-9a-f-]{36}$/i.test(messageId)) return json(400, { error: "Poruka nije ispravna." });
-      if (!["👍","❤️","😂","🔥","👏"].includes(reaction)) return json(400,{error:"Reakcija nije podržana."});
+      if (!["👍","❤️","😂","🔥","👏","😍","😮","😢","🙏","💯"].includes(reaction)) return json(400,{error:"Reakcija nije podržana."});
       const session = await getParticipantSession(body?.session_token);
       let participantId: string | null = null;
       let guestSessionId: string | null = null;
