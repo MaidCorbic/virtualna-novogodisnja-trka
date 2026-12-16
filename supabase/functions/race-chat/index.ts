@@ -133,10 +133,17 @@ Deno.serve(async (req: Request) => {
       const { data: guest, error } = await db.from("race_chat_guest_sessions")
         .select("id,nickname,avatar_url,expires_at,revoked_at").eq("token_hash", tokenHash).maybeSingle();
       if (error) throw error;
-      if (!guest || guest.revoked_at || new Date(guest.expires_at).getTime() <= Date.now()) {
-        return { error: json(401, { error: "Gostujuća chat sesija je istekla ili je odjavljena. Otvori novu sesiju." }) };
+      if (!guest || guest.revoked_at) {
+        return { error: json(401, { error: "Gostujuća chat sesija je odjavljena. Otvori novu sesiju." }) };
       }
-      return { id: guest.id, nickname: guest.nickname, avatarUrl: guest.avatar_url || null, senderLabel: guest.nickname, expiresAt: guest.expires_at };
+      // Guest identity is tied to this high-entropy bearer token. Extend its
+      // lifetime on use so an old client-side expiry timestamp cannot lock out
+      // a returning guest or make profile/avatar updates fail unexpectedly.
+      const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+      const { error: renewError } = await db.from("race_chat_guest_sessions")
+        .update({ expires_at: expiresAt }).eq("id", guest.id).is("revoked_at", null);
+      if (renewError) throw renewError;
+      return { id: guest.id, nickname: guest.nickname, avatarUrl: guest.avatar_url || null, senderLabel: guest.nickname, expiresAt };
     }
 
     async function getParticipantSession(value: unknown): Promise<any> {
