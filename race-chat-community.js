@@ -173,6 +173,7 @@ function mount({ invoke, sessionToken }) {
   let currentConversation = "";
   let conversations = [];
   let conversationSignature = "";
+  let dmMessageRequestSequence = 0;
   const dmAttachmentCache = new Map();
   const stableVoiceUrl = message => {
     if (!message.attachment_url) return "";
@@ -237,6 +238,7 @@ function mount({ invoke, sessionToken }) {
     dmInput.value = "";
     dmMessageSignature = "";
     dmFirstRender = true;
+    dmMessageRequestSequence++;
   }
 
   async function heartbeat() {
@@ -411,12 +413,13 @@ function mount({ invoke, sessionToken }) {
   async function loadDmMessages(forceBottom = false) {
     if (!currentConversation) return;
     const conversationId = currentConversation;
+    const requestSequence = ++dmMessageRequestSequence;
     const result = await invoke({
       action: "dm_messages",
       session_token: sessionToken,
       conversation_id: conversationId
     });
-    if (isAborted() || conversationId !== currentConversation) return;
+    if (isAborted() || conversationId !== currentConversation || requestSequence !== dmMessageRequestSequence) return;
     renderDmMessages(Array.isArray(result.messages) ? result.messages : [], forceBottom);
   }
 
