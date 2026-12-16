@@ -75,14 +75,9 @@ Deno.serve(async (req) => {
     if (action === "directory") {
       const query = String(body?.query || "").trim().replace(/\s+/g, " ");
       if (query.length < 2 || query.length > 80) return json(400, { error: "Unesi najmanje dva znaka za pretragu." });
-      const ip = getClientIp(req);
-      if (!ip) return json(503, { error: "Sigurnosna provjera trenutno nije dostupna." });
-      const [ipHash, queryHash] = await Promise.all([
-        keyedHash(serviceKey, "activity-email-ip:" + ip),
-        keyedHash(serviceKey, "activity-email-address:directory:" + query.toLocaleLowerCase("bs"))
-      ]);
-      const { data: allowed, error: limitError } = await admin.rpc("consume_activity_email_auth_rate_limit", { p_ip_hash: ipHash, p_email_hash: queryHash });
-      if (limitError || allowed !== true) return json(429, { error: "Previše pretraga. Sačekaj i pokušaj ponovo." });
+      // Public, read-only directory lookup is separate from the email-auth
+      // rate limiter. It returns only approved participants who consented
+      // to public name display; it never exposes email or private profile data.
       const { data: participants, error: directoryError } = await admin.rpc("search_public_participant_directory_with_vdot", { p_query: query });
       if (directoryError) {
         console.error("Public participant directory failed:", directoryError.message);
