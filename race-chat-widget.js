@@ -12,7 +12,20 @@ const fmt = (value) => {
 };
 async function invoke(body) {
   const { data, error } = await raceSupabase.functions.invoke("race-chat", { body });
-  if (error) throw error;
+  if (error) {
+    let serverMessage = "";
+    const response = error?.context;
+    if (response && typeof response.json === "function") {
+      try {
+        const payload = await response.json();
+        if (typeof payload?.error === "string") serverMessage = payload.error;
+      } catch {}
+    }
+    const fallbackMessage = error?.message === "Edge Function returned a non-2xx status code"
+      ? "Chat trenutno nije dostupan. Pokušaj ponovo."
+      : error?.message;
+    throw new Error(serverMessage || fallbackMessage || "Chat trenutno nije dostupan.");
+  }
   if (data?.error) throw new Error(data.error);
   return data;
 }
