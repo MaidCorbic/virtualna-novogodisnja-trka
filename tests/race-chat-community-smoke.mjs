@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [widget, status, community, edge, migration, directReactionsMigration, serviceRoleMigration, guestMigration, guestFeaturesMigration, chatIdentityMigration, retention, html, css, messengerCss, worker] = await Promise.all([
+const [widget, status, community, edge, migration, directReactionsMigration, serviceRoleMigration, guestMigration, guestFeaturesMigration, chatIdentityMigration, realtimeFailSafeMigration, retention, html, css, messengerCss, worker] = await Promise.all([
   readFile(new URL("../race-chat-widget.js", import.meta.url), "utf8"),
   readFile(new URL("../participant-status.js", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-community.js", import.meta.url), "utf8"),
@@ -12,6 +12,7 @@ const [widget, status, community, edge, migration, directReactionsMigration, ser
   readFile(new URL("../supabase/migrations/20261216140000_race_chat_anonymous_guests.sql", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261216160000_race_chat_guest_features.sql", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261216200138_race_chat_identity_system_events_realtime.sql", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/migrations/20261216200622_race_chat_realtime_broadcast_fail_safe.sql", import.meta.url), "utf8"),
   readFile(new URL("../supabase/functions/cleanup-retention/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-community.css", import.meta.url), "utf8"),
@@ -172,6 +173,7 @@ assert.ok(!html.includes("race-chat-widget.js?v=20261216-07"), "The anonymous ch
 assert.ok(html.includes("posjetioci prije ulaska biraju ime ili nadimak"), "Privacy copy must disclose the guest-selected display name");
 assert.ok(chatIdentityMigration.includes("public.race_chat_system_events") && chatIdentityMigration.includes("event_key text not null unique"), "Join notices must be stored as idempotent system events");
 assert.ok(chatIdentityMigration.includes("realtime.send") && chatIdentityMigration.includes("race-chat:main"), "Chat changes must broadcast through the shared Realtime topic");
+assert.ok(realtimeFailSafeMigration.includes("exception when others then") && realtimeFailSafeMigration.includes("broadcast skipped"), "Realtime broadcast failures must not block durable chat writes");
 assert.ok(chatIdentityMigration.includes("to anon, authenticated") && chatIdentityMigration.includes("extension = 'broadcast'"), "Public chat Realtime access must be read-only and topic-scoped");
 assert.ok(chatIdentityMigration.includes("public.race_chat_guest_typing"), "Guest typing state must have its own protected table");
 assert.ok(edge.includes("recordJoinEvent") && edge.includes("guest:"), "New guest sessions must create one idempotent join event");
