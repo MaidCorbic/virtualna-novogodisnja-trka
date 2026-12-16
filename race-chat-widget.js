@@ -157,7 +157,7 @@ function mount() {
   const compose = make("form", "race-messenger-compose");
   const attachButton = make("button","race-messenger-attach","＋"); attachButton.type="button"; attachButton.setAttribute("aria-label","Dodaj fotografiju");
   const attachmentInput = make("input","race-messenger-attachment-input"); attachmentInput.type="file"; attachmentInput.accept="image/jpeg,image/png,image/webp"; attachmentInput.hidden=true;
-  const voiceButton = make("button", "race-messenger-voice-button", "●"); voiceButton.type = "button"; voiceButton.setAttribute("aria-label", "Snimi glasovnu poruku"); voiceButton.title = "Snimi glasovnu poruku (do 45 sekundi)";
+  const voiceButton = make("button", "race-messenger-voice-button", "🎙"); voiceButton.type = "button"; voiceButton.setAttribute("aria-label", "Snimi glasovnu poruku"); voiceButton.title = "Snimi glasovnu poruku (do 45 sekundi)";
   const input = make("textarea", "race-messenger-input");
   input.rows = 1; input.maxLength = 600; input.required = false; input.placeholder = "Napiši poruku…";
   input.setAttribute("aria-label", "Napiši poruku u chat");
@@ -635,7 +635,7 @@ function mount() {
   const formatVoiceTime = seconds => String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
   const clearVoicePreview = () => { voiceBlob = null; voicePreviewAudio.pause(); voicePreviewAudio.removeAttribute("src"); voicePreviewAudio.load(); if (voiceObjectUrl) URL.revokeObjectURL(voiceObjectUrl); voiceObjectUrl = ""; voicePreview.hidden = true; };
   const stopVoiceRecording = () => { if (voiceRecorder?.state === "recording") voiceRecorder.stop(); stopVoiceClock(); };
-  const cancelVoiceRecording = () => { if (voiceRecorder?.state === "recording") { voiceDiscarding = true; voiceRecorder.stop(); } stopVoiceClock(); stopVoiceTracks(); voiceRecorder = null; voiceChunks = []; recordingStatus.hidden = true; voiceButton.classList.remove("is-recording"); voiceButton.textContent = "●"; voiceButton.setAttribute("aria-label", "Snimi glasovnu poruku"); };
+  const cancelVoiceRecording = () => { if (voiceRecorder?.state === "recording") { voiceDiscarding = true; voiceRecorder.stop(); } stopVoiceClock(); stopVoiceTracks(); voiceRecorder = null; voiceChunks = []; recordingStatus.hidden = true; voiceButton.classList.remove("is-recording"); voiceButton.textContent = "🎙"; voiceButton.setAttribute("aria-label", "Snimi glasovnu poruku"); };
   voiceCancel.addEventListener("click", () => { clearVoicePreview(); setStatus("Glasovna poruka je obrisana."); });
   voiceSend.addEventListener("click", async () => {
     if (!voiceBlob || !active || busy) return;
