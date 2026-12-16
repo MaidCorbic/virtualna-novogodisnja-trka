@@ -126,3 +126,19 @@ html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form .parti
   margin:0!important;padding:11px 13px!important;border:1px solid #9bc9b2!important;border-radius:10px!important;
   background:#edf8f1!important;color:#1d6540!important;font-size:13px!important;font-weight:700!important;
 }
+
+/* Public participant running progress card */
+.public-progress-card{margin:1rem 0;padding:1.1rem;border:1px solid rgba(190,150,75,.35);border-radius:18px;background:linear-gradient(145deg,#fff,#f5f8fc);color:#17243a}
+.public-progress-card h3{margin:0 0 .35rem;font-size:1.2rem;color:#17243a}
+.public-progress-card h4{margin:1.2rem 0 .65rem;color:#17243a}
+.public-progress-card__meta,.public-progress-card__privacy{margin:.25rem 0 .85rem;color:#58677c;font-size:.9rem}
+.public-progress-card__metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.public-progress-card__metric{min-width:0;padding:.8rem;border:1px solid #e1e7ef;border-radius:12px;background:#fff;display:flex;flex-direction:column;gap:.25rem}
+.public-progress-card__metric strong{font-size:1.2rem;color:#14263d;overflow-wrap:anywhere}
+.public-progress-card__metric span{font-size:.7rem;font-weight:800;letter-spacing:.04em;color:#596a80}
+.public-progress-card__metric small{font-size:.75rem;color:#6c7888;line-height:1.4}
+.public-progress-card__history{display:grid;gap:.45rem}
+.public-progress-card__history article{display:flex;justify-content:space-between;gap:.7rem;align-items:center;padding:.65rem .75rem;border-radius:10px;background:#fff;border:1px solid #e7ebf1}
+.public-progress-card__history article strong{color:#1c3049}
+.public-progress-card__history article span{color:#596a80;text-align:right;font-size:.86rem}
+@media(max-width:520px){.public-progress-card{padding:.85rem}.public-progress-card__metrics{gap:.45rem}.public-progress-card__metric{padding:.65rem}.public-progress-card__metric strong{font-size:1.05rem}.public-progress-card__history article{align-items:flex-start;flex-direction:column}.public-progress-card__history article span{text-align:left}}
