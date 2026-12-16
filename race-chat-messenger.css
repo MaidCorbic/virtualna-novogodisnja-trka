@@ -407,3 +407,11 @@
  #race-chat-messenger .race-messenger-reaction-picker button{width:34px!important;height:34px!important;font-size:19px!important}
  #race-chat-messenger .race-messenger-delete-message{min-height:34px!important}
 }
+
+
+/* Keep header actions discoverable on narrow mobile screens. */
+#race-chat-messenger .race-messenger-top{display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important}
+#race-chat-messenger .race-messenger-heading{flex:1 1 auto!important;min-width:0!important}
+#race-chat-messenger .race-messenger-settings-open{display:grid!important;visibility:visible!important;opacity:1!important;flex:0 0 38px!important;width:38px!important;height:38px!important;place-items:center!important;order:3!important}
+#race-chat-messenger .race-messenger-close{order:4!important;flex:0 0 38px!important;width:38px!important;height:38px!important}
+#race-chat-messenger .race-messenger-voice-button{font-size:18px!important;line-height:1!important}
