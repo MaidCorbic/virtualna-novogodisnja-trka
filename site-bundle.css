@@ -15021,3 +15021,28 @@ html body .new-year-countdown__unit {
   -webkit-backdrop-filter: blur(3px) !important;
   backdrop-filter: blur(3px) !important;
 }
+
+
+/* Mobile countdown: allow its two-column content grid to shrink to the shell width. */
+@media (max-width: 700px) {
+  html body .extended-countdown-shell {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html body .extended-countdown-shell > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  html body .extended-countdown-shell .registration-countdown {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  html body .extended-countdown-shell .countdown-units {
+    width: 100% !important;
+    min-width: 0 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
