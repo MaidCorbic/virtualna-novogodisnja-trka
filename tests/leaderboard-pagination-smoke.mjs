@@ -8,6 +8,7 @@ const allRows = Array.from({ length: 11 }, (_, index) => ({
   display_name: "Test participant " + (index + 1),
   total_km: (30 - index).toFixed(2),
   activity_count: 11 - index,
+  average_pace_seconds_per_km: index === 0 ? 325 : null,
   colour_key: "test-key-" + (index + 1),
   bib_number: index + 1,
   colour_hue: (index * 37) % 360,
@@ -93,7 +94,10 @@ try {
       assert.equal(cardLayout.tableDisplay, "table", "leaderboard-390: mobile retains the accessible data table");
       assert.equal(cardLayout.bodyDisplay, "table-row-group", "leaderboard-390: participant rows retain table semantics");
       assert.equal(cardLayout.rowDisplay, "table-row", "leaderboard-390: each participant remains a table row");
-      assert.equal(cardLayout.cellCount, 5, "leaderboard-390: all five participant fields remain present");
+      assert.equal(cardLayout.cellCount, 6, "leaderboard-390: all six participant fields remain present");
+      assert.equal(cardLayout.wrapScrollWidth, cardLayout.wrapWidth, "leaderboard-390: no horizontal scrolling is required");
+      assert.equal(await page.locator("#poredak tbody tr.leaderboard-participant-row").first().locator(".leaderboard-pace").textContent(), "5:25", "leaderboard-390: pace is formatted as minutes:seconds per kilometre");
+      assert.equal(await page.locator("#poredak tbody tr.leaderboard-participant-row").first().locator(".leaderboard-bib-number").textContent(), "BR. 001", "leaderboard-390: participant start number remains visible");
       assert.ok(cardLayout.wrapRect.left >= -1 && cardLayout.wrapRect.right <= cardLayout.viewportWidth + 1, "leaderboard-390: the scroll viewport stays inside the phone screen");
       assert.ok(cardLayout.pageScrollWidth <= cardLayout.viewportWidth + 1, "leaderboard-390: horizontal table scrolling does not overflow the page");
       assert.ok(cardLayout.cellRects.filter((rect, index) => ![2, 4].includes(index)).every(rect => rect.width > 0 && rect.height > 0), "leaderboard-390: position, participant, kilometres and pace have visible dimensions");
@@ -101,6 +105,16 @@ try {
       await mkdir("artifacts", { recursive: true });
       await page.locator("#poredak").screenshot({ path: "artifacts/public-leaderboard-mobile-390.png" });
     }
+    assert.equal(
+      await page.locator("#poredak tbody tr.leaderboard-participant-row").first().locator(".leaderboard-pace").textContent(),
+      "5:25",
+      "leaderboard-" + width + ": pace is displayed when approved running duration is available"
+    );
+    assert.equal(
+      await page.locator("#poredak tbody tr.leaderboard-participant-row").nth(1).locator(".leaderboard-pace").textContent(),
+      "—",
+      "leaderboard-" + width + ": pace stays unavailable when no running duration exists"
+    );
     assert.equal(
       await page.locator("#poredak .leaderboard-new-badge").count(),
       1,
