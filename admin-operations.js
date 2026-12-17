@@ -46,6 +46,68 @@ raceSupabase.auth.getSession().then(({data})=>{if(data?.session)initialize();});
 
 
 const singleEmailForm=$("#operations-single-email-form");
+
+const singleRecipientInput=$("#operations-recipient-email");
+const singleRecipientList=$("#operations-recipient-suggestions");
+const singleRecipientHint=$("#operations-recipient-hint");
+const singleRecipientName=singleEmailForm?.querySelector('[name="recipient_name"]');
+let singleRecipientMatches=new Map();
+let singleRecipientSearchTimer=null;
+let singleRecipientSearchSequence=0;
+singleRecipientInput?.addEventListener("input",()=>{
+ const term=singleRecipientInput.value.trim();
+ clearTimeout(singleRecipientSearchTimer);
+ singleRecipientMatches.clear();
+ if(singleRecipientList)singleRecipientList.replaceChildren();
+ if(term.length<2){
+  if(singleRecipientHint)singleRecipientHint.textContent="Upiši najmanje dva slova za pronalazak registrovanog učesnika ili unesi adresu ručno.";
+  return;
+ }
+ singleRecipientSearchTimer=setTimeout(()=>searchSingleEmailRecipients(term),280);
+});
+async function searchSingleEmailRecipients(term){
+ const sequence=++singleRecipientSearchSequence;
+ if(singleRecipientHint)singleRecipientHint.textContent="Tražim učesnike…";
+ try{
+  const pattern=term.replace(/[\\%_]/g,"\\const singleEmailForm=$("#operations-single-email-form");")+"%";
+  const [byName,byEmail]=await Promise.all([
+   raceSupabase.from("participants").select("id,full_name,email").ilike("full_name",pattern).not("email","is",null).limit(8),
+   raceSupabase.from("participants").select("id,full_name,email").ilike("email",pattern).not("email","is",null).limit(8)
+  ]);
+  if(byName.error)throw byName.error;
+  if(byEmail.error)throw byEmail.error;
+  if(sequence!==singleRecipientSearchSequence)return;
+  const seen=new Set(),matches=[...(byName.data||[]),...(byEmail.data||[])].filter(person=>{
+   const email=String(person.email||"").trim().toLowerCase();
+   if(!email||seen.has(email))return false;
+   seen.add(email);return true;
+  }).slice(0,12);
+  singleRecipientMatches=new Map(matches.map(person=>[String(person.email).trim().toLowerCase(),person]));
+  if(singleRecipientList){
+   singleRecipientList.replaceChildren();
+   for(const person of matches){
+    const option=new Option();
+    option.value=String(person.email).trim().toLowerCase();
+    option.label=(person.full_name||"Učesnik")+" · "+option.value;
+    singleRecipientList.append(option);
+   }
+  }
+  if(singleRecipientHint)singleRecipientHint.textContent=matches.length
+   ? "Pronađeno "+matches.length+" učesnika. Izaberi e-mail iz prijedloga ili nastavi unos ručno."
+   : "Nema podudaranja među učesnicima. E-mail možeš unijeti ručno.";
+ }catch(error){
+  if(sequence!==singleRecipientSearchSequence)return;
+  if(singleRecipientHint)singleRecipientHint.textContent="Pretraga nije uspjela: "+(error?.message||"greška")+". E-mail možeš unijeti ručno.";
+ }
+}
+singleRecipientInput?.addEventListener("change",()=>{
+ const email=singleRecipientInput.value.trim().toLowerCase();
+ const person=singleRecipientMatches.get(email);
+ if(!person)return;
+ if(singleRecipientName)singleRecipientName.value=person.full_name||"";
+ if(singleRecipientHint)singleRecipientHint.textContent="Odabran učesnik: "+(person.full_name||"Učesnik")+". Provjeri adresu prije slanja.";
+});
+
 singleEmailForm?.addEventListener("submit",async event=>{
  event.preventDefault();
  if(!authorized)return;
