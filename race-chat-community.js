@@ -416,8 +416,11 @@ function mount({ invoke, sessionToken }) {
       copy.append(titleRow, el("small", "", conversation.last_message || "Započni razgovor"));
       if (conversation.is_muted) copy.append(el("small", "race-chat-dm-muted", "Razgovor je utišan"));
       button.append(avatar, copy);
-      button.addEventListener("click", () => openConversation(conversation.id, conversation.label, conversation.avatar_url));
       const actions = el("div", "race-chat-dm-item-actions");
+      item.addEventListener("click", event => {
+        if (event.target.closest(".race-chat-dm-item-actions")) return;
+        openConversation(conversation.id, conversation.label, conversation.avatar_url);
+      });
       const controls = [
         ["is_favorite", conversation.is_favorite === true, conversation.is_favorite ? "★" : "☆", conversation.is_favorite ? "Ukloni iz favorita" : "Dodaj u favorite"],
         ["is_archived", conversation.is_archived === true, conversation.is_archived ? "Vrati" : "Arhiviraj", conversation.is_archived ? "Vrati iz arhive" : "Arhiviraj razgovor"],
