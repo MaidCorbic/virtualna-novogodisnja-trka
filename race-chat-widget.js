@@ -503,7 +503,9 @@ function mount() {
         for (const reaction of item.reactions) {
           const chip=make("button","race-messenger-reaction"+(reaction.mine?" is-mine":""),reaction.emoji+" "+reaction.count);
           chip.type="button";
-          chip.title = Array.isArray(reaction.reacted_by) && reaction.reacted_by.length ? "Reagovali: " + reaction.reacted_by.join(", ") : "Pregled reakcija";
+          const reactedByLabel = Array.isArray(reaction.reacted_by) && reaction.reacted_by.length ? "Reagovali: " + reaction.reacted_by.join(", ") : "";
+          chip.title = reactedByLabel || "Pregled reakcija";
+          chip.setAttribute("aria-label", reaction.emoji + ", " + reaction.count + " reakcija" + (reactedByLabel ? ". " + reactedByLabel : ""));
           chip.addEventListener("click",async()=>{try{await invoke({action:"react",session_token:sessionToken,message_id:item.id,reaction:reaction.emoji});await load();}catch(e){setStatus(e.message,true);}});
           reactionRow.append(chip);
         }
