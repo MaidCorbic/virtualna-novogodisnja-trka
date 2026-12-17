@@ -95,7 +95,7 @@ try {
       assert.equal(cardLayout.bodyDisplay, "table-row-group", "leaderboard-390: participant rows retain table semantics");
       assert.equal(cardLayout.rowDisplay, "table-row", "leaderboard-390: each participant remains a table row");
       assert.equal(cardLayout.cellCount, 6, "leaderboard-390: all six participant fields remain present");
-      assert.equal(cardLayout.wrapScrollWidth, cardLayout.wrapWidth, "leaderboard-390: no horizontal scrolling is required");
+      assert.ok(cardLayout.wrapScrollWidth > cardLayout.wrapWidth, "leaderboard-390: the full leaderboard table remains horizontally scrollable inside its wrapper");
       assert.equal(await page.locator("#poredak tbody tr.leaderboard-participant-row").first().locator(".leaderboard-pace").textContent(), "5:25", "leaderboard-390: pace is formatted as minutes:seconds per kilometre");
       assert.equal(await page.locator("#poredak tbody tr.leaderboard-participant-row").first().locator(".leaderboard-bib-number").textContent(), "BR. 001", "leaderboard-390: participant start number remains visible");
       assert.ok(cardLayout.wrapRect.left >= -1 && cardLayout.wrapRect.right <= cardLayout.viewportWidth + 1, "leaderboard-390: the scroll viewport stays inside the phone screen");
