@@ -53,7 +53,13 @@ begin
 end;
 $$;
 
--- Reset current-hour counters once so users blocked by the previous threshold
--- can retry immediately after this migration.
-delete from public.activity_email_auth_rate_limits
-where window_start = date_trunc('hour', now());
+-- Reset current-hour counters only when the rate-limit table exists. The follow-up
+-- hardening migration recreates the table/function idempotently for clean replays.
+do $migration$
+begin
+  if to_regclass('public.activity_email_auth_rate_limits') is not null then
+    delete from public.activity_email_auth_rate_limits
+    where window_start = date_trunc('hour', now());
+  end if;
+end;
+$migration$;
