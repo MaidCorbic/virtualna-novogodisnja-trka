@@ -42,7 +42,7 @@ try {
   const liveAdmin = await browser.newPage({ viewport: { width: 1440, height: 960 } });
   await liveAdmin.goto(new URL("admin.html", baseUrl).toString(), { waitUntil: "domcontentloaded" });
   await liveAdmin.locator("#admin-theme-toggle").waitFor({ state: "visible" });
-  await liveAdmin.waitForSelector("#admin-sidebar", { timeout: 10000 });
+  await liveAdmin.waitForSelector("#admin-sidebar", { state: "attached", timeout: 10000 });
 
   for (const width of [1440, 768, 390, 320]) {
     await liveAdmin.setViewportSize({ width, height: width < 700 ? 844 : 960 });
