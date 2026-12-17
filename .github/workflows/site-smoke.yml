@@ -2,7 +2,7 @@ name: Website pre-launch smoke tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, admin-v2-redesign-20261217]
   pull_request:
     branches: [main]
   workflow_dispatch:
