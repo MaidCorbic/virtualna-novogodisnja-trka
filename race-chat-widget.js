@@ -361,7 +361,7 @@ function mount() {
     const signature = JSON.stringify(messages.map(item => [
       item.id, item.body, item.created_at, item.is_mine, item.pinned_at,
       item.read_count, item.read_by_me, item.attachment_url, item.attachment_type, item.attachment_name, item.avatar_url,
-      item.reply_to, item.reactions, item.is_system
+      item.reply_to, item.reply_count, item.reactions, item.is_system
     ]));
     if (signature === renderedMessageSignature) return;
     renderedMessageSignature = signature;
