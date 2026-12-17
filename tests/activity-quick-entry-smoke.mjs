@@ -115,7 +115,7 @@ try {
   assert.match(submittedBody, /QA Test Participant/);
   assert.match(submittedBody, /name="participant_name"/);
   assert.match(submittedBody, /name="activity_date"/);
-  assert.match(submittedBody, /name="duration"\\r?\\n\\r?\\n32:15/);
+  assert.match(submittedBody, /name="duration"\r?\n\r?\n32:15/);
   // Keep a regression guard for manual submissions that bypass the public
   // registration-date cohort while retaining the event activity window.
   const edgeSource = await (await import("node:fs/promises")).readFile(
