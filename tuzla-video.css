@@ -541,3 +541,12 @@ html body .tuzla-anthem-card .tuzla-anthem__heading h2#tuzla-anthem-title {
   .tuzla-playlist-nav button{flex:1}
   .tuzla-playlist-start{width:100%}
 }
+
+
+/* Centre the explicit click-to-load video control on every viewport. */
+.tuzla-video-frame-wrap > .tuzla-video-load {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+}

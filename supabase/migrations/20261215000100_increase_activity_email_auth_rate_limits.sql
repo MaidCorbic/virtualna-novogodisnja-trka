@@ -1,3 +1,19 @@
+-- Persist hourly limits only for the service-role Edge Function.
+create table if not exists public.activity_email_auth_rate_limits (
+  scope text not null check (scope in ('ip_hour', 'email_hour')),
+  identifier_hash text not null check (identifier_hash ~ '^[0-9a-f]{64}$'),
+  window_start timestamptz not null,
+  attempts integer not null default 0 check (attempts >= 0),
+  primary key (scope, identifier_hash, window_start)
+);
+
+alter table public.activity_email_auth_rate_limits enable row level security;
+revoke all on table public.activity_email_auth_rate_limits from public, anon, authenticated;
+grant all on table public.activity_email_auth_rate_limits to service_role;
+
+create index if not exists activity_email_auth_rate_limits_window_idx
+  on public.activity_email_auth_rate_limits (window_start);
+
 -- Relax email-code request limits to avoid locking out legitimate participants
 -- after a small number of retries. Verification-code attempts remain capped at 5.
 create or replace function public.consume_activity_email_auth_rate_limit(
