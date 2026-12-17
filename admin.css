@@ -1689,3 +1689,209 @@ html[data-admin-theme="dark"] .race-chat-admin-mutes h3,html[data-admin-theme="d
 .dashboard-heading .intro {
   color: var(--ink-soft);
 }
+
+
+/* OPERATIONS CENTRE — unified workspace for desktop and mobile */
+.admin-operations-centre {
+  padding: clamp(18px, 2.4vw, 30px);
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, var(--line));
+  border-top: 4px solid var(--gold);
+  border-radius: 19px;
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--gold-soft) 55%, transparent), transparent 34%),
+    var(--paper);
+  box-shadow: 0 12px 34px rgba(17,38,59,.055);
+}
+.admin-operations-centre > .section-heading {
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  padding-bottom: 17px;
+}
+.admin-operations-centre > .section-heading h2 {
+  font: 800 clamp(23px, 2.2vw, 30px)/1.15 Sora, Inter, sans-serif;
+  letter-spacing: -.05em;
+}
+.admin-operations-centre > .table-footnote {
+  max-width: 850px;
+  margin: 0 0 20px;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.admin-operations-centre .operations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 15px;
+}
+.admin-operations-centre .operations-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(16px, 1.8vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: linear-gradient(155deg, var(--paper), var(--paper-soft));
+  box-shadow: 0 5px 18px rgba(17,38,59,.035);
+}
+.admin-operations-centre .operations-card > h3 {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font: 750 16px/1.35 Sora, Inter, sans-serif;
+  letter-spacing: -.025em;
+}
+.admin-operations-centre .operations-card > p {
+  font-size: 11px;
+  line-height: 1.65;
+}
+.admin-operations-centre .operations-card-wide { grid-column: 1 / -1; }
+.admin-operations-centre .operations-form {
+  gap: 14px;
+}
+.admin-operations-centre .operations-form > label,
+.admin-operations-centre .operations-single-email-form > label {
+  gap: 7px;
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 800;
+}
+.admin-operations-centre .operations-form input:not([type=checkbox]),
+.admin-operations-centre .operations-form select,
+.admin-operations-centre .operations-form textarea {
+  min-height: 46px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.admin-operations-centre .operations-form textarea {
+  min-height: 130px;
+  line-height: 1.65;
+}
+.admin-operations-centre .operations-form .row-actions {
+  gap: 9px;
+}
+.admin-operations-centre .operations-form .row-actions .button {
+  min-height: 43px;
+}
+.admin-operations-centre .operations-campaign-card,
+.admin-operations-centre .operations-single-email-card {
+  border-color: color-mix(in srgb, var(--gold) 35%, var(--line));
+  background: linear-gradient(150deg, var(--paper), color-mix(in srgb, var(--gold-soft) 22%, var(--paper)));
+}
+.admin-operations-centre .operations-campaign-heading {
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 17px;
+  padding-bottom: 14px;
+}
+.admin-operations-centre .operations-campaign-heading h3 {
+  margin: 0 0 5px;
+  font: 800 17px/1.3 Sora, Inter, sans-serif;
+  letter-spacing: -.035em;
+}
+.admin-operations-centre .operations-campaign-heading p:last-child {
+  font-size: 11px;
+  line-height: 1.5;
+}
+.admin-operations-centre .operations-single-email-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.admin-operations-centre .operations-single-email-form .campaign-field-full {
+  grid-column: 1 / -1;
+}
+.admin-operations-centre .operations-single-email-form .campaign-submit {
+  grid-column: 1 / -1;
+}
+.admin-operations-centre .operations-single-email-form input,
+.admin-operations-centre .operations-single-email-form textarea {
+  width: 100%;
+}
+.admin-operations-centre .operations-single-email-form .campaign-submit,
+.admin-operations-centre .operations-campaign-form .campaign-submit {
+  min-height: 48px;
+  font-size: 12px;
+}
+.admin-operations-centre .operations-reminders-summary {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin: 0 0 14px;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--paper);
+}
+.admin-operations-centre .operations-reminders-summary strong {
+  color: var(--ink);
+  font: 800 26px/1 Sora, Inter, sans-serif;
+}
+.admin-operations-centre .operations-reminders-summary span {
+  color: var(--muted);
+  font-size: 11px;
+}
+.admin-operations-centre .operations-reminders {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.admin-operations-centre .operations-reminder {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  text-decoration: none;
+}
+.admin-operations-centre .operations-reminder strong {
+  display: block;
+  margin: 7px 0;
+  color: var(--ink);
+  font: 800 27px/1 Sora, Inter, sans-serif;
+}
+.admin-operations-centre .operations-reminder-label {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 800;
+}
+.admin-operations-centre .operations-reminder small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.45;
+}
+@media (max-width: 760px) {
+  .admin-operations-centre { padding: 15px !important; border-radius: 16px; }
+  .admin-operations-centre > .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 13px;
+  }
+  .admin-operations-centre > .section-heading h2 { font-size: 23px; }
+  .admin-operations-centre > .table-footnote { margin-bottom: 15px; font-size: 10px; }
+  .admin-operations-centre .operations-grid { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  .admin-operations-centre .operations-card,
+  .admin-operations-centre .operations-card-wide { grid-column: 1; padding: 15px; border-radius: 13px; }
+  .admin-operations-centre .operations-card > h3 { font-size: 15px; }
+  .admin-operations-centre .operations-form { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  .admin-operations-centre .operations-form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .admin-operations-centre .operations-form input:not([type=checkbox]),
+  .admin-operations-centre .operations-form select,
+  .admin-operations-centre .operations-form textarea { min-height: 46px; font-size: 14px; }
+  .admin-operations-centre .operations-campaign-heading h3 { font-size: 16px; }
+  .admin-operations-centre .operations-single-email-form { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .admin-operations-centre .operations-single-email-form > * { grid-column: 1 !important; }
+  .admin-operations-centre .operations-single-email-form textarea { min-height: 145px; }
+  .admin-operations-centre .operations-reminders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-operations-centre .operations-reminder { padding: 12px; }
+}
+@media (max-width: 380px) {
+  .admin-operations-centre { padding: 12px !important; }
+  .admin-operations-centre .operations-form-row { grid-template-columns: minmax(0, 1fr); }
+  .admin-operations-centre .operations-reminders { grid-template-columns: minmax(0, 1fr); }
+}
