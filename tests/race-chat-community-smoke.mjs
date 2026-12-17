@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [widget, adminChat, status, community, edge, migration, directReactionsMigration, serviceRoleMigration, guestMigration, guestFeaturesMigration, chatIdentityMigration, realtimeFailSafeMigration, retention, html, css, messengerCss, worker] = await Promise.all([
+const [widget, adminChat, status, community, edge, migration, directReactionsMigration, serviceRoleMigration, guestMigration, guestFeaturesMigration, chatIdentityMigration, realtimeFailSafeMigration, retention, html, css, messengerCss] = await Promise.all([
   readFile(new URL("../race-chat-widget.js", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-admin.js", import.meta.url), "utf8"),
   readFile(new URL("../participant-status.js", import.meta.url), "utf8"),
@@ -17,14 +17,13 @@ const [widget, adminChat, status, community, edge, migration, directReactionsMig
   readFile(new URL("../supabase/functions/cleanup-retention/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-community.css", import.meta.url), "utf8"),
-  readFile(new URL("../race-chat-messenger.css", import.meta.url), "utf8"),
-  readFile(new URL("../race-chat-sw.js", import.meta.url), "utf8")
+  readFile(new URL("../race-chat-messenger.css", import.meta.url), "utf8")
 ]);
 
-for (const action of ["search", "presence", "dm_start", "dm_list", "dm_messages", "dm_send", "dm_react", "voice_upload", "push_subscribe", "push_unsubscribe"]) {
+for (const action of ["search", "presence", "dm_start", "dm_list", "dm_messages", "dm_send", "dm_react", "voice_upload"]) {
   assert.ok(edge.includes(`action === "${action}"`), `Missing Edge Function action: ${action}`);
 }
-for (const table of ["race_chat_conversations", "race_chat_direct_messages", "race_chat_direct_reads", "race_chat_presence", "race_chat_push_subscriptions"]) {
+for (const table of ["race_chat_conversations", "race_chat_direct_messages", "race_chat_direct_reads", "race_chat_presence"]) {
   assert.ok(migration.includes(`public.${table}`), `Missing migration table: ${table}`);
 }
 assert.ok(edge.includes("createSignedUrls"), "Voice notes must use expiring signed URLs");
@@ -51,7 +50,7 @@ assert.ok(community.includes('action: "dm_react"'), "The private-message reactio
 assert.ok(community.includes("requestSequence !== dmMessageRequestSequence"), "Stale private-message refreshes must not overwrite newer thread state");
 assert.ok(community.includes("race-chat-dm-reaction-picker"), "Private messages must expose a reaction picker");
 assert.ok(messengerCss.includes(".race-chat-dm-reaction-picker"), "Private-message reactions must have dedicated responsive styles");
-assert.ok(edge.includes("sendPushToParticipants"), "Push delivery helper must be present");
+assert.ok(!edge.includes("sendPushToParticipants") && !edge.includes("race_chat_push_subscriptions") && !edge.includes("VAPID_"), "Push delivery code must be removed from the Edge Function");
 assert.ok(widget.includes("race-chat-session-ready"), "Widget must expose session lifecycle event");
 assert.ok(community.includes("MediaRecorder"), "Voice recording UI must use MediaRecorder");
 assert.ok(widget.includes("race-messenger-voice-button"), "The shared room must expose a voice recording control");
@@ -76,9 +75,10 @@ assert.ok(edge.includes('attachment_type === "voice"') && edge.includes('createS
 assert.ok(edge.includes('voicePathPrefix = "guest/" + guest.id + "/"'), "Guest voice uploads must be isolated to their guest session");
 assert.ok(edge.includes('public_name_consent'), "Runner names must respect public-name consent");
 assert.ok(retention.includes("sharedVoicePaths") && retention.includes('from("race-chat-voice").remove(sharedVoicePaths)'), "Shared voice files must be removed by chat retention");
-assert.ok(community.includes("PushManager"), "Push subscription UI must be present");
+assert.ok(!community.includes("PushManager") && !community.includes("Notification.requestPermission") && !community.includes("race-chat-sw.js"), "The Messenger must not register a push service worker or request notification permissions");
 assert.ok(community.includes('" učesnik online"') && community.includes('" učesnika online"'), "The shared chat must clearly show the live online participant count");
 assert.ok(widget.includes("unreadBadge.textContent"), "Unread message counts must remain visible on the chat launcher");
+assert.ok(widget.includes("is-new-message") && widget.includes('playUiSound("activity")'), "New incoming messages must have an in-chat visual marker and sound cue");
 assert.ok(community.includes("race-chat-session-ended"), "Community UI must clean up on logout");
 assert.ok(html.includes("race-chat-community.js"), "Community module must load on web and mobile");
 assert.ok(html.includes("race-chat-messenger.css"), "Messenger workspace CSS must be linked");
@@ -90,7 +90,7 @@ assert.ok(messengerCss.includes(".race-chat-dm-panel.has-open-conversation"), "M
 assert.ok(edge.includes("profile.public_name_consent === true") && edge.includes("safeName || bibLabel"), "Runner full names must only be exposed with public-name consent; otherwise use the privacy-safe participant label.");
 assert.ok(edge.includes("eq(\"bib_number\", Number(targetCode))"), "Private chat creation must accept numeric BIB numbers too");
 assert.ok(css.includes("@media(max-width:640px)"), "Legacy responsive chat styles must remain available");
-assert.ok(worker.includes('addEventListener("push"'), "Service worker must handle push events");
+
 assert.ok(widget.includes('action:"delete"') && widget.includes("race-messenger-delete-message"), "Users must be able to delete their own shared-room messages");
 assert.ok(edge.includes('if (action === "delete")') && edge.includes("ownsMessage"), "The Edge Function must verify message ownership before deletion");
 assert.ok(widget.includes("race-messenger-settings-panel") && widget.includes("darkMode") && widget.includes("bgColors"), "The shared chat must provide appearance settings with dark mode and custom gradients");
