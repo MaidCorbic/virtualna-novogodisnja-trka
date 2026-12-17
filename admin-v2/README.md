@@ -37,7 +37,7 @@ Otvori `admin-v2/index.html` kroz lokalni HTTP server. ES modules ne rade pouzda
 
 ## Preostali koraci do produkcije
 1. Sačekati i proći GitHub Actions browser smoke testove za postojeći sajt i Admin v2.
-2. Primijeniti novu migraciju na staging, pa provjeriti analitiku i javne dnevne izazove prema stvarnim event datumima.
+2. Primijeniti migraciju `20261217145153_admin_analytics_event_dates.sql` na staging, pa provjeriti agregate, date-range RPC i javne dnevne izazove prema stvarnim event datumima.
 3. Testirati prijavu, MFA enrollment/challenge, svaku rolu, sve mutacije, privatne priloge i e-mail worker na stagingu.
 4. Pregledati desktop i telefone sa stvarnim Supabase podacima i administratorima.
 5. Nakon odobrenja spojiti PR, objaviti novu admin rutu i provjeriti produkciju.
@@ -50,10 +50,10 @@ Svaka mutacija mora biti autorizovana server-side kroz postojeće RLS/RPC/Edge F
 - Svijetli i tamni režim, pamćenje izbora na uređaju i početni izbor prema sistemskoj temi.
 - Grupisana bočna navigacija, zasebno skrolovanje, zatvaranje mobilnog menija preko Escape/backdrop kontrole i ARIA stanje.
 - Ujednačene kartice, fokus-stanja, filteri, dijalozi i tamna tema za tabele/formulare.
-- Filter trenda aktivnosti početni period čita iz centralnih postavki događaja; uklonjen je fiksni završetak 3. januara.
+- Filter trenda aktivnosti početni period čita preko ograničenog RPC-a za `activities.read` / `analytics.read`; super-admin-only RPC za sve postavke ostaje nepromijenjen.
 - Stari admin ostaje dostupan. `admin-v2/` je paralelna verzija za pregled; glavni `/admin` se ne preusmjerava u ovoj fazi.
 
 ## Ograničenja prije produkcijskog prebacivanja
-- Produkcijski agregati `admin_dashboard_summary()`, `admin_club_stats()` i `admin_advanced_analytics()` još koriste fiksni raspon 15.12.2026–03.01.2027, dok centralne postavke događaja završavaju 15.01.2027. Migracija za dinamičke datume nije primijenjena; prije cutovera treba generisati novu migraciju putem Supabase CLI-ja, provjeriti je na zasebnom staging projektu i testirati agregate i dnevne izazove sa stvarnim podacima.
+- Nova migracija `supabase/migrations/20261217145153_admin_analytics_event_dates.sql` pripremljena je u ovom PR-u, ali nije izvršena. Ona poravnava tri agregata sa centralnim `event_start_date`, `event_end_date` i `min_distance_km`, postavlja dinamički podrazumijevani period za `admin_activity_trends()`, dodaje ograničeni date-range RPC za administratore sa `activities.read` ili `analytics.read` i usklađuje javni filter dnevnih izazova preko postojećeg javnog stats RPC-a. Nema direktnog SELECT pristupa anon korisnika tabeli `event_control_settings`.
 - Browser smoke testovi koriste mockirani Supabase Auth/RPC. Ne potvrđuju stvarni MFA račun, RLS/dozvole, privatne Storage priloge ni isporuku e-mailova.
 - Ne prebacivati `admin.html`/`/admin` i ne primjenjivati SQL migraciju direktno na jedini produkcijski Supabase projekat dok se ne završi staging i ručni end-to-end test sa stvarnim administratorskim rolama.
