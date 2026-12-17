@@ -201,4 +201,9 @@ const chatProfileMigration = await readFile(new URL("../supabase/migrations/2026
 assert.ok(chatProfileMigration.includes("add column if not exists attachment_name text"), "Chat messages must persist original attachment filenames");
 assert.ok(chatProfileMigration.includes("add column if not exists avatar_url text"), "Guest chat sessions must persist profile avatar URLs");
 
+
+assert.ok(messengerCss.includes("Race Messenger visual refresh") && messengerCss.includes("VIRTUALNA NOVOGODIŠNJA TRKA") , "The additive Race Messenger visual refresh must be present");
+assert.ok(messengerCss.includes("@media(max-width:380px)") && messengerCss.includes("env(safe-area-inset-bottom)"), "The refreshed Messenger must retain compact-screen and safe-area mobile behavior");
+assert.ok(messengerCss.includes('.race-messenger-panel[data-theme="dark"]'), "The refreshed Messenger must preserve a readable dark theme");
+
 console.log("Race chat community feature contract checks passed.");
