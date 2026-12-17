@@ -20,7 +20,7 @@ const [widget, adminChat, status, community, edge, migration, directReactionsMig
   readFile(new URL("../race-chat-messenger.css", import.meta.url), "utf8")
 ]);
 
-for (const action of ["search", "presence", "dm_start", "dm_list", "dm_messages", "dm_send", "dm_react", "voice_upload"]) {
+for (const action of ["search", "message_context", "presence", "dm_start", "dm_list", "dm_messages", "dm_send", "dm_react", "voice_upload"]) {
   assert.ok(edge.includes(`action === "${action}"`), `Missing Edge Function action: ${action}`);
 }
 for (const table of ["race_chat_conversations", "race_chat_direct_messages", "race_chat_direct_reads", "race_chat_presence"]) {
@@ -223,4 +223,8 @@ assert.ok(widget.includes("race-messenger-unread-divider") && widget.includes("f
 assert.ok(widget.includes("race-messenger-sender-card") && widget.includes("race-messenger-profile-trigger"), "Shared chat messages must expose a lightweight sender profile card");
 assert.ok(widget.includes("pinned.dataset.messageId") && widget.includes("jumpToPinned"), "The existing organizer pinned-message banner must jump to its source message");
 assert.ok(community.includes("race-chat-search-date") && community.includes("renderFilteredSearchResults") && community.includes("race-chat-search-sender"), "Existing message search must support local date and sender filters");
-assert.ok(css.includes(".race-messenger-unread-divider") && css.includes(".race-chat-search-filters"), "New chat enhancements must have responsive styling");
+assert.ok(messengerCss.includes(".race-messenger-unread-divider") && messengerCss.includes(".race-chat-search-filters"), "New chat enhancements must have responsive styling");
+assert.ok(edge.includes("unreadByConversation") && community.includes("race-chat-dm-unread"), "Private conversation list must show unread counts");
+assert.ok(community.includes("dmDraftKey") && community.includes("saveDmDraft"), "Private conversation drafts must persist per conversation");
+assert.ok(widget.includes("reply_count") && widget.includes("race-chat-open-context"), "Shared replies must support counts and navigation to older context");
+assert.ok(community.includes("race-chat-gallery") && community.includes("Galerija priloga"), "Shared chat must provide an attachment gallery");
