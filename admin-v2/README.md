@@ -35,9 +35,16 @@ Ovo je staging/foundation build. Strava integracija je isključena za predaju ak
 ## Lokalni pregled
 Otvori `admin-v2/index.html` kroz lokalni HTTP server. ES modules ne rade pouzdano na `file://`.
 
+## Besplatna provjera migracija
+- GitHub Actions workflow `.github/workflows/supabase-migration-validation.yml` podiže privremeni lokalni Supabase stack u runneru, bez kreiranja Supabase cloud projekta ili development branch-a.
+- Workflow eksplicitno koristi `supabase/setup-cli@v3` sa `version: v2.stable`, jer CLI v3 mijenja format konfiguracije i ponašanje komandi.
+- `supabase db reset --local --no-seed` replay-a sve migracije od početka; SQL contract test dodatno provjerava dinamičke datume, javna polja, RLS i EXECUTE privilegije.
+- Stack se zaustavlja na kraju joba. Nema veze prema produkcijskoj bazi i ne koriste se produkcijski podaci.
+- Lokalno pokretanje zahtijeva Docker-kompatibilan runtime i Supabase CLI; CI koristi GitHub-hosted runner.
+
 ## Preostali koraci do produkcije
 1. Sačekati i proći GitHub Actions browser smoke testove za postojeći sajt i Admin v2.
-2. Primijeniti migraciju `20261217145153_admin_analytics_event_dates.sql` na staging, pa provjeriti agregate, date-range RPC i javne dnevne izazove prema stvarnim event datumima.
+2. Sačekati rezultat workflowa `Supabase migration validation`, koji na privremenoj lokalnoj bazi replay-a sve migracije i izvršava SQL contract test. Nakon toga staging test sa stvarnim Auth/RLS rolama ostaje opcionalan dodatni korak, a ne uslov za prvu tehničku provjeru.
 3. Testirati prijavu, MFA enrollment/challenge, svaku rolu, sve mutacije, privatne priloge i e-mail worker na stagingu.
 4. Pregledati desktop i telefone sa stvarnim Supabase podacima i administratorima.
 5. Nakon odobrenja spojiti PR, objaviti novu admin rutu i provjeriti produkciju.
