@@ -213,3 +213,8 @@ assert.ok(widget.includes("race-messenger-new-messages") && widget.includes("pen
 assert.ok(widget.includes("race-messenger-day-separator") && widget.includes("is-grouped"), "Shared chat must separate calendar days and visually group consecutive messages from the same sender");
 assert.ok(widget.includes("race-messenger-loading") && widget.includes("race-messenger-load-error") && widget.includes("race-messenger-status-retry"), "Shared chat must expose loading, error, and retry states");
 assert.ok(messengerCss.includes(".race-messenger-new-messages") && messengerCss.includes(".race-messenger-day-separator"), "New-message and date-separator controls must have responsive Messenger styling");
+
+
+assert.ok(community.includes("race-chat-dm-loading") && community.includes("race-chat-dm-load-error") && community.includes("race-chat-dm-retry"), "Private conversations must show loading, recoverable error, and retry states");
+assert.ok(community.includes('message.is_mine === previousMessage.is_mine') && community.includes('is-grouped'), "Private messages from the same side must be visually grouped when sent close together");
+assert.ok(messengerCss.includes(".race-chat-dm-retry") && messengerCss.includes(".race-chat-dm-message.is-grouped"), "Private conversation enhancements must be styled for desktop and mobile");
