@@ -586,16 +586,28 @@ function mount({ invoke, sessionToken }) {
           const edit = el("button", "race-chat-dm-message-action", "Uredi");
           edit.type = "button";
           edit.title = "Uredi poruku u roku od 15 minuta";
-          edit.addEventListener("click", async () => {
-            const nextText = window.prompt("Uredi privatnu poruku:", message.body || "");
-            if (nextText === null) return;
-            edit.disabled = true;
-            try {
-              await invoke({ action: "dm_edit", session_token: sessionToken, conversation_id: currentConversation, message_id: message.id, message: nextText });
-              await loadDmMessages(false);
-              setStatus("Privatna poruka je uređena.");
-            } catch (error) { setStatus(error.message || "Poruku nije moguće urediti.", true); }
-            finally { edit.disabled = false; }
+          edit.addEventListener("click", () => {
+            if (bubble.querySelector(".race-chat-dm-inline-editor")) return;
+            const editor = el("form", "race-chat-dm-inline-editor");
+            const textarea = el("textarea", "race-chat-dm-inline-editor-input");
+            textarea.rows = 2; textarea.maxLength = 600; textarea.value = message.body || "";
+            textarea.setAttribute("aria-label", "Uredi privatnu poruku");
+            const save = el("button", "", "Sačuvaj"); save.type = "submit";
+            const cancel = el("button", "", "Odustani"); cancel.type = "button";
+            cancel.addEventListener("click", () => { editor.remove(); edit.focus(); });
+            editor.append(textarea, save, cancel);
+            editor.addEventListener("submit", async event => {
+              event.preventDefault();
+              const nextText = textarea.value.trim();
+              if (!nextText) { textarea.focus(); return; }
+              save.disabled = true;
+              try {
+                await invoke({ action: "dm_edit", session_token: sessionToken, conversation_id: currentConversation, message_id: message.id, message: nextText });
+                await loadDmMessages(false);
+                setStatus("Privatna poruka je uređena.");
+              } catch (error) { setStatus(error.message || "Poruku nije moguće urediti.", true); save.disabled = false; }
+            });
+            bubble.append(editor); textarea.focus();
           });
           meta.append(edit);
         }
