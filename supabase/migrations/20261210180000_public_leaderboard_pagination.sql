@@ -1,7 +1,9 @@
 -- Server-side pagination for the public participant leaderboard.
 -- Keep ranking order and privacy filters identical; add a stable secondary sort
 -- before applying LIMIT/OFFSET so page boundaries cannot shift between calls.
+-- Both signatures can exist after the preceding bib-number migration.
 drop function if exists public.get_public_rankings(text);
+drop function if exists public.get_public_rankings(text, integer, integer);
 create function public.get_public_rankings(
   p_sort_by text default 'km',
   p_limit integer default 5,
