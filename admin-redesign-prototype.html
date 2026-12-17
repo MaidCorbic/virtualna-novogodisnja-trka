@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#102b45">
+  <title>Prototip admin panela | Virtualna novogodišnja trka</title>
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./admin.css">
+  <link rel="stylesheet" href="./admin-refresh.css">
+  <link rel="stylesheet" href="./admin-operations-redesign.css">
+  <style>
+    .prototype-banner{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--muted);font-size:10px}
+    .prototype-banner strong{color:var(--ink)}
+    .prototype-nav{display:grid;gap:13px;padding:5px 10px 14px}
+    .prototype-nav-group h2{margin:7px 10px 6px;color:#91a8bb;font-size:8px;letter-spacing:.16em}
+    .prototype-nav-group a{display:flex;align-items:center;gap:10px;min-height:39px;padding:8px 10px;border-radius:9px;color:#dce6ee;text-decoration:none;font-size:10px}
+    .prototype-nav-group a.active{background:rgba(217,183,126,.15);box-shadow:inset 3px 0 #d9b77e;color:#fff}
+    .prototype-nav-group a span:first-child{width:22px;color:#d9bd8d;text-align:center;font-size:14px}
+    .prototype-workspace{display:grid;grid-template-columns:252px minmax(0,1fr);gap:18px;align-items:start}
+    .prototype-sidebar{position:sticky;top:88px;max-height:calc(100vh - 106px);overflow:auto;padding:16px 0 8px;border:1px solid #203f5a;border-radius:16px;background:linear-gradient(155deg,#173b59,#102b45 55%,#0c2238);box-shadow:0 16px 36px rgba(8,25,42,.15)}
+    .prototype-sidebar h3{margin:0 15px 4px;color:#fff;font:700 13px Sora,Inter,sans-serif}
+    .prototype-sidebar small{display:block;margin:0 15px 12px;color:#d9bd8d;font-size:8px;font-weight:900;letter-spacing:.14em}
+    .prototype-search{display:block;margin:0 13px 12px;padding:10px 12px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:rgba(255,255,255,.09);color:#b9c8d5;font-size:10px}
+    .prototype-nav-group{margin-bottom:10px}
+    .prototype-content{display:grid;gap:15px;min-width:0}
+    .prototype-kpi-caption{color:var(--muted);font-size:9px}
+    .prototype-work-card{padding:15px;border:1px solid var(--line);border-radius:12px;background:var(--paper-soft)}
+    .prototype-work-card strong{display:block;font-size:12px}
+    .prototype-work-card p{margin:5px 0 9px;color:var(--muted);font-size:10px}
+    .prototype-work-card a{font-size:10px;font-weight:800;text-decoration:none}
+    .prototype-mini-pill{display:inline-flex;align-items:center;padding:4px 7px;border-radius:30px;background:var(--amber-bg);color:var(--amber);font-size:9px;font-weight:800}
+    .prototype-table{min-width:560px}
+    @media(max-width:900px){.prototype-workspace{grid-template-columns:1fr}.prototype-sidebar{position:relative;top:auto;max-height:none}.prototype-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.prototype-shell{width:min(100% - 28px,780px)}}
+    @media(max-width:680px){.prototype-shell{width:calc(100% - 20px)}.prototype-nav{grid-template-columns:1fr}.prototype-workspace{gap:12px}.prototype-content{gap:12px}}
+  </style>
+</head>
+<body>
+  <header class="admin-header">
+    <a class="admin-brand" href="./" aria-label="Povratak na javnu stranicu">
+      <img src="./assets/logo.svg" alt="">
+      <span><strong>TUZLA</strong><small>VIRTUALNA TRKA · ADMIN</small></span>
+    </a>
+    <div class="admin-header-actions">
+      <span class="button button-quiet" aria-hidden="true">Svijetla tema</span>
+      <a class="back-link" href="./">Javna stranica ↗</a>
+    </div>
+  </header>
+  <main class="admin-shell prototype-shell">
+    <div class="prototype-banner"><strong>VIZUELNI PROTOTIP</strong><span>Demonstracijski podaci — nisu povezani s bazom i ne predstavljaju stvarno stanje događaja.</span></div>
+    <section class="dashboard">
+      <div class="dashboard-heading">
+        <div>
+          <p class="eyebrow">KONTROLNI CENTAR · TUZLA 2026/2027</p>
+          <h1>Pregled <em>događaja.</em></h1>
+          <p class="intro">Operativni pregled organizacije Virtualne novogodišnje trke.</p>
+          <p class="admin-last-updated">Demonstracijski prikaz · podaci nisu uživo</p>
+        </div>
+        <div class="admin-heading-actions">
+          <button class="button button-quiet" type="button">Odjavi se</button>
+          <button class="button button-primary" type="button">Osvježi podatke</button>
+        </div>
+      </div>
+      <div class="prototype-workspace">
+        <aside class="prototype-sidebar">
+          <small>RADNI PROSTOR</small><h3>Moduli administracije</h3>
+          <div class="prototype-search">⌕ &nbsp; Pronađi modul…</div>
+          <nav class="prototype-nav">
+            <div class="prototype-nav-group"><h2>PREGLED</h2><a class="active"><span>▦</span>Operativni pregled</a><a><span>✓</span>Kontrolna lista</a></div>
+            <div class="prototype-nav-group"><h2>UČESNICI</h2><a><span>♙</span>Registracije</a><a><span>◇</span>Diplome i priznanja</a></div>
+            <div class="prototype-nav-group"><h2>AKTIVNOSTI</h2><a><span>⌁</span>Pregled aktivnosti</a><a><span>◉</span>Kontrola kvaliteta</a><a><span>!</span>Upozorenja i rizici</a></div>
+            <div class="prototype-nav-group"><h2>KOMUNIKACIJA</h2><a><span>✉</span>Poruke i podrška</a><a><span>▤</span>Javne objave</a><a><span>◌</span>Centar obavijesti</a></div>
+            <div class="prototype-nav-group"><h2>ANALITIKA I SISTEM</h2><a><span>▥</span>Analitika događaja</a><a><span>⚙</span>Napredne operacije</a></div>
+          </nav>
+        </aside>
+        <div class="prototype-content">
+          <div class="admin-metrics-heading"><div><p class="eyebrow">PREGLED DOGAĐAJA</p><h2>Ključni pokazatelji</h2></div><span class="prototype-kpi-caption">Stanje za demonstraciju</span></div>
+          <div class="stats-grid">
+            <article class="stat-card" id="stat-participants"><span>UKUPNO UČESNIKA</span><strong>56</strong><small>Svi evidentirani učesnici</small></article>
+            <article class="stat-card" id="stat-total-activities"><span>UKUPNO AKTIVNOSTI</span><strong>28</strong><small>Sve zaprimljene aktivnosti</small></article>
+            <article class="stat-card" id="stat-approved-activities"><span>ODOBRENE AKTIVNOSTI</span><strong>21</strong><small>Aktivnosti potvrđene pregledom</small></article>
+            <article class="stat-card" id="stat-kilometres"><span>ODOBRENI KILOMETRI</span><strong>149,65</strong><small>Zbir odobrenih aktivnosti</small></article>
+            <article class="stat-card" id="stat-pending-activities"><span>AKTIVNOSTI NA PREGLEDU</span><strong>3</strong><small>Dokazi koji čekaju odluku</small></article>
+            <article class="stat-card" id="stat-pending-participants"><span>ČEKA ODOBRENJE</span><strong>0</strong><small>Registracije na čekanju</small></article>
+            <article class="stat-card stat-card-highlight" id="stat-new-messages"><span>NOVE PORUKE</span><strong>0</strong><small>Poruke koje čekaju odgovor</small></article>
+            <article class="stat-card" id="stat-problem-reports"><span>PRIJAVE PROBLEMA</span><strong>0</strong><small>Prijave u evidenciji</small></article>
+            <article class="stat-card" id="stat-finished-participants"><span>IZAZOV ZAVRŠEN</span><strong>14</strong><small>Učesnici s najmanje 4 odobrena km</small></article>
+            <article class="stat-card" id="stat-clubs"><span>SPORTSKI KLUBOVI</span><strong>28</strong><small>Različiti klubovi</small></article>
+            <article class="stat-card" id="stat-club-members"><span>ČLANOVI KLUBOVA</span><strong>30</strong><small>Odobreni učesnici koji su naveli klub</small></article>
+          </div>
+          <section class="panel data-panel admin-work-queue">
+            <div class="section-heading"><div><p class="eyebrow">OPERATIVNI CENTAR</p><h2>Potrebna pažnja</h2></div><span class="section-meta">Sažetak za demonstraciju</span></div>
+            <div class="admin-work-grid">
+              <article class="prototype-work-card"><span class="prototype-mini-pill">Na pregledu</span><strong>Aktivnosti koje čekaju odluku</strong><p>Tri dokaza zahtijevaju pregled administratora.</p><a href="./admin.html#admin-activities">Otvori pregled aktivnosti →</a></article>
+              <article class="prototype-work-card"><span class="prototype-mini-pill">Kontrola</span><strong>Kontrola kvaliteta</strong><p>Pregledaj upozorenja prije donošenja odluke.</p><a href="./admin.html#admin-quality">Otvori kontrolu kvaliteta →</a></article>
+              <article class="prototype-work-card"><strong>Poruke i podrška</strong><p>Nema novih poruka koje čekaju odgovor.</p><a href="./admin.html#admin-messages">Otvori inbox →</a></article>
+              <article class="prototype-work-card"><strong>Registracije</strong><p>Provjeri status prijava i evidenciju učesnika.</p><a href="./admin.html#admin-participants">Otvori registracije →</a></article>
+            </div>
+          </section>
+          <section class="panel data-panel">
+            <div class="section-heading"><div><p class="eyebrow">POSLJEDNJE AKTIVNOSTI</p><h2>Operativna evidencija</h2></div><span class="section-meta">Ilustrativni zapisi</span></div>
+            <div class="table-wrap"><table class="admin-enhanced-table prototype-table"><thead><tr><th>Stavka</th><th>Status</th><th>Napomena</th><th>Radnja</th></tr></thead><tbody>
+              <tr><td><strong class="primary-cell">Dokaz aktivnosti</strong><span class="secondary-cell">Učesnik VNT27-0000XX</span></td><td><span class="status-pill status-pending">Na čekanju</span></td><td>Potrebna provjera dokaza</td><td>Pregled</td></tr>
+              <tr><td><strong class="primary-cell">Prijava učesnika</strong><span class="secondary-cell">Novi zapis</span></td><td><span class="status-pill status-approved">Odobreno</span></td><td>Podaci potvrđeni</td><td>Detalji</td></tr>
+            </tbody></table></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="admin-footer">Race Operations Center · Virtualna novogodišnja trka · Tuzla</footer>
+</body>
+</html>
