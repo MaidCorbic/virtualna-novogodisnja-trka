@@ -652,7 +652,9 @@ Deno.serve(async (req: Request) => {
         }
         let messages = await listMessages(session.participant.id, false);
         if (body?.mark_seen !== false) {
-          const unreadIds = messages.filter(item => !item.is_mine && !item.read_by_me).map(item => item.id);
+          const unreadIds = messages
+            .filter(item => !item.is_system && !item.is_mine && !item.read_by_me && /^[0-9a-f-]{36}$/i.test(String(item.id || "")))
+            .map(item => item.id);
           if (unreadIds.length) {
             const { error: readError } = await db.from("race_chat_message_reads").upsert(
               unreadIds.map(message_id => ({ message_id, participant_id: session.participant.id, read_at: new Date().toISOString() })),
@@ -662,7 +664,7 @@ Deno.serve(async (req: Request) => {
             messages = await listMessages(session.participant.id, false);
           }
         }
-        const unreadCount = messages.filter(item => !item.is_mine && !item.read_by_me).length;
+        const unreadCount = messages.filter(item => !item.is_system && !item.is_mine && !item.read_by_me).length;
         const cutoff = new Date(Date.now()-12000).toISOString();
         const [typingResult, guestTypingResult] = await Promise.all([
           db.from("race_chat_typing").select("participant_id").neq("participant_id",session.participant.id).gt("updated_at",cutoff),
