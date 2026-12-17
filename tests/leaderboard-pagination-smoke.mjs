@@ -71,6 +71,7 @@ try {
         return {
           wrapWidth: wrap.clientWidth,
           wrapScrollWidth: wrap.scrollWidth,
+          wrapOverflowX: getComputedStyle(wrap).overflowX,
           viewportWidth: document.documentElement.clientWidth,
           pageScrollWidth: document.documentElement.scrollWidth,
           tableDisplay: table ? getComputedStyle(table).display : "",
@@ -99,12 +100,13 @@ try {
       assert.equal(cardLayout.bodyDisplay, "table-row-group", "leaderboard-390: participant rows retain table semantics");
       assert.equal(cardLayout.rowDisplay, "table-row", "leaderboard-390: each participant remains a table row");
       assert.equal(cardLayout.cellCount, 6, "leaderboard-390: all six participant fields remain present");
-      assert.equal(cardLayout.wrapScrollWidth, cardLayout.wrapWidth, "leaderboard-390: no horizontal scrolling is required");
+      assert.ok(cardLayout.wrapScrollWidth > cardLayout.wrapWidth, "leaderboard-390: the table scrolls inside its own viewport");
+      assert.ok(["auto", "scroll"].includes(cardLayout.wrapOverflowX), "leaderboard-390: the internal table viewport is horizontally scrollable");
       assert.equal(await page.locator("#poredak tbody tr.leaderboard-participant-row").first().locator(".leaderboard-pace").textContent(), "5:25", "leaderboard-390: pace is formatted as minutes:seconds per kilometre");
       assert.equal(await page.locator("#poredak tbody tr.leaderboard-participant-row").first().locator(".leaderboard-bib-number").textContent(), "BR. 001", "leaderboard-390: participant start number remains visible");
       assert.ok(cardLayout.wrapRect.left >= -1 && cardLayout.wrapRect.right <= cardLayout.viewportWidth + 1, "leaderboard-390: the scroll viewport stays inside the phone screen");
       assert.ok(cardLayout.pageScrollWidth <= cardLayout.viewportWidth + 1, "leaderboard-390: horizontal table scrolling does not overflow the page");
-      assert.ok(cardLayout.cellRects.filter((rect, index) => ![2, 5].includes(index)).every(rect => rect.width > 0 && rect.height > 0), "leaderboard-390: position, participant, kilometres and pace have visible dimensions");
+      assert.ok(cardLayout.cellRects.filter((rect, index) => ![2, 5].includes(index)).every(rect => rect.width > 0 && rect.height > 0), "leaderboard-390: position, participant, kilometres and pace remain in the scrollable table");
       assert.equal(cardLayout.participantNameAndBib, "inline-flex", "leaderboard-390: participant name and download controls remain aligned");
       assert.equal(cardLayout.paceHasLabel, true, "leaderboard-390: visible pace cell retains its accessible column label");
       await mkdir("artifacts", { recursive: true });
