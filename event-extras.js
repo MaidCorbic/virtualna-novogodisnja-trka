@@ -95,7 +95,7 @@ const copy = {
     provisional: "Privremeni poredak",
     final: "Konačni poredak",
     footnote: "Ime i naziv kluba prikazuju se prema postojećoj saglasnosti za javni prikaz imena; bez saglasnosti koristi se oznaka učesnika, bez naziva kluba. Svi odobreni učesnici ulaze u poredak s 0 km i 0 aktivnosti.",
-    rank: "#", code: "Učesnik", country: "Odobrene aktivnosti", age: "Odobreni km", km: "Kilometri", sortBy: "Rangiraj prema", sortKm: "Kilometrima", sortActivities: "Broju aktivnosti", clubsTitle: "Najbrojniji klubovi · TOP 5", clubMembers: "učesnika", clubKm: "odobreni kilometri", clubsEmpty: "Klubovi će se prikazati nakon odobrenja prijava.", showMore: "Prikaži još", newParticipant: "NOVO", downloadBib: "Preuzmi startni broj", bibLoading: "Priprema startnog broja…", bibError: "Startni broj trenutno nije moguće pripremiti."
+    rank: "#", code: "Učesnik", country: "Odobrene aktivnosti", age: "Odobreni km", pace: "Pace (min/km)", paceHelp: "Prosječni tempo trčanja iz odobrenih aktivnosti s evidentiranim trajanjem.", paceNote: "Pace se računa samo iz odobrenih trkačkih aktivnosti koje imaju evidentirano trajanje. Aktivnosti bez vremena ne ulaze u izračun.", km: "Kilometri", sortBy: "Rangiraj prema", sortKm: "Kilometrima", sortActivities: "Broju aktivnosti", clubsTitle: "Najbrojniji klubovi · TOP 5", clubMembers: "učesnika", clubKm: "odobreni kilometri", clubsEmpty: "Klubovi će se prikazati nakon odobrenja prijava.", showMore: "Prikaži još", newParticipant: "NOVO", downloadBib: "Preuzmi startni broj", bibLoading: "Priprema startnog broja…", bibError: "Startni broj trenutno nije moguće pripremiti."
   },
   en: {
     totals: "Live totals from approved registrations and verified activities.",
@@ -107,7 +107,7 @@ const copy = {
     provisional: "Provisional ranking",
     final: "Final ranking",
     footnote: "Names and club names are shown according to the existing public-name consent; otherwise, a participant label is used without a club name. Every approved participant enters the ranking with 0 km and 0 activities.",
-    rank: "#", code: "Participant", country: "Approved activities", age: "Approved km", km: "Kilometres", sortBy: "Rank by", sortKm: "Kilometres", sortActivities: "Activities", clubsTitle: "Largest clubs · TOP 5", clubMembers: "participants", clubKm: "approved kilometres", clubsEmpty: "Clubs will appear after registrations are approved.", showMore: "Show", newParticipant: "NEW", downloadBib: "Download race bib", bibLoading: "Preparing race bib…", bibError: "The race bib could not be created."
+    rank: "#", code: "Participant", country: "Approved activities", age: "Approved km", pace: "Pace (min/km)", paceHelp: "Average running pace from approved activities with a recorded duration.", paceNote: "Pace uses only approved running activities with a recorded duration. Activities without a time are excluded.", km: "Kilometres", sortBy: "Rank by", sortKm: "Kilometres", sortActivities: "Activities", clubsTitle: "Largest clubs · TOP 5", clubMembers: "participants", clubKm: "approved kilometres", clubsEmpty: "Clubs will appear after registrations are approved.", showMore: "Show", newParticipant: "NEW", downloadBib: "Download race bib", bibLoading: "Preparing race bib…", bibError: "The race bib could not be created."
   },
   de: {
     totals: "Live-Summen aus bestätigten Anmeldungen und Aktivitäten.",
@@ -119,7 +119,7 @@ const copy = {
     provisional: "Vorläufige Rangliste",
     final: "Endgültige Rangliste",
     footnote: "Namen und Vereinsnamen werden gemäß der bestehenden Zustimmung zur öffentlichen Namensanzeige dargestellt; andernfalls wird eine Teilnehmenden-Kennung ohne Vereinsnamen verwendet. Alle bestätigten Teilnehmenden erscheinen mit 0 km und 0 Aktivitäten.",
-    rank: "#", code: "Teilnehmende", country: "Bestätigte Aktivitäten", age: "Bestätigte km", km: "Kilometer", sortBy: "Rangfolge nach", sortKm: "Kilometern", sortActivities: "Aktivitäten", clubsTitle: "Größte Vereine · TOP 5", clubMembers: "Teilnehmende", clubKm: "bestätigte Kilometer", clubsEmpty: "Vereine erscheinen nach der Bestätigung der Anmeldungen.", showMore: "Mehr anzeigen", newParticipant: "NEU", downloadBib: "Startnummer herunterladen", bibLoading: "Startnummer wird erstellt…", bibError: "Die Startnummer konnte nicht erstellt werden."
+    rank: "#", code: "Teilnehmende", country: "Bestätigte Aktivitäten", age: "Bestätigte km", pace: "Pace (min/km)", paceHelp: "Durchschnittliches Lauftempo aus bestätigten Aktivitäten mit erfasster Dauer.", paceNote: "Das Tempo wird nur aus bestätigten Laufaktivitäten mit erfasster Dauer berechnet. Aktivitäten ohne Zeitangabe werden ausgeschlossen.", km: "Kilometer", sortBy: "Rangfolge nach", sortKm: "Kilometern", sortActivities: "Aktivitäten", clubsTitle: "Größte Vereine · TOP 5", clubMembers: "Teilnehmende", clubKm: "bestätigte Kilometer", clubsEmpty: "Vereine erscheinen nach der Bestätigung der Anmeldungen.", showMore: "Mehr anzeigen", newParticipant: "NEU", downloadBib: "Startnummer herunterladen", bibLoading: "Startnummer wird erstellt…", bibError: "Die Startnummer konnte nicht erstellt werden."
   }
 };
 
@@ -448,6 +448,14 @@ function renderLeaderboardPodium() {
   });
 }
 
+function formatLeaderboardPace(rawSeconds) {
+  const total = Math.round(Number(rawSeconds));
+  if (!Number.isFinite(total) || total <= 0) return "—";
+  const minutes = Math.floor(total / 60);
+  const seconds = total % 60;
+  return minutes + ":" + String(seconds).padStart(2, "0");
+}
+
 function renderLeaderboard(rows) {
   renderLeaderboardPodium();
   if (!leaderboardBody) return;
@@ -462,7 +470,7 @@ function renderLeaderboard(rows) {
     if (!leaderboardBody.querySelector("tr.leaderboard-participant-row")) {
       const row = document.createElement("tr");
       const cell = document.createElement("td");
-      cell.colSpan = 5;
+      cell.colSpan = 6;
       cell.textContent = labels.empty;
       row.append(cell);
       leaderboardBody.append(row);
@@ -498,14 +506,21 @@ function renderLeaderboard(rows) {
       entry.display_name || "Učesnik",
       new Intl.NumberFormat(document.documentElement.lang || "bs").format(Number(entry.activity_count || 0)),
       new Intl.NumberFormat(document.documentElement.lang || "bs", { maximumFractionDigits: 2 }).format(Number(entry.total_km || 0)),
-      String(entry.club_name || "").trim()
+      String(entry.club_name || "").trim(),
+      Number(entry.average_pace_seconds_per_km) > 0
+        ? formatLeaderboardPace(entry.average_pace_seconds_per_km)
+        : "—"
     ];
     values.forEach((value, cellIndex) => {
       const cell = document.createElement("td");
       const header = document.querySelectorAll(".leaderboard-table thead th")[cellIndex];
       cell.dataset.label = header ? header.textContent.trim() : "";
       let participantNameWrap = null;
-      if (cellIndex === 4) {
+      if (cellIndex === 5) {
+        cell.className = "leaderboard-pace";
+        cell.title = labels.paceHelp;
+        cell.textContent = value;
+      } else if (cellIndex === 4) {
         cell.className = "leaderboard-club-cell";
         cell.textContent = value || "—";
         if (value) cell.classList.add("leaderboard-club-name");
@@ -516,6 +531,13 @@ function renderLeaderboard(rows) {
         participantName.className = "leaderboard-participant-name";
         participantName.textContent = value;
         participantNameWrap.append(participantName);
+        if (Number.isInteger(Number(entry.bib_number)) && Number(entry.bib_number) > 0) {
+          const bibLabel = document.createElement("span");
+          bibLabel.className = "leaderboard-bib-number";
+          bibLabel.textContent = "BR. " + String(Number(entry.bib_number)).padStart(3, "0");
+          bibLabel.setAttribute("aria-label", "Startni broj " + Number(entry.bib_number));
+          participantNameWrap.append(bibLabel);
+        }
         if (isFinisher) {
           const finishBadge = document.createElement("span");
           finishBadge.className = "leaderboard-finisher-badge";
@@ -589,7 +611,7 @@ function renderLeaderboardLanguage() {
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-pressed", String(active));
   });
-  [labels.rank, labels.code, labels.country, labels.age, document.documentElement.lang === "en" ? "Club" : document.documentElement.lang === "de" ? "Verein" : "Klub"].forEach((value, index) => {
+  [labels.rank, labels.code, labels.country, labels.age, document.documentElement.lang === "en" ? "Club" : document.documentElement.lang === "de" ? "Verein" : "Klub", labels.pace].forEach((value, index) => {
     if (headers[index]) headers[index].textContent = value;
   });
   if (leaderboardDescription) leaderboardDescription.textContent = labels.description;
