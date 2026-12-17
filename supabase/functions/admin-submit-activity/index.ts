@@ -17,7 +17,16 @@ Deno.serve(async req=>{
  try{
   const body=await req.json(),participantId=String(body?.participant_id||""),type=String(body?.activity_type||"");
   const distance=Number(body?.distance_km),date=String(body?.activity_date||""),note=String(body?.participant_note||"").trim();
+  const durationRaw=String(body?.duration||"").trim();
   const requestId=String(body?.submission_request_id||"");
+  let durationSeconds:number|null=null;
+  if(["running","walking"].includes(type)&&!durationRaw)return json(400,{error:"Za trčanje i hodanje potrebno je unijeti ukupno trajanje aktivnosti za izračun tempa."});
+  if(durationRaw){
+   const match=durationRaw.match(/^(?:(\d{1,3}):)?([0-5]?\d):([0-5]\d)$/);
+   if(!match)return json(400,{error:"Trajanje unesi u formatu MM:SS ili HH:MM:SS."});
+   durationSeconds=(Number(match[1]||0)*3600)+(Number(match[2])*60)+Number(match[3]);
+   if(durationSeconds<1||durationSeconds>864000)return json(400,{error:"Trajanje mora biti između 1 sekunde i 240 sati."});
+  }
   if(!/^[0-9a-f-]{36}$/i.test(participantId))return json(400,{error:"Odabran je neispravan trkač."});
   if(!types.includes(type))return json(400,{error:"Odabrana vrsta aktivnosti nije podržana."});
   if(!Number.isFinite(distance)||distance<.01||distance>1000)return json(400,{error:"Udaljenost mora biti između 0,01 i 1.000 km."});
@@ -64,7 +73,7 @@ Deno.serve(async req=>{
    return json(503,{error:"Unos trenutno nije moguće sigurno evidentirati."});
   }
   const {data:row,error:insertError}=await db.from("activity_submissions").insert({
-   submission_request_id:requestId,participant_id:p.id,activity_type:type,distance_km:distance,
+   submission_request_id:requestId,participant_id:p.id,activity_type:type,distance_km:distance,duration_seconds:durationSeconds,
    activity_date:date,participant_note:note||null,submission_method:"manual",review_status:"pending",
    reviewed_by:null,reviewed_at:null,review_note:"Ručni unos administratora — obavezna provjera organizatora."
   }).select("id,review_status").single();
