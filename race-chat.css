@@ -199,3 +199,14 @@ html[data-theme="dark"] .race-chat-home-locked p { color:#a8bdcb!important; }
 .race-chat-admin-message.is-system{margin:10px auto!important;max-width:620px!important;border:1px solid #d6e8e2!important;border-radius:14px!important;background:linear-gradient(135deg,#f3faf7,#edf5f4)!important;box-shadow:none!important}
 .race-chat-admin-message.is-system .race-chat-admin-message-head{justify-content:center!important;color:#568078!important}
 .race-chat-admin-message.is-system .race-chat-admin-message-text{text-align:center!important;color:#426b66!important;font-size:12px!important;font-weight:750!important}
+
+/* Moderation audit history and active temporary restrictions. */
+.race-chat-admin-mutes,.race-chat-admin-audit{display:grid!important;gap:8px!important;margin-top:14px!important;padding:12px!important;border:1px solid rgba(126,162,184,.24)!important;border-radius:13px!important;background:rgba(255,255,255,.035)!important}
+.race-chat-admin-mutes h3,.race-chat-admin-audit h3{margin:0!important;color:var(--ink,#24465b)!important;font-size:12px!important;font-weight:900!important}
+.race-chat-admin-mute,.race-chat-admin-audit-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:5px 10px!important;padding:9px!important;border:1px solid rgba(126,162,184,.18)!important;border-radius:9px!important;background:rgba(255,255,255,.04)!important}
+.race-chat-admin-mute strong,.race-chat-admin-audit-row strong{font-size:11px!important}
+.race-chat-admin-mute small,.race-chat-admin-audit-row small{grid-column:1/-1!important;color:var(--muted,#748899)!important;font-size:10px!important}
+.race-chat-admin-mute button{grid-column:2!important;grid-row:1!important;border:1px solid rgba(187,105,105,.35)!important;border-radius:8px!important;padding:6px 9px!important;background:rgba(150,48,48,.12)!important;color:inherit!important;font-size:10px!important;font-weight:800!important;cursor:pointer!important}
+.race-chat-admin-mute button:disabled{opacity:.5!important;cursor:wait!important}
+@media(max-width:760px){.race-chat-admin-mute,.race-chat-admin-audit-row{grid-template-columns:minmax(0,1fr)!important}.race-chat-admin-mute button{grid-column:1!important;grid-row:auto!important;justify-self:start!important}}
+html[data-theme="dark"] .race-chat-admin-mutes h3,html[data-theme="dark"] .race-chat-admin-audit h3{color:#e6f0f6!important}

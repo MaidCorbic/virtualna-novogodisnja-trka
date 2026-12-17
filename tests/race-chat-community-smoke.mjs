@@ -19,8 +19,9 @@ const [widget, adminChat, status, community, edge, migration, directReactionsMig
   readFile(new URL("../race-chat-community.css", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-messenger.css", import.meta.url), "utf8")
 ]);
+const enhancementMigration = await readFile(new URL("../supabase/migrations/20261217190000_race_chat_messenger_enhancements.sql", import.meta.url), "utf8");
 
-for (const action of ["search", "presence", "dm_start", "dm_list", "dm_messages", "dm_send", "dm_react", "voice_upload"]) {
+for (const action of ["search", "message_context", "presence", "dm_start", "dm_list", "dm_messages", "dm_send", "dm_react", "voice_upload"]) {
   assert.ok(edge.includes(`action === "${action}"`), `Missing Edge Function action: ${action}`);
 }
 for (const table of ["race_chat_conversations", "race_chat_direct_messages", "race_chat_direct_reads", "race_chat_presence"]) {
@@ -201,4 +202,45 @@ const chatProfileMigration = await readFile(new URL("../supabase/migrations/2026
 assert.ok(chatProfileMigration.includes("add column if not exists attachment_name text"), "Chat messages must persist original attachment filenames");
 assert.ok(chatProfileMigration.includes("add column if not exists avatar_url text"), "Guest chat sessions must persist profile avatar URLs");
 
+
+assert.ok(messengerCss.includes("Race Messenger visual refresh") && messengerCss.includes("VIRTUALNA NOVOGODIŠNJA TRKA") , "The additive Race Messenger visual refresh must be present");
+assert.ok(messengerCss.includes("@media(max-width:380px)") && messengerCss.includes("env(safe-area-inset-bottom)"), "The refreshed Messenger must retain compact-screen and safe-area mobile behavior");
+assert.ok(messengerCss.includes('.race-messenger-panel[data-theme="dark"]'), "The refreshed Messenger must preserve a readable dark theme");
+
 console.log("Race chat community feature contract checks passed.");
+
+
+assert.ok(widget.includes("race-messenger-new-messages") && widget.includes("pendingBelowCount"), "Shared chat must offer a jump-to-latest control when new messages arrive below the current scroll position");
+assert.ok(widget.includes("race-messenger-day-separator") && widget.includes("is-grouped"), "Shared chat must separate calendar days and visually group consecutive messages from the same sender");
+assert.ok(widget.includes("race-messenger-loading") && widget.includes("race-messenger-load-error") && widget.includes("race-messenger-status-retry"), "Shared chat must expose loading, error, and retry states");
+assert.ok(messengerCss.includes(".race-messenger-new-messages") && messengerCss.includes(".race-messenger-day-separator"), "New-message and date-separator controls must have responsive Messenger styling");
+
+
+assert.ok(community.includes("race-chat-dm-loading") && community.includes("race-chat-dm-load-error") && community.includes("race-chat-dm-retry"), "Private conversations must show loading, recoverable error, and retry states");
+assert.ok(community.includes('previousMessage.is_mine === message.is_mine') && community.includes('is-grouped'), "Private messages from the same side must be visually grouped when sent close together");
+assert.ok(messengerCss.includes(".race-chat-dm-retry") && messengerCss.includes(".race-chat-dm-message.is-grouped"), "Private conversation enhancements must be styled for desktop and mobile");
+
+assert.ok(widget.includes("race-messenger-unread-divider") && widget.includes("firstUnreadId"), "Shared chat must offer a jump to the first newly received message");
+assert.ok(widget.includes("race-messenger-sender-card") && widget.includes("race-messenger-profile-trigger"), "Shared chat messages must expose a lightweight sender profile card");
+assert.ok(widget.includes("pinned.dataset.messageId") && widget.includes("jumpToPinned"), "The existing organizer pinned-message banner must jump to its source message");
+assert.ok(community.includes("race-chat-search-date") && community.includes("renderFilteredSearchResults") && community.includes("race-chat-search-sender"), "Existing message search must support local date and sender filters");
+assert.ok(messengerCss.includes(".race-messenger-unread-divider") && messengerCss.includes(".race-chat-search-filters"), "New chat enhancements must have responsive styling");
+assert.ok(edge.includes("unreadByConversation") && community.includes("race-chat-dm-unread"), "Private conversation list must show unread counts");
+assert.ok(community.includes("dmDraftKey") && community.includes("saveDmDraft"), "Private conversation drafts must persist per conversation");
+assert.ok(widget.includes("reply_count") && widget.includes("race-chat-open-context"), "Shared replies must support counts and navigation to older context");
+assert.ok(community.includes("race-chat-gallery") && community.includes("Galerija priloga"), "Shared chat must provide an attachment gallery");
+
+
+assert.ok(edge.includes('action === "dm_preferences"'), "Private conversations must persist favorite, archive, and mute preferences");
+assert.ok(edge.includes('action === "dm_edit" || action === "dm_delete"'), "Private messages must support ownership-checked edit and delete");
+assert.ok(edge.includes('action === "edit"'), "Shared-chat messages must support ownership-checked editing");
+assert.ok(edge.includes("delivered_at") && edge.includes("read_at: readAtByMessage"), "Private messages must expose sent, delivered, and read states");
+assert.ok(edge.includes("race_chat_moderation_audit") && edge.includes("recordModerationAudit"), "Moderation actions must be written to an audit trail");
+assert.ok(enhancementMigration.includes("race_chat_conversation_preferences") && enhancementMigration.includes("race_chat_moderation_audit"), "New private-conversation preferences and moderation audit tables must be migrated");
+assert.ok(enhancementMigration.includes("delivered_at") && enhancementMigration.includes("edited_at"), "Delivery and edit timestamps must be included in the migration");
+assert.ok(community.includes("race-chat-dm-filter") && community.includes("race-chat-dm-preference"), "Private conversations must expose filter, favorite, archive, and mute controls");
+assert.ok(community.includes("dm_edit") && community.includes("dm_delete") && community.includes("race-chat-dm-receipt"), "Private messages must expose edit/delete controls and delivery receipts");
+assert.ok(widget.includes('action:"edit"') && widget.includes("race-messenger-edit-message"), "Shared messages must expose edit controls");
+assert.ok(adminChat.includes("renderAudit") && adminChat.includes("renderMutes") && adminChat.includes("minutes"), "Moderators must see an audit history and configurable temporary restrictions");
+assert.ok(messengerCss.includes(".race-messenger-edit-message") && css.includes(".race-chat-dm-preference"), "New chat actions must have responsive styling");
+assert.ok(community.includes("formatDay(message.read_at)") && community.includes("Poruka pročitana:"), "Private read receipts must expose the exact read date and time");

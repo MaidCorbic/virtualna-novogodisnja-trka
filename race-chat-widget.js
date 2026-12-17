@@ -151,7 +151,12 @@ function mount() {
   chat.hidden = true;
   const feed = make("div", "race-messenger-feed");
   feed.setAttribute("role", "log"); feed.setAttribute("aria-live", "polite"); feed.setAttribute("aria-relevant", "additions text");
+  const newMessagesButton = make("button", "race-messenger-new-messages", "↓ Nove poruke");
+  newMessagesButton.type = "button"; newMessagesButton.hidden = true;
+  newMessagesButton.setAttribute("aria-label", "Idi na najnovije poruke");
   const status = make("p", "race-messenger-status"); status.setAttribute("role", "status");
+  const statusRetry = make("button", "race-messenger-status-retry", "Pokušaj ponovo");
+  statusRetry.type = "button"; statusRetry.hidden = true;
   const profileBar = make("div", "race-messenger-profilebar");
   const profileButton = make("button", "race-messenger-profile", "Gostujući profil");
   profileButton.type = "button"; profileButton.title = "Promijeni ime prikazano u chatu";
@@ -191,7 +196,7 @@ function mount() {
   const logout = make("button", "race-messenger-logout", "Odjava"); logout.type = "button"; logout.setAttribute("aria-label", "Odjava iz chata");
   footer.append(logout);
   const typingIndicator = make("p","race-messenger-typing",""); typingIndicator.hidden=true;
-  chat.append(feed, status, typingIndicator, profileBar, announceLabel, replyBar, attachmentPreview, voicePreview, recordingStatus, compose, footer);
+  chat.append(feed, newMessagesButton, status, statusRetry, typingIndicator, profileBar, announceLabel, replyBar, attachmentPreview, voicePreview, recordingStatus, compose, footer);
   panel.append(top, settingsPanel, pinned, auth, chat, lightbox);
   shell.append(launcher, panel);
   document.body.append(shell);
@@ -214,6 +219,7 @@ function mount() {
   try { preferences = { ...preferences, ...JSON.parse(localStorage.getItem(prefKey) || "{}") }; } catch {}
   let previousMessageIds = new Set();
   let incomingMessageIds = new Set();
+  let pendingBelowCount = 0;
   let firstMessageLoad = true;
   let canClearChat = false;
   let currentProfileName = "Ime i prezime";
@@ -301,7 +307,29 @@ function mount() {
   soundToggle.addEventListener("click", () => { preferences.sound = !preferences.sound; savePreferences(); updatePreferenceButtons(); if (preferences.sound) playUiSound("send"); });
   muteToggle.addEventListener("click", () => { preferences.muted = !preferences.muted; savePreferences(); updatePreferenceButtons(); if (!preferences.muted) playUiSound("send"); });
 
-  const setStatus = (message, error = false) => { status.textContent = message; status.dataset.error = String(error); status.hidden = !message; };
+  const setStatus = (message, error = false) => {
+    status.textContent = message;
+    status.dataset.error = String(error);
+    status.hidden = !message;
+    statusRetry.hidden = !error;
+  };
+  statusRetry.addEventListener("click", () => { statusRetry.disabled = true; void load().finally(() => { statusRetry.disabled = false; }); });
+  const updateNewMessagesButton = () => {
+    const awayFromBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight > 80;
+    newMessagesButton.hidden = pendingBelowCount < 1 || !awayFromBottom;
+    newMessagesButton.textContent = "↓ " + (pendingBelowCount > 99 ? "99+" : pendingBelowCount) + " novih poruka";
+  };
+  feed.addEventListener("scroll", () => {
+    if (feed.scrollHeight - feed.scrollTop - feed.clientHeight < 80) {
+      pendingBelowCount = 0;
+      newMessagesButton.hidden = true;
+    } else updateNewMessagesButton();
+  });
+  newMessagesButton.addEventListener("click", () => {
+    pendingBelowCount = 0;
+    feed.scrollTop = feed.scrollHeight;
+    newMessagesButton.hidden = true;
+  });
   const setOpen = (open) => {
     if (open) getChatAudioContext();
     panel.hidden = !open;
@@ -333,19 +361,59 @@ function mount() {
     const signature = JSON.stringify(messages.map(item => [
       item.id, item.body, item.created_at, item.is_mine, item.pinned_at,
       item.read_count, item.read_by_me, item.attachment_url, item.attachment_type, item.attachment_name, item.avatar_url,
-      item.reply_to, item.reactions, item.is_system
+      item.reply_to, item.reply_count, item.reactions, item.is_system
     ]));
     if (signature === renderedMessageSignature) return;
     renderedMessageSignature = signature;
     const bottom = first || feed.scrollHeight - feed.scrollTop - feed.clientHeight < 80;
     const oldTop = feed.scrollTop;
+    if (bottom) pendingBelowCount = 0;
+    else if (incomingMessageIds.size) pendingBelowCount += incomingMessageIds.size;
     feed.replaceChildren();
     if (!messages.length) feed.append(make("p", "race-messenger-empty", "Još nema poruka. Započni razgovor s trkačima."));
+    const firstUnreadId = bottom ? "" : (messages.find(item => incomingMessageIds.has(item.id))?.id || "");
+    let unreadDividerAdded = false;
     const pinnedMessage = messages.find(m => m.pinned_at);
+    let previousDay = "";
+    let previousMessage = null;
     pinned.hidden = !pinnedMessage;
     pinned.querySelector(".race-messenger-pinned-body").textContent = pinnedMessage?.body || "";
+    pinned.dataset.messageId = pinnedMessage?.id || "";
+    pinned.setAttribute("role", "button");
+    pinned.setAttribute("tabindex", pinnedMessage ? "0" : "-1");
+    pinned.setAttribute("aria-label", "Idi na istaknutu poruku organizatora");
+    const jumpToPinned = () => {
+      if (!pinnedMessage) return;
+      const target = Array.from(feed.children).find(node => node.dataset.messageId === pinnedMessage.id);
+      target?.scrollIntoView({ behavior: "smooth", block: "center" });
+      target?.classList.add("is-pinned-target");
+    };
+    pinned.onclick = jumpToPinned;
+    pinned.onkeydown = event => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); jumpToPinned(); }
+    };
     for (const item of messages) {
+      if (!unreadDividerAdded && firstUnreadId && item.id === firstUnreadId) {
+        const unreadDivider = make("button", "race-messenger-unread-divider", "Nove poruke · idi na prvo nepročitano");
+        unreadDivider.type = "button";
+        unreadDivider.addEventListener("click", () => {
+          const target = Array.from(feed.children).find(node => node.dataset.messageId === firstUnreadId);
+          target?.scrollIntoView({ behavior: "smooth", block: "center" });
+          target?.classList.add("is-unread-target");
+        });
+        feed.append(unreadDivider);
+        unreadDividerAdded = true;
+      }
+      const date = new Date(item.created_at);
+      const dayKey = Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString("bs-BA");
+      if (dayKey && dayKey !== previousDay) {
+        const dayLabel = date.toLocaleDateString("bs-BA", { day: "numeric", month: "long", year: "numeric" });
+        feed.append(make("div", "race-messenger-day-separator", dayLabel));
+        previousDay = dayKey;
+        previousMessage = null;
+      }
       if (item.is_system) {
+        previousMessage = null;
         const systemRow = make("article", "race-messenger-system-event");
         const systemPill = make("div", "race-messenger-system-event-pill");
         systemPill.append(make("span", "race-messenger-system-event-icon", "✦"), make("span", "race-messenger-system-event-copy", item.body), make("time", "", fmt(item.created_at)));
@@ -355,7 +423,14 @@ function mount() {
       }
       const senderRole = item.sender_role === "guest" ? "guest" : item.sender_role === "organizer" ? "organizer" : "runner";
       const roleLabel = senderRole === "guest" ? "GOST" : senderRole === "organizer" ? "ORGANIZATOR" : "TRKAČ";
-      const row = make("article", "race-messenger-message is-" + senderRole + (item.is_mine ? " is-mine" : "") + (incomingMessageIds.has(item.id) ? " is-new-message" : ""));
+      const senderKey = String(item.sender_id || item.sender_label || senderRole);
+      const previousSenderKey = previousMessage ? String(previousMessage.sender_id || previousMessage.sender_label || (previousMessage.sender_role || "runner")) : "";
+      const previousTime = previousMessage ? new Date(previousMessage.created_at).getTime() : NaN;
+      const currentTime = date.getTime();
+      const isGrouped = Boolean(previousMessage && !previousMessage.is_system &&
+        previousSenderKey === senderKey && previousMessage.is_mine === item.is_mine &&
+        Number.isFinite(previousTime) && Number.isFinite(currentTime) && currentTime - previousTime >= 0 && currentTime - previousTime <= 5 * 60 * 1000);
+      const row = make("article", "race-messenger-message is-" + senderRole + (item.is_mine ? " is-mine" : "") + (isGrouped ? " is-grouped" : "") + (incomingMessageIds.has(item.id) ? " is-new-message" : ""));
       row.dataset.messageId = item.id;
       const bubble = make("div", "race-messenger-bubble");
       const meta = make("div", "race-messenger-meta");
@@ -371,13 +446,39 @@ function mount() {
       }
       meta.append(messageAvatar);
       meta.append(senderName, make("span", "race-messenger-role-tag is-" + senderRole, roleLabel), make("time", "", fmt(item.created_at)));
-      bubble.append(meta);
+      if (!item.is_mine && senderRole !== "organizer") {
+        const profileToggle = make("button", "race-messenger-profile-trigger", "Profil");
+        profileToggle.type = "button";
+        profileToggle.setAttribute("aria-expanded", "false");
+        profileToggle.setAttribute("aria-label", "Prikaži informacije o pošiljaocu " + (item.sender_label || "učesniku"));
+        const profileCard = make("div", "race-messenger-sender-card");
+        profileCard.hidden = true;
+        profileCard.append(make("strong", "", item.sender_label || "Trkač"));
+        profileCard.append(make("span", "", roleLabel + " · " + fmt(item.created_at)));
+        profileToggle.addEventListener("click", () => {
+          profileCard.hidden = !profileCard.hidden;
+          profileToggle.setAttribute("aria-expanded", String(!profileCard.hidden));
+        });
+        meta.append(profileToggle);
+        bubble.append(meta, profileCard);
+      } else {
+        bubble.append(meta);
+      }
       if (item.is_announcement) {
         const official = make("span","race-messenger-official-tag","SLUŽBENO · ORGANIZATOR");
         bubble.append(official);
       }
       if (item.reply_preview) {
-        const quoted = make("div","race-messenger-quoted",item.reply_preview.sender_label + ": " + item.reply_preview.body);
+        const quoted = make("button","race-messenger-quoted",item.reply_preview.sender_label + ": " + item.reply_preview.body);
+        quoted.type = "button";
+        quoted.setAttribute("aria-label", "Idi na originalnu poruku");
+        quoted.addEventListener("click", () => {
+          const target = Array.from(feed.children).find(node => node.dataset.messageId === item.reply_to);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+            target.classList.add("is-reply-target");
+          } else window.dispatchEvent(new CustomEvent("race-chat-open-context", { detail: { messageId: item.reply_to } }));
+        });
         bubble.append(quoted);
       }
       if (item.body && item.body !== "📷 Fotografija") bubble.append(make("p", "", item.body));
@@ -401,12 +502,44 @@ function mount() {
         const reactionRow=make("div","race-messenger-reactions");
         for (const reaction of item.reactions) {
           const chip=make("button","race-messenger-reaction"+(reaction.mine?" is-mine":""),reaction.emoji+" "+reaction.count);
-          chip.type="button"; chip.addEventListener("click",async()=>{try{await invoke({action:"react",session_token:sessionToken,message_id:item.id,reaction:reaction.emoji});await load();}catch(e){setStatus(e.message,true);}});
+          chip.type="button";
+          const reactedByLabel = Array.isArray(reaction.reacted_by) && reaction.reacted_by.length ? "Reagovali: " + reaction.reacted_by.join(", ") : "";
+          chip.title = reactedByLabel || "Pregled reakcija";
+          chip.setAttribute("aria-label", reaction.emoji + ", " + reaction.count + " reakcija" + (reactedByLabel ? ". " + reactedByLabel : ""));
+          chip.addEventListener("click",async()=>{try{await invoke({action:"react",session_token:sessionToken,message_id:item.id,reaction:reaction.emoji});await load();}catch(e){setStatus(e.message,true);}});
           reactionRow.append(chip);
         }
         bubble.append(reactionRow);
       }
       if (item.is_mine) {
+        if (item.body && !item.attachment_type) {
+          const editButton = make("button", "race-messenger-edit-message", "Uredi"); editButton.type = "button";
+          editButton.title = "Uredi poruku u roku od 15 minuta";
+          editButton.addEventListener("click", () => {
+            if (bubble.querySelector(".race-messenger-inline-editor")) return;
+            const editor = make("form", "race-messenger-inline-editor");
+            const textarea = make("textarea", "race-messenger-inline-editor-input");
+            textarea.maxLength = 600; textarea.rows = 2; textarea.value = item.body || "";
+            textarea.setAttribute("aria-label", "Uredi tekst poruke");
+            const save = make("button", "", "Sačuvaj"); save.type = "submit";
+            const cancel = make("button", "", "Odustani"); cancel.type = "button";
+            cancel.addEventListener("click", () => { editor.remove(); editButton.focus(); });
+            editor.append(textarea, save, cancel);
+            editor.addEventListener("submit", async event => {
+              event.preventDefault();
+              const nextText = textarea.value.trim();
+              if (!nextText) { textarea.focus(); return; }
+              save.disabled = true;
+              try {
+                await invoke({ action:"edit", session_token:sessionToken, message_id:item.id, message:nextText });
+                await load(); setStatus("Poruka je uređena.");
+              } catch(error) { setStatus(error.message || "Poruku nije moguće urediti.", true); save.disabled = false; }
+            });
+            bubble.append(editor); textarea.focus();
+          });
+          bubble.append(editButton);
+        }
+        if (item.edited_at) bubble.append(make("small", "race-messenger-edited-label", "Uređeno"));
         const deleteButton = make("button", "race-messenger-delete-message", "Obriši"); deleteButton.type = "button";
         deleteButton.addEventListener("click", async () => {
           if (!window.confirm("Obrisati ovu poruku za sve učesnike?")) return;
@@ -428,6 +561,11 @@ function mount() {
         const replyButton=make("button","","Odgovori"); replyButton.type="button";
         replyButton.addEventListener("click",()=>{currentReply={id:item.id,label:item.sender_label,body:item.body};replyText.textContent="Odgovor na "+item.sender_label+": "+(item.body||"Fotografija");replyBar.hidden=false;input.focus();});
         actions.append(replyButton);
+        if (Number(item.reply_count) > 0) {
+          const replyCount = make("span", "race-messenger-reply-count", item.reply_count + (item.reply_count === 1 ? " odgovor" : " odgovora"));
+          replyCount.setAttribute("aria-label", item.reply_count + " odgovora na ovu poruku");
+          actions.append(replyCount);
+        }
         const reactionPicker=make("div","race-messenger-reaction-picker"); reactionPicker.hidden = true;
         const react = async emoji => { try { await invoke({action:"react",session_token:sessionToken,message_id:item.id,reaction:emoji}); reactionPicker.hidden = true; reactionToggle.setAttribute("aria-expanded","false"); await load(); } catch(e) { setStatus(e.message,true); } };
         for(const emoji of ["❤️","👍","🔥","😂","👏","🎉","💪","😍","😮","🙏","💯","😢"]){const b=make("button","",emoji);b.type="button";b.setAttribute("aria-label","Reakcija "+emoji);b.addEventListener("click",()=>react(emoji));reactionPicker.append(b);}
@@ -450,15 +588,39 @@ function mount() {
         row.append(report);
       }
       feed.append(row);
+      previousMessage = item;
     }
     if (bottom) feed.scrollTop = feed.scrollHeight; else feed.scrollTop = oldTop;
+    updateNewMessagesButton();
     first = false;
   };
+  window.addEventListener("race-chat-open-context", async event => {
+    const messageId = String(event.detail?.messageId || "");
+    if (!active || !sessionToken || !/^[0-9a-f-]{36}$/i.test(messageId)) return;
+    try {
+      const result = await invoke({ action: "message_context", session_token: sessionToken, message_id: messageId });
+      if (!active || !Array.isArray(result.messages)) return;
+      incomingMessageIds = new Set();
+      render(result.messages);
+      const target = Array.from(feed.children).find(node => node.dataset.messageId === messageId);
+      target?.scrollIntoView({ behavior: "smooth", block: "center" });
+      target?.classList.add("is-search-target");
+      setStatus("");
+    } catch (error) {
+      setStatus(error.message || "Historiju oko poruke nije moguće učitati.", true);
+    }
+  });
   const load = () => {
     if (!active || !sessionToken) return Promise.resolve();
     if (loadPromise) return loadPromise;
     loadPromise = (async () => {
       try {
+        if (firstMessageLoad && !feed.childElementCount) {
+          const loading = make("div", "race-messenger-loading");
+          loading.setAttribute("role", "status");
+          loading.textContent = "Učitavamo razgovor…";
+          feed.append(loading);
+        }
         const result = await invoke({ action:"list", session_token:sessionToken, mark_seen:!panel.hidden });
         if (!active) return;
         const messages = Array.isArray(result.messages) ? result.messages : [];
@@ -467,6 +629,7 @@ function mount() {
         if (newlyArrived.length && !document.hidden) playUiSound("activity");
         previousMessageIds = new Set(messages.map(m => m.id));
         firstMessageLoad = false;
+        statusRetry.hidden = true;
         render(messages);
         const typingCount = Number(result.typing_count || 0);
         typingIndicator.hidden = typingCount < 1;
@@ -484,6 +647,9 @@ function mount() {
         setStatus("");
       } catch(e) {
         setStatus(e.message || "Veza je privremeno prekinuta.", true);
+        if (!feed.childElementCount || feed.querySelector(".race-messenger-loading")) {
+          feed.replaceChildren(make("p", "race-messenger-load-error", "Poruke trenutno nisu dostupne. Provjeri vezu i pokušaj ponovo."));
+        }
       } finally {
         loadPromise = null;
       }
