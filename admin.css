@@ -1683,3 +1683,9 @@ html[data-admin-theme="dark"] .race-chat-admin-mutes h3,html[data-admin-theme="d
 .campaign-schedule-preview{margin:11px 0 0;padding:9px 11px;border-radius:8px;background:color-mix(in srgb,#477b9b 8%,var(--paper));color:var(--ink-soft);font-size:10px;line-height:1.5}
 .campaign-submit{width:100%;min-height:46px;border-radius:11px;font-weight:800}
 @media(max-width:520px){.campaign-schedule-options,.campaign-datetime{grid-template-columns:1fr}.operations-campaign-heading{align-items:flex-start}}
+
+
+/* Accessibility: keep the dashboard introduction readable on small screens. */
+.dashboard-heading .intro {
+  color: var(--ink-soft);
+}
