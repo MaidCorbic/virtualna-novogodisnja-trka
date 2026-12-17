@@ -9,7 +9,7 @@ function sanitizeCampaignHtml(input: unknown) {
   html = html.replace(/<\s*(script|style|iframe|object|embed|svg|math)[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, "");
   html = html.replace(/<!--([\s\S]*?)-->/g, "");
   html = html.replace(/\s+(on[a-z]+|style)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "");
-  html = html.replace(/(href|src)\s*=\s*"([^"]*)"/gi, (_m, attr, value) => /^https:\/\//i.test(value) ? " " + attr.toLowerCase() + "="" + escapeHtml(value) + """ : "");
+  html = html.replace(/(href|src)\s*=\s*"([^"]*)"/gi, (_m, attr, value) => /^https:\/\//i.test(value) ? " " + attr.toLowerCase() + "=\"" + escapeHtml(value) + "\"" : "");
   html = html.replace(/<(?!\/?(?:p|br|strong|b|em|i|u|ul|ol|li|a|img|h2|h3|blockquote|div)\b)[^>]*>/gi, "");
   html = html.replace(/<a\b([^>]*)>/gi, (_m, attrs) => "<a" + attrs + " target=\"_blank\" rel=\"noopener noreferrer\">");
   html = html.replace(/<img\b([^>]*)>/gi, (_m, attrs) => "<img" + attrs + " style=\"max-width:100%;height:auto;border-radius:10px\">");
