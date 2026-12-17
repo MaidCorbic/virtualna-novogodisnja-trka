@@ -555,6 +555,7 @@ function mount({ invoke, sessionToken }) {
   });
 
   async function openConversation(id, label, avatarUrl = "") {
+    if (currentConversation && currentConversation !== id) saveDmDraft();
     currentConversation = id;
     dmHeading.textContent = label;
     dmAvatar.replaceChildren();
