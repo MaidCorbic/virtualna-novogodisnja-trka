@@ -371,7 +371,7 @@ function mount() {
     else if (incomingMessageIds.size) pendingBelowCount += incomingMessageIds.size;
     feed.replaceChildren();
     if (!messages.length) feed.append(make("p", "race-messenger-empty", "Još nema poruka. Započni razgovor s trkačima."));
-    const firstUnreadId = messages.find(item => incomingMessageIds.has(item.id))?.id || "";
+    const firstUnreadId = bottom ? "" : (messages.find(item => incomingMessageIds.has(item.id))?.id || "");
     let unreadDividerAdded = false;
     const pinnedMessage = messages.find(m => m.pinned_at);
     let previousDay = "";
