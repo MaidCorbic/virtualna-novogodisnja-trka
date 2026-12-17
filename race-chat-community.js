@@ -96,8 +96,50 @@ function mount({ invoke, sessionToken }) {
   searchInput.setAttribute("aria-label", "Pretraži zajednički chat");
   const searchButton = el("button", "race-chat-search-button", "Traži");
   searchButton.type = "submit";
-  searchForm.append(searchInput, searchButton);
+  const searchFilters = el("div", "race-chat-search-filters");
+  const searchFrom = el("input", "race-chat-search-date");
+  searchFrom.type = "date"; searchFrom.setAttribute("aria-label", "Pretraga od datuma");
+  const searchTo = el("input", "race-chat-search-date");
+  searchTo.type = "date"; searchTo.setAttribute("aria-label", "Pretraga do datuma");
+  const searchSender = el("select", "race-chat-search-sender");
+  searchSender.setAttribute("aria-label", "Filtriraj po pošiljaocu");
+  const allSenders = el("option", "", "Svi pošiljaoci"); allSenders.value = "";
+  searchSender.append(allSenders);
+  searchFilters.append(searchFrom, searchTo, searchSender);
+  searchForm.append(searchInput, searchButton, searchFilters);
   const searchResults = el("div", "race-chat-search-results");
+  let latestSearchResults = [];
+  function renderFilteredSearchResults() {
+    searchResults.replaceChildren();
+    const from = searchFrom.value ? new Date(searchFrom.value + "T00:00:00").getTime() : -Infinity;
+    const to = searchTo.value ? new Date(searchTo.value + "T23:59:59.999").getTime() : Infinity;
+    const filtered = latestSearchResults.filter(item => {
+      const timestamp = new Date(item.created_at).getTime();
+      return timestamp >= from && timestamp <= to && (!searchSender.value || item.sender_label === searchSender.value);
+    });
+    if (!filtered.length) {
+      searchResults.append(el("p", "race-chat-search-empty", latestSearchResults.length ? "Nema rezultata za odabrane filtere." : "Nema poruka koje odgovaraju pretrazi."));
+      return;
+    }
+    for (const item of filtered) {
+      const hit = el("button", "race-chat-search-hit");
+      hit.type = "button";
+      hit.append(el("strong", "", (item.sender_label || "Trkač") + " · " + formatTime(item.created_at)),
+        el("span", "", item.body || "Fotografija"));
+      hit.addEventListener("click", () => {
+        searchResults.hidden = true;
+        updateTabs("group");
+        const target = Array.from(feed.children).find(node => node.dataset.messageId === item.id);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          target.classList.add("is-search-target");
+          window.setTimeout(() => target.classList.remove("is-search-target"), 1600);
+        } else setStatus("Poruka je pronađena, ali nije u trenutno učitanom dijelu historije.", true);
+      });
+      searchResults.append(hit);
+    }
+  }
+  [searchFrom, searchTo, searchSender].forEach(control => control.addEventListener("change", renderFilteredSearchResults));
   searchResults.hidden = true;
   groupToolbar.append(online, searchForm);
 
@@ -504,30 +546,12 @@ function mount({ invoke, sessionToken }) {
     try {
       const result = await invoke({ action: "search", session_token: sessionToken, query });
       if (isAborted()) return;
-      searchResults.replaceChildren();
-      const results = Array.isArray(result.results) ? result.results : [];
-      if (!results.length) searchResults.append(el("p", "race-chat-search-empty", "Nema poruka koje odgovaraju pretrazi."));
-      for (const item of results) {
-        const hit = el("button", "race-chat-search-hit");
-        hit.type = "button";
-        hit.append(
-          el("strong", "", (item.sender_label || "Trkač") + " · " + formatTime(item.created_at)),
-          el("span", "", item.body || "Fotografija")
-        );
-        hit.addEventListener("click", () => {
-          searchResults.hidden = true;
-          updateTabs("group");
-          const target = Array.from(feed.children).find(node => node.dataset.messageId === item.id);
-          if (target) {
-            target.scrollIntoView({ behavior: "smooth", block: "center" });
-            target.classList.add("is-search-target");
-            window.setTimeout(() => target.classList.remove("is-search-target"), 1600);
-          } else {
-            setStatus("Poruka je pronađena, ali nije u trenutno učitanom dijelu historije.", true);
-          }
-        });
-        searchResults.append(hit);
-      }
+      latestSearchResults = Array.isArray(result.results) ? result.results : [];
+      const senderNames = [...new Set(latestSearchResults.map(item => item.sender_label).filter(Boolean))].sort((a,b) => a.localeCompare(b, "bs"));
+      searchSender.replaceChildren();
+      const allOption = el("option", "", "Svi pošiljaoci"); allOption.value = ""; searchSender.append(allOption);
+      senderNames.forEach(name => { const option = el("option", "", name); option.value = name; searchSender.append(option); });
+      renderFilteredSearchResults();
     } catch (error) {
       searchResults.replaceChildren(el("p", "race-chat-search-empty", error.message || "Pretraga nije uspjela."));
     } finally {
