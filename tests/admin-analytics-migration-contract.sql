@@ -7,6 +7,7 @@ declare
   v_policy text;
   v_public_stats jsonb;
   v_updated_by_nullable text;
+  v_result text;
 begin
   -- Activity email authentication rate limiting must persist in a server-only table.
   if to_regclass('public.activity_email_auth_rate_limits') is null then
@@ -140,6 +141,30 @@ begin
 
   if v_policy is null or position('get_public_event_stats' in v_policy) = 0 then
     raise exception 'Authenticated event challenge policy is not using public event date projection.';
+  end if;
+
+  -- The public ranking must mask participant identity and club unless explicit consent exists.
+  if to_regprocedure('public.get_public_rankings(text,integer,integer)') is null then
+    raise exception 'Missing public.get_public_rankings(text,integer,integer).';
+  end if;
+  if not has_function_privilege('anon', 'public.get_public_rankings(text,integer,integer)', 'EXECUTE')
+     or not has_function_privilege('authenticated', 'public.get_public_rankings(text,integer,integer)', 'EXECUTE') then
+    raise exception 'Public rankings must remain callable by anon and authenticated users.';
+  end if;
+
+  v_definition := lower(pg_get_functiondef('public.get_public_rankings(text,integer,integer)'::regprocedure));
+  if position('when p.public_name_consent then p.full_name' in v_definition) = 0
+     or position('else ''učesnik '' || right(p.participant_code, 4)' in v_definition) = 0 then
+    raise exception 'Public ranking names must be anonymized when public_name_consent is not true.';
+  end if;
+  if position('case when p.public_name_consent then nullif(trim(p.club_name), '''') else null end' in v_definition) = 0 then
+    raise exception 'Public club names must be hidden when public_name_consent is not true.';
+  end if;
+
+  v_result := lower(pg_get_function_result('public.get_public_rankings(text,integer,integer)'::regprocedure));
+  if position(' age ' in ' ' || v_result || ' ') > 0
+     or position(' country ' in ' ' || v_result || ' ') > 0 then
+    raise exception 'Public ranking output must not expose age or country fields.';
   end if;
 end;
 $$;
