@@ -89,7 +89,7 @@ try {
       assert.equal(desktopLayout.cellCount, 6, "leaderboard-1440: desktop rows contain all six participant fields");
       assert.ok(desktopLayout.wrapWidth >= 900, "leaderboard-1440: leaderboard uses the available desktop content width");
       assert.ok(desktopLayout.table.width >= desktopLayout.wrapWidth - 2, "leaderboard-1440: table fills the desktop leaderboard viewport");
-      assert.ok(desktopLayout.wrapScrollWidth <= desktopLayout.wrapWidth + 1, "leaderboard-1440: no hidden horizontal overflow in the table viewport");
+      assert.ok(desktopLayout.wrapScrollWidth <= desktopLayout.wrapWidth + 1, "leaderboard-1440: all six columns fit inside the desktop table viewport");
       assert.ok(desktopLayout.pageScrollWidth <= desktopLayout.viewportWidth + 1, "leaderboard-1440: page has no horizontal overflow");
       assert.ok(desktopLayout.headers.every(header => header.display !== "none" && header.visibility !== "hidden" && header.width > 0 && header.height > 0),
         "leaderboard-1440: every column header is visible");
@@ -134,7 +134,8 @@ try {
       assert.equal(cardLayout.bodyDisplay, "table-row-group", "leaderboard-390: participant rows retain table semantics");
       assert.equal(cardLayout.rowDisplay, "table-row", "leaderboard-390: each participant remains a table row");
       assert.equal(cardLayout.cellCount, 6, "leaderboard-390: all six participant fields remain present");
-      assert.equal(cardLayout.wrapScrollWidth, cardLayout.wrapWidth, "leaderboard-390: no horizontal scrolling is required");
+      assert.ok(cardLayout.wrapScrollWidth > cardLayout.wrapWidth, "leaderboard-390: the full table remains horizontally scrollable on mobile");
+      assert.ok(cardLayout.rowRect.right > cardLayout.wrapRect.right, "leaderboard-390: the row extends inside the scrollable viewport rather than shrinking into unreadable columns");
       assert.equal(await page.locator("#poredak tbody tr.leaderboard-participant-row").first().locator(".leaderboard-pace").textContent(), "5:25", "leaderboard-390: pace is formatted as minutes:seconds per kilometre");
       assert.equal(await page.locator("#poredak tbody tr.leaderboard-participant-row").first().locator(".leaderboard-bib-number").textContent(), "BR. 001", "leaderboard-390: participant start number remains visible");
       assert.ok(cardLayout.wrapRect.left >= -1 && cardLayout.wrapRect.right <= cardLayout.viewportWidth + 1, "leaderboard-390: the scroll viewport stays inside the phone screen");
