@@ -41,7 +41,7 @@ Deno.serve(async (req: Request) => {
   if (req.headers.get("Authorization") !== `Bearer ${cronSecret}`) return json({ error: "Unauthorized" }, 401);
   const headers = { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, "Content-Type": "application/json" };
   const base = supabaseUrl.replace(/\/$/, "") + "/rest/v1/email_outbox";
-  const queueRes = await fetch(base + "?status=eq.queued&select=id,event_key,template_key,recipient_email,recipient_name,payload,attempts&order=created_at.asc&limit=100", { headers });
+  const readyAt = new Date().toISOString();\n  const queueRes = await fetch(base + "?status=eq.queued&or=(scheduled_at.is.null,scheduled_at.lte."+encodeURIComponent(readyAt)+")&select=id,event_key,template_key,recipient_email,recipient_name,payload,attempts&order=created_at.asc&limit=100", { headers });
   if (!queueRes.ok) return json({ error: "Unable to read email queue.", detail: await queueRes.text() }, 502);
   const queue = await queueRes.json();
   const results = [];
