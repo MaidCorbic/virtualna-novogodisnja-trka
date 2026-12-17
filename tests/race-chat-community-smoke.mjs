@@ -216,5 +216,5 @@ assert.ok(messengerCss.includes(".race-messenger-new-messages") && messengerCss.
 
 
 assert.ok(community.includes("race-chat-dm-loading") && community.includes("race-chat-dm-load-error") && community.includes("race-chat-dm-retry"), "Private conversations must show loading, recoverable error, and retry states");
-assert.ok(community.includes('message.is_mine === previousMessage.is_mine') && community.includes('is-grouped'), "Private messages from the same side must be visually grouped when sent close together");
+assert.ok(community.includes('previousMessage.is_mine === message.is_mine') && community.includes('is-grouped'), "Private messages from the same side must be visually grouped when sent close together");
 assert.ok(messengerCss.includes(".race-chat-dm-retry") && messengerCss.includes(".race-chat-dm-message.is-grouped"), "Private conversation enhancements must be styled for desktop and mobile");
