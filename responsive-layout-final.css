@@ -1381,3 +1381,36 @@ html[data-palette="dark"] body a.extended-countdown-cta {
     flex: 0 0 56px !important;
   }
 }
+
+
+/* Restore the mobile header accessibility shortcut beside Instagram. */
+@media (max-width: 760px) {
+  html body header.site-header nav.mobile-header-social > button.mobile-header-a11y {
+    display:inline-flex!important;
+    flex:0 0 32px!important;
+    width:32px!important;
+    min-width:32px!important;
+    height:32px!important;
+    min-height:32px!important;
+    align-items:center!important;
+    justify-content:center!important;
+    padding:0!important;
+    border:1px solid rgba(196,157,83,.72)!important;
+    border-radius:50%!important;
+    background-color:#f3dfb6!important;
+    background-image:linear-gradient(145deg,#f7e8c7,#dfbd78)!important;
+    color:#102744!important;
+    box-sizing:border-box!important;
+    cursor:pointer!important;
+  }
+  html body header.site-header nav.mobile-header-social > button.mobile-header-a11y svg {
+    display:block!important;
+    width:18px!important;
+    height:18px!important;
+    fill:none!important;
+    stroke:currentColor!important;
+    stroke-width:1.8!important;
+    stroke-linecap:round!important;
+    stroke-linejoin:round!important;
+  }
+}
