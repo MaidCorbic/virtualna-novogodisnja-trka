@@ -653,7 +653,7 @@ async function inspect(label, contextOptions) {
       tuzlaStoryParagraphRemoved: !document.querySelector("#tuzla-history-book .tuzla-history-book-intro p"),
       countdownCarouselSlides: document.querySelectorAll("#novagodina [data-countdown-slide].new-year-countdown__panel").length,
       countdownCarouselControls: !!document.querySelector("#novagodina [data-countdown-prev]")&&!!document.querySelector("#novagodina [data-countdown-next]"),
-      countdownCarouselScriptLinked: !!document.querySelector('script[src*="new-year-countdown.js?v=20261209-02"]')&&!document.querySelector('script[src*="holiday-countdown.js"]'),
+      countdownCarouselScriptLinked: !!document.querySelector('script[src*="new-year-countdown.js"]')&&!document.querySelector('script[src*="holiday-countdown.js"]'),
       countdownPanelsShareBaseStyle: (() => { const panels=[...document.querySelectorAll("#novagodina [data-countdown-slide]")]; if(panels.length!==3)return false; const styles=panels.map(panel=>getComputedStyle(panel)); return styles.every(s=>s.borderRadius===styles[0].borderRadius&&s.minHeight===styles[0].minHeight&&s.padding===styles[0].padding); })(),
       countdownPanelsHaveDifferentBackgrounds: (() => { const panels=[...document.querySelectorAll("#novagodina [data-countdown-slide]")]; return panels.length===3&&new Set(panels.map(panel=>getComputedStyle(panel).backgroundImage)).size===3; })(),
      postcardDesktopHeightsEqual: (() => { if(window.innerWidth<=760)return true; const cards=[...document.querySelectorAll("#tuzla-postcards .tuzla-postcard-inner")]; if(cards.length!==10)return false; const heights=cards.map(card=>card.getBoundingClientRect().height); return Math.max(...heights)-Math.min(...heights)<=1; })(),

@@ -15046,3 +15046,33 @@ html body .new-year-countdown__unit {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
+
+
+/* Mobile extended countdown: remove decorative overflow and constrain its copy. */
+@media (max-width: 760px) {
+  html body .extended-countdown-shell::before,
+  html body .extended-countdown-shell::after {
+    content: none !important;
+    display: none !important;
+  }
+  html body .extended-countdown-shell > .countdown-intro,
+  html body .extended-countdown-shell > .registration-countdown {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-wrap: anywhere !important;
+  }
+  html body .extended-countdown-shell .countdown-intro h2,
+  html body .extended-countdown-shell .countdown-intro p,
+  html body .extended-countdown-shell .countdown-eyebrow,
+  html body .extended-countdown-shell .extended-countdown-remaining {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    box-sizing: border-box !important;
+  }
+}
