@@ -87,7 +87,7 @@ try {
           wrapRect: { left: wrapRect.left, right: wrapRect.right, width: wrapRect.width },
           participantNameAndBib: row?.querySelector(".leaderboard-name-and-bib")
             ? getComputedStyle(row.querySelector(".leaderboard-name-and-bib")).display : "",
-          clubHasLabel: Boolean(cells[4]?.dataset.label)
+          paceHasLabel: Boolean(cells[4]?.dataset.label)
         };
       });
       console.log("LEADERBOARD_MOBILE_LAYOUT", JSON.stringify(cardLayout));
@@ -100,8 +100,9 @@ try {
       assert.equal(await page.locator("#poredak tbody tr.leaderboard-participant-row").first().locator(".leaderboard-bib-number").textContent(), "BR. 001", "leaderboard-390: participant start number remains visible");
       assert.ok(cardLayout.wrapRect.left >= -1 && cardLayout.wrapRect.right <= cardLayout.viewportWidth + 1, "leaderboard-390: the scroll viewport stays inside the phone screen");
       assert.ok(cardLayout.pageScrollWidth <= cardLayout.viewportWidth + 1, "leaderboard-390: horizontal table scrolling does not overflow the page");
-      assert.ok(cardLayout.cellRects.filter((rect, index) => ![2, 4].includes(index)).every(rect => rect.width > 0 && rect.height > 0), "leaderboard-390: position, participant, kilometres and pace have visible dimensions");
+      assert.ok(cardLayout.cellRects.filter((rect, index) => ![2, 5].includes(index)).every(rect => rect.width > 0 && rect.height > 0), "leaderboard-390: position, participant, kilometres and pace have visible dimensions");
       assert.equal(cardLayout.participantNameAndBib, "inline-flex", "leaderboard-390: participant name and download controls remain aligned");
+      assert.equal(cardLayout.paceHasLabel, true, "leaderboard-390: visible pace cell retains its accessible column label");
       await mkdir("artifacts", { recursive: true });
       await page.locator("#poredak").screenshot({ path: "artifacts/public-leaderboard-mobile-390.png" });
     }
