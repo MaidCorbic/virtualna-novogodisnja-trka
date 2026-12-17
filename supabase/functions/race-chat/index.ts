@@ -198,7 +198,7 @@ Deno.serve(async (req: Request) => {
 
     async function listMessages(participantId: string | null, adminMode: boolean, guestSessionId: string | null = null, anchorId: string | null = null) {
       let query = db.from("race_chat_messages")
-        .select("id,room_key,sender_role,participant_id,guest_session_id,sender_label,body,reply_to,attachment_url,attachment_type,attachment_name,is_announcement,pinned_at,hidden_at,created_at,seen_at")
+        .select("id,room_key,sender_role,participant_id,guest_session_id,sender_label,body,reply_to,attachment_url,attachment_type,attachment_name,is_announcement,pinned_at,hidden_at,created_at,seen_at,edited_at")
         .eq("room_key", "main");
       if (!adminMode) query = query.is("hidden_at", null);
       if (anchorId) {
@@ -241,13 +241,14 @@ Deno.serve(async (req: Request) => {
         state.mine ||= participantId === read.participant_id;
       }
       for (const reaction of reactionResult.data || []) {
-        (reactionsByMessage[reaction.message_id] ||= []).push({ emoji: reaction.reaction, count: 1, mine: participantId ? participantId === reaction.participant_id : guestSessionId ? guestSessionId === reaction.guest_session_id : false });
+        (reactionsByMessage[reaction.message_id] ||= []).push({ emoji: reaction.reaction, count: 1, participant_id: reaction.participant_id || null, mine: participantId ? participantId === reaction.participant_id : guestSessionId ? guestSessionId === reaction.guest_session_id : false });
       }
       const replyById: Record<string, any> = {};
       for (const reply of replyResult.data || []) replyById[reply.id] = reply;
       const participantIds = [...new Set([
         ...rows.map((row: Record<string, any>) => row.participant_id),
-        ...(replyResult.data || []).map((reply: Record<string, any>) => reply.participant_id)
+        ...(replyResult.data || []).map((reply: Record<string, any>) => reply.participant_id),
+        ...(reactionResult.data || []).map((reaction: Record<string, any>) => reaction.participant_id)
       ].filter(Boolean))];
       const avatarById: Record<string, string> = {};
       const guestAvatarById: Record<string, string> = {};
@@ -285,9 +286,10 @@ Deno.serve(async (req: Request) => {
         attachment_name: row.attachment_name || null,
         is_announcement: row.is_announcement === true,
         is_system: false,
-        reactions: Object.values((reactionsByMessage[row.id] || []).reduce((acc: any, item: any) => { const key=item.emoji; if(!acc[key]) acc[key]={emoji:key,count:0,mine:false}; acc[key].count++; acc[key].mine ||= item.mine; return acc; }, {})),
+        reactions: Object.values((reactionsByMessage[row.id] || []).reduce((acc: any, item: any) => { const key=item.emoji; if(!acc[key]) acc[key]={emoji:key,count:0,mine:false,reacted_by:[]}; acc[key].count++; acc[key].mine ||= item.mine; const label = item.participant_id ? (labelById[item.participant_id] || "Trkač") : "Gost"; if(!acc[key].reacted_by.includes(label)) acc[key].reacted_by.push(label); return acc; }, {})),
         pinned_at: row.pinned_at,
         created_at: row.created_at,
+        edited_at: row.edited_at || null,
         seen_at: row.seen_at,
         read_count: readsByMessage[row.id]?.count || 0,
         read_by_me: readsByMessage[row.id]?.mine || false,
@@ -484,7 +486,7 @@ Deno.serve(async (req: Request) => {
       if (signed.error) throw signed.error;
       if (reactionResult.error) throw reactionResult.error;
       const urlMap = Object.fromEntries((signed.data || []).map(item => [item.path, item.signedUrl]));
-      const reactionsByMessage: Record<string, { emoji: string; count: number; mine: boolean }[]> = {};
+      const reactionsByMessage: Record<string, { emoji: string; count: number; mine: boolean; reacted_by?: string[] }[]> = {};
       for (const row of reactionResult.data || []) {
         const reactions = reactionsByMessage[row.message_id] ||= [];
         let aggregate = reactions.find(item => item.emoji === row.reaction);
@@ -1004,6 +1006,11 @@ Deno.serve(async (req: Request) => {
       if (!target) return json(404, { error: "Poruka više nije dostupna." });
       const ownsMessage = participantId ? target.participant_id === participantId : target.guest_session_id === guestSessionId;
       if (!ownsMessage) return json(403, { error: "Možeš obrisati samo vlastite poruke." });
+      const { data: targetAge, error: ageError } = await db.from("race_chat_messages").select("created_at").eq("id", messageId).maybeSingle();
+      if (ageError) throw ageError;
+      if (!targetAge || Date.now() - new Date(targetAge.created_at).getTime() > 15 * 60 * 1000) {
+        return json(403, { error: "Vlastitu poruku možeš obrisati samo 15 minuta nakon slanja." });
+      }
       const { error: deleteError } = await db.from("race_chat_messages").update({
         hidden_at: new Date().toISOString(), hidden_by: null,
         body: "Poruka je obrisana.", attachment_url: null, attachment_type: null, attachment_name: null
@@ -1023,6 +1030,29 @@ Deno.serve(async (req: Request) => {
         }
       }
       return json(200, { success: true, deleted: true });
+    }
+
+    if (action === "edit") {
+      const session = await getParticipantSession(body?.session_token);
+      if (session.error) return session.error;
+      const messageId = String(body?.message_id || "");
+      const messageText = cleanText(body?.message);
+      if (!/^[0-9a-f-]{36}$/i.test(messageId) || !messageText || messageText.length > 600) {
+        return json(400, { error: "Tekst poruke nije ispravan." });
+      }
+      const { data: target, error: targetError } = await db.from("race_chat_messages")
+        .select("id,participant_id,attachment_type,created_at,hidden_at").eq("id", messageId).eq("room_key", "main").maybeSingle();
+      if (targetError) throw targetError;
+      if (!target || target.hidden_at || target.participant_id !== session.participant.id) {
+        return json(404, { error: "Možeš uređivati samo svoje dostupne poruke." });
+      }
+      if (target.attachment_type || Date.now() - new Date(target.created_at).getTime() > 15 * 60 * 1000) {
+        return json(403, { error: "Tekstualnu poruku možeš urediti samo 15 minuta nakon slanja." });
+      }
+      const { error: editError } = await db.from("race_chat_messages")
+        .update({ body: messageText, edited_at: new Date().toISOString() }).eq("id", messageId).eq("participant_id", session.participant.id).is("hidden_at", null);
+      if (editError) throw editError;
+      return json(200, { success: true, edited: true });
     }
 
     if (action === "react") {
