@@ -16,7 +16,7 @@ function buildEmail(row: any) {
     activity_rejected: "Prijavljena aktivnost (" + escapeHtml(p.distance_km) + " km) nije odobrena. " + escapeHtml(p.review_note || "Kontaktiraj organizatora za pojašnjenje."),
     activity_request_proof: "Organizator traži dodatni dokaz ili pojašnjenje za tvoju prijavljenu aktivnost. " + escapeHtml(p.custom_message || ""),
     activity_organizer_note: escapeHtml(p.custom_message || "Organizator ti je poslao novu informaciju o prijavljenoj aktivnosti."),
-    organizer_campaign: escapeHtml(p.message || "Organizator ti je poslao novu obavijest.")
+    organizer_campaign: escapeHtml(p.message || "Organizator ti je poslao novu obavijest.").replace(/\\r?\\n/g, "<br>")
   };
   const subjects: Record<string,string> = {
     registration_received:"Prijava je zaprimljena", activity_received:"Aktivnost je zaprimljena",
@@ -41,7 +41,7 @@ Deno.serve(async (req: Request) => {
   if (req.headers.get("Authorization") !== `Bearer ${cronSecret}`) return json({ error: "Unauthorized" }, 401);
   const headers = { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, "Content-Type": "application/json" };
   const base = supabaseUrl.replace(/\/$/, "") + "/rest/v1/email_outbox";
-  const queueRes = await fetch(base + "?status=eq.queued&select=id,event_key,template_key,recipient_email,recipient_name,payload,attempts&order=created_at.asc&limit=20", { headers });
+  const queueRes = await fetch(base + "?status=eq.queued&select=id,event_key,template_key,recipient_email,recipient_name,payload,attempts&order=created_at.asc&limit=100", { headers });
   if (!queueRes.ok) return json({ error: "Unable to read email queue.", detail: await queueRes.text() }, 502);
   const queue = await queueRes.json();
   const results = [];
