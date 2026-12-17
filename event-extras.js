@@ -811,10 +811,6 @@ async function loadFinalResults({ append = false, preserveLoaded = false } = {})
 }
 loadFinalResults();
 loadPublicClubRanking();
-// Refresh the public ranking periodically so approvals and new submissions appear without manual reload.
-window.setInterval(() => {
-  if (document.visibilityState === "visible") loadFinalResults({ preserveLoaded: true });
-}, 30000);
 leaderboardSortButtons.forEach(button => {
   button.addEventListener("click", () => {
     const next = button.dataset.leaderboardSort;
