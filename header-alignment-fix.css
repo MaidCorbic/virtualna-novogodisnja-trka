@@ -1,0 +1,51 @@
+/* Header alignment: keep the primary navigation centered and fully visible on desktop.
+   Phone layout is intentionally untouched. */
+@media (min-width: 761px) {
+  html body header.site-header .header-inner {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: clamp(8px, 1vw, 16px) !important;
+    padding-inline: clamp(14px, 2vw, 28px) !important;
+    min-width: 0 !important;
+  }
+
+  html body header.site-header .brand {
+    flex: 0 0 auto !important;
+    margin-inline: 0 !important;
+  }
+
+  html body header.site-header .brand-edition-separator,
+  html body header.site-header .brand-edition-mark {
+    flex: 0 0 auto !important;
+  }
+
+  html body header.site-header #glavna-navigacija {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: clamp(6px, .8vw, 14px) !important;
+    margin-inline-start: auto !important;
+    transform: none !important;
+  }
+
+  html body header.site-header #glavna-navigacija > .nav-mobile-group {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    justify-content: center !important;
+    gap: clamp(2px, .35vw, 6px) !important;
+  }
+
+  html body header.site-header #glavna-navigacija .nav-mobile-group > a {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    margin-inline: 0 !important;
+  }
+
+  html body header.site-header #glavna-navigacija > .nav-group-settings {
+    flex: 0 0 auto !important;
+    margin-inline-start: clamp(4px, .6vw, 10px) !important;
+  }
+}
