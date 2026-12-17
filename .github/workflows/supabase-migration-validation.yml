@@ -41,8 +41,15 @@ jobs:
 
           config = Path("supabase/config.toml")
           text = config.read_text()
-          marker = "[db]\\nmajor_version = 17"
-          replacement = "[api]\\nport = 55431\\n\\n[db]\\nport = 55432\\nshadow_port = 55430\\nmajor_version = 17"
+          marker = "[db]" + chr(10) + "major_version = 17"
+          replacement = (
+              "[api]" + chr(10)
+              + "port = 55431" + chr(10) + chr(10)
+              + "[db]" + chr(10)
+              + "port = 55432" + chr(10)
+              + "shadow_port = 55430" + chr(10)
+              + "major_version = 17"
+          )
           if marker not in text:
               raise SystemExit("Expected Supabase database configuration was not found.")
           config.write_text(text.replace(marker, replacement, 1))
