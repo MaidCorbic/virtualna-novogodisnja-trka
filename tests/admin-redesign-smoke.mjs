@@ -50,7 +50,7 @@ try {
       align: getComputedStyle(node).textAlign,
       fontSize: parseFloat(getComputedStyle(node).fontSize),
       heroAlign: getComputedStyle(node.closest(".dashboard-heading")).textAlign,
-      columns: getComputedStyle(node.closest(".dashboard-heading")).gridTemplateColumns.trim().split(/\\s+/).length
+      columns: getComputedStyle(node.closest(".dashboard-heading")).gridTemplateColumns.trim().split(/\s+/).length
     }));
     assert.equal(titleStyle.align, "center", `Dashboard title should be centered at ${width}px`);
     assert.equal(titleStyle.heroAlign, "center", `Dashboard hero content should be centered at ${width}px`);
