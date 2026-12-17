@@ -1,6 +1,5 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
-import webpush from "npm:web-push@3.6.7";
 
 const allowedOrigin = "https://maidcorbic.github.io";
 const corsHeaders = {
@@ -33,29 +32,6 @@ async function keyedHash(secret: string, value: string): Promise<string> {
 function cleanText(value: unknown): string {
   return String(value ?? "").normalize("NFC")
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim();
-}
-
-async function sendPushToParticipants(db: any, participantIds: string[], title: string, body: string) {
-  const publicKey = Deno.env.get("VAPID_PUBLIC_KEY") || "";
-  const privateKey = Deno.env.get("VAPID_PRIVATE_KEY") || "";
-  const subject = Deno.env.get("VAPID_SUBJECT") || "";
-  if (!publicKey || !privateKey || !subject || !participantIds.length) return;
-  const { data: subscriptions, error } = await db.from("race_chat_push_subscriptions")
-    .select("id,endpoint,p256dh,auth").in("participant_id", participantIds).eq("enabled", true);
-  if (error) throw error;
-  if (!subscriptions?.length) return;
-  webpush.setVapidDetails(subject, publicKey, privateKey);
-  const payload = JSON.stringify({ title, body, url: "./", tag: "race-chat" });
-  const results = await Promise.allSettled(subscriptions.map((subscription: any) =>
-    webpush.sendNotification({ endpoint: subscription.endpoint, keys: { p256dh: subscription.p256dh, auth: subscription.auth } }, payload)
-  ));
-  const staleIds = subscriptions.filter((_: any, index: number) => {
-    const result: any = results[index];
-    return result.status === "rejected" && [404, 410].includes(Number(result.reason?.statusCode));
-  }).map((item: any) => item.id);
-  if (staleIds.length) await db.from("race_chat_push_subscriptions").update({ enabled: false }).in("id", staleIds);
-  const failed = results.filter(result => result.status === "rejected").length;
-  if (failed) console.warn("Race chat push delivery failures:", failed);
 }
 
 function bibLabel(value: unknown, fallback: string): string {
@@ -224,7 +200,9 @@ Deno.serve(async (req: Request) => {
         if (signed.error) throw signed.error;
         for (const item of signed.data || []) { const matched = voiceRows.find((row: Record<string, any>) => row.attachment_url === item.path); if (matched && item.signedUrl) voiceUrlByMessage[matched.id] = item.signedUrl; }
       }
-      const messageIds = rows.map((row: Record<string, any>) => row.id);
+      const messageIds = rows
+        .map((row: Record<string, any>) => String(row.id || ""))
+        .filter((id: string) => /^[0-9a-f-]{36}$/i.test(id));
       const replyIds = [...new Set(rows.map((row: Record<string, any>) => row.reply_to).filter(Boolean))];
       const [reactionResult, replyResult, readResult] = await Promise.all([
         messageIds.length ? db.from("race_chat_reactions").select("message_id,participant_id,guest_session_id,reaction").in("message_id", messageIds) : Promise.resolve({ data: [], error: null }),
@@ -543,7 +521,6 @@ Deno.serve(async (req: Request) => {
       const { error: updateError } = await db.from("race_chat_conversations").update({ last_message_at: inserted.created_at }).eq("id", conversationId);
       if (updateError) throw updateError;
       const recipientId = conversation.participant_low === session.participant.id ? conversation.participant_high : conversation.participant_low;
-      await sendPushToParticipants(db, [recipientId], "Privatna poruka", messageText || "Stigla je glasovna poruka.").catch(error => console.warn("Direct-message push failed:", error?.message || "unknown"));
       return json(200, { success: true, message: inserted });
     }
 
@@ -565,31 +542,6 @@ Deno.serve(async (req: Request) => {
       const { error } = await db.storage.from("race-chat-voice").upload(path, binary, { contentType: mime, upsert: false, cacheControl: "3600" });
       if (error) throw error;
       return json(200, { success: true, voice_path: path });
-    }
-
-    if (action === "push_subscribe") {
-      const session = await getParticipantSession(body?.session_token);
-      if (session.error) return session.error;
-      const subscription = body?.subscription;
-      const endpoint = String(subscription?.endpoint || "");
-      const p256dh = String(subscription?.keys?.p256dh || "");
-      const auth = String(subscription?.keys?.auth || "");
-      if (endpoint.length < 20 || endpoint.length > 2048 || !p256dh || !auth) return json(400, { error: "Push pretplata nije ispravna." });
-      const { error } = await db.from("race_chat_push_subscriptions").upsert({
-        participant_id: session.participant.id, endpoint, p256dh, auth, enabled: true, updated_at: new Date().toISOString()
-      }, { onConflict: "endpoint" });
-      if (error) throw error;
-      return json(200, { success: true, registered: true, delivery_configured: Boolean(Deno.env.get("VAPID_PUBLIC_KEY") && Deno.env.get("VAPID_PRIVATE_KEY") && Deno.env.get("VAPID_SUBJECT")) });
-    }
-
-    if (action === "push_unsubscribe") {
-      const session = await getParticipantSession(body?.session_token);
-      if (session.error) return session.error;
-      const endpoint = String(body?.endpoint || "");
-      const { error } = await db.from("race_chat_push_subscriptions").update({ enabled: false, updated_at: new Date().toISOString() })
-        .eq("participant_id", session.participant.id).eq("endpoint", endpoint);
-      if (error) throw error;
-      return json(200, { success: true });
     }
 
     if (action === "session") {
@@ -834,15 +786,6 @@ Deno.serve(async (req: Request) => {
       if (insertError) {
         console.error("Race chat message insert failed:", insertError.message);
         return json(503, { error: "Poruku trenutno nije moguće poslati." });
-      }
-      if (senderRole === "organizer") {
-        const { data: recipients, error: recipientsError } = await db.from("participants").select("id").eq("registration_status", "approved");
-        if (recipientsError) console.warn("Could not load chat push recipients:", recipientsError.message);
-        else await sendPushToParticipants(db, (recipients || []).map((row: any) => row.id), "Objava organizatora", messageText || "Nova fotografija u zajedničkom chatu.").catch(error => console.warn("Chat push failed:", error?.message || "unknown"));
-      } else {
-        const { data: recipients, error: recipientsError } = await db.from("participants").select("id").eq("registration_status", "approved").neq("id", participantId);
-        if (recipientsError) console.warn("Could not load chat push recipients:", recipientsError.message);
-        else await sendPushToParticipants(db, (recipients || []).map((row: any) => row.id), "Nova poruka u zajedničkom chatu", senderLabel + ": " + (messageText || (validVoice ? "Glasovna poruka" : "Fotografija"))).catch(error => console.warn("Chat push failed:", error?.message || "unknown"));
       }
       return json(200, { success: true, message: {
         id: message.id, sender_role: message.sender_role, sender_label: message.sender_label,

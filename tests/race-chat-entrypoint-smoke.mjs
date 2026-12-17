@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [index, participantStatus, widget, community, config] = await Promise.all([
+const [index, participantStatus, widget, community, edge] = await Promise.all([
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../participant-status.js", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-widget.js", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-community.js", import.meta.url), "utf8"),
-  readFile(new URL("../supabase-config.js", import.meta.url), "utf8")
+  readFile(new URL("../supabase/functions/race-chat/index.ts", import.meta.url), "utf8")
 ]);
 
 const widgetScript = index.indexOf('src="./race-chat-widget.js');
@@ -39,11 +39,13 @@ assert.ok(community.includes('action: "dm_list"') &&
   community.includes('action: "dm_messages"') &&
   community.includes('action: "dm_send"'),
   "The private-message UI must use the shared authenticated chat session");
-assert.ok(community.includes('pushApisSupported') &&
-  community.includes("Push obavijesti još nisu aktivirane na projektu"),
-  "The UI must disclose when push notification configuration is not available");
-assert.ok(config.includes('export const RACE_CHAT_VAPID_PUBLIC_KEY = ""') ||
-  config.includes("export const RACE_CHAT_VAPID_PUBLIC_KEY ="),
-  "The browser VAPID key must remain configured through the public config module only");
+assert.ok(!community.includes("push_subscribe") && !community.includes("Notification.requestPermission"),
+  "The Messenger must not request or register push notifications");
+assert.ok(!edge.includes("web-push") && !edge.includes("VAPID_") && !edge.includes("race_chat_push_subscriptions"),
+  "The chat Edge Function must not contain push notification delivery code");
+assert.ok(edge.includes(".filter((id: string) => /^[0-9a-f-]{36}$/i.test(id))"),
+  "Synthetic system-event ids must be excluded before querying UUID-backed reaction and read tables");
 
-console.log("Race chat entrypoint and participant-session handoff checks passed.");
+assert.ok(widget.includes("is-new-message") && widget.includes('playUiSound("activity")'),
+  "Incoming messages must show a visual marker and play the optional in-app sound");
+console.log("Race chat entrypoint, UUID-safe history, incoming indicators and no-push checks passed.");
