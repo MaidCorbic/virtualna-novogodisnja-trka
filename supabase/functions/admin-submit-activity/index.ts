@@ -30,6 +30,10 @@ Deno.serve(async req=>{
   if(!/^[0-9a-f-]{36}$/i.test(participantId))return json(400,{error:"Odabran je neispravan trkač."});
   if(!types.includes(type))return json(400,{error:"Odabrana vrsta aktivnosti nije podržana."});
   if(!Number.isFinite(distance)||distance<.01||distance>1000)return json(400,{error:"Udaljenost mora biti između 0,01 i 1.000 km."});
+  if(["running","walking"].includes(type)&&durationSeconds!==null){
+   const paceSecondsPerKm=durationSeconds/distance;
+   if(paceSecondsPerKm<120||paceSecondsPerKm>1800)return json(400,{error:"Trajanje nije realno za unesenu udaljenost. Tempo mora biti između 2:00 i 30:00 min/km."});
+  }
   if(!validDate(date))return json(400,{error:"Datum aktivnosti nije ispravan."});
   if(note.length>500)return json(400,{error:"Napomena može imati najviše 500 znakova."});
   if(!/^[0-9a-f-]{36}$/i.test(requestId))return json(400,{error:"Identifikator zahtjeva nije ispravan. Pokušaj ponovo."});
