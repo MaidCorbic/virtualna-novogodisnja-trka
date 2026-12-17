@@ -4076,3 +4076,14 @@ html[data-palette="light"] #nagrade .finisher-award-label{
     pointer-events:auto !important;
   }
 }
+
+/* Keep the mobile shortcut nav hidden on desktop even when broader header-nav
+   rules are loaded later; expose it only at the phone/tablet breakpoint. */
+.site-header .header-inner > .mobile-header-social {
+  display: none !important;
+}
+@media (max-width: 760px) {
+  .site-header .header-inner > .mobile-header-social {
+    display: flex !important;
+  }
+}
