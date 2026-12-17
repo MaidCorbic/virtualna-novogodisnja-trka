@@ -26,6 +26,5 @@ create unique index if not exists activity_submissions_submission_request_id_uid
   on public.activity_submissions (submission_request_id)
   where submission_request_id is not null;
 
-create unique index if not exists participant_activity_email_challenges_one_active_per_participant_uidx
-  on public.participant_activity_email_challenges (participant_id)
-  where consumed_at is null;
+-- The email challenge table was removed when manual activity submissions replaced
+-- the legacy participant email OTP flow. Do not reference that retired table here.
