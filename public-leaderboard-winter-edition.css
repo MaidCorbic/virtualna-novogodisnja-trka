@@ -871,3 +871,94 @@ html[data-theme="light"] #poredak .public-club-ranking-list > li {
 html body #poredak .leaderboard-table tbody tr.leaderboard-participant-finisher td:nth-child(2) .leaderboard-new-badge {
   display: none !important;
 }
+
+
+/* Public leaderboard pace column + compact, no-horizontal-scroll mobile layout. */
+#poredak .leaderboard-pace{
+  font-variant-numeric:tabular-nums!important;
+  font-weight:850!important;
+  letter-spacing:.015em!important;
+  white-space:nowrap!important;
+  color:#b9e8dc!important;
+}
+#poredak .leaderboard-table thead th:nth-child(6){
+  color:#b9e8dc!important;
+  white-space:nowrap!important;
+}
+html[data-palette="light"] #poredak .leaderboard-pace,
+html[data-theme="light"] #poredak .leaderboard-pace,
+html[data-palette="light"] #poredak .leaderboard-table thead th:nth-child(6),
+html[data-theme="light"] #poredak .leaderboard-table thead th:nth-child(6){
+  color:#176c62!important;
+}
+#poredak .leaderboard-bib-number{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:19px!important;
+  padding:2px 6px!important;
+  border:1px solid rgba(224,195,133,.45)!important;
+  border-radius:999px!important;
+  background:rgba(224,195,133,.12)!important;
+  color:#f0d49c!important;
+  font:850 8px/1 Inter,system-ui,sans-serif!important;
+  letter-spacing:.045em!important;
+  white-space:nowrap!important;
+}
+html[data-palette="light"] #poredak .leaderboard-bib-number,
+html[data-theme="light"] #poredak .leaderboard-bib-number{
+  color:#72501b!important;background:rgba(214,177,103,.15)!important;
+  border-color:rgba(167,126,49,.35)!important;
+}
+@media(max-width:900px){
+  html body #poredak .leaderboard-table-wrap{
+    display:block!important;width:100%!important;max-width:100%!important;
+    overflow-x:hidden!important;overflow-y:visible!important;
+    padding:0!important;overscroll-behavior-x:auto!important;
+  }
+  html body #poredak .leaderboard-table{
+    display:table!important;width:100%!important;min-width:0!important;max-width:100%!important;
+    table-layout:fixed!important;border-collapse:separate!important;border-spacing:0!important;
+  }
+  html body #poredak .leaderboard-table thead{display:table-header-group!important;position:static!important;width:auto!important;height:auto!important;margin:0!important;overflow:visible!important;clip:auto!important;white-space:normal!important}
+  html body #poredak .leaderboard-table tbody{display:table-row-group!important}
+  html body #poredak .leaderboard-table tr{display:table-row!important}
+  html body #poredak .leaderboard-table th,
+  html body #poredak .leaderboard-table td{box-sizing:border-box!important;padding:9px 5px!important;font-size:10px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+  html body #poredak .leaderboard-table th:nth-child(1),
+  html body #poredak .leaderboard-table td:nth-child(1){width:9%!important;min-width:0!important;padding-inline:3px!important;text-align:center!important}
+  html body #poredak .leaderboard-table th:nth-child(2),
+  html body #poredak .leaderboard-table td:nth-child(2){width:44%!important;min-width:0!important;max-width:none!important}
+  html body #poredak .leaderboard-table th:nth-child(3),
+  html body #poredak .leaderboard-table td:nth-child(3),
+  html body #poredak .leaderboard-table th:nth-child(5),
+  html body #poredak .leaderboard-table td:nth-child(5){display:none!important}
+  html body #poredak .leaderboard-table th:nth-child(4),
+  html body #poredak .leaderboard-table td:nth-child(4){width:21%!important;min-width:0!important;padding-inline:4px!important;text-align:center!important}
+  html body #poredak .leaderboard-table th:nth-child(6),
+  html body #poredak .leaderboard-table td:nth-child(6){width:26%!important;min-width:0!important;padding-inline:3px!important;text-align:center!important}
+  html body #poredak .leaderboard-table td.leaderboard-participant-colour{position:static!important;left:auto!important}
+  html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-name-and-bib{
+    display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;
+    flex-wrap:wrap!important;gap:4px!important;max-width:100%!important;white-space:normal!important;
+  }
+  html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-participant-name{
+    max-width:100%!important;overflow-wrap:anywhere!important;font-size:10px!important;
+  }
+  html body #poredak .leaderboard-bib-number{min-height:18px!important;font-size:7px!important;padding:2px 5px!important}
+  html body #poredak .leaderboard-table td.leaderboard-distance,
+  html body #poredak .leaderboard-table td.leaderboard-pace{font-size:10px!important;font-weight:900!important}
+  html body #poredak .leaderboard-table th:nth-child(6){font-size:9px!important;line-height:1.2!important}
+  html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-finisher-badge{font-size:8px!important;padding:4px 6px!important;min-height:20px!important}
+}
+@media(max-width:380px){
+  html body #poredak .leaderboard-table th,
+  html body #poredak .leaderboard-table td{padding-inline:3px!important;font-size:9px!important}
+  html body #poredak .leaderboard-table th:nth-child(2),
+  html body #poredak .leaderboard-table td:nth-child(2){width:43%!important}
+  html body #poredak .leaderboard-table th:nth-child(4),
+  html body #poredak .leaderboard-table td:nth-child(4){width:22%!important}
+  html body #poredak .leaderboard-table th:nth-child(6),
+  html body #poredak .leaderboard-table td:nth-child(6){width:26%!important}
+}
