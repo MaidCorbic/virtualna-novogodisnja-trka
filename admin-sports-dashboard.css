@@ -894,3 +894,27 @@ body {
     min-width: 125px;
   }
 }
+
+
+/* The layout shell and JS may add actions after initial render. Keep the hero
+   in one explicit column so the heading and action row remain centered. */
+#dashboard .dashboard-heading {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-auto-flow: row !important;
+  justify-items: center;
+  text-align: center;
+}
+#dashboard .dashboard-heading > div:first-child {
+  grid-column: 1 / -1;
+  width: min(100%, 1040px);
+}
+#dashboard .dashboard-heading > .admin-heading-actions,
+#dashboard .dashboard-heading > #logout-button,
+#dashboard .dashboard-heading > .admin-heading-refresh {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+@media (max-width: 680px) {
+  #dashboard .dashboard-heading { grid-template-columns: minmax(0, 1fr) !important; }
+}
