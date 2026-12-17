@@ -201,9 +201,14 @@ function mount({ invoke, sessionToken }) {
   const dmStartButton = el("button", "race-chat-dm-start-button", "Novi razgovor");
   dmStartButton.type = "submit";
   dmStartForm.append(participantCode, dmStartButton);
+  const dmFilter = el("select", "race-chat-dm-filter");
+  dmFilter.setAttribute("aria-label", "Filtriraj privatne razgovore");
+  for (const [value, label] of [["all", "Svi razgovori"], ["favorites", "Favoriti"], ["archived", "Arhivirani"], ["muted", "Utišani"]]) {
+    const option = el("option", "", label); option.value = value; dmFilter.append(option);
+  }
   const dmList = el("div", "race-chat-dm-list");
   dmList.setAttribute("aria-label", "Lista privatnih razgovora");
-  dmSidebar.append(dmSidebarHead, dmStartForm, dmList);
+  dmSidebar.append(dmSidebarHead, dmStartForm, dmFilter, dmList);
 
   const dmMain = el("section", "race-chat-dm-main");
   const dmEmpty = el("div", "race-chat-dm-empty");
@@ -263,6 +268,7 @@ function mount({ invoke, sessionToken }) {
   let currentTab = "group";
   let currentConversation = "";
   let conversations = [];
+  let currentDmFilter = "all";
   let conversationSignature = "";
   let dmMessageRequestSequence = 0;
   const dmAttachmentCache = new Map();
@@ -335,7 +341,7 @@ function mount({ invoke, sessionToken }) {
     dmWindow.hidden = true;
     dmEmpty.hidden = false;
     dmPanel.classList.remove("has-open-conversation");
-    dmList.querySelectorAll(".race-chat-dm-item").forEach(button => button.classList.remove("is-active"));
+    dmList.querySelectorAll(".race-chat-dm-open").forEach(button => button.classList.remove("is-active"));
     dmInput.value = "";
     dmInput.style.height = "auto";
     dmMessageSignature = "";
@@ -358,11 +364,18 @@ function mount({ invoke, sessionToken }) {
   }
 
   function renderConversationList() {
-    const nextSignature = JSON.stringify(conversations.map(item => [
-      item.id, item.label, item.last_message, item.last_message_at, item.avatar_url, item.unread_count
-    ]));
+    const visibleConversations = conversations.filter(item => {
+      if (currentDmFilter === "favorites") return item.is_favorite === true;
+      if (currentDmFilter === "archived") return item.is_archived === true;
+      if (currentDmFilter === "muted") return item.is_muted === true;
+      return item.is_archived !== true;
+    });
+    const nextSignature = JSON.stringify([currentDmFilter, visibleConversations.map(item => [
+      item.id, item.label, item.last_message, item.last_message_at, item.avatar_url, item.unread_count,
+      item.is_favorite, item.is_archived, item.is_muted
+    ])]);
     if (nextSignature === conversationSignature) {
-      dmList.querySelectorAll(".race-chat-dm-item").forEach(button => {
+      dmList.querySelectorAll(".race-chat-dm-open").forEach(button => {
         button.classList.toggle("is-active", button.dataset.conversationId === currentConversation);
       });
       return;
@@ -370,14 +383,16 @@ function mount({ invoke, sessionToken }) {
     const oldScroll = dmList.scrollTop;
     conversationSignature = nextSignature;
     dmList.replaceChildren();
-    if (!conversations.length) {
+    if (!visibleConversations.length) {
       const empty = el("div", "race-chat-dm-list-empty");
-      empty.append(el("strong", "", "Još nema razgovora"), el("small", "", "Započni razgovor unosom BIB broja ili koda učesnika."));
+      const emptyText = conversations.length ? "Nema razgovora u ovom filteru." : "Započni razgovor unosom BIB broja ili koda učesnika.";
+      empty.append(el("strong", "", conversations.length ? "Nema rezultata" : "Još nema razgovora"), el("small", "", emptyText));
       dmList.append(empty);
       return;
     }
-    for (const conversation of conversations) {
-      const button = el("button", "race-chat-dm-item");
+    for (const conversation of visibleConversations) {
+      const item = el("article", "race-chat-dm-item");
+      const button = el("button", "race-chat-dm-open");
       button.type = "button";
       button.dataset.conversationId = conversation.id;
       button.classList.toggle("is-active", conversation.id === currentConversation);
@@ -401,9 +416,50 @@ function mount({ invoke, sessionToken }) {
       copy.append(titleRow, el("small", "", conversation.last_message || "Započni razgovor"));
       button.append(avatar, copy);
       button.addEventListener("click", () => openConversation(conversation.id, conversation.label, conversation.avatar_url));
-      dmList.append(button);
+      const actions = el("div", "race-chat-dm-item-actions");
+      const controls = [
+        ["is_favorite", conversation.is_favorite === true, conversation.is_favorite ? "★" : "☆", conversation.is_favorite ? "Ukloni iz favorita" : "Dodaj u favorite"],
+        ["is_archived", conversation.is_archived === true, conversation.is_archived ? "Vrati" : "Arhiviraj", conversation.is_archived ? "Vrati iz arhive" : "Arhiviraj razgovor"],
+        ["is_muted", conversation.is_muted === true, conversation.is_muted ? "Utišan" : "Zvuk", conversation.is_muted ? "Uključi obavijesti u aplikaciji" : "Utišaj razgovor"]
+      ];
+      for (const [field, active, label, aria] of controls) {
+        const control = el("button", "race-chat-dm-preference" + (active ? " is-active" : ""), label);
+        control.type = "button";
+        control.title = aria;
+        control.setAttribute("aria-label", aria);
+        control.setAttribute("aria-pressed", String(active));
+        control.addEventListener("click", event => {
+          event.stopPropagation();
+          void setConversationPreference(conversation.id, field, !active, control);
+        });
+        actions.append(control);
+      }
+      item.append(button, actions);
+      dmList.append(item);
     }
     dmList.scrollTop = oldScroll;
+  }
+
+  dmFilter.addEventListener("change", () => {
+    currentDmFilter = dmFilter.value;
+    conversationSignature = "";
+    renderConversationList();
+  });
+
+  async function setConversationPreference(conversationId, field, value, control) {
+    if (control?.disabled || isAborted()) return;
+    if (control) control.disabled = true;
+    try {
+      await invoke({ action: "dm_preferences", session_token: sessionToken, conversation_id: conversationId, field, value });
+      const item = conversations.find(conversation => conversation.id === conversationId);
+      if (item) item[field] = value;
+      conversationSignature = "";
+      renderConversationList();
+    } catch (error) {
+      setStatus(error.message || "Postavku razgovora nije moguće sačuvati.", true);
+    } finally {
+      if (control?.isConnected) control.disabled = false;
+    }
   }
 
   async function loadConversations() {
@@ -441,8 +497,8 @@ function mount({ invoke, sessionToken }) {
     }));
     const signature = JSON.stringify(prepared.map(message => [
       message.id, message.body, message.created_at, message.is_mine, message.attachment_type,
-      message.resolvedAttachmentUrl,
-      (message.reactions || []).map(reaction => [reaction.emoji, reaction.count, reaction.mine])
+      message.resolvedAttachmentUrl, message.edited_at, message.delivered_at, message.read_at,
+      (message.reactions || []).map(reaction => [reaction.emoji, reaction.count, reaction.mine, reaction.reacted_by])
     ]));
     if (signature === dmMessageSignature) return;
     const wasNearBottom = dmFirstRender || dmFeed.scrollHeight - dmFeed.scrollTop - dmFeed.clientHeight < 72;
@@ -486,6 +542,8 @@ function mount({ invoke, sessionToken }) {
         chip.type = "button";
         chip.setAttribute("aria-pressed", String(reaction.mine));
         chip.setAttribute("aria-label", reaction.emoji + ", " + reaction.count + " reakcija");
+        chip.title = Array.isArray(reaction.reacted_by) && reaction.reacted_by.length
+          ? "Reagovali: " + reaction.reacted_by.join(", ") : "Pregled reakcija";
         chip.addEventListener("click", () => toggleDmReaction(message.id, reaction.emoji, chip));
         reactionTools.append(chip);
       }
@@ -500,7 +558,7 @@ function mount({ invoke, sessionToken }) {
         reactionPicker.hidden = !reactionPicker.hidden;
         addReaction.setAttribute("aria-expanded", String(!reactionPicker.hidden));
       });
-      for (const emoji of ["👍", "❤️", "😂", "🔥", "👏"]) {
+      for (const emoji of ["👍", "❤️", "😂", "🔥", "👏", "😍", "🎉", "💪", "😮", "🙏", "💯", "😢"]) {
         const choice = el("button", "race-chat-dm-reaction-choice", emoji);
         choice.type = "button";
         choice.setAttribute("aria-label", "Reaguj sa " + emoji);
@@ -516,6 +574,46 @@ function mount({ invoke, sessionToken }) {
       const meta = el("div", "race-chat-dm-message-meta");
       meta.append(el("time", "", formatTime(message.created_at)));
       if (message.edited_at) meta.append(el("span", "", "Uređeno"));
+      if (message.is_mine) {
+        const receiptText = message.read_at ? "✓✓ Pročitano" : message.delivered_at ? "✓✓ Isporučeno" : "✓ Poslano";
+        const receipt = el("span", "race-chat-dm-receipt", receiptText);
+        receipt.title = message.read_at ? "Poruka je pročitana" : message.delivered_at ? "Poruka je isporučena na uređaj primaoca" : "Poruka je poslana";
+        meta.append(receipt);
+      }
+      if (message.is_mine) {
+        if (!message.attachment_type) {
+          const edit = el("button", "race-chat-dm-message-action", "Uredi");
+          edit.type = "button";
+          edit.title = "Uredi poruku u roku od 15 minuta";
+          edit.addEventListener("click", async () => {
+            const nextText = window.prompt("Uredi privatnu poruku:", message.body || "");
+            if (nextText === null) return;
+            edit.disabled = true;
+            try {
+              await invoke({ action: "dm_edit", session_token: sessionToken, conversation_id: currentConversation, message_id: message.id, message: nextText });
+              await loadDmMessages(false);
+              setStatus("Privatna poruka je uređena.");
+            } catch (error) { setStatus(error.message || "Poruku nije moguće urediti.", true); }
+            finally { edit.disabled = false; }
+          });
+          meta.append(edit);
+        }
+        const remove = el("button", "race-chat-dm-message-action is-danger", "Obriši");
+        remove.type = "button";
+        remove.title = "Obriši poruku u roku od 15 minuta";
+        remove.addEventListener("click", async () => {
+          if (!window.confirm("Obrisati ovu privatnu poruku za oba učesnika?")) return;
+          remove.disabled = true;
+          try {
+            await invoke({ action: "dm_delete", session_token: sessionToken, conversation_id: currentConversation, message_id: message.id });
+            await loadDmMessages(false);
+            await loadConversations();
+            setStatus("Privatna poruka je obrisana.");
+          } catch (error) { setStatus(error.message || "Poruku nije moguće obrisati.", true); }
+          finally { remove.disabled = false; }
+        });
+        meta.append(remove);
+      }
       row.append(bubble, reactionTools, meta);
       dmFeed.append(row);
       previousMessage = message;
