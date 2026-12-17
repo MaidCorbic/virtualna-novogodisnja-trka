@@ -161,6 +161,10 @@ Deno.serve(async (req) => {
     if (!Number.isFinite(distance) || distance < 0.01 || distance > 1000) {
       return json(400, { error: "Udaljenost pojedinačne aktivnosti mora biti veća od 0 km i najviše 1.000 km." });
     }
+    if (["running", "walking"].includes(type) && durationSeconds !== null) {
+      const paceSecondsPerKm = durationSeconds / distance;
+      if (paceSecondsPerKm < 120 || paceSecondsPerKm > 1800) return json(400, { error: "Trajanje nije realno za unesenu udaljenost. Tempo mora biti između 2:00 i 30:00 min/km." });
+    }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return json(400, { error: "Datum aktivnosti nije ispravan." });
     const parsedDate = new Date(`${date}T00:00:00.000Z`);
     if (!Number.isFinite(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) {
