@@ -108,3 +108,88 @@
   .site-header .brand-copy small{font-size:6.5px!important;letter-spacing:.035em!important}
   .site-header .mobile-header-social{margin-left:auto!important}
 }
+
+
+/* Header social shortcuts and accessibility launchers share a predictable,
+   high-contrast hit area across narrow phones and desktop navigation. */
+.site-header .mobile-header-social{
+  display:none;
+  align-items:center;
+  gap:6px;
+  margin-left:auto;
+}
+.site-header .mobile-header-social .mobile-header-social-link,
+.site-header .mobile-header-social .mobile-header-a11y{
+  box-sizing:border-box;
+  display:inline-grid;
+  flex:0 0 34px;
+  place-items:center;
+  width:34px;
+  min-width:34px;
+  height:34px;
+  min-height:34px;
+  padding:0;
+  border:1px solid #d7dce4;
+  border-radius:50%;
+  background:#f4f6f8;
+  color:#080d14;
+  text-decoration:none;
+  cursor:pointer;
+}
+.site-header .mobile-header-social .mobile-header-social-link svg{
+  display:block;
+  width:17px;
+  height:17px;
+}
+.site-header .mobile-header-facebook svg{fill:currentColor}
+.site-header .mobile-header-instagram svg{fill:none;stroke:currentColor;stroke-width:2.1}
+.site-header .mobile-header-instagram svg circle:last-child{fill:currentColor;stroke:none}
+.site-header .mobile-header-social .mobile-header-a11y{
+  flex-basis:34px;
+  border-color:rgba(183,145,76,.72);
+  background-image:linear-gradient(145deg,#f2d38b,#d7a94c);
+  color:#102744;
+}
+.site-header .mobile-header-a11y svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.site-header .nav-a11y-open-desktop{
+  box-sizing:border-box;
+  display:inline-grid;
+  flex:0 0 38px;
+  place-items:center;
+  width:38px;
+  min-width:38px;
+  height:38px;
+  min-height:38px;
+  padding:0;
+  border:1px solid rgba(215,183,126,.48);
+  border-radius:10px;
+  background:linear-gradient(145deg,#f5e4bd,#d7b978);
+  color:#102744;
+  cursor:pointer;
+}
+.site-header .nav-a11y-open-desktop .nav-tool-icon{display:grid;place-items:center;width:20px;height:20px}
+.site-header .nav-a11y-open-desktop svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.site-header .mobile-header-social button:focus-visible,
+.site-header .nav-a11y-open-desktop:focus-visible{outline:3px solid #b87916;outline-offset:3px}
+@media(max-width:760px){
+  .site-header .mobile-header-social{display:flex}
+  .site-header .nav-a11y-open-desktop{display:none}
+  .site-header .mobile-header-social .mobile-header-social-link,
+  .site-header .mobile-header-social .mobile-header-a11y{
+    flex-basis:34px;width:34px;min-width:34px;height:34px;min-height:34px;
+  }
+}
+@media(max-width:480px){
+  .site-header .mobile-header-social{gap:4px}
+  .site-header .mobile-header-social .mobile-header-social-link,
+  .site-header .mobile-header-social .mobile-header-a11y{
+    flex-basis:31px;width:31px;min-width:31px;height:31px;min-height:31px;
+  }
+}
+@media(max-width:359px){
+  /* Preserve all three header actions at 320px; the brand lockup is compacted. */
+  .site-header .brand-logo{flex-basis:36px;width:36px;min-width:36px;max-width:36px;height:36px;max-height:36px}
+  .site-header .brand-copy strong{font-size:10.5px;letter-spacing:.07em}
+  .site-header .brand-copy small{font-size:6.5px;letter-spacing:.035em}
+  .site-header .mobile-header-social{margin-left:auto}
+}
