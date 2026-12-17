@@ -174,7 +174,7 @@ function mount({ invoke, sessionToken }) {
   dmPanel.append(dmLayout);
 
   const pinned = originalPinnedNode;
-  const groupNodes = [feed, typing, mainStatus, profileBar, announceLabel, replyBar, groupCompose, groupFooter].filter(Boolean);
+  const groupNodes = [feed, document.querySelector(".race-messenger-new-messages"), mainStatus, document.querySelector(".race-messenger-status-retry"), typing, profileBar, announceLabel, replyBar, groupCompose, groupFooter].filter(Boolean);
   groupView.append(groupToolbar, searchResults);
   if (pinned) groupView.append(pinned);
   groupNodes.forEach(node => groupView.append(node));
