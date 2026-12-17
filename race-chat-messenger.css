@@ -1109,3 +1109,10 @@
 #race-chat-messenger .race-messenger-panel[data-theme="dark"] .race-messenger-unread-divider{
   border-color:#426d68;background:#193f40;color:#c5eee3
 }
+
+/* Message ownership and reaction transparency. */
+#race-chat-messenger .race-messenger-edit-message,
+#race-chat-messenger .race-messenger-delete-message{margin:5px 5px 0 0;border:1px solid rgba(100,130,140,.35);border-radius:7px;padding:4px 7px;background:rgba(255,255,255,.08);color:inherit;font-size:10px;font-weight:800;cursor:pointer}
+#race-chat-messenger .race-messenger-edited-label{display:block;margin-top:4px;color:#6b9a91;font-size:10px;font-style:italic}
+#race-chat-messenger .race-messenger-edit-message:disabled,
+#race-chat-messenger .race-messenger-delete-message:disabled{opacity:.55;cursor:wait}
