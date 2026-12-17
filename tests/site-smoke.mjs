@@ -911,7 +911,7 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.quickGuideCentered, true, `${label}: participant status quick guide heading is centered`);
   if(windowWidthForLabel(label)>760) assert.ok(metrics.extendedCountdownTopGap >= 50, `${label}: extended countdown has enough separation from the open-registration banner`);
   assert.ok(metrics.extendedCountdownRemainingFontSize >= (windowWidthForLabel(label)<=760?10:12), `${label}: extended countdown label is enlarged and readable`);
-  assert.ok(metrics.tuzlaBookPresent&&metrics.tuzlaBookBeforeVideo&&metrics.tuzlaBookCssLinked&&metrics.tuzlaBookScriptLinked&&metrics.tuzlaBookCoverPresent&&metrics.tuzlaBookControlsPresent, `${label}: interactive history book is placed above the Tuzla video and all assets/controls are linked`);
+  assert.ok(metrics.tuzlaBookPresent&&metrics.tuzlaBookBeforeVideo&&metrics.tuzlaBookCssLinked&&metrics.tuzlaBookScriptLinked&&metrics.tuzlaBookCoverPresent&&metrics.tuzlaBookControlsPresent, `${label}: interactive history book is placed above the Tuzla video and all assets/controls are linked: ${JSON.stringify({present:metrics.tuzlaBookPresent,beforeVideo:metrics.tuzlaBookBeforeVideo,cssLinked:metrics.tuzlaBookCssLinked,scriptLinked:metrics.tuzlaBookScriptLinked,cover:metrics.tuzlaBookCoverPresent,controls:metrics.tuzlaBookControlsPresent})}`);
   assert.equal(metrics.videoManualStartPresent, true, `${label}: video player remains unloaded until the visitor presses Play`);
   assert.equal(metrics.videoStartButtonCentered, true, `${label}: manual video start control is centred in the player frame`);
   assert.equal(metrics.postcardIntroRemoved, true, `${label}: the extra postcards introduction paragraph is absent`);
