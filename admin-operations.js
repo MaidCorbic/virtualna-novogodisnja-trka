@@ -139,7 +139,9 @@ singleEmailForm?.addEventListener("submit",async event=>{
    p_summary:"Organizator pripremio individualni e-mail",
    p_metadata:{recipient_email:recipient,subject}
   });
-  status("#operations-single-email-status","Poruka za "+recipient+" je dodana u red za slanje. Status prati u Centru e-mailova.","success");
+  status("#operations-single-email-status","Poruka je stavljena u red za slanje primaocu i kopiju na administratorsku adresu. Evidencija je dodana u Centar obavijesti.","success");
+  document.querySelector("#notifications-refresh")?.click();
+  document.querySelector("#email-outbox-refresh")?.click();
   form.reset();
  }catch(error){
   status("#operations-single-email-status","Poruka nije pripremljena: "+(error?.message||"nepoznata greška"),"error");
