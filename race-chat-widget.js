@@ -469,7 +469,16 @@ function mount() {
         bubble.append(official);
       }
       if (item.reply_preview) {
-        const quoted = make("div","race-messenger-quoted",item.reply_preview.sender_label + ": " + item.reply_preview.body);
+        const quoted = make("button","race-messenger-quoted",item.reply_preview.sender_label + ": " + item.reply_preview.body);
+        quoted.type = "button";
+        quoted.setAttribute("aria-label", "Idi na originalnu poruku");
+        quoted.addEventListener("click", () => {
+          const target = Array.from(feed.children).find(node => node.dataset.messageId === item.reply_to);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+            target.classList.add("is-reply-target");
+          } else window.dispatchEvent(new CustomEvent("race-chat-open-context", { detail: { messageId: item.reply_to } }));
+        });
         bubble.append(quoted);
       }
       if (item.body && item.body !== "📷 Fotografija") bubble.append(make("p", "", item.body));
@@ -520,6 +529,11 @@ function mount() {
         const replyButton=make("button","","Odgovori"); replyButton.type="button";
         replyButton.addEventListener("click",()=>{currentReply={id:item.id,label:item.sender_label,body:item.body};replyText.textContent="Odgovor na "+item.sender_label+": "+(item.body||"Fotografija");replyBar.hidden=false;input.focus();});
         actions.append(replyButton);
+        if (Number(item.reply_count) > 0) {
+          const replyCount = make("span", "race-messenger-reply-count", item.reply_count + (item.reply_count === 1 ? " odgovor" : " odgovora"));
+          replyCount.setAttribute("aria-label", item.reply_count + " odgovora na ovu poruku");
+          actions.append(replyCount);
+        }
         const reactionPicker=make("div","race-messenger-reaction-picker"); reactionPicker.hidden = true;
         const react = async emoji => { try { await invoke({action:"react",session_token:sessionToken,message_id:item.id,reaction:emoji}); reactionPicker.hidden = true; reactionToggle.setAttribute("aria-expanded","false"); await load(); } catch(e) { setStatus(e.message,true); } };
         for(const emoji of ["❤️","👍","🔥","😂","👏","🎉","💪","😍","😮","🙏","💯","😢"]){const b=make("button","",emoji);b.type="button";b.setAttribute("aria-label","Reakcija "+emoji);b.addEventListener("click",()=>react(emoji));reactionPicker.append(b);}
@@ -548,6 +562,22 @@ function mount() {
     updateNewMessagesButton();
     first = false;
   };
+  window.addEventListener("race-chat-open-context", async event => {
+    const messageId = String(event.detail?.messageId || "");
+    if (!active || !sessionToken || !/^[0-9a-f-]{36}$/i.test(messageId)) return;
+    try {
+      const result = await invoke({ action: "message_context", session_token: sessionToken, message_id: messageId });
+      if (!active || !Array.isArray(result.messages)) return;
+      incomingMessageIds = new Set();
+      render(result.messages);
+      const target = Array.from(feed.children).find(node => node.dataset.messageId === messageId);
+      target?.scrollIntoView({ behavior: "smooth", block: "center" });
+      target?.classList.add("is-search-target");
+      setStatus("");
+    } catch (error) {
+      setStatus(error.message || "Historiju oko poruke nije moguće učitati.", true);
+    }
+  });
   const load = () => {
     if (!active || !sessionToken) return Promise.resolve();
     if (loadPromise) return loadPromise;
