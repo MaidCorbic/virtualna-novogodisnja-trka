@@ -37,15 +37,36 @@ try {
   assert.equal(mobileOverflow, false, "Mobile prototype must not overflow horizontally");
   await page.screenshot({ path: "artifacts/admin-redesign-mobile.png", fullPage: true });
 
-  // The live admin header must retain its theme switch even on very narrow phones.
-  await page.setViewportSize({ width: 320, height: 740 });
-  const liveAdmin = await browser.newPage({ viewport: { width: 320, height: 740 } });
+
+  // Verify the real admin dashboard title is centered and scales on desktop/tablet/mobile.
+  const liveAdmin = await browser.newPage({ viewport: { width: 1440, height: 960 } });
   await liveAdmin.goto(new URL("admin.html", baseUrl).toString(), { waitUntil: "domcontentloaded" });
   await liveAdmin.locator("#admin-theme-toggle").waitFor({ state: "visible" });
+  await liveAdmin.waitForSelector("#admin-sidebar", { timeout: 10000 });
+
+  for (const width of [1440, 768, 390, 320]) {
+    await liveAdmin.setViewportSize({ width, height: width < 700 ? 844 : 960 });
+    const titleStyle = await liveAdmin.locator(".dashboard-heading h1").evaluate(node => ({
+      align: getComputedStyle(node).textAlign,
+      fontSize: parseFloat(getComputedStyle(node).fontSize),
+      heroAlign: getComputedStyle(node.closest(".dashboard-heading")).textAlign,
+      columns: getComputedStyle(node.closest(".dashboard-heading")).gridTemplateColumns.trim().split(/\\s+/).length
+    }));
+    assert.equal(titleStyle.align, "center", `Dashboard title should be centered at ${width}px`);
+    assert.equal(titleStyle.heroAlign, "center", `Dashboard hero content should be centered at ${width}px`);
+    assert.equal(titleStyle.columns, 1, `Dashboard hero should use one centered column at ${width}px`);
+    assert.ok(titleStyle.fontSize >= (width < 400 ? 27 : width < 900 ? 39 : 60),
+      `Dashboard title should scale proportionately at ${width}px; got ${titleStyle.fontSize}px`);
+  }
+
+  await liveAdmin.setViewportSize({ width: 320, height: 740 });
   const adminOverflow = await liveAdmin.evaluate(() =>
     document.documentElement.scrollWidth > document.documentElement.clientWidth
   );
   assert.equal(adminOverflow, false, "Live admin must not overflow at 320px");
+  await liveAdmin.screenshot({ path: "artifacts/admin-sports-heading-mobile.png", fullPage: false });
+  await liveAdmin.setViewportSize({ width: 1440, height: 960 });
+  await liveAdmin.screenshot({ path: "artifacts/admin-sports-heading-desktop.png", fullPage: false });
   await liveAdmin.close();
 
   console.log("Admin redesign desktop/mobile checks passed.");
