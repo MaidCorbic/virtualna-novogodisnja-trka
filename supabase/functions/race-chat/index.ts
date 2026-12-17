@@ -1197,16 +1197,26 @@ Deno.serve(async (req: Request) => {
     if (action === "admin_list") {
       const admin = await getAdmin();
       if (admin.error) return admin.error;
-      const [messages, reportsResult, auditResult] = await Promise.all([
+      const [messages, reportsResult, auditResult, mutesResult] = await Promise.all([
         listMessages(null, true),
         db.from("race_chat_reports").select("id,message_id,reporter_participant_id,reason,status,created_at")
           .eq("status", "open").order("created_at", { ascending: false }).limit(100),
         db.from("race_chat_moderation_audit").select("id,actor_user_id,action,message_id,target_participant_id,report_id,details,created_at")
-          .order("created_at", { ascending: false }).limit(50)
+          .order("created_at", { ascending: false }).limit(50),
+        db.from("race_chat_mutes").select("participant_id,muted_until,reason").gt("muted_until", new Date().toISOString())
+          .order("muted_until", { ascending: true }).limit(100)
       ]);
       if (reportsResult.error) throw reportsResult.error;
       if (auditResult.error) throw auditResult.error;
-      return json(200, { success: true, messages, reports: reportsResult.data || [], audit: auditResult.data || [] });
+      if (mutesResult.error) throw mutesResult.error;
+      const mutedIds = (mutesResult.data || []).map(row => row.participant_id);
+      const { data: mutedProfiles, error: mutedProfilesError } = mutedIds.length
+        ? await db.from("participants").select("id,bib_number,participant_code").in("id", mutedIds)
+        : { data: [], error: null };
+      if (mutedProfilesError) throw mutedProfilesError;
+      const mutedLabels = Object.fromEntries((mutedProfiles || []).map(p => [p.id, bibLabel(p.bib_number, p.participant_code)]));
+      const mutes = (mutesResult.data || []).map(row => ({ ...row, participant_label: mutedLabels[row.participant_id] || "Učesnik" }));
+      return json(200, { success: true, messages, reports: reportsResult.data || [], audit: auditResult.data || [], mutes });
     }
 
     if (action === "moderate") {
