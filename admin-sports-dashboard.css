@@ -2684,3 +2684,78 @@ body {
     gap: 8px;
   }
 }
+
+
+/* DASHBOARD STAT CARDS — centered alignment and stronger mobile typography */
+#dashboard .stats-grid .stat-card {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  padding: 24px 18px !important;
+  text-align: center !important;
+}
+#dashboard .stats-grid .stat-card > span,
+#dashboard .stats-grid .stat-card > strong,
+#dashboard .stats-grid .stat-card > small {
+  display: block;
+  width: 100%;
+  margin-inline: auto !important;
+  text-align: center !important;
+}
+#dashboard .stats-grid .stat-card > span {
+  color: var(--ink-soft) !important;
+  font-size: 11px !important;
+  font-weight: 850 !important;
+  line-height: 1.45 !important;
+  letter-spacing: .09em !important;
+  text-wrap: balance;
+}
+#dashboard .stats-grid .stat-card > strong {
+  margin-block: 2px !important;
+  color: var(--ink) !important;
+  font-family: Sora, Inter, sans-serif !important;
+  font-size: clamp(36px, 3.2vw, 48px) !important;
+  font-weight: 850 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.06em !important;
+  font-variant-numeric: tabular-nums;
+}
+#dashboard .stats-grid .stat-card > small {
+  color: var(--muted) !important;
+  font-size: 12px !important;
+  font-weight: 550 !important;
+  line-height: 1.5 !important;
+  text-wrap: balance;
+}
+@media (max-width: 680px) {
+  #dashboard .stats-grid .stat-card {
+    min-height: 170px !important;
+    padding: 19px 13px !important;
+    gap: 10px !important;
+    border-radius: 15px !important;
+  }
+  #dashboard .stats-grid .stat-card > span {
+    font-size: 11px !important;
+    letter-spacing: .075em !important;
+  }
+  #dashboard .stats-grid .stat-card > strong {
+    font-size: clamp(34px, 8vw, 42px) !important;
+  }
+  #dashboard .stats-grid .stat-card > small {
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+  }
+}
+@media (max-width: 380px) {
+  #dashboard .stats-grid { gap: 8px !important; }
+  #dashboard .stats-grid .stat-card {
+    min-height: 156px !important;
+    padding: 15px 9px !important;
+    gap: 8px !important;
+  }
+  #dashboard .stats-grid .stat-card > span { font-size: 9.5px !important; }
+  #dashboard .stats-grid .stat-card > strong { font-size: 31px !important; }
+  #dashboard .stats-grid .stat-card > small { font-size: 10px !important; }
+}
