@@ -53,3 +53,7 @@
 @media(max-width:640px){.race-chat-dm-item{grid-template-columns:minmax(0,1fr);gap:2px}.race-chat-dm-item-actions{justify-content:flex-end;padding:0 5px 5px}.race-chat-dm-preference{min-height:32px}.race-chat-dm-filter{min-height:40px}}
 
 .race-chat-dm-muted{color:#d7b879!important;font-size:10px!important;font-weight:800!important}
+
+.race-chat-dm-inline-editor{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:8px}
+.race-chat-dm-inline-editor-input{grid-column:1/-1;width:100%;min-width:0;min-height:52px;padding:8px;border:1px solid rgba(187,151,91,.4);border-radius:8px;background:rgba(255,255,255,.08);color:inherit;font:inherit;resize:vertical}
+.race-chat-dm-inline-editor button{min-height:32px;padding:5px 9px;border:1px solid rgba(187,151,91,.35);border-radius:7px;background:rgba(30,110,100,.18);color:inherit;font-size:10px;font-weight:800;cursor:pointer}
