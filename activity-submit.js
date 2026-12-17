@@ -673,6 +673,12 @@ if (form) {
     const data = new FormData(form);
     const submissionMethod = String(data.get("submission_method") || "evidence");
     const file = data.get("proof");
+    if (String(data.get("activity_type") || "") === "running" && !String(data.get("duration") || "").trim()) {
+      message.textContent = t("Za trčanje je potrebno unijeti ukupno trajanje aktivnosti kako bi se izračunao pravilan tempo po kilometru.");
+      message.classList.add("activity-submit-error");
+      form.querySelector('[name="duration"]')?.focus();
+      return;
+    }
 
     if (String(data.get("participant_name") || "").trim().length < 2) {
       message.textContent = t("Odaberi ime i prezime učesnika.");
