@@ -617,7 +617,7 @@ function renderLeaderboardLanguage() {
   if (leaderboardDescription) leaderboardDescription.textContent = labels.description;
   renderLeaderboardPodium();
   if (leaderboardState) leaderboardState.textContent = labels.provisional;
-  if (leaderboardFootnote) leaderboardFootnote.textContent = labels.footnote;
+  if (leaderboardFootnote) leaderboardFootnote.textContent = labels.footnote + " " + labels.paceNote;
   if (clubRankingTitle) clubRankingTitle.textContent = labels.clubsTitle;
 }
 
