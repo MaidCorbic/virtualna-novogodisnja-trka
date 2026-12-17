@@ -669,7 +669,7 @@ function mount({ invoke, sessionToken }) {
     dmEmpty.hidden = true;
     dmWindow.hidden = false;
     dmPanel.classList.add("has-open-conversation");
-    dmList.querySelectorAll(".race-chat-dm-item").forEach(button => {
+    dmList.querySelectorAll(".race-chat-dm-open").forEach(button => {
       button.classList.toggle("is-active", button.dataset.conversationId === id);
     });
     dmMessageSignature = "";
