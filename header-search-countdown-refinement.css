@@ -193,3 +193,10 @@
   .site-header .brand-copy small{font-size:6.5px;letter-spacing:.035em}
   .site-header .mobile-header-social{margin-left:auto}
 }
+
+@media(max-width:359px){
+  .site-header .mobile-header-facebook,
+  .site-header .mobile-header-instagram{display:inline-grid!important}
+  .site-header .brand-edition-separator,
+  .site-header .brand-edition-mark{display:none!important}
+}
