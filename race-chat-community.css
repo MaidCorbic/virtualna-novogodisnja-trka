@@ -51,3 +51,5 @@
 .race-chat-dm-message-action.is-danger{color:#f4a5a5}
 .race-chat-dm-receipt{font-weight:800;color:#71d6bd}
 @media(max-width:640px){.race-chat-dm-item{grid-template-columns:minmax(0,1fr);gap:2px}.race-chat-dm-item-actions{justify-content:flex-end;padding:0 5px 5px}.race-chat-dm-preference{min-height:32px}.race-chat-dm-filter{min-height:40px}}
+
+.race-chat-dm-muted{color:#d7b879!important;font-size:10px!important;font-weight:800!important}
