@@ -323,13 +323,17 @@ async function openParticipantDetails(participant) {
     typeLabel.append(type);
     const distanceLabel=element("label","","Udaljenost (km)");
     const distance=element("input","");distance.name="distance_km";distance.type="number";distance.min="0.01";distance.max="1000";distance.step="0.01";distance.inputMode="decimal";distance.required=true;distanceLabel.append(distance);
+    const durationLabel=element("label","","Trajanje aktivnosti (obavezno za trčanje i hodanje)");
+    const duration=element("input","");duration.name="duration";duration.type="text";duration.inputMode="text";duration.placeholder="MM:SS ili HH:MM:SS";duration.autocomplete="off";duration.pattern="([0-9]{1,3}:)?[0-5]?[0-9]:[0-5][0-9]";durationLabel.append(duration);
+    const syncDurationRequirement=()=>{const required=["running","walking"].includes(type.value);duration.required=required;durationLabel.hidden=!required;};
+    type.addEventListener("change",syncDurationRequirement);syncDurationRequirement();
     const dateLabel=element("label","","Datum aktivnosti");
     const date=element("input","");date.name="activity_date";date.type="date";date.required=true;date.value=dateKeyInTuzla(new Date().toISOString());dateLabel.append(date);
     const noteLabel=element("label","admin-manual-activity-note","Napomena (opcionalno)");
     const note=element("textarea","");note.name="participant_note";note.rows=2;note.maxLength=500;note.placeholder="Napomena organizatora…";noteLabel.append(note);
     const submit=element("button","button button-primary","Sačuvaj ručni unos");submit.type="submit";
     const status=element("p","status-message");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
-    form.append(typeLabel,distanceLabel,dateLabel,noteLabel,submit,status);
+    form.append(typeLabel,distanceLabel,durationLabel,dateLabel,noteLabel,submit,status);
     form.addEventListener("submit",async event=>{
       event.preventDefault();
       if(submit.disabled||!form.reportValidity())return;
@@ -338,14 +342,14 @@ async function openParticipantDetails(participant) {
       try{
         const requestId=crypto.randomUUID();
         const {data,error}=await raceSupabase.functions.invoke("admin-submit-activity",{body:{
-          participant_id:participant.id,activity_type:type.value,distance_km:Number(distance.value),
+          participant_id:participant.id,activity_type:type.value,distance_km:Number(distance.value),duration:duration.value.trim(),
           activity_date:date.value,participant_note:note.value.trim(),submission_request_id:requestId
         }});
         if(error)throw error;
         if(!data?.success||!data?.submission_id)throw new Error(data?.error||"Serverska potvrda unosa nije vraćena.");
         await writeAuditLog("admin_manual_activity_created","activity",data.submission_id,"Administrator je ručno evidentirao aktivnost za trkača",{
           participant_id:participant.id,participant_code:participant.participant_code,distance_km:Number(distance.value),
-          activity_type:type.value,activity_date:date.value
+          activity_type:type.value,activity_date:date.value,duration:duration.value.trim()||null
         });
         setMessage(status,"Aktivnost je zaprimljena i čeka pregled organizatora.","success");
         form.reset();date.value=dateKeyInTuzla(new Date().toISOString());
