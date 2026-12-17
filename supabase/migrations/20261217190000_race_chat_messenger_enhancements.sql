@@ -2,6 +2,8 @@
 -- All access remains server-mediated by the race-chat Edge Function.
 alter table public.race_chat_direct_messages
   add column if not exists delivered_at timestamptz;
+alter table public.race_chat_messages
+  add column if not exists edited_at timestamptz;
 
 alter table public.race_chat_direct_reactions
   drop constraint if exists race_chat_direct_reactions_reaction_check;
