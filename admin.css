@@ -1895,3 +1895,12 @@ html[data-admin-theme="dark"] .race-chat-admin-mutes h3,html[data-admin-theme="d
   .admin-operations-centre .operations-form-row { grid-template-columns: minmax(0, 1fr); }
   .admin-operations-centre .operations-reminders { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Campaign rich-text editor */
+.campaign-editor{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.campaign-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3%,var(--paper))}
+.campaign-toolbar button{min-height:34px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:700 11px Inter,sans-serif;cursor:pointer}
+.campaign-toolbar button:disabled{opacity:.5;cursor:wait}.campaign-toolbar-separator{width:1px;height:22px;background:var(--line);margin:0 3px}
+.campaign-message-editor{min-height:190px;max-height:420px;overflow:auto;padding:14px;color:var(--ink);font:500 13px/1.65 Inter,sans-serif;outline:none}
+.campaign-message-editor:empty:before{content:attr(data-placeholder);color:var(--muted);pointer-events:none}.campaign-message-editor img{max-width:100%;height:auto;border-radius:10px}.campaign-message-editor a{color:var(--accent);text-decoration:underline}
+.campaign-editor-field>label{display:block;margin-bottom:7px;color:var(--ink-soft);font-size:10px;font-weight:800}
