@@ -1831,15 +1831,15 @@
     </header>
 
     <div class="ny-privacy-highlights" aria-label="Ključne informacije o privatnosti">
-      <article class="ny-privacy-highlight">
+      <article class="ny-privacy-highlight privacy-overview-card">
         <span class="ny-privacy-highlight-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.5 12 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <span class="ny-privacy-highlight-copy"><small>SVRHA</small><strong>Samo za događaj</strong><em>Prijave, rezultati, komunikacija i priznanja.</em></span>
       </article>
-      <article class="ny-privacy-highlight">
+      <article class="ny-privacy-highlight privacy-overview-card">
         <span class="ny-privacy-highlight-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
         <span class="ny-privacy-highlight-copy"><small>PRIVATNOST</small><strong>Dokazi nisu javni</strong><em>Fotografije i prilozi dostupni su samo ovlaštenima.</em></span>
       </article>
-      <article class="ny-privacy-highlight">
+      <article class="ny-privacy-highlight privacy-overview-card">
         <span class="ny-privacy-highlight-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <span class="ny-privacy-highlight-copy"><small>ČUVANJE PODATAKA</small><strong>Određeni rokovi</strong><em>Prijave 12 mjeseci; dokazi 90 dana nakon objave konačnih rezultata.</em></span>
       </article>
@@ -2676,6 +2676,84 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
     font-size: 11px !important;
     font-weight: 900 !important;
     font-variant-numeric: tabular-nums !important;
+  }
+}
+
+/* Desktop timeline: keep all milestone numbers in the same left grid track. */
+@media (min-width: 761px) {
+  html body #rokovi .date-timeline > .date-row,
+  html body #rokovi .date-timeline > .date-row.featured,
+  html body #rokovi .date-timeline > .date-row.date-main-path,
+  html body #rokovi .date-timeline > .date-row.date-extended-path,
+  html body #rokovi .date-timeline > .date-row.date-finish-path {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: 44px minmax(0, 1fr) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+  }
+
+  html body #rokovi .date-timeline > .date-row > .date-marker {
+    position: static !important;
+    inset: auto !important;
+    display: grid !important;
+    grid-column: 1 !important;
+    grid-row: 1 / span 20 !important;
+    justify-self: start !important;
+    align-self: start !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+
+  html body #rokovi .date-timeline > .date-row > div:not(.date-marker) {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Desktop archive: fixed shared card geometry keeps all ten postcards aligned. */
+@media (min-width: 761px) {
+  html body #tuzla-postcards .tuzla-postcards-grid {
+    align-items: stretch !important;
+    grid-auto-rows: 420px !important;
+  }
+
+  html body #tuzla-postcards .tuzla-postcard {
+    height: 420px !important;
+    min-height: 420px !important;
+    max-height: 420px !important;
+  }
+
+  html body #tuzla-postcards .tuzla-postcard-inner {
+    display: grid !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 420px !important;
+    max-height: 420px !important;
+    box-sizing: border-box !important;
+  }
+
+  html body #tuzla-postcards .tuzla-postcard-face {
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    box-sizing: border-box !important;
   }
 }
 </style>
