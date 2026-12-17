@@ -2681,11 +2681,11 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
 
 /* Desktop timeline: keep all milestone numbers in the same left grid track. */
 @media (min-width: 761px) {
-  html body #rokovi .date-timeline > .date-row,
-  html body #rokovi .date-timeline > .date-row.featured,
-  html body #rokovi .date-timeline > .date-row.date-main-path,
-  html body #rokovi .date-timeline > .date-row.date-extended-path,
-  html body #rokovi .date-timeline > .date-row.date-finish-path {
+  html body #glavni-sadrzaj #rokovi .date-timeline > .date-row,
+  html body #glavni-sadrzaj #rokovi .date-timeline > .date-row.featured,
+  html body #glavni-sadrzaj #rokovi .date-timeline > .date-row.date-main-path,
+  html body #glavni-sadrzaj #rokovi .date-timeline > .date-row.date-extended-path,
+  html body #glavni-sadrzaj #rokovi .date-timeline > .date-row.date-finish-path {
     position: relative !important;
     display: grid !important;
     grid-template-columns: 44px minmax(0, 1fr) !important;
@@ -2699,7 +2699,7 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
     box-sizing: border-box !important;
   }
 
-  html body #rokovi .date-timeline > .date-row > .date-marker {
+  html body #glavni-sadrzaj #rokovi .date-timeline > .date-row > .date-marker {
     position: static !important;
     inset: auto !important;
     display: grid !important;
@@ -2718,7 +2718,7 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
     transform: none !important;
   }
 
-  html body #rokovi .date-timeline > .date-row > div:not(.date-marker) {
+  html body #glavni-sadrzaj #rokovi .date-timeline > .date-row > div:not(.date-marker) {
     grid-column: 2 !important;
     grid-row: 1 !important;
     min-width: 0 !important;
