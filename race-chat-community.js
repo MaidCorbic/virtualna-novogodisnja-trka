@@ -408,19 +408,20 @@ function mount({ invoke, sessionToken }) {
       const copy = el("span", "race-chat-dm-item-copy");
       const titleRow = el("span", "race-chat-dm-item-title");
       titleRow.append(el("strong", "", conversation.label), el("time", "", formatTime(conversation.last_message_at)));
-      if (Number(conversation.unread_count) > 0) {
+      if (Number(conversation.unread_count) > 0 && conversation.is_muted !== true) {
         const unread = el("span", "race-chat-dm-unread", Number(conversation.unread_count) > 99 ? "99+" : String(conversation.unread_count));
         unread.setAttribute("aria-label", conversation.unread_count + " nepročitanih poruka");
         titleRow.append(unread);
       }
       copy.append(titleRow, el("small", "", conversation.last_message || "Započni razgovor"));
+      if (conversation.is_muted) copy.append(el("small", "race-chat-dm-muted", "Razgovor je utišan"));
       button.append(avatar, copy);
       button.addEventListener("click", () => openConversation(conversation.id, conversation.label, conversation.avatar_url));
       const actions = el("div", "race-chat-dm-item-actions");
       const controls = [
         ["is_favorite", conversation.is_favorite === true, conversation.is_favorite ? "★" : "☆", conversation.is_favorite ? "Ukloni iz favorita" : "Dodaj u favorite"],
         ["is_archived", conversation.is_archived === true, conversation.is_archived ? "Vrati" : "Arhiviraj", conversation.is_archived ? "Vrati iz arhive" : "Arhiviraj razgovor"],
-        ["is_muted", conversation.is_muted === true, conversation.is_muted ? "Utišan" : "Zvuk", conversation.is_muted ? "Uključi obavijesti u aplikaciji" : "Utišaj razgovor"]
+        ["is_muted", conversation.is_muted === true, conversation.is_muted ? "Utišan" : "Utišaj", conversation.is_muted ? "Prikaži oznake nepročitanih poruka" : "Sakrij oznake nepročitanih poruka"]
       ];
       for (const [field, active, label, aria] of controls) {
         const control = el("button", "race-chat-dm-preference" + (active ? " is-active" : ""), label);
