@@ -8,6 +8,28 @@ declare
   v_public_stats jsonb;
   v_updated_by_nullable text;
 begin
+  -- Activity email authentication rate limiting must persist in a server-only table.
+  if to_regclass('public.activity_email_auth_rate_limits') is null then
+    raise exception 'Missing public.activity_email_auth_rate_limits table.';
+  end if;
+  if to_regprocedure('public.consume_activity_email_auth_rate_limit(text,text)') is null then
+    raise exception 'Missing public.consume_activity_email_auth_rate_limit(text,text).';
+  end if;
+  if has_table_privilege('anon', 'public.activity_email_auth_rate_limits', 'SELECT')
+     or has_table_privilege('authenticated', 'public.activity_email_auth_rate_limits', 'SELECT')
+     or not has_table_privilege('service_role', 'public.activity_email_auth_rate_limits', 'SELECT,INSERT,UPDATE,DELETE') then
+    raise exception 'Activity email rate-limit table privileges must remain service-role-only.';
+  end if;
+  if has_function_privilege('anon', 'public.consume_activity_email_auth_rate_limit(text,text)', 'EXECUTE')
+     or has_function_privilege('authenticated', 'public.consume_activity_email_auth_rate_limit(text,text)', 'EXECUTE')
+     or not has_function_privilege('service_role', 'public.consume_activity_email_auth_rate_limit(text,text)', 'EXECUTE') then
+    raise exception 'Activity email rate-limit RPC must be executable only by service_role.';
+  end if;
+  v_definition := pg_get_functiondef('public.consume_activity_email_auth_rate_limit(text,text)'::regprocedure);
+  if position('v_ip <= 15' in v_definition) = 0 or position('v_email <= 8' in v_definition) = 0 then
+    raise exception 'Activity email rate-limit thresholds have drifted from 15/IP and 8/email per hour.';
+  end if;
+
   -- All six function definitions introduced or replaced by the migration exist.
   if to_regprocedure('public.admin_club_stats()') is null then
     raise exception 'Missing function public.admin_club_stats()';
