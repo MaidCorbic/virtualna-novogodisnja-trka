@@ -116,6 +116,11 @@ try {
       "leaderboard-" + width + ": pace stays unavailable when no running duration exists"
     );
     assert.equal(
+      await page.locator("#poredak tbody tr.leaderboard-participant-row").nth(2).locator(".leaderboard-pace").textContent(),
+      "—",
+      "leaderboard-" + width + ": missing/zero pace never renders as 0:00"
+    );
+    assert.equal(
       await page.locator("#poredak .leaderboard-new-badge").count(),
       1,
       "leaderboard-" + width + ": the genuinely new participant is marked on the first page"
