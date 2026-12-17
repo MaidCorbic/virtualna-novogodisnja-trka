@@ -45,6 +45,8 @@ assert.ok(!edge.includes("web-push") && !edge.includes("VAPID_") && !edge.includ
   "The chat Edge Function must not contain push notification delivery code");
 assert.ok(edge.includes(".filter((id: string) => /^[0-9a-f-]{36}$/i.test(id))"),
   "Synthetic system-event ids must be excluded before querying UUID-backed reaction and read tables");
+assert.ok(edge.includes("!item.is_system && !item.is_mine && !item.read_by_me") && edge.includes("!item.is_system && !item.is_mine && !item.read_by_me).length"),
+  "Synthetic system events must never be marked read or counted as unread UUID messages");
 
 assert.ok(widget.includes("is-new-message") && widget.includes('playUiSound("activity")'),
   "Incoming messages must show a visual marker and play the optional in-app sound");
