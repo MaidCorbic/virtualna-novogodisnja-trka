@@ -640,6 +640,12 @@ Deno.serve(async (req: Request) => {
         .update({ deleted_at: new Date().toISOString() })
         .eq("id", messageId).eq("sender_participant_id", session.participant.id);
       if (deleteError) throw deleteError;
+      const [{ error: reactionCleanupError }, { error: readCleanupError }] = await Promise.all([
+        db.from("race_chat_direct_reactions").delete().eq("message_id", messageId),
+        db.from("race_chat_direct_reads").delete().eq("message_id", messageId)
+      ]);
+      if (reactionCleanupError) throw reactionCleanupError;
+      if (readCleanupError) throw readCleanupError;
       if (target.attachment_path && target.attachment_type === "voice") {
         const { error: storageError } = await db.storage.from("race-chat-voice").remove([target.attachment_path]);
         if (storageError) console.warn("Private voice attachment cleanup failed:", storageError.message);
