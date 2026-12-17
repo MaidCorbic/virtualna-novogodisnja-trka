@@ -43,3 +43,45 @@ async function loadReminders(){
 }
 async function initialize(){try{authorized=await requireSuperAdmin();const section=$("#admin-operations-centre");if(!authorized){if(section)section.hidden=true;return;}if(section)section.hidden=false;await Promise.all([loadSettings(),loadReminders()]);}catch(err){status("#event-controls-status","Centar nije dostupan: "+err.message,"error");}}
 raceSupabase.auth.getSession().then(({data})=>{if(data?.session)initialize();});raceSupabase.auth.onAuthStateChange((event,session)=>{if(session&&(event==="SIGNED_IN"))setTimeout(initialize,0);if(event==="SIGNED_OUT"){authorized=false;const section=$("#admin-operations-centre");if(section)section.hidden=true;}});
+
+
+const singleEmailForm=$("#operations-single-email-form");
+singleEmailForm?.addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!authorized)return;
+ const form=event.currentTarget,values=new FormData(form),button=form.querySelector('[type="submit"]');
+ const recipient=String(values.get("recipient_email")||"").trim().toLowerCase();
+ const name=String(values.get("recipient_name")||"").trim();
+ const subject=String(values.get("subject")||"").trim();
+ const message=String(values.get("message")||"").trim();
+ if(!recipient||subject.length<3||message.length<5){
+  status("#operations-single-email-status","Provjeri e-mail adresu, naslov i poruku (najmanje 5 znakova).","error");
+  return;
+ }
+ if(!confirm("Dodati individualni e-mail u red za slanje na adresu "+recipient+"?"))return;
+ button.disabled=true;
+ status("#operations-single-email-status","Pripremam individualnu poruku…");
+ try{
+  const {data,error}=await raceSupabase.rpc("admin_queue_single_email",{
+   p_recipient_email:recipient,
+   p_recipient_name:name||null,
+   p_subject:subject,
+   p_message:message
+  });
+  if(error)throw error;
+  if(!data)throw new Error("Poruka nije dodana u red za dostavu.");
+  await raceSupabase.rpc("admin_write_audit_log",{
+   p_action:"individual_email_queued",
+   p_entity_type:"email_outbox",
+   p_entity_id:String(data),
+   p_summary:"Organizator pripremio individualni e-mail",
+   p_metadata:{recipient_email:recipient,subject}
+  });
+  status("#operations-single-email-status","Poruka za "+recipient+" je dodana u red za slanje. Status prati u Centru e-mailova.","success");
+  form.reset();
+ }catch(error){
+  status("#operations-single-email-status","Poruka nije pripremljena: "+(error?.message||"nepoznata greška"),"error");
+ }finally{
+  button.disabled=false;
+ }
+});
