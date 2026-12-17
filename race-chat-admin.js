@@ -25,6 +25,13 @@ const dateLabel = value => {
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? "" : new Intl.DateTimeFormat("bs-BA", { dateStyle: "short", timeStyle: "short" }).format(date);
 };
+const mutesHost = node("section", "race-chat-admin-mutes");
+mutesHost.setAttribute("aria-label", "Aktivna ograničenja učesnika");
+mutesHost.append(node("h3", "", "Aktivna privremena ograničenja"));
+const auditHost = node("section", "race-chat-admin-audit");
+auditHost.setAttribute("aria-label", "Evidencija moderatorskih radnji");
+auditHost.append(node("h3", "", "Evidencija moderatorskih radnji"));
+reportsHost?.parentElement?.append(mutesHost, auditHost);
 const setStatus = (value, kind = "") => {
   if (!status) return;
   status.textContent = value;
@@ -99,10 +106,12 @@ function renderMessages(items) {
     hide.addEventListener("click", () => moderate(item, item.hidden_at ? "unhide" : "hide", hide));
     actions.append(pin, hide);
     if (item.sender_role === "runner" && item.participant_id) {
-      const mute = node("button", "", "Utišaj 1 h");
-      mute.type = "button";
-      mute.addEventListener("click", () => muteUser(item, mute));
-      actions.append(mute);
+      for (const [minutes, label] of [[15, "15 min"], [60, "1 h"], [1440, "24 h"], [10080, "7 dana"]]) {
+        const mute = node("button", "", "Utišaj " + label);
+        mute.type = "button";
+        mute.addEventListener("click", () => muteUser(item, minutes, mute));
+        actions.append(mute);
+      }
     }
     card.append(head, text);
     if (item.reactions?.length) card.append(node("p","race-chat-admin-reactions",item.reactions.map(r=>r.emoji+" "+r.count).join(" · ")));
@@ -168,14 +177,45 @@ async function moderate(item, operation, button) {
     button.disabled = false;
   }
 }
-async function muteUser(item, button) {
+async function muteUser(item, minutes, button) {
   button.disabled = true;
   try {
-    await invoke({ action: "mute", message_id: item.id, minutes: 60 });
-    setStatus("Učesniku je privremeno ograničeno slanje poruka na jedan sat.", "success");
+    await invoke({ action: "mute", message_id: item.id, minutes });
+    const label = minutes === 15 ? "15 minuta" : minutes === 60 ? "jedan sat" : minutes === 1440 ? "24 sata" : "sedam dana";
+    setStatus("Učesniku je privremeno ograničeno slanje poruka na " + label + ".", "success");
+    await load();
   } catch (error) {
     setStatus(error?.message || "Ograničenje trenutno nije moguće postaviti.", "error");
     button.disabled = false;
+  }
+}
+function renderMutes(items) {
+  mutesHost.replaceChildren(node("h3", "", "Aktivna privremena ograničenja"));
+  if (!items.length) { mutesHost.append(node("p", "race-chat-admin-empty", "Nema aktivnih ograničenja.")); return; }
+  for (const item of items) {
+    const row = node("article", "race-chat-admin-mute");
+    row.append(node("strong", "", item.participant_label || "Učesnik"));
+    row.append(node("small", "", "Do " + dateLabel(item.muted_until)));
+    const remove = node("button", "", "Ukloni ograničenje");
+    remove.type = "button";
+    remove.addEventListener("click", async () => {
+      remove.disabled = true;
+      try { await invoke({ action: "unmute", participant_id: item.participant_id }); await load(); setStatus("Ograničenje je uklonjeno.", "success"); }
+      catch (error) { remove.disabled = false; setStatus(error?.message || "Ograničenje nije moguće ukloniti.", "error"); }
+    });
+    row.append(remove);
+    mutesHost.append(row);
+  }
+}
+function renderAudit(items) {
+  auditHost.replaceChildren(node("h3", "", "Evidencija moderatorskih radnji"));
+  if (!items.length) { auditHost.append(node("p", "race-chat-admin-empty", "Još nema evidentiranih moderatorskih radnji.")); return; }
+  const labels = { pin: "Poruka zakačena", unpin: "Pin uklonjen", hide: "Poruka skrivena", unhide: "Poruka vraćena", mute: "Učesnik privremeno utišan", unmute: "Ograničenje uklonjeno", report_resolved: "Prijava riješena", report_dismissed: "Prijava odbačena" };
+  for (const item of items) {
+    const row = node("article", "race-chat-admin-audit-row");
+    row.append(node("strong", "", labels[item.action] || item.action));
+    row.append(node("small", "", dateLabel(item.created_at) + (item.message_id ? " · poruka " + item.message_id.slice(0, 8) : "") + (item.target_participant_id ? " · učesnik " + item.target_participant_id.slice(0, 8) : "")));
+    auditHost.append(row);
   }
 }
 async function load() {
@@ -186,7 +226,9 @@ async function load() {
     const data = await invoke({ action: "admin_list" });
     renderMessages(Array.isArray(data.messages) ? data.messages : []);
     renderReports(Array.isArray(data.reports) ? data.reports : []);
-    if (count) count.textContent = (data.messages?.length || 0) + " poruka · " + (data.reports?.length || 0) + " prijava";
+    renderMutes(Array.isArray(data.mutes) ? data.mutes : []);
+    renderAudit(Array.isArray(data.audit) ? data.audit : []);
+    if (count) count.textContent = (data.messages?.length || 0) + " poruka · " + (data.reports?.length || 0) + " prijava · " + (data.mutes?.length || 0) + " ograničenja";
     setStatus("Podaci su ažurirani.", "success");
   } catch (error) {
     setStatus(error?.message || "Moderatorski prikaz trenutno nije dostupan.", "error");
