@@ -449,11 +449,17 @@ function renderLeaderboardPodium() {
 }
 
 function formatLeaderboardPace(rawSeconds) {
-  const total = Math.round(Number(rawSeconds));
-  if (!Number.isFinite(total) || total <= 0) return "—";
-  const minutes = Math.floor(total / 60);
-  const seconds = total % 60;
-  return minutes + ":" + String(seconds).padStart(2, "0");
+  const secondsPerKm = Number(rawSeconds);
+  if (!Number.isFinite(secondsPerKm) || secondsPerKm <= 0) return "—";
+  const total = Math.round(secondsPerKm);
+  return Math.floor(total / 60) + ":" + String(total % 60).padStart(2, "0");
+}
+
+// Missing or invalid duration must remain unavailable, never display as 0:00.
+function getLeaderboardPace(entry) {
+  const value = entry?.average_pace_seconds_per_km;
+  if (value === null || value === undefined || value === "") return "—";
+  return formatLeaderboardPace(value);
 }
 
 function renderLeaderboard(rows) {
@@ -506,9 +512,7 @@ function renderLeaderboard(rows) {
       entry.display_name || "Učesnik",
       new Intl.NumberFormat(document.documentElement.lang || "bs").format(Number(entry.activity_count || 0)),
       new Intl.NumberFormat(document.documentElement.lang || "bs", { maximumFractionDigits: 2 }).format(Number(entry.total_km || 0)),
-      Number(entry.average_pace_seconds_per_km) > 0
-        ? formatLeaderboardPace(entry.average_pace_seconds_per_km)
-        : "—",
+      getLeaderboardPace(entry),
       String(entry.club_name || "").trim()
     ];
     values.forEach((value, cellIndex) => {
