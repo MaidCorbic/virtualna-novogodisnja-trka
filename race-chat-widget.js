@@ -210,6 +210,7 @@ function mount() {
   let preferences = { activity:true, sound:true, muted:false, darkMode:false, largeText:false, reduceMotion:false, bgColors:["#f4f8fb","#eaf5f2","#ffffff"] };
   try { preferences = { ...preferences, ...JSON.parse(localStorage.getItem(prefKey) || "{}") }; } catch {}
   let previousMessageIds = new Set();
+  let incomingMessageIds = new Set();
   let firstMessageLoad = true;
   let canClearChat = false;
   let currentProfileName = "Ime i prezime";
@@ -340,7 +341,7 @@ function mount() {
       }
       const senderRole = item.sender_role === "guest" ? "guest" : item.sender_role === "organizer" ? "organizer" : "runner";
       const roleLabel = senderRole === "guest" ? "GOST" : senderRole === "organizer" ? "ORGANIZATOR" : "TRKAČ";
-      const row = make("article", "race-messenger-message is-" + senderRole + (item.is_mine ? " is-mine" : ""));
+      const row = make("article", "race-messenger-message is-" + senderRole + (item.is_mine ? " is-mine" : "") + (incomingMessageIds.has(item.id) ? " is-new-message" : ""));
       row.dataset.messageId = item.id;
       const bubble = make("div", "race-messenger-bubble");
       const meta = make("div", "race-messenger-meta");
@@ -447,8 +448,9 @@ function mount() {
         const result = await invoke({ action:"list", session_token:sessionToken, mark_seen:!panel.hidden });
         if (!active) return;
         const messages = Array.isArray(result.messages) ? result.messages : [];
-        const hasNewIncoming = !firstMessageLoad && messages.some(m => !previousMessageIds.has(m.id) && !m.is_mine);
-        if (hasNewIncoming && !document.hidden) playUiSound("activity");
+        const newlyArrived = firstMessageLoad ? [] : messages.filter(m => !previousMessageIds.has(m.id) && !m.is_mine && !m.is_system);
+        incomingMessageIds = new Set(newlyArrived.map(m => m.id));
+        if (newlyArrived.length && !document.hidden) playUiSound("activity");
         previousMessageIds = new Set(messages.map(m => m.id));
         firstMessageLoad = false;
         render(messages);
