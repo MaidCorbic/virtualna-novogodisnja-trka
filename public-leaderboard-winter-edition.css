@@ -1049,3 +1049,45 @@ html[data-theme="light"] #poredak .leaderboard-bib-number{
   }
   html body #poredak .leaderboard-table td.leaderboard-pace { white-space: nowrap !important; }
 }
+
+/* Clear, consent-neutral medal CTA above the public ranking. */
+html body #glavni-sadrzaj #rezultati .medal-action-card {
+  display:flex; align-items:center; justify-content:space-between; gap:22px;
+  width:100%; max-width:1080px; min-width:0; margin:22px auto 26px; padding:20px 24px;
+  box-sizing:border-box; border:1px solid rgba(139,166,188,.42); border-radius:18px;
+  background:linear-gradient(135deg,#fbfdff 0%,#edf5fa 62%,#f8f3e8 100%);
+  box-shadow:0 12px 28px rgba(19,48,72,.08),inset 0 1px 0 rgba(255,255,255,.9); color:#173a55;
+}
+html body #glavni-sadrzaj #rezultati .medal-action-card__copy { min-width:0; }
+html body #glavni-sadrzaj #rezultati .medal-action-card__eyebrow {
+  display:block; margin-bottom:7px; color:#8a672f; font-size:10px; font-weight:900; letter-spacing:.14em;
+}
+html body #glavni-sadrzaj #rezultati .medal-action-card h3 {
+  margin:0 0 6px; color:#173a55; font-size:clamp(19px,2.2vw,24px); line-height:1.2;
+}
+html body #glavni-sadrzaj #rezultati .medal-action-card p {
+  max-width:690px; margin:0; color:#536d82; font-size:13px; line-height:1.6;
+}
+html body #glavni-sadrzaj #rezultati .medal-action-card > a {
+  display:inline-flex; align-items:center; justify-content:center; gap:10px; flex:0 0 auto;
+  min-height:46px; max-width:100%; padding:11px 16px; border:1px solid #2d668d; border-radius:999px;
+  background:linear-gradient(120deg,#245f88,#153f62); color:#fff !important;
+  font-size:12px; font-weight:850; line-height:1.35; text-align:center; text-decoration:none;
+  box-shadow:0 7px 18px rgba(20,62,95,.18);
+}
+html body #glavni-sadrzaj #rezultati .medal-action-card > a:hover { transform:translateY(-1px); background:linear-gradient(120deg,#2b729d,#194c73); }
+html[data-theme="dark"] body #glavni-sadrzaj #rezultati .medal-action-card {
+  border-color:rgba(123,163,193,.38); background:linear-gradient(135deg,#142d43 0%,#10253a 62%,#2a2a2b 100%);
+  color:#edf5fa; box-shadow:0 14px 30px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.06);
+}
+html[data-theme="dark"] body #glavni-sadrzaj #rezultati .medal-action-card h3 { color:#f0f6fb; }
+html[data-theme="dark"] body #glavni-sadrzaj #rezultati .medal-action-card p { color:#b9cbd8; }
+@media (max-width:760px) {
+  html body #glavni-sadrzaj #rezultati .medal-action-card {
+    flex-direction:column; align-items:stretch; gap:15px; margin:17px auto 22px; padding:17px; border-radius:16px;
+  }
+  html body #glavni-sadrzaj #rezultati .medal-action-card > a { width:100%; box-sizing:border-box; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html body #glavni-sadrzaj #rezultati .medal-action-card > a { transition:none; }
+}
