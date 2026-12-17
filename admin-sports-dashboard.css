@@ -1025,3 +1025,69 @@ body {
   .stats-grid .stat-card strong { font-size: 30px !important; }
   .stats-grid .stat-card small { font-size: 9.5px !important; }
 }
+
+
+/* Activity trends: compact, readable responsive bar chart. */
+#activity-trends-panel .activity-trend-chart {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(42px, 1fr));
+  align-items: end;
+  gap: 9px;
+  min-height: 0 !important;
+  padding: 16px 12px 13px !important;
+  overflow: hidden;
+  background:
+    linear-gradient(to bottom, transparent 24%, color-mix(in srgb, var(--sport-line) 65%, transparent) 25%, transparent 25.5%),
+    linear-gradient(to bottom, transparent 49%, color-mix(in srgb, var(--sport-line) 65%, transparent) 50%, transparent 50.5%),
+    linear-gradient(to bottom, transparent 74%, color-mix(in srgb, var(--sport-line) 65%, transparent) 75%, transparent 75.5%),
+    var(--sport-paper);
+}
+#activity-trends-panel .activity-trend-day {
+  display: grid;
+  grid-template-rows: 18px 104px 18px;
+  align-items: end;
+  justify-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+#activity-trends-panel .activity-trend-day strong {
+  color: var(--sport-ink);
+  font-size: 11px;
+  font-weight: 850;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+#activity-trends-panel .activity-trend-bar {
+  width: min(100%, 30px);
+  min-height: 3px;
+  align-self: end;
+  border-radius: 7px 7px 3px 3px;
+  background: linear-gradient(180deg, var(--sport-blue), color-mix(in srgb, var(--sport-blue) 65%, var(--sport-green)));
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--sport-blue) 18%, transparent);
+}
+#activity-trends-panel .activity-trend-day small {
+  color: var(--sport-muted);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+@media (max-width: 680px) {
+  #activity-trends-panel .activity-trend-chart {
+    grid-template-columns: repeat(auto-fit, minmax(39px, 1fr));
+    gap: 7px 5px;
+    padding: 14px 8px 11px !important;
+    border-radius: 11px;
+  }
+  #activity-trends-panel .activity-trend-day {
+    grid-template-rows: 17px 88px 17px;
+    gap: 5px;
+  }
+  #activity-trends-panel .activity-trend-day strong { font-size: 10px; }
+  #activity-trends-panel .activity-trend-bar { width: min(100%, 25px); }
+  #activity-trends-panel .activity-trend-day small { font-size: 8px; }
+  #activity-trends-panel .table-footnote {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+}
