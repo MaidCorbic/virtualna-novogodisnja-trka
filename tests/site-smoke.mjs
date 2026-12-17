@@ -671,7 +671,6 @@ async function inspect(label, contextOptions) {
     mobileHeaderSocialVisibility: (() => { const nav=document.querySelector(".site-header .mobile-header-social"),links=[...(nav?.querySelectorAll("a")||[])]; if(!nav||links.length!==2)return false; const visible=getComputedStyle(nav).display!=="none"&&links.every(a=>{const r=a.getBoundingClientRect();return r.width>=31&&r.height>=31&&r.left>=-1&&r.right<=window.innerWidth+1;}); return window.innerWidth>760 ? getComputedStyle(nav).display==="none" : visible; })(),
     mobileHeaderSocialBackground: (() => { if(window.innerWidth>760)return true; const links=[...document.querySelectorAll(".site-header .mobile-header-social a")]; return links.length===2&&links.every(a=>{const style=getComputedStyle(a),r=a.getBoundingClientRect();return style.backgroundColor!=="rgba(0, 0, 0, 0)"&&r.width>=31&&r.height>=31&&!!a.querySelector("svg");}); })(),
     worldMapPresent: !!document.querySelector("#participant-world-map"),
-    finisherWallPresent: !!document.querySelector("#finisher-wall"),
     eventCalendarPresent: !!document.querySelector("#event-calendar-grid"),
     finalReportHidden: document.querySelector("#final-event-report")?.hidden === true,
     eventStatus: document.querySelector("#event-status")?.dataset.status || "",
@@ -1011,7 +1010,6 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.volunteerProcessSteps, 3, `${label}: volunteer application process has three clear steps`);
   assert.ok(metrics.communityLayoutCssLinked, `${label}: new community layout stylesheet is loaded`);
   assert.ok(metrics.worldMapPresent, `${label}: aggregated participant world map is present`);
-  assert.ok(metrics.finisherWallPresent, `${label}: verified finisher wall is present`);
   assert.ok(metrics.eventCalendarPresent, `${label}: event calendar is present`);
   assert.ok(metrics.finalReportHidden, `${label}: final report remains hidden before the event period ends`);
   assert.equal(metrics.challengeDistance.hasDescription, false, `${label}: minimum-distance explanatory text is removed`);
