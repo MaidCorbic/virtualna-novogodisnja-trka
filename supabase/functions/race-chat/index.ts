@@ -518,7 +518,7 @@ Deno.serve(async (req: Request) => {
       for (const rows of Object.values(reactionsByMessage)) for (const reaction of rows) reaction.reacted_by = [];
       for (const row of reactionResult.data || []) {
         const aggregate = (reactionsByMessage[row.message_id] || []).find(item => item.emoji === row.reaction);
-        if (aggregate) aggregate.reacted_by.push(reactionLabels[row.participant_id] || "Učesnik");
+        if (aggregate) { aggregate.reacted_by ||= []; aggregate.reacted_by.push(reactionLabels[row.participant_id] || "Učesnik"); }
       }
       const reactionOrder = ["👍", "❤️", "😂", "🔥", "👏", "😍", "🎉", "💪", "😮", "🙏", "💯", "😢"];
       return json(200, { success: true, messages: messages.map(m => ({
