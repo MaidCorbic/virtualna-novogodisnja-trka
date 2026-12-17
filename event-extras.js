@@ -506,21 +506,21 @@ function renderLeaderboard(rows) {
       entry.display_name || "Učesnik",
       new Intl.NumberFormat(document.documentElement.lang || "bs").format(Number(entry.activity_count || 0)),
       new Intl.NumberFormat(document.documentElement.lang || "bs", { maximumFractionDigits: 2 }).format(Number(entry.total_km || 0)),
-      String(entry.club_name || "").trim(),
       Number(entry.average_pace_seconds_per_km) > 0
         ? formatLeaderboardPace(entry.average_pace_seconds_per_km)
-        : "—"
+        : "—",
+      String(entry.club_name || "").trim()
     ];
     values.forEach((value, cellIndex) => {
       const cell = document.createElement("td");
       const header = document.querySelectorAll(".leaderboard-table thead th")[cellIndex];
       cell.dataset.label = header ? header.textContent.trim() : "";
       let participantNameWrap = null;
-      if (cellIndex === 5) {
+      if (cellIndex === 4) {
         cell.className = "leaderboard-pace";
         cell.title = labels.paceHelp;
         cell.textContent = value;
-      } else if (cellIndex === 4) {
+      } else if (cellIndex === 5) {
         cell.className = "leaderboard-club-cell";
         cell.textContent = value || "—";
         if (value) cell.classList.add("leaderboard-club-name");
@@ -611,7 +611,7 @@ function renderLeaderboardLanguage() {
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-pressed", String(active));
   });
-  [labels.rank, labels.code, labels.country, labels.age, document.documentElement.lang === "en" ? "Club" : document.documentElement.lang === "de" ? "Verein" : "Klub", labels.pace].forEach((value, index) => {
+  [labels.rank, labels.code, labels.country, labels.age, labels.pace, document.documentElement.lang === "en" ? "Club" : document.documentElement.lang === "de" ? "Verein" : "Klub"].forEach((value, index) => {
     if (headers[index]) headers[index].textContent = value;
   });
   if (leaderboardDescription) leaderboardDescription.textContent = labels.description;
