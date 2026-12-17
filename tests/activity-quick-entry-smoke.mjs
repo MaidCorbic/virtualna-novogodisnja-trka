@@ -128,7 +128,7 @@ try {
   assert.doesNotMatch(submittedBody, /name="access_token"/);
 
   assert.equal(await page.locator("#activity-submit-result").getAttribute("data-review-status"), "pending");
-  assert.match(await page.locator("#activity-submit-result .activity-submit-status-pill").textContent(), /Na čekanju/);
+  assert.match(await page.locator("#activity-submit-result .activity-submit-status-pill").textContent(), /čeka pregled organizatora/);
   assert.match(await page.locator("#activity-submit-message").textContent(), /Uspješno poslano/);
   assert.equal(pageErrors.length, 0, "no browser runtime errors: " + pageErrors.join("; "));
 
