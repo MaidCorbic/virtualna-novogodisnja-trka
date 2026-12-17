@@ -1016,7 +1016,7 @@ async function loadActivityTrends(){
   const fromInput=$("#activity-trends-from"),toInput=$("#activity-trends-to");
   if(!fromInput.value||!toInput.value){
    try{
-    const {data:settings,error:settingsError}=await raceSupabase.rpc("admin_get_event_control_settings");
+    const {data:settings,error:settingsError}=await raceSupabase.rpc("admin_get_event_analytics_range");
     if(settingsError)throw settingsError;
     if(!fromInput.value)fromInput.value=String(settings?.event_start_date||"").slice(0,10);
     if(!toInput.value)toInput.value=String(settings?.event_end_date||"").slice(0,10);
