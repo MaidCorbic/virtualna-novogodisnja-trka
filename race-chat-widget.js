@@ -371,12 +371,39 @@ function mount() {
     else if (incomingMessageIds.size) pendingBelowCount += incomingMessageIds.size;
     feed.replaceChildren();
     if (!messages.length) feed.append(make("p", "race-messenger-empty", "Još nema poruka. Započni razgovor s trkačima."));
+    const firstUnreadId = messages.find(item => incomingMessageIds.has(item.id))?.id || "";
+    let unreadDividerAdded = false;
     const pinnedMessage = messages.find(m => m.pinned_at);
     let previousDay = "";
     let previousMessage = null;
     pinned.hidden = !pinnedMessage;
     pinned.querySelector(".race-messenger-pinned-body").textContent = pinnedMessage?.body || "";
+    pinned.dataset.messageId = pinnedMessage?.id || "";
+    pinned.setAttribute("role", "button");
+    pinned.setAttribute("tabindex", pinnedMessage ? "0" : "-1");
+    pinned.setAttribute("aria-label", "Idi na istaknutu poruku organizatora");
+    const jumpToPinned = () => {
+      if (!pinnedMessage) return;
+      const target = Array.from(feed.children).find(node => node.dataset.messageId === pinnedMessage.id);
+      target?.scrollIntoView({ behavior: "smooth", block: "center" });
+      target?.classList.add("is-pinned-target");
+    };
+    pinned.onclick = jumpToPinned;
+    pinned.onkeydown = event => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); jumpToPinned(); }
+    };
     for (const item of messages) {
+      if (!unreadDividerAdded && firstUnreadId && item.id === firstUnreadId) {
+        const unreadDivider = make("button", "race-messenger-unread-divider", "Nove poruke · idi na prvo nepročitano");
+        unreadDivider.type = "button";
+        unreadDivider.addEventListener("click", () => {
+          const target = Array.from(feed.children).find(node => node.dataset.messageId === firstUnreadId);
+          target?.scrollIntoView({ behavior: "smooth", block: "center" });
+          target?.classList.add("is-unread-target");
+        });
+        feed.append(unreadDivider);
+        unreadDividerAdded = true;
+      }
       const date = new Date(item.created_at);
       const dayKey = Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString("bs-BA");
       if (dayKey && dayKey !== previousDay) {
@@ -419,7 +446,24 @@ function mount() {
       }
       meta.append(messageAvatar);
       meta.append(senderName, make("span", "race-messenger-role-tag is-" + senderRole, roleLabel), make("time", "", fmt(item.created_at)));
-      bubble.append(meta);
+      if (!item.is_mine && senderRole !== "organizer") {
+        const profileToggle = make("button", "race-messenger-profile-trigger", "Profil");
+        profileToggle.type = "button";
+        profileToggle.setAttribute("aria-expanded", "false");
+        profileToggle.setAttribute("aria-label", "Prikaži informacije o pošiljaocu " + (item.sender_label || "učesniku"));
+        const profileCard = make("div", "race-messenger-sender-card");
+        profileCard.hidden = true;
+        profileCard.append(make("strong", "", item.sender_label || "Trkač"));
+        profileCard.append(make("span", "", roleLabel + " · " + fmt(item.created_at)));
+        profileToggle.addEventListener("click", () => {
+          profileCard.hidden = !profileCard.hidden;
+          profileToggle.setAttribute("aria-expanded", String(!profileCard.hidden));
+        });
+        meta.append(profileToggle);
+        bubble.append(meta, profileCard);
+      } else {
+        bubble.append(meta);
+      }
       if (item.is_announcement) {
         const official = make("span","race-messenger-official-tag","SLUŽBENO · ORGANIZATOR");
         bubble.append(official);
