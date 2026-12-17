@@ -278,7 +278,7 @@ async function openParticipantDetails(participant) {
   const dialog=$("#participant-detail-dialog"),content=$("#participant-detail-content");
   if(!dialog||!content)return;
   content.replaceChildren();$("#participant-detail-title").textContent=participant.full_name||"Detalji učesnika";
-  const {data:itemsData,error:itemsError}=await fetchAllRows(()=>raceSupabase.from("activity_submissions").select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,reviewed_at,created_at,submission_method,source_provider,source_activity_id,source_athlete_id").eq("participant_id",participant.id).order("activity_date",{ascending:false}));
+  const {data:itemsData,error:itemsError}=await fetchAllRows(()=>raceSupabase.from("activity_submissions").select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,reviewed_at,created_at,submission_method,source_provider,source_activity_id,source_athlete_id,duration_seconds").eq("participant_id",participant.id).order("activity_date",{ascending:false}));
   if(itemsError){setMessage(dashboardMessage,"Historija aktivnosti nije učitana: "+itemsError.message,"error");return;}
   const items=itemsData||[];
   const participantDeadline=participantActivityDeadline(participant);
@@ -599,7 +599,7 @@ async function loadParticipantsPage(){
 }
 async function buildActivitiesQuery({withCount=false}={}){
  const status=$("#activity-filter")?.value||"all",type=$("#activity-type-filter")?.value||"all",assigned=$("#activity-assignment-filter")?.value||"all",from=$("#activity-date-from")?.value||"",to=$("#activity-date-to")?.value||"",term=safeFilterText($("#activity-search")?.value);
- let q=raceSupabase.from("activity_submissions").select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,reviewed_at,created_at,assigned_to,moderation_checklist,moderation_checklist_by,moderation_checklist_at,assigned_at,evidence_review_status,evidence_review_note,evidence_reviewed_at,evidence_fingerprint,submission_method,source_provider,source_activity_id,source_athlete_id,participants!activity_submissions_participant_id_fkey(full_name,participant_code,country,city,club_name,created_at)",{count:withCount?"exact":undefined});
+ let q=raceSupabase.from("activity_submissions").select("id,participant_id,activity_type,distance_km,activity_date,proof_object_path,photo_object_path,participant_note,review_status,review_note,reviewed_at,created_at,assigned_to,moderation_checklist,moderation_checklist_by,moderation_checklist_at,assigned_at,evidence_review_status,evidence_review_note,evidence_reviewed_at,evidence_fingerprint,submission_method,source_provider,source_activity_id,source_athlete_id,duration_seconds,participants!activity_submissions_participant_id_fkey(full_name,participant_code,country,city,club_name,created_at)",{count:withCount?"exact":undefined});
  if(status!=="all")q=q.eq("review_status",status);if(type!=="all")q=q.eq("activity_type",type);if(assigned==="mine")q=q.eq("assigned_to",currentUser.id);else if(assigned==="unassigned")q=q.is("assigned_to",null);else if(assigned==="assigned")q=q.not("assigned_to","is",null);if(from)q=q.gte("activity_date",from);if(to)q=q.lte("activity_date",to);
  if(term){const {data:matched,error}=await raceSupabase.from("participants").select("id").or(["full_name","participant_code"].map(k=>k+".ilike.%"+term+"%").join(",")).limit(1000);if(error)throw error;const ids=(matched||[]).map(x=>x.id);const ors=["participant_note.ilike.%"+term+"%","activity_type.ilike.%"+term+"%"];const matchingTypes=Object.entries(activityLabels).filter(([,label])=>label.toLocaleLowerCase("bs").includes(term.toLocaleLowerCase("bs"))).map(([key])=>key);if(matchingTypes.length)ors.push("activity_type.in.("+matchingTypes.join(",")+")");if(ids.length)ors.push("participant_id.in.("+ids.join(",")+")");q=q.or(ors.join(","));}
  // Wrap the PostgREST builder: async functions otherwise assimilate its thenable and return query data instead of the builder.
@@ -922,6 +922,31 @@ async function openActivityDetails(activity){
  const fields=element("div","activity-detail-grid");
  for(const [label,value] of [["Učesnik",participant.full_name],["Učesnički kod",participant.participant_code],["Grad / država",[participant.city,participant.country].filter(Boolean).join(", ")],["Vrsta",activityLabels[activity.activity_type]||activity.activity_type],["Datum aktivnosti",formatDate(activity.activity_date)],["Prijavljena distanca",activity.distance_km+" km"],["Način prijave",activity.proof_object_path?"Uz dokaz aktivnosti":"RUČNI UNOS — BEZ DOKAZA"],["Prijavljeno",formatDate(activity.created_at,true)],["Status odluke",labels[activity.review_status]||activity.review_status],["Napomena učesnika",activity.participant_note||"Nije navedena"],["Odluka organizatora",activity.review_note||"Nije unesena"]])fields.append(activityDetailField(label,value));
  host.append(fields);
+ if(["running","walking"].includes(String(activity.activity_type||""))){
+  const pacePanel=element("section","activity-detail-subpanel");
+  pacePanel.append(element("h3","","Trajanje za tempo po kilometru"),element("p","table-footnote","Pregledaj originalnu fotografiju/dokaz i unesi ukupno trajanje aktivnosti. Nakon čuvanja javni poredak automatski preračunava tempo."));
+  const durationInput=element("input","");durationInput.type="text";durationInput.inputMode="text";durationInput.placeholder="MM:SS ili HH:MM:SS";durationInput.value=activity.duration_seconds?(()=>{const s=Number(activity.duration_seconds);return Math.floor(s/3600)>0?String(Math.floor(s/3600))+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"):String(Math.floor(s/60))+":"+String(s%60).padStart(2,"0");})():"";
+  durationInput.pattern="([0-9]{1,3}:)?[0-5]?[0-9]:[0-5][0-9]";
+  const saveDuration=actionButton("Sačuvaj trajanje","approve",async()=>{
+   if(!adminCan("activities.review"))return;
+   const raw=durationInput.value.trim(),m=raw.match(/^(?:(\d{1,3}):)?([0-5]?\d):([0-5]\d)$/);
+   if(!m){setMessage(dashboardMessage,"Unesi trajanje u formatu MM:SS ili HH:MM:SS.","error");return;}
+   const seconds=Number(m[1]||0)*3600+Number(m[2])*60+Number(m[3]);
+   if(seconds<1||seconds>864000){setMessage(dashboardMessage,"Trajanje mora biti između 1 sekunde i 240 sati.","error");return;}
+   saveDuration.disabled=true;
+   try{
+    const {error}=await raceSupabase.from("activity_submissions").update({duration_seconds:seconds,updated_at:new Date().toISOString()}).eq("id",activity.id);
+    if(error)throw error;
+    await writeAuditLog("activity_duration_updated","activity",activity.id,"Sačuvano trajanje aktivnosti za izračun tempa",{duration_seconds:seconds,previous_duration_seconds:activity.duration_seconds??null,activity_type:activity.activity_type,distance_km:Number(activity.distance_km)});
+    activity.duration_seconds=seconds;
+    setMessage(dashboardMessage,"Trajanje je sačuvano. Javni tempo će biti preračunat.","success");
+    await loadActivitiesPage();await openActivityDetails(activity);
+   }catch(error){setMessage(dashboardMessage,"Trajanje nije sačuvano: "+error.message,"error");saveDuration.disabled=false;}
+  });
+  durationInput.disabled=!adminCan("activities.review");saveDuration.disabled=!adminCan("activities.review");
+  pacePanel.append(durationInput,saveDuration,element("small","table-footnote",activity.duration_seconds?"Trenutno sačuvano: "+activity.duration_seconds+" sekundi":"Trajanje nije evidentirano."));
+  host.append(pacePanel);
+ }
  const ageHours=Math.max(0,(Date.now()-new Date(activity.created_at).getTime())/3600000);
  const sla=element("section","activity-detail-subpanel");sla.append(element("h3","","Rok moderacije"),element("p",ageHours>=48?"review-warning":"table-footnote",ageHours>=48?"Čeka duže od 48 sati — prioritetna obrada.":ageHours>=24?"Čeka duže od 24 sata — preporučena obrada.":"Unutar redovnog roka · "+ageHours.toFixed(1)+" sati od prijave"));host.append(sla);
  if(["approved","rejected"].includes(activity.review_status)){
@@ -1416,6 +1441,11 @@ async function createStorageLink(objectPath, targetCell, button, label) {
 async function reviewActivity(activity, nextStatus) {
   if(!adminCan("activities.review")){setMessage(dashboardMessage,"Tvoj administratorski nalog nema ovlaštenje za moderiranje aktivnosti.","error");return;}
   const verb = nextStatus === "approved" ? "odobriti" : "odbiti";
+  if(nextStatus==="approved"&&["running","walking"].includes(String(activity.activity_type||""))&&!(Number(activity.duration_seconds)>0)){
+    setMessage(dashboardMessage,"Prije odobravanja trčanja ili hodanja unesi stvarno trajanje u detaljima aktivnosti nakon pregleda dokaza.","error");
+    openActivityDetails(activity);
+    return;
+  }
   if (!window.confirm("Želiš li " + verb + " ovu aktivnost (" + activity.distance_km + " km)?")) return;
   const reviewNote = window.prompt("Napomena organizatora (opcionalno):", activity.review_note || "");
   if (reviewNote === null) return;
