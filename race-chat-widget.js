@@ -502,12 +502,30 @@ function mount() {
         const reactionRow=make("div","race-messenger-reactions");
         for (const reaction of item.reactions) {
           const chip=make("button","race-messenger-reaction"+(reaction.mine?" is-mine":""),reaction.emoji+" "+reaction.count);
-          chip.type="button"; chip.addEventListener("click",async()=>{try{await invoke({action:"react",session_token:sessionToken,message_id:item.id,reaction:reaction.emoji});await load();}catch(e){setStatus(e.message,true);}});
+          chip.type="button";
+          chip.title = Array.isArray(reaction.reacted_by) && reaction.reacted_by.length ? "Reagovali: " + reaction.reacted_by.join(", ") : "Pregled reakcija";
+          chip.addEventListener("click",async()=>{try{await invoke({action:"react",session_token:sessionToken,message_id:item.id,reaction:reaction.emoji});await load();}catch(e){setStatus(e.message,true);}});
           reactionRow.append(chip);
         }
         bubble.append(reactionRow);
       }
       if (item.is_mine) {
+        if (item.body && !item.attachment_type) {
+          const editButton = make("button", "race-messenger-edit-message", "Uredi"); editButton.type = "button";
+          editButton.title = "Uredi poruku u roku od 15 minuta";
+          editButton.addEventListener("click", async () => {
+            const nextText = window.prompt("Uredi poruku:", item.body || "");
+            if (nextText === null) return;
+            editButton.disabled = true;
+            try {
+              await invoke({ action:"edit", session_token:sessionToken, message_id:item.id, message:nextText });
+              await load(); setStatus("Poruka je uređena.");
+            } catch(error) { setStatus(error.message || "Poruku nije moguće urediti.", true); }
+            finally { editButton.disabled = false; }
+          });
+          bubble.append(editButton);
+        }
+        if (item.edited_at) bubble.append(make("small", "race-messenger-edited-label", "Uređeno"));
         const deleteButton = make("button", "race-messenger-delete-message", "Obriši"); deleteButton.type = "button";
         deleteButton.addEventListener("click", async () => {
           if (!window.confirm("Obrisati ovu poruku za sve učesnike?")) return;
