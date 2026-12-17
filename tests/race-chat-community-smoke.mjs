@@ -94,6 +94,8 @@ assert.ok(css.includes("@media(max-width:640px)"), "Legacy responsive chat style
 assert.ok(widget.includes('action:"delete"') && widget.includes("race-messenger-delete-message"), "Users must be able to delete their own shared-room messages");
 assert.ok(edge.includes('if (action === "delete")') && edge.includes("ownsMessage"), "The Edge Function must verify message ownership before deletion");
 assert.ok(widget.includes("race-messenger-settings-panel") && widget.includes("darkMode") && widget.includes("bgColors"), "The shared chat must provide appearance settings with dark mode and custom gradients");
+assert.ok(widget.includes("race-messenger-settings-intro") && widget.includes("aria-controls"), "Chat settings must have a clearly labeled, accessible single-toggle panel");
+assert.ok(messengerCss.includes("max-height:34dvh") && messengerCss.includes("grid-template-columns:repeat(2,minmax(0,1fr))"), "Chat settings must use a compact, scrollable two-column mobile layout");
 assert.ok(widget.includes("reduceMotion") && widget.includes("largeText"), "The chat settings must include accessibility controls");
 assert.ok(widget.includes("file.name") && widget.includes("attachment_name"), "Original attachment filenames must persist across devices");
 assert.ok(edge.includes("attachment_name: validAttachment ? attachmentName || null : null") && edge.includes("attachment_name: row.attachment_name"), "Validated original attachment filenames must be stored and returned by the Edge Function");

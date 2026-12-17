@@ -60,7 +60,10 @@ function mount() {
   const settingsButton = make("button", "race-messenger-settings-open", "⚙"); settingsButton.type = "button"; settingsButton.setAttribute("aria-label", "Otvori postavke chata"); settingsButton.setAttribute("aria-expanded", "false");
   const close = make("button", "race-messenger-close", "×");
   close.type = "button"; close.setAttribute("aria-label", "Zatvori chat");
-  const settingsPanel = make("section", "race-messenger-settings-panel"); settingsPanel.hidden = true; settingsPanel.setAttribute("aria-label", "Postavke chata");
+  const settingsPanel = make("section", "race-messenger-settings-panel"); settingsPanel.hidden = true; settingsPanel.id = "race-chat-settings-panel"; settingsPanel.setAttribute("aria-label", "Postavke chata");
+  settingsButton.setAttribute("aria-controls", settingsPanel.id);
+  const settingsIntro = make("div", "race-messenger-settings-intro");
+  settingsIntro.append(make("strong", "", "POSTAVKE CHATA"), make("small", "", "Prilagodi zvuk i izgled razgovora."));
   const settings = make("div", "race-messenger-settings");
   const clearButton = make("button", "race-messenger-setting race-messenger-clear", "Očisti chat");
   clearButton.type = "button"; clearButton.hidden = true;
@@ -89,7 +92,7 @@ function mount() {
     colorInputs.push(picker); label.append(picker); colorsRow.append(label);
   }
   appearance.append(darkLabel, largeLabel, motionLabel, colorsTitle, colorsRow);
-  settingsPanel.append(settings, appearance);
+  settingsPanel.append(settingsIntro, settings, appearance);
   top.append(avatar, heading, settingsButton, close);
   const pinned = make("aside", "race-messenger-pinned");
   pinned.hidden = true;
@@ -284,7 +287,12 @@ function mount() {
     } catch {}
   };
   updatePreferenceButtons(); applyAppearance();
-  settingsButton.addEventListener("click", () => { settingsPanel.hidden = !settingsPanel.hidden; settingsButton.setAttribute("aria-expanded", String(!settingsPanel.hidden)); settingsButton.classList.toggle("is-open", !settingsPanel.hidden); });
+  settingsButton.addEventListener("click", () => {
+    settingsPanel.hidden = !settingsPanel.hidden;
+    settingsButton.setAttribute("aria-expanded", String(!settingsPanel.hidden));
+    settingsButton.setAttribute("aria-label", settingsPanel.hidden ? "Otvori postavke chata" : "Zatvori postavke chata");
+    settingsButton.classList.toggle("is-open", !settingsPanel.hidden);
+  });
   darkToggle.addEventListener("change", () => { preferences.darkMode = darkToggle.checked; savePreferences(); applyAppearance(); });
   largeTextToggle.addEventListener("change", () => { preferences.largeText = largeTextToggle.checked; savePreferences(); applyAppearance(); });
   reduceMotionToggle.addEventListener("change", () => { preferences.reduceMotion = reduceMotionToggle.checked; savePreferences(); applyAppearance(); });
@@ -297,6 +305,12 @@ function mount() {
   const setOpen = (open) => {
     if (open) getChatAudioContext();
     panel.hidden = !open;
+    if (!open) {
+      settingsPanel.hidden = true;
+      settingsButton.setAttribute("aria-expanded", "false");
+      settingsButton.setAttribute("aria-label", "Otvori postavke chata");
+      settingsButton.classList.remove("is-open");
+    }
     launcher.setAttribute("aria-expanded", String(open));
     launcher.classList.toggle("is-open", open);
     if (open) { connectRealtime(); if (active) input.focus(); }
