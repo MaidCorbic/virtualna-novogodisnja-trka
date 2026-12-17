@@ -577,9 +577,11 @@ function mount({ invoke, sessionToken }) {
       meta.append(el("time", "", formatTime(message.created_at)));
       if (message.edited_at) meta.append(el("span", "", "Uređeno"));
       if (message.is_mine) {
-        const receiptText = message.read_at ? "✓✓ Pročitano" : message.delivered_at ? "✓✓ Isporučeno" : "✓ Poslano";
-        const receipt = el("span", "race-chat-dm-receipt", receiptText);
-        receipt.title = message.read_at ? "Poruka je pročitana" : message.delivered_at ? "Poruka je isporučena na uređaj primaoca" : "Poruka je poslana";
+        const readTimestamp = message.read_at ? formatDay(message.read_at) + " u " + formatTime(message.read_at) : "";
+        const receiptText = message.read_at ? "✓✓ Pročitano · " + readTimestamp : message.delivered_at ? "✓✓ Isporučeno" : "✓ Poslano";
+        const receipt = el("time", "race-chat-dm-receipt", receiptText);
+        if (message.read_at) receipt.dateTime = message.read_at;
+        receipt.title = message.read_at ? "Poruka pročitana: " + readTimestamp : message.delivered_at ? "Poruka je isporučena na uređaj primaoca" : "Poruka je poslana";
         meta.append(receipt);
       }
       if (message.is_mine) {
