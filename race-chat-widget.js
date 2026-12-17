@@ -151,7 +151,12 @@ function mount() {
   chat.hidden = true;
   const feed = make("div", "race-messenger-feed");
   feed.setAttribute("role", "log"); feed.setAttribute("aria-live", "polite"); feed.setAttribute("aria-relevant", "additions text");
+  const newMessagesButton = make("button", "race-messenger-new-messages", "↓ Nove poruke");
+  newMessagesButton.type = "button"; newMessagesButton.hidden = true;
+  newMessagesButton.setAttribute("aria-label", "Idi na najnovije poruke");
   const status = make("p", "race-messenger-status"); status.setAttribute("role", "status");
+  const statusRetry = make("button", "race-messenger-status-retry", "Pokušaj ponovo");
+  statusRetry.type = "button"; statusRetry.hidden = true;
   const profileBar = make("div", "race-messenger-profilebar");
   const profileButton = make("button", "race-messenger-profile", "Gostujući profil");
   profileButton.type = "button"; profileButton.title = "Promijeni ime prikazano u chatu";
@@ -191,7 +196,7 @@ function mount() {
   const logout = make("button", "race-messenger-logout", "Odjava"); logout.type = "button"; logout.setAttribute("aria-label", "Odjava iz chata");
   footer.append(logout);
   const typingIndicator = make("p","race-messenger-typing",""); typingIndicator.hidden=true;
-  chat.append(feed, status, typingIndicator, profileBar, announceLabel, replyBar, attachmentPreview, voicePreview, recordingStatus, compose, footer);
+  chat.append(feed, newMessagesButton, status, statusRetry, typingIndicator, profileBar, announceLabel, replyBar, attachmentPreview, voicePreview, recordingStatus, compose, footer);
   panel.append(top, settingsPanel, pinned, auth, chat, lightbox);
   shell.append(launcher, panel);
   document.body.append(shell);
@@ -214,6 +219,7 @@ function mount() {
   try { preferences = { ...preferences, ...JSON.parse(localStorage.getItem(prefKey) || "{}") }; } catch {}
   let previousMessageIds = new Set();
   let incomingMessageIds = new Set();
+  let pendingBelowCount = 0;
   let firstMessageLoad = true;
   let canClearChat = false;
   let currentProfileName = "Ime i prezime";
@@ -301,7 +307,29 @@ function mount() {
   soundToggle.addEventListener("click", () => { preferences.sound = !preferences.sound; savePreferences(); updatePreferenceButtons(); if (preferences.sound) playUiSound("send"); });
   muteToggle.addEventListener("click", () => { preferences.muted = !preferences.muted; savePreferences(); updatePreferenceButtons(); if (!preferences.muted) playUiSound("send"); });
 
-  const setStatus = (message, error = false) => { status.textContent = message; status.dataset.error = String(error); status.hidden = !message; };
+  const setStatus = (message, error = false) => {
+    status.textContent = message;
+    status.dataset.error = String(error);
+    status.hidden = !message;
+    statusRetry.hidden = !error;
+  };
+  statusRetry.addEventListener("click", () => { statusRetry.disabled = true; void load().finally(() => { statusRetry.disabled = false; }); });
+  const updateNewMessagesButton = () => {
+    const awayFromBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight > 80;
+    newMessagesButton.hidden = pendingBelowCount < 1 || !awayFromBottom;
+    newMessagesButton.textContent = "↓ " + (pendingBelowCount > 99 ? "99+" : pendingBelowCount) + " novih poruka";
+  };
+  feed.addEventListener("scroll", () => {
+    if (feed.scrollHeight - feed.scrollTop - feed.clientHeight < 80) {
+      pendingBelowCount = 0;
+      newMessagesButton.hidden = true;
+    } else updateNewMessagesButton();
+  });
+  newMessagesButton.addEventListener("click", () => {
+    pendingBelowCount = 0;
+    feed.scrollTop = feed.scrollHeight;
+    newMessagesButton.hidden = true;
+  });
   const setOpen = (open) => {
     if (open) getChatAudioContext();
     panel.hidden = !open;
@@ -339,13 +367,26 @@ function mount() {
     renderedMessageSignature = signature;
     const bottom = first || feed.scrollHeight - feed.scrollTop - feed.clientHeight < 80;
     const oldTop = feed.scrollTop;
+    if (bottom) pendingBelowCount = 0;
+    else if (incomingMessageIds.size) pendingBelowCount += incomingMessageIds.size;
     feed.replaceChildren();
     if (!messages.length) feed.append(make("p", "race-messenger-empty", "Još nema poruka. Započni razgovor s trkačima."));
     const pinnedMessage = messages.find(m => m.pinned_at);
+    let previousDay = "";
+    let previousMessage = null;
     pinned.hidden = !pinnedMessage;
     pinned.querySelector(".race-messenger-pinned-body").textContent = pinnedMessage?.body || "";
     for (const item of messages) {
+      const date = new Date(item.created_at);
+      const dayKey = Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString("bs-BA");
+      if (dayKey && dayKey !== previousDay) {
+        const dayLabel = date.toLocaleDateString("bs-BA", { day: "numeric", month: "long", year: "numeric" });
+        feed.append(make("div", "race-messenger-day-separator", dayLabel));
+        previousDay = dayKey;
+        previousMessage = null;
+      }
       if (item.is_system) {
+        previousMessage = null;
         const systemRow = make("article", "race-messenger-system-event");
         const systemPill = make("div", "race-messenger-system-event-pill");
         systemPill.append(make("span", "race-messenger-system-event-icon", "✦"), make("span", "race-messenger-system-event-copy", item.body), make("time", "", fmt(item.created_at)));
@@ -355,7 +396,14 @@ function mount() {
       }
       const senderRole = item.sender_role === "guest" ? "guest" : item.sender_role === "organizer" ? "organizer" : "runner";
       const roleLabel = senderRole === "guest" ? "GOST" : senderRole === "organizer" ? "ORGANIZATOR" : "TRKAČ";
-      const row = make("article", "race-messenger-message is-" + senderRole + (item.is_mine ? " is-mine" : "") + (incomingMessageIds.has(item.id) ? " is-new-message" : ""));
+      const senderKey = String(item.sender_id || item.sender_label || senderRole);
+      const previousSenderKey = previousMessage ? String(previousMessage.sender_id || previousMessage.sender_label || (previousMessage.sender_role || "runner")) : "";
+      const previousTime = previousMessage ? new Date(previousMessage.created_at).getTime() : NaN;
+      const currentTime = date.getTime();
+      const isGrouped = Boolean(previousMessage && !previousMessage.is_system &&
+        previousSenderKey === senderKey && previousMessage.is_mine === item.is_mine &&
+        Number.isFinite(previousTime) && Number.isFinite(currentTime) && currentTime - previousTime >= 0 && currentTime - previousTime <= 5 * 60 * 1000);
+      const row = make("article", "race-messenger-message is-" + senderRole + (item.is_mine ? " is-mine" : "") + (isGrouped ? " is-grouped" : "") + (incomingMessageIds.has(item.id) ? " is-new-message" : ""));
       row.dataset.messageId = item.id;
       const bubble = make("div", "race-messenger-bubble");
       const meta = make("div", "race-messenger-meta");
@@ -450,8 +498,10 @@ function mount() {
         row.append(report);
       }
       feed.append(row);
+      previousMessage = item;
     }
     if (bottom) feed.scrollTop = feed.scrollHeight; else feed.scrollTop = oldTop;
+    updateNewMessagesButton();
     first = false;
   };
   const load = () => {
@@ -459,6 +509,12 @@ function mount() {
     if (loadPromise) return loadPromise;
     loadPromise = (async () => {
       try {
+        if (firstMessageLoad && !feed.childElementCount) {
+          const loading = make("div", "race-messenger-loading");
+          loading.setAttribute("role", "status");
+          loading.textContent = "Učitavamo razgovor…";
+          feed.append(loading);
+        }
         const result = await invoke({ action:"list", session_token:sessionToken, mark_seen:!panel.hidden });
         if (!active) return;
         const messages = Array.isArray(result.messages) ? result.messages : [];
@@ -467,6 +523,7 @@ function mount() {
         if (newlyArrived.length && !document.hidden) playUiSound("activity");
         previousMessageIds = new Set(messages.map(m => m.id));
         firstMessageLoad = false;
+        statusRetry.hidden = true;
         render(messages);
         const typingCount = Number(result.typing_count || 0);
         typingIndicator.hidden = typingCount < 1;
@@ -484,6 +541,9 @@ function mount() {
         setStatus("");
       } catch(e) {
         setStatus(e.message || "Veza je privremeno prekinuta.", true);
+        if (!feed.childElementCount || feed.querySelector(".race-messenger-loading")) {
+          feed.replaceChildren(make("p", "race-messenger-load-error", "Poruke trenutno nisu dostupne. Provjeri vezu i pokušaj ponovo."));
+        }
       } finally {
         loadPromise = null;
       }
