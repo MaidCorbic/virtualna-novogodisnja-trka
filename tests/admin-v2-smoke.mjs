@@ -49,6 +49,7 @@ const supabaseStub = [
   "    admin_activity_sla_metrics: { pending_over_24h: 0, pending_over_48h: 0, average_review_hours: null, moderators: [] },",
   "    admin_activity_risk_overview: [], admin_activity_trends: [], admin_activity_duplicate_flags: [],",
   "    admin_club_stats: [], admin_diploma_candidates: [], admin_list_user_roles: [], admin_list_assignable_users: [],",
+  "    admin_get_event_analytics_range: { event_start_date: '2026-12-15', event_end_date: '2027-01-15' },",
   "    admin_get_event_control_settings: { event_name: 'Smoke event', event_start_date: '2026-12-15', event_end_date: '2027-01-15', registration_start_date: '2026-12-01', registration_end_date: '2027-01-15', min_distance_km: 4, maintenance_mode: false, maintenance_message: 'Privremeno održavanje sistema.', updated_at: new Date().toISOString() },",
   "    get_public_community_goal: { target_km: 5000, approved_km: 0, progress_percent: 0 },",
   "    admin_write_audit_log: 1, admin_reopen_activity_for_review: {}, admin_bulk_update_activities: {},",
@@ -103,6 +104,13 @@ async function inspectAllViews(page) {
   assert.equal(await page.locator("#view-security").count(), 1, "Security center is present");
   assert.equal(await page.locator("#view-community").count(), 1, "Community center is present");
   assert.equal(await page.locator("#view-checklist").count(), 1, "Event checklist is present");
+  await page.locator('.nav-item[data-view="activities"]').click();
+  await page.waitForFunction(() =>
+    document.querySelector("#activity-trends-from")?.value === "2026-12-15" &&
+    document.querySelector("#activity-trends-to")?.value === "2027-01-15"
+  );
+  assert.equal(await page.locator("#activity-trends-from").inputValue(), "2026-12-15", "Analytics start date comes from the restricted date-range RPC");
+  assert.equal(await page.locator("#activity-trends-to").inputValue(), "2027-01-15", "Analytics end date comes from the restricted date-range RPC");
   await page.locator('.nav-item[data-view="operations"]').click();
   await page.locator("#operations-backup-panel").waitFor({ state: "visible", timeout: 5000 });
   await page.locator("#operations-campaign-panel").waitFor({ state: "visible", timeout: 5000 });
