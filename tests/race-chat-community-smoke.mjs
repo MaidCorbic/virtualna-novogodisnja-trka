@@ -243,3 +243,4 @@ assert.ok(community.includes("dm_edit") && community.includes("dm_delete") && co
 assert.ok(widget.includes('action:"edit"') && widget.includes("race-messenger-edit-message"), "Shared messages must expose edit controls");
 assert.ok(adminChat.includes("renderAudit") && adminChat.includes("renderMutes") && adminChat.includes("minutes"), "Moderators must see an audit history and configurable temporary restrictions");
 assert.ok(messengerCss.includes(".race-messenger-edit-message") && css.includes(".race-chat-dm-preference"), "New chat actions must have responsive styling");
+assert.ok(community.includes("formatDay(message.read_at)") && community.includes("Poruka pročitana:"), "Private read receipts must expose the exact read date and time");
