@@ -181,6 +181,7 @@ function mount({ invoke, sessionToken }) {
   dmPanel.append(dmLayout);
 
   let pushButton = null;
+  let pushStatus = null;
   const pushApisSupported = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
   if (RACE_CHAT_VAPID_PUBLIC_KEY && pushApisSupported) {
     pushButton = el("button", "race-chat-push-button", "Uključi obavijesti");
@@ -188,7 +189,7 @@ function mount({ invoke, sessionToken }) {
     pushButton.title = "Uključi obavijesti o novim porukama na ovom uređaju";
     groupToolbar.append(pushButton);
   } else {
-    const pushStatus = el(
+    pushStatus = el(
       "p",
       "race-chat-push-status",
       !RACE_CHAT_VAPID_PUBLIC_KEY
