@@ -129,7 +129,7 @@ html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points{
   gap:12px!important;
   width:100%!important;
 }
-html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>article{
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>li{
   display:flex!important;
   align-items:flex-start!important;
   gap:12px!important;
@@ -141,7 +141,7 @@ html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>article{
   box-shadow:0 6px 17px rgba(23,52,73,.045)!important;
   transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease!important;
 }
-html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>article>span{
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>li>span{
   display:grid!important;
   place-items:center!important;
   flex:0 0 32px!important;
@@ -155,7 +155,7 @@ html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>article>spa
   font-size:10px!important;
   font-weight:950!important;
 }
-html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>article>div{
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>li>div{
   flex:1 1 auto!important;
   min-width:0!important;
 }
@@ -208,7 +208,7 @@ html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points p{
   html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points{
     grid-template-columns:repeat(2,minmax(0,1fr))!important;
   }
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>article:last-child{
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>li:last-child{
     grid-column:1/-1!important;
   }
 }
@@ -244,8 +244,8 @@ html[data-theme="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof
 html[data-palette="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points p{
   color:#c0cfdb!important;
 }
-html[data-theme="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>article,
-html[data-palette="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>article{
+html[data-theme="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>li,
+html[data-palette="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>li{
   border-color:rgba(140,178,201,.2)!important;
   background:rgba(255,255,255,.045)!important;
   box-shadow:0 6px 17px rgba(0,0,0,.1)!important;
@@ -255,7 +255,7 @@ html[data-palette="dark"] body #glavni-sadrzaj #dostava-aktivnosti .activity-pro
   color:#edf4fa!important;
 }
 @media(hover:hover) and (min-width:1024px){
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>article:hover{
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>li:hover{
     transform:translateY(-2px)!important;
     border-color:rgba(75,139,171,.42)!important;
     box-shadow:0 11px 24px rgba(22,53,76,.085)!important;
@@ -502,7 +502,7 @@ html[data-palette="dark"] body #glavni-sadrzaj .extended-countdown-shell{
     grid-template-columns:minmax(0,1fr)!important;
     gap:9px!important;
   }
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>article{
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>li{
     padding:12px!important;
     border-radius:13px!important;
   }
@@ -581,7 +581,7 @@ html[data-palette="dark"] body #glavni-sadrzaj .extended-countdown-shell{
   html body #glavni-sadrzaj #dostava-aktivnosti.activity-submit-card{
     padding:17px 12px!important;
   }
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>article{
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>li{
     gap:9px!important;
     padding:11px!important;
   }
@@ -590,7 +590,7 @@ html[data-palette="dark"] body #glavni-sadrzaj .extended-countdown-shell{
   }
 }
 @media(prefers-reduced-motion:reduce){
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>article,
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>li,
   html body #glavni-sadrzaj .extended-countdown-shell .extended-countdown-cta,
   html body #glavni-sadrzaj .extended-countdown-shell .extended-countdown-cta span{
     transition:none!important;
@@ -999,7 +999,7 @@ html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-review[data-sta
   html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading h2,html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading .activity-submit-intro-line{width:100%!important;margin-inline:auto!important;text-align:center!important;text-wrap:pretty!important;white-space:normal!important}
   html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide-heading{padding-inline:4px!important}
   html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
-  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>article{align-items:flex-start!important;padding:14px 13px!important}
+  html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points>li{align-items:flex-start!important;padding:14px 13px!important}
   html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points strong{font-size:13px!important;line-height:1.4!important}
   html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-points p{font-size:12px!important;line-height:1.65!important}
 }
