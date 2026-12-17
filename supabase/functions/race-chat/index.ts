@@ -637,7 +637,7 @@ Deno.serve(async (req: Request) => {
         return json(200, { success: true, edited: true });
       }
       const { error: deleteError } = await db.from("race_chat_direct_messages")
-        .update({ deleted_at: new Date().toISOString(), body: "", attachment_path: null, attachment_type: null })
+        .update({ deleted_at: new Date().toISOString() })
         .eq("id", messageId).eq("sender_participant_id", session.participant.id);
       if (deleteError) throw deleteError;
       if (target.attachment_path && target.attachment_type === "voice") {
