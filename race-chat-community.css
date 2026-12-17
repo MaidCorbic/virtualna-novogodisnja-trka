@@ -36,3 +36,18 @@
 @media(prefers-reduced-motion:reduce){.race-chat-community-tools *{scroll-behavior:auto!important;transition:none!important}}
 
 
+
+/* Private conversation organization: favorites, archive, mute and filters. */
+.race-chat-dm-filter{width:100%;min-height:36px;padding:7px 10px;border:1px solid rgba(187,151,91,.35);border-radius:10px;background:rgba(255,255,255,.08);color:inherit;font:600 12px/1.2 system-ui,sans-serif}
+.race-chat-dm-item{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px;min-width:0}
+.race-chat-dm-open{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:9px;min-width:0;width:100%;padding:9px 10px;border:0;border-radius:9px;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.race-chat-dm-open.is-active{background:rgba(28,139,129,.18);outline:1px solid rgba(67,177,161,.35)}
+.race-chat-dm-open .race-chat-dm-item-copy{min-width:0}
+.race-chat-dm-item-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;padding-right:5px}
+.race-chat-dm-preference{min-width:29px;min-height:29px;padding:4px 6px;border:1px solid rgba(187,151,91,.28);border-radius:8px;background:rgba(255,255,255,.06);color:inherit;font:700 10px/1.1 system-ui,sans-serif;cursor:pointer}
+.race-chat-dm-preference.is-active{border-color:#43b7a7;background:rgba(37,146,132,.22);color:#a9f0df}
+.race-chat-dm-preference:disabled{opacity:.5;cursor:wait}
+.race-chat-dm-message-action{border:1px solid rgba(187,151,91,.32);border-radius:7px;padding:4px 7px;background:rgba(255,255,255,.06);color:inherit;font:700 10px/1.2 system-ui,sans-serif;cursor:pointer}
+.race-chat-dm-message-action.is-danger{color:#f4a5a5}
+.race-chat-dm-receipt{font-weight:800;color:#71d6bd}
+@media(max-width:640px){.race-chat-dm-item{grid-template-columns:minmax(0,1fr);gap:2px}.race-chat-dm-item-actions{justify-content:flex-end;padding:0 5px 5px}.race-chat-dm-preference{min-height:32px}.race-chat-dm-filter{min-height:40px}}
