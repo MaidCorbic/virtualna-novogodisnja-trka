@@ -542,9 +542,10 @@ function mount({ invoke, sessionToken }) {
         );
         chip.type = "button";
         chip.setAttribute("aria-pressed", String(reaction.mine));
-        chip.setAttribute("aria-label", reaction.emoji + ", " + reaction.count + " reakcija");
-        chip.title = Array.isArray(reaction.reacted_by) && reaction.reacted_by.length
-          ? "Reagovali: " + reaction.reacted_by.join(", ") : "Pregled reakcija";
+        const reactedByLabel = Array.isArray(reaction.reacted_by) && reaction.reacted_by.length
+          ? "Reagovali: " + reaction.reacted_by.join(", ") : "";
+        chip.setAttribute("aria-label", reaction.emoji + ", " + reaction.count + " reakcija" + (reactedByLabel ? ". " + reactedByLabel : ""));
+        chip.title = reactedByLabel || "Pregled reakcija";
         chip.addEventListener("click", () => toggleDmReaction(message.id, reaction.emoji, chip));
         reactionTools.append(chip);
       }
