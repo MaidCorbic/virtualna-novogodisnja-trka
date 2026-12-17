@@ -1091,3 +1091,160 @@ body {
     line-height: 1.5;
   }
 }
+
+
+/* Mobile registrations: replace the cramped wide table with readable participant cards. */
+@media (max-width: 680px) {
+  #admin-participants .table-wrap {
+    overflow: visible !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  #admin-participants .table-wrap > table,
+  #admin-participants .table-wrap > table tbody {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #admin-participants .table-wrap > table thead { display: none !important; }
+  #admin-participants #participants-body {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  #admin-participants #participants-body > tr {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 13px;
+    overflow: hidden;
+    padding: 0 13px;
+    border: 1px solid var(--sport-line);
+    border-radius: 14px;
+    background: var(--sport-paper);
+    box-shadow: var(--sport-shadow);
+  }
+  #admin-participants #participants-body > tr > td {
+    display: flex !important;
+    min-width: 0;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 0 !important;
+    border: 0 !important;
+    border-top: 1px solid var(--sport-line) !important;
+    font-size: 12px !important;
+    line-height: 1.4;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  #admin-participants #participants-body > tr > td::before {
+    content: attr(data-label);
+    flex: 0 1 42%;
+    color: var(--sport-muted);
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: .045em;
+    line-height: 1.35;
+    text-align: left;
+    text-transform: uppercase;
+  }
+  #admin-participants #participants-body > tr > td:nth-child(1),
+  #admin-participants #participants-body > tr > td:nth-child(2),
+  #admin-participants #participants-body > tr > td:nth-child(10) {
+    grid-column: 1 / -1;
+  }
+  #admin-participants #participants-body > tr > td:nth-child(1) {
+    display: block !important;
+    padding: 14px 0 12px !important;
+    border-top: 0 !important;
+    color: var(--sport-ink);
+    text-align: left;
+  }
+  #admin-participants #participants-body > tr > td:nth-child(1)::before { display: none; }
+  #admin-participants .admin-participant-name-editor {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  #admin-participants .admin-participant-name-editor .admin-participant-name-input {
+    min-width: 0;
+    width: 100%;
+  }
+  #admin-participants .admin-participant-name-editor button,
+  #admin-participants .admin-participant-name-editor .secondary-cell {
+    grid-column: 1 / -1;
+  }
+  #admin-participants #participants-body > tr > td:nth-child(2) {
+    display: block !important;
+    text-align: left;
+  }
+  #admin-participants #participants-body > tr > td:nth-child(2)::before { display: block; margin-bottom: 6px; }
+  #admin-participants #participants-body > tr > td:nth-child(8) > div,
+  #admin-participants #participants-body > tr > td:nth-child(9) > span {
+    margin-left: auto;
+  }
+  #admin-participants #participants-body > tr > td:nth-child(10) {
+    display: block !important;
+    padding: 12px 0 14px !important;
+  }
+  #admin-participants #participants-body > tr > td:nth-child(10)::before {
+    display: block;
+    margin-bottom: 9px;
+  }
+  #admin-participants .row-actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px !important;
+    align-items: stretch;
+  }
+  #admin-participants .row-actions > * { min-width: 0; }
+  #admin-participants .row-actions .participant-consent-control {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    align-items: center;
+    gap: 4px 9px;
+    padding: 11px 12px;
+    border: 1px solid var(--sport-line);
+    border-radius: 11px;
+    background: color-mix(in srgb, var(--sport-blue) 5%, var(--sport-paper));
+  }
+  #admin-participants .participant-consent-control .participant-consent-checkbox {
+    grid-row: 1 / span 2;
+    width: 19px;
+    height: 19px;
+    margin: 0;
+  }
+  #admin-participants .participant-consent-control > span {
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+  #admin-participants .participant-consent-control small {
+    font-size: 10px;
+    color: var(--sport-muted);
+  }
+  #admin-participants .row-actions > button {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 8px;
+    white-space: normal;
+    font-size: 10px;
+    line-height: 1.25;
+  }
+  #admin-participants #participants-body > tr > td.empty-cell {
+    display: block !important;
+    grid-column: 1 / -1;
+    padding: 18px !important;
+    text-align: center;
+  }
+  #admin-participants #participants-body > tr > td.empty-cell::before { display: none; }
+}
+
+@media (max-width: 380px) {
+  #admin-participants #participants-body > tr { padding-inline: 10px; gap: 0 9px; }
+  #admin-participants #participants-body > tr > td { font-size: 11px !important; }
+  #admin-participants .row-actions { gap: 6px !important; }
+  #admin-participants .row-actions > button { font-size: 9px; }
+}
