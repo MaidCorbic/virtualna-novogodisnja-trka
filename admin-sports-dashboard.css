@@ -1390,3 +1390,167 @@ body {
   #admin-diplomas #diploma-center-body > tr > td { font-size: 11px !important; }
   #admin-diplomas #diploma-center-body > tr > td::before { font-size: 7px; }
 }
+
+
+/* Race chat moderation: clearer mobile-first admin workspace. */
+#admin-race-chat .race-chat-admin-column {
+  border-radius: 16px !important;
+  box-shadow: var(--sport-shadow) !important;
+}
+#admin-race-chat .race-chat-admin-column > h3 {
+  font-size: 16px !important;
+  margin-bottom: 13px !important;
+}
+#admin-race-chat .race-chat-admin-message,
+#admin-race-chat .race-chat-admin-report {
+  padding: 13px !important;
+  border-radius: 14px !important;
+  box-shadow: 0 3px 12px rgba(16,42,64,.045) !important;
+}
+#admin-race-chat .race-chat-admin-message-head strong {
+  font-size: 12px !important;
+  font-weight: 850 !important;
+}
+#admin-race-chat .race-chat-admin-message-head time {
+  font-size: 10px !important;
+}
+#admin-race-chat .race-chat-admin-message-text {
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+  padding: 12px 13px !important;
+}
+#admin-race-chat .race-chat-admin-photo {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  max-height: 260px !important;
+  aspect-ratio: 16 / 9;
+  object-fit: cover !important;
+  border-radius: 12px !important;
+  margin: 8px 0 10px !important;
+  background: var(--sport-line);
+}
+#admin-race-chat .race-chat-admin-compose {
+  gap: 11px !important;
+  padding: 15px !important;
+  border-radius: 16px !important;
+  box-shadow: 0 5px 18px rgba(16,42,64,.045) !important;
+}
+#admin-race-chat .race-chat-admin-compose label {
+  font-size: 13px !important;
+  font-weight: 850 !important;
+}
+#admin-race-chat .race-chat-admin-compose textarea {
+  min-height: 104px !important;
+  padding: 13px 14px !important;
+  border-radius: 12px !important;
+  font-size: 14px !important;
+}
+#admin-race-chat .race-chat-admin-compose > div {
+  display: grid !important;
+  gap: 10px !important;
+}
+#admin-race-chat .race-chat-admin-compose > div small {
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+}
+#admin-race-chat .race-chat-admin-compose > div button {
+  width: 100% !important;
+  min-height: 45px !important;
+}
+#admin-race-chat .race-chat-admin-actions button,
+#admin-race-chat .race-chat-admin-report button {
+  min-height: 38px !important;
+  padding: 8px 11px !important;
+  border-radius: 10px !important;
+  font-size: 10px !important;
+}
+@media (max-width: 680px) {
+  #admin-race-chat {
+    padding: 15px !important;
+    border-radius: 17px !important;
+  }
+  #admin-race-chat > .section-heading {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 11px !important;
+    align-items: stretch !important;
+  }
+  #admin-race-chat > .section-heading h2 {
+    font-size: 21px !important;
+    line-height: 1.2 !important;
+  }
+  #admin-race-chat .admin-section-intro {
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+  }
+  #admin-race-chat > .section-heading .admin-heading-actions {
+    display: grid !important;
+    grid-template-columns: auto minmax(0,1fr) !important;
+    align-items: center !important;
+    gap: 9px !important;
+    width: 100% !important;
+  }
+  #admin-race-chat > .section-heading .admin-heading-actions .button {
+    width: 100% !important;
+    min-height: 43px !important;
+  }
+  #admin-race-chat .race-chat-admin-compose {
+    margin: 13px 0 !important;
+    padding: 13px !important;
+  }
+  #admin-race-chat .race-chat-admin-columns {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 12px !important;
+  }
+  #admin-race-chat .race-chat-admin-column {
+    min-width: 0 !important;
+    padding: 12px !important;
+    border-radius: 14px !important;
+  }
+  #admin-race-chat .race-chat-admin-messages,
+  #admin-race-chat .race-chat-admin-reports {
+    max-height: 540px !important;
+    gap: 10px !important;
+    padding: 1px !important;
+  }
+  #admin-race-chat .race-chat-admin-message,
+  #admin-race-chat .race-chat-admin-report {
+    padding: 11px !important;
+  }
+  #admin-race-chat .race-chat-admin-message-head {
+    gap: 6px !important;
+    margin-bottom: 9px !important;
+  }
+  #admin-race-chat .race-chat-admin-message-head time {
+    width: 100% !important;
+    margin: 1px 0 0 !important;
+    font-size: 9px !important;
+  }
+  #admin-race-chat .race-chat-admin-photo {
+    max-height: 230px !important;
+    aspect-ratio: 16 / 10;
+  }
+  #admin-race-chat .race-chat-admin-actions {
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    gap: 7px !important;
+  }
+  #admin-race-chat .race-chat-admin-actions button {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    padding: 8px 6px !important;
+    font-size: 10px !important;
+    white-space: normal !important;
+  }
+  #admin-race-chat .race-chat-admin-report p {
+    font-size: 12px !important;
+    line-height: 1.55 !important;
+  }
+}
+@media (max-width: 380px) {
+  #admin-race-chat { padding: 12px !important; }
+  #admin-race-chat .race-chat-admin-actions { grid-template-columns: minmax(0,1fr) !important; }
+}
