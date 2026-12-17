@@ -1345,3 +1345,13 @@ html[data-palette="dark"] body a.extended-countdown-cta {
     flex: 0 0 56px !important;
   }
 }
+
+/* Keep activity tiles readable on the narrowest phones. The general mobile
+   layout uses two columns; at <=380px the cards switch to a single column. */
+@media (max-width: 380px) {
+  html body #glavni-sadrzaj #aktivnosti .activity-grid-premium,
+  html body #glavni-sadrzaj section.activities-section .activity-grid-premium,
+  html body #glavni-sadrzaj .activities-section .activity-grid-premium {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
