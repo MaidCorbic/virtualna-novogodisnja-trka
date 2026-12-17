@@ -71,6 +71,9 @@ jobs:
       - name: Run participant progress desktop and mobile checks
         if: always()
         run: BASE_URL=http://127.0.0.1:4173/ node tests/participant-progress-smoke.mjs
+      - name: Run admin redesign desktop and mobile checks
+        if: always()
+        run: BASE_URL=http://127.0.0.1:4173/ node tests/admin-redesign-smoke.mjs
       - name: Upload browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
