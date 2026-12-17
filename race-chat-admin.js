@@ -214,7 +214,7 @@ function renderAudit(items) {
   for (const item of items) {
     const row = node("article", "race-chat-admin-audit-row");
     row.append(node("strong", "", labels[item.action] || item.action));
-    row.append(node("small", "", dateLabel(item.created_at) + (item.message_id ? " · poruka " + item.message_id.slice(0, 8) : "") + (item.target_participant_id ? " · učesnik " + item.target_participant_id.slice(0, 8) : "")));
+    row.append(node("small", "", dateLabel(item.created_at) + (item.actor_user_id ? " · moderator " + item.actor_user_id.slice(0, 8) : "") + (item.message_id ? " · poruka " + item.message_id.slice(0, 8) : "") + (item.target_participant_id ? " · učesnik " + item.target_participant_id.slice(0, 8) : "")));
     auditHost.append(row);
   }
 }
