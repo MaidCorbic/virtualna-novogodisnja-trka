@@ -62,12 +62,18 @@ as $function$
       count(a.id)::bigint as activity_total,
       round(
         sum(a.duration_seconds) filter (
-          where a.activity_type = 'running' and a.duration_seconds is not null
+          where lower(trim(coalesce(a.activity_type, ''))) = 'running'
+            and a.duration_seconds is not null
+            and a.duration_seconds > 0
+            and a.distance_km > 0
         )::numeric
         /
         nullif(
           sum(a.distance_km) filter (
-            where a.activity_type = 'running' and a.duration_seconds is not null
+            where lower(trim(coalesce(a.activity_type, ''))) = 'running'
+              and a.duration_seconds is not null
+              and a.duration_seconds > 0
+              and a.distance_km > 0
           )::numeric,
           0
         )
