@@ -1884,3 +1884,75 @@ body {
     font-size: 11px !important;
   }
 }
+
+
+/* MOBILE DASHBOARD — balanced, centered summary cards */
+#dashboard .stats-grid .stat-card {
+  box-sizing: border-box;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  text-align: center !important;
+}
+#dashboard .stats-grid .stat-card > span,
+#dashboard .stats-grid .stat-card > small {
+  width: 100%;
+  max-width: 28ch;
+  margin-inline: auto;
+  text-align: center !important;
+  text-wrap: balance;
+}
+#dashboard .stats-grid .stat-card > span {
+  color: var(--muted);
+  font-family: Inter, sans-serif;
+  font-size: 10px !important;
+  font-weight: 800;
+  line-height: 1.4 !important;
+  letter-spacing: .075em !important;
+}
+#dashboard .stats-grid .stat-card > strong {
+  margin: 0 !important;
+  font-family: Sora, Inter, sans-serif;
+  font-size: clamp(30px, 3vw, 42px) !important;
+  font-weight: 800;
+  line-height: 1.08 !important;
+  letter-spacing: -.055em !important;
+  font-variant-numeric: tabular-nums;
+  text-align: center !important;
+}
+#dashboard .stats-grid .stat-card > small {
+  color: var(--muted);
+  font-size: 10px !important;
+  font-weight: 500;
+  line-height: 1.45 !important;
+}
+@media (max-width: 680px) {
+  #dashboard .stats-grid { align-items: stretch; }
+  #dashboard .stats-grid .stat-card {
+    min-height: 146px !important;
+    padding: 16px 11px !important;
+    border-radius: 13px;
+    gap: 8px !important;
+  }
+  #dashboard .stats-grid .stat-card > span {
+    font-size: 9px !important;
+    letter-spacing: .065em !important;
+  }
+  #dashboard .stats-grid .stat-card > strong {
+    font-size: clamp(27px, 7.2vw, 35px) !important;
+  }
+  #dashboard .stats-grid .stat-card > small {
+    font-size: 9px !important;
+    line-height: 1.4 !important;
+  }
+}
+@media (max-width: 380px) {
+  #dashboard .stats-grid { gap: 7px; }
+  #dashboard .stats-grid .stat-card {
+    min-height: 138px !important;
+    padding: 13px 8px !important;
+  }
+  #dashboard .stats-grid .stat-card > span { font-size: 8px !important; }
+  #dashboard .stats-grid .stat-card > strong { font-size: 27px !important; }
+  #dashboard .stats-grid .stat-card > small { font-size: 8px !important; }
+}
