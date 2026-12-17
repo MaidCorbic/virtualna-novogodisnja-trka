@@ -940,7 +940,7 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.activityContentSafe, true, `${label}: activity labels do not overlap their number markers or card edges`);
   assert.equal(metrics.ninthActivityCentered, true, `${label}: final activity card is centered on two-column layouts`);
   assert.equal(metrics.stepGridColumns, windowWidthForLabel(label) <= 760 ? 1 : windowWidthForLabel(label) <= 1023 ? 2 : 3, `${label}: participant steps use the correct responsive grid`);
-  assert.equal(metrics.activityGridColumns, windowWidthForLabel(label) <= 380 ? 1 : windowWidthForLabel(label) <= 1023 ? 2 : 3, `${label}: nine activities use the correct responsive grid`);
+  assert.equal(metrics.activityGridColumns, windowWidthForLabel(label) <= 1023 ? 2 : 3, `${label}: nine activities use the correct responsive grid`);
   assert.equal(metrics.participantCardsFit, true, `${label}: participant cards stay within the viewport`);
   assert.equal(metrics.workflowShortcuts, 4, `${label}: all four workflow shortcuts are present`);
   assert.equal(metrics.privacyDisclosures, 10, `${label}: all ten privacy sections are interactive disclosures`);
