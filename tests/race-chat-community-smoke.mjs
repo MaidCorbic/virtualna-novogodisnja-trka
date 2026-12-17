@@ -218,3 +218,9 @@ assert.ok(messengerCss.includes(".race-messenger-new-messages") && messengerCss.
 assert.ok(community.includes("race-chat-dm-loading") && community.includes("race-chat-dm-load-error") && community.includes("race-chat-dm-retry"), "Private conversations must show loading, recoverable error, and retry states");
 assert.ok(community.includes('previousMessage.is_mine === message.is_mine') && community.includes('is-grouped'), "Private messages from the same side must be visually grouped when sent close together");
 assert.ok(messengerCss.includes(".race-chat-dm-retry") && messengerCss.includes(".race-chat-dm-message.is-grouped"), "Private conversation enhancements must be styled for desktop and mobile");
+
+assert.ok(widget.includes("race-messenger-unread-divider") && widget.includes("firstUnreadId"), "Shared chat must offer a jump to the first newly received message");
+assert.ok(widget.includes("race-messenger-sender-card") && widget.includes("race-messenger-profile-trigger"), "Shared chat messages must expose a lightweight sender profile card");
+assert.ok(widget.includes("pinned.dataset.messageId") && widget.includes("jumpToPinned"), "The existing organizer pinned-message banner must jump to its source message");
+assert.ok(community.includes("race-chat-search-date") && community.includes("renderFilteredSearchResults") && community.includes("race-chat-search-sender"), "Existing message search must support local date and sender filters");
+assert.ok(css.includes(".race-messenger-unread-divider") && css.includes(".race-chat-search-filters"), "New chat enhancements must have responsive styling");
