@@ -15,13 +15,15 @@ function buildEmail(row: any) {
     activity_approved: "Prijavljena aktivnost (" + escapeHtml(p.distance_km) + " km) je odobrena.",
     activity_rejected: "Prijavljena aktivnost (" + escapeHtml(p.distance_km) + " km) nije odobrena. " + escapeHtml(p.review_note || "Kontaktiraj organizatora za pojašnjenje."),
     activity_request_proof: "Organizator traži dodatni dokaz ili pojašnjenje za tvoju prijavljenu aktivnost. " + escapeHtml(p.custom_message || ""),
-    activity_organizer_note: escapeHtml(p.custom_message || "Organizator ti je poslao novu informaciju o prijavljenoj aktivnosti.")
+    activity_organizer_note: escapeHtml(p.custom_message || "Organizator ti je poslao novu informaciju o prijavljenoj aktivnosti."),
+    organizer_campaign: escapeHtml(p.message || "Organizator ti je poslao novu obavijest.").replace(/\\r?\\n/g, "<br>")
   };
   const subjects: Record<string,string> = {
     registration_received:"Prijava je zaprimljena", activity_received:"Aktivnost je zaprimljena",
     registration_approved:"Prijava je odobrena", registration_rejected:"Status prijave",
     activity_approved:"Aktivnost je odobrena", activity_rejected:"Status aktivnosti",
-    activity_request_proof:"Potrebna je dopuna dokaza aktivnosti", activity_organizer_note:"Poruka organizatora"
+    activity_request_proof:"Potrebna je dopuna dokaza aktivnosti", activity_organizer_note:"Poruka organizatora",
+    organizer_campaign: String(p.subject || "Obavijest organizatora")
   };
   const message = details[row.template_key] || "Postoji nova informacija o tvom učešću.";
   return { subject: subjects[row.template_key] || "Virtualna novogodišnja trka", html: `<!doctype html><html lang="bs"><body style="margin:0;background:#f4f7fb;font-family:Arial,sans-serif;color:#17243a"><main style="max-width:600px;margin:30px auto;padding:32px;background:#fff;border-radius:16px"><p style="color:#a77c32;font-size:12px;font-weight:bold;letter-spacing:2px">VIRTUALNA NOVOGODIŠNJA TRKA · TUZLA</p><h1 style="font-size:24px">Zdravo, ${name}.</h1><p style="font-size:15px;line-height:1.7">${message}</p><p style="font-size:12px;color:#6c7a8e">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</p></main></body></html>` };
@@ -39,7 +41,8 @@ Deno.serve(async (req: Request) => {
   if (req.headers.get("Authorization") !== `Bearer ${cronSecret}`) return json({ error: "Unauthorized" }, 401);
   const headers = { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, "Content-Type": "application/json" };
   const base = supabaseUrl.replace(/\/$/, "") + "/rest/v1/email_outbox";
-  const queueRes = await fetch(base + "?status=eq.queued&select=id,event_key,template_key,recipient_email,recipient_name,payload,attempts&order=created_at.asc&limit=20", { headers });
+  const readyAt = new Date().toISOString();
+  const queueRes = await fetch(base + "?status=eq.queued&or=(scheduled_at.is.null,scheduled_at.lte."+encodeURIComponent(readyAt)+")&select=id,event_key,template_key,recipient_email,recipient_name,payload,attempts&order=created_at.asc&limit=100", { headers });
   if (!queueRes.ok) return json({ error: "Unable to read email queue.", detail: await queueRes.text() }, 502);
   const queue = await queueRes.json();
   const results = [];
