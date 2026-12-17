@@ -1355,3 +1355,65 @@ html[data-palette="dark"] body a.extended-countdown-cta {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+/* Prominent, accessible minimum-distance requirement in the hero. */
+html body #pocetak .challenge-distance-panel {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:fit-content !important;
+  max-width:100% !important;
+  min-width:190px !important;
+  margin:15px 0 0 !important;
+  padding:12px 22px !important;
+  box-sizing:border-box !important;
+  border:1px solid rgba(230,202,154,.48) !important;
+  border-radius:15px !important;
+  background:linear-gradient(135deg,rgba(8,25,43,.88),rgba(20,48,69,.78)) !important;
+  box-shadow:0 12px 28px rgba(1,12,25,.24),inset 0 1px 0 rgba(255,255,255,.12) !important;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+html body #pocetak .challenge-distance-copy {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:3px !important;
+  width:100% !important;
+  min-width:0 !important;
+  text-align:center !important;
+}
+html body #pocetak .challenge-distance-copy > span {
+  display:block !important;
+  margin:0 !important;
+  color:#e5c994 !important;
+  font-size:10px !important;
+  font-weight:850 !important;
+  letter-spacing:.15em !important;
+  line-height:1.35 !important;
+  text-align:center !important;
+}
+html body #pocetak .challenge-distance-copy > strong {
+  display:block !important;
+  margin:0 !important;
+  color:#fff !important;
+  font-size:clamp(23px,3vw,30px) !important;
+  font-weight:900 !important;
+  letter-spacing:-.035em !important;
+  line-height:1.1 !important;
+  text-align:center !important;
+}
+html body #pocetak .challenge-distance-copy .challenge-count {
+  color:#f0d39d !important;
+  font-variant-numeric:tabular-nums;
+}
+@media (max-width:760px) {
+  html body #pocetak .challenge-distance-panel {
+    min-width:180px !important;
+    margin-top:12px !important;
+    padding:11px 18px !important;
+  }
+  html body #pocetak .challenge-distance-copy > span { font-size:9px !important; }
+  html body #pocetak .challenge-distance-copy > strong { font-size:25px !important; }
+}
