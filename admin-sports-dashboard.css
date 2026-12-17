@@ -1956,3 +1956,388 @@ body {
   #dashboard .stats-grid .stat-card > strong { font-size: 27px !important; }
   #dashboard .stats-grid .stat-card > small { font-size: 8px !important; }
 }
+
+
+/* PARTICIPANT MANAGEMENT — responsive admin experience */
+#admin-participants {
+  padding: clamp(18px, 2.2vw, 30px);
+  border-top: 3px solid var(--gold);
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--gold-soft) 48%, transparent), transparent 34%),
+    var(--paper);
+}
+#admin-participants > .section-heading {
+  align-items: center;
+  padding-bottom: 17px;
+  border-bottom: 1px solid var(--line);
+}
+#admin-participants > .section-heading h2 {
+  font-size: clamp(22px, 2vw, 29px);
+  letter-spacing: -.045em;
+}
+#admin-participants .admin-heading-actions {
+  align-items: center;
+  gap: 9px;
+}
+#admin-participants .toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.7fr) repeat(2, minmax(145px, .8fr)) repeat(2, minmax(150px, .8fr));
+  gap: 12px;
+  align-items: end;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper-soft);
+}
+#admin-participants .toolbar label {
+  display: block;
+  margin: 0 0 7px;
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 800;
+}
+#admin-participants .toolbar input,
+#admin-participants .toolbar select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  border-radius: 11px;
+  background: var(--paper);
+}
+#admin-participants .table-wrap {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--paper);
+  box-shadow: 0 8px 24px rgba(17,38,59,.035);
+}
+#admin-participants .table-wrap table { width: 100%; }
+#admin-participants .table-wrap thead th {
+  padding: 14px 12px;
+  background: var(--paper-muted);
+  color: var(--ink-soft);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+#admin-participants .table-wrap tbody td {
+  padding: 14px 12px;
+  vertical-align: top;
+  line-height: 1.5;
+}
+#admin-participants .table-wrap tbody tr:hover td {
+  background: color-mix(in srgb, var(--gold-soft) 20%, var(--paper));
+}
+#admin-participants .admin-participant-name-editor {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  min-width: 180px;
+}
+#admin-participants .admin-participant-name-editor .admin-participant-name-input {
+  min-width: 0;
+  min-height: 38px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+#admin-participants .admin-participant-name-editor .button,
+#admin-participants .admin-participant-name-editor button {
+  grid-column: 1 / -1;
+  min-height: 35px;
+}
+#admin-participants .admin-participant-name-editor .secondary-cell {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 10px;
+}
+#admin-participants .row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 180px;
+}
+#admin-participants .participant-consent-control {
+  flex: 1 1 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper-soft);
+}
+#participant-detail-dialog {
+  width: min(900px, calc(100% - 40px));
+  max-width: 900px;
+  max-height: min(88dvh, 900px);
+  border: 1px solid color-mix(in srgb, var(--gold) 25%, var(--line));
+  border-radius: 22px;
+  background: var(--paper);
+}
+#participant-detail-dialog .participant-detail-header {
+  padding: 21px 26px;
+  background: color-mix(in srgb, var(--paper) 94%, var(--gold-soft));
+}
+#participant-detail-dialog .participant-detail-header .eyebrow {
+  margin-bottom: 7px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .16em;
+}
+#participant-detail-dialog .participant-detail-header h2 {
+  font-size: clamp(20px, 2.4vw, 27px);
+  letter-spacing: -.04em;
+}
+#participant-detail-dialog #participant-detail-content {
+  display: grid;
+  gap: 19px;
+  padding: 24px 26px 28px;
+}
+#participant-detail-dialog .participant-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+#participant-detail-dialog .participant-profile-field {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 76px;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-soft);
+}
+#participant-detail-dialog .participant-profile-field small {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+#participant-detail-dialog .participant-profile-field strong {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#participant-detail-dialog .participant-history-title {
+  margin: 3px 0 -7px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font: 750 16px/1.35 Sora, Inter, sans-serif;
+  letter-spacing: -.025em;
+}
+#participant-detail-dialog .participant-history {
+  display: grid;
+  gap: 9px;
+}
+#participant-detail-dialog .participant-history-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper-soft);
+}
+#participant-detail-dialog .participant-history-item strong {
+  display: block;
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.5;
+}
+#participant-detail-dialog .participant-history-item small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#participant-detail-dialog .empty-state {
+  margin: 0;
+  padding: 22px 16px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: var(--paper-soft);
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.6;
+}
+#participant-detail-dialog .admin-manual-activity {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--paper-soft);
+}
+#participant-detail-dialog .admin-manual-activity-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+#participant-detail-dialog .admin-manual-activity-form label {
+  display: grid;
+  gap: 7px;
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 800;
+}
+#participant-detail-dialog .admin-manual-activity-form input,
+#participant-detail-dialog .admin-manual-activity-form select,
+#participant-detail-dialog .admin-manual-activity-form textarea {
+  width: 100%;
+  min-width: 0;
+  border-radius: 10px;
+}
+#participant-detail-dialog .admin-manual-activity-note,
+#participant-detail-dialog .admin-manual-activity-form button,
+#participant-detail-dialog .admin-manual-activity-form .status-message {
+  grid-column: 1 / -1;
+}
+@media (max-width: 900px) {
+  #admin-participants .toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #admin-participants .toolbar .search-label,
+  #admin-participants .toolbar input[type="search"] {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 680px) {
+  #admin-participants { padding: 15px !important; border-radius: 16px; }
+  #admin-participants > .section-heading { gap: 12px; padding-bottom: 13px; }
+  #admin-participants > .section-heading h2 { font-size: 23px; }
+  #admin-participants .admin-heading-actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  #admin-participants .admin-heading-actions .section-meta { grid-column: 1 / -1; }
+  #admin-participants .admin-heading-actions .button { min-width: 0; min-height: 43px; padding: 8px; font-size: 10px; }
+  #admin-participants .toolbar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+    margin-top: 14px;
+    padding: 13px;
+    border-radius: 13px;
+  }
+  #admin-participants .toolbar .search-label,
+  #admin-participants .toolbar input[type="search"] { grid-column: auto; }
+  #admin-participants .toolbar label { margin-bottom: 5px; font-size: 10px; }
+  #admin-participants .toolbar input,
+  #admin-participants .toolbar select { min-height: 47px; font-size: 15px; }
+  #admin-participants .table-wrap {
+    overflow: visible;
+    margin-top: 13px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  #admin-participants .table-wrap table,
+  #admin-participants .table-wrap tbody { display: block; width: 100%; min-width: 0; }
+  #admin-participants .table-wrap thead { display: none; }
+  #admin-participants .table-wrap tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin: 0 0 12px;
+    padding: 8px 13px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: var(--paper);
+    box-shadow: 0 6px 18px rgba(17,38,59,.045);
+  }
+  #admin-participants .table-wrap tbody td {
+    display: grid;
+    grid-template-columns: minmax(88px, .72fr) minmax(0, 1.28fr);
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 11px 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  #admin-participants .table-wrap tbody td:last-child { border-bottom: 0; }
+  #admin-participants .table-wrap tbody td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: 900;
+    line-height: 1.35;
+    letter-spacing: .075em;
+    text-transform: uppercase;
+  }
+  #admin-participants .table-wrap tbody td > * { min-width: 0; }
+  #admin-participants .table-wrap tbody td .primary-cell { font-size: 11px; overflow-wrap: anywhere; }
+  #admin-participants .table-wrap tbody td .secondary-cell { font-size: 9px; line-height: 1.45; overflow-wrap: anywhere; }
+  #admin-participants .admin-participant-name-editor {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-width: 0;
+  }
+  #admin-participants .admin-participant-name-editor .admin-participant-name-input {
+    min-height: 43px;
+    font-size: 14px;
+  }
+  #admin-participants .admin-participant-name-editor button { min-height: 40px; }
+  #admin-participants .row-actions { min-width: 0; gap: 7px; }
+  #admin-participants .row-actions > * { flex: 1 1 120px; }
+  #admin-participants .participant-consent-control { flex-basis: 100%; }
+  #participant-detail-dialog {
+    width: calc(100% - 18px);
+    max-width: none;
+    max-height: 91dvh;
+    margin: auto;
+    border-radius: 19px;
+  }
+  #participant-detail-dialog .participant-detail-header {
+    gap: 10px;
+    padding: 15px 16px;
+  }
+  #participant-detail-dialog .participant-detail-header h2 { font-size: 19px; }
+  #participant-detail-dialog .participant-detail-header .button {
+    flex: 0 0 auto;
+    min-height: 39px;
+    padding: 7px 11px;
+    font-size: 10px;
+  }
+  #participant-detail-dialog #participant-detail-content {
+    gap: 14px;
+    padding: 15px 14px 19px;
+  }
+  #participant-detail-dialog .participant-profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #participant-detail-dialog .participant-profile-field {
+    min-height: 78px;
+    gap: 6px;
+    padding: 10px;
+    border-radius: 10px;
+  }
+  #participant-detail-dialog .participant-profile-field small {
+    font-size: 8px;
+    letter-spacing: .06em;
+  }
+  #participant-detail-dialog .participant-profile-field strong { font-size: 11px; }
+  #participant-detail-dialog .participant-history-title { font-size: 14px; }
+  #participant-detail-dialog .participant-history-item { padding: 12px; }
+  #participant-detail-dialog .admin-manual-activity { padding: 13px; }
+  #participant-detail-dialog .admin-manual-activity-form { grid-template-columns: minmax(0, 1fr); }
+  #participant-detail-dialog .admin-manual-activity-form > * { grid-column: 1; }
+}
+@media (max-width: 380px) {
+  #admin-participants .table-wrap tbody td {
+    grid-template-columns: minmax(76px, .68fr) minmax(0, 1.32fr);
+    gap: 8px;
+  }
+  #participant-detail-dialog .participant-profile-grid { grid-template-columns: 1fr 1fr; }
+  #participant-detail-dialog .participant-profile-field { min-height: 72px; padding: 9px; }
+  #participant-detail-dialog .participant-profile-field strong { font-size: 10px; }
+}
