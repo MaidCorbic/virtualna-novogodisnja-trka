@@ -65,7 +65,8 @@ const supabaseStub = [
 async function makePage(width, mfa = false) {
   const context = await browser.newContext({ viewport: { width, height: 900 }, isMobile: width <= 760, hasTouch: width <= 760 });
   const page = await context.newPage();
-  page.on("pageerror", error => failures.push(width + ": " + error.message));
+  page.on("pageerror", error => { failures.push(width + ": " + error.message); console.error("ADMIN_PAGE_ERROR " + error.stack); });
+  page.on("console", message => { if (message.type() === "error") console.error("ADMIN_CONSOLE_ERROR " + message.text()); });
   await page.route("**/supabase-client.js*", route => route.fulfill({ status: 200, contentType: "text/javascript", body: supabaseStub }));
   const url = new URL("admin-v2/index.html" + (mfa ? "?mfa=1" : ""), base).toString();
   const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
@@ -76,14 +77,19 @@ async function makePage(width, mfa = false) {
 
 async function login(page, expectMfa = false) {
   await page.locator("#login-email").fill("admin@example.com");
-  await page.locator("#login-password").fill("SmokeTestPassword123!");
+  await page.locator("#login-password").fill("non-secret-test-input");
   await page.locator("#login-submit").click();
   if (expectMfa) {
     await page.locator("#login-mfa-panel").waitFor({ state: "visible", timeout: 5000 });
     await page.locator("#login-mfa-code").fill("123456");
     await page.locator("#login-mfa-verify").click();
   }
-  await page.locator("#login-screen").waitFor({ state: "hidden", timeout: 10000 });
+  try {
+    await page.locator("#login-screen").waitFor({ state: "hidden", timeout: 10000 });
+  } catch (error) {
+    const message = await page.locator("#login-message").textContent().catch(() => "");
+    throw new Error("Admin login smoke failed. UI message: " + message + ". Browser errors: " + failures.join(" | ") + ". " + error.message);
+  }
 }
 
 async function inspectAllViews(page) {
