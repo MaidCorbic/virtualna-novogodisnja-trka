@@ -1,8 +1,13 @@
 name: Transactional email queue
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/send-admin-emails.yml"
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "2-59/5 * * * *"
   workflow_dispatch:
 
 permissions:
