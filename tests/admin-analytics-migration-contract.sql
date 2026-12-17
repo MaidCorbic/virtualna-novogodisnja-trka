@@ -6,6 +6,7 @@ declare
   v_definition text;
   v_policy text;
   v_public_stats jsonb;
+  v_updated_by_nullable text;
 begin
   -- All six function definitions introduced or replaced by the migration exist.
   if to_regprocedure('public.admin_club_stats()') is null then
@@ -78,6 +79,19 @@ begin
   if v_public_stats ->> 'event_start_date' is null
      or v_public_stats ->> 'event_end_date' is null then
     raise exception 'Public event stats are missing the event date fields.';
+  end if;
+
+  -- The event checklist is seeded before an administrator exists on a clean database.
+  -- Its actor must therefore be nullable until an authenticated administrator changes it.
+  select is_nullable
+    into v_updated_by_nullable
+  from information_schema.columns
+  where table_schema = 'public'
+    and table_name = 'admin_event_checklist'
+    and column_name = 'updated_by';
+
+  if v_updated_by_nullable is distinct from 'YES' then
+    raise exception 'admin_event_checklist.updated_by must allow NULL for untouched system-seeded checklist items.';
   end if;
 
   -- Public challenge read policies must use the safe projection, not direct table access.
