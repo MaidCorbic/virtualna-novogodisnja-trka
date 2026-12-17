@@ -783,8 +783,8 @@ async function inspect(label, contextOptions) {
     privacyStylesheetLinked: !!document.querySelector('link[href*="privacy-policy.css"]'),
     privacyOverviewCards: document.querySelectorAll("#privatnost .ny-privacy-highlights > .ny-privacy-highlight").length,
     privacyBodyFontSize: (() => {
-      const candidates = [...document.querySelectorAll("#privatnost .privacy-card-content p, #privatnost .privacy-note-body p, #privatnost .privacy-contact-line p")];
-      const visible = candidates.filter(el => {
+      const paragraphs = [...document.querySelectorAll("#privatnost .privacy-card-content p")];
+      const visible = paragraphs.filter(el => {
         const style = getComputedStyle(el);
         const rect = el.getBoundingClientRect();
         return style.display !== "none" && style.visibility !== "hidden" && rect.width > 0 && rect.height > 0;
@@ -946,8 +946,9 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.privacyDisclosures, 10, `${label}: all ten privacy sections are interactive disclosures`);
   assert.equal(metrics.privacyMobileCardCollapsed, true, `${label}: mobile privacy disclosure is visible but initially collapsed`);
   if (label === "desktop") {
-    assert.equal(await page.locator(".hero-challenge-track > .hero-event-card").count(), 1, "desktop: only the main-period hero card remains");
-    assert.equal(await page.locator(".challenge-info-card, .hero-challenge-controls, #hero-challenge-open-info").count(), 0, "desktop: secondary card and tear-open controls are removed");
+    assert.equal(await page.locator("#pocetak .hero-timeline").count(), 1, "desktop: the current event timeline is present once");
+    assert.equal(await page.locator("#pocetak .hero-timeline-list > li").count(), 3, "desktop: all three event milestones are present in the hero timeline");
+    assert.equal(await page.locator("#pocetak .hero-actions .button-register-open").count(), 1, "desktop: the primary registration action remains available");
   }
   if (label.startsWith("mobile")) {
     const menuToggle = page.locator(".menu-toggle");
@@ -979,7 +980,7 @@ async function inspect(label, contextOptions) {
     assert.ok(navMetrics.left >= -1 && navMetrics.right <= navMetrics.viewportWidth + 1, `${label}: mobile menu stays inside the screen`);
     assert.ok(navMetrics.scrollWidth <= navMetrics.width + 1, `${label}: mobile menu has no horizontal overflow`);
     assert.ok(navMetrics.links.every(height => height >= 40), `${label}: mobile menu links remain easy to tap`);
-    assert.equal(await page.locator(".hero-challenge-track > .hero-event-card").count(), 1, `${label}: only the main-period hero card is present`);
+    assert.equal(await page.locator("#pocetak .hero-timeline").count(), 1, `${label}: the current event timeline remains available in the hero`);
   }
   const skyToggle = page.locator("#sky-toggle");
   if (await skyToggle.getAttribute("aria-pressed") === "true") await skyToggle.click();
@@ -998,7 +999,7 @@ async function inspect(label, contextOptions) {
   assert.ok(metrics.viewport.includes("viewport-fit=cover"), `${label}: iOS safe-area viewport support`);
   assert.equal(metrics.aggregateStatsHidden, true, `${label}: requested community aggregate cards and club directory are hidden`);
   assert.ok(metrics.leaderboardPresent, `${label}: public leaderboard is present`);
-  assert.equal(metrics.leaderboardColumns, 4, `${label}: leaderboard exposes only rank, consent-safe participant label, activity count and approved kilometres`);
+  assert.equal(metrics.leaderboardColumns, 6, `${label}: leaderboard exposes rank, participant label, approved activities, approved kilometres, running pace and club`);
   assert.equal(metrics.leaderboardSortButtonsPresent, true, `${label}: leaderboard uses direct click-to-sort buttons instead of a dropdown`);
   assert.ok(metrics.leaderboardCentered, `${label}: public ranking card is centered in the viewport`);
   assert.ok(metrics.leaderboardContentCentered, `${label}: public ranking heading and controls are centered`);
