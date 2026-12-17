@@ -582,6 +582,7 @@ function mount({ invoke, sessionToken }) {
     updateTabs("direct", false);
     try {
       await loadDmMessages(true);
+      await loadConversations();
       setStatus("Privatni razgovor je otvoren.");
     } catch (error) {
       setStatus(error.message || "Poruke nisu dostupne.", true);
