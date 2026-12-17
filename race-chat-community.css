@@ -36,3 +36,16 @@
  .race-chat-dm-compose button:last-child{grid-column:1/-1;min-height:40px}
 }
 @media(prefers-reduced-motion:reduce){.race-chat-community-tools *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Explain the notification setup state without competing with chat controls. */
+.race-chat-push-status{
+  margin:0;
+  max-width:48ch;
+  color:rgba(225,237,244,.72);
+  font-size:11px;
+  line-height:1.45;
+}
+@media(max-width:640px){
+  .race-chat-push-status{max-width:100%;font-size:10px}
+}
