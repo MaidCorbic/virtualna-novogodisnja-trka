@@ -1283,3 +1283,16 @@ html[data-admin-theme="dark"] #admin-theme-toggle {
 .race-chat-admin-mute button:disabled{opacity:.5;cursor:wait}
 html[data-admin-theme="dark"] .race-chat-admin-mutes h3,html[data-admin-theme="dark"] .race-chat-admin-audit h3{color:#e6f0f6}
 @media(max-width:760px){.race-chat-admin-mute,.race-chat-admin-audit-row{grid-template-columns:minmax(0,1fr)}.race-chat-admin-mute button{grid-column:1;grid-row:auto;justify-self:start}}
+
+
+/* Keep navigation labels fully readable inside the compact mobile sidebar. */
+.admin-quick-nav a{min-width:0}
+.admin-nav-label{
+  display:block;
+  flex:1 1 auto;
+  min-width:0;
+  max-width:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
