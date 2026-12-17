@@ -351,12 +351,11 @@ create or replace function public.admin_activity_trends(
 returns jsonb
 language plpgsql
 stable
-security definer
+security invoker
 set search_path = ''
 as $function$
 declare
-  v_event_start date;
-  v_event_end date;
+  v_event_range jsonb;
   v_from date;
   v_to date;
   result jsonb;
@@ -368,17 +367,12 @@ begin
     raise exception 'Administrator access required' using errcode = '42501';
   end if;
 
-  select ecs.event_start_date, ecs.event_end_date
-  into v_event_start, v_event_end
-  from public.event_control_settings as ecs
-  where ecs.id = true;
-
-  if not found or v_event_start is null or v_event_end is null or v_event_end < v_event_start then
-    raise exception 'Postavke perioda događaja nisu dostupne.';
+  if p_from is null or p_to is null then
+    v_event_range := public.admin_get_event_analytics_range();
   end if;
 
-  v_from := coalesce(p_from, v_event_start);
-  v_to := coalesce(p_to, v_event_end);
+  v_from := coalesce(p_from, (v_event_range ->> 'event_start_date')::date);
+  v_to := coalesce(p_to, (v_event_range ->> 'event_end_date')::date);
 
   if v_from is null or v_to is null or v_to < v_from or v_to - v_from > 366 then
     raise exception 'Neispravan period analize.';
