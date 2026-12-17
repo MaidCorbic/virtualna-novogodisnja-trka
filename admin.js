@@ -933,6 +933,10 @@ async function openActivityDetails(activity){
    if(!m){setMessage(dashboardMessage,"Unesi trajanje u formatu MM:SS ili HH:MM:SS.","error");return;}
    const seconds=Number(m[1]||0)*3600+Number(m[2])*60+Number(m[3]);
    if(seconds<1||seconds>864000){setMessage(dashboardMessage,"Trajanje mora biti između 1 sekunde i 240 sati.","error");return;}
+   if(["running","walking"].includes(String(activity.activity_type||""))){
+    const paceSecondsPerKm=seconds/Number(activity.distance_km);
+    if(!Number.isFinite(paceSecondsPerKm)||paceSecondsPerKm<120||paceSecondsPerKm>1800){setMessage(dashboardMessage,"Trajanje nije realno za unesenu udaljenost. Tempo mora biti između 2:00 i 30:00 min/km.","error");return;}
+   }
    saveDuration.disabled=true;
    try{
     const {error}=await raceSupabase.from("activity_submissions").update({duration_seconds:seconds,updated_at:new Date().toISOString()}).eq("id",activity.id);
