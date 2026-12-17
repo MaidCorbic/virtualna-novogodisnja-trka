@@ -152,6 +152,8 @@ function mount({ invoke, sessionToken }) {
   dmFeed.setAttribute("aria-relevant", "additions text");
   const dmStatus = el("p", "race-chat-dm-status");
   dmStatus.setAttribute("role", "status");
+  const dmRetry = el("button", "race-chat-dm-retry", "Pokušaj ponovo");
+  dmRetry.type = "button"; dmRetry.hidden = true;
   const dmCompose = el("form", "race-chat-dm-compose");
   const dmInput = el("textarea", "race-chat-dm-input");
   dmInput.rows = 1;
@@ -165,7 +167,7 @@ function mount({ invoke, sessionToken }) {
   dmSend.type = "submit";
   dmSend.setAttribute("aria-label", "Pošalji privatnu poruku");
   dmCompose.append(dmInput, voiceButton, dmSend);
-  dmWindow.append(dmHeader, dmFeed, dmStatus, dmCompose);
+  dmWindow.append(dmHeader, dmFeed, dmStatus, dmRetry, dmCompose);
   dmMain.append(dmEmpty, dmWindow);
   const dmLayout = el("div", "race-chat-dm-layout");
   dmLayout.append(dmSidebar, dmMain);
@@ -355,13 +357,20 @@ function mount({ invoke, sessionToken }) {
       dmFeed.append(el("p", "race-chat-dm-feed-empty", "Ovo je početak vašeg razgovora. Pošalji prvu poruku."));
     }
     let previousDay = "";
+    let previousMessage = null;
     for (const message of prepared) {
       const day = String(message.created_at || "").slice(0, 10);
       if (day && day !== previousDay) {
         dmFeed.append(el("div", "race-chat-dm-day", formatDay(message.created_at)));
         previousDay = day;
+        previousMessage = null;
       }
-      const row = el("article", "race-chat-dm-message" + (message.is_mine ? " is-mine" : ""));
+      const previousTime = previousMessage ? new Date(previousMessage.created_at).getTime() : NaN;
+      const currentTime = new Date(message.created_at).getTime();
+      const isGrouped = Boolean(previousMessage && previousMessage.is_mine === message.is_mine &&
+        Number.isFinite(previousTime) && Number.isFinite(currentTime) &&
+        currentTime - previousTime >= 0 && currentTime - previousTime <= 5 * 60 * 1000);
+      const row = el("article", "race-chat-dm-message" + (message.is_mine ? " is-mine" : "") + (isGrouped ? " is-grouped" : ""));
       const bubble = el("div", "race-chat-dm-bubble");
       if (message.body) bubble.append(el("p", "", message.body));
       if (message.attachment_type === "voice" && message.resolvedAttachmentUrl) {
@@ -413,7 +422,9 @@ function mount({ invoke, sessionToken }) {
       if (message.edited_at) meta.append(el("span", "", "Uređeno"));
       row.append(bubble, reactionTools, meta);
       dmFeed.append(row);
+      previousMessage = message;
     }
+    dmRetry.hidden = true;
     if (forceBottom || wasNearBottom) dmFeed.scrollTop = dmFeed.scrollHeight;
     else dmFeed.scrollTop = oldTop;
     dmFirstRender = false;
@@ -423,14 +434,29 @@ function mount({ invoke, sessionToken }) {
     if (!currentConversation) return;
     const conversationId = currentConversation;
     const requestSequence = ++dmMessageRequestSequence;
-    const result = await invoke({
-      action: "dm_messages",
-      session_token: sessionToken,
-      conversation_id: conversationId
-    });
-    if (isAborted() || conversationId !== currentConversation || requestSequence !== dmMessageRequestSequence) return;
-    renderDmMessages(Array.isArray(result.messages) ? result.messages : [], forceBottom);
+    if (dmFirstRender && !dmFeed.childElementCount) {
+      dmFeed.replaceChildren(el("p", "race-chat-dm-loading", "Učitavamo privatni razgovor…"));
+    }
+    try {
+      const result = await invoke({
+        action: "dm_messages",
+        session_token: sessionToken,
+        conversation_id: conversationId
+      });
+      if (isAborted() || conversationId !== currentConversation || requestSequence !== dmMessageRequestSequence) return;
+      dmRetry.hidden = true;
+      renderDmMessages(Array.isArray(result.messages) ? result.messages : [], forceBottom);
+    } catch (error) {
+      if (isAborted() || conversationId !== currentConversation || requestSequence !== dmMessageRequestSequence) return;
+      dmFeed.replaceChildren(el("p", "race-chat-dm-load-error", "Privatne poruke trenutno nisu dostupne."));
+      dmRetry.hidden = false;
+      throw error;
+    }
   }
+  dmRetry.addEventListener("click", () => {
+    dmRetry.disabled = true;
+    void loadDmMessages(true).catch(error => setStatus(error.message || "Poruke nisu dostupne.", true)).finally(() => { dmRetry.disabled = false; });
+  });
 
   async function openConversation(id, label, avatarUrl = "") {
     currentConversation = id;
