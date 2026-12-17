@@ -1,0 +1,33 @@
+/* Mobile extended-deadline countdown layout, including small tablets. */
+@media (max-width: 760px) {
+  html body .extended-countdown-shell {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    gap: 20px !important;
+  }
+  html body .extended-countdown-shell > .countdown-intro,
+  html body .extended-countdown-shell > .registration-countdown {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html body .extended-countdown-shell .countdown-units {
+    display: grid !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  html body .extended-countdown-shell .countdown-unit {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
