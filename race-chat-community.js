@@ -134,14 +134,52 @@ function mount({ invoke, sessionToken }) {
           target.scrollIntoView({ behavior: "smooth", block: "center" });
           target.classList.add("is-search-target");
           window.setTimeout(() => target.classList.remove("is-search-target"), 1600);
-        } else setStatus("Poruka je pronađena, ali nije u trenutno učitanom dijelu historije.", true);
+        } else {
+          setStatus("Učitavamo historiju oko pronađene poruke…");
+          window.dispatchEvent(new CustomEvent("race-chat-open-context", { detail: { messageId: item.id } }));
+        }
       });
       searchResults.append(hit);
     }
   }
   [searchFrom, searchTo, searchSender].forEach(control => control.addEventListener("change", renderFilteredSearchResults));
   searchResults.hidden = true;
-  groupToolbar.append(online, searchForm);
+  const galleryButton = el("button", "race-chat-gallery-button", "Galerija priloga");
+  galleryButton.type = "button";
+  galleryButton.setAttribute("aria-label", "Otvori galeriju fotografija iz zajedničkog chata");
+  const gallery = el("div", "race-chat-gallery");
+  gallery.hidden = true;
+  gallery.setAttribute("role", "dialog");
+  gallery.setAttribute("aria-modal", "true");
+  gallery.setAttribute("aria-label", "Galerija fotografija");
+  const galleryClose = el("button", "race-chat-gallery-close", "×");
+  galleryClose.type = "button"; galleryClose.setAttribute("aria-label", "Zatvori galeriju");
+  const galleryImage = el("img", "race-chat-gallery-image"); galleryImage.alt = "Fotografija iz zajedničkog chata";
+  const galleryCaption = el("p", "race-chat-gallery-caption");
+  const galleryPrev = el("button", "race-chat-gallery-prev", "Prethodna");
+  const galleryNext = el("button", "race-chat-gallery-next", "Sljedeća");
+  galleryPrev.type = galleryNext.type = "button";
+  gallery.append(galleryClose, galleryImage, galleryCaption, galleryPrev, galleryNext);
+  let galleryItems = [], galleryIndex = 0;
+  function renderGallery() {
+    if (!galleryItems.length) { gallery.hidden = true; return; }
+    const item = galleryItems[galleryIndex];
+    galleryImage.src = item.src;
+    galleryCaption.textContent = (galleryIndex + 1) + " / " + galleryItems.length + (item.name ? " · " + item.name : "");
+    galleryPrev.disabled = galleryIndex === 0;
+    galleryNext.disabled = galleryIndex === galleryItems.length - 1;
+  }
+  galleryButton.addEventListener("click", () => {
+    galleryItems = Array.from(feed.querySelectorAll(".race-messenger-attachment-preview"))
+      .map(img => ({ src: img.currentSrc || img.src, name: img.alt || "" })).filter(item => item.src);
+    if (!galleryItems.length) { setStatus("U zajedničkom chatu još nema fotografija.", true); return; }
+    galleryIndex = 0; renderGallery(); gallery.hidden = false; galleryClose.focus();
+  });
+  galleryClose.addEventListener("click", () => { gallery.hidden = true; galleryImage.removeAttribute("src"); galleryButton.focus(); });
+  galleryPrev.addEventListener("click", () => { galleryIndex = Math.max(0, galleryIndex - 1); renderGallery(); });
+  galleryNext.addEventListener("click", () => { galleryIndex = Math.min(galleryItems.length - 1, galleryIndex + 1); renderGallery(); });
+  gallery.addEventListener("keydown", event => { if (event.key === "Escape") galleryClose.click(); if (event.key === "ArrowLeft") galleryPrev.click(); if (event.key === "ArrowRight") galleryNext.click(); });
+  groupToolbar.append(online, galleryButton, searchForm);
 
   const dmPanel = el("section", "race-chat-dm-panel");
   dmPanel.hidden = true;
@@ -217,7 +255,7 @@ function mount({ invoke, sessionToken }) {
 
   const pinned = originalPinnedNode;
   const groupNodes = [feed, document.querySelector(".race-messenger-new-messages"), mainStatus, document.querySelector(".race-messenger-status-retry"), typing, profileBar, announceLabel, replyBar, groupCompose, groupFooter].filter(Boolean);
-  groupView.append(groupToolbar, searchResults);
+  groupView.append(groupToolbar, searchResults, gallery);
   if (pinned) groupView.append(pinned);
   groupNodes.forEach(node => groupView.append(node));
   chat.replaceChildren(nav, groupView, dmPanel);
@@ -282,13 +320,24 @@ function mount({ invoke, sessionToken }) {
   groupTab.addEventListener("click", () => updateTabs("group"));
   dmTab.addEventListener("click", () => updateTabs("direct"));
 
+  const dmDraftKey = id => "race-chat-dm-draft:" + String(id || "");
+  const saveDmDraft = () => {
+    if (!currentConversation) return;
+    try {
+      const value = dmInput.value || "";
+      if (value) localStorage.setItem(dmDraftKey(currentConversation), value);
+      else localStorage.removeItem(dmDraftKey(currentConversation));
+    } catch {}
+  };
   function showConversationList() {
+    saveDmDraft();
     currentConversation = "";
     dmWindow.hidden = true;
     dmEmpty.hidden = false;
     dmPanel.classList.remove("has-open-conversation");
     dmList.querySelectorAll(".race-chat-dm-item").forEach(button => button.classList.remove("is-active"));
     dmInput.value = "";
+    dmInput.style.height = "auto";
     dmMessageSignature = "";
     dmFirstRender = true;
     dmMessageRequestSequence++;
@@ -310,7 +359,7 @@ function mount({ invoke, sessionToken }) {
 
   function renderConversationList() {
     const nextSignature = JSON.stringify(conversations.map(item => [
-      item.id, item.label, item.last_message, item.last_message_at, item.avatar_url
+      item.id, item.label, item.last_message, item.last_message_at, item.avatar_url, item.unread_count
     ]));
     if (nextSignature === conversationSignature) {
       dmList.querySelectorAll(".race-chat-dm-item").forEach(button => {
@@ -344,6 +393,11 @@ function mount({ invoke, sessionToken }) {
       const copy = el("span", "race-chat-dm-item-copy");
       const titleRow = el("span", "race-chat-dm-item-title");
       titleRow.append(el("strong", "", conversation.label), el("time", "", formatTime(conversation.last_message_at)));
+      if (Number(conversation.unread_count) > 0) {
+        const unread = el("span", "race-chat-dm-unread", Number(conversation.unread_count) > 99 ? "99+" : String(conversation.unread_count));
+        unread.setAttribute("aria-label", conversation.unread_count + " nepročitanih poruka");
+        titleRow.append(unread);
+      }
       copy.append(titleRow, el("small", "", conversation.last_message || "Započni razgovor"));
       button.append(avatar, copy);
       button.addEventListener("click", () => openConversation(conversation.id, conversation.label, conversation.avatar_url));
@@ -521,6 +575,9 @@ function mount({ invoke, sessionToken }) {
     });
     dmMessageSignature = "";
     dmFirstRender = true;
+    try { dmInput.value = localStorage.getItem(dmDraftKey(id)) || ""; } catch { dmInput.value = ""; }
+    dmInput.style.height = "auto";
+    dmInput.style.height = Math.min(120, dmInput.scrollHeight) + "px";
     updateTabs("direct", false);
     try {
       await loadDmMessages(true);
@@ -598,6 +655,7 @@ function mount({ invoke, sessionToken }) {
       });
       if (isAborted() || targetConversation !== currentConversation) return;
       dmInput.value = "";
+      try { localStorage.removeItem(dmDraftKey(targetConversation)); } catch {}
       dmInput.style.height = "auto";
       await Promise.all([loadDmMessages(true), loadConversations()]);
       setStatus("Poruka je poslana.");
@@ -610,6 +668,7 @@ function mount({ invoke, sessionToken }) {
     }
   });
   dmInput.addEventListener("input", () => {
+    saveDmDraft();
     dmInput.style.height = "auto";
     dmInput.style.height = Math.min(120, dmInput.scrollHeight) + "px";
   });
