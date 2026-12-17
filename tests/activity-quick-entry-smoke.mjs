@@ -127,7 +127,7 @@ try {
 
   assert.equal(await page.locator("#activity-submit-result").getAttribute("data-review-status"), "pending");
   assert.match(await page.locator("#activity-submit-result .activity-submit-status-pill").textContent(), /čeka pregled organizatora/);
-  assert.match(await page.locator("#activity-submit-message").textContent(), /Uspješno poslano/);
+  assert.match(await page.locator("#activity-submit-result .activity-submit-result__copy").textContent(), /Uspješno smo zaprimili tvoju aktivnost/);
   assert.equal(pageErrors.length, 0, "no browser runtime errors: " + pageErrors.join("; "));
 
   console.log("PASS: manual activity form initializes, sends without non-existent credentials, and confirms pending review.");

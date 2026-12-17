@@ -1312,50 +1312,14 @@ html[data-palette="dark"] body a.extended-countdown-cta {
 }
 
 
-/* Header social shortcuts remain available on desktop, tablets and phones. */
+/* Header social shortcuts are intentionally reserved for phone layouts. */
 @media (min-width: 761px) {
   html body header.site-header nav.mobile-header-social {
-    display:flex!important;
-    visibility:visible!important;
-    opacity:1!important;
-    position:static!important;
-    flex:0 0 auto!important;
-    flex-direction:row!important;
-    align-items:center!important;
-    justify-content:center!important;
-    gap:8px!important;
-    width:auto!important;
-    max-width:max-content!important;
-    margin:0 12px 0 auto!important;
-    padding:0!important;
-    border:0!important;
-    background:transparent!important;
-    box-shadow:none!important;
-  }
-  html body header.site-header nav.mobile-header-social > a.mobile-header-social-link {
-    display:inline-flex!important;
-    flex:0 0 36px!important;
-    width:36px!important;
-    min-width:36px!important;
-    height:36px!important;
-    align-items:center!important;
-    justify-content:center!important;
-    border:1px solid rgba(65,105,139,.35)!important;
-    border-radius:50%!important;
-    background:linear-gradient(145deg,#f3f8fc,#dceaf5)!important;
-    color:#244d6d!important;
-    box-sizing:border-box!important;
-  }
-  html body header.site-header nav.mobile-header-social > a.mobile-header-social-link svg {
-    display:block!important;
-    width:18px!important;
-    height:18px!important;
-    fill:currentColor!important;
-    stroke:currentColor!important;
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
   }
 }
-
-
 /* Slightly larger brand mark on phones and tablets. */
 @media (max-width: 760px) {
   html body header.site-header .brand-logo {

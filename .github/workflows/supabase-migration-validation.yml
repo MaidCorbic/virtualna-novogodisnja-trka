@@ -34,6 +34,20 @@ jobs:
       - name: Show CLI version
         run: supabase --version
 
+      - name: Configure isolated local Supabase ports
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          config = Path("supabase/config.toml")
+          text = config.read_text()
+          marker = "[db]\\nmajor_version = 17"
+          replacement = "[api]\\nport = 55431\\n\\n[db]\\nport = 55432\\nshadow_port = 55430\\nmajor_version = 17"
+          if marker not in text:
+              raise SystemExit("Expected Supabase database configuration was not found.")
+          config.write_text(text.replace(marker, replacement, 1))
+          PY
+
       - name: Start isolated local Supabase stack
         run: supabase start --exclude studio,mailpit,edge-runtime,logflare,vector,supavisor
 
