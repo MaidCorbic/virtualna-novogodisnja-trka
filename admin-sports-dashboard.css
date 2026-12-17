@@ -918,3 +918,29 @@ body {
 @media (max-width: 680px) {
   #dashboard .dashboard-heading { grid-template-columns: minmax(0, 1fr) !important; }
 }
+
+
+/* Final layout contract: vertical flex keeps title, supporting copy and actions
+   centered together even when admin JS moves or inserts the action buttons. */
+#dashboard .dashboard-heading {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+#dashboard .dashboard-heading > div:first-child {
+  width: min(100%, 1040px);
+  margin-inline: auto;
+  text-align: center;
+}
+#dashboard .dashboard-heading > .admin-heading-actions {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#dashboard .dashboard-heading > #logout-button,
+#dashboard .dashboard-heading > .admin-heading-refresh {
+  align-self: center;
+}
