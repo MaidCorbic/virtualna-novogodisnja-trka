@@ -101,6 +101,7 @@ try {
   await form.locator('[name="activity_type"]').selectOption("running");
   await form.locator('[name="distance_km"]').fill("4");
   await form.locator('[name="activity_date"]').fill("2026-12-15");
+  await form.locator('[name="duration"]').fill("32:15");
   await form.locator('[name="activity_declaration"]').check();
 
   assert.equal(await form.evaluate(node => node.reportValidity()), true,
