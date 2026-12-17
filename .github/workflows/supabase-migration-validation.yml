@@ -35,7 +35,7 @@ jobs:
         run: supabase --version
 
       - name: Start isolated local Supabase stack
-        run: supabase start --exclude studio,mailpit,analytics,edge-runtime,supavisor
+        run: supabase start --exclude studio,mailpit,edge-runtime,logflare,vector,supavisor
 
       - name: Replay every migration from a clean local database
         run: supabase db reset --local --no-seed
