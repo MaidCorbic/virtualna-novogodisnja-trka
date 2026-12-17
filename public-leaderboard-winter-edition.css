@@ -962,3 +962,43 @@ html[data-theme="light"] #poredak .leaderboard-bib-number{
   html body #poredak .leaderboard-table th:nth-child(6),
   html body #poredak .leaderboard-table td:nth-child(6){width:26%!important}
 }
+
+
+/* Pace now sits directly after approved kilometres. On phones, keep pace visible
+   and hide the less critical club column to preserve the compact four-column view. */
+@media (max-width: 900px) {
+  html body #poredak .leaderboard-table th:nth-child(3),
+  html body #poredak .leaderboard-table td:nth-child(3),
+  html body #poredak .leaderboard-table th:nth-child(6),
+  html body #poredak .leaderboard-table td:nth-child(6) {
+    display: none !important;
+  }
+  html body #poredak .leaderboard-table th:nth-child(4),
+  html body #poredak .leaderboard-table td:nth-child(4) {
+    width: 21% !important;
+    min-width: 0 !important;
+    text-align: center !important;
+  }
+  html body #poredak .leaderboard-table th:nth-child(5),
+  html body #poredak .leaderboard-table td:nth-child(5) {
+    display: table-cell !important;
+    width: 26% !important;
+    min-width: 0 !important;
+    padding-inline: 3px !important;
+    text-align: center !important;
+  }
+  html body #poredak .leaderboard-table th:nth-child(5) {
+    font-size: 9px !important;
+    line-height: 1.2 !important;
+  }
+  html body #poredak .leaderboard-table td.leaderboard-pace {
+    white-space: nowrap !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+}
+@media (max-width: 380px) {
+  html body #poredak .leaderboard-table th:nth-child(4),
+  html body #poredak .leaderboard-table td:nth-child(4) { width: 22% !important; }
+  html body #poredak .leaderboard-table th:nth-child(5),
+  html body #poredak .leaderboard-table td:nth-child(5) { width: 26% !important; }
+}
