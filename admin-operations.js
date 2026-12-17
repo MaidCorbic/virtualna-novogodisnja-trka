@@ -69,7 +69,7 @@ async function searchSingleEmailRecipients(term){
  const sequence=++singleRecipientSearchSequence;
  if(singleRecipientHint)singleRecipientHint.textContent="Tražim učesnike…";
  try{
-  const pattern=term.replace(/[\\%_]/g,"\\const singleEmailForm=$("#operations-single-email-form");")+"%";
+  const pattern=term.replace(/[%_]/g,"")+"%";
   const [byName,byEmail]=await Promise.all([
    raceSupabase.from("participants").select("id,full_name,email").ilike("full_name",pattern).not("email","is",null).limit(8),
    raceSupabase.from("participants").select("id,full_name,email").ilike("email",pattern).not("email","is",null).limit(8)
