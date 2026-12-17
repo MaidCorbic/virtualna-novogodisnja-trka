@@ -943,9 +943,8 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.workflowShortcuts, 4, `${label}: all four workflow shortcuts are present`);
   assert.equal(metrics.privacyDisclosures, 10, `${label}: all ten privacy sections are interactive disclosures`);
   assert.equal(metrics.privacyMobileCardCollapsed, true, `${label}: mobile privacy disclosure is visible but initially collapsed`);
+  assert.equal(await page.locator(".hero-challenge-track, .hero-event-card, .challenge-info-card, .hero-challenge-controls, #hero-challenge-open-info").count(), 0, `${label}: obsolete hero challenge cards and controls are not rendered`);
   if (label === "desktop") {
-    assert.equal(await page.locator(".hero-challenge-track > .hero-event-card").count(), 1, "desktop: only the main-period hero card remains");
-    assert.equal(await page.locator(".challenge-info-card, .hero-challenge-controls, #hero-challenge-open-info").count(), 0, "desktop: secondary card and tear-open controls are removed");
   }
   if (label.startsWith("mobile")) {
     const menuToggle = page.locator(".menu-toggle");
@@ -977,7 +976,6 @@ async function inspect(label, contextOptions) {
     assert.ok(navMetrics.left >= -1 && navMetrics.right <= navMetrics.viewportWidth + 1, `${label}: mobile menu stays inside the screen`);
     assert.ok(navMetrics.scrollWidth <= navMetrics.width + 1, `${label}: mobile menu has no horizontal overflow`);
     assert.ok(navMetrics.links.every(height => height >= 40), `${label}: mobile menu links remain easy to tap`);
-    assert.equal(await page.locator(".hero-challenge-track > .hero-event-card").count(), 1, `${label}: only the main-period hero card is present`);
   }
   const skyToggle = page.locator("#sky-toggle");
   if (await skyToggle.getAttribute("aria-pressed") === "true") await skyToggle.click();
@@ -996,7 +994,7 @@ async function inspect(label, contextOptions) {
   assert.ok(metrics.viewport.includes("viewport-fit=cover"), `${label}: iOS safe-area viewport support`);
   assert.equal(metrics.aggregateStatsHidden, true, `${label}: requested community aggregate cards and club directory are hidden`);
   assert.ok(metrics.leaderboardPresent, `${label}: public leaderboard is present`);
-  assert.equal(metrics.leaderboardColumns, 4, `${label}: leaderboard exposes only rank, consent-safe participant label, activity count and approved kilometres`);
+  assert.equal(metrics.leaderboardColumns, 6, `${label}: leaderboard exposes rank, consent-safe label, approved activities/km, calculated pace and opt-in club`);
   assert.equal(metrics.leaderboardSortButtonsPresent, true, `${label}: leaderboard uses direct click-to-sort buttons instead of a dropdown`);
   assert.ok(metrics.leaderboardCentered, `${label}: public ranking card is centered in the viewport`);
   assert.ok(metrics.leaderboardContentCentered, `${label}: public ranking heading and controls are centered`);
