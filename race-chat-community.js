@@ -1,5 +1,3 @@
-import { RACE_CHAT_VAPID_PUBLIC_KEY } from "./supabase-config.js";
-
 const el = (tag, cls = "", value = "") => {
   const node = document.createElement(tag);
   if (cls) node.className = cls;
@@ -15,13 +13,6 @@ const formatDay = value => {
   return Number.isNaN(date.getTime()) ? "" : new Intl.DateTimeFormat("bs-BA", { day: "numeric", month: "long" }).format(date);
 };
 const avatarInitial = value => String(value || "T").trim().slice(0, 1).toUpperCase() || "T";
-const base64UrlToBytes = value => {
-  const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
-  const padded = normalized + "=".repeat((4 - normalized.length % 4) % 4);
-  const raw = atob(padded);
-  return Uint8Array.from(raw, char => char.charCodeAt(0));
-};
-
 let activeController = null;
 let originalChatNodes = null;
 let originalPinnedNode = null;
@@ -179,26 +170,6 @@ function mount({ invoke, sessionToken }) {
   const dmLayout = el("div", "race-chat-dm-layout");
   dmLayout.append(dmSidebar, dmMain);
   dmPanel.append(dmLayout);
-
-  let pushButton = null;
-  let pushStatus = null;
-  const pushApisSupported = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
-  if (RACE_CHAT_VAPID_PUBLIC_KEY && pushApisSupported) {
-    pushButton = el("button", "race-chat-push-button", "Uključi obavijesti");
-    pushButton.type = "button";
-    pushButton.title = "Uključi obavijesti o novim porukama na ovom uređaju";
-    groupToolbar.append(pushButton);
-  } else {
-    pushStatus = el(
-      "p",
-      "race-chat-push-status",
-      !RACE_CHAT_VAPID_PUBLIC_KEY
-        ? "Push obavijesti još nisu aktivirane na projektu. Chat i privatne poruke rade normalno."
-        : "Ovaj preglednik ne podržava push obavijesti. Poruke su dostupne kada otvoriš chat."
-    );
-    pushStatus.setAttribute("role", "status");
-    groupToolbar.append(pushStatus);
-  }
 
   const pinned = originalPinnedNode;
   const groupNodes = [feed, typing, mainStatus, profileBar, announceLabel, replyBar, groupCompose, groupFooter].filter(Boolean);
@@ -676,32 +647,6 @@ function mount({ invoke, sessionToken }) {
       setStatus(error.message || "Nije moguće pristupiti mikrofonu.", true);
     }
   });
-
-  if (pushButton) {
-    if (guestMode) {
-      pushButton.hidden = true;
-    } else {
-      pushButton.addEventListener("click", async () => {
-        try {
-          const permission = await Notification.requestPermission();
-          if (permission !== "granted") throw new Error("Dozvola za obavijesti nije odobrena.");
-          const registration = await navigator.serviceWorker.register("./race-chat-sw.js");
-          const subscription = await registration.pushManager.subscribe({
-            userVisibleOnly: true,
-            applicationServerKey: base64UrlToBytes(RACE_CHAT_VAPID_PUBLIC_KEY)
-          });
-          const result = await invoke({
-            action: "push_subscribe",
-            session_token: sessionToken,
-            subscription: subscription.toJSON()
-          });
-          setStatus(result.delivery_configured ? "Obavijesti su aktivirane." : "Pretplata je sačuvana; serverska dostava još nije konfigurirana.", !result.delivery_configured);
-        } catch (error) {
-          setStatus(error.message || "Obavijesti nije moguće aktivirati.", true);
-        }
-      });
-    }
-  }
 
   function refreshPrivate() {
     if (isAborted() || currentTab !== "direct" || document.hidden || privateBusy) return;
