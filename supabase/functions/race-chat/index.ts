@@ -185,14 +185,24 @@ Deno.serve(async (req: Request) => {
       return { user: userData.user };
     }
 
-    async function listMessages(participantId: string | null, adminMode: boolean, guestSessionId: string | null = null) {
+    async function listMessages(participantId: string | null, adminMode: boolean, guestSessionId: string | null = null, anchorId: string | null = null) {
       let query = db.from("race_chat_messages")
         .select("id,room_key,sender_role,participant_id,guest_session_id,sender_label,body,reply_to,attachment_url,attachment_type,attachment_name,is_announcement,pinned_at,hidden_at,created_at,seen_at")
-        .eq("room_key", "main").order("created_at", { ascending: false }).limit(500);
+        .eq("room_key", "main");
       if (!adminMode) query = query.is("hidden_at", null);
+      if (anchorId) {
+        const { data: anchor, error: anchorError } = await db.from("race_chat_messages")
+          .select("id,created_at").eq("id", anchorId).eq("room_key", "main").is("hidden_at", null).maybeSingle();
+        if (anchorError) throw anchorError;
+        if (!anchor) return [];
+        const anchorTime = new Date(anchor.created_at).getTime();
+        query = query.gte("created_at", new Date(anchorTime - 10 * 60 * 1000).toISOString())
+          .lte("created_at", new Date(anchorTime + 10 * 60 * 1000).toISOString())
+          .order("created_at", { ascending: true }).limit(100);
+      } else query = query.order("created_at", { ascending: false }).limit(500);
       const { data, error } = await query;
       if (error) throw error;
-      const rows = (data || []).reverse();
+      const rows = anchorId ? (data || []) : (data || []).reverse();
       const voiceRows = rows.filter((row: Record<string, any>) => row.attachment_type === "voice" && row.attachment_url);
       const voiceUrlByMessage: Record<string, string> = {};
       if (voiceRows.length) {
@@ -254,6 +264,7 @@ Deno.serve(async (req: Request) => {
         avatar_url: avatarById[row.participant_id] || guestAvatarById[row.guest_session_id] || null,
         body: row.body,
         reply_to: row.reply_to || null,
+        reply_count: rows.filter((candidate: Record<string, any>) => candidate.reply_to === row.id).length,
         reply_preview: row.reply_to && replyById[row.reply_to] ? {
           body: replyById[row.reply_to].body,
           sender_label: labelById[replyById[row.reply_to].participant_id] || replyById[row.reply_to].sender_label
@@ -288,6 +299,16 @@ Deno.serve(async (req: Request) => {
       );
     }
 
+
+    if (action === "message_context") {
+      const session = await getParticipantSession(body?.session_token);
+      if (session.error) return session.error;
+      const messageId = String(body?.message_id || "");
+      if (!/^[0-9a-f-]{36}$/i.test(messageId)) return json(400, { error: "Poruka nije ispravna." });
+      const messages = await listMessages(session.participant.id, false, null, messageId);
+      if (!messages.some((item: any) => item.id === messageId)) return json(404, { error: "Poruka nije pronađena ili više nije dostupna." });
+      return json(200, { success: true, anchor_id: messageId, messages });
+    }
 
     if (action === "search") {
       const session = await getParticipantSession(body?.session_token);
@@ -381,13 +402,25 @@ Deno.serve(async (req: Request) => {
       const ids = (conversations || []).map(row => row.id);
       if (!ids.length) return json(200, { success: true, conversations: [] });
       const otherIds = [...new Set((conversations || []).map(row => row.participant_low === session.participant.id ? row.participant_high : row.participant_low))];
-      const [{ data: profiles, error: profilesError }, { data: lastMessages, error: lastError }] = await Promise.all([
+      const [{ data: profiles, error: profilesError }, { data: lastMessages, error: lastError }, { data: incomingMessages, error: unreadError }] = await Promise.all([
         db.from("participants").select("id,participant_code,bib_number,chat_avatar_url").in("id", otherIds),
         db.from("race_chat_direct_messages").select("id,conversation_id,body,attachment_type,created_at,sender_participant_id")
-          .in("conversation_id", ids).is("deleted_at", null).order("created_at", { ascending: false }).limit(200)
+          .in("conversation_id", ids).is("deleted_at", null).order("created_at", { ascending: false }).limit(200),
+        db.from("race_chat_direct_messages").select("id,conversation_id")
+          .in("conversation_id", ids).neq("sender_participant_id", session.participant.id)
+          .is("deleted_at", null).order("created_at", { ascending: false }).limit(1000)
       ]);
       if (profilesError) throw profilesError;
       if (lastError) throw lastError;
+      if (unreadError) throw unreadError;
+      const incomingIds = (incomingMessages || []).map(row => row.id);
+      const { data: readRows, error: readsError } = incomingIds.length
+        ? await db.from("race_chat_direct_reads").select("message_id").eq("participant_id", session.participant.id).in("message_id", incomingIds)
+        : { data: [], error: null };
+      if (readsError) throw readsError;
+      const readIds = new Set((readRows || []).map(row => row.message_id));
+      const unreadByConversation: Record<string, number> = {};
+      for (const row of incomingMessages || []) if (!readIds.has(row.id)) unreadByConversation[row.conversation_id] = (unreadByConversation[row.conversation_id] || 0) + 1;
       const profileMap = Object.fromEntries((profiles || []).map(p => [p.id, p]));
       const lastMap: Record<string, any> = {};
       for (const message of lastMessages || []) if (!lastMap[message.conversation_id]) lastMap[message.conversation_id] = message;
@@ -397,7 +430,7 @@ Deno.serve(async (req: Request) => {
         const last = lastMap[c.id];
         return { id: c.id, participant_code: p.participant_code || "", label: bibLabel(p.bib_number, p.participant_code || "učesnik"),
           avatar_url: p.chat_avatar_url || null, last_message: last ? (last.attachment_type === "voice" ? "Glasovna poruka" : last.body) : "",
-          last_message_at: last?.created_at || c.last_message_at };
+          last_message_at: last?.created_at || c.last_message_at, unread_count: unreadByConversation[c.id] || 0 };
       }) });
     }
 
