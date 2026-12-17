@@ -46,6 +46,11 @@ begin
     raise exception 'Dashboard finisher threshold must use event_control_settings.min_distance_km.';
   end if;
 
+  -- Trend analytics must remain SECURITY INVOKER; only the date-only helper is SECURITY DEFINER.
+  if (select prosecdef from pg_proc where oid = 'public.admin_activity_trends(date,date)'::regprocedure) then
+    raise exception 'admin_activity_trends() must remain SECURITY INVOKER.';
+  end if;
+
   -- Trend function defaults should be NULL so the configured dates are selected at runtime.
   v_definition := pg_get_function_arguments('public.admin_activity_trends(date,date)'::regprocedure);
   if position('DEFAULT NULL' in upper(v_definition)) = 0
