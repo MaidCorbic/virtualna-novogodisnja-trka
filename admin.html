@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="./race-chat.css?v=20261216-02">
   <link rel="stylesheet" href="./admin-refresh.css?v=20261215-04">
   <link rel="stylesheet" href="./admin-operations-redesign.css?v=20261217-01">
-  <link rel="stylesheet" href="./admin-sports-dashboard.css?v=20261217-09">
+  <link rel="stylesheet" href="./admin-sports-dashboard.css?v=20261217-10">
 </head>
 <body>
   <header class="admin-header">
@@ -286,30 +286,40 @@
           <div><p class="eyebrow">UČESNICI</p><h2>Registracije</h2></div>
           <div class="admin-heading-actions"><span class="section-meta" id="participant-count">— učesnika</span><button class="button button-quiet" id="export-csv-button" type="button">Izvezi prikaz CSV</button><button class="button button-quiet" id="refresh-button" type="button">Osvježi podatke</button></div>
         </div>
-        <div class="toolbar">
-          <label class="search-label" for="participant-search">Pretraga učesnika</label>
-          <input id="participant-search" type="search" placeholder="Ime, e-mail ili kod učesnika">
-          <label class="filter-label" for="participant-filter">Status</label>
-          <select id="participant-filter">
-            <option value="all">Svi statusi</option>
-            <option value="pending">Na čekanju</option>
-            <option value="approved">Odobreni</option>
-            <option value="rejected">Odbijeni</option>
-          </select>
-          <label class="filter-label" for="participant-age-filter">Dobna grupa</label>
-          <select id="participant-age-filter">
-            <option value="all">Sve dobne grupe</option>
-            <option value="18–24 godine">18–24</option>
-            <option value="25–34 godine">25–34</option>
-            <option value="35–44 godine">35–44</option>
-            <option value="45–54 godine">45–54</option>
-            <option value="55–64 godine">55–64</option>
-            <option value="65+ godina">65+</option>
-          </select>
-          <label class="filter-label" for="participant-date-from">Prijave od</label>
-          <input id="participant-date-from" type="date" aria-label="Prijave od datuma">
-          <label class="filter-label" for="participant-date-to">Prijave do</label>
-          <input id="participant-date-to" type="date" aria-label="Prijave do datuma">
+        <div class="toolbar participant-filters">
+          <div class="participant-filter-field participant-search-field">
+            <label for="participant-search">Pretraga učesnika</label>
+            <input id="participant-search" type="search" placeholder="Ime, e-mail ili kod učesnika">
+          </div>
+          <div class="participant-filter-field">
+            <label for="participant-filter">Status prijave</label>
+            <select id="participant-filter">
+              <option value="all">Svi statusi</option>
+              <option value="pending">Na čekanju</option>
+              <option value="approved">Odobreni</option>
+              <option value="rejected">Odbijeni</option>
+            </select>
+          </div>
+          <div class="participant-filter-field">
+            <label for="participant-age-filter">Dobna grupa</label>
+            <select id="participant-age-filter">
+              <option value="all">Sve dobne grupe</option>
+              <option value="18–24 godine">18–24</option>
+              <option value="25–34 godine">25–34</option>
+              <option value="35–44 godine">35–44</option>
+              <option value="45–54 godine">45–54</option>
+              <option value="55–64 godine">55–64</option>
+              <option value="65+ godina">65+</option>
+            </select>
+          </div>
+          <div class="participant-filter-field">
+            <label for="participant-date-from">Prijave od</label>
+            <input id="participant-date-from" type="date" aria-label="Prijave od datuma">
+          </div>
+          <div class="participant-filter-field">
+            <label for="participant-date-to">Prijave do</label>
+            <input id="participant-date-to" type="date" aria-label="Prijave do datuma">
+          </div>
         </div>
         <div class="table-wrap">
           <table>
