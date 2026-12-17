@@ -59,14 +59,24 @@ try {
       `Dashboard title should scale proportionately at ${width}px; got ${titleStyle.fontSize}px`);
   }
 
-  await liveAdmin.setViewportSize({ width: 320, height: 740 });
-  const adminOverflow = await liveAdmin.evaluate(() =>
-    document.documentElement.scrollWidth > document.documentElement.clientWidth
-  );
-  assert.equal(adminOverflow, false, "Live admin must not overflow at 320px");
-  await liveAdmin.screenshot({ path: "artifacts/admin-sports-heading-mobile.png", fullPage: false });
-  await liveAdmin.setViewportSize({ width: 1440, height: 960 });
-  await liveAdmin.screenshot({ path: "artifacts/admin-sports-heading-desktop.png", fullPage: false });
+  // Reveal the existing dashboard markup in this isolated smoke-test page only,
+  // so responsive screenshots exercise the real layout without signing in or touching data.
+  await liveAdmin.evaluate(() => {
+    const login = document.querySelector("#login-panel");
+    const dashboard = document.querySelector("#dashboard");
+    if (login) login.hidden = true;
+    if (dashboard) dashboard.hidden = false;
+  });
+  await liveAdmin.waitForTimeout(120);
+  for (const width of [1440, 768, 390, 320]) {
+    await liveAdmin.setViewportSize({ width, height: width < 700 ? 844 : 960 });
+    const overflow = await liveAdmin.evaluate(() =>
+      document.documentElement.scrollWidth > document.documentElement.clientWidth
+    );
+    assert.equal(overflow, false, `Visible admin dashboard must not overflow at ${width}px`);
+    if (width === 390) await liveAdmin.screenshot({ path: "artifacts/admin-sports-dashboard-mobile.png", fullPage: true });
+    if (width === 1440) await liveAdmin.screenshot({ path: "artifacts/admin-sports-dashboard-desktop.png", fullPage: true });
+  }
   await liveAdmin.close();
 
   console.log("Admin redesign desktop/mobile checks passed.");
