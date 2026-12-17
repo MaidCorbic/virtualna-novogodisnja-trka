@@ -207,3 +207,9 @@ assert.ok(messengerCss.includes("@media(max-width:380px)") && messengerCss.inclu
 assert.ok(messengerCss.includes('.race-messenger-panel[data-theme="dark"]'), "The refreshed Messenger must preserve a readable dark theme");
 
 console.log("Race chat community feature contract checks passed.");
+
+
+assert.ok(widget.includes("race-messenger-new-messages") && widget.includes("pendingBelowCount"), "Shared chat must offer a jump-to-latest control when new messages arrive below the current scroll position");
+assert.ok(widget.includes("race-messenger-day-separator") && widget.includes("is-grouped"), "Shared chat must separate calendar days and visually group consecutive messages from the same sender");
+assert.ok(widget.includes("race-messenger-loading") && widget.includes("race-messenger-load-error") && widget.includes("race-messenger-status-retry"), "Shared chat must expose loading, error, and retry states");
+assert.ok(messengerCss.includes(".race-messenger-new-messages") && messengerCss.includes(".race-messenger-day-separator"), "New-message and date-separator controls must have responsive Messenger styling");
