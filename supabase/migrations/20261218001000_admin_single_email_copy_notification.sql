@@ -21,7 +21,7 @@ begin
   if auth.uid() is null or not public.is_event_super_admin() then
     raise exception 'Samo glavni administrator može slati individualne e-mail poruke.' using errcode = '42501';
   end if;
-  if length(v_email) > 254 or v_email !~* '^[A-Z0-9.!#$%&''*+/=?^_`{|}~-]+@[A-Z0-9-]+(\\.[A-Z0-9-]+)+$' then
+  if length(v_email) > 254 or v_email !~* '^[A-Z0-9.!#$%&''*+/=?^_`{|}~-]+@[A-Z0-9-]+(\.[A-Z0-9-]+)+$' then
     raise exception 'Unesi ispravnu e-mail adresu primaoca.';
   end if;
   if v_name is not null and length(v_name) > 120 then
