@@ -944,3 +944,613 @@ body {
 #dashboard .dashboard-heading > .admin-heading-refresh {
   align-self: center;
 }
+
+
+/* KPI scoreboard: centre the copy and improve legibility at every viewport. */
+.admin-metrics-heading {
+  justify-content: center !important;
+  text-align: center !important;
+}
+.admin-metrics-heading > div {
+  width: 100%;
+}
+.admin-metrics-heading .eyebrow {
+  font-size: 10px !important;
+}
+.admin-metrics-heading h2 {
+  font-size: clamp(22px, 2.2vw, 28px) !important;
+}
+.stats-grid .stat-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-height: 158px !important;
+  padding: 20px 18px !important;
+  text-align: center !important;
+}
+.stats-grid .stat-card span {
+  width: 100%;
+  font-size: 10px !important;
+  line-height: 1.45 !important;
+  letter-spacing: .1em !important;
+  text-align: center !important;
+  overflow-wrap: anywhere;
+}
+.stats-grid .stat-card strong {
+  margin: 2px 0 !important;
+  font-size: clamp(34px, 3vw, 44px) !important;
+  line-height: 1.05 !important;
+  letter-spacing: -.045em !important;
+  text-align: center !important;
+}
+.stats-grid .stat-card small {
+  width: 100%;
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+  text-align: center !important;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 680px) {
+  .admin-metrics-heading {
+    align-items: center !important;
+    text-align: center !important;
+  }
+  .admin-metrics-heading h2 {
+    font-size: 22px !important;
+  }
+  .stats-grid .stat-card {
+    min-height: 142px !important;
+    padding: 16px 12px !important;
+    gap: 7px !important;
+  }
+  .stats-grid .stat-card span {
+    font-size: 9px !important;
+    letter-spacing: .07em !important;
+  }
+  .stats-grid .stat-card strong {
+    font-size: clamp(30px, 7vw, 38px) !important;
+  }
+  .stats-grid .stat-card small {
+    font-size: 10px !important;
+  }
+}
+@media (max-width: 380px) {
+  .stats-grid .stat-card {
+    min-height: 132px !important;
+    padding: 13px 9px !important;
+  }
+  .stats-grid .stat-card span { font-size: 8.5px !important; }
+  .stats-grid .stat-card strong { font-size: 30px !important; }
+  .stats-grid .stat-card small { font-size: 9.5px !important; }
+}
+
+
+/* Activity trends: compact, readable responsive bar chart. */
+#activity-trends-panel .activity-trend-chart {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(42px, 1fr));
+  align-items: end;
+  gap: 9px;
+  min-height: 0 !important;
+  padding: 16px 12px 13px !important;
+  overflow: hidden;
+  background:
+    linear-gradient(to bottom, transparent 24%, color-mix(in srgb, var(--sport-line) 65%, transparent) 25%, transparent 25.5%),
+    linear-gradient(to bottom, transparent 49%, color-mix(in srgb, var(--sport-line) 65%, transparent) 50%, transparent 50.5%),
+    linear-gradient(to bottom, transparent 74%, color-mix(in srgb, var(--sport-line) 65%, transparent) 75%, transparent 75.5%),
+    var(--sport-paper);
+}
+#activity-trends-panel .activity-trend-day {
+  display: grid;
+  grid-template-rows: 18px 104px 18px;
+  align-items: end;
+  justify-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+#activity-trends-panel .activity-trend-day strong {
+  color: var(--sport-ink);
+  font-size: 11px;
+  font-weight: 850;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+#activity-trends-panel .activity-trend-bar {
+  width: min(100%, 30px);
+  min-height: 3px;
+  align-self: end;
+  border-radius: 7px 7px 3px 3px;
+  background: linear-gradient(180deg, var(--sport-blue), color-mix(in srgb, var(--sport-blue) 65%, var(--sport-green)));
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--sport-blue) 18%, transparent);
+}
+#activity-trends-panel .activity-trend-day small {
+  color: var(--sport-muted);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+@media (max-width: 680px) {
+  #activity-trends-panel .activity-trend-chart {
+    grid-template-columns: repeat(auto-fit, minmax(39px, 1fr));
+    gap: 7px 5px;
+    padding: 14px 8px 11px !important;
+    border-radius: 11px;
+  }
+  #activity-trends-panel .activity-trend-day {
+    grid-template-rows: 17px 88px 17px;
+    gap: 5px;
+  }
+  #activity-trends-panel .activity-trend-day strong { font-size: 10px; }
+  #activity-trends-panel .activity-trend-bar { width: min(100%, 25px); }
+  #activity-trends-panel .activity-trend-day small { font-size: 8px; }
+  #activity-trends-panel .table-footnote {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+}
+
+
+/* Mobile registrations: replace the cramped wide table with readable participant cards. */
+@media (max-width: 680px) {
+  #admin-participants .table-wrap {
+    overflow: visible !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  #admin-participants .table-wrap > table,
+  #admin-participants .table-wrap > table tbody {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #admin-participants .table-wrap > table thead { display: none !important; }
+  #admin-participants #participants-body {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  #admin-participants #participants-body > tr {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 13px;
+    overflow: hidden;
+    padding: 0 13px;
+    border: 1px solid var(--sport-line);
+    border-radius: 14px;
+    background: var(--sport-paper);
+    box-shadow: var(--sport-shadow);
+  }
+  #admin-participants #participants-body > tr > td {
+    display: flex !important;
+    min-width: 0;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 0 !important;
+    border: 0 !important;
+    border-top: 1px solid var(--sport-line) !important;
+    font-size: 12px !important;
+    line-height: 1.4;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  #admin-participants #participants-body > tr > td::before {
+    content: attr(data-label);
+    flex: 0 1 42%;
+    color: var(--sport-muted);
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: .045em;
+    line-height: 1.35;
+    text-align: left;
+    text-transform: uppercase;
+  }
+  #admin-participants #participants-body > tr > td:nth-child(1),
+  #admin-participants #participants-body > tr > td:nth-child(2),
+  #admin-participants #participants-body > tr > td:nth-child(10) {
+    grid-column: 1 / -1;
+  }
+  #admin-participants #participants-body > tr > td:nth-child(1) {
+    display: block !important;
+    padding: 14px 0 12px !important;
+    border-top: 0 !important;
+    color: var(--sport-ink);
+    text-align: left;
+  }
+  #admin-participants #participants-body > tr > td:nth-child(1)::before { display: none; }
+  #admin-participants .admin-participant-name-editor {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  #admin-participants .admin-participant-name-editor .admin-participant-name-input {
+    min-width: 0;
+    width: 100%;
+  }
+  #admin-participants .admin-participant-name-editor button,
+  #admin-participants .admin-participant-name-editor .secondary-cell {
+    grid-column: 1 / -1;
+  }
+  #admin-participants #participants-body > tr > td:nth-child(2) {
+    display: block !important;
+    text-align: left;
+  }
+  #admin-participants #participants-body > tr > td:nth-child(2)::before { display: block; margin-bottom: 6px; }
+  #admin-participants #participants-body > tr > td:nth-child(8) > div,
+  #admin-participants #participants-body > tr > td:nth-child(9) > span {
+    margin-left: auto;
+  }
+  #admin-participants #participants-body > tr > td:nth-child(10) {
+    display: block !important;
+    padding: 12px 0 14px !important;
+  }
+  #admin-participants #participants-body > tr > td:nth-child(10)::before {
+    display: block;
+    margin-bottom: 9px;
+  }
+  #admin-participants .row-actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px !important;
+    align-items: stretch;
+  }
+  #admin-participants .row-actions > * { min-width: 0; }
+  #admin-participants .row-actions .participant-consent-control {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    align-items: center;
+    gap: 4px 9px;
+    padding: 11px 12px;
+    border: 1px solid var(--sport-line);
+    border-radius: 11px;
+    background: color-mix(in srgb, var(--sport-blue) 5%, var(--sport-paper));
+  }
+  #admin-participants .participant-consent-control .participant-consent-checkbox {
+    grid-row: 1 / span 2;
+    width: 19px;
+    height: 19px;
+    margin: 0;
+  }
+  #admin-participants .participant-consent-control > span {
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+  #admin-participants .participant-consent-control small {
+    font-size: 10px;
+    color: var(--sport-muted);
+  }
+  #admin-participants .row-actions > button {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 8px;
+    white-space: normal;
+    font-size: 10px;
+    line-height: 1.25;
+  }
+  #admin-participants #participants-body > tr > td.empty-cell {
+    display: block !important;
+    grid-column: 1 / -1;
+    padding: 18px !important;
+    text-align: center;
+  }
+  #admin-participants #participants-body > tr > td.empty-cell::before { display: none; }
+}
+
+@media (max-width: 380px) {
+  #admin-participants #participants-body > tr { padding-inline: 10px; gap: 0 9px; }
+  #admin-participants #participants-body > tr > td { font-size: 11px !important; }
+  #admin-participants .row-actions { gap: 6px !important; }
+  #admin-participants .row-actions > button { font-size: 9px; }
+}
+
+
+/* Diploma centre: turn the wide six-column table into clear certificate cards on phones. */
+@media (max-width: 680px) {
+  #admin-diplomas .table-wrap {
+    overflow: visible !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  #admin-diplomas .table-wrap > table,
+  #admin-diplomas .table-wrap > table tbody {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #admin-diplomas .table-wrap > table thead { display: none !important; }
+  #admin-diplomas #diploma-center-body {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+  }
+  #admin-diplomas #diploma-center-body > tr {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+    overflow: hidden;
+    padding: 0 13px;
+    border: 1px solid var(--sport-line);
+    border-radius: 14px;
+    background: var(--sport-paper);
+    box-shadow: var(--sport-shadow);
+  }
+  #admin-diplomas #diploma-center-body > tr > td {
+    display: flex !important;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 0 !important;
+    border: 0 !important;
+    border-top: 1px solid var(--sport-line) !important;
+    color: var(--sport-ink);
+    font-size: 12px !important;
+    line-height: 1.4;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  #admin-diplomas #diploma-center-body > tr > td::before {
+    flex: 0 1 44%;
+    color: var(--sport-muted);
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: .045em;
+    line-height: 1.35;
+    text-align: left;
+    text-transform: uppercase;
+  }
+  #admin-diplomas #diploma-center-body > tr > td:nth-child(1) {
+    display: block !important;
+    grid-column: 1 / -1;
+    padding: 13px 0 11px !important;
+    border-top: 0 !important;
+    text-align: left;
+  }
+  #admin-diplomas #diploma-center-body > tr > td:nth-child(1)::before { display: none; }
+  #admin-diplomas #diploma-center-body > tr > td:nth-child(1) strong {
+    display: block;
+    color: var(--sport-ink);
+    font-size: 15px;
+    font-weight: 850;
+    line-height: 1.3;
+  }
+  #admin-diplomas #diploma-center-body > tr > td:nth-child(1) small {
+    display: inline-flex;
+    margin-top: 5px;
+    color: var(--sport-muted);
+    font-size: 10px;
+  }
+  #admin-diplomas #diploma-center-body > tr > td:nth-child(2)::before { content: "KOD"; }
+  #admin-diplomas #diploma-center-body > tr > td:nth-child(3)::before { content: "ODOBRENA DISTANCA"; }
+  #admin-diplomas #diploma-center-body > tr > td:nth-child(4)::before { content: "STATUS"; }
+  #admin-diplomas #diploma-center-body > tr > td:nth-child(5)::before { content: "BROJ DIPLOME"; }
+  #admin-diplomas #diploma-center-body > tr > td:nth-child(6) {
+    display: block !important;
+    grid-column: 1 / -1;
+    padding: 11px 0 13px !important;
+  }
+  #admin-diplomas #diploma-center-body > tr > td:nth-child(6)::before {
+    display: block;
+    margin-bottom: 8px;
+    content: "UPRAVLJANJE DIPLOMOM";
+  }
+  #admin-diplomas #diploma-center-body > tr > td:nth-child(6) button {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  #admin-diplomas #diploma-center-body > tr > td.empty-cell {
+    display: block !important;
+    grid-column: 1 / -1;
+    padding: 18px !important;
+    text-align: center;
+  }
+  #admin-diplomas #diploma-center-body > tr > td.empty-cell::before { display: none; }
+  #admin-diplomas > .section-heading {
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+  #admin-diplomas > .section-heading > div:first-child { width: 100%; }
+  #admin-diplomas > .section-heading .admin-heading-actions {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px !important;
+    width: 100%;
+  }
+  #admin-diplomas .admin-heading-actions .section-meta {
+    justify-self: start;
+    white-space: nowrap;
+  }
+  #admin-diplomas .admin-heading-actions .button {
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+  }
+  #admin-diplomas > .table-footnote {
+    padding: 12px 13px;
+    border-left-width: 3px;
+    border-radius: 0 10px 10px 0;
+    font-size: 11px;
+    line-height: 1.55;
+  }
+}
+@media (max-width: 380px) {
+  #admin-diplomas #diploma-center-body > tr { padding-inline: 10px; gap: 0 9px; }
+  #admin-diplomas #diploma-center-body > tr > td { font-size: 11px !important; }
+  #admin-diplomas #diploma-center-body > tr > td::before { font-size: 7px; }
+}
+
+
+/* Race chat moderation: clearer mobile-first admin workspace. */
+#admin-race-chat .race-chat-admin-column {
+  border-radius: 16px !important;
+  box-shadow: var(--sport-shadow) !important;
+}
+#admin-race-chat .race-chat-admin-column > h3 {
+  font-size: 16px !important;
+  margin-bottom: 13px !important;
+}
+#admin-race-chat .race-chat-admin-message,
+#admin-race-chat .race-chat-admin-report {
+  padding: 13px !important;
+  border-radius: 14px !important;
+  box-shadow: 0 3px 12px rgba(16,42,64,.045) !important;
+}
+#admin-race-chat .race-chat-admin-message-head strong {
+  font-size: 12px !important;
+  font-weight: 850 !important;
+}
+#admin-race-chat .race-chat-admin-message-head time {
+  font-size: 10px !important;
+}
+#admin-race-chat .race-chat-admin-message-text {
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+  padding: 12px 13px !important;
+}
+#admin-race-chat .race-chat-admin-photo {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  max-height: 260px !important;
+  aspect-ratio: 16 / 9;
+  object-fit: cover !important;
+  border-radius: 12px !important;
+  margin: 8px 0 10px !important;
+  background: var(--sport-line);
+}
+#admin-race-chat .race-chat-admin-compose {
+  gap: 11px !important;
+  padding: 15px !important;
+  border-radius: 16px !important;
+  box-shadow: 0 5px 18px rgba(16,42,64,.045) !important;
+}
+#admin-race-chat .race-chat-admin-compose label {
+  font-size: 13px !important;
+  font-weight: 850 !important;
+}
+#admin-race-chat .race-chat-admin-compose textarea {
+  min-height: 104px !important;
+  padding: 13px 14px !important;
+  border-radius: 12px !important;
+  font-size: 14px !important;
+}
+#admin-race-chat .race-chat-admin-compose > div {
+  display: grid !important;
+  gap: 10px !important;
+}
+#admin-race-chat .race-chat-admin-compose > div small {
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+}
+#admin-race-chat .race-chat-admin-compose > div button {
+  width: 100% !important;
+  min-height: 45px !important;
+}
+#admin-race-chat .race-chat-admin-actions button,
+#admin-race-chat .race-chat-admin-report button {
+  min-height: 38px !important;
+  padding: 8px 11px !important;
+  border-radius: 10px !important;
+  font-size: 10px !important;
+}
+@media (max-width: 680px) {
+  #admin-race-chat {
+    padding: 15px !important;
+    border-radius: 17px !important;
+  }
+  #admin-race-chat > .section-heading {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 11px !important;
+    align-items: stretch !important;
+  }
+  #admin-race-chat > .section-heading h2 {
+    font-size: 21px !important;
+    line-height: 1.2 !important;
+  }
+  #admin-race-chat .admin-section-intro {
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+  }
+  #admin-race-chat > .section-heading .admin-heading-actions {
+    display: grid !important;
+    grid-template-columns: auto minmax(0,1fr) !important;
+    align-items: center !important;
+    gap: 9px !important;
+    width: 100% !important;
+  }
+  #admin-race-chat > .section-heading .admin-heading-actions .button {
+    width: 100% !important;
+    min-height: 43px !important;
+  }
+  #admin-race-chat .race-chat-admin-compose {
+    margin: 13px 0 !important;
+    padding: 13px !important;
+  }
+  #admin-race-chat .race-chat-admin-columns {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 12px !important;
+  }
+  #admin-race-chat .race-chat-admin-column {
+    min-width: 0 !important;
+    padding: 12px !important;
+    border-radius: 14px !important;
+  }
+  #admin-race-chat .race-chat-admin-messages,
+  #admin-race-chat .race-chat-admin-reports {
+    max-height: 540px !important;
+    gap: 10px !important;
+    padding: 1px !important;
+  }
+  #admin-race-chat .race-chat-admin-message,
+  #admin-race-chat .race-chat-admin-report {
+    padding: 11px !important;
+  }
+  #admin-race-chat .race-chat-admin-message-head {
+    gap: 6px !important;
+    margin-bottom: 9px !important;
+  }
+  #admin-race-chat .race-chat-admin-message-head time {
+    width: 100% !important;
+    margin: 1px 0 0 !important;
+    font-size: 9px !important;
+  }
+  #admin-race-chat .race-chat-admin-photo {
+    max-height: 230px !important;
+    aspect-ratio: 16 / 10;
+  }
+  #admin-race-chat .race-chat-admin-actions {
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    gap: 7px !important;
+  }
+  #admin-race-chat .race-chat-admin-actions button {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    padding: 8px 6px !important;
+    font-size: 10px !important;
+    white-space: normal !important;
+  }
+  #admin-race-chat .race-chat-admin-report p {
+    font-size: 12px !important;
+    line-height: 1.55 !important;
+  }
+}
+@media (max-width: 380px) {
+  #admin-race-chat { padding: 12px !important; }
+  #admin-race-chat .race-chat-admin-actions { grid-template-columns: minmax(0,1fr) !important; }
+}
