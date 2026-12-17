@@ -1033,24 +1033,35 @@ Deno.serve(async (req: Request) => {
     }
 
     if (action === "edit") {
-      const session = await getParticipantSession(body?.session_token);
-      if (session.error) return session.error;
+      const participantSession = await getParticipantSession(body?.session_token);
+      let participantId: string | null = null;
+      let guestSessionId: string | null = null;
+      if (participantSession.error) {
+        const guest = await getGuestSession(body?.session_token);
+        if (guest.error) return guest.error;
+        guestSessionId = guest.id;
+      } else participantId = participantSession.participant.id;
       const messageId = String(body?.message_id || "");
       const messageText = cleanText(body?.message);
       if (!/^[0-9a-f-]{36}$/i.test(messageId) || !messageText || messageText.length > 600) {
         return json(400, { error: "Tekst poruke nije ispravan." });
       }
       const { data: target, error: targetError } = await db.from("race_chat_messages")
-        .select("id,participant_id,attachment_type,created_at,hidden_at").eq("id", messageId).eq("room_key", "main").maybeSingle();
+        .select("id,participant_id,guest_session_id,attachment_type,created_at,hidden_at")
+        .eq("id", messageId).eq("room_key", "main").maybeSingle();
       if (targetError) throw targetError;
-      if (!target || target.hidden_at || target.participant_id !== session.participant.id) {
+      const ownsMessage = participantId ? target?.participant_id === participantId : target?.guest_session_id === guestSessionId;
+      if (!target || target.hidden_at || !ownsMessage) {
         return json(404, { error: "Možeš uređivati samo svoje dostupne poruke." });
       }
       if (target.attachment_type || Date.now() - new Date(target.created_at).getTime() > 15 * 60 * 1000) {
         return json(403, { error: "Tekstualnu poruku možeš urediti samo 15 minuta nakon slanja." });
       }
-      const { error: editError } = await db.from("race_chat_messages")
-        .update({ body: messageText, edited_at: new Date().toISOString() }).eq("id", messageId).eq("participant_id", session.participant.id).is("hidden_at", null);
+      let updateQuery = db.from("race_chat_messages")
+        .update({ body: messageText, edited_at: new Date().toISOString() })
+        .eq("id", messageId).is("hidden_at", null);
+      updateQuery = participantId ? updateQuery.eq("participant_id", participantId) : updateQuery.eq("guest_session_id", guestSessionId);
+      const { error: editError } = await updateQuery;
       if (editError) throw editError;
       return json(200, { success: true, edited: true });
     }
