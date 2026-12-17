@@ -389,6 +389,8 @@
 
 /* Finisher wall — stronger editorial hierarchy, premium cards and more breathing room. */
 #zid-finishera{
+  grid-column:1 / -1!important;
+  justify-self:center!important;
   position:relative!important;
   isolation:isolate!important;
   width:min(100%,1120px)!important;

@@ -90,6 +90,7 @@
   <link rel="stylesheet" href="./activity-section-polish.css?v=20261216-03">
   <link rel="stylesheet" href="./activity-progress-redesign.css?v=20261215-01">
   <link rel="stylesheet" href="./tuzla-reading-book.css?v=20261210-01">
+  <link rel="stylesheet" href="./tuzla-video.css?v=20261217-01">
   <link rel="stylesheet" href="./faq-readability.css?v=20261208-01">
   
   
@@ -438,6 +439,9 @@
         <a class="mobile-header-social-link mobile-header-instagram" href="https://www.instagram.com/itsmakisha" target="_blank" rel="noopener noreferrer" aria-label="Otvori Instagram profil organizatora" title="Instagram">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5.1" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.05" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="17.65" cy="6.45" r="1.25" fill="currentColor" stroke="none"/></svg>
         </a>
+        <button class="mobile-header-a11y" id="nav-a11y-open" type="button" aria-label="Otvori postavke pristupačnosti" aria-controls="a11y-panel" aria-expanded="false" title="Pristupačnost">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4.5" r="1.8"/><path d="M4.5 8.2h15M12 8.2v11.3M8.1 20l3.9-6.2 3.9 6.2M7.1 8.2l1.2 4.2M16.9 8.2l-1.2 4.2"/></svg>
+        </button>
       </nav>
         
       <button class="menu-toggle" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="glavna-navigacija">
@@ -782,6 +786,7 @@
           <span class="countdown-eyebrow">PRODUŽENI ROK · 04.01. - 15.01.2027.</span>
           <h2>Još vremena za <em>tvoj izazov.</em></h2>
           <p class="extended-countdown-copy">Odbrojavanje do završetka produženog perioda aktivnosti. Iskoristi preostalo vrijeme da završiš izazov i pripremiš dokaz.</p>
+          <a class="extended-countdown-cta" href="#dostava-aktivnosti">Prijavi aktivnost <span aria-hidden="true">→</span></a>
           
         </div>
         <div class="registration-countdown extended-period-countdown">
@@ -1586,6 +1591,34 @@
       
     </section>
 
+    <section class="tuzla-video-section" id="tuzla-video-section" aria-labelledby="tuzla-video-title">
+      <div class="tuzla-video-card">
+        <header class="tuzla-video-heading">
+          <span class="tuzla-video-kicker">TUZLA · GRAD IZ DRUGE PERSPEKTIVE</span>
+          <h2 id="tuzla-video-title">Pogledaj ljepotu Tuzle.</h2>
+          <p>Kratki video o gradu. Reprodukcija se pokreće tek kada odabereš dugme ispod.</p>
+        </header>
+        <div class="tuzla-video-frame-wrap" id="tuzla-video-frame-wrap">
+          <button class="tuzla-video-load" id="tuzla-video-load" type="button" aria-label="Učitaj i pokreni video">
+            <span class="tuzla-video-load__play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.5c0-.8.9-1.3 1.6-.8l9.1 6.3a1.2 1.2 0 0 1 0 2l-9.1 6.3c-.7.5-1.6 0-1.6-.8z"/></svg>
+            </span>
+            <span class="tuzla-video-load__label">Učitaj i pokreni video</span>
+          </button>
+        </div>
+        <div class="tuzla-video-controls">
+          <small id="tuzla-video-status" role="status" aria-live="polite">Video se ne učitava dok ne odabereš pokretanje.</small>
+          <label for="tuzla-video-speed">Brzina reprodukcije</label>
+          <select id="tuzla-video-speed" disabled>
+            <option value="0.75">0.75×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.25">1.25×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+          </select>
+        </div>
+      </div>
+    </section>
 
     <section class="tuzla-anthem-section" id="tuzla-anthem" aria-labelledby="tuzla-anthem-title">
       <div class="tuzla-anthem-card">
@@ -1980,6 +2013,7 @@
   <script src="./site-meta.js?v=20261205-06" defer></script>
   <script src="./i18n.js?v=20261215-08" defer></script>
   <script src="./tuzla-history-book.js?v=20261208-06" defer></script>
+  <script src="./tuzla-video.js?v=20261217-01" defer></script>
   <script src="./tuzla-postcards.js?v=20261208-04" defer></script>
   <script src="./prominent-tuzlans.js?v=20261214-02" defer></script>
   <script src="./hero-typewriter.js?v=20261208-01" defer></script>
@@ -2415,9 +2449,10 @@
 
 <style id="final-smoke-layout-corrections">
 @media (min-width: 1024px) {
-  html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading .activity-submit-intro-line {
+  html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading p.activity-submit-intro-line {
     font-size: 12px !important;
     white-space: nowrap !important;
+    text-wrap: nowrap !important;
     overflow-wrap: normal !important;
   }
 }

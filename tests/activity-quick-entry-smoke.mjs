@@ -35,7 +35,7 @@ try {
       { full_name: "Another Test Participant" }
     ])
   }));
-  await page.route(`${projectUrl}/functions/v1/submit-activity`, async route => {
+  await page.route(`${projectUrl}/functions/v1/submit-activity**`, async route => {
     submittedBody = (await route.request().postDataBuffer()).toString("utf8");
     await route.fulfill({
       status: 201,
@@ -101,6 +101,8 @@ try {
   await form.locator('[name="activity_type"]').selectOption("running");
   await form.locator('[name="distance_km"]').fill("4");
   await form.locator('[name="activity_date"]').fill("2026-12-15");
+  // Running submissions require a duration so the server can calculate pace.
+  await form.locator('[name="duration"]').fill("32:15");
   await form.locator('[name="activity_declaration"]').check();
 
   assert.equal(await form.evaluate(node => node.reportValidity()), true,
@@ -113,6 +115,7 @@ try {
   assert.match(submittedBody, /QA Test Participant/);
   assert.match(submittedBody, /name="participant_name"/);
   assert.match(submittedBody, /name="activity_date"/);
+  assert.match(submittedBody, /name="duration"\r?\n\r?\n32:15/);
   // Keep a regression guard for manual submissions that bypass the public
   // registration-date cohort while retaining the event activity window.
   const edgeSource = await (await import("node:fs/promises")).readFile(
@@ -125,8 +128,8 @@ try {
   assert.doesNotMatch(submittedBody, /name="access_token"/);
 
   assert.equal(await page.locator("#activity-submit-result").getAttribute("data-review-status"), "pending");
-  assert.match(await page.locator("#activity-submit-result .activity-submit-status-pill").textContent(), /Na čekanju/);
-  assert.match(await page.locator("#activity-submit-message").textContent(), /Uspješno poslano/);
+  assert.match(await page.locator("#activity-submit-result .activity-submit-status-pill").textContent(), /čeka pregled organizatora/);
+  assert.match(await page.locator("#activity-submit-result .activity-submit-result__copy").textContent(), /Ručna prijava je zaprimljena/);
   assert.equal(pageErrors.length, 0, "no browser runtime errors: " + pageErrors.join("; "));
 
   console.log("PASS: manual activity form initializes, sends without non-existent credentials, and confirms pending review.");

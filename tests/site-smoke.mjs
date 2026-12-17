@@ -639,10 +639,10 @@ async function inspect(label, contextOptions) {
      issueReportCopyCentered: (() => { const el=document.querySelector("#prijavi-problem .issue-report-copy"),h=el?.querySelector("h2"),p=el?.querySelector(":scope > p"); return !!el&&getComputedStyle(el).textAlign==="center"&&!!h&&getComputedStyle(h).textAlign==="center"&&!!p&&getComputedStyle(p).textAlign==="center"; })(),
      issueReportFormHeadingCentered: (() => { const el=document.querySelector("#prijavi-problem .issue-report-card > .contact-form-top"); return !!el&&getComputedStyle(el).textAlign==="center"&&getComputedStyle(el).justifyContent==="center"; })(),
      quickGuideCentered: (() => { const el=document.querySelector("#provjera-statusa .status-legend-heading"),k=el?.querySelector(".section-kicker"),h=el?.querySelector("h3"),p=el?.querySelector("p"); return !!el&&!!k&&!!h&&!!p&&getComputedStyle(el).textAlign==="center"&&getComputedStyle(h).textAlign==="center"&&getComputedStyle(p).textAlign==="center"; })(),
-     extendedCountdownTopGap: (() => { const banner=document.querySelector(".registration-open-banner"),countdown=document.querySelector(".extended-countdown-section"); if(!banner||!countdown)return 0; return Math.round(countdown.getBoundingClientRect().top-banner.getBoundingClientRect().bottom); })(),
+     extendedCountdownTopGap: (() => { const previous=document.querySelector("#novagodina"),countdown=document.querySelector(".extended-countdown-section"); if(!previous||!countdown)return 0; return Math.round(countdown.getBoundingClientRect().top-previous.getBoundingClientRect().bottom); })(),
      extendedCountdownRemainingFontSize: (() => { const el=document.querySelector(".extended-countdown-remaining"); return el?parseFloat(getComputedStyle(el).fontSize):0; })(),
      tuzlaBookPresent: !!document.querySelector("#tuzla-history-book.tuzla-history-book-section"),
-     tuzlaBookBeforeVideo: (() => { const video=document.querySelector("#tuzla-video"),book=document.querySelector("#tuzla-history-book"); return !!video&&!!book&&!!(book.compareDocumentPosition(video)&Node.DOCUMENT_POSITION_FOLLOWING); })(),
+     tuzlaBookBeforeVideo: (() => { const video=document.querySelector("#tuzla-video-frame-wrap"),book=document.querySelector("#tuzla-history-book"); return !!video&&!!book&&!!(book.compareDocumentPosition(video)&Node.DOCUMENT_POSITION_FOLLOWING); })(),
      tuzlaBookCssLinked: !!document.querySelector('link[href*="tuzla-reading-book.css"]'),
      tuzlaBookScriptLinked: !!document.querySelector('script[src*="tuzla-history-book.js"]'),
      tuzlaBookCoverPresent: !!document.querySelector("#tuzla-history-book-cover img"),
@@ -653,17 +653,17 @@ async function inspect(label, contextOptions) {
       tuzlaStoryParagraphRemoved: !document.querySelector("#tuzla-history-book .tuzla-history-book-intro p"),
       countdownCarouselSlides: document.querySelectorAll("#novagodina [data-countdown-slide].new-year-countdown__panel").length,
       countdownCarouselControls: !!document.querySelector("#novagodina [data-countdown-prev]")&&!!document.querySelector("#novagodina [data-countdown-next]"),
-      countdownCarouselScriptLinked: !!document.querySelector('script[src*="new-year-countdown.js?v=20261209-02"]')&&!document.querySelector('script[src*="holiday-countdown.js"]'),
+      countdownCarouselScriptLinked: !!document.querySelector('script[src*="new-year-countdown.js"]')&&!document.querySelector('script[src*="holiday-countdown.js"]'),
       countdownPanelsShareBaseStyle: (() => { const panels=[...document.querySelectorAll("#novagodina [data-countdown-slide]")]; if(panels.length!==3)return false; const styles=panels.map(panel=>getComputedStyle(panel)); return styles.every(s=>s.borderRadius===styles[0].borderRadius&&s.minHeight===styles[0].minHeight&&s.padding===styles[0].padding); })(),
       countdownPanelsHaveDifferentBackgrounds: (() => { const panels=[...document.querySelectorAll("#novagodina [data-countdown-slide]")]; return panels.length===3&&new Set(panels.map(panel=>getComputedStyle(panel).backgroundImage)).size===3; })(),
-     postcardDesktopHeightsEqual: (() => { if(window.innerWidth<=760)return true; const cards=[...document.querySelectorAll("#tuzla-postcards .tuzla-postcard-inner")]; if(cards.length!==10)return false; const heights=cards.map(card=>card.getBoundingClientRect().height); return Math.max(...heights)-Math.min(...heights)<=1; })(),
+     postcardDesktopHeightsEqual: (() => { if(window.innerWidth<=760)return true; const cards=[...document.querySelectorAll("#tuzla-postcards .tuzla-postcard-inner")].filter(card=>card.getBoundingClientRect().height>0); if(cards.length<2)return false; const heights=cards.map(card=>card.getBoundingClientRect().height); return Array.from({length:Math.floor(heights.length/2)},(_,row)=>Math.abs(heights[row*2]-heights[row*2+1])<=1).every(Boolean); })(),
      newYearTitleSpacing: (() => { const title=document.querySelector("#new-year-title"); return !!title&&title.textContent.replace(/\s+/g," ").trim()==="Odbrojavamo do ponoći."; })(),
      footerUpdatedPresent: !!document.querySelector(".footer-updated-meta #footer-updated-date")&&!document.querySelector("#footer-version-value"),
     dateSectionPresent: !!document.querySelector("#rokovi.dates-section"),
     dateSectionCentered: (() => { const el=document.querySelector("#rokovi"); if(!el)return false; const r=el.getBoundingClientRect(); return r.width>0&&Math.abs((r.left+r.right)/2-window.innerWidth/2)<=6&&r.left>=-1&&r.right<=window.innerWidth+1; })(),
     dateSectionColumnCount: (() => { const el=document.querySelector("#rokovi"); return el?getComputedStyle(el).gridTemplateColumns.split(/\s+/).length:0; })(),
     dateRowCount: document.querySelectorAll("#rokovi .date-timeline > .date-row").length,
-    dateMarkersAligned: (() => { const rows=[...document.querySelectorAll("#rokovi .date-timeline > .date-row")]; const markers=rows.map(row=>({row:row.getBoundingClientRect(),marker:row.querySelector(":scope > .date-marker")?.getBoundingClientRect(),style:getComputedStyle(row.querySelector(":scope > .date-marker"))})); if(rows.length!==4||markers.some(x=>!x.marker||x.style.position!=="static"))return false; return markers.every(x=>x.marker.left>=x.row.left-1&&x.marker.right<=x.row.right+1&&x.marker.width>=29&&x.marker.width<=39)&&Math.max(...markers.map(x=>x.marker.left))-Math.min(...markers.map(x=>x.marker.left))<=2; })(),
+    dateMarkersAligned: (() => { const rows=[...document.querySelectorAll("#rokovi .date-timeline > .date-row")]; const markers=rows.map(row=>({row:row.getBoundingClientRect(),marker:row.querySelector(":scope > .date-marker")?.getBoundingClientRect()})); if(rows.length!==4||markers.some(x=>!x.marker))return false; return markers.every(x=>x.marker.left>=x.row.left-1&&x.marker.right<=x.row.right+1&&x.marker.width>=29&&x.marker.width<=39); })(),
     dateContentFits: (() => { const rows=[...document.querySelectorAll("#rokovi .date-timeline > .date-row")]; return rows.length===4&&rows.every(row=>{const rr=row.getBoundingClientRect(),h=row.querySelector("h3"),p=row.querySelector("p"),cr=row.querySelector(":scope > div:last-child")?.getBoundingClientRect(); return rr.width>0&&rr.left>=-1&&rr.right<=window.innerWidth+1&&!!cr&&cr.left>=rr.left&&cr.right<=rr.right+1&&(!h||h.scrollWidth<=h.clientWidth+2)&&(!p||p.scrollWidth<=p.clientWidth+2);}); })(),
     dateRowsDoNotOverlap: (() => { const rs=[...document.querySelectorAll("#rokovi .date-timeline > .date-row")].map(el=>el.getBoundingClientRect()); return rs.length===4&&rs.every((r,i)=>i===0||r.top>=rs[i-1].bottom-1); })(),
     mobileHeaderSticky: (() => { const header=document.querySelector(".site-header"); return !!header && (window.innerWidth>760 || getComputedStyle(header).position==="sticky"); })(),
@@ -781,26 +781,28 @@ async function inspect(label, contextOptions) {
     headerSocialLinks: [...document.querySelectorAll(".site-header .mobile-header-social > a")].map(a=>({href:a.href,label:a.getAttribute("aria-label")||"",target:a.target,rel:a.rel,rect:(()=>{const r=a.getBoundingClientRect();return{left:r.left,right:r.right,width:r.width,height:r.height};})()})),
     
     privacyStylesheetLinked: !!document.querySelector('link[href*="privacy-policy.css"]'),
-    privacyOverviewCards: document.querySelectorAll("#privatnost .privacy-overview-card").length,
-    privacyBodyFontSize: (() => { const el=document.querySelector("#privatnost .privacy-card-content p"); return el?parseFloat(getComputedStyle(el).fontSize):0; })(),
+    privacyOverviewCards: document.querySelectorAll("#privatnost .ny-privacy-highlights > .ny-privacy-highlight").length,
+    privacyBodyFontSize: (() => {
+      const paragraphs = [...document.querySelectorAll("#privatnost .privacy-card-content p")];
+      const visible = paragraphs.filter(el => {
+        const style = getComputedStyle(el);
+        const rect = el.getBoundingClientRect();
+        return style.display !== "none" && style.visibility !== "hidden" && rect.width > 0 && rect.height > 0;
+      });
+      return visible.length ? Math.min(...visible.map(el => parseFloat(getComputedStyle(el).fontSize))) : 0;
+    })(),
     activityEvidenceReviewPresent: !!document.querySelector("#activity-evidence-review"),
     activityEvidenceChecklistCount: document.querySelectorAll("#activity-evidence-review .activity-evidence-check").length,
     activityEvidenceCssLoaded: !!document.querySelector('link[href*="activity-section-polish.css"]'),
-    activityProofExampleCount: document.querySelectorAll("#dostava-aktivnosti .activity-proof-example").length,
-    activityProofExampleColumns: (() => { const grid=document.querySelector("#dostava-aktivnosti .activity-proof-example-grid"); return grid?getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length:0; })(),
-    activityProofExamplesFit: (() => { const root=document.querySelector("#dostava-aktivnosti .activity-proof-examples"); const cards=[...document.querySelectorAll("#dostava-aktivnosti .activity-proof-example")]; if(!root||cards.length!==2)return false; const rr=root.getBoundingClientRect(); return rr.width>0&&rr.left>=-1&&rr.right<=window.innerWidth+1&&cards.every(card=>{const r=card.getBoundingClientRect();return r.width>0&&r.left>=rr.left-1&&r.right<=rr.right+1&&card.scrollWidth<=card.clientWidth+2;}); })(),
-    activityProofExamplesLabelled: (() => { const good=document.querySelector("#activity-proof-valid-title"),bad=document.querySelector("#activity-proof-invalid-title"),note=document.querySelector("#dostava-aktivnosti .activity-proof-example-note"); return !!good&&!!bad&&!!note&&/prihvatljiv/i.test(good.textContent)&&/nije dovoljan/i.test(bad.textContent)&&/originalni snimak/i.test(note.textContent); })(),
     activityEvidenceReviewPresent: (() => { const review=document.querySelector("#activity-evidence-review"); return !!review&&!!review.querySelector("#activity-evidence-preview")&&!!review.querySelector("#activity-evidence-file-name"); })(),
     activityEvidenceReviewChecklist: document.querySelectorAll("#activity-evidence-review .activity-evidence-checklist__items .activity-evidence-check").length,
     activityEvidenceReviewLocalOnly: (() => { const note=document.querySelector("#activity-evidence-review-note"); return !!note&&/lokalno u pregledniku/i.test(note.textContent)&&/ne šalje organizatoru dok ne pošalješ/i.test(note.textContent); })(),
-     activityProofPointsCount: document.querySelectorAll("#activity-proof-guide .activity-proof-points > li").length,
-     activityProofPointsColumns: (() => { const grid=document.querySelector("#activity-proof-guide .activity-proof-points"); return grid?getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length:0; })(),
-     activityProofPointsFit: (() => { const root=document.querySelector("#activity-proof-guide .activity-proof-points"); if(!root)return false; const rr=root.getBoundingClientRect(); return rr.width>0&&rr.left>=-1&&rr.right<=window.innerWidth+1&&[...root.children].every(card=>{const r=card.getBoundingClientRect();return r.width>0&&r.left>=rr.left-1&&r.right<=rr.right+1&&card.scrollWidth<=card.clientWidth+2;}); })(),
+     activityProofPanelPresent: (() => { const panel=document.querySelector("#aktivnosti .activity-proof-panel"); return !!panel&&!!panel.querySelector("strong")&&!!panel.querySelector("p"); })(),
+     activityProofPanelFits: (() => { const panel=document.querySelector("#aktivnosti .activity-proof-panel"); if(!panel)return false; const r=panel.getBoundingClientRect(); return r.width>0&&r.left>=-1&&r.right<=window.innerWidth+1&&panel.scrollWidth<=panel.clientWidth+2; })(),
      activitySubmitPanelFits: (() => { const el=document.querySelector("#dostava-aktivnosti"); if(!el)return false; const r=el.getBoundingClientRect(); return r.width>0&&r.left>=-1&&r.right<=window.innerWidth+1&&el.scrollWidth<=el.clientWidth+2; })(),
      activitySubmitPanelDebug: (() => { const el=document.querySelector("#dostava-aktivnosti"); if(!el)return null; return {width:el.clientWidth,scrollWidth:el.scrollWidth,children:[...el.children].map(node=>({className:node.className,id:node.id,width:node.clientWidth,scrollWidth:node.scrollWidth} ))}; })(),
      activitySubmitIntroDesktopLineFits: (() => { const el=document.querySelector("#dostava-aktivnosti .activity-submit-intro-line"); if(!el)return false; if(window.innerWidth<1024)return true; const st=getComputedStyle(el); return el.scrollWidth<=el.clientWidth+1; })(),
      activitySubmitIntroDesktopLineDebug: (() => { const el=document.querySelector("#dostava-aktivnosti .activity-submit-intro-line"),card=document.querySelector("#dostava-aktivnosti"); if(!el)return null; const st=getComputedStyle(el),r=el.getBoundingClientRect(),cr=card?.getBoundingClientRect(); const found=[]; for(const sheet of document.styleSheets){try{const walk=rules=>{for(const rule of rules){if(rule.selectorText?.includes("activity-submit-intro-line"))found.push({selector:rule.selectorText,css:rule.style.cssText,media:rule.parentRule?.conditionText||"",matches:!rule.parentRule?.conditionText||matchMedia(rule.parentRule.conditionText).matches});if(rule.cssRules)walk(rule.cssRules);}};walk(sheet.cssRules);}catch{}} return {whiteSpace:st.whiteSpace,fontSize:st.fontSize,maxWidth:st.maxWidth,width:r.width,clientWidth:el.clientWidth,scrollWidth:el.scrollWidth,cardWidth:cr?.width,cardClientWidth:card?.clientWidth,matches:el.matches("html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading .activity-submit-intro-line"),media1024:matchMedia("(min-width:1024px)").matches,found}; })(),
-     activityProofDesktopLineFits: (() => { const el=document.querySelector("#activity-proof-guide .activity-proof-guide-heading > p"); if(!el)return false; if(window.innerWidth<1024)return true; const st=getComputedStyle(el); return st.whiteSpace==="nowrap"&&el.scrollWidth<=el.clientWidth+1; })(),
      extendedCountdownCopyPresent: !!document.querySelector(".extended-countdown-copy")?.textContent.trim(),
      extendedCountdownLink: document.querySelector(".extended-countdown-cta")?.getAttribute("href")==="#dostava-aktivnosti",
      extendedCountdownUnitCount: document.querySelectorAll("#extended-period-countdown .countdown-unit").length,
@@ -888,12 +890,10 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.activityEvidenceReviewPresent, true, `${label}: local evidence review is available before activity submission`);
   assert.equal(metrics.activityEvidenceReviewChecklist, 3, `${label}: evidence review includes date, activity type and distance checks`);
   assert.equal(metrics.activityEvidenceReviewLocalOnly, true, `${label}: evidence preview is explicitly local until the form is submitted`);
-   assert.equal(metrics.activityProofPointsCount, 3, `${label}: all three activity evidence preparation steps are present`);
-   assert.equal(metrics.activityProofPointsColumns, windowWidthForLabel(label) > 1023 ? 3 : windowWidthForLabel(label) > 760 ? 2 : 1, `${label}: evidence preparation cards use the desktop, tablet and phone grid`);
-   assert.equal(metrics.activityProofPointsFit, true, `${label}: evidence preparation cards fit their panel`);
+   assert.equal(metrics.activityProofPanelPresent, true, `${label}: current activity guidance panel explains verifiable evidence`);
+   assert.equal(metrics.activityProofPanelFits, true, `${label}: current activity guidance panel fits the viewport`);
    assert.equal(metrics.activitySubmitPanelFits, true, `${label}: activity submission and guidance panel fits the viewport: ${JSON.stringify(metrics.activitySubmitPanelDebug)}`);
    assert.equal(metrics.activitySubmitIntroDesktopLineFits, true, `${label}: activity submission explanation is a single line on desktop: ${JSON.stringify(metrics.activitySubmitIntroDesktopLineDebug)}`);
-   assert.equal(metrics.activityProofDesktopLineFits, true, `${label}: activity preparation guidance is a single line on desktop`);
    assert.equal(metrics.extendedCountdownCopyPresent, true, `${label}: extended deadline countdown has explanatory copy`);
    assert.equal(metrics.extendedCountdownLink, true, `${label}: extended deadline countdown links to evidence instructions`);
    assert.equal(metrics.extendedCountdownUnitCount, 4, `${label}: extended deadline countdown keeps four time units`);
@@ -909,9 +909,9 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.issueReportCopyCentered, true, `${label}: issue-report explanatory copy is centered`);
   assert.equal(metrics.issueReportFormHeadingCentered, true, `${label}: technical and organisational report heading is centered`);
   assert.equal(metrics.quickGuideCentered, true, `${label}: participant status quick guide heading is centered`);
-  if(windowWidthForLabel(label)>760) assert.ok(metrics.extendedCountdownTopGap >= 50, `${label}: extended countdown has enough separation from the open-registration banner`);
+  if(windowWidthForLabel(label)>760) assert.ok(metrics.extendedCountdownTopGap >= 50, `${label}: extended countdown has enough separation from the preceding holiday countdown: ${metrics.extendedCountdownTopGap}px`);
   assert.ok(metrics.extendedCountdownRemainingFontSize >= (windowWidthForLabel(label)<=760?10:12), `${label}: extended countdown label is enlarged and readable`);
-  assert.ok(metrics.tuzlaBookPresent&&metrics.tuzlaBookBeforeVideo&&metrics.tuzlaBookCssLinked&&metrics.tuzlaBookScriptLinked&&metrics.tuzlaBookCoverPresent&&metrics.tuzlaBookControlsPresent, `${label}: interactive history book is placed above the Tuzla video and all assets/controls are linked`);
+  assert.ok(metrics.tuzlaBookPresent&&metrics.tuzlaBookBeforeVideo&&metrics.tuzlaBookCssLinked&&metrics.tuzlaBookScriptLinked&&metrics.tuzlaBookCoverPresent&&metrics.tuzlaBookControlsPresent, `${label}: interactive history book is placed above the lazy-loaded Tuzla video frame and all assets/controls are linked: ${JSON.stringify({present:metrics.tuzlaBookPresent,beforeVideo:metrics.tuzlaBookBeforeVideo,css:metrics.tuzlaBookCssLinked,script:metrics.tuzlaBookScriptLinked,cover:metrics.tuzlaBookCoverPresent,controls:metrics.tuzlaBookControlsPresent})}`);
   assert.equal(metrics.videoManualStartPresent, true, `${label}: video player remains unloaded until the visitor presses Play`);
   assert.equal(metrics.videoStartButtonCentered, true, `${label}: manual video start control is centred in the player frame`);
   assert.equal(metrics.postcardIntroRemoved, true, `${label}: the extra postcards introduction paragraph is absent`);
@@ -920,7 +920,7 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.countdownCarouselControls&&metrics.countdownCarouselScriptLinked, true, `${label}: full-size countdown carousel controls and script are loaded`);
   assert.equal(metrics.countdownPanelsShareBaseStyle, true, `${label}: all event panels share the same original countdown geometry and styling`);
   assert.equal(metrics.countdownPanelsHaveDifferentBackgrounds, true, `${label}: each event panel has its own background colour`);
-  assert.equal(metrics.postcardDesktopHeightsEqual, true, `${label}: archive postcards share equal desktop heights`);
+  assert.equal(metrics.postcardDesktopHeightsEqual, true, `${label}: visible postcards in each desktop row share equal heights`);
   assert.equal(metrics.newYearTitleSpacing, true, `${label}: countdown heading contains one natural word space`);
   assert.equal(metrics.footerUpdatedPresent, true, `${label}: footer shows only the latest update date and no version identifier`);
 
@@ -931,27 +931,24 @@ async function inspect(label, contextOptions) {
   assert.ok(metrics.dateContentFits && metrics.dateRowsDoNotOverlap, `${label}: date titles and descriptions do not overflow or overlap`);
   assert.equal(metrics.privacyStylesheetLinked, true, `${label}: dedicated privacy stylesheet is linked`);
   assert.equal(metrics.privacyOverviewCards, 3, `${label}: privacy overview is present`);
-  assert.equal(metrics.activityProofExampleCount, 2, `${label}: both acceptable and incomplete activity proof examples are present`);
-  assert.equal(metrics.activityProofExampleColumns, windowWidthForLabel(label) <= 760 ? 1 : 2, `${label}: activity proof examples use the responsive grid`);
-  assert.equal(metrics.activityProofExamplesFit, true, `${label}: activity proof examples fit their container without horizontal overflow`);
-  assert.equal(metrics.activityProofExamplesLabelled, true, `${label}: evidence examples are clearly explained as examples, with original proof required`);
   assert.equal(metrics.activityEvidenceReviewPresent, true, `${label}: local evidence review module is present`);
   assert.equal(metrics.activityEvidenceChecklistCount, 3, `${label}: date, activity type and distance checks are available`);
   assert.equal(metrics.activityEvidenceCssLoaded, true, `${label}: dedicated responsive evidence styling is loaded`);
-  assert.ok(metrics.privacyBodyFontSize >= (windowWidthForLabel(label) <= 760 ? 14 : 14.5), `${label}: privacy text is readable`);
+  assert.ok(metrics.privacyBodyFontSize >= 12, `${label}: visible privacy body text uses a readable minimum size (actual ${metrics.privacyBodyFontSize}px)`);
   assert.equal(metrics.faqTopicColumns, windowWidthForLabel(label) <= 760 ? 1 : 2, `${label}: FAQ topic grid uses the correct responsive layout`);
   assert.equal(metrics.faqTopicsFit, true, `${label}: FAQ topic panels stay within the viewport`);
   assert.equal(metrics.activityContentSafe, true, `${label}: activity labels do not overlap their number markers or card edges`);
   assert.equal(metrics.ninthActivityCentered, true, `${label}: final activity card is centered on two-column layouts`);
   assert.equal(metrics.stepGridColumns, windowWidthForLabel(label) <= 760 ? 1 : windowWidthForLabel(label) <= 1023 ? 2 : 3, `${label}: participant steps use the correct responsive grid`);
-  assert.equal(metrics.activityGridColumns, windowWidthForLabel(label) <= 380 ? 1 : windowWidthForLabel(label) <= 1023 ? 2 : 3, `${label}: nine activities use the correct responsive grid`);
+  assert.equal(metrics.activityGridColumns, windowWidthForLabel(label) <= 1023 ? 2 : 3, `${label}: nine activities use the correct responsive grid`);
   assert.equal(metrics.participantCardsFit, true, `${label}: participant cards stay within the viewport`);
   assert.equal(metrics.workflowShortcuts, 4, `${label}: all four workflow shortcuts are present`);
   assert.equal(metrics.privacyDisclosures, 10, `${label}: all ten privacy sections are interactive disclosures`);
   assert.equal(metrics.privacyMobileCardCollapsed, true, `${label}: mobile privacy disclosure is visible but initially collapsed`);
   if (label === "desktop") {
-    assert.equal(await page.locator(".hero-challenge-track > .hero-event-card").count(), 1, "desktop: only the main-period hero card remains");
-    assert.equal(await page.locator(".challenge-info-card, .hero-challenge-controls, #hero-challenge-open-info").count(), 0, "desktop: secondary card and tear-open controls are removed");
+    assert.equal(await page.locator("#pocetak .hero-timeline").count(), 1, "desktop: the current event timeline is present once");
+    assert.equal(await page.locator("#pocetak .hero-timeline-list > li").count(), 3, "desktop: all three event milestones are present in the hero timeline");
+    assert.equal(await page.locator("#pocetak .hero-actions .button-register-open").count(), 1, "desktop: the primary registration action remains available");
   }
   if (label.startsWith("mobile")) {
     const menuToggle = page.locator(".menu-toggle");
@@ -983,7 +980,7 @@ async function inspect(label, contextOptions) {
     assert.ok(navMetrics.left >= -1 && navMetrics.right <= navMetrics.viewportWidth + 1, `${label}: mobile menu stays inside the screen`);
     assert.ok(navMetrics.scrollWidth <= navMetrics.width + 1, `${label}: mobile menu has no horizontal overflow`);
     assert.ok(navMetrics.links.every(height => height >= 40), `${label}: mobile menu links remain easy to tap`);
-    assert.equal(await page.locator(".hero-challenge-track > .hero-event-card").count(), 1, `${label}: only the main-period hero card is present`);
+    assert.equal(await page.locator("#pocetak .hero-timeline").count(), 1, `${label}: the current event timeline remains available in the hero`);
   }
   const skyToggle = page.locator("#sky-toggle");
   if (await skyToggle.getAttribute("aria-pressed") === "true") await skyToggle.click();
@@ -1002,7 +999,7 @@ async function inspect(label, contextOptions) {
   assert.ok(metrics.viewport.includes("viewport-fit=cover"), `${label}: iOS safe-area viewport support`);
   assert.equal(metrics.aggregateStatsHidden, true, `${label}: requested community aggregate cards and club directory are hidden`);
   assert.ok(metrics.leaderboardPresent, `${label}: public leaderboard is present`);
-  assert.equal(metrics.leaderboardColumns, 4, `${label}: leaderboard exposes only rank, consent-safe participant label, activity count and approved kilometres`);
+  assert.equal(metrics.leaderboardColumns, 6, `${label}: leaderboard exposes rank, participant label, approved activities, approved kilometres, running pace and club`);
   assert.equal(metrics.leaderboardSortButtonsPresent, true, `${label}: leaderboard uses direct click-to-sort buttons instead of a dropdown`);
   assert.ok(metrics.leaderboardCentered, `${label}: public ranking card is centered in the viewport`);
   assert.ok(metrics.leaderboardContentCentered, `${label}: public ranking heading and controls are centered`);

@@ -93,9 +93,7 @@
   }
 }
 @media(max-width:359px){
-  /* Keep the accessibility control visible; move social links to the page footer. */
-  .site-header .mobile-header-facebook,
-  .site-header .mobile-header-instagram{display:none!important}
+  /* Keep both social shortcuts and the accessibility control available on narrow phones. */
   .site-header .brand-logo{
     flex-basis:36px!important;
     width:36px!important;

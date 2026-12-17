@@ -54,9 +54,11 @@ jobs:
       - name: Run finisher award desktop and mobile checks
         if: always()
         run: BASE_URL=http://127.0.0.1:4173/ node tests/finisher-awards-smoke.mjs
-      - name: Run public leaderboard pagination checks
+      - name: Run public leaderboard desktop and mobile layout checks
         if: always()
-        run: BASE_URL=http://127.0.0.1:4173/ node tests/leaderboard-pagination-smoke.mjs
+        run: |
+          mkdir -p artifacts
+          BASE_URL=http://127.0.0.1:4173/ node tests/leaderboard-pagination-smoke.mjs
       - name: Run postcard archive checks
         if: always()
         run: BASE_URL=http://127.0.0.1:4173/ node tests/postcards-smoke.mjs

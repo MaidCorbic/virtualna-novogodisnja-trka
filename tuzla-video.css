@@ -126,6 +126,8 @@
 .tuzla-video-load {
   display:grid !important;
   place-content:center !important;
+  align-items:center !important;
+  justify-content:center !important;
   justify-items:center !important;
   gap:14px !important;
   width:100% !important;
