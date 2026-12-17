@@ -4804,3 +4804,13 @@ html[data-palette="dark"] .public-club-ranking-list > .public-club-ranking-row:n
   -webkit-text-fill-color:#fff !important;
   text-shadow:0 1px 12px rgba(0,0,0,.16) !important;
 }
+
+/* Keep long-form privacy copy readable at every breakpoint. */
+#glavni-sadrzaj #privatnost .privacy-card-content p {
+  font-size: 14.5px !important;
+}
+@media (max-width: 760px) {
+  #glavni-sadrzaj #privatnost .privacy-card-content p {
+    font-size: 14px !important;
+  }
+}
