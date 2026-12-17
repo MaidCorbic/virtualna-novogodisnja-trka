@@ -2287,3 +2287,61 @@ input[type="checkbox"] {
       inset 0 1px 0 rgba(255, 255, 255, .10) !important;
   }
 }
+
+/* Compact social/accessibility controls in the narrow-screen header. */
+@media (max-width: 760px) {
+  .site-header .mobile-header-social {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 7px !important;
+  }
+  .site-header .mobile-header-social-link,
+  .site-header #nav-a11y-open {
+    display: inline-flex !important;
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 1px solid rgba(198, 159, 89, .58) !important;
+    border-radius: 50% !important;
+    background: linear-gradient(145deg, #fff8e9, #e8d3a2) !important;
+    color: #173653 !important;
+    box-shadow: 0 3px 10px rgba(19,43,66,.13) !important;
+  }
+  .site-header .mobile-header-social-link svg,
+  .site-header #nav-a11y-open svg {
+    width: 17px !important;
+    height: 17px !important;
+  }
+}
+@media (min-width: 761px) {
+  .site-header .mobile-header-social { display: none !important; }
+  .site-header #nav-a11y-open { display: none !important; }
+  .site-header #nav-a11y-open-desktop {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(203, 171, 112, .38) !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+    color: #d7b979 !important;
+    cursor: pointer !important;
+  }
+  .site-header #nav-a11y-open-desktop .nav-tool-icon,
+  .site-header #nav-a11y-open-desktop svg {
+    display: block !important;
+    width: 19px !important;
+    height: 19px !important;
+  }
+}
