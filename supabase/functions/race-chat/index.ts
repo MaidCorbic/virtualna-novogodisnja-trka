@@ -587,9 +587,19 @@ Deno.serve(async (req: Request) => {
       if (!conversation || ![conversation.participant_low, conversation.participant_high].includes(session.participant.id)) {
         return json(404, { error: "Privatni razgovor nije pronađen." });
       }
-      const { error: preferenceError } = await db.from("race_chat_conversation_preferences").upsert({
-        participant_id: session.participant.id, conversation_id: conversationId, [field]: value, updated_at: new Date().toISOString()
-      }, { onConflict: "participant_id,conversation_id" });
+      const { data: existingPreference, error: existingPreferenceError } = await db.from("race_chat_conversation_preferences")
+        .select("participant_id").eq("participant_id", session.participant.id).eq("conversation_id", conversationId).maybeSingle();
+      if (existingPreferenceError) throw existingPreferenceError;
+      const preferenceValues = { [field]: value, updated_at: new Date().toISOString() };
+      const { error: preferenceError } = existingPreference
+        ? await db.from("race_chat_conversation_preferences").update(preferenceValues)
+            .eq("participant_id", session.participant.id).eq("conversation_id", conversationId)
+        : await db.from("race_chat_conversation_preferences").insert({
+            participant_id: session.participant.id, conversation_id: conversationId,
+            is_favorite: field === "is_favorite" ? value : false,
+            is_archived: field === "is_archived" ? value : false,
+            is_muted: field === "is_muted" ? value : false
+          });
       if (preferenceError) throw preferenceError;
       return json(200, { success: true, field, value });
     }
