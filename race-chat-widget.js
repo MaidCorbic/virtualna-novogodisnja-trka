@@ -513,15 +513,27 @@ function mount() {
         if (item.body && !item.attachment_type) {
           const editButton = make("button", "race-messenger-edit-message", "Uredi"); editButton.type = "button";
           editButton.title = "Uredi poruku u roku od 15 minuta";
-          editButton.addEventListener("click", async () => {
-            const nextText = window.prompt("Uredi poruku:", item.body || "");
-            if (nextText === null) return;
-            editButton.disabled = true;
-            try {
-              await invoke({ action:"edit", session_token:sessionToken, message_id:item.id, message:nextText });
-              await load(); setStatus("Poruka je uređena.");
-            } catch(error) { setStatus(error.message || "Poruku nije moguće urediti.", true); }
-            finally { editButton.disabled = false; }
+          editButton.addEventListener("click", () => {
+            if (bubble.querySelector(".race-messenger-inline-editor")) return;
+            const editor = make("form", "race-messenger-inline-editor");
+            const textarea = make("textarea", "race-messenger-inline-editor-input");
+            textarea.maxLength = 600; textarea.rows = 2; textarea.value = item.body || "";
+            textarea.setAttribute("aria-label", "Uredi tekst poruke");
+            const save = make("button", "", "Sačuvaj"); save.type = "submit";
+            const cancel = make("button", "", "Odustani"); cancel.type = "button";
+            cancel.addEventListener("click", () => { editor.remove(); editButton.focus(); });
+            editor.append(textarea, save, cancel);
+            editor.addEventListener("submit", async event => {
+              event.preventDefault();
+              const nextText = textarea.value.trim();
+              if (!nextText) { textarea.focus(); return; }
+              save.disabled = true;
+              try {
+                await invoke({ action:"edit", session_token:sessionToken, message_id:item.id, message:nextText });
+                await load(); setStatus("Poruka je uređena.");
+              } catch(error) { setStatus(error.message || "Poruku nije moguće urediti.", true); save.disabled = false; }
+            });
+            bubble.append(editor); textarea.focus();
           });
           bubble.append(editButton);
         }
