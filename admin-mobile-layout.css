@@ -1,0 +1,130 @@
+/* Responsive admin workspace and email outbox.
+   The breakpoint intentionally includes Android browsers using desktop-site
+   layout widths, where a phone can report a CSS viewport wider than 900px. */
+@media (max-width: 1100px) {
+  html, body { max-width: 100%; overflow-x: clip; }
+  .admin-shell, .dashboard, .admin-workspace, .admin-content-column,
+  .admin-sidebar, .admin-ops-grid, .email-automation-panel {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+  .admin-workspace {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+  .admin-sidebar {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-height: none !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+  .admin-sidebar-head { min-width: 0; }
+  .admin-content-column { width: 100%; margin: 0 !important; }
+  .admin-ops-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 12px; }
+  .email-automation-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: clamp(14px, 2.5vw, 22px) !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+  }
+  .email-automation-panel > .section-heading {
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+  }
+  .email-automation-panel > .section-heading h2 {
+    font-size: clamp(20px, 3vw, 26px);
+    line-height: 1.15;
+  }
+  .email-intro {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border-radius: 13px;
+  }
+  .email-intro > div { min-width: 0; }
+  .email-intro strong, .email-intro p { overflow-wrap: anywhere; }
+  .email-summary { line-height: 1.5; }
+  .email-automation-panel .table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow: visible !important;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .email-outbox-table,
+  .email-outbox-table tbody {
+    display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .email-outbox-table thead { display: none; }
+  .email-outbox-table tbody {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  .email-outbox-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    min-width: 0;
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper) !important;
+    box-shadow: 0 4px 14px rgba(18, 42, 62, .045);
+  }
+  .email-outbox-table tbody td {
+    display: grid;
+    grid-template-columns: minmax(96px, .34fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+    min-width: 0;
+    padding: 9px 2px;
+    border-top: 1px solid var(--line);
+    overflow-wrap: anywhere;
+    white-space: normal;
+    font-size: 11px;
+  }
+  .email-outbox-table tbody td:first-child { border-top: 0; }
+  .email-outbox-table tbody td::before {
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .email-outbox-table tbody td:nth-child(1)::before { content: "Primalac"; }
+  .email-outbox-table tbody td:nth-child(2)::before { content: "Predložak"; }
+  .email-outbox-table tbody td:nth-child(3)::before { content: "Status"; }
+  .email-outbox-table tbody td:nth-child(4)::before { content: "Pokušaji / vrijeme"; }
+  .email-outbox-table tbody td:nth-child(5)::before { content: "Radnja"; }
+  .email-outbox-table tbody td[colspan] {
+    display: block;
+    padding: 14px 4px;
+    border: 0;
+  }
+  .email-outbox-table tbody td[colspan]::before { content: none; }
+}
+@media (max-width: 680px) {
+  .admin-shell { width: calc(100% - 18px) !important; }
+  .admin-workspace { gap: 9px !important; }
+  .email-automation-panel { padding: 13px !important; }
+  .email-automation-panel > .section-heading { align-items: flex-start; }
+  .email-automation-panel > .section-heading .button { flex: 0 0 auto; min-height: 38px; padding-inline: 11px; }
+  .email-intro { align-items: flex-start; padding: 11px; }
+  .email-summary { font-size: 10px; }
+  .email-outbox-table tbody tr { padding-inline: 10px; }
+  .email-outbox-table tbody td { grid-template-columns: 102px minmax(0, 1fr); gap: 7px; }
+}
