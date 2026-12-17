@@ -37,6 +37,17 @@ try {
   assert.equal(mobileOverflow, false, "Mobile prototype must not overflow horizontally");
   await page.screenshot({ path: "artifacts/admin-redesign-mobile.png", fullPage: true });
 
+  // The live admin header must retain its theme switch even on very narrow phones.
+  await page.setViewportSize({ width: 320, height: 740 });
+  const liveAdmin = await browser.newPage({ viewport: { width: 320, height: 740 } });
+  await liveAdmin.goto(new URL("admin.html", baseUrl).toString(), { waitUntil: "domcontentloaded" });
+  await liveAdmin.locator("#admin-theme-toggle").waitFor({ state: "visible" });
+  const adminOverflow = await liveAdmin.evaluate(() =>
+    document.documentElement.scrollWidth > document.documentElement.clientWidth
+  );
+  assert.equal(adminOverflow, false, "Live admin must not overflow at 320px");
+  await liveAdmin.close();
+
   console.log("Admin redesign desktop/mobile checks passed.");
 } finally {
   await browser.close();
