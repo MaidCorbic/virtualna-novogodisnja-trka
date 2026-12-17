@@ -827,7 +827,9 @@ if (form) {
 
       const confirmationCopy = document.createElement("p");
       confirmationCopy.className = "activity-submit-result__copy";
-      confirmationCopy.textContent = response.message || t(confirmationMessages[reviewStatus]);
+      const serverConfirmation = typeof response.message === "string" ? response.message.trim() : "";
+      const translatedConfirmation = String(t(confirmationMessages[reviewStatus]) || "").trim();
+      confirmationCopy.textContent = serverConfirmation || translatedConfirmation || confirmationMessages[reviewStatus];
 
       const statusBadge = document.createElement("span");
       statusBadge.className = "activity-submit-status-pill";

@@ -32,7 +32,7 @@ ALTER TABLE public.participants
 COMMENT ON COLUMN public.participants.bib_number IS
   'Jedinstveni startni broj učesnika; dodjeljuje se automatski redoslijedom registracije i nikada se ne reciklira.';
 
-DROP FUNCTION public.get_public_rankings(text, integer, integer);
+DROP FUNCTION IF EXISTS public.get_public_rankings(text, integer, integer);
 
 CREATE FUNCTION public.get_public_rankings(
   p_sort_by text DEFAULT 'km',
