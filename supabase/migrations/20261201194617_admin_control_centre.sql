@@ -80,7 +80,7 @@ create table if not exists public.admin_event_checklist (
   task_key text primary key check (char_length(task_key) between 2 and 80),
   label text not null check (char_length(label) between 2 and 180),
   completed boolean not null default false,
-  updated_by uuid not null,
+  updated_by uuid,
   updated_at timestamptz not null default now()
 );
 
