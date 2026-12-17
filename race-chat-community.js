@@ -678,25 +678,29 @@ function mount({ invoke, sessionToken }) {
   });
 
   if (pushButton) {
-    pushButton.addEventListener("click", async () => {
-      try {
-        const permission = await Notification.requestPermission();
-        if (permission !== "granted") throw new Error("Dozvola za obavijesti nije odobrena.");
-        const registration = await navigator.serviceWorker.register("./race-chat-sw.js");
-        const subscription = await registration.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: base64UrlToBytes(RACE_CHAT_VAPID_PUBLIC_KEY)
-        });
-        const result = await invoke({
-          action: "push_subscribe",
-          session_token: sessionToken,
-          subscription: subscription.toJSON()
-        });
-        setStatus(result.delivery_configured ? "Obavijesti su aktivirane." : "Pretplata je sačuvana; serverska dostava još nije konfigurirana.", !result.delivery_configured);
-      } catch (error) {
-        setStatus(error.message || "Obavijesti nije moguće aktivirati.", true);
-      }
-    });
+    if (guestMode) {
+      pushButton.hidden = true;
+    } else {
+      pushButton.addEventListener("click", async () => {
+        try {
+          const permission = await Notification.requestPermission();
+          if (permission !== "granted") throw new Error("Dozvola za obavijesti nije odobrena.");
+          const registration = await navigator.serviceWorker.register("./race-chat-sw.js");
+          const subscription = await registration.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: base64UrlToBytes(RACE_CHAT_VAPID_PUBLIC_KEY)
+          });
+          const result = await invoke({
+            action: "push_subscribe",
+            session_token: sessionToken,
+            subscription: subscription.toJSON()
+          });
+          setStatus(result.delivery_configured ? "Obavijesti su aktivirane." : "Pretplata je sačuvana; serverska dostava još nije konfigurirana.", !result.delivery_configured);
+        } catch (error) {
+          setStatus(error.message || "Obavijesti nije moguće aktivirati.", true);
+        }
+      });
+    }
   }
 
   function refreshPrivate() {
