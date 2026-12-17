@@ -125,8 +125,8 @@ Deno.serve(async (req) => {
     const distance = Number(form.get("distance_km"));
     const date = String(form.get("activity_date") || "");
     const durationRaw = String(form.get("duration") || "").trim();
-    if (type === "running" && !durationRaw) {
-      return json(400, { error: "Za trčanje je potrebno unijeti ukupno trajanje aktivnosti kako bi se izračunao pravilan tempo po kilometru." });
+    if (["running", "walking"].includes(type) && !durationRaw) {
+      return json(400, { error: "Za trčanje i hodanje potrebno je unijeti ukupno trajanje aktivnosti kako bi se izračunao pravilan tempo po kilometru." });
     }
     let durationSeconds: number | null = null;
     if (durationRaw) {
