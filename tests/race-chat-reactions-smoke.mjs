@@ -16,7 +16,7 @@ async function runViewport(viewport, label) {
 
     await page.locator(".race-chat-tab").nth(1).click();
     await page.locator(".race-chat-dm-item").waitFor({ state: "visible" });
-    await page.locator(".race-chat-dm-item").click();
+    await page.locator(".race-chat-dm-open").click();
     await page.locator(".race-chat-dm-message").waitFor({ state: "visible" });
 
     const panel = page.locator(".race-messenger-panel");
@@ -45,7 +45,7 @@ async function runViewport(viewport, label) {
         label + ": back button returns to the conversation list");
       assert.equal(await page.locator(".race-chat-dm-main").isVisible(), false,
         label + ": mobile list view hides the thread");
-      await page.locator(".race-chat-dm-item").click();
+      await page.locator(".race-chat-dm-open").click();
       await page.locator(".race-chat-dm-message").waitFor({ state: "visible" });
     } else {
       const layout = await page.locator(".race-chat-dm-layout").evaluate(node => ({
