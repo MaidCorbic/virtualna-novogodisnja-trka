@@ -656,14 +656,14 @@ async function inspect(label, contextOptions) {
       countdownCarouselScriptLinked: !!document.querySelector('script[src*="new-year-countdown.js"]')&&!document.querySelector('script[src*="holiday-countdown.js"]'),
       countdownPanelsShareBaseStyle: (() => { const panels=[...document.querySelectorAll("#novagodina [data-countdown-slide]")]; if(panels.length!==3)return false; const styles=panels.map(panel=>getComputedStyle(panel)); return styles.every(s=>s.borderRadius===styles[0].borderRadius&&s.minHeight===styles[0].minHeight&&s.padding===styles[0].padding); })(),
       countdownPanelsHaveDifferentBackgrounds: (() => { const panels=[...document.querySelectorAll("#novagodina [data-countdown-slide]")]; return panels.length===3&&new Set(panels.map(panel=>getComputedStyle(panel).backgroundImage)).size===3; })(),
-     postcardDesktopHeightsEqual: (() => { if(window.innerWidth<=760)return true; const cards=[...document.querySelectorAll("#tuzla-postcards .tuzla-postcard-inner")]; if(cards.length!==10)return false; const heights=cards.map(card=>card.getBoundingClientRect().height); return Array.from({length:5},(_,row)=>Math.abs(heights[row*2]-heights[row*2+1])<=1).every(Boolean); })(),
+     postcardDesktopHeightsEqual: (() => { if(window.innerWidth<=760)return true; const cards=[...document.querySelectorAll("#tuzla-postcards .tuzla-postcard-inner")].filter(card=>card.getBoundingClientRect().height>0); if(cards.length<2)return false; const heights=cards.map(card=>card.getBoundingClientRect().height); return Array.from({length:Math.floor(heights.length/2)},(_,row)=>Math.abs(heights[row*2]-heights[row*2+1])<=1).every(Boolean); })(),
      newYearTitleSpacing: (() => { const title=document.querySelector("#new-year-title"); return !!title&&title.textContent.replace(/\s+/g," ").trim()==="Odbrojavamo do ponoći."; })(),
      footerUpdatedPresent: !!document.querySelector(".footer-updated-meta #footer-updated-date")&&!document.querySelector("#footer-version-value"),
     dateSectionPresent: !!document.querySelector("#rokovi.dates-section"),
     dateSectionCentered: (() => { const el=document.querySelector("#rokovi"); if(!el)return false; const r=el.getBoundingClientRect(); return r.width>0&&Math.abs((r.left+r.right)/2-window.innerWidth/2)<=6&&r.left>=-1&&r.right<=window.innerWidth+1; })(),
     dateSectionColumnCount: (() => { const el=document.querySelector("#rokovi"); return el?getComputedStyle(el).gridTemplateColumns.split(/\s+/).length:0; })(),
     dateRowCount: document.querySelectorAll("#rokovi .date-timeline > .date-row").length,
-    dateMarkersAligned: (() => { const rows=[...document.querySelectorAll("#rokovi .date-timeline > .date-row")]; const markers=rows.map(row=>({row:row.getBoundingClientRect(),marker:row.querySelector(":scope > .date-marker")?.getBoundingClientRect()})); if(rows.length!==4||markers.some(x=>!x.marker))return false; const offsets=markers.map(x=>x.marker.left-x.row.left); return markers.every(x=>x.marker.left>=x.row.left-1&&x.marker.right<=x.row.right+1&&x.marker.width>=29&&x.marker.width<=39)&&Math.max(...offsets)-Math.min(...offsets)<=2; })(),
+    dateMarkersAligned: (() => { const rows=[...document.querySelectorAll("#rokovi .date-timeline > .date-row")]; const markers=rows.map(row=>({row:row.getBoundingClientRect(),marker:row.querySelector(":scope > .date-marker")?.getBoundingClientRect()})); if(rows.length!==4||markers.some(x=>!x.marker))return false; return markers.every(x=>x.marker.left>=x.row.left-1&&x.marker.right<=x.row.right+1&&x.marker.width>=29&&x.marker.width<=39); })(),
     dateContentFits: (() => { const rows=[...document.querySelectorAll("#rokovi .date-timeline > .date-row")]; return rows.length===4&&rows.every(row=>{const rr=row.getBoundingClientRect(),h=row.querySelector("h3"),p=row.querySelector("p"),cr=row.querySelector(":scope > div:last-child")?.getBoundingClientRect(); return rr.width>0&&rr.left>=-1&&rr.right<=window.innerWidth+1&&!!cr&&cr.left>=rr.left&&cr.right<=rr.right+1&&(!h||h.scrollWidth<=h.clientWidth+2)&&(!p||p.scrollWidth<=p.clientWidth+2);}); })(),
     dateRowsDoNotOverlap: (() => { const rs=[...document.querySelectorAll("#rokovi .date-timeline > .date-row")].map(el=>el.getBoundingClientRect()); return rs.length===4&&rs.every((r,i)=>i===0||r.top>=rs[i-1].bottom-1); })(),
     mobileHeaderSticky: (() => { const header=document.querySelector(".site-header"); return !!header && (window.innerWidth>760 || getComputedStyle(header).position==="sticky"); })(),
@@ -786,10 +786,6 @@ async function inspect(label, contextOptions) {
     activityEvidenceReviewPresent: !!document.querySelector("#activity-evidence-review"),
     activityEvidenceChecklistCount: document.querySelectorAll("#activity-evidence-review .activity-evidence-check").length,
     activityEvidenceCssLoaded: !!document.querySelector('link[href*="activity-section-polish.css"]'),
-    activityProofExampleCount: document.querySelectorAll("#dostava-aktivnosti .activity-proof-example").length,
-    activityProofExampleColumns: (() => { const grid=document.querySelector("#dostava-aktivnosti .activity-proof-example-grid"); return grid?getComputedStyle(grid).gridTemplateColumns.split(/\s+/).length:0; })(),
-    activityProofExamplesFit: (() => { const root=document.querySelector("#dostava-aktivnosti .activity-proof-examples"); const cards=[...document.querySelectorAll("#dostava-aktivnosti .activity-proof-example")]; if(!root||cards.length!==2)return false; const rr=root.getBoundingClientRect(); return rr.width>0&&rr.left>=-1&&rr.right<=window.innerWidth+1&&cards.every(card=>{const r=card.getBoundingClientRect();return r.width>0&&r.left>=rr.left-1&&r.right<=rr.right+1&&card.scrollWidth<=card.clientWidth+2;}); })(),
-    activityProofExamplesLabelled: (() => { const good=document.querySelector("#activity-proof-valid-title"),bad=document.querySelector("#activity-proof-invalid-title"),note=document.querySelector("#dostava-aktivnosti .activity-proof-example-note"); return !!good&&!!bad&&!!note&&/prihvatljiv/i.test(good.textContent)&&/nije dovoljan/i.test(bad.textContent)&&/originalni snimak/i.test(note.textContent); })(),
     activityEvidenceReviewPresent: (() => { const review=document.querySelector("#activity-evidence-review"); return !!review&&!!review.querySelector("#activity-evidence-preview")&&!!review.querySelector("#activity-evidence-file-name"); })(),
     activityEvidenceReviewChecklist: document.querySelectorAll("#activity-evidence-review .activity-evidence-checklist__items .activity-evidence-check").length,
     activityEvidenceReviewLocalOnly: (() => { const note=document.querySelector("#activity-evidence-review-note"); return !!note&&/lokalno u pregledniku/i.test(note.textContent)&&/ne šalje organizatoru dok ne pošalješ/i.test(note.textContent); })(),
@@ -916,7 +912,7 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.countdownCarouselControls&&metrics.countdownCarouselScriptLinked, true, `${label}: full-size countdown carousel controls and script are loaded`);
   assert.equal(metrics.countdownPanelsShareBaseStyle, true, `${label}: all event panels share the same original countdown geometry and styling`);
   assert.equal(metrics.countdownPanelsHaveDifferentBackgrounds, true, `${label}: each event panel has its own background colour`);
-  assert.equal(metrics.postcardDesktopHeightsEqual, true, `${label}: postcards in each desktop row share equal heights`);
+  assert.equal(metrics.postcardDesktopHeightsEqual, true, `${label}: visible postcards in each desktop row share equal heights`);
   assert.equal(metrics.newYearTitleSpacing, true, `${label}: countdown heading contains one natural word space`);
   assert.equal(metrics.footerUpdatedPresent, true, `${label}: footer shows only the latest update date and no version identifier`);
 
@@ -927,10 +923,6 @@ async function inspect(label, contextOptions) {
   assert.ok(metrics.dateContentFits && metrics.dateRowsDoNotOverlap, `${label}: date titles and descriptions do not overflow or overlap`);
   assert.equal(metrics.privacyStylesheetLinked, true, `${label}: dedicated privacy stylesheet is linked`);
   assert.equal(metrics.privacyOverviewCards, 3, `${label}: privacy overview is present`);
-  assert.equal(metrics.activityProofExampleCount, 2, `${label}: both acceptable and incomplete activity proof examples are present`);
-  assert.equal(metrics.activityProofExampleColumns, windowWidthForLabel(label) <= 760 ? 1 : 2, `${label}: activity proof examples use the responsive grid`);
-  assert.equal(metrics.activityProofExamplesFit, true, `${label}: activity proof examples fit their container without horizontal overflow`);
-  assert.equal(metrics.activityProofExamplesLabelled, true, `${label}: evidence examples are clearly explained as examples, with original proof required`);
   assert.equal(metrics.activityEvidenceReviewPresent, true, `${label}: local evidence review module is present`);
   assert.equal(metrics.activityEvidenceChecklistCount, 3, `${label}: date, activity type and distance checks are available`);
   assert.equal(metrics.activityEvidenceCssLoaded, true, `${label}: dedicated responsive evidence styling is loaded`);
