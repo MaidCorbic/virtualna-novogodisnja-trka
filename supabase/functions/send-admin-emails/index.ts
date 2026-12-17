@@ -4,6 +4,18 @@ const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
 const escapeHtml = (value: unknown) => String(value ?? "").replace(/[&<>"']/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[ch]!));
 
+function sanitizeCampaignHtml(input: unknown) {
+  let html = String(input ?? "").slice(0, 30000);
+  html = html.replace(/<\s*(script|style|iframe|object|embed|svg|math)[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, "");
+  html = html.replace(/<!--([\s\S]*?)-->/g, "");
+  html = html.replace(/\s+(on[a-z]+|style)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+  html = html.replace(/(href|src)\s*=\s*"([^"]*)"/gi, (_m, attr, value) => /^https:\/\//i.test(value) ? " " + attr.toLowerCase() + "="" + escapeHtml(value) + """ : "");
+  html = html.replace(/<(?!\/?(?:p|br|strong|b|em|i|u|ul|ol|li|a|img|h2|h3|blockquote|div)\b)[^>]*>/gi, "");
+  html = html.replace(/<a\b([^>]*)>/gi, (_m, attrs) => "<a" + attrs + " target=\"_blank\" rel=\"noopener noreferrer\">");
+  html = html.replace(/<img\b([^>]*)>/gi, (_m, attrs) => "<img" + attrs + " style=\"max-width:100%;height:auto;border-radius:10px\">");
+  return html;
+}
+
 function buildEmail(row: any) {
   const name = escapeHtml(row.recipient_name || "učesniče");
   const p = row.payload || {};
@@ -16,7 +28,7 @@ function buildEmail(row: any) {
     activity_rejected: "Prijavljena aktivnost (" + escapeHtml(p.distance_km) + " km) nije odobrena. " + escapeHtml(p.review_note || "Kontaktiraj organizatora za pojašnjenje."),
     activity_request_proof: "Organizator traži dodatni dokaz ili pojašnjenje za tvoju prijavljenu aktivnost. " + escapeHtml(p.custom_message || ""),
     activity_organizer_note: escapeHtml(p.custom_message || "Organizator ti je poslao novu informaciju o prijavljenoj aktivnosti."),
-    organizer_campaign: escapeHtml(p.message || "Organizator ti je poslao novu obavijest.").replace(/\\r?\\n/g, "<br>")
+    organizer_campaign: p.html_message ? sanitizeCampaignHtml(p.html_message) : escapeHtml(p.message || "Organizator ti je poslao novu obavijest.").replace(/\r?\n/g, "<br>")
   };
   const subjects: Record<string,string> = {
     registration_received:"Prijava je zaprimljena", activity_received:"Aktivnost je zaprimljena",
