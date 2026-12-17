@@ -19,6 +19,7 @@ const [widget, adminChat, status, community, edge, migration, directReactionsMig
   readFile(new URL("../race-chat-community.css", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-messenger.css", import.meta.url), "utf8")
 ]);
+const enhancementMigration = await readFile(new URL("../supabase/migrations/20261217190000_race_chat_messenger_enhancements.sql", import.meta.url), "utf8");
 
 for (const action of ["search", "message_context", "presence", "dm_start", "dm_list", "dm_messages", "dm_send", "dm_react", "voice_upload"]) {
   assert.ok(edge.includes(`action === "${action}"`), `Missing Edge Function action: ${action}`);
@@ -228,3 +229,17 @@ assert.ok(edge.includes("unreadByConversation") && community.includes("race-chat
 assert.ok(community.includes("dmDraftKey") && community.includes("saveDmDraft"), "Private conversation drafts must persist per conversation");
 assert.ok(widget.includes("reply_count") && widget.includes("race-chat-open-context"), "Shared replies must support counts and navigation to older context");
 assert.ok(community.includes("race-chat-gallery") && community.includes("Galerija priloga"), "Shared chat must provide an attachment gallery");
+
+
+assert.ok(edge.includes('action === "dm_preferences"'), "Private conversations must persist favorite, archive, and mute preferences");
+assert.ok(edge.includes('action === "dm_edit" || action === "dm_delete"'), "Private messages must support ownership-checked edit and delete");
+assert.ok(edge.includes('action === "edit"'), "Shared-chat messages must support ownership-checked editing");
+assert.ok(edge.includes("delivered_at") && edge.includes("read_at: readAtByMessage"), "Private messages must expose sent, delivered, and read states");
+assert.ok(edge.includes("race_chat_moderation_audit") && edge.includes("recordModerationAudit"), "Moderation actions must be written to an audit trail");
+assert.ok(enhancementMigration.includes("race_chat_conversation_preferences") && enhancementMigration.includes("race_chat_moderation_audit"), "New private-conversation preferences and moderation audit tables must be migrated");
+assert.ok(enhancementMigration.includes("delivered_at") && enhancementMigration.includes("edited_at"), "Delivery and edit timestamps must be included in the migration");
+assert.ok(community.includes("race-chat-dm-filter") && community.includes("race-chat-dm-preference"), "Private conversations must expose filter, favorite, archive, and mute controls");
+assert.ok(community.includes("dm_edit") && community.includes("dm_delete") && community.includes("race-chat-dm-receipt"), "Private messages must expose edit/delete controls and delivery receipts");
+assert.ok(widget.includes('action:"edit"') && widget.includes("race-messenger-edit-message"), "Shared messages must expose edit controls");
+assert.ok(adminChat.includes("renderAudit") && adminChat.includes("renderMutes") && adminChat.includes("minutes"), "Moderators must see an audit history and configurable temporary restrictions");
+assert.ok(messengerCss.includes(".race-messenger-edit-message") && css.includes(".race-chat-dm-preference"), "New chat actions must have responsive styling");
