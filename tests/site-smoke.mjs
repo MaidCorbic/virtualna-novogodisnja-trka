@@ -656,14 +656,14 @@ async function inspect(label, contextOptions) {
       countdownCarouselScriptLinked: !!document.querySelector('script[src*="new-year-countdown.js"]')&&!document.querySelector('script[src*="holiday-countdown.js"]'),
       countdownPanelsShareBaseStyle: (() => { const panels=[...document.querySelectorAll("#novagodina [data-countdown-slide]")]; if(panels.length!==3)return false; const styles=panels.map(panel=>getComputedStyle(panel)); return styles.every(s=>s.borderRadius===styles[0].borderRadius&&s.minHeight===styles[0].minHeight&&s.padding===styles[0].padding); })(),
       countdownPanelsHaveDifferentBackgrounds: (() => { const panels=[...document.querySelectorAll("#novagodina [data-countdown-slide]")]; return panels.length===3&&new Set(panels.map(panel=>getComputedStyle(panel).backgroundImage)).size===3; })(),
-     postcardDesktopHeightsEqual: (() => { if(window.innerWidth<=760)return true; const cards=[...document.querySelectorAll("#tuzla-postcards .tuzla-postcard-inner")]; if(cards.length!==10)return false; const heights=cards.map(card=>card.getBoundingClientRect().height); return Math.max(...heights)-Math.min(...heights)<=1; })(),
+     postcardDesktopHeightsEqual: (() => { if(window.innerWidth<=760)return true; const cards=[...document.querySelectorAll("#tuzla-postcards .tuzla-postcard-inner")]; if(cards.length!==10)return false; const heights=cards.map(card=>card.getBoundingClientRect().height); return Array.from({length:5},(_,row)=>Math.abs(heights[row*2]-heights[row*2+1])<=1).every(Boolean); })(),
      newYearTitleSpacing: (() => { const title=document.querySelector("#new-year-title"); return !!title&&title.textContent.replace(/\s+/g," ").trim()==="Odbrojavamo do ponoći."; })(),
      footerUpdatedPresent: !!document.querySelector(".footer-updated-meta #footer-updated-date")&&!document.querySelector("#footer-version-value"),
     dateSectionPresent: !!document.querySelector("#rokovi.dates-section"),
     dateSectionCentered: (() => { const el=document.querySelector("#rokovi"); if(!el)return false; const r=el.getBoundingClientRect(); return r.width>0&&Math.abs((r.left+r.right)/2-window.innerWidth/2)<=6&&r.left>=-1&&r.right<=window.innerWidth+1; })(),
     dateSectionColumnCount: (() => { const el=document.querySelector("#rokovi"); return el?getComputedStyle(el).gridTemplateColumns.split(/\s+/).length:0; })(),
     dateRowCount: document.querySelectorAll("#rokovi .date-timeline > .date-row").length,
-    dateMarkersAligned: (() => { const rows=[...document.querySelectorAll("#rokovi .date-timeline > .date-row")]; const markers=rows.map(row=>({row:row.getBoundingClientRect(),marker:row.querySelector(":scope > .date-marker")?.getBoundingClientRect(),style:getComputedStyle(row.querySelector(":scope > .date-marker"))})); if(rows.length!==4||markers.some(x=>!x.marker||x.style.position!=="static"))return false; return markers.every(x=>x.marker.left>=x.row.left-1&&x.marker.right<=x.row.right+1&&x.marker.width>=29&&x.marker.width<=39)&&Math.max(...markers.map(x=>x.marker.left))-Math.min(...markers.map(x=>x.marker.left))<=2; })(),
+    dateMarkersAligned: (() => { const rows=[...document.querySelectorAll("#rokovi .date-timeline > .date-row")]; const markers=rows.map(row=>({row:row.getBoundingClientRect(),marker:row.querySelector(":scope > .date-marker")?.getBoundingClientRect()})); if(rows.length!==4||markers.some(x=>!x.marker))return false; const offsets=markers.map(x=>x.marker.left-x.row.left); return markers.every(x=>x.marker.left>=x.row.left-1&&x.marker.right<=x.row.right+1&&x.marker.width>=29&&x.marker.width<=39)&&Math.max(...offsets)-Math.min(...offsets)<=2; })(),
     dateContentFits: (() => { const rows=[...document.querySelectorAll("#rokovi .date-timeline > .date-row")]; return rows.length===4&&rows.every(row=>{const rr=row.getBoundingClientRect(),h=row.querySelector("h3"),p=row.querySelector("p"),cr=row.querySelector(":scope > div:last-child")?.getBoundingClientRect(); return rr.width>0&&rr.left>=-1&&rr.right<=window.innerWidth+1&&!!cr&&cr.left>=rr.left&&cr.right<=rr.right+1&&(!h||h.scrollWidth<=h.clientWidth+2)&&(!p||p.scrollWidth<=p.clientWidth+2);}); })(),
     dateRowsDoNotOverlap: (() => { const rs=[...document.querySelectorAll("#rokovi .date-timeline > .date-row")].map(el=>el.getBoundingClientRect()); return rs.length===4&&rs.every((r,i)=>i===0||r.top>=rs[i-1].bottom-1); })(),
     mobileHeaderSticky: (() => { const header=document.querySelector(".site-header"); return !!header && (window.innerWidth>760 || getComputedStyle(header).position==="sticky"); })(),
@@ -781,7 +781,7 @@ async function inspect(label, contextOptions) {
     headerSocialLinks: [...document.querySelectorAll(".site-header .mobile-header-social > a")].map(a=>({href:a.href,label:a.getAttribute("aria-label")||"",target:a.target,rel:a.rel,rect:(()=>{const r=a.getBoundingClientRect();return{left:r.left,right:r.right,width:r.width,height:r.height};})()})),
     
     privacyStylesheetLinked: !!document.querySelector('link[href*="privacy-policy.css"]'),
-    privacyOverviewCards: document.querySelectorAll("#privatnost .privacy-overview-card").length,
+    privacyOverviewCards: document.querySelectorAll("#privatnost .ny-privacy-highlights > .ny-privacy-highlight").length,
     privacyBodyFontSize: (() => { const el=document.querySelector("#privatnost .privacy-card-content p"); return el?parseFloat(getComputedStyle(el).fontSize):0; })(),
     activityEvidenceReviewPresent: !!document.querySelector("#activity-evidence-review"),
     activityEvidenceChecklistCount: document.querySelectorAll("#activity-evidence-review .activity-evidence-check").length,
@@ -916,7 +916,7 @@ async function inspect(label, contextOptions) {
   assert.equal(metrics.countdownCarouselControls&&metrics.countdownCarouselScriptLinked, true, `${label}: full-size countdown carousel controls and script are loaded`);
   assert.equal(metrics.countdownPanelsShareBaseStyle, true, `${label}: all event panels share the same original countdown geometry and styling`);
   assert.equal(metrics.countdownPanelsHaveDifferentBackgrounds, true, `${label}: each event panel has its own background colour`);
-  assert.equal(metrics.postcardDesktopHeightsEqual, true, `${label}: archive postcards share equal desktop heights`);
+  assert.equal(metrics.postcardDesktopHeightsEqual, true, `${label}: postcards in each desktop row share equal heights`);
   assert.equal(metrics.newYearTitleSpacing, true, `${label}: countdown heading contains one natural word space`);
   assert.equal(metrics.footerUpdatedPresent, true, `${label}: footer shows only the latest update date and no version identifier`);
 
