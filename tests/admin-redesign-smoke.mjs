@@ -46,15 +46,21 @@ try {
 
   for (const width of [1440, 768, 390, 320]) {
     await liveAdmin.setViewportSize({ width, height: width < 700 ? 844 : 960 });
-    const titleStyle = await liveAdmin.locator(".dashboard-heading h1").evaluate(node => ({
-      align: getComputedStyle(node).textAlign,
-      fontSize: parseFloat(getComputedStyle(node).fontSize),
-      heroAlign: getComputedStyle(node.closest(".dashboard-heading")).textAlign,
-      columns: getComputedStyle(node.closest(".dashboard-heading")).gridTemplateColumns.trim().split(/\s+/).length
-    }));
+    const titleStyle = await liveAdmin.locator(".dashboard-heading h1").evaluate(node => {
+      const hero = node.closest(".dashboard-heading");
+      const heroStyle = getComputedStyle(hero);
+      return {
+        align: getComputedStyle(node).textAlign,
+        fontSize: parseFloat(getComputedStyle(node).fontSize),
+        heroAlign: heroStyle.textAlign,
+        display: heroStyle.display,
+        direction: heroStyle.flexDirection
+      };
+    });
     assert.equal(titleStyle.align, "center", `Dashboard title should be centered at ${width}px`);
     assert.equal(titleStyle.heroAlign, "center", `Dashboard hero content should be centered at ${width}px`);
-    assert.equal(titleStyle.columns, 1, `Dashboard hero should use one centered column at ${width}px`);
+    assert.equal(titleStyle.display, "flex", `Dashboard hero should use the centered flex layout at ${width}px`);
+    assert.equal(titleStyle.direction, "column", `Dashboard hero should stack title and actions at ${width}px`);
     assert.ok(titleStyle.fontSize >= (width < 400 ? 27 : width < 900 ? 39 : 60),
       `Dashboard title should scale proportionately at ${width}px; got ${titleStyle.fontSize}px`);
   }
@@ -70,6 +76,22 @@ try {
   await liveAdmin.waitForTimeout(120);
   for (const width of [1440, 768, 390, 320]) {
     await liveAdmin.setViewportSize({ width, height: width < 700 ? 844 : 960 });
+    const layout = await liveAdmin.locator(".dashboard-heading").evaluate(hero => {
+      const heroRect = hero.getBoundingClientRect();
+      const center = heroRect.left + heroRect.width / 2;
+      const titleRect = hero.querySelector("h1").getBoundingClientRect();
+      const copyRect = hero.querySelector(":scope > div:first-child").getBoundingClientRect();
+      const action = hero.querySelector(".admin-heading-actions");
+      const actionRect = action?.getBoundingClientRect();
+      return {
+        titleCenterDelta: Math.abs(titleRect.left + titleRect.width / 2 - center),
+        copyCenterDelta: Math.abs(copyRect.left + copyRect.width / 2 - center),
+        actionCenterDelta: actionRect ? Math.abs(actionRect.left + actionRect.width / 2 - center) : 0
+      };
+    });
+    assert.ok(layout.titleCenterDelta <= 2, `Dashboard title must be visually centered at ${width}px: ${JSON.stringify(layout)}`);
+    assert.ok(layout.copyCenterDelta <= 2, `Dashboard copy must be visually centered at ${width}px: ${JSON.stringify(layout)}`);
+    assert.ok(layout.actionCenterDelta <= 2, `Dashboard actions must be visually centered at ${width}px: ${JSON.stringify(layout)}`);
     const overflow = await liveAdmin.evaluate(() =>
       document.documentElement.scrollWidth > document.documentElement.clientWidth
     );
