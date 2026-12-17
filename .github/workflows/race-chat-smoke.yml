@@ -69,7 +69,7 @@ jobs:
           exit 1
       - name: Verify chat API contract, permissions and responsive feature wiring
         run: node tests/race-chat-community-smoke.mjs
-      - name: Verify participant login to Messenger handoff and notification readiness state
+      - name: Verify participant login, Messenger handoff, UUID-safe history and no-push policy
         run: node tests/race-chat-entrypoint-smoke.mjs
       - name: Verify private reactions, theme toggle and Messenger layout on desktop and mobile
         run: BASE_URL=http://127.0.0.1:4173/ node tests/race-chat-reactions-smoke.mjs
