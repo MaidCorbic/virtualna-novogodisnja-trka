@@ -1,3 +1,8 @@
+project_id = "virtualna-novogodisnja-trka"
+
+[db]
+major_version = 17
+
 [functions.submit-activity]
 verify_jwt = false
 
