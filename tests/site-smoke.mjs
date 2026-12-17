@@ -672,7 +672,7 @@ async function inspect(label, contextOptions) {
     mobileHeaderSocialBackground: (() => { if(window.innerWidth>760)return true; const links=[...document.querySelectorAll(".site-header .mobile-header-social a")]; return links.length===2&&links.every(a=>{const style=getComputedStyle(a),r=a.getBoundingClientRect();return style.backgroundColor!=="rgba(0, 0, 0, 0)"&&r.width>=31&&r.height>=31&&!!a.querySelector("svg");}); })(),
     worldMapPresent: !!document.querySelector("#participant-world-map"),
     eventCalendarPresent: !!document.querySelector("#event-calendar-grid"),
-    finalReportHidden: document.querySelector("#final-event-report")?.hidden === true,
+    aggregateStatsHidden: (() => { const nodes=[document.querySelector("#rezultati .event-results-grid"),document.querySelector("#rezultati .club-statistics"),document.querySelector("#rezultati .event-results-note")]; return nodes.every(node=>!!node&&node.hidden&&getComputedStyle(node).display==="none"); })(),
     eventStatus: document.querySelector("#event-status")?.dataset.status || "",
     eventCountdownPresent: !!document.querySelector("#event-countdown strong")?.textContent.trim(),
     challengeDesktopLayout: (() => { const card = document.querySelector(".challenge-info-card"); return !card || window.innerWidth < 1100 || getComputedStyle(card).display === "grid"; })(),
@@ -1011,7 +1011,7 @@ async function inspect(label, contextOptions) {
   assert.ok(metrics.communityLayoutCssLinked, `${label}: new community layout stylesheet is loaded`);
   assert.ok(metrics.worldMapPresent, `${label}: aggregated participant world map is present`);
   assert.ok(metrics.eventCalendarPresent, `${label}: event calendar is present`);
-  assert.ok(metrics.finalReportHidden, `${label}: final report remains hidden before the event period ends`);
+  assert.equal(metrics.aggregateStatsHidden, true, `${label}: final aggregate results and club statistics remain hidden until the event is complete`);
   assert.equal(metrics.challengeDistance.hasDescription, false, `${label}: minimum-distance explanatory text is removed`);
   assert.equal(metrics.challengeDistance.labelText, "MINIMALNA DISTANCA", `${label}: minimum-distance heading is visible`);
   assert.equal(metrics.challengeDistance.accessibleLabel, "Minimalna distanca: 4 kilometra", `${label}: minimum distance remains accessible to screen readers`);
