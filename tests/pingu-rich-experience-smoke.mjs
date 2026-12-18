@@ -21,6 +21,9 @@ for (const feature of ["showCalendar","showInsights","showWinterWorld","showDiar
 assert.ok(css.includes(".pingu-diary-log") && css.includes(".pingu-voice-visual") && css.includes("@media(prefers-reduced-motion:reduce)"), "Pingu 2.1 styling and accessibility must be present");
 for (const feature of ["pingu-goal","pingu-missions","pingu-week-chart","Izvezi CSV","Uredi","Obriši","saveProgress","pingu-speaking","pingu-listening","pingu-calendar-grid","pingu-insight-grid","pingu-winter-world","Download backup","Restore backup","pingu-diary-backup"]) assert.ok(widget.includes(feature), `Missing Pingu 3.0 feature: ${feature}`);
 assert.ok(css.includes(".pingu-goal") && css.includes(".pingu-missions") && css.includes(".pingu-speaking") && css.includes("data-daypart") && css.includes(".pingu-calendar-grid") && css.includes(".pingu-winter-world"), "Pingu 3.0 styles must cover goals, missions, voice and seasonal scene");
-assert.ok(html.includes("pingu-widget.js?v=20261218-15") && html.includes("pingu-widget.css?v=20261218-15"), "The page must load current assets");
+assert.ok(widget.includes("180000") && widget.includes("startAmbient") && widget.includes("stopAmbient"), "Pingu ambient prompts and scene rotation must use a three-minute lifecycle");
+assert.ok(widget.includes('ambientScenes = ["aurora", "sunrise", "twilight", "frost"]'), "Pingu must rotate through distinct winter backdrops");
+assert.ok(css.includes('.pingu-stage[data-scenery="aurora"]') && css.includes('.pingu-stage[data-scenery="frost"]') && css.includes("@media(max-width:480px)"), "Pingu stage must have refined responsive seasonal backdrops");
+assert.ok(html.includes("pingu-widget.js?v=20261218-16") && html.includes("pingu-widget.css?v=20261218-16"), "The page must load current assets");
 
 console.log("Pingu rich experience contract checks passed.");
