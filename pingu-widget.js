@@ -1,6 +1,5 @@
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
 
-const THREE_URL = "https://esm.sh/three@0.170.0";
 
 const words = {
   bs: {
@@ -35,13 +34,13 @@ const words = {
   }
 };
 
-createWidget(async host => createScene(await import(THREE_URL), host));
+createWidget(host => create2DPingu(host));
 
 function createWidget(sceneFactory) {
   if (document.getElementById("pingu-mascot")) return;
   if (!document.querySelector('link[href*="pingu-widget.css"]')) {
     const style = document.createElement("link");
-    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-10"; document.head.appendChild(style);
+    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-11"; document.head.appendChild(style);
   }
   const root = document.createElement("aside");
   root.id = "pingu-mascot"; root.className = "pingu-widget";
@@ -414,197 +413,70 @@ function createWidget(sceneFactory) {
   refreshLang();
 }
 
-function createScene(T, host) {
-  const scene = new T.Scene();
-  const camera = new T.PerspectiveCamera(31, 1, .1, 80);
-  camera.position.set(0, 2.05, 7.8);
-  camera.lookAt(0, 1.62, 0);
 
-  const renderer = new T.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-  renderer.outputColorSpace = T.SRGBColorSpace;
-  renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = T.PCFSoftShadowMap;
-  host.prepend(renderer.domElement);
-
-  scene.add(new T.HemisphereLight(0xeaf7ff, 0x52677c, 2.15));
-  const key = new T.DirectionalLight(0xfff4df, 3.1);
-  key.position.set(-3.5, 6, 5); key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
-  key.shadow.camera.left = -4; key.shadow.camera.right = 4;
-  key.shadow.camera.top = 5; key.shadow.camera.bottom = -2;
-  key.shadow.bias = -0.00025; scene.add(key);
-  const rim = new T.DirectionalLight(0x67d9ff, 2.2); rim.position.set(4, 3, -4); scene.add(rim);
-  const faceLight = new T.PointLight(0xffd7a0, 24, 9, 2); faceLight.position.set(0, 2.7, 3.5); scene.add(faceLight);
-
-  const mat = (color, roughness=.72, metalness=0) => new T.MeshStandardMaterial({ color, roughness, metalness });
-  const feather = mat(0x172b42,.46), featherLight = mat(0x29445d,.52);
-  const bellyMat = mat(0xfffbf2,.88), faceMat = mat(0xfffdf8,.9);
-  const orange = mat(0xff9b27,.42), orangeLight = mat(0xffbd4a,.38);
-  const iris = mat(0x1688c6,.28), pupilMat = mat(0x071522,.18);
-  const scarfMat = mat(0xd7193f,.38), scarfShade = mat(0x9f102e,.48);
-  const gold = mat(0xffd36b,.24,.72), snowMat = mat(0xf4fbff,.92);
-  const whiteFur = mat(0xffffff,.85);
-  const sphereGeo = new T.SphereGeometry(1,40,32);
-  const addSphere = (parent, material, position, scale, zone) => {
-    const mesh = new T.Mesh(sphereGeo,material);
-    mesh.position.set(...position); mesh.scale.set(...scale);
-    mesh.castShadow = true; mesh.receiveShadow = true;
-    if(zone) mesh.userData.zone=zone;
-    parent.add(mesh); return mesh;
-  };
-  const addMesh = (parent, geometry, material, position, rotation) => {
-    const mesh = new T.Mesh(geometry,material);
-    mesh.position.set(...position); if(rotation) mesh.rotation.set(...rotation);
-    mesh.castShadow=true; mesh.receiveShadow=true; parent.add(mesh); return mesh;
-  };
-
-  // A soft, layered snow stage gives the character depth without a heavy scene.
-  const ground = addMesh(scene,new T.CircleGeometry(2.35,64),snowMat,[0,.015,0],[-Math.PI/2,0,0]);
-  ground.receiveShadow=true;
-  const shadow = new T.Mesh(new T.CircleGeometry(.88,48),new T.MeshBasicMaterial({color:0x416b88,transparent:true,opacity:.13,depthWrite:false}));
-  shadow.rotation.x=-Math.PI/2; shadow.position.set(0,.025,0); shadow.scale.set(1.35,.62,1); scene.add(shadow);
-
-  const bird = new T.Group(); scene.add(bird);
-  const torso = addSphere(bird,feather,[0,1.13,0],[.78,1.08,.59]);
-  torso.scale.set(.79,1.09,.61);
-  addSphere(bird,bellyMat,[0,1.13,.435],[.59,.83,.235],"belly");
-  // Soft cheek patches and the head are separate forms for a readable silhouette.
-  const head = new T.Group(); head.position.set(0,2.12,.025); bird.add(head);
-  addSphere(head,feather,[0,.18,0],[.72,.69,.61],"head");
-  addSphere(head,faceMat,[0,.105,.405],[.555,.465,.245],"head");
-  addSphere(head,faceMat,[-.42,-.005,.30],[.18,.19,.12],"head");
-  addSphere(head,faceMat,[.42,-.005,.30],[.18,.19,.12],"head");
-
-  const pupils=[];
-  [-1,1].forEach(side=>{
-    const eye = new T.Group(); eye.position.set(side*.235,.225,.595); head.add(eye);
-    addSphere(eye,whiteFur,[0,0,0],[.145,.178,.075],"head");
-    addSphere(eye,iris,[.012,-.006,.061],[.086,.112,.035],"head");
-    const pupil=addSphere(eye,pupilMat,[.018,-.012,.089],[.046,.068,.022],"head");
-    addSphere(eye,whiteFur,[-.012,.034,.108],[.022,.027,.012]);
-    pupils.push({mesh:pupil,eye,side});
-  });
-  const beakGroup = new T.Group(); beakGroup.position.set(0,-.055,.68); head.add(beakGroup);
-  addSphere(beakGroup,orange,[0,0,0],[.155,.105,.19],"beak");
-  const beakTip=addMesh(beakGroup,new T.ConeGeometry(.115,.19,7),orangeLight,[0,-.075,.085],[Math.PI,0,0]);
-  beakTip.scale.set(1,.78,.8);
-
-  // Flippers have a shoulder joint, a rounded leading edge and feather tips.
-  const wings=[];
-  [-1,1].forEach(side=>{
-    const pivot=new T.Group(); pivot.position.set(side*.68,1.48,.015); bird.add(pivot);
-    const wing=addSphere(pivot,feather,[side*.13,-.12,0],[.235,.57,.235],"wing");
-    wing.rotation.z=side*-.19;
-    addSphere(pivot,featherLight,[side*.17,-.48,.045],[.145,.19,.18],"wing");
-    wings.push({pivot,side});
-  });
-  // Feet with individual toes.
-  const feet=[];
-  [-1,1].forEach(side=>{
-    const foot=new T.Group(); foot.position.set(side*.34,.19,.2); bird.add(foot);
-    addSphere(foot,orange,[0,0,0],[.23,.105,.28]);
-    for(let toe=-1;toe<=1;toe++) addSphere(foot,orangeLight,[toe*.105,-.025,.19],[.075,.06,.19]);
-    feet.push({foot,side});
-  });
-
-  // A sculpted scarf: neck ring, folded knot and two fluttering tails.
-  const scarf=new T.Group(); scarf.position.set(0,1.91,.02); bird.add(scarf);
-  const collar=addMesh(scarf,new T.TorusGeometry(.49,.105,18,64),scarfMat,[0,0,0],[Math.PI/2,0,0]);
-  collar.scale.set(1,.88,1);
-  addSphere(scarf,scarfShade,[.42,-.04,.12],[.13,.16,.105]);
-  const tailPivot=new T.Group(); tailPivot.position.set(.42,-.12,.14); scarf.add(tailPivot);
-  const tail=addMesh(tailPivot,new T.BoxGeometry(.17,.62,.075),scarfMat,[0,-.29,0],[0,0,-.13]);
-  tail.geometry.translate(0,-.12,0);
-  addMesh(tailPivot,new T.ConeGeometry(.12,.19,4),scarfShade,[.02,-.65,0],[0,0,Math.PI]);
-
-  // Festive beanie with a soft brim, rib detail and pom-pom.
-  const hat=new T.Group(); hat.position.set(0,2.78,.005); hat.rotation.z=-.12; bird.add(hat);
-  addMesh(hat,new T.CylinderGeometry(.39,.34,.13,40),whiteFur,[0,0,0]);
-  const cap=addMesh(hat,new T.ConeGeometry(.34,.77,40),scarfMat,[.045,.42,0],[0,0,-.12]);
-  addSphere(hat,whiteFur,[.015,.83,0],[.12,.12,.12]);
-  for(let y=.08;y<.58;y+=.12){
-    const ring=addMesh(hat,new T.TorusGeometry(.34*(1-y/.95),.012,8,40),scarfShade,[.02,y,0]);
-  }
-
-  // A small medal catches the key light and reacts when tapped.
-  const medalGroup=new T.Group(); medalGroup.position.set(0,1.39,.64); bird.add(medalGroup);
-  addMesh(medalGroup,new T.CylinderGeometry(.19,.19,.055,48),gold,[0,0,0],[Math.PI/2,0,0]);
-  addMesh(medalGroup,new T.ConeGeometry(.065,.12,5),scarfMat,[0,.005,.04],[Math.PI/2,0,0]);
-  medalGroup.userData.zone="medal";
-
-  // A handful of slow snow motes adds depth; count stays deliberately low for phones.
-  const snowCount=34, snowPositions=new Float32Array(snowCount*3);
-  for(let i=0;i<snowCount;i++){snowPositions[i*3]=(Math.random()-.5)*4.7;snowPositions[i*3+1]=Math.random()*4.2;snowPositions[i*3+2]=(Math.random()-.5)*2.2-1;}
-  const snowGeo=new T.BufferGeometry(); snowGeo.setAttribute("position",new T.BufferAttribute(snowPositions,3));
-  const snow=new T.Points(snowGeo,new T.PointsMaterial({color:0xffffff,size:.035,transparent:true,opacity:.78,depthWrite:false}));
-  scene.add(snow);
-
-  const ray=new T.Raycaster(), pointer=new T.Vector2();
-  let mood="idle", until=0, paused=true, raf=0, lastTime=0;
-  const clock=new T.Clock();
-  const reducedMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches||false;
-  function resize(){
-    const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);
-    camera.aspect=w/h; camera.position.z=w<390?8.35:7.8; camera.updateProjectionMatrix();
-    renderer.setSize(w,h,false);
-  }
-  const ro=new ResizeObserver(resize); ro.observe(host); resize();
-  renderer.domElement.setAttribute("aria-label","Interaktivni 3D Pingu pingvin");
-  renderer.domElement.setAttribute("role","img");
-  renderer.domElement.addEventListener("pointerdown",e=>{
-    const rect=renderer.domElement.getBoundingClientRect();
-    pointer.x=(e.clientX-rect.left)/rect.width*2-1;
-    pointer.y=-((e.clientY-rect.top)/rect.height*2-1);
-    ray.setFromCamera(pointer,camera);
-    const hit=ray.intersectObjects(bird.children,true).find(x=>x.object.userData.zone);
-    if(hit) host.dispatchEvent(new CustomEvent("pingu-touch",{detail:{zone:hit.object.userData.zone}}));
+function create2DPingu(host) {
+  host.classList.add("pingu-stage-2d");
+  host.innerHTML = `
+    <div class="pingu-2d-scene" aria-label="Pingu, ilustrirani pingvin">
+      <div class="pingu-snow pingu-snow-a"></div><div class="pingu-snow pingu-snow-b"></div><div class="pingu-ground-shadow"></div>
+      <svg class="pingu-illustration" viewBox="0 0 300 300" role="img" aria-label="Pingu, nasmijani pingvin u zimskom šalu i kapi">
+        <defs>
+          <linearGradient id="pingu-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#344e68"/><stop offset=".48" stop-color="#172b42"/><stop offset="1" stop-color="#0a192b"/></linearGradient>
+          <linearGradient id="pingu-belly" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e6eef2"/></linearGradient>
+          <linearGradient id="pingu-scarf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5265"/><stop offset="1" stop-color="#b50f36"/></linearGradient>
+          <linearGradient id="pingu-beak" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd16c"/><stop offset="1" stop-color="#e77b1c"/></linearGradient>
+          <filter id="pingu-shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#17344d" flood-opacity=".22"/></filter>
+        </defs>
+        <g class="pingu-bird" filter="url(#pingu-shadow)">
+          <g class="pingu-left-wing" data-zone="wing"><path d="M78 147C48 150 34 184 46 219c8 22 29 24 45 7l20-47z" fill="url(#pingu-body)"/><path d="M55 197q15 18 32 5" fill="none" stroke="#6f8798" stroke-width="3" stroke-linecap="round" opacity=".5"/></g>
+          <g class="pingu-right-wing" data-zone="wing"><path d="M222 147c30 3 44 37 32 72-8 22-29 24-45 7l-20-47z" fill="url(#pingu-body)"/><path d="M245 197q-15 18-32 5" fill="none" stroke="#6f8798" stroke-width="3" stroke-linecap="round" opacity=".5"/></g>
+          <path d="M150 58c-60 0-92 54-91 132 1 64 35 91 91 91s90-27 91-91c1-78-31-132-91-132z" fill="url(#pingu-body)"/>
+          <path d="M150 125c-43 0-67 35-66 82 1 45 23 65 66 65s65-20 66-65c1-47-23-82-66-82z" fill="url(#pingu-belly)"/>
+          <g class="pingu-head" data-zone="head">
+            <path d="M82 95c0-48 28-75 68-75s68 27 68 75c0 39-28 66-68 66S82 134 82 95z" fill="url(#pingu-body)"/>
+            <path d="M91 108c5-28 26-44 59-44s54 16 59 44c-8 26-28 40-59 40s-51-14-59-40z" fill="url(#pingu-belly)"/>
+            <ellipse cx="124" cy="104" rx="9" ry="12" fill="#fff"/><ellipse cx="176" cy="104" rx="9" ry="12" fill="#fff"/>
+            <g class="pingu-eyes"><ellipse cx="126" cy="105" rx="4.8" ry="7" fill="#101e2c"/><ellipse cx="178" cy="105" rx="4.8" ry="7" fill="#101e2c"/><circle cx="128" cy="102" r="2" fill="#fff"/><circle cx="180" cy="102" r="2" fill="#fff"/></g>
+            <path d="M137 122q13-12 26 0l-13 15z" fill="url(#pingu-beak)"/>
+            <path d="M130 143q20 15 40 0" fill="none" stroke="#bf6570" stroke-width="2.5" stroke-linecap="round" opacity=".75"/>
+            <ellipse cx="104" cy="128" rx="10" ry="5" fill="#f5a3a4" opacity=".4"/><ellipse cx="196" cy="128" rx="10" ry="5" fill="#f5a3a4" opacity=".4"/>
+          </g>
+          <g class="pingu-scarf"><path d="M96 158q54 28 108 0l-5 19q-50 25-98 0z" fill="url(#pingu-scarf)"/><path d="M180 171l22 10-5 55-24-12z" fill="#c91c42"/><path d="M181 181l15 7" stroke="#ff9ba4" stroke-width="3" opacity=".55"/></g>
+          <g class="pingu-hat" data-zone="head"><path d="M99 53q4-38 51-38t51 38z" fill="url(#pingu-scarf)"/><path d="M94 51q56 15 112 0v13q-56 18-112 0z" fill="#fff"/><circle cx="151" cy="14" r="11" fill="#fff"/><path d="M112 38q39 9 78 0" fill="none" stroke="#ff9ca5" stroke-width="3" opacity=".7"/></g>
+          <g class="pingu-medal" data-zone="medal"><path d="M134 180l-10 35 17-6 10 13 7-36" fill="#d7193f"/><circle cx="150" cy="185" r="14" fill="#f4c75e" stroke="#fff0b7" stroke-width="3"/><path d="M150 176l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#fff5cf"/></g>
+          <g class="pingu-feet"><path d="M104 269q-9 11 3 17h32q12-7 0-17z" fill="url(#pingu-beak)"/><path d="M162 269q-9 11 3 17h32q12-7 0-17z" fill="url(#pingu-beak)"/></g>
+        </g>
+      </svg>
+      <small class="pingu-2d-hint" data-hint>Dodirni Pingua i pogledaj kako reaguje!</small>
+    </div>`;
+  let mood="idle", until=0, paused=true, raf=0;
+  const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches||false;
+  const bird=host.querySelector(".pingu-bird");
+  const setMood=value=>{mood=value;until=performance.now()+2800;host.dataset.mood=value;};
+  host.querySelector(".pingu-illustration").addEventListener("click",event=>{
+    const zone=event.target.closest("[data-zone]")?.dataset.zone;
+    if(zone) host.dispatchEvent(new CustomEvent("pingu-touch",{detail:{zone}}));
     else setMood("happy");
   });
-  function setMood(value){mood=value;until=performance.now()+2200;}
-  function draw(){
+  function frame(){
     if(paused)return;
-    raf=requestAnimationFrame(draw);
-    const elapsed=clock.getElapsedTime(), dt=Math.min(.04,Math.max(0,elapsed-lastTime)); lastTime=elapsed;
-    if(mood!=="idle"&&performance.now()>until)mood="idle";
-    const wave=mood==="wave"||mood==="happy"||mood==="celebrate";
-    const dancing=mood==="dance", running=mood==="run", celebrating=mood==="celebrate";
-    const energy=mood==="happy"||mood==="talk"||mood==="wave"||dancing||running||celebrating;
-    bird.position.y=Math.sin(elapsed*(running?10:dancing?5.5:2.15))*(running?.075:.035)+(energy?Math.abs(Math.sin(elapsed*(running?10:5.5)))*.045:0);
-    bird.rotation.y=Math.sin(elapsed*(dancing?4:running?2.4:.48))*(dancing?.28:.105)+(mood==="think"?.12:0);
-    bird.rotation.z=Math.sin(elapsed*1.1)*.018;
-    head.rotation.z=(mood==="think"?Math.sin(elapsed*3.3)*.1:Math.sin(elapsed*1.35)*.018);
-    head.rotation.x=Math.sin(elapsed*.8)*.025+(mood==="talk"?Math.sin(elapsed*10)*.035:0);
-    wings.forEach(({pivot,side})=>{
-      const base=wave?(side===1?-.75:.2):dancing?side*.55:running?side*.28:Math.sin(elapsed*1.8+side)*.055;
-      pivot.rotation.z=base+(wave||dancing?Math.sin(elapsed*(dancing?7:8.5))*(dancing?.35:.24):running?Math.sin(elapsed*10+side)*.28:Math.sin(elapsed*1.7+side)*.025);
-      pivot.rotation.x=wave?-.22+Math.sin(elapsed*8.5)*.12:dancing?Math.sin(elapsed*7+side)*.24:running?Math.sin(elapsed*10+side)*.2:Math.sin(elapsed*1.5+side)*.025;
-    });
-    feet.forEach(({foot,side})=>{foot.rotation.x=energy?Math.sin(elapsed*5+side)*.13:Math.sin(elapsed*1.5+side)*.018;});
-    tailPivot.rotation.x=Math.sin(elapsed*4)*.08;
-    tailPivot.rotation.z=-.13+Math.sin(elapsed*3)*.06;
-    beakGroup.scale.y=mood==="talk"?.92+Math.max(0,Math.sin(elapsed*13))*.23:1;
-    const blinkPhase=elapsed%5.1;
-    const blink=blinkPhase>4.82&&blinkPhase<4.98?Math.max(.12,Math.abs(blinkPhase-4.9)*12):1;
-    pupils.forEach(({mesh,eye,side})=>{mesh.scale.y=.068*blink;eye.position.x=side*.235+Math.sin(elapsed*.65)*.012;});
-    const pos=snow.geometry.attributes.position;
-    for(let i=0;i<snowCount;i++){
-      let y=pos.array[i*3+1]-dt*(.22+(i%4)*.055);
-      if(y<0)y=4.2;
-      pos.array[i*3+1]=y;
+    raf=requestAnimationFrame(frame);
+    if(mood!=="idle"&&performance.now()>until){mood="idle";host.dataset.mood="idle";}
+    const t=performance.now()/1000;
+    bird.style.setProperty("--pingu-bob",mood==="run"?"-10px":mood==="dance"?String(Math.sin(t*5)*8)+"px":mood==="celebrate"?"-13px":"0px");
+    bird.style.setProperty("--pingu-tilt",mood==="dance"?String(Math.sin(t*4)*7)+"deg":mood==="run"?String(Math.sin(t*11)*4)+"deg":String(Math.sin(t)*1.2)+"deg");
+    if(!reduced){
+      host.querySelector(".pingu-left-wing").style.transform=mood==="wave"||mood==="happy"||mood==="celebrate"?"rotate(-35deg) translateY(-5px)":mood==="dance"?"rotate("+String(Math.sin(t*6)*24-12)+"deg)":"rotate(0deg)";
+      host.querySelector(".pingu-right-wing").style.transform=mood==="wave"||mood==="happy"||mood==="celebrate"?"rotate(35deg) translateY(-5px)":mood==="dance"?"rotate("+String(Math.sin(t*6+1)*24+12)+"deg)":"rotate(0deg)";
+      host.querySelector(".pingu-eyes").style.transform=Math.sin(t*1.4)>0.985?"scaleY(.12)":"scaleY(1)";
     }
-    pos.needsUpdate=true;
-    shadow.material.opacity=.12-Math.min(.045,bird.position.y*.35);
-    if(!reducedMotion) renderer.render(scene,camera);
-    else if(elapsed<.08) renderer.render(scene,camera);
   }
+  const ro=new ResizeObserver(()=>host.style.setProperty("--pingu-stage-width",host.clientWidth+"px"));ro.observe(host);
   return {
     mood:setMood,
-    setStyle(style){const palette={classic:[0x172b42,0xd7193f],winter:[0x173e59,0x168fc4],holiday:[0x172b42,0x14805e],night:[0x101a35,0x7554c8]};const p=palette[style]||palette.classic;feather.color.setHex(p[0]);featherLight.color.setHex(p[0]);scarfMat.color.setHex(p[1]);scarfShade.color.setHex(p[1]);},
-    resume(){if(paused){paused=false;clock.start();lastTime=0;draw();}},
+    setStyle(style){const palette={classic:["#172b42","#d7193f"],winter:["#173e59","#168fc4"],holiday:["#172b42","#14805e"],night:["#101a35","#7554c8"]};const p=palette[style]||palette.classic;host.style.setProperty("--pingu-feather",p[0]);host.style.setProperty("--pingu-scarf",p[1]);host.dataset.costume=style||"classic";},
+    resume(){if(paused){paused=false;frame();}},
     pause(){paused=true;cancelAnimationFrame(raf);},
-    dispose(){paused=true;cancelAnimationFrame(raf);ro.disconnect();renderer.dispose();snow.geometry.dispose();snow.material.dispose();}
+    dispose(){paused=true;cancelAnimationFrame(raf);ro.disconnect();}
   };
 }
