@@ -40,11 +40,11 @@ function createWidget(sceneFactory) {
   if (document.getElementById("pingu-mascot")) return;
   if (!document.querySelector('link[href*="pingu-widget.css"]')) {
     const style = document.createElement("link");
-    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-11"; document.head.appendChild(style);
+    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-12"; document.head.appendChild(style);
   }
   const root = document.createElement("aside");
   root.id = "pingu-mascot"; root.className = "pingu-widget";
-  root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false">🐧<i></i></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header><div class="pingu-avatar">🐧</div><div><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button data-clear type="button" aria-label="Obriši razgovor" title="Obriši razgovor">↺</button><button data-close type="button" aria-label="Zatvori">×</button></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><nav class="pingu-toolbar"><button type="button" data-tool="guide">Vodič</button><button type="button" data-tool="coach">Trener</button><button type="button" data-tool="badges">Značke</button><button type="button" data-tool="style">Izgled</button><button type="button" data-tool="dance">Zapleši</button><button type="button" data-voice-toggle>🔊</button></nav><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-cards" data-cards aria-live="polite"></div><div class="pingu-prompts" data-prompts aria-label="Prijedlozi pitanja"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><button data-mic type="button" aria-label="Govorni unos">🎙</button><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
+  root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false">🐧<i></i></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header class="pingu-header"><div class="pingu-brand"><div class="pingu-avatar">🐧</div><div class="pingu-brand-copy"><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div></div><div class="pingu-header-actions"><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button class="pingu-header-icon" data-clear type="button" aria-label="Obriši razgovor" title="Obriši razgovor">↺</button><button class="pingu-header-icon pingu-close" data-close type="button" aria-label="Zatvori" title="Zatvori razgovor">×</button></div></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><nav class="pingu-toolbar"><button type="button" data-tool="guide">Vodič</button><button type="button" data-tool="coach">Trener</button><button type="button" data-tool="badges">Značke</button><button type="button" data-tool="style">Izgled</button><button type="button" data-tool="dance">Zapleši</button><button type="button" data-voice-toggle>🔊</button></nav><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-cards" data-cards aria-live="polite"></div><div class="pingu-prompts" data-prompts aria-label="Prijedlozi pitanja"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><button data-mic type="button" aria-label="Govorni unos">🎙</button><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
   document.body.appendChild(root);
   const $ = s => root.querySelector(s);
   // Storage can be blocked in privacy-restricted mobile browsers; it must never prevent the launcher from wiring its click handlers.
@@ -310,7 +310,15 @@ function createWidget(sceneFactory) {
       wing: ["Veliki pingvinski pozdrav za tebe!", "A big penguin wave for you!"],
       medal: ["Moja trkačka medalja! Ponosno je nosim.", "My race medal! I wear it with pride."]
     };
-    const t = reactions[zone] || reactions.belly; msg(t[lang === "en" ? 1 : 0], "pingu"); scene?.mood(zone === "wing" ? "wave" : "happy"); say(t[lang === "en" ? 1 : 0]);
+    const t = reactions[zone] || reactions.belly;
+    const line=t[lang === "en" ? 1 : 0];
+    msg(line, "pingu");
+    scene?.mood(zone === "wing" ? "wave" : "happy");
+    const stage=$("[data-stage]");
+    stage.classList.remove("pingu-touch-flash");
+    void stage.offsetWidth;
+    stage.classList.add("pingu-touch-flash");
+    window.setTimeout(()=>stage.classList.remove("pingu-touch-flash"),720);
   };
   const reply = async text => {
     const endpoint = window.PINGU_CONFIG?.chatEndpoint || `${SUPABASE_URL}/functions/v1/pingu-chat`;
@@ -367,7 +375,7 @@ function createWidget(sceneFactory) {
       try {
         scene = await sceneFactory($("[data-stage]"), mood => scene?.mood(mood));
       } catch (error) {
-        console.warn("Pingu 3D could not load; showing accessible fallback.", error);
+        console.warn("Pingu 2D scene could not load; showing accessible fallback.", error);
         const stage = $("[data-stage]");
         stage.classList.add("pingu-fallback");
         scene = { mood() {}, pause() {}, resume() {} };
@@ -436,7 +444,7 @@ function create2DPingu(host) {
             <path d="M82 95c0-48 28-75 68-75s68 27 68 75c0 39-28 66-68 66S82 134 82 95z" fill="url(#pingu-body)"/>
             <path d="M91 108c5-28 26-44 59-44s54 16 59 44c-8 26-28 40-59 40s-51-14-59-40z" fill="url(#pingu-belly)"/>
             <ellipse cx="124" cy="104" rx="9" ry="12" fill="#fff"/><ellipse cx="176" cy="104" rx="9" ry="12" fill="#fff"/>
-            <g class="pingu-eyes"><ellipse cx="126" cy="105" rx="4.8" ry="7" fill="#101e2c"/><ellipse cx="178" cy="105" rx="4.8" ry="7" fill="#101e2c"/><circle cx="128" cy="102" r="2" fill="#fff"/><circle cx="180" cy="102" r="2" fill="#fff"/></g>
+            <g class="pingu-eyes"><ellipse cx="126" cy="105" rx="4.8" ry="7" fill="#101e2c"/><ellipse cx="178" cy="105" rx="4.8" ry="7" fill="#101e2c"/><circle cx="128" cy="102" r="2" fill="#fff"/><circle cx="180" cy="102" r="2" fill="#fff"/></g><g class="pingu-blink-lines" fill="none" stroke="#30485b" stroke-width="2.6" stroke-linecap="round"><path d="M112 91l-5-5m8 2-2-7m8 6 1-7M166 91l5-5m-8 2 2-7m-8 6-1-7"/></g>
             <path d="M137 122q13-12 26 0l-13 15z" fill="url(#pingu-beak)"/>
             <path d="M130 143q20 15 40 0" fill="none" stroke="#bf6570" stroke-width="2.5" stroke-linecap="round" opacity=".75"/>
             <ellipse cx="104" cy="128" rx="10" ry="5" fill="#f5a3a4" opacity=".4"/><ellipse cx="196" cy="128" rx="10" ry="5" fill="#f5a3a4" opacity=".4"/>
@@ -468,7 +476,7 @@ function create2DPingu(host) {
     if(!reduced){
       host.querySelector(".pingu-left-wing").style.transform=mood==="wave"||mood==="happy"||mood==="celebrate"?"rotate(-35deg) translateY(-5px)":mood==="dance"?"rotate("+String(Math.sin(t*6)*24-12)+"deg)":"rotate(0deg)";
       host.querySelector(".pingu-right-wing").style.transform=mood==="wave"||mood==="happy"||mood==="celebrate"?"rotate(35deg) translateY(-5px)":mood==="dance"?"rotate("+String(Math.sin(t*6+1)*24+12)+"deg)":"rotate(0deg)";
-      host.querySelector(".pingu-eyes").style.transform=Math.sin(t*1.4)>0.985?"scaleY(.12)":"scaleY(1)";
+      const blink=Math.sin(t*1.4)>0.985;host.querySelector(".pingu-eyes").style.transform=blink?"scaleY(.08)":"scaleY(1)";host.classList.toggle("pingu-blinking",blink);
     }
   }
   const ro=new ResizeObserver(()=>host.style.setProperty("--pingu-stage-width",host.clientWidth+"px"));ro.observe(host);
