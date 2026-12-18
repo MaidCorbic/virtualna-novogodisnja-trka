@@ -378,17 +378,42 @@ function formatDate(value, withTime = false) {
 let notificationRows=[],emailOutboxRows=[],adminSecurityRows=[],inactivityTimer=null;
 const ADMIN_IDLE_LIMIT_MS=12*60*60*1000;
 async function recordSecurityEvent(eventType,details={}){if(!currentUser)return;try{await raceSupabase.from("admin_security_events").insert({actor_id:currentUser.id,actor_email:currentUser.email||null,event_type:eventType,details});}catch{}}
+async function markAdminNotificationRead(id){
+ const {error}=await raceSupabase.from("admin_notifications").update({read_at:new Date().toISOString()}).eq("id",id).is("read_at",null);
+ if(error){setMessage(dashboardMessage,"Obavijest nije označena kao pročitana: "+error.message,"error");return false;}
+ return true;
+}
+async function markAllAdminNotificationsRead(){
+ const button=$("#notifications-mark-all-read");
+ if(button){button.disabled=true;button.textContent="Ažuriranje…";}
+ const {error}=await raceSupabase.from("admin_notifications").update({read_at:new Date().toISOString()}).is("read_at",null);
+ if(error){setMessage(dashboardMessage,"Nije moguće označiti sve obavijesti: "+error.message,"error");}
+ else{setMessage(dashboardMessage,"Sve obavijesti su označene kao pročitane.","success");await loadAdminNotifications();}
+ if(button){button.disabled=false;button.textContent="Pročitaj sve";}
+}
 async function loadAdminNotifications(){
  const host=$("#admin-notification-list");if(!host)return;
  const {data,error}=await raceSupabase.from("admin_notifications").select("id,event_type,title,message,entity_type,entity_id,read_at,created_at").order("created_at",{ascending:false}).limit(60);
  if(error){host.replaceChildren(element("p","empty-state","Centar obavijesti nije dostupan. Provjeri migraciju."));$("#notification-count").textContent="Nedostupno";return;}
- notificationRows=data||[];const unread=notificationRows.filter(x=>!x.read_at).length;$("#notification-count").textContent=unread+" nepročitanih · "+notificationRows.length+" ukupno";host.replaceChildren();
+ notificationRows=data||[];
+ const unread=notificationRows.filter(x=>!x.read_at).length;
+ $("#notification-count").textContent=unread+" nepročitanih · "+notificationRows.length+" ukupno";
+ const bulk=$("#notifications-mark-all-read");if(bulk)bulk.disabled=unread===0;
+ host.replaceChildren();
  if(!notificationRows.length){host.append(element("p","empty-state","Trenutno nema novih obavijesti."));return;}
- for(const item of notificationRows){const row=element("article","notification-item notification-kind-"+String(item.event_type||"general").toLowerCase().replace(/[^a-z0-9_-]/g,"-")+(item.read_at?" is-read":"")),copy=element("div","notification-copy"),controls=element("div","notification-actions");
- copy.append(element("span","notification-type",String(item.event_type||"OBAVIJEST").replace(/_/g," ")),element("strong","",item.title),element("p","",item.message),element("small","",formatDate(item.created_at,true)));
- if(!item.read_at){const mark=actionButton("Označi pročitano","secondary",async()=>{mark.disabled=true;const {error:e}=await raceSupabase.from("admin_notifications").update({read_at:new Date().toISOString()}).eq("id",item.id);if(e){setMessage(dashboardMessage,"Obavijest nije ažurirana: "+e.message,"error");mark.disabled=false;return;}await loadAdminNotifications();});controls.append(mark);}else controls.append(element("span","notification-read-label","Pročitano"));
- const jump=actionButton("Otvori","",()=>{const target=item.entity_type==="participant"?"#admin-participants":item.entity_type==="activity"?"#admin-activities":"#admin-messages";document.querySelector(target)?.scrollIntoView({behavior:"smooth",block:"start"});});controls.append(jump);row.append(copy,controls);host.append(row);}
+ for(const item of notificationRows){
+  const row=element("article","notification-item notification-kind-"+String(item.event_type||"general").toLowerCase().replace(/[^a-z0-9_-]/g,"-")+(item.read_at?" is-read":""));
+  const copy=element("div","notification-copy"),controls=element("div","notification-actions");
+  copy.append(element("span","notification-type",String(item.event_type||"OBAVIJEST").replace(/_/g," ")),element("strong","",item.title),element("p","",item.message),element("small","",formatDate(item.created_at,true)));
+  if(!item.read_at){
+   const mark=actionButton("Pročitano","secondary",async()=>{mark.disabled=true;if(await markAdminNotificationRead(item.id))await loadAdminNotifications();else mark.disabled=false;});
+   mark.setAttribute("aria-label","Označi obavijest kao pročitanu");controls.append(mark);
+  }else controls.append(element("span","notification-read-label","Pročitano"));
+  const jump=actionButton("Otvori","",()=>{const target=item.entity_type==="participant"?"#admin-participants":item.entity_type==="activity"?"#admin-activities":"#admin-messages";document.querySelector(target)?.scrollIntoView({behavior:"smooth",block:"start"});});
+  controls.append(jump);row.append(copy,controls);host.append(row);
+ }
 }
+
 async function loadEmailOutbox(){
  const section=$("#admin-email-center"),body=$("#email-outbox-body"),summary=$("#email-outbox-summary");if(!body||!summary)return;if(!adminCan("is_super_admin")){if(section)section.hidden=true;return;}if(section)section.hidden=false;
  const {data,error}=await raceSupabase.from("email_outbox").select("id,template_key,recipient_email,recipient_name,status,attempts,last_error,created_at,sent_at").order("created_at",{ascending:false}).limit(60);
