@@ -19,3 +19,6 @@ verify_jwt = false
 
 [functions.admin-submit-activity]
 verify_jwt = false
+
+[functions.pingu-chat]
+verify_jwt = false

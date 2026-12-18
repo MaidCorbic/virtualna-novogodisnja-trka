@@ -1,0 +1,188 @@
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
+
+const THREE_URL = "https://esm.sh/three@0.170.0";
+
+const words = {
+  bs: {
+    hello: "Zdravo! Ja sam Pingu, tvoj prijatelj na trci. Kako ti mogu uljepšati dan?",
+    placeholder: "Napiši poruku Pinguu…",
+    note: "AI razgovor koristi siguran serverski servis kada je aktivan; historija ostaje samo u ovoj sesiji.",
+    micError: "Glasovni unos nije dostupan u ovom pregledniku.",
+    replies: [
+      [/zdravo|ćao|cao|hej/i, "Zdravo, prijatelju! Baš mi je drago što si tu!"],
+      [/kako si/i, "Odlično sam! Malo skakućem po snijegu. A kako si ti?"],
+      [/ko si|ko si ti/i, "Ja sam Pingu, tvoj mali prijatelj na Virtualnoj novogodišnjoj trci Tuzla!"],
+      [/trka|trč|trc|hod|kilometr/i, "Svaki korak se računa! Uživaj u kretanju i idi svojim tempom."],
+      [/tuzla/i, "Tuzla mi je najdraža! Šaljem pozdrav cijeloj našoj trkačkoj zajednici."],
+      [/hvala/i, "Nema na čemu! Šaljem ti jedno veliko pingvinsko krilo!"]
+    ]
+  },
+  en: {
+    hello: "Hi! I'm Pingu, your race friend. How can I make your day better?",
+    placeholder: "Write a message to Pingu…",
+    note: "AI chat uses a secure server service when enabled; conversation history stays in this page session.",
+    micError: "Voice input is not available in this browser.",
+    replies: [
+      [/hello|hi|hey/i, "Hello, friend! I'm so happy you're here!"],
+      [/how are you/i, "I'm great! I've been hopping around in the snow. How are you?"],
+      [/who are you/i, "I'm Pingu, your little friend for the Virtual New Year Race Tuzla!"],
+      [/race|run|walk|kilomet|training/i, "Every step counts! Enjoy moving and go at your own pace."],
+      [/tuzla/i, "Tuzla is my favourite! Sending a big hello to our running community."],
+      [/thank/i, "You're welcome! Here's a big penguin flipper wave!"]
+    ]
+  }
+};
+
+createWidget(async host => createScene(await import(THREE_URL), host));
+
+function createWidget(sceneFactory) {
+  if (document.getElementById("pingu-mascot")) return;
+  if (!document.querySelector('link[href*="pingu-widget.css"]')) {
+    const style = document.createElement("link");
+    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-01"; document.head.appendChild(style);
+  }
+  const root = document.createElement("aside");
+  root.id = "pingu-mascot"; root.className = "pingu-widget";
+  root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false">🐧<i></i></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header><div class="pingu-avatar">🐧</div><div><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button data-close type="button" aria-label="Zatvori">×</button></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><button data-mic type="button" aria-label="Govorni unos">🎙</button><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
+  document.body.appendChild(root);
+  const $ = s => root.querySelector(s);
+  let lang = localStorage.getItem("pingu-language") || ((document.documentElement.lang || "bs").startsWith("en") ? "en" : "bs");
+  let scene = null, opened = false, recognition = null;
+  const conversation = [];
+
+  const msg = (text, who) => {
+    const b = document.createElement("div"); b.className = "pingu-bubble " + who; b.textContent = text;
+    $("[data-messages]").appendChild(b); $("[data-messages]").scrollTop = $("[data-messages]").scrollHeight;
+  };
+  const say = text => {
+    if (!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text); u.lang = lang === "en" ? "en-US" : "bs-BA"; u.rate = .94; u.pitch = 1.1;
+    const voices = speechSynthesis.getVoices();
+    const v = voices.find(x => x.lang.toLowerCase().startsWith(lang)) || (lang === "bs" ? voices.find(x => /hr|sr/i.test(x.lang)) : null);
+    if (v) u.voice = v;
+    scene?.mood("talk"); u.onend = () => scene?.mood("idle"); speechSynthesis.speak(u);
+  };
+  const refreshLang = () => {
+    lang = lang === "en" ? "en" : "bs"; localStorage.setItem("pingu-language", lang);
+    $("[data-lang]").value = lang; $("[data-subtitle]").textContent = lang === "en" ? "Your race friend" : "Tvoj prijatelj na trci";
+    $("[data-input]").placeholder = words[lang].placeholder; $("[data-note]").textContent = words[lang].note;
+    $("[data-hint]").textContent = lang === "en" ? "Tap me and see how I react!" : "Dodirni me i pogledaj kako reagujem!";
+  };
+  const touch = zone => {
+    const reactions = {
+      head: ["Hihi! Golicaš mi perje!", "Hehe! That tickles my feathers!"],
+      belly: ["Hahaha! Baš sam škakljiv!", "Hahaha! My belly is ticklish!"],
+      beak: ["Bip! To je moj kljun!", "Boop! That's my beak!"],
+      wing: ["Veliki pingvinski pozdrav za tebe!", "A big penguin wave for you!"],
+      medal: ["Moja trkačka medalja! Ponosno je nosim.", "My race medal! I wear it with pride."]
+    };
+    const t = reactions[zone] || reactions.belly; msg(t[lang === "en" ? 1 : 0], "pingu"); scene?.mood(zone === "wing" ? "wave" : "happy"); say(t[lang === "en" ? 1 : 0]);
+  };
+  const reply = async text => {
+    const endpoint = window.PINGU_CONFIG?.chatEndpoint || `${SUPABASE_URL}/functions/v1/pingu-chat`;
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
+          "Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY
+        },
+        body: JSON.stringify({ message: text, language: lang, history: conversation.slice(-10) })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && typeof data.reply === "string" && data.reply.trim()) {
+        return data.reply.trim().slice(0, 1800);
+      }
+      if (res.status === 429) {
+        return data.error || (lang === "en" ? "Let's take a short break. Try again in a minute." : "Hajde da napravimo kratku pauzu. Pokušaj ponovo za minut.");
+      }
+      if (res.status === 401 || res.status === 403) {
+        console.warn("Pingu endpoint rejected the request:", data.error || res.status);
+      }
+    } catch (e) { console.warn("Pingu endpoint unavailable", e); }
+    const found = words[lang].replies.find(([re]) => re.test(text));
+    return found ? found[1] : (lang === "en" ? "That's interesting! Tell me a little more. I'm always here to cheer you on!" : "Baš zanimljivo! Ispričaj mi još malo. Uvijek sam tu da navijam za tebe!");
+  };
+  const send = async text => {
+    text = String(text || "").trim(); if (!text) return;
+    msg(text, "user"); conversation.push({ role: "user", content: text });
+    $("[data-input]").value = ""; $("[data-status]").textContent = lang === "en" ? "Pingu is thinking…" : "Pingu razmišlja…"; scene?.mood("think");
+    const answer = await reply(text); conversation.push({ role: "assistant", content: answer });
+    if (conversation.length > 12) conversation.splice(0, conversation.length - 12);
+    msg(answer, "pingu"); $("[data-status]").textContent = lang === "en" ? "Ready to chat" : "Tu sam za razgovor"; say(answer);
+  };
+  const open = async () => {
+    opened = true; $("[data-panel]"); $(".pingu-panel").hidden = false; $(".pingu-launcher").setAttribute("aria-expanded", "true"); scene?.resume();
+    if (!$("[data-messages]").children.length) msg(words[lang].hello, "pingu");
+    if (!scene) {
+      try {
+        scene = await sceneFactory($("[data-stage]"), mood => scene?.mood(mood));
+      } catch (error) {
+        console.warn("Pingu 3D could not load; showing accessible fallback.", error);
+        const stage = $("[data-stage]");
+        stage.classList.add("pingu-fallback");
+        scene = { mood() {}, pause() {}, resume() {} };
+      }
+    }
+    scene?.resume(); setTimeout(() => $("[data-input]").focus(), 80);
+  };
+  const close = () => {
+    opened = false; $(".pingu-panel").hidden = true; $(".pingu-launcher").setAttribute("aria-expanded", "false"); scene?.pause();
+    if (recognition) recognition.stop(); if ("speechSynthesis" in window) speechSynthesis.cancel();
+  };
+  $(".pingu-launcher").addEventListener("click", () => opened ? close() : open());
+  $("[data-close]").addEventListener("click", close);
+  $("[data-lang]").value = lang; $("[data-lang]").addEventListener("change", e => { lang = e.target.value; refreshLang(); });
+  $("[data-form]").addEventListener("submit", e => { e.preventDefault(); send($("[data-input]").value); });
+  $("[data-mic]").addEventListener("click", () => {
+    const API = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!API) { $("[data-status]").textContent = words[lang].micError; return; }
+    if (recognition) { recognition.stop(); recognition = null; return; }
+    recognition = new API(); recognition.lang = lang === "en" ? "en-US" : "bs-BA"; recognition.interimResults = false;
+    recognition.onresult = e => send(e.results[0][0].transcript);
+    recognition.onerror = () => { $("[data-status]").textContent = words[lang].micError; };
+    recognition.onend = () => { recognition = null; };
+    recognition.start(); $("[data-status]").textContent = lang === "en" ? "Listening…" : "Slušam…";
+  });
+  $("[data-stage]").addEventListener("pingu-touch", e => touch(e.detail.zone));
+  refreshLang();
+}
+
+function createScene(T, host) {
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(34, 1, .1, 60); camera.position.set(0, 2.0, 7.1); camera.lookAt(0, 1.55, 0);
+  const renderer = new T.WebGLRenderer({ alpha: true, antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5)); renderer.shadowMap.enabled = true; renderer.outputColorSpace = T.SRGBColorSpace; host.prepend(renderer.domElement);
+  scene.add(new T.HemisphereLight(0xeaf7ff, 0x60758d, 2.0));
+  const light = new T.DirectionalLight(0xffffff, 3.0); light.position.set(-3, 6, 5); light.castShadow = true; scene.add(light);
+  const fill = new T.DirectionalLight(0x76caff, 1.5); fill.position.set(4, 3, -4); scene.add(fill);
+  const floor = new T.Mesh(new T.CircleGeometry(2.1, 48), new T.MeshStandardMaterial({ color: 0xf5fbff, roughness: 1 })); floor.rotation.x = -Math.PI/2; floor.position.y = .02; scene.add(floor);
+  const bird = new T.Group(); scene.add(bird);
+  const mat = (color, roughness=.75, metalness=0) => new T.MeshStandardMaterial({ color, roughness, metalness });
+  const dark=mat(0x202c3e), white=mat(0xfffbf4), orange=mat(0xff9d25,.45), blue=mat(0x37aafa,.32), black=mat(0x101827,.3), red=mat(0xc8213b), gold=mat(0xffcf59,.28,.65);
+  const sphere = (parent, material, pos, scale, zone) => { const m=new T.Mesh(new T.SphereGeometry(1,32,24),material); m.position.set(...pos); m.scale.set(...scale); m.castShadow=true; m.userData.zone=zone; parent.add(m); return m; };
+  sphere(bird,dark,[0,1.16,0],[.82,1.05,.58]);
+  sphere(bird,white,[0,1.12,.43],[.61,.82,.23],"belly");
+  const head=new T.Group(); head.position.set(0,2.12,.03); bird.add(head);
+  sphere(head,dark,[0,.2,0],[.76,.73,.62],"head"); sphere(head,white,[0,.12,.43],[.59,.5,.23],"head");
+  const pupils=[];
+  [-1,1].forEach(s=>{sphere(head,white,[s*.25,.25,.62],[.17,.22,.09],"head");sphere(head,blue,[s*.25,.24,.704],[.092,.125,.042],"head");pupils.push(sphere(head,black,[s*.25,.235,.741],[.047,.073,.025],"head"));sphere(head,white,[s*.25-.025,.282,.767],[.025,.032,.012],"head");});
+  const beak=new T.Mesh(new T.ConeGeometry(.16,.27,5),orange);beak.position.set(0,-.02,.78);beak.rotation.x=Math.PI/2;beak.scale.set(1.08,.8,.72);beak.userData.zone="beak";head.add(beak);
+  const wings=[];
+  [-1,1].forEach(s=>{const p=new T.Group();p.position.set(s*.69,1.56,.02);bird.add(p);const w=sphere(p,dark,[s*.16,-.12,0],[.22,.53,.22],"wing");w.rotation.z=s*-.35;wings.push({p,s});});
+  [-1,1].forEach(s=>sphere(bird,orange,[s*.36,.15,.23],[.32,.14,.43]));
+  const scarf=new T.Mesh(new T.TorusGeometry(.55,.12,14,64),red);scarf.rotation.x=Math.PI/2;scarf.position.set(0,1.93,.03);bird.add(scarf);
+  sphere(bird,red,[.43,1.56,.39],[.16,.48,.08]);
+  const brim=new T.Mesh(new T.TorusGeometry(.45,.105,12,48),white);brim.position.set(0,2.83,.02);bird.add(brim);
+  const hat=new T.Mesh(new T.ConeGeometry(.39,.86,32),red);hat.position.set(.02,3.2,0);hat.rotation.z=-.25;bird.add(hat);sphere(bird,white,[.22,2.82,.02],[.16,.16,.16]);
+  const medal=new T.Mesh(new T.CylinderGeometry(.22,.22,.07,40),gold);medal.rotation.x=Math.PI/2;medal.position.set(0,1.43,.67);medal.userData.zone="medal";bird.add(medal);
+  const ray=new T.Raycaster(), pointer=new T.Vector2();let mood="idle",until=0,paused=true,raf=0;
+  const clock=new T.Clock();
+  function resize(){const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);camera.aspect=w/h;camera.position.z=w<390?8:7.1;camera.updateProjectionMatrix();renderer.setSize(w,h,false);}
+  const ro=new ResizeObserver(resize);ro.observe(host);resize();
+  renderer.domElement.addEventListener("pointerdown",e=>{const r=renderer.domElement.getBoundingClientRect();pointer.x=(e.clientX-r.left)/r.width*2-1;pointer.y=-((e.clientY-r.top)/r.height*2-1);ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(bird.children,true).find(x=>x.object.userData.zone);if(hit)host.dispatchEvent(new CustomEvent("pingu-touch",{detail:{zone:hit.object.userData.zone}}));else setMood("happy");});
+  function setMood(v){mood=v;until=performance.now()+1500;}
+  function draw(){if(paused)return;raf=requestAnimationFrame(draw);const t=clock.getElapsedTime();if(mood!=="idle"&&performance.now()>until)mood="idle";bird.position.y=Math.sin(t*2)*.045;bird.rotation.y=Math.sin(t*.45)*.08;head.rotation.z=mood==="think"?Math.sin(t*4)*.12:Math.sin(t)*.025;wings.forEach(({p,s})=>{p.rotation.z=(mood==="wave"||mood==="happy")?s*(.38+Math.sin(t*13)*.34):s*(-.08+Math.sin(t*1.6)*.03);});beak.scale.y=mood==="talk"&&Math.sin(t*18)>0?1.2:.8;const blink=t%4.8>4.65&&t%4.8<4.75?0.25:1;pupils.forEach(p=>p.scale.y=.073*blink);renderer.render(scene,camera);}
+  return {mood:setMood,resume(){if(paused){paused=false;clock.start();draw();}},pause(){paused=true;cancelAnimationFrame(raf);}};
+}
