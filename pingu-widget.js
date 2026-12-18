@@ -46,7 +46,12 @@ function createWidget(sceneFactory) {
   root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false">🐧<i></i></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header><div class="pingu-avatar">🐧</div><div><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button data-close type="button" aria-label="Zatvori">×</button></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><button data-mic type="button" aria-label="Govorni unos">🎙</button><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
   document.body.appendChild(root);
   const $ = s => root.querySelector(s);
-  // Storage can be blocked in privacy-restricted mobile browsers; it must never prevent the launcher from wiring its click handlers.\n  const safeStorage = {\n    get(key) { try { return window.localStorage.getItem(key); } catch { return null; } },\n    set(key, value) { try { window.localStorage.setItem(key, value); } catch { /* Optional preference only. */ } }\n  };\n  let lang = safeStorage.get("pingu-language") || ((document.documentElement.lang || "bs").startsWith("en") ? "en" : "bs");
+  // Storage can be blocked in privacy-restricted mobile browsers; it must never prevent the launcher from wiring its click handlers.
+  const safeStorage = {
+    get(key) { try { return window.localStorage.getItem(key); } catch { return null; } },
+    set(key, value) { try { window.localStorage.setItem(key, value); } catch { /* Optional preference only. */ } }
+  };
+  let lang = safeStorage.get("pingu-language") || ((document.documentElement.lang || "bs").startsWith("en") ? "en" : "bs");
   let scene = null, opened = false, recognition = null;
   const conversation = [];
 
