@@ -416,7 +416,7 @@ function createWidget(sceneFactory) {
 
 function create2DPingu(host) {
   host.classList.add("pingu-stage-2d");
-  host.innerHTML = \`
+  host.innerHTML = `
     <div class="pingu-2d-scene" aria-label="Pingu, ilustrirani pingvin">
       <div class="pingu-snow pingu-snow-a"></div><div class="pingu-snow pingu-snow-b"></div><div class="pingu-ground-shadow"></div>
       <svg class="pingu-illustration" viewBox="0 0 300 300" role="img" aria-label="Pingu, nasmijani pingvin u zimskom šalu i kapi">
@@ -448,7 +448,7 @@ function create2DPingu(host) {
         </g>
       </svg>
       <small class="pingu-2d-hint" data-hint>Dodirni Pingua i pogledaj kako reaguje!</small>
-    </div>\`;
+    </div>`;
   let mood="idle", until=0, paused=true, raf=0;
   const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches||false;
   const bird=host.querySelector(".pingu-bird");
