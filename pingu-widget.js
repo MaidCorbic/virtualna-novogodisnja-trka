@@ -7,6 +7,7 @@ const words = {
     hello: "Zdravo! Ja sam Pingu, tvoj prijatelj na trci. Kako ti mogu uljepšati dan?",
     placeholder: "Napiši poruku Pinguu…",
     note: "AI razgovor koristi siguran serverski servis kada je aktivan; historija ostaje samo u ovoj sesiji.",
+    prompts: ["Kako učestvovati?", "Kako prijaviti aktivnost?", "Gdje mogu vidjeti rezultate?"],
     micError: "Glasovni unos nije dostupan u ovom pregledniku.",
     replies: [
       [/zdravo|ćao|cao|hej/i, "Zdravo, prijatelju! Baš mi je drago što si tu!"],
@@ -21,6 +22,7 @@ const words = {
     hello: "Hi! I'm Pingu, your race friend. How can I make your day better?",
     placeholder: "Write a message to Pingu…",
     note: "AI chat uses a secure server service when enabled; conversation history stays in this page session.",
+    prompts: ["How do I take part?", "How do I submit an activity?", "Where can I see results?"],
     micError: "Voice input is not available in this browser.",
     replies: [
       [/hello|hi|hey/i, "Hello, friend! I'm so happy you're here!"],
@@ -43,7 +45,7 @@ function createWidget(sceneFactory) {
   }
   const root = document.createElement("aside");
   root.id = "pingu-mascot"; root.className = "pingu-widget";
-  root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false">🐧<i></i></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header><div class="pingu-avatar">🐧</div><div><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button data-close type="button" aria-label="Zatvori">×</button></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><button data-mic type="button" aria-label="Govorni unos">🎙</button><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
+  root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false">🐧<i></i></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header><div class="pingu-avatar">🐧</div><div><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button data-close type="button" aria-label="Zatvori">×</button></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-prompts" data-prompts aria-label="Prijedlozi pitanja"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><button data-mic type="button" aria-label="Govorni unos">🎙</button><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
   document.body.appendChild(root);
   const $ = s => root.querySelector(s);
   // Storage can be blocked in privacy-restricted mobile browsers; it must never prevent the launcher from wiring its click handlers.
@@ -72,6 +74,8 @@ function createWidget(sceneFactory) {
     lang = lang === "en" ? "en" : "bs"; safeStorage.set("pingu-language", lang);
     $("[data-lang]").value = lang; $("[data-subtitle]").textContent = lang === "en" ? "Your race friend" : "Tvoj prijatelj na trci";
     $("[data-input]").placeholder = words[lang].placeholder; $("[data-note]").textContent = words[lang].note;
+    const prompts = $("[data-prompts]"); prompts.replaceChildren();
+    words[lang].prompts.forEach(label => { const button = document.createElement("button"); button.type = "button"; button.textContent = label; button.addEventListener("click", () => send(label)); prompts.appendChild(button); });
     $("[data-hint]").textContent = lang === "en" ? "Tap me and see how I react!" : "Dodirni me i pogledaj kako reagujem!";
   };
   const touch = zone => {
@@ -87,15 +91,19 @@ function createWidget(sceneFactory) {
   const reply = async text => {
     const endpoint = window.PINGU_CONFIG?.chatEndpoint || `${SUPABASE_URL}/functions/v1/pingu-chat`;
     try {
-      const res = await fetch(endpoint, {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
+      let res;
+      try { res = await fetch(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           "apikey": SUPABASE_PUBLISHABLE_KEY,
           "Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY
         },
-        body: JSON.stringify({ message: text, language: lang, history: conversation.slice(-10) })
-      });
+        body: JSON.stringify({ message: text, language: lang, history: conversation.slice(-10) }),
+        signal: controller.signal
+      }); } finally { clearTimeout(timeout); }
       const data = await res.json().catch(() => ({}));
       if (res.ok && typeof data.reply === "string" && data.reply.trim()) {
         return data.reply.trim().slice(0, 1800);
@@ -110,13 +118,22 @@ function createWidget(sceneFactory) {
     const found = words[lang].replies.find(([re]) => re.test(text));
     return found ? found[1] : (lang === "en" ? "That's interesting! Tell me a little more. I'm always here to cheer you on!" : "Baš zanimljivo! Ispričaj mi još malo. Uvijek sam tu da navijam za tebe!");
   };
+  let sending = false;
   const send = async text => {
-    text = String(text || "").trim(); if (!text) return;
+    text = String(text || "").trim(); if (!text || sending) return;
+    sending = true;
+    const submit = $("[data-form] button[type=submit]"); submit.disabled = true; $("[data-input]").disabled = true;
+    $("[data-prompts]").hidden = true;
     msg(text, "user"); conversation.push({ role: "user", content: text });
     $("[data-input]").value = ""; $("[data-status]").textContent = lang === "en" ? "Pingu is thinking…" : "Pingu razmišlja…"; scene?.mood("think");
-    const answer = await reply(text); conversation.push({ role: "assistant", content: answer });
-    if (conversation.length > 12) conversation.splice(0, conversation.length - 12);
-    msg(answer, "pingu"); $("[data-status]").textContent = lang === "en" ? "Ready to chat" : "Tu sam za razgovor"; say(answer);
+    try {
+      const answer = await reply(text); conversation.push({ role: "assistant", content: answer });
+      if (conversation.length > 12) conversation.splice(0, conversation.length - 12);
+      msg(answer, "pingu"); $("[data-status]").textContent = lang === "en" ? "Ready to chat" : "Tu sam za razgovor"; say(answer);
+    } finally {
+      sending = false; submit.disabled = false; $("[data-input]").disabled = false;
+      if ($("[data-messages]").children.length <= 1) $("[data-prompts]").hidden = false;
+    }
   };
   const open = async () => {
     opened = true; $("[data-panel]"); $(".pingu-panel").hidden = false; $(".pingu-launcher").setAttribute("aria-expanded", "true"); scene?.resume();
@@ -138,6 +155,7 @@ function createWidget(sceneFactory) {
     if (recognition) recognition.stop(); if ("speechSynthesis" in window) speechSynthesis.cancel();
   };
   $(".pingu-launcher").addEventListener("click", () => opened ? close() : open());
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && opened) close(); });
   $("[data-close]").addEventListener("click", close);
   $("[data-lang]").value = lang; $("[data-lang]").addEventListener("change", e => { lang = e.target.value; refreshLang(); });
   $("[data-form]").addEventListener("submit", e => { e.preventDefault(); send($("[data-input]").value); });
