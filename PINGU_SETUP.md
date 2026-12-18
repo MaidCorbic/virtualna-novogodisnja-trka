@@ -3,18 +3,39 @@
 An isolated, framework-free widget for the Virtualna novogodišnja trka Tuzla static website.
 
 ## Included
-- Lazy-loaded Three.js 3D penguin built from procedural geometry.
-- Idle movement, blinking, head motion, wave, happy, thinking and talking states.
-- Raycast touch zones: head, belly, beak, wing and medal.
-- Bosnian and English interface, starter local replies, speech synthesis and browser speech recognition where supported.
-- Optional remote chat endpoint via window.PINGU_CONFIG.chatEndpoint.
-- Emoji fallback when WebGL or the CDN is unavailable.
+- Lazy-loaded Three.js penguin with idle movement, blinking, head motion, wave, happy, thinking and talking states.
+- Touch zones for head, belly, beak, wing and medal.
+- Bosnian and English interface, browser speech synthesis and speech recognition where supported.
+- Supabase Edge Function integration for generative AI replies, with local starter replies as a fallback.
+- Responsive panel and emoji fallback if WebGL/CDN loading fails.
+
+## Generative AI setup
+
+The frontend calls `/functions/v1/pingu-chat` using the existing public Supabase publishable key. The function keeps the model-provider credential server-side and never reads participant profiles, activity records, or private chat messages.
+
+Before enabling AI replies, configure the Supabase Edge Function secret:
+
+```sh
+supabase secrets set OPENAI_API_KEY=YOUR_OPENAI_API_KEY --project-ref cuuroeapokapqdxclxku
+```
+
+Optional model override:
+
+```sh
+supabase secrets set PINGU_OPENAI_MODEL=gpt-4o-mini --project-ref cuuroeapokapqdxclxku
+```
+
+Deploy the function after the secret is configured:
+
+```sh
+supabase functions deploy pingu-chat --project-ref cuuroeapokapqdxclxku --no-verify-jwt
+```
+
+The Edge Function checks the website Origin, the public Supabase key, input size, and applies a best-effort per-instance IP rate limit. Configure provider-side spend limits and consider a persistent database-backed rate limiter before a high-traffic public launch. The API key must never be committed to Git or placed in browser JavaScript.
 
 ## Important limitations
-This first version is an interactive 3D prototype, not the final sculpted Blender/GLB character. The starter replies are a small local intent map, not generative AI. Voice quality and microphone support depend on the visitor's browser and installed voices.
+This is an interactive procedural 3D prototype, not yet a final sculpted Blender/GLB character. Browser speech quality and microphone availability depend on the visitor's device and installed voices. Speech synthesis is not a custom Pingu voice and does not provide phoneme-accurate lip sync.
 
-For open-ended AI conversations, configure a trusted server endpoint returning JSON in the form {"reply":"..."} and set window.PINGU_CONFIG.chatEndpoint before this module loads. The endpoint must validate input, rate-limit requests, enforce a Pingu persona, and never expose private participant data. Do not put model-provider API keys or Supabase service-role keys in frontend code or Git.
+For a premium release, replace procedural geometry with an original optimized Blender GLB featuring a full skeleton, facial blendshapes, phoneme-driven beak animation, cloth secondary motion and optimized textures. Test on mid-range Android devices.
 
-For a premium release, replace procedural geometry with an original Blender GLB featuring a full skeleton, facial blendshapes, phoneme-driven beak animation, cloth secondary motion and optimized textures. Test on mid-range Android devices before enabling by default.
-
-The widget does not modify registration, submissions, leaderboard, administration, or the existing community chat.
+The widget is independent of registration, activity submissions, standings, administration, and the existing community chat.
