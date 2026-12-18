@@ -39,7 +39,7 @@ function createWidget(sceneFactory) {
   if (document.getElementById("pingu-mascot")) return;
   if (!document.querySelector('link[href*="pingu-widget.css"]')) {
     const style = document.createElement("link");
-    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-01"; document.head.appendChild(style);
+    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-02"; document.head.appendChild(style);
   }
   const root = document.createElement("aside");
   root.id = "pingu-mascot"; root.className = "pingu-widget";
