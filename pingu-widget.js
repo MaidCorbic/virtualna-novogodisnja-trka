@@ -107,7 +107,6 @@ function createWidget(sceneFactory) {
         headers: {
           "Content-Type": "application/json",
           "apikey": SUPABASE_PUBLISHABLE_KEY,
-          "Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY
         },
         body: JSON.stringify({ message: text, language: lang, history: conversation.slice(-10) }),
         signal: controller.signal
