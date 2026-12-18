@@ -128,3 +128,94 @@
   .email-outbox-table tbody tr { padding-inline: 10px; }
   .email-outbox-table tbody td { grid-template-columns: 102px minmax(0, 1fr); gap: 7px; }
 }
+
+
+/* ADMIN KPI CARDS — one alignment contract for desktop, tablet and phones.
+   Keep each metric's label, value and helper copy centred as a single stack. */
+#dashboard .stats-grid {
+  align-items: stretch;
+}
+#dashboard .stats-grid > .stat-card {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  min-height: 150px !important;
+  padding: 22px 16px !important;
+  text-align: center !important;
+}
+#dashboard .stats-grid > .stat-card > span,
+#dashboard .stats-grid > .stat-card > strong,
+#dashboard .stats-grid > .stat-card > small {
+  display: block !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  text-align: center !important;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+#dashboard .stats-grid > .stat-card > span {
+  min-height: 2.8em;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(9px, .72vw, 11px) !important;
+  line-height: 1.35 !important;
+  letter-spacing: .075em !important;
+  text-wrap: balance;
+}
+#dashboard .stats-grid > .stat-card > strong {
+  font-size: clamp(32px, 3vw, 46px) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.055em !important;
+  font-variant-numeric: tabular-nums;
+}
+#dashboard .stats-grid > .stat-card > small {
+  min-height: 2.8em;
+  display: flex !important;
+  align-items: flex-start;
+  justify-content: center;
+  font-size: clamp(10px, .78vw, 12px) !important;
+  line-height: 1.4 !important;
+  text-wrap: balance;
+}
+@media (max-width: 680px) {
+  #dashboard .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+  }
+  #dashboard .stats-grid > .stat-card {
+    min-height: 144px !important;
+    padding: 16px 10px !important;
+    gap: 7px !important;
+    border-radius: 12px !important;
+  }
+  #dashboard .stats-grid > .stat-card > span {
+    min-height: 2.8em;
+    font-size: clamp(8px, 2.3vw, 10px) !important;
+    letter-spacing: .045em !important;
+  }
+  #dashboard .stats-grid > .stat-card > strong {
+    font-size: clamp(27px, 7vw, 36px) !important;
+  }
+  #dashboard .stats-grid > .stat-card > small {
+    min-height: 2.8em;
+    font-size: clamp(9px, 2.4vw, 10px) !important;
+    line-height: 1.35 !important;
+  }
+}
+@media (max-width: 360px) {
+  #dashboard .stats-grid { gap: 7px !important; }
+  #dashboard .stats-grid > .stat-card {
+    min-height: 136px !important;
+    padding-inline: 7px !important;
+  }
+  #dashboard .stats-grid > .stat-card > span { font-size: 8px !important; }
+  #dashboard .stats-grid > .stat-card > strong { font-size: 26px !important; }
+  #dashboard .stats-grid > .stat-card > small { font-size: 9px !important; }
+}
