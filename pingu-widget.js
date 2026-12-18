@@ -7,7 +7,7 @@ const words = {
     hello: "Zdravo! Ja sam Pingu, tvoj prijatelj na trci. Kako ti mogu uljepšati dan?",
     placeholder: "Napiši poruku Pinguu…",
     note: "AI razgovor koristi siguran serverski servis kada je aktivan; historija ostaje samo u ovoj sesiji.",
-    prompts: ["Kako učestvovati?", "Kako prijaviti aktivnost?", "Gdje mogu vidjeti rezultate?"],
+    prompts: ["Koji je rok za mene?", "Koje aktivnosti se priznaju?", "Kako poslati dokaz?", "Šta dobijam nakon 4 km?", "Gdje su rezultati?"],
     micError: "Glasovni unos nije dostupan u ovom pregledniku.",
     replies: [
       [/zdravo|ćao|cao|hej/i, "Zdravo, prijatelju! Baš mi je drago što si tu!"],
@@ -22,7 +22,7 @@ const words = {
     hello: "Hi! I'm Pingu, your race friend. How can I make your day better?",
     placeholder: "Write a message to Pingu…",
     note: "AI chat uses a secure server service when enabled; conversation history stays in this page session.",
-    prompts: ["How do I take part?", "How do I submit an activity?", "Where can I see results?"],
+    prompts: ["What is my deadline?", "Which activities count?", "How do I submit proof?", "What do I get after 4 km?", "Where are the results?"],
     micError: "Voice input is not available in this browser.",
     replies: [
       [/hello|hi|hey/i, "Hello, friend! I'm so happy you're here!"],
@@ -41,7 +41,7 @@ function createWidget(sceneFactory) {
   if (document.getElementById("pingu-mascot")) return;
   if (!document.querySelector('link[href*="pingu-widget.css"]')) {
     const style = document.createElement("link");
-    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-04"; document.head.appendChild(style);
+    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-05"; document.head.appendChild(style);
   }
   const root = document.createElement("aside");
   root.id = "pingu-mascot"; root.className = "pingu-widget";
@@ -107,7 +107,6 @@ function createWidget(sceneFactory) {
         headers: {
           "Content-Type": "application/json",
           "apikey": SUPABASE_PUBLISHABLE_KEY,
-          "Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY
         },
         body: JSON.stringify({ message: text, language: lang, history: conversation.slice(-10) }),
         signal: controller.signal
