@@ -41,11 +41,11 @@ function createWidget(sceneFactory) {
   if (document.getElementById("pingu-mascot")) return;
   if (!document.querySelector('link[href*="pingu-widget.css"]')) {
     const style = document.createElement("link");
-    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-08"; document.head.appendChild(style);
+    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-10"; document.head.appendChild(style);
   }
   const root = document.createElement("aside");
   root.id = "pingu-mascot"; root.className = "pingu-widget";
-  root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false">🐧<i></i></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header><div class="pingu-avatar">🐧</div><div><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button data-clear type="button" aria-label="Obriši razgovor" title="Obriši razgovor">↺</button><button data-close type="button" aria-label="Zatvori">×</button></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-cards" data-cards aria-live="polite"></div><div class="pingu-prompts" data-prompts aria-label="Prijedlozi pitanja"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><button data-mic type="button" aria-label="Govorni unos">🎙</button><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
+  root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false">🐧<i></i></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header><div class="pingu-avatar">🐧</div><div><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button data-clear type="button" aria-label="Obriši razgovor" title="Obriši razgovor">↺</button><button data-close type="button" aria-label="Zatvori">×</button></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><nav class="pingu-toolbar"><button type="button" data-tool="coach">Trener</button><button type="button" data-tool="badges">Značke</button><button type="button" data-tool="style">Izgled</button><button type="button" data-tool="dance">Zapleši</button><button type="button" data-voice-toggle>🔊</button></nav><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-cards" data-cards aria-live="polite"></div><div class="pingu-prompts" data-prompts aria-label="Prijedlozi pitanja"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><button data-mic type="button" aria-label="Govorni unos">🎙</button><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
   document.body.appendChild(root);
   const $ = s => root.querySelector(s);
   // Storage can be blocked in privacy-restricted mobile browsers; it must never prevent the launcher from wiring its click handlers.
@@ -54,7 +54,7 @@ function createWidget(sceneFactory) {
     set(key, value) { try { window.localStorage.setItem(key, value); } catch { /* Optional preference only. */ } }
   };
   let lang = safeStorage.get("pingu-language") || ((document.documentElement.lang || "bs").startsWith("en") ? "en" : "bs");
-  let scene = null, opened = false, recognition = null;
+  let scene = null, opened = false, recognition = null, voiceEnabled = safeStorage.get("pingu-voice") !== "off";
   const conversation = [];
   let typingNode = null;
 
@@ -90,7 +90,37 @@ function createWidget(sceneFactory) {
     $("[data-messages]").appendChild(typingNode); $("[data-messages]").scrollTop = $("[data-messages]").scrollHeight;
   };
   const hideTyping = () => { typingNode?.remove(); typingNode = null; };
+
   const clearCards = () => { $("[data-cards]").replaceChildren(); };
+  const toolCard = () => { const c=document.createElement("article");c.className="pingu-feature-card pingu-tool-card";$("[data-cards]").append(c);return c; };
+  const progressKey="pingu-progress-v1";
+  const readProgress=()=>{try{const v=JSON.parse(safeStorage.get(progressKey)||"{}");return {km:Math.max(0,Number(v.km)||0),entries:Array.isArray(v.entries)?v.entries:[]};}catch{return {km:0,entries:[]};}};
+  const showCoach=()=>{
+    const en=lang==="en",c=toolCard(),tag=document.createElement("small"),title=document.createElement("strong"),copy=document.createElement("p"),grid=document.createElement("div"),days=document.createElement("select"),pace=document.createElement("input"),out=document.createElement("div"),btn=document.createElement("button");
+    tag.textContent=en?"INTERACTIVE COACH":"INTERAKTIVNI TRENER";title.textContent=en?"Your 4 km training plan":"Tvoj plan za 4 km";copy.textContent=en?"Choose available days and a comfortable pace.":"Odaberi broj dana i ugodan tempo.";
+    grid.className="pingu-form-grid";[2,3,4,5,6,7].forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent=n+" "+(en?"days":"dana");days.append(o);});
+    pace.type="number";pace.min="3";pace.max="20";pace.step=".5";pace.value="8";pace.setAttribute("aria-label",en?"Pace in minutes per kilometre":"Tempo u minutama po kilometru");
+    grid.append(days,pace);out.className="pingu-tool-result";out.setAttribute("aria-live","polite");btn.type="button";btn.textContent=en?"Build plan + calculate pace":"Napravi plan i izračunaj tempo";
+    btn.addEventListener("click",()=>{const d=Number(days.value),p=Number(pace.value);if(!Number.isFinite(p)||p<3||p>20){out.textContent=en?"Enter a pace from 3 to 20 min/km.":"Unesi tempo od 3 do 20 min/km.";return;}const secs=Math.round(p*4*60),m=Math.floor(secs/60),ss=secs%60;out.textContent=(en?"4 km estimate: ":"Procjena za 4 km: ")+m+" min "+String(ss).padStart(2,"0")+" s. "+(en?"Weekly sessions: ":"Sedmični treninzi: ")+Array.from({length:d},(_,i)=>[1,1,1,1][i%4]+" km").join(" + ");scene?.mood("run");});
+    c.append(tag,title,copy,grid,btn,out);
+    const note=document.createElement("small");note.className="pingu-feature-note";note.textContent=en?"Training suggestion only; adjust effort and recovery to your fitness.":"Plan je informativan; prilagodi opterećenje kondiciji i oporavku.";c.append(note);
+  };
+  const showBadges=()=>{
+    const en=lang==="en",p=readProgress(),c=toolCard(),tag=document.createElement("small"),title=document.createElement("strong"),summary=document.createElement("p"),level=document.createElement("div"),grid=document.createElement("div"),form=document.createElement("form"),input=document.createElement("input"),btn=document.createElement("button");
+    tag.textContent=en?"YOUR COLLECTION":"TVOJA KOLEKCIJA";title.textContent=en?"Badges and levels":"Značke i nivoi";summary.textContent=(en?"Locally logged: ":"Lokalno evidentirano: ")+p.km.toFixed(2)+" km";
+    level.className="pingu-level";level.textContent=(en?"LEVEL: ":"NIVO: ")+(p.km>=50?"Legenda":p.km>=25?"Maratonac":p.km>=10?"Istraživač":p.km>=4?"Finisher":"Početnik");
+    grid.className="pingu-medal-grid";[[4,"🥉 4 km"],[10,"🥈 10 km"],[25,"🥇 25 km"],[50,"🏆 50 km"]].forEach(([n,label])=>{const item=document.createElement("div");item.textContent=label;item.className=p.km>=n?"is-earned":"";grid.append(item);});
+    form.className="pingu-log-form";input.type="number";input.min=".1";input.max="100";input.step=".1";input.required=true;input.placeholder=en?"Add kilometres":"Dodaj kilometre";btn.type="submit";btn.textContent=en?"Log activity":"Evidentiraj aktivnost";form.append(input,btn);
+    form.addEventListener("submit",e=>{e.preventDefault();const km=Number(input.value);if(!Number.isFinite(km)||km<=0||km>100)return;const n=readProgress();n.km=Math.round((n.km+km)*100)/100;n.entries.push({km,date:new Date().toISOString().slice(0,10)});safeStorage.set(progressKey,JSON.stringify(n));scene?.mood("celebrate");clearCards();showBadges();});
+    c.append(tag,title,summary,level,grid,form);const note=document.createElement("small");note.className="pingu-feature-note";note.textContent=en?"This personal tracker stays in this browser and does not submit official results.":"Lični brojač ostaje u ovom pregledniku i ne šalje zvanične rezultate.";c.append(note);
+  };
+  const showStyle=()=>{
+    const en=lang==="en",c=toolCard(),tag=document.createElement("small"),title=document.createElement("strong"),grid=document.createElement("div");tag.textContent=en?"SEASONAL OUTFITS":"SEZONSKI KOSTIMI";title.textContent=en?"Choose Pingu's look":"Odaberi Pinguov izgled";grid.className="pingu-style-options";
+    [["classic",en?"Classic":"Klasični"],["winter",en?"Ice blue":"Ledeno plavi"],["holiday",en?"Holiday green":"Novogodišnji"],["night",en?"Midnight":"Ponoćni"]].forEach(([key,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",()=>{safeStorage.set("pingu-style",key);scene?.setStyle?.(key);$("[data-stage]").dataset.costume=key;grid.querySelectorAll("button").forEach(x=>x.classList.toggle("is-selected",x===b));scene?.mood("happy");});b.classList.toggle("is-selected",safeStorage.get("pingu-style")===key);grid.append(b);});
+    c.append(tag,title,grid);const saved=safeStorage.get("pingu-style")||"classic";scene?.setStyle?.(saved);$("[data-stage]").dataset.costume=saved;
+  };
+  const showTool=key=>{clearCards();if(key==="coach")showCoach();if(key==="badges")showBadges();if(key==="style")showStyle();$("[data-cards]").scrollTop=0;};
+
   const addActionCard = (eyebrow, title, description, href, action) => {
     const card=document.createElement("article"); card.className="pingu-action-card";
     const tag=document.createElement("small"); tag.textContent=eyebrow;
@@ -255,7 +285,7 @@ function createWidget(sceneFactory) {
     $("[data-messages]").scrollTop=$("[data-messages]").scrollHeight;
   };
   const say = text => {
-    if (!("speechSynthesis" in window)) return;
+    if (!voiceEnabled || !("speechSynthesis" in window)) return;
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text); u.lang = lang === "en" ? "en-US" : "bs-BA"; u.rate = .94; u.pitch = 1.1;
     const voices = speechSynthesis.getVoices();
@@ -270,6 +300,7 @@ function createWidget(sceneFactory) {
     const prompts = $("[data-prompts]"); prompts.replaceChildren();
     words[lang].prompts.forEach(label => { const button = document.createElement("button"); button.type = "button"; button.textContent = label; button.addEventListener("click", () => send(label)); prompts.appendChild(button); });
     $("[data-hint]").textContent = lang === "en" ? "Tap me and see how I react!" : "Dodirni me i pogledaj kako reagujem!";
+    $("[data-tool=coach]").textContent=lang==="en"?"Coach":"Trener";$("[data-tool=badges]").textContent=lang==="en"?"Badges":"Značke";$("[data-tool=style]").textContent=lang==="en"?"Look":"Izgled";$("[data-tool=dance]").textContent=lang==="en"?"Dance":"Zapleši";$("[data-voice-toggle]").textContent=voiceEnabled?"🔊":"🔇";
   };
   const touch = zone => {
     const reactions = {
@@ -370,6 +401,13 @@ function createWidget(sceneFactory) {
     recognition.onend = () => { recognition = null; };
     recognition.start(); $("[data-status]").textContent = lang === "en" ? "Listening…" : "Slušam…";
   });
+
+  $("[data-tool=coach]").addEventListener("click",()=>showTool("coach"));
+  $("[data-tool=badges]").addEventListener("click",()=>showTool("badges"));
+  $("[data-tool=style]").addEventListener("click",()=>showTool("style"));
+  $("[data-tool=dance]").addEventListener("click",()=>{scene?.mood("dance");$("[data-status]").textContent=lang==="en"?"Pingu is dancing!":"Pingu pleše!";});
+  $("[data-voice-toggle]").addEventListener("click",()=>{voiceEnabled=!voiceEnabled;safeStorage.set("pingu-voice",voiceEnabled?"on":"off");if(!voiceEnabled&&"speechSynthesis"in window)speechSynthesis.cancel();refreshLang();});
+
   $("[data-stage]").addEventListener("pingu-touch", e => touch(e.detail.zone));
   refreshLang();
 }
