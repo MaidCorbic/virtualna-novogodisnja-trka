@@ -1925,3 +1925,157 @@ html[data-admin-theme="dark"] .race-chat-admin-mutes h3,html[data-admin-theme="d
 #operations-run-checks{min-width:190px}
 @media(max-width:700px){.operations-checks{grid-template-columns:1fr;gap:8px}.operations-check-row{padding:12px}.operations-card-wide .section-heading{align-items:flex-start;gap:12px;flex-wrap:wrap}.operations-card-wide #operations-run-checks{width:100%;min-width:0}}
 @media(prefers-reduced-motion:reduce){.operations-check-row{transition:none}}
+
+
+/* NOTIFICATION CENTRE — responsive card layout and predictable text wrapping. */
+#admin-notifications,
+#admin-notifications * { box-sizing: border-box; }
+#admin-notifications { min-width: 0; }
+#admin-notifications > .section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+}
+#admin-notifications > .section-heading > div:first-child { min-width: 0; }
+#admin-notifications .admin-heading-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+#admin-notifications .section-meta {
+  max-width: 100%;
+  line-height: 1.35;
+  text-align: center;
+  white-space: normal;
+}
+#admin-notification-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  min-width: 0;
+}
+#admin-notifications .notification-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: clamp(12px, 1.5vw, 16px);
+}
+#admin-notifications .notification-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+}
+#admin-notifications .notification-type {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#admin-notifications .notification-copy > strong,
+#admin-notifications .notification-copy > p,
+#admin-notifications .notification-copy > small {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+#admin-notifications .notification-copy > strong {
+  font-size: clamp(12px, 1vw, 14px);
+  line-height: 1.4;
+}
+#admin-notifications .notification-copy > p {
+  font-size: clamp(11px, .9vw, 12px);
+  line-height: 1.55;
+}
+#admin-notifications .notification-copy > small {
+  line-height: 1.4;
+}
+#admin-notifications .notification-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+}
+#admin-notifications .notification-actions .action-button {
+  min-height: 38px;
+  white-space: normal;
+  line-height: 1.25;
+}
+@media (max-width: 900px) {
+  #admin-notifications > .section-heading {
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  #admin-notifications .admin-heading-actions {
+    justify-content: flex-start;
+  }
+  #admin-notifications .notification-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+  }
+  #admin-notifications .notification-actions {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+  }
+  #admin-notifications .notification-actions .action-button {
+    flex: 0 1 auto;
+    min-width: 112px;
+  }
+}
+@media (max-width: 560px) {
+  #admin-notifications { padding: 13px !important; }
+  #admin-notifications > .section-heading {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+  #admin-notifications > .section-heading h2 {
+    font-size: clamp(19px, 5.5vw, 23px);
+    line-height: 1.2;
+  }
+  #admin-notifications .admin-heading-actions {
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+  #admin-notifications .section-meta {
+    flex: 1 1 auto;
+    text-align: left;
+  }
+  #admin-notifications .notification-item {
+    padding: 12px;
+    border-radius: 12px;
+  }
+  #admin-notifications .notification-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  #admin-notifications .notification-actions .action-button {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 9px;
+    font-size: 10px;
+  }
+}
+@media (max-width: 360px) {
+  #admin-notifications .notification-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
