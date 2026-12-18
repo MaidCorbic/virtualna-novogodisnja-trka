@@ -376,37 +376,193 @@ function createWidget(sceneFactory) {
 
 function createScene(T, host) {
   const scene = new T.Scene();
-  const camera = new T.PerspectiveCamera(34, 1, .1, 60); camera.position.set(0, 2.0, 7.1); camera.lookAt(0, 1.55, 0);
-  const renderer = new T.WebGLRenderer({ alpha: true, antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5)); renderer.shadowMap.enabled = true; renderer.outputColorSpace = T.SRGBColorSpace; host.prepend(renderer.domElement);
-  scene.add(new T.HemisphereLight(0xeaf7ff, 0x60758d, 2.0));
-  const light = new T.DirectionalLight(0xffffff, 3.0); light.position.set(-3, 6, 5); light.castShadow = true; scene.add(light);
-  const fill = new T.DirectionalLight(0x76caff, 1.5); fill.position.set(4, 3, -4); scene.add(fill);
-  const floor = new T.Mesh(new T.CircleGeometry(2.1, 48), new T.MeshStandardMaterial({ color: 0xf5fbff, roughness: 1 })); floor.rotation.x = -Math.PI/2; floor.position.y = .02; scene.add(floor);
+  const camera = new T.PerspectiveCamera(31, 1, .1, 80);
+  camera.position.set(0, 2.05, 7.8);
+  camera.lookAt(0, 1.62, 0);
+
+  const renderer = new T.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.outputColorSpace = T.SRGBColorSpace;
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  host.prepend(renderer.domElement);
+
+  scene.add(new T.HemisphereLight(0xeaf7ff, 0x52677c, 2.15));
+  const key = new T.DirectionalLight(0xfff4df, 3.1);
+  key.position.set(-3.5, 6, 5); key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.camera.left = -4; key.shadow.camera.right = 4;
+  key.shadow.camera.top = 5; key.shadow.camera.bottom = -2;
+  key.shadow.bias = -0.00025; scene.add(key);
+  const rim = new T.DirectionalLight(0x67d9ff, 2.2); rim.position.set(4, 3, -4); scene.add(rim);
+  const faceLight = new T.PointLight(0xffd7a0, 24, 9, 2); faceLight.position.set(0, 2.7, 3.5); scene.add(faceLight);
+
+  const mat = (color, roughness=.72, metalness=0) => new T.MeshStandardMaterial({ color, roughness, metalness });
+  const feather = mat(0x172b42,.46), featherLight = mat(0x29445d,.52);
+  const bellyMat = mat(0xfffbf2,.88), faceMat = mat(0xfffdf8,.9);
+  const orange = mat(0xff9b27,.42), orangeLight = mat(0xffbd4a,.38);
+  const iris = mat(0x1688c6,.28), pupilMat = mat(0x071522,.18);
+  const scarfMat = mat(0xd7193f,.38), scarfShade = mat(0x9f102e,.48);
+  const gold = mat(0xffd36b,.24,.72), snowMat = mat(0xf4fbff,.92);
+  const whiteFur = mat(0xffffff,.85);
+  const sphereGeo = new T.SphereGeometry(1,40,32);
+  const addSphere = (parent, material, position, scale, zone) => {
+    const mesh = new T.Mesh(sphereGeo,material);
+    mesh.position.set(...position); mesh.scale.set(...scale);
+    mesh.castShadow = true; mesh.receiveShadow = true;
+    if(zone) mesh.userData.zone=zone;
+    parent.add(mesh); return mesh;
+  };
+  const addMesh = (parent, geometry, material, position, rotation) => {
+    const mesh = new T.Mesh(geometry,material);
+    mesh.position.set(...position); if(rotation) mesh.rotation.set(...rotation);
+    mesh.castShadow=true; mesh.receiveShadow=true; parent.add(mesh); return mesh;
+  };
+
+  // A soft, layered snow stage gives the character depth without a heavy scene.
+  const ground = addMesh(scene,new T.CircleGeometry(2.35,64),snowMat,[0,.015,0],[-Math.PI/2,0,0]);
+  ground.receiveShadow=true;
+  const shadow = new T.Mesh(new T.CircleGeometry(.88,48),new T.MeshBasicMaterial({color:0x416b88,transparent:true,opacity:.13,depthWrite:false}));
+  shadow.rotation.x=-Math.PI/2; shadow.position.set(0,.025,0); shadow.scale.set(1.35,.62,1); scene.add(shadow);
+
   const bird = new T.Group(); scene.add(bird);
-  const mat = (color, roughness=.75, metalness=0) => new T.MeshStandardMaterial({ color, roughness, metalness });
-  const dark=mat(0x202c3e), white=mat(0xfffbf4), orange=mat(0xff9d25,.45), blue=mat(0x37aafa,.32), black=mat(0x101827,.3), red=mat(0xc8213b), gold=mat(0xffcf59,.28,.65);
-  const sphere = (parent, material, pos, scale, zone) => { const m=new T.Mesh(new T.SphereGeometry(1,32,24),material); m.position.set(...pos); m.scale.set(...scale); m.castShadow=true; m.userData.zone=zone; parent.add(m); return m; };
-  sphere(bird,dark,[0,1.16,0],[.82,1.05,.58]);
-  sphere(bird,white,[0,1.12,.43],[.61,.82,.23],"belly");
-  const head=new T.Group(); head.position.set(0,2.12,.03); bird.add(head);
-  sphere(head,dark,[0,.2,0],[.76,.73,.62],"head"); sphere(head,white,[0,.12,.43],[.59,.5,.23],"head");
+  const torso = addSphere(bird,feather,[0,1.13,0],[.78,1.08,.59]);
+  torso.scale.set(.79,1.09,.61);
+  addSphere(bird,bellyMat,[0,1.13,.435],[.59,.83,.235],"belly");
+  // Soft cheek patches and the head are separate forms for a readable silhouette.
+  const head = new T.Group(); head.position.set(0,2.12,.025); bird.add(head);
+  addSphere(head,feather,[0,.18,0],[.72,.69,.61],"head");
+  addSphere(head,faceMat,[0,.105,.405],[.555,.465,.245],"head");
+  addSphere(head,faceMat,[-.42,-.005,.30],[.18,.19,.12],"head");
+  addSphere(head,faceMat,[.42,-.005,.30],[.18,.19,.12],"head");
+
   const pupils=[];
-  [-1,1].forEach(s=>{sphere(head,white,[s*.25,.25,.62],[.17,.22,.09],"head");sphere(head,blue,[s*.25,.24,.704],[.092,.125,.042],"head");pupils.push(sphere(head,black,[s*.25,.235,.741],[.047,.073,.025],"head"));sphere(head,white,[s*.25-.025,.282,.767],[.025,.032,.012],"head");});
-  const beak=new T.Mesh(new T.ConeGeometry(.16,.27,5),orange);beak.position.set(0,-.02,.78);beak.rotation.x=Math.PI/2;beak.scale.set(1.08,.8,.72);beak.userData.zone="beak";head.add(beak);
+  [-1,1].forEach(side=>{
+    const eye = new T.Group(); eye.position.set(side*.235,.225,.595); head.add(eye);
+    addSphere(eye,whiteFur,[0,0,0],[.145,.178,.075],"head");
+    addSphere(eye,iris,[.012,-.006,.061],[.086,.112,.035],"head");
+    const pupil=addSphere(eye,pupilMat,[.018,-.012,.089],[.046,.068,.022],"head");
+    addSphere(eye,whiteFur,[-.012,.034,.108],[.022,.027,.012]);
+    pupils.push({mesh:pupil,eye,side});
+  });
+  const beakGroup = new T.Group(); beakGroup.position.set(0,-.055,.68); head.add(beakGroup);
+  addSphere(beakGroup,orange,[0,0,0],[.155,.105,.19],"beak");
+  const beakTip=addMesh(beakGroup,new T.ConeGeometry(.115,.19,7),orangeLight,[0,-.075,.085],[Math.PI,0,0]);
+  beakTip.scale.set(1,.78,.8);
+
+  // Flippers have a shoulder joint, a rounded leading edge and feather tips.
   const wings=[];
-  [-1,1].forEach(s=>{const p=new T.Group();p.position.set(s*.69,1.56,.02);bird.add(p);const w=sphere(p,dark,[s*.16,-.12,0],[.22,.53,.22],"wing");w.rotation.z=s*-.35;wings.push({p,s});});
-  [-1,1].forEach(s=>sphere(bird,orange,[s*.36,.15,.23],[.32,.14,.43]));
-  const scarf=new T.Mesh(new T.TorusGeometry(.55,.12,14,64),red);scarf.rotation.x=Math.PI/2;scarf.position.set(0,1.93,.03);bird.add(scarf);
-  sphere(bird,red,[.43,1.56,.39],[.16,.48,.08]);
-  const brim=new T.Mesh(new T.TorusGeometry(.45,.105,12,48),white);brim.position.set(0,2.83,.02);bird.add(brim);
-  const hat=new T.Mesh(new T.ConeGeometry(.39,.86,32),red);hat.position.set(.02,3.2,0);hat.rotation.z=-.25;bird.add(hat);sphere(bird,white,[.22,2.82,.02],[.16,.16,.16]);
-  const medal=new T.Mesh(new T.CylinderGeometry(.22,.22,.07,40),gold);medal.rotation.x=Math.PI/2;medal.position.set(0,1.43,.67);medal.userData.zone="medal";bird.add(medal);
-  const ray=new T.Raycaster(), pointer=new T.Vector2();let mood="idle",until=0,paused=true,raf=0;
+  [-1,1].forEach(side=>{
+    const pivot=new T.Group(); pivot.position.set(side*.68,1.48,.015); bird.add(pivot);
+    const wing=addSphere(pivot,feather,[side*.13,-.12,0],[.235,.57,.235],"wing");
+    wing.rotation.z=side*-.19;
+    addSphere(pivot,featherLight,[side*.17,-.48,.045],[.145,.19,.18],"wing");
+    wings.push({pivot,side});
+  });
+  // Feet with individual toes.
+  const feet=[];
+  [-1,1].forEach(side=>{
+    const foot=new T.Group(); foot.position.set(side*.34,.19,.2); bird.add(foot);
+    addSphere(foot,orange,[0,0,0],[.23,.105,.28]);
+    for(let toe=-1;toe<=1;toe++) addSphere(foot,orangeLight,[toe*.105,-.025,.19],[.075,.06,.19]);
+    feet.push({foot,side});
+  });
+
+  // A sculpted scarf: neck ring, folded knot and two fluttering tails.
+  const scarf=new T.Group(); scarf.position.set(0,1.91,.02); bird.add(scarf);
+  const collar=addMesh(scarf,new T.TorusGeometry(.49,.105,18,64),scarfMat,[0,0,0],[Math.PI/2,0,0]);
+  collar.scale.set(1,.88,1);
+  addSphere(scarf,scarfShade,[.42,-.04,.12],[.13,.16,.105]);
+  const tailPivot=new T.Group(); tailPivot.position.set(.42,-.12,.14); scarf.add(tailPivot);
+  const tail=addMesh(tailPivot,new T.BoxGeometry(.17,.62,.075),scarfMat,[0,-.29,0],[0,0,-.13]);
+  tail.geometry.translate(0,-.12,0);
+  addMesh(tailPivot,new T.ConeGeometry(.12,.19,4),scarfShade,[.02,-.65,0],[0,0,Math.PI]);
+
+  // Festive beanie with a soft brim, rib detail and pom-pom.
+  const hat=new T.Group(); hat.position.set(0,2.78,.005); hat.rotation.z=-.12; bird.add(hat);
+  addMesh(hat,new T.CylinderGeometry(.39,.34,.13,40),whiteFur,[0,0,0]);
+  const cap=addMesh(hat,new T.ConeGeometry(.34,.77,40),scarfMat,[.045,.42,0],[0,0,-.12]);
+  addSphere(hat,whiteFur,[.015,.83,0],[.12,.12,.12]);
+  for(let y=.08;y<.58;y+=.12){
+    const ring=addMesh(hat,new T.TorusGeometry(.34*(1-y/.95),.012,8,40),scarfShade,[.02,y,0]);
+  }
+
+  // A small medal catches the key light and reacts when tapped.
+  const medalGroup=new T.Group(); medalGroup.position.set(0,1.39,.64); bird.add(medalGroup);
+  addMesh(medalGroup,new T.CylinderGeometry(.19,.19,.055,48),gold,[0,0,0],[Math.PI/2,0,0]);
+  addMesh(medalGroup,new T.ConeGeometry(.065,.12,5),scarfMat,[0,.005,.04],[Math.PI/2,0,0]);
+  medalGroup.userData.zone="medal";
+
+  // A handful of slow snow motes adds depth; count stays deliberately low for phones.
+  const snowCount=34, snowPositions=new Float32Array(snowCount*3);
+  for(let i=0;i<snowCount;i++){snowPositions[i*3]=(Math.random()-.5)*4.7;snowPositions[i*3+1]=Math.random()*4.2;snowPositions[i*3+2]=(Math.random()-.5)*2.2-1;}
+  const snowGeo=new T.BufferGeometry(); snowGeo.setAttribute("position",new T.BufferAttribute(snowPositions,3));
+  const snow=new T.Points(snowGeo,new T.PointsMaterial({color:0xffffff,size:.035,transparent:true,opacity:.78,depthWrite:false}));
+  scene.add(snow);
+
+  const ray=new T.Raycaster(), pointer=new T.Vector2();
+  let mood="idle", until=0, paused=true, raf=0, lastTime=0;
   const clock=new T.Clock();
-  function resize(){const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);camera.aspect=w/h;camera.position.z=w<390?8:7.1;camera.updateProjectionMatrix();renderer.setSize(w,h,false);}
-  const ro=new ResizeObserver(resize);ro.observe(host);resize();
-  renderer.domElement.addEventListener("pointerdown",e=>{const r=renderer.domElement.getBoundingClientRect();pointer.x=(e.clientX-r.left)/r.width*2-1;pointer.y=-((e.clientY-r.top)/r.height*2-1);ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(bird.children,true).find(x=>x.object.userData.zone);if(hit)host.dispatchEvent(new CustomEvent("pingu-touch",{detail:{zone:hit.object.userData.zone}}));else setMood("happy");});
-  function setMood(v){mood=v;until=performance.now()+1500;}
-  function draw(){if(paused)return;raf=requestAnimationFrame(draw);const t=clock.getElapsedTime();if(mood!=="idle"&&performance.now()>until)mood="idle";bird.position.y=Math.sin(t*2)*.045;bird.rotation.y=Math.sin(t*.45)*.08;head.rotation.z=mood==="think"?Math.sin(t*4)*.12:Math.sin(t)*.025;wings.forEach(({p,s})=>{p.rotation.z=(mood==="wave"||mood==="happy")?s*(.38+Math.sin(t*13)*.34):s*(-.08+Math.sin(t*1.6)*.03);});beak.scale.y=mood==="talk"&&Math.sin(t*18)>0?1.2:.8;const blink=t%4.8>4.65&&t%4.8<4.75?0.25:1;pupils.forEach(p=>p.scale.y=.073*blink);renderer.render(scene,camera);}
-  return {mood:setMood,resume(){if(paused){paused=false;clock.start();draw();}},pause(){paused=true;cancelAnimationFrame(raf);}};
+  const reducedMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches||false;
+  function resize(){
+    const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);
+    camera.aspect=w/h; camera.position.z=w<390?8.35:7.8; camera.updateProjectionMatrix();
+    renderer.setSize(w,h,false);
+  }
+  const ro=new ResizeObserver(resize); ro.observe(host); resize();
+  renderer.domElement.setAttribute("aria-label","Interaktivni 3D Pingu pingvin");
+  renderer.domElement.setAttribute("role","img");
+  renderer.domElement.addEventListener("pointerdown",e=>{
+    const rect=renderer.domElement.getBoundingClientRect();
+    pointer.x=(e.clientX-rect.left)/rect.width*2-1;
+    pointer.y=-((e.clientY-rect.top)/rect.height*2-1);
+    ray.setFromCamera(pointer,camera);
+    const hit=ray.intersectObjects(bird.children,true).find(x=>x.object.userData.zone);
+    if(hit) host.dispatchEvent(new CustomEvent("pingu-touch",{detail:{zone:hit.object.userData.zone}}));
+    else setMood("happy");
+  });
+  function setMood(value){mood=value;until=performance.now()+2200;}
+  function draw(){
+    if(paused)return;
+    raf=requestAnimationFrame(draw);
+    const elapsed=clock.getElapsedTime(), dt=Math.min(.04,Math.max(0,elapsed-lastTime)); lastTime=elapsed;
+    if(mood!=="idle"&&performance.now()>until)mood="idle";
+    const wave=mood==="wave"||mood==="happy";
+    const energy=mood==="happy"||mood==="talk"||mood==="wave";
+    bird.position.y=Math.sin(elapsed*2.15)*.035+(energy?Math.abs(Math.sin(elapsed*5.5))*.045:0);
+    bird.rotation.y=Math.sin(elapsed*.48)*.105+(mood==="think"?.12:0);
+    bird.rotation.z=Math.sin(elapsed*1.1)*.018;
+    head.rotation.z=(mood==="think"?Math.sin(elapsed*3.3)*.1:Math.sin(elapsed*1.35)*.018);
+    head.rotation.x=Math.sin(elapsed*.8)*.025+(mood==="talk"?Math.sin(elapsed*10)*.035:0);
+    wings.forEach(({pivot,side})=>{
+      const base=wave?(side===1?-.75:.2):Math.sin(elapsed*1.8+side)*.055;
+      pivot.rotation.z=base+(wave?Math.sin(elapsed*8.5)*.24:Math.sin(elapsed*1.7+side)*.025);
+      pivot.rotation.x=wave?-.22+Math.sin(elapsed*8.5)*.12:Math.sin(elapsed*1.5+side)*.025;
+    });
+    feet.forEach(({foot,side})=>{foot.rotation.x=energy?Math.sin(elapsed*5+side)*.13:Math.sin(elapsed*1.5+side)*.018;});
+    tailPivot.rotation.x=Math.sin(elapsed*4)*.08;
+    tailPivot.rotation.z=-.13+Math.sin(elapsed*3)*.06;
+    beakGroup.scale.y=mood==="talk"?.92+Math.max(0,Math.sin(elapsed*13))*.23:1;
+    const blinkPhase=elapsed%5.1;
+    const blink=blinkPhase>4.82&&blinkPhase<4.98?Math.max(.12,Math.abs(blinkPhase-4.9)*12):1;
+    pupils.forEach(({mesh,eye,side})=>{mesh.scale.y=.068*blink;eye.position.x=side*.235+Math.sin(elapsed*.65)*.012;});
+    const pos=snow.geometry.attributes.position;
+    for(let i=0;i<snowCount;i++){
+      let y=pos.array[i*3+1]-dt*(.22+(i%4)*.055);
+      if(y<0)y=4.2;
+      pos.array[i*3+1]=y;
+    }
+    pos.needsUpdate=true;
+    shadow.material.opacity=.12-Math.min(.045,bird.position.y*.35);
+    if(!reducedMotion) renderer.render(scene,camera);
+    else if(elapsed<.08) renderer.render(scene,camera);
+  }
+  return {
+    mood:setMood,
+    resume(){if(paused){paused=false;clock.start();lastTime=0;draw();}},
+    pause(){paused=true;cancelAnimationFrame(raf);},
+    dispose(){paused=true;cancelAnimationFrame(raf);ro.disconnect();renderer.dispose();snow.geometry.dispose();snow.material.dispose();}
+  };
 }
