@@ -8,7 +8,7 @@ const [widget, css, edge, html] = await Promise.all([
   readFile(new URL("../index.html", import.meta.url), "utf8")
 ]);
 
-const browserSource = widget.replace(/^import\\s+\\{\\s*SUPABASE_URL,\\s*SUPABASE_PUBLISHABLE_KEY\\s*\\}\\s+from\\s+["'][^"']+["'];\\s*/m, "");
+const browserSource = widget.replace(/^import\s+\{\s*SUPABASE_URL,\s*SUPABASE_PUBLISHABLE_KEY\s*\}\s+from\s+["'][^"']+["'];\s*/m, "");
 assert.doesNotThrow(() => new Function(browserSource), "Pingu browser module must remain syntactically valid");
 for (const feature of ["renderAssistantBody", "appendInline", "addNextStepCard(question)", "addFourKmPlanner", "addEvidenceChecklist", "addDailyChallenge", "addCommunityCards"]) {
   assert.ok(widget.includes(feature), `Missing Pingu experience feature: ${feature}`);
