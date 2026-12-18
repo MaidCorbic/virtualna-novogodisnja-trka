@@ -120,7 +120,7 @@ Deno.serve(async (req: Request) => {
       body: JSON.stringify({
         model: MODEL,
         messages: [
-          { role: "system", content: persona(language) + "\\n\\n" + RACE_KNOWLEDGE },
+          { role: "system", content: persona(language) + "\n\n" + RACE_KNOWLEDGE },
           ...history
         ],
         max_completion_tokens: 180,
