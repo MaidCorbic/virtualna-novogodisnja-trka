@@ -471,7 +471,7 @@ async function loadSystemHealth(){
  host.append(mfaCard);
  if(metricsHost){
   metricsHost.replaceChildren();
-  if(metricsError){metricsHost.append(element("p","health-metrics-loading","Operativne metrike nisu dostupne: "+(metricsError.message||"provjeri administratorske dozvole."));}
+  if(metricsError){metricsHost.append(element("p","health-metrics-loading","Operativne metrike nisu dostupne: "+(metricsError.message||"provjeri administratorske dozvole.")));}
   else{
    const m=metrics||{};
    const list=element("div","health-metric-list");
