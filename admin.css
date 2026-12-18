@@ -2151,3 +2151,48 @@ html[data-admin-theme="dark"] .race-chat-admin-mutes h3,html[data-admin-theme="d
  #admin-notifications .notification-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  #admin-notifications .notification-actions .action-button{width:100%;min-width:0}
 }
+
+
+/* ADMIN SECTION RESTORE CONTROLS */
+.admin-section-heading-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-left:auto}
+.admin-section-hide-button,.admin-section-restore-button{min-height:34px;padding:7px 11px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--muted);font-size:10px;font-weight:800;cursor:pointer}
+.admin-section-hide-button:hover,.admin-section-restore-button:hover{border-color:var(--blue);color:var(--blue)}
+.admin-hidden-sections-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--paper-soft)}
+.admin-hidden-sections-bar p{margin:0;color:var(--muted);font-size:10px}
+.admin-hidden-sections-list{display:flex;align-items:center;gap:7px;flex-wrap:wrap;flex:1 1 280px}
+.admin-section-restore-button{min-height:32px}
+@media(max-width:680px){.admin-section-heading-actions{width:100%;justify-content:flex-start;margin:5px 0 0}.admin-section-hide-button{min-height:38px}.admin-hidden-sections-bar{align-items:stretch;flex-direction:column}.admin-hidden-sections-list{display:grid;grid-template-columns:1fr}.admin-section-restore-button{width:100%}}
+
+/* Remove explanatory paragraphs from the admin workspace; keep live status and form validation messages. */
+#dashboard section[id]>.table-footnote,
+#dashboard section[id]>.admin-section-intro,
+#dashboard section[id]>.section-heading>div>p:not(.eyebrow),
+#dashboard .operations-campaign-heading>div>p:not(.eyebrow),
+#dashboard .analytics-card>p{display:none!important}
+
+/* Diploma centre — card-based recognition workflow. */
+#admin-diplomas{border-top:3px solid var(--gold);background:linear-gradient(145deg,color-mix(in srgb,var(--gold-soft) 35%,var(--paper)) 0,var(--paper) 240px)}
+#admin-diplomas>.section-heading{align-items:center;gap:12px}
+#admin-diplomas .diploma-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+#admin-diplomas .diploma-overview-metric{display:flex;min-width:0;flex-direction:column;gap:7px;padding:13px 15px;border:1px solid color-mix(in srgb,var(--gold) 25%,var(--line));border-radius:12px;background:var(--paper)}
+#admin-diplomas .diploma-overview-metric span{color:var(--muted);font-size:10px;font-weight:750}
+#admin-diplomas .diploma-overview-metric strong{color:var(--ink);font-size:25px;line-height:1.1;font-variant-numeric:tabular-nums}
+#admin-diplomas .diploma-center-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#admin-diplomas .diploma-candidate-card{display:flex;min-width:0;flex-direction:column;gap:13px;padding:16px;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;background:var(--paper);box-shadow:0 5px 18px rgba(35,45,60,.045)}
+#admin-diplomas .diploma-candidate-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}
+#admin-diplomas .diploma-candidate-identity{display:grid;gap:4px;min-width:0}
+#admin-diplomas .diploma-candidate-kicker{color:var(--muted);font-size:8px;font-weight:900;letter-spacing:.1em}
+#admin-diplomas .diploma-candidate-identity h3{margin:0;color:var(--ink);font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+#admin-diplomas .diploma-candidate-identity small{color:var(--muted);font-size:10px}
+#admin-diplomas .diploma-status{flex:none;padding:6px 9px;border-radius:99px;font-size:9px;font-weight:850}
+#admin-diplomas .diploma-status.is-approved{background:var(--green-bg);color:var(--green)}
+#admin-diplomas .diploma-status.is-pending{background:var(--amber-bg);color:var(--amber)}
+#admin-diplomas .diploma-distance{display:flex;align-items:baseline;gap:8px;padding:11px 12px;border-radius:11px;background:var(--gold-soft)}
+#admin-diplomas .diploma-distance strong{color:var(--ink);font-size:24px;font-variant-numeric:tabular-nums}
+#admin-diplomas .diploma-distance span{color:var(--muted);font-size:10px}
+#admin-diplomas .diploma-certificate{display:grid;gap:4px}
+#admin-diplomas .diploma-certificate span{color:var(--muted);font-size:8px;font-weight:900;letter-spacing:.08em}
+#admin-diplomas .diploma-certificate strong{color:var(--ink);font-size:11px;overflow-wrap:anywhere}
+#admin-diplomas .diploma-action{width:100%;min-height:42px}
+@media(max-width:760px){#admin-diplomas .diploma-center-grid{grid-template-columns:1fr}}
+@media(max-width:560px){#admin-diplomas{padding:14px!important}#admin-diplomas .diploma-overview{gap:7px}#admin-diplomas .diploma-overview-metric{padding:10px}#admin-diplomas .diploma-overview-metric strong{font-size:20px}#admin-diplomas .diploma-candidate-card{padding:13px}#admin-diplomas>.section-heading{align-items:flex-start;flex-direction:column}#admin-diplomas .admin-heading-actions{width:100%;justify-content:space-between}}

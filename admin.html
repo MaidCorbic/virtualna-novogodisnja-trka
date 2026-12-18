@@ -13,7 +13,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <link rel="icon" href="./assets/favicon.svg?v=20261203-07" type="image/svg+xml" sizes="any">
   <link rel="shortcut icon" href="./assets/favicon.svg?v=20261203-07" type="image/svg+xml">
-  <link rel="stylesheet" href="./admin.css?v=20261218-05">
+  <link rel="stylesheet" href="./admin.css?v=20261218-06">
   <link rel="stylesheet" href="./race-chat.css?v=20261216-02">
   <link rel="stylesheet" href="./admin-refresh.css?v=20261215-04">
   <link rel="stylesheet" href="./admin-operations-redesign.css?v=20261217-01">
@@ -209,8 +209,7 @@
       </section>
       <section class="panel data-panel" id="admin-diplomas">
         <div class="section-heading"><div><p class="eyebrow">PRIZNANJA UČESNICIMA</p><h2>Centar diploma</h2></div><div class="admin-heading-actions"><span class="section-meta" id="diploma-center-count">— kandidata</span><button class="button button-quiet" id="diploma-center-export" type="button">Izvezi evidenciju</button></div></div>
-        <p class="table-footnote">Izdavanje provjerava minimalnu ukupnu distancu i datume iz centralnih postavki događaja. Broj diplome se dodjeljuje jednom i čuva u evidenciji. Dugme za štampu otvara PDF dijalog preglednika.</p>
-        <div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Učesnik</th><th>Kod</th><th>Odobrena distanca</th><th>Status</th><th>Broj diplome</th><th>Radnja</th></tr></thead><tbody id="diploma-center-body"><tr><td colspan="6" class="empty-cell">Podaci će biti učitani.</td></tr></tbody></table></div>
+        <div class="diploma-overview" id="diploma-overview" aria-live="polite"></div><div class="diploma-center-grid" id="diploma-center-grid"><p class="empty-state">Podaci će biti učitani.</p></div>
       </section>
       <section class="panel data-panel" id="admin-quality">
         <div class="section-heading"><div><p class="eyebrow">PROVJERA PODATAKA</p><h2>Kontrola kvaliteta aktivnosti</h2></div><span class="section-meta" id="quality-center-count">Provjera nakon prijave</span></div>
@@ -501,7 +500,7 @@
     </dialog>
   </main>
   <footer class="admin-footer">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</footer>
-  <script type="module" src="./admin.js?v=20261218-04"></script>
+  <script type="module" src="./admin.js?v=20261218-05"></script>
   <script type="module" src="./race-chat-admin.js?v=20261217-07"></script>
   <script type="module" src="./admin-layout.js?v=20261205-03"></script>
   <script type="module" src="./admin-operations-redesign.js?v=20261217-01"></script>

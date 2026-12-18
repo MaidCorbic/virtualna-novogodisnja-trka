@@ -100,39 +100,61 @@ function initAdminSectionVisibility(){
   const heading=section.querySelector(":scope > .section-heading");
   let actions=heading.querySelector(":scope > .admin-section-heading-actions");
   if(!actions){actions=element("div","admin-section-heading-actions");heading.append(actions);}
-  if(!actions.querySelector("button")){
-   const button=element("button","admin-section-hide-button","Sakrij");
-   button.type="button";button.setAttribute("aria-label","Sakrij sekciju "+(heading.querySelector("h2")?.textContent||section.id));
+  let button=actions.querySelector(".admin-section-hide-button");
+  if(!button){
+   button=element("button","admin-section-hide-button","Sakrij");
+   button.type="button";actions.append(button);
    button.addEventListener("click",()=>{
-    const current=readHiddenAdminSections();current.add(section.id);saveHiddenAdminSections(current);
-    section.dataset.adminUserHidden="true";section.hidden=true;updateHiddenAdminSectionsBar();
+    const current=readHiddenAdminSections();
+    if(current.has(section.id)){
+     current.delete(section.id);saveHiddenAdminSections(current);
+     section.hidden=false;delete section.dataset.adminUserHidden;
+    }else{
+     current.add(section.id);saveHiddenAdminSections(current);
+     section.dataset.adminUserHidden="true";section.hidden=true;
+    }
+    updateHiddenAdminSectionsBar();
    });
-   actions.append(button);
   }
-  if(hidden.has(section.id)){section.dataset.adminUserHidden="true";section.hidden=true;}
+  const isHidden=hidden.has(section.id);
+  if(isHidden){section.dataset.adminUserHidden="true";section.hidden=true;}
+  else if(section.dataset.adminUserHidden==="true"){delete section.dataset.adminUserHidden;section.hidden=false;}
+  button.textContent=isHidden?"Prikaži":"Sakrij";
+  button.setAttribute("aria-label",(isHidden?"Prikaži":"Sakrij")+" sekciju "+(heading.querySelector("h2")?.textContent||section.id));
  }
  let bar=$("#admin-hidden-sections-bar");
  if(!bar){
   bar=element("div","admin-hidden-sections-bar");bar.id="admin-hidden-sections-bar";
-  const copy=element("p","","Možeš sakriti sekcije koje trenutno ne koristiš. Izbor ostaje sačuvan nakon osvježavanja stranice.");
-  const show=element("button","button button-quiet","Prikaži skrivene sekcije");show.type="button";show.id="admin-show-hidden-sections";
+  const copy=element("p","","Skrivene sekcije možeš vratiti pojedinačno ili sve odjednom.");
+  const list=element("div","admin-hidden-sections-list");list.id="admin-hidden-sections-list";
+  const show=element("button","button button-quiet","Prikaži sve");show.type="button";show.id="admin-show-hidden-sections";
   show.addEventListener("click",()=>{
    const current=readHiddenAdminSections();
-   for(const id of current){const section=document.getElementById(id);if(section?.dataset.adminUserHidden==="true"){section.hidden=false;delete section.dataset.adminUserHidden;}}
+   for(const id of current){const section=document.getElementById(id);if(section?.dataset.adminUserHidden==="true"){section.hidden=false;delete section.dataset.adminUserHidden;const toggle=section.querySelector(".admin-section-hide-button");if(toggle){toggle.textContent="Sakrij";toggle.setAttribute("aria-label","Sakrij sekciju "+(section.querySelector("h2")?.textContent||id));}}}
    saveHiddenAdminSections(new Set());updateHiddenAdminSectionsBar();
   });
-  bar.append(copy,show);
+  bar.append(copy,list,show);
   const dashboardHeading=root.querySelector(":scope > .dashboard-heading");
   if(dashboardHeading)dashboardHeading.insertAdjacentElement("afterend",bar);
  }
  updateHiddenAdminSectionsBar();
 }
 function updateHiddenAdminSectionsBar(){
- const bar=$("#admin-hidden-sections-bar");if(!bar)return;
- const count=readHiddenAdminSections().size;
- bar.hidden=count===0;
- const button=$("#admin-show-hidden-sections");
- if(button)button.textContent=count?"Prikaži skrivene sekcije ("+count+")":"Prikaži skrivene sekcije";
+ const bar=$("#admin-hidden-sections-bar"),list=$("#admin-hidden-sections-list");if(!bar||!list)return;
+ const hidden=readHiddenAdminSections();
+ const valid=[...hidden].filter(id=>document.getElementById(id)?.dataset.adminUserHidden==="true");
+ bar.hidden=valid.length===0;list.replaceChildren();
+ for(const id of valid){
+  const section=document.getElementById(id),name=section?.querySelector("h2")?.textContent?.trim()||id;
+  const button=element("button","admin-section-restore-button","Prikaži "+name);button.type="button";
+  button.addEventListener("click",()=>{
+   const current=readHiddenAdminSections();current.delete(id);saveHiddenAdminSections(current);
+   if(section){section.hidden=false;delete section.dataset.adminUserHidden;const toggle=section.querySelector(".admin-section-hide-button");if(toggle){toggle.textContent="Sakrij";toggle.setAttribute("aria-label","Sakrij sekciju "+name);}}
+   updateHiddenAdminSectionsBar();
+  });
+  list.append(button);
+ }
+ const all=$("#admin-show-hidden-sections");if(all)all.hidden=valid.length<2;
 }
 
 function cell(content, className = "") {
@@ -815,21 +837,40 @@ async function loadClubCenter(){
  for(const g of clubCenterRows){const tr=document.createElement("tr");const values=[g.name,g.members,new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(g.km)+" km",g.countries||"—",new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(g.members?g.km/g.members:0)+" km"];values.forEach((value,index)=>{const td=cell(value);td.dataset.label=["Sportski klub","Članovi","Odobreni kilometri","Države","Prosjek km / član"][index];if(index===0)td.classList.add("club-name-cell");if(index===1)td.classList.add("club-members-cell");if(index===2)td.classList.add("club-km-cell");tr.append(td);});body.append(tr);}
 }
 async function loadDiplomaCenter(){
- const section=$("#admin-diplomas"),body=$("#diploma-center-body");if(!body)return;if(!adminCan("diplomas.manage")){if(section)section.hidden=true;diplomaCenterRows=[];return;}if(section)section.hidden=false;
+ const section=$("#admin-diplomas"),host=$("#diploma-center-grid");if(!host)return;
+ if(!adminCan("diplomas.manage")){if(section)section.hidden=true;diplomaCenterRows=[];return;}if(section)section.hidden=false;
+ host.replaceChildren(element("p","empty-state","Učitavam kandidate za diplome…"));
  const {data,error}=await raceSupabase.rpc("admin_diploma_candidates");
- if(error){
-  console.error("Diploma candidate table could not be loaded.",error);
-  body.replaceChildren();
-  const tr=document.createElement("tr"),td=cell("Centar diploma nije učitan: "+error.message,"empty-cell");
-  td.colSpan=6;tr.append(td);body.append(tr);
-  const count=$("#diploma-center-count");if(count)count.textContent="Podaci nisu dostupni";
-  return;
- }
+ if(error){console.error("Diploma candidate list could not be loaded.",error);host.replaceChildren(element("p","empty-state","Centar diploma nije učitan: "+error.message));$("#diploma-center-count").textContent="Podaci nisu dostupni";return;}
  diplomaCenterRows=(data||[]).map(p=>({...p,approved_km:Number(p.approved_km||0),certificate:p.certificate_number?{certificate_number:p.certificate_number,revoked_at:p.certificate_revoked_at}:null}));
- body.replaceChildren();$("#diploma-center-count").textContent=diplomaCenterRows.length+" kandidata";
- if(!diplomaCenterRows.length){const tr=document.createElement("tr"),td=cell("Još nema učesnika koji ispunjavaju uslov za diplomu (4 odobrena km u periodu događaja).","empty-cell");td.colSpan=6;tr.append(td);body.append(tr);return;}
- for(const p of diplomaCenterRows){const tr=document.createElement("tr"),person=element("div","");person.append(element("strong","",p.full_name),element("small","secondary-cell",p.achievement_approved?"Diploma odobrena":"Čeka odluku"));const cert=p.certificate&&!p.certificate.revoked_at?p.certificate.certificate_number:(p.certificate?.revoked_at?"Povučena":"—");const action=actionButton(p.achievement_approved?"Poništi odobrenje":"Izdaj diplomu",p.achievement_approved?"reject":"approve",async()=>{await updateAchievement(p,!p.achievement_approved);});action.disabled=!adminCan("diplomas.manage");tr.append(cell(person),cell(p.participant_code),cell(new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(p.approved_km)+" km"),cell(p.achievement_approved?"Odobrena":"Nije odobrena"),cell(cert),cell(action));body.append(tr);}
+ const approved=diplomaCenterRows.filter(p=>p.achievement_approved).length;
+ const issued=diplomaCenterRows.filter(p=>p.certificate&&!p.certificate.revoked_at).length;
+ const count=$("#diploma-center-count");if(count)count.textContent=diplomaCenterRows.length+" kandidata";
+ const overview=$("#diploma-overview");if(overview){
+  overview.replaceChildren();
+  for(const [label,value] of [["Kandidati",diplomaCenterRows.length],["Odobrene diplome",approved],["Izdati brojevi",issued]]){
+   const metric=element("article","diploma-overview-metric");metric.append(element("span","",label),element("strong","",String(value)));overview.append(metric);
+  }
+ }
+ host.replaceChildren();
+ if(!diplomaCenterRows.length){host.append(element("p","empty-state","Još nema učesnika koji ispunjavaju uslov za diplomu (4 odobrena km u periodu događaja)."));return;}
+ const fmt=new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2});
+ for(const p of diplomaCenterRows){
+  const card=element("article","diploma-candidate-card");
+  const top=element("div","diploma-candidate-top");
+  const identity=element("div","diploma-candidate-identity");
+  identity.append(element("span","diploma-candidate-kicker","KANDIDAT ZA PRIZNANJE"),element("h3","",p.full_name||"Učesnik"),element("small","",p.participant_code||"Bez koda"));
+  const status=element("span","diploma-status "+(p.achievement_approved?"is-approved":"is-pending"),p.achievement_approved?"Odobrena":"Čeka odluku");
+  top.append(identity,status);
+  const distance=element("div","diploma-distance");distance.append(element("strong","",fmt.format(p.approved_km)+" km"),element("span","","odobrena distanca"));
+  const cert=p.certificate&&!p.certificate.revoked_at?p.certificate.certificate_number:(p.certificate?.revoked_at?"Povučena":"Još nije izdata");
+  const certificate=element("div","diploma-certificate");certificate.append(element("span","","BROJ DIPLOME"),element("strong","",cert));
+  const action=actionButton(p.achievement_approved?"Poništi odobrenje":"Izdaj diplomu",p.achievement_approved?"reject":"approve",async()=>{await updateAchievement(p,!p.achievement_approved);});
+  action.disabled=!adminCan("diplomas.manage");action.classList.add("diploma-action");
+  card.append(top,distance,certificate,action);host.append(card);
+ }
 }
+
 async function loadQualityCenter(){
  const section=$("#admin-quality"),body=$("#quality-center-body");if(!body)return;
  if(!adminCan("activities.read")){if(section)section.hidden=true;return;}if(section)section.hidden=false;
