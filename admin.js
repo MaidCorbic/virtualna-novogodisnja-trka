@@ -399,35 +399,98 @@ async function loadEmailOutbox(){
  for(const x of emailOutboxRows){const tr=document.createElement("tr"),person=element("div","");person.append(element("strong","",x.recipient_name||"Učesnik"),element("small","secondary-cell",x.recipient_email));const status=element("div","");status.append(element("span","status-pill status-"+(x.status==="sent"?"approved":x.status==="failed"?"rejected":"pending"),({queued:"Na čekanju",sent:"Poslano",failed:"Neuspješno"})[x.status]||x.status));if(x.last_error)status.append(element("small","secondary-cell",x.last_error));const action=element("div","row-actions");if(x.status==="failed"){action.append(actionButton("Pokušaj ponovo","secondary",async()=>{const {error:retryError}=await raceSupabase.from("email_outbox").update({status:"queued",last_error:null,updated_at:new Date().toISOString()}).eq("id",x.id).eq("status","failed");if(retryError){setMessage(dashboardMessage,"E-mail nije vraćen u red: "+retryError.message,"error");return;}await loadEmailOutbox();}));}
  tr.append(cell(person),cell(names[x.template_key]||x.template_key),cell(status),cell(x.attempts+" pokušaja · "+formatDate(x.sent_at||x.created_at,true)),cell(action));setResponsiveCellLabels(tr,["Primalac","Predložak","Status dostave","Pokušaji / vrijeme","Radnja"]);body.append(tr);}
 }
+let systemHealthRunId=0;
+function healthValue(value){return value===null||value===undefined||value===""?"—":String(value);}
+function healthMetric(label,value){
+ const item=element("div","health-metric");
+ item.append(element("span","health-metric-label",label),element("strong","health-metric-value",healthValue(value)));
+ return item;
+}
 async function loadSystemHealth(){
- const section=$("#admin-system-health"),host=$("#admin-health-grid");if(!host)return;if(!adminCan("system.read")){if(section)section.hidden=true;return;}if(section)section.hidden=false;host.replaceChildren(element("p","empty-state","Provjera dostupnosti…"));
- const checks=[["Učesnici","participants"],["Aktivnosti","activity_submissions"],["Kontakt inbox","contact_messages"],["Obavijesti","admin_notifications"],["E-mail red","email_outbox"],["Sigurnosni dnevnik","admin_security_events"]];
- const results=await Promise.all(checks.map(async([label,table])=>{const {count,error}=await raceSupabase.from(table).select("id",{count:"exact",head:true});return{label,ok:!error,count,error:error?.message};}));
- let mfaText="MFA status nije dostupan",mfaCurrentLevel="aal1";try{const m=await raceSupabase.auth.mfa.getAuthenticatorAssuranceLevel(),current=m.data?.currentLevel||"aal1",next=m.data?.nextLevel||current;mfaCurrentLevel=current;mfaText=current==="aal2"?"MFA aktivan (AAL2)":next==="aal2"?"MFA je upisan; sesija još nije AAL2":"MFA nije aktiviran";$("#admin-mfa-status").textContent=mfaText;}catch{$("#admin-mfa-status").textContent=mfaText;}
+ const section=$("#admin-system-health"),host=$("#admin-health-grid"),button=$("#system-health-refresh"),note=$("#system-health-note"),metricsHost=$("#admin-health-metrics");
+ if(!host)return;
+ if(!adminCan("system.read")){if(section)section.hidden=true;return;}
+ if(section)section.hidden=false;
+ const runId=++systemHealthRunId;
+ if(button){button.disabled=true;button.dataset.originalLabel=button.textContent;button.textContent="Provjera u toku…";}
+ host.replaceChildren(element("p","empty-state","Provjeravam dostupnost servisa…"));
+ if(metricsHost)metricsHost.replaceChildren(element("p","health-metrics-loading","Učitavam operativne metrike…"));
+ const checks=[
+  ["Učesnici",()=>raceSupabase.from("participants").select("id",{count:"exact",head:true})],
+  ["Aktivnosti",()=>raceSupabase.from("activity_submissions").select("id",{count:"exact",head:true})],
+  ["Kontakt inbox",()=>raceSupabase.from("contact_messages").select("id",{count:"exact",head:true})],
+  ["Obavijesti",()=>raceSupabase.from("admin_notifications").select("id",{count:"exact",head:true})],
+  ["E-mail red",()=>raceSupabase.from("email_outbox").select("id",{count:"exact",head:true})],
+  ["Sigurnosni dnevnik",()=>raceSupabase.from("admin_security_events").select("id",{count:"exact",head:true})]
+ ];
+ const tableResults=await Promise.all(checks.map(async([label,run])=>{
+  try{const result=await run();return{label,ok:!result.error,count:result.count??null,detail:result.error?.message||"Tabela je dostupna"};}
+  catch(error){return{label,ok:false,count:null,detail:error?.message||"Provjera nije uspjela"};}
+ }));
+ let mfaText="MFA status nije dostupan",mfaCurrentLevel="aal1";
+ try{
+  const {data,error}=await raceSupabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  if(error)throw error;
+  const current=data?.currentLevel||"aal1",next=data?.nextLevel||current;
+  mfaCurrentLevel=current;
+  mfaText=current==="aal2"?"Aktivna MFA sesija (AAL2)":next==="aal2"?"MFA je konfigurisan; sesija čeka AAL2":"MFA nije aktiviran";
+ }catch(error){mfaText="MFA provjera nije uspjela: "+(error?.message||"nepoznata greška");}
+ const mfaStatus=$("#admin-mfa-status");if(mfaStatus)mfaStatus.textContent=mfaText;
  const posture=$("#security-posture-grid");
  if(posture){
   posture.replaceChildren();
-  const aal2=currentLevel=>currentLevel==="aal2";
   const items=[
-   {label:"MFA zaštita",value:mfaText,good:aal2(mfaCurrentLevel),detail:"TOTP faktor i nivo potvrde trenutne sesije."},
+   {label:"MFA zaštita",value:mfaText,good:mfaCurrentLevel==="aal2",detail:"TOTP faktor i nivo potvrde trenutne sesije."},
    {label:"Automatska odjava",value:"Aktivna",good:true,detail:"Sesija se zatvara nakon 12 sati neaktivnosti."},
    {label:"Prijavljeni račun",value:currentUser?.email||"Administrator",good:!!currentUser,detail:"Identitet potvrđen kroz administratorsku autorizaciju."}
   ];
   for(const item of items){const card=element("article","security-posture-card");card.append(element("span","security-posture-kicker",item.good?"ZAŠTITA AKTIVNA":"POTREBNA PAŽNJA"),element("strong","",item.label),element("p","",item.value),element("small","",item.detail));card.classList.toggle("is-warning",!item.good);posture.append(card);}
-  const enroll=$("#mfa-enroll-button");if(enroll){enroll.textContent=mfaText.includes("aktivan")?"MFA je aktivan":"Postavi MFA";enroll.disabled=mfaText.includes("aktivan");}
+  const enroll=$("#mfa-enroll-button");if(enroll){enroll.textContent=mfaCurrentLevel==="aal2"?"MFA je aktivan":"Postavi MFA";enroll.disabled=mfaCurrentLevel==="aal2";}
  }
  const rpcChecks=await Promise.all([
   ["Javna statistika",()=>raceSupabase.rpc("get_public_event_stats")],
   ["Javni imenik učesnika",()=>raceSupabase.rpc("get_public_approved_participants")]
- ].map(async([label,run])=>{try{const {error}=await run();return{label,ok:!error,detail:error?.message||"RPC odgovara"};}catch(e){return{label,ok:false,detail:e?.message||"Provjera nije uspjela"};}}));
- let storageCheck={label:"Privatno spremište dokaza",ok:false,detail:"Provjera nije dostupna"};
- const metricsHost=$("#admin-health-metrics");if(metricsHost){const {data:metrics,error:metricsError}=await raceSupabase.rpc("admin_control_centre_metrics");if(metricsError)metricsHost.textContent="Detaljna mjerenja nisu dostupna za ovu ulogu.";else{const m=metrics||{};metricsHost.textContent="Baza: "+m.participants+" učesnika · "+m.activities+" aktivnosti · "+m.contacts+" poruka · "+m.pending_activities+" aktivnosti na čekanju · "+m.failed_emails+" neuspjelih e-mailova · "+m.queued_emails+" e-mailova na čekanju · "+m.unissued_certificates+" kandidata za diplomu · CRON: "+(m.cron_available?"dostupan":"nije instaliran")+". Najstariji e-mail na čekanju: "+formatDate(m.oldest_queued_email_at,true)+". Posljednja aktivnost: "+formatDate(m.latest_activity_at,true)+".";}}
- try{const {data,error}=await raceSupabase.storage.from("activity-proofs").list("",{limit:1});storageCheck={label:"Privatno spremište dokaza",ok:!error,detail:error?"Provjera nije uspjela: "+error.message:"Bucket je dostupan (privatni fajlovi nisu javno izlistani)"};}catch(e){storageCheck.detail=e?.message||"Provjera nije uspjela";}
- results.push(...rpcChecks.map(x=>({...x,count:null,error:x.detail})),storageCheck);
- for(const x of results){const card=element("article","health-item");card.append(element("span","health-indicator "+(x.ok?"is-ok":"is-error"),x.ok?"DOSTUPNO":"GREŠKA"),element("strong","",x.label),element("small","",x.ok?"Veza uspješna · "+(x.count??"—")+" zapisa":x.error||"Provjera nije uspjela"));host.append(card);}
- const card=element("article","health-item");card.append(element("span","health-indicator "+(mfaText.includes("aktivan")?"is-ok":"is-warning"),"SIGURNOST"),element("strong","","MFA / sesija"),element("small","",mfaText));host.append(card);
- $("#system-health-note").textContent="Provjereno: "+formatDate(new Date().toISOString(),true)+". Provjere ne zamjenjuju Supabase Security Advisor niti potvrdu tajni i rasporeda u Dashboardu.";
+ ].map(async([label,run])=>{try{const {error}=await run();return{label,ok:!error,detail:error?.message||"RPC odgovara"};}catch(error){return{label,ok:false,detail:error?.message||"Provjera nije uspjela"};}}));
+ let storageResult;
+ try{const {error}=await raceSupabase.storage.from("activity-proofs").list("",{limit:1});storageResult={label:"Privatno spremište dokaza",ok:!error,detail:error?.message||"Privatni bucket je dostupan"};}
+ catch(error){storageResult={label:"Privatno spremište dokaza",ok:false,detail:error?.message||"Provjera nije uspjela"};}
+ let metrics=null,metricsError=null;
+ try{const result=await raceSupabase.rpc("admin_control_centre_metrics");metrics=result.data;metricsError=result.error;}
+ catch(error){metricsError=error;}
+ if(runId!==systemHealthRunId)return;
+ const allResults=[...tableResults,...rpcChecks,storageResult];
+ host.replaceChildren();
+ for(const item of allResults){
+  const card=element("article","health-item");
+  card.append(element("span","health-indicator "+(item.ok?"is-ok":"is-error"),item.ok?"DOSTUPNO":"GREŠKA"),element("strong","",item.label),element("small","",item.ok?(item.count===null||item.count===undefined?item.detail:"Veza uspješna · "+item.count+" zapisa"):item.detail));
+  host.append(card);
+ }
+ const mfaCard=element("article","health-item");
+ const mfaGood=mfaCurrentLevel==="aal2";
+ mfaCard.append(element("span","health-indicator "+(mfaGood?"is-ok":"is-warning"),mfaGood?"ZAŠTIĆENO":"PAŽNJA"),element("strong","","MFA / sesija"),element("small","",mfaText));
+ host.append(mfaCard);
+ if(metricsHost){
+  metricsHost.replaceChildren();
+  if(metricsError){metricsHost.append(element("p","health-metrics-loading","Operativne metrike nisu dostupne: "+(metricsError.message||"provjeri administratorske dozvole.")));}
+  else{
+   const m=metrics||{};
+   const list=element("div","health-metric-list");
+   [
+    ["Učesnici",m.participants],["Aktivnosti",m.activities],["Poruke",m.contacts],
+    ["Aktivnosti na čekanju",m.pending_activities],["Neuspjeli e-mailovi",m.failed_emails],
+    ["E-mailovi na čekanju",m.queued_emails],["Kandidati za diplome",m.unissued_certificates]
+   ].forEach(([label,value])=>list.append(healthMetric(label,value)));
+   const cron=m.cron_available===true?"Dostupan":m.cron_available===false?"Nije instaliran":"Nije potvrđen";
+   list.append(healthMetric("CRON status",cron));
+   metricsHost.append(list);
+   const dates=element("p","health-metrics-dates","Najstariji e-mail na čekanju: "+(m.oldest_queued_email_at?formatDate(m.oldest_queued_email_at,true):"—")+" · Posljednja aktivnost: "+(m.latest_activity_at?formatDate(m.latest_activity_at,true):"—"));
+   metricsHost.append(dates);
+  }
+ }
+ if(note)note.textContent="Posljednja provjera: "+formatDate(new Date().toISOString(),true)+". Provjere ne zamjenjuju Supabase Security Advisor niti potvrdu tajni i rasporeda u Dashboardu.";
+ if(button){button.disabled=false;button.textContent=button.dataset.originalLabel||"Pokreni provjeru";}
 }
+
 let pendingMfaFactorId=null;
 async function beginMfaEnrollment(){
  const button=$("#mfa-enroll-button"),panel=$("#mfa-enroll-panel");button.disabled=true;setMessage($("#mfa-message"),"Priprema MFA QR koda…");
