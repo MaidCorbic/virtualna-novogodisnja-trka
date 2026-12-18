@@ -7,7 +7,7 @@ const words = {
   bs: {
     hello: "Zdravo! Ja sam Pingu, tvoj prijatelj na trci. Kako ti mogu uljepšati dan?",
     placeholder: "Napiši poruku Pinguu…",
-    note: "Osnovni odgovori su lokalni. Za otvoreni AI razgovor potreban je siguran serverski endpoint.",
+    note: "AI razgovor koristi siguran serverski servis kada je aktivan; historija ostaje samo u ovoj sesiji.",
     micError: "Glasovni unos nije dostupan u ovom pregledniku.",
     replies: [
       [/zdravo|ćao|cao|hej/i, "Zdravo, prijatelju! Baš mi je drago što si tu!"],
@@ -21,7 +21,7 @@ const words = {
   en: {
     hello: "Hi! I'm Pingu, your race friend. How can I make your day better?",
     placeholder: "Write a message to Pingu…",
-    note: "Starter replies run locally. Open-ended AI chat requires a secure server endpoint.",
+    note: "AI chat uses a secure server service when enabled; conversation history stays in this page session.",
     micError: "Voice input is not available in this browser.",
     replies: [
       [/hello|hi|hey/i, "Hello, friend! I'm so happy you're here!"],
@@ -36,8 +36,10 @@ const words = {
 
 function createWidget(sceneFactory) {
   if (document.getElementById("pingu-mascot")) return;
-  const style = document.createElement("link");
-  style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-01"; document.head.appendChild(style);
+  if (!document.querySelector('link[href*="pingu-widget.css"]')) {
+    const style = document.createElement("link");
+    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-01"; document.head.appendChild(style);
+  }
   const root = document.createElement("aside");
   root.id = "pingu-mascot"; root.className = "pingu-widget";
   root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false">🐧<i></i></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header><div class="pingu-avatar">🐧</div><div><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button data-close type="button" aria-label="Zatvori">×</button></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><button data-mic type="button" aria-label="Govorni unos">🎙</button><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
