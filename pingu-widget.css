@@ -108,3 +108,40 @@ html[data-theme="dark"] .pingu-medal-grid>div,html[data-palette="dark"] .pingu-m
 html[data-theme="dark"] .pingu-medal-grid>div.is-earned,html[data-palette="dark"] .pingu-medal-grid>div.is-earned{background:linear-gradient(145deg,#59491f,#806525);color:#fff0b8}
 @media(max-width:390px){.pingu-toolbar{gap:5px;padding:6px}.pingu-toolbar button{padding:6px 8px;font-size:9px}.pingu-form-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.pingu-toolbar button,.pingu-tool-card button{transition:none!important}}
+
+
+/* Pingu 2D illustration redesign — no WebGL, no external 3D runtime */
+.pingu-stage{flex-basis:184px;height:184px;background:radial-gradient(ellipse at 50% 78%,#fff 0,#edf8ff 48%,#c9e8f6 100%)}
+.pingu-stage:before{opacity:.55}
+.pingu-stage canvas{display:none!important}
+.pingu-stage-2d{--pingu-feather:#172b42;--pingu-scarf:#d7193f;cursor:default}
+.pingu-2d-scene{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+.pingu-illustration{position:relative;z-index:1;width:min(210px,78%);height:164px;overflow:visible;cursor:pointer;filter:drop-shadow(0 8px 10px #25465c18)}
+.pingu-bird{transform:translateY(var(--pingu-bob,0px)) rotate(var(--pingu-tilt,0deg));transform-origin:50% 55%;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.pingu-illustration [fill="url(#pingu-body)"]{fill:var(--pingu-feather)}
+.pingu-illustration [fill="url(#pingu-scarf)"]{fill:var(--pingu-scarf)}
+.pingu-left-wing,.pingu-right-wing{transform-box:fill-box;transform-origin:50% 10%;transition:transform .3s ease}
+.pingu-eyes{transform-box:fill-box;transform-origin:center;transition:transform .12s ease}
+.pingu-ground-shadow{position:absolute;z-index:0;bottom:21px;width:105px;height:13px;border-radius:50%;background:#315b7730;filter:blur(5px);animation:pingu-shadow 2.6s ease-in-out infinite}
+.pingu-snow{position:absolute;inset:-30px 0 0;pointer-events:none;background-image:radial-gradient(circle,#fff 0 1.5px,transparent 2px),radial-gradient(circle,#fff 0 1px,transparent 1.5px);background-size:53px 61px,79px 83px;background-position:10px 3px,32px 24px;opacity:.65}
+.pingu-snow-a{animation:pingu-snowfall 8s linear infinite}
+.pingu-snow-b{opacity:.35;transform:scale(1.3);animation:pingu-snowfall 12s linear infinite reverse}
+.pingu-2d-hint{position:absolute!important;bottom:7px!important;left:50%!important;z-index:3;transform:translateX(-50%)!important;padding:5px 10px!important;border:1px solid #fff!important;border-radius:20px!important;background:#ffffffd9!important;color:#24516f!important;font-size:9px!important;font-weight:750!important;white-space:nowrap!important;pointer-events:none}
+.pingu-stage-2d[data-mood="dance"] .pingu-bird{animation:pingu-dance .55s ease-in-out infinite alternate}
+.pingu-stage-2d[data-mood="run"] .pingu-bird{animation:pingu-run .22s ease-in-out infinite alternate}
+.pingu-stage-2d[data-mood="celebrate"] .pingu-bird{animation:pingu-celebrate .42s ease-in-out infinite alternate}
+.pingu-stage-2d[data-mood="wave"] .pingu-left-wing,.pingu-stage-2d[data-mood="happy"] .pingu-left-wing{transform:rotate(-34deg) translateY(-7px)}
+.pingu-stage-2d[data-mood="wave"] .pingu-right-wing,.pingu-stage-2d[data-mood="happy"] .pingu-right-wing{transform:rotate(34deg) translateY(-7px)}
+.pingu-stage-2d[data-costume="winter"] .pingu-scarf{filter:hue-rotate(145deg) saturate(.9)}
+.pingu-stage-2d[data-costume="holiday"] .pingu-scarf{filter:hue-rotate(105deg) saturate(.9)}
+.pingu-stage-2d[data-costume="night"] .pingu-scarf{filter:hue-rotate(205deg) saturate(.8)}
+.pingu-stage-2d[data-costume="winter"] .pingu-hat path:first-child{fill:#168fc4}
+.pingu-stage-2d[data-costume="holiday"] .pingu-hat path:first-child{fill:#14805e}
+.pingu-stage-2d[data-costume="night"] .pingu-hat path:first-child{fill:#7554c8}
+@keyframes pingu-snowfall{from{background-position:10px -20px,32px 0}to{background-position:35px 190px,5px 210px}}
+@keyframes pingu-shadow{0%,100%{transform:scaleX(1);opacity:.65}50%{transform:scaleX(.78);opacity:.35}}
+@keyframes pingu-dance{from{transform:translateY(-3px) rotate(-4deg)}to{transform:translateY(-10px) rotate(4deg)}}
+@keyframes pingu-run{from{transform:translateY(-3px) rotate(-3deg)}to{transform:translateY(-12px) rotate(3deg)}}
+@keyframes pingu-celebrate{from{transform:translateY(-4px) rotate(-3deg) scale(1)}to{transform:translateY(-15px) rotate(3deg) scale(1.035)}}
+@media(max-width:480px){.pingu-stage{flex-basis:170px;height:170px}.pingu-illustration{width:min(196px,78%);height:151px}}
+@media(prefers-reduced-motion:reduce){.pingu-snow,.pingu-ground-shadow,.pingu-stage-2d[data-mood] .pingu-bird{animation:none!important}.pingu-bird,.pingu-left-wing,.pingu-right-wing{transition:none!important}}
