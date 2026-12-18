@@ -1994,3 +1994,7 @@ raceSupabase.auth.onAuthStateChange((event, session) => {
     pendingAdminMfaUser=null; pendingAdminMfaChallenge=null;
   }
 });
+
+
+// Build persistent hide controls for every dashboard section.
+initAdminSectionVisibility();
