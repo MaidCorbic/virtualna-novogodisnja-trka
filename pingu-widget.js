@@ -41,11 +41,11 @@ function createWidget(sceneFactory) {
   if (document.getElementById("pingu-mascot")) return;
   if (!document.querySelector('link[href*="pingu-widget.css"]')) {
     const style = document.createElement("link");
-    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-08"; document.head.appendChild(style);
+    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-10"; document.head.appendChild(style);
   }
   const root = document.createElement("aside");
   root.id = "pingu-mascot"; root.className = "pingu-widget";
-  root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false">🐧<i></i></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header><div class="pingu-avatar">🐧</div><div><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button data-clear type="button" aria-label="Obriši razgovor" title="Obriši razgovor">↺</button><button data-close type="button" aria-label="Zatvori">×</button></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-cards" data-cards aria-live="polite"></div><div class="pingu-prompts" data-prompts aria-label="Prijedlozi pitanja"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><button data-mic type="button" aria-label="Govorni unos">🎙</button><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
+  root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false">🐧<i></i></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header><div class="pingu-avatar">🐧</div><div><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button data-clear type="button" aria-label="Obriši razgovor" title="Obriši razgovor">↺</button><button data-close type="button" aria-label="Zatvori">×</button></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><nav class="pingu-toolbar"><button type="button" data-tool="guide">Vodič</button><button type="button" data-tool="coach">Trener</button><button type="button" data-tool="badges">Značke</button><button type="button" data-tool="style">Izgled</button><button type="button" data-tool="dance">Zapleši</button><button type="button" data-voice-toggle>🔊</button></nav><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-cards" data-cards aria-live="polite"></div><div class="pingu-prompts" data-prompts aria-label="Prijedlozi pitanja"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><button data-mic type="button" aria-label="Govorni unos">🎙</button><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
   document.body.appendChild(root);
   const $ = s => root.querySelector(s);
   // Storage can be blocked in privacy-restricted mobile browsers; it must never prevent the launcher from wiring its click handlers.
@@ -54,7 +54,7 @@ function createWidget(sceneFactory) {
     set(key, value) { try { window.localStorage.setItem(key, value); } catch { /* Optional preference only. */ } }
   };
   let lang = safeStorage.get("pingu-language") || ((document.documentElement.lang || "bs").startsWith("en") ? "en" : "bs");
-  let scene = null, opened = false, recognition = null;
+  let scene = null, opened = false, recognition = null, voiceEnabled = safeStorage.get("pingu-voice") !== "off";
   const conversation = [];
   let typingNode = null;
 
@@ -90,7 +90,38 @@ function createWidget(sceneFactory) {
     $("[data-messages]").appendChild(typingNode); $("[data-messages]").scrollTop = $("[data-messages]").scrollHeight;
   };
   const hideTyping = () => { typingNode?.remove(); typingNode = null; };
+
   const clearCards = () => { $("[data-cards]").replaceChildren(); };
+  const toolCard = () => { const c=document.createElement("article");c.className="pingu-feature-card pingu-tool-card";$("[data-cards]").append(c);return c; };
+  const progressKey="pingu-progress-v1";
+  const readProgress=()=>{try{const v=JSON.parse(safeStorage.get(progressKey)||"{}");return {km:Math.max(0,Number(v.km)||0),entries:Array.isArray(v.entries)?v.entries:[]};}catch{return {km:0,entries:[]};}};
+  const showCoach=()=>{
+    const en=lang==="en",c=toolCard(),tag=document.createElement("small"),title=document.createElement("strong"),copy=document.createElement("p"),grid=document.createElement("div"),days=document.createElement("select"),pace=document.createElement("input"),out=document.createElement("div"),btn=document.createElement("button");
+    tag.textContent=en?"INTERACTIVE COACH":"INTERAKTIVNI TRENER";title.textContent=en?"Your 4 km training plan":"Tvoj plan za 4 km";copy.textContent=en?"Choose available days and a comfortable pace.":"Odaberi broj dana i ugodan tempo.";
+    grid.className="pingu-form-grid";[2,3,4,5,6,7].forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent=n+" "+(en?"days":"dana");days.append(o);});
+    pace.type="number";pace.min="3";pace.max="20";pace.step=".5";pace.value="8";pace.setAttribute("aria-label",en?"Pace in minutes per kilometre":"Tempo u minutama po kilometru");
+    grid.append(days,pace);out.className="pingu-tool-result";out.setAttribute("aria-live","polite");btn.type="button";btn.textContent=en?"Build plan + calculate pace":"Napravi plan i izračunaj tempo";
+    btn.addEventListener("click",()=>{const d=Number(days.value),p=Number(pace.value);if(!Number.isFinite(p)||p<3||p>20){out.textContent=en?"Enter a pace from 3 to 20 min/km.":"Unesi tempo od 3 do 20 min/km.";return;}const secs=Math.round(p*4*60),m=Math.floor(secs/60),ss=secs%60;out.textContent=(en?"4 km estimate: ":"Procjena za 4 km: ")+m+" min "+String(ss).padStart(2,"0")+" s. "+(en?"Weekly sessions: ":"Sedmični treninzi: ")+Array.from({length:d},()=>((4/d).toFixed(2).replace(/\\.?0+$/,""))+" km").join(" + ");scene?.mood("run");});
+    c.append(tag,title,copy,grid,btn,out);
+    const note=document.createElement("small");note.className="pingu-feature-note";note.textContent=en?"Training suggestion only; adjust effort and recovery to your fitness.":"Plan je informativan; prilagodi opterećenje kondiciji i oporavku.";c.append(note);
+  };
+  const showBadges=()=>{
+    const en=lang==="en",p=readProgress(),c=toolCard(),tag=document.createElement("small"),title=document.createElement("strong"),summary=document.createElement("p"),level=document.createElement("div"),grid=document.createElement("div"),form=document.createElement("form"),input=document.createElement("input"),btn=document.createElement("button");
+    tag.textContent=en?"YOUR COLLECTION":"TVOJA KOLEKCIJA";title.textContent=en?"Badges and levels":"Značke i nivoi";summary.textContent=(en?"Locally logged: ":"Lokalno evidentirano: ")+p.km.toFixed(2)+" km";
+    level.className="pingu-level";level.textContent=(en?"LEVEL: ":"NIVO: ")+(p.km>=50?"Legenda":p.km>=25?"Maratonac":p.km>=10?"Istraživač":p.km>=4?"Finisher":"Početnik");
+    grid.className="pingu-medal-grid";[[4,"🥉 4 km"],[10,"🥈 10 km"],[25,"🥇 25 km"],[50,"🏆 50 km"]].forEach(([n,label])=>{const item=document.createElement("div");item.textContent=label;item.className=p.km>=n?"is-earned":"";grid.append(item);});
+    form.className="pingu-log-form";input.type="number";input.min=".1";input.max="100";input.step=".1";input.required=true;input.placeholder=en?"Add kilometres":"Dodaj kilometre";btn.type="submit";btn.textContent=en?"Log activity":"Evidentiraj aktivnost";form.append(input,btn);
+    form.addEventListener("submit",e=>{e.preventDefault();const km=Number(input.value);if(!Number.isFinite(km)||km<=0||km>100)return;const n=readProgress();n.km=Math.round((n.km+km)*100)/100;n.entries.push({km,date:new Date().toISOString().slice(0,10)});safeStorage.set(progressKey,JSON.stringify(n));scene?.mood("celebrate");clearCards();showBadges();});
+    c.append(tag,title,summary,level,grid,form);const note=document.createElement("small");note.className="pingu-feature-note";note.textContent=en?"This personal tracker stays in this browser and does not submit official results.":"Lični brojač ostaje u ovom pregledniku i ne šalje zvanične rezultate.";c.append(note);
+  };
+  const showStyle=()=>{
+    const en=lang==="en",c=toolCard(),tag=document.createElement("small"),title=document.createElement("strong"),grid=document.createElement("div");tag.textContent=en?"SEASONAL OUTFITS":"SEZONSKI KOSTIMI";title.textContent=en?"Choose Pingu's look":"Odaberi Pinguov izgled";grid.className="pingu-style-options";
+    [["classic",en?"Classic":"Klasični"],["winter",en?"Ice blue":"Ledeno plavi"],["holiday",en?"Holiday green":"Novogodišnji"],["night",en?"Midnight":"Ponoćni"]].forEach(([key,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",()=>{safeStorage.set("pingu-style",key);scene?.setStyle?.(key);$("[data-stage]").dataset.costume=key;grid.querySelectorAll("button").forEach(x=>x.classList.toggle("is-selected",x===b));scene?.mood("happy");});b.classList.toggle("is-selected",safeStorage.get("pingu-style")===key);grid.append(b);});
+    c.append(tag,title,grid);const saved=safeStorage.get("pingu-style")||"classic";scene?.setStyle?.(saved);$("[data-stage]").dataset.costume=saved;
+  };
+  const showGuide=()=>{const en=lang==="en",c=toolCard(),tag=document.createElement("small"),title=document.createElement("strong"),copy=document.createElement("p"),links=document.createElement("div");tag.textContent=en?"RACE NAVIGATOR":"VODIČ KROZ TRKU";title.textContent=en?"Where would you like to go?":"Kuda želiš dalje?";copy.textContent=en?"Jump directly to an official section.":"Otvori direktno zvaničnu sekciju stranice.";links.className="pingu-guide-links";[["Prijava","prijava"],["Pravila","pravila"],["Rokovi","rokovi"],["Dostava aktivnosti","dostava-aktivnosti"],["Rezultati","rezultati"],["FAQ","pitanja"],["Kontakt","kontakt"]].forEach(([label,id])=>{const a=document.createElement("a");a.href="#"+id;a.textContent=label;links.append(a);});c.append(tag,title,copy,links);};
+  const showTool=key=>{clearCards();if(key==="guide")showGuide();if(key==="coach")showCoach();if(key==="badges")showBadges();if(key==="style")showStyle();$("[data-cards]").scrollTop=0;};
+
   const addActionCard = (eyebrow, title, description, href, action) => {
     const card=document.createElement("article"); card.className="pingu-action-card";
     const tag=document.createElement("small"); tag.textContent=eyebrow;
@@ -255,7 +286,7 @@ function createWidget(sceneFactory) {
     $("[data-messages]").scrollTop=$("[data-messages]").scrollHeight;
   };
   const say = text => {
-    if (!("speechSynthesis" in window)) return;
+    if (!voiceEnabled || !("speechSynthesis" in window)) return;
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text); u.lang = lang === "en" ? "en-US" : "bs-BA"; u.rate = .94; u.pitch = 1.1;
     const voices = speechSynthesis.getVoices();
@@ -270,6 +301,7 @@ function createWidget(sceneFactory) {
     const prompts = $("[data-prompts]"); prompts.replaceChildren();
     words[lang].prompts.forEach(label => { const button = document.createElement("button"); button.type = "button"; button.textContent = label; button.addEventListener("click", () => send(label)); prompts.appendChild(button); });
     $("[data-hint]").textContent = lang === "en" ? "Tap me and see how I react!" : "Dodirni me i pogledaj kako reagujem!";
+    $("[data-tool=guide]").textContent=lang==="en"?"Guide":"Vodič";$("[data-tool=coach]").textContent=lang==="en"?"Coach":"Trener";$("[data-tool=badges]").textContent=lang==="en"?"Badges":"Značke";$("[data-tool=style]").textContent=lang==="en"?"Look":"Izgled";$("[data-tool=dance]").textContent=lang==="en"?"Dance":"Zapleši";$("[data-voice-toggle]").textContent=voiceEnabled?"🔊":"🔇";
   };
   const touch = zone => {
     const reactions = {
@@ -342,7 +374,7 @@ function createWidget(sceneFactory) {
         scene = { mood() {}, pause() {}, resume() {} };
       }
     }
-    scene?.resume(); setTimeout(() => $("[data-input]").focus(), 80);
+    scene?.setStyle?.(safeStorage.get("pingu-style")||"classic"); scene?.resume(); setTimeout(() => $("[data-input]").focus(), 80);
   };
   const close = () => {
     opened = false; $(".pingu-panel").hidden = true; $(".pingu-launcher").setAttribute("aria-expanded", "false"); scene?.pause();
@@ -364,12 +396,20 @@ function createWidget(sceneFactory) {
     const API = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!API) { $("[data-status]").textContent = words[lang].micError; return; }
     if (recognition) { recognition.stop(); recognition = null; return; }
-    recognition = new API(); recognition.lang = lang === "en" ? "en-US" : "bs-BA"; recognition.interimResults = false;
-    recognition.onresult = e => send(e.results[0][0].transcript);
+    recognition = new API(); recognition.lang = lang === "en" ? "en-US" : "bs-BA"; recognition.interimResults = true; recognition.continuous = false;
+    recognition.onresult = e => { const result=e.results[e.results.length-1]; if(result.isFinal) send(result[0].transcript); else $("[data-status]").textContent=result[0].transcript; };
     recognition.onerror = () => { $("[data-status]").textContent = words[lang].micError; };
-    recognition.onend = () => { recognition = null; };
+    recognition.onend = () => { recognition = null; $("[data-status]").textContent=lang==="en"?"Ready to chat":"Tu sam za razgovor"; };
     recognition.start(); $("[data-status]").textContent = lang === "en" ? "Listening…" : "Slušam…";
   });
+
+  $("[data-tool=guide]").addEventListener("click",()=>showTool("guide"));
+  $("[data-tool=coach]").addEventListener("click",()=>showTool("coach"));
+  $("[data-tool=badges]").addEventListener("click",()=>showTool("badges"));
+  $("[data-tool=style]").addEventListener("click",()=>showTool("style"));
+  $("[data-tool=dance]").addEventListener("click",()=>{scene?.mood("dance");$("[data-status]").textContent=lang==="en"?"Pingu is dancing!":"Pingu pleše!";});
+  $("[data-voice-toggle]").addEventListener("click",()=>{voiceEnabled=!voiceEnabled;safeStorage.set("pingu-voice",voiceEnabled?"on":"off");if(!voiceEnabled&&"speechSynthesis"in window)speechSynthesis.cancel();refreshLang();});
+
   $("[data-stage]").addEventListener("pingu-touch", e => touch(e.detail.zone));
   refreshLang();
 }
@@ -529,17 +569,18 @@ function createScene(T, host) {
     raf=requestAnimationFrame(draw);
     const elapsed=clock.getElapsedTime(), dt=Math.min(.04,Math.max(0,elapsed-lastTime)); lastTime=elapsed;
     if(mood!=="idle"&&performance.now()>until)mood="idle";
-    const wave=mood==="wave"||mood==="happy";
-    const energy=mood==="happy"||mood==="talk"||mood==="wave";
-    bird.position.y=Math.sin(elapsed*2.15)*.035+(energy?Math.abs(Math.sin(elapsed*5.5))*.045:0);
-    bird.rotation.y=Math.sin(elapsed*.48)*.105+(mood==="think"?.12:0);
+    const wave=mood==="wave"||mood==="happy"||mood==="celebrate";
+    const dancing=mood==="dance", running=mood==="run", celebrating=mood==="celebrate";
+    const energy=mood==="happy"||mood==="talk"||mood==="wave"||dancing||running||celebrating;
+    bird.position.y=Math.sin(elapsed*(running?10:dancing?5.5:2.15))*(running?.075:.035)+(energy?Math.abs(Math.sin(elapsed*(running?10:5.5)))*.045:0);
+    bird.rotation.y=Math.sin(elapsed*(dancing?4:running?2.4:.48))*(dancing?.28:.105)+(mood==="think"?.12:0);
     bird.rotation.z=Math.sin(elapsed*1.1)*.018;
     head.rotation.z=(mood==="think"?Math.sin(elapsed*3.3)*.1:Math.sin(elapsed*1.35)*.018);
     head.rotation.x=Math.sin(elapsed*.8)*.025+(mood==="talk"?Math.sin(elapsed*10)*.035:0);
     wings.forEach(({pivot,side})=>{
-      const base=wave?(side===1?-.75:.2):Math.sin(elapsed*1.8+side)*.055;
-      pivot.rotation.z=base+(wave?Math.sin(elapsed*8.5)*.24:Math.sin(elapsed*1.7+side)*.025);
-      pivot.rotation.x=wave?-.22+Math.sin(elapsed*8.5)*.12:Math.sin(elapsed*1.5+side)*.025;
+      const base=wave?(side===1?-.75:.2):dancing?side*.55:running?side*.28:Math.sin(elapsed*1.8+side)*.055;
+      pivot.rotation.z=base+(wave||dancing?Math.sin(elapsed*(dancing?7:8.5))*(dancing?.35:.24):running?Math.sin(elapsed*10+side)*.28:Math.sin(elapsed*1.7+side)*.025);
+      pivot.rotation.x=wave?-.22+Math.sin(elapsed*8.5)*.12:dancing?Math.sin(elapsed*7+side)*.24:running?Math.sin(elapsed*10+side)*.2:Math.sin(elapsed*1.5+side)*.025;
     });
     feet.forEach(({foot,side})=>{foot.rotation.x=energy?Math.sin(elapsed*5+side)*.13:Math.sin(elapsed*1.5+side)*.018;});
     tailPivot.rotation.x=Math.sin(elapsed*4)*.08;
@@ -561,6 +602,7 @@ function createScene(T, host) {
   }
   return {
     mood:setMood,
+    setStyle(style){const palette={classic:[0x172b42,0xd7193f],winter:[0x173e59,0x168fc4],holiday:[0x172b42,0x14805e],night:[0x101a35,0x7554c8]};const p=palette[style]||palette.classic;feather.color.setHex(p[0]);featherLight.color.setHex(p[0]);scarfMat.color.setHex(p[1]);scarfShade.color.setHex(p[1]);},
     resume(){if(paused){paused=false;clock.start();lastTime=0;draw();}},
     pause(){paused=true;cancelAnimationFrame(raf);},
     dispose(){paused=true;cancelAnimationFrame(raf);ro.disconnect();renderer.dispose();snow.geometry.dispose();snow.material.dispose();}
