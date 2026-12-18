@@ -221,7 +221,7 @@ function renderPagination(container, total, page, pageSize, onPageChange) {
 function downloadCsv(filename, rows) {
   const quote = value => {
     let safe = String(value ?? "");
-    if (/^[\\s\\u0000-\\u001f]*[=+@-]/.test(safe)) safe = "'" + safe;
+    if (/^[\s\\u0000-\\u001f]*[=+@-]/.test(safe)) safe = "'" + safe;
     return '"' + safe.replaceAll('"', '""') + '"';
   };
   const csv = "\\uFEFF" + rows.map(row => row.map(quote).join(";")).join("\\r\\n");
@@ -1745,7 +1745,7 @@ async function getFilteredParticipantEmails(){
  const seen=new Set();
  return (result.data||[]).map(row=>String(row.email||"").trim()).filter(email=>{
   const key=email.toLocaleLowerCase("en");
-  if(!email||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||seen.has(key))return false;
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||seen.has(key))return false;
   seen.add(key);return true;
  });
 }
