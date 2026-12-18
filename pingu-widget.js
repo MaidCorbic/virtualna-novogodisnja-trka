@@ -7,7 +7,7 @@ const words = {
     hello: "Zdravo! Ja sam Pingu, tvoj prijatelj na trci. Kako ti mogu uljepšati dan?",
     placeholder: "Napiši poruku Pinguu…",
     note: "AI razgovor koristi siguran serverski servis kada je aktivan; historija ostaje samo u ovoj sesiji.",
-    prompts: ["Izračunaj moj rok", "Dnevni izazov", "Puls zajednice", "Koje aktivnosti se priznaju?", "Gdje su rezultati?"],
+    prompts: ["Izračunaj moj rok", "Plan za 4 km", "Kako poslati dokaz?", "Dnevni izazov", "Puls zajednice", "Gdje su rezultati?"],
     micError: "Glasovni unos nije dostupan u ovom pregledniku.",
     replies: [
       [/zdravo|ćao|cao|hej/i, "Zdravo, prijatelju! Baš mi je drago što si tu!"],
@@ -22,7 +22,7 @@ const words = {
     hello: "Hi! I'm Pingu, your race friend. How can I make your day better?",
     placeholder: "Write a message to Pingu…",
     note: "AI chat uses a secure server service when enabled; conversation history stays in this page session.",
-    prompts: ["Calculate my deadline", "Daily challenge", "Community pulse", "Which activities count?", "Where are the results?"],
+    prompts: ["Calculate my deadline", "4 km plan", "How do I submit proof?", "Daily challenge", "Community pulse", "Where are the results?"],
     micError: "Voice input is not available in this browser.",
     replies: [
       [/hello|hi|hey/i, "Hello, friend! I'm so happy you're here!"],
@@ -41,7 +41,7 @@ function createWidget(sceneFactory) {
   if (document.getElementById("pingu-mascot")) return;
   if (!document.querySelector('link[href*="pingu-widget.css"]')) {
     const style = document.createElement("link");
-    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-07"; document.head.appendChild(style);
+    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-08"; document.head.appendChild(style);
   }
   const root = document.createElement("aside");
   root.id = "pingu-mascot"; root.className = "pingu-widget";
@@ -58,9 +58,30 @@ function createWidget(sceneFactory) {
   const conversation = [];
   let typingNode = null;
 
+  const appendInline = (parent, value) => {
+    const parts=String(value||"").split(/(\*\*[^*]+\*\*)/g);
+    parts.forEach(part=>{if(!part)return;if(part.startsWith("**")&&part.endsWith("**")){const strong=document.createElement("strong");strong.textContent=part.slice(2,-2);parent.append(strong);}else parent.append(document.createTextNode(part));});
+  };
+  const renderAssistantBody = (node, value) => {
+    const lines=String(value||"").replace(/\r/g,"").split("\n");
+    let list=null;
+    lines.forEach(raw=>{
+      const line=raw.trim();
+      if(!line){list=null;return;}
+      if(/^#{1,3}\s/.test(line)){list=null;const h=document.createElement("strong");h.className="pingu-answer-heading";appendInline(h,line.replace(/^#{1,3}\s/,""));node.append(h);return;}
+      if(/^[-*•]\s/.test(line)||/^\d+[.)]\s/.test(line)){
+        if(!list){list=document.createElement("ul");list.className="pingu-answer-list";node.append(list);}
+        const li=document.createElement("li");appendInline(li,line.replace(/^([-*•]\s|\d+[.)]\s)/,""));list.append(li);return;
+      }
+      list=null;const p=document.createElement("p");appendInline(p,line);node.append(p);
+    });
+  };
   const msg = (text, who) => {
-    const b = document.createElement("div"); b.className = "pingu-bubble " + who; b.textContent = text;
+    const b = document.createElement("div"); b.className = "pingu-bubble " + who;
+    if(who==="pingu"){renderAssistantBody(b,text);b.setAttribute("aria-label",lang==="en"?"Pingu's answer":"Pinguov odgovor");}
+    else b.textContent = text;
     $("[data-messages]").appendChild(b); $("[data-messages]").scrollTop = $("[data-messages]").scrollHeight;
+    return b;
   };
   const showTyping = () => {
     typingNode = document.createElement("div"); typingNode.className = "pingu-bubble pingu pingu-typing";
@@ -152,6 +173,43 @@ function createWidget(sceneFactory) {
       $("[data-cards]").append(wrap);
     } catch(error){console.warn("Pingu community snapshot unavailable",error);}
   };
+  const addNextStepCard = question => {
+    const q=String(question||"").toLocaleLowerCase("bs-BA"),en=lang==="en";
+    let title=en?"Keep exploring the race":"Nastavi kroz trku",desc=en?"Choose a useful next step or open the official race information.":"Odaberi sljedeći korak ili otvori zvanične informacije o trci.",href="#pitanja",action=en?"Open FAQ":"Otvori FAQ",label=en?"YOUR NEXT STEP":"SLJEDEĆI KORAK";
+    if(/prijav|registr|signup|sign up/.test(q)){title=en?"Ready to join?":"Spreman za prijavu?";desc=en?"Open the registration form and complete your entry.":"Otvori obrazac i završi prijavu na trku.";href="#prijava";action=en?"Register":"Prijavi se";}
+    else if(/dokaz|proof|aktivnost|activity|dostav|submit/.test(q)){title=en?"Prepare your activity proof":"Pripremi dokaz aktivnosti";desc=en?"Check the requirements before submitting date and distance evidence.":"Provjeri šta dokaz treba sadržavati prije dostave.";href="#dostava-aktivnosti";action=en?"Submit activity":"Dostavi aktivnost";}
+    else if(/rezultat|poredak|kilometr|učesnik|ucesnik|participants|leaderboard|results|klub|club|koliko/.test(q)){title=en?"See the live race board":"Pogledaj stanje trke";desc=en?"Open the public results and community progress.":"Otvori javne rezultate i napredak zajednice.";href="#rezultati";action=en?"View results":"Pogledaj rezultate";}
+    else if(/rok|deadline|datum/.test(q)){title=en?"Check the official deadlines":"Provjeri zvanične rokove";desc=en?"See the registration-based activity and evidence deadlines.":"Pogledaj rokove koji zavise od datuma prijave.";href="#rokovi";action=en?"View deadlines":"Pogledaj rokove";}
+    else if(/medalj|diplom|award/.test(q)){title=en?"What happens after 4 km?":"Šta nakon 4 km?";desc=en?"Review the medal, diploma and activity approval process.":"Pogledaj uslove za medalju, diplomu i pregled aktivnosti.";href="#pravila";action=en?"See the rules":"Pogledaj pravila";}
+    const card=document.createElement("article");card.className="pingu-feature-card pingu-next-step";
+    const tag=document.createElement("small");tag.textContent=label;
+    const h=document.createElement("strong");h.textContent=title;
+    const p=document.createElement("p");p.textContent=desc;
+    const a=document.createElement("a");a.href=href;a.textContent=action;
+    card.append(tag,h,p,a);
+    const quick=document.createElement("div");quick.className="pingu-quick-actions";
+    [[en?"Race rules":"Pravila trke","pravila"],[en?"Registration":"Prijava","prijava"],[en?"Results":"Rezultati","rezultati"]].forEach(([name,key])=>{const link=document.createElement("a");link.href="#"+key;link.textContent=name;quick.append(link);});
+    card.append(quick);$("[data-cards]").append(card);
+  };
+  const addFourKmPlanner = () => {
+    const en=lang==="en",card=document.createElement("article");card.className="pingu-feature-card pingu-planner-card";
+    const tag=document.createElement("small");tag.textContent=en?"YOUR 4 KM PLAN":"PLAN ZA 4 KM";
+    const title=document.createElement("strong");title.textContent=en?"Split the distance into small steps":"Podijeli kilometre na manje korake";
+    const p=document.createElement("p");p.textContent=en?"A simple example: 2 km + 1 km + 1 km across eligible activities. Your total must reach at least 4 approved kilometres.":"Jednostavan primjer: 2 km + 1 km + 1 km kroz priznate aktivnosti. Ukupno moraš imati najmanje 4 odobrena kilometra.";
+    const steps=document.createElement("ol");["2 km","1 km","1 km"].forEach((v,i)=>{const li=document.createElement("li");li.textContent=(en?"Activity ":"Aktivnost ")+(i+1)+" · "+v;steps.append(li);});
+    const note=document.createElement("span");note.textContent=en?"Only activities with valid date and distance evidence count.":"Računaju se samo aktivnosti s ispravnim dokazom datuma i distance.";
+    card.append(tag,title,p,steps,note);$("[data-cards]").append(card);
+  };
+  const addEvidenceChecklist = () => {
+    const en=lang==="en",card=document.createElement("article");card.className="pingu-feature-card pingu-checklist-card";
+    const tag=document.createElement("small");tag.textContent=en?"BEFORE YOU SUBMIT":"PRIJE DOSTAVE";
+    const title=document.createElement("strong");title.textContent=en?"Activity evidence checklist":"Kontrolna lista dokaza aktivnosti";
+    const list=document.createElement("ul");
+    (en?["Date of the activity is visible","Distance is clearly shown","GPS route or credible proof is available when needed","Submission is within your deadline"]:["Datum aktivnosti je vidljiv","Pređena distanca je jasno prikazana","GPS ruta ili vjerodostojan dokaz postoji kada je potreban","Dokaz šalješ unutar svog roka"]).forEach(t=>{const li=document.createElement("li");li.textContent=t;list.append(li);});
+    const a=document.createElement("a");a.href="#dostava-aktivnosti";a.textContent=en?"Go to activity submission":"Otvori dostavu aktivnosti";
+    card.append(tag,title,list,a);$("[data-cards]").append(card);
+  };
+
   const addAdminAnalyticsInfo = () => {
     const en=lang==="en"; const card=document.createElement("article");card.className="pingu-feature-card pingu-admin-card";
     const tag=document.createElement("small");tag.textContent=en?"ORGANIZER AREA":"ORGANIZATORSKI PANEL";
@@ -177,6 +235,9 @@ function createWidget(sceneFactory) {
     if(/izazov|challenge|motivacij|motivation/.test(q)) addDailyChallenge();
     if(/zajednic|community|aktivnosti drugih|recent activit|klubov|clubs|community pulse/.test(q)) await addCommunityCards();
     if(/admin|administrat|analitik|analytics|organizer panel/.test(q)) addAdminAnalyticsInfo();
+    if(/4\s?km|kako da skupim|plan.*kilometr|distance plan|training plan/.test(q)) addFourKmPlanner();
+    if(/dokaz|proof|dostav|submit.*activ|aktivnost.*poslati/.test(q)) addEvidenceChecklist();
+    addNextStepCard(question);
     if(/rezultat|poredak|rang|koliko|kilometr|učesnik|ucesnik|participants|leaderboard|results|klub|club|cilj|goal/.test(q)){
       try {
         const headers={"apikey":SUPABASE_PUBLISHABLE_KEY,"Content-Type":"application/json"};
