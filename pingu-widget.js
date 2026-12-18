@@ -124,7 +124,79 @@ function createWidget(sceneFactory) {
     const showDiary=()=>showBadges();
   const showChallenge=()=>{addDailyChallenge();const c=$("[data-cards]").lastElementChild,en=lang==="en";const btn=document.createElement("button");btn.type="button";btn.textContent=en?"I completed this challenge":"Završio/la sam izazov";btn.addEventListener("click",()=>{const p=readProgress();if(!p.entries.some(e=>e.type==="Izazov"&&e.date===new Date().toISOString().slice(0,10))){p.entries.push({id:newEntryId(),km:0,date:new Date().toISOString().slice(0,10),type:"Izazov"});saveProgress(p);}scene?.mood("celebrate");btn.textContent=en?"Challenge saved":"Izazov evidentiran";btn.disabled=true;});c.append(btn);};
   const showQuiz=()=>{const en=lang==="en",c=toolCard(),tag=document.createElement("small"),title=document.createElement("strong"),q=document.createElement("p"),opts=document.createElement("div"),out=document.createElement("p");tag.textContent=en?"RACE KNOWLEDGE":"KVIZ O TRCI";title.textContent=en?"Quick race quiz":"Brzi kviz o trci";q.textContent=en?"What is the minimum approved distance needed for a digital medal?":"Koliko je najmanje odobrenih kilometara potrebno za digitalnu medalju?";opts.className="pingu-quiz-options";["2 km","4 km","5 km"].forEach(v=>{const b=document.createElement("button");b.type="button";b.textContent=v;b.addEventListener("click",()=>{out.textContent=v==="4 km"?(en?"Correct. You need at least 4 approved kilometres.":"Tačno. Potrebna su najmanje 4 odobrena kilometra."):(en?"Not quite. The minimum is 4 approved kilometres.":"Nije tačno. Minimum su 4 odobrena kilometra.");scene?.mood(v==="4 km"?"celebrate":"think");});opts.append(b);});c.append(tag,title,q,opts,out);};
-  const showReminder=()=>{const en=lang==="en",c=toolCard(),tag=document.createElement("small"),title=document.createElement("strong"),copy=document.createElement("p"),date=document.createElement("input"),btn=document.createElement("button"),status=document.createElement("p");tag.textContent=en?"OPTIONAL LOCAL REMINDER":"OPCIONALNI PODSJETNIK";title.textContent=en?"Remind me to move":"Podsjeti me na kretanje";copy.textContent=en?"Choose a time. Notifications work only while this page remains open; no data is sent to the server.":"Odaberi vrijeme. Obavijest radi samo dok je ova stranica otvorena; podaci se ne šalju serveru.";date.type="time";date.value="18:00";btn.type="button";btn.textContent=en?"Enable reminder":"Uključi podsjetnik";btn.addEventListener("click",async()=>{if(!("Notification"in window)){status.textContent=en?"Notifications are unsupported here.":"Ovaj preglednik ne podržava obavijesti.";return;}const permission=await Notification.requestPermission();if(permission!=="granted"){status.textContent=en?"Permission was not granted.":"Dozvola nije odobrena.";return;}const [hh,mm]=date.value.split(":").map(Number),now=new Date(),next=new Date();next.setHours(hh,mm,0,0);if(next<=now)next.setDate(next.getDate()+1);const delay=next-now;status.textContent=en?"Reminder set for this open page.":"Podsjetnik je postavljen dok je stranica otvorena.";window.setTimeout(()=>{if(Notification.permission==="granted")new Notification(en?"Time for a little movement!":"Vrijeme je za malo kretanja!",{body:en?"A short walk counts.":"I kratka šetnja se računa."});},delay);});c.append(tag,title,copy,date,btn,status);};
+  const reminderTimers = new Map();
+  const reminderStorageKey = "pingu-reminders-v1";
+  const readReminders = () => {
+    try {
+      const values = JSON.parse(safeStorage.get(reminderStorageKey) || "[]");
+      return Array.isArray(values) ? values.filter(item => item && typeof item.id === "string" && typeof item.time === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(item.time) && ["once","daily","weekdays"].includes(item.repeat)).slice(0, 12) : [];
+    } catch { return []; }
+  };
+  const writeReminders = values => safeStorage.set(reminderStorageKey, JSON.stringify(values.slice(0, 12)));
+  const nextReminderDate = item => {
+    const [hh, mm] = item.time.split(":").map(Number), now = new Date(), next = new Date();
+    next.setHours(hh, mm, 0, 0);
+    if (item.repeat === "weekdays") {
+      while (next <= now || next.getDay() === 0 || next.getDay() === 6) next.setDate(next.getDate() + 1);
+    } else if (next <= now) next.setDate(next.getDate() + 1);
+    return next;
+  };
+  const scheduleReminder = item => {
+    const previous = reminderTimers.get(item.id);
+    if (previous) window.clearTimeout(previous);
+    const target = nextReminderDate(item), delay = Math.max(0, target.getTime() - Date.now());
+    const timer = window.setTimeout(() => {
+      if (item.repeat !== "once" && reminderTimers.has(item.id)) scheduleReminder(item);
+      if ("Notification" in window && Notification.permission === "granted") {
+        const en = lang === "en";
+        try { new Notification(item.label || (en ? "Time for your next step" : "Vrijeme je za sljedeći korak"), { body: en ? "A small, safe step is enough. — Pingu" : "I mali, siguran korak je sasvim dovoljan. — Pingu", tag: "pingu-" + item.id }); } catch { /* Browser support varies. */ }
+      }
+      if (item.repeat === "once") {
+        reminderTimers.delete(item.id);
+        writeReminders(readReminders().filter(value => value.id !== item.id));
+        if (opened) { clearCards(); showReminder(); }
+      }
+    }, Math.min(delay, 2147480000));
+    reminderTimers.set(item.id, timer);
+  };
+  const restoreReminders = () => readReminders().forEach(scheduleReminder);
+  const showReminder=()=> {
+    const en=lang==="en",c=toolCard(),tag=document.createElement("small"),title=document.createElement("strong"),copy=document.createElement("p"),time=document.createElement("input"),repeat=document.createElement("select"),label=document.createElement("input"),btn=document.createElement("button"),status=document.createElement("p"),list=document.createElement("div");
+    tag.textContent=en?"SMART LOCAL REMINDERS":"PAMETNI LOKALNI PODSJETNICI";
+    title.textContent=en?"Choose a rhythm that works for you":"Odaberi ritam koji ti odgovara";
+    copy.textContent=en?"One-time, daily or weekday reminders. They run only while this page stays open; nothing is sent to a server.":"Jednokratni, dnevni ili radnim danima. Rade samo dok je stranica otvorena; ništa se ne šalje serveru.";
+    time.type="time";time.value="18:00";time.setAttribute("aria-label",en?"Reminder time":"Vrijeme podsjetnika");
+    label.type="text";label.maxLength=60;label.placeholder=en?"e.g. Easy 15-minute walk":"npr. Lagana šetnja 15 minuta";label.setAttribute("aria-label",en?"Reminder title":"Naziv podsjetnika");
+    repeat.setAttribute("aria-label",en?"Repeat":"Ponavljanje");
+    [["once",en?"Once":"Jednom"],["daily",en?"Every day":"Svaki dan"],["weekdays",en?"Weekdays":"Radnim danima"]].forEach(([value,text])=>{const option=document.createElement("option");option.value=value;option.textContent=text;repeat.append(option);});
+    btn.type="button";btn.textContent=en?"Save reminder":"Sačuvaj podsjetnik";
+    status.className="pingu-tool-result";status.setAttribute("aria-live","polite");
+    const renderList=()=>{
+      list.replaceChildren();list.className="pingu-reminder-list";
+      const saved=readReminders();
+      if(!saved.length){const empty=document.createElement("p");empty.textContent=en?"No reminders saved yet.":"Još nema sačuvanih podsjetnika.";list.append(empty);return;}
+      saved.forEach(item=>{
+        const row=document.createElement("div"),meta=document.createElement("span"),remove=document.createElement("button");
+        row.className="pingu-reminder-row";meta.textContent=item.time+" · "+(item.repeat==="daily"?(en?"Daily":"Svaki dan"):item.repeat==="weekdays"?(en?"Weekdays":"Radnim danima"):(en?"Once":"Jednom"))+" · "+item.label;
+        remove.type="button";remove.textContent=en?"Remove":"Ukloni";remove.setAttribute("aria-label",(en?"Remove reminder: ":"Ukloni podsjetnik: ")+item.label);
+        remove.addEventListener("click",()=>{const timer=reminderTimers.get(item.id);if(timer)window.clearTimeout(timer);reminderTimers.delete(item.id);writeReminders(readReminders().filter(value=>value.id!==item.id));renderList();status.textContent=en?"Reminder removed.":"Podsjetnik uklonjen.";});
+        row.append(meta,remove);list.append(row);
+      });
+    };
+    btn.addEventListener("click",async()=>{
+      if(!("Notification" in window)){status.textContent=en?"Notifications are not supported by this browser.":"Ovaj preglednik ne podržava obavijesti.";return;}
+      let permission=Notification.permission;
+      if(permission!=="granted"){try{permission=await Notification.requestPermission();}catch{permission="denied";}}
+      if(permission!=="granted"){status.textContent=en?"Notification permission was not granted.":"Dozvola za obavijesti nije odobrena.";return;}
+      if(!time.value){status.textContent=en?"Choose a time first.":"Prvo odaberi vrijeme.";return;}
+      const saved=readReminders(),item={id:newEntryId(),time:time.value,repeat:repeat.value,label:(label.value.trim()||(en?"Movement break":"Pauza za kretanje")).slice(0,60)};
+      if(saved.length>=12){status.textContent=en?"You can save up to 12 reminders.":"Možeš sačuvati najviše 12 podsjetnika.";return;}
+      saved.push(item);writeReminders(saved);scheduleReminder(item);renderList();
+      status.textContent=(en?"Saved for ":"Sačuvano za ")+nextReminderDate(item).toLocaleString(en?"en-GB":"bs-BA",{weekday:"short",hour:"2-digit",minute:"2-digit"});
+    });
+    c.append(tag,title,copy,time,label,repeat,btn,status,list);
+    const note=document.createElement("small");note.className="pingu-feature-note";note.textContent=en?"Browser-local only. Closing this tab or browser stops scheduled notifications.":"Samo lokalno u pregledniku. Zatvaranje taba ili preglednika prekida zakazane obavijesti.";c.append(note);renderList();
+  };
   const showVoice=()=>{
     const en=lang==="en",c=toolCard(),tag=document.createElement("small"),title=document.createElement("strong"),copy=document.createElement("p"),rate=document.createElement("input"),voice=document.createElement("select"),test=document.createElement("button"),stop=document.createElement("button"),state=document.createElement("div");
     tag.textContent=en?"VOICE STUDIO":"GLASOVNI MOD";title.textContent=en?"Pingu voice controls":"Kontrole Pinguovog glasa";copy.textContent=en?"Choose an available system voice, adjust speed, preview it or stop speech. Voice availability depends on your device.":"Odaberi dostupan sistemski glas, brzinu, poslušaj probu ili zaustavi govor. Dostupnost zavisi od uređaja.";
@@ -393,6 +465,21 @@ function createWidget(sceneFactory) {
     const found = words[lang].replies.find(([re]) => re.test(text));
     return found ? found[1] : (lang === "en" ? "That's interesting! Tell me a little more. I'm always here to cheer you on!" : "Baš zanimljivo! Ispričaj mi još malo. Uvijek sam tu da navijam za tebe!");
   };
+  const conversationStorageKey = "pingu-conversation-v1";
+  const persistConversation = () => safeStorage.set(conversationStorageKey, JSON.stringify(conversation.slice(-12)));
+  const restoreConversation = () => {
+    try {
+      const saved = JSON.parse(safeStorage.get(conversationStorageKey) || "[]");
+      if (!Array.isArray(saved)) return;
+      saved.slice(-12).forEach(item => {
+        if (!item || !["user","assistant"].includes(item.role) || typeof item.content !== "string") return;
+        const content = item.content.trim().slice(0, 2400);
+        if (!content) return;
+        conversation.push({ role: item.role, content });
+        msg(content, item.role === "assistant" ? "pingu" : "user");
+      });
+    } catch { /* Conversation continuity is optional when storage is unavailable. */ }
+  };
   let sending = false;
   const send = async text => {
     text = String(text || "").trim(); if (!text || sending) return;
@@ -400,12 +487,18 @@ function createWidget(sceneFactory) {
     const submit = $("[data-form] button[type=submit]"); submit.disabled = true; $("[data-input]").disabled = true;
     $("[data-prompts]").hidden = true;
     msg(text, "user"); conversation.push({ role: "user", content: text });
+    persistConversation();
     showTyping();
     $("[data-input]").value = ""; $("[data-status]").textContent = lang === "en" ? "Pingu is thinking…" : "Pingu razmišlja…"; scene?.mood("think");
     try {
       const answer = await reply(text); hideTyping(); conversation.push({ role: "assistant", content: answer });
       if (conversation.length > 12) conversation.splice(0, conversation.length - 12);
+      persistConversation();
       msg(answer,"pingu");await renderCards(text);const lower=answer.toLocaleLowerCase("bs-BA");scene?.mood(/bravo|čestit|uspje|odlično|great|congrat|correct/i.test(lower)?"celebrate":/pitan|provjer|razmis|think|kako|how/i.test(lower)?"think":"happy");$("[data-status]").textContent=lang==="en"?"Ready to chat":"Tu sam za razgovor";say(answer);
+    } catch (error) {
+      console.warn("Pingu message could not be completed:", error);
+      msg(lang === "en" ? "I lost the connection for a moment. Please try again." : "Veza mi je na trenutak pobjegla. Pokušaj ponovo.", "pingu");
+      $("[data-status]").textContent = lang === "en" ? "Connection interrupted" : "Veza je prekinuta";
     } finally {
       hideTyping();
       sending = false; submit.disabled = false; $("[data-input]").disabled = false;
@@ -441,7 +534,7 @@ function createWidget(sceneFactory) {
 
   const open = async () => {
     opened = true; $("[data-panel]"); $(".pingu-panel").hidden = false; $(".pingu-launcher").setAttribute("aria-expanded", "true"); scene?.resume();
-    if (!$("[data-messages]").children.length) msg(words[lang].hello, "pingu");
+    if (!conversation.length && !$("[data-messages]").children.length) { restoreConversation(); if (!conversation.length) msg(words[lang].hello, "pingu"); }
     if (!scene) {
       try {
         scene = await sceneFactory($("[data-stage]"), mood => scene?.mood(mood));
@@ -452,7 +545,7 @@ function createWidget(sceneFactory) {
         scene = { mood() {}, pause() {}, resume() {} };
       }
     }
-    scene?.setStyle?.(safeStorage.get("pingu-style")||"classic");const hour=new Date().getHours();$("[data-stage]").dataset.daypart=hour<6||hour>=19?"night":hour<10?"morning":"day";$("[data-stage]").dataset.scenery=$("[data-stage]").dataset.scenery||"aurora";scene?.resume();startAmbient();setTimeout(()=>$("[data-input]").focus(),80);
+    scene?.setStyle?.(safeStorage.get("pingu-style")||"classic");restoreReminders();const hour=new Date().getHours();$("[data-stage]").dataset.daypart=hour<6||hour>=19?"night":hour<10?"morning":"day";$("[data-stage]").dataset.scenery=$("[data-stage]").dataset.scenery||"aurora";scene?.resume();startAmbient();setTimeout(()=>$("[data-input]").focus(),80);
   };
   const close = () => {
     opened = false; stopAmbient(); $(".pingu-panel").hidden = true; $(".pingu-launcher").setAttribute("aria-expanded", "false"); scene?.pause();
@@ -463,7 +556,7 @@ function createWidget(sceneFactory) {
   $("[data-close]").addEventListener("click", close);
   $("[data-clear]").addEventListener("click", () => {
     if (sending) return;
-    conversation.length = 0; $("[data-messages]").replaceChildren(); clearCards();
+    conversation.length = 0; safeStorage.set(conversationStorageKey, "[]"); $("[data-messages]").replaceChildren(); clearCards();
     msg(words[lang].hello, "pingu"); $("[data-prompts]").hidden = false;
     $("[data-status]").textContent = lang === "en" ? "New conversation" : "Novi razgovor";
     $("[data-input]").focus();

@@ -24,6 +24,11 @@ assert.ok(css.includes(".pingu-goal") && css.includes(".pingu-missions") && css.
 assert.ok(widget.includes("180000") && widget.includes("startAmbient") && widget.includes("stopAmbient"), "Pingu ambient prompts and scene rotation must use a three-minute lifecycle");
 assert.ok(widget.includes('ambientScenes = ["aurora", "sunrise", "twilight", "frost"]'), "Pingu must rotate through distinct winter backdrops");
 assert.ok(css.includes('.pingu-stage[data-scenery="aurora"]') && css.includes('.pingu-stage[data-scenery="frost"]') && css.includes("@media(max-width:480px)"), "Pingu stage must have refined responsive seasonal backdrops");
-assert.ok(html.includes("pingu-widget.js?v=20261218-16") && html.includes("pingu-widget.css?v=20261218-16"), "The page must load current assets");
+assert.ok(html.includes("pingu-widget.js?v=20261218-17") && html.includes("pingu-widget.css?v=20261218-17"), "The page must load current assets");
+for (const feature of ["reminderTimers","reminderStorageKey","nextReminderDate","scheduleReminder","restoreReminders","pingu-conversation-v1","persistConversation","restoreConversation"]) assert.ok(widget.includes(feature), `Missing Pingu 6.0 continuity feature: ${feature}`);
+assert.ok(widget.includes('["once","daily","weekdays"]') && widget.includes("Notification.requestPermission"), "Reminders must support explicit permission and repeat modes");
+assert.ok(widget.includes("Math.min(delay, 2147480000)") && widget.includes("reminderTimers.delete(item.id)"), "Reminder scheduling must be bounded and clean up one-time jobs");
+assert.ok(css.includes(".pingu-reminder-list") && css.includes(".pingu-reminder-row") && css.includes(":focus-visible"), "Reminder and keyboard-focus styles must be available");
+assert.ok(widget.includes("catch (error)") && widget.includes("Connection interrupted"), "Chat failures must recover without leaving the composer disabled");
 
 console.log("Pingu rich experience contract checks passed.");

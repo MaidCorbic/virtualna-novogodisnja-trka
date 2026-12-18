@@ -305,3 +305,17 @@ html[data-theme="dark"] .pingu-bubble.pingu,html[data-palette="dark"] .pingu-bub
  .pingu-cards{max-height:34%}
 }
 @media(prefers-reduced-motion:reduce){.pingu-stage{transition:none!important}}
+
+/* Pingu 6.0 — continuity, accessible reminder management and calmer utility cards. */
+.pingu-reminder-list{display:grid;gap:7px;margin-top:4px}
+.pingu-reminder-row{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:9px 10px;border:1px solid #d2e4ed;border-radius:12px;background:#f1f8fb;color:#34586b;font-size:11px;line-height:1.45}
+.pingu-reminder-row span{min-width:0;overflow-wrap:anywhere}
+.pingu-reminder-row button{flex:0 0 auto;min-height:30px;padding:5px 9px}
+.pingu-tool-card>input[type="time"],.pingu-tool-card>input[type="text"],.pingu-tool-card>select{width:100%;min-width:0;min-height:40px;padding:8px 11px;border:1px solid #c4dce9;border-radius:11px;background:#fff;color:#17334a;font:600 12px Inter,system-ui,sans-serif}
+.pingu-tool-card button:focus-visible,.pingu-toolbar button:focus-visible,.pingu-panel input:focus-visible,.pingu-panel select:focus-visible{outline:3px solid #36a9bd;outline-offset:2px}
+.pingu-bubble{overflow-wrap:anywhere;word-break:normal}
+.pingu-panel form button{min-width:40px;min-height:40px;touch-action:manipulation}
+@media(max-width:480px){.pingu-reminder-row{align-items:flex-start}.pingu-reminder-row button{min-height:36px}.pingu-tool-card>input[type="time"],.pingu-tool-card>input[type="text"],.pingu-tool-card>select{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.pingu-launcher,.pingu-panel,.pingu-toolbar button{animation:none!important;transition:none!important}}
+html[data-theme="dark"] .pingu-reminder-row,html[data-palette="dark"] .pingu-reminder-row{border-color:#365b6d;background:#19394a;color:#d6e7ee}
+html[data-theme="dark"] .pingu-tool-card>input,html[data-theme="dark"] .pingu-tool-card>select,html[data-palette="dark"] .pingu-tool-card>input,html[data-palette="dark"] .pingu-tool-card>select{border-color:#41677e;background:#17364b;color:#e5f3f8}
