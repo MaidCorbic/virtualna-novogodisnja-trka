@@ -45,7 +45,7 @@ function createWidget(sceneFactory) {
   }
   const root = document.createElement("aside");
   root.id = "pingu-mascot"; root.className = "pingu-widget";
-  root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false">🐧<i></i></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header><div class="pingu-avatar">🐧</div><div><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button data-clear type="button" aria-label="Obriši razgovor" title="Obriši razgovor">↺</button><button data-close type="button" aria-label="Zatvori">×</button></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><nav class="pingu-toolbar"><button type="button" data-tool="coach">Trener</button><button type="button" data-tool="badges">Značke</button><button type="button" data-tool="style">Izgled</button><button type="button" data-tool="dance">Zapleši</button><button type="button" data-voice-toggle>🔊</button></nav><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-cards" data-cards aria-live="polite"></div><div class="pingu-prompts" data-prompts aria-label="Prijedlozi pitanja"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><button data-mic type="button" aria-label="Govorni unos">🎙</button><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
+  root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false">🐧<i></i></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header><div class="pingu-avatar">🐧</div><div><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button data-clear type="button" aria-label="Obriši razgovor" title="Obriši razgovor">↺</button><button data-close type="button" aria-label="Zatvori">×</button></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><nav class="pingu-toolbar"><button type="button" data-tool="guide">Vodič</button><button type="button" data-tool="coach">Trener</button><button type="button" data-tool="badges">Značke</button><button type="button" data-tool="style">Izgled</button><button type="button" data-tool="dance">Zapleši</button><button type="button" data-voice-toggle>🔊</button></nav><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-cards" data-cards aria-live="polite"></div><div class="pingu-prompts" data-prompts aria-label="Prijedlozi pitanja"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><button data-mic type="button" aria-label="Govorni unos">🎙</button><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
   document.body.appendChild(root);
   const $ = s => root.querySelector(s);
   // Storage can be blocked in privacy-restricted mobile browsers; it must never prevent the launcher from wiring its click handlers.
@@ -119,7 +119,8 @@ function createWidget(sceneFactory) {
     [["classic",en?"Classic":"Klasični"],["winter",en?"Ice blue":"Ledeno plavi"],["holiday",en?"Holiday green":"Novogodišnji"],["night",en?"Midnight":"Ponoćni"]].forEach(([key,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",()=>{safeStorage.set("pingu-style",key);scene?.setStyle?.(key);$("[data-stage]").dataset.costume=key;grid.querySelectorAll("button").forEach(x=>x.classList.toggle("is-selected",x===b));scene?.mood("happy");});b.classList.toggle("is-selected",safeStorage.get("pingu-style")===key);grid.append(b);});
     c.append(tag,title,grid);const saved=safeStorage.get("pingu-style")||"classic";scene?.setStyle?.(saved);$("[data-stage]").dataset.costume=saved;
   };
-  const showTool=key=>{clearCards();if(key==="coach")showCoach();if(key==="badges")showBadges();if(key==="style")showStyle();$("[data-cards]").scrollTop=0;};
+  const showGuide=()=>{const en=lang==="en",c=toolCard(),tag=document.createElement("small"),title=document.createElement("strong"),copy=document.createElement("p"),links=document.createElement("div");tag.textContent=en?"RACE NAVIGATOR":"VODIČ KROZ TRKU";title.textContent=en?"Where would you like to go?":"Kuda želiš dalje?";copy.textContent=en?"Jump directly to an official section.":"Otvori direktno zvaničnu sekciju stranice.";links.className="pingu-guide-links";[["Prijava","prijava"],["Pravila","pravila"],["Rokovi","rokovi"],["Dostava aktivnosti","dostava-aktivnosti"],["Rezultati","rezultati"],["FAQ","pitanja"],["Kontakt","kontakt"]].forEach(([label,id])=>{const a=document.createElement("a");a.href="#"+id;a.textContent=label;links.append(a);});c.append(tag,title,copy,links);};
+  const showTool=key=>{clearCards();if(key==="guide")showGuide();if(key==="coach")showCoach();if(key==="badges")showBadges();if(key==="style")showStyle();$("[data-cards]").scrollTop=0;};
 
   const addActionCard = (eyebrow, title, description, href, action) => {
     const card=document.createElement("article"); card.className="pingu-action-card";
@@ -300,7 +301,7 @@ function createWidget(sceneFactory) {
     const prompts = $("[data-prompts]"); prompts.replaceChildren();
     words[lang].prompts.forEach(label => { const button = document.createElement("button"); button.type = "button"; button.textContent = label; button.addEventListener("click", () => send(label)); prompts.appendChild(button); });
     $("[data-hint]").textContent = lang === "en" ? "Tap me and see how I react!" : "Dodirni me i pogledaj kako reagujem!";
-    $("[data-tool=coach]").textContent=lang==="en"?"Coach":"Trener";$("[data-tool=badges]").textContent=lang==="en"?"Badges":"Značke";$("[data-tool=style]").textContent=lang==="en"?"Look":"Izgled";$("[data-tool=dance]").textContent=lang==="en"?"Dance":"Zapleši";$("[data-voice-toggle]").textContent=voiceEnabled?"🔊":"🔇";
+    $("[data-tool=guide]").textContent=lang==="en"?"Guide":"Vodič";$("[data-tool=coach]").textContent=lang==="en"?"Coach":"Trener";$("[data-tool=badges]").textContent=lang==="en"?"Badges":"Značke";$("[data-tool=style]").textContent=lang==="en"?"Look":"Izgled";$("[data-tool=dance]").textContent=lang==="en"?"Dance":"Zapleši";$("[data-voice-toggle]").textContent=voiceEnabled?"🔊":"🔇";
   };
   const touch = zone => {
     const reactions = {
@@ -402,6 +403,7 @@ function createWidget(sceneFactory) {
     recognition.start(); $("[data-status]").textContent = lang === "en" ? "Listening…" : "Slušam…";
   });
 
+  $("[data-tool=guide]").addEventListener("click",()=>showTool("guide"));
   $("[data-tool=coach]").addEventListener("click",()=>showTool("coach"));
   $("[data-tool=badges]").addEventListener("click",()=>showTool("badges"));
   $("[data-tool=style]").addEventListener("click",()=>showTool("style"));
@@ -567,17 +569,18 @@ function createScene(T, host) {
     raf=requestAnimationFrame(draw);
     const elapsed=clock.getElapsedTime(), dt=Math.min(.04,Math.max(0,elapsed-lastTime)); lastTime=elapsed;
     if(mood!=="idle"&&performance.now()>until)mood="idle";
-    const wave=mood==="wave"||mood==="happy";
-    const energy=mood==="happy"||mood==="talk"||mood==="wave";
-    bird.position.y=Math.sin(elapsed*2.15)*.035+(energy?Math.abs(Math.sin(elapsed*5.5))*.045:0);
-    bird.rotation.y=Math.sin(elapsed*.48)*.105+(mood==="think"?.12:0);
+    const wave=mood==="wave"||mood==="happy"||mood==="celebrate";
+    const dancing=mood==="dance", running=mood==="run", celebrating=mood==="celebrate";
+    const energy=mood==="happy"||mood==="talk"||mood==="wave"||dancing||running||celebrating;
+    bird.position.y=Math.sin(elapsed*(running?10:dancing?5.5:2.15))*(running?.075:.035)+(energy?Math.abs(Math.sin(elapsed*(running?10:5.5)))*.045:0);
+    bird.rotation.y=Math.sin(elapsed*(dancing?4:running?2.4:.48))*(dancing?.28:.105)+(mood==="think"?.12:0);
     bird.rotation.z=Math.sin(elapsed*1.1)*.018;
     head.rotation.z=(mood==="think"?Math.sin(elapsed*3.3)*.1:Math.sin(elapsed*1.35)*.018);
     head.rotation.x=Math.sin(elapsed*.8)*.025+(mood==="talk"?Math.sin(elapsed*10)*.035:0);
     wings.forEach(({pivot,side})=>{
-      const base=wave?(side===1?-.75:.2):Math.sin(elapsed*1.8+side)*.055;
-      pivot.rotation.z=base+(wave?Math.sin(elapsed*8.5)*.24:Math.sin(elapsed*1.7+side)*.025);
-      pivot.rotation.x=wave?-.22+Math.sin(elapsed*8.5)*.12:Math.sin(elapsed*1.5+side)*.025;
+      const base=wave?(side===1?-.75:.2):dancing?side*.55:running?side*.28:Math.sin(elapsed*1.8+side)*.055;
+      pivot.rotation.z=base+(wave||dancing?Math.sin(elapsed*(dancing?7:8.5))*(dancing?.35:.24):running?Math.sin(elapsed*10+side)*.28:Math.sin(elapsed*1.7+side)*.025);
+      pivot.rotation.x=wave?-.22+Math.sin(elapsed*8.5)*.12:dancing?Math.sin(elapsed*7+side)*.24:running?Math.sin(elapsed*10+side)*.2:Math.sin(elapsed*1.5+side)*.025;
     });
     feet.forEach(({foot,side})=>{foot.rotation.x=energy?Math.sin(elapsed*5+side)*.13:Math.sin(elapsed*1.5+side)*.018;});
     tailPivot.rotation.x=Math.sin(elapsed*4)*.08;
@@ -599,6 +602,7 @@ function createScene(T, host) {
   }
   return {
     mood:setMood,
+    setStyle(style){const palette={classic:[0x172b42,0xd7193f],winter:[0x173e59,0x168fc4],holiday:[0x172b42,0x14805e],night:[0x101a35,0x7554c8]};const p=palette[style]||palette.classic;feather.color.setHex(p[0]);featherLight.color.setHex(p[0]);scarfMat.color.setHex(p[1]);scarfShade.color.setHex(p[1]);},
     resume(){if(paused){paused=false;clock.start();lastTime=0;draw();}},
     pause(){paused=true;cancelAnimationFrame(raf);},
     dispose(){paused=true;cancelAnimationFrame(raf);ro.disconnect();renderer.dispose();snow.geometry.dispose();snow.material.dispose();}
