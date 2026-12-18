@@ -3,7 +3,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 const ALLOWED_ORIGIN = "https://maidcorbic.github.io";
 const MODEL = Deno.env.get("PINGU_OPENAI_MODEL") || "gpt-4o-mini";
 const OPENAI_API_KEY = Deno.env.get("OPENAI_API_KEY") || "";
-const PUBLISHABLE_KEY = Deno.env.get("SUPABASE_ANON_KEY") || "";
+const PUBLISHABLE_KEY = Deno.env.get("SUPABASE_PUBLISHABLE_KEY") || Deno.env.get("SUPABASE_ANON_KEY") || "";
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS = 12;
 const buckets = new Map<string, { count: number; resetAt: number }>();
@@ -97,6 +97,18 @@ Deno.serve(async (req: Request) => {
   const message = cleanMessage(body.message);
   const language = body.language === "en" ? "en" : "bs";
   if (!message) return json(400, { error: "Napiši poruku za Pingua." });
+  const suppliedHistory = Array.isArray(body.history) ? body.history.slice(-10) : [];
+  const history = suppliedHistory
+    .filter((item: unknown) => item && typeof item === "object")
+    .map((item: Record<string, unknown>) => ({
+      role: item.role === "assistant" ? "assistant" : "user",
+      content: cleanMessage(item.content)
+    }))
+    .filter((item: { role: string; content: string }) => item.content.length > 0)
+    .slice(-10);
+  if (!history.length || history[history.length - 1].role !== "user" || history[history.length - 1].content !== message) {
+    history.push({ role: "user", content: message });
+  }
 
   try {
     const upstream = await fetch("https://api.openai.com/v1/chat/completions", {
@@ -109,7 +121,7 @@ Deno.serve(async (req: Request) => {
         model: MODEL,
         messages: [
           { role: "system", content: persona(language) },
-          { role: "user", content: message }
+          ...history
         ],
         max_completion_tokens: 180,
         temperature: 0.8
