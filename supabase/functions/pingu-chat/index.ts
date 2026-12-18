@@ -3,7 +3,8 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 const ALLOWED_ORIGIN = "https://maidcorbic.github.io";
 const MODEL = Deno.env.get("PINGU_OPENAI_MODEL") || "gpt-4o-mini";
 const OPENAI_API_KEY = Deno.env.get("OPENAI_API_KEY") || "";
-const RACE_KNOWLEDGE = "\nOfficial event knowledge (source of truth: the event website):\n- Event: Virtualna novogodišnja trka Tuzla 2026/2027. It is virtual; participants may take part from any location and do not need to travel to Tuzla.\n- Participation is free (0 KM) and open to adults aged 18 or older from any country. Registration is online and open from 01.12.2026 through 15.01.2027.\n- Completion target: at least 4 km total. The distance may be accumulated across one or more eligible activities.\n- Eligible activities include running, trail running, walking, hiking, via ferrata, cycling, swimming, rowing, and other sports/physical activities when the distance can be credibly verified.\n- Each activity submission must include evidence showing its date and distance. For activities without a standard distance record, a credible GPS track or other credible evidence of route length is needed.\n- Deadline depends on registration date: people registered on or before 03.01.2027 must complete the distance and submit evidence by 03.01.2027. People registered from 04.01.2027 through 15.01.2027 have until 15.01.2027.\n- After the activity period, submitted evidence is reviewed. Participants with at least 4 approved kilometres receive a digital medal and diploma. Do not promise an exact delivery date.\n- Sports-club membership is optional. The club field is optional.\n- After successful registration, the participant receives a unique participant code and a private access token. The token is shown only once. It must be kept private and must never be shared in chat. If lost, contact the organizer through the website contact form; do not ask the participant to paste the token here.\n- Public display of a participant's full name is optional and consent-based. If no public-display consent is given, only initials are displayed.\n- Public event information and live aggregate results are on the official website. You do not have direct access to the live results database, individual registration records, submitted evidence, or private participant profiles. Never invent standings, participant counts, kilometres, registration status, approval status, or personal data. Direct people to the live results section or their private participant profile on the website.\n- Useful official links: registration https://maidcorbic.github.io/virtualna-novogodisnja-trka/#prijava ; rules https://maidcorbic.github.io/virtualna-novogodisnja-trka/#pravila ; deadlines https://maidcorbic.github.io/virtualna-novogodisnja-trka/#rokovi ; activity submission https://maidcorbic.github.io/virtualna-novogodisnja-trka/#dostava-aktivnosti ; results https://maidcorbic.github.io/virtualna-novogodisnja-trka/#rezultati ; FAQ https://maidcorbic.github.io/virtualna-novogodisnja-trka/#pitanja ; contact https://maidcorbic.github.io/virtualna-novogodisnja-trka/#kontakt .\n";
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL") || "";
+const RACE_KNOWLEDGE = "\nOfficial event knowledge (source of truth: the event website):\n- Event: Virtualna novogodišnja trka Tuzla 2026/2027. It is virtual; participants may take part from any location and do not need to travel to Tuzla.\n- Participation is free (0 KM) and open to adults aged 18 or older from any country. Registration is online and open from 01.12.2026 through 15.01.2027.\n- Completion target: at least 4 km total. The distance may be accumulated across one or more eligible activities.\n- Eligible activities include running, trail running, walking, hiking, via ferrata, cycling, swimming, rowing, and other sports/physical activities when the distance can be credibly verified.\n- Each activity submission must include evidence showing its date and distance. For activities without a standard distance record, a credible GPS track or other credible evidence of route length is needed.\n- Deadline depends on registration date: people registered on or before 03.01.2027 must complete the distance and submit evidence by 03.01.2027. People registered from 04.01.2027 through 15.01.2027 have until 15.01.2027.\n- After the activity period, submitted evidence is reviewed. Participants with at least 4 approved kilometres receive a digital medal and diploma. Do not promise an exact delivery date.\n- Sports-club membership is optional. The club field is optional.\n- After successful registration, the participant receives a unique participant code and a private access token. The token is shown only once. It must be kept private and must never be shared in chat. If lost, contact the organizer through the website contact form; do not ask the participant to paste the token here.\n- Public display of a participant's full name is optional and consent-based. If no public-display consent is given, only initials are displayed.\n- You may receive a separate LIVE PUBLIC AGGREGATE SNAPSHOT below, fetched server-side from the event public-statistics RPCs. Use those values only for aggregate event questions, state that they are the latest available snapshot, and never extrapolate or invent missing values. You do not have access to individual registration records, submitted evidence, private participant profiles, private tokens, or personal status. Never infer or disclose individual data. For individual status, direct participants to their private participant profile on the website.\n- Useful official links: registration https://maidcorbic.github.io/virtualna-novogodisnja-trka/#prijava ; rules https://maidcorbic.github.io/virtualna-novogodisnja-trka/#pravila ; deadlines https://maidcorbic.github.io/virtualna-novogodisnja-trka/#rokovi ; activity submission https://maidcorbic.github.io/virtualna-novogodisnja-trka/#dostava-aktivnosti ; results https://maidcorbic.github.io/virtualna-novogodisnja-trka/#rezultati ; FAQ https://maidcorbic.github.io/virtualna-novogodisnja-trka/#pitanja ; contact https://maidcorbic.github.io/virtualna-novogodisnja-trka/#kontakt .\n";
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS = 12;
 const buckets = new Map<string, { count: number; resetAt: number }>();
@@ -25,6 +26,50 @@ function json(status: number, body: Record<string, unknown>) {
       "X-Content-Type-Options": "nosniff"
     }
   });
+}
+
+
+async function getLivePublicStats(apiKey: string): Promise<string> {
+  if (!SUPABASE_URL || !apiKey) return "Live public aggregate snapshot: unavailable.";
+  try {
+    const headers = { "apikey": apiKey, "Accept": "application/json" };
+    const [statsResponse, goalResponse] = await Promise.all([
+      fetch(`${SUPABASE_URL}/rest/v1/rpc/get_public_event_stats`, {
+        method: "POST", headers, body: "{}", signal: AbortSignal.timeout(3500)
+      }),
+      fetch(`${SUPABASE_URL}/rest/v1/rpc/get_public_community_goal`, {
+        method: "POST", headers, body: "{}", signal: AbortSignal.timeout(3500)
+      })
+    ]);
+    if (!statsResponse.ok) throw new Error("Public event stats unavailable");
+    const stats = await statsResponse.json();
+    const goal = goalResponse.ok ? await goalResponse.json() : null;
+    const numeric = (value: unknown) => {
+      const n = Number(value);
+      return Number.isFinite(n) && n >= 0 ? n : null;
+    };
+    const snapshot: Record<string, unknown> = {
+      retrieved_at: new Date().toISOString(),
+      participants: numeric(stats?.participants),
+      approved_kilometres: numeric(stats?.kilometres),
+      clubs: numeric(stats?.clubs),
+      club_members: numeric(stats?.club_members)
+    };
+    if (goal && typeof goal === "object") {
+      snapshot.community_goal = {
+        headline: typeof goal.headline === "string" ? goal.headline.slice(0, 100) : undefined,
+        target_km: numeric(goal.target_km),
+        approved_km: numeric(goal.approved_km),
+        remaining_km: numeric(goal.remaining_km),
+        progress_percent: numeric(goal.progress_percent),
+        completed: typeof goal.completed === "boolean" ? goal.completed : undefined
+      };
+    }
+    return "LIVE PUBLIC AGGREGATE SNAPSHOT (server-fetched; do not treat as individual participant data): " + JSON.stringify(snapshot);
+  } catch (error) {
+    console.warn("Pingu public aggregate snapshot unavailable:", error instanceof Error ? error.message : "unknown error");
+    return "Live public aggregate snapshot: unavailable. Do not guess current counts or kilometres; direct the user to the live results section on the website.";
+  }
 }
 
 function clientKey(req: Request): string {
@@ -111,6 +156,7 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
+    const liveStats = await getLivePublicStats(req.headers.get("apikey") || "");
     const upstream = await fetch("https://api.openai.com/v1/chat/completions", {
       method: "POST",
       headers: {
@@ -120,7 +166,7 @@ Deno.serve(async (req: Request) => {
       body: JSON.stringify({
         model: MODEL,
         messages: [
-          { role: "system", content: persona(language) + "\n\n" + RACE_KNOWLEDGE },
+          { role: "system", content: persona(language) + "\n\n" + RACE_KNOWLEDGE + "\n\n" + liveStats },
           ...history
         ],
         max_completion_tokens: 180,
