@@ -1,7 +1,6 @@
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
 
 const THREE_URL = "https://esm.sh/three@0.170.0";
-createWidget(async host => createScene(await import(THREE_URL), host));
 
 const words = {
   bs: {
@@ -33,6 +32,8 @@ const words = {
     ]
   }
 };
+
+createWidget(async host => createScene(await import(THREE_URL), host));
 
 function createWidget(sceneFactory) {
   if (document.getElementById("pingu-mascot")) return;
