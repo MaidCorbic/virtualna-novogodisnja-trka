@@ -158,7 +158,8 @@ function createWidget(sceneFactory) {
     const title=document.createElement("strong");title.textContent=en?"Protected race analytics":"Zaštićena analitika trke";
     const copy=document.createElement("p");copy.textContent=en?"Detailed participant, activity-review and operational analytics are available only to authorized event administrators in the existing admin panel.":"Detaljna analitika učesnika, pregleda aktivnosti i rada trke dostupna je samo ovlaštenim administratorima kroz postojeći administratorski panel.";
     const note=document.createElement("span");note.textContent=en?"Pingu displays public aggregates only.":"Pingu prikazuje isključivo javne zbirne podatke.";
-    card.append(tag,title,copy,note);$("[data-cards]").append(card);
+    const link=document.createElement("a");link.href="./admin.html#admin-advanced-analytics";link.textContent=en?"Open protected admin analytics":"Otvori administratorsku analitiku";link.rel="noopener";
+    card.append(tag,title,copy,link,note);$("[data-cards]").append(card);
   };
 
   const renderCards = async question => {
