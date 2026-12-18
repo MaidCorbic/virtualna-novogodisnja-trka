@@ -17,8 +17,10 @@ assert.ok(widget.includes("pingu-answer-heading") && widget.includes("pingu-answ
 assert.ok(css.includes(".pingu-bubble.pingu>p") && css.includes(".pingu-cards{flex:0 1 auto") && css.includes("@media(max-width:480px)"), "Rich answer and card layouts must remain responsive");
 assert.ok(css.includes(".pingu-quick-actions") && css.includes("html[data-theme=\"dark\"] .pingu-messages"), "Quick actions and dark theme styles must be present");
 assert.ok(edge.includes("max_completion_tokens: 360") && edge.includes("3-6 short lines"), "The assistant prompt must encourage structured, readable answers");
-for (const feature of ["showDiary","showChallenge","showQuiz","showReminder","showVoice","showHelp","showPhotoGuide","showMotivation","data-tool=\\"diary\\"","data-tool=\\"reminder\\""]) assert.ok(widget.includes(feature), `Missing Pingu 2.1 feature: ${feature}`);
+for (const feature of ["showDiary","showChallenge","showQuiz","showReminder","showVoice","showHelp","showPhotoGuide","showMotivation",'data-tool="diary"','data-tool="reminder"']) assert.ok(widget.includes(feature), `Missing Pingu 2.1 feature: ${feature}`);
 assert.ok(css.includes(".pingu-diary-log") && css.includes(".pingu-voice-visual") && css.includes("@media(prefers-reduced-motion:reduce)"), "Pingu 2.1 styling and accessibility must be present");
-assert.ok(html.includes("pingu-widget.js?v=20261218-13") && html.includes("pingu-widget.css?v=20261218-13"), "The page must load the current widget and stylesheet cache versions");
+for (const feature of ["pingu-goal","pingu-missions","pingu-week-chart","Izvezi CSV","Uredi","Obriši","saveProgress","pingu-speaking","pingu-listening"]) assert.ok(widget.includes(feature), `Missing Pingu 3.0 feature: ${feature}`);
+assert.ok(css.includes(".pingu-goal") && css.includes(".pingu-missions") && css.includes(".pingu-speaking") && css.includes("data-daypart"), "Pingu 3.0 styles must cover goals, missions, voice and seasonal scene");
+assert.ok(html.includes("pingu-widget.js?v=20261218-14") && html.includes("pingu-widget.css?v=20261218-14"), "The page must load current assets");
 
 console.log("Pingu rich experience contract checks passed.");
