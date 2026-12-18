@@ -101,7 +101,7 @@ function createWidget(sceneFactory) {
     grid.className="pingu-form-grid";[2,3,4,5,6,7].forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent=n+" "+(en?"days":"dana");days.append(o);});
     pace.type="number";pace.min="3";pace.max="20";pace.step=".5";pace.value="8";pace.setAttribute("aria-label",en?"Pace in minutes per kilometre":"Tempo u minutama po kilometru");
     grid.append(days,pace);out.className="pingu-tool-result";out.setAttribute("aria-live","polite");btn.type="button";btn.textContent=en?"Build plan + calculate pace":"Napravi plan i izračunaj tempo";
-    btn.addEventListener("click",()=>{const d=Number(days.value),p=Number(pace.value);if(!Number.isFinite(p)||p<3||p>20){out.textContent=en?"Enter a pace from 3 to 20 min/km.":"Unesi tempo od 3 do 20 min/km.";return;}const secs=Math.round(p*4*60),m=Math.floor(secs/60),ss=secs%60;out.textContent=(en?"4 km estimate: ":"Procjena za 4 km: ")+m+" min "+String(ss).padStart(2,"0")+" s. "+(en?"Weekly sessions: ":"Sedmični treninzi: ")+Array.from({length:d},(_,i)=>[1,1,1,1][i%4]+" km").join(" + ");scene?.mood("run");});
+    btn.addEventListener("click",()=>{const d=Number(days.value),p=Number(pace.value);if(!Number.isFinite(p)||p<3||p>20){out.textContent=en?"Enter a pace from 3 to 20 min/km.":"Unesi tempo od 3 do 20 min/km.";return;}const secs=Math.round(p*4*60),m=Math.floor(secs/60),ss=secs%60;out.textContent=(en?"4 km estimate: ":"Procjena za 4 km: ")+m+" min "+String(ss).padStart(2,"0")+" s. "+(en?"Weekly sessions: ":"Sedmični treninzi: ")+Array.from({length:d},()=>((4/d).toFixed(2).replace(/\\.?0+$/,""))+" km").join(" + ");scene?.mood("run");});
     c.append(tag,title,copy,grid,btn,out);
     const note=document.createElement("small");note.className="pingu-feature-note";note.textContent=en?"Training suggestion only; adjust effort and recovery to your fitness.":"Plan je informativan; prilagodi opterećenje kondiciji i oporavku.";c.append(note);
   };
@@ -374,7 +374,7 @@ function createWidget(sceneFactory) {
         scene = { mood() {}, pause() {}, resume() {} };
       }
     }
-    scene?.resume(); setTimeout(() => $("[data-input]").focus(), 80);
+    scene?.setStyle?.(safeStorage.get("pingu-style")||"classic"); scene?.resume(); setTimeout(() => $("[data-input]").focus(), 80);
   };
   const close = () => {
     opened = false; $(".pingu-panel").hidden = true; $(".pingu-launcher").setAttribute("aria-expanded", "false"); scene?.pause();
@@ -396,10 +396,10 @@ function createWidget(sceneFactory) {
     const API = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!API) { $("[data-status]").textContent = words[lang].micError; return; }
     if (recognition) { recognition.stop(); recognition = null; return; }
-    recognition = new API(); recognition.lang = lang === "en" ? "en-US" : "bs-BA"; recognition.interimResults = false;
-    recognition.onresult = e => send(e.results[0][0].transcript);
+    recognition = new API(); recognition.lang = lang === "en" ? "en-US" : "bs-BA"; recognition.interimResults = true; recognition.continuous = false;
+    recognition.onresult = e => { const result=e.results[e.results.length-1]; if(result.isFinal) send(result[0].transcript); else $("[data-status]").textContent=result[0].transcript; };
     recognition.onerror = () => { $("[data-status]").textContent = words[lang].micError; };
-    recognition.onend = () => { recognition = null; };
+    recognition.onend = () => { recognition = null; $("[data-status]").textContent=lang==="en"?"Ready to chat":"Tu sam za razgovor"; };
     recognition.start(); $("[data-status]").textContent = lang === "en" ? "Listening…" : "Slušam…";
   });
 
