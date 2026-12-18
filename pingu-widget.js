@@ -1,3 +1,5 @@
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
+
 const THREE_URL = "https://esm.sh/three@0.170.0";
 createWidget(async host => createScene(await import(THREE_URL), host));
 
@@ -74,13 +76,26 @@ function createWidget(sceneFactory) {
     const t = reactions[zone] || reactions.belly; msg(t[lang === "en" ? 1 : 0], "pingu"); scene?.mood(zone === "wing" ? "wave" : "happy"); say(t[lang === "en" ? 1 : 0]);
   };
   const reply = async text => {
-    const endpoint = window.PINGU_CONFIG?.chatEndpoint;
-    if (endpoint) {
-      try {
-        const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text, language: lang }) });
-        if (res.ok) { const data = await res.json(); if (typeof data.reply === "string") return data.reply.slice(0, 1800); }
+    const endpoint = window.PINGU_CONFIG?.chatEndpoint || `${SUPABASE_URL}/functions/v1/pingu-chat`;
+    try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_PUBLISHABLE_KEY,
+            "Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY
+          },
+          body: JSON.stringify({ message: text, language: lang })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (typeof data.reply === "string" && data.reply.trim()) return data.reply.trim().slice(0, 1800);
+        }
+        if (res.status !== 503 && res.status !== 404) {
+          const data = await res.json().catch(() => ({}));
+          if (data.error) $("[data-status]").textContent = data.error;
+        }
       } catch (e) { console.warn("Pingu endpoint unavailable", e); }
-    }
     const found = words[lang].replies.find(([re]) => re.test(text));
     return found ? found[1] : (lang === "en" ? "That's interesting! Tell me a little more. I'm always here to cheer you on!" : "Baš zanimljivo! Ispričaj mi još malo. Uvijek sam tu da navijam za tebe!");
   };
