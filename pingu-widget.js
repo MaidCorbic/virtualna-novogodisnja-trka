@@ -79,24 +79,26 @@ function createWidget(sceneFactory) {
   const reply = async text => {
     const endpoint = window.PINGU_CONFIG?.chatEndpoint || `${SUPABASE_URL}/functions/v1/pingu-chat`;
     try {
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "apikey": SUPABASE_PUBLISHABLE_KEY,
-            "Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY
-          },
-          body: JSON.stringify({ message: text, language: lang, history: conversation.slice(-10) })
-        });
-        if (res.ok) {
-          const data = await res.json();
-          if (typeof data.reply === "string" && data.reply.trim()) return data.reply.trim().slice(0, 1800);
-        }
-        if (res.status !== 503 && res.status !== 404) {
-          const data = await res.json().catch(() => ({}));
-          if (data.error) $("[data-status]").textContent = data.error;
-        }
-      } catch (e) { console.warn("Pingu endpoint unavailable", e); }
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
+          "Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY
+        },
+        body: JSON.stringify({ message: text, language: lang, history: conversation.slice(-10) })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && typeof data.reply === "string" && data.reply.trim()) {
+        return data.reply.trim().slice(0, 1800);
+      }
+      if (res.status === 429) {
+        return data.error || (lang === "en" ? "Let's take a short break. Try again in a minute." : "Hajde da napravimo kratku pauzu. Pokušaj ponovo za minut.");
+      }
+      if (res.status === 401 || res.status === 403) {
+        console.warn("Pingu endpoint rejected the request:", data.error || res.status);
+      }
+    } catch (e) { console.warn("Pingu endpoint unavailable", e); }
     const found = words[lang].replies.find(([re]) => re.test(text));
     return found ? found[1] : (lang === "en" ? "That's interesting! Tell me a little more. I'm always here to cheer you on!" : "Baš zanimljivo! Ispričaj mi još malo. Uvijek sam tu da navijam za tebe!");
   };
