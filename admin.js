@@ -83,6 +83,58 @@ function element(tag, className, value) {
   return node;
 }
 
+const ADMIN_HIDDEN_SECTIONS_KEY="race-admin-hidden-sections-v1";
+function readHiddenAdminSections(){
+ try{const value=JSON.parse(localStorage.getItem(ADMIN_HIDDEN_SECTIONS_KEY)||"[]");return new Set(Array.isArray(value)?value.filter(x=>typeof x==="string"):[]);}
+ catch{return new Set();}
+}
+function saveHiddenAdminSections(hidden){
+ try{localStorage.setItem(ADMIN_HIDDEN_SECTIONS_KEY,JSON.stringify([...hidden]));}
+ catch{setMessage(dashboardMessage,"Preglednik ne dozvoljava pamćenje skrivenih sekcija.","error");}
+}
+function initAdminSectionVisibility(){
+ const root=$("#dashboard");if(!root)return;
+ const hidden=readHiddenAdminSections();
+ const sections=[...root.querySelectorAll("section[id]")].filter(section=>section.id!=="dashboard"&&section.querySelector(":scope > .section-heading"));
+ for(const section of sections){
+  const heading=section.querySelector(":scope > .section-heading");
+  let actions=heading.querySelector(":scope > .admin-section-heading-actions");
+  if(!actions){actions=element("div","admin-section-heading-actions");heading.append(actions);}
+  if(!actions.querySelector("button")){
+   const button=element("button","admin-section-hide-button","Sakrij");
+   button.type="button";button.setAttribute("aria-label","Sakrij sekciju "+(heading.querySelector("h2")?.textContent||section.id));
+   button.addEventListener("click",()=>{
+    const current=readHiddenAdminSections();current.add(section.id);saveHiddenAdminSections(current);
+    section.dataset.adminUserHidden="true";section.hidden=true;updateHiddenAdminSectionsBar();
+   });
+   actions.append(button);
+  }
+  if(hidden.has(section.id)){section.dataset.adminUserHidden="true";section.hidden=true;}
+ }
+ let bar=$("#admin-hidden-sections-bar");
+ if(!bar){
+  bar=element("div","admin-hidden-sections-bar");bar.id="admin-hidden-sections-bar";
+  const copy=element("p","","Možeš sakriti sekcije koje trenutno ne koristiš. Izbor ostaje sačuvan nakon osvježavanja stranice.");
+  const show=element("button","button button-quiet","Prikaži skrivene sekcije");show.type="button";show.id="admin-show-hidden-sections";
+  show.addEventListener("click",()=>{
+   const current=readHiddenAdminSections();
+   for(const id of current){const section=document.getElementById(id);if(section?.dataset.adminUserHidden==="true"){section.hidden=false;delete section.dataset.adminUserHidden;}}
+   saveHiddenAdminSections(new Set());updateHiddenAdminSectionsBar();
+  });
+  bar.append(copy,show);
+  const dashboardHeading=root.querySelector(":scope > .dashboard-heading");
+  if(dashboardHeading)dashboardHeading.insertAdjacentElement("afterend",bar);
+ }
+ updateHiddenAdminSectionsBar();
+}
+function updateHiddenAdminSectionsBar(){
+ const bar=$("#admin-hidden-sections-bar");if(!bar)return;
+ const count=readHiddenAdminSections().size;
+ bar.hidden=count===0;
+ const button=$("#admin-show-hidden-sections");
+ if(button)button.textContent=count?"Prikaži skrivene sekcije ("+count+")":"Prikaži skrivene sekcije";
+}
+
 function cell(content, className = "") {
   const td = element("td", className);
   if (content instanceof Node) td.append(content);
@@ -378,17 +430,42 @@ function formatDate(value, withTime = false) {
 let notificationRows=[],emailOutboxRows=[],adminSecurityRows=[],inactivityTimer=null;
 const ADMIN_IDLE_LIMIT_MS=12*60*60*1000;
 async function recordSecurityEvent(eventType,details={}){if(!currentUser)return;try{await raceSupabase.from("admin_security_events").insert({actor_id:currentUser.id,actor_email:currentUser.email||null,event_type:eventType,details});}catch{}}
+async function markAdminNotificationRead(id){
+ const {error}=await raceSupabase.from("admin_notifications").update({read_at:new Date().toISOString()}).eq("id",id).is("read_at",null);
+ if(error){setMessage(dashboardMessage,"Obavijest nije označena kao pročitana: "+error.message,"error");return false;}
+ return true;
+}
+async function markAllAdminNotificationsRead(){
+ const button=$("#notifications-mark-all-read");
+ if(button){button.disabled=true;button.textContent="Ažuriranje…";}
+ const {error}=await raceSupabase.from("admin_notifications").update({read_at:new Date().toISOString()}).is("read_at",null);
+ if(error){setMessage(dashboardMessage,"Nije moguće označiti sve obavijesti: "+error.message,"error");}
+ else{setMessage(dashboardMessage,"Sve obavijesti su označene kao pročitane.","success");await loadAdminNotifications();}
+ if(button){button.disabled=false;button.textContent="Pročitaj sve";}
+}
 async function loadAdminNotifications(){
  const host=$("#admin-notification-list");if(!host)return;
  const {data,error}=await raceSupabase.from("admin_notifications").select("id,event_type,title,message,entity_type,entity_id,read_at,created_at").order("created_at",{ascending:false}).limit(60);
  if(error){host.replaceChildren(element("p","empty-state","Centar obavijesti nije dostupan. Provjeri migraciju."));$("#notification-count").textContent="Nedostupno";return;}
- notificationRows=data||[];const unread=notificationRows.filter(x=>!x.read_at).length;$("#notification-count").textContent=unread+" nepročitanih · "+notificationRows.length+" ukupno";host.replaceChildren();
+ notificationRows=data||[];
+ const unread=notificationRows.filter(x=>!x.read_at).length;
+ $("#notification-count").textContent=unread+" nepročitanih · "+notificationRows.length+" ukupno";
+ const bulk=$("#notifications-mark-all-read");if(bulk)bulk.disabled=unread===0;
+ host.replaceChildren();
  if(!notificationRows.length){host.append(element("p","empty-state","Trenutno nema novih obavijesti."));return;}
- for(const item of notificationRows){const row=element("article","notification-item notification-kind-"+String(item.event_type||"general").toLowerCase().replace(/[^a-z0-9_-]/g,"-")+(item.read_at?" is-read":"")),copy=element("div","notification-copy"),controls=element("div","notification-actions");
- copy.append(element("span","notification-type",String(item.event_type||"OBAVIJEST").replace(/_/g," ")),element("strong","",item.title),element("p","",item.message),element("small","",formatDate(item.created_at,true)));
- if(!item.read_at){const mark=actionButton("Označi pročitano","secondary",async()=>{mark.disabled=true;const {error:e}=await raceSupabase.from("admin_notifications").update({read_at:new Date().toISOString()}).eq("id",item.id);if(e){setMessage(dashboardMessage,"Obavijest nije ažurirana: "+e.message,"error");mark.disabled=false;return;}await loadAdminNotifications();});controls.append(mark);}else controls.append(element("span","notification-read-label","Pročitano"));
- const jump=actionButton("Otvori","",()=>{const target=item.entity_type==="participant"?"#admin-participants":item.entity_type==="activity"?"#admin-activities":"#admin-messages";document.querySelector(target)?.scrollIntoView({behavior:"smooth",block:"start"});});controls.append(jump);row.append(copy,controls);host.append(row);}
+ for(const item of notificationRows){
+  const row=element("article","notification-item notification-kind-"+String(item.event_type||"general").toLowerCase().replace(/[^a-z0-9_-]/g,"-")+(item.read_at?" is-read":""));
+  const copy=element("div","notification-copy"),controls=element("div","notification-actions");
+  copy.append(element("span","notification-type",String(item.event_type||"OBAVIJEST").replace(/_/g," ")),element("strong","",item.title),element("p","",item.message),element("small","",formatDate(item.created_at,true)));
+  if(!item.read_at){
+   const mark=actionButton("Pročitano","secondary",async()=>{mark.disabled=true;if(await markAdminNotificationRead(item.id))await loadAdminNotifications();else mark.disabled=false;});
+   mark.setAttribute("aria-label","Označi obavijest kao pročitanu");controls.append(mark);
+  }else controls.append(element("span","notification-read-label","Pročitano"));
+  const jump=actionButton("Otvori","",()=>{const target=item.entity_type==="participant"?"#admin-participants":item.entity_type==="activity"?"#admin-activities":"#admin-messages";document.querySelector(target)?.scrollIntoView({behavior:"smooth",block:"start"});});
+  controls.append(jump);row.append(copy,controls);host.append(row);
+ }
 }
+
 async function loadEmailOutbox(){
  const section=$("#admin-email-center"),body=$("#email-outbox-body"),summary=$("#email-outbox-summary");if(!body||!summary)return;if(!adminCan("is_super_admin")){if(section)section.hidden=true;return;}if(section)section.hidden=false;
  const {data,error}=await raceSupabase.from("email_outbox").select("id,template_key,recipient_email,recipient_name,status,attempts,last_error,created_at,sent_at").order("created_at",{ascending:false}).limit(60);
@@ -1917,3 +1994,7 @@ raceSupabase.auth.onAuthStateChange((event, session) => {
     pendingAdminMfaUser=null; pendingAdminMfaChallenge=null;
   }
 });
+
+
+// Build persistent hide controls for every dashboard section.
+initAdminSectionVisibility();
