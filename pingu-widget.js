@@ -427,7 +427,7 @@ function createWidget(sceneFactory) {
       if (!opened || document.hidden) return;
       ambientIndex = (ambientIndex + 1) % ambientScenes.length;
       stage.dataset.scenery = ambientScenes[ambientIndex];
-      if (sending || recognition || document.activeElement === $("[data-input]") || "speechSynthesis" in window && speechSynthesis.speaking) return;
+      if (sending || recognition || $("[data-input]").value.trim() || ("speechSynthesis" in window && speechSynthesis.speaking)) return;
       const line = ambientMessages[lang][Math.floor(Math.random() * ambientMessages[lang].length)];
       msg(line, "pingu");
       scene?.mood("wave");
