@@ -337,40 +337,68 @@
           <div><p class="eyebrow">DOKAZI I REZULTATI</p><h2>Prijavljene aktivnosti</h2></div>
           <span class="section-meta" id="activity-count">— aktivnosti</span>
         </div>
-        <div class="toolbar">
-          <label class="search-label" for="activity-search">Pretraga aktivnosti</label>
-          <input id="activity-search" type="search" placeholder="Ime, kod učesnika ili vrsta aktivnosti">
-          <label class="filter-label" for="activity-filter">Status</label>
-          <select id="activity-filter">
-            <option value="all">Svi statusi</option>
-            <option value="pending">Na čekanju</option>
-            <option value="approved">Odobrene</option>
-            <option value="rejected">Odbijene</option>
-          </select>
-          <label class="filter-label" for="activity-type-filter">Vrsta aktivnosti</label>
-          <select id="activity-type-filter">
-            <option value="all">Sve aktivnosti</option>
-            <option value="running">Trčanje</option>
-            <option value="walking">Hodanje</option>
-            <option value="hiking">Planinarenje</option>
-            <option value="cycling">Biciklizam</option>
-            <option value="swimming">Plivanje</option>
-            <option value="ferata">Ferata</option>
-            <option value="other">Drugo</option>
-          </select>
-          <label class="filter-label" for="activity-assignment-filter">Zaduženje</label>
-          <select id="activity-assignment-filter"><option value="all">Sva zaduženja</option><option value="mine">Dodijeljene meni</option><option value="unassigned">Nedodijeljene</option><option value="assigned">Dodijeljene bilo kome</option></select>
-          <label class="filter-label" for="activity-date-from">Od datuma</label>
-          <input id="activity-date-from" type="date" aria-label="Aktivnosti od datuma">
-          <label class="filter-label" for="activity-date-to">Do datuma</label>
-          <input id="activity-date-to" type="date" aria-label="Aktivnosti do datuma">
-          <button class="button button-quiet" id="export-activities-button" type="button">Izvezi prikaz CSV</button>
+        <div class="activity-filters-panel" aria-label="Filteri prijavljenih aktivnosti">
+          <div class="activity-filter-grid">
+            <div class="activity-filter-field activity-filter-search">
+              <label for="activity-search">Pretraga aktivnosti</label>
+              <input id="activity-search" type="search" placeholder="Ime, kod učesnika ili vrsta aktivnosti">
+            </div>
+            <div class="activity-filter-field">
+              <label for="activity-filter">Status</label>
+              <select id="activity-filter">
+                <option value="all">Svi statusi</option>
+                <option value="pending">Na čekanju</option>
+                <option value="approved">Odobrene</option>
+                <option value="rejected">Odbijene</option>
+              </select>
+            </div>
+            <div class="activity-filter-field">
+              <label for="activity-type-filter">Vrsta aktivnosti</label>
+              <select id="activity-type-filter">
+                <option value="all">Sve aktivnosti</option>
+                <option value="running">Trčanje</option>
+                <option value="walking">Hodanje</option>
+                <option value="hiking">Planinarenje</option>
+                <option value="cycling">Biciklizam</option>
+                <option value="swimming">Plivanje</option>
+                <option value="ferata">Ferata</option>
+                <option value="other">Drugo</option>
+              </select>
+            </div>
+            <div class="activity-filter-field">
+              <label for="activity-assignment-filter">Zaduženje</label>
+              <select id="activity-assignment-filter"><option value="all">Sva zaduženja</option><option value="mine">Dodijeljene meni</option><option value="unassigned">Nedodijeljene</option><option value="assigned">Dodijeljene bilo kome</option></select>
+            </div>
+            <div class="activity-filter-field">
+              <label for="activity-date-from">Od datuma</label>
+              <input id="activity-date-from" type="date" aria-label="Aktivnosti od datuma">
+            </div>
+            <div class="activity-filter-field">
+              <label for="activity-date-to">Do datuma</label>
+              <input id="activity-date-to" type="date" aria-label="Aktivnosti do datuma">
+            </div>
+            <div class="activity-filter-export">
+              <button class="button button-quiet" id="export-activities-button" type="button">Izvezi prikaz CSV</button>
+            </div>
+          </div>
         </div>
         <p class="table-footnote activity-filter-summary" id="activity-filter-summary" role="status" aria-live="polite">Prikaz svih evidentiranih aktivnosti.</p>
         <div class="activity-bulk-toolbar" id="activity-bulk-toolbar">
-          <label class="activity-select-all"><input type="checkbox" id="activity-select-page"> Označi stranicu</label><span id="activity-selection-count">0 odabranih</span>
-          <button class="button button-primary" id="activity-bulk-approve" type="button">Odobri označene</button><button class="button button-danger" id="activity-bulk-reject" type="button">Odbij označene</button>
-          <select id="activity-bulk-assignee" aria-label="Moderator za grupnu dodjelu"><option value="">Odaberi moderatora…</option></select><button class="button button-quiet" id="activity-bulk-assign" type="button">Dodijeli moderatora</button><button class="button button-quiet" id="activity-bulk-clear" type="button">Poništi odabir</button>
+          <div class="activity-bulk-primary">
+            <div class="activity-selection-info">
+              <label class="activity-select-all"><input type="checkbox" id="activity-select-page"> Označi stranicu</label>
+              <span id="activity-selection-count">0 odabranih</span>
+            </div>
+            <div class="activity-bulk-decisions">
+              <button class="button button-primary" id="activity-bulk-approve" type="button">Odobri označene</button>
+              <button class="button button-danger" id="activity-bulk-reject" type="button">Odbij označene</button>
+            </div>
+          </div>
+          <div class="activity-bulk-assignment">
+            <select id="activity-bulk-assignee" aria-label="Moderator za grupnu dodjelu"><option value="">Odaberi moderatora…</option></select>
+            <button class="button button-quiet" id="activity-bulk-assign" type="button">Dodijeli moderatora</button>
+            <button class="button button-quiet" id="activity-bulk-clear" type="button">Poništi odabir</button>
+          </div>
         </div>
         <div class="table-wrap">
           <table>
