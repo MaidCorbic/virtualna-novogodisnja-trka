@@ -1,7 +1,5 @@
-import("https://esm.sh/three@0.170.0").then(THREE => boot(THREE)).catch(err => {
-  console.warn("Pingu 3D could not load; using emoji fallback.", err);
-  bootFallback();
-});
+const THREE_URL = "https://esm.sh/three@0.170.0";
+createWidget(async host => createScene(await import(THREE_URL), host));
 
 const words = {
   bs: {
@@ -33,9 +31,6 @@ const words = {
     ]
   }
 };
-
-function boot(THREE) { createWidget((sceneHost, setMood) => createScene(THREE, sceneHost, setMood)); }
-function bootFallback() { createWidget((host) => { host.classList.add("pingu-fallback"); host.textContent = "🐧"; return { mood() {}, pause() {}, resume() {} }; }); }
 
 function createWidget(sceneFactory) {
   if (document.getElementById("pingu-mascot")) return;
@@ -97,7 +92,16 @@ function createWidget(sceneFactory) {
   const open = async () => {
     opened = true; $("[data-panel]"); $(".pingu-panel").hidden = false; $(".pingu-launcher").setAttribute("aria-expanded", "true"); scene?.resume();
     if (!$("[data-messages]").children.length) msg(words[lang].hello, "pingu");
-    if (!scene) scene = await sceneFactory($("[data-stage]"), mood => scene?.mood(mood));
+    if (!scene) {
+      try {
+        scene = await sceneFactory($("[data-stage]"), mood => scene?.mood(mood));
+      } catch (error) {
+        console.warn("Pingu 3D could not load; showing accessible fallback.", error);
+        const stage = $("[data-stage]");
+        stage.classList.add("pingu-fallback");
+        scene = { mood() {}, pause() {}, resume() {} };
+      }
+    }
     scene?.resume(); setTimeout(() => $("[data-input]").focus(), 80);
   };
   const close = () => {
