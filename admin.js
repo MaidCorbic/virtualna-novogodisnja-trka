@@ -117,8 +117,8 @@ function initAdminSectionVisibility(){
    });
   }
   const isHidden=hidden.has(section.id);
-  section.hidden=isHidden;
-  if(isHidden)section.dataset.adminUserHidden="true";else delete section.dataset.adminUserHidden;
+  if(isHidden){section.dataset.adminUserHidden="true";section.hidden=true;}
+  else if(section.dataset.adminUserHidden==="true"){delete section.dataset.adminUserHidden;section.hidden=false;}
   button.textContent=isHidden?"Prikaži":"Sakrij";
   button.setAttribute("aria-label",(isHidden?"Prikaži":"Sakrij")+" sekciju "+(heading.querySelector("h2")?.textContent||section.id));
  }
