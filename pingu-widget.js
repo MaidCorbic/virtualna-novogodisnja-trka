@@ -45,6 +45,7 @@ function createWidget(sceneFactory) {
   const $ = s => root.querySelector(s);
   let lang = localStorage.getItem("pingu-language") || ((document.documentElement.lang || "bs").startsWith("en") ? "en" : "bs");
   let scene = null, opened = false, recognition = null;
+  const conversation = [];
 
   const msg = (text, who) => {
     const b = document.createElement("div"); b.className = "pingu-bubble " + who; b.textContent = text;
@@ -85,7 +86,7 @@ function createWidget(sceneFactory) {
             "apikey": SUPABASE_PUBLISHABLE_KEY,
             "Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY
           },
-          body: JSON.stringify({ message: text, language: lang })
+          body: JSON.stringify({ message: text, language: lang, history: conversation.slice(-10) })
         });
         if (res.ok) {
           const data = await res.json();
@@ -101,8 +102,11 @@ function createWidget(sceneFactory) {
   };
   const send = async text => {
     text = String(text || "").trim(); if (!text) return;
-    msg(text, "user"); $("[data-input]").value = ""; $("[data-status]").textContent = lang === "en" ? "Pingu is thinking…" : "Pingu razmišlja…"; scene?.mood("think");
-    const answer = await reply(text); msg(answer, "pingu"); $("[data-status]").textContent = lang === "en" ? "Ready to chat" : "Tu sam za razgovor"; say(answer);
+    msg(text, "user"); conversation.push({ role: "user", content: text });
+    $("[data-input]").value = ""; $("[data-status]").textContent = lang === "en" ? "Pingu is thinking…" : "Pingu razmišlja…"; scene?.mood("think");
+    const answer = await reply(text); conversation.push({ role: "assistant", content: answer });
+    if (conversation.length > 12) conversation.splice(0, conversation.length - 12);
+    msg(answer, "pingu"); $("[data-status]").textContent = lang === "en" ? "Ready to chat" : "Tu sam za razgovor"; say(answer);
   };
   const open = async () => {
     opened = true; $("[data-panel]"); $(".pingu-panel").hidden = false; $(".pingu-launcher").setAttribute("aria-expanded", "true"); scene?.resume();
