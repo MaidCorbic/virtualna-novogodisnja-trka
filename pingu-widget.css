@@ -21,3 +21,12 @@
 .pingu-panel form input:disabled{opacity:.65}
 @media(max-height:620px){.pingu-panel{height:calc(100dvh - 88px);min-height:0}.pingu-stage{flex-basis:145px;height:145px}.pingu-stage.pingu-fallback>span{font-size:88px;padding-top:12px}}
 @media(prefers-reduced-motion:reduce){.pingu-panel{animation:none}}
+
+
+/* Conversation controls and accessible typing feedback. */
+.pingu-panel>header [data-clear]{width:34px;height:34px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff16;color:white;font-size:20px;cursor:pointer}
+.pingu-typing{display:flex;align-items:center;gap:4px;min-width:42px;min-height:34px}
+.pingu-typing i{width:6px;height:6px;border-radius:50%;background:#4d8eaa;animation:pingu-dot 1s ease-in-out infinite}
+.pingu-typing i:nth-child(2){animation-delay:.15s}.pingu-typing i:nth-child(3){animation-delay:.3s}
+@keyframes pingu-dot{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.pingu-typing i{animation:none;opacity:.7}}

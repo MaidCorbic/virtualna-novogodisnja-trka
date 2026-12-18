@@ -41,11 +41,11 @@ function createWidget(sceneFactory) {
   if (document.getElementById("pingu-mascot")) return;
   if (!document.querySelector('link[href*="pingu-widget.css"]')) {
     const style = document.createElement("link");
-    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-02"; document.head.appendChild(style);
+    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-04"; document.head.appendChild(style);
   }
   const root = document.createElement("aside");
   root.id = "pingu-mascot"; root.className = "pingu-widget";
-  root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false">🐧<i></i></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header><div class="pingu-avatar">🐧</div><div><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button data-close type="button" aria-label="Zatvori">×</button></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-prompts" data-prompts aria-label="Prijedlozi pitanja"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><button data-mic type="button" aria-label="Govorni unos">🎙</button><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
+  root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false">🐧<i></i></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header><div class="pingu-avatar">🐧</div><div><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button data-clear type="button" aria-label="Obriši razgovor" title="Obriši razgovor">↺</button><button data-close type="button" aria-label="Zatvori">×</button></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-prompts" data-prompts aria-label="Prijedlozi pitanja"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><button data-mic type="button" aria-label="Govorni unos">🎙</button><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
   document.body.appendChild(root);
   const $ = s => root.querySelector(s);
   // Storage can be blocked in privacy-restricted mobile browsers; it must never prevent the launcher from wiring its click handlers.
@@ -56,11 +56,19 @@ function createWidget(sceneFactory) {
   let lang = safeStorage.get("pingu-language") || ((document.documentElement.lang || "bs").startsWith("en") ? "en" : "bs");
   let scene = null, opened = false, recognition = null;
   const conversation = [];
+  let typingNode = null;
 
   const msg = (text, who) => {
     const b = document.createElement("div"); b.className = "pingu-bubble " + who; b.textContent = text;
     $("[data-messages]").appendChild(b); $("[data-messages]").scrollTop = $("[data-messages]").scrollHeight;
   };
+  const showTyping = () => {
+    typingNode = document.createElement("div"); typingNode.className = "pingu-bubble pingu pingu-typing";
+    typingNode.setAttribute("aria-label", lang === "en" ? "Pingu is typing" : "Pingu piše");
+    typingNode.innerHTML = "<i></i><i></i><i></i>";
+    $("[data-messages]").appendChild(typingNode); $("[data-messages]").scrollTop = $("[data-messages]").scrollHeight;
+  };
+  const hideTyping = () => { typingNode?.remove(); typingNode = null; };
   const say = text => {
     if (!("speechSynthesis" in window)) return;
     speechSynthesis.cancel();
@@ -125,12 +133,14 @@ function createWidget(sceneFactory) {
     const submit = $("[data-form] button[type=submit]"); submit.disabled = true; $("[data-input]").disabled = true;
     $("[data-prompts]").hidden = true;
     msg(text, "user"); conversation.push({ role: "user", content: text });
+    showTyping();
     $("[data-input]").value = ""; $("[data-status]").textContent = lang === "en" ? "Pingu is thinking…" : "Pingu razmišlja…"; scene?.mood("think");
     try {
-      const answer = await reply(text); conversation.push({ role: "assistant", content: answer });
+      const answer = await reply(text); hideTyping(); conversation.push({ role: "assistant", content: answer });
       if (conversation.length > 12) conversation.splice(0, conversation.length - 12);
       msg(answer, "pingu"); $("[data-status]").textContent = lang === "en" ? "Ready to chat" : "Tu sam za razgovor"; say(answer);
     } finally {
+      hideTyping();
       sending = false; submit.disabled = false; $("[data-input]").disabled = false;
       if ($("[data-messages]").children.length <= 1) $("[data-prompts]").hidden = false;
     }
@@ -157,6 +167,13 @@ function createWidget(sceneFactory) {
   $(".pingu-launcher").addEventListener("click", () => opened ? close() : open());
   document.addEventListener("keydown", e => { if (e.key === "Escape" && opened) close(); });
   $("[data-close]").addEventListener("click", close);
+  $("[data-clear]").addEventListener("click", () => {
+    if (sending) return;
+    conversation.length = 0; $("[data-messages]").replaceChildren();
+    msg(words[lang].hello, "pingu"); $("[data-prompts]").hidden = false;
+    $("[data-status]").textContent = lang === "en" ? "New conversation" : "Novi razgovor";
+    $("[data-input]").focus();
+  });
   $("[data-lang]").value = lang; $("[data-lang]").addEventListener("change", e => { lang = e.target.value; refreshLang(); });
   $("[data-form]").addEventListener("submit", e => { e.preventDefault(); send($("[data-input]").value); });
   $("[data-mic]").addEventListener("click", () => {
