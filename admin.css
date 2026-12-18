@@ -2128,3 +2128,26 @@ html[data-admin-theme="dark"] .race-chat-admin-mutes h3,html[data-admin-theme="d
  #admin-system-health .health-grid,#admin-system-health .health-metric-list{grid-template-columns:minmax(0,1fr)}
  #admin-system-health .health-item{min-height:0}
 }
+
+
+/* Per-section hide controls and persistent hidden-section manager. */
+.admin-section-heading-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-left:auto}
+.admin-section-hide-button{min-height:32px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--muted);font-size:10px;font-weight:750;cursor:pointer}
+.admin-section-hide-button:hover{border-color:var(--blue);color:var(--blue)}
+.admin-hidden-sections-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:10px 13px;border:1px solid var(--line);border-radius:12px;background:var(--paper-soft)}
+.admin-hidden-sections-bar p{margin:0;color:var(--muted);font-size:11px;line-height:1.5}
+.admin-hidden-sections-bar .button{min-height:36px}
+#admin-notifications .admin-heading-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#admin-notifications #notifications-mark-all-read{min-height:36px}
+#admin-notifications #notifications-mark-all-read:disabled{opacity:.5;cursor:not-allowed}
+#admin-notifications .notification-actions .action-button{min-width:92px;white-space:normal}
+@media(max-width:680px){
+ .admin-section-heading-actions{width:100%;justify-content:flex-start;margin:5px 0 0}
+ .admin-section-hide-button{min-height:38px}
+ .admin-hidden-sections-bar{align-items:stretch;flex-direction:column}
+ .admin-hidden-sections-bar .button{width:100%}
+ #admin-notifications .admin-heading-actions{width:100%;justify-content:space-between}
+ #admin-notifications .admin-heading-actions .button{flex:1;min-width:0;min-height:40px;padding-inline:8px;font-size:10px}
+ #admin-notifications .notification-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #admin-notifications .notification-actions .action-button{width:100%;min-width:0}
+}
