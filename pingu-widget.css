@@ -30,3 +30,27 @@
 .pingu-typing i:nth-child(2){animation-delay:.15s}.pingu-typing i:nth-child(3){animation-delay:.3s}
 @keyframes pingu-dot{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){.pingu-typing i{animation:none;opacity:.7}}
+
+/* Contextual navigation cards and live public race statistics. */
+.pingu-cards{display:grid;gap:8px;padding:0 12px 9px;background:#eef8ff;max-height:190px;overflow:auto}
+.pingu-cards:empty{display:none}
+.pingu-action-card,.pingu-stats-card{padding:11px 12px;border:1px solid #c9e2ef;border-radius:14px;background:#fff;box-shadow:0 3px 12px rgba(13,63,91,.06)}
+.pingu-action-card>small{display:block;margin-bottom:4px;color:#16809a;font-size:9px;font-weight:800;letter-spacing:.09em}
+.pingu-action-card>strong,.pingu-stats-card>strong{display:block;color:#153d56;font-size:12px}
+.pingu-action-card>p{margin:4px 0 8px;color:#587286;font-size:11px;line-height:1.4}
+.pingu-action-card>a{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 12px;border-radius:9px;background:linear-gradient(120deg,#087b91,#159ca3);color:#fff;text-decoration:none;font-size:11px;font-weight:800}
+.pingu-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.pingu-stats-grid>div{min-width:0;padding:8px 5px;border-radius:9px;background:#edf7fb;text-align:center}
+.pingu-stats-grid b{display:block;color:#0b607e;font-size:16px;overflow-wrap:anywhere}
+.pingu-stats-grid small{display:block;margin-top:2px;color:#5a7487;font-size:9px}
+.pingu-goal{margin-top:9px;color:#46667b;font-size:10px;font-weight:700}
+.pingu-goal-track{height:7px;margin-top:5px;overflow:hidden;border-radius:9px;background:#dceaf1}
+.pingu-goal-track i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#087f91,#43b9a8)}
+.pingu-stats-note{display:block;margin-top:7px;color:#7890a2;font-size:9px}
+@media(max-height:620px){.pingu-cards{max-height:115px}}
+html[data-theme="dark"] .pingu-action-card,html[data-theme="dark"] .pingu-stats-card,html[data-palette="dark"] .pingu-action-card,html[data-palette="dark"] .pingu-stats-card{background:#17364b;border-color:#315b72}
+html[data-theme="dark"] .pingu-action-card>strong,html[data-theme="dark"] .pingu-stats-card>strong,html[data-palette="dark"] .pingu-action-card>strong,html[data-palette="dark"] .pingu-stats-card>strong{color:#f0f7fb}
+html[data-theme="dark"] .pingu-action-card>p,html[data-palette="dark"] .pingu-action-card>p{color:#c2d4df}
+html[data-theme="dark"] .pingu-stats-grid>div,html[data-palette="dark"] .pingu-stats-grid>div{background:#244b62}
+html[data-theme="dark"] .pingu-stats-grid b,html[data-palette="dark"] .pingu-stats-grid b{color:#b8edf0}
+@media(prefers-reduced-motion:reduce){.pingu-action-card,.pingu-stats-card{scroll-behavior:auto}}
