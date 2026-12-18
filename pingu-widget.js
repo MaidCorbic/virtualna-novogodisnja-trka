@@ -41,11 +41,11 @@ function createWidget(sceneFactory) {
   if (document.getElementById("pingu-mascot")) return;
   if (!document.querySelector('link[href*="pingu-widget.css"]')) {
     const style = document.createElement("link");
-    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-05"; document.head.appendChild(style);
+    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-06"; document.head.appendChild(style);
   }
   const root = document.createElement("aside");
   root.id = "pingu-mascot"; root.className = "pingu-widget";
-  root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false">🐧<i></i></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header><div class="pingu-avatar">🐧</div><div><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button data-clear type="button" aria-label="Obriši razgovor" title="Obriši razgovor">↺</button><button data-close type="button" aria-label="Zatvori">×</button></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-prompts" data-prompts aria-label="Prijedlozi pitanja"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><button data-mic type="button" aria-label="Govorni unos">🎙</button><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
+  root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false">🐧<i></i></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header><div class="pingu-avatar">🐧</div><div><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button data-clear type="button" aria-label="Obriši razgovor" title="Obriši razgovor">↺</button><button data-close type="button" aria-label="Zatvori">×</button></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-cards" data-cards aria-live="polite"></div><div class="pingu-prompts" data-prompts aria-label="Prijedlozi pitanja"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><button data-mic type="button" aria-label="Govorni unos">🎙</button><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
   document.body.appendChild(root);
   const $ = s => root.querySelector(s);
   // Storage can be blocked in privacy-restricted mobile browsers; it must never prevent the launcher from wiring its click handlers.
@@ -69,6 +69,42 @@ function createWidget(sceneFactory) {
     $("[data-messages]").appendChild(typingNode); $("[data-messages]").scrollTop = $("[data-messages]").scrollHeight;
   };
   const hideTyping = () => { typingNode?.remove(); typingNode = null; };
+  const clearCards = () => { $("[data-cards]").replaceChildren(); };
+  const addActionCard = (eyebrow, title, description, href, action) => {
+    const card=document.createElement("article"); card.className="pingu-action-card";
+    const tag=document.createElement("small"); tag.textContent=eyebrow;
+    const heading=document.createElement("strong"); heading.textContent=title;
+    const copy=document.createElement("p"); copy.textContent=description;
+    const link=document.createElement("a"); link.href=href; link.textContent=action;
+    card.append(tag,heading,copy,link); $("[data-cards]").append(card);
+  };
+  const renderCards = async question => {
+    clearCards(); const q=String(question||"").toLocaleLowerCase("bs-BA"); const en=lang==="en";
+    const routes=[
+      [/prijav|registr|signup|sign up/, "POČNI OVDJE","Prijavi se na trku","Otvori obrazac za prijavu i osiguraj svoje mjesto.","#prijava","Otvori prijavu"],
+      [/pravil|rules|activity|aktivnost|rok|deadline|dokaz|proof|dostav|submit|4 km/, "VODIČ KROZ TRKU","Pravila i dostava aktivnosti","Pogledaj priznate aktivnosti, potrebne dokaze i rokove.", "#pravila","Otvori vodič"],
+      [/rezultat|poredak|rang|koliko|kilometr|učesnik|ucesnik|participants|leaderboard|results|klub|club|cilj|goal/, "REZULTATI UŽIVO","Napredak trke","Pogledaj javni poredak i napredak zajednice.", "#rezultati","Pogledaj rezultate"],
+      [/pitanj|faq|help|pomoć|pomoc/, "FAQ","Česta pitanja","Pronađi odgovore na najčešća pitanja.", "#pitanja","Otvori pitanja"],
+      [/kontakt|contact|organizator|organiser/, "KONTAKT","Kontaktiraj organizatore","Pošalji poruku putem zvanične kontakt sekcije.", "#kontakt","Kontaktiraj tim"]
+    ];
+    const match=routes.find(item=>item[0].test(q));
+    if(match) addActionCard(en?"RACE GUIDE":match[1],en?"Open the race section":match[2],en?"Go directly to the relevant official section.":match[3],match[4],en?"Open section":match[5]);
+    if(/rezultat|poredak|rang|koliko|kilometr|učesnik|ucesnik|participants|leaderboard|results|klub|club|cilj|goal/.test(q)){
+      try {
+        const headers={"apikey":SUPABASE_PUBLISHABLE_KEY,"Content-Type":"application/json"};
+        const [sr,gr]=await Promise.all([fetch(SUPABASE_URL+"/rest/v1/rpc/get_public_event_stats",{method:"POST",headers,body:"{}"}),fetch(SUPABASE_URL+"/rest/v1/rpc/get_public_community_goal",{method:"POST",headers,body:"{}"})]);
+        if(!sr.ok) throw new Error("stats unavailable"); const s=await sr.json(); const g=gr.ok?await gr.json():null;
+        const card=document.createElement("article"); card.className="pingu-stats-card";
+        const h=document.createElement("strong"); h.textContent=en?"Live race snapshot":"Trka u brojkama"; card.append(h);
+        const grid=document.createElement("div"); grid.className="pingu-stats-grid";
+        [[en?"Participants":"Učesnici",s.participants],[en?"Approved km":"Odobreni km",Number(s.kilometres||0).toLocaleString(en?"en-US":"bs-BA",{maximumFractionDigits:2})],[en?"Clubs":"Klubovi",s.clubs]].forEach(([label,value])=>{const item=document.createElement("div");const b=document.createElement("b");b.textContent=String(value??"—");const small=document.createElement("small");small.textContent=label;item.append(b,small);grid.append(item);});
+        card.append(grid);
+        if(g&&Number.isFinite(Number(g.progress_percent))){const goal=document.createElement("div");goal.className="pingu-goal";const label=document.createElement("span");label.textContent=(g.headline|| (en?"Community goal":"Zajednički cilj"))+" · "+Number(g.progress_percent).toLocaleString(en?"en-US":"bs-BA",{maximumFractionDigits:1})+"%";const track=document.createElement("div");track.className="pingu-goal-track";const fill=document.createElement("i");fill.style.width=Math.max(0,Math.min(100,Number(g.progress_percent)))+"%";track.append(fill);goal.append(label,track);card.append(goal);}
+        const note=document.createElement("small");note.className="pingu-stats-note";note.textContent=en?"Latest public aggregate data.":"Posljednji dostupni javni zbirni podaci.";card.append(note);$("[data-cards]").append(card);
+      } catch(error){console.warn("Pingu live stats card unavailable",error);}
+    }
+    $("[data-messages]").scrollTop=$("[data-messages]").scrollHeight;
+  };
   const say = text => {
     if (!("speechSynthesis" in window)) return;
     speechSynthesis.cancel();
@@ -137,7 +173,7 @@ function createWidget(sceneFactory) {
     try {
       const answer = await reply(text); hideTyping(); conversation.push({ role: "assistant", content: answer });
       if (conversation.length > 12) conversation.splice(0, conversation.length - 12);
-      msg(answer, "pingu"); $("[data-status]").textContent = lang === "en" ? "Ready to chat" : "Tu sam za razgovor"; say(answer);
+      msg(answer, "pingu"); await renderCards(text); $("[data-status]").textContent = lang === "en" ? "Ready to chat" : "Tu sam za razgovor"; say(answer);
     } finally {
       hideTyping();
       sending = false; submit.disabled = false; $("[data-input]").disabled = false;
@@ -168,7 +204,7 @@ function createWidget(sceneFactory) {
   $("[data-close]").addEventListener("click", close);
   $("[data-clear]").addEventListener("click", () => {
     if (sending) return;
-    conversation.length = 0; $("[data-messages]").replaceChildren();
+    conversation.length = 0; $("[data-messages]").replaceChildren(); clearCards();
     msg(words[lang].hello, "pingu"); $("[data-prompts]").hidden = false;
     $("[data-status]").textContent = lang === "en" ? "New conversation" : "Novi razgovor";
     $("[data-input]").focus();
