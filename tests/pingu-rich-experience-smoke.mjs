@@ -10,12 +10,12 @@ const [widget, css, edge, html] = await Promise.all([
 
 const browserSource = widget.replace(/^import\s+\{\s*SUPABASE_URL,\s*SUPABASE_PUBLISHABLE_KEY\s*\}\s+from\s+["'][^"']+["'];\s*/m, "");
 assert.doesNotThrow(() => new Function(browserSource), "Pingu browser module must remain syntactically valid");
-for (const feature of ["renderAssistantBody", "appendInline", "addNextStepCard(question)", "addFourKmPlanner", "addEvidenceChecklist", "addDailyChallenge", "addCommunityCards", "showCoach", "showBadges", "showStyle", "showGuide", "data-voice-toggle", "setStyle(style)"]) {
+for (const feature of ["renderAssistantBody", "appendInline", "addNextStepCard(question)", "addFourKmPlanner", "addEvidenceChecklist", "addDailyChallenge", "addCommunityCards", "showCoach", "showBadges", "showStyle", "showGuide", "data-voice-toggle", "setStyle(style)", "create2DPingu", "pingu-illustration", "pingu-stage-2d"]) {
   assert.ok(widget.includes(feature), `Missing Pingu experience feature: ${feature}`);
 }
 assert.ok(widget.includes("pingu-answer-heading") && widget.includes("pingu-answer-list"), "Assistant answers must render semantic headings and lists");
 assert.ok(css.includes(".pingu-bubble.pingu>p") && css.includes(".pingu-cards{flex:0 1 auto") && css.includes("@media(max-width:480px)"), "Rich answer and card layouts must remain responsive");
 assert.ok(css.includes(".pingu-quick-actions") && css.includes("html[data-theme=\"dark\"] .pingu-messages"), "Quick actions and dark theme styles must be present");
 assert.ok(edge.includes("max_completion_tokens: 360") && edge.includes("3-6 short lines"), "The assistant prompt must encourage structured, readable answers");
-assert.ok(html.includes("pingu-widget.js?v=20261218-10"), "The page must load the refreshed widget assets");
+assert.ok(html.includes("pingu-widget.js?v=20261218-11"), "The page must load the refreshed widget assets");
 console.log("Pingu rich experience contract checks passed.");
