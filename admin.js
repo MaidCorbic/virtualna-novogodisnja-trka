@@ -1739,6 +1739,39 @@ $("#export-activities-button")?.addEventListener("click", exportActivitiesCsv);
 
 $("#export-csv-button").addEventListener("click", exportParticipantsCsv);
 
+async function getFilteredParticipantEmails(){
+ const result=await fetchAllRows(()=>buildParticipantsQuery());
+ if(result.error)throw result.error;
+ const seen=new Set();
+ return (result.data||[]).map(row=>String(row.email||"").trim()).filter(email=>{
+  const key=email.toLocaleLowerCase("en");
+  if(!email||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||seen.has(key))return false;
+  seen.add(key);return true;
+ });
+}
+async function exportParticipantEmailList(){
+ const button=$("#export-email-list-button");if(button)button.disabled=true;
+ try{
+  const emails=await getFilteredParticipantEmails();
+  if(!emails.length){setMessage(dashboardMessage,"Nema važećih e-mail adresa za odabrane filtere.","error");return;}
+  downloadCsv("virtualna-trka-e-mail-adrese.csv",[["E-mail"],...emails.map(email=>[email])]);
+  setMessage(dashboardMessage,"Lista e-mail adresa je preuzeta ("+emails.length+" jedinstvenih adresa). Primijenjeni su trenutni filteri registracija.","success");
+ }catch(error){setMessage(dashboardMessage,"Izvoz e-mail adresa nije uspio: "+(error?.message||"greška u vezi"),"error");}
+ finally{if(button)button.disabled=false;}
+}
+async function copyParticipantEmailList(){
+ const button=$("#copy-email-list-button");if(button)button.disabled=true;
+ try{
+  const emails=await getFilteredParticipantEmails();
+  if(!emails.length){setMessage(dashboardMessage,"Nema važećih e-mail adresa za odabrane filtere.","error");return;}
+  await navigator.clipboard.writeText(emails.join(", "));
+  setMessage(dashboardMessage,"Kopirano "+emails.length+" jedinstvenih adresa. U Gmailu ih zalijepi u BCC polje radi zaštite privatnosti primalaca.","success");
+ }catch(error){setMessage(dashboardMessage,"Kopiranje nije uspjelo. Provjeri dozvolu međuspremnika ili preuzmi CSV listu.","error");}
+ finally{if(button)button.disabled=false;}
+}
+$("#export-email-list-button")?.addEventListener("click",exportParticipantEmailList);
+$("#copy-email-list-button")?.addEventListener("click",copyParticipantEmailList);
+
 async function copyAdminLink(value, label) {
   try {
     await navigator.clipboard.writeText(value);
