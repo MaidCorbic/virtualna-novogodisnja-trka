@@ -14,7 +14,7 @@ for (const feature of ["renderAssistantBody", "appendInline", "addNextStepCard(q
   assert.ok(widget.includes(feature), `Missing Pingu experience feature: ${feature}`);
 }
 assert.ok(widget.includes("pingu-answer-heading") && widget.includes("pingu-answer-list"), "Assistant answers must render semantic headings and lists");
-assert.ok(css.includes(".pingu-bubble.pingu>p") && css.includes(".pingu-cards{flex:0 1 auto") && css.includes("@media(max-width:480px)"), "Rich answer and card layouts must remain responsive");
+assert.ok(css.includes(".pingu-bubble.pingu>p") && css.includes(".pingu-cards{max-height:36%") && css.includes("@media(max-width:480px)") && css.includes(".pingu-panel{width:min(448px"), "Rich answer and card layouts must remain responsive");
 assert.ok(css.includes(".pingu-quick-actions") && css.includes("html[data-theme=\"dark\"] .pingu-messages"), "Quick actions and dark theme styles must be present");
 assert.ok(edge.includes("max_completion_tokens: 360") && edge.includes("3-6 short lines"), "The assistant prompt must encourage structured, readable answers");
 for (const feature of ["showCalendar","showInsights","showWinterWorld","showDiary","showChallenge","showQuiz","showReminder","showVoice","showHelp","showPhotoGuide","showMotivation",'data-tool="diary"','data-tool="reminder"']) assert.ok(widget.includes(feature), `Missing Pingu 2.1 feature: ${feature}`);
