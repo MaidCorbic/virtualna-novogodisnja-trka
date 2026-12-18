@@ -40,7 +40,7 @@ function createWidget(sceneFactory) {
   if (document.getElementById("pingu-mascot")) return;
   if (!document.querySelector('link[href*="pingu-widget.css"]')) {
     const style = document.createElement("link");
-    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-15"; document.head.appendChild(style);
+    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-16"; document.head.appendChild(style);
   }
   const root = document.createElement("aside");
   root.id = "pingu-mascot"; root.className = "pingu-widget";
@@ -412,6 +412,33 @@ function createWidget(sceneFactory) {
       if ($("[data-messages]").children.length <= 1) $("[data-prompts]").hidden = false;
     }
   };
+  let ambientTimer = null;
+  let ambientIndex = 0;
+  const ambientScenes = ["aurora", "sunrise", "twilight", "frost"];
+  const ambientMessages = {
+    bs: ["Mali korak danas pravi razliku. Kako napreduje tvoj plan?", "Podsjetnik od Pingua: kontinuitet je važniji od brzine.", "Vrijeme je za kratko istezanje ili laganu šetnju — samo ako ti odgovara.", "Svaki kilometar je mali uspjeh. Nastavi svojim tempom."],
+    en: ["A small step today makes a difference. How is your plan going?", "A note from Pingu: consistency matters more than speed.", "Time for a gentle stretch or short walk — only if it suits you.", "Every kilometre is a small win. Keep your own pace."]
+  };
+  const startAmbient = () => {
+    if (ambientTimer) window.clearInterval(ambientTimer);
+    const stage = $("[data-stage]");
+    ambientIndex = Math.max(0, ambientScenes.indexOf(stage.dataset.scenery || "aurora"));
+    ambientTimer = window.setInterval(() => {
+      if (!opened || document.hidden) return;
+      ambientIndex = (ambientIndex + 1) % ambientScenes.length;
+      stage.dataset.scenery = ambientScenes[ambientIndex];
+      if (sending || recognition || document.activeElement === $("[data-input]") || "speechSynthesis" in window && speechSynthesis.speaking) return;
+      const line = ambientMessages[lang][Math.floor(Math.random() * ambientMessages[lang].length)];
+      msg(line, "pingu");
+      scene?.mood("wave");
+      $("[data-status]").textContent = lang === "en" ? "A little note from Pingu" : "Mala poruka od Pingua";
+    }, 180000);
+  };
+  const stopAmbient = () => {
+    if (ambientTimer) window.clearInterval(ambientTimer);
+    ambientTimer = null;
+  };
+
   const open = async () => {
     opened = true; $("[data-panel]"); $(".pingu-panel").hidden = false; $(".pingu-launcher").setAttribute("aria-expanded", "true"); scene?.resume();
     if (!$("[data-messages]").children.length) msg(words[lang].hello, "pingu");
@@ -425,10 +452,10 @@ function createWidget(sceneFactory) {
         scene = { mood() {}, pause() {}, resume() {} };
       }
     }
-    scene?.setStyle?.(safeStorage.get("pingu-style")||"classic");const hour=new Date().getHours();$("[data-stage]").dataset.daypart=hour<6||hour>=19?"night":hour<10?"morning":"day";scene?.resume();setTimeout(()=>$("[data-input]").focus(),80);
+    scene?.setStyle?.(safeStorage.get("pingu-style")||"classic");const hour=new Date().getHours();$("[data-stage]").dataset.daypart=hour<6||hour>=19?"night":hour<10?"morning":"day";$("[data-stage]").dataset.scenery=$("[data-stage]").dataset.scenery||"aurora";scene?.resume();startAmbient();setTimeout(()=>$("[data-input]").focus(),80);
   };
   const close = () => {
-    opened = false; $(".pingu-panel").hidden = true; $(".pingu-launcher").setAttribute("aria-expanded", "false"); scene?.pause();
+    opened = false; stopAmbient(); $(".pingu-panel").hidden = true; $(".pingu-launcher").setAttribute("aria-expanded", "false"); scene?.pause();
     if (recognition) recognition.stop();$("[data-mic]").classList.remove("is-listening");$("[data-stage]").classList.remove("pingu-listening","pingu-speaking");if ("speechSynthesis" in window) speechSynthesis.cancel();
   };
   $(".pingu-launcher").addEventListener("click", () => opened ? close() : open());
