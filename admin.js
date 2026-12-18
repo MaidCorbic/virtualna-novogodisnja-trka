@@ -1749,14 +1749,31 @@ async function getFilteredParticipantEmails(){
   seen.add(key);return true;
  });
 }
+function downloadEmailText(filename, emails){
+ const content="\\uFEFF"+emails.join("\\r\\n")+"\\r\\n";
+ const blob=new Blob([content],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob),link=document.createElement("a");
+ link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();
+ window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 async function exportParticipantEmailList(){
  const button=$("#export-email-list-button");if(button)button.disabled=true;
  try{
   const emails=await getFilteredParticipantEmails();
   if(!emails.length){setMessage(dashboardMessage,"Nema važećih e-mail adresa za odabrane filtere.","error");return;}
   downloadCsv("virtualna-trka-e-mail-adrese.csv",[["E-mail"],...emails.map(email=>[email])]);
-  setMessage(dashboardMessage,"Lista e-mail adresa je preuzeta ("+emails.length+" jedinstvenih adresa). Primijenjeni su trenutni filteri registracija.","success");
+  setMessage(dashboardMessage,"CSV lista je preuzeta: "+emails.length+" jedinstvenih adresa, svaka u zasebnom redu. Datoteku možeš otvoriti u Excelu ili Notepadu.","success");
  }catch(error){setMessage(dashboardMessage,"Izvoz e-mail adresa nije uspio: "+(error?.message||"greška u vezi"),"error");}
+ finally{if(button)button.disabled=false;}
+}
+async function exportParticipantEmailListTxt(){
+ const button=$("#export-email-list-txt-button");if(button)button.disabled=true;
+ try{
+  const emails=await getFilteredParticipantEmails();
+  if(!emails.length){setMessage(dashboardMessage,"Nema važećih e-mail adresa za odabrane filtere.","error");return;}
+  downloadEmailText("virtualna-trka-e-mail-adrese.txt",emails);
+  setMessage(dashboardMessage,"TXT lista je preuzeta: "+emails.length+" adresa, svaka u svom redu. Otvori datoteku desnim klikom → Otvori pomoću → Notepad.","success");
+ }catch(error){setMessage(dashboardMessage,"Preuzimanje TXT liste nije uspjelo: "+(error?.message||"greška u vezi"),"error");}
  finally{if(button)button.disabled=false;}
 }
 async function copyParticipantEmailList(){
@@ -1770,6 +1787,7 @@ async function copyParticipantEmailList(){
  finally{if(button)button.disabled=false;}
 }
 $("#export-email-list-button")?.addEventListener("click",exportParticipantEmailList);
+$("#export-email-list-txt-button")?.addEventListener("click",exportParticipantEmailListTxt);
 $("#copy-email-list-button")?.addEventListener("click",copyParticipantEmailList);
 
 async function copyAdminLink(value, label) {
