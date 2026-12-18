@@ -54,3 +54,28 @@ html[data-theme="dark"] .pingu-action-card>p,html[data-palette="dark"] .pingu-ac
 html[data-theme="dark"] .pingu-stats-grid>div,html[data-palette="dark"] .pingu-stats-grid>div{background:#244b62}
 html[data-theme="dark"] .pingu-stats-grid b,html[data-palette="dark"] .pingu-stats-grid b{color:#b8edf0}
 @media(prefers-reduced-motion:reduce){.pingu-action-card,.pingu-stats-card{scroll-behavior:auto}}
+
+
+/* Pingu premium feature cards: deadline calculator, daily challenge and community pulse. */
+.pingu-cards{gap:10px;padding:10px 12px 12px;background:linear-gradient(180deg,#eaf5fb 0%,#f2f8fc 100%);scrollbar-width:thin}
+.pingu-feature-card{min-width:0;padding:14px;border:1px solid rgba(90,147,174,.25);border-radius:17px;background:linear-gradient(145deg,#fff 0%,#f7fbfe 100%);box-shadow:0 8px 22px rgba(12,53,79,.075),inset 0 1px 0 rgba(255,255,255,.9)}
+.pingu-feature-card>small{display:block;margin:0 0 6px;color:#0c8498;font-size:9px;font-weight:900;letter-spacing:.12em}
+.pingu-feature-card>strong{display:block;color:#153d56;font-size:14px;line-height:1.3}
+.pingu-feature-card>p{margin:6px 0 10px;color:#567185;font-size:11px;line-height:1.5}
+.pingu-feature-card>span,.pingu-feature-note{display:block;margin-top:9px;color:#7890a2;font-size:9px;line-height:1.4}
+.pingu-deadline-card input{display:block;width:100%;height:42px;margin-top:10px;padding:0 11px;border:1px solid #c4dce9;border-radius:11px;background:#fff;color:#153d56;font:600 13px Inter,system-ui,sans-serif;box-sizing:border-box}
+.pingu-deadline-result{margin-top:9px;padding:10px 11px;border-radius:11px;background:#e7f5f4;color:#12666a;font-size:11px;font-weight:800;line-height:1.45}
+.pingu-challenge-card{background:radial-gradient(circle at 100% 0%,rgba(255,218,142,.35),transparent 42%),linear-gradient(145deg,#fffdf7,#f8fbff)}
+.pingu-community-list{margin-top:11px;padding-top:9px;border-top:1px solid #e3edf3}
+.pingu-community-list>small{display:block;margin-bottom:6px;color:#16809a;font-size:9px;font-weight:900;letter-spacing:.08em}
+.pingu-community-list>p{margin:0;padding:6px 0;border-bottom:1px solid #edf2f5;color:#405e72;font-size:10px;line-height:1.4}
+.pingu-community-list>p:last-child{border-bottom:0}
+.pingu-admin-card{background:linear-gradient(145deg,#f2f6fb,#fff)}
+html[data-theme="dark"] .pingu-cards,html[data-palette="dark"] .pingu-cards{background:linear-gradient(180deg,#102b3d,#142f41)}
+html[data-theme="dark"] .pingu-feature-card,html[data-palette="dark"] .pingu-feature-card{background:linear-gradient(145deg,#17384d,#122e42);border-color:#315b72}
+html[data-theme="dark"] .pingu-feature-card>strong,html[data-palette="dark"] .pingu-feature-card>strong{color:#f0f7fb}
+html[data-theme="dark"] .pingu-feature-card>p,html[data-palette="dark"] .pingu-feature-card>p,html[data-theme="dark"] .pingu-community-list>p,html[data-palette="dark"] .pingu-community-list>p{color:#c4d5df}
+html[data-theme="dark"] .pingu-deadline-card input,html[data-palette="dark"] .pingu-deadline-card input{background:#10283a;border-color:#41677e;color:#f0f7fb}
+html[data-theme="dark"] .pingu-deadline-result,html[data-palette="dark"] .pingu-deadline-result{background:#174b4d;color:#b7f0e8}
+html[data-theme="dark"] .pingu-community-list,html[data-palette="dark"] .pingu-community-list{border-color:#315166}
+@media(max-width:480px){.pingu-feature-card{padding:12px;border-radius:14px}.pingu-cards{padding-left:10px;padding-right:10px}}

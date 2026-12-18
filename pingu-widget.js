@@ -7,7 +7,7 @@ const words = {
     hello: "Zdravo! Ja sam Pingu, tvoj prijatelj na trci. Kako ti mogu uljepšati dan?",
     placeholder: "Napiši poruku Pinguu…",
     note: "AI razgovor koristi siguran serverski servis kada je aktivan; historija ostaje samo u ovoj sesiji.",
-    prompts: ["Koji je rok za mene?", "Koje aktivnosti se priznaju?", "Kako poslati dokaz?", "Šta dobijam nakon 4 km?", "Gdje su rezultati?"],
+    prompts: ["Izračunaj moj rok", "Dnevni izazov", "Puls zajednice", "Koje aktivnosti se priznaju?", "Gdje su rezultati?"],
     micError: "Glasovni unos nije dostupan u ovom pregledniku.",
     replies: [
       [/zdravo|ćao|cao|hej/i, "Zdravo, prijatelju! Baš mi je drago što si tu!"],
@@ -22,7 +22,7 @@ const words = {
     hello: "Hi! I'm Pingu, your race friend. How can I make your day better?",
     placeholder: "Write a message to Pingu…",
     note: "AI chat uses a secure server service when enabled; conversation history stays in this page session.",
-    prompts: ["What is my deadline?", "Which activities count?", "How do I submit proof?", "What do I get after 4 km?", "Where are the results?"],
+    prompts: ["Calculate my deadline", "Daily challenge", "Community pulse", "Which activities count?", "Where are the results?"],
     micError: "Voice input is not available in this browser.",
     replies: [
       [/hello|hi|hey/i, "Hello, friend! I'm so happy you're here!"],
@@ -41,7 +41,7 @@ function createWidget(sceneFactory) {
   if (document.getElementById("pingu-mascot")) return;
   if (!document.querySelector('link[href*="pingu-widget.css"]')) {
     const style = document.createElement("link");
-    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-06"; document.head.appendChild(style);
+    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-07"; document.head.appendChild(style);
   }
   const root = document.createElement("aside");
   root.id = "pingu-mascot"; root.className = "pingu-widget";
@@ -78,6 +78,90 @@ function createWidget(sceneFactory) {
     const link=document.createElement("a"); link.href=href; link.textContent=action;
     card.append(tag,heading,copy,link); $("[data-cards]").append(card);
   };
+
+  const addDeadlineCard = () => {
+    const en=lang==="en";
+    const card=document.createElement("article"); card.className="pingu-feature-card pingu-deadline-card";
+    const eyebrow=document.createElement("small"); eyebrow.textContent=en?"PERSONAL DEADLINE":"TVOJ ROK";
+    const title=document.createElement("strong"); title.textContent=en?"Calculate your race deadline":"Izračunaj svoj rok za trku";
+    const copy=document.createElement("p"); copy.textContent=en?"Choose your registration date. No name or participant code is needed.":"Odaberi datum prijave. Nisu potrebni ime ni pristupni kod.";
+    const input=document.createElement("input"); input.type="date"; input.min="2026-12-01"; input.max="2027-01-15"; input.setAttribute("aria-label",en?"Registration date":"Datum prijave");
+    const result=document.createElement("div"); result.className="pingu-deadline-result"; result.setAttribute("aria-live","polite"); result.textContent=en?"Your deadline will appear here.":"Ovdje će se prikazati tvoj rok.";
+    input.addEventListener("change",()=>{
+      const value=input.value;
+      if(!value){result.textContent=en?"Choose a valid date.":"Odaberi ispravan datum.";return;}
+      if(value<"2026-12-01"||value>"2027-01-15"){result.textContent=en?"Registration dates are 1 Dec 2026–15 Jan 2027.":"Prijave traju od 1. decembra 2026. do 15. januara 2027.";return;}
+      const deadline=value<="2027-01-03"?"03.01.2027.":"15.01.2027.";
+      result.textContent=en?"Your activity and proof submission deadline is "+(deadline==="03.01.2027."?"3 January 2027":"15 January 2027")+".":"Tvoj rok za završetak aktivnosti i dostavu dokaza je "+deadline;
+    });
+    card.append(eyebrow,title,copy,input,result); $("[data-cards]").append(card);
+  };
+  const addDailyChallenge = () => {
+    const en=lang==="en";
+    const challenges=[
+      ["Lagani start","Prošetaj 15 minuta i obrati pažnju na tempo koji ti najviše odgovara.","Easy start","Take a 15-minute walk and find a comfortable pace."],
+      ["Mali kilometarski cilj","Sakupi 2 km laganog hodanja ili trčanja, bez pritiska na brzinu.","Small distance goal","Accumulate 2 km of easy walking or running, with no pressure on speed."],
+      ["Aktivni predah","Napravi 10 minuta laganog kretanja i 5 minuta istezanja.","Active break","Move gently for 10 minutes, then stretch for 5 minutes."],
+      ["Istraži okolinu","Odaberi novu sigurnu rutu i provedi 20 minuta na otvorenom.","Explore nearby","Choose a new safe route and spend 20 minutes outdoors."],
+      ["Dan kontinuiteta","Odvoji 15–20 minuta za aktivnost koju voliš.","Consistency day","Set aside 15–20 minutes for an activity you enjoy."],
+      ["Pokreni ekipu","Pozovi prijatelja u šetnju i zajedno napravite barem 1 km.","Bring a friend","Invite a friend for a walk and cover at least 1 km together."],
+      ["Oporavak je trening","Izaberi laganu šetnju ili odmor ako ti je potreban.","Recovery counts","Choose an easy walk or rest if you need it."]
+    ];
+    const day=Math.floor(Date.now()/86400000); const c=challenges[((day%challenges.length)+challenges.length)%challenges.length];
+    const card=document.createElement("article"); card.className="pingu-feature-card pingu-challenge-card";
+    const eyebrow=document.createElement("small"); eyebrow.textContent=en?"TODAY'S COMMUNITY CHALLENGE":"DNEVNI IZAZOV";
+    const title=document.createElement("strong"); title.textContent=en?c[2]:c[0];
+    const copy=document.createElement("p"); copy.textContent=en?c[3]:c[1];
+    const note=document.createElement("span"); note.textContent=en?"Move safely and adapt the challenge to your ability.":"Kreći se sigurno i prilagodi izazov svojim mogućnostima.";
+    card.append(eyebrow,title,copy,note); $("[data-cards]").append(card);
+  };
+  const addCommunityCards = async () => {
+    const en=lang==="en"; const headers={"apikey":SUPABASE_PUBLISHABLE_KEY,"Content-Type":"application/json"};
+    try {
+      const opts={method:"POST",headers,body:"{}",signal:AbortSignal.timeout(4500)};
+      const [feedRes,clubRes]=await Promise.all([
+        fetch(SUPABASE_URL+"/rest/v1/rpc/get_public_activity_feed",{...opts,headers:{...headers}}),
+        fetch(SUPABASE_URL+"/rest/v1/rpc/get_public_club_leaderboard",{...opts,headers:{...headers}})
+      ]);
+      const wrap=document.createElement("article"); wrap.className="pingu-feature-card pingu-community-card";
+      const title=document.createElement("strong"); title.textContent=en?"Community pulse":"Puls zajednice"; wrap.append(title);
+      if(feedRes.ok){
+        const feed=await feedRes.json(); const section=document.createElement("div"); section.className="pingu-community-list";
+        const heading=document.createElement("small"); heading.textContent=en?"LATEST APPROVED ACTIVITIES":"POSLJEDNJE ODOBRENE AKTIVNOSTI"; section.append(heading);
+        (Array.isArray(feed)?feed:[]).slice(0,5).forEach(item=>{
+          const line=document.createElement("p"); const name=item.display_name|| (en?"Participant":"Učesnik");
+          const type=String(item.activity_type||"").replace(/_/g," ");
+          const km=Number(item.distance_km);
+          line.textContent=name+" · "+type+" · "+(Number.isFinite(km)?km.toLocaleString(en?"en-US":"bs-BA",{maximumFractionDigits:2})+" km":"—");
+          section.append(line);
+        });
+        if(!feed?.length){const empty=document.createElement("p");empty.textContent=en?"No approved activities yet.":"Još nema odobrenih aktivnosti.";section.append(empty);}
+        wrap.append(section);
+      }
+      if(clubRes.ok){
+        const clubs=await clubRes.json(); const section=document.createElement("div"); section.className="pingu-community-list";
+        const heading=document.createElement("small"); heading.textContent=en?"CLUB LEADERS":"KLUBOVI U VODSTVU"; section.append(heading);
+        (Array.isArray(clubs)?clubs:[]).slice(0,5).forEach(item=>{
+          const line=document.createElement("p"); line.textContent="#"+item.rank_no+" "+item.club_name+" · "+item.participant_count+" "+(en?"members":"članova")+" · "+Number(item.approved_km||0).toLocaleString(en?"en-US":"bs-BA",{maximumFractionDigits:2})+" km"; section.append(line);
+        });
+        if(!clubs?.length){const empty=document.createElement("p");empty.textContent=en?"No club results yet.":"Još nema rezultata klubova.";section.append(empty);}
+        wrap.append(section);
+      }
+      if(!feedRes.ok&&!clubRes.ok) throw new Error("community data unavailable");
+      const note=document.createElement("small");note.className="pingu-feature-note";note.textContent=en?"Public data only. Names appear only where display consent was provided.":"Samo javni podaci. Imena se prikazuju isključivo uz datu saglasnost.";wrap.append(note);
+      $("[data-cards]").append(wrap);
+    } catch(error){console.warn("Pingu community snapshot unavailable",error);}
+  };
+  const addAdminAnalyticsInfo = () => {
+    const en=lang==="en"; const card=document.createElement("article");card.className="pingu-feature-card pingu-admin-card";
+    const tag=document.createElement("small");tag.textContent=en?"ORGANIZER AREA":"ORGANIZATORSKI PANEL";
+    const title=document.createElement("strong");title.textContent=en?"Protected race analytics":"Zaštićena analitika trke";
+    const copy=document.createElement("p");copy.textContent=en?"Detailed participant, activity-review and operational analytics are available only to authorized event administrators in the existing admin panel.":"Detaljna analitika učesnika, pregleda aktivnosti i rada trke dostupna je samo ovlaštenim administratorima kroz postojeći administratorski panel.";
+    const note=document.createElement("span");note.textContent=en?"Pingu displays public aggregates only.":"Pingu prikazuje isključivo javne zbirne podatke.";
+    const link=document.createElement("a");link.href="./admin.html#admin-advanced-analytics";link.textContent=en?"Open protected admin analytics":"Otvori administratorsku analitiku";link.rel="noopener";
+    card.append(tag,title,copy,link,note);$("[data-cards]").append(card);
+  };
+
   const renderCards = async question => {
     clearCards(); const q=String(question||"").toLocaleLowerCase("bs-BA"); const en=lang==="en";
     const routes=[
@@ -89,6 +173,10 @@ function createWidget(sceneFactory) {
     ];
     const match=routes.find(item=>item[0].test(q));
     if(match) addActionCard(en?"RACE GUIDE":match[1],en?"Open the race section":match[2],en?"Go directly to the relevant official section.":match[3],match[4],en?"Open section":match[5]);
+    if(/rok za mene|moj rok|datum prijave|calculate.*deadline|my deadline|registration date/.test(q)) addDeadlineCard();
+    if(/izazov|challenge|motivacij|motivation/.test(q)) addDailyChallenge();
+    if(/zajednic|community|aktivnosti drugih|recent activit|klubov|clubs|community pulse/.test(q)) await addCommunityCards();
+    if(/admin|administrat|analitik|analytics|organizer panel/.test(q)) addAdminAnalyticsInfo();
     if(/rezultat|poredak|rang|koliko|kilometr|učesnik|ucesnik|participants|leaderboard|results|klub|club|cilj|goal/.test(q)){
       try {
         const headers={"apikey":SUPABASE_PUBLISHABLE_KEY,"Content-Type":"application/json"};
