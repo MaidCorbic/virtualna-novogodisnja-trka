@@ -3,7 +3,6 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 const ALLOWED_ORIGIN = "https://maidcorbic.github.io";
 const MODEL = Deno.env.get("PINGU_OPENAI_MODEL") || "gpt-4o-mini";
 const OPENAI_API_KEY = Deno.env.get("OPENAI_API_KEY") || "";
-const PUBLISHABLE_KEY = Deno.env.get("SUPABASE_PUBLISHABLE_KEY") || Deno.env.get("SUPABASE_ANON_KEY") || "";
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS = 12;
 const buckets = new Map<string, { count: number; resetAt: number }>();
@@ -73,9 +72,9 @@ Deno.serve(async (req: Request) => {
   if (origin !== ALLOWED_ORIGIN) return json(403, { error: "Nedozvoljen izvor zahtjeva." });
   if (req.method !== "POST") return json(405, { error: "Metoda nije dozvoljena." });
 
-  const suppliedKey = req.headers.get("apikey") || "";
-  if (!PUBLISHABLE_KEY || suppliedKey !== PUBLISHABLE_KEY) {
-    return json(401, { error: "Nevažeći pristupni ključ." });
+  // Supabase API gateway validates the public API key before forwarding this request.
+  if (!req.headers.get("apikey")) {
+    return json(401, { error: "Nedostaje javni API ključ." });
   }
   if (isRateLimited(clientKey(req))) {
     return json(429, { error: "Pingu treba kratka pauza. Pokušaj ponovo za minut." });
