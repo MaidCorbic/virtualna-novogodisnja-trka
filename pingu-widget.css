@@ -263,3 +263,6 @@ html[data-theme="dark"] .pingu-winter-world,html[data-palette="dark"] .pingu-win
 html[data-theme="dark"] .pingu-winter-world button,html[data-palette="dark"] .pingu-winter-world button{background:#ffffff17;border-color:#ffffff30;color:#e7f4fa}
 @media(max-width:390px){.pingu-calendar-grid{gap:3px}.pingu-calendar-day{min-height:31px;font-size:10px}.pingu-insight-grid{gap:5px}.pingu-insight-grid>div{padding:8px}}
 @media(prefers-reduced-motion:reduce){.pingu-winter-world button span{transition:none!important}}
+
+.pingu-diary-backup{display:flex;flex-wrap:wrap;gap:7px;margin:7px 0}.pingu-diary-backup button{flex:1 1 120px}
+html[data-theme="dark"] .pingu-diary-backup button,html[data-palette="dark"] .pingu-diary-backup button{background:#1d4258;border-color:#41677e;color:#d8f2f7}
