@@ -83,6 +83,58 @@ function element(tag, className, value) {
   return node;
 }
 
+const ADMIN_HIDDEN_SECTIONS_KEY="race-admin-hidden-sections-v1";
+function readHiddenAdminSections(){
+ try{const value=JSON.parse(localStorage.getItem(ADMIN_HIDDEN_SECTIONS_KEY)||"[]");return new Set(Array.isArray(value)?value.filter(x=>typeof x==="string"):[]);}
+ catch{return new Set();}
+}
+function saveHiddenAdminSections(hidden){
+ try{localStorage.setItem(ADMIN_HIDDEN_SECTIONS_KEY,JSON.stringify([...hidden]));}
+ catch{setMessage(dashboardMessage,"Preglednik ne dozvoljava pamćenje skrivenih sekcija.","error");}
+}
+function initAdminSectionVisibility(){
+ const root=$("#dashboard");if(!root)return;
+ const hidden=readHiddenAdminSections();
+ const sections=[...root.querySelectorAll("section[id]")].filter(section=>section.id!=="dashboard"&&section.querySelector(":scope > .section-heading"));
+ for(const section of sections){
+  const heading=section.querySelector(":scope > .section-heading");
+  let actions=heading.querySelector(":scope > .admin-section-heading-actions");
+  if(!actions){actions=element("div","admin-section-heading-actions");heading.append(actions);}
+  if(!actions.querySelector("button")){
+   const button=element("button","admin-section-hide-button","Sakrij");
+   button.type="button";button.setAttribute("aria-label","Sakrij sekciju "+(heading.querySelector("h2")?.textContent||section.id));
+   button.addEventListener("click",()=>{
+    const current=readHiddenAdminSections();current.add(section.id);saveHiddenAdminSections(current);
+    section.dataset.adminUserHidden="true";section.hidden=true;updateHiddenAdminSectionsBar();
+   });
+   actions.append(button);
+  }
+  if(hidden.has(section.id)){section.dataset.adminUserHidden="true";section.hidden=true;}
+ }
+ let bar=$("#admin-hidden-sections-bar");
+ if(!bar){
+  bar=element("div","admin-hidden-sections-bar");bar.id="admin-hidden-sections-bar";
+  const copy=element("p","","Možeš sakriti sekcije koje trenutno ne koristiš. Izbor ostaje sačuvan nakon osvježavanja stranice.");
+  const show=element("button","button button-quiet","Prikaži skrivene sekcije");show.type="button";show.id="admin-show-hidden-sections";
+  show.addEventListener("click",()=>{
+   const current=readHiddenAdminSections();
+   for(const id of current){const section=document.getElementById(id);if(section?.dataset.adminUserHidden==="true"){section.hidden=false;delete section.dataset.adminUserHidden;}}
+   saveHiddenAdminSections(new Set());updateHiddenAdminSectionsBar();
+  });
+  bar.append(copy,show);
+  const dashboardHeading=root.querySelector(":scope > .dashboard-heading");
+  if(dashboardHeading)dashboardHeading.insertAdjacentElement("afterend",bar);
+ }
+ updateHiddenAdminSectionsBar();
+}
+function updateHiddenAdminSectionsBar(){
+ const bar=$("#admin-hidden-sections-bar");if(!bar)return;
+ const count=readHiddenAdminSections().size;
+ bar.hidden=count===0;
+ const button=$("#admin-show-hidden-sections");
+ if(button)button.textContent=count?"Prikaži skrivene sekcije ("+count+")":"Prikaži skrivene sekcije";
+}
+
 function cell(content, className = "") {
   const td = element("td", className);
   if (content instanceof Node) td.append(content);
