@@ -197,3 +197,44 @@ html[data-theme="dark"] .pingu-panel form,html[data-palette="dark"] .pingu-panel
 html[data-theme="dark"] .pingu-panel form input,html[data-palette="dark"] .pingu-panel form input{color:#eef6fa}
 @media(max-width:480px){.pingu-panel>header.pingu-header{flex-basis:66px;height:66px;padding:0 12px;gap:8px}.pingu-header-actions{gap:5px}.pingu-panel>header .pingu-header-actions button.pingu-header-icon{width:33px;height:33px}.pingu-panel>header .pingu-header-actions button.pingu-close{width:35px;height:35px}.pingu-messages{padding:13px 12px}}
 @media(prefers-reduced-motion:reduce){.pingu-touch-flash:after{animation:none!important;opacity:0!important}.pingu-header-actions button{transition:none!important}}
+
+
+/* Pingu 2.1 — cohesive premium controls, activity diary and accessibility. */
+.pingu-toolbar{display:flex;gap:7px;flex-wrap:nowrap;overflow-x:auto;padding:10px 12px;background:linear-gradient(180deg,#eaf3f7,#f3f8fa);scrollbar-width:thin}
+.pingu-toolbar button{flex:0 0 auto;min-height:34px;padding:7px 11px;border:1px solid #d5e4eb;border-radius:11px;background:rgba(255,255,255,.92);color:#28556b;font:700 10px/1.2 Inter,"Segoe UI",sans-serif;box-shadow:0 3px 9px rgba(16,54,74,.05);transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.pingu-toolbar button:hover,.pingu-toolbar button:focus-visible{transform:translateY(-1px);border-color:#70b7c7;background:#fff;outline:2px solid transparent}
+.pingu-toolbar button[data-tool=diary],.pingu-toolbar button[data-tool=reminder]{background:linear-gradient(135deg,#e1f4f0,#eef7fa);border-color:#b9ddd9}
+.pingu-feature-card{border:1px solid rgba(103,153,174,.22);border-radius:17px;background:linear-gradient(145deg,#fff,#f6fafc);box-shadow:0 9px 24px rgba(17,58,78,.07);padding:15px}
+.pingu-feature-card>small{display:block;color:#0c8491;font-size:9px;font-weight:850;letter-spacing:.11em;margin-bottom:6px}
+.pingu-feature-card>strong{display:block;color:#173e53;font-size:15px;line-height:1.35;margin-bottom:7px}
+.pingu-feature-card>p{color:#536c7b;font-size:12px;line-height:1.6}
+.pingu-feature-card button,.pingu-feature-card a,.pingu-feature-card input,.pingu-feature-card select{font:600 12px/1.4 Inter,"Segoe UI",sans-serif}
+.pingu-feature-card button{min-height:38px;border:1px solid #c8dfe7;border-radius:11px;padding:8px 12px;background:linear-gradient(135deg,#edf8fa,#fff);color:#17556b}
+.pingu-log-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.pingu-log-form input,.pingu-log-form select,.pingu-feature-card input[type=date],.pingu-feature-card input[type=time],.pingu-feature-card input[type=range]{width:100%;min-width:0;min-height:38px;border:1px solid #d5e3e9;border-radius:10px;padding:7px 9px;background:#fff;color:#244354;box-sizing:border-box}
+.pingu-log-form button{grid-column:1/-1;background:linear-gradient(135deg,#087f91,#12617c);color:#fff;border:0}
+.pingu-diary-stats{padding:9px 11px;border-radius:11px;background:#eaf5f5;color:#24616b!important;font-weight:750}
+.pingu-diary-log{display:grid;gap:6px;margin:8px 0 12px}
+.pingu-diary-log>div{padding:8px 10px;border:1px solid #e0eaf0;border-radius:9px;background:#f8fbfc;color:#476273;font-size:11px}
+.pingu-quiz-options{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pingu-voice-visual{margin-top:10px;padding:12px;border-radius:12px;background:linear-gradient(135deg,#e8f5f7,#f3f7fb);color:#256273;font-size:11px;font-weight:700}
+.pingu-voice-visual:before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#28a78d;box-shadow:0 0 0 4px rgba(40,167,141,.12)}
+.pingu-feature-note{display:block;margin-top:10px;color:#728794;font-size:10px;line-height:1.5}
+.pingu-panel [data-status]{transition:color .2s ease}
+.pingu-panel button:focus-visible,.pingu-panel a:focus-visible,.pingu-panel input:focus-visible,.pingu-panel select:focus-visible{outline:3px solid rgba(27,157,177,.35);outline-offset:2px}
+html[data-theme="dark"] .pingu-toolbar,html[data-palette="dark"] .pingu-toolbar{background:#102838}
+html[data-theme="dark"] .pingu-toolbar button,html[data-palette="dark"] .pingu-toolbar button{background:#1b3b4d;border-color:#365a6c;color:#e0f2f6}
+html[data-theme="dark"] .pingu-feature-card,html[data-palette="dark"] .pingu-feature-card{background:linear-gradient(145deg,#17394b,#122d3d);border-color:#34596b}
+html[data-theme="dark"] .pingu-feature-card>strong,html[data-palette="dark"] .pingu-feature-card>strong{color:#eff7fa}
+html[data-theme="dark"] .pingu-feature-card>p,html[data-palette="dark"] .pingu-feature-card>p{color:#c2d5df}
+html[data-theme="dark"] .pingu-diary-log>div,html[data-palette="dark"] .pingu-diary-log>div{background:#193b4c;border-color:#365a6c;color:#d2e2e9}
+html[data-theme="dark"] .pingu-log-form input,html[data-theme="dark"] .pingu-log-form select,html[data-palette="dark"] .pingu-log-form input,html[data-palette="dark"] .pingu-log-form select{background:#102b3a;color:#eef7fa;border-color:#42677a}
+@media(max-width:480px){.pingu-toolbar{gap:6px;padding:8px 10px}.pingu-toolbar button{min-height:33px;padding:7px 10px;font-size:9.5px}.pingu-log-form{grid-template-columns:minmax(0,1fr)}.pingu-log-form button{grid-column:auto}.pingu-feature-card{padding:13px}}
+@media(prefers-reduced-motion:reduce){.pingu-toolbar button{transition:none!important}}
+
+.pingu-week-chart{height:82px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;gap:7px;margin:12px 0;padding:10px;border-radius:12px;background:linear-gradient(180deg,#f0f8fa,#e7f1f5)}
+.pingu-week-chart>div{display:flex;min-width:0;height:100%;flex-direction:column;align-items:center;justify-content:end;gap:5px}
+.pingu-week-chart i{display:block;width:min(20px,75%);min-height:4px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#39b9ae,#087c91);box-shadow:0 2px 6px rgba(8,117,139,.16)}
+.pingu-week-chart small{font-size:9px;color:#66808d}
+html[data-theme="dark"] .pingu-week-chart,html[data-palette="dark"] .pingu-week-chart{background:#102d3c}
+html[data-theme="dark"] .pingu-week-chart small,html[data-palette="dark"] .pingu-week-chart small{color:#c3d6df}
