@@ -231,3 +231,10 @@ html[data-theme="dark"] .pingu-diary-log>div,html[data-palette="dark"] .pingu-di
 html[data-theme="dark"] .pingu-log-form input,html[data-theme="dark"] .pingu-log-form select,html[data-palette="dark"] .pingu-log-form input,html[data-palette="dark"] .pingu-log-form select{background:#102b3a;color:#eef7fa;border-color:#42677a}
 @media(max-width:480px){.pingu-toolbar{gap:6px;padding:8px 10px}.pingu-toolbar button{min-height:33px;padding:7px 10px;font-size:9.5px}.pingu-log-form{grid-template-columns:minmax(0,1fr)}.pingu-log-form button{grid-column:auto}.pingu-feature-card{padding:13px}}
 @media(prefers-reduced-motion:reduce){.pingu-toolbar button{transition:none!important}}
+
+.pingu-week-chart{height:82px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;gap:7px;margin:12px 0;padding:10px;border-radius:12px;background:linear-gradient(180deg,#f0f8fa,#e7f1f5)}
+.pingu-week-chart>div{display:flex;min-width:0;height:100%;flex-direction:column;align-items:center;justify-content:end;gap:5px}
+.pingu-week-chart i{display:block;width:min(20px,75%);min-height:4px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#39b9ae,#087c91);box-shadow:0 2px 6px rgba(8,117,139,.16)}
+.pingu-week-chart small{font-size:9px;color:#66808d}
+html[data-theme="dark"] .pingu-week-chart,html[data-palette="dark"] .pingu-week-chart{background:#102d3c}
+html[data-theme="dark"] .pingu-week-chart small,html[data-palette="dark"] .pingu-week-chart small{color:#c3d6df}
