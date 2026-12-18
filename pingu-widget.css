@@ -79,3 +79,55 @@ html[data-theme="dark"] .pingu-deadline-card input,html[data-palette="dark"] .pi
 html[data-theme="dark"] .pingu-deadline-result,html[data-palette="dark"] .pingu-deadline-result{background:#174b4d;color:#b7f0e8}
 html[data-theme="dark"] .pingu-community-list,html[data-palette="dark"] .pingu-community-list{border-color:#315166}
 @media(max-width:480px){.pingu-feature-card{padding:12px;border-radius:14px}.pingu-cards{padding-left:10px;padding-right:10px}}
+
+
+/* Rich conversation redesign — answers become readable content panels, not plain text lines. */
+.pingu-panel{width:min(430px,calc(100vw - 28px));height:min(740px,calc(100dvh - 100px));border:1px solid rgba(112,184,214,.45);background:#f5faff;box-shadow:0 26px 90px rgba(4,29,53,.38),0 0 0 1px rgba(255,255,255,.5) inset}
+.pingu-panel>header{background:linear-gradient(115deg,#071f3d 0%,#075b7d 58%,#0d8b9b 100%);box-shadow:0 5px 18px rgba(3,38,61,.18);z-index:2}
+.pingu-avatar{border:1px solid #ffffff55;box-shadow:0 4px 14px #001b3340}
+.pingu-stage{flex-basis:165px;height:165px;background:radial-gradient(ellipse at 50% 70%,#fff 0%,#eaf7ff 48%,#c4e7f8 100%)}
+.pingu-messages{gap:11px;padding:15px 13px 12px;background:linear-gradient(180deg,#f5faff,#eaf5fc)}
+.pingu-bubble{max-width:94%;padding:12px 14px;border-radius:17px;font-size:13px;line-height:1.58;box-shadow:0 3px 12px rgba(18,67,94,.055)}
+.pingu-bubble.pingu{width:fit-content;max-width:96%;border:1px solid #d4e8f3;border-bottom-left-radius:6px;background:linear-gradient(145deg,#fff,#f8fcff);color:#25475d}
+.pingu-bubble.user{max-width:86%;border-bottom-right-radius:6px;background:linear-gradient(135deg,#087b9c,#07577f);box-shadow:0 5px 14px rgba(5,91,127,.2)}
+.pingu-bubble.pingu>p{margin:0 0 8px}.pingu-bubble.pingu>p:last-child{margin-bottom:0}
+.pingu-answer-heading{display:block;margin:2px 0 7px;color:#087e98;font-size:14px;line-height:1.35;font-weight:900}
+.pingu-answer-list{display:grid;gap:5px;margin:3px 0 8px;padding-left:19px}
+.pingu-answer-list li{padding-left:2px}
+.pingu-bubble.pingu strong:not(.pingu-answer-heading){color:#0c607e;font-weight:850}
+.pingu-cards{flex:0 1 auto;min-height:0;max-height:34%;overflow-y:auto;overscroll-behavior:contain;gap:9px;padding:10px 12px 12px;background:linear-gradient(180deg,#eaf5fb,#e3f1f8);border-top:1px solid #d7e9f3}
+.pingu-cards:empty{display:none}
+.pingu-feature-card,.pingu-action-card,.pingu-stats-card{border-radius:16px;box-shadow:0 5px 18px rgba(12,53,79,.07);transition:transform .18s ease,box-shadow .18s ease}
+.pingu-feature-card:hover,.pingu-action-card:hover,.pingu-stats-card:hover{transform:translateY(-1px);box-shadow:0 9px 22px rgba(12,53,79,.11)}
+.pingu-feature-card>strong{font-size:14px}
+.pingu-feature-card>p{font-size:12px;line-height:1.55}
+.pingu-feature-card>a,.pingu-action-card>a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;margin-top:7px;padding:0 14px;border-radius:11px;background:linear-gradient(120deg,#087b91,#159ca3);color:#fff;text-decoration:none;font-size:11px;font-weight:850;box-shadow:0 3px 10px rgba(8,123,145,.16)}
+.pingu-feature-card>ol,.pingu-feature-card>ul{display:grid;gap:6px;margin:9px 0;padding-left:20px;color:#405f74;font-size:11px;line-height:1.45}
+.pingu-quick-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid #e3edf3}
+.pingu-quick-actions a{padding:6px 9px;border:1px solid #c8e0eb;border-radius:999px;background:#f4faff;color:#17617e;text-decoration:none;font-size:10px;font-weight:750}
+.pingu-prompts{gap:7px;padding:8px 12px 10px;background:#eaf5fb}
+.pingu-prompts button{padding:8px 11px;border-color:#c5e0ed;background:linear-gradient(180deg,#fff,#f5fbff);box-shadow:0 2px 7px rgba(15,75,102,.05);font-size:10px}
+.pingu-status{background:#eaf5fb}
+.pingu-panel form{margin:0 12px;padding:6px;border:1px solid #c2dce9;border-radius:18px;box-shadow:0 4px 16px rgba(13,63,91,.07)}
+.pingu-panel form button[type=submit]{box-shadow:0 3px 10px rgba(8,91,128,.22)}
+.pingu-note{margin-top:6px}
+.pingu-next-step{background:linear-gradient(145deg,#fff,#f0faff)}
+.pingu-planner-card{background:radial-gradient(circle at 100% 0%,rgba(57,180,190,.13),transparent 45%),linear-gradient(145deg,#fff,#f2fbff)}
+.pingu-checklist-card{background:linear-gradient(145deg,#fff,#f5fbf7)}
+html[data-theme="dark"] .pingu-messages,html[data-palette="dark"] .pingu-messages{background:linear-gradient(180deg,#102b3d,#0e2537)}
+html[data-theme="dark"] .pingu-bubble.pingu,html[data-palette="dark"] .pingu-bubble.pingu{background:linear-gradient(145deg,#183b51,#153449);border-color:#315b72;color:#e2eef5}
+html[data-theme="dark"] .pingu-answer-heading,html[data-palette="dark"] .pingu-answer-heading{color:#79d5e2}
+html[data-theme="dark"] .pingu-bubble.pingu strong:not(.pingu-answer-heading),html[data-palette="dark"] .pingu-bubble.pingu strong:not(.pingu-answer-heading){color:#a9e4ed}
+html[data-theme="dark"] .pingu-cards,html[data-palette="dark"] .pingu-cards,html[data-theme="dark"] .pingu-prompts,html[data-palette="dark"] .pingu-prompts,html[data-theme="dark"] .pingu-status,html[data-palette="dark"] .pingu-status{background:#102b3d}
+html[data-theme="dark"] .pingu-quick-actions,html[data-palette="dark"] .pingu-quick-actions{border-color:#315166}
+html[data-theme="dark"] .pingu-quick-actions a,html[data-palette="dark"] .pingu-quick-actions a{background:#173b50;border-color:#315b72;color:#bfe9f0}
+html[data-theme="dark"] .pingu-feature-card>ol,html[data-theme="dark"] .pingu-feature-card>ul,html[data-palette="dark"] .pingu-feature-card>ol,html[data-palette="dark"] .pingu-feature-card>ul{color:#c4d5df}
+@media(max-width:480px){
+ .pingu-panel{width:min(430px,calc(100vw - 20px));height:min(760px,calc(100dvh - 88px));min-height:400px;right:-2px;bottom:72px}
+ .pingu-stage{flex-basis:130px;height:130px}
+ .pingu-messages{padding:12px 10px 9px}
+ .pingu-cards{max-height:32%;padding:8px 9px 10px}
+ .pingu-feature-card{padding:12px}
+}
+@media(max-height:620px){.pingu-stage{flex-basis:100px;height:100px}.pingu-cards{max-height:27%}.pingu-panel{height:calc(100dvh - 78px)}}
+@media(prefers-reduced-motion:reduce){.pingu-feature-card,.pingu-action-card,.pingu-stats-card{transition:none}.pingu-feature-card:hover,.pingu-action-card:hover,.pingu-stats-card:hover{transform:none}}
