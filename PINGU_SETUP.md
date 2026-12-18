@@ -6,12 +6,12 @@ An isolated, framework-free widget for the Virtualna novogodišnja trka Tuzla st
 - Lazy-loaded Three.js penguin with idle movement, blinking, head motion, wave, happy, thinking and talking states.
 - Touch zones for head, belly, beak, wing and medal.
 - Bosnian and English interface, browser speech synthesis and speech recognition where supported.
-- Supabase Edge Function integration for generative AI replies, with local starter replies as a fallback.
+- Supabase Edge Function integration for generative AI replies, with up to 10 recent turns held in browser memory and local starter replies as a fallback.
 - Responsive panel and emoji fallback if WebGL/CDN loading fails.
 
 ## Generative AI setup
 
-The frontend calls `/functions/v1/pingu-chat` using the existing public Supabase publishable key. The function keeps the model-provider credential server-side and never reads participant profiles, activity records, or private chat messages.
+The frontend calls `/functions/v1/pingu-chat` using the existing public Supabase publishable key. Up to 10 recent chat turns are sent with each request for conversational continuity; this history stays in page memory and is not persisted. The function keeps the model-provider credential server-side and never reads participant profiles, activity records, or private chat messages.
 
 Before enabling AI replies, configure the Supabase Edge Function secret:
 
