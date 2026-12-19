@@ -32,7 +32,7 @@ assert.ok(css.includes(".pingu-reminder-list") && css.includes(".pingu-reminder-
 assert.ok(widget.includes("catch (error)") && widget.includes("Connection interrupted"), "Chat failures must recover without leaving the composer disabled");
 assert.ok(!/speechSynthesis|SpeechSynthesisUtterance|SpeechRecognition|data-mic|data-voice-toggle|showVoice|recognition/.test(widget), "Pingu must not contain voice input or synthetic speech functionality");
 assert.ok(widget.includes("const alternatives = variants.filter") && widget.includes("fallbacks[Math.floor(Math.random() * fallbacks.length)]"), "Offline replies must vary and avoid repeating the last reply");
-assert.ok(css.includes(".pingu-toolbar button:hover") && css.includes("html[data-theme=\\"dark\\"] .pingu-bubble.pingu"), "Pingu refreshed navigation and dark-mode answer styles must be present");
+assert.ok(css.includes(".pingu-toolbar button:hover") && css.includes('html[data-theme="dark"] .pingu-bubble.pingu'), "Pingu refreshed navigation and dark-mode answer styles must be present");
 assert.ok(html.includes("pingu-widget.js?v=20261219-01"), "The page must load the updated Pingu module");
 
 console.log("Pingu rich experience contract checks passed.");
