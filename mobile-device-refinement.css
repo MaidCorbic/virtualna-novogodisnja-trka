@@ -219,3 +219,97 @@ button, input, select, textarea {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Form controls: preserve native checkbox/radio geometry and improve file selection. */
+@media (max-width: 760px) {
+  #glavni-sadrzaj input[type="checkbox"],
+  #glavni-sadrzaj input[type="radio"],
+  #prijavi-problem input[type="checkbox"],
+  #prijavi-problem input[type="radio"] {
+    width: 21px !important;
+    height: 21px !important;
+    min-height: 21px !important;
+    flex: 0 0 21px !important;
+    margin: 2px 0 !important;
+    padding: 0 !important;
+    border-radius: 4px !important;
+    accent-color: #176f68;
+  }
+  #glavni-sadrzaj input[type="radio"],
+  #prijavi-problem input[type="radio"] {
+    border-radius: 50% !important;
+  }
+  #glavni-sadrzaj input[type="range"] {
+    min-height: 32px !important;
+    padding: 8px 0 !important;
+    border-radius: 0 !important;
+    accent-color: #176f68;
+  }
+
+  #glavni-sadrzaj input[type="file"],
+  #prijavi-problem input[type="file"] {
+    display: block !important;
+    width: 100% !important;
+    min-height: 54px !important;
+    padding: 7px !important;
+    border: 1px dashed #9eb8bd !important;
+    border-radius: 12px !important;
+    background: rgba(235, 245, 243, .72) !important;
+    color: #29495a !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+  }
+  #glavni-sadrzaj input[type="file"]::file-selector-button,
+  #prijavi-problem input[type="file"]::file-selector-button {
+    min-height: 38px !important;
+    margin: 0 9px 0 0 !important;
+    padding: 8px 12px !important;
+    border: 1px solid #b8d0ce !important;
+    border-radius: 9px !important;
+    background: #e4f1ee !important;
+    color: #145c56 !important;
+    font: 750 13px/1.2 Inter, system-ui, sans-serif !important;
+  }
+
+  #glavni-sadrzaj .registration-check,
+  #glavni-sadrzaj .registration-consents label,
+  #prijavi-problem .contact-consent {
+    align-items: flex-start !important;
+    gap: 11px !important;
+  }
+  #glavni-sadrzaj .registration-check > span,
+  #glavni-sadrzaj .registration-consents label > span,
+  #prijavi-problem .contact-consent > span {
+    min-width: 0 !important;
+    line-height: 1.55 !important;
+  }
+
+  #registracijski-obrazac,
+  #dostava-aktivnosti,
+  #prijavi-problem,
+  #kontakt {
+    scroll-margin-top: 84px !important;
+  }
+}
+
+/* Dark theme: file picker and native form controls retain clear contrast. */
+@media (max-width: 760px) {
+  html[data-theme="dark"] #glavni-sadrzaj input[type="file"],
+  html[data-palette="dark"] #glavni-sadrzaj input[type="file"],
+  html[data-theme="dark"] #prijavi-problem input[type="file"],
+  html[data-palette="dark"] #prijavi-problem input[type="file"] {
+    border-color: #56717f !important;
+    background: #142d3b !important;
+    color: #e7f0f4 !important;
+    color-scheme: dark;
+  }
+  html[data-theme="dark"] #glavni-sadrzaj input[type="file"]::file-selector-button,
+  html[data-palette="dark"] #glavni-sadrzaj input[type="file"]::file-selector-button,
+  html[data-theme="dark"] #prijavi-problem input[type="file"]::file-selector-button,
+  html[data-palette="dark"] #prijavi-problem input[type="file"]::file-selector-button {
+    border-color: #54717d !important;
+    background: #244655 !important;
+    color: #f0f7f8 !important;
+  }
+}
