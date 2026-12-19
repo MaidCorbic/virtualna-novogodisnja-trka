@@ -410,7 +410,7 @@ html[data-theme="dark"] .pingu-answer-heading,html[data-palette="dark"] .pingu-a
 .pingu-stage { display:flex; align-items:center; justify-content:center; gap:18px; min-height:154px; flex-basis:154px; padding:18px 20px; background:linear-gradient(135deg,#eaf7fc 0%,#d8edf5 55%,#f6fbfd 100%); }
 .pingu-stage:before,.pingu-stage:after { content:none !important; display:none !important; }
 .pingu-stage-2d,.pingu-stage-static { cursor:default; }
-.pingu-static-avatar { display:grid; place-items:center; width:104px; height:104px; flex:0 0 104px; border:1px solid rgba(255,255,255,.9); border-radius:28px; background:linear-gradient(145deg,#fff,#e8f5fa); box-shadow:0 12px 28px rgba(24,70,91,.12); font-size:68px; line-height:1; }
+.pingu-static-avatar { display:grid; place-items:center; width:104px; height:104px; flex:0 0 104px; border:1px solid rgba(255,255,255,.9); border-radius:50%; background:linear-gradient(145deg,#fff,#e8f5fa); box-shadow:0 12px 28px rgba(24,70,91,.12); font-size:68px; line-height:1; }
 .pingu-static-copy { display:grid; gap:5px; color:#24475b; }
 .pingu-static-copy strong { font-size:16px; font-weight:850; }
 .pingu-static-copy span { max-width:150px; color:#587587; font-size:11px; line-height:1.45; }
@@ -421,7 +421,49 @@ html[data-theme="dark"] .pingu-answer-heading,html[data-palette="dark"] .pingu-a
 .pingu-launcher:hover,.pingu-panel button:hover { transform:none !important; }
 @media(max-width:480px) {
  .pingu-stage { min-height:128px; flex-basis:128px; padding:12px; gap:12px; }
- .pingu-static-avatar { width:82px; height:82px; flex-basis:82px; border-radius:22px; font-size:54px; }
+ .pingu-static-avatar { width:78px; height:78px; flex-basis:78px; border-radius:50%; font-size:56px; }
 }
 html[data-theme="dark"] .pingu-static-copy,html[data-palette="dark"] .pingu-static-copy { color:#edf7fb; }
 html[data-theme="dark"] .pingu-static-copy span,html[data-palette="dark"] .pingu-static-copy span { color:#b9cfda; }
+
+/* Subtle, contained mascot motion: only Pingu moves, never the chat layout. */
+.pingu-launcher { overflow:hidden; }
+.pingu-launcher .pingu-launcher-penguin {
+  display:inline-block;
+  transform-origin:50% 78%;
+  animation:pingu-launcher-idle 2.6s ease-in-out infinite !important;
+}
+.pingu-static-orbit {
+  position:relative; display:grid; place-items:center; width:118px; height:118px; flex:0 0 118px;
+  border:2px solid rgba(255,255,255,.92); border-radius:50%;
+  background:radial-gradient(circle at 35% 25%,#fff 0,#edf9fd 62%,#d9eef6 100%);
+  box-shadow:inset 0 0 0 7px rgba(255,255,255,.28),0 10px 26px rgba(25,75,98,.12);
+}
+.pingu-stage .pingu-static-avatar {
+  width:94px; height:94px; flex:0 0 94px; border:0; border-radius:50%;
+  background:transparent; box-shadow:none; font-size:68px;
+  transform-origin:50% 78%;
+  animation:pingu-idle-bob 2.9s ease-in-out infinite !important;
+}
+.pingu-orbit-dot {
+  position:absolute; top:13px; right:18px; width:10px; height:10px;
+  border:2px solid white; border-radius:50%; background:#36b88a;
+  box-shadow:0 0 0 3px rgba(54,184,138,.12);
+}
+.pingu-stage[data-mood="think"] .pingu-orbit-dot { background:#e6a63b; }
+.pingu-stage[data-mood="celebrate"] .pingu-orbit-dot { background:#e66c8a; }
+@keyframes pingu-idle-bob {
+  0%,100% { transform:translateY(2px) rotate(-2deg); }
+  50% { transform:translateY(-5px) rotate(2deg); }
+}
+@keyframes pingu-launcher-idle {
+  0%,100% { transform:translateY(1px) rotate(-3deg); }
+  50% { transform:translateY(-3px) rotate(3deg); }
+}
+@media(max-width:480px) {
+  .pingu-static-orbit { width:96px; height:96px; flex-basis:96px; }
+  .pingu-stage .pingu-static-avatar { width:78px; height:78px; flex-basis:78px; font-size:56px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .pingu-launcher .pingu-launcher-penguin,.pingu-stage .pingu-static-avatar { animation:none !important; }
+}
