@@ -9,6 +9,7 @@ try {
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(new URL("index.html", base).toString(), { waitUntil: "domcontentloaded" });
+    await page.locator("#baric-notice").evaluate(el => { if (el) { el.hidden = true; el.style.display = "none"; el.setAttribute("aria-hidden", "true"); } });
     const launcher = page.locator("#pingu-mascot > .pingu-launcher");
     const panel = page.locator("#pingu-chat-panel");
     await launcher.waitFor({ state: "visible", timeout: 10000 });
