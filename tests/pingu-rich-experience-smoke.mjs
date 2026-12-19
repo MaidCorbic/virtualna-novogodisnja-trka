@@ -70,4 +70,4 @@ assert.ok(css.includes("#pingu-mascot .pingu-stage{") && css.includes("flex-basi
 assert.ok(css.includes("#pingu-mascot .pingu-messages{") && css.includes("flex:1 1 auto"), "Conversation must retain flexible priority space");
 assert.ok(css.includes("#pingu-mascot .pingu-feature-card,") && css.includes("#pingu-mascot .pingu-action-card"), "Pingu cards must share a unified component system");
 assert.ok(css.includes("prefers-reduced-motion:reduce") && css.includes("#pingu-mascot .pingu-tool-category>summary:focus-visible"), "Pingu navigation must support reduced motion and keyboard focus");
-assert.ok(html.includes("pingu-widget.css?v=20261219-07") && html.includes("pingu-widget.js?v=20261219-07"), "The page must load the Pingu 9.0 assets");
+assert.ok(html.includes("pingu-widget.css?v=20261219-08") && html.includes("pingu-widget.js?v=20261219-08"), "The page must load the current Pingu assets");
