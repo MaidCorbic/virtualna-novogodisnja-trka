@@ -342,6 +342,7 @@ function mount({ invoke, sessionToken }) {
   groupTab.addEventListener("click", () => updateTabs("group"));
   dmTab.addEventListener("click", () => updateTabs("direct"));
 
+  let dmReturnFocus = null;
   const dmDraftKey = id => "race-chat-dm-draft:" + String(id || "");
   const saveDmDraft = () => {
     if (!currentConversation) return;
@@ -363,6 +364,10 @@ function mount({ invoke, sessionToken }) {
     dmMessageSignature = "";
     dmFirstRender = true;
     dmMessageRequestSequence++;
+    const returnTarget = dmReturnFocus;
+    dmReturnFocus = null;
+    if (returnTarget?.isConnected) returnTarget.focus({ preventScroll: true });
+    else dmStartButton.focus({ preventScroll: true });
   }
 
   async function heartbeat() {
@@ -437,6 +442,7 @@ function mount({ invoke, sessionToken }) {
       const actions = el("div", "race-chat-dm-item-actions");
       item.addEventListener("click", event => {
         if (event.target.closest(".race-chat-dm-item-actions")) return;
+        dmReturnFocus = button;
         openConversation(conversation.id, conversation.label, conversation.avatar_url);
       });
       const controls = [
@@ -918,7 +924,6 @@ function mount({ invoke, sessionToken }) {
     }
     if (currentTab === "direct" && currentConversation) {
       showConversationList();
-      dmStartButton.focus();
       event.preventDefault();
     }
   }, { signal: controller.signal });
