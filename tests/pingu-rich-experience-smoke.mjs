@@ -41,7 +41,7 @@ assert.ok(css.includes(".pingu-bubble.pingu>p") && css.includes("@media(max-widt
 assert.ok(css.includes(".pingu-diary-log") && css.includes(".pingu-reminder-list") && css.includes(".pingu-calendar-grid"), "Feature styles must remain present");
 
 assert.ok(edge.includes("max_completion_tokens: 360") && edge.includes("3-6 short lines"), "AI responses must remain structured and readable");
-assert.ok(html.includes("pingu-widget.css?v=20261219-07") && html.includes("pingu-widget.js?v=20261219-07"), "The page must load the current Pingu 9.0 assets");
+assert.ok(html.includes("pingu-widget.css?v=20261219-08") && html.includes("pingu-widget.js?v=20261219-08"), "The page must load the current Pingu 9.0 assets");
 
 
 assert.ok(widget.includes("pinguFunReplies") && widget.includes("chooseFresh") && widget.includes("slice(-8)"), "Offline responses must rotate and avoid recently used wording");
@@ -70,4 +70,4 @@ assert.ok(css.includes("#pingu-mascot .pingu-stage{") && css.includes("flex-basi
 assert.ok(css.includes("#pingu-mascot .pingu-messages{") && css.includes("flex:1 1 auto"), "Conversation must retain flexible priority space");
 assert.ok(css.includes("#pingu-mascot .pingu-feature-card,") && css.includes("#pingu-mascot .pingu-action-card"), "Pingu cards must share a unified component system");
 assert.ok(css.includes("prefers-reduced-motion:reduce") && css.includes("#pingu-mascot .pingu-tool-category>summary:focus-visible"), "Pingu navigation must support reduced motion and keyboard focus");
-assert.ok(html.includes("pingu-widget.css?v=20261219-07") && html.includes("pingu-widget.js?v=20261219-07"), "The page must load the Pingu 9.0 assets");
+assert.ok(html.includes("pingu-widget.css?v=20261219-08") && html.includes("pingu-widget.js?v=20261219-08"), "The page must load the current Pingu assets");
