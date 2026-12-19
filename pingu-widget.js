@@ -527,7 +527,7 @@ function createWidget(sceneFactory) {
         scene = { mood() {}, pause() {}, resume() {} };
       }
     }
-    scene?.setStyle?.(safeStorage.get("pingu-style")||"classic");restoreReminders();$("[data-stage]").dataset.daypart=hour<6||hour>=19?"night":hour<10?"morning":"day";$("[data-stage]").dataset.scenery=$("[data-stage]").dataset.scenery||"aurora";scene?.resume();startAmbient();setTimeout(()=>$("[data-input]").focus(),80);
+    scene?.setStyle?.(safeStorage.get("pingu-style")||"classic");restoreReminders();scene?.resume();setTimeout(()=>$("[data-input]").focus(),80);
   };
   const close = () => {
     opened = false; $(".pingu-panel").hidden = true; $(".pingu-launcher").setAttribute("aria-expanded", "false"); scene?.pause();
