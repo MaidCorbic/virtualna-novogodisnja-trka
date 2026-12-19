@@ -248,3 +248,4 @@ assert.ok(messengerCss.includes(".race-messenger-edit-message") && css.includes(
 assert.ok(community.includes("formatDay(message.read_at)") && community.includes("Poruka pročitana:"), "Private read receipts must expose the exact read date and time");
 
 assert.ok(community.includes('event.key !== "Escape"') && community.includes("showConversationList();") && community.includes("dmStartButton.focus()"), "Escape must return an open private conversation to the list and restore keyboard focus");
+\nassert.ok(community.includes("gallery.querySelectorAll(\"button:not(:disabled):not([hidden])\")") && community.includes("event.shiftKey") && community.includes("last.focus()"), "The photo gallery must trap keyboard focus while its modal is open");
