@@ -1,0 +1,221 @@
+/* Mobile and tablet experience refinement — December 2026.
+   Loaded last so responsive usability fixes win over older component layers. */
+
+/* Stable viewport sizing, safe areas and protection against accidental sideways scroll. */
+html {
+  width: 100%;
+  min-width: 320px;
+  max-width: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 88px;
+}
+body {
+  width: 100%;
+  min-width: 320px;
+  max-width: 100%;
+  overflow-x: clip;
+}
+img, video, canvas, svg, iframe {
+  max-width: 100%;
+}
+button, input, select, textarea {
+  font: inherit;
+}
+:where(button, a, input, select, textarea, summary) {
+  -webkit-tap-highlight-color: transparent;
+}
+:where(button, a, summary, input[type="checkbox"], input[type="radio"], select) {
+  touch-action: manipulation;
+}
+
+/* Phones and narrow tablets. */
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 76px;
+    scroll-behavior: smooth;
+  }
+  body {
+    overflow-wrap: break-word;
+  }
+  .wrap {
+    width: calc(100% - 32px) !important;
+    max-width: 620px !important;
+  }
+  #glavni-sadrzaj,
+  #glavni-sadrzaj > section,
+  #glavni-sadrzaj .wrap,
+  .site-footer,
+  .site-footer .wrap {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Prevent iOS Safari from auto-zooming when a form field receives focus. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea,
+  #glavna-navigacija .language-picker select {
+    font-size: 16px !important;
+  }
+  input, select, textarea {
+    max-width: 100%;
+    min-width: 0;
+  }
+  textarea {
+    resize: vertical;
+  }
+
+  /* Comfortable touch targets without changing the visual hierarchy. */
+  #glavni-sadrzaj button,
+  #glavni-sadrzaj a.button,
+  #glavni-sadrzaj .button,
+  #glavna-navigacija a,
+  .site-header .menu-toggle,
+  .a11y-widget summary {
+    min-height: 44px;
+  }
+  #glavni-sadrzaj :where(button, .button, input, select, textarea) {
+    border-radius: 12px;
+  }
+  #glavni-sadrzaj :where(button, a, input, select, textarea):focus-visible,
+  .site-header :where(a, button, select):focus-visible {
+    outline: 3px solid #d4aa5d !important;
+    outline-offset: 3px !important;
+  }
+
+  /* Keep cards and content columns from forcing horizontal page scrolling. */
+  #glavni-sadrzaj :where(.card, .panel, .section-card, .content-card, .challenge-glow-card),
+  #glavni-sadrzaj :where(.grid, .cards-grid, .feature-grid, .stats-grid) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  #glavni-sadrzaj :where(h1, h2, h3) {
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  #glavni-sadrzaj :where(p, li, small, label) {
+    overflow-wrap: break-word;
+  }
+  #glavni-sadrzaj table {
+    max-width: 100%;
+  }
+  #glavni-sadrzaj :where(.table-wrap, .table-responsive, .leaderboard-table-wrap) {
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  /* Respect modern phone safe areas for fixed floating controls. */
+  .a11y-widget {
+    right: max(10px, env(safe-area-inset-right, 0px)) !important;
+    bottom: max(72px, calc(16px + env(safe-area-inset-bottom, 0px))) !important;
+  }
+  .a11y-panel-shell {
+    padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .site-footer {
+    padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Compact phones: avoid cramped two-column controls and oversized hero typography. */
+@media (max-width: 390px) {
+  .wrap {
+    width: calc(100% - 26px) !important;
+  }
+  .site-header .header-inner {
+    gap: 6px !important;
+    padding-left: max(13px, env(safe-area-inset-left, 0px)) !important;
+    padding-right: max(13px, env(safe-area-inset-right, 0px)) !important;
+  }
+  .site-header .brand-copy strong {
+    font-size: clamp(11px, 3.4vw, 14px) !important;
+    letter-spacing: .04em !important;
+  }
+  .site-header .brand-copy small {
+    font-size: 8px !important;
+    letter-spacing: .06em !important;
+  }
+  #pocetak .hero-content {
+    padding-top: 34px !important;
+    padding-bottom: 54px !important;
+  }
+  #pocetak h1 {
+    font-size: clamp(32px, 9.2vw, 42px) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -.045em !important;
+  }
+  #glavni-sadrzaj :where(.card, .panel, .section-card, .content-card) {
+    padding-inline: clamp(12px, 4vw, 18px);
+  }
+}
+
+/* Very narrow devices (320–350px). */
+@media (max-width: 350px) {
+  .wrap {
+    width: calc(100% - 22px) !important;
+  }
+  .site-header .brand-logo {
+    width: 42px !important;
+    max-height: 42px !important;
+  }
+  .site-header .brand {
+    gap: 6px !important;
+  }
+  .site-header .brand-copy strong {
+    font-size: 10px !important;
+  }
+  #glavna-navigacija .nav-mobile-group > a {
+    padding-inline: 8px !important;
+    font-size: 11px !important;
+  }
+  #pocetak h1 {
+    font-size: 31px !important;
+  }
+}
+
+/* Tablet: use the available width without letting cards become excessively wide. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .wrap {
+    width: min(100% - 40px, 960px) !important;
+  }
+  #glavni-sadrzaj :where(.card, .panel, .section-card, .content-card) {
+    min-width: 0;
+  }
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    max-width: 100%;
+  }
+}
+
+/* Landscape phones: keep the page usable without trapping the viewport vertically. */
+@media (max-width: 900px) and (orientation: landscape) {
+  .site-header .header-inner {
+    padding-top: max(6px, env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: 6px !important;
+  }
+  #pocetak .hero-content {
+    padding-top: 26px !important;
+    padding-bottom: 34px !important;
+  }
+  .a11y-panel-content,
+  .a11y-panel-shell .a11y-panel-content {
+    max-height: 72dvh !important;
+    overflow-y: auto !important;
+  }
+}
+
+/* Do not introduce motion for users who have requested reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
