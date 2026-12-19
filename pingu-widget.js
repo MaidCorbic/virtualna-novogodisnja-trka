@@ -52,11 +52,11 @@ function createWidget(sceneFactory) {
   if (document.getElementById("pingu-mascot")) return;
   if (!document.querySelector('link[href*="pingu-widget.css"]')) {
     const style = document.createElement("link");
-    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261218-16"; document.head.appendChild(style);
+    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261219-03"; document.head.appendChild(style);
   }
   const root = document.createElement("aside");
   root.id = "pingu-mascot"; root.className = "pingu-widget";
-  root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false"><span class="pingu-launcher-penguin" aria-hidden="true">🐧</span><i></i></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header class="pingu-header"><div class="pingu-brand"><div class="pingu-avatar">🐧</div><div class="pingu-brand-copy"><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div></div><div class="pingu-header-actions"><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button class="pingu-header-icon" data-clear type="button" aria-label="Obriši razgovor" title="Obriši razgovor">↺</button><button class="pingu-header-icon pingu-close" data-close type="button" aria-label="Zatvori" title="Zatvori razgovor">×</button></div></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><nav class="pingu-toolbar"><button type="button" data-tool="guide">Vodič</button><button type="button" data-tool="coach">Trener</button><button type="button" data-tool="diary">Dnevnik</button><button type="button" data-tool="badges">Značke</button><button type="button" data-tool="challenge">Izazov</button><button type="button" data-tool="quiz">Kviz</button><button type="button" data-tool="reminder">Podsjetnik</button><button type="button" data-tool="help">Pomoć</button><button type="button" data-tool="photo">Foto vodič</button><button type="button" data-tool="motivation">Motivacija</button><button type="button" data-tool="calendar">Kalendar</button><button type="button" data-tool="insights">Analitika</button><button type="button" data-tool="world">Zimski svijet</button><button type="button" data-tool="style">Izgled</button></nav><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-cards" data-cards aria-live="polite"></div><div class="pingu-prompts" data-prompts aria-label="Prijedlozi pitanja"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
+  root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false"><span class="pingu-launcher-penguin" aria-hidden="true">🐧</span><i></i><span class="pingu-unread-badge" data-unread hidden>0</span></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header class="pingu-header"><div class="pingu-brand"><div class="pingu-avatar">🐧</div><div class="pingu-brand-copy"><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div></div><div class="pingu-header-actions"><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button class="pingu-header-icon" data-clear type="button" aria-label="Obriši razgovor" title="Obriši razgovor">↺</button><button class="pingu-header-icon pingu-close" data-close type="button" aria-label="Zatvori" title="Zatvori razgovor">×</button></div></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><nav class="pingu-toolbar"><button type="button" data-tool="guide">Vodič</button><button type="button" data-tool="coach">Trener</button><button type="button" data-tool="diary">Dnevnik</button><button type="button" data-tool="badges">Značke</button><button type="button" data-tool="challenge">Izazov</button><button type="button" data-tool="quiz">Kviz</button><button type="button" data-tool="reminder">Podsjetnik</button><button type="button" data-tool="help">Pomoć</button><button type="button" data-tool="photo">Foto vodič</button><button type="button" data-tool="motivation">Motivacija</button><button type="button" data-tool="calendar">Kalendar</button><button type="button" data-tool="insights">Analitika</button><button type="button" data-tool="world">Zimski svijet</button><button type="button" data-tool="style">Izgled</button></nav><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-cards" data-cards aria-live="polite"></div><div class="pingu-prompts" data-prompts aria-label="Prijedlozi pitanja"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
   document.body.appendChild(root);
   const $ = s => root.querySelector(s);
   // Storage can be blocked in privacy-restricted mobile browsers; it must never prevent the launcher from wiring its click handlers.
@@ -66,6 +66,23 @@ function createWidget(sceneFactory) {
   };
   let lang = safeStorage.get("pingu-language") || ((document.documentElement.lang || "bs").startsWith("en") ? "en" : "bs");
   let scene = null, opened = false;
+  let unreadCount = 0;
+  const updateUnread = (count = unreadCount) => {
+    unreadCount = Math.max(0, Math.floor(Number(count) || 0));
+    const badge = $("[data-unread]");
+    badge.textContent = unreadCount > 99 ? "99+" : String(unreadCount);
+    badge.hidden = unreadCount === 0;
+    const label = lang === "en" ? "Open Pingu chat" : "Otvori Pingu razgovor";
+    $(".pingu-launcher").setAttribute("aria-label", unreadCount ? `${label}, ${unreadCount} ${lang === "en" ? "unread notifications" : "novih obavijesti"}` : label);
+  };
+  const chatPalettes = ["ice", "aurora", "lavender", "mint", "sunset"];
+  let chatPaletteIndex = 0;
+  const applyChatPalette = () => {
+    root.dataset.chatPalette = chatPalettes[chatPaletteIndex];
+    chatPaletteIndex = (chatPaletteIndex + 1) % chatPalettes.length;
+  };
+  applyChatPalette();
+  window.setInterval(applyChatPalette, 5 * 60 * 1000);
   const conversation = [];
   let typingNode = null;
 
@@ -89,7 +106,7 @@ function createWidget(sceneFactory) {
   };
   const msg = (text, who) => {
     const b = document.createElement("div"); b.className = "pingu-bubble " + who;
-    if(who==="pingu"){renderAssistantBody(b,text);b.setAttribute("aria-label",lang==="en"?"Pingu's answer":"Pinguov odgovor");}
+    if(who==="pingu"){renderAssistantBody(b,text);b.setAttribute("aria-label",lang==="en"?"Pingu's answer":"Pinguov odgovor");if(!opened)updateUnread(unreadCount+1);}
     else b.textContent = text;
     $("[data-messages]").appendChild(b); $("[data-messages]").scrollTop = $("[data-messages]").scrollHeight;
     return b;
@@ -515,7 +532,7 @@ function createWidget(sceneFactory) {
   };
 
   const open = async () => {
-    opened = true; $("[data-panel]"); $(".pingu-panel").hidden = false; $(".pingu-launcher").setAttribute("aria-expanded", "true"); scene?.resume();
+    opened = true; updateUnread(0); $("[data-panel]"); $(".pingu-panel").hidden = false; $(".pingu-launcher").setAttribute("aria-expanded", "true"); scene?.resume();
     if (!conversation.length && !$("[data-messages]").children.length) { restoreConversation(); if (!conversation.length) msg(words[lang].hello, "pingu"); }
     if (!scene) {
       try {
