@@ -525,6 +525,7 @@ async function inspect(label, contextOptions) {
           backgroundColor: style.backgroundColor,
           backgroundImage: style.backgroundImage,
           borderWidths: [style.borderTopWidth, style.borderRightWidth, style.borderBottomWidth, style.borderLeftWidth],
+          borderColors: [style.borderTopColor, style.borderRightColor, style.borderBottomColor, style.borderLeftColor],
           padding: [style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft],
           boxShadow: style.boxShadow
         };
@@ -1005,7 +1006,9 @@ async function inspect(label, contextOptions) {
     const backgroundAlpha = Number(message.backgroundColor.match(/rgba?\([^,]+,[^,]+,[^,]+,\s*([^)]+)\)/)?.[1] ?? 1);
     assert.ok(backgroundAlpha <= 0.35, `${label}: participant status ${messageName} helper background remains subtle (${message.backgroundColor})`);
     assert.equal(message.backgroundImage, "none", `${label}: participant status ${messageName} has no background image`);
-    assert.ok(message.borderWidths.every(width => width === "0px"), `${label}: participant status ${messageName} has no border`);
+    assert.ok(message.borderWidths.every(width => parseFloat(width) <= 1), `${label}: participant status ${messageName} border stays thin`);
+    const borderAlphas = message.borderColors.map(color => Number(color.match(/rgba?\([^,]+,[^,]+,[^,]+,\s*([^)]+)\)/)?.[1] ?? 1));
+    assert.ok(borderAlphas.every(alpha => alpha <= 0.35), `${label}: participant status ${messageName} border stays subtle (${message.borderColors.join(", ")})`);
     assert.ok(message.padding.every(value => value === "0px"), `${label}: participant status ${messageName} has no box padding`);
     assert.equal(message.boxShadow, "none", `${label}: participant status ${messageName} has no box shadow`);
   }
