@@ -123,11 +123,18 @@ function mount({ invoke, sessionToken }) {
   searchFilters.append(searchFrom, searchTo, searchSender);
   searchForm.append(searchInput, searchButton, searchFilters);
   const searchResults = el("div", "race-chat-search-results");
+  searchResults.setAttribute("role", "region");
+  searchResults.setAttribute("aria-live", "polite");
+  searchResults.setAttribute("aria-label", "Rezultati pretrage poruka");
   let latestSearchResults = [];
   function renderFilteredSearchResults() {
     searchResults.replaceChildren();
     const from = searchFrom.value ? new Date(searchFrom.value + "T00:00:00").getTime() : -Infinity;
     const to = searchTo.value ? new Date(searchTo.value + "T23:59:59.999").getTime() : Infinity;
+    if (from > to) {
+      searchResults.append(el("p", "race-chat-search-empty", "Datum početka mora biti prije datuma završetka."));
+      return;
+    }
     const filtered = latestSearchResults.filter(item => {
       const timestamp = new Date(item.created_at).getTime();
       return timestamp >= from && timestamp <= to && (!searchSender.value || item.sender_label === searchSender.value);
@@ -416,6 +423,7 @@ function mount({ invoke, sessionToken }) {
   }
 
   async function heartbeat() {
+    if (isAborted() || document.hidden || panel.hidden) return;
     try {
       const result = await invoke({ action: "presence", session_token: sessionToken });
       if (isAborted()) return;
@@ -885,6 +893,11 @@ function mount({ invoke, sessionToken }) {
     }
     try {
       recordingStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (isAborted() || !currentConversation) {
+        recordingStream.getTracks().forEach(track => track.stop());
+        recordingStream = null;
+        return;
+      }
       const supportedMime = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/mp4"]
         .find(type => MediaRecorder.isTypeSupported(type)) || "";
       mediaRecorder = new MediaRecorder(recordingStream, supportedMime ? { mimeType: supportedMime } : undefined);
