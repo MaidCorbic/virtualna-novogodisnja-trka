@@ -269,3 +269,7 @@ assert.ok(community.includes("let conversationRequestSequence = 0") && community
 assert.ok(community.includes("targetConversation === currentConversation) dmInput.focus"), "A completed send must not steal focus after the participant switches conversations");
 
 assert.ok(messengerCss.includes("@media(prefers-reduced-motion:reduce)") && messengerCss.includes("animation-duration:.01ms!important") && messengerCss.includes("transition-duration:.01ms!important"), "The complete Messenger UI must respect reduced-motion preferences");
+
+assert.ok(community.includes('searchForm.setAttribute("aria-busy", "true")') && community.includes('searchForm.setAttribute("aria-busy", "false")'), "Message search must expose and clear its busy state");
+assert.ok(community.includes('dmCompose.setAttribute("aria-busy", "true")') && community.includes('dmCompose.setAttribute("aria-busy", "false")'), "Private message sending must expose and clear its busy state");
+assert.ok(community.includes("searchTo.min = searchFrom.value") && community.includes("searchFrom.max = searchTo.value"), "Date filter controls must constrain the selectable range");
