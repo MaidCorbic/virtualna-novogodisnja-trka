@@ -644,3 +644,5 @@ html[data-theme="dark"] #pingu-mascot .pingu-feature-card>p,html[data-theme="dar
   #pingu-mascot>.pingu-launcher{width:60px;height:60px}
   #pingu-mascot>.pingu-panel{right:0;bottom:72px}
 }
+/* ID-scoped layout rules above must never override the native hidden state. */
+#pingu-mascot .pingu-panel[hidden]{display:none!important}
