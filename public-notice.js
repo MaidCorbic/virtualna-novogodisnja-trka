@@ -1,36 +1,25 @@
 import { raceSupabase } from "./supabase-client.js";
 const host=document.querySelector("#public-event-notice");
-const list=document.querySelector("#public-event-notice-list");
+const titleNode=document.querySelector("#public-event-notice-title");
+const textNode=document.querySelector("#public-event-notice-text");
+const navNoticeLink=document.querySelector("#nav-notice-link");
 const typeLabels={info:"OBAVIJEST ORGANIZATORA",success:"DOBRE VIJESTI",warning:"VAŽNA NAPOMENA",urgent:"HITNA OBAVIJEST"};
-function noticeCard(notice){
- const article=document.createElement("article");
- article.className="public-event-notice";
- article.dataset.noticeType=notice.notice_type||"info";
- const inner=document.createElement("div");inner.className="public-event-notice-inner";
- const label=document.createElement("span");label.className="public-event-notice-label";label.textContent=typeLabels[notice.notice_type]||typeLabels.info;
- const copy=document.createElement("div");copy.className="public-event-notice-copy";
- const title=document.createElement("strong");title.textContent=notice.title;
- const message=document.createElement("p");message.textContent=notice.message;
- copy.append(title,message);inner.append(label,copy);article.append(inner);
- return article;
-}
-async function loadPublicNotices(){
- if(!host||!list)return;
+async function loadPublicNotice(){
+ if(!host||!titleNode||!textNode)return;
  try{
   const now=new Date().toISOString();
   const {data,error}=await raceSupabase.from("event_public_notices")
-   .select("title,message,notice_type,starts_at,ends_at,created_at")
+   .select("title,message,notice_type,starts_at,ends_at")
    .eq("is_active",true).lte("starts_at",now)
    .or("ends_at.is.null,ends_at.gt."+now)
-   .order("created_at",{ascending:true}).limit(8);
+   .order("created_at",{ascending:false}).limit(1);
   if(error)throw error;
-  const notices=data||[];
-  list.replaceChildren(...notices.map(noticeCard));
-  host.hidden=notices.length===0;
- }catch(error){
-  console.warn("Javne obavijesti trenutno nisu dostupne.",error);
-  list.replaceChildren();host.hidden=true;
- }
+  const notice=data?.[0];if(!notice){host.hidden=true;if(navNoticeLink)navNoticeLink.hidden=true;return;}
+  titleNode.textContent=notice.title;textNode.textContent=notice.message;
+  host.dataset.noticeType=notice.notice_type||"info";
+  const label=host.querySelector(".public-event-notice-label");if(label)label.textContent=typeLabels[notice.notice_type]||typeLabels.info;
+  host.hidden=false;if(navNoticeLink)navNoticeLink.hidden=false;
+ }catch(error){console.warn("Javna obavijest trenutno nije dostupna.",error);host.hidden=true;if(navNoticeLink)navNoticeLink.hidden=true;}
 }
-loadPublicNotices();
-window.setInterval(loadPublicNotices,300000);
+loadPublicNotice();
+window.setInterval(loadPublicNotice,300000);

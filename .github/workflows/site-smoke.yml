@@ -48,9 +48,6 @@ jobs:
       - name: Run Pingu rich experience contract checks
         if: always()
         run: node tests/pingu-rich-experience-smoke.mjs
-      - name: Run organizer notice contract checks
-        if: always()
-        run: node tests/public-notice-contract.mjs
       - name: Run Pingu round launcher desktop and mobile checks
         if: always()
         run: BASE_URL=http://127.0.0.1:4173/ node tests/pingu-launcher-toggle-smoke.mjs

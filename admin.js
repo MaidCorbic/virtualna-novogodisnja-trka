@@ -999,100 +999,19 @@ async function loadAdvancedAnalytics(){
 $("#advanced-analytics-refresh")?.addEventListener("click",()=>loadAdvancedAnalytics().catch(showDashboardLoadError));
 let publicNoticeRows=[];
 const noticeTypeLabels={info:"Informacija",success:"Pozitivna",warning:"Upozorenje",urgent:"Hitna"};
-const noticeTypePublicLabels={info:"OBAVIJEST ORGANIZATORA",success:"DOBRE VIJESTI",warning:"VAŽNA NAPOMENA",urgent:"HITNA OBAVIJEST"};
-function localDateTimeValue(value){
- if(!value)return "";
- const date=new Date(value);if(Number.isNaN(date.getTime()))return "";
- const pad=n=>String(n).padStart(2,"0");
- return date.getFullYear()+"-"+pad(date.getMonth()+1)+"-"+pad(date.getDate())+"T"+pad(date.getHours())+":"+pad(date.getMinutes());
-}
-function resetPublicNoticeForm(){
- const form=$("#public-notice-form");if(!form)return;
- form.reset();
- $("#public-notice-id").value="";
- $("#public-notice-active").checked=true;
- $("#public-notice-submit").textContent="Objavi na početnoj stranici";
- $("#public-notice-cancel-edit").hidden=true;
- updatePublicNoticePreview();
-}
-function updatePublicNoticePreview(){
- const title=$("#public-notice-title"),message=$("#public-notice-message"),type=$("#public-notice-type");
- const titleText=title?.value.trim()||"Naslov obavijesti";
- const messageText=message?.value.trim()||"Ovdje će se prikazati pregled poruke za učesnike.";
- const label=noticeTypePublicLabels[type?.value]||noticeTypePublicLabels.info;
- const preview=$("#public-notice-preview");
- if(preview)preview.dataset.noticeType=type?.value||"info";
- if($("#public-notice-preview-label"))$("#public-notice-preview-label").textContent=label;
- if($("#public-notice-preview-title"))$("#public-notice-preview-title").textContent=titleText;
- if($("#public-notice-preview-message"))$("#public-notice-preview-message").textContent=messageText;
- if($("#public-notice-title-count"))$("#public-notice-title-count").textContent=(title?.value.length||0)+"/100";
- if($("#public-notice-message-count"))$("#public-notice-message-count").textContent=(message?.value.length||0)+"/700";
-}
-const publicNoticeTemplates={
- info:{title:"Važna informacija za učesnike",message:"Dragi učesnici, pratite ovu objavu za provjerene informacije i važne novosti u vezi s Virtualnom novogodišnjom trkom. Hvala vam što ste dio naše zajednice!",notice_type:"info"},
- registration:{title:"Prijave i učešće",message:"Učešće u Virtualnoj novogodišnjoj trci je potpuno besplatno i odvija se virtualno. Aktivnosti možeš obavljati na lokaciji koju sam odabereš, bez zajedničkog fizičkog starta.",notice_type:"success"},
- distance:{title:"Podsjetnik: cilj je najmanje 4 km",message:"Za ispunjenje uslova potrebno je ostvariti najmanje 4 odobrena kilometra. Udaljenost možeš prikupiti kroz jednu ili više prihvaćenih aktivnosti.",notice_type:"info"},
- proof:{title:"Kako dostaviti dokaz aktivnosti",message:"Za svaku aktivnost pošalji vjerodostojan dokaz na kojem su jasno vidljivi datum i ostvarena udaljenost. Sačekaj pregled i potvrdu organizatora.",notice_type:"warning"},
- delay:{title:"Važna napomena o obradi prijava",message:"Ako obrada prijave ili aktivnosti potraje duže nego što očekuješ, provjeri status na stranici i sačekaj odgovor organizatora. Ne šalji isti dokaz više puta.",notice_type:"warning"}
-};
-$("#public-notice-template")?.addEventListener("change",event=>{
- const template=publicNoticeTemplates[event.target.value];if(!template)return;
- $("#public-notice-title").value=template.title;
- $("#public-notice-message").value=template.message;
- $("#public-notice-type").value=template.notice_type;
- updatePublicNoticePreview();
-});
-["#public-notice-title","#public-notice-message","#public-notice-type"].forEach(selector=>$(selector)?.addEventListener("input",updatePublicNoticePreview));
-$("#public-notice-type")?.addEventListener("change",updatePublicNoticePreview);
-function renderPublicNoticeRows(){
- const body=$("#public-notices-body");if(!body)return;
- const term=($("#public-notices-search")?.value||"").trim().toLocaleLowerCase("bs");
- const filter=$("#public-notices-filter")?.value||"all";
- const now=Date.now();
- const rows=publicNoticeRows.filter(item=>{
-  const start=new Date(item.starts_at).getTime(),end=item.ends_at?new Date(item.ends_at).getTime():Infinity;
-  const status=!item.is_active?"inactive":start>now?"scheduled":end<=now?"expired":"active";
-  const matchesFilter=filter==="all"||filter===status;
-  const matchesText=!term||(item.title+" "+item.message).toLocaleLowerCase("bs").includes(term);
-  return matchesFilter&&matchesText;
- });
- body.replaceChildren();
- if(!rows.length){const tr=document.createElement("tr"),td=cell("Nema objava koje odgovaraju odabranom filteru.","empty-cell");td.colSpan=6;tr.append(td);body.append(tr);return;}
- for(const item of rows){
+async function loadPublicNoticeCenter(){
+ const section=$("#admin-public-notices"),body=$("#public-notices-body");if(!section||!body)return;
+ const {data:isSuper,error:superError}=await raceSupabase.rpc("is_event_super_admin");
+ if(superError||isSuper!==true){section.hidden=true;return;}
+ section.hidden=false;
+ const {data,error}=await raceSupabase.from("event_public_notices").select("id,title,message,notice_type,is_active,starts_at,ends_at,created_at").order("created_at",{ascending:false}).limit(30);
+ if(error){body.replaceChildren();const tr=document.createElement("tr"),td=cell("Javne objave nisu dostupne: "+error.message,"empty-cell");td.colSpan=6;tr.append(td);body.append(tr);return;}
+ publicNoticeRows=data||[];body.replaceChildren();
+ if(!publicNoticeRows.length){const tr=document.createElement("tr"),td=cell("Još nema objava organizatora.","empty-cell");td.colSpan=6;tr.append(td);body.append(tr);return;}
+ for(const item of publicNoticeRows){
   const tr=document.createElement("tr"),copy=element("div","");
   copy.append(element("strong","",item.title),element("small","secondary-cell",item.message));
-  const start=new Date(item.starts_at).getTime(),end=item.ends_at?new Date(item.ends_at).getTime():Infinity;
-  const state=!item.is_active?"inactive":start>Date.now()?"scheduled":end<=Date.now()?"expired":"active";
-  const statusLabels={active:"Aktivna",scheduled:"Zakazana",expired:"Istekla",inactive:"Isključena"};
-  const statusClasses={active:"status-approved",scheduled:"status-in_progress",expired:"status-rejected",inactive:"status-rejected"};
-  const status=element("span","status-pill "+statusClasses[state],statusLabels[state]);
-  const edit=actionButton("Uredi","secondary",()=>{
-   $("#public-notice-id").value=item.id;
-   $("#public-notice-title").value=item.title;
-   $("#public-notice-message").value=item.message;
-   $("#public-notice-type").value=item.notice_type;
-   $("#public-notice-start").value=localDateTimeValue(item.starts_at);
-   $("#public-notice-end").value=localDateTimeValue(item.ends_at);
-   $("#public-notice-active").checked=item.is_active===true;
-   $("#public-notice-submit").textContent="Sačuvaj izmjene";
-   $("#public-notice-cancel-edit").hidden=false;
-   updatePublicNoticePreview();
-   $("#public-notice-form").scrollIntoView({behavior:"smooth",block:"center"});
-   $("#public-notice-title").focus({preventScroll:true});
-  });
-  const duplicate=actionButton("Dupliciraj","secondary",()=>{
-   $("#public-notice-id").value="";
-   $("#public-notice-title").value=("Kopija: "+item.title).slice(0,100);
-   $("#public-notice-message").value=item.message;
-   $("#public-notice-type").value=item.notice_type;
-   $("#public-notice-start").value="";
-   $("#public-notice-end").value="";
-   $("#public-notice-active").checked=false;
-   $("#public-notice-submit").textContent="Sačuvaj kopiju kao nacrt";
-   $("#public-notice-cancel-edit").hidden=false;
-   updatePublicNoticePreview();
-   $("#public-notice-form").scrollIntoView({behavior:"smooth",block:"center"});
-  });
+  const status=element("span",item.is_active?"status-pill status-approved":"status-pill status-rejected",item.is_active?"Aktivna":"Isključena");
   const toggle=actionButton(item.is_active?"Isključi":"Aktiviraj",item.is_active?"reject":"approve",async()=>{
    toggle.disabled=true;
    const {error:updateError}=await raceSupabase.from("event_public_notices").update({is_active:!item.is_active,updated_at:new Date().toISOString()}).eq("id",item.id);
@@ -1108,53 +1027,31 @@ function renderPublicNoticeRows(){
    await writeAuditLog("public_notice_deleted","event_notice",item.id,"Obrisana javna objava",{title:item.title});
    await loadPublicNoticeCenter();setMessage($("#public-notice-status"),"Javna objava je obrisana.","success");
   });
-  const actions=element("div","row-actions public-notice-row-actions");
-  actions.append(edit,duplicate,toggle,remove);
+  const actions=element("div","row-actions");
+  const consentStatus=element("span",p.public_name_consent===true?"status-pill status-approved":"status-pill status-rejected",p.public_name_consent===true?"Javno ime: saglasnost evidentirana":"Javno ime: bez saglasnosti");
+  const consentButton=actionButton(p.public_name_consent===true?"Ukloni saglasnost":"Evidentiraj saglasnost",p.public_name_consent===true?"reject":"secondary",()=>updatePublicNameConsent(p,p.public_name_consent!==true,consentButton));
+  consentButton.disabled=!adminCan("registrations.manage");
+  actions.append(consentStatus,consentButton);actions.append(toggle,remove);
   tr.append(cell(copy),cell(noticeTypeLabels[item.notice_type]||item.notice_type),cell(formatDate(item.starts_at,true)),cell(item.ends_at?formatDate(item.ends_at,true):"Bez roka"),cell(status),cell(actions));body.append(tr);
  }
 }
-async function loadPublicNoticeCenter(){
- const section=$("#admin-public-notices"),body=$("#public-notices-body");if(!section||!body)return;
- const {data:isSuper,error:superError}=await raceSupabase.rpc("is_event_super_admin");
- if(superError||isSuper!==true){section.hidden=true;return;}
- section.hidden=false;
- const {data,error}=await raceSupabase.from("event_public_notices").select("id,title,message,notice_type,is_active,starts_at,ends_at,created_at").order("created_at",{ascending:false}).limit(60);
- if(error){body.replaceChildren();const tr=document.createElement("tr"),td=cell("Javne objave nisu dostupne: "+error.message,"empty-cell");td.colSpan=6;tr.append(td);body.append(tr);return;}
- publicNoticeRows=data||[];
- renderPublicNoticeRows();
- const summary=$("#public-notice-summary");
- if(summary)summary.textContent=publicNoticeRows.length+" objava · "+publicNoticeRows.filter(x=>x.is_active&&new Date(x.starts_at)<=new Date()&&(!x.ends_at||new Date(x.ends_at)>new Date())).length+" trenutno javno";
-}
 $("#public-notice-form")?.addEventListener("submit",async event=>{
  event.preventDefault();const form=$("#public-notice-form"),button=$("#public-notice-submit");if(button.disabled)return;
- const id=$("#public-notice-id").value||null;
- const title=$("#public-notice-title").value.trim(),message=$("#public-notice-message").value.trim();
+ const title=$("#public-notice-title").value.trim(),message=$("#public-notice-status").value.trim();
  const startValue=$("#public-notice-start").value,endValue=$("#public-notice-end").value;
  const startsAt=startValue?new Date(startValue).toISOString():new Date().toISOString(),endsAt=endValue?new Date(endValue).toISOString():null;
- if(title.length<3||message.length<3){setMessage($("#public-notice-status"),"Naslov i tekst moraju sadržavati najmanje 3 znaka.","error");return;}
  if(endsAt&&new Date(endsAt)<=new Date(startsAt)){setMessage($("#public-notice-status"),"Kraj prikazivanja mora biti nakon početka.","error");return;}
- button.disabled=true;button.textContent=id?"Spremanje izmjena…":"Objavljivanje…";
+ button.disabled=true;button.textContent="Objavljivanje…";
  try{
   const {data:isSuper,error:superError}=await raceSupabase.rpc("is_event_super_admin");if(superError||isSuper!==true)throw new Error("Samo glavni administrator može objavljivati javne obavijesti.");
-  const payload={title,message,notice_type:$("#public-notice-type").value,is_active:$("#public-notice-active").checked,starts_at:startsAt,ends_at:endsAt,updated_at:new Date().toISOString()};
-  let noticeId=id;
-  if(id){
-   const {error}=await raceSupabase.from("event_public_notices").update(payload).eq("id",id);if(error)throw error;
-  }else{
-   const {data,error}=await raceSupabase.from("event_public_notices").insert(payload).select("id").single();if(error)throw error;noticeId=data?.id;
-  }
-  await writeAuditLog(id?"public_notice_updated":"public_notice_created","event_notice",noticeId,id?"Uređena javna obavijest":"Objavljena javna obavijest",{title,notice_type:payload.notice_type,is_active:payload.is_active,starts_at:startsAt,ends_at:endsAt});
-  resetPublicNoticeForm();
-  setMessage($("#public-notice-status"),id?"Izmjene su sačuvane.":"Objava je sačuvana. Prikazat će se u odabranom periodu.","success");
-  await loadPublicNoticeCenter();
+  const payload={title,message,notice_type:$("#public-notice-type").value,is_active:$("#public-notice-active").checked,starts_at:startsAt,ends_at:endsAt};
+  const {data,error}=await raceSupabase.from("event_public_notices").insert(payload).select("id").single();if(error)throw error;
+  await writeAuditLog("public_notice_created","event_notice",data?.id,"Objavljena javna obavijest",{title,notice_type:payload.notice_type,is_active:payload.is_active,starts_at:startsAt,ends_at:endsAt});
+  form.reset();$("#public-notice-active").checked=true;setMessage($("#public-notice-status"),"Objava je sačuvana. Prikazat će se na početnoj stranici u odabranom periodu.","success");await loadPublicNoticeCenter();
  }catch(error){setMessage($("#public-notice-status"),"Objava nije sačuvana: "+(error?.message||"greška u vezi"),"error");}
- finally{button.disabled=false;button.textContent=$("#public-notice-id").value?"Sačuvaj izmjene":"Objavi na početnoj stranici";}
+ finally{button.disabled=false;button.textContent="Objavi na početnoj stranici";}
 });
-$("#public-notice-cancel-edit")?.addEventListener("click",()=>{resetPublicNoticeForm();setMessage($("#public-notice-status"),"Uređivanje je otkazano.","info");});
-$("#public-notices-search")?.addEventListener("input",renderPublicNoticeRows);
-$("#public-notices-filter")?.addEventListener("change",renderPublicNoticeRows);
 $("#public-notices-refresh")?.addEventListener("click",()=>loadPublicNoticeCenter().catch(showDashboardLoadError));
-updatePublicNoticePreview();
 
 async function loadAdminEnhancements(){
  const results=await Promise.allSettled([loadDiplomaCenter(),loadClubCenter(),loadQualityCenter(),loadPublicNoticeCenter()]);
