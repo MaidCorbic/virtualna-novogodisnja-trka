@@ -267,3 +267,5 @@ assert.ok(community.includes("if (isAborted() || !currentConversation)") && comm
 
 assert.ok(community.includes("let conversationRequestSequence = 0") && community.includes("requestSequence !== conversationRequestSequence"), "Older conversation-list responses must not overwrite newer state");
 assert.ok(community.includes("targetConversation === currentConversation) dmInput.focus"), "A completed send must not steal focus after the participant switches conversations");
+
+assert.ok(messengerCss.includes("@media(prefers-reduced-motion:reduce)") && messengerCss.includes("animation-duration:.01ms!important") && messengerCss.includes("transition-duration:.01ms!important"), "The complete Messenger UI must respect reduced-motion preferences");
