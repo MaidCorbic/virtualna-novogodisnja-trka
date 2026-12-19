@@ -403,6 +403,7 @@
 
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <span class="ny-progress__fill" id="ny-progress-fill"></span>
+    <span class="ny-progress__value" id="ny-progress-value" aria-hidden="true">0%</span>
   </div>
   <div class="snow-layer" aria-hidden="true"></div>
   <div class="aurora-sky-layer" id="aurora-sky-layer" aria-hidden="true"><div class="aurora-ribbon aurora-ribbon-one"></div><div class="aurora-ribbon aurora-ribbon-two"></div><div class="aurora-ribbon aurora-ribbon-three"></div><div class="starfield-layer" id="starfield-layer"></div></div>
@@ -1425,6 +1426,17 @@
           </section>
         </section>
 
+        <section class="activity-gallery-section" id="activity-gallery" data-state="loading" aria-labelledby="activity-gallery-title">
+          <div class="activity-gallery-heading">
+            <span class="activity-gallery-eyebrow">PRIČE SA STAZE · COMMUNITY GALLERY</span>
+            <h2 id="activity-gallery-title">Galerija</h2>
+            <p>Trenuci, kilometri i uspomene koje su učesnici podijelili s nama.</p>
+          </div>
+          <div class="activity-gallery-status" data-gallery-status role="status" aria-live="polite">Učitavamo fotografije…</div>
+          <div class="activity-gallery-grid" data-gallery-grid aria-live="polite"></div>
+          <p class="activity-gallery-foot">Prikazuju se fotografije uz odobrene aktivnosti i uz saglasnost za javnu objavu.</p>
+        </section>
+
         <section class="activity-feed-section" id="activity-feed" data-state="loading" aria-labelledby="activity-feed-title">
           <div class="activity-feed-heading">
             <div>
@@ -2070,6 +2082,7 @@
       { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261216-02"] },
       // Activity form is initialized statically below; it must not depend on scroll observer timing.
       { selector: "#activity-feed", sources: ["./activity-feed.js?v=20261205-01"] },
+      { selector: "#activity-gallery", sources: ["./activity-gallery.js?v=20261219-01"] },
       { selector: "[data-community-goal]", sources: ["./community-goal.js?v=20261203-04"] },
       { selector: "#volonteri", sources: ["./community-features.js?v=20261203-03"] },
       { selector: "#event-calendar-grid", sources: ["./public-community.js?v=20261215-02"] }
