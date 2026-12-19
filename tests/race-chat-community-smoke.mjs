@@ -247,7 +247,7 @@ assert.ok(adminChat.includes("renderAudit") && adminChat.includes("renderMutes")
 assert.ok(messengerCss.includes(".race-messenger-edit-message") && css.includes(".race-chat-dm-preference"), "New chat actions must have responsive styling");
 assert.ok(community.includes("formatDay(message.read_at)") && community.includes("Poruka pročitana:"), "Private read receipts must expose the exact read date and time");
 
-assert.ok(community.includes('event.key !== "Escape"') && community.includes("showConversationList();") && community.includes("dmStartButton.focus()"), "Escape must return an open private conversation to the list and restore keyboard focus");
+assert.ok(community.includes('event.key !== "Escape"') && community.includes("showConversationList();") && community.includes("dmStartButton.focus({ preventScroll: true })"), "Escape must return an open private conversation to the list and restore keyboard focus");
 assert.ok(community.includes("let dmReturnFocus = null") && community.includes("dmReturnFocus = button") && community.includes("returnTarget.focus({ preventScroll: true })"), "Returning from a private conversation must restore focus to the conversation that opened it, with a safe fallback");
 
 assert.ok(community.includes("gallery.querySelectorAll(\"button:not(:disabled):not([hidden])\")") && community.includes("event.shiftKey") && community.includes("last.focus()"), "The photo gallery must trap keyboard focus while its modal is open");
