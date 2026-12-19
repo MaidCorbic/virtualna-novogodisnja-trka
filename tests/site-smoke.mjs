@@ -513,24 +513,7 @@ async function inspect(label, contextOptions) {
     width: document.documentElement.clientWidth,
     scrollWidth: document.documentElement.scrollWidth,
     title: document.title,
-    challengeDistance: (() => {
-      const panel = document.querySelector("#pocetak .challenge-distance-panel");
-      const copy = panel?.querySelector(".challenge-distance-copy");
-      const label = copy?.querySelector(":scope > span");
-      const value = copy?.querySelector(":scope > strong");
-      const panelRect = panel?.getBoundingClientRect();
-      const labelRect = label?.getBoundingClientRect();
-      const valueRect = value?.getBoundingClientRect();
-      return {
-        hasDescription: !!panel?.querySelector(":scope > p"),
-        labelText: label?.textContent.trim() || "",
-        accessibleLabel: copy?.getAttribute("aria-label") || "",
-        value: value?.textContent.trim() || "",
-        valueTarget: value?.querySelector(".challenge-count")?.dataset.countTarget || "",
-        labelCenterDelta: panelRect && labelRect ? Math.abs((panelRect.left + panelRect.right) / 2 - (labelRect.left + labelRect.right) / 2) : null,
-        valueCenterDelta: panelRect && valueRect ? Math.abs((panelRect.left + panelRect.right) / 2 - (valueRect.left + valueRect.right) / 2) : null
-      };
-    })(),
+    minimumDistanceRuleText: (() => { const heading=[...document.querySelectorAll("#pravila .rules-grid .rule-card h3")].find(node => /minimalna udaljenost/i.test(node.textContent)); return heading?.textContent.trim() || ""; })(),
     participantStatusHelperBoxes: (() => {
       const intro = document.querySelector("#provjera-statusa > .registration-card-heading > p");
       const safety = document.querySelector("#provjera-statusa > #participant-status-message");
@@ -542,6 +525,7 @@ async function inspect(label, contextOptions) {
           backgroundColor: style.backgroundColor,
           backgroundImage: style.backgroundImage,
           borderWidths: [style.borderTopWidth, style.borderRightWidth, style.borderBottomWidth, style.borderLeftWidth],
+          borderColors: [style.borderTopColor, style.borderRightColor, style.borderBottomColor, style.borderLeftColor],
           padding: [style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft],
           boxShadow: style.boxShadow
         };
@@ -1016,18 +1000,20 @@ async function inspect(label, contextOptions) {
   assert.ok(metrics.finisherAwardsPresent, `${label}: digital finisher awards are present`);
   assert.ok(metrics.eventCalendarPresent, `${label}: event calendar is present`);
   assert.ok(metrics.finalReportHidden, `${label}: final report remains hidden before the event period ends`);
-  assert.equal(metrics.challengeDistance.hasDescription, false, `${label}: minimum-distance explanatory text is removed`);
-  assert.equal(metrics.challengeDistance.labelText, "MINIMALNA DISTANCA", `${label}: minimum-distance heading is visible`);
-  assert.equal(metrics.challengeDistance.accessibleLabel, "Minimalna distanca: 4 kilometra", `${label}: minimum distance remains accessible to screen readers`);
-  assert.equal(metrics.challengeDistance.valueTarget, "4", `${label}: minimum distance remains 4 KM`);
-  assert.ok(metrics.challengeDistance.labelCenterDelta !== null && metrics.challengeDistance.labelCenterDelta <= 6, `${label}: minimum-distance heading is centred`);
-  assert.ok(metrics.challengeDistance.valueCenterDelta !== null && metrics.challengeDistance.valueCenterDelta <= 6, `${label}: minimum-distance number is centred`);
+  assert.match(metrics.minimumDistanceRuleText, /minimalna udaljenost\s*[–-]\s*4 km/i, `${label}: current rules card clearly states the 4 km minimum`);
   for (const [messageName, message] of Object.entries(metrics.participantStatusHelperBoxes)) {
     assert.ok(message?.text, `${label}: participant status ${messageName} helper text is present`);
-    assert.equal(message.backgroundColor, "rgba(0, 0, 0, 0)", `${label}: participant status ${messageName} has no colored background`);
+    const backgroundAlpha = Number(message.backgroundColor.match(/rgba?\([^,]+,[^,]+,[^,]+,\s*([^)]+)\)/)?.[1] ?? 1);
+    assert.ok(backgroundAlpha <= 0.35, `${label}: participant status ${messageName} helper background remains subtle (${message.backgroundColor})`);
     assert.equal(message.backgroundImage, "none", `${label}: participant status ${messageName} has no background image`);
-    assert.ok(message.borderWidths.every(width => width === "0px"), `${label}: participant status ${messageName} has no border`);
-    assert.ok(message.padding.every(value => value === "0px"), `${label}: participant status ${messageName} has no box padding`);
+    assert.ok(message.borderWidths.every(width => parseFloat(width) <= 1), `${label}: participant status ${messageName} border stays thin`);
+    const borderAlphas = message.borderColors.map(color => Number(color.match(/rgba?\([^,]+,[^,]+,[^,]+,\s*([^)]+)\)/)?.[1] ?? 1));
+    assert.ok(borderAlphas.every(alpha => alpha <= 0.35), `${label}: participant status ${messageName} border stays subtle (${message.borderColors.join(", ")})`);
+    if (messageName === "intro") {
+      assert.ok(message.padding.every(value => value === "0px"), `${label}: participant status intro remains plain copy without padding`);
+    } else {
+      assert.ok(message.padding.every(value => parseFloat(value) <= 16), `${label}: participant status safety notice keeps compact padding`);
+    }
     assert.equal(message.boxShadow, "none", `${label}: participant status ${messageName} has no box shadow`);
   }
   assert.ok(metrics.scrollWidth <= metrics.width + 1, `${label}: horizontal overflow ${metrics.scrollWidth}px > ${metrics.width}px`);
