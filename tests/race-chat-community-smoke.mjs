@@ -285,3 +285,5 @@ assert.ok(community.includes('searchResults.setAttribute("aria-busy", "true")') 
 assert.ok(community.includes('galleryImage.decoding = "async"') && community.includes('galleryImage.alt = item.name ? "Fotografija: " + item.name'), "Gallery images must load asynchronously and use descriptive alternative text");
 
 assert.ok(community.includes('dmFeed.setAttribute("aria-atomic", "false")') && community.includes('dmFeed.setAttribute("aria-label", "Poruke u privatnom razgovoru")'), "Private message history must expose a clearly named, incremental live region");
+
+assert.ok(community.includes("const cleanup = () => {\n    saveDmDraft();\n    dmAttachmentCache.clear();"), "Private drafts must survive session teardown and temporary attachment URLs must be released");
