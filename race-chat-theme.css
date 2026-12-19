@@ -748,7 +748,7 @@
 #race-chat-messenger .race-messenger-panel[data-theme="dark"] .race-messenger-chat,
 #race-chat-messenger .race-messenger-panel[data-theme="dark"] .race-chat-group-view,
 #race-chat-messenger .race-messenger-panel[data-theme="dark"] .race-chat-dm-main{
-  background:#0a1723!important;
+  background:linear-gradient(180deg,#0b1926,#0a1723)!important;
 }
 #race-chat-messenger .race-messenger-panel[data-theme="dark"] .race-messenger-feed,
 #race-chat-messenger .race-messenger-panel[data-theme="dark"] .race-chat-dm-feed{
