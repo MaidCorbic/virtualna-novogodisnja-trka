@@ -41,7 +41,7 @@ assert.ok(css.includes(".pingu-bubble.pingu>p") && css.includes("@media(max-widt
 assert.ok(css.includes(".pingu-diary-log") && css.includes(".pingu-reminder-list") && css.includes(".pingu-calendar-grid"), "Feature styles must remain present");
 
 assert.ok(edge.includes("max_completion_tokens: 360") && edge.includes("3-6 short lines"), "AI responses must remain structured and readable");
-assert.ok(html.includes("pingu-widget.css?v=20261219-06") && html.includes("pingu-widget.js?v=20261219-06"), "The page must load the current Pingu assets");
+assert.ok(html.includes("pingu-widget.css?v=20261219-07") && html.includes("pingu-widget.js?v=20261219-07"), "The page must load the current Pingu 9.0 assets");
 
 
 assert.ok(widget.includes("pinguFunReplies") && widget.includes("chooseFresh") && widget.includes("slice(-8)"), "Offline responses must rotate and avoid recently used wording");
