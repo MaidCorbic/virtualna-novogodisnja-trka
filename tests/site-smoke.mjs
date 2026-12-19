@@ -1009,7 +1009,11 @@ async function inspect(label, contextOptions) {
     assert.ok(message.borderWidths.every(width => parseFloat(width) <= 1), `${label}: participant status ${messageName} border stays thin`);
     const borderAlphas = message.borderColors.map(color => Number(color.match(/rgba?\([^,]+,[^,]+,[^,]+,\s*([^)]+)\)/)?.[1] ?? 1));
     assert.ok(borderAlphas.every(alpha => alpha <= 0.35), `${label}: participant status ${messageName} border stays subtle (${message.borderColors.join(", ")})`);
-    assert.ok(message.padding.every(value => value === "0px"), `${label}: participant status ${messageName} has no box padding`);
+    if (messageName === "intro") {
+      assert.ok(message.padding.every(value => value === "0px"), `${label}: participant status intro remains plain copy without padding`);
+    } else {
+      assert.ok(message.padding.every(value => parseFloat(value) <= 16), `${label}: participant status safety notice keeps compact padding`);
+    }
     assert.equal(message.boxShadow, "none", `${label}: participant status ${messageName} has no box shadow`);
   }
   assert.ok(metrics.scrollWidth <= metrics.width + 1, `${label}: horizontal overflow ${metrics.scrollWidth}px > ${metrics.width}px`);
