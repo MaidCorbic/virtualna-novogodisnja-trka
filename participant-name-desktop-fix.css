@@ -133,3 +133,22 @@ html body #rezultati #poredak .leaderboard-table td:nth-child(2) .leaderboard-di
   flex: 0 0 auto !important;
   white-space: nowrap !important;
 }
+
+
+/* Final website-wide participant row alignment. The main index applies the
+   complete six-column sizing; this protects the participant identity group
+   from older generic flex and wrapping rules. */
+@media (min-width: 0px) {
+  html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-name-and-bib {
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+  }
+  html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-bib-number,
+  html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-finisher-badge,
+  html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-bib-download,
+  html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-diploma-icon {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+}
