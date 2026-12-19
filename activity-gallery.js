@@ -92,12 +92,13 @@ if (root) {
     items.forEach((item) => {
       const card = document.createElement("article");
       card.className = "activity-gallery-card";
+      card.dataset.participant = item.display_name || "Učesnik";
       const button = document.createElement("button");
       button.type = "button";
       button.setAttribute("aria-label", "Uvećaj fotografiju");
       const image = document.createElement("img");
       image.src = item.signed_url;
-      image.alt = "Fotografija sa aktivnosti učesnika";
+      image.alt = item.display_name ? "Fotografija učesnika " + item.display_name : "Fotografija učesnika Virtualne novogodišnje trke";
       image.loading = "lazy";
       image.decoding = "async";
       image.addEventListener("error", () => {
@@ -112,9 +113,7 @@ if (root) {
       caption.className = "activity-gallery-caption";
       const name = document.createElement("strong");
       name.textContent = item.display_name || "Učesnik";
-      const type = document.createElement("span");
-      type.textContent = labelFor(item.activity_type);
-      caption.append(name, type);
+      caption.append(name);
       card.append(button, caption);
       grid.append(card);
     });
@@ -135,7 +134,7 @@ if (root) {
       const payload = await response.json();
       render(Array.isArray(payload.items) ? payload.items : []);
       status.textContent = payload.items?.length
-        ? "Fotografije odobrenih aktivnosti · automatska izmjena"
+        ? "Fotografije učesnika · " + payload.items.length + (payload.items.length === 1 ? " uspomena" : " uspomena")
         : "Galerija se puni novim fotografijama.";
       root.dataset.state = "ready";
       window.clearTimeout(refreshTimer);
