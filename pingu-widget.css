@@ -644,3 +644,8 @@ html[data-theme="dark"] #pingu-mascot .pingu-feature-card>p,html[data-theme="dar
   #pingu-mascot>.pingu-launcher{width:60px;height:60px}
   #pingu-mascot>.pingu-panel{right:0;bottom:72px}
 }
+
+/* Pingu is a floating helper, not a page-wide modal: keep the round launcher
+   available above its own panel and let the rest of the page remain usable. */
+#pingu-mascot>.pingu-launcher{z-index:10;pointer-events:auto}
+#pingu-mascot>.pingu-panel{z-index:9}
