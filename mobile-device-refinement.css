@@ -227,10 +227,18 @@ button, input, select, textarea {
   #glavni-sadrzaj input[type="radio"],
   #prijavi-problem input[type="checkbox"],
   #prijavi-problem input[type="radio"] {
+    box-sizing: border-box !important;
     width: 21px !important;
+    min-width: 21px !important;
+    max-width: 21px !important;
+    inline-size: 21px !important;
+    min-inline-size: 21px !important;
+    max-inline-size: 21px !important;
     height: 21px !important;
     min-height: 21px !important;
+    max-height: 21px !important;
     flex: 0 0 21px !important;
+    flex-shrink: 0 !important;
     margin: 2px 0 !important;
     padding: 0 !important;
     border-radius: 4px !important;
