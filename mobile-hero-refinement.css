@@ -1,0 +1,219 @@
+/* Focused mobile hero refinement. Desktop presentation is intentionally untouched. */
+@media (max-width: 760px) {
+  #pocetak.hero {
+    min-height: 0 !important;
+    padding: 0 0 16px !important;
+    overflow: hidden !important;
+  }
+
+  #pocetak .hero-content {
+    width: calc(100% - 36px) !important;
+    max-width: 560px !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-items: stretch !important;
+    gap: 22px !important;
+    padding: 34px 0 22px !important;
+    text-align: center !important;
+  }
+
+  #pocetak .hero-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    text-align: center !important;
+  }
+
+  #pocetak .location-tag {
+    justify-content: center !important;
+    margin: 0 auto 12px !important;
+    font-size: 9px !important;
+    letter-spacing: .13em !important;
+  }
+
+  #pocetak .hero-copy h1 {
+    width: 100% !important;
+    max-width: 13ch !important;
+    margin: 0 auto 13px !important;
+    font-size: clamp(35px, 9.2vw, 46px) !important;
+    line-height: 1.04 !important;
+    letter-spacing: -.045em !important;
+    text-wrap: balance !important;
+  }
+
+  #pocetak .hero-lead,
+  #pocetak .hero-lead.hero-typewriter {
+    width: 100% !important;
+    max-width: 35ch !important;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+    padding: 0 0 0 11px !important;
+    border-left: 2px solid rgba(232, 196, 119, .72) !important;
+    font-size: clamp(14px, 3.8vw, 16px) !important;
+    line-height: 1.62 !important;
+    text-align: left !important;
+    text-wrap: pretty !important;
+  }
+
+  #pocetak .hero-actions {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 340px !important;
+    gap: 8px !important;
+    margin: 17px auto 0 !important;
+  }
+
+  #pocetak .hero-actions > .button {
+    width: 100% !important;
+    min-height: 46px !important;
+    padding: 11px 15px !important;
+    border-radius: 9px !important;
+    box-sizing: border-box !important;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+
+  #pocetak .hero-timeline {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 16px 15px 12px !important;
+    border: 1px solid rgba(232, 196, 119, .32) !important;
+    border-radius: 15px !important;
+    background: linear-gradient(145deg, rgba(8, 27, 49, .88), rgba(13, 43, 62, .78)) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .16) !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+  }
+
+  #pocetak .hero-timeline-heading {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 4px 10px !important;
+    margin: 0 0 9px !important;
+  }
+
+  #pocetak .hero-timeline-kicker {
+    color: #e8c477 !important;
+    font-size: 8px !important;
+    font-weight: 800 !important;
+    letter-spacing: .14em !important;
+  }
+
+  #pocetak .hero-timeline-heading h2 {
+    margin: 0 !important;
+    color: #fff !important;
+    font-family: Inter, system-ui, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+  }
+
+  #pocetak .hero-timeline-list {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+
+  #pocetak .hero-timeline-list > li {
+    display: grid !important;
+    grid-template-columns: 88px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 8px 0 !important;
+    border-top: 1px solid rgba(255, 255, 255, .12) !important;
+  }
+
+  #pocetak .hero-timeline-date {
+    display: block !important;
+    color: #f0d49b !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    line-height: 1.35 !important;
+    white-space: nowrap !important;
+  }
+
+  #pocetak .hero-timeline-list > li p {
+    min-width: 0 !important;
+    margin: 0 !important;
+    color: #e0e8f0 !important;
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  #pocetak .hero-bottomline {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    margin: 0 !important;
+    border-top: 1px solid rgba(255, 255, 255, .14) !important;
+    background: rgba(5, 18, 36, .42) !important;
+  }
+
+  #pocetak .hero-carousel-bar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: calc(100% - 36px) !important;
+    gap: 9px !important;
+    padding: 12px 0 !important;
+    text-align: center !important;
+  }
+
+  #pocetak .hero-slide-copy {
+    display: grid !important;
+    justify-items: center !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+  }
+
+  #pocetak .hero-slide-copy strong,
+  #pocetak .hero-photo-credit {
+    max-width: 100% !important;
+    font-size: 9px !important;
+    line-height: 1.45 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  #pocetak .hero-carousel-controls {
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 380px) {
+  #pocetak .hero-content {
+    width: calc(100% - 28px) !important;
+    padding-top: 27px !important;
+  }
+
+  #pocetak .hero-timeline {
+    padding-inline: 12px !important;
+  }
+
+  #pocetak .hero-timeline-list > li {
+    grid-template-columns: 82px minmax(0, 1fr) !important;
+    gap: 8px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pocetak .hero-carousel-slide,
+  #pocetak .hero-carousel-controls {
+    animation: none !important;
+    transition: none !important;
+  }
+}
