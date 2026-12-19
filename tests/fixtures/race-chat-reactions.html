@@ -47,12 +47,15 @@
     const messageId = "22222222-2222-4222-8222-222222222222";
     let reactions = [{ emoji: "👍", count: 2, mine: false }];
     window.__raceChatCalls = [];
+    window.__raceChatUnreadEvents = [];
+    window.addEventListener("race-chat-direct-unread", event => window.__raceChatUnreadEvents.push(event.detail.count));
 
     const conversation = {
       id: conversationId,
       label: "Trkač #0042",
       last_message: "Odličan rezultat!",
       last_message_at: "2026-12-16T10:30:00.000Z",
+      unread_count: 2,
       avatar_url: null
     };
 
