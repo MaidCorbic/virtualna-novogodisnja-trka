@@ -1,0 +1,63 @@
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const allowedOrigin = "https://maidcorbic.github.io";
+const corsHeaders = {
+  "Access-Control-Allow-Origin": allowedOrigin,
+  "Access-Control-Allow-Headers": "apikey, x-client-info, content-type",
+  "Access-Control-Allow-Methods": "GET, OPTIONS",
+  "Vary": "Origin"
+};
+const json = (status: number, body: Record<string, unknown>) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
+  });
+
+Deno.serve(async (req: Request) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method !== "GET") return json(405, { error: "Method not allowed" });
+  const origin = req.headers.get("origin");
+  if (origin && origin !== allowedOrigin) return json(403, { error: "Origin not allowed" });
+
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!supabaseUrl || !serviceRoleKey) return json(503, { error: "Gallery is not configured" });
+
+  try {
+    const admin = createClient(supabaseUrl, serviceRoleKey, {
+      auth: { persistSession: false, autoRefreshToken: false }
+    });
+    const { data, error } = await admin.from("activity_submissions")
+      .select("id,activity_type,activity_date,distance_km,photo_object_path,participants!inner(full_name,public_name_consent,privacy_consent,is_minor,registration_status)")
+      .eq("review_status", "approved")
+      .eq("participants.registration_status", "approved")
+      .eq("participants.privacy_consent", true)
+      .eq("participants.is_minor", false)
+      .not("photo_object_path", "is", null)
+      .order("reviewed_at", { ascending: false, nullsFirst: false })
+      .limit(24);
+    if (error) {
+      console.error("Public gallery query failed:", error.message);
+      return json(500, { error: "Gallery unavailable" });
+    }
+
+    const rows = await Promise.all((data || []).map(async (row: any) => {
+      const participant = Array.isArray(row.participants) ? row.participants[0] : row.participants;
+      if (!participant || !row.photo_object_path) return null;
+      const { data: signed, error: signError } = await admin.storage
+        .from("activity-proofs").createSignedUrl(row.photo_object_path, 3600);
+      if (signError || !signed?.signedUrl) return null;
+      return {
+        id: row.id,
+        activity_type: row.activity_type,
+        activity_date: row.activity_date,
+        display_name: participant.public_name_consent ? participant.full_name : "Učesnik",
+        signed_url: signed.signedUrl
+      };
+    }));
+    return json(200, { items: rows.filter(Boolean) });
+  } catch (error) {
+    console.error("Public gallery failed:", error instanceof Error ? error.message : "unknown");
+    return json(500, { error: "Gallery unavailable" });
+  }
+});
