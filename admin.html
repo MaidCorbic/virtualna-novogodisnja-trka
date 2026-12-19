@@ -164,16 +164,26 @@
         <div class="section-heading"><div><p class="eyebrow">KOMUNIKACIJA S UČESNICIMA</p><h2>Javne objave organizatora</h2></div><span class="section-meta">Prikazuju se na početnoj stranici</span></div>
         <p class="table-footnote">Objavi informacije za sve posjetioce: promjene rokova, tehničke poteškoće, važne napomene i obavještenja organizatora. Objave možeš zakazati i automatski vremenski ograničiti.</p>
         <form class="public-notice-form" id="public-notice-form">
-          <div class="public-notice-field public-notice-title-field"><label for="public-notice-title">Naslov objave</label><input id="public-notice-title" name="title" maxlength="100" required placeholder="Npr. Važna informacija za učesnike"></div>
+          <input id="public-notice-id" name="id" type="hidden">
+          <div class="public-notice-tools public-notice-field">
+            <label for="public-notice-template">Brzi predložak</label>
+            <select id="public-notice-template"><option value="">Odaberi gotov predložak…</option><option value="info">Opća informacija</option><option value="registration">Besplatno virtualno učešće</option><option value="distance">Cilj od 4 km</option><option value="proof">Dostava dokaza</option><option value="delay">Obrada prijava i aktivnosti</option></select>
+            <small>Predložak popunjava polja; prije objave možeš sve izmijeniti.</small>
+          </div>
+          <div class="public-notice-field public-notice-title-field"><label for="public-notice-title">Naslov objave <small id="public-notice-title-count">0/100</small></label><input id="public-notice-title" name="title" maxlength="100" required placeholder="Npr. Važna informacija za učesnike"></div>
           <div class="public-notice-field"><label for="public-notice-type">Vrsta objave</label><select id="public-notice-type" name="notice_type"><option value="info">Informacija</option><option value="success">Pozitivna obavijest</option><option value="warning">Upozorenje</option><option value="urgent">Hitna obavijest</option></select></div>
-          <div class="public-notice-field public-notice-message-field"><label for="public-notice-message">Tekst objave</label><textarea id="public-notice-message" name="message" rows="3" maxlength="700" required placeholder="Napiši jasnu informaciju za učesnike…"></textarea><small>Najviše 700 znakova.</small></div>
+          <div class="public-notice-field public-notice-message-field"><label for="public-notice-message">Tekst objave <small id="public-notice-message-count">0/700</small></label><textarea id="public-notice-message" name="message" rows="3" maxlength="700" required placeholder="Napiši jasnu informaciju za učesnike…"></textarea><small>Najviše 700 znakova.</small></div>
           <div class="public-notice-field"><label for="public-notice-start">Početak prikazivanja</label><input id="public-notice-start" name="starts_at" type="datetime-local"></div>
           <div class="public-notice-field"><label for="public-notice-end">Kraj prikazivanja (opcionalno)</label><input id="public-notice-end" name="ends_at" type="datetime-local"></div>
           <label class="public-notice-active"><input id="public-notice-active" name="is_active" type="checkbox" checked> Odmah aktiviraj objavu</label>
-          <button class="button button-primary" id="public-notice-submit" type="submit">Objavi na početnoj stranici</button>
+          <div class="public-notice-live-preview" id="public-notice-preview" data-notice-type="info" aria-live="polite">
+            <span id="public-notice-preview-label">OBAVIJEST ORGANIZATORA</span><strong id="public-notice-preview-title">Naslov obavijesti</strong><p id="public-notice-preview-message">Ovdje će se prikazati pregled poruke za učesnike.</p>
+          </div>
+          <div class="public-notice-form-actions"><button class="button button-primary" id="public-notice-submit" type="submit">Objavi na početnoj stranici</button><button class="button button-quiet" id="public-notice-cancel-edit" type="button" hidden>Otkaži uređivanje</button></div>
         </form>
         <p class="status-message" id="public-notice-status" role="status" aria-live="polite"></p>
-        <div class="section-heading public-notice-list-heading"><div><p class="eyebrow">EVIDENCIJA</p><h3>Objave organizatora</h3></div><button class="button button-quiet" id="public-notices-refresh" type="button">Osvježi</button></div>
+        <div class="section-heading public-notice-list-heading"><div><p class="eyebrow">EVIDENCIJA</p><h3>Objave organizatora</h3><small id="public-notice-summary" class="section-meta">Učitavanje objava…</small></div><button class="button button-quiet" id="public-notices-refresh" type="button">Osvježi</button></div>
+        <div class="public-notice-filters"><label for="public-notices-search">Pretraži objave<input id="public-notices-search" type="search" placeholder="Naslov ili tekst…"></label><label for="public-notices-filter">Prikaži<select id="public-notices-filter"><option value="all">Sve objave</option><option value="active">Trenutno aktivne</option><option value="scheduled">Zakazane</option><option value="expired">Istekle</option><option value="inactive">Isključene</option></select></label></div>
         <div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Objava</th><th>Vrsta</th><th>Početak</th><th>Kraj</th><th>Status</th><th>Radnje</th></tr></thead><tbody id="public-notices-body"><tr><td colspan="6" class="empty-cell">Objave će biti učitane nakon prijave.</td></tr></tbody></table></div>
       </section>
       
