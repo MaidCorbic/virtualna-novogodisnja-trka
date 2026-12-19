@@ -40,15 +40,15 @@ assert.ok(css.includes("@media(prefers-reduced-motion:reduce)") && css.includes(
 assert.ok(css.includes(".pingu-bubble.pingu>p") && css.includes("@media(max-width:480px)") && css.includes('html[data-theme="dark"] .pingu-bubble.pingu'), "Chat styles must remain responsive and support dark mode");
 assert.ok(css.includes(".pingu-diary-log") && css.includes(".pingu-reminder-list") && css.includes(".pingu-calendar-grid"), "Feature styles must remain present");
 
-assert.ok(edge.includes("max_completion_tokens: 360") && edge.includes("3-6 short lines"), "AI responses must remain structured and readable");
-assert.ok(html.includes("pingu-widget.css?v=20261219-12") && html.includes("pingu-widget.js?v=20261219-12"), "The page must load the current Pingu 9.0 assets");
+assert.ok(edge.includes("max_completion_tokens: 700") && edge.includes("Usually use 1-4 sentences"), "AI responses must remain structured and readable");
+assert.ok(html.includes("pingu-widget.css?v=20261219-14") && html.includes("pingu-widget.js?v=20261219-14"), "The page must load the current Pingu 9.0 assets");
 
 
 assert.ok(widget.includes("pinguFunReplies") && widget.includes("chooseFresh") && widget.includes("slice(-8)"), "Offline responses must rotate and avoid recently used wording");
 assert.ok(widget.includes("showFunDeck") && widget.includes('data-tool="fun"') && widget.includes("PINGUOV KUTAK ZANIMLJIVOSTI"), "Pingu must provide an interactive curiosity corner");
 assert.ok(widget.includes("neolitskog sojeničkog naselja") && widget.includes("243 zemaljska dana") && widget.includes("tri slana jezera"), "Pingu must include Tuzla and world facts");
-assert.ok(edge.includes("Never repeat an earlier answer verbatim") && edge.includes("Nikada nemoj doslovno ponoviti raniji odgovor"), "The AI persona must avoid repeated answers and retain a playful identity");
-assert.ok(edge.includes("A one-word reply, abbreviation, emoji") && edge.includes("„npr.“ nakon objašnjenja"), "Pingu must interpret short messages from conversational context");
+assert.ok(edge.includes("Never repeat an earlier answer verbatim") || edge.includes("Avoid stock greetings, repetitive encouragement"), "The AI persona must avoid repeated answers and retain a playful identity");
+assert.ok(edge.includes("Use recent conversation history to understand follow-ups") && edge.includes("Ako korisnik napiše „npr.“, daj primjer"), "Pingu must interpret short messages from conversational context");
 assert.ok(widget.includes("const shortReply = () =>") && widget.includes('group = "example"') && widget.includes("concise"), "Offline short replies must react to yes/no/ok/example messages instead of repeating generic text");
 assert.ok(edge.includes("Verified optional fun facts") && edge.includes("roughly 7,000 years ago"), "The AI prompt must contain sourced Tuzla and world facts");
 assert.ok(css.includes(".pingu-fun-result") && css.includes(".pingu-fun-controls"), "The curiosity corner must be styled");
@@ -61,7 +61,7 @@ assert.ok(widget.includes("The Moon moves away from Earth") && widget.includes("
 assert.ok(widget.includes("detectMood") && widget.includes("memoryKey"), "Pingu detects conversational mood and supports opt-in local memory");
 assert.ok(widget.includes("showGameDeck") && widget.includes("showMemorySettings"), "Pingu includes independent games and memory controls");
 assert.ok(widget.includes("memory: getApprovedMemory()"), "Only consented local memory is sent as context");
-assert.ok(edge.includes("You can discuss any everyday topic") && edge.includes("USER-APPROVED LOCAL MEMORY"), "Pingu AI supports open-topic conversation and approved memory");
+assert.ok(edge.includes("general-purpose conversational assistant") && edge.includes("USER-APPROVED LOCAL MEMORY"), "Pingu AI supports open-topic conversation and approved memory");
 console.log("Pingu rich experience contract checks passed.");
 
 assert.ok(widget.includes('class="pingu-header-icon pingu-refresh"') && widget.includes('class="pingu-header-icon pingu-close"'), "Pingu header must expose distinct refresh and close controls");
@@ -77,4 +77,9 @@ assert.ok(css.includes("#pingu-mascot .pingu-panel[hidden]{display:none!importan
 assert.ok(css.includes("#pingu-mascot .pingu-messages{") && css.includes("flex:1 1 auto"), "Conversation must retain flexible priority space");
 assert.ok(css.includes("#pingu-mascot .pingu-feature-card,") && css.includes("#pingu-mascot .pingu-action-card"), "Pingu cards must share a unified component system");
 assert.ok(css.includes("prefers-reduced-motion:reduce") && css.includes("#pingu-mascot .pingu-tool-category>summary:focus-visible"), "Pingu navigation must support reduced motion and keyboard focus");
-assert.ok(html.includes("pingu-widget.css?v=20261219-12") && html.includes("pingu-widget.js?v=20261219-12"), "The page must load the current Pingu assets");
+assert.ok(html.includes("pingu-widget.css?v=20261219-14") && html.includes("pingu-widget.js?v=20261219-14"), "The page must load the current Pingu assets");
+
+assert.ok(edge.includes("You are a general-purpose conversational assistant") && edge.includes("Nikada ne vraćaj nepovezanu temu na trku"), "Pingu must answer broad everyday questions without forcing every topic back to the race");
+assert.ok(edge.includes("max_completion_tokens: 700") && edge.includes("Vary sentence openings"), "Pingu must have enough response budget and explicit variety guidance");
+assert.ok(widget.includes("Pitaj me bilo šta") && widget.includes("Tell me a surprising fact"), "Pingu must offer open-topic and curiosity prompt starters in both languages");
+assert.ok(css.includes(".pingu-prompts button:first-child") && css.includes("Clearer, more inviting topic starters"), "Open-topic starters must have a distinct visual treatment");

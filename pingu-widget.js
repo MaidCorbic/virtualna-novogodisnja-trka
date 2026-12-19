@@ -6,7 +6,7 @@ const words = {
     hello: "Zdravo! Ja sam Pingu, tvoj prijatelj na trci. Kako ti mogu uljepšati dan?",
     placeholder: "Napiši poruku Pinguu…",
     note: "AI razgovor koristi siguran serverski servis kada je aktivan; historija ostaje samo u ovoj sesiji.",
-    prompts: ["Izračunaj moj rok", "Plan za 4 km", "Kako poslati dokaz?", "Dnevni izazov", "Puls zajednice", "Gdje su rezultati?"],
+    prompts: ["Pitaj me bilo šta", "Objasni mi jednostavno", "Reci mi neobičnu činjenicu", "Pomozi mi da odlučim", "Daj mi mini-kviz", "Šta ima novo u trci?"],
     replies: [
       [/zdravo|ćao|cao|hej/i, ["Zdravo! Dobro došao/dobro došla u našu zimsku trkačku družinu. Šta te danas zanima?", "Hej! Pingu je tu. Možemo pričati o trci, planu ili samo razmijeniti koju lijepu riječ.", "Dobro došao/dobro došla! Snijeg je spreman, a ja sam spreman za tvoje pitanje."]],
       [/kako si/i, ["Odlično — danas mi je raspoloženje na nivou novogodišnjih lampica. A kako napreduju tvoji planovi?", "Dobro sam! Čuvam energiju za sve trkače. Jesi li danas više za šetnju ili trčanje?", "Baš dobro, hvala na pitanju. Ovdje je uvijek dovoljno mjesta za još jedan dobar razgovor."]],
@@ -27,7 +27,7 @@ const words = {
     hello: "Hi! I'm Pingu, your race friend. How can I make your day better?",
     placeholder: "Write a message to Pingu…",
     note: "AI chat uses a secure server service when enabled; conversation history stays in this page session.",
-    prompts: ["Calculate my deadline", "4 km plan", "How do I submit proof?", "Daily challenge", "Community pulse", "Where are the results?"],
+    prompts: ["Ask me anything", "Explain it simply", "Tell me a surprising fact", "Help me decide", "Give me a mini quiz", "What’s new in the race?"],
     replies: [
       [/hello|hi|hey/i, ["Hello! Welcome to our winter running crew. What would you like to explore today?", "Hey there — Pingu is ready. Ask me about the race, your plan, or anything on your mind.", "Good to see you! The snow is ready and so am I."]],
       [/how are you/i, ["I'm great — my mood is brighter than New Year's lights. How are your plans going?", "Doing well, thanks! Are you in the mood for a walk or a run today?", "All good here. There is always room for one more friendly chat."]],
