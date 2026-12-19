@@ -51,6 +51,7 @@
   <link rel="stylesheet" href="./participant-bib.css?v=20261210-05">
   <link rel="stylesheet" href="./participant-dashboard-login.css?v=20261216-25">
   <link rel="preload" as="style" href="./public-notice.css?v=20261204-16" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="stylesheet" href="./progress-notice-modal.css?v=20261219-01">
   <noscript><link rel="stylesheet" href="./public-notice.css?v=20261204-16"></noscript>
   <link rel="preload" as="style" href="./community-achievements.css?v=20261204-16" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./community-achievements.css?v=20261204-16"></noscript>
@@ -495,6 +496,7 @@ html body #poredak .leaderboard-table tbody tr.leaderboard-participant-finisher 
 
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <span class="ny-progress__fill" id="ny-progress-fill"></span>
+    <span class="ny-progress__label" id="ny-progress-label" aria-hidden="true">0%</span>
   </div>
   <div class="snow-layer" aria-hidden="true"></div>
   <div class="aurora-sky-layer" id="aurora-sky-layer" aria-hidden="true"><div class="aurora-ribbon aurora-ribbon-one"></div><div class="aurora-ribbon aurora-ribbon-two"></div><div class="aurora-ribbon aurora-ribbon-three"></div><div class="starfield-layer" id="starfield-layer"></div></div>
@@ -2237,7 +2239,7 @@ html body #poredak .leaderboard-table tbody tr.leaderboard-participant-finisher 
 
 
 
-  <aside class="baric-notice" id="baric-notice" role="dialog" aria-label="Obavijesti organizatora i memorijalna obavijest povodom tragedije u Bariču" aria-modal="false" hidden>
+  <aside class="baric-notice" id="baric-notice" role="dialog" aria-label="Obavijesti organizatora i memorijalna obavijest povodom tragedije u Bariču" aria-modal="true" hidden>
     <div class="baric-notice__topline">
       <span>POSEBNA OBAVIJEST · 12.12.2026.</span>
       <button type="button" class="baric-notice__close" id="baric-notice-close" aria-label="Zatvori obavijest">×</button>
