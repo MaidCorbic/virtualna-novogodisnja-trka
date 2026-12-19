@@ -303,6 +303,7 @@ function mount({ invoke, sessionToken }) {
   const voiceButton = el("button", "race-chat-dm-voice", "●");
   voiceButton.type = "button";
   voiceButton.setAttribute("aria-label", "Snimi glasovnu poruku");
+  voiceButton.setAttribute("aria-pressed", "false");
   const dmSend = el("button", "race-chat-dm-send", "➤");
   dmSend.type = "submit";
   dmSend.setAttribute("aria-label", "Pošalji privatnu poruku");
@@ -897,6 +898,7 @@ function mount({ invoke, sessionToken }) {
       voiceButton.textContent = "●";
       voiceButton.classList.remove("is-recording");
       voiceButton.setAttribute("aria-label", "Snimi glasovnu poruku");
+      voiceButton.setAttribute("aria-pressed", "false");
       return;
     }
     if (!currentConversation) {
@@ -928,6 +930,7 @@ function mount({ invoke, sessionToken }) {
         voiceButton.textContent = "●";
         voiceButton.classList.remove("is-recording");
         voiceButton.setAttribute("aria-label", "Snimi glasovnu poruku");
+        voiceButton.setAttribute("aria-pressed", "false");
         if (isAborted()) return;
         const blob = new Blob(audioChunks, { type: mediaRecorder?.mimeType || "audio/webm" });
         if (!blob.size || blob.size > 5 * 1024 * 1024) {
@@ -966,6 +969,7 @@ function mount({ invoke, sessionToken }) {
       voiceButton.textContent = "■";
       voiceButton.classList.add("is-recording");
       voiceButton.setAttribute("aria-label", "Zaustavi snimanje");
+      voiceButton.setAttribute("aria-pressed", "true");
       setStatus("Snimanje je aktivno. Pritisni dugme ponovo za slanje.");
     } catch (error) {
       recordingStream?.getTracks().forEach(track => track.stop());
