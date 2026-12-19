@@ -77,17 +77,29 @@ function mount({ invoke, sessionToken }) {
   if (!feed || !mainStatus || !groupCompose) return;
 
   const nav = el("nav", "race-chat-nav");
+  nav.setAttribute("role", "tablist");
   nav.setAttribute("aria-label", "Vrsta razgovora");
   const groupTab = el("button", "race-chat-tab is-active", "Zajednički chat");
   groupTab.type = "button";
-  groupTab.setAttribute("aria-pressed", "true");
+  groupTab.id = "race-chat-group-tab";
+  groupTab.setAttribute("role", "tab");
+  groupTab.setAttribute("aria-controls", "race-chat-group-panel");
+  groupTab.setAttribute("aria-selected", "true");
+  groupTab.tabIndex = 0;
   const dmTab = el("button", "race-chat-tab", "Privatne poruke");
   dmTab.type = "button";
-  dmTab.setAttribute("aria-pressed", "false");
+  dmTab.id = "race-chat-dm-tab";
+  dmTab.setAttribute("role", "tab");
+  dmTab.setAttribute("aria-controls", "race-chat-dm-panel");
+  dmTab.setAttribute("aria-selected", "false");
+  dmTab.tabIndex = -1;
   nav.append(groupTab, dmTab);
 
   const groupView = el("section", "race-chat-group-view");
-  groupView.setAttribute("aria-label", "Zajednički razgovor trkača");
+  groupView.id = "race-chat-group-panel";
+  groupView.setAttribute("role", "tabpanel");
+  groupView.setAttribute("aria-labelledby", groupTab.id);
+  groupView.tabIndex = 0;
   const groupToolbar = el("div", "race-chat-group-toolbar");
   const online = el("span", "race-chat-online", "Provjeravamo aktivnost…");
   online.setAttribute("role", "status");
@@ -199,6 +211,10 @@ function mount({ invoke, sessionToken }) {
 
   const dmPanel = el("section", "race-chat-dm-panel");
   dmPanel.hidden = true;
+  dmPanel.id = "race-chat-dm-panel";
+  dmPanel.setAttribute("role", "tabpanel");
+  dmPanel.setAttribute("aria-labelledby", dmTab.id);
+  dmPanel.tabIndex = 0;
   dmPanel.setAttribute("aria-label", "Privatni razgovori");
   const dmSidebar = el("aside", "race-chat-dm-sidebar");
   const dmSidebarHead = el("div", "race-chat-dm-sidebar-head");
@@ -330,8 +346,10 @@ function mount({ invoke, sessionToken }) {
     dmPanel.hidden = inGroup;
     groupTab.classList.toggle("is-active", inGroup);
     dmTab.classList.toggle("is-active", !inGroup);
-    groupTab.setAttribute("aria-pressed", String(inGroup));
-    dmTab.setAttribute("aria-pressed", String(!inGroup));
+    groupTab.setAttribute("aria-selected", String(inGroup));
+    dmTab.setAttribute("aria-selected", String(!inGroup));
+    groupTab.tabIndex = inGroup ? 0 : -1;
+    dmTab.tabIndex = inGroup ? -1 : 0;
     if (!inGroup) {
       loadConversations().catch(error => setStatus(error.message || "Razgovori nisu dostupni.", true));
       if (refreshCurrent && currentConversation) {
@@ -341,6 +359,20 @@ function mount({ invoke, sessionToken }) {
   };
   groupTab.addEventListener("click", () => updateTabs("group"));
   dmTab.addEventListener("click", () => updateTabs("direct"));
+  nav.addEventListener("keydown", event => {
+    const tabs = [groupTab, dmTab];
+    const currentIndex = tabs.indexOf(document.activeElement);
+    if (currentIndex < 0) return;
+    let nextIndex = currentIndex;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (currentIndex + 1) % tabs.length;
+    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+    else if (event.key === "Home") nextIndex = 0;
+    else if (event.key === "End") nextIndex = tabs.length - 1;
+    else return;
+    event.preventDefault();
+    tabs[nextIndex].focus();
+    tabs[nextIndex].click();
+  });
 
   let dmReturnFocus = null;
   const dmDraftKey = id => "race-chat-dm-draft:" + String(id || "");
