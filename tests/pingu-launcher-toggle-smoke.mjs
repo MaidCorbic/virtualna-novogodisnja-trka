@@ -14,6 +14,8 @@ try {
     const panel = page.locator("#pingu-chat-panel");
     await launcher.waitFor({ state: "visible", timeout: 10000 });
     assert.equal(await launcher.getAttribute("aria-controls"), "pingu-chat-panel");
+    assert.equal(await page.locator("#pingu-chat-panel .pingu-refresh svg").count(), 1, "refresh control uses a crisp vector icon");
+    assert.equal(await page.locator("#pingu-chat-panel .pingu-close svg").count(), 1, "close control uses a crisp vector icon");
     const box = await launcher.boundingBox();
     assert.ok(box, "round Pingu launcher has a visible hit target");
     assert.ok(Math.abs(viewport.width - (box.x + box.width) - (viewport.width < 500 ? 12 : 16)) <= 2, "launcher stays aligned to the right viewport edge");
