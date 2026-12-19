@@ -365,6 +365,31 @@ function createWidget(sceneFactory) {
         ["Zvuk se kroz vodu širi brže nego kroz zrak.","Izvor: NOAA","Sound travels faster through water than through air.","Source: NOAA"],
         ["Med se može veoma dugo očuvati ako je pravilno zatvoren i zaštićen od vlage.","Izvor: Smithsonian Magazine","Honey can remain preserved for a very long time when properly sealed and protected from moisture.","Source: Smithsonian Magazine"]
       ],
+      historija:[
+        ["Univerzitet u Oxfordu imao je nastavu još u 11. stoljeću, mnogo prije osnivanja Astečkog carstva u 15. stoljeću.","Izvor: University of Oxford; Encyclopaedia Britannica","Teaching at the University of Oxford dates to the 11th century, centuries before the Aztec Empire emerged.","Source: University of Oxford; Encyclopaedia Britannica"],
+        ["Veliki kineski zid nije jedna neprekinuta građevina iz jednog doba — sastoji se od mnogih dionica građenih i obnavljanih kroz različite dinastije.","Izvor: UNESCO","The Great Wall is not one single wall from one era; it is a network of sections built and rebuilt across dynasties.","Source: UNESCO"],
+        ["Papirni novac se u Kini koristio mnogo prije nego što je postao uobičajen u Evropi.","Izvor: Encyclopaedia Britannica","Paper money was used in China long before it became common in Europe.","Source: Encyclopaedia Britannica"]
+      ],
+      okean:[
+        ["Fitoplankton u okeanima proizvodi približno polovinu svjetske proizvodnje kisika — sićušni organizmi imaju ogroman uticaj.","Izvor: NOAA","Ocean phytoplankton produces roughly half of the world's oxygen production.","Source: NOAA"],
+        ["Najdublji dijelovi okeana imaju pritisak stotina puta veći od pritiska na površini.","Izvor: NOAA","The deepest ocean zones experience pressure hundreds of times greater than at the surface.","Source: NOAA"],
+        ["Plima i oseka nastaju prvenstveno zbog gravitacijskog djelovanja Mjeseca, uz doprinos Sunca.","Izvor: NOAA","Tides are driven mainly by the Moon's gravity, with the Sun also contributing.","Source: NOAA"]
+      ],
+      tijelo:[
+        ["Odraslo ljudsko tijelo obično ima 206 kostiju; bebe ih imaju više, jer se neke kosti tokom rasta spajaju.","Izvor: Cleveland Clinic","An adult human usually has 206 bones; babies have more because some bones fuse as they grow.","Source: Cleveland Clinic"],
+        ["Koža je najveći organ ljudskog tijela i pomaže u zaštiti, regulaciji temperature i osjetu dodira.","Izvor: Cleveland Clinic","The skin is the body's largest organ and helps protect us, regulate temperature and sense touch.","Source: Cleveland Clinic"],
+        ["Srce u mirovanju najčešće kuca desetine puta u minuti, ali se ritam mijenja s aktivnošću i emocijama.","Izvor: American Heart Association","A resting heart usually beats dozens of times per minute, with rate changing during activity and emotion.","Source: American Heart Association"]
+      ],
+      geografija:[
+        ["Antarktik je najveća pustinja na Zemlji — pustinja se određuje po maloj količini padavina, a ne po vrućini.","Izvor: National Geographic","Antarctica is Earth's largest desert: deserts are defined by low precipitation, not by heat.","Source: National Geographic"],
+        ["Rusija se prostire kroz 11 vremenskih zona, pa se lokalno vrijeme znatno razlikuje od zapada do istoka zemlje.","Izvor: Encyclopaedia Britannica","Russia spans 11 time zones, so local time varies widely from west to east.","Source: Encyclopaedia Britannica"],
+        ["Afrika je jedini kontinent koji se prostire na sve četiri hemisfere: sjevernu, južnu, istočnu i zapadnu.","Izvor: National Geographic","Africa is the only continent crossed by both the Equator and the Prime Meridian.","Source: National Geographic"]
+      ],
+      izumi:[
+        ["Mikrotalasna pećnica razvijena je nakon što je istraživač Percy Spencer primijetio da mu je rad s radarom otopio čokoladicu u džepu.","Izvor: Smithsonian","The microwave oven grew out of Percy Spencer's observation that radar equipment had melted a chocolate bar in his pocket.","Source: Smithsonian"],
+        ["Prvi javni web-sajt objavljen je 1991. godine, a World Wide Web je osmislio Tim Berners-Lee.","Izvor: CERN","The first public website went live in 1991; Tim Berners-Lee invented the World Wide Web.","Source: CERN"],
+        ["Ljepljiva traka Post-it nastala je spajanjem slabog ljepila i ideje za praktične pomične oznake.","Izvor: 3M","Post-it Notes emerged by pairing a low-tack adhesive with the idea of reusable, movable notes.","Source: 3M"]
+      ],
       zabava:[
         ["Zašto pingvin ne koristi lift? Draže mu je spuštanje nizbrdo — klizanje mu je u opisu posla!","Pinguov humor","Why don't penguins use elevators? They prefer sliding downhill!","Pingu's joke"],
         ["Pitao sam pahulju zna li gdje je ljeto. Kaže: „Ne znam, ja sam tek sletjela!“","Pinguov humor","I asked a snowflake where summer was. It said, “No idea, I just landed!”","Pingu's joke"],
@@ -374,7 +399,8 @@ function createWidget(sceneFactory) {
     };
     let last=Object.fromEntries(Object.keys(sets).map(k=>[k,-1]));
     const show=kind=>{const list=sets[kind],available=list.map((_,i)=>i).filter(i=>i!==last[kind]),index=available[Math.floor(Math.random()*available.length)];last[kind]=index;out.replaceChildren();const p=document.createElement("p"),source=document.createElement("small");p.textContent=list[index][en?2:0];source.textContent=list[index][en?3:1];out.append(p,source);scene?.mood(kind==="zabava"?"happy":"think");};
-    [["tuzla",en?"Tuzla":"Tuzla"],["svemir",en?"Space":"Svemir"],["priroda",en?"Nature":"Priroda"],["nauka",en?"Science":"Nauka"],["zabava",en?"Jokes & riddles":"Vicevi i zagonetke"]].forEach(([kind,label])=>{const button=document.createElement("button");button.type="button";button.textContent=label;button.addEventListener("click",()=>show(kind));controls.append(button);});
+    [["tuzla",en?"Tuzla":"Tuzla"],["svemir",en?"Space":"Svemir"],["priroda",en?"Nature":"Priroda"],["nauka",en?"Science":"Nauka"],["historija",en?"History":"Historija"],["okean",en?"Ocean":"Okean"],["tijelo",en?"Human body":"Ljudsko tijelo"],["geografija",en?"Geography":"Geografija"],["izumi",en?"Inventions":"Izumi"],["zabava",en?"Jokes & riddles":"Vicevi i zagonetke"]].forEach(([kind,label])=>{const button=document.createElement("button");button.type="button";button.textContent=label;button.addEventListener("click",()=>show(kind));controls.append(button);});
+    const surprise=document.createElement("button");surprise.type="button";surprise.className="pingu-fun-surprise";surprise.textContent=en?"Surprise me":"Iznenadi me";surprise.addEventListener("click",()=>{const kinds=Object.keys(sets),fresh=kinds.filter(kind=>kind!==last.surprise),pool=fresh.length?fresh:kinds,kind=pool[Math.floor(Math.random()*pool.length)];last.surprise=kind;show(kind);});controls.append(surprise);
     c.append(tag,title,copy,controls,out);show("tuzla");
   };
 
@@ -485,6 +511,8 @@ function createWidget(sceneFactory) {
   };
   const addNextStepCard = question => {
     const q=String(question||"").toLocaleLowerCase("bs-BA"),en=lang==="en";
+    const raceIntent=/virtualna novogodisnja trka|virtual new year race|trka|race|prijav|registr|kilometr|\bkm\b|aktivnost|activity|dokaz|proof|rok|deadline|medalj|diplom|rezultat|poredak|leaderboard|ucestnik|participant|klub|club|organizator|organiser|faq|pravila|rules/.test(q);
+    if(!raceIntent)return;
     let title=en?"Keep exploring the race":"Nastavi kroz trku",desc=en?"Choose a useful next step or open the official race information.":"Odaberi sljedeći korak ili otvori zvanične informacije o trci.",href="#pitanja",action=en?"Open FAQ":"Otvori FAQ",label=en?"YOUR NEXT STEP":"SLJEDEĆI KORAK";
     if(/prijav|registr|signup|sign up/.test(q)){title=en?"Ready to join?":"Spreman za prijavu?";desc=en?"Open the registration form and complete your entry.":"Otvori obrazac i završi prijavu na trku.";href="#prijava";action=en?"Register":"Prijavi se";}
     else if(/dokaz|proof|aktivnost|activity|dostav|submit/.test(q)){title=en?"Prepare your activity proof":"Pripremi dokaz aktivnosti";desc=en?"Check the requirements before submitting date and distance evidence.":"Provjeri šta dokaz treba sadržavati prije dostave.";href="#dostava-aktivnosti";action=en?"Submit activity":"Dostavi aktivnost";}
@@ -535,7 +563,7 @@ function createWidget(sceneFactory) {
     const routes=[
       [/prijav|registr|signup|sign up/, "POČNI OVDJE","Prijavi se na trku","Otvori obrazac za prijavu i osiguraj svoje mjesto.","#prijava","Otvori prijavu"],
       [/pravil|rules|activity|aktivnost|rok|deadline|dokaz|proof|dostav|submit|4 km/, "VODIČ KROZ TRKU","Pravila i dostava aktivnosti","Pogledaj priznate aktivnosti, potrebne dokaze i rokove.", "#pravila","Otvori vodič"],
-      [/rezultat|poredak|rang|koliko|kilometr|učesnik|ucesnik|participants|leaderboard|results|klub|club|cilj|goal/, "REZULTATI UŽIVO","Napredak trke","Pogledaj javni poredak i napredak zajednice.", "#rezultati","Pogledaj rezultate"],
+      [/rezultat|poredak|rang|kilometr|učesnik|ucesnik|participants|leaderboard|results|klub|club|cilj|goal/, "REZULTATI UŽIVO","Napredak trke","Pogledaj javni poredak i napredak zajednice.", "#rezultati","Pogledaj rezultate"],
       [/pitanj|faq|help|pomoć|pomoc/, "FAQ","Česta pitanja","Pronađi odgovore na najčešća pitanja.", "#pitanja","Otvori pitanja"],
       [/kontakt|contact|organizator|organiser/, "KONTAKT","Kontaktiraj organizatore","Pošalji poruku putem zvanične kontakt sekcije.", "#kontakt","Kontaktiraj tim"]
     ];
@@ -548,7 +576,7 @@ function createWidget(sceneFactory) {
     if(/4\s?km|kako da skupim|plan.*kilometr|distance plan|training plan/.test(q)) addFourKmPlanner();
     if(/dokaz|proof|dostav|submit.*activ|aktivnost.*poslati/.test(q)) addEvidenceChecklist();
     addNextStepCard(question);
-    if(/rezultat|poredak|rang|koliko|kilometr|učesnik|ucesnik|participants|leaderboard|results|klub|club|cilj|goal/.test(q)){
+    if(/rezultat|poredak|rang|kilometr|učesnik|ucesnik|participants|leaderboard|results|klub|club|cilj|goal/.test(q)){
       try {
         const headers={"apikey":SUPABASE_PUBLISHABLE_KEY,"Content-Type":"application/json"};
         const [sr,gr]=await Promise.all([fetch(SUPABASE_URL+"/rest/v1/rpc/get_public_event_stats",{method:"POST",headers,body:"{}"}),fetch(SUPABASE_URL+"/rest/v1/rpc/get_public_community_goal",{method:"POST",headers,body:"{}"})]);
