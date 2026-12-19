@@ -367,6 +367,8 @@ function mount({ invoke, sessionToken }) {
   }
 
   function renderConversationList() {
+    const directUnreadCount = conversations.reduce((total, item) => total + Math.max(0, Number(item.unread_count) || 0), 0);
+    window.dispatchEvent(new CustomEvent("race-chat-direct-unread", { detail: { count: directUnreadCount } }));
     const visibleConversations = conversations.filter(item => {
       if (currentDmFilter === "favorites") return item.is_favorite === true;
       if (currentDmFilter === "archived") return item.is_archived === true;
