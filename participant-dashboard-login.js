@@ -50,6 +50,7 @@ if (form && legacyForm) {
     verifyButton.disabled = true;
   };
   const say = (value, error = false) => {
+    if (!message) return;
     message.textContent = t(value);
     message.dataset.state = error ? "error" : "info";
   };
@@ -806,7 +807,7 @@ if (form && legacyForm) {
       card.dataset.state = "error";
       const message = document.createElement("p");
       message.className = "public-progress-card__error";
-      message.textContent = error?.message || "Trenutno nije moguće učitati trkački napredak.";
+      if (message) message.textContent = error?.message || "Trenutno nije moguće učitati trkački napredak.";
       card.replaceChildren(message);
     }
   };

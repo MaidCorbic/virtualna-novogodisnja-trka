@@ -31,7 +31,7 @@ try {
     const page = await browser.newPage({ viewport });
     const errors = [];
     const networkEvents = [];
-    page.on("pageerror", error => errors.push(error.message));
+    page.on("pageerror", error => errors.push(error.stack || error.message));
     page.on("request", request => {
       if (/activity-email-auth|rpc\/get_public_participant_activity_card/.test(request.url())) {
         networkEvents.push({ type: "request", method: request.method(), url: request.url() });
