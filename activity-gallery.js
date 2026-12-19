@@ -15,10 +15,6 @@ if (root) {
   let paused = false;
   let items = [];
 
-  const labelFor = (type) => ({
-    running: "Trčanje", walking: "Hodanje", hiking: "Planinarenje",
-    cycling: "Biciklizam", swimming: "Plivanje", ferata: "Ferata", other: "Aktivnost"
-  })[type] || "Aktivnost";
 
   function updateCounter() {
     if (counter) counter.textContent = items.length ? (activeIndex + 1) + " / " + items.length : "0 / 0";
@@ -78,7 +74,7 @@ if (root) {
   }
 
   function render(nextItems) {
-    items = nextItems.filter(item => item?.signed_url);
+    items = nextItems.filter(item => item?.signed_url && String(item.display_name || "").trim().toLocaleLowerCase("bs") !== "maid corbic");
     grid.replaceChildren();
     activeIndex = 0;
     if (!items.length) {
@@ -133,8 +129,8 @@ if (root) {
       if (!response.ok) throw new Error("Gallery request failed");
       const payload = await response.json();
       render(Array.isArray(payload.items) ? payload.items : []);
-      status.textContent = payload.items?.length
-        ? "Fotografije učesnika · " + payload.items.length + (payload.items.length === 1 ? " uspomena" : " uspomena")
+      status.textContent = items.length
+        ? "Fotografije učesnika · " + items.length + " uspomena"
         : "Galerija se puni novim fotografijama.";
       root.dataset.state = "ready";
       window.clearTimeout(refreshTimer);

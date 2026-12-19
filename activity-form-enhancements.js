@@ -21,10 +21,10 @@
   if (host.querySelector(".activity-scroll-progress")) return;
 
   const steps = [
-    { id: "identity", title: "Učesnik", detail: "Izbor učesnika" },
-    { id: "activity", title: "Aktivnost", detail: "Vrsta, udaljenost i datum" },
-    { id: "proof", title: "Dokaz", detail: "Fotografija ili dokument" },
-    { id: "confirm", title: "Potvrda", detail: "Pregled i slanje" }
+    { title: "Učesnik", detail: "Izbor učesnika" },
+    { title: "Aktivnost", detail: "Vrsta, udaljenost i datum" },
+    { title: "Dokaz", detail: "Fotografija ili dokument" },
+    { title: "Potvrda", detail: "Pregled i slanje" }
   ];
   const nav = document.createElement("section");
   nav.className = "activity-scroll-progress";
@@ -46,7 +46,6 @@
   const nameNode = nav.querySelector("[data-step-name]");
   const detailNode = nav.querySelector("[data-step-detail]");
   const indexNode = nav.querySelector("[data-step-index]");
-  let activeIndex = 0;
   let frame = 0;
 
   const update = () => {
@@ -58,17 +57,16 @@
       if (rect.top <= viewportLine) nextIndex = index;
     });
     const formStart = form.getBoundingClientRect().top + window.scrollY;
-    const formEnd = formStart + Math.max(form.offsetHeight - window.innerHeight * 0.7, 1);
-    const formProgress = Math.min(100, Math.max(0, Math.round((window.scrollY + viewportLine - formStart) / (formEnd - formStart) * 100)));
-    const sectionProgress = activeSections.length <= 1 ? 100 : Math.round(nextIndex / activeSections.length * 100);
-    const percent = Math.max(sectionProgress, formProgress);
-    activeIndex = nextIndex;
+    const formEnd = formStart + Math.max(form.offsetHeight - window.innerHeight * 0.72, 1);
+    const formProgress = Math.round(Math.min(1, Math.max(0, (window.scrollY + viewportLine - formStart) / (formEnd - formStart))) * 100);
+    const percent = Math.min(100, Math.max(0, formProgress));
+    const stepIndex = Math.min(steps.length - 1, Math.round(nextIndex / Math.max(activeSections.length - 1, 1) * (steps.length - 1)));
     percentNode.textContent = percent + "%";
     fill.style.width = percent + "%";
     track.setAttribute("aria-valuenow", String(percent));
-    nameNode.textContent = steps[Math.min(nextIndex, steps.length - 1)].title;
-    detailNode.textContent = steps[Math.min(nextIndex, steps.length - 1)].detail;
-    indexNode.textContent = "Segment " + (nextIndex + 1) + " od " + activeSections.length;
+    nameNode.textContent = steps[stepIndex].title;
+    detailNode.textContent = steps[stepIndex].detail;
+    indexNode.textContent = "Korak " + (stepIndex + 1) + " / " + steps.length;
     activeSections.forEach((section, index) => {
       section.dataset.scrollProgressState = index < nextIndex ? "complete" : index === nextIndex ? "current" : "upcoming";
     });

@@ -133,3 +133,9 @@ html[data-theme="dark"] #activity-gallery .activity-gallery-caption,html[data-pa
   #activity-gallery .activity-gallery-card,#activity-gallery .activity-gallery-card img,#activity-gallery .activity-gallery-controls button{transition:none}
   #activity-gallery .activity-gallery-card:hover{transform:none}
 }
+
+/* Screenshot and photo cards: preserve full proof screenshots on narrow devices. */
+#activity-gallery .activity-gallery-card img{object-fit:contain!important;background:#102b3c!important;aspect-ratio:4/4.65!important}
+#activity-gallery .activity-gallery-card button{min-height:160px!important;background:#102b3c!important}
+#activity-gallery .activity-gallery-caption{min-height:44px!important}
+@media(max-width:760px){#activity-gallery .activity-gallery-card button{min-height:190px!important}#activity-gallery .activity-gallery-card img{aspect-ratio:4/4.7!important}}

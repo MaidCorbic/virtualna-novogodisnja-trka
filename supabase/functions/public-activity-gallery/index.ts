@@ -33,9 +33,10 @@ Deno.serve(async (req: Request) => {
       .eq("participants.registration_status", "approved")
       .eq("participants.privacy_consent", true)
       .eq("participants.is_minor", false)
+      .neq("participants.full_name", "Maid Corbic")
       .not("photo_object_path", "is", null)
       .order("reviewed_at", { ascending: false, nullsFirst: false })
-      .limit(24);
+      .limit(48);
     if (error) {
       console.error("Public gallery query failed:", error.message);
       return json(500, { error: "Gallery unavailable" });
