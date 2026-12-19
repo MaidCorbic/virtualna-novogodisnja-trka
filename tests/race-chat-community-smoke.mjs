@@ -85,6 +85,10 @@ assert.ok(html.includes("race-chat-community.js"), "Community module must load o
 assert.ok(html.includes("race-chat-messenger.css"), "Messenger workspace CSS must be linked");
 assert.ok(community.includes("race-chat-dm-layout"), "Private chat must use the Messenger conversation workspace");
 assert.ok(community.includes("race-chat-tab"), "Shared chat and private messages must be separated into tabs");
+assert.ok(community.includes('nav.setAttribute("role", "tablist")') && community.includes('groupTab.setAttribute("role", "tab")') && community.includes('dmTab.setAttribute("role", "tab")'), "Chat navigation must expose accessible tab semantics");
+assert.ok(community.includes('groupTab.setAttribute("aria-controls", "race-chat-group-panel")') && community.includes('dmPanel.setAttribute("aria-labelledby", dmTab.id)'), "Chat tabs and panels must be programmatically associated");
+assert.ok(community.includes('event.key === "ArrowRight"') && community.includes('event.key === "Home"') && community.includes('event.key === "End"'), "Chat tabs must support arrow and Home/End keyboard navigation");
+assert.ok(community.includes('groupTab.tabIndex = inGroup ? 0 : -1') && community.includes('dmTab.tabIndex = inGroup ? -1 : 0'), "Only the selected chat tab must be in the tab sequence");
 assert.ok(community.includes("setInterval(refreshPrivate, 8000)"), "Active private conversations must refresh automatically");
 assert.ok(messengerCss.includes("@media(max-width:640px)"), "Messenger mobile layout must be present");
 assert.ok(messengerCss.includes(".race-chat-dm-panel.has-open-conversation"), "Mobile private threads must switch between list and thread");
