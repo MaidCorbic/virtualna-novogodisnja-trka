@@ -51,4 +51,9 @@ assert.ok(edge.includes("Never repeat an earlier answer verbatim") && edge.inclu
 assert.ok(edge.includes("Verified optional fun facts") && edge.includes("roughly 7,000 years ago"), "The AI prompt must contain sourced Tuzla and world facts");
 assert.ok(css.includes(".pingu-fun-result") && css.includes(".pingu-fun-controls"), "The curiosity corner must be styled");
 
+assert.ok(widget.includes("classifyLanguage") && widget.includes("moderationWarnings"), "Pingu detects profanity and responds with graduated reminders");
+assert.ok(widget.includes("detectMood") && widget.includes("memoryKey"), "Pingu detects conversational mood and supports opt-in local memory");
+assert.ok(widget.includes("showGameDeck") && widget.includes("showMemorySettings"), "Pingu includes independent games and memory controls");
+assert.ok(widget.includes("memory: getApprovedMemory()"), "Only consented local memory is sent as context");
+assert.ok(edge.includes("You can discuss any everyday topic") && edge.includes("USER-APPROVED LOCAL MEMORY"), "Pingu AI supports open-topic conversation and approved memory");
 console.log("Pingu rich experience contract checks passed.");

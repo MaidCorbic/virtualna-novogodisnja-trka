@@ -537,3 +537,11 @@ html[data-theme="dark"] .pingu-static-copy span,html[data-palette="dark"] .pingu
 .pingu-fun-result p{margin:0;font-size:13px}
 .pingu-fun-result small{color:var(--pingu-glass-muted,#45677a);font-size:10px;font-weight:700}
 #pingu-mascot .pingu-fun-controls button{background:rgba(255,255,255,.58);color:var(--pingu-glass-accent)!important}
+
+/* Pingu 7.0 companion controls */
+.pingu-game-options{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pingu-game-options button,.pingu-memory-card button{min-height:38px;padding:8px 13px;border:1px solid rgba(45,105,132,.25);border-radius:12px;background:rgba(255,255,255,.76);color:#17445c;font:700 12px/1.3 Inter,system-ui,sans-serif;cursor:pointer}
+.pingu-game-options button:disabled{opacity:.6;cursor:default}
+.pingu-memory-card label{display:flex;align-items:center;gap:8px;margin:12px 0;font-weight:700}
+.pingu-memory-card input[type=checkbox]{width:19px;height:19px;accent-color:#147b91}
+.pingu-memory-card p{overflow-wrap:anywhere}
