@@ -632,6 +632,44 @@ function createWidget(sceneFactory) {
       const pool = fresh.length ? fresh : variants;
       return pool[Math.floor(Math.random() * pool.length)];
     };
+    const shortReply = () => {
+      const key = normalizeAnswer(text);
+      const recent = conversation.filter(item => item.role === "assistant").slice(-8).map(item => normalizeAnswer(item.content));
+      const choices = lang === "en" ? {
+        yes: ["Absolutely. What part should we tackle first?", "Great — tell me one detail and I’ll take it from there.", "Got it. I’ll build on that; what would you like next?"],
+        no: ["No problem. We can take another direction.", "All right — what would work better for you?", "That’s fine. Want me to explain it differently?"],
+        thanks: ["You’re welcome! What else can I help with?", "Anytime. Glad that helped.", "Happy to help — send the next question whenever you’re ready."],
+        ok: ["Sounds good. What shall we look at next?", "All right — I’m following. Go on.", "Got it. Is there a detail you want me to expand?"],
+        example: ["Of course — an example of which part?", "Sure. Tell me the topic and I’ll make it concrete.", "Happy to. What would you like an example of?"],
+        unsure: ["No rush. Tell me what feels unclear and we’ll unpack it.", "That’s okay. We can work it out one small step at a time.", "Which part is giving you the most trouble?"]
+      } : {
+        yes: ["Može! Koji dio da prvo riješimo?", "Odlično — reci mi još jednu pojedinost pa nastavljamo.", "Važi. Nadovezat ću se na to; šta želiš dalje?"],
+        no: ["Nema problema. Možemo drugim putem.", "U redu — šta bi ti više odgovaralo?", "Važi. Želiš li da objasnim na drugačiji način?"],
+        thanks: ["Nema na čemu! Ima li još nešto da razjasnimo?", "Uvijek rado. Drago mi je ako je pomoglo.", "Tu sam — samo pošalji sljedeće pitanje."],
+        ok: ["Dogovoreno. Šta ćemo sljedeće pogledati?", "Važi, pratim te. Slobodno nastavi.", "Razumijem. Želiš li da nešto dodatno pojasnim?"],
+        example: ["Naravno — za koji dio želiš primjer?", "Može. Reci mi temu i dat ću ti konkretan primjer.", "Rado! Šta tačno želiš da prikažem na primjeru?"],
+        unsure: ["Nema žurbe. Reci šta ti nije jasno pa ćemo razložiti.", "U redu je. Možemo polako, korak po korak.", "Koji dio ti je trenutno najnejasniji?"]
+      };
+      let group = "";
+      if (/^(da|jes|jeste|moze|vazi|slazem se|yes|yep|yeah)$/.test(key)) group = "yes";
+      else if (/^(ne|nije|no|nope|nah)$/.test(key)) group = "no";
+      else if (/^(hvala|fala|tnx|thanks|thank you)$/.test(key)) group = "thanks";
+      else if (/^(ok|okej|okay|aha|aha jasno|jasno|dobro)$/.test(key)) group = "ok";
+      else if (/^(npr|naprimjer|primjer|example|for example)$/.test(key)) group = "example";
+      else if (/^(ne znam|nemam pojma|not sure|i dont know)$/.test(key)) group = "unsure";
+      if (!group && key.split(" ").filter(Boolean).length <= 3) {
+        return (lang === "en" ? "I caught “" : "Uhvatila sam „") + text.slice(0, 60) + (lang === "en" ? "”. Can you add one detail so I respond to exactly what you mean?" : "“. Dodaj još jednu pojedinost da odgovorim baš na ono što misliš?");
+      }
+      if (!group) return "";
+      const fresh = choices[group].filter(item => !recent.includes(normalizeAnswer(item)));
+      const pool = fresh.length ? fresh : choices[group];
+      return pool[Math.floor(Math.random() * pool.length)];
+    };
+    const concise = text.trim().split(/\\s+/).length <= 4;
+    if (concise) {
+      const contextual = shortReply();
+      if (contextual) return contextual;
+    }
     const funMatch = pinguFunReplies[lang].find(([re]) => re.test(original) || re.test(normalized));
     if (funMatch) return chooseFresh(funMatch[1]);
     const found = words[lang].replies.find(([re]) => re.test(original) || re.test(normalized));
