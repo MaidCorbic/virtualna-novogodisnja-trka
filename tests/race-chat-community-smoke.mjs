@@ -257,3 +257,10 @@ assert.ok(community.includes('event.key !== "Escape"') && community.includes("sh
 assert.ok(community.includes("let dmReturnFocus = null") && community.includes("dmReturnFocus = button") && community.includes("returnTarget.focus({ preventScroll: true })"), "Returning from a private conversation must restore focus to the conversation that opened it, with a safe fallback");
 
 assert.ok(community.includes("gallery.querySelectorAll(\"button:not(:disabled):not([hidden])\")") && community.includes("event.shiftKey") && community.includes("last.focus()"), "The photo gallery must trap keyboard focus while its modal is open");
+
+
+// Reliability and accessibility safeguards added in the premium chat pass.
+assert.ok(community.includes('searchResults.setAttribute("aria-live", "polite")') && community.includes('searchResults.setAttribute("role", "region")'), "Message search results must be announced accessibly");
+assert.ok(community.includes("if (from > to)") && community.includes("Datum početka mora biti prije datuma završetka."), "Message search must reject an inverted date range with a clear message");
+assert.ok(community.includes("if (isAborted() || document.hidden || panel.hidden) return;") && community.includes("if (isAborted() || currentTab !== \"direct\" || document.hidden || privateBusy) return;"), "Presence and private polling must pause while the page or chat is hidden");
+assert.ok(community.includes("if (isAborted() || !currentConversation)") && community.includes("recordingStream.getTracks().forEach(track => track.stop())"), "A microphone permission granted after chat teardown must release its media tracks safely");
