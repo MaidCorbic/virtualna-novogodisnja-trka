@@ -390,3 +390,38 @@ html[data-theme="dark"] .pingu-bubble.pingu,html[data-palette="dark"] .pingu-bub
 html[data-theme="dark"] .pingu-answer-heading,html[data-palette="dark"] .pingu-answer-heading{
   color:#8bd8d5
 }
+
+
+/* Pingu chat: static mascot and motion-free interface. */
+.pingu-stage,
+.pingu-stage:before,
+.pingu-stage:after,
+.pingu-stage *,
+.pingu-panel,
+.pingu-panel *,
+.pingu-launcher,
+.pingu-launcher *,
+.pingu-toolbar button,
+.pingu-tool-card button {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+.pingu-stage { display:flex; align-items:center; justify-content:center; gap:18px; min-height:154px; flex-basis:154px; padding:18px 20px; background:linear-gradient(135deg,#eaf7fc 0%,#d8edf5 55%,#f6fbfd 100%); }
+.pingu-stage:before,.pingu-stage:after { content:none !important; display:none !important; }
+.pingu-stage-2d,.pingu-stage-static { cursor:default; }
+.pingu-static-avatar { display:grid; place-items:center; width:104px; height:104px; flex:0 0 104px; border:1px solid rgba(255,255,255,.9); border-radius:28px; background:linear-gradient(145deg,#fff,#e8f5fa); box-shadow:0 12px 28px rgba(24,70,91,.12); font-size:68px; line-height:1; }
+.pingu-static-copy { display:grid; gap:5px; color:#24475b; }
+.pingu-static-copy strong { font-size:16px; font-weight:850; }
+.pingu-static-copy span { max-width:150px; color:#587587; font-size:11px; line-height:1.45; }
+.pingu-stage[data-costume="winter"] .pingu-static-avatar { background:linear-gradient(145deg,#f4fcff,#d8f1fb); }
+.pingu-stage[data-costume="holiday"] .pingu-static-avatar { background:linear-gradient(145deg,#f3fff8,#d8f0e2); }
+.pingu-stage[data-costume="night"] .pingu-static-avatar { background:linear-gradient(145deg,#f2f1ff,#deddf5); }
+.pingu-typing i { animation:none !important; opacity:.65; transform:none !important; }
+.pingu-launcher:hover,.pingu-panel button:hover { transform:none !important; }
+@media(max-width:480px) {
+ .pingu-stage { min-height:128px; flex-basis:128px; padding:12px; gap:12px; }
+ .pingu-static-avatar { width:82px; height:82px; flex-basis:82px; border-radius:22px; font-size:54px; }
+}
+html[data-theme="dark"] .pingu-static-copy,html[data-palette="dark"] .pingu-static-copy { color:#edf7fb; }
+html[data-theme="dark"] .pingu-static-copy span,html[data-palette="dark"] .pingu-static-copy span { color:#b9cfda; }
