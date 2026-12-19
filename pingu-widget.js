@@ -34,7 +34,7 @@ const words = {
       [/who are you/i, ["I'm Pingu, the digital penguin mascot of the 2026/2027 Virtual New Year Race Tuzla. I can guide you through the event and cheer you on.", "Your little race guide! I can help with rules, deadlines, activities and proof.", "I'm the race mascot: part guide, part coach, and a full-time supporter."]],
       [/register|registration|sign up|join/i, ["Registration is online and free. Open the Registration section on the event website and complete the form."]],
       [/deadline|due date|when.*finish/i, ["Your deadline depends on registration date: registrations through 3 January 2027 have a 3 January deadline; registrations from 4–15 January have a 15 January deadline."]],
-      [/4\\s?km|four kilomet|distance/i, ["The target is at least 4 km in total. You can accumulate the distance across one or more eligible activities."]],
+      [/4\s?km|four kilomet|distance/i, ["The target is at least 4 km in total. You can accumulate the distance across one or more eligible activities."]],
       [/proof|evidence|submit|upload|strava|gps/i, ["Submit evidence showing both the activity date and distance through the Activity Submission section of the website."]],
       [/medal|diploma|certificate/i, ["After evidence review, participants with at least 4 approved kilometres receive a digital medal and diploma."]],
       [/free|cost|price|pay|fee/i, ["Participation is completely free; there is no entry fee."]],
