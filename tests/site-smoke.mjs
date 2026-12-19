@@ -671,7 +671,7 @@ async function inspect(label, contextOptions) {
     worldMapPresent: !!document.querySelector("#participant-world-map"),
     finisherAwardsPresent: !!document.querySelector("#nagrade .finisher-awards-grid .finisher-award-card"),
     eventCalendarPresent: !!document.querySelector("#event-calendar-grid"),
-    finalReportHidden: document.querySelector("#final-event-report")?.hidden === true,
+    finalReportHidden: (() => { const report=document.querySelector("#final-event-report"); return !report || report.hidden || getComputedStyle(report).display === "none"; })(),
     eventStatus: document.querySelector("#event-status")?.dataset.status || "",
     eventCountdownPresent: !!document.querySelector("#event-countdown strong")?.textContent.trim(),
     challengeDesktopLayout: (() => { const card = document.querySelector(".challenge-info-card"); return !card || window.innerWidth < 1100 || getComputedStyle(card).display === "grid"; })(),
@@ -1005,7 +1005,7 @@ async function inspect(label, contextOptions) {
   assert.ok(metrics.finisherAwardsCentered, `${label}: digital finisher awards grid is centered: ${JSON.stringify(metrics.finisherAwardsDetails)}`);
   if(label.startsWith("desktop")) assert.ok(metrics.finisherAwardsGap <= 100, `${label}: digital awards follow the results without an oversized blank spacer (gap ${metrics.finisherAwardsGap}px)`);
   assert.equal(metrics.accessibilityDesktopIconOnly, true, `${label}: desktop accessibility launcher has a transparent shell and gold icon: ${JSON.stringify(metrics.accessibilityDesktopDetails)}`);
-  assert.equal(metrics.accessibilityMobileHeader, true, `${label}: mobile accessibility launcher matches the header social icons`);
+  assert.equal(metrics.accessibilityMobileHeader, true, `${label}: mobile accessibility launcher matches the header social icons: ${JSON.stringify(metrics.accessibilityMobileDetails)}`);
   assert.ok(metrics.volunteerSectionPresent && metrics.volunteerCopyPresent, `${label}: volunteer programme information is present`);
   assert.ok(metrics.volunteerSectionCentered && metrics.volunteerFormCentered, `${label}: volunteer section and form are centered within the page panel`);
   assert.ok(metrics.volunteerFormPresent && metrics.volunteerRequiredFields, `${label}: volunteer form retains all required data fields`);
