@@ -28,12 +28,16 @@ assert.ok(!widget.includes("requestAnimationFrame") && !widget.includes("startAm
 assert.ok(widget.includes('data-hint') && widget.includes('data-lang'), "Mascot copy and language switching hooks must remain available");
 
 assert.ok(css.includes(".pingu-static-orbit") && css.includes("@keyframes pingu-idle-bob"), "Pingu must have a circular, subtle idle animation");
+assert.ok(widget.includes("5 * 60 * 1000") && widget.includes("chatPalettes"), "Chat palette must rotate every five minutes");
+assert.ok(css.includes("data-chat-palette=\\"aurora\\"") && css.includes("backdrop-filter:blur(22px)"), "Chat must cycle through glass palettes");
+assert.ok(css.includes("--pingu-glass-text") && css.includes("var(--pingu-glass-text)"), "Chat foreground colors must adapt to each palette");
+assert.ok(widget.includes("data-unread") && widget.includes("updateUnread(unreadCount+1)") && widget.includes("updateUnread(0)"), "Closed chat must show and clear unread reply notifications");
 assert.ok(css.includes(".pingu-launcher-penguin") && css.includes("@keyframes pingu-launcher-idle"), "The launcher mascot must have a subtle idle animation");
 assert.ok(css.includes("@media(prefers-reduced-motion:reduce)") && css.includes("animation:none !important"), "Reduced-motion preferences must disable mascot motion");
 assert.ok(css.includes(".pingu-bubble.pingu>p") && css.includes("@media(max-width:480px)") && css.includes('html[data-theme="dark"] .pingu-bubble.pingu'), "Chat styles must remain responsive and support dark mode");
 assert.ok(css.includes(".pingu-diary-log") && css.includes(".pingu-reminder-list") && css.includes(".pingu-calendar-grid"), "Feature styles must remain present");
 
 assert.ok(edge.includes("max_completion_tokens: 360") && edge.includes("3-6 short lines"), "AI responses must remain structured and readable");
-assert.ok(html.includes("pingu-widget.css?v=20261219-02") && html.includes("pingu-widget.js?v=20261219-02"), "The page must load the current Pingu assets");
+assert.ok(html.includes("pingu-widget.css?v=20261219-03") && html.includes("pingu-widget.js?v=20261219-03"), "The page must load the current Pingu assets");
 
 console.log("Pingu rich experience contract checks passed.");
