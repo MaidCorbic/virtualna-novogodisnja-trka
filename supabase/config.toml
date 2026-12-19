@@ -22,3 +22,6 @@ verify_jwt = false
 
 [functions.pingu-chat]
 verify_jwt = false
+
+[functions.public-activity-gallery]
+verify_jwt = false
