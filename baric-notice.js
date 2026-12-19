@@ -9,29 +9,6 @@
   const topline = panel.querySelector(".baric-notice__topline > span");
   const pages = [...panel.querySelectorAll("[data-baric-page]")];
   let current = 0;
-  let previousScrollY = 0;
-  let previousBodyPosition = "";
-  let previousBodyTop = "";
-  let previousBodyWidth = "";
-
-  const lockPageScroll = () => {
-    previousScrollY = window.scrollY || window.pageYOffset || 0;
-    previousBodyPosition = document.body.style.position;
-    previousBodyTop = document.body.style.top;
-    previousBodyWidth = document.body.style.width;
-    document.body.style.position = "fixed";
-    document.body.style.top = "-" + previousScrollY + "px";
-    document.body.style.width = "100%";
-    document.documentElement.classList.add("baric-notice-open");
-  };
-  const unlockPageScroll = () => {
-    document.body.style.position = previousBodyPosition;
-    document.body.style.top = previousBodyTop;
-    document.body.style.width = previousBodyWidth;
-    document.documentElement.classList.remove("baric-notice-open");
-    window.scrollTo(0, previousScrollY);
-  };
-
   const render = () => {
     pages.forEach((page, index) => {
       const active = index === current;
@@ -47,7 +24,6 @@
     // Close only for the current page view. A reload starts a fresh view
     // and displays the notice again on desktop and mobile.
     panel.hidden = true;
-    unlockPageScroll();
   };
   close.addEventListener("click", dismiss);
   prev.addEventListener("click", () => { current = Math.max(0, current - 1); render(); });
@@ -63,7 +39,5 @@
   render();
   window.setTimeout(() => {
     panel.hidden = false;
-    lockPageScroll();
-    close?.focus({ preventScroll: true });
   }, 500);
 })();
