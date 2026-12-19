@@ -176,3 +176,9 @@
   #admin-activities .activity-filter-search { grid-column:1; }
   #admin-activities > .table-wrap tbody td { grid-template-columns:minmax(78px,.3fr) minmax(0,1fr); gap:7px; }
 }
+
+
+/* Keep the login introduction readable: the login surface remains light in both themes. */
+html body #login-panel .login-form-heading .intro {
+  color: #475569 !important;
+}
