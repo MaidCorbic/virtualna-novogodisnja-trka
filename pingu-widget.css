@@ -545,3 +545,36 @@ html[data-theme="dark"] .pingu-static-copy span,html[data-palette="dark"] .pingu
 .pingu-memory-card label{display:flex;align-items:center;gap:8px;margin:12px 0;font-weight:700}
 .pingu-memory-card input[type=checkbox]{width:19px;height:19px;accent-color:#147b91}
 .pingu-memory-card p{overflow-wrap:anywhere}
+
+
+/* Pingu 8.0 — refined header controls and compact, touch-friendly tool navigation */
+.pingu-panel>header{gap:12px;padding-inline:16px}
+.pingu-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.pingu-brand-copy{min-width:0}
+.pingu-brand-copy b{font-size:15px;letter-spacing:.01em}
+.pingu-brand-copy small{font-size:10px;opacity:.9}
+.pingu-header-actions{display:flex;align-items:center;gap:7px;margin-left:auto}
+.pingu-panel>header select{margin-left:0;min-width:54px;padding:0 7px;cursor:pointer}
+.pingu-panel>header button.pingu-header-icon{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;padding:0;border:1px solid rgba(255,255,255,.28);border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font:600 22px/1 Inter,system-ui,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.16);transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.pingu-panel>header button.pingu-header-icon span{display:block;line-height:1}
+.pingu-panel>header button.pingu-refresh{font-size:25px}
+.pingu-panel>header button.pingu-close{font-size:23px}
+.pingu-panel>header button.pingu-header-icon:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.62);background:rgba(255,255,255,.24);box-shadow:0 5px 14px rgba(0,20,40,.18)}
+.pingu-panel>header button.pingu-header-icon:active{transform:scale(.94)}
+.pingu-panel>header button.pingu-header-icon:focus-visible{outline:3px solid #ffe09a;outline-offset:3px}
+.pingu-toolbar{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#8dbdce transparent;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.pingu-toolbar button{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}
+.pingu-toolbar{scroll-snap-type:x proximity}
+.pingu-toolbar button:first-child{margin-left:1px}
+.pingu-toolbar button:last-child{margin-right:2px}
+@media(max-width:480px){
+  .pingu-panel>header{gap:8px;padding-inline:11px}
+  .pingu-brand{gap:8px}
+  .pingu-avatar{width:38px;height:38px;font-size:23px}
+  .pingu-header-actions{gap:5px}
+  .pingu-panel>header button.pingu-header-icon{flex-basis:34px;width:34px;height:34px;border-radius:11px}
+  .pingu-panel>header select{height:33px;min-width:48px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .pingu-panel>header button.pingu-header-icon{transition:none!important}
+}
