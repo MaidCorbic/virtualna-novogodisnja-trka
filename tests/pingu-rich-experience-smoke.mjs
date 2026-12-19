@@ -61,3 +61,13 @@ console.log("Pingu rich experience contract checks passed.");
 assert.ok(widget.includes('class="pingu-header-icon pingu-refresh"') && widget.includes('class="pingu-header-icon pingu-close"'), "Pingu header must expose distinct refresh and close controls");
 assert.ok(widget.includes("saved Pingu memory and diary remain untouched") && widget.includes("if (!confirmed) return;"), "Starting a new chat must confirm and preserve approved memory and diary");
 assert.ok(css.includes(".pingu-header-actions") && css.includes(".pingu-toolbar{flex-wrap:nowrap;overflow-x:auto"), "Header controls and tool navigation must be polished and horizontally scrollable");
+
+for (const category of ["race", "progress", "fun", "personal"]) {
+  assert.ok(widget.includes('data-category="' + category + '"'), "Missing Pingu tool category: " + category);
+}
+assert.ok(widget.includes('class="pingu-tool-category"') && widget.includes('class="pingu-tool-items"'), "Pingu tools must be grouped into collapsible categories");
+assert.ok(css.includes("#pingu-mascot .pingu-stage{") && css.includes("flex-basis:96px"), "Pingu stage must be compact on mobile");
+assert.ok(css.includes("#pingu-mascot .pingu-messages{") && css.includes("flex:1 1 auto"), "Conversation must retain flexible priority space");
+assert.ok(css.includes("#pingu-mascot .pingu-feature-card,") && css.includes("#pingu-mascot .pingu-action-card"), "Pingu cards must share a unified component system");
+assert.ok(css.includes("prefers-reduced-motion:reduce") && css.includes("#pingu-mascot .pingu-tool-category>summary:focus-visible"), "Pingu navigation must support reduced motion and keyboard focus");
+assert.ok(html.includes("pingu-widget.css?v=20261219-07") && html.includes("pingu-widget.js?v=20261219-07"), "The page must load the Pingu 9.0 assets");
