@@ -248,6 +248,7 @@ function mount({ invoke, sessionToken }) {
     el("small", "", "Razgovori jedan-na-jedan")
   );
   const dmStartForm = el("form", "race-chat-dm-start");
+  dmStartForm.setAttribute("aria-busy", "false");
   const participantCode = el("input", "race-chat-dm-start-input");
   participantCode.type = "text";
   participantCode.maxLength = 32;
@@ -838,6 +839,7 @@ function mount({ invoke, sessionToken }) {
     const targetCode = participantCode.value.trim();
     if (!targetCode) return;
     dmStartButton.disabled = true;
+    dmStartForm.setAttribute("aria-busy", "true");
     setStatus("Otvaramo privatni razgovor…");
     try {
       const result = await invoke({
@@ -853,6 +855,7 @@ function mount({ invoke, sessionToken }) {
       setStatus(error.message || "Razgovor nije moguće otvoriti.", true);
     } finally {
       dmStartButton.disabled = false;
+      dmStartForm.setAttribute("aria-busy", "false");
     }
   });
 
