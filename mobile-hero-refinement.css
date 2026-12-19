@@ -1,9 +1,97 @@
-/* Focused mobile hero refinement. Desktop presentation is intentionally untouched. */
+/* Shared event timeline card; mobile rules below refine its compact layout. */
+#pocetak .hero-timeline {
+  width: 100%;
+  max-width: 440px;
+  min-width: 0;
+  justify-self: end;
+  margin: 0;
+  padding: clamp(22px, 2.5vw, 30px);
+  border: 1px solid rgba(232, 196, 119, .34);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(8, 27, 49, .91), rgba(13, 43, 62, .82));
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .2);
+  box-sizing: border-box;
+  color: #e0e8f0;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+#pocetak .hero-timeline-heading {
+  display: grid;
+  gap: 7px;
+  margin: 0 0 17px;
+}
+
+#pocetak .hero-timeline-kicker {
+  color: #e8c477;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+#pocetak .hero-timeline-heading h2 {
+  margin: 0;
+  color: #fff;
+  font-family: var(--serif, Georgia, serif);
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+#pocetak .hero-timeline-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#pocetak .hero-timeline-list > li {
+  display: grid;
+  grid-template-columns: minmax(104px, .72fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  margin: 0;
+  padding: 13px 0;
+  border-top: 1px solid rgba(255, 255, 255, .13);
+}
+
+#pocetak .hero-timeline-date {
+  display: block;
+  color: #f0d49b;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+#pocetak .hero-timeline-list > li p {
+  min-width: 0;
+  margin: 0;
+  color: #e0e8f0;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 761px) and (max-width: 1050px) {
+  #pocetak .hero-timeline {
+    padding: 20px;
+  }
+
+  #pocetak .hero-timeline-list > li {
+    grid-template-columns: minmax(96px, .75fr) minmax(0, 1fr);
+    gap: 9px;
+  }
+}
+
+/* Focused mobile hero refinement. */
+
 @media (max-width: 760px) {
   #pocetak.hero {
     min-height: 0 !important;
     padding: 0 0 16px !important;
-    overflow: hidden !important;
   }
 
   #pocetak .hero-content {
@@ -80,7 +168,9 @@
 
   #pocetak .hero-timeline {
     width: 100% !important;
+    max-width: 100% !important;
     min-width: 0 !important;
+    justify-self: stretch !important;
     margin: 0 !important;
     padding: 16px 15px 12px !important;
     border: 1px solid rgba(232, 196, 119, .32) !important;
