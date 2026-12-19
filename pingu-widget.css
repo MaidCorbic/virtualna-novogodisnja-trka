@@ -649,3 +649,85 @@ html[data-theme="dark"] #pingu-mascot .pingu-feature-card>p,html[data-theme="dar
    available above its own panel and let the rest of the page remain usable. */
 #pingu-mascot>.pingu-launcher{z-index:10;pointer-events:auto}
 #pingu-mascot>.pingu-panel{z-index:9}
+
+
+/* Pingu chat polish — crisp icon controls, calmer surfaces and a clearer composer. */
+#pingu-mascot .pingu-panel>header.pingu-header{
+  background:linear-gradient(118deg,#071b30 0%,#0b4967 56%,#087f83 100%);
+}
+#pingu-mascot .pingu-header-actions{gap:8px}
+#pingu-mascot .pingu-panel>header .pingu-header-actions button.pingu-header-icon{
+  position:relative;display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;
+  border:1px solid rgba(235,250,255,.27);border-radius:13px;
+  background:linear-gradient(155deg,rgba(255,255,255,.19),rgba(255,255,255,.07));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 3px 10px rgba(0,20,38,.12);
+  color:#f5fbff;
+}
+#pingu-mascot .pingu-header-actions .pingu-icon{display:grid;place-items:center;width:19px;height:19px}
+#pingu-mascot .pingu-header-actions .pingu-icon svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#pingu-mascot .pingu-header-actions .pingu-refresh .pingu-icon svg{transition:transform .42s cubic-bezier(.2,.8,.2,1)}
+#pingu-mascot .pingu-header-actions .pingu-refresh:hover .pingu-icon svg{transform:rotate(-90deg)}
+#pingu-mascot .pingu-header-actions .pingu-close{
+  border-color:rgba(255,215,215,.35)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,235,235,.1))!important;
+}
+#pingu-mascot .pingu-header-actions .pingu-close:hover{
+  border-color:rgba(255,180,180,.75)!important;background:rgba(205,63,73,.3)!important;
+  box-shadow:0 4px 14px rgba(18,20,30,.2),0 0 0 3px rgba(255,130,130,.1)!important;
+}
+#pingu-mascot .pingu-header-actions button:active{transform:scale(.94)}
+#pingu-mascot .pingu-messages{
+  background:linear-gradient(180deg,#f8fbfd 0%,#eff5f8 100%);
+  scrollbar-color:#b7cbd5 transparent;scrollbar-width:thin;
+}
+#pingu-mascot .pingu-bubble.pingu{
+  border-color:#dce8ee;border-radius:18px 18px 18px 6px;
+  box-shadow:0 5px 18px rgba(20,57,75,.055);
+}
+#pingu-mascot .pingu-bubble.user{
+  background:linear-gradient(145deg,#087d9b 0%,#075677 100%);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 6px 16px rgba(7,83,112,.18);
+}
+#pingu-mascot .pingu-prompts{border-top:1px solid rgba(145,180,197,.18)}
+#pingu-mascot .pingu-prompts button{
+  min-height:34px;border-radius:999px;border-color:#cbdfe8;
+  box-shadow:0 2px 7px rgba(14,52,72,.045);
+  transition:transform .16s ease,border-color .16s ease,background .16s ease;
+}
+#pingu-mascot .pingu-prompts button:hover{transform:translateY(-1px);border-color:#7eb9c9;background:#f7fcff}
+#pingu-mascot .pingu-panel form{
+  display:flex;align-items:center;gap:7px;margin:0 12px 2px;padding:6px 7px 6px 13px;
+  border:1px solid #cbdde6;border-radius:18px;background:#fff;
+  box-shadow:0 5px 18px rgba(15,47,65,.075),inset 0 1px 0 #fff;
+}
+#pingu-mascot .pingu-panel form:focus-within{
+  border-color:#72b7c8;box-shadow:0 0 0 3px rgba(62,164,190,.12),0 6px 20px rgba(15,47,65,.08);
+}
+#pingu-mascot .pingu-panel form input{min-width:0;height:42px}
+#pingu-mascot .pingu-panel form button[type=submit]{
+  flex:0 0 40px;width:40px;height:40px;border-radius:13px;
+  box-shadow:0 4px 11px rgba(8,91,120,.22);
+  transition:transform .16s ease,filter .16s ease;
+}
+#pingu-mascot .pingu-panel form button[type=submit]:hover{filter:brightness(1.08);transform:translateY(-1px)}
+#pingu-mascot .pingu-panel form button[type=submit]:active{transform:scale(.94)}
+#pingu-mascot .pingu-status{min-height:20px;display:flex;align-items:center}
+html[data-theme="dark"] #pingu-mascot .pingu-messages,
+html[data-palette="dark"] #pingu-mascot .pingu-messages{background:linear-gradient(180deg,#102738,#0d2130)}
+html[data-theme="dark"] #pingu-mascot .pingu-panel form,
+html[data-palette="dark"] #pingu-mascot .pingu-panel form{background:#142f40;border-color:#35576a}
+html[data-theme="dark"] #pingu-mascot .pingu-panel form:focus-within,
+html[data-palette="dark"] #pingu-mascot .pingu-panel form:focus-within{border-color:#65b8c9;box-shadow:0 0 0 3px rgba(76,174,196,.16)}
+@media(max-width:480px){
+  #pingu-mascot .pingu-header-actions{gap:5px}
+  #pingu-mascot .pingu-panel>header .pingu-header-actions button.pingu-header-icon{flex-basis:35px;width:35px;height:35px;border-radius:12px}
+  #pingu-mascot .pingu-header-actions .pingu-icon,
+  #pingu-mascot .pingu-header-actions .pingu-icon svg{width:18px;height:18px}
+  #pingu-mascot .pingu-panel form{margin-inline:9px;border-radius:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  #pingu-mascot .pingu-header-actions .pingu-icon svg,
+  #pingu-mascot .pingu-prompts button,
+  #pingu-mascot .pingu-panel form button{transition:none!important}
+}
