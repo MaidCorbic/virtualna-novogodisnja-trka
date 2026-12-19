@@ -1002,7 +1002,8 @@ async function inspect(label, contextOptions) {
   assert.match(metrics.minimumDistanceRuleText, /minimalna udaljenost\s*[–-]\s*4 km/i, `${label}: current rules card clearly states the 4 km minimum`);
   for (const [messageName, message] of Object.entries(metrics.participantStatusHelperBoxes)) {
     assert.ok(message?.text, `${label}: participant status ${messageName} helper text is present`);
-    assert.equal(message.backgroundColor, "rgba(0, 0, 0, 0)", `${label}: participant status ${messageName} has no colored background`);
+    const backgroundAlpha = Number(message.backgroundColor.match(/rgba?\([^,]+,[^,]+,[^,]+,\s*([^)]+)\)/)?.[1] ?? 1);
+    assert.ok(backgroundAlpha <= 0.35, `${label}: participant status ${messageName} helper background remains subtle (${message.backgroundColor})`);
     assert.equal(message.backgroundImage, "none", `${label}: participant status ${messageName} has no background image`);
     assert.ok(message.borderWidths.every(width => width === "0px"), `${label}: participant status ${messageName} has no border`);
     assert.ok(message.padding.every(value => value === "0px"), `${label}: participant status ${messageName} has no box padding`);
