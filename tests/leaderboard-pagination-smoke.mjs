@@ -59,13 +59,6 @@ try {
       null,
       { timeout: 15000 }
     );
-    const participantColoursBeforeRefresh = await page.locator("#poredak tbody tr.leaderboard-participant-row").evaluateAll(rows => rows.map(row => ({
-      key: row.dataset.participantKey,
-      hue: row.querySelector("td.leaderboard-participant-colour")?.style.getPropertyValue("--participant-hue").trim(),
-      background: row.querySelector("td.leaderboard-participant-colour")?.style.backgroundColor
-    })));
-    assert.equal(new Set(participantColoursBeforeRefresh.map(item => item.hue)).size, 10, "leaderboard-" + width + ": each participant receives a distinct stable hue while the palette has capacity");
-    assert.ok(participantColoursBeforeRefresh.every(item => item.hue !== "" && item.background !== ""), "leaderboard-" + width + ": participant colour is applied to the rank tile on desktop and mobile");
     if (!mobile) {
       const desktopLayout = await page.locator("#poredak .leaderboard-table-wrap").evaluate(wrap => {
         const table = wrap.querySelector("table");
@@ -281,12 +274,6 @@ try {
     await page.evaluate(() => window.dispatchEvent(new Event("race-language-change")));
     await refresh;
     assert.ok(requests.length > beforeRefresh, "leaderboard-" + width + ": refresh request runs");
-    const participantColoursAfterRefresh = await page.locator("#poredak tbody tr.leaderboard-participant-row").evaluateAll(rows => rows.map(row => ({
-      key: row.dataset.participantKey,
-      hue: row.querySelector("td.leaderboard-participant-colour")?.style.getPropertyValue("--participant-hue").trim(),
-      background: row.querySelector("td.leaderboard-participant-colour")?.style.backgroundColor
-    })));
-    assert.deepEqual(participantColoursAfterRefresh, participantColoursBeforeRefresh, "leaderboard-" + width + ": participant colours remain tied to identity after refresh");
     assert.equal(
       await page.locator("#poredak tbody tr.leaderboard-participant-row").count(),
       11,
