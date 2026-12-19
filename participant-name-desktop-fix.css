@@ -98,3 +98,38 @@
     overflow-wrap: anywhere !important;
   }
 }
+
+
+/* Public leaderboard correction: the earlier desktop rule allowed the name
+   flex item to shrink to one character. Keep the name intrinsic-width and let
+   the bib/finish/download controls wrap onto the next line when needed. */
+html body #rezultati #poredak .leaderboard-table td:nth-child(2) .leaderboard-name-and-bib {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  white-space: normal !important;
+  overflow-wrap: normal !important;
+}
+html body #rezultati #poredak .leaderboard-table td:nth-child(2) .leaderboard-participant-name {
+  display: inline-block !important;
+  flex: 0 0 auto !important;
+  width: max-content !important;
+  min-width: max-content !important;
+  max-width: none !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+  hyphens: none !important;
+  writing-mode: horizontal-tb !important;
+}
+html body #rezultati #poredak .leaderboard-table td:nth-child(2) .leaderboard-bib-number,
+html body #rezultati #poredak .leaderboard-table td:nth-child(2) .leaderboard-finisher-badge,
+html body #rezultati #poredak .leaderboard-table td:nth-child(2) .leaderboard-bib-download,
+html body #rezultati #poredak .leaderboard-table td:nth-child(2) .leaderboard-diploma-icon {
+  flex: 0 0 auto !important;
+}
