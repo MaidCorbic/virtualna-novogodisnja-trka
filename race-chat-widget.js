@@ -49,6 +49,18 @@ function mount() {
   launcherIconWrap.append(launcherIcon);
   const launcherLabel = make("span", "race-messenger-launcher-label", "Chat trkača");
   const unreadBadge = make("span","race-messenger-unread",""); unreadBadge.hidden = true;
+  let groupUnreadCount = 0;
+  let directUnreadCount = 0;
+  const updateLauncherUnread = () => {
+    const total = groupUnreadCount + directUnreadCount;
+    unreadBadge.hidden = total < 1;
+    unreadBadge.textContent = total > 99 ? "99+" : String(total);
+    launcher.setAttribute("aria-label", total ? "Otvori chat trkača, " + total + " nepročitanih poruka" : "Otvori chat trkača");
+  };
+  window.addEventListener("race-chat-direct-unread", event => {
+    directUnreadCount = Math.max(0, Number(event.detail?.count) || 0);
+    updateLauncherUnread();
+  });
   launcher.append(launcherIconWrap, launcherLabel, unreadBadge);
   const panel = make("section", "race-messenger-panel");
   panel.hidden = true;
@@ -641,9 +653,8 @@ function mount() {
         const typingDots = make("span", "race-messenger-typing-dots");
         for (let dot = 0; dot < 3; dot++) typingDots.append(make("i"));
         typingIndicator.replaceChildren(make("span", "race-messenger-typing-copy", typingCopy), typingDots);
-        const unread = Number(result.unread_count || 0);
-        unreadBadge.hidden = unread < 1;
-        unreadBadge.textContent = unread > 99 ? "99+" : String(unread);
+        groupUnreadCount = Math.max(0, Number(result.unread_count || 0));
+        updateLauncherUnread();
         setStatus("");
       } catch(e) {
         setStatus(e.message || "Veza je privremeno prekinuta.", true);
