@@ -321,6 +321,13 @@ async function inspect(label, contextOptions) {
     contentType: "application/json",
     body: JSON.stringify({ current: { european_aqi: 24 } })
   }));
+  // Keep the public gallery deterministic in local smoke runs and avoid production-origin CORS noise.
+  await page.route("https://cuuroeapokapqdxclxku.supabase.co/functions/v1/public-activity-gallery", route => route.fulfill({
+    status: 200,
+    headers: { "access-control-allow-origin": "*" },
+    contentType: "application/json",
+    body: JSON.stringify({ items: [] })
+  }));
   await page.route("https://cuuroeapokapqdxclxku.supabase.co/rest/v1/event_control_settings**", route => route.fulfill({
     status: 200,
     contentType: "application/json",
@@ -367,6 +374,11 @@ async function inspect(label, contextOptions) {
   });
   await page.goto(base, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.waitForTimeout(1200);
+
+  // Close the scheduled organizer notice before testing other fixed-position controls.
+  const memorialNoticeClose = page.locator("#baric-notice-close");
+  if (await memorialNoticeClose.isVisible()) await memorialNoticeClose.click();
+
   if (label.startsWith("mobile")) {
     const accessibilityButton = page.locator("#nav-a11y-open");
     assert.equal(await accessibilityButton.isVisible(), true, label + ": accessibility control is available in the header");
@@ -457,10 +469,6 @@ async function inspect(label, contextOptions) {
     if(await menuToggle.isVisible()&&await menuToggle.getAttribute("aria-expanded")!=="true")await menuToggle.click();
     await page.locator("#glavna-navigacija .nav-admin").waitFor({state:"visible",timeout:5000});
   }
-
-  // Dismiss the non-modal memorial notice so it cannot intercept the local form interaction.
-  const memorialNoticeClose = page.locator("#baric-notice-close");
-  if (await memorialNoticeClose.isVisible()) await memorialNoticeClose.click();
 
   // Exercise the local proof preview without sending anything to Supabase.
   const activityFieldset = page.locator("#activity-submit-form fieldset");
