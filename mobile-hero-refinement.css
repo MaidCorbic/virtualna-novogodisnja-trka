@@ -168,7 +168,9 @@
 
   #pocetak .hero-timeline {
     width: 100% !important;
+    max-width: 100% !important;
     min-width: 0 !important;
+    justify-self: stretch !important;
     margin: 0 !important;
     padding: 16px 15px 12px !important;
     border: 1px solid rgba(232, 196, 119, .32) !important;
