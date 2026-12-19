@@ -46,6 +46,64 @@ const words = {
   }
 };
 
+
+const pinguFunReplies = {
+  bs: [
+    [/ko si|ko si ti|predstavi se|tvoj identitet|o sebi/i, [
+      "Ja sam Pingu, digitalni pingvin Virtualne novogodišnje trke Tuzla 2026/2027. Moj posao je da objasnim trku, bodrim ekipu i ubacim poneku zanimljivost. Slab sam na snijeg, dobre fore i male pobjede!",
+      "Pingu na dužnosti! Ja sam pingvinski vodič trke iz Tuzle: znam gdje pronaći pravila, kako prijaviti kilometre i kako proslaviti svaki napredak. Moj moto? Polako, sigurno i s osmijehom.",
+      "Zovu me Pingu. Nisam najbrži pingvin na ledu, ali sam odličan u navijanju, objašnjavanju i pamćenju zanimljivih činjenica. Ovdje sam da ti trka bude jednostavnija."
+    ]],
+    [/zagonetk|mozgalic|riddle|puzzle/i, [
+      "Pingvinska zagonetka: Šta ima gradove, ali nema kuće; rijeke, ali nema vode? Razmisli malo — odgovor je **karta**!",
+      "Mala mozgalica: Šta postaje sve mokrije dok suši? **Peškir!** Jesi li pogodio/la prije mene?",
+      "Zagonetka s leda: Ima vrat, ali nema glavu. Šta je? **Boca!** Hoćeš još jednu?"
+    ]],
+    [/vic|nasmej|nasmij|fora|joke|smijes|smijeh/i, [
+      "Zašto pingvin ne koristi lift? Zato što mu je draže da se spušta nizbrdo — klizanje mu je u opisu posla!",
+      "Pitao sam pahulju zna li gdje je ljeto. Kaže: „Ne znam, ja sam tek sletjela!“",
+      "Trener pita pingvina: „Koliko krugova možeš istrčati?“ Pingu odgovara: „Računa li se i krug oko frižidera?“"
+    ]],
+    [/zanimljivost.*tuzl|tuzl.*zanimljivost|istorij.*tuzl|povijest.*tuzl|soni trg|tuzlanska so|so u tuzli/i, [
+      "Evo tuzlanske zanimljivosti: ime **Tuzla** dolazi od turske riječi *tuz*, što znači so. Grad je doslovno dobio ime po svom najpoznatijem bogatstvu.",
+      "Na području današnje Tuzle pronađeni su ostaci neolitskog sojeničkog naselja. Tragovi života i proizvodnje soli ovdje sežu oko 7.000 godina unazad — prava vremenska kapsula!",
+      "Znaš li da je organizovanija proizvodnja soli na današnjem Sonom trgu zabilježena još 1476. godine? Pingu bi tamo otvorio prodavnicu… ali samo za slane perece!"
+    ]],
+    [/zanimljivost|reci.*činjenic|reci.*zanim|fun fact|svijet|svemir|planeta|životinj|zivotinj/i, [
+      "Činjenica iz svemira: na Veneri jedan dan traje oko 243 zemaljska dana, a godina oko 225. Tamo bi ti rođendan stigao prije kraja jednog dana!",
+      "Pingvinski kviz iz prirode: kolibri može letjeti unazad. To je kao da ima ugrađen rikverc!",
+      "Hobotnica ima tri srca, a krv joj je plavičasta. Da je hobotnica trkač, imala bi baš ozbiljan tim za pumpanje!"
+    ]]
+  ],
+  en: [
+    [/who are you|your identity|introduce yourself|about you/i, [
+      "I'm Pingu, the digital penguin mascot of the 2026/2027 Virtual New Year Race Tuzla. I explain the race, cheer on the crew and share curious facts. I have a soft spot for snow, good jokes and small victories!",
+      "Pingu on duty! I'm your race guide from Tuzla: here to help with rules, activity submissions and celebrating progress. My motto? Steady, safe and smiling.",
+      "They call me Pingu. I may not be the fastest penguin on ice, but I'm excellent at cheering, explaining and collecting curious facts."
+    ]],
+    [/riddle|puzzle|brain teaser/i, [
+      "Penguin riddle: What has cities but no houses, rivers but no water? **A map!**",
+      "Quick brain teaser: What gets wetter the more it dries? **A towel!** Did you get it?",
+      "A chilly riddle: What has a neck but no head? **A bottle!** Want another?"
+    ]],
+    [/joke|make me laugh|funny/i, [
+      "Why don't penguins use elevators? They prefer sliding downhill — it's in the job description!",
+      "I asked a snowflake where summer was. It said, 'No idea, I just landed!'",
+      "The coach asked Pingu how many laps he could run. Pingu said, 'Does circling the fridge count?'"
+    ]],
+    [/tuzla.*fact|fact.*tuzla|history.*tuzla|salt square|tuzla salt/i, [
+      "A Tuzla fact: the city's name comes from the Turkish word *tuz*, meaning salt. The city is literally named after its famous resource.",
+      "Archaeologists found remains of a Neolithic pile-dwelling settlement in today's Tuzla. Evidence of life and salt production here reaches back roughly 7,000 years.",
+      "Organized salt production at today's Salt Square is recorded as early as 1476. Pingu would open a shop there — selling only salty pretzels!"
+    ]],
+    [/fun fact|interesting fact|world|space|planet|animal/i, [
+      "Space fact: one day on Venus lasts about 243 Earth days, while its year lasts about 225. Your birthday would arrive before the day was over!",
+      "Nature fact: hummingbirds can fly backwards. It's like having a built-in reverse gear!",
+      "An octopus has three hearts and bluish blood. That's quite a pumping team!"
+    ]]
+  ]
+};
+
 createWidget(host => create2DPingu(host));
 
 function createWidget(sceneFactory) {
@@ -56,7 +114,7 @@ function createWidget(sceneFactory) {
   }
   const root = document.createElement("aside");
   root.id = "pingu-mascot"; root.className = "pingu-widget";
-  root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false"><span class="pingu-launcher-penguin" aria-hidden="true">🐧</span><i></i><span class="pingu-unread-badge" data-unread hidden>0</span></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header class="pingu-header"><div class="pingu-brand"><div class="pingu-avatar">🐧</div><div class="pingu-brand-copy"><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div></div><div class="pingu-header-actions"><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button class="pingu-header-icon" data-clear type="button" aria-label="Obriši razgovor" title="Obriši razgovor">↺</button><button class="pingu-header-icon pingu-close" data-close type="button" aria-label="Zatvori" title="Zatvori razgovor">×</button></div></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><nav class="pingu-toolbar"><button type="button" data-tool="guide">Vodič</button><button type="button" data-tool="coach">Trener</button><button type="button" data-tool="diary">Dnevnik</button><button type="button" data-tool="badges">Značke</button><button type="button" data-tool="challenge">Izazov</button><button type="button" data-tool="quiz">Kviz</button><button type="button" data-tool="reminder">Podsjetnik</button><button type="button" data-tool="help">Pomoć</button><button type="button" data-tool="photo">Foto vodič</button><button type="button" data-tool="motivation">Motivacija</button><button type="button" data-tool="calendar">Kalendar</button><button type="button" data-tool="insights">Analitika</button><button type="button" data-tool="world">Zimski svijet</button><button type="button" data-tool="style">Izgled</button></nav><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-cards" data-cards aria-live="polite"></div><div class="pingu-prompts" data-prompts aria-label="Prijedlozi pitanja"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
+  root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false"><span class="pingu-launcher-penguin" aria-hidden="true">🐧</span><i></i><span class="pingu-unread-badge" data-unread hidden>0</span></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header class="pingu-header"><div class="pingu-brand"><div class="pingu-avatar">🐧</div><div class="pingu-brand-copy"><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div></div><div class="pingu-header-actions"><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button class="pingu-header-icon" data-clear type="button" aria-label="Obriši razgovor" title="Obriši razgovor">↺</button><button class="pingu-header-icon pingu-close" data-close type="button" aria-label="Zatvori" title="Zatvori razgovor">×</button></div></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><nav class="pingu-toolbar"><button type="button" data-tool="guide">Vodič</button><button type="button" data-tool="coach">Trener</button><button type="button" data-tool="diary">Dnevnik</button><button type="button" data-tool="badges">Značke</button><button type="button" data-tool="challenge">Izazov</button><button type="button" data-tool="quiz">Kviz</button><button type="button" data-tool="reminder">Podsjetnik</button><button type="button" data-tool="help">Pomoć</button><button type="button" data-tool="photo">Foto vodič</button><button type="button" data-tool="motivation">Motivacija</button><button type="button" data-tool="calendar">Kalendar</button><button type="button" data-tool="insights">Analitika</button><button type="button" data-tool="world">Zimski svijet</button><button type="button" data-tool="fun">Zanimljivosti</button><button type="button" data-tool="style">Izgled</button></nav><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-cards" data-cards aria-live="polite"></div><div class="pingu-prompts" data-prompts aria-label="Prijedlozi pitanja"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
   document.body.appendChild(root);
   const $ = s => root.querySelector(s);
   // Storage can be blocked in privacy-restricted mobile browsers; it must never prevent the launcher from wiring its click handlers.
@@ -257,7 +315,48 @@ function createWidget(sceneFactory) {
     if(en)world.querySelectorAll("b").forEach((n,i)=>n.textContent=["Igloo","Tree","Hill","Lake"][i]);status.className="pingu-world-status";status.textContent=(en?"Your village level: ":"Nivo tvog sela: ")+Math.min(5,1+Math.floor(p.km/10))+" · "+p.km.toFixed(1)+" km";
     world.querySelectorAll("button").forEach(btn=>btn.addEventListener("click",()=>{const place=btn.dataset.world,moods={igloo:"happy",tree:"celebrate",hill:"run",lake:"dance"};scene?.mood(moods[place]);status.textContent=({igloo:en?"Pingu is warming up inside the igloo.":"Pingu se grije u iglou.",tree:en?"The tree lights are sparkling!":"Lampice na jelci svijetle!",hill:en?"Pingu is climbing the snowy hill!":"Pingu se penje uz snježno brdo!",lake:en?"A little dance on the frozen lake!":"Mali ples na zaleđenom jezeru!"})[place];}));c.append(tag,title,copy,world,status);const note=document.createElement("small");note.className="pingu-feature-note";note.textContent=en?"Decorative mini-world; no location or personal data is collected.":"Dekorativni mini-svijet; ne prikuplja lokaciju ni lične podatke.";c.append(note);
   };
-  const showTool=key=>{clearCards();if(key==="guide")showGuide();if(key==="coach")showCoach();if(key==="badges"||key==="diary")showBadges();if(key==="calendar")showCalendar();if(key==="insights")showInsights();if(key==="world")showWinterWorld();if(key==="style")showStyle();if(key==="challenge")showChallenge();if(key==="quiz")showQuiz();if(key==="reminder")showReminder();if(key==="help")showHelp();if(key==="photo")showPhotoGuide();if(key==="motivation")showMotivation();$("[data-cards]").scrollTop=0;};
+
+  const showFunDeck = () => {
+    const en=lang==="en",c=toolCard(),tag=document.createElement("small"),title=document.createElement("strong"),copy=document.createElement("p"),controls=document.createElement("div"),out=document.createElement("div");
+    tag.textContent=en?"PINGU'S CURIOSITY CORNER":"PINGUOV KUTAK ZANIMLJIVOSTI";
+    title.textContent=en?"Tiny facts, big wow":"Male činjenice, veliko „vau“";
+    copy.textContent=en?"Pick a topic. Pingu will bring you a fresh fact, riddle or joke.":"Odaberi temu. Pingu ti donosi novu činjenicu, zagonetku ili vic.";
+    controls.className="pingu-fun-controls";out.className="pingu-fun-result";out.setAttribute("aria-live","polite");
+    const sets={
+      tuzla:[
+        ["Ime Tuzla dolazi od turske riječi „tuz“ — so. Grad je dobio ime po svom najpoznatijem prirodnom bogatstvu.","Izvor: Grad Tuzla"],
+        ["U centru današnje Tuzle pronađeni su ostaci neolitskog sojeničkog naselja, s tragovima života starim približno 7.000 godina.","Izvor: Turistička zajednica Tuzle"],
+        ["Organizovana proizvodnja soli na današnjem Sonom trgu počela je 1476. godine, kada je uređen slani bunar.","Izvor: Grad Tuzla"],
+        ["Panonska jezera čine tri slana jezera u centru Tuzle — neobičan spoj kupališta i priče o drevnom Panonskom moru.","Izvor: Turistička zajednica Tuzle"]
+      ],
+      world:[
+        ["Na Veneri dan traje oko 243 zemaljska dana, a godina oko 225 dana. Tamo dan traje duže od godine!","Izvor: NASA"],
+        ["Kolibri može letjeti unazad, a može i lebdjeti na mjestu. Pravi mali helikopter s perjem!","Izvor: Smithsonian National Zoo"],
+        ["Hobotnica ima tri srca i plavičastu krv. Dva srca usmjeravaju krv prema škrgama, a treće prema ostatku tijela.","Izvor: Smithsonian Magazine"],
+        ["Dan na Jupiteru traje oko 9,9 sati, iako je Jupiter najveća planeta Sunčevog sistema.","Izvor: NASA"]
+      ],
+      fun:[
+        ["Zašto pingvin ne koristi lift? Zato što mu je draže da se spušta nizbrdo — klizanje mu je u opisu posla!","Pinguov humor"],
+        ["Pitao sam pahulju zna li gdje je ljeto. Kaže: „Ne znam, ja sam tek sletjela!“","Pinguov humor"],
+        ["Trener pita pingvina koliko krugova može istrčati. Pingu: „Računa li se i krug oko frižidera?“","Pinguov humor"],
+        ["Zagonetka: Šta ima gradove, ali nema kuće; rijeke, ali nema vode? Odgovor: karta!","Pinguova mozgalica"]
+      ]
+    };
+    let last={tuzla:-1,world:-1,fun:-1};
+    const show=(kind)=>{
+      const list=sets[kind],available=list.map((_,i)=>i).filter(i=>i!==last[kind]),index=available[Math.floor(Math.random()*available.length)];
+      last[kind]=index;out.replaceChildren();
+      const fact=document.createElement("p"),source=document.createElement("small");
+      fact.textContent=list[index][0];source.textContent=list[index][1];out.append(fact,source);
+      scene?.mood(kind==="fun"?"happy":"think");
+    };
+    [["tuzla","Tuzla"],["world",en?"World":"Svijet"],["fun",en?"Jokes & riddles":"Vicevi i zagonetke"]].forEach(([kind,label])=>{
+      const button=document.createElement("button");button.type="button";button.textContent=label;button.addEventListener("click",()=>show(kind));controls.append(button);
+    });
+    c.append(tag,title,copy,controls,out);show("tuzla");
+  };
+
+  const showTool=key=>{clearCards();if(key==="fun")showFunDeck();if(key==="guide")showGuide();if(key==="coach")showCoach();if(key==="badges"||key==="diary")showBadges();if(key==="calendar")showCalendar();if(key==="insights")showInsights();if(key==="world")showWinterWorld();if(key==="style")showStyle();if(key==="challenge")showChallenge();if(key==="quiz")showQuiz();if(key==="reminder")showReminder();if(key==="help")showHelp();if(key==="photo")showPhotoGuide();if(key==="motivation")showMotivation();$("[data-cards]").scrollTop=0;};
 
   const addActionCard = (eyebrow, title, description, href, action) => {
     const card=document.createElement("article"); card.className="pingu-action-card";
@@ -429,7 +528,7 @@ function createWidget(sceneFactory) {
     const prompts = $("[data-prompts]"); prompts.replaceChildren();
     words[lang].prompts.forEach(label => { const button = document.createElement("button"); button.type = "button"; button.textContent = label; button.addEventListener("click", () => send(label)); prompts.appendChild(button); });
 
-    $("[data-tool=calendar]").textContent=lang==="en"?"Calendar":"Kalendar";$("[data-tool=insights]").textContent=lang==="en"?"Insights":"Analitika";$("[data-tool=world]").textContent=lang==="en"?"Winter world":"Zimski svijet";$("[data-tool=guide]").textContent=lang==="en"?"Guide":"Vodič";$("[data-tool=coach]").textContent=lang==="en"?"Coach":"Trener";$("[data-tool=badges]").textContent=lang==="en"?"Badges":"Značke";$("[data-tool=style]").textContent=lang==="en"?"Look":"Izgled";$("[data-tool=dance]").textContent=lang==="en"?"Dance":"Zapleši";$("[data-tool=diary]").textContent=lang==="en"?"Diary":"Dnevnik";$("[data-tool=challenge]").textContent=lang==="en"?"Challenge":"Izazov";$("[data-tool=quiz]").textContent=lang==="en"?"Quiz":"Kviz";$("[data-tool=reminder]").textContent=lang==="en"?"Remind":"Podsjetnik";$("[data-tool=help]").textContent=lang==="en"?"Help":"Pomoć";$("[data-tool=photo]").textContent=lang==="en"?"Photo proof":"Foto vodič";$("[data-tool=motivation]").textContent=lang==="en"?"Motivate":"Motivacija";$("[data-tool=calendar]").textContent=lang==="en"?"Calendar":"Kalendar";$("[data-tool=insights]").textContent=lang==="en"?"Insights":"Analitika";$("[data-tool=world]").textContent=lang==="en"?"Winter world":"Zimski svijet";
+    $("[data-tool=calendar]").textContent=lang==="en"?"Calendar":"Kalendar";$("[data-tool=insights]").textContent=lang==="en"?"Insights":"Analitika";$("[data-tool=world]").textContent=lang==="en"?"Winter world":"Zimski svijet";$("[data-tool=fun]").textContent=lang==="en"?"Fun facts":"Zanimljivosti";$("[data-tool=guide]").textContent=lang==="en"?"Guide":"Vodič";$("[data-tool=coach]").textContent=lang==="en"?"Coach":"Trener";$("[data-tool=badges]").textContent=lang==="en"?"Badges":"Značke";$("[data-tool=style]").textContent=lang==="en"?"Look":"Izgled";$("[data-tool=dance]").textContent=lang==="en"?"Dance":"Zapleši";$("[data-tool=diary]").textContent=lang==="en"?"Diary":"Dnevnik";$("[data-tool=challenge]").textContent=lang==="en"?"Challenge":"Izazov";$("[data-tool=quiz]").textContent=lang==="en"?"Quiz":"Kviz";$("[data-tool=reminder]").textContent=lang==="en"?"Remind":"Podsjetnik";$("[data-tool=help]").textContent=lang==="en"?"Help":"Pomoć";$("[data-tool=photo]").textContent=lang==="en"?"Photo proof":"Foto vodič";$("[data-tool=motivation]").textContent=lang==="en"?"Motivate":"Motivacija";$("[data-tool=calendar]").textContent=lang==="en"?"Calendar":"Kalendar";$("[data-tool=insights]").textContent=lang==="en"?"Insights":"Analitika";$("[data-tool=world]").textContent=lang==="en"?"Winter world":"Zimski svijet";
   };
   const touch = zone => {
     const reactions = {
@@ -477,18 +576,24 @@ function createWidget(sceneFactory) {
     } catch (e) { console.warn("Pingu endpoint unavailable", e); }
     const normalized = text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").toLocaleLowerCase(lang === "en" ? "en" : "bs-BA");
     const original = text.normalize("NFC").toLocaleLowerCase(lang === "en" ? "en" : "bs-BA");
+    const normalizeAnswer = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const recentAnswers = conversation.filter(item => item.role === "assistant").slice(-8).map(item => normalizeAnswer(item.content));
+    const chooseFresh = variants => {
+      const fresh = variants.filter(item => !recentAnswers.includes(normalizeAnswer(item)));
+      const pool = fresh.length ? fresh : variants;
+      return pool[Math.floor(Math.random() * pool.length)];
+    };
+    const funMatch = pinguFunReplies[lang].find(([re]) => re.test(original) || re.test(normalized));
+    if (funMatch) return chooseFresh(funMatch[1]);
     const found = words[lang].replies.find(([re]) => re.test(original) || re.test(normalized));
     if (found) {
       const variants = Array.isArray(found[1]) ? found[1] : [found[1]];
-      const previous = [...conversation].reverse().find(item => item.role === "assistant")?.content || "";
-      const alternatives = variants.filter(item => item !== previous);
-      const pool = alternatives.length ? alternatives : variants;
-      return pool[Math.floor(Math.random() * pool.length)];
+      return chooseFresh(variants);
     }
     const fallbacks = lang === "en"
       ? ["I want to make sure I understand. Is this about registration, the deadline, activity proof, or your training plan?", "That is worth exploring. Tell me one more detail and I will point you in the right direction.", "I may need a little more context. Is this about the race itself or your own activity?"]
       : ["Želim biti siguran da sam te dobro razumio. Pitaš li za prijavu, rok, dokaz aktivnosti ili plan treninga?", "To vrijedi malo detaljnije razjasniti. Napiši mi još jedan detalj pa ću te usmjeriti.", "Treba mi još malo konteksta. Odnosi li se pitanje na samu trku ili na tvoju aktivnost?"];
-    return fallbacks[Math.floor(Math.random() * fallbacks.length)];
+    return chooseFresh(fallbacks);
   };
   const conversationStorageKey = "pingu-conversation-v1";
   const persistConversation = () => safeStorage.set(conversationStorageKey, JSON.stringify(conversation.slice(-12)));
@@ -564,7 +669,7 @@ function createWidget(sceneFactory) {
   $("[data-form]").addEventListener("submit", e => { e.preventDefault(); send($("[data-input]").value); });
 
 
-  ["calendar","insights","world"].forEach(key=>$("[data-tool="+key+"]").addEventListener("click",()=>showTool(key)));
+  ["calendar","insights","world","fun"].forEach(key=>$("[data-tool="+key+"]").addEventListener("click",()=>showTool(key)));
   $("[data-tool=guide]").addEventListener("click",()=>showTool("guide"));
   ["photo","motivation"].forEach(key=>$("[data-tool="+key+"]").addEventListener("click",()=>showTool(key)));
   ["diary","challenge","quiz","reminder","help"].forEach(key=>$("[data-tool="+key+"]").addEventListener("click",()=>showTool(key)));
