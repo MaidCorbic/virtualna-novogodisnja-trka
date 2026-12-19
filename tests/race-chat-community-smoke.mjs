@@ -277,3 +277,5 @@ assert.ok(community.includes("searchTo.min = searchFrom.value") && community.inc
 assert.ok(community.includes("const fromDate = searchFrom.value") && community.includes("if (fromDate > toDate)"), "Invalid date ranges must be rejected before making a search request");
 
 assert.ok(community.includes('currentTab !== "direct" || document.hidden || panel.hidden || privateBusy'), "Private conversation polling must pause when the Messenger panel is closed");
+
+assert.ok(community.includes('voiceButton.setAttribute("aria-pressed", "true")') && community.includes('voiceButton.setAttribute("aria-pressed", "false")'), "Voice recording must expose its active toggle state accessibly");
