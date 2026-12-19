@@ -439,6 +439,12 @@ async function inspect(label, contextOptions) {
   ]) {
     if (await page.locator(section).count()) {
       await page.locator(section).scrollIntoViewIfNeeded();
+      // Registration is intentionally lazy-loaded by the page's section observer.
+      // Import it explicitly here as well so the smoke test is deterministic on
+      // mobile emulation, where observer callbacks can be delayed by module startup.
+      if (section === "#registracijski-obrazac") {
+        await page.evaluate(() => import("./registration.js?v=20261216-01"));
+      }
       try {
         await page.waitForFunction((selector) => {
           const form = document.querySelector(selector);
