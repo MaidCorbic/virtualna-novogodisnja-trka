@@ -2196,3 +2196,12 @@ html[data-admin-theme="dark"] .race-chat-admin-mutes h3,html[data-admin-theme="d
 #admin-diplomas .diploma-action{width:100%;min-height:42px}
 @media(max-width:760px){#admin-diplomas .diploma-center-grid{grid-template-columns:1fr}}
 @media(max-width:560px){#admin-diplomas{padding:14px!important}#admin-diplomas .diploma-overview{gap:7px}#admin-diplomas .diploma-overview-metric{padding:10px}#admin-diplomas .diploma-overview-metric strong{font-size:20px}#admin-diplomas .diploma-candidate-card{padding:13px}#admin-diplomas>.section-heading{align-items:flex-start;flex-direction:column}#admin-diplomas .admin-heading-actions{width:100%;justify-content:space-between}}
+
+
+/* Accessible login copy in both administrator themes. */
+#login-panel .login-form-heading .intro {
+  color: #475569 !important;
+}
+html[data-admin-theme="dark"] #login-panel .login-form-heading .intro {
+  color: #d1dbe5 !important;
+}
