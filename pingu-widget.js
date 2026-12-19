@@ -564,7 +564,7 @@ function createWidget(sceneFactory) {
 
 function create2DPingu(host) {
   host.classList.add("pingu-stage-static");
-  host.innerHTML = '<div class="pingu-static-orbit"><span class="pingu-static-avatar" role="img" aria-label="Pingu, maskota trke">🐧</span><span class="pingu-orbit-dot" aria-hidden="true"></span></div><div class="pingu-static-copy"><strong>Pingu</strong><span>Tu sam da pomognem oko trke.</span></div>';
+  host.innerHTML = '<div class="pingu-static-orbit"><span class="pingu-static-avatar" role="img" aria-label="Pingu, maskota trke">🐧</span><span class="pingu-orbit-dot" aria-hidden="true"></span></div><div class="pingu-static-copy"><strong>Pingu</strong><span data-hint>Tu sam da pomognem oko trke.</span></div>';
   return {
     mood(value) { host.dataset.mood = value || "idle"; },
     setStyle(style) { host.dataset.costume = style || "classic"; },
