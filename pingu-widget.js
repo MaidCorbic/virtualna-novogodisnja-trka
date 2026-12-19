@@ -7,14 +7,13 @@ const words = {
     placeholder: "Napiši poruku Pinguu…",
     note: "AI razgovor koristi siguran serverski servis kada je aktivan; historija ostaje samo u ovoj sesiji.",
     prompts: ["Izračunaj moj rok", "Plan za 4 km", "Kako poslati dokaz?", "Dnevni izazov", "Puls zajednice", "Gdje su rezultati?"],
-    micError: "Glasovni unos nije dostupan u ovom pregledniku.",
     replies: [
-      [/zdravo|ćao|cao|hej/i, "Zdravo, prijatelju! Baš mi je drago što si tu!"],
-      [/kako si/i, "Odlično sam! Malo skakućem po snijegu. A kako si ti?"],
-      [/ko si|ko si ti/i, "Ja sam Pingu, tvoj mali prijatelj na Virtualnoj novogodišnjoj trci Tuzla!"],
-      [/trka|trč|trc|hod|kilometr/i, "Svaki korak se računa! Uživaj u kretanju i idi svojim tempom."],
-      [/tuzla/i, "Tuzla mi je najdraža! Šaljem pozdrav cijeloj našoj trkačkoj zajednici."],
-      [/hvala/i, "Nema na čemu! Šaljem ti jedno veliko pingvinsko krilo!"]
+      [/zdravo|ćao|cao|hej/i, ["Zdravo! Dobro došao/dobro došla u našu zimsku trkačku družinu. Šta te danas zanima?", "Hej! Pingu je tu. Možemo pričati o trci, planu ili samo razmijeniti koju lijepu riječ.", "Dobro došao/dobro došla! Snijeg je spreman, a ja sam spreman za tvoje pitanje."]],
+      [/kako si/i, ["Odlično — danas mi je raspoloženje na nivou novogodišnjih lampica. A kako napreduju tvoji planovi?", "Dobro sam! Čuvam energiju za sve trkače. Jesi li danas više za šetnju ili trčanje?", "Baš dobro, hvala na pitanju. Ovdje je uvijek dovoljno mjesta za još jedan dobar razgovor."]],
+      [/ko si|ko si ti/i, ["Ja sam Pingu, digitalni pingvin Virtualne novogodišnje trke Tuzla 2026/2027. Tu sam da ti olakšam snalaženje i bodrim svaki korak.", "Pingu, tvoj mali vodič kroz trku! Znam pravila događaja i mogu pomoći oko rokova, aktivnosti i dokaza.", "Ja sam maskota trke — kombinacija vodiča, malog trenera i velikog navijača."]],
+      [/trka|trč|trc|hod|kilometr/i, ["Svaki korak se računa — važno je da pronađeš ritam koji ti odgovara.", "Ne moraš juriti vrijeme. Kretanje u vlastitom tempu je sasvim dobar rezultat.", "Bilo da trčiš ili hodaš, svaki siguran kilometar vrijedi."]],
+      [/tuzla/i, ["Tuzla je polazna tačka naše priče, ali trka je virtualna i možeš učestvovati odakle god želiš.", "Šaljem pozdrav Tuzli i svim učesnicima koji se priključuju iz drugih gradova i zemalja.", "Naša zajednica nema granice — baš kao ni tvoja ruta u ovoj virtualnoj trci."]],
+      [/hvala/i, ["Nema na čemu! Svaki dobar razgovor je kao još jedan mali krug oko jelke.", "Uvijek rado! Neka ti dan bude lagan, a koraci sigurni.", "Tu sam kad god zatreba objašnjenje ili malo podrške."]]
     ]
   },
   en: {
@@ -22,14 +21,13 @@ const words = {
     placeholder: "Write a message to Pingu…",
     note: "AI chat uses a secure server service when enabled; conversation history stays in this page session.",
     prompts: ["Calculate my deadline", "4 km plan", "How do I submit proof?", "Daily challenge", "Community pulse", "Where are the results?"],
-    micError: "Voice input is not available in this browser.",
     replies: [
-      [/hello|hi|hey/i, "Hello, friend! I'm so happy you're here!"],
-      [/how are you/i, "I'm great! I've been hopping around in the snow. How are you?"],
-      [/who are you/i, "I'm Pingu, your little friend for the Virtual New Year Race Tuzla!"],
-      [/race|run|walk|kilomet|training/i, "Every step counts! Enjoy moving and go at your own pace."],
-      [/tuzla/i, "Tuzla is my favourite! Sending a big hello to our running community."],
-      [/thank/i, "You're welcome! Here's a big penguin flipper wave!"]
+      [/hello|hi|hey/i, ["Hello! Welcome to our winter running crew. What would you like to explore today?", "Hey there — Pingu is ready. Ask me about the race, your plan, or anything on your mind.", "Good to see you! The snow is ready and so am I."]],
+      [/how are you/i, ["I'm great — my mood is brighter than New Year's lights. How are your plans going?", "Doing well, thanks! Are you in the mood for a walk or a run today?", "All good here. There is always room for one more friendly chat."]],
+      [/who are you/i, ["I'm Pingu, the digital penguin mascot of the 2026/2027 Virtual New Year Race Tuzla. I can guide you through the event and cheer you on.", "Your little race guide! I can help with rules, deadlines, activities and proof.", "I'm the race mascot: part guide, part coach, and a full-time supporter."]],
+      [/race|run|walk|kilomet|training/i, ["Every step counts — find a rhythm that feels right for you.", "There is no need to chase the clock. Moving at your own pace is a meaningful result.", "Whether you run or walk, every safe kilometre matters."]],
+      [/tuzla/i, ["Tuzla is where our story begins, but the race is virtual and you can join from wherever you are.", "A big hello to Tuzla and everyone taking part from other cities and countries.", "Our community has no borders — just like your route in this virtual race."]],
+      [/thank/i, ["You are very welcome! A good chat feels like one more little lap around the tree.", "My pleasure. May your day be light and your steps steady.", "I am here whenever you need a clear answer or a little encouragement."]]
     ]
   }
 };
@@ -44,7 +42,7 @@ function createWidget(sceneFactory) {
   }
   const root = document.createElement("aside");
   root.id = "pingu-mascot"; root.className = "pingu-widget";
-  root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false">🐧<i></i></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header class="pingu-header"><div class="pingu-brand"><div class="pingu-avatar">🐧</div><div class="pingu-brand-copy"><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div></div><div class="pingu-header-actions"><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button class="pingu-header-icon" data-clear type="button" aria-label="Obriši razgovor" title="Obriši razgovor">↺</button><button class="pingu-header-icon pingu-close" data-close type="button" aria-label="Zatvori" title="Zatvori razgovor">×</button></div></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><nav class="pingu-toolbar"><button type="button" data-tool="guide">Vodič</button><button type="button" data-tool="coach">Trener</button><button type="button" data-tool="diary">Dnevnik</button><button type="button" data-tool="badges">Značke</button><button type="button" data-tool="challenge">Izazov</button><button type="button" data-tool="quiz">Kviz</button><button type="button" data-tool="reminder">Podsjetnik</button><button type="button" data-tool="help">Pomoć</button><button type="button" data-tool="photo">Foto vodič</button><button type="button" data-tool="motivation">Motivacija</button><button type="button" data-tool="voice">Glas</button><button type="button" data-tool="calendar">Kalendar</button><button type="button" data-tool="insights">Analitika</button><button type="button" data-tool="world">Zimski svijet</button><button type="button" data-tool="style">Izgled</button><button type="button" data-tool="dance">Zapleši</button><button type="button" data-voice-toggle aria-label="Uključi ili isključi glas">🔊</button></nav><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-cards" data-cards aria-live="polite"></div><div class="pingu-prompts" data-prompts aria-label="Prijedlozi pitanja"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><button data-mic type="button" aria-label="Govorni unos">🎙</button><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
+  root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false">🐧<i></i></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header class="pingu-header"><div class="pingu-brand"><div class="pingu-avatar">🐧</div><div class="pingu-brand-copy"><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div></div><div class="pingu-header-actions"><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button class="pingu-header-icon" data-clear type="button" aria-label="Obriši razgovor" title="Obriši razgovor">↺</button><button class="pingu-header-icon pingu-close" data-close type="button" aria-label="Zatvori" title="Zatvori razgovor">×</button></div></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><nav class="pingu-toolbar"><button type="button" data-tool="guide">Vodič</button><button type="button" data-tool="coach">Trener</button><button type="button" data-tool="diary">Dnevnik</button><button type="button" data-tool="badges">Značke</button><button type="button" data-tool="challenge">Izazov</button><button type="button" data-tool="quiz">Kviz</button><button type="button" data-tool="reminder">Podsjetnik</button><button type="button" data-tool="help">Pomoć</button><button type="button" data-tool="photo">Foto vodič</button><button type="button" data-tool="motivation">Motivacija</button><button type="button" data-tool="calendar">Kalendar</button><button type="button" data-tool="insights">Analitika</button><button type="button" data-tool="world">Zimski svijet</button><button type="button" data-tool="style">Izgled</button><button type="button" data-tool="dance">Zapleši</button></nav><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-cards" data-cards aria-live="polite"></div><div class="pingu-prompts" data-prompts aria-label="Prijedlozi pitanja"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
   document.body.appendChild(root);
   const $ = s => root.querySelector(s);
   // Storage can be blocked in privacy-restricted mobile browsers; it must never prevent the launcher from wiring its click handlers.
@@ -53,7 +51,7 @@ function createWidget(sceneFactory) {
     set(key, value) { try { window.localStorage.setItem(key, value); } catch { /* Optional preference only. */ } }
   };
   let lang = safeStorage.get("pingu-language") || ((document.documentElement.lang || "bs").startsWith("en") ? "en" : "bs");
-  let scene = null, opened = false, recognition = null, voiceEnabled = safeStorage.get("pingu-voice") !== "off";
+  let scene = null, opened = false;
   const conversation = [];
   let typingNode = null;
 
@@ -197,13 +195,6 @@ function createWidget(sceneFactory) {
     c.append(tag,title,copy,time,label,repeat,btn,status,list);
     const note=document.createElement("small");note.className="pingu-feature-note";note.textContent=en?"Browser-local only. Closing this tab or browser stops scheduled notifications.":"Samo lokalno u pregledniku. Zatvaranje taba ili preglednika prekida zakazane obavijesti.";c.append(note);renderList();
   };
-  const showVoice=()=>{
-    const en=lang==="en",c=toolCard(),tag=document.createElement("small"),title=document.createElement("strong"),copy=document.createElement("p"),rate=document.createElement("input"),voice=document.createElement("select"),test=document.createElement("button"),stop=document.createElement("button"),state=document.createElement("div");
-    tag.textContent=en?"VOICE STUDIO":"GLASOVNI MOD";title.textContent=en?"Pingu voice controls":"Kontrole Pinguovog glasa";copy.textContent=en?"Choose an available system voice, adjust speed, preview it or stop speech. Voice availability depends on your device.":"Odaberi dostupan sistemski glas, brzinu, poslušaj probu ili zaustavi govor. Dostupnost zavisi od uređaja.";
-    rate.type="range";rate.min=".7";rate.max="1.3";rate.step=".05";rate.value=safeStorage.get("pingu-voice-rate")||".94";rate.setAttribute("aria-label",en?"Speech speed":"Brzina govora");rate.addEventListener("input",()=>safeStorage.set("pingu-voice-rate",rate.value));
-    voice.setAttribute("aria-label",en?"Speech voice":"Glas");const populate=()=>{const selected=safeStorage.get("pingu-voice-name")||"";voice.replaceChildren();const auto=document.createElement("option");auto.value="";auto.textContent=en?"Automatic voice":"Automatski glas";voice.append(auto);if("speechSynthesis"in window)speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(lang)||(lang==="bs"&&/hr|sr/i.test(v.lang))).forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent=v.name+" · "+v.lang;voice.append(o);});voice.value=selected;};populate();if("speechSynthesis"in window)speechSynthesis.addEventListener?.("voiceschanged",populate);voice.addEventListener("change",()=>safeStorage.set("pingu-voice-name",voice.value));
-    test.type=stop.type="button";test.textContent=en?"Preview voice":"Testiraj glas";stop.textContent=en?"Stop speaking":"Zaustavi govor";test.addEventListener("click",()=>say(en?"Hello! I'm Pingu. Every step counts.":"Zdravo! Ja sam Pingu. Svaki korak se računa."));stop.addEventListener("click",()=>{if("speechSynthesis"in window)speechSynthesis.cancel();if(recognition)recognition.stop();state.textContent=en?"Speech stopped.":"Govor je zaustavljen.";});state.className="pingu-voice-visual";state.setAttribute("aria-live","polite");state.textContent=en?"Voice controls ready":"Glasovne kontrole spremne";c.append(tag,title,copy,rate,voice,test,stop,state);
-  };
   const showPhotoGuide=()=>{const c=toolCard(),en=lang==="en",tag=document.createElement("small"),title=document.createElement("strong"),list=document.createElement("ol"),note=document.createElement("p"),link=document.createElement("a");tag.textContent=en?"PHOTO PROOF GUIDE":"FOTO VODIČ ZA DOKAZ";title.textContent=en?"Make your activity proof easy to review":"Pripremi dokaz koji se lako provjerava";(en?["Open the activity in your tracking app.","Make sure the date and total distance are visible.","Include a GPS route/map when available or requested.","Keep the original screenshot; do not edit key details."]:["Otvori aktivnost u aplikaciji za praćenje.","Provjeri da su datum i ukupna distanca jasno vidljivi.","Priloži GPS rutu/mapu kada je dostupna ili potrebna.","Sačuvaj originalni snimak ekrana; ne mijenjaj ključne podatke."]).forEach(x=>{const li=document.createElement("li");li.textContent=x;list.append(li);});note.textContent=en?"Submit only through the official activity submission form. Never send private access tokens to Pingu.":"Dokaz pošalji isključivo kroz zvanični obrazac za dostavu aktivnosti. Pingu nikada ne šalji privatni pristupni token.";link.href="#dostava-aktivnosti";link.textContent=en?"Open submission":"Otvori dostavu aktivnosti";c.append(tag,title,list,note,link);};
   const showMotivation=()=>{const en=lang==="en",c=toolCard(),tag=document.createElement("small"),title=document.createElement("strong"),copy=document.createElement("p"),btn=document.createElement("button"),out=document.createElement("p");const lines=en?["A small, repeatable effort beats one perfect day.","Your pace is yours. Consistency matters more than speed.","Rest is part of training. Come back when you are ready."]:["Mali, ponovljiv napor vrijedi više od jednog savršenog dana.","Tvoj tempo je tvoj. Kontinuitet je važniji od brzine.","Odmor je dio treninga. Vrati se kada budeš spreman/spremna."];tag.textContent=en?"MOTIVATION MODE":"MOTIVACIJSKI MOD";title.textContent=en?"A little encouragement":"Malo ohrabrenja";copy.textContent=en?"Choose a short, pressure-free reminder.":"Odaberi kratku poruku bez pritiska.";btn.type="button";btn.textContent=en?"New message":"Nova poruka";btn.addEventListener("click",()=>{out.textContent=lines[Math.floor(Math.random()*lines.length)];scene?.mood("happy");});c.append(tag,title,copy,btn,out);};
   const showHelp=()=>{const c=toolCard(),en=lang==="en",tag=document.createElement("small"),title=document.createElement("strong"),copy=document.createElement("p"),links=document.createElement("div");tag.textContent=en?"HELP CENTRE":"CENTAR ZA POMOĆ";title.textContent=en?"Fast answers and safe guidance":"Brzi odgovori i sigurne upute";copy.textContent=en?"Pingu can explain registration, deadlines, eligible activities, proof and public results. Never share your private access token in chat.":"Pingu može objasniti prijavu, rokove, priznate aktivnosti, dokaze i javne rezultate. Nikada ne dijeli privatni pristupni token u chatu.";links.className="pingu-guide-links";[["FAQ","pitanja"],["Pravila","pravila"],["Dostava aktivnosti","dostava-aktivnosti"],["Kontakt","kontakt"]].forEach(([label,id])=>{const a=document.createElement("a");a.href="#"+id;a.textContent=label;links.append(a);});c.append(tag,title,copy,links);};
@@ -235,7 +226,7 @@ function createWidget(sceneFactory) {
     if(en)world.querySelectorAll("b").forEach((n,i)=>n.textContent=["Igloo","Tree","Hill","Lake"][i]);status.className="pingu-world-status";status.textContent=(en?"Your village level: ":"Nivo tvog sela: ")+Math.min(5,1+Math.floor(p.km/10))+" · "+p.km.toFixed(1)+" km";
     world.querySelectorAll("button").forEach(btn=>btn.addEventListener("click",()=>{const place=btn.dataset.world,moods={igloo:"happy",tree:"celebrate",hill:"run",lake:"dance"};scene?.mood(moods[place]);status.textContent=({igloo:en?"Pingu is warming up inside the igloo.":"Pingu se grije u iglou.",tree:en?"The tree lights are sparkling!":"Lampice na jelci svijetle!",hill:en?"Pingu is climbing the snowy hill!":"Pingu se penje uz snježno brdo!",lake:en?"A little dance on the frozen lake!":"Mali ples na zaleđenom jezeru!"})[place];}));c.append(tag,title,copy,world,status);const note=document.createElement("small");note.className="pingu-feature-note";note.textContent=en?"Decorative mini-world; no location or personal data is collected.":"Dekorativni mini-svijet; ne prikuplja lokaciju ni lične podatke.";c.append(note);
   };
-  const showTool=key=>{clearCards();if(key==="guide")showGuide();if(key==="coach")showCoach();if(key==="badges"||key==="diary")showBadges();if(key==="calendar")showCalendar();if(key==="insights")showInsights();if(key==="world")showWinterWorld();if(key==="style")showStyle();if(key==="challenge")showChallenge();if(key==="quiz")showQuiz();if(key==="reminder")showReminder();if(key==="help")showHelp();if(key==="voice")showVoice();if(key==="photo")showPhotoGuide();if(key==="motivation")showMotivation();$("[data-cards]").scrollTop=0;};
+  const showTool=key=>{clearCards();if(key==="guide")showGuide();if(key==="coach")showCoach();if(key==="badges"||key==="diary")showBadges();if(key==="calendar")showCalendar();if(key==="insights")showInsights();if(key==="world")showWinterWorld();if(key==="style")showStyle();if(key==="challenge")showChallenge();if(key==="quiz")showQuiz();if(key==="reminder")showReminder();if(key==="help")showHelp();if(key==="photo")showPhotoGuide();if(key==="motivation")showMotivation();$("[data-cards]").scrollTop=0;};
 
   const addActionCard = (eyebrow, title, description, href, action) => {
     const card=document.createElement("article"); card.className="pingu-action-card";
@@ -400,15 +391,6 @@ function createWidget(sceneFactory) {
     }
     $("[data-messages]").scrollTop=$("[data-messages]").scrollHeight;
   };
-  const say = text => {
-    if (!voiceEnabled || !("speechSynthesis" in window)) return;
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text); u.lang = lang === "en" ? "en-US" : "bs-BA"; u.rate = Number(safeStorage.get("pingu-voice-rate")) || .94; u.pitch = 1.1;
-    const voices = speechSynthesis.getVoices();
-    const chosen=safeStorage.get("pingu-voice-name");const v=(chosen?voices.find(x=>x.name===chosen):null)||voices.find(x => x.lang.toLowerCase().startsWith(lang)) || (lang === "bs" ? voices.find(x => /hr|sr/i.test(x.lang)) : null);
-    if (v) u.voice = v;
-    const stage=$("[data-stage]");stage.classList.add("pingu-speaking");u.onstart=()=>{$("[data-status]").textContent=lang==="en"?"Pingu is speaking…":"Pingu govori…";};u.onend=()=>{stage.classList.remove("pingu-speaking");scene?.mood("idle");$("[data-status]").textContent=lang==="en"?"Ready to chat":"Tu sam za razgovor";};u.onerror=()=>stage.classList.remove("pingu-speaking");scene?.mood("talk");speechSynthesis.speak(u);
-  };
   const refreshLang = () => {
     lang = lang === "en" ? "en" : "bs"; safeStorage.set("pingu-language", lang);
     $("[data-lang]").value = lang; $("[data-subtitle]").textContent = lang === "en" ? "Your race friend" : "Tvoj prijatelj na trci";
@@ -416,7 +398,7 @@ function createWidget(sceneFactory) {
     const prompts = $("[data-prompts]"); prompts.replaceChildren();
     words[lang].prompts.forEach(label => { const button = document.createElement("button"); button.type = "button"; button.textContent = label; button.addEventListener("click", () => send(label)); prompts.appendChild(button); });
     $("[data-hint]").textContent = lang === "en" ? "Tap me and see how I react!" : "Dodirni me i pogledaj kako reagujem!";
-    $("[data-tool=calendar]").textContent=lang==="en"?"Calendar":"Kalendar";$("[data-tool=insights]").textContent=lang==="en"?"Insights":"Analitika";$("[data-tool=world]").textContent=lang==="en"?"Winter world":"Zimski svijet";$("[data-tool=guide]").textContent=lang==="en"?"Guide":"Vodič";$("[data-tool=coach]").textContent=lang==="en"?"Coach":"Trener";$("[data-tool=badges]").textContent=lang==="en"?"Badges":"Značke";$("[data-tool=style]").textContent=lang==="en"?"Look":"Izgled";$("[data-tool=dance]").textContent=lang==="en"?"Dance":"Zapleši";$("[data-tool=diary]").textContent=lang==="en"?"Diary":"Dnevnik";$("[data-tool=challenge]").textContent=lang==="en"?"Challenge":"Izazov";$("[data-tool=quiz]").textContent=lang==="en"?"Quiz":"Kviz";$("[data-tool=reminder]").textContent=lang==="en"?"Remind":"Podsjetnik";$("[data-tool=help]").textContent=lang==="en"?"Help":"Pomoć";$("[data-tool=photo]").textContent=lang==="en"?"Photo proof":"Foto vodič";$("[data-tool=motivation]").textContent=lang==="en"?"Motivate":"Motivacija";$("[data-tool=voice]").textContent=lang==="en"?"Voice":"Glas";$("[data-tool=calendar]").textContent=lang==="en"?"Calendar":"Kalendar";$("[data-tool=insights]").textContent=lang==="en"?"Insights":"Analitika";$("[data-tool=world]").textContent=lang==="en"?"Winter world":"Zimski svijet";$("[data-voice-toggle]").textContent=voiceEnabled?"🔊":"🔇";
+    $("[data-tool=calendar]").textContent=lang==="en"?"Calendar":"Kalendar";$("[data-tool=insights]").textContent=lang==="en"?"Insights":"Analitika";$("[data-tool=world]").textContent=lang==="en"?"Winter world":"Zimski svijet";$("[data-tool=guide]").textContent=lang==="en"?"Guide":"Vodič";$("[data-tool=coach]").textContent=lang==="en"?"Coach":"Trener";$("[data-tool=badges]").textContent=lang==="en"?"Badges":"Značke";$("[data-tool=style]").textContent=lang==="en"?"Look":"Izgled";$("[data-tool=dance]").textContent=lang==="en"?"Dance":"Zapleši";$("[data-tool=diary]").textContent=lang==="en"?"Diary":"Dnevnik";$("[data-tool=challenge]").textContent=lang==="en"?"Challenge":"Izazov";$("[data-tool=quiz]").textContent=lang==="en"?"Quiz":"Kviz";$("[data-tool=reminder]").textContent=lang==="en"?"Remind":"Podsjetnik";$("[data-tool=help]").textContent=lang==="en"?"Help":"Pomoć";$("[data-tool=photo]").textContent=lang==="en"?"Photo proof":"Foto vodič";$("[data-tool=motivation]").textContent=lang==="en"?"Motivate":"Motivacija";$("[data-tool=calendar]").textContent=lang==="en"?"Calendar":"Kalendar";$("[data-tool=insights]").textContent=lang==="en"?"Insights":"Analitika";$("[data-tool=world]").textContent=lang==="en"?"Winter world":"Zimski svijet";
   };
   const touch = zone => {
     const reactions = {
@@ -462,8 +444,19 @@ function createWidget(sceneFactory) {
         console.warn("Pingu endpoint rejected the request:", data.error || res.status);
       }
     } catch (e) { console.warn("Pingu endpoint unavailable", e); }
-    const found = words[lang].replies.find(([re]) => re.test(text));
-    return found ? found[1] : (lang === "en" ? "That's interesting! Tell me a little more. I'm always here to cheer you on!" : "Baš zanimljivo! Ispričaj mi još malo. Uvijek sam tu da navijam za tebe!");
+    const normalized = text.normalize("NFC").toLocaleLowerCase(lang === "en" ? "en" : "bs-BA");
+    const found = words[lang].replies.find(([re]) => re.test(normalized));
+    if (found) {
+      const variants = Array.isArray(found[1]) ? found[1] : [found[1]];
+      const previous = [...conversation].reverse().find(item => item.role === "assistant")?.content || "";
+      const alternatives = variants.filter(item => item !== previous);
+      const pool = alternatives.length ? alternatives : variants;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+    const fallbacks = lang === "en"
+      ? ["I want to make sure I understand. Is this about registration, the deadline, activity proof, or your training plan?", "That is worth exploring. Tell me one more detail and I will point you in the right direction.", "I may need a little more context. Is this about the race itself or your own activity?"]
+      : ["Želim biti siguran da sam te dobro razumio. Pitaš li za prijavu, rok, dokaz aktivnosti ili plan treninga?", "To vrijedi malo detaljnije razjasniti. Napiši mi još jedan detalj pa ću te usmjeriti.", "Treba mi još malo konteksta. Odnosi li se pitanje na samu trku ili na tvoju aktivnost?"];
+    return fallbacks[Math.floor(Math.random() * fallbacks.length)];
   };
   const conversationStorageKey = "pingu-conversation-v1";
   const persistConversation = () => safeStorage.set(conversationStorageKey, JSON.stringify(conversation.slice(-12)));
@@ -494,7 +487,7 @@ function createWidget(sceneFactory) {
       const answer = await reply(text); hideTyping(); conversation.push({ role: "assistant", content: answer });
       if (conversation.length > 12) conversation.splice(0, conversation.length - 12);
       persistConversation();
-      msg(answer,"pingu");await renderCards(text);const lower=answer.toLocaleLowerCase("bs-BA");scene?.mood(/bravo|čestit|uspje|odlično|great|congrat|correct/i.test(lower)?"celebrate":/pitan|provjer|razmis|think|kako|how/i.test(lower)?"think":"happy");$("[data-status]").textContent=lang==="en"?"Ready to chat":"Tu sam za razgovor";say(answer);
+      msg(answer,"pingu");await renderCards(text);const lower=answer.toLocaleLowerCase("bs-BA");scene?.mood(/bravo|čestit|uspje|odlično|great|congrat|correct/i.test(lower)?"celebrate":/pitan|provjer|razmis|think|kako|how/i.test(lower)?"think":"happy");$("[data-status]").textContent=lang==="en"?"Ready to chat":"Tu sam za razgovor";
     } catch (error) {
       console.warn("Pingu message could not be completed:", error);
       msg(lang === "en" ? "I lost the connection for a moment. Please try again." : "Veza mi je na trenutak pobjegla. Pokušaj ponovo.", "pingu");
@@ -520,7 +513,7 @@ function createWidget(sceneFactory) {
       if (!opened || document.hidden) return;
       ambientIndex = (ambientIndex + 1) % ambientScenes.length;
       stage.dataset.scenery = ambientScenes[ambientIndex];
-      if (sending || recognition || $("[data-input]").value.trim() || ("speechSynthesis" in window && speechSynthesis.speaking)) return;
+      if (sending || $("[data-input]").value.trim()) return;
       const line = ambientMessages[lang][Math.floor(Math.random() * ambientMessages[lang].length)];
       msg(line, "pingu");
       scene?.mood("wave");
@@ -549,7 +542,7 @@ function createWidget(sceneFactory) {
   };
   const close = () => {
     opened = false; stopAmbient(); $(".pingu-panel").hidden = true; $(".pingu-launcher").setAttribute("aria-expanded", "false"); scene?.pause();
-    if (recognition) recognition.stop();$("[data-mic]").classList.remove("is-listening");$("[data-stage]").classList.remove("pingu-listening","pingu-speaking");if ("speechSynthesis" in window) speechSynthesis.cancel();
+    
   };
   $(".pingu-launcher").addEventListener("click", () => opened ? close() : open());
   document.addEventListener("keydown", e => { if (e.key === "Escape" && opened) close(); });
@@ -563,27 +556,17 @@ function createWidget(sceneFactory) {
   });
   $("[data-lang]").value = lang; $("[data-lang]").addEventListener("change", e => { lang = e.target.value; refreshLang(); });
   $("[data-form]").addEventListener("submit", e => { e.preventDefault(); send($("[data-input]").value); });
-  $("[data-mic]").addEventListener("click", () => {
-    const API = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!API) { $("[data-status]").textContent = words[lang].micError; return; }
-    if (recognition) { recognition.stop(); recognition = null; return; }
-    recognition = new API(); recognition.lang = lang === "en" ? "en-US" : "bs-BA"; recognition.interimResults = true; recognition.continuous = false;$("[data-mic]").classList.add("is-listening");$("[data-stage]").classList.add("pingu-listening");
-    recognition.onresult = e => { const result=e.results[e.results.length-1]; if(result.isFinal) send(result[0].transcript); else $("[data-status]").textContent=result[0].transcript; };
-    recognition.onerror = () => { $("[data-status]").textContent = words[lang].micError; };
-    recognition.onend = () => { recognition = null;$("[data-mic]").classList.remove("is-listening");$("[data-stage]").classList.remove("pingu-listening");$("[data-status]").textContent=lang==="en"?"Ready to chat":"Tu sam za razgovor"; };
-    recognition.start(); $("[data-status]").textContent = lang === "en" ? "Listening…" : "Slušam…";
-  });
+
 
   ["calendar","insights","world"].forEach(key=>$("[data-tool="+key+"]").addEventListener("click",()=>showTool(key)));
   $("[data-tool=guide]").addEventListener("click",()=>showTool("guide"));
-  ["photo","motivation","voice"].forEach(key=>$("[data-tool="+key+"]").addEventListener("click",()=>showTool(key)));
+  ["photo","motivation"].forEach(key=>$("[data-tool="+key+"]").addEventListener("click",()=>showTool(key)));
   ["diary","challenge","quiz","reminder","help"].forEach(key=>$("[data-tool="+key+"]").addEventListener("click",()=>showTool(key)));
   
   $("[data-tool=coach]").addEventListener("click",()=>showTool("coach"));
   $("[data-tool=badges]").addEventListener("click",()=>showTool("badges"));
   $("[data-tool=style]").addEventListener("click",()=>showTool("style"));
   $("[data-tool=dance]").addEventListener("click",()=>{scene?.mood("dance");$("[data-status]").textContent=lang==="en"?"Pingu is dancing!":"Pingu pleše!";});
-  $("[data-voice-toggle]").addEventListener("click",()=>{voiceEnabled=!voiceEnabled;safeStorage.set("pingu-voice",voiceEnabled?"on":"off");if(!voiceEnabled&&"speechSynthesis"in window)speechSynthesis.cancel();refreshLang();});
 
   $("[data-stage]").addEventListener("pingu-touch", e => touch(e.detail.zone));
   refreshLang();
