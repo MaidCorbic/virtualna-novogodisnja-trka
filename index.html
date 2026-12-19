@@ -51,7 +51,6 @@
   <link rel="stylesheet" href="./participant-bib.css?v=20261210-05">
   <link rel="stylesheet" href="./participant-dashboard-login.css?v=20261216-25">
   <link rel="preload" as="style" href="./public-notice.css?v=20261204-16" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="stylesheet" href="./progress-notice-modal.css?v=20261219-01">
   <noscript><link rel="stylesheet" href="./public-notice.css?v=20261204-16"></noscript>
   <link rel="preload" as="style" href="./community-achievements.css?v=20261204-16" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="./community-achievements.css?v=20261204-16"></noscript>
@@ -397,98 +396,6 @@
   <link rel="stylesheet" href="./header-alignment-fix.css?v=20261217-01">
   <link rel="stylesheet" href="./pingu-widget.css?v=20261219-16">
 
-<style id="public-leaderboard-name-final-fix">
-/* Consistent public leaderboard layout on desktop and narrow browser windows.
-   Keep all six data columns readable; scroll the table instead of crushing cells. */
-html body #poredak .leaderboard-table-wrap {
-  display: block !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  overflow-x: auto !important;
-  overflow-y: visible !important;
-  -webkit-overflow-scrolling: touch !important;
-  overscroll-behavior-x: contain !important;
-  scrollbar-width: thin !important;
-}
-html body #poredak .leaderboard-table {
-  display: table !important;
-  width: 100% !important;
-  min-width: 1180px !important;
-  max-width: none !important;
-  table-layout: fixed !important;
-}
-html body #poredak .leaderboard-table th,
-html body #poredak .leaderboard-table td {
-  box-sizing: border-box !important;
-  min-width: 0 !important;
-  padding: 11px 10px !important;
-  vertical-align: middle !important;
-}
-html body #poredak .leaderboard-table th:nth-child(1),
-html body #poredak .leaderboard-table td:nth-child(1) { width: 58px !important; }
-html body #poredak .leaderboard-table th:nth-child(2),
-html body #poredak .leaderboard-table td:nth-child(2) { width: 430px !important; }
-html body #poredak .leaderboard-table th:nth-child(3),
-html body #poredak .leaderboard-table td:nth-child(3) { width: 185px !important; }
-html body #poredak .leaderboard-table th:nth-child(4),
-html body #poredak .leaderboard-table td:nth-child(4) { width: 140px !important; }
-html body #poredak .leaderboard-table th:nth-child(5),
-html body #poredak .leaderboard-table td:nth-child(5) { width: 160px !important; }
-html body #poredak .leaderboard-table th:nth-child(6),
-html body #poredak .leaderboard-table td:nth-child(6) { width: 207px !important; }
-html body #poredak .leaderboard-table th {
-  white-space: normal !important;
-  overflow-wrap: normal !important;
-  word-break: normal !important;
-}
-html body #poredak .leaderboard-table td:nth-child(2) {
-  white-space: nowrap !important;
-  overflow: visible !important;
-}
-html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-name-and-bib {
-  display: inline-flex !important;
-  flex-flow: row nowrap !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  gap: 7px !important;
-  width: max-content !important;
-  min-width: max-content !important;
-  max-width: none !important;
-  white-space: nowrap !important;
-  overflow: visible !important;
-}
-html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-participant-name {
-  display: inline-block !important;
-  flex: 0 0 auto !important;
-  width: auto !important;
-  min-width: 0 !important;
-  max-width: 250px !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-  white-space: nowrap !important;
-  overflow-wrap: normal !important;
-  word-break: normal !important;
-  text-decoration: none !important;
-}
-html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-bib-number,
-html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-finisher-badge,
-html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-bib-download,
-html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-diploma-icon {
-  display: inline-flex !important;
-  flex: 0 0 auto !important;
-  white-space: nowrap !important;
-}
-html body #poredak .leaderboard-table td.leaderboard-club-cell {
-  overflow-wrap: anywhere !important;
-  word-break: normal !important;
-  white-space: normal !important;
-}
-/* A completed distance is a positive achievement, never a crossed-out name. */
-html body #poredak .leaderboard-table tbody tr.leaderboard-participant-finisher .leaderboard-participant-name {
-  text-decoration: none !important;
-}
-</style>
-
 </head>
 <body>
 
@@ -496,7 +403,6 @@ html body #poredak .leaderboard-table tbody tr.leaderboard-participant-finisher 
 
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <span class="ny-progress__fill" id="ny-progress-fill"></span>
-    <span class="ny-progress__label" id="ny-progress-label" aria-hidden="true">0%</span>
   </div>
   <div class="snow-layer" aria-hidden="true"></div>
   <div class="aurora-sky-layer" id="aurora-sky-layer" aria-hidden="true"><div class="aurora-ribbon aurora-ribbon-one"></div><div class="aurora-ribbon aurora-ribbon-two"></div><div class="aurora-ribbon aurora-ribbon-three"></div><div class="starfield-layer" id="starfield-layer"></div></div>
@@ -2239,7 +2145,7 @@ html body #poredak .leaderboard-table tbody tr.leaderboard-participant-finisher 
 
 
 
-  <aside class="baric-notice" id="baric-notice" role="dialog" aria-label="Obavijesti organizatora i memorijalna obavijest povodom tragedije u Bariču" aria-modal="true" hidden>
+  <aside class="baric-notice" id="baric-notice" role="dialog" aria-label="Obavijesti organizatora i memorijalna obavijest povodom tragedije u Bariču" aria-modal="false" hidden>
     <div class="baric-notice__topline">
       <span>POSEBNA OBAVIJEST · 12.12.2026.</span>
       <button type="button" class="baric-notice__close" id="baric-notice-close" aria-label="Zatvori obavijest">×</button>
