@@ -633,3 +633,14 @@ html[data-theme="dark"] #pingu-mascot .pingu-feature-card>p,html[data-theme="dar
 }
 @media(max-height:620px){#pingu-mascot .pingu-panel{height:calc(100dvh - 78px);min-height:0}#pingu-mascot .pingu-stage{flex-basis:76px;min-height:72px;height:76px}#pingu-mascot .pingu-toolbar{max-height:88px}}
 @media(prefers-reduced-motion:reduce){#pingu-mascot .pingu-panel *,#pingu-mascot .pingu-launcher{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Anchor the floating launcher to the viewport corner so it remains reachable
+   while the chat panel is open on desktop and touch devices. */
+#pingu-mascot{width:68px;height:68px}
+#pingu-mascot>.pingu-launcher{position:absolute;right:0;bottom:0;z-index:5;touch-action:manipulation}
+#pingu-mascot>.pingu-panel{right:0;bottom:84px;z-index:4;pointer-events:auto}
+@media(max-width:480px){
+  #pingu-mascot{width:60px;height:60px}
+  #pingu-mascot>.pingu-launcher{width:60px;height:60px}
+  #pingu-mascot>.pingu-panel{right:0;bottom:72px}
+}
