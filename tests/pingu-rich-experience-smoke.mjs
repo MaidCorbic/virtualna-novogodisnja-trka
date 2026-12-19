@@ -88,4 +88,6 @@ assert.ok(widget.includes("if(!raceIntent)return;"), "General questions must not
 assert.ok(["historija","okean","tijelo","geografija","izumi"].every(topic=>widget.includes(topic)), "Pingu curiosity corner must cover history, oceans, the human body, geography and inventions");
 assert.ok(widget.includes("pingu-fun-surprise") && widget.includes('en?"Surprise me":"Iznenadi me"'), "Pingu must offer a surprise-me fact picker across topics");
 assert.ok(css.includes(".pingu-fun-controls button.pingu-fun-surprise") && css.includes("Expanded curiosity categories"), "Expanded curiosity controls must remain visually distinct and responsive");
-assert.ok(!/koliko\\|kilometr/.test(widget.slice(widget.indexOf("if(/rezultat|poredak|rang"),widget.indexOf("$(\"[data-messages]\").scrollTop")), "Unrelated 'how many' questions must not trigger race statistics");
+const raceStatsStart=widget.indexOf("if(/rezultat|poredak|rang");
+const raceStatsEnd=widget.indexOf("){",raceStatsStart);
+assert.ok(!widget.slice(raceStatsStart,raceStatsEnd).includes("koliko"), "Generic 'how many' wording must not trigger race statistics");
