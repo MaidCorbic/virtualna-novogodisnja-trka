@@ -763,3 +763,9 @@ html[data-theme="dark"] #pingu-mascot .pingu-prompts button:first-child,html[dat
 #pingu-mascot .pingu-fun-controls button.pingu-fun-surprise{background:linear-gradient(135deg,#087d91,#075677)!important;border-color:#087d91;color:#fff!important;box-shadow:0 3px 10px rgba(8,91,120,.18)}
 html[data-theme="dark"] #pingu-mascot .pingu-fun-controls button.pingu-fun-surprise,html[data-palette="dark"] #pingu-mascot .pingu-fun-controls button.pingu-fun-surprise{background:linear-gradient(135deg,#087d91,#075677)!important;color:#fff!important}
 @media(max-width:480px){#pingu-mascot .pingu-fun-controls{max-height:126px;gap:5px}#pingu-mascot .pingu-fun-controls button{min-height:32px;padding:6px 9px;font-size:10px}}
+
+/* Pingu curiosity refresh: topic label and a dedicated random-topic action. */
+#pingu-mascot .pingu-fun-result .pingu-fun-topic{display:inline-flex;align-items:center;margin:0 0 7px;padding:4px 9px;border-radius:999px;background:rgba(18,112,139,.11);color:#17617a;font-size:10px;font-weight:850;letter-spacing:.06em;text-transform:uppercase}
+#pingu-mascot .pingu-fun-controls button.pingu-fun-all{border-color:rgba(25,132,143,.42);background:linear-gradient(135deg,#e5f7f8,#d9eef7);color:#14556d;font-weight:850}
+html[data-theme="dark"] #pingu-mascot .pingu-fun-result .pingu-fun-topic{background:rgba(90,190,208,.16);color:#a9e7ef}
+html[data-theme="dark"] #pingu-mascot .pingu-fun-controls button.pingu-fun-all{background:linear-gradient(135deg,#173f50,#1b465a);color:#d6f6fa;border-color:#39788a}
