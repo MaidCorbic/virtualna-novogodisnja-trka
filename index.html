@@ -395,6 +395,52 @@
   <link rel="stylesheet" href="./participant-name-desktop-fix.css?v=20261217-01">
   <link rel="stylesheet" href="./header-alignment-fix.css?v=20261217-01">
   <link rel="stylesheet" href="./pingu-widget.css?v=20261219-16">
+
+<style id="public-leaderboard-name-final-fix">
+/* This is deliberately inline and after every linked stylesheet so older
+   responsive rules cannot turn participant names into vertical character stacks. */
+html body #poredak .leaderboard-table { table-layout: auto !important; }
+html body #poredak .leaderboard-table th:nth-child(2),
+html body #poredak .leaderboard-table td:nth-child(2) {
+  min-width: 260px !important;
+  width: 30% !important;
+  overflow: visible !important;
+}
+html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-name-and-bib {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  writing-mode: horizontal-tb !important;
+}
+html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-participant-name,
+html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-participant-name * {
+  display: inline !important;
+  float: none !important;
+  position: static !important;
+  width: auto !important;
+  min-width: max-content !important;
+  max-width: none !important;
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  hyphens: none !important;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+}
+@media (max-width: 900px) {
+  html body #poredak .leaderboard-table th:nth-child(2),
+  html body #poredak .leaderboard-table td:nth-child(2) {
+    min-width: 230px !important;
+    width: 230px !important;
+  }
+}
+</style>
+
 </head>
 <body>
 
