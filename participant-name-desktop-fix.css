@@ -133,3 +133,102 @@ html body #rezultati #poredak .leaderboard-table td:nth-child(2) .leaderboard-di
   flex: 0 0 auto !important;
   white-space: nowrap !important;
 }
+
+
+/* Phone leaderboard: use a genuinely scrollable table instead of squeezing six
+   desktop columns into a phone width. Identity, bib and diploma stay together. */
+@media (max-width: 900px) {
+  html body #glavni-sadrzaj #rezultati #poredak {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-inline: auto !important;
+    box-sizing: border-box !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search *,
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table-wrap {
+    box-sizing: border-box !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table-wrap {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    overscroll-behavior-x: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: auto !important;
+    scrollbar-color: #c6a56b #e5edf2 !important;
+    padding-bottom: 10px !important;
+    border-radius: 12px !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table {
+    width: 1040px !important;
+    min-width: 1040px !important;
+    max-width: none !important;
+    table-layout: fixed !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table th,
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td {
+    min-width: 0 !important;
+    padding: 10px 9px !important;
+    vertical-align: middle !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table th:nth-child(1),
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(1) { width: 54px !important; }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table th:nth-child(2),
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(2) { width: 370px !important; }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table th:nth-child(3),
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(3) { width: 190px !important; }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table th:nth-child(4),
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(4) { width: 110px !important; }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table th:nth-child(5),
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(5) { width: 120px !important; }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table th:nth-child(6),
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(6) { width: 196px !important; }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(2) {
+    white-space: nowrap !important;
+    overflow: visible !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(2) .leaderboard-name-and-bib {
+    display: inline-flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 7px !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    white-space: nowrap !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(2) .leaderboard-participant-name {
+    display: inline-block !important;
+    flex: 0 0 auto !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(2) .leaderboard-bib-number,
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(2) .leaderboard-finisher-badge,
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(2) .leaderboard-bib-download,
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td:nth-child(2) .leaderboard-diploma-icon {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table td.leaderboard-club-cell {
+    overflow-wrap: anywhere !important;
+    white-space: normal !important;
+  }
+}
