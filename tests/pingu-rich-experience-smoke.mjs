@@ -67,6 +67,7 @@ for (const category of ["race", "progress", "fun", "personal"]) {
 }
 assert.ok(widget.includes('class="pingu-tool-category"') && widget.includes('class="pingu-tool-items"'), "Pingu tools must be grouped into collapsible categories");
 assert.ok(css.includes("#pingu-mascot .pingu-stage{") && css.includes("flex-basis:96px"), "Pingu stage must be compact on mobile");
+assert.ok(css.includes("#pingu-mascot .pingu-panel[hidden]{display:none!important}"), "The hidden chat panel must stay closed despite ID-scoped layout rules");
 assert.ok(css.includes("#pingu-mascot .pingu-messages{") && css.includes("flex:1 1 auto"), "Conversation must retain flexible priority space");
 assert.ok(css.includes("#pingu-mascot .pingu-feature-card,") && css.includes("#pingu-mascot .pingu-action-card"), "Pingu cards must share a unified component system");
 assert.ok(css.includes("prefers-reduced-motion:reduce") && css.includes("#pingu-mascot .pingu-tool-category>summary:focus-visible"), "Pingu navigation must support reduced motion and keyboard focus");
