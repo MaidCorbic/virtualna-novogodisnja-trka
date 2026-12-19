@@ -87,6 +87,10 @@ try {
     page.on("pageerror", error => errors.push(error.message));
     await installRoutes(page);
     await page.goto(base, { waitUntil: "domcontentloaded" });
+    // Hide the floating assistant so it cannot intercept participant dashboard controls.
+    await page.locator("#pingu-mascot").evaluate(el => {
+      if (el) { el.hidden = true; el.style.display = "none"; el.setAttribute("aria-hidden", "true"); }
+    });
     await page.locator("#baric-notice").evaluate(el => {
       if (el) { el.hidden = true; el.setAttribute("aria-hidden", "true"); }
     });

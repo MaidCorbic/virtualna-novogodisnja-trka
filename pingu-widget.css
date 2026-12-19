@@ -578,3 +578,58 @@ html[data-theme="dark"] .pingu-static-copy span,html[data-palette="dark"] .pingu
 @media(prefers-reduced-motion:reduce){
   .pingu-panel>header button.pingu-header-icon{transition:none!important}
 }
+
+/* Pingu 9.0 — compact navigation, conversation-first layout and unified components. */
+#pingu-mascot .pingu-panel{height:min(790px,calc(100dvh - 76px));min-height:min(440px,calc(100dvh - 76px));display:flex}
+#pingu-mascot .pingu-stage{flex:0 0 118px;min-height:108px;height:118px;padding:10px 16px;gap:12px}
+#pingu-mascot .pingu-stage .pingu-static-avatar{width:76px;height:76px;min-width:76px;font-size:43px}
+#pingu-mascot .pingu-stage .pingu-static-orbit{width:84px;height:84px;flex:0 0 84px}
+#pingu-mascot .pingu-stage .pingu-static-copy strong{font-size:17px}
+#pingu-mascot .pingu-stage .pingu-static-copy span{font-size:10px;line-height:1.35}
+#pingu-mascot .pingu-stage small{bottom:5px;font-size:9px;padding:4px 8px}
+#pingu-mascot .pingu-toolbar{display:flex;flex:0 0 auto;flex-direction:column;gap:5px;max-height:132px;padding:7px 10px;overflow-x:hidden;overflow-y:auto;background:linear-gradient(180deg,#edf5f8,#e8f1f5);border-bottom:1px solid #d7e5eb;scrollbar-width:thin}
+#pingu-mascot .pingu-tool-category{min-width:0}
+#pingu-mascot .pingu-tool-category>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:30px;padding:5px 10px;border:1px solid #d1e2e9;border-radius:9px;background:rgba(255,255,255,.78);color:#28556b;font:800 10px/1.2 Inter,system-ui,sans-serif;letter-spacing:.035em;list-style:none;cursor:pointer;user-select:none}
+#pingu-mascot .pingu-tool-category>summary::-webkit-details-marker{display:none}
+#pingu-mascot .pingu-tool-category>summary:after{content:"＋";font-size:12px;color:#43889a}
+#pingu-mascot .pingu-tool-category[open]>summary:after{content:"−"}
+#pingu-mascot .pingu-tool-items{display:flex;flex-wrap:wrap;gap:5px;padding:6px 2px 2px}
+#pingu-mascot .pingu-toolbar .pingu-tool-items button{min-height:30px;padding:6px 9px;border-radius:9px;font-size:9.5px;box-shadow:0 2px 6px rgba(16,54,74,.045)}
+#pingu-mascot .pingu-messages{flex:1 1 auto;min-height:76px;padding:12px 13px;gap:9px}
+#pingu-mascot .pingu-bubble{max-width:min(92%,370px);padding:11px 13px;border-radius:15px;font-size:13px;line-height:1.58}
+#pingu-mascot .pingu-bubble.pingu{border-bottom-left-radius:5px}
+#pingu-mascot .pingu-bubble.user{border-bottom-right-radius:5px}
+#pingu-mascot .pingu-cards{flex:0 1 auto;max-height:30%;padding:0 11px 8px}
+#pingu-mascot .pingu-feature-card,#pingu-mascot .pingu-action-card,#pingu-mascot .pingu-stats-card,#pingu-mascot .pingu-tool-card{border:1px solid #d9e6ec;border-radius:14px;background:linear-gradient(145deg,#fff,#f5f9fb);box-shadow:0 5px 16px rgba(17,58,78,.055)}
+#pingu-mascot .pingu-feature-card{padding:13px}
+#pingu-mascot .pingu-feature-card>strong,#pingu-mascot .pingu-action-card>strong,#pingu-mascot .pingu-stats-card>strong{font-size:14px;line-height:1.35}
+#pingu-mascot .pingu-feature-card>p,#pingu-mascot .pingu-action-card>p{font-size:11.5px;line-height:1.5}
+#pingu-mascot .pingu-prompts{padding:7px 11px;gap:6px}
+#pingu-mascot .pingu-prompts button{min-height:32px;padding:7px 10px;font-size:9.5px}
+#pingu-mascot .pingu-status{padding:2px 13px 5px;font-size:9px}
+#pingu-mascot .pingu-panel form{margin:0 10px;padding:5px;border-radius:14px}
+#pingu-mascot .pingu-panel form input{height:38px;font-size:13px}
+#pingu-mascot .pingu-note{padding:5px 11px 7px;font-size:9px}
+#pingu-mascot .pingu-tool-category>summary:focus-visible,#pingu-mascot .pingu-toolbar button:focus-visible{outline:3px solid #e7ad43;outline-offset:2px}
+html[data-theme="dark"] #pingu-mascot .pingu-toolbar,html[data-palette="dark"] #pingu-mascot .pingu-toolbar{background:#102838;border-color:#294b5d}
+html[data-theme="dark"] #pingu-mascot .pingu-tool-category>summary,html[data-palette="dark"] #pingu-mascot .pingu-tool-category>summary{background:#18394c;border-color:#365c70;color:#e3f2f7}
+html[data-theme="dark"] #pingu-mascot .pingu-feature-card,html[data-theme="dark"] #pingu-mascot .pingu-action-card,html[data-theme="dark"] #pingu-mascot .pingu-stats-card,html[data-theme="dark"] #pingu-mascot .pingu-tool-card,html[data-palette="dark"] #pingu-mascot .pingu-feature-card,html[data-palette="dark"] #pingu-mascot .pingu-action-card,html[data-palette="dark"] #pingu-mascot .pingu-stats-card,html[data-palette="dark"] #pingu-mascot .pingu-tool-card{background:linear-gradient(145deg,#18394b,#122e40);border-color:#31576b;color:#e8f2f7}
+html[data-theme="dark"] #pingu-mascot .pingu-feature-card>strong,html[data-theme="dark"] #pingu-mascot .pingu-action-card>strong,html[data-theme="dark"] #pingu-mascot .pingu-stats-card>strong,html[data-palette="dark"] #pingu-mascot .pingu-feature-card>strong,html[data-palette="dark"] #pingu-mascot .pingu-action-card>strong,html[data-palette="dark"] #pingu-mascot .pingu-stats-card>strong{color:#f1f7fa}
+html[data-theme="dark"] #pingu-mascot .pingu-feature-card>p,html[data-theme="dark"] #pingu-mascot .pingu-action-card>p,html[data-palette="dark"] #pingu-mascot .pingu-feature-card>p,html[data-palette="dark"] #pingu-mascot .pingu-action-card>p{color:#c2d4df}
+@media(max-width:480px){
+#pingu-mascot .pingu-panel{right:-2px;bottom:72px;width:min(390px,calc(100vw - 24px));height:min(690px,calc(100dvh - 84px));min-height:min(390px,calc(100dvh - 84px));border-radius:21px}
+#pingu-mascot .pingu-stage{flex-basis:96px;min-height:90px;height:96px;padding:7px 12px;gap:9px}
+#pingu-mascot .pingu-stage .pingu-static-orbit{width:68px;height:68px;flex-basis:68px}
+#pingu-mascot .pingu-stage .pingu-static-avatar{width:62px;height:62px;min-width:62px;font-size:36px}
+#pingu-mascot .pingu-stage .pingu-static-copy strong{font-size:15px}
+#pingu-mascot .pingu-stage .pingu-static-copy span{font-size:9px}
+#pingu-mascot .pingu-toolbar{max-height:112px;padding:6px 8px;gap:4px}
+#pingu-mascot .pingu-tool-category>summary{min-height:28px;padding:4px 9px;font-size:9px}
+#pingu-mascot .pingu-tool-items{gap:4px;padding:5px 2px 1px}
+#pingu-mascot .pingu-toolbar .pingu-tool-items button{min-height:29px;padding:6px 8px;font-size:9px}
+#pingu-mascot .pingu-messages{padding:10px;gap:8px}
+#pingu-mascot .pingu-cards{max-height:27%;padding-inline:9px}
+#pingu-mascot .pingu-prompts{padding:6px 9px}
+}
+@media(max-height:620px){#pingu-mascot .pingu-panel{height:calc(100dvh - 78px);min-height:0}#pingu-mascot .pingu-stage{flex-basis:76px;min-height:72px;height:76px}#pingu-mascot .pingu-toolbar{max-height:88px}}
+@media(prefers-reduced-motion:reduce){#pingu-mascot .pingu-panel *,#pingu-mascot .pingu-launcher{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
