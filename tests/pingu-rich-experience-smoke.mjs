@@ -26,6 +26,9 @@ assert.ok(widget.includes("const fresh = variants.filter") && widget.includes("p
 assert.ok(!/speechSynthesis|SpeechSynthesisUtterance|SpeechRecognition|data-mic|data-voice-toggle|showVoice|recognition/.test(widget), "Pingu must not contain voice input or synthetic speech");
 assert.ok(!widget.includes("requestAnimationFrame") && !widget.includes("startAmbient") && !widget.includes("ambientMessages"), "Pingu must not run animation loops or inject unsolicited ambient messages");
 assert.ok(widget.includes('data-hint') && widget.includes('data-lang'), "Mascot copy and language switching hooks must remain available");
+const toolbarTools = [...widget.matchAll(/data-tool="([a-z-]+)"/g)].map(match => match[1]);
+const referencedTools = [...widget.matchAll(/\$\("\[data-tool=([a-z-]+)\]"\)/g)].map(match => match[1]);
+assert.ok(referencedTools.every(tool => toolbarTools.includes(tool)), "Language refresh must only target toolbar controls that exist");
 
 assert.ok(css.includes(".pingu-static-orbit") && css.includes("@keyframes pingu-idle-bob"), "Pingu must have a circular, subtle idle animation");
 assert.ok(widget.includes("5 * 60 * 1000") && widget.includes("chatPalettes"), "Chat palette must rotate every five minutes");
