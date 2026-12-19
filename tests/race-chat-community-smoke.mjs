@@ -264,3 +264,6 @@ assert.ok(community.includes('searchResults.setAttribute("aria-live", "polite")'
 assert.ok(community.includes("if (from > to)") && community.includes("Datum početka mora biti prije datuma završetka."), "Message search must reject an inverted date range with a clear message");
 assert.ok(community.includes("if (isAborted() || document.hidden || panel.hidden) return;") && community.includes("if (isAborted() || currentTab !== \"direct\" || document.hidden || privateBusy) return;"), "Presence and private polling must pause while the page or chat is hidden");
 assert.ok(community.includes("if (isAborted() || !currentConversation)") && community.includes("recordingStream.getTracks().forEach(track => track.stop())"), "A microphone permission granted after chat teardown must release its media tracks safely");
+
+assert.ok(community.includes("let conversationRequestSequence = 0") && community.includes("requestSequence !== conversationRequestSequence"), "Older conversation-list responses must not overwrite newer state");
+assert.ok(community.includes("targetConversation === currentConversation) dmInput.focus"), "A completed send must not steal focus after the participant switches conversations");
