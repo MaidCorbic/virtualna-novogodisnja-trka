@@ -2,7 +2,6 @@
   "use strict";
   const bar = document.getElementById("ny-progress");
   const fill = document.getElementById("ny-progress-fill");
-  const label = document.getElementById("ny-progress-label");
   if (!bar || !fill) return;
 
   let frame = 0;
@@ -12,7 +11,6 @@
     const max = Math.max(0, root.scrollHeight - window.innerHeight);
     const percent = max === 0 ? 0 : Math.min(100, Math.max(0, (window.scrollY / max) * 100));
     fill.style.width = percent + "%";
-    if (label) label.textContent = Math.round(percent) + "%";
     bar.setAttribute("aria-valuenow", String(Math.round(percent)));
     bar.setAttribute("aria-valuetext", Math.round(percent) + "%");
   }
