@@ -287,3 +287,5 @@ assert.ok(community.includes('galleryImage.decoding = "async"') && community.inc
 assert.ok(community.includes('dmFeed.setAttribute("aria-atomic", "false")') && community.includes('dmFeed.setAttribute("aria-label", "Poruke u privatnom razgovoru")'), "Private message history must expose a clearly named, incremental live region");
 
 assert.ok(community.includes("const cleanup = () => {\n    saveDmDraft();\n    dmAttachmentCache.clear();"), "Private drafts must survive session teardown and temporary attachment URLs must be released");
+
+assert.ok(community.includes('dmStartForm.setAttribute("aria-busy", "true")') && community.includes('dmStartForm.setAttribute("aria-busy", "false")'), "Starting a private conversation must expose and clear its busy state");
