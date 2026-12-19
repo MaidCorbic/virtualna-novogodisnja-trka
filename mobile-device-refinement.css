@@ -240,6 +240,22 @@ button, input, select, textarea {
   #prijavi-problem input[type="radio"] {
     border-radius: 50% !important;
   }
+
+  /* Registration consent controls sit in a dedicated card; keep their full
+     touch target even when the label text is long on narrow phones. */
+  #registracijski-obrazac .registration-check > input[type="checkbox"],
+  #registracijski-obrazac .registration-check > input[type="radio"] {
+    box-sizing: border-box !important;
+    width: 21px !important;
+    min-width: 21px !important;
+    max-width: 21px !important;
+    inline-size: 21px !important;
+    min-inline-size: 21px !important;
+    max-inline-size: 21px !important;
+    flex: 0 0 21px !important;
+    flex-shrink: 0 !important;
+    transform: none !important;
+  }
   #glavni-sadrzaj input[type="range"] {
     min-height: 32px !important;
     padding: 8px 0 !important;
