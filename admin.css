@@ -2205,3 +2205,26 @@ html[data-admin-theme="dark"] .race-chat-admin-mutes h3,html[data-admin-theme="d
 html[data-admin-theme="dark"] #login-panel .login-form-heading .intro {
   color: #475569 !important;
 }
+
+
+/* ORGANIZER NOTICE STUDIO — same restrained event palette, with a richer workflow. */
+.public-notice-tools{grid-column:1/-1;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper-soft)}
+.public-notice-field label small{float:right;color:var(--muted);font-size:9px;font-weight:700}
+.public-notice-live-preview{grid-column:1/-1;display:grid;gap:6px;padding:13px 15px;border:1px solid #d3e1f0;border-left:4px solid #527da8;border-radius:10px;background:#eaf2fb;color:#18334f}
+.public-notice-live-preview>span{width:max-content;padding:4px 7px;border-radius:5px;background:#d8e6f5;color:#234b72;font-size:8px;font-weight:900;letter-spacing:.1em}
+.public-notice-live-preview>strong{font-size:13px;line-height:1.4}
+.public-notice-live-preview>p{margin:0;font-size:11px;line-height:1.6;overflow-wrap:anywhere}
+.public-notice-live-preview[data-notice-type="success"]{border-color:#d2eadb;border-left-color:#39865b;background:#eaf6ef;color:#20543a}
+.public-notice-live-preview[data-notice-type="warning"]{border-color:#f0dfb6;border-left-color:#b78327;background:#fff5df;color:#765316}
+.public-notice-live-preview[data-notice-type="urgent"]{border-color:#f1d1cd;border-left-color:#b84a42;background:#fff0ee;color:#812f2b}
+.public-notice-form-actions{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.public-notice-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,240px);gap:10px;margin:12px 0}
+.public-notice-filters label{display:grid;gap:5px;color:var(--muted);font-size:9px;font-weight:800}
+.public-notice-row-actions{min-width:260px;gap:5px}
+.public-notice-row-actions .action-button{font-size:8px;padding:6px 7px}
+@media(max-width:700px){
+ .public-notice-form{grid-template-columns:minmax(0,1fr)}
+ .public-notice-field,.public-notice-form>label,.public-notice-message-field,.public-notice-live-preview,.public-notice-form-actions{grid-column:1}
+ .public-notice-filters{grid-template-columns:1fr}
+ .public-notice-row-actions{min-width:220px}
+}
