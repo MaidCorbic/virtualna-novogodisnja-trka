@@ -24,7 +24,9 @@ try {
     assert.equal(await launcher.getAttribute("aria-expanded"), "true");
 
     // The round launcher itself must remain clickable while the panel is open.
-    await launcher.click();
+    const launcherPoint = await launcher.boundingBox();
+    assert.ok(launcherPoint, "round launcher remains visible while panel is open");
+    await page.mouse.click(launcherPoint.x + launcherPoint.width / 2, launcherPoint.y + launcherPoint.height / 2);
     await panel.waitFor({ state: "hidden" });
     assert.equal(await launcher.getAttribute("aria-expanded"), "false");
 
