@@ -110,7 +110,7 @@ function createWidget(sceneFactory) {
   if (document.getElementById("pingu-mascot")) return;
   if (!document.querySelector('link[href*="pingu-widget.css"]')) {
     const style = document.createElement("link");
-    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261219-03"; document.head.appendChild(style);
+    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261219-04"; document.head.appendChild(style);
   }
   const root = document.createElement("aside");
   root.id = "pingu-mascot"; root.className = "pingu-widget";
@@ -324,16 +324,16 @@ function createWidget(sceneFactory) {
     controls.className="pingu-fun-controls";out.className="pingu-fun-result";out.setAttribute("aria-live","polite");
     const sets={
       tuzla:[
-        ["Ime Tuzla dolazi od turske riječi „tuz“ — so. Grad je dobio ime po svom najpoznatijem prirodnom bogatstvu.","Izvor: Grad Tuzla"],
-        ["U centru današnje Tuzle pronađeni su ostaci neolitskog sojeničkog naselja, s tragovima života starim približno 7.000 godina.","Izvor: Turistička zajednica Tuzle"],
-        ["Organizovana proizvodnja soli na današnjem Sonom trgu počela je 1476. godine, kada je uređen slani bunar.","Izvor: Grad Tuzla"],
-        ["Panonska jezera čine tri slana jezera u centru Tuzle — neobičan spoj kupališta i priče o drevnom Panonskom moru.","Izvor: Turistička zajednica Tuzle"]
+        [en?"The name Tuzla comes from the Turkish word “tuz”, meaning salt.":"Ime Tuzla dolazi od turske riječi „tuz“ — so. Grad je dobio ime po svom najpoznatijem prirodnom bogatstvu.",en?"Source: City of Tuzla":"Izvor: Grad Tuzla"],
+        [en?"Remains of a Neolithic pile-dwelling settlement were found in central Tuzla, with evidence of life dating back roughly 7,000 years.":"U centru današnje Tuzle pronađeni su ostaci neolitskog sojeničkog naselja, s tragovima života starim približno 7.000 godina.",en?"Source: Tuzla Tourist Board":"Izvor: Turistička zajednica Tuzle"],
+        [en?"Organized salt production at today’s Salt Square began in 1476, when a salt well was established.":"Organizovana proizvodnja soli na današnjem Sonom trgu počela je 1476. godine, kada je uređen slani bunar.",en?"Source: City of Tuzla":"Izvor: Grad Tuzla"],
+        [en?"The Pannonian Lakes are three salt lakes in central Tuzla — a swimming spot with a story rooted in the ancient Pannonian Sea.":"Panonska jezera čine tri slana jezera u centru Tuzle — neobičan spoj kupališta i priče o drevnom Panonskom moru.",en?"Source: Tuzla Tourist Board":"Izvor: Turistička zajednica Tuzle"]
       ],
       world:[
-        ["Na Veneri dan traje oko 243 zemaljska dana, a godina oko 225 dana. Tamo dan traje duže od godine!","Izvor: NASA"],
-        ["Kolibri može letjeti unazad, a može i lebdjeti na mjestu. Pravi mali helikopter s perjem!","Izvor: Smithsonian National Zoo"],
-        ["Hobotnica ima tri srca i plavičastu krv. Dva srca usmjeravaju krv prema škrgama, a treće prema ostatku tijela.","Izvor: Smithsonian Magazine"],
-        ["Dan na Jupiteru traje oko 9,9 sati, iako je Jupiter najveća planeta Sunčevog sistema.","Izvor: NASA"]
+        [en?"A day on Venus lasts about 243 Earth days, while its year lasts about 225. A day there is longer than a year!":"Na Veneri dan traje oko 243 zemaljska dana, a godina oko 225 dana. Tamo dan traje duže od godine!",en?"Source: NASA":"Izvor: NASA"],
+        [en?"Hummingbirds can fly backwards and hover in place — tiny feathered helicopters!":"Kolibri može letjeti unazad, a može i lebdjeti na mjestu. Pravi mali helikopter s perjem!",en?"Source: Smithsonian National Zoo":"Izvor: Smithsonian National Zoo"],
+        [en?"An octopus has three hearts and bluish blood. Two move blood to the gills; the third circulates it through the body.":"Hobotnica ima tri srca i plavičastu krv. Dva srca usmjeravaju krv prema škrgama, a treće prema ostatku tijela.",en?"Source: Smithsonian Magazine":"Izvor: Smithsonian Magazine"],
+        [en?"A day on Jupiter lasts about 9.9 hours, even though Jupiter is the largest planet in our solar system.":"Dan na Jupiteru traje oko 9,9 sati, iako je Jupiter najveća planeta Sunčevog sistema.",en?"Source: NASA":"Izvor: NASA"]
       ],
       fun:[
         ["Zašto pingvin ne koristi lift? Zato što mu je draže da se spušta nizbrdo — klizanje mu je u opisu posla!","Pinguov humor"],
@@ -550,6 +550,8 @@ function createWidget(sceneFactory) {
   };
   const reply = async text => {
     const endpoint = window.PINGU_CONFIG?.chatEndpoint || `${SUPABASE_URL}/functions/v1/pingu-chat`;
+    const normalizeRecent = value => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const recentAssistantAnswers = conversation.filter(item => item.role === "assistant").slice(-6).map(item => normalizeRecent(item.content));
     try {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 15000);
@@ -565,7 +567,9 @@ function createWidget(sceneFactory) {
       }); } finally { clearTimeout(timeout); }
       const data = await res.json().catch(() => ({}));
       if (res.ok && typeof data.reply === "string" && data.reply.trim()) {
-        return data.reply.trim().slice(0, 1800);
+        const answer = data.reply.trim().slice(0, 1800);
+        if (!recentAssistantAnswers.includes(normalizeRecent(answer))) return answer;
+        console.info("Pingu skipped a repeated AI answer and will choose a fresh offline variation.");
       }
       if (res.status === 429) {
         return data.error || (lang === "en" ? "Let's take a short break. Try again in a minute." : "Hajde da napravimo kratku pauzu. Pokušaj ponovo za minut.");
