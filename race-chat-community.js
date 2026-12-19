@@ -104,6 +104,7 @@ function mount({ invoke, sessionToken }) {
   const online = el("span", "race-chat-online", "Provjeravamo aktivnost…");
   online.setAttribute("role", "status");
   const searchForm = el("form", "race-chat-search");
+  searchForm.setAttribute("aria-busy", "false");
   const searchInput = el("input", "race-chat-search-input");
   searchInput.type = "search";
   searchInput.maxLength = 80;
@@ -164,7 +165,9 @@ function mount({ invoke, sessionToken }) {
       searchResults.append(hit);
     }
   }
-  [searchFrom, searchTo, searchSender].forEach(control => control.addEventListener("change", renderFilteredSearchResults));
+  searchFrom.addEventListener("change", () => { searchTo.min = searchFrom.value; renderFilteredSearchResults(); });
+  searchTo.addEventListener("change", () => { searchFrom.max = searchTo.value; renderFilteredSearchResults(); });
+  searchSender.addEventListener("change", renderFilteredSearchResults);
   searchResults.hidden = true;
   const galleryButton = el("button", "race-chat-gallery-button", "Galerija priloga");
   galleryButton.type = "button";
@@ -796,6 +799,7 @@ function mount({ invoke, sessionToken }) {
       return;
     }
     searchButton.disabled = true;
+    searchForm.setAttribute("aria-busy", "true");
     searchResults.hidden = false;
     searchResults.replaceChildren(el("p", "race-chat-search-loading", "Pretražujemo poruke…"));
     try {
@@ -811,6 +815,7 @@ function mount({ invoke, sessionToken }) {
       searchResults.replaceChildren(el("p", "race-chat-search-empty", error.message || "Pretraga nije uspjela."));
     } finally {
       searchButton.disabled = false;
+      searchForm.setAttribute("aria-busy", "false");
     }
   });
 
@@ -843,6 +848,7 @@ function mount({ invoke, sessionToken }) {
     if (!currentConversation || !message || dmSend.disabled) return;
     const targetConversation = currentConversation;
     dmSend.disabled = true;
+    dmCompose.setAttribute("aria-busy", "true");
     dmInput.disabled = true;
     try {
       await invoke({
@@ -861,6 +867,7 @@ function mount({ invoke, sessionToken }) {
       setStatus(error.message || "Poruku nije moguće poslati.", true);
     } finally {
       dmSend.disabled = false;
+      dmCompose.setAttribute("aria-busy", "false");
       dmInput.disabled = false;
       if (!isAborted() && targetConversation === currentConversation) dmInput.focus({ preventScroll: true });
     }
