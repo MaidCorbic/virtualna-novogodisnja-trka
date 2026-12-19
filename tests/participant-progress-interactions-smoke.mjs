@@ -97,6 +97,14 @@ try {
     });
 
     await page.goto(base, { waitUntil: "domcontentloaded" });
+    // Pingu is a floating assistant; keep it out of the dashboard interaction viewport.
+    await page.locator("#pingu-mascot").evaluate(el => {
+      if (el) {
+        el.hidden = true;
+        el.style.display = "none";
+        el.setAttribute("aria-hidden", "true");
+      }
+    });
     // The website-wide organizer notice is independent of this section; dismiss it
     // in the visual test so it cannot cover the dashboard being reviewed.
     await page.locator("#baric-notice").evaluate(el => {
