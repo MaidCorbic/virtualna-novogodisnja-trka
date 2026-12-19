@@ -30,8 +30,11 @@ function mount({ invoke, sessionToken }) {
   topbar?.querySelector(".race-messenger-theme-toggle")?.remove();
   const closeButton = topbar?.querySelector(".race-messenger-close");
   const themeToggle = topbar ? el("button", "race-messenger-theme-toggle") : null;
-  let selectedTheme = "light";
-  try { selectedTheme = localStorage.getItem("race-chat-theme") === "dark" ? "dark" : "light"; } catch {}
+  let selectedTheme = "dark";
+  try {
+    const savedTheme = localStorage.getItem("race-chat-theme");
+    selectedTheme = savedTheme === "light" ? "light" : "dark";
+  } catch {}
   const applyTheme = theme => {
     if (!themeToggle) return;
     selectedTheme = theme === "dark" ? "dark" : "light";
