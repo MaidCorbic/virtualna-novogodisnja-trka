@@ -1381,20 +1381,3 @@ html[data-palette="dark"] body a.extended-countdown-cta {
     flex: 0 0 56px !important;
   }
 }
-
-
-/* Final viewport-centering rule for the verified finisher wall. */
-html body #glavni-sadrzaj #zid-finishera {
-  display: block !important;
-  position: relative !important;
-  inset-inline: auto !important;
-  float: none !important;
-  transform: none !important;
-  grid-column: 1 / -1 !important;
-  justify-self: center !important;
-  width: min(920px, calc(100vw - 32px)) !important;
-  max-width: 920px !important;
-  min-width: 0 !important;
-  margin: 0 auto !important;
-  box-sizing: border-box !important;
-}
