@@ -110,6 +110,7 @@ try {
     await page.locator("#baric-notice").evaluate(el => {
       if (el) {
         el.hidden = true;
+        el.style.display = "none";
         el.setAttribute("aria-hidden", "true");
       }
     });
