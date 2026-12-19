@@ -233,6 +233,8 @@ assert.ok(edge.includes("unreadByConversation") && community.includes("race-chat
 assert.ok(community.includes("dmDraftKey") && community.includes("saveDmDraft"), "Private conversation drafts must persist per conversation");
 assert.ok(widget.includes("reply_count") && widget.includes("race-chat-open-context"), "Shared replies must support counts and navigation to older context");
 assert.ok(community.includes("race-chat-gallery") && community.includes("Galerija priloga"), "Shared chat must provide an attachment gallery");
+assert.ok(community.includes("galleryReturnFocus = document.activeElement") && community.includes("returnTarget?.isConnected"), "The photo gallery must restore focus to its opener with a safe fallback");
+assert.ok(community.includes('gallery.setAttribute("aria-describedby", galleryCaption.id)') && community.includes('galleryCaption.setAttribute("aria-live", "polite")'), "The photo gallery must announce its current image to assistive technology");
 
 
 assert.ok(edge.includes('action === "dm_preferences"'), "Private conversations must persist favorite, archive, and mute preferences");
