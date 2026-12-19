@@ -127,6 +127,7 @@ function mount({ invoke, sessionToken }) {
   searchResults.setAttribute("role", "region");
   searchResults.setAttribute("aria-live", "polite");
   searchResults.setAttribute("aria-label", "Rezultati pretrage poruka");
+  searchResults.setAttribute("aria-busy", "false");
   let latestSearchResults = [];
   function renderFilteredSearchResults() {
     searchResults.replaceChildren();
@@ -180,7 +181,7 @@ function mount({ invoke, sessionToken }) {
   gallery.tabIndex = -1;
   const galleryClose = el("button", "race-chat-gallery-close", "×");
   galleryClose.type = "button"; galleryClose.setAttribute("aria-label", "Zatvori galeriju");
-  const galleryImage = el("img", "race-chat-gallery-image"); galleryImage.alt = "Fotografija iz zajedničkog chata";
+  const galleryImage = el("img", "race-chat-gallery-image"); galleryImage.alt = "Fotografija iz zajedničkog chata"; galleryImage.decoding = "async";
   const galleryCaption = el("p", "race-chat-gallery-caption");
   galleryCaption.id = "race-chat-gallery-caption";
   galleryCaption.setAttribute("aria-live", "polite");
@@ -194,6 +195,7 @@ function mount({ invoke, sessionToken }) {
   function renderGallery() {
     if (!galleryItems.length) { gallery.hidden = true; return; }
     const item = galleryItems[galleryIndex];
+    galleryImage.alt = item.name ? "Fotografija: " + item.name : "Fotografija iz zajedničkog chata";
     galleryImage.src = item.src;
     galleryCaption.textContent = (galleryIndex + 1) + " / " + galleryItems.length + (item.name ? " · " + item.name : "");
     galleryPrev.disabled = galleryIndex === 0;
@@ -290,6 +292,8 @@ function mount({ invoke, sessionToken }) {
   dmFeed.setAttribute("role", "log");
   dmFeed.setAttribute("aria-live", "polite");
   dmFeed.setAttribute("aria-relevant", "additions text");
+  dmFeed.setAttribute("aria-atomic", "false");
+  dmFeed.setAttribute("aria-label", "Poruke u privatnom razgovoru");
   const dmStatus = el("p", "race-chat-dm-status");
   dmStatus.setAttribute("role", "status");
   const dmRetry = el("button", "race-chat-dm-retry", "Pokušaj ponovo");
@@ -808,6 +812,7 @@ function mount({ invoke, sessionToken }) {
     }
     searchButton.disabled = true;
     searchForm.setAttribute("aria-busy", "true");
+    searchResults.setAttribute("aria-busy", "true");
     searchResults.hidden = false;
     searchResults.replaceChildren(el("p", "race-chat-search-loading", "Pretražujemo poruke…"));
     try {
@@ -824,6 +829,7 @@ function mount({ invoke, sessionToken }) {
     } finally {
       searchButton.disabled = false;
       searchForm.setAttribute("aria-busy", "false");
+      searchResults.setAttribute("aria-busy", "false");
     }
   });
 
