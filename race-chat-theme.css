@@ -439,10 +439,14 @@
   }
 }
 @media(prefers-reduced-motion:reduce) {
-  #race-chat-messenger .race-messenger-theme-toggle,
-  #race-chat-messenger .race-messenger-setting,
-  #race-chat-messenger .race-messenger-compose {
-    transition:none!important;
+  #race-chat-messenger *,
+  #race-chat-messenger *::before,
+  #race-chat-messenger *::after {
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    transition-delay:0ms!important;
   }
 }
 
