@@ -1013,6 +1013,8 @@ function mount({ invoke, sessionToken }) {
   }, { signal: controller.signal });
 
   const cleanup = () => {
+    saveDmDraft();
+    dmAttachmentCache.clear();
     if (heartbeatTimer) clearInterval(heartbeatTimer);
     if (privatePoller) clearInterval(privatePoller);
     if (mediaRecorder?.state === "recording") mediaRecorder.stop();
