@@ -48,6 +48,8 @@ assert.ok(widget.includes("pinguFunReplies") && widget.includes("chooseFresh") &
 assert.ok(widget.includes("showFunDeck") && widget.includes('data-tool="fun"') && widget.includes("PINGUOV KUTAK ZANIMLJIVOSTI"), "Pingu must provide an interactive curiosity corner");
 assert.ok(widget.includes("neolitskog sojeničkog naselja") && widget.includes("243 zemaljska dana") && widget.includes("tri slana jezera"), "Pingu must include Tuzla and world facts");
 assert.ok(edge.includes("Never repeat an earlier answer verbatim") && edge.includes("Nikada nemoj doslovno ponoviti raniji odgovor"), "The AI persona must avoid repeated answers and retain a playful identity");
+assert.ok(edge.includes("A one-word reply, abbreviation, emoji") && edge.includes("„npr.“ nakon objašnjenja"), "Pingu must interpret short messages from conversational context");
+assert.ok(widget.includes("const shortReply = () =>") && widget.includes('group = "example"') && widget.includes("concise"), "Offline short replies must react to yes/no/ok/example messages instead of repeating generic text");
 assert.ok(edge.includes("Verified optional fun facts") && edge.includes("roughly 7,000 years ago"), "The AI prompt must contain sourced Tuzla and world facts");
 assert.ok(css.includes(".pingu-fun-result") && css.includes(".pingu-fun-controls"), "The curiosity corner must be styled");
 
