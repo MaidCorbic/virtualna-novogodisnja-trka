@@ -528,3 +528,12 @@ html[data-theme="dark"] .pingu-static-copy span,html[data-palette="dark"] .pingu
 #pingu-mascot .pingu-launcher {overflow:visible}
 @media(max-width:480px){#pingu-mascot .pingu-unread-badge{top:-6px;right:-6px;min-width:25px;height:25px;font-size:11px}#pingu-mascot .pingu-panel{border-color:var(--pingu-glass-border)!important}}
 @media(prefers-reduced-motion:reduce){#pingu-mascot .pingu-panel{backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+
+/* Pingu curiosity corner */
+.pingu-fun-controls{display:flex;flex-wrap:wrap;gap:7px}
+.pingu-fun-controls button{min-height:36px;padding:8px 12px;border:1px solid rgba(78,137,160,.25);border-radius:999px;background:rgba(255,255,255,.68);color:#145879;font:750 11px Inter,system-ui,sans-serif;cursor:pointer}
+.pingu-fun-result{display:grid;gap:7px;padding:13px;border:1px solid rgba(255,255,255,.72);border-radius:15px;background:rgba(255,255,255,.48);color:var(--pingu-glass-text,#17384c);line-height:1.55}
+.pingu-fun-result p{margin:0;font-size:13px}
+.pingu-fun-result small{color:var(--pingu-glass-muted,#45677a);font-size:10px;font-weight:700}
+#pingu-mascot .pingu-fun-controls button{background:rgba(255,255,255,.58);color:var(--pingu-glass-accent)!important}
