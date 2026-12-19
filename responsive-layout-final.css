@@ -1453,3 +1453,29 @@ html[data-theme="dark"] .site-header .mobile-header-a11y {
 @media (max-width: 760px) {
   #glavna-navigacija .nav-a11y-desktop { display: none !important; }
 }
+
+
+/* Keep the mobile accessibility control circular beside the social shortcuts. */
+html body header.site-header nav.mobile-header-social > button#nav-a11y-open.mobile-header-a11y {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background-image: linear-gradient(135deg,#fff8e8 0%,#f4e4bf 55%,#e8d3a2 100%) !important;
+  background-color: #f4e4bf !important;
+}
+html body header.site-header nav.mobile-header-social > button#nav-a11y-open.mobile-header-a11y svg {
+  display: block !important;
+  width: 19px !important;
+  height: 19px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
+}
