@@ -999,7 +999,7 @@ async function inspect(label, contextOptions) {
   assert.ok(metrics.finisherAwardsPresent, `${label}: digital finisher awards are present`);
   assert.ok(metrics.eventCalendarPresent, `${label}: event calendar is present`);
   assert.ok(metrics.finalReportHidden, `${label}: final report remains hidden before the event period ends`);
-  assert.match(metrics.minimumDistanceRuleText, /minimalna udaljenost\\s*[–-]\\s*4 km/i, `${label}: current rules card clearly states the 4 km minimum`);
+  assert.match(metrics.minimumDistanceRuleText, /minimalna udaljenost\s*[–-]\s*4 km/i, `${label}: current rules card clearly states the 4 km minimum`);
   for (const [messageName, message] of Object.entries(metrics.participantStatusHelperBoxes)) {
     assert.ok(message?.text, `${label}: participant status ${messageName} helper text is present`);
     assert.equal(message.backgroundColor, "rgba(0, 0, 0, 0)", `${label}: participant status ${messageName} has no colored background`);
