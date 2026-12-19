@@ -110,7 +110,7 @@ function createWidget(sceneFactory) {
   if (document.getElementById("pingu-mascot")) return;
   if (!document.querySelector('link[href*="pingu-widget.css"]')) {
     const style = document.createElement("link");
-    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261219-11"; document.head.appendChild(style);
+    style.rel = "stylesheet"; style.href = "./pingu-widget.css?v=20261219-12"; document.head.appendChild(style);
   }
   const root = document.createElement("aside");
   root.id = "pingu-mascot"; root.className = "pingu-widget";
@@ -133,9 +133,19 @@ function createWidget(sceneFactory) {
     const label = lang === "en" ? "Open Pingu chat" : "Otvori Pingu razgovor";
     $(".pingu-launcher").setAttribute("aria-label", unreadCount ? `${label}, ${unreadCount} ${lang === "en" ? "unread notifications" : "novih obavijesti"}` : label);
   };
-  const memoryKey="pingu-approved-memory-v1", memoryConsentKey="pingu-memory-consent-v1";
-  const getApprovedMemory=()=>safeStorage.get(memoryConsentKey)==="yes"?safeStorage.get(memoryKey)||"":"";
-  const saveApprovedMemory=value=>{if(safeStorage.get(memoryConsentKey)!=="yes")return false;safeStorage.set(memoryKey,String(value||"").slice(0,240));return true;};
+  const memoryKey="pingu-approved-memory-v2", legacyMemoryKey="pingu-approved-memory-v1", memoryConsentKey="pingu-memory-consent-v1";
+  const readApprovedMemories=()=>{
+    if(safeStorage.get(memoryConsentKey)!=="yes")return [];
+    try{
+      const raw=safeStorage.get(memoryKey);
+      if(raw){const parsed=JSON.parse(raw);if(Array.isArray(parsed))return parsed.filter(x=>x&&typeof x.text==="string").slice(0,8).map(x=>({category:String(x.category||"Lično").slice(0,32),text:x.text.trim().slice(0,160)})).filter(x=>x.text);}
+      const legacy=safeStorage.get(legacyMemoryKey);
+      if(legacy){const migrated=[{category:"Lično",text:String(legacy).trim().slice(0,160)}];safeStorage.set(memoryKey,JSON.stringify(migrated));return migrated;}
+    }catch{/* Ignore invalid local memory. */}
+    return [];
+  };
+  const getApprovedMemory=()=>readApprovedMemories().map(x=>"["+x.category+"] "+x.text).join("\n").slice(0,900);
+  const saveApprovedMemories=items=>{if(safeStorage.get(memoryConsentKey)!=="yes")return false;safeStorage.set(memoryKey,JSON.stringify(items.slice(0,8)));return true;};
   const normalizeModerationText=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
   const profanityTerms=["jebem","jebiga","jebote","jebi","kurac","kurvo","kurva","picka","pizda","govno","sranje","serem","stoko","idiot","kreten","retard","fuck","fucking","shit","bitch","asshole","bastard"];
   const threatTerms=["ubit cu te","ubicu te","zaklat cu te","pobit cu te","kill you","i will kill you","hurt you"];
@@ -328,45 +338,65 @@ function createWidget(sceneFactory) {
   const showFunDeck = () => {
     const en=lang==="en",c=toolCard(),tag=document.createElement("small"),title=document.createElement("strong"),copy=document.createElement("p"),controls=document.createElement("div"),out=document.createElement("div");
     tag.textContent=en?"PINGU'S CURIOSITY CORNER":"PINGUOV KUTAK ZANIMLJIVOSTI";
-    title.textContent=en?"Tiny facts, big wow":"Male činjenice, veliko „vau“";
-    copy.textContent=en?"Pick a topic. Pingu will bring you a fresh fact, riddle or joke.":"Odaberi temu. Pingu ti donosi novu činjenicu, zagonetku ili vic.";
+    title.textContent=en?"A little wonder, every time":"Svaki put nešto novo";
+    copy.textContent=en?"Choose a topic for a rotating fact, mini-quiz, joke or riddle.":"Izaberi temu i otkrij novu činjenicu, mini-kviz, vic ili zagonetku.";
     controls.className="pingu-fun-controls";out.className="pingu-fun-result";out.setAttribute("aria-live","polite");
     const sets={
       tuzla:[
-        [en?"The name Tuzla comes from the Turkish word “tuz”, meaning salt.":"Ime Tuzla dolazi od turske riječi „tuz“ — so. Grad je dobio ime po svom najpoznatijem prirodnom bogatstvu.",en?"Source: City of Tuzla":"Izvor: Grad Tuzla"],
-        [en?"Remains of a Neolithic pile-dwelling settlement were found in central Tuzla, with evidence of life dating back roughly 7,000 years.":"U centru današnje Tuzle pronađeni su ostaci neolitskog sojeničkog naselja, s tragovima života starim približno 7.000 godina.",en?"Source: Tuzla Tourist Board":"Izvor: Turistička zajednica Tuzle"],
-        [en?"Organized salt production at today’s Salt Square began in 1476, when a salt well was established.":"Organizovana proizvodnja soli na današnjem Sonom trgu počela je 1476. godine, kada je uređen slani bunar.",en?"Source: City of Tuzla":"Izvor: Grad Tuzla"],
-        [en?"The Pannonian Lakes are three salt lakes in central Tuzla — a swimming spot with a story rooted in the ancient Pannonian Sea.":"Panonska jezera čine tri slana jezera u centru Tuzle — neobičan spoj kupališta i priče o drevnom Panonskom moru.",en?"Source: Tuzla Tourist Board":"Izvor: Turistička zajednica Tuzle"]
+        ["Ime Tuzla dolazi od turske riječi „tuz“ — so. Grad je dobio ime po svom poznatom prirodnom bogatstvu.","Izvor: Grad Tuzla","Tuzla takes its name from the Turkish word “tuz”, meaning salt.","Source: City of Tuzla"],
+        ["U centru Tuzle pronađeni su ostaci neolitskog sojeničkog naselja, s tragovima života starim približno 7.000 godina.","Izvor: Turistička zajednica Tuzle","Neolithic settlement remains in central Tuzla point to life here roughly 7,000 years ago.","Source: Tuzla Tourist Board"],
+        ["Organizovana proizvodnja soli na današnjem Sonom trgu zabilježena je još 1476. godine.","Izvor: Grad Tuzla","Organized salt production at today's Salt Square is recorded as early as 1476.","Source: City of Tuzla"],
+        ["Panonska jezera čine tri slana jezera u centru Tuzle — spoj gradskog kupališta i geološke priče.","Izvor: Turistička zajednica Tuzle","Tuzla's Pannonian Lakes complex has three salt lakes in the city centre.","Source: Tuzla Tourist Board"]
       ],
-      world:[
-        [en?"A day on Venus lasts about 243 Earth days, while its year lasts about 225. A day there is longer than a year!":"Na Veneri dan traje oko 243 zemaljska dana, a godina oko 225 dana. Tamo dan traje duže od godine!",en?"Source: NASA":"Izvor: NASA"],
-        [en?"Hummingbirds can fly backwards and hover in place — tiny feathered helicopters!":"Kolibri može letjeti unazad, a može i lebdjeti na mjestu. Pravi mali helikopter s perjem!",en?"Source: Smithsonian National Zoo":"Izvor: Smithsonian National Zoo"],
-        [en?"An octopus has three hearts and bluish blood. Two move blood to the gills; the third circulates it through the body.":"Hobotnica ima tri srca i plavičastu krv. Dva srca usmjeravaju krv prema škrgama, a treće prema ostatku tijela.",en?"Source: Smithsonian Magazine":"Izvor: Smithsonian Magazine"],
-        [en?"A day on Jupiter lasts about 9.9 hours, even though Jupiter is the largest planet in our solar system.":"Dan na Jupiteru traje oko 9,9 sati, iako je Jupiter najveća planeta Sunčevog sistema.",en?"Source: NASA":"Izvor: NASA"]
+      svemir:[
+        ["Na Veneri solarni dan traje oko 243 zemaljska dana, duže od njene godine od oko 225 dana.","Izvor: NASA","A solar day on Venus lasts about 243 Earth days — longer than its 225-day year.","Source: NASA"],
+        ["Jupiter se okrene oko svoje ose za približno 9 sati i 56 minuta.","Izvor: NASA","Jupiter rotates in about 9 hours and 56 minutes.","Source: NASA"],
+        ["Mjesec se svake godine udalji od Zemlje za oko 3,8 centimetara.","Izvor: NASA","The Moon moves away from Earth by about 3.8 centimetres each year.","Source: NASA"],
+        ["Marsovski zalasci Sunca mogu izgledati plavičasto oko Sunca zbog raspršivanja svjetlosti u prašini.","Izvor: NASA","Martian sunsets can appear bluish near the Sun because of light scattering in dust.","Source: NASA"]
       ],
-      fun:[
-        ["Zašto pingvin ne koristi lift? Zato što mu je draže da se spušta nizbrdo — klizanje mu je u opisu posla!","Pinguov humor"],
-        ["Pitao sam pahulju zna li gdje je ljeto. Kaže: „Ne znam, ja sam tek sletjela!“","Pinguov humor"],
-        ["Trener pita pingvina koliko krugova može istrčati. Pingu: „Računa li se i krug oko frižidera?“","Pinguov humor"],
-        ["Zagonetka: Šta ima gradove, ali nema kuće; rijeke, ali nema vode? Odgovor: karta!","Pinguova mozgalica"]
+      priroda:[
+        ["Kolibri može letjeti unazad i lebdjeti u mjestu — mali helikopter s perjem.","Izvor: Smithsonian National Zoo","Hummingbirds can fly backwards and hover in place.","Source: Smithsonian National Zoo"],
+        ["Hobotnica ima tri srca i plavičastu krv; dva srca šalju krv prema škrgama, a treće kroz tijelo.","Izvor: Smithsonian Magazine","An octopus has three hearts and bluish blood; two pump blood to the gills and one to the body.","Source: Smithsonian Magazine"],
+        ["Morske vidre se ponekad drže za šape dok plutaju i odmaraju, kako se ne bi razdvojile.","Izvor: Smithsonian Ocean","Sea otters sometimes hold paws while resting so they do not drift apart.","Source: Smithsonian Ocean"],
+        ["Leptiri okus osjete receptorima na stopalima — mogu „probati“ biljku dok na nju slete.","Izvor: Smithsonian","Butterflies taste with sensors on their feet when they land on a plant.","Source: Smithsonian"]
+      ],
+      nauka:[
+        ["Munja može zagrijati okolni zrak na temperaturu veću od površine Sunca, ali samo nakratko.","Izvor: NOAA","Lightning can briefly heat the surrounding air to a temperature hotter than the Sun's surface.","Source: NOAA"],
+        ["Zvuk se kroz vodu širi brže nego kroz zrak.","Izvor: NOAA","Sound travels faster through water than through air.","Source: NOAA"],
+        ["Med se može veoma dugo očuvati ako je pravilno zatvoren i zaštićen od vlage.","Izvor: Smithsonian Magazine","Honey can remain preserved for a very long time when properly sealed and protected from moisture.","Source: Smithsonian Magazine"]
+      ],
+      zabava:[
+        ["Zašto pingvin ne koristi lift? Draže mu je spuštanje nizbrdo — klizanje mu je u opisu posla!","Pinguov humor","Why don't penguins use elevators? They prefer sliding downhill!","Pingu's joke"],
+        ["Pitao sam pahulju zna li gdje je ljeto. Kaže: „Ne znam, ja sam tek sletjela!“","Pinguov humor","I asked a snowflake where summer was. It said, “No idea, I just landed!”","Pingu's joke"],
+        ["Trener pita pingvina koliko krugova može istrčati. Pingu: „Računa li se i krug oko frižidera?“","Pinguov humor","The coach asked Pingu how many laps he could run. “Does circling the fridge count?”","Pingu's joke"],
+        ["Zagonetka: Šta ima gradove, ali nema kuće; rijeke, ali nema vode? Odgovor: karta!","Pinguova mozgalica","Riddle: What has cities but no houses and rivers but no water? A map!","Pingu's riddle"]
       ]
     };
-    let last={tuzla:-1,world:-1,fun:-1};
-    const show=(kind)=>{
-      const list=sets[kind],available=list.map((_,i)=>i).filter(i=>i!==last[kind]),index=available[Math.floor(Math.random()*available.length)];
-      last[kind]=index;out.replaceChildren();
-      const fact=document.createElement("p"),source=document.createElement("small");
-      fact.textContent=list[index][0];source.textContent=list[index][1];out.append(fact,source);
-      scene?.mood(kind==="fun"?"happy":"think");
-    };
-    [["tuzla","Tuzla"],["world",en?"World":"Svijet"],["fun",en?"Jokes & riddles":"Vicevi i zagonetke"]].forEach(([kind,label])=>{
-      const button=document.createElement("button");button.type="button";button.textContent=label;button.addEventListener("click",()=>show(kind));controls.append(button);
-    });
+    let last=Object.fromEntries(Object.keys(sets).map(k=>[k,-1]));
+    const show=kind=>{const list=sets[kind],available=list.map((_,i)=>i).filter(i=>i!==last[kind]),index=available[Math.floor(Math.random()*available.length)];last[kind]=index;out.replaceChildren();const p=document.createElement("p"),source=document.createElement("small");p.textContent=list[index][en?2:0];source.textContent=list[index][en?3:1];out.append(p,source);scene?.mood(kind==="zabava"?"happy":"think");};
+    [["tuzla",en?"Tuzla":"Tuzla"],["svemir",en?"Space":"Svemir"],["priroda",en?"Nature":"Priroda"],["nauka",en?"Science":"Nauka"],["zabava",en?"Jokes & riddles":"Vicevi i zagonetke"]].forEach(([kind,label])=>{const button=document.createElement("button");button.type="button";button.textContent=label;button.addEventListener("click",()=>show(kind));controls.append(button);});
     c.append(tag,title,copy,controls,out);show("tuzla");
   };
 
+  const showMemorySettings=()=>{
+    const en=lang==="en",card=document.createElement("article");card.className="pingu-feature-card pingu-memory-card";
+    const title=document.createElement("strong");title.textContent=en?"Pingu's memory notebook":"Pinguovo pamćenje — bilježnica";
+    const copy=document.createElement("p");copy.textContent=en?"Save up to eight short notes in different categories. Pingu can use them in future replies on this device. Notes stay in this browser. Never save passwords, access codes or sensitive information.":"Sačuvaj do osam kratkih bilješki u različitim kategorijama. Pingu ih može koristiti u narednim odgovorima na ovom uređaju. Bilješke ostaju u ovom pregledniku. Ne čuvaj lozinke, pristupne kodove ni osjetljive podatke.";
+    const toggle=document.createElement("input");toggle.type="checkbox";toggle.checked=safeStorage.get(memoryConsentKey)==="yes";toggle.setAttribute("aria-label",en?"Enable local memory":"Uključi lokalno pamćenje");
+    const label=document.createElement("label");label.className="pingu-memory-consent";label.append(toggle,document.createTextNode(en?" Enable local memory":" Dozvoli lokalno pamćenje"));
+    const editor=document.createElement("div");editor.className="pingu-memory-editor";
+    const category=document.createElement("select");category.setAttribute("aria-label",en?"Memory category":"Kategorija bilješke");
+    const categories=en?[["Personal","Personal"],["Interests","Interests"],["Goals","Goals"],["Preferences","Preferences"],["Race & activity","Race & activity"],["Other","Other"]]:["Lično","Interesi","Ciljevi","Preference","Trka i aktivnosti","Ostalo"].map(x=>[x,x]);
+    categories.forEach(([value,labelText])=>{const o=document.createElement("option");o.value=value;o.textContent=labelText;category.append(o);});
+    const input=document.createElement("textarea");input.maxLength=160;input.rows=3;input.placeholder=en?"Example: I prefer practical answers and short explanations.":"Primjer: Više volim praktične savjete i kratka objašnjenja.";input.setAttribute("aria-label",en?"Memory note":"Tekst bilješke");
+    const save=document.createElement("button");save.type="button";save.textContent=en?"Save note":"Sačuvaj bilješku";
+    const list=document.createElement("div");list.className="pingu-memory-list";const status=document.createElement("small");status.className="pingu-memory-status";
+    const refresh=()=>{const items=readApprovedMemories();list.replaceChildren();if(!items.length){const empty=document.createElement("p");empty.textContent=en?"No saved notes yet.":"Još nema sačuvanih bilješki.";list.append(empty);}items.forEach((item,index)=>{const row=document.createElement("div");row.className="pingu-memory-item";const tag=document.createElement("small"),body=document.createElement("p"),remove=document.createElement("button");tag.textContent=item.category;body.textContent=item.text;remove.type="button";remove.textContent=en?"Delete":"Obriši";remove.addEventListener("click",()=>{const next=readApprovedMemories();next.splice(index,1);saveApprovedMemories(next);refresh();});row.append(tag,body,remove);list.append(row);});status.textContent=(en?"Saved notes: ":"Sačuvane bilješke: ")+items.length+"/8";editor.hidden=!toggle.checked;};
+    toggle.addEventListener("change",()=>{safeStorage.set(memoryConsentKey,toggle.checked?"yes":"no");if(!toggle.checked){safeStorage.set(memoryKey,"");safeStorage.set(legacyMemoryKey,"");}refresh();});
+    save.addEventListener("click",()=>{if(!toggle.checked){status.textContent=en?"Enable memory first.":"Prvo uključi pamćenje.";return;}const value=input.value.trim();if(!value){status.textContent=en?"Write a note first.":"Prvo napiši bilješku.";return;}const items=readApprovedMemories();if(items.length>=8){status.textContent=en?"You can keep up to 8 notes. Delete one first.":"Možeš sačuvati najviše 8 bilješki. Prvo obriši neku.";return;}items.push({category:category.value,text:value});saveApprovedMemories(items);input.value="";refresh();status.textContent=en?"Saved on this device.":"Sačuvano na ovom uređaju.";});
+    editor.append(category,input,save);card.append(title,copy,label,editor,list,status);$("[data-cards]").append(card);refresh();
+  };
 
-  const showMemorySettings=()=>{const en=lang==="en",card=document.createElement("article");card.className="pingu-feature-card pingu-memory-card";const title=document.createElement("strong");title.textContent=en?"Pingu memory":"Pinguovo pamćenje";const copy=document.createElement("p");copy.textContent=en?"Memory is off by default. Enable it to save a short note on this device only. Never save passwords, access codes or sensitive information.":"Pamćenje je isključeno dok ga sam ne uključiš. Ako želiš, Pingu može sačuvati kratku bilješku samo na ovom uređaju. Nemoj čuvati lozinke, pristupne kodove ili osjetljive podatke.";const toggle=document.createElement("input");toggle.type="checkbox";toggle.checked=safeStorage.get(memoryConsentKey)==="yes";toggle.setAttribute("aria-label",en?"Allow local memory":"Dozvoli lokalno pamćenje");const label=document.createElement("label");label.append(toggle,document.createTextNode(en?" Allow local memory":" Dozvoli lokalno pamćenje"));const saved=document.createElement("p");const refresh=()=>{saved.textContent=getApprovedMemory()?(en?"Saved note: ":"Sačuvana bilješka: ")+getApprovedMemory():(en?"No saved note.":"Nema sačuvanih bilješki.");};refresh();const clear=document.createElement("button");clear.type="button";clear.textContent=en?"Delete saved note":"Obriši bilješku";toggle.addEventListener("change",()=>{safeStorage.set(memoryConsentKey,toggle.checked?"yes":"no");if(!toggle.checked)safeStorage.set(memoryKey,"");refresh();});clear.addEventListener("click",()=>{safeStorage.set(memoryKey,"");refresh();});card.append(title,copy,label,saved,clear);$("[data-cards]").append(card);};
   const showGameDeck=()=>{const en=lang==="en",card=document.createElement("article");card.className="pingu-feature-card pingu-game-card";const title=document.createElement("strong");title.textContent=en?"Pingu's quick game":"Pinguova brza igra";const question=document.createElement("p"),result=document.createElement("p");result.setAttribute("aria-live","polite");const options=document.createElement("div");options.className="pingu-game-options";const games=[{q:en?"Which planet has the longest day?":"Koja planeta ima najduži dan?",a:["Mars","Venus","Jupiter"],correct:1,why:en?"A solar day on Venus lasts about 243 Earth days.":"Sunčev dan na Veneri traje oko 243 zemaljska dana."},{q:en?"How many hearts does an octopus have?":"Koliko srca ima hobotnica?",a:["One","Two","Three"],correct:2,why:en?"An octopus has three hearts.":"Hobotnica ima tri srca."},{q:en?"What is Tuzla named after?":"Po čemu je Tuzla dobila ime?",a:["Salt","River","Mountain"],correct:0,why:en?"Tuz comes from Turkish and means salt.":"Tuz dolazi iz turskog jezika i znači so."}];const game=games[Math.floor(Math.random()*games.length)];question.textContent=game.q;game.a.forEach((answer,index)=>{const button=document.createElement("button");button.type="button";button.textContent=answer;button.addEventListener("click",()=>{[...options.querySelectorAll("button")].forEach(b=>b.disabled=true);result.textContent=(index===game.correct?(en?"Correct! ":"Tačno! "):(en?"Not quite. ":"Nije baš. "))+game.why;});options.append(button);});card.append(title,question,options,result);const start=document.createElement("button");start.type="button";start.textContent=en?"Start a mini adventure":"Pokreni mini avanturu";start.addEventListener("click",()=>{question.textContent=en?"A snowstorm blocks the path. What do you do?":"Snježna oluja je blokirala put. Šta ćeš uraditi?";options.replaceChildren();result.textContent="";[en?"Find shelter":"Potraži sklonište",en?"Follow the lights":"Prati svjetla"].forEach((choice,index)=>{const b=document.createElement("button");b.type="button";b.textContent=choice;b.addEventListener("click",()=>{question.textContent=index===0?(en?"You find a warm cabin and help another traveller. Adventure complete!":"Pronalaziš toplu kolibu i pomažeš drugom putniku. Avantura završena!"):(en?"The lights lead to a friendly winter village. Adventure complete!":"Svjetla te vode do prijateljskog zimskog sela. Avantura završena!");options.replaceChildren();result.textContent=en?"Kindness and calm choices win the day.":"Ljubaznost i smirene odluke uvijek pobjeđuju.";});options.append(b);});});card.append(start);$("[data-cards]").append(card);};
 
   const showTool=key=>{clearCards();if(key==="memory")showMemorySettings();if(key==="game")showGameDeck();if(key==="fun")showFunDeck();if(key==="guide")showGuide();if(key==="coach")showCoach();if(key==="badges"||key==="diary")showBadges();if(key==="calendar")showCalendar();if(key==="insights")showInsights();if(key==="world")showWinterWorld();if(key==="style")showStyle();if(key==="challenge")showChallenge();if(key==="quiz")showQuiz();if(key==="reminder")showReminder();if(key==="help")showHelp();if(key==="photo")showPhotoGuide();if(key==="motivation")showMotivation();$("[data-cards]").scrollTop=0;};

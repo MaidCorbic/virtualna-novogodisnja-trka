@@ -41,7 +41,7 @@ assert.ok(css.includes(".pingu-bubble.pingu>p") && css.includes("@media(max-widt
 assert.ok(css.includes(".pingu-diary-log") && css.includes(".pingu-reminder-list") && css.includes(".pingu-calendar-grid"), "Feature styles must remain present");
 
 assert.ok(edge.includes("max_completion_tokens: 360") && edge.includes("3-6 short lines"), "AI responses must remain structured and readable");
-assert.ok(html.includes("pingu-widget.css?v=20261219-11") && html.includes("pingu-widget.js?v=20261219-11"), "The page must load the current Pingu 9.0 assets");
+assert.ok(html.includes("pingu-widget.css?v=20261219-12") && html.includes("pingu-widget.js?v=20261219-12"), "The page must load the current Pingu 9.0 assets");
 
 
 assert.ok(widget.includes("pinguFunReplies") && widget.includes("chooseFresh") && widget.includes("slice(-8)"), "Offline responses must rotate and avoid recently used wording");
@@ -52,6 +52,10 @@ assert.ok(edge.includes("Verified optional fun facts") && edge.includes("roughly
 assert.ok(css.includes(".pingu-fun-result") && css.includes(".pingu-fun-controls"), "The curiosity corner must be styled");
 
 assert.ok(widget.includes("classifyLanguage") && widget.includes("moderationWarnings"), "Pingu detects profanity and responds with graduated reminders");
+assert.ok(widget.includes("pingu-approved-memory-v2") && widget.includes("readApprovedMemories") && widget.includes("saveApprovedMemories"), "Pingu memory supports multiple categorized notes");
+assert.ok(widget.includes("items.length>=8") && widget.includes("Personal") && widget.includes("Interesi"), "Pingu memory supports a bounded set of categories and notes");
+assert.ok(widget.includes('["priroda"') && widget.includes('["nauka"') && widget.includes('["svemir"'), "Pingu curiosity corner covers nature, science and space");
+assert.ok(widget.includes("The Moon moves away from Earth") && widget.includes("Morske vidre") && widget.includes("Munja"), "Pingu curiosity library contains a broader set of facts");
 assert.ok(widget.includes("detectMood") && widget.includes("memoryKey"), "Pingu detects conversational mood and supports opt-in local memory");
 assert.ok(widget.includes("showGameDeck") && widget.includes("showMemorySettings"), "Pingu includes independent games and memory controls");
 assert.ok(widget.includes("memory: getApprovedMemory()"), "Only consented local memory is sent as context");
@@ -71,4 +75,4 @@ assert.ok(css.includes("#pingu-mascot .pingu-panel[hidden]{display:none!importan
 assert.ok(css.includes("#pingu-mascot .pingu-messages{") && css.includes("flex:1 1 auto"), "Conversation must retain flexible priority space");
 assert.ok(css.includes("#pingu-mascot .pingu-feature-card,") && css.includes("#pingu-mascot .pingu-action-card"), "Pingu cards must share a unified component system");
 assert.ok(css.includes("prefers-reduced-motion:reduce") && css.includes("#pingu-mascot .pingu-tool-category>summary:focus-visible"), "Pingu navigation must support reduced motion and keyboard focus");
-assert.ok(html.includes("pingu-widget.css?v=20261219-11") && html.includes("pingu-widget.js?v=20261219-11"), "The page must load the current Pingu assets");
+assert.ok(html.includes("pingu-widget.css?v=20261219-12") && html.includes("pingu-widget.js?v=20261219-12"), "The page must load the current Pingu assets");
