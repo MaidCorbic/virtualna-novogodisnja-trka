@@ -83,3 +83,9 @@ assert.ok(edge.includes("You are a general-purpose conversational assistant") &&
 assert.ok(edge.includes("max_completion_tokens: 700") && edge.includes("Vary sentence openings"), "Pingu must have enough response budget and explicit variety guidance");
 assert.ok(widget.includes("Pitaj me bilo šta") && widget.includes("Tell me a surprising fact"), "Pingu must offer open-topic and curiosity prompt starters in both languages");
 assert.ok(css.includes(".pingu-prompts button:first-child") && css.includes("Clearer, more inviting topic starters"), "Open-topic starters must have a distinct visual treatment");
+
+assert.ok(widget.includes("if(!raceIntent)return;"), "General questions must not receive unrelated race next-step cards");
+assert.ok(["historija","okean","tijelo","geografija","izumi"].every(topic=>widget.includes(topic)), "Pingu curiosity corner must cover history, oceans, the human body, geography and inventions");
+assert.ok(widget.includes("pingu-fun-surprise") && widget.includes('en?"Surprise me":"Iznenadi me"'), "Pingu must offer a surprise-me fact picker across topics");
+assert.ok(css.includes(".pingu-fun-controls button.pingu-fun-surprise") && css.includes("Expanded curiosity categories"), "Expanded curiosity controls must remain visually distinct and responsive");
+assert.ok(!/koliko\\|kilometr/.test(widget.slice(widget.indexOf("if(/rezultat|poredak|rang"),widget.indexOf("$(\"[data-messages]\").scrollTop")), "Unrelated 'how many' questions must not trigger race statistics");
