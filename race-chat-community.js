@@ -896,6 +896,20 @@ function mount({ invoke, sessionToken }) {
   loadConversations().catch(() => {});
   privatePoller = window.setInterval(refreshPrivate, 8000);
 
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || panel.hidden) return;
+    if (!gallery.hidden) {
+      galleryClose.click();
+      event.preventDefault();
+      return;
+    }
+    if (currentTab === "direct" && currentConversation) {
+      showConversationList();
+      dmStartButton.focus();
+      event.preventDefault();
+    }
+  }, { signal: controller.signal });
+
   const cleanup = () => {
     if (heartbeatTimer) clearInterval(heartbeatTimer);
     if (privatePoller) clearInterval(privatePoller);
