@@ -10,7 +10,7 @@ try {
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
 
-    await page.goto(base, { waitUntil: "load" });
+    await page.goto(base, { waitUntil: "domcontentloaded" });
     await page.locator("#dostava-aktivnosti").waitFor({ state: "attached" });
 
     const metrics = await page.evaluate(() => {
