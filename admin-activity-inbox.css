@@ -182,3 +182,16 @@
 html body #login-panel .login-form-heading .intro {
   color: #475569 !important;
 }
+
+
+/* The login panel remains light in the dark admin theme, so keep its form controls dark-on-light. */
+html[data-admin-theme="dark"] #login-panel .login-form-panel input {
+  color: #1f2937 !important;
+  background: #f9fbfc !important;
+  border-color: #cbd5e1 !important;
+  color-scheme: light !important;
+}
+html[data-admin-theme="dark"] #login-panel .login-form-panel input::placeholder {
+  color: #64748b !important;
+  opacity: 1 !important;
+}
