@@ -56,7 +56,7 @@ function createWidget(sceneFactory) {
   }
   const root = document.createElement("aside");
   root.id = "pingu-mascot"; root.className = "pingu-widget";
-  root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false">🐧<i></i></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header class="pingu-header"><div class="pingu-brand"><div class="pingu-avatar">🐧</div><div class="pingu-brand-copy"><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div></div><div class="pingu-header-actions"><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button class="pingu-header-icon" data-clear type="button" aria-label="Obriši razgovor" title="Obriši razgovor">↺</button><button class="pingu-header-icon pingu-close" data-close type="button" aria-label="Zatvori" title="Zatvori razgovor">×</button></div></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><nav class="pingu-toolbar"><button type="button" data-tool="guide">Vodič</button><button type="button" data-tool="coach">Trener</button><button type="button" data-tool="diary">Dnevnik</button><button type="button" data-tool="badges">Značke</button><button type="button" data-tool="challenge">Izazov</button><button type="button" data-tool="quiz">Kviz</button><button type="button" data-tool="reminder">Podsjetnik</button><button type="button" data-tool="help">Pomoć</button><button type="button" data-tool="photo">Foto vodič</button><button type="button" data-tool="motivation">Motivacija</button><button type="button" data-tool="calendar">Kalendar</button><button type="button" data-tool="insights">Analitika</button><button type="button" data-tool="world">Zimski svijet</button><button type="button" data-tool="style">Izgled</button><</nav><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-cards" data-cards aria-live="polite"></div><div class="pingu-prompts" data-prompts aria-label="Prijedlozi pitanja"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
+  root.innerHTML = '<button class="pingu-launcher" type="button" aria-label="Razgovaraj s Pinguom" aria-expanded="false"><span class="pingu-launcher-penguin" aria-hidden="true">🐧</span><i></i></button><section class="pingu-panel" hidden aria-label="Pingu razgovor"><header class="pingu-header"><div class="pingu-brand"><div class="pingu-avatar">🐧</div><div class="pingu-brand-copy"><b>Pingu</b><small data-subtitle>Tvoj prijatelj na trci</small></div></div><div class="pingu-header-actions"><select data-lang aria-label="Jezik"><option value="bs">BS</option><option value="en">EN</option></select><button class="pingu-header-icon" data-clear type="button" aria-label="Obriši razgovor" title="Obriši razgovor">↺</button><button class="pingu-header-icon pingu-close" data-close type="button" aria-label="Zatvori" title="Zatvori razgovor">×</button></div></header><div class="pingu-stage" data-stage><span>🐧</span><small data-hint>Dodirni me i pogledaj kako reagujem!</small></div><nav class="pingu-toolbar"><button type="button" data-tool="guide">Vodič</button><button type="button" data-tool="coach">Trener</button><button type="button" data-tool="diary">Dnevnik</button><button type="button" data-tool="badges">Značke</button><button type="button" data-tool="challenge">Izazov</button><button type="button" data-tool="quiz">Kviz</button><button type="button" data-tool="reminder">Podsjetnik</button><button type="button" data-tool="help">Pomoć</button><button type="button" data-tool="photo">Foto vodič</button><button type="button" data-tool="motivation">Motivacija</button><button type="button" data-tool="calendar">Kalendar</button><button type="button" data-tool="insights">Analitika</button><button type="button" data-tool="world">Zimski svijet</button><button type="button" data-tool="style">Izgled</button></nav><div class="pingu-messages" data-messages aria-live="polite"></div><div class="pingu-cards" data-cards aria-live="polite"></div><div class="pingu-prompts" data-prompts aria-label="Prijedlozi pitanja"></div><div class="pingu-status" data-status>Tu sam za razgovor</div><form data-form><input data-input maxlength="500" autocomplete="off" placeholder="Napiši poruku Pinguu…" aria-label="Poruka za Pingua"><button type="submit" aria-label="Pošalji">➤</button></form><p class="pingu-note" data-note></p></section>';
   document.body.appendChild(root);
   const $ = s => root.querySelector(s);
   // Storage can be blocked in privacy-restricted mobile browsers; it must never prevent the launcher from wiring its click handlers.
@@ -458,7 +458,7 @@ function createWidget(sceneFactory) {
         console.warn("Pingu endpoint rejected the request:", data.error || res.status);
       }
     } catch (e) { console.warn("Pingu endpoint unavailable", e); }
-    const normalized = text.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/đ/g, "d").toLocaleLowerCase(lang === "en" ? "en" : "bs-BA");
+    const normalized = text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").toLocaleLowerCase(lang === "en" ? "en" : "bs-BA");
     const original = text.normalize("NFC").toLocaleLowerCase(lang === "en" ? "en" : "bs-BA");
     const found = words[lang].replies.find(([re]) => re.test(original) || re.test(normalized));
     if (found) {
@@ -564,12 +564,12 @@ function createWidget(sceneFactory) {
 
 function create2DPingu(host) {
   host.classList.add("pingu-stage-static");
-  host.innerHTML = '<div class="pingu-static-avatar" role="img" aria-label="Pingu, maskota trke">🐧</div><div class="pingu-static-copy"><strong>Pingu</strong><span>Tu sam da pomognem oko trke.</span></div>';
+  host.innerHTML = '<div class="pingu-static-orbit"><span class="pingu-static-avatar" role="img" aria-label="Pingu, maskota trke">🐧</span><span class="pingu-orbit-dot" aria-hidden="true"></span></div><div class="pingu-static-copy"><strong>Pingu</strong><span>Tu sam da pomognem oko trke.</span></div>';
   return {
-    mood() {},
+    mood(value) { host.dataset.mood = value || "idle"; },
     setStyle(style) { host.dataset.costume = style || "classic"; },
-    resume() {},
-    pause() {},
-    dispose() {}
+    resume() { host.dataset.active = "true"; },
+    pause() { host.dataset.active = "false"; },
+    dispose() { host.dataset.active = "false"; }
   };
 }
