@@ -9,3 +9,14 @@ html body #glavni-sadrzaj #pitanja .faq-item>p{
     line-height:1.72!important;
   }
 }
+/* Ensure FAQ answer copy remains readable even when the section is rendered outside the primary content wrapper. */
+html body #pitanja .faq-topic .faq-item > p {
+  font-size: 15px !important;
+  line-height: 1.78 !important;
+}
+@media (max-width: 760px) {
+  html body #pitanja .faq-topic .faq-item > p {
+    font-size: 14px !important;
+    line-height: 1.72 !important;
+  }
+}
