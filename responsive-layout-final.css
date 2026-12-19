@@ -1479,3 +1479,13 @@ html body header.site-header nav.mobile-header-social > button#nav-a11y-open.mob
   stroke: currentColor !important;
   stroke-width: 1.8 !important;
 }
+
+/* Keep the participant-status introduction as plain copy, not a bordered card. */
+html body #glavni-sadrzaj #provjera-statusa .registration-card-heading > p {
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
