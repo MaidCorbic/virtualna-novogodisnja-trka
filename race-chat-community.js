@@ -798,6 +798,13 @@ function mount({ invoke, sessionToken }) {
       searchResults.replaceChildren(el("p", "", "Unesi najmanje dva znaka za pretragu."));
       return;
     }
+    const fromDate = searchFrom.value ? new Date(searchFrom.value + "T00:00:00").getTime() : -Infinity;
+    const toDate = searchTo.value ? new Date(searchTo.value + "T23:59:59.999").getTime() : Infinity;
+    if (fromDate > toDate) {
+      searchResults.hidden = false;
+      searchResults.replaceChildren(el("p", "race-chat-search-empty", "Datum početka mora biti prije datuma završetka."));
+      return;
+    }
     searchButton.disabled = true;
     searchForm.setAttribute("aria-busy", "true");
     searchResults.hidden = false;
@@ -968,7 +975,7 @@ function mount({ invoke, sessionToken }) {
   });
 
   function refreshPrivate() {
-    if (isAborted() || currentTab !== "direct" || document.hidden || privateBusy) return;
+    if (isAborted() || currentTab !== "direct" || document.hidden || panel.hidden || privateBusy) return;
     privateBusy = true;
     Promise.all([
       loadConversations(),
