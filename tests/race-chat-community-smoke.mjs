@@ -279,3 +279,9 @@ assert.ok(community.includes("const fromDate = searchFrom.value") && community.i
 assert.ok(community.includes('currentTab !== "direct" || document.hidden || panel.hidden || privateBusy'), "Private conversation polling must pause when the Messenger panel is closed");
 
 assert.ok(community.includes('voiceButton.setAttribute("aria-pressed", "true")') && community.includes('voiceButton.setAttribute("aria-pressed", "false")'), "Voice recording must expose its active toggle state accessibly");
+
+assert.ok(community.includes('searchResults.setAttribute("aria-busy", "true")') && community.includes('searchResults.setAttribute("aria-busy", "false")'), "Search results must expose loading state to assistive technology");
+
+assert.ok(community.includes('galleryImage.decoding = "async"') && community.includes('galleryImage.alt = item.name ? "Fotografija: " + item.name'), "Gallery images must load asynchronously and use descriptive alternative text");
+
+assert.ok(community.includes('dmFeed.setAttribute("aria-atomic", "false")') && community.includes('dmFeed.setAttribute("aria-label", "Poruke u privatnom razgovoru")'), "Private message history must expose a clearly named, incremental live region");
