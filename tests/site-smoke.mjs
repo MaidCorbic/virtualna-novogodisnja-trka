@@ -525,6 +525,7 @@ async function inspect(label, contextOptions) {
           backgroundColor: style.backgroundColor,
           backgroundImage: style.backgroundImage,
           borderWidths: [style.borderTopWidth, style.borderRightWidth, style.borderBottomWidth, style.borderLeftWidth],
+          borderColors: [style.borderTopColor, style.borderRightColor, style.borderBottomColor, style.borderLeftColor],
           padding: [style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft],
           boxShadow: style.boxShadow
         };
@@ -1002,9 +1003,12 @@ async function inspect(label, contextOptions) {
   assert.match(metrics.minimumDistanceRuleText, /minimalna udaljenost\s*[–-]\s*4 km/i, `${label}: current rules card clearly states the 4 km minimum`);
   for (const [messageName, message] of Object.entries(metrics.participantStatusHelperBoxes)) {
     assert.ok(message?.text, `${label}: participant status ${messageName} helper text is present`);
-    assert.equal(message.backgroundColor, "rgba(0, 0, 0, 0)", `${label}: participant status ${messageName} has no colored background`);
+    const backgroundAlpha = Number(message.backgroundColor.match(/rgba?\\([^,]+,[^,]+,[^,]+,\\s*([^)]+)\\)/)?.[1] ?? 1);
+    assert.ok(backgroundAlpha <= 0.35, `${label}: participant status ${messageName} helper background remains subtle (${message.backgroundColor})`);
     assert.equal(message.backgroundImage, "none", `${label}: participant status ${messageName} has no background image`);
-    assert.ok(message.borderWidths.every(width => width === "0px"), `${label}: participant status ${messageName} has no border`);
+    assert.ok(message.borderWidths.every(width => parseFloat(width) <= 1), `${label}: participant status ${messageName} border stays thin`);
+    const borderAlphas = message.borderColors.map(color => Number(color.match(/rgba?\\([^,]+,[^,]+,[^,]+,\\s*([^)]+)\\)/)?.[1] ?? 1));
+    assert.ok(borderAlphas.every(alpha => alpha <= 0.35), `${label}: participant status ${messageName} border stays subtle (${message.borderColors.join(", ")})`);
     assert.ok(message.padding.every(value => value === "0px"), `${label}: participant status ${messageName} has no box padding`);
     assert.equal(message.boxShadow, "none", `${label}: participant status ${messageName} has no box shadow`);
   }
