@@ -755,3 +755,11 @@ html[data-theme="dark"] #pingu-mascot .pingu-memory-editor select,html[data-them
 html[data-theme="dark"] #pingu-mascot .pingu-prompts,html[data-palette="dark"] #pingu-mascot .pingu-prompts{background:linear-gradient(180deg,#122f40,#102738)}
 html[data-theme="dark"] #pingu-mascot .pingu-prompts button,html[data-palette="dark"] #pingu-mascot .pingu-prompts button{background:#193b4d;border-color:#365b6e;color:#e5f4fa}
 html[data-theme="dark"] #pingu-mascot .pingu-prompts button:first-child,html[data-palette="dark"] #pingu-mascot .pingu-prompts button:first-child{background:linear-gradient(135deg,#087d91,#08617e);color:#fff}
+
+
+/* Expanded curiosity categories: compact wrapping chips and a distinct surprise action. */
+#pingu-mascot .pingu-fun-controls{display:flex;flex-wrap:wrap;gap:7px;max-height:150px;overflow-y:auto;padding:2px 1px;scrollbar-width:thin}
+#pingu-mascot .pingu-fun-controls button{flex:0 0 auto;min-height:34px;padding:7px 11px;white-space:nowrap}
+#pingu-mascot .pingu-fun-controls button.pingu-fun-surprise{background:linear-gradient(135deg,#087d91,#075677)!important;border-color:#087d91;color:#fff!important;box-shadow:0 3px 10px rgba(8,91,120,.18)}
+html[data-theme="dark"] #pingu-mascot .pingu-fun-controls button.pingu-fun-surprise,html[data-palette="dark"] #pingu-mascot .pingu-fun-controls button.pingu-fun-surprise{background:linear-gradient(135deg,#087d91,#075677)!important;color:#fff!important}
+@media(max-width:480px){#pingu-mascot .pingu-fun-controls{max-height:126px;gap:5px}#pingu-mascot .pingu-fun-controls button{min-height:32px;padding:6px 9px;font-size:10px}}
