@@ -239,6 +239,8 @@ assert.ok(edge.includes("race_chat_moderation_audit") && edge.includes("recordMo
 assert.ok(enhancementMigration.includes("race_chat_conversation_preferences") && enhancementMigration.includes("race_chat_moderation_audit"), "New private-conversation preferences and moderation audit tables must be migrated");
 assert.ok(enhancementMigration.includes("delivered_at") && enhancementMigration.includes("edited_at"), "Delivery and edit timestamps must be included in the migration");
 assert.ok(community.includes("race-chat-dm-filter") && community.includes("race-chat-dm-preference"), "Private conversations must expose filter, favorite, archive, and mute controls");
+assert.ok(community.includes("race-chat-direct-unread") && community.includes("directUnreadCount"), "Private unread totals must be published to the shared chat launcher");
+assert.ok(widget.includes("race-chat-direct-unread") && widget.includes("groupUnreadCount + directUnreadCount"), "The launcher badge must combine group and private unread messages without replacing either count");
 assert.ok(community.includes("dm_edit") && community.includes("dm_delete") && community.includes("race-chat-dm-receipt"), "Private messages must expose edit/delete controls and delivery receipts");
 assert.ok(widget.includes('action:"edit"') && widget.includes("race-messenger-edit-message"), "Shared messages must expose edit controls");
 assert.ok(adminChat.includes("renderAudit") && adminChat.includes("renderMutes") && adminChat.includes("minutes"), "Moderators must see an audit history and configurable temporary restrictions");
