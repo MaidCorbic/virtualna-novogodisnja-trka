@@ -550,7 +550,7 @@ function createWidget(sceneFactory) {
   };
   const reply = async text => {
     const endpoint = window.PINGU_CONFIG?.chatEndpoint || `${SUPABASE_URL}/functions/v1/pingu-chat`;
-    const normalizeRecent = value => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const normalizeRecent = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
     const recentAssistantAnswers = conversation.filter(item => item.role === "assistant").slice(-6).map(item => normalizeRecent(item.content));
     try {
       const controller = new AbortController();
