@@ -99,20 +99,12 @@ try {
     await page.goto(base, { waitUntil: "domcontentloaded" });
     // Pingu is a floating assistant; keep it out of the dashboard interaction viewport.
     await page.locator("#pingu-mascot").evaluate(el => {
-      if (el) {
-        el.hidden = true;
-        el.style.display = "none";
-        el.setAttribute("aria-hidden", "true");
-      }
+      if (el) el.remove();
     });
     // The website-wide organizer notice is independent of this section; dismiss it
     // in the visual test so it cannot cover the dashboard being reviewed.
     await page.locator("#baric-notice").evaluate(el => {
-      if (el) {
-        el.hidden = true;
-        el.style.display = "none";
-        el.setAttribute("aria-hidden", "true");
-      }
+      if (el) el.remove();
     });
     const panel = page.locator("#provjera-statusa");
     await panel.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
@@ -185,11 +177,7 @@ try {
     assert.ok(panelBox && panelBox.width <= viewport.width, "participant panel fits the viewport without horizontal overflow");
     assert.deepEqual(errors, [], "participant progress has no browser runtime errors");
     await page.locator("#baric-notice").evaluate(el => {
-      if (el) {
-        el.hidden = true;
-        el.style.display = "none";
-        el.setAttribute("aria-hidden", "true");
-      }
+      if (el) el.remove();
     });
     await panel.screenshot({ path: `artifacts/participant-progress-${viewport.width}.png` });
     await page.close();
