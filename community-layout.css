@@ -1010,20 +1010,3 @@ html[data-palette="dark"] #zid-finishera .finisher-wall-token-link { color:#c0d3
   #zid-finishera .finisher-wall-diploma { width:92px; }
   #zid-finishera .finisher-wall-token-link { font-size:8px; white-space:normal; }
 }
-
-
-/* Final centring guard for the public finisher wall at every viewport width. */
-#zid-finishera {
-  display: block !important;
-  position: relative !important;
-  inset-inline: auto !important;
-  float: none !important;
-  transform: none !important;
-  width: min(100%, 920px) !important;
-  max-width: 920px !important;
-  min-width: 0 !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  justify-self: center !important;
-  box-sizing: border-box !important;
-}
