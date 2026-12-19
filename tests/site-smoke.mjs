@@ -328,10 +328,11 @@ async function inspect(label, contextOptions) {
     contentType: "application/json",
     body: JSON.stringify({ items: [] })
   }));
-  await page.route("https://cuuroeapokapqdxclxku.supabase.co/rest/v1/event_control_settings**", route => route.fulfill({
+  await page.route("**/rest/v1/event_control_settings**", route => route.fulfill({
     status: 200,
+    headers: { "content-range": "0-0/1" },
     contentType: "application/json",
-    body: JSON.stringify([{
+    body: JSON.stringify({
       event_name: "Virtualna novogodišnja trka",
       event_start_date: "2026-12-15",
       event_end_date: "2027-01-15",
@@ -340,7 +341,7 @@ async function inspect(label, contextOptions) {
       min_distance_km: 4,
       maintenance_mode: false,
       maintenance_message: ""
-    }])
+    })
   }));
   await page.addInitScript(() => {
     window.addEventListener("error", event => {
@@ -606,7 +607,7 @@ async function inspect(label, contextOptions) {
     leaderboardContentCentered: (() => { const el=document.querySelector("#poredak .leaderboard-heading"); if(!el)return false; const r=el.getBoundingClientRect(); const h=el.querySelector("h3")?.getBoundingClientRect(); const c=el.querySelector(".leaderboard-controls")?.getBoundingClientRect(); return !!h&&!!c&&Math.abs((r.left+r.right)/2-(h.left+h.right)/2)<=6&&Math.abs((r.left+r.right)/2-(c.left+c.right)/2)<=8; })(),
     finisherAwardsCentered: (() => { const el=document.querySelector("#nagrade .finisher-awards-grid"); if(!el)return false; const r=el.getBoundingClientRect(); return r.width>0&&Math.abs((r.left+r.right)/2-window.innerWidth/2)<=6&&r.left>=-1&&r.right<=window.innerWidth+1; })(),
     finisherAwardsDetails: (() => { const el=document.querySelector("#nagrade .finisher-awards-grid"); if(!el)return null; const r=el.getBoundingClientRect(),p=el.parentElement,pr=p?.getBoundingClientRect(); return {left:r.left,right:r.right,width:r.width,viewport:window.innerWidth,parentLeft:pr?.left,parentRight:pr?.right,parentWidth:pr?.width}; })(),
-    finisherAwardsGap: (() => { if(window.innerWidth<=760)return 0;const previous=document.querySelector("#rezultati"),awards=document.querySelector("#nagrade");if(!previous||!awards)return 9999;return Math.round(awards.getBoundingClientRect().top-previous.getBoundingClientRect().bottom); })(),
+    finisherAwardsGap: (() => { if(window.innerWidth<=760)return 0;const previous=document.querySelector("#activity-gallery")||document.querySelector("#rezultati"),awards=document.querySelector("#nagrade");if(!previous||!awards)return 9999;return Math.round(awards.getBoundingClientRect().top-previous.getBoundingClientRect().bottom); })(),
     accessibilityDesktopDetails: (() => { if(window.innerWidth<=760)return null;const button=document.querySelector(".site-header #nav-a11y-open-desktop"),icon=button?.querySelector(".nav-tool-icon"),svg=icon?.querySelector("svg");if(!button||!icon||!svg)return {missing:true};const b=getComputedStyle(button),i=getComputedStyle(icon),r=button.getBoundingClientRect(),ir=icon.getBoundingClientRect();return {display:b.display,width:r.width,height:r.height,radius:b.borderRadius,background:b.backgroundImage,border:b.borderColor,iconWidth:ir.width,iconHeight:ir.height,iconStroke:getComputedStyle(svg).stroke,legacyWidgetPresent:!!document.querySelector(".a11y-widget"),viewport:window.innerWidth}; })(),
     accessibilityDesktopIconOnly: (() => { if(window.innerWidth<=760)return true;const button=document.querySelector(".site-header #nav-a11y-open-desktop"),icon=button?.querySelector(".nav-tool-icon"),svg=icon?.querySelector("svg");if(!button||!icon||!svg||document.querySelector(".a11y-widget"))return false;const b=getComputedStyle(button),r=button.getBoundingClientRect(),ir=icon.getBoundingClientRect();return b.display!=="none"&&r.width>=33&&r.height>=33&&b.borderRadius==="10px"&&ir.width>=17&&ir.height>=17&&getComputedStyle(svg).stroke!=="none"; })(),
     accessibilityMobileHeader: (() => { if(window.innerWidth>760)return true;const button=document.querySelector(".site-header #nav-a11y-open"),instagram=document.querySelector(".site-header .mobile-header-instagram"),header=document.querySelector(".site-header");if(!button||!instagram||!header||document.querySelector(".a11y-widget"))return false;const r=button.getBoundingClientRect(),h=header.getBoundingClientRect(),s=getComputedStyle(button);return button.previousElementSibling===instagram&&s.backgroundImage.includes("linear-gradient")&&s.borderRadius==="50%"&&r.width>=31&&r.height>=31&&r.top>=h.top-1&&r.bottom<=h.bottom+1&&r.left>=0&&r.right<=window.innerWidth; })(),
