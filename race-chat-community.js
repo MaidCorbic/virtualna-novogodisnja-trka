@@ -320,6 +320,7 @@ function mount({ invoke, sessionToken }) {
   let currentTab = "group";
   let currentConversation = "";
   let conversations = [];
+  let conversationRequestSequence = 0;
   let currentDmFilter = "all";
   let conversationSignature = "";
   let dmMessageRequestSequence = 0;
@@ -544,8 +545,9 @@ function mount({ invoke, sessionToken }) {
   }
 
   async function loadConversations() {
+    const requestSequence = ++conversationRequestSequence;
     const result = await invoke({ action: "dm_list", session_token: sessionToken });
-    if (isAborted()) return;
+    if (isAborted() || requestSequence !== conversationRequestSequence) return;
     conversations = Array.isArray(result.conversations) ? result.conversations : [];
     renderConversationList();
   }
@@ -860,7 +862,7 @@ function mount({ invoke, sessionToken }) {
     } finally {
       dmSend.disabled = false;
       dmInput.disabled = false;
-      if (!isAborted()) dmInput.focus({ preventScroll: true });
+      if (!isAborted() && targetConversation === currentConversation) dmInput.focus({ preventScroll: true });
     }
   });
   dmInput.addEventListener("input", () => {
