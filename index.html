@@ -392,19 +392,21 @@
   <link rel="stylesheet" href="./race-performance-premium.css?v=20261216-02">
   <link rel="stylesheet" href="./participant-progress-analytics.css?v=20261216-01">
   <link rel="stylesheet" href="./responsive-layout-final.css?v=20261219-05">
-  <link rel="stylesheet" href="./participant-name-desktop-fix.css?v=20261219-24">
+  <link rel="stylesheet" href="./participant-name-desktop-fix.css?v=20261219-25">
   <link rel="stylesheet" href="./header-alignment-fix.css?v=20261217-01">
   <link rel="stylesheet" href="./pingu-widget.css?v=20261219-16">
 
 <style id="public-leaderboard-name-final-fix">
-/* This is deliberately inline and after every linked stylesheet so older
-   responsive rules cannot turn participant names into vertical character stacks. */
-html body #poredak .leaderboard-table { table-layout: auto !important; }
-html body #poredak .leaderboard-table th:nth-child(2),
-html body #poredak .leaderboard-table td:nth-child(2) {
-  min-width: 260px !important;
-  width: 30% !important;
-  overflow: visible !important;
+/* Final leaderboard layout. Desktop keeps the full data table; phones use a
+   compact three-column view so the page never opens horizontally scrolled. */
+@media (min-width: 901px) {
+  html body #poredak .leaderboard-table { table-layout: auto !important; }
+  html body #poredak .leaderboard-table th:nth-child(2),
+  html body #poredak .leaderboard-table td:nth-child(2) {
+    min-width: 260px !important;
+    width: 30% !important;
+    overflow: visible !important;
+  }
 }
 html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-name-and-bib {
   display: inline-flex !important;
@@ -433,10 +435,130 @@ html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-participant-n
   text-orientation: mixed !important;
 }
 @media (max-width: 900px) {
+  html body #poredak .leaderboard-table-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
+    padding: 0 0 4px !important;
+    box-sizing: border-box !important;
+  }
+  html body #poredak .leaderboard-table {
+    display: table !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+  }
+  html body #poredak .leaderboard-table th,
+  html body #poredak .leaderboard-table td {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    padding: 9px 5px !important;
+    vertical-align: middle !important;
+  }
+  html body #poredak .leaderboard-table th:nth-child(1),
+  html body #poredak .leaderboard-table td:nth-child(1) {
+    width: 12% !important;
+    padding-inline: 3px !important;
+    text-align: center !important;
+  }
   html body #poredak .leaderboard-table th:nth-child(2),
   html body #poredak .leaderboard-table td:nth-child(2) {
-    min-width: 230px !important;
-    width: 230px !important;
+    width: 58% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    overflow: visible !important;
+  }
+  /* Activity count, pace and club are available elsewhere; omitting them here
+     preserves room for the participant identity and approved kilometre total. */
+  html body #poredak .leaderboard-table th:nth-child(3),
+  html body #poredak .leaderboard-table td:nth-child(3),
+  html body #poredak .leaderboard-table th:nth-child(5),
+  html body #poredak .leaderboard-table td:nth-child(5),
+  html body #poredak .leaderboard-table th:nth-child(6),
+  html body #poredak .leaderboard-table td:nth-child(6) {
+    display: none !important;
+  }
+  html body #poredak .leaderboard-table th:nth-child(4),
+  html body #poredak .leaderboard-table td:nth-child(4) {
+    width: 30% !important;
+    min-width: 0 !important;
+    padding-inline: 4px !important;
+    text-align: center !important;
+  }
+  html body #poredak .leaderboard-table td:nth-child(2) {
+    white-space: normal !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+  html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-name-and-bib {
+    display: flex !important;
+    flex-flow: row wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 4px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+  }
+  html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-participant-name {
+    display: inline-block !important;
+    order: 1 !important;
+    flex: 0 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: calc(100% - 92px) !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    font-size: 10px !important;
+  }
+  html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-bib-number {
+    order: 2 !important;
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    font-size: 7px !important;
+  }
+  html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-diploma-icon {
+    order: 3 !important;
+    flex: 0 0 37px !important;
+    width: 37px !important;
+    min-width: 37px !important;
+    height: 37px !important;
+    min-height: 37px !important;
+    margin: 0 !important;
+  }
+  html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-finisher-badge {
+    order: 4 !important;
+    flex: 0 0 auto !important;
+    min-height: 25px !important;
+    padding: 5px 10px !important;
+    font-size: 8px !important;
+    white-space: nowrap !important;
+  }
+  html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-bib-download {
+    order: 5 !important;
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+  }
+  html body #poredak .leaderboard-table td:nth-child(2) .leaderboard-bib-download .leaderboard-bib-icon {
+    width: 31px !important;
+    height: 31px !important;
+    flex: 0 0 31px !important;
+  }
+  html body #poredak .leaderboard-table td.leaderboard-distance {
+    font-size: 11px !important;
+    font-weight: 900 !important;
+    white-space: nowrap !important;
+  }
+  html body #poredak .leaderboard-table td.leaderboard-participant-colour {
+    position: static !important;
+    left: auto !important;
   }
 }
 </style>
