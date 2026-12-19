@@ -167,10 +167,15 @@ function mount({ invoke, sessionToken }) {
   gallery.setAttribute("role", "dialog");
   gallery.setAttribute("aria-modal", "true");
   gallery.setAttribute("aria-label", "Galerija fotografija");
+  gallery.tabIndex = -1;
   const galleryClose = el("button", "race-chat-gallery-close", "×");
   galleryClose.type = "button"; galleryClose.setAttribute("aria-label", "Zatvori galeriju");
   const galleryImage = el("img", "race-chat-gallery-image"); galleryImage.alt = "Fotografija iz zajedničkog chata";
   const galleryCaption = el("p", "race-chat-gallery-caption");
+  galleryCaption.id = "race-chat-gallery-caption";
+  galleryCaption.setAttribute("aria-live", "polite");
+  gallery.setAttribute("aria-describedby", galleryCaption.id);
+  let galleryReturnFocus = null;
   const galleryPrev = el("button", "race-chat-gallery-prev", "Prethodna");
   const galleryNext = el("button", "race-chat-gallery-next", "Sljedeća");
   galleryPrev.type = galleryNext.type = "button";
@@ -188,9 +193,17 @@ function mount({ invoke, sessionToken }) {
     galleryItems = Array.from(feed.querySelectorAll(".race-messenger-attachment-preview"))
       .map(img => ({ src: img.currentSrc || img.src, name: img.alt || "" })).filter(item => item.src);
     if (!galleryItems.length) { setStatus("U zajedničkom chatu još nema fotografija.", true); return; }
+    galleryReturnFocus = document.activeElement;
     galleryIndex = 0; renderGallery(); gallery.hidden = false; galleryClose.focus();
   });
-  galleryClose.addEventListener("click", () => { gallery.hidden = true; galleryImage.removeAttribute("src"); galleryButton.focus(); });
+  galleryClose.addEventListener("click", () => {
+    gallery.hidden = true;
+    galleryImage.removeAttribute("src");
+    const returnTarget = galleryReturnFocus;
+    galleryReturnFocus = null;
+    if (returnTarget?.isConnected && typeof returnTarget.focus === "function") returnTarget.focus({ preventScroll: true });
+    else galleryButton.focus({ preventScroll: true });
+  });
   galleryPrev.addEventListener("click", () => { galleryIndex = Math.max(0, galleryIndex - 1); renderGallery(); });
   galleryNext.addEventListener("click", () => { galleryIndex = Math.min(galleryItems.length - 1, galleryIndex + 1); renderGallery(); });
   gallery.addEventListener("keydown", event => {
