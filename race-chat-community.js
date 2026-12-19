@@ -181,7 +181,20 @@ function mount({ invoke, sessionToken }) {
   galleryClose.addEventListener("click", () => { gallery.hidden = true; galleryImage.removeAttribute("src"); galleryButton.focus(); });
   galleryPrev.addEventListener("click", () => { galleryIndex = Math.max(0, galleryIndex - 1); renderGallery(); });
   galleryNext.addEventListener("click", () => { galleryIndex = Math.min(galleryItems.length - 1, galleryIndex + 1); renderGallery(); });
-  gallery.addEventListener("keydown", event => { if (event.key === "Escape") galleryClose.click(); if (event.key === "ArrowLeft") galleryPrev.click(); if (event.key === "ArrowRight") galleryNext.click(); });
+  gallery.addEventListener("keydown", event => {
+    if (event.key === "Escape") { galleryClose.click(); return; }
+    if (event.key === "ArrowLeft") { galleryPrev.click(); return; }
+    if (event.key === "ArrowRight") { galleryNext.click(); return; }
+    if (event.key !== "Tab") return;
+    const focusable = [...gallery.querySelectorAll("button:not(:disabled):not([hidden])")];
+    if (!focusable.length) return;
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !gallery.contains(document.activeElement))) {
+      event.preventDefault(); last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !gallery.contains(document.activeElement))) {
+      event.preventDefault(); first.focus();
+    }
+  });
   groupToolbar.append(online, galleryButton, searchForm);
 
   const dmPanel = el("section", "race-chat-dm-panel");
