@@ -22,7 +22,7 @@ for (const feature of [
 ]) assert.ok(widget.includes(feature), `Missing Pingu feature: ${feature}`);
 
 assert.ok(widget.includes("replace(/[\\u0300-\\u036f]/g"), "Offline intent matching must normalize accented characters");
-assert.ok(widget.includes("const alternatives = variants.filter") && widget.includes("fallbacks[Math.floor(Math.random() * fallbacks.length)]"), "Offline answers must vary");
+assert.ok(widget.includes("const fresh = variants.filter") && widget.includes("pool[Math.floor(Math.random() * pool.length)]"), "Offline answers must vary");
 assert.ok(!/speechSynthesis|SpeechSynthesisUtterance|SpeechRecognition|data-mic|data-voice-toggle|showVoice|recognition/.test(widget), "Pingu must not contain voice input or synthetic speech");
 assert.ok(!widget.includes("requestAnimationFrame") && !widget.includes("startAmbient") && !widget.includes("ambientMessages"), "Pingu must not run animation loops or inject unsolicited ambient messages");
 assert.ok(widget.includes('data-hint') && widget.includes('data-lang'), "Mascot copy and language switching hooks must remain available");
