@@ -273,3 +273,7 @@ assert.ok(messengerCss.includes("@media(prefers-reduced-motion:reduce)") && mess
 assert.ok(community.includes('searchForm.setAttribute("aria-busy", "true")') && community.includes('searchForm.setAttribute("aria-busy", "false")'), "Message search must expose and clear its busy state");
 assert.ok(community.includes('dmCompose.setAttribute("aria-busy", "true")') && community.includes('dmCompose.setAttribute("aria-busy", "false")'), "Private message sending must expose and clear its busy state");
 assert.ok(community.includes("searchTo.min = searchFrom.value") && community.includes("searchFrom.max = searchTo.value"), "Date filter controls must constrain the selectable range");
+
+assert.ok(community.includes("const fromDate = searchFrom.value") && community.includes("if (fromDate > toDate)"), "Invalid date ranges must be rejected before making a search request");
+
+assert.ok(community.includes('currentTab !== "direct" || document.hidden || panel.hidden || privateBusy'), "Private conversation polling must pause when the Messenger panel is closed");
