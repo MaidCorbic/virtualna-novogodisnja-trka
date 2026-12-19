@@ -53,6 +53,7 @@ assert.ok(widget.includes("const shortReply = () =>") && widget.includes('group 
 assert.ok(edge.includes("Verified optional fun facts") && edge.includes("roughly 7,000 years ago"), "The AI prompt must contain sourced Tuzla and world facts");
 assert.ok(css.includes(".pingu-fun-result") && css.includes(".pingu-fun-controls"), "The curiosity corner must be styled");
 
+assert.ok(widget.includes(String.raw`[/4\s?km|four kilomet|distance/i`), "English offline distance intent must match whitespace between 4 and km");
 assert.ok(widget.includes("classifyLanguage") && widget.includes("moderationWarnings"), "Pingu detects profanity and responds with graduated reminders");
 assert.ok(widget.includes("pingu-approved-memory-v2") && widget.includes("readApprovedMemories") && widget.includes("saveApprovedMemories"), "Pingu memory supports multiple categorized notes");
 assert.ok(widget.includes("items.length>=8") && widget.includes("Personal") && widget.includes("Interesi"), "Pingu memory supports a bounded set of categories and notes");
