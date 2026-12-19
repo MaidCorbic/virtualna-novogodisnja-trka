@@ -1381,3 +1381,75 @@ html[data-palette="dark"] body a.extended-countdown-cta {
     flex: 0 0 56px !important;
   }
 }
+
+
+/* Header accessibility shortcuts: desktop icon control and mobile social-row control. */
+.site-header .mobile-header-a11y {
+  display: inline-grid !important;
+  flex: 0 0 36px !important;
+  place-items: center !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid rgba(193,153,81,.55) !important;
+  border-radius: 50% !important;
+  background: linear-gradient(135deg,#fff8e8 0%,#f4e4bf 55%,#e8d3a2 100%) !important;
+  color: #173653 !important;
+  box-shadow: 0 5px 14px rgba(19,43,66,.09), inset 0 1px 0 rgba(255,255,255,.92) !important;
+  cursor: pointer !important;
+}
+.site-header .mobile-header-a11y svg {
+  display: block !important;
+  width: 19px !important;
+  height: 19px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+html[data-theme="dark"] .site-header .mobile-header-a11y {
+  border-color: rgba(220,185,116,.52) !important;
+  background: linear-gradient(135deg,#254b68,#1b3a55) !important;
+  color: #fff3d7 !important;
+}
+#glavna-navigacija .nav-a11y-desktop {
+  display: inline-flex !important;
+  flex: 0 0 36px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  color: #e8c477 !important;
+  box-shadow: none !important;
+}
+#glavna-navigacija .nav-a11y-desktop .nav-tool-icon,
+#glavna-navigacija .nav-a11y-desktop .nav-tool-icon svg {
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+  color: #e8c477 !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#glavna-navigacija .nav-a11y-desktop:hover,
+#glavna-navigacija .nav-a11y-desktop:focus-visible {
+  border-color: rgba(232,196,119,.4) !important;
+  background: rgba(232,196,119,.08) !important;
+}
+@media (max-width: 760px) {
+  #glavna-navigacija .nav-a11y-desktop { display: none !important; }
+}
