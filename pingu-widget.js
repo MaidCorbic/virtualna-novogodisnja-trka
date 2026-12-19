@@ -665,7 +665,7 @@ function createWidget(sceneFactory) {
       const pool = fresh.length ? fresh : choices[group];
       return pool[Math.floor(Math.random() * pool.length)];
     };
-    const concise = text.trim().split(/\\s+/).length <= 4;
+    const concise = text.trim().split(/\s+/).length <= 4;
     if (concise) {
       const contextual = shortReply();
       if (contextual) return contextual;
