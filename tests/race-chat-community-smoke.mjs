@@ -85,6 +85,10 @@ assert.ok(html.includes("race-chat-community.js"), "Community module must load o
 assert.ok(html.includes("race-chat-messenger.css"), "Messenger workspace CSS must be linked");
 assert.ok(community.includes("race-chat-dm-layout"), "Private chat must use the Messenger conversation workspace");
 assert.ok(community.includes("race-chat-tab"), "Shared chat and private messages must be separated into tabs");
+assert.ok(community.includes('nav.setAttribute("role", "tablist")') && community.includes('groupTab.setAttribute("role", "tab")') && community.includes('dmTab.setAttribute("role", "tab")'), "Chat navigation must expose accessible tab semantics");
+assert.ok(community.includes('groupTab.setAttribute("aria-controls", "race-chat-group-panel")') && community.includes('dmPanel.setAttribute("aria-labelledby", dmTab.id)'), "Chat tabs and panels must be programmatically associated");
+assert.ok(community.includes('event.key === "ArrowRight"') && community.includes('event.key === "Home"') && community.includes('event.key === "End"'), "Chat tabs must support arrow and Home/End keyboard navigation");
+assert.ok(community.includes('groupTab.tabIndex = inGroup ? 0 : -1') && community.includes('dmTab.tabIndex = inGroup ? -1 : 0'), "Only the selected chat tab must be in the tab sequence");
 assert.ok(community.includes("setInterval(refreshPrivate, 8000)"), "Active private conversations must refresh automatically");
 assert.ok(messengerCss.includes("@media(max-width:640px)"), "Messenger mobile layout must be present");
 assert.ok(messengerCss.includes(".race-chat-dm-panel.has-open-conversation"), "Mobile private threads must switch between list and thread");
@@ -229,6 +233,8 @@ assert.ok(edge.includes("unreadByConversation") && community.includes("race-chat
 assert.ok(community.includes("dmDraftKey") && community.includes("saveDmDraft"), "Private conversation drafts must persist per conversation");
 assert.ok(widget.includes("reply_count") && widget.includes("race-chat-open-context"), "Shared replies must support counts and navigation to older context");
 assert.ok(community.includes("race-chat-gallery") && community.includes("Galerija priloga"), "Shared chat must provide an attachment gallery");
+assert.ok(community.includes("galleryReturnFocus = document.activeElement") && community.includes("returnTarget?.isConnected"), "The photo gallery must restore focus to its opener with a safe fallback");
+assert.ok(community.includes('gallery.setAttribute("aria-describedby", galleryCaption.id)') && community.includes('galleryCaption.setAttribute("aria-live", "polite")'), "The photo gallery must announce its current image to assistive technology");
 
 
 assert.ok(edge.includes('action === "dm_preferences"'), "Private conversations must persist favorite, archive, and mute preferences");
@@ -239,8 +245,47 @@ assert.ok(edge.includes("race_chat_moderation_audit") && edge.includes("recordMo
 assert.ok(enhancementMigration.includes("race_chat_conversation_preferences") && enhancementMigration.includes("race_chat_moderation_audit"), "New private-conversation preferences and moderation audit tables must be migrated");
 assert.ok(enhancementMigration.includes("delivered_at") && enhancementMigration.includes("edited_at"), "Delivery and edit timestamps must be included in the migration");
 assert.ok(community.includes("race-chat-dm-filter") && community.includes("race-chat-dm-preference"), "Private conversations must expose filter, favorite, archive, and mute controls");
+assert.ok(community.includes("race-chat-direct-unread") && community.includes("directUnreadCount"), "Private unread totals must be published to the shared chat launcher");
+assert.ok(widget.includes("race-chat-direct-unread") && widget.includes("groupUnreadCount + directUnreadCount"), "The launcher badge must combine group and private unread messages without replacing either count");
 assert.ok(community.includes("dm_edit") && community.includes("dm_delete") && community.includes("race-chat-dm-receipt"), "Private messages must expose edit/delete controls and delivery receipts");
 assert.ok(widget.includes('action:"edit"') && widget.includes("race-messenger-edit-message"), "Shared messages must expose edit controls");
 assert.ok(adminChat.includes("renderAudit") && adminChat.includes("renderMutes") && adminChat.includes("minutes"), "Moderators must see an audit history and configurable temporary restrictions");
 assert.ok(messengerCss.includes(".race-messenger-edit-message") && css.includes(".race-chat-dm-preference"), "New chat actions must have responsive styling");
 assert.ok(community.includes("formatDay(message.read_at)") && community.includes("Poruka pročitana:"), "Private read receipts must expose the exact read date and time");
+
+assert.ok(community.includes('event.key !== "Escape"') && community.includes("showConversationList();") && community.includes("dmStartButton.focus({ preventScroll: true })"), "Escape must return an open private conversation to the list and restore keyboard focus");
+assert.ok(community.includes("let dmReturnFocus = null") && community.includes("dmReturnFocus = button") && community.includes("returnTarget.focus({ preventScroll: true })"), "Returning from a private conversation must restore focus to the conversation that opened it, with a safe fallback");
+
+assert.ok(community.includes("gallery.querySelectorAll(\"button:not(:disabled):not([hidden])\")") && community.includes("event.shiftKey") && community.includes("last.focus()"), "The photo gallery must trap keyboard focus while its modal is open");
+
+
+// Reliability and accessibility safeguards added in the premium chat pass.
+assert.ok(community.includes('searchResults.setAttribute("aria-live", "polite")') && community.includes('searchResults.setAttribute("role", "region")'), "Message search results must be announced accessibly");
+assert.ok(community.includes("if (from > to)") && community.includes("Datum početka mora biti prije datuma završetka."), "Message search must reject an inverted date range with a clear message");
+assert.ok(community.includes("if (isAborted() || document.hidden || panel.hidden) return;") && community.includes("if (isAborted() || currentTab !== \"direct\" || document.hidden || panel.hidden || privateBusy) return;"), "Presence and private polling must pause while the page or chat is hidden");
+assert.ok(community.includes("if (isAborted() || !currentConversation)") && community.includes("recordingStream.getTracks().forEach(track => track.stop())"), "A microphone permission granted after chat teardown must release its media tracks safely");
+
+assert.ok(community.includes("let conversationRequestSequence = 0") && community.includes("requestSequence !== conversationRequestSequence"), "Older conversation-list responses must not overwrite newer state");
+assert.ok(community.includes("targetConversation === currentConversation) dmInput.focus"), "A completed send must not steal focus after the participant switches conversations");
+
+assert.ok(messengerCss.includes("@media(prefers-reduced-motion:reduce)") && messengerCss.includes("animation-duration:.01ms!important") && messengerCss.includes("transition-duration:.01ms!important"), "The complete Messenger UI must respect reduced-motion preferences");
+
+assert.ok(community.includes('searchForm.setAttribute("aria-busy", "true")') && community.includes('searchForm.setAttribute("aria-busy", "false")'), "Message search must expose and clear its busy state");
+assert.ok(community.includes('dmCompose.setAttribute("aria-busy", "true")') && community.includes('dmCompose.setAttribute("aria-busy", "false")'), "Private message sending must expose and clear its busy state");
+assert.ok(community.includes("searchTo.min = searchFrom.value") && community.includes("searchFrom.max = searchTo.value"), "Date filter controls must constrain the selectable range");
+
+assert.ok(community.includes("const fromDate = searchFrom.value") && community.includes("if (fromDate > toDate)"), "Invalid date ranges must be rejected before making a search request");
+
+assert.ok(community.includes('currentTab !== "direct" || document.hidden || panel.hidden || privateBusy'), "Private conversation polling must pause when the Messenger panel is closed");
+
+assert.ok(community.includes('voiceButton.setAttribute("aria-pressed", "true")') && community.includes('voiceButton.setAttribute("aria-pressed", "false")'), "Voice recording must expose its active toggle state accessibly");
+
+assert.ok(community.includes('searchResults.setAttribute("aria-busy", "true")') && community.includes('searchResults.setAttribute("aria-busy", "false")'), "Search results must expose loading state to assistive technology");
+
+assert.ok(community.includes('galleryImage.decoding = "async"') && community.includes('galleryImage.alt = item.name ? "Fotografija: " + item.name'), "Gallery images must load asynchronously and use descriptive alternative text");
+
+assert.ok(community.includes('dmFeed.setAttribute("aria-atomic", "false")') && community.includes('dmFeed.setAttribute("aria-label", "Poruke u privatnom razgovoru")'), "Private message history must expose a clearly named, incremental live region");
+
+assert.ok(community.includes("const cleanup = () => {\n    saveDmDraft();\n    dmAttachmentCache.clear();"), "Private drafts must survive session teardown and temporary attachment URLs must be released");
+
+assert.ok(community.includes('dmStartForm.setAttribute("aria-busy", "true")') && community.includes('dmStartForm.setAttribute("aria-busy", "false")'), "Starting a private conversation must expose and clear its busy state");

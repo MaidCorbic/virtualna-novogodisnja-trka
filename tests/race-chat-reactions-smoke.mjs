@@ -16,21 +16,22 @@ async function runViewport(viewport, label) {
 
     await page.locator(".race-chat-tab").nth(1).click();
     await page.locator(".race-chat-dm-item").waitFor({ state: "visible" });
+    assert.ok((await page.evaluate(() => window.__raceChatUnreadEvents)).includes(2), label + ": private unread count is published for the launcher badge");
     await page.locator(".race-chat-dm-open").click();
     await page.locator(".race-chat-dm-message").waitFor({ state: "visible" });
 
     const panel = page.locator(".race-messenger-panel");
     const themeToggle = page.locator(".race-messenger-theme-toggle");
     await themeToggle.waitFor({ state: "visible" });
-    assert.equal(await panel.getAttribute("data-theme"), "light", label + ": chat starts with the light theme by default");
+    assert.equal(await panel.getAttribute("data-theme"), "dark", label + ": premium dark theme is the default");
+    const premiumSurface = await page.locator(".race-chat-dm-main").evaluate(node => getComputedStyle(node).backgroundImage);
+    assert.ok(premiumSurface.includes("#0a1723") || premiumSurface.includes("10, 23, 35"), label + ": premium night palette is applied to the private chat surface");
     await themeToggle.click();
-    assert.equal(await panel.getAttribute("data-theme"), "dark", label + ": theme toggle activates dark mode");
-    assert.equal(await themeToggle.getAttribute("aria-pressed"), "true", label + ": dark theme state is exposed accessibly");
-    assert.equal(await page.evaluate(() => localStorage.getItem("race-chat-theme")), "dark", label + ": theme preference is persisted");
-    const darkSurface = await page.locator(".race-chat-dm-main").evaluate(node => getComputedStyle(node).backgroundImage);
-    assert.ok(darkSurface.includes("#101f2d") || darkSurface.includes("16, 31, 45"), label + ": dark palette is applied to the private chat surface");
+    assert.equal(await panel.getAttribute("data-theme"), "light", label + ": theme toggle activates light mode");
+    assert.equal(await themeToggle.getAttribute("aria-pressed"), "false", label + ": light theme state is exposed accessibly");
+    assert.equal(await page.evaluate(() => localStorage.getItem("race-chat-theme")), "light", label + ": theme preference is persisted");
     await themeToggle.click();
-    assert.equal(await panel.getAttribute("data-theme"), "light", label + ": theme toggle restores light mode");
+    assert.equal(await panel.getAttribute("data-theme"), "dark", label + ": theme toggle restores premium dark mode");
     const panelBox = await panel.boundingBox();
     assert.ok(panelBox && panelBox.width <= viewport.width + 1,
       label + ": chat panel fits the viewport");

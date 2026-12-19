@@ -30,8 +30,11 @@ function mount({ invoke, sessionToken }) {
   topbar?.querySelector(".race-messenger-theme-toggle")?.remove();
   const closeButton = topbar?.querySelector(".race-messenger-close");
   const themeToggle = topbar ? el("button", "race-messenger-theme-toggle") : null;
-  let selectedTheme = "light";
-  try { selectedTheme = localStorage.getItem("race-chat-theme") === "dark" ? "dark" : "light"; } catch {}
+  let selectedTheme = "dark";
+  try {
+    const savedTheme = localStorage.getItem("race-chat-theme");
+    selectedTheme = savedTheme === "light" ? "light" : "dark";
+  } catch {}
   const applyTheme = theme => {
     if (!themeToggle) return;
     selectedTheme = theme === "dark" ? "dark" : "light";
@@ -74,21 +77,34 @@ function mount({ invoke, sessionToken }) {
   if (!feed || !mainStatus || !groupCompose) return;
 
   const nav = el("nav", "race-chat-nav");
+  nav.setAttribute("role", "tablist");
   nav.setAttribute("aria-label", "Vrsta razgovora");
   const groupTab = el("button", "race-chat-tab is-active", "Zajednički chat");
   groupTab.type = "button";
-  groupTab.setAttribute("aria-pressed", "true");
+  groupTab.id = "race-chat-group-tab";
+  groupTab.setAttribute("role", "tab");
+  groupTab.setAttribute("aria-controls", "race-chat-group-panel");
+  groupTab.setAttribute("aria-selected", "true");
+  groupTab.tabIndex = 0;
   const dmTab = el("button", "race-chat-tab", "Privatne poruke");
   dmTab.type = "button";
-  dmTab.setAttribute("aria-pressed", "false");
+  dmTab.id = "race-chat-dm-tab";
+  dmTab.setAttribute("role", "tab");
+  dmTab.setAttribute("aria-controls", "race-chat-dm-panel");
+  dmTab.setAttribute("aria-selected", "false");
+  dmTab.tabIndex = -1;
   nav.append(groupTab, dmTab);
 
   const groupView = el("section", "race-chat-group-view");
-  groupView.setAttribute("aria-label", "Zajednički razgovor trkača");
+  groupView.id = "race-chat-group-panel";
+  groupView.setAttribute("role", "tabpanel");
+  groupView.setAttribute("aria-labelledby", groupTab.id);
+  groupView.tabIndex = 0;
   const groupToolbar = el("div", "race-chat-group-toolbar");
   const online = el("span", "race-chat-online", "Provjeravamo aktivnost…");
   online.setAttribute("role", "status");
   const searchForm = el("form", "race-chat-search");
+  searchForm.setAttribute("aria-busy", "false");
   const searchInput = el("input", "race-chat-search-input");
   searchInput.type = "search";
   searchInput.maxLength = 80;
@@ -108,11 +124,19 @@ function mount({ invoke, sessionToken }) {
   searchFilters.append(searchFrom, searchTo, searchSender);
   searchForm.append(searchInput, searchButton, searchFilters);
   const searchResults = el("div", "race-chat-search-results");
+  searchResults.setAttribute("role", "region");
+  searchResults.setAttribute("aria-live", "polite");
+  searchResults.setAttribute("aria-label", "Rezultati pretrage poruka");
+  searchResults.setAttribute("aria-busy", "false");
   let latestSearchResults = [];
   function renderFilteredSearchResults() {
     searchResults.replaceChildren();
     const from = searchFrom.value ? new Date(searchFrom.value + "T00:00:00").getTime() : -Infinity;
     const to = searchTo.value ? new Date(searchTo.value + "T23:59:59.999").getTime() : Infinity;
+    if (from > to) {
+      searchResults.append(el("p", "race-chat-search-empty", "Datum početka mora biti prije datuma završetka."));
+      return;
+    }
     const filtered = latestSearchResults.filter(item => {
       const timestamp = new Date(item.created_at).getTime();
       return timestamp >= from && timestamp <= to && (!searchSender.value || item.sender_label === searchSender.value);
@@ -142,7 +166,9 @@ function mount({ invoke, sessionToken }) {
       searchResults.append(hit);
     }
   }
-  [searchFrom, searchTo, searchSender].forEach(control => control.addEventListener("change", renderFilteredSearchResults));
+  searchFrom.addEventListener("change", () => { searchTo.min = searchFrom.value; renderFilteredSearchResults(); });
+  searchTo.addEventListener("change", () => { searchFrom.max = searchTo.value; renderFilteredSearchResults(); });
+  searchSender.addEventListener("change", renderFilteredSearchResults);
   searchResults.hidden = true;
   const galleryButton = el("button", "race-chat-gallery-button", "Galerija priloga");
   galleryButton.type = "button";
@@ -152,10 +178,15 @@ function mount({ invoke, sessionToken }) {
   gallery.setAttribute("role", "dialog");
   gallery.setAttribute("aria-modal", "true");
   gallery.setAttribute("aria-label", "Galerija fotografija");
+  gallery.tabIndex = -1;
   const galleryClose = el("button", "race-chat-gallery-close", "×");
   galleryClose.type = "button"; galleryClose.setAttribute("aria-label", "Zatvori galeriju");
-  const galleryImage = el("img", "race-chat-gallery-image"); galleryImage.alt = "Fotografija iz zajedničkog chata";
+  const galleryImage = el("img", "race-chat-gallery-image"); galleryImage.alt = "Fotografija iz zajedničkog chata"; galleryImage.decoding = "async";
   const galleryCaption = el("p", "race-chat-gallery-caption");
+  galleryCaption.id = "race-chat-gallery-caption";
+  galleryCaption.setAttribute("aria-live", "polite");
+  gallery.setAttribute("aria-describedby", galleryCaption.id);
+  let galleryReturnFocus = null;
   const galleryPrev = el("button", "race-chat-gallery-prev", "Prethodna");
   const galleryNext = el("button", "race-chat-gallery-next", "Sljedeća");
   galleryPrev.type = galleryNext.type = "button";
@@ -164,6 +195,7 @@ function mount({ invoke, sessionToken }) {
   function renderGallery() {
     if (!galleryItems.length) { gallery.hidden = true; return; }
     const item = galleryItems[galleryIndex];
+    galleryImage.alt = item.name ? "Fotografija: " + item.name : "Fotografija iz zajedničkog chata";
     galleryImage.src = item.src;
     galleryCaption.textContent = (galleryIndex + 1) + " / " + galleryItems.length + (item.name ? " · " + item.name : "");
     galleryPrev.disabled = galleryIndex === 0;
@@ -173,16 +205,41 @@ function mount({ invoke, sessionToken }) {
     galleryItems = Array.from(feed.querySelectorAll(".race-messenger-attachment-preview"))
       .map(img => ({ src: img.currentSrc || img.src, name: img.alt || "" })).filter(item => item.src);
     if (!galleryItems.length) { setStatus("U zajedničkom chatu još nema fotografija.", true); return; }
+    galleryReturnFocus = document.activeElement;
     galleryIndex = 0; renderGallery(); gallery.hidden = false; galleryClose.focus();
   });
-  galleryClose.addEventListener("click", () => { gallery.hidden = true; galleryImage.removeAttribute("src"); galleryButton.focus(); });
+  galleryClose.addEventListener("click", () => {
+    gallery.hidden = true;
+    galleryImage.removeAttribute("src");
+    const returnTarget = galleryReturnFocus;
+    galleryReturnFocus = null;
+    if (returnTarget?.isConnected && typeof returnTarget.focus === "function") returnTarget.focus({ preventScroll: true });
+    else galleryButton.focus({ preventScroll: true });
+  });
   galleryPrev.addEventListener("click", () => { galleryIndex = Math.max(0, galleryIndex - 1); renderGallery(); });
   galleryNext.addEventListener("click", () => { galleryIndex = Math.min(galleryItems.length - 1, galleryIndex + 1); renderGallery(); });
-  gallery.addEventListener("keydown", event => { if (event.key === "Escape") galleryClose.click(); if (event.key === "ArrowLeft") galleryPrev.click(); if (event.key === "ArrowRight") galleryNext.click(); });
+  gallery.addEventListener("keydown", event => {
+    if (event.key === "Escape") { galleryClose.click(); return; }
+    if (event.key === "ArrowLeft") { galleryPrev.click(); return; }
+    if (event.key === "ArrowRight") { galleryNext.click(); return; }
+    if (event.key !== "Tab") return;
+    const focusable = [...gallery.querySelectorAll("button:not(:disabled):not([hidden])")];
+    if (!focusable.length) return;
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !gallery.contains(document.activeElement))) {
+      event.preventDefault(); last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !gallery.contains(document.activeElement))) {
+      event.preventDefault(); first.focus();
+    }
+  });
   groupToolbar.append(online, galleryButton, searchForm);
 
   const dmPanel = el("section", "race-chat-dm-panel");
   dmPanel.hidden = true;
+  dmPanel.id = "race-chat-dm-panel";
+  dmPanel.setAttribute("role", "tabpanel");
+  dmPanel.setAttribute("aria-labelledby", dmTab.id);
+  dmPanel.tabIndex = 0;
   dmPanel.setAttribute("aria-label", "Privatni razgovori");
   const dmSidebar = el("aside", "race-chat-dm-sidebar");
   const dmSidebarHead = el("div", "race-chat-dm-sidebar-head");
@@ -191,6 +248,7 @@ function mount({ invoke, sessionToken }) {
     el("small", "", "Razgovori jedan-na-jedan")
   );
   const dmStartForm = el("form", "race-chat-dm-start");
+  dmStartForm.setAttribute("aria-busy", "false");
   const participantCode = el("input", "race-chat-dm-start-input");
   participantCode.type = "text";
   participantCode.maxLength = 32;
@@ -235,6 +293,8 @@ function mount({ invoke, sessionToken }) {
   dmFeed.setAttribute("role", "log");
   dmFeed.setAttribute("aria-live", "polite");
   dmFeed.setAttribute("aria-relevant", "additions text");
+  dmFeed.setAttribute("aria-atomic", "false");
+  dmFeed.setAttribute("aria-label", "Poruke u privatnom razgovoru");
   const dmStatus = el("p", "race-chat-dm-status");
   dmStatus.setAttribute("role", "status");
   const dmRetry = el("button", "race-chat-dm-retry", "Pokušaj ponovo");
@@ -248,6 +308,7 @@ function mount({ invoke, sessionToken }) {
   const voiceButton = el("button", "race-chat-dm-voice", "●");
   voiceButton.type = "button";
   voiceButton.setAttribute("aria-label", "Snimi glasovnu poruku");
+  voiceButton.setAttribute("aria-pressed", "false");
   const dmSend = el("button", "race-chat-dm-send", "➤");
   dmSend.type = "submit";
   dmSend.setAttribute("aria-label", "Pošalji privatnu poruku");
@@ -268,6 +329,7 @@ function mount({ invoke, sessionToken }) {
   let currentTab = "group";
   let currentConversation = "";
   let conversations = [];
+  let conversationRequestSequence = 0;
   let currentDmFilter = "all";
   let conversationSignature = "";
   let dmMessageRequestSequence = 0;
@@ -314,8 +376,10 @@ function mount({ invoke, sessionToken }) {
     dmPanel.hidden = inGroup;
     groupTab.classList.toggle("is-active", inGroup);
     dmTab.classList.toggle("is-active", !inGroup);
-    groupTab.setAttribute("aria-pressed", String(inGroup));
-    dmTab.setAttribute("aria-pressed", String(!inGroup));
+    groupTab.setAttribute("aria-selected", String(inGroup));
+    dmTab.setAttribute("aria-selected", String(!inGroup));
+    groupTab.tabIndex = inGroup ? 0 : -1;
+    dmTab.tabIndex = inGroup ? -1 : 0;
     if (!inGroup) {
       loadConversations().catch(error => setStatus(error.message || "Razgovori nisu dostupni.", true));
       if (refreshCurrent && currentConversation) {
@@ -325,7 +389,22 @@ function mount({ invoke, sessionToken }) {
   };
   groupTab.addEventListener("click", () => updateTabs("group"));
   dmTab.addEventListener("click", () => updateTabs("direct"));
+  nav.addEventListener("keydown", event => {
+    const tabs = [groupTab, dmTab];
+    const currentIndex = tabs.indexOf(document.activeElement);
+    if (currentIndex < 0) return;
+    let nextIndex = currentIndex;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (currentIndex + 1) % tabs.length;
+    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+    else if (event.key === "Home") nextIndex = 0;
+    else if (event.key === "End") nextIndex = tabs.length - 1;
+    else return;
+    event.preventDefault();
+    tabs[nextIndex].focus();
+    tabs[nextIndex].click();
+  });
 
+  let dmReturnFocus = null;
   const dmDraftKey = id => "race-chat-dm-draft:" + String(id || "");
   const saveDmDraft = () => {
     if (!currentConversation) return;
@@ -347,9 +426,14 @@ function mount({ invoke, sessionToken }) {
     dmMessageSignature = "";
     dmFirstRender = true;
     dmMessageRequestSequence++;
+    const returnTarget = dmReturnFocus;
+    dmReturnFocus = null;
+    if (returnTarget?.isConnected) returnTarget.focus({ preventScroll: true });
+    else dmStartButton.focus({ preventScroll: true });
   }
 
   async function heartbeat() {
+    if (isAborted() || document.hidden || panel.hidden) return;
     try {
       const result = await invoke({ action: "presence", session_token: sessionToken });
       if (isAborted()) return;
@@ -364,6 +448,8 @@ function mount({ invoke, sessionToken }) {
   }
 
   function renderConversationList() {
+    const directUnreadCount = conversations.reduce((total, item) => total + Math.max(0, Number(item.unread_count) || 0), 0);
+    window.dispatchEvent(new CustomEvent("race-chat-direct-unread", { detail: { count: directUnreadCount } }));
     const visibleConversations = conversations.filter(item => {
       if (currentDmFilter === "favorites") return item.is_favorite === true;
       if (currentDmFilter === "archived") return item.is_archived === true;
@@ -419,6 +505,7 @@ function mount({ invoke, sessionToken }) {
       const actions = el("div", "race-chat-dm-item-actions");
       item.addEventListener("click", event => {
         if (event.target.closest(".race-chat-dm-item-actions")) return;
+        dmReturnFocus = button;
         openConversation(conversation.id, conversation.label, conversation.avatar_url);
       });
       const controls = [
@@ -467,8 +554,9 @@ function mount({ invoke, sessionToken }) {
   }
 
   async function loadConversations() {
+    const requestSequence = ++conversationRequestSequence;
     const result = await invoke({ action: "dm_list", session_token: sessionToken });
-    if (isAborted()) return;
+    if (isAborted() || requestSequence !== conversationRequestSequence) return;
     conversations = Array.isArray(result.conversations) ? result.conversations : [];
     renderConversationList();
   }
@@ -716,7 +804,16 @@ function mount({ invoke, sessionToken }) {
       searchResults.replaceChildren(el("p", "", "Unesi najmanje dva znaka za pretragu."));
       return;
     }
+    const fromDate = searchFrom.value ? new Date(searchFrom.value + "T00:00:00").getTime() : -Infinity;
+    const toDate = searchTo.value ? new Date(searchTo.value + "T23:59:59.999").getTime() : Infinity;
+    if (fromDate > toDate) {
+      searchResults.hidden = false;
+      searchResults.replaceChildren(el("p", "race-chat-search-empty", "Datum početka mora biti prije datuma završetka."));
+      return;
+    }
     searchButton.disabled = true;
+    searchForm.setAttribute("aria-busy", "true");
+    searchResults.setAttribute("aria-busy", "true");
     searchResults.hidden = false;
     searchResults.replaceChildren(el("p", "race-chat-search-loading", "Pretražujemo poruke…"));
     try {
@@ -732,6 +829,8 @@ function mount({ invoke, sessionToken }) {
       searchResults.replaceChildren(el("p", "race-chat-search-empty", error.message || "Pretraga nije uspjela."));
     } finally {
       searchButton.disabled = false;
+      searchForm.setAttribute("aria-busy", "false");
+      searchResults.setAttribute("aria-busy", "false");
     }
   });
 
@@ -740,6 +839,7 @@ function mount({ invoke, sessionToken }) {
     const targetCode = participantCode.value.trim();
     if (!targetCode) return;
     dmStartButton.disabled = true;
+    dmStartForm.setAttribute("aria-busy", "true");
     setStatus("Otvaramo privatni razgovor…");
     try {
       const result = await invoke({
@@ -755,6 +855,7 @@ function mount({ invoke, sessionToken }) {
       setStatus(error.message || "Razgovor nije moguće otvoriti.", true);
     } finally {
       dmStartButton.disabled = false;
+      dmStartForm.setAttribute("aria-busy", "false");
     }
   });
 
@@ -764,6 +865,7 @@ function mount({ invoke, sessionToken }) {
     if (!currentConversation || !message || dmSend.disabled) return;
     const targetConversation = currentConversation;
     dmSend.disabled = true;
+    dmCompose.setAttribute("aria-busy", "true");
     dmInput.disabled = true;
     try {
       await invoke({
@@ -782,8 +884,9 @@ function mount({ invoke, sessionToken }) {
       setStatus(error.message || "Poruku nije moguće poslati.", true);
     } finally {
       dmSend.disabled = false;
+      dmCompose.setAttribute("aria-busy", "false");
       dmInput.disabled = false;
-      if (!isAborted()) dmInput.focus({ preventScroll: true });
+      if (!isAborted() && targetConversation === currentConversation) dmInput.focus({ preventScroll: true });
     }
   });
   dmInput.addEventListener("input", () => {
@@ -804,6 +907,7 @@ function mount({ invoke, sessionToken }) {
       voiceButton.textContent = "●";
       voiceButton.classList.remove("is-recording");
       voiceButton.setAttribute("aria-label", "Snimi glasovnu poruku");
+      voiceButton.setAttribute("aria-pressed", "false");
       return;
     }
     if (!currentConversation) {
@@ -816,6 +920,11 @@ function mount({ invoke, sessionToken }) {
     }
     try {
       recordingStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (isAborted() || !currentConversation) {
+        recordingStream.getTracks().forEach(track => track.stop());
+        recordingStream = null;
+        return;
+      }
       const supportedMime = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/mp4"]
         .find(type => MediaRecorder.isTypeSupported(type)) || "";
       mediaRecorder = new MediaRecorder(recordingStream, supportedMime ? { mimeType: supportedMime } : undefined);
@@ -830,6 +939,7 @@ function mount({ invoke, sessionToken }) {
         voiceButton.textContent = "●";
         voiceButton.classList.remove("is-recording");
         voiceButton.setAttribute("aria-label", "Snimi glasovnu poruku");
+        voiceButton.setAttribute("aria-pressed", "false");
         if (isAborted()) return;
         const blob = new Blob(audioChunks, { type: mediaRecorder?.mimeType || "audio/webm" });
         if (!blob.size || blob.size > 5 * 1024 * 1024) {
@@ -868,6 +978,7 @@ function mount({ invoke, sessionToken }) {
       voiceButton.textContent = "■";
       voiceButton.classList.add("is-recording");
       voiceButton.setAttribute("aria-label", "Zaustavi snimanje");
+      voiceButton.setAttribute("aria-pressed", "true");
       setStatus("Snimanje je aktivno. Pritisni dugme ponovo za slanje.");
     } catch (error) {
       recordingStream?.getTracks().forEach(track => track.stop());
@@ -877,7 +988,7 @@ function mount({ invoke, sessionToken }) {
   });
 
   function refreshPrivate() {
-    if (isAborted() || currentTab !== "direct" || document.hidden || privateBusy) return;
+    if (isAborted() || currentTab !== "direct" || document.hidden || panel.hidden || privateBusy) return;
     privateBusy = true;
     Promise.all([
       loadConversations(),
@@ -891,7 +1002,22 @@ function mount({ invoke, sessionToken }) {
   loadConversations().catch(() => {});
   privatePoller = window.setInterval(refreshPrivate, 8000);
 
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || panel.hidden) return;
+    if (!gallery.hidden) {
+      galleryClose.click();
+      event.preventDefault();
+      return;
+    }
+    if (currentTab === "direct" && currentConversation) {
+      showConversationList();
+      event.preventDefault();
+    }
+  }, { signal: controller.signal });
+
   const cleanup = () => {
+    saveDmDraft();
+    dmAttachmentCache.clear();
     if (heartbeatTimer) clearInterval(heartbeatTimer);
     if (privatePoller) clearInterval(privatePoller);
     if (mediaRecorder?.state === "recording") mediaRecorder.stop();
