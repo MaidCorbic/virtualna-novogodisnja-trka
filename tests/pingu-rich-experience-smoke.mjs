@@ -40,4 +40,12 @@ assert.ok(css.includes(".pingu-diary-log") && css.includes(".pingu-reminder-list
 assert.ok(edge.includes("max_completion_tokens: 360") && edge.includes("3-6 short lines"), "AI responses must remain structured and readable");
 assert.ok(html.includes("pingu-widget.css?v=20261219-03") && html.includes("pingu-widget.js?v=20261219-03"), "The page must load the current Pingu assets");
 
+
+assert.ok(widget.includes("pinguFunReplies") && widget.includes("chooseFresh") && widget.includes("slice(-8)"), "Offline responses must rotate and avoid recently used wording");
+assert.ok(widget.includes("showFunDeck") && widget.includes('data-tool="fun"') && widget.includes("PINGUOV KUTAK ZANIMLJIVOSTI"), "Pingu must provide an interactive curiosity corner");
+assert.ok(widget.includes("neolitskog sojeničkog naselja") && widget.includes("243 zemaljska dana") && widget.includes("tri slana jezera"), "Pingu must include Tuzla and world facts");
+assert.ok(edge.includes("Never repeat an earlier answer verbatim") && edge.includes("Nikada nemoj doslovno ponoviti raniji odgovor"), "The AI persona must avoid repeated answers and retain a playful identity");
+assert.ok(edge.includes("Verified optional fun facts") && edge.includes("roughly 7,000 years ago"), "The AI prompt must contain sourced Tuzla and world facts");
+assert.ok(css.includes(".pingu-fun-result") && css.includes(".pingu-fun-controls"), "The curiosity corner must be styled");
+
 console.log("Pingu rich experience contract checks passed.");
