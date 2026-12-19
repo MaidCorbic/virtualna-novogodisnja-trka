@@ -41,7 +41,7 @@ assert.ok(css.includes(".pingu-bubble.pingu>p") && css.includes("@media(max-widt
 assert.ok(css.includes(".pingu-diary-log") && css.includes(".pingu-reminder-list") && css.includes(".pingu-calendar-grid"), "Feature styles must remain present");
 
 assert.ok(edge.includes("max_completion_tokens: 360") && edge.includes("3-6 short lines"), "AI responses must remain structured and readable");
-assert.ok(html.includes("pingu-widget.css?v=20261219-04") && html.includes("pingu-widget.js?v=20261219-04"), "The page must load the current Pingu assets");
+assert.ok(html.includes("pingu-widget.css?v=20261219-06") && html.includes("pingu-widget.js?v=20261219-06"), "The page must load the current Pingu assets");
 
 
 assert.ok(widget.includes("pinguFunReplies") && widget.includes("chooseFresh") && widget.includes("slice(-8)"), "Offline responses must rotate and avoid recently used wording");
@@ -57,3 +57,7 @@ assert.ok(widget.includes("showGameDeck") && widget.includes("showMemorySettings
 assert.ok(widget.includes("memory: getApprovedMemory()"), "Only consented local memory is sent as context");
 assert.ok(edge.includes("You can discuss any everyday topic") && edge.includes("USER-APPROVED LOCAL MEMORY"), "Pingu AI supports open-topic conversation and approved memory");
 console.log("Pingu rich experience contract checks passed.");
+
+assert.ok(widget.includes('class="pingu-header-icon pingu-refresh"') && widget.includes('class="pingu-header-icon pingu-close"'), "Pingu header must expose distinct refresh and close controls");
+assert.ok(widget.includes("saved Pingu memory and diary remain untouched") && widget.includes("if (!confirmed) return;"), "Starting a new chat must confirm and preserve approved memory and diary");
+assert.ok(css.includes(".pingu-header-actions") && css.includes(".pingu-toolbar{flex-wrap:nowrap;overflow-x:auto"), "Header controls and tool navigation must be polished and horizontally scrollable");
