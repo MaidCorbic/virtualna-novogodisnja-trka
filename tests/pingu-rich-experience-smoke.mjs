@@ -29,7 +29,7 @@ assert.ok(widget.includes('data-hint') && widget.includes('data-lang'), "Mascot 
 
 assert.ok(css.includes(".pingu-static-orbit") && css.includes("@keyframes pingu-idle-bob"), "Pingu must have a circular, subtle idle animation");
 assert.ok(widget.includes("5 * 60 * 1000") && widget.includes("chatPalettes"), "Chat palette must rotate every five minutes");
-assert.ok(css.includes("data-chat-palette=\\"aurora\\"") && css.includes("backdrop-filter:blur(22px)"), "Chat must cycle through glass palettes");
+assert.ok(css.includes('data-chat-palette="aurora"') && css.includes("backdrop-filter:blur(22px)"), "Chat must cycle through glass palettes");
 assert.ok(css.includes("--pingu-glass-text") && css.includes("var(--pingu-glass-text)"), "Chat foreground colors must adapt to each palette");
 assert.ok(widget.includes("data-unread") && widget.includes("updateUnread(unreadCount+1)") && widget.includes("updateUnread(0)"), "Closed chat must show and clear unread reply notifications");
 assert.ok(css.includes(".pingu-launcher-penguin") && css.includes("@keyframes pingu-launcher-idle"), "The launcher mascot must have a subtle idle animation");
