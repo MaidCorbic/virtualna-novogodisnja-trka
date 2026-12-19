@@ -272,7 +272,7 @@ button, input, select, textarea {
   }
 
   #glavni-sadrzaj input[type="file"],
-  #activity-submit-form input[type="file"],
+  #dostava-aktivnosti input[type="file"],
   #prijavi-problem input[type="file"] {
     display: block !important;
     width: 100% !important;
@@ -286,7 +286,7 @@ button, input, select, textarea {
     line-height: 1.4 !important;
   }
   #glavni-sadrzaj input[type="file"]::file-selector-button,
-  #activity-submit-form input[type="file"]::file-selector-button,
+  #dostava-aktivnosti input[type="file"]::file-selector-button,
   #prijavi-problem input[type="file"]::file-selector-button {
     min-height: 38px !important;
     margin: 0 9px 0 0 !important;
