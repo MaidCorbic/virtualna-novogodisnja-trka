@@ -8,10 +8,10 @@ try {
     const page = await browser.newPage({ viewport, isMobile: viewport.width < 500, hasTouch: viewport.width < 500 });
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
-    await page.goto(new URL("index.html", base).toString(), { waitUntil: "domcontentloaded" });
-    await page.locator("#baric-notice").evaluate(el => { if (el) { el.hidden = true; el.style.display = "none"; el.setAttribute("aria-hidden", "true"); } });
+    await page.goto(new URL("tests/fixtures/pingu-launcher.html", base).toString(), { waitUntil: "domcontentloaded" });
     const launcher = page.locator("#pingu-mascot > .pingu-launcher");
     const panel = page.locator("#pingu-chat-panel");
+    await panel.waitFor({ state: "hidden", timeout: 5000 });
     await launcher.waitFor({ state: "visible", timeout: 10000 });
     assert.equal(await launcher.getAttribute("aria-controls"), "pingu-chat-panel");
     assert.equal(await page.locator("#pingu-chat-panel .pingu-refresh svg").count(), 1, "refresh control uses a crisp vector icon");

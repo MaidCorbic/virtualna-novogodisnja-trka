@@ -731,3 +731,5 @@ html[data-palette="dark"] #pingu-mascot .pingu-panel form:focus-within{border-co
   #pingu-mascot .pingu-prompts button,
   #pingu-mascot .pingu-panel form button{transition:none!important}
 }
+/* Keep the chat panel truly closed: ID-scoped layout rules must not override [hidden]. */
+#pingu-mascot .pingu-panel[hidden]{display:none!important}

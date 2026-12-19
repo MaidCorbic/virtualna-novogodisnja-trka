@@ -288,6 +288,7 @@ try {
     })));
     assert.deepEqual(participantColoursAfterRefresh, participantColoursBeforeRefresh, "leaderboard-" + width + ": participant colours remain tied to identity after refresh");
     assert.equal(
+      await page.locator("#poredak tbody tr.leaderboard-participant-row").count(),
       11,
       "leaderboard-" + width + ": refresh does not collapse the already loaded list"
     );
