@@ -2800,5 +2800,43 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
   }
 </style>
 
+
+<!-- Guaranteed chat entry point: remains visible even if the chat module fails to initialize. -->
+<button id="race-chat-fallback-launcher" type="button" aria-label="Otvori chat trkača"
+style="position:fixed!important;right:max(16px,env(safe-area-inset-right))!important;bottom:max(16px,env(safe-area-inset-bottom))!important;top:auto!important;left:auto!important;z-index:2147483647!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;min-width:64px!important;min-height:64px!important;padding:0 18px!important;border:2px solid rgba(255,255,255,.9)!important;border-radius:22px!important;background:linear-gradient(135deg,#123b5c,#147e7d,#20a493)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:800 13px/1.2 system-ui,sans-serif!important;box-shadow:0 12px 32px rgba(5,35,52,.42),0 0 0 5px rgba(32,164,147,.16)!important;cursor:pointer!important;touch-action:manipulation!important">
+<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/></svg>
+<span>Chat</span>
+</button>
+<script>
+(function(){
+  var fallback=document.getElementById("race-chat-fallback-launcher");
+  if(!fallback)return;
+  function connect(){
+    var real=document.querySelector("#race-chat-messenger .race-messenger-launcher");
+    if(real){
+      fallback.style.setProperty("display","none","important");
+      fallback.onclick=function(){real.click();};
+      return true;
+    }
+    fallback.style.setProperty("display","flex","important");
+    return false;
+  }
+  fallback.addEventListener("click",function(){
+    var real=document.querySelector("#race-chat-messenger .race-messenger-launcher");
+    if(real){real.click();return;}
+    var panel=document.querySelector("#race-chat-messenger .race-messenger-panel");
+    if(panel){panel.hidden=false;return;}
+    fallback.setAttribute("aria-label","Chat se učitava. Osvježi stranicu ako se ne otvori.");
+  });
+  connect();
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",connect,{once:true});
+  if(window.MutationObserver){
+    var observer=new MutationObserver(function(){if(connect())observer.disconnect();});
+    observer.observe(document.documentElement,{childList:true,subtree:true});
+    window.setTimeout(function(){observer.disconnect();},15000);
+  }
+})();
+</script>
+
 </body>
 </html>
