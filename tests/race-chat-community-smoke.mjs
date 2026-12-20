@@ -289,3 +289,8 @@ assert.ok(community.includes('dmFeed.setAttribute("aria-atomic", "false")') && c
 assert.ok(community.includes("const cleanup = () => {\n    saveDmDraft();\n    dmAttachmentCache.clear();"), "Private drafts must survive session teardown and temporary attachment URLs must be released");
 
 assert.ok(community.includes('dmStartForm.setAttribute("aria-busy", "true")') && community.includes('dmStartForm.setAttribute("aria-busy", "false")'), "Starting a private conversation must expose and clear its busy state");
+
+
+assert.ok(widget.includes('make("div", "race-messenger-message-content")'), "Message text and attachments must share one content wrapper inside the same bubble");
+assert.ok(widget.includes('messageContent.append(messageBody)') && widget.includes('messageContent.append(image)'), "Image messages must keep their text and image together in one bubble content group");
+assert.ok(messengerCss.includes(".race-messenger-message-content") && messengerCss.includes("align-self:flex-start!important"), "Message content and media must use consistent grouped, left-aligned layout");
