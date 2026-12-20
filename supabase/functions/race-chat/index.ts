@@ -1341,11 +1341,12 @@ Deno.serve(async (req: Request) => {
       let ownerPrefix = "";
       let participantId = "";
       let guestId = "";
+      let avatarSenderLabel = "";
       if (session.error) {
         const guest = await getGuestSession(body?.session_token);
         if (guest.error) return guest.error;
-        guestId = guest.id; ownerPrefix = "guest/" + guest.id;
-      } else { participantId = session.participant.id; ownerPrefix = participantId; }
+        guestId = guest.id; ownerPrefix = "guest/" + guest.id; avatarSenderLabel = guest.senderLabel || "Gost";
+      } else { participantId = session.participant.id; ownerPrefix = participantId; avatarSenderLabel = session.senderLabel; }
       const mime = String(body?.mime_type || "").toLowerCase();
       const ext = mime === "image/jpeg" ? "jpg" : mime === "image/png" ? "png" : mime === "image/webp" ? "webp" : "";
       const encoded = String(body?.image_base64 || "").replace(/^data:[^;]+;base64,/, "");
@@ -1366,7 +1367,7 @@ Deno.serve(async (req: Request) => {
       }
       const eventKey = "avatar:" + (participantId || guestId) + ":" + randomHex(8);
       const { error: eventError } = await db.from("race_chat_system_events").insert({
-        event_key: eventKey, event_type: "avatar_update", sender_label: session.error ? (guest?.senderLabel || "Gost") : session.senderLabel
+        event_key: eventKey, event_type: "avatar_update", sender_label: avatarSenderLabel
       });
       if (eventError) throw eventError;
       return json(200, { success: true, avatar_url: avatarUrl });
