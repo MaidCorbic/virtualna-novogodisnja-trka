@@ -2082,7 +2082,7 @@
 
 <script type="module">
     // Feedback dialog is non-critical; load it when the browser is idle.
-    const loadFeedback = () => import("./pilot-feedback.js?v=20261220-01").catch(() => {});
+    const loadFeedback = () => import("./pilot-feedback.js?v=20261220-02").catch(() => {});
     if ("requestIdleCallback" in window) {
       window.requestIdleCallback(loadFeedback, { timeout: 2200 });
     } else {
