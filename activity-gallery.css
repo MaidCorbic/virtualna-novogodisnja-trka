@@ -176,3 +176,64 @@ html[data-theme="dark"] #activity-gallery .activity-gallery-caption,html[data-pa
 #activity-gallery .activity-gallery-foot{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){#activity-gallery .activity-gallery-grid{scroll-behavior:auto}#activity-gallery .activity-gallery-card,#activity-gallery .activity-gallery-card img,#activity-gallery .activity-gallery-controls button{transition:none!important}}
+
+
+/* Final gallery polish: high-contrast white typography and a cleaner sports-card frame. */
+#activity-gallery.activity-gallery-section{
+  padding:clamp(30px,4.5vw,56px);
+  border:1px solid rgba(230,197,121,.28);
+  border-radius:24px;
+  background:
+    radial-gradient(ellipse at 50% -20%,rgba(43,153,147,.22),transparent 52%),
+    linear-gradient(145deg,#082b3d 0%,#0d3b4c 58%,#0a2c3b 100%);
+  box-shadow:0 18px 44px rgba(4,25,39,.2),inset 0 1px 0 rgba(255,255,255,.08);
+}
+#activity-gallery .activity-gallery-heading h2,
+#activity-gallery .activity-gallery-heading h2 em{color:#fff!important}
+#activity-gallery .activity-gallery-heading{margin-bottom:26px}
+#activity-gallery .activity-gallery-eyebrow{color:#fff;border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.09)}
+#activity-gallery .activity-gallery-status,
+#activity-gallery .activity-gallery-foot{color:rgba(255,255,255,.82)!important}
+#activity-gallery .activity-gallery-card{
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:16px;
+  background:linear-gradient(180deg,#123d50,#082536);
+  box-shadow:0 12px 28px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.07);
+}
+#activity-gallery .activity-gallery-card button{
+  min-height:0!important;
+  padding:8px 8px 0;
+  background:transparent!important;
+}
+#activity-gallery .activity-gallery-card img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:4/4.2!important;
+  object-fit:cover!important;
+  border-radius:10px;
+  background:#163c4d!important;
+}
+#activity-gallery .activity-gallery-caption{
+  min-height:52px!important;
+  padding:12px 14px!important;
+  background:transparent!important;
+  color:#fff!important;
+}
+#activity-gallery .activity-gallery-caption strong{
+  color:#fff!important;
+  font-size:12px;
+}
+#activity-gallery .activity-gallery-caption strong:before{background:#e7c36f}
+#activity-gallery .activity-gallery-controls button{color:#fff;border-color:rgba(255,255,255,.42);background:rgba(255,255,255,.1)}
+#activity-gallery .activity-gallery-controls span{color:#fff}
+#activity-gallery .activity-gallery-empty{color:#fff;border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.06)}
+@media(max-width:760px){
+  #activity-gallery.activity-gallery-section{padding:24px 13px 19px;border-radius:18px}
+  #activity-gallery .activity-gallery-heading h2{color:#fff!important}
+  #activity-gallery .activity-gallery-card{flex-basis:86%;border-radius:13px}
+  #activity-gallery .activity-gallery-card button{padding:7px 7px 0}
+  #activity-gallery .activity-gallery-card img{aspect-ratio:4/4.35!important}
+  #activity-gallery .activity-gallery-caption{min-height:44px!important;padding:10px 11px!important}
+}
