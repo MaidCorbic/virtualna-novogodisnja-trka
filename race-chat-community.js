@@ -1045,23 +1045,52 @@ function mount({ invoke, sessionToken }) {
   profileDialog.addEventListener("keydown", event => { if (event.key === "Escape") closeProfile(); });
   profileFile.addEventListener("change", async () => {
     const file = profileFile.files?.[0];
+    profileFile.value = "";
     if (!file) return;
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 2 * 1024 * 1024) {
-      setStatus("Odaberi JPG, PNG ili WebP sliku do 2 MB.", true); profileFile.value = ""; return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 30 * 1024 * 1024) {
+      setStatus("Odaberi JPG, PNG ili WebP sliku do 30 MB.", true); return;
     }
-    const reader = new FileReader();
-    reader.onload = async () => {
-      try {
-        const result = await invoke({ action: "avatar_upload", session_token: sessionToken, mime_type: file.type, image_base64: String(reader.result || "") });
-        if (isAborted()) return;
-        myProfile.avatar_url = result.avatar_url;
-        const image = el("img"); image.src = result.avatar_url; image.alt = ""; profileAvatar.replaceChildren(image);
-        setStatus("Profilna fotografija je ažurirana.");
-        await loadConversations();
-      } catch (error) { setStatus(error.message || "Fotografiju nije moguće sačuvati.", true); }
-    };
-    reader.onerror = () => setStatus("Odabranu fotografiju nije moguće pročitati.", true);
-    reader.readAsDataURL(file);
+    const previousUrl = myProfile?.avatar_url || "";
+    const previewUrl = URL.createObjectURL(file);
+    let bitmap = null;
+    try {
+      myProfile.avatar_url = previewUrl;
+      const preview = el("img"); preview.src = previewUrl; preview.alt = ""; profileAvatar.replaceChildren(preview);
+      setStatus("Fotografija je prikazana. Čuvamo profilnu sliku…");
+      if (typeof createImageBitmap === "function") {
+        try { bitmap = await createImageBitmap(file); } catch {}
+      }
+      if (!bitmap) bitmap = await new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => reject(new Error("Fotografiju nije moguće otvoriti."));
+        image.src = previewUrl;
+      });
+      const canvas = document.createElement("canvas");
+      canvas.width = 512; canvas.height = 512;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Priprema fotografije nije uspjela.");
+      const scale = Math.max(512 / bitmap.width, 512 / bitmap.height);
+      const width = bitmap.width * scale, height = bitmap.height * scale;
+      ctx.drawImage(bitmap, (512 - width) / 2, (512 - height) / 2, width, height);
+      bitmap.close?.(); bitmap = null;
+      const data = canvas.toDataURL("image/jpeg", .80);
+      const result = await invoke({ action: "avatar_upload", session_token: sessionToken, mime_type: "image/jpeg", image_base64: data.split(",")[1] });
+      if (isAborted()) return;
+      myProfile.avatar_url = result.avatar_url;
+      const image = el("img"); image.src = result.avatar_url; image.alt = ""; profileAvatar.replaceChildren(image);
+      setStatus("Profilna fotografija je ažurirana.");
+      await loadConversations();
+    } catch (error) {
+      if (myProfile) myProfile.avatar_url = previousUrl;
+      if (previousUrl) {
+        const image = el("img"); image.src = previousUrl; image.alt = ""; profileAvatar.replaceChildren(image);
+      } else profileAvatar.textContent = avatarInitial(myProfile?.label);
+      setStatus(error.message || "Fotografiju nije moguće sačuvati.", true);
+    } finally {
+      bitmap?.close?.();
+      URL.revokeObjectURL(previewUrl);
+    }
   });
 
   async function openConversation(id, label, avatarUrl = "") {
