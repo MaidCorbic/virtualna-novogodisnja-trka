@@ -1,0 +1,170 @@
+/* Organizer notice — premium midnight edition.
+   Visual-only redesign: keeps the existing dialog structure, page controls and JS behavior. */
+#baric-notice.baric-notice {
+  background: rgba(3, 13, 27, .78) !important;
+  -webkit-backdrop-filter: blur(13px) saturate(125%) !important;
+  backdrop-filter: blur(13px) saturate(125%) !important;
+  animation: noticeBackdropIn .32s ease-out both !important;
+}
+#baric-notice .baric-notice__dialog {
+  position: relative !important;
+  isolation: isolate !important;
+  width: min(720px, 100%) !important;
+  border: 1px solid rgba(225, 190, 119, .42) !important;
+  border-radius: 25px !important;
+  background:
+    radial-gradient(ellipse at 92% 0%, rgba(54, 112, 143, .28), transparent 38%),
+    radial-gradient(ellipse at 0% 100%, rgba(190, 145, 75, .10), transparent 42%),
+    linear-gradient(145deg, #102d43 0%, #0b2236 58%, #091b2d 100%) !important;
+  color: #edf5f8 !important;
+  box-shadow: 0 32px 90px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.09) !important;
+  animation: noticeDialogIn .48s cubic-bezier(.2,.8,.2,1) both !important;
+}
+#baric-notice .baric-notice__dialog:before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: -1 !important;
+  top: 0 !important; left: 8% !important; right: 8% !important;
+  height: 2px !important;
+  border-radius: 0 0 99px 99px !important;
+  background: linear-gradient(90deg, transparent, #e4c17d, #fff0c7, #e4c17d, transparent) !important;
+  opacity: .9 !important;
+}
+#baric-notice .baric-notice__topline {
+  color: #e3c68f !important;
+  font: 900 9px/1.4 Inter, system-ui, sans-serif !important;
+  letter-spacing: .17em !important;
+  text-transform: uppercase !important;
+  border-bottom-color: rgba(205, 222, 232, .13) !important;
+}
+#baric-notice .baric-notice__close {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 40px !important;
+  width: 40px !important; height: 40px !important;
+  border: 1px solid rgba(220, 235, 243, .18) !important;
+  border-radius: 13px !important;
+  background: rgba(255,255,255,.07) !important;
+  color: #f4f8fa !important;
+  box-shadow: none !important;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease !important;
+}
+#baric-notice .baric-notice__close:hover {
+  transform: rotate(90deg) !important;
+  border-color: rgba(228,193,125,.65) !important;
+  background: rgba(228,193,125,.16) !important;
+}
+#baric-notice .baric-notice__pages {
+  scrollbar-color: rgba(218,185,126,.65) transparent !important;
+}
+#baric-notice .baric-notice__eyebrow {
+  color: #e1c184 !important;
+  font: 900 9px/1.5 Inter, system-ui, sans-serif !important;
+  letter-spacing: .15em !important;
+}
+#baric-notice .baric-notice__eyebrow:before {
+  background: #e7c783 !important;
+  box-shadow: 0 0 0 4px rgba(231,199,131,.13), 0 0 14px rgba(231,199,131,.35) !important;
+}
+#baric-notice .baric-notice__page h2 {
+  max-width: 21ch !important;
+  margin-bottom: 17px !important;
+  color: #fff !important;
+  font: 850 clamp(25px, 4vw, 35px)/1.12 Sora, Inter, system-ui, sans-serif !important;
+  letter-spacing: -.045em !important;
+  text-wrap: balance !important;
+}
+#baric-notice .baric-notice__page > p {
+  color: #c6d5df !important;
+  font: 450 13px/1.78 Inter, system-ui, sans-serif !important;
+  max-width: 74ch !important;
+}
+#baric-notice .baric-notice__page > p strong {
+  color: #f0d49b !important;
+  font-weight: 800 !important;
+}
+#baric-notice .baric-notice__navigation {
+  border-top: 1px solid rgba(204,222,233,.14) !important;
+  background: linear-gradient(180deg, rgba(11,34,54,0), #0b2236 30%) !important;
+}
+#baric-notice .baric-notice__navigation span {
+  color: #e2c58d !important;
+  font: 900 10px/1 Inter, system-ui, sans-serif !important;
+  letter-spacing: .12em !important;
+}
+#baric-notice .baric-notice__navigation button {
+  min-height: 45px !important;
+  border: 1px solid rgba(224,194,139,.32) !important;
+  border-radius: 12px !important;
+  background: rgba(255,255,255,.055) !important;
+  color: #e8f0f4 !important;
+  font: 800 11px/1.2 Inter, system-ui, sans-serif !important;
+  transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease !important;
+}
+#baric-notice .baric-notice__navigation button:not(:disabled):hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(231,199,131,.8) !important;
+  background: rgba(231,199,131,.14) !important;
+  box-shadow: 0 7px 18px rgba(0,0,0,.18) !important;
+}
+#baric-notice .baric-notice__navigation button:disabled {
+  opacity: .3 !important;
+}
+#baric-notice .baric-notice__flyer {
+  border-color: rgba(226,194,139,.35) !important;
+  box-shadow: 0 14px 32px rgba(0,0,0,.28) !important;
+}
+#baric-notice .baric-notice__caption,
+#baric-notice .baric-notice__page .baric-notice__note {
+  color: #b7c7d1 !important;
+}
+#baric-notice .baric-notice__source {
+  border-color: rgba(204,222,233,.18) !important;
+}
+#baric-notice .baric-notice__source span { color: #e2c58d !important; }
+#baric-notice .baric-notice__source a { color: #a9d9e9 !important; }
+#baric-notice .baric-notice__page.is-active {
+  animation: noticePageIn .34s cubic-bezier(.2,.75,.25,1) both !important;
+}
+@keyframes noticeBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes noticeDialogIn {
+  from { opacity: 0; transform: translateY(18px) scale(.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes noticePageIn {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 700px) {
+  #baric-notice .baric-notice__dialog {
+    border-radius: 20px !important;
+    padding: 15px !important;
+  }
+  #baric-notice .baric-notice__page h2 {
+    font-size: clamp(23px, 6.2vw, 29px) !important;
+    margin-bottom: 12px !important;
+  }
+  #baric-notice .baric-notice__page > p {
+    font-size: 12px !important;
+    line-height: 1.68 !important;
+  }
+  #baric-notice .baric-notice__navigation button {
+    min-height: 44px !important;
+    padding: 8px 7px !important;
+    font-size: 10px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #baric-notice.baric-notice,
+  #baric-notice .baric-notice__dialog,
+  #baric-notice .baric-notice__page.is-active {
+    animation: none !important;
+  }
+  #baric-notice .baric-notice__close,
+  #baric-notice .baric-notice__navigation button {
+    transition: none !important;
+  }
+}
