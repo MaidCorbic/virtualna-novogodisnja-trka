@@ -495,3 +495,19 @@ html[data-theme="dark"] :is(.participant-profile-card__stat strong,.leaderboard-
 #race-chat-messenger.is-dark .race-messenger-feed[data-pattern="diagonal"]{background-image:repeating-linear-gradient(135deg,rgba(198,226,230,.07) 0,rgba(198,226,230,.07) 1px,transparent 1px,transparent 13px),linear-gradient(var(--race-chat-gradient-direction,135deg),#102333,#15333b,#102332)!important}
 #race-chat-messenger.is-dark .race-messenger-pattern,#race-chat-messenger.is-dark .race-messenger-direction-button{background:rgba(24,47,62,.88)!important;color:#d2e2e8!important;border-color:rgba(181,207,218,.2)!important}
 @media(max-width:390px){#race-chat-messenger .race-messenger-palette-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#race-chat-messenger .race-messenger-pattern-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+
+/* Mobile floating controls: place the race chat directly above Pingu, not on top of it. */
+@media (max-width:640px) {
+  html body #race-chat-messenger .race-messenger-launcher {
+    position:fixed!important;
+    right:max(16px,env(safe-area-inset-right))!important;
+    bottom:calc(max(16px,env(safe-area-inset-bottom)) + 68px + 18px)!important;
+    left:auto!important;top:auto!important;
+    z-index:2147483001!important;
+    width:58px!important;height:58px!important;min-height:58px!important;
+    border-radius:19px!important;
+    box-shadow:0 10px 26px rgba(5,35,52,.38),0 0 0 3px rgba(32,164,147,.18)!important;
+  }
+  html body #race-chat-messenger .race-messenger-launcher-label {display:none!important}
+}
