@@ -303,3 +303,8 @@ assert.ok(messengerCss.includes("object-fit:contain!important"), "Chat image thu
 assert.ok(widget.includes('event.key !== "Enter"') && widget.includes("compose.requestSubmit()"), "Enter must submit a chat message on mobile while Shift+Enter can add a line");
 assert.ok(widget.includes('playUiSound("incoming")') && widget.includes('kind === "incoming"'), "Incoming messages must use a distinct notification sound from sent messages");
 assert.ok(widget.includes("v: .105") && widget.includes("v: .095") && widget.includes("v: .085"), "Send and incoming notification sounds must be louder and clearly audible");
+
+
+assert.ok(widget.includes('compose.setAttribute("aria-busy", "true")') && widget.includes("void load();"), "Sending must not wait for the conversation refresh before completing the send interaction");
+assert.ok(!widget.includes('busy = true; send.disabled = true; input.disabled = true; setStatus("Šaljemo poruku…");'), "The composer input must remain available while a message is being sent");
+assert.ok(messengerCss.includes("border-radius:50%!important") && messengerCss.includes("aspect-ratio:1/1!important"), "The send button must render as a circular control");
