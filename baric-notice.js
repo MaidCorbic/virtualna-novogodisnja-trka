@@ -6,6 +6,8 @@
   const prev = document.getElementById("baric-notice-prev");
   const next = document.getElementById("baric-notice-next");
   const count = document.getElementById("baric-notice-page-count");
+  const quickNav = document.getElementById("baric-notice-quick-nav");
+  const quickDots = quickNav ? [...quickNav.querySelectorAll("[data-notice-jump]")] : [];
   const topline = panel.querySelector(".baric-notice__topline > span");
   const pages = [...panel.querySelectorAll("[data-baric-page]")];
   const pageViewport = panel.querySelector(".baric-notice__pages");
@@ -34,6 +36,10 @@
     count.textContent = String(current + 1).padStart(2, "0") + " / " + String(pages.length).padStart(2, "0");
     if (topline) topline.textContent = pages[current]?.dataset.noticeLabel || "OBAVIJEST ORGANIZATORA";
     panel.dataset.currentPage = String(current + 1);
+    quickDots.forEach((dot, index) => {
+      if (index === current) dot.setAttribute("aria-current", "page");
+      else dot.removeAttribute("aria-current");
+    });
   };
   const go = (direction) => {
     const target = current + direction;
@@ -62,6 +68,13 @@
   close.addEventListener("click", dismiss);
   prev.addEventListener("click", () => go(-1));
   next.addEventListener("click", () => go(1));
+  quickDots.forEach(dot => dot.addEventListener("click", () => {
+    const target = Number(dot.dataset.noticeJump);
+    if (!Number.isInteger(target) || target < 0 || target >= pages.length || target === current) return;
+    const direction = target > current ? 1 : -1;
+    current = target;
+    render(direction);
+  }));
   panel.addEventListener("keydown", (event) => {
     if (event.key === "Escape") { event.preventDefault(); dismiss(); return; }
     if (event.key === "ArrowRight") go(1);
