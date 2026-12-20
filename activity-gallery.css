@@ -400,3 +400,38 @@ html body #activity-gallery .activity-gallery-controls button{
     aspect-ratio:4/4.15!important;
   }
 }
+
+
+/* Center participant names beneath each photo in a larger black type. */
+html body #activity-gallery .activity-gallery-caption{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  min-height:42px!important;
+  padding:10px 5px 5px!important;
+  background:transparent!important;
+}
+html body #activity-gallery .activity-gallery-caption strong{
+  display:block!important;
+  width:100%!important;
+  color:#111!important;
+  font-size:14px!important;
+  font-weight:800!important;
+  line-height:1.25!important;
+  text-align:center!important;
+  letter-spacing:0!important;
+}
+html body #activity-gallery .activity-gallery-caption strong:before{
+  display:none!important;
+}
+@media(max-width:760px){
+  html body #activity-gallery .activity-gallery-caption{
+    min-height:40px!important;
+    padding:9px 4px 4px!important;
+  }
+  html body #activity-gallery .activity-gallery-caption strong{
+    color:#111!important;
+    font-size:14px!important;
+  }
+}
