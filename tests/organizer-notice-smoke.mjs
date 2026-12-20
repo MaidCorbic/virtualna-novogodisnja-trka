@@ -11,6 +11,8 @@ try {
   const dialog = desktop.locator("#baric-notice");
   await dialog.waitFor({ state: "visible", timeout: 7000 });
   assert.equal(await desktop.locator("[data-baric-page]").count(), 9, "all nine pages exist");
+  assert.equal(await desktop.locator("[data-notice-jump]").count(), 9, "all pages have a quick-jump control");
+  assert.equal(await desktop.locator("#baric-notice-progress").getAttribute("max"), "9");
   assert.equal(await desktop.locator("[data-baric-page]:not([hidden])").count(), 1, "only one page is visible");
   assert.equal(await desktop.locator(".baric-notice__book-left").isVisible(), true, "desktop facing page is visible");
   assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "01 / 09");
@@ -24,7 +26,11 @@ try {
   // control so keyboard events bubble through the dialog as they do for real users.
   await desktop.locator("#baric-notice-prev").focus();
   await desktop.keyboard.press("ArrowLeft");
-  assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "05 / 06");
+  assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "08 / 09");
+  await desktop.keyboard.press("Home");
+  assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "01 / 09", "Home returns to the first page");
+  await desktop.keyboard.press("End");
+  assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "09 / 09", "End jumps to the last page");
   await desktop.keyboard.press("Escape");
   await dialog.waitFor({ state: "hidden" });
   assert.equal(await desktop.evaluate(() => sessionStorage.getItem("vnt27-organizer-notice-dismissed-session-v1")), "1");
@@ -51,7 +57,7 @@ try {
         node.dispatchEvent(new TouchEvent("touchstart", { bubbles: true, touches: [t(270,400)], changedTouches: [t(270,400)] }));
         node.dispatchEvent(new TouchEvent("touchend", { bubbles: true, touches: [], changedTouches: [t(190,402)] }));
       });
-      assert.equal(await mobile.locator("#baric-notice-page-count").textContent(), "02 / 06", "swipe advances page at " + width);
+      assert.equal(await mobile.locator("#baric-notice-page-count").textContent(), "02 / 09", "swipe advances page at " + width);
     }
     await mobile.locator("#baric-notice-close").click();
     assert.equal(await notice.isVisible(), false, "close button works at " + width);
