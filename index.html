@@ -400,10 +400,34 @@
 
   <link rel="stylesheet" href="./mobile-hero-refinement.css?v=20261220-01">
   <link rel="stylesheet" href="./mobile-device-refinement.css?v=20261220-07">
+  <link rel="stylesheet" href="./public-notice.css?v=20261220-01">
 </head>
 <body>
-
-
+  <section class="public-notice-overlay" id="public-event-notice" hidden aria-modal="true" role="dialog" aria-labelledby="public-event-notice-title" aria-describedby="public-event-notice-text">
+    <div class="public-notice-dialog">
+      <div class="public-notice-dialog-topline">
+        <span class="public-notice-brand-mark" aria-hidden="true">VN</span>
+        <span class="public-event-notice-label">OBAVIJEST ORGANIZATORA</span>
+        <span class="public-notice-live">SLUŽBENO</span>
+      </div>
+      <button class="public-notice-close" id="public-notice-close" type="button" aria-label="Zatvori obavijest">×</button>
+      <div class="public-notice-content">
+        <p class="public-notice-eyebrow">VIRTUALNA NOVOGODIŠNJA TRKA · TUZLA 2026/2027</p>
+        <h2 id="public-event-notice-title">Obavijest organizatora</h2>
+        <p class="public-notice-meta" id="public-event-notice-meta"></p>
+        <div class="public-notice-message" id="public-event-notice-text"></div>
+      </div>
+      <div class="public-notice-footer">
+        <div class="public-notice-pagination">
+          <button type="button" id="public-notice-prev" aria-label="Prethodna obavijest">‹</button>
+          <span id="public-notice-count" aria-live="polite">1 / 1</span>
+          <button type="button" id="public-notice-next" aria-label="Sljedeća obavijest">›</button>
+        </div>
+        <span class="public-notice-hint">Pregledaj obavijesti, a zatim zatvori prozor za nastavak.</span>
+      </div>
+      <p class="public-notice-close-note">Stranicu možeš nastaviti koristiti nakon zatvaranja obavijesti.</p>
+    </div>
+  </section>
 
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <span class="ny-progress__fill" id="ny-progress-fill"></span>
@@ -2089,7 +2113,7 @@
     // Load data-heavy features shortly before their sections enter the viewport.
     const jobs = [
       { selector: ".community-stats", sources: ["./public-data.js?v=20261205-01"] },
-      { selector: "#public-event-notice", idle: true, sources: ["./public-notice.js?v=20261203-03"] },
+      { selector: "#public-event-notice", idle: true, sources: ["./public-notice.js?v=20261220-01"] },
       { selector: "#registracijski-obrazac", sources: ["./registration.js?v=20261216-01", "./participant-achievements.js?v=20261203-03"] },
       { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261216-02"] },
       // Activity form is initialized statically below; it must not depend on scroll observer timing.
