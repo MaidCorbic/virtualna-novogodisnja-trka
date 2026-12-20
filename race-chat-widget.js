@@ -139,13 +139,15 @@ function mount() {
   attachmentPreview.hidden = true;
   const pendingThumb = make("img", "race-messenger-attachment-pending-thumb");
   pendingThumb.alt = "Pregled fotografije za slanje";
+  const pendingVideoPreview = make("video", "race-messenger-video-pending-preview");
+  pendingVideoPreview.controls = true; pendingVideoPreview.playsInline = true; pendingVideoPreview.preload = "metadata"; pendingVideoPreview.hidden = true;
   const pendingMeta = make("div", "race-messenger-attachment-pending-meta");
   const pendingMetaLabel = make("small", "", "Pregled priloga");
   pendingMeta.append(make("strong", "", "Fotografija spremna za slanje"), pendingMetaLabel);
   const removeAttachment = make("button", "race-messenger-attachment-remove", "Ukloni");
   removeAttachment.type = "button";
   removeAttachment.setAttribute("aria-label", "Ukloni fotografiju iz poruke");
-  attachmentPreview.append(pendingThumb, pendingMeta, removeAttachment);
+  attachmentPreview.append(pendingThumb, pendingVideoPreview, pendingMeta, removeAttachment);
   const voicePreview = make("div", "race-messenger-voice-pending"); voicePreview.hidden = true;
   const voicePreviewAudio = make("audio", "race-messenger-voice-preview"); voicePreviewAudio.controls = true; voicePreviewAudio.preload = "metadata";
   const voicePreviewMeta = make("div", "race-messenger-voice-pending-meta");
@@ -205,8 +207,8 @@ function mount() {
   const announceToggle = make("input"); announceToggle.type="checkbox";
   announceLabel.append(announceToggle,make("span","","Objava organizatora")); announceLabel.hidden=true;
   const compose = make("form", "race-messenger-compose");
-  const attachButton = make("button","race-messenger-attach","＋"); attachButton.type="button"; attachButton.setAttribute("aria-label","Dodaj fotografiju");
-  const attachmentInput = make("input","race-messenger-attachment-input"); attachmentInput.type="file"; attachmentInput.accept="image/jpeg,image/png,image/webp"; attachmentInput.hidden=true;
+  const attachButton = make("button","race-messenger-attach","＋"); attachButton.type="button"; attachButton.setAttribute("aria-label","Dodaj fotografiju ili video"); attachButton.title = "Dodaj fotografiju ili video do 45 sekundi";
+  const attachmentInput = make("input","race-messenger-attachment-input"); attachmentInput.type="file"; attachmentInput.accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime"; attachmentInput.hidden=true;
   const voiceButton = make("button", "race-messenger-voice-button", "🎙"); voiceButton.type = "button"; voiceButton.setAttribute("aria-label", "Snimi glasovnu poruku"); voiceButton.title = "Snimi glasovnu poruku (do 45 sekundi)";
   const input = make("textarea", "race-messenger-input");
   input.rows = 1; input.maxLength = 600; input.required = false; input.placeholder = "Napiši poruku…";
@@ -516,6 +518,9 @@ function mount() {
       if (item.attachment_url && item.attachment_type === "voice") {
         const audio = make("audio", "race-messenger-message-audio"); audio.controls = true; audio.preload = "none"; audio.src = item.attachment_url;
         audio.setAttribute("aria-label", "Glasovna poruka od " + (item.sender_label || roleLabel)); bubble.append(audio);
+      } else if (item.attachment_url && item.attachment_type === "video") {
+        const video = make("video", "race-messenger-video-preview"); video.controls = true; video.playsInline = true; video.preload = "metadata"; video.src = item.attachment_url;
+        video.setAttribute("aria-label", "Video poruka od " + (item.sender_label || roleLabel)); bubble.append(video);
       } else if (item.attachment_url) {
         const image = make("img","race-messenger-attachment-preview");
         image.src=item.attachment_url; image.alt="Fotografija u chatu"; image.loading="lazy";
@@ -966,7 +971,8 @@ function mount() {
   document.addEventListener("keydown", event => { if (event.key === "Escape" && !lightbox.hidden) closeAttachmentPreview(); });
   const clearPendingAttachment = () => {
     pendingAttachment = null;
-    pendingThumb.removeAttribute("src");
+    pendingThumb.removeAttribute("src"); pendingThumb.hidden = false;
+    pendingVideoPreview.pause(); pendingVideoPreview.removeAttribute("src"); pendingVideoPreview.load(); pendingVideoPreview.hidden = true;
     attachmentPreview.hidden = true;
     if (pendingPreviewObjectUrl) URL.revokeObjectURL(pendingPreviewObjectUrl);
     pendingPreviewObjectUrl = "";
@@ -1021,52 +1027,63 @@ function mount() {
   attachmentInput.addEventListener("change",async()=>{
     const file=attachmentInput.files?.[0]; attachmentInput.value="";
     if(!file||!active)return;
-    if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){setStatus("Odaberi JPG, PNG ili WebP fotografiju do 5 MB.",true);return;}
-    attachButton.disabled=true;
-    removeAttachment.disabled=true;
-    pendingMetaLabel.textContent = "Pripremamo fotografiju…";
+    const isImage=["image/jpeg","image/png","image/webp"].includes(file.type);
+    const isVideo=["video/mp4","video/webm","video/quicktime"].includes(file.type);
+    const maxVideoBytes=25*1024*1024;
+    if(!isImage&&!isVideo){setStatus("Podržani su JPG, PNG, WebP i MP4/WebM/MOV videozapisi.",true);return;}
+    if(isImage&&file.size>5*1024*1024){setStatus("Fotografija može imati najviše 5 MB.",true);return;}
+    if(isVideo&&file.size>maxVideoBytes){setStatus("Video može imati najviše 25 MB i 45 sekundi.",true);return;}
+    attachButton.disabled=true; removeAttachment.disabled=true;
+    pendingMetaLabel.textContent=isVideo?"Provjeravamo video…":"Pripremamo fotografiju…";
     try {
-      // Show a local thumbnail immediately; do not make the user wait for the upload.
-      pendingPreviewObjectUrl = URL.createObjectURL(file);
-      pendingThumb.src = pendingPreviewObjectUrl;
-      attachmentPreview.hidden = false;
-      setStatus("Pregled fotografije je spreman. Učitavamo privitak…");
-
-      let bitmap;
-      if (typeof createImageBitmap === "function") {
-        try { bitmap = await createImageBitmap(file); } catch {}
-      }
-      if (!bitmap) {
-        bitmap = await new Promise((resolve, reject) => {
-          const image = new Image();
-          image.onload = () => resolve(image);
-          image.onerror = () => reject(new Error("Fotografiju nije moguće otvoriti na ovom uređaju."));
-          image.src = pendingPreviewObjectUrl;
+      pendingPreviewObjectUrl=URL.createObjectURL(file);
+      attachmentPreview.hidden=false;
+      if(isVideo){
+        pendingThumb.hidden=true; pendingVideoPreview.hidden=false;
+        pendingVideoPreview.src=pendingPreviewObjectUrl;
+        const duration=await new Promise((resolve,reject)=>{
+          const onLoaded=()=>{cleanup();resolve(pendingVideoPreview.duration);};
+          const onError=()=>{cleanup();reject(new Error("Video nije moguće otvoriti u ovom pregledniku."));};
+          const cleanup=()=>{pendingVideoPreview.removeEventListener("loadedmetadata",onLoaded);pendingVideoPreview.removeEventListener("error",onError);};
+          pendingVideoPreview.addEventListener("loadedmetadata",onLoaded,{once:true});
+          pendingVideoPreview.addEventListener("error",onError,{once:true});
+          pendingVideoPreview.load();
         });
+        if(!Number.isFinite(duration)||duration<=0)throw new Error("Trajanje videa nije moguće provjeriti.");
+        if(duration>45.05)throw new Error("Video je duži od 45 sekundi. Skrati ga i pokušaj ponovo.");
+        pendingMeta.querySelector("strong").textContent="Video spreman za slanje";
+        pendingMetaLabel.textContent="Trajanje "+Math.ceil(duration)+" s · "+(file.size/1024/1024).toFixed(1)+" MB";
+        setStatus("Video je u redu. Pripremamo siguran upload…");
+        const signed=await invoke({action:"video_upload",session_token:sessionToken,mime_type:file.type,file_size:file.size});
+        const {data:uploadedData,error:uploadError}=await raceSupabase.storage.from("race-chat-attachments").uploadToSignedUrl(signed.path,signed.token,file,{contentType:file.type,cacheControl:"3600"});
+        if(uploadError)throw uploadError;
+        const publicUrl=raceSupabase.storage.from("race-chat-attachments").getPublicUrl(signed.path).data.publicUrl;
+        pendingAttachment={url:publicUrl,type:"video",name:file.name};
+        pendingVideoPreview.src=publicUrl; pendingVideoPreview.load();
+        URL.revokeObjectURL(pendingPreviewObjectUrl); pendingPreviewObjectUrl="";
+        setStatus("Video je spreman. Možeš dodati tekst ili ga odmah poslati.");
+      }else{
+        pendingThumb.hidden=false; pendingVideoPreview.hidden=true;
+        pendingThumb.src=pendingPreviewObjectUrl;
+        setStatus("Pregled fotografije je spreman. Učitavamo privitak…");
+        let bitmap;
+        if(typeof createImageBitmap==="function"){try{bitmap=await createImageBitmap(file);}catch{}}
+        if(!bitmap)bitmap=await new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(new Error("Fotografiju nije moguće otvoriti na ovom uređaju."));image.src=pendingPreviewObjectUrl;});
+        const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));
+        const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+        const context=canvas.getContext("2d");if(!context)throw new Error("Priprema fotografije nije uspjela.");
+        context.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();
+        const data=canvas.toDataURL("image/jpeg",.82);
+        const uploaded=await invoke({action:"attachment_upload",session_token:sessionToken,mime_type:"image/jpeg",image_base64:data.split(",")[1]});
+        pendingAttachment={url:uploaded.attachment_url,type:uploaded.attachment_type||"image",name:file.name};
+        pendingThumb.src=uploaded.attachment_url;
+        URL.revokeObjectURL(pendingPreviewObjectUrl);pendingPreviewObjectUrl="";
+        pendingMeta.querySelector("strong").textContent="Fotografija spremna za slanje";
+        pendingMetaLabel.textContent=file.name+" · "+(file.size/1024/1024).toFixed(1)+" MB";
+        setStatus("Fotografija je spremna. Možeš dodati tekst ili je odmah poslati.");
       }
-      const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));
-      const canvas=document.createElement("canvas");
-      canvas.width=Math.max(1,Math.round(bitmap.width*scale));
-      canvas.height=Math.max(1,Math.round(bitmap.height*scale));
-      const context=canvas.getContext("2d");
-      if (!context) throw new Error("Priprema fotografije nije uspjela.");
-      context.drawImage(bitmap,0,0,canvas.width,canvas.height);
-      bitmap.close?.();
-      const data=canvas.toDataURL("image/jpeg",.82);
-      const uploaded=await invoke({action:"attachment_upload",session_token:sessionToken,mime_type:"image/jpeg",image_base64:data.split(",")[1]});
-      pendingAttachment={url:uploaded.attachment_url,type:uploaded.attachment_type||"image",name:file.name};
-      pendingThumb.src = uploaded.attachment_url;
-      if (pendingPreviewObjectUrl) URL.revokeObjectURL(pendingPreviewObjectUrl);
-      pendingPreviewObjectUrl = "";
-      pendingMetaLabel.textContent = file.name + " · " + (file.size / 1024 / 1024).toFixed(1) + " MB";
-      setStatus("Fotografija je spremna. Možeš dodati tekst ili je odmah poslati.");
-    } catch(e) {
-      clearPendingAttachment();
-      setStatus(e.message||"Fotografiju nije moguće učitati.",true);
-    } finally {
-      attachButton.disabled=false;
-      removeAttachment.disabled=false;
-    }
+    }catch(e){clearPendingAttachment();setStatus(e.message||"Prilog nije moguće učitati.",true);}
+    finally{attachButton.disabled=false;removeAttachment.disabled=false;}
   });
   let typingLastSent=0;
   let lastTypingSoundAt=0;
