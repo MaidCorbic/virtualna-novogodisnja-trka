@@ -815,30 +815,32 @@ function mount() {
         });
         bubble.append(quoted);
       }
+      const messageContent = make("div", "race-messenger-message-content");
       if (item.body && item.body !== "📷 Fotografija") {
         const messageBody = make("p", "race-messenger-message-body");
         appendChatTextWithMentions(messageBody, item.body);
-        bubble.append(messageBody);
+        messageContent.append(messageBody);
       }
       if (item.attachment_url && item.attachment_type === "voice") {
         const audio = make("audio", "race-messenger-message-audio"); audio.controls = true; audio.preload = "none"; audio.src = item.attachment_url;
-        audio.setAttribute("aria-label", "Glasovna poruka od " + (item.sender_label || roleLabel)); bubble.append(audio);
+        audio.setAttribute("aria-label", "Glasovna poruka od " + (item.sender_label || roleLabel)); messageContent.append(audio);
       } else if (item.attachment_url && item.attachment_type === "video") {
         const video = make("video", "race-messenger-video-preview"); video.controls = true; video.playsInline = true; video.preload = "metadata"; video.src = item.attachment_url;
-        video.setAttribute("aria-label", "Video poruka od " + (item.sender_label || roleLabel)); bubble.append(video);
+        video.setAttribute("aria-label", "Video poruka od " + (item.sender_label || roleLabel)); messageContent.append(video);
       } else if (item.attachment_url) {
         const image = make("img","race-messenger-attachment-preview");
         image.src=item.attachment_url; image.alt="Fotografija u chatu"; image.loading="lazy";
         image.tabIndex = 0; image.setAttribute("role", "button"); image.setAttribute("aria-label", "Otvori uvećani pregled fotografije");
         image.addEventListener("click",()=>openAttachmentPreview(item.attachment_url));
         image.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openAttachmentPreview(item.attachment_url);}});
-        bubble.append(image);
+        messageContent.append(image);
       }
       if (item.attachment_url && item.attachment_name) {
         const fileLink = make("a", "race-messenger-attachment-name", item.attachment_name);
         fileLink.href = item.attachment_url; fileLink.target = "_blank"; fileLink.rel = "noopener noreferrer"; fileLink.download = item.attachment_name;
-        fileLink.title = "Otvori ili preuzmi " + item.attachment_name; bubble.append(fileLink);
+        fileLink.title = "Otvori ili preuzmi " + item.attachment_name; messageContent.append(fileLink);
       }
+      if (messageContent.childNodes.length) bubble.append(messageContent);
       if (item.reactions?.length) {
         const reactionRow=make("div","race-messenger-reactions");
         for (const reaction of item.reactions) {

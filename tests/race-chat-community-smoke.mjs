@@ -58,7 +58,7 @@ assert.ok(widget.includes("race-messenger-voice-button"), "The shared room must 
 assert.ok(widget.includes("guest_profile_update") && widget.includes("Ime gosta:"), "Guests must be able to rename their persistent chat profile");
 assert.ok(!widget.includes("window.prompt("), "Guest profile editing must not use a blocking native prompt on mobile");
 assert.ok(widget.includes("profileEditor") && widget.includes("saveGuestProfileName"), "Guest nickname changes must use an explicit inline editor and save action");
-assert.ok(widget.includes("photoButton.disabled = true") && widget.includes("finally { photoButton.disabled = false; }"), "Avatar upload must disable and re-enable its own control without blocking nickname editing");
+assert.ok(widget.includes("photoButton.disabled = true") && /finally\s*\{[\s\S]*?photoButton\.disabled = false;[\s\S]*?\}/.test(widget), "Avatar upload must disable and re-enable its own control without blocking nickname editing");
 assert.ok(edge.includes("currentExpiry <= Date.now() + 7 * 24 * 60 * 60 * 1000"), "Guest sessions must renew on use before expiry rather than rejecting a remembered identity solely by its old expiry");
 
 assert.ok(widget.includes("photoButton.addEventListener") && widget.includes("race-messenger-profile-photo"), "Guests must have a separate profile photo control");
@@ -289,3 +289,8 @@ assert.ok(community.includes('dmFeed.setAttribute("aria-atomic", "false")') && c
 assert.ok(community.includes("const cleanup = () => {\n    saveDmDraft();\n    dmAttachmentCache.clear();"), "Private drafts must survive session teardown and temporary attachment URLs must be released");
 
 assert.ok(community.includes('dmStartForm.setAttribute("aria-busy", "true")') && community.includes('dmStartForm.setAttribute("aria-busy", "false")'), "Starting a private conversation must expose and clear its busy state");
+
+
+assert.ok(widget.includes('make("div", "race-messenger-message-content")'), "Message text and attachments must share one content wrapper inside the same bubble");
+assert.ok(widget.includes('messageContent.append(messageBody)') && widget.includes('messageContent.append(image)'), "Image messages must keep their text and image together in one bubble content group");
+assert.ok(messengerCss.includes(".race-messenger-message-content") && messengerCss.includes("align-self:flex-start!important"), "Message content and media must use consistent grouped, left-aligned layout");
