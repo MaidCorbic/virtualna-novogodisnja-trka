@@ -28,7 +28,7 @@
     .pilot-feedback-admin-stat small{display:block;margin-top:3px;opacity:.72}
     .pilot-feedback-admin-panel .table-wrap{overflow-x:auto}
     .pilot-feedback-admin-panel td{min-width:100px;vertical-align:top}
-    .pilot-feedback-admin-panel td:last-child{min-width:240px;white-space:normal}
+    .pilot-feedback-admin-panel td:last-child{min-width:240px;white-space:normal}.pilot-feedback-admin-panel .admin-heading-actions{flex-wrap:wrap}.pilot-feedback-admin-panel #pilot-feedback-page{align-self:center}
     .pilot-feedback-preview{display:grid;gap:9px;margin:18px 0;padding:14px;border:1px solid rgba(45,125,105,.24);border-radius:14px;background:rgba(45,125,105,.07);text-align:left}
     .pilot-feedback-preview h4{margin:0 0 3px;font-size:14px}
     .pilot-feedback-preview-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(100,120,130,.16)}
@@ -224,8 +224,8 @@
 
 <section class="panel data-panel pilot-feedback-admin-panel" id="admin-pilot-feedback">
         <div class="section-heading">
-          <div><p class="eyebrow">POVRATNE INFORMACIJE</p><h2>Ocjene pilot-projekta</h2><p class="admin-section-intro">Anonimni odgovori, prosječne ocjene i prijedlozi učesnika. IP adrese se ne prikazuju niti čuvaju u čitljivom obliku.</p></div>
-          <div class="admin-heading-actions"><span class="section-meta" id="pilot-feedback-count">Učitavanje…</span><button class="button button-quiet" id="pilot-feedback-refresh" type="button">Osvježi</button><button class="button button-quiet" id="pilot-feedback-export" type="button">Izvezi CSV</button></div>
+          <div><p class="eyebrow">POVRATNE INFORMACIJE</p><h2>Ocjene pilot-projekta</h2><p class="admin-section-intro">Anonimni odgovori svih učesnika, prosječne ocjene i prijedlozi. Jedan odgovor po pregledniku; učesnici na istoj mreži mogu zasebno poslati ocjenu.</p></div>
+          <div class="admin-heading-actions"><span class="section-meta" id="pilot-feedback-count">Učitavanje…</span><button class="button button-quiet" id="pilot-feedback-refresh" type="button">Osvježi</button><button class="button button-quiet" id="pilot-feedback-export" type="button">Izvezi CSV</button><span class="section-meta" id="pilot-feedback-page">Stranica 1</span><button class="button button-quiet" id="pilot-feedback-prev" type="button" disabled>Prethodna</button><button class="button button-quiet" id="pilot-feedback-next" type="button" disabled>Sljedeća</button></div>
         </div>
         <div class="pilot-feedback-admin-summary" id="pilot-feedback-summary"><p class="empty-state">Sažetak će biti učitan nakon prijave.</p></div>
         <div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Zaprimljeno</th><th>Prijava</th><th>Jasnoća pravila</th><th>Slanje aktivnosti</th><th>Ukupno iskustvo</th><th>Jezik</th><th>Prijedlog</th></tr></thead><tbody id="pilot-feedback-body"><tr><td colspan="7" class="empty-cell">Odgovori će biti učitani nakon prijave.</td></tr></tbody></table></div>
@@ -556,7 +556,7 @@
     </dialog>
   </main>
   <footer class="admin-footer">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</footer>
-  <script type="module" src="./admin.js?v=20261218-07"></script>
+  <script type="module" src="./admin.js?v=20261220-02"></script>
   <script type="module" src="./race-chat-admin.js?v=20261217-07"></script>
   <script type="module" src="./admin-layout.js?v=20261205-03"></script>
   <script type="module" src="./admin-operations-redesign.js?v=20261217-01"></script>
