@@ -237,3 +237,78 @@ html[data-theme="dark"] #activity-gallery .activity-gallery-caption,html[data-pa
   #activity-gallery .activity-gallery-card img{aspect-ratio:4/4.35!important}
   #activity-gallery .activity-gallery-caption{min-height:44px!important;padding:10px 11px!important}
 }
+
+
+/* Gallery visual finish: crisp white title and more polished photo presentation. */
+html[data-theme="dark"] #activity-gallery .activity-gallery-heading h2,
+html[data-palette="dark"] #activity-gallery .activity-gallery-heading h2,
+html body #activity-gallery .activity-gallery-heading h2,
+html body #activity-gallery .activity-gallery-heading h2 em{
+  color:#fff!important;
+  text-shadow:0 3px 18px rgba(0,0,0,.24);
+}
+html body #activity-gallery .activity-gallery-heading{
+  margin-bottom:30px;
+}
+html body #activity-gallery .activity-gallery-eyebrow{
+  color:#fff!important;
+  border-color:rgba(255,255,255,.42);
+  background:linear-gradient(100deg,rgba(255,255,255,.12),rgba(231,195,111,.12));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+}
+html body #activity-gallery .activity-gallery-card{
+  position:relative;
+  padding:7px;
+  border:1px solid rgba(231,195,111,.3);
+  border-radius:18px;
+  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.025) 42%),#082536;
+  box-shadow:0 16px 34px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.12);
+}
+html body #activity-gallery .activity-gallery-card button{
+  display:block;
+  width:100%;
+  padding:0;
+  overflow:hidden;
+  border-radius:12px;
+  background:#102f40!important;
+}
+html body #activity-gallery .activity-gallery-card img{
+  display:block;
+  width:100%;
+  aspect-ratio:4/4.35!important;
+  object-fit:cover!important;
+  border-radius:12px;
+  filter:saturate(1.06) contrast(1.025);
+  background:#102f40!important;
+}
+html body #activity-gallery .activity-gallery-card button:focus-visible{
+  outline:3px solid #f0d18b;
+  outline-offset:3px;
+}
+html body #activity-gallery .activity-gallery-caption{
+  min-height:46px!important;
+  padding:12px 8px 5px!important;
+  justify-content:center;
+  text-align:center;
+}
+html body #activity-gallery .activity-gallery-caption strong{
+  color:#fff!important;
+  font-size:12px;
+  letter-spacing:.025em;
+}
+html body #activity-gallery .activity-gallery-caption strong:before{
+  width:5px;height:5px;margin-right:8px;
+  background:#f0d18b;
+  box-shadow:0 0 0 4px rgba(240,209,139,.12);
+}
+html body #activity-gallery .activity-gallery-foot{display:none!important}
+@media(max-width:760px){
+  html body #activity-gallery.activity-gallery-section{padding:25px 13px 20px}
+  html body #activity-gallery .activity-gallery-heading{margin-bottom:22px}
+  html body #activity-gallery .activity-gallery-heading h2{color:#fff!important}
+  html body #activity-gallery .activity-gallery-card{flex-basis:86%;padding:6px;border-radius:15px}
+  html body #activity-gallery .activity-gallery-card button,
+  html body #activity-gallery .activity-gallery-card img{border-radius:10px}
+  html body #activity-gallery .activity-gallery-card img{aspect-ratio:4/4.45!important}
+  html body #activity-gallery .activity-gallery-caption{min-height:42px!important;padding:10px 6px 4px!important}
+}
