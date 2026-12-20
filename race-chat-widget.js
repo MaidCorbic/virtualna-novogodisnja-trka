@@ -6,6 +6,21 @@ const make = (tag, cls = "", value = "") => {
   if (value) el.textContent = value;
   return el;
 };
+const appendChatTextWithMentions = (parent, value) => {
+  const text = String(value || "");
+  const pattern = /@\\d{1,8}\\b/g;
+  let cursor = 0;
+  for (const match of text.matchAll(pattern)) {
+    const index = match.index ?? 0;
+    if (index > cursor) parent.append(document.createTextNode(text.slice(cursor, index)));
+    const mention = document.createElement("span");
+    mention.className = "race-messenger-mention";
+    mention.textContent = match[0];
+    parent.append(mention);
+    cursor = index + match[0].length;
+  }
+  if (cursor < text.length) parent.append(document.createTextNode(text.slice(cursor)));
+};
 const svgIcon = (name) => {
   const paths = {
     sparkles: "M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Zm7 12 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z",
@@ -364,6 +379,10 @@ function mount() {
   const announceLabel = make("label","race-messenger-announce");
   const announceToggle = make("input"); announceToggle.type="checkbox";
   announceLabel.append(announceToggle,make("span","","Objava organizatora")); announceLabel.hidden=true;
+  const mentionPicker = make("div", "race-messenger-mention-picker");
+  mentionPicker.hidden = true;
+  mentionPicker.setAttribute("role", "listbox");
+  mentionPicker.setAttribute("aria-label", "Prijedlozi učesnika za spominjanje");
   const compose = make("form", "race-messenger-compose");
   const attachButton = make("button","race-messenger-attach"); attachButton.type="button"; attachButton.setAttribute("aria-label","Dodaj fotografiju ili video"); attachButton.title = "Dodaj fotografiju ili video do 45 sekundi";setButtonIcon(attachButton,"plus");
   const attachmentInput = make("input","race-messenger-attachment-input"); attachmentInput.type="file"; attachmentInput.accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime"; attachmentInput.hidden=true;
@@ -377,7 +396,7 @@ function mount() {
   const logout = make("button", "race-messenger-logout", "Odjava"); logout.type = "button"; logout.setAttribute("aria-label", "Odjava iz chata");
   footer.append(logout);
   const typingIndicator = make("p","race-messenger-typing",""); typingIndicator.hidden=true;
-  chat.append(feed, newMessagesButton, status, statusRetry, typingIndicator, profileBar, announceLabel, replyBar, attachmentPreview, voicePreview, recordingStatus, compose, footer);
+  chat.append(feed, newMessagesButton, status, statusRetry, typingIndicator, profileBar, announceLabel, replyBar, attachmentPreview, voicePreview, recordingStatus, mentionPicker, compose, footer);
   panel.append(top, welcome, settingsPanel, pinned, auth, chat, hub, gallery, galleryVideoLightbox, lightbox);
   shell.append(launcher, panel);
   document.body.append(shell);
@@ -774,7 +793,11 @@ function mount() {
         });
         bubble.append(quoted);
       }
-      if (item.body && item.body !== "📷 Fotografija") bubble.append(make("p", "", item.body));
+      if (item.body && item.body !== "📷 Fotografija") {
+        const messageBody = make("p", "race-messenger-message-body");
+        appendChatTextWithMentions(messageBody, item.body);
+        bubble.append(messageBody);
+      }
       if (item.attachment_url && item.attachment_type === "voice") {
         const audio = make("audio", "race-messenger-message-audio"); audio.controls = true; audio.preload = "none"; audio.src = item.attachment_url;
         audio.setAttribute("aria-label", "Glasovna poruka od " + (item.sender_label || roleLabel)); bubble.append(audio);
@@ -1471,7 +1494,88 @@ function mount() {
     playTypingKeySound();
   });
   try { input.value = localStorage.getItem(draftMessageKey) || ""; } catch {}
-  input.addEventListener("input", () => { persistDraftMessage(); });
+  let mentionSearchTimer = null;
+  let mentionRequestSequence = 0;
+  let mentionCandidates = [];
+  let mentionActiveIndex = 0;
+  let mentionTokenRange = null;
+  const hideMentionPicker = () => {
+    mentionPicker.hidden = true;
+    mentionPicker.replaceChildren();
+    mentionCandidates = [];
+    mentionTokenRange = null;
+    mentionActiveIndex = 0;
+  };
+  const chooseMentionCandidate = candidate => {
+    if (!candidate || !mentionTokenRange) return;
+    const before = input.value.slice(0, mentionTokenRange.start);
+    const after = input.value.slice(input.selectionStart ?? mentionTokenRange.end);
+    const inserted = candidate.token + " ";
+    input.value = before + inserted + after;
+    const caret = before.length + inserted.length;
+    input.setSelectionRange(caret, caret);
+    hideMentionPicker();
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.focus();
+  };
+  const renderMentionPicker = candidates => {
+    mentionPicker.replaceChildren();
+    mentionCandidates = candidates;
+    mentionActiveIndex = 0;
+    if (!candidates.length) {
+      mentionPicker.append(make("p", "race-messenger-mention-empty", "Nema pronađenih učesnika."));
+      mentionPicker.hidden = false;
+      return;
+    }
+    candidates.forEach((candidate, index) => {
+      const option = make("button", "race-messenger-mention-option", "");
+      option.type = "button";
+      option.setAttribute("role", "option");
+      option.setAttribute("aria-selected", String(index === mentionActiveIndex));
+      option.append(make("strong", "", candidate.label), make("small", "", candidate.token));
+      option.addEventListener("mousedown", event => event.preventDefault());
+      option.addEventListener("click", () => chooseMentionCandidate(candidate));
+      mentionPicker.append(option);
+    });
+    mentionPicker.hidden = false;
+  };
+  const updateMentionSuggestions = () => {
+    clearTimeout(mentionSearchTimer);
+    const caret = input.selectionStart ?? input.value.length;
+    const before = input.value.slice(0, caret);
+    const match = before.match(/(^|\\s)@([^\\s@]{1,24})$/);
+    if (!active || guestMode || !match) { hideMentionPicker(); return; }
+    const query = match[2];
+    mentionTokenRange = { start: caret - match[0].length + match[1].length, end: caret };
+    const request = ++mentionRequestSequence;
+    mentionSearchTimer = setTimeout(async () => {
+      try {
+        const result = await invoke({ action: "mention_candidates", session_token: sessionToken, query });
+        if (request !== mentionRequestSequence) return;
+        const current = input.value.slice(0, input.selectionStart ?? input.value.length);
+        if (!/(^|\\s)@([^\\s@]{1,24})$/.test(current)) return hideMentionPicker();
+        renderMentionPicker(Array.isArray(result.candidates) ? result.candidates : []);
+      } catch {
+        if (request === mentionRequestSequence) hideMentionPicker();
+      }
+    }, 180);
+  };
+  input.addEventListener("input", () => { persistDraftMessage(); updateMentionSuggestions(); });
+  input.addEventListener("keydown", event => {
+    if (mentionPicker.hidden || !mentionCandidates.length) return;
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      mentionActiveIndex = (mentionActiveIndex + (event.key === "ArrowDown" ? 1 : -1) + mentionCandidates.length) % mentionCandidates.length;
+      mentionPicker.querySelectorAll(".race-messenger-mention-option").forEach((option, index) => {
+        option.setAttribute("aria-selected", String(index === mentionActiveIndex));
+      });
+    } else if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      chooseMentionCandidate(mentionCandidates[mentionActiveIndex]);
+    } else if (event.key === "Escape") {
+      hideMentionPicker();
+    }
+  });
   input.addEventListener("input",()=>{
     if(!active)return;
     const now=Date.now();
@@ -1484,6 +1588,7 @@ function mount() {
   compose.addEventListener("submit", async (event) => {
     event.preventDefault();
     const message = input.value.trim();
+    hideMentionPicker();
     if ((!message && !pendingAttachment) || !active || busy || voiceBlob || voiceRecorder?.state === "recording") return;
     busy = true; send.disabled = true; input.disabled = true; setStatus("Šaljemo poruku…");
     try {
