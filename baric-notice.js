@@ -143,7 +143,7 @@
   });
   const currentPageText = () => {
     const page = pages[current];
-    return [page?.querySelector("h2")?.textContent || "Obavijest organizatora", page?.innerText || ""].join("\\n\\n").trim();
+    return [page?.querySelector("h2")?.textContent || "Obavijest organizatora", page?.innerText || ""].join("\n\n").trim();
   };
   shareButton?.addEventListener("click", async () => {
     const title = pages[current]?.querySelector("h2")?.textContent || "Obavijest organizatora";
@@ -152,7 +152,7 @@
     try {
       if (navigator.share) await navigator.share(payload);
       else if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(payload.text + "\\n\\n" + url);
+        await navigator.clipboard.writeText(payload.text + "\n\n" + url);
         if (actionStatus) actionStatus.textContent = "Tekst stranice i link su kopirani.";
       } else {
         if (actionStatus) actionStatus.textContent = "Dijeljenje nije podržano u ovom pregledniku.";
