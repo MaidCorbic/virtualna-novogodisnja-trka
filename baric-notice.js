@@ -89,10 +89,13 @@
   }));
   panel.addEventListener("keydown", (event) => {
     if (event.key === "Escape") { event.preventDefault(); dismiss(); return; }
-    if (event.key === "ArrowRight") go(1);
-    if (event.key === "ArrowLeft") go(-1);
+    if (event.key === "ArrowRight" || event.key === "PageDown") { event.preventDefault(); go(1); }
+    if (event.key === "ArrowLeft" || event.key === "PageUp") { event.preventDefault(); go(-1); }
+    if (event.key === "Home") { event.preventDefault(); current = 0; render(-1); }
+    if (event.key === "End") { event.preventDefault(); current = pages.length - 1; render(1); }
     if (event.key === "Tab") {
-      const controls = [close, prev, next].filter(control => control && !control.disabled);
+      const controls = [...panel.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])')]
+        .filter(control => !control.hidden && control.getClientRects().length);
       const first = controls[0], last = controls[controls.length - 1];
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
