@@ -550,15 +550,16 @@ function mount() {
   };
   const playUiSound = (kind) => {
     if (preferences.muted) return;
-    if (kind === "activity" && !preferences.activity) return;
+    if ((kind === "activity" || kind === "incoming") && !preferences.activity) return;
     if ((kind === "typing" || kind === "send") && !preferences.sound) return;
     const ctx = getChatAudioContext();
     if (!ctx) return;
     try {
       const now = ctx.currentTime;
       const notes = kind === "typing" ? [{ f: 1320, at: 0, d: .045, v: .065 }] :
-        kind === "send" ? [{ f: 660, at: 0, d: .075, v: .045 }, { f: 880, at: .065, d: .11, v: .04 }] :
-        [{ f: 740, at: 0, d: .16, v: .045 }, { f: 560, at: .12, d: .16, v: .035 }];
+        kind === "send" ? [{ f: 620, at: 0, d: .09, v: .085 }, { f: 920, at: .075, d: .15, v: .075 }] :
+        kind === "incoming" ? [{ f: 880, at: 0, d: .12, v: .105 }, { f: 1175, at: .11, d: .19, v: .095 }] :
+        [{ f: 740, at: 0, d: .16, v: .075 }, { f: 560, at: .12, d: .16, v: .06 }];
       for (const note of notes) {
         const oscillator = ctx.createOscillator(), gain = ctx.createGain();
         oscillator.type = kind === "typing" ? "triangle" : "sine";
@@ -989,7 +990,7 @@ function mount() {
         if (!gallery.hidden) renderGallery();
         const newlyArrived = firstMessageLoad ? [] : messages.filter(m => !previousMessageIds.has(m.id) && !m.is_mine && !m.is_system);
         incomingMessageIds = new Set(newlyArrived.map(m => m.id));
-        if (newlyArrived.length && !document.hidden) playUiSound("activity");
+        if (newlyArrived.length && !document.hidden) playUiSound("incoming");
         previousMessageIds = new Set(messages.map(m => m.id));
         firstMessageLoad = false;
         statusRetry.hidden = true;
@@ -1519,6 +1520,13 @@ function mount() {
   input.addEventListener("keydown", event => {
     if (!active || event.ctrlKey || event.metaKey || event.altKey || event.key.length !== 1) return;
     playTypingKeySound();
+  });
+  input.addEventListener("keydown", event => {
+    if (event.key !== "Enter" || event.shiftKey || event.isComposing || event.keyCode === 229) return;
+    if (!active || busy || !mentionPicker.hidden) return;
+    event.preventDefault();
+    if (typeof compose.requestSubmit === "function") compose.requestSubmit();
+    else send.click();
   });
   input.addEventListener("beforeinput", event => {
     if (!active || !event.inputType?.startsWith("insert") || event.inputType === "insertFromPaste") return;
