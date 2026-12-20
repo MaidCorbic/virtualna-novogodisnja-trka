@@ -960,3 +960,19 @@
 #baric-notice .baric-notice__reading-tools button#baric-notice-copy-page {
   border-color: #a98b5e !important;
 }
+
+
+/* Live organizer announcements inside the journal. */
+#baric-notice .baric-notice__live-list { display:grid; gap:12px; margin:18px 0 8px; }
+#baric-notice .baric-notice__live-item {
+  padding:14px 16px; border:1px solid rgba(130,91,55,.28); border-left:4px solid #b58a50;
+  border-radius:9px; background:rgba(255,255,255,.42); color:#493727;
+}
+#baric-notice .baric-notice__live-meta {
+  display:block; margin-bottom:6px; color:#80613d; font:800 9px/1.4 Inter,system-ui,sans-serif;
+  letter-spacing:.1em; text-transform:uppercase;
+}
+#baric-notice .baric-notice__live-item h3 {
+  margin:0 0 7px; color:#29465a; font:700 21px/1.2 "Patrick Hand",cursive;
+}
+#baric-notice .baric-notice__live-item p { margin:0; color:#514331; font:15px/1.6 "Patrick Hand",cursive; }
