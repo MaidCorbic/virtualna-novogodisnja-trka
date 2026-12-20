@@ -10,7 +10,7 @@ const corsHeaders = {
 const json = (status: number, body: Record<string, unknown>) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
+    headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8", "Cache-Control": status === 200 ? "public, max-age=300, stale-while-revalidate=600" : "no-store" }
   });
 
 Deno.serve(async (req: Request) => {
@@ -45,15 +45,21 @@ Deno.serve(async (req: Request) => {
     const rows = await Promise.all((data || []).map(async (row: any) => {
       const participant = Array.isArray(row.participants) ? row.participants[0] : row.participants;
       if (!participant || !row.photo_object_path) return null;
-      const { data: signed, error: signError } = await admin.storage
-        .from("activity-proofs").createSignedUrl(row.photo_object_path, 3600);
+      const storage = admin.storage.from("activity-proofs");
+      const [{ data: signed, error: signError }, { data: thumbnail, error: thumbnailError }] = await Promise.all([
+        storage.createSignedUrl(row.photo_object_path, 3600),
+        storage.createSignedUrl(row.photo_object_path, 3600, {
+          transform: { width: 640, height: 720, resize: "cover", quality: 72, format: "webp" }
+        })
+      ]);
       if (signError || !signed?.signedUrl) return null;
       return {
         id: row.id,
         activity_type: row.activity_type,
         activity_date: row.activity_date,
         display_name: participant.public_name_consent ? participant.full_name : "Učesnik",
-        signed_url: signed.signedUrl
+        signed_url: signed.signedUrl,
+        thumbnail_url: !thumbnailError && thumbnail?.signedUrl ? thumbnail.signedUrl : signed.signedUrl
       };
     }));
     return json(200, { items: rows.filter(Boolean) });
