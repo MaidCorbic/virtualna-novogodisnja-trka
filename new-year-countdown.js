@@ -260,10 +260,13 @@
   }
 
   function startFireworks() {
-    if (!canvas || !ctx || running || !visible || document.hidden || reducedMotion.matches) return;
+    if (!canvas || !ctx || running || !visible || document.hidden) return;
     running = true;
     resizeCanvas();
+    // Paint the first burst immediately so the effect is visible without waiting
+    // for the next interval (important on mobile and after returning to the tab).
     lastBurst = 0;
+    createBurst();
     raf = window.requestAnimationFrame(draw);
   }
 
@@ -271,7 +274,7 @@
     const active = events[activeIndex];
     // The New Year panel should celebrate during the countdown, not only after midnight.
     const shouldCelebrate = active.kind === "new-year";
-    if (!shouldCelebrate || !visible || document.hidden || reducedMotion.matches) {
+    if (!shouldCelebrate || !visible || document.hidden) {
       stopFireworks();
       return;
     }
