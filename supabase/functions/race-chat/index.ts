@@ -475,6 +475,10 @@ Deno.serve(async (req: Request) => {
     if (action === "notifications_list") {
       const session = await getParticipantSession(body?.session_token);
       if (session.error) return session.error;
+      const retentionCutoff = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();
+      const { error: cleanupError } = await db.from("race_chat_notifications").delete()
+        .eq("recipient_participant_id", session.participant.id).lt("created_at", retentionCutoff);
+      if (cleanupError) throw cleanupError;
       const { data: rows, error } = await db.from("race_chat_notifications")
         .select("id,conversation_id,sender_participant_id,message_preview,created_at,read_at")
         .eq("recipient_participant_id", session.participant.id)
@@ -734,7 +738,7 @@ Deno.serve(async (req: Request) => {
         recipient_participant_id: recipientId, sender_participant_id: session.participant.id,
         conversation_id: conversationId, message_id: inserted.id, message_preview: preview
       });
-      if (notificationError) throw notificationError;
+      if (notificationError) console.warn("Private message notification could not be stored:", notificationError.message);
       return json(200, { success: true, message: inserted });
     }
 
