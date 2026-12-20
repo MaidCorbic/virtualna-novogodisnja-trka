@@ -391,3 +391,15 @@ html[data-theme="dark"] .registration-result-chat-invite {
 .race-messenger-welcome-note{max-width:310px;margin:13px 0 0!important;color:rgba(224,241,237,.72)!important;font:500 9px/1.5 Inter,system-ui,sans-serif!important}
 @media(max-width:640px){.race-messenger-welcome{padding:28px 22px max(28px,env(safe-area-inset-bottom))!important}.race-messenger-welcome-orbit{width:98px;height:98px;margin-bottom:22px;border-radius:30px}.race-messenger-welcome-orbit span{width:58px;height:58px;border-radius:19px;font-size:31px}.race-messenger-welcome-copy{font-size:12px}.race-messenger-welcome-highlights{gap:6px;margin-bottom:23px}.race-messenger-welcome-highlights span{padding:8px 9px;font-size:9px}.race-messenger-welcome-enter{min-height:54px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.race-messenger-welcome-enter{transition:none!important}}
+
+
+/* Keep the floating chat launcher visible and independent from saved drag coordinates. */
+#race-chat-messenger{position:fixed!important;z-index:2147483000!important;right:max(16px,env(safe-area-inset-right))!important;bottom:max(16px,env(safe-area-inset-bottom))!important;left:auto!important;top:auto!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:none!important}
+#race-chat-messenger .race-messenger-launcher{position:fixed!important;right:max(18px,env(safe-area-inset-right))!important;bottom:max(18px,env(safe-area-inset-bottom))!important;left:auto!important;top:auto!important;z-index:2147483001!important;display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;transform:none!important}
+#race-chat-messenger .race-messenger-launcher-icon{display:grid!important;visibility:visible!important;opacity:1!important}
+#race-chat-messenger .race-messenger-launcher-label{display:inline!important;visibility:visible!important;opacity:1!important}
+#race-chat-messenger .race-messenger-panel{pointer-events:auto!important;z-index:2147483002!important}
+@media(max-width:640px){
+ #race-chat-messenger .race-messenger-launcher{right:max(14px,env(safe-area-inset-right))!important;bottom:max(14px,env(safe-area-inset-bottom))!important;left:auto!important;top:auto!important;width:64px!important;height:64px!important;min-height:64px!important;padding:0!important;border-radius:21px!important;justify-content:center!important}
+ #race-chat-messenger .race-messenger-launcher-label{display:none!important}
+}
