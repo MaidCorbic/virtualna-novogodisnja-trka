@@ -1486,3 +1486,21 @@
   #race-chat-messenger .race-chat-dm-filter{min-height:42px!important;margin:0 10px 7px!important;font-size:12px!important}
   #race-chat-messenger .race-chat-dm-item{margin:4px 7px!important}
 }
+
+
+/* Runner profiles */
+#race-chat-messenger .race-chat-my-profile{margin-top:8px;min-height:34px;padding:7px 12px;border:1px solid rgba(75,132,144,.24);border-radius:11px;background:rgba(21,112,119,.09);color:inherit;font:700 11px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+#race-chat-messenger .race-chat-dm-identity{cursor:pointer}
+#race-chat-messenger .race-chat-dm-identity:focus-visible,#race-chat-messenger .race-chat-my-profile:focus-visible{outline:2px solid #2a9d96;outline-offset:3px}
+#race-chat-messenger .race-chat-profile-dialog{position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:18px;background:rgba(7,20,31,.68);backdrop-filter:blur(7px)}
+#race-chat-messenger .race-chat-profile-dialog[hidden]{display:none}
+#race-chat-messenger .race-chat-profile-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(100%,330px);padding:28px 22px 22px;border:1px solid rgba(255,255,255,.35);border-radius:22px;background:#fff;color:#244457;box-shadow:0 20px 60px rgba(0,0,0,.28);text-align:center}
+#race-chat-messenger .race-chat-profile-close{position:absolute;top:9px;right:11px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(120,140,150,.13);color:inherit;font-size:22px;cursor:pointer}
+#race-chat-messenger .race-chat-profile-avatar{display:grid;place-items:center;width:82px;height:82px;overflow:hidden;border-radius:50%;background:linear-gradient(135deg,#15566c,#1a9a8d);color:#fff;font-size:27px;font-weight:850}
+#race-chat-messenger .race-chat-profile-avatar img{width:100%;height:100%;object-fit:cover}
+#race-chat-messenger .race-chat-profile-name{font:850 17px/1.3 Sora,Inter,sans-serif}
+#race-chat-messenger .race-chat-profile-bib{font-size:11px;opacity:.72}
+#race-chat-messenger .race-chat-profile-note{margin:4px 0 2px;font-size:11px;line-height:1.5;opacity:.78}
+#race-chat-messenger .race-chat-profile-edit{display:flex;flex-direction:column;gap:8px;margin-top:5px;padding:10px 13px;border-radius:12px;background:rgba(28,130,130,.12);font-size:11px;font-weight:750;cursor:pointer}
+#race-chat-messenger .race-chat-profile-file{max-width:220px;font-size:10px}
+#race-chat-messenger .race-chat-profile-edit[hidden]{display:none}
