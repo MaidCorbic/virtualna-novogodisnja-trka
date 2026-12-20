@@ -1259,3 +1259,45 @@ html[data-theme="dark"] :is(.participant-profile-card__stat strong,.leaderboard-
  #race-chat-messenger .race-messenger-message-avatar{flex-basis:38px!important;width:38px!important;height:38px!important;min-width:38px!important}
  #race-chat-messenger .race-messenger-message > .race-messenger-bubble{max-width:calc(100% - 48px)!important}
 }
+
+
+/* Prevent the action row from squeezing message bubbles into a narrow column. */
+#race-chat-messenger .race-messenger-message{
+ display:flex!important;flex-flow:row wrap!important;align-items:flex-end!important;
+ gap:10px!important;width:100%!important;max-width:100%!important;
+ min-width:0!important;box-sizing:border-box!important;
+}
+#race-chat-messenger .race-messenger-message > .race-messenger-message-avatar{
+ flex:0 0 38px!important;width:38px!important;height:38px!important;
+ min-width:38px!important;max-width:38px!important;
+}
+#race-chat-messenger .race-messenger-message > .race-messenger-bubble{
+ flex:0 1 calc(100% - 48px)!important;width:auto!important;
+ min-width:0!important;max-width:calc(100% - 48px)!important;
+ box-sizing:border-box!important;overflow-wrap:anywhere!important;
+}
+#race-chat-messenger .race-messenger-message.is-mine > .race-messenger-bubble{
+ order:0!important;
+}
+#race-chat-messenger .race-messenger-message.is-mine > .race-messenger-message-avatar{
+ order:1!important;
+}
+#race-chat-messenger .race-messenger-message:not(.is-mine) > .race-messenger-message-avatar{
+ order:0!important;
+}
+#race-chat-messenger .race-messenger-message:not(.is-mine) > .race-messenger-bubble{
+ order:1!important;
+}
+#race-chat-messenger .race-messenger-message > .race-messenger-message-actions{
+ order:2!important;flex:0 0 100%!important;width:100%!important;
+ min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
+}
+#race-chat-messenger .race-messenger-message.is-mine > .race-messenger-message-actions{
+ justify-content:flex-end!important;
+}
+@media(max-width:520px){
+ #race-chat-messenger .race-messenger-message{gap:10px!important}
+ #race-chat-messenger .race-messenger-message > .race-messenger-bubble{
+  flex-basis:calc(100% - 48px)!important;max-width:calc(100% - 48px)!important;
+ }
+}
