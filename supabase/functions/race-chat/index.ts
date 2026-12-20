@@ -89,7 +89,7 @@ Deno.serve(async (req: Request) => {
         return { error: json(403, { error: "Za chat je potreban odobren status prijave." }) };
       }
       const { data: participant, error: participantError } = await db.from("participants")
-        .select("id,participant_code,bib_number,chat_avatar_url,full_name,public_name_consent,registration_status")
+        .select("id,participant_code,bib_number,chat_avatar_url,full_name,public_name_consent,chat_profile_bio,chat_profile_club,chat_profile_public_consent,registration_status")
         .eq("participant_code", String(record.participant_code))
         .eq("registration_status", "approved")
         .maybeSingle();
@@ -261,7 +261,7 @@ Deno.serve(async (req: Request) => {
       const labelById: Record<string, string> = {};
       if (participantIds.length) {
         const { data: profiles, error: profileError } = await db.from("participants")
-          .select("id,participant_code,bib_number,chat_avatar_url,full_name,public_name_consent").in("id", participantIds);
+          .select("id,participant_code,bib_number,chat_avatar_url,full_name,public_name_consent,chat_profile_bio,chat_profile_club,chat_profile_public_consent").in("id", participantIds);
         if (profileError) throw profileError;
         for (const profile of profiles || []) {
           if (profile.chat_avatar_url) avatarById[profile.id] = profile.chat_avatar_url;
@@ -417,13 +417,18 @@ Deno.serve(async (req: Request) => {
         const ownPublicName = session.participant.public_name_consent === true ? String(session.participant.full_name || "").trim() : "";
         return json(200, { success: true, my_profile: {
           label: ownPublicName || bibLabel(session.participant.bib_number, session.participant.participant_code),
+          public_name: ownPublicName || null,
+          public_name_consent: session.participant.public_name_consent === true,
           bib_number: session.participant.bib_number || null,
-          avatar_url: session.participant.chat_avatar_url || null
+          avatar_url: session.participant.chat_avatar_url || null,
+          bio: session.participant.chat_profile_bio || "",
+          club: session.participant.chat_profile_club || "",
+          public_profile_consent: session.participant.chat_profile_public_consent === true
         }, conversations: [] });
       }
       const otherIds = [...new Set((conversations || []).map(row => row.participant_low === session.participant.id ? row.participant_high : row.participant_low))];
       const [{ data: profiles, error: profilesError }, { data: lastMessages, error: lastError }, { data: incomingMessages, error: unreadError }, { data: preferenceRows, error: preferencesError }] = await Promise.all([
-        db.from("participants").select("id,participant_code,bib_number,chat_avatar_url,full_name,public_name_consent").in("id", otherIds),
+        db.from("participants").select("id,participant_code,bib_number,chat_avatar_url,full_name,public_name_consent,chat_profile_bio,chat_profile_club,chat_profile_public_consent").in("id", otherIds),
         db.from("race_chat_direct_messages").select("id,conversation_id,body,attachment_type,created_at,sender_participant_id")
           .in("conversation_id", ids).is("deleted_at", null).order("created_at", { ascending: false }).limit(200),
         db.from("race_chat_direct_messages").select("id,conversation_id")
@@ -456,8 +461,13 @@ Deno.serve(async (req: Request) => {
       const ownPublicName = session.participant.public_name_consent === true ? String(session.participant.full_name || "").trim() : "";
       return json(200, { success: true, my_profile: {
         label: ownPublicName || bibLabel(session.participant.bib_number, session.participant.participant_code),
+        public_name: ownPublicName || null,
+        public_name_consent: session.participant.public_name_consent === true,
         bib_number: session.participant.bib_number || null,
-        avatar_url: session.participant.chat_avatar_url || null
+        avatar_url: session.participant.chat_avatar_url || null,
+        bio: session.participant.chat_profile_bio || "",
+        club: session.participant.chat_profile_club || "",
+        public_profile_consent: session.participant.chat_profile_public_consent === true
       }, conversations: (conversations || []).map(c => {
         const otherId = c.participant_low === session.participant.id ? c.participant_high : c.participant_low;
         const p = profileMap[otherId] || {};
@@ -465,7 +475,11 @@ Deno.serve(async (req: Request) => {
         const publicName = p.public_name_consent === true ? String(p.full_name || "").trim() : "";
         return { id: c.id, participant_code: p.participant_code || "", label: publicName || bibLabel(p.bib_number, p.participant_code || "učesnik"),
           bib_number: p.bib_number || null, public_name: publicName || null, public_name_consent: p.public_name_consent === true,
-          avatar_url: p.chat_avatar_url || null, last_message: last ? (last.attachment_type === "voice" ? "Glasovna poruka" : last.body) : "",
+          avatar_url: p.chat_avatar_url || null,
+          bio: p.chat_profile_public_consent === true ? (p.chat_profile_bio || "") : "",
+          club: p.chat_profile_public_consent === true ? (p.chat_profile_club || "") : "",
+          public_profile_consent: p.chat_profile_public_consent === true,
+          last_message: last ? (last.attachment_type === "voice" ? "Glasovna poruka" : last.body) : "",
           last_message_at: last?.created_at || c.last_message_at, unread_count: unreadByConversation[c.id] || 0,
           is_favorite: preferenceMap[c.id]?.is_favorite === true, is_archived: preferenceMap[c.id]?.is_archived === true,
           is_muted: preferenceMap[c.id]?.is_muted === true };
@@ -1276,6 +1290,28 @@ Deno.serve(async (req: Request) => {
       const { error: updateError } = await db.from("race_chat_guest_sessions").update({ nickname }).eq("id", guest.id);
       if (updateError) throw updateError;
       return json(200, { success: true, nickname });
+    }
+
+    if (action === "profile_update") {
+      const session = await getParticipantSession(body?.session_token);
+      if (session.error) return session.error;
+      const bio = cleanText(body?.bio).slice(0, 240);
+      const club = cleanText(body?.club).slice(0, 80);
+      const publicConsent = body?.public_profile_consent === true;
+      const { data: updated, error } = await db.from("participants")
+        .update({
+          chat_profile_bio: bio || null,
+          chat_profile_club: club || null,
+          chat_profile_public_consent: publicConsent
+        })
+        .eq("id", session.participant.id)
+        .select("chat_profile_bio,chat_profile_club,chat_profile_public_consent")
+        .single();
+      if (error) throw error;
+      return json(200, { success: true, profile: {
+        bio: updated.chat_profile_bio || "", club: updated.chat_profile_club || "",
+        public_profile_consent: updated.chat_profile_public_consent === true
+      } });
     }
 
     if (action === "avatar_upload") {

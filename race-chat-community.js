@@ -332,12 +332,36 @@ function mount({ invoke, sessionToken }) {
   const profileName = el("strong", "race-chat-profile-name", "Trkač");
   const profileBib = el("small", "race-chat-profile-bib", "Učesnik trke");
   const profileNote = el("p", "race-chat-profile-note", "");
+  const profileDetails = el("div", "race-chat-profile-details");
+  const profileBio = el("p", "race-chat-profile-bio");
+  const profileClub = el("p", "race-chat-profile-club");
+  profileDetails.append(profileBio, profileClub);
   const profileEdit = el("label", "race-chat-profile-edit", "Promijeni profilnu fotografiju");
   const profileFile = el("input", "race-chat-profile-file");
   profileFile.type = "file";
   profileFile.accept = "image/jpeg,image/png,image/webp";
   profileEdit.append(profileFile);
-  profileCard.append(profileClose, profileAvatar, profileName, profileBib, profileNote, profileEdit);
+  const profileEditFields = el("div", "race-chat-profile-edit-fields");
+  const profileBioLabel = el("label", "", "Kratki opis");
+  const profileBioInput = el("textarea", "race-chat-profile-bio-input");
+  profileBioInput.maxLength = 240;
+  profileBioInput.rows = 3;
+  profileBioInput.placeholder = "Napiši nekoliko riječi o sebi…";
+  profileBioLabel.append(profileBioInput);
+  const profileClubLabel = el("label", "", "Klub / tim");
+  const profileClubInput = el("input", "race-chat-profile-club-input");
+  profileClubInput.type = "text";
+  profileClubInput.maxLength = 80;
+  profileClubInput.placeholder = "Naziv kluba ili tima";
+  profileClubLabel.append(profileClubInput);
+  const profileConsentLabel = el("label", "race-chat-profile-consent");
+  const profileConsent = el("input");
+  profileConsent.type = "checkbox";
+  profileConsentLabel.append(profileConsent, document.createTextNode("Dozvoljavam javni prikaz opisa i kluba u profilu."));
+  const profileSave = el("button", "race-chat-profile-save", "Sačuvaj profil");
+  profileSave.type = "button";
+  profileEditFields.append(profileBioLabel, profileClubLabel, profileConsentLabel, profileSave);
+  profileCard.append(profileClose, profileAvatar, profileName, profileBib, profileNote, profileDetails, profileEdit, profileEditFields);
   profileDialog.append(profileCard);
   const dmHeader = el("header", "race-chat-dm-header");
   const dmBack = el("button", "race-chat-dm-back", "‹");
@@ -959,12 +983,19 @@ function mount({ invoke, sessionToken }) {
     profileBib.textContent = profile.bib_number ? "Startni broj: " + profile.bib_number : "Učesnik trke";
     profileNote.textContent = profile.public_name_consent === true && profile.public_name
       ? "Ime je javno prikazano uz saglasnost učesnika."
-      : "Ime i dodatni lični podaci nisu javno prikazani.";
+      : "Ime nije javno prikazano jer saglasnost nije evidentirana.";
+    profileBio.textContent = profile.bio ? profile.bio : "";
+    profileClub.textContent = profile.club ? "Klub / tim: " + profile.club : "";
+    profileDetails.hidden = !profile.bio && !profile.club;
     profileAvatar.replaceChildren();
     if (profile.avatar_url) {
       const image = el("img"); image.src = profile.avatar_url; image.alt = ""; image.loading = "lazy"; profileAvatar.append(image);
     } else profileAvatar.textContent = avatarInitial(profile.label);
     profileEdit.hidden = !isMine;
+    profileEditFields.hidden = !isMine;
+    profileBioInput.value = profile.bio || "";
+    profileClubInput.value = profile.club || "";
+    profileConsent.checked = profile.public_profile_consent === true;
     profileFile.value = "";
     profileDialog.hidden = false;
     profileClose.focus();
@@ -975,6 +1006,34 @@ function mount({ invoke, sessionToken }) {
     if (target?.isConnected) target.focus({ preventScroll: true });
   }
   myProfileButton.addEventListener("click", () => myProfile ? showProfile(myProfile, true, myProfileButton) : setStatus("Profil trenutno nije dostupan.", true));
+  profileSave.addEventListener("click", async () => {
+    if (!myProfile || profileSave.disabled) return;
+    const bio = profileBioInput.value.trim();
+    const club = profileClubInput.value.trim();
+    if (bio.length > 240 || club.length > 80) {
+      setStatus("Opis može imati do 240, a naziv kluba do 80 znakova.", true);
+      return;
+    }
+    profileSave.disabled = true;
+    try {
+      const result = await invoke({
+        action: "profile_update", session_token: sessionToken,
+        bio, club, public_profile_consent: profileConsent.checked
+      });
+      if (isAborted()) return;
+      Object.assign(myProfile, result.profile || {});
+      const ownPublicName = myProfile.public_name_consent === true && myProfile.public_name
+        ? myProfile.public_name : myProfile.label;
+      profileName.textContent = ownPublicName || myProfile.label || "Trkač";
+      profileBio.textContent = myProfile.bio || "";
+      profileClub.textContent = myProfile.club ? "Klub / tim: " + myProfile.club : "";
+      profileDetails.hidden = !myProfile.bio && !myProfile.club;
+      await loadConversations();
+      setStatus("Profil je sačuvan.");
+    } catch (error) {
+      setStatus(error.message || "Profil nije moguće sačuvati.", true);
+    } finally { profileSave.disabled = false; }
+  });
   profileClose.addEventListener("click", closeProfile);
   profileDialog.addEventListener("click", event => { if (event.target === profileDialog) closeProfile(); });
   profileDialog.addEventListener("keydown", event => { if (event.key === "Escape") closeProfile(); });
