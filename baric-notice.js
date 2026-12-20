@@ -19,6 +19,7 @@
   const fontUp = document.getElementById("baric-notice-font-up");
   const shareButton = document.getElementById("baric-notice-share");
   const printButton = document.getElementById("baric-notice-print");
+  const copyPageButton = document.getElementById("baric-notice-copy-page");
   const actionStatus = document.getElementById("baric-notice-action-status");
   const fontSizeKey = "vnt27-organizer-notice-font-size-v1";
   const bookmarkKey = "vnt27-organizer-notice-bookmark-v1";
@@ -108,10 +109,10 @@
     render(direction);
   };
   const dismiss = () => {
-    if (panel.hidden) return;
-    // Hide with both the native attribute and an explicit important display rule.
-    // This prevents the modal's layout styles from keeping it visible after dismissal.
+    // Always force the dialog closed. The CSS hidden-state rule below is a
+    // second independent guard against layout rules overriding [hidden].
     panel.hidden = true;
+    panel.setAttribute("hidden", "");
     panel.setAttribute("aria-hidden", "true");
     panel.inert = true;
     panel.style.setProperty("display", "none", "important");
@@ -119,8 +120,15 @@
     document.documentElement.style.overflow = previousHtmlOverflow;
     document.body.style.overflow = previousBodyOverflow;
     try { sessionStorage.setItem(dismissedKey, "1"); } catch {}
-    if (returnFocusTo && typeof returnFocusTo.focus === "function") returnFocusTo.focus({ preventScroll: true });
+    if (returnFocusTo && typeof returnFocusTo.focus === "function") {
+      try { returnFocusTo.focus({ preventScroll: true }); } catch { returnFocusTo.focus(); }
+    }
   };
+  // Expose one stable close action and bind it directly to both controls.
+  // This avoids depending solely on delegated bubbling through nested UI.
+  window.dismissBaricNotice = dismiss;
+  if (close) close.onclick = event => { event.preventDefault(); dismiss(); };
+  if (finishClose) finishClose.onclick = event => { event.preventDefault(); dismiss(); };
   const show = () => {
     returnFocusTo = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     previousHtmlOverflow = document.documentElement.style.overflow;
@@ -146,6 +154,8 @@
   // Delegate at document capture level so close works even if a child layer
   // or another component intercepts bubbling inside the dialog.
   document.addEventListener("click", handleCloseActivation, true);
+  close?.addEventListener("pointerup", handleCloseActivation, true);
+  finishClose?.addEventListener("pointerup", handleCloseActivation, true);
   close?.addEventListener("click", handleCloseActivation, true);
   finishClose?.addEventListener("click", handleCloseActivation, true);
   soundToggle?.addEventListener("click", () => {
@@ -159,6 +169,28 @@
     const page = pages[current];
     return [page?.querySelector("h2")?.textContent || "Obavijest organizatora", page?.innerText || ""].join("\n\n").trim();
   };
+  copyPageButton?.addEventListener("click", async () => {
+    const text = currentPageText();
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        if (actionStatus) actionStatus.textContent = "Sadržaj stranice je kopiran.";
+      } else {
+        const field = document.createElement("textarea");
+        field.value = text;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        const copied = document.execCommand("copy");
+        field.remove();
+        if (actionStatus) actionStatus.textContent = copied ? "Sadržaj stranice je kopiran." : "Kopiranje nije podržano u ovom pregledniku.";
+      }
+    } catch {
+      if (actionStatus) actionStatus.textContent = "Kopiranje trenutno nije uspjelo.";
+    }
+  });
   shareButton?.addEventListener("click", async () => {
     const title = pages[current]?.querySelector("h2")?.textContent || "Obavijest organizatora";
     const url = window.location.href.split("#")[0] + "#obavijest-organizatora";
