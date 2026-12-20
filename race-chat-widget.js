@@ -230,6 +230,7 @@ function mount() {
   let loadPromise = null;
   let renderedMessageSignature = null;
   let active = false;
+  let welcomeDismissed = false;
   let busy = false;
   let lastId = "";
   let first = true;
@@ -364,7 +365,7 @@ function mount() {
     launcher.classList.toggle("is-open", open);
     if (open) {
       connectRealtime();
-      const showWelcome = !active && !sessionStorage.getItem("race-chat-welcome-dismissed");
+      const showWelcome = !active && !welcomeDismissed;
       welcome.hidden = !showWelcome;
       auth.hidden = showWelcome || active;
       chat.hidden = !active;
@@ -1155,7 +1156,7 @@ function mount() {
   });
   welcomeEnter.addEventListener("click", () => {
     welcome.hidden = true;
-    try { sessionStorage.setItem("race-chat-welcome-dismissed", "1"); } catch {}
+    welcomeDismissed = true;
     if (active) { auth.hidden = true; chat.hidden = false; input.focus(); }
     else { auth.hidden = false; chat.hidden = true; void startSession(); }
   });
