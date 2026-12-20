@@ -800,12 +800,15 @@ Deno.serve(async (req: Request) => {
         ownerId = "guest:" + guest.id;
       }
       const now = new Date().toISOString();
+      const cleanupBefore = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+      const { error: cleanupError } = await db.from("race_chat_stories").delete().lt("expires_at", cleanupBefore);
+      if (cleanupError) throw cleanupError;
       const { data, error } = await db.from("race_chat_stories")
         .select("id,owner_key,owner_label,body,created_at,expires_at")
         .gt("expires_at", now).order("created_at", { ascending: false }).limit(80);
       if (error) throw error;
       return json(200, { success: true, stories: (data || []).map(row => ({
-        id: row.id, owner_key: row.owner_key, owner_label: row.owner_label,
+        id: row.id, owner_label: row.owner_label,
         body: row.body, created_at: row.created_at, expires_at: row.expires_at,
         is_mine: row.owner_key === ownerId
       })) });
