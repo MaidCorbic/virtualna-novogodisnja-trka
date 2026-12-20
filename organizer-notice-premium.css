@@ -989,3 +989,241 @@
 #baric-notice .baric-notice__live-item[data-notice-type="warning"]{border-left-color:#c18a32}
 #baric-notice .baric-notice__live-item[data-notice-type="success"]{border-left-color:#628b68}
 @media(max-width:600px){#baric-notice .baric-notice__live-actions button{flex:1 1 100%;min-height:44px}}
+
+
+
+/* ================================================================
+   HOLIDAY POSTCARD — organizer announcements
+   Visual-only layer: retains the existing carousel, search, filters,
+   page navigation, and live-data behavior.
+   ================================================================ */
+#baric-notice .baric-notice__page[data-baric-page="9"] {
+  position: relative !important;
+  isolation: isolate !important;
+  padding: clamp(17px, 3vw, 27px) !important;
+  border: 1px solid rgba(255,255,255,.62) !important;
+  border-radius: 18px !important;
+  background:
+    radial-gradient(circle at 94% 5%, rgba(255,255,255,.94) 0 2px, transparent 3px),
+    radial-gradient(circle at 7% 91%, rgba(255,255,255,.72) 0 1.5px, transparent 3px),
+    radial-gradient(ellipse at 100% 0%, rgba(255,255,255,.56), transparent 34%),
+    linear-gradient(145deg, #fbf4e4 0%, #f4e6ca 48%, #ead9b6 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 14px 35px rgba(37,24,15,.2) !important;
+  overflow: hidden !important;
+}
+#baric-notice .baric-notice__page[data-baric-page="9"]:before {
+  content: "✦  ✧  ✦" !important;
+  position: absolute !important;
+  z-index: -1 !important;
+  top: 10px !important;
+  right: 16px !important;
+  color: rgba(151,105,51,.35) !important;
+  font: 700 21px/1 Georgia,serif !important;
+  letter-spacing: .3em !important;
+  pointer-events: none !important;
+}
+#baric-notice .baric-notice__page[data-baric-page="9"] > .baric-notice__eyebrow {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 0 10px !important;
+  padding: 7px 11px !important;
+  border: 1px solid rgba(145,105,53,.24) !important;
+  border-radius: 99px !important;
+  background: rgba(255,255,255,.52) !important;
+  color: #91652f !important;
+  font: 850 9px/1.3 Inter,system-ui,sans-serif !important;
+  letter-spacing: .12em !important;
+}
+#baric-notice .baric-notice__page[data-baric-page="9"] > .baric-notice__eyebrow:before {
+  content: "✦" !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 50% !important;
+  background: #a83d37 !important;
+  color: #fff4d9 !important;
+  box-shadow: 0 0 0 3px rgba(168,61,55,.12) !important;
+}
+#baric-notice .baric-notice__page[data-baric-page="9"] h2 {
+  max-width: 17ch !important;
+  margin: 5px 0 9px !important;
+  color: #17364b !important;
+  font: 800 clamp(29px,4.5vw,39px)/1.02 Sora,Inter,system-ui,sans-serif !important;
+  letter-spacing: -.055em !important;
+  text-wrap: balance !important;
+}
+#baric-notice .baric-notice__page[data-baric-page="9"] h2:after {
+  content: "" !important;
+  display: block !important;
+  width: 66px !important;
+  height: 3px !important;
+  margin-top: 13px !important;
+  border-radius: 99px !important;
+  background: linear-gradient(90deg,#a83d37,#d7b578) !important;
+}
+#baric-notice .baric-notice__page[data-baric-page="9"] > p {
+  max-width: 62ch !important;
+  color: #5c4a36 !important;
+  font: 15px/1.65 Inter,system-ui,sans-serif !important;
+}
+#baric-notice .baric-notice__page[data-baric-page="9"] .baric-notice__live-tools {
+  display: grid !important;
+  grid-template-columns: minmax(0,1.5fr) minmax(150px,.8fr) !important;
+  align-items: end !important;
+  gap: 8px 12px !important;
+  margin: 18px 0 14px !important;
+  padding: 14px !important;
+  border: 1px solid rgba(137,101,57,.2) !important;
+  border-radius: 14px !important;
+  background: rgba(255,255,255,.58) !important;
+  box-shadow: 0 6px 18px rgba(73,50,25,.07) !important;
+}
+#baric-notice .baric-notice__page[data-baric-page="9"] .baric-notice__live-tools label {
+  grid-column: auto !important;
+  margin: 0 0 -3px !important;
+  color: #8b6437 !important;
+  font: 850 9px/1.35 Inter,system-ui,sans-serif !important;
+  letter-spacing: .1em !important;
+}
+#baric-notice .baric-notice__page[data-baric-page="9"] #baric-notice-live-search,
+#baric-notice .baric-notice__page[data-baric-page="9"] #baric-notice-live-filter {
+  min-width: 0 !important;
+  min-height: 43px !important;
+  padding: 10px 12px !important;
+  border: 1px solid rgba(125,91,51,.25) !important;
+  border-radius: 10px !important;
+  outline: 0 !important;
+  background: #fffdf7 !important;
+  color: #2c4050 !important;
+  font: 550 12px/1.35 Inter,system-ui,sans-serif !important;
+  box-shadow: inset 0 1px 2px rgba(60,43,24,.04) !important;
+}
+#baric-notice .baric-notice__page[data-baric-page="9"] #baric-notice-live-search:focus,
+#baric-notice .baric-notice__page[data-baric-page="9"] #baric-notice-live-filter:focus {
+  border-color: #b58b50 !important;
+  box-shadow: 0 0 0 3px rgba(181,139,80,.15) !important;
+}
+#baric-notice .baric-notice__page[data-baric-page="9"] .baric-notice__live-actions {
+  grid-column: 1 / -1 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 3px 0 0 !important;
+}
+#baric-notice .baric-notice__page[data-baric-page="9"] .baric-notice__live-actions span {
+  flex: 1 1 auto !important;
+  color: #80623e !important;
+  font: 750 10px/1.4 Inter,system-ui,sans-serif !important;
+}
+#baric-notice .baric-notice__page[data-baric-page="9"] .baric-notice__live-actions button {
+  min-height: 36px !important;
+  padding: 8px 11px !important;
+  border: 1px solid rgba(139,99,48,.27) !important;
+  border-radius: 9px !important;
+  background: #f5ead6 !important;
+  color: #634a2d !important;
+  font: 800 10px/1.2 Inter,system-ui,sans-serif !important;
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease !important;
+}
+#baric-notice .baric-notice__page[data-baric-page="9"] .baric-notice__live-actions button:hover {
+  transform: translateY(-1px) !important;
+  background: #fff8e9 !important;
+  box-shadow: 0 5px 12px rgba(75,52,26,.1) !important;
+}
+#baric-notice .baric-notice__page[data-baric-page="9"] .baric-notice__live-list {
+  grid-template-columns: minmax(0,1fr) !important;
+  gap: 11px !important;
+  margin: 12px 0 4px !important;
+}
+#baric-notice .baric-notice__page[data-baric-page="9"] .baric-notice__live-item {
+  position: relative !important;
+  padding: 16px 17px 16px 19px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(127,93,52,.2) !important;
+  border-left: 4px solid #bd965b !important;
+  border-radius: 13px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(220,190,136,.14), transparent 48%),
+    linear-gradient(135deg,rgba(255,255,255,.94),rgba(255,251,241,.86)) !important;
+  box-shadow: 0 7px 18px rgba(74,52,27,.07), inset 0 1px 0 #fff !important;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease !important;
+}
+#baric-notice .baric-notice__page[data-baric-page="9"] .baric-notice__live-item:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(166,123,67,.43) !important;
+  box-shadow: 0 12px 25px rgba(74,52,27,.12), inset 0 1px 0 #fff !important;
+}
+#baric-notice .baric-notice__page[data-baric-page="9"] .baric-notice__live-item:after {
+  content: "✧" !important;
+  position: absolute !important;
+  top: 10px !important;
+  right: 14px !important;
+  color: rgba(160,119,62,.36) !important;
+  font: 23px/1 Georgia,serif !important;
+  pointer-events: none !important;
+}
+#baric-notice .baric-notice__page[data-baric-page="9"] .baric-notice__live-meta {
+  margin-bottom: 7px !important;
+  color: #936a39 !important;
+  font: 850 9px/1.45 Inter,system-ui,sans-serif !important;
+  letter-spacing: .1em !important;
+}
+#baric-notice .baric-notice__page[data-baric-page="9"] .baric-notice__live-item h3 {
+  max-width: calc(100% - 24px) !important;
+  margin: 0 0 8px !important;
+  color: #1d3d52 !important;
+  font: 800 clamp(18px,2.3vw,21px)/1.2 Sora,Inter,system-ui,sans-serif !important;
+  letter-spacing: -.025em !important;
+}
+#baric-notice .baric-notice__page[data-baric-page="9"] .baric-notice__live-item p {
+  color: #5c4d3a !important;
+  font: 13px/1.65 Inter,system-ui,sans-serif !important;
+  overflow-wrap: anywhere !important;
+}
+#baric-notice .baric-notice__page[data-baric-page="9"] .baric-notice__live-item[data-notice-type="urgent"] {
+  border-left-color: #a83d37 !important;
+  background: linear-gradient(135deg,#fff9f3,#f8e8df) !important;
+}
+#baric-notice .baric-notice__page[data-baric-page="9"] .baric-notice__live-item[data-notice-type="warning"] {
+  border-left-color: #c18a32 !important;
+}
+#baric-notice .baric-notice__page[data-baric-page="9"] .baric-notice__live-item[data-notice-type="success"] {
+  border-left-color: #64886a !important;
+}
+@media (max-width: 600px) {
+  #baric-notice .baric-notice__page[data-baric-page="9"] {
+    padding: 15px 12px !important;
+    border-radius: 14px !important;
+  }
+  #baric-notice .baric-notice__page[data-baric-page="9"] .baric-notice__live-tools {
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 7px !important;
+    margin: 13px 0 11px !important;
+    padding: 11px !important;
+  }
+  #baric-notice .baric-notice__page[data-baric-page="9"] .baric-notice__live-tools label {
+    margin-top: 3px !important;
+  }
+  #baric-notice .baric-notice__page[data-baric-page="9"] .baric-notice__live-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+  }
+  #baric-notice .baric-notice__page[data-baric-page="9"] .baric-notice__live-actions span {
+    grid-column: 1 / -1 !important;
+  }
+  #baric-notice .baric-notice__page[data-baric-page="9"] .baric-notice__live-actions button {
+    min-height: 41px !important;
+    padding-inline: 7px !important;
+  }
+  #baric-notice .baric-notice__page[data-baric-page="9"] .baric-notice__live-item {
+    padding: 14px 13px 14px 15px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #baric-notice .baric-notice__page[data-baric-page="9"] .baric-notice__live-item,
+  #baric-notice .baric-notice__page[data-baric-page="9"] .baric-notice__live-actions button {
+    transition: none !important;
+  }
+}
