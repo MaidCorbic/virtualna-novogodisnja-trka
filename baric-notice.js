@@ -36,6 +36,7 @@
   const quickDots = quickNav ? [...quickNav.querySelectorAll("[data-notice-jump]")] : [];
   const topline = panel.querySelector(".baric-notice__topline > span");
   const pages = [...panel.querySelectorAll("[data-baric-page]")];
+  const liveNoticeList = document.getElementById("baric-notice-live-list");
   const pageViewport = panel.querySelector(".baric-notice__pages");
   const dismissedKey = "vnt27-organizer-notice-dismissed-session-v1";
   let current = 0;
@@ -332,6 +333,51 @@
       touchStartY = null;
     }, { passive: true });
   }
+  // Fetch only active, currently valid organizer announcements from the existing public table.
+  const loadLiveNotices = async () => {
+    if (!liveNoticeList) return;
+    try {
+      const { raceSupabase } = await import("./supabase-client.js");
+      const now = new Date().toISOString();
+      const { data, error } = await raceSupabase.from("event_public_notices")
+        .select("title,message,notice_type,starts_at,ends_at,created_at")
+        .eq("is_active", true).lte("starts_at", now)
+        .or("ends_at.is.null,ends_at.gt." + now)
+        .order("created_at", { ascending: false }).limit(20);
+      if (error) throw error;
+      liveNoticeList.replaceChildren();
+      if (!data || data.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "baric-notice__note";
+        empty.textContent = "Trenutno nema novih aktivnih obavijesti. Sve važne novosti bit će objavljene na ovom mjestu.";
+        liveNoticeList.appendChild(empty);
+        return;
+      }
+      const labels = { info: "OBAVIJEST", success: "DOBRA VIJEST", warning: "VAŽNO", urgent: "HITNO" };
+      data.forEach((notice) => {
+        const article = document.createElement("article");
+        article.className = "baric-notice__live-item";
+        const meta = document.createElement("span");
+        meta.className = "baric-notice__live-meta";
+        const date = notice.created_at
+          ? new Date(notice.created_at).toLocaleDateString("bs-BA", { day: "2-digit", month: "long", year: "numeric" })
+          : "";
+        meta.textContent = (labels[notice.notice_type] || labels.info) + (date ? " · " + date : "");
+        const heading = document.createElement("h3");
+        heading.textContent = notice.title || "Obavijest organizatora";
+        const message = document.createElement("p");
+        message.textContent = notice.message || "";
+        article.append(meta, heading, message);
+        liveNoticeList.appendChild(article);
+      });
+    } catch (error) {
+      console.warn("Aktuelne obavijesti organizatora nisu dostupne.", error);
+      liveNoticeList.textContent = "Obavijesti trenutno nije moguće učitati. Pokušajte ponovo kasnije.";
+    }
+  };
+  loadLiveNotices();
+  window.setInterval(loadLiveNotices, 300000);
+
   // Public organizer announcement: show to every visitor once per browser session.
   try {
     const savedPage = Number(localStorage.getItem(progressKey));
