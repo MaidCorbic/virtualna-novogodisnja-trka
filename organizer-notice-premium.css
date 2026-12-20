@@ -1922,3 +1922,227 @@
   #baric-notice .baric-notice__dialog { animation:none !important; }
   #baric-notice .baric-notice__navigation button { transition:none !important; }
 }
+
+
+/* ================================================================
+   ONE-PIECE HOLIDAY GREETING CARD
+   Remove the nested-window / paper-in-a-box look. The entire notice
+   becomes one open greeting card surface, with no inner panel.
+   ================================================================ */
+#baric-notice .baric-notice__dialog {
+  width: min(720px,100%) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid #c9a76b !important;
+  border-radius: 20px !important;
+  background:
+    radial-gradient(circle at 7% 18%,rgba(177,55,57,.055) 0 1px,transparent 2px),
+    radial-gradient(circle at 92% 26%,rgba(42,104,73,.06) 0 1.5px,transparent 2.5px),
+    radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.95),transparent 62%),
+    linear-gradient(145deg,#fffaf0 0%,#f7eedc 58%,#f1e4cc 100%) !important;
+  box-shadow: 0 28px 80px rgba(0,0,0,.48),inset 0 1px 0 #fff,inset 0 0 0 5px rgba(255,255,255,.28) !important;
+}
+#baric-notice .baric-notice__dialog:before {
+  content: "✦  ❄  ✦  ❄  ✦  ❄  ✦" !important;
+  position: absolute !important;
+  z-index: 8 !important;
+  top: 12px !important;
+  left: 50% !important;
+  right: auto !important;
+  width: max-content !important;
+  height: auto !important;
+  transform: translateX(-50%) !important;
+  padding: 0 12px !important;
+  background: none !important;
+  color: #f2d69b !important;
+  font: 12px/1.2 Georgia,serif !important;
+  letter-spacing: .42em !important;
+  pointer-events: none !important;
+}
+#baric-notice .baric-notice__dialog:after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  inset: 8px !important;
+  left: 8px !important;
+  top: 8px !important;
+  bottom: 8px !important;
+  width: auto !important;
+  border: 1px solid rgba(164,125,67,.25) !important;
+  border-radius: 14px !important;
+  background: none !important;
+  filter: none !important;
+  pointer-events: none !important;
+}
+#baric-notice .baric-notice__topline {
+  position: relative !important;
+  z-index: 3 !important;
+  min-height: 58px !important;
+  padding: 16px 22px 13px !important;
+  border: 0 !important;
+  border-bottom: 3px solid #d7b875 !important;
+  background: linear-gradient(100deg,#123e32 0%,#1b5841 52%,#123e32 100%) !important;
+  color: #f9e7c1 !important;
+  box-shadow: 0 4px 13px rgba(30,52,37,.15) !important;
+}
+#baric-notice .baric-notice__topline > span:after {
+  content: "SRETNA NOVA GODINA  ·  VIRTUALNA NOVOGODIŠNJA TRKA" !important;
+  color: #f8e4bb !important;
+  font: 900 9px/1.4 Inter,system-ui,sans-serif !important;
+  letter-spacing: .16em !important;
+}
+#baric-notice .baric-notice__close {
+  position: relative !important;
+  z-index: 9 !important;
+  width: 36px !important;
+  height: 36px !important;
+  flex-basis: 36px !important;
+  border: 1px solid rgba(248,226,184,.65) !important;
+  background: linear-gradient(145deg,#b44849,#812d36) !important;
+  color: #fff6e5 !important;
+}
+#baric-notice .baric-notice__pages {
+  position: relative !important;
+  z-index: 1 !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: clamp(27px,5vw,48px) clamp(24px,6vw,58px) 25px !important;
+  overflow: auto !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background:
+    radial-gradient(circle at 12% 16%,rgba(179,58,59,.08) 0 1px,transparent 2px),
+    radial-gradient(circle at 88% 20%,rgba(39,105,71,.075) 0 1.5px,transparent 2.5px),
+    linear-gradient(90deg,transparent 0 97%,rgba(187,150,91,.12) 97% 97.2%,transparent 97.2%),
+    transparent !important;
+  box-shadow: none !important;
+}
+#baric-notice .baric-notice__pages:before {
+  content: " " !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  top: 0 !important;
+  left: 24px !important;
+  right: 24px !important;
+  width: auto !important;
+  height: 1px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: linear-gradient(90deg,transparent,#c8a66a 18%,#c8a66a 82%,transparent) !important;
+  opacity: .6 !important;
+  pointer-events: none !important;
+}
+#baric-notice .baric-notice__book-left { display: none !important; }
+#baric-notice .baric-notice__page,
+#baric-notice .baric-notice__page[data-baric-page="9"] {
+  position: relative !important;
+  z-index: 1 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #514535 !important;
+  box-shadow: none !important;
+}
+#baric-notice .baric-notice__page:before,
+#baric-notice .baric-notice__page[data-baric-page="9"]:before {
+  content: "✧" !important;
+  position: absolute !important;
+  top: -12px !important;
+  right: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  border: 0 !important;
+  background: none !important;
+  color: rgba(176,132,62,.45) !important;
+  font: 26px/1 Georgia,serif !important;
+  pointer-events: none !important;
+}
+#baric-notice .baric-notice__eyebrow {
+  margin-bottom: 15px !important;
+  border-color: rgba(164,122,61,.28) !important;
+  background: rgba(255,255,255,.58) !important;
+  color: #966d35 !important;
+}
+#baric-notice .baric-notice__page h2 {
+  color: #174c3a !important;
+  font-size: clamp(32px,5.3vw,47px) !important;
+  line-height: 1.04 !important;
+  margin: 7px 0 20px !important;
+}
+#baric-notice .baric-notice__page h2:after {
+  width: 90px !important;
+  height: 3px !important;
+  margin-top: 15px !important;
+  background: linear-gradient(90deg,#b64045,#d9b875,#477c59) !important;
+}
+#baric-notice .baric-notice__page > p {
+  color: #574b3b !important;
+  font-size: 16px !important;
+  line-height: 1.7 !important;
+}
+#baric-notice .baric-notice__page > p strong { color: #22523d !important; }
+#baric-notice .baric-notice__navigation {
+  position: relative !important;
+  z-index: 3 !important;
+  margin: 0 !important;
+  padding: 14px 22px 20px !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(167,127,66,.3) !important;
+  background: rgba(255,255,255,.18) !important;
+}
+#baric-notice .baric-notice__navigation span,
+#baric-notice .baric-notice__quick-label {
+  color: #6d5838 !important;
+}
+#baric-notice .baric-notice__navigation button {
+  border: 1px solid #b99a61 !important;
+  border-radius: 999px !important;
+  background: linear-gradient(145deg,#1d6047,#124333) !important;
+  color: #fff1d4 !important;
+  box-shadow: 0 4px 10px rgba(35,71,49,.16),inset 0 1px 0 rgba(255,255,255,.15) !important;
+}
+#baric-notice .baric-notice__navigation button:not(:disabled):hover {
+  background: linear-gradient(145deg,#267653,#174e3a) !important;
+  transform: translateY(-1px) !important;
+}
+#baric-notice .baric-notice__quick-dots button[aria-current="page"] {
+  background: #b84649 !important;
+  box-shadow: 0 0 0 3px rgba(184,70,73,.15) !important;
+}
+@media (max-width:700px) {
+  #baric-notice .baric-notice__dialog {
+    width: min(100%,620px) !important;
+    padding: 0 !important;
+    border-radius: 16px !important;
+  }
+  #baric-notice .baric-notice__topline {
+    min-height: 52px !important;
+    padding: 13px 15px 11px !important;
+  }
+  #baric-notice .baric-notice__topline > span:after {
+    max-width: 205px !important;
+    font-size: 8px !important;
+    letter-spacing: .1em !important;
+  }
+  #baric-notice .baric-notice__pages {
+    margin: 0 !important;
+    padding: 27px 20px 22px !important;
+  }
+  #baric-notice .baric-notice__page h2 {
+    font-size: clamp(29px,8vw,38px) !important;
+    margin-bottom: 14px !important;
+  }
+  #baric-notice .baric-notice__page > p {
+    font-size: 15px !important;
+    line-height: 1.58 !important;
+  }
+  #baric-notice .baric-notice__navigation {
+    padding: 12px 14px 15px !important;
+  }
+  #baric-notice .baric-notice__navigation button {
+    min-height: 43px !important;
+    padding: 8px 12px !important;
+    font-size: 10px !important;
+  }
+}
