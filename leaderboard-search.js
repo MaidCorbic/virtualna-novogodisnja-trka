@@ -134,29 +134,42 @@ import { raceSupabase } from "./supabase-client.js";
 
   const activityLabels = { running:"Trčanje", walking:"Hodanje", hiking:"Planinarenje", cycling:"Biciklizam", swimming:"Plivanje", other:"Ostalo" };
 
-  function renderParticipantCard(record) {
+  function renderParticipantCard(record, rankingEntry) {
     detail.replaceChildren();
+    detail.classList.add("public-participant-card--race-profile");
     const header = document.createElement("div");
-    header.className = "public-participant-card__header";
+    header.className = "public-participant-card__header public-participant-card__profile-header";
+    const identity = document.createElement("div");
+    identity.className = "public-participant-card__identity";
+    const avatar = document.createElement("span");
+    avatar.className = "public-participant-card__avatar";
+    const initials = String(record.display_name || "U").trim().split(/\\s+/).slice(0, 2).map(part => part.charAt(0)).join("").toLocaleUpperCase("bs-BA");
+    avatar.textContent = initials || "U";
+    avatar.setAttribute("aria-hidden", "true");
     const titleWrap = document.createElement("div");
+    titleWrap.className = "public-participant-card__identity-copy";
+    const eyebrow = document.createElement("span");
+    eyebrow.className = "public-participant-card__eyebrow";
+    eyebrow.textContent = "VNT27 · TAKMIČARSKI PROFIL";
     const title = document.createElement("h4");
     title.textContent = String(record.display_name || "Učesnik");
     const bib = document.createElement("p");
     bib.className = "public-participant-card__bib";
-    bib.textContent = "BIB " + String(record.bib_number);
-    titleWrap.append(title, bib);
+    bib.textContent = "STARTNI BROJ " + String(record.bib_number || rankingEntry?.bib_number || "—");
+    titleWrap.append(eyebrow, title, bib);
+    identity.append(avatar, titleWrap);
     const close = document.createElement("button");
     close.type = "button";
     close.className = "public-participant-card__close";
     close.textContent = "Zatvori";
     close.addEventListener("click", () => { detail.hidden = true; detail.replaceChildren(); });
-    header.append(titleWrap, close);
+    header.append(identity, close);
 
     const stats = document.createElement("div");
     stats.className = "public-participant-card__stats";
-    const addStat = (label, value) => {
+    const addStat = (label, value, modifier = "") => {
       const item = document.createElement("div");
-      item.className = "public-participant-card__stat";
+      item.className = "public-participant-card__stat" + (modifier ? " " + modifier : "");
       const small = document.createElement("span");
       small.textContent = label;
       const strong = document.createElement("strong");
@@ -164,16 +177,23 @@ import { raceSupabase } from "./supabase-client.js";
       item.append(small, strong);
       stats.append(item);
     };
+    const sortLabel = getSort() === "activities" ? "PREMA AKTIVNOSTIMA" : "PREMA KILOMETRIMA";
+    addStat("TRENUTNI PLASMAN · " + sortLabel, rankingEntry?.rank_no ? "#" + rankingEntry.rank_no : "—", "is-rank");
     addStat("ODOBRENI KILOMETRI", formatNumber(record.total_km) + " km");
     addStat("ODOBRENE AKTIVNOSTI", String(Number(record.activity_count) || 0));
     if (record.club_name) addStat("KLUB", String(record.club_name));
 
-    const history = document.createElement("div");
+    const history = document.createElement("section");
     history.className = "public-participant-card__history";
+    const historyHeading = document.createElement("div");
+    historyHeading.className = "public-participant-card__history-heading";
     const historyTitle = document.createElement("h5");
-    historyTitle.textContent = "Evidencija odobrenih aktivnosti";
-    history.append(historyTitle);
+    historyTitle.textContent = "Istorija odobrenih rezultata";
+    const historyCount = document.createElement("span");
     const items = Array.isArray(record.activities) ? record.activities : [];
+    historyCount.textContent = items.length + (items.length === 1 ? " evidentirana aktivnost" : " evidentiranih aktivnosti");
+    historyHeading.append(historyTitle, historyCount);
+    history.append(historyHeading);
     if (!items.length) {
       const empty = document.createElement("p");
       empty.className = "public-participant-card__empty";
@@ -182,7 +202,13 @@ import { raceSupabase } from "./supabase-client.js";
     } else {
       const list = document.createElement("div");
       list.className = "public-participant-card__list";
-      items.forEach((activity) => {
+      const chronological = [...items].sort((a, b) => String(a.activity_date || "").localeCompare(String(b.activity_date || "")));
+      let cumulative = 0;
+      const milestones = chronological.map(activity => {
+        cumulative += Math.max(0, Number(activity.distance_km) || 0);
+        return { activity, cumulative };
+      }).reverse();
+      milestones.forEach(({ activity, cumulative: totalAtDate }) => {
         const row = document.createElement("article");
         row.className = "public-participant-card__activity";
         const main = document.createElement("div");
@@ -193,7 +219,10 @@ import { raceSupabase } from "./supabase-client.js";
         date.textContent = activity.activity_date
           ? new Intl.DateTimeFormat("bs-BA", { dateStyle:"medium", timeZone:"UTC" }).format(new Date(String(activity.activity_date) + "T12:00:00Z"))
           : "Datum nije naveden";
-        main.append(type, date);
+        const cumulativeLabel = document.createElement("small");
+        cumulativeLabel.className = "public-participant-card__cumulative";
+        cumulativeLabel.textContent = "Ukupno do tada: " + formatNumber(totalAtDate) + " km";
+        main.append(type, date, cumulativeLabel);
         const distance = document.createElement("strong");
         distance.className = "public-participant-card__distance";
         distance.textContent = formatNumber(activity.distance_km) + " km";
@@ -202,10 +231,23 @@ import { raceSupabase } from "./supabase-client.js";
       });
       history.append(list);
     }
+
+    const placement = document.createElement("section");
+    placement.className = "public-participant-card__placement-history";
+    const placementTitle = document.createElement("h5");
+    placementTitle.textContent = "Istorija plasmana";
+    const placementText = document.createElement("p");
+    placementText.textContent = rankingEntry?.rank_no
+      ? "Trenutna pozicija: #" + rankingEntry.rank_no + " (" + (getSort() === "activities" ? "prema broju odobrenih aktivnosti" : "prema odobrenim kilometrima") + ")."
+      : "Trenutni plasman nije dostupan.";
+    const placementNote = document.createElement("small");
+    placementNote.textContent = "Arhiva dnevnih plasmana još nije dostupna; ovdje se prikazuje potvrđena trenutna pozicija, bez izmišljanja ranijih mjesta.";
+    placement.append(placementTitle, placementText, placementNote);
+
     const note = document.createElement("p");
     note.className = "public-participant-card__privacy";
     note.textContent = "Prikazane su samo aktivnosti koje je organizator odobrio. Privatni podaci i aktivnosti na čekanju nisu javno dostupni.";
-    detail.append(header, stats, history, note);
+    detail.append(header, stats, history, placement, note);
     detail.hidden = false;
   }
 
@@ -236,7 +278,7 @@ import { raceSupabase } from "./supabase-client.js";
       if (error) throw error;
       if (id !== detailRequestId) return;
       if (!data || !data.display_name) throw new Error("Public participant card not found");
-      renderParticipantCard(data);
+      renderParticipantCard(data, entry);
       detail.scrollIntoView({ behavior:"smooth", block:"nearest" });
     } catch (error) {
       if (id !== detailRequestId) return;
