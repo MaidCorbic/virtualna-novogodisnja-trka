@@ -238,3 +238,92 @@ html[data-theme="dark"] #dostava-aktivnosti .activity-unified-intro,html[data-pa
  #dostava-aktivnosti .activity-submit-form .activity-submit-fields{gap:14px!important}
 }
 @media(prefers-reduced-motion:reduce){#dostava-aktivnosti .activity-submit-form input,#dostava-aktivnosti .activity-submit-form select,#dostava-aktivnosti .activity-submit-form textarea{transition:none!important}}
+
+
+/* Modern participant-style heading for the activity submission card. */
+#dostava-aktivnosti.activity-submit-card{
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(94,155,146,.13),transparent 38%),
+    radial-gradient(ellipse at 100% 100%,rgba(194,166,112,.12),transparent 40%),
+    linear-gradient(145deg,#f5faf8 0%,#eef6f3 54%,#fbf7ee 100%)!important;
+  border-color:rgba(102,151,143,.3)!important;
+}
+#dostava-aktivnosti .registration-card-heading{
+  display:grid!important;
+  justify-items:start!important;
+  gap:11px!important;
+  margin:0 0 22px!important;
+  padding:clamp(17px,2.5vw,24px)!important;
+  border:1px solid rgba(120,162,153,.27)!important;
+  border-radius:18px!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(232,244,239,.92))!important;
+  box-shadow:0 10px 26px rgba(37,83,77,.07),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  text-align:left!important;
+}
+#dostava-aktivnosti .registration-card-heading .section-kicker{
+  display:inline-flex!important;
+  align-items:center!important;
+  width:max-content!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:7px 11px!important;
+  border:1px solid rgba(104,157,145,.25)!important;
+  border-radius:999px!important;
+  background:#e5f2ed!important;
+  color:#34766a!important;
+  font-size:9px!important;
+  font-weight:900!important;
+  letter-spacing:.12em!important;
+}
+#dostava-aktivnosti .registration-card-heading h2{
+  margin:0!important;
+  color:#19485a!important;
+  font-size:clamp(25px,3.2vw,34px)!important;
+  font-weight:850!important;
+  letter-spacing:-.045em!important;
+  line-height:1.12!important;
+  text-align:left!important;
+}
+#dostava-aktivnosti .activity-submit-intro-line{
+  max-width:720px!important;
+  margin:0!important;
+  color:#56717a!important;
+  font-size:14px!important;
+  line-height:1.65!important;
+  text-align:left!important;
+}
+#dostava-aktivnosti .activity-scroll-progress{display:none!important}
+html[data-theme="dark"] #dostava-aktivnosti.activity-submit-card,
+html[data-palette="dark"] #dostava-aktivnosti.activity-submit-card{
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(94,155,146,.12),transparent 38%),
+    radial-gradient(ellipse at 100% 100%,rgba(194,166,112,.08),transparent 40%),
+    linear-gradient(145deg,#172f35 0%,#1c373b 58%,#302f29 100%)!important;
+  border-color:rgba(134,175,164,.25)!important;
+}
+html[data-theme="dark"] #dostava-aktivnosti .registration-card-heading,
+html[data-palette="dark"] #dostava-aktivnosti .registration-card-heading{
+  border-color:rgba(134,175,164,.2)!important;
+  background:linear-gradient(135deg,rgba(34,62,64,.96),rgba(37,57,55,.94))!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+html[data-theme="dark"] #dostava-aktivnosti .registration-card-heading .section-kicker,
+html[data-palette="dark"] #dostava-aktivnosti .registration-card-heading .section-kicker{
+  border-color:rgba(134,175,164,.22)!important;
+  background:#294a43!important;
+  color:#a9d4c4!important;
+}
+html[data-theme="dark"] #dostava-aktivnosti .registration-card-heading h2,
+html[data-palette="dark"] #dostava-aktivnosti .registration-card-heading h2{color:#e5f2ed!important}
+html[data-theme="dark"] #dostava-aktivnosti .activity-submit-intro-line,
+html[data-palette="dark"] #dostava-aktivnosti .activity-submit-intro-line{color:#bed1cb!important}
+@media(max-width:760px){
+  #dostava-aktivnosti .registration-card-heading{
+    gap:9px!important;
+    margin-bottom:16px!important;
+    padding:15px 13px!important;
+    border-radius:15px!important;
+  }
+  #dostava-aktivnosti .registration-card-heading h2{font-size:26px!important}
+  #dostava-aktivnosti .activity-submit-intro-line{font-size:13px!important;line-height:1.58!important}
+}
