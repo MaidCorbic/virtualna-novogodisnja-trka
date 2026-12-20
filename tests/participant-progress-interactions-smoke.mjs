@@ -101,14 +101,13 @@ try {
     await page.locator("#pingu-mascot").evaluate(el => {
       if (el) el.remove();
     });
-    // Dismiss the public organizer notice through its explicit close control
-    // before testing the participant dashboard underneath it.
+    // Wait for lazy-loaded site notices, then close both independent notices
+    // before testing the participant dashboard underneath them.
+    await page.waitForTimeout(1800);
     const publicNoticeClose = page.locator("#public-notice-close");
     if (await publicNoticeClose.isVisible()) await publicNoticeClose.click();
-    // The separate memorial notice is still rendered independently.
-    await page.locator("#baric-notice").evaluate(el => {
-      if (el) el.remove();
-    });
+    const memorialNoticeClose = page.locator("#baric-notice-close");
+    if (await memorialNoticeClose.isVisible()) await memorialNoticeClose.click();
     const panel = page.locator("#provjera-statusa");
     await panel.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
     const search = page.locator('#participant-email-login-form input[name="participant_search"]');
