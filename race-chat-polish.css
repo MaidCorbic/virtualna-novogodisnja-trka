@@ -1701,3 +1701,10 @@ html[data-theme="dark"] :is(.participant-profile-card__stat strong,.leaderboard-
   max-width:min(100%,190px)!important;
   max-height:150px!important;
 }
+
+
+/* User-controlled compact media sizing for existing and new chat attachments. */
+#race-chat-messenger.is-compact-media .race-messenger-attachment-preview{width:auto!important;max-width:min(100%,150px)!important;max-height:116px!important;object-fit:cover!important}
+#race-chat-messenger.is-compact-media .race-messenger-video-preview{width:min(100%,170px)!important;max-width:170px!important;max-height:116px!important;object-fit:cover!important}
+#race-chat-messenger .race-messenger-save-frame{grid-column:1/-1!important;width:100%!important;min-height:42px!important;padding:9px 12px!important;border:1px solid #bcded6!important;border-radius:11px!important;background:#eaf7f2!important;color:#176d61!important;font-size:11px!important;font-weight:850!important}
+#race-chat-messenger .race-messenger-saved-frames-label{grid-column:1/-1!important;color:#6b828d!important;font-size:10px!important;line-height:1.5!important;overflow-wrap:anywhere!important}
