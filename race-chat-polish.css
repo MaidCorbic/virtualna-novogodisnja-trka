@@ -1204,3 +1204,24 @@ html[data-theme="dark"] :is(.participant-profile-card__stat strong,.leaderboard-
  #race-chat-messenger .race-messenger-message-avatar[data-frame],
  #race-chat-messenger .race-messenger-frame-sample[data-frame]{animation:none!important;transition:none!important}
 }
+
+
+/* Profile photo crop editor */
+#race-chat-messenger .race-messenger-photo-editor{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:18px;background:rgba(5,15,25,.76);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+#race-chat-messenger .race-messenger-photo-editor[hidden]{display:none!important}
+#race-chat-messenger .race-messenger-photo-editor-card{width:min(100%,440px);max-height:min(92dvh,760px);overflow:auto;box-sizing:border-box;padding:20px;border:1px solid rgba(214,235,244,.32);border-radius:22px;background:linear-gradient(155deg,#102d3b,#17212d 70%,#253d46);color:#f7fbff;box-shadow:0 24px 80px rgba(0,0,0,.42)}
+#race-chat-messenger .race-messenger-photo-editor-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+#race-chat-messenger .race-messenger-photo-editor-head h3{margin:0;color:#fff;font-size:18px;font-weight:800}
+#race-chat-messenger .race-messenger-photo-editor-close{width:36px;height:36px;border:1px solid #ffffff35;border-radius:50%;background:#ffffff12;color:#fff;font-size:25px;cursor:pointer}
+#race-chat-messenger .race-messenger-photo-canvas{display:block;width:min(100%,320px);height:auto;aspect-ratio:1;margin:0 auto 12px;border:3px solid #e2c47d;border-radius:18px;background:#111827;object-fit:contain;box-shadow:0 8px 26px #0006}
+#race-chat-messenger .race-messenger-photo-editor-hint{margin:0 0 14px;color:#d3e1e9;font-size:12px;line-height:1.5;text-align:center}
+#race-chat-messenger .race-messenger-photo-controls{display:grid;gap:13px}
+#race-chat-messenger .race-messenger-photo-slider{display:grid;gap:6px;color:#f5e5bd;font-size:12px;font-weight:700}
+#race-chat-messenger .race-messenger-photo-slider input{width:100%;accent-color:#e3c276;cursor:pointer}
+#race-chat-messenger .race-messenger-photo-editor-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+#race-chat-messenger .race-messenger-photo-editor-actions button{min-height:42px;padding:0 15px;border:1px solid #ffffff38;border-radius:12px;font-weight:800;cursor:pointer}
+#race-chat-messenger .race-messenger-photo-cancel{background:#ffffff12;color:#f5f8fb}
+#race-chat-messenger .race-messenger-photo-save{border-color:#f2d998!important;background:linear-gradient(135deg,#b58b3c,#f0d28b)!important;color:#17212d!important}
+#race-chat-messenger .race-messenger-photo-editor-actions button:disabled{opacity:.55;cursor:wait}
+@media(max-width:520px){#race-chat-messenger .race-messenger-photo-editor{padding:10px}#race-chat-messenger .race-messenger-photo-editor-card{padding:15px;border-radius:18px;max-height:94dvh}#race-chat-messenger .race-messenger-photo-canvas{width:min(78vw,300px)}#race-chat-messenger .race-messenger-photo-editor-actions{display:grid;grid-template-columns:1fr 1.35fr}#race-chat-messenger .race-messenger-photo-editor-actions button{padding:0 9px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){#race-chat-messenger .race-messenger-photo-editor-card{scroll-behavior:auto}}
