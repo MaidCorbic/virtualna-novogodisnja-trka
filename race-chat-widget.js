@@ -106,7 +106,7 @@ function mount() {
   const settingsPanel = make("section", "race-messenger-settings-panel"); settingsPanel.hidden = true; settingsPanel.id = "race-chat-settings-panel"; settingsPanel.setAttribute("aria-label", "Postavke chata");
   settingsButton.setAttribute("aria-controls", settingsPanel.id);
   const settingsIntro = make("div", "race-messenger-settings-intro");
-  settingsIntro.append(make("strong", "", "POSTAVKE CHATA"), make("small", "", "Prilagodi zvuk i izgled razgovora."));
+  settingsIntro.append(make("strong", "", "POSTAVKE CHATA"), make("small", "", "Uredi izgled, čitljivost i zvuk razgovora."));
   const settings = make("div", "race-messenger-settings");
   const clearButton = make("button", "race-messenger-setting race-messenger-clear", "Očisti chat");
   clearButton.type = "button"; clearButton.hidden = true;
@@ -119,14 +119,14 @@ function mount() {
   [activityToggle, soundToggle, muteToggle].forEach(button => { button.type = "button"; button.setAttribute("aria-live", "polite"); });
   settings.append(activityToggle, soundToggle, muteToggle, clearButton);
   const appearance = make("div", "race-messenger-appearance");
-  appearance.append(make("h3", "", "Izgled razgovora"));
+  appearance.append(make("h3", "", "Izgled i čitljivost"));
   const darkLabel = make("label", "race-messenger-option");
   const darkToggle = make("input"); darkToggle.type = "checkbox"; darkLabel.append(darkToggle, make("span", "", "Tamna tema"));
   const largeLabel = make("label", "race-messenger-option");
   const largeTextToggle = make("input"); largeTextToggle.type = "checkbox"; largeLabel.append(largeTextToggle, make("span", "", "Veći tekst"));
   const motionLabel = make("label", "race-messenger-option");
   const reduceMotionToggle = make("input"); reduceMotionToggle.type = "checkbox"; motionLabel.append(reduceMotionToggle, make("span", "", "Smanji animacije"));
-  const colorsTitle = make("p", "race-messenger-colors-title", "Gradijent razgovora · 3 povezane boje");
+  const colorsTitle = make("p", "race-messenger-colors-title", "Boje pozadine · automatski kontrast");
   const colorInputs = [];
   const colorsRow = make("div", "race-messenger-colors");
   for (let i = 0; i < 3; i++) {
@@ -406,7 +406,20 @@ function mount() {
     shell.style.setProperty("--race-chat-color-2", safeColors[1]);
     shell.style.setProperty("--race-chat-color-3", safeColors[2]);
     shell.style.setProperty("--race-chat-user-gradient", "linear-gradient(135deg," + safeColors.join(",") + ")");
+    const luminance = hex => {
+      const rgb = [1,3,5].map(offset => parseInt(hex.slice(offset, offset + 2), 16) / 255)
+        .map(value => value <= .04045 ? value / 12.92 : Math.pow((value + .055) / 1.055, 2));
+      return .2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2];
+    };
+    const averageLuminance = safeColors.reduce((sum,color) => sum + luminance(color), 0) / safeColors.length;
+    const autoDark = averageLuminance < .43;
+    shell.dataset.autoContrast = autoDark ? "dark" : "light";
+    shell.style.setProperty("--race-chat-auto-text", autoDark ? "#f1f7fa" : "#233f4e");
+    shell.style.setProperty("--race-chat-auto-muted", autoDark ? "#c0d2db" : "#607986");
+    shell.style.setProperty("--race-chat-auto-surface", autoDark ? "rgba(11,31,45,.78)" : "rgba(255,255,255,.82)");
+    shell.style.setProperty("--race-chat-auto-border", autoDark ? "rgba(211,235,245,.2)" : "rgba(42,83,101,.14)");
     colorsPreview.style.background = "linear-gradient(" + direction + "," + safeColors.join(",") + ")";
+    colorsPreview.dataset.contrast = autoDark ? "dark" : "light";
     paletteButtons.forEach(({button,palette}) => {
       const active = palette.colors.every((color,i) => color.toLowerCase() === safeColors[i].toLowerCase());
       button.classList.toggle("is-active",active); button.setAttribute("aria-pressed",String(active));
