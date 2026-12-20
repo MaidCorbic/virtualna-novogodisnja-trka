@@ -646,3 +646,22 @@
 @media (prefers-reduced-motion: reduce) {
   #baric-notice .baric-notice__book-left:after { scroll-behavior: auto; }
 }
+
+
+/* Stability guards for the organizer notice and its six content leaves. */
+#baric-notice[hidden],
+#baric-notice .baric-notice__page[hidden] {
+  display: none !important;
+}
+#baric-notice .baric-notice__page:not([hidden]) {
+  display: block !important;
+}
+#baric-notice .baric-notice__pages {
+  touch-action: pan-y pinch-zoom !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #baric-notice .baric-notice__page.is-active.is-turning-next,
+  #baric-notice .baric-notice__page.is-active.is-turning-prev {
+    animation: none !important;
+  }
+}
