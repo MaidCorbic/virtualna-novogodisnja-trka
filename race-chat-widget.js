@@ -385,7 +385,7 @@ function mount() {
     const direction = ["135deg","45deg","90deg"].includes(preferences.gradientDirection) ? preferences.gradientDirection : "135deg";
     const pattern = ["none","dots","grid","diagonal"].includes(preferences.chatPattern) ? preferences.chatPattern : "none";
     preferences.gradientDirection = direction; preferences.chatPattern = pattern;
-    shell.dataset.chatPattern = pattern;
+    feed.dataset.pattern = pattern;
     shell.style.setProperty("--race-chat-gradient-direction", direction);
     shell.style.setProperty("--race-chat-color-1", safeColors[0]);
     shell.style.setProperty("--race-chat-color-2", safeColors[1]);
