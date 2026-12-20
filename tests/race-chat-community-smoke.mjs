@@ -294,3 +294,7 @@ assert.ok(community.includes('dmStartForm.setAttribute("aria-busy", "true")') &&
 assert.ok(widget.includes('make("div", "race-messenger-message-content")'), "Message text and attachments must share one content wrapper inside the same bubble");
 assert.ok(widget.includes('messageContent.append(messageBody)') && widget.includes('messageContent.append(image)'), "Image messages must keep their text and image together in one bubble content group");
 assert.ok(messengerCss.includes(".race-messenger-message-content") && messengerCss.includes("align-self:flex-start!important"), "Message content and media must use consistent grouped, left-aligned layout");
+
+
+assert.ok(messengerCss.includes("width:fit-content!important") && messengerCss.includes("max-height:220px!important"), "Image-only message bubbles must fit their media and show a larger thumbnail");
+assert.ok(messengerCss.includes("object-fit:contain!important"), "Chat image thumbnails must preserve the full image without awkward cropping");
