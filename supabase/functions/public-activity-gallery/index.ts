@@ -49,7 +49,7 @@ Deno.serve(async (req: Request) => {
       const [{ data: signed, error: signError }, { data: thumbnail, error: thumbnailError }] = await Promise.all([
         storage.createSignedUrl(row.photo_object_path, 3600),
         storage.createSignedUrl(row.photo_object_path, 3600, {
-          transform: { width: 640, height: 720, resize: "cover", quality: 72, format: "webp" }
+          transform: { width: 640, height: 720, resize: "cover", quality: 72 }
         })
       ]);
       if (signError || !signed?.signedUrl) return null;
