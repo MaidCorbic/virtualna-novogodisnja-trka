@@ -485,3 +485,40 @@ html body #activity-gallery .activity-gallery-grid::-webkit-scrollbar{
     height:0!important;
   }
 }
+
+
+/* Final light-gallery typography: remove remaining white text for clear contrast. */
+html body #activity-gallery .activity-gallery-heading h2,
+html body #activity-gallery .activity-gallery-heading h2 em {
+  color: #17364d !important;
+  -webkit-text-fill-color: #17364d !important;
+  text-shadow: none !important;
+}
+html body #activity-gallery .activity-gallery-eyebrow {
+  color: #8a6a35 !important;
+  -webkit-text-fill-color: #8a6a35 !important;
+  border-color: transparent !important;
+  background: transparent !important;
+}
+html body #activity-gallery .activity-gallery-status,
+html body #activity-gallery .activity-gallery-foot {
+  color: #526b7c !important;
+  -webkit-text-fill-color: #526b7c !important;
+}
+html body #activity-gallery .activity-gallery-controls button,
+html body #activity-gallery .activity-gallery-controls span {
+  color: #24465b !important;
+  -webkit-text-fill-color: #24465b !important;
+  border-color: rgba(36, 70, 91, .28) !important;
+}
+html body #activity-gallery .activity-gallery-empty {
+  color: #526b7c !important;
+  -webkit-text-fill-color: #526b7c !important;
+  border-color: rgba(82, 107, 124, .35) !important;
+  background: rgba(255,255,255,.55) !important;
+}
+html body #activity-gallery .activity-gallery-caption,
+html body #activity-gallery .activity-gallery-caption strong {
+  color: #111 !important;
+  -webkit-text-fill-color: #111 !important;
+}
