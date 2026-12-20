@@ -105,6 +105,10 @@ try {
     // before testing the participant dashboard underneath it.
     const publicNoticeClose = page.locator("#public-notice-close");
     if (await publicNoticeClose.isVisible()) await publicNoticeClose.click();
+    // The separate memorial notice is still rendered independently.
+    await page.locator("#baric-notice").evaluate(el => {
+      if (el) el.remove();
+    });
     const panel = page.locator("#provjera-statusa");
     await panel.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
     const search = page.locator('#participant-email-login-form input[name="participant_search"]');
