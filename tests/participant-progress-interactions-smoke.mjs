@@ -101,11 +101,10 @@ try {
     await page.locator("#pingu-mascot").evaluate(el => {
       if (el) el.remove();
     });
-    // The website-wide organizer notice is independent of this section; dismiss it
-    // in the visual test so it cannot cover the dashboard being reviewed.
-    await page.locator("#baric-notice").evaluate(el => {
-      if (el) el.remove();
-    });
+    // Dismiss the public organizer notice through its explicit close control
+    // before testing the participant dashboard underneath it.
+    const publicNoticeClose = page.locator("#public-notice-close");
+    if (await publicNoticeClose.isVisible()) await publicNoticeClose.click();
     const panel = page.locator("#provjera-statusa");
     await panel.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
     const search = page.locator('#participant-email-login-form input[name="participant_search"]');
