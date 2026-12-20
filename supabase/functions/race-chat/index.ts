@@ -790,6 +790,74 @@ Deno.serve(async (req: Request) => {
       return json(200, { success: true, session_token: sessionToken, sender_label: result.senderLabel, avatar_url: result.participant.chat_avatar_url || null, can_clear: canClear, expires_in: result.sessionToken ? 2592000 : 14400 });
     }
 
+    if (action === "story_list") {
+      let ownerId = "";
+      const participant = await getParticipantSession(body?.session_token);
+      if (!participant.error) ownerId = participant.participant.id;
+      else {
+        const guest = await getGuestSession(body?.session_token);
+        if (guest.error) return guest.error;
+        ownerId = "guest:" + guest.id;
+      }
+      const now = new Date().toISOString();
+      const { data, error } = await db.from("race_chat_stories")
+        .select("id,owner_key,owner_label,body,created_at,expires_at")
+        .gt("expires_at", now).order("created_at", { ascending: false }).limit(80);
+      if (error) throw error;
+      return json(200, { success: true, stories: (data || []).map(row => ({
+        id: row.id, owner_key: row.owner_key, owner_label: row.owner_label,
+        body: row.body, created_at: row.created_at, expires_at: row.expires_at,
+        is_mine: row.owner_key === ownerId
+      })) });
+    }
+
+    if (action === "story_create") {
+      const storyText = cleanText(body?.message).replace(/\\s+/g, " ").trim();
+      if (storyText.length < 2 || storyText.length > 280) return json(400, { error: "Status mora imati od 2 do 280 znakova." });
+      let ownerKey = "";
+      let ownerLabel = "";
+      const participant = await getParticipantSession(body?.session_token);
+      if (!participant.error) {
+        ownerKey = participant.participant.id;
+        ownerLabel = participant.senderLabel;
+      } else {
+        const guest = await getGuestSession(body?.session_token);
+        if (guest.error) return guest.error;
+        ownerKey = "guest:" + guest.id;
+        ownerLabel = guest.nickname;
+      }
+      const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+      const { count, error: countError } = await db.from("race_chat_stories")
+        .select("id", { count: "exact", head: true }).eq("owner_key", ownerKey).gte("created_at", since);
+      if (countError) throw countError;
+      if ((count || 0) >= 3) return json(429, { error: "Možeš objaviti najviše 3 statusa u 24 sata." });
+      const createdAt = new Date();
+      const { data, error } = await db.from("race_chat_stories").insert({
+        owner_key: ownerKey, owner_label: ownerLabel, body: storyText,
+        expires_at: new Date(createdAt.getTime() + 24 * 60 * 60 * 1000).toISOString()
+      }).select("id,owner_key,owner_label,body,created_at,expires_at").single();
+      if (error) throw error;
+      return json(200, { success: true, story: { ...data, is_mine: true } });
+    }
+
+    if (action === "story_delete") {
+      let ownerKey = "";
+      const participant = await getParticipantSession(body?.session_token);
+      if (!participant.error) ownerKey = participant.participant.id;
+      else {
+        const guest = await getGuestSession(body?.session_token);
+        if (guest.error) return guest.error;
+        ownerKey = "guest:" + guest.id;
+      }
+      const storyId = String(body?.story_id || "");
+      if (!/^[0-9a-f-]{36}$/i.test(storyId)) return json(400, { error: "Status nije ispravan." });
+      const { data, error } = await db.from("race_chat_stories").delete()
+        .eq("id", storyId).eq("owner_key", ownerKey).select("id").maybeSingle();
+      if (error) throw error;
+      if (!data) return json(404, { error: "Status nije pronađen ili nije tvoj." });
+      return json(200, { success: true });
+    }
+
     if (action === "revoke") {
       const token = String(body?.session_token || "").trim();
       if (!/^[0-9a-f]{64}$/i.test(token)) return json(400, { error: "Chat sesija nije ispravna." });
