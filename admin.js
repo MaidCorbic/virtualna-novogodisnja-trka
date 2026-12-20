@@ -1222,23 +1222,43 @@ $("#activity-select-page")?.addEventListener("change",event=>{for(const activity
 $("#activity-bulk-approve")?.addEventListener("click",()=>runBulkActivityAction("approve"));$("#activity-bulk-reject")?.addEventListener("click",()=>runBulkActivityAction("reject"));$("#activity-bulk-assign")?.addEventListener("click",()=>runBulkActivityAction("assign"));$("#activity-bulk-clear")?.addEventListener("click",()=>{selectedActivityIds.clear();renderActivities();});
 
 let pilotFeedbackRows = [];
+let pilotFeedbackPage = 0;
+const PILOT_FEEDBACK_PAGE_SIZE = 50;
 async function loadPilotFeedback(){
  const summaryHost=$("#pilot-feedback-summary"),body=$("#pilot-feedback-body");
- if(!body||!adminCan("analytics.read"))return;
- body.replaceChildren();body.append(Object.assign(document.createElement("tr"),{innerHTML:'<td colspan="7" class="empty-cell">Učitavanje odgovora…</td>'}));
- const {data,error}=await raceSupabase.rpc("admin_pilot_feedback_report");
+ if(!body)return;
+ if(!adminCan("analytics.read")){
+  body.replaceChildren();
+  const tr=document.createElement("tr"),td=cell("Tvoj administratorski nalog nema dozvolu za pregled analitike.","empty-cell");td.colSpan=7;tr.append(td);body.append(tr);
+  $("#pilot-feedback-count").textContent="Pristup nije odobren";
+  return;
+ }
+ body.replaceChildren();
+ const loading=document.createElement("tr"),loadingCell=cell("Učitavanje odgovora…","empty-cell");loadingCell.colSpan=7;loading.append(loadingCell);body.append(loading);
+ const {data,error}=await raceSupabase.rpc("admin_pilot_feedback_report",{
+  p_limit:PILOT_FEEDBACK_PAGE_SIZE,
+  p_offset:pilotFeedbackPage*PILOT_FEEDBACK_PAGE_SIZE
+ });
  if(error)throw error;
- const report=data||{};pilotFeedbackRows=Array.isArray(report.submissions)?report.submissions:[];
+ const report=data||{};
+ pilotFeedbackRows=Array.isArray(report.submissions)?report.submissions:[];
+ const total=Number(report.total||0),pages=Math.max(1,Math.ceil(total/PILOT_FEEDBACK_PAGE_SIZE));
+ pilotFeedbackPage=Math.min(pilotFeedbackPage,pages-1);
  const averages=report.averages||{};
  const metrics=[
-  ["Zaprimljeno",String(report.total||0),"ukupno odgovora"],
+  ["Zaprimljeno",String(total),"ukupno odgovora"],
   ["Prijava",averages.registration_ease==null?"—":Number(averages.registration_ease).toFixed(2)+"/5","jednostavnost prijave"],
   ["Pravila",averages.instructions_clarity==null?"—":Number(averages.instructions_clarity).toFixed(2)+"/5","jasnoća uputstava"],
   ["Slanje aktivnosti",averages.activity_submission_ease==null?"—":Number(averages.activity_submission_ease).toFixed(2)+"/5","jednostavnost slanja"],
   ["Ukupno iskustvo",averages.overall_experience==null?"—":Number(averages.overall_experience).toFixed(2)+"/5","opća ocjena"]
  ];
  if(summaryHost){summaryHost.replaceChildren();for(const [label,value,detail] of metrics){const card=element("div","pilot-feedback-admin-stat");card.append(element("span","",label),element("strong","",value),element("small","",detail));summaryHost.append(card);}}
- $("#pilot-feedback-count").textContent=pilotFeedbackRows.length+" odgovora";
+ const first=total?pilotFeedbackPage*PILOT_FEEDBACK_PAGE_SIZE+1:0;
+ const last=Math.min(total,(pilotFeedbackPage+1)*PILOT_FEEDBACK_PAGE_SIZE);
+ $("#pilot-feedback-count").textContent=total+" odgovora · "+first+"–"+last;
+ $("#pilot-feedback-page").textContent="Stranica "+(pilotFeedbackPage+1)+" od "+pages;
+ $("#pilot-feedback-prev").disabled=pilotFeedbackPage===0;
+ $("#pilot-feedback-next").disabled=pilotFeedbackPage>=pages-1;
  body.replaceChildren();
  if(!pilotFeedbackRows.length){const tr=document.createElement("tr"),td=cell("Još nema zaprimljenih ocjena.","empty-cell");td.colSpan=7;tr.append(td);body.append(tr);}
  else for(const item of pilotFeedbackRows){
@@ -1250,11 +1270,21 @@ async function loadPilotFeedback(){
   body.append(tr);
  }
 }
-$("#pilot-feedback-refresh")?.addEventListener("click",()=>loadPilotFeedback().catch(error=>setMessage(dashboardMessage,"Ocjene nisu učitane: "+error.message,"error")));
-$("#pilot-feedback-export")?.addEventListener("click",()=>{
- const rows=[["Zaprimljeno","Prijava","Jasnoća pravila","Slanje aktivnosti","Ukupno iskustvo","Jezik","Prijedlog"],
- ...pilotFeedbackRows.map(x=>[x.created_at,x.registration_ease,x.instructions_clarity,x.activity_submission_ease,x.overall_experience,x.language||"",x.improvement_note||""])];
- downloadCsv("ocjene-pilot-projekta-"+new Date().toISOString().slice(0,10)+".csv",rows);
+$("#pilot-feedback-prev")?.addEventListener("click",()=>{pilotFeedbackPage=Math.max(0,pilotFeedbackPage-1);loadPilotFeedback().catch(error=>setMessage(dashboardMessage,"Ocjene nisu učitane: "+error.message,"error"));});
+$("#pilot-feedback-next")?.addEventListener("click",()=>{pilotFeedbackPage++;loadPilotFeedback().catch(error=>setMessage(dashboardMessage,"Ocjene nisu učitane: "+error.message,"error"));});
+$("#pilot-feedback-refresh")?.addEventListener("click",()=>{pilotFeedbackPage=0;loadPilotFeedback().catch(error=>setMessage(dashboardMessage,"Ocjene nisu učitane: "+error.message,"error"));});
+$("#pilot-feedback-export")?.addEventListener("click",async()=>{
+ try{
+  if(!adminCan("analytics.read"))throw new Error("Nemaš dozvolu za izvoz.");
+  const rows=[["Zaprimljeno","Prijava","Jasnoća pravila","Slanje aktivnosti","Ukupno iskustvo","Jezik","Prijedlog"]];
+  const total=Number((await raceSupabase.rpc("admin_pilot_feedback_report",{p_limit:1,p_offset:0})).data?.total||0);
+  for(let offset=0;offset<total;offset+=100){
+   const {data,error}=await raceSupabase.rpc("admin_pilot_feedback_report",{p_limit:100,p_offset:offset});
+   if(error)throw error;
+   for(const item of data?.submissions||[])rows.push([item.created_at,item.registration_ease,item.instructions_clarity,item.activity_submission_ease,item.overall_experience,item.language||"",item.improvement_note||""]);
+  }
+  downloadCsv("ocjene-pilot-projekta-"+new Date().toISOString().slice(0,10)+".csv",rows);
+ }catch(error){setMessage(dashboardMessage,"Izvoz ocjena nije uspio: "+error.message,"error");}
 });
 
 async function loadDashboard(){
