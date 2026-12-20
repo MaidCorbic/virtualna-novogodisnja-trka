@@ -130,6 +130,9 @@ function mount() {
   const compactToggle = make("input"); compactToggle.type = "checkbox"; compactLabel.append(compactToggle, make("span", "", "Kompaktne poruke"));
   const avatarsLabel = make("label", "race-messenger-option");
   const avatarsToggle = make("input"); avatarsToggle.type = "checkbox"; avatarsLabel.append(avatarsToggle, make("span", "", "Prikaži avatare"));
+  const resetAppearanceButton = make("button", "race-messenger-reset-appearance", "Vrati preporučeni izgled");
+  resetAppearanceButton.type = "button";
+  resetAppearanceButton.title = "Vrati preporučene boje, pozadinu i prikaz poruka";
   const colorsTitle = make("p", "race-messenger-colors-title", "Boje pozadine · automatski kontrast");
   const colorInputs = [];
   const colorsRow = make("div", "race-messenger-colors");
@@ -183,7 +186,7 @@ function mount() {
   colorsPreview.setAttribute("aria-label", "Pregled gradijenta razgovora");
   appearance.append(darkLabel, largeLabel, motionLabel, compactLabel, avatarsLabel, paletteTitle, paletteGrid,
     patternTitle, patternGrid, directionTitle, directionSelect,
-    colorsTitle, colorsRow, colorsPreview);
+    colorsTitle, colorsRow, colorsPreview, resetAppearanceButton);
   settingsPanel.append(settingsIntro, settings, appearance);
   const savedSection = make("section", "race-messenger-saved-section");
   savedSection.append(make("strong", "", "Sačuvane poruke"), make("small", "", "Ostaju sačuvane na ovom uređaju."));
@@ -506,6 +509,18 @@ function mount() {
   compactToggle.addEventListener("change", () => { preferences.compactMessages = compactToggle.checked; savePreferences(); applyAppearance(); });
   avatarsToggle.addEventListener("change", () => { preferences.showAvatars = avatarsToggle.checked; savePreferences(); applyAppearance(); });
   colorInputs.forEach((picker, index) => picker.addEventListener("input", () => { const current = Array.isArray(preferences.bgColors) ? [...preferences.bgColors] : ["#f4f8fb","#eaf5f2","#ffffff"]; current[index] = picker.value; preferences.bgColors = current; savePreferences(); applyAppearance(); }));
+  resetAppearanceButton.addEventListener("click", () => {
+    preferences.bgColors = ["#dcecf6","#8dc7d5","#e5f0ff"];
+    preferences.chatPattern = "waves";
+    preferences.gradientDirection = "135deg";
+    preferences.darkMode = false;
+    preferences.largeText = false;
+    preferences.reduceMotion = false;
+    preferences.compactMessages = false;
+    preferences.showAvatars = true;
+    savePreferences();
+    applyAppearance();
+  });
   paletteButtons.forEach(({button,palette}) => button.addEventListener("click", () => { preferences.bgColors = [...palette.colors]; savePreferences(); applyAppearance(); }));
   patternButtons.forEach(({button,pattern}) => button.addEventListener("click", () => { preferences.chatPattern = pattern.id; savePreferences(); applyAppearance(); }));
   directionButtons.forEach(({button,direction}) => button.addEventListener("click", () => { preferences.gradientDirection = direction.id; savePreferences(); applyAppearance(); }));
