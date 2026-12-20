@@ -234,6 +234,24 @@ function mount({ invoke, sessionToken }) {
   });
   groupToolbar.append(online, galleryButton, searchForm);
 
+  const storiesSection = el("section", "race-chat-stories");
+  storiesSection.setAttribute("aria-label", "Status objave učesnika");
+  const storiesHeading = el("div", "race-chat-stories-heading");
+  storiesHeading.append(el("strong", "", "Statusi zajednice"), el("small", "", "Objave nestaju nakon 24 sata"));
+  const storyForm = el("form", "race-chat-story-form");
+  const storyInput = el("textarea", "race-chat-story-input");
+  storyInput.rows = 2; storyInput.maxLength = 280;
+  storyInput.placeholder = "Podijeli kratku novost ili motivaciju…";
+  storyInput.setAttribute("aria-label", "Napiši status do 280 znakova");
+  const storySubmit = el("button", "race-chat-story-submit", "Objavi status");
+  storySubmit.type = "submit";
+  const storyCount = el("small", "race-chat-story-count", "0/280");
+  storyForm.append(storyInput, storySubmit, storyCount);
+  const storyList = el("div", "race-chat-story-list");
+  storyList.setAttribute("aria-live", "polite");
+  storyList.append(el("p", "race-chat-story-empty", "Učitavamo statuse…"));
+  storiesSection.append(storiesHeading, storyForm, storyList);
+
   const dmPanel = el("section", "race-chat-dm-panel");
   dmPanel.hidden = true;
   dmPanel.id = "race-chat-dm-panel";
@@ -349,7 +367,7 @@ function mount({ invoke, sessionToken }) {
 
   const pinned = originalPinnedNode;
   const groupNodes = [feed, document.querySelector(".race-messenger-new-messages"), mainStatus, document.querySelector(".race-messenger-status-retry"), typing, profileBar, announceLabel, replyBar, groupCompose, groupFooter].filter(Boolean);
-  groupView.append(groupToolbar, searchResults, gallery);
+  groupView.append(groupToolbar, storiesSection, searchResults, gallery);
   if (pinned) groupView.append(pinned);
   groupNodes.forEach(node => groupView.append(node));
   chat.replaceChildren(nav, groupView, dmPanel);
@@ -385,6 +403,7 @@ function mount({ invoke, sessionToken }) {
   let dmMessageSignature = "";
   let dmFirstRender = true;
   let heartbeatTimer = null;
+  let storiesPoller = null;
   let privatePoller = null;
   let privateBusy = false;
   let mediaRecorder = null;
@@ -399,6 +418,67 @@ function mount({ invoke, sessionToken }) {
     dmStatus.textContent = message;
     dmStatus.dataset.error = String(error);
   };
+
+  let stories = [];
+  function renderStories() {
+    storyList.replaceChildren();
+    if (!stories.length) {
+      storyList.append(el("p", "race-chat-story-empty", "Još nema statusa. Podijeli prvi kratki trenutak s učesnicima."));
+      return;
+    }
+    for (const story of stories) {
+      const card = el("article", "race-chat-story-card");
+      const top = el("div", "race-chat-story-card-top");
+      top.append(el("strong", "", story.owner_label || "Učesnik"), el("time", "", formatTime(story.created_at)));
+      const body = el("p", "", story.body || "");
+      card.append(top, body);
+      if (story.is_mine) {
+        const remove = el("button", "race-chat-story-delete", "Obriši");
+        remove.type = "button";
+        remove.addEventListener("click", async () => {
+          remove.disabled = true;
+          try {
+            await invoke({ action: "story_delete", session_token: sessionToken, story_id: story.id });
+            stories = stories.filter(item => item.id !== story.id);
+            renderStories();
+            setStatus("Status je obrisan.");
+          } catch (error) { setStatus(error.message || "Status nije moguće obrisati.", true); remove.disabled = false; }
+        });
+        card.append(remove);
+      }
+      storyList.append(card);
+    }
+  }
+  async function loadStories() {
+    if (isAborted()) return;
+    try {
+      const result = await invoke({ action: "story_list", session_token: sessionToken });
+      if (isAborted()) return;
+      stories = Array.isArray(result.stories) ? result.stories : [];
+      renderStories();
+    } catch (error) {
+      if (!isAborted()) storyList.replaceChildren(el("p", "race-chat-story-empty", error.message || "Statusi trenutno nisu dostupni."));
+    }
+  }
+  storyInput.addEventListener("input", () => { storyCount.textContent = storyInput.value.length + "/280"; });
+  storyForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const message = storyInput.value.trim();
+    if (message.length < 2) { setStatus("Status mora imati najmanje 2 znaka.", true); return; }
+    storySubmit.disabled = true;
+    storyForm.setAttribute("aria-busy", "true");
+    try {
+      const result = await invoke({ action: "story_create", session_token: sessionToken, message });
+      if (isAborted()) return;
+      if (result.story) stories = [result.story, ...stories.filter(item => item.id !== result.story.id)];
+      storyInput.value = ""; storyCount.textContent = "0/280";
+      renderStories();
+      setStatus("Status je objavljen.");
+    } catch (error) { setStatus(error.message || "Status nije moguće objaviti.", true); }
+    finally { storySubmit.disabled = false; storyForm.setAttribute("aria-busy", "false"); }
+  });
+  void loadStories();
+  storiesPoller = setInterval(loadStories, 90 * 1000);
 
   const updateTabs = (tab, refreshCurrent = true) => {
     currentTab = tab;
@@ -1121,6 +1201,7 @@ function mount({ invoke, sessionToken }) {
     profileDialog.hidden = true;
     dmAttachmentCache.clear();
     if (heartbeatTimer) clearInterval(heartbeatTimer);
+    if (storiesPoller) clearInterval(storiesPoller);
     if (privatePoller) clearInterval(privatePoller);
     if (mediaRecorder?.state === "recording") mediaRecorder.stop();
     recordingStream?.getTracks().forEach(track => track.stop());
