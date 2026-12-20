@@ -24,6 +24,7 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
   const nextButton = document.getElementById("pilot-feedback-next");
   const submitButton = document.getElementById("pilot-feedback-submit");
   const successPanel = document.getElementById("pilot-feedback-success");
+  const previewHost = document.getElementById("pilot-feedback-preview");
   const contentPanel = document.getElementById("pilot-feedback-content");
   const intro = document.getElementById("pilot-feedback-intro");
   const title = document.getElementById("pilot-feedback-title");
@@ -35,6 +36,7 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
   const completedKey = "pilot-feedback-completed-v1";
   let completedInMemory = false;
   let ephemeralRespondentToken = "";
+  const languageKey = "pilot-feedback-language-v1";
 
   function createRespondentToken() {
     const bytes = new Uint8Array(32);
@@ -251,6 +253,7 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
     step = 0;
     sending = false;
     comment.value = "";
+    if (previewHost) { previewHost.replaceChildren(); previewHost.hidden = true; }
     status.textContent = "";
     contentPanel.hidden = false;
     successPanel.hidden = true;
@@ -260,7 +263,13 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
   trigger.addEventListener("click", (event) => {
     event.preventDefault();
     resetSurvey();
-    if (hasCompletedSurvey()) showAlreadySubmitted();
+    if (hasCompletedSurvey()) {
+      showAlreadySubmitted();
+      try {
+        const savedPreview = JSON.parse(localStorage.getItem("pilot-feedback-submitted-preview-v1") || "null");
+        if (savedPreview && previewHost) renderSubmittedPreview(savedPreview);
+      } catch {}
+    }
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
     if (!hasCompletedSurvey()) starsWrap.querySelector(".pilot-feedback-star")?.focus();
@@ -324,6 +333,33 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
     counter.textContent = Array.from(comment.value).length + "/200 " + currentCopy().counter;
   });
 
+  function renderSubmittedPreview(payload) {
+    if (!previewHost) return;
+    const t = currentCopy();
+    previewHost.replaceChildren();
+    const heading = document.createElement("h4");
+    heading.textContent = "Pregled poslane ocjene";
+    previewHost.append(heading);
+    const values = [payload.registration_ease,payload.instructions_clarity,payload.activity_submission_ease,payload.overall_experience];
+    t.questions.forEach((question,index) => {
+      const row = document.createElement("div");
+      row.className = "pilot-feedback-preview-row";
+      const label = document.createElement("span");
+      label.textContent = question;
+      const score = document.createElement("strong");
+      score.textContent = values[index] + "/5 · " + t.ratings[values[index]-1];
+      row.append(label,score);
+      previewHost.append(row);
+    });
+    const noteLabel = document.createElement("strong");
+    noteLabel.textContent = t.commentLabel;
+    const note = document.createElement("p");
+    note.className = "pilot-feedback-preview-note";
+    note.textContent = payload.improvement_note || "Nije ostavljen komentar.";
+    previewHost.append(noteLabel,note);
+    previewHost.hidden = false;
+  }
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (sending) return;
@@ -346,6 +382,7 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
         ...ratings,
         improvement_note: improvementNote,
         respondent_token: getRespondentToken(),
+        language: language(),
         website: form.querySelector('[name="website"]')?.value || ""
       };
       const response = await fetch(apiUrl, {
@@ -367,8 +404,10 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
         throw new Error(result.error || currentCopy().error);
       }
       markSurveyCompleted();
+      try { localStorage.setItem("pilot-feedback-submitted-preview-v1", JSON.stringify(payload)); } catch {}
       contentPanel.hidden = true;
       successPanel.hidden = false;
+      renderSubmittedPreview(payload);
       successPanel.querySelector("h3").textContent = currentCopy().successTitle;
       successPanel.querySelector("p").textContent = currentCopy().successText;
       successPanel.querySelector("button").textContent = currentCopy().close;
