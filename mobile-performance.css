@@ -1,0 +1,58 @@
+/* Mobile homepage performance and FAQ heading cleanup. */
+html body #glavni-sadrzaj #pitanja .faq-heading > p,
+html body #glavni-sadrzaj #pitanja .faq-heading::before,
+html body #glavni-sadrzaj #pitanja .faq-heading::after {
+  display: none !important;
+  content: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+@media (max-width: 760px) {
+  /* Avoid continuously repainting glowing and shimmering hero controls. */
+  html body #pocetak .hero-actions > .button:nth-child(-n+3),
+  html body #pocetak .hero-actions > .button:nth-child(-n+3)::after {
+    animation: none !important;
+  }
+
+  /* Large blur layers and animated glass effects are expensive on mid-range phones. */
+  html body .hero-timeline {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    animation: none !important;
+  }
+
+  html body a.extended-countdown-cta {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    animation: none !important;
+  }
+
+  /* Keep the leaderboard glow static and remove its blurred pseudo-element. */
+  html body #glavni-sadrzaj #rezultati #poredak::before {
+    display: none !important;
+    filter: none !important;
+  }
+
+  /* Simplify section entrance effects on phones; preserve content and layout. */
+  html body #glavni-sadrzaj.section-reveal-ready > section:not(.hero),
+  html body #glavni-sadrzaj.section-reveal-ready > section:not(.hero).is-section-visible {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  /* Prefer stable scrolling and avoid costly smooth-scroll interpolation on mobile. */
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 380px) {
+  html body #pocetak .hero-actions {
+    gap: 8px !important;
+  }
+  html body #pocetak .hero-actions > .button {
+    min-height: 44px !important;
+  }
+}
