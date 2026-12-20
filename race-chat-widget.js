@@ -1326,6 +1326,7 @@ function mount() {
     let bitmap = null;
     const previousAvatarUrl = currentAvatarUrl;
     const localPreviewUrl = URL.createObjectURL(file);
+    photoButton.disabled = true;
     try {
       // Show the selected photo immediately while the optimized upload runs.
       currentAvatarUrl = localPreviewUrl;
@@ -1369,6 +1370,7 @@ function mount() {
     } finally {
       bitmap?.close?.();
       URL.revokeObjectURL(localPreviewUrl);
+      photoButton.disabled = false;
     }
   });
   clearButton.addEventListener("click", async () => {
