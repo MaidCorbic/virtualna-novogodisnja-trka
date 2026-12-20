@@ -120,6 +120,19 @@ Deno.serve(async (request: Request) => {
       return json(503, { error: "Sigurnosna provjera trenutno nije dostupna. Pokušaj kasnije." });
     }
     const ipHash = await keyedHash(serviceKey, "pilot-feedback-ip:" + ip);
+    const { data: networkSubmission, error: networkError } = await admin
+      .from("pilot_feedback")
+      .select("id")
+      .eq("ip_hash", ipHash)
+      .maybeSingle();
+    if (networkError) {
+      console.error("Pilot feedback network duplicate check failed:", networkError.message);
+      return json(503, { error: "Provjera prethodne ocjene trenutno nije dostupna. Pokušaj kasnije." });
+    }
+    if (networkSubmission) {
+      return json(409, { error: "S ove mreže je već poslana ocjena pilot-projekta.", already_submitted: true });
+    }
+
     const { data: allowed, error: limitError } = await admin.rpc("consume_pilot_feedback_rate_limit", {
       p_ip_hash: ipHash
     });
@@ -137,7 +150,9 @@ Deno.serve(async (request: Request) => {
       activity_submission_ease: activitySubmissionEase,
       overall_experience: overallExperience,
       improvement_note: note || null,
-      respondent_hash: respondentHash
+      respondent_hash: respondentHash,
+      ip_hash: ipHash,
+      language: typeof body.language === "string" && ["bs","en","de"].includes(body.language) ? body.language : "bs"
     });
     if (insertError?.code === "23505") {
       return json(409, { error: "Već si ocijenio/la pilot-projekat.", already_submitted: true });
