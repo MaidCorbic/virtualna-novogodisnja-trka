@@ -125,20 +125,25 @@ if (root) {
       button.type = "button";
       button.setAttribute("aria-label", "Uvećaj fotografiju");
       const image = document.createElement("img");
-      image.src = item.signed_url;
+      const thumbnailUrl = item.thumbnail_url || item.signed_url;
+      image.src = thumbnailUrl;
       image.alt = "Fotografija učesnika " + displayName;
-      image.loading = "lazy";
+      image.loading = items.indexOf(item) < 2 ? "eager" : "lazy";
       image.decoding = "async";
-      image.fetchPriority = "low";
-      image.width = 800;
-      image.height = 900;
-      image.sizes = "(max-width: 760px) 86vw, (max-width: 900px) 46vw, 360px";
+      image.fetchPriority = items.indexOf(item) < 2 ? "high" : "low";
+      image.width = 640;
+      image.height = 720;
+      image.sizes = "(max-width: 760px) 68vw, (max-width: 900px) 30vw, 260px";
       image.addEventListener("error", () => {
+        if (image.src === thumbnailUrl && item.signed_url && thumbnailUrl !== item.signed_url) {
+          image.src = item.signed_url;
+          return;
+        }
         card.remove();
         items = items.filter(entry => entry.id !== item.id);
         activeIndex = Math.min(activeIndex, Math.max(0, items.length - 1));
         updateCounter();
-      }, { once: true });
+      });
       button.append(image);
       button.addEventListener("click", () => openLightbox(item.signed_url, image.alt));
       const caption = document.createElement("div");
@@ -160,7 +165,7 @@ if (root) {
       const response = await fetch(endpoint, {
         method: "GET",
         headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Accept: "application/json" },
-        cache: "no-store"
+        cache: "default"
       });
       if (!response.ok) throw new Error("Gallery request failed");
       const payload = await response.json();
