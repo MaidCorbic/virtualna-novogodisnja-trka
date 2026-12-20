@@ -7,6 +7,12 @@
   const next = document.getElementById("baric-notice-next");
   const count = document.getElementById("baric-notice-page-count");
   const quickNav = document.getElementById("baric-notice-quick-nav");
+  const contents = document.getElementById("baric-notice-contents");
+  const searchInput = document.getElementById("baric-notice-search");
+  const searchNext = document.getElementById("baric-notice-search-next");
+  const searchStatus = document.getElementById("baric-notice-search-status");
+  let searchMatches = [];
+  let searchCursor = -1;
   const restart = document.getElementById("baric-notice-restart");
   const progress = document.getElementById("baric-notice-progress");
   const progressLabel = document.getElementById("baric-notice-progress-label");
@@ -43,6 +49,7 @@
     if (progress) progress.value = current + 1;
     if (progressLabel) progressLabel.textContent = "Pročitali ste " + (current + 1) + " od " + pages.length + " stranica";
     try { localStorage.setItem(progressKey, String(current)); } catch {}
+    if (contents) contents.value = String(current);
     quickDots.forEach((dot, index) => {
       if (index === current) dot.setAttribute("aria-current", "page");
       else dot.removeAttribute("aria-current");
@@ -78,6 +85,37 @@
     render(-1);
     pageViewport?.scrollTo({ top: 0, behavior: "smooth" });
   });
+  if (contents) contents.addEventListener("change", () => {
+    const target = Number(contents.value);
+    if (!Number.isInteger(target) || target < 0 || target >= pages.length) return;
+    current = target;
+    render(target >= current ? 1 : -1);
+  });
+  const searchJournal = () => {
+    const query = String(searchInput?.value || "").trim().toLocaleLowerCase("bs");
+    if (!query) {
+      if (searchStatus) searchStatus.textContent = "Unesi pojam za pretragu.";
+      return;
+    }
+    if (!searchMatches.length || searchMatches[0].query !== query) {
+      searchMatches = pages.flatMap((page, index) => page.textContent.toLocaleLowerCase("bs").includes(query) ? [{ index, query }] : []);
+      searchCursor = -1;
+    }
+    if (!searchMatches.length) {
+      if (searchStatus) searchStatus.textContent = "Nema rezultata za „" + query + "”.";
+      return;
+    }
+    searchCursor = (searchCursor + 1) % searchMatches.length;
+    const match = searchMatches[searchCursor];
+    const direction = match.index > current ? 1 : -1;
+    current = match.index;
+    render(direction);
+    if (searchStatus) searchStatus.textContent = "Rezultat " + (searchCursor + 1) + " od " + searchMatches.length + " · " + (pages[match.index].dataset.noticeLabel || "Stranica");
+  };
+  searchNext?.addEventListener("click", searchJournal);
+  searchInput?.addEventListener("keydown", event => {
+    if (event.key === "Enter") { event.preventDefault(); searchJournal(); }
+  });
   prev.addEventListener("click", () => go(-1));
   next.addEventListener("click", () => go(1));
   quickDots.forEach(dot => dot.addEventListener("click", () => {
@@ -93,6 +131,10 @@
     if (event.key === "ArrowLeft" || event.key === "PageUp") { event.preventDefault(); go(-1); }
     if (event.key === "Home") { event.preventDefault(); current = 0; render(-1); }
     if (event.key === "End") { event.preventDefault(); current = pages.length - 1; render(1); }
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "f") {
+      event.preventDefault();
+      searchInput?.focus();
+    }
     if (event.key === "Tab") {
       const controls = [...panel.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])')]
         .filter(control => !control.hidden && control.getClientRects().length);
