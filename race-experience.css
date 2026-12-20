@@ -1,0 +1,171 @@
+/* VIRTUAL RACE EXPERIENCE — competitive identity, results and participant progress */
+:root{
+  --race-ink:#10263b;
+  --race-navy:#09243a;
+  --race-blue:#155d80;
+  --race-teal:#087f79;
+  --race-gold:#c89a4b;
+  --race-line:#dce6ec;
+  --race-muted:#617589;
+}
+html{scroll-behavior:smooth}
+#rezultati .public-leaderboard{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(18px,3vw,30px)!important;
+  border:1px solid rgba(154,178,192,.42)!important;
+  border-radius:24px!important;
+  background:linear-gradient(145deg,#fff 0%,#f4f8fb 72%,#edf5f5 100%)!important;
+  box-shadow:0 18px 48px rgba(10,37,58,.09)!important;
+}
+#rezultati .public-leaderboard:before{
+  content:"";position:absolute;z-index:-1;inset:0 0 auto;height:5px;
+  background:linear-gradient(90deg,#0c3551,#147b82,#d4ad68);
+}
+#rezultati .public-leaderboard h2,
+#rezultati .public-leaderboard h3{
+  color:var(--race-ink)!important;letter-spacing:-.035em;
+}
+#rezultati .leaderboard-table-wrap{
+  border:1px solid var(--race-line)!important;border-radius:16px!important;
+  background:#fff!important;box-shadow:0 8px 24px rgba(14,43,63,.055)!important;
+}
+#rezultati .leaderboard-table{border-collapse:separate!important;border-spacing:0!important}
+#rezultati .leaderboard-table thead th{
+  position:sticky;top:0;z-index:3;
+  padding:14px 15px!important;
+  background:linear-gradient(180deg,#123c57,#0d3049)!important;
+  color:#f4f8fb!important;border:0!important;
+  font-size:10px!important;font-weight:900!important;letter-spacing:.075em!important;
+  text-transform:uppercase!important;white-space:nowrap;
+}
+#rezultati .leaderboard-table thead th:first-child{border-radius:13px 0 0 0}
+#rezultati .leaderboard-table thead th:last-child{border-radius:0 13px 0 0}
+#rezultati .leaderboard-table tbody td{
+  padding:13px 15px!important;border-bottom:1px solid #e8eef2!important;
+  color:#294357!important;background:#fff!important;
+  font-size:12px!important;line-height:1.45!important;
+  transition:background .16s ease;
+}
+#rezultati .leaderboard-table tbody tr:hover td{background:#f1f8f8!important}
+#rezultati .leaderboard-table tbody tr:last-child td{border-bottom:0!important}
+#rezultati .leaderboard-table tbody tr:nth-child(-n+3) td:nth-child(1){
+  font-weight:950!important;font-size:15px!important;
+}
+#rezultati .leaderboard-table tbody tr:nth-child(1) td:nth-child(1){
+  background:linear-gradient(145deg,#fff4d7,#f1d99e)!important;color:#684710!important;
+}
+#rezultati .leaderboard-table tbody tr:nth-child(2) td:nth-child(1){
+  background:linear-gradient(145deg,#f1f5f7,#d8e2e8)!important;color:#425767!important;
+}
+#rezultati .leaderboard-table tbody tr:nth-child(3) td:nth-child(1){
+  background:linear-gradient(145deg,#f8e9dc,#e8c5a7)!important;color:#784a2d!important;
+}
+#rezultati .leaderboard-table tbody tr:nth-child(-n+3) td:nth-child(2){font-weight:850!important;color:#153b55!important}
+#rezultati .leaderboard-table td.leaderboard-club-cell{color:#446779!important;font-weight:750!important}
+#rezultati .leaderboard-table-wrap::-webkit-scrollbar{height:9px}
+#rezultati .leaderboard-table-wrap::-webkit-scrollbar-thumb{border:2px solid #f4f8fa;border-radius:99px;background:#9db5c1}
+#provjera-statusa .participant-status-result.is-loaded{
+  display:block;animation:race-result-in .35s ease both;
+}
+#provjera-statusa .participant-progress{
+  position:relative;overflow:hidden;
+  margin:18px 0!important;padding:clamp(18px,3vw,26px)!important;
+  border:1px solid rgba(137,176,188,.42)!important;border-radius:20px!important;
+  background:radial-gradient(circle at 100% 0,rgba(46,158,151,.13),transparent 42%),linear-gradient(145deg,#102f48,#174b61 62%,#126c6c)!important;
+  color:#f5fbfc!important;box-shadow:0 16px 36px rgba(8,42,61,.17)!important;
+}
+#provjera-statusa .participant-progress :is(h2,h3,strong){color:#fff!important}
+#provjera-statusa .participant-progress :is(p,span,small){color:#d4e8eb}
+#provjera-statusa .participant-progress-track{
+  height:13px!important;overflow:hidden;border:1px solid rgba(255,255,255,.25)!important;
+  border-radius:99px!important;background:rgba(255,255,255,.16)!important;
+}
+#provjera-statusa .participant-progress-track>*{
+  border-radius:99px!important;background:linear-gradient(90deg,#e4bd70,#f6e3ad)!important;
+  box-shadow:0 0 16px rgba(244,205,126,.25);
+}
+#provjera-statusa .participant-progress-percent{
+  display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;
+  padding:6px 10px;border:1px solid rgba(255,255,255,.2);border-radius:99px;
+  background:rgba(255,255,255,.1);color:#fff!important;font-size:11px;font-weight:900;
+}
+#provjera-statusa .participant-progress-milestones{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:12px;
+}
+#provjera-statusa .participant-progress-milestones span{
+  padding:7px 5px;border:1px solid rgba(255,255,255,.2);border-radius:9px;
+  background:rgba(255,255,255,.07);color:#d6e6e9;text-align:center;
+  font-size:10px;font-weight:800;
+}
+#provjera-statusa .participant-progress-milestones span.is-reached{
+  border-color:rgba(241,207,139,.65);background:rgba(231,190,108,.18);color:#ffe6b4;
+}
+#provjera-statusa .participant-progress-state{
+  display:inline-flex;margin-top:12px;padding:7px 11px;border-radius:8px;
+  background:rgba(226,190,117,.16);color:#ffe3a7!important;
+  font-size:10px;font-weight:950;letter-spacing:.1em;
+}
+#provjera-statusa .participant-progress-next{
+  margin:12px 0 0;padding:11px 13px;border:1px solid rgba(255,255,255,.2);
+  border-radius:12px;background:rgba(255,255,255,.08);color:#eff8f8!important;
+  font-size:12px;line-height:1.55;
+}
+#provjera-statusa .participant-status-metric{
+  min-width:0;border:1px solid #dce7ec!important;border-radius:15px!important;
+  background:linear-gradient(145deg,#fff,#f5f9fb)!important;
+  box-shadow:0 7px 20px rgba(14,45,65,.05)!important;
+}
+#provjera-statusa .participant-status-metric strong{
+  color:#123b56!important;font-variant-numeric:tabular-nums;
+}
+#provjera-statusa .participant-activity-summary__item{
+  border:1px solid #dfe8ed!important;border-radius:13px!important;
+  box-shadow:0 5px 16px rgba(14,45,65,.04)!important;
+}
+#provjera-statusa .participant-activity-tools :is(input,select){
+  min-height:44px!important;border:1px solid #cfdae2!important;border-radius:11px!important;
+  background:#fff!important;color:#1e4055!important;
+}
+#dostava-aktivnosti .activity-submit-form{
+  border:1px solid #dce6eb!important;border-radius:20px!important;
+  box-shadow:0 14px 36px rgba(14,45,65,.07)!important;
+}
+#dostava-aktivnosti .activity-submit-form .registration-submit{
+  border:0!important;border-radius:13px!important;
+  background:linear-gradient(110deg,#123b58,#117d7a)!important;
+  box-shadow:0 8px 18px rgba(17,104,111,.2)!important;
+  transition:transform .18s ease,box-shadow .18s ease!important;
+}
+#dostava-aktivnosti .activity-submit-form .registration-submit:hover{
+  transform:translateY(-2px);box-shadow:0 12px 23px rgba(17,104,111,.25)!important;
+}
+@keyframes race-result-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+  #rezultati .public-leaderboard{padding:15px!important;border-radius:17px!important}
+  #rezultati .leaderboard-table-wrap{border-radius:12px!important}
+  #rezultati .leaderboard-table thead th{padding:12px!important;font-size:9px!important}
+  #rezultati .leaderboard-table tbody td{padding:11px 12px!important;font-size:12px!important}
+  #provjera-statusa .participant-progress{padding:17px!important;border-radius:16px!important}
+  #provjera-statusa .participant-progress-milestones{gap:5px}
+  #provjera-statusa .participant-progress-milestones span{font-size:9px;padding:7px 3px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #provjera-statusa .participant-status-result.is-loaded{animation:none}
+  #dostava-aktivnosti .activity-submit-form .registration-submit{transition:none!important}
+}
+html[data-theme="dark"] #rezultati .public-leaderboard,
+html[data-palette="dark"] #rezultati .public-leaderboard{
+  border-color:rgba(139,173,194,.28)!important;
+  background:linear-gradient(145deg,#142c40,#102538 72%,#12333a)!important;
+}
+html[data-theme="dark"] #rezultati .public-leaderboard :is(h2,h3),
+html[data-palette="dark"] #rezultati .public-leaderboard :is(h2,h3){color:#edf6fb!important}
+html[data-theme="dark"] #rezultati .leaderboard-table tbody td,
+html[data-palette="dark"] #rezultati .leaderboard-table tbody td{
+  background:#172f43!important;color:#dce9f0!important;border-color:#294458!important;
+}
+html[data-theme="dark"] #rezultati .leaderboard-table tbody tr:hover td,
+html[data-palette="dark"] #rezultati .leaderboard-table tbody tr:hover td{background:#203e51!important}
+html[data-theme="dark"] #rezultati .leaderboard-table tbody tr:nth-child(-n+3) td:nth-child(2),
+html[data-palette="dark"] #rezultati .leaderboard-table tbody tr:nth-child(-n+3) td:nth-child(2){color:#fff!important}
