@@ -175,7 +175,7 @@ function mount() {
   const colorsPreview = make("div", "race-messenger-colors-preview");
   colorsPreview.setAttribute("role", "img");
   colorsPreview.setAttribute("aria-label", "Pregled gradijenta razgovora");
-  appearance.append(darkLabel, largeTextToggle, reduceMotionToggle, paletteTitle, paletteGrid,
+  appearance.append(darkLabel, largeLabel, motionLabel, paletteTitle, paletteGrid,
     patternTitle, patternGrid, directionTitle, directionSelect,
     colorsTitle, colorsRow, colorsPreview);
   settingsPanel.append(settingsIntro, settings, appearance);
