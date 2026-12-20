@@ -2543,3 +2543,103 @@
 @media(prefers-reduced-motion:reduce) {
   #baric-notice .whats-new-dialog { animation:none !important; }
 }
+
+
+/* Typewriter typography across every line, with editorial emphasis on key points. */
+#baric-notice .whats-new-content,
+#baric-notice .whats-new-content *,
+#baric-notice .whats-new-actions button,
+#baric-notice .whats-new-full-link {
+  font-family:"Courier New",Courier,monospace !important;
+}
+#baric-notice .whats-new-content {
+  font-size:14px !important;
+  line-height:1.82 !important;
+  letter-spacing:.005em !important;
+}
+#baric-notice .whats-new-kicker,
+#baric-notice .whats-new-entry > span {
+  font-size:10px !important;
+  font-weight:700 !important;
+  letter-spacing:.15em !important;
+  color:#8a6b3e !important;
+}
+#baric-notice .whats-new-content h2 {
+  font-size:clamp(30px,6vw,42px) !important;
+  line-height:1.12 !important;
+  font-weight:900 !important;
+  letter-spacing:-.065em !important;
+  color:#164a38 !important;
+  text-shadow:1px 1px 0 rgba(255,255,255,.9),2px 3px 0 rgba(22,74,56,.09) !important;
+}
+#baric-notice .whats-new-intro {
+  padding:13px 15px !important;
+  border-left:3px solid #b99558 !important;
+  background:rgba(255,255,255,.42) !important;
+  color:#4a463b !important;
+  font-size:13px !important;
+  line-height:1.85 !important;
+}
+#baric-notice .whats-new-content strong {
+  color:#174b39 !important;
+  font-weight:900 !important;
+  letter-spacing:-.015em !important;
+  text-shadow:.35px 0 currentColor,-.35px 0 currentColor !important;
+  background:linear-gradient(transparent 70%,rgba(185,149,88,.2) 70%) !important;
+}
+#baric-notice .whats-new-entry {
+  position:relative !important;
+  margin:12px 0 0 !important;
+  padding:15px 16px 16px !important;
+  border:1px solid rgba(185,149,88,.28) !important;
+  border-left:3px solid #b99558 !important;
+  background:rgba(255,253,247,.56) !important;
+  box-shadow:0 5px 15px rgba(75,58,35,.045) !important;
+}
+#baric-notice .whats-new-entry h3 {
+  margin:6px 0 7px !important;
+  font-size:16px !important;
+  line-height:1.5 !important;
+  font-weight:900 !important;
+  letter-spacing:-.035em !important;
+  color:#174b39 !important;
+}
+#baric-notice .whats-new-entry p {
+  font-size:12px !important;
+  line-height:1.85 !important;
+  color:#4b463c !important;
+}
+#baric-notice .whats-new-full-link {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:12px !important;
+  width:100% !important;
+  padding:13px 15px !important;
+  margin-top:20px !important;
+  border-radius:3px !important;
+  background:linear-gradient(135deg,#1c5943,#123d30) !important;
+  box-shadow:0 5px 12px rgba(23,75,57,.16),inset 0 1px 0 rgba(255,255,255,.16) !important;
+  font-size:12px !important;
+  font-weight:900 !important;
+  letter-spacing:.015em !important;
+}
+#baric-notice .whats-new-signoff {
+  font-family:"Courier New",Courier,monospace !important;
+  font-size:11px !important;
+  font-style:normal !important;
+  letter-spacing:.025em !important;
+}
+#baric-notice .whats-new-actions #baric-notice-next {
+  font-family:"Courier New",Courier,monospace !important;
+  font-size:12px !important;
+  font-weight:900 !important;
+  letter-spacing:.04em !important;
+}
+@media(max-width:600px) {
+  #baric-notice .whats-new-content {font-size:12px !important;line-height:1.8 !important}
+  #baric-notice .whats-new-entry h3 {font-size:14px !important}
+  #baric-notice .whats-new-entry p {font-size:11px !important}
+  #baric-notice .whats-new-kicker,
+  #baric-notice .whats-new-entry > span {font-size:9px !important}
+}
