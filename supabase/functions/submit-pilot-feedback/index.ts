@@ -33,12 +33,6 @@ async function keyedHash(secret: string, value: string): Promise<string> {
   return Array.from(new Uint8Array(signature), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-function getClientIp(request: Request): string | null {
-  const value = request.headers.get("cf-connecting-ip") ||
-    request.headers.get("x-real-ip") ||
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return value && value.length <= 64 ? value : null;
-}
 
 function validRating(value: unknown): value is number {
   return typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 5;
@@ -115,26 +109,11 @@ Deno.serve(async (request: Request) => {
       return json(409, { error: "Već si ocijenio/la pilot-projekat.", already_submitted: true });
     }
 
-    const ip = getClientIp(request);
-    if (!ip) {
-      return json(503, { error: "Sigurnosna provjera trenutno nije dostupna. Pokušaj kasnije." });
-    }
-    const ipHash = await keyedHash(serviceKey, "pilot-feedback-ip:" + ip);
-    const { data: networkSubmission, error: networkError } = await admin
-      .from("pilot_feedback")
-      .select("id")
-      .eq("ip_hash", ipHash)
-      .maybeSingle();
-    if (networkError) {
-      console.error("Pilot feedback network duplicate check failed:", networkError.message);
-      return json(503, { error: "Provjera prethodne ocjene trenutno nije dostupna. Pokušaj kasnije." });
-    }
-    if (networkSubmission) {
-      return json(409, { error: "S ove mreže je već poslana ocjena pilot-projekta.", already_submitted: true });
-    }
-
+    // Rate-limit this browser's opaque respondent token, not the public IP.
+    // Participants sharing a school, workplace, home or mobile carrier network
+    // must each be able to submit their own feedback.
     const { data: allowed, error: limitError } = await admin.rpc("consume_pilot_feedback_rate_limit", {
-      p_ip_hash: ipHash
+      p_ip_hash: respondentHash
     });
     if (limitError) {
       console.error("Pilot feedback rate-limit check failed:", limitError.message);
@@ -151,7 +130,6 @@ Deno.serve(async (request: Request) => {
       overall_experience: overallExperience,
       improvement_note: note || null,
       respondent_hash: respondentHash,
-      ip_hash: ipHash,
       language: typeof body.language === "string" && ["bs","en","de"].includes(body.language) ? body.language : "bs"
     });
     if (insertError?.code === "23505") {
