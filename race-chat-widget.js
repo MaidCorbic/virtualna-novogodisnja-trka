@@ -69,6 +69,7 @@ function mount() {
   const avatar = make("span", "race-messenger-avatar", "V");
   const heading = make("div", "race-messenger-heading");
   heading.append(make("strong", "", "Zajednica trkača"), make("small", "", "Virtualna novogodišnja trka · beta"));
+  const galleryButton = make("button", "race-messenger-gallery-open", "▦"); galleryButton.type="button"; galleryButton.setAttribute("aria-label","Otvori galeriju zajednice"); galleryButton.title="Fotografije i videozapisi";
   const settingsButton = make("button", "race-messenger-settings-open", "⚙"); settingsButton.type = "button"; settingsButton.setAttribute("aria-label", "Otvori postavke chata"); settingsButton.setAttribute("aria-expanded", "false");
   const close = make("button", "race-messenger-close", "×");
   close.type = "button"; close.setAttribute("aria-label", "Zatvori chat");
@@ -105,7 +106,7 @@ function mount() {
   }
   appearance.append(darkLabel, largeLabel, motionLabel, colorsTitle, colorsRow);
   settingsPanel.append(settingsIntro, settings, appearance);
-  top.append(avatar, heading, settingsButton, close);
+  top.append(avatar, heading, galleryButton, settingsButton, close);
   const pinned = make("aside", "race-messenger-pinned");
   pinned.hidden = true;
   pinned.append(make("strong", "", "VAŽNA PORUKA ORGANIZATORA"), make("p", "race-messenger-pinned-body"));
@@ -163,6 +164,17 @@ function mount() {
   const recordingLabel = make("strong", "", "Snimanje glasovne poruke");
   const recordingTime = make("time", "", "00:00"); recordingStatus.append(recordingDot, recordingLabel, recordingTime);
 
+  const gallery = make("section","race-messenger-gallery"); gallery.hidden=true; gallery.setAttribute("role","dialog"); gallery.setAttribute("aria-modal","true"); gallery.setAttribute("aria-label","Galerija fotografija i videozapisa");
+  const galleryHeader=make("header","race-messenger-gallery-header");
+  const galleryTitle=make("div","race-messenger-gallery-title"); galleryTitle.append(make("strong","","Galerija zajednice"),make("small","","Fotografije i videozapisi podijeljeni u razgovoru"));
+  const galleryClose=make("button","race-messenger-gallery-close","×"); galleryClose.type="button"; galleryClose.setAttribute("aria-label","Zatvori galeriju");
+  const galleryFilters=make("div","race-messenger-gallery-filters");
+  const galleryGrid=make("div","race-messenger-gallery-grid"); galleryGrid.setAttribute("aria-live","polite");
+  galleryHeader.append(galleryTitle,galleryClose); gallery.append(galleryHeader,galleryFilters,galleryGrid);
+  const galleryVideoLightbox=make("div","race-messenger-gallery-video-lightbox"); galleryVideoLightbox.hidden=true; galleryVideoLightbox.setAttribute("role","dialog"); galleryVideoLightbox.setAttribute("aria-modal","true");
+  const galleryVideoClose=make("button","race-messenger-gallery-video-close","×"); galleryVideoClose.type="button"; galleryVideoClose.setAttribute("aria-label","Zatvori video");
+  const galleryVideo=make("video","race-messenger-gallery-video"); galleryVideo.controls=true; galleryVideo.playsInline=true;
+  galleryVideoLightbox.append(galleryVideoClose,galleryVideo);
   const lightbox = make("div", "race-messenger-lightbox");
   lightbox.hidden = true;
   lightbox.setAttribute("role", "dialog"); lightbox.setAttribute("aria-modal", "true"); lightbox.setAttribute("aria-label", "Pregled fotografije");
@@ -220,7 +232,7 @@ function mount() {
   footer.append(logout);
   const typingIndicator = make("p","race-messenger-typing",""); typingIndicator.hidden=true;
   chat.append(feed, newMessagesButton, status, statusRetry, typingIndicator, profileBar, announceLabel, replyBar, attachmentPreview, voicePreview, recordingStatus, compose, footer);
-  panel.append(top, welcome, settingsPanel, pinned, auth, chat, lightbox);
+  panel.append(top, welcome, settingsPanel, pinned, auth, chat, gallery, galleryVideoLightbox, lightbox);
   shell.append(launcher, panel);
   document.body.append(shell);
 
@@ -249,6 +261,8 @@ function mount() {
   let currentProfileName = "Ime i prezime";
   let currentAvatarUrl = "";
   let currentReply = null;
+  let latestGalleryMessages = [];
+  let galleryFilter = "all";
   let pendingAttachment = null;
   let pendingPreviewObjectUrl = "";
   let voiceRecorder = null, voiceStream = null, voiceChunks = [], voiceBlob = null, voiceObjectUrl = "", voiceStartedAt = 0, voiceClock = null, voiceDiscarding = false;
@@ -660,6 +674,8 @@ function mount() {
         const result = await invoke({ action:"list", session_token:sessionToken, mark_seen:!panel.hidden });
         if (!active) return;
         const messages = Array.isArray(result.messages) ? result.messages : [];
+        latestGalleryMessages = messages;
+        if (!gallery.hidden) renderGallery();
         const newlyArrived = firstMessageLoad ? [] : messages.filter(m => !previousMessageIds.has(m.id) && !m.is_mine && !m.is_system);
         incomingMessageIds = new Set(newlyArrived.map(m => m.id));
         if (newlyArrived.length && !document.hidden) playUiSound("activity");
@@ -1123,6 +1139,42 @@ function mount() {
     } catch(e) { setStatus(e.message || "Poruku nije moguće poslati.", true); }
     finally { busy = false; send.disabled = false; input.disabled = false; input.focus(); }
   });
+  const closeGallery = () => { gallery.hidden=true; galleryVideoLightbox.hidden=true; galleryVideo.pause(); galleryVideo.removeAttribute("src"); galleryVideo.load(); galleryButton.focus(); };
+  const openGalleryVideo = url => { galleryVideo.src=url; galleryVideoLightbox.hidden=false; galleryVideo.play().catch(()=>{}); };
+  const renderGallery = () => {
+    const media=latestGalleryMessages.filter(item=>item.attachment_url && (item.attachment_type==="image"||item.attachment_type==="video"));
+    const filtered=media.filter(item=>galleryFilter==="all" || item.attachment_type===galleryFilter);
+    galleryGrid.replaceChildren();
+    galleryFilters.replaceChildren();
+    for(const [value,label] of [["all","Sve"],["image","Fotografije"],["video","Videozapisi"]]){
+      const button=make("button","race-messenger-gallery-filter",label);button.type="button";button.classList.toggle("is-active",galleryFilter===value);
+      button.addEventListener("click",()=>{galleryFilter=value;renderGallery();});galleryFilters.append(button);
+    }
+    if(!filtered.length){galleryGrid.append(make("p","race-messenger-gallery-empty",media.length?"Nema sadržaja u ovoj kategoriji.":"Još nema podijeljenih fotografija i videa."));return;}
+    for(const item of [...filtered].reverse()){
+      const card=make("button","race-messenger-gallery-item");card.type="button";
+      const mediaNode=item.attachment_type==="video"?make("video","race-messenger-gallery-thumb"):make("img","race-messenger-gallery-thumb");
+      mediaNode.src=item.attachment_url;
+      if(item.attachment_type==="video"){mediaNode.muted=true;mediaNode.playsInline=true;mediaNode.preload="metadata";}
+      else mediaNode.alt="Fotografija koju je podijelio/la "+(item.sender_label||"član zajednice");
+      const overlay=make("span","race-messenger-gallery-kind",item.attachment_type==="video"?"▶ Video":"Fotografija");
+      const meta=make("span","race-messenger-gallery-meta");
+      const author=make("strong","",item.sender_label||"Član zajednice");
+      const date=make("small","",item.created_at?new Date(item.created_at).toLocaleDateString("bs-BA",{day:"2-digit",month:"short"}):"");
+      meta.append(author,date);card.append(mediaNode,overlay,meta);
+      card.addEventListener("click",()=>{
+        if(item.attachment_type==="video")openGalleryVideo(item.attachment_url);
+        else{lightboxImage.src=item.attachment_url;lightbox.hidden=false;gallery.hidden=true;}
+      });
+      galleryGrid.append(card);
+    }
+  };
+  galleryButton.addEventListener("click",()=>{renderGallery();gallery.hidden=false;galleryClose.focus();});
+  galleryClose.addEventListener("click",closeGallery);
+  galleryVideoClose.addEventListener("click",()=>{galleryVideo.pause();galleryVideo.removeAttribute("src");galleryVideo.load();galleryVideoLightbox.hidden=true;});
+  gallery.addEventListener("click",event=>{if(event.target===gallery)closeGallery();});
+  galleryVideoLightbox.addEventListener("click",event=>{if(event.target===galleryVideoLightbox){galleryVideoClose.click();}});
+  document.addEventListener("keydown",event=>{if(event.key==="Escape"){if(!galleryVideoLightbox.hidden)galleryVideoClose.click();else if(!gallery.hidden)closeGallery();}});
   input.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); compose.requestSubmit(); }
   });
