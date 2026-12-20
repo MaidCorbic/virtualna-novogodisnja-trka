@@ -13,6 +13,13 @@ try {
   assert.equal(await desktop.locator("[data-baric-page]").count(), 9, "all nine pages exist");
   assert.equal(await desktop.locator("[data-notice-jump]").count(), 9, "all pages have a quick-jump control");
   assert.equal(await desktop.locator("#baric-notice-progress").getAttribute("max"), "9");
+  assert.equal(await desktop.locator("#baric-notice-contents option").count(), 9, "contents menu lists all pages");
+  await desktop.locator("#baric-notice-contents").selectOption("7");
+  assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "08 / 09", "contents menu jumps to selected page");
+  await desktop.locator("#baric-notice-search").fill("galerija");
+  await desktop.locator("#baric-notice-search-next").click();
+  assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "09 / 09", "search jumps to matching page");
+  assert.match(await desktop.locator("#baric-notice-search-status").textContent(), /Rezultat 1 od/);
   assert.equal(await desktop.locator("[data-baric-page]:not([hidden])").count(), 1, "only one page is visible");
   assert.equal(await desktop.locator(".baric-notice__book-left").isVisible(), true, "desktop facing page is visible");
   assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "01 / 09");
