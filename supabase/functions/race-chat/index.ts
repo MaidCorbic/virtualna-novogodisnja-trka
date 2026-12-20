@@ -301,7 +301,7 @@ Deno.serve(async (req: Request) => {
       if (systemEventsError) throw systemEventsError;
       const systemMessages = (systemEvents || []).map((event: any) => ({
         id: "system-" + event.id, sender_role: "system", sender_label: "Zajednica",
-        body: event.event_type === "join" ? event.sender_label + " se pridružio/la razgovoru." : "Nova aktivnost u zajednici.",
+        body: event.event_type === "join" ? event.sender_label + " se pridružio/la razgovoru." : event.event_type === "avatar_update" ? event.sender_label + " je promijenio/la profilnu fotografiju." : "Nova aktivnost u zajednici.",
         avatar_url: null, reply_to: null, reply_preview: null,
         attachment_url: null, attachment_type: null, attachment_name: null,
         is_announcement: false, pinned_at: null, seen_at: null, read_count: 0, read_by_me: false,
@@ -1364,6 +1364,11 @@ Deno.serve(async (req: Request) => {
         const { error: updateError } = await db.from("race_chat_guest_sessions").update({ avatar_url: avatarUrl }).eq("id", guestId);
         if (updateError) throw updateError;
       }
+      const eventKey = "avatar:" + (participantId || guestId) + ":" + randomHex(8);
+      const { error: eventError } = await db.from("race_chat_system_events").insert({
+        event_key: eventKey, event_type: "avatar_update", sender_label: session.error ? (guest?.senderLabel || "Gost") : session.senderLabel
+      });
+      if (eventError) throw eventError;
       return json(200, { success: true, avatar_url: avatarUrl });
     }
 
