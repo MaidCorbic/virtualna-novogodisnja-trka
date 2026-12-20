@@ -143,6 +143,8 @@ function mount() {
   const reduceMotionToggle = make("input"); reduceMotionToggle.type = "checkbox"; motionLabel.append(reduceMotionToggle, make("span", "", "Smanji animacije"));
   const compactLabel = make("label", "race-messenger-option");
   const compactToggle = make("input"); compactToggle.type = "checkbox"; compactLabel.append(compactToggle, make("span", "", "Kompaktne poruke"));
+  const compactMediaLabel = make("label", "race-messenger-option");
+  const compactMediaToggle = make("input"); compactMediaToggle.type = "checkbox"; compactMediaLabel.append(compactMediaToggle, make("span", "", "Manje fotografije i videi"));
   const avatarsLabel = make("label", "race-messenger-option");
   const avatarsToggle = make("input"); avatarsToggle.type = "checkbox"; avatarsLabel.append(avatarsToggle, make("span", "", "Prikaži avatare"));
   const contrastLabel = make("label", "race-messenger-option");
@@ -204,7 +206,7 @@ function mount() {
   colorsPreview.setAttribute("role", "img");
   colorsPreview.setAttribute("aria-label", "Pregled gradijenta razgovora");
   const optionsGrid = make("div", "race-messenger-appearance-options");
-  optionsGrid.append(darkLabel, largeLabel, motionLabel, compactLabel, avatarsLabel, contrastLabel, rolesLabel);
+  optionsGrid.append(darkLabel, largeLabel, motionLabel, compactLabel, compactMediaLabel, avatarsLabel, contrastLabel, rolesLabel);
   const paletteSection = make("section", "race-messenger-appearance-section");
   paletteSection.append(paletteTitle, paletteGrid);
   const patternSection = make("section", "race-messenger-appearance-section");
@@ -235,7 +237,10 @@ function mount() {
     button.append(sample,caption); avatarFramesGrid.append(button);
     return {button,id};
   });
-  avatarFramesSection.append(avatarFramesTitle,avatarFramesHint,avatarFramesGrid);
+  const saveAvatarFrameButton = make("button","race-messenger-save-frame","☆ Sačuvaj odabrani okvir");
+  saveAvatarFrameButton.type = "button";
+  const savedAvatarFramesLabel = make("small","race-messenger-saved-frames-label","Sačuvani okviri: još nema sačuvanih.");
+  avatarFramesSection.append(avatarFramesTitle,avatarFramesHint,avatarFramesGrid,saveAvatarFrameButton,savedAvatarFramesLabel);
   appearance.append(optionsGrid, paletteSection, patternSection, directionSection, colorsSection, avatarFramesSection, resetAppearanceButton);
   settingsPanel.append(settingsIntro, settings, appearance);
   const savedSection = make("section", "race-messenger-saved-section");
@@ -457,6 +462,7 @@ function mount() {
     shell.classList.toggle("is-large-text", preferences.largeText === true);
     shell.classList.toggle("is-reduced-motion", preferences.reduceMotion === true);
     shell.classList.toggle("is-compact-messages", preferences.compactMessages === true);
+    shell.classList.toggle("is-compact-media", preferences.compactMedia !== false);
     shell.classList.toggle("has-message-avatars", preferences.showAvatars !== false);
     shell.classList.toggle("is-high-contrast", preferences.highContrast === true);
     shell.classList.toggle("has-role-tags", preferences.showRoleTags !== false);
@@ -468,6 +474,9 @@ function mount() {
       button.classList.toggle("is-active",active);
       button.setAttribute("aria-pressed",String(active));
     });
+    const savedFrames = Array.isArray(preferences.savedAvatarFrames) ? preferences.savedAvatarFrames : [];
+    savedAvatarFramesLabel.textContent = savedFrames.length ? "Sačuvani okviri: " + savedFrames.map(id => avatarFrames.find(frame => frame[0] === id)?.[1] || id).join(" · ") : "Sačuvani okviri: još nema sačuvanih.";
+    saveAvatarFrameButton.textContent = savedFrames.includes(preferences.avatarFrame) ? "★ Ukloni iz sačuvanih" : "☆ Sačuvaj odabrani okvir";
     const defaults = ["#dcecf6", "#8dc7d5", "#e5f0ff"];
     const storedColors = Array.isArray(preferences.bgColors) ? preferences.bgColors : [];
     const safeColors = defaults.map((fallback, i) => /^#[0-9a-f]{6}$/i.test(storedColors[i] || "") ? storedColors[i] : fallback);
@@ -512,6 +521,7 @@ function mount() {
     largeTextToggle.checked = preferences.largeText === true;
     reduceMotionToggle.checked = preferences.reduceMotion === true;
     compactToggle.checked = preferences.compactMessages === true;
+    compactMediaToggle.checked = preferences.compactMedia !== false;
     avatarsToggle.checked = preferences.showAvatars !== false;
     contrastToggle.checked = preferences.highContrast === true;
     rolesToggle.checked = preferences.showRoleTags !== false;
@@ -573,12 +583,20 @@ function mount() {
   largeTextToggle.addEventListener("change", () => { preferences.largeText = largeTextToggle.checked; savePreferences(); applyAppearance(); });
   reduceMotionToggle.addEventListener("change", () => { preferences.reduceMotion = reduceMotionToggle.checked; savePreferences(); applyAppearance(); });
   compactToggle.addEventListener("change", () => { preferences.compactMessages = compactToggle.checked; savePreferences(); applyAppearance(); });
+  compactMediaToggle.addEventListener("change", () => { preferences.compactMedia = compactMediaToggle.checked; savePreferences(); applyAppearance(); });
   avatarsToggle.addEventListener("change", () => { preferences.showAvatars = avatarsToggle.checked; savePreferences(); applyAppearance(); });
   avatarFrameButtons.forEach(({button,id}) => button.addEventListener("click", () => {
     preferences.avatarFrame = id; savePreferences(); applyAppearance();
     // Update already-rendered messages immediately; no polling or re-render required.
     feed.querySelectorAll(".race-messenger-message-avatar").forEach(avatar => { avatar.dataset.frame = id; });
   }));
+  saveAvatarFrameButton.addEventListener("click", () => {
+    const saved = new Set(Array.isArray(preferences.savedAvatarFrames) ? preferences.savedAvatarFrames : []);
+    if (saved.has(preferences.avatarFrame)) saved.delete(preferences.avatarFrame);
+    else saved.add(preferences.avatarFrame);
+    preferences.savedAvatarFrames = [...saved];
+    savePreferences(); applyAppearance();
+  });
   contrastToggle.addEventListener("change", () => { preferences.highContrast = contrastToggle.checked; savePreferences(); applyAppearance(); });
   rolesToggle.addEventListener("change", () => { preferences.showRoleTags = rolesToggle.checked; savePreferences(); applyAppearance(); });
   colorInputs.forEach((picker, index) => picker.addEventListener("input", () => { const current = Array.isArray(preferences.bgColors) ? [...preferences.bgColors] : ["#f4f8fb","#eaf5f2","#ffffff"]; current[index] = picker.value; preferences.bgColors = current; savePreferences(); applyAppearance(); }));
@@ -590,6 +608,8 @@ function mount() {
     preferences.largeText = false;
     preferences.reduceMotion = false;
     preferences.compactMessages = false;
+    preferences.compactMedia = true;
+    preferences.savedAvatarFrames = [];
     preferences.showAvatars = true;
     preferences.highContrast = false;
     preferences.showRoleTags = true;
