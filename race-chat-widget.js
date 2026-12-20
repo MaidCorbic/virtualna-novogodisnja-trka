@@ -576,6 +576,8 @@ function mount() {
   avatarsToggle.addEventListener("change", () => { preferences.showAvatars = avatarsToggle.checked; savePreferences(); applyAppearance(); });
   avatarFrameButtons.forEach(({button,id}) => button.addEventListener("click", () => {
     preferences.avatarFrame = id; savePreferences(); applyAppearance();
+    // Update already-rendered messages immediately; no polling or re-render required.
+    feed.querySelectorAll(".race-messenger-message-avatar").forEach(avatar => { avatar.dataset.frame = id; });
   }));
   contrastToggle.addEventListener("change", () => { preferences.highContrast = contrastToggle.checked; savePreferences(); applyAppearance(); });
   rolesToggle.addEventListener("change", () => { preferences.showRoleTags = rolesToggle.checked; savePreferences(); applyAppearance(); });
@@ -1301,47 +1303,52 @@ function mount() {
     if (!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 30 * 1024 * 1024) {
       setStatus("Odaberi JPG, PNG ili WebP sliku do 30 MB.", true); return;
     }
+    let bitmap = null;
+    const previousAvatarUrl = currentAvatarUrl;
+    const localPreviewUrl = URL.createObjectURL(file);
     try {
-      closePhotoEditor();
+      // Show the selected photo immediately while the optimized upload runs.
+      currentAvatarUrl = localPreviewUrl;
+      renderProfileIdentity();
+      feed.querySelectorAll(".race-messenger-message.is-mine .race-messenger-message-avatar img").forEach(image => { image.src = localPreviewUrl; });
+      setStatus("Fotografija je prikazana. Čuvamo profilnu sliku…");
       if (typeof createImageBitmap === "function") {
-        try { photoSource = await createImageBitmap(file); } catch {}
+        try { bitmap = await createImageBitmap(file); } catch {}
       }
-      if (!photoSource) {
-        photoSourceUrl = URL.createObjectURL(file);
-        photoSource = await new Promise((resolve, reject) => {
+      if (!bitmap) {
+        bitmap = await new Promise((resolve, reject) => {
           const image = new Image();
           image.onload = () => resolve(image);
           image.onerror = () => reject(new Error("Fotografiju nije moguće otvoriti."));
-          image.src = photoSourceUrl;
+          image.src = localPreviewUrl;
         });
       }
-      photoSourceWidth = photoSource.width; photoSourceHeight = photoSource.height;
-      if (!photoSourceWidth || !photoSourceHeight) throw new Error("Dimenzije fotografije nisu ispravne.");
-      drawPhotoCrop();
-      photoEditor.hidden = false;
-      photoEditorSave.focus();
-    } catch (e) {
-      closePhotoEditor();
-      setStatus(e.message || "Fotografiju nije moguće otvoriti.", true);
-    }
-  });
-  photoEditorSave.addEventListener("click", async () => {
-    if (!photoSource || !active || photoEditorSave.disabled) return;
-    photoEditorSave.disabled = true; photoEditorCancel.disabled = true;
-    setStatus("Čuvamo uređenu profilnu fotografiju…");
-    try {
-      drawPhotoCrop();
-      const dataUrl = photoCanvas.toDataURL("image/jpeg", .84);
+      const sourceWidth = bitmap.width, sourceHeight = bitmap.height;
+      if (!sourceWidth || !sourceHeight) throw new Error("Dimenzije fotografije nisu ispravne.");
+      const canvas = document.createElement("canvas");
+      canvas.width = 512; canvas.height = 512;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Priprema fotografije nije uspjela.");
+      const scale = Math.max(512 / sourceWidth, 512 / sourceHeight);
+      const drawWidth = sourceWidth * scale, drawHeight = sourceHeight * scale;
+      ctx.drawImage(bitmap, (512 - drawWidth) / 2, (512 - drawHeight) / 2, drawWidth, drawHeight);
+      bitmap.close?.(); bitmap = null;
+      const dataUrl = canvas.toDataURL("image/jpeg", .80);
       const result = await invoke({ action:"avatar_upload", session_token:sessionToken, mime_type:"image/jpeg", image_base64:dataUrl.split(",")[1] });
       currentAvatarUrl = result.avatar_url || "";
       renderProfileIdentity();
-      closePhotoEditor();
-      await load();
-      setStatus("Sačuvano! Profilna fotografija je ažurirana.");
+      feed.querySelectorAll(".race-messenger-message.is-mine .race-messenger-message-avatar img").forEach(image => { image.src = currentAvatarUrl; });
+      setStatus("Profilna fotografija je ažurirana.");
     } catch (e) {
+      currentAvatarUrl = previousAvatarUrl;
+      renderProfileIdentity();
+      feed.querySelectorAll(".race-messenger-message.is-mine .race-messenger-message-avatar img").forEach(image => {
+        if (previousAvatarUrl) image.src = previousAvatarUrl;
+      });
       setStatus(e.message || "Fotografiju nije moguće sačuvati.", true);
     } finally {
-      photoEditorSave.disabled = false; photoEditorCancel.disabled = false;
+      bitmap?.close?.();
+      URL.revokeObjectURL(localPreviewUrl);
     }
   });
   clearButton.addEventListener("click", async () => {
@@ -1460,11 +1467,11 @@ function mount() {
         let bitmap;
         if(typeof createImageBitmap==="function"){try{bitmap=await createImageBitmap(file);}catch{}}
         if(!bitmap)bitmap=await new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(new Error("Fotografiju nije moguće otvoriti na ovom uređaju."));image.src=pendingPreviewObjectUrl;});
-        const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));
+        const scale=Math.min(1,1200/Math.max(bitmap.width,bitmap.height));
         const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
         const context=canvas.getContext("2d");if(!context)throw new Error("Priprema fotografije nije uspjela.");
         context.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();
-        const data=canvas.toDataURL("image/jpeg",.82);
+        const data=canvas.toDataURL("image/jpeg",.76);
         const uploaded=await invoke({action:"attachment_upload",session_token:sessionToken,mime_type:"image/jpeg",image_base64:data.split(",")[1]});
         pendingAttachment={url:uploaded.attachment_url,type:uploaded.attachment_type||"image",name:file.name};
         pendingThumb.src=uploaded.attachment_url;
