@@ -1470,3 +1470,18 @@ html body {
     linear-gradient(180deg, #f7fafc 0%, #edf4f8 52%, #f5f8fa 100%) !important;
   background-attachment: fixed !important;
 }
+
+
+/* Mobile scroll stability: avoid fixed-background repainting during touch scroll. */
+@media (max-width: 760px) {
+  html,
+  html body {
+    background-attachment: scroll !important;
+  }
+
+  html {
+    scroll-behavior: smooth !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: auto;
+  }
+}
