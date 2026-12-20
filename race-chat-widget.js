@@ -107,6 +107,27 @@ function mount() {
   }
   appearance.append(darkLabel, largeLabel, motionLabel, colorsTitle, colorsRow);
   settingsPanel.append(settingsIntro, settings, appearance);
+  const savedSection = make("section", "race-messenger-saved-section");
+  savedSection.append(make("strong", "", "Sačuvane poruke"), make("small", "", "Ostaju sačuvane na ovom uređaju."));
+  const savedList = make("div", "race-messenger-saved-list");
+  savedSection.append(savedList);
+  const renderSavedMessages = () => {
+    savedList.replaceChildren();
+    if (!savedMessages.length) { savedList.append(make("p", "race-messenger-saved-empty", "Još nema sačuvanih poruka.")); return; }
+    for (const saved of [...savedMessages].reverse()) {
+      const item = make("article", "race-messenger-saved-item");
+      const body = make("p", "", saved.body || "Prilog iz razgovora");
+      const meta = make("small", "", (saved.sender || "Član") + " · " + (saved.date || ""));
+      const remove = make("button", "", "Ukloni"); remove.type = "button";
+      remove.addEventListener("click", () => { savedMessages = savedMessages.filter(entry => entry.id !== saved.id); persistSavedMessages(); renderSavedMessages(); });
+      item.append(body, meta, remove); savedList.append(item);
+    }
+  };
+  const savedToggle = make("button", "race-messenger-setting race-messenger-saved-toggle", "★ Sačuvane poruke");
+  savedToggle.type = "button"; savedToggle.setAttribute("aria-expanded", "false");
+  savedToggle.addEventListener("click", () => { const open = savedSection.hidden; savedSection.hidden = !open; savedToggle.setAttribute("aria-expanded", String(open)); if (open) renderSavedMessages(); });
+  settingsPanel.append(savedToggle, savedSection);
+  savedSection.hidden = true;
   top.append(avatar, heading, hubButton, galleryButton, settingsButton, close);
   const pinned = make("aside", "race-messenger-pinned");
   pinned.hidden = true;
@@ -265,6 +286,12 @@ function mount() {
   let currentProfileName = "Ime i prezime";
   let currentAvatarUrl = "";
   let currentReply = null;
+  const savedMessagesKey = "race-chat-saved-messages-v1";
+  const draftMessageKey = "race-chat-group-draft-v1";
+  let savedMessages = [];
+  try { savedMessages = JSON.parse(localStorage.getItem(savedMessagesKey) || "[]"); if (!Array.isArray(savedMessages)) savedMessages = []; } catch { savedMessages = []; }
+  const persistSavedMessages = () => { try { localStorage.setItem(savedMessagesKey, JSON.stringify(savedMessages.slice(-200))); } catch {} };
+  const persistDraftMessage = () => { try { localStorage.setItem(draftMessageKey, input.value || ""); } catch {} };
   let latestGalleryMessages = [];
   let galleryFilter = "all";
   let hubData={polls:[],events:[]},hubTab="polls";
@@ -626,6 +653,23 @@ function mount() {
         for(const emoji of ["❤️","👍","🔥","😂","👏","🎉","💪","😍","😮","🙏","💯","😢"]){const b=make("button","",emoji);b.type="button";b.setAttribute("aria-label","Reakcija "+emoji);b.addEventListener("click",()=>react(emoji));reactionPicker.append(b);}
         const reactionToggle = make("button", "race-messenger-action race-messenger-reaction-open", "＋"); reactionToggle.type = "button"; reactionToggle.setAttribute("aria-label","Dodaj reakciju"); reactionToggle.setAttribute("aria-expanded","false"); reactionToggle.title = "Dodaj reakciju";
         reactionToggle.addEventListener("click", () => { reactionPicker.hidden = !reactionPicker.hidden; reactionToggle.setAttribute("aria-expanded",String(!reactionPicker.hidden)); });
+        const copyButton = make("button", "race-messenger-action race-messenger-copy", "Kopiraj"); copyButton.type = "button";
+        copyButton.addEventListener("click", async () => {
+          const textToCopy = item.body || item.attachment_url || "";
+          if (!textToCopy) return;
+          try { await navigator.clipboard.writeText(textToCopy); copyButton.textContent = "Kopirano"; setStatus("Sadržaj poruke je kopiran."); }
+          catch { setStatus("Kopiranje nije dostupno u ovom pregledniku.", true); }
+        });
+        const isSaved = savedMessages.some(entry => entry.id === item.id);
+        const saveButton = make("button", "race-messenger-action race-messenger-save", isSaved ? "★ Sačuvano" : "☆ Sačuvaj");
+        saveButton.type = "button"; saveButton.setAttribute("aria-pressed", String(isSaved));
+        saveButton.addEventListener("click", () => {
+          const exists = savedMessages.some(entry => entry.id === item.id);
+          savedMessages = exists ? savedMessages.filter(entry => entry.id !== item.id) : [...savedMessages, { id:item.id, body:item.body || "", sender:item.sender_label || "Član", date:fmt(item.created_at), attachment_url:item.attachment_url || null }].slice(-200);
+          persistSavedMessages(); saveButton.textContent = exists ? "☆ Sačuvaj" : "★ Sačuvano"; saveButton.setAttribute("aria-pressed", String(!exists));
+          if (!savedSection.hidden) renderSavedMessages();
+        });
+        actions.append(copyButton, saveButton);
         actions.append(reactionToggle, reactionPicker); row.append(actions);
         let pressTimer = null, pressMoved = false, longPressed = false;
         bubble.addEventListener("pointerdown", event => { if (event.button !== 0) return; pressMoved = false; longPressed = false; pressTimer = window.setTimeout(() => { longPressed = true; reactionPicker.hidden = false; reactionToggle.setAttribute("aria-expanded","true"); row.classList.add("has-reaction-picker"); }, 520); });
@@ -1123,6 +1167,8 @@ function mount() {
     if (!active || !event.inputType?.startsWith("insert") || event.inputType === "insertFromPaste") return;
     playTypingKeySound();
   });
+  try { input.value = localStorage.getItem(draftMessageKey) || ""; } catch {}
+  input.addEventListener("input", () => { persistDraftMessage(); });
   input.addEventListener("input",()=>{
     if(!active)return;
     const now=Date.now();
@@ -1140,7 +1186,7 @@ function mount() {
     try {
       await invoke({ action:"send", session_token:sessionToken, message, reply_to:currentReply?.id||null, attachment_url:pendingAttachment?.url||null, attachment_type:pendingAttachment?.type||null, attachment_name:pendingAttachment?.name||null, is_announcement:canAnnounce&&announceToggle.checked });
       playUiSound("send");
-      input.value = ""; currentReply=null; replyBar.hidden=true; clearPendingAttachment(); announceToggle.checked=false; await invoke({action:"typing",session_token:sessionToken,typing:false}).catch(()=>{}); await load(); setStatus("Poruka je poslana.");
+      input.value = ""; persistDraftMessage(); currentReply=null; replyBar.hidden=true; clearPendingAttachment(); announceToggle.checked=false; await invoke({action:"typing",session_token:sessionToken,typing:false}).catch(()=>{}); await load(); setStatus("Poruka je poslana.");
     } catch(e) { setStatus(e.message || "Poruku nije moguće poslati.", true); }
     finally { busy = false; send.disabled = false; input.disabled = false; input.focus(); }
   });
