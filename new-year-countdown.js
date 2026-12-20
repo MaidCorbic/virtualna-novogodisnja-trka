@@ -263,10 +263,27 @@
     if (!canvas || !ctx || running || !visible || document.hidden) return;
     running = true;
     resizeCanvas();
-    // Paint the first burst immediately so the effect is visible without waiting
-    // for the next interval (important on mobile and after returning to the tab).
-    lastBurst = 0;
+    // Paint a visible burst immediately instead of waiting for the first interval.
     createBurst();
+    if (reducedMotion.matches) {
+      // Keep a still celebratory sparkle for devices that request reduced motion.
+      ctx.globalCompositeOperation = "source-over";
+      bursts.forEach(particle => {
+        const x = particle.x + particle.vx * 9;
+        const y = particle.y + particle.vy * 9;
+        ctx.globalAlpha = .9;
+        ctx.shadowBlur = 13;
+        ctx.shadowColor = particle.color;
+        ctx.fillStyle = particle.color;
+        ctx.beginPath();
+        ctx.arc(x, y, particle.size * 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+      return;
+    }
+    lastBurst = 0;
     raf = window.requestAnimationFrame(draw);
   }
 
