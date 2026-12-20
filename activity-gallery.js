@@ -85,6 +85,9 @@ if (root) {
       image.loading = "lazy";
       image.decoding = "async";
       image.fetchPriority = "low";
+      image.width = 800;
+      image.height = 900;
+      image.sizes = "(max-width: 760px) 86vw, (max-width: 900px) 46vw, 360px";
       image.addEventListener("error", () => {
         card.remove();
         items = items.filter(entry => entry.id !== item.id);
