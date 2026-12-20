@@ -84,8 +84,28 @@ if (root) {
     overlay.hidden = false;
   }
 
+  function cleanDisplayName(value) {
+    return String(value || "Učesnik")
+      .normalize("NFD")
+      .replace(/[\\u0300-\\u036f]/g, "")
+      .replace(/[^\\p{L}\\p{N}\\s.'’-]/gu, "")
+      .replace(/\\s+/g, " ")
+      .trim() || "Učesnik";
+  }
+
   function render(nextItems) {
-    items = nextItems.filter(item => item?.signed_url && String(item.display_name || "").trim().toLocaleLowerCase("bs") !== "maid corbic");
+    // Use every approved photo returned by the public gallery endpoint,
+    // while excluding the organizer regardless of accents or decorative symbols.
+    items = nextItems.filter(item => {
+      if (!item?.signed_url) return false;
+      const normalizedName = cleanDisplayName(item.display_name)
+        .normalize("NFD")
+        .replace(/[\\u0300-\\u036f]/g, "")
+        .toLocaleLowerCase("bs")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+      return normalizedName !== "maid corbic";
+    });
     grid.replaceChildren();
     activeIndex = 0;
     if (!items.length) {
@@ -99,13 +119,13 @@ if (root) {
     items.forEach((item) => {
       const card = document.createElement("article");
       card.className = "activity-gallery-card";
-      card.dataset.participant = item.display_name || "Učesnik";
+      const displayName = cleanDisplayName(item.display_name);\n      card.dataset.participant = displayName;
       const button = document.createElement("button");
       button.type = "button";
       button.setAttribute("aria-label", "Uvećaj fotografiju");
       const image = document.createElement("img");
       image.src = item.signed_url;
-      image.alt = item.display_name ? "Fotografija učesnika " + item.display_name : "Fotografija učesnika Virtualne novogodišnje trke";
+      image.alt = "Fotografija učesnika " + displayName;
       image.loading = "lazy";
       image.decoding = "async";
       image.fetchPriority = "low";
@@ -123,7 +143,7 @@ if (root) {
       const caption = document.createElement("div");
       caption.className = "activity-gallery-caption";
       const name = document.createElement("strong");
-      name.textContent = item.display_name || "Učesnik";
+      name.textContent = displayName;
       caption.append(name);
       card.append(button, caption);
       grid.append(card);
