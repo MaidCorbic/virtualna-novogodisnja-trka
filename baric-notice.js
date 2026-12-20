@@ -13,6 +13,14 @@
   const searchStatus = document.getElementById("baric-notice-search-status");
   const soundToggle = document.getElementById("baric-notice-sound");
   const finishClose = document.getElementById("baric-notice-finish-close");
+  const bookmarkButton = document.getElementById("baric-notice-bookmark");
+  const bookmarkJump = document.getElementById("baric-notice-bookmark-jump");
+  const fontDown = document.getElementById("baric-notice-font-down");
+  const fontUp = document.getElementById("baric-notice-font-up");
+  const fontSizeKey = "vnt27-organizer-notice-font-size-v1";
+  const bookmarkKey = "vnt27-organizer-notice-bookmark-v1";
+  let fontSize = 17;
+  let bookmarkedPage = null;
   let soundEnabled = true;
   let audioContext = null;
   let searchMatches = [];
@@ -70,6 +78,13 @@
     prev.disabled = current === 0;
     next.disabled = current === pages.length - 1;
     if (finishClose) finishClose.hidden = current !== pages.length - 1;
+    if (bookmarkButton) {
+      const isBookmarked = bookmarkedPage === current;
+      bookmarkButton.textContent = isBookmarked ? "★ Sačuvano" : "☆ Sačuvaj stranicu";
+      bookmarkButton.setAttribute("aria-pressed", String(isBookmarked));
+    }
+    if (bookmarkJump) bookmarkJump.hidden = bookmarkedPage === null;
+    panel.style.setProperty("--notice-reading-font-size", fontSize + "px");
     count.textContent = String(current + 1).padStart(2, "0") + " / " + String(pages.length).padStart(2, "0");
     if (topline) topline.textContent = pages[current]?.dataset.noticeLabel || "OBAVIJEST ORGANIZATORA";
     panel.dataset.currentPage = String(current + 1);
@@ -123,6 +138,26 @@
     soundToggle.setAttribute("aria-label", soundEnabled ? "Isključi zvuk listanja" : "Uključi zvuk listanja");
     if (soundEnabled) playPaperSound();
   });
+  bookmarkButton?.addEventListener("click", () => {
+    bookmarkedPage = bookmarkedPage === current ? null : current;
+    try {
+      if (bookmarkedPage === null) localStorage.removeItem(bookmarkKey);
+      else localStorage.setItem(bookmarkKey, String(bookmarkedPage));
+    } catch {}
+    render();
+  });
+  bookmarkJump?.addEventListener("click", () => {
+    if (bookmarkedPage === null || !pages[bookmarkedPage]) return;
+    const direction = bookmarkedPage > current ? 1 : -1;
+    current = bookmarkedPage; playPaperSound(); render(direction);
+  });
+  const setFontSize = nextSize => {
+    fontSize = Math.max(15, Math.min(22, nextSize));
+    try { localStorage.setItem(fontSizeKey, String(fontSize)); } catch {}
+    render();
+  };
+  fontDown?.addEventListener("click", () => setFontSize(fontSize - 1));
+  fontUp?.addEventListener("click", () => setFontSize(fontSize + 1));
   if (restart) restart.addEventListener("click", () => {
     current = 0;
     render(-1);
