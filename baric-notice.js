@@ -17,6 +17,9 @@
   const bookmarkJump = document.getElementById("baric-notice-bookmark-jump");
   const fontDown = document.getElementById("baric-notice-font-down");
   const fontUp = document.getElementById("baric-notice-font-up");
+  const shareButton = document.getElementById("baric-notice-share");
+  const printButton = document.getElementById("baric-notice-print");
+  const actionStatus = document.getElementById("baric-notice-action-status");
   const fontSizeKey = "vnt27-organizer-notice-font-size-v1";
   const bookmarkKey = "vnt27-organizer-notice-bookmark-v1";
   let fontSize = 17;
@@ -137,6 +140,41 @@
     soundToggle.textContent = soundEnabled ? "Zvuk: uključen" : "Zvuk: isključen";
     soundToggle.setAttribute("aria-label", soundEnabled ? "Isključi zvuk listanja" : "Uključi zvuk listanja");
     if (soundEnabled) playPaperSound();
+  });
+  const currentPageText = () => {
+    const page = pages[current];
+    return [page?.querySelector("h2")?.textContent || "Obavijest organizatora", page?.innerText || ""].join("\\n\\n").trim();
+  };
+  shareButton?.addEventListener("click", async () => {
+    const title = pages[current]?.querySelector("h2")?.textContent || "Obavijest organizatora";
+    const url = window.location.href.split("#")[0] + "#obavijest-organizatora";
+    const payload = { title, text: currentPageText(), url };
+    try {
+      if (navigator.share) await navigator.share(payload);
+      else if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(payload.text + "\\n\\n" + url);
+        if (actionStatus) actionStatus.textContent = "Tekst stranice i link su kopirani.";
+      } else {
+        if (actionStatus) actionStatus.textContent = "Dijeljenje nije podržano u ovom pregledniku.";
+      }
+    } catch (error) {
+      if (error?.name !== "AbortError" && actionStatus) actionStatus.textContent = "Dijeljenje trenutno nije uspjelo.";
+    }
+  });
+  printButton?.addEventListener("click", () => {
+    const page = pages[current];
+    if (!page) return;
+    const printWindow = window.open("", "_blank", "noopener,noreferrer,width=900,height=700");
+    if (!printWindow) {
+      if (actionStatus) actionStatus.textContent = "Preglednik je blokirao prozor za štampu. Dozvoli iskačuće prozore pa pokušaj ponovo.";
+      return;
+    }
+    const title = page.querySelector("h2")?.textContent || "Obavijest organizatora";
+    printWindow.document.write("<!doctype html><html lang=\\\"bs\\\"><head><meta charset=\\\"utf-8\\\"><title>" + title.replace(/[&<>\\\"]/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", "\\\"":"&quot;" }[ch])) + "</title><style>body{max-width:760px;margin:40px auto;padding:0 24px;color:#30291f;font:17px/1.65 Georgia,serif}h2{font-size:30px;line-height:1.2}p{margin:0 0 16px}strong{color:#183c55}@media print{body{margin:15mm auto}}</style></head><body>" + page.innerHTML + "</body></html>");
+    printWindow.document.close();
+    printWindow.focus();
+    printWindow.onload = () => printWindow.print();
+    if (actionStatus) actionStatus.textContent = "Otvoren je prikaz za štampu ili čuvanje u PDF-u.";
   });
   bookmarkButton?.addEventListener("click", () => {
     bookmarkedPage = bookmarkedPage === current ? null : current;
