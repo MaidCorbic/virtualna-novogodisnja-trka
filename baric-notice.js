@@ -52,9 +52,29 @@
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
   });
-  try { localStorage.removeItem("vnt27-baric-notice-dismissed-until"); } catch {}
+  // This is an organizer-only notice. Verify the active Supabase session and
+  // server-side admin permissions; never show it to public visitors.
+  const canViewAsAdmin = async () => {
+    try {
+      const { raceSupabase } = await import("./supabase-client.js");
+      const { data: sessionData, error: sessionError } = await raceSupabase.auth.getSession();
+      if (sessionError || !sessionData?.session?.user) return false;
+      const { data: permissions, error: permissionError } = await raceSupabase.rpc("admin_get_my_permissions");
+      if (permissionError || !permissions || typeof permissions !== "object") return false;
+      return permissions.is_super_admin === true ||
+        Object.entries(permissions).some(([key, value]) => key !== "is_super_admin" && value === true);
+    } catch {
+      return false;
+    }
+  };
+
   let dismissed = false;
   try { dismissed = sessionStorage.getItem(dismissedKey) === "1"; } catch {}
   render();
-  if (!dismissed) window.setTimeout(show, 500);
+  if (!dismissed) {
+    canViewAsAdmin().then((isAdmin) => {
+      if (isAdmin) window.setTimeout(show, 500);
+      else panel.hidden = true;
+    });
+  }
 })();
