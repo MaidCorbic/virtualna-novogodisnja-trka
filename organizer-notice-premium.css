@@ -2643,3 +2643,86 @@
   #baric-notice .whats-new-kicker,
   #baric-notice .whats-new-entry > span {font-size:9px !important}
 }
+
+
+/* Featured masthead for the one-time "Šta je novo?" announcement. */
+#baric-notice .whats-new-content > .whats-new-kicker {
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:9px !important;
+  margin:0 0 13px !important;
+  padding:7px 12px !important;
+  border:1px solid rgba(185,149,88,.42) !important;
+  border-radius:3px !important;
+  background:linear-gradient(110deg,rgba(23,75,57,.1),rgba(185,149,88,.13)) !important;
+  color:#795d32 !important;
+  font-family:"Courier New",Courier,monospace !important;
+  font-size:10px !important;
+  font-weight:900 !important;
+  letter-spacing:.16em !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8) !important;
+}
+#baric-notice .whats-new-content > .whats-new-kicker:before {
+  content:"✦" !important;
+  color:#b18a4c !important;
+  font-size:14px !important;
+}
+#baric-notice .whats-new-content > h2 {
+  position:relative !important;
+  display:block !important;
+  width:fit-content !important;
+  max-width:100% !important;
+  margin:5px 0 18px !important;
+  padding:0 0 13px !important;
+  color:#123f30 !important;
+  font-family:"Courier New",Courier,monospace !important;
+  font-size:clamp(36px,7vw,49px) !important;
+  font-weight:900 !important;
+  line-height:1.08 !important;
+  letter-spacing:-.075em !important;
+  text-shadow:1px 1px 0 #fff,2px 3px 0 rgba(18,63,48,.12) !important;
+}
+#baric-notice .whats-new-content > h2:after {
+  content:"" !important;
+  display:block !important;
+  width:100% !important;
+  height:4px !important;
+  margin-top:12px !important;
+  border-radius:2px !important;
+  background:linear-gradient(90deg,#174b39 0%,#b99558 68%,rgba(185,149,88,0) 100%) !important;
+  box-shadow:0 1px 0 rgba(255,255,255,.85) !important;
+}
+#baric-notice .whats-new-intro {
+  border-left:4px solid #174b39 !important;
+  background:linear-gradient(100deg,rgba(23,75,57,.09),rgba(255,255,255,.55)) !important;
+  color:#3e4036 !important;
+  font-weight:700 !important;
+}
+#baric-notice .whats-new-intro strong {
+  color:#123f30 !important;
+  font-weight:900 !important;
+}
+#baric-notice .whats-new-entry h3 {
+  font-weight:900 !important;
+  text-shadow:.3px 0 currentColor !important;
+}
+#baric-notice .whats-new-entry p strong {
+  font-weight:900 !important;
+  color:#123f30 !important;
+}
+#baric-notice .whats-new-full-link {
+  font-weight:900 !important;
+  letter-spacing:.035em !important;
+  border-color:#b99558 !important;
+  box-shadow:0 7px 16px rgba(23,75,57,.2),inset 0 1px 0 rgba(255,255,255,.17) !important;
+}
+@media(max-width:600px) {
+  #baric-notice .whats-new-content > h2 {
+    font-size:clamp(33px,9vw,42px) !important;
+    margin-bottom:15px !important;
+  }
+  #baric-notice .whats-new-content > .whats-new-kicker {
+    font-size:9px !important;
+    letter-spacing:.12em !important;
+  }
+}
