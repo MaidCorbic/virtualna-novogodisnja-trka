@@ -1,0 +1,61 @@
+import { chromium, devices } from "playwright";
+import assert from "node:assert/strict";
+
+const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
+const browser = await chromium.launch({ headless: true });
+const errors = [];
+try {
+  const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  desktop.on("pageerror", error => errors.push(error.message));
+  await desktop.goto(base, { waitUntil: "domcontentloaded" });
+  const dialog = desktop.locator("#baric-notice");
+  await dialog.waitFor({ state: "visible", timeout: 7000 });
+  assert.equal(await desktop.locator("[data-baric-page]").count(), 6, "all six pages exist");
+  assert.equal(await desktop.locator("[data-baric-page]:not([hidden])").count(), 1, "only one page is visible");
+  assert.equal(await desktop.locator(".baric-notice__book-left").isVisible(), true, "desktop facing page is visible");
+  assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "01 / 06");
+  for (let pageNo = 2; pageNo <= 6; pageNo++) {
+    await desktop.locator("#baric-notice-next").click();
+    assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), String(pageNo).padStart(2,"0") + " / 06");
+    assert.equal(await desktop.locator("[data-baric-page]:not([hidden])").count(), 1);
+  }
+  assert.equal(await desktop.locator("#baric-notice-next").isDisabled(), true);
+  await desktop.keyboard.press("ArrowLeft");
+  assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "05 / 06");
+  await desktop.keyboard.press("Escape");
+  await dialog.waitFor({ state: "hidden" });
+  assert.equal(await desktop.evaluate(() => sessionStorage.getItem("vnt27-organizer-notice-dismissed-session-v1")), "1");
+  await desktop.reload();
+  await desktop.waitForTimeout(700);
+  assert.equal(await dialog.isVisible(), false, "dismissal persists in this tab session");
+  await desktop.close();
+
+  for (const width of [320, 360, 390, 760]) {
+    const mobile = await browser.newPage({ ...devices["iPhone 13"], viewport: { width, height: 844 } });
+    mobile.on("pageerror", error => errors.push(error.message));
+    await mobile.goto(base, { waitUntil: "domcontentloaded" });
+    const notice = mobile.locator("#baric-notice");
+    await notice.waitFor({ state: "visible", timeout: 7000 });
+    assert.equal(await mobile.locator(".baric-notice__book-left").isVisible(), width > 700, "spread breakpoint at " + width);
+    const bounds = await mobile.locator("#baric-notice .baric-notice__dialog").evaluate(el => {
+      const r = el.getBoundingClientRect();
+      return { left: r.left, right: r.right, viewport: document.documentElement.clientWidth };
+    });
+    assert.ok(bounds.left >= -1 && bounds.right <= bounds.viewport + 1, "dialog fits viewport " + width + ": " + JSON.stringify(bounds));
+    if (width <= 700) {
+      await mobile.locator(".baric-notice__pages").evaluate(node => {
+        const t = (x,y) => new Touch({ identifier: 7, target: node, clientX: x, clientY: y });
+        node.dispatchEvent(new TouchEvent("touchstart", { bubbles: true, touches: [t(270,400)], changedTouches: [t(270,400)] }));
+        node.dispatchEvent(new TouchEvent("touchend", { bubbles: true, touches: [], changedTouches: [t(190,402)] }));
+      });
+      assert.equal(await mobile.locator("#baric-notice-page-count").textContent(), "02 / 06", "swipe advances page at " + width);
+    }
+    await mobile.locator("#baric-notice-close").click();
+    assert.equal(await notice.isVisible(), false, "close button works at " + width);
+    await mobile.close();
+  }
+  assert.deepEqual(errors, [], "no uncaught page errors");
+  console.log("Organizer notice checks passed: six pages, desktop spread, buttons, keyboard, Escape, session dismissal, mobile widths 320/360/390/760, swipe and close.");
+} finally {
+  await browser.close();
+}
