@@ -1221,6 +1221,42 @@ $("#activity-risk-refresh")?.addEventListener("click",()=>loadActivityRiskOvervi
 $("#activity-select-page")?.addEventListener("change",event=>{for(const activity of activities){if(event.target.checked)selectedActivityIds.add(activity.id);else selectedActivityIds.delete(activity.id);}renderActivities();});
 $("#activity-bulk-approve")?.addEventListener("click",()=>runBulkActivityAction("approve"));$("#activity-bulk-reject")?.addEventListener("click",()=>runBulkActivityAction("reject"));$("#activity-bulk-assign")?.addEventListener("click",()=>runBulkActivityAction("assign"));$("#activity-bulk-clear")?.addEventListener("click",()=>{selectedActivityIds.clear();renderActivities();});
 
+let pilotFeedbackRows = [];
+async function loadPilotFeedback(){
+ const summaryHost=$("#pilot-feedback-summary"),body=$("#pilot-feedback-body");
+ if(!body||!adminCan("analytics.read"))return;
+ body.replaceChildren();body.append(Object.assign(document.createElement("tr"),{innerHTML:'<td colspan="7" class="empty-cell">Učitavanje odgovora…</td>'}));
+ const {data,error}=await raceSupabase.rpc("admin_pilot_feedback_report");
+ if(error)throw error;
+ const report=data||{};pilotFeedbackRows=Array.isArray(report.submissions)?report.submissions:[];
+ const averages=report.averages||{};
+ const metrics=[
+  ["Zaprimljeno",String(report.total||0),"ukupno odgovora"],
+  ["Prijava",averages.registration_ease==null?"—":Number(averages.registration_ease).toFixed(2)+"/5","jednostavnost prijave"],
+  ["Pravila",averages.instructions_clarity==null?"—":Number(averages.instructions_clarity).toFixed(2)+"/5","jasnoća uputstava"],
+  ["Slanje aktivnosti",averages.activity_submission_ease==null?"—":Number(averages.activity_submission_ease).toFixed(2)+"/5","jednostavnost slanja"],
+  ["Ukupno iskustvo",averages.overall_experience==null?"—":Number(averages.overall_experience).toFixed(2)+"/5","opća ocjena"]
+ ];
+ if(summaryHost){summaryHost.replaceChildren();for(const [label,value,detail] of metrics){const card=element("div","pilot-feedback-admin-stat");card.append(element("span","",label),element("strong","",value),element("small","",detail));summaryHost.append(card);}}
+ $("#pilot-feedback-count").textContent=pilotFeedbackRows.length+" odgovora";
+ body.replaceChildren();
+ if(!pilotFeedbackRows.length){const tr=document.createElement("tr"),td=cell("Još nema zaprimljenih ocjena.","empty-cell");td.colSpan=7;tr.append(td);body.append(tr);}
+ else for(const item of pilotFeedbackRows){
+  const tr=document.createElement("tr");
+  const note=element("div","",item.improvement_note||"—");
+  const values=[formatDate(item.created_at,true),item.registration_ease+"/5",item.instructions_clarity+"/5",item.activity_submission_ease+"/5",item.overall_experience+"/5",item.language||"—",note];
+  values.forEach(value=>tr.append(cell(value)));
+  setResponsiveCellLabels(tr,["Zaprimljeno","Prijava","Jasnoća pravila","Slanje aktivnosti","Ukupno iskustvo","Jezik","Prijedlog"]);
+  body.append(tr);
+ }
+}
+$("#pilot-feedback-refresh")?.addEventListener("click",()=>loadPilotFeedback().catch(error=>setMessage(dashboardMessage,"Ocjene nisu učitane: "+error.message,"error")));
+$("#pilot-feedback-export")?.addEventListener("click",()=>{
+ const rows=[["Zaprimljeno","Prijava","Jasnoća pravila","Slanje aktivnosti","Ukupno iskustvo","Jezik","Prijedlog"],
+ ...pilotFeedbackRows.map(x=>[x.created_at,x.registration_ease,x.instructions_clarity,x.activity_submission_ease,x.overall_experience,x.language||"",x.improvement_note||""])];
+ downloadCsv("ocjene-pilot-projekta-"+new Date().toISOString().slice(0,10)+".csv",rows);
+});
+
 async function loadDashboard(){
  setMessage(dashboardMessage,"Učitavanje podataka…");
  const {data:summary,error:summaryError}=await raceSupabase.rpc("admin_dashboard_summary");
@@ -1260,7 +1296,8 @@ async function loadDashboard(){
   ["Napredna analitika",loadAdvancedAnalytics],
   ["Dodatni pregledi",loadAdminEnhancements],
   ["Kontrola rizika",loadActivityRiskOverview],
-  ["SLA aktivnosti",loadActivitySlaMetrics]
+  ["SLA aktivnosti",loadActivitySlaMetrics],
+  ["Ocjene pilot-projekta",loadPilotFeedback]
  ];
  const optionalResults=await Promise.allSettled(optionalLoads.map(([,run])=>run()));
  const optionalFailures=optionalResults.flatMap((result,index)=>result.status==="rejected"?[optionalLoads[index][0]+": "+(result.reason?.message||"greška")]:[]);
