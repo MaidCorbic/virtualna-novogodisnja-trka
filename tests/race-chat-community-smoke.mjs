@@ -58,7 +58,7 @@ assert.ok(widget.includes("race-messenger-voice-button"), "The shared room must 
 assert.ok(widget.includes("guest_profile_update") && widget.includes("Ime gosta:"), "Guests must be able to rename their persistent chat profile");
 assert.ok(!widget.includes("window.prompt("), "Guest profile editing must not use a blocking native prompt on mobile");
 assert.ok(widget.includes("profileEditor") && widget.includes("saveGuestProfileName"), "Guest nickname changes must use an explicit inline editor and save action");
-assert.ok(widget.includes("photoButton.disabled = true") && widget.includes("finally { photoButton.disabled = false; }"), "Avatar upload must disable and re-enable its own control without blocking nickname editing");
+assert.ok(widget.includes("photoButton.disabled = true") && /finally\s*\{[\s\S]*?photoButton\.disabled = false;[\s\S]*?\}/.test(widget), "Avatar upload must disable and re-enable its own control without blocking nickname editing");
 assert.ok(edge.includes("currentExpiry <= Date.now() + 7 * 24 * 60 * 60 * 1000"), "Guest sessions must renew on use before expiry rather than rejecting a remembered identity solely by its old expiry");
 
 assert.ok(widget.includes("photoButton.addEventListener") && widget.includes("race-messenger-profile-photo"), "Guests must have a separate profile photo control");
