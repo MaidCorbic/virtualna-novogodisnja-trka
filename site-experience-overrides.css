@@ -1394,3 +1394,58 @@ html.baric-notice-open,html.baric-notice-open body{overflow:hidden!important;ove
  .baric-notice__navigation button{min-height:46px!important;padding:8px 6px!important;font-size:10px!important}
 }
 @media(prefers-reduced-motion:reduce){.baric-notice,.baric-notice__dialog{animation:none!important}}
+
+/* 2026-12-20: stabilize organizer notice modal on narrow phones.
+   Keep the overlay viewport-sized and center a bounded dialog; avoid the
+   full-height child layout that can shift/crop on mobile browser viewports. */
+@media (max-width: 600px) {
+  html body .baric-notice {
+    position: fixed !important;
+    inset: 0 !important;
+    display: grid !important;
+    place-items: center !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)) !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    transform: none !important;
+  }
+
+  html body .baric-notice__dialog {
+    width: min(100%, 560px) !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-height: calc(100vh - 20px) !important;
+    max-height: calc(100dvh - max(20px, env(safe-area-inset-top) + env(safe-area-inset-bottom))) !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    border-radius: 18px !important;
+  }
+
+  html body .baric-notice__pages {
+    min-width: 0 !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  html body .baric-notice__topline,
+  html body .baric-notice__navigation {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 380px) {
+  html body .baric-notice__dialog { padding: 12px !important; }
+  html body .baric-notice__navigation { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) !important; gap: 5px !important; }
+  html body .baric-notice__navigation button { min-width: 0 !important; padding-inline: 5px !important; font-size: 9px !important; }
+}
