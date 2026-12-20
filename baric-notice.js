@@ -11,6 +11,10 @@
   const searchInput = document.getElementById("baric-notice-search");
   const searchNext = document.getElementById("baric-notice-search-next");
   const searchStatus = document.getElementById("baric-notice-search-status");
+  const soundToggle = document.getElementById("baric-notice-sound");
+  const finishClose = document.getElementById("baric-notice-finish-close");
+  let soundEnabled = true;
+  let audioContext = null;
   let searchMatches = [];
   let searchCursor = -1;
   const restart = document.getElementById("baric-notice-restart");
@@ -28,6 +32,28 @@
   let touchStartX = null;
   let touchStartY = null;
   let returnFocusTo = null;
+  const playPaperSound = () => {
+    if (!soundEnabled) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      audioContext ||= new AudioCtx();
+      if (audioContext.state === "suspended") audioContext.resume();
+      const duration = 0.16, frames = Math.floor(audioContext.sampleRate * duration);
+      const buffer = audioContext.createBuffer(1, frames, audioContext.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < frames; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / frames) * 0.22;
+      const source = audioContext.createBufferSource();
+      const filter = audioContext.createBiquadFilter();
+      const gain = audioContext.createGain();
+      filter.type = "lowpass"; filter.frequency.value = 1700;
+      gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.12, audioContext.currentTime + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + duration);
+      source.buffer = buffer; source.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+      source.start(); source.stop(audioContext.currentTime + duration);
+    } catch {}
+  };
   const render = (direction = 0) => {
     pages.forEach((page, index) => {
       const active = index === current;
@@ -43,6 +69,7 @@
     }
     prev.disabled = current === 0;
     next.disabled = current === pages.length - 1;
+    if (finishClose) finishClose.hidden = current !== pages.length - 1;
     count.textContent = String(current + 1).padStart(2, "0") + " / " + String(pages.length).padStart(2, "0");
     if (topline) topline.textContent = pages[current]?.dataset.noticeLabel || "OBAVIJEST ORGANIZATORA";
     panel.dataset.currentPage = String(current + 1);
@@ -59,9 +86,11 @@
     const target = current + direction;
     if (target < 0 || target >= pages.length) return;
     current = target;
+    playPaperSound();
     render(direction);
   };
   const dismiss = () => {
+    if (panel.hidden) return;
     panel.hidden = true;
     document.documentElement.classList.remove("baric-notice-open");
     document.documentElement.style.overflow = previousHtmlOverflow;
@@ -79,7 +108,21 @@
     panel.hidden = false;
     close.focus({ preventScroll: true });
   };
-  close.addEventListener("click", dismiss);
+  close.addEventListener("click", (event) => { event.preventDefault(); event.stopPropagation(); dismiss(); });
+  // Capture the close action so decorative layers or nested handlers cannot swallow it.
+  panel.addEventListener("click", event => {
+    if (event.target instanceof Element && event.target.closest("#baric-notice-close, #baric-notice-finish-close")) {
+      event.preventDefault(); event.stopPropagation(); dismiss();
+    }
+  }, true);
+  finishClose?.addEventListener("click", dismiss);
+  soundToggle?.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    soundToggle.setAttribute("aria-pressed", String(soundEnabled));
+    soundToggle.textContent = soundEnabled ? "Zvuk: uključen" : "Zvuk: isključen";
+    soundToggle.setAttribute("aria-label", soundEnabled ? "Isključi zvuk listanja" : "Uključi zvuk listanja");
+    if (soundEnabled) playPaperSound();
+  });
   if (restart) restart.addEventListener("click", () => {
     current = 0;
     render(-1);
@@ -90,6 +133,7 @@
     if (!Number.isInteger(target) || target < 0 || target >= pages.length) return;
     const direction = target > current ? 1 : -1;
     current = target;
+    playPaperSound();
     render(direction);
   });
   const searchJournal = () => {
@@ -110,6 +154,7 @@
     const match = searchMatches[searchCursor];
     const direction = match.index > current ? 1 : -1;
     current = match.index;
+    playPaperSound();
     render(direction);
     if (searchStatus) searchStatus.textContent = "Rezultat " + (searchCursor + 1) + " od " + searchMatches.length + " · " + (pages[match.index].dataset.noticeLabel || "Stranica");
   };
@@ -124,14 +169,15 @@
     if (!Number.isInteger(target) || target < 0 || target >= pages.length || target === current) return;
     const direction = target > current ? 1 : -1;
     current = target;
+    playPaperSound();
     render(direction);
   }));
   panel.addEventListener("keydown", (event) => {
     if (event.key === "Escape") { event.preventDefault(); dismiss(); return; }
     if (event.key === "ArrowRight" || event.key === "PageDown") { event.preventDefault(); go(1); }
     if (event.key === "ArrowLeft" || event.key === "PageUp") { event.preventDefault(); go(-1); }
-    if (event.key === "Home") { event.preventDefault(); current = 0; render(-1); }
-    if (event.key === "End") { event.preventDefault(); current = pages.length - 1; render(1); }
+    if (event.key === "Home") { event.preventDefault(); current = 0; playPaperSound(); render(-1); }
+    if (event.key === "End") { event.preventDefault(); current = pages.length - 1; playPaperSound(); render(1); }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "f") {
       event.preventDefault();
       searchInput?.focus();
