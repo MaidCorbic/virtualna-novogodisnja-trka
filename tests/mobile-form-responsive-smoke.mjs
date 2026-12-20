@@ -34,6 +34,7 @@ try {
           height: Math.round(node.getBoundingClientRect().height)
         })),
         proofMinHeight: proof ? parseFloat(getComputedStyle(proof).minHeight) : 0,
+        proofTouchHeight: proof ? Math.round(proof.getBoundingClientRect().height) : 0,
         proofButtonMinHeight: fileButton ? parseFloat(fileButton.minHeight) : 0
       };
     });
@@ -46,7 +47,8 @@ try {
     assert.ok(metrics.checkboxSizes.length > 0, "registration and activity checkboxes should be present");
     assert.ok(metrics.checkboxSizes.every(size => size.width === 21 && size.height === 21),
       `checkbox dimensions should remain usable at ${width}px: ${JSON.stringify(metrics.checkboxSizes)}`);
-    assert.ok(metrics.proofMinHeight >= 54, "proof upload should have a comfortable touch area");
+    assert.ok(metrics.proofMinHeight >= 54 && metrics.proofTouchHeight >= 54,
+      `proof upload should have a comfortable touch area at ${width}px: ${JSON.stringify({ minHeight: metrics.proofMinHeight, renderedHeight: metrics.proofTouchHeight })}`);
     assert.ok(metrics.proofButtonMinHeight >= 38, "native file picker button should remain touch-friendly");
     assert.equal(pageErrors.length, 0, "no browser runtime errors: " + pageErrors.join("; "));
 
