@@ -448,3 +448,15 @@ html body #activity-gallery .activity-gallery-caption strong::after{
   content:none!important;
   display:none!important;
 }
+
+
+/* Hide the gallery's bottom horizontal scrollbar while keeping swipe and autoplay. */
+html body #activity-gallery .activity-gallery-grid{
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+}
+html body #activity-gallery .activity-gallery-grid::-webkit-scrollbar{
+  display:none!important;
+  width:0!important;
+  height:0!important;
+}
