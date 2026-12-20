@@ -1177,28 +1177,29 @@ html[data-theme="dark"] :is(.participant-profile-card__stat strong,.leaderboard-
 @keyframes raceFrameVelvet{0%,100%{box-shadow:0 4px 9px #76516b44;filter:brightness(1)}50%{box-shadow:0 0 0 4px #b58caa44,0 7px 20px #76516b88;filter:brightness(1.12)}}
 @keyframes raceFrameCrystal{0%,100%{box-shadow:0 0 7px #91d7e7;filter:brightness(1)}33%{box-shadow:0 0 19px #d9fbff;filter:brightness(1.22)}66%{box-shadow:0 0 13px #73cbe0;filter:brightness(1.08)}}
 @keyframes raceFrameMinimal{0%,100%{border-color:#8babb6;box-shadow:0 1px 3px #24495822}50%{border-color:#d6edf1;box-shadow:0 0 0 2px #8babb655,0 3px 10px #24495844}}
-#race-chat-messenger .race-messenger-message-avatar[data-frame="classic"]{animation:raceFrameClassic 3.2s ease-in-out infinite!important}
-#race-chat-messenger .race-messenger-message-avatar[data-frame="silver"]{animation:raceFrameSilver 2.8s ease-in-out infinite!important}
-#race-chat-messenger .race-messenger-message-avatar[data-frame="gold"]{animation:raceFrameGold 2.5s ease-in-out infinite!important}
-#race-chat-messenger .race-messenger-message-avatar[data-frame="aurora"]{animation:raceFrameAurora 7s linear infinite!important}
-#race-chat-messenger .race-messenger-message-avatar[data-frame="neon"]{animation:raceFrameNeon 1.8s ease-in-out infinite!important}
-#race-chat-messenger .race-messenger-message-avatar[data-frame="ice"]{animation:raceFrameIce 3.4s ease-in-out infinite!important}
-#race-chat-messenger .race-messenger-message-avatar[data-frame="fire"]{animation:raceFrameFire 1.6s ease-in-out infinite!important}
-#race-chat-messenger .race-messenger-message-avatar[data-frame="forest"]{animation:raceFrameForest 3.8s ease-in-out infinite!important}
-#race-chat-messenger .race-messenger-message-avatar[data-frame="ocean"]{animation:raceFrameOcean 3s ease-in-out infinite!important}
-#race-chat-messenger .race-messenger-message-avatar[data-frame="royal"]{animation:raceFrameRoyal 3.1s ease-in-out infinite!important}
-#race-chat-messenger .race-messenger-message-avatar[data-frame="pixel"]{animation:raceFramePixel 2.2s steps(2,end) infinite!important}
-#race-chat-messenger .race-messenger-message-avatar[data-frame="rainbow"]{animation:raceFrameRainbow 5s linear infinite!important}
-#race-chat-messenger .race-messenger-message-avatar[data-frame="pulse"]{animation:raceFramePulse 2s ease-in-out infinite!important}
-#race-chat-messenger .race-messenger-message-avatar[data-frame="orbit"]{animation:raceFrameOrbit 4s ease-in-out infinite!important}
-#race-chat-messenger .race-messenger-message-avatar[data-frame="spark"]{animation:raceFrameSpark 2.4s ease-in-out infinite!important}
-#race-chat-messenger .race-messenger-message-avatar[data-frame="holo"]{animation:raceFrameHolo 4.5s ease-in-out infinite!important}
-#race-chat-messenger .race-messenger-message-avatar[data-frame="sport"]{animation:raceFrameSport 1.9s ease-in-out infinite!important}
-#race-chat-messenger .race-messenger-message-avatar[data-frame="velvet"]{animation:raceFrameVelvet 3.6s ease-in-out infinite!important}
-#race-chat-messenger .race-messenger-message-avatar[data-frame="crystal"]{animation:raceFrameCrystal 2.7s ease-in-out infinite!important}
-#race-chat-messenger .race-messenger-message-avatar[data-frame="minimal"]{animation:raceFrameMinimal 3.3s ease-in-out infinite!important}
+#race-chat-messenger :is(.race-messenger-message-avatar,.race-messenger-frame-sample)[data-frame="classic"]{animation:raceFrameClassic 3.2s ease-in-out infinite!important}
+#race-chat-messenger :is(.race-messenger-message-avatar,.race-messenger-frame-sample)[data-frame="silver"]{animation:raceFrameSilver 2.8s ease-in-out infinite!important}
+#race-chat-messenger :is(.race-messenger-message-avatar,.race-messenger-frame-sample)[data-frame="gold"]{animation:raceFrameGold 2.5s ease-in-out infinite!important}
+#race-chat-messenger :is(.race-messenger-message-avatar,.race-messenger-frame-sample)[data-frame="aurora"]{animation:raceFrameAurora 7s linear infinite!important}
+#race-chat-messenger :is(.race-messenger-message-avatar,.race-messenger-frame-sample)[data-frame="neon"]{animation:raceFrameNeon 1.8s ease-in-out infinite!important}
+#race-chat-messenger :is(.race-messenger-message-avatar,.race-messenger-frame-sample)[data-frame="ice"]{animation:raceFrameIce 3.4s ease-in-out infinite!important}
+#race-chat-messenger :is(.race-messenger-message-avatar,.race-messenger-frame-sample)[data-frame="fire"]{animation:raceFrameFire 1.6s ease-in-out infinite!important}
+#race-chat-messenger :is(.race-messenger-message-avatar,.race-messenger-frame-sample)[data-frame="forest"]{animation:raceFrameForest 3.8s ease-in-out infinite!important}
+#race-chat-messenger :is(.race-messenger-message-avatar,.race-messenger-frame-sample)[data-frame="ocean"]{animation:raceFrameOcean 3s ease-in-out infinite!important}
+#race-chat-messenger :is(.race-messenger-message-avatar,.race-messenger-frame-sample)[data-frame="royal"]{animation:raceFrameRoyal 3.1s ease-in-out infinite!important}
+#race-chat-messenger :is(.race-messenger-message-avatar,.race-messenger-frame-sample)[data-frame="pixel"]{animation:raceFramePixel 2.2s steps(2,end) infinite!important}
+#race-chat-messenger :is(.race-messenger-message-avatar,.race-messenger-frame-sample)[data-frame="rainbow"]{animation:raceFrameRainbow 5s linear infinite!important}
+#race-chat-messenger :is(.race-messenger-message-avatar,.race-messenger-frame-sample)[data-frame="pulse"]{animation:raceFramePulse 2s ease-in-out infinite!important}
+#race-chat-messenger :is(.race-messenger-message-avatar,.race-messenger-frame-sample)[data-frame="orbit"]{animation:raceFrameOrbit 4s ease-in-out infinite!important}
+#race-chat-messenger :is(.race-messenger-message-avatar,.race-messenger-frame-sample)[data-frame="spark"]{animation:raceFrameSpark 2.4s ease-in-out infinite!important}
+#race-chat-messenger :is(.race-messenger-message-avatar,.race-messenger-frame-sample)[data-frame="holo"]{animation:raceFrameHolo 4.5s ease-in-out infinite!important}
+#race-chat-messenger :is(.race-messenger-message-avatar,.race-messenger-frame-sample)[data-frame="sport"]{animation:raceFrameSport 1.9s ease-in-out infinite!important}
+#race-chat-messenger :is(.race-messenger-message-avatar,.race-messenger-frame-sample)[data-frame="velvet"]{animation:raceFrameVelvet 3.6s ease-in-out infinite!important}
+#race-chat-messenger :is(.race-messenger-message-avatar,.race-messenger-frame-sample)[data-frame="crystal"]{animation:raceFrameCrystal 2.7s ease-in-out infinite!important}
+#race-chat-messenger :is(.race-messenger-message-avatar,.race-messenger-frame-sample)[data-frame="minimal"]{animation:raceFrameMinimal 3.3s ease-in-out infinite!important}
 #race-chat-messenger .race-messenger-frame-sample[data-frame]{animation-duration:2.4s!important;animation-iteration-count:infinite!important}
 #race-chat-messenger.is-reduced-motion .race-messenger-message-avatar[data-frame],
+#race-chat-messenger.is-reduced-motion .race-messenger-frame-sample[data-frame]{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){
  #race-chat-messenger .race-messenger-message-avatar[data-frame],
  #race-chat-messenger .race-messenger-frame-sample[data-frame]{animation:none!important;transition:none!important}
