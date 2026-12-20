@@ -69,6 +69,7 @@ function mount() {
   const avatar = make("span", "race-messenger-avatar", "V");
   const heading = make("div", "race-messenger-heading");
   heading.append(make("strong", "", "Zajednica trkača"), make("small", "", "Virtualna novogodišnja trka · beta"));
+  const hubButton=make("button","race-messenger-hub-open","✦");hubButton.type="button";hubButton.setAttribute("aria-label","Aktivnosti zajednice");
   const galleryButton = make("button", "race-messenger-gallery-open", "▦"); galleryButton.type="button"; galleryButton.setAttribute("aria-label","Otvori galeriju zajednice"); galleryButton.title="Fotografije i videozapisi";
   const settingsButton = make("button", "race-messenger-settings-open", "⚙"); settingsButton.type = "button"; settingsButton.setAttribute("aria-label", "Otvori postavke chata"); settingsButton.setAttribute("aria-expanded", "false");
   const close = make("button", "race-messenger-close", "×");
@@ -106,7 +107,7 @@ function mount() {
   }
   appearance.append(darkLabel, largeLabel, motionLabel, colorsTitle, colorsRow);
   settingsPanel.append(settingsIntro, settings, appearance);
-  top.append(avatar, heading, galleryButton, settingsButton, close);
+  top.append(avatar, heading, hubButton, galleryButton, settingsButton, close);
   const pinned = make("aside", "race-messenger-pinned");
   pinned.hidden = true;
   pinned.append(make("strong", "", "VAŽNA PORUKA ORGANIZATORA"), make("p", "race-messenger-pinned-body"));
@@ -164,6 +165,9 @@ function mount() {
   const recordingLabel = make("strong", "", "Snimanje glasovne poruke");
   const recordingTime = make("time", "", "00:00"); recordingStatus.append(recordingDot, recordingLabel, recordingTime);
 
+  const hub=make("section","race-messenger-hub");hub.hidden=true;
+  const hubHead=make("header","race-messenger-hub-head");hubHead.append(make("strong","","Aktivnosti zajednice"));const hubClose=make("button","race-messenger-hub-close","×");hubClose.type="button";hubHead.append(hubClose);
+  const hubTabs=make("nav","race-messenger-hub-tabs"),hubContent=make("div","race-messenger-hub-content");hub.append(hubHead,hubTabs,hubContent);
   const gallery = make("section","race-messenger-gallery"); gallery.hidden=true; gallery.setAttribute("role","dialog"); gallery.setAttribute("aria-modal","true"); gallery.setAttribute("aria-label","Galerija fotografija i videozapisa");
   const galleryHeader=make("header","race-messenger-gallery-header");
   const galleryTitle=make("div","race-messenger-gallery-title"); galleryTitle.append(make("strong","","Galerija zajednice"),make("small","","Fotografije i videozapisi podijeljeni u razgovoru"));
@@ -232,7 +236,7 @@ function mount() {
   footer.append(logout);
   const typingIndicator = make("p","race-messenger-typing",""); typingIndicator.hidden=true;
   chat.append(feed, newMessagesButton, status, statusRetry, typingIndicator, profileBar, announceLabel, replyBar, attachmentPreview, voicePreview, recordingStatus, compose, footer);
-  panel.append(top, welcome, settingsPanel, pinned, auth, chat, gallery, galleryVideoLightbox, lightbox);
+  panel.append(top, welcome, settingsPanel, pinned, auth, chat, hub, gallery, galleryVideoLightbox, lightbox);
   shell.append(launcher, panel);
   document.body.append(shell);
 
@@ -263,6 +267,7 @@ function mount() {
   let currentReply = null;
   let latestGalleryMessages = [];
   let galleryFilter = "all";
+  let hubData={polls:[],events:[]},hubTab="polls";
   let pendingAttachment = null;
   let pendingPreviewObjectUrl = "";
   let voiceRecorder = null, voiceStream = null, voiceChunks = [], voiceBlob = null, voiceObjectUrl = "", voiceStartedAt = 0, voiceClock = null, voiceDiscarding = false;
@@ -1139,6 +1144,26 @@ function mount() {
     } catch(e) { setStatus(e.message || "Poruku nije moguće poslati.", true); }
     finally { busy = false; send.disabled = false; input.disabled = false; input.focus(); }
   });
+  const loadHub=async()=>{hubContent.replaceChildren(make("p","race-messenger-hub-empty","Učitavamo…"));try{const d=await invoke({action:"community_list",session_token:sessionToken});hubData={polls:d.polls||[],events:d.events||[]};drawHub();}catch(e){hubContent.replaceChildren(make("p","race-messenger-hub-empty",e.message||"Greška učitavanja."));}};
+  const drawHub=()=>{
+    hubTabs.replaceChildren();for(const [key,label] of [["polls","Ankete"],["events","Događaji"]]){const b=make("button","race-messenger-hub-tab",label);b.type="button";b.classList.toggle("is-active",hubTab===key);b.onclick=()=>{hubTab=key;drawHub();};hubTabs.append(b);}
+    hubContent.replaceChildren();const create=make("button","race-messenger-hub-create",hubTab==="polls"?"+ Nova anketa":"+ Novi događaj");create.type="button";
+    const form=make("form","race-messenger-hub-form");form.hidden=true;const field=(label,placeholder,max,type="text")=>{const l=make("label","race-messenger-hub-field");l.append(make("span","",label));const i=make("input");i.type=type;i.placeholder=placeholder;i.maxLength=max;i.required=true;l.append(i);form.append(l);return i;};
+    const first=field(hubTab==="polls"?"Pitanje ankete":"Naziv događaja",hubTab==="polls"?"Kada organizujemo trening?":"Zajedničko trčanje",hubTab==="polls"?180:120);
+    let opts=[],desc,loc,dt;
+    if(hubTab==="polls"){for(let n=0;n<2;n++)opts.push(field("Odgovor "+(n+1),"Unesi odgovor",80));const add=make("button","race-messenger-hub-add-option","+ Odgovor");add.type="button";add.onclick=()=>{if(opts.length<6)opts.push(field("Odgovor "+(opts.length+1),"Unesi odgovor",80));};form.append(add);}
+    else{desc=field("Opis","Detalji događaja",500);desc.required=false;loc=field("Lokacija","Mjesto okupljanja",160);dt=field("Datum i vrijeme","",30,"datetime-local");}
+    const submit=make("button","race-messenger-hub-submit","Objavi");submit.type="submit";form.append(submit);create.onclick=()=>form.hidden=!form.hidden;
+    form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;try{if(hubTab==="polls")await invoke({action:"poll_create",session_token:sessionToken,question:first.value,options:opts.map(x=>x.value)});else await invoke({action:"event_create",session_token:sessionToken,title:first.value,description:desc.value,location:loc.value,starts_at:new Date(dt.value).toISOString()});await loadHub();}catch(err){setStatus(err.message||"Objava nije uspjela.",true);}finally{submit.disabled=false;}};
+    hubContent.append(create,form);
+    const items=hubTab==="polls"?hubData.polls:hubData.events;if(!items.length){hubContent.append(make("p","race-messenger-hub-empty",hubTab==="polls"?"Još nema anketa.":"Još nema događaja."));return;}
+    for(const item of items){const card=make("article","race-messenger-hub-card");
+      if(hubTab==="polls"){card.append(make("strong","race-messenger-hub-question",item.question),make("small","race-messenger-hub-by","Objavio/la "+item.owner_label));for(const o of item.options){const b=make("button","race-messenger-hub-vote",o.label+" · "+o.count);b.type="button";b.disabled=item.my_vote!==null;b.classList.toggle("is-selected",item.my_vote===o.index);b.onclick=async()=>{try{await invoke({action:"poll_vote",session_token:sessionToken,poll_id:item.id,option_index:o.index});await loadHub();}catch(e){setStatus(e.message||"Glasanje nije uspjelo.",true);}};card.append(b);}}
+      else{card.append(make("strong","race-messenger-hub-question",item.title),make("p","race-messenger-hub-description",item.description||""),make("small","race-messenger-hub-by",new Date(item.starts_at).toLocaleString("bs-BA")+" · "+item.location+" · "+item.attendee_count+" prijavljenih"));const b=make("button","race-messenger-hub-rsvp",item.attending?"Otkaži prijavu":"Prijavi dolazak");b.type="button";b.onclick=async()=>{try{await invoke({action:"event_rsvp",session_token:sessionToken,event_id:item.id});await loadHub();}catch(e){setStatus(e.message||"Prijava nije uspjela.",true);}};card.append(b);}
+      hubContent.append(card);
+    }
+  };
+  hubButton.addEventListener("click",()=>{hub.hidden=false;loadHub();});hubClose.addEventListener("click",()=>hub.hidden=true);
   const closeGallery = () => { gallery.hidden=true; galleryVideoLightbox.hidden=true; galleryVideo.pause(); galleryVideo.removeAttribute("src"); galleryVideo.load(); galleryButton.focus(); };
   const openGalleryVideo = url => { galleryVideo.src=url; galleryVideoLightbox.hidden=false; galleryVideo.play().catch(()=>{}); };
   const renderGallery = () => {
