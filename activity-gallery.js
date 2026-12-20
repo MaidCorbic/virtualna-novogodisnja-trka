@@ -10,9 +10,7 @@ if (root) {
   const endpoint = SUPABASE_URL + "/functions/v1/public-activity-gallery";
   let busy = false;
   let refreshTimer = 0;
-  let slideTimer = 0;
   let activeIndex = 0;
-  let paused = false;
   let items = [];
 
 
@@ -29,17 +27,6 @@ if (root) {
     const card = cards[activeIndex];
     grid.scrollTo({ left: card.offsetLeft - grid.offsetLeft, behavior: smooth ? "smooth" : "auto" });
     updateCounter();
-  }
-
-  function stopAutoplay() {
-    window.clearInterval(slideTimer);
-    slideTimer = 0;
-  }
-
-  function startAutoplay() {
-    stopAutoplay();
-    if (paused || items.length < 2 || document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    slideTimer = window.setInterval(() => goTo(activeIndex + 1), 4800);
   }
 
   function openLightbox(src, alt) {
@@ -60,13 +47,13 @@ if (root) {
       image.alt = "";
       overlay.append(close, image);
       root.append(overlay);
-      close.addEventListener("click", () => { overlay.hidden = true; startAutoplay(); });
-      overlay.addEventListener("click", (event) => { if (event.target === overlay) { overlay.hidden = true; startAutoplay(); } });
+      close.addEventListener("click", () => { overlay.hidden = true;  });
+      overlay.addEventListener("click", (event) => { if (event.target === overlay) { overlay.hidden = true;  } });
       document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && !overlay.hidden) { overlay.hidden = true; startAutoplay(); }
+        if (event.key === "Escape" && !overlay.hidden) { overlay.hidden = true;  }
       });
     }
-    stopAutoplay();
+    
     const image = overlay.querySelector("img");
     image.src = src;
     image.alt = alt;
@@ -97,6 +84,7 @@ if (root) {
       image.alt = item.display_name ? "Fotografija učesnika " + item.display_name : "Fotografija učesnika Virtualne novogodišnje trke";
       image.loading = "lazy";
       image.decoding = "async";
+      image.fetchPriority = "low";
       image.addEventListener("error", () => {
         card.remove();
         items = items.filter(entry => entry.id !== item.id);
@@ -114,7 +102,7 @@ if (root) {
       grid.append(card);
     });
     updateCounter();
-    startAutoplay();
+    
   }
 
   async function load() {
@@ -152,24 +140,24 @@ if (root) {
     }
   }
 
-  previous?.addEventListener("click", () => { goTo(activeIndex - 1); startAutoplay(); });
-  next?.addEventListener("click", () => { goTo(activeIndex + 1); startAutoplay(); });
+  previous?.addEventListener("click", () => goTo(activeIndex - 1));
+  next?.addEventListener("click", () => goTo(activeIndex + 1));
+  let scrollFrame = 0;
   grid.addEventListener("scroll", () => {
-    const cards = [...grid.querySelectorAll(".activity-gallery-card")];
-    if (!cards.length) return;
-    const nearest = cards.reduce((best, card, index) => {
-      const distance = Math.abs((card.offsetLeft - grid.offsetLeft) - grid.scrollLeft);
-      return distance < best.distance ? { index, distance } : best;
-    }, { index: 0, distance: Infinity });
-    activeIndex = nearest.index;
-    updateCounter();
+    if (scrollFrame) return;
+    scrollFrame = window.requestAnimationFrame(() => {
+      scrollFrame = 0;
+      const cards = grid.querySelectorAll(".activity-gallery-card");
+      if (!cards.length) return;
+      let nearestIndex = 0;
+      let nearestDistance = Infinity;
+      cards.forEach((card, index) => {
+        const distance = Math.abs(card.offsetLeft - grid.offsetLeft - grid.scrollLeft);
+        if (distance < nearestDistance) { nearestDistance = distance; nearestIndex = index; }
+      });
+      activeIndex = nearestIndex;
+      updateCounter();
+    });
   }, { passive: true });
-  root.addEventListener("pointerenter", () => { paused = true; stopAutoplay(); });
-  root.addEventListener("pointerleave", () => { paused = false; startAutoplay(); });
-  root.addEventListener("focusin", () => { paused = true; stopAutoplay(); });
-  root.addEventListener("focusout", (event) => {
-    if (!root.contains(event.relatedTarget)) { paused = false; startAutoplay(); }
-  });
-  document.addEventListener("visibilitychange", () => document.hidden ? stopAutoplay() : startAutoplay());
   load();
 }
