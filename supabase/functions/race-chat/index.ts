@@ -472,6 +472,47 @@ Deno.serve(async (req: Request) => {
       }) });
     }
 
+    if (action === "notifications_list") {
+      const session = await getParticipantSession(body?.session_token);
+      if (session.error) return session.error;
+      const retentionCutoff = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();
+      const { error: cleanupError } = await db.from("race_chat_notifications").delete()
+        .eq("recipient_participant_id", session.participant.id).lt("created_at", retentionCutoff);
+      if (cleanupError) throw cleanupError;
+      const { data: rows, error } = await db.from("race_chat_notifications")
+        .select("id,conversation_id,sender_participant_id,message_preview,created_at,read_at")
+        .eq("recipient_participant_id", session.participant.id)
+        .order("created_at", { ascending: false }).limit(40);
+      if (error) throw error;
+      const senderIds = [...new Set((rows || []).map(row => row.sender_participant_id).filter(Boolean))];
+      const { data: profiles, error: profilesError } = senderIds.length
+        ? await db.from("participants").select("id,participant_code,bib_number,full_name,public_name_consent,chat_avatar_url").in("id", senderIds)
+        : { data: [], error: null };
+      if (profilesError) throw profilesError;
+      const profileMap = Object.fromEntries((profiles || []).map(p => [p.id, p]));
+      return json(200, { success: true, notifications: (rows || []).map(row => {
+        const profile = profileMap[row.sender_participant_id] || {};
+        const publicName = profile.public_name_consent === true ? String(profile.full_name || "").trim() : "";
+        return { id: row.id, conversation_id: row.conversation_id,
+          sender_label: publicName || bibLabel(profile.bib_number, profile.participant_code || "učesnik"),
+          avatar_url: profile.chat_avatar_url || null,
+          message_preview: row.message_preview || "Poslana je nova poruka.",
+          created_at: row.created_at, read_at: row.read_at || null };
+      }) });
+    }
+
+    if (action === "notification_read") {
+      const session = await getParticipantSession(body?.session_token);
+      if (session.error) return session.error;
+      const notificationId = String(body?.notification_id || "");
+      if (!/^[0-9a-f-]{36}$/i.test(notificationId)) return json(400, { error: "Obavijest nije ispravna." });
+      const { data, error } = await db.from("race_chat_notifications").update({ read_at: new Date().toISOString() })
+        .eq("id", notificationId).eq("recipient_participant_id", session.participant.id).is("read_at", null)
+        .select("id").maybeSingle();
+      if (error) throw error;
+      return json(200, { success: true, updated: Boolean(data) });
+    }
+
     if (action === "dm_messages") {
       const session = await getParticipantSession(body?.session_token);
       if (session.error) return session.error;
@@ -692,6 +733,12 @@ Deno.serve(async (req: Request) => {
       const { error: updateError } = await db.from("race_chat_conversations").update({ last_message_at: inserted.created_at }).eq("id", conversationId);
       if (updateError) throw updateError;
       const recipientId = conversation.participant_low === session.participant.id ? conversation.participant_high : conversation.participant_low;
+      const preview = voicePath ? "Glasovna poruka" : messageText.slice(0, 160);
+      const { error: notificationError } = await db.from("race_chat_notifications").insert({
+        recipient_participant_id: recipientId, sender_participant_id: session.participant.id,
+        conversation_id: conversationId, message_id: inserted.id, message_preview: preview
+      });
+      if (notificationError) console.warn("Private message notification could not be stored:", notificationError.message);
       return json(200, { success: true, message: inserted });
     }
 
