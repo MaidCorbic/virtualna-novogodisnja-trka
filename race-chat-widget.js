@@ -1629,13 +1629,32 @@ function mount() {
     const message = input.value.trim();
     hideMentionPicker();
     if ((!message && !pendingAttachment) || !active || busy || voiceBlob || voiceRecorder?.state === "recording") return;
-    busy = true; send.disabled = true; input.disabled = true; setStatus("Šaljemo poruku…");
+    const attachmentToSend = pendingAttachment ? { ...pendingAttachment } : null;
+    const replyToSend = currentReply?.id || null;
+    const announcementToSend = canAnnounce && announceToggle.checked;
+    const sentText = message;
+    busy = true; send.disabled = true; compose.setAttribute("aria-busy", "true");
+    if (!attachmentToSend) {
+      input.value = "";
+      persistDraftMessage();
+    }
+    setStatus("Šaljemo poruku…");
     try {
-      await invoke({ action:"send", session_token:sessionToken, message, reply_to:currentReply?.id||null, attachment_url:pendingAttachment?.url||null, attachment_type:pendingAttachment?.type||null, attachment_name:pendingAttachment?.name||null, is_announcement:canAnnounce&&announceToggle.checked });
+      await invoke({ action:"send", session_token:sessionToken, message:sentText, reply_to:replyToSend, attachment_url:attachmentToSend?.url||null, attachment_type:attachmentToSend?.type||null, attachment_name:attachmentToSend?.name||null, is_announcement:announcementToSend });
       playUiSound("send");
-      input.value = ""; persistDraftMessage(); currentReply=null; replyBar.hidden=true; clearPendingAttachment(); announceToggle.checked=false; await invoke({action:"typing",session_token:sessionToken,typing:false}).catch(()=>{}); await load(); setStatus("Poruka je poslana.");
-    } catch(e) { setStatus(e.message || "Poruku nije moguće poslati.", true); }
-    finally { busy = false; send.disabled = false; input.disabled = false; input.focus(); }
+      if (attachmentToSend) clearPendingAttachment();
+      if (input.value === sentText) input.value = "";
+      persistDraftMessage(); currentReply=null; replyBar.hidden=true; announceToggle.checked=false;
+      void invoke({action:"typing",session_token:sessionToken,typing:false}).catch(()=>{});
+      setStatus("Poruka je poslana.");
+      void load();
+    } catch(e) {
+      if (!attachmentToSend && !input.value) { input.value = sentText; persistDraftMessage(); }
+      setStatus(e.message || "Poruku nije moguće poslati.", true);
+    } finally {
+      busy = false; send.disabled = false; compose.removeAttribute("aria-busy");
+      if (active && !input.disabled) input.focus();
+    }
   });
   const loadHub=async()=>{hubContent.replaceChildren(make("p","race-messenger-hub-empty","Učitavamo…"));try{const d=await invoke({action:"community_list",session_token:sessionToken});hubData={polls:d.polls||[],events:d.events||[]};drawHub();}catch(e){hubContent.replaceChildren(make("p","race-messenger-hub-empty",e.message||"Greška učitavanja."));}};
   const drawHub=()=>{
