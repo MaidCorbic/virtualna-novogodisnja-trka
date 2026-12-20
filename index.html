@@ -2244,8 +2244,13 @@
         <p class="baric-notice__note">Broj stradalih i druge promjenjive podatke namjerno ne navodimo u ovoj memorijalnoj objavi. Za aktuelne informacije pratite nadležne institucije.</p>
       </section>
     </div>
+    <div class="baric-notice__reading-progress" aria-label="Napredak čitanja">
+      <span id="baric-notice-progress-label">Pročitali ste 1 od 6 stranica</span>
+      <progress id="baric-notice-progress" max="6" value="1">1 od 6</progress>
+    </div>
     <nav class="baric-notice__quick-nav" aria-label="Brzi izbor stranice obavještenja" id="baric-notice-quick-nav">
       <span class="baric-notice__quick-label">STRANICE</span>
+      <button type="button" class="baric-notice__restart" id="baric-notice-restart">Početak</button>
       <div class="baric-notice__quick-dots">
         <button type="button" data-notice-jump="0" aria-label="Idi na stranicu 1" aria-current="page"></button>
         <button type="button" data-notice-jump="1" aria-label="Idi na stranicu 2"></button>
