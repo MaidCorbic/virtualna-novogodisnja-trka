@@ -2210,21 +2210,36 @@
 
 
 
-  <aside class="baric-notice" id="baric-notice" role="dialog" aria-label="Kompletan dnevnik izvještaja" aria-modal="true" hidden>
-    <div class="baric-notice__dialog whats-new-dialog">
-      <button type="button" class="baric-notice__close" id="baric-notice-close" aria-label="Zatvori">×</button>
-      <div class="baric-notice__pages whats-new-paper">
-        <section class="baric-notice__page is-active whats-new-content" data-baric-page="0" data-notice-label="DNEVNIK IZVJEŠTAJA" aria-label="Otvori kompletan dnevnik izvještaja">
-          <a class="whats-new-full-link" href="./changelog.html" target="_blank" rel="noopener">OTVORI KOMPLETAN DNEVNIK IZVJEŠTAJA <span aria-hidden="true">→</span></a>
-        </section>
-      </div>
-      <div class="baric-notice__navigation whats-new-actions">
-        <span id="baric-notice-page-count" aria-live="polite">01 / 01</span>
-        <button type="button" id="baric-notice-prev" hidden disabled>Prethodna</button>
-        <button type="button" id="baric-notice-next">Zatvori</button>
-      </div>
+  <aside class="baric-notice report-fullscreen" id="baric-notice" role="dialog" aria-label="Kompletan dnevnik izvještaja" aria-modal="true" hidden>
+    <div class="baric-notice__dialog whats-new-dialog report-fullscreen__dialog">
+      <button type="button" class="baric-notice__close report-fullscreen__close" id="baric-notice-close" aria-label="Zatvori dnevnik izvještaja">×</button>
+      <iframe class="report-fullscreen__frame" src="./changelog.html" title="Kompletan dnevnik izvještaja" loading="eager"></iframe>
     </div>
   </aside>
+  <style id="report-fullscreen-modal-style">
+    #baric-notice.report-fullscreen {
+      position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;
+      max-width:none!important;max-height:none!important;padding:0!important;margin:0!important;
+      z-index:2147483000!important;background:#f5ecd9!important;
+    }
+    #baric-notice.report-fullscreen .report-fullscreen__dialog {
+      position:absolute!important;inset:0!important;width:100vw!important;height:100dvh!important;
+      max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;
+      border:0!important;border-radius:0!important;overflow:hidden!important;
+      transform:none!important;animation:none!important;box-shadow:none!important;
+    }
+    #baric-notice.report-fullscreen .report-fullscreen__frame {
+      display:block!important;width:100%!important;height:100%!important;min-height:100%!important;
+      border:0!important;margin:0!important;padding:0!important;background:#f5ecd9!important;
+    }
+    #baric-notice.report-fullscreen .report-fullscreen__close {
+      position:fixed!important;top:max(12px,env(safe-area-inset-top))!important;right:max(12px,env(safe-area-inset-right))!important;
+      z-index:5!important;width:42px!important;height:42px!important;border-radius:50%!important;
+      background:#123f30!important;color:#fff!important;border:2px solid #d7b978!important;
+      box-shadow:0 3px 14px rgba(0,0,0,.25)!important;
+    }
+    #baric-notice.report-fullscreen .whats-new-actions {display:none!important}
+  </style>
 
 <script type="module" src="./race-chat-widget.js?v=20261220-19"></script>
 <script type="module" src="./race-chat-community.js?v=20261220-04"></script>
