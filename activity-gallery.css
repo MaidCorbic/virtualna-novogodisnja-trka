@@ -435,3 +435,16 @@ html body #activity-gallery .activity-gallery-caption strong:before{
     font-size:14px!important;
   }
 }
+
+
+/* Final caption cleanup: participant names are plain black text without decorative marks. */
+html body #activity-gallery .activity-gallery-caption,
+html body #activity-gallery .activity-gallery-caption strong{
+  color:#111!important;
+  text-align:center!important;
+}
+html body #activity-gallery .activity-gallery-caption strong::before,
+html body #activity-gallery .activity-gallery-caption strong::after{
+  content:none!important;
+  display:none!important;
+}
