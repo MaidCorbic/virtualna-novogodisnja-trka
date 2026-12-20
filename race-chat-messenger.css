@@ -1555,3 +1555,18 @@
  #race-chat-messenger .race-chat-dm-sidebar-head{flex-wrap:wrap}
  #race-chat-messenger .race-chat-notification-panel{padding:8px}
 }
+
+
+/* Editable public runner profile */
+#race-chat-messenger .race-chat-profile-card{max-height:min(88vh,720px);overflow-y:auto}
+#race-chat-messenger .race-chat-profile-details{display:grid;gap:5px;width:100%;padding:10px 12px;border-radius:12px;background:#f2f7f8;text-align:left}
+#race-chat-messenger .race-chat-profile-details[hidden],#race-chat-messenger .race-chat-profile-edit-fields[hidden]{display:none}
+#race-chat-messenger .race-chat-profile-bio,#race-chat-messenger .race-chat-profile-club{margin:0;color:#38586a;font-size:11px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+#race-chat-messenger .race-chat-profile-edit-fields{display:grid;gap:9px;width:100%;padding-top:5px;text-align:left}
+#race-chat-messenger .race-chat-profile-edit-fields>label:not(.race-chat-profile-consent){display:grid;gap:5px;color:#31596b;font-size:10px;font-weight:800}
+#race-chat-messenger .race-chat-profile-bio-input,#race-chat-messenger .race-chat-profile-club-input{width:100%;min-width:0;padding:9px 10px;border:1px solid #d5e2e7;border-radius:9px;background:#fff;color:#29495b;font:500 11px/1.45 Inter,system-ui,sans-serif}
+#race-chat-messenger .race-chat-profile-bio-input{resize:vertical}
+#race-chat-messenger .race-chat-profile-consent{display:flex;align-items:flex-start;gap:7px;color:#58717e;font-size:10px;line-height:1.4}
+#race-chat-messenger .race-chat-profile-consent input{flex:0 0 auto;margin:1px 0 0}
+#race-chat-messenger .race-chat-profile-save{min-height:38px;padding:9px 13px;border:0;border-radius:10px;background:linear-gradient(135deg,#14536d,#16847e);color:#fff;font:800 10px/1 Inter,system-ui,sans-serif;cursor:pointer}
+#race-chat-messenger .race-chat-profile-save:disabled{opacity:.55;cursor:wait}
