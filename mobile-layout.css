@@ -2287,3 +2287,79 @@ input[type="checkbox"] {
       inset 0 1px 0 rgba(255, 255, 255, .10) !important;
   }
 }
+
+
+/* Mobile navigation drawer: keep every section reachable and clear floating controls. */
+@media (max-width:760px) {
+  html body .site-header:not(.is-footer-visible) #glavna-navigacija.is-open,
+  html body .site-header #glavna-navigacija.is-open[aria-hidden="false"] {
+    top:calc(68px + env(safe-area-inset-top, 0px)) !important;
+    left:max(12px, env(safe-area-inset-left, 0px)) !important;
+    right:max(12px, env(safe-area-inset-right, 0px)) !important;
+    width:auto !important;
+    max-height:min(76dvh, calc(100dvh - 92px - env(safe-area-inset-top, 0px))) !important;
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+    overscroll-behavior:contain !important;
+    -webkit-overflow-scrolling:touch !important;
+    scrollbar-width:thin !important;
+    scrollbar-color:rgba(126,153,170,.55) transparent !important;
+    padding:8px 10px calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+    box-sizing:border-box !important;
+    border:1px solid rgba(143,171,192,.34) !important;
+    border-radius:22px !important;
+    box-shadow:0 18px 48px rgba(9,31,48,.24) !important;
+  }
+
+  html body .site-header #glavna-navigacija.is-open .nav-mobile-group {
+    gap:7px !important;
+    padding:9px 2px 12px !important;
+  }
+  html body .site-header #glavna-navigacija.is-open .nav-mobile-heading {
+    padding:7px 10px 5px !important;
+    line-height:1.3 !important;
+  }
+  html body .site-header #glavna-navigacija.is-open .nav-mobile-group > a {
+    justify-content:center !important;
+    min-height:44px !important;
+    padding:10px 12px !important;
+    text-align:center !important;
+    overflow-wrap:anywhere !important;
+    border:1px solid rgba(143,171,192,.22) !important;
+    box-shadow:0 2px 7px rgba(18,48,69,.045) !important;
+    -webkit-tap-highlight-color:transparent !important;
+  }
+  html body .site-header #glavna-navigacija.is-open .nav-mobile-group > a:focus-visible,
+  html body .site-header #glavna-navigacija.is-open .nav-group-settings button:focus-visible {
+    outline:3px solid rgba(215,185,120,.9) !important;
+    outline-offset:2px !important;
+  }
+
+  /* Chat and mascot launchers must not sit on top of navigation links. */
+  html body:has(.site-header #glavna-navigacija.is-open) .race-messenger,
+  html body:has(.site-header #glavna-navigacija.is-open) .pingu-launcher {
+    opacity:0 !important;
+    visibility:hidden !important;
+    pointer-events:none !important;
+    transform:translateY(8px) !important;
+  }
+}
+
+@media (max-width:420px) {
+  html body .site-header #glavna-navigacija.is-open {
+    left:8px !important;
+    right:8px !important;
+    padding-inline:8px !important;
+  }
+  html body .site-header #glavna-navigacija.is-open .nav-mobile-group > a {
+    font-size:11px !important;
+    line-height:1.3 !important;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  html body:has(.site-header #glavna-navigacija.is-open) .race-messenger,
+  html body:has(.site-header #glavna-navigacija.is-open) .pingu-launcher {
+    transition:none !important;
+  }
+}
