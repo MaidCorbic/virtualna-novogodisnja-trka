@@ -207,7 +207,7 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
     if (triggerLabel) triggerLabel.textContent = hasCompletedSurvey() ? t.completedNavLabel : t.navLabel;
     const selectedRating = ratingMode ? ratings[ratingKeys[step]] : null;
     title.textContent = t.title;
-    intro.textContent = t.intro;
+    if (intro) intro.textContent = t.intro;
     stepTitle.textContent = t.step + " " + (step + 1) + " " + t.of + " 5";
     questionStep.textContent = (ratingMode ? (step + 1) + "/4" : "5/5");
     questionTitle.textContent = ratingMode ? t.questions[step] : t.commentTitle;
