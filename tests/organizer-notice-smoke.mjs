@@ -20,6 +20,9 @@ try {
     assert.equal(await desktop.locator("[data-baric-page]:not([hidden])").count(), 1);
   }
   assert.equal(await desktop.locator("#baric-notice-next").isDisabled(), true);
+  // The last-page Next button becomes disabled and may lose focus; focus an enabled
+  // control so keyboard events bubble through the dialog as they do for real users.
+  await desktop.locator("#baric-notice-prev").focus();
   await desktop.keyboard.press("ArrowLeft");
   assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "05 / 06");
   await desktop.keyboard.press("Escape");
