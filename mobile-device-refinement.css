@@ -227,10 +227,18 @@ button, input, select, textarea {
   #glavni-sadrzaj input[type="radio"],
   #prijavi-problem input[type="checkbox"],
   #prijavi-problem input[type="radio"] {
+    box-sizing: border-box !important;
     width: 21px !important;
+    min-width: 21px !important;
+    max-width: 21px !important;
+    inline-size: 21px !important;
+    min-inline-size: 21px !important;
+    max-inline-size: 21px !important;
     height: 21px !important;
     min-height: 21px !important;
+    max-height: 21px !important;
     flex: 0 0 21px !important;
+    flex-shrink: 0 !important;
     margin: 2px 0 !important;
     padding: 0 !important;
     border-radius: 4px !important;
@@ -240,6 +248,22 @@ button, input, select, textarea {
   #prijavi-problem input[type="radio"] {
     border-radius: 50% !important;
   }
+
+  /* Registration consent controls sit in a dedicated card; keep their full
+     touch target even when the label text is long on narrow phones. */
+  #registracijski-obrazac .registration-check > input[type="checkbox"],
+  #registracijski-obrazac .registration-check > input[type="radio"] {
+    box-sizing: border-box !important;
+    width: 21px !important;
+    min-width: 21px !important;
+    max-width: 21px !important;
+    inline-size: 21px !important;
+    min-inline-size: 21px !important;
+    max-inline-size: 21px !important;
+    flex: 0 0 21px !important;
+    flex-shrink: 0 !important;
+    transform: none !important;
+  }
   #glavni-sadrzaj input[type="range"] {
     min-height: 32px !important;
     padding: 8px 0 !important;
@@ -248,6 +272,7 @@ button, input, select, textarea {
   }
 
   #glavni-sadrzaj input[type="file"],
+  #dostava-aktivnosti input[type="file"],
   #prijavi-problem input[type="file"] {
     display: block !important;
     width: 100% !important;
@@ -261,6 +286,7 @@ button, input, select, textarea {
     line-height: 1.4 !important;
   }
   #glavni-sadrzaj input[type="file"]::file-selector-button,
+  #dostava-aktivnosti input[type="file"]::file-selector-button,
   #prijavi-problem input[type="file"]::file-selector-button {
     min-height: 38px !important;
     margin: 0 9px 0 0 !important;
@@ -311,5 +337,21 @@ button, input, select, textarea {
     border-color: #54717d !important;
     background: #244655 !important;
     color: #f0f7f8 !important;
+  }
+}
+
+
+/* Keep the activity proof picker at a real, measurable mobile touch height. */
+@media (max-width: 760px) {
+  #dostava-aktivnosti #activity-submit-form #activity-proof-field input[name="proof"][type="file"] {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-height: 54px !important;
+    height: 54px !important;
+    padding: 7px !important;
+  }
+  #dostava-aktivnosti #activity-submit-form #activity-proof-field input[name="proof"][type="file"]::file-selector-button {
+    min-height: 38px !important;
   }
 }

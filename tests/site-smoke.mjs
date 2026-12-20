@@ -321,10 +321,18 @@ async function inspect(label, contextOptions) {
     contentType: "application/json",
     body: JSON.stringify({ current: { european_aqi: 24 } })
   }));
-  await page.route("https://cuuroeapokapqdxclxku.supabase.co/rest/v1/event_control_settings**", route => route.fulfill({
+  // Keep the public gallery deterministic in local smoke runs and avoid production-origin CORS noise.
+  await page.route("https://cuuroeapokapqdxclxku.supabase.co/functions/v1/public-activity-gallery", route => route.fulfill({
     status: 200,
+    headers: { "access-control-allow-origin": "*" },
     contentType: "application/json",
-    body: JSON.stringify([{
+    body: JSON.stringify({ items: [] })
+  }));
+  await page.route("**/rest/v1/event_control_settings**", route => route.fulfill({
+    status: 200,
+    headers: { "content-range": "0-0/1" },
+    contentType: "application/json",
+    body: JSON.stringify({
       event_name: "Virtualna novogodišnja trka",
       event_start_date: "2026-12-15",
       event_end_date: "2027-01-15",
@@ -333,7 +341,7 @@ async function inspect(label, contextOptions) {
       min_distance_km: 4,
       maintenance_mode: false,
       maintenance_message: ""
-    }])
+    })
   }));
   await page.addInitScript(() => {
     window.addEventListener("error", event => {
@@ -367,6 +375,11 @@ async function inspect(label, contextOptions) {
   });
   await page.goto(base, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.waitForTimeout(1200);
+
+  // Close the scheduled organizer notice before testing other fixed-position controls.
+  const memorialNoticeClose = page.locator("#baric-notice-close");
+  if (await memorialNoticeClose.isVisible()) await memorialNoticeClose.click();
+
   if (label.startsWith("mobile")) {
     const accessibilityButton = page.locator("#nav-a11y-open");
     assert.equal(await accessibilityButton.isVisible(), true, label + ": accessibility control is available in the header");
@@ -426,6 +439,12 @@ async function inspect(label, contextOptions) {
   ]) {
     if (await page.locator(section).count()) {
       await page.locator(section).scrollIntoViewIfNeeded();
+      // Registration is intentionally lazy-loaded by the page's section observer.
+      // Import it explicitly here as well so the smoke test is deterministic on
+      // mobile emulation, where observer callbacks can be delayed by module startup.
+      if (section === "#registracijski-obrazac") {
+        await page.evaluate(() => import("./registration.js?v=20261216-01"));
+      }
       try {
         await page.waitForFunction((selector) => {
           const form = document.querySelector(selector);
@@ -457,10 +476,6 @@ async function inspect(label, contextOptions) {
     if(await menuToggle.isVisible()&&await menuToggle.getAttribute("aria-expanded")!=="true")await menuToggle.click();
     await page.locator("#glavna-navigacija .nav-admin").waitFor({state:"visible",timeout:5000});
   }
-
-  // Dismiss the non-modal memorial notice so it cannot intercept the local form interaction.
-  const memorialNoticeClose = page.locator("#baric-notice-close");
-  if (await memorialNoticeClose.isVisible()) await memorialNoticeClose.click();
 
   // Exercise the local proof preview without sending anything to Supabase.
   const activityFieldset = page.locator("#activity-submit-form fieldset");
@@ -598,7 +613,7 @@ async function inspect(label, contextOptions) {
     leaderboardContentCentered: (() => { const el=document.querySelector("#poredak .leaderboard-heading"); if(!el)return false; const r=el.getBoundingClientRect(); const h=el.querySelector("h3")?.getBoundingClientRect(); const c=el.querySelector(".leaderboard-controls")?.getBoundingClientRect(); return !!h&&!!c&&Math.abs((r.left+r.right)/2-(h.left+h.right)/2)<=6&&Math.abs((r.left+r.right)/2-(c.left+c.right)/2)<=8; })(),
     finisherAwardsCentered: (() => { const el=document.querySelector("#nagrade .finisher-awards-grid"); if(!el)return false; const r=el.getBoundingClientRect(); return r.width>0&&Math.abs((r.left+r.right)/2-window.innerWidth/2)<=6&&r.left>=-1&&r.right<=window.innerWidth+1; })(),
     finisherAwardsDetails: (() => { const el=document.querySelector("#nagrade .finisher-awards-grid"); if(!el)return null; const r=el.getBoundingClientRect(),p=el.parentElement,pr=p?.getBoundingClientRect(); return {left:r.left,right:r.right,width:r.width,viewport:window.innerWidth,parentLeft:pr?.left,parentRight:pr?.right,parentWidth:pr?.width}; })(),
-    finisherAwardsGap: (() => { if(window.innerWidth<=760)return 0;const previous=document.querySelector("#rezultati"),awards=document.querySelector("#nagrade");if(!previous||!awards)return 9999;return Math.round(awards.getBoundingClientRect().top-previous.getBoundingClientRect().bottom); })(),
+    finisherAwardsGap: (() => { if(window.innerWidth<=760)return 0;const previous=document.querySelector("#activity-gallery")||document.querySelector("#rezultati"),awards=document.querySelector("#nagrade");if(!previous||!awards)return 9999;return Math.round(awards.getBoundingClientRect().top-previous.getBoundingClientRect().bottom); })(),
     accessibilityDesktopDetails: (() => { if(window.innerWidth<=760)return null;const button=document.querySelector(".site-header #nav-a11y-open-desktop"),icon=button?.querySelector(".nav-tool-icon"),svg=icon?.querySelector("svg");if(!button||!icon||!svg)return {missing:true};const b=getComputedStyle(button),i=getComputedStyle(icon),r=button.getBoundingClientRect(),ir=icon.getBoundingClientRect();return {display:b.display,width:r.width,height:r.height,radius:b.borderRadius,background:b.backgroundImage,border:b.borderColor,iconWidth:ir.width,iconHeight:ir.height,iconStroke:getComputedStyle(svg).stroke,legacyWidgetPresent:!!document.querySelector(".a11y-widget"),viewport:window.innerWidth}; })(),
     accessibilityDesktopIconOnly: (() => { if(window.innerWidth<=760)return true;const button=document.querySelector(".site-header #nav-a11y-open-desktop"),icon=button?.querySelector(".nav-tool-icon"),svg=icon?.querySelector("svg");if(!button||!icon||!svg||document.querySelector(".a11y-widget"))return false;const b=getComputedStyle(button),r=button.getBoundingClientRect(),ir=icon.getBoundingClientRect();return b.display!=="none"&&r.width>=33&&r.height>=33&&b.borderRadius==="10px"&&ir.width>=17&&ir.height>=17&&getComputedStyle(svg).stroke!=="none"; })(),
     accessibilityMobileHeader: (() => { if(window.innerWidth>760)return true;const button=document.querySelector(".site-header #nav-a11y-open"),instagram=document.querySelector(".site-header .mobile-header-instagram"),header=document.querySelector(".site-header");if(!button||!instagram||!header||document.querySelector(".a11y-widget"))return false;const r=button.getBoundingClientRect(),h=header.getBoundingClientRect(),s=getComputedStyle(button);return button.previousElementSibling===instagram&&s.backgroundImage.includes("linear-gradient")&&s.borderRadius==="50%"&&r.width>=31&&r.height>=31&&r.top>=h.top-1&&r.bottom<=h.bottom+1&&r.left>=0&&r.right<=window.innerWidth; })(),

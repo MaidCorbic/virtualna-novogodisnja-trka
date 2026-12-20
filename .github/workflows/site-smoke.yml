@@ -76,6 +76,9 @@ jobs:
       - name: Run quick activity entry form checks
         if: always()
         run: BASE_URL=http://127.0.0.1:4173/ node tests/activity-quick-entry-smoke.mjs
+      - name: Run responsive mobile form checks
+        if: always()
+        run: BASE_URL=http://127.0.0.1:4173/ node tests/mobile-form-responsive-smoke.mjs
       - name: Run participant progress desktop and mobile checks
         if: always()
         run: BASE_URL=http://127.0.0.1:4173/ node tests/participant-progress-smoke.mjs
