@@ -312,3 +312,91 @@ html body #activity-gallery .activity-gallery-foot{display:none!important}
   html body #activity-gallery .activity-gallery-card img{aspect-ratio:4/4.45!important}
   html body #activity-gallery .activity-gallery-caption{min-height:42px!important;padding:10px 6px 4px!important}
 }
+
+
+/* Compact, transparent gallery: smaller photo tiles and no enclosing background. */
+html body #activity-gallery.activity-gallery-section{
+  width:min(100%,1080px)!important;
+  margin:clamp(28px,4vw,52px) auto!important;
+  padding:22px 18px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html body #activity-gallery .activity-gallery-heading h2,
+html body #activity-gallery .activity-gallery-heading h2 em{
+  color:#fff!important;
+  text-shadow:none!important;
+}
+html body #activity-gallery .activity-gallery-heading{
+  margin:0 auto 18px!important;
+}
+html body #activity-gallery .activity-gallery-eyebrow{
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  padding:0!important;
+  color:#fff!important;
+}
+html body #activity-gallery .activity-gallery-grid{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  gap:14px!important;
+  padding:4px 2px 12px!important;
+}
+html body #activity-gallery .activity-gallery-card{
+  flex:0 0 min(27%,260px)!important;
+  max-width:260px!important;
+  padding:4px!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  border-radius:12px!important;
+  background:transparent!important;
+  box-shadow:0 5px 14px rgba(0,0,0,.12)!important;
+}
+html body #activity-gallery .activity-gallery-card button{
+  padding:0!important;
+  background:transparent!important;
+}
+html body #activity-gallery .activity-gallery-card img{
+  width:100%!important;
+  aspect-ratio:4/4.1!important;
+  object-fit:cover!important;
+  border-radius:8px!important;
+  background:transparent!important;
+}
+html body #activity-gallery .activity-gallery-caption{
+  min-height:34px!important;
+  padding:8px 4px 2px!important;
+  background:transparent!important;
+}
+html body #activity-gallery .activity-gallery-caption strong{
+  font-size:11px!important;
+}
+html body #activity-gallery .activity-gallery-controls button{
+  background:transparent!important;
+}
+@media(max-width:760px){
+  html body #activity-gallery.activity-gallery-section{
+    width:100%!important;
+    margin:24px auto!important;
+    padding:18px 10px!important;
+  }
+  html body #activity-gallery .activity-gallery-heading h2{
+    color:#fff!important;
+    font-size:clamp(28px,8vw,36px)!important;
+  }
+  html body #activity-gallery .activity-gallery-grid{
+    justify-content:flex-start!important;
+    gap:10px!important;
+  }
+  html body #activity-gallery .activity-gallery-card{
+    flex:0 0 min(68vw,230px)!important;
+    max-width:230px!important;
+    padding:4px!important;
+  }
+  html body #activity-gallery .activity-gallery-card img{
+    aspect-ratio:4/4.15!important;
+  }
+}
