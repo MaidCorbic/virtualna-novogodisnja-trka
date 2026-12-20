@@ -426,7 +426,7 @@ Deno.serve(async (req: Request) => {
       }
       const otherIds = [...new Set((conversations || []).map(row => row.participant_low === session.participant.id ? row.participant_high : row.participant_low))];
       const [{ data: profiles, error: profilesError }, { data: lastMessages, error: lastError }, { data: incomingMessages, error: unreadError }, { data: preferenceRows, error: preferencesError }] = await Promise.all([
-        db.from("participants").select("id,participant_code,bib_number,chat_avatar_url,full_name,public_name_consent").in("id", otherIds),
+        db.from("participants").select("id,participant_code,bib_number,chat_avatar_url,full_name,public_name_consent,chat_profile_bio,chat_profile_club,chat_profile_public_consent").in("id", otherIds),
         db.from("race_chat_direct_messages").select("id,conversation_id,body,attachment_type,created_at,sender_participant_id")
           .in("conversation_id", ids).is("deleted_at", null).order("created_at", { ascending: false }).limit(200),
         db.from("race_chat_direct_messages").select("id,conversation_id")
