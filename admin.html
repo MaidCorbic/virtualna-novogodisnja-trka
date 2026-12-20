@@ -20,6 +20,24 @@
   <link rel="stylesheet" href="./admin-sports-dashboard.css?v=20261217-11">
   <link rel="stylesheet" href="./admin-mobile-layout.css?v=20261218-02">
   <link rel="stylesheet" href="./admin-activity-inbox.css?v=20261219-03">
+  <style id="pilot-feedback-admin-styles">
+    .pilot-feedback-admin-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:16px 0 22px}
+    .pilot-feedback-admin-stat{padding:15px;border:1px solid var(--admin-border,#dce4eb);border-radius:14px;background:var(--admin-card,#fff)}
+    .pilot-feedback-admin-stat span{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.72}
+    .pilot-feedback-admin-stat strong{display:block;margin-top:7px;font-size:25px;font-weight:800}
+    .pilot-feedback-admin-stat small{display:block;margin-top:3px;opacity:.72}
+    .pilot-feedback-admin-panel .table-wrap{overflow-x:auto}
+    .pilot-feedback-admin-panel td{min-width:100px;vertical-align:top}
+    .pilot-feedback-admin-panel td:last-child{min-width:240px;white-space:normal}
+    .pilot-feedback-preview{display:grid;gap:9px;margin:18px 0;padding:14px;border:1px solid rgba(45,125,105,.24);border-radius:14px;background:rgba(45,125,105,.07);text-align:left}
+    .pilot-feedback-preview h4{margin:0 0 3px;font-size:14px}
+    .pilot-feedback-preview-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(100,120,130,.16)}
+    .pilot-feedback-preview-row:last-of-type{border-bottom:0}
+    .pilot-feedback-preview-row span{font-size:13px}
+    .pilot-feedback-preview-row strong{font-size:13px;white-space:nowrap}
+    .pilot-feedback-preview-note{margin:4px 0 0;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+  </style>
+  
 </head>
 <body>
   <header class="admin-header">
@@ -98,6 +116,7 @@
       <nav class="admin-quick-nav" aria-label="Brzi pristup administraciji">
         <a href="#admin-participants">Registracije <span id="quick-pending-participants">—</span></a>
         <a href="#admin-work-queue">Operativni zadaci</a>
+        <a href="#admin-pilot-feedback">Ocjene pilot-projekta</a>
         <a href="#admin-race-chat">Zajednički chat</a>
         <a href="#admin-public-notices">Javne objave</a>
         <a href="#admin-clubs">Sportski klubovi</a>
@@ -203,7 +222,15 @@
   </div>
 </section>
 
-<section class="panel data-panel club-center-panel" id="admin-clubs">
+<section class="panel data-panel pilot-feedback-admin-panel" id="admin-pilot-feedback">
+        <div class="section-heading">
+          <div><p class="eyebrow">POVRATNE INFORMACIJE</p><h2>Ocjene pilot-projekta</h2><p class="admin-section-intro">Anonimni odgovori, prosječne ocjene i prijedlozi učesnika. IP adrese se ne prikazuju niti čuvaju u čitljivom obliku.</p></div>
+          <div class="admin-heading-actions"><span class="section-meta" id="pilot-feedback-count">Učitavanje…</span><button class="button button-quiet" id="pilot-feedback-refresh" type="button">Osvježi</button><button class="button button-quiet" id="pilot-feedback-export" type="button">Izvezi CSV</button></div>
+        </div>
+        <div class="pilot-feedback-admin-summary" id="pilot-feedback-summary"><p class="empty-state">Sažetak će biti učitan nakon prijave.</p></div>
+        <div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Zaprimljeno</th><th>Prijava</th><th>Jasnoća pravila</th><th>Slanje aktivnosti</th><th>Ukupno iskustvo</th><th>Jezik</th><th>Prijedlog</th></tr></thead><tbody id="pilot-feedback-body"><tr><td colspan="7" class="empty-cell">Odgovori će biti učitani nakon prijave.</td></tr></tbody></table></div>
+      </section>
+      <section class="panel data-panel club-center-panel" id="admin-clubs">
         <div class="section-heading"><div><p class="eyebrow">SPORTSKA ZAJEDNICA</p><h2>Pregled klubova</h2></div><div class="admin-heading-actions"><span class="section-meta" id="club-center-count">— klubova</span><button class="button button-quiet" id="club-center-export" type="button">Izvezi CSV</button></div></div>
         <p class="table-footnote">Pregled obuhvata odobrene učesnike. Nazivi koji se razlikuju samo po velikim/malim slovima grupišu se zajedno.</p>
         <div class="table-wrap"><table class="admin-enhanced-table"><thead><tr><th>Sportski klub</th><th>Članovi</th><th>Odobreni kilometri</th><th>Države</th><th>Prosjek km / član</th></tr></thead><tbody id="club-center-body"><tr><td colspan="5" class="empty-cell">Podaci će biti učitani.</td></tr></tbody></table></div>

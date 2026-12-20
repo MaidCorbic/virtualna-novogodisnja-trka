@@ -418,6 +418,17 @@
     html body .steps-section .steps-grid-six > article.step-card .step-number { background:#fff!important;color:#263b50!important;border:1px solid rgba(255,255,255,.98)!important; }
   </style>
 
+  <style id="pilot-feedback-preview-styles">
+    .pilot-feedback-preview{display:grid;gap:9px;margin:18px 0;padding:14px;border:1px solid rgba(45,125,105,.24);border-radius:14px;background:rgba(45,125,105,.07);text-align:left}
+    .pilot-feedback-preview[hidden]{display:none!important}
+    .pilot-feedback-preview h4{margin:0 0 3px;font-size:14px}
+    .pilot-feedback-preview-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(100,120,130,.16)}
+    .pilot-feedback-preview-row:last-of-type{border-bottom:0}
+    .pilot-feedback-preview-row span{font-size:13px}
+    .pilot-feedback-preview-row strong{font-size:13px;white-space:nowrap}
+    .pilot-feedback-preview-note{margin:4px 0 0;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+    @media(max-width:480px){.pilot-feedback-preview-row{align-items:flex-start;flex-direction:column;gap:3px}}
+  </style>
 </head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -1897,7 +1908,7 @@
           </details>
           <details class="privacy-card" id="privacy-topic-02">
             <summary><span>02</span><h3>Koji podaci se mogu prikupljati?</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
-            <div class="privacy-card-content"><p>Podaci mogu uključivati ime i prezime, e-mail adresu, mjesto ili državu, broj navršenih godina, potvrdu punoljetnosti, status prijave i jedinstveni učesnički kod. Dobrovoljno se može navesti sportski klub; opcionalni podatak o spolu koristi se samo za internu administraciju i ne prikazuje se javno. Za evidentiranje rezultata obrađuju se vrsta aktivnosti, datum, udaljenost, napomena učesnika i dokaz aktivnosti. Screenshot ili fotografija uz aktivnost ili prijavu problema ostaju dobrovoljni prilozi; prihvataju se JPG, PNG ili WEBP do 6 MB i pohranjuju se privatno. Za potvrdu identiteta pri slanju aktivnosti može se zatražiti jednokratni šestocifreni kod poslan na e-mail adresu iz registracije; kod važi 10 minuta, a kratkotrajni pristup nakon potvrde traje najviše 30 minuta. Prijave su namijenjene punoljetnim osobama, pa se podaci maloljetnika i roditelja/staratelja ne prikupljaju.</p></div>
+            <div class="privacy-card-content"><p>Podaci mogu uključivati ime i prezime, e-mail adresu, mjesto ili državu, broj navršenih godina, potvrdu punoljetnosti, status prijave i jedinstveni učesnički kod. Dobrovoljno se može navesti sportski klub; opcionalni podatak o spolu koristi se samo za internu administraciju i ne prikazuje se javno. Za evidentiranje rezultata obrađuju se vrsta aktivnosti, datum, udaljenost, napomena učesnika i dokaz aktivnosti. Dobrovoljna anketa pilot-projekta bilježi četiri ocjene i opcionalni komentar; za ograničenje ponovljenih odgovora čuva se kriptografski sažetak mrežne IP adrese, a ne sama IP adresa. Screenshot ili fotografija uz aktivnost ili prijavu problema ostaju dobrovoljni prilozi; prihvataju se JPG, PNG ili WEBP do 6 MB i pohranjuju se privatno. Za potvrdu identiteta pri slanju aktivnosti može se zatražiti jednokratni šestocifreni kod poslan na e-mail adresu iz registracije; kod važi 10 minuta, a kratkotrajni pristup nakon potvrde traje najviše 30 minuta. Prijave su namijenjene punoljetnim osobama, pa se podaci maloljetnika i roditelja/staratelja ne prikupljaju.</p></div>
           </details>
           <details class="privacy-card" id="privacy-topic-03">
             <summary><span>03</span><h3>U koje svrhe se podaci obrađuju?</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
@@ -2041,6 +2052,7 @@
         <span class="pilot-feedback-success-icon" aria-hidden="true">★</span>
         <h3>Hvala na izdvojenom vremenu!</h3>
         <p>Tvoje ocjene su zabilježene. Pomoći će nam da unaprijedimo naredno izdanje trke.</p>
+        <div class="pilot-feedback-preview" id="pilot-feedback-preview" hidden aria-live="polite"></div>
         <button type="button" class="pilot-feedback-next">Zatvori</button>
       </div>
     </form>
@@ -2070,7 +2082,7 @@
 
 <script type="module">
     // Feedback dialog is non-critical; load it when the browser is idle.
-    const loadFeedback = () => import("./pilot-feedback.js?v=20261205-02").catch(() => {});
+    const loadFeedback = () => import("./pilot-feedback.js?v=20261220-01").catch(() => {});
     if ("requestIdleCallback" in window) {
       window.requestIdleCallback(loadFeedback, { timeout: 2200 });
     } else {
