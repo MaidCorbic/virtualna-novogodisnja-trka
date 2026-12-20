@@ -948,3 +948,5 @@
 #baric-notice .baric-notice__reading-tools button[aria-pressed=true] { background:#ead5a9!important; border-color:#947044!important; }
 #baric-notice .baric-notice__reading-tools button[hidden] { display:none!important; }
 @media(max-width:520px) { #baric-notice .baric-notice__reading-tools { gap:5px!important; } #baric-notice .baric-notice__reading-tools button { padding:7px 8px!important; } }
+
+#baric-notice #baric-notice-action-status { flex-basis:100%!important; color:#f0d7ae!important; font:12px/1.4 Inter,system-ui,sans-serif!important; }
