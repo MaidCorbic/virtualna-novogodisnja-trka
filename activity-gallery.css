@@ -460,3 +460,28 @@ html body #activity-gallery .activity-gallery-grid::-webkit-scrollbar{
   width:0!important;
   height:0!important;
 }
+
+
+/* Show the gallery scrollbar on desktop, hide it only on mobile. */
+@media (min-width:761px){
+  html body #activity-gallery .activity-gallery-grid{
+    scrollbar-width:thin!important;
+    -ms-overflow-style:auto!important;
+  }
+  html body #activity-gallery .activity-gallery-grid::-webkit-scrollbar{
+    display:block!important;
+    width:auto!important;
+    height:8px!important;
+  }
+}
+@media (max-width:760px){
+  html body #activity-gallery .activity-gallery-grid{
+    scrollbar-width:none!important;
+    -ms-overflow-style:none!important;
+  }
+  html body #activity-gallery .activity-gallery-grid::-webkit-scrollbar{
+    display:none!important;
+    width:0!important;
+    height:0!important;
+  }
+}
