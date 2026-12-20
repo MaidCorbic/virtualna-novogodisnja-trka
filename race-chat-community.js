@@ -247,6 +247,9 @@ function mount({ invoke, sessionToken }) {
     el("strong", "", "Privatni razgovori"),
     el("small", "", "Razgovori jedan-na-jedan")
   );
+  const myProfileButton = el("button", "race-chat-my-profile", "Moj profil");
+  myProfileButton.type = "button";
+  dmSidebarHead.append(myProfileButton);
   const dmStartForm = el("form", "race-chat-dm-start");
   dmStartForm.setAttribute("aria-busy", "false");
   const participantCode = el("input", "race-chat-dm-start-input");
@@ -282,6 +285,26 @@ function mount({ invoke, sessionToken }) {
   );
   const dmWindow = el("section", "race-chat-dm-window");
   dmWindow.hidden = true;
+  const profileDialog = el("div", "race-chat-profile-dialog");
+  profileDialog.hidden = true;
+  profileDialog.setAttribute("role", "dialog");
+  profileDialog.setAttribute("aria-modal", "true");
+  profileDialog.setAttribute("aria-label", "Profil učesnika");
+  const profileCard = el("section", "race-chat-profile-card");
+  const profileClose = el("button", "race-chat-profile-close", "×");
+  profileClose.type = "button";
+  profileClose.setAttribute("aria-label", "Zatvori profil");
+  const profileAvatar = el("span", "race-chat-profile-avatar", "T");
+  const profileName = el("strong", "race-chat-profile-name", "Trkač");
+  const profileBib = el("small", "race-chat-profile-bib", "Učesnik trke");
+  const profileNote = el("p", "race-chat-profile-note", "");
+  const profileEdit = el("label", "race-chat-profile-edit", "Promijeni profilnu fotografiju");
+  const profileFile = el("input", "race-chat-profile-file");
+  profileFile.type = "file";
+  profileFile.accept = "image/jpeg,image/png,image/webp";
+  profileEdit.append(profileFile);
+  profileCard.append(profileClose, profileAvatar, profileName, profileBib, profileNote, profileEdit);
+  profileDialog.append(profileCard);
   const dmHeader = el("header", "race-chat-dm-header");
   const dmBack = el("button", "race-chat-dm-back", "‹");
   dmBack.type = "button";
@@ -318,7 +341,7 @@ function mount({ invoke, sessionToken }) {
   dmSend.type = "submit";
   dmSend.setAttribute("aria-label", "Pošalji privatnu poruku");
   dmCompose.append(dmInput, voiceButton, dmSend);
-  dmWindow.append(dmHeader, dmFeed, dmStatus, dmRetry, dmCompose);
+  dmWindow.append(dmHeader, dmFeed, dmStatus, dmRetry, dmCompose, profileDialog);
   dmMain.append(dmEmpty, dmWindow);
   const dmLayout = el("div", "race-chat-dm-layout");
   dmLayout.append(dmSidebar, dmMain);
@@ -334,6 +357,8 @@ function mount({ invoke, sessionToken }) {
   let currentTab = "group";
   let currentConversation = "";
   let conversations = [];
+  let myProfile = null;
+  let profileReturnFocus = null;
   let conversationRequestSequence = 0;
   let currentDmFilter = "all";
   let conversationSearchQuery = "";
@@ -575,6 +600,7 @@ function mount({ invoke, sessionToken }) {
     const result = await invoke({ action: "dm_list", session_token: sessionToken });
     if (isAborted() || requestSequence !== conversationRequestSequence) return;
     conversations = Array.isArray(result.conversations) ? result.conversations : [];
+    myProfile = result.my_profile || myProfile;
     renderConversationList();
   }
 
@@ -776,6 +802,53 @@ function mount({ invoke, sessionToken }) {
     void loadDmMessages(true).catch(error => setStatus(error.message || "Poruke nisu dostupne.", true)).finally(() => { dmRetry.disabled = false; });
   });
 
+  function showProfile(profile, isMine = false, trigger = null) {
+    if (!profile) return;
+    profileReturnFocus = trigger || document.activeElement;
+    profileName.textContent = profile.label || "Trkač";
+    profileBib.textContent = profile.bib_number ? "Startni broj: " + profile.bib_number : "Učesnik trke";
+    profileNote.textContent = profile.public_name_consent === true && profile.public_name
+      ? "Ime je javno prikazano uz saglasnost učesnika."
+      : "Ime i dodatni lični podaci nisu javno prikazani.";
+    profileAvatar.replaceChildren();
+    if (profile.avatar_url) {
+      const image = el("img"); image.src = profile.avatar_url; image.alt = ""; image.loading = "lazy"; profileAvatar.append(image);
+    } else profileAvatar.textContent = avatarInitial(profile.label);
+    profileEdit.hidden = !isMine;
+    profileFile.value = "";
+    profileDialog.hidden = false;
+    profileClose.focus();
+  }
+  function closeProfile() {
+    profileDialog.hidden = true;
+    const target = profileReturnFocus; profileReturnFocus = null;
+    if (target?.isConnected) target.focus({ preventScroll: true });
+  }
+  myProfileButton.addEventListener("click", () => myProfile ? showProfile(myProfile, true, myProfileButton) : setStatus("Profil trenutno nije dostupan.", true));
+  profileClose.addEventListener("click", closeProfile);
+  profileDialog.addEventListener("click", event => { if (event.target === profileDialog) closeProfile(); });
+  profileDialog.addEventListener("keydown", event => { if (event.key === "Escape") closeProfile(); });
+  profileFile.addEventListener("change", async () => {
+    const file = profileFile.files?.[0];
+    if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 2 * 1024 * 1024) {
+      setStatus("Odaberi JPG, PNG ili WebP sliku do 2 MB.", true); profileFile.value = ""; return;
+    }
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const result = await invoke({ action: "avatar_upload", session_token: sessionToken, mime_type: file.type, image_base64: String(reader.result || "") });
+        if (isAborted()) return;
+        myProfile.avatar_url = result.avatar_url;
+        const image = el("img"); image.src = result.avatar_url; image.alt = ""; profileAvatar.replaceChildren(image);
+        setStatus("Profilna fotografija je ažurirana.");
+        await loadConversations();
+      } catch (error) { setStatus(error.message || "Fotografiju nije moguće sačuvati.", true); }
+    };
+    reader.onerror = () => setStatus("Odabranu fotografiju nije moguće pročitati.", true);
+    reader.readAsDataURL(file);
+  });
+
   async function openConversation(id, label, avatarUrl = "") {
     if (currentConversation && currentConversation !== id) saveDmDraft();
     currentConversation = id;
@@ -811,6 +884,17 @@ function mount({ invoke, sessionToken }) {
     }
   }
 
+  dmIdentity.setAttribute("role", "button");
+  dmIdentity.tabIndex = 0;
+  dmIdentity.setAttribute("aria-label", "Otvori profil učesnika");
+  const openCurrentProfile = () => {
+    const profile = conversations.find(item => item.id === currentConversation);
+    if (profile) showProfile(profile, false, dmIdentity);
+  };
+  dmIdentity.addEventListener("click", openCurrentProfile);
+  dmIdentity.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openCurrentProfile(); }
+  });
   dmBack.addEventListener("click", showConversationList);
 
   searchForm.addEventListener("submit", async event => {
@@ -1034,6 +1118,7 @@ function mount({ invoke, sessionToken }) {
 
   const cleanup = () => {
     saveDmDraft();
+    profileDialog.hidden = true;
     dmAttachmentCache.clear();
     if (heartbeatTimer) clearInterval(heartbeatTimer);
     if (privatePoller) clearInterval(privatePoller);

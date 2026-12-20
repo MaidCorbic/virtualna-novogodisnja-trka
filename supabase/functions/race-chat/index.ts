@@ -89,7 +89,7 @@ Deno.serve(async (req: Request) => {
         return { error: json(403, { error: "Za chat je potreban odobren status prijave." }) };
       }
       const { data: participant, error: participantError } = await db.from("participants")
-        .select("id,participant_code,bib_number,chat_avatar_url,registration_status")
+        .select("id,participant_code,bib_number,chat_avatar_url,full_name,public_name_consent,registration_status")
         .eq("participant_code", String(record.participant_code))
         .eq("registration_status", "approved")
         .maybeSingle();
@@ -145,7 +145,7 @@ Deno.serve(async (req: Request) => {
         return { error: json(401, { error: "Chat sesija je istekla. Ponovo provjeri svoj status prijave." }) };
       }
       const { data: participant, error: participantError } = await db.from("participants")
-        .select("id,participant_code,bib_number,chat_avatar_url,registration_status")
+        .select("id,participant_code,bib_number,chat_avatar_url,full_name,public_name_consent,registration_status")
         .eq("id", session.participant_id).eq("registration_status", "approved").maybeSingle();
       if (participantError || !participant?.id) return { error: json(403, { error: "Pristup chatu više nije dostupan." }) };
       return { participant, senderLabel: bibLabel(participant.bib_number, participant.participant_code) };
@@ -163,7 +163,7 @@ Deno.serve(async (req: Request) => {
       const email = String(authData?.user?.email || "").trim().toLowerCase();
       if (authError || !email) return { error: json(401, { error: "E-mail prijava nije potvrđena. Otvori link koji smo poslali na e-mail." }) };
       const { data: participant, error: participantError } = await db.from("participants")
-        .select("id,participant_code,bib_number,chat_avatar_url,registration_status")
+        .select("id,participant_code,bib_number,chat_avatar_url,full_name,public_name_consent,registration_status")
         .eq("email", email).eq("registration_status", "approved").maybeSingle();
       if (participantError || !participant?.id) {
         return { error: json(403, { error: "Ova e-mail adresa nije povezana s odobrenom prijavom za trku." }) };
@@ -413,10 +413,17 @@ Deno.serve(async (req: Request) => {
         .order("last_message_at", { ascending: false }).limit(50);
       if (conversationsError) throw conversationsError;
       const ids = (conversations || []).map(row => row.id);
-      if (!ids.length) return json(200, { success: true, conversations: [] });
+      if (!ids.length) {
+        const ownPublicName = session.participant.public_name_consent === true ? String(session.participant.full_name || "").trim() : "";
+        return json(200, { success: true, my_profile: {
+          label: ownPublicName || bibLabel(session.participant.bib_number, session.participant.participant_code),
+          bib_number: session.participant.bib_number || null,
+          avatar_url: session.participant.chat_avatar_url || null
+        }, conversations: [] });
+      }
       const otherIds = [...new Set((conversations || []).map(row => row.participant_low === session.participant.id ? row.participant_high : row.participant_low))];
       const [{ data: profiles, error: profilesError }, { data: lastMessages, error: lastError }, { data: incomingMessages, error: unreadError }, { data: preferenceRows, error: preferencesError }] = await Promise.all([
-        db.from("participants").select("id,participant_code,bib_number,chat_avatar_url").in("id", otherIds),
+        db.from("participants").select("id,participant_code,bib_number,chat_avatar_url,full_name,public_name_consent").in("id", otherIds),
         db.from("race_chat_direct_messages").select("id,conversation_id,body,attachment_type,created_at,sender_participant_id")
           .in("conversation_id", ids).is("deleted_at", null).order("created_at", { ascending: false }).limit(200),
         db.from("race_chat_direct_messages").select("id,conversation_id")
@@ -446,11 +453,18 @@ Deno.serve(async (req: Request) => {
       const profileMap = Object.fromEntries((profiles || []).map(p => [p.id, p]));
       const lastMap: Record<string, any> = {};
       for (const message of lastMessages || []) if (!lastMap[message.conversation_id]) lastMap[message.conversation_id] = message;
-      return json(200, { success: true, conversations: (conversations || []).map(c => {
+      const ownPublicName = session.participant.public_name_consent === true ? String(session.participant.full_name || "").trim() : "";
+      return json(200, { success: true, my_profile: {
+        label: ownPublicName || bibLabel(session.participant.bib_number, session.participant.participant_code),
+        bib_number: session.participant.bib_number || null,
+        avatar_url: session.participant.chat_avatar_url || null
+      }, conversations: (conversations || []).map(c => {
         const otherId = c.participant_low === session.participant.id ? c.participant_high : c.participant_low;
         const p = profileMap[otherId] || {};
         const last = lastMap[c.id];
-        return { id: c.id, participant_code: p.participant_code || "", label: bibLabel(p.bib_number, p.participant_code || "učesnik"),
+        const publicName = p.public_name_consent === true ? String(p.full_name || "").trim() : "";
+        return { id: c.id, participant_code: p.participant_code || "", label: publicName || bibLabel(p.bib_number, p.participant_code || "učesnik"),
+          bib_number: p.bib_number || null, public_name: publicName || null, public_name_consent: p.public_name_consent === true,
           avatar_url: p.chat_avatar_url || null, last_message: last ? (last.attachment_type === "voice" ? "Glasovna poruka" : last.body) : "",
           last_message_at: last?.created_at || c.last_message_at, unread_count: unreadByConversation[c.id] || 0,
           is_favorite: preferenceMap[c.id]?.is_favorite === true, is_archived: preferenceMap[c.id]?.is_archived === true,
