@@ -308,3 +308,8 @@ assert.ok(widget.includes("v: .105") && widget.includes("v: .095") && widget.inc
 assert.ok(widget.includes('compose.setAttribute("aria-busy", "true")') && widget.includes("void load();"), "Sending must not wait for the conversation refresh before completing the send interaction");
 assert.ok(!widget.includes('busy = true; send.disabled = true; input.disabled = true; setStatus("Šaljemo poruku…");'), "The composer input must remain available while a message is being sent");
 assert.ok(messengerCss.includes("border-radius:50%!important") && messengerCss.includes("aspect-ratio:1/1!important"), "The send button must render as a circular control");
+
+
+assert.ok(widget.includes("const hasPhotoAttachment = Boolean(item.attachment_url") && widget.indexOf("messageContent.append(image)") < widget.indexOf("messageContent.append(messageBody)"), "Photo attachments must render above their caption text in the same message bubble");
+assert.ok(messengerCss.includes("width:fit-content!important") && messengerCss.includes(":has(.race-messenger-attachment-preview)"), "Photo message bubbles must follow the natural width of their image and caption");
+assert.ok(messengerCss.includes("max-width:min(100%,210px)!important") && messengerCss.includes("max-height:230px!important"), "Photo previews must be comfortably sized without stretching the bubble");
