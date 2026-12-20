@@ -4,49 +4,175 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123d31">
-  <title>Dnevnik izmjena · Virtualna novogodišnja trka</title>
+  <title>Kompletan dnevnik razvoja · Virtualna novogodišnja trka</title>
   <style>
     :root{color-scheme:light;--ink:#30352e;--green:#174b39;--gold:#b99558;--paper:#fbf5e8}
     *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
     body{margin:0;min-height:100vh;padding:32px 16px;background:radial-gradient(ellipse at 50% 0,#284b45,#101f2c 70%);color:var(--ink);font:15px/1.85 "Courier New",monospace}
-    main{position:relative;max-width:820px;margin:0 auto;padding:clamp(28px,6vw,64px);border:1px solid #d2b77f;border-radius:5px;background:repeating-linear-gradient(to bottom,transparent 0 35px,rgba(91,119,128,.11) 35px 36px),linear-gradient(110deg,#fffaf0,var(--paper) 60%,#f4ead6);box-shadow:0 24px 70px #0008}
+    main{position:relative;max-width:900px;margin:0 auto;padding:clamp(28px,6vw,64px);border:1px solid #d2b77f;border-radius:5px;background:repeating-linear-gradient(to bottom,transparent 0 35px,rgba(91,119,128,.09) 35px 36px),linear-gradient(110deg,#fffaf0,var(--paper) 60%,#f4ead6);box-shadow:0 24px 70px #0008}
     main:before{content:"";position:absolute;inset:10px;border:1px solid #c7aa72;pointer-events:none}
     .kicker{font:700 11px/1.5 "Courier New",monospace;letter-spacing:.18em;color:#8b6d3d}
-    h1{margin:12px 0 8px;color:var(--green);font:700 clamp(32px,7vw,49px)/1.18 "Courier New",monospace;letter-spacing:-.055em;text-shadow:1px 1px 0 #fff8e9,2px 3px 0 rgba(23,75,57,.08)}
-    .intro{max-width:62ch;color:#665b4b}
-    article{position:relative;padding:22px 18px 20px;margin:18px 0;border:1px solid rgba(185,149,88,.32);border-left:3px solid var(--gold);background:rgba(255,252,244,.48);box-shadow:0 5px 14px rgba(93,73,42,.055)}
-    article h2{margin:0 0 8px;color:#244b3a;font:700 21px/1.3 "Courier New",monospace}
-    article p{margin:9px 0;font:14px/1.85 "Courier New",monospace;color:#454239}article p strong,.intro strong,.signoff strong{color:#174b39;font-weight:900;text-shadow:.25px 0 currentColor}article h2{font-size:20px} .date{font:700 10px/1.6 "Courier New",monospace;letter-spacing:.14em} .intro{font:14px/1.85 "Courier New",monospace} .signoff{margin-top:25px;padding-top:15px;border-top:1px dashed rgba(117,95,61,.38);font:13px/1.8 "Courier New",monospace;color:#174b39}
-    .date{font:700 10px/1.4 system-ui,sans-serif;letter-spacing:.12em;color:#997644}
+    h1{margin:12px 0 8px;color:var(--green);font:700 clamp(31px,7vw,49px)/1.18 "Courier New",monospace;letter-spacing:-.055em;text-shadow:1px 1px 0 #fff8e9,2px 3px 0 rgba(23,75,57,.08)}
+    .intro{max-width:70ch;color:#665b4b;font-size:14px}
+    .summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0}
+    .summary div{padding:12px;border:1px solid rgba(185,149,88,.45);background:rgba(255,252,244,.68)}
+    .summary strong{display:block;color:var(--green);font-size:18px}
+    .summary span{font-size:10px;letter-spacing:.08em;color:#75684f}
+    nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 30px}
+    nav a{padding:6px 10px;border:1px solid rgba(23,75,57,.25);background:#fff9eb;color:var(--green);font-size:11px;font-weight:700;text-decoration:none}
+    article{position:relative;padding:22px 20px 20px;margin:18px 0;border:1px solid rgba(185,149,88,.38);border-left:4px solid var(--gold);background:rgba(255,252,244,.62);box-shadow:0 5px 14px rgba(93,73,42,.055);scroll-margin-top:18px}
+    article h2{margin:3px 0 10px;color:#244b3a;font:700 22px/1.3 "Courier New",monospace}
+    article h3{margin:17px 0 5px;color:#795f36;font-size:13px}
+    article p,article li{font-size:13px;line-height:1.85;color:#454239}
+    article p{margin:8px 0}
+    article ul{margin:5px 0 8px;padding-left:22px}
+    article strong,.intro strong,.signoff strong{color:#174b39;font-weight:900}
+    .date{font:700 10px/1.4 system-ui,sans-serif;letter-spacing:.14em;color:#997644}
+    .tag{display:inline-block;margin:3px 4px 0 0;padding:3px 7px;border-radius:2px;background:#e9dfc9;color:#315542;font-size:9px;font-weight:700;letter-spacing:.04em}
+    .note{padding:12px 14px;border-left:3px solid #557c67;background:rgba(222,233,218,.45);font-size:12px}
+    .signoff{margin-top:25px;padding-top:15px;border-top:1px dashed rgba(117,95,61,.38);font-size:13px;color:#174b39}
     a{color:#245d65;text-decoration-thickness:1px;text-underline-offset:3px}
     .back{display:inline-block;margin-top:22px;padding:10px 16px;border:1px solid #b99558;border-radius:3px;background:#174b39;color:#fff5df;text-decoration:none;font:700 12px "Courier New",monospace}
-    @media(max-width:520px){body{padding:12px 8px}main{padding:28px 22px}article h2{font-size:17px}article{padding:17px 14px}}
+    @media(max-width:560px){body{padding:12px 8px}main{padding:27px 20px}.summary{grid-template-columns:1fr 1fr}.summary div:last-child{grid-column:1/-1}article{padding:17px 14px}article h2{font-size:18px}article p,article li{font-size:12px}nav{gap:6px}}
   </style>
 </head>
 <body>
   <main>
-    <div class="kicker">VIRTUALNA NOVOGODIŠNJA TRKA · DNEVNIK PROJEKTA</div>
-    <h1>Dnevnik izmjena</h1>
-    <p class="intro"><strong>Pregled najvažnijih unapređenja platforme, novih funkcionalnosti i važnih ispravki.</strong> Dnevnik se dopunjava kako se projekat razvija.</p>
-    <article>
+    <div class="kicker">VIRTUALNA NOVOGODIŠNJA TRKA · ARHIVA PROJEKTA</div>
+    <h1>Kompletan dnevnik razvoja</h1>
+    <p class="intro"><strong>Hronološki pregled razvoja platforme od 14. do 20. decembra 2026.</strong> Sadržaj je sažet iz historije izmjena glavne grane projekta. Povezani tehnički commitovi objedinjeni su u funkcionalne cjeline kako bi dnevnik bio čitljiv, bez ponavljanja svake pojedinačne promjene cache verzije ili testnog koraka.</p>
+
+    <div class="summary">
+      <div><strong>7 dana</strong><span>OBUHVAĆEN PERIOD</span></div>
+      <div><strong>14–20.12.2026.</strong><span>DATUMI RAZVOJA</span></div>
+      <div><strong>Glavna grana</strong><span>IZVOR: GITHUB HISTORIJA</span></div>
+    </div>
+
+    <nav aria-label="Brzi pregled po danima">
+      <a href="#dan20">20. decembar</a><a href="#dan19">19. decembar</a><a href="#dan18">18. decembar</a><a href="#dan17">17. decembar</a><a href="#dan16">16. decembar</a><a href="#dan15">15. decembar</a><a href="#dan14">14. decembar</a>
+    </nav>
+
+    <article id="dan20">
       <div class="date">20. DECEMBAR 2026.</div>
-      <h2>Ugodnije korištenje na telefonu</h2>
-      <p><strong>Prikaz na različitim ekranima</strong> prilagođen je tako da sadržaj ostane pregledan. Poboljšana je <strong>čitljivost obrazaca</strong> i povećane su dodirne površine važnih kontrola.</p>
-      <p><strong>Prilaganje dokaza aktivnosti</strong> dobilo je pregledniji prikaz i jasnije dugme za odabir datoteke. Dodane su <strong>automatske regresijske provjere</strong> za prelamanje sadržaja, dimenzije kontrola i greške u pregledniku.</p>
+      <h2>Chat, zajednica, profili i završno dotjerivanje platforme</h2>
+      <span class="tag">RACE CHAT</span><span class="tag">MOBILNI PRIKAZ</span><span class="tag">PROFILI</span><span class="tag">DNEVNIK</span>
+      <h3>Razgovor i poruke</h3>
+      <ul>
+        <li>Unaprijeđen je izgled chat balončića, poravnanje pošiljaoca i avatara te prilagođavanje širine sadržaju poruke.</li>
+        <li>Dodano je slanje poruke tipkom Enter na podržanim prikazima, kružno dugme za slanje i brže slanje bez nepotrebnog čekanja na osvježavanje razgovora.</li>
+        <li>Različiti zvučni signali koriste se za slanje i prijem poruka, uz doradu kontrola zvuka.</li>
+        <li>Fotografije su postavljene iznad teksta/opisa unutar iste poruke, a okvir poruke prilagođava se sadržaju. Poboljšani su i prikazi poruka koje sadrže samo sliku.</li>
+        <li>Dodane su grupne oznake spominjanja sa automatskim prijedlozima, isticanjem i obavijestima; uvedeno je sigurno čuvanje i istek starih obavijesti.</li>
+        <li>Dodani su sačuvane poruke, kopiranje, nacrti poruka, ankete, događaji, kratki videozapisi i zajednička galerija medija.</li>
+      </ul>
+      <h3>Profili i izgled</h3>
+      <ul>
+        <li>Unaprijeđeno je uređivanje profilne fotografije, izrezivanje i zumiranje te trenutno prikazivanje nove fotografije nakon promjene.</li>
+        <li>Dodani su kvadratni avatari i izbor od 20 animiranih okvira profila, uz poštovanje postavke smanjenog kretanja.</li>
+        <li>Uređene su postavke izgleda chata: palete, pozadine, gradijenti, kontrast, obrasci i vraćanje preporučenog izgleda.</li>
+        <li>Unaprijeđeni su javni profili takmičara, historija rezultata, mobilni prikaz profila i položaj pokretača chata.</li>
+      </ul>
+      <h3>Galerija i obavijesti</h3>
+      <ul>
+        <li>Galerija aktivnosti dobila je poboljšano učitavanje fotografija, WebP sličice, automatsko prikazivanje, urednije opise i mobilni prikaz.</li>
+        <li>Preuređene su obavijesti organizatora i dizajn obavijesne kartice.</li>
+        <li>Umjesto višestranične obavijesne knjige uveden je jednokratni prozor „Šta je novo?“ i javna stranica dnevnika izmjena.</li>
+        <li>Istaknuti su naslov i uvod dnevnika, a tipografija je usklađena sa izgledom pisaće mašine i naglašenim ključnim informacijama.</li>
+      </ul>
     </article>
-    <article>
+
+    <article id="dan19">
+      <div class="date">19. DECEMBAR 2026.</div>
+      <h2>Race Chat 2.0, Pingu 9.0, galerija i mobilno iskustvo</h2>
+      <span class="tag">ZAJEDNICA</span><span class="tag">PINGU</span><span class="tag">GALERIJA</span><span class="tag">RESPONZIVNOST</span>
+      <ul>
+        <li>Postavljena je nova vizuelna osnova Race Chat 2.0 sa tamnom noćnom temom, prilagođenim bojama i preglednijim porukama.</li>
+        <li>Chat je proširen privatnim razgovorima, ulaznim sandučićem nepročitanih poruka, profilima trkača, statusima/objavama, obavijestima i kontrolama privatnosti.</li>
+        <li>Dodani su glasovni i kratki video sadržaji, zajednička galerija, ankete i događaji; poboljšani su mobilni raspored, skrolovanje i dimenzije medija.</li>
+        <li>Uvedeni su javni profili takmičara i pregled verificirane historije rezultata.</li>
+        <li>Galerija aktivnosti je unaprijeđena: dostupnost fotografija, učitavanje, automatske WebP sličice, opisi i prikaz na telefonu.</li>
+        <li>Mobilna navigacija, javna rang-lista, sekcija čestih pitanja, kartice učesničkog procesa i prikaz početne stranice dodatno su prilagođeni manjim ekranima.</li>
+        <li>Pingu je dobio bogatiji sadržaj, raznovrsnije odgovore, zanimljivosti, bolje razumijevanje konteksta i dotjerane kontrole razgovora.</li>
+        <li>Dodane su provjere pristupačnosti i stabilnosti: tastaturna navigacija, vraćanje fokusa, podrška za smanjeno kretanje, zaštita od zastarjelih odgovora i nepotrebnog pozadinskog učitavanja.</li>
+      </ul>
+    </article>
+
+    <article id="dan18">
+      <div class="date">18. DECEMBAR 2026.</div>
+      <h2>Pingu kao interaktivni vodič i unapređenje administracije</h2>
+      <span class="tag">PINGU</span><span class="tag">ADMINISTRACIJA</span><span class="tag">DIPLOME</span>
+      <ul>
+        <li>Pingu je razvijan kroz više verzija u interaktivnog vodiča za trku, sa provjerenim informacijama o pravilima, rokovima, čestim pitanjima i zbirnim statistikama.</li>
+        <li>Dodani su dnevnik, coaching elementi, izazovi, kalendar aktivnosti, lični uvidi, podsjetnici i personalizovaniji razgovor.</li>
+        <li>Unaprijeđeni su izgled lika, animacije, chat kontrole, mobilna alatna traka, zimske scene i mogućnost prenosa/čuvanja podataka.</li>
+        <li>Uvedeni su pregledniji administrativni KPI prikazi, centar za diplome, validacija pojedinačnih e-mail adresa i izvoz e-mailova učesnika.</li>
+        <li>Unaprijeđen je centar obavijesti, trajne kontrole sekcija, označavanje poruka kao pročitanih i pregled prijavljenih aktivnosti na mobilnim uređajima.</li>
+      </ul>
+    </article>
+
+    <article id="dan17">
+      <div class="date">17. DECEMBAR 2026.</div>
+      <h2>Race Operations Center, e-mail kampanje i precizniji rezultati</h2>
+      <span class="tag">OPERACIJE</span><span class="tag">E-MAIL</span><span class="tag">RANG-LISTA</span><span class="tag">CHAT</span>
+      <ul>
+        <li>Administracija je preuređena u Race Operations Center, sa poboljšanim prikazom statistike, registracija, obavijesti i tehničke spremnosti.</li>
+        <li>Dodano je kreiranje i slanje pojedinačnih e-mailova učesnicima, kopija organizatoru, te siguran red za slanje organizatorskih kampanja.</li>
+        <li>Uvedeno je zakazivanje e-mail kampanja i obrada reda za slanje u pravilnim intervalima.</li>
+        <li>Unaprijeđeni su mobilni prikaz administracije, uređivač e-mailova, automatsko pronalaženje učesnika i obavijesti o događajima slanja.</li>
+        <li>Rang-lista je proširena tempom trčanja i hodanja na osnovu odobrenih aktivnosti sa validnim trajanjem.</li>
+        <li>Dodana je validacija trajanja aktivnosti, obrada nedostajućih vrijednosti i automatsko osvježavanje javne rang-liste nakon izmjena.</li>
+        <li>Race Messenger je proširen potvrdom isporuke/pročitanosti i moderacijom, uz popravke historije razgovora i mobilnih postavki.</li>
+        <li>Sportska kontrolna tabla dobila je vizuelno osvježenje, a završni prikaz i navigacija dodatno su prilagođeni različitim ekranima.</li>
+      </ul>
+    </article>
+
+    <article id="dan16">
       <div class="date">16. DECEMBAR 2026.</div>
-      <h2>Mobilna navigacija i stabilnost</h2>
-      <p>Usklađeno je ponašanje <strong>mobilnog menija, navigacije i skrolovanja</strong>. Unaprijeđene su dodirne kontrole i pouzdanost obrazaca za registraciju i prijavu aktivnosti.</p>
-      <p>Dodana je mogućnost <strong>ponovnog učitavanja liste učesnika</strong> kada podaci nisu odmah dostupni, uz jasniju povratnu informaciju.</p>
+      <h2>Centar sportskih performansi, napredni chat i mobilna pristupačnost</h2>
+      <span class="tag">ANALITIKA</span><span class="tag">MESSENGER</span><span class="tag">AKTIVNOSTI</span>
+      <ul>
+        <li>Izgrađen je privatni Race Performance Center sa ličnim rekordima, uvidima, poređenjem perioda i grafikonima napretka.</li>
+        <li>Dodani su interaktivni sedmični grafikoni, izbor podataka, prikaz tempa i kalendar aktivnosti u okviru trajanja događaja.</li>
+        <li>Unaprijeđeno je javno pretraživanje učesnika, prijava putem e-mail jednokratnog koda i pregled napretka na osnovu šifre učesnika.</li>
+        <li>Javna rang-lista dobila je izračun i prikaz tempa, uz provjeru trajanja trčanja i hodanja.</li>
+        <li>Chat je razvijen u responzivni Messenger prostor sa privatnošću identiteta, glasovnim porukama, prilozima, pregledom fotografija, reakcijama i postavkama zvuka.</li>
+        <li>Dodani su anonimni pristup chatu, imenovani gostujući profili, događaji pridruživanja, indikatori kucanja i sigurnije Realtime obavještavanje.</li>
+        <li>Unaprijeđene su mobilna navigacija, dodirne kontrole, kontrast, prikaz obrazaca i povratne informacije nakon prijave aktivnosti.</li>
+        <li>Dodane su automatske provjere za ključne tokove, analitiku, prikaz na telefonu i računaru, pristupačnost i interakcije grafikona.</li>
+      </ul>
     </article>
-    <article>
-      <div class="date">RAZVOJ PLATFORME</div>
-      <h2>Profil, rezultati i zajednica</h2>
-      <p>Platforma objedinjuje <strong>korisničke profile, odobrene aktivnosti, javni poredak, personalizovane kartice rezultata, priznanja i galeriju zajednice.</strong></p>
-      <p><strong>Sve na jednom mjestu:</strong> praćenje napretka, isticanje rezultata i povezivanje učesnika.</p>
+
+    <article id="dan15">
+      <div class="date">15. DECEMBAR 2026.</div>
+      <h2>Jednostavnija prijava aktivnosti, javni rezultati i zajednički chat</h2>
+      <span class="tag">PRIJAVA AKTIVNOSTI</span><span class="tag">DIPLOME</span><span class="tag">CHAT</span>
+      <ul>
+        <li>Prijava aktivnosti pojednostavljena je u jedinstveniji tok zasnovan na izboru učesnika, uz opcionalni dokaz aktivnosti i jasniji status pregleda.</li>
+        <li>Uveden je brži način unosa aktivnosti sa imenom i pređenom udaljenošću, uz dodatnu provjeru i pregled prije odobravanja.</li>
+        <li>Učesnici se mogu lakše pronaći kroz pretraživi izbor, a obrazac je prilagođen telefonu i računaru.</li>
+        <li>Uređeni su javna rang-lista, prikaz završenih učesnika, mobilne kartice rezultata i oznake FINISHER.</li>
+        <li>Diplome su unaprijeđene: personalizacija imena, čišći predložak i preuzimanje prilagođene PNG verzije.</li>
+        <li>Pokrenut je zajednički Messenger-style chat, odvojen od pregleda napretka i dostupan nakon odgovarajuće provjere učesnika.</li>
+        <li>Chat je dobio profile i avatare, reakcije, odgovore, indikatore kucanja, fotografije, historiju, potvrde pročitanosti, nepročitane poruke i službene objave.</li>
+        <li>Dodane su kontrole zvuka, utišavanja i aktivnosti, mobilni plutajući pokretač chata i administrativna moderacija.</li>
+        <li>Unaprijeđeni su privatnost, rokovi čuvanja poruka i upravljanje chat sesijama.</li>
+      </ul>
     </article>
-    <p class="signoff"><strong>Hvala što ste dio Virtualne novogodišnje trke.</strong></p>
+
+    <article id="dan14">
+      <div class="date">14. DECEMBAR 2026.</div>
+      <h2>Organizacija početne stranice i tokova učesnika</h2>
+      <span class="tag">POČETNA STRANICA</span><span class="tag">TOK UČESNIKA</span>
+      <ul>
+        <li>Uređivana je struktura početne stranice i raspored povezanih sekcija kako bi važni koraci i informacije bili logičnije povezani.</li>
+        <li>Unaprijeđen je položaj napretka prijave aktivnosti u odnosu na uvodni sadržaj.</li>
+        <li>Dotjerivani su prikazi registracije, informacija o događaju i sadržaja namijenjenog učesnicima.</li>
+      </ul>
+      <p class="note"><strong>Napomena:</strong> Ovaj dan je sažet prema dostupnim porukama commitova u historiji repozitorija. Dnevnik opisuje evidentirane izmjene, a ne tvrdi da je svaka funkcionalnost tog dana prvi put nastala.</p>
+    </article>
+
+    <p class="signoff"><strong>Dnevnik se nastavlja.</strong> Nove funkcionalnosti, poboljšanja i važne ispravke dodavat će se po datumima, uz objedinjavanje povezanih tehničkih izmjena.</p>
     <a class="back" href="./index.html">← Povratak na početnu</a>
   </main>
 </body>
