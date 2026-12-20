@@ -2814,9 +2814,12 @@ style="position:fixed!important;right:max(16px,env(safe-area-inset-right))!impor
   function connect(){
     var real=document.querySelector("#race-chat-messenger .race-messenger-launcher");
     if(real){
-      fallback.style.setProperty("display","none","important");
+      var rect=real.getBoundingClientRect();
+      var style=window.getComputedStyle(real);
+      var actuallyVisible=rect.width>0&&rect.height>0&&style.display!=="none"&&style.visibility!=="hidden"&&Number(style.opacity)>0;
+      fallback.style.setProperty("display",actuallyVisible?"none":"flex","important");
       fallback.onclick=function(){real.click();};
-      return true;
+      return actuallyVisible;
     }
     fallback.style.setProperty("display","flex","important");
     return false;
