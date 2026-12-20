@@ -183,53 +183,79 @@
   }
 
   function createBurst() {
-    const x = width * (.14 + Math.random() * .72);
-    const y = height * (.16 + Math.random() * .43);
-    const colors = ["#f0ce82", "#d9efff", "#e85d70", "#ffffff"];
+    const x = width * (.12 + Math.random() * .76);
+    const y = height * (.12 + Math.random() * .46);
+    const colors = ["#a8fff0", "#42e6ce", "#d7fff8", "#e9d49a", "#ffffff"];
     const particles = [];
-    const count = mobile.matches ? 18 : 28;
+    const count = mobile.matches ? 30 : 46;
+    const phase = Math.random() * Math.PI * 2;
     for (let i = 0; i < count; i++) {
-      const angle = (Math.PI * 2 * i) / count + (Math.random() - .5) * .12;
-      const speed = 1.05 + Math.random() * 1.55;
+      const angle = phase + (Math.PI * 2 * i) / count + (Math.random() - .5) * .16;
+      const speed = .75 + Math.random() * (mobile.matches ? 2.1 : 2.7);
       particles.push({
-        x, y,
+        x, y, px: x, py: y,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        life: 42 + Math.random() * 20,
-        size: .8 + Math.random() * 1.25,
+        life: 48 + Math.random() * 28,
+        maxLife: 76,
+        size: .65 + Math.random() * 1.35,
         color: colors[(Math.random() * colors.length) | 0]
       });
     }
     bursts.push(...particles);
-    if (bursts.length > 130) bursts = bursts.slice(-130);
+    const limit = mobile.matches ? 120 : 190;
+    if (bursts.length > limit) bursts = bursts.slice(-limit);
   }
 
   function draw(now) {
     if (!running || !ctx) return;
-    ctx.clearRect(0, 0, width, height);
-    if (now - lastBurst > (mobile.matches ? 2700 : 2100)) {
+    // A light destination-out pass leaves short, natural-looking spark trails.
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.globalAlpha = .19;
+    ctx.fillRect(0, 0, width, height);
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "lighter";
+
+    if (now - lastBurst > (mobile.matches ? 3100 : 2450)) {
       createBurst();
       lastBurst = now;
     }
+
     for (let i = bursts.length - 1; i >= 0; i--) {
       const particle = bursts[i];
+      particle.px = particle.x;
+      particle.py = particle.y;
       particle.x += particle.vx;
       particle.y += particle.vy;
-      particle.vy += .018;
-      particle.vx *= .992;
-      particle.vy *= .992;
+      particle.vy += .026; // gravity
+      particle.vx *= .986; // air resistance
+      particle.vy *= .986;
       particle.life--;
       if (particle.life <= 0) {
         bursts.splice(i, 1);
         continue;
       }
-      ctx.globalAlpha = Math.min(1, particle.life / 18) * .82;
+
+      const fade = Math.min(1, particle.life / 16) * Math.min(1, (particle.maxLife - particle.life + 5) / 10);
+      ctx.globalAlpha = fade * .7;
+      ctx.strokeStyle = particle.color;
+      ctx.lineWidth = particle.size * .8;
+      ctx.beginPath();
+      ctx.moveTo(particle.px, particle.py);
+      ctx.lineTo(particle.x, particle.y);
+      ctx.stroke();
+
+      ctx.globalAlpha = fade;
+      ctx.shadowBlur = mobile.matches ? 7 : 11;
+      ctx.shadowColor = particle.color;
       ctx.fillStyle = particle.color;
       ctx.beginPath();
       ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
       ctx.fill();
     }
+    ctx.shadowBlur = 0;
     ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
     raf = window.requestAnimationFrame(draw);
   }
 

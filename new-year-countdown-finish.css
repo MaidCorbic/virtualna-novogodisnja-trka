@@ -1,0 +1,44 @@
+/* New Year countdown finish: cinematic teal fireworks and a consistent CTA. */
+html body #novagodina .new-year-countdown__panel { position:relative; isolation:isolate; }
+html body #novagodina .new-year-countdown__fireworks {
+  position:absolute; inset:0; z-index:0; width:100%; height:100%;
+  pointer-events:none; opacity:.96;
+}
+html body #novagodina .new-year-countdown__content { position:relative; z-index:1; }
+html body #novagodina .new-year-countdown__panel--new-year {
+  background:
+    radial-gradient(ellipse at 18% 18%,rgba(75,255,218,.18),transparent 38%),
+    radial-gradient(ellipse at 88% 82%,rgba(43,169,190,.20),transparent 42%),
+    linear-gradient(135deg,#075b58 0%,#087f78 48%,#123f59 100%) !important;
+}
+html body .extended-countdown-shell a.extended-countdown-cta,
+html body a.extended-countdown-cta,
+html[data-theme="dark"] body a.extended-countdown-cta,
+html[data-palette="dark"] body a.extended-countdown-cta {
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  gap:10px !important; min-height:48px !important; padding:13px 24px !important;
+  border:1px solid rgba(145,245,229,.72) !important; border-radius:13px !important;
+  background:linear-gradient(120deg,#087b78 0%,#0b9b91 52%,#147b91 100%) !important;
+  background-color:#087b78 !important; color:#fff !important;
+  -webkit-text-fill-color:#fff !important; text-decoration:none !important;
+  font-weight:850 !important; letter-spacing:.01em !important;
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+  box-shadow:0 8px 22px rgba(4,91,93,.24),inset 0 1px 0 rgba(255,255,255,.18) !important;
+  animation:none !important; transform:none !important;
+  transition:filter .18s ease,box-shadow .18s ease,background-color .18s ease !important;
+}
+html body a.extended-countdown-cta:hover {
+  filter:brightness(1.09) !important;
+  box-shadow:0 10px 25px rgba(4,91,93,.32),inset 0 1px 0 rgba(255,255,255,.2) !important;
+}
+html body a.extended-countdown-cta:active { filter:brightness(.96) !important; }
+html body a.extended-countdown-cta:focus-visible {
+  outline:3px solid #a7f5e8 !important; outline-offset:3px !important;
+}
+@media(max-width:760px) {
+  html body #novagodina .new-year-countdown__fireworks { opacity:.9; }
+  html body a.extended-countdown-cta { width:100% !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html body a.extended-countdown-cta { transition:none !important; }
+}
