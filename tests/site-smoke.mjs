@@ -376,11 +376,7 @@ async function inspect(label, contextOptions) {
   await page.goto(base, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.waitForTimeout(1200);
 
-  // Close public organizer updates before testing the page controls underneath.
-  const publicNoticeClose = page.locator("#public-notice-close");
-  if (await publicNoticeClose.isVisible()) await publicNoticeClose.click();
-
-  // Keep the separate memorial notice from covering fixed-position controls.
+  // Close the scheduled organizer notice before testing other fixed-position controls.
   const memorialNoticeClose = page.locator("#baric-notice-close");
   if (await memorialNoticeClose.isVisible()) await memorialNoticeClose.click();
 
