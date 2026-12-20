@@ -8,10 +8,13 @@
   const count = document.getElementById("baric-notice-page-count");
   const topline = panel.querySelector(".baric-notice__topline > span");
   const pages = [...panel.querySelectorAll("[data-baric-page]")];
+  const pageViewport = panel.querySelector(".baric-notice__pages");
   const dismissedKey = "vnt27-organizer-notice-dismissed-session-v1";
   let current = 0;
   let previousBodyOverflow = "";
   let previousHtmlOverflow = "";
+  let touchStartX = 0;
+  let touchStartY = 0;
   const render = (direction = 0) => {
     pages.forEach((page, index) => {
       const active = index === current;
@@ -29,6 +32,13 @@
     next.disabled = current === pages.length - 1;
     count.textContent = String(current + 1).padStart(2, "0") + " / " + String(pages.length).padStart(2, "0");
     if (topline) topline.textContent = pages[current]?.dataset.noticeLabel || "OBAVIJEST ORGANIZATORA";
+    panel.dataset.currentPage = String(current + 1);
+  };
+  const go = (direction) => {
+    const target = current + direction;
+    if (target < 0 || target >= pages.length) return;
+    current = target;
+    render(direction);
   };
   const dismiss = () => {
     panel.hidden = true;
@@ -47,15 +57,11 @@
     close.focus({ preventScroll: true });
   };
   close.addEventListener("click", dismiss);
-  prev.addEventListener("click", () => {
-    if (current > 0) { current--; render(-1); }
-  });
-  next.addEventListener("click", () => {
-    if (current < pages.length - 1) { current++; render(1); }
-  });
+  prev.addEventListener("click", () => go(-1));
+  next.addEventListener("click", () => go(1));
   panel.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowRight" && current < pages.length - 1) { current++; render(1); }
-    if (event.key === "ArrowLeft" && current > 0) { current--; render(-1); }
+    if (event.key === "ArrowRight") go(1);
+    if (event.key === "ArrowLeft") go(-1);
     if (event.key === "Tab") {
       const controls = [close, prev, next].filter(control => control && !control.disabled);
       const first = controls[0], last = controls[controls.length - 1];
@@ -63,6 +69,22 @@
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
   });
+  if (pageViewport) {
+    pageViewport.addEventListener("touchstart", (event) => {
+      if (event.touches.length !== 1) return;
+      touchStartX = event.touches[0].clientX;
+      touchStartY = event.touches[0].clientY;
+    }, { passive: true });
+    pageViewport.addEventListener("touchend", (event) => {
+      if (!touchStartX || !event.changedTouches.length) return;
+      const dx = event.changedTouches[0].clientX - touchStartX;
+      const dy = event.changedTouches[0].clientY - touchStartY;
+      touchStartX = 0;
+      touchStartY = 0;
+      if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
+      go(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
   // Public organizer announcement: show to every visitor once per browser session.
   let dismissed = false;
   try { dismissed = sessionStorage.getItem(dismissedKey) === "1"; } catch {}
