@@ -874,3 +874,184 @@
   #race-chat-messenger .race-messenger-launcher:hover{transform:none!important}
   #race-chat-messenger .race-messenger-panel[data-theme="dark"] *{scroll-behavior:auto!important;transition:none!important}
 }
+
+
+/* Mobile chat layout correction: full-width conversation, stable composer and clear viewport. */
+@media (max-width:640px) {
+  html body #race-chat-messenger .race-messenger-panel {
+    position:fixed!important;
+    inset:max(4px,env(safe-area-inset-top,0px)) max(4px,env(safe-area-inset-right,0px)) max(4px,env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    width:auto!important;
+    max-width:none!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+    border-radius:19px!important;
+  }
+
+  html body #race-chat-messenger .race-messenger-chat {
+    display:flex!important;
+    flex:1 1 0!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    max-width:none!important;
+    overflow:hidden!important;
+    box-sizing:border-box!important;
+  }
+
+  html body #race-chat-messenger .race-messenger-feed {
+    display:flex!important;
+    flex:1 1 0!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    max-width:none!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    box-sizing:border-box!important;
+    padding:12px 11px!important;
+    gap:11px!important;
+    overscroll-behavior:contain!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+
+  html body #race-chat-messenger .race-messenger-message {
+    width:100%!important;
+    max-width:620px!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+  }
+
+  html body #race-chat-messenger .race-messenger-bubble {
+    max-width:96%!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+    overflow-wrap:anywhere!important;
+  }
+
+  /* Photo posts use the available chat width instead of a narrow intrinsic image width. */
+  html body #race-chat-messenger .race-messenger-message:has(.race-messenger-attachment-preview) {
+    width:min(100%,620px)!important;
+  }
+  html body #race-chat-messenger .race-messenger-bubble:has(.race-messenger-attachment-preview) {
+    width:100%!important;
+    max-width:100%!important;
+  }
+  html body #race-chat-messenger .race-messenger-attachment-preview {
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    max-height:56dvh!important;
+    height:auto!important;
+    margin-top:8px!important;
+    object-fit:contain!important;
+    object-position:center!important;
+    background:#e9f0f2!important;
+    border-radius:13px!important;
+  }
+
+  html body #race-chat-messenger .race-messenger-compose {
+    display:grid!important;
+    flex:0 0 auto!important;
+    grid-template-columns:38px minmax(0,1fr) 38px 42px!important;
+    align-items:center!important;
+    gap:7px!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:0!important;
+    padding:9px 9px max(10px,env(safe-area-inset-bottom,0px))!important;
+    box-sizing:border-box!important;
+    border-top:1px solid #dce7e9!important;
+    background:rgba(255,255,255,.98)!important;
+  }
+
+  html body #race-chat-messenger .race-messenger-attach {
+    grid-column:1!important;
+    width:38px!important;
+    min-width:38px!important;
+    height:40px!important;
+    min-height:40px!important;
+  }
+  html body #race-chat-messenger .race-messenger-input {
+    grid-column:2!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:42px!important;
+    max-height:112px!important;
+    padding:10px 12px!important;
+    box-sizing:border-box!important;
+    resize:none!important;
+  }
+  html body #race-chat-messenger .race-messenger-voice-button {
+    grid-column:3!important;
+    width:38px!important;
+    min-width:38px!important;
+    height:40px!important;
+    min-height:40px!important;
+  }
+  html body #race-chat-messenger .race-messenger-send {
+    grid-column:4!important;
+    width:42px!important;
+    min-width:42px!important;
+    height:42px!important;
+    min-height:42px!important;
+  }
+  html body #race-chat-messenger .race-messenger-attachment-input {
+    display:none!important;
+  }
+
+  html body #race-chat-messenger .race-messenger-footer {
+    display:flex!important;
+    flex:0 0 auto!important;
+    justify-content:flex-end!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:48px!important;
+    padding:5px 12px max(8px,env(safe-area-inset-bottom,0px))!important;
+    box-sizing:border-box!important;
+  }
+
+  /* Pingu stays available elsewhere, but never covers the chat composer or logout control. */
+  html body:has(#race-chat-messenger .race-messenger-panel:not([hidden])) .pingu-launcher {
+    visibility:hidden!important;
+    opacity:0!important;
+    pointer-events:none!important;
+    transform:scale(.92)!important;
+  }
+}
+
+@media (max-width:380px) {
+  html body #race-chat-messenger .race-messenger-compose {
+    grid-template-columns:36px minmax(0,1fr) 36px 40px!important;
+    gap:5px!important;
+    padding-inline:7px!important;
+  }
+  html body #race-chat-messenger .race-messenger-attach,
+  html body #race-chat-messenger .race-messenger-voice-button {
+    width:36px!important;
+    min-width:36px!important;
+  }
+  html body #race-chat-messenger .race-messenger-send {
+    width:40px!important;
+    min-width:40px!important;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  html body #race-chat-messenger .race-messenger-panel,
+  html body #race-chat-messenger .race-messenger-feed {
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+}
