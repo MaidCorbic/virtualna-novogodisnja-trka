@@ -298,3 +298,8 @@ assert.ok(messengerCss.includes(".race-messenger-message-content") && messengerC
 
 assert.ok(messengerCss.includes("width:fit-content!important") && messengerCss.includes("max-height:220px!important"), "Image-only message bubbles must fit their media and show a larger thumbnail");
 assert.ok(messengerCss.includes("object-fit:contain!important"), "Chat image thumbnails must preserve the full image without awkward cropping");
+
+
+assert.ok(widget.includes('event.key !== "Enter"') && widget.includes("compose.requestSubmit()"), "Enter must submit a chat message on mobile while Shift+Enter can add a line");
+assert.ok(widget.includes('playUiSound("incoming")') && widget.includes('kind === "incoming"'), "Incoming messages must use a distinct notification sound from sent messages");
+assert.ok(widget.includes("v: .105") && widget.includes("v: .095") && widget.includes("v: .085"), "Send and incoming notification sounds must be louder and clearly audible");
