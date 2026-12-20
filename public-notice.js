@@ -1,25 +1,12 @@
 import { raceSupabase } from "./supabase-client.js";
-const host=document.querySelector("#public-event-notice");
-const titleNode=document.querySelector("#public-event-notice-title");
-const textNode=document.querySelector("#public-event-notice-text");
-const navNoticeLink=document.querySelector("#nav-notice-link");
-const typeLabels={info:"OBAVIJEST ORGANIZATORA",success:"DOBRE VIJESTI",warning:"VAŽNA NAPOMENA",urgent:"HITNA OBAVIJEST"};
-async function loadPublicNotice(){
- if(!host||!titleNode||!textNode)return;
- try{
-  const now=new Date().toISOString();
-  const {data,error}=await raceSupabase.from("event_public_notices")
-   .select("title,message,notice_type,starts_at,ends_at")
-   .eq("is_active",true).lte("starts_at",now)
-   .or("ends_at.is.null,ends_at.gt."+now)
-   .order("created_at",{ascending:false}).limit(1);
-  if(error)throw error;
-  const notice=data?.[0];if(!notice){host.hidden=true;if(navNoticeLink)navNoticeLink.hidden=true;return;}
-  titleNode.textContent=notice.title;textNode.textContent=notice.message;
-  host.dataset.noticeType=notice.notice_type||"info";
-  const label=host.querySelector(".public-event-notice-label");if(label)label.textContent=typeLabels[notice.notice_type]||typeLabels.info;
-  host.hidden=false;if(navNoticeLink)navNoticeLink.hidden=false;
- }catch(error){console.warn("Javna obavijest trenutno nije dostupna.",error);host.hidden=true;if(navNoticeLink)navNoticeLink.hidden=true;}
-}
+const host=document.querySelector("#public-event-notice"),titleNode=document.querySelector("#public-event-notice-title"),textNode=document.querySelector("#public-event-notice-text"),metaNode=document.querySelector("#public-event-notice-meta"),dialog=host?.querySelector(".public-notice-dialog"),closeButton=document.querySelector("#public-notice-close"),previousButton=document.querySelector("#public-notice-prev"),nextButton=document.querySelector("#public-notice-next"),countNode=document.querySelector("#public-notice-count");
+const typeLabels={info:"OBAVIJEST ORGANIZATORA",success:"DOBRE VIJESTI",warning:"VAŽNA NAPOMENA",urgent:"HITNA OBAVIJEST"},dismissedKey="virtual-race-organizer-notice-dismissed-v1";
+let notices=[],currentIndex=0,previousBodyOverflow="",previousHtmlOverflow="";
+function formatDate(value){if(!value)return "";const date=new Date(value);return Number.isNaN(date.getTime())?"":new Intl.DateTimeFormat("bs-BA",{day:"2-digit",month:"long",year:"numeric"}).format(date);}
+function renderNotice(){const notice=notices[currentIndex];if(!notice)return;titleNode.textContent=notice.title;textNode.textContent=notice.message;dialog.dataset.noticeType=notice.notice_type||"info";const label=host.querySelector(".public-event-notice-label");if(label)label.textContent=typeLabels[notice.notice_type]||typeLabels.info;const created=formatDate(notice.created_at),start=formatDate(notice.starts_at),end=formatDate(notice.ends_at),details=[];if(created)details.push("Objavljeno: "+created);if(start&&start!==created)details.push("Važi od: "+start);if(end)details.push("Prikaz do: "+end);metaNode.textContent=details.join(" · ");countNode.textContent=(currentIndex+1)+" / "+notices.length;previousButton.disabled=currentIndex===0;nextButton.disabled=currentIndex===notices.length-1;}
+function openNotice(){previousHtmlOverflow=document.documentElement.style.overflow;previousBodyOverflow=document.body.style.overflow;document.documentElement.classList.add("public-notice-open");document.documentElement.style.overflow="hidden";document.body.style.overflow="hidden";host.hidden=false;closeButton?.focus({preventScroll:true});}
+function closeNotice(){host.hidden=true;document.documentElement.classList.remove("public-notice-open");document.documentElement.style.overflow=previousHtmlOverflow;document.body.style.overflow=previousBodyOverflow;try{sessionStorage.setItem(dismissedKey,"1");}catch{}}
+async function loadPublicNotice(){if(!host||!titleNode||!textNode||!dialog)return;try{if(sessionStorage.getItem(dismissedKey)==="1"){host.hidden=true;return;}}catch{}try{const now=new Date().toISOString();const {data,error}=await raceSupabase.from("event_public_notices").select("title,message,notice_type,starts_at,ends_at,created_at").eq("is_active",true).lte("starts_at",now).or("ends_at.is.null,ends_at.gt."+now).order("created_at",{ascending:false}).limit(12);if(error)throw error;notices=(data||[]).filter(item=>item.title&&item.message);if(!notices.length){host.hidden=true;return;}currentIndex=0;renderNotice();openNotice();}catch(error){console.warn("Javna obavijest trenutno nije dostupna.",error);host.hidden=true;}}
+closeButton?.addEventListener("click",closeNotice);previousButton?.addEventListener("click",()=>{if(currentIndex>0){currentIndex--;renderNotice();}});nextButton?.addEventListener("click",()=>{if(currentIndex<notices.length-1){currentIndex++;renderNotice();}});
+host?.addEventListener("keydown",event=>{if(event.key!=="Tab")return;const focusable=[closeButton,previousButton,nextButton].filter(node=>node&&!node.disabled);if(!focusable.length)return;const first=focusable[0],last=focusable[focusable.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}});
 loadPublicNotice();
-window.setInterval(loadPublicNotice,300000);
