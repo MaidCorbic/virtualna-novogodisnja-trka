@@ -339,3 +339,19 @@ button, input, select, textarea {
     color: #f0f7f8 !important;
   }
 }
+
+
+/* Keep the activity proof picker at a real, measurable mobile touch height. */
+@media (max-width: 760px) {
+  #dostava-aktivnosti #activity-submit-form #activity-proof-field input[name="proof"][type="file"] {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-height: 54px !important;
+    height: 54px !important;
+    padding: 7px !important;
+  }
+  #dostava-aktivnosti #activity-submit-form #activity-proof-field input[name="proof"][type="file"]::file-selector-button {
+    min-height: 38px !important;
+  }
+}
