@@ -444,13 +444,13 @@ html[data-theme="dark"] :is(.participant-profile-card__stat strong,.leaderboard-
 #race-chat-messenger .race-messenger-colors{grid-column:1/-1!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;width:100%!important}
 #race-chat-messenger .race-messenger-color{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;min-width:0!important;padding:8px 10px!important;border:1px solid rgba(190,208,216,.58)!important;border-radius:12px!important;background:rgba(255,255,255,.72)!important;color:#58717e!important;font-size:10px!important;font-weight:750!important}
 #race-chat-messenger .race-messenger-color input[type="color"]{width:31px!important;height:28px!important;flex:0 0 31px!important;padding:2px!important;border:1px solid rgba(146,169,179,.55)!important;border-radius:8px!important;background:#ffffff!important;cursor:pointer!important}
-#race-chat-messenger .race-messenger.is-dark .race-messenger-feed{background:linear-gradient(135deg,#101f2c,#122a35)!important;background:radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--race-chat-color-1,#223b4b) 16%,transparent),transparent 48%),linear-gradient(125deg,color-mix(in srgb,var(--race-chat-color-1,#223b4b) 13%,#0b1926),color-mix(in srgb,var(--race-chat-color-2,#244c4a) 17%,#0e202b),color-mix(in srgb,var(--race-chat-color-3,#223b4b) 13%,#0d1c29))!important}
-#race-chat-messenger .race-messenger.is-dark .race-messenger-message.is-mine .race-messenger-bubble{border-color:color-mix(in srgb,var(--race-chat-color-2,#27645f) 55%,#314a52)!important;background:linear-gradient(135deg,color-mix(in srgb,var(--race-chat-color-1,#164b4a) 22%,#172b3b),color-mix(in srgb,var(--race-chat-color-2,#123d43) 25%,#132635),color-mix(in srgb,var(--race-chat-color-3,#164b4a) 18%,#172b3b))!important}
-#race-chat-messenger .race-messenger.is-dark .race-messenger-bubble-footer{border-top-color:rgba(205,225,233,.12)!important}
-#race-chat-messenger .race-messenger.is-dark .race-messenger-message-time{color:#94a9b5!important}
-#race-chat-messenger .race-messenger.is-dark .race-messenger-colors-title{color:#bfd0d8!important}
-#race-chat-messenger .race-messenger.is-dark .race-messenger-color{border-color:rgba(181,207,218,.19)!important;background:rgba(24,47,62,.86)!important;color:#d2e2e8!important}
-#race-chat-messenger .race-messenger.is-dark .race-messenger-colors-preview{border-color:rgba(192,218,225,.24)!important}
+#race-chat-messenger.is-dark .race-messenger-feed{background:linear-gradient(135deg,#101f2c,#122a35)!important;background:radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--race-chat-color-1,#223b4b) 16%,transparent),transparent 48%),linear-gradient(125deg,color-mix(in srgb,var(--race-chat-color-1,#223b4b) 13%,#0b1926),color-mix(in srgb,var(--race-chat-color-2,#244c4a) 17%,#0e202b),color-mix(in srgb,var(--race-chat-color-3,#223b4b) 13%,#0d1c29))!important}
+#race-chat-messenger.is-dark .race-messenger-message.is-mine .race-messenger-bubble{border-color:color-mix(in srgb,var(--race-chat-color-2,#27645f) 55%,#314a52)!important;background:linear-gradient(135deg,color-mix(in srgb,var(--race-chat-color-1,#164b4a) 22%,#172b3b),color-mix(in srgb,var(--race-chat-color-2,#123d43) 25%,#132635),color-mix(in srgb,var(--race-chat-color-3,#164b4a) 18%,#172b3b))!important}
+#race-chat-messenger.is-dark .race-messenger-bubble-footer{border-top-color:rgba(205,225,233,.12)!important}
+#race-chat-messenger.is-dark .race-messenger-message-time{color:#94a9b5!important}
+#race-chat-messenger.is-dark .race-messenger-colors-title{color:#bfd0d8!important}
+#race-chat-messenger.is-dark .race-messenger-color{border-color:rgba(181,207,218,.19)!important;background:rgba(24,47,62,.86)!important;color:#d2e2e8!important}
+#race-chat-messenger.is-dark .race-messenger-colors-preview{border-color:rgba(192,218,225,.24)!important}
 #race-chat-messenger .race-messenger-panel [hidden]{display:none!important}
 @media(max-width:640px){
  #race-chat-messenger .race-messenger-feed{gap:11px!important;padding:12px 10px max(14px,env(safe-area-inset-bottom))!important}
