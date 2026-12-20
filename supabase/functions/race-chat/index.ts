@@ -1000,9 +1000,10 @@ Deno.serve(async (req: Request) => {
       const attachmentName = String(body?.attachment_name || "").replace(/[\\/\\u0000-\\u001f]/g, "").trim().slice(0, 180);
       const voicePath = String(body?.voice_path || "");
       const attachmentType = String(body?.attachment_type || (attachmentUrl ? "image" : ""));
-      const validAttachment = attachmentType === "image" && attachmentUrl.startsWith(supabaseUrl + "/storage/v1/object/public/race-chat-attachments/");
+      const attachmentPrefix = supabaseUrl + "/storage/v1/object/public/race-chat-attachments/";
+      const validAttachment = (attachmentType === "image" || attachmentType === "video") && attachmentUrl.startsWith(attachmentPrefix);
       const validVoice = attachmentType === "voice" && /^(?:guest\/)?[0-9a-f-]{36}\/[0-9a-f-]{36}\.(?:webm|ogg|m4a|mp3)$/i.test(voicePath);
-      if ((!messageText && !validAttachment && !validVoice) || messageText.length > 600 || (attachmentUrl && !validAttachment) || (voicePath && !validVoice)) return json(400, { error: "Poruka, fotografija ili glasovni snimak nije ispravan." });
+      if ((!messageText && !validAttachment && !validVoice) || messageText.length > 600 || (attachmentUrl && !validAttachment) || (voicePath && !validVoice)) return json(400, { error: "Poruka, fotografija, video ili glasovni snimak nije ispravan." });
       let senderRole: "runner" | "organizer";
       let participantId: string | null = null;
       let adminId: string | null = null;
@@ -1013,8 +1014,8 @@ Deno.serve(async (req: Request) => {
         if (session.error) {
           const guest = await getGuestSession(body.session_token);
           if (guest.error) return guest.error;
-          const guestAttachmentPrefix = supabaseUrl + "/storage/v1/object/public/race-chat-attachments/guest/" + guest.id + "/";
-          if (attachmentUrl && !attachmentUrl.startsWith(guestAttachmentPrefix)) return json(400, { error: "Fotografija nije vezana za ovu gostujuću sesiju." });
+          const guestAttachmentPrefix = attachmentPrefix + "guest/" + guest.id + "/";
+          if (attachmentUrl && !attachmentUrl.startsWith(guestAttachmentPrefix)) return json(400, { error: "Prilog nije vezan za ovu gostujuću sesiju." });
           if (validVoice && !voicePath.startsWith("guest/" + guest.id + "/")) return json(400, { error: "Glasovni snimak nije vezan za ovu gostujuću sesiju." });
           const since = new Date(Date.now() - 60 * 1000).toISOString();
           const { count, error: rateError } = await db.from("race_chat_messages")
@@ -1023,8 +1024,8 @@ Deno.serve(async (req: Request) => {
           if ((count || 0) >= 5) return json(429, { error: "Poslao/la si više poruka u kratkom vremenu. Sačekaj jednu minutu." });
           const { data: guestMessage, error: guestInsertError } = await db.from("race_chat_messages").insert({
             room_key: "main", sender_role: "guest", participant_id: null, admin_id: null, guest_session_id: guest.id,
-            sender_label: guest.nickname, body: messageText || (validVoice ? "🎙 Glasovna poruka" : "📷 Fotografija"), reply_to: body?.reply_to || null,
-            attachment_url: validVoice ? voicePath : attachmentUrl || null, attachment_type: validVoice ? "voice" : attachmentUrl ? "image" : null, attachment_name: validAttachment ? attachmentName || null : null, is_announcement: false
+            sender_label: guest.nickname, body: messageText || (validVoice ? "🎙 Glasovna poruka" : attachmentType === "video" ? "🎬 Video" : "📷 Fotografija"), reply_to: body?.reply_to || null,
+            attachment_url: validVoice ? voicePath : attachmentUrl || null, attachment_type: validVoice ? "voice" : attachmentUrl ? attachmentType : null, attachment_name: validAttachment ? attachmentName || null : null, is_announcement: false
           }).select("id,sender_role,sender_label,body,pinned_at,created_at,participant_id,guest_session_id,reply_to,attachment_url,attachment_type,attachment_name,is_announcement").single();
           if (guestInsertError) {
             console.error("Race chat guest message insert failed:", guestInsertError.message);
@@ -1037,6 +1038,7 @@ Deno.serve(async (req: Request) => {
           } });
         }
         participantId = session.participant.id;
+        if (attachmentUrl && !attachmentUrl.startsWith(attachmentPrefix + participantId + "/")) return json(400, { error: "Prilog nije vezan za tvoj nalog." });
         if (validVoice && !voicePath.startsWith(participantId + "/")) return json(400, { error: "Glasovni snimak nije vezan za tvoj nalog." });
         senderRole = "runner";
         senderLabel = session.senderLabel;
@@ -1081,10 +1083,10 @@ Deno.serve(async (req: Request) => {
       }
       const { data: message, error: insertError } = await db.from("race_chat_messages").insert({
         room_key: "main", sender_role: senderRole, participant_id: participantId, admin_id: adminId,
-        sender_label: senderLabel, body: messageText || (validVoice ? "🎙 Glasovna poruka" : "📷 Fotografija"),
+        sender_label: senderLabel, body: messageText || (validVoice ? "🎙 Glasovna poruka" : attachmentType === "video" ? "🎬 Video" : "📷 Fotografija"),
         reply_to: body?.reply_to || null,
         attachment_url: validVoice ? voicePath : attachmentUrl || null,
-        attachment_type: validVoice ? "voice" : attachmentUrl ? "image" : null,
+        attachment_type: validVoice ? "voice" : attachmentUrl ? attachmentType : null,
         attachment_name: validAttachment ? attachmentName || null : null,
         is_announcement: senderRole === "organizer" && body?.is_announcement === true
       }).select("id,sender_role,sender_label,body,pinned_at,created_at,participant_id,reply_to,attachment_url,attachment_type,attachment_name,is_announcement").single();
@@ -1182,13 +1184,13 @@ Deno.serve(async (req: Request) => {
       if (target.attachment_type === "voice" && fileUrl) {
         const { error } = await db.storage.from("race-chat-voice").remove([fileUrl]);
         if (error) console.warn("Deleted voice attachment cleanup failed:", error.message);
-      } else if (target.attachment_type === "image" && fileUrl) {
+      } else if ((target.attachment_type === "image" || target.attachment_type === "video") && fileUrl) {
         const marker = "/storage/v1/object/public/race-chat-attachments/";
         const at = fileUrl.indexOf(marker);
         if (at >= 0) {
           const path = decodeURIComponent(fileUrl.slice(at + marker.length).split("?")[0]);
           const { error } = await db.storage.from("race-chat-attachments").remove([path]);
-          if (error) console.warn("Deleted image attachment cleanup failed:", error.message);
+          if (error) console.warn("Deleted media attachment cleanup failed:", error.message);
         }
       }
       return json(200, { success: true, deleted: true });
@@ -1259,6 +1261,26 @@ Deno.serve(async (req: Request) => {
         if (error) throw error;
       }
       return json(200,{success:true});
+    }
+
+    if (action === "video_upload") {
+      const session = await getParticipantSession(body?.session_token);
+      let ownerPrefix = "";
+      if (session.error) {
+        const guest = await getGuestSession(body?.session_token);
+        if (guest.error) return guest.error;
+        ownerPrefix = "guest/" + guest.id + "/";
+      } else ownerPrefix = session.participant.id + "/";
+      const mime = String(body?.mime_type || "").toLowerCase();
+      const ext = mime === "video/mp4" ? "mp4" : mime === "video/webm" ? "webm" : mime === "video/quicktime" ? "mov" : "";
+      const fileSize = Number(body?.file_size || 0);
+      if (!ext || !Number.isFinite(fileSize) || fileSize <= 0 || fileSize > 25 * 1024 * 1024) {
+        return json(400, { error: "Podržani su MP4, WebM i MOV videozapisi do 25 MB i 45 sekundi." });
+      }
+      const path = ownerPrefix + crypto.randomUUID() + "." + ext;
+      const { data, error } = await db.storage.from("race-chat-attachments").createSignedUploadUrl(path, { upsert: false });
+      if (error) throw error;
+      return json(200, { success: true, path, token: data.token });
     }
 
     if (action === "attachment_upload") {
