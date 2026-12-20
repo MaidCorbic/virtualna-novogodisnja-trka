@@ -280,7 +280,7 @@ function mount({ invoke, sessionToken }) {
   notificationPanel.setAttribute("aria-label", "Obavijesti o privatnim porukama");
   notificationPanel.setAttribute("aria-live", "polite");
   const notificationPanelHead = el("div", "race-chat-notification-panel-head");
-  notificationPanelHead.append(el("strong", "", "Obavijesti"), el("small", "", "Nove privatne poruke"));
+  notificationPanelHead.append(el("strong", "", "Obavijesti"), el("small", "", "Privatne poruke i spominjanja"));
   const notificationList = el("div", "race-chat-notification-list");
   notificationPanel.append(notificationPanelHead, notificationList);
   notificationList.append(el("p", "race-chat-notification-empty", "Još nema obavijesti."));
@@ -607,15 +607,16 @@ function mount({ invoke, sessionToken }) {
     notificationButton.setAttribute("aria-label", unread ? unread + " nepročitanih obavijesti" : "Otvori obavijesti");
     notificationList.replaceChildren();
     if (!notifications.length) {
-      notificationList.append(el("p", "race-chat-notification-empty", "Još nema obavijesti o privatnim porukama."));
+      notificationList.append(el("p", "race-chat-notification-empty", "Još nema obavijesti ni spominjanja."));
       return;
     }
     for (const item of notifications) {
       const button = el("button", "race-chat-notification-item" + (!item.read_at ? " is-unread" : ""));
       button.type = "button";
-      const name = el("strong", "", item.sender_label || "Učesnik");
-      const preview = el("span", "", item.message_preview || "Nova privatna poruka");
+      const name = el("strong", "", item.type === "mention" ? (item.sender_label || "Učesnik") + " te je spomenuo/la" : (item.sender_label || "Učesnik"));
+      const preview = el("span", "", item.message_preview || (item.type === "mention" ? "Spominjanje u zajedničkom chatu" : "Nova privatna poruka"));
       const time = el("time", "", formatTime(item.created_at));
+      button.classList.toggle("is-mention", item.type === "mention");
       button.append(name, preview, time);
       button.addEventListener("click", async () => {
         button.disabled = true;
@@ -627,7 +628,12 @@ function mount({ invoke, sessionToken }) {
           }
           notificationPanel.hidden = true;
           notificationButton.setAttribute("aria-expanded", "false");
-          await openConversation(item.conversation_id, item.sender_label, item.avatar_url || "");
+          if (item.type === "mention" && item.message_id) {
+            updateTabs("group");
+            window.dispatchEvent(new CustomEvent("race-chat-open-context", { detail: { messageId: item.message_id } }));
+          } else {
+            await openConversation(item.conversation_id, item.sender_label, item.avatar_url || "");
+          }
         } catch (error) {
           setStatus(error.message || "Obavijest trenutno nije moguće otvoriti.", true);
         } finally { if (button.isConnected) button.disabled = false; }
