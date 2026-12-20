@@ -1206,6 +1206,70 @@ function mount() {
     if (event.key === "Enter") { event.preventDefault(); void saveGuestProfileName(); }
     if (event.key === "Escape") { event.preventDefault(); closeProfileEditor(); }
   });
+  const photoEditor = make("section", "race-messenger-photo-editor");
+  photoEditor.hidden = true;
+  photoEditor.setAttribute("role", "dialog");
+  photoEditor.setAttribute("aria-modal", "true");
+  photoEditor.setAttribute("aria-labelledby", "race-chat-photo-editor-title");
+  const photoEditorCard = make("div", "race-messenger-photo-editor-card");
+  const photoEditorHead = make("div", "race-messenger-photo-editor-head");
+  const photoEditorTitle = make("h3", "", "Uredi profilnu fotografiju");
+  photoEditorTitle.id = "race-chat-photo-editor-title";
+  const photoEditorClose = make("button", "race-messenger-photo-editor-close", "×");
+  photoEditorClose.type = "button"; photoEditorClose.setAttribute("aria-label", "Zatvori uređivanje fotografije");
+  photoEditorHead.append(photoEditorTitle, photoEditorClose);
+  const photoCanvas = make("canvas", "race-messenger-photo-canvas");
+  photoCanvas.width = 512; photoCanvas.height = 512;
+  photoCanvas.setAttribute("aria-label", "Pregled izreza profilne fotografije");
+  const photoEditorHint = make("p", "race-messenger-photo-editor-hint", "Povuci klizače da zumiraš i pomjeriš fotografiju unutar kvadrata.");
+  const photoControls = make("div", "race-messenger-photo-controls");
+  const makePhotoSlider = (labelText, min, max, value, step) => {
+    const label = make("label", "race-messenger-photo-slider");
+    const title = make("span", "", labelText);
+    const slider = make("input"); slider.type = "range"; slider.min = String(min); slider.max = String(max); slider.step = String(step); slider.value = String(value);
+    label.append(title, slider); photoControls.append(label); return slider;
+  };
+  const photoZoom = makePhotoSlider("Zumiranje", 1, 3, 1, .01);
+  const photoX = makePhotoSlider("Pomjeri lijevo / desno", -1, 1, 0, .01);
+  const photoY = makePhotoSlider("Pomjeri gore / dolje", -1, 1, 0, .01);
+  const photoEditorActions = make("div", "race-messenger-photo-editor-actions");
+  const photoEditorCancel = make("button", "race-messenger-photo-cancel", "Odustani");
+  photoEditorCancel.type = "button";
+  const photoEditorSave = make("button", "race-messenger-photo-save", "Sačuvaj fotografiju");
+  photoEditorSave.type = "button";
+  photoEditorActions.append(photoEditorCancel, photoEditorSave);
+  photoEditorCard.append(photoEditorHead, photoCanvas, photoEditorHint, photoControls, photoEditorActions);
+  photoEditor.append(photoEditorCard);
+  shell.append(photoEditor);
+  let photoSource = null;
+  let photoSourceUrl = "";
+  let photoSourceWidth = 0, photoSourceHeight = 0;
+  const drawPhotoCrop = () => {
+    if (!photoSource) return;
+    const ctx = photoCanvas.getContext("2d");
+    const size = photoCanvas.width;
+    const baseScale = Math.max(size / photoSourceWidth, size / photoSourceHeight);
+    const scale = baseScale * Number(photoZoom.value || 1);
+    const drawWidth = photoSourceWidth * scale, drawHeight = photoSourceHeight * scale;
+    const overflowX = Math.max(0, drawWidth - size), overflowY = Math.max(0, drawHeight - size);
+    const dx = (size - drawWidth) / 2 - Number(photoX.value) * overflowX / 2;
+    const dy = (size - drawHeight) / 2 - Number(photoY.value) * overflowY / 2;
+    ctx.clearRect(0, 0, size, size);
+    ctx.fillStyle = "#111827"; ctx.fillRect(0, 0, size, size);
+    ctx.drawImage(photoSource, dx, dy, drawWidth, drawHeight);
+  };
+  const closePhotoEditor = () => {
+    photoEditor.hidden = true;
+    if (photoSource?.close) photoSource.close();
+    photoSource = null;
+    if (photoSourceUrl) URL.revokeObjectURL(photoSourceUrl);
+    photoSourceUrl = "";
+    photoZoom.value = "1"; photoX.value = "0"; photoY.value = "0";
+  };
+  [photoZoom, photoX, photoY].forEach(slider => slider.addEventListener("input", drawPhotoCrop));
+  photoEditorClose.addEventListener("click", closePhotoEditor);
+  photoEditorCancel.addEventListener("click", closePhotoEditor);
+  photoEditor.addEventListener("click", event => { if (event.target === photoEditor) closePhotoEditor(); });
   photoButton.addEventListener("click", () => photoInput.click());
   photoInput.addEventListener("change", async () => {
     const file = photoInput.files?.[0];
@@ -1214,25 +1278,48 @@ function mount() {
     if (!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 30 * 1024 * 1024) {
       setStatus("Odaberi JPG, PNG ili WebP sliku do 30 MB.", true); return;
     }
-    photoButton.disabled = true; setStatus("Pripremamo profilnu fotografiju…");
     try {
-      let bitmap;
-      if (typeof createImageBitmap === "function") { try { bitmap = await createImageBitmap(file); } catch {} }
-      if (!bitmap) bitmap = await new Promise((resolve, reject) => { const image = new Image(); image.onload = () => resolve(image); image.onerror = () => reject(new Error("Fotografiju nije moguće otvoriti.")); image.src = URL.createObjectURL(file); });
-      const scale = Math.min(1, 512 / Math.max(bitmap.width, bitmap.height));
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.max(1, Math.round(bitmap.width * scale));
-      canvas.height = Math.max(1, Math.round(bitmap.height * scale));
-      const context = canvas.getContext("2d"); if (!context) throw new Error("Optimizacija fotografije nije uspjela.");
-      context.drawImage(bitmap, 0, 0, canvas.width, canvas.height); bitmap.close?.();
-      const dataUrl = canvas.toDataURL("image/jpeg", .78);
+      closePhotoEditor();
+      if (typeof createImageBitmap === "function") {
+        try { photoSource = await createImageBitmap(file); } catch {}
+      }
+      if (!photoSource) {
+        photoSourceUrl = URL.createObjectURL(file);
+        photoSource = await new Promise((resolve, reject) => {
+          const image = new Image();
+          image.onload = () => resolve(image);
+          image.onerror = () => reject(new Error("Fotografiju nije moguće otvoriti."));
+          image.src = photoSourceUrl;
+        });
+      }
+      photoSourceWidth = photoSource.width; photoSourceHeight = photoSource.height;
+      if (!photoSourceWidth || !photoSourceHeight) throw new Error("Dimenzije fotografije nisu ispravne.");
+      drawPhotoCrop();
+      photoEditor.hidden = false;
+      photoEditorSave.focus();
+    } catch (e) {
+      closePhotoEditor();
+      setStatus(e.message || "Fotografiju nije moguće otvoriti.", true);
+    }
+  });
+  photoEditorSave.addEventListener("click", async () => {
+    if (!photoSource || !active || photoEditorSave.disabled) return;
+    photoEditorSave.disabled = true; photoEditorCancel.disabled = true;
+    setStatus("Čuvamo uređenu profilnu fotografiju…");
+    try {
+      drawPhotoCrop();
+      const dataUrl = photoCanvas.toDataURL("image/jpeg", .84);
       const result = await invoke({ action:"avatar_upload", session_token:sessionToken, mime_type:"image/jpeg", image_base64:dataUrl.split(",")[1] });
       currentAvatarUrl = result.avatar_url || "";
       renderProfileIdentity();
-      setStatus("Profilna fotografija je sačuvana.");
+      closePhotoEditor();
       await load();
-    } catch (e) { setStatus(e.message || "Fotografiju nije moguće sačuvati.", true); }
-    finally { photoButton.disabled = false; }
+      setStatus("Sačuvano! Profilna fotografija je ažurirana.");
+    } catch (e) {
+      setStatus(e.message || "Fotografiju nije moguće sačuvati.", true);
+    } finally {
+      photoEditorSave.disabled = false; photoEditorCancel.disabled = false;
+    }
   });
   clearButton.addEventListener("click", async () => {
     if (!canClearChat || !window.confirm("Trajno obrisati sve poruke iz zajedničkog chata za sve korisnike? Ova radnja se ne može poništiti.")) return;
