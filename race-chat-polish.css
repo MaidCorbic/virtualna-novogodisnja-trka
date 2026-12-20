@@ -973,3 +973,67 @@ html[data-theme="dark"] :is(.participant-profile-card__stat strong,.leaderboard-
  #race-chat-messenger .race-messenger-input{min-height:48px!important;padding:12px 13px!important;font-size:16px!important}
  #race-chat-messenger .race-messenger-appearance-options .race-messenger-option{min-height:54px!important;padding:9px!important}
 }
+
+
+/* ORGANIZER ANNOUNCEMENT — premium New Year greeting card. Existing message DOM and actions remain untouched. */
+#race-chat-messenger .race-messenger-message.is-organizer{
+ position:relative!important;isolation:isolate!important;width:min(96%,620px)!important;max-width:620px!important;
+ align-self:center!important;align-items:stretch!important;margin:9px auto 13px!important;gap:5px!important;
+ animation:raceHolidayCardEnter .72s cubic-bezier(.2,.8,.2,1) both!important;
+}
+#race-chat-messenger .race-messenger-message.is-organizer .race-messenger-bubble{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+ padding:22px 19px 17px!important;border:1px solid rgba(218,187,113,.72)!important;border-radius:19px!important;
+ background:radial-gradient(circle at 92% 12%,rgba(255,255,255,.23) 0 2px,transparent 3px),radial-gradient(circle at 8% 88%,rgba(255,255,255,.16) 0 2px,transparent 3px),linear-gradient(145deg,#123e3b 0%,#15534d 48%,#0d393d 100%)!important;
+ color:#fff!important;box-shadow:0 12px 28px rgba(11,49,47,.22),inset 0 1px 0 rgba(255,255,255,.2)!important;
+}
+#race-chat-messenger .race-messenger-message.is-organizer .race-messenger-bubble:before{
+ content:"";position:absolute;inset:7px;z-index:0;pointer-events:none;border:1px solid rgba(234,211,151,.36);border-radius:13px;
+ background:radial-gradient(circle at 12% 16%,rgba(255,224,155,.75) 0 1px,transparent 2px),radial-gradient(circle at 85% 22%,rgba(255,224,155,.65) 0 1px,transparent 2px),radial-gradient(circle at 18% 78%,rgba(255,224,155,.6) 0 1px,transparent 2px),radial-gradient(circle at 91% 78%,rgba(255,224,155,.6) 0 1px,transparent 2px);
+}
+#race-chat-messenger .race-messenger-message.is-organizer .race-messenger-bubble:after{
+ content:"✦  ✧  ✦";position:absolute;top:12px;right:15px;color:#f4d995;font-size:13px;letter-spacing:5px;pointer-events:none;text-shadow:0 0 12px rgba(255,223,150,.35);
+}
+#race-chat-messenger .race-messenger-message.is-organizer .race-messenger-meta,
+#race-chat-messenger .race-messenger-message.is-organizer .race-messenger-official-tag,
+#race-chat-messenger .race-messenger-message.is-organizer .race-messenger-bubble>p,
+#race-chat-messenger .race-messenger-message.is-organizer .race-messenger-message-actions,
+#race-chat-messenger .race-messenger-message.is-organizer .race-messenger-bubble-footer{position:relative!important;z-index:1!important}
+#race-chat-messenger .race-messenger-message.is-organizer .race-messenger-meta{
+ display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:7px!important;margin:0 0 12px!important;padding:0 0 10px!important;border-bottom:1px solid rgba(236,215,166,.27)!important;
+}
+#race-chat-messenger .race-messenger-message.is-organizer .race-messenger-meta strong{color:#fff8e8!important;font-size:12px!important;font-weight:900!important}
+#race-chat-messenger .race-messenger-message.is-organizer .race-messenger-meta time{color:#d7e8dd!important;font-size:10px!important}
+#race-chat-messenger .race-messenger-message.is-organizer .race-messenger-official-tag{
+ display:inline-flex!important;align-items:center!important;gap:6px!important;width:max-content!important;max-width:100%!important;margin:0 0 12px!important;padding:6px 10px!important;
+ border:1px solid rgba(245,219,160,.42)!important;border-radius:999px!important;background:linear-gradient(100deg,#f4dfaa,#d9bd78)!important;color:#493b20!important;font-size:9px!important;font-weight:950!important;letter-spacing:.09em!important;box-shadow:0 3px 9px rgba(0,0,0,.12)!important;
+}
+#race-chat-messenger .race-messenger-message.is-organizer .race-messenger-official-tag:before{content:"✦";font-size:11px;color:#785c22!important}
+#race-chat-messenger .race-messenger-message.is-organizer .race-messenger-bubble>p{
+ margin:0!important;padding:0 1px 5px!important;color:#fffdf4!important;-webkit-text-fill-color:#fffdf4!important;font-family:Georgia,"Times New Roman",serif!important;
+ font-size:clamp(14px,2.2vw,16px)!important;font-weight:500!important;line-height:1.68!important;letter-spacing:.005em!important;text-shadow:0 1px 1px rgba(0,0,0,.12)!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;
+}
+#race-chat-messenger .race-messenger-message.is-organizer .race-messenger-message-actions{display:flex!important;flex-wrap:wrap!important;gap:7px!important;width:100%!important;padding:4px 2px 0!important}
+#race-chat-messenger .race-messenger-message.is-organizer .race-messenger-message-actions button,
+#race-chat-messenger .race-messenger-message.is-organizer .race-messenger-message-actions .race-messenger-action{
+ min-height:34px!important;padding:7px 10px!important;border:1px solid rgba(224,205,158,.55)!important;border-radius:10px!important;background:rgba(255,255,255,.94)!important;color:#31564f!important;font-size:10px!important;font-weight:850!important;
+}
+#race-chat-messenger .race-messenger-message.is-organizer .race-messenger-message-time{color:#d8e9df!important;font-size:10px!important;font-weight:700!important}
+#race-chat-messenger .race-messenger-message.is-organizer .race-messenger-bubble-footer{border-top-color:rgba(236,215,166,.25)!important}
+#race-chat-messenger .race-messenger-pinned{
+ position:relative!important;overflow:hidden!important;padding:13px 15px 14px 18px!important;border:1px solid rgba(221,191,126,.72)!important;border-radius:0 0 16px 16px!important;
+ background:linear-gradient(115deg,#fff8e7 0%,#f8edcf 54%,#e9d9ad 100%)!important;color:#4c412a!important;box-shadow:0 5px 16px rgba(76,61,29,.08)!important;
+}
+#race-chat-messenger .race-messenger-pinned:before{content:"✦  SVEČANA OBAVIJEST  ✦";display:block!important;margin:0 0 7px!important;color:#9a7532!important;font-size:9px!important;font-weight:950!important;letter-spacing:.13em!important}
+#race-chat-messenger .race-messenger-pinned strong{display:block!important;margin:0 0 5px!important;color:#725523!important;font-size:10px!important;letter-spacing:.09em!important}
+#race-chat-messenger .race-messenger-pinned p{color:#4c412a!important;font-size:12px!important;font-weight:650!important;line-height:1.55!important}
+@keyframes raceHolidayCardEnter{0%{opacity:0;transform:translateY(14px) scale(.975)}70%{opacity:1;transform:translateY(-2px) scale(1.006)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:520px){
+ #race-chat-messenger .race-messenger-message.is-organizer{width:98%!important;margin:7px auto 11px!important}
+ #race-chat-messenger .race-messenger-message.is-organizer .race-messenger-bubble{padding:19px 14px 14px!important;border-radius:16px!important}
+ #race-chat-messenger .race-messenger-message.is-organizer .race-messenger-bubble:after{top:10px;right:12px;font-size:11px}
+ #race-chat-messenger .race-messenger-message.is-organizer .race-messenger-bubble>p{font-size:14px!important;line-height:1.62!important}
+ #race-chat-messenger .race-messenger-message.is-organizer .race-messenger-meta strong{font-size:11px!important}
+ #race-chat-messenger .race-messenger-message.is-organizer .race-messenger-message-actions button{min-height:36px!important}
+}
+@media(prefers-reduced-motion:reduce){#race-chat-messenger .race-messenger-message.is-organizer{animation:none!important}}
