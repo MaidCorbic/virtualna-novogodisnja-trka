@@ -89,7 +89,7 @@ Deno.serve(async (req: Request) => {
         return { error: json(403, { error: "Za chat je potreban odobren status prijave." }) };
       }
       const { data: participant, error: participantError } = await db.from("participants")
-        .select("id,participant_code,bib_number,chat_avatar_url,registration_status")
+        .select("id,participant_code,bib_number,chat_avatar_url,full_name,public_name_consent,registration_status")
         .eq("participant_code", String(record.participant_code))
         .eq("registration_status", "approved")
         .maybeSingle();
@@ -145,7 +145,7 @@ Deno.serve(async (req: Request) => {
         return { error: json(401, { error: "Chat sesija je istekla. Ponovo provjeri svoj status prijave." }) };
       }
       const { data: participant, error: participantError } = await db.from("participants")
-        .select("id,participant_code,bib_number,chat_avatar_url,registration_status")
+        .select("id,participant_code,bib_number,chat_avatar_url,full_name,public_name_consent,registration_status")
         .eq("id", session.participant_id).eq("registration_status", "approved").maybeSingle();
       if (participantError || !participant?.id) return { error: json(403, { error: "Pristup chatu više nije dostupan." }) };
       return { participant, senderLabel: bibLabel(participant.bib_number, participant.participant_code) };
@@ -163,7 +163,7 @@ Deno.serve(async (req: Request) => {
       const email = String(authData?.user?.email || "").trim().toLowerCase();
       if (authError || !email) return { error: json(401, { error: "E-mail prijava nije potvrđena. Otvori link koji smo poslali na e-mail." }) };
       const { data: participant, error: participantError } = await db.from("participants")
-        .select("id,participant_code,bib_number,chat_avatar_url,registration_status")
+        .select("id,participant_code,bib_number,chat_avatar_url,full_name,public_name_consent,registration_status")
         .eq("email", email).eq("registration_status", "approved").maybeSingle();
       if (participantError || !participant?.id) {
         return { error: json(403, { error: "Ova e-mail adresa nije povezana s odobrenom prijavom za trku." }) };
