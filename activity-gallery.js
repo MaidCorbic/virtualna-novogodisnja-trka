@@ -29,6 +29,30 @@ if (root) {
     updateCounter();
   }
 
+  function goToSlowly(index) {
+    const cards = [...grid.querySelectorAll(".activity-gallery-card")];
+    if (cards.length < 2) return;
+    activeIndex = (index + cards.length) % cards.length;
+    const target = cards[activeIndex].offsetLeft - grid.offsetLeft;
+    const start = grid.scrollLeft;
+    const distance = target - start;
+    const duration = 2600;
+    const startedAt = performance.now();
+
+    function animate(now) {
+      const progress = Math.min(1, (now - startedAt) / duration);
+      const eased = progress < 0.5
+        ? 4 * progress * progress * progress
+        : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+      grid.scrollLeft = start + distance * eased;
+      if (progress < 1) window.requestAnimationFrame(animate);
+      else updateCounter();
+    }
+
+    window.requestAnimationFrame(animate);
+    updateCounter();
+  }
+
   function openLightbox(src, alt) {
     let overlay = root.querySelector(".activity-gallery-lightbox");
     if (!overlay) {
@@ -145,6 +169,15 @@ if (root) {
 
   previous?.addEventListener("click", () => goTo(activeIndex - 1));
   next?.addEventListener("click", () => goTo(activeIndex + 1));
+
+  // Advance one photo every 10 seconds with a gentle 2.6-second transition.
+  // Pause while the visitor is interacting with the gallery or the page is hidden.
+  window.setInterval(() => {
+    if (document.hidden || root.matches(":hover") || root.contains(document.activeElement)) return;
+    if (root.querySelector(".activity-gallery-lightbox:not([hidden])")) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (items.length > 1) goToSlowly(activeIndex + 1);
+  }, 10000);
   let scrollFrame = 0;
   grid.addEventListener("scroll", () => {
     if (scrollFrame) return;
