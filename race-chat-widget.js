@@ -1151,7 +1151,7 @@ function mount() {
     if (dragged) { event.preventDefault(); return; }
     const opening = panel.hidden;
     setOpen(opening);
-    if (opening && !active) void startSession();
+    if (opening && active) input.focus();
   });
   welcomeEnter.addEventListener("click", () => {
     welcome.hidden = true;
