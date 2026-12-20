@@ -35,7 +35,42 @@
     a{color:#245d65;text-decoration-thickness:1px;text-underline-offset:3px}
     .back{display:inline-block;margin-top:22px;padding:10px 16px;border:1px solid #b99558;border-radius:3px;background:#174b39;color:#fff5df;text-decoration:none;font:700 12px "Courier New",monospace}
     @media(max-width:560px){body{padding:12px 8px}main{padding:27px 20px}.summary{grid-template-columns:1fr 1fr}.summary div:last-child{grid-column:1/-1}article{padding:17px 14px}article h2{font-size:18px}article p,article li{font-size:12px}nav{gap:6px}}
-  </style>
+
+    /* Čitljivost: veći font i snažnija tipografija kroz cijeli dnevnik */
+    body, main, main *{font-weight:700}
+    body{font-size:17px;line-height:1.9}
+    .kicker{font-size:13px;letter-spacing:.13em}
+    h1{font-size:clamp(36px,7.5vw,56px);line-height:1.2}
+    .intro{font-size:17px;line-height:1.9;color:#4d493f}
+    .summary strong{font-size:21px}
+    .summary span{font-size:12px;font-weight:800}
+    nav a{font-size:13px;padding:9px 13px}
+    article{padding:26px 24px 24px}
+    article h2{font-size:26px;line-height:1.35}
+    article h3{font-size:17px;line-height:1.5;font-weight:900}
+    article p,article li{font-size:16px;line-height:1.95;font-weight:700;color:#34372f}
+    article ul{padding-left:25px}
+    .date{font-size:12px;font-weight:900;letter-spacing:.13em}
+    .tag{font-size:11px;font-weight:900;padding:5px 9px}
+    .note{font-size:14px;line-height:1.8}
+    .signoff{font-size:16px;line-height:1.8;font-weight:800}
+    .back{font-size:14px;padding:13px 18px;font-weight:900}
+    @media(max-width:560px){
+      body{font-size:16px;line-height:1.85}
+      .kicker{font-size:11px}
+      .intro{font-size:15px}
+      .summary strong{font-size:18px}
+      .summary span{font-size:10px}
+      nav a{font-size:12px;padding:8px 10px}
+      article{padding:20px 16px}
+      article h2{font-size:21px}
+      article h3{font-size:16px}
+      article p,article li{font-size:15px;line-height:1.85}
+      .date{font-size:11px}
+      .tag{font-size:10px}
+      .signoff{font-size:14px}
+    }
+\n  </style>
 </head>
 <body>
   <main>
