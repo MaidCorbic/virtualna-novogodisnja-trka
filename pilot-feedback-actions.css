@@ -832,3 +832,42 @@
 .pilot-feedback-star:disabled{cursor:not-allowed!important;opacity:.65!important}
 @media(max-width:420px){.pilot-feedback-actions{grid-template-columns:auto minmax(0,1fr) auto!important;gap:7px!important}.pilot-feedback-actions button{min-height:45px!important;padding:0 14px!important}#pilot-feedback-submit{min-width:138px!important}}
 @media(prefers-reduced-motion:reduce){.pilot-feedback-actions button,.pilot-feedback-success button{transition:none!important}}
+
+
+/* Respect the HTML hidden state: button display rules must never reveal inactive steps. */
+.pilot-feedback-actions button[hidden],
+#pilot-feedback-comment-step[hidden],
+#pilot-feedback-success[hidden],
+#pilot-feedback-content[hidden]{
+  display:none!important;
+}
+
+/* Keep the back action neutral and the forward/submit actions distinct. */
+#pilot-feedback-back{
+  grid-column:1!important;
+  justify-self:start!important;
+  border:1px solid #dedbd4!important;
+  background:#f0efea!important;
+  color:#4a5e6e!important;
+  box-shadow:none!important;
+}
+#pilot-feedback-next{
+  grid-column:3!important;
+  justify-self:end!important;
+  border:1px solid #19384f!important;
+  background:linear-gradient(135deg,#294d66,#18364d)!important;
+  color:#fff!important;
+}
+#pilot-feedback-submit{
+  grid-column:3!important;
+  justify-self:end!important;
+  border:1px solid #c4a36d!important;
+  background:linear-gradient(135deg,#f1dfbd,#dfc28f)!important;
+  color:#253d50!important;
+  box-shadow:0 6px 15px rgba(144,112,62,.16),inset 0 1px 0 rgba(255,255,255,.8)!important;
+}
+#pilot-feedback-back:not(:disabled):hover{
+  background:#e9e8e2!important;
+  border-color:#c7c3b9!important;
+  transform:translateY(-1px)!important;
+}
