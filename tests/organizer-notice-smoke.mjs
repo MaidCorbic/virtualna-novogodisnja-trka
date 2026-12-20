@@ -20,6 +20,7 @@ try {
   await desktop.locator("#baric-notice-search-next").click();
   assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "09 / 09", "search jumps to matching page");
   assert.match(await desktop.locator("#baric-notice-search-status").textContent(), /Rezultat 1 od/);
+  await desktop.locator("#baric-notice-contents").selectOption("0");
   assert.equal(await desktop.locator("[data-baric-page]:not([hidden])").count(), 1, "only one page is visible");
   assert.equal(await desktop.locator(".baric-notice__book-left").isVisible(), true, "desktop facing page is visible");
   assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "01 / 09");
