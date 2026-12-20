@@ -456,7 +456,7 @@ function mount({ invoke, sessionToken }) {
   function renderConversationList() {
     const directUnreadCount = conversations.reduce((total, item) => total + Math.max(0, Number(item.unread_count) || 0), 0);
     window.dispatchEvent(new CustomEvent("race-chat-direct-unread", { detail: { count: directUnreadCount } }));
-    const normalizeSearch = value => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLocaleLowerCase("bs");
+    const normalizeSearch = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("bs");
     const query = normalizeSearch(conversationSearchQuery);
     const visibleConversations = conversations.filter(item => {
       if (currentDmFilter === "favorites" && item.is_favorite !== true) return false;
