@@ -259,14 +259,19 @@ function mount({ invoke, sessionToken }) {
   const dmStartButton = el("button", "race-chat-dm-start-button", "Novi razgovor");
   dmStartButton.type = "submit";
   dmStartForm.append(participantCode, dmStartButton);
-  const dmFilter = el("select", "race-chat-dm-filter");
+  const dmConversationSearch = el("input", "race-chat-dm-conversation-search");
+  dmConversationSearch.type = "search";
+  dmConversationSearch.maxLength = 80;
+  dmConversationSearch.placeholder = "Pretraži razgovore…";
+  dmConversationSearch.setAttribute("aria-label", "Pretraži privatne razgovore po imenu ili posljednjoj poruci");
+    const dmFilter = el("select", "race-chat-dm-filter");
   dmFilter.setAttribute("aria-label", "Filtriraj privatne razgovore");
-  for (const [value, label] of [["all", "Svi razgovori"], ["favorites", "Favoriti"], ["archived", "Arhivirani"], ["muted", "Utišani"]]) {
+  for (const [value, label] of [["all", "Svi razgovori"], ["unread", "Nepročitani"], ["favorites", "Favoriti"], ["archived", "Arhivirani"], ["muted", "Utišani"]]) {
     const option = el("option", "", label); option.value = value; dmFilter.append(option);
   }
   const dmList = el("div", "race-chat-dm-list");
   dmList.setAttribute("aria-label", "Lista privatnih razgovora");
-  dmSidebar.append(dmSidebarHead, dmStartForm, dmFilter, dmList);
+  dmSidebar.append(dmSidebarHead, dmStartForm, dmConversationSearch, dmFilter, dmList);
 
   const dmMain = el("section", "race-chat-dm-main");
   const dmEmpty = el("div", "race-chat-dm-empty");
@@ -331,6 +336,7 @@ function mount({ invoke, sessionToken }) {
   let conversations = [];
   let conversationRequestSequence = 0;
   let currentDmFilter = "all";
+  let conversationSearchQuery = "";
   let conversationSignature = "";
   let dmMessageRequestSequence = 0;
   const dmAttachmentCache = new Map();
@@ -450,13 +456,18 @@ function mount({ invoke, sessionToken }) {
   function renderConversationList() {
     const directUnreadCount = conversations.reduce((total, item) => total + Math.max(0, Number(item.unread_count) || 0), 0);
     window.dispatchEvent(new CustomEvent("race-chat-direct-unread", { detail: { count: directUnreadCount } }));
+    const normalizeSearch = value => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLocaleLowerCase("bs");
+    const query = normalizeSearch(conversationSearchQuery);
     const visibleConversations = conversations.filter(item => {
-      if (currentDmFilter === "favorites") return item.is_favorite === true;
-      if (currentDmFilter === "archived") return item.is_archived === true;
-      if (currentDmFilter === "muted") return item.is_muted === true;
-      return item.is_archived !== true;
+      if (currentDmFilter === "favorites" && item.is_favorite !== true) return false;
+      if (currentDmFilter === "archived" && item.is_archived !== true) return false;
+      if (currentDmFilter === "muted" && item.is_muted !== true) return false;
+      if (currentDmFilter === "unread" && (item.is_archived === true || Number(item.unread_count) < 1)) return false;
+      if (currentDmFilter === "all" && item.is_archived === true) return false;
+      if (query && !normalizeSearch(item.label + " " + item.last_message).includes(query)) return false;
+      return true;
     });
-    const nextSignature = JSON.stringify([currentDmFilter, visibleConversations.map(item => [
+    const nextSignature = JSON.stringify([currentDmFilter, query, visibleConversations.map(item => [
       item.id, item.label, item.last_message, item.last_message_at, item.avatar_url, item.unread_count,
       item.is_favorite, item.is_archived, item.is_muted
     ])]);
@@ -471,7 +482,7 @@ function mount({ invoke, sessionToken }) {
     dmList.replaceChildren();
     if (!visibleConversations.length) {
       const empty = el("div", "race-chat-dm-list-empty");
-      const emptyText = conversations.length ? "Nema razgovora u ovom filteru." : "Započni razgovor unosom BIB broja ili koda učesnika.";
+      const emptyText = conversations.length ? (query ? "Nema razgovora koji odgovaraju pretrazi." : "Nema razgovora u ovom filteru.") : "Započni razgovor unosom BIB broja ili koda učesnika.";
       empty.append(el("strong", "", conversations.length ? "Nema rezultata" : "Još nema razgovora"), el("small", "", emptyText));
       dmList.append(empty);
       return;
@@ -530,6 +541,12 @@ function mount({ invoke, sessionToken }) {
     }
     dmList.scrollTop = oldScroll;
   }
+
+  dmConversationSearch.addEventListener("input", () => {
+    conversationSearchQuery = dmConversationSearch.value.trim();
+    conversationSignature = "";
+    renderConversationList();
+  });
 
   dmFilter.addEventListener("change", () => {
     currentDmFilter = dmFilter.value;
