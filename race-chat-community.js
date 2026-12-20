@@ -265,9 +265,25 @@ function mount({ invoke, sessionToken }) {
     el("strong", "", "Privatni razgovori"),
     el("small", "", "Razgovori jedan-na-jedan")
   );
+  const notificationButton = el("button", "race-chat-notification-button", "Obavijesti");
+  notificationButton.type = "button";
+  notificationButton.setAttribute("aria-expanded", "false");
+  notificationButton.setAttribute("aria-label", "Otvori obavijesti");
+  const notificationBadge = el("span", "race-chat-notification-badge", "0");
+  notificationBadge.hidden = true;
+  notificationButton.append(notificationBadge);
   const myProfileButton = el("button", "race-chat-my-profile", "Moj profil");
   myProfileButton.type = "button";
-  dmSidebarHead.append(myProfileButton);
+  dmSidebarHead.append(notificationButton, myProfileButton);
+  const notificationPanel = el("section", "race-chat-notification-panel");
+  notificationPanel.hidden = true;
+  notificationPanel.setAttribute("aria-label", "Obavijesti o privatnim porukama");
+  notificationPanel.setAttribute("aria-live", "polite");
+  const notificationPanelHead = el("div", "race-chat-notification-panel-head");
+  notificationPanelHead.append(el("strong", "", "Obavijesti"), el("small", "", "Nove privatne poruke"));
+  const notificationList = el("div", "race-chat-notification-list");
+  notificationPanel.append(notificationPanelHead, notificationList);
+  notificationList.append(el("p", "race-chat-notification-empty", "Još nema obavijesti."));
   const dmStartForm = el("form", "race-chat-dm-start");
   dmStartForm.setAttribute("aria-busy", "false");
   const participantCode = el("input", "race-chat-dm-start-input");
@@ -292,7 +308,7 @@ function mount({ invoke, sessionToken }) {
   }
   const dmList = el("div", "race-chat-dm-list");
   dmList.setAttribute("aria-label", "Lista privatnih razgovora");
-  dmSidebar.append(dmSidebarHead, dmStartForm, dmConversationSearch, dmFilter, dmList);
+  dmSidebar.append(dmSidebarHead, notificationPanel, dmStartForm, dmConversationSearch, dmFilter, dmList);
 
   const dmMain = el("section", "race-chat-dm-main");
   const dmEmpty = el("div", "race-chat-dm-empty");
@@ -405,7 +421,9 @@ function mount({ invoke, sessionToken }) {
   let heartbeatTimer = null;
   let storiesPoller = null;
   let privatePoller = null;
+  let notificationPoller = null;
   let privateBusy = false;
+  let notifications = [];
   let mediaRecorder = null;
   let recordingStream = null;
   let audioChunks = [];
@@ -557,6 +575,58 @@ function mount({ invoke, sessionToken }) {
       }
     }
   }
+
+  function renderNotifications() {
+    const unread = notifications.filter(item => !item.read_at).length;
+    notificationBadge.hidden = unread < 1;
+    notificationBadge.textContent = unread > 99 ? "99+" : String(unread);
+    notificationButton.setAttribute("aria-label", unread ? unread + " nepročitanih obavijesti" : "Otvori obavijesti");
+    notificationList.replaceChildren();
+    if (!notifications.length) {
+      notificationList.append(el("p", "race-chat-notification-empty", "Još nema obavijesti o privatnim porukama."));
+      return;
+    }
+    for (const item of notifications) {
+      const button = el("button", "race-chat-notification-item" + (!item.read_at ? " is-unread" : ""));
+      button.type = "button";
+      const name = el("strong", "", item.sender_label || "Učesnik");
+      const preview = el("span", "", item.message_preview || "Nova privatna poruka");
+      const time = el("time", "", formatTime(item.created_at));
+      button.append(name, preview, time);
+      button.addEventListener("click", async () => {
+        button.disabled = true;
+        try {
+          if (!item.read_at) {
+            await invoke({ action: "notification_read", session_token: sessionToken, notification_id: item.id });
+            item.read_at = new Date().toISOString();
+            renderNotifications();
+          }
+          notificationPanel.hidden = true;
+          notificationButton.setAttribute("aria-expanded", "false");
+          await openConversation(item.conversation_id, item.sender_label, item.avatar_url || "");
+        } catch (error) {
+          setStatus(error.message || "Obavijest trenutno nije moguće otvoriti.", true);
+        } finally { if (button.isConnected) button.disabled = false; }
+      });
+      notificationList.append(button);
+    }
+  }
+  async function loadNotifications() {
+    if (isAborted()) return;
+    const result = await invoke({ action: "notifications_list", session_token: sessionToken });
+    if (isAborted()) return;
+    notifications = Array.isArray(result.notifications) ? result.notifications : [];
+    renderNotifications();
+  }
+  notificationButton.addEventListener("click", async () => {
+    const opening = notificationPanel.hidden;
+    notificationPanel.hidden = !opening;
+    notificationButton.setAttribute("aria-expanded", String(opening));
+    if (opening) {
+      try { await loadNotifications(); }
+      catch (error) { notificationList.replaceChildren(el("p", "race-chat-notification-empty", error.message || "Obavijesti nisu dostupne.")); }
+    }
+  });
 
   function renderConversationList() {
     const directUnreadCount = conversations.reduce((total, item) => total + Math.max(0, Number(item.unread_count) || 0), 0);
@@ -1173,6 +1243,7 @@ function mount({ invoke, sessionToken }) {
     privateBusy = true;
     Promise.all([
       loadConversations(),
+      loadNotifications(),
       currentConversation ? loadDmMessages(false) : Promise.resolve()
     ]).catch(error => setStatus(error.message || "Privatni razgovori se ne mogu osvježiti.", true))
       .finally(() => { privateBusy = false; });
@@ -1181,7 +1252,11 @@ function mount({ invoke, sessionToken }) {
   heartbeat();
   heartbeatTimer = window.setInterval(heartbeat, 30000);
   loadConversations().catch(() => {});
+  loadNotifications().catch(() => {});
   privatePoller = window.setInterval(refreshPrivate, 8000);
+  notificationPoller = window.setInterval(() => {
+    if (!document.hidden && currentTab === "direct" && !panel.hidden) loadNotifications().catch(() => {});
+  }, 12000);
 
   document.addEventListener("keydown", event => {
     if (event.key !== "Escape" || panel.hidden) return;
@@ -1203,6 +1278,7 @@ function mount({ invoke, sessionToken }) {
     if (heartbeatTimer) clearInterval(heartbeatTimer);
     if (storiesPoller) clearInterval(storiesPoller);
     if (privatePoller) clearInterval(privatePoller);
+    if (notificationPoller) clearInterval(notificationPoller);
     if (mediaRecorder?.state === "recording") mediaRecorder.stop();
     recordingStream?.getTracks().forEach(track => track.stop());
     recordingStream = null;
