@@ -10,7 +10,7 @@ const corsHeaders = {
 const json = (status: number, body: Record<string, unknown>) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8", "Cache-Control": status === 200 ? "public, max-age=300, stale-while-revalidate=600" : "no-store" }
+    headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
   });
 
 Deno.serve(async (req: Request) => {
