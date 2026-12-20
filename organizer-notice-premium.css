@@ -925,3 +925,28 @@
   #baric-notice #baric-notice-contents { width: calc(100% - 18px) !important; margin-inline: 9px !important; }
   #baric-notice .baric-notice__search { margin-inline: 9px !important; }
 }
+
+
+/* Clear, always-clickable close controls and optional paper-turn sound toggle. */
+#baric-notice .baric-notice__topline { position:relative!important; z-index:20!important; }
+#baric-notice .baric-notice__close { position:relative!important; z-index:21!important; pointer-events:auto!important; cursor:pointer!important; }
+#baric-notice #baric-notice-sound,
+#baric-notice #baric-notice-finish-close {
+  min-height:38px!important; padding:8px 12px!important; border:1px solid rgba(130,91,55,.35)!important;
+  border-radius:10px!important; background:rgba(255,255,255,.42)!important; color:#4b3928!important;
+  font:700 12px/1.2 Inter,system-ui,sans-serif!important; cursor:pointer!important;
+}
+#baric-notice #baric-notice-finish-close[hidden] { display:none!important; }
+#baric-notice #baric-notice-finish-close { border-color:#927047!important; background:#e8d4ad!important; }
+
+
+/* Reader tools: adjustable type size and a persistent personal page bookmark. */
+#baric-notice .baric-notice__page > p { font-size:var(--notice-reading-font-size,17px)!important; }
+#baric-notice .baric-notice__reading-tools { display:flex!important; flex-wrap:wrap!important; align-items:center!important; gap:7px!important; margin:8px 0!important; }
+#baric-notice .baric-notice__reading-tools span { color:#f0d7ae!important; font:700 11px/1.2 Inter,system-ui,sans-serif!important; }
+#baric-notice .baric-notice__reading-tools button { min-height:36px!important; padding:7px 10px!important; border:1px solid rgba(130,91,55,.35)!important; border-radius:9px!important; background:rgba(255,255,255,.48)!important; color:#493727!important; font:700 12px/1.2 Inter,system-ui,sans-serif!important; cursor:pointer!important; }
+#baric-notice .baric-notice__reading-tools button[aria-pressed=true] { background:#ead5a9!important; border-color:#947044!important; }
+#baric-notice .baric-notice__reading-tools button[hidden] { display:none!important; }
+@media(max-width:520px) { #baric-notice .baric-notice__reading-tools { gap:5px!important; } #baric-notice .baric-notice__reading-tools button { padding:7px 8px!important; } }
+
+#baric-notice #baric-notice-action-status { flex-basis:100%!important; color:#f0d7ae!important; font:12px/1.4 Inter,system-ui,sans-serif!important; }

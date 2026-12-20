@@ -2046,7 +2046,7 @@
   <script type="module" src="./participant-dashboard-enhancements.js?v=20261215-04"></script>
   <script type="module" src="./leaderboard-search.js?v=20261216-01"></script>
   
-  <script src="./baric-notice.js?v=20261220-07" defer></script>
+  <script src="./baric-notice.js?v=20261220-08" defer></script>
   <script src="./new-year-countdown.js?v=20261209-04" defer></script>
   <script src="./tuzla-music.js?v=20261215-01" defer></script>
 
@@ -2298,6 +2298,7 @@
       </div>
 
       <button type="button" class="baric-notice__restart" id="baric-notice-restart">Početak</button>
+      <button type="button" id="baric-notice-sound" aria-label="Isključi zvuk listanja" aria-pressed="true">Zvuk: uključen</button>
       <div class="baric-notice__quick-dots">
         <button type="button" data-notice-jump="0" aria-label="Idi na stranicu 1" aria-current="page"></button>
         <button type="button" data-notice-jump="1" aria-label="Idi na stranicu 2"></button>
@@ -2313,6 +2314,7 @@
       <button type="button" id="baric-notice-prev" disabled>← Prethodna</button>
       <span id="baric-notice-page-count" aria-live="polite">01 / 09</span>
       <button type="button" id="baric-notice-next">Sljedeća →</button>
+      <button type="button" id="baric-notice-finish-close" hidden>Zatvori obavijest</button>
     </div>
     </div>
   </aside>

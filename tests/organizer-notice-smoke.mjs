@@ -30,6 +30,19 @@ try {
     assert.equal(await desktop.locator("[data-baric-page]:not([hidden])").count(), 1);
   }
   assert.equal(await desktop.locator("#baric-notice-next").isDisabled(), true);
+  assert.equal(await desktop.locator("#baric-notice-finish-close").isVisible(), true, "last page offers a close action");
+  assert.equal(await desktop.locator("#baric-notice-sound").getAttribute("aria-pressed"), "true", "paper sound starts enabled");
+  await desktop.locator("#baric-notice-bookmark").click();
+  assert.equal(await desktop.locator("#baric-notice-bookmark").getAttribute("aria-pressed"), "true", "current page can be bookmarked");
+  assert.equal(await desktop.locator("#baric-notice-bookmark-jump").isVisible(), true, "saved page jump is available");
+  await desktop.locator("#baric-notice-font-up").click();
+  assert.equal(await desktop.locator("#baric-notice").evaluate(el => el.style.getPropertyValue("--notice-reading-font-size")), "18px", "reader font size increases");
+  await desktop.locator("#baric-notice-font-down").click();
+  assert.equal(await desktop.locator("#baric-notice-share").isVisible(), true, "share action is available");
+  assert.equal(await desktop.locator("#baric-notice-print").isVisible(), true, "print and PDF action is available");
+  assert.equal(await desktop.locator("#baric-notice").evaluate(el => el.style.getPropertyValue("--notice-reading-font-size")), "17px", "reader font size decreases");
+  await desktop.locator("#baric-notice-sound").click();
+  assert.equal(await desktop.locator("#baric-notice-sound").getAttribute("aria-pressed"), "false", "paper sound can be muted");
   // The last-page Next button becomes disabled and may lose focus; focus an enabled
   // control so keyboard events bubble through the dialog as they do for real users.
   await desktop.locator("#baric-notice-prev").focus();
@@ -39,7 +52,7 @@ try {
   assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "01 / 09", "Home returns to the first page");
   await desktop.keyboard.press("End");
   assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "09 / 09", "End jumps to the last page");
-  await desktop.keyboard.press("Escape");
+  await desktop.locator("#baric-notice-finish-close").click();
   await dialog.waitFor({ state: "hidden" });
   assert.equal(await desktop.evaluate(() => sessionStorage.getItem("vnt27-organizer-notice-dismissed-session-v1")), "1");
   await desktop.reload();

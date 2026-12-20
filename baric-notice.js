@@ -11,6 +11,21 @@
   const searchInput = document.getElementById("baric-notice-search");
   const searchNext = document.getElementById("baric-notice-search-next");
   const searchStatus = document.getElementById("baric-notice-search-status");
+  const soundToggle = document.getElementById("baric-notice-sound");
+  const finishClose = document.getElementById("baric-notice-finish-close");
+  const bookmarkButton = document.getElementById("baric-notice-bookmark");
+  const bookmarkJump = document.getElementById("baric-notice-bookmark-jump");
+  const fontDown = document.getElementById("baric-notice-font-down");
+  const fontUp = document.getElementById("baric-notice-font-up");
+  const shareButton = document.getElementById("baric-notice-share");
+  const printButton = document.getElementById("baric-notice-print");
+  const actionStatus = document.getElementById("baric-notice-action-status");
+  const fontSizeKey = "vnt27-organizer-notice-font-size-v1";
+  const bookmarkKey = "vnt27-organizer-notice-bookmark-v1";
+  let fontSize = 17;
+  let bookmarkedPage = null;
+  let soundEnabled = true;
+  let audioContext = null;
   let searchMatches = [];
   let searchCursor = -1;
   const restart = document.getElementById("baric-notice-restart");
@@ -28,6 +43,28 @@
   let touchStartX = null;
   let touchStartY = null;
   let returnFocusTo = null;
+  const playPaperSound = () => {
+    if (!soundEnabled) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      audioContext ||= new AudioCtx();
+      if (audioContext.state === "suspended") audioContext.resume();
+      const duration = 0.16, frames = Math.floor(audioContext.sampleRate * duration);
+      const buffer = audioContext.createBuffer(1, frames, audioContext.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < frames; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / frames) * 0.22;
+      const source = audioContext.createBufferSource();
+      const filter = audioContext.createBiquadFilter();
+      const gain = audioContext.createGain();
+      filter.type = "lowpass"; filter.frequency.value = 1700;
+      gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.12, audioContext.currentTime + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + duration);
+      source.buffer = buffer; source.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+      source.start(); source.stop(audioContext.currentTime + duration);
+    } catch {}
+  };
   const render = (direction = 0) => {
     pages.forEach((page, index) => {
       const active = index === current;
@@ -43,6 +80,14 @@
     }
     prev.disabled = current === 0;
     next.disabled = current === pages.length - 1;
+    if (finishClose) finishClose.hidden = current !== pages.length - 1;
+    if (bookmarkButton) {
+      const isBookmarked = bookmarkedPage === current;
+      bookmarkButton.textContent = isBookmarked ? "★ Sačuvano" : "☆ Sačuvaj stranicu";
+      bookmarkButton.setAttribute("aria-pressed", String(isBookmarked));
+    }
+    if (bookmarkJump) bookmarkJump.hidden = bookmarkedPage === null;
+    panel.style.setProperty("--notice-reading-font-size", fontSize + "px");
     count.textContent = String(current + 1).padStart(2, "0") + " / " + String(pages.length).padStart(2, "0");
     if (topline) topline.textContent = pages[current]?.dataset.noticeLabel || "OBAVIJEST ORGANIZATORA";
     panel.dataset.currentPage = String(current + 1);
@@ -59,9 +104,11 @@
     const target = current + direction;
     if (target < 0 || target >= pages.length) return;
     current = target;
+    playPaperSound();
     render(direction);
   };
   const dismiss = () => {
+    if (panel.hidden) return;
     panel.hidden = true;
     document.documentElement.classList.remove("baric-notice-open");
     document.documentElement.style.overflow = previousHtmlOverflow;
@@ -79,7 +126,77 @@
     panel.hidden = false;
     close.focus({ preventScroll: true });
   };
-  close.addEventListener("click", dismiss);
+  close.addEventListener("click", (event) => { event.preventDefault(); event.stopPropagation(); dismiss(); });
+  // Capture the close action so decorative layers or nested handlers cannot swallow it.
+  panel.addEventListener("click", event => {
+    if (event.target instanceof Element && event.target.closest("#baric-notice-close, #baric-notice-finish-close")) {
+      event.preventDefault(); event.stopPropagation(); dismiss();
+    }
+  }, true);
+  finishClose?.addEventListener("click", dismiss);
+  soundToggle?.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    soundToggle.setAttribute("aria-pressed", String(soundEnabled));
+    soundToggle.textContent = soundEnabled ? "Zvuk: uključen" : "Zvuk: isključen";
+    soundToggle.setAttribute("aria-label", soundEnabled ? "Isključi zvuk listanja" : "Uključi zvuk listanja");
+    if (soundEnabled) playPaperSound();
+  });
+  const currentPageText = () => {
+    const page = pages[current];
+    return [page?.querySelector("h2")?.textContent || "Obavijest organizatora", page?.innerText || ""].join("\n\n").trim();
+  };
+  shareButton?.addEventListener("click", async () => {
+    const title = pages[current]?.querySelector("h2")?.textContent || "Obavijest organizatora";
+    const url = window.location.href.split("#")[0] + "#obavijest-organizatora";
+    const payload = { title, text: currentPageText(), url };
+    try {
+      if (navigator.share) await navigator.share(payload);
+      else if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(payload.text + "\n\n" + url);
+        if (actionStatus) actionStatus.textContent = "Tekst stranice i link su kopirani.";
+      } else {
+        if (actionStatus) actionStatus.textContent = "Dijeljenje nije podržano u ovom pregledniku.";
+      }
+    } catch (error) {
+      if (error?.name !== "AbortError" && actionStatus) actionStatus.textContent = "Dijeljenje trenutno nije uspjelo.";
+    }
+  });
+  printButton?.addEventListener("click", () => {
+    const page = pages[current];
+    if (!page) return;
+    const printWindow = window.open("", "_blank", "width=900,height=700");
+    if (!printWindow) {
+      if (actionStatus) actionStatus.textContent = "Preglednik je blokirao prozor za štampu. Dozvoli iskačuće prozore pa pokušaj ponovo.";
+      return;
+    }
+    const title = page.querySelector("h2")?.textContent || "Obavijest organizatora";
+    printWindow.document.write("<!doctype html><html lang=\"bs\"><head><meta charset=\"utf-8\"><style>body{max-width:760px;margin:40px auto;padding:0 24px;color:#30291f;font:17px/1.65 Georgia,serif}h2{font-size:30px;line-height:1.2}p{margin:0 0 16px}strong{color:#183c55}@media print{body{margin:15mm auto}}</style></head><body>" + page.innerHTML + "</body></html>");
+    printWindow.document.title = title;
+    printWindow.document.close();
+    printWindow.focus();
+    printWindow.onload = () => printWindow.print();
+    if (actionStatus) actionStatus.textContent = "Otvoren je prikaz za štampu ili čuvanje u PDF-u.";
+  });
+  bookmarkButton?.addEventListener("click", () => {
+    bookmarkedPage = bookmarkedPage === current ? null : current;
+    try {
+      if (bookmarkedPage === null) localStorage.removeItem(bookmarkKey);
+      else localStorage.setItem(bookmarkKey, String(bookmarkedPage));
+    } catch {}
+    render();
+  });
+  bookmarkJump?.addEventListener("click", () => {
+    if (bookmarkedPage === null || !pages[bookmarkedPage]) return;
+    const direction = bookmarkedPage > current ? 1 : -1;
+    current = bookmarkedPage; playPaperSound(); render(direction);
+  });
+  const setFontSize = nextSize => {
+    fontSize = Math.max(15, Math.min(22, nextSize));
+    try { localStorage.setItem(fontSizeKey, String(fontSize)); } catch {}
+    render();
+  };
+  fontDown?.addEventListener("click", () => setFontSize(fontSize - 1));
+  fontUp?.addEventListener("click", () => setFontSize(fontSize + 1));
   if (restart) restart.addEventListener("click", () => {
     current = 0;
     render(-1);
@@ -90,6 +207,7 @@
     if (!Number.isInteger(target) || target < 0 || target >= pages.length) return;
     const direction = target > current ? 1 : -1;
     current = target;
+    playPaperSound();
     render(direction);
   });
   const searchJournal = () => {
@@ -110,6 +228,7 @@
     const match = searchMatches[searchCursor];
     const direction = match.index > current ? 1 : -1;
     current = match.index;
+    playPaperSound();
     render(direction);
     if (searchStatus) searchStatus.textContent = "Rezultat " + (searchCursor + 1) + " od " + searchMatches.length + " · " + (pages[match.index].dataset.noticeLabel || "Stranica");
   };
@@ -124,14 +243,15 @@
     if (!Number.isInteger(target) || target < 0 || target >= pages.length || target === current) return;
     const direction = target > current ? 1 : -1;
     current = target;
+    playPaperSound();
     render(direction);
   }));
   panel.addEventListener("keydown", (event) => {
     if (event.key === "Escape") { event.preventDefault(); dismiss(); return; }
     if (event.key === "ArrowRight" || event.key === "PageDown") { event.preventDefault(); go(1); }
     if (event.key === "ArrowLeft" || event.key === "PageUp") { event.preventDefault(); go(-1); }
-    if (event.key === "Home") { event.preventDefault(); current = 0; render(-1); }
-    if (event.key === "End") { event.preventDefault(); current = pages.length - 1; render(1); }
+    if (event.key === "Home") { event.preventDefault(); current = 0; playPaperSound(); render(-1); }
+    if (event.key === "End") { event.preventDefault(); current = pages.length - 1; playPaperSound(); render(1); }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "f") {
       event.preventDefault();
       searchInput?.focus();
