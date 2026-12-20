@@ -413,7 +413,14 @@ Deno.serve(async (req: Request) => {
         .order("last_message_at", { ascending: false }).limit(50);
       if (conversationsError) throw conversationsError;
       const ids = (conversations || []).map(row => row.id);
-      if (!ids.length) return json(200, { success: true, conversations: [] });
+      if (!ids.length) {
+        const ownPublicName = session.participant.public_name_consent === true ? String(session.participant.full_name || "").trim() : "";
+        return json(200, { success: true, my_profile: {
+          label: ownPublicName || bibLabel(session.participant.bib_number, session.participant.participant_code),
+          bib_number: session.participant.bib_number || null,
+          avatar_url: session.participant.chat_avatar_url || null
+        }, conversations: [] });
+      }
       const otherIds = [...new Set((conversations || []).map(row => row.participant_low === session.participant.id ? row.participant_high : row.participant_low))];
       const [{ data: profiles, error: profilesError }, { data: lastMessages, error: lastError }, { data: incomingMessages, error: unreadError }, { data: preferenceRows, error: preferencesError }] = await Promise.all([
         db.from("participants").select("id,participant_code,bib_number,chat_avatar_url,full_name,public_name_consent").in("id", otherIds),
