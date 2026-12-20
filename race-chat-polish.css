@@ -1207,7 +1207,7 @@ html[data-theme="dark"] :is(.participant-profile-card__stat strong,.leaderboard-
 
 
 /* Profile photo crop editor */
-#race-chat-messenger .race-messenger-photo-editor{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:18px;background:rgba(5,15,25,.76);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+#race-chat-messenger .race-messenger-photo-editor{pointer-events:auto!important;position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:18px;background:rgba(5,15,25,.76);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
 #race-chat-messenger .race-messenger-photo-editor[hidden]{display:none!important}
 #race-chat-messenger .race-messenger-photo-editor-card{width:min(100%,440px);max-height:min(92dvh,760px);overflow:auto;box-sizing:border-box;padding:20px;border:1px solid rgba(214,235,244,.32);border-radius:22px;background:linear-gradient(155deg,#102d3b,#17212d 70%,#253d46);color:#f7fbff;box-shadow:0 24px 80px rgba(0,0,0,.42)}
 #race-chat-messenger .race-messenger-photo-editor-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
