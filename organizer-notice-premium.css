@@ -925,3 +925,16 @@
   #baric-notice #baric-notice-contents { width: calc(100% - 18px) !important; margin-inline: 9px !important; }
   #baric-notice .baric-notice__search { margin-inline: 9px !important; }
 }
+
+
+/* Clear, always-clickable close controls and optional paper-turn sound toggle. */
+#baric-notice .baric-notice__topline { position:relative!important; z-index:20!important; }
+#baric-notice .baric-notice__close { position:relative!important; z-index:21!important; pointer-events:auto!important; cursor:pointer!important; }
+#baric-notice #baric-notice-sound,
+#baric-notice #baric-notice-finish-close {
+  min-height:38px!important; padding:8px 12px!important; border:1px solid rgba(130,91,55,.35)!important;
+  border-radius:10px!important; background:rgba(255,255,255,.42)!important; color:#4b3928!important;
+  font:700 12px/1.2 Inter,system-ui,sans-serif!important; cursor:pointer!important;
+}
+#baric-notice #baric-notice-finish-close[hidden] { display:none!important; }
+#baric-notice #baric-notice-finish-close { border-color:#927047!important; background:#e8d4ad!important; }
