@@ -8,7 +8,10 @@
   const count = document.getElementById("baric-notice-page-count");
   const topline = panel.querySelector(".baric-notice__topline > span");
   const pages = [...panel.querySelectorAll("[data-baric-page]")];
+  const dismissedKey = "vnt27-organizer-notice-dismissed-session-v1";
   let current = 0;
+  let previousBodyOverflow = "";
+  let previousHtmlOverflow = "";
   const render = () => {
     pages.forEach((page, index) => {
       const active = index === current;
@@ -21,23 +24,37 @@
     if (topline) topline.textContent = pages[current]?.dataset.noticeLabel || "OBAVIJEST ORGANIZATORA";
   };
   const dismiss = () => {
-    // Close only for the current page view. A reload starts a fresh view
-    // and displays the notice again on desktop and mobile.
     panel.hidden = true;
+    document.documentElement.classList.remove("baric-notice-open");
+    document.documentElement.style.overflow = previousHtmlOverflow;
+    document.body.style.overflow = previousBodyOverflow;
+    try { sessionStorage.setItem(dismissedKey, "1"); } catch {}
+  };
+  const show = () => {
+    previousHtmlOverflow = document.documentElement.style.overflow;
+    previousBodyOverflow = document.body.style.overflow;
+    document.documentElement.classList.add("baric-notice-open");
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    panel.hidden = false;
+    close.focus({ preventScroll: true });
   };
   close.addEventListener("click", dismiss);
   prev.addEventListener("click", () => { current = Math.max(0, current - 1); render(); });
   next.addEventListener("click", () => { current = Math.min(pages.length - 1, current + 1); render(); });
   panel.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") dismiss();
-    if (event.key === "ArrowRight") { current = Math.min(pages.length - 1, current + 1); render(); }
-    if (event.key === "ArrowLeft") { current = Math.max(0, current - 1); render(); }
+    if (event.key === "ArrowRight" && current < pages.length - 1) { current++; render(); }
+    if (event.key === "ArrowLeft" && current > 0) { current--; render(); }
+    if (event.key === "Tab") {
+      const controls = [close, prev, next].filter(control => control && !control.disabled);
+      const first = controls[0], last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
   });
-  // Remove the legacy seven-day dismissal preference, if an earlier
-  // version of the notice stored one. It must never suppress future visits.
   try { localStorage.removeItem("vnt27-baric-notice-dismissed-until"); } catch {}
+  let dismissed = false;
+  try { dismissed = sessionStorage.getItem(dismissedKey) === "1"; } catch {}
   render();
-  window.setTimeout(() => {
-    panel.hidden = false;
-  }, 500);
+  if (!dismissed) window.setTimeout(show, 500);
 })();

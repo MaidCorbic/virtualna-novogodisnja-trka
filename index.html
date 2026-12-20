@@ -203,7 +203,7 @@
 
 
   <link rel="stylesheet" href="./experience-refinement.css?v=20261214-02">
-  <link rel="stylesheet" href="./site-experience-overrides.css?v=20261219-20">
+  <link rel="stylesheet" href="./site-experience-overrides.css?v=20261220-03">
   <link rel="stylesheet" href="./prominent-tuzlans.css?v=20261214-03">
   <link rel="stylesheet" href="./activity-step-one-layout.css?v=20261215-01">
   <link rel="stylesheet" href="./requested-proof-dates-ochre.css?v=20261215-01">
@@ -402,9 +402,6 @@
   <link rel="stylesheet" href="./mobile-device-refinement.css?v=20261220-07">
 </head>
 <body>
-
-
-
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <span class="ny-progress__fill" id="ny-progress-fill"></span>
     <span class="ny-progress__value" id="ny-progress-value" aria-hidden="true">0%</span>
@@ -2048,7 +2045,7 @@
   <script type="module" src="./participant-dashboard-enhancements.js?v=20261215-04"></script>
   <script type="module" src="./leaderboard-search.js?v=20261216-01"></script>
   
-  <script src="./baric-notice.js?v=20261216-02" defer></script>
+  <script src="./baric-notice.js?v=20261220-01" defer></script>
   <script src="./new-year-countdown.js?v=20261209-04" defer></script>
   <script src="./tuzla-music.js?v=20261215-01" defer></script>
 
@@ -2170,7 +2167,8 @@
 
 
 
-  <aside class="baric-notice" id="baric-notice" role="dialog" aria-label="Obavijesti organizatora i memorijalna obavijest povodom tragedije u Bariču" aria-modal="false" hidden>
+  <aside class="baric-notice" id="baric-notice" role="dialog" aria-label="Obavijesti organizatora i memorijalna obavijest povodom tragedije u Bariču" aria-modal="true" hidden>
+    <div class="baric-notice__dialog">
     <div class="baric-notice__topline">
       <span>POSEBNA OBAVIJEST · 12.12.2026.</span>
       <button type="button" class="baric-notice__close" id="baric-notice-close" aria-label="Zatvori obavijest">×</button>
@@ -2194,7 +2192,15 @@
         <p><strong>Provjera stabilnosti.</strong> Izmjene mobilnih stilova i ponašanja testirane su kroz više iteracija. Privremena rješenja koja nisu davala pouzdan rezultat povučena su, a vraćena je stabilnija osnova za navigaciju, dodir i skrolovanje. Ovaj pristup smanjuje rizik da popravka jedne kontrole izazove problem u drugom dijelu stranice.</p>
         <p><strong>Obavještenja organizatora.</strong> Ujednačen je prikaz obavještenja u zajedničkom prozoru: obavijest o unapređenju stranice postavljena je na prvo mjesto, a dnevnik izmjena dobio je zaseban list. Memorijalna obavijest o Bariču ostaje sačuvana kao naredni sadržaj, bez uklanjanja njenog teksta i izvora.</p>
       </section>
-      <section class="baric-notice__page" data-baric-page="2" data-notice-label="RAZVOJ STRANICE · RANIJI DANI" aria-label="Pregled ranijih razvojnih faza" hidden>
+      <section class="baric-notice__page" data-baric-page="2" data-notice-label="DNEVNIK IZMJENA · 20.12.2026." aria-label="Dnevnik izmjena za 20. decembar 2026." hidden>
+        <span class="baric-notice__eyebrow">DNEVNIK IZMJENA · NEDJELJA, 20.12.2026.</span>
+        <h2>Preciznije i ugodnije korištenje na telefonu</h2>
+        <p><strong>Prilagođavanje različitim ekranima.</strong> Provjeren je prikaz stranice na širinama od 320, 360, 390 i 760 piksela. Cilj je da sadržaj ostane unutar ekrana, bez neželjenog horizontalnog pomjeranja.</p>
+        <p><strong>Čitljiviji obrasci.</strong> Polja za unos na mobilnim uređajima zadržavaju veličinu teksta koja sprečava automatsko uvećavanje prikaza, a kućice za potvrdu imaju veću dodirnu površinu.</p>
+        <p><strong>Jednostavnije slanje dokaza.</strong> Polje za prilaganje dokaza aktivnosti dobilo je veću visinu i jasnije dugme za odabir datoteke, kako bi se lakše koristilo prstom.</p>
+        <p><strong>Automatska kontrola kvaliteta.</strong> Dodane su regresijske provjere koje prate prelamanje sadržaja, veličinu kontrola i greške u pregledniku. Tako se buduće izmjene mogu provjeriti prije objave.</p>
+      </section>
+      <section class="baric-notice__page" data-baric-page="3" data-notice-label="RAZVOJ STRANICE · RANIJI DANI" aria-label="Pregled ranijih razvojnih faza" hidden>
         <span class="baric-notice__eyebrow">RAZVOJ PROJEKTA · PREGLED RANIJIH FAZA</span>
         <h2>Temelji trke i funkcionalnosti za učesnike</h2>
         <p><strong>Postavljanje informativne osnove događaja.</strong> U ranijim fazama razvoja oblikovana je centralna prezentacija Virtualne novogodišnje trke: predstavljeni su koncept i pravila izazova, minimalna kilometraža, prihvaćene vrste aktivnosti, vremenski okvir i način učešća. Informacije su raspoređene po tematskim cjelinama kako bi posjetioci mogli razumjeti uslove i pronaći važne detalje prije prijave.</p>
@@ -2205,7 +2211,7 @@
         <p><strong>Prilagođavanje različitim uređajima.</strong> Tokom razvoja uređivani su raspored sekcija, čitljivost, navigacija i prikaz interaktivnih elemenata na telefonima i računarima. Ove dorade čine osnovu za kasnije ciljane popravke mobilnog ponašanja i stabilnosti, zabilježene u dnevniku izmjena za 16. decembar.</p>
         <p class="baric-notice__note">Ovaj pregled sažima ranije razvojne cjeline projekta. Ne predstavlja dnevni zapis pojedinačnih commitova niti pripisuje određenu izmjenu neprovjerenom datumu.</p>
       </section>
-      <section class="baric-notice__page" data-baric-page="3" data-notice-label="POSEBNA OBAVIJEST · BARIČ" aria-label="Memorijalna naslovna stranica" hidden>
+      <section class="baric-notice__page" data-baric-page="4" data-notice-label="POSEBNA OBAVIJEST · BARIČ" aria-label="Memorijalna naslovna stranica" hidden>
         <div class="baric-notice__flyer">
           <img src="https://balkans.aljazeera.net/wp-content/uploads/2026/12/2026-12-12T065434Z_1578970062_RC266PAKINI1_RTRMADP_3_SERBIA-BLAST-1797059530.jpg?fit=1170%2C780&amp;quality=80" alt="Dokumentarna fotografija oštećenih stambenih objekata u Bariču nakon eksplozija 12. decembra 2026. Fotografija Uroša Arsića za Reuters, objavljena na Al Jazeera Balkans." width="1170" height="780" loading="eager" decoding="async">
           <div class="baric-notice__flyer-copy">
@@ -2217,7 +2223,7 @@
         </div>
         <p class="baric-notice__caption">Dokumentarna fotografija: Uroš Arsić / Reuters · <a href="https://balkans.aljazeera.net/amp/gallery/2026/12/12/u-fotografijama-stravicni-prizori-posljedica-eksplozije-u-baricu" target="_blank" rel="noopener noreferrer">izvorna fotogalerija Al Jazeera Balkans</a>.</p>
       </section>
-      <section class="baric-notice__page" data-baric-page="4" data-notice-label="POSEBNA OBAVIJEST · BARIČ" aria-label="Informacije o događaju u Bariču" hidden>
+      <section class="baric-notice__page" data-baric-page="5" data-notice-label="POSEBNA OBAVIJEST · BARIČ" aria-label="Informacije o događaju u Bariču" hidden>
         <span class="baric-notice__eyebrow">BARIČ · OBRENOVAC</span>
         <h2>Sjećanje, dostojanstvo i solidarnost.</h2>
         <p>U subotu, 12. decembra 2026, snažna eksplozija dogodila se u fabrici „Prva iskra – namenska proizvodnja“ u Bariču. Nadležne službe pokrenule su evakuaciju lokalnog stanovništva i intervenciju na terenu.</p>
@@ -2233,8 +2239,9 @@
     </div>
     <div class="baric-notice__navigation">
       <button type="button" id="baric-notice-prev" disabled>← Prethodna</button>
-      <span id="baric-notice-page-count" aria-live="polite">01 / 05</span>
+      <span id="baric-notice-page-count" aria-live="polite">01 / 06</span>
       <button type="button" id="baric-notice-next">Sljedeća →</button>
+    </div>
     </div>
   </aside>
 
