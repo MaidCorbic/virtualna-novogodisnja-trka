@@ -126,6 +126,15 @@ function mount() {
   const authStatus = make("p", "race-messenger-auth-status");
   authStatus.setAttribute("role", "status"); authStatus.setAttribute("aria-live", "polite");
   auth.append(authIntro, authForm, authStatus);
+
+  const welcome = make("section", "race-messenger-welcome");
+  welcome.setAttribute("aria-labelledby", "race-chat-welcome-title");
+  welcome.innerHTML = '<div class="race-messenger-welcome-orbit" aria-hidden="true"><span>V</span><i></i><i></i><i></i></div><p class="race-messenger-welcome-eyebrow">VIRTUALNA NOVOGODIŠNJA TRKA</p><h2 id="race-chat-welcome-title">Zajedno smo jači.</h2><p class="race-messenger-welcome-copy">Upoznaj druge trkače, podijeli napredak i budi dio naše zajednice.</p><div class="race-messenger-welcome-highlights"><span><b>01</b> Razgovaraj</span><span><b>02</b> Reaguj</span><span><b>03</b> Podrži</span></div>';
+  const welcomeEnter = make("button", "race-messenger-welcome-enter", "Uđi u zajednicu");
+  welcomeEnter.type = "button";
+  const welcomeNote = make("small", "race-messenger-welcome-note", "Prijavljeni učesnici nastavljaju bez ponovnog unosa podataka.");
+  welcome.append(welcomeEnter, welcomeNote);
+
   const attachmentPreview = make("div", "race-messenger-attachment-pending");
   attachmentPreview.hidden = true;
   const pendingThumb = make("img", "race-messenger-attachment-pending-thumb");
@@ -209,7 +218,7 @@ function mount() {
   footer.append(logout);
   const typingIndicator = make("p","race-messenger-typing",""); typingIndicator.hidden=true;
   chat.append(feed, newMessagesButton, status, statusRetry, typingIndicator, profileBar, announceLabel, replyBar, attachmentPreview, voicePreview, recordingStatus, compose, footer);
-  panel.append(top, settingsPanel, pinned, auth, chat, lightbox);
+  panel.append(top, welcome, settingsPanel, pinned, auth, chat, lightbox);
   shell.append(launcher, panel);
   document.body.append(shell);
 
@@ -221,6 +230,7 @@ function mount() {
   let loadPromise = null;
   let renderedMessageSignature = null;
   let active = false;
+  let welcomeDismissed = false;
   let busy = false;
   let lastId = "";
   let first = true;
@@ -353,7 +363,16 @@ function mount() {
     }
     launcher.setAttribute("aria-expanded", String(open));
     launcher.classList.toggle("is-open", open);
-    if (open) { connectRealtime(); if (active) input.focus(); }
+    if (open) {
+      connectRealtime();
+      const showWelcome = !active && !welcomeDismissed;
+      welcome.hidden = !showWelcome;
+      auth.hidden = showWelcome || active;
+      chat.hidden = !active;
+      if (active) input.focus();
+    } else {
+      welcome.hidden = true;
+    }
     if (!open) disconnectRealtime();
   };
   const revoke = () => {
@@ -1133,7 +1152,13 @@ function mount() {
     if (dragged) { event.preventDefault(); return; }
     const opening = panel.hidden;
     setOpen(opening);
-    if (opening && !active) void startSession();
+    if (opening && active) input.focus();
+  });
+  welcomeEnter.addEventListener("click", () => {
+    welcome.hidden = true;
+    welcomeDismissed = true;
+    if (active) { auth.hidden = true; chat.hidden = false; input.focus(); }
+    else { auth.hidden = false; chat.hidden = true; void startSession(); }
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !panel.hidden) {
