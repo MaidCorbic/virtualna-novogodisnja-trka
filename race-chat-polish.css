@@ -1697,7 +1697,7 @@ html[data-theme="dark"] :is(.participant-profile-card__stat strong,.leaderboard-
   border-radius:10px!important;
   object-fit:cover!important;
 }
-#race-chat-messenger .race-messenger-message.is-compact-messages .race-messenger-attachment-preview{
+#race-chat-messenger.is-compact-messages .race-messenger-attachment-preview{
   max-width:min(100%,190px)!important;
   max-height:150px!important;
 }
