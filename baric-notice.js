@@ -109,7 +109,12 @@
   };
   const dismiss = () => {
     if (panel.hidden) return;
+    // Hide with both the native attribute and an explicit important display rule.
+    // This prevents the modal's layout styles from keeping it visible after dismissal.
     panel.hidden = true;
+    panel.setAttribute("aria-hidden", "true");
+    panel.inert = true;
+    panel.style.setProperty("display", "none", "important");
     document.documentElement.classList.remove("baric-notice-open");
     document.documentElement.style.overflow = previousHtmlOverflow;
     document.body.style.overflow = previousBodyOverflow;
@@ -123,17 +128,26 @@
     document.documentElement.classList.add("baric-notice-open");
     document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
+    panel.style.removeProperty("display");
     panel.hidden = false;
-    close.focus({ preventScroll: true });
+    panel.removeAttribute("aria-hidden");
+    panel.inert = false;
+    close?.focus({ preventScroll: true });
   };
-  close.addEventListener("click", (event) => { event.preventDefault(); event.stopPropagation(); dismiss(); });
-  // Capture the close action so decorative layers or nested handlers cannot swallow it.
-  panel.addEventListener("click", event => {
-    if (event.target instanceof Element && event.target.closest("#baric-notice-close, #baric-notice-finish-close")) {
-      event.preventDefault(); event.stopPropagation(); dismiss();
-    }
-  }, true);
-  finishClose?.addEventListener("click", dismiss);
+  const handleCloseActivation = event => {
+    const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+    const closeControl = target?.closest("#baric-notice-close, #baric-notice-finish-close");
+    if (!closeControl || !panel.contains(closeControl)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation?.();
+    dismiss();
+  };
+  // Delegate at document capture level so close works even if a child layer
+  // or another component intercepts bubbling inside the dialog.
+  document.addEventListener("click", handleCloseActivation, true);
+  close?.addEventListener("click", handleCloseActivation, true);
+  finishClose?.addEventListener("click", handleCloseActivation, true);
   soundToggle?.addEventListener("click", () => {
     soundEnabled = !soundEnabled;
     soundToggle.setAttribute("aria-pressed", String(soundEnabled));
