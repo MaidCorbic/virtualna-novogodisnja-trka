@@ -1151,3 +1151,6 @@ html[data-theme="dark"] :is(.participant-profile-card__stat strong,.leaderboard-
  #race-chat-messenger .race-messenger-frame-sample[data-frame]{animation:none!important}
 }
 #race-chat-messenger.is-reduced-motion .race-messenger-message-avatar[data-frame]{animation:none!important}
+
+#race-chat-messenger .race-messenger-message-actions{grid-column:1/-1!important;max-width:100%!important}
+#race-chat-messenger .race-messenger-message.is-mine .race-messenger-message-actions{justify-content:flex-end!important}
