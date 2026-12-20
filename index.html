@@ -1897,7 +1897,7 @@
           </details>
           <details class="privacy-card" id="privacy-topic-02">
             <summary><span>02</span><h3>Koji podaci se mogu prikupljati?</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
-            <div class="privacy-card-content"><p>Podaci mogu uključivati ime i prezime, e-mail adresu, mjesto ili državu, broj navršenih godina, potvrdu punoljetnosti, status prijave i jedinstveni učesnički kod. Dobrovoljno se može navesti sportski klub; opcionalni podatak o spolu koristi se samo za internu administraciju i ne prikazuje se javno. Za evidentiranje rezultata obrađuju se vrsta aktivnosti, datum, udaljenost, napomena učesnika i dokaz aktivnosti. Screenshot ili fotografija uz aktivnost ili prijavu problema ostaju dobrovoljni prilozi; prihvataju se JPG, PNG ili WEBP do 6 MB i pohranjuju se privatno. Za potvrdu identiteta pri slanju aktivnosti može se zatražiti jednokratni šestocifreni kod poslan na e-mail adresu iz registracije; kod važi 10 minuta, a kratkotrajni pristup nakon potvrde traje najviše 30 minuta. Prijave su namijenjene punoljetnim osobama, pa se podaci maloljetnika i roditelja/staratelja ne prikupljaju.</p></div>
+            <div class="privacy-card-content"><p>Podaci mogu uključivati ime i prezime, e-mail adresu, mjesto ili državu, broj navršenih godina, potvrdu punoljetnosti, status prijave i jedinstveni učesnički kod. Dobrovoljno se može navesti sportski klub; opcionalni podatak o spolu koristi se samo za internu administraciju i ne prikazuje se javno. Za evidentiranje rezultata obrađuju se vrsta aktivnosti, datum, udaljenost, napomena učesnika i dokaz aktivnosti. Dobrovoljna anketa pilot-projekta bilježi četiri ocjene i opcionalni komentar; za ograničenje ponovljenih odgovora čuva se kriptografski sažetak mrežne IP adrese, a ne sama IP adresa. Screenshot ili fotografija uz aktivnost ili prijavu problema ostaju dobrovoljni prilozi; prihvataju se JPG, PNG ili WEBP do 6 MB i pohranjuju se privatno. Za potvrdu identiteta pri slanju aktivnosti može se zatražiti jednokratni šestocifreni kod poslan na e-mail adresu iz registracije; kod važi 10 minuta, a kratkotrajni pristup nakon potvrde traje najviše 30 minuta. Prijave su namijenjene punoljetnim osobama, pa se podaci maloljetnika i roditelja/staratelja ne prikupljaju.</p></div>
           </details>
           <details class="privacy-card" id="privacy-topic-03">
             <summary><span>03</span><h3>U koje svrhe se podaci obrađuju?</h3><span class="privacy-toggle-icon" aria-hidden="true">+</span></summary>
@@ -2041,6 +2041,7 @@
         <span class="pilot-feedback-success-icon" aria-hidden="true">★</span>
         <h3>Hvala na izdvojenom vremenu!</h3>
         <p>Tvoje ocjene su zabilježene. Pomoći će nam da unaprijedimo naredno izdanje trke.</p>
+        <div class="pilot-feedback-preview" id="pilot-feedback-preview" hidden aria-live="polite"></div>
         <button type="button" class="pilot-feedback-next">Zatvori</button>
       </div>
     </form>
@@ -2070,7 +2071,7 @@
 
 <script type="module">
     // Feedback dialog is non-critical; load it when the browser is idle.
-    const loadFeedback = () => import("./pilot-feedback.js?v=20261205-02").catch(() => {});
+    const loadFeedback = () => import("./pilot-feedback.js?v=20261220-01").catch(() => {});
     if ("requestIdleCallback" in window) {
       window.requestIdleCallback(loadFeedback, { timeout: 2200 });
     } else {
