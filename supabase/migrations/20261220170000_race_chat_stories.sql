@@ -16,5 +16,5 @@ create index if not exists race_chat_stories_owner_created_idx
   on public.race_chat_stories (owner_key, created_at desc);
 
 alter table public.race_chat_stories enable row level security;
--- Access is mediated by the race-chat Edge Function using its service-role client.
--- No anon/authenticated table policies are intentionally created.
+revoke all on table public.race_chat_stories from anon, authenticated;
+grant select, insert, delete on table public.race_chat_stories to service_role;
