@@ -47,7 +47,7 @@
     if (topline) topline.textContent = pages[current]?.dataset.noticeLabel || "OBAVIJEST ORGANIZATORA";
     panel.dataset.currentPage = String(current + 1);
     if (progress) progress.value = current + 1;
-    if (progressLabel) progressLabel.textContent = "Pročitali ste " + (current + 1) + " od " + pages.length + " stranica";
+    if (progressLabel) progressLabel.textContent = "Trenutna stranica: " + (current + 1) + " od " + pages.length;
     try { localStorage.setItem(progressKey, String(current)); } catch {}
     if (contents) contents.value = String(current);
     quickDots.forEach((dot, index) => {
@@ -88,8 +88,9 @@
   if (contents) contents.addEventListener("change", () => {
     const target = Number(contents.value);
     if (!Number.isInteger(target) || target < 0 || target >= pages.length) return;
+    const direction = target > current ? 1 : -1;
     current = target;
-    render(target >= current ? 1 : -1);
+    render(direction);
   });
   const searchJournal = () => {
     const query = String(searchInput?.value || "").trim().toLocaleLowerCase("bs");
