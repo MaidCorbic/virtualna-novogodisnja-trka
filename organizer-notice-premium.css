@@ -823,3 +823,35 @@
 @media (prefers-reduced-motion: reduce) {
   #baric-notice .baric-notice__pages { scroll-behavior: auto !important; }
 }
+
+
+/* Additional journal pages: consistent readable rhythm and clear chapter markers. */
+#baric-notice .baric-notice__page[data-baric-page="6"],
+#baric-notice .baric-notice__page[data-baric-page="7"],
+#baric-notice .baric-notice__page[data-baric-page="8"] {
+  text-wrap: pretty !important;
+}
+#baric-notice .baric-notice__page .baric-notice__note {
+  margin-top: 16px !important;
+  padding: 10px 12px !important;
+  border-left: 2px solid #d7b978 !important;
+  border-radius: 0 9px 9px 0 !important;
+  background: rgba(215,185,120,.09) !important;
+  color: #e2d2b5 !important;
+  font-size: 11px !important;
+  line-height: 1.55 !important;
+}
+#baric-notice .baric-notice__quick-dots button {
+  transition: width .2s ease, background .2s ease, transform .2s ease !important;
+}
+#baric-notice .baric-notice__quick-dots button:hover {
+  transform: scale(1.25) !important;
+}
+#baric-notice .baric-notice__quick-dots button[aria-current="page"] {
+  box-shadow: 0 0 0 3px rgba(229,195,140,.14) !important;
+}
+#baric-notice .baric-notice__page :focus-visible,
+#baric-notice .baric-notice__navigation :focus-visible {
+  outline: 2px solid #e8c98e !important;
+  outline-offset: 3px !important;
+}
