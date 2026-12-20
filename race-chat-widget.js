@@ -817,6 +817,15 @@ function mount() {
         bubble.append(quoted);
       }
       const messageContent = make("div", "race-messenger-message-content");
+      const hasPhotoAttachment = Boolean(item.attachment_url && item.attachment_type !== "voice" && item.attachment_type !== "video");
+      if (hasPhotoAttachment) {
+        const image = make("img","race-messenger-attachment-preview");
+        image.src=item.attachment_url; image.alt="Fotografija u chat poruci"; image.loading="lazy";
+        image.tabIndex = 0; image.setAttribute("role", "button"); image.setAttribute("aria-label", "Otvori uvećani pregled fotografije");
+        image.addEventListener("click",()=>openAttachmentPreview(item.attachment_url));
+        image.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openAttachmentPreview(item.attachment_url);}});
+        messageContent.append(image);
+      }
       if (item.body && item.body !== "📷 Fotografija") {
         const messageBody = make("p", "race-messenger-message-body");
         appendChatTextWithMentions(messageBody, item.body);
@@ -828,13 +837,6 @@ function mount() {
       } else if (item.attachment_url && item.attachment_type === "video") {
         const video = make("video", "race-messenger-video-preview"); video.controls = true; video.playsInline = true; video.preload = "metadata"; video.src = item.attachment_url;
         video.setAttribute("aria-label", "Video poruka od " + (item.sender_label || roleLabel)); messageContent.append(video);
-      } else if (item.attachment_url) {
-        const image = make("img","race-messenger-attachment-preview");
-        image.src=item.attachment_url; image.alt="Fotografija u chatu"; image.loading="lazy";
-        image.tabIndex = 0; image.setAttribute("role", "button"); image.setAttribute("aria-label", "Otvori uvećani pregled fotografije");
-        image.addEventListener("click",()=>openAttachmentPreview(item.attachment_url));
-        image.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openAttachmentPreview(item.attachment_url);}});
-        messageContent.append(image);
       }
       if (item.attachment_url && item.attachment_name) {
         const fileLink = make("a", "race-messenger-attachment-name", item.attachment_name);
