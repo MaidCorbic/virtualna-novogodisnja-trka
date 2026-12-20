@@ -13,8 +13,9 @@
   let current = 0;
   let previousBodyOverflow = "";
   let previousHtmlOverflow = "";
-  let touchStartX = 0;
-  let touchStartY = 0;
+  let touchStartX = null;
+  let touchStartY = null;
+  let returnFocusTo = null;
   const render = (direction = 0) => {
     pages.forEach((page, index) => {
       const active = index === current;
@@ -46,8 +47,10 @@
     document.documentElement.style.overflow = previousHtmlOverflow;
     document.body.style.overflow = previousBodyOverflow;
     try { sessionStorage.setItem(dismissedKey, "1"); } catch {}
+    if (returnFocusTo && typeof returnFocusTo.focus === "function") returnFocusTo.focus({ preventScroll: true });
   };
   const show = () => {
+    returnFocusTo = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     previousHtmlOverflow = document.documentElement.style.overflow;
     previousBodyOverflow = document.body.style.overflow;
     document.documentElement.classList.add("baric-notice-open");
@@ -60,6 +63,7 @@
   prev.addEventListener("click", () => go(-1));
   next.addEventListener("click", () => go(1));
   panel.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") { event.preventDefault(); dismiss(); return; }
     if (event.key === "ArrowRight") go(1);
     if (event.key === "ArrowLeft") go(-1);
     if (event.key === "Tab") {
@@ -76,13 +80,19 @@
       touchStartY = event.touches[0].clientY;
     }, { passive: true });
     pageViewport.addEventListener("touchend", (event) => {
-      if (!touchStartX || !event.changedTouches.length) return;
+      if (touchStartX === null || !event.changedTouches.length) return;
       const dx = event.changedTouches[0].clientX - touchStartX;
       const dy = event.changedTouches[0].clientY - touchStartY;
-      touchStartX = 0;
-      touchStartY = 0;
+      touchStartX = null;
+      touchStartY = null;
       if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
+      const target = event.target instanceof Element ? event.target : null;
+      if (target?.closest("a,button,input,select,textarea,[contenteditable=true]")) return;
       go(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    pageViewport.addEventListener("touchcancel", () => {
+      touchStartX = null;
+      touchStartY = null;
     }, { passive: true });
   }
   // Public organizer announcement: show to every visitor once per browser session.
