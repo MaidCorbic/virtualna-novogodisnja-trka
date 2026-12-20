@@ -38,6 +38,8 @@ try {
   await desktop.locator("#baric-notice-font-up").click();
   assert.equal(await desktop.locator("#baric-notice").evaluate(el => el.style.getPropertyValue("--notice-reading-font-size")), "18px", "reader font size increases");
   await desktop.locator("#baric-notice-font-down").click();
+  assert.equal(await desktop.locator("#baric-notice-share").isVisible(), true, "share action is available");
+  assert.equal(await desktop.locator("#baric-notice-print").isVisible(), true, "print and PDF action is available");
   assert.equal(await desktop.locator("#baric-notice").evaluate(el => el.style.getPropertyValue("--notice-reading-font-size")), "17px", "reader font size decreases");
   await desktop.locator("#baric-notice-sound").click();
   assert.equal(await desktop.locator("#baric-notice-sound").getAttribute("aria-pressed"), "false", "paper sound can be muted");
