@@ -2269,10 +2269,33 @@
         <p><strong>Pristupačniji prikaz.</strong> Stranica sadrži prilagođavanja za mobilne uređaje, tastaturnu navigaciju i korisnike koji preferiraju smanjeno kretanje na ekranu.</p>
         <p class="baric-notice__note">Ovaj vodič opisuje funkcionalnosti koje postoje u projektu. Prikaz pojedinih sekcija zavisi od dostupnosti podataka i postavki uređaja.</p>
       </section>
+      <section class="baric-notice__page" data-baric-page="9" data-notice-label="AKTUELNE OBAVIJESTI" aria-label="Aktuelne obavijesti organizatora" hidden>
+        <span class="baric-notice__eyebrow">SLUŽBENE OBJAVE · VIRTUALNA NOVOGODIŠNJA TRKA</span>
+        <h2>Aktuelne obavijesti organizatora</h2>
+        <p>Važne informacije, rokovi i novosti o trci objavljuju se na ovom mjestu.</p>
+        <div class="baric-notice__live-tools" aria-label="Pretraga i filtriranje obavijesti">
+          <label for="baric-notice-live-search">PRETRAGA OBAVIJESTI</label>
+          <input id="baric-notice-live-search" type="search" placeholder="Pretraži naslov ili sadržaj…" autocomplete="off">
+          <label for="baric-notice-live-filter">KATEGORIJA</label>
+          <select id="baric-notice-live-filter">
+            <option value="all">Sve kategorije</option><option value="info">Obavijesti</option>
+            <option value="success">Dobre vijesti</option><option value="warning">Važne napomene</option>
+            <option value="urgent">Hitne obavijesti</option>
+          </select>
+          <div class="baric-notice__live-actions">
+            <span id="baric-notice-live-count" role="status" aria-live="polite">Učitavanje…</span>
+            <button type="button" id="baric-notice-live-refresh">Osvježi obavijesti</button>
+            <button type="button" id="baric-notice-live-reset">Poništi filtere</button>
+          </div>
+        </div>
+        <div id="baric-notice-live-list" class="baric-notice__live-list" aria-live="polite">
+          <p class="baric-notice__note">Učitavanje aktuelnih obavijesti…</p>
+        </div>
+      </section>
     </div>
     <div class="baric-notice__reading-progress" aria-label="Napredak čitanja">
-      <span id="baric-notice-progress-label">Trenutna stranica: 1 od 9</span>
-      <progress id="baric-notice-progress" max="9" value="1">1 od 9</progress>
+      <span id="baric-notice-progress-label">Trenutna stranica: 1 od 10</span>
+      <progress id="baric-notice-progress" max="10" value="1">1 od 10</progress>
     </div>
     <nav class="baric-notice__quick-nav" aria-label="Brzi izbor stranice obavještenja" id="baric-notice-quick-nav">
       <span class="baric-notice__quick-label">STRANICE</span>
@@ -2287,6 +2310,7 @@
         <option value="6">Profil i rezultati</option>
         <option value="7">Aktivnosti i priznanja</option>
         <option value="8">Zajednica i galerija</option>
+        <option value="9">Aktuelne obavijesti</option>
       </select>
       <div class="baric-notice__search">
         <label for="baric-notice-search">PRETRAŽI DNEVNIK</label>
@@ -2309,7 +2333,8 @@
         <button type="button" data-notice-jump="5" aria-label="Idi na stranicu 6"></button>
         <button type="button" data-notice-jump="6" aria-label="Idi na stranicu 7"></button>
         <button type="button" data-notice-jump="7" aria-label="Idi na stranicu 8"></button>
-        <button type="button" data-notice-jump="8" aria-label="Idi na stranicu 9"></button>\n      </div>
+        <button type="button" data-notice-jump="8" aria-label="Idi na stranicu 9"></button>
+        <button type="button" data-notice-jump="9" aria-label="Idi na stranicu 10"></button>\n      </div>
     </nav>
     <div class="baric-notice__navigation">
       <button type="button" id="baric-notice-prev" disabled>← Prethodna</button>

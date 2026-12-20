@@ -36,6 +36,7 @@
   const quickDots = quickNav ? [...quickNav.querySelectorAll("[data-notice-jump]")] : [];
   const topline = panel.querySelector(".baric-notice__topline > span");
   const pages = [...panel.querySelectorAll("[data-baric-page]")];
+  const liveNoticeList = document.getElementById("baric-notice-live-list");
   const pageViewport = panel.querySelector(".baric-notice__pages");
   const dismissedKey = "vnt27-organizer-notice-dismissed-session-v1";
   let current = 0;
@@ -332,6 +333,84 @@
       touchStartY = null;
     }, { passive: true });
   }
+  // Load and filter active organizer announcements from the existing public table.
+  const liveSearch = document.getElementById("baric-notice-live-search");
+  const liveFilter = document.getElementById("baric-notice-live-filter");
+  const liveCount = document.getElementById("baric-notice-live-count");
+  const liveRefresh = document.getElementById("baric-notice-live-refresh");
+  const liveReset = document.getElementById("baric-notice-live-reset");
+  let liveNotices = [];
+  let liveLoading = false;
+  const renderLiveNotices = () => {
+    if (!liveNoticeList) return;
+    const query = String(liveSearch?.value || "").trim().toLocaleLowerCase("bs");
+    const category = liveFilter?.value || "all";
+    const filtered = liveNotices.filter((notice) => {
+      const matchesCategory = category === "all" || notice.notice_type === category;
+      const haystack = [notice.title, notice.message].join(" ").toLocaleLowerCase("bs");
+      return matchesCategory && (!query || haystack.includes(query));
+    });
+    liveNoticeList.replaceChildren();
+    if (liveCount) liveCount.textContent = filtered.length + " od " + liveNotices.length + " obavijesti";
+    if (!filtered.length) {
+      const empty = document.createElement("p");
+      empty.className = "baric-notice__note";
+      empty.textContent = liveNotices.length ? "Nema obavijesti koje odgovaraju odabranim filterima." : "Trenutno nema novih aktivnih obavijesti. Sve važne novosti bit će objavljene na ovom mjestu.";
+      liveNoticeList.appendChild(empty);
+      return;
+    }
+    const labels = { info: "OBAVIJEST", success: "DOBRA VIJEST", warning: "VAŽNO", urgent: "HITNO" };
+    filtered.forEach((notice) => {
+      const article = document.createElement("article");
+      article.className = "baric-notice__live-item";
+      article.dataset.noticeType = notice.notice_type || "info";
+      const meta = document.createElement("span");
+      meta.className = "baric-notice__live-meta";
+      const date = notice.created_at ? new Date(notice.created_at).toLocaleDateString("bs-BA", { day: "2-digit", month: "long", year: "numeric" }) : "";
+      meta.textContent = (labels[notice.notice_type] || labels.info) + (date ? " · " + date : "");
+      const heading = document.createElement("h3");
+      heading.textContent = notice.title || "Obavijest organizatora";
+      const message = document.createElement("p");
+      message.textContent = notice.message || "";
+      article.append(meta, heading, message);
+      liveNoticeList.appendChild(article);
+    });
+  };
+  const loadLiveNotices = async () => {
+    if (!liveNoticeList || liveLoading) return;
+    liveLoading = true;
+    if (liveRefresh) { liveRefresh.disabled = true; liveRefresh.textContent = "Učitavanje…"; }
+    try {
+      const { raceSupabase } = await import("./supabase-client.js");
+      const now = new Date().toISOString();
+      const { data, error } = await raceSupabase.from("event_public_notices")
+        .select("title,message,notice_type,starts_at,ends_at,created_at")
+        .eq("is_active", true).lte("starts_at", now)
+        .or("ends_at.is.null,ends_at.gt." + now)
+        .order("created_at", { ascending: false }).limit(50);
+      if (error) throw error;
+      liveNotices = Array.isArray(data) ? data : [];
+      renderLiveNotices();
+    } catch (error) {
+      console.warn("Aktuelne obavijesti organizatora nisu dostupne.", error);
+      liveNoticeList.textContent = "Obavijesti trenutno nije moguće učitati. Pokušajte ponovo kasnije.";
+      if (liveCount) liveCount.textContent = "Podaci nisu dostupni";
+    } finally {
+      liveLoading = false;
+      if (liveRefresh) { liveRefresh.disabled = false; liveRefresh.textContent = "Osvježi obavijesti"; }
+    }
+  };
+  liveSearch?.addEventListener("input", renderLiveNotices);
+  liveFilter?.addEventListener("change", renderLiveNotices);
+  liveRefresh?.addEventListener("click", loadLiveNotices);
+  liveReset?.addEventListener("click", () => {
+    if (liveSearch) liveSearch.value = "";
+    if (liveFilter) liveFilter.value = "all";
+    renderLiveNotices();
+  });
+  loadLiveNotices();
+  window.setInterval(loadLiveNotices, 300000);
+
   // Public organizer announcement: show to every visitor once per browser session.
   try {
     const savedPage = Number(localStorage.getItem(progressKey));
