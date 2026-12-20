@@ -524,6 +524,9 @@ Deno.serve(async (req: Request) => {
       const { error: cleanupError } = await db.from("race_chat_notifications").delete()
         .eq("recipient_participant_id", session.participant.id).lt("created_at", retentionCutoff);
       if (cleanupError) throw cleanupError;
+      const { error: mentionCleanupError } = await db.from("race_chat_group_mentions").delete()
+        .eq("recipient_participant_id", session.participant.id).lt("created_at", retentionCutoff);
+      if (mentionCleanupError) throw mentionCleanupError;
       const [{ data: rows, error }, { data: mentionRows, error: mentionError }] = await Promise.all([
         db.from("race_chat_notifications").select("id,conversation_id,sender_participant_id,message_preview,created_at,read_at")
           .eq("recipient_participant_id", session.participant.id).order("created_at", { ascending: false }).limit(40),
