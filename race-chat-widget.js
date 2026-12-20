@@ -6,6 +6,35 @@ const make = (tag, cls = "", value = "") => {
   if (value) el.textContent = value;
   return el;
 };
+const svgIcon = (name) => {
+  const paths = {
+    sparkles: "M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Zm7 12 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z",
+    grid: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+    settings: "M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm0-5.2 1.1 2.2 2.4.8 2.2-1.1 1.7 1.7-1.1 2.2.8 2.4 2.2 1.1v2.4l-2.2 1.1-.8 2.4 1.1 2.2-1.7 1.7-2.2-1.1-2.4.8L12 22l-1.1-2.2-2.4-.8-2.2 1.1-1.7-1.7 1.1-2.2-.8-2.4-2.2-1.1v-2.4l2.2-1.1.8-2.4-1.1-2.2 1.7-1.7 2.2 1.1 2.4-.8L12 3Z",
+    close: "M6 6l12 12M18 6 6 18",
+    plus: "M12 5v14M5 12h14",
+    mic: "M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-7 8a7 7 0 0 0 14 0M12 18v3m-4 0h8",
+    send: "M4 12 20 4l-5 16-3-6-8-2Zm8 2 8-10"
+  };
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "1.9");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.classList.add("race-messenger-svg-icon");
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", paths[name] || paths.sparkles);
+  svg.append(path);
+  return svg;
+};
+const setButtonIcon = (button, name) => {
+  button.replaceChildren(svgIcon(name));
+  button.classList.add("race-messenger-icon-button");
+};
 const fmt = (value) => {
   const d = new Date(value);
   return Number.isNaN(d.getTime()) ? "" : new Intl.DateTimeFormat("bs-BA", { day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit" }).format(d);
@@ -69,11 +98,11 @@ function mount() {
   const avatar = make("span", "race-messenger-avatar", "V");
   const heading = make("div", "race-messenger-heading");
   heading.append(make("strong", "", "Zajednica trkača"), make("small", "", "Virtualna novogodišnja trka · beta"));
-  const hubButton=make("button","race-messenger-hub-open","✦");hubButton.type="button";hubButton.setAttribute("aria-label","Aktivnosti zajednice");
-  const galleryButton = make("button", "race-messenger-gallery-open", "▦"); galleryButton.type="button"; galleryButton.setAttribute("aria-label","Otvori galeriju zajednice"); galleryButton.title="Fotografije i videozapisi";
-  const settingsButton = make("button", "race-messenger-settings-open", "⚙"); settingsButton.type = "button"; settingsButton.setAttribute("aria-label", "Otvori postavke chata"); settingsButton.setAttribute("aria-expanded", "false");
-  const close = make("button", "race-messenger-close", "×");
-  close.type = "button"; close.setAttribute("aria-label", "Zatvori chat");
+  const hubButton=make("button","race-messenger-hub-open");hubButton.type="button";hubButton.setAttribute("aria-label","Aktivnosti zajednice");setButtonIcon(hubButton,"sparkles");
+  const galleryButton = make("button", "race-messenger-gallery-open"); galleryButton.type="button"; galleryButton.setAttribute("aria-label","Otvori galeriju zajednice"); galleryButton.title="Fotografije i videozapisi";setButtonIcon(galleryButton,"grid");
+  const settingsButton = make("button", "race-messenger-settings-open"); settingsButton.type = "button"; settingsButton.setAttribute("aria-label", "Otvori postavke chata"); settingsButton.setAttribute("aria-expanded", "false");setButtonIcon(settingsButton,"settings");
+  const close = make("button", "race-messenger-close");
+  close.type = "button"; close.setAttribute("aria-label", "Zatvori chat");setButtonIcon(close,"close");
   const settingsPanel = make("section", "race-messenger-settings-panel"); settingsPanel.hidden = true; settingsPanel.id = "race-chat-settings-panel"; settingsPanel.setAttribute("aria-label", "Postavke chata");
   settingsButton.setAttribute("aria-controls", settingsPanel.id);
   const settingsIntro = make("div", "race-messenger-settings-intro");
@@ -97,15 +126,18 @@ function mount() {
   const largeTextToggle = make("input"); largeTextToggle.type = "checkbox"; largeLabel.append(largeTextToggle, make("span", "", "Veći tekst"));
   const motionLabel = make("label", "race-messenger-option");
   const reduceMotionToggle = make("input"); reduceMotionToggle.type = "checkbox"; motionLabel.append(reduceMotionToggle, make("span", "", "Smanji animacije"));
-  const colorsTitle = make("p", "race-messenger-colors-title", "Pozadina razgovora · do 3 boje");
+  const colorsTitle = make("p", "race-messenger-colors-title", "Gradijent razgovora · 3 povezane boje");
   const colorInputs = [];
   const colorsRow = make("div", "race-messenger-colors");
   for (let i = 0; i < 3; i++) {
     const label = make("label", "race-messenger-color"); label.append(make("span", "", "Boja " + (i + 1)));
-    const picker = make("input"); picker.type = "color"; picker.setAttribute("aria-label", "Boja pozadine " + (i + 1));
+    const picker = make("input"); picker.type = "color"; picker.setAttribute("aria-label", "Boja gradijenta " + (i + 1));
     colorInputs.push(picker); label.append(picker); colorsRow.append(label);
   }
-  appearance.append(darkLabel, largeLabel, motionLabel, colorsTitle, colorsRow);
+  const colorsPreview = make("div", "race-messenger-colors-preview");
+  colorsPreview.setAttribute("role", "img");
+  colorsPreview.setAttribute("aria-label", "Pregled gradijenta koji se primjenjuje na pozadinu i oblačiće poruka");
+  appearance.append(darkLabel, largeLabel, motionLabel, colorsTitle, colorsRow, colorsPreview);
   settingsPanel.append(settingsIntro, settings, appearance);
   const savedSection = make("section", "race-messenger-saved-section");
   savedSection.append(make("strong", "", "Sačuvane poruke"), make("small", "", "Ostaju sačuvane na ovom uređaju."));
@@ -244,13 +276,13 @@ function mount() {
   const announceToggle = make("input"); announceToggle.type="checkbox";
   announceLabel.append(announceToggle,make("span","","Objava organizatora")); announceLabel.hidden=true;
   const compose = make("form", "race-messenger-compose");
-  const attachButton = make("button","race-messenger-attach","＋"); attachButton.type="button"; attachButton.setAttribute("aria-label","Dodaj fotografiju ili video"); attachButton.title = "Dodaj fotografiju ili video do 45 sekundi";
+  const attachButton = make("button","race-messenger-attach"); attachButton.type="button"; attachButton.setAttribute("aria-label","Dodaj fotografiju ili video"); attachButton.title = "Dodaj fotografiju ili video do 45 sekundi";setButtonIcon(attachButton,"plus");
   const attachmentInput = make("input","race-messenger-attachment-input"); attachmentInput.type="file"; attachmentInput.accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime"; attachmentInput.hidden=true;
-  const voiceButton = make("button", "race-messenger-voice-button", "🎙"); voiceButton.type = "button"; voiceButton.setAttribute("aria-label", "Snimi glasovnu poruku"); voiceButton.title = "Snimi glasovnu poruku (do 45 sekundi)";
+  const voiceButton = make("button", "race-messenger-voice-button"); voiceButton.type = "button"; voiceButton.setAttribute("aria-label", "Snimi glasovnu poruku"); voiceButton.title = "Snimi glasovnu poruku (do 45 sekundi)";setButtonIcon(voiceButton,"mic");
   const input = make("textarea", "race-messenger-input");
   input.rows = 1; input.maxLength = 600; input.required = false; input.placeholder = "Napiši poruku…";
   input.setAttribute("aria-label", "Napiši poruku u chat");
-  const send = make("button", "race-messenger-send", "➤"); send.type = "submit"; send.setAttribute("aria-label", "Pošalji poruku");
+  const send = make("button", "race-messenger-send"); send.type = "submit"; send.setAttribute("aria-label", "Pošalji poruku");setButtonIcon(send,"send");
   compose.append(attachButton, input, voiceButton, send, attachmentInput);
   const footer = make("div", "race-messenger-footer");
   const logout = make("button", "race-messenger-logout", "Odjava"); logout.type = "button"; logout.setAttribute("aria-label", "Odjava iz chata");
@@ -309,13 +341,19 @@ function mount() {
     shell.classList.toggle("is-dark", preferences.darkMode === true);
     shell.classList.toggle("is-large-text", preferences.largeText === true);
     shell.classList.toggle("is-reduced-motion", preferences.reduceMotion === true);
-    const colors = Array.isArray(preferences.bgColors) ? preferences.bgColors.slice(0, 3).filter(c => /^#[0-9a-f]{6}$/i.test(c)) : [];
-    const safeColors = colors.length ? colors : ["#f4f8fb", "#eaf5f2", "#ffffff"];
+    const defaults = ["#f4f8fb", "#eaf5f2", "#ffffff"];
+    const storedColors = Array.isArray(preferences.bgColors) ? preferences.bgColors : [];
+    const safeColors = defaults.map((fallback, i) => /^#[0-9a-f]{6}$/i.test(storedColors[i] || "") ? storedColors[i] : fallback);
+    preferences.bgColors = safeColors;
+    shell.style.setProperty("--race-chat-color-1", safeColors[0]);
+    shell.style.setProperty("--race-chat-color-2", safeColors[1]);
+    shell.style.setProperty("--race-chat-color-3", safeColors[2]);
     shell.style.setProperty("--race-chat-user-gradient", "linear-gradient(135deg," + safeColors.join(",") + ")");
+    colorsPreview.style.background = "linear-gradient(110deg," + safeColors.join(",") + ")";
     darkToggle.checked = preferences.darkMode === true;
     largeTextToggle.checked = preferences.largeText === true;
     reduceMotionToggle.checked = preferences.reduceMotion === true;
-    colorInputs.forEach((picker, i) => { picker.value = safeColors[i] || safeColors[safeColors.length - 1]; });
+    colorInputs.forEach((picker, i) => { picker.value = safeColors[i]; });
   };
   const updatePreferenceButtons = () => {
     activityToggle.textContent = preferences.activity ? "● Aktivnost: uključena" : "○ Aktivnost: isključena";
@@ -513,6 +551,10 @@ function mount() {
       row.dataset.messageId = item.id;
       const bubble = make("div", "race-messenger-bubble");
       const meta = make("div", "race-messenger-meta");
+      const bubbleFooter = make("div", "race-messenger-bubble-footer");
+      const messageTime = make("time", "race-messenger-message-time", fmt(item.created_at));
+      if (!Number.isNaN(date.getTime())) messageTime.dateTime = date.toISOString();
+      bubbleFooter.append(messageTime);
       const canEditOwnProfile = item.is_mine && !guestMode && senderRole === "runner";
       const senderName = make(canEditOwnProfile ? "button" : "strong", canEditOwnProfile ? "race-messenger-own-name" : "", item.sender_label || (senderRole === "organizer" ? "Organizator" : senderRole === "guest" ? "Gost" : "Trkač"));
       if (canEditOwnProfile) { senderName.type = "button"; senderName.title = "Klikni za promjenu profilne fotografije"; senderName.addEventListener("click", () => photoInput.click()); }
@@ -524,7 +566,7 @@ function mount() {
         messageAvatar.textContent = ""; messageAvatar.append(photo);
       }
       meta.append(messageAvatar);
-      meta.append(senderName, make("span", "race-messenger-role-tag is-" + senderRole, roleLabel), make("time", "", fmt(item.created_at)));
+      meta.append(senderName, make("span", "race-messenger-role-tag is-" + senderRole, roleLabel));
       if (!item.is_mine && senderRole !== "organizer") {
         const profileToggle = make("button", "race-messenger-profile-trigger", "Profil");
         profileToggle.type = "button";
@@ -635,8 +677,9 @@ function mount() {
         const receipt = make("span", "race-messenger-receipt", wasRead ? "✓✓" : "✓");
         receipt.setAttribute("aria-label", wasRead ? "Pročitano" : "Poslano");
         receipt.title = readCount > 0 ? "Pročitano od " + readCount + " učesnika" : (item.seen_at ? "Pročitano" : "Poslano");
-        bubble.append(receipt);
+        bubbleFooter.append(receipt);
       }
+      bubble.append(bubbleFooter);
       row.append(bubble);
       {
         const actions=make("div","race-messenger-message-actions");
