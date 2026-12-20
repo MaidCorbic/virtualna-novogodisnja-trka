@@ -12,12 +12,19 @@
   let current = 0;
   let previousBodyOverflow = "";
   let previousHtmlOverflow = "";
-  const render = () => {
+  const render = (direction = 0) => {
     pages.forEach((page, index) => {
       const active = index === current;
+      page.classList.remove("is-turning-next", "is-turning-prev");
       page.classList.toggle("is-active", active);
       page.hidden = !active;
     });
+    if (direction !== 0) {
+      const activePage = pages[current];
+      window.requestAnimationFrame(() => {
+        activePage.classList.add(direction > 0 ? "is-turning-next" : "is-turning-prev");
+      });
+    }
     prev.disabled = current === 0;
     next.disabled = current === pages.length - 1;
     count.textContent = String(current + 1).padStart(2, "0") + " / " + String(pages.length).padStart(2, "0");
@@ -40,11 +47,15 @@
     close.focus({ preventScroll: true });
   };
   close.addEventListener("click", dismiss);
-  prev.addEventListener("click", () => { current = Math.max(0, current - 1); render(); });
-  next.addEventListener("click", () => { current = Math.min(pages.length - 1, current + 1); render(); });
+  prev.addEventListener("click", () => {
+    if (current > 0) { current--; render(-1); }
+  });
+  next.addEventListener("click", () => {
+    if (current < pages.length - 1) { current++; render(1); }
+  });
   panel.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowRight" && current < pages.length - 1) { current++; render(); }
-    if (event.key === "ArrowLeft" && current > 0) { current--; render(); }
+    if (event.key === "ArrowRight" && current < pages.length - 1) { current++; render(1); }
+    if (event.key === "ArrowLeft" && current > 0) { current--; render(-1); }
     if (event.key === "Tab") {
       const controls = [close, prev, next].filter(control => control && !control.disabled);
       const first = controls[0], last = controls[controls.length - 1];
