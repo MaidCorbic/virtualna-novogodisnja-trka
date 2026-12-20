@@ -1676,3 +1676,28 @@ html[data-theme="dark"] :is(.participant-profile-card__stat strong,.leaderboard-
   color:#0d9385!important;
   font-weight:900!important;
 }
+
+
+/* Compact chat media: keep the conversation readable while retaining full-size lightbox. */
+#race-chat-messenger .race-messenger-attachment-preview{
+  display:block!important;
+  width:auto!important;
+  max-width:min(100%,220px)!important;
+  max-height:180px!important;
+  margin-top:6px!important;
+  border-radius:10px!important;
+  object-fit:cover!important;
+}
+#race-chat-messenger .race-messenger-video-preview{
+  display:block!important;
+  width:min(100%,240px)!important;
+  max-width:240px!important;
+  max-height:170px!important;
+  margin-top:6px!important;
+  border-radius:10px!important;
+  object-fit:cover!important;
+}
+#race-chat-messenger .race-messenger-message.is-compact-messages .race-messenger-attachment-preview{
+  max-width:min(100%,190px)!important;
+  max-height:150px!important;
+}
