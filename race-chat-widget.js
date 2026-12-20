@@ -198,7 +198,30 @@ function mount() {
   directionSection.append(directionTitle, directionSelect);
   const colorsSection = make("section", "race-messenger-appearance-section race-messenger-colors-section");
   colorsSection.append(colorsTitle, colorsRow, colorsPreview);
-  appearance.append(optionsGrid, paletteSection, patternSection, directionSection, colorsSection, resetAppearanceButton);
+  const avatarFramesSection = make("section", "race-messenger-appearance-section race-messenger-avatar-frames");
+  const avatarFramesTitle = make("p", "race-messenger-colors-title", "Profilni okviri · 20 stilova");
+  const avatarFramesHint = make("small", "race-messenger-frame-hint", "Odaberi okvir; neki imaju diskretnu animaciju.");
+  const avatarFramesGrid = make("div", "race-messenger-avatar-frame-grid");
+  const avatarFrames = [
+    ["classic","Klasični"],["silver","Srebro"],["gold","Zlato"],["aurora","Aurora"],
+    ["neon","Neon"],["ice","Led"],["fire","Plamen"],["forest","Šuma"],
+    ["ocean","Ocean"],["royal","Kraljevski"],["pixel","Pixel"],["rainbow","Duga"],
+    ["pulse","Puls"],["orbit","Orbita"],["spark","Iskre"],["holo","Hologram"],
+    ["sport","Sport"],["velvet","Baršun"],["crystal","Kristal"],["minimal","Minimal"]
+  ];
+  const avatarFrameButtons = avatarFrames.map(([id,label]) => {
+    const button = make("button","race-messenger-avatar-frame-choice");
+    button.type = "button"; button.dataset.frame = id;
+    button.setAttribute("aria-label","Profilni okvir: "+label);
+    button.setAttribute("aria-pressed","false");
+    const sample = make("span","race-messenger-frame-sample", "M");
+    sample.dataset.frame = id;
+    const caption = make("span","race-messenger-frame-caption",label);
+    button.append(sample,caption); avatarFramesGrid.append(button);
+    return {button,id};
+  });
+  avatarFramesSection.append(avatarFramesTitle,avatarFramesHint,avatarFramesGrid);
+  appearance.append(optionsGrid, paletteSection, patternSection, directionSection, colorsSection, avatarFramesSection, resetAppearanceButton);
   settingsPanel.append(settingsIntro, settings, appearance);
   const savedSection = make("section", "race-messenger-saved-section");
   savedSection.append(make("strong", "", "Sačuvane poruke"), make("small", "", "Ostaju sačuvane na ovom uređaju."));
@@ -418,6 +441,14 @@ function mount() {
     shell.classList.toggle("has-message-avatars", preferences.showAvatars !== false);
     shell.classList.toggle("is-high-contrast", preferences.highContrast === true);
     shell.classList.toggle("has-role-tags", preferences.showRoleTags !== false);
+    const validAvatarFrames = ["classic","silver","gold","aurora","neon","ice","fire","forest","ocean","royal","pixel","rainbow","pulse","orbit","spark","holo","sport","velvet","crystal","minimal"];
+    preferences.avatarFrame = validAvatarFrames.includes(preferences.avatarFrame) ? preferences.avatarFrame : "classic";
+    shell.dataset.avatarFrame = preferences.avatarFrame;
+    avatarFrameButtons.forEach(({button,id}) => {
+      const active = preferences.avatarFrame === id;
+      button.classList.toggle("is-active",active);
+      button.setAttribute("aria-pressed",String(active));
+    });
     const defaults = ["#dcecf6", "#8dc7d5", "#e5f0ff"];
     const storedColors = Array.isArray(preferences.bgColors) ? preferences.bgColors : [];
     const safeColors = defaults.map((fallback, i) => /^#[0-9a-f]{6}$/i.test(storedColors[i] || "") ? storedColors[i] : fallback);
@@ -524,6 +555,9 @@ function mount() {
   reduceMotionToggle.addEventListener("change", () => { preferences.reduceMotion = reduceMotionToggle.checked; savePreferences(); applyAppearance(); });
   compactToggle.addEventListener("change", () => { preferences.compactMessages = compactToggle.checked; savePreferences(); applyAppearance(); });
   avatarsToggle.addEventListener("change", () => { preferences.showAvatars = avatarsToggle.checked; savePreferences(); applyAppearance(); });
+  avatarFrameButtons.forEach(({button,id}) => button.addEventListener("click", () => {
+    preferences.avatarFrame = id; savePreferences(); applyAppearance();
+  }));
   contrastToggle.addEventListener("change", () => { preferences.highContrast = contrastToggle.checked; savePreferences(); applyAppearance(); });
   rolesToggle.addEventListener("change", () => { preferences.showRoleTags = rolesToggle.checked; savePreferences(); applyAppearance(); });
   colorInputs.forEach((picker, index) => picker.addEventListener("input", () => { const current = Array.isArray(preferences.bgColors) ? [...preferences.bgColors] : ["#f4f8fb","#eaf5f2","#ffffff"]; current[index] = picker.value; preferences.bgColors = current; savePreferences(); applyAppearance(); }));
@@ -538,6 +572,7 @@ function mount() {
     preferences.showAvatars = true;
     preferences.highContrast = false;
     preferences.showRoleTags = true;
+    preferences.avatarFrame = "classic";
     savePreferences();
     applyAppearance();
   });
@@ -698,7 +733,8 @@ function mount() {
         photo.src = item.avatar_url; photo.alt = ""; photo.loading = "lazy";
         messageAvatar.textContent = ""; messageAvatar.append(photo);
       }
-      meta.append(messageAvatar);
+      messageAvatar.dataset.frame = preferences.avatarFrame || "classic";
+      messageAvatar.title = item.avatar_url ? "Profilna fotografija: " + (item.sender_label || "učesnik") : "Avatar: početno slovo imena";
       meta.append(senderName, make("span", "race-messenger-role-tag is-" + senderRole, roleLabel));
       if (!item.is_mine && senderRole !== "organizer") {
         const profileToggle = make("button", "race-messenger-profile-trigger", "Profil");
@@ -813,7 +849,7 @@ function mount() {
         bubbleFooter.append(receipt);
       }
       bubble.append(bubbleFooter);
-      row.append(bubble);
+      row.append(messageAvatar, bubble);
       {
         const actions=make("div","race-messenger-message-actions");
         const replyButton=make("button","","Odgovori"); replyButton.type="button";
