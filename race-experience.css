@@ -285,3 +285,203 @@ html[data-theme="dark"] #leaderboard-participant-card :is(.public-participant-ca
 html[data-theme="dark"] #leaderboard-participant-card :is(.public-participant-card__stat,.public-participant-card__history,.public-participant-card__placement-history,.public-participant-card__activity){border-color:#2c4b5e!important;background:#1b394d!important}
 html[data-theme="dark"] #leaderboard-participant-card .public-participant-card__stat strong{color:#b5e5dd!important}
 html[data-theme="dark"] #leaderboard-participant-card .public-participant-card__privacy{background:#3a3426!important;color:#e4d7b9!important}
+
+
+/* PREMIUM COMPETITOR PROFILE — refined hierarchy, podium accents and activity timeline. */
+#leaderboard-participant-card.public-participant-card--race-profile{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  gap:16px!important;padding:clamp(16px,3vw,26px)!important;
+  border:1px solid rgba(170,190,199,.52)!important;border-radius:24px!important;
+  background:
+    radial-gradient(ellipse at 92% 0%,rgba(210,174,105,.17),transparent 34%),
+    radial-gradient(ellipse at 0% 100%,rgba(18,126,122,.08),transparent 40%),
+    linear-gradient(150deg,#fff 0%,#f6fafb 58%,#eef5f6 100%)!important;
+  box-shadow:0 22px 55px rgba(11,43,62,.12),inset 0 1px 0 #fff!important;
+}
+#leaderboard-participant-card.public-participant-card--race-profile:before{
+  content:"";position:absolute;z-index:-1;inset:0 0 auto;height:5px;
+  background:linear-gradient(90deg,#0d354f 0%,#147e7a 54%,#d8b36f 100%);
+}
+#leaderboard-participant-card .public-participant-card__profile-header{
+  padding:5px 0 16px!important;border-bottom:1px solid rgba(179,197,204,.5)!important;
+}
+#leaderboard-participant-card .public-participant-card__avatar{
+  flex-basis:62px!important;width:62px!important;height:62px!important;
+  border:3px solid rgba(255,255,255,.95)!important;
+  background:linear-gradient(145deg,#0d344e 0%,#126e77 62%,#23a08c 100%)!important;
+  box-shadow:0 0 0 1px rgba(180,199,204,.8),0 9px 22px rgba(13,73,84,.2)!important;
+  font-size:19px!important;
+}
+#leaderboard-participant-card .public-participant-card__eyebrow{
+  display:inline-flex!important;align-items:center!important;gap:6px!important;
+  width:max-content!important;max-width:100%!important;padding:4px 8px!important;
+  border:1px solid rgba(190,157,96,.35)!important;border-radius:99px!important;
+  background:rgba(246,235,211,.58)!important;color:#8d6b32!important;
+  font-size:8px!important;letter-spacing:.14em!important;
+}
+#leaderboard-participant-card .public-participant-card__identity h4{
+  font-size:clamp(18px,3.4vw,24px)!important;line-height:1.15!important;
+}
+#leaderboard-participant-card .public-participant-card__bib{
+  display:inline-flex!important;align-items:center!important;width:max-content!important;
+  padding:3px 0 0!important;font-size:9px!important;letter-spacing:.12em!important;
+}
+#leaderboard-participant-card .public-participant-card__close{
+  min-height:38px!important;padding:8px 13px!important;border-radius:99px!important;
+  background:rgba(255,255,255,.82)!important;box-shadow:0 3px 10px rgba(20,55,70,.05)!important;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease!important;
+}
+#leaderboard-participant-card .public-participant-card__close:hover{
+  transform:translateY(-1px);border-color:#b7cbd1!important;background:#fff!important;
+}
+#leaderboard-participant-card .public-participant-card__stats{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;
+}
+#leaderboard-participant-card .public-participant-card__stat{
+  position:relative!important;overflow:hidden!important;gap:7px!important;
+  min-height:82px!important;padding:13px 14px!important;
+  border:1px solid rgba(213,226,231,.95)!important;border-radius:16px!important;
+  background:linear-gradient(145deg,#fff,#f8fbfc)!important;
+  box-shadow:0 6px 17px rgba(17,53,72,.045),inset 0 1px 0 #fff!important;
+}
+#leaderboard-participant-card .public-participant-card__stat:after{
+  content:"";position:absolute;right:-17px;bottom:-25px;width:66px;height:66px;
+  border:1px solid rgba(26,119,119,.08);border-radius:50%;
+  box-shadow:0 0 0 9px rgba(26,119,119,.025),0 0 0 18px rgba(26,119,119,.018);
+  pointer-events:none;
+}
+#leaderboard-participant-card .public-participant-card__stat span{
+  font-size:8px!important;letter-spacing:.095em!important;line-height:1.35!important;
+}
+#leaderboard-participant-card .public-participant-card__stat strong{
+  font-size:clamp(19px,3.5vw,23px)!important;line-height:1.1!important;
+}
+#leaderboard-participant-card .public-participant-card__stat.is-rank{
+  border-color:rgba(204,169,105,.55)!important;
+  background:linear-gradient(145deg,#fff9eb,#fffdf8)!important;
+}
+#leaderboard-participant-card .public-participant-card__stat.is-rank span{color:#96733a!important}
+#leaderboard-participant-card .public-participant-card__stat.is-rank strong{
+  color:#986b20!important;font-size:clamp(26px,4vw,31px)!important;
+}
+#leaderboard-participant-card .public-participant-card__history,
+#leaderboard-participant-card .public-participant-card__placement-history{
+  gap:13px!important;padding:16px!important;border-radius:17px!important;
+  border-color:rgba(213,226,231,.95)!important;
+  background:rgba(255,255,255,.78)!important;
+  box-shadow:0 5px 16px rgba(18,53,70,.035)!important;
+}
+#leaderboard-participant-card .public-participant-card__history h5,
+#leaderboard-participant-card .public-participant-card__placement-history h5{
+  font-size:13px!important;letter-spacing:-.01em!important;
+}
+#leaderboard-participant-card .public-participant-card__history-heading>span{
+  padding:5px 8px!important;border:1px solid #e4ecef!important;border-radius:99px!important;
+  background:#f7fafb!important;font-size:9px!important;
+}
+#leaderboard-participant-card .public-participant-card__list{
+  position:relative!important;gap:8px!important;padding-left:17px!important;
+}
+#leaderboard-participant-card .public-participant-card__list:before{
+  content:"";position:absolute;left:5px;top:12px;bottom:12px;width:2px;
+  border-radius:4px;background:linear-gradient(#d4b16f,#cfe2df 70%,#e8eef0);
+}
+#leaderboard-participant-card .public-participant-card__activity{
+  position:relative!important;min-height:62px!important;padding:11px 12px!important;
+  border-color:#e5edef!important;border-radius:13px!important;
+  background:linear-gradient(110deg,#fff,#fbfdfd)!important;
+  box-shadow:0 3px 9px rgba(17,54,70,.025)!important;
+}
+#leaderboard-participant-card .public-participant-card__activity:before{
+  content:"";position:absolute;left:-17px;top:19px;width:9px;height:9px;
+  border:2px solid #fff;border-radius:50%;background:#16847d;
+  box-shadow:0 0 0 1px #b7d6d1;
+}
+#leaderboard-participant-card .public-participant-card__activity>div>strong{
+  color:#234e61!important;font-size:12px!important;
+}
+#leaderboard-participant-card .public-participant-card__activity time{font-size:10px!important}
+#leaderboard-participant-card .public-participant-card__activity .public-participant-card__cumulative{
+  display:inline-flex!important;width:max-content!important;max-width:100%!important;
+  padding:3px 6px!important;border-radius:6px!important;background:#edf7f5!important;
+  font-size:9px!important;
+}
+#leaderboard-participant-card .public-participant-card__distance{
+  padding:6px 8px!important;border:1px solid #dcebe8!important;border-radius:9px!important;
+  background:#f1f8f6!important;color:#126b68!important;font-size:12px!important;
+}
+#leaderboard-participant-card .public-participant-card__placement-history{
+  background:linear-gradient(145deg,#f8fafb,#f2f7f8)!important;
+}
+#leaderboard-participant-card .public-participant-card__placement-history>p{
+  padding:10px 12px!important;border:1px solid #e3eadd!important;border-radius:11px!important;
+  background:#fff!important;font-size:12px!important;
+}
+#leaderboard-participant-card .public-participant-card__placement-history>small{
+  display:block!important;padding-left:2px!important;font-size:9px!important;
+}
+#leaderboard-participant-card .public-participant-card__privacy{
+  border-left-width:3px!important;border-radius:0 11px 11px 0!important;
+  background:linear-gradient(90deg,#f6f1e5,#faf8f2)!important;font-size:9px!important;
+}
+@media(max-width:520px){
+  #leaderboard-participant-card.public-participant-card--race-profile{
+    gap:12px!important;padding:14px!important;border-radius:18px!important;
+  }
+  #leaderboard-participant-card .public-participant-card__profile-header{align-items:flex-start!important}
+  #leaderboard-participant-card .public-participant-card__avatar{
+    flex-basis:49px!important;width:49px!important;height:49px!important;font-size:16px!important;
+  }
+  #leaderboard-participant-card .public-participant-card__close{
+    min-height:34px!important;padding:6px 9px!important;font-size:9px!important;
+  }
+  #leaderboard-participant-card .public-participant-card__stat{
+    min-height:76px!important;padding:11px!important;border-radius:13px!important;
+  }
+  #leaderboard-participant-card .public-participant-card__history,
+  #leaderboard-participant-card .public-participant-card__placement-history{padding:12px!important}
+  #leaderboard-participant-card .public-participant-card__activity{gap:7px!important}
+  #leaderboard-participant-card .public-participant-card__distance{font-size:11px!important;padding:5px 6px!important}
+}
+html[data-theme="dark"] #leaderboard-participant-card.public-participant-card--race-profile,
+html[data-palette="dark"] #leaderboard-participant-card.public-participant-card--race-profile{
+  border-color:#315267!important;
+  background:radial-gradient(ellipse at 92% 0%,rgba(201,164,99,.12),transparent 34%),linear-gradient(150deg,#18364b,#112a3d 68%,#12323a)!important;
+  box-shadow:0 22px 55px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+html[data-theme="dark"] #leaderboard-participant-card .public-participant-card__stat,
+html[data-palette="dark"] #leaderboard-participant-card .public-participant-card__stat{
+  border-color:#355469!important;background:linear-gradient(145deg,#1d3d52,#183449)!important;
+}
+html[data-theme="dark"] #leaderboard-participant-card .public-participant-card__stat.is-rank,
+html[data-palette="dark"] #leaderboard-participant-card .public-participant-card__stat.is-rank{
+  border-color:#806b48!important;background:linear-gradient(145deg,#403b2d,#2d3540)!important;
+}
+html[data-theme="dark"] #leaderboard-participant-card .public-participant-card__history,
+html[data-theme="dark"] #leaderboard-participant-card .public-participant-card__placement-history,
+html[data-palette="dark"] #leaderboard-participant-card .public-participant-card__history,
+html[data-palette="dark"] #leaderboard-participant-card .public-participant-card__placement-history{
+  border-color:#355469!important;background:rgba(25,55,74,.92)!important;
+}
+html[data-theme="dark"] #leaderboard-participant-card .public-participant-card__activity,
+html[data-palette="dark"] #leaderboard-participant-card .public-participant-card__activity{
+  border-color:#355469!important;background:linear-gradient(110deg,#1b3a4f,#193449)!important;
+}
+html[data-theme="dark"] #leaderboard-participant-card .public-participant-card__activity>div>strong,
+html[data-palette="dark"] #leaderboard-participant-card .public-participant-card__activity>div>strong{color:#e4f1f5!important}
+html[data-theme="dark"] #leaderboard-participant-card .public-participant-card__placement-history>p,
+html[data-palette="dark"] #leaderboard-participant-card .public-participant-card__placement-history>p{
+  border-color:#3c5968!important;background:#203e50!important;color:#e0edf1!important;
+}
+html[data-theme="dark"] #leaderboard-participant-card .public-participant-card__history-heading>span,
+html[data-palette="dark"] #leaderboard-participant-card .public-participant-card__history-heading>span{
+  border-color:#385668!important;background:#203e50!important;color:#c1d4dd!important;
+}
+html[data-theme="dark"] #leaderboard-participant-card .public-participant-card__activity .public-participant-card__cumulative,
+html[data-palette="dark"] #leaderboard-participant-card .public-participant-card__activity .public-participant-card__cumulative{
+  background:#1d4a49!important;color:#a7e2d7!important;
+}
+html[data-theme="dark"] #leaderboard-participant-card .public-participant-card__distance,
+html[data-palette="dark"] #leaderboard-participant-card .public-participant-card__distance{
+  border-color:#37635f!important;background:#204b49!important;color:#b6e8dc!important;
+}
