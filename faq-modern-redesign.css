@@ -327,3 +327,58 @@ html[data-palette="dark"] body #glavni-sadrzaj #pitanja .faq-item>p a{color:#9bd
   html body #glavni-sadrzaj #pitanja .faq-item,
   html body #glavni-sadrzaj #pitanja .faq-item>summary:after{transition:none!important}
 }
+
+
+/* FAQ cleanup and mobile-first spacing refinement. */
+html body #glavni-sadrzaj #pitanja .faq-heading:after{display:none!important;content:none!important}
+html body #glavni-sadrzaj #pitanja .faq-topic-heading>p{display:none!important}
+html body #glavni-sadrzaj #pitanja .faq-topic-header{align-items:center!important}
+@media(max-width:640px){
+  html body #glavni-sadrzaj #pitanja.faq-section{padding:36px 0 50px!important}
+  html body #glavni-sadrzaj #pitanja .faq-heading{margin-bottom:18px!important}
+  html body #glavni-sadrzaj #pitanja .faq-heading h2{font-size:clamp(29px,8vw,35px)!important;letter-spacing:-.045em!important}
+  html body #glavni-sadrzaj #pitanja .faq-topic-grid{gap:10px!important}
+  html body #glavni-sadrzaj #pitanja .faq-topic{
+    padding:13px!important;
+    border-radius:14px!important;
+    box-shadow:0 7px 20px rgba(23,54,78,.055)!important;
+  }
+  html body #glavni-sadrzaj #pitanja .faq-topic-header{
+    margin-bottom:9px!important;
+    padding:2px 0 10px!important;
+  }
+  html body #glavni-sadrzaj #pitanja .faq-topic-kicker{
+    margin-bottom:6px!important;
+    padding:5px 8px!important;
+    font-size:8px!important;
+  }
+  html body #glavni-sadrzaj #pitanja .faq-topic-heading h3{
+    font-size:18px!important;
+    line-height:1.2!important;
+  }
+  html body #glavni-sadrzaj #pitanja .faq-topic-list{gap:6px!important}
+  html body #glavni-sadrzaj #pitanja .faq-item{border-radius:10px!important}
+  html body #glavni-sadrzaj #pitanja .faq-item>summary{
+    min-height:54px!important;
+    padding:12px 44px 12px 12px!important;
+    font-size:12.5px!important;
+    line-height:1.42!important;
+  }
+  html body #glavni-sadrzaj #pitanja .faq-item>summary:after{
+    right:8px!important;
+    width:25px!important;
+    height:25px!important;
+    border-radius:8px!important;
+    font-size:18px!important;
+  }
+  html body #glavni-sadrzaj #pitanja .faq-item>p{
+    padding:0 12px 12px!important;
+    font-size:13px!important;
+    line-height:1.68!important;
+  }
+  html body #glavni-sadrzaj #pitanja .faq-item[open]>p:first-of-type{padding-top:11px!important}
+}
+@media(max-width:360px){
+  html body #glavni-sadrzaj #pitanja .faq-topic{padding:11px!important}
+  html body #glavni-sadrzaj #pitanja .faq-item>summary{font-size:12px!important}
+}
