@@ -10,13 +10,13 @@ try {
   await desktop.goto(base, { waitUntil: "domcontentloaded" });
   const dialog = desktop.locator("#baric-notice");
   await dialog.waitFor({ state: "visible", timeout: 7000 });
-  assert.equal(await desktop.locator("[data-baric-page]").count(), 6, "all six pages exist");
+  assert.equal(await desktop.locator("[data-baric-page]").count(), 9, "all nine pages exist");
   assert.equal(await desktop.locator("[data-baric-page]:not([hidden])").count(), 1, "only one page is visible");
   assert.equal(await desktop.locator(".baric-notice__book-left").isVisible(), true, "desktop facing page is visible");
-  assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "01 / 06");
-  for (let pageNo = 2; pageNo <= 6; pageNo++) {
+  assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "01 / 09");
+  for (let pageNo = 2; pageNo <= 9; pageNo++) {
     await desktop.locator("#baric-notice-next").click();
-    assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), String(pageNo).padStart(2,"0") + " / 06");
+    assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), String(pageNo).padStart(2,"0") + " / 09");
     assert.equal(await desktop.locator("[data-baric-page]:not([hidden])").count(), 1);
   }
   assert.equal(await desktop.locator("#baric-notice-next").isDisabled(), true);
@@ -58,7 +58,7 @@ try {
     await mobile.close();
   }
   assert.deepEqual(errors, [], "no uncaught page errors");
-  console.log("Organizer notice checks passed: six pages, desktop spread, buttons, keyboard, Escape, session dismissal, mobile widths 320/360/390/760, swipe and close.");
+  console.log("Organizer notice checks passed: nine pages, desktop spread, buttons, keyboard, Escape, session dismissal, mobile widths 320/360/390/760, swipe and close.");
 } finally {
   await browser.close();
 }
