@@ -728,13 +728,16 @@ function mount() {
       if (canEditOwnProfile) { senderName.type = "button"; senderName.title = "Klikni za promjenu profilne fotografije"; senderName.addEventListener("click", () => photoInput.click()); }
       const messageAvatar = make("span", "race-messenger-message-avatar", String(item.sender_label || roleLabel).trim().split(/\s+/).slice(0, 2).map(part => part.charAt(0)).join("").toUpperCase() || "•");
       messageAvatar.setAttribute("aria-hidden", "true");
-      if (item.avatar_url) {
+      const messageAvatarUrl = item.avatar_url || (item.is_mine ? currentAvatarUrl : "");
+      if (messageAvatarUrl) {
         const photo = make("img", "", "");
-        photo.src = item.avatar_url; photo.alt = ""; photo.loading = "lazy";
+        photo.src = messageAvatarUrl; photo.alt = ""; photo.loading = "eager";
+        photo.decoding = "async";
+        photo.onerror = () => { photo.remove(); messageAvatar.textContent = String(item.sender_label || roleLabel).trim().split(/\\s+/).slice(0, 2).map(part => part.charAt(0)).join("").toUpperCase() || "•"; };
         messageAvatar.textContent = ""; messageAvatar.append(photo);
       }
       messageAvatar.dataset.frame = preferences.avatarFrame || "classic";
-      messageAvatar.title = item.avatar_url ? "Profilna fotografija: " + (item.sender_label || "učesnik") : "Avatar: početno slovo imena";
+      messageAvatar.title = messageAvatarUrl ? "Profilna fotografija: " + (item.sender_label || "učesnik") : "Avatar: početno slovo imena";
       meta.append(senderName, make("span", "race-messenger-role-tag is-" + senderRole, roleLabel));
       if (!item.is_mine && senderRole !== "organizer") {
         const profileToggle = make("button", "race-messenger-profile-trigger", "Profil");
