@@ -303,8 +303,13 @@ function mount() {
   const cancelProfileName = make("button", "race-messenger-profile-cancel", "Odustani");
   cancelProfileName.type = "button";
   profileEditor.append(profileNameInput, saveProfileName, cancelProfileName);
-  const photoButton = make("button", "race-messenger-profile-photo", "Promijeni sliku");
+  const profileAvatar = make("span", "race-messenger-profile-avatar", "M");
+  profileAvatar.setAttribute("aria-hidden", "true");
+  const profileNameLabel = make("span", "race-messenger-profile-name-label", "Gostujući profil");
+  profileButton.replaceChildren(profileAvatar, profileNameLabel);
+  const photoButton = make("button", "race-messenger-profile-photo", "＋ Fotografija");
   photoButton.type = "button"; photoButton.title = "Promijeni profilnu fotografiju";
+  photoButton.setAttribute("aria-label", "Promijeni profilnu fotografiju");
   const photoInput = make("input", "race-messenger-photo-input");
   photoInput.type = "file"; photoInput.accept = "image/jpeg,image/png,image/webp"; photoInput.hidden = true;
   profileBar.append(profileButton, profileEditor, photoButton, photoInput);
@@ -358,6 +363,13 @@ function mount() {
   let currentProfileName = "Ime i prezime";
   let currentAvatarUrl = "";
   let currentReply = null;
+  const renderProfileIdentity = () => {
+    profileNameLabel.textContent = currentProfileName || "Gost";
+    profileAvatar.textContent = (currentProfileName || "G").trim().charAt(0).toLocaleUpperCase("bs-BA");
+    profileAvatar.style.backgroundImage = currentAvatarUrl ? `url("${currentAvatarUrl.replace(/["\\\\]/g, "")}")` : "none";
+    profileAvatar.classList.toggle("has-photo", Boolean(currentAvatarUrl));
+    profileButton.setAttribute("aria-label", (guestMode ? "Ime gosta: " : "Profil: ") + currentProfileName + ". Promijeni ime.");
+  };
   const savedMessagesKey = "race-chat-saved-messages-v1";
   const draftMessageKey = "race-chat-group-draft-v1";
   let savedMessages = [];
@@ -553,7 +565,7 @@ function mount() {
     const pinnedMessage = messages.find(m => m.pinned_at);
     let previousDay = "";
     let previousMessage = null;
-    pinned.hidden = !pinnedMessage;
+    pinned.hidden = !pinnedMessage || !canClearChat;
     pinned.querySelector(".race-messenger-pinned-body").textContent = pinnedMessage?.body || "";
     pinned.dataset.messageId = pinnedMessage?.id || "";
     pinned.setAttribute("role", "button");
@@ -1008,7 +1020,7 @@ function mount() {
       canAnnounce = canClearChat;
       clearButton.hidden = !canClearChat;
       announceLabel.hidden = !canAnnounce;
-      profileButton.textContent = (guestMode ? "Ime gosta: " : "Profil: ") + currentProfileName;
+      renderProfileIdentity();
       photoButton.hidden = !guestMode;
       setStatus("Dobro došao/la, " + currentProfileName + ".");
       await load();
@@ -1078,7 +1090,7 @@ function mount() {
     try {
       const result = await invoke({ action:"guest_profile_update", session_token:sessionToken, nickname });
       currentProfileName = String(result.nickname || nickname);
-      profileButton.textContent = "Ime gosta: " + currentProfileName;
+      renderProfileIdentity();
       closeProfileEditor();
       setStatus("Ime gosta je sačuvano. Ostat će zapamćeno i nakon osvježavanja stranice.");
       await load();
@@ -1116,6 +1128,7 @@ function mount() {
       const dataUrl = canvas.toDataURL("image/jpeg", .78);
       const result = await invoke({ action:"avatar_upload", session_token:sessionToken, mime_type:"image/jpeg", image_base64:dataUrl.split(",")[1] });
       currentAvatarUrl = result.avatar_url || "";
+      renderProfileIdentity();
       setStatus("Profilna fotografija je sačuvana.");
       await load();
     } catch (e) { setStatus(e.message || "Fotografiju nije moguće sačuvati.", true); }
