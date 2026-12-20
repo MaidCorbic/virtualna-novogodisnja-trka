@@ -165,7 +165,7 @@ if (root) {
       const response = await fetch(endpoint, {
         method: "GET",
         headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Accept: "application/json" },
-        cache: "default"
+        cache: "no-store"
       });
       if (!response.ok) throw new Error("Gallery request failed");
       const payload = await response.json();
@@ -175,7 +175,7 @@ if (root) {
         : "Galerija se puni novim fotografijama.";
       root.dataset.state = "ready";
       window.clearTimeout(refreshTimer);
-      refreshTimer = window.setTimeout(load, 50 * 60 * 1000);
+      refreshTimer = window.setTimeout(load, 5 * 60 * 1000);
     } catch (error) {
       console.warn("Galerija trenutno nije dostupna.", error);
       if (!grid.children.length) {
