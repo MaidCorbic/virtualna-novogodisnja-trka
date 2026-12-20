@@ -164,13 +164,14 @@
   printButton?.addEventListener("click", () => {
     const page = pages[current];
     if (!page) return;
-    const printWindow = window.open("", "_blank", "noopener,noreferrer,width=900,height=700");
+    const printWindow = window.open("", "_blank", "width=900,height=700");
     if (!printWindow) {
       if (actionStatus) actionStatus.textContent = "Preglednik je blokirao prozor za štampu. Dozvoli iskačuće prozore pa pokušaj ponovo.";
       return;
     }
     const title = page.querySelector("h2")?.textContent || "Obavijest organizatora";
-    printWindow.document.write("<!doctype html><html lang=\\\"bs\\\"><head><meta charset=\\\"utf-8\\\"><title>" + title.replace(/[&<>\\\"]/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", "\\\"":"&quot;" }[ch])) + "</title><style>body{max-width:760px;margin:40px auto;padding:0 24px;color:#30291f;font:17px/1.65 Georgia,serif}h2{font-size:30px;line-height:1.2}p{margin:0 0 16px}strong{color:#183c55}@media print{body{margin:15mm auto}}</style></head><body>" + page.innerHTML + "</body></html>");
+    printWindow.document.write("<!doctype html><html lang=\"bs\"><head><meta charset=\"utf-8\"><style>body{max-width:760px;margin:40px auto;padding:0 24px;color:#30291f;font:17px/1.65 Georgia,serif}h2{font-size:30px;line-height:1.2}p{margin:0 0 16px}strong{color:#183c55}@media print{body{margin:15mm auto}}</style></head><body>" + page.innerHTML + "</body></html>");
+    printWindow.document.title = title;
     printWindow.document.close();
     printWindow.focus();
     printWindow.onload = () => printWindow.print();
