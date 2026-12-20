@@ -1,0 +1,329 @@
+/* FAQ responsive redesign — isolated to #pitanja. Native details/summary behavior and all FAQ copy remain unchanged. */
+html body #glavni-sadrzaj #pitanja.faq-section{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  padding:clamp(54px,7vw,92px) 0 clamp(68px,8vw,104px)!important;
+  background:
+    radial-gradient(ellipse at 4% 0%,rgba(80,145,177,.14),transparent 34%),
+    radial-gradient(ellipse at 100% 78%,rgba(196,160,98,.13),transparent 32%),
+    linear-gradient(180deg,#f4f8fb 0%,#edf3f7 52%,#f7f8f6 100%)!important;
+}
+html body #glavni-sadrzaj #pitanja .wrap{
+  width:min(100% - 48px,1180px)!important;
+  max-width:1180px!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-heading{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  max-width:760px!important;
+  margin:0 auto clamp(28px,4vw,44px)!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-heading>.section-kicker{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:max-content!important;
+  max-width:100%!important;
+  margin:0 0 13px!important;
+  padding:7px 12px!important;
+  border:1px solid rgba(179,145,88,.34)!important;
+  border-radius:999px!important;
+  background:linear-gradient(110deg,#fff,#f4efe4)!important;
+  color:#886a37!important;
+  font-size:9px!important;
+  font-weight:900!important;
+  letter-spacing:.15em!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-heading h2{
+  margin:0 0 12px!important;
+  color:#173a55!important;
+  -webkit-text-fill-color:#173a55!important;
+  font-family:"Sora","Inter",system-ui,sans-serif!important;
+  font-size:clamp(34px,4.4vw,49px)!important;
+  font-weight:900!important;
+  letter-spacing:-.055em!important;
+  line-height:1.06!important;
+  text-wrap:balance!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-heading:after{
+  content:"Pronađi jasne odgovore o prijavi, aktivnostima, dokazima i priznanjima."!important;
+  display:block!important;
+  max-width:58ch!important;
+  margin:0 auto!important;
+  color:#687d8d!important;
+  font-size:14px!important;
+  line-height:1.7!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-topic-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:start!important;
+  gap:20px!important;
+  width:100%!important;
+  max-width:1180px!important;
+  margin:0 auto!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-topic{
+  --faq-accent:#287895;
+  --faq-accent-soft:rgba(40,120,149,.085);
+  --faq-accent-line:rgba(40,120,149,.24);
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  padding:22px!important;
+  overflow:hidden!important;
+  border:1px solid rgba(171,190,204,.62)!important;
+  border-radius:20px!important;
+  background:linear-gradient(145deg,#fff 0%,#fbfcfd 72%,#f4f7f8 100%)!important;
+  box-shadow:0 14px 34px rgba(23,54,78,.065),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-topic:before{
+  content:""!important;
+  position:absolute!important;
+  inset:0 0 auto!important;
+  height:4px!important;
+  background:linear-gradient(90deg,var(--faq-accent),color-mix(in srgb,var(--faq-accent) 35%,#e5c98f))!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-topic:nth-child(2){
+  --faq-accent:#25836f;--faq-accent-soft:rgba(37,131,111,.085);--faq-accent-line:rgba(37,131,111,.24);
+}
+html body #glavni-sadrzaj #pitanja .faq-topic:nth-child(3){
+  --faq-accent:#a47735;--faq-accent-soft:rgba(164,119,53,.09);--faq-accent-line:rgba(164,119,53,.25);
+}
+html body #glavni-sadrzaj #pitanja .faq-topic:nth-child(4){
+  --faq-accent:#7764a0;--faq-accent-soft:rgba(119,100,160,.085);--faq-accent-line:rgba(119,100,160,.23);
+}
+html body #glavni-sadrzaj #pitanja .faq-topic:hover{
+  transform:translateY(-3px)!important;
+  border-color:var(--faq-accent-line)!important;
+  box-shadow:0 20px 42px rgba(23,54,78,.105)!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-topic-header{
+  display:flex!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  min-height:0!important;
+  margin:0 0 16px!important;
+  padding:2px 0 16px!important;
+  border-bottom:1px solid #e8eef2!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-topic-heading{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  min-width:0!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-topic-kicker{
+  display:inline-flex!important;
+  align-items:center!important;
+  width:max-content!important;
+  max-width:100%!important;
+  margin:0 0 9px!important;
+  padding:6px 10px!important;
+  border:1px solid var(--faq-accent-line)!important;
+  border-radius:999px!important;
+  background:var(--faq-accent-soft)!important;
+  color:var(--faq-accent)!important;
+  font-size:9px!important;
+  font-weight:900!important;
+  letter-spacing:.13em!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-topic-heading h3{
+  margin:0 0 6px!important;
+  color:#203f58!important;
+  -webkit-text-fill-color:#203f58!important;
+  font-family:"Sora","Inter",system-ui,sans-serif!important;
+  font-size:clamp(19px,2vw,23px)!important;
+  font-weight:850!important;
+  letter-spacing:-.035em!important;
+  line-height:1.2!important;
+  text-align:left!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-topic-heading>p{
+  display:block!important;
+  max-width:48ch!important;
+  margin:0!important;
+  color:#748595!important;
+  font-size:12px!important;
+  line-height:1.55!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-topic-list{
+  display:grid!important;
+  gap:9px!important;
+  min-width:0!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-item{
+  position:relative!important;
+  min-width:0!important;
+  margin:0!important;
+  overflow:hidden!important;
+  border:1px solid #e2eaf0!important;
+  border-radius:13px!important;
+  background:linear-gradient(135deg,#fff,#f8fafc)!important;
+  box-shadow:none!important;
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-item:hover{
+  border-color:#bdcfdb!important;
+  background:#fff!important;
+  box-shadow:0 6px 16px rgba(25,57,80,.055)!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-item>summary{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  min-height:62px!important;
+  margin:0!important;
+  padding:14px 58px 14px 17px!important;
+  color:#29465e!important;
+  font-family:"Inter",system-ui,sans-serif!important;
+  font-size:13px!important;
+  font-weight:780!important;
+  line-height:1.48!important;
+  text-align:left!important;
+  list-style:none!important;
+  cursor:pointer!important;
+  -webkit-tap-highlight-color:transparent!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-item>summary::-webkit-details-marker{display:none!important}
+html body #glavni-sadrzaj #pitanja .faq-item>summary::marker{content:""!important}
+html body #glavni-sadrzaj #pitanja .faq-item>summary:after{
+  content:"+"!important;
+  position:absolute!important;
+  top:50%!important;
+  right:14px!important;
+  display:grid!important;
+  place-items:center!important;
+  width:30px!important;
+  height:30px!important;
+  border:1px solid var(--faq-accent-line)!important;
+  border-radius:10px!important;
+  background:var(--faq-accent-soft)!important;
+  color:var(--faq-accent)!important;
+  font-size:20px!important;
+  font-weight:500!important;
+  line-height:1!important;
+  transform:translateY(-50%)!important;
+  transition:transform .2s ease,background .2s ease,color .2s ease!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-item[open]{
+  border-color:var(--faq-accent-line)!important;
+  background:#fff!important;
+  box-shadow:0 10px 24px rgba(23,54,78,.075)!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-item[open]>summary{
+  color:var(--faq-accent)!important;
+  background:linear-gradient(100deg,var(--faq-accent-soft),#fff 88%)!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-item[open]>summary:after{
+  content:"+"!important;
+  color:#fff!important;
+  background:var(--faq-accent)!important;
+  border-color:var(--faq-accent)!important;
+  transform:translateY(-50%) rotate(45deg)!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-item>p{
+  margin:0!important;
+  padding:0 17px 16px!important;
+  color:#607487!important;
+  font-size:14px!important;
+  line-height:1.78!important;
+  overflow-wrap:anywhere!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-item[open]>p:first-of-type{
+  padding-top:14px!important;
+  border-top:1px solid var(--faq-accent-line)!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-item>p strong{color:#294c65!important;font-weight:850!important}
+html body #glavni-sadrzaj #pitanja .faq-item>p a{
+  color:#176f91!important;
+  font-weight:800!important;
+  text-decoration:underline!important;
+  text-underline-offset:3px!important;
+}
+html body #glavni-sadrzaj #pitanja .faq-item>summary:focus-visible{
+  outline:3px solid rgba(40,120,149,.4)!important;
+  outline-offset:-4px!important;
+  border-radius:12px!important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj #pitanja.faq-section,
+html[data-palette="dark"] body #glavni-sadrzaj #pitanja.faq-section{
+  background:
+    radial-gradient(ellipse at 4% 0%,rgba(70,132,162,.17),transparent 35%),
+    radial-gradient(ellipse at 100% 78%,rgba(174,137,78,.1),transparent 34%),
+    linear-gradient(180deg,#0d1d2d,#12283b 58%,#101f30)!important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj #pitanja .faq-heading h2,
+html[data-palette="dark"] body #glavni-sadrzaj #pitanja .faq-heading h2{color:#f0f6fa!important;-webkit-text-fill-color:#f0f6fa!important}
+html[data-theme="dark"] body #glavni-sadrzaj #pitanja .faq-heading:after,
+html[data-palette="dark"] body #glavni-sadrzaj #pitanja .faq-heading:after{color:#bdcbd7!important}
+html[data-theme="dark"] body #glavni-sadrzaj #pitanja .faq-topic,
+html[data-palette="dark"] body #glavni-sadrzaj #pitanja .faq-topic{
+  border-color:#344b60!important;
+  background:linear-gradient(145deg,#1b3044,#172b3e)!important;
+  box-shadow:0 15px 36px rgba(0,0,0,.2)!important;
+}
+html[data-theme="dark"] body #glavni-sadrzaj #pitanja .faq-topic-heading h3,
+html[data-palette="dark"] body #glavni-sadrzaj #pitanja .faq-topic-heading h3{color:#e8f1f7!important;-webkit-text-fill-color:#e8f1f7!important}
+html[data-theme="dark"] body #glavni-sadrzaj #pitanja .faq-topic-heading>p,
+html[data-palette="dark"] body #glavni-sadrzaj #pitanja .faq-topic-heading>p{color:#b4c4d1!important}
+html[data-theme="dark"] body #glavni-sadrzaj #pitanja .faq-topic-header,
+html[data-palette="dark"] body #glavni-sadrzaj #pitanja .faq-topic-header{border-bottom-color:#34495d!important}
+html[data-theme="dark"] body #glavni-sadrzaj #pitanja .faq-item,
+html[data-palette="dark"] body #glavni-sadrzaj #pitanja .faq-item{border-color:#344b60!important;background:linear-gradient(135deg,#14283c,#172d42)!important}
+html[data-theme="dark"] body #glavni-sadrzaj #pitanja .faq-item>summary,
+html[data-palette="dark"] body #glavni-sadrzaj #pitanja .faq-item>summary{color:#edf4f8!important}
+html[data-theme="dark"] body #glavni-sadrzaj #pitanja .faq-item[open],
+html[data-palette="dark"] body #glavni-sadrzaj #pitanja .faq-item[open]{border-color:var(--faq-accent-line)!important;background:#1b3348!important}
+html[data-theme="dark"] body #glavni-sadrzaj #pitanja .faq-item[open]>summary,
+html[data-palette="dark"] body #glavni-sadrzaj #pitanja .faq-item[open]>summary{background:linear-gradient(100deg,rgba(255,255,255,.07),#1b3348 90%)!important;color:#fff!important}
+html[data-theme="dark"] body #glavni-sadrzaj #pitanja .faq-item>p,
+html[data-palette="dark"] body #glavni-sadrzaj #pitanja .faq-item>p{color:#c4d1dc!important}
+html[data-theme="dark"] body #glavni-sadrzaj #pitanja .faq-item>p strong,
+html[data-palette="dark"] body #glavni-sadrzaj #pitanja .faq-item>p strong{color:#f0d9ad!important}
+html[data-theme="dark"] body #glavni-sadrzaj #pitanja .faq-item>p a,
+html[data-palette="dark"] body #glavni-sadrzaj #pitanja .faq-item>p a{color:#9bd8f2!important}
+@media(max-width:900px){
+  html body #glavni-sadrzaj #pitanja .wrap{width:min(100% - 36px,760px)!important}
+  html body #glavni-sadrzaj #pitanja .faq-topic-grid{gap:14px!important}
+  html body #glavni-sadrzaj #pitanja .faq-topic{padding:17px!important;border-radius:17px!important}
+  html body #glavni-sadrzaj #pitanja .faq-topic-heading h3{font-size:19px!important}
+  html body #glavni-sadrzaj #pitanja .faq-item>summary{min-height:60px!important;padding:13px 49px 13px 14px!important}
+  html body #glavni-sadrzaj #pitanja .faq-item>summary:after{right:10px!important;width:28px!important;height:28px!important}
+}
+@media(max-width:640px){
+  html body #glavni-sadrzaj #pitanja.faq-section{padding:43px 0 62px!important}
+  html body #glavni-sadrzaj #pitanja .wrap{width:calc(100% - 28px)!important}
+  html body #glavni-sadrzaj #pitanja .faq-heading{align-items:flex-start!important;margin:0 0 22px!important;text-align:left!important}
+  html body #glavni-sadrzaj #pitanja .faq-heading>.section-kicker{margin:0 0 10px!important;font-size:8px!important}
+  html body #glavni-sadrzaj #pitanja .faq-heading h2{font-size:clamp(30px,8vw,37px)!important;text-align:left!important}
+  html body #glavni-sadrzaj #pitanja .faq-heading:after{margin:0!important;font-size:13px!important;text-align:left!important}
+  html body #glavni-sadrzaj #pitanja .faq-topic-grid{grid-template-columns:minmax(0,1fr)!important;gap:13px!important}
+  html body #glavni-sadrzaj #pitanja .faq-topic{padding:15px!important;border-radius:16px!important}
+  html body #glavni-sadrzaj #pitanja .faq-topic-header{margin-bottom:12px!important;padding-bottom:12px!important}
+  html body #glavni-sadrzaj #pitanja .faq-topic-kicker{margin-bottom:7px!important;font-size:8px!important}
+  html body #glavni-sadrzaj #pitanja .faq-topic-heading h3{font-size:19px!important}
+  html body #glavni-sadrzaj #pitanja .faq-topic-heading>p{font-size:11px!important}
+  html body #glavni-sadrzaj #pitanja .faq-topic-list{gap:7px!important}
+  html body #glavni-sadrzaj #pitanja .faq-item{border-radius:12px!important}
+  html body #glavni-sadrzaj #pitanja .faq-item>summary{min-height:58px!important;padding:13px 48px 13px 13px!important;font-size:13px!important;line-height:1.45!important}
+  html body #glavni-sadrzaj #pitanja .faq-item>summary:after{right:9px!important;width:27px!important;height:27px!important;border-radius:9px!important}
+  html body #glavni-sadrzaj #pitanja .faq-item>p{padding:0 13px 14px!important;font-size:13px!important;line-height:1.72!important}
+  html body #glavni-sadrzaj #pitanja .faq-item[open]>p:first-of-type{padding-top:12px!important}
+}
+@media(max-width:360px){
+  html body #glavni-sadrzaj #pitanja .wrap{width:calc(100% - 22px)!important}
+  html body #glavni-sadrzaj #pitanja .faq-topic{padding:12px!important}
+  html body #glavni-sadrzaj #pitanja .faq-item>summary{padding-left:11px!important;font-size:12.5px!important}
+  html body #glavni-sadrzaj #pitanja .faq-item>p{padding-right:11px!important;padding-left:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body #glavni-sadrzaj #pitanja .faq-topic,
+  html body #glavni-sadrzaj #pitanja .faq-item,
+  html body #glavni-sadrzaj #pitanja .faq-item>summary:after{transition:none!important}
+}
