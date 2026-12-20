@@ -10,13 +10,23 @@ try {
   await desktop.goto(base, { waitUntil: "domcontentloaded" });
   const dialog = desktop.locator("#baric-notice");
   await dialog.waitFor({ state: "visible", timeout: 7000 });
-  assert.equal(await desktop.locator("[data-baric-page]").count(), 6, "all six pages exist");
+  assert.equal(await desktop.locator("[data-baric-page]").count(), 9, "all nine pages exist");
+  assert.equal(await desktop.locator("[data-notice-jump]").count(), 9, "all pages have a quick-jump control");
+  assert.equal(await desktop.locator("#baric-notice-progress").getAttribute("max"), "9");
+  assert.equal(await desktop.locator("#baric-notice-contents option").count(), 9, "contents menu lists all pages");
+  await desktop.locator("#baric-notice-contents").selectOption("7");
+  assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "08 / 09", "contents menu jumps to selected page");
+  await desktop.locator("#baric-notice-search").fill("galerija");
+  await desktop.locator("#baric-notice-search-next").click();
+  assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "09 / 09", "search jumps to matching page");
+  assert.match(await desktop.locator("#baric-notice-search-status").textContent(), /Rezultat 1 od/);
+  await desktop.locator("#baric-notice-contents").selectOption("0");
   assert.equal(await desktop.locator("[data-baric-page]:not([hidden])").count(), 1, "only one page is visible");
   assert.equal(await desktop.locator(".baric-notice__book-left").isVisible(), true, "desktop facing page is visible");
-  assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "01 / 06");
-  for (let pageNo = 2; pageNo <= 6; pageNo++) {
+  assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "01 / 09");
+  for (let pageNo = 2; pageNo <= 9; pageNo++) {
     await desktop.locator("#baric-notice-next").click();
-    assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), String(pageNo).padStart(2,"0") + " / 06");
+    assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), String(pageNo).padStart(2,"0") + " / 09");
     assert.equal(await desktop.locator("[data-baric-page]:not([hidden])").count(), 1);
   }
   assert.equal(await desktop.locator("#baric-notice-next").isDisabled(), true);
@@ -24,7 +34,11 @@ try {
   // control so keyboard events bubble through the dialog as they do for real users.
   await desktop.locator("#baric-notice-prev").focus();
   await desktop.keyboard.press("ArrowLeft");
-  assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "05 / 06");
+  assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "08 / 09");
+  await desktop.keyboard.press("Home");
+  assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "01 / 09", "Home returns to the first page");
+  await desktop.keyboard.press("End");
+  assert.equal(await desktop.locator("#baric-notice-page-count").textContent(), "09 / 09", "End jumps to the last page");
   await desktop.keyboard.press("Escape");
   await dialog.waitFor({ state: "hidden" });
   assert.equal(await desktop.evaluate(() => sessionStorage.getItem("vnt27-organizer-notice-dismissed-session-v1")), "1");
@@ -51,14 +65,14 @@ try {
         node.dispatchEvent(new TouchEvent("touchstart", { bubbles: true, touches: [t(270,400)], changedTouches: [t(270,400)] }));
         node.dispatchEvent(new TouchEvent("touchend", { bubbles: true, touches: [], changedTouches: [t(190,402)] }));
       });
-      assert.equal(await mobile.locator("#baric-notice-page-count").textContent(), "02 / 06", "swipe advances page at " + width);
+      assert.equal(await mobile.locator("#baric-notice-page-count").textContent(), "02 / 09", "swipe advances page at " + width);
     }
     await mobile.locator("#baric-notice-close").click();
     assert.equal(await notice.isVisible(), false, "close button works at " + width);
     await mobile.close();
   }
   assert.deepEqual(errors, [], "no uncaught page errors");
-  console.log("Organizer notice checks passed: six pages, desktop spread, buttons, keyboard, Escape, session dismissal, mobile widths 320/360/390/760, swipe and close.");
+  console.log("Organizer notice checks passed: nine pages, desktop spread, buttons, keyboard, Escape, session dismissal, mobile widths 320/360/390/760, swipe and close.");
 } finally {
   await browser.close();
 }
