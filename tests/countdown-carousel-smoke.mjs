@@ -28,6 +28,23 @@ try {
     await page.waitForFunction(() => document.querySelectorAll("#novagodina [data-countdown-slide]").length === 3);
 
     assert.equal(await slides.count(), 3, "Three full-size countdown panels are present");
+
+    const fireworks = page.locator("#new-year-fireworks");
+    await page.waitForTimeout(180);
+    const fireworksState = await fireworks.evaluate(canvas => {
+      const ctx = canvas.getContext("2d");
+      const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let visiblePixels = 0;
+      for (let i = 3; i < pixels.length; i += 4) if (pixels[i] > 0) visiblePixels++;
+      const rect = canvas.getBoundingClientRect();
+      return { width: canvas.width, height: canvas.height, visiblePixels, cssWidth: rect.width, cssHeight: rect.height };
+    });
+    assert.ok(fireworksState.width > 0 && fireworksState.height > 0,
+      "Fireworks canvas has a real drawing buffer at " + width + "px");
+    assert.ok(fireworksState.cssWidth > 0 && fireworksState.cssHeight > 0,
+      "Fireworks canvas occupies the countdown panel at " + width + "px");
+    assert.ok(fireworksState.visiblePixels > 0,
+      "New Year fireworks paint visible pixels immediately at " + width + "px");
     assert.equal(await slides.nth(0).getAttribute("data-countdown-target"), "2027-01-01T00:00:00+01:00");
     assert.equal(await slides.nth(1).getAttribute("data-countdown-target"), "2026-12-25T00:00:00+01:00");
     assert.equal(await slides.nth(2).getAttribute("data-countdown-target"), "2027-01-07T00:00:00+01:00");
