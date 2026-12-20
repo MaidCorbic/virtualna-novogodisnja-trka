@@ -269,8 +269,9 @@
 
   function syncFireworks() {
     const active = events[activeIndex];
-    const completed = active.target <= Date.now();
-    if (!completed || !visible || document.hidden || reducedMotion.matches) {
+    // The New Year panel should celebrate during the countdown, not only after midnight.
+    const shouldCelebrate = active.kind === "new-year";
+    if (!shouldCelebrate || !visible || document.hidden || reducedMotion.matches) {
       stopFireworks();
       return;
     }
