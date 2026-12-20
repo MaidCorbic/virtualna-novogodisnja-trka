@@ -382,3 +382,36 @@ html body #glavni-sadrzaj #pitanja .faq-topic-header{align-items:center!importan
   html body #glavni-sadrzaj #pitanja .faq-topic{padding:11px!important}
   html body #glavni-sadrzaj #pitanja .faq-item>summary{font-size:12px!important}
 }
+
+
+/* Mobile FAQ alignment: center the section title and each category number/title inside its card. */
+@media (max-width: 640px) {
+  html body #glavni-sadrzaj #pitanja .faq-heading {
+    align-items: center !important;
+    width: 100% !important;
+    text-align: center !important;
+  }
+  html body #glavni-sadrzaj #pitanja .faq-heading h2 {
+    width: 100% !important;
+    text-align: center !important;
+  }
+  html body #glavni-sadrzaj #pitanja .faq-topic-header {
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  html body #glavni-sadrzaj #pitanja .faq-topic-heading {
+    align-items: center !important;
+    width: 100% !important;
+    text-align: center !important;
+  }
+  html body #glavni-sadrzaj #pitanja .faq-topic-kicker {
+    align-self: center !important;
+    margin-inline: auto !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  html body #glavni-sadrzaj #pitanja .faq-topic-heading h3 {
+    width: 100% !important;
+    text-align: center !important;
+  }
+}
