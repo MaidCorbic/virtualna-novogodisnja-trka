@@ -1715,3 +1715,20 @@ html[data-theme="dark"] :is(.participant-profile-card__stat strong,.leaderboard-
 #race-chat-messenger.is-compact-media .race-messenger-video-preview{width:min(100%,170px)!important;max-width:170px!important;max-height:116px!important;object-fit:cover!important}
 #race-chat-messenger .race-messenger-save-frame{grid-column:1/-1!important;width:100%!important;min-height:42px!important;padding:9px 12px!important;border:1px solid #bcded6!important;border-radius:11px!important;background:#eaf7f2!important;color:#176d61!important;font-size:11px!important;font-weight:850!important}
 #race-chat-messenger .race-messenger-saved-frames-label{grid-column:1/-1!important;color:#6b828d!important;font-size:10px!important;line-height:1.5!important;overflow-wrap:anywhere!important}
+
+
+/* Keep text and its attachment as one intentional message-content group. */
+#race-chat-messenger .race-messenger-message-content{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  gap:7px!important;min-width:0!important;width:100%!important;
+}
+#race-chat-messenger .race-messenger-message-content .race-messenger-message-body{
+  width:100%!important;margin:0!important;white-space:pre-wrap!important;
+}
+#race-chat-messenger .race-messenger-message-content .race-messenger-attachment-preview,
+#race-chat-messenger .race-messenger-message-content .race-messenger-video-preview{
+  margin:0!important;align-self:flex-start!important;
+}
+#race-chat-messenger .race-messenger-message-content .race-messenger-attachment-name{
+  margin-top:0!important;
+}
