@@ -1666,3 +1666,13 @@ html[data-theme="dark"] :is(.participant-profile-card__stat strong,.leaderboard-
 @media(max-width:520px){
   #race-chat-messenger .race-messenger-mention-picker{margin-inline:8px!important}
 }
+
+#race-chat-messenger .race-chat-notification-item.is-mention{
+  border-left:3px solid #159b8d!important;
+  background:linear-gradient(100deg,rgba(21,155,141,.10),rgba(255,255,255,.94))!important;
+}
+#race-chat-messenger .race-chat-notification-item.is-mention strong::before{
+  content:"@ "!important;
+  color:#0d9385!important;
+  font-weight:900!important;
+}
