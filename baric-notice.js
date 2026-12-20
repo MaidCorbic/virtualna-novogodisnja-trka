@@ -7,6 +7,10 @@
   const next = document.getElementById("baric-notice-next");
   const count = document.getElementById("baric-notice-page-count");
   const quickNav = document.getElementById("baric-notice-quick-nav");
+  const restart = document.getElementById("baric-notice-restart");
+  const progress = document.getElementById("baric-notice-progress");
+  const progressLabel = document.getElementById("baric-notice-progress-label");
+  const progressKey = "vnt27-organizer-notice-last-page-v1";
   const quickDots = quickNav ? [...quickNav.querySelectorAll("[data-notice-jump]")] : [];
   const topline = panel.querySelector(".baric-notice__topline > span");
   const pages = [...panel.querySelectorAll("[data-baric-page]")];
@@ -36,6 +40,9 @@
     count.textContent = String(current + 1).padStart(2, "0") + " / " + String(pages.length).padStart(2, "0");
     if (topline) topline.textContent = pages[current]?.dataset.noticeLabel || "OBAVIJEST ORGANIZATORA";
     panel.dataset.currentPage = String(current + 1);
+    if (progress) progress.value = current + 1;
+    if (progressLabel) progressLabel.textContent = "Pročitali ste " + (current + 1) + " od " + pages.length + " stranica";
+    try { localStorage.setItem(progressKey, String(current)); } catch {}
     quickDots.forEach((dot, index) => {
       if (index === current) dot.setAttribute("aria-current", "page");
       else dot.removeAttribute("aria-current");
@@ -66,6 +73,11 @@
     close.focus({ preventScroll: true });
   };
   close.addEventListener("click", dismiss);
+  if (restart) restart.addEventListener("click", () => {
+    current = 0;
+    render(-1);
+    pageViewport?.scrollTo({ top: 0, behavior: "smooth" });
+  });
   prev.addEventListener("click", () => go(-1));
   next.addEventListener("click", () => go(1));
   quickDots.forEach(dot => dot.addEventListener("click", () => {
@@ -109,6 +121,10 @@
     }, { passive: true });
   }
   // Public organizer announcement: show to every visitor once per browser session.
+  try {
+    const savedPage = Number(localStorage.getItem(progressKey));
+    if (Number.isInteger(savedPage) && savedPage >= 0 && savedPage < pages.length) current = savedPage;
+  } catch {}
   let dismissed = false;
   try { dismissed = sessionStorage.getItem(dismissedKey) === "1"; } catch {}
   render();
