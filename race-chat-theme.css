@@ -1055,3 +1055,73 @@
     transition:none!important;
   }
 }
+
+
+/* Preserve native hidden state under the mobile flex layout overrides. */
+html body #race-chat-messenger [hidden] {
+  display:none!important;
+}
+
+/* Keyboard-visible focus and touch feedback for the mobile conversation. */
+@media (max-width:640px) {
+  html body #race-chat-messenger .race-messenger-panel:not([hidden]) {
+    display:flex!important;
+  }
+  html body #race-chat-messenger .race-messenger-chat:not([hidden]) {
+    display:flex!important;
+  }
+  html body #race-chat-messenger :is(
+    .race-messenger-close,
+    .race-messenger-settings-open,
+    .race-messenger-attach,
+    .race-messenger-voice-button,
+    .race-messenger-send,
+    .race-messenger-logout,
+    .race-messenger-setting
+  ) {
+    touch-action:manipulation!important;
+    -webkit-tap-highlight-color:transparent!important;
+  }
+  html body #race-chat-messenger :is(
+    .race-messenger-close,
+    .race-messenger-settings-open,
+    .race-messenger-attach,
+    .race-messenger-voice-button,
+    .race-messenger-send,
+    .race-messenger-logout,
+    .race-messenger-setting,
+    .race-messenger-profile,
+    .race-messenger-profile-trigger
+  ):focus-visible {
+    outline:3px solid #d59b32!important;
+    outline-offset:3px!important;
+    position:relative!important;
+    z-index:2!important;
+  }
+  html body #race-chat-messenger .race-messenger-input:focus-visible {
+    outline:2px solid #258f86!important;
+    outline-offset:1px!important;
+  }
+  html body #race-chat-messenger .race-messenger-attachment-preview:focus-visible {
+    outline:3px solid #d59b32!important;
+    outline-offset:3px!important;
+  }
+}
+
+/* Prevent very small screens from squeezing the message input below a usable width. */
+@media (max-width:350px) {
+  html body #race-chat-messenger .race-messenger-compose {
+    grid-template-columns:34px minmax(0,1fr) 34px 38px!important;
+    gap:4px!important;
+    padding-inline:6px!important;
+  }
+  html body #race-chat-messenger .race-messenger-attach,
+  html body #race-chat-messenger .race-messenger-voice-button {
+    width:34px!important;
+    min-width:34px!important;
+  }
+  html body #race-chat-messenger .race-messenger-send {
+    width:38px!important;
+    min-width:38px!important;
+  }
+}
