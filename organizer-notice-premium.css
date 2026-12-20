@@ -2397,3 +2397,149 @@
     filter:none !important;
   }
 }
+
+
+/* ONE-TIME WHAT'S NEW: a single, long, typewritten paper sheet. */
+#baric-notice.whats-new-dialog,
+#baric-notice .whats-new-dialog {
+  width:min(690px,calc(100vw - 28px)) !important;
+  max-height:min(88vh,900px) !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  border:1px solid #c8b58d !important;
+  border-radius:5px !important;
+  background:#f8f1e2 !important;
+  box-shadow:0 28px 90px rgba(0,0,0,.55),0 0 0 5px rgba(255,255,255,.08) !important;
+  animation:whatsNewPaperIn .42s ease-out both !important;
+}
+#baric-notice .whats-new-dialog:before,
+#baric-notice .whats-new-dialog:after { content:none !important; display:none !important; }
+#baric-notice .whats-new-dialog > .baric-notice__close {
+  position:absolute !important;
+  z-index:5 !important;
+  top:13px !important;
+  right:14px !important;
+  width:34px !important;
+  height:34px !important;
+  border:1px solid rgba(255,255,255,.5) !important;
+  border-radius:50% !important;
+  background:#194a39 !important;
+  color:#fff8e9 !important;
+  box-shadow:none !important;
+}
+#baric-notice .whats-new-paper {
+  max-height:min(78vh,790px) !important;
+  margin:0 !important;
+  padding:clamp(28px,6vw,54px) clamp(23px,7vw,64px) 35px !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:
+    linear-gradient(90deg,rgba(155,77,65,.12) 0 1px,transparent 1px 100%) 42px 0/1px 100% no-repeat,
+    repeating-linear-gradient(to bottom,transparent 0 31px,rgba(112,139,145,.14) 31px 32px),
+    linear-gradient(135deg,#fffaf0 0%,#f8f1e2 60%,#f1e6d2 100%) !important;
+  box-shadow:inset 0 0 0 1px rgba(153,124,79,.18) !important;
+  scrollbar-color:#b69a6a transparent !important;
+}
+#baric-notice .whats-new-content {
+  min-height:0 !important;
+  padding:0 !important;
+  color:#38372f !important;
+  font-family:"Courier New",monospace !important;
+  font-size:14px !important;
+  line-height:1.72 !important;
+}
+#baric-notice .whats-new-kicker,
+#baric-notice .whats-new-entry > span {
+  display:block !important;
+  color:#8c7047 !important;
+  font:700 10px/1.5 "Courier New",monospace !important;
+  letter-spacing:.12em !important;
+}
+#baric-notice .whats-new-content h2 {
+  margin:13px 0 12px !important;
+  color:#1d4a39 !important;
+  font:700 clamp(29px,6vw,39px)/1.15 "Courier New",monospace !important;
+  letter-spacing:-.045em !important;
+}
+#baric-notice .whats-new-content h2:after { content:none !important; }
+#baric-notice .whats-new-intro {
+  margin:0 0 23px !important;
+  color:#575044 !important;
+  font:14px/1.75 "Courier New",monospace !important;
+}
+#baric-notice .whats-new-entry {
+  margin:0 !important;
+  padding:15px 0 16px !important;
+  border-top:1px dashed rgba(117,95,61,.42) !important;
+}
+#baric-notice .whats-new-entry h3 {
+  margin:5px 0 5px !important;
+  color:#254b39 !important;
+  font:700 16px/1.45 "Courier New",monospace !important;
+}
+#baric-notice .whats-new-entry p {
+  margin:0 !important;
+  color:#514a3e !important;
+  font:13px/1.75 "Courier New",monospace !important;
+}
+#baric-notice .whats-new-full-link {
+  display:inline-block !important;
+  margin:22px 0 0 !important;
+  padding:10px 13px !important;
+  border:1px solid #b69a6a !important;
+  border-radius:3px !important;
+  background:#194a39 !important;
+  color:#fff7e8 !important;
+  font:700 12px/1.4 "Courier New",monospace !important;
+  text-decoration:none !important;
+}
+#baric-notice .whats-new-signoff {
+  margin:20px 0 0 !important;
+  color:#8a7656 !important;
+  font:italic 12px/1.6 Georgia,serif !important;
+}
+#baric-notice .whats-new-actions {
+  display:flex !important;
+  justify-content:flex-end !important;
+  gap:10px !important;
+  padding:12px 18px !important;
+  border-top:1px solid rgba(153,124,79,.25) !important;
+  background:#f3ead8 !important;
+}
+#baric-notice .whats-new-actions #baric-notice-page-count,
+#baric-notice .whats-new-actions #baric-notice-prev { display:none !important; }
+#baric-notice .whats-new-actions #baric-notice-next {
+  min-height:40px !important;
+  padding:9px 19px !important;
+  border:1px solid #b69a6a !important;
+  border-radius:3px !important;
+  background:#194a39 !important;
+  color:#fff7e8 !important;
+  font:700 12px "Courier New",monospace !important;
+}
+@keyframes whatsNewPaperIn {
+  from { opacity:0; transform:translateY(14px) scale(.985); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+@media(max-width:600px) {
+  #baric-notice .whats-new-dialog {
+    width:calc(100vw - 20px) !important;
+    max-height:88dvh !important;
+  }
+  #baric-notice .whats-new-paper {
+    max-height:calc(88dvh - 62px) !important;
+    padding:28px 20px 25px 28px !important;
+    background:
+      linear-gradient(90deg,rgba(155,77,65,.13) 0 1px,transparent 1px 100%) 18px 0/1px 100% no-repeat,
+      repeating-linear-gradient(to bottom,transparent 0 29px,rgba(112,139,145,.13) 29px 30px),
+      linear-gradient(135deg,#fffaf0,#f5ecd9) !important;
+  }
+  #baric-notice .whats-new-content { font-size:13px !important; }
+  #baric-notice .whats-new-entry p,
+  #baric-notice .whats-new-intro { font-size:12px !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #baric-notice .whats-new-dialog { animation:none !important; }
+}
