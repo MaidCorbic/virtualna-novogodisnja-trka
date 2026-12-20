@@ -172,7 +172,10 @@ function mount() {
     return {button,direction};
   });
   directionButtons.forEach(item=>directionSelect.append(item.button));
-  appearance.append(darkLabel, largeLabel, motionLabel, paletteTitle, paletteGrid,
+  const colorsPreview = make("div", "race-messenger-colors-preview");
+  colorsPreview.setAttribute("role", "img");
+  colorsPreview.setAttribute("aria-label", "Pregled gradijenta razgovora");
+  appearance.append(darkLabel, largeTextToggle, reduceMotionToggle, paletteTitle, paletteGrid,
     patternTitle, patternGrid, directionTitle, directionSelect,
     colorsTitle, colorsRow, colorsPreview);
   settingsPanel.append(settingsIntro, settings, appearance);
