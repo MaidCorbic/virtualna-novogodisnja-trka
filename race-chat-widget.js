@@ -134,10 +134,47 @@ function mount() {
     const picker = make("input"); picker.type = "color"; picker.setAttribute("aria-label", "Boja gradijenta " + (i + 1));
     colorInputs.push(picker); label.append(picker); colorsRow.append(label);
   }
-  const colorsPreview = make("div", "race-messenger-colors-preview");
-  colorsPreview.setAttribute("role", "img");
-  colorsPreview.setAttribute("aria-label", "Pregled gradijenta koji se primjenjuje na pozadinu i oblačiće poruka");
-  appearance.append(darkLabel, largeLabel, motionLabel, colorsTitle, colorsRow, colorsPreview);
+  const paletteTitle = make("p", "race-messenger-colors-title", "Brze palete");
+  const paletteGrid = make("div", "race-messenger-palette-grid");
+  const palettes = [
+    {id:"ocean",name:"Ocean",colors:["#d8f1f0","#78c9c1","#e5f7f5"]},
+    {id:"sunset",name:"Sunset",colors:["#ffe0c2","#f29b83","#f9d6dd"]},
+    {id:"lavender",name:"Lavanda",colors:["#e8ddff","#ad9be9","#f4e9ff"]},
+    {id:"forest",name:"Šuma",colors:["#d9ead7","#82b99a","#e7f2df"]},
+    {id:"berry",name:"Berry",colors:["#f4d9e8","#c47ba7","#f8e8ef"]},
+    {id:"midnight",name:"Midnight",colors:["#24435b","#287e86","#172c45"]}
+  ];
+  const paletteButtons = palettes.map(palette => {
+    const button = make("button","race-messenger-palette",palette.name);
+    button.type = "button"; button.dataset.palette = palette.id;
+    button.style.setProperty("--palette-preview","linear-gradient(110deg,"+palette.colors.join(",")+")");
+    button.setAttribute("aria-label","Primijeni paletu "+palette.name);
+    return {button,palette};
+  });
+  paletteButtons.forEach(item => paletteGrid.append(item.button));
+  const patternTitle = make("p", "race-messenger-colors-title", "Uzorak pozadine");
+  const patternGrid = make("div","race-messenger-pattern-grid");
+  const patterns = [{id:"none",name:"Čisto"},{id:"dots",name:"Tačkice"},{id:"grid",name:"Mreža"},{id:"diagonal",name:"Dijagonale"}];
+  const patternButtons = patterns.map(pattern => {
+    const button = make("button","race-messenger-pattern",pattern.name);
+    button.type="button"; button.dataset.pattern=pattern.id;
+    button.setAttribute("aria-label","Uzorak: "+pattern.name);
+    return {button,pattern};
+  });
+  patternButtons.forEach(item => patternGrid.append(item.button));
+  const directionTitle = make("p","race-messenger-colors-title","Smjer gradijenta");
+  const directionSelect = make("div","race-messenger-direction");
+  const directions = [{id:"135deg",name:"↘"},{id:"45deg",name:"↗"},{id:"90deg",name:"→"}];
+  const directionButtons = directions.map(direction => {
+    const button=make("button","race-messenger-direction-button",direction.name);
+    button.type="button";button.dataset.direction=direction.id;
+    button.setAttribute("aria-label","Smjer gradijenta "+direction.id);
+    return {button,direction};
+  });
+  directionButtons.forEach(item=>directionSelect.append(item.button));
+  appearance.append(darkLabel, largeLabel, motionLabel, paletteTitle, paletteGrid,
+    patternTitle, patternGrid, directionTitle, directionSelect,
+    colorsTitle, colorsRow, colorsPreview);
   settingsPanel.append(settingsIntro, settings, appearance);
   const savedSection = make("section", "race-messenger-saved-section");
   savedSection.append(make("strong", "", "Sačuvane poruke"), make("small", "", "Ostaju sačuvane na ovom uređaju."));
@@ -345,11 +382,28 @@ function mount() {
     const storedColors = Array.isArray(preferences.bgColors) ? preferences.bgColors : [];
     const safeColors = defaults.map((fallback, i) => /^#[0-9a-f]{6}$/i.test(storedColors[i] || "") ? storedColors[i] : fallback);
     preferences.bgColors = safeColors;
+    const direction = ["135deg","45deg","90deg"].includes(preferences.gradientDirection) ? preferences.gradientDirection : "135deg";
+    const pattern = ["none","dots","grid","diagonal"].includes(preferences.chatPattern) ? preferences.chatPattern : "none";
+    preferences.gradientDirection = direction; preferences.chatPattern = pattern;
+    shell.dataset.chatPattern = pattern;
+    shell.style.setProperty("--race-chat-gradient-direction", direction);
     shell.style.setProperty("--race-chat-color-1", safeColors[0]);
     shell.style.setProperty("--race-chat-color-2", safeColors[1]);
     shell.style.setProperty("--race-chat-color-3", safeColors[2]);
     shell.style.setProperty("--race-chat-user-gradient", "linear-gradient(135deg," + safeColors.join(",") + ")");
-    colorsPreview.style.background = "linear-gradient(110deg," + safeColors.join(",") + ")";
+    colorsPreview.style.background = "linear-gradient(" + direction + "," + safeColors.join(",") + ")";
+    paletteButtons.forEach(({button,palette}) => {
+      const active = palette.colors.every((color,i) => color.toLowerCase() === safeColors[i].toLowerCase());
+      button.classList.toggle("is-active",active); button.setAttribute("aria-pressed",String(active));
+    });
+    patternButtons.forEach(({button,pattern:item}) => {
+      const active = item.id === pattern;
+      button.classList.toggle("is-active",active); button.setAttribute("aria-pressed",String(active));
+    });
+    directionButtons.forEach(({button,direction:item}) => {
+      const active = item.id === direction;
+      button.classList.toggle("is-active",active); button.setAttribute("aria-pressed",String(active));
+    });
     darkToggle.checked = preferences.darkMode === true;
     largeTextToggle.checked = preferences.largeText === true;
     reduceMotionToggle.checked = preferences.reduceMotion === true;
@@ -411,6 +465,9 @@ function mount() {
   largeTextToggle.addEventListener("change", () => { preferences.largeText = largeTextToggle.checked; savePreferences(); applyAppearance(); });
   reduceMotionToggle.addEventListener("change", () => { preferences.reduceMotion = reduceMotionToggle.checked; savePreferences(); applyAppearance(); });
   colorInputs.forEach((picker, index) => picker.addEventListener("input", () => { const current = Array.isArray(preferences.bgColors) ? [...preferences.bgColors] : ["#f4f8fb","#eaf5f2","#ffffff"]; current[index] = picker.value; preferences.bgColors = current; savePreferences(); applyAppearance(); }));
+  paletteButtons.forEach(({button,palette}) => button.addEventListener("click", () => { preferences.bgColors = [...palette.colors]; savePreferences(); applyAppearance(); }));
+  patternButtons.forEach(({button,pattern}) => button.addEventListener("click", () => { preferences.chatPattern = pattern.id; savePreferences(); applyAppearance(); }));
+  directionButtons.forEach(({button,direction}) => button.addEventListener("click", () => { preferences.gradientDirection = direction.id; savePreferences(); applyAppearance(); }));
   activityToggle.addEventListener("click", () => { preferences.activity = !preferences.activity; savePreferences(); updatePreferenceButtons(); if (preferences.activity) playUiSound("activity"); });
   soundToggle.addEventListener("click", () => { preferences.sound = !preferences.sound; savePreferences(); updatePreferenceButtons(); if (preferences.sound) playUiSound("send"); });
   muteToggle.addEventListener("click", () => { preferences.muted = !preferences.muted; savePreferences(); updatePreferenceButtons(); if (!preferences.muted) playUiSound("send"); });
