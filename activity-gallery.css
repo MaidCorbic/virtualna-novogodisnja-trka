@@ -139,3 +139,40 @@ html[data-theme="dark"] #activity-gallery .activity-gallery-caption,html[data-pa
 #activity-gallery .activity-gallery-card button{min-height:160px!important;background:#102b3c!important}
 #activity-gallery .activity-gallery-caption{min-height:44px!important}
 @media(max-width:760px){#activity-gallery .activity-gallery-card button{min-height:190px!important}#activity-gallery .activity-gallery-card img{aspect-ratio:4/4.7!important}}
+
+
+/* Athletic gallery refresh: bold race identity, clear controls, restrained effects. */
+#activity-gallery.activity-gallery-section{width:min(1240px,calc(100% - 40px));margin:clamp(42px,6vw,82px) auto;padding:clamp(30px,4.5vw,58px);border:1px solid rgba(20,75,93,.18);border-radius:28px;background:linear-gradient(115deg,rgba(12,49,68,.97),rgba(15,79,88,.94) 58%,rgba(25,105,92,.92)),#10394b;box-shadow:0 22px 54px rgba(10,42,57,.18);color:#f6fbfc}
+#activity-gallery .activity-gallery-heading{max-width:780px;margin:0 auto 24px;text-align:center}
+#activity-gallery .activity-gallery-eyebrow{display:inline-flex;padding:8px 13px;border:1px solid rgba(230,197,121,.42);border-radius:4px;background:rgba(230,197,121,.12);color:#f0d18b;font-size:10px;font-weight:900;letter-spacing:.16em}
+#activity-gallery .activity-gallery-heading h2{margin:16px 0 10px;color:#fff;font:900 clamp(32px,5vw,54px)/1 "Sora","Inter",sans-serif;letter-spacing:-.055em;text-transform:uppercase}
+#activity-gallery .activity-gallery-heading p{max-width:570px;margin:0 auto;color:rgba(240,248,250,.78);font-size:14px;line-height:1.65}
+#activity-gallery .activity-gallery-status{color:#d7e8e9;font-weight:800}
+#activity-gallery .activity-gallery-status:before{background:#e7c36f;box-shadow:0 0 0 4px rgba(231,195,111,.15)}
+#activity-gallery .activity-gallery-controls{gap:12px;margin:0 auto 20px}
+#activity-gallery .activity-gallery-controls button{width:44px;height:44px;border:1px solid rgba(255,255,255,.3);border-radius:6px;background:rgba(255,255,255,.1);color:#fff;box-shadow:none}
+#activity-gallery .activity-gallery-controls button:not(:disabled):hover{transform:none;background:rgba(255,255,255,.2)}
+#activity-gallery .activity-gallery-controls span{color:#f0d18b;font-weight:900}
+#activity-gallery .activity-gallery-grid{gap:16px;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:rgba(240,209,139,.65) transparent}
+#activity-gallery .activity-gallery-card{flex-basis:calc((100% - 32px)/3);border:1px solid rgba(255,255,255,.17);border-radius:12px;background:#092a3a;box-shadow:0 10px 24px rgba(0,0,0,.18);transition:border-color .18s ease}
+#activity-gallery .activity-gallery-card:hover{transform:none;border-color:rgba(240,209,139,.72);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+#activity-gallery .activity-gallery-card img,#activity-gallery .activity-gallery-card button:hover img{transition:none!important;transform:none!important}
+#activity-gallery .activity-gallery-caption{background:#092a3a}
+#activity-gallery .activity-gallery-caption strong{color:#fff}
+#activity-gallery .activity-gallery-foot{color:rgba(240,248,250,.68)}
+#activity-gallery .activity-gallery-empty{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#edf5f6}
+#activity-gallery .activity-gallery-lightbox{backdrop-filter:none}
+@media(max-width:760px){
+#activity-gallery.activity-gallery-section{width:calc(100% - 24px);margin:30px auto;padding:25px 14px 20px;border-radius:18px}
+#activity-gallery .activity-gallery-heading{margin-bottom:17px}
+#activity-gallery .activity-gallery-eyebrow{font-size:8px;letter-spacing:.12em}
+#activity-gallery .activity-gallery-heading h2{font-size:clamp(29px,9vw,38px);line-height:1.02}
+#activity-gallery .activity-gallery-heading p{font-size:12px;line-height:1.55}
+#activity-gallery .activity-gallery-grid{gap:10px;scroll-snap-type:x mandatory}
+#activity-gallery .activity-gallery-card{flex-basis:86%;border-radius:10px}
+#activity-gallery .activity-gallery-card button{min-height:160px!important}
+#activity-gallery .activity-gallery-card img{aspect-ratio:4/4.2!important}
+#activity-gallery .activity-gallery-caption{min-height:42px!important;padding:9px 11px}
+#activity-gallery .activity-gallery-foot{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){#activity-gallery .activity-gallery-grid{scroll-behavior:auto}#activity-gallery .activity-gallery-card,#activity-gallery .activity-gallery-card img,#activity-gallery .activity-gallery-controls button{transition:none!important}}
