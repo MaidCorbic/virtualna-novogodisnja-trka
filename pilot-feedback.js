@@ -404,7 +404,7 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
         throw new Error(result.error || currentCopy().error);
       }
       markSurveyCompleted();
-      try { localStorage.setItem("pilot-feedback-submitted-preview-v1", JSON.stringify(payload)); } catch {}
+      try { localStorage.setItem("pilot-feedback-submitted-preview-v1", JSON.stringify({ registration_ease: payload.registration_ease, instructions_clarity: payload.instructions_clarity, activity_submission_ease: payload.activity_submission_ease, overall_experience: payload.overall_experience, improvement_note: payload.improvement_note })); } catch {}
       contentPanel.hidden = true;
       successPanel.hidden = false;
       renderSubmittedPreview(payload);
