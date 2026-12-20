@@ -32,6 +32,13 @@ try {
   assert.equal(await desktop.locator("#baric-notice-next").isDisabled(), true);
   assert.equal(await desktop.locator("#baric-notice-finish-close").isVisible(), true, "last page offers a close action");
   assert.equal(await desktop.locator("#baric-notice-sound").getAttribute("aria-pressed"), "true", "paper sound starts enabled");
+  await desktop.locator("#baric-notice-bookmark").click();
+  assert.equal(await desktop.locator("#baric-notice-bookmark").getAttribute("aria-pressed"), "true", "current page can be bookmarked");
+  assert.equal(await desktop.locator("#baric-notice-bookmark-jump").isVisible(), true, "saved page jump is available");
+  await desktop.locator("#baric-notice-font-up").click();
+  assert.equal(await desktop.locator("#baric-notice").evaluate(el => el.style.getPropertyValue("--notice-reading-font-size")), "18px", "reader font size increases");
+  await desktop.locator("#baric-notice-font-down").click();
+  assert.equal(await desktop.locator("#baric-notice").evaluate(el => el.style.getPropertyValue("--notice-reading-font-size")), "17px", "reader font size decreases");
   await desktop.locator("#baric-notice-sound").click();
   assert.equal(await desktop.locator("#baric-notice-sound").getAttribute("aria-pressed"), "false", "paper sound can be muted");
   // The last-page Next button becomes disabled and may lose focus; focus an enabled
