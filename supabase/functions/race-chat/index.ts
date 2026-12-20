@@ -417,6 +417,8 @@ Deno.serve(async (req: Request) => {
         const ownPublicName = session.participant.public_name_consent === true ? String(session.participant.full_name || "").trim() : "";
         return json(200, { success: true, my_profile: {
           label: ownPublicName || bibLabel(session.participant.bib_number, session.participant.participant_code),
+          public_name: ownPublicName || null,
+          public_name_consent: session.participant.public_name_consent === true,
           bib_number: session.participant.bib_number || null,
           avatar_url: session.participant.chat_avatar_url || null,
           bio: session.participant.chat_profile_bio || "",
@@ -459,6 +461,8 @@ Deno.serve(async (req: Request) => {
       const ownPublicName = session.participant.public_name_consent === true ? String(session.participant.full_name || "").trim() : "";
       return json(200, { success: true, my_profile: {
         label: ownPublicName || bibLabel(session.participant.bib_number, session.participant.participant_code),
+        public_name: ownPublicName || null,
+        public_name_consent: session.participant.public_name_consent === true,
         bib_number: session.participant.bib_number || null,
         avatar_url: session.participant.chat_avatar_url || null,
         bio: session.participant.chat_profile_bio || "",
