@@ -38,7 +38,7 @@
   const pages = [...panel.querySelectorAll("[data-baric-page]")];
   const liveNoticeList = document.getElementById("baric-notice-live-list");
   const pageViewport = panel.querySelector(".baric-notice__pages");
-  const dismissedKey = "vnt27-organizer-notice-dismissed-session-v1";
+  const dismissedKey = "vnt27-whats-new-seen-v1";
   let current = 0;
   let previousBodyOverflow = "";
   let previousHtmlOverflow = "";
@@ -120,7 +120,7 @@
     document.documentElement.classList.remove("baric-notice-open");
     document.documentElement.style.overflow = previousHtmlOverflow;
     document.body.style.overflow = previousBodyOverflow;
-    try { sessionStorage.setItem(dismissedKey, "1"); } catch {}
+    try { localStorage.setItem(dismissedKey, "1"); } catch {}
     if (returnFocusTo && typeof returnFocusTo.focus === "function") {
       try { returnFocusTo.focus({ preventScroll: true }); } catch { returnFocusTo.focus(); }
     }
@@ -284,7 +284,7 @@
     if (event.key === "Enter") { event.preventDefault(); searchJournal(); }
   });
   prev.addEventListener("click", () => go(-1));
-  next.addEventListener("click", () => go(1));
+  next.addEventListener("click", () => { if (pages.length <= 1) dismiss(); else go(1); });
   quickDots.forEach(dot => dot.addEventListener("click", () => {
     const target = Number(dot.dataset.noticeJump);
     if (!Number.isInteger(target) || target < 0 || target >= pages.length || target === current) return;
@@ -417,7 +417,7 @@
     if (Number.isInteger(savedPage) && savedPage >= 0 && savedPage < pages.length) current = savedPage;
   } catch {}
   let dismissed = false;
-  try { dismissed = sessionStorage.getItem(dismissedKey) === "1"; } catch {}
+  try { dismissed = localStorage.getItem(dismissedKey) === "1"; } catch {}
   render();
   if (!dismissed) window.setTimeout(show, 500);
 })();
