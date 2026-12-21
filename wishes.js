@@ -89,23 +89,29 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     context.fillStyle = "#d7ff00";
     context.fillText("NOVA GODINA.", 140, 420);
     context.fillStyle = "#f4f0e6";
-    context.font = "700 48px Inter, system-ui, sans-serif";
-    const words = String(wish.wish_text || "").trim().split(/\s+/);
-    const lines = [];
-    let line = "";
-    for (const word of words) {
-      const candidate = line ? line + " " + word : word;
-      if (context.measureText(candidate).width > 790 && line) {
-        lines.push(line);
-        line = word;
-      } else line = candidate;
-    }
-    if (line) lines.push(line);
-    const lineHeight = lines.length > 8 ? 56 : 68;
-    if (lines.length > 8) context.font = "700 40px Inter, system-ui, sans-serif";
-    lines.slice(0, 9).forEach((item, index) => {
+    const words = String(wish.wish_text || "").trim().split(/\s+/).filter(Boolean);
+    let fontSize = 48;
+    let lines = [];
+    do {
+      context.font = "700 " + fontSize + "px Inter, system-ui, sans-serif";
+      lines = [];
+      let line = "";
+      for (const word of words) {
+        const candidate = line ? line + " " + word : word;
+        if (context.measureText(candidate).width > 790 && line) {
+          lines.push(line);
+          line = word;
+        } else line = candidate;
+      }
+      if (line) lines.push(line);
+      if (lines.length > 7) fontSize -= 2;
+    } while (lines.length > 7 && fontSize > 28);
+    context.font = "700 " + fontSize + "px Inter, system-ui, sans-serif";
+    const lineHeight = 66;
+    lines.slice(0, 8).forEach((item, index) => {
       context.fillText(item, 140, 540 + index * lineHeight, 790);
     });
+    if (lines.length > 8) context.fillText("…", 140, 540 + 8 * lineHeight);
     context.fillStyle = "#d7ff00";
     context.fillRect(140, 1110, 800, 3);
     context.fillStyle = "#f4f0e6";
@@ -275,6 +281,41 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     URL.revokeObjectURL(url);
     say("Sačuvane želje su izvezene u tekstualnu datoteku.");
   });
+  let visibleWishes = [];
+  const exportVisible = el("button", "wishes-export-visible", "Izvezi prikazane CSV");
+  exportVisible.type = "button";
+  exportVisible.addEventListener("click", () => {
+    if (!visibleWishes.length) {
+      say("Nema prikazanih želja za CSV izvoz.", true);
+      return;
+    }
+    const csvCell = value => {
+      const raw = String(value ?? "");
+      const safe = /^[\\s]*[=+\\-@]/.test(raw) ? "'" + raw : raw;
+      return '"' + safe.replace(/"/g, '""') + '"';
+    };
+    const rows = [
+      ["Broj učesnika", "Datum objave", "Želja", "Srce", "Aplauz", "Zvjezdice"],
+      ...visibleWishes.map(w => [
+        w.bib_number,
+        w.created_at ? new Date(w.created_at).toLocaleString("bs-BA") : "",
+        w.wish_text,
+        Number(w.heart_count) || 0,
+        Number(w.clap_count) || 0,
+        Number(w.star_count) || 0
+      ])
+    ];
+    const csv = "\\uFEFF" + rows.map(row => row.map(csvCell).join(",")).join("\\r\\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const link = el("a");
+    link.href = url;
+    link.download = "zid-zelja-prikazane.csv";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    say("CSV izvoz je spreman: " + visibleWishes.length + " trenutno prikazanih želja.");
+  });
   const printWishes = el("button", "wishes-print", "Štampaj prikazane");
   printWishes.type = "button";
   printWishes.addEventListener("click", () => {
@@ -331,7 +372,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
   const resultsSummary = el("p", "wishes-results-summary", "Učitavanje želja…");
   resultsSummary.setAttribute("aria-live", "polite");
   resultsSummary.setAttribute("aria-atomic", "true");
-  toolbar.append(searchLabel, sortLabel, filterLabel, dateFilterLabel, clearSearch, randomWish, compactView, exportSaved, printWishes, resetFilters, refresh, backToTop);
+  toolbar.append(searchLabel, sortLabel, filterLabel, dateFilterLabel, clearSearch, randomWish, compactView, exportSaved, exportVisible, printWishes, resetFilters, refresh, backToTop);
   grid.parentNode.insertBefore(toolbar, grid);
   toolbar.insertAdjacentElement("afterend", resultsSummary);
 
@@ -387,6 +428,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     else if (sort.value === "longest") visible = [...visible].sort((a, b) => String(b.wish_text || "").length - String(a.wish_text || "").length);
     else if (sort.value === "shortest") visible = [...visible].sort((a, b) => String(a.wish_text || "").length - String(b.wish_text || "").length);
 
+    visibleWishes = visible;
     resultsSummary.textContent = "Prikazano " + visible.length + " od " + wishes.length + " učitanih želja" + (totalWishes > wishes.length ? " (ukupno " + totalWishes + ")" : "");
     grid.replaceChildren();
     if (!visible.length) {
