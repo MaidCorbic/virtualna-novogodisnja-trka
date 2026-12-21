@@ -48,3 +48,20 @@
 @media(max-width:560px){.wishes-dialog .new-year-wishes-grid{grid-template-columns:1fr;gap:18px;padding-inline:7px}.wishes-dialog .wish-card,.wishes-dialog .wish-card-featured{min-height:190px;padding:24px 20px 18px}.wishes-dialog .wish-card-featured .wish-card-text{font-size:29px}.wishes-dialog .wishes-toolbar{grid-template-columns:1fr}.wishes-dialog .wishes-toolbar .wishes-search-label,.wishes-dialog .wishes-toolbar .wishes-refresh{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){.wishes-dialog .wish-card,.wishes-dialog .wish-card:hover{transition:none;transform:none}}
 @media print{.wishes-dialog .new-year-wishes{background:#fff!important;color:#111!important}.wishes-dialog .wish-card{break-inside:avoid;box-shadow:none!important;transform:none!important}.wishes-dialog .wish-card-tools{display:none!important}}
+
+/* Final interaction and accessibility polish for the public wish wall. */
+.wishes-dialog .wish-reactions button.wish-download{border-color:#080a0b;background:#080a0b;color:#d7ff00}
+.wishes-dialog .wish-reactions button:focus-visible,.wishes-dialog .wishes-toolbar button:focus-visible,.wishes-dialog .wishes-dialog-close:focus-visible{outline:3px solid #f4f0e6;outline-offset:4px}
+.wishes-dialog .wish-card-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.wishes-dialog .wish-card-random{outline:4px solid #d7ff00;outline-offset:5px}
+.wishes-dialog .wish-status[data-error="true"]{border-color:#ff493d;color:#fff}
+.wishes-dialog .wishes-toolbar{align-items:end}
+@media(max-width:560px){
+  .wishes-dialog .wish-reactions{gap:8px}
+  .wishes-dialog .wish-reactions button{flex:1 1 auto;min-height:40px}
+  .wishes-dialog .wish-card-tools button{width:40px;height:40px}
+  .wishes-dialog .wishes-heading h2{font-size:clamp(38px,12vw,58px);line-height:.95}
+}
+@media(prefers-reduced-motion:reduce){
+  .wishes-dialog *, .wishes-dialog *::before, .wishes-dialog *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
