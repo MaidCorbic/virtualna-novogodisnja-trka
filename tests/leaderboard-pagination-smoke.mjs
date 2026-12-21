@@ -47,6 +47,8 @@ try {
       route.fulfill({ status: 200, contentType: "application/json", body: "[]" })
     );
 
+    // The organizer changelog is tested independently; keep it dismissed here so it cannot cover leaderboard downloads.
+    await page.addInitScript(() => localStorage.setItem("vnt27-whats-new-seen-v1", "1"));
     const response = await page.goto(new URL("index.html", base).toString(), {
       waitUntil: "domcontentloaded",
       timeout: 30000
