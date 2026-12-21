@@ -243,3 +243,17 @@
   margin:0;color:#fff8e8;font:600 21px/1.45 Caveat,"Patrick Hand",Inter,sans-serif;
   white-space:pre-wrap;overflow-wrap:anywhere
 }
+
+
+/* Manual refresh control for the public wishes feed. */
+.wishes-refresh{
+  justify-self:end;align-self:end;min-height:42px;padding:9px 14px;
+  border:1px solid rgba(231,199,127,.55);border-radius:10px;
+  background:rgba(231,199,127,.12);color:#f3d99e;
+  font:800 11px/1.2 Inter,system-ui,sans-serif;cursor:pointer;
+  transition:background .16s ease,border-color .16s ease
+}
+.wishes-refresh:hover:not(:disabled){background:rgba(231,199,127,.22);border-color:#e7c77f}
+.wishes-refresh:disabled{opacity:.55;cursor:wait}
+.wishes-refresh:focus-visible{outline:3px solid #f5d98e;outline-offset:3px}
+@media(max-width:760px){.wishes-refresh{width:100%;grid-column:1/-1}}
