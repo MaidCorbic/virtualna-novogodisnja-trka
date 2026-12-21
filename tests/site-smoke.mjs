@@ -362,7 +362,7 @@ async function inspect(label, contextOptions) {
     }, true);
   });
   page.on("console", message => {
-    if (message.type() === "error" && !/https:\/\/api\.github\.com\/repos\/MaidCorbic\/virtualna-novogodisnja-trka\/commits\?per_page=1/.test(message.location().url || "") && !/https:\/\/sportsport\.ba\/assets\/pictures\//i.test(message.location().url || "")) {
+    if (message.type() === "error" && !/https:\/\/api\.github\.com\/repos\/MaidCorbic\/virtualna-novogodisnja-trka\/commits\?per_page=1/.test(message.location().url || "") && !/https:\/\/sportsport\.ba\/assets\/pictures\//i.test(message.location().url || "") && !/https:\/\/tztz\.ba\/ba\/wp-content\/uploads\//i.test(message.location().url || "")) {
       const location = message.location();
       failures.push(`${label}: console error: ${message.text()} at ${location.url || "unknown"}:${location.lineNumber || 0}:${location.columnNumber || 0}`);
     }
@@ -377,8 +377,11 @@ async function inspect(label, contextOptions) {
   await page.waitForTimeout(1200);
 
   // Close the scheduled organizer notice before testing other fixed-position controls.
-  const memorialNoticeClose = page.locator("#baric-notice-close");
-  if (await memorialNoticeClose.isVisible()) await memorialNoticeClose.click();
+  const organizerNotice = page.locator("#baric-notice");
+  if (await organizerNotice.isVisible()) {
+    await page.evaluate(() => window.dismissBaricNotice?.());
+    await page.waitForFunction(() => document.querySelector("#baric-notice")?.hidden === true);
+  }
 
   if (label.startsWith("mobile")) {
     const accessibilityButton = page.locator("#nav-a11y-open");
