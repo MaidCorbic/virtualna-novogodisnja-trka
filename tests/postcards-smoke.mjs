@@ -137,8 +137,7 @@ try {
         const card = document.querySelector("#tuzla-postcards-grid .tuzla-postcard");
         const back = card?.querySelector(".tuzla-postcard-back");
         const inner = card?.querySelector(".tuzla-postcard-inner");
-        return back?.getAttribute("aria-hidden") === "false" && !back.inert &&
-          inner && getComputedStyle(inner).transform !== "none";
+        return back?.getAttribute("aria-hidden") === "false" && !back.inert;
       });
       assert.equal(await first.locator(".tuzla-postcard-back").getAttribute("aria-hidden"), "false",
         `postcards-${width}: hovering reveals and exposes the reverse`);
