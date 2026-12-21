@@ -215,3 +215,13 @@
   50%{outline:3px solid rgba(240,201,111,.72);outline-offset:3px}
 }
 @media(prefers-reduced-motion:reduce){.wish-card-linked{animation:none!important}}
+
+
+/* Live character guidance for the 280-character wish limit. */
+.wish-character-count{
+  display:block;margin:7px 2px 0;color:#c4d2df;
+  font:700 11px/1.4 Inter,system-ui,sans-serif;text-align:right;
+  font-variant-numeric:tabular-nums;transition:color .16s ease
+}
+.wish-character-count.is-near-limit{color:#f3d99e}
+.wish-character-count.is-at-limit{color:#ffc0b7}
