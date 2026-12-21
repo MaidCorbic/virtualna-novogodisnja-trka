@@ -89,8 +89,8 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     context.fillStyle = "#d7ff00";
     context.fillText("NOVA GODINA.", 140, 420);
     context.fillStyle = "#f4f0e6";
-    context.font = "700 54px Inter, system-ui, sans-serif";
-    const words = String(wish.wish_text || "").trim().split(/\\s+/);
+    context.font = "700 48px Inter, system-ui, sans-serif";
+    const words = String(wish.wish_text || "").trim().split(/\s+/);
     const lines = [];
     let line = "";
     for (const word of words) {
@@ -101,10 +101,10 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
       } else line = candidate;
     }
     if (line) lines.push(line);
-    const lineHeight = lines.length > 8 ? 64 : 76;
-    if (lines.length > 8) context.font = "700 46px Inter, system-ui, sans-serif";
-    lines.slice(0, 10).forEach((item, index) => {
-      context.fillText(item, 140, 570 + index * lineHeight, 790);
+    const lineHeight = lines.length > 8 ? 56 : 68;
+    if (lines.length > 8) context.font = "700 40px Inter, system-ui, sans-serif";
+    lines.slice(0, 9).forEach((item, index) => {
+      context.fillText(item, 140, 540 + index * lineHeight, 790);
     });
     context.fillStyle = "#d7ff00";
     context.fillRect(140, 1110, 800, 3);
