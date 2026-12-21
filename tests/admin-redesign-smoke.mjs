@@ -1,8 +1,14 @@
 import assert from "node:assert/strict";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { chromium } from "playwright";
 
 const baseUrl = (process.env.BASE_URL || "http://127.0.0.1:4173/").replace(/\/?$/, "/");
+const adminSource = readFileSync(new URL("../admin.js", import.meta.url), "utf8");
+const adminMarkup = readFileSync(new URL("../admin.html", import.meta.url), "utf8");
+assert.match(adminMarkup, /id="stat-average-pace"/, "Admin dashboard must expose the average runner pace KPI");
+assert.match(adminSource, /\.eq\("review_status","approved"\)[\s\S]*?\.eq\("activity_type","running"\)/, "Average pace must use approved running activities only");
+assert.match(adminSource, /Math\.round\(seconds\/kilometres\)/, "Average pace must be weighted by total running distance");
+assert.match(adminSource, /\.sort\(\(a,b\)=>b\.members-a\.members/, "Club center must sort clubs by member count descending");
 mkdirSync("artifacts", { recursive: true });
 
 const browser = await chromium.launch({ headless: true });
@@ -43,6 +49,11 @@ try {
   await liveAdmin.goto(new URL("admin.html", baseUrl).toString(), { waitUntil: "domcontentloaded" });
   await liveAdmin.locator("#admin-theme-toggle").waitFor({ state: "visible" });
   await liveAdmin.waitForSelector("#admin-sidebar", { state: "attached", timeout: 10000 });
+  assert.equal(await liveAdmin.locator("#stat-average-pace").count(), 1,
+    "Real admin dashboard must render the average runner pace KPI");
+  assert.match(await liveAdmin.locator("#stat-average-pace").evaluate(node => node.closest(".stat-card").textContent),
+    /PROSJEČNI PEJS TRKAČA/,
+    "Average pace KPI must have a clear label");
 
   for (const width of [1440, 768, 390, 320]) {
     await liveAdmin.setViewportSize({ width, height: width < 700 ? 844 : 960 });

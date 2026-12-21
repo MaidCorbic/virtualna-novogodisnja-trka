@@ -12,7 +12,11 @@ const deferredStyles = stylesheetLinks.filter(link => /\bmedia=["']print["']/.te
 assert.ok(deferredStyles.length >= 60, "expected at least 60 non-render-blocking stylesheets, got " + deferredStyles.length);
 assert.ok(blockingStyles.length <= 15, "expected no more than 15 critical stylesheets, got " + blockingStyles.length);
 assert.ok((html.match(/<noscript><link rel="stylesheet"/g) || []).length >= 60, "deferred stylesheets must retain no-JS fallbacks");
-assert.match(music, /const videoId="Zi_XLOBDo_Y"/, "music player must use the official Billie Jean video");
+assert.match(music, /const videoId="JkNcIGeDqgE"/, "music player must restore the original Tuzla music selection");
+assert.match(music, /Muzika Tuzle/, "music player must retain the original Tuzla title");
+assert.doesNotMatch(music, /Billie Jean|Michael Jackson/, "the Billie Jean replacement must not remain");
+assert.equal((html.match(/<noscript>/gi) || []).length, html.split("</noscript>").length - 1,
+  "all noscript stylesheet fallbacks must be properly closed");
 assert.match(music, /button\.addEventListener\(["']click["']/, "music must start only after an explicit click");
 assert.match(music, /youtube-nocookie\.com\/embed\//, "music must use the privacy-enhanced official YouTube embed");
 
@@ -23,10 +27,10 @@ try {
   assert.equal(await page.locator('iframe[src*="youtube-nocookie.com"]').count(), 0, "YouTube must not load before visitor interaction");
   const play = page.locator("#tuzla-music-play");
   await play.click();
-  const frame = page.locator('#tuzla-music-player iframe[src*="Zi_XLOBDo_Y"]');
+  const frame = page.locator('#tuzla-music-player iframe[src*="JkNcIGeDqgE"]');
   await frame.waitFor({ state: "attached", timeout: 5000 });
   assert.match(await frame.getAttribute("src"), /autoplay=1/, "playback should start after the visitor clicks Play");
-  assert.match(await page.locator("#tuzla-music-status").textContent(), /Billie Jean/);
+  assert.match(await page.locator("#tuzla-music-status").textContent(), /Ako reprodukcija ne počne/);
 } finally {
   await browser.close();
 }
