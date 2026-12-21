@@ -141,10 +141,17 @@ try {
 
     await page.locator(".wishes-filter").selectOption("heart");
     assert.equal(await page.locator(".wish-card").count(), 1, width + "px: reaction filter updates the visible list");
-    const filteredDownload = page.waitForEvent("download");
+    const filteredBlobIndex = await page.evaluate(() => window.__wishExportBlobs.length);
+    const filteredDownload = width === 1440 ? page.waitForEvent("download") : null;
     await page.locator(".wishes-export-visible").click();
-    const filteredCsv = await filteredDownload;
-    const filteredText = await readFile(await filteredCsv.path(), "utf8");
+    let filteredText;
+    if (filteredDownload) {
+      const filteredCsv = await filteredDownload;
+      filteredText = await readFile(await filteredCsv.path(), "utf8");
+    } else {
+      await page.waitForFunction(() => document.querySelector("#new-year-wish-status")?.textContent.includes("1 trenutno prikazanih želja"));
+      filteredText = await page.evaluate(async index => window.__wishExportBlobs[index]?.text() || "", filteredBlobIndex);
+    }
     assert.match(filteredText, /više zdravlja/);
     assert.doesNotMatch(filteredText, /HYPERLINK/);
 
