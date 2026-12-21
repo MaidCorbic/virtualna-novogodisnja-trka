@@ -44,11 +44,12 @@ grant execute on function public.submit_new_year_wish(text,text,text) to anon,au
 create or replace function public.get_public_new_year_wishes(p_limit integer default 60,p_offset integer default 0)
 returns jsonb language sql stable security definer set search_path=public,pg_temp as $function$
  select jsonb_build_object('total',(select count(*) from public.new_year_wishes where status='approved'),
- 'wishes',coalesce((select jsonb_agg(jsonb_build_object('id',w.id,'wish_text',w.wish_text,'participant_code',w.participant_code,'created_at',w.created_at,
+ 'wishes',coalesce((select jsonb_agg(jsonb_build_object('id',w.id,'wish_text',w.wish_text,'bib_number',w.bib_number,'created_at',w.created_at,
  'heart_count',(select count(*) from public.new_year_wish_reactions r where r.wish_id=w.id and r.reaction='heart'),
  'clap_count',(select count(*) from public.new_year_wish_reactions r where r.wish_id=w.id and r.reaction='clap'),
  'star_count',(select count(*) from public.new_year_wish_reactions r where r.wish_id=w.id and r.reaction='star')) order by w.created_at desc)
- from (select * from public.new_year_wishes where status='approved' order by created_at desc limit greatest(1,least(coalesce(p_limit,60),100)) offset greatest(0,coalesce(p_offset,0))) w),'[]'::jsonb));
+ from (select nw.id,nw.wish_text,p.bib_number,nw.created_at from public.new_year_wishes nw join public.participants p on p.id=nw.participant_id
+ where nw.status='approved' order by nw.created_at desc limit greatest(1,least(coalesce(p_limit,60),100)) offset greatest(0,coalesce(p_offset,0))) w),'[]'::jsonb));
 $function$;
 revoke all on function public.get_public_new_year_wishes(integer,integer) from public;
 grant execute on function public.get_public_new_year_wishes(integer,integer) to anon,authenticated;
