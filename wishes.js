@@ -99,7 +99,7 @@ if (host) {
             await navigator.share({ title: "Zid želja — Virtualna novogodišnja trka", text: shareText, url: shareUrl });
             say("Želja je spremna za dijeljenje.");
           } else if (navigator.clipboard?.writeText) {
-            await navigator.clipboard.writeText(shareText + "\\n" + shareUrl);
+            await navigator.clipboard.writeText(shareText + "\n" + shareUrl);
             say("Tekst želje i link kopirani su za dijeljenje.");
           } else {
             say("Dijeljenje nije podržano u ovom pregledniku.", true);
