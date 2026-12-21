@@ -144,3 +144,35 @@
   .wish-card,.wish-form-wrap,.wish-reaction{border:1px solid CanvasText}
   .wish-form-wrap button{border:1px solid ButtonText}
 }
+
+/* Discovery tools: compact controls that remain usable on small screens. */
+.wishes-toolbar{
+  display:grid;grid-template-columns:minmax(220px,1fr) minmax(150px,.55fr) minmax(160px,.6fr);
+  gap:12px;align-items:end;margin:0 0 16px;padding:14px;
+  border:1px solid rgba(231,199,127,.24);border-radius:16px;
+  background:rgba(255,255,255,.045)
+}
+.wishes-toolbar label{display:grid;gap:7px;min-width:0;color:#e9d39f;font-size:11px;font-weight:800;letter-spacing:.04em}
+.wishes-toolbar input,.wishes-toolbar select{
+  width:100%;min-width:0;min-height:42px;padding:9px 12px;
+  border:1px solid rgba(193,210,224,.55);border-radius:10px;
+  background:#fff;color:#1b344b;font:600 13px/1.3 Inter,system-ui,sans-serif
+}
+.wishes-toolbar input::placeholder{color:#8392a0}
+.wishes-toolbar input:focus-visible,.wishes-toolbar select:focus-visible{
+  outline:3px solid rgba(245,217,142,.7);outline-offset:2px
+}
+.wish-card-featured{border-color:#d4ad5d;box-shadow:0 12px 30px rgba(179,139,62,.2),inset 0 0 0 1px rgba(212,173,93,.18)}
+.wish-featured-label{
+  align-self:flex-start;margin:0 0 9px;padding:6px 9px;border-radius:999px;
+  background:#f0dfb7;color:#62491d;font:850 9px/1 Inter,system-ui,sans-serif;
+  letter-spacing:.07em;text-transform:uppercase
+}
+@media(max-width:760px){
+  .wishes-toolbar{grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+  .wishes-search-label{grid-column:1/-1}
+}
+@media(max-width:420px){
+  .wishes-toolbar{grid-template-columns:1fr}
+  .wishes-search-label{grid-column:auto}
+}
