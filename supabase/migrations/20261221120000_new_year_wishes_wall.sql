@@ -22,22 +22,10 @@ alter table public.new_year_wish_reactions enable row level security;
 revoke all on public.new_year_wishes,public.new_year_wish_reactions from anon,authenticated;
 grant select,update,delete on public.new_year_wishes to authenticated;
 grant select on public.new_year_wish_reactions to authenticated;
-create policy "Wish moderators can read all wishes" on public.new_year_wishes for select to authenticated using(public.has_event_admin_permission('wishes.moderate'));
-create policy "Wish moderators can update wishes" on public.new_year_wishes for update to authenticated using(public.has_event_admin_permission('wishes.moderate')) with check(public.has_event_admin_permission('wishes.moderate'));
-create policy "Wish moderators can delete wishes" on public.new_year_wishes for delete to authenticated using(public.has_event_admin_permission('wishes.moderate'));
-create policy "Wish moderators can read reactions" on public.new_year_wish_reactions for select to authenticated using(public.has_event_admin_permission('wishes.moderate'));
-create or replace function public.has_event_admin_permission(p_permission text)
-returns boolean language sql stable security definer set search_path=public,pg_temp as $function$
- select public.is_event_super_admin() or exists(select 1 from public.event_admin_roles r where r.user_id=(select auth.uid())
- and (not exists(select 1 from auth.mfa_factors f where f.user_id=(select auth.uid()) and f.status='verified') or coalesce((select auth.jwt())->>'aal','aal1')='aal2')
- and ((r.role_key='registration_admin' and p_permission in ('participants.read','registrations.manage','diplomas.manage','clubs.manage','analytics.read','audit.read','activities.submit_manual','wishes.moderate'))
- or (r.role_key='activity_moderator' and p_permission in ('participants.read','activities.read','activities.review','analytics.read','audit.read','activities.submit_manual','wishes.moderate'))
- or (r.role_key='support' and p_permission in ('support.read','support.manage','participants.read','analytics.read','wishes.moderate'))
- or (r.role_key='auditor' and p_permission in ('participants.read','activities.read','support.read','analytics.read','audit.read','system.read'))
- or (r.role_key='read_only' and p_permission in ('participants.read','activities.read','support.read','analytics.read','audit.read','system.read'))));
-$function$;
-revoke all on function public.has_event_admin_permission(text) from public,anon;
-grant execute on function public.has_event_admin_permission(text) to authenticated;
+create policy "Wish moderators can read all wishes" on public.new_year_wishes for select to authenticated using(public.has_event_admin_permission('activities.review'));
+create policy "Wish moderators can update wishes" on public.new_year_wishes for update to authenticated using(public.has_event_admin_permission('activities.review')) with check(public.has_event_admin_permission('activities.review'));
+create policy "Wish moderators can delete wishes" on public.new_year_wishes for delete to authenticated using(public.has_event_admin_permission('activities.review'));
+create policy "Wish moderators can read reactions" on public.new_year_wish_reactions for select to authenticated using(public.has_event_admin_permission('activities.review'));
 create or replace function public.submit_new_year_wish(p_participant_code text,p_access_token text,p_wish_text text)
 returns jsonb language plpgsql security definer set search_path=public,extensions,pg_temp as $function$
 declare v_participant public.participants%rowtype; v_wish_id uuid;
