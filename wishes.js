@@ -73,7 +73,7 @@ if (host) {
   const sortLabel = el("label", "wishes-control-label", "Prikaži");
   const sort = el("select", "wishes-sort");
   sort.setAttribute("aria-label", "Način sortiranja želja");
-  for (const [value, label] of [["newest", "Najnovije"], ["oldest", "Najstarije"], ["popular", "Najviše reakcija"]]) {
+  for (const [value, label] of [["newest", "Najnovije"], ["oldest", "Najstarije"], ["popular", "Najviše reakcija"], ["least", "Najmanje reakcija"]]) {
     const option = el("option", "", label);
     option.value = value;
     sort.append(option);
@@ -109,6 +109,15 @@ if (host) {
     chosen.focus({ preventScroll: true });
     say("Izdvojena je jedna nasumična želja.");
   });
+  const compactView = el("button", "wishes-compact-toggle", "Kompaktni prikaz");
+  compactView.type = "button";
+  compactView.setAttribute("aria-pressed", "false");
+  compactView.addEventListener("click", () => {
+    const compact = grid.classList.toggle("wishes-grid-compact");
+    compactView.setAttribute("aria-pressed", String(compact));
+    compactView.textContent = compact ? "Prošireni prikaz" : "Kompaktni prikaz";
+    say(compact ? "Uključen je kompaktni prikaz." : "Vraćen je prošireni prikaz.");
+  });
   const resetFilters = el("button", "wishes-reset", "Poništi filtere");
   resetFilters.type = "button";
   resetFilters.addEventListener("click", () => {
@@ -118,10 +127,15 @@ if (host) {
     render();
     say("Filteri su poništeni.");
   });
+  const backToTop = el("button", "wishes-top", "Na vrh zida ↑");
+  backToTop.type = "button";
+  backToTop.addEventListener("click", () => {
+    host.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  });
   const resultsSummary = el("p", "wishes-results-summary", "Učitavanje želja…");
   resultsSummary.setAttribute("aria-live", "polite");
   resultsSummary.setAttribute("aria-atomic", "true");
-  toolbar.append(searchLabel, sortLabel, filterLabel, randomWish, resetFilters, refresh);
+  toolbar.append(searchLabel, sortLabel, filterLabel, randomWish, compactView, resetFilters, refresh, backToTop);
   grid.parentNode.insertBefore(toolbar, grid);
   toolbar.insertAdjacentElement("afterend", resultsSummary);
 
@@ -164,6 +178,7 @@ if (host) {
     });
     if (sort.value === "popular") visible = [...visible].sort((a, b) => reactionTotal(b) - reactionTotal(a));
     else if (sort.value === "oldest") visible = [...visible].sort((a, b) => Date.parse(a.created_at || 0) - Date.parse(b.created_at || 0));
+    else if (sort.value === "least") visible = [...visible].sort((a, b) => reactionTotal(a) - reactionTotal(b));
 
     resultsSummary.textContent = "Prikazano " + visible.length + " od " + wishes.length + " učitanih želja" + (totalWishes > wishes.length ? " (ukupno " + totalWishes + ")" : "");
     grid.replaceChildren();
@@ -190,6 +205,7 @@ if (host) {
         }
       }
       const reactions = el("div", "wish-reactions");
+      const totalReactions = el("span", "wish-reaction-total", "Ukupno reakcija: " + reactionTotal(w));
       const save = el("button", "wish-save", savedWishIds.has(String(w.id)) ? "Sačuvano ★" : "Sačuvaj ☆");
       save.type = "button";
       save.setAttribute("aria-pressed", String(savedWishIds.has(String(w.id))));
@@ -201,6 +217,18 @@ if (host) {
         persistSavedWishes();
         render();
         say(savedWishIds.has(id) ? "Želja je sačuvana na ovom uređaju." : "Želja je uklonjena iz sačuvanih.");
+      });
+      const copy = el("button", "wish-copy", "Kopiraj tekst");
+      copy.type = "button";
+      copy.setAttribute("aria-label", "Kopiraj tekst želje učesnika broj " + w.bib_number);
+      copy.addEventListener("click", async () => {
+        try {
+          if (!navigator.clipboard?.writeText) throw new Error("clipboard-unavailable");
+          await navigator.clipboard.writeText(w.wish_text);
+          say("Tekst želje je kopiran.");
+        } catch {
+          say("Kopiranje nije dostupno u ovom pregledniku.", true);
+        }
       });
       const share = el("button", "wish-share", "Podijeli");
       share.type = "button";
@@ -244,7 +272,7 @@ if (host) {
         });
         reactions.append(button);
       }
-      reactions.append(save, share);
+      reactions.append(totalReactions, save, copy, share);
       card.append(quote, who, reactions);
       grid.append(card);
     }
