@@ -13,14 +13,31 @@ if (host) {
   counter.textContent = "0 / 280 znakova";
   counter.setAttribute("aria-hidden", "true");
   textarea.insertAdjacentElement("afterend", counter);
+  const preview = document.createElement("section");
+  preview.className = "wish-preview";
+  preview.hidden = true;
+  preview.setAttribute("aria-label", "Pregled želje prije slanja");
+  const previewHeading = document.createElement("p");
+  previewHeading.className = "wish-preview-heading";
+  previewHeading.textContent = "Pregled objave";
+  const previewText = document.createElement("p");
+  previewText.className = "wish-preview-text";
+  preview.append(previewHeading, previewText);
+  counter.insertAdjacentElement("afterend", preview);
+  const updatePreview = () => {
+    const value = textarea.value.trim();
+    previewText.textContent = value;
+    preview.hidden = value.length < 3;
+  };
   const updateCounter = () => {
     const length = textarea.value.length;
     counter.textContent = length + " / 280 znakova";
     counter.classList.toggle("is-near-limit", length >= 250);
     counter.classList.toggle("is-at-limit", length >= 280);
   };
-  textarea.addEventListener("input", updateCounter);
+  textarea.addEventListener("input", () => { updateCounter(); updatePreview(); });
   updateCounter();
+  updatePreview();
 
   const auth = () => {
     const a = window.raceParticipantChatSession;
@@ -238,6 +255,7 @@ if (host) {
     if (result.error) { say(result.error.message, true); return; }
     form.reset();
     updateCounter();
+    updatePreview();
     wrap.hidden = true;
     say("Želja je zaprimljena i čeka odobrenje administratora.");
   });
