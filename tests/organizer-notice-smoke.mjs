@@ -28,7 +28,8 @@ try {
   await dialog.waitFor({ state: "hidden" });
   assert.equal(await desktop.evaluate(() => localStorage.getItem("vnt27-whats-new-seen-v1")), "1",
     "dismissal persists for this browser");
-  await desktop.reload();
+  // The changelog iframe may keep the load event pending; DOMContentLoaded is sufficient here.
+  await desktop.reload({ waitUntil: "domcontentloaded", timeout: 30000 });
   await desktop.waitForTimeout(700);
   assert.equal(await dialog.isVisible(), false, "dismissal persists after reload");
   await desktop.close();
