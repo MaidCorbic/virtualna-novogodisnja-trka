@@ -189,7 +189,7 @@ if (host) {
   }
 
   async function load(reset = true) {
-    if (loading) return;
+    if (loading) return false;
     loading = true;
     const offset = reset ? 0 : wishes.length;
     updateLoadMore();
@@ -201,7 +201,7 @@ if (host) {
       updateLoadMore();
       if (reset) grid.replaceChildren(el("p", "wishes-empty", "Zid želja trenutno nije dostupan."));
       else say("Nije moguće učitati dodatne želje. Pokušaj ponovo.", true);
-      return;
+      return false;
     }
     const next = Array.isArray(data?.wishes) ? data.wishes : [];
     wishes = reset ? next : [...wishes, ...next];
@@ -209,6 +209,7 @@ if (host) {
     loading = false;
     count.textContent = String(totalWishes);
     render();
+    return true;
   }
 
   async function openSharedWish() {
@@ -240,8 +241,8 @@ if (host) {
 
   loadMore.addEventListener("click", () => load(false));
   refresh.addEventListener("click", async () => {
-    await load(true);
-    say("Zid želja je osvježen.");
+    const refreshed = await load(true);
+    if (refreshed) say("Zid želja je osvježen.");
   });
   search.addEventListener("input", render);
   sort.addEventListener("change", render);
