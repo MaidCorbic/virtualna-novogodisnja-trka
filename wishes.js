@@ -83,7 +83,7 @@ if (host) {
   const filterLabel = el("label", "wishes-control-label", "Vrsta reakcije");
   const filter = el("select", "wishes-filter");
   filter.setAttribute("aria-label", "Filtriraj želje po reakciji");
-  for (const [value, label] of [["all", "Sve želje"], ["heart", "Imaju srce"], ["clap", "Imaju aplauz"], ["star", "Imaju zvjezdicu"]]) {
+  for (const [value, label] of [["all", "Sve želje"], ["saved", "Sačuvane želje"], ["heart", "Imaju srce"], ["clap", "Imaju aplauz"], ["star", "Imaju zvjezdicu"]]) {
     const option = el("option", "", label);
     option.value = value;
     filter.append(option);
@@ -94,6 +94,17 @@ if (host) {
   refresh.setAttribute("aria-label", "Osvježi objavljene želje");
   toolbar.append(searchLabel, sortLabel, filterLabel, refresh);
   grid.parentNode.insertBefore(toolbar, grid);
+
+  const savedStorageKey = "vnt27-saved-wishes";
+  let savedWishIds = new Set();
+  try {
+    const stored = JSON.parse(localStorage.getItem(savedStorageKey) || "[]");
+    if (Array.isArray(stored)) savedWishIds = new Set(stored.filter(id => typeof id === "string"));
+  } catch {}
+  const persistSavedWishes = () => {
+    try { localStorage.setItem(savedStorageKey, JSON.stringify([...savedWishIds])); }
+    catch { say("Preglednik ne dozvoljava lokalno čuvanje želja.", true); }
+  };
 
   let wishes = [];
   let totalWishes = 0;
@@ -119,7 +130,7 @@ if (host) {
         String(w.wish_text || "").toLocaleLowerCase("bs").includes(term) ||
         String(w.bib_number ?? "").includes(term.replace(/^#/, ""));
       const key = filter.value;
-      return matchesText && (key === "all" || (Number(w[key + "_count"]) || 0) > 0);
+      return matchesText && (key === "all" || (key === "saved" ? savedWishIds.has(String(w.id)) : (Number(w[key + "_count"]) || 0) > 0));
     });
     if (sort.value === "popular") visible = [...visible].sort((a, b) => reactionTotal(b) - reactionTotal(a));
 
@@ -139,6 +150,18 @@ if (host) {
       const quote = el("p", "wish-card-text", w.wish_text);
       const who = el("p", "wish-card-author", "Učesnik #" + w.bib_number);
       const reactions = el("div", "wish-reactions");
+      const save = el("button", "wish-save", savedWishIds.has(String(w.id)) ? "Sačuvano ★" : "Sačuvaj ☆");
+      save.type = "button";
+      save.setAttribute("aria-pressed", String(savedWishIds.has(String(w.id))));
+      save.setAttribute("aria-label", (savedWishIds.has(String(w.id)) ? "Ukloni iz sačuvanih" : "Sačuvaj") + " želju učesnika broj " + w.bib_number);
+      save.addEventListener("click", () => {
+        const id = String(w.id);
+        if (savedWishIds.has(id)) savedWishIds.delete(id);
+        else savedWishIds.add(id);
+        persistSavedWishes();
+        render();
+        say(savedWishIds.has(id) ? "Želja je sačuvana na ovom uređaju." : "Želja je uklonjena iz sačuvanih.");
+      });
       const share = el("button", "wish-share", "Podijeli");
       share.type = "button";
       share.setAttribute("aria-label", "Podijeli želju učesnika broj " + w.bib_number);
@@ -181,7 +204,7 @@ if (host) {
         });
         reactions.append(button);
       }
-      reactions.append(share);
+      reactions.append(save, share);
       card.append(quote, who, reactions);
       grid.append(card);
     }
