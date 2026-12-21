@@ -73,7 +73,7 @@ if (host) {
   const sortLabel = el("label", "wishes-control-label", "Prikaži");
   const sort = el("select", "wishes-sort");
   sort.setAttribute("aria-label", "Način sortiranja želja");
-  for (const [value, label] of [["newest", "Najnovije"], ["oldest", "Najstarije"], ["popular", "Najviše reakcija"], ["least", "Najmanje reakcija"]]) {
+  for (const [value, label] of [["newest", "Najnovije"], ["oldest", "Najstarije"], ["popular", "Najviše reakcija"], ["least", "Najmanje reakcija"], ["alpha", "Abecedno A–Ž"], ["longest", "Najduže želje"], ["shortest", "Najkraće želje"]]) {
     const option = el("option", "", label);
     option.value = value;
     sort.append(option);
@@ -83,12 +83,55 @@ if (host) {
   const filterLabel = el("label", "wishes-control-label", "Vrsta reakcije");
   const filter = el("select", "wishes-filter");
   filter.setAttribute("aria-label", "Filtriraj želje po reakciji");
-  for (const [value, label] of [["all", "Sve želje"], ["saved", "Sačuvane želje"], ["heart", "Imaju srce"], ["clap", "Imaju aplauz"], ["star", "Imaju zvjezdicu"]]) {
+  for (const [value, label] of [["all", "Sve želje"], ["saved", "Sačuvane želje"], ["any", "Imaju reakcije"], ["none", "Bez reakcija"], ["heart", "Imaju srce"], ["clap", "Imaju aplauz"], ["star", "Imaju zvjezdicu"]]) {
     const option = el("option", "", label);
     option.value = value;
     filter.append(option);
   }
   filterLabel.append(filter);
+  const dateFilterLabel = el("label", "wishes-control-label", "Period");
+  const dateFilter = el("select", "wishes-date-filter");
+  dateFilter.setAttribute("aria-label", "Filtriraj želje po datumu objave");
+  for (const [value, label] of [["all", "Bilo kada"], ["today", "Danas"], ["week", "Posljednjih 7 dana"], ["month", "Posljednjih 30 dana"]]) {
+    const option = el("option", "", label);
+    option.value = value;
+    dateFilter.append(option);
+  }
+  dateFilterLabel.append(dateFilter);
+  const clearSearch = el("button", "wishes-clear-search", "Očisti pretragu");
+  clearSearch.type = "button";
+  clearSearch.addEventListener("click", () => {
+    search.value = "";
+    render();
+    search.focus();
+  });
+  const exportSaved = el("button", "wishes-export", "Izvezi sačuvane");
+  exportSaved.type = "button";
+  exportSaved.addEventListener("click", () => {
+    const saved = wishes.filter(w => savedWishIds.has(String(w.id)));
+    if (!saved.length) {
+      say("Nema sačuvanih želja među trenutno učitanim objavama.", true);
+      return;
+    }
+    const content = saved.map(w => "Učesnik #" + w.bib_number + "\\n" + w.wish_text).join("\\n\\n");
+    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = el("a");
+    link.href = url;
+    link.download = "sacuvane-zelje.txt";
+    link.click();
+    URL.revokeObjectURL(url);
+    say("Sačuvane želje su izvezene u tekstualnu datoteku.");
+  });
+  const printWishes = el("button", "wishes-print", "Štampaj prikazane");
+  printWishes.type = "button";
+  printWishes.addEventListener("click", () => {
+    if (!grid.querySelector(".wish-card")) {
+      say("Nema prikazanih želja za štampu.", true);
+      return;
+    }
+    window.print();
+  });
   const refresh = el("button", "wishes-refresh", "Osvježi želje");
   refresh.type = "button";
   refresh.setAttribute("aria-label", "Osvježi objavljene želje");
@@ -135,7 +178,7 @@ if (host) {
   const resultsSummary = el("p", "wishes-results-summary", "Učitavanje želja…");
   resultsSummary.setAttribute("aria-live", "polite");
   resultsSummary.setAttribute("aria-atomic", "true");
-  toolbar.append(searchLabel, sortLabel, filterLabel, randomWish, compactView, resetFilters, refresh, backToTop);
+  toolbar.append(searchLabel, sortLabel, filterLabel, dateFilterLabel, clearSearch, randomWish, compactView, exportSaved, printWishes, resetFilters, refresh, backToTop);
   grid.parentNode.insertBefore(toolbar, grid);
   toolbar.insertAdjacentElement("afterend", resultsSummary);
 
@@ -174,11 +217,20 @@ if (host) {
         String(w.wish_text || "").toLocaleLowerCase("bs").includes(term) ||
         String(w.bib_number ?? "").includes(term.replace(/^#/, ""));
       const key = filter.value;
-      return matchesText && (key === "all" || (key === "saved" ? savedWishIds.has(String(w.id)) : (Number(w[key + "_count"]) || 0) > 0));
+      const total = reactionTotal(w);
+      const matchesReaction = key === "all" || (key === "saved" ? savedWishIds.has(String(w.id)) : key === "any" ? total > 0 : key === "none" ? total === 0 : (Number(w[key + "_count"]) || 0) > 0);
+      const created = Date.parse(w.created_at || "");
+      const age = Date.now() - created;
+      const period = dateFilter.value;
+      const matchesDate = period === "all" || (Number.isFinite(created) && age >= 0 && age <= (period === "today" ? 86400000 : period === "week" ? 7 * 86400000 : 30 * 86400000));
+      return matchesText && matchesReaction && matchesDate;
     });
     if (sort.value === "popular") visible = [...visible].sort((a, b) => reactionTotal(b) - reactionTotal(a));
     else if (sort.value === "oldest") visible = [...visible].sort((a, b) => Date.parse(a.created_at || 0) - Date.parse(b.created_at || 0));
     else if (sort.value === "least") visible = [...visible].sort((a, b) => reactionTotal(a) - reactionTotal(b));
+    else if (sort.value === "alpha") visible = [...visible].sort((a, b) => String(a.wish_text || "").localeCompare(String(b.wish_text || ""), "bs"));
+    else if (sort.value === "longest") visible = [...visible].sort((a, b) => String(b.wish_text || "").length - String(a.wish_text || "").length);
+    else if (sort.value === "shortest") visible = [...visible].sort((a, b) => String(a.wish_text || "").length - String(b.wish_text || "").length);
 
     resultsSummary.textContent = "Prikazano " + visible.length + " od " + wishes.length + " učitanih želja" + (totalWishes > wishes.length ? " (ukupno " + totalWishes + ")" : "");
     grid.replaceChildren();
@@ -230,6 +282,16 @@ if (host) {
           say("Kopiranje nije dostupno u ovom pregledniku.", true);
         }
       });
+      const copyLink = el("button", "wish-copy-link", "Kopiraj link");
+      copyLink.type = "button";
+      copyLink.addEventListener("click", async () => {
+        const url = window.location.origin + window.location.pathname + "#zelja-" + encodeURIComponent(w.id);
+        try {
+          if (!navigator.clipboard?.writeText) throw new Error("clipboard-unavailable");
+          await navigator.clipboard.writeText(url);
+          say("Direktni link želje je kopiran.");
+        } catch { say("Kopiranje linka nije dostupno u ovom pregledniku.", true); }
+      });
       const share = el("button", "wish-share", "Podijeli");
       share.type = "button";
       share.setAttribute("aria-label", "Podijeli želju učesnika broj " + w.bib_number);
@@ -272,7 +334,7 @@ if (host) {
         });
         reactions.append(button);
       }
-      reactions.append(totalReactions, save, copy, share);
+      reactions.append(totalReactions, save, copy, copyLink, share);
       card.append(quote, who, reactions);
       grid.append(card);
     }
