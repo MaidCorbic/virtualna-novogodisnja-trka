@@ -167,6 +167,7 @@ if (host) {
     search.value = "";
     sort.value = "newest";
     filter.value = "all";
+    dateFilter.value = "all";
     render();
     say("Filteri su poništeni.");
   });
