@@ -276,3 +276,18 @@
   font:500 11px/1.45 Inter,system-ui,sans-serif;
   font-variant-numeric:tabular-nums
 }
+
+
+.wishes-reset{
+  display:inline-flex;align-items:center;justify-content:center;min-height:38px;
+  padding:8px 12px;border:1px solid #c9c1b3;border-radius:999px;
+  background:transparent;color:#455365;font:700 11px/1 Inter,system-ui,sans-serif;
+  cursor:pointer
+}
+.wishes-reset:hover{background:#f2eee6}
+.wishes-reset:focus-visible{outline:3px solid #b98b3d;outline-offset:3px}
+.wishes-results-summary{
+  margin:10px 0 14px;color:#766f64;text-align:right;
+  font:600 11px/1.5 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums
+}
+@media(max-width:600px){.wishes-results-summary{text-align:left}}
