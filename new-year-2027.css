@@ -61,3 +61,24 @@
 /* Requested label contrast: green headline, white street-sticker caption. */
 .ny27-maker-heading h3{color:var(--ny-acid)!important}
 .ny27-maker-heading .ny27-sticker{color:#fff!important}
+
+
+/* Tuzla panorama background and requested white headline contrast. */
+#ny27-experience {
+  background:
+    linear-gradient(115deg, rgba(5, 15, 28, .88) 0%, rgba(5, 15, 28, .72) 48%, rgba(5, 15, 28, .84) 100%),
+    url("https://upload.wikimedia.org/wikipedia/commons/3/3f/Tuzla_View_of_Tuzla.jpg") center 46% / cover no-repeat !important;
+  color: #fff !important;
+}
+#ny27-experience .ny27-copy h2,
+#ny27-experience .ny27-copy h2 span,
+#ny27-experience .ny27-copy .ny27-sticker {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+#ny27-experience .ny27-copy p { color: rgba(255,255,255,.9) !important; }
+#ny27-experience .ny27-topline { color: #fff !important; }
+#ny27-experience .ny27-topline span { color: #fff !important; }
+@media (prefers-reduced-motion: reduce) {
+  #ny27-experience { background-attachment: scroll !important; }
+}
