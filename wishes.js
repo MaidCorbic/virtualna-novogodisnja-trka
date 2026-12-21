@@ -285,40 +285,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     say("Sačuvane želje su izvezene u tekstualnu datoteku.");
   });
   let visibleWishes = [];
-  const exportVisible = el("button", "wishes-export-visible", "Izvezi prikazane CSV");
-  exportVisible.type = "button";
-  exportVisible.addEventListener("click", () => {
-    if (!visibleWishes.length) {
-      say("Nema prikazanih želja za CSV izvoz.", true);
-      return;
-    }
-    const csvCell = value => {
-      const raw = String(value ?? "");
-      const safe = /^[\s]*[=+\-@]/.test(raw) ? "'" + raw : raw;
-      return '"' + safe.replace(/"/g, '""') + '"';
-    };
-    const rows = [
-      ["Broj učesnika", "Datum objave", "Želja", "Srce", "Aplauz", "Zvjezdice"],
-      ...visibleWishes.map(w => [
-        w.bib_number,
-        w.created_at ? new Date(w.created_at).toLocaleString("bs-BA") : "",
-        w.wish_text,
-        Number(w.heart_count) || 0,
-        Number(w.clap_count) || 0,
-        Number(w.star_count) || 0
-      ])
-    ];
-    const csv = "\uFEFF" + rows.map(row => row.map(csvCell).join(",")).join("\r\n");
-    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-    const link = el("a");
-    link.href = url;
-    link.download = "zid-zelja-prikazane.csv";
-    document.body.append(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    say("CSV izvoz je spreman: " + visibleWishes.length + " trenutno prikazanih želja.");
-  });
+  // CSV export is intentionally restricted to the authenticated admin dashboard.
   const printWishes = el("button", "wishes-print", "Štampaj prikazane");
   printWishes.type = "button";
   printWishes.addEventListener("click", () => {
@@ -375,7 +342,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
   const resultsSummary = el("p", "wishes-results-summary", "Učitavanje želja…");
   resultsSummary.setAttribute("aria-live", "polite");
   resultsSummary.setAttribute("aria-atomic", "true");
-  toolbar.append(searchLabel, sortLabel, filterLabel, dateFilterLabel, clearSearch, randomWish, compactView, exportSaved, exportVisible, printWishes, resetFilters, refresh, backToTop);
+  toolbar.append(searchLabel, sortLabel, filterLabel, dateFilterLabel, clearSearch, randomWish, compactView, exportSaved, printWishes, resetFilters, refresh, backToTop);
   grid.parentNode.insertBefore(toolbar, grid);
   toolbar.insertAdjacentElement("afterend", resultsSummary);
 
