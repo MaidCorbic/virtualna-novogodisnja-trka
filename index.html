@@ -433,7 +433,7 @@
     @media(max-width:480px){.pilot-feedback-preview-row{align-items:flex-start;flex-direction:column;gap:3px}}
   </style>
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./public-leaderboard-winter-edition.css?v=20261221-05"><noscript><link rel="stylesheet" href="./public-leaderboard-winter-edition.css?v=20261221-05"></noscript>
-</head>
+  <link rel="stylesheet" href="./new-year-2027.css?v=20261221-01">\n</head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <span class="ny-progress__fill" id="ny-progress-fill"></span>
@@ -572,7 +572,30 @@
 <button type="button" data-a11y="reset" class="a11y-reset">Vrati početne postavke</button>
 </div></div>
 
-<main id="glavni-sadrzaj">
+<main id="glavni-sadrzaj">\n
+    <section id="ny27-experience" aria-labelledby="ny27-title">
+      <div class="ny27-topline"><span>Tuzla / Digitalna čestitka</span><span>31.12.2026 → 01.01.2027</span></div>
+      <div class="ny27-layout">
+        <div class="ny27-copy">
+          <span class="ny27-sticker">Novi krug. Nova energija.</span>
+          <h2 id="ny27-title">Zdravo,<span>2027.</span></h2>
+          <p>Ne čekaj da se godina promijeni. Okreni je u svom smjeru. Pošalji čestitku, ostavi želju i dodaj svoj trag na zajednički zid.</p>
+          <div class="ny27-actions">
+            <button class="ny27-btn" id="ny27-wishes" type="button">Ostavi želju ↗</button>
+            <button class="ny27-btn ny27-btn--ghost" id="ny27-share" type="button">Podijeli čestitku</button>
+          </div>
+        </div>
+        <div class="ny27-card-stage" aria-label="Interaktivna novogodišnja čestitka">
+          <div class="ny27-card" id="ny27-card" role="group" aria-label="Čestitka. Prevuci lijevo ili desno da je okreneš.">
+            <div class="ny27-card-face ny27-card-front"><span class="ny27-card-kicker">Tuzla / Nova godina</span><strong class="ny27-card-year">2027</strong><span class="ny27-card-message">Neka bude glasna. Neka bude tvoja.</span></div>
+            <div class="ny27-card-face ny27-card-back"><span class="ny27-card-kicker">Jedna želja. Jedna zajednica.</span><p>Za više hrabrosti. Više kretanja. Više dobrih ljudi i priča koje tek počinju.</p><span class="ny27-card-kicker">Sretna 2027. / Tuzla</span></div>
+          </div>
+          <div class="ny27-card-controls"><button class="ny27-control" id="ny27-flip" type="button" aria-label="Okreni čestitku">↻</button><button class="ny27-control" id="ny27-rotate" type="button" aria-label="Zavrti čestitku">⤾</button></div>
+        </div>
+      </div>
+      <div class="ny27-bottomline"><span><strong>Pokreni dobru energiju.</strong> Prenesi je dalje.</span><span>Virtualna novogodišnja trka · 2026/2027</span></div>
+    </section>
+
     <section class="hero" id="pocetak">
       <div class="hero-carousel" id="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Novogodišnja Tuzla">
         <div class="hero-carousel-slide is-active" data-title="Praznični sjaj Gradskog parka" data-title-en="Festive lights in the City Park" data-title-de="Festliche Lichter im Stadtpark" data-credit='<a href="https://tztz.ba/ba/tuzla-uskoro-u-novodisnjem-ruhu-pocelo-ukrasavanje-grada/" target="_blank" rel="noopener">Foto: BH Reporter / Mersiha Bajrić-Bešić</a> · <a href="https://tztz.ba/ba/tuzla-uskoro-u-novodisnjem-ruhu-pocelo-ukrasavanje-grada/" target="_blank" rel="noopener">Izvor: Turistička zajednica grada Tuzla</a>' data-credit-en='<a href="https://tztz.ba/ba/tuzla-uskoro-u-novodisnjem-ruhu-pocelo-ukrasavanje-grada/" target="_blank" rel="noopener">Photo: BH Reporter / Mersiha Bajrić-Bešić</a> · <a href="https://tztz.ba/ba/tuzla-uskoro-u-novodisnjem-ruhu-pocelo-ukrasavanje-grada/" target="_blank" rel="noopener">Source: Tuzla Tourist Board</a>' data-credit-de='<a href="https://tztz.ba/ba/tuzla-uskoro-u-novodisnjem-ruhu-pocelo-ukrasavanje-grada/" target="_blank" rel="noopener">Foto: BH Reporter / Mersiha Bajrić-Bešić</a> · <a href="https://tztz.ba/ba/tuzla-uskoro-u-novodisnjem-ruhu-pocelo-ukrasavanje-grada/" target="_blank" rel="noopener">Quelle: Tourismusverband Tuzla</a>' aria-hidden="false">
@@ -2684,5 +2707,5 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
 
 
 
-</body>
+  <script src="./new-year-2027.js?v=20261221-01" defer></script>\n</body>
 </html>
