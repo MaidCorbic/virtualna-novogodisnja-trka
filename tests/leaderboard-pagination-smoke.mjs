@@ -70,6 +70,8 @@ try {
         headerColor: header ? getComputedStyle(header).color : "",
         nameColor: name ? getComputedStyle(name).color : "",
         nameWeight: name ? getComputedStyle(name).fontWeight : "",
+        nameText: name ? name.textContent.trim() : "",
+        nameTextOverflow: name ? getComputedStyle(name).textOverflow : "",
         lightPalette: root.dataset.palette === "light" || root.dataset.theme === "light"
       };
     });
@@ -119,6 +121,28 @@ try {
         "leaderboard-1440: every column header is visible");
       assert.ok(desktopLayout.cells.every(cell => cell.display !== "none" && cell.visibility !== "hidden" && cell.width > 0 && cell.height > 0),
         "leaderboard-1440: every participant field is visible");
+      const participantNameLayout = await page.locator("#poredak .leaderboard-name-and-bib").first().evaluate(group => {
+        const name = group.querySelector(".leaderboard-participant-name");
+        const cell = group.closest("td");
+        return {
+          groupWidth: group.getBoundingClientRect().width,
+          cellWidth: cell.getBoundingClientRect().width,
+          flexWrap: getComputedStyle(group).flexWrap,
+          nameWidth: name.getBoundingClientRect().width,
+          nameScrollWidth: name.scrollWidth,
+          nameTextOverflow: getComputedStyle(name).textOverflow,
+          nameText: name.textContent.trim()
+        };
+      });
+      assert.ok(participantNameLayout.cellWidth >= 285,
+        "leaderboard-1440: participant column has enough room for names and controls");
+      assert.equal(participantNameLayout.flexWrap, "wrap",
+        "leaderboard-1440: participant controls can wrap below the full name");
+      assert.ok(participantNameLayout.nameWidth > 0 &&
+        participantNameLayout.nameScrollWidth <= participantNameLayout.nameWidth + 1,
+        "leaderboard-1440: participant name is fully visible without clipping");
+      assert.notEqual(participantNameLayout.nameTextOverflow, "ellipsis",
+        "leaderboard-1440: participant name is not shortened with an ellipsis");
       await mkdir("artifacts", { recursive: true });
       await page.locator("#poredak").screenshot({ path: "artifacts/public-leaderboard-desktop-1440.png" });
     }
