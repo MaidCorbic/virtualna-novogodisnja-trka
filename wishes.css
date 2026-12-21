@@ -176,3 +176,14 @@
   .wishes-toolbar{grid-template-columns:1fr}
   .wishes-search-label{grid-column:auto}
 }
+
+
+/* Native share action fits alongside community reactions. */
+.wish-share{
+  display:inline-flex;align-items:center;justify-content:center;min-height:36px;
+  padding:6px 12px;border:1px solid #c7b58f;border-radius:999px;
+  background:#f4ead4;color:#354b60;font:800 11px/1 Inter,system-ui,sans-serif;
+  cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease
+}
+.wish-share:hover{transform:translateY(-1px);border-color:#ad8b4e;background:#fff5df}
+.wish-share:focus-visible{outline:3px solid #b98b3d;outline-offset:3px}
