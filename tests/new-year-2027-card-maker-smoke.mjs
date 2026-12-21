@@ -27,6 +27,10 @@ try {
     await maker.waitFor({ state: "visible" });
     await page.locator("#ny27-custom-message").fill("Neka 2027. bude godina hrabrih odluka i dobrih ljudi.");
     await page.locator("#ny27-custom-name").fill("Tuzla");
+    for (const theme of ["blue", "red", "violet", "orange", "ice", "pink", "mono"]) {
+      await page.locator("#ny27-custom-theme").selectOption(theme);
+      assert.ok(await page.locator("#ny27-card").evaluate(node => getComputedStyle(node.querySelector(".ny27-card-front")).backgroundColor), width + "px: theme " + theme + " renders");
+    }
     await page.locator("#ny27-custom-theme").selectOption("blue");
     assert.equal(await page.locator("#ny27-card-message").textContent(), "Neka 2027. bude godina hrabrih odluka i dobrih ljudi.");
     assert.equal(await page.locator("#ny27-card-signature").textContent(), "— Tuzla");
@@ -38,6 +42,7 @@ try {
     assert.equal(await greetingCard.evaluate(node => node.classList.contains("is-flipped")), true, width + "px: ArrowRight flips the greeting card");
     await page.keyboard.press("Enter");
     assert.equal(await greetingCard.evaluate(node => node.classList.contains("is-flipped")), false, width + "px: Enter flips the greeting card back");
+    assert.equal(await page.locator("#ny27-custom-theme option").count(), 8, width + "px: eight greeting themes are available");
 
     const layout = await page.evaluate(() => {
       const section = document.querySelector(".ny27-maker");

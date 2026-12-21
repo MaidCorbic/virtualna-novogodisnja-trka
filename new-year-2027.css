@@ -45,3 +45,14 @@
 .ny27-maker-actions button:disabled{opacity:.6;cursor:wait}
 .ny27-maker-status{min-height:20px;margin:4px 0 0;color:#d7ff00;font-size:12px}
 @media(max-width:760px){.ny27-maker{grid-template-columns:1fr;margin-top:56px;padding:20px}.ny27-maker-actions{display:grid;grid-template-columns:1fr}.ny27-maker-actions button{width:100%}}
+
+
+/* Expanded 2027 palette and tactile action controls. */
+.ny27-btn,.ny27-control{position:relative;isolation:isolate;transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease}
+.ny27-btn{box-shadow:5px 5px 0 var(--ny-blue),9px 9px 0 rgba(215,255,0,.13)}
+.ny27-btn:hover:not(:disabled){transform:translate(-2px,-2px) rotate(-1deg);box-shadow:8px 8px 0 var(--ny-blue),12px 12px 0 rgba(215,255,0,.13)}
+.ny27-btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ny-blue)}
+.ny27-control{display:grid;place-items:center;border:2px solid var(--ny-acid);box-shadow:4px 4px 0 var(--ny-blue);font-weight:1000}
+.ny27-control:hover{transform:translateY(-3px) rotate(-6deg);background:var(--ny-acid);color:var(--ny-ink);box-shadow:7px 7px 0 var(--ny-blue)}
+.ny27-control:active{transform:translateY(1px) rotate(0);box-shadow:2px 2px 0 var(--ny-blue)}
+@media(prefers-reduced-motion:reduce){.ny27-btn,.ny27-control{transition:none}.ny27-btn:hover,.ny27-control:hover{transform:none}}

@@ -76,6 +76,12 @@ try {
     const card = page.locator(".wish-card").first();
     await card.waitFor({ state: "visible", timeout: 20000 });
     assert.match(await card.locator(".wish-card-text").textContent(), /više zdravlja/);
+    const rotation = card.locator(".wish-card-tools button[aria-label*=\"Rotiraj\"]");
+    await rotation.click();
+    const rotationState = await card.evaluate(node => ({ angle: node.dataset.wallRotation, tilt: node.style.getPropertyValue("--wish-tilt") }));
+    assert.equal(rotationState.angle, "2", width + "px: wish note rotation advances by two degrees");
+    assert.equal(rotationState.tilt, "2deg", width + "px: wish note tilt is applied to the card");
+    assert.ok(await page.locator(".wishes-dialog .new-year-wishes").evaluate(node => getComputedStyle(node, "::after").backgroundImage.includes("radial-gradient")), width + "px: dot texture is applied");
 
     const layout = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
