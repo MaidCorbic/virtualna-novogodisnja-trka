@@ -1225,45 +1225,13 @@ html[data-theme="light"] body #glavni-sadrzaj #rezultati #poredak.public-leaderb
 }
 
 
-/* Final single-line participant names at every viewport. Supporting badges and
-   action buttons may wrap, but a person's name must never break between letters. */
-html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(2) .leaderboard-name-and-bib {
-  display: inline-flex !important;
-  flex-flow: row wrap !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  column-gap: 8px !important;
-  row-gap: 6px !important;
-  white-space: normal !important;
-  word-break: normal !important;
-  overflow-wrap: normal !important;
-}
+/* Final override: participant names stay on one line; adjacent controls wrap beneath. */
 html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(2) .leaderboard-participant-name,
 html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(2) .leaderboard-participant-name * {
-  display: inline !important;
-  flex: 0 0 auto !important;
-  width: max-content !important;
-  max-width: none !important;
-  min-width: 0 !important;
   white-space: nowrap !important;
   overflow-wrap: normal !important;
   word-break: keep-all !important;
   hyphens: none !important;
   text-overflow: clip !important;
-  line-height: 1.35 !important;
   writing-mode: horizontal-tb !important;
-}
-html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(2) .leaderboard-bib-number,
-html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(2) .leaderboard-finisher-badge,
-html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(2) .leaderboard-diploma-icon,
-html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(2) .leaderboard-bib-download {
-  flex: 0 0 auto !important;
-}
-@media (max-width: 900px) {
-  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(2) .leaderboard-participant-name {
-    font-size: 10px !important;
-    line-height: 1.35 !important;
-  }
 }
