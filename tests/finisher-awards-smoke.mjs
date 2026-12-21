@@ -20,7 +20,7 @@ try {
     });
     const page = await context.newPage();
     const pageErrors = [];
-    page.on("pageerror", error => pageErrors.push(error.message));
+    page.on("pageerror", error => pageErrors.push(error.stack || error.message));
 
     const response = await page.goto(new URL("index.html", base).toString(), {
       waitUntil: "domcontentloaded",
