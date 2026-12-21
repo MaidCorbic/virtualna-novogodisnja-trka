@@ -89,8 +89,17 @@ try {
     assert.match(csvText, /Broj učesnika/);
     assert.match(csvText, /Ove godine želim više zdravlja/);
     assert.match(csvText, /2027/);
-    assert.match(csvText, /\x27=HYPERLINK/);
+    assert.match(csvText, /'=HYPERLINK/);
     assert.doesNotMatch(csvText, /,"=HYPERLINK/);
+
+    await page.locator(".wishes-filter").selectOption("heart");
+    assert.equal(await page.locator(".wish-card").count(), 1, width + "px: reaction filter updates the visible list");
+    const filteredDownload = page.waitForEvent("download");
+    await page.locator(".wishes-export-visible").click();
+    const filteredCsv = await filteredDownload;
+    const filteredText = await readFile(await filteredCsv.path(), "utf8");
+    assert.match(filteredText, /više zdravlja/);
+    assert.doesNotMatch(filteredText, /HYPERLINK/);
 
     await page.screenshot({ path: `artifacts/new-year-wishes-${width}.png`, fullPage: false });
     await context.close();
