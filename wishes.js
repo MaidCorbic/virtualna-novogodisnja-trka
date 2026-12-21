@@ -1,7 +1,14 @@
 import { raceSupabase } from "./supabase-client.js";
 
 const host = document.querySelector("#zid-zelja");
-if (host) {
+const wishesDialog = document.querySelector("#new-year-wishes-dialog");
+const wishesLauncher = document.querySelector("#wishes-launcher");
+const wishesClose = document.querySelector("#wishes-dialog-close");
+if (host && wishesDialog && wishesLauncher && wishesClose) {
+  const openWishes = () => { if (!wishesDialog.open) wishesDialog.showModal(); };
+  wishesLauncher.addEventListener("click", openWishes);
+  wishesClose.addEventListener("click", () => wishesDialog.close());
+  wishesDialog.addEventListener("click", event => { if (event.target === wishesDialog) wishesDialog.close(); });
   const form = host.querySelector("#new-year-wish-form");
   const wrap = host.querySelector("#new-year-wish-form-wrap");
   const status = host.querySelector("#new-year-wish-status");
@@ -355,8 +362,14 @@ if (host) {
     if (error) {
       loading = false;
       updateLoadMore();
-      if (reset) grid.replaceChildren(el("p", "wishes-empty", "Zid želja trenutno nije dostupan."));
-      else say("Nije moguće učitati dodatne želje. Pokušaj ponovo.", true);
+      if (reset) {
+        count.textContent = "—";
+        const triggerCount = document.querySelector("#new-year-wishes-trigger-count");
+        if (triggerCount) triggerCount.textContent = "—";
+        resultsSummary.textContent = "Objave trenutno nisu dostupne.";
+        grid.replaceChildren(el("p", "wishes-empty", "Zid želja se trenutno aktivira. Pokušaj ponovo malo kasnije."));
+        say("Trenutno nije moguće učitati objavljene želje.", true);
+      } else say("Nije moguće učitati dodatne želje. Pokušaj ponovo.", true);
       return false;
     }
     const next = Array.isArray(data?.wishes) ? data.wishes : [];
@@ -364,6 +377,8 @@ if (host) {
     totalWishes = Number(data?.total) || 0;
     loading = false;
     count.textContent = String(totalWishes);
+    const triggerCount = document.querySelector("#new-year-wishes-trigger-count");
+    if (triggerCount) triggerCount.textContent = String(totalWishes);
     render();
     return true;
   }
@@ -384,6 +399,7 @@ if (host) {
     const target = grid.querySelector("#" + targetId);
     if (!target) { say("Ova želja više nije dostupna ili nije objavljena.", true); return; }
     target.classList.add("wish-card-linked");
+    openWishes();
     target.scrollIntoView({ behavior: "smooth", block: "center" });
     target.setAttribute("tabindex", "-1");
     target.focus({ preventScroll: true });
@@ -433,5 +449,6 @@ if (host) {
   document.addEventListener("race-participant-session-ended", () => { wrap.hidden = true; });
   updateAuth();
   load().then(openSharedWish);
+  if (/^#zelja-[a-f0-9-]{36}$/i.test(window.location.hash)) openWishes();
 
 }
