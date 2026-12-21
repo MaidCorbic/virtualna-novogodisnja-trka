@@ -222,7 +222,9 @@ if (host) {
       const created = Date.parse(w.created_at || "");
       const age = Date.now() - created;
       const period = dateFilter.value;
-      const matchesDate = period === "all" || (Number.isFinite(created) && age >= 0 && age <= (period === "today" ? 86400000 : period === "week" ? 7 * 86400000 : 30 * 86400000));
+      const todayStart = new Date();
+      todayStart.setHours(0, 0, 0, 0);
+      const matchesDate = period === "all" || (Number.isFinite(created) && age >= 0 && (period === "today" ? created >= todayStart.getTime() : age <= (period === "week" ? 7 * 86400000 : 30 * 86400000)));
       return matchesText && matchesReaction && matchesDate;
     });
     if (sort.value === "popular") visible = [...visible].sort((a, b) => reactionTotal(b) - reactionTotal(a));
