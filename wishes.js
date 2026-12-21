@@ -673,6 +673,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
       } else {
         say("Tvoja želja je javno objavljena. Vrijeme za izmjenu od 15 minuta je isteklo.");
       }
+      render();
     } else {
       wrap.hidden = false;
       say("Možeš poslati jednu javnu želju za 2027.");
