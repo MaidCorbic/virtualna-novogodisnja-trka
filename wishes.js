@@ -1,5 +1,5 @@
 import { raceSupabase } from "./supabase-client.js";
-const host=document.querySelector("#new-year-wishes-wall");
+const host=document.querySelector("#zid-zelja");
 if(host){
  const form=host.querySelector("#new-year-wish-form"),wrap=host.querySelector("#new-year-wish-form-wrap"),status=host.querySelector("#new-year-wish-status"),textarea=host.querySelector("#new-year-wish-text"),grid=host.querySelector("#new-year-wishes-grid"),count=host.querySelector("#new-year-wishes-count");
  const auth=()=>{const a=window.raceParticipantChatSession;if(a?.code&&a?.token)return{code:String(a.code),token:String(a.token)};try{const s=JSON.parse(sessionStorage.getItem("vnt27-participant-session")||"null");if(s?.code&&s?.token)return{code:String(s.code),token:String(s.token)}}catch{}return null};
