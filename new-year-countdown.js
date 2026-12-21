@@ -127,6 +127,8 @@
   let height = 0;
   let raf = 0;
   let lastBurst = 0;
+  let lastFrameAt = 0;
+  const frameInterval = 1000 / 24;
   let bursts = [];
   let running = false;
   let visible = true;
@@ -187,7 +189,7 @@
     const y = height * (.12 + Math.random() * .46);
     const colors = ["#a8fff0", "#42e6ce", "#d7fff8", "#e9d49a", "#ffffff"];
     const particles = [];
-    const count = mobile.matches ? 30 : 46;
+    const count = mobile.matches ? 14 : 20;
     const phase = Math.random() * Math.PI * 2;
     for (let i = 0; i < count; i++) {
       const angle = phase + (Math.PI * 2 * i) / count + (Math.random() - .5) * .16;
@@ -203,12 +205,17 @@
       });
     }
     bursts.push(...particles);
-    const limit = mobile.matches ? 120 : 190;
+    const limit = mobile.matches ? 32 : 48;
     if (bursts.length > limit) bursts = bursts.slice(-limit);
   }
 
   function draw(now) {
     if (!running || !ctx) return;
+    if (now - lastFrameAt < frameInterval) {
+      raf = window.requestAnimationFrame(draw);
+      return;
+    }
+    lastFrameAt = now;
     // A light destination-out pass leaves short, natural-looking spark trails.
     ctx.globalCompositeOperation = "destination-out";
     ctx.globalAlpha = .19;
@@ -216,7 +223,7 @@
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = "lighter";
 
-    if (now - lastBurst > (mobile.matches ? 3100 : 2450)) {
+    if (now - lastBurst > (mobile.matches ? 6000 : 4800)) {
       createBurst();
       lastBurst = now;
     }
@@ -264,6 +271,7 @@
     running = true;
     resizeCanvas();
     lastBurst = 0;
+    lastFrameAt = 0;
     raf = window.requestAnimationFrame(draw);
   }
 
