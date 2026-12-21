@@ -71,3 +71,8 @@
 
 .wishes-dialog .wishes-toolbar button.wishes-export-visible{border-color:#080a0b;background:#3157ff;color:#fff}
 .wishes-dialog .wishes-toolbar button.wishes-export-visible:hover:not(:disabled){background:#080a0b;color:#d7ff00}
+
+/* Keep paper-note controls in the action row so they never cover export/share buttons. */
+.wishes-dialog .wish-card-tools{position:static;right:auto;bottom:auto;flex:0 0 auto;align-self:center;margin-left:auto}
+.wishes-dialog .wish-card-tools button{flex:0 0 36px}
+@media(max-width:560px){.wishes-dialog .wish-card-tools button{width:40px;height:40px;flex-basis:40px}}
