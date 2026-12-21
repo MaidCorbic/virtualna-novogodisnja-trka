@@ -4,16 +4,16 @@ import { readFile } from "node:fs/promises";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const music = await readFile(new URL("../tuzla-music.js", import.meta.url), "utf8");
-const stylesheetLinks = [...html.matchAll(/<link\\b[^>]*rel=["']stylesheet["'][^>]*>/gi)].map(match => match[0]);
-const blockingStyles = stylesheetLinks.filter(link => !/\\bmedia=["']print["']/.test(link));
-const deferredStyles = stylesheetLinks.filter(link => /\\bmedia=["']print["']/.test(link));
+const stylesheetLinks = [...html.matchAll(/<link\b[^>]*>/gi)].map(match => match[0]).filter(link => /\brel=["']stylesheet["']/.test(link));
+const blockingStyles = stylesheetLinks.filter(link => !/\bmedia=["']print["']/.test(link));
+const deferredStyles = stylesheetLinks.filter(link => /\bmedia=["']print["']/.test(link));
 
-assert.ok(deferredStyles.length >= 60, `expected at least 60 non-render-blocking stylesheets, got ${deferredStyles.length}`);
-assert.ok(blockingStyles.length <= 15, `expected no more than 15 critical stylesheets, got ${blockingStyles.length}`);
+assert.ok(deferredStyles.length >= 60, "expected at least 60 non-render-blocking stylesheets, got " + deferredStyles.length);
+assert.ok(blockingStyles.length <= 15, "expected no more than 15 critical stylesheets, got " + blockingStyles.length);
 assert.ok((html.match(/<noscript><link rel="stylesheet"/g) || []).length >= 60, "deferred stylesheets must retain no-JS fallbacks");
 assert.match(music, /const videoId="Zi_XLOBDo_Y"/, "music player must use the official Billie Jean video");
-assert.match(music, /button\\.addEventListener\\(["']click["']/, "music must start only after an explicit click");
-assert.match(music, /youtube-nocookie\\.com\\/embed\\//, "music must use the privacy-enhanced official YouTube embed");
+assert.match(music, /button\.addEventListener\(["']click["']/, "music must start only after an explicit click");
+assert.match(music, /youtube-nocookie\.com\/embed\//, "music must use the privacy-enhanced official YouTube embed");
 
 const browser = await chromium.launch({ headless: true });
 try {
@@ -29,4 +29,4 @@ try {
 } finally {
   await browser.close();
 }
-console.log(`Performance and music smoke checks passed: ${deferredStyles.length} deferred styles, ${blockingStyles.length} critical styles.`);
+console.log("Performance and music smoke checks passed: " + deferredStyles.length + " deferred styles, " + blockingStyles.length + " critical styles.");
