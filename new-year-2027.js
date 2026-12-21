@@ -79,56 +79,43 @@
   themeInput.addEventListener('change', updateCardPreview);
   updateCardPreview();
 
+  // Export the same rendered HTML card face used by the live preview.
   const createCardBlob = async () => {
-    const content = getCardContent();
-    const canvas = document.createElement('canvas');
-    canvas.width = 1080;
-    canvas.height = 1350;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) throw new Error('Canvas nije dostupan.');
-    ctx.fillStyle = '#080a0b';
-    ctx.fillRect(0, 0, 1080, 1350);
-    // Subtle printed halftone texture ties exported cards to the on-screen street-wall aesthetic.
-    ctx.fillStyle = 'rgba(8,10,11,.13)';
-    for (let y = 94; y < 1260; y += 24) for (let x = 94; x < 1010; x += 24) {
-      ctx.beginPath(); ctx.arc(x, y, 1.7, 0, Math.PI * 2); ctx.fill();
+    const front = card.querySelector('.ny27-card-front');
+    const rect = front.getBoundingClientRect();
+    if (!rect.width || !rect.height) throw new Error('Čestitka nije vidljiva za izvoz.');
+    const scale = 1080 / rect.width;
+    const clone = front.cloneNode(true);
+    const computed = getComputedStyle(front);
+    const wrapper = document.createElement('div');
+    wrapper.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
+    wrapper.style.cssText = 'position:relative;overflow:hidden;width:' + rect.width + 'px;height:' + rect.height + 'px;background:' + computed.backgroundColor + ';color:' + computed.color + ';font-family:' + computed.fontFamily + ';';
+    clone.style.position = 'absolute';
+    clone.style.inset = '0';
+    clone.style.width = '100%';
+    clone.style.height = '100%';
+    clone.style.transform = 'none';
+    clone.style.margin = '0';
+    wrapper.append(clone);
+    const serialized = new XMLSerializer().serializeToString(wrapper);
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="' + Math.round(rect.height * scale) + '" viewBox="0 0 ' + rect.width + ' ' + rect.height + '"><foreignObject width="100%" height="100%">' + serialized + '</foreignObject></svg>';
+    const svgBlob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+    const sourceUrl = URL.createObjectURL(svgBlob);
+    try {
+      const image = new Image();
+      image.decoding = 'sync';
+      image.src = sourceUrl;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = Math.round(rect.height * scale);
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('Canvas nije dostupan.');
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      return await new Promise((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('PNG izvoz nije uspio.')), 'image/png'));
+    } finally {
+      URL.revokeObjectURL(sourceUrl);
     }
-    ctx.fillStyle = content.theme.background;
-    ctx.fillRect(58, 58, 964, 1234);
-    ctx.strokeStyle = '#080a0b';
-    ctx.lineWidth = 5;
-    ctx.strokeRect(82, 82, 916, 1186);
-    ctx.fillStyle = content.theme.foreground;
-    ctx.font = '900 34px Arial, sans-serif';
-    ctx.fillText('TUZLA / NOVA GODINA', 112, 160);
-    ctx.font = '1000 250px Arial, sans-serif';
-    ctx.fillText('2027', 100, 490);
-    ctx.font = '1000 74px Arial, sans-serif';
-    ctx.fillText('NOVA GODINA.', 105, 660);
-    const words = content.message.split(/\s+/);
-    let lines = [];
-    let messageFontSize = 58;
-    do {
-      lines = [];
-      let line = '';
-      ctx.font = '800 ' + messageFontSize + 'px Arial, sans-serif';
-      for (const word of words) {
-        const candidate = line ? line + ' ' + word : word;
-        if (ctx.measureText(candidate).width > 820 && line) {
-          lines.push(line);
-          line = word;
-        } else line = candidate;
-      }
-      if (line) lines.push(line);
-      if (lines.length > 3) messageFontSize -= 2;
-    } while (lines.length > 3 && messageFontSize > 32);
-    ctx.font = '800 ' + messageFontSize + 'px Arial, sans-serif';
-    lines.slice(0, 3).forEach((value, index) => ctx.fillText(value, 108, 790 + index * 78));
-    ctx.font = '900 40px Arial, sans-serif';
-    ctx.fillText(content.name ? '— ' + content.name : 'JEDNA ZELJA. JEDNA ZAJEDNICA.', 108, 1115);
-    ctx.font = '700 26px Arial, sans-serif';
-    ctx.fillText('VIRTUALNA NOVOGODISNJA TRKA / TUZLA', 108, 1200);
-    return await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
   };
   const saveOrShare = async (share) => {
     const button = share ? root.querySelector('#ny27-share-custom') : root.querySelector('#ny27-download');
