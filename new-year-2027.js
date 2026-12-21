@@ -87,17 +87,23 @@
     ctx.font = '1000 74px Arial, sans-serif';
     ctx.fillText('NOVA GODINA.', 105, 660);
     const words = content.message.split(/\s+/);
-    const lines = [];
-    let line = '';
-    ctx.font = '800 58px Arial, sans-serif';
-    for (const word of words) {
-      const candidate = line ? line + ' ' + word : word;
-      if (ctx.measureText(candidate).width > 820 && line) {
-        lines.push(line);
-        line = word;
-      } else line = candidate;
-    }
-    if (line) lines.push(line);
+    let lines = [];
+    let messageFontSize = 58;
+    do {
+      lines = [];
+      let line = '';
+      ctx.font = '800 ' + messageFontSize + 'px Arial, sans-serif';
+      for (const word of words) {
+        const candidate = line ? line + ' ' + word : word;
+        if (ctx.measureText(candidate).width > 820 && line) {
+          lines.push(line);
+          line = word;
+        } else line = candidate;
+      }
+      if (line) lines.push(line);
+      if (lines.length > 3) messageFontSize -= 2;
+    } while (lines.length > 3 && messageFontSize > 32);
+    ctx.font = '800 ' + messageFontSize + 'px Arial, sans-serif';
     lines.slice(0, 3).forEach((value, index) => ctx.fillText(value, 108, 790 + index * 78));
     ctx.font = '900 40px Arial, sans-serif';
     ctx.fillText(content.name ? '— ' + content.name : 'JEDNA ZELJA. JEDNA ZAJEDNICA.', 108, 1115);
