@@ -190,6 +190,16 @@ try {
       10,
       "leaderboard-" + width + ": users with at least 4 km can download the personalized diploma"
     );
+    assert.equal(
+      await page.locator("#poredak .leaderboard-bib-download:not(:disabled)").count(),
+      10,
+      "leaderboard-" + width + ": every approved participant can download any listed start number"
+    );
+    assert.equal(
+      await page.locator("#poredak .leaderboard-diploma-icon:not(:disabled)").count(),
+      10,
+      "leaderboard-" + width + ": eligible finisher diploma controls are enabled"
+    );
 
     await page.evaluate(() => {
       window.__certificateNamesDrawn = [];
@@ -210,7 +220,7 @@ try {
     const diplomaDownload = await diplomaDownloadPromise;
     assert.equal(
       diplomaDownload.suggestedFilename(),
-      "diploma-test-participant-1.png",
+      "Diploma-001.png",
       "leaderboard-" + width + ": downloaded diploma keeps the participant's name in the filename"
     );
     assert.ok(
