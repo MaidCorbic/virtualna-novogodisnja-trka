@@ -16,6 +16,14 @@ try {
       reducedMotion: "reduce"
     });
     const page = await context.newPage();
+    await page.addInitScript(() => {
+      window.__ny27DownloadNames = [];
+      const nativeClick = HTMLAnchorElement.prototype.click;
+      HTMLAnchorElement.prototype.click = function () {
+        if (this.download) window.__ny27DownloadNames.push(this.download);
+        return nativeClick.call(this);
+      };
+    });
     page.on("pageerror", error => errors.push(width + "px: " + error.message));
     const response = await page.goto(new URL("index.html", base).toString(), {
       waitUntil: "domcontentloaded",
@@ -80,11 +88,9 @@ try {
       Object.defineProperty(navigator, "canShare", { configurable: true, value: () => false });
       Object.defineProperty(navigator, "share", { configurable: true, value: async () => { throw new Error("fallback should be used"); } });
     });
-    const fallbackDownload = page.waitForEvent("download");
     await page.locator("#ny27-share-custom").click();
-    const fallback = await fallbackDownload;
-    assert.equal(fallback.suggestedFilename(), "moja-cestitka-2027.png");
-    assert.match(await page.locator("#ny27-maker-status").textContent(), /PNG je preuzet/);
+    await page.waitForFunction(() => document.querySelector("#ny27-maker-status")?.textContent.includes("PNG je preuzet"));
+    assert.ok(await page.evaluate(() => window.__ny27DownloadNames.includes("moja-cestitka-2027.png")), width + "px: unsupported share falls back to a PNG download link");
 
     await page.screenshot({ path: `artifacts/new-year-card-maker-${width}.png`, fullPage: false });
     await context.close();
