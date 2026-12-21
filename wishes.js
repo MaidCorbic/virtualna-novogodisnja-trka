@@ -291,7 +291,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     }
     const csvCell = value => {
       const raw = String(value ?? "");
-      const safe = /^[\\s]*[=+\\-@]/.test(raw) ? "'" + raw : raw;
+      const safe = /^[\s]*[=+\-@]/.test(raw) ? "'" + raw : raw;
       return '"' + safe.replace(/"/g, '""') + '"';
     };
     const rows = [
