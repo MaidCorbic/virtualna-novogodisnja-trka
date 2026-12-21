@@ -86,16 +86,34 @@
     if (!rect.width || !rect.height) throw new Error('Čestitka nije vidljiva za izvoz.');
     const scale = 1080 / rect.width;
     const clone = front.cloneNode(true);
+    const inlineComputedStyles = (source, target) => {
+      const computedStyle = getComputedStyle(source);
+      const declarations = [];
+      for (let index = 0; index < computedStyle.length; index += 1) {
+        const property = computedStyle[index];
+        declarations.push(property + ':' + computedStyle.getPropertyValue(property));
+      }
+      target.setAttribute('style', declarations.join(';'));
+      Array.from(source.children).forEach((child, index) => {
+        if (target.children[index]) inlineComputedStyles(child, target.children[index]);
+      });
+    };
+    // SVG foreignObject is an isolated document in several browsers: inline the full
+    // computed style tree so the exported artwork uses exactly the preview's typography,
+    // spacing, borders, colors, shadows and responsive layout.
+    inlineComputedStyles(front, clone);
     const computed = getComputedStyle(front);
     const wrapper = document.createElement('div');
     wrapper.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
     wrapper.style.cssText = 'position:relative;overflow:hidden;width:' + rect.width + 'px;height:' + rect.height + 'px;background:' + computed.backgroundColor + ';color:' + computed.color + ';font-family:' + computed.fontFamily + ';';
     clone.style.position = 'absolute';
-    clone.style.inset = '0';
-    clone.style.width = '100%';
-    clone.style.height = '100%';
+    clone.style.left = '0';
+    clone.style.top = '0';
+    clone.style.width = rect.width + 'px';
+    clone.style.height = rect.height + 'px';
     clone.style.transform = 'none';
     clone.style.margin = '0';
+    clone.style.backfaceVisibility = 'visible';
     wrapper.append(clone);
     const serialized = new XMLSerializer().serializeToString(wrapper);
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="' + Math.round(rect.height * scale) + '" viewBox="0 0 ' + rect.width + ' ' + rect.height + '"><foreignObject width="100%" height="100%">' + serialized + '</foreignObject></svg>';
