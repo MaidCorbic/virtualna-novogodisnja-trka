@@ -61,6 +61,28 @@ try {
       null,
       { timeout: 15000 }
     );
+    const leaderboardVisual = await page.locator("#poredak").evaluate(section => {
+      const header = section.querySelector(".leaderboard-table thead th");
+      const name = section.querySelector(".leaderboard-table tbody tr.leaderboard-participant-row td:nth-child(2) .leaderboard-participant-name");
+      const root = document.documentElement;
+      return {
+        headerBackground: header ? getComputedStyle(header).backgroundColor : "",
+        headerColor: header ? getComputedStyle(header).color : "",
+        nameColor: name ? getComputedStyle(name).color : "",
+        nameWeight: name ? getComputedStyle(name).fontWeight : "",
+        lightPalette: root.dataset.palette === "light" || root.dataset.theme === "light"
+      };
+    });
+    assert.equal(leaderboardVisual.headerBackground, "rgb(23, 59, 89)",
+      "leaderboard-" + width + ": column header row uses the dark-blue band");
+    assert.equal(leaderboardVisual.headerColor, "rgb(242, 198, 109)",
+      "leaderboard-" + width + ": header labels use readable ochre text");
+    assert.equal(leaderboardVisual.nameColor,
+      leaderboardVisual.lightPalette ? "rgb(135, 87, 13)" : "rgb(242, 198, 109)",
+      "leaderboard-" + width + ": participant names use high-contrast ochre text in the active palette");
+    assert.equal(leaderboardVisual.nameWeight, "900",
+      "leaderboard-" + width + ": participant names remain strongly emphasized");
+
     if (!mobile) {
       const desktopLayout = await page.locator("#poredak .leaderboard-table-wrap").evaluate(wrap => {
         const table = wrap.querySelector("table");
