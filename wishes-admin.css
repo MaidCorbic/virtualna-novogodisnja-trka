@@ -1,1 +1,39 @@
-#admin-new-year-wishes .wish-admin-copy{min-width:260px;max-width:560px;white-space:pre-wrap;overflow-wrap:anywhere}#admin-new-year-wishes .wishes-admin-toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:14px 0}#admin-new-year-wishes .wishes-admin-toolbar select{min-height:40px;padding:8px 12px;border:1px solid var(--admin-border,#dce4eb);border-radius:9px;background:var(--admin-card,#fff);color:inherit}#admin-wishes-status[data-error=true]{color:#b42318}
+/* Admin moderation panel — aligned with the admin design tokens */
+#admin-new-year-wishes{scroll-margin-top:90px}
+#admin-new-year-wishes .section-heading{align-items:flex-start;gap:16px}
+#admin-new-year-wishes .section-heading .intro{max-width:620px;margin:7px 0 0;color:var(--muted,#758396);font-size:13px;line-height:1.6}
+#admin-new-year-wishes .wishes-admin-toolbar{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+ margin:16px 0;padding:12px 14px;border:1px solid var(--line,#e1e7ee);
+ border-radius:13px;background:var(--paper-soft,#f8fafc)
+}
+#admin-new-year-wishes .wishes-admin-toolbar label{display:flex;align-items:center;gap:10px;color:var(--ink-soft,#34495e);font-weight:700}
+#admin-new-year-wishes .wishes-admin-toolbar select{
+ min-height:40px;min-width:160px;padding:8px 34px 8px 12px;
+ border:1px solid var(--line,#e1e7ee);border-radius:9px;
+ background:var(--paper,#fff);color:var(--ink,#14263a)
+}
+#admin-new-year-wishes .table-wrap{overflow-x:auto;border:1px solid var(--line,#e1e7ee);border-radius:13px}
+#admin-new-year-wishes table{width:100%;min-width:700px;border-collapse:separate;border-spacing:0}
+#admin-new-year-wishes th{position:sticky;top:0;z-index:1;background:var(--paper-soft,#f8fafc);color:var(--muted,#758396);font-size:10px;letter-spacing:.07em;text-transform:uppercase}
+#admin-new-year-wishes th,#admin-new-year-wishes td{padding:13px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line,#e1e7ee)}
+#admin-new-year-wishes tbody tr:last-child td{border-bottom:0}
+#admin-new-year-wishes tbody tr:hover{background:color-mix(in srgb,var(--paper-soft,#f8fafc) 72%,transparent)}
+#admin-new-year-wishes td:first-child{min-width:145px}
+#admin-new-year-wishes td:first-child strong{display:block;color:var(--ink,#14263a);font-size:12px}
+#admin-new-year-wishes td:first-child small{display:block;margin-top:4px;color:var(--muted,#758396);font-size:11px}
+#admin-new-year-wishes .wish-admin-copy{min-width:260px;max-width:560px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink-soft,#34495e);line-height:1.6}
+#admin-new-year-wishes td:nth-child(3){min-width:115px;color:var(--muted,#758396);font-size:12px;font-weight:750}
+#admin-new-year-wishes .row-actions{display:flex;flex-wrap:wrap;gap:7px;min-width:210px}
+#admin-new-year-wishes .row-actions .button{min-height:34px;padding:7px 11px;font-size:11px}
+#admin-wishes-status{margin:0;font-size:12px}
+#admin-wishes-status[data-error=true]{color:var(--red,#b42318)}
+#admin-wishes-status:not([data-error=true]){color:var(--muted,#758396)}
+@media(max-width:700px){
+ #admin-new-year-wishes .section-heading{display:flex;flex-direction:column}
+ #admin-new-year-wishes .wishes-admin-toolbar{align-items:stretch}
+ #admin-new-year-wishes .wishes-admin-toolbar label{justify-content:space-between}
+ #admin-new-year-wishes .wishes-admin-toolbar select{flex:1;min-width:0}
+ #admin-new-year-wishes .table-wrap{margin-inline:-2px}
+}
+@media(prefers-reduced-motion:reduce){#admin-new-year-wishes *{scroll-behavior:auto!important;transition:none!important}}
