@@ -824,6 +824,7 @@ async function loadAverageRunnerPace(){
 
 async function loadDashboardSummary(){
  const {data,error}=await raceSupabase.rpc("admin_dashboard_summary");if(error)throw error;dashboardSummary=data||{};
+ try{await loadAverageRunnerPace();}catch(paceError){console.warn("Average running pace could not be refreshed.",paceError);}
 }
 
 
