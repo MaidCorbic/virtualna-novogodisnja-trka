@@ -45,6 +45,11 @@ jobs:
       - name: Run New Year wishes wall contract checks
         if: always()
         run: node tests/new-year-wishes-smoke.mjs
+      - name: Run New Year wishes PNG and CSV browser checks
+        if: always()
+        run: |
+          mkdir -p artifacts
+          BASE_URL=http://127.0.0.1:4173/ node tests/new-year-wishes-browser-smoke.mjs
       - name: Run New Year 2027 card maker desktop and mobile checks
         if: always()
         run: |

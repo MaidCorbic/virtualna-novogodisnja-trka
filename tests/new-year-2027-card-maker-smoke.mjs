@@ -31,6 +31,13 @@ try {
     assert.equal(await page.locator("#ny27-card-message").textContent(), "Neka 2027. bude godina hrabrih odluka i dobrih ljudi.");
     assert.equal(await page.locator("#ny27-card-signature").textContent(), "— Tuzla");
     assert.equal(await page.locator("#ny27-card").evaluate(node => getComputedStyle(node.querySelector(".ny27-card-front")).backgroundColor), "rgb(49, 87, 255)");
+    const greetingCard = page.locator("#ny27-card");
+    assert.equal(await greetingCard.getAttribute("tabindex"), "0", width + "px: greeting card is keyboard focusable");
+    await greetingCard.focus();
+    await page.keyboard.press("ArrowRight");
+    assert.equal(await greetingCard.evaluate(node => node.classList.contains("is-flipped")), true, width + "px: ArrowRight flips the greeting card");
+    await page.keyboard.press("Enter");
+    assert.equal(await greetingCard.evaluate(node => node.classList.contains("is-flipped")), false, width + "px: Enter flips the greeting card back");
 
     const layout = await page.evaluate(() => {
       const section = document.querySelector(".ny27-maker");

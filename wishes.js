@@ -61,6 +61,94 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     if (value !== undefined) node.textContent = String(value);
     return node;
   };
+
+  // Create a share-ready image locally; no participant data beyond the public bib number is included.
+  const downloadWishCard = wish => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1080;
+    canvas.height = 1350;
+    const context = canvas.getContext("2d");
+    if (!context) {
+      say("Izvoz slike nije podržan u ovom pregledniku.", true);
+      return;
+    }
+    context.fillStyle = "#080a0b";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.fillStyle = "#d7ff00";
+    context.fillRect(64, 64, 952, 1222);
+    context.fillStyle = "#080a0b";
+    context.fillRect(92, 92, 896, 1166);
+    context.fillStyle = "#3157ff";
+    context.fillRect(92, 92, 896, 18);
+    context.fillStyle = "#d7ff00";
+    context.font = "900 25px Inter, system-ui, sans-serif";
+    context.fillText("TUZLA / VIRTUALNA NOVOGODIŠNJA TRKA", 140, 190);
+    context.fillStyle = "#f4f0e6";
+    context.font = "900 76px Inter, system-ui, sans-serif";
+    context.fillText("JEDNA ŽELJA.", 140, 330);
+    context.fillStyle = "#d7ff00";
+    context.fillText("NOVA GODINA.", 140, 420);
+    context.fillStyle = "#f4f0e6";
+    const words = String(wish.wish_text || "").trim().split(/\s+/).filter(Boolean);
+    let fontSize = 48;
+    let lines = [];
+    do {
+      context.font = "700 " + fontSize + "px Inter, system-ui, sans-serif";
+      lines = [];
+      let line = "";
+      for (const word of words) {
+        const candidate = line ? line + " " + word : word;
+        if (context.measureText(candidate).width > 790 && line) {
+          lines.push(line);
+          line = word;
+        } else line = candidate;
+      }
+      if (line) lines.push(line);
+      if (lines.length > 7) fontSize -= 2;
+    } while (lines.length > 7 && fontSize > 28);
+    context.font = "700 " + fontSize + "px Inter, system-ui, sans-serif";
+    const lineHeight = 66;
+    lines.slice(0, 8).forEach((item, index) => {
+      context.fillText(item, 140, 540 + index * lineHeight, 790);
+    });
+    if (lines.length > 8) context.fillText("…", 140, 540 + 8 * lineHeight);
+    context.fillStyle = "#d7ff00";
+    context.fillRect(140, 1110, 800, 3);
+    context.fillStyle = "#f4f0e6";
+    context.font = "800 26px Inter, system-ui, sans-serif";
+    context.fillText("UČESNIK #" + String(wish.bib_number), 140, 1175);
+    context.fillStyle = "#aeb5b2";
+    context.font = "600 20px Inter, system-ui, sans-serif";
+    context.fillText("SRETNA 2027. / TUZLA", 140, 1220);
+    const save = blob => {
+      if (!blob) {
+        say("Nije moguće pripremiti PNG sliku.", true);
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const link = el("a");
+      link.href = url;
+      link.download = "zelja-2027-" + String(wish.bib_number) + ".png";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      say("PNG kartica želje je preuzeta.");
+    };
+    if (typeof canvas.toBlob === "function") canvas.toBlob(save, "image/png");
+    else {
+      try {
+        const dataUrl = canvas.toDataURL("image/png");
+        const link = el("a");
+        link.href = dataUrl;
+        link.download = "zelja-2027-" + String(wish.bib_number) + ".png";
+        document.body.append(link);
+        link.click();
+        link.remove();
+        say("PNG kartica želje je preuzeta.");
+      } catch { say("Nije moguće izvesti PNG sliku.", true); }
+    }
+  };
   const say = (value, error = false) => {
     status.textContent = value;
     status.dataset.error = String(error);
@@ -127,7 +215,9 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
         applyPosition();
       });
       tools.append(rotate, drag);
-      card.append(tools);
+      const reactions = card.querySelector(".wish-reactions");
+      if (reactions) reactions.append(tools);
+      else card.append(tools);
     });
   });
   wallObserver.observe(grid, { childList: true });
@@ -193,6 +283,41 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     URL.revokeObjectURL(url);
     say("Sačuvane želje su izvezene u tekstualnu datoteku.");
   });
+  let visibleWishes = [];
+  const exportVisible = el("button", "wishes-export-visible", "Izvezi prikazane CSV");
+  exportVisible.type = "button";
+  exportVisible.addEventListener("click", () => {
+    if (!visibleWishes.length) {
+      say("Nema prikazanih želja za CSV izvoz.", true);
+      return;
+    }
+    const csvCell = value => {
+      const raw = String(value ?? "");
+      const safe = /^[\s]*[=+\-@]/.test(raw) ? "'" + raw : raw;
+      return '"' + safe.replace(/"/g, '""') + '"';
+    };
+    const rows = [
+      ["Broj učesnika", "Datum objave", "Želja", "Srce", "Aplauz", "Zvjezdice"],
+      ...visibleWishes.map(w => [
+        w.bib_number,
+        w.created_at ? new Date(w.created_at).toLocaleString("bs-BA") : "",
+        w.wish_text,
+        Number(w.heart_count) || 0,
+        Number(w.clap_count) || 0,
+        Number(w.star_count) || 0
+      ])
+    ];
+    const csv = "\uFEFF" + rows.map(row => row.map(csvCell).join(",")).join("\r\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const link = el("a");
+    link.href = url;
+    link.download = "zid-zelja-prikazane.csv";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    say("CSV izvoz je spreman: " + visibleWishes.length + " trenutno prikazanih želja.");
+  });
   const printWishes = el("button", "wishes-print", "Štampaj prikazane");
   printWishes.type = "button";
   printWishes.addEventListener("click", () => {
@@ -249,7 +374,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
   const resultsSummary = el("p", "wishes-results-summary", "Učitavanje želja…");
   resultsSummary.setAttribute("aria-live", "polite");
   resultsSummary.setAttribute("aria-atomic", "true");
-  toolbar.append(searchLabel, sortLabel, filterLabel, dateFilterLabel, clearSearch, randomWish, compactView, exportSaved, printWishes, resetFilters, refresh, backToTop);
+  toolbar.append(searchLabel, sortLabel, filterLabel, dateFilterLabel, clearSearch, randomWish, compactView, exportSaved, exportVisible, printWishes, resetFilters, refresh, backToTop);
   grid.parentNode.insertBefore(toolbar, grid);
   toolbar.insertAdjacentElement("afterend", resultsSummary);
 
@@ -305,6 +430,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     else if (sort.value === "longest") visible = [...visible].sort((a, b) => String(b.wish_text || "").length - String(a.wish_text || "").length);
     else if (sort.value === "shortest") visible = [...visible].sort((a, b) => String(a.wish_text || "").length - String(b.wish_text || "").length);
 
+    visibleWishes = visible;
     resultsSummary.textContent = "Prikazano " + visible.length + " od " + wishes.length + " učitanih želja" + (totalWishes > wishes.length ? " (ukupno " + totalWishes + ")" : "");
     grid.replaceChildren();
     if (!visible.length) {
@@ -407,7 +533,11 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
         });
         reactions.append(button);
       }
-      reactions.append(totalReactions, save, copy, copyLink, share);
+      const download = el("button", "wish-download", "Preuzmi PNG");
+      download.type = "button";
+      download.setAttribute("aria-label", "Preuzmi grafičku karticu želje učesnika broj " + w.bib_number);
+      download.addEventListener("click", () => downloadWishCard(w));
+      reactions.append(totalReactions, save, copy, copyLink, share, download);
       card.append(quote, who, reactions);
       grid.append(card);
     }
