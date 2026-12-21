@@ -1235,3 +1235,43 @@ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-ta
   text-overflow: clip !important;
   writing-mode: horizontal-tb !important;
 }
+
+
+/* Participant bib number: stronger contrast and readable touch-sized badge. */
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(2) .leaderboard-bib-number {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 48px !important;
+  min-height: 25px !important;
+  padding: 4px 8px !important;
+  border: 1px solid #b58a43 !important;
+  border-radius: 8px !important;
+  background: linear-gradient(145deg, #fff9e9 0%, #f0dfb8 100%) !important;
+  color: #513b18 !important;
+  font: 900 10px/1.1 Inter, system-ui, sans-serif !important;
+  letter-spacing: .055em !important;
+  white-space: nowrap !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.8) !important;
+  box-shadow: 0 2px 6px rgba(45, 55, 62, .13), inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(2) .leaderboard-name-and-bib {
+  column-gap: 8px !important;
+  row-gap: 6px !important;
+}
+@media (max-width: 900px) {
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(2) .leaderboard-bib-number {
+    min-width: 46px !important;
+    min-height: 24px !important;
+    padding: 4px 7px !important;
+    font-size: 9px !important;
+  }
+}
+@media (max-width: 380px) {
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(2) .leaderboard-bib-number {
+    min-width: 44px !important;
+    min-height: 23px !important;
+    padding: 4px 6px !important;
+    font-size: 9px !important;
+  }
+}
