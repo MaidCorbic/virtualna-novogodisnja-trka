@@ -20,6 +20,11 @@ assert.equal((html.match(/<noscript>/gi) || []).length, html.split("</noscript>"
   "all noscript stylesheet fallbacks must be properly closed");
 assert.match(music, /button\.addEventListener\(["']click["']/, "music must start only after an explicit click");
 assert.match(music, /youtube-nocookie\.com\/embed\//, "music must use the privacy-enhanced official YouTube embed");
+assert.match(countdown, /const frameInterval = 1000 \/ 24/, "fireworks must cap rendering at 24 FPS");
+assert.match(countdown, /const count = mobile\.matches \? 14 : 20/, "fireworks must use a reduced particle count");
+assert.match(countdown, /const limit = mobile\.matches \? 32 : 48/, "fireworks must cap active particles");
+assert.match(countdown, /mobile\.matches \? 6000 : 4800/, "fireworks bursts must be less frequent");
+assert.match(countdown, /ctx\.shadowBlur = 0/, "fireworks must avoid expensive per-particle glow filters");
 
 const browser = await chromium.launch({ headless: true });
 try {
