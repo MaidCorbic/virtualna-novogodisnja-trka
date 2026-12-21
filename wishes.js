@@ -73,7 +73,7 @@ if (host) {
   const sortLabel = el("label", "wishes-control-label", "Prikaži");
   const sort = el("select", "wishes-sort");
   sort.setAttribute("aria-label", "Način sortiranja želja");
-  for (const [value, label] of [["newest", "Najnovije"], ["popular", "Najviše reakcija"]]) {
+  for (const [value, label] of [["newest", "Najnovije"], ["oldest", "Najstarije"], ["popular", "Najviše reakcija"]]) {
     const option = el("option", "", label);
     option.value = value;
     sort.append(option);
@@ -133,6 +133,7 @@ if (host) {
       return matchesText && (key === "all" || (key === "saved" ? savedWishIds.has(String(w.id)) : (Number(w[key + "_count"]) || 0) > 0));
     });
     if (sort.value === "popular") visible = [...visible].sort((a, b) => reactionTotal(b) - reactionTotal(a));
+    else if (sort.value === "oldest") visible = [...visible].sort((a, b) => Date.parse(a.created_at || 0) - Date.parse(b.created_at || 0));
 
     grid.replaceChildren();
     if (!visible.length) {
@@ -149,6 +150,14 @@ if (host) {
       card.id = "zelja-" + w.id;
       const quote = el("p", "wish-card-text", w.wish_text);
       const who = el("p", "wish-card-author", "Učesnik #" + w.bib_number);
+      if (w.created_at) {
+        const timestamp = Date.parse(w.created_at);
+        if (Number.isFinite(timestamp)) {
+          const date = el("time", "wish-card-date", new Intl.DateTimeFormat("bs-BA", { dateStyle: "medium", timeStyle: "short" }).format(new Date(timestamp)));
+          date.dateTime = new Date(timestamp).toISOString();
+          card.append(date);
+        }
+      }
       const reactions = el("div", "wish-reactions");
       const save = el("button", "wish-save", savedWishIds.has(String(w.id)) ? "Sačuvano ★" : "Sačuvaj ☆");
       save.type = "button";
