@@ -217,7 +217,7 @@ import { raceSupabase } from "./supabase-client.js";
         const date = document.createElement("time");
         date.dateTime = String(activity.activity_date || "");
         date.textContent = activity.activity_date
-          ? new Intl.DateTimeFormat("bs-BA", { dateStyle:"medium", timeZone:"UTC" }).format(new Date(String(activity.activity_date) + "T12:00:00Z"))
+          ? new Intl.DateTimeFormat("bs-BA", { day:"2-digit", month:"2-digit", year:"numeric", timeZone:"UTC" }).format(new Date(String(activity.activity_date) + "T12:00:00Z"))
           : "Datum nije naveden";
         const cumulativeLabel = document.createElement("small");
         cumulativeLabel.className = "public-participant-card__cumulative";
