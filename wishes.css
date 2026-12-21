@@ -329,3 +329,21 @@
 .wishes-grid-compact .wish-card-text{font-size:13px;line-height:1.45}
 .wishes-grid-compact .wish-card-date{margin-top:2px}
 .wishes-grid-compact .wish-reactions{gap:6px}
+
+
+.wishes-date-filter,.wishes-clear-search,.wishes-export,.wishes-print,.wish-copy-link{
+  display:inline-flex;align-items:center;justify-content:center;min-height:36px;
+  padding:7px 11px;border:1px solid #c9c1b3;border-radius:999px;
+  background:#fff;color:#455365;font:700 11px/1 Inter,system-ui,sans-serif;cursor:pointer
+}
+.wishes-date-filter:hover,.wishes-clear-search:hover,.wishes-export:hover,.wishes-print:hover,.wish-copy-link:hover{background:#f2eee6}
+.wishes-export{background:#f5efe1;border-color:#b99a62;color:#654d27}
+.wishes-date-filter:focus-visible,.wishes-clear-search:focus-visible,.wishes-export:focus-visible,.wishes-print:focus-visible,.wish-copy-link:focus-visible{outline:3px solid #b98b3d;outline-offset:3px}
+@media print{
+  body *{visibility:hidden!important}
+  #zid-zelja,#zid-zelja #new-year-wishes-grid,#zid-zelja #new-year-wishes-grid *{visibility:visible!important}
+  #zid-zelja{position:absolute;inset:0;width:100%;margin:0;padding:0}
+  #zid-zelja #new-year-wishes-grid{display:block!important}
+  #zid-zelja .wish-card{break-inside:avoid;box-shadow:none!important;border:1px solid #bbb!important;margin:0 0 12px!important}
+  #zid-zelja .wish-reactions button,#zid-zelja .wish-reactions .wish-save,#zid-zelja .wish-reactions .wish-copy,#zid-zelja .wish-reactions .wish-copy-link,#zid-zelja .wish-reactions .wish-share{display:none!important}
+}
