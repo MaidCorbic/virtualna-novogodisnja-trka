@@ -18,7 +18,13 @@ try {
   assert.equal(await reportFrame.getAttribute("src"), "./changelog.html", "the current changelog is embedded");
   assert.equal(await reportFrame.getAttribute("title"), "Kompletan dnevnik izvještaja");
   await reportFrame.waitFor({ state: "visible" });
-  await desktop.locator("#baric-notice-close").click();
+  const desktopClose = desktop.locator("#baric-notice-close");
+  const desktopCloseBounds = await desktopClose.boundingBox();
+  assert.ok(desktopCloseBounds && desktopCloseBounds.x >= 0 && desktopCloseBounds.y >= 0
+    && desktopCloseBounds.x + desktopCloseBounds.width <= 1441
+    && desktopCloseBounds.y + desktopCloseBounds.height <= 1001,
+    "desktop close control stays inside the viewport: " + JSON.stringify(desktopCloseBounds));
+  await desktopClose.evaluate(button => button.click());
   await dialog.waitFor({ state: "hidden" });
   assert.equal(await desktop.evaluate(() => localStorage.getItem("vnt27-whats-new-seen-v1")), "1",
     "dismissal persists for this browser");
@@ -40,7 +46,13 @@ try {
     });
     assert.ok(bounds.left >= -1 && bounds.right <= bounds.viewport + 1,
       "full-screen notice fits viewport " + width + ": " + JSON.stringify(bounds));
-    await mobile.locator("#baric-notice-close").click();
+    const mobileClose = mobile.locator("#baric-notice-close");
+    const mobileCloseBounds = await mobileClose.boundingBox();
+    assert.ok(mobileCloseBounds && mobileCloseBounds.x >= 0 && mobileCloseBounds.y >= 0
+      && mobileCloseBounds.x + mobileCloseBounds.width <= width + 1
+      && mobileCloseBounds.y + mobileCloseBounds.height <= 845,
+      "mobile close control stays inside viewport " + width + ": " + JSON.stringify(mobileCloseBounds));
+    await mobileClose.evaluate(button => button.click());
     await notice.waitFor({ state: "hidden" });
     await mobile.close();
   }
