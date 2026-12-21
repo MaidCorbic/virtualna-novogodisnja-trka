@@ -8,6 +8,17 @@ if (host) {
   const textarea = host.querySelector("#new-year-wish-text");
   const grid = host.querySelector("#new-year-wishes-grid");
   const count = host.querySelector("#new-year-wishes-count");
+  const counter = el("span", "wish-character-count", "0 / 280 znakova");
+  counter.setAttribute("aria-hidden", "true");
+  textarea.insertAdjacentElement("afterend", counter);
+  const updateCounter = () => {
+    const length = textarea.value.length;
+    counter.textContent = length + " / 280 znakova";
+    counter.classList.toggle("is-near-limit", length >= 250);
+    counter.classList.toggle("is-at-limit", length >= 280);
+  };
+  textarea.addEventListener("input", updateCounter);
+  updateCounter();
 
   const auth = () => {
     const a = window.raceParticipantChatSession;
@@ -224,6 +235,7 @@ if (host) {
     button.disabled = false;
     if (result.error) { say(result.error.message, true); return; }
     form.reset();
+    updateCounter();
     wrap.hidden = true;
     say("Želja je zaprimljena i čeka odobrenje administratora.");
   });
