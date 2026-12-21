@@ -415,3 +415,11 @@ html body #glavni-sadrzaj #pitanja .faq-topic-header{align-items:center!importan
     text-align: center !important;
   }
 }
+
+
+/* At the 760px mobile/tablet breakpoint, keep the four FAQ topics in one readable column. */
+@media (max-width: 760px) {
+  html body #glavni-sadrzaj #pitanja .faq-topic-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
