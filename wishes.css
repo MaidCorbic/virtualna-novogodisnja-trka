@@ -202,3 +202,16 @@
 .wishes-load-more:disabled{opacity:.6;cursor:wait}
 .wishes-load-more:focus-visible{outline:3px solid #f5d98e;outline-offset:3px}
 @media(max-width:600px){.wishes-load-more{width:100%}}
+
+
+/* Direct links highlight the exact approved wish after navigation. */
+.wish-card-linked{
+  border-color:#f0c96f!important;
+  box-shadow:0 0 0 4px rgba(240,201,111,.28),0 18px 38px rgba(0,0,0,.22)!important;
+  animation:wishLinkPulse 1.4s ease-in-out 2;
+}
+@keyframes wishLinkPulse{
+  0%,100%{outline:0 solid rgba(240,201,111,0)}
+  50%{outline:3px solid rgba(240,201,111,.72);outline-offset:3px}
+}
+@media(prefers-reduced-motion:reduce){.wish-card-linked{animation:none!important}}
