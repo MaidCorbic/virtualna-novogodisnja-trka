@@ -30,7 +30,7 @@ try {
     const page = await context.newPage();
     const requests = [];
     const errors = [];
-    page.on("pageerror", error => errors.push(error.message));
+    page.on("pageerror", error => errors.push(error.stack || error.message));
 
     await page.route("**/rest/v1/rpc/get_public_rankings", async route => {
       const payload = JSON.parse(route.request().postData() || "{}");
