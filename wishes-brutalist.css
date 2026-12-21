@@ -68,3 +68,6 @@
 
 .wishes-dialog .wish-reactions button.wishes-export-visible{border-color:#080a0b;background:#3157ff;color:#fff}
 .wishes-dialog .wish-reactions button.wishes-export-visible:hover:not(:disabled){background:#080a0b;color:#d7ff00}
+
+.wishes-dialog .wishes-toolbar button.wishes-export-visible{border-color:#080a0b;background:#3157ff;color:#fff}
+.wishes-dialog .wishes-toolbar button.wishes-export-visible:hover:not(:disabled){background:#080a0b;color:#d7ff00}
