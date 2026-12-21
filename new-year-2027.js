@@ -182,8 +182,15 @@
         const link = document.createElement('a');
         link.href = url;
         link.download = file.name;
+        link.style.position = 'fixed';
+        link.style.left = '-10000px';
+        link.style.top = '0';
+        document.body.append(link);
         link.click();
-        URL.revokeObjectURL(url);
+        window.setTimeout(() => {
+          URL.revokeObjectURL(url);
+          link.remove();
+        }, 1500);
         status.textContent = share ? 'Dijeljenje nije podržano ovdje — PNG je preuzet.' : 'PNG čestitka je preuzeta.';
       }
     } catch (error) {
