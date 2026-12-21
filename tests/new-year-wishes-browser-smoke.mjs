@@ -133,9 +133,9 @@ try {
     await page.locator(".wishes-random").click();
     assert.equal(await page.locator(".wish-card-random").count(), 1, width + "px: random wish button highlights one card");
     await page.locator(".wishes-export").click();
-    await page.waitForFunction(() => document.querySelector("#new-year-wish-status")?.textContent.includes("Sačuvane želje"));
+    await page.waitForFunction(() => document.querySelector("#new-year-wish-status")?.textContent.includes("Nema sačuvanih želja"));
     await page.locator(".wishes-refresh").click();
-    await page.waitForFunction(() => document.querySelector("#new-year-wish-status")?.textContent.includes("Osvježene"));
+    await page.waitForFunction(() => document.querySelector("#new-year-wish-status")?.textContent.includes("Zid želja je osvježen"));
     await page.screenshot({ path: `artifacts/new-year-wishes-${width}.png`, fullPage: false });
     await context.close();
     console.log("PASS New Year wishes wall PNG/CSV at " + width + "px");
