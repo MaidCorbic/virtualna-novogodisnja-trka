@@ -89,12 +89,15 @@ if (host) {
     filter.append(option);
   }
   filterLabel.append(filter);
-  toolbar.append(searchLabel, sortLabel, filterLabel);
+  const refresh = el("button", "wishes-refresh", "Osvježi želje");
+  refresh.type = "button";
+  refresh.setAttribute("aria-label", "Osvježi objavljene želje");
+  toolbar.append(searchLabel, sortLabel, filterLabel, refresh);
   grid.parentNode.insertBefore(toolbar, grid);
 
   let wishes = [];
   let totalWishes = 0;
-  let loadingMore = false;
+  let loading = false;
   const pageSize = 60;
   const loadMore = el("button", "wishes-load-more", "Učitaj još želja");
   loadMore.type = "button";
@@ -103,8 +106,10 @@ if (host) {
 
   function updateLoadMore() {
     loadMore.hidden = wishes.length >= totalWishes;
-    loadMore.disabled = loadingMore;
-    loadMore.textContent = loadingMore ? "Učitavanje…" : "Učitaj još želja";
+    loadMore.disabled = loading;
+    loadMore.textContent = loading ? "Učitavanje…" : "Učitaj još želja";
+    refresh.disabled = loading;
+    refresh.textContent = loading ? "Osvježavanje…" : "Osvježi želje";
   }
 
   function render() {
@@ -184,13 +189,15 @@ if (host) {
   }
 
   async function load(reset = true) {
+    if (loading) return;
+    loading = true;
     const offset = reset ? 0 : wishes.length;
-    if (!reset) { loadingMore = true; updateLoadMore(); }
+    updateLoadMore();
     const { data, error } = await raceSupabase.rpc("get_public_new_year_wishes", {
       p_limit: pageSize, p_offset: offset
     });
     if (error) {
-      loadingMore = false;
+      loading = false;
       updateLoadMore();
       if (reset) grid.replaceChildren(el("p", "wishes-empty", "Zid želja trenutno nije dostupan."));
       else say("Nije moguće učitati dodatne želje. Pokušaj ponovo.", true);
@@ -199,7 +206,7 @@ if (host) {
     const next = Array.isArray(data?.wishes) ? data.wishes : [];
     wishes = reset ? next : [...wishes, ...next];
     totalWishes = Number(data?.total) || 0;
-    loadingMore = false;
+    loading = false;
     count.textContent = String(totalWishes);
     render();
   }
@@ -232,6 +239,10 @@ if (host) {
   }
 
   loadMore.addEventListener("click", () => load(false));
+  refresh.addEventListener("click", async () => {
+    await load(true);
+    say("Zid želja je osvježen.");
+  });
   search.addEventListener("input", render);
   sort.addEventListener("change", render);
   filter.addEventListener("change", render);
