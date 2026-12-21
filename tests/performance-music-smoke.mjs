@@ -30,6 +30,14 @@ const browser = await chromium.launch({ headless: true });
 try {
   const page = await browser.newPage();
   await page.goto(process.env.BASE_URL || "http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
+  // A first-visit organizer changelog is modal and can intercept the music
+  // player's click. Dismiss it in this isolated browser context before testing.
+  const notice = page.locator("#baric-notice");
+  if (await notice.isVisible().catch(() => false)) {
+    const close = page.locator("#baric-notice-close");
+    if (await close.isVisible().catch(() => false)) await close.evaluate(button => button.click());
+    await notice.waitFor({ state: "hidden", timeout: 7000 });
+  }
   assert.equal(await page.locator('iframe[src*="youtube-nocookie.com"]').count(), 0, "YouTube must not load before visitor interaction");
   const play = page.locator("#tuzla-music-play");
   await play.click();
