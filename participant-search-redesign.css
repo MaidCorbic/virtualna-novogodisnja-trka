@@ -631,3 +631,32 @@ html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__stat str
   width:100%!important;
   text-align:center!important;
 }
+
+
+/* Mobile-first participant search polish — December 2026.
+   Scoped to the public leaderboard search; search behaviour and data remain untouched. */
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search { -webkit-tap-highlight-color: transparent !important; scroll-margin-top: 88px !important; }
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search__field { min-height: 60px !important; }
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search__field input { appearance: none !important; -webkit-appearance: none !important; min-height: 50px !important; font-size: 16px !important; }
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search__field button { min-width: 44px !important; min-height: 44px !important; font-size: 23px !important; }
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search__status { overflow-wrap: anywhere !important; }
+@media (max-width: 760px) {
+ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search { margin: 14px 0 18px !important; padding: 15px 13px !important; border-radius: 17px !important; box-shadow: 0 10px 24px rgba(3,18,31,.16), inset 0 1px 0 rgba(255,255,255,.08) !important; }
+ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search > label { gap: 9px !important; margin-bottom: 10px !important; font-size: 9px !important; letter-spacing: .13em !important; }
+ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search > label::before { flex-basis: 30px !important; width: 30px !important; height: 30px !important; font-size: 22px !important; }
+ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search__field { gap: 7px !important; min-height: 58px !important; padding: 5px !important; border-radius: 13px !important; }
+ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search__field input { min-height: 46px !important; padding: 11px 12px !important; border-radius: 9px !important; font-size: 16px !important; }
+ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search__field button { flex: 0 0 42px !important; width: 42px !important; min-width: 42px !important; height: 42px !important; min-height: 42px !important; border-radius: 10px !important; }
+ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search__status { min-height: 36px !important; margin: 9px 1px 0 !important; padding: 8px 9px !important; border-radius: 10px !important; font-size: 10px !important; line-height: 1.45 !important; }
+ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search-result { grid-template-columns: 40px minmax(0,1fr) !important; gap: 8px 10px !important; padding: 10px !important; }
+ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search-result__rank { grid-row: 1 / span 2 !important; grid-column: 1 !important; width: 40px !important; min-width: 40px !important; min-height: 40px !important; }
+ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search-result__main { grid-row: 1 !important; grid-column: 2 !important; }
+ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search-result__stats { grid-row: 2 !important; grid-column: 2 !important; padding-top: 7px !important; }
+ html body #glavni-sadrzaj #rezultati #poredak .public-participant-card { margin-top: 11px !important; padding: 14px !important; border-radius: 15px !important; }
+ html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__stats { gap: 7px !important; }
+}
+@media (max-width: 380px) {
+ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search { padding-inline: 11px !important; }
+ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search__field input { padding-inline: 9px !important; }
+}
+@media (prefers-reduced-motion: reduce) { html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search, html body #glavni-sadrzaj #rezultati #poredak .leaderboard-search * { scroll-behavior: auto !important; } }
