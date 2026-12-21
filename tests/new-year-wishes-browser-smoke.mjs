@@ -126,7 +126,11 @@ try {
       await page.waitForFunction(() => document.querySelector("#new-year-wish-status")?.textContent.includes("CSV izvoz je spreman"));
       csvText = await page.evaluate(async index => window.__wishExportBlobs[index]?.text() || "", csvBlobIndex);
     }
-    assert.ok(csvText.startsWith("\uFEFF"), width + "px: CSV includes UTF-8 BOM for spreadsheet compatibility");
+    const csvSignature = await page.evaluate(async index => {
+      const blob = window.__wishExportBlobs[index];
+      return Array.from(new Uint8Array(await blob.slice(0, 3).arrayBuffer()));
+    }, csvBlobIndex);
+    assert.deepEqual(csvSignature, [239, 187, 191], width + "px: CSV includes UTF-8 BOM for spreadsheet compatibility");
     assert.match(csvText, /Broj učesnika/);
     assert.match(csvText, /Ove godine želim više zdravlja/);
     assert.match(csvText, /2027/);
