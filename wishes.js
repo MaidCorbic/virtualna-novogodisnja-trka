@@ -88,6 +88,26 @@ if (host) {
       const quote = el("p", "wish-card-text", w.wish_text);
       const who = el("p", "wish-card-author", "Učesnik #" + w.bib_number);
       const reactions = el("div", "wish-reactions");
+      const share = el("button", "wish-share", "Podijeli");
+      share.type = "button";
+      share.setAttribute("aria-label", "Podijeli želju učesnika broj " + w.bib_number);
+      share.addEventListener("click", async () => {
+        const shareUrl = window.location.origin + window.location.pathname + "#zid-zelja";
+        const shareText = "Želja učesnika #" + w.bib_number + ": “" + w.wish_text + "”";
+        try {
+          if (typeof navigator.share === "function") {
+            await navigator.share({ title: "Zid želja — Virtualna novogodišnja trka", text: shareText, url: shareUrl });
+            say("Želja je spremna za dijeljenje.");
+          } else if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(shareText + "\\n" + shareUrl);
+            say("Tekst želje i link kopirani su za dijeljenje.");
+          } else {
+            say("Dijeljenje nije podržano u ovom pregledniku.", true);
+          }
+        } catch (error) {
+          if (error?.name !== "AbortError") say("Želju trenutno nije moguće podijeliti.", true);
+        }
+      });
       if (w === featured && reactionTotal(w) > 0) {
         card.classList.add("wish-card-featured");
         card.append(el("span", "wish-featured-label", "Izdvojena želja zajednice"));
@@ -110,6 +130,7 @@ if (host) {
         });
         reactions.append(button);
       }
+      reactions.append(share);
       card.append(quote, who, reactions);
       grid.append(card);
     }
