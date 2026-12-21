@@ -56,7 +56,12 @@
   const themes = {
     acid: { background: '#d7ff00', foreground: '#080a0b' },
     blue: { background: '#3157ff', foreground: '#ffffff' },
-    red: { background: '#ff493d', foreground: '#080a0b' }
+    red: { background: '#ff493d', foreground: '#080a0b' },
+    violet: { background: '#a855f7', foreground: '#ffffff' },
+    orange: { background: '#ff8a00', foreground: '#080a0b' },
+    ice: { background: '#8be9ff', foreground: '#080a0b' },
+    pink: { background: '#ff4fa3', foreground: '#080a0b' },
+    mono: { background: '#d6d3cd', foreground: '#080a0b' }
   };
   const getCardContent = () => ({
     message: messageInput.value.trim().slice(0, 100) || 'Sretna 2027. godina!',
@@ -83,6 +88,11 @@
     if (!ctx) throw new Error('Canvas nije dostupan.');
     ctx.fillStyle = '#080a0b';
     ctx.fillRect(0, 0, 1080, 1350);
+    // Subtle printed halftone texture ties exported cards to the on-screen street-wall aesthetic.
+    ctx.fillStyle = 'rgba(8,10,11,.13)';
+    for (let y = 94; y < 1260; y += 24) for (let x = 94; x < 1010; x += 24) {
+      ctx.beginPath(); ctx.arc(x, y, 1.7, 0, Math.PI * 2); ctx.fill();
+    }
     ctx.fillStyle = content.theme.background;
     ctx.fillRect(58, 58, 964, 1234);
     ctx.strokeStyle = '#080a0b';
