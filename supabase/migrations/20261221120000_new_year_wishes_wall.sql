@@ -31,7 +31,7 @@ returns jsonb language plpgsql security definer set search_path=public,extension
 declare v_participant public.participants%rowtype; v_wish_id uuid;
 begin
  if p_wish_text is null or char_length(btrim(p_wish_text)) not between 3 and 280 then raise exception 'Želja mora sadržavati od 3 do 280 znakova.' using errcode='22023'; end if;
- select * into v_participant from public.participants where participant_code=upper(regexp_replace(coalesce(p_participant_code,''),'\\s','','g'))
+ select * into v_participant from public.participants where participant_code=upper(regexp_replace(coalesce(p_participant_code,''),'[[:space:]]','','g'))
  and access_token_hash=extensions.digest(convert_to(coalesce(p_access_token,''),'UTF8'),'sha256') and registration_status='approved' limit 1;
  if not found then raise exception 'Za slanje želje potrebna je važeća odobrena prijava.' using errcode='42501'; end if;
  insert into public.new_year_wishes(participant_id,participant_code,wish_text) values(v_participant.id,v_participant.participant_code,btrim(p_wish_text))
@@ -57,7 +57,7 @@ returns jsonb language plpgsql security definer set search_path=public,extension
 declare v_participant_id uuid;
 begin
  if p_reaction not in ('heart','clap','star') then raise exception 'Reakcija nije podržana.' using errcode='22023'; end if;
- select id into v_participant_id from public.participants where participant_code=upper(regexp_replace(coalesce(p_participant_code,''),'\\s','','g'))
+ select id into v_participant_id from public.participants where participant_code=upper(regexp_replace(coalesce(p_participant_code,''),'[[:space:]]','','g'))
  and access_token_hash=extensions.digest(convert_to(coalesce(p_access_token,''),'UTF8'),'sha256') and registration_status='approved' limit 1;
  if v_participant_id is null then raise exception 'Za reakciju je potrebna važeća odobrena prijava.' using errcode='42501'; end if;
  if not exists(select 1 from public.new_year_wishes where id=p_wish_id and status='approved') then raise exception 'Ova želja trenutno nije dostupna.' using errcode='22023'; end if;
