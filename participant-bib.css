@@ -133,3 +133,12 @@
     transition: none !important;
   }
 }
+
+/* Public ranking downloads: consistent visible controls for every approved participant. */
+#poredak .leaderboard-bib-download,
+#poredak .leaderboard-diploma-icon { position: relative; z-index: 1; cursor: pointer; }
+#poredak .leaderboard-diploma-icon.is-locked,
+#poredak .leaderboard-diploma-icon:disabled { opacity: .42; cursor: not-allowed; }
+#poredak .leaderboard-diploma-icon.is-available { opacity: 1; }
+#poredak .leaderboard-bib-download:focus-visible,
+#poredak .leaderboard-diploma-icon:focus-visible { outline: 2px solid #d7b978; outline-offset: 2px; }
