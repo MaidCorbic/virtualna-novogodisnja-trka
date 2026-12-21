@@ -612,8 +612,9 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
       p_participant_code: a.code, p_access_token: a.token
     });
     if (error) {
-      wrap.hidden = false;
-      say("Nije moguće provjeriti status prethodne želje. Sistem i dalje sprečava duplo slanje.", true);
+      // Fail closed: never show the form when the one-submission status cannot be verified.
+      wrap.hidden = true;
+      say("Trenutno ne možemo provjeriti da li je želja već poslana. Pokušaj ponovo kasnije; nova želja se neće slati dok provjera ne uspije.", true);
       return;
     }
     if (data?.submitted) {
@@ -660,7 +661,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     updateCounter();
     updatePreview();
     wrap.hidden = true;
-    say("Želja je zaprimljena i čeka odobrenje administratora.");
+    say("Želja je zaprimljena i čeka odobrenje administratora. Svaki učesnik može poslati samo jednu želju — novo slanje nije moguće.");
   });
 
   document.addEventListener("race-participant-authenticated", updateAuth);
