@@ -92,7 +92,12 @@ try {
       if (el) { el.hidden = true; el.style.display = "none"; el.setAttribute("aria-hidden", "true"); }
     });
     await page.locator("#baric-notice").evaluate(el => {
-      if (el) { el.hidden = true; el.setAttribute("aria-hidden", "true"); }
+      if (el) {
+        el.hidden = true;
+        el.setAttribute("aria-hidden", "true");
+        el.style.setProperty("display", "none", "important");
+        el.style.setProperty("pointer-events", "none", "important");
+      }
     });
     const panel = page.locator("#provjera-statusa");
     await panel.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
