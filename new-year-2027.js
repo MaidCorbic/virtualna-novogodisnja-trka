@@ -132,6 +132,7 @@
       button.disabled = false;
     }
   };
+  root.querySelector('#ny27-share').addEventListener('click', () => saveOrShare(true));
   root.querySelector('#ny27-download').addEventListener('click', () => saveOrShare(false));
   root.querySelector('#ny27-share-custom').addEventListener('click', () => saveOrShare(true));
 })();
