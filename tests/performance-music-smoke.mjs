@@ -1,0 +1,33 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+const music = await readFile(new URL("../tuzla-music.js", import.meta.url), "utf8");
+const markupForStyles = html.replace(/<noscript>[\s\S]*?<\/noscript>/gi, "");
+const stylesheetLinks = [...markupForStyles.matchAll(/<link\b[^>]*>/gi)].map(match => match[0]).filter(link => /\brel=["']stylesheet["']/.test(link));
+const blockingStyles = stylesheetLinks.filter(link => !/\bmedia=["']print["']/.test(link));
+const deferredStyles = stylesheetLinks.filter(link => /\bmedia=["']print["']/.test(link));
+
+assert.ok(deferredStyles.length >= 60, "expected at least 60 non-render-blocking stylesheets, got " + deferredStyles.length);
+assert.ok(blockingStyles.length <= 15, "expected no more than 15 critical stylesheets, got " + blockingStyles.length);
+assert.ok((html.match(/<noscript><link rel="stylesheet"/g) || []).length >= 60, "deferred stylesheets must retain no-JS fallbacks");
+assert.match(music, /const videoId="Zi_XLOBDo_Y"/, "music player must use the official Billie Jean video");
+assert.match(music, /button\.addEventListener\(["']click["']/, "music must start only after an explicit click");
+assert.match(music, /youtube-nocookie\.com\/embed\//, "music must use the privacy-enhanced official YouTube embed");
+
+const browser = await chromium.launch({ headless: true });
+try {
+  const page = await browser.newPage();
+  await page.goto(process.env.BASE_URL || "http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
+  assert.equal(await page.locator('iframe[src*="youtube-nocookie.com"]').count(), 0, "YouTube must not load before visitor interaction");
+  const play = page.locator("#tuzla-music-play");
+  await play.click();
+  const frame = page.locator('#tuzla-music-player iframe[src*="Zi_XLOBDo_Y"]');
+  await frame.waitFor({ state: "attached", timeout: 5000 });
+  assert.match(await frame.getAttribute("src"), /autoplay=1/, "playback should start after the visitor clicks Play");
+  assert.match(await page.locator("#tuzla-music-status").textContent(), /Billie Jean/);
+} finally {
+  await browser.close();
+}
+console.log("Performance and music smoke checks passed: " + deferredStyles.length + " deferred styles, " + blockingStyles.length + " critical styles.");
