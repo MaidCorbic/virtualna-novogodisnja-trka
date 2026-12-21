@@ -92,8 +92,21 @@ if (host) {
   const refresh = el("button", "wishes-refresh", "Osvježi želje");
   refresh.type = "button";
   refresh.setAttribute("aria-label", "Osvježi objavljene želje");
-  toolbar.append(searchLabel, sortLabel, filterLabel, refresh);
+  const resetFilters = el("button", "wishes-reset", "Poništi filtere");
+  resetFilters.type = "button";
+  resetFilters.addEventListener("click", () => {
+    search.value = "";
+    sort.value = "newest";
+    filter.value = "all";
+    render();
+    say("Filteri su poništeni.");
+  });
+  const resultsSummary = el("p", "wishes-results-summary", "Učitavanje želja…");
+  resultsSummary.setAttribute("aria-live", "polite");
+  resultsSummary.setAttribute("aria-atomic", "true");
+  toolbar.append(searchLabel, sortLabel, filterLabel, resetFilters, refresh);
   grid.parentNode.insertBefore(toolbar, grid);
+  toolbar.insertAdjacentElement("afterend", resultsSummary);
 
   const savedStorageKey = "vnt27-saved-wishes";
   let savedWishIds = new Set();
