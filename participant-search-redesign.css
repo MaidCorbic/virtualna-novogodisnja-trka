@@ -947,3 +947,35 @@ html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__privacy 
     font-size: 10px !important;
   }
 }
+
+
+/* Final profile pass: clearer activity timeline, metric hierarchy and narrow-phone fit. */
+html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__history { position: relative !important; }
+html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__list { position: relative !important; padding-left: 18px !important; }
+html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__list::before { content: "" !important; position: absolute !important; left: 5px !important; top: 10px !important; bottom: 10px !important; width: 2px !important; border-radius: 9px !important; background: linear-gradient(180deg, #4ba99a, #d7c49a 72%, rgba(215,196,154,.15)) !important; }
+html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__activity { isolation: isolate !important; }
+html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__activity::before { content: "" !important; position: absolute !important; z-index: 1 !important; left: -19px !important; top: 21px !important; width: 10px !important; height: 10px !important; border: 2px solid #fff !important; border-radius: 50% !important; background: #319789 !important; box-shadow: 0 0 0 1px rgba(49,151,137,.25) !important; }
+html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__activity main,
+html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__activity > div { min-width: 0 !important; }
+html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__activity time { display: block !important; margin-top: 3px !important; font-variant-numeric: tabular-nums !important; }
+html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__stat { overflow: hidden !important; }
+html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__stat::after { content: "" !important; position: absolute !important; right: -22px !important; bottom: -28px !important; width: 78px !important; height: 78px !important; border: 10px solid rgba(63,151,144,.045) !important; border-radius: 50% !important; pointer-events: none !important; }
+html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__stat strong { position: relative !important; z-index: 1 !important; overflow-wrap: anywhere !important; }
+html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__close:focus-visible { outline: 3px solid rgba(31,128,137,.45) !important; outline-offset: 3px !important; }
+html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__activity:focus-within { border-color: rgba(49,151,137,.38) !important; }
+@media (max-width: 420px) {
+ html body #glavni-sadrzaj #rezultati #poredak .public-participant-card { padding: 10px !important; }
+ html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__profile-header { padding: 12px 48px 13px 10px !important; }
+ html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__avatar { flex-basis: 46px !important; width: 46px !important; height: 46px !important; font-size: 17px !important; }
+ html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__profile-header h4 { font-size: 16px !important; }
+ html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__stat { min-height: 82px !important; padding: 10px 6px !important; }
+ html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__stat strong { font-size: 17px !important; }
+ html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__history,
+ html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__placement-history { padding: 11px !important; }
+ html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__activity { padding: 10px !important; }
+ html body #glavni-sadrzaj #rezultati #poredak .public-participant-card__activity .public-participant-card__distance { padding: 6px 8px !important; font-size: 13px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+ html body #glavni-sadrzaj #rezultati #poredak .public-participant-card,
+ html body #glavni-sadrzaj #rezultati #poredak .public-participant-card * { transition: none !important; animation: none !important; }
+}
