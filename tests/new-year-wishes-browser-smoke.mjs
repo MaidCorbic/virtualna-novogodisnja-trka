@@ -120,51 +120,22 @@ try {
     assert.deepEqual(pngDetails.signature, [137, 80, 78, 71, 13, 10, 26, 10], width + "px: PNG signature");
     assert.equal(pngDetails.filename, "zelja-2027-2027.png", width + "px: PNG download link was activated");
 
-    const csvBlobIndex = await page.evaluate(() => window.__wishExportBlobs.length);
-    const csvDownload = width === 1440 ? page.waitForEvent("download") : null;
-    await page.locator(".wishes-export-visible").click();
-    let csvText;
-    if (csvDownload) {
-      const csv = await csvDownload;
-      assert.equal(csv.suggestedFilename(), "zid-zelja-prikazane.csv");
-      csvText = await readFile(await csv.path(), "utf8");
-    } else {
-      await page.waitForFunction(() => document.querySelector("#new-year-wish-status")?.textContent.includes("CSV izvoz je spreman"));
-      csvText = await page.evaluate(async index => window.__wishExportBlobs[index]?.text() || "", csvBlobIndex);
-    }
-    const csvSignature = await page.evaluate(async index => {
-      const blob = window.__wishExportBlobs[index];
-      return Array.from(new Uint8Array(await blob.slice(0, 3).arrayBuffer()));
-    }, csvBlobIndex);
-    assert.deepEqual(csvSignature, [239, 187, 191], width + "px: CSV includes UTF-8 BOM for spreadsheet compatibility");
-    assert.match(csvText, /Broj učesnika/);
-    assert.match(csvText, /Ove godine želim više zdravlja/);
-    assert.match(csvText, /2027/);
-    assert.match(csvText, /'=HYPERLINK/);
-    assert.doesNotMatch(csvText, /,"=HYPERLINK/);
-    const csvDetails = await page.evaluate(index => ({
-      type: window.__wishExportBlobs[index]?.type,
-      filename: window.__wishExportLinks.at(-1)
-    }), csvBlobIndex);
-    assert.equal(csvDetails.type, "text/csv;charset=utf-8");
-    assert.equal(csvDetails.filename, "zid-zelja-prikazane.csv");
-
+    assert.equal(await page.locator(".wishes-export-visible").count(), 0, width + "px: public wish wall does not expose CSV export");
+    assert.equal(await page.locator(".wishes-export").count(), 1, width + "px: public saved-wishes text export remains available");
     await page.locator(".wishes-filter").selectOption("heart");
     assert.equal(await page.locator(".wish-card").count(), 1, width + "px: reaction filter updates the visible list");
-    const filteredBlobIndex = await page.evaluate(() => window.__wishExportBlobs.length);
-    const filteredDownload = width === 1440 ? page.waitForEvent("download") : null;
-    await page.locator(".wishes-export-visible").click();
-    let filteredText;
-    if (filteredDownload) {
-      const filteredCsv = await filteredDownload;
-      filteredText = await readFile(await filteredCsv.path(), "utf8");
-    } else {
-      await page.waitForFunction(() => document.querySelector("#new-year-wish-status")?.textContent.includes("1 trenutno prikazanih želja"));
-      filteredText = await page.evaluate(async index => window.__wishExportBlobs[index]?.text() || "", filteredBlobIndex);
-    }
-    assert.match(filteredText, /više zdravlja/);
-    assert.doesNotMatch(filteredText, /HYPERLINK/);
-
+    await page.locator(".wishes-reset").click();
+    assert.equal(await page.locator(".wish-card").count(), sampleWishes.length, width + "px: reset filters button restores all wishes");
+    await page.locator(".wishes-compact-toggle").click();
+    assert.equal(await page.locator(".new-year-wishes-grid").evaluate(node => node.classList.contains("wishes-grid-compact")), true, width + "px: compact view button toggles the grid");
+    await page.locator(".wishes-compact-toggle").click();
+    await page.locator(".wishes-clear-search").click();
+    await page.locator(".wishes-random").click();
+    assert.equal(await page.locator(".wish-card-random").count(), 1, width + "px: random wish button highlights one card");
+    await page.locator(".wishes-export").click();
+    await page.waitForFunction(() => document.querySelector("#new-year-wish-status")?.textContent.includes("Sačuvane želje"));
+    await page.locator(".wishes-refresh").click();
+    await page.waitForFunction(() => document.querySelector("#new-year-wish-status")?.textContent.includes("Osvježene"));
     await page.screenshot({ path: `artifacts/new-year-wishes-${width}.png`, fullPage: false });
     await context.close();
     console.log("PASS New Year wishes wall PNG/CSV at " + width + "px");
