@@ -405,10 +405,30 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     target.focus({ preventScroll: true });
   }
 
-  function updateAuth() {
+  async function updateAuth() {
     const a = auth();
-    wrap.hidden = !a;
-    if (!a) say("Prijavi se u Zoni za učesnike da ostaviš želju i reaguješ na želje drugih.");
+    if (!a) {
+      wrap.hidden = true;
+      say("Prijavi se u Zoni za učesnike da ostaviš želju i reaguješ na želje drugih.");
+      return;
+    }
+    wrap.hidden = true;
+    say("Provjeravamo da li si već poslao/la želju…");
+    const { data, error } = await raceSupabase.rpc("get_my_new_year_wish_status", {
+      p_participant_code: a.code, p_access_token: a.token
+    });
+    if (error) {
+      wrap.hidden = false;
+      say("Nije moguće provjeriti status prethodne želje. Sistem i dalje sprečava duplo slanje.", true);
+      return;
+    }
+    if (data?.submitted) {
+      wrap.hidden = true;
+      say("Već si poslao/la svoju želju. Hvala! Svaki učesnik može poslati samo jednu želju.");
+    } else {
+      wrap.hidden = false;
+      say("Možeš poslati jednu želju za 2027.");
+    }
   }
 
   loadMore.addEventListener("click", () => load(false));
@@ -437,7 +457,11 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
       p_participant_code: a.code, p_access_token: a.token, p_wish_text: wish
     });
     button.disabled = false;
-    if (result.error) { say(result.error.message, true); return; }
+    if (result.error) {
+      await updateAuth();
+      if (!wrap.hidden) say(result.error.message, true);
+      return;
+    }
     form.reset();
     updateCounter();
     updatePreview();
@@ -446,7 +470,10 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
   });
 
   document.addEventListener("race-participant-authenticated", updateAuth);
-  document.addEventListener("race-participant-session-ended", () => { wrap.hidden = true; });
+  document.addEventListener("race-participant-session-ended", () => {
+    wrap.hidden = true;
+    say("Prijavi se u Zoni za učesnike da ostaviš želju.");
+  });
   updateAuth();
   load().then(openSharedWish);
   if (/^#zelja-[a-f0-9-]{36}$/i.test(window.location.hash)) openWishes();
