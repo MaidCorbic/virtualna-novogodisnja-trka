@@ -15,7 +15,7 @@ assert.ok((html.match(/<noscript><link rel="stylesheet"/g) || []).length >= 60, 
 assert.match(music, /const videoId="JkNcIGeDqgE"/, "music player must restore the original Tuzla music selection");
 assert.match(music, /Muzika Tuzle/, "music player must retain the original Tuzla title");
 assert.doesNotMatch(music, /Billie Jean|Michael Jackson/, "the Billie Jean replacement must not remain");
-assert.equal((html.match(/<noscript>/gi) || []).length, (html.match(/<\\/noscript>/gi) || []).length,
+assert.equal((html.match(/<noscript>/gi) || []).length, html.split("</noscript>").length - 1,
   "all noscript stylesheet fallbacks must be properly closed");
 assert.match(music, /button\.addEventListener\(["']click["']/, "music must start only after an explicit click");
 assert.match(music, /youtube-nocookie\.com\/embed\//, "music must use the privacy-enhanced official YouTube embed");
