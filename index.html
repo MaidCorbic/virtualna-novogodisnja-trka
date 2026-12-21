@@ -587,12 +587,24 @@
         </div>
         <div class="ny27-card-stage" aria-label="Interaktivna novogodišnja čestitka">
           <div class="ny27-card" id="ny27-card" role="group" aria-label="Čestitka. Prevuci lijevo ili desno da je okreneš.">
-            <div class="ny27-card-face ny27-card-front"><span class="ny27-card-kicker">Tuzla / Nova godina</span><strong class="ny27-card-year">2027</strong><span class="ny27-card-message">Neka bude glasna. Neka bude tvoja.</span></div>
+            <div class="ny27-card-face ny27-card-front"><span class="ny27-card-kicker">Tuzla / Nova godina</span><strong class="ny27-card-year">2027</strong><span class="ny27-card-message" id="ny27-card-message">Neka bude glasna. Neka bude tvoja.</span><span class="ny27-card-signature" id="ny27-card-signature"></span></div>
             <div class="ny27-card-face ny27-card-back"><span class="ny27-card-kicker">Jedna želja. Jedna zajednica.</span><p>Za više hrabrosti. Više kretanja. Više dobrih ljudi i priča koje tek počinju.</p><span class="ny27-card-kicker">Sretna 2027. / Tuzla</span></div>
           </div>
           <div class="ny27-card-controls"><button class="ny27-control" id="ny27-flip" type="button" aria-label="Okreni čestitku">↻</button><button class="ny27-control" id="ny27-rotate" type="button" aria-label="Zavrti čestitku">⤾</button></div>
         </div>
       </div>
+      <section class="ny27-maker" aria-labelledby="ny27-maker-title">
+        <div class="ny27-maker-heading"><span class="ny27-sticker">Tvoj potez</span><h3 id="ny27-maker-title">Napravi svoju.</h3><p>Upiši poruku, potpiši se i izaberi boju. Čestitka se mijenja odmah.</p></div>
+        <div class="ny27-maker-controls">
+          <label for="ny27-custom-message">Tvoja poruka</label>
+          <textarea id="ny27-custom-message" maxlength="100" rows="3">Neka ti 2027. donese hrabrost za nove početke.</textarea>
+          <div class="ny27-maker-meta"><label for="ny27-custom-name">Potpis <span>(opcionalno)</span></label><input id="ny27-custom-name" type="text" maxlength="28" placeholder="Tvoje ime ili nadimak"></div>
+          <label for="ny27-custom-theme">Izgled čestitke</label>
+          <select id="ny27-custom-theme"><option value="acid">Acid green</option><option value="blue">Electric blue</option><option value="red">Signal red</option></select>
+          <div class="ny27-maker-actions"><button class="ny27-btn" id="ny27-download" type="button">Preuzmi PNG ↓</button><button class="ny27-btn ny27-btn--ghost" id="ny27-share-custom" type="button">Podijeli ↗</button></div>
+          <p class="ny27-maker-status" id="ny27-maker-status" role="status" aria-live="polite">Tvoja čestitka je spremna za uređivanje.</p>
+        </div>
+      </section>
       <div class="ny27-bottomline"><span><strong>Pokreni dobru energiju.</strong> Prenesi je dalje.</span><span>Virtualna novogodišnja trka · 2026/2027</span></div>
     </section>
 
