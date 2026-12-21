@@ -1,1 +1,146 @@
-.new-year-wishes{padding:clamp(24px,5vw,56px);margin:32px auto;max-width:1180px;border-radius:26px;background:radial-gradient(circle at 15% 0%,#25486c 0,transparent 38%),linear-gradient(145deg,#09172c,#132d49 65%,#0c213a);color:#f7f4eb;box-shadow:0 18px 48px #07142630}.new-year-wishes .wishes-heading{text-align:center;margin-bottom:26px}.new-year-wishes .wishes-eyebrow{color:#e4c47e;font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}.new-year-wishes h2{font:800 clamp(28px,5vw,46px)/1.1 Sora,Inter,sans-serif;color:#fff;margin:8px 0}.new-year-wishes .wishes-intro{color:#c8d5e3;max-width:650px;margin:0 auto}.wishes-count{display:inline-flex;gap:8px;align-items:center;margin-top:14px;padding:7px 14px;border:1px solid #d8b76c66;border-radius:999px;color:#f0d48d;font-weight:800}.wish-form-wrap{max-width:680px;margin:0 auto 28px;padding:20px;border:1px solid #d8b76c55;border-radius:18px;background:#ffffff0b}.wish-form-wrap[hidden]{display:none}.wish-form-wrap label{display:block;margin-bottom:8px;color:#f0d48d;font-weight:800}.wish-form-wrap textarea{display:block;width:100%;min-height:112px;padding:14px;border-radius:12px;border:1px solid #b9c8d8;background:#fff;color:#14263a;font:500 15px/1.5 Inter,sans-serif;resize:vertical}.wish-form-wrap button{margin-top:12px;padding:12px 20px;border:0;border-radius:999px;background:linear-gradient(120deg,#f1d58f,#c99b48);color:#1b2c42;font-weight:900;cursor:pointer}.wish-form-wrap button:disabled{opacity:.6}.wish-form-wrap small{color:#c8d5e3}.wish-status{min-height:22px;margin:10px 0 18px;color:#d8e8da;text-align:center}.wish-status[data-error=true]{color:#ffb7aa}.new-year-wishes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}.wish-card{display:flex;flex-direction:column;min-height:190px;padding:20px;border:1px solid #e6cb8a55;border-radius:18px;background:linear-gradient(150deg,#fffdf6,#f1e5c8);color:#23364b;box-shadow:0 9px 24px #0002}.wish-card-text{font:600 19px/1.45 Caveat,Inter,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 16px}.wish-card-author{margin:auto 0 12px;color:#64758a;font-size:11px;font-weight:900;letter-spacing:.08em}.wish-reactions{display:flex;gap:8px;flex-wrap:wrap}.wish-reaction{border:1px solid #d7c59e;border-radius:999px;background:#fffaf0;color:#35465b;padding:6px 11px;font-weight:800;cursor:pointer}.wish-reaction:disabled{opacity:.5}.wishes-empty{text-align:center;color:#d8e3ed;padding:28px}.new-year-wishes button:focus-visible{outline:3px solid #f5d98e;outline-offset:3px}@media(max-width:600px){.new-year-wishes{margin:20px 12px;padding:22px 16px;border-radius:20px}.wish-card{min-height:160px}.wish-card-text{font-size:18px}}@media(prefers-reduced-motion:no-preference){.wish-card{animation:wishRise .45s ease both}@keyframes wishRise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}}
+/* New Year wishes wall — responsive, accessible visual layer */
+.new-year-wishes{
+  --wish-gold:#e7c77f;--wish-ink:#183149;--wish-muted:#61758a;
+  position:relative;isolation:isolate;overflow:hidden;
+  width:min(100% - 32px,1180px);margin:clamp(28px,5vw,64px) auto;
+  padding:clamp(24px,4.5vw,54px);
+  border:1px solid rgba(231,199,127,.24);border-radius:28px;
+  color:#f7f4eb;
+  background:radial-gradient(ellipse at 12% 0%,rgba(43,91,125,.62),transparent 42%),
+    radial-gradient(ellipse at 100% 100%,rgba(137,100,49,.18),transparent 38%),
+    linear-gradient(145deg,#08182b 0%,#102b45 58%,#0a2037 100%);
+  box-shadow:0 24px 64px rgba(5,18,32,.2),inset 0 1px rgba(255,255,255,.06);
+}
+.new-year-wishes:before,.new-year-wishes:after{
+  position:absolute;z-index:-1;pointer-events:none;color:rgba(231,199,127,.18);
+  font-family:Georgia,serif;line-height:1;
+}
+.new-year-wishes:before{content:"✦";top:26px;right:7%;font-size:clamp(34px,5vw,58px)}
+.new-year-wishes:after{content:"✧";left:5%;bottom:24px;font-size:42px}
+.new-year-wishes .wishes-heading{max-width:760px;margin:0 auto 30px;text-align:center}
+.new-year-wishes .wishes-eyebrow{
+  margin:0 0 10px;color:var(--wish-gold);font-size:10px;font-weight:900;
+  letter-spacing:.2em;text-transform:uppercase
+}
+.new-year-wishes h2{
+  margin:0;color:#fff;font-family:Sora,Inter,system-ui,sans-serif;
+  font-size:clamp(28px,5vw,48px);font-weight:800;line-height:1.12;
+  letter-spacing:-.035em;text-wrap:balance
+}
+.new-year-wishes .wishes-intro{
+  max-width:620px;margin:14px auto 0;color:#c7d5e2;
+  font-size:clamp(14px,1.6vw,16px);line-height:1.7
+}
+.wishes-count{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  margin-top:20px;padding:8px 15px;border:1px solid rgba(231,199,127,.38);
+  border-radius:999px;background:rgba(255,255,255,.055);
+  color:#f2d99f;font-size:12px;font-weight:750;letter-spacing:.02em;
+  box-shadow:inset 0 1px rgba(255,255,255,.06)
+}
+.wishes-count strong{color:#fff;font-variant-numeric:tabular-nums}
+.wish-form-wrap{
+  width:min(100%,700px);margin:0 auto 18px;padding:clamp(16px,3vw,24px);
+  border:1px solid rgba(231,199,127,.32);border-radius:20px;
+  background:linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.035));
+  box-shadow:0 12px 30px rgba(0,0,0,.12)
+}
+.wish-form-wrap[hidden]{display:none!important}
+.wish-form-wrap label{display:block;margin:0 0 9px;color:#f3d99e;font-size:14px;font-weight:800}
+.wish-form-wrap textarea{
+  display:block;width:100%;min-height:124px;resize:vertical;
+  padding:15px 16px;border:1px solid #b9c8d8;border-radius:13px;
+  outline:none;background:#fff;color:#182d42;
+  font:500 15px/1.6 Inter,system-ui,sans-serif;
+  transition:border-color .18s ease,box-shadow .18s ease
+}
+.wish-form-wrap textarea::placeholder{color:#8795a4}
+.wish-form-wrap textarea:focus{border-color:#e0bd72;box-shadow:0 0 0 4px rgba(224,189,114,.2)}
+.wish-form-wrap small{display:inline-block;margin-top:9px;color:#c4d2df;font-size:12px;line-height:1.5}
+.wish-form-wrap button{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;margin-top:15px;padding:12px 22px;
+  border:1px solid rgba(255,255,255,.28);border-radius:999px;
+  background:linear-gradient(135deg,#f4dda5,#d4a953);color:#1a2d42;
+  font:800 13px/1.2 Inter,system-ui,sans-serif;cursor:pointer;
+  box-shadow:0 7px 18px rgba(0,0,0,.16);
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease
+}
+.wish-form-wrap button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.wish-form-wrap button:active:not(:disabled){transform:translateY(0)}
+.wish-form-wrap button:disabled{opacity:.55;cursor:wait}
+.wish-status{
+  min-height:24px;margin:12px auto 24px;color:#d9e8df;
+  font-size:13px;line-height:1.55;text-align:center
+}
+.wish-status[data-error=true]{color:#ffc0b7}
+.new-year-wishes-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch;gap:16px
+}
+.wish-card{
+  position:relative;display:flex;flex-direction:column;min-width:0;min-height:205px;
+  padding:clamp(17px,2.3vw,23px);
+  border:1px solid rgba(193,160,99,.46);border-radius:18px;
+  background:linear-gradient(155deg,#fffefa 0%,#f8f0df 100%);
+  color:var(--wish-ink);box-shadow:0 10px 25px rgba(0,0,0,.13);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease
+}
+.wish-card:before{
+  content:"“";position:absolute;top:7px;right:16px;color:rgba(178,139,70,.2);
+  font:700 58px/.9 Georgia,serif;pointer-events:none
+}
+.wish-card:hover{transform:translateY(-3px);border-color:rgba(193,160,99,.75);box-shadow:0 15px 32px rgba(0,0,0,.17)}
+.wish-card-text{
+  position:relative;margin:5px 0 22px;color:#233b52;
+  font:600 clamp(19px,2vw,22px)/1.42 Caveat,"Patrick Hand",Inter,sans-serif;
+  white-space:pre-wrap;overflow-wrap:anywhere
+}
+.wish-card-author{
+  display:flex;align-items:center;gap:7px;margin:auto 0 13px;
+  color:var(--wish-muted);font:800 10px/1.4 Inter,system-ui,sans-serif;
+  letter-spacing:.09em;text-transform:uppercase
+}
+.wish-card-author:before{content:"";width:18px;height:1px;background:#c6a76d}
+.wish-reactions{display:flex;flex-wrap:wrap;gap:8px}
+.wish-reaction{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-width:58px;min-height:36px;padding:6px 11px;
+  border:1px solid #dfd1b5;border-radius:999px;
+  background:rgba(255,255,255,.78);color:#344b60;
+  font:750 12px/1 Inter,system-ui,sans-serif;cursor:pointer;
+  transition:background .16s ease,border-color .16s ease,transform .16s ease
+}
+.wish-reaction:hover:not(:disabled){transform:translateY(-1px);border-color:#c5a66c;background:#fff7e8}
+.wish-reaction:disabled{opacity:.48;cursor:wait}
+.wishes-empty{
+  grid-column:1/-1;margin:0;padding:30px 18px;
+  border:1px dashed rgba(231,199,127,.35);border-radius:16px;
+  color:#d6e1eb;text-align:center;background:rgba(255,255,255,.035)
+}
+.new-year-wishes button:focus-visible{outline:3px solid #f5d98e;outline-offset:3px}
+@media(max-width:900px){.new-year-wishes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .new-year-wishes{width:calc(100% - 24px);margin:24px auto;padding:26px 16px;border-radius:21px}
+  .new-year-wishes .wishes-heading{margin-bottom:23px}
+  .new-year-wishes:before{top:15px;right:6%;font-size:32px}
+  .new-year-wishes:after{left:4%;bottom:14px;font-size:30px}
+  .new-year-wishes-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .wish-card{min-height:0;padding:18px}
+  .wish-card-text{font-size:21px;margin-bottom:18px}
+  .wish-form-wrap{padding:16px;border-radius:16px}
+  .wish-form-wrap button{width:100%}
+  .wish-reaction{min-height:38px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .wish-card{animation:wishRise .42s ease both}
+  .wish-card:nth-child(2){animation-delay:.04s}.wish-card:nth-child(3){animation-delay:.08s}
+  @keyframes wishRise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(prefers-reduced-motion:reduce){
+  .wish-card,.wish-form-wrap button,.wish-reaction{animation:none!important;transition:none!important}
+}
+@media(forced-colors:active){
+  .wish-card,.wish-form-wrap,.wish-reaction{border:1px solid CanvasText}
+  .wish-form-wrap button{border:1px solid ButtonText}
+}
