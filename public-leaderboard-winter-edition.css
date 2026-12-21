@@ -1243,7 +1243,7 @@ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-ta
 html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(2) .leaderboard-participant-name,
 html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(2) .leaderboard-participant-name * {
   display: inline !important;
-  flex: 0 1 auto !important;
+  flex: 0 0 auto !important;
   width: max-content !important;
   max-width: 100% !important;
   min-width: 0 !important;
