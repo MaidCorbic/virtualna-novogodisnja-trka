@@ -1245,7 +1245,7 @@ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-ta
   display: inline !important;
   flex: 0 0 auto !important;
   width: max-content !important;
-  max-width: 100% !important;
+  max-width: none !important;
   min-width: 0 !important;
   white-space: nowrap !important;
   overflow-wrap: normal !important;
