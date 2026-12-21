@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 
 const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
 const supabaseRpc = "https://cuuroeapokapqdxclxku.supabase.co/rest/v1/rpc/get_public_new_year_wishes";
-const sampleWish = {
+const sampleWishes = [{
   id: "f5a7d4d2-8c3e-4c9a-9b9d-4a2a6c8f2027",
   bib_number: 2027,
   wish_text: "Ove godine želim više zdravlja, dobrih koraka i lijepih trenutaka.",
@@ -12,7 +12,15 @@ const sampleWish = {
   heart_count: 2,
   clap_count: 1,
   star_count: 0
-};
+}, {
+  id: "a1b2c3d4-8c3e-4c9a-9b9d-4a2a6c8f2028",
+  bib_number: 2028,
+  wish_text: "=HYPERLINK(\"https://example.invalid\",\"formula test\")",
+  created_at: "2026-12-19T12:00:00.000Z",
+  heart_count: 0,
+  clap_count: 0,
+  star_count: 0
+}];
 const browser = await chromium.launch({ headless: true });
 const errors = [];
 
@@ -31,7 +39,7 @@ try {
       const headers = {
         "access-control-allow-origin": "*",
         "access-control-allow-methods": "POST, OPTIONS",
-        "access-control-allow-headers": "apikey, authorization, content-type, x-client-info",
+        "access-control-allow-headers": route.request().headers()["access-control-request-headers"] || "*",
         "content-type": "application/json"
       };
       if (route.request().method() === "OPTIONS") {
@@ -41,7 +49,7 @@ try {
       await route.fulfill({
         status: 200,
         headers,
-        body: JSON.stringify({ total: 1, wishes: [sampleWish] })
+        body: JSON.stringify({ total: sampleWishes.length, wishes: sampleWishes })
       });
     });
 
@@ -81,6 +89,8 @@ try {
     assert.match(csvText, /Broj učesnika/);
     assert.match(csvText, /Ove godine želim više zdravlja/);
     assert.match(csvText, /2027/);
+    assert.match(csvText, /\x27=HYPERLINK/);
+    assert.doesNotMatch(csvText, /,"=HYPERLINK/);
 
     await page.screenshot({ path: `artifacts/new-year-wishes-${width}.png`, fullPage: false });
     await context.close();
