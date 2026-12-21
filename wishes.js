@@ -100,6 +100,7 @@ if (host) {
       !best || reactionTotal(item) > reactionTotal(best) ? item : best, null);
     for (const w of visible) {
       const card = el("article", "wish-card");
+      card.id = "zelja-" + w.id;
       const quote = el("p", "wish-card-text", w.wish_text);
       const who = el("p", "wish-card-author", "Učesnik #" + w.bib_number);
       const reactions = el("div", "wish-reactions");
@@ -107,7 +108,7 @@ if (host) {
       share.type = "button";
       share.setAttribute("aria-label", "Podijeli želju učesnika broj " + w.bib_number);
       share.addEventListener("click", async () => {
-        const shareUrl = window.location.origin + window.location.pathname + "#zid-zelja";
+        const shareUrl = window.location.origin + window.location.pathname + "#zelja-" + encodeURIComponent(w.id);
         const shareText = "Želja učesnika #" + w.bib_number + ": “" + w.wish_text + "”";
         try {
           if (typeof navigator.share === "function") {
@@ -173,6 +174,27 @@ if (host) {
     render();
   }
 
+  async function openSharedWish() {
+    const match = window.location.hash.match(/^#zelja-([a-f0-9-]{36})$/i);
+    if (!match) return;
+    const targetId = "zelja-" + match[1];
+    search.value = "";
+    sort.value = "newest";
+    filter.value = "all";
+    render();
+    while (!grid.querySelector("#" + targetId) && wishes.length < totalWishes) {
+      const previousLength = wishes.length;
+      await load(false);
+      if (wishes.length === previousLength) break;
+    }
+    const target = grid.querySelector("#" + targetId);
+    if (!target) { say("Ova želja više nije dostupna ili nije objavljena.", true); return; }
+    target.classList.add("wish-card-linked");
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+  }
+
   function updateAuth() {
     const a = auth();
     wrap.hidden = !a;
@@ -209,5 +231,6 @@ if (host) {
   document.addEventListener("race-participant-authenticated", updateAuth);
   document.addEventListener("race-participant-session-ended", () => { wrap.hidden = true; });
   updateAuth();
-  load();
+  load().then(openSharedWish);
+
 }
