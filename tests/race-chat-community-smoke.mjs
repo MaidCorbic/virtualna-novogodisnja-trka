@@ -17,7 +17,7 @@ const [widget, adminChat, status, community, edge, migration, directReactionsMig
   readFile(new URL("../supabase/functions/cleanup-retention/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-community.css", import.meta.url), "utf8"),
-  readFile(new URL("../race-chat-messenger.css", import.meta.url), "utf8")
+  readFile(new URL("../race-chat-polish.css", import.meta.url), "utf8")
 ]);
 const enhancementMigration = await readFile(new URL("../supabase/migrations/20261217190000_race_chat_messenger_enhancements.sql", import.meta.url), "utf8");
 
