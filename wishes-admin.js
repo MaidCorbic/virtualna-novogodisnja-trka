@@ -60,7 +60,7 @@ if (panel) {
   };
   const csvCell = value => {
     const raw = String(value ?? "");
-    const safe = /^[\\s]*[=+\\-@]/.test(raw) ? "'" + raw : raw;
+    const safe = /^[\s]*[=+\-@]/.test(raw) ? "'" + raw : raw;
     return '"' + safe.replace(/"/g, '""') + '"';
   };
   const exportCsv = () => {
@@ -77,7 +77,7 @@ if (panel) {
         item.wish_text
       ])
     ];
-    const csv = "\\uFEFF" + values.map(row => row.map(csvCell).join(",")).join("\\r\\n");
+    const csv = "\uFEFF" + values.map(row => row.map(csvCell).join(",")).join("\r\n");
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
     const link = el("a");
     link.href = url;
