@@ -1,13 +1,167 @@
 import { raceSupabase } from "./supabase-client.js";
-const host=document.querySelector("#zid-zelja");
-if(host){
- const form=host.querySelector("#new-year-wish-form"),wrap=host.querySelector("#new-year-wish-form-wrap"),status=host.querySelector("#new-year-wish-status"),textarea=host.querySelector("#new-year-wish-text"),grid=host.querySelector("#new-year-wishes-grid"),count=host.querySelector("#new-year-wishes-count");
- const auth=()=>{const a=window.raceParticipantChatSession;if(a?.code&&a?.token)return{code:String(a.code),token:String(a.token)};try{const s=JSON.parse(sessionStorage.getItem("vnt27-participant-session")||"null");if(s?.code&&s?.token)return{code:String(s.code),token:String(s.token)}}catch{}return null};
- const el=(t,c,v)=>{const n=document.createElement(t);if(c)n.className=c;if(v!==undefined)n.textContent=String(v);return n};
- const say=(v,e=false)=>{status.textContent=v;status.dataset.error=String(e)};
- async function load(){const {data,error}=await raceSupabase.rpc("get_public_new_year_wishes",{p_limit:60,p_offset:0});if(error){grid.replaceChildren(el("p","wishes-empty","Zid želja trenutno nije dostupan."));return}const rows=Array.isArray(data?.wishes)?data.wishes:[];count.textContent=String(data?.total||0);grid.replaceChildren();if(!rows.length){grid.append(el("p","wishes-empty","Prve želje tek čekaju da budu otkrivene. Ostavi svoju!"));return}
- for(const w of rows){const card=el("article","wish-card"),quote=el("p","wish-card-text",w.wish_text),who=el("p","wish-card-author","Učesnik #"+w.bib_number),reactions=el("div","wish-reactions");for(const [key,emoji,label] of [["heart","♥","Srce"],["clap","👏","Aplauz"],["star","★","Zvjezdica"]]){const b=el("button","wish-reaction",emoji+" "+(Number(w[key+"_count"])||0));b.type="button";b.setAttribute("aria-label",label);b.addEventListener("click",async()=>{const a=auth();if(!a){say("Za reakciju se prijavi u Zoni za učesnike.",true);return}b.disabled=true;const r=await raceSupabase.rpc("react_to_new_year_wish",{p_participant_code:a.code,p_access_token:a.token,p_wish_id:w.id,p_reaction:key});b.disabled=false;if(r.error){say(r.error.message,true);return}say("Reakcija je sačuvana.");await load()});reactions.append(b)}card.append(quote,who,reactions);grid.append(card)}}
- function updateAuth(){const a=auth();wrap.hidden=!a;if(!a)say("Prijavi se u Zoni za učesnike da ostaviš želju i reaguješ na želje drugih.");}
- form.addEventListener("submit",async e=>{e.preventDefault();const a=auth(),wish=textarea.value.trim();if(!a){say("Prvo se prijavi u Zoni za učesnike.",true);return}if(wish.length<3||wish.length>280){say("Želja mora imati od 3 do 280 znakova.",true);return}const b=form.querySelector("button[type=submit]");b.disabled=true;say("Šaljemo tvoju želju…");const r=await raceSupabase.rpc("submit_new_year_wish",{p_participant_code:a.code,p_access_token:a.token,p_wish_text:wish});b.disabled=false;if(r.error){say(r.error.message,true);return}form.reset();wrap.hidden=true;say("Želja je zaprimljena i čeka odobrenje administratora.");});
- document.addEventListener("race-participant-authenticated",updateAuth);document.addEventListener("race-participant-session-ended",()=>wrap.hidden=true);updateAuth();load();
+
+const host = document.querySelector("#zid-zelja");
+if (host) {
+  const form = host.querySelector("#new-year-wish-form");
+  const wrap = host.querySelector("#new-year-wish-form-wrap");
+  const status = host.querySelector("#new-year-wish-status");
+  const textarea = host.querySelector("#new-year-wish-text");
+  const grid = host.querySelector("#new-year-wishes-grid");
+  const count = host.querySelector("#new-year-wishes-count");
+
+  const auth = () => {
+    const a = window.raceParticipantChatSession;
+    if (a?.code && a?.token) return { code: String(a.code), token: String(a.token) };
+    try {
+      const s = JSON.parse(sessionStorage.getItem("vnt27-participant-session") || "null");
+      if (s?.code && s?.token) return { code: String(s.code), token: String(s.token) };
+    } catch {}
+    return null;
+  };
+  const el = (tag, className, value) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (value !== undefined) node.textContent = String(value);
+    return node;
+  };
+  const say = (value, error = false) => {
+    status.textContent = value;
+    status.dataset.error = String(error);
+  };
+  const reactionTotal = wish =>
+    ["heart", "clap", "star"].reduce((sum, key) => sum + (Number(wish[key + "_count"]) || 0), 0);
+
+  // Search and sorting are entirely client-side; public RPC data remains unchanged.
+  const toolbar = el("div", "wishes-toolbar");
+  const searchLabel = el("label", "wishes-search-label", "Pretraži želje");
+  const search = el("input", "wishes-search");
+  search.type = "search";
+  search.placeholder = "Tekst želje ili broj učesnika…";
+  search.setAttribute("aria-label", "Pretraži želje po tekstu ili broju učesnika");
+  searchLabel.append(search);
+
+  const sortLabel = el("label", "wishes-control-label", "Prikaži");
+  const sort = el("select", "wishes-sort");
+  sort.setAttribute("aria-label", "Način sortiranja želja");
+  for (const [value, label] of [["newest", "Najnovije"], ["popular", "Najviše reakcija"]]) {
+    const option = el("option", "", label);
+    option.value = value;
+    sort.append(option);
+  }
+  sortLabel.append(sort);
+
+  const filterLabel = el("label", "wishes-control-label", "Vrsta reakcije");
+  const filter = el("select", "wishes-filter");
+  filter.setAttribute("aria-label", "Filtriraj želje po reakciji");
+  for (const [value, label] of [["all", "Sve želje"], ["heart", "Imaju srce"], ["clap", "Imaju aplauz"], ["star", "Imaju zvjezdicu"]]) {
+    const option = el("option", "", label);
+    option.value = value;
+    filter.append(option);
+  }
+  filterLabel.append(filter);
+  toolbar.append(searchLabel, sortLabel, filterLabel);
+  grid.parentNode.insertBefore(toolbar, grid);
+
+  let wishes = [];
+  function render() {
+    const term = search.value.trim().toLocaleLowerCase("bs");
+    let visible = wishes.filter(w => {
+      const matchesText = !term ||
+        String(w.wish_text || "").toLocaleLowerCase("bs").includes(term) ||
+        String(w.bib_number ?? "").includes(term.replace(/^#/, ""));
+      const key = filter.value;
+      return matchesText && (key === "all" || (Number(w[key + "_count"]) || 0) > 0);
+    });
+    if (sort.value === "popular") visible = [...visible].sort((a, b) => reactionTotal(b) - reactionTotal(a));
+
+    grid.replaceChildren();
+    if (!visible.length) {
+      grid.append(el("p", "wishes-empty", wishes.length
+        ? "Nema želja koje odgovaraju odabranim kriterijima."
+        : "Prve želje tek čekaju da budu otkrivene. Ostavi svoju!"));
+      return;
+    }
+    const featured = visible.reduce((best, item) =>
+      !best || reactionTotal(item) > reactionTotal(best) ? item : best, null);
+    for (const w of visible) {
+      const card = el("article", "wish-card");
+      const quote = el("p", "wish-card-text", w.wish_text);
+      const who = el("p", "wish-card-author", "Učesnik #" + w.bib_number);
+      const reactions = el("div", "wish-reactions");
+      if (w === featured && reactionTotal(w) > 0) {
+        card.classList.add("wish-card-featured");
+        card.append(el("span", "wish-featured-label", "Izdvojena želja zajednice"));
+      }
+      for (const [key, symbol, label] of [["heart", "♥", "Srce"], ["clap", "👏", "Aplauz"], ["star", "★", "Zvjezdica"]]) {
+        const button = el("button", "wish-reaction", symbol + " " + (Number(w[key + "_count"]) || 0));
+        button.type = "button";
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", async () => {
+          const a = auth();
+          if (!a) { say("Za reakciju se prijavi u Zoni za učesnike.", true); return; }
+          button.disabled = true;
+          const result = await raceSupabase.rpc("react_to_new_year_wish", {
+            p_participant_code: a.code, p_access_token: a.token, p_wish_id: w.id, p_reaction: key
+          });
+          button.disabled = false;
+          if (result.error) { say(result.error.message, true); return; }
+          say("Reakcija je sačuvana.");
+          await load();
+        });
+        reactions.append(button);
+      }
+      card.append(quote, who, reactions);
+      grid.append(card);
+    }
+  }
+
+  async function load() {
+    const { data, error } = await raceSupabase.rpc("get_public_new_year_wishes", {
+      p_limit: 60, p_offset: 0
+    });
+    if (error) {
+      grid.replaceChildren(el("p", "wishes-empty", "Zid želja trenutno nije dostupan."));
+      return;
+    }
+    wishes = Array.isArray(data?.wishes) ? data.wishes : [];
+    count.textContent = String(data?.total || 0);
+    render();
+  }
+
+  function updateAuth() {
+    const a = auth();
+    wrap.hidden = !a;
+    if (!a) say("Prijavi se u Zoni za učesnike da ostaviš želju i reaguješ na želje drugih.");
+  }
+
+  search.addEventListener("input", render);
+  sort.addEventListener("change", render);
+  filter.addEventListener("change", render);
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const a = auth();
+    const wish = textarea.value.trim();
+    if (!a) { say("Prvo se prijavi u Zoni za učesnike.", true); return; }
+    if (wish.length < 3 || wish.length > 280) {
+      say("Želja mora imati od 3 do 280 znakova.", true);
+      return;
+    }
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    say("Šaljemo tvoju želju…");
+    const result = await raceSupabase.rpc("submit_new_year_wish", {
+      p_participant_code: a.code, p_access_token: a.token, p_wish_text: wish
+    });
+    button.disabled = false;
+    if (result.error) { say(result.error.message, true); return; }
+    form.reset();
+    wrap.hidden = true;
+    say("Želja je zaprimljena i čeka odobrenje administratora.");
+  });
+
+  document.addEventListener("race-participant-authenticated", updateAuth);
+  document.addEventListener("race-participant-session-ended", () => { wrap.hidden = true; });
+  updateAuth();
+  load();
 }
