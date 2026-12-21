@@ -113,7 +113,7 @@ if (host) {
       say("Nema sačuvanih želja među trenutno učitanim objavama.", true);
       return;
     }
-    const content = saved.map(w => "Učesnik #" + w.bib_number + "\\n" + w.wish_text).join("\\n\\n");
+    const content = saved.map(w => "Učesnik #" + w.bib_number + "\n" + w.wish_text).join("\n\n");
     const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = el("a");
@@ -400,6 +400,7 @@ if (host) {
   search.addEventListener("input", render);
   sort.addEventListener("change", render);
   filter.addEventListener("change", render);
+  dateFilter.addEventListener("change", render);
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
