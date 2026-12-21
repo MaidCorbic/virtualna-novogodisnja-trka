@@ -63,6 +63,20 @@ if (host) {
   grid.parentNode.insertBefore(toolbar, grid);
 
   let wishes = [];
+  let totalWishes = 0;
+  let loadingMore = false;
+  const pageSize = 60;
+  const loadMore = el("button", "wishes-load-more", "Učitaj još želja");
+  loadMore.type = "button";
+  loadMore.hidden = true;
+  grid.insertAdjacentElement("afterend", loadMore);
+
+  function updateLoadMore() {
+    loadMore.hidden = wishes.length >= totalWishes;
+    loadMore.disabled = loadingMore;
+    loadMore.textContent = loadingMore ? "Učitavanje…" : "Učitaj još želja";
+  }
+
   function render() {
     const term = search.value.trim().toLocaleLowerCase("bs");
     let visible = wishes.filter(w => {
@@ -79,6 +93,7 @@ if (host) {
       grid.append(el("p", "wishes-empty", wishes.length
         ? "Nema želja koje odgovaraju odabranim kriterijima."
         : "Prve želje tek čekaju da budu otkrivene. Ostavi svoju!"));
+      updateLoadMore();
       return;
     }
     const featured = visible.reduce((best, item) =>
@@ -134,18 +149,27 @@ if (host) {
       card.append(quote, who, reactions);
       grid.append(card);
     }
+    updateLoadMore();
   }
 
-  async function load() {
+  async function load(reset = true) {
+    const offset = reset ? 0 : wishes.length;
+    if (!reset) { loadingMore = true; updateLoadMore(); }
     const { data, error } = await raceSupabase.rpc("get_public_new_year_wishes", {
-      p_limit: 60, p_offset: 0
+      p_limit: pageSize, p_offset: offset
     });
     if (error) {
-      grid.replaceChildren(el("p", "wishes-empty", "Zid želja trenutno nije dostupan."));
+      loadingMore = false;
+      updateLoadMore();
+      if (reset) grid.replaceChildren(el("p", "wishes-empty", "Zid želja trenutno nije dostupan."));
+      else say("Nije moguće učitati dodatne želje. Pokušaj ponovo.", true);
       return;
     }
-    wishes = Array.isArray(data?.wishes) ? data.wishes : [];
-    count.textContent = String(data?.total || 0);
+    const next = Array.isArray(data?.wishes) ? data.wishes : [];
+    wishes = reset ? next : [...wishes, ...next];
+    totalWishes = Number(data?.total) || 0;
+    loadingMore = false;
+    count.textContent = String(totalWishes);
     render();
   }
 
@@ -155,6 +179,7 @@ if (host) {
     if (!a) say("Prijavi se u Zoni za učesnike da ostaviš želju i reaguješ na želje drugih.");
   }
 
+  loadMore.addEventListener("click", () => load(false));
   search.addEventListener("input", render);
   sort.addEventListener("change", render);
   filter.addEventListener("change", render);
