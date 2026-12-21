@@ -170,7 +170,7 @@ if (root) {
       if (!response.ok) throw new Error("Gallery request failed");
       const payload = await response.json();
       render(Array.isArray(payload.items) ? payload.items : []);
-      status.textContent = items.length
+      if (status) status.textContent = items.length
         ? "Fotografije učesnika · " + items.length + " uspomena"
         : "Galerija se puni novim fotografijama.";
       root.dataset.state = "ready";
@@ -184,7 +184,7 @@ if (root) {
         empty.textContent = "Galerija trenutno nije dostupna. Pokušaj ponovo kasnije.";
         grid.append(empty);
       }
-      status.textContent = "Učitavanje fotografija nije uspjelo.";
+      if (status) status.textContent = "Učitavanje fotografija nije uspjelo.";
       root.dataset.state = "error";
       window.clearTimeout(refreshTimer);
       refreshTimer = window.setTimeout(load, 60 * 1000);

@@ -30,7 +30,7 @@ try {
     const page = await context.newPage();
     const requests = [];
     const errors = [];
-    page.on("pageerror", error => errors.push(error.message));
+    page.on("pageerror", error => errors.push(error.stack || error.message));
 
     await page.route("**/rest/v1/rpc/get_public_rankings", async route => {
       const payload = JSON.parse(route.request().postData() || "{}");
@@ -47,6 +47,8 @@ try {
       route.fulfill({ status: 200, contentType: "application/json", body: "[]" })
     );
 
+    // The organizer changelog is tested independently; keep it dismissed here so it cannot cover leaderboard downloads.
+    await page.addInitScript(() => localStorage.setItem("vnt27-whats-new-seen-v1", "1"));
     const response = await page.goto(new URL("index.html", base).toString(), {
       waitUntil: "domcontentloaded",
       timeout: 30000
@@ -189,6 +191,16 @@ try {
       await page.locator("#poredak .leaderboard-diploma-icon.is-available").count(),
       10,
       "leaderboard-" + width + ": users with at least 4 km can download the personalized diploma"
+    );
+    assert.equal(
+      await page.locator("#poredak .leaderboard-bib-download:not(:disabled)").count(),
+      10,
+      "leaderboard-" + width + ": every approved participant can download any listed start number"
+    );
+    assert.equal(
+      await page.locator("#poredak .leaderboard-diploma-icon:not(:disabled)").count(),
+      10,
+      "leaderboard-" + width + ": eligible finisher diploma controls are enabled"
     );
 
     await page.evaluate(() => {

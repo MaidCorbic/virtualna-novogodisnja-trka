@@ -17,7 +17,7 @@ const [widget, adminChat, status, community, edge, migration, directReactionsMig
   readFile(new URL("../supabase/functions/cleanup-retention/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../race-chat-community.css", import.meta.url), "utf8"),
-  readFile(new URL("../race-chat-messenger.css", import.meta.url), "utf8")
+  Promise.all([readFile(new URL("../race-chat-messenger.css", import.meta.url), "utf8"), readFile(new URL("../race-chat-polish.css", import.meta.url), "utf8")]).then(styles => styles.join("\n"))
 ]);
 const enhancementMigration = await readFile(new URL("../supabase/migrations/20261217190000_race_chat_messenger_enhancements.sql", import.meta.url), "utf8");
 
@@ -286,7 +286,10 @@ assert.ok(community.includes('galleryImage.decoding = "async"') && community.inc
 
 assert.ok(community.includes('dmFeed.setAttribute("aria-atomic", "false")') && community.includes('dmFeed.setAttribute("aria-label", "Poruke u privatnom razgovoru")'), "Private message history must expose a clearly named, incremental live region");
 
-assert.ok(community.includes("const cleanup = () => {\n    saveDmDraft();\n    dmAttachmentCache.clear();"), "Private drafts must survive session teardown and temporary attachment URLs must be released");
+const cleanupStart = community.indexOf("const cleanup = () => {");
+const cleanupDraft = community.indexOf("saveDmDraft();", cleanupStart);
+const cleanupAttachments = community.indexOf("dmAttachmentCache.clear();", cleanupStart);
+assert.ok(cleanupStart >= 0 && cleanupDraft > cleanupStart && cleanupAttachments > cleanupDraft, "Private drafts must be saved before temporary attachment URLs are released during session teardown");
 
 assert.ok(community.includes('dmStartForm.setAttribute("aria-busy", "true")') && community.includes('dmStartForm.setAttribute("aria-busy", "false")'), "Starting a private conversation must expose and clear its busy state");
 

@@ -86,13 +86,19 @@ try {
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     await installRoutes(page);
+    await page.addInitScript(() => localStorage.setItem("vnt27-whats-new-seen-v1", "1"));
     await page.goto(base, { waitUntil: "domcontentloaded" });
     // Hide the floating assistant so it cannot intercept participant dashboard controls.
     await page.locator("#pingu-mascot").evaluate(el => {
       if (el) { el.hidden = true; el.style.display = "none"; el.setAttribute("aria-hidden", "true"); }
     });
     await page.locator("#baric-notice").evaluate(el => {
-      if (el) { el.hidden = true; el.setAttribute("aria-hidden", "true"); }
+      if (el) {
+        el.hidden = true;
+        el.setAttribute("aria-hidden", "true");
+        el.style.setProperty("display", "none", "important");
+        el.style.setProperty("pointer-events", "none", "important");
+      }
     });
     const panel = page.locator("#provjera-statusa");
     await panel.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
@@ -223,6 +229,7 @@ try {
   const emptyErrors = [];
   emptyPage.on("pageerror", error => emptyErrors.push(error.message));
   await installRoutes(emptyPage, true);
+  await emptyPage.addInitScript(() => localStorage.setItem("vnt27-whats-new-seen-v1", "1"));
   await emptyPage.goto(base, { waitUntil: "domcontentloaded" });
   await emptyPage.locator("#baric-notice").evaluate(el => { if (el) el.hidden = true; });
   await emptyPage.locator("#provjera-statusa").evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));

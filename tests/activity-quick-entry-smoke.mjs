@@ -49,6 +49,8 @@ try {
     });
   });
 
+  // Keep the unrelated organizer notice dismissed so it cannot intercept form controls.
+  await page.addInitScript(() => localStorage.setItem("vnt27-whats-new-seen-v1", "1"));
   await page.goto(base, { waitUntil: "domcontentloaded" });
   await page.locator("#dostava-aktivnosti").scrollIntoViewIfNeeded();
 

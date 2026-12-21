@@ -96,17 +96,10 @@ try {
       });
     });
 
+    // Keep the unrelated site-wide changelog notice dismissed before its delayed
+    // startup callback runs, so it cannot cover the participant dashboard.
+    await page.addInitScript(() => localStorage.setItem("vnt27-whats-new-seen-v1", "1"));
     await page.goto(base, { waitUntil: "domcontentloaded" });
-    // Hide the site-wide notice so it cannot intercept dashboard interactions.
-    await page.locator("#baric-notice").evaluate(el => { if (el) { el.hidden = true; el.setAttribute("aria-hidden", "true"); } });
-    // The website-wide organizer notice is independent of this section; dismiss it
-    // in the visual test so it cannot cover the dashboard being reviewed.
-    await page.locator("#baric-notice").evaluate(el => {
-      if (el) {
-        el.hidden = true;
-        el.setAttribute("aria-hidden", "true");
-      }
-    });
     const panel = page.locator("#provjera-statusa");
     await panel.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
     const search = page.locator('#participant-email-login-form input[name="participant_search"]');

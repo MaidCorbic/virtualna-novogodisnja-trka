@@ -15,6 +15,8 @@ try {
     const page = await context.newPage();
     page.on("pageerror", error => { throw error; });
 
+    // This suite targets the countdown carousel; the organizer notice has its own test.
+    await page.addInitScript(() => localStorage.setItem("vnt27-whats-new-seen-v1", "1"));
     const response = await page.goto(new URL("index.html", base).toString(), {
       waitUntil: "domcontentloaded",
       timeout: 30000

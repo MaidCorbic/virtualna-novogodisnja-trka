@@ -362,7 +362,7 @@ async function inspect(label, contextOptions) {
     }, true);
   });
   page.on("console", message => {
-    if (message.type() === "error" && !/https:\/\/api\.github\.com\/repos\/MaidCorbic\/virtualna-novogodisnja-trka\/commits\?per_page=1/.test(message.location().url || "") && !/https:\/\/sportsport\.ba\/assets\/pictures\//i.test(message.location().url || "")) {
+    if (message.type() === "error" && !/https:\/\/api\.github\.com\/repos\/MaidCorbic\/virtualna-novogodisnja-trka\/commits\?per_page=1/.test(message.location().url || "") && !/https:\/\/sportsport\.ba\/assets\/pictures\//i.test(message.location().url || "") && !/https:\/\/tztz\.ba\/ba\/wp-content\/uploads\//i.test(message.location().url || "")) {
       const location = message.location();
       failures.push(`${label}: console error: ${message.text()} at ${location.url || "unknown"}:${location.lineNumber || 0}:${location.columnNumber || 0}`);
     }
@@ -377,8 +377,11 @@ async function inspect(label, contextOptions) {
   await page.waitForTimeout(1200);
 
   // Close the scheduled organizer notice before testing other fixed-position controls.
-  const memorialNoticeClose = page.locator("#baric-notice-close");
-  if (await memorialNoticeClose.isVisible()) await memorialNoticeClose.click();
+  const organizerNotice = page.locator("#baric-notice");
+  if (await organizerNotice.isVisible()) {
+    await page.evaluate(() => window.dismissBaricNotice?.());
+    await page.waitForFunction(() => document.querySelector("#baric-notice")?.hidden === true);
+  }
 
   if (label.startsWith("mobile")) {
     const accessibilityButton = page.locator("#nav-a11y-open");
@@ -696,7 +699,7 @@ async function inspect(label, contextOptions) {
     })(),
     compactMobileDate: (() => { return window.innerWidth > 760 || getComputedStyle(document.querySelector(".site-meta-bar")).display === "none"; })(),
     mobileButtonIconsHidden: (() => { if (window.innerWidth > 760) return true; const selectors = [".button-register-open", ".button-glass", ".registration-submit", ".contact-submit", ".challenge-card-switch", "#snow-toggle", "#sky-toggle", "#music-toggle", "#theme-toggle"]; return selectors.every(selector => { const el = document.querySelector(selector); return !el || Array.from(el.querySelectorAll('[aria-hidden="true"]')).every(icon => getComputedStyle(icon).display === "none"); }); })(),
-          mobileAdminButtonFullWidth: (() => { if (window.innerWidth > 760) return true; const el = document.querySelector("#glavna-navigacija .nav-admin"); const group = el?.closest(".nav-group-settings"); const menu = document.querySelector("#glavna-navigacija"); if (!el || !menu || !group) return {ok:false,reason:"missing admin link, settings group or menu"}; const r = el.getBoundingClientRect(); const gr = group.getBoundingClientRect(); const style = getComputedStyle(el); const groupStyle = getComputedStyle(group); const hasVisibleColor = style.backgroundColor !== "transparent" && style.backgroundColor !== "rgba(0, 0, 0, 0)"; return {ok:menu.classList.contains("is-open") && !el.hidden && style.display !== "none" && style.visibility !== "hidden" && r.width > 0 && Math.abs(r.width - (group.clientWidth - parseFloat(groupStyle.paddingLeft) - parseFloat(groupStyle.paddingRight))) <= 3 && r.height >= 44 && hasVisibleColor && Math.abs(r.left - gr.left) <= 2,menuOpen:menu.classList.contains("is-open"),link:{width:r.width,height:r.height,left:r.left,right:r.right},group:{left:gr.left,right:gr.right,width:group.clientWidth,scrollWidth:group.scrollWidth},style:{display:style.display,width:style.width,background:style.backgroundColor,color:style.color,position:style.position},parent:el.parentElement?.className}; })(),
+          mobileAdminButtonFullWidth: (() => { if (window.innerWidth > 760) return true; const el = document.querySelector("#glavna-navigacija .nav-admin"); const group = el?.closest(".nav-group-settings"); const menu = document.querySelector("#glavna-navigacija"); if (!el || !menu || !group) return {ok:false,reason:"missing admin link, settings group or menu"}; const r = el.getBoundingClientRect(); const gr = group.getBoundingClientRect(); const style = getComputedStyle(el); const groupStyle = getComputedStyle(group); const hasVisibleColor = style.backgroundColor !== "transparent" && style.backgroundColor !== "rgba(0, 0, 0, 0)"; return {ok:menu.classList.contains("is-open") && !el.hidden && style.display !== "none" && style.visibility !== "hidden" && r.width > 0 && Math.abs(r.width - (group.clientWidth - parseFloat(groupStyle.paddingLeft) - parseFloat(groupStyle.paddingRight))) <= 3 && r.height >= 44 && hasVisibleColor && Math.abs(r.left - (gr.left + parseFloat(groupStyle.borderLeftWidth) + parseFloat(groupStyle.paddingLeft))) <= 2,menuOpen:menu.classList.contains("is-open"),link:{width:r.width,height:r.height,left:r.left,right:r.right},group:{left:gr.left,right:gr.right,width:group.clientWidth,scrollWidth:group.scrollWidth},style:{display:style.display,width:style.width,background:style.backgroundColor,color:style.color,position:style.position},parent:el.parentElement?.className}; })(),
     mobileStepNumbersAtTopRight: (() => { if (window.innerWidth > 760) return true; return [...document.querySelectorAll(".steps-grid-six .step-card")].every(card => { const n = card.querySelector(".step-number"); if (!n) return false; const c = card.getBoundingClientRect(), r = n.getBoundingClientRect(); return r.top >= c.top && r.right <= c.right + 1 && r.right > c.left + c.width * .65; }); })(),
     mobileButtonTextIssues: (() => {
       if (window.innerWidth > 760) return [];
