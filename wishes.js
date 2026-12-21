@@ -92,6 +92,23 @@ if (host) {
   const refresh = el("button", "wishes-refresh", "Osvježi želje");
   refresh.type = "button";
   refresh.setAttribute("aria-label", "Osvježi objavljene želje");
+  const randomWish = el("button", "wishes-random", "Iznenadi me");
+  randomWish.type = "button";
+  randomWish.setAttribute("aria-label", "Prikaži nasumičnu želju među trenutno prikazanim željama");
+  randomWish.addEventListener("click", () => {
+    const cards = [...grid.querySelectorAll(".wish-card")];
+    if (!cards.length) {
+      say("Nema želja za prikaz u ovom izboru.", true);
+      return;
+    }
+    for (const card of cards) card.classList.remove("wish-card-random");
+    const chosen = cards[Math.floor(Math.random() * cards.length)];
+    chosen.classList.add("wish-card-random");
+    chosen.tabIndex = -1;
+    chosen.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    chosen.focus({ preventScroll: true });
+    say("Izdvojena je jedna nasumična želja.");
+  });
   const resetFilters = el("button", "wishes-reset", "Poništi filtere");
   resetFilters.type = "button";
   resetFilters.addEventListener("click", () => {
@@ -104,7 +121,7 @@ if (host) {
   const resultsSummary = el("p", "wishes-results-summary", "Učitavanje želja…");
   resultsSummary.setAttribute("aria-live", "polite");
   resultsSummary.setAttribute("aria-atomic", "true");
-  toolbar.append(searchLabel, sortLabel, filterLabel, resetFilters, refresh);
+  toolbar.append(searchLabel, sortLabel, filterLabel, randomWish, resetFilters, refresh);
   grid.parentNode.insertBefore(toolbar, grid);
   toolbar.insertAdjacentElement("afterend", resultsSummary);
 
