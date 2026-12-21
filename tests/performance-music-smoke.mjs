@@ -13,6 +13,10 @@ assert.ok(deferredStyles.length >= 60, "expected at least 60 non-render-blocking
 assert.ok(blockingStyles.length <= 15, "expected no more than 15 critical stylesheets, got " + blockingStyles.length);
 assert.ok((html.match(/<noscript><link rel="stylesheet"/g) || []).length >= 60, "deferred stylesheets must retain no-JS fallbacks");
 assert.match(music, /const videoId="JkNcIGeDqgE"/, "music player must restore the original Tuzla music selection");
+assert.match(music, /Muzika Tuzle/, "music player must retain the original Tuzla title");
+assert.doesNotMatch(music, /Billie Jean|Michael Jackson/, "the Billie Jean replacement must not remain");
+assert.equal((html.match(/<noscript>/gi) || []).length, (html.match(/<\\/noscript>/gi) || []).length,
+  "all noscript stylesheet fallbacks must be properly closed");
 assert.match(music, /button\.addEventListener\(["']click["']/, "music must start only after an explicit click");
 assert.match(music, /youtube-nocookie\.com\/embed\//, "music must use the privacy-enhanced official YouTube embed");
 
