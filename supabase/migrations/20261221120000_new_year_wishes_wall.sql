@@ -68,4 +68,21 @@ begin
 end;$function$;
 revoke all on function public.react_to_new_year_wish(text,text,uuid,text) from public;
 grant execute on function public.react_to_new_year_wish(text,text,uuid,text) to anon,authenticated;
+create or replace function public.get_my_new_year_wish_status(p_participant_code text,p_access_token text)
+returns jsonb language plpgsql security definer set search_path=public,extensions,pg_temp as $function$
+declare v_participant_id uuid; v_wish public.new_year_wishes%rowtype;
+begin
+ select id into v_participant_id from public.participants
+ where participant_code=upper(regexp_replace(coalesce(p_participant_code,''),'[[:space:]]','','g'))
+ and access_token_hash=extensions.digest(convert_to(coalesce(p_access_token,''),'UTF8'),'sha256')
+ and registration_status='approved' limit 1;
+ if v_participant_id is null then
+  raise exception 'Za provjeru statusa želje potrebna je važeća odobrena prijava.' using errcode='42501';
+ end if;
+ select * into v_wish from public.new_year_wishes where participant_id=v_participant_id limit 1;
+ if not found then return jsonb_build_object('submitted',false); end if;
+ return jsonb_build_object('submitted',true,'status',v_wish.status,'created_at',v_wish.created_at);
+end;$function$;
+revoke all on function public.get_my_new_year_wish_status(text,text) from public;
+grant execute on function public.get_my_new_year_wish_status(text,text) to anon,authenticated;
 notify pgrst,'reload schema';
