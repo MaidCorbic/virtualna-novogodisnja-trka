@@ -685,7 +685,7 @@ async function refreshAdminQuietly(){
  try{
   await loadAdminPermissions();
   if(!adminPermissions.is_super_admin&&!Object.entries(adminPermissions).some(([key,value])=>key!=="is_super_admin"&&value===true)){await raceSupabase.auth.signOut();currentUser=null;setDashboardVisible(false);setMessage(loginMessage,"Administratorske ovlasti više nisu aktivne. Prijavi se ponovo nakon provjere pristupa.","error");return;}
-  await loadDashboardSummary();renderStats();await loadWorkQueue();
+  await loadDashboardSummary();await loadAverageRunnerPace();renderStats();await loadWorkQueue();
   const tasks=[];
   if(isAdminSectionNearViewport("#admin-participants"))tasks.push(loadParticipantsPage());
   if(isAdminSectionNearViewport("#admin-activities"))tasks.push(loadActivitiesPage());
@@ -796,6 +796,32 @@ async function loadContactPage(){
  const {data,error,count}=await withOffsetLimit(q.order("created_at",{ascending:false}).order("id",{ascending:false}),contactPage*ADMIN_PAGE_SIZE,ADMIN_PAGE_SIZE);
  if(error)throw error;contactMessages=data||[];contactTotal=count||0;renderContactMessages();
 }
+
+async function loadAverageRunnerPace(){
+ const value=$("#stat-average-pace"),detail=$("#stat-average-pace-detail");
+ if(!value)return;
+ const {data,error}=await fetchAllRows(()=>raceSupabase.from("activity_submissions")
+  .select("distance_km,duration_seconds")
+  .eq("review_status","approved")
+  .eq("activity_type","running")
+  .gte("activity_date",EVENT_START_DATE)
+  .lte("activity_date","2027-01-15")
+  .gt("distance_km",0)
+  .gt("duration_seconds",0));
+ if(error)throw error;
+ const runs=(data||[]).filter(row=>Number(row.distance_km)>0&&Number(row.duration_seconds)>0);
+ const kilometres=runs.reduce((sum,row)=>sum+Number(row.distance_km),0);
+ const seconds=runs.reduce((sum,row)=>sum+Number(row.duration_seconds),0);
+ if(!runs.length||!kilometres||!seconds){
+  value.textContent="—";
+  if(detail)detail.textContent="Nema dovoljno odobrenih podataka o trčanju";
+  return;
+ }
+ const pace=Math.round(seconds/kilometres),minutes=Math.floor(pace/60),remaining=pace%60;
+ value.textContent=minutes+":"+String(remaining).padStart(2,"0")+" min/km";
+ if(detail)detail.textContent=runs.length+" odobrenih trkačkih aktivnosti · ponderisani prosjek";
+}
+
 async function loadDashboardSummary(){
  const {data,error}=await raceSupabase.rpc("admin_dashboard_summary");if(error)throw error;dashboardSummary=data||{};
 }
@@ -831,7 +857,7 @@ async function loadWorkQueue(){
 async function loadClubCenter(){
  const body=$("#club-center-body");if(!body)return;
  const {data,error}=await raceSupabase.rpc("admin_club_stats");if(error)throw error;
- clubCenterRows=(data||[]).map(g=>({name:g.name,members:Number(g.members||0),km:Number(g.km||0),countries:g.countries||""}));
+ clubCenterRows=(data||[]).map(g=>({name:g.name,members:Number(g.members||0),km:Number(g.km||0),countries:g.countries||""})).sort((a,b)=>b.members-a.members||b.km-a.km||a.name.localeCompare(b.name,"bs"));
  body.replaceChildren();$("#club-center-count").textContent=clubCenterRows.length+" klubova";
  if(!clubCenterRows.length){const tr=document.createElement("tr"),td=cell("Još nema odobrenih učesnika koji su naveli sportski klub.","empty-cell");td.colSpan=5;tr.append(td);body.append(tr);return;}
  for(const g of clubCenterRows){const tr=document.createElement("tr");const values=[g.name,g.members,new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(g.km)+" km",g.countries||"—",new Intl.NumberFormat("bs-BA",{maximumFractionDigits:2}).format(g.members?g.km/g.members:0)+" km"];values.forEach((value,index)=>{const td=cell(value);td.dataset.label=["Sportski klub","Članovi","Odobreni kilometri","Države","Prosjek km / član"][index];if(index===0)td.classList.add("club-name-cell");if(index===1)td.classList.add("club-members-cell");if(index===2)td.classList.add("club-km-cell");tr.append(td);});body.append(tr);}
@@ -1297,7 +1323,8 @@ async function loadDashboard(){
  const tableLoads=[
   {label:"Registracije",run:loadParticipantsPage,body:participantsBody},
   {label:"Aktivnosti",run:loadActivitiesPage,body:activitiesBody},
-  {label:"Poruke i prijave problema",run:loadContactPage,body:$("#contact-messages-body")||$("#contact-messages-table-body")}
+  {label:"Poruke i prijave problema",run:loadContactPage,body:$("#contact-messages-body")||$("#contact-messages-table-body")},
+  {label:"Prosječni pejs trkača",run:loadAverageRunnerPace,body:null}
  ];
  const tableResults=await Promise.allSettled(tableLoads.map(item=>item.run()));
  const tableFailures=[];
