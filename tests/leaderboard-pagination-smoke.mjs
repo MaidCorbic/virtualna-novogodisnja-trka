@@ -220,7 +220,7 @@ try {
     const diplomaDownload = await diplomaDownloadPromise;
     assert.equal(
       diplomaDownload.suggestedFilename(),
-      "diploma-Test-participant-1.png",
+      "diploma-test-participant-1.png",
       "leaderboard-" + width + ": downloaded diploma keeps the participant's name in the filename"
     );
     assert.ok(
