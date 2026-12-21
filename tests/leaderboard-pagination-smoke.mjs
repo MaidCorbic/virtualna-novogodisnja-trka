@@ -1,8 +1,11 @@
 import { chromium } from "playwright";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 
 const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
+const leaderboardCss = await readFile(new URL("../public-leaderboard-winter-edition.css", import.meta.url), "utf8");
+assert.match(leaderboardCss, /white-space: nowrap !important;/,
+  "public leaderboard CSS must explicitly keep participant names on one line");
 const allRows = Array.from({ length: 11 }, (_, index) => ({
   rank_no: index + 1,
   display_name: "Test participant " + (index + 1),
@@ -131,7 +134,7 @@ try {
           nameWidth: name.getBoundingClientRect().width,
           nameScrollWidth: name.scrollWidth,
           nameTextOverflow: getComputedStyle(name).textOverflow,
-          nameText: name.textContent.trim()
+            nameText: name.textContent.trim()
         };
       });
       assert.ok(participantNameLayout.cellWidth >= 285,

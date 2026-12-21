@@ -1223,3 +1223,15 @@ html[data-theme="light"] body #glavni-sadrzaj #rezultati #poredak.public-leaderb
   -webkit-text-fill-color: #87570d !important;
   text-shadow: none !important;
 }
+
+
+/* Final override: participant names stay on one line; adjacent controls wrap beneath. */
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(2) .leaderboard-participant-name,
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(2) .leaderboard-participant-name * {
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+  hyphens: none !important;
+  text-overflow: clip !important;
+  writing-mode: horizontal-tb !important;
+}

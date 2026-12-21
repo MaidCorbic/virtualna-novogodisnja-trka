@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const music = await readFile(new URL("../tuzla-music.js", import.meta.url), "utf8");
+const countdown = await readFile(new URL("../new-year-countdown.js", import.meta.url), "utf8");
 const markupForStyles = html.replace(/<noscript>[\s\S]*?<\/noscript>/gi, "");
 const stylesheetLinks = [...markupForStyles.matchAll(/<link\b[^>]*>/gi)].map(match => match[0]).filter(link => /\brel=["']stylesheet["']/.test(link));
 const blockingStyles = stylesheetLinks.filter(link => !/\bmedia=["']print["']/.test(link));
@@ -19,6 +20,11 @@ assert.equal((html.match(/<noscript>/gi) || []).length, html.split("</noscript>"
   "all noscript stylesheet fallbacks must be properly closed");
 assert.match(music, /button\.addEventListener\(["']click["']/, "music must start only after an explicit click");
 assert.match(music, /youtube-nocookie\.com\/embed\//, "music must use the privacy-enhanced official YouTube embed");
+assert.match(countdown, /const frameInterval = 1000 \/ 24/, "fireworks must cap rendering at 24 FPS");
+assert.match(countdown, /const count = mobile\.matches \? 14 : 20/, "fireworks must use a reduced particle count");
+assert.match(countdown, /const limit = mobile\.matches \? 32 : 48/, "fireworks must cap active particles");
+assert.match(countdown, /mobile\.matches \? 6000 : 4800/, "fireworks bursts must be less frequent");
+assert.match(countdown, /ctx\.shadowBlur = 0/, "fireworks must avoid expensive per-particle glow filters");
 
 const browser = await chromium.launch({ headless: true });
 try {
