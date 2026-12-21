@@ -257,3 +257,15 @@
 .wishes-refresh:disabled{opacity:.55;cursor:wait}
 .wishes-refresh:focus-visible{outline:3px solid #f5d98e;outline-offset:3px}
 @media(max-width:760px){.wishes-refresh{width:100%;grid-column:1/-1}}
+
+
+/* Device-local saved wishes; no account or server data is required. */
+.wish-save{
+  display:inline-flex;align-items:center;justify-content:center;min-height:36px;
+  padding:6px 12px;border:1px solid #c7b58f;border-radius:999px;
+  background:#fffaf0;color:#354b60;font:800 11px/1 Inter,system-ui,sans-serif;
+  cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease
+}
+.wish-save[aria-pressed="true"]{border-color:#b18a43;background:#f1dfb8;color:#614719}
+.wish-save:hover{transform:translateY(-1px);border-color:#ad8b4e}
+.wish-save:focus-visible{outline:3px solid #b98b3d;outline-offset:3px}
