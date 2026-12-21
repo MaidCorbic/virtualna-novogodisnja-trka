@@ -311,3 +311,21 @@
   50%{outline-color:#e3c98f}
 }
 @media(prefers-reduced-motion:reduce){.wish-card-random{animation:none}}
+
+
+.wish-copy,.wishes-compact-toggle,.wishes-top{
+  display:inline-flex;align-items:center;justify-content:center;min-height:36px;
+  padding:7px 11px;border:1px solid #c9c1b3;border-radius:999px;
+  background:#fff;color:#455365;font:700 11px/1 Inter,system-ui,sans-serif;cursor:pointer
+}
+.wish-copy:hover,.wishes-compact-toggle:hover,.wishes-top:hover{background:#f2eee6}
+.wishes-compact-toggle[aria-pressed="true"]{background:#f1e3c6;border-color:#b99a62;color:#654d27}
+.wish-copy:focus-visible,.wishes-compact-toggle:focus-visible,.wishes-top:focus-visible{outline:3px solid #b98b3d;outline-offset:3px}
+.wish-reaction-total{
+  display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;
+  background:#f3eee4;color:#66583f;font:700 10px/1.2 Inter,system-ui,sans-serif
+}
+.wishes-grid-compact .wish-card{padding:12px 14px;gap:7px}
+.wishes-grid-compact .wish-card-text{font-size:13px;line-height:1.45}
+.wishes-grid-compact .wish-card-date{margin-top:2px}
+.wishes-grid-compact .wish-reactions{gap:6px}
