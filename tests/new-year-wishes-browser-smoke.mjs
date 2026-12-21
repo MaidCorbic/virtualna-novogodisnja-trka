@@ -59,7 +59,7 @@ try {
     });
     assert.ok(response?.ok(), width + "px: homepage loads");
     await page.locator("#wishes-launcher").click();
-    const card = page.locator(".wish-card");
+    const card = page.locator(".wish-card").first();
     await card.waitFor({ state: "visible", timeout: 20000 });
     assert.match(await card.locator(".wish-card-text").textContent(), /više zdravlja/);
 
