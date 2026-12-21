@@ -4,7 +4,8 @@ import { readFile } from "node:fs/promises";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const music = await readFile(new URL("../tuzla-music.js", import.meta.url), "utf8");
-const stylesheetLinks = [...html.matchAll(/<link\b[^>]*>/gi)].map(match => match[0]).filter(link => /\brel=["']stylesheet["']/.test(link));
+const markupForStyles = html.replace(/<noscript>[\s\S]*?<\/noscript>/gi, "");
+const stylesheetLinks = [...markupForStyles.matchAll(/<link\b[^>]*>/gi)].map(match => match[0]).filter(link => /\brel=["']stylesheet["']/.test(link));
 const blockingStyles = stylesheetLinks.filter(link => !/\bmedia=["']print["']/.test(link));
 const deferredStyles = stylesheetLinks.filter(link => /\bmedia=["']print["']/.test(link));
 
