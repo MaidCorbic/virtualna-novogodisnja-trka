@@ -237,12 +237,8 @@ async function downloadParticipantBib(bibValue, displayName, button) {
     });
     const objectUrl = URL.createObjectURL(blob);
     const link = document.createElement("a");
-    const filenameName = safeName.normalize("NFKD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-zA-Z0-9]+/g, "-")
-      .replace(/^-|-$/g, "") || "ucesnik";
     link.href = objectUrl;
-    link.download = `Startni-broj-${bib}-${filenameName}.png`;
+    link.download = `Startni-broj-${bib}.png`;
     link.hidden = true;
     document.body.append(link);
     link.click();
@@ -285,18 +281,19 @@ function getDiplomaTemplate() {
   return diplomaTemplatePromise;
 }
 function createDiplomaButton(entry) {
+  const hasBib = Number.isInteger(Number(entry.bib_number)) && Number(entry.bib_number) > 0;
   const eligible = Number(entry.total_km) >= 4;
   const button = document.createElement("button");
   button.type = "button";
   button.className = "leaderboard-diploma-icon " + (eligible ? "is-available" : "is-locked");
-  button.disabled = !eligible;
-  button.title = eligible ? "Preuzmi diplomu · cilj od 4 km ostvaren" : "Diploma dostupna nakon 4 odobrena km";
+  button.disabled = !hasBib || !eligible;
+  button.title = eligible ? "Preuzmi diplomu za startni broj " + String(Number(entry.bib_number)).padStart(3, "0") : "Diploma dostupna nakon 4 odobrena km";
   button.setAttribute("aria-label", button.title);
   button.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 3.5h12l5 5V21H8z" fill="#fff9e9" stroke="#9b7029" stroke-width="1.7" stroke-linejoin="round"/><path d="M20 3.8v5h5M11.5 13h9M11.5 16.5h7" fill="none" stroke="#9b7029" stroke-width="1.5" stroke-linecap="round"/><circle cx="21.5" cy="23" r="5.1" fill="#e7c477" stroke="#9b7029" stroke-width="1.4"/><path d="m19 27-1 3.3 3.5-1.4 3.5 1.4-1-3.3" fill="#d9ad58" stroke="#9b7029" stroke-width="1" stroke-linejoin="round"/><path d="m21.5 20.2.8 1.7 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3z" fill="#fff8e5"/></svg>';
-  if (eligible) button.addEventListener("click", () => downloadParticipantDiploma(entry.display_name || "Učesnik", button));
+  if (eligible && hasBib) button.addEventListener("click", () => downloadParticipantDiploma(entry.display_name || "Učesnik", button, entry.bib_number));
   return button;
 }
-async function downloadParticipantDiploma(displayName, button) {
+async function downloadParticipantDiploma(displayName, button, bibNumber) {
   if (button.disabled) return;
   button.disabled = true;
   button.classList.add("is-loading");
@@ -354,7 +351,7 @@ async function downloadParticipantDiploma(displayName, button) {
     const blob = await new Promise((resolve, reject) => canvas.toBlob(result => result ? resolve(result) : reject(new Error("Diplomu nije moguće izvesti.")), "image/png"));
     const url = URL.createObjectURL(blob), link = document.createElement("a");
     link.href = url;
-    link.download = "diploma-" + name.toLowerCase().split(" ").join("-") + ".png";
+    link.download = "Diploma-" + String(Number(bibNumber)).padStart(3, "0") + ".png";
     document.body.append(link); link.click(); link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 1500);
   } catch (error) {
