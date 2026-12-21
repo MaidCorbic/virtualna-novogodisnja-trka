@@ -1,4 +1,4 @@
-import { chromium, devices } from "playwright";
+import { chromium } from "playwright";
 import assert from "node:assert/strict";
 
 const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
@@ -34,7 +34,7 @@ try {
   await desktop.close();
 
   for (const width of [320, 360, 390, 760]) {
-    const mobile = await browser.newPage({ ...devices["iPhone 13"], viewport: { width, height: 844 } });
+    const mobile = await browser.newPage({ viewport: { width, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
     mobile.on("pageerror", error => errors.push(error.stack || error.message));
     await mobile.goto(base, { waitUntil: "domcontentloaded" });
     const notice = mobile.locator("#baric-notice");
