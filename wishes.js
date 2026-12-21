@@ -68,6 +68,69 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
   const reactionTotal = wish =>
     ["heart", "clap", "star"].reduce((sum, key) => sum + (Number(wish[key + "_count"]) || 0), 0);
 
+  // Each approved wish becomes a movable paper note. Movement is local to this view only.
+  const wallTilt = [-2.4, 1.8, -1.2, 2.7, .9, -2.1, 1.4, -1.7];
+  const wallObserver = new MutationObserver(() => {
+    grid.querySelectorAll(".wish-card:not([data-wall-enhanced])").forEach((card, index) => {
+      card.dataset.wallEnhanced = "true";
+      card.style.setProperty("--wish-tilt", wallTilt[index % wallTilt.length] + "deg");
+      const tools = el("div", "wish-card-tools");
+      const rotate = el("button", "", "↻");
+      rotate.type = "button";
+      rotate.setAttribute("aria-label", "Rotiraj ovu želju");
+      rotate.addEventListener("click", () => {
+        const next = (Number(card.dataset.wallRotation || 0) + 90) % 360;
+        card.dataset.wallRotation = String(next);
+        card.style.setProperty("--wish-tilt", next + "deg");
+      });
+      const drag = el("button", "wish-note-drag", "✥");
+      drag.type = "button";
+      drag.setAttribute("aria-label", "Pomjeri ovu želju po zidu. Koristi strelice na tastaturi.");
+      let origin = null;
+      let offsetX = Number(card.dataset.wallX || 0);
+      let offsetY = Number(card.dataset.wallY || 0);
+      const applyPosition = () => {
+        card.style.setProperty("--wish-drag-x", offsetX + "px");
+        card.style.setProperty("--wish-drag-y", offsetY + "px");
+        card.dataset.wallX = String(offsetX);
+        card.dataset.wallY = String(offsetY);
+      };
+      drag.addEventListener("pointerdown", event => {
+        event.preventDefault();
+        origin = { x: event.clientX, y: event.clientY, offsetX, offsetY };
+        drag.setPointerCapture(event.pointerId);
+        card.classList.add("is-being-dragged");
+      });
+      drag.addEventListener("pointermove", event => {
+        if (!origin) return;
+        offsetX = Math.max(-110, Math.min(110, origin.offsetX + event.clientX - origin.x));
+        offsetY = Math.max(-90, Math.min(90, origin.offsetY + event.clientY - origin.y));
+        applyPosition();
+      });
+      const stopDrag = () => {
+        origin = null;
+        card.classList.remove("is-being-dragged");
+      };
+      drag.addEventListener("pointerup", stopDrag);
+      drag.addEventListener("pointercancel", stopDrag);
+      drag.addEventListener("keydown", event => {
+        const step = event.shiftKey ? 25 : 10;
+        if (event.key === "ArrowLeft") offsetX -= step;
+        else if (event.key === "ArrowRight") offsetX += step;
+        else if (event.key === "ArrowUp") offsetY -= step;
+        else if (event.key === "ArrowDown") offsetY += step;
+        else if (event.key === "Home") { offsetX = 0; offsetY = 0; }
+        else return;
+        event.preventDefault();
+        offsetX = Math.max(-110, Math.min(110, offsetX));
+        offsetY = Math.max(-90, Math.min(90, offsetY));
+        applyPosition();
+      });
+      tools.append(rotate, drag);
+      card.append(tools);
+    });
+  });
+  wallObserver.observe(grid, { childList: true });
   // Search and sorting are entirely client-side; public RPC data remains unchanged.
   const toolbar = el("div", "wishes-toolbar");
   const searchLabel = el("label", "wishes-search-label", "Pretraži želje");

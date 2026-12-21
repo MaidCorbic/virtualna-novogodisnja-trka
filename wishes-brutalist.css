@@ -1,0 +1,50 @@
+/* Acid-brutalist public wish wall — 2027 */
+.wishes-dialog{width:min(1440px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 28px);border:2px solid #d7ff00;border-radius:2px;background:#080a0b;box-shadow:18px 18px 0 rgba(215,255,0,.18),0 32px 100px rgba(0,0,0,.72)}
+.wishes-dialog::backdrop{background:rgba(3,5,6,.88);backdrop-filter:blur(5px)}
+.wishes-dialog .new-year-wishes{position:relative;isolation:isolate;max-height:calc(100dvh - 32px);overflow:auto;padding:clamp(24px,4vw,58px);border-radius:0;background:#080a0b;color:#f4f0e6}
+.wishes-dialog .new-year-wishes::before{content:"TUZLA / OPEN WALL / 2027";position:absolute;top:18px;left:clamp(24px,4vw,58px);z-index:0;color:#d7ff00;font:900 10px/1 Inter,system-ui,sans-serif;letter-spacing:.2em}
+.wishes-dialog .new-year-wishes::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.2;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:28px 28px}
+.wishes-dialog .wishes-dialog-close{position:sticky;top:0;z-index:10;float:right;margin:0 0 8px 16px;width:44px;height:44px;border:2px solid #d7ff00;border-radius:0;background:#080a0b;color:#d7ff00;font-size:28px;box-shadow:4px 4px 0 #3157ff}
+.wishes-dialog .wishes-heading{padding:36px 0 24px;text-align:left}
+.wishes-dialog .wishes-heading::before,.wishes-dialog .wishes-heading::after{display:none}
+.wishes-dialog .wishes-eyebrow{display:inline-flex;margin:0 0 16px;padding:7px 10px;border:0;border-radius:0;background:#ff493d;color:#080a0b;font:950 10px/1 Inter,system-ui,sans-serif;letter-spacing:.16em}
+.wishes-dialog .wishes-eyebrow::before,.wishes-dialog .wishes-eyebrow::after{display:none}
+.wishes-dialog .wishes-heading h2{max-width:none;margin:0;background:none;color:#f4f0e6;-webkit-text-fill-color:currentColor;font:1000 clamp(42px,8vw,94px)/.86 Inter,system-ui,sans-serif;letter-spacing:-.085em;text-transform:uppercase}
+.wishes-dialog .wishes-intro{max-width:620px;margin:18px 0;color:#c5c8c2;font-size:15px;line-height:1.55}
+.wishes-dialog .wishes-count{display:inline-flex;border:1px solid #d7ff00;border-radius:0;background:#d7ff00;color:#080a0b;box-shadow:4px 4px 0 #3157ff;font-weight:950}
+.wishes-dialog .wish-form-wrap,.wishes-dialog .wishes-toolbar{border:1px solid #555;border-radius:0;background:#111516;box-shadow:6px 6px 0 rgba(49,87,255,.3);backdrop-filter:none}
+.wishes-dialog .wish-form-wrap label,.wishes-dialog .wishes-toolbar label{color:#d7ff00;font-weight:900;text-transform:uppercase;letter-spacing:.06em}
+.wishes-dialog .wish-form-wrap textarea,.wishes-dialog .wishes-toolbar input,.wishes-dialog .wishes-toolbar select{border:2px solid #555;border-radius:0;background:#f4f0e6;color:#080a0b;box-shadow:none}
+.wishes-dialog .wish-form-wrap form>button[type=submit],.wishes-dialog .wishes-toolbar button,.wishes-dialog .wishes-reset{min-height:42px;border:2px solid #d7ff00;border-radius:0;background:#d7ff00;color:#080a0b;box-shadow:4px 4px 0 #3157ff;font-weight:950;text-transform:uppercase;letter-spacing:.035em}
+.wishes-dialog .wishes-toolbar button:hover:not(:disabled),.wishes-dialog .wishes-reset:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:6px 6px 0 #3157ff}
+.wishes-dialog .wishes-toolbar .wishes-refresh{background:#3157ff;border-color:#3157ff;color:#fff}
+.wishes-dialog .wishes-results-summary{color:#d7ff00;font-weight:850;text-transform:uppercase;letter-spacing:.08em}
+.wishes-dialog .new-year-wishes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:clamp(15px,2.2vw,28px);padding:24px 8px 36px;background:transparent}
+.wishes-dialog .wish-card{position:relative;isolation:isolate;overflow:visible;min-height:245px;padding:25px 22px 18px;border:2px solid #080a0b;border-radius:0;background:#d7ff00;color:#080a0b;box-shadow:7px 8px 0 rgba(0,0,0,.5);transform:rotate(var(--wish-tilt,0deg)) translate(var(--wish-drag-x,0px),var(--wish-drag-y,0px));transition:transform .2s ease,box-shadow .2s ease;transform-origin:center center}
+.wishes-dialog .wish-card:nth-child(4n+2){background:#f4f0e6}
+.wishes-dialog .wish-card:nth-child(4n+3){background:#3157ff;color:#fff}
+.wishes-dialog .wish-card:nth-child(4n+4){background:#ff493d;color:#080a0b}
+.wishes-dialog .wish-card::before{content:"";position:absolute;top:9px;left:50%;width:11px;height:11px;transform:translateX(-50%);border:2px solid #080a0b;border-radius:50%;background:#ff493d;box-shadow:1px 2px 0 rgba(0,0,0,.25)}
+.wishes-dialog .wish-card::after{content:"WISH / 2027";position:absolute;right:12px;top:14px;color:rgba(8,10,11,.55);font:950 8px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;pointer-events:none}
+.wishes-dialog .wish-card:hover{z-index:5;transform:rotate(0deg) translate(var(--wish-drag-x,0px),var(--wish-drag-y,0px)) scale(1.025);box-shadow:12px 14px 0 rgba(0,0,0,.45)}
+.wishes-dialog .wish-card-text{margin:15px 0 20px;color:inherit;font:800 clamp(20px,2vw,27px)/1.22 Caveat,"Patrick Hand",Inter,sans-serif;overflow-wrap:anywhere}
+.wishes-dialog .wish-card-author,.wishes-dialog .wish-card-date{color:inherit;opacity:.72;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.wishes-dialog .wish-reactions{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px;border-top:1px solid currentColor}
+.wishes-dialog .wish-reactions button{min-height:34px;padding:7px 9px;border:1px solid rgba(8,10,11,.45);border-radius:0;background:rgba(255,255,255,.78);color:#080a0b;font-size:10px;font-weight:900}
+.wishes-dialog .wish-card:nth-child(4n+3) .wish-reactions button{border-color:#fff}
+.wishes-dialog .wish-card-featured{grid-column:span 2;min-height:285px;padding:clamp(26px,4vw,44px);border:3px solid #f4f0e6;background:#d7ff00;color:#080a0b;box-shadow:12px 12px 0 #ff493d,0 0 0 5px #3157ff}
+.wishes-dialog .wish-card-featured .wish-card-text{max-width:780px;font-size:clamp(30px,4vw,48px);line-height:1.05}
+.wishes-dialog .wish-featured-label{display:inline-block;background:#080a0b;color:#d7ff00;border-radius:0;padding:7px 10px;font-size:9px;font-weight:950;letter-spacing:.12em;text-transform:uppercase}
+.wishes-dialog .wish-card-tools{position:absolute;right:12px;bottom:12px;display:flex;gap:6px;z-index:4}
+.wishes-dialog .wish-card-tools button{width:34px;height:34px;min-height:34px;padding:0;border:2px solid #080a0b;border-radius:0;background:#f4f0e6;color:#080a0b;font-size:17px;font-weight:950;cursor:pointer}
+.wishes-dialog .wish-card-tools .wish-note-drag{cursor:grab;touch-action:none;background:#d7ff00}
+.wishes-dialog .wish-card-tools button:focus-visible{outline:3px solid #3157ff;outline-offset:3px}
+.wishes-dialog .wish-card.is-being-dragged{z-index:20;box-shadow:15px 18px 0 rgba(0,0,0,.5);transition:none;cursor:grabbing}
+.wishes-dialog .wish-card-linked{outline:4px solid #3157ff;outline-offset:5px}
+.wishes-dialog .wishes-empty{grid-column:1/-1;border:2px dashed #d7ff00;border-radius:0;background:#111516;color:#f4f0e6}
+.wishes-dialog .wish-status{border:1px solid #555;border-radius:0;background:#111516;color:#f4f0e6}
+.wishes-dialog .wishes-load-more{border:2px solid #d7ff00;border-radius:0;background:#d7ff00;color:#080a0b;font-weight:950;text-transform:uppercase}
+@media(max-width:900px){.wishes-dialog{width:calc(100vw - 12px);max-height:calc(100dvh - 12px)}.wishes-dialog .new-year-wishes{max-height:calc(100dvh - 16px);padding:24px 16px}.wishes-dialog .new-year-wishes-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;padding:18px 4px 30px}.wishes-dialog .wish-card,.wishes-dialog .wish-card-featured{grid-column:auto;min-height:230px;padding:22px 15px 16px}.wishes-dialog .wish-card-featured .wish-card-text{font-size:27px}}
+@media(max-width:560px){.wishes-dialog .new-year-wishes-grid{grid-template-columns:1fr;gap:18px;padding-inline:7px}.wishes-dialog .wish-card,.wishes-dialog .wish-card-featured{min-height:190px;padding:24px 20px 18px}.wishes-dialog .wish-card-featured .wish-card-text{font-size:29px}.wishes-dialog .wishes-toolbar{grid-template-columns:1fr}.wishes-dialog .wishes-toolbar .wishes-search-label,.wishes-dialog .wishes-toolbar .wishes-refresh{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){.wishes-dialog .wish-card,.wishes-dialog .wish-card:hover{transition:none;transform:none}}
+@media print{.wishes-dialog .new-year-wishes{background:#fff!important;color:#111!important}.wishes-dialog .wish-card{break-inside:avoid;box-shadow:none!important;transform:none!important}.wishes-dialog .wish-card-tools{display:none!important}}

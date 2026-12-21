@@ -1,0 +1,144 @@
+(() => {
+  const root = document.getElementById('ny27-experience');
+  if (!root) return;
+  const card = root.querySelector('#ny27-card');
+  root.querySelector('#ny27-flip').addEventListener('click', () => card.classList.toggle('is-flipped'));
+  root.querySelector('#ny27-rotate').addEventListener('click', () => {
+    card.animate(
+      [{ transform: 'rotateZ(0deg)' }, { transform: 'rotateZ(-7deg)' }, { transform: 'rotateZ(5deg)' }, { transform: 'rotateZ(0deg)' }],
+      { duration: 650, easing: 'ease-out' }
+    );
+  });
+  root.querySelector('#ny27-wishes').addEventListener('click', () => document.getElementById('wishes-launcher')?.click());
+
+  let pointerStart = null;
+  let initialAngle = 0;
+  card.addEventListener('pointerdown', event => {
+    if (event.target.closest('button')) return;
+    pointerStart = { x: event.clientX, y: event.clientY };
+    initialAngle = card.classList.contains('is-flipped') ? 180 : 0;
+    card.setPointerCapture(event.pointerId);
+    card.style.transition = 'none';
+  });
+  card.addEventListener('pointermove', event => {
+    if (!pointerStart) return;
+    const dx = event.clientX - pointerStart.x;
+    const dy = event.clientY - pointerStart.y;
+    card.style.transform = 'rotateY(' + (initialAngle + dx * 0.45) + 'deg) rotateZ(' + Math.max(-8, Math.min(8, dy * -0.04)) + 'deg)';
+  });
+  const finishDrag = () => {
+    if (!pointerStart) return;
+    const match = card.style.transform.match(/rotateY\(([-\d.]+)deg\)/);
+    const angle = match ? Number(match[1]) : initialAngle;
+    card.style.transition = '';
+    card.style.transform = '';
+    card.classList.toggle('is-flipped', Math.abs(angle % 360) > 90 && Math.abs(angle % 360) < 270);
+    pointerStart = null;
+  };
+  card.addEventListener('pointerup', finishDrag);
+  card.addEventListener('pointercancel', finishDrag);
+
+  const messageInput = root.querySelector('#ny27-custom-message');
+  const nameInput = root.querySelector('#ny27-custom-name');
+  const themeInput = root.querySelector('#ny27-custom-theme');
+  const messagePreview = root.querySelector('#ny27-card-message');
+  const signaturePreview = root.querySelector('#ny27-card-signature');
+  const status = root.querySelector('#ny27-maker-status');
+  const themes = {
+    acid: { background: '#d7ff00', foreground: '#080a0b' },
+    blue: { background: '#3157ff', foreground: '#ffffff' },
+    red: { background: '#ff493d', foreground: '#080a0b' }
+  };
+  const getCardContent = () => ({
+    message: messageInput.value.trim().slice(0, 100) || 'Sretna 2027. godina!',
+    name: nameInput.value.trim().slice(0, 28),
+    theme: themes[themeInput.value] || themes.acid
+  });
+  const updateCardPreview = () => {
+    const content = getCardContent();
+    messagePreview.textContent = content.message;
+    signaturePreview.textContent = content.name ? '— ' + content.name : '';
+    card.style.setProperty('--ny-card-accent', content.theme.background);
+    card.style.setProperty('--ny-card-ink', content.theme.foreground);
+  };
+  [messageInput, nameInput, themeInput].forEach(input => input.addEventListener('input', updateCardPreview));
+  themeInput.addEventListener('change', updateCardPreview);
+  updateCardPreview();
+
+  const createCardBlob = async () => {
+    const content = getCardContent();
+    const canvas = document.createElement('canvas');
+    canvas.width = 1080;
+    canvas.height = 1350;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Canvas nije dostupan.');
+    ctx.fillStyle = '#080a0b';
+    ctx.fillRect(0, 0, 1080, 1350);
+    ctx.fillStyle = content.theme.background;
+    ctx.fillRect(58, 58, 964, 1234);
+    ctx.strokeStyle = '#080a0b';
+    ctx.lineWidth = 5;
+    ctx.strokeRect(82, 82, 916, 1186);
+    ctx.fillStyle = content.theme.foreground;
+    ctx.font = '900 34px Arial, sans-serif';
+    ctx.fillText('TUZLA / NOVA GODINA', 112, 160);
+    ctx.font = '1000 250px Arial, sans-serif';
+    ctx.fillText('2027', 100, 490);
+    ctx.font = '1000 74px Arial, sans-serif';
+    ctx.fillText('NOVA GODINA.', 105, 660);
+    const words = content.message.split(/\s+/);
+    let lines = [];
+    let messageFontSize = 58;
+    do {
+      lines = [];
+      let line = '';
+      ctx.font = '800 ' + messageFontSize + 'px Arial, sans-serif';
+      for (const word of words) {
+        const candidate = line ? line + ' ' + word : word;
+        if (ctx.measureText(candidate).width > 820 && line) {
+          lines.push(line);
+          line = word;
+        } else line = candidate;
+      }
+      if (line) lines.push(line);
+      if (lines.length > 3) messageFontSize -= 2;
+    } while (lines.length > 3 && messageFontSize > 32);
+    ctx.font = '800 ' + messageFontSize + 'px Arial, sans-serif';
+    lines.slice(0, 3).forEach((value, index) => ctx.fillText(value, 108, 790 + index * 78));
+    ctx.font = '900 40px Arial, sans-serif';
+    ctx.fillText(content.name ? '— ' + content.name : 'JEDNA ZELJA. JEDNA ZAJEDNICA.', 108, 1115);
+    ctx.font = '700 26px Arial, sans-serif';
+    ctx.fillText('VIRTUALNA NOVOGODISNJA TRKA / TUZLA', 108, 1200);
+    return await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+  };
+  const saveOrShare = async (share) => {
+    const button = share ? root.querySelector('#ny27-share-custom') : root.querySelector('#ny27-download');
+    button.disabled = true;
+    status.textContent = 'Pripremamo tvoju čestitku…';
+    try {
+      const blob = await createCardBlob();
+      if (!blob) throw new Error('Nije moguće napraviti PNG sliku.');
+      const file = new File([blob], 'moja-cestitka-2027.png', { type: 'image/png' });
+      if (share && navigator.canShare?.({ files: [file] }) && navigator.share) {
+        await navigator.share({ files: [file], title: 'Moja čestitka za 2027.', text: 'Sretna Nova godina! Tuzla / 2027.' });
+        status.textContent = 'Čestitka je podijeljena.';
+      } else {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = file.name;
+        link.click();
+        URL.revokeObjectURL(url);
+        status.textContent = share ? 'Dijeljenje nije podržano ovdje — PNG je preuzet.' : 'PNG čestitka je preuzeta.';
+      }
+    } catch (error) {
+      if (error?.name === 'AbortError') status.textContent = 'Dijeljenje je otkazano.';
+      else status.textContent = error?.message || 'Čestitku trenutno nije moguće pripremiti.';
+    } finally {
+      button.disabled = false;
+    }
+  };
+  root.querySelector('#ny27-share').addEventListener('click', () => saveOrShare(true));
+  root.querySelector('#ny27-download').addEventListener('click', () => saveOrShare(false));
+  root.querySelector('#ny27-share-custom').addEventListener('click', () => saveOrShare(true));
+})();

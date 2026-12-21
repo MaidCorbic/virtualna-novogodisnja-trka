@@ -1,0 +1,82 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+
+const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
+const browser = await chromium.launch({ headless: true });
+const errors = [];
+
+try {
+  for (const width of [1440, 820, 390, 320]) {
+    const mobile = width <= 760;
+    const context = await browser.newContext({
+      viewport: { width, height: 980 },
+      isMobile: mobile,
+      hasTouch: mobile,
+      acceptDownloads: true,
+      reducedMotion: "reduce"
+    });
+    const page = await context.newPage();
+    page.on("pageerror", error => errors.push(width + "px: " + error.message));
+    const response = await page.goto(new URL("index.html", base).toString(), {
+      waitUntil: "domcontentloaded",
+      timeout: 30000
+    });
+    assert.ok(response?.ok(), width + "px: homepage loads");
+
+    const maker = page.locator(".ny27-maker");
+    await maker.waitFor({ state: "visible" });
+    await page.locator("#ny27-custom-message").fill("Neka 2027. bude godina hrabrih odluka i dobrih ljudi.");
+    await page.locator("#ny27-custom-name").fill("Tuzla");
+    await page.locator("#ny27-custom-theme").selectOption("blue");
+    assert.equal(await page.locator("#ny27-card-message").textContent(), "Neka 2027. bude godina hrabrih odluka i dobrih ljudi.");
+    assert.equal(await page.locator("#ny27-card-signature").textContent(), "— Tuzla");
+    assert.equal(await page.locator("#ny27-card").evaluate(node => getComputedStyle(node.querySelector(".ny27-card-front")).backgroundColor), "rgb(49, 87, 255)");
+
+    const layout = await page.evaluate(() => {
+      const section = document.querySelector(".ny27-maker");
+      const box = section.getBoundingClientRect();
+      return {
+        viewport: document.documentElement.clientWidth,
+        document: document.documentElement.scrollWidth,
+        makerWidth: section.clientWidth,
+        makerScrollWidth: section.scrollWidth,
+        controls: [...section.querySelectorAll("textarea,input,select,button")].map(el => {
+          const r = el.getBoundingClientRect();
+          return { left: r.left, right: r.right, width: r.width };
+        }),
+        headingVisible: section.querySelector("h3").getBoundingClientRect().width > 0,
+        withinViewport: box.left >= -1 && box.right <= innerWidth + 1
+      };
+    });
+    assert.ok(layout.document <= layout.viewport + 1, width + "px: no horizontal page overflow");
+    assert.ok(layout.makerScrollWidth <= layout.makerWidth + 1, width + "px: maker has no internal horizontal overflow");
+    assert.ok(layout.controls.every(control => control.left >= -1 && control.right <= width + 1), width + "px: maker controls fit viewport");
+    assert.ok(layout.headingVisible && layout.withinViewport, width + "px: maker heading and container are visible");
+
+    const download = page.waitForEvent("download");
+    await page.locator("#ny27-download").click();
+    const file = await download;
+    assert.equal(file.suggestedFilename(), "moja-cestitka-2027.png");
+    const path = await file.path();
+    const { stat } = await import("node:fs/promises");
+    const info = await stat(path);
+    assert.ok(info.size > 10000, width + "px: exported PNG contains image data");
+
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, "canShare", { configurable: true, value: () => false });
+      Object.defineProperty(navigator, "share", { configurable: true, value: async () => { throw new Error("fallback should be used"); } });
+    });
+    const fallbackDownload = page.waitForEvent("download");
+    await page.locator("#ny27-share-custom").click();
+    const fallback = await fallbackDownload;
+    assert.equal(fallback.suggestedFilename(), "moja-cestitka-2027.png");
+    assert.match(await page.locator("#ny27-maker-status").textContent(), /PNG je preuzet/);
+
+    await page.screenshot({ path: `artifacts/new-year-card-maker-${width}.png`, fullPage: false });
+    await context.close();
+    console.log("PASS New Year card maker desktop/mobile at " + width + "px");
+  }
+  assert.deepEqual(errors, [], "no browser runtime errors");
+} finally {
+  await browser.close();
+}
