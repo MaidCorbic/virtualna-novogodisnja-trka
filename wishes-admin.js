@@ -180,17 +180,11 @@ if (panel) {
       const statusLabel = ({ pending: "Na čekanju", approved: "Odobrena", rejected: "Odbijena" })[item.status] || item.status;
       tr.append(selectCell, identity, el("td", "wish-admin-copy", item.wish_text), el("td", "wish-admin-status wish-admin-status-" + item.status, statusLabel));
       const actions = el("td", "row-actions");
-      if (item.status !== "approved") {
-        const approve = el("button", "button button-primary", "Odobri");
+      if (item.status === "pending") {
+        const approve = el("button", "button button-primary", "Objavi");
         approve.type = "button";
         approve.addEventListener("click", () => moderate(item, "approved"));
         actions.append(approve);
-      }
-      if (item.status !== "rejected") {
-        const reject = el("button", "button button-quiet", "Odbij");
-        reject.type = "button";
-        reject.addEventListener("click", () => moderate(item, "rejected"));
-        actions.append(reject);
       }
       const remove = el("button", "button button-danger", "Obriši");
       remove.type = "button";
