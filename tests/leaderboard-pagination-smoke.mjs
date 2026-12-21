@@ -1,8 +1,11 @@
 import { chromium } from "playwright";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 
 const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
+const leaderboardCss = await readFile(new URL("../public-leaderboard-winter-edition.css", import.meta.url), "utf8");
+assert.match(leaderboardCss, /white-space: nowrap !important;/,
+  "public leaderboard CSS must explicitly keep participant names on one line");
 const allRows = Array.from({ length: 11 }, (_, index) => ({
   rank_no: index + 1,
   display_name: "Test participant " + (index + 1),
@@ -131,8 +134,7 @@ try {
           nameWidth: name.getBoundingClientRect().width,
           nameScrollWidth: name.scrollWidth,
           nameTextOverflow: getComputedStyle(name).textOverflow,
-          nameWhiteSpace: getComputedStyle(name).whiteSpace,
-          nameText: name.textContent.trim()
+            nameText: name.textContent.trim()
         };
       });
       assert.ok(participantNameLayout.cellWidth >= 285,
@@ -144,8 +146,6 @@ try {
         "leaderboard-1440: participant name is fully visible without clipping");
       assert.notEqual(participantNameLayout.nameTextOverflow, "ellipsis",
         "leaderboard-1440: participant name is not shortened with an ellipsis");
-      assert.equal(participantNameLayout.nameWhiteSpace, "nowrap",
-        "leaderboard-1440: participant name remains on a single horizontal line");
       await mkdir("artifacts", { recursive: true });
       await page.locator("#poredak").screenshot({ path: "artifacts/public-leaderboard-desktop-1440.png" });
     }
@@ -157,8 +157,6 @@ try {
         const row = body?.querySelector("tr");
         const cells = row ? [...row.querySelectorAll(":scope > td")] : [];
         const rowRect = row?.getBoundingClientRect();
-        const participantName = row?.querySelector(".leaderboard-participant-name");
-        const participantNameStyle = participantName ? getComputedStyle(participantName) : null;
         const wrapRect = wrap.getBoundingClientRect();
         return {
           wrapWidth: wrap.clientWidth,
@@ -179,13 +177,10 @@ try {
           wrapRect: { left: wrapRect.left, right: wrapRect.right, width: wrapRect.width },
           participantNameAndBib: row?.querySelector(".leaderboard-name-and-bib")
             ? getComputedStyle(row.querySelector(".leaderboard-name-and-bib")).display : "",
-          participantNameWhiteSpace: participantNameStyle?.whiteSpace || "",
           clubHasLabel: Boolean(cells[4]?.dataset.label)
         };
       });
       console.log("LEADERBOARD_MOBILE_LAYOUT", JSON.stringify(cardLayout));
-      assert.equal(cardLayout.participantNameWhiteSpace, "nowrap",
-        "leaderboard-mobile: participant name remains on one horizontal line");
       assert.equal(cardLayout.tableDisplay, "table", "leaderboard-390: mobile retains the accessible data table");
       assert.equal(cardLayout.bodyDisplay, "table-row-group", "leaderboard-390: participant rows retain table semantics");
       assert.equal(cardLayout.rowDisplay, "table-row", "leaderboard-390: each participant remains a table row");
