@@ -42,6 +42,11 @@ try {
       timeout: 30000
     });
     assert.ok(response && response.ok(), `postcards-${width}: homepage responds`);
+    // A scheduled organizer notice can cover archive cards in narrow browser runs.
+    if (await page.locator("#baric-notice").isVisible().catch(() => false)) {
+      await page.evaluate(() => window.dismissBaricNotice?.());
+      await page.waitForFunction(() => document.querySelector("#baric-notice")?.hidden === true);
+    }
 
     const postcardScript = page.locator('script[src*="tuzla-postcards.js"]');
     await postcardScript.waitFor({ state: "attached" });

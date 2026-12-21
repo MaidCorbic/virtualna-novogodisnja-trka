@@ -328,6 +328,13 @@ async function inspect(label, contextOptions) {
     contentType: "application/json",
     body: JSON.stringify({ items: [] })
   }));
+  // The wishes migration is intentionally applied after merge. Return an empty public wall in browser smoke tests.
+  await page.route("**/rest/v1/rpc/get_public_new_year_wishes", route => route.fulfill({
+    status: 200,
+    headers: { "access-control-allow-origin": "*" },
+    contentType: "application/json",
+    body: JSON.stringify({ total: 0, wishes: [] })
+  }));
   await page.route("**/rest/v1/event_control_settings**", route => route.fulfill({
     status: 200,
     headers: { "content-range": "0-0/1" },
