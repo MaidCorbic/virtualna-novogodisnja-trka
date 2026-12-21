@@ -215,7 +215,9 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
         applyPosition();
       });
       tools.append(rotate, drag);
-      card.append(tools);
+      const reactions = card.querySelector(".wish-reactions");
+      if (reactions) reactions.append(tools);
+      else card.append(tools);
     });
   });
   wallObserver.observe(grid, { childList: true });
