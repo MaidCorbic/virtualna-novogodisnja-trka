@@ -131,6 +131,9 @@ try {
           nameWidth: name.getBoundingClientRect().width,
           nameScrollWidth: name.scrollWidth,
           nameTextOverflow: getComputedStyle(name).textOverflow,
+          nameWhiteSpace: getComputedStyle(name).whiteSpace,
+          nameRectHeight: name.getBoundingClientRect().height,
+          nameLineHeight: parseFloat(getComputedStyle(name).lineHeight),
           nameText: name.textContent.trim()
         };
       });
@@ -143,6 +146,10 @@ try {
         "leaderboard-1440: participant name is fully visible without clipping");
       assert.notEqual(participantNameLayout.nameTextOverflow, "ellipsis",
         "leaderboard-1440: participant name is not shortened with an ellipsis");
+      assert.equal(participantNameLayout.nameWhiteSpace, "nowrap",
+        "leaderboard-1440: participant name remains on a single horizontal line");
+      assert.ok(participantNameLayout.nameRectHeight <= participantNameLayout.nameLineHeight + 2,
+        "leaderboard-1440: participant name does not wrap into multiple lines");
       await mkdir("artifacts", { recursive: true });
       await page.locator("#poredak").screenshot({ path: "artifacts/public-leaderboard-desktop-1440.png" });
     }
@@ -154,6 +161,8 @@ try {
         const row = body?.querySelector("tr");
         const cells = row ? [...row.querySelectorAll(":scope > td")] : [];
         const rowRect = row?.getBoundingClientRect();
+        const participantName = row?.querySelector(".leaderboard-participant-name");
+        const participantNameStyle = participantName ? getComputedStyle(participantName) : null;
         const wrapRect = wrap.getBoundingClientRect();
         return {
           wrapWidth: wrap.clientWidth,
@@ -174,10 +183,17 @@ try {
           wrapRect: { left: wrapRect.left, right: wrapRect.right, width: wrapRect.width },
           participantNameAndBib: row?.querySelector(".leaderboard-name-and-bib")
             ? getComputedStyle(row.querySelector(".leaderboard-name-and-bib")).display : "",
+          participantNameWhiteSpace: participantNameStyle?.whiteSpace || "",
+          participantNameHeight: participantName?.getBoundingClientRect().height || 0,
+          participantNameLineHeight: participantNameStyle ? parseFloat(participantNameStyle.lineHeight) : 0,
           clubHasLabel: Boolean(cells[4]?.dataset.label)
         };
       });
       console.log("LEADERBOARD_MOBILE_LAYOUT", JSON.stringify(cardLayout));
+      assert.equal(cardLayout.participantNameWhiteSpace, "nowrap",
+        "leaderboard-mobile: participant name remains on one horizontal line");
+      assert.ok(cardLayout.participantNameHeight <= cardLayout.participantNameLineHeight + 2,
+        "leaderboard-mobile: participant name does not break into vertical lines");
       assert.equal(cardLayout.tableDisplay, "table", "leaderboard-390: mobile retains the accessible data table");
       assert.equal(cardLayout.bodyDisplay, "table-row-group", "leaderboard-390: participant rows retain table semantics");
       assert.equal(cardLayout.rowDisplay, "table-row", "leaderboard-390: each participant remains a table row");
