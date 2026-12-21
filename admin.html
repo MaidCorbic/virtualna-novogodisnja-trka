@@ -555,14 +555,41 @@
       <div class="participant-detail-header"><div><p class="eyebrow">KARTON UČESNIKA</p><h2 id="participant-detail-title">Detalji učesnika</h2></div><button class="button button-quiet" id="participant-detail-close" type="button" aria-label="Zatvori detalje">Zatvori</button></div>
       <div id="participant-detail-content"></div>
     </dialog>
-  <section class="panel data-panel" id="admin-new-year-wishes" hidden><div class="section-heading"><div><p class="eyebrow">PROGRAM ZAJEDNICE</p><h2>Zid novogodišnjih želja</h2><p class="intro">Pregledaj, odobri ili odbij želje učesnika prije javne objave.</p></div><span class="section-meta">Moderacija sadržaja</span></div><div class="wishes-admin-toolbar"><label for="admin-wishes-filter">Prikaži <select id="admin-wishes-filter"><option value="pending">Na čekanju</option><option value="approved">Odobrene</option><option value="rejected">Odbijene</option><option value="all">Sve</option></select></label><span id="admin-wishes-status" class="status-message" role="status" aria-live="polite">Učitavanje…</span></div><div class="table-wrap"><table><thead><tr><th>Učesnik</th><th>Želja</th><th>Status</th><th>Radnje</th></tr></thead><tbody id="admin-wishes-body"><tr><td colspan="4" class="empty-cell">Želje će biti učitane nakon provjere ovlasti.</td></tr></tbody></table></div></section>
+  <section class="panel data-panel wishes-admin-panel" id="admin-new-year-wishes" hidden>
+    <div class="section-heading">
+      <div><p class="eyebrow">PROGRAM ZAJEDNICE · MODERACIJA</p><h2>Zid novogodišnjih želja</h2><p class="intro">Centralno mjesto za pregled, odobravanje, odbijanje, grupnu obradu i izvoz želja učesnika.</p></div>
+      <span class="section-meta">ADMIN / 2027</span>
+    </div>
+    <div class="wishes-admin-stats" aria-label="Sažetak želja">
+      <article><span>UČITANO</span><strong id="admin-wishes-total">—</strong></article>
+      <article class="is-pending"><span>NA ČEKANJU</span><strong id="admin-wishes-pending">—</strong></article>
+      <article class="is-approved"><span>ODOBRENE</span><strong id="admin-wishes-approved">—</strong></article>
+      <article class="is-rejected"><span>ODBIJENE</span><strong id="admin-wishes-rejected">—</strong></article>
+    </div>
+    <div class="wishes-admin-toolbar">
+      <label class="wishes-admin-search" for="admin-wishes-search">Pretraga
+        <input id="admin-wishes-search" type="search" placeholder="Broj učesnika ili tekst želje…" autocomplete="off">
+      </label>
+      <label for="admin-wishes-filter">Status
+        <select id="admin-wishes-filter"><option value="pending">Na čekanju</option><option value="approved">Odobrene</option><option value="rejected">Odbijene</option><option value="all">Sve želje</option></select>
+      </label>
+      <div class="wishes-admin-actions">
+        <button class="button button-primary" id="admin-wishes-approve-selected" type="button" disabled>Odobri odabrane (0)</button>
+        <button class="button button-quiet" id="admin-wishes-export" type="button">Preuzmi CSV</button>
+        <button class="button button-quiet" id="admin-wishes-refresh" type="button">Osvježi listu</button>
+      </div>
+    </div>
+    <p id="admin-wishes-status" class="status-message wishes-admin-status" role="status" aria-live="polite">Učitavanje administratorskih podataka…</p>
+    <div class="table-wrap"><table><thead><tr><th class="admin-wish-check-cell"><input id="admin-wishes-select-all" type="checkbox" aria-label="Odaberi sve želje na čekanju"></th><th>Učesnik</th><th>Želja</th><th>Status</th><th>Radnje</th></tr></thead><tbody id="admin-wishes-body"><tr><td colspan="5" class="empty-cell">Želje će biti učitane nakon provjere ovlasti.</td></tr></tbody></table></div>
+    <p class="wishes-admin-footnote">Izvoz sadrži podatke samo za administratorski pregled. Grupno odobravanje objavljuje odabrane želje na javnom zidu.</p>
+  </section>
 </main>
   <footer class="admin-footer">Prva virtualna novogodišnja trka u Tuzli · 2026/2027</footer>
   <script type="module" src="./admin.js?v=20261221-01"></script>
   <script type="module" src="./race-chat-admin.js?v=20261217-07"></script>
   <script type="module" src="./admin-layout.js?v=20261205-03"></script>
   <script type="module" src="./admin-operations-redesign.js?v=20261217-01"></script>
-  <link rel="stylesheet" href="./wishes-admin.css?v=20261221-02"><script type="module" src="./wishes-admin.js?v=20261221-01"></script><script type="module" src="./community-admin.js?v=20261209-03"></script>
+  <link rel="stylesheet" href="./wishes-admin.css?v=20261221-03"><script type="module" src="./wishes-admin.js?v=20261221-02"></script><script type="module" src="./community-admin.js?v=20261209-03"></script>
   <script type="module" src="./community-goal-admin.js?v=20261209-02"></script>
   <script type="module" src="./admin-operations.js?v=20261218-05"></script>
 </body>

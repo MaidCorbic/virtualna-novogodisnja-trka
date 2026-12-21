@@ -56,3 +56,8 @@
 .ny27-control:hover{transform:translateY(-3px) rotate(-6deg);background:var(--ny-acid);color:var(--ny-ink);box-shadow:7px 7px 0 var(--ny-blue)}
 .ny27-control:active{transform:translateY(1px) rotate(0);box-shadow:2px 2px 0 var(--ny-blue)}
 @media(prefers-reduced-motion:reduce){.ny27-btn,.ny27-control{transition:none}.ny27-btn:hover,.ny27-control:hover{transform:none}}
+
+
+/* Requested label contrast: green headline, white street-sticker caption. */
+.ny27-maker-heading h3{color:var(--ny-acid)!important}
+.ny27-maker-heading .ny27-sticker{color:#fff!important}
