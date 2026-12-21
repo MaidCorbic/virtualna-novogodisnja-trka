@@ -167,7 +167,8 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
       rotate.type = "button";
       rotate.setAttribute("aria-label", "Rotiraj ovu želju");
       rotate.addEventListener("click", () => {
-        const next = (Number(card.dataset.wallRotation || 0) + 90) % 360;
+        const current = Number(card.dataset.wallRotation || 0);
+        const next = current >= 4 ? -4 : current + 2;
         card.dataset.wallRotation = String(next);
         card.style.setProperty("--wish-tilt", next + "deg");
       });
