@@ -291,3 +291,23 @@
   font:600 11px/1.5 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums
 }
 @media(max-width:600px){.wishes-results-summary{text-align:left}}
+
+
+.wishes-random{
+  display:inline-flex;align-items:center;justify-content:center;min-height:38px;
+  padding:8px 12px;border:1px solid #b99a62;border-radius:999px;
+  background:#fbf4e6;color:#654d27;font:700 11px/1 Inter,system-ui,sans-serif;
+  cursor:pointer
+}
+.wishes-random:hover{background:#f1e3c6}
+.wishes-random:focus-visible{outline:3px solid #b98b3d;outline-offset:3px}
+.wish-card-random{
+  outline:3px solid #b99a62;outline-offset:3px;
+  box-shadow:0 10px 28px rgba(104,78,35,.16);
+  animation:wish-random-pulse 1.2s ease-in-out 2
+}
+@keyframes wish-random-pulse{
+  0%,100%{outline-color:#b99a62}
+  50%{outline-color:#e3c98f}
+}
+@media(prefers-reduced-motion:reduce){.wish-card-random{animation:none}}
