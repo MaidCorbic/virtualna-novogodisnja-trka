@@ -1114,3 +1114,27 @@ html body #poredak .leaderboard-table tbody td:nth-child(2) .leaderboard-partici
   text-orientation: mixed !important;
   flex: 0 0 auto !important;
 }
+
+
+/* Public leaderboard contrast: blue header band with high-contrast ochre labels,
+   and participant names that remain easy to scan in both colour palettes. */
+#poredak .leaderboard-table thead th {
+  background: #173b59 !important;
+  background-image: linear-gradient(180deg, #1d496b, #173b59) !important;
+  color: #f2c66d !important;
+  border-bottom-color: rgba(242, 198, 109, .52) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .38);
+  font-weight: 900 !important;
+}
+
+#poredak .leaderboard-table tbody tr.leaderboard-participant-row td:nth-child(2) .leaderboard-participant-name {
+  color: #f2c66d !important;
+  font-weight: 900 !important;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .34);
+}
+
+html[data-palette="light"] #poredak .leaderboard-table tbody tr.leaderboard-participant-row td:nth-child(2) .leaderboard-participant-name,
+html[data-theme="light"] #poredak .leaderboard-table tbody tr.leaderboard-participant-row td:nth-child(2) .leaderboard-participant-name {
+  color: #87570d !important;
+  text-shadow: none;
+}
