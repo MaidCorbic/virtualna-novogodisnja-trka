@@ -198,8 +198,8 @@
         x, y, px: x, py: y,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        life: 48 + Math.random() * 28,
-        maxLife: 76,
+        life: 36 + Math.random() * 18,
+        maxLife: 54,
         size: .65 + Math.random() * 1.35,
         color: colors[(Math.random() * colors.length) | 0]
       });
@@ -253,7 +253,7 @@
       ctx.stroke();
 
       ctx.globalAlpha = fade;
-      ctx.shadowBlur = mobile.matches ? 7 : 11;
+      ctx.shadowBlur = 0;
       ctx.shadowColor = particle.color;
       ctx.fillStyle = particle.color;
       ctx.beginPath();
