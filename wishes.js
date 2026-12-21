@@ -148,6 +148,7 @@ if (host) {
     if (sort.value === "popular") visible = [...visible].sort((a, b) => reactionTotal(b) - reactionTotal(a));
     else if (sort.value === "oldest") visible = [...visible].sort((a, b) => Date.parse(a.created_at || 0) - Date.parse(b.created_at || 0));
 
+    resultsSummary.textContent = "Prikazano " + visible.length + " od " + wishes.length + " učitanih želja" + (totalWishes > wishes.length ? " (ukupno " + totalWishes + ")" : "");
     grid.replaceChildren();
     if (!visible.length) {
       grid.append(el("p", "wishes-empty", wishes.length
