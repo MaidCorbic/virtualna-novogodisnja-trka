@@ -2,8 +2,17 @@
   const root = document.getElementById('ny27-experience');
   if (!root) return;
   const card = root.querySelector('#ny27-card');
-  root.querySelector('#ny27-flip').addEventListener('click', () => card.classList.toggle('is-flipped'));
+  const flipCard = () => card.classList.toggle('is-flipped');
+  root.querySelector('#ny27-flip').addEventListener('click', flipCard);
+  card.addEventListener('keydown', event => {
+    if (event.target !== card) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === ' ' || event.key === 'Enter') {
+      event.preventDefault();
+      flipCard();
+    }
+  });
   root.querySelector('#ny27-rotate').addEventListener('click', () => {
+    if (typeof card.animate !== 'function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     card.animate(
       [{ transform: 'rotateZ(0deg)' }, { transform: 'rotateZ(-7deg)' }, { transform: 'rotateZ(5deg)' }, { transform: 'rotateZ(0deg)' }],
       { duration: 650, easing: 'ease-out' }
