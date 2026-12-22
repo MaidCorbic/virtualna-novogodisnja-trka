@@ -5,10 +5,14 @@ if (root) {
   const grid = root.querySelector("[data-gallery-grid]");
   const status = root.querySelector("[data-gallery-status]");
   const shuffleButton = root.querySelector("[data-gallery-shuffle]");
+  const loadMoreButton = root.querySelector("[data-gallery-load-more]");
   const endpoint = SUPABASE_URL + "/functions/v1/public-activity-gallery";
   let busy = false;
   let refreshTimer = 0;
   let items = [];
+  let offset = 0;
+  let total = 0;
+  const pageSize = window.matchMedia("(max-width: 760px)").matches ? 24 : 48;
 
   function openLightbox(src, alt) {
     let overlay = root.querySelector(".activity-gallery-lightbox");
@@ -114,8 +118,8 @@ if (root) {
     });
   }
 
-  function render(nextItems) {
-    items = nextItems.filter(item => {
+  function render(nextItems, append = false) {
+    const pageItems = nextItems.filter(item => {
       if (!item?.signed_url) return false;
       const normalizedName = cleanDisplayName(item.display_name)
         .normalize("NFD")
@@ -125,7 +129,9 @@ if (root) {
         .trim();
       return normalizedName !== "maid corbic";
     });
-    grid.replaceChildren();
+    items = append ? [...items, ...pageItems] : pageItems;
+    if (!append) grid.replaceChildren();
+    const startIndex = grid.querySelectorAll(".activity-gallery-card").length;
     if (!items.length) {
       const empty = document.createElement("p");
       empty.className = "activity-gallery-empty";
@@ -135,7 +141,8 @@ if (root) {
       if (status) status.textContent = "Galerija se puni novim fotografijama.";
       return;
     }
-    items.forEach((item, index) => {
+    pageItems.forEach((item, pageIndex) => {
+      const index = startIndex + pageIndex;
       const card = document.createElement("article");
       card.className = "activity-gallery-card";
       const displayName = cleanDisplayName(item.display_name);
@@ -148,9 +155,10 @@ if (root) {
       const thumbnailUrl = item.thumbnail_url || item.signed_url;
       image.src = thumbnailUrl;
       image.alt = "Fotografija učesnika " + displayName;
-      image.loading = index < 2 ? "eager" : "lazy";
+      const eagerCount = window.matchMedia("(max-width: 760px)").matches ? 1 : 2;
+      image.loading = index < eagerCount ? "eager" : "lazy";
       image.decoding = "async";
-      image.fetchPriority = index < 2 ? "high" : "low";
+      image.fetchPriority = index === 0 ? "high" : "low";
       image.width = 640;
       image.height = 720;
       image.sizes = "(max-width: 760px) 44vw, (max-width: 1100px) 28vw, 220px";
@@ -189,24 +197,32 @@ if (root) {
       grid.append(card);
     });
     if (shuffleButton) shuffleButton.disabled = items.length < 2;
-    if (status) status.textContent = "Fotografije u galeriji · " + items.length + " uspomena";
+    if (status) status.textContent = "Fotografije u galeriji · " + items.length + (total ? " od " + total : "") + " uspomena";
   }
 
-  async function load() {
+  async function load(append = false) {
     if (busy) return;
     busy = true;
     try {
-      const response = await fetch(endpoint, {
+      if (loadMoreButton) loadMoreButton.disabled = true;
+      const url = new URL(endpoint);
+      url.searchParams.set("limit", String(pageSize));
+      url.searchParams.set("offset", String(append ? offset : 0));
+      const response = await fetch(url, {
         method: "GET",
         headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Accept: "application/json" },
         cache: "no-store"
       });
       if (!response.ok) throw new Error("Gallery request failed");
       const payload = await response.json();
-      render(Array.isArray(payload.items) ? payload.items : []);
+      const pageItems = Array.isArray(payload.items) ? payload.items : [];
+      render(pageItems, append);
+      offset = Number(payload.next_offset) || (append ? offset : 0) + pageItems.length;
+      total = Number(payload.total) || offset;
+      if (loadMoreButton) loadMoreButton.hidden = payload.has_more !== true;
       root.dataset.state = "ready";
       window.clearTimeout(refreshTimer);
-      refreshTimer = window.setTimeout(load, 5 * 60 * 1000);
+      refreshTimer = window.setTimeout(() => load(false), 5 * 60 * 1000);
     } catch (error) {
       console.warn("Galerija trenutno nije dostupna.", error);
       if (!grid.children.length) {
@@ -218,12 +234,15 @@ if (root) {
       if (status) status.textContent = "Učitavanje fotografija nije uspjelo.";
       root.dataset.state = "error";
       window.clearTimeout(refreshTimer);
-      refreshTimer = window.setTimeout(load, 60 * 1000);
+      if (loadMoreButton) loadMoreButton.hidden = true;
+      refreshTimer = window.setTimeout(() => load(false), 60 * 1000);
     } finally {
       busy = false;
+      if (loadMoreButton) loadMoreButton.disabled = false;
     }
   }
 
   shuffleButton?.addEventListener("click", shufflePhotos);
+  loadMoreButton?.addEventListener("click", () => load(true));
   load();
 }
