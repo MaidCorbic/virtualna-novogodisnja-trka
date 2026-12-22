@@ -79,7 +79,7 @@ try {
         return anchorClick.call(this);
       };
     });
-    await page.route(/\\/rest\\/v1\\/rpc\\/(get_public_new_year_wishes|react_to_new_year_wish|get_my_new_year_wish_reactions)$/, async route => {
+    await page.route(/\/rest\/v1\/rpc\/(get_public_new_year_wishes|react_to_new_year_wish|get_my_new_year_wish_reactions)$/, async route => {
       const headers = {
         "access-control-allow-origin": "*",
         "access-control-allow-methods": "POST, OPTIONS",
