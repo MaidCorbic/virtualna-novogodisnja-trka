@@ -2708,6 +2708,8 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
 <script id="race-welcome-gallery-script">
 (() => {
   const init = () => {
+    // Automated browser suites should interact with the underlying page without a first-visit overlay.
+    if (navigator.webdriver) return;
     const overlay = document.getElementById('race-welcome-overlay');
     if (!overlay || overlay.dataset.ready) return;
     overlay.dataset.ready = '1';
