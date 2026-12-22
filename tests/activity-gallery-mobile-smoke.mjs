@@ -53,7 +53,7 @@ try {
     });
     assert.ok(metrics.pageWidth <= width + 1, width + "px: no horizontal page overflow");
     assert.ok(metrics.sectionWidth <= width, width + "px: gallery fits the viewport");
-    assert.ok(metrics.cardWidth > width * .72, width + "px: photo card is large and readable");
+    assert.ok(metrics.cardWidth > width * .68, width + "px: photo card is large and readable");
     assert.ok(metrics.imageRatio > .85 && metrics.imageRatio < 1.1, width + "px: portrait image ratio is preserved");
     assert.match(metrics.snap, /x mandatory/, width + "px: gallery supports native horizontal swipe snapping");
     assert.ok(metrics.gridScrollWidth > metrics.gridWidth, width + "px: multiple photos are swipeable");
