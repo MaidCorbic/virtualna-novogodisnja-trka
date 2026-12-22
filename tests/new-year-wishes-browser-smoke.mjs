@@ -127,6 +127,11 @@ try {
     await page.locator("#wishes-launcher").click();
     const card = page.locator(".wish-card").first();
     await card.waitFor({ state: "visible", timeout: 20000 });
+    await page.waitForFunction(() => document.querySelector('.wishes-filter option[value="mine"]')?.disabled === false);
+    await page.locator(".wishes-filter").selectOption("mine");
+    assert.equal(await page.locator(".wish-card").count(), 1, width + "px: personal reaction filter shows only wishes I reacted to");
+    assert.equal(await page.locator(".wish-card").first().getAttribute("id"), "zelja-" + sampleWishes[0].id, width + "px: personal reaction filter matches my reaction state");
+    await page.locator(".wishes-filter").selectOption("all");
     assert.match(await card.locator(".wish-card-text").textContent(), /više zdravlja/);
     const heartReaction = card.locator(".wish-reaction").nth(0);
     assert.equal(await heartReaction.getAttribute("aria-pressed"), "true", width + "px: existing participant reaction is shown as active");
