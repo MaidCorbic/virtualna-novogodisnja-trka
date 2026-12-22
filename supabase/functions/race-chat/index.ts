@@ -530,7 +530,7 @@ Deno.serve(async (req: Request) => {
       const [{ data: rows, error }, { data: mentionRows, error: mentionError }] = await Promise.all([
         db.from("race_chat_notifications").select("id,conversation_id,sender_participant_id,message_preview,created_at,read_at")
           .eq("recipient_participant_id", session.participant.id).order("created_at", { ascending: false }).limit(40),
-        db.from("race_chat_group_mentions").select("id,message_id,sender_participant_id,created_at,read_at")
+        db.from("race_chat_group_mentions").select("id,message_id,sender_participant_id,sender_label,created_at,read_at")
           .eq("recipient_participant_id", session.participant.id).order("created_at", { ascending: false }).limit(40)
       ]);
       if (error) throw error;
@@ -551,7 +551,7 @@ Deno.serve(async (req: Request) => {
         const profile = profileMap[row.sender_participant_id] || {};
         const publicName = profile.public_name_consent === true ? String(profile.full_name || "").trim() : "";
         return { type: "direct", id: row.id, conversation_id: row.conversation_id,
-          sender_label: publicName || bibLabel(profile.bib_number, profile.participant_code || "učesnik"),
+          sender_label: row.sender_label || publicName || bibLabel(profile.bib_number, profile.participant_code || "učesnik"),
           avatar_url: profile.chat_avatar_url || null, message_preview: row.message_preview || "Poslana je nova poruka.",
           created_at: row.created_at, read_at: row.read_at || null };
       });
@@ -1155,21 +1155,31 @@ Deno.serve(async (req: Request) => {
         console.error("Race chat message insert failed:", insertError.message);
         return json(503, { error: "Poruku trenutno nije moguće poslati." });
       }
-      if (participantId && messageText) {
-        const mentionedBibNumbers = [...new Set([...messageText.matchAll(/(?:^|\\s)@(\\d{1,8})(?=\\b|$)/g)].map(match => Number(match[1])).filter(Number.isSafeInteger))].slice(0, 12);
-        if (mentionedBibNumbers.length) {
-          const { data: mentionedParticipants, error: mentionedError } = await db.from("participants")
-            .select("id,bib_number").eq("registration_status", "approved").in("bib_number", mentionedBibNumbers);
-          if (mentionedError) console.warn("Mention recipient lookup failed:", mentionedError.message);
-          else {
-            const mentionRows = (mentionedParticipants || []).filter(p => p.id !== participantId).map(p => ({
-              message_id: message.id, recipient_participant_id: p.id, sender_participant_id: participantId
+      if (messageText) {
+        let mentionRows: Array<Record<string, unknown>> = [];
+        if (senderRole === "organizer" && /(?:^|\\s)@everyone\\b/i.test(messageText)) {
+          const { data: recipients, error: recipientError } = await db.from("participants")
+            .select("id").eq("registration_status", "approved").limit(5000);
+          if (recipientError) console.warn("Organizer @everyone recipient lookup failed:", recipientError.message);
+          else mentionRows = (recipients || []).map(p => ({
+            message_id: message.id, recipient_participant_id: p.id,
+            sender_participant_id: null, sender_label: "Organizator"
+          }));
+        } else if (participantId) {
+          const mentionedBibNumbers = [...new Set([...messageText.matchAll(/(?:^|\\s)@(\\d{1,8})(?=\\b|$)/g)].map(match => Number(match[1])).filter(Number.isSafeInteger))].slice(0, 12);
+          if (mentionedBibNumbers.length) {
+            const { data: mentionedParticipants, error: mentionedError } = await db.from("participants")
+              .select("id,bib_number").eq("registration_status", "approved").in("bib_number", mentionedBibNumbers);
+            if (mentionedError) console.warn("Mention recipient lookup failed:", mentionedError.message);
+            else mentionRows = (mentionedParticipants || []).filter(p => p.id !== participantId).map(p => ({
+              message_id: message.id, recipient_participant_id: p.id,
+              sender_participant_id: participantId, sender_label: senderLabel
             }));
-            if (mentionRows.length) {
-              const { error: mentionInsertError } = await db.from("race_chat_group_mentions").upsert(mentionRows, { onConflict: "message_id,recipient_participant_id", ignoreDuplicates: true });
-              if (mentionInsertError) console.warn("Group mention notifications could not be stored:", mentionInsertError.message);
-            }
           }
+        }
+        if (mentionRows.length) {
+          const { error: mentionInsertError } = await db.from("race_chat_group_mentions").upsert(mentionRows, { onConflict: "message_id,recipient_participant_id", ignoreDuplicates: true });
+          if (mentionInsertError) console.warn("Group mention notifications could not be stored:", mentionInsertError.message);
         }
       }
       return json(200, { success: true, message: {
