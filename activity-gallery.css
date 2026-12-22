@@ -747,3 +747,176 @@ html body #activity-gallery .activity-gallery-caption strong {
     font-size: 25px !important;
   }
 }
+
+
+/* Instant-film gallery: light paper backdrop and movable Polaroid-style prints. */
+#activity-gallery.activity-gallery-section{
+  width:min(1240px,calc(100% - 32px))!important;
+  margin:clamp(38px,6vw,76px) auto!important;
+  padding:clamp(28px,4vw,48px)!important;
+  border:1px solid #e8e2d8!important;
+  border-radius:24px!important;
+  color:#314b5b!important;
+  background:linear-gradient(145deg,#fffdf8 0%,#f7f4ec 100%)!important;
+  box-shadow:0 18px 48px rgba(65,76,78,.09)!important;
+}
+#activity-gallery .activity-gallery-eyebrow{
+  border:1px solid #dce8e4!important;
+  background:#edf5f1!important;
+  color:#47796e!important;
+}
+#activity-gallery .activity-gallery-heading h2,
+#activity-gallery .activity-gallery-heading h2 em{
+  color:#294b5b!important;
+}
+#activity-gallery .activity-gallery-heading p{color:#71818a!important}
+#activity-gallery .activity-gallery-status,
+#activity-gallery .activity-gallery-foot{color:#7a898d!important}
+#activity-gallery .activity-gallery-status:before{
+  background:#6eaa98!important;
+  box-shadow:0 0 0 4px rgba(110,170,152,.14)!important;
+}
+#activity-gallery .activity-gallery-controls button{
+  border:1px solid #d9e3df!important;
+  border-radius:50%!important;
+  color:#3d6d69!important;
+  background:#fff!important;
+  box-shadow:0 4px 12px rgba(48,76,75,.08)!important;
+}
+#activity-gallery .activity-gallery-controls span{color:#6e8187!important}
+#activity-gallery .activity-gallery-grid{
+  gap:clamp(18px,2.5vw,30px)!important;
+  padding:18px 12px 24px!important;
+  scrollbar-width:thin!important;
+  scrollbar-color:#c9d8d2 transparent!important;
+}
+#activity-gallery .activity-gallery-card{
+  position:relative!important;
+  flex:0 0 calc((100% - 60px)/3)!important;
+  overflow:visible!important;
+  padding:10px 10px 0!important;
+  border:1px solid #e8e4dc!important;
+  border-radius:3px!important;
+  background:#fffefa!important;
+  box-shadow:0 8px 18px rgba(46,57,57,.13),0 2px 4px rgba(46,57,57,.08)!important;
+  transform:rotate(-1.2deg)!important;
+  transition:transform .25s ease,box-shadow .25s ease!important;
+}
+#activity-gallery .activity-gallery-card:nth-child(even){transform:rotate(1.4deg)!important}
+#activity-gallery .activity-gallery-card:nth-child(3n){transform:rotate(-.4deg)!important}
+#activity-gallery .activity-gallery-card:hover{
+  z-index:2!important;
+  transform:translateY(-5px) rotate(0deg)!important;
+  box-shadow:0 16px 28px rgba(46,57,57,.17)!important;
+}
+#activity-gallery .activity-gallery-card button{
+  min-height:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:#f0eee8!important;
+  cursor:zoom-in!important;
+}
+#activity-gallery .activity-gallery-card button:after{display:none!important}
+#activity-gallery .activity-gallery-card img{
+  display:block!important;
+  width:100%!important;
+  aspect-ratio:1/1.03!important;
+  object-fit:cover!important;
+  border-radius:0!important;
+  background:#ecebe5!important;
+  transform:none!important;
+}
+#activity-gallery .activity-gallery-caption{
+  display:flex!important;
+  min-height:76px!important;
+  padding:12px 8px 14px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  background:transparent!important;
+  color:#405660!important;
+  text-align:center!important;
+}
+#activity-gallery .activity-gallery-caption strong{
+  color:#405660!important;
+  font-family:"Comic Sans MS","Segoe Print",cursive!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  letter-spacing:.01em!important;
+  white-space:normal!important;
+}
+#activity-gallery .activity-gallery-caption strong:before{display:none!important}
+#activity-gallery .activity-gallery-caption span{
+  color:#8a9b98!important;
+  font-size:10px!important;
+}
+#activity-gallery .activity-gallery-empty{
+  color:#60777b!important;
+  border:1px dashed #cbd9d3!important;
+  background:rgba(255,255,255,.7)!important;
+}
+#activity-gallery .activity-gallery-lightbox{
+  background:rgba(30,43,47,.88)!important;
+}
+#activity-gallery .activity-gallery-close{
+  border-color:rgba(255,255,255,.55)!important;
+  background:#fdfbf6!important;
+  color:#35565c!important;
+}
+html[data-theme="dark"] #activity-gallery.activity-gallery-section,
+html[data-palette="dark"] #activity-gallery.activity-gallery-section{
+  border-color:#e8e2d8!important;
+  background:linear-gradient(145deg,#fffdf8 0%,#f7f4ec 100%)!important;
+  color:#314b5b!important;
+}
+html[data-theme="dark"] #activity-gallery .activity-gallery-heading h2,
+html[data-palette="dark"] #activity-gallery .activity-gallery-heading h2,
+html[data-theme="dark"] #activity-gallery .activity-gallery-heading h2 em,
+html[data-palette="dark"] #activity-gallery .activity-gallery-heading h2 em{color:#294b5b!important}
+html[data-theme="dark"] #activity-gallery .activity-gallery-heading p,
+html[data-palette="dark"] #activity-gallery .activity-gallery-heading p,
+html[data-theme="dark"] #activity-gallery .activity-gallery-status,
+html[data-palette="dark"] #activity-gallery .activity-gallery-status,
+html[data-theme="dark"] #activity-gallery .activity-gallery-foot,
+html[data-palette="dark"] #activity-gallery .activity-gallery-foot{color:#71818a!important}
+@media(max-width:900px){
+  #activity-gallery .activity-gallery-card{flex-basis:48%!important}
+}
+@media(max-width:760px){
+  #activity-gallery.activity-gallery-section{
+    width:calc(100% - 20px)!important;
+    margin:30px auto!important;
+    padding:24px 12px 18px!important;
+    border-radius:20px!important;
+  }
+  #activity-gallery .activity-gallery-heading{margin-bottom:15px!important}
+  #activity-gallery .activity-gallery-heading h2{font-size:clamp(29px,8vw,37px)!important}
+  #activity-gallery .activity-gallery-heading p{font-size:12px!important}
+  #activity-gallery .activity-gallery-controls{margin-bottom:8px!important}
+  #activity-gallery .activity-gallery-grid{
+    gap:17px!important;
+    padding:17px 12px 22px!important;
+    scroll-snap-type:x mandatory!important;
+    scroll-padding-inline:12px!important;
+    scrollbar-width:none!important;
+  }
+  #activity-gallery .activity-gallery-grid::-webkit-scrollbar{display:none!important}
+  #activity-gallery .activity-gallery-card{
+    flex:0 0 78%!important;
+    padding:9px 9px 0!important;
+    border-radius:2px!important;
+    scroll-snap-align:center!important;
+  }
+  #activity-gallery .activity-gallery-card:nth-child(even){transform:rotate(1.5deg)!important}
+  #activity-gallery .activity-gallery-card img{aspect-ratio:1/1.05!important}
+  #activity-gallery .activity-gallery-caption{min-height:65px!important;padding:9px 6px 12px!important}
+  #activity-gallery .activity-gallery-caption strong{font-size:13px!important}
+  #activity-gallery .activity-gallery-foot{font-size:10px!important}
+}
+@media(max-width:390px){
+  #activity-gallery .activity-gallery-card{flex-basis:84%!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #activity-gallery .activity-gallery-card,
+  #activity-gallery .activity-gallery-controls button{transition:none!important}
+}
