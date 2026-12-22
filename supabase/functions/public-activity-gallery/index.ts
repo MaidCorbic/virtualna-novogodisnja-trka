@@ -27,8 +27,13 @@ Deno.serve(async (req: Request) => {
     const admin = createClient(supabaseUrl, serviceRoleKey, {
       auth: { persistSession: false, autoRefreshToken: false }
     });
-    const { data, error } = await admin.from("activity_submissions")
-      .select("id,activity_type,activity_date,distance_km,photo_object_path,participants!inner(full_name,public_name_consent,privacy_consent,is_minor,registration_status)")
+    const requestUrl = new URL(req.url);
+    const requestedLimit = Number.parseInt(requestUrl.searchParams.get("limit") || "48", 10);
+    const requestedOffset = Number.parseInt(requestUrl.searchParams.get("offset") || "0", 10);
+    const limit = Number.isFinite(requestedLimit) ? Math.max(1, Math.min(100, requestedLimit)) : 48;
+    const offset = Number.isFinite(requestedOffset) ? Math.max(0, requestedOffset) : 0;
+    const { data, error, count } = await admin.from("activity_submissions")
+      .select("id,activity_type,activity_date,distance_km,photo_object_path,participants!inner(full_name,public_name_consent,privacy_consent,is_minor,registration_status)", { count: "exact" })
       .eq("review_status", "approved")
       .eq("participants.registration_status", "approved")
       .eq("participants.privacy_consent", true)
@@ -36,7 +41,7 @@ Deno.serve(async (req: Request) => {
       .neq("participants.full_name", "Maid Corbic")
       .not("photo_object_path", "is", null)
       .order("reviewed_at", { ascending: false, nullsFirst: false })
-      .range(0, 999);
+      .range(offset, offset + limit - 1);
     if (error) {
       console.error("Public gallery query failed:", error.message);
       return json(500, { error: "Gallery unavailable" });
@@ -62,7 +67,8 @@ Deno.serve(async (req: Request) => {
         thumbnail_url: !thumbnailError && thumbnail?.signedUrl ? thumbnail.signedUrl : signed.signedUrl
       };
     }));
-    return json(200, { items: rows.filter(Boolean) });
+    const nextOffset = offset + (data || []).length;
+    return json(200, { items: rows.filter(Boolean), total: count || 0, next_offset: nextOffset, has_more: nextOffset < (count || 0) });
   } catch (error) {
     console.error("Public gallery failed:", error instanceof Error ? error.message : "unknown");
     return json(500, { error: "Gallery unavailable" });
