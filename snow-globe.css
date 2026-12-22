@@ -24,7 +24,7 @@ html.snow-globe-pending,html.snow-globe-open,body.snow-globe-open{overflow:hidde
 .snow-globe-action{min-height:46px;padding:11px 20px;border:1px solid rgba(244,222,176,.56);border-radius:999px;background:linear-gradient(135deg,#f0d69e,#b98d4d);color:#172b3d;font:800 12px/1.2 Inter,system-ui,sans-serif;box-shadow:0 7px 18px rgba(0,0,0,.2);cursor:pointer;touch-action:manipulation}
 .snow-globe-action:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .snow-globe-hint{margin:11px 0 0;color:#b9cad6;font:600 11px/1.4 Inter,system-ui,sans-serif}
-.snow-globe-overlay.is-revealed .snow-globe-daily-image{filter:saturate(1.08) contrast(1.04);transform:scale(1.035}
+.snow-globe-overlay.is-revealed .snow-globe-daily-image{filter:saturate(1.08) contrast(1.04);transform:scale(1.035)
 .snow-globe-overlay.is-revealed .snow-globe-snowfall{opacity:.35}
 @keyframes snow-globe-flurry{to{background-position:0 110px,17px 152px,38px 174px}}
 @keyframes snow-globe-real-shake{0%,100%{transform:rotate(0)}14%{transform:rotate(-9deg)}28%{transform:rotate(8deg)}42%{transform:rotate(-7deg)}56%{transform:rotate(6deg)}70%{transform:rotate(-3deg)}84%{transform:rotate(2deg)}}
