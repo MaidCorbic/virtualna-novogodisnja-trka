@@ -228,6 +228,9 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
   async function loadMyWishReactions(participant = auth()) {
     if (!participant) {
       myWishReactions = new Map();
+      const mineOption = filter.querySelector('option[value="mine"]');
+      if (mineOption) mineOption.disabled = true;
+      if (filter.value === "mine") filter.value = "all";
       return false;
     }
     try {
@@ -239,9 +242,14 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
       myWishReactions = new Map((Array.isArray(data) ? data : [])
         .filter(item => item?.wish_id && ["heart", "clap", "star"].includes(item.reaction))
         .map(item => [String(item.wish_id), item.reaction]));
+      const mineOption = filter.querySelector('option[value="mine"]');
+      if (mineOption) mineOption.disabled = false;
       return true;
     } catch {
       myWishReactions = new Map();
+      const mineOption = filter.querySelector('option[value="mine"]');
+      if (mineOption) mineOption.disabled = true;
+      if (filter.value === "mine") filter.value = "all";
       return false;
     }
   }
@@ -269,7 +277,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
   const filterLabel = el("label", "wishes-control-label", "Vrsta reakcije");
   const filter = el("select", "wishes-filter");
   filter.setAttribute("aria-label", "Filtriraj želje po reakciji");
-  for (const [value, label] of [["all", "Sve želje"], ["saved", "Sačuvane želje"], ["any", "Imaju reakcije"], ["none", "Bez reakcija"], ["heart", "Imaju srce"], ["clap", "Imaju aplauz"], ["star", "Imaju zvjezdicu"]]) {
+  for (const [value, label] of [["all", "Sve želje"], ["saved", "Sačuvane želje"], ["mine", "Na koje sam reagirao/la"], ["any", "Imaju reakcije"], ["none", "Bez reakcija"], ["heart", "Imaju srce"], ["clap", "Imaju aplauz"], ["star", "Imaju zvjezdicu"]]) {
     const option = el("option", "", label);
     option.value = value;
     filter.append(option);
@@ -439,7 +447,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
         String(w.author_name || "").toLocaleLowerCase("bs").includes(term);
       const key = filter.value;
       const total = reactionTotal(w);
-      const matchesReaction = key === "all" || (key === "saved" ? savedWishIds.has(String(w.id)) : key === "any" ? total > 0 : key === "none" ? total === 0 : (Number(w[key + "_count"]) || 0) > 0);
+      const matchesReaction = key === "all" || (key === "saved" ? savedWishIds.has(String(w.id)) : key === "mine" ? myWishReactions.has(String(w.id)) : key === "any" ? total > 0 : key === "none" ? total === 0 : (Number(w[key + "_count"]) || 0) > 0);
       const created = Date.parse(w.created_at || "");
       const age = Date.now() - created;
       const period = dateFilter.value;
