@@ -1549,6 +1549,7 @@ function mount() {
   };
   const chooseMentionCandidate = candidate => {
     if (!candidate || !mentionTokenRange) return;
+    if (candidate.token === "@everyone" && canAnnounce) announceToggle.checked = true;
     const before = input.value.slice(0, mentionTokenRange.start);
     const after = input.value.slice(input.selectionStart ?? mentionTokenRange.end);
     const inserted = candidate.token + " ";
