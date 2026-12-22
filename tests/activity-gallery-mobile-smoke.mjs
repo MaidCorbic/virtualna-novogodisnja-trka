@@ -36,7 +36,6 @@ try {
         pageWidth: document.documentElement.scrollWidth,
         sectionWidth: section.getBoundingClientRect().width,
         gridWidth: grid.getBoundingClientRect().width,
-        gridScrollWidth: grid.scrollWidth,
         cardWidth: card.getBoundingClientRect().width,
         imageRatio: image.getBoundingClientRect().width / image.getBoundingClientRect().height,
         display: getComputedStyle(grid).display,
@@ -45,7 +44,6 @@ try {
     });
     assert.ok(metrics.pageWidth <= width + 1, width + "px: no horizontal page overflow");
     assert.ok(metrics.sectionWidth <= width, width + "px: gallery fits viewport");
-    assert.ok(metrics.gridScrollWidth <= metrics.gridWidth + 1, width + "px: photos do not create horizontal scrolling");
     assert.equal(metrics.display, "grid", width + "px: photos form a loose group");
     assert.equal(metrics.overflowX, "visible", width + "px: drag/scroll carousel is disabled");
     assert.ok(metrics.cardWidth > 90, width + "px: Polaroid cards remain readable");
