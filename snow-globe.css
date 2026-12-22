@@ -32,3 +32,6 @@ html.snow-globe-pending,html.snow-globe-open,body.snow-globe-open{overflow:hidde
 @media(max-height:690px){.snow-globe-modal{padding-top:12px;padding-bottom:13px}.snow-globe-orb-wrap{width:min(55vw,218px);margin-bottom:8px}.snow-globe-intro{margin:5px auto 7px}.snow-globe-status{min-height:30px;margin-bottom:5px}}
 @media(prefers-reduced-motion:reduce){.snow-globe-snowfall,.snow-globe-orb.is-shaking{animation:none!important}.snow-globe-daily-image{transition:none!important}}
 @media(hover:none){.snow-globe-scratch{cursor:grab}}
+
+/* The daily reveal takes focus before the existing announcement modal. */
+body.snow-globe-open #baric-notice{display:none!important}
