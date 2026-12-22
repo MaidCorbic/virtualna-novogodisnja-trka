@@ -10,3 +10,16 @@ assert.match(changelog,/@supports\(animation-timeline:scroll\(\)\)/);
 assert.match(changelog,/@media\(max-width:700px\)/);
 assert.match(changelog,/@media print/);
 assert.match(changelog,/focus-visible/);
+
+
+// Wish categories, daily spotlight and live refresh contracts.
+assert.match(p,/wishes-category-filter/);
+assert.match(p,/classifyWish/);
+assert.match(p,/wish-day-label/);
+assert.match(p,/getWishOfDay/);
+assert.match(p,/refreshLatest/);
+assert.match(p,/autoRefreshInterval = 60000/);
+assert.match(css,/wish-category-tag/);
+assert.match(css,/wish-day-label/);
+assert.ok(h.includes("wishes.css?v=20261222-04"));
+assert.ok(h.includes("wishes.js?v=20261222-06"));
