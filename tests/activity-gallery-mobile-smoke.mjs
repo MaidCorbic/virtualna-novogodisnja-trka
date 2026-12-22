@@ -65,7 +65,7 @@ try {
     });
     assert.notEqual(dragResult, initialDragOrder, width + "px: pointer drag reorders gallery cards");
     assert.ok(metrics.imageRatio > .85 && metrics.imageRatio < 1.1, width + "px: photo crop is near-square");
-    assert.match(await page.locator("[data-gallery-status]").textContent(), /3 uspomena/);
+    assert.match(await page.locator("[data-gallery-status]").textContent(), /Redoslijed fotografija je prilagođen/);
     const before = await grid.locator(".activity-gallery-card").evaluateAll(nodes => nodes.map(node => node.dataset.participant).join("|"));
     await page.locator("[data-gallery-shuffle]").click();
     await page.waitForFunction(() => document.querySelector("[data-gallery-status]")?.textContent.includes("promiješane"));
