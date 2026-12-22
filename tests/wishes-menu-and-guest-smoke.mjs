@@ -24,11 +24,17 @@ try {
   });
   const response = await page.goto(new URL("index.html", base).toString(), { waitUntil: "domcontentloaded", timeout: 30000 });
   assert.ok(response?.ok(), "homepage loads");
+  const launcher = page.locator("#wishes-launcher");
+  await launcher.waitFor({ state: "visible" });
+  await launcher.click();
+  const dialog = page.locator("#new-year-wishes-dialog");
+  await dialog.waitFor({ state: "visible" });
+  await page.locator("#wishes-dialog-close").click();
+  await dialog.waitFor({ state: "hidden" });
   await page.locator(".menu-toggle").click();
   const menuLink = page.locator('#glavna-navigacija a[href="#new-year-wishes-dialog"]');
   await menuLink.waitFor({ state: "visible" });
   await menuLink.click();
-  const dialog = page.locator("#new-year-wishes-dialog");
   await dialog.waitFor({ state: "visible" });
   assert.equal(await dialog.evaluate(node => node.open), true, "Zid želja menu item opens the wishes dialog");
   await page.locator("#new-year-wish-guest-name").fill("Gost test");
