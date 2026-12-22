@@ -903,7 +903,10 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
 
   loadMore.addEventListener("click", () => load(false));
   refresh.title = "Automatsko osvježavanje svakih 60 sekundi dok je zid otvoren.";
-  refresh.addEventListener("click", () => refreshLatest(true));
+  refresh.addEventListener("click", async () => {
+    const refreshed = await load(true);
+    if (refreshed) say("Zid želja je osvježen.");
+  });
   search.addEventListener("input", render);
   sort.addEventListener("change", render);
   filter.addEventListener("change", render);
