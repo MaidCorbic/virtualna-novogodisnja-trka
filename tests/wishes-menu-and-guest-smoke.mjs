@@ -48,7 +48,7 @@ try {
   assert.ok(suggestedWish.length > firstSuggestion.length && suggestedWish.length <= 500, "a second inspiration appends without replacing the first idea");
   await page.locator("#new-year-wish-text").fill("");
   await page.locator("#new-year-wish-guest-name").fill("Gost test");
-  await page.locator("#new-year-wish-text").fill("Želim zdravlje i uspješnu novu godinu. " + "Sretno i dobro. ".repeat(40));
+  await page.locator("#new-year-wish-text").fill(("Želim zdravlje i uspješnu novu godinu. " + "Sretno i dobro. ".repeat(40)).slice(0, 500));
   await page.locator('#new-year-wish-form button[type="submit"]').click();
   await page.waitForFunction(() => document.querySelector("#new-year-wish-status")?.textContent.includes("Želja je zaprimljena"));
   assert.equal(guestCalls.length, 1, "guest RPC is called once");
