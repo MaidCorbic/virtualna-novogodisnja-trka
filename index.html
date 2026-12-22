@@ -2,7 +2,7 @@
 <html lang="bs">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b1930">
   <meta name="description" content="Prva Virtualna novogodišnja trka u Tuzli 2026/2027. Besplatan međunarodni sportski izazov: ostvari najmanje 4 km kroz trčanje, hodanje, biciklizam, plivanje ili druge aktivnosti. Prijave su otvorene.">
   <meta property="og:type" content="website">
@@ -37,7 +37,6 @@
   }
   </script>
   <link rel="icon" href="./assets/favicon.svg?v=20261203-07" type="image/svg+xml" sizes="any">
-  <link rel="preload" as="image" href="./assets/logo.svg?v=20261203-07" fetchpriority="low">
   <link rel="preload" as="image" href="https://tztz.ba/ba/wp-content/uploads/2023/11/400539292_307342342148241_2612580435091219563_n.jpg" fetchpriority="high">
   <link rel="shortcut icon" href="./assets/favicon.svg?v=20261203-07" type="image/svg+xml">
   <link rel="preconnect" href="https://cuuroeapokapqdxclxku.supabase.co" crossorigin>
@@ -65,6 +64,7 @@
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./awards-podiums.css?v=20261204-16"><noscript><link rel="stylesheet" href="./awards-podiums.css?v=20261204-16"></noscript>
   <noscript><link rel="stylesheet" href="./awards-podiums.css?v=20261204-16"></noscript>
   <link rel="stylesheet" href="./mobile-layout.css?v=20261216-08">
+  <link rel="stylesheet" href="./mobile-performance.css?v=20261222-01">
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./race-workflow.css?v=20261205-35"><noscript><link rel="stylesheet" href="./race-workflow.css?v=20261205-35"></noscript>
   <noscript><link rel="stylesheet" href="./race-workflow.css?v=20261205-35"></noscript>
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./participant-sections.css?v=20261207-09"><noscript><link rel="stylesheet" href="./participant-sections.css?v=20261207-09"></noscript>
@@ -435,9 +435,6 @@
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./public-leaderboard-winter-edition.css?v=20261221-05"><noscript><link rel="stylesheet" href="./public-leaderboard-winter-edition.css?v=20261221-05"></noscript>
   <link rel="stylesheet" href="./new-year-2027.css?v=20261221-06">
     <link rel="stylesheet" media="print" onload="this.media='all'" href="./mobile-ui-fixes.css?v=20261222-02"><noscript><link rel="stylesheet" href="./mobile-ui-fixes.css?v=20261222-02"></noscript>
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="./snow-globe.css?v=20261222-06"><noscript><link rel="stylesheet" href="./snow-globe.css?v=20261222-05"></noscript>
-  <style>html.snow-globe-pending,html.snow-globe-open,body.snow-globe-open{overflow:hidden!important;overscroll-behavior:none!important;touch-action:none}body.snow-globe-open #baric-notice{display:none!important}#snow-globe-overlay{z-index:2147483647!important}</style>
-  <script>(()=>{try{const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Sarajevo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const d=Object.fromEntries(p.map(x=>[x.type,x.value]));if(d.year==="2026"&&d.month==="12"&&Number(d.day)>=22&&Number(d.day)<=31)document.documentElement.classList.add("snow-globe-pending")}catch{}})();</script>
 </head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -445,30 +442,6 @@
     <span class="ny-progress__value" id="ny-progress-value" aria-hidden="true">0%</span>
   </div>
   <div class="snow-layer" aria-hidden="true"></div>
-  <section class="snow-globe-overlay" id="snow-globe-overlay" role="dialog" aria-modal="true" aria-labelledby="snow-globe-day-title" aria-describedby="snow-globe-status" hidden>
-    <div class="snow-globe-modal">
-      <p class="snow-globe-eyebrow">VIRTUALNA NOVOGODIŠNJA TRKA · TUZLA 2026/2027</p>
-      <h2 id="snow-globe-day-title">Dnevno iznenađenje</h2>
-      <p class="snow-globe-intro">Protresi snježnu kuglu tri puta ili prstom zagrebi zaleđenu površinu i otkrij novu lokaciju Tuzle.</p>
-      <div class="snow-globe-orb-wrap" aria-label="Staklena snježna kugla">
-        <div class="snow-globe-orb">
-          <img class="snow-globe-daily-image" id="snow-globe-daily-image" alt="" decoding="async" fetchpriority="high">
-          <span class="snow-globe-snowfall" aria-hidden="true"></span>
-          <canvas class="snow-globe-scratch" id="snow-globe-scratch" aria-label="Zagrebi površinu da otkriješ fotografiju"></canvas>
-        </div>
-      </div>
-      <div class="snow-globe-base" aria-hidden="true"></div>
-      <p class="snow-globe-day-caption" id="snow-globe-day-caption">Tuzla</p>
-      <p class="snow-globe-status" id="snow-globe-status" role="status" aria-live="polite">Pripremamo tvoje iznenađenje…</p>
-      <a class="snow-globe-credit" id="snow-globe-photo-credit" href="#" target="_blank" rel="noopener noreferrer">Izvor fotografije</a>
-      <div class="snow-globe-actions">
-        <button class="snow-globe-action" id="snow-globe-shake" type="button">Protresi kuglu</button>
-        <button class="snow-globe-action" id="snow-globe-continue" type="button" hidden>Nastavi na stranicu</button>
-      </div>
-      <p class="snow-globe-hint" id="snow-globe-hint">Ogrebi staklo ili protresi kuglu tri puta.</p>
-    </div>
-  </section>
-  <noscript><style>#snow-globe-overlay{display:none!important}</style></noscript>
   <div class="aurora-sky-layer" id="aurora-sky-layer" aria-hidden="true"><div class="aurora-ribbon aurora-ribbon-one"></div><div class="aurora-ribbon aurora-ribbon-two"></div><div class="aurora-ribbon aurora-ribbon-three"></div><div class="starfield-layer" id="starfield-layer"></div></div>
   <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
 
@@ -521,7 +494,7 @@
           <a href="#aktivnosti">Aktivnosti</a>
           <a href="#pravila">Pravila</a>
           <a href="#poredak">Poredak i rezultati</a>
-          <a class="nav-explore-extra" href="./changelog.html">Dnevnik izvještaja</a>
+          <a href="./changelog.html">Changelog · Dnevnik izvještaja</a>
           <a class="nav-gallery-link" href="#activity-gallery">Galerija fotografija</a>
           <a class="nav-explore-extra" href="#tuzla-postcards">Tuzla kroz godine</a>
           <a href="#rokovi">Rokovi i kalendar</a>
@@ -2079,6 +2052,7 @@
       <span class="footer-copyright">© 2026/2027 Prva virtualna novogodišnja trka u Tuzli</span>
       <div class="footer-updated-meta" aria-label="Datum posljednjeg ažuriranja">
         <span id="footer-updated-date">Ažurirano 09.12.2026.</span>
+        <a href="./changelog.html" class="footer-changelog-link">Changelog</a>
       </div>
     </div>
   </footer>
@@ -2698,6 +2672,5 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
 
 
   <script src="./new-year-2027.js?v=20261221-05" defer></script>
-  <script type="module" src="./snow-globe.js?v=20261222-04"></script>
 </body>
 </html>
