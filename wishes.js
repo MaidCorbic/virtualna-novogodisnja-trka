@@ -13,6 +13,8 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
   const wrap = host.querySelector("#new-year-wish-form-wrap");
   const status = host.querySelector("#new-year-wish-status");
   const textarea = host.querySelector("#new-year-wish-text");
+  const guestField = host.querySelector("#new-year-wish-guest-field");
+  const guestNameInput = host.querySelector("#new-year-wish-guest-name");
   const grid = host.querySelector("#new-year-wishes-grid");
   const count = host.querySelector("#new-year-wishes-count");
   const counter = document.createElement("span");
@@ -55,6 +57,20 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     } catch {}
     return null;
   };
+  const getGuestKey = () => {
+    const keyName = "vnt27-guest-wish-key";
+    try {
+      let key = localStorage.getItem(keyName);
+      if (!key || !/^[a-f0-9-]{32,64}$/i.test(key)) {
+        key = typeof crypto.randomUUID === "function" ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(24)), value => value.toString(16).padStart(2, "0")).join("");
+        localStorage.setItem(keyName, key);
+      }
+      return key;
+    } catch {
+      return "";
+    }
+  };
+
   const el = (tag, className, value) => {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -379,7 +395,8 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     let visible = wishes.filter(w => {
       const matchesText = !term ||
         String(w.wish_text || "").toLocaleLowerCase("bs").includes(term) ||
-        String(w.bib_number ?? "").includes(term.replace(/^#/, ""));
+        String(w.bib_number ?? "").includes(term.replace(/^#/, "")) ||
+        String(w.author_name || "").toLocaleLowerCase("bs").includes(term);
       const key = filter.value;
       const total = reactionTotal(w);
       const matchesReaction = key === "all" || (key === "saved" ? savedWishIds.has(String(w.id)) : key === "any" ? total > 0 : key === "none" ? total === 0 : (Number(w[key + "_count"]) || 0) > 0);
@@ -414,7 +431,8 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
       const card = el("article", "wish-card");
       card.id = "zelja-" + w.id;
       const quote = el("p", "wish-card-text", w.wish_text);
-      const who = el("p", "wish-card-author", "Učesnik #" + w.bib_number);
+      const authorName = w.author_name || (w.bib_number ? "Učesnik #" + w.bib_number : "Gost");
+      const who = el("p", "wish-card-author", authorName);
       if (w.created_at) {
         const timestamp = Date.parse(w.created_at);
         if (Number.isFinite(timestamp)) {
@@ -428,7 +446,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
       const save = el("button", "wish-save", savedWishIds.has(String(w.id)) ? "Sačuvano ★" : "Sačuvaj ☆");
       save.type = "button";
       save.setAttribute("aria-pressed", String(savedWishIds.has(String(w.id))));
-      save.setAttribute("aria-label", (savedWishIds.has(String(w.id)) ? "Ukloni iz sačuvanih" : "Sačuvaj") + " želju učesnika broj " + w.bib_number);
+      save.setAttribute("aria-label", (savedWishIds.has(String(w.id)) ? "Ukloni iz sačuvanih" : "Sačuvaj") + " želju: " + authorName);
       save.addEventListener("click", () => {
         const id = String(w.id);
         if (savedWishIds.has(id)) savedWishIds.delete(id);
@@ -517,7 +535,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
       }
       const download = el("button", "wish-download", "Preuzmi PNG");
       download.type = "button";
-      download.setAttribute("aria-label", "Preuzmi grafičku karticu želje učesnika broj " + w.bib_number);
+      download.setAttribute("aria-label", "Preuzmi grafičku karticu želje: " + authorName);
       download.addEventListener("click", () => downloadWishCard(w));
       reactions.append(totalReactions, save, copy, copyLink, share, download);
       card.append(quote, who, reactions);
@@ -647,10 +665,12 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     myWish = null;
     editPanel.hidden = true;
     if (!a) {
-      wrap.hidden = true;
-      say("Prijavi se u Zoni za učesnike da ostaviš želju i reaguješ na želje drugih.");
+      wrap.hidden = false;
+      if (guestField) guestField.hidden = false;
+      say("Želju možeš poslati i kao gost, bez registracije. Gostujuće objave čekaju moderatorsko odobrenje.");
       return;
     }
+    if (guestField) guestField.hidden = true;
     wrap.hidden = true;
     say("Provjeravamo status tvoje želje…");
     const { data, error } = await raceSupabase.rpc("get_my_new_year_wish_status", {
@@ -694,7 +714,11 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     event.preventDefault();
     const a = auth();
     const wish = textarea.value.trim();
-    if (!a) { say("Prvo se prijavi u Zoni za učesnike.", true); return; }
+    const guestName = guestNameInput?.value.trim() || "Gost";
+    if (!a && (guestName.length < 2 || guestName.length > 32)) {
+      say("Nadimak mora imati od 2 do 32 znaka.", true);
+      return;
+    }
     if (wish.length < 3 || wish.length > 280) {
       say("Želja mora imati od 3 do 280 znakova.", true);
       return;
@@ -702,28 +726,37 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     const button = form.querySelector('button[type="submit"]');
     button.disabled = true;
     say("Šaljemo tvoju želju…");
-    const result = await raceSupabase.rpc("submit_new_year_wish", {
-      p_participant_code: a.code, p_access_token: a.token, p_wish_text: wish
-    });
+    const result = a
+      ? await raceSupabase.rpc("submit_new_year_wish", {
+          p_participant_code: a.code, p_access_token: a.token, p_wish_text: wish
+        })
+      : await raceSupabase.rpc("submit_guest_new_year_wish", {
+          p_guest_key: getGuestKey(), p_guest_name: guestName, p_wish_text: wish
+        });
     button.disabled = false;
     if (result.error) {
-      await updateAuth();
-      if (!wrap.hidden) say(result.error.message, true);
+      if (a) await updateAuth();
+      if (!wrap.hidden) say(result.error.message || "Želja nije poslana.", true);
       return;
     }
     form.reset();
     updateCounter();
     updatePreview();
     wrap.hidden = true;
-    say("Tvoja želja je javno objavljena. U narednih 15 minuta možeš je urediti; brisanje je moguće samo administratoru.");
-    await load(true);
-    await updateAuth();
+    if (a) {
+      say("Tvoja želja je javno objavljena. U narednih 15 minuta možeš je urediti; brisanje je moguće samo administratoru.");
+      await load(true);
+      await updateAuth();
+    } else {
+      say("Želja je zaprimljena. Biće objavljena na zidu nakon moderatorskog pregleda.");
+    }
   });
 
   document.addEventListener("race-participant-authenticated", updateAuth);
   document.addEventListener("race-participant-session-ended", () => {
-    wrap.hidden = true;
-    say("Prijavi se u Zoni za učesnike da ostaviš želju.");
+    wrap.hidden = false;
+    if (guestField) guestField.hidden = false;
+    say("Možeš poslati želju kao gost ili se prijaviti kao učesnik.");
   });
   updateAuth();
   load().then(openSharedWish);
