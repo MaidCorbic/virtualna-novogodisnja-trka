@@ -767,3 +767,29 @@
   .wishes-dialog .wishes-toolbar{grid-template-columns:1fr}
   .wishes-dialog .wishes-search-label{grid-column:auto}
 }
+
+
+/* Keep the footer as one aligned row, with the update date at the far edge. */
+.site-footer .footer-bottom{
+  display:flex!important;flex-direction:row!important;
+  align-items:center!important;justify-content:space-between!important;
+  text-align:left!important
+}
+.site-footer .footer-copyright{flex:1 1 auto;min-width:0;text-align:left!important}
+.site-footer .footer-updated-meta{
+  display:flex!important;align-items:center;justify-content:flex-end;
+  flex:0 0 auto;margin-inline-start:auto
+}
+.site-footer #footer-updated-date{
+  display:inline-block;color:#f0d59e;font:700 10px/1.5 Sora,Arial,sans-serif;
+  text-align:right;white-space:nowrap
+}
+@media(max-width:760px){
+  .site-footer .footer-bottom{flex-direction:row!important;align-items:center!important;gap:8px!important}
+  .site-footer .footer-copyright{
+    flex:1 1 0;max-width:calc(100% - 126px);
+    font-size:9px!important;line-height:1.4!important
+  }
+  .site-footer .footer-updated-meta{flex:0 0 auto}
+  .site-footer #footer-updated-date{font-size:9px}
+}
