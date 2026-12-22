@@ -551,7 +551,7 @@ Deno.serve(async (req: Request) => {
         const profile = profileMap[row.sender_participant_id] || {};
         const publicName = profile.public_name_consent === true ? String(profile.full_name || "").trim() : "";
         return { type: "direct", id: row.id, conversation_id: row.conversation_id,
-          sender_label: row.sender_label || publicName || bibLabel(profile.bib_number, profile.participant_code || "učesnik"),
+          sender_label: publicName || bibLabel(profile.bib_number, profile.participant_code || "učesnik"),
           avatar_url: profile.chat_avatar_url || null, message_preview: row.message_preview || "Poslana je nova poruka.",
           created_at: row.created_at, read_at: row.read_at || null };
       });
@@ -560,7 +560,7 @@ Deno.serve(async (req: Request) => {
         const publicName = profile.public_name_consent === true ? String(profile.full_name || "").trim() : "";
         const mentionedMessage = messageMap[row.message_id] || {};
         return { type: "mention", id: row.id, message_id: row.message_id,
-          sender_label: publicName || bibLabel(profile.bib_number, profile.participant_code || "učesnik"),
+          sender_label: row.sender_label || publicName || bibLabel(profile.bib_number, profile.participant_code || "učesnik"),
           avatar_url: profile.chat_avatar_url || null,
           message_preview: String(mentionedMessage.body || "Spomenut/a si u zajedničkom chatu.").slice(0, 160),
           created_at: row.created_at, read_at: row.read_at || null };
