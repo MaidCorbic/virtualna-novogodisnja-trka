@@ -1275,3 +1275,11 @@ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-ta
     font-size: 9px !important;
   }
 }
+
+
+/* Keep the public leaderboard column band consistent with its tested winter palette. */
+#poredak .leaderboard-table thead th {
+  background: #173b59 !important;
+  color: #f2c66d !important;
+  border-bottom-color: rgba(220, 198, 160, .32) !important;
+}
