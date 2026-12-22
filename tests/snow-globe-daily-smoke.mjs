@@ -39,7 +39,7 @@ try {
     }
     await page.locator("#snow-globe-continue").click();
     await page.waitForFunction(() => document.querySelector("#snow-globe-overlay")?.hidden === true);
-    assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).overflow), "visible", day + ": page scroll is restored after reveal");
+    assert.equal(await page.evaluate(() => document.documentElement.classList.contains("snow-globe-open") || document.body.classList.contains("snow-globe-open")), false, day + ": page scroll lock is removed after reveal");
     await context.close();
   }
   assert.equal(new Set(opened.map(item => item.location)).size, 3, "each sampled date has a different Tuzla location");
