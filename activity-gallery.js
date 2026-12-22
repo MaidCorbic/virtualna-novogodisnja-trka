@@ -199,6 +199,8 @@ if (root) {
   // Advance one photo every 10 seconds with a gentle 2.6-second transition.
   // Pause while the visitor is interacting with the gallery or the page is hidden.
   window.setInterval(() => {
+    // Keep mobile browsing fully user-controlled; desktop retains the gentle showcase rotation.
+    if (window.matchMedia("(max-width: 760px)").matches) return;
     if (document.hidden || root.matches(":hover") || root.contains(document.activeElement)) return;
     if (root.querySelector(".activity-gallery-lightbox:not([hidden])")) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
