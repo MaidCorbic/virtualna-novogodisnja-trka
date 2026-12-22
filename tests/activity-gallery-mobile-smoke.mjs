@@ -16,6 +16,8 @@ try {
       viewport: { width, height: 900 }, isMobile: true, hasTouch: true, reducedMotion: "no-preference"
     });
     const page = await context.newPage();
+    // Keep the unrelated organizer announcement modal from intercepting gallery controls.
+    await page.addInitScript(() => localStorage.setItem("vnt27-whats-new-seen-v1", "1"));
     await page.route("**/functions/v1/public-activity-gallery*", route => route.fulfill({
       status: 200, contentType: "application/json", body: JSON.stringify({ items: galleryItems })
     }));
