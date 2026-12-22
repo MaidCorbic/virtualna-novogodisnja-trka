@@ -121,15 +121,18 @@ try {
       const actionsRect = actions.getBoundingClientRect();
       return {
         length: text.textContent.length,
-        scrollHeight: text.scrollHeight,
-        clientHeight: text.clientHeight,
+        overflowY: getComputedStyle(text).overflowY,
+        maxHeight: getComputedStyle(text).maxHeight,
+        lineClamp: getComputedStyle(text).webkitLineClamp,
         textInsideCard: textRect.left >= cardRect.left && textRect.right <= cardRect.right && textRect.bottom <= cardRect.bottom,
         textAuthorOverlap: textRect.bottom > authorRect.top + 1,
         authorActionsOverlap: authorRect.bottom > actionsRect.top + 1
       };
     });
     assert.equal(wishTextLayout.length, 500, width + "px: the full 500-character wish is rendered");
-    assert.ok(wishTextLayout.scrollHeight <= wishTextLayout.clientHeight + 1, width + "px: wish text is not clipped");
+    assert.equal(wishTextLayout.overflowY, "visible", width + "px: wish text is not clipped by its own overflow");
+    assert.equal(wishTextLayout.maxHeight, "none", width + "px: wish text has no height clamp");
+    assert.equal(wishTextLayout.lineClamp, "none", width + "px: wish text is not line-clamped");
     assert.equal(wishTextLayout.textInsideCard, true, width + "px: wish text stays inside its card");
     assert.equal(wishTextLayout.textAuthorOverlap, false, width + "px: wish text does not overlap its author");
     assert.equal(wishTextLayout.authorActionsOverlap, false, width + "px: author does not overlap card actions");
