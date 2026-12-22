@@ -501,6 +501,20 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
         });
         reactions.append(button);
       }
+      const ownedWish = myWish && String(myWish.id) === String(w.id);
+      const ownerEditUntil = ownedWish ? Date.parse(myWish.editable_until || "") : 0;
+      if (ownedWish && Date.now() < ownerEditUntil) {
+        const editOwn = el("button", "wish-edit-own", "Uredi želju");
+        editOwn.type = "button";
+        editOwn.addEventListener("click", () => {
+          editTextarea.value = myWish.wish_text || w.wish_text;
+          editPanel.hidden = false;
+          renderEditCountdown();
+          editPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+          editTextarea.focus();
+        });
+        reactions.append(editOwn);
+      }
       const download = el("button", "wish-download", "Preuzmi PNG");
       download.type = "button";
       download.setAttribute("aria-label", "Preuzmi grafičku karticu želje učesnika broj " + w.bib_number);
@@ -566,30 +580,103 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     target.focus({ preventScroll: true });
   }
 
+  let myWish = null;
+  let editDeadline = 0;
+  let editTimer = null;
+  const editPanel = el("div", "wish-edit-panel");
+  editPanel.hidden = true;
+  editPanel.setAttribute("aria-live", "polite");
+  const editLabel = el("label", "", "Uredi svoju želju (dostupno 15 minuta nakon slanja)");
+  editLabel.htmlFor = "new-year-wish-edit-text";
+  const editTextarea = el("textarea", "wish-edit-text");
+  editTextarea.id = "new-year-wish-edit-text";
+  editTextarea.maxLength = 280;
+  editTextarea.rows = 3;
+  const editCountdown = el("p", "wish-edit-countdown");
+  const editButton = el("button", "wish-edit-save", "Sačuvaj izmjene");
+  editButton.type = "button";
+  const editCancel = el("button", "wish-edit-cancel", "Odustani");
+  editCancel.type = "button";
+  const editActions = el("div", "wish-edit-actions");
+  editActions.append(editButton, editCancel);
+  editPanel.append(editLabel, editTextarea, editCountdown, editActions);
+  wrap.insertAdjacentElement("afterend", editPanel);
+  const renderEditCountdown = () => {
+    const remaining = Math.max(0, editDeadline - Date.now());
+    const minutes = Math.floor(remaining / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+    editCountdown.textContent = remaining > 0
+      ? "Preostalo vrijeme: " + minutes + ":" + String(seconds).padStart(2, "0")
+      : "Vrijeme za izmjenu je isteklo.";
+    editButton.disabled = remaining <= 0;
+    if (remaining <= 0) {
+      editPanel.hidden = true;
+      if (editTimer) window.clearInterval(editTimer);
+      editTimer = null;
+    }
+  };
+  editCancel.addEventListener("click", () => { editPanel.hidden = true; });
+  editButton.addEventListener("click", async () => {
+    const a = auth();
+    const value = editTextarea.value.trim();
+    if (!a || !myWish || Date.now() > editDeadline || value.length < 3 || value.length > 280) {
+      say("Provjeri prijavu i tekst. Izmjena je dostupna samo prvih 15 minuta.", true);
+      return;
+    }
+    editButton.disabled = true;
+    const { data, error } = await raceSupabase.rpc("update_my_new_year_wish", {
+      p_participant_code: a.code, p_access_token: a.token, p_wish_text: value
+    });
+    if (error) {
+      say(error.message || "Izmjena nije sačuvana.", true);
+      renderEditCountdown();
+      return;
+    }
+    myWish.wish_text = data?.wish_text || value;
+    editTextarea.value = myWish.wish_text;
+    editPanel.hidden = true;
+    say("Tvoja javna želja je ažurirana.");
+    await load(true);
+    await updateAuth();
+  });
+
   async function updateAuth() {
     const a = auth();
+    if (editTimer) window.clearInterval(editTimer);
+    editTimer = null;
+    myWish = null;
+    editPanel.hidden = true;
     if (!a) {
       wrap.hidden = true;
       say("Prijavi se u Zoni za učesnike da ostaviš želju i reaguješ na želje drugih.");
       return;
     }
     wrap.hidden = true;
-    say("Provjeravamo da li si već poslao/la želju…");
+    say("Provjeravamo status tvoje želje…");
     const { data, error } = await raceSupabase.rpc("get_my_new_year_wish_status", {
       p_participant_code: a.code, p_access_token: a.token
     });
     if (error) {
-      // Fail closed: never show the form when the one-submission status cannot be verified.
-      wrap.hidden = true;
-      say("Trenutno ne možemo provjeriti da li je želja već poslana. Pokušaj ponovo kasnije; nova želja se neće slati dok provjera ne uspije.", true);
+      say("Trenutno ne možemo provjeriti status želje. Pokušaj ponovo kasnije.", true);
       return;
     }
     if (data?.submitted) {
-      wrap.hidden = true;
-      say("Već si poslao/la svoju želju. Hvala! Svaki učesnik može poslati samo jednu želju.");
+      myWish = data;
+      const until = Date.parse(data.editable_until || "");
+      editDeadline = Number.isFinite(until) ? until : Date.parse(data.created_at || "") + 15 * 60 * 1000;
+      if (Date.now() < editDeadline) {
+        editTextarea.value = data.wish_text || "";
+        editPanel.hidden = false;
+        renderEditCountdown();
+        editTimer = window.setInterval(renderEditCountdown, 1000);
+        say("Tvoja želja je javno objavljena. Možeš je urediti u preostalom vremenu.");
+      } else {
+        say("Tvoja želja je javno objavljena. Vrijeme za izmjenu od 15 minuta je isteklo.");
+      }
+      render();
     } else {
       wrap.hidden = false;
-      say("Možeš poslati jednu želju za 2027.");
+      say("Možeš poslati jednu javnu želju za 2027.");
     }
   }
 
@@ -628,7 +715,9 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     updateCounter();
     updatePreview();
     wrap.hidden = true;
-    say("Želja je zaprimljena i čeka odobrenje administratora. Svaki učesnik može poslati samo jednu želju — novo slanje nije moguće.");
+    say("Tvoja želja je javno objavljena. U narednih 15 minuta možeš je urediti; brisanje je moguće samo administratoru.");
+    await load(true);
+    await updateAuth();
   });
 
   document.addEventListener("race-participant-authenticated", updateAuth);

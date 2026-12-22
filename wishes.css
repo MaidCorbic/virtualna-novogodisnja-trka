@@ -611,3 +611,13 @@
   .wishes-dialog .wish-card-featured .wish-card-text{font-size:25px}
   .wishes-dialog .wish-form-wrap form>button[type="submit"]{width:100%}
 }
+
+.wishes-dialog .wish-edit-panel{margin:14px 0 20px;padding:18px;border:1px solid rgba(239,216,165,.35);border-radius:18px;background:rgba(255,255,255,.07);color:#fff}
+.wishes-dialog .wish-edit-panel[hidden]{display:none}
+.wishes-dialog .wish-edit-panel label{display:block;margin-bottom:9px;color:#f4dfb2;font-weight:800}
+.wishes-dialog .wish-edit-panel textarea{width:100%;min-height:90px;padding:12px;border:1px solid rgba(255,255,255,.25);border-radius:12px;background:#fffefa;color:#183149;font:600 16px/1.5 Inter,system-ui,sans-serif;box-sizing:border-box}
+.wishes-dialog .wish-edit-countdown{margin:8px 0;color:#f4dfb2;font-size:12px;font-weight:750}
+.wishes-dialog .wish-edit-actions{display:flex;gap:8px;flex-wrap:wrap}
+.wishes-dialog .wish-edit-actions button,.wishes-dialog .wish-edit-own{min-height:40px;padding:9px 14px;border:1px solid #e7c77f;border-radius:999px;background:#fff0c8;color:#183149;font-weight:850;cursor:pointer}
+.wishes-dialog .wish-edit-actions button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:600px){.wishes-dialog .wish-edit-actions{display:grid;grid-template-columns:1fr}.wishes-dialog .wish-edit-actions button{width:100%}}

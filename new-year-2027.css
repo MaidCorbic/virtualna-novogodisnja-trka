@@ -82,3 +82,10 @@
 @media (prefers-reduced-motion: reduce) {
   #ny27-experience { background-attachment: scroll !important; }
 }
+
+#ny27-experience .ny27-maker-controls textarea,#ny27-experience .ny27-maker-controls input,#ny27-experience .ny27-maker-controls select{font-size:16px;max-width:100%;box-sizing:border-box}
+#ny27-experience .ny27-maker-controls textarea{min-height:112px;resize:vertical;touch-action:pan-y}
+#ny27-experience .ny27-maker-controls label{display:block;margin-top:5px}
+#ny27-experience .ny27-card-front{overflow:hidden}
+#ny27-experience .ny27-card-front .ny27-card-message{overflow-wrap:anywhere;word-break:normal}
+@media(max-width:760px){#ny27-experience .ny27-maker{width:100%;min-width:0}#ny27-experience .ny27-maker-controls{min-width:0}#ny27-experience .ny27-maker-controls textarea,#ny27-experience .ny27-maker-controls input,#ny27-experience .ny27-maker-controls select{width:100%;min-width:0}}

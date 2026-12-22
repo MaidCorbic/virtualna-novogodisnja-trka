@@ -18,10 +18,18 @@ try {
     const page = await context.newPage();
     await page.addInitScript(() => {
       window.__ny27DownloadNames = [];
+      window.__ny27PngBlobs = [];
       const nativeClick = HTMLAnchorElement.prototype.click;
       HTMLAnchorElement.prototype.click = function () {
         if (this.download) window.__ny27DownloadNames.push(this.download);
         return nativeClick.call(this);
+      };
+      const nativeCreateObjectURL = URL.createObjectURL.bind(URL);
+      URL.createObjectURL = blob => {
+        if (blob instanceof Blob && blob.type === "image/png") {
+          window.__ny27PngBlobs.push({ type: blob.type, size: blob.size });
+        }
+        return nativeCreateObjectURL(blob);
       };
     });
     page.on("pageerror", error => errors.push(width + "px: " + error.message));
@@ -53,6 +61,8 @@ try {
     await page.keyboard.press("Enter");
     assert.equal(await greetingCard.evaluate(node => node.classList.contains("is-flipped")), false, width + "px: Enter flips the greeting card back");
     assert.equal(await page.locator("#ny27-custom-theme option").count(), 8, width + "px: eight greeting themes are available");
+    const cardRenderer = await page.locator("script[src*='new-year-2027.js']").getAttribute("src");
+    assert.match(cardRenderer, /20261221-05/, width + "px: updated shared-preview export renderer is cache-busted");
 
     const layout = await page.evaluate(() => {
       const section = document.querySelector(".ny27-maker");
@@ -75,14 +85,17 @@ try {
     assert.ok(layout.controls.every(control => control.left >= -1 && control.right <= width + 1), width + "px: maker controls fit viewport");
     assert.ok(layout.headingVisible && layout.withinViewport, width + "px: maker heading and container are visible");
 
-    const download = page.waitForEvent("download");
     await page.locator("#ny27-download").click();
-    const file = await download;
-    assert.equal(file.suggestedFilename(), "moja-cestitka-2027.png");
-    const path = await file.path();
-    const { stat } = await import("node:fs/promises");
-    const info = await stat(path);
-    assert.ok(info.size > 10000, width + "px: exported PNG contains image data");
+    await page.waitForFunction(() =>
+      document.querySelector("#ny27-maker-status")?.textContent.includes("PNG čestitka je preuzeta.")
+    );
+    assert.ok(
+      await page.evaluate(() => window.__ny27DownloadNames.includes("moja-cestitka-2027.png")),
+      width + "px: export triggers a named PNG download link"
+    );
+    const png = await page.evaluate(() => window.__ny27PngBlobs.at(-1));
+    assert.equal(png?.type, "image/png", width + "px: export creates a PNG blob");
+    assert.ok(png.size > 10000, width + "px: exported PNG contains image data");
 
     await page.evaluate(() => {
       Object.defineProperty(navigator, "canShare", { configurable: true, value: () => false });

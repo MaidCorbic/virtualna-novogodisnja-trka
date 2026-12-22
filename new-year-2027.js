@@ -79,56 +79,92 @@
   themeInput.addEventListener('change', updateCardPreview);
   updateCardPreview();
 
+  // Export the same rendered HTML card face used by the live preview.
   const createCardBlob = async () => {
-    const content = getCardContent();
-    const canvas = document.createElement('canvas');
-    canvas.width = 1080;
-    canvas.height = 1350;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) throw new Error('Canvas nije dostupan.');
-    ctx.fillStyle = '#080a0b';
-    ctx.fillRect(0, 0, 1080, 1350);
-    // Subtle printed halftone texture ties exported cards to the on-screen street-wall aesthetic.
-    ctx.fillStyle = 'rgba(8,10,11,.13)';
-    for (let y = 94; y < 1260; y += 24) for (let x = 94; x < 1010; x += 24) {
-      ctx.beginPath(); ctx.arc(x, y, 1.7, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.fillStyle = content.theme.background;
-    ctx.fillRect(58, 58, 964, 1234);
-    ctx.strokeStyle = '#080a0b';
-    ctx.lineWidth = 5;
-    ctx.strokeRect(82, 82, 916, 1186);
-    ctx.fillStyle = content.theme.foreground;
-    ctx.font = '900 34px Arial, sans-serif';
-    ctx.fillText('TUZLA / NOVA GODINA', 112, 160);
-    ctx.font = '1000 250px Arial, sans-serif';
-    ctx.fillText('2027', 100, 490);
-    ctx.font = '1000 74px Arial, sans-serif';
-    ctx.fillText('NOVA GODINA.', 105, 660);
-    const words = content.message.split(/\s+/);
-    let lines = [];
-    let messageFontSize = 58;
-    do {
-      lines = [];
-      let line = '';
-      ctx.font = '800 ' + messageFontSize + 'px Arial, sans-serif';
-      for (const word of words) {
-        const candidate = line ? line + ' ' + word : word;
-        if (ctx.measureText(candidate).width > 820 && line) {
-          lines.push(line);
-          line = word;
-        } else line = candidate;
+    const front = card.querySelector('.ny27-card-front');
+    const rect = front.getBoundingClientRect();
+    if (!rect.width || !rect.height) throw new Error('Čestitka nije vidljiva za izvoz.');
+    // First render the actual live HTML card face for the closest possible preview/export match.
+    try {
+      const clone = front.cloneNode(true);
+      const copyStyles = (source, target) => {
+        const computed = getComputedStyle(source);
+        const rules = [];
+        for (let i = 0; i < computed.length; i += 1) {
+          const key = computed[i];
+          rules.push(key + ':' + computed.getPropertyValue(key));
+        }
+        target.setAttribute('style', rules.join(';'));
+        Array.from(source.children).forEach((child, i) => {
+          if (target.children[i]) copyStyles(child, target.children[i]);
+        });
+      };
+      copyStyles(front, clone);
+      const wrapper = document.createElement('div');
+      wrapper.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
+      wrapper.style.cssText = 'position:relative;overflow:hidden;width:' + rect.width + 'px;height:' + rect.height + 'px;';
+      clone.style.cssText += ';position:absolute;left:0;top:0;width:' + rect.width + 'px;height:' + rect.height + 'px;transform:none;margin:0;backface-visibility:visible';
+      wrapper.append(clone);
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 ' + rect.width + ' ' + rect.height + '"><foreignObject x="0" y="0" width="100%" height="100%">' + new XMLSerializer().serializeToString(wrapper) + '</foreignObject></svg>';
+      const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+      try {
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = 1080;
+        canvas.height = 1350;
+        const context = canvas.getContext('2d');
+        if (!context) throw new Error('Canvas nije dostupan.');
+        context.drawImage(image, 0, 0, 1080, 1350);
+        return await new Promise((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('PNG izvoz nije uspio.')), 'image/png'));
+      } finally {
+        URL.revokeObjectURL(url);
       }
-      if (line) lines.push(line);
-      if (lines.length > 3) messageFontSize -= 2;
-    } while (lines.length > 3 && messageFontSize > 32);
-    ctx.font = '800 ' + messageFontSize + 'px Arial, sans-serif';
-    lines.slice(0, 3).forEach((value, index) => ctx.fillText(value, 108, 790 + index * 78));
-    ctx.font = '900 40px Arial, sans-serif';
-    ctx.fillText(content.name ? '— ' + content.name : 'JEDNA ZELJA. JEDNA ZAJEDNICA.', 108, 1115);
-    ctx.font = '700 26px Arial, sans-serif';
-    ctx.fillText('VIRTUALNA NOVOGODISNJA TRKA / TUZLA', 108, 1200);
-    return await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    } catch (renderError) {
+      // Keep downloads functional in browsers that block SVG foreignObject rendering.
+      const content = getCardContent();
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('Canvas nije dostupan.');
+      ctx.fillStyle = content.theme.background;
+      ctx.fillRect(0, 0, 1080, 1350);
+      ctx.strokeStyle = content.theme.foreground;
+      ctx.lineWidth = 5;
+      ctx.strokeRect(28, 28, 1024, 1294);
+      ctx.fillStyle = content.theme.foreground;
+      ctx.textAlign = 'center';
+      ctx.font = '900 54px Arial, sans-serif';
+      ctx.fillText('TUZLA / NOVA GODINA', 540, 160);
+      ctx.font = '1000 230px Arial, sans-serif';
+      ctx.fillText('2027', 540, 440);
+      ctx.font = '900 76px Arial, sans-serif';
+      ctx.fillText('NOVA GODINA.', 540, 590);
+      const words = content.message.split(/\s+/);
+      let lines = [];
+      let size = 54;
+      do {
+        lines = [];
+        let line = '';
+        ctx.font = '800 ' + size + 'px Arial, sans-serif';
+        for (const word of words) {
+          const candidate = line ? line + ' ' + word : word;
+          if (ctx.measureText(candidate).width > 860 && line) { lines.push(line); line = word; }
+          else line = candidate;
+        }
+        if (line) lines.push(line);
+        if (lines.length > 4) size -= 2;
+      } while (lines.length > 4 && size > 30);
+      ctx.font = '800 ' + size + 'px Arial, sans-serif';
+      lines.slice(0, 4).forEach((line, i) => ctx.fillText(line, 540, 740 + i * (size + 18)));
+      ctx.font = '900 42px Arial, sans-serif';
+      ctx.fillText(content.name ? '— ' + content.name : 'JEDNA ZELJA. JEDNA ZAJEDNICA.', 540, 1120);
+      ctx.font = '700 26px Arial, sans-serif';
+      ctx.fillText('VIRTUALNA NOVOGODISNJA TRKA / TUZLA', 540, 1230);
+      return await new Promise((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('PNG izvoz nije uspio.')), 'image/png'));
+    }
   };
   const saveOrShare = async (share) => {
     const button = share ? root.querySelector('#ny27-share-custom') : root.querySelector('#ny27-download');
@@ -146,8 +182,15 @@
         const link = document.createElement('a');
         link.href = url;
         link.download = file.name;
+        link.style.position = 'fixed';
+        link.style.left = '-10000px';
+        link.style.top = '0';
+        document.body.append(link);
         link.click();
-        URL.revokeObjectURL(url);
+        window.setTimeout(() => {
+          URL.revokeObjectURL(url);
+          link.remove();
+        }, 1500);
         status.textContent = share ? 'Dijeljenje nije podržano ovdje — PNG je preuzet.' : 'PNG čestitka je preuzeta.';
       }
     } catch (error) {
