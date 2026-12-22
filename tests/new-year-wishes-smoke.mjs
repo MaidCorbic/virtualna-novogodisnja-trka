@@ -14,7 +14,7 @@ assert.match(changelog,/focus-visible/);
 
 // Wish categories, daily spotlight and live refresh contracts.
 assert.match(p,/wishes-category-filter/);
-assert.match(p,/classifyWish/);assert.match(p,/get_my_new_year_wish_reactions/);assert.match(p,/reaction_people/);assert.match(p,/Ko je reagirao/);assert.match(p,/aria-pressed/);assert.match(p,/data\?\.active === false/);const reactionMigration=await readFile(new URL("../supabase/migrations/20261222160000_new_year_wish_reactions_and_people.sql",import.meta.url),"utf8");assert.match(reactionMigration,/get_my_new_year_wish_reactions/);assert.match(reactionMigration,/public_name_consent is true/);assert.match(reactionMigration,/on conflict \(wish_id, participant_id\)/);assert.match(reactionMigration,/return pg_catalog.jsonb_build_object\('success', true, 'active', false/);assert.doesNotMatch(reactionMigration,/'access_token'\s*,/);
+assert.match(p,/classifyWish/);assert.match(p,/get_my_new_year_wish_reactions/);assert.match(p,/reaction_people/);assert.match(p,/Ko je reagirao/);assert.match(p,/aria-pressed/);assert.match(p,/data\?\.active === false/);const reactionMigration=await readFile(new URL("../supabase/migrations/20261222161030_new_year_wish_reactions_and_people.sql",import.meta.url),"utf8");assert.match(reactionMigration,/get_my_new_year_wish_reactions/);assert.match(reactionMigration,/public_name_consent is true/);assert.match(reactionMigration,/on conflict \(wish_id, participant_id\)/);assert.match(reactionMigration,/return pg_catalog.jsonb_build_object\('success', true, 'active', false/);assert.doesNotMatch(reactionMigration,/'access_token'\s*,/);
 assert.match(p,/wish-day-label/);
 assert.match(p,/getWishOfDay/);
 assert.match(p,/refreshLatest/);
