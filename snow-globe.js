@@ -78,7 +78,7 @@
   function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
   function progress(){
     if(!ctx)return 0;const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;let clear=0,total=0;
-    for(let i=3;i<data.length;i+=96){total++;if(data[i]<32)clear++;}
+    for(let i=3;i<data.length;i+=16){total++;if(data[i]<32)clear++;}
     return total?clear/total:0;
   }
   canvas.addEventListener("pointerdown",e=>{if(revealed)return;scratching=true;last=point(e);canvas.setPointerCapture?.(e.pointerId);e.preventDefault();});
