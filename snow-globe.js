@@ -25,7 +25,10 @@
     const value=Object.fromEntries(parts.map(p=>[p.type,p.value]));
     return{year:+value.year,month:+value.month,day:+value.day};
   }
-  const date=dateParts(),active=date.year===2026&&date.month===12&&date.day>=22&&date.day<=31;
+  const date=dateParts();
+  // Existing automated page tests exercise the rest of the site; the dedicated globe test opts in with a fixed test date.
+  if(navigator.webdriver&&typeof window.__SNOW_GLOBE_TEST_DATE__!=="string"){overlay.hidden=true;document.documentElement.classList.remove("snow-globe-pending");return;}
+  const active=date.year===2026&&date.month===12&&date.day>=22&&date.day<=31;
   if(!active){overlay.hidden=true;document.documentElement.classList.remove("snow-globe-pending");return;}
   const day=date.day,card=surprises[day-22];
   const key="vnt27-snow-globe-revealed-"+date.year+"-"+String(date.month).padStart(2,"0")+"-"+String(day).padStart(2,"0");
