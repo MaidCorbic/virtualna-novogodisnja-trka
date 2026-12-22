@@ -54,6 +54,7 @@ if (panel) {
       const matchesStatus = filter.value === "all" || item.status === filter.value;
       const matchesSearch = !term ||
         String(item.participant_code || "").toLocaleLowerCase("bs").includes(term) ||
+        String(item.guest_name || "").toLocaleLowerCase("bs").includes(term) ||
         String(item.wish_text || "").toLocaleLowerCase("bs").includes(term);
       return matchesStatus && matchesSearch;
     });
@@ -71,7 +72,7 @@ if (panel) {
     const values = [
       ["Učesnik", "Datum objave", "Status", "Želja"],
       ...rows.map(item => [
-        item.participant_code,
+        item.guest_name || item.participant_code || "Gost",
         item.created_at ? new Date(item.created_at).toLocaleString("bs-BA") : "",
         ({ pending: "Na čekanju", approved: "Odobrena", rejected: "Odbijena" })[item.status] || item.status,
         item.wish_text
@@ -174,7 +175,7 @@ if (panel) {
       selectCell.append(checkbox);
       const identity = el("td");
       identity.append(
-        el("strong", "", item.participant_code),
+        el("strong", "", item.guest_name || item.participant_code || "Gost"),
         el("small", "", new Date(item.created_at).toLocaleString("bs-BA"))
       );
       const statusLabel = ({ pending: "Na čekanju", approved: "Odobrena", rejected: "Odbijena" })[item.status] || item.status;
@@ -223,7 +224,7 @@ if (panel) {
   async function load() {
     if (!authorized) return;
     const { data, error } = await raceSupabase.from("new_year_wishes")
-      .select("id,participant_id,participant_code,wish_text,status,created_at")
+      .select("id,participant_id,participant_code,guest_name,wish_text,status,created_at")
       .order("created_at", { ascending: false }).limit(500);
     if (error) {
       say("Želje nisu učitane: " + error.message, true);
