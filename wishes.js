@@ -35,7 +35,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
   const count = host.querySelector("#new-year-wishes-count");
   const counter = document.createElement("span");
   counter.className = "wish-character-count";
-  counter.textContent = "0 / 280 znakova";
+  counter.textContent = "0 / 500 znakova";
   counter.setAttribute("aria-hidden", "true");
   textarea.insertAdjacentElement("afterend", counter);
   const preview = document.createElement("section");
@@ -69,7 +69,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     inspirationIndex += 1;
     const current = textarea.value.trim();
     const next = current ? current + "\n" + idea : idea;
-    if (next.length > 280) {
+    if (next.length > 500) {
       say("Nema dovoljno prostora za ovu ideju. Skrati tekst ili je dodaj nakon što ga urediš.", true);
       return;
     }
@@ -87,9 +87,9 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
   };
   const updateCounter = () => {
     const length = textarea.value.length;
-    counter.textContent = length + " / 280 znakova";
+    counter.textContent = length + " / 500 znakova";
     counter.classList.toggle("is-near-limit", length >= 250);
-    counter.classList.toggle("is-at-limit", length >= 280);
+    counter.classList.toggle("is-at-limit", length >= 500);
   };
   textarea.addEventListener("input", () => { updateCounter(); updatePreview(); });
   updateCounter();
@@ -152,29 +152,34 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     context.fillStyle = "#d7ff00";
     context.fillText("NOVA GODINA.", 140, 420);
     context.fillStyle = "#f4f0e6";
-    const words = String(wish.wish_text || "").trim().split(/\s+/).filter(Boolean);
-    let fontSize = 48;
+    const words = String(wish.wish_text || "").trim().split(/\\s+/).filter(Boolean);
+    const maxTextWidth = 790;
+    const textTop = 510;
+    const textBottom = 1080;
+    let fontSize = 46;
     let lines = [];
-    do {
+    let lineHeight = 0;
+    while (fontSize >= 20) {
       context.font = "700 " + fontSize + "px Inter, system-ui, sans-serif";
       lines = [];
       let line = "";
       for (const word of words) {
         const candidate = line ? line + " " + word : word;
-        if (context.measureText(candidate).width > 790 && line) {
+        if (context.measureText(candidate).width > maxTextWidth && line) {
           lines.push(line);
           line = word;
         } else line = candidate;
       }
       if (line) lines.push(line);
-      if (lines.length > 7) fontSize -= 2;
-    } while (lines.length > 7 && fontSize > 28);
+      lineHeight = Math.ceil(fontSize * 1.35);
+      if (lines.length * lineHeight <= textBottom - textTop) break;
+      fontSize -= 2;
+    }
     context.font = "700 " + fontSize + "px Inter, system-ui, sans-serif";
-    const lineHeight = 66;
-    lines.slice(0, 8).forEach((item, index) => {
-      context.fillText(item, 140, 540 + index * lineHeight, 790);
+    lineHeight = Math.ceil(fontSize * 1.35);
+    lines.forEach((item, index) => {
+      context.fillText(item, 140, textTop + fontSize + index * lineHeight, maxTextWidth);
     });
-    if (lines.length > 8) context.fillText("…", 140, 540 + 8 * lineHeight);
     context.fillStyle = "#d7ff00";
     context.fillRect(140, 1110, 800, 3);
     context.fillStyle = "#f4f0e6";
@@ -219,72 +224,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
   const reactionTotal = wish =>
     ["heart", "clap", "star"].reduce((sum, key) => sum + (Number(wish[key + "_count"]) || 0), 0);
 
-  // Each approved wish becomes a movable paper note. Movement is local to this view only.
-  const wallTilt = [-2.4, 1.8, -1.2, 2.7, .9, -2.1, 1.4, -1.7];
-  const wallObserver = new MutationObserver(() => {
-    grid.querySelectorAll(".wish-card:not([data-wall-enhanced])").forEach((card, index) => {
-      card.dataset.wallEnhanced = "true";
-      card.style.setProperty("--wish-tilt", wallTilt[index % wallTilt.length] + "deg");
-      const tools = el("div", "wish-card-tools");
-      const rotate = el("button", "", "↻");
-      rotate.type = "button";
-      rotate.setAttribute("aria-label", "Rotiraj ovu želju");
-      rotate.addEventListener("click", () => {
-        const current = Number(card.dataset.wallRotation || 0);
-        const next = current >= 4 ? -4 : current + 2;
-        card.dataset.wallRotation = String(next);
-        card.style.setProperty("--wish-tilt", next + "deg");
-      });
-      const drag = el("button", "wish-note-drag", "✥");
-      drag.type = "button";
-      drag.setAttribute("aria-label", "Pomjeri ovu želju po zidu. Koristi strelice na tastaturi.");
-      let origin = null;
-      let offsetX = Number(card.dataset.wallX || 0);
-      let offsetY = Number(card.dataset.wallY || 0);
-      const applyPosition = () => {
-        card.style.setProperty("--wish-drag-x", offsetX + "px");
-        card.style.setProperty("--wish-drag-y", offsetY + "px");
-        card.dataset.wallX = String(offsetX);
-        card.dataset.wallY = String(offsetY);
-      };
-      drag.addEventListener("pointerdown", event => {
-        event.preventDefault();
-        origin = { x: event.clientX, y: event.clientY, offsetX, offsetY };
-        drag.setPointerCapture(event.pointerId);
-        card.classList.add("is-being-dragged");
-      });
-      drag.addEventListener("pointermove", event => {
-        if (!origin) return;
-        offsetX = Math.max(-110, Math.min(110, origin.offsetX + event.clientX - origin.x));
-        offsetY = Math.max(-90, Math.min(90, origin.offsetY + event.clientY - origin.y));
-        applyPosition();
-      });
-      const stopDrag = () => {
-        origin = null;
-        card.classList.remove("is-being-dragged");
-      };
-      drag.addEventListener("pointerup", stopDrag);
-      drag.addEventListener("pointercancel", stopDrag);
-      drag.addEventListener("keydown", event => {
-        const step = event.shiftKey ? 25 : 10;
-        if (event.key === "ArrowLeft") offsetX -= step;
-        else if (event.key === "ArrowRight") offsetX += step;
-        else if (event.key === "ArrowUp") offsetY -= step;
-        else if (event.key === "ArrowDown") offsetY += step;
-        else if (event.key === "Home") { offsetX = 0; offsetY = 0; }
-        else return;
-        event.preventDefault();
-        offsetX = Math.max(-110, Math.min(110, offsetX));
-        offsetY = Math.max(-90, Math.min(90, offsetY));
-        applyPosition();
-      });
-      tools.append(rotate, drag);
-      const reactions = card.querySelector(".wish-reactions");
-      if (reactions) reactions.append(tools);
-      else card.append(tools);
-    });
-  });
-  wallObserver.observe(grid, { childList: true });
+  // Keep wish notes stationary so long text never overlaps neighboring cards.
   // Search and sorting are entirely client-side; public RPC data remains unchanged.
   const toolbar = el("div", "wishes-toolbar");
   const searchLabel = el("label", "wishes-search-label", "Pretraži želje");
@@ -747,7 +687,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
   editLabel.htmlFor = "new-year-wish-edit-text";
   const editTextarea = el("textarea", "wish-edit-text");
   editTextarea.id = "new-year-wish-edit-text";
-  editTextarea.maxLength = 280;
+  editTextarea.maxLength = 500;
   editTextarea.rows = 3;
   const editCountdown = el("p", "wish-edit-countdown");
   const editButton = el("button", "wish-edit-save", "Sačuvaj izmjene");
@@ -806,7 +746,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
   editButton.addEventListener("click", async () => {
     const a = auth();
     const value = editTextarea.value.trim();
-    if (!a || !myWish || Date.now() > editDeadline || value.length < 3 || value.length > 280) {
+    if (!a || !myWish || Date.now() > editDeadline || value.length < 3 || value.length > 500) {
       say("Provjeri prijavu i tekst. Izmjena je dostupna samo prvih 15 minuta.", true);
       return;
     }
@@ -927,8 +867,8 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
       say("Nadimak mora imati od 2 do 32 znaka.", true);
       return;
     }
-    if (wish.length < 3 || wish.length > 280) {
-      say("Želja mora imati od 3 do 280 znakova.", true);
+    if (wish.length < 3 || wish.length > 500) {
+      say("Želja mora imati od 3 do 500 znakova.", true);
       return;
     }
     const button = form.querySelector('button[type="submit"]');
