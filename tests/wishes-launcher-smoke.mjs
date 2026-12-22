@@ -7,7 +7,7 @@ try {
   for (const width of [1440, 390, 320]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, isMobile: width <= 760, hasTouch: width <= 760 });
     const page = await context.newPage();
-    await page.addInitScript(() => localStorage.setItem("vnt27-whats-new-seen-v1", "1"));
+    await page.addInitScript(() => { localStorage.setItem("vnt27-whats-new-seen-v1", "1"); window.__SNOW_GLOBE_TEST_DATE__ = "2026-12-22"; });
     const response = await page.goto(new URL("index.html", base).toString(), { waitUntil: "domcontentloaded", timeout: 30000 });
     assert.ok(response?.ok(), width + "px: homepage loads");
     const launcher = page.locator("#wishes-launcher");
