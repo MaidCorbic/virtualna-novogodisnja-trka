@@ -54,10 +54,12 @@ if (root) {
   function shufflePhotos() {
     const cards = [...grid.querySelectorAll(".activity-gallery-card")];
     if (cards.length < 2) return;
+    const originalOrder = cards.map(card => card.dataset.participant).join("|");
     for (let index = cards.length - 1; index > 0; index -= 1) {
       const other = Math.floor(Math.random() * (index + 1));
       [cards[index], cards[other]] = [cards[other], cards[index]];
     }
+    if (cards.map(card => card.dataset.participant).join("|") === originalOrder) cards.push(cards.shift());
     cards.forEach((card, index) => {
       card.classList.remove("is-popping");
       card.style.setProperty("--photo-tilt", ((Math.random() * 5) - 2.5).toFixed(2) + "deg");
