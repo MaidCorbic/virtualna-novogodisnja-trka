@@ -908,7 +908,7 @@ async function inspect(label, contextOptions) {
    assert.equal(metrics.extendedCountdownColumns, windowWidthForLabel(label) <= 760 ? 2 : 4, `${label}: extended deadline countdown uses four desktop tiles and a two-by-two phone grid`);
    assert.equal(metrics.extendedCountdownFits, true, `${label}: extended deadline countdown fits without overflow: ${JSON.stringify(metrics.extendedCountdownFitDebug)}`);
   assert.equal(metrics.headerSocialLinks.length, 2, `${label}: Facebook and Instagram links are present in the mobile header`);
-  assert.deepEqual(metrics.headerSocialLinks.map(x=>x.href), ["https://www.facebook.com/xcelenge","https://www.instagram.com/itsmakisha"], `${label}: header social links open the organiser profiles`);
+  assert.deepEqual(metrics.headerSocialLinks.map(x=>x.href), ["https://www.facebook.com/makiruns","https://www.instagram.com/itsmakisha"], `${label}: header social links open the organiser profiles`);
   assert.ok(metrics.headerSocialLinks.every(x=>x.label && (label.startsWith("desktop") || (x.rect.width>=31 && x.rect.height>=31))), `${label}: header social links retain accessible labels and mobile hit areas: ${JSON.stringify(metrics.headerSocialLinks)}`);
   assert.equal(metrics.supportDatesCssLinked, true, `${label}: new issue support and dates stylesheet is loaded`);
   assert.ok(metrics.issueReportPresent && metrics.issueReportCentered && metrics.issueReportCardFits, `${label}: issue report and its form are centered and fit their card`);
