@@ -435,7 +435,9 @@
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./public-leaderboard-winter-edition.css?v=20261221-05"><noscript><link rel="stylesheet" href="./public-leaderboard-winter-edition.css?v=20261221-05"></noscript>
   <link rel="stylesheet" href="./new-year-2027.css?v=20261221-06">
     <link rel="stylesheet" media="print" onload="this.media='all'" href="./mobile-ui-fixes.css?v=20261222-02"><noscript><link rel="stylesheet" href="./mobile-ui-fixes.css?v=20261222-02"></noscript>
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="./snow-globe.css?v=20261222-01"><noscript><link rel="stylesheet" href="./snow-globe.css?v=20261222-01"></noscript>
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="./snow-globe.css?v=20261222-02"><noscript><link rel="stylesheet" href="./snow-globe.css?v=20261222-02"></noscript>
+  <style>html.snow-globe-pending,html.snow-globe-open,body.snow-globe-open{overflow:hidden!important;overscroll-behavior:none!important;touch-action:none}</style>
+  <script>(()=>{try{const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Sarajevo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const d=Object.fromEntries(p.map(x=>[x.type,x.value]));if(d.year==="2026"&&d.month==="12"&&Number(d.day)>=22&&Number(d.day)<=31)document.documentElement.classList.add("snow-globe-pending")}catch{}})();</script>
 </head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -443,6 +445,30 @@
     <span class="ny-progress__value" id="ny-progress-value" aria-hidden="true">0%</span>
   </div>
   <div class="snow-layer" aria-hidden="true"></div>
+  <section class="snow-globe-overlay" id="snow-globe-overlay" role="dialog" aria-modal="true" aria-labelledby="snow-globe-day-title" aria-describedby="snow-globe-status" hidden>
+    <div class="snow-globe-modal">
+      <p class="snow-globe-eyebrow">VIRTUALNA NOVOGODIŠNJA TRKA · TUZLA 2026/2027</p>
+      <h2 id="snow-globe-day-title">Dnevno iznenađenje</h2>
+      <p class="snow-globe-intro">Protresi snježnu kuglu tri puta ili prstom zagrebi zaleđenu površinu i otkrij novu lokaciju Tuzle.</p>
+      <div class="snow-globe-orb-wrap" aria-label="Staklena snježna kugla">
+        <div class="snow-globe-orb">
+          <img class="snow-globe-daily-image" id="snow-globe-daily-image" alt="" decoding="async" fetchpriority="high">
+          <span class="snow-globe-snowfall" aria-hidden="true"></span>
+          <canvas class="snow-globe-scratch" id="snow-globe-scratch" aria-label="Zagrebi površinu da otkriješ fotografiju"></canvas>
+        </div>
+      </div>
+      <div class="snow-globe-base" aria-hidden="true"></div>
+      <p class="snow-globe-day-caption" id="snow-globe-day-caption">Tuzla</p>
+      <p class="snow-globe-status" id="snow-globe-status" role="status" aria-live="polite">Pripremamo tvoje iznenađenje…</p>
+      <a class="snow-globe-credit" id="snow-globe-photo-credit" href="#" target="_blank" rel="noopener noreferrer">Izvor fotografije</a>
+      <div class="snow-globe-actions">
+        <button class="snow-globe-action" id="snow-globe-shake" type="button">Protresi kuglu</button>
+        <button class="snow-globe-action" id="snow-globe-continue" type="button" hidden>Nastavi na stranicu</button>
+      </div>
+      <p class="snow-globe-hint" id="snow-globe-hint">Ogrebi staklo ili protresi kuglu tri puta.</p>
+    </div>
+  </section>
+  <noscript><style>#snow-globe-overlay{display:none!important}</style></noscript>
   <div class="aurora-sky-layer" id="aurora-sky-layer" aria-hidden="true"><div class="aurora-ribbon aurora-ribbon-one"></div><div class="aurora-ribbon aurora-ribbon-two"></div><div class="aurora-ribbon aurora-ribbon-three"></div><div class="starfield-layer" id="starfield-layer"></div></div>
   <a class="skip-link" href="#glavni-sadrzaj">Preskoči na sadržaj</a>
 
@@ -1995,13 +2021,6 @@
   </div>
 </section>
 
-  <aside class="snow-globe" id="snow-globe" aria-label="Novogodišnja snježna kugla">
-    <button class="snow-globe-close" id="snow-globe-close" type="button" aria-label="Zatvori snježnu kuglu">×</button>
-    <button class="snow-globe-scene" id="snow-globe-shake" type="button" aria-label="Protresi snježnu kuglu">
-      <span class="snow-globe-dome" aria-hidden="true"><span class="snow-globe-snow snow-globe-snow-a"></span><span class="snow-globe-snow snow-globe-snow-b"></span><span class="snow-globe-snow snow-globe-snow-c"></span><span class="snow-globe-tree">✦</span><span class="snow-globe-ground"></span></span>
-      <span class="snow-globe-caption">Dodirni i protresi snijeg</span>
-    </button>
-  </aside>
   <button type="button" class="wishes-launcher" id="wishes-launcher" aria-haspopup="dialog" aria-controls="new-year-wishes-dialog"><span class="wishes-launcher-icon" aria-hidden="true">✦</span><span>Zid želja</span><span class="wishes-launcher-count" id="new-year-wishes-trigger-count">—</span></button><button type="button" class="wishes-launcher-dismiss" id="wishes-launcher-dismiss" aria-label="Sakrij ikonicu zida želja" title="Sakrij">×</button><dialog class="wishes-dialog" id="new-year-wishes-dialog" aria-labelledby="new-year-wishes-title"><section class="new-year-wishes" id="zid-zelja" aria-labelledby="new-year-wishes-title"><button type="button" class="wishes-dialog-close" id="wishes-dialog-close" aria-label="Zatvori zid želja">×</button><div class="wishes-heading"><p class="wishes-eyebrow">VIRTUALNA NOVOGODIŠNJA TRKA · 2026/2027</p><h2 id="new-year-wishes-title">Zid novogodišnjih želja</h2><p class="wishes-intro">Podijeli svoju želju za novu godinu i podrži druge trkače. Svaka želja prolazi kratku provjeru prije objave.</p><span class="wishes-count">✦ <strong id="new-year-wishes-count">0</strong> objavljenih želja</span></div><figure class="wishes-tuzla-hero"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tuzla_Pannonica.jpg" alt="Panonska jezera i panorama Tuzle" loading="lazy" decoding="async"><figcaption>Panonska jezera, Tuzla · Foto: Szajci · <a href="https://commons.wikimedia.org/wiki/File:Tuzla_Pannonica.jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption></figure><div class="wish-form-wrap" id="new-year-wish-form-wrap" hidden><form id="new-year-wish-form"><div id="new-year-wish-guest-field"><label for="new-year-wish-guest-name">Kako da potpišemo želju?</label><input id="new-year-wish-guest-name" type="text" minlength="2" maxlength="32" value="Gost" autocomplete="nickname" required><small>Možeš poslati želju i bez registracije. Odaberi nadimak koji će biti javno prikazan.</small></div><label for="new-year-wish-text">Tvoja želja za 2027.</label><textarea id="new-year-wish-text" maxlength="280" minlength="3" required placeholder="Napiši svoju želju…"></textarea><small>3–280 znakova · Gostujuće želje objavljujemo nakon moderatorskog pregleda.</small><br><button type="submit">Pošalji želju</button></form></div><p class="wish-status" id="new-year-wish-status" role="status" aria-live="polite">Prijavi se u Zoni za učesnike da ostaviš svoju želju.</p><div class="new-year-wishes-grid" id="new-year-wishes-grid"><p class="wishes-empty">Učitavamo želje…</p></div></section></dialog>
 </main>
 
@@ -2734,6 +2753,6 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
 
 
   <script src="./new-year-2027.js?v=20261221-05" defer></script>
-  <script type="module" src="./snow-globe.js?v=20261222-01"></script>
+  <script type="module" src="./snow-globe.js?v=20261222-02"></script>
 </body>
 </html>
