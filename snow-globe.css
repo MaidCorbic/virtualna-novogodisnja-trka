@@ -1,21 +1,37 @@
-.snow-globe{position:fixed;right:18px;bottom:max(18px,env(safe-area-inset-bottom));z-index:1190;width:148px;padding:9px 9px 8px;border:1px solid rgba(244,220,171,.7);border-radius:22px;background:linear-gradient(145deg,rgba(12,39,62,.96),rgba(8,25,43,.96));box-shadow:0 14px 34px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.15);color:#fff;text-align:center;animation:snow-globe-enter .55s cubic-bezier(.2,.8,.2,1) both}
-.snow-globe[hidden]{display:none!important}
-.snow-globe-close{position:absolute;top:3px;right:5px;z-index:3;width:26px;height:26px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:19px;line-height:1;cursor:pointer}
-.snow-globe-scene{display:grid;justify-items:center;gap:5px;width:100%;padding:5px 3px 2px;border:0;background:transparent;color:inherit;cursor:pointer}
-.snow-globe-dome{position:relative;display:block;width:91px;height:91px;overflow:hidden;border:3px solid rgba(232,246,255,.9);border-radius:50%;background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.85),rgba(151,211,235,.18) 23%,rgba(27,92,126,.45) 68%),linear-gradient(160deg,#c6edf8,#316b91 72%);box-shadow:inset -8px -9px 18px rgba(4,31,57,.35),0 5px 12px rgba(0,0,0,.24)}
-.snow-globe-dome:after{content:"";position:absolute;inset:7px 13px auto;height:18px;border-radius:50%;background:rgba(255,255,255,.4);filter:blur(5px)}
-.snow-globe-tree{position:absolute;bottom:17px;left:34px;color:#f5d995;font-size:35px;text-shadow:0 0 9px rgba(255,241,194,.8)}
-.snow-globe-ground{position:absolute;bottom:-9px;left:-8px;width:110px;height:28px;border-radius:50%;background:linear-gradient(#fff,#d9edf5);box-shadow:0 -4px 12px rgba(255,255,255,.35)}
-.snow-globe-snow{position:absolute;z-index:2;top:-10px;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 5px #fff;animation:snow-globe-fall 2.8s linear infinite}
-.snow-globe-snow-a{left:23px;animation-delay:-.4s}.snow-globe-snow-b{left:58px;width:3px;height:3px;animation-delay:-1.6s}.snow-globe-snow-c{left:73px;width:5px;height:5px;animation-delay:-2.2s}
-.snow-globe-caption{color:#f3dfb7;font:700 10px/1.25 Inter,system-ui,sans-serif}
-.snow-globe.is-shaking .snow-globe-dome{animation:snow-globe-shake .65s ease}
-.snow-globe.is-shaking .snow-globe-snow{animation-duration:.55s}
-@keyframes snow-globe-fall{to{transform:translateY(108px) translateX(8px);opacity:.15}}
-@keyframes snow-globe-shake{0%,100%{transform:rotate(0)}18%{transform:rotate(-9deg)}36%{transform:rotate(8deg)}54%{transform:rotate(-6deg)}72%{transform:rotate(4deg)}}
-@keyframes snow-globe-enter{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(max-width:760px){.snow-globe{right:12px;bottom:calc(78px + env(safe-area-inset-bottom));width:126px;padding:7px;border-radius:18px}.snow-globe-dome{width:76px;height:76px}.snow-globe-tree{left:28px;bottom:13px;font-size:30px}.snow-globe-ground{width:94px}.snow-globe-caption{font-size:9px}}
-@media(prefers-reduced-motion:reduce){.snow-globe,.snow-globe-dome,.snow-globe-snow{animation:none!important}}
+html.snow-globe-pending,html.snow-globe-open,body.snow-globe-open{overflow:hidden!important;overscroll-behavior:none!important;touch-action:none}
+.snow-globe-overlay{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 38%,rgba(26,69,99,.7),rgba(4,12,25,.96) 72%);backdrop-filter:blur(12px) saturate(115%);-webkit-backdrop-filter:blur(12px) saturate(115%);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+.snow-globe-overlay[hidden]{display:none!important}
+.snow-globe-modal{width:min(100%,510px);max-height:100%;overflow-y:auto;overscroll-behavior:contain;padding:clamp(16px,4vw,27px);border:1px solid rgba(235,220,190,.4);border-radius:28px;background:linear-gradient(155deg,rgba(19,43,65,.98),rgba(7,21,39,.99));box-shadow:0 28px 90px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.16);color:#f8fbff;text-align:center}
+.snow-globe-eyebrow{margin:0 0 7px;color:#e8ce9b;font:800 10px/1.4 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.snow-globe-modal h2{margin:0;color:#fff;font:800 clamp(21px,5vw,29px)/1.12 Sora,Inter,system-ui,sans-serif;letter-spacing:-.035em}
+.snow-globe-intro{max-width:370px;margin:8px auto 15px;color:#c8d8e5;font:500 13px/1.5 Inter,system-ui,sans-serif}
+.snow-globe-orb-wrap{position:relative;width:min(76vw,292px);aspect-ratio:1;margin:0 auto 15px;padding:10px;border-radius:50%;background:linear-gradient(145deg,#fff 0%,#9ab7c7 17%,#e6f6fc 32%,#55758b 52%,#eaf8ff 72%,#718ea2 100%);box-shadow:0 17px 34px rgba(0,0,0,.38),inset 0 2px 3px #fff,inset 0 -8px 14px rgba(3,18,33,.45)}
+.snow-globe-orb{position:relative;width:100%;height:100%;overflow:hidden;border-radius:50%;isolation:isolate;background:radial-gradient(circle at 34% 24%,#dff8ff,#4d829e 62%,#173a56);box-shadow:inset 0 0 0 2px rgba(255,255,255,.48),inset 0 -18px 24px rgba(3,18,35,.4),0 0 0 1px rgba(255,255,255,.24)}
+.snow-globe-orb:before{content:"";position:absolute;z-index:3;inset:0;pointer-events:none;border-radius:50%;background:linear-gradient(122deg,rgba(255,255,255,.58),rgba(255,255,255,.13) 18%,transparent 38%,transparent 70%,rgba(255,255,255,.18));mix-blend-mode:screen}
+.snow-globe-orb:after{content:"";position:absolute;z-index:4;top:7%;left:14%;width:38%;height:13%;border-radius:50%;background:rgba(255,255,255,.54);filter:blur(10px);transform:rotate(-28deg);pointer-events:none}
+.snow-globe-daily-image{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.88) contrast(1.06);transition:filter .45s ease,transform .7s ease}
+.snow-globe-daily-image.is-unavailable{opacity:.15}
+.snow-globe-snowfall{position:absolute;z-index:2;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.95) 1px,transparent 2px),radial-gradient(circle,rgba(255,255,255,.8) 1px,transparent 2px),radial-gradient(circle,rgba(255,255,255,.9) 1.5px,transparent 2.5px);background-size:37px 43px,61px 59px,83px 71px;background-position:0 0,17px 12px,38px 24px;animation:snow-globe-flurry 4.5s linear infinite;opacity:.75}
+.snow-globe-scratch{position:absolute;z-index:5;inset:0;display:block;width:100%;height:100%;border:0;border-radius:50%;touch-action:none;cursor:crosshair}
+.snow-globe-scratch[hidden]{display:none!important}
+.snow-globe-orb.is-shaking{animation:snow-globe-real-shake .72s cubic-bezier(.36,.07,.19,.97)}
+.snow-globe-base{width:54%;height:18px;margin:-13px auto 0;border-radius:5px 5px 14px 14px;background:linear-gradient(90deg,#634b2d,#e7c987 18%,#9a713b 45%,#f4d99b 70%,#62472a);box-shadow:0 8px 16px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.55)}
+.snow-globe-base:after{content:"";display:block;width:116%;height:7px;margin:0 -8%;border-radius:50%;background:linear-gradient(#f5dfa9,#85643c);box-shadow:0 3px 5px rgba(0,0,0,.35)}
+.snow-globe-day-caption{margin:0 0 5px;color:#f1dba9;font:800 17px/1.3 Sora,Inter,system-ui,sans-serif}
+.snow-globe-status{max-width:410px;min-height:40px;margin:0 auto 10px;color:#d7e4ed;font:500 13px/1.55 Inter,system-ui,sans-serif}
+.snow-globe-credit{display:inline-block;margin:0 0 13px;color:#b6cbd9;font:500 10px/1.4 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:2px}
+.snow-globe-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px}
+.snow-globe-action{min-height:46px;padding:11px 20px;border:1px solid rgba(244,222,176,.56);border-radius:999px;background:linear-gradient(135deg,#f0d69e,#b98d4d);color:#172b3d;font:800 12px/1.2 Inter,system-ui,sans-serif;box-shadow:0 7px 18px rgba(0,0,0,.2);cursor:pointer;touch-action:manipulation}
+.snow-globe-action:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.snow-globe-hint{margin:11px 0 0;color:#b9cad6;font:600 11px/1.4 Inter,system-ui,sans-serif}
+.snow-globe-overlay.is-revealed .snow-globe-daily-image{filter:saturate(1.08) contrast(1.04);transform:scale(1.035)
+.snow-globe-overlay.is-revealed .snow-globe-snowfall{opacity:.35}
+@keyframes snow-globe-flurry{to{background-position:0 110px,17px 152px,38px 174px}}
+@keyframes snow-globe-real-shake{0%,100%{transform:rotate(0)}14%{transform:rotate(-9deg)}28%{transform:rotate(8deg)}42%{transform:rotate(-7deg)}56%{transform:rotate(6deg)}70%{transform:rotate(-3deg)}84%{transform:rotate(2deg)}}
+@media(max-width:600px){.snow-globe-overlay{padding:10px 10px max(10px,env(safe-area-inset-bottom))}.snow-globe-modal{width:100%;padding:16px 14px 18px;border-radius:22px}.snow-globe-intro{margin:6px auto 10px;font-size:12px}.snow-globe-orb-wrap{width:min(68vw,252px);margin-bottom:11px}.snow-globe-base{height:15px}.snow-globe-day-caption{font-size:15px}.snow-globe-status{font-size:12px;min-height:34px;margin-bottom:7px}.snow-globe-credit{margin-bottom:9px}.snow-globe-action{min-height:44px;flex:1 1 42%;padding:10px 12px}.snow-globe-hint{margin-top:8px;font-size:10px}}
+@media(max-height:690px){.snow-globe-modal{padding-top:12px;padding-bottom:13px}.snow-globe-orb-wrap{width:min(55vw,218px);margin-bottom:8px}.snow-globe-intro{margin:5px auto 7px}.snow-globe-status{min-height:30px;margin-bottom:5px}}
+@media(prefers-reduced-motion:reduce){.snow-globe-snowfall,.snow-globe-orb.is-shaking{animation:none!important}.snow-globe-daily-image{transition:none!important}}
+@media(hover:none){.snow-globe-scratch{cursor:grab}}
 
-/* Keep the decorative globe out of the way while a modal wishes wall is open. */
-body:has(#new-year-wishes-dialog[open]) .snow-globe{visibility:hidden;pointer-events:none}
+/* The daily reveal takes focus before the existing announcement modal. */
+body.snow-globe-open #baric-notice{display:none!important}
