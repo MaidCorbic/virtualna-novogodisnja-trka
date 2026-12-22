@@ -54,7 +54,7 @@ assert.ok(widget.includes('token: "@everyone"') && widget.includes("canAnnounce 
   "Only organizer sessions may select the @everyone mention suggestion");
 assert.ok(widget.includes("getParticipantCredentials() || getRememberedChatSession()"),
   "A participant with an existing verified session must be able to enter chat from the launcher without a second registration step");
-assert.ok(edge.includes('senderRole === "organizer" && /(?:^|\\s)@everyone\\b/i.test(messageText)') &&
-  edge.includes('sender_label: "Organizator"'),
+assert.ok(edge.includes('senderRole === "organizer"') && edge.includes("@everyone") &&
+  edge.includes('sender_label: "Organizator"') && edge.includes('eq("registration_status", "approved")'),
   "The server must expand organizer @everyone to approved participants and label the notification sender");
 console.log("Race chat entrypoint, UUID-safe history, incoming indicators and no-push checks passed.");
