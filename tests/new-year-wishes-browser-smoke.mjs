@@ -7,7 +7,7 @@ const supabaseRpc = "https://cuuroeapokapqdxclxku.supabase.co/rest/v1/rpc/get_pu
 const sampleWishes = [{
   id: "f5a7d4d2-8c3e-4c9a-9b9d-4a2a6c8f2027",
   bib_number: 2027,
-  wish_text: "Ove godine želim više zdravlja, dobrih koraka i lijepih trenutaka.",
+  wish_text: ("Ove godine želim više zdravlja, dobrih koraka i lijepih trenutaka. ").repeat(10).slice(0, 500),
   created_at: "2026-12-20T12:00:00.000Z",
   heart_count: 2,
   clap_count: 1,
@@ -111,11 +111,30 @@ try {
       assert.equal(await page.locator(".wish-category-tag").textContent(), label, width + "px: category label is displayed");
     }
     await page.locator(".wishes-category-filter").selectOption("all");
-    const rotation = card.locator(".wish-card-tools button[aria-label*=\"Rotiraj\"]");
-    await rotation.click();
-    const rotationState = await card.evaluate(node => ({ angle: node.dataset.wallRotation, tilt: node.style.getPropertyValue("--wish-tilt") }));
-    assert.equal(rotationState.angle, "2", width + "px: wish note rotation advances by two degrees");
-    assert.equal(rotationState.tilt, "2deg", width + "px: wish note tilt is applied to the card");
+    const wishTextLayout = await card.evaluate(node => {
+      const text = node.querySelector(".wish-card-text");
+      const author = node.querySelector(".wish-card-author");
+      const actions = node.querySelector(".wish-reactions");
+      const cardRect = node.getBoundingClientRect();
+      const textRect = text.getBoundingClientRect();
+      const authorRect = author.getBoundingClientRect();
+      const actionsRect = actions.getBoundingClientRect();
+      return {
+        length: text.textContent.length,
+        scrollHeight: text.scrollHeight,
+        clientHeight: text.clientHeight,
+        textInsideCard: textRect.left >= cardRect.left && textRect.right <= cardRect.right && textRect.bottom <= cardRect.bottom,
+        textAuthorOverlap: textRect.bottom > authorRect.top + 1,
+        authorActionsOverlap: authorRect.bottom > actionsRect.top + 1
+      };
+    });
+    assert.equal(wishTextLayout.length, 500, width + "px: the full 500-character wish is rendered");
+    assert.ok(wishTextLayout.scrollHeight <= wishTextLayout.clientHeight + 1, width + "px: wish text is not clipped");
+    assert.equal(wishTextLayout.textInsideCard, true, width + "px: wish text stays inside its card");
+    assert.equal(wishTextLayout.textAuthorOverlap, false, width + "px: wish text does not overlap its author");
+    assert.equal(wishTextLayout.authorActionsOverlap, false, width + "px: author does not overlap card actions");
+    assert.equal(await page.locator(".wish-card-tools").count(), 0, width + "px: movable note controls cannot cover wish text");
+    assert.equal(await page.locator("#new-year-wish-text").getAttribute("maxlength"), "500", width + "px: form exposes the 500-character limit");
     assert.ok(await page.locator(".wishes-dialog .new-year-wishes").evaluate(node => getComputedStyle(node, "::after").backgroundImage.includes("radial-gradient")), width + "px: dot texture is applied");
 
     const layout = await page.evaluate(() => ({
