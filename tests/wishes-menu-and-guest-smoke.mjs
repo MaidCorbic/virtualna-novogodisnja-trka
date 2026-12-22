@@ -40,9 +40,12 @@ try {
   await dialog.waitFor({ state: "visible" });
   assert.equal(await dialog.evaluate(node => node.open), true, "Zid želja menu item opens the wishes dialog");
   await page.locator(".wish-inspiration").click();
+  const firstSuggestion = await page.locator("#new-year-wish-text").inputValue();
+  assert.ok(firstSuggestion.length >= 3 && firstSuggestion.length <= 280, "inspiration button inserts an editable, valid-length wish");
+  assert.ok(firstSuggestion.includes("novoj godini"), "inspiration provides a relevant new-year starter");
+  await page.locator(".wish-inspiration").click();
   const suggestedWish = await page.locator("#new-year-wish-text").inputValue();
-  assert.ok(suggestedWish.length >= 3 && suggestedWish.length <= 280, "inspiration button inserts an editable, valid-length wish");
-  assert.ok(suggestedWish.includes("novoj godini"), "inspiration provides a relevant new-year starter");
+  assert.ok(suggestedWish.length > firstSuggestion.length && suggestedWish.length <= 280, "a second inspiration appends without replacing the first idea");
   await page.locator("#new-year-wish-text").fill("");
   await page.locator("#new-year-wish-guest-name").fill("Gost test");
   await page.locator("#new-year-wish-text").fill("Želim zdravlje i uspješnu novu godinu.");
