@@ -23,6 +23,16 @@ try {
     });
     const page = await context.newPage();
     await page.addInitScript(() => localStorage.setItem("vnt27-whats-new-seen-v1", "1"));
+    await page.route("**/rest/v1/rpc/**", async route => {
+      const name = new URL(route.request().url()).pathname.split("/").pop();
+      if (name === "get_guest_new_year_wish_status") {
+        await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ submitted: false }) });
+      } else if (name === "get_public_new_year_wishes") {
+        await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ total: 0, wishes: [] }) });
+      } else {
+        await route.continue();
+      }
+    });
     await openWall(page);
     const alignment = await page.locator("#wishes-launcher").evaluate(button => {
       const rect = button.getBoundingClientRect();
