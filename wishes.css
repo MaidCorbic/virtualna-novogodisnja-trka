@@ -217,7 +217,7 @@
 @media(prefers-reduced-motion:reduce){.wish-card-linked{animation:none!important}}
 
 
-/* Live character guidance for the 280-character wish limit. */
+/* Live character guidance for the 500-character wish limit. */
 .wish-character-count{
   display:block;margin:7px 2px 0;color:#c4d2df;
   font:700 11px/1.4 Inter,system-ui,sans-serif;text-align:right;
