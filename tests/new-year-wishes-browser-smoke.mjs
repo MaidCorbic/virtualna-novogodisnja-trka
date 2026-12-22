@@ -67,7 +67,9 @@ try {
     await page.clock.install({ time: new Date("2026-12-22T12:00:00.000Z") });
     page.on("pageerror", error => errors.push(width + "px: " + error.message));
     await page.addInitScript(() => {
-      const testParticipantSession = { code: "VNT-2027-0001", token: "a".repeat(40) };\n      window.raceParticipantChatSession = testParticipantSession;\n      sessionStorage.setItem("vnt27-participant-session", JSON.stringify(testParticipantSession));
+      const testParticipantSession = { code: "VNT-2027-0001", token: "a".repeat(40) };
+      window.raceParticipantChatSession = testParticipantSession;
+      sessionStorage.setItem("vnt27-participant-session", JSON.stringify(testParticipantSession));
       window.__wishExportBlobs = [];
       window.__wishExportLinks = [];
       const createObjectURL = URL.createObjectURL.bind(URL);
