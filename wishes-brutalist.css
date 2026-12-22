@@ -174,3 +174,31 @@
   .wishes-tuzla-hero{margin:0 0 22px}
   .wishes-tuzla-hero img{aspect-ratio:16/9;max-height:220px}
 }
+
+
+/* Stable, non-overlapping wall cards: text must always sit above decoration. */
+.wishes-dialog .wish-card,.wishes-dialog .wish-card:hover{
+  transform:none!important;
+  min-width:0;
+  min-height:0;
+  overflow:visible;
+}
+.wishes-dialog .wish-card::after{display:none!important}
+.wishes-dialog .wish-card::before{z-index:0;pointer-events:none}
+.wishes-dialog .wish-card>*{position:relative;z-index:1;min-width:0}
+.wishes-dialog .wish-card-text{
+  position:relative;z-index:2;display:block;max-width:100%;min-width:0;  display:block!important;height:auto!important;max-height:none!important;
+  overflow:visible!important;-webkit-line-clamp:unset!important;-webkit-box-orient:initial!important;
+  white-space:pre-wrap;overflow:visible;overflow-wrap:anywhere;
+  word-break:normal;hyphens:auto;line-height:1.4;
+}
+.wishes-dialog .wish-card-author,.wishes-dialog .wish-card-date{
+  max-width:100%;overflow-wrap:anywhere;word-break:normal;
+}
+.wishes-dialog .wish-card-tools{display:none!important}
+@media(max-width:760px){
+  .wishes-dialog .wish-card,.wishes-dialog .wish-card-featured{min-height:0}
+  .wishes-dialog .wish-card-text,.wishes-dialog .wish-card-featured .wish-card-text{
+    font-size:clamp(19px,5vw,27px);line-height:1.4;
+  }
+}
