@@ -57,7 +57,8 @@
   next.addEventListener("click",unlock);
   // Tap/click outside the globe closes the standalone ornament; interactions inside remain active.
   overlay.addEventListener("pointerdown",e=>{
-    if(e.target===overlay)unlock();
+    // Only the glass globe and its controls are interactive; any surrounding tap dismisses it.
+    if(!e.target.closest(".snow-globe-orb-wrap,.snow-globe-actions,.snow-globe-credit"))unlock();
   });
   shake.addEventListener("click",()=>{
     if(revealed)return;
@@ -98,6 +99,5 @@
   const stop=()=>{scratching=false;last=null;};canvas.addEventListener("pointerup",stop);canvas.addEventListener("pointercancel",stop);canvas.addEventListener("lostpointercapture",stop);
   if(wasRevealed)reveal();
   else{requestAnimationFrame(prepareCanvas);window.addEventListener("resize",prepareCanvas,{passive:true});}
-  document.addEventListener("touchmove",e=>{if(!overlay.hidden&&!e.target.closest(".snow-globe-scratch"))e.preventDefault();},{passive:false});
-  // Surrounding page stays scrollable; tapping outside the globe dismisses it.
+  // The transparent surround remains a simple dismiss target; no page-wide touch trap.
 })();
