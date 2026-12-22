@@ -52,17 +52,15 @@ try {
     assert.ok(await section.locator(".activity-gallery-caption strong").first().evaluate(node => parseFloat(getComputedStyle(node).fontSize) >= 17), width + "px: runner names are readable");
     assert.equal(await section.locator(".activity-gallery-eyebrow").evaluate(node => getComputedStyle(node).textAlign), "center", width + "px: sports community label is centered");
     assert.equal(await section.locator(".activity-gallery-drag-handle").count(), 3, width + "px: every card has a drag handle");
+    const firstHandle = grid.locator(".activity-gallery-card").first().locator(".activity-gallery-drag-handle");
+    const firstHandleBox = await firstHandle.boundingBox();
+    const targetBox = await grid.locator(".activity-gallery-card").nth(2).boundingBox();
     const initialDragOrder = await grid.locator(".activity-gallery-card").evaluateAll(nodes => nodes.map(node => node.dataset.participant).join("|"));
-    const dragResult = await page.evaluate(() => {
-      const cards = [...document.querySelectorAll("#activity-gallery .activity-gallery-card")];
-      const handle = cards[0].querySelector(".activity-gallery-drag-handle");
-      const target = cards[2].getBoundingClientRect();
-      const start = handle.getBoundingClientRect();
-      handle.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, button: 0, clientX: start.left + start.width / 2, clientY: start.top + start.height / 2 }));
-      document.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, clientX: target.left + target.width / 2, clientY: target.top + target.height - 2 }));
-      document.dispatchEvent(new PointerEvent("pointerup", { bubbles: true }));
-      return [...document.querySelectorAll("#activity-gallery .activity-gallery-card")].map(node => node.dataset.participant).join("|");
-    });
+    await page.mouse.move(firstHandleBox.x + firstHandleBox.width / 2, firstHandleBox.y + firstHandleBox.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(targetBox.x + targetBox.width / 2, targetBox.y + targetBox.height - 2, { steps: 6 });
+    await page.mouse.up();
+    const dragResult = await grid.locator(".activity-gallery-card").evaluateAll(nodes => nodes.map(node => node.dataset.participant).join("|"));
     assert.notEqual(dragResult, initialDragOrder, width + "px: pointer drag reorders gallery cards");
     assert.ok(metrics.imageRatio > .85 && metrics.imageRatio < 1.1, width + "px: photo crop is near-square");
     assert.match(await page.locator("[data-gallery-status]").textContent(), /Redoslijed fotografija je prilagođen/);
