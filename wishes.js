@@ -612,8 +612,13 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
   }
 
   let myWish = null;
+  let myGuestWish = null;
   let editDeadline = 0;
   let editTimer = null;
+  const ownerDeleteButton = el("button", "wish-owner-delete", "Obriši moju želju");
+  ownerDeleteButton.type = "button";
+  ownerDeleteButton.hidden = true;
+  status.insertAdjacentElement("afterend", ownerDeleteButton);
   const editPanel = el("div", "wish-edit-panel");
   editPanel.hidden = true;
   editPanel.setAttribute("aria-live", "polite");
@@ -647,6 +652,36 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     }
   };
   editCancel.addEventListener("click", () => { editPanel.hidden = true; });
+  ownerDeleteButton.addEventListener("click", async () => {
+    const participant = auth();
+    const guestKey = participant ? "" : getGuestKey();
+    if (participant ? !myWish : !myGuestWish || !guestKey) return;
+    if (!confirm("Trajno obrisati tvoju želju? Ovu radnju nije moguće poništiti.")) return;
+    ownerDeleteButton.disabled = true;
+    try {
+      const result = participant
+        ? await raceSupabase.rpc("delete_my_new_year_wish", {
+            p_participant_code: participant.code, p_access_token: participant.token
+          })
+        : await raceSupabase.rpc("delete_guest_new_year_wish", { p_guest_key: guestKey });
+      if (result.error) throw result.error;
+      if (result.data?.deleted !== true) throw new Error("Želja nije pronađena ili više nije dostupna.");
+      myWish = null;
+      myGuestWish = null;
+      if (editTimer) window.clearInterval(editTimer);
+      editTimer = null;
+      editPanel.hidden = true;
+      ownerDeleteButton.hidden = true;
+      wrap.hidden = false;
+      if (guestField) guestField.hidden = Boolean(participant);
+      await load(true);
+      say("Tvoja želja je trajno obrisana. Možeš poslati novu.");
+    } catch (error) {
+      say(error?.message || "Brisanje želje nije uspjelo. Pokušaj ponovo.", true);
+    } finally {
+      ownerDeleteButton.disabled = false;
+    }
+  });
   editButton.addEventListener("click", async () => {
     const a = auth();
     const value = editTextarea.value.trim();
@@ -678,11 +713,40 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     myWish = null;
     editPanel.hidden = true;
     if (!a) {
+      myWish = null;
       wrap.hidden = false;
       if (guestField) guestField.hidden = false;
-      say("Želju možeš poslati i kao gost, bez registracije. Gostujuće objave čekaju moderatorsko odobrenje.");
+      const guestKey = getGuestKey();
+      if (!guestKey) {
+        myGuestWish = null;
+        ownerDeleteButton.hidden = true;
+        say("Želju možeš poslati kao gost, ali preglednik trenutno ne dozvoljava sigurno čuvanje gostujuće sesije.", true);
+        return;
+      }
+      const guestStatus = await raceSupabase.rpc("get_guest_new_year_wish_status", { p_guest_key: guestKey });
+      if (guestStatus.error) {
+        myGuestWish = null;
+        ownerDeleteButton.hidden = true;
+        say("Trenutno ne možemo provjeriti gostujuću želju. Pokušaj ponovo kasnije.", true);
+        return;
+      }
+      myGuestWish = guestStatus.data?.submitted ? guestStatus.data : null;
+      if (myGuestWish) {
+        wrap.hidden = true;
+        ownerDeleteButton.hidden = false;
+        say(myGuestWish.status === "pending"
+          ? "Tvoja gostujuća želja čeka moderatorsko odobrenje. Možeš je obrisati u bilo kojem trenutku."
+          : myGuestWish.status === "approved"
+            ? "Tvoja gostujuća želja je objavljena. Možeš je obrisati u bilo kojem trenutku."
+            : "Tvoja gostujuća želja nije odobrena. Možeš je obrisati i poslati novu.");
+      } else {
+        ownerDeleteButton.hidden = true;
+        say("Želju možeš poslati i kao gost, bez registracije. Gostujuće objave čekaju moderatorsko odobrenje.");
+      }
       return;
     }
+    myGuestWish = null;
+    ownerDeleteButton.hidden = true;
     if (guestField) guestField.hidden = true;
     wrap.hidden = true;
     say("Provjeravamo status tvoje želje…");
@@ -695,6 +759,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     }
     if (data?.submitted) {
       myWish = data;
+      ownerDeleteButton.hidden = false;
       const until = Date.parse(data.editable_until || "");
       editDeadline = Number.isFinite(until) ? until : Date.parse(data.created_at || "") + 15 * 60 * 1000;
       if (Date.now() < editDeadline) {
@@ -708,6 +773,8 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
       }
       render();
     } else {
+      myWish = null;
+      ownerDeleteButton.hidden = true;
       wrap.hidden = false;
       say("Možeš poslati jednu javnu želju za 2027.");
     }
@@ -764,19 +831,18 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     updatePreview();
     wrap.hidden = true;
     if (a) {
-      say("Tvoja želja je javno objavljena. U narednih 15 minuta možeš je urediti; brisanje je moguće samo administratoru.");
+      say("Tvoja želja je javno objavljena. U narednih 15 minuta možeš je urediti; možeš je i obrisati u bilo kojem trenutku.");
       await load(true);
       await updateAuth();
     } else {
-      say("Želja je zaprimljena. Biće objavljena na zidu nakon moderatorskog pregleda.");
+      await updateAuth();
+      say("Želja je zaprimljena. Biće objavljena na zidu nakon moderatorskog pregleda. Ako se predomisliš, možeš je obrisati.");
     }
   });
 
   document.addEventListener("race-participant-authenticated", updateAuth);
   document.addEventListener("race-participant-session-ended", () => {
-    wrap.hidden = false;
-    if (guestField) guestField.hidden = false;
-    say("Možeš poslati želju kao gost ili se prijaviti kao učesnik.");
+    updateAuth().catch(error => say(error?.message || "Nije moguće provjeriti tvoju želju.", true));
   });
   updateAuth();
   load().then(openSharedWish);
