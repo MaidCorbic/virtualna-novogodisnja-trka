@@ -140,3 +140,37 @@
 .wishes-dialog .wishes-launcher{border-radius:5px;box-shadow:5px 5px 0 #3157ff,0 0 0 1px rgba(8,10,11,.7)}
 @media(max-width:760px){.wishes-dialog .new-year-wishes-grid{padding:22px 5px 34px}.wishes-dialog .wish-card:nth-child(3n+1),.wishes-dialog .wish-card:nth-child(3n+2),.wishes-dialog .wish-card:nth-child(3n){transform:rotate(0deg) translate(var(--wish-drag-x,0px),var(--wish-drag-y,0px))}}
 @media(prefers-reduced-motion:reduce){.wishes-dialog .wish-card:hover{transform:none}}
+
+
+/* Graphite floating launcher with a separate dismiss control; refresh restores it. */
+.wishes-launcher{
+  border:1px solid rgba(255,255,255,.22)!important;border-radius:7px!important;
+  background:linear-gradient(145deg,#353b3d 0%,#202628 55%,#111617 100%)!important;
+  color:#f1f2ef!important;
+  box-shadow:0 9px 28px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.12)!important;
+}
+.wishes-launcher::before{border-color:rgba(210,220,216,.14)!important}
+.wishes-launcher-icon{color:#c8d2ce!important;filter:none!important}
+.wishes-launcher-count{background:#596361!important;color:#fff!important}
+.wishes-launcher-dismiss{
+  position:fixed!important;left:calc(14px + 160px)!important;bottom:calc(16px + 44px)!important;
+  z-index:10030!important;display:grid!important;place-items:center!important;
+  width:30px!important;height:30px!important;padding:0!important;
+  border:1px solid rgba(255,255,255,.35)!important;border-radius:50%!important;
+  background:#252b2d!important;color:#fff!important;font:700 20px/1 Inter,system-ui,sans-serif!important;
+  cursor:pointer!important;box-shadow:0 4px 12px rgba(0,0,0,.3)!important;
+}
+.wishes-launcher-dismiss[hidden]{display:none!important}
+.wishes-tuzla-hero{
+  position:relative;max-width:980px;margin:0 auto 30px;overflow:hidden;
+  border:1px solid rgba(230,236,230,.32);background:#171c1d;
+  box-shadow:8px 9px 0 rgba(49,87,255,.28);
+}
+.wishes-tuzla-hero img{display:block;width:100%;max-height:330px;aspect-ratio:16/6;object-fit:cover}
+.wishes-tuzla-hero figcaption{padding:9px 12px;color:#c5cbc7;font:700 10px/1.5 Inter,system-ui,sans-serif;letter-spacing:.04em}
+.wishes-tuzla-hero a{color:#d7ff00;text-decoration:underline}
+@media(max-width:760px){
+  .wishes-launcher-dismiss{left:auto!important;right:12px!important;bottom:calc(16px + 48px)!important}
+  .wishes-tuzla-hero{margin:0 0 22px}
+  .wishes-tuzla-hero img{aspect-ratio:16/9;max-height:220px}
+}
