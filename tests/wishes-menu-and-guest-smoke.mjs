@@ -32,9 +32,7 @@ try {
   await page.locator("#wishes-dialog-close").click();
   await dialog.waitFor({ state: "hidden" });
   const accessibilityButton = page.locator("#nav-a11y-open-mobile");
-  await accessibilityButton.waitFor({ state: "attached" });
   assert.equal(await accessibilityButton.getAttribute("aria-controls"), "a11y-panel", "mobile accessibility button targets the shared accessibility panel");
-  await page.locator(".menu-toggle").click();
   const menuLink = page.locator('#glavna-navigacija a[href="#new-year-wishes-dialog"]');
   await menuLink.waitFor({ state: "visible" });
   await menuLink.click();
