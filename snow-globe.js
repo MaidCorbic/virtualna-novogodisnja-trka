@@ -2,6 +2,7 @@ const globe=document.getElementById("snow-globe");
 const shake=document.getElementById("snow-globe-shake");
 const close=document.getElementById("snow-globe-close");
 if(globe&&shake&&close){
+  globe.dataset.ready="true";
   shake.addEventListener("click",()=>{
     globe.classList.remove("is-shaking");
     void globe.offsetWidth;
