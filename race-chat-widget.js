@@ -1588,6 +1588,10 @@ function mount() {
     if (!active || guestMode || !match) { hideMentionPicker(); return; }
     const query = match[2];
     mentionTokenRange = { start: caret - match[0].length + match[1].length, end: caret };
+    if (canAnnounce && /^everyone$/i.test(query)) {
+      renderMentionPicker([{ label: "Svi odobreni učesnici", token: "@everyone" }]);
+      return;
+    }
     const request = ++mentionRequestSequence;
     mentionSearchTimer = setTimeout(async () => {
       try {
@@ -1761,6 +1765,12 @@ function mount() {
     const opening = panel.hidden;
     setOpen(opening);
     if (opening && active) input.focus();
+    else if (opening && !active) {
+      // An already approved participant can enter with the verified participant
+      // session; the Edge Function re-checks approval before issuing chat access.
+      if (getParticipantCredentials() || getRememberedChatSession()) void startSession();
+      else welcome.hidden = false;
+    }
   });
   welcomeEnter.addEventListener("click", () => {
     welcome.hidden = true;
