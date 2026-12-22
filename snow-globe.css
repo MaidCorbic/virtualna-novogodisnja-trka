@@ -16,3 +16,6 @@
 @keyframes snow-globe-enter{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:760px){.snow-globe{right:12px;bottom:calc(78px + env(safe-area-inset-bottom));width:126px;padding:7px;border-radius:18px}.snow-globe-dome{width:76px;height:76px}.snow-globe-tree{left:28px;bottom:13px;font-size:30px}.snow-globe-ground{width:94px}.snow-globe-caption{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.snow-globe,.snow-globe-dome,.snow-globe-snow{animation:none!important}}
+
+/* Keep the decorative globe out of the way while a modal wishes wall is open. */
+body:has(#new-year-wishes-dialog[open]) .snow-globe{visibility:hidden;pointer-events:none}
