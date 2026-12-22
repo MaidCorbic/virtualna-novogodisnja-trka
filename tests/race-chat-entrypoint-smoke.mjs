@@ -50,4 +50,11 @@ assert.ok(edge.includes("!item.is_system && !item.is_mine && !item.read_by_me") 
 
 assert.ok(widget.includes("is-new-message") && widget.includes('playUiSound("activity")'),
   "Incoming messages must show a visual marker and play the optional in-app sound");
+assert.ok(widget.includes('token: "@everyone"') && widget.includes("canAnnounce && /^everyone$/i.test(query)"),
+  "Only organizer sessions may select the @everyone mention suggestion");
+assert.ok(widget.includes("getParticipantCredentials() || getRememberedChatSession()"),
+  "A participant with an existing verified session must be able to enter chat from the launcher without a second registration step");
+assert.ok(edge.includes('senderRole === "organizer" && /(?:^|\\s)@everyone\\b/i.test(messageText)') &&
+  edge.includes('sender_label: "Organizator"'),
+  "The server must expand organizer @everyone to approved participants and label the notification sender");
 console.log("Race chat entrypoint, UUID-safe history, incoming indicators and no-push checks passed.");
