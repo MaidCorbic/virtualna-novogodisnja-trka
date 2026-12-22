@@ -28,6 +28,10 @@ try {
     const section = page.locator("#activity-gallery");
     await section.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelectorAll("#activity-gallery .activity-gallery-card").length === 3);
+    await page.waitForFunction(() => {
+      const link = [...document.querySelectorAll('link[rel="stylesheet"]')].find(node => node.href.includes("activity-gallery.css"));
+      return link && link.media !== "print";
+    });
     const grid = page.locator("[data-gallery-grid]");
     const metrics = await page.evaluate(() => {
       const section = document.querySelector("#activity-gallery");
