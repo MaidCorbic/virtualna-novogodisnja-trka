@@ -1,0 +1,21 @@
+.snow-globe{position:fixed;right:18px;bottom:max(18px,env(safe-area-inset-bottom));z-index:1190;width:148px;padding:9px 9px 8px;border:1px solid rgba(244,220,171,.7);border-radius:22px;background:linear-gradient(145deg,rgba(12,39,62,.96),rgba(8,25,43,.96));box-shadow:0 14px 34px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.15);color:#fff;text-align:center;animation:snow-globe-enter .55s cubic-bezier(.2,.8,.2,1) both}
+.snow-globe[hidden]{display:none!important}
+.snow-globe-close{position:absolute;top:3px;right:5px;z-index:3;width:26px;height:26px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:19px;line-height:1;cursor:pointer}
+.snow-globe-scene{display:grid;justify-items:center;gap:5px;width:100%;padding:5px 3px 2px;border:0;background:transparent;color:inherit;cursor:pointer}
+.snow-globe-dome{position:relative;display:block;width:91px;height:91px;overflow:hidden;border:3px solid rgba(232,246,255,.9);border-radius:50%;background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.85),rgba(151,211,235,.18) 23%,rgba(27,92,126,.45) 68%),linear-gradient(160deg,#c6edf8,#316b91 72%);box-shadow:inset -8px -9px 18px rgba(4,31,57,.35),0 5px 12px rgba(0,0,0,.24)}
+.snow-globe-dome:after{content:"";position:absolute;inset:7px 13px auto;height:18px;border-radius:50%;background:rgba(255,255,255,.4);filter:blur(5px)}
+.snow-globe-tree{position:absolute;bottom:17px;left:34px;color:#f5d995;font-size:35px;text-shadow:0 0 9px rgba(255,241,194,.8)}
+.snow-globe-ground{position:absolute;bottom:-9px;left:-8px;width:110px;height:28px;border-radius:50%;background:linear-gradient(#fff,#d9edf5);box-shadow:0 -4px 12px rgba(255,255,255,.35)}
+.snow-globe-snow{position:absolute;z-index:2;top:-10px;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 5px #fff;animation:snow-globe-fall 2.8s linear infinite}
+.snow-globe-snow-a{left:23px;animation-delay:-.4s}.snow-globe-snow-b{left:58px;width:3px;height:3px;animation-delay:-1.6s}.snow-globe-snow-c{left:73px;width:5px;height:5px;animation-delay:-2.2s}
+.snow-globe-caption{color:#f3dfb7;font:700 10px/1.25 Inter,system-ui,sans-serif}
+.snow-globe.is-shaking .snow-globe-dome{animation:snow-globe-shake .65s ease}
+.snow-globe.is-shaking .snow-globe-snow{animation-duration:.55s}
+@keyframes snow-globe-fall{to{transform:translateY(108px) translateX(8px);opacity:.15}}
+@keyframes snow-globe-shake{0%,100%{transform:rotate(0)}18%{transform:rotate(-9deg)}36%{transform:rotate(8deg)}54%{transform:rotate(-6deg)}72%{transform:rotate(4deg)}}
+@keyframes snow-globe-enter{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:760px){.snow-globe{right:12px;bottom:calc(78px + env(safe-area-inset-bottom));width:126px;padding:7px;border-radius:18px}.snow-globe-dome{width:76px;height:76px}.snow-globe-tree{left:28px;bottom:13px;font-size:30px}.snow-globe-ground{width:94px}.snow-globe-caption{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.snow-globe,.snow-globe-dome,.snow-globe-snow{animation:none!important}}
+
+/* Keep the decorative globe out of the way while a modal wishes wall is open. */
+body:has(#new-year-wishes-dialog[open]) .snow-globe{visibility:hidden;pointer-events:none}

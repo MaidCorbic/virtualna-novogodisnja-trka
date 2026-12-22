@@ -1,0 +1,7 @@
+/* Mobile navigation and wishes launcher refinements. */
+@media (max-width: 900px) {
+  /* Keep the dedicated accessibility shortcut in the header; remove the duplicate empty-looking menu row. */
+  #nav-a11y-open-mobile { display: none !important; }
+  /* The launcher dismiss control is unnecessary on touch-sized screens. */
+  #wishes-launcher-dismiss, .wishes-launcher-dismiss { display: none !important; }
+}

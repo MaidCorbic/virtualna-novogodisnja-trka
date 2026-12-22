@@ -13,15 +13,26 @@ try {
     const launcher = page.locator("#wishes-launcher");
     const dismiss = page.locator("#wishes-launcher-dismiss");
     assert.ok(await launcher.isVisible(), width + "px: wishes launcher is visible on load");
-    assert.ok(await dismiss.isVisible(), width + "px: dismiss X is visible");
+    const globe = page.locator("#snow-globe");
+    await page.waitForFunction(() => document.querySelector("#snow-globe")?.dataset.ready === "true");
+    assert.ok(await globe.isVisible(), width + "px: snow globe appears after page load");
+    await page.locator("#snow-globe-shake").click();
+    await page.waitForFunction(() => document.querySelector("#snow-globe")?.classList.contains("is-shaking"));
+    await page.locator("#snow-globe-close").click();
+    await page.waitForFunction(() => document.querySelector("#snow-globe")?.hidden === true);
+
+    if (width <= 900) assert.equal(await dismiss.isVisible(), false, width + "px: floating X is hidden on phones");
+    else assert.ok(await dismiss.isVisible(), width + "px: dismiss X remains available on desktop");
     assert.equal(await page.locator(".wishes-tuzla-hero img").getAttribute("alt"), "Panonska jezera i panorama Tuzle");
     assert.match(await page.locator(".wishes-tuzla-hero img").getAttribute("src"), /Tuzla_Pannonica\.jpg/);
     assert.match(await page.locator(".wishes-tuzla-hero figcaption").textContent(), /CC BY-SA 4.0/);
-    await dismiss.click({ force: true });
-    await page.waitForFunction(() => document.querySelector("#wishes-launcher")?.hidden === true);
-    assert.equal(await dismiss.evaluate(node => node.hidden), true, width + "px: X hides the floating launcher");
-    await page.reload({ waitUntil: "domcontentloaded" });
-    await page.waitForFunction(() => document.querySelector("#wishes-launcher")?.hidden === false);
+    if (width > 900) {
+      await dismiss.click({ force: true });
+      await page.waitForFunction(() => document.querySelector("#wishes-launcher")?.hidden === true);
+      assert.equal(await dismiss.evaluate(node => node.hidden), true, width + "px: X hides the floating launcher");
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await page.waitForFunction(() => document.querySelector("#wishes-launcher")?.hidden === false);
+    }
     assert.ok(await launcher.isVisible(), width + "px: launcher returns after refresh");
     await context.close();
     console.log("PASS wishes launcher and Tuzla image at " + width + "px");
