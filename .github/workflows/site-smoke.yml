@@ -68,6 +68,9 @@ jobs:
       - name: Run wishes menu and guest submission checks
         if: always()
         run: BASE_URL=http://127.0.0.1:4173/ node tests/wishes-menu-and-guest-smoke.mjs
+      - name: Run mobile accessibility navigation checks
+        if: always()
+        run: BASE_URL=http://127.0.0.1:4173/ node tests/wishes-menu-and-guest-smoke.mjs
       - name: Run wishes owner deletion and launcher alignment checks
         if: always()
         run: BASE_URL=http://127.0.0.1:4173/ node tests/wishes-owner-delete-browser-smoke.mjs
