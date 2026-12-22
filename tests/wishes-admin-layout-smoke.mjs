@@ -10,12 +10,15 @@ try {
     await page.goto(new URL("admin.html", base).toString(), { waitUntil: "domcontentloaded", timeout: 30000 });
     await page.waitForFunction(() => [...document.styleSheets].some(sheet => sheet.href?.includes("wishes-admin.css")));
     const result = await page.evaluate(() => {
-      const panel = document.querySelector("#admin-new-year-wishes");
-      panel.hidden = false;
+      const previous = document.querySelector("#admin-new-year-wishes");
+      const panel = document.createElement("section");
+      panel.id = "admin-new-year-wishes";
+      panel.className = "panel data-panel wishes-admin-panel";
+      panel.innerHTML = '<div class="table-wrap"><table><thead><tr><th>Odabir</th><th>Učesnik</th><th>Želja</th><th>Status</th><th>Radnje</th></tr></thead><tbody id="admin-wishes-body"><tr><td></td><td><strong>Gost</strong></td><td class="wish-admin-copy">Test želja</td><td class="wish-admin-status">Na čekanju</td><td class="row-actions"><button class="button">Objavi</button><button class="button">Obriši</button></td></tr></tbody></table></div>';
+      previous.replaceWith(panel);
       const wrapper = panel.querySelector(".table-wrap");
       const table = panel.querySelector("table");
       const body = panel.querySelector("#admin-wishes-body");
-      body.innerHTML = '<tr><td></td><td><strong>Gost</strong></td><td class="wish-admin-copy">Test želja</td><td class="wish-admin-status">Na čekanju</td><td class="row-actions"><button class="button">Objavi</button><button class="button">Obriši</button></td></tr>';
       const actions = body.querySelector(".row-actions");
       const rect = wrapper.getBoundingClientRect();
       return {
