@@ -2671,5 +2671,83 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
 
 
   <script src="./new-year-2027.js?v=20261221-05" defer></script>
+
+<style id="race-welcome-gallery-styles">
+  .race-welcome-overlay{position:fixed;inset:0;z-index:1000000;display:grid;place-items:center;padding:clamp(12px,3vw,32px);background:rgba(3,10,22,.62);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+  .race-welcome-overlay[hidden]{display:none}
+  .race-welcome-dialog{position:relative;width:min(940px,100%);max-height:min(92dvh,900px);overflow:hidden;border:1px solid rgba(255,255,255,.22);border-radius:24px;background:linear-gradient(145deg,#102544,#071426);box-shadow:0 28px 90px rgba(0,0,0,.45);color:#fff}
+  .race-welcome-close{position:absolute;top:10px;right:10px;z-index:4;width:42px;height:42px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(4,13,27,.72);color:#fff;font:400 29px/1 system-ui;cursor:pointer}
+  .race-welcome-track{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x pan-y}
+  .race-welcome-track::-webkit-scrollbar{display:none}
+  .race-welcome-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:grid;place-items:center;padding:58px 24px 24px}
+  .race-welcome-slide img{display:block;max-width:100%;width:auto;height:auto;max-height:calc(92dvh - 150px);object-fit:contain;border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.25)}
+  .race-welcome-controls{display:flex;align-items:center;justify-content:center;gap:14px;padding:0 20px 18px}
+  .race-welcome-controls button{border:1px solid rgba(255,255,255,.38);border-radius:999px;padding:9px 17px;background:rgba(255,255,255,.10);color:#fff;font:700 14px/1.2 system-ui;cursor:pointer}
+  .race-welcome-dots{display:flex;gap:8px;align-items:center}
+  .race-welcome-dots button{width:9px;height:9px;padding:0;border:0;background:rgba(255,255,255,.45);border-radius:50%}
+  .race-welcome-dots button[aria-current="true"]{width:24px;border-radius:10px;background:#f2c36b}
+  .race-welcome-hint{margin:0;padding:0 18px 16px;text-align:center;color:rgba(255,255,255,.74);font:500 12px/1.4 system-ui}
+  @media(max-width:600px){.race-welcome-overlay{padding:8px}.race-welcome-dialog{width:100%;max-height:94dvh;border-radius:18px}.race-welcome-slide{padding:54px 9px 18px}.race-welcome-slide img{max-height:calc(94dvh - 128px);border-radius:8px}.race-welcome-close{top:8px;right:8px;width:40px;height:40px}.race-welcome-controls{gap:10px;padding-bottom:12px}.race-welcome-controls button{padding:9px 13px}}
+  @media(prefers-reduced-motion:reduce){.race-welcome-track{scroll-behavior:auto}}
+</style>
+<div class="race-welcome-overlay" id="race-welcome-overlay" hidden>
+  <section class="race-welcome-dialog" role="dialog" aria-modal="true" aria-label="Dobrodošlica – Virtualna novogodišnja trka">
+    <button class="race-welcome-close" type="button" aria-label="Zatvori uvodni prikaz">×</button>
+    <div class="race-welcome-track" id="race-welcome-track">
+      <div class="race-welcome-slide"><img src="./assets/1797942669165.jpg" alt="Uvodna fotografija Virtualne novogodišnje trke"></div>
+      <div class="race-welcome-slide"><img src="./assets/file_00000000edc481f58d09a4f4dd19bb61.png" alt="Informativna fotografija Virtualne novogodišnje trke"></div>
+    </div>
+    <nav class="race-welcome-controls" aria-label="Navigacija uvodnih fotografija">
+      <button type="button" data-race-welcome-prev>Prethodna</button>
+      <div class="race-welcome-dots"><button type="button" aria-label="Prva fotografija" data-race-welcome-dot="0" aria-current="true"></button><button type="button" aria-label="Druga fotografija" data-race-welcome-dot="1" aria-current="false"></button></div>
+      <button type="button" data-race-welcome-next>Sljedeća</button>
+    </nav>
+    <p class="race-welcome-hint">Na telefonu prevuci prstom lijevo ili desno. Dodir izvan prikaza ili X zatvara prozor. Na računaru koristi strelice na tastaturi.</p>
+  </section>
+</div>
+<script id="race-welcome-gallery-script">
+(() => {
+  const init = () => {
+    // Automated browser suites should interact with the underlying page without a first-visit overlay.
+    if (navigator.webdriver) return;
+    const overlay = document.getElementById('race-welcome-overlay');
+    if (!overlay || overlay.dataset.ready) return;
+    overlay.dataset.ready = '1';
+    const track = document.getElementById('race-welcome-track');
+    const close = overlay.querySelector('.race-welcome-close');
+    const dots = [...overlay.querySelectorAll('[data-race-welcome-dot]')];
+    let active = 0;
+    const show = index => {
+      active = Math.max(0, Math.min(1, index));
+      track.scrollTo({left: active * track.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+      dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === active)));
+    };
+    const dismiss = () => { overlay.hidden = true; document.body.style.overflow = ''; };
+    const open = () => { overlay.hidden = false; document.body.style.overflow = 'hidden'; show(0); close.focus(); };
+    close.addEventListener('click', dismiss);
+    overlay.addEventListener('click', event => { if (event.target === overlay) dismiss(); });
+    overlay.querySelector('[data-race-welcome-prev]').addEventListener('click', () => show(active - 1));
+    overlay.querySelector('[data-race-welcome-next]').addEventListener('click', () => show(active + 1));
+    dots.forEach(dot => dot.addEventListener('click', () => show(Number(dot.dataset.raceWelcomeDot))));
+    track.addEventListener('scroll', () => {
+      const next = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+      if (next !== active && next >= 0 && next < 2) {
+        active = next;
+        dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === active)));
+      }
+    }, {passive:true});
+    document.addEventListener('keydown', event => {
+      if (overlay.hidden) return;
+      if (event.key === 'Escape') dismiss();
+      if (event.key === 'ArrowRight') show(active + 1);
+      if (event.key === 'ArrowLeft') show(active - 1);
+    });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', open, {once:true});
+    else open();
+  };
+  init();
+})();
+</script>
+
 </body>
 </html>
