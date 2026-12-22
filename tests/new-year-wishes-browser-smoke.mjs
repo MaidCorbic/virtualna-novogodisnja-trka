@@ -54,6 +54,8 @@ const reactionCalls = [];
 
 try {
   for (const width of [1440, 390, 320]) {
+    currentReaction = "heart";
+    reactionCalls.length = 0;
     const context = await browser.newContext({
       viewport: { width, height: 900 },
       isMobile: width <= 760,
