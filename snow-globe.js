@@ -55,6 +55,10 @@
     document.body.classList.remove("snow-globe-open");
   }
   next.addEventListener("click",unlock);
+  // Tap/click outside the globe closes the standalone ornament; interactions inside remain active.
+  overlay.addEventListener("pointerdown",e=>{
+    if(e.target===overlay)unlock();
+  });
   shake.addEventListener("click",()=>{
     if(revealed)return;
     shakes++;globe.classList.remove("is-shaking");void globe.offsetWidth;globe.classList.add("is-shaking");
@@ -95,5 +99,5 @@
   if(wasRevealed)reveal();
   else{requestAnimationFrame(prepareCanvas);window.addEventListener("resize",prepareCanvas,{passive:true});}
   document.addEventListener("touchmove",e=>{if(!overlay.hidden&&!e.target.closest(".snow-globe-scratch"))e.preventDefault();},{passive:false});
-  document.addEventListener("wheel",e=>{if(!overlay.hidden)e.preventDefault();},{passive:false});
+  // Surrounding page stays scrollable; tapping outside the globe dismisses it.
 })();
