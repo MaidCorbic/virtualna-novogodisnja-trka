@@ -718,3 +718,21 @@
 .nav-mobile-a11y:focus-visible{outline:3px solid #c28d2c;outline-offset:3px}
 .nav-mobile-a11y:hover{background:rgba(232,196,119,.18)}
 @media(min-width:1280px){.nav-mobile-a11y{display:none}}
+
+
+/* Small, optional writing aid for visitors composing a new-year wish. */
+.wishes-dialog .wish-inspiration{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:42px;margin:12px 0 2px;padding:10px 16px;
+  border:1px solid rgba(239,216,165,.5);border-radius:999px;
+  background:linear-gradient(135deg,rgba(231,199,127,.16),rgba(255,255,255,.06));
+  color:#f6e4bd;font:800 12px/1.2 Inter,system-ui,sans-serif;
+  letter-spacing:.015em;cursor:pointer;
+  transition:transform .18s ease,background .18s ease,border-color .18s ease;
+}
+.wishes-dialog .wish-inspiration::before{content:"✧";color:#f0d18e;font-size:16px}
+.wishes-dialog .wish-inspiration:hover{transform:translateY(-1px);background:rgba(231,199,127,.22);border-color:rgba(239,216,165,.8)}
+.wishes-dialog .wish-inspiration:focus-visible{outline:3px solid #f0d18e;outline-offset:3px}
+.wishes-dialog .wish-inspiration:active{transform:translateY(0)}
+@media(max-width:600px){.wishes-dialog .wish-inspiration{width:100%;min-height:46px;margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.wishes-dialog .wish-inspiration{transition:none}}

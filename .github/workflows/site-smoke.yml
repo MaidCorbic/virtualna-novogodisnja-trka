@@ -51,7 +51,7 @@ jobs:
       - name: Run wishes launcher and Tuzla image checks
         if: always()
         run: BASE_URL=http://127.0.0.1:4173/ node tests/wishes-launcher-smoke.mjs
-      - name: Run daily Tuzla snow globe mobile and interaction checks
+      - name: Verify removed snow globe stays absent and page remains scrollable
         if: always()
         run: BASE_URL=http://127.0.0.1:4173/ node tests/snow-globe-daily-smoke.mjs
       - name: Run New Year wishes PNG and CSV browser checks

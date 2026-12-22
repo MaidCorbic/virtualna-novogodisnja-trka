@@ -46,6 +46,37 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
   previewText.className = "wish-preview-text";
   preview.append(previewHeading, previewText);
   counter.insertAdjacentElement("afterend", preview);
+  const inspiration = document.createElement("button");
+  inspiration.type = "button";
+  inspiration.className = "wish-inspiration";
+  inspiration.textContent = "Predloži mi ideju";
+  inspiration.setAttribute("aria-label", "Dodaj ideju za novogodišnju želju");
+  inspiration.setAttribute("aria-controls", "new-year-wish-text");
+  const inspirationIdeas = [
+    "Da u novoj godini pronađem više vremena za ono što me raduje.",
+    "Da moja porodica i prijatelji budu zdravi, spokojni i nasmijani.",
+    "Da hrabro napravim korak prema cilju koji dugo odgađam.",
+    "Da upoznam nove ljude, otkrijem nova mjesta i stvorim lijepe uspomene.",
+    "Da svaki dan pronađem razlog za zahvalnost i mali napredak.",
+    "Da nova godina donese više dobrote, razumijevanja i zajedništva."
+  ];
+  let inspirationIndex = 0;
+  inspiration.addEventListener("click", () => {
+    const idea = inspirationIdeas[inspirationIndex % inspirationIdeas.length];
+    inspirationIndex += 1;
+    const current = textarea.value.trim();
+    const next = current ? current + "\n" + idea : idea;
+    if (next.length > 280) {
+      say("Nema dovoljno prostora za ovu ideju. Skrati tekst ili je dodaj nakon što ga urediš.", true);
+      return;
+    }
+    textarea.value = next;
+    textarea.dispatchEvent(new Event("input", { bubbles: true }));
+    textarea.focus();
+    textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+    say("Ideja je dodana. Slobodno je izmijeni prije slanja.");
+  });
+  preview.insertAdjacentElement("afterend", inspiration);
   const updatePreview = () => {
     const value = textarea.value.trim();
     previewText.textContent = value;
