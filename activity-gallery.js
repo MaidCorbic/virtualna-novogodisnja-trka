@@ -75,6 +75,45 @@ if (root) {
     }
   }
 
+  function enableCardDragging(card, handle) {
+    let active = false;
+    const finish = () => {
+      if (!active) return;
+      active = false;
+      card.classList.remove("is-dragging");
+      if (status) status.textContent = "Redoslijed fotografija je prilagođen.";
+    };
+    handle.addEventListener("pointerdown", event => {
+      if (event.button !== undefined && event.button !== 0) return;
+      event.preventDefault();
+      active = true;
+      card.classList.add("is-dragging");
+    });
+    document.addEventListener("pointermove", event => {
+      if (!active) return;
+      const target = document.elementFromPoint(event.clientX, event.clientY)?.closest(".activity-gallery-card");
+      if (!target || target === card || target.parentElement !== grid) return;
+      const rect = target.getBoundingClientRect();
+      const before = event.clientY < rect.top + rect.height / 2 ||
+        (Math.abs(event.clientY - (rect.top + rect.height / 2)) < 8 && event.clientX < rect.left + rect.width / 2);
+      grid.insertBefore(card, before ? target : target.nextSibling);
+    }, { passive: true });
+    document.addEventListener("pointerup", finish);
+    document.addEventListener("pointercancel", finish);
+    handle.addEventListener("keydown", event => {
+      if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
+      event.preventDefault();
+      const cards = [...grid.querySelectorAll(".activity-gallery-card")];
+      const index = cards.indexOf(card);
+      const next = event.key === "ArrowLeft" || event.key === "ArrowUp" ? index - 1 : index + 1;
+      if (next < 0 || next >= cards.length) return;
+      if (next < index) grid.insertBefore(card, cards[next]);
+      else grid.insertBefore(card, cards[next].nextSibling);
+      handle.focus();
+      if (status) status.textContent = "Redoslijed fotografija je prilagođen.";
+    });
+  }
+
   function render(nextItems) {
     items = nextItems.filter(item => {
       if (!item?.signed_url) return false;
@@ -122,7 +161,7 @@ if (root) {
         }
         card.remove();
         items = items.filter(entry => entry.id !== item.id);
-        if (status) status.textContent = "Fotografije učesnika · " + items.length + " uspomena";
+        if (status) status.textContent = "Fotografije u galeriji · " + items.length + " uspomena";
         if (shuffleButton) shuffleButton.disabled = items.length < 2;
       });
       button.append(image);
@@ -136,14 +175,21 @@ if (root) {
       });
       const caption = document.createElement("div");
       caption.className = "activity-gallery-caption";
+      const dragHandle = document.createElement("button");
+      dragHandle.type = "button";
+      dragHandle.className = "activity-gallery-drag-handle";
+      dragHandle.textContent = "⠿";
+      dragHandle.setAttribute("aria-label", "Prevuci fotografiju ili koristi strelice za promjenu redoslijeda");
+      dragHandle.title = "Prevuci za promjenu redoslijeda";
       const name = document.createElement("strong");
       name.textContent = displayName;
-      caption.append(name);
+      caption.append(dragHandle, name);
+      enableCardDragging(card, dragHandle);
       card.append(button, caption);
       grid.append(card);
     });
     if (shuffleButton) shuffleButton.disabled = items.length < 2;
-    if (status) status.textContent = "Fotografije učesnika · " + items.length + " uspomena";
+    if (status) status.textContent = "Fotografije u galeriji · " + items.length + " uspomena";
   }
 
   async function load() {
