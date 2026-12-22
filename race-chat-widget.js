@@ -8,7 +8,7 @@ const make = (tag, cls = "", value = "") => {
 };
 const appendChatTextWithMentions = (parent, value) => {
   const text = String(value || "");
-  const pattern = /@\\d{1,8}\\b/g;
+  const pattern = /@(?:\\d{1,8}|everyone)\\b/gi;
   let cursor = 0;
   for (const match of text.matchAll(pattern)) {
     const index = match.index ?? 0;
