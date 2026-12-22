@@ -79,7 +79,7 @@ try {
         return anchorClick.call(this);
       };
     });
-    await page.route(/\/rest\/v1\/rpc\/(get_public_new_year_wishes|react_to_new_year_wish|get_my_new_year_wish_reactions)$/, async route => {
+    await page.route(/\/rest\/v1\/rpc\/(get_public_new_year_wishes|react_to_new_year_wish|get_my_new_year_wish_reactions|get_my_new_year_wish_status)$/, async route => {
       const headers = {
         "access-control-allow-origin": "*",
         "access-control-allow-methods": "POST, OPTIONS",
@@ -93,6 +93,10 @@ try {
       const rpc = new URL(route.request().url()).pathname.split("/").at(-1);
       if (rpc === "get_my_new_year_wish_reactions") {
         await route.fulfill({ status: 200, headers, body: JSON.stringify(currentReaction ? [{ wish_id: sampleWishes[0].id, reaction: currentReaction }] : []) });
+        return;
+      }
+      if (rpc === "get_my_new_year_wish_status") {
+        await route.fulfill({ status: 200, headers, body: JSON.stringify({ submitted: false }) });
         return;
       }
       if (rpc === "react_to_new_year_wish") {
