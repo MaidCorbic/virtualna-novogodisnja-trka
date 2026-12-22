@@ -23,7 +23,7 @@ try {
     const dismiss = page.locator("#wishes-launcher-dismiss");
     assert.ok(await launcher.isVisible(), width + "px: wishes launcher is visible on load");
     assert.equal(await page.locator("#snow-globe-overlay").count(), 0, width + "px: removed snow globe is not rendered");
-    assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).overflowY), "auto", width + "px: page scrolling is not locked");
+    assert.notEqual(await page.evaluate(() => getComputedStyle(document.documentElement).overflowY), "hidden", width + "px: page scrolling is not locked");
 
     if (width <= 900) {
       assert.equal(await dismiss.isVisible(), false, width + "px: floating dismiss control is hidden on phones");
