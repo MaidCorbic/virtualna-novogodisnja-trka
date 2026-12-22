@@ -1,11 +1,13 @@
-/* Mobile homepage performance and FAQ heading cleanup. */
-html body #glavni-sadrzaj #pitanja .faq-heading > p,
-html body #glavni-sadrzaj #pitanja .faq-heading::before,
-html body #glavni-sadrzaj #pitanja .faq-heading::after {
-  display: none !important;
-  content: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
+/* Mobile homepage performance refinements. */
+@media (max-width: 760px) {
+  html body #glavni-sadrzaj #pitanja .faq-heading > p,
+  html body #glavni-sadrzaj #pitanja .faq-heading::before,
+  html body #glavni-sadrzaj #pitanja .faq-heading::after {
+    display: none !important;
+    content: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
 }
 
 @media (max-width: 760px) {
@@ -54,5 +56,49 @@ html body #glavni-sadrzaj #pitanja .faq-heading::after {
   }
   html body #pocetak .hero-actions > .button {
     min-height: 44px !important;
+  }
+}
+
+
+/* Keep the changelog easy to find in the compact footer on every viewport. */
+.footer-changelog-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin-inline-start: 12px;
+  padding: 6px 11px;
+  border: 1px solid rgba(215, 185, 120, .42);
+  border-radius: 999px;
+  color: #e7c98d !important;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.footer-changelog-link:hover,
+.footer-changelog-link:focus-visible {
+  color: #fff !important;
+  border-color: rgba(231, 201, 141, .8);
+  outline-offset: 3px;
+}
+
+/* Tablets and hybrid touch laptops: avoid costly glass blur while preserving layout. */
+@media (min-width: 761px) and (max-width: 1100px), (hover: none) and (pointer: coarse) {
+  html body .hero-timeline,
+  html body a.extended-countdown-cta {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* Honor the system motion preference consistently on phones, tablets and desktops. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  html body *,
+  html body *::before,
+  html body *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
   }
 }
