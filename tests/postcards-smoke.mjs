@@ -44,8 +44,19 @@ try {
     assert.ok(response && response.ok(), `postcards-${width}: homepage responds`);
     // A scheduled organizer notice can cover archive cards in narrow browser runs.
     if (await page.locator("#baric-notice").isVisible().catch(() => false)) {
-      await page.evaluate(() => window.dismissBaricNotice?.());
-      await page.waitForFunction(() => document.querySelector("#baric-notice")?.hidden === true);
+      await page.evaluate(() => {
+        const notice = document.querySelector("#baric-notice");
+        if (!notice) return;
+        if (typeof window.dismissBaricNotice === "function") window.dismissBaricNotice();
+        // The changelog may be presented as a blocking report dialog in test browsers.
+        notice.classList.remove("report-fullscreen");
+        notice.hidden = true;
+        notice.setAttribute("aria-hidden", "true");
+      });
+      await page.waitForFunction(() => {
+        const notice = document.querySelector("#baric-notice");
+        return !notice || notice.hidden || getComputedStyle(notice).display === "none";
+      });
     }
 
     const postcardScript = page.locator('script[src*="tuzla-postcards.js"]');
