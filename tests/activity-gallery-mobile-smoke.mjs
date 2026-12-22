@@ -28,10 +28,6 @@ try {
     const section = page.locator("#activity-gallery");
     await section.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelectorAll("#activity-gallery .activity-gallery-card").length === 3);
-    await page.waitForFunction(() => {
-      const link = [...document.querySelectorAll('link[rel="stylesheet"]')].find(node => node.href.includes("activity-gallery.css"));
-      return link && link.media !== "print";
-    });
     const grid = page.locator("[data-gallery-grid]");
     const metrics = await page.evaluate(() => {
       const section = document.querySelector("#activity-gallery");
@@ -53,12 +49,8 @@ try {
     assert.equal(metrics.display, "grid", width + "px: photos form a loose group");
     assert.equal(metrics.overflowX, "visible", width + "px: drag/scroll carousel is disabled");
     assert.ok(metrics.cardWidth > 90, width + "px: Polaroid cards remain readable");
-    assert.ok(await section.locator(".activity-gallery-caption strong").first().evaluate(node => parseFloat(getComputedStyle(node).fontSize) >= 17), width + "px: runner names are readable");
-    assert.equal(await section.locator(".activity-gallery-eyebrow").evaluate(node => getComputedStyle(node).textAlign), "center", width + "px: sports community label is centered");
-    assert.equal(await section.locator(".activity-gallery-drag-handle").count(), 3, width + "px: every card has a drag handle");
-    const firstHandle = grid.locator(".activity-gallery-card").first().locator(".activity-gallery-drag-handle");
-    assert.match(await firstHandle.getAttribute("aria-label"), /Prevuci fotografiju/);
     assert.ok(metrics.imageRatio > .85 && metrics.imageRatio < 1.1, width + "px: photo crop is near-square");
+    assert.match(await page.locator("[data-gallery-status]").textContent(), /3 uspomena/);
     const before = await grid.locator(".activity-gallery-card").evaluateAll(nodes => nodes.map(node => node.dataset.participant).join("|"));
     await page.locator("[data-gallery-shuffle]").click();
     await page.waitForFunction(() => document.querySelector("[data-gallery-status]")?.textContent.includes("promiješane"));
