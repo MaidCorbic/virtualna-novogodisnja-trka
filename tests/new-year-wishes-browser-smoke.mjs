@@ -20,9 +20,34 @@ const sampleWishes = [{
   heart_count: 0,
   clap_count: 0,
   star_count: 0
+}, {
+  id: "b2c3d4e5-8c3e-4c9a-9b9d-4a2a6c8f2029",
+  bib_number: 2029,
+  wish_text: "Želim da moja porodica i prijatelji budu sretni.",
+  created_at: "2026-12-17T12:00:00.000Z",
+  heart_count: 0,
+  clap_count: 0,
+  star_count: 0
+}, {
+  id: "c3d4e5f6-8c3e-4c9a-9b9d-4a2a6c8f2030",
+  bib_number: 2030,
+  wish_text: "Želim uspjeh na poslu, ostvarenje ciljeva i napredak.",
+  created_at: "2026-12-18T12:00:00.000Z",
+  heart_count: 0,
+  clap_count: 0,
+  star_count: 0
+}, {
+  id: "d4e5f6a7-8c3e-4c9a-9b9d-4a2a6c8f2031",
+  bib_number: 2031,
+  wish_text: "Želim mnogo putovanja, mora i novih avantura.",
+  created_at: "2026-12-16T12:00:00.000Z",
+  heart_count: 0,
+  clap_count: 0,
+  star_count: 0
 }];
 const browser = await chromium.launch({ headless: true });
 const errors = [];
+let publicWishCalls = 0;
 
 try {
   for (const width of [1440, 390, 320]) {
@@ -34,6 +59,7 @@ try {
       reducedMotion: "reduce"
     });
     const page = await context.newPage();
+    await page.clock.install({ time: new Date("2026-12-22T12:00:00.000Z") });
     page.on("pageerror", error => errors.push(width + "px: " + error.message));
     await page.addInitScript(() => {
       window.__wishExportBlobs = [];
@@ -60,6 +86,7 @@ try {
         await route.fulfill({ status: 204, headers });
         return;
       }
+      publicWishCalls += 1;
       await route.fulfill({
         status: 200,
         headers,
@@ -76,6 +103,14 @@ try {
     const card = page.locator(".wish-card").first();
     await card.waitFor({ state: "visible", timeout: 20000 });
     assert.match(await card.locator(".wish-card-text").textContent(), /više zdravlja/);
+    assert.equal(await page.locator(".wish-day-label").count(), 1, width + "px: exactly one wish is marked as wish of the day");
+    assert.equal(await page.locator(".wish-category-tag").count(), sampleWishes.length, width + "px: every wish receives a theme label");
+    for (const [category, label] of [["health", "Zdravlje"], ["family", "Porodica"], ["success", "Uspjeh"], ["travel", "Putovanja"], ["other", "Ostalo"]]) {
+      await page.locator(".wishes-category-filter").selectOption(category);
+      assert.equal(await page.locator(".wish-card").count(), 1, width + "px: " + label + " category filters correctly");
+      assert.equal(await page.locator(".wish-category-tag").textContent(), label, width + "px: category label is displayed");
+    }
+    await page.locator(".wishes-category-filter").selectOption("all");
     const rotation = card.locator(".wish-card-tools button[aria-label*=\"Rotiraj\"]");
     await rotation.click();
     const rotationState = await card.evaluate(node => ({ angle: node.dataset.wallRotation, tilt: node.style.getPropertyValue("--wish-tilt") }));
@@ -136,7 +171,14 @@ try {
     await page.waitForFunction(() => document.querySelector("#new-year-wish-status")?.textContent.includes("Nema sačuvanih želja"));
     await page.locator(".wishes-refresh").click();
     await page.waitForFunction(() => document.querySelector("#new-year-wish-status")?.textContent.includes("Zid želja je osvježen"));
+    const automaticRefresh = page.waitForResponse(response => response.url() === supabaseRpc && response.request().method() === "POST");
+    await page.clock.fastForward(60000);
+    await automaticRefresh;
     await page.screenshot({ path: `artifacts/new-year-wishes-${width}.png`, fullPage: false });
+    await page.locator("#wishes-dialog-close").click();
+    const callsAfterClose = publicWishCalls;
+    await page.clock.fastForward(120000);
+    assert.equal(publicWishCalls, callsAfterClose, width + "px: automatic refresh stops when the wall closes");
     await context.close();
     console.log("PASS New Year wishes wall PNG/CSV at " + width + "px");
   }
