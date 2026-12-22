@@ -828,3 +828,52 @@
     font-size:clamp(19px,5vw,25px);line-height:1.4;
   }
 }
+
+
+/* Interactive community reactions: visible state, readable names and touch-friendly layout. */
+.wishes-dialog .wish-reactions{align-items:center;gap:9px;min-width:0}
+.wishes-dialog .wish-reaction{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-width:54px;min-height:42px;padding:9px 13px;
+  border:1px solid rgba(49,87,255,.25);border-radius:999px;
+  background:rgba(255,255,255,.82);color:#152333;font-weight:850;
+  font-variant-numeric:tabular-nums;cursor:pointer;
+  transition:transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.wishes-dialog .wish-reaction:hover:not(:disabled){transform:translateY(-2px);border-color:#3157ff;box-shadow:0 5px 14px rgba(49,87,255,.18)}
+.wishes-dialog .wish-reaction.is-active,.wishes-dialog .wish-reaction[aria-pressed="true"]{
+  background:#d7ff00;color:#101719;border:2px solid #101719;
+  box-shadow:3px 3px 0 #3157ff;
+}
+.wishes-dialog .wish-reaction:focus-visible,.wishes-dialog .wish-reaction-summary:focus-visible{
+  outline:3px solid #ff624b;outline-offset:3px;
+}
+.wishes-dialog .wish-reaction-details{
+  flex:1 0 100%;min-width:0;margin-top:3px;padding:10px 13px;
+  border:1px solid rgba(215,255,0,.34);border-radius:9px;
+  background:linear-gradient(135deg,rgba(215,255,0,.09),rgba(49,87,255,.10));
+  color:#f4f0e6;
+}
+.wishes-dialog .wish-reaction-summary{
+  display:list-item;width:fit-content;max-width:100%;cursor:pointer;
+  color:#d7ff00;font-size:12px;font-weight:900;letter-spacing:.025em;
+}
+.wishes-dialog .wish-reaction-people-row{
+  display:grid;grid-template-columns:minmax(72px,auto) minmax(0,1fr);
+  gap:9px;align-items:start;padding:8px 0 0;margin-top:7px;
+  border-top:1px solid rgba(244,240,230,.12);font-size:12px;line-height:1.5;
+}
+.wishes-dialog .wish-reaction-people-label{color:#d7ff00;font-weight:900;white-space:nowrap}
+.wishes-dialog .wish-reaction-people-names{min-width:0;color:#f4f0e6;overflow-wrap:anywhere}
+.wishes-dialog .wish-reaction-empty{flex:1 0 100%;color:#aeb5b2;font-size:11px;line-height:1.45}
+.wishes-dialog .wish-card{gap:13px}
+.wishes-dialog .wish-card-author{margin-top:3px}
+@media(max-width:600px){
+  .wishes-dialog .wish-reactions{gap:7px}
+  .wishes-dialog .wish-reaction{min-width:48px;min-height:44px;padding:9px 11px}
+  .wishes-dialog .wish-reaction-people-row{grid-template-columns:1fr;gap:2px}
+}
+@media(prefers-reduced-motion:reduce){
+  .wishes-dialog .wish-reaction{transition:none}
+  .wishes-dialog .wish-reaction:hover:not(:disabled){transform:none}
+}
