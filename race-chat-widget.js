@@ -1769,8 +1769,11 @@ function mount() {
     else if (opening && !active) {
       // An already approved participant can enter with the verified participant
       // session; the Edge Function re-checks approval before issuing chat access.
-      if (getParticipantCredentials() || getRememberedChatSession()) void startSession();
-      else welcome.hidden = false;
+      if (getParticipantCredentials() || getRememberedChatSession()) {
+        welcome.hidden = true;
+        welcomeDismissed = true;
+        void startSession();
+      } else welcome.hidden = false;
     }
   });
   welcomeEnter.addEventListener("click", () => {
