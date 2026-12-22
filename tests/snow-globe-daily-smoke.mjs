@@ -14,6 +14,7 @@ try {
     await page.waitForFunction(() => document.querySelector("#snow-globe-overlay")?.dataset.ready === "true");
     const overlay = page.locator("#snow-globe-overlay");
     assert.ok(await overlay.isVisible(), day + ": daily reveal is shown");
+    assert.equal(await page.locator("#baric-notice").isVisible(), false, day + ": announcement is deferred until the daily reveal is complete");
     assert.equal(await overlay.getAttribute("data-day"), String(Number(day.slice(-2))), day + ": correct date is selected");
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).overflowY), "hidden", day + ": background scroll is locked");
     assert.ok(await page.locator("#snow-globe-scratch").evaluate(node => node.width > 0 && node.height > 0), day + ": scratch surface is ready");
