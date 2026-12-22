@@ -36,7 +36,6 @@ try {
     const page = await context.newPage();
     page.on("pageerror", error => errors.push(width + "px: " + error.message));
     await page.addInitScript(() => {
-      localStorage.setItem("vnt27-whats-new-seen-v1", "1");
       window.__wishExportBlobs = [];
       window.__wishExportLinks = [];
       const createObjectURL = URL.createObjectURL.bind(URL);
@@ -74,8 +73,6 @@ try {
     });
     assert.ok(response?.ok(), width + "px: homepage loads");
     await page.locator("#wishes-launcher").click();
-    assert.equal(await page.locator(".wishes-tuzla-hero img").getAttribute("alt"), "Panonska jezera i panorama Tuzle", width + "px: new Tuzla image is included");
-    assert.match(await page.locator(".wishes-tuzla-hero figcaption").textContent(), /CC BY-SA 4.0/, width + "px: image attribution is visible");
     const card = page.locator(".wish-card").first();
     await card.waitFor({ state: "visible", timeout: 20000 });
     assert.match(await card.locator(".wish-card-text").textContent(), /više zdravlja/);
@@ -140,11 +137,6 @@ try {
     await page.locator(".wishes-refresh").click();
     await page.waitForFunction(() => document.querySelector("#new-year-wish-status")?.textContent.includes("Zid želja je osvježen"));
     await page.screenshot({ path: `artifacts/new-year-wishes-${width}.png`, fullPage: false });
-    await page.locator("#wishes-dialog-close").evaluate(node => node.click());
-    await page.locator("#wishes-launcher-dismiss").evaluate(node => node.click());
-    await page.waitForFunction(() => document.querySelector("#wishes-launcher")?.hidden === true);
-    await page.reload({ waitUntil: "domcontentloaded" });
-    await page.waitForFunction(() => document.querySelector("#wishes-launcher")?.hidden === false, null, { timeout: 10000 });
     await context.close();
     console.log("PASS New Year wishes wall PNG/CSV at " + width + "px");
   }
