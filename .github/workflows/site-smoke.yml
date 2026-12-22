@@ -45,6 +45,12 @@ jobs:
       - name: Run New Year wishes wall contract checks
         if: always()
         run: node tests/new-year-wishes-smoke.mjs
+      - name: Run New Year wishes admin layout checks
+        if: always()
+        run: BASE_URL=http://127.0.0.1:4173/ node tests/wishes-admin-layout-smoke.mjs
+      - name: Run wishes launcher and Tuzla image checks
+        if: always()
+        run: BASE_URL=http://127.0.0.1:4173/ node tests/wishes-launcher-smoke.mjs
       - name: Run New Year wishes PNG and CSV browser checks
         if: always()
         run: |
