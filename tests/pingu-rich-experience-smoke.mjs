@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [widget, css, edge, html] = await Promise.all([
+const [widget, css, edge, html, setup] = await Promise.all([
   readFile(new URL("../pingu-widget.js", import.meta.url), "utf8"),
   readFile(new URL("../pingu-widget.css", import.meta.url), "utf8"),
   readFile(new URL("../supabase/functions/pingu-chat/index.ts", import.meta.url), "utf8"),
