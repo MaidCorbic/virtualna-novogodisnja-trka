@@ -6,7 +6,10 @@ const wishesLauncher = document.querySelector("#wishes-launcher");
 const wishesClose = document.querySelector("#wishes-dialog-close");
 const wishesLauncherDismiss = document.querySelector("#wishes-launcher-dismiss");
 if (host && wishesDialog && wishesLauncher && wishesClose) {
-  const openWishes = () => { if (!wishesDialog.open) wishesDialog.showModal(); };
+  const openWishes = () => {
+    if (!wishesDialog.open) wishesDialog.showModal();
+    startAutoRefresh();
+  };
   wishesLauncher.addEventListener("click", openWishes);
   document.querySelectorAll('#glavna-navigacija a[href="#new-year-wishes-dialog"]').forEach(link => {
     link.addEventListener("click", event => {
@@ -319,6 +322,15 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     dateFilter.append(option);
   }
   dateFilterLabel.append(dateFilter);
+  const categoryLabel = el("label", "wishes-control-label", "Kategorija");
+  const categoryFilter = el("select", "wishes-category-filter");
+  categoryFilter.setAttribute("aria-label", "Filtriraj želje po kategoriji");
+  for (const [value, label] of [["all", "Sve teme"], ["family", "Porodica"], ["health", "Zdravlje"], ["success", "Uspjeh"], ["travel", "Putovanja"], ["other", "Ostalo"]]) {
+    const option = el("option", "", label);
+    option.value = value;
+    categoryFilter.append(option);
+  }
+  categoryLabel.append(categoryFilter);
   const clearSearch = el("button", "wishes-clear-search", "Očisti pretragu");
   clearSearch.type = "button";
   clearSearch.addEventListener("click", () => {
@@ -391,6 +403,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     sort.value = "newest";
     filter.value = "all";
     dateFilter.value = "all";
+    categoryFilter.value = "all";
     render();
     say("Filteri su poništeni.");
   });
@@ -402,7 +415,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
   const resultsSummary = el("p", "wishes-results-summary", "Učitavanje želja…");
   resultsSummary.setAttribute("aria-live", "polite");
   resultsSummary.setAttribute("aria-atomic", "true");
-  toolbar.append(searchLabel, sortLabel, filterLabel, dateFilterLabel, clearSearch, randomWish, compactView, exportSaved, printWishes, resetFilters, refresh, backToTop);
+  toolbar.append(searchLabel, sortLabel, filterLabel, dateFilterLabel, categoryLabel, clearSearch, randomWish, compactView, exportSaved, printWishes, resetFilters, refresh, backToTop);
   grid.parentNode.insertBefore(toolbar, grid);
   toolbar.insertAdjacentElement("afterend", resultsSummary);
 
@@ -420,7 +433,9 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
   let wishes = [];
   let totalWishes = 0;
   let loading = false;
+  let autoRefreshTimer = null;
   const pageSize = 60;
+  const autoRefreshInterval = 60000;
   const loadMore = el("button", "wishes-load-more", "Učitaj još želja");
   loadMore.type = "button";
   loadMore.hidden = true;
@@ -432,6 +447,25 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     loadMore.textContent = loading ? "Učitavanje…" : "Učitaj još želja";
     refresh.disabled = loading;
     refresh.textContent = loading ? "Osvježavanje…" : "Osvježi želje";
+  }
+
+  const wishCategories = [
+    { value: "family", label: "Porodica", pattern: /(porodic|roditelj|majk|otac|brat|sestr|djec|suprug|partner|prijatelj|dom|bak|djed)/ },
+    { value: "health", label: "Zdravlje", pattern: /(zdrav|bolest|oporav|lijec|snag|dugovjec|dobrobit)/ },
+    { value: "success", label: "Uspjeh", pattern: /(uspjeh|posao|karijer|skol|fakult|cilj|napred|ostvar|novac|finans|pobjed|rezultat|ucen)/ },
+    { value: "travel", label: "Putovanja", pattern: /(putov|putuj|more|planin|svijet|zemlj|grad|posjet|avantur|odmor|izlet|otput)/ }
+  ];
+  const wishCategoryLabels = Object.fromEntries([...wishCategories.map(item => [item.value, item.label]), ["other", "Ostalo"]]);
+  function classifyWish(text) {
+    const normalized = String(text || "").toLocaleLowerCase("bs").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return wishCategories.find(category => category.pattern.test(normalized))?.value || "other";
+  }
+  function getWishOfDay(items) {
+    if (!items.length) return null;
+    const stable = [...items].sort((a, b) => String(a.id).localeCompare(String(b.id)));
+    const now = new Date();
+    const dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+    return stable[dayNumber % stable.length];
   }
 
   function render() {
@@ -450,7 +484,8 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
       const todayStart = new Date();
       todayStart.setHours(0, 0, 0, 0);
       const matchesDate = period === "all" || (Number.isFinite(created) && age >= 0 && (period === "today" ? created >= todayStart.getTime() : age <= (period === "week" ? 7 * 86400000 : 30 * 86400000)));
-      return matchesText && matchesReaction && matchesDate;
+      const matchesCategory = categoryFilter.value === "all" || classifyWish(w.wish_text) === categoryFilter.value;
+      return matchesText && matchesReaction && matchesDate && matchesCategory;
     });
     if (sort.value === "popular") visible = [...visible].sort((a, b) => reactionTotal(b) - reactionTotal(a));
     else if (sort.value === "oldest") visible = [...visible].sort((a, b) => Date.parse(a.created_at || 0) - Date.parse(b.created_at || 0));
@@ -471,9 +506,11 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     }
     const featured = visible.reduce((best, item) =>
       !best || reactionTotal(item) > reactionTotal(best) ? item : best, null);
+    const wishOfDay = getWishOfDay(wishes);
     for (const w of visible) {
       const card = el("article", "wish-card");
       card.id = "zelja-" + w.id;
+      card.append(el("span", "wish-category-tag", wishCategoryLabels[classifyWish(w.wish_text)]));
       const quote = el("p", "wish-card-text", w.wish_text);
       const authorName = w.author_name || (w.bib_number ? "Učesnik #" + w.bib_number : "Gost");
       const who = el("p", "wish-card-author", authorName);
@@ -541,6 +578,10 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
           if (error?.name !== "AbortError") say("Želju trenutno nije moguće podijeliti.", true);
         }
       });
+      if (wishOfDay && String(w.id) === String(wishOfDay.id)) {
+        card.classList.add("wish-card-day");
+        card.append(el("span", "wish-day-label", "Želja dana"));
+      }
       if (w === featured && reactionTotal(w) > 0) {
         card.classList.add("wish-card-featured");
         card.append(el("span", "wish-featured-label", "Izdvojena želja zajednice"));
@@ -618,6 +659,55 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     if (triggerCount) triggerCount.textContent = String(totalWishes);
     render();
     return true;
+  }
+
+  async function refreshLatest(announce = false) {
+    if (loading) return false;
+    loading = true;
+    updateLoadMore();
+    let response;
+    try {
+      response = await raceSupabase.rpc("get_public_new_year_wishes", {
+        p_limit: pageSize, p_offset: 0
+      });
+    } catch {
+      loading = false;
+      updateLoadMore();
+      if (announce) say("Trenutno nije moguće osvježiti zid želja.", true);
+      return false;
+    }
+    const { data, error } = response;
+    if (error) {
+      loading = false;
+      updateLoadMore();
+      if (announce) say("Trenutno nije moguće osvježiti zid želja.", true);
+      return false;
+    }
+    const latest = Array.isArray(data?.wishes) ? data.wishes : [];
+    const latestIds = new Set(latest.map(wish => String(wish.id)));
+    const older = wishes.filter(wish => !latestIds.has(String(wish.id)));
+    totalWishes = Number(data?.total) || 0;
+    wishes = totalWishes <= pageSize ? latest : [...latest, ...older];
+    loading = false;
+    count.textContent = String(totalWishes);
+    const triggerCount = document.querySelector("#new-year-wishes-trigger-count");
+    if (triggerCount) triggerCount.textContent = String(totalWishes);
+    render();
+    if (announce) say("Zid želja je osvježen.");
+    return true;
+  }
+
+  function stopAutoRefresh() {
+    if (autoRefreshTimer !== null) window.clearInterval(autoRefreshTimer);
+    autoRefreshTimer = null;
+  }
+
+  function startAutoRefresh() {
+    stopAutoRefresh();
+    if (!wishesDialog.open || document.visibilityState !== "visible") return;
+    autoRefreshTimer = window.setInterval(() => {
+      if (wishesDialog.open && document.visibilityState === "visible") refreshLatest(false);
+    }, autoRefreshInterval);
   }
 
   async function openSharedWish() {
@@ -812,14 +902,18 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
   }
 
   loadMore.addEventListener("click", () => load(false));
-  refresh.addEventListener("click", async () => {
-    const refreshed = await load(true);
-    if (refreshed) say("Zid želja je osvježen.");
-  });
+  refresh.title = "Automatsko osvježavanje svakih 60 sekundi dok je zid otvoren.";
+  refresh.addEventListener("click", () => refreshLatest(true));
   search.addEventListener("input", render);
   sort.addEventListener("change", render);
   filter.addEventListener("change", render);
   dateFilter.addEventListener("change", render);
+  categoryFilter.addEventListener("change", render);
+  wishesDialog.addEventListener("close", stopAutoRefresh);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && wishesDialog.open) startAutoRefresh();
+    else stopAutoRefresh();
+  });
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
