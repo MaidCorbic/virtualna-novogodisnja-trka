@@ -90,7 +90,7 @@
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./activity-review-flow.css?v=20261208-05"><noscript><link rel="stylesheet" href="./activity-review-flow.css?v=20261208-05"></noscript>
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./activity-section-polish.css?v=20261216-03"><noscript><link rel="stylesheet" href="./activity-section-polish.css?v=20261216-03"></noscript>
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./activity-progress-redesign.css?v=20261215-01"><noscript><link rel="stylesheet" href="./activity-progress-redesign.css?v=20261215-01"></noscript>
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="./activity-gallery.css?v=20261220-12"><noscript><link rel="stylesheet" href="./activity-gallery.css?v=20261220-12"></noscript>
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="./activity-gallery.css?v=20261222-02"><noscript><link rel="stylesheet" href="./activity-gallery.css?v=20261222-02"></noscript>
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./activity-scroll-progress.css?v=20261220-01"><noscript><link rel="stylesheet" href="./activity-scroll-progress.css?v=20261220-01"></noscript>
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./tuzla-reading-book.css?v=20261210-01"><noscript><link rel="stylesheet" href="./tuzla-reading-book.css?v=20261210-01"></noscript>
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./tuzla-video.css?v=20261217-01"><noscript><link rel="stylesheet" href="./tuzla-video.css?v=20261217-01"></noscript>
@@ -1570,12 +1570,11 @@
          <div class="activity-gallery-heading">
            <span class="activity-gallery-eyebrow">SPORTSKA ZAJEDNICA · TUZLA 2026/2027</span>
            <h2 id="activity-gallery-title">U pokretu. Zajedno.</h2>
+           <p class="activity-gallery-status" data-gallery-status aria-live="polite">Učitavanje fotografija zajednice…</p>
 
          </div>
                   <div class="activity-gallery-controls" role="group" aria-label="Kontrole galerije">
-           <button type="button" data-gallery-prev aria-label="Prethodne fotografije">←</button>
-           <span data-gallery-counter aria-live="polite">1 / 1</span>
-           <button type="button" data-gallery-next aria-label="Sljedeće fotografije">→</button>
+           <button type="button" data-gallery-shuffle aria-label="Promiješaj fotografije">↻ <span>Promiješaj</span></button>
          </div>
          <div class="activity-gallery-grid" data-gallery-grid aria-live="polite"></div>
        </section>
@@ -1991,7 +1990,7 @@
     </div>
   </div>
 </section>
-  <button type="button" class="wishes-launcher" id="wishes-launcher" aria-haspopup="dialog" aria-controls="new-year-wishes-dialog"><span class="wishes-launcher-icon" aria-hidden="true">✦</span><span>Zid želja</span><span class="wishes-launcher-count" id="new-year-wishes-trigger-count">—</span></button><dialog class="wishes-dialog" id="new-year-wishes-dialog" aria-labelledby="new-year-wishes-title"><section class="new-year-wishes" id="zid-zelja" aria-labelledby="new-year-wishes-title"><button type="button" class="wishes-dialog-close" id="wishes-dialog-close" aria-label="Zatvori zid želja">×</button><div class="wishes-heading"><p class="wishes-eyebrow">VIRTUALNA NOVOGODIŠNJA TRKA · 2026/2027</p><h2 id="new-year-wishes-title">Zid novogodišnjih želja</h2><p class="wishes-intro">Podijeli svoju želju za novu godinu i podrži druge trkače. Svaka želja prolazi kratku provjeru prije objave.</p><span class="wishes-count">✦ <strong id="new-year-wishes-count">0</strong> objavljenih želja</span></div><div class="wish-form-wrap" id="new-year-wish-form-wrap" hidden><form id="new-year-wish-form"><label for="new-year-wish-text">Tvoja želja za 2027.</label><textarea id="new-year-wish-text" maxlength="280" minlength="3" required placeholder="Napiši svoju želju…"></textarea><small>3–280 znakova · Jedna želja po registrovanom učesniku.</small><br><button type="submit">Pošalji želju</button></form></div><p class="wish-status" id="new-year-wish-status" role="status" aria-live="polite">Prijavi se u Zoni za učesnike da ostaviš svoju želju.</p><div class="new-year-wishes-grid" id="new-year-wishes-grid"><p class="wishes-empty">Učitavamo želje…</p></div></section></dialog>
+  <button type="button" class="wishes-launcher" id="wishes-launcher" aria-haspopup="dialog" aria-controls="new-year-wishes-dialog"><span class="wishes-launcher-icon" aria-hidden="true">✦</span><span>Zid želja</span><span class="wishes-launcher-count" id="new-year-wishes-trigger-count">—</span></button><dialog class="wishes-dialog" id="new-year-wishes-dialog" aria-labelledby="new-year-wishes-title"><section class="new-year-wishes" id="zid-zelja" aria-labelledby="new-year-wishes-title"><button type="button" class="wishes-dialog-close" id="wishes-dialog-close" aria-label="Zatvori zid želja">×</button><div class="wishes-heading"><p class="wishes-eyebrow">VIRTUALNA NOVOGODIŠNJA TRKA · 2026/2027</p><h2 id="new-year-wishes-title">Zid novogodišnjih želja</h2><p class="wishes-intro">Podijeli svoju želju za novu godinu i podrži druge trkače. Svaka želja prolazi kratku provjeru prije objave.</p><span class="wishes-count">✦ <strong id="new-year-wishes-count">0</strong> objavljenih želja</span></div><div class="wish-form-wrap" id="new-year-wish-form-wrap" hidden><form id="new-year-wish-form"><div id="new-year-wish-guest-field"><label for="new-year-wish-guest-name">Kako da potpišemo želju?</label><input id="new-year-wish-guest-name" type="text" minlength="2" maxlength="32" value="Gost" autocomplete="nickname" required><small>Možeš poslati želju i bez registracije. Odaberi nadimak koji će biti javno prikazan.</small></div><label for="new-year-wish-text">Tvoja želja za 2027.</label><textarea id="new-year-wish-text" maxlength="280" minlength="3" required placeholder="Napiši svoju želju…"></textarea><small>3–280 znakova · Gostujuće želje objavljujemo nakon moderatorskog pregleda.</small><br><button type="submit">Pošalji želju</button></form></div><p class="wish-status" id="new-year-wish-status" role="status" aria-live="polite">Prijavi se u Zoni za učesnike da ostaviš svoju želju.</p><div class="new-year-wishes-grid" id="new-year-wishes-grid"><p class="wishes-empty">Učitavamo želje…</p></div></section></dialog>
 </main>
 
   
@@ -2173,7 +2172,7 @@
       { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261216-02"] },
       // Activity form is initialized statically below; it must not depend on scroll observer timing.
       { selector: "#activity-feed", sources: ["./activity-feed.js?v=20261205-01"] },
-      { selector: "#activity-gallery", sources: ["./activity-gallery.js?v=20261221-01"] },
+      { selector: "#activity-gallery", sources: ["./activity-gallery.js?v=20261222-02"] },
       { selector: "[data-community-goal]", sources: ["./community-goal.js?v=20261203-04"] },
       { selector: "#volonteri", sources: ["./community-features.js?v=20261203-03"] },
       { selector: "#event-calendar-grid", sources: ["./public-community.js?v=20261215-02"] }
@@ -2306,8 +2305,8 @@
     html body #baric-notice.report-fullscreen .report-fullscreen__navigation {display:none!important}
   </style>
 
-<link rel="stylesheet" href="./wishes.css?v=20261221-19">
-<link rel="stylesheet" href="./wishes-brutalist.css?v=20261221-05"><script type="module" src="./wishes.js?v=20261221-19"></script><script type="module" src="./race-chat-widget.js?v=20261220-19"></script>
+<link rel="stylesheet" href="./wishes.css?v=20261222-01">
+<link rel="stylesheet" href="./wishes-brutalist.css?v=20261221-05"><script type="module" src="./wishes.js?v=20261222-01"></script><script type="module" src="./race-chat-widget.js?v=20261220-19"></script>
 <script type="module" src="./race-chat-community.js?v=20261220-04"></script>
 <script>
 (() => {

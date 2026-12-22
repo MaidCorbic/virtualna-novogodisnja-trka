@@ -54,7 +54,14 @@ jobs:
         if: always()
         run: |
           mkdir -p artifacts
-          BASE_URL=http://127.0.0.1:4173/ node tests/new-year-2027-card-maker-smoke.mjs
+          set -o pipefail
+          BASE_URL=http://127.0.0.1:4173/ node tests/new-year-2027-card-maker-smoke.mjs 2>&1 | tee artifacts/new-year-2027-card-maker.log
+      - name: Run mobile activity gallery checks
+        if: always()
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          BASE_URL=http://127.0.0.1:4173/ node tests/activity-gallery-mobile-smoke.mjs 2>&1 | tee artifacts/activity-gallery.log
       - name: Run first-load performance and music player checks
         if: always()
         run: BASE_URL=http://127.0.0.1:4173/ node tests/performance-music-smoke.mjs
@@ -83,7 +90,10 @@ jobs:
           BASE_URL=http://127.0.0.1:4173/ node tests/leaderboard-pagination-smoke.mjs
       - name: Run postcard archive checks
         if: always()
-        run: BASE_URL=http://127.0.0.1:4173/ node tests/postcards-smoke.mjs
+        run: |
+          mkdir -p artifacts
+          set -o pipefail
+          BASE_URL=http://127.0.0.1:4173/ node tests/postcards-smoke.mjs 2>&1 | tee artifacts/postcards.log
       - name: Run organizer notice desktop and mobile checks
         if: always()
         run: BASE_URL=http://127.0.0.1:4173/ node tests/organizer-notice-smoke.mjs
