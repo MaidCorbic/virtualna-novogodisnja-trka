@@ -224,6 +224,36 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
   const reactionTotal = wish =>
     ["heart", "clap", "star"].reduce((sum, key) => sum + (Number(wish[key + "_count"]) || 0), 0);
 
+  let myWishReactions = new Map();
+  async function loadMyWishReactions(participant = auth()) {
+    if (!participant) {
+      myWishReactions = new Map();
+      const mineOption = filter.querySelector('option[value="mine"]');
+      if (mineOption) mineOption.disabled = true;
+      if (filter.value === "mine") filter.value = "all";
+      return false;
+    }
+    try {
+      const { data, error } = await raceSupabase.rpc("get_my_new_year_wish_reactions", {
+        p_participant_code: participant.code,
+        p_access_token: participant.token
+      });
+      if (error) throw error;
+      myWishReactions = new Map((Array.isArray(data) ? data : [])
+        .filter(item => item?.wish_id && ["heart", "clap", "star"].includes(item.reaction))
+        .map(item => [String(item.wish_id), item.reaction]));
+      const mineOption = filter.querySelector('option[value="mine"]');
+      if (mineOption) mineOption.disabled = false;
+      return true;
+    } catch {
+      myWishReactions = new Map();
+      const mineOption = filter.querySelector('option[value="mine"]');
+      if (mineOption) mineOption.disabled = true;
+      if (filter.value === "mine") filter.value = "all";
+      return false;
+    }
+  }
+
   // Keep wish notes stationary so long text never overlaps neighboring cards.
   // Search and sorting are entirely client-side; public RPC data remains unchanged.
   const toolbar = el("div", "wishes-toolbar");
@@ -247,7 +277,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
   const filterLabel = el("label", "wishes-control-label", "Vrsta reakcije");
   const filter = el("select", "wishes-filter");
   filter.setAttribute("aria-label", "Filtriraj želje po reakciji");
-  for (const [value, label] of [["all", "Sve želje"], ["saved", "Sačuvane želje"], ["any", "Imaju reakcije"], ["none", "Bez reakcija"], ["heart", "Imaju srce"], ["clap", "Imaju aplauz"], ["star", "Imaju zvjezdicu"]]) {
+  for (const [value, label] of [["all", "Sve želje"], ["saved", "Sačuvane želje"], ["mine", "Na koje sam reagirao/la"], ["any", "Imaju reakcije"], ["none", "Bez reakcija"], ["heart", "Imaju srce"], ["clap", "Imaju aplauz"], ["star", "Imaju zvjezdicu"]]) {
     const option = el("option", "", label);
     option.value = value;
     filter.append(option);
@@ -417,7 +447,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
         String(w.author_name || "").toLocaleLowerCase("bs").includes(term);
       const key = filter.value;
       const total = reactionTotal(w);
-      const matchesReaction = key === "all" || (key === "saved" ? savedWishIds.has(String(w.id)) : key === "any" ? total > 0 : key === "none" ? total === 0 : (Number(w[key + "_count"]) || 0) > 0);
+      const matchesReaction = key === "all" || (key === "saved" ? savedWishIds.has(String(w.id)) : key === "mine" ? myWishReactions.has(String(w.id)) : key === "any" ? total > 0 : key === "none" ? total === 0 : (Number(w[key + "_count"]) || 0) > 0);
       const created = Date.parse(w.created_at || "");
       const age = Date.now() - created;
       const period = dateFilter.value;
@@ -527,22 +557,55 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
         card.append(el("span", "wish-featured-label", "Izdvojena želja zajednice"));
       }
       for (const [key, symbol, label] of [["heart", "♥", "Srce"], ["clap", "👏", "Aplauz"], ["star", "★", "Zvjezdica"]]) {
-        const button = el("button", "wish-reaction", symbol + " " + (Number(w[key + "_count"]) || 0));
+        const active = myWishReactions.get(String(w.id)) === key;
+        const button = el("button", "wish-reaction" + (active ? " is-active" : ""), symbol + " " + (Number(w[key + "_count"]) || 0));
         button.type = "button";
-        button.setAttribute("aria-label", label);
+        button.setAttribute("aria-label", label + " — " + (active ? "ukloni reakciju" : "dodaj reakciju"));
+        button.setAttribute("aria-pressed", String(active));
+        button.title = active ? "Pritisni da ukloniš svoju reakciju" : "Pritisni da reagiraš";
         button.addEventListener("click", async () => {
-          const a = auth();
-          if (!a) { say("Za reakciju se prijavi u Zoni za učesnike.", true); return; }
+          const participant = auth();
+          if (!participant) {
+            say("Za reakciju se prijavi u Zoni za učesnike. Gostujuće objave možeš čitati i dijeliti.", true);
+            return;
+          }
           button.disabled = true;
-          const result = await raceSupabase.rpc("react_to_new_year_wish", {
-            p_participant_code: a.code, p_access_token: a.token, p_wish_id: w.id, p_reaction: key
-          });
-          button.disabled = false;
-          if (result.error) { say(result.error.message, true); return; }
-          say("Reakcija je sačuvana.");
-          await load();
+          try {
+            const { data, error } = await raceSupabase.rpc("react_to_new_year_wish", {
+              p_participant_code: participant.code,
+              p_access_token: participant.token,
+              p_wish_id: w.id,
+              p_reaction: key
+            });
+            if (error) throw error;
+            await loadMyWishReactions(participant);
+            say(data?.active === false ? "Tvoja reakcija je uklonjena." : "Tvoja reakcija je objavljena.");
+            await load();
+          } catch (error) {
+            say(error?.message || "Reakciju trenutno nije moguće sačuvati. Pokušaj ponovo.", true);
+          } finally {
+            button.disabled = false;
+          }
         });
         reactions.append(button);
+      }
+      const reactionPeople = w.reaction_people && typeof w.reaction_people === "object" ? w.reaction_people : {};
+      const peopleCount = reactionTotal(w);
+      if (peopleCount > 0) {
+        const peopleDetails = el("details", "wish-reaction-details");
+        const peopleSummary = el("summary", "wish-reaction-summary", "Ko je reagirao? · " + peopleCount);
+        peopleDetails.append(peopleSummary);
+        for (const [key, symbol, label] of [["heart", "♥", "Srce"], ["clap", "👏", "Aplauz"], ["star", "★", "Zvjezdica"]]) {
+          const people = Array.isArray(reactionPeople[key]) ? reactionPeople[key] : [];
+          if (!people.length) continue;
+          const row = el("div", "wish-reaction-people-row");
+          row.append(el("span", "wish-reaction-people-label", symbol + " " + label));
+          row.append(el("span", "wish-reaction-people-names", people.join(", ")));
+          peopleDetails.append(row);
+        }
+        reactions.append(peopleDetails);
+      } else {
+        reactions.append(el("span", "wish-reaction-empty", "Još nema reakcija — budi prvi/a."));
       }
       const ownedWish = myWish && String(myWish.id) === String(w.id);
       const ownerEditUntil = ownedWish ? Date.parse(myWish.editable_until || "") : 0;
@@ -769,6 +832,8 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
 
   async function updateAuth() {
     const a = auth();
+    await loadMyWishReactions(a);
+    render();
     if (editTimer) window.clearInterval(editTimer);
     editTimer = null;
     myWish = null;

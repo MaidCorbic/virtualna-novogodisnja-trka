@@ -11,7 +11,8 @@ const sampleWishes = [{
   created_at: "2026-12-20T12:00:00.000Z",
   heart_count: 2,
   clap_count: 1,
-  star_count: 0
+  star_count: 0,
+  reaction_people: { heart: ["Učesnik #2031", "Amina K."], clap: ["Učesnik #2032"], star: [] }
 }, {
   id: "a1b2c3d4-8c3e-4c9a-9b9d-4a2a6c8f2028",
   bib_number: 2028,
@@ -48,9 +49,13 @@ const sampleWishes = [{
 const browser = await chromium.launch({ headless: true });
 const errors = [];
 let publicWishCalls = 0;
+let currentReaction = "heart";
+const reactionCalls = [];
 
 try {
   for (const width of [1440, 390, 320]) {
+    currentReaction = "heart";
+    reactionCalls.length = 0;
     const context = await browser.newContext({
       viewport: { width, height: 900 },
       isMobile: width <= 760,
@@ -62,6 +67,9 @@ try {
     await page.clock.install({ time: new Date("2026-12-22T12:00:00.000Z") });
     page.on("pageerror", error => errors.push(width + "px: " + error.message));
     await page.addInitScript(() => {
+      const testParticipantSession = { code: "VNT-2027-0001", token: "a".repeat(40) };
+      window.raceParticipantChatSession = testParticipantSession;
+      sessionStorage.setItem("vnt27-participant-session", JSON.stringify(testParticipantSession));
       window.__wishExportBlobs = [];
       window.__wishExportLinks = [];
       const createObjectURL = URL.createObjectURL.bind(URL);
@@ -75,7 +83,7 @@ try {
         return anchorClick.call(this);
       };
     });
-    await page.route(supabaseRpc, async route => {
+    await page.route(/\/rest\/v1\/rpc\/(get_public_new_year_wishes|react_to_new_year_wish|get_my_new_year_wish_reactions|get_my_new_year_wish_status)$/, async route => {
       const headers = {
         "access-control-allow-origin": "*",
         "access-control-allow-methods": "POST, OPTIONS",
@@ -84,6 +92,23 @@ try {
       };
       if (route.request().method() === "OPTIONS") {
         await route.fulfill({ status: 204, headers });
+        return;
+      }
+      const rpc = new URL(route.request().url()).pathname.split("/").at(-1);
+      if (rpc === "get_my_new_year_wish_reactions") {
+        await route.fulfill({ status: 200, headers, body: JSON.stringify(currentReaction ? [{ wish_id: sampleWishes[0].id, reaction: currentReaction }] : []) });
+        return;
+      }
+      if (rpc === "get_my_new_year_wish_status") {
+        await route.fulfill({ status: 200, headers, body: JSON.stringify({ submitted: false }) });
+        return;
+      }
+      if (rpc === "react_to_new_year_wish") {
+        const request = route.request().postDataJSON();
+        reactionCalls.push(request);
+        const wasActive = currentReaction === request.p_reaction;
+        currentReaction = wasActive ? null : request.p_reaction;
+        await route.fulfill({ status: 200, headers, body: JSON.stringify({ success: true, active: !wasActive, reaction: request.p_reaction }) });
         return;
       }
       publicWishCalls += 1;
@@ -102,7 +127,25 @@ try {
     await page.locator("#wishes-launcher").click();
     const card = page.locator(".wish-card").first();
     await card.waitFor({ state: "visible", timeout: 20000 });
+    await page.waitForFunction(() => document.querySelector('.wishes-filter option[value="mine"]')?.disabled === false);
+    await page.locator(".wishes-filter").selectOption("mine");
+    assert.equal(await page.locator(".wish-card").count(), 1, width + "px: personal reaction filter shows only wishes I reacted to");
+    assert.equal(await page.locator(".wish-card").first().getAttribute("id"), "zelja-" + sampleWishes[0].id, width + "px: personal reaction filter matches my reaction state");
+    await page.locator(".wishes-filter").selectOption("all");
     assert.match(await card.locator(".wish-card-text").textContent(), /više zdravlja/);
+    const heartReaction = card.locator(".wish-reaction").nth(0);
+    assert.equal(await heartReaction.getAttribute("aria-pressed"), "true", width + "px: existing participant reaction is shown as active");
+    const peopleDetails = card.locator(".wish-reaction-details");
+    assert.match(await peopleDetails.textContent(), /Ko je reagirao/);
+    assert.match(await peopleDetails.textContent(), /Amina K\./);
+    assert.match(await peopleDetails.textContent(), /Učesnik #2031/);
+    await heartReaction.click();
+    await page.waitForFunction(() => document.querySelector(".wish-card .wish-reaction")?.getAttribute("aria-pressed") === "false");
+    const clapReaction = page.locator(".wish-card").first().locator(".wish-reaction").nth(1);
+    await clapReaction.click();
+    await page.waitForFunction(() => document.querySelectorAll(".wish-card .wish-reaction")[1]?.getAttribute("aria-pressed") === "true");
+    assert.equal(reactionCalls.length, 2, width + "px: add/remove reaction actions reach the backend");
+    assert.deepEqual(reactionCalls.map(call => call.p_reaction), ["heart", "clap"], width + "px: reaction changes carry the selected type");
     assert.equal(await page.locator(".wish-day-label").count(), 1, width + "px: exactly one wish is marked as wish of the day");
     assert.equal(await page.locator(".wish-category-tag").count(), sampleWishes.length, width + "px: every wish receives a theme label");
     for (const [category, label] of [["health", "Zdravlje"], ["family", "Porodica"], ["success", "Uspjeh"], ["travel", "Putovanja"], ["other", "Ostalo"]]) {
