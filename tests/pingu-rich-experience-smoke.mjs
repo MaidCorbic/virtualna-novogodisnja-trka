@@ -95,3 +95,11 @@ assert.ok(css.includes(".pingu-fun-controls button.pingu-fun-surprise") && css.i
 const raceStatsStart=widget.indexOf("if(/rezultat|poredak|rang");
 const raceStatsEnd=widget.indexOf("){",raceStatsStart);
 assert.ok(!widget.slice(raceStatsStart,raceStatsEnd).includes("koliko"), "Generic 'how many' wording must not trigger race statistics");
+
+
+// Privacy and interaction contract: conversation content must never be persisted to browser storage.
+assert.ok(widget.includes("Chat transcripts stay in memory only"), "Pingu transcript storage policy must be explicit");
+assert.ok(widget.includes("const persistConversation = () => {};") && widget.includes("const restoreConversation = () => {};"), "Pingu must not persist or restore chat transcripts");
+assert.ok(widget.includes("submit.setAttribute(\"aria-busy\", \"true\")") && widget.includes("submit.removeAttribute(\"aria-busy\")"), "Sending must expose an accessible busy state and clear it afterward");
+assert.ok(!widget.includes("pingu-conversation-v1"), "Legacy persistent transcript key must no longer be used");
+assert.ok(setup.includes("never written to browser storage") && setup.includes("Optional, explicitly approved Pingu memory notes"), "Setup documentation must distinguish transient chat from optional approved memory");

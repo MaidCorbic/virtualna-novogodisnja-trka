@@ -712,26 +712,19 @@ function createWidget(sceneFactory) {
       : ["Možemo pričati o čemu god želiš — muzici, filmovima, poslu, svakodnevici ili nekoj ludoj ideji. Šta ti je danas na umu?", "Nisam siguran da sam uhvatio poentu, ali rado ću pokušati. Ispričaj mi još malo — ne mora imati veze s trkom.", "Tu sam i za ozbiljne teme i za zezanje. Želiš li savjet, razgovor ili da ti skrenem misli nekom zanimljivošću?"];
     return chooseFresh(fallbacks);
   };
-  const conversationStorageKey = "pingu-conversation-v1";
-  const persistConversation = () => safeStorage.set(conversationStorageKey, JSON.stringify(conversation.slice(-12)));
-  const restoreConversation = () => {
-    try {
-      const saved = JSON.parse(safeStorage.get(conversationStorageKey) || "[]");
-      if (!Array.isArray(saved)) return;
-      saved.slice(-12).forEach(item => {
-        if (!item || !["user","assistant"].includes(item.role) || typeof item.content !== "string") return;
-        const content = item.content.trim().slice(0, 2400);
-        if (!content) return;
-        conversation.push({ role: item.role, content });
-        msg(content, item.role === "assistant" ? "pingu" : "user");
-      });
-    } catch { /* Conversation continuity is optional when storage is unavailable. */ }
-  };
+  // Chat transcripts stay in memory only. Voluntary Pingu notes use a separate opt-in store.
+  const persistConversation = () => {};
+  const restoreConversation = () => {};
   let sending = false;
   const send = async text => {
     text = String(text || "").trim(); if (!text || sending) return;
     sending = true;
-    const submit = $("[data-form] button[type=submit]"); submit.disabled = true; $("[data-input]").disabled = true;
+    const submit = $("[data-form] button[type=submit]");
+    const input = $("[data-input]");
+    submit.disabled = true;
+    input.disabled = true;
+    submit.setAttribute("aria-busy", "true");
+    $("[data-status]").textContent = lang === "en" ? "Pingu is thinking…" : "Pingu razmišlja…";
     $("[data-prompts]").hidden = true;
     msg(text, "user"); conversation.push({ role: "user", content: text });
     persistConversation();
@@ -748,7 +741,10 @@ function createWidget(sceneFactory) {
       $("[data-status]").textContent = lang === "en" ? "Connection interrupted" : "Veza je prekinuta";
     } finally {
       hideTyping();
-      sending = false; submit.disabled = false; $("[data-input]").disabled = false;
+      sending = false;
+      submit.disabled = false;
+      submit.removeAttribute("aria-busy");
+      input.disabled = false;
       if ($("[data-messages]").children.length <= 1) $("[data-prompts]").hidden = false;
     }
   };
