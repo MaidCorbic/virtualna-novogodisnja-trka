@@ -17,6 +17,8 @@ try {
     });
     const page = await context.newPage();
     await page.addInitScript(() => {
+      // This suite covers the card maker, not the once-per-browser organizer modal.
+      localStorage.setItem("vnt27-whats-new-seen-v1", "1");
       window.__ny27DownloadNames = [];
       window.__ny27PngBlobs = [];
       const nativeClick = HTMLAnchorElement.prototype.click;
