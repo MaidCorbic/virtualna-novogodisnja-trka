@@ -170,7 +170,7 @@
 .wishes-tuzla-hero figcaption{padding:9px 12px;color:#c5cbc7;font:700 10px/1.5 Inter,system-ui,sans-serif;letter-spacing:.04em}
 .wishes-tuzla-hero a{color:#d7ff00;text-decoration:underline}
 @media(max-width:760px){
-  .wishes-launcher-dismiss{left:auto!important;right:12px!important;bottom:calc(16px + 48px)!important}
+  .wishes-launcher-dismiss{left:calc(14px + 160px)!important;right:auto!important;bottom:calc(16px + 48px)!important}
   .wishes-tuzla-hero{margin:0 0 22px}
   .wishes-tuzla-hero img{aspect-ratio:16/9;max-height:220px}
 }
