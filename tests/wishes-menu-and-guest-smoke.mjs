@@ -32,6 +32,16 @@ try {
   await page.locator("#wishes-dialog-close").click();
   await dialog.waitFor({ state: "hidden" });
   await page.locator(".menu-toggle").click();
+  const accessibilityButton = page.locator("#nav-a11y-open-mobile");
+  await accessibilityButton.waitFor({ state: "visible" });
+  await accessibilityButton.click();
+  const accessibilityPanel = page.locator("#a11y-panel");
+  await accessibilityPanel.waitFor({ state: "visible" });
+  assert.equal(await accessibilityPanel.getAttribute("aria-modal"), "true", "mobile accessibility opens a modal settings panel");
+  await page.locator("#a11y-panel-close").click();
+  await accessibilityPanel.waitFor({ state: "hidden" });
+  assert.equal(await page.locator(".menu-toggle").getAttribute("aria-expanded"), "false", "opening accessibility closes the mobile menu");
+  await page.locator(".menu-toggle").click();
   const menuLink = page.locator('#glavna-navigacija a[href="#new-year-wishes-dialog"]');
   await menuLink.waitFor({ state: "visible" });
   await menuLink.click();
