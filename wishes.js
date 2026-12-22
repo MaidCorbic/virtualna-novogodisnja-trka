@@ -4,9 +4,16 @@ const host = document.querySelector("#zid-zelja");
 const wishesDialog = document.querySelector("#new-year-wishes-dialog");
 const wishesLauncher = document.querySelector("#wishes-launcher");
 const wishesClose = document.querySelector("#wishes-dialog-close");
+const wishesLauncherDismiss = document.querySelector("#wishes-launcher-dismiss");
 if (host && wishesDialog && wishesLauncher && wishesClose) {
   const openWishes = () => { if (!wishesDialog.open) wishesDialog.showModal(); };
   wishesLauncher.addEventListener("click", openWishes);
+  wishesLauncherDismiss?.addEventListener("click", event => {
+    event.preventDefault();
+    event.stopPropagation();
+    wishesLauncher.hidden = true;
+    wishesLauncherDismiss.hidden = true;
+  });
   wishesClose.addEventListener("click", () => wishesDialog.close());
   wishesDialog.addEventListener("click", event => { if (event.target === wishesDialog) wishesDialog.close(); });
   const form = host.querySelector("#new-year-wish-form");
