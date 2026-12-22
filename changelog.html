@@ -56,17 +56,65 @@ a:focus-visible{outline:3px solid #b78c42;outline-offset:3px}
   <main>
     <div class="kicker">VIRTUALNA NOVOGODIŠNJA TRKA · ARHIVA PROJEKTA</div>
     <h1>Kompletan dnevnik razvoja</h1>
-    <p class="intro"><strong>Hronološki pregled razvoja platforme od 14. do 20. decembra 2026.</strong> Sadržaj je sažet iz historije izmjena glavne grane projekta. Povezani tehnički commitovi objedinjeni su u funkcionalne cjeline kako bi dnevnik bio čitljiv, bez ponavljanja svake pojedinačne promjene cache verzije ili testnog koraka.</p>
+    <p class="intro"><strong>Hronološki pregled razvoja platforme od 14. do 22. decembra 2026.</strong> Dnevnik je usklađen sa spojenim izmjenama na grani <strong>main</strong>. Funkcionalnosti su grupisane po danu prema historiji commitova i PR-ova; kasnija uklanjanja i zamjene navedeni su odvojeno, kako arhiva ne bi prikazivala privremene funkcije kao dio aktuelne stranice.</p>
 
     <div class="summary">
-      <div><strong>7 dana</strong><span>OBUHVAĆEN PERIOD</span></div>
-      <div><strong>14–20.12.2026.</strong><span>DATUMI RAZVOJA</span></div>
+      <div><strong>9 dana</strong><span>OBUHVAĆEN PERIOD</span></div>
+      <div><strong>14–22.12.2026.</strong><span>DATUMI RAZVOJA</span></div>
       <div><strong>Glavna grana</strong><span>IZVOR: GITHUB HISTORIJA</span></div>
     </div>
 
     <nav aria-label="Brzi pregled po danima">
-      <a href="#dan20">20. decembar</a><a href="#dan19">19. decembar</a><a href="#dan18">18. decembar</a><a href="#dan17">17. decembar</a><a href="#dan16">16. decembar</a><a href="#dan15">15. decembar</a><a href="#dan14">14. decembar</a>
+      <a href="#dan22">22. decembar</a><a href="#dan21">21. decembar</a><a href="#dan20">20. decembar</a><a href="#dan19">19. decembar</a><a href="#dan18">18. decembar</a><a href="#dan17">17. decembar</a><a href="#dan16">16. decembar</a><a href="#dan15">15. decembar</a><a href="#dan14">14. decembar</a>
     </nav>
+
+    <article id="dan22">
+      <div class="date">22. DECEMBAR 2026.</div>
+      <h2>Zid želja, privatnost Pingu asistenta i uklanjanje privremenog iznenađenja</h2>
+      <span class="tag">ZID ŽELJA</span><span class="tag">PINGU</span><span class="tag">MOBILNO ISKUSTVO</span><span class="tag">UKLANJANJA</span>
+      <h3>Uvedeno i unaprijeđeno</h3>
+      <ul>
+        <li>Na Zidu želja dodane su automatske kategorije: Porodica, Zdravlje, Uspjeh, Putovanja i Ostalo, uz responzivni filter kategorija.</li>
+        <li>Dodana je jedna dnevno istaknuta želja, odabrana dosljedno za kalendarski dan.</li>
+        <li>Zid želja osvježava odobrene objave i broj reakcija svakih 60 sekundi dok je dijalog otvoren i kartica preglednika aktivna; starije učitane stranice ostaju sačuvane.</li>
+        <li>Dodana je opcionalna pomoć pri pisanju „Predloži mi ideju“ sa šest izmjenjivih početaka novogodišnjih želja. Prijedlog se dodaje postojećem tekstu, uz ograničenje od 280 znakova i ažuriranje pregleda/brojača.</li>
+        <li>Unaprijeđeni su izgled i responzivnost dnevnika izmjena, pristupačnost tastaturom, podrška za smanjeno kretanje i stilovi za štampu.</li>
+        <li>Pingu razgovori se čuvaju samo u memoriji trenutne stranice/sesije i ne upisuju se niti vraćaju iz browser storage-a. Posebna lokalna memorija ostaje odvojena i koristi se samo uz izričito odobrenje korisnika.</li>
+        <li>Dodano je pristupačno stanje slanja poruke u Pingu chatu i pouzdano vraćanje kontrole nakon završetka slanja.</li>
+      </ul>
+      <h3>Uklonjeno ili zamijenjeno</h3>
+      <ul>
+        <li>Uklonjena je snježna kugla/novogodišnji overlay sa početne stranice, zajedno sa pripadajućim stilovima i skriptnim referencama. Funkcija je bila uvedena i vizuelno dorađena ranije istog dana, ali nije dio aktuelne verzije.</li>
+        <li>Uklonjen je automatski modalni prikaz dnevnika pri ulasku na početnu stranicu; dnevnik je sada zasebna stranica <code>changelog.html</code> sa linkovima u navigaciji i footeru.</li>
+        <li>Uklonjena je zabrana zumiranja stranice na mobilnim uređajima kako bi pinch-to-zoom ponovo bio dostupan.</li>
+        <li>U mobilnom meniju uklonjen je duplirani red za pristupačnost; zadržan je zaseban, vidljiv prečac.</li>
+      </ul>
+      <p class="note"><strong>Stvarno stanje na kraju dana:</strong> snježna kugla nije aktivna funkcionalnost početne stranice. Dnevnik izmjena ostaje dostupan kao samostalna stranica. Zid želja zadržava kategorije, dnevni izbor i automatsko osvježavanje.</p>
+    </article>
+
+    <article id="dan21">
+      <div class="date">21. DECEMBAR 2026.</div>
+      <h2>Novogodišnja čestitka 2027, Zid želja i izvoz sadržaja</h2>
+      <span class="tag">ČESTITKA 2027</span><span class="tag">ZID ŽELJA</span><span class="tag">GALERIJA</span><span class="tag">IZVOZ</span>
+      <h3>Uvedeno i unaprijeđeno</h3>
+      <ul>
+        <li>Dodana je interaktivna brutalistička novogodišnja čestitka za 2027, sa personalizacijom poruke, interakcijama kartice i izvozom prilagođene PNG slike. Dugačke poruke prilagođavaju se prostoru.</li>
+        <li>Dodana je interaktivna „Zid želja“ tabla sa pomičnim i rotirajućim bilješkama te personalizovani alat za izradu čestitke.</li>
+        <li>Dodana je novogodišnja sekcija sa panoramom Tuzle, a njen položaj je pomjeren ispod glavnog hero dijela trke.</li>
+        <li>Uveden je javni Zid želja za 2027: slanje želja kao gost ili učesnik, moderatorsko odobravanje i administrativno upravljanje objavama.</li>
+        <li>Dodani su uređivanje vlastite želje u ograničenom roku, sigurno brisanje vlastite želje za gosta i registrovanog učesnika te zadržana moderatorska kontrola.</li>
+        <li>Dodani su administrativni pregled, moderacija i privatni CSV izvoz želja. CSV izvoz štiti od formula u tabelama i pravilno obrađuje UTF-8/BOM i separatore.</li>
+        <li>Dodana je galerija aktivnosti u polaroid stilu, uz postepeno učitavanje na mobilnim uređajima i poboljšanu obradu slika.</li>
+        <li>Za odobrene želje dodan je PNG izvoz kartica, uz pravilno prelamanje dužeg teksta; korisniku je dostupan CSV izvoz filtriranog prikaza.</li>
+        <li>Uređeni su prečaci u navigaciji, Facebook poveznica, mobilno pozicioniranje pokretača Zida želja i osvježavanje prikaza nakon učitavanja.</li>
+      </ul>
+      <h3>Pristupačnost i provjere</h3>
+      <ul>
+        <li>Novogodišnja čestitka dobila je tastaturne kontrole i podršku za smanjeno kretanje.</li>
+        <li>Dodane su browser provjere za personalizaciju čestitke, PNG/CSV izvoz, filtrirani CSV, mobilnu galeriju, gostujuće slanje i brisanje vlastite želje.</li>
+      </ul>
+      <p class="note"><strong>Napomena:</strong> automatsko brisanje želja i otvoreni tekstualni prijedlozi nisu predstavljeni kao funkcije osim onih koje su stvarno spojene u ovoj fazi. Administrativni CSV je privatan; javni Zid želja nije izvor administrativnog izvoza.</p>
+    </article>
 
     <article id="dan20">
       <div class="date">20. DECEMBAR 2026.</div>
@@ -187,7 +235,7 @@ a:focus-visible{outline:3px solid #b78c42;outline-offset:3px}
       <p class="note"><strong>Napomena:</strong> Ovaj dan je sažet prema dostupnim porukama commitova u historiji repozitorija. Dnevnik opisuje evidentirane izmjene, a ne tvrdi da je svaka funkcionalnost tog dana prvi put nastala.</p>
     </article>
 
-    <p class="signoff"><strong>Dnevnik se nastavlja.</strong> Nove funkcionalnosti, poboljšanja i važne ispravke dodavat će se po datumima, uz objedinjavanje povezanih tehničkih izmjena.</p>
+    <p class="signoff"><strong>Dnevnik se nastavlja.</strong> Pregled je usklađen sa stanjem grane <code>main</code> zaključno sa 22. decembrom 2026. Privremeno uvedene pa uklonjene funkcije navedene su u historijskom kontekstu, a ne kao dio aktuelnog proizvoda.</p>
     <a class="back" href="./index.html">← Povratak na početnu</a>
   </main>
 </body>
