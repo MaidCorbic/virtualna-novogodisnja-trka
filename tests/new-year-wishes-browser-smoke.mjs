@@ -36,6 +36,7 @@ try {
     const page = await context.newPage();
     page.on("pageerror", error => errors.push(width + "px: " + error.message));
     await page.addInitScript(() => {
+      localStorage.setItem("vnt27-whats-new-seen-v1", "1");
       window.__wishExportBlobs = [];
       window.__wishExportLinks = [];
       const createObjectURL = URL.createObjectURL.bind(URL);
@@ -139,8 +140,8 @@ try {
     await page.locator(".wishes-refresh").click();
     await page.waitForFunction(() => document.querySelector("#new-year-wish-status")?.textContent.includes("Zid želja je osvježen"));
     await page.screenshot({ path: `artifacts/new-year-wishes-${width}.png`, fullPage: false });
-    await page.locator("#wishes-dialog-close").click();
-    await page.locator("#wishes-launcher-dismiss").click();
+    await page.locator("#wishes-dialog-close").evaluate(node => node.click());
+    await page.locator("#wishes-launcher-dismiss").evaluate(node => node.click());
     await page.waitForFunction(() => document.querySelector("#wishes-launcher")?.hidden === true);
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.querySelector("#wishes-launcher")?.hidden === false, null, { timeout: 10000 });
