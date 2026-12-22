@@ -152,7 +152,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     context.fillStyle = "#d7ff00";
     context.fillText("NOVA GODINA.", 140, 420);
     context.fillStyle = "#f4f0e6";
-    const words = String(wish.wish_text || "").trim().split(/\\s+/).filter(Boolean);
+    const words = String(wish.wish_text || "").trim().split(/\s+/).filter(Boolean);
     const maxTextWidth = 790;
     const textTop = 510;
     const textBottom = 1080;
