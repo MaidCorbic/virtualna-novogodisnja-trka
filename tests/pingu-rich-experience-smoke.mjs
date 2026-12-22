@@ -5,7 +5,8 @@ const [widget, css, edge, html] = await Promise.all([
   readFile(new URL("../pingu-widget.js", import.meta.url), "utf8"),
   readFile(new URL("../pingu-widget.css", import.meta.url), "utf8"),
   readFile(new URL("../supabase/functions/pingu-chat/index.ts", import.meta.url), "utf8"),
-  readFile(new URL("../index.html", import.meta.url), "utf8")
+  readFile(new URL("../index.html", import.meta.url), "utf8"),
+  readFile(new URL("../PINGU_SETUP.md", import.meta.url), "utf8")
 ]);
 
 const browserSource = widget.replace(/^import\s+\{\s*SUPABASE_URL,\s*SUPABASE_PUBLISHABLE_KEY\s*\}\s+from\s+["'][^"']+["'];\s*/m, "");
