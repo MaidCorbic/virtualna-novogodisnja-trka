@@ -793,3 +793,7 @@
   .site-footer .footer-updated-meta{flex:0 0 auto}
   .site-footer #footer-updated-date{font-size:9px}
 }
+
+
+/* Keep the original Santa postcard greeting centered on every card face. */
+#tuzla-postcards .tuzla-postcard-message{text-align:center!important}
