@@ -5,7 +5,7 @@ const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
 const browser = await chromium.launch({ headless: true });
 const guestCalls = [];
 try {
-  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true });
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, acceptDownloads: true });
   const page = await context.newPage();
   await page.addInitScript(() => localStorage.setItem("vnt27-whats-new-seen-v1", "1"));
   await page.route("**/rest/v1/rpc/**", async route => {
@@ -24,7 +24,10 @@ try {
   });
   const response = await page.goto(new URL("index.html", base).toString(), { waitUntil: "domcontentloaded", timeout: 30000 });
   assert.ok(response?.ok(), "homepage loads");
-  await page.locator('#glavna-navigacija a[href="#new-year-wishes-dialog"]').click();
+  await page.locator(".menu-toggle").click();
+  const menuLink = page.locator('#glavna-navigacija a[href="#new-year-wishes-dialog"]');
+  await menuLink.waitFor({ state: "visible" });
+  await menuLink.click();
   const dialog = page.locator("#new-year-wishes-dialog");
   await dialog.waitFor({ state: "visible" });
   assert.equal(await dialog.evaluate(node => node.open), true, "Zid želja menu item opens the wishes dialog");
