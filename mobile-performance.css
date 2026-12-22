@@ -1,11 +1,13 @@
-/* Mobile homepage performance and FAQ heading cleanup. */
-html body #glavni-sadrzaj #pitanja .faq-heading > p,
-html body #glavni-sadrzaj #pitanja .faq-heading::before,
-html body #glavni-sadrzaj #pitanja .faq-heading::after {
-  display: none !important;
-  content: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
+/* Mobile homepage performance refinements. */
+@media (max-width: 760px) {
+  html body #glavni-sadrzaj #pitanja .faq-heading > p,
+  html body #glavni-sadrzaj #pitanja .faq-heading::before,
+  html body #glavni-sadrzaj #pitanja .faq-heading::after {
+    display: none !important;
+    content: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
 }
 
 @media (max-width: 760px) {
