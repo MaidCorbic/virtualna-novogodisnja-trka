@@ -1046,3 +1046,15 @@ html body #activity-gallery .activity-gallery-card.is-dragging{
   html body #activity-gallery .activity-gallery-caption strong{font-size:18px!important}
   html body #activity-gallery .activity-gallery-drag-handle{width:34px!important;height:34px!important;flex-basis:34px!important}
 }
+
+
+/* Progressive gallery loading keeps the first mobile view lightweight. */
+html body #activity-gallery .activity-gallery-load-more{
+  display:block;min-width:190px;min-height:46px;margin:8px auto 4px;padding:11px 20px;
+  border:1px solid #9bb9b2;border-radius:999px;
+  background:linear-gradient(135deg,#234f4b,#39766b);color:#fff;
+  font:800 13px/1.2 Inter,system-ui,sans-serif;cursor:pointer;
+  box-shadow:0 8px 20px rgba(32,83,75,.16);
+}
+html body #activity-gallery .activity-gallery-load-more[hidden]{display:none!important}
+html body #activity-gallery .activity-gallery-load-more:disabled{opacity:.65;cursor:progress}

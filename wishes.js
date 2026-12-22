@@ -8,6 +8,12 @@ const wishesLauncherDismiss = document.querySelector("#wishes-launcher-dismiss")
 if (host && wishesDialog && wishesLauncher && wishesClose) {
   const openWishes = () => { if (!wishesDialog.open) wishesDialog.showModal(); };
   wishesLauncher.addEventListener("click", openWishes);
+  document.querySelectorAll('#glavna-navigacija a[href="#new-year-wishes-dialog"]').forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      openWishes();
+    });
+  });
   wishesLauncherDismiss?.addEventListener("click", event => {
     event.preventDefault();
     event.stopPropagation();
@@ -733,13 +739,20 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     const button = form.querySelector('button[type="submit"]');
     button.disabled = true;
     say("Šaljemo tvoju želju…");
-    const result = a
-      ? await raceSupabase.rpc("submit_new_year_wish", {
-          p_participant_code: a.code, p_access_token: a.token, p_wish_text: wish
-        })
-      : await raceSupabase.rpc("submit_guest_new_year_wish", {
-          p_guest_key: getGuestKey(), p_guest_name: guestName, p_wish_text: wish
-        });
+    let result;
+    try {
+      result = a
+        ? await raceSupabase.rpc("submit_new_year_wish", {
+            p_participant_code: a.code, p_access_token: a.token, p_wish_text: wish
+          })
+        : await raceSupabase.rpc("submit_guest_new_year_wish", {
+            p_guest_key: getGuestKey(), p_guest_name: guestName, p_wish_text: wish
+          });
+    } catch (error) {
+      button.disabled = false;
+      say(error?.message || "Veza trenutno nije dostupna. Pokušaj ponovo.", true);
+      return;
+    }
     button.disabled = false;
     if (result.error) {
       if (a) await updateAuth();

@@ -5,7 +5,7 @@ alter table public.new_year_wishes
 -- Previously submitted wishes were waiting for moderation; the new wall is public by default.
 update public.new_year_wishes
    set status='approved', updated_at=coalesce(updated_at,created_at)
- where status='pending';
+ where status='pending' and participant_id is not null;
 
 create or replace function public.submit_new_year_wish(p_participant_code text,p_access_token text,p_wish_text text)
 returns jsonb language plpgsql security definer set search_path=public,extensions,pg_temp as $function$

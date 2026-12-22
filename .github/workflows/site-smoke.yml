@@ -62,6 +62,12 @@ jobs:
           mkdir -p artifacts
           set -o pipefail
           BASE_URL=http://127.0.0.1:4173/ node tests/new-year-2027-card-maker-smoke.mjs 2>&1 | tee artifacts/new-year-2027-card-maker.log
+      - name: Run progressive mobile gallery pagination checks
+        if: always()
+        run: BASE_URL=http://127.0.0.1:4173/ node tests/gallery-pagination-smoke.mjs
+      - name: Run wishes menu and guest submission checks
+        if: always()
+        run: BASE_URL=http://127.0.0.1:4173/ node tests/wishes-menu-and-guest-smoke.mjs
       - name: Run mobile activity gallery checks
         if: always()
         run: |
