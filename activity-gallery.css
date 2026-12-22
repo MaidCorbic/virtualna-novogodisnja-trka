@@ -1007,3 +1007,42 @@ html body #activity-gallery .activity-gallery-grid.is-shuffling .activity-galler
   html body #activity-gallery .activity-gallery-card,
   html body #activity-gallery .activity-gallery-grid.is-shuffling .activity-gallery-card{animation:none!important;transition:none!important}
 }
+
+
+/* Final gallery polish: larger runner names, centered identity and tactile shuffle/drag controls. */
+html body #activity-gallery .activity-gallery-eyebrow{
+  display:flex!important;width:max-content!important;max-width:100%!important;
+  justify-content:center!important;margin:0 auto!important;text-align:center!important;
+  color:#20282b!important;-webkit-text-fill-color:#20282b!important;
+  font-size:11px!important;font-weight:950!important;letter-spacing:.16em!important;
+}
+html body #activity-gallery .activity-gallery-caption strong{font-size:21px!important;line-height:1.12!important}
+html body #activity-gallery .activity-gallery-controls button[data-gallery-shuffle]{
+  min-width:174px!important;min-height:48px!important;padding:0 22px!important;gap:11px!important;
+  border:1px solid #9bb9b2!important;border-radius:999px!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  background:linear-gradient(135deg,#234f4b 0%,#39766b 52%,#5b9584 100%)!important;
+  box-shadow:0 9px 22px rgba(32,83,75,.22),inset 0 1px rgba(255,255,255,.28)!important;
+  font-size:13px!important;font-weight:900!important;letter-spacing:.015em!important;
+}
+html body #activity-gallery .gallery-shuffle-icon{
+  display:grid!important;place-items:center!important;width:25px!important;height:25px!important;
+  border:1px solid rgba(255,255,255,.48)!important;border-radius:50%!important;
+  color:#f5e7c8!important;font-size:20px!important;line-height:1!important;
+}
+html body #activity-gallery .activity-gallery-drag-handle{
+  display:inline-grid!important;place-items:center!important;flex:0 0 32px!important;
+  width:32px!important;height:32px!important;padding:0!important;margin-right:8px!important;
+  border:1px solid #d8d3c7!important;border-radius:8px!important;
+  background:#f5f1e8!important;color:#526a65!important;font-size:21px!important;
+  line-height:1!important;cursor:grab!important;touch-action:none!important;
+}
+html body #activity-gallery .activity-gallery-drag-handle:active{cursor:grabbing!important}
+html body #activity-gallery .activity-gallery-card.is-dragging{
+  z-index:50!important;opacity:.84!important;transform:scale(1.045) rotate(0deg)!important;
+  box-shadow:0 22px 42px rgba(24,44,42,.28)!important;
+}
+@media(max-width:760px){
+  html body #activity-gallery .activity-gallery-caption strong{font-size:18px!important}
+  html body #activity-gallery .activity-gallery-drag-handle{width:34px!important;height:34px!important;flex-basis:34px!important}
+}
