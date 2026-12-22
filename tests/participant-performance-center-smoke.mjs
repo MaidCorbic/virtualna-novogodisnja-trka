@@ -92,14 +92,7 @@ try {
     await page.locator("#pingu-mascot").evaluate(el => {
       if (el) { el.hidden = true; el.style.display = "none"; el.setAttribute("aria-hidden", "true"); }
     });
-    await page.locator("#baric-notice").evaluate(el => {
-      if (el) {
-        el.hidden = true;
-        el.setAttribute("aria-hidden", "true");
-        el.style.setProperty("display", "none", "important");
-        el.style.setProperty("pointer-events", "none", "important");
-      }
-    });
+    // The report journal is a separate page and does not cover the participant dashboard.
     const panel = page.locator("#provjera-statusa");
     await panel.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
     const legacy = page.locator("details.participant-legacy-login");
@@ -231,7 +224,7 @@ try {
   await installRoutes(emptyPage, true);
   await emptyPage.addInitScript(() => localStorage.setItem("vnt27-whats-new-seen-v1", "1"));
   await emptyPage.goto(base, { waitUntil: "domcontentloaded" });
-  await emptyPage.locator("#baric-notice").evaluate(el => { if (el) el.hidden = true; });
+  // The homepage no longer mounts the report journal as a modal.
   await emptyPage.locator("#provjera-statusa").evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
   await emptyPage.locator("details.participant-legacy-login summary").click();
   await emptyPage.locator('#participant-status-form input[name="participant_code"]').fill("VNT27-000321");

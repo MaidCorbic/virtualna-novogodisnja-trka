@@ -162,13 +162,7 @@ try {
     const panelBox = await panel.boundingBox();
     assert.ok(panelBox && panelBox.width <= viewport.width, "participant panel fits the viewport without horizontal overflow");
     assert.deepEqual(errors, [], "participant progress has no browser runtime errors");
-    await page.locator("#baric-notice").evaluate(el => {
-      if (el) {
-        el.hidden = true;
-        el.style.display = "none";
-        el.setAttribute("aria-hidden", "true");
-      }
-    });
+    // The report journal is now a separate page and never overlays the homepage.
     await panel.screenshot({ path: `artifacts/participant-progress-${viewport.width}.png` });
     await page.close();
   }

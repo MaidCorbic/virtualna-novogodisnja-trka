@@ -8,57 +8,60 @@ try {
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   desktop.on("pageerror", error => errors.push(error.stack || error.message));
   await desktop.goto(base, { waitUntil: "domcontentloaded" });
-  const dialog = desktop.locator("#baric-notice");
-  await dialog.waitFor({ state: "visible", timeout: 7000 });
 
-  // The current organizer notice is a single full-screen changelog reader,
-  // not the retired nine-page in-modal navigation experience.
-  assert.equal(await desktop.locator("[data-baric-page]").count(), 1, "one changelog page is embedded");
-  const reportFrame = desktop.locator(".report-fullscreen__frame");
-  assert.equal(await reportFrame.getAttribute("src"), "./changelog.html", "the current changelog is embedded");
-  assert.equal(await reportFrame.getAttribute("title"), "Kompletan dnevnik izvještaja");
-  await reportFrame.waitFor({ state: "visible" });
-  const desktopClose = desktop.locator("#baric-notice-close");
-  const desktopCloseBounds = await desktopClose.boundingBox();
-  assert.ok(desktopCloseBounds && desktopCloseBounds.x >= 0 && desktopCloseBounds.y >= 0
-    && desktopCloseBounds.x + desktopCloseBounds.width <= 1441
-    && desktopCloseBounds.y + desktopCloseBounds.height <= 1001,
-    "desktop close control stays inside the viewport: " + JSON.stringify(desktopCloseBounds));
-  await desktopClose.evaluate(button => button.click());
-  await dialog.waitFor({ state: "hidden" });
-  assert.equal(await desktop.evaluate(() => localStorage.getItem("vnt27-whats-new-seen-v1")), "1",
-    "dismissal persists for this browser");
-  // The changelog iframe may keep the load event pending; DOMContentLoaded is sufficient here.
-  await desktop.reload({ waitUntil: "domcontentloaded", timeout: 30000 });
-  await desktop.waitForTimeout(700);
-  assert.equal(await dialog.isVisible(), false, "dismissal persists after reload");
+  assert.equal(await desktop.locator("#baric-notice").count(), 0,
+    "the report journal is no longer mounted as a homepage modal");
+  assert.equal(await desktop.locator('script[src*="baric-notice.js"]').count(), 0,
+    "the automatic notice script is not loaded on the homepage");
+  assert.equal(await desktop.locator('a[href="./changelog.html"]').count(), 2,
+    "the dedicated journal is linked from the main navigation and footer");
+
+  const journal = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  journal.on("pageerror", error => errors.push(error.stack || error.message));
+  await journal.goto(new URL("./changelog.html", base).href, { waitUntil: "domcontentloaded" });
+  await journal.locator("main h1").waitFor({ state: "visible" });
+  assert.match(await journal.locator("main h1").innerText(), /dnevnik razvoja/i);
+  assert.equal(await journal.locator("main > article[id^='dan']").count(), 7,
+    "all seven existing daily entries remain in the journal");
+  assert.equal(await journal.locator("main nav a[href^='#dan']").count(), 7,
+    "date navigation links to every timeline entry");
+  const timeline = await journal.locator("main > article#dan20").evaluate(el => {
+    const style = getComputedStyle(el);
+    return {
+      leftBorder: style.borderLeftWidth,
+      radius: style.borderRadius,
+      marker: getComputedStyle(el, "::before").content,
+      width: el.getBoundingClientRect().width
+    };
+  });
+  assert.ok(timeline.width > 0, "timeline entry is rendered");
+  assert.notEqual(timeline.marker, "none", "timeline marker is present");
+  assert.ok(parseFloat(timeline.radius) > 0, "timeline entries use rounded cards");
+  assert.equal(await journal.locator('a.back[href="./index.html"]').count(), 1,
+    "the journal offers a clear route back to the homepage");
   await desktop.close();
+  await journal.close();
 
   for (const width of [320, 360, 390, 760]) {
-    const mobile = await browser.newPage({ viewport: { width, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
-    mobile.on("pageerror", error => errors.push(error.stack || error.message));
-    await mobile.goto(base, { waitUntil: "domcontentloaded" });
-    const notice = mobile.locator("#baric-notice");
-    await notice.waitFor({ state: "visible", timeout: 7000 });
-    assert.equal(await mobile.locator("[data-baric-page]").count(), 1, "one changelog page at " + width);
-    const bounds = await mobile.locator("#baric-notice .report-fullscreen__dialog").evaluate(el => {
-      const r = el.getBoundingClientRect();
-      return { left: r.left, right: r.right, width: r.width, viewport: document.documentElement.clientWidth };
+    const mobile = await browser.newPage({
+      viewport: { width, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2
     });
-    assert.ok(bounds.left >= -1 && bounds.right <= bounds.viewport + 1,
-      "full-screen notice fits viewport " + width + ": " + JSON.stringify(bounds));
-    const mobileClose = mobile.locator("#baric-notice-close");
-    const mobileCloseBounds = await mobileClose.boundingBox();
-    assert.ok(mobileCloseBounds && mobileCloseBounds.x >= 0 && mobileCloseBounds.y >= 0
-      && mobileCloseBounds.x + mobileCloseBounds.width <= width + 1
-      && mobileCloseBounds.y + mobileCloseBounds.height <= 845,
-      "mobile close control stays inside viewport " + width + ": " + JSON.stringify(mobileCloseBounds));
-    await mobileClose.evaluate(button => button.click());
-    await notice.waitFor({ state: "hidden" });
+    mobile.on("pageerror", error => errors.push(error.stack || error.message));
+    await mobile.goto(new URL("./changelog.html", base).href, { waitUntil: "domcontentloaded" });
+    await mobile.locator("main > article#dan20").waitFor({ state: "visible" });
+    const bounds = await mobile.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+      main: document.querySelector("main").getBoundingClientRect().width
+    }));
+    assert.ok(bounds.scrollWidth <= bounds.clientWidth + 1,
+      "journal has no horizontal overflow at " + width + ": " + JSON.stringify(bounds));
+    assert.equal(await mobile.locator("main > article[id^='dan']").count(), 7,
+      "all timeline entries remain available at " + width);
     await mobile.close();
   }
   assert.deepEqual(errors, [], "no uncaught page errors");
-  console.log("Organizer notice checks passed: embedded changelog, desktop dismissal and persistence, mobile widths 320/360/390/760, and no uncaught page errors.");
+  console.log("Report journal checks passed: no homepage modal, dedicated navigation links, seven timeline entries, date navigation, desktop and mobile widths 320/360/390/760.");
 } finally {
   await browser.close();
 }
