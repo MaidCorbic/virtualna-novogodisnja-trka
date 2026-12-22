@@ -22,8 +22,9 @@ begin
   end if;
 end $$;
 
-create unique index if not exists new_year_wishes_guest_key_uidx
-  on public.new_year_wishes(guest_key_hash)
+drop index if exists public.new_year_wishes_guest_key_uidx;
+create unique index if not exists new_year_wishes_guest_key_day_uidx
+  on public.new_year_wishes(guest_key_hash, ((created_at at time zone 'UTC')::date))
   where guest_key_hash is not null;
 
 create or replace function public.submit_guest_new_year_wish(
@@ -60,7 +61,7 @@ begin
     where guest_key_hash = v_guest_hash
       and created_at > now() - interval '24 hours'
   ) then
-    raise exception 'Sa ovog uređaja već je poslana želja u posljednja 24 sata.'
+    raise exception 'Sa ovog uređaja već je poslana želja danas.'
       using errcode = '23505';
   end if;
 
