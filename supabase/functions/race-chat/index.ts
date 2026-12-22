@@ -1158,10 +1158,19 @@ Deno.serve(async (req: Request) => {
       if (messageText) {
         let mentionRows: Array<Record<string, unknown>> = [];
         if (senderRole === "organizer" && /(?:^|\\s)@everyone\\b/i.test(messageText)) {
-          const { data: recipients, error: recipientError } = await db.from("participants")
-            .select("id").eq("registration_status", "approved").limit(5000);
-          if (recipientError) console.warn("Organizer @everyone recipient lookup failed:", recipientError.message);
-          else mentionRows = (recipients || []).map(p => ({
+          const recipients: Array<{ id: string }> = [];
+          for (let offset = 0; offset < 50000; offset += 1000) {
+            const { data: page, error: recipientError } = await db.from("participants")
+              .select("id").eq("registration_status", "approved").order("id").range(offset, offset + 999);
+            if (recipientError) {
+              console.warn("Organizer @everyone recipient lookup failed:", recipientError.message);
+              recipients.length = 0;
+              break;
+            }
+            recipients.push(...(page || []));
+            if (!page || page.length < 1000) break;
+          }
+          mentionRows = recipients.map(p => ({
             message_id: message.id, recipient_participant_id: p.id,
             sender_participant_id: null, sender_label: "Organizator"
           }));
@@ -1177,9 +1186,13 @@ Deno.serve(async (req: Request) => {
             }));
           }
         }
-        if (mentionRows.length) {
-          const { error: mentionInsertError } = await db.from("race_chat_group_mentions").upsert(mentionRows, { onConflict: "message_id,recipient_participant_id", ignoreDuplicates: true });
-          if (mentionInsertError) console.warn("Group mention notifications could not be stored:", mentionInsertError.message);
+        for (let offset = 0; offset < mentionRows.length; offset += 500) {
+          const { error: mentionInsertError } = await db.from("race_chat_group_mentions")
+            .upsert(mentionRows.slice(offset, offset + 500), { onConflict: "message_id,recipient_participant_id", ignoreDuplicates: true });
+          if (mentionInsertError) {
+            console.warn("Group mention notifications could not be stored:", mentionInsertError.message);
+            break;
+          }
         }
       }
       return json(200, { success: true, message: {
