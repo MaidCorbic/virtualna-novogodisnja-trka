@@ -6,6 +6,7 @@ const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
 const browser = await chromium.launch({ headless: true });
 const png = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/pWQAAAAASUVORK5CYII=";
 const requests = [];
+// Keep the local CORS allowlist covered by the same browser smoke workflow.
 const edgeFunction = await readFile(new URL("../supabase/functions/public-activity-gallery/index.ts", import.meta.url), "utf8");
 assert.ok(edgeFunction.includes('"http://127.0.0.1:4173"'), "local browser smoke origin is allowed by gallery CORS");
 assert.ok(edgeFunction.includes('"http://localhost:4173"'), "localhost browser smoke origin is allowed by gallery CORS");
