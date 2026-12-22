@@ -13,6 +13,14 @@ try {
     const launcher = page.locator("#wishes-launcher");
     const dismiss = page.locator("#wishes-launcher-dismiss");
     assert.ok(await launcher.isVisible(), width + "px: wishes launcher is visible on load");
+    const globe = page.locator("#snow-globe");
+    await page.waitForFunction(() => document.querySelector("#snow-globe")?.dataset.ready === "true");
+    assert.ok(await globe.isVisible(), width + "px: snow globe appears after page load");
+    await page.locator("#snow-globe-shake").click();
+    await page.waitForFunction(() => document.querySelector("#snow-globe")?.classList.contains("is-shaking"));
+    await page.locator("#snow-globe-close").click();
+    await page.waitForFunction(() => document.querySelector("#snow-globe")?.hidden === true);
+
     if (width <= 900) assert.equal(await dismiss.isVisible(), false, width + "px: floating X is hidden on phones");
     else assert.ok(await dismiss.isVisible(), width + "px: dismiss X remains available on desktop");
     assert.equal(await page.locator(".wishes-tuzla-hero img").getAttribute("alt"), "Panonska jezera i panorama Tuzle");
