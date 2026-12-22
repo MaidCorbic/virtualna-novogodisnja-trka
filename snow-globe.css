@@ -220,3 +220,63 @@ body.snow-globe-open #baric-notice{display:none!important}
 @media(prefers-reduced-motion:reduce){
   #snow-globe-overlay .snow-globe-orb.is-shaking{animation:none!important}
 }
+
+
+/* Final realism pass: layered snowdrifts, fine sparkle and a cleaner glass silhouette. */
+#snow-globe-overlay .snow-globe-orb-wrap{
+  width:min(74vw,320px);
+  padding:10px;
+  background:conic-gradient(from 215deg,#405d72 0deg,#f8fdff 28deg,#91aebe 67deg,#fff 112deg,#5e7d91 165deg,#f8ffff 220deg,#7e9bad 280deg,#405d72 360deg);
+  box-shadow:0 24px 42px rgba(0,0,0,.48),0 0 42px rgba(161,222,248,.2),inset 0 2px 5px rgba(255,255,255,.98),inset 0 -8px 15px rgba(2,21,36,.48);
+}
+#snow-globe-overlay .snow-globe-orb{
+  background:radial-gradient(ellipse at 32% 20%,rgba(226,250,255,.7),transparent 35%),linear-gradient(180deg,#9fc7d9 0%,#4b7894 58%,#183b59 100%);
+}
+#snow-globe-overlay .snow-globe-daily-image{
+  transform:scale(1.025);
+  filter:saturate(1.08) contrast(1.08) brightness(.94);
+}
+#snow-globe-overlay .snow-globe-snowfall{
+  opacity:.95;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.98) 1px,transparent 2px),
+    radial-gradient(circle,rgba(255,255,255,.92) 1.2px,transparent 2.4px),
+    radial-gradient(circle,rgba(228,247,255,.98) 1.6px,transparent 2.8px),
+    radial-gradient(circle,rgba(255,255,255,.8) .8px,transparent 1.8px);
+  background-size:29px 37px,53px 61px,79px 83px,107px 97px;
+  animation:snow-globe-flurry 4.2s linear infinite,snow-globe-sparkle 2.8s ease-in-out infinite alternate;
+}
+#snow-globe-overlay .snow-globe-snowfall:after{
+  content:"";position:absolute;left:-8%;right:-8%;bottom:-8%;height:34%;
+  background:
+    radial-gradient(ellipse at 18% 100%,rgba(255,255,255,.98) 0 27%,transparent 28%),
+    radial-gradient(ellipse at 48% 110%,rgba(247,253,255,.96) 0 38%,transparent 39%),
+    radial-gradient(ellipse at 84% 105%,rgba(255,255,255,.98) 0 31%,transparent 32%),
+    linear-gradient(0deg,rgba(244,251,255,.95),rgba(244,251,255,0));
+  filter:drop-shadow(0 -4px 8px rgba(222,245,255,.3));
+}
+#snow-globe-overlay .snow-globe-orb:before{
+  background:
+    radial-gradient(ellipse at 22% 12%,rgba(255,255,255,.7) 0 3%,transparent 16%),
+    linear-gradient(118deg,rgba(255,255,255,.72),rgba(255,255,255,.16) 16%,transparent 36%,transparent 66%,rgba(255,255,255,.16) 84%,rgba(255,255,255,.3));
+}
+#snow-globe-overlay .snow-globe-orb:after{
+  top:7%;left:14%;width:32%;height:11%;
+  background:rgba(255,255,255,.72);filter:blur(9px);
+}
+#snow-globe-overlay .snow-globe-base{
+  width:64%;height:31px;border-radius:6px 6px 17px 17px;
+  background:linear-gradient(90deg,#382619 0%,#936638 13%,#e9c887 27%,#7d512b 48%,#d8b16e 73%,#422b1c 100%);
+}
+#snow-globe-overlay .snow-globe-day-caption{margin-top:31px}
+@keyframes snow-globe-sparkle{
+  0%{opacity:.68;filter:brightness(.9)}
+  100%{opacity:1;filter:brightness(1.2)}
+}
+@media(max-width:600px){
+  #snow-globe-overlay .snow-globe-orb-wrap{width:min(78vw,292px)}
+  #snow-globe-overlay .snow-globe-day-caption{margin-top:29px}
+}
+@media(prefers-reduced-motion:reduce){
+  #snow-globe-overlay .snow-globe-snowfall{animation:none!important}
+}
