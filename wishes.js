@@ -825,6 +825,7 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
   async function updateAuth() {
     const a = auth();
     await loadMyWishReactions(a);
+    render();
     if (editTimer) window.clearInterval(editTimer);
     editTimer = null;
     myWish = null;
