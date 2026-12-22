@@ -621,3 +621,15 @@
 .wishes-dialog .wish-edit-actions button,.wishes-dialog .wish-edit-own{min-height:40px;padding:9px 14px;border:1px solid #e7c77f;border-radius:999px;background:#fff0c8;color:#183149;font-weight:850;cursor:pointer}
 .wishes-dialog .wish-edit-actions button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:600px){.wishes-dialog .wish-edit-actions{display:grid;grid-template-columns:1fr}.wishes-dialog .wish-edit-actions button{width:100%}}
+
+
+/* Guest wish identity field shares the existing accessible form styling. */
+.wishes-dialog #new-year-wish-guest-field{display:grid;gap:8px;margin:0 0 16px}
+.wishes-dialog #new-year-wish-guest-field[hidden]{display:none}
+.wishes-dialog #new-year-wish-guest-field label{display:block;color:#f4dfb2;font-size:14px;font-weight:800}
+.wishes-dialog #new-year-wish-guest-name{
+  width:100%;min-height:46px;padding:12px 14px;box-sizing:border-box;
+  border:1px solid rgba(255,255,255,.28);border-radius:12px;
+  background:#fffefa;color:#183149;font:600 16px/1.4 Inter,system-ui,sans-serif;
+}
+.wishes-dialog #new-year-wish-guest-field small{color:#d1dfeb;font-size:12px;line-height:1.5}
