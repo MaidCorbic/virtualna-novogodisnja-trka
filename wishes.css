@@ -805,7 +805,8 @@
 .wishes-dialog .wish-card::after{display:none}
 .wishes-dialog .wish-card>*{position:relative;z-index:1;min-width:0}
 .wishes-dialog .wish-card-text{
-  position:relative;z-index:2;display:block;max-width:100%;min-width:0;
+  position:relative;z-index:2;display:block;max-width:100%;min-width:0;  display:block!important;height:auto!important;max-height:none!important;
+  overflow:visible!important;-webkit-line-clamp:unset!important;-webkit-box-orient:initial!important;
   margin:12px 0 20px;padding:0;
   white-space:pre-wrap;overflow:visible;overflow-wrap:anywhere;
   word-break:normal;hyphens:auto;line-height:1.35;
