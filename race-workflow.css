@@ -187,3 +187,75 @@ html[data-theme="dark"] #registracijski-obrazac .registration-fields-simple .reg
 #dostava-aktivnosti .registration-field[hidden] {
   display: none !important;
 }
+
+
+/* Participation steps — street-art sequence with a bold route-map identity. */
+#ucesce.race-workflow{
+  --step-accent:#c7f34a;
+  position:relative!important;isolation:isolate!important;
+  padding:clamp(24px,4vw,44px)!important;
+  border:2px solid rgba(199,243,74,.72)!important;border-radius:5px!important;
+  background:
+    radial-gradient(circle at 8% 92%,rgba(255,110,158,.12),transparent 25%),
+    repeating-linear-gradient(0deg,rgba(199,243,74,.035) 0 1px,transparent 1px 15px),
+    linear-gradient(145deg,#102b3c,#071827)!important;
+  box-shadow:9px 9px 0 rgba(0,0,0,.3)!important;
+}
+#ucesce.race-workflow:before{
+  content:"KAKO DO CILJA / 6 POTEZA";
+  position:absolute;top:-12px;left:20px;padding:5px 10px;
+  background:#c7f34a;color:#263d16;border:2px solid #071522;
+  font:950 9px/1.2 Inter,system-ui,sans-serif;letter-spacing:.14em;transform:rotate(-2deg);
+}
+#ucesce .steps-heading .section-kicker{color:#c7f34a!important;font-weight:950!important;letter-spacing:.18em!important}
+#ucesce .steps-heading h2{color:#fff!important;font-weight:1000!important;letter-spacing:-.045em!important}
+#ucesce .steps-grid-six{gap:15px!important;margin-top:28px!important}
+#ucesce .steps-grid-six .step-card{
+  --step-color:#c7f34a;position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  min-height:174px!important;padding:19px!important;border:1px solid color-mix(in srgb,var(--step-color) 65%,#526778)!important;
+  border-top:5px solid var(--step-color)!important;border-radius:3px!important;
+  background:
+    repeating-linear-gradient(135deg,color-mix(in srgb,var(--step-color) 8%,transparent) 0 2px,transparent 2px 12px),
+    linear-gradient(145deg,#163247,#0a1d2b)!important;
+  box-shadow:5px 5px 0 rgba(0,0,0,.28)!important;
+  transition:transform .18s ease,box-shadow .18s ease!important;
+}
+#ucesce .steps-grid-six .step-card:nth-child(2){--step-color:#48dfd0}
+#ucesce .steps-grid-six .step-card:nth-child(3){--step-color:#ffb454}
+#ucesce .steps-grid-six .step-card:nth-child(4){--step-color:#ff6e9e}
+#ucesce .steps-grid-six .step-card:nth-child(5){--step-color:#75b8ff}
+#ucesce .steps-grid-six .step-card:nth-child(6){--step-color:#c7f34a}
+#ucesce .steps-grid-six .step-card:after{
+  content:"";position:absolute;z-index:-1;right:-25px;bottom:-42px;width:110px;height:110px;
+  border:14px solid color-mix(in srgb,var(--step-color) 13%,transparent);border-radius:50%;
+}
+#ucesce .steps-grid-six .step-number{
+  display:grid!important;place-items:center!important;width:43px!important;height:43px!important;
+  border:2px solid #071522!important;outline:2px solid var(--step-color)!important;outline-offset:2px!important;
+  border-radius:2px!important;background:var(--step-color)!important;color:#071522!important;
+  font:1000 12px/1 Inter,system-ui,sans-serif!important;box-shadow:4px 4px 0 rgba(0,0,0,.35)!important;
+}
+#ucesce .steps-grid-six .step-card h3{
+  position:relative!important;margin-top:21px!important;color:#fff!important;
+  font:900 clamp(15px,1.5vw,18px)/1.45 Inter,system-ui,sans-serif!important;
+  letter-spacing:-.02em!important;text-shadow:none!important;
+}
+#ucesce .steps-grid-six .step-card:hover{transform:translate(-2px,-3px)!important;box-shadow:8px 8px 0 rgba(0,0,0,.3)!important}
+#ucesce .race-workflow-quicklinks{gap:10px!important;margin-top:25px!important}
+#ucesce .race-workflow-quicklinks a{
+  border:1px solid rgba(72,223,208,.42)!important;border-left:4px solid #48dfd0!important;
+  border-radius:3px!important;background:rgba(3,15,25,.8)!important;color:#fff!important;
+  box-shadow:4px 4px 0 rgba(0,0,0,.2)!important;
+}
+#ucesce .race-workflow-quicklinks a>span{background:#48dfd0!important;color:#071522!important;border-radius:2px!important;font-weight:950!important}
+#ucesce .race-workflow-quicklinks strong{color:#fff!important}
+#ucesce .race-workflow-quicklinks small{color:#c5d5df!important}
+@media(max-width:760px){
+ #ucesce.race-workflow{padding:20px 14px!important;box-shadow:5px 5px 0 rgba(0,0,0,.3)!important}
+ #ucesce .steps-grid-six{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-top:22px!important}
+ #ucesce .steps-grid-six .step-card{min-height:155px!important;padding:14px 12px!important}
+ #ucesce .steps-grid-six .step-number{width:35px!important;height:35px!important}
+ #ucesce .steps-grid-six .step-card h3{margin-top:17px!important;font-size:13px!important;line-height:1.42!important}
+}
+@media(max-width:390px){#ucesce .steps-grid-six{grid-template-columns:minmax(0,1fr)!important}}
+@media(prefers-reduced-motion:reduce){#ucesce .steps-grid-six .step-card{transition:none!important}}
