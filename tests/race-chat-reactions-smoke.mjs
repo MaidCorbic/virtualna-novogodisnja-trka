@@ -7,6 +7,13 @@ const browser = await chromium.launch({ headless: true });
 
 async function runViewport(viewport, label) {
   const page = await browser.newPage({ viewport });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: async value => { window.__copiedMessage = value; } }
+    });
+  });
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
 
@@ -19,6 +26,21 @@ async function runViewport(viewport, label) {
     assert.ok((await page.evaluate(() => window.__raceChatUnreadEvents)).includes(2), label + ": private unread count is published for the launcher badge");
     await page.locator(".race-chat-dm-open").click();
     await page.locator(".race-chat-dm-message").waitFor({ state: "visible" });
+    assert.equal(await page.locator(".race-chat-dm-day").count(), 1,
+      label + ": private message history has a date separator");
+    assert.ok(await page.locator(".race-chat-dm-message.is-grouped").count() > 0,
+      label + ": consecutive messages are visually grouped");
+    const jumpLatest = page.locator(".race-chat-dm-jump-latest");
+    await jumpLatest.waitFor({ state: "hidden" });
+    await page.locator(".race-chat-dm-feed").evaluate(node => { node.scrollTop = 0; node.dispatchEvent(new Event("scroll")); });
+    await jumpLatest.waitFor({ state: "visible" });
+    await jumpLatest.click();
+    await jumpLatest.waitFor({ state: "hidden" });
+    const lastMessage = page.locator(".race-chat-dm-message").last();
+    await lastMessage.locator(".race-chat-dm-copy").click();
+    assert.equal(await page.evaluate(() => window.__copiedMessage),
+      "Odličan rezultat! Vidimo se na sljedećem treningu.",
+      label + ": message copy control copies only the message text");
 
     const panel = page.locator(".race-messenger-panel");
     const themeToggle = page.locator(".race-messenger-theme-toggle");
