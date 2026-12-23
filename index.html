@@ -1911,6 +1911,176 @@ html[data-palette="dark"] #registracijski-obrazac .registration-field>span{color
  color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;opacity:1!important
 }
 </style>
+
+<style id="activity-submit-street-art-redesign">
+/* ACTIVITY SUBMISSION — deep violet / electric pink / cyan street-art poster. */
+#dostava-aktivnosti.activity-submit-card{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ width:min(1180px,calc(100% - 36px))!important;margin:48px auto!important;
+ padding:clamp(20px,3.5vw,42px)!important;border:3px solid #10131c!important;
+ border-radius:5px 24px 5px 24px!important;
+ background:
+  radial-gradient(circle at 10% 8%,rgba(255,255,255,.09) 0 1px,transparent 2px) 0 0/13px 13px,
+  repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 12px),
+  linear-gradient(140deg,#241b3e 0%,#302047 56%,#182d43 100%)!important;
+ box-shadow:10px 10px 0 #ff68a8,15px 15px 0 rgba(0,0,0,.2)!important;
+ color:#fff!important
+}
+#dostava-aktivnosti.activity-submit-card:before{
+ content:"SUBMIT / YOUR / DISTANCE";position:absolute!important;top:17px!important;right:20px!important;
+ color:rgba(255,255,255,.35)!important;font:950 8px/1 Inter,system-ui,sans-serif!important;
+ letter-spacing:.18em!important;transform:rotate(2deg)!important;pointer-events:none!important
+}
+#dostava-aktivnosti>.registration-card-heading{
+ position:relative!important;overflow:hidden!important;margin:0 0 24px!important;
+ padding:clamp(22px,3vw,34px)!important;border:2px solid #10131c!important;
+ border-radius:4px 18px 4px 18px!important;
+ background:linear-gradient(120deg,#ff68a8 0 9px,transparent 9px),linear-gradient(145deg,#43275a,#24344a)!important;
+ box-shadow:6px 6px 0 #b49aff!important
+}
+#dostava-aktivnosti .registration-card-heading .section-kicker{
+ display:inline-flex!important;padding:8px 11px!important;border:2px solid #10131c!important;
+ border-radius:3px 9px 3px 9px!important;background:#b49aff!important;color:#171321!important;
+ -webkit-text-fill-color:#171321!important;font:950 9px/1.3 Inter,sans-serif!important;letter-spacing:.14em!important;
+ box-shadow:4px 4px 0 #ff68a8!important
+}
+#dostava-aktivnosti .registration-card-heading h2{
+ margin:14px 0 0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ font:950 clamp(28px,4vw,42px)/1.08 Sora,Inter,sans-serif!important;
+ letter-spacing:-.045em!important;text-shadow:4px 4px 0 #a33f82!important
+}
+#dostava-aktivnosti .activity-submit-form,
+#dostava-aktivnosti .activity-submit-form fieldset{
+ min-width:0!important;border:0!important;background:transparent!important;color:#fff!important
+}
+#dostava-aktivnosti .activity-submit-form fieldset{display:grid!important;gap:15px!important;padding:0!important}
+#dostava-aktivnosti #activity-quick-entry{
+ position:relative!important;display:grid!important;gap:13px!important;padding:clamp(19px,3vw,29px)!important;
+ border:2px solid #b49aff!important;border-radius:4px 17px 4px 17px!important;
+ background:linear-gradient(145deg,rgba(180,154,255,.16),rgba(255,104,168,.07)),#1b2038!important;
+ box-shadow:5px 5px 0 rgba(0,0,0,.22)!important
+}
+#dostava-aktivnosti #activity-quick-entry h4{
+ margin:0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ font:950 clamp(20px,2.5vw,27px)/1.2 Sora,Inter,sans-serif!important;letter-spacing:-.025em!important
+}
+#dostava-aktivnosti #activity-quick-entry>p{
+ margin:0!important;color:#e8ddfa!important;-webkit-text-fill-color:#e8ddfa!important;
+ font:600 13px/1.7 Inter,sans-serif!important
+}
+#dostava-aktivnosti .activity-submit-fields{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:14px!important;align-items:stretch!important
+}
+#dostava-aktivnosti .activity-submit-form .registration-field,
+#dostava-aktivnosti .activity-evidence-upload,
+#dostava-aktivnosti .activity-evidence-review,
+#dostava-aktivnosti .activity-submit-form .activity-submit-consents{
+ min-width:0!important;padding:17px!important;border:1px solid rgba(255,255,255,.19)!important;
+ border-left:5px solid #ff68a8!important;border-radius:4px 14px 4px 14px!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035))!important;
+ box-shadow:4px 4px 0 rgba(0,0,0,.2)!important;color:#fff!important
+}
+#dostava-aktivnosti .activity-submit-form .registration-field>span,
+#dostava-aktivnosti .activity-submit-form .registration-field label,
+#dostava-aktivnosti .activity-submit-form label>span{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;
+ font:950 10px/1.5 Inter,system-ui,sans-serif!important;letter-spacing:.075em!important
+}
+#dostava-aktivnosti .activity-submit-form .registration-field small,
+#dostava-aktivnosti .activity-submit-form .activity-distance-help{
+ display:block!important;margin-top:9px!important;color:#e7dff3!important;
+ -webkit-text-fill-color:#e7dff3!important;opacity:1!important;
+ font:600 11px/1.65 Inter,system-ui,sans-serif!important
+}
+#dostava-aktivnosti .activity-submit-form :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:52px!important;
+ margin-top:9px!important;padding:13px 14px!important;border:2px solid #111a27!important;
+ border-radius:4px 11px 4px 11px!important;background:#f4f0ff!important;
+ color:#18253b!important;-webkit-text-fill-color:#18253b!important;caret-color:#18253b!important;
+ font:700 15px/1.45 Inter,system-ui,sans-serif!important;letter-spacing:0!important;
+ box-shadow:4px 4px 0 #48dfd0!important
+}
+#dostava-aktivnosti .activity-submit-form :is(input,textarea)::placeholder{
+ color:#637087!important;-webkit-text-fill-color:#637087!important;opacity:1!important
+}
+#dostava-aktivnosti .activity-submit-form select option{background:#f4f0ff!important;color:#18253b!important}
+#dostava-aktivnosti .activity-submit-form :is(input,select,textarea):focus{
+ outline:3px solid #ff68a8!important;outline-offset:2px!important;border-color:#111a27!important
+}
+#dostava-aktivnosti .activity-submit-form input[type="file"]{
+ width:100%!important;max-width:100%!important;min-height:48px!important;margin-top:9px!important;
+ padding:9px!important;border:2px dashed #b49aff!important;border-radius:4px 11px 4px 11px!important;
+ background:#1a2036!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ font:600 12px/1.5 Inter,sans-serif!important
+}
+#dostava-aktivnosti .activity-submit-form input[type="file"]::file-selector-button{
+ margin-right:10px!important;padding:9px 12px!important;border:2px solid #10131c!important;
+ border-radius:3px 8px 3px 8px!important;background:#b49aff!important;color:#171321!important;
+ font-weight:950!important
+}
+#dostava-aktivnosti .activity-evidence-upload{border-left-color:#48dfd0!important}
+#dostava-aktivnosti .activity-evidence-review{border-left-color:#b49aff!important;background:#1a2036!important}
+#dostava-aktivnosti .activity-evidence-review :is(h3,strong,p,small,span,label){
+ color:#f5efff!important;-webkit-text-fill-color:#f5efff!important
+}
+#dostava-aktivnosti .activity-evidence-review :is(input,button,a){accent-color:#ff68a8!important}
+#dostava-aktivnosti .activity-evidence-review button,
+#dostava-aktivnosti .activity-evidence-review a{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:38px!important;padding:8px 12px!important;border:1px solid #b49aff!important;
+ border-radius:3px 9px 3px 9px!important;background:#302047!important;color:#fff!important;
+ -webkit-text-fill-color:#fff!important;font-weight:850!important
+}
+#dostava-aktivnosti .activity-submit-form .registration-check{
+ display:grid!important;grid-template-columns:20px minmax(0,1fr)!important;gap:10px!important;
+ padding:13px!important;border:1px solid rgba(255,255,255,.2)!important;
+ border-radius:3px 10px 3px 10px!important;background:#1a2036!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:12px!important;line-height:1.6!important
+}
+#dostava-aktivnosti .activity-submit-form .registration-check a{
+ color:#d8ff67!important;-webkit-text-fill-color:#d8ff67!important;font-weight:950!important
+}
+#dostava-aktivnosti .activity-submit-form input[type=checkbox]{
+ width:18px!important;height:18px!important;accent-color:#ff68a8!important
+}
+#dostava-aktivnosti .activity-submit-form button[type=submit],
+#dostava-aktivnosti .activity-submit-form .activity-submit-button,
+#dostava-aktivnosti .activity-submit-form .registration-submit{
+ min-height:56px!important;padding:14px 20px!important;border:2px solid #10131c!important;
+ border-radius:4px 13px 4px 13px!important;background:#ff68a8!important;
+ color:#171321!important;-webkit-text-fill-color:#171321!important;
+ font:950 13px/1.35 Inter,sans-serif!important;letter-spacing:.1em!important;
+ box-shadow:6px 6px 0 #48dfd0!important
+}
+#dostava-aktivnosti .activity-submit-form button[type=submit]:hover{
+ transform:translate(-2px,-2px)!important;box-shadow:8px 8px 0 #48dfd0!important
+}
+#dostava-aktivnosti .activity-submit-form :is(.registration-form-status,#activity-submit-message){
+ color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:750!important;line-height:1.65!important
+}
+#dostava-aktivnosti .activity-submit-result{
+ padding:14px!important;border:2px solid #48dfd0!important;border-radius:4px 12px 4px 12px!important;
+ background:#172d39!important;color:#fff!important
+}
+@media(max-width:760px){
+ #dostava-aktivnosti.activity-submit-card{
+  width:calc(100% - 24px)!important;margin:32px auto!important;padding:19px 13px!important;
+  border-radius:4px 17px 4px 17px!important;box-shadow:6px 6px 0 #ff68a8!important
+ }
+ #dostava-aktivnosti>.registration-card-heading{padding:21px 15px!important;margin-bottom:18px!important}
+ #dostava-aktivnosti .activity-submit-fields{grid-template-columns:minmax(0,1fr)!important;gap:11px!important}
+ #dostava-aktivnosti #activity-quick-entry{padding:18px 13px!important}
+ #dostava-aktivnosti .activity-submit-form .registration-field,
+ #dostava-aktivnosti .activity-evidence-upload,
+ #dostava-aktivnosti .activity-evidence-review{padding:15px 12px!important}
+ #dostava-aktivnosti .activity-submit-form :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){font-size:16px!important}
+ #dostava-aktivnosti .activity-submit-form .registration-field>span{font-size:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #dostava-aktivnosti .activity-submit-form button{transition:none!important}
+}
+</style>
 </head>
 <body>
 
