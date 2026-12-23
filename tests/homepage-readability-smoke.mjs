@@ -28,7 +28,7 @@ try {
         copyFont: parseFloat(getComputedStyle(li.querySelector("p")).fontSize)
       }));
       const dateRows = [...document.querySelectorAll("#rokovi .date-row")].map(li => ({
-        row: rect(li), content: rect(li.children[1]), heading: rect(li.querySelector("h3")), copy: rect(li.querySelector("p")),
+        row: rect(li), marker: rect(li.querySelector(".date-marker")), content: rect(li.children[1]), heading: rect(li.querySelector("h3")), copy: rect(li.querySelector("p")),
         overflow: getComputedStyle(li).overflow, copyFont: parseFloat(getComputedStyle(li.querySelector("p")).fontSize),
         scrollHeight: li.scrollHeight, clientHeight: li.clientHeight
       }));
@@ -68,7 +68,8 @@ try {
 
     for (const row of audit.dateRows) {
       assert.ok(row.row.left >= -1 && row.row.right <= audit.viewport + 1, viewport.name + ": date card stays in viewport");
-      assert.ok(row.content.width > 100 && row.content.left >= row.row.left + 45, viewport.name + ": date content has a full-width text column");
+      assert.ok(row.content.width > 100, viewport.name + ": date content has a full-width text column");
+      assert.ok(row.marker.right + 5 <= row.content.left + 1, viewport.name + ": date marker and text column do not overlap");
       assert.ok(row.content.right <= row.row.right - 8, viewport.name + ": date content stays inside card");
       assert.ok(row.heading.left >= row.row.left + 8 && row.heading.right <= row.row.right - 8, viewport.name + ": date heading stays inside card");
       assert.ok(row.copy.left >= row.row.left + 8 && row.copy.right <= row.row.right - 8, viewport.name + ": date copy stays inside card");
