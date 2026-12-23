@@ -317,3 +317,33 @@
     border-bottom-color: rgba(255,255,255,.2) !important;
   }
 }
+
+
+/* Keep all remaining mobile navigation labels and icons white.
+   Section headings retain their black text on the requested white backplates. */
+@media (max-width: 760px) {
+  .site-header #glavna-navigacija {
+    color: #fff !important;
+  }
+
+  .site-header #glavna-navigacija .nav-mobile-group > a,
+  .site-header #glavna-navigacija .nav-group-settings .nav-tools,
+  .site-header #glavna-navigacija .nav-group-settings .nav-tools > *,
+  .site-header #glavna-navigacija .nav-group-settings .nav-tools button,
+  .site-header #glavna-navigacija .nav-group-settings .nav-tools button *,
+  .site-header #glavna-navigacija .nav-group-settings > .nav-admin {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+
+  .site-header #glavna-navigacija .nav-mobile-group > a svg,
+  .site-header #glavna-navigacija .nav-group-settings .nav-tools svg {
+    color: #fff !important;
+    fill: currentColor !important;
+  }
+
+  .site-header #glavna-navigacija .nav-group-settings .nav-tools .language-picker select option {
+    color: #fff !important;
+    background: #171717 !important;
+  }
+}
