@@ -389,10 +389,28 @@ Deno.serve(async (req: Request) => {
         .upsert({ participant_id: session.participant.id, last_seen_at: new Date().toISOString() }, { onConflict: "participant_id" });
       if (upsertError) throw upsertError;
       const cutoff = new Date(Date.now() - 90 * 1000).toISOString();
-      const { count, error: countError } = await db.from("race_chat_presence")
-        .select("participant_id", { count: "exact", head: true }).gt("last_seen_at", cutoff);
-      if (countError) throw countError;
-      return json(200, { success: true, online_count: count || 0 });
+      const { data: presenceRows, count, error: presenceError } = await db.from("race_chat_presence")
+        .select("participant_id,last_seen_at", { count: "exact" })
+        .gt("last_seen_at", cutoff).order("last_seen_at", { ascending: false }).limit(40);
+      if (presenceError) throw presenceError;
+      const participantIds = [...new Set((presenceRows || []).map(row => row.participant_id))];
+      let onlineParticipants: Array<Record<string, unknown>> = [];
+      if (participantIds.length) {
+        const { data: profiles, error: profilesError } = await db.from("participants")
+          .select("id,bib_number,participant_code,full_name,public_name_consent,chat_avatar_url,chat_profile_public_consent")
+          .eq("registration_status", "approved").in("id", participantIds);
+        if (profilesError) throw profilesError;
+        const profileById = Object.fromEntries((profiles || []).map(profile => [profile.id, profile]));
+        onlineParticipants = participantIds.map(id => profileById[id]).filter(Boolean).map(profile => {
+          const publicName = profile.public_name_consent === true ? String(profile.full_name || "").trim() : "";
+          return {
+            bib_number: profile.bib_number || null,
+            label: publicName || bibLabel(profile.bib_number, profile.participant_code || "učesnik"),
+            avatar_url: profile.chat_profile_public_consent === true ? profile.chat_avatar_url || null : null
+          };
+        });
+      }
+      return json(200, { success: true, online_count: count || 0, online_participants: onlineParticipants });
     }
 
     if (action === "dm_start") {
