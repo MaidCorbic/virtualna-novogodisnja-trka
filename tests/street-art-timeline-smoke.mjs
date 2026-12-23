@@ -30,7 +30,7 @@ try {
         const date = row.querySelector(".hero-timeline-date").getBoundingClientRect();
         const copy = row.querySelector("p").getBoundingClientRect();
         const box = row.getBoundingClientRect();
-        return { dateRight: date.right, copyLeft: copy.left, copyRight: copy.right, rowLeft: box.left, rowRight: box.right };
+        return { dateRight: date.right, dateBottom: date.bottom, copyLeft: copy.left, copyTop: copy.top, copyRight: copy.right, rowLeft: box.left, rowRight: box.right };
       });
       const bounds = [timeline, ...cards, hero].map(node => {
         const rect = node.getBoundingClientRect();
@@ -57,8 +57,13 @@ try {
     assert.ok(audit.heroBackground.includes("28, 39, 41"), check.name + ": hero timeline has the street-art surface");
     assert.ok(audit.heroHeading.left >= -1 && audit.heroHeading.right <= check.width + 1, check.name + ": timeline heading stays inside its panel");
     for (const row of audit.heroRows) {
-      assert.ok(row.dateRight + 4 <= row.copyLeft + 1, check.name + ": date and milestone text never overlap: " + JSON.stringify(row));
-      assert.ok(row.copyRight <= check.width + 1, check.name + ": milestone text stays inside the viewport: " + JSON.stringify(row));
+      if (check.width <= 640) {
+        assert.ok(row.dateBottom + 6 <= row.copyTop + 1, check.name + ": date sits clearly above its milestone text: " + JSON.stringify(row));
+        assert.ok(row.copyLeft >= row.rowLeft + 10, check.name + ": milestone text has card-side breathing room: " + JSON.stringify(row));
+      } else {
+        assert.ok(row.dateRight + 4 <= row.copyLeft + 1, check.name + ": date and milestone text never overlap: " + JSON.stringify(row));
+      }
+      assert.ok(row.copyRight <= row.rowRight + 1, check.name + ": milestone text stays inside its card: " + JSON.stringify(row));
     }
     assert.ok(audit.sectionBackground.includes("21, 29, 32"), check.name + ": full schedule has the street-art surface");
     for (const rect of audit.bounds) {
