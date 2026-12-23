@@ -89,6 +89,125 @@ html[data-theme="dark"] #dostava-aktivnosti .activity-review-note {
   border-color:rgba(198,166,109,.2)!important; background:rgba(198,166,109,.09)!important; color:#e4d3b1!important;
 }
 
+/* Right-side fixed shortcuts: remove the large white/dark pills and retain only clean icons. */
+.a11y-widget .a11y-social-links {
+  right: max(12px,calc((100vw - 1440px)/2))!important;
+  width:48px!important;gap:8px!important;
+}
+.a11y-widget .a11y-social-link,
+.a11y-widget summary {
+  display:grid!important;place-items:center!important;gap:0!important;
+  width:46px!important;min-width:46px!important;height:46px!important;min-height:46px!important;
+  padding:0!important;border:1px solid rgba(198,166,109,.42)!important;border-radius:50%!important;
+  background:transparent!important;color:#d7b978!important;box-shadow:none!important;
+}
+.a11y-widget .a11y-social-icon,.a11y-widget .a11y-widget-icon {
+  display:grid!important;place-items:center!important;flex:0 0 28px!important;
+  width:28px!important;height:28px!important;border:0!important;border-radius:50%!important;
+  background:transparent!important;color:currentColor!important;box-shadow:none!important;
+}
+.a11y-widget .a11y-social-link:hover,.a11y-widget summary:hover {
+  transform:translateY(-2px)!important;background:rgba(198,166,109,.1)!important;
+  border-color:#d7b978!important;box-shadow:none!important;
+}
+.a11y-widget .a11y-social-links {bottom:146px!important}
+@media(max-width:760px) {
+  .a11y-widget .a11y-social-links {right:12px!important;bottom:calc(131px + env(safe-area-inset-bottom,0px))!important;width:46px!important}
+}
+html[data-theme="dark"] .a11y-widget .a11y-social-link,
+html[data-theme="dark"] .a11y-widget summary {background:transparent!important;color:#e2c78f!important}
+
+/* Unified support + participant workflow redesign — desktop and mobile share one visual system. */
+:root {
+  --support-ink:#18334c;
+  --support-muted:#63788c;
+  --support-line:rgba(101,137,165,.24);
+  --support-blue:#1d628f;
+  --support-gold:#c6a66d;
+}
+#dostava-aktivnosti .activity-review-guide {
+  position:relative!important; isolation:isolate!important; overflow:hidden!important;
+  width:100%!important; box-sizing:border-box!important;
+  margin:24px 0 0!important; padding:clamp(24px,3.2vw,38px)!important;
+  border:1px solid rgba(104,148,180,.25)!important; border-radius:22px!important;
+  background:linear-gradient(145deg,#f7fbff 0%,#eef4f9 58%,#f8f6ef 100%)!important;
+  box-shadow:0 18px 44px rgba(17,47,73,.075)!important;
+}
+#dostava-aktivnosti .activity-review-heading {
+  max-width:760px!important; margin:0 auto 25px!important; text-align:center!important;
+}
+#dostava-aktivnosti .activity-review-heading .section-kicker {
+  display:inline-flex!important; align-items:center!important; justify-content:center!important;
+  padding:7px 11px!important; border:1px solid rgba(198,166,109,.38)!important;
+  border-radius:999px!important; background:rgba(198,166,109,.12)!important;
+  color:#8b6b37!important; font-size:9px!important; font-weight:900!important; letter-spacing:.14em!important;
+}
+#dostava-aktivnosti .activity-review-heading h3 {
+  margin:12px 0 9px!important; color:#1a3852!important;
+  font:800 clamp(22px,2.5vw,30px)/1.18 "Sora",sans-serif!important; letter-spacing:-.04em!important;
+}
+#dostava-aktivnosti .activity-review-heading>p {
+  max-width:620px!important; margin:0 auto!important; color:#667c90!important;
+  font-size:13px!important; line-height:1.75!important;
+}
+#dostava-aktivnosti .activity-review-steps {
+  display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:stretch!important; gap:13px!important;
+}
+#dostava-aktivnosti .activity-review-steps article {
+  position:relative!important; display:flex!important; flex-direction:column!important;
+  align-items:flex-start!important; gap:16px!important; min-width:0!important; min-height:190px!important;
+  box-sizing:border-box!important; padding:19px 17px!important;
+  border:1px solid rgba(116,151,177,.25)!important; border-radius:17px!important;
+  background:rgba(255,255,255,.84)!important;
+  box-shadow:0 8px 22px rgba(23,55,80,.045)!important;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+}
+#dostava-aktivnosti .activity-review-steps article>div { min-width:0!important; }
+#dostava-aktivnosti .review-step-number {
+  display:grid!important; place-items:center!important; flex:0 0 42px!important;
+  width:42px!important; height:42px!important; border-radius:13px!important;
+  border:1px solid rgba(198,166,109,.38)!important;
+  background:linear-gradient(145deg,#fff8e9,#f0e1c2)!important; color:#80602f!important;
+  font:900 12px/1 "Sora",sans-serif!important;
+  box-shadow:0 5px 13px rgba(132,98,42,.08)!important;
+}
+#dostava-aktivnosti .activity-review-steps strong {
+  display:block!important; margin:0 0 8px!important; color:#203b54!important;
+  font-size:14px!important; font-weight:850!important; line-height:1.4!important;
+}
+#dostava-aktivnosti .activity-review-steps p {
+  margin:0!important; color:#687d90!important; font-size:12px!important; line-height:1.7!important;
+}
+#dostava-aktivnosti .activity-review-note {
+  display:flex!important; align-items:flex-start!important; gap:11px!important;
+  margin:18px 0 0!important; padding:14px 16px!important;
+  border:1px solid rgba(198,166,109,.24)!important; border-radius:13px!important;
+  background:rgba(198,166,109,.10)!important; color:#705a37!important;
+  font-size:11px!important; line-height:1.7!important;
+}
+@media(hover:hover) {
+  #dostava-aktivnosti .activity-review-steps article:hover {
+    transform:translateY(-3px)!important; border-color:rgba(53,123,166,.42)!important;
+    box-shadow:0 15px 30px rgba(23,55,80,.09)!important;
+  }
+}
+html[data-theme="dark"] #dostava-aktivnosti .activity-review-guide {
+  border-color:rgba(119,164,194,.25)!important;
+  background:linear-gradient(145deg,#172f45,#13283c 62%,#282d35)!important;
+  box-shadow:0 18px 44px rgba(0,0,0,.18)!important;
+}
+html[data-theme="dark"] #dostava-aktivnosti .activity-review-heading h3,
+html[data-theme="dark"] #dostava-aktivnosti .activity-review-steps strong {color:#eef5fb!important}
+html[data-theme="dark"] #dostava-aktivnosti .activity-review-heading>p,
+html[data-theme="dark"] #dostava-aktivnosti .activity-review-steps p {color:#b6c8d7!important}
+html[data-theme="dark"] #dostava-aktivnosti .activity-review-steps article {
+  border-color:rgba(139,174,199,.2)!important; background:rgba(255,255,255,.045)!important;
+}
+html[data-theme="dark"] #dostava-aktivnosti .activity-review-note {
+  border-color:rgba(198,166,109,.2)!important; background:rgba(198,166,109,.09)!important; color:#e4d3b1!important;
+}
+
 /* Problem report: explanatory content left, form right; fields and placeholders align left. */
 #prijavi-problem.issue-report-section {
   display:grid!important; grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr)!important;
@@ -278,58 +397,3 @@ html[data-theme="dark"] #kontakt .contact-mobile-social .contact-social-link {
 html[data-theme="dark"] .a11y-widget .a11y-social-link,
 html[data-theme="dark"] .a11y-widget summary {background:transparent!important;color:#e2c78f!important}
 
-/* One breakpoint changes the column count only; the component design remains identical. */
-@media(max-width:900px) {
-  #dostava-aktivnosti .activity-review-steps {grid-template-columns:repeat(2,minmax(0,1fr))!important}
-}
-@media(max-width:760px) {
-  #prijavi-problem.issue-report-section,#kontakt.contact-section {
-    grid-template-columns:minmax(0,1fr)!important;gap:22px!important;
-    width:calc(100% - 30px)!important;margin:30px auto!important;padding:22px 17px!important;border-radius:20px!important;
-  }
-  #prijavi-problem .issue-report-copy,#kontakt .contact-copy {text-align:left!important}
-  #prijavi-problem .issue-report-copy>p,#kontakt .contact-copy>p {max-width:none!important;font-size:13px!important}
-  #prijavi-problem .issue-report-points {grid-template-columns:minmax(0,1fr)!important;gap:8px!important;margin-top:18px!important}
-  #prijavi-problem .issue-report-card,#kontakt .contact-form-card {padding:19px 15px!important;border-radius:16px!important}
-  #issue-report-form .contact-fields-row,#kontakt #contact-form .contact-fields-row {
-    grid-template-columns:minmax(0,1fr)!important;gap:10px!important;
-  }
-  #dostava-aktivnosti .activity-review-guide {margin-top:18px!important;padding:19px 15px!important;border-radius:18px!important}
-  #dostava-aktivnosti .activity-review-heading {text-align:left!important;margin:0 0 18px!important}
-  #dostava-aktivnosti .activity-review-heading>p {margin:0!important;font-size:12px!important}
-  #dostava-aktivnosti .activity-review-steps {grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
-  #dostava-aktivnosti .activity-review-steps article {
-    display:grid!important;grid-template-columns:42px minmax(0,1fr)!important;align-items:start!important;
-    gap:12px!important;min-height:0!important;padding:14px!important;border-radius:14px!important;
-  }
-  #dostava-aktivnosti .activity-review-steps strong {font-size:13px!important;margin:1px 0 5px!important}
-  #dostava-aktivnosti .activity-review-steps p {font-size:11px!important}
-  #dostava-aktivnosti .activity-review-note {margin-top:13px!important;padding:12px!important}
-  #kontakt .contact-mobile-social {justify-content:flex-start!important}
-  #issue-report-form .contact-field input:not([type="file"]),
-  #issue-report-form .contact-field textarea,
-  #issue-report-form .contact-field select,
-  #kontakt #contact-form input:not([type="checkbox"]):not([type="radio"]),
-  #kontakt #contact-form textarea {font-size:16px!important}
-}
-@media(max-width:390px) {
-  #prijavi-problem.issue-report-section,#kontakt.contact-section {width:calc(100% - 24px)!important;padding:19px 13px!important}
-  #prijavi-problem .issue-report-card,#kontakt .contact-form-card {padding:17px 12px!important}
-}
-@media(prefers-reduced-motion:reduce) {
-  #dostava-aktivnosti .activity-review-steps article,.a11y-widget .a11y-social-link,.a11y-widget summary {transition:none!important}
-}
-
-/* The issue-report form label is deliberately centered; the badge is positioned separately. */
-html body #prijavi-problem .issue-report-card > .contact-form-top {
-  display:flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  text-align:center !important;
-  position:relative !important;
-}
-html body #prijavi-problem .issue-report-card > .contact-form-top > span {
-  position:absolute !important;
-  right:0 !important;
-  top:0 !important;
-}
