@@ -1240,3 +1240,59 @@ html[data-palette="dark"] #rokovi .date-explainer strong { color: #f0d49a !impor
     font-weight: 800 !important;
   }
 }
+
+
+/* Keep the three key event metrics evenly aligned and centered on every viewport. */
+#rokovi .dates-stats.dates-stats-stack {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  justify-items: stretch !important;
+  gap: clamp(6px, 1.2vw, 12px) !important;
+}
+#rokovi .dates-stats-stack .dates-minimum {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  min-height: 96px !important;
+  padding: 12px 8px !important;
+  text-align: center !important;
+}
+#rokovi .dates-stats-stack .dates-minimum > strong,
+#rokovi .dates-stats-stack .dates-minimum > strong.dates-infinity {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: center !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  width: 100% !important;
+  margin: 0 !important;
+  text-align: center !important;
+}
+#rokovi .dates-stats-stack .dates-minimum > span {
+  display: block !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  align-self: center !important;
+  width: 100% !important;
+  margin: 0 !important;
+  text-align: center !important;
+  overflow-wrap: anywhere !important;
+}
+@media (max-width: 420px) {
+  #rokovi .dates-stats.dates-stats-stack {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  #rokovi .dates-stats-stack .dates-minimum {
+    min-height: 88px !important;
+    padding: 10px 4px !important;
+    gap: 7px !important;
+  }
+  #rokovi .dates-stats-stack .dates-minimum > strong { font-size: clamp(19px, 6vw, 24px) !important; }
+  #rokovi .dates-stats-stack .dates-minimum > strong.dates-infinity { font-size: clamp(25px, 7vw, 30px) !important; }
+  #rokovi .dates-stats-stack .dates-minimum > span { font-size: 7px !important; line-height: 1.35 !important; letter-spacing: .025em !important; }
+}
