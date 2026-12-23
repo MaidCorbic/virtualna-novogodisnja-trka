@@ -217,3 +217,67 @@
     transform: none !important;
   }
 }
+
+
+/* Phone-only open-state backdrop and animated hamburger-to-close control. */
+@media (max-width: 760px) {
+  body:has(.site-header .menu-toggle[aria-expanded="true"])::before {
+    content: "";
+    position: fixed;
+    z-index: 1199;
+    inset: 0;
+    display: block;
+    background: rgba(3, 13, 28, .68);
+    -webkit-backdrop-filter: blur(3px) saturate(.82);
+    backdrop-filter: blur(3px) saturate(.82);
+    animation: mobile-menu-backdrop-in .2s ease-out both;
+    pointer-events: auto;
+  }
+
+  .site-header {
+    position: relative !important;
+    z-index: 1200 !important;
+  }
+  .site-header .menu-toggle {
+    position: relative !important;
+    z-index: 1202 !important;
+    overflow: visible !important;
+    gap: 5px !important;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease !important;
+  }
+  .site-header .menu-toggle span {
+    display: block !important;
+    transform-origin: center !important;
+    transition: transform .2s ease, opacity .14s ease, width .2s ease !important;
+  }
+  .site-header .menu-toggle[aria-expanded="true"] {
+    background: linear-gradient(145deg, #a64267, #71365f) !important;
+    border-color: #ffc1df !important;
+    box-shadow: 3px 4px 0 rgba(5, 17, 35, .38), 0 0 0 3px rgba(255, 193, 223, .15) !important;
+  }
+  .site-header .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg) !important;
+  }
+  .site-header .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0 !important;
+    transform: scaleX(.2) !important;
+  }
+  .site-header .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg) !important;
+  }
+  .site-header #glavna-navigacija.is-open {
+    z-index: 1201 !important;
+  }
+}
+@keyframes mobile-menu-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  body:has(.site-header .menu-toggle[aria-expanded="true"])::before,
+  .site-header .menu-toggle,
+  .site-header .menu-toggle span {
+    animation: none !important;
+    transition: none !important;
+  }
+}
