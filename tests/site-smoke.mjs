@@ -382,6 +382,9 @@ async function inspect(label, contextOptions) {
   });
   await page.goto(base, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.waitForTimeout(1200);
+  // The wishes launcher has its own dedicated browser suite; remove the floating
+  // launcher here so it cannot cover unrelated page controls on narrow screens.
+  await page.locator("#wishes-launcher").evaluate(el => el?.remove()).catch(() => {});
 
   // Close the scheduled organizer notice before testing other fixed-position controls.
   const organizerNotice = page.locator("#baric-notice");
@@ -413,6 +416,8 @@ async function inspect(label, contextOptions) {
     await page.waitForTimeout(150);
     const menuToggle = page.locator(".menu-toggle");
     if (await menuToggle.isVisible() && await menuToggle.getAttribute("aria-expanded") !== "true") await menuToggle.click();
+    // Close the full-screen mobile menu before continuing with form and history-book controls.
+    if (await menuToggle.isVisible() && await menuToggle.getAttribute("aria-expanded") === "true") await menuToggle.click();
   }
   if (label === "desktop" || label === "mobile-390") {
     await page.locator("#tuzla-history-book").scrollIntoViewIfNeeded();
