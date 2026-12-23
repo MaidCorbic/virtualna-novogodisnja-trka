@@ -877,3 +877,10 @@
   .wishes-dialog .wish-reaction{transition:none}
   .wishes-dialog .wish-reaction:hover:not(:disabled){transform:none}
 }
+
+
+/* Keep the floating dismiss control off compact touch layouts. */
+@media(max-width:900px){.wishes-launcher-dismiss{display:none!important}}
+
+/* Keep the close control above the decorative wishes heading layer. */
+.wishes-dialog .new-year-wishes > .wishes-dialog-close{z-index:20;pointer-events:auto}
