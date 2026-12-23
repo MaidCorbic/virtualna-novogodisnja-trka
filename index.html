@@ -813,6 +813,7 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./registration-opening-contrast.css?v=20261223-03"><noscript><link rel="stylesheet" href="./registration-opening-contrast.css?v=20261223-01"></noscript>
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./rules-street-art.css?v=20261223-01"><noscript><link rel="stylesheet" href="./rules-street-art.css?v=20261223-01"></noscript>
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./participant-zone-functional-v2.css?v=20261223-01"><noscript><link rel="stylesheet" href="./participant-zone-functional-v2.css?v=20261223-01"></noscript>
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="./participant-zone-mobile-finish.css?v=20261223-01"><noscript><link rel="stylesheet" href="./participant-zone-mobile-finish.css?v=20261223-01"></noscript>
   <script src="./participant-zone-functional-v2.js?v=20261223-01" defer></script>
 </head>
 <body>
@@ -1400,37 +1401,37 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
         <a class="participant-action participant-action-register" href="#registracijski-obrazac">
           <span class="participant-action-number">01 · PRIJAVA</span>
           <strong>Prijava učesnika</strong>
-          <span class="participant-action-description">Unesi osnovne podatke i započni svoj izazov.</span>
+          <span class="participant-action-description">Unesi osnovne podatke, potvrdi prijavu i pripremi se za svoj novogodišnji sportski izazov.</span>
           <span class="participant-action-cta">Popuni prijavu</span>
         </a>
         <a class="participant-action participant-action-activity" href="#dostava-aktivnosti">
           <span class="participant-action-number">02 · DOSTAVA AKTIVNOSTI</span>
           <strong>Pošalji aktivnost</strong>
-          <span class="participant-action-description">Dostavi ostvarene kilometre i dokaz aktivnosti.</span>
+          <span class="participant-action-description">Odaberi vrstu aktivnosti, unesi pređenu udaljenost i pošalji podatke kako bi organizatori mogli pregledati tvoj rezultat.</span>
           <span class="participant-action-cta">Pošalji aktivnost</span>
         </a>
         <a class="participant-action participant-action-status" href="#provjera-statusa">
           <span class="participant-action-number">03 · PRAĆENJE NAPRETKA</span>
           <strong>Prati svoj napredak</strong>
-          <span class="participant-action-description">Pregledaj status prijave i odobrene kilometre.</span>
+          <span class="participant-action-description">U svakom trenutku provjeri da li je prijava obrađena, koje su aktivnosti odobrene i koliko kilometara ti je priznato.</span>
           <span class="participant-action-cta">Provjeri napredak</span>
         </a>
         <a class="participant-action participant-action-award" href="./medal.html">
           <span class="participant-action-number">04 · DIGITALNO PRIZNANJE</span>
           <strong>Preuzmi priznanje</strong>
-          <span class="participant-action-description">Provjeri dostupnost medalje i personalizovane diplome.</span>
+          <span class="participant-action-description">Pogledaj digitalnu medalju i preuzmi personalizovanu diplomu kada ispuniš uslove za završetak izazova.</span>
           <span class="participant-action-cta">Otvori priznanje</span>
         </a>
         <a class="participant-action participant-action-rules" href="#pravila">
           <span class="participant-action-number">05 · PRAVILA I ROKOVI</span>
           <strong>Pravila i rokovi</strong>
-          <span class="participant-action-description">Provjeri uslove, datume i važne informacije prije slanja aktivnosti.</span>
+          <span class="participant-action-description">Prije prijave rezultata pročitaj uslove učešća, dozvoljene aktivnosti, važne datume i krajnje rokove.</span>
           <span class="participant-action-cta">Pogledaj pravila</span>
         </a>
         <a class="participant-action participant-action-help" href="#pitanja">
           <span class="participant-action-number">06 · POMOĆ I PODRŠKA</span>
           <strong>Pronađi odgovor</strong>
-          <span class="participant-action-description">Brzo pronađi odgovore na česta pitanja i načine kontakta.</span>
+          <span class="participant-action-description">Pronađi objašnjenja za prijavu, slanje dokaza i praćenje rezultata, a po potrebi saznaj kako kontaktirati organizatore.</span>
           <span class="participant-action-cta">Otvori pitanja</span>
         </a>
       </nav>
@@ -2583,6 +2584,12 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
     } catch (error) {
       console.warn("Javni poredak trenutno nije dostupan.", error);
     }
+    // The public activity gallery is covered by mobile smoke checks; initialize it directly rather than waiting for viewport observer timing.
+    try {
+      await import("./activity-gallery.js?v=20261222-04");
+    } catch (error) {
+      console.warn("Galerija aktivnosti trenutno nije dostupna.", error);
+    }
     // Load data-heavy features shortly before their sections enter the viewport.
     const jobs = [
       { selector: ".community-stats", sources: ["./public-data.js?v=20261205-01"] },
@@ -2591,7 +2598,6 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
       { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261223-03"] },
       // Activity form is initialized statically below; it must not depend on scroll observer timing.
       { selector: "#activity-feed", sources: ["./activity-feed.js?v=20261205-01"] },
-      { selector: "#activity-gallery", sources: ["./activity-gallery.js?v=20261222-04"] },
       { selector: "[data-community-goal]", sources: ["./community-goal.js?v=20261203-04"] },
       { selector: "#volonteri", sources: ["./community-features.js?v=20261203-03"] },
       { selector: "#event-calendar-grid", sources: ["./public-community.js?v=20261215-02"] }
