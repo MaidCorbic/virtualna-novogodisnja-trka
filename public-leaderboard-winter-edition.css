@@ -1928,3 +1928,35 @@ html[data-theme="light"] body #glavni-sadrzaj #rezultati #poredak.public-leaderb
   html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(6){width:14%!important}
 }
 
+/* CI-stable public leaderboard presentation: keep the heading/control axis centered. */
+html body #poredak.public-leaderboard > .leaderboard-heading{
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  width:100%!important;text-align:center!important;
+}
+html body #poredak.public-leaderboard > .leaderboard-heading > div:first-child{
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  width:100%!important;text-align:center!important;
+}
+html body #poredak.public-leaderboard > .leaderboard-heading h3{
+  display:block!important;width:max-content!important;max-width:100%!important;
+  margin-inline:auto!important;text-align:center!important;
+}
+html body #poredak.public-leaderboard .leaderboard-controls{
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  width:min(100%,560px)!important;max-width:560px!important;
+  margin-inline:auto!important;text-align:center!important;
+}
+html body #poredak.public-leaderboard .leaderboard-sort-switch{
+  width:100%!important;
+}
+html body #poredak .leaderboard-table thead th{
+  background:#173b59!important;
+  background-color:#173b59!important;
+  background-image:none!important;
+  color:#f2c66d!important;
+  -webkit-text-fill-color:#f2c66d!important;
+}
+
