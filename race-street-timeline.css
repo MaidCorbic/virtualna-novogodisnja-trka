@@ -1,0 +1,442 @@
+/* Street-art race timeline — bold event identity with a mobile-first reading path. */
+:root {
+  --race-ink: #101519;
+  --race-panel: #171f22;
+  --race-paper: #f4f0e6;
+  --race-lime: #d8ff3f;
+  --race-cyan: #4ce2d0;
+  --race-pink: #ff5b91;
+  --race-orange: #ff9b42;
+}
+#pocetak .hero-timeline {
+  position: relative !important;
+  isolation: isolate !important;
+  width: 100% !important;
+  max-width: 510px !important;
+  min-width: 0 !important;
+  margin-inline: auto 0 !important;
+  padding: clamp(19px, 2.5vw, 29px) !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(216,255,63,.38) !important;
+  border-radius: 4px 22px 5px 22px !important;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(255,91,145,.19) 0 2px, transparent 3px 100%),
+    radial-gradient(circle at 12% 92%, rgba(76,226,208,.18) 0 2px, transparent 3px 100%),
+    repeating-linear-gradient(132deg, rgba(255,255,255,.025) 0 1px, transparent 1px 7px),
+    linear-gradient(145deg, #1c2729 0%, #101719 58%, #202326 100%) !important;
+  box-shadow: 12px 13px 0 rgba(0,0,0,.2), 0 22px 52px rgba(0,0,0,.24) !important;
+}
+#pocetak .hero-timeline::before {
+  content: "TUZLA / 2027" !important;
+  position: absolute !important;
+  top: 17px !important;
+  right: 17px !important;
+  padding: 5px 8px !important;
+  transform: rotate(4deg) !important;
+  border: 1px solid rgba(76,226,208,.7) !important;
+  color: var(--race-cyan) !important;
+  font: 900 8px/1 Inter, sans-serif !important;
+  letter-spacing: .16em !important;
+}
+#pocetak .hero-timeline-heading {
+  position: relative !important;
+  z-index: 1 !important;
+  margin: 0 0 20px !important;
+  padding: 0 104px 14px 0 !important;
+  border-bottom: 1px dashed rgba(216,255,63,.32) !important;
+}
+#pocetak .hero-timeline-kicker {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 25px !important;
+  margin: 0 0 10px !important;
+  padding: 5px 9px !important;
+  transform: rotate(-2deg) !important;
+  background: var(--race-lime) !important;
+  color: #172019 !important;
+  font: 950 9px/1.2 Inter, sans-serif !important;
+  letter-spacing: .16em !important;
+}
+#pocetak .hero-timeline-heading h2 {
+  margin: 0 !important;
+  color: #fff !important;
+  font: 950 clamp(21px,2.5vw,29px)/1.05 "Sora",Inter,sans-serif !important;
+  letter-spacing: -.055em !important;
+  text-transform: uppercase !important;
+  text-wrap: balance !important;
+}
+#pocetak .hero-timeline-list {
+  position: relative !important;
+  display: grid !important;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+#pocetak .hero-timeline-list::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 18px !important;
+  bottom: 20px !important;
+  left: 17px !important;
+  width: 2px !important;
+  background: repeating-linear-gradient(to bottom,var(--race-lime) 0 7px,transparent 7px 12px) !important;
+  opacity: .8 !important;
+}
+#pocetak .hero-timeline-list li {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 36px minmax(0,1fr) !important;
+  align-items: center !important;
+  gap: 0 12px !important;
+  min-width: 0 !important;
+  padding: 8px 0 13px !important;
+}
+#pocetak .hero-timeline-list li:last-child { padding-bottom: 0 !important; }
+#pocetak .hero-timeline-date {
+  position: relative !important;
+  z-index: 1 !important;
+  display: grid !important;
+  grid-column: 1 !important;
+  grid-row: 1 / span 2 !important;
+  place-items: center !important;
+  width: 35px !important;
+  height: 35px !important;
+  border: 2px solid var(--race-ink) !important;
+  border-radius: 4px 11px 4px 11px !important;
+  outline: 1px solid var(--race-lime) !important;
+  transform: rotate(-5deg) !important;
+  background: var(--race-lime) !important;
+  color: #151c16 !important;
+  font: 950 9px/1 Inter,sans-serif !important;
+  font-variant-numeric: tabular-nums !important;
+  text-align: center !important;
+}
+#pocetak .hero-timeline-day { display: block !important; }
+#pocetak .hero-timeline-list li:nth-child(2) .hero-timeline-date {
+  outline-color: var(--race-cyan) !important;
+  background: var(--race-cyan) !important;
+}
+#pocetak .hero-timeline-list li:nth-child(3) .hero-timeline-date {
+  outline-color: var(--race-pink) !important;
+  background: var(--race-pink) !important;
+}
+#pocetak .hero-timeline-list li p {
+  grid-column: 2 !important;
+  grid-row: 1 / span 2 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  color: #f3f1e9 !important;
+  font: 750 12px/1.5 Inter,sans-serif !important;
+  letter-spacing: .005em !important;
+  text-align: left !important;
+  overflow-wrap: anywhere !important;
+}
+
+/* Full schedule: a compact two-column street poster on desktop. */
+#rokovi.dates-section {
+  position: relative !important;
+  isolation: isolate !important;
+  display: grid !important;
+  grid-template-columns: minmax(250px,.72fr) minmax(0,1.28fr) !important;
+  align-items: start !important;
+  gap: clamp(22px,3.5vw,48px) !important;
+  width: min(1240px,calc(100% - 48px)) !important;
+  max-width: 1240px !important;
+  margin: clamp(42px,6vw,82px) auto !important;
+  padding: clamp(23px,3.4vw,42px) !important;
+  border: 1px solid rgba(216,255,63,.38) !important;
+  border-radius: 5px 28px 5px 28px !important;
+  background:
+    radial-gradient(circle at 8% 10%,rgba(216,255,63,.12) 0 2px,transparent 3px 100%),
+    radial-gradient(circle at 94% 84%,rgba(255,91,145,.13) 0 2px,transparent 3px 100%),
+    repeating-linear-gradient(132deg,rgba(255,255,255,.018) 0 1px,transparent 1px 8px),
+    linear-gradient(145deg,#151d20,#0e1518 72%,#1b2223) !important;
+  box-shadow: 14px 15px 0 rgba(0,0,0,.12),0 22px 52px rgba(0,0,0,.12) !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  scroll-margin-top: 92px !important;
+}
+#rokovi .dates-intro {
+  position: relative !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#rokovi .dates-intro > .section-kicker {
+  display: inline-flex !important;
+  min-height: 27px !important;
+  margin: 0 0 16px !important;
+  padding: 6px 10px !important;
+  transform: rotate(-2deg) !important;
+  border: 0 !important;
+  border-radius: 2px !important;
+  background: var(--race-lime) !important;
+  color: #152019 !important;
+  font: 950 9px/1.2 Inter,sans-serif !important;
+  letter-spacing: .16em !important;
+}
+#rokovi .dates-intro > h2 {
+  max-width: 12ch !important;
+  margin: 0 0 15px !important;
+  color: #fff !important;
+  font: 950 clamp(32px,4vw,51px)/.99 "Sora",Inter,sans-serif !important;
+  letter-spacing: -.065em !important;
+  text-transform: uppercase !important;
+  text-wrap: balance !important;
+}
+#rokovi .dates-intro > h2 em {
+  color: var(--race-lime) !important;
+  font-style: normal !important;
+  text-shadow: 3px 3px 0 rgba(255,91,145,.45) !important;
+}
+#rokovi .dates-intro > p {
+  max-width: 48ch !important;
+  margin: 0 !important;
+  color: #d4ded9 !important;
+  font: 500 13px/1.8 Inter,sans-serif !important;
+  text-align: left !important;
+}
+#rokovi .dates-intro > p strong { color: #fff !important; font-weight: 700 !important; }
+#rokovi .dates-stats.dates-stats-stack {
+  display: grid !important;
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  gap: 8px !important;
+  margin: 22px 0 0 !important;
+}
+#rokovi .dates-stats-stack .dates-minimum {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+  min-height: 83px !important;
+  padding: 11px 9px !important;
+  border: 1px solid rgba(216,255,63,.24) !important;
+  border-radius: 3px 11px 3px 11px !important;
+  background: rgba(255,255,255,.055) !important;
+  box-shadow: none !important;
+  text-align: left !important;
+  box-sizing: border-box !important;
+}
+#rokovi .dates-minimum > strong,
+#rokovi .dates-minimum > strong.dates-infinity {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 2px !important;
+  margin: 0 !important;
+  color: var(--race-lime) !important;
+  font: 950 24px/1 "Sora",Inter,sans-serif !important;
+  letter-spacing: -.06em !important;
+}
+#rokovi .dates-minimum > strong small { color: var(--race-cyan) !important; font-size: .45em !important; }
+#rokovi .dates-minimum > span {
+  color: #d5ded9 !important;
+  font: 750 8px/1.4 Inter,sans-serif !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+}
+#rokovi .date-timeline {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  align-content: start !important;
+  gap: 13px !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#rokovi .date-row,
+#rokovi .date-row.featured,
+#rokovi .date-row.date-main-path,
+#rokovi .date-row.date-extended-path,
+#rokovi .date-row.date-finish-path {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 43px minmax(0,1fr) !important;
+  align-items: start !important;
+  gap: 0 12px !important;
+  min-width: 0 !important;
+  min-height: 100% !important;
+  margin: 0 !important;
+  padding: 17px 15px !important;
+  border: 1px solid rgba(216,255,63,.24) !important;
+  border-radius: 3px 16px 3px 16px !important;
+  background:
+    repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 1px,transparent 1px 8px),
+    linear-gradient(145deg,#20292b,#161e21) !important;
+  box-shadow: inset 3px 0 0 var(--race-lime),0 9px 22px rgba(0,0,0,.13) !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+#rokovi .date-row.date-main-path { box-shadow: inset 3px 0 0 var(--race-lime),0 9px 22px rgba(0,0,0,.13) !important; }
+#rokovi .date-row.date-extended-path { box-shadow: inset 3px 0 0 var(--race-cyan),0 9px 22px rgba(0,0,0,.13) !important; }
+#rokovi .date-row.date-finish-path { box-shadow: inset 3px 0 0 var(--race-pink),0 9px 22px rgba(0,0,0,.13) !important; }
+#rokovi .date-row > .date-marker {
+  position: static !important;
+  display: grid !important;
+  grid-column: 1 !important;
+  grid-row: 1 / span 20 !important;
+  place-items: center !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: rotate(-6deg) !important;
+  border: 2px solid #101719 !important;
+  border-radius: 4px 10px 4px 10px !important;
+  outline: 1px solid var(--race-lime) !important;
+  background: var(--race-lime) !important;
+  color: #11191a !important;
+  box-shadow: none !important;
+  font: 950 10px/1 Inter,sans-serif !important;
+  z-index: 1 !important;
+}
+#rokovi .date-row.date-extended-path > .date-marker { outline-color: var(--race-cyan) !important; background: var(--race-cyan) !important; }
+#rokovi .date-row.date-finish-path > .date-marker { outline-color: var(--race-pink) !important; background: var(--race-pink) !important; }
+#rokovi .date-row > div:not(.date-marker) {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+#rokovi .date-row .date-path-chip {
+  display: inline-flex !important;
+  max-width: 100% !important;
+  margin: 0 0 8px !important;
+  padding: 5px 8px !important;
+  transform: rotate(-1deg) !important;
+  border: 0 !important;
+  border-radius: 2px !important;
+  background: var(--race-lime) !important;
+  color: #172019 !important;
+  font: 950 8px/1.3 Inter,sans-serif !important;
+  letter-spacing: .08em !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+#rokovi .date-row .date-type {
+  display: block !important;
+  margin: 0 0 7px !important;
+  color: var(--race-cyan) !important;
+  font: 900 8px/1.45 Inter,sans-serif !important;
+  letter-spacing: .12em !important;
+  text-align: left !important;
+  overflow-wrap: anywhere !important;
+}
+#rokovi .date-row h3 {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 0 9px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #fff !important;
+  font: 900 clamp(15px,1.35vw,19px)/1.35 "Sora",Inter,sans-serif !important;
+  letter-spacing: -.035em !important;
+  text-align: left !important;
+  font-variant-numeric: tabular-nums !important;
+  overflow-wrap: anywhere !important;
+}
+#rokovi .date-row p {
+  max-width: 62ch !important;
+  margin: 0 !important;
+  color: #cbd5d1 !important;
+  font: 450 11px/1.7 Inter,sans-serif !important;
+  text-align: left !important;
+  overflow-wrap: anywhere !important;
+}
+#rokovi .date-row p strong { color: #fff !important; font-weight: 800 !important; }
+#rokovi .date-explainer {
+  grid-column: 1 / -1 !important;
+  margin: 0 !important;
+  padding: 14px 16px !important;
+  border: 1px dashed rgba(216,255,63,.45) !important;
+  border-left: 4px solid var(--race-orange) !important;
+  border-radius: 3px 12px 3px 12px !important;
+  background: rgba(255,255,255,.055) !important;
+  color: #d9e1dc !important;
+  font: 500 11px/1.7 Inter,sans-serif !important;
+}
+#rokovi .date-explainer strong { color: var(--race-lime) !important; }
+
+/* Dark mode is intentionally identical: this is a fixed, high-contrast event poster. */
+html[data-theme="dark"] #rokovi.dates-section,
+html[data-palette="dark"] #rokovi.dates-section { color-scheme: dark !important; }
+@media (max-width: 980px) {
+  #rokovi.dates-section {
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 22px !important;
+    width: min(880px,calc(100% - 32px)) !important;
+  }
+  #rokovi .dates-intro > h2 { max-width: 17ch !important; }
+  #rokovi .dates-intro > p { max-width: 70ch !important; }
+  #rokovi .date-timeline { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+}
+@media (max-width: 640px) {
+  #pocetak .hero-timeline {
+    max-width: none !important;
+    margin: 20px 0 0 !important;
+    padding: 17px !important;
+    border-radius: 4px 17px 4px 17px !important;
+    box-shadow: 7px 8px 0 rgba(0,0,0,.18) !important;
+  }
+  #pocetak .hero-timeline-heading { margin-bottom: 13px !important; padding-right: 94px !important; }
+  #pocetak .hero-timeline-heading h2 { font-size: clamp(19px,6vw,25px) !important; }
+  #pocetak .hero-timeline-list li { grid-template-columns: 34px minmax(0,1fr) !important; gap: 0 10px !important; padding: 7px 0 11px !important; }
+  #pocetak .hero-timeline-date { width: 32px !important; height: 32px !important; font-size: 8px !important; }
+  #pocetak .hero-timeline-list::before { left: 15px !important; }
+  #pocetak .hero-timeline-list li p { font-size: 11px !important; line-height: 1.45 !important; }
+  #rokovi.dates-section {
+    width: calc(100% - 28px) !important;
+    margin: 34px auto !important;
+    padding: 20px 16px !important;
+    gap: 19px !important;
+    border-radius: 4px 20px 4px 20px !important;
+  }
+  #rokovi .dates-intro > h2 { font-size: clamp(30px,9vw,40px) !important; }
+  #rokovi .dates-intro > p { font-size: 12px !important; line-height: 1.7 !important; }
+  #rokovi .dates-stats.dates-stats-stack { grid-template-columns: repeat(3,minmax(0,1fr)) !important; gap: 6px !important; margin-top: 17px !important; }
+  #rokovi .dates-stats-stack .dates-minimum { min-height: 76px !important; padding: 9px 7px !important; gap: 5px !important; }
+  #rokovi .dates-minimum > strong,
+  #rokovi .dates-minimum > strong.dates-infinity { font-size: 21px !important; }
+  #rokovi .dates-minimum > span { font-size: 7px !important; line-height: 1.35 !important; letter-spacing: .035em !important; }
+  #rokovi .date-timeline { grid-template-columns: minmax(0,1fr) !important; gap: 10px !important; }
+  #rokovi .date-row,
+  #rokovi .date-row.featured,
+  #rokovi .date-row.date-main-path,
+  #rokovi .date-row.date-extended-path,
+  #rokovi .date-row.date-finish-path {
+    grid-template-columns: 35px minmax(0,1fr) !important;
+    gap: 0 10px !important;
+    padding: 14px 12px !important;
+    min-height: 0 !important;
+  }
+  #rokovi .date-row > .date-marker { width: 30px !important; min-width: 30px !important; height: 30px !important; min-height: 30px !important; font-size: 9px !important; }
+  #rokovi .date-row .date-type { font-size: 7.5px !important; letter-spacing: .09em !important; }
+  #rokovi .date-row h3 { font-size: 15px !important; line-height: 1.3 !important; }
+  #rokovi .date-row p { font-size: 10.5px !important; line-height: 1.65 !important; }
+  #rokovi .date-explainer { padding: 12px 13px !important; font-size: 10px !important; }
+}
+@media (max-width: 360px) {
+  #pocetak .hero-timeline::before { top: 13px !important; right: 12px !important; font-size: 7px !important; }
+  #pocetak .hero-timeline-heading { padding-right: 82px !important; }
+  #rokovi.dates-section { padding-inline: 13px !important; }
+  #rokovi .dates-stats-stack .dates-minimum { padding-inline: 5px !important; }
+  #rokovi .dates-minimum > span { font-size: 6.5px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pocetak .hero-timeline *,
+  #rokovi .date-timeline * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
