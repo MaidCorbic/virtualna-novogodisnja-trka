@@ -1470,7 +1470,146 @@ html[data-palette="dark"] #registracijski-obrazac .registration-field>span{color
 @media(prefers-reduced-motion:reduce){
  #registracijski-obrazac .registration-submit,#issue-report-form .contact-submit,#kontakt #contact-form .contact-submit{transition:none!important}
 }
-\n</style>\n</head>
+\n</style>\n
+<style id="organizer-drag-and-editorial-pass">
+/* ORGANIZER EDITORIAL + TRUE POINTER DRAG */
+#organizator .organizer-story-subsection{
+ background:
+  radial-gradient(circle at 100% 0,rgba(72,223,208,.10),transparent 38%),
+  repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 1px,transparent 1px 10px),
+  rgba(5,17,24,.58)!important;
+}
+#organizator .organizer-story-subsection > p{
+ max-width:66ch!important;margin:0 0 17px!important;
+ color:#d7e2e6!important;font:500 14px/1.85 Inter,system-ui,sans-serif!important;
+ text-align:left!important;letter-spacing:.005em!important
+}
+#organizator .organizer-story-subsection > p.organizer-lead{
+ margin:0 0 19px!important;padding:13px 15px!important;
+ border-left:4px solid #c7f34a!important;
+ background:linear-gradient(90deg,rgba(199,243,74,.10),rgba(199,243,74,.015))!important;
+ color:#fff!important;font-size:15px!important;font-weight:750!important
+}
+#organizator .organizer-manifesto{
+ position:relative!important;display:flex!important;flex-direction:column!important;gap:9px!important;
+ margin:22px 0 3px!important;padding:19px 17px 16px!important;overflow:hidden!important;
+ border:1px solid rgba(255,180,84,.55)!important;border-left:5px solid #ffb454!important;
+ background:
+  linear-gradient(115deg,rgba(255,180,84,.13),transparent 72%),
+  repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 11px),
+  #101e27!important;
+ box-shadow:5px 5px 0 rgba(0,0,0,.28)!important;transform:rotate(-.25deg)!important
+}
+#organizator .organizer-manifesto:after{
+ content:"RUN / YOUR / WAY";position:absolute!important;right:-9px!important;bottom:1px!important;
+ color:rgba(255,180,84,.10)!important;font:950 23px/.9 Sora,Inter,sans-serif!important;
+ letter-spacing:-.07em!important;transform:rotate(-10deg)!important;pointer-events:none!important
+}
+#organizator .organizer-manifesto-kicker{
+ color:#ffb454!important;font:950 8px/1.3 Inter,sans-serif!important;letter-spacing:.18em!important
+}
+#organizator .organizer-manifesto strong{
+ position:relative!important;z-index:1!important;color:#fff!important;
+ font:950 clamp(15px,2vw,21px)/1.2 Sora,Inter,sans-serif!important;letter-spacing:-.025em!important
+}
+#organizator .organizer-manifesto strong:nth-of-type(2){color:#c7f34a!important}
+#organizator .organizer-manifesto-footer{
+ position:relative!important;z-index:1!important;margin-top:5px!important;color:#a8bdc4!important;
+ font:850 8px/1.4 Inter,sans-serif!important;letter-spacing:.13em!important
+}
+#organizator .organizer-run-carousel{
+ padding:3px 0 2px!important
+}
+#organizator .organizer-run-carousel-top>span{
+ display:inline-flex!important;align-items:center!important;gap:8px!important;
+ padding:7px 10px!important;border:1px solid rgba(199,243,74,.35)!important;
+ background:rgba(199,243,74,.07)!important;color:#d7ff63!important;
+ font-size:8px!important;letter-spacing:.15em!important
+}
+#organizator .organizer-run-carousel-top>span:before{
+ content:"";width:7px!important;height:7px!important;border-radius:50%!important;
+ background:#c7f34a!important;box-shadow:0 0 10px #c7f34a!important
+}
+#organizator .organizer-run-track{
+ grid-auto-columns:minmax(0,calc((100% - 28px)/2.15))!important;
+ padding:10px 9px 17px!important;margin:0 -9px!important;
+ cursor:grab!important;touch-action:pan-y!important;user-select:none!important;
+ -webkit-user-select:none!important;overscroll-behavior-x:contain!important;
+ scroll-snap-type:x mandatory!important
+}
+#organizator .organizer-run-track.is-grabbing{
+ cursor:grabbing!important;scroll-snap-type:none!important;scroll-behavior:auto!important
+}
+#organizator .organizer-run-track.is-grabbing .organizer-run-card{
+ pointer-events:none!important;transform:scale(.985) rotate(-.25deg)!important
+}
+#organizator .organizer-run-card{
+ min-height:244px!important;padding:17px 15px 15px!important;
+ border:1px solid color-mix(in srgb,var(--run-accent) 48%,transparent)!important;
+ border-bottom:5px solid var(--run-accent)!important;
+ border-radius:5px 18px 5px 18px!important;
+ background:
+  radial-gradient(circle at 100% 0,color-mix(in srgb,var(--run-accent) 18%,transparent),transparent 48%),
+  linear-gradient(150deg,#1b303a,#101d26 78%)!important;
+ box-shadow:5px 6px 0 rgba(0,0,0,.28)!important;
+ transition:transform .2s ease,box-shadow .2s ease!important
+}
+#organizator .organizer-run-card:nth-child(odd){transform:rotate(-.7deg)!important}
+#organizator .organizer-run-card:nth-child(even){transform:rotate(.7deg)!important}
+#organizator .organizer-run-card:hover{
+ transform:translateY(-4px) rotate(0)!important;box-shadow:7px 10px 0 rgba(0,0,0,.3)!important
+}
+#organizator .organizer-run-card:before{
+ height:7px!important;opacity:1!important;
+ background:repeating-linear-gradient(135deg,var(--run-accent) 0 10px,rgba(0,0,0,.22) 10px 15px)!important
+}
+#organizator .organizer-run-card-index{
+ display:inline-flex!important;align-items:center!important;min-height:22px!important;
+ margin:2px 0 20px!important;padding:5px 7px!important;
+ border:1px solid color-mix(in srgb,var(--run-accent) 55%,transparent)!important;
+ background:color-mix(in srgb,var(--run-accent) 10%,transparent)!important;
+ font-size:8px!important;letter-spacing:.15em!important
+}
+#organizator .organizer-run-card>strong{
+ margin:0 0 12px!important;font-size:clamp(34px,4vw,48px)!important;
+ line-height:.9!important;text-shadow:2px 3px 0 rgba(0,0,0,.28)!important
+}
+#organizator .organizer-run-card>strong.run-card-time{font-size:clamp(28px,3.2vw,40px)!important}
+#organizator .organizer-run-card h4{
+ max-width:23ch!important;margin:0 0 9px!important;font-size:12px!important;line-height:1.4!important;
+ text-transform:uppercase!important;letter-spacing:.015em!important
+}
+#organizator .organizer-run-card p{
+ max-width:34ch!important;font-size:10px!important;line-height:1.7!important;color:#d0dce1!important
+}
+#organizator .organizer-run-card-mark{
+ display:grid!important;place-items:center!important;width:27px!important;height:27px!important;
+ margin:auto 0 0 auto!important;border:1px solid var(--run-accent)!important;
+ border-radius:50%!important;background:color-mix(in srgb,var(--run-accent) 10%,transparent)!important
+}
+#organizator .organizer-run-carousel-hint{
+ margin:8px 0 0!important;font-size:8px!important;letter-spacing:.12em!important
+}
+#organizator .organizer-run-carousel-hint:after{
+ content:"· MOŽEŠ I POVUĆI MIŠEM";color:#c7f34a!important
+}
+@media(max-width:640px){
+ #organizator .organizer-story-subsection > p{font-size:13px!important;line-height:1.8!important}
+ #organizator .organizer-story-subsection > p.organizer-lead{font-size:14px!important}
+ #organizator .organizer-manifesto{padding:17px 13px 14px!important}
+ #organizator .organizer-manifesto strong{font-size:15px!important}
+ #organizator .organizer-run-track{grid-auto-columns:minmax(0,84%)!important;gap:12px!important}
+ #organizator .organizer-run-card{min-height:222px!important;padding:16px 14px!important}
+ #organizator .organizer-run-card>strong{font-size:40px!important}
+ #organizator .organizer-run-card>strong.run-card-time{font-size:31px!important}
+ #organizator .organizer-run-card h4{font-size:12px!important}
+ #organizator .organizer-run-card p{font-size:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #organizator .organizer-run-card{transition:none!important}
+}
+</style>
+</head>
 <body>
 
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -2775,10 +2914,16 @@ html[data-palette="dark"] #registracijski-obrazac .registration-field>span{color
         <h2 id="organizer-title">Ne mjeri se samo <em>vrijeme na cilju.</em></h2>
         <div class="organizer-subsection organizer-story-subsection">
           <h3 class="organizer-subsection-heading">PUT KOJI SE GRADI KORAK PO KORAK</h3>
-        <p class="organizer-lead">Maid Čorbić je rekreativni trkač iz Tuzle koji je svoj put gradio korak po korak — od prvih cestovnih trka do dugih izdržljivostnih izazova. Njegova priča podsjeća da svako ima svoj tempo i da je svaki lični cilj vrijedan poštovanja.</p>
-        <p>Na tom putu zabilježio je 5 kilometara na Tuzlanskom maratonu, polumaraton u Jablanici ispod dva sata i Gračanica Trail izazov od 22,5 kilometara. Svaka od tih trka donijela je novo iskustvo, ljude i razlog da nastavi dalje.</p>
-        <p>U oktobru 2025. završio je svoj prvi maraton upravo u Tuzli. Do cilja je stigao za 5:02:27. Nije bio među prvima, ali je ostao na stazi i završio ono zbog čega je došao. Podrška volontera, policije i Hitne pomoći bila je dio priče koja je pokazala da maraton nije samo borba sa štopericom nego i zajedništvo.</p>
-        <p>Danas tu ideju prenosi i u Virtualnu novogodišnju trku: otvoren sportski izazov u kojem se učesnici ne porede samo po brzini, već se ohrabruju da postave vlastiti cilj, zabilježe svoj napredak i budu dio zajednice — bez obzira na to odakle trče.</p>
+        <p class="organizer-lead">Iza svakog kilometra stoji odluka da se krene. Maid Čorbić, rekreativni trkač iz Tuzle, svoj je put gradio postepeno — od prvih cestovnih kilometara do izazova koji traže strpljenje, upornost i vjeru u vlastiti tempo.</p>
+        <p>Trkački put obilježili su različiti tereni i distance: 5 kilometara na Tuzlanskom maratonu, polumaraton u Jablanici završen za manje od dva sata i 22,5 kilometara na Gračanica Trailu. Svaka trka donijela je novu lekciju — o pripremi, granicama i ljudima koji bodre uz stazu.</p>
+        <p>U oktobru 2025. stigao je i najveći dotadašnji izazov: prvi maraton, upravo u Tuzli. Cilj je prešao za 5:02:27. To nije priča o poziciji na tabeli, nego o odluci da se istraje do kraja. Podrška volontera, policije i Hitne pomoći podsjetila je koliko je zajedništvo važno u sportu.</p>
+        <p>Iz tog iskustva nastala je i ideja Virtualne novogodišnje trke — prostora u kojem svako može odabrati svoj izazov, pratiti vlastiti napredak i podijeliti radost kretanja. Nije važno da li trčiš, hodaš ili tek praviš prve korake. Važno je da cilj bude tvoj.</p>
+        <div class="organizer-manifesto" role="note" aria-label="Vrijednosti Virtualne novogodišnje trke">
+          <span class="organizer-manifesto-kicker">SUŠTINA CIJELE PRIČE</span>
+          <strong>NE MORAMO IĆI ISTIM TEMPOM.</strong>
+          <strong>MOŽEMO STIĆI DO SVOG CILJA.</strong>
+          <span class="organizer-manifesto-footer">LIČNI NAPREDAK · PODRŠKA · ZAJEDNIŠTVO</span>
+        </div>
         </div>
 
         <div class="organizer-subsection organizer-stats-subsection">
@@ -3435,6 +3580,9 @@ html[data-palette="dark"] #registracijski-obrazac .registration-field>span{color
   const next = root?.querySelector("[data-run-next]");
   const count = root?.querySelector(".organizer-run-carousel-count");
   if (!cards.length || !prev || !next || !count) return;
+  let pointerStart = null;
+  let moved = false;
+  let suppressClick = false;
   const update = () => {
    const nearest = cards.reduce((best, card, index) => {
     const distance = Math.abs(card.offsetLeft - track.scrollLeft - track.offsetLeft);
@@ -3449,6 +3597,45 @@ html[data-palette="dark"] #registracijski-obrazac .registration-field>span{color
    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
    track.scrollBy({left:direction * (card.getBoundingClientRect().width + gap),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
   };
+  track.addEventListener("pointerdown", event => {
+   if (event.pointerType === "mouse" && event.button !== 0) return;
+   pointerStart = {x:event.clientX,scrollLeft:track.scrollLeft,pointerId:event.pointerId};
+   moved = false;
+   track.classList.add("is-grabbing");
+   if (event.pointerType === "mouse") event.preventDefault();
+   try { track.setPointerCapture(event.pointerId); } catch (_) {}
+  });
+  track.addEventListener("pointermove", event => {
+   if (!pointerStart || pointerStart.pointerId !== event.pointerId) return;
+   const delta = event.clientX - pointerStart.x;
+   if (Math.abs(delta) > 5) moved = true;
+   if (moved) {
+    track.scrollLeft = pointerStart.scrollLeft - delta;
+    if (event.pointerType === "mouse") event.preventDefault();
+   }
+  });
+  const finishDrag = event => {
+   if (!pointerStart || (event && pointerStart.pointerId !== event.pointerId)) return;
+   track.classList.remove("is-grabbing");
+   if (moved) {
+    suppressClick = true;
+    window.setTimeout(() => { suppressClick = false; }, 0);
+   }
+   pointerStart = null;
+  };
+  track.addEventListener("pointerup", finishDrag);
+  track.addEventListener("pointercancel", finishDrag);
+  track.addEventListener("lostpointercapture", finishDrag);
+  track.addEventListener("click", event => {
+   if (!suppressClick) return;
+   event.preventDefault();
+   event.stopPropagation();
+   suppressClick = false;
+  }, true);
+  track.addEventListener("keydown", event => {
+   if (event.key === "ArrowRight") { event.preventDefault(); move(1); }
+   if (event.key === "ArrowLeft") { event.preventDefault(); move(-1); }
+  });
   prev.addEventListener("click", () => move(-1));
   next.addEventListener("click", () => move(1));
   track.addEventListener("scroll", update, {passive:true});
