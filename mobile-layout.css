@@ -2376,3 +2376,12 @@ input[type="checkbox"] {
     z-index: 1201 !important;
   }
 }
+
+/* Keep the compact mobile header pinned while the page scrolls. */
+@media (max-width: 760px) {
+  html body .site-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 5000 !important;
+  }
+}
