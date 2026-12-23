@@ -1935,3 +1935,95 @@ html body #provjera-statusa.participant-status-card > #participant-status-messag
 @media(prefers-reduced-motion:reduce){
  #organizator .organizer-contact-link,#organizator .organizer-story-links a{transition:none!important}
 }
+
+
+/* FINAL ORGANIZER PASS — white editorial title, right-aligned master toggle,
+   and independent street-art toggles for each organizer subsection. */
+#glavni-sadrzaj > section#organizator.section-collapse-enabled{
+  position:relative!important;padding-top:clamp(72px,7vw,92px)!important
+}
+#glavni-sadrzaj > section#organizator.section-collapse-enabled > .section-collapse-toggle{
+  position:absolute!important;top:20px!important;right:clamp(18px,4vw,54px)!important;left:auto!important;
+  z-index:35!important;display:inline-flex!important;width:auto!important;min-width:116px!important;
+  min-height:42px!important;margin:0!important;padding:10px 16px!important;
+  border:2px solid #101719!important;border-radius:3px 12px 3px 12px!important;
+  color:#101719!important;-webkit-text-fill-color:#101719!important;
+  box-shadow:5px 5px 0 #080f12,0 8px 18px rgba(0,0,0,.24)!important;
+  font:950 10px/1.1 Inter,system-ui,sans-serif!important;letter-spacing:.14em!important;
+  transform:rotate(-1deg)!important
+}
+#glavni-sadrzaj > section#organizator.section-collapse-enabled > .section-collapse-toggle:hover{
+  transform:translate(-2px,-2px) rotate(1deg)!important;
+  box-shadow:7px 7px 0 #080f12,0 11px 22px rgba(0,0,0,.28)!important
+}
+#glavni-sadrzaj > section#organizator.section-collapse-enabled.section-is-collapsed{
+  min-height:76px!important;max-height:88px!important;padding:12px 18px!important;
+  border:2px solid #48dfd0!important;border-radius:4px!important;
+  background:repeating-linear-gradient(135deg,rgba(72,223,208,.08) 0 2px,transparent 2px 12px),#122532!important;
+  box-shadow:5px 5px 0 rgba(0,0,0,.3)!important
+}
+#glavni-sadrzaj > section#organizator.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle{
+  position:relative!important;top:auto!important;right:auto!important;left:auto!important;
+  width:100%!important;min-height:48px!important;margin:0!important;
+  background:linear-gradient(135deg,#79f5e6,#36d6c5)!important;
+  box-shadow:3px 3px 0 #080f12!important;transform:none!important
+}
+#organizator .organizer-copy h2,
+#organizator .organizer-copy h2 em,
+#organizator .organizer-subsection-heading{
+  color:#fff!important;-webkit-text-fill-color:#fff!important
+}
+#organizator .organizer-copy h2 em{
+  text-decoration:underline!important;text-decoration-color:#c7f34a!important;text-decoration-thickness:4px!important;
+  text-underline-offset:7px!important
+}
+#organizator .organizer-subsection{
+  position:relative!important;min-width:0!important;margin:20px 0!important;
+  padding:18px 16px 15px!important;border:1px solid rgba(72,223,208,.38)!important;
+  border-left:4px solid #c7f34a!important;border-radius:3px!important;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 1px,transparent 1px 9px),rgba(5,17,24,.48)!important;
+  box-shadow:4px 4px 0 rgba(0,0,0,.2)!important
+}
+#organizator .organizer-stats-subsection{border-left-color:#48dfd0!important}
+#organizator .organizer-links-subsection{border-left-color:#ff6e9e!important}
+#organizator .organizer-subsection-heading{
+  max-width:calc(100% - 140px)!important;margin:0 0 14px!important;padding:0!important;
+  font:950 11px/1.35 Sora,Inter,sans-serif!important;letter-spacing:.08em!important;
+  text-transform:uppercase!important
+}
+#organizator .organizer-subsection .panel-collapse-toggle{
+  position:absolute!important;top:12px!important;right:12px!important;z-index:5!important;
+  min-width:102px!important;min-height:34px!important;margin:0!important;padding:8px 11px!important;
+  border:2px solid #101719!important;border-radius:3px 9px 3px 9px!important;
+  color:#101719!important;-webkit-text-fill-color:#101719!important;
+  font:950 8px/1.1 Inter,system-ui,sans-serif!important;letter-spacing:.12em!important;
+  box-shadow:3px 3px 0 #080f12!important;transform:rotate(1deg)!important
+}
+#organizator .organizer-subsection .panel-collapse-toggle:hover{
+  transform:translate(-2px,-2px) rotate(-1deg)!important
+}
+#organizator .organizer-subsection.panel-is-collapsed{
+  min-height:72px!important;padding:14px 14px!important;border-color:rgba(72,223,208,.65)!important;
+  background:linear-gradient(135deg,rgba(72,223,208,.12),rgba(199,243,74,.06)),#10232d!important
+}
+#organizator .organizer-subsection.panel-is-collapsed > :not(.panel-collapse-toggle):not(.organizer-subsection-heading){
+  display:none!important
+}
+#organizator .organizer-subsection.panel-is-collapsed .organizer-subsection-heading{
+  max-width:calc(100% - 128px)!important;margin:7px 0 0!important;color:#fff!important
+}
+#organizator .organizer-subsection.panel-is-collapsed .panel-collapse-toggle{
+  top:50%!important;right:12px!important;transform:translateY(-50%)!important
+}
+@media(max-width:640px){
+ #glavni-sadrzaj > section#organizator.section-collapse-enabled{padding-top:78px!important}
+ #glavni-sadrzaj > section#organizator.section-collapse-enabled > .section-collapse-toggle{
+   top:14px!important;right:16px!important;min-width:108px!important;min-height:40px!important
+ }
+ #organizator .organizer-subsection{margin:16px 0!important;padding:16px 12px 13px!important}
+ #organizator .organizer-subsection-heading{max-width:100%!important;padding-right:0!important;font-size:10px!important}
+ #organizator .organizer-subsection .panel-collapse-toggle{position:relative!important;top:auto!important;right:auto!important;display:inline-flex!important;margin:0 0 12px auto!important}
+ #organizator .organizer-subsection.panel-is-collapsed{min-height:70px!important;padding:12px!important}
+ #organizator .organizer-subsection.panel-is-collapsed .panel-collapse-toggle{position:absolute!important;top:50%!important;right:10px!important;margin:0!important}
+ #organizator .organizer-subsection.panel-is-collapsed .organizer-subsection-heading{max-width:calc(100% - 122px)!important;margin:7px 0 0!important}
+}
