@@ -7,6 +7,7 @@ const achievementCss = await readFile(new URL("../achievement-medals-premium.css
 const leaderboardJs = await readFile(new URL("../event-extras.js", import.meta.url), "utf8");
 const indexHtml = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const datesCss = await readFile(new URL("../support-dates.css", import.meta.url), "utf8");
+const registrationContrastCss = await readFile(new URL("../registration-opening-contrast.css", import.meta.url), "utf8");
 
 assert.match(migration, /get_public_rankings\([\s\S]*p_period text default 'all'/i,
   "public ranking RPC exposes an optional period without changing existing default behavior");
@@ -45,13 +46,15 @@ assert.ok(!indexHtml.includes("\\n  <link rel=\"stylesheet\""),
   "homepage head does not contain a visible literal backslash-n before stylesheet links");
 assert.ok(indexHtml.includes("support-dates.css?v=20261223-03"),
   "homepage loads the refreshed date-section stylesheet");
-assert.ok(datesCss.includes("#rokovi .date-row.date-registration {") &&
-  datesCss.includes("background: linear-gradient(135deg, #173f5d 0%, #102f49 100%) !important;"),
+assert.ok(indexHtml.includes("registration-opening-contrast.css?v=20261223-01"),
+  "final registration contrast stylesheet is loaded after the other page styles");
+assert.ok(registrationContrastCss.includes("#rokovi .date-row.date-registration {") &&
+  registrationContrastCss.includes("background: linear-gradient(135deg, #173f5d 0%, #102f49 100%) !important;"),
   "registration opening card has a high-contrast navy background");
-assert.ok(datesCss.includes("#rokovi .date-registration .date-type {") &&
-  datesCss.includes("color: #ffffff !important;\n  font-weight: 950 !important;"),
+assert.ok(registrationContrastCss.includes("#rokovi .date-registration .date-type,") &&
+  registrationContrastCss.includes("color: #ffffff !important;\n  font-weight: 900 !important;"),
   "registration opening label is bold white");
-assert.ok(datesCss.includes("#rokovi .date-registration h3 {") &&
-  datesCss.includes("color: #ffffff !important;\n  font-weight: 900 !important;"),
-  "registration opening date is bold white");
+assert.ok(registrationContrastCss.includes("#rokovi .date-registration p {") &&
+  registrationContrastCss.includes("color: #eaf3f9 !important;\n  font-weight: 700 !important;"),
+  "registration opening description is readable and bold");
 console.log("PASS leaderboard backend migration contract");
