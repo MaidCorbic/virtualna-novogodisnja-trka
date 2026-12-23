@@ -410,7 +410,7 @@ Deno.serve(async (req: Request) => {
           };
         });
       }
-      return json(200, { success: true, online_count: count || 0, online_participants: onlineParticipants });
+      return json(200, { success: true, online_count: onlineParticipants.length, online_participants: onlineParticipants });
     }
 
     if (action === "dm_start") {
