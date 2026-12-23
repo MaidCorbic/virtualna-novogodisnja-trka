@@ -142,11 +142,8 @@ function ensureLeaderboardExpandButton() {
 function updateLeaderboardVisibility() {
   if (!leaderboardBody) return;
   ensureLeaderboardExpandButton();
-  const rows = [...leaderboardBody.querySelectorAll("tr.leaderboard-participant-row")];
-  rows.forEach((row) => {
-    row.hidden = false;
-    row.style.removeProperty("display");
-  });
+  // Filter visibility is owned by applyLeaderboardFilters(). Never unhide rows here:
+  // this function also runs after filtered loads and was undoing filters on mobile.
   if (!leaderboardExpandButton) return;
   const labels = localeCopy();
   const remaining = leaderboardHasMore;
@@ -533,7 +530,37 @@ function ensureLeaderboardFilters() {
   }[language] || { search: "Pretraži učesnike", club: "Svi klubovi", status: "Svi rezultati", finishers: "Finisheri · 4+ km", active: "S aktivnostima", new: "Novi učesnici", period: "Period", allTime: "Cijeli događaj", last7: "Posljednjih 7 dana", last30: "Posljednjih 30 dana", showing: "Prikazano", of: "od učitanih učesnika", empty: "Nema učesnika za odabrane filtere.", reset: "Poništi filtere" };
   leaderboardFilterHost = document.createElement("div");
   leaderboardFilterHost.className = "leaderboard-smart-filters";
-  leaderboardFilterHost.innerHTML = '<label class="leaderboard-filter-search"><span class="sr-only"></span><input type="search" autocomplete="off" /></label><label class="leaderboard-filter-club"><span class="sr-only"></span><select></select></label><label class="leaderboard-filter-status"><span class="sr-only"></span><select></select></label><label class="leaderboard-filter-km"><span class="sr-only">Minimalno kilometara</span><select aria-label="Minimalno kilometara"></select></label><label class="leaderboard-filter-activities"><span class="sr-only">Minimalno aktivnosti</span><select aria-label="Minimalno aktivnosti"></select></label><label class="leaderboard-filter-period"><span class="sr-only">Period rang-liste</span><select aria-label="Period rang-liste"></select></label><button type="button" class="leaderboard-filter-reset"></button><p class="leaderboard-filter-count" aria-live="polite"></p>';
+  leaderboardFilterHost.setAttribute("aria-label", language === "en" ? "Leaderboard filters" : language === "de" ? "Ranglistenfilter" : "Filter rang-liste");
+  leaderboardFilterHost.innerHTML = '<div class="leaderboard-filters-heading"><div><span class="leaderboard-filters-eyebrow">RANG-LISTA</span><strong class="leaderboard-filters-title">Pronađi učesnika</strong><span class="leaderboard-filters-subtitle">Suzi rezultate prema učesniku, klubu i ostvarenim rezultatima.</span></div><span class="leaderboard-filters-mark" aria-hidden="true">⌕</span></div><div class="leaderboard-filter-grid"><label class="leaderboard-filter-search" data-filter-label="Pretraga"><input type="search" autocomplete="off" /></label><label class="leaderboard-filter-club" data-filter-label="Klub"><select></select></label><label class="leaderboard-filter-status" data-filter-label="Rezultat"><select></select></label><label class="leaderboard-filter-km" data-filter-label="Kilometri"><select aria-label="Minimalno kilometara"></select></label><label class="leaderboard-filter-activities" data-filter-label="Aktivnosti"><select aria-label="Minimalno aktivnosti"></select></label><label class="leaderboard-filter-period" data-filter-label="Period"><select aria-label="Period rang-liste"></select></label></div><div class="leaderboard-filter-footer"><p class="leaderboard-filter-count" aria-live="polite"></p><button type="button" class="leaderboard-filter-reset"></button></div>';
+  const filterStyle = document.createElement("style");
+  filterStyle.dataset.leaderboardFilterStyles = "true";
+  filterStyle.textContent = `
+    .leaderboard-smart-filters{position:relative;isolation:isolate;margin:18px 0 16px;padding:clamp(16px,2.2vw,24px);border:1px solid rgba(193,151,79,.32);border-radius:22px;background:linear-gradient(135deg,rgba(16,43,67,.98),rgba(22,58,83,.96) 58%,rgba(28,67,88,.96));box-shadow:0 16px 38px rgba(4,19,33,.18);color:#f7f3e9;overflow:hidden}
+    .leaderboard-smart-filters:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#d7ae62,#f0d59a 48%,#a97832);pointer-events:none}
+    .leaderboard-filters-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+    .leaderboard-filters-heading>div{display:grid;gap:4px;min-width:0}
+    .leaderboard-filters-eyebrow{font-size:10px;font-weight:900;letter-spacing:.19em;color:#e2bd78}
+    .leaderboard-filters-title{font-family:Georgia,serif;font-size:clamp(20px,2.3vw,27px);line-height:1.15;color:#fff;font-weight:700}
+    .leaderboard-filters-subtitle{font-size:12px;line-height:1.5;color:rgba(245,243,235,.72)}
+    .leaderboard-filters-mark{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border:1px solid rgba(231,197,132,.4);border-radius:15px;color:#e7c584;font-size:30px;line-height:1;background:rgba(255,255,255,.06)}
+    .leaderboard-filter-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px}
+    .leaderboard-filter-grid>label{display:flex;flex-direction:column;gap:7px;min-width:0;color:#e6c98e}
+    .leaderboard-filter-grid>label:before{content:attr(data-filter-label);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,225,188,.82)}
+    .leaderboard-filter-search{grid-column:span 12}
+    .leaderboard-filter-club,.leaderboard-filter-status{grid-column:span 6}
+    .leaderboard-filter-km,.leaderboard-filter-activities,.leaderboard-filter-period{grid-column:span 4}
+    .leaderboard-filter-grid input,.leaderboard-filter-grid select{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:46px;margin:0;padding:0 13px;border:1px solid rgba(226,198,147,.27);border-radius:12px;background:#f8f7f2;color:#18334b;font:600 14px/1.2 inherit;outline:none;box-shadow:0 2px 8px rgba(0,0,0,.08);color-scheme:light}
+    .leaderboard-filter-grid input::placeholder{color:#667789;opacity:1}
+    .leaderboard-filter-grid input:focus,.leaderboard-filter-grid select:focus{border-color:#e4c17f;box-shadow:0 0 0 3px rgba(228,193,127,.2)}
+    .leaderboard-filter-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(235,216,181,.17)}
+    .leaderboard-filter-count{margin:0;color:#f0d49d;font-size:12px;font-weight:700;line-height:1.4}
+    .leaderboard-filter-reset{min-height:38px;padding:8px 14px;border:1px solid rgba(231,197,132,.45);border-radius:10px;background:rgba(255,255,255,.07);color:#f6e6c7;font:700 12px/1.2 inherit;cursor:pointer;white-space:nowrap}
+    .leaderboard-filter-reset:hover{background:rgba(255,255,255,.14);border-color:#e7c584}
+    .leaderboard-smart-filters [hidden]{display:none!important}
+    @media(max-width:640px){.leaderboard-smart-filters{margin:14px 0;padding:16px 13px;border-radius:17px}.leaderboard-filters-heading{margin-bottom:15px}.leaderboard-filters-mark{flex-basis:40px;width:40px;height:40px;border-radius:13px}.leaderboard-filters-subtitle{max-width:29ch;font-size:11px}.leaderboard-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 9px}.leaderboard-filter-search,.leaderboard-filter-club,.leaderboard-filter-status,.leaderboard-filter-period{grid-column:1/-1}.leaderboard-filter-km,.leaderboard-filter-activities{grid-column:span 1}.leaderboard-filter-grid>label{gap:6px}.leaderboard-filter-grid input,.leaderboard-filter-grid select{height:44px;padding:0 10px;font-size:13px}.leaderboard-filter-footer{align-items:flex-start;flex-direction:column;gap:10px}.leaderboard-filter-reset{width:100%;min-height:42px}.leaderboard-filter-count{font-size:11px}}
+    @media(prefers-reduced-motion:no-preference){.leaderboard-filter-grid input,.leaderboard-filter-grid select,.leaderboard-filter-reset{transition:border-color .16s ease,box-shadow .16s ease,background .16s ease}}
+  `;
+  if (!document.querySelector("style[data-leaderboard-filter-styles]")) document.head.append(filterStyle);
   const search = leaderboardFilterHost.querySelector('input[type="search"]');
   const club = leaderboardFilterHost.querySelector(".leaderboard-filter-club select");
   const status = leaderboardFilterHost.querySelector(".leaderboard-filter-status select");
@@ -541,6 +568,12 @@ function ensureLeaderboardFilters() {
   const activityMinimum = leaderboardFilterHost.querySelector(".leaderboard-filter-activities select");
   const period = leaderboardFilterHost.querySelector(".leaderboard-filter-period select");
   const reset = leaderboardFilterHost.querySelector(".leaderboard-filter-reset");
+  const heading = leaderboardFilterHost.querySelector(".leaderboard-filters-title");
+  const subtitle = leaderboardFilterHost.querySelector(".leaderboard-filters-subtitle");
+  if (heading) heading.textContent = language === "en" ? "Find a participant" : language === "de" ? "Teilnehmende finden" : "Pronađi učesnika";
+  if (subtitle) subtitle.textContent = language === "en" ? "Narrow results by participant, club and verified performance." : language === "de" ? "Ergebnisse nach Person, Verein und bestätigten Leistungen filtern." : "Suzi rezultate prema učesniku, klubu i ostvarenim rezultatima.";
+  const filterLabels = { search: language === "en" ? "Search" : language === "de" ? "Suche" : "Pretraga", club: language === "en" ? "Club" : language === "de" ? "Verein" : "Klub", status: language === "en" ? "Result" : language === "de" ? "Ergebnis" : "Rezultat", km: language === "en" ? "Distance" : language === "de" ? "Distanz" : "Kilometri", activities: language === "en" ? "Activities" : language === "de" ? "Aktivitäten" : "Aktivnosti", period: language === "en" ? "Period" : language === "de" ? "Zeitraum" : "Period" };
+  Object.entries({ ".leaderboard-filter-search": filterLabels.search, ".leaderboard-filter-club": filterLabels.club, ".leaderboard-filter-status": filterLabels.status, ".leaderboard-filter-km": filterLabels.km, ".leaderboard-filter-activities": filterLabels.activities, ".leaderboard-filter-period": filterLabels.period }).forEach(([selector,label]) => leaderboardFilterHost.querySelector(selector)?.setAttribute("data-filter-label", label));
   search.placeholder = labels.search;
   search.setAttribute("aria-label", labels.search);
   club.setAttribute("aria-label", labels.club);
@@ -604,6 +637,7 @@ function applyLeaderboardFilters() {
     const minActivities = Number(leaderboardFilterHost?.querySelector(".leaderboard-filter-activities select")?.value || 0);
     const show = matchesSearch && matchesClub && matchesStatus && Number(row.dataset.km || 0) >= minKm && Number(row.dataset.activities || 0) >= minActivities;
     row.hidden = !show;
+    row.style.display = show ? "" : "none";
     if (show) visible += 1;
   });
   const labels = { bs: { showing: "Prikazano", of: "od učitanih učesnika", empty: "Nema učesnika za odabrane filtere." }, en: { showing: "Showing", of: "loaded participants", empty: "No participants match these filters." }, de: { showing: "Angezeigt", of: "geladene Teilnehmende", empty: "Keine Teilnehmenden für diese Filter." } }[document.documentElement.lang] || { showing: "Prikazano", of: "od učitanih učesnika", empty: "Nema učesnika za odabrane filtere." };
