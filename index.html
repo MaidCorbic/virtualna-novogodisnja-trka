@@ -828,77 +828,24 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
     html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-sort-switch{width:100%!important}
   </style>
 
-  <style id="street-art-section-cards">
-    /* Match the dates and route/map boxes to the Rules street-art identity. */
-    #rokovi.dates-section{border:2px solid rgba(72,223,208,.72)!important;border-radius:5px!important;background:radial-gradient(circle at 92% 8%,rgba(255,180,84,.13),transparent 24%),repeating-linear-gradient(135deg,rgba(72,223,208,.035) 0 2px,transparent 2px 14px),linear-gradient(145deg,#102b3c,#081b2a)!important;box-shadow:9px 9px 0 rgba(0,0,0,.32)!important}
-    #rokovi .dates-intro{background:transparent!important;box-shadow:none!important;border:0!important}
-    #rokovi .dates-intro .section-kicker{display:inline-flex!important;padding:6px 10px!important;background:#c7f34a!important;color:#172019!important;font-weight:950!important;transform:rotate(-2deg)}
-    #rokovi .dates-intro h2,#rokovi .dates-intro h2 em{color:#fff!important;-webkit-text-fill-color:#fff!important}
-    #rokovi .dates-intro p,#rokovi .dates-intro p strong{color:#d5e2e9!important}
-    #rokovi .dates-minimum{border:1px solid rgba(72,223,208,.48)!important;border-left:5px solid #48dfd0!important;border-radius:3px!important;background:rgba(3,15,25,.76)!important;box-shadow:4px 4px 0 rgba(0,0,0,.22)!important}
-    #rokovi .dates-minimum:nth-child(2){border-left-color:#ffb454!important;border-color:rgba(255,180,84,.48)!important}
-    #rokovi .dates-minimum:nth-child(3){border-left-color:#c7f34a!important;border-color:rgba(199,243,74,.48)!important}
-    #rokovi .dates-minimum strong{color:#fff!important}#rokovi .dates-minimum strong small{color:#48dfd0!important}#rokovi .dates-minimum>span{color:#d0dee8!important}
-    #rokovi .date-timeline{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
-    #rokovi .date-row{--date-accent:#48dfd0;display:grid!important;grid-template-columns:54px minmax(0,1fr)!important;align-items:start!important;gap:15px!important;min-width:0!important;padding:19px!important;border:1px solid color-mix(in srgb,var(--date-accent) 55%,#496174)!important;border-left:6px solid var(--date-accent)!important;border-radius:3px!important;background:linear-gradient(110deg,color-mix(in srgb,var(--date-accent) 8%,transparent),transparent 48%),rgba(3,15,25,.84)!important;box-shadow:5px 5px 0 rgba(0,0,0,.25)!important}
-    #rokovi .date-row:nth-of-type(2){--date-accent:#c7f34a}#rokovi .date-row:nth-of-type(3){--date-accent:#ffb454}#rokovi .date-row:nth-of-type(4){--date-accent:#ff6e9e}#rokovi .date-row:nth-of-type(5){--date-accent:#48dfd0}
-    #rokovi .date-marker{display:grid!important;place-items:center!important;width:43px!important;height:48px!important;border:2px solid #071522!important;outline:2px solid var(--date-accent)!important;outline-offset:2px;background:var(--date-accent)!important;color:#071522!important;font-weight:950!important}
-    #rokovi .date-type{color:var(--date-accent)!important;font-weight:950!important;letter-spacing:.1em!important}
-    #rokovi .date-row h3{color:#fff!important}#rokovi .date-row p{color:#d5e2e9!important}#rokovi .date-row p strong{color:#fff!important}
-    #rokovi .date-explainer{border:1px solid rgba(72,223,208,.4)!important;border-left:5px solid #ffb454!important;background:rgba(3,15,25,.84)!important;color:#e7edf0!important}
-    /* Each Hide action uses a distinct street-art color instead of one repeated button skin. */
-    button[data-hide],button.hide-button,button[class*="hide"],.hide-button{border:2px solid #101519!important;border-radius:3px 10px 3px 10px!important;color:#101519!important;font-weight:950!important;box-shadow:3px 3px 0 rgba(0,0,0,.24)!important}
-    button[data-hide]:nth-of-type(4n+1),button.hide-button:nth-of-type(4n+1),button[class*="hide"]:nth-of-type(4n+1){background:#c7f34a!important}
-    button[data-hide]:nth-of-type(4n+2),button.hide-button:nth-of-type(4n+2),button[class*="hide"]:nth-of-type(4n+2){background:#48dfd0!important}
-    button[data-hide]:nth-of-type(4n+3),button.hide-button:nth-of-type(4n+3),button[class*="hide"]:nth-of-type(4n+3){background:#ff6e9e!important}
-    button[data-hide]:nth-of-type(4n),button.hide-button:nth-of-type(4n),button[class*="hide"]:nth-of-type(4n){background:#ffb454!important}
-    @media(max-width:760px){#rokovi.dates-section{width:calc(100% - 24px)!important;padding:18px 13px!important}#rokovi .date-timeline{grid-template-columns:minmax(0,1fr)!important}#rokovi .date-row{grid-template-columns:36px minmax(0,1fr)!important;gap:0 12px!important;padding:14px 11px!important}#rokovi .date-marker{width:32px!important;height:36px!important}#rokovi .date-row h3{font-size:clamp(16px,4.5vw,19px)!important;overflow-wrap:anywhere!important}#rokovi .date-row p{font-size:12px!important;line-height:1.65!important}}
-    @media(max-width:390px){#rokovi.dates-section{width:calc(100% - 18px)!important;padding:14px 10px!important}#rokovi .date-row{grid-template-columns:31px minmax(0,1fr)!important;gap:0 9px!important;padding:12px 8px!important}}
-    @media(prefers-reduced-motion:reduce){#rokovi .date-row{transition:none!important}}
   
 
-      #glavni-sadrzaj .section-collapse-toggle,
-      #glavni-sadrzaj .panel-collapse-toggle{
-        display:inline-flex!important;align-items:center!important;justify-content:center!important;
-        min-height:34px!important;padding:7px 12px!important;margin:0 0 12px!important;
-        border:2px solid #101519!important;border-radius:3px 10px 3px 10px!important;
-        color:#101519!important;font:950 9px/1.2 Inter,system-ui,sans-serif!important;
-        letter-spacing:.1em!important;box-shadow:3px 3px 0 rgba(0,0,0,.24)!important;
-        cursor:pointer!important;transition:transform .16s ease,filter .16s ease!important
-      }
-      #glavni-sadrzaj .street-art-hide-1{background:#c7f34a!important}
-      #glavni-sadrzaj .street-art-hide-2{background:#48dfd0!important}
-      #glavni-sadrzaj .street-art-hide-3{background:#ff6e9e!important}
-      #glavni-sadrzaj .street-art-hide-4{background:#ffb454!important}
-      #glavni-sadrzaj .section-collapse-toggle:hover,
-      #glavni-sadrzaj .panel-collapse-toggle:hover{transform:translate(-1px,-1px)!important;filter:brightness(1.05)!important}
-      #glavni-sadrzaj .section-collapse-toggle:focus-visible,
-      #glavni-sadrzaj .panel-collapse-toggle:focus-visible{outline:3px solid #fff!important;outline-offset:3px!important}
-      @media(prefers-reduced-motion:reduce){#glavni-sadrzaj .section-collapse-toggle,#glavni-sadrzaj .panel-collapse-toggle{transition:none!important}}
-    
-
-
-    /* Street-art palette for every generated SAKRIJ / PRIKAŽI section control. */
-    #glavni-sadrzaj .section-collapse-toggle,
-    #glavni-sadrzaj .panel-collapse-toggle{
-      display:inline-flex!important;align-items:center!important;justify-content:center!important;
-      min-height:34px!important;padding:7px 12px!important;margin:0 0 12px!important;
-      border:2px solid #101519!important;border-radius:3px 10px 3px 10px!important;
-      color:#101519!important;font:950 9px/1.2 Inter,system-ui,sans-serif!important;
-      letter-spacing:.1em!important;box-shadow:3px 3px 0 rgba(0,0,0,.24)!important;cursor:pointer!important;
-      transition:transform .16s ease,filter .16s ease!important
-    }
-    #glavni-sadrzaj .street-art-hide-1{background:#c7f34a!important}
-    #glavni-sadrzaj .street-art-hide-2{background:#48dfd0!important}
-    #glavni-sadrzaj .street-art-hide-3{background:#ff6e9e!important}
-    #glavni-sadrzaj .street-art-hide-4{background:#ffb454!important}
-    #glavni-sadrzaj .section-collapse-toggle:hover,#glavni-sadrzaj .panel-collapse-toggle:hover{transform:translate(-1px,-1px)!important;filter:brightness(1.05)!important}
-    #glavni-sadrzaj .section-collapse-toggle:focus-visible,#glavni-sadrzaj .panel-collapse-toggle:focus-visible{outline:3px solid #fff!important;outline-offset:3px!important}
-    @media(prefers-reduced-motion:reduce){#glavni-sadrzaj .section-collapse-toggle,#glavni-sadrzaj .panel-collapse-toggle{transition:none!important}}
-
-
-
-/* Street-art palette for all generated SAKRIJ / PRIKAŽI controls. */
+  <style id="street-art-section-cards">
+/* Use the exact Rules poster language for the date and community-map panels. */
+html body #glavni-sadrzaj #mapa-uspjeha.public-community-card{
+  --map-poster:#48dfd0;position:relative!important;isolation:isolate!important;
+  padding:clamp(18px,2.8vw,28px)!important;border:2px solid var(--map-poster)!important;
+  border-radius:5px!important;
+  background:repeating-linear-gradient(135deg,rgba(72,223,208,.09) 0 2px,transparent 2px 13px),linear-gradient(145deg,#122c3c,#0a1d2c)!important;
+  box-shadow:7px 7px 0 rgba(0,0,0,.34)!important;color:#d3e0e9!important
+}
+#glavni-sadrzaj #mapa-uspjeha.public-community-card::before{content:"";position:absolute;top:-2px;left:18px;width:72px;height:5px;background:#48dfd0}
+#glavni-sadrzaj #mapa-uspjeha .section-kicker{display:inline-flex!important;padding:6px 10px!important;background:#48dfd0!important;color:#103c40!important;font-weight:950!important;transform:rotate(-2deg)}
+#glavni-sadrzaj #mapa-uspjeha h3{color:#fff!important;font-weight:950!important;text-transform:uppercase!important}
+#glavni-sadrzaj #mapa-uspjeha>p{color:#d0deea!important}
+#glavni-sadrzaj #mapa-uspjeha #participant-world-map{border:1px solid rgba(72,223,208,.42)!important;border-left:5px solid #48dfd0!important;border-radius:3px!important;background:rgba(3,15,25,.78)!important;box-shadow:4px 4px 0 rgba(0,0,0,.24)!important;padding:10px!important}
+#glavni-sadrzaj #mapa-uspjeha .country-map-row{padding:8px 10px!important;border:1px solid rgba(72,223,208,.28)!important;border-left:3px solid #48dfd0!important;border-radius:3px!important;background:rgba(3,15,25,.72)!important;color:#d3e0e9!important}
+#glavni-sadrzaj #mapa-uspjeha .country-map-row strong{color:#fff!important}
 #glavni-sadrzaj .section-collapse-toggle,#glavni-sadrzaj .panel-collapse-toggle{
  display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:34px!important;
  padding:7px 12px!important;margin:0 0 12px!important;border:2px solid #101519!important;
@@ -912,9 +859,9 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
 #glavni-sadrzaj .street-art-hide-4{background:#ffb454!important}
 #glavni-sadrzaj .section-collapse-toggle:hover,#glavni-sadrzaj .panel-collapse-toggle:hover{transform:translate(-1px,-1px)!important;filter:brightness(1.05)!important}
 #glavni-sadrzaj .section-collapse-toggle:focus-visible,#glavni-sadrzaj .panel-collapse-toggle:focus-visible{outline:3px solid #fff!important;outline-offset:3px!important}
+@media(max-width:760px){#glavni-sadrzaj #mapa-uspjeha.public-community-card{padding:14px!important;box-shadow:4px 4px 0 rgba(0,0,0,.32)!important}}
 @media(prefers-reduced-motion:reduce){#glavni-sadrzaj .section-collapse-toggle,#glavni-sadrzaj .panel-collapse-toggle{transition:none!important}}
-
-</style>
+  </style>
 
 </head>
 <body>
