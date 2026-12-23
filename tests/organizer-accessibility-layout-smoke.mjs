@@ -1,5 +1,6 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
+import { mkdir, writeFile } from "node:fs/promises";
 
 const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
 const browser = await chromium.launch({ headless: true });
@@ -16,6 +17,11 @@ try {
       deviceScaleFactor: viewport.mobile ? 2 : 1
     });
     const errors = [];
+    const diagnostics = { viewport: viewport.name };
+    const saveDiagnostics = async () => {
+      await mkdir("artifacts", { recursive: true });
+      await writeFile("artifacts/organizer-accessibility-" + viewport.name + ".json", JSON.stringify(diagnostics, null, 2));
+    };
     page.on("pageerror", error => errors.push(error.stack || error.message));
     await page.goto(base, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => {
@@ -29,6 +35,7 @@ try {
     await page.locator("#organizator .organizer-layout").waitFor({ state: "visible" });
 
     const heroDisplay = await page.locator("#hero-lead-typewriter").evaluate(el => getComputedStyle(el).display);
+    diagnostics.heroDisplay = heroDisplay;
     assert.equal(heroDisplay === "none", viewport.mobile,
       viewport.name + ": the 'Iz Tuzle kreće' intro is hidden only on phones");
 
@@ -46,6 +53,8 @@ try {
         copyTextAlign: getComputedStyle(el.querySelector(".organizer-copy")).textAlign
       };
     });
+    diagnostics.organizer = organizer;
+    await saveDiagnostics();
     assert.equal(organizer.display, "grid", viewport.name + ": organizer uses the new card layout");
     assert.ok(organizer.radius >= 18, viewport.name + ": organizer card has the new rounded frame");
     assert.ok(organizer.photo > 0, viewport.name + ": organizer portrait is visible");
@@ -78,6 +87,8 @@ try {
         }))
       };
     });
+    diagnostics.accessibility = accessibility;
+    await saveDiagnostics();
     assert.ok(accessibility.panelVisible, viewport.name + ": accessibility panel opens");
     assert.ok(accessibility.panelBackground.includes("gradient"), viewport.name + ": accessibility panel uses the dark gradient treatment");
     assert.equal(accessibility.panelText, "rgb(255, 255, 255)", viewport.name + ": accessibility panel text is white");
@@ -104,12 +115,16 @@ try {
           snowText: snow ? getComputedStyle(snow).color : null
         };
       });
+      diagnostics.settings = settings;
+      await saveDiagnostics();
       assert.equal(settings.adminText, "rgb(255, 255, 255)", "mobile settings: brown admin control has white text");
       assert.equal(settings.adminFill, "rgb(255, 255, 255)", "mobile settings: brown admin control has white text fill");
       assert.ok(settings.snowRadius >= 5, "mobile settings: snow control matches the street-art button shape");
       assert.equal(settings.snowText, "rgb(255, 255, 255)", "mobile settings: snow control text is white");
     }
 
+    diagnostics.errors = errors;
+    await saveDiagnostics();
     assert.deepEqual(errors, [], viewport.name + ": no uncaught page errors");
     console.log("ORGANIZER_ACCESSIBILITY_LAYOUT " + viewport.name + " " + JSON.stringify({
       heroDisplay, organizer, accessibility
