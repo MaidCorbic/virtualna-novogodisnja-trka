@@ -831,7 +831,6 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
     </div>
   </div>
   <script type="module" id="race-temporary-lock-script">
-  import { raceSupabase } from './supabase-client.js';
   (async () => {
     const lock = document.getElementById('race-temporary-lock');
     if (!lock) return;
@@ -841,6 +840,8 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
       document.documentElement.classList.remove('race-temporary-lock-active');
       return;
     }
+    // Load Supabase only on the public production host, after the local/CI bypass check.
+    const { raceSupabase } = await import('./supabase-client.js');
     // Only authenticated event administrators with the required MFA assurance may bypass the public lock.
     try {
       const { data: sessionData, error: sessionError } = await raceSupabase.auth.getSession();
