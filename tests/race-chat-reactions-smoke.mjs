@@ -36,7 +36,29 @@ async function runViewport(viewport, label) {
     assert.ok(panelBox && panelBox.width <= viewport.width + 1,
       label + ": chat panel fits the viewport");
 
+    if (viewport.width >= 1100) {
+      const desktop = page.locator(".race-chat-desktop-layout");
+      assert.equal(await desktop.evaluate(node => getComputedStyle(node).display), "grid",
+        label + ": desktop uses the three-column community workspace");
+      assert.ok(await page.locator(".race-chat-desktop-sidebar").isVisible(),
+        label + ": desktop navigation sidebar is visible");
+      assert.ok(await page.locator(".race-chat-desktop-roster").isVisible(),
+        label + ": desktop live participant sidebar is visible");
+      const rosterSearch = page.locator(".race-chat-roster-search");
+      await rosterSearch.fill("0042");
+      assert.equal(await page.locator(".race-chat-roster-person").count(), 1,
+        label + ": roster search matches a start number");
+      await rosterSearch.fill("nepostojeći");
+      assert.equal(await page.locator(".race-chat-roster-person").count(), 0,
+        label + ": roster search shows no unrelated participants");
+      await rosterSearch.fill("");
+      assert.equal(await page.locator(".race-chat-roster-person").count(), 3,
+        label + ": clearing roster search restores all active participants");
+    }
+
     if (viewport.width <= 640) {
+      assert.ok(await page.locator(".race-chat-nav").isVisible(),
+        label + ": mobile retains the conversation navigation after desktop layout is introduced");
       assert.equal(await page.locator(".race-chat-dm-sidebar").isVisible(), false,
         label + ": mobile thread view hides the conversation list");
       assert.equal(await page.locator(".race-chat-dm-main").isVisible(), true,
