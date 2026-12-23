@@ -2207,3 +2207,20 @@ html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-check input {
     pointer-events: auto !important;
   }
 }
+
+/* Keep review checklist controls above decorative layers and directly tappable. */
+#activity-evidence-review,
+#activity-evidence-review .activity-evidence-checklist,
+#activity-evidence-review .activity-evidence-checklist__items,
+#activity-evidence-review .activity-evidence-check,
+#activity-evidence-review .activity-evidence-check input {
+  pointer-events: auto !important;
+}
+#activity-evidence-review .activity-evidence-check {
+  position: relative !important;
+  z-index: 4 !important;
+}
+#activity-evidence-review .activity-evidence-check input {
+  position: relative !important;
+  z-index: 5 !important;
+}

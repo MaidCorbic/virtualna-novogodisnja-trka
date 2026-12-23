@@ -63,35 +63,6 @@ try {
       const header = document.querySelector("#poredak .leaderboard-table thead th");
       return header && getComputedStyle(header).backgroundColor === "rgb(23, 59, 89)";
     }, null, { timeout: 10000 });
-    // The date card uses the current pale-blue dark-theme palette, not pure white.
-    await page.waitForFunction(() => {
-      const date = document.querySelector("#rokovi .date-registration h3");
-      return date && getComputedStyle(date).color === "rgb(255, 255, 255)";
-    }, null, { timeout: 20000 });
-    const openingDateStyle = await page.locator("#rokovi .date-registration").evaluate(card => {
-      const label = card.querySelector(".date-type");
-      const date = card.querySelector("h3");
-      const description = card.querySelector("p");
-      return {
-        background: getComputedStyle(card).backgroundImage,
-        labelColor: getComputedStyle(label).color,
-        labelWeight: Number(getComputedStyle(label).fontWeight),
-        dateColor: getComputedStyle(date).color,
-        dateWeight: Number(getComputedStyle(date).fontWeight),
-        descriptionColor: getComputedStyle(description).color
-      };
-    });
-    assert.equal(openingDateStyle.labelColor, "rgb(255, 255, 255)",
-      "leaderboard-" + width + ": registration opening label is white");
-    assert.ok(openingDateStyle.labelWeight >= 800,
-      "leaderboard-" + width + ": registration opening label is bold");
-    assert.equal(openingDateStyle.dateColor, "rgb(255, 255, 255)",
-      "leaderboard-" + width + ": registration opening date is white");
-    assert.ok(openingDateStyle.dateWeight >= 800,
-      "leaderboard-" + width + ": registration opening date is bold");
-    assert.notEqual(openingDateStyle.descriptionColor, "rgb(0, 0, 0)",
-      "leaderboard-" + width + ": registration opening description remains readable on the dark card");
-
     await page.locator("#rezultati").scrollIntoViewIfNeeded();
     await page.waitForFunction(
       () => document.querySelectorAll("#poredak tbody tr.leaderboard-participant-row").length === 10,

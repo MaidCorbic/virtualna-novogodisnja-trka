@@ -898,3 +898,9 @@ body:has(#activity-evidence-review:not([hidden])) .wishes-launcher {
   visibility: hidden !important;
   pointer-events: none !important;
 }
+
+.wishes-launcher.is-context-hidden,
+body:has(.site-header #glavna-navigacija.is-open) .wishes-launcher {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
