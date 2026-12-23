@@ -4220,5 +4220,267 @@ html body #dostava-aktivnosti .activity-submit-form .registration-check{
 /* Keep the live status available to assistive technology and show it only when populated. */
 #dostava-aktivnosti #activity-submit-message:empty{display:none!important}
 </style>
+
+<style id="participant-status-and-six-actions-street-art">
+/* SIX PARTICIPANT SHORTCUTS — replace the soft pastel cards with bold street-art panels. */
+#zona-za-ucesnike .participant-shortcuts{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ width:100%!important;max-width:none!important;margin:0 auto 34px!important;
+ padding:clamp(24px,4vw,46px)!important;border:3px solid #10151c!important;
+ border-radius:5px 24px 5px 24px!important;
+ background:
+  radial-gradient(circle at 8% 12%,rgba(72,223,208,.12) 0 1px,transparent 2px) 0 0/14px 14px,
+  repeating-linear-gradient(135deg,rgba(255,255,255,.028) 0 2px,transparent 2px 13px),
+  linear-gradient(140deg,#122b3a 0%,#17263b 55%,#251d3b 100%)!important;
+ box-shadow:10px 10px 0 #48dfd0,15px 15px 0 rgba(0,0,0,.22)!important
+}
+#zona-za-ucesnike .participant-zone-heading{
+ position:relative!important;z-index:1!important;margin:0 auto 28px!important
+}
+#zona-za-ucesnike .participant-zone-heading .section-kicker{
+ display:inline-flex!important;padding:8px 12px!important;border:2px solid #10151c!important;
+ border-radius:3px 10px 3px 10px!important;background:#c7f34a!important;color:#13232b!important;
+ -webkit-text-fill-color:#13232b!important;font:950 9px/1.3 Inter,sans-serif!important;letter-spacing:.14em!important;
+ box-shadow:4px 4px 0 #ff6e9e!important
+}
+#zona-za-ucesnike .participant-zone-heading h2{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ font:950 clamp(30px,4.2vw,48px)/1.08 Sora,Inter,sans-serif!important;
+ letter-spacing:-.045em!important;text-shadow:4px 4px 0 #0d7779!important
+}
+#zona-za-ucesnike .participant-zone-heading h2 em{
+ color:#c7f34a!important;-webkit-text-fill-color:#c7f34a!important
+}
+#zona-za-ucesnike .participant-zone-heading h2:after{
+ background:linear-gradient(90deg,#c7f34a,#48dfd0,#ff6e9e)!important
+}
+#zona-za-ucesnike .participant-zone-heading>p{
+ color:#e0edf1!important;-webkit-text-fill-color:#e0edf1!important;
+ font-size:13px!important;line-height:1.75!important
+}
+#zona-za-ucesnike .participant-quick-nav{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:17px!important;width:100%!important;max-width:1160px!important
+}
+#zona-za-ucesnike .participant-action{
+ --action-accent:#c7f34a;position:relative!important;isolation:isolate!important;
+ box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
+ align-items:flex-start!important;justify-content:flex-start!important;gap:12px!important;
+ min-width:0!important;min-height:230px!important;padding:22px 19px 18px!important;
+ overflow:hidden!important;text-align:left!important;
+ border:2px solid #10151c!important;border-left:6px solid var(--action-accent)!important;
+ border-radius:4px 17px 4px 17px!important;
+ background:linear-gradient(145deg,color-mix(in srgb,var(--action-accent) 17%,#1a2636),#14202e 76%)!important;
+ box-shadow:6px 6px 0 rgba(0,0,0,.32)!important;
+ transition:transform .18s ease,box-shadow .18s ease!important
+}
+#zona-za-ucesnike .participant-action:after{
+ content:attr(data-action-number);position:absolute!important;right:10px!important;bottom:-13px!important;
+ z-index:-1!important;color:color-mix(in srgb,var(--action-accent) 13%,transparent)!important;
+ font:950 76px/.9 Sora,Inter,sans-serif!important;letter-spacing:-.09em!important;pointer-events:none!important
+}
+#zona-za-ucesnike .participant-action:nth-child(1){--action-accent:#c7f34a}
+#zona-za-ucesnike .participant-action:nth-child(2){--action-accent:#48dfd0}
+#zona-za-ucesnike .participant-action:nth-child(3){--action-accent:#ff6e9e}
+#zona-za-ucesnike .participant-action:nth-child(4){--action-accent:#ffb454}
+#zona-za-ucesnike .participant-action:nth-child(5){--action-accent:#b49aff}
+#zona-za-ucesnike .participant-action:nth-child(6){--action-accent:#79c8ff}
+#zona-za-ucesnike .participant-action-number{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:27px!important;margin:0!important;padding:6px 9px!important;
+ border:1px solid var(--action-accent)!important;border-radius:2px 8px 2px 8px!important;
+ background:color-mix(in srgb,var(--action-accent) 13%,transparent)!important;
+ color:var(--action-accent)!important;-webkit-text-fill-color:var(--action-accent)!important;
+ font:950 8px/1.3 Inter,sans-serif!important;letter-spacing:.12em!important
+}
+#zona-za-ucesnike .participant-action>strong{
+ display:block!important;width:100%!important;margin:2px 0 0!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ font:950 clamp(18px,1.7vw,23px)/1.2 Sora,Inter,sans-serif!important;
+ letter-spacing:-.035em!important;text-align:left!important
+}
+#zona-za-ucesnike .participant-action-description{
+ display:block!important;width:100%!important;max-width:34ch!important;margin:0!important;
+ color:#d6e3e9!important;-webkit-text-fill-color:#d6e3e9!important;
+ font:550 11px/1.7 Inter,sans-serif!important;text-align:left!important
+}
+#zona-za-ucesnike .participant-action-cta{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:34px!important;margin:auto 0 0!important;padding:8px 12px!important;
+ border:2px solid #10151c!important;border-radius:3px 9px 3px 9px!important;
+ background:var(--action-accent)!important;color:#10151c!important;
+ -webkit-text-fill-color:#10151c!important;font:950 9px/1.3 Inter,sans-serif!important;
+ letter-spacing:.07em!important;box-shadow:3px 3px 0 rgba(0,0,0,.35)!important
+}
+#zona-za-ucesnike .participant-action:hover{
+ transform:translate(-3px,-3px) rotate(-.4deg)!important;
+ box-shadow:9px 9px 0 rgba(0,0,0,.34)!important
+}
+/* MY RUNNING PROGRESS — a complete high-contrast street-art dashboard entrance. */
+html body #provjera-statusa.participant-status-card{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ width:min(1080px,100%)!important;margin:30px auto!important;
+ padding:clamp(20px,3.5vw,38px)!important;
+ border:3px solid #10151c!important;border-radius:5px 22px 5px 22px!important;
+ background:
+  radial-gradient(circle at 92% 8%,rgba(255,110,158,.12),transparent 30%),
+  radial-gradient(circle at 5% 95%,rgba(72,223,208,.12),transparent 28%),
+  repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 13px),
+  linear-gradient(140deg,#102a36 0%,#14283a 54%,#251d3b 100%)!important;
+ box-shadow:10px 10px 0 #ffb454,15px 15px 0 rgba(0,0,0,.22)!important;
+ color:#fff!important
+}
+html body #provjera-statusa.participant-status-card:before{
+ content:"RUN / TRACK / PROGRESS";position:absolute!important;top:16px!important;right:18px!important;
+ color:rgba(255,255,255,.38)!important;font:950 8px/1 Inter,sans-serif!important;
+ letter-spacing:.18em!important;pointer-events:none!important
+}
+#provjera-statusa>.registration-card-heading{
+ position:relative!important;display:flex!important;flex-direction:column!important;
+ align-items:flex-start!important;gap:11px!important;max-width:760px!important;
+ margin:0 0 24px!important;padding:0 0 22px!important;
+ border-bottom:1px solid rgba(255,255,255,.2)!important
+}
+#provjera-statusa>.registration-card-heading .section-kicker{
+ display:inline-flex!important;padding:8px 11px!important;border:2px solid #10151c!important;
+ border-radius:3px 9px 3px 9px!important;background:#ffb454!important;
+ color:#171d2b!important;-webkit-text-fill-color:#171d2b!important;
+ font:950 9px/1.3 Inter,sans-serif!important;letter-spacing:.14em!important;
+ box-shadow:4px 4px 0 #ff6e9e!important
+}
+#provjera-statusa>.registration-card-heading h2{
+ margin:3px 0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ font:950 clamp(29px,4vw,44px)/1.08 Sora,Inter,sans-serif!important;
+ letter-spacing:-.045em!important;text-shadow:4px 4px 0 #087e80!important
+}
+#provjera-statusa>.registration-card-heading>p{
+ max-width:68ch!important;margin:0!important;padding:0!important;border:0!important;
+ background:none!important;box-shadow:none!important;
+ color:#e0edf1!important;-webkit-text-fill-color:#e0edf1!important;
+ font:550 13px/1.75 Inter,sans-serif!important
+}
+#provjera-statusa #participant-email-login-form{
+ display:grid!important;gap:13px!important;max-width:760px!important;
+ padding:clamp(17px,2.5vw,25px)!important;border:2px solid #48dfd0!important;
+ border-radius:4px 16px 4px 16px!important;
+ background:linear-gradient(145deg,rgba(72,223,208,.10),rgba(180,154,255,.08)),#172338!important;
+ box-shadow:6px 6px 0 rgba(0,0,0,.28)!important
+}
+#provjera-statusa #participant-email-login-form>label,
+#provjera-statusa #participant-email-login-form [data-email-wrap],
+#provjera-statusa #participant-email-login-form [data-code-step]>label{
+ display:grid!important;gap:8px!important;min-width:0!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important
+}
+#provjera-statusa #participant-email-login-form label>span,
+#provjera-statusa #participant-email-login-form>label>span{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ font:950 10px/1.45 Inter,sans-serif!important;letter-spacing:.08em!important
+}
+#provjera-statusa #participant-email-login-form input{
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:51px!important;
+ padding:12px 14px!important;border:2px solid #10151c!important;border-radius:4px 10px 4px 10px!important;
+ background:#f4f0ff!important;color:#172338!important;-webkit-text-fill-color:#172338!important;
+ font:650 15px/1.45 Inter,sans-serif!important;box-shadow:4px 4px 0 #48dfd0!important
+}
+#provjera-statusa #participant-email-login-form input::placeholder{
+ color:#66748a!important;-webkit-text-fill-color:#66748a!important;opacity:1!important
+}
+#provjera-statusa #participant-email-login-form input:focus{
+ outline:3px solid #ffb454!important;outline-offset:2px!important
+}
+#provjera-statusa #participant-email-login-form .participant-search-hint,
+#provjera-statusa #participant-email-login-form [data-login-message]{
+ margin:0!important;color:#dbe7ed!important;-webkit-text-fill-color:#dbe7ed!important;
+ font:550 11px/1.65 Inter,sans-serif!important
+}
+#provjera-statusa #participant-email-login-form button{
+ min-height:44px!important;padding:10px 14px!important;border:2px solid #10151c!important;
+ border-radius:3px 10px 3px 10px!important;background:#c7f34a!important;
+ color:#172338!important;-webkit-text-fill-color:#172338!important;
+ font:950 10px/1.35 Inter,sans-serif!important;letter-spacing:.08em!important;
+ box-shadow:4px 4px 0 rgba(0,0,0,.3)!important
+}
+#provjera-statusa #participant-email-login-form button[data-email-fallback]{
+ background:#b49aff!important
+}
+#provjera-statusa .participant-directory-results{
+ display:grid!important;gap:7px!important;padding:9px!important;
+ border:1px solid rgba(72,223,208,.55)!important;border-radius:4px 11px 4px 11px!important;
+ background:#101c2c!important
+}
+#provjera-statusa .participant-directory-results :is(button,[role=option]){
+ min-height:42px!important;padding:10px 12px!important;border:1px solid rgba(255,255,255,.16)!important;
+ border-radius:3px 8px 3px 8px!important;background:#1c3042!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;text-align:left!important
+}
+#provjera-statusa .participant-selected-name{
+ padding:11px 13px!important;border-left:4px solid #c7f34a!important;
+ background:rgba(199,243,74,.10)!important;color:#fff!important;-webkit-text-fill-color:#fff!important
+}
+#provjera-statusa .participant-legacy-login,
+#provjera-statusa .participant-status-legend{
+ margin:16px 0 0!important;padding:14px 16px!important;
+ border:1px solid rgba(255,255,255,.2)!important;border-radius:4px 12px 4px 12px!important;
+ background:rgba(8,18,31,.56)!important;color:#fff!important
+}
+#provjera-statusa .participant-legacy-login>summary,
+#provjera-statusa .participant-status-legend>summary{
+ color:#d9ff67!important;-webkit-text-fill-color:#d9ff67!important;
+ font:900 11px/1.5 Inter,sans-serif!important;cursor:pointer!important
+}
+#provjera-statusa #participant-status-form{
+ display:grid!important;gap:12px!important;margin-top:14px!important
+}
+#provjera-statusa #participant-status-form .registration-field>span,
+#provjera-statusa #participant-status-form .registration-check{
+ color:#fff!important;-webkit-text-fill-color:#fff!important
+}
+#provjera-statusa #participant-status-form :is(input:not([type=checkbox]),textarea){
+ box-sizing:border-box!important;width:100%!important;min-height:48px!important;padding:11px 13px!important;
+ border:2px solid #10151c!important;border-radius:4px 10px 4px 10px!important;
+ background:#f4f0ff!important;color:#172338!important;-webkit-text-fill-color:#172338!important
+}
+#provjera-statusa .registration-form-status{
+ margin:14px 0 0!important;padding:0!important;border:0!important;background:transparent!important;
+ color:#e0edf1!important;-webkit-text-fill-color:#e0edf1!important;font-size:11px!important;line-height:1.65!important
+}
+#provjera-statusa .participant-status-result{
+ margin-top:18px!important;padding:18px!important;border:2px solid #c7f34a!important;
+ border-radius:4px 15px 4px 15px!important;background:#17283a!important;color:#fff!important
+}
+#provjera-statusa .participant-status-result :is(h1,h2,h3,h4,strong,span,p,small,dt,dd,th,td){
+ color:#f5fbff!important;-webkit-text-fill-color:#f5fbff!important
+}
+#provjera-statusa .participant-status-legend :is(h3,strong,p,span){
+ color:#f0f7fb!important;-webkit-text-fill-color:#f0f7fb!important
+}
+@media(max-width:760px){
+ #zona-za-ucesnike .participant-shortcuts{
+  margin-bottom:27px!important;padding:22px 14px!important;
+  border-radius:4px 17px 4px 17px!important;box-shadow:6px 6px 0 #48dfd0!important
+ }
+ #zona-za-ucesnike .participant-quick-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+ #zona-za-ucesnike .participant-action{min-height:205px!important;padding:16px 13px!important;gap:10px!important}
+ #zona-za-ucesnike .participant-action>strong{font-size:17px!important}
+ #zona-za-ucesnike .participant-action-description{font-size:10px!important;line-height:1.6!important}
+ #zona-za-ucesnike .participant-action-cta{font-size:8px!important;padding:8px 9px!important}
+ html body #provjera-statusa.participant-status-card{
+  width:100%!important;margin:24px auto!important;padding:20px 14px!important;
+  border-radius:4px 17px 4px 17px!important;box-shadow:6px 6px 0 #ffb454!important
+ }
+ #provjera-statusa>.registration-card-heading{padding-right:0!important}
+ #provjera-statusa>.registration-card-heading h2{font-size:29px!important}
+ #provjera-statusa>.registration-card-heading>p{font-size:12px!important}
+ #provjera-statusa #participant-email-login-form{padding:15px 12px!important}
+}
+@media(max-width:390px){
+ #zona-za-ucesnike .participant-quick-nav{grid-template-columns:minmax(0,1fr)!important}
+ #zona-za-ucesnike .participant-action{min-height:180px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #zona-za-ucesnike .participant-action{transition:none!important}
+}
+</style>
 </body>
 </html>
