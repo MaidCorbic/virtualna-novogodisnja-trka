@@ -1611,6 +1611,69 @@ html[data-palette="dark"] #registracijski-obrazac .registration-field>span{color
 @media(prefers-reduced-motion:reduce){
  #organizator .organizer-run-card{transition:none!important}
 }
+
+/* FINAL MOBILE CAROUSEL FIX — real fixed-width swipe cards, no squeezing. */
+#organizator .organizer-run-track{
+ display:flex!important;flex-flow:row nowrap!important;align-items:stretch!important;
+ width:100%!important;min-width:0!important;
+ grid-template-columns:none!important;grid-auto-columns:unset!important;grid-auto-flow:unset!important;
+ gap:14px!important;overflow-x:auto!important;overflow-y:hidden!important;
+ padding:12px 12px 19px!important;margin:0 -12px!important;
+ scroll-snap-type:x mandatory!important;scroll-padding-inline:12px!important;
+ -webkit-overflow-scrolling:touch!important
+}
+#organizator .organizer-run-card{
+ box-sizing:border-box!important;flex:0 0 min(330px,calc((100% - 28px)/2.15))!important;
+ width:min(330px,calc((100% - 28px)/2.15))!important;min-width:0!important;max-width:none!important;
+ min-height:265px!important;padding:20px 18px 17px!important;
+ overflow:hidden!important;scroll-snap-align:start!important
+}
+#organizator .organizer-run-card>strong{
+ display:block!important;width:100%!important;max-width:100%!important;
+ margin:0 0 15px!important;font-size:clamp(38px,4.2vw,52px)!important;
+ line-height:1!important;letter-spacing:-.055em!important;white-space:nowrap!important;
+ color:var(--run-accent)!important;-webkit-text-fill-color:var(--run-accent)!important
+}
+#organizator .organizer-run-card>strong.run-card-time{font-size:clamp(31px,3.4vw,42px)!important}
+#organizator .organizer-run-card h4{
+ max-width:none!important;width:100%!important;margin:0 0 10px!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ font-size:13px!important;line-height:1.35!important;overflow-wrap:normal!important;word-break:normal!important
+}
+#organizator .organizer-run-card p{
+ max-width:none!important;width:100%!important;margin:0!important;
+ color:#d5e1e5!important;-webkit-text-fill-color:#d5e1e5!important;
+ font-size:12px!important;line-height:1.7!important;overflow-wrap:break-word!important;word-break:normal!important
+}
+#organizator .organizer-run-card-index{
+ max-width:100%!important;width:max-content!important;min-height:24px!important;
+ margin:2px 0 23px!important;padding:6px 9px!important;
+ font-size:9px!important;white-space:normal!important;overflow-wrap:normal!important
+}
+#organizator .organizer-run-card-mark{flex:0 0 30px!important;width:30px!important;height:30px!important}
+#organizator .organizer-run-carousel-hint{font-size:8px!important;line-height:1.5!important}
+@media(max-width:640px){
+ #organizator .organizer-run-track{
+  gap:13px!important;padding:12px 12px 20px!important;margin:0 -12px!important;
+  scroll-padding-inline:12px!important
+ }
+ #organizator .organizer-run-card{
+  flex:0 0 84%!important;width:84%!important;min-height:250px!important;
+  padding:20px 18px 17px!important;border-radius:5px 18px 5px 18px!important
+ }
+ #organizator .organizer-run-card-index{font-size:9px!important;margin-bottom:22px!important}
+ #organizator .organizer-run-card>strong{font-size:clamp(42px,12vw,54px)!important}
+ #organizator .organizer-run-card>strong.run-card-time{font-size:clamp(34px,9vw,42px)!important}
+ #organizator .organizer-run-card h4{font-size:13px!important}
+ #organizator .organizer-run-card p{font-size:12px!important;line-height:1.75!important}
+ #organizator .organizer-run-carousel-top{flex-wrap:wrap!important}
+ #organizator .organizer-run-carousel-controls{margin-left:auto!important}
+}
+@media(max-width:360px){
+ #organizator .organizer-run-card{flex-basis:88%!important;width:88%!important;padding:17px 15px!important}
+ #organizator .organizer-run-card>strong{font-size:40px!important}
+ #organizator .organizer-run-card>strong.run-card-time{font-size:32px!important}
+}
 </style>
 </head>
 <body>
