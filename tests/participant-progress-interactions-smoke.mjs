@@ -97,6 +97,15 @@ try {
     });
 
     await page.goto(base, { waitUntil: "domcontentloaded" });
+    // The public site may be temporarily gated during event setup; CI validates the
+    // participant UI itself, so remove only the visual gate in this isolated test page.
+    await page.locator("#race-temporary-lock").evaluate(el => el?.remove()).catch(() => {});
+    documentLockCleanup: {
+      await page.evaluate(() => {
+        document.body.style.overflow = "";
+        document.documentElement.classList.remove("race-temporary-locked");
+      });
+    }
     // Pingu is a floating assistant; keep it out of the dashboard interaction viewport.
     await page.locator("#pingu-mascot").evaluate(el => {
       if (el) el.remove();
