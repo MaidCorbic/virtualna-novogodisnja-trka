@@ -5,7 +5,10 @@ const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
 const browser = await chromium.launch({ headless: true });
 const checks = [
   { name: "desktop", width: 1440, height: 1000, columns: 1 },
+  { name: "tablet", width: 820, height: 1000, columns: 1 },
+  { name: "mobile-wide", width: 430, height: 844, columns: 1 },
   { name: "mobile", width: 390, height: 844, columns: 1 },
+  { name: "mobile-compact", width: 375, height: 812, columns: 1 },
   { name: "small-mobile", width: 320, height: 720, columns: 1 }
 ];
 
@@ -23,6 +26,12 @@ try {
       const hero = document.querySelector("#pocetak .hero-timeline");
       const style = getComputedStyle(timeline);
       const heroStyle = getComputedStyle(hero);
+      const heroRows = [...hero.querySelectorAll(".hero-timeline-list li")].map(row => {
+        const date = row.querySelector(".hero-timeline-date").getBoundingClientRect();
+        const copy = row.querySelector("p").getBoundingClientRect();
+        const box = row.getBoundingClientRect();
+        return { dateRight: date.right, copyLeft: copy.left, copyRight: copy.right, rowLeft: box.left, rowRight: box.right };
+      });
       const bounds = [timeline, ...cards, hero].map(node => {
         const rect = node.getBoundingClientRect();
         return { left: rect.left, right: rect.right, width: rect.width, scrollWidth: node.scrollWidth, clientWidth: node.clientWidth };
@@ -31,6 +40,8 @@ try {
         columns: style.gridTemplateColumns.split(" ").length,
         cardCount: cards.length,
         heroMilestones: document.querySelectorAll("#pocetak .hero-timeline-list li").length,
+        heroRows,
+        heroHeading: (() => { const r = hero.querySelector(".hero-timeline-heading").getBoundingClientRect(); return { left: r.left, right: r.right, width: r.width }; })(),
         heroBackground: heroStyle.backgroundImage,
         sectionBackground: getComputedStyle(document.querySelector("#rokovi")).backgroundImage,
         stylesheetLoaded: [...document.styleSheets].some(sheet => sheet.href?.includes("race-street-timeline.css")),
@@ -44,6 +55,11 @@ try {
     assert.equal(audit.cardCount, 4, check.name + ": all four schedule milestones remain present");
     assert.equal(audit.heroMilestones, 3, check.name + ": all three hero milestones remain present");
     assert.ok(audit.heroBackground.includes("28, 39, 41"), check.name + ": hero timeline has the street-art surface");
+    assert.ok(audit.heroHeading.left >= -1 && audit.heroHeading.right <= check.width + 1, check.name + ": timeline heading stays inside its panel");
+    for (const row of audit.heroRows) {
+      assert.ok(row.dateRight + 4 <= row.copyLeft + 1, check.name + ": date and milestone text never overlap: " + JSON.stringify(row));
+      assert.ok(row.copyRight <= check.width + 1, check.name + ": milestone text stays inside the viewport: " + JSON.stringify(row));
+    }
     assert.ok(audit.sectionBackground.includes("21, 29, 32"), check.name + ": full schedule has the street-art surface");
     for (const rect of audit.bounds) {
       assert.ok(rect.left >= -1 && rect.right <= audit.viewport + 1, check.name + ": timeline stays inside the viewport: " + JSON.stringify(rect));
