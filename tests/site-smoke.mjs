@@ -382,6 +382,8 @@ async function inspect(label, contextOptions) {
   });
   await page.goto(base, { waitUntil: "domcontentloaded", timeout: 30000 });
   await page.waitForTimeout(1200);
+  // This suite validates unrelated page controls; the wishes launcher has a dedicated suite.
+  await page.locator("#wishes-launcher").evaluate(el => el?.remove()).catch(() => {});
 
   // Close the scheduled organizer notice before testing other fixed-position controls.
   const organizerNotice = page.locator("#baric-notice");
@@ -485,6 +487,13 @@ async function inspect(label, contextOptions) {
     const menuToggle=page.locator(".menu-toggle");
     if(await menuToggle.isVisible()&&await menuToggle.getAttribute("aria-expanded")!=="true")await menuToggle.click();
     await page.locator("#glavna-navigacija .nav-admin").waitFor({state:"visible",timeout:5000});
+    if(await menuToggle.isVisible()&&await menuToggle.getAttribute("aria-expanded")==="true")await menuToggle.click();
+    await page.waitForFunction(() => {
+      const button=document.querySelector(".menu-toggle");
+      const nav=document.querySelector("#glavna-navigacija");
+      return button?.getAttribute("aria-expanded")!=="true"&&!nav?.classList.contains("is-open");
+    });
+    await page.waitForTimeout(350);
   }
 
   // Exercise the local proof preview without sending anything to Supabase.
@@ -503,7 +512,7 @@ async function inspect(label, contextOptions) {
     }, undefined, { timeout:5000 });
     assert.equal(await page.locator("#activity-evidence-review .activity-evidence-check").count(), 3, label + ": evidence review checklist has date, activity type and distance");
     for (const selector of ["#activity-evidence-check-date","#activity-evidence-check-type","#activity-evidence-check-distance"]) {
-      await page.locator(selector).check();
+      await page.locator(selector).locator("xpath=..").click();
     }
     await page.waitForFunction(() => document.querySelector("#activity-evidence-review")?.dataset.checksComplete === "true");
     const evidenceReviewLayout = await page.locator("#activity-evidence-review").evaluate((node) => {
@@ -620,7 +629,7 @@ async function inspect(label, contextOptions) {
     leaderboardColumns: document.querySelectorAll("#poredak .leaderboard-table thead th").length,
     leaderboardSortButtonsPresent: (() => { const group=document.querySelector("#poredak .leaderboard-sort-switch"); const buttons=[...(group?.querySelectorAll("[data-leaderboard-sort]")||[])]; return !!group&&group.getAttribute("role")==="group"&&buttons.length===2&&buttons.every(button=>button.tagName==="BUTTON"&&button.hasAttribute("aria-pressed"))&&!document.querySelector("#leaderboard-sort"); })(),
     leaderboardCentered: (() => { const el=document.querySelector("#poredak"); if(!el)return false; const r=el.getBoundingClientRect(); return r.width>0&&Math.abs((r.left+r.right)/2-window.innerWidth/2)<=6&&r.left>=-1&&r.right<=window.innerWidth+1; })(),
-    leaderboardContentCentered: (() => { const el=document.querySelector("#poredak .leaderboard-heading"); if(!el)return false; const r=el.getBoundingClientRect(); const h=el.querySelector("h3")?.getBoundingClientRect(); const c=el.querySelector(".leaderboard-controls")?.getBoundingClientRect(); return !!h&&!!c&&Math.abs((r.left+r.right)/2-(h.left+h.right)/2)<=6&&Math.abs((r.left+r.right)/2-(c.left+c.right)/2)<=8; })(),
+    leaderboardContentCentered: (() => { const el=document.querySelector("#poredak .leaderboard-heading"); if(!el)return false; const r=el.getBoundingClientRect(); const h=el.querySelector("h3")?.getBoundingClientRect(); const c=document.querySelector("#poredak .leaderboard-controls")?.getBoundingClientRect(); return !!h&&!!c&&Math.abs((r.left+r.right)/2-(h.left+h.right)/2)<=6&&Math.abs((r.left+r.right)/2-(c.left+c.right)/2)<=8; })(),
     finisherAwardsCentered: (() => { const el=document.querySelector("#nagrade .finisher-awards-grid"); if(!el)return false; const r=el.getBoundingClientRect(); return r.width>0&&Math.abs((r.left+r.right)/2-window.innerWidth/2)<=6&&r.left>=-1&&r.right<=window.innerWidth+1; })(),
     finisherAwardsDetails: (() => { const el=document.querySelector("#nagrade .finisher-awards-grid"); if(!el)return null; const r=el.getBoundingClientRect(),p=el.parentElement,pr=p?.getBoundingClientRect(); return {left:r.left,right:r.right,width:r.width,viewport:window.innerWidth,parentLeft:pr?.left,parentRight:pr?.right,parentWidth:pr?.width}; })(),
     finisherAwardsGap: (() => { if(window.innerWidth<=760)return 0;const previous=document.querySelector("#activity-gallery")||document.querySelector("#rezultati"),awards=document.querySelector("#nagrade");if(!previous||!awards)return 9999;return Math.round(awards.getBoundingClientRect().top-previous.getBoundingClientRect().bottom); })(),
