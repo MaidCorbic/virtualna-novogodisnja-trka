@@ -2729,3 +2729,31 @@
 
 /* Preserve the native hidden state despite the desktop flex/grid overrides. */
 #race-chat-messenger [hidden] { display: none !important; }
+
+
+/* Search the live participant roster by public name or bib number. */
+#race-chat-messenger .race-chat-roster-search {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 38px !important;
+  box-sizing: border-box !important;
+  padding: 8px 10px !important;
+  border: 1px solid #d8e3e7 !important;
+  border-radius: 9px !important;
+  outline: none !important;
+  background: #fff !important;
+  color: #284758 !important;
+  font: inherit !important;
+  font-size: 11px !important;
+}
+#race-chat-messenger .race-chat-roster-search::placeholder { color: #91a1a9 !important; }
+#race-chat-messenger .race-chat-roster-search:focus {
+  border-color: #8bbeb5 !important;
+  box-shadow: 0 0 0 3px rgba(76,151,137,.13) !important;
+}
+#race-chat-messenger .race-messenger-panel[data-theme="dark"] .race-chat-roster-search {
+  border-color: #405761 !important;
+  background: #172832 !important;
+  color: #e1edf0 !important;
+}
+#race-chat-messenger .race-messenger-panel[data-theme="dark"] .race-chat-roster-search::placeholder { color: #91a6af !important; }
