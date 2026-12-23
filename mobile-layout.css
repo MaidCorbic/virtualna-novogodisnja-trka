@@ -2363,3 +2363,16 @@ input[type="checkbox"] {
     transition:none !important;
   }
 }
+
+
+/* Keep the expanded mobile navigation above floating hero actions and other page overlays. */
+@media (max-width: 760px) {
+  .site-header {
+    position: relative !important;
+    z-index: 1200 !important;
+  }
+  .site-header #glavna-navigacija.is-open {
+    position: absolute !important;
+    z-index: 1201 !important;
+  }
+}
