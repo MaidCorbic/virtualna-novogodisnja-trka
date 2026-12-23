@@ -25,7 +25,7 @@ async function runViewport(viewport, label) {
     await page.locator(".race-chat-dm-item").waitFor({ state: "visible" });
     assert.ok((await page.evaluate(() => window.__raceChatUnreadEvents)).includes(2), label + ": private unread count is published for the launcher badge");
     await page.locator(".race-chat-dm-open").click();
-    await page.locator(".race-chat-dm-message").waitFor({ state: "visible" });
+    await page.locator(".race-chat-dm-message").first().waitFor({ state: "visible" });
     assert.equal(await page.locator(".race-chat-dm-day").count(), 1,
       label + ": private message history has a date separator");
     assert.ok(await page.locator(".race-chat-dm-message.is-grouped").count() > 0,
