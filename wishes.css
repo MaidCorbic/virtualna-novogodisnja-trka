@@ -884,3 +884,17 @@
 
 /* Keep the close control above the decorative wishes heading layer. */
 .wishes-dialog .new-year-wishes > .wishes-dialog-close{z-index:20;pointer-events:auto}
+
+
+/* Keep the wishes shortcut away from central controls on narrow screens. */
+@media (max-width: 760px) {
+  .wishes-launcher {
+    left: auto !important;
+    right: 14px !important;
+    min-width: 180px !important;
+  }
+}
+body:has(#activity-evidence-review:not([hidden])) .wishes-launcher {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

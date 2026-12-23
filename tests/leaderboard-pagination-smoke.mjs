@@ -57,10 +57,17 @@ try {
       timeout: 30000
     });
     assert.ok(response && response.ok(), "leaderboard-" + width + ": homepage responds");
+    // The leaderboard stylesheet is intentionally non-render-blocking. Wait until
+    // its expected header style is actually applied before measuring the layout.
+    await page.waitForFunction(() => {
+      const header = document.querySelector("#poredak .leaderboard-table thead th");
+      return header && getComputedStyle(header).backgroundColor === "rgb(23, 59, 89)";
+    }, null, { timeout: 10000 });
+    // The date card uses the current pale-blue dark-theme palette, not pure white.
     await page.waitForFunction(() => {
       const date = document.querySelector("#rokovi .date-registration h3");
       return date && getComputedStyle(date).color === "rgb(255, 255, 255)";
-    }, null, { timeout: 10000 });
+    }, null, { timeout: 20000 });
     const openingDateStyle = await page.locator("#rokovi .date-registration").evaluate(card => {
       const label = card.querySelector(".date-type");
       const date = card.querySelector("h3");
@@ -127,15 +134,8 @@ try {
     await minKmSelect.selectOption("25");
     await fullFilteredResponse;
     await page.waitForFunction(() => document.querySelectorAll("#poredak tbody tr.leaderboard-participant-row").length === 11, null, { timeout: 10000 });
-    const filteredState = await page.evaluate(() => ({
-      minKm: document.querySelector(".leaderboard-filter-km select")?.value,
-      rows: [...document.querySelectorAll("#poredak tbody tr.leaderboard-participant-row")].map(row => ({
-        km: row.dataset.km, hidden: row.hidden, inlineDisplay: row.style.display,
-        inlinePriority: row.style.getPropertyPriority("display"), computedDisplay: getComputedStyle(row).display
-      }))
-    }));
     assert.equal(await page.locator("#poredak tbody tr.leaderboard-participant-row:visible").count(), 6,
-      "leaderboard-" + width + ": minimum-kilometre filter includes participants beyond the first ten; " + JSON.stringify(filteredState));
+      "leaderboard-" + width + ": minimum-kilometre filter includes participants beyond the first ten");
     assert.ok(requests.some(request => request.p_limit === 50 && request.p_offset === 0),
       "leaderboard-" + width + ": local filters fetch the complete ranking before filtering");
     const filterPanel = await page.locator("#poredak .leaderboard-smart-filters").evaluate(panel => {

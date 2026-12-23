@@ -2188,3 +2188,22 @@ html[data-theme="dark"] #dostava-aktivnosti .activity-unified-intro p,html[data-
 
 /* Higher-specificity desktop override: allow the activity intro to wrap at 1024px and above. */
 @media (min-width:1024px) { html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading .activity-submit-intro-line { white-space:normal !important; text-wrap:pretty !important; overflow-wrap:break-word !important; } }
+
+
+/* Evidence review controls must remain directly tappable after a proof is selected. */
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-check,
+html body #glavni-sadrzaj #dostava-aktivnosti .activity-evidence-check input {
+  pointer-events: auto !important;
+}
+@media (max-width: 760px) {
+  #tuzla-history-book-cover,
+  #tuzla-history-book-cover .tuzla-history-book-cover-copy {
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+  #tuzla-history-book-open {
+    position: relative !important;
+    z-index: 5 !important;
+    pointer-events: auto !important;
+  }
+}
