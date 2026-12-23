@@ -89,6 +89,22 @@
   background-image:radial-gradient(circle at 100% 0%,rgba(54,198,176,.13),transparent 34%),linear-gradient(135deg,#fffdf7,#f4eee3)!important;
   color:var(--pa-ink)!important;box-shadow:6px 7px 0 rgba(16,34,53,.85)!important;box-sizing:border-box!important;
 }
+#zona-za-ucesnike .participant-status-card{
+  border-color:#0c1b2b!important;
+  background-color:#102235!important;
+  background-image:radial-gradient(circle at 92% 0%,rgba(54,198,176,.2),transparent 38%),linear-gradient(145deg,#0b1d2e 0%,#14354b 58%,#102235 100%)!important;
+  color:#f4f8fc!important;
+}
+#zona-za-ucesnike .participant-status-card .registration-card-heading{border-bottom-color:rgba(220,237,246,.24)!important}
+#zona-za-ucesnike .participant-status-card .registration-card-heading h2{color:#fbfdff!important}
+#zona-za-ucesnike .participant-status-card .registration-card-heading>p{color:#c8d9e6!important}
+#zona-za-ucesnike .participant-status-card .registration-card-heading .section-kicker{background:rgba(54,198,176,.14)!important;border-color:rgba(54,198,176,.42)!important;color:#8ce5d8!important}
+#zona-za-ucesnike .participant-status-card .participant-legacy-login,
+#zona-za-ucesnike .participant-status-card .participant-status-legend{background:rgba(5,19,32,.48)!important;border-color:rgba(190,220,236,.28)!important;color:#f4f8fc!important}
+#zona-za-ucesnike .participant-status-card .participant-legacy-login>summary,
+#zona-za-ucesnike .participant-status-card .participant-status-legend-summary{color:#f4f8fc!important}
+#zona-za-ucesnike .participant-status-card .participant-email-login{background:#f7f1e6!important}
+#zona-za-ucesnike .participant-status-card .participant-status-result{background:rgba(5,19,32,.58)!important}
 #zona-za-ucesnike .participant-panel::before{
   content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:9px;
   background:repeating-linear-gradient(135deg,var(--pa-orange) 0 13px,var(--pa-yellow) 13px 26px,var(--pa-teal) 26px 39px);
