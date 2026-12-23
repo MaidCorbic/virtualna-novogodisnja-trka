@@ -4804,3 +4804,112 @@ html[data-palette="dark"] .public-club-ranking-list > .public-club-ranking-row:n
   -webkit-text-fill-color:#fff !important;
   text-shadow:0 1px 12px rgba(0,0,0,.16) !important;
 }
+
+
+/* Privacy section — street-art editorial layout, distinct from the rules cards. */
+#privatnost.privacy-section{
+  --privacy-accent:#ff6e9e;
+  position:relative!important;isolation:isolate!important;
+  padding-block:clamp(30px,5vw,58px)!important;
+  background:
+    radial-gradient(ellipse at 92% 4%,rgba(72,223,208,.12),transparent 30%),
+    linear-gradient(180deg,#081b2a 0%,#0c2231 100%)!important;
+}
+#privatnost .ny-privacy-shell{position:relative!important}
+#privatnost .ny-privacy-hero{
+  position:relative!important;overflow:hidden!important;
+  padding:clamp(22px,4vw,40px)!important;border:2px solid #ff6e9e!important;border-radius:3px!important;
+  background:
+    repeating-linear-gradient(135deg,rgba(255,110,158,.055) 0 2px,transparent 2px 14px),
+    linear-gradient(120deg,#182d43,#091a29)!important;
+  box-shadow:9px 9px 0 rgba(0,0,0,.3)!important;
+}
+#privatnost .ny-privacy-hero:after{
+  content:"DATA / CARE / CONTROL";position:absolute;right:18px;top:15px;
+  color:rgba(255,255,255,.1);font:1000 clamp(18px,3vw,32px)/1 Inter,system-ui,sans-serif;
+  letter-spacing:-.05em;transform:rotate(-5deg);pointer-events:none;
+}
+#privatnost .ny-privacy-hero h2{color:#fff!important;font-weight:1000!important;letter-spacing:-.055em!important}
+#privatnost .ny-privacy-hero h2 em{color:#ff6e9e!important;font-style:normal!important}
+#privatnost .ny-privacy-hero p{color:#d4e0e8!important;line-height:1.8!important}
+#privatnost .ny-privacy-shield{border:2px solid #48dfd0!important;border-radius:3px!important;background:#102b3c!important;color:#48dfd0!important;box-shadow:6px 6px 0 rgba(72,223,208,.18)!important}
+#privatnost .ny-privacy-orbit{border-color:rgba(72,223,208,.32)!important}
+#privatnost .ny-privacy-visual-caption{
+  border:1px solid rgba(255,110,158,.55)!important;border-left:5px solid #ff6e9e!important;
+  border-radius:2px!important;background:#071827!important;color:#fff!important;
+}
+#privatnost .ny-privacy-visual-caption small{color:#ff6e9e!important}
+#privatnost .ny-privacy-visual-caption strong{color:#fff!important}
+#privatnost .ny-privacy-visual-caption em{color:#cbd9e2!important}
+#privatnost .ny-privacy-highlights{gap:12px!important;margin-block:20px 28px!important}
+#privatnost .ny-privacy-highlight{
+  border:1px solid rgba(72,223,208,.4)!important;border-top:4px solid #48dfd0!important;
+  border-radius:2px!important;background:rgba(4,18,29,.88)!important;
+  box-shadow:4px 4px 0 rgba(0,0,0,.2)!important;
+}
+#privatnost .ny-privacy-highlight:nth-child(2){border-top-color:#ffb454!important}
+#privatnost .ny-privacy-highlight:nth-child(3){border-top-color:#c7f34a!important}
+#privatnost .ny-privacy-highlight-icon{color:#48dfd0!important}
+#privatnost .ny-privacy-highlight-copy small{color:#48dfd0!important;font-weight:950!important;letter-spacing:.13em!important}
+#privatnost .ny-privacy-highlight-copy strong{color:#fff!important}
+#privatnost .ny-privacy-highlight-copy em{color:#cbd9e2!important}
+#privatnost .ny-privacy-aside-card{
+  border:2px solid #48dfd0!important;border-radius:3px!important;
+  background:repeating-linear-gradient(135deg,rgba(72,223,208,.045) 0 2px,transparent 2px 13px),#0c2434!important;
+  box-shadow:6px 6px 0 rgba(0,0,0,.25)!important;
+}
+#privatnost .ny-privacy-aside-heading{border-bottom:1px dashed rgba(72,223,208,.45)!important}
+#privatnost .ny-privacy-aside-heading small{color:#48dfd0!important}
+#privatnost .ny-privacy-aside-heading strong{color:#fff!important}
+#privatnost .ny-privacy-aside-heading span{color:#c5d5df!important}
+#privatnost .ny-privacy-nav a{
+  border-left:3px solid rgba(72,223,208,.5)!important;border-radius:2px!important;
+  background:rgba(3,15,25,.65)!important;color:#e8f0f4!important;
+}
+#privatnost .ny-privacy-nav a span{color:#ffb454!important;font-weight:950!important}
+#privatnost .ny-privacy-nav a:hover{border-left-color:#ff6e9e!important;background:rgba(255,110,158,.1)!important}
+#privatnost .ny-privacy-aside-note{border:1px dashed #ffb454!important;background:rgba(255,180,84,.08)!important}
+#privatnost .ny-privacy-aside-note p{color:#d7e2e9!important}
+#privatnost .ny-privacy-aside-note strong{color:#ffb454!important}
+#privatnost .ny-privacy-aside-mail{border-top:1px dashed rgba(72,223,208,.4)!important;color:#fff!important}
+#privatnost .ny-privacy-aside-mail b{color:#48dfd0!important;overflow-wrap:anywhere}
+#privatnost .ny-privacy-main-heading{
+  padding:0 0 14px!important;border-bottom:2px solid rgba(255,110,158,.55)!important;
+}
+#privatnost .ny-privacy-main-heading small{color:#ff6e9e!important;font-weight:950!important;letter-spacing:.15em!important}
+#privatnost .ny-privacy-main-heading h3{color:#fff!important;font-weight:950!important}
+#privatnost .ny-privacy-main-heading>span{border:1px solid #ff6e9e!important;border-radius:2px!important;background:rgba(255,110,158,.12)!important;color:#ffb5cb!important}
+#privatnost .privacy-grid{gap:11px!important}
+#privatnost .privacy-card{
+  --privacy-topic:#48dfd0;position:relative!important;overflow:hidden!important;
+  border:1px solid color-mix(in srgb,var(--privacy-topic) 58%,#405a6b)!important;
+  border-left:5px solid var(--privacy-topic)!important;border-radius:2px!important;
+  background:linear-gradient(110deg,color-mix(in srgb,var(--privacy-topic) 7%,transparent),transparent 48%),rgba(4,17,27,.9)!important;
+  box-shadow:4px 4px 0 rgba(0,0,0,.2)!important;
+}
+#privatnost .privacy-card:nth-child(3n+2){--privacy-topic:#ffb454}
+#privatnost .privacy-card:nth-child(3n){--privacy-topic:#ff6e9e}
+#privatnost .privacy-card summary{gap:13px!important;padding:17px!important}
+#privatnost .privacy-card summary>span:first-child{
+  display:grid!important;place-items:center!important;width:36px!important;height:36px!important;
+  border:2px solid #071522!important;outline:2px solid var(--privacy-topic)!important;outline-offset:2px!important;
+  border-radius:2px!important;background:var(--privacy-topic)!important;color:#071522!important;font-weight:1000!important;
+}
+#privatnost .privacy-card summary h3{color:#fff!important;font-weight:900!important;line-height:1.45!important}
+#privatnost .privacy-toggle-icon{color:var(--privacy-topic)!important;border-color:var(--privacy-topic)!important}
+#privatnost .privacy-card-content{padding:0 18px 19px 66px!important}
+#privatnost .privacy-card-content p{color:#d1dfe8!important;font-size:13px!important;line-height:1.85!important}
+#privatnost .privacy-card-content strong{color:#fff!important}
+#privatnost .privacy-card-content a{color:#48dfd0!important;font-weight:800!important;text-underline-offset:3px!important}
+#privatnost .privacy-card[open]{background:linear-gradient(110deg,color-mix(in srgb,var(--privacy-topic) 10%,transparent),transparent 52%),rgba(4,17,27,.96)!important}
+@media(max-width:760px){
+ #privatnost .ny-privacy-hero{padding:20px 15px!important;box-shadow:5px 5px 0 rgba(0,0,0,.28)!important}
+ #privatnost .ny-privacy-hero:after{font-size:18px;right:10px}
+ #privatnost .ny-privacy-highlights{grid-template-columns:minmax(0,1fr)!important}
+ #privatnost .privacy-card summary{padding:14px 12px!important;gap:10px!important}
+ #privatnost .privacy-card summary>span:first-child{width:31px!important;height:31px!important}
+ #privatnost .privacy-card summary h3{font-size:13px!important}
+ #privatnost .privacy-card-content{padding:0 13px 16px 54px!important}
+ #privatnost .privacy-card-content p{font-size:12.5px!important;line-height:1.78!important}
+}
+@media(prefers-reduced-motion:reduce){#privatnost .privacy-card{transition:none!important}}
