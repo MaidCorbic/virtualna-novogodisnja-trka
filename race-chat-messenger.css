@@ -2158,3 +2158,28 @@
   #race-chat-messenger .race-messenger-action { min-height:32px!important;padding:6px 9px!important;font-size:10px!important; }
   #race-chat-messenger .race-messenger-saved-section { padding:10px!important; }
 }
+
+
+/* Make reaction totals and participants visible without relying on hover titles. */
+#race-chat-messenger .race-messenger-reaction-names,
+#race-chat-messenger .race-messenger-no-reactions,
+#race-chat-messenger .race-chat-dm-reaction-names,
+#race-chat-messenger .race-chat-dm-no-reactions {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  color: var(--race-chat-muted, #607582);
+  font-size: 11px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+#race-chat-messenger .race-messenger-no-reactions,
+#race-chat-messenger .race-chat-dm-no-reactions {
+  padding: 3px 8px;
+  border: 1px dashed rgba(103, 128, 143, .35);
+  border-radius: 999px;
+}
+#race-chat-messenger .race-messenger-reactions,
+#race-chat-messenger .race-chat-dm-reaction-tools {
+  flex-wrap: wrap;
+}
