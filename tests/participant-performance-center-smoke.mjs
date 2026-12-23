@@ -87,32 +87,7 @@ try {
     page.on("pageerror", error => errors.push(error.message));
     await installRoutes(page);
     await page.addInitScript(() => localStorage.setItem("vnt27-whats-new-seen-v1", "1"));
-    // Keep the temporary public-site gate out of the isolated CI browser.
-    // It is inserted asynchronously by the page module, so observe DOM/class changes.
-    await page.addInitScript(() => {
-      const unlockTestPage = () => {
-        document.querySelector("#race-temporary-lock")?.remove();
-        document.documentElement?.classList.remove("race-temporary-locked");
-        if (document.body?.style.overflow === "hidden") document.body.style.overflow = "";
-      };
-      const observer = new MutationObserver(unlockTestPage);
-      observer.observe(document, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ["class", "style"]
-      });
-      unlockTestPage();
-    });
     await page.goto(base, { waitUntil: "domcontentloaded" });
-    await page.waitForTimeout(100);
-    // CI exercises participant controls while the public event gate is active.
-    // Remove the visual gate only in this isolated test page.
-    await page.locator("#race-temporary-lock").evaluate(el => el?.remove()).catch(() => {});
-    await page.evaluate(() => {
-      document.body.style.overflow = "";
-      document.documentElement.classList.remove("race-temporary-locked");
-    });
     // Hide the floating assistant so it cannot intercept participant dashboard controls.
     await page.locator("#pingu-mascot").evaluate(el => {
       if (el) { el.hidden = true; el.style.display = "none"; el.setAttribute("aria-hidden", "true"); }
@@ -120,9 +95,6 @@ try {
     // The report journal is a separate page and does not cover the participant dashboard.
     const panel = page.locator("#provjera-statusa");
     await panel.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
-    // This smoke test exercises the private controller directly; explicitly load its lazy module instead of racing the viewport observer.
-    await page.evaluate(async () => { await import("./participant-status.js?v=20261223-03"); });
-    await page.waitForFunction(() => document.querySelector("#participant-status-form")?.dataset.controllerReady === "true", null, { timeout: 10000 });
     const legacy = page.locator("details.participant-legacy-login");
     await legacy.locator("summary").click();
     await page.locator('#participant-status-form input[name="participant_code"]').fill("VNT27-000321");

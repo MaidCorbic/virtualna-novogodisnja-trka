@@ -444,5 +444,4 @@ if (form) {
     form.requestSubmit();
   });
 
-  form.dataset.controllerReady = "true";
 }

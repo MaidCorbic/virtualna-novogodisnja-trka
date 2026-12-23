@@ -28,16 +28,3 @@
     font-weight: 850 !important;
   }
 }
-
-/* Final high-specificity override for all theme and responsive layers. */
-html body #glavni-sadrzaj #rokovi .date-row.date-registration .date-type,
-html body #glavni-sadrzaj #rokovi .date-row.date-registration h3 {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-  font-weight: 900 !important;
-}
-html body #glavni-sadrzaj #rokovi .date-row.date-registration p {
-  color: #eaf3f9 !important;
-  -webkit-text-fill-color: #eaf3f9 !important;
-  font-weight: 700 !important;
-}

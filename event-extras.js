@@ -461,13 +461,13 @@ let leaderboardFilterHost = null;
 let leaderboardSearchValue = "";
 let leaderboardClubFilter = "";
 let leaderboardStatusFilter = "all";
-let leaderboardMinimumKm = 0;
-let leaderboardMinimumActivities = 0;
 let leaderboardPeriod = "all";
 let leaderboardFilterReloadTimer = 0;
 
 function hasActiveLocalLeaderboardFilters() {
-  return Boolean(leaderboardSearchValue || leaderboardClubFilter || leaderboardStatusFilter !== "all" || leaderboardMinimumKm > 0 || leaderboardMinimumActivities > 0);
+  const minKm = Number(leaderboardFilterHost?.querySelector(".leaderboard-filter-km select")?.value || 0);
+  const minActivities = Number(leaderboardFilterHost?.querySelector(".leaderboard-filter-activities select")?.value || 0);
+  return Boolean(leaderboardSearchValue || leaderboardClubFilter || leaderboardStatusFilter !== "all" || minKm > 0 || minActivities > 0);
 }
 
 function scheduleLeaderboardFilterReload() {
@@ -592,8 +592,8 @@ function ensureLeaderboardFilters() {
   search.addEventListener("input", () => { leaderboardSearchValue = search.value.trim().toLocaleLowerCase(); scheduleLeaderboardFilterReload(); });
   club.addEventListener("change", () => { leaderboardClubFilter = club.value; scheduleLeaderboardFilterReload(); });
   status.addEventListener("change", () => { leaderboardStatusFilter = status.value; scheduleLeaderboardFilterReload(); });
-  kmMinimum.addEventListener("change", () => { leaderboardMinimumKm = Number(kmMinimum.value) || 0; scheduleLeaderboardFilterReload(); });
-  activityMinimum.addEventListener("change", () => { leaderboardMinimumActivities = Number(activityMinimum.value) || 0; scheduleLeaderboardFilterReload(); });
+  kmMinimum.addEventListener("change", scheduleLeaderboardFilterReload);
+  activityMinimum.addEventListener("change", scheduleLeaderboardFilterReload);
   period.addEventListener("change", () => {
     leaderboardPeriod = period.value || "all";
     leaderboardMovementByKey = new Map();
@@ -601,7 +601,7 @@ function ensureLeaderboardFilters() {
     else loadFinalResults();
   });
   reset.addEventListener("click", () => {
-    leaderboardSearchValue = ""; leaderboardClubFilter = ""; leaderboardStatusFilter = "all"; leaderboardMinimumKm = 0; leaderboardMinimumActivities = 0;
+    leaderboardSearchValue = ""; leaderboardClubFilter = ""; leaderboardStatusFilter = "all";
     search.value = ""; club.value = ""; status.value = "all"; kmMinimum.value = "0"; activityMinimum.value = "0"; period.value = "all"; leaderboardPeriod = "all"; applyLeaderboardFilters(); loadFinalResults();
   });
   tableWrap.parentElement.insertBefore(leaderboardFilterHost, tableWrap);
@@ -633,7 +633,9 @@ function applyLeaderboardFilters() {
       || (leaderboardStatusFilter === "finishers" && row.dataset.finisher === "true")
       || (leaderboardStatusFilter === "active" && Number(row.dataset.activities) > 0)
       || (leaderboardStatusFilter === "new" && row.dataset.new === "true");
-    const show = matchesSearch && matchesClub && matchesStatus && Number(row.dataset.km || 0) >= leaderboardMinimumKm && Number(row.dataset.activities || 0) >= leaderboardMinimumActivities;
+    const minKm = Number(leaderboardFilterHost?.querySelector(".leaderboard-filter-km select")?.value || 0);
+    const minActivities = Number(leaderboardFilterHost?.querySelector(".leaderboard-filter-activities select")?.value || 0);
+    const show = matchesSearch && matchesClub && matchesStatus && Number(row.dataset.km || 0) >= minKm && Number(row.dataset.activities || 0) >= minActivities;
     row.hidden = !show;
     row.style.display = show ? "" : "none";
     if (show) visible += 1;

@@ -924,10 +924,6 @@ html[data-theme="light"] #poredak .leaderboard-bib-number{
   html body #poredak .leaderboard-table thead{display:table-header-group!important;position:static!important;width:auto!important;height:auto!important;margin:0!important;overflow:visible!important;clip:auto!important;white-space:normal!important}
   html body #poredak .leaderboard-table tbody{display:table-row-group!important}
   html body #poredak .leaderboard-table tr{display:table-row!important}
-  html body #poredak .leaderboard-table tr[hidden],
-  html body #poredak .leaderboard-table tr[style*="display: none"] {
-    display: none !important;
-  }
   html body #poredak .leaderboard-table th,
   html body #poredak .leaderboard-table td{box-sizing:border-box!important;padding:9px 5px!important;font-size:10px!important;white-space:normal!important;overflow-wrap:anywhere!important}
   html body #poredak .leaderboard-table th:nth-child(1),
@@ -1286,81 +1282,4 @@ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-ta
   background: #173b59 !important;
   color: #f2c66d !important;
   border-bottom-color: rgba(220, 198, 160, .32) !important;
-}
-
-/* Keep the public ranking title and its controls centered at desktop and tablet widths. */
-#poredak .leaderboard-heading {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-  width: 100% !important;
-}
-#poredak .leaderboard-heading h3,
-#poredak .leaderboard-heading p {
-  width: 100%;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  text-align: center !important;
-}
-#poredak .leaderboard-heading .leaderboard-controls {
-  align-self: center !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
-
-/* Override the legacy grid alignment rules for the actual nested ranking header. */
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-  width: 100% !important;
-}
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading > div:first-child {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 100% !important;
-  text-align: center !important;
-}
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading > div:first-child > h3,
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading > div:first-child > p {
-  width: 100% !important;
-  margin-inline: auto !important;
-  text-align: center !important;
-}
-html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading > .leaderboard-controls {
-  align-self: center !important;
-  justify-self: center !important;
-  margin-inline: auto !important;
-}
-
-/* Center the actual filter bar and its sort controls below the ranking title. */
-html body #glavni-sadrzaj #poredak .leaderboard-filter-bar {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-  width: 100% !important;
-}
-html body #glavni-sadrzaj #poredak .leaderboard-filter-copy {
-  width: 100% !important;
-  text-align: center !important;
-  align-items: center !important;
-}
-html body #glavni-sadrzaj #poredak .leaderboard-controls {
-  align-self: center !important;
-  justify-self: center !important;
-  margin-inline: auto !important;
-}
-
-/* Hidden filtered participant rows must stay hidden even under the mobile table reset. */
-html body #glavni-sadrzaj #poredak .leaderboard-table tbody tr.leaderboard-participant-row[hidden],
-html body #glavni-sadrzaj #poredak .leaderboard-table tbody tr.leaderboard-participant-row[style*="display: none"] {
-  display: none !important;
 }
