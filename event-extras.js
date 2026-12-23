@@ -31,7 +31,8 @@ function recordLeaderboardMovement(rows, { merge = false } = {}) {
     saved = {};
   }
 
-  const previousModeSnapshot = saved[leaderboardSortBy];
+  const movementSnapshotKey = leaderboardSortBy + ":" + leaderboardPeriod;
+  const previousModeSnapshot = saved[movementSnapshotKey];
   const modeSnapshot = previousModeSnapshot && typeof previousModeSnapshot === "object" && !Array.isArray(previousModeSnapshot)
     ? { ...previousModeSnapshot }
     : {};
@@ -58,7 +59,7 @@ function recordLeaderboardMovement(rows, { merge = false } = {}) {
     modeSnapshot[key] = currentRank;
   });
 
-  saved[leaderboardSortBy] = modeSnapshot;
+  saved[movementSnapshotKey] = modeSnapshot;
   try {
     window.localStorage.setItem(LEADERBOARD_MOVEMENT_STORAGE_KEY, JSON.stringify(saved));
   } catch {
@@ -463,6 +464,7 @@ let leaderboardFilterHost = null;
 let leaderboardSearchValue = "";
 let leaderboardClubFilter = "";
 let leaderboardStatusFilter = "all";
+let leaderboardPeriod = "all";
 
 function ensureLeaderboardFilters() {
   if (!leaderboardBody || leaderboardFilterHost) return;
@@ -470,23 +472,26 @@ function ensureLeaderboardFilters() {
   if (!tableWrap) return;
   const language = document.documentElement.lang || "bs";
   const labels = {
-    bs: { search: "Pretraži učesnike", club: "Svi klubovi", status: "Svi rezultati", finishers: "Finisheri · 4+ km", active: "S aktivnostima", new: "Novi učesnici", showing: "Prikazano", of: "od učitanih učesnika", empty: "Nema učesnika za odabrane filtere.", reset: "Poništi filtere" },
-    en: { search: "Search participants", club: "All clubs", status: "All results", finishers: "Finishers · 4+ km", active: "With activities", new: "New participants", showing: "Showing", of: "loaded participants", empty: "No participants match these filters.", reset: "Reset filters" },
-    de: { search: "Teilnehmende suchen", club: "Alle Vereine", status: "Alle Ergebnisse", finishers: "Finisher · 4+ km", active: "Mit Aktivitäten", new: "Neue Teilnehmende", showing: "Angezeigt", of: "geladene Teilnehmende", empty: "Keine Teilnehmenden für diese Filter.", reset: "Filter zurücksetzen" }
-  }[language] || { search: "Pretraži učesnike", club: "Svi klubovi", status: "Svi rezultati", finishers: "Finisheri · 4+ km", active: "S aktivnostima", new: "Novi učesnici", showing: "Prikazano", of: "od učitanih učesnika", empty: "Nema učesnika za odabrane filtere.", reset: "Poništi filtere" };
+    bs: { search: "Pretraži učesnike", club: "Svi klubovi", status: "Svi rezultati", finishers: "Finisheri · 4+ km", active: "S aktivnostima", new: "Novi učesnici", period: "Period", allTime: "Cijeli događaj", last7: "Posljednjih 7 dana", last30: "Posljednjih 30 dana", showing: "Prikazano", of: "od učitanih učesnika", empty: "Nema učesnika za odabrane filtere.", reset: "Poništi filtere" },
+    en: { search: "Search participants", club: "All clubs", status: "All results", finishers: "Finishers · 4+ km", active: "With activities", new: "New participants", period: "Period", allTime: "Entire event", last7: "Last 7 days", last30: "Last 30 days", showing: "Showing", of: "loaded participants", empty: "No participants match these filters.", reset: "Reset filters" },
+    de: { search: "Teilnehmende suchen", club: "Alle Vereine", status: "Alle Ergebnisse", finishers: "Finisher · 4+ km", active: "Mit Aktivitäten", new: "Neue Teilnehmende", period: "Zeitraum", allTime: "Gesamte Veranstaltung", last7: "Letzte 7 Tage", last30: "Letzte 30 Tage", showing: "Angezeigt", of: "geladene Teilnehmende", empty: "Keine Teilnehmenden für diese Filter.", reset: "Filter zurücksetzen" }
+  }[language] || { search: "Pretraži učesnike", club: "Svi klubovi", status: "Svi rezultati", finishers: "Finisheri · 4+ km", active: "S aktivnostima", new: "Novi učesnici", period: "Period", allTime: "Cijeli događaj", last7: "Posljednjih 7 dana", last30: "Posljednjih 30 dana", showing: "Prikazano", of: "od učitanih učesnika", empty: "Nema učesnika za odabrane filtere.", reset: "Poništi filtere" };
   leaderboardFilterHost = document.createElement("div");
   leaderboardFilterHost.className = "leaderboard-smart-filters";
-  leaderboardFilterHost.innerHTML = '<label class="leaderboard-filter-search"><span class="sr-only"></span><input type="search" autocomplete="off" /></label><label class="leaderboard-filter-club"><span class="sr-only"></span><select></select></label><label class="leaderboard-filter-status"><span class="sr-only"></span><select></select></label><label class="leaderboard-filter-km"><span class="sr-only">Minimalno kilometara</span><select aria-label="Minimalno kilometara"></select></label><label class="leaderboard-filter-activities"><span class="sr-only">Minimalno aktivnosti</span><select aria-label="Minimalno aktivnosti"></select></label><button type="button" class="leaderboard-filter-reset"></button><p class="leaderboard-filter-count" aria-live="polite"></p>';
+  leaderboardFilterHost.innerHTML = '<label class="leaderboard-filter-search"><span class="sr-only"></span><input type="search" autocomplete="off" /></label><label class="leaderboard-filter-club"><span class="sr-only"></span><select></select></label><label class="leaderboard-filter-status"><span class="sr-only"></span><select></select></label><label class="leaderboard-filter-km"><span class="sr-only">Minimalno kilometara</span><select aria-label="Minimalno kilometara"></select></label><label class="leaderboard-filter-activities"><span class="sr-only">Minimalno aktivnosti</span><select aria-label="Minimalno aktivnosti"></select></label><label class="leaderboard-filter-period"><span class="sr-only">Period rang-liste</span><select aria-label="Period rang-liste"></select></label><button type="button" class="leaderboard-filter-reset"></button><p class="leaderboard-filter-count" aria-live="polite"></p>';
   const search = leaderboardFilterHost.querySelector('input[type="search"]');
   const club = leaderboardFilterHost.querySelector(".leaderboard-filter-club select");
   const status = leaderboardFilterHost.querySelector(".leaderboard-filter-status select");
   const kmMinimum = leaderboardFilterHost.querySelector(".leaderboard-filter-km select");
   const activityMinimum = leaderboardFilterHost.querySelector(".leaderboard-filter-activities select");
+  const period = leaderboardFilterHost.querySelector(".leaderboard-filter-period select");
   const reset = leaderboardFilterHost.querySelector(".leaderboard-filter-reset");
   search.placeholder = labels.search;
   search.setAttribute("aria-label", labels.search);
   club.setAttribute("aria-label", labels.club);
   status.setAttribute("aria-label", labels.status);
+  period.setAttribute("aria-label", labels.period);
+  [[ "all", labels.allTime ], [ "7d", labels.last7 ], [ "30d", labels.last30 ]].forEach(([value, label]) => period.add(new Option(label, value)));
   const clubDefault = new Option(labels.club, "");
   club.add(clubDefault);
   const statusOptions = [[ "all", labels.status ], [ "finishers", labels.finishers ], [ "active", labels.active ], [ "new", labels.new ]];
@@ -501,9 +506,14 @@ function ensureLeaderboardFilters() {
   status.addEventListener("change", () => { leaderboardStatusFilter = status.value; applyLeaderboardFilters(); });
   kmMinimum.addEventListener("change", applyLeaderboardFilters);
   activityMinimum.addEventListener("change", applyLeaderboardFilters);
+  period.addEventListener("change", () => {
+    leaderboardPeriod = period.value || "all";
+    leaderboardMovementByKey = new Map();
+    loadFinalResults();
+  });
   reset.addEventListener("click", () => {
     leaderboardSearchValue = ""; leaderboardClubFilter = ""; leaderboardStatusFilter = "all";
-    search.value = ""; club.value = ""; status.value = "all"; kmMinimum.value = "0"; activityMinimum.value = "0"; applyLeaderboardFilters();
+    search.value = ""; club.value = ""; status.value = "all"; kmMinimum.value = "0"; activityMinimum.value = "0"; period.value = "all"; leaderboardPeriod = "all"; applyLeaderboardFilters(); loadFinalResults();
   });
   tableWrap.parentElement.insertBefore(leaderboardFilterHost, tableWrap);
 }
@@ -876,7 +886,8 @@ async function requestLeaderboardRows(offset, limit) {
   const { data, error } = await raceSupabase.rpc("get_public_rankings", {
     p_sort_by: leaderboardSortBy,
     p_limit: limit,
-    p_offset: offset
+    p_offset: offset,
+    p_period: leaderboardPeriod
   });
   if (error) throw error;
   if (!Array.isArray(data)) throw new Error("Invalid leaderboard response");
