@@ -137,3 +137,66 @@ html[data-palette="dark"] .public-leaderboard .leaderboard-table tbody tr.leader
     font-weight: 800 !important;
   }
 }
+
+
+/* 2026-12-23 requested mobile and hierarchy fixes. */
+@media (hover:hover) {
+  #poredak .leaderboard-sort-option:not(.is-active):hover {
+    background:rgba(215,185,120,.2)!important;
+    color:#fff!important;
+    border-color:rgba(235,204,145,.6)!important;
+  }
+}
+#poredak .leaderboard-sort-option.is-active,
+#poredak .leaderboard-sort-option[aria-pressed="true"] {
+  background:linear-gradient(135deg,#d9b66d,#f0d99e)!important;
+  color:#102a42!important;
+  -webkit-text-fill-color:#102a42!important;
+  border:1px solid #f7e3b6!important;
+  box-shadow:0 4px 14px rgba(218,180,105,.28),inset 0 1px 0 rgba(255,255,255,.7)!important;
+  font-weight:900!important;
+}
+#poredak .leaderboard-sort-option.is-active span,
+#poredak .leaderboard-sort-option[aria-pressed="true"] span { color:#102a42!important; }
+@media(max-width:760px){
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-filter-bar{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;
+    padding:12px!important;margin:12px 0!important;border-radius:14px!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-filter-copy{
+    display:flex!important;flex-direction:row!important;justify-content:space-between!important;
+    align-items:center!important;gap:8px!important;text-align:left!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-filter-eyebrow{font-size:9px!important;letter-spacing:.1em!important}
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-filter-title{font-size:12px!important;font-weight:800!important;text-align:right!important}
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-controls{width:100%!important;max-width:100%!important;display:block!important}
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-sort-label{display:none!important}
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-sort-switch{
+    display:grid!important;grid-template-columns:1fr 1fr!important;width:100%!important;gap:5px!important;padding:4px!important;border-radius:12px!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-sort-option{
+    min-width:0!important;min-height:42px!important;padding:8px 9px!important;display:flex!important;
+    align-items:center!important;justify-content:center!important;gap:6px!important;border-radius:9px!important;
+    font-size:11px!important;line-height:1.2!important;
+  }
+}
+/* Same shared card geometry for medal, diploma and personalized bib. */
+#nagrade .finisher-award-card{display:flex!important;flex-direction:column!important;min-width:0!important;overflow:hidden!important}
+#nagrade .finisher-award-media{width:100%!important;aspect-ratio:4/3!important;overflow:hidden!important}
+#nagrade .finisher-award-media img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}
+#nagrade .finisher-award-copy{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important;padding:clamp(16px,2vw,24px)!important}
+#nagrade .finisher-award-label{color:#fff!important;-webkit-text-fill-color:#fff!important;background:rgba(11,37,59,.82)!important;border-color:rgba(255,255,255,.25)!important}
+#nagrade .finisher-award-copy h3,#nagrade .finisher-award-copy p{margin:0!important}
+/* Prevent the final date from being cropped on narrow phones. */
+@media(max-width:760px){
+  html body #glavni-sadrzaj #pocetak .hero-timeline{min-width:0!important;width:100%!important;max-width:100%!important;padding:17px 14px!important;box-sizing:border-box!important;overflow:visible!important}
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list{min-width:0!important;width:100%!important}
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list li{min-width:0!important;grid-template-columns:minmax(112px,auto) minmax(0,1fr)!important;gap:8px!important;align-items:center!important}
+  html body #glavni-sadrzaj #pocetak .hero-timeline-date,html body #glavni-sadrzaj #pocetak .hero-timeline-day{
+    white-space:nowrap!important;overflow:visible!important;display:inline-block!important;max-width:none!important;
+    font-size:clamp(14px,4vw,17px)!important;letter-spacing:-.035em!important
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list li p{font-size:13px!important;line-height:1.4!important;min-width:0!important}
+  html body #glavni-sadrzaj #pocetak #hero-timeline-title{font-size:clamp(19px,5vw,23px)!important;line-height:1.2!important}
+}
+@media(max-width:360px){html body #glavni-sadrzaj #pocetak .hero-timeline-list li{grid-template-columns:minmax(104px,auto) minmax(0,1fr)!important;gap:6px!important}}
