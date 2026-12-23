@@ -27,28 +27,11 @@ try {
         const rect = node.getBoundingClientRect();
         return { left: rect.left, right: rect.right, width: rect.width, scrollWidth: node.scrollWidth, clientWidth: node.clientWidth };
       });
-      const matchingBackgroundRules = [];
-      for (const sheet of [...document.styleSheets]) {
-        let rules;
-        try { rules = [...sheet.cssRules]; } catch { continue; }
-        for (const rule of rules) {
-          if (rule.selectorText && (hero.matches(rule.selectorText) || document.querySelector("#rokovi").matches(rule.selectorText)) && (rule.style?.background || rule.style?.backgroundImage)) {
-            matchingBackgroundRules.push({ source: sheet.href || "inline", selector: rule.selectorText, background: rule.style.background, backgroundImage: rule.style.backgroundImage, important: rule.style.getPropertyPriority("background-image") });
-          }
-        }
-      }
       return {
         columns: style.gridTemplateColumns.split(" ").length,
         cardCount: cards.length,
         heroMilestones: document.querySelectorAll("#pocetak .hero-timeline-list li").length,
         heroBackground: heroStyle.backgroundImage,
-        heroMatches: hero.matches("#pocetak .hero-timeline"),
-        heroInlineStyle: hero.getAttribute("style"),
-        heroBorder: heroStyle.borderColor,
-        heroPadding: heroStyle.padding,
-        sectionMatches: document.querySelector("#rokovi").matches("#rokovi.dates-section"),
-        sectionInlineStyle: document.querySelector("#rokovi").getAttribute("style"),
-        matchingBackgroundRules,
         sectionBackground: getComputedStyle(document.querySelector("#rokovi")).backgroundImage,
         stylesheetLoaded: [...document.styleSheets].some(sheet => sheet.href?.includes("race-street-timeline.css")),
         bounds,
@@ -56,7 +39,6 @@ try {
       };
     });
 
-    console.log("STREET_ART_DEBUG " + check.name + " " + JSON.stringify(audit));
     assert.equal(audit.stylesheetLoaded, true, check.name + ": street-art stylesheet is loaded");
     assert.equal(audit.columns, check.columns, check.name + ": schedule uses the intended responsive column count");
     assert.equal(audit.cardCount, 4, check.name + ": all four schedule milestones remain present");
