@@ -8,6 +8,7 @@ const wishesLauncherDismiss = document.querySelector("#wishes-launcher-dismiss")
 if (host && wishesDialog && wishesLauncher && wishesClose) {
   const openWishes = () => {
     if (!wishesDialog.open) wishesDialog.showModal();
+    load(true).catch(error => say(error?.message || "Trenutno nije moguće učitati želje.", true));
     startAutoRefresh();
   };
   wishesLauncher.addEventListener("click", openWishes);
