@@ -746,6 +746,12 @@ function mount({ invoke, sessionToken }) {
     notifications = Array.isArray(result.notifications) ? result.notifications : [];
     renderNotifications();
   }
+  function closeNotifications(returnFocus = false) {
+    if (notificationPanel.hidden) return;
+    notificationPanel.hidden = true;
+    notificationButton.setAttribute("aria-expanded", "false");
+    if (returnFocus && notificationButton.isConnected) notificationButton.focus({ preventScroll: true });
+  }
   notificationButton.addEventListener("click", async () => {
     const opening = notificationPanel.hidden;
     notificationPanel.hidden = !opening;
@@ -755,6 +761,22 @@ function mount({ invoke, sessionToken }) {
       catch (error) { notificationList.replaceChildren(el("p", "race-chat-notification-empty", error.message || "Obavijesti nisu dostupne.")); }
     }
   });
+  document.addEventListener("pointerdown", event => {
+    if (notificationPanel.hidden || notificationPanel.contains(event.target) || notificationButton.contains(event.target)) return;
+    closeNotifications();
+  }, { signal: controller.signal });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !notificationPanel.hidden) {
+      closeNotifications(true);
+      return;
+    }
+    if (!(event.ctrlKey || event.metaKey) || event.altKey || event.key.toLowerCase() !== "k") return;
+    if (panel.hidden || profileDialog.hidden === false) return;
+    event.preventDefault();
+    closeNotifications();
+    updateTabs("direct");
+    dmConversationSearch.focus({ preventScroll: true });
+  }, { signal: controller.signal });
 
   function renderConversationList() {
     const directUnreadCount = conversations.reduce((total, item) => total + Math.max(0, Number(item.unread_count) || 0), 0);
@@ -1174,7 +1196,31 @@ function mount({ invoke, sessionToken }) {
   });
   profileClose.addEventListener("click", closeProfile);
   profileDialog.addEventListener("click", event => { if (event.target === profileDialog) closeProfile(); });
-  profileDialog.addEventListener("keydown", event => { if (event.key === "Escape") closeProfile(); });
+  profileDialog.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeProfile();
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const focusable = [...profileDialog.querySelectorAll(
+      'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )].filter(node => !node.hidden && node.getClientRects().length);
+    if (!focusable.length) {
+      event.preventDefault();
+      profileClose.focus();
+      return;
+    }
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
   profileFile.addEventListener("change", async () => {
     const file = profileFile.files?.[0];
     profileFile.value = "";
