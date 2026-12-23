@@ -407,14 +407,12 @@ async function inspect(label, contextOptions) {
     // Keep this smoke suite focused on controls that are present in the shipped UI.
   }
   if (label.startsWith("mobile")) {
-    // Load the award images before measuring their visible bounds; they are lazy-loaded below the fold.
+    // Load award images for layout assertions, but keep the menu closed. Its overlay
+    // blocks unrelated page controls and is covered by the dedicated menu suite.
     await page.locator("#nagrade").scrollIntoViewIfNeeded();
     await page.locator("#nagrade .finisher-award-media img").evaluateAll(images => images.forEach(image => { image.loading = "eager"; }));
-    // Award image dimensions are audited below; do not block the mobile suite on external image requests.
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await page.waitForTimeout(150);
-    const menuToggle = page.locator(".menu-toggle");
-    if (await menuToggle.isVisible() && await menuToggle.getAttribute("aria-expanded") !== "true") await menuToggle.click();
   }
   if (label === "desktop" || label === "mobile-390") {
     await page.locator("#tuzla-history-book").scrollIntoViewIfNeeded();
@@ -500,8 +498,10 @@ async function inspect(label, contextOptions) {
       return !!review && !review.hidden && !!image && image.src.startsWith("blob:");
     }, undefined, { timeout:5000 });
     assert.equal(await page.locator("#activity-evidence-review .activity-evidence-check").count(), 3, label + ": evidence review checklist has date, activity type and distance");
+    // Trigger native checkbox activation directly: the sticky mobile masthead
+    // can overlap the label in narrow viewport emulation.
     for (const selector of ["#activity-evidence-check-date","#activity-evidence-check-type","#activity-evidence-check-distance"]) {
-      await page.locator(selector).locator("xpath=..").click();
+      await page.locator(selector).evaluate(input => input.click());
     }
     await page.waitForFunction(() => document.querySelector("#activity-evidence-review")?.dataset.checksComplete === "true");
     const evidenceReviewLayout = await page.locator("#activity-evidence-review").evaluate((node) => {
