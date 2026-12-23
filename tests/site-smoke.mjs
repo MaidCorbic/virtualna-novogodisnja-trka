@@ -414,10 +414,6 @@ async function inspect(label, contextOptions) {
     // Award image dimensions are audited below; do not block the mobile suite on external image requests.
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await page.waitForTimeout(150);
-    const menuToggle = page.locator(".menu-toggle");
-    if (await menuToggle.isVisible() && await menuToggle.getAttribute("aria-expanded") !== "true") await menuToggle.click();
-    // Close the full-screen mobile menu before continuing with form and history-book controls.
-    if (await menuToggle.isVisible() && await menuToggle.getAttribute("aria-expanded") === "true") await menuToggle.click();
   }
   if (label === "desktop" || label === "mobile-390") {
     await page.locator("#tuzla-history-book").scrollIntoViewIfNeeded();
