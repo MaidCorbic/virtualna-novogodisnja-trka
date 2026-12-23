@@ -1359,3 +1359,6 @@ html body #glavni-sadrzaj #provjera-statusa #participant-email-login-form .parti
     font-size:18px!important;
   }
 }
+
+/* Street-art treatment for participant name lookup. */
+html body #glavni-sadrzaj #provjera-statusa .participant-email-login{background:linear-gradient(132deg,#102a43,#173d52 52%,#14504d)!important;border:1px solid rgba(221,190,125,.48)!important}
