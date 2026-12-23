@@ -1979,3 +1979,61 @@ html body #poredak.public-leaderboard .leaderboard-controls{
   margin-inline:auto!important;
 }
 
+
+
+/* Final contrast repair: keep every leaderboard panel legible in light mode too. */
+html[data-palette="light"] #poredak.public-leaderboard,
+html[data-theme="light"] #poredak.public-leaderboard {
+  background:
+    radial-gradient(ellipse at 84% 4%,rgba(226,190,126,.17),transparent 27%),
+    radial-gradient(ellipse at 8% 92%,rgba(103,153,196,.17),transparent 34%),
+    linear-gradient(142deg,#0a1b31,#132b44 58%,#1a3146)!important;
+  border-color:rgba(205,220,235,.25)!important;
+  color:#f3f6fa!important;
+}
+html[data-palette="light"] #poredak.public-leaderboard .leaderboard-heading h3,
+html[data-theme="light"] #poredak.public-leaderboard .leaderboard-heading h3,
+html[data-palette="light"] #poredak.public-leaderboard .leaderboard-filter-title,
+html[data-theme="light"] #poredak.public-leaderboard .leaderboard-filter-title,
+html[data-palette="light"] #poredak.public-leaderboard .leaderboard-sort-label,
+html[data-theme="light"] #poredak.public-leaderboard .leaderboard-sort-label,
+html[data-palette="light"] #poredak.public-leaderboard .leaderboard-search label,
+html[data-theme="light"] #poredak.public-leaderboard .leaderboard-search label,
+html[data-palette="light"] #poredak.public-leaderboard .leaderboard-search__status,
+html[data-theme="light"] #poredak.public-leaderboard .leaderboard-search__status,
+html[data-palette="light"] #poredak.public-leaderboard .leaderboard-status,
+html[data-theme="light"] #poredak.public-leaderboard .leaderboard-status,
+html[data-palette="light"] #poredak.public-leaderboard .public-club-ranking h4,
+html[data-theme="light"] #poredak.public-leaderboard .public-club-ranking h4 {
+  color:#f3f6fa!important;
+  -webkit-text-fill-color:#f3f6fa!important;
+}
+html[data-palette="light"] #poredak.public-leaderboard .leaderboard-filter-bar,
+html[data-theme="light"] #poredak.public-leaderboard .leaderboard-filter-bar,
+html[data-palette="light"] #poredak.public-leaderboard .leaderboard-search,
+html[data-theme="light"] #poredak.public-leaderboard .leaderboard-search,
+html[data-palette="light"] #poredak.public-leaderboard .leaderboard-table-wrap,
+html[data-theme="light"] #poredak.public-leaderboard .leaderboard-table-wrap {
+  background:rgba(4,17,32,.55)!important;
+  border-color:rgba(194,216,235,.24)!important;
+  color:#f3f6fa!important;
+}
+html[data-palette="light"] #poredak.public-leaderboard .leaderboard-search__field input,
+html[data-theme="light"] #poredak.public-leaderboard .leaderboard-search__field input {
+  background:#f7f9fc!important;
+  color:#172b40!important;
+  -webkit-text-fill-color:#172b40!important;
+  border-color:#b9c8d7!important;
+}
+html[data-palette="light"] #poredak.public-leaderboard .leaderboard-search__field input::placeholder,
+html[data-theme="light"] #poredak.public-leaderboard .leaderboard-search__field input::placeholder {
+  color:#5c6e7e!important;
+  -webkit-text-fill-color:#5c6e7e!important;
+}
+html[data-palette="light"] #poredak.public-leaderboard .leaderboard-table tbody td,
+html[data-theme="light"] #poredak.public-leaderboard .leaderboard-table tbody td,
+html[data-palette="light"] #poredak.public-leaderboard .public-club-ranking-list,
+html[data-theme="light"] #poredak.public-leaderboard .public-club-ranking-list {
+  color:#edf3f8!important;
+  -webkit-text-fill-color:#edf3f8!important;
+}
