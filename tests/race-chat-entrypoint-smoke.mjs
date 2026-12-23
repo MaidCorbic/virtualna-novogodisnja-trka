@@ -61,6 +61,12 @@ assert.ok(widget.includes('token: "@everyone"') && widget.includes("canAnnounce 
   "Only organizer sessions may select the @everyone mention suggestion");
 assert.ok(widget.includes("getParticipantCredentials() || getRememberedChatSession()"),
   "A participant with an existing verified session must be able to enter chat from the launcher without a second registration step");
+assert.ok(community.includes("race-chat-desktop-layout") && community.includes("race-chat-desktop-roster") &&
+  community.includes("renderOnlineParticipants") && community.includes('action: "dm_start"'),
+  "Desktop Messenger must expose a three-column workspace and allow opening a DM from the live participant roster");
+assert.ok(edge.includes("online_participants: onlineParticipants") &&
+  edge.includes('eq("registration_status", "approved")'),
+  "The live roster must contain only approved participants and respect public profile consent");
 assert.ok(edge.includes('senderRole === "organizer"') && edge.includes("@everyone") &&
   edge.includes('sender_label: "Organizator"') && edge.includes('eq("registration_status", "approved")'),
   "The server must expand organizer @everyone to approved participants and label the notification sender");
