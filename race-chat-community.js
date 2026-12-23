@@ -777,6 +777,7 @@ function mount({ invoke, sessionToken }) {
     event.preventDefault();
     closeNotifications();
     updateTabs("direct");
+    if (window.matchMedia("(max-width: 1099px)").matches && currentConversation) showConversationList();
     dmConversationSearch.focus({ preventScroll: true });
   }, { capture: true, signal: controller.signal });
 
