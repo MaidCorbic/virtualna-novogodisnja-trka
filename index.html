@@ -76,7 +76,7 @@
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./support-redesign.css?v=20261216-03"><noscript><link rel="stylesheet" href="./support-redesign.css?v=20261216-03"></noscript>
   <noscript><link rel="stylesheet" href="./support-redesign.css?v=20261216-03"></noscript>
   <link rel="stylesheet" href="./interface-finish.css?v=20261216-03">
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="./organizer-registration-redesign.css?v=20261223-03"><noscript><link rel="stylesheet" href="./organizer-registration-redesign.css?v=20261223-02"></noscript>
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="./organizer-registration-redesign.css?v=20261223-06"><noscript><link rel="stylesheet" href="./organizer-registration-redesign.css?v=20261223-06"></noscript>
   <noscript><link rel="stylesheet" href="./organizer-registration-redesign.css?v=20261223-02"></noscript>
   <link rel="stylesheet" href="./visual-refinement.css?v=20261223-01">
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./achievement-medals-premium.css?v=20261223-02"><noscript><link rel="stylesheet" href="./achievement-medals-premium.css?v=20261223-02"></noscript>
@@ -892,6 +892,45 @@ html body .panel-collapse-toggle:focus-visible{
 }
 @media(prefers-reduced-motion:reduce){
   html body .street-art-toggle,html body .section-collapse-toggle,html body .panel-collapse-toggle{transition:none!important}
+}
+html body .street-art-toggle::after,
+html body .section-collapse-toggle::after,
+html body .panel-collapse-toggle::after{
+  content:none!important;display:none!important
+}
+html body .street-art-toggle,
+html body .section-collapse-toggle,
+html body .panel-collapse-toggle{
+  gap:0!important
+}
+#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle{
+  position:relative!important;inset:auto!important;top:auto!important;right:auto!important;
+  min-width:100px!important;min-height:38px!important;padding:8px 13px!important;margin:0 0 13px!important;
+  border:2px solid #101719!important;border-radius:3px 11px 3px 11px!important;
+  box-shadow:4px 4px 0 #080f12,0 7px 15px rgba(0,0,0,.2)!important;
+  background:linear-gradient(135deg,#dcff67,#b8ed36)!important;color:#101719!important;
+  -webkit-text-fill-color:#101719!important;font:950 9px/1.15 Inter,system-ui,sans-serif!important;
+  letter-spacing:.12em!important;text-transform:uppercase!important;transform:rotate(-1deg)!important
+}
+#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed{
+  min-height:60px!important;max-height:78px!important;height:auto!important;
+  padding:10px 14px!important;border:2px solid #48dfd0!important;border-radius:4px!important;
+  background:repeating-linear-gradient(135deg,rgba(72,223,208,.08) 0 2px,transparent 2px 12px),#122532!important;
+  box-shadow:5px 5px 0 rgba(0,0,0,.28)!important
+}
+#glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle{
+  position:relative!important;inset:auto!important;width:auto!important;min-width:100%!important;
+  min-height:40px!important;padding:9px 12px!important;margin:0!important;
+  border:2px solid #101719!important;background:linear-gradient(135deg,#79f5e6,#36d6c5)!important;
+  color:#101719!important;-webkit-text-fill-color:#101719!important;box-shadow:3px 3px 0 #080f12!important;
+  transform:none!important;justify-content:flex-start!important
+}
+#glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle:hover{
+  transform:translate(-2px,-2px) rotate(1deg)!important
+}
+@media(max-width:640px){
+ #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle{min-width:96px!important;min-height:40px!important}
+ #glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed{min-height:58px!important;max-height:76px!important;padding:8px 10px!important}
 }
 </style>
 
@@ -2181,33 +2220,48 @@ html body .panel-collapse-toggle:focus-visible{
     <p>Upoznaj organizatora, pridruži se volonterskom timu ili pošalji poruku.</p>
   </div>
   <section class="organizer-section section" id="organizator" aria-labelledby="organizer-title">
-  <div class="wrap organizer-layout">
-    <div class="organizer-photo-wrap">
-      <img src="./assets/organizer-maid.webp?v=20261205-01" alt="Maid Čorbić, organizator virtualne novogodišnje trke u Tuzli" width="420" height="520" loading="lazy" decoding="async">
-      <div class="organizer-photo-caption" aria-hidden="true">
-        <span>ORGANIZATOR</span>
-        <strong>Maid Čorbić</strong>
-        <small>Tuzla · Bosna i Hercegovina</small>
+    <div class="wrap organizer-layout">
+      <figure class="organizer-photo-wrap">
+        <img src="./assets/organizer-maid.webp?v=20261223-05" alt="Maid Čorbić, trkač iz Tuzle i organizator virtualne novogodišnje trke" width="420" height="520" loading="lazy" decoding="async">
+        <div class="organizer-photo-caption">
+          <span>TRKAČ · ORGANIZATOR</span>
+          <strong>Maid Čorbić</strong>
+          <small>Tuzla, Bosna i Hercegovina</small>
+        </div>
+        <span class="organizer-photo-stamp" aria-hidden="true">RUN<br>YOUR<br>STORY</span>
+      </figure>
+
+      <div class="organizer-copy">
+        <div class="organizer-topline">
+          <div class="section-kicker">OD PRVIH 5K DO MARATONA</div>
+          <span class="organizer-edition">PRIČA IZ TUZLE · 2025</span>
+        </div>
+        <h2 id="organizer-title">Ne mjeri se samo <em>vrijeme na cilju.</em></h2>
+        <p class="organizer-lead">Maid Čorbić je rekreativni trkač iz Tuzle koji je svoj put gradio korak po korak — od prvih cestovnih trka do dugih izdržljivostnih izazova. Njegova priča podsjeća da svako ima svoj tempo i da je svaki lični cilj vrijedan poštovanja.</p>
+        <p>Na tom putu zabilježio je 5 kilometara na Tuzlanskom maratonu, polumaraton u Jablanici ispod dva sata i Gračanica Trail izazov od 22,5 kilometara. Svaka od tih trka donijela je novo iskustvo, ljude i razlog da nastavi dalje.</p>
+        <p>U oktobru 2025. završio je svoj prvi maraton upravo u Tuzli. Do cilja je stigao za 5:02:27. Nije bio među prvima, ali je ostao na stazi i završio ono zbog čega je došao. Podrška volontera, policije i Hitne pomoći bila je dio priče koja je pokazala da maraton nije samo borba sa štopericom nego i zajedništvo.</p>
+        <p>Danas tu ideju prenosi i u Virtualnu novogodišnju trku: otvoren sportski izazov u kojem se učesnici ne porede samo po brzini, već se ohrabruju da postave vlastiti cilj, zabilježe svoj napredak i budu dio zajednice — bez obzira na to odakle trče.</p>
+
+        <div class="organizer-run-stats" aria-label="Trkački put Maida Čorbića">
+          <div class="organizer-run-stat"><strong>5K</strong><span>prva cestovna trka</span></div>
+          <div class="organizer-run-stat"><strong>22,5K</strong><span>Gračanica Trail</span></div>
+          <div class="organizer-run-stat"><strong>42,2K</strong><span>prvi maraton · Tuzla</span></div>
+        </div>
+
+        <div class="organizer-story-links">
+          <span>PROČITAJ TRKAČKE PRIČE</span>
+          <a href="https://trcanje.net/arhiva/49376" target="_blank" rel="noopener noreferrer">Put od 5 km do polumaratona</a>
+          <a href="https://volimtrcanje.ba/mt-iskustvo-trail-trka-ark-gracanica-maid-corbic/" target="_blank" rel="noopener noreferrer">Gračanica Trail · 22,5K</a>
+          <a href="https://www.index.hr/fit/clanak/maid-se-pet-sati-lavovski-borio-da-istrci-tuzlanski-maraton-nisam-odustao/2726844.aspx" target="_blank" rel="noopener noreferrer">Prvi maraton u Tuzli</a>
+        </div>
+
+        <div class="organizer-footer">
+          <a class="organizer-contact-link" href="#kontakt">Kontaktiraj organizatora</a>
+          <span class="organizer-footer-note">Virtualna trka iz Tuzle · otvorena za sve</span>
+        </div>
       </div>
     </div>
-    <div class="organizer-copy">
-      <div class="organizer-topline">
-        <div class="section-kicker">ORGANIZATOR</div>
-        
-      </div>
-      <h2 id="organizer-title">Transparentno organizovano, <em>iz Tuzle.</em></h2>
-      <p>Virtualnu novogodišnju trku u Tuzli organizuje Maid Čorbić. Prijave se evidentiraju online, a svaka prijavljena aktivnost prolazi pregled prije nego što se kilometri uračunaju u rezultat.</p>
-      <ul class="organizer-points">
-        <li>Jasna pravila i objavljeni rokovi</li>
-        <li>Pregled dokaza prije priznavanja kilometara</li>
-        <li>Kontakt direktno s organizatorom</li>
-      </ul>
-      <div class="organizer-footer">
-        <a class="organizer-contact-link" href="#kontakt">Kontaktiraj organizatora</a>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 <section class="community-volunteer-section section wrap" id="volonteri" aria-labelledby="volunteer-title">
   <div class="community-volunteer-copy">
     <div class="section-kicker">BUDI DIO ORGANIZACIJE</div>
