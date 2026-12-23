@@ -63,10 +63,13 @@ try {
       const header = document.querySelector("#poredak .leaderboard-table thead th");
       return header && getComputedStyle(header).backgroundColor === "rgb(23, 59, 89)";
     }, null, { timeout: 10000 });
+    // Wait for the remaining deferred page styles too; the date-card style is
+    // loaded independently from the leaderboard stylesheet.
+    await page.waitForLoadState("load", { timeout: 30000 });
     await page.waitForFunction(() => {
       const date = document.querySelector("#rokovi .date-registration h3");
       return date && getComputedStyle(date).color === "rgb(255, 255, 255)";
-    }, null, { timeout: 10000 });
+    }, null, { timeout: 15000 });
     const openingDateStyle = await page.locator("#rokovi .date-registration").evaluate(card => {
       const label = card.querySelector(".date-type");
       const date = card.querySelector("h3");
