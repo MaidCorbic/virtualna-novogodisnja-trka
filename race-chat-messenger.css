@@ -2757,3 +2757,56 @@
   color: #e1edf0 !important;
 }
 #race-chat-messenger .race-messenger-panel[data-theme="dark"] .race-chat-roster-search::placeholder { color: #91a6af !important; }
+
+
+/* Private Messenger quality-of-life controls. */
+#race-chat-messenger .race-chat-dm-window { position: relative !important; }
+#race-chat-messenger .race-chat-dm-jump-latest {
+  position: absolute !important;
+  z-index: 8 !important;
+  right: 22px !important;
+  bottom: 82px !important;
+  min-height: 36px !important;
+  padding: 8px 13px !important;
+  border: 1px solid #b9d8d5 !important;
+  border-radius: 999px !important;
+  background: #fff !important;
+  color: #176d68 !important;
+  box-shadow: 0 6px 20px rgba(18,54,66,.16) !important;
+  font: 800 10px/1 Inter,system-ui,sans-serif !important;
+  cursor: pointer !important;
+  transition: transform .16s ease, box-shadow .16s ease !important;
+}
+#race-chat-messenger .race-chat-dm-jump-latest:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 9px 24px rgba(18,54,66,.2) !important;
+}
+#race-chat-messenger .race-chat-dm-jump-latest[hidden] { display: none !important; }
+#race-chat-messenger .race-chat-dm-message-meta .race-chat-dm-copy {
+  min-height: 24px !important;
+  padding: 3px 7px !important;
+  border: 1px solid #dbe5e9 !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.72) !important;
+  color: #68818c !important;
+  font: 750 8px/1 Inter,system-ui,sans-serif !important;
+  cursor: pointer !important;
+}
+#race-chat-messenger .race-chat-dm-message-meta .race-chat-dm-copy:hover {
+  border-color: #9bcac2 !important;
+  background: #fff !important;
+  color: #176d68 !important;
+}
+#race-chat-messenger .race-messenger-panel[data-theme="dark"] .race-chat-dm-jump-latest {
+  border-color: #3d6b70 !important;
+  background: #18323c !important;
+  color: #b7e7dc !important;
+}
+#race-chat-messenger .race-messenger-panel[data-theme="dark"] .race-chat-dm-message-meta .race-chat-dm-copy {
+  border-color: #405661 !important;
+  background: #1a303b !important;
+  color: #a9c0c9 !important;
+}
+@media (max-width: 640px) {
+  #race-chat-messenger .race-chat-dm-jump-latest { right: 14px !important; bottom: 76px !important; }
+}
