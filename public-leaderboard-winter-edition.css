@@ -1358,3 +1358,9 @@ html body #glavni-sadrzaj #poredak .leaderboard-controls {
   justify-self: center !important;
   margin-inline: auto !important;
 }
+
+/* Hidden filtered participant rows must stay hidden even under the mobile table reset. */
+html body #glavni-sadrzaj #poredak .leaderboard-table tbody tr.leaderboard-participant-row[hidden],
+html body #glavni-sadrzaj #poredak .leaderboard-table tbody tr.leaderboard-participant-row[style*="display: none"] {
+  display: none !important;
+}
