@@ -376,6 +376,10 @@ function mount({ invoke, sessionToken }) {
   dmIdentity.append(dmAvatar, dmIdentityCopy);
   dmHeader.append(dmBack, dmIdentity);
   const dmFeed = el("div", "race-chat-dm-feed");
+  const dmJumpLatest = el("button", "race-chat-dm-jump-latest", "↓ Najnovije poruke");
+  dmJumpLatest.type = "button";
+  dmJumpLatest.hidden = true;
+  dmJumpLatest.setAttribute("aria-label", "Idi na najnovije poruke");
   dmFeed.setAttribute("role", "log");
   dmFeed.setAttribute("aria-live", "polite");
   dmFeed.setAttribute("aria-relevant", "additions text");
@@ -399,7 +403,7 @@ function mount({ invoke, sessionToken }) {
   dmSend.type = "submit";
   dmSend.setAttribute("aria-label", "Pošalji privatnu poruku");
   dmCompose.append(dmInput, voiceButton, dmSend);
-  dmWindow.append(dmHeader, dmFeed, dmStatus, dmRetry, dmCompose, profileDialog);
+  dmWindow.append(dmHeader, dmFeed, dmJumpLatest, dmStatus, dmRetry, dmCompose, profileDialog);
   dmMain.append(dmEmpty, dmWindow);
   const dmLayout = el("div", "race-chat-dm-layout");
   dmLayout.append(dmSidebar, dmMain);
@@ -899,6 +903,18 @@ function mount({ invoke, sessionToken }) {
     }
   }
 
+  function updateDmJumpLatest() {
+    const distanceFromBottom = dmFeed.scrollHeight - dmFeed.scrollTop - dmFeed.clientHeight;
+    dmJumpLatest.hidden = distanceFromBottom < 96;
+  }
+
+  dmFeed.addEventListener("scroll", updateDmJumpLatest, { passive: true });
+  dmJumpLatest.addEventListener("click", () => {
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    dmFeed.scrollTo({ top: dmFeed.scrollHeight, behavior: reducedMotion ? "auto" : "smooth" });
+    updateDmJumpLatest();
+  });
+
   function renderDmMessages(messages, forceBottom = false) {
     const prepared = messages.map(message => ({
       ...message,
@@ -990,6 +1006,21 @@ function mount({ invoke, sessionToken }) {
       const meta = el("div", "race-chat-dm-message-meta");
       meta.append(el("time", "", formatTime(message.created_at)));
       if (message.edited_at) meta.append(el("span", "", "Uređeno"));
+      if (message.body) {
+        const copy = el("button", "race-chat-dm-message-action race-chat-dm-copy", "Kopiraj");
+        copy.type = "button";
+        copy.setAttribute("aria-label", "Kopiraj tekst poruke");
+        copy.addEventListener("click", async () => {
+          try {
+            if (!navigator.clipboard?.writeText) throw new Error("Clipboard API nije dostupan.");
+            await navigator.clipboard.writeText(message.body);
+            setStatus("Tekst poruke je kopiran.");
+          } catch {
+            setStatus("Kopiranje nije dostupno u ovom pregledniku.", true);
+          }
+        });
+        meta.append(copy);
+      }
       if (message.is_mine) {
         const readTimestamp = message.read_at ? formatDay(message.read_at) + " u " + formatTime(message.read_at) : "";
         const receiptText = message.read_at ? "✓✓ Pročitano · " + readTimestamp : message.delivered_at ? "✓✓ Isporučeno" : "✓ Poslano";
@@ -1051,6 +1082,7 @@ function mount({ invoke, sessionToken }) {
     dmRetry.hidden = true;
     if (forceBottom || wasNearBottom) dmFeed.scrollTop = dmFeed.scrollHeight;
     else dmFeed.scrollTop = oldTop;
+    updateDmJumpLatest();
     dmFirstRender = false;
   }
 
