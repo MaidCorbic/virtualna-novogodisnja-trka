@@ -257,7 +257,7 @@
   #organizator > .organizer-layout {
     grid-template-columns: minmax(0,1fr) !important;
     gap: 0 !important;
-    width: min(100% - 28px, 560px) !important;
+    width: min(560px, calc(100% - 28px)) !important;
     padding: 10px !important;
     border-radius: 20px !important;
   }
