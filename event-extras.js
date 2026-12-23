@@ -476,10 +476,12 @@ function ensureLeaderboardFilters() {
   }[language] || { search: "Pretraži učesnike", club: "Svi klubovi", status: "Svi rezultati", finishers: "Finisheri · 4+ km", active: "S aktivnostima", new: "Novi učesnici", showing: "Prikazano", of: "od učitanih učesnika", empty: "Nema učesnika za odabrane filtere.", reset: "Poništi filtere" };
   leaderboardFilterHost = document.createElement("div");
   leaderboardFilterHost.className = "leaderboard-smart-filters";
-  leaderboardFilterHost.innerHTML = '<label class="leaderboard-filter-search"><span class="sr-only"></span><input type="search" autocomplete="off" /></label><label class="leaderboard-filter-club"><span class="sr-only"></span><select></select></label><label class="leaderboard-filter-status"><span class="sr-only"></span><select></select></label><button type="button" class="leaderboard-filter-reset"></button><p class="leaderboard-filter-count" aria-live="polite"></p>';
+  leaderboardFilterHost.innerHTML = '<label class="leaderboard-filter-search"><span class="sr-only"></span><input type="search" autocomplete="off" /></label><label class="leaderboard-filter-club"><span class="sr-only"></span><select></select></label><label class="leaderboard-filter-status"><span class="sr-only"></span><select></select></label><label class="leaderboard-filter-km"><span class="sr-only">Minimalno kilometara</span><select aria-label="Minimalno kilometara"></select></label><label class="leaderboard-filter-activities"><span class="sr-only">Minimalno aktivnosti</span><select aria-label="Minimalno aktivnosti"></select></label><button type="button" class="leaderboard-filter-reset"></button><p class="leaderboard-filter-count" aria-live="polite"></p>';
   const search = leaderboardFilterHost.querySelector('input[type="search"]');
   const club = leaderboardFilterHost.querySelector(".leaderboard-filter-club select");
   const status = leaderboardFilterHost.querySelector(".leaderboard-filter-status select");
+  const kmMinimum = leaderboardFilterHost.querySelector(".leaderboard-filter-km select");
+  const activityMinimum = leaderboardFilterHost.querySelector(".leaderboard-filter-activities select");
   const reset = leaderboardFilterHost.querySelector(".leaderboard-filter-reset");
   search.placeholder = labels.search;
   search.setAttribute("aria-label", labels.search);
@@ -489,13 +491,19 @@ function ensureLeaderboardFilters() {
   club.add(clubDefault);
   const statusOptions = [[ "all", labels.status ], [ "finishers", labels.finishers ], [ "active", labels.active ], [ "new", labels.new ]];
   statusOptions.forEach(([value, label]) => status.add(new Option(label, value)));
+  const kmLabel = language === "en" ? "Min. distance" : language === "de" ? "Min. Distanz" : "Min. kilometara";
+  const activityLabel = language === "en" ? "Min. activities" : language === "de" ? "Min. Aktivitäten" : "Min. aktivnosti";
+  [[0,kmLabel],[1,"1+ km"],[4,"4+ km"],[10,"10+ km"],[25,"25+ km"]].forEach(([value,label])=>kmMinimum.add(new Option(label,String(value))));
+  [[0,activityLabel],[1,"1+"],[3,"3+"],[5,"5+"],[10,"10+"]].forEach(([value,label])=>activityMinimum.add(new Option(label,String(value))));
   reset.textContent = labels.reset;
   search.addEventListener("input", () => { leaderboardSearchValue = search.value.trim().toLocaleLowerCase(); applyLeaderboardFilters(); });
   club.addEventListener("change", () => { leaderboardClubFilter = club.value; applyLeaderboardFilters(); });
   status.addEventListener("change", () => { leaderboardStatusFilter = status.value; applyLeaderboardFilters(); });
+  kmMinimum.addEventListener("change", applyLeaderboardFilters);
+  activityMinimum.addEventListener("change", applyLeaderboardFilters);
   reset.addEventListener("click", () => {
     leaderboardSearchValue = ""; leaderboardClubFilter = ""; leaderboardStatusFilter = "all";
-    search.value = ""; club.value = ""; status.value = "all"; applyLeaderboardFilters();
+    search.value = ""; club.value = ""; status.value = "all"; kmMinimum.value = "0"; activityMinimum.value = "0"; applyLeaderboardFilters();
   });
   tableWrap.parentElement.insertBefore(leaderboardFilterHost, tableWrap);
 }
@@ -526,7 +534,9 @@ function applyLeaderboardFilters() {
       || (leaderboardStatusFilter === "finishers" && row.dataset.finisher === "true")
       || (leaderboardStatusFilter === "active" && Number(row.dataset.activities) > 0)
       || (leaderboardStatusFilter === "new" && row.dataset.new === "true");
-    const show = matchesSearch && matchesClub && matchesStatus;
+    const minKm = Number(leaderboardFilterHost?.querySelector(".leaderboard-filter-km select")?.value || 0);
+    const minActivities = Number(leaderboardFilterHost?.querySelector(".leaderboard-filter-activities select")?.value || 0);
+    const show = matchesSearch && matchesClub && matchesStatus && Number(row.dataset.km || 0) >= minKm && Number(row.dataset.activities || 0) >= minActivities;
     row.hidden = !show;
     if (show) visible += 1;
   });
@@ -539,6 +549,63 @@ function applyLeaderboardFilters() {
   } else if (empty) empty.remove();
 }
 
+let leaderboardProfileDialog = null;
+let leaderboardLongPressTimer = null;
+let leaderboardLongPressTriggered = false;
+
+function closeLeaderboardProfile() {
+  if (!leaderboardProfileDialog) return;
+  leaderboardProfileDialog.remove();
+  leaderboardProfileDialog = null;
+  document.removeEventListener("keydown", handleLeaderboardProfileKeydown);
+}
+function handleLeaderboardProfileKeydown(event) {
+  if (event.key === "Escape") closeLeaderboardProfile();
+}
+function openLeaderboardProfile(entry) {
+  closeLeaderboardProfile();
+  const lang = document.documentElement.lang || "bs";
+  const labels = {
+    bs: { kicker: "KARTICA UČESNIKA", position: "POZICIJA", km: "ODOBRENI KILOMETRI", activities: "ODOBRENE AKTIVNOSTI", pace: "PROSJEČNI TEMPO", club: "KLUB", finisher: "FINISHER", active: "AKTIVAN UČESNIK", newcomer: "NOVI UČESNIK", publicOnly: "Prikazani su samo javni rezultati. Privatne medalje i podaci dostupni su isključivo vlasniku profila.", close: "Zatvori", recognition: "JAVNA DOSTIGNUĆA" },
+    en: { kicker: "PARTICIPANT CARD", position: "RANK", km: "APPROVED KM", activities: "APPROVED ACTIVITIES", pace: "AVERAGE PACE", club: "CLUB", finisher: "FINISHER", active: "ACTIVE PARTICIPANT", newcomer: "NEW PARTICIPANT", publicOnly: "Only public results are shown. Private medals and details are visible only to the profile owner.", close: "Close", recognition: "PUBLIC HIGHLIGHTS" },
+    de: { kicker: "TEILNEHMERKARTE", position: "PLATZ", km: "BESTÄTIGTE KM", activities: "BESTÄTIGTE AKTIVITÄTEN", pace: "DURCHSCHNITTSTEMPO", club: "VEREIN", finisher: "FINISHER", active: "AKTIV", newcomer: "NEU", publicOnly: "Es werden nur öffentliche Ergebnisse angezeigt. Private Medaillen sind nur für Profilinhaber sichtbar.", close: "Schließen", recognition: "ÖFFENTLICHE HIGHLIGHTS" }
+  }[lang] || { kicker: "KARTICA UČESNIKA", position: "POZICIJA", km: "ODOBRENI KILOMETRI", activities: "ODOBRENE AKTIVNOSTI", pace: "PROSJEČNI TEMPO", club: "KLUB", finisher: "FINISHER", active: "AKTIVAN UČESNIK", newcomer: "NOVI UČESNIK", publicOnly: "Prikazani su samo javni rezultati. Privatne medalje i podaci dostupni su isključivo vlasniku profila.", close: "Zatvori", recognition: "JAVNA DOSTIGNUĆA" };
+  const dialog = document.createElement("section");
+  dialog.className = "leaderboard-profile-backdrop";
+  dialog.setAttribute("role", "presentation");
+  const card = document.createElement("article");
+  card.className = "leaderboard-profile-card";
+  card.setAttribute("role", "dialog");
+  card.setAttribute("aria-modal", "true");
+  card.setAttribute("aria-label", labels.kicker);
+  const close = document.createElement("button");
+  close.type = "button"; close.className = "leaderboard-profile-close"; close.textContent = "×"; close.setAttribute("aria-label", labels.close);
+  close.addEventListener("click", closeLeaderboardProfile);
+  const kicker = document.createElement("span"); kicker.className = "leaderboard-profile-kicker"; kicker.textContent = labels.kicker;
+  const name = document.createElement("h3"); name.className = "leaderboard-profile-name"; name.textContent = String(entry.display_name || "Učesnik");
+  const bib = document.createElement("span"); bib.className = "leaderboard-profile-bib"; bib.textContent = Number(entry.bib_number) > 0 ? "STARTNI BROJ · " + String(entry.bib_number).padStart(3,"0") : "VIRTUALNA TRKA";
+  const stats = document.createElement("div"); stats.className = "leaderboard-profile-stats";
+  const metric = (label,value,accent) => { const item=document.createElement("div"); item.className="leaderboard-profile-metric"+(accent?" is-accent":""); const l=document.createElement("small");l.textContent=label;const v=document.createElement("strong");v.textContent=value;item.append(l,v);return item; };
+  const number = (v,d=0)=>new Intl.NumberFormat(lang,{maximumFractionDigits:d}).format(Number(v)||0);
+  stats.append(metric(labels.position,"#"+String(entry.rank_no||"—"),true),metric(labels.km,number(entry.total_km,2)+" km"),metric(labels.activities,number(entry.activity_count)),metric(labels.pace,getLeaderboardPace(entry)));
+  const club = String(entry.club_name||"").trim();
+  if(club) stats.append(metric(labels.club,club));
+  const recognition = document.createElement("div"); recognition.className="leaderboard-profile-recognition";
+  const recognitionTitle=document.createElement("strong"); recognitionTitle.textContent=labels.recognition; recognition.append(recognitionTitle);
+  const tags=document.createElement("div"); tags.className="leaderboard-profile-tags";
+  const addTag=(text,kind)=>{const tag=document.createElement("span");tag.className="leaderboard-profile-tag "+kind;tag.textContent=text;tags.append(tag);};
+  if(Number(entry.total_km)>=4)addTag(labels.finisher,"is-gold");
+  if(Number(entry.activity_count)>0)addTag(labels.active,"is-blue");
+  if(entry.is_new===true||entry.is_new==="true")addTag(labels.newcomer,"is-violet");
+  if(!tags.childElementCount){const empty=document.createElement("small");empty.textContent="—";tags.append(empty);}
+  recognition.append(tags);
+  const privacy=document.createElement("p"); privacy.className="leaderboard-profile-privacy"; privacy.textContent=labels.publicOnly;
+  const footer=document.createElement("span");footer.className="leaderboard-profile-footer";footer.textContent="VIRTUALNA NOVOGODIŠNJA TRKA · TUZLA";
+  card.append(close,kicker,name,bib,stats,recognition,privacy,footer);dialog.append(card);
+  dialog.addEventListener("click",event=>{if(event.target===dialog)closeLeaderboardProfile();});
+  document.body.append(dialog);leaderboardProfileDialog=dialog;close.focus();
+  document.addEventListener("keydown",handleLeaderboardProfileKeydown);
+}
 function renderLeaderboard(rows) {
   ensureLeaderboardFilters();
   renderLeaderboardPodium();
@@ -585,6 +652,7 @@ function renderLeaderboard(rows) {
     row.dataset.participantKey = participantKey;
     row.dataset.club = String(entry.club_name || "").trim();
     row.dataset.activities = String(Number(entry.activity_count || 0));
+    row.dataset.km = String(Number(entry.total_km || 0));
     row.dataset.finisher = String(isFinisher);
     row.dataset.new = String(isNew);
     row.dataset.searchText = [entry.display_name, entry.club_name, entry.bib_number, entry.rank_no].filter(Boolean).join(" ").toLocaleLowerCase();
@@ -617,6 +685,15 @@ function renderLeaderboard(rows) {
         const participantName = document.createElement("span");
         participantName.className = "leaderboard-participant-name";
         participantName.textContent = value;
+        participantName.setAttribute("role","button");
+        participantName.setAttribute("tabindex","0");
+        participantName.setAttribute("aria-haspopup","dialog");
+        participantName.setAttribute("aria-label","Otvori karticu učesnika: "+value);
+        participantName.classList.add("leaderboard-name-trigger");
+        participantName.addEventListener("click",()=>{if(leaderboardLongPressTriggered){leaderboardLongPressTriggered=false;return;}openLeaderboardProfile(entry);});
+        participantName.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openLeaderboardProfile(entry);}});
+        participantName.addEventListener("pointerdown",()=>{leaderboardLongPressTriggered=false;clearTimeout(leaderboardLongPressTimer);leaderboardLongPressTimer=window.setTimeout(()=>{leaderboardLongPressTriggered=true;openLeaderboardProfile(entry);},550);});
+        ["pointerup","pointerleave","pointercancel"].forEach(type=>participantName.addEventListener(type,()=>clearTimeout(leaderboardLongPressTimer)));
         participantNameWrap.append(participantName);
         if (Number.isInteger(Number(entry.bib_number)) && Number(entry.bib_number) > 0) {
           const bibLabel = document.createElement("span");
