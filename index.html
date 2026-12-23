@@ -188,7 +188,7 @@
   </style>
 
 
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="./finisher-awards-layout.css?v=20261212-03"><noscript><link rel="stylesheet" href="./finisher-awards-layout.css?v=20261212-03"></noscript>
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="./finisher-awards-layout.css?v=20261223-03"><noscript><link rel="stylesheet" href="./finisher-awards-layout.css?v=20261223-03"></noscript>
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./faq-event-redesign.css?v=20261210-02"><noscript><link rel="stylesheet" href="./faq-event-redesign.css?v=20261210-02"></noscript>
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./faq-modern-redesign.css?v=20261221-01"><noscript><link rel="stylesheet" href="./faq-modern-redesign.css?v=20261221-01"></noscript>
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./privacy-policy.css?v=20261212-05"><noscript><link rel="stylesheet" href="./privacy-policy.css?v=20261212-05"></noscript>
@@ -202,7 +202,7 @@
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./site-experience-overrides.css?v=20261222-02"><noscript><link rel="stylesheet" href="./site-experience-overrides.css?v=20261222-02"></noscript>
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./prominent-tuzlans.css?v=20261214-03"><noscript><link rel="stylesheet" href="./prominent-tuzlans.css?v=20261214-03"></noscript>
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./activity-step-one-layout.css?v=20261215-01"><noscript><link rel="stylesheet" href="./activity-step-one-layout.css?v=20261215-01"></noscript>
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="./requested-proof-dates-ochre.css?v=20261215-01"><noscript><link rel="stylesheet" href="./requested-proof-dates-ochre.css?v=20261215-01"></noscript>
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="./requested-proof-dates-ochre.css?v=20261223-01"><noscript><link rel="stylesheet" href="./requested-proof-dates-ochre.css?v=20261223-01"></noscript>
     <link rel="stylesheet" media="print" onload="this.media='all'" href="./participant-color-refresh.css?v=20261215-01"><noscript><link rel="stylesheet" href="./participant-color-refresh.css?v=20261215-01"></noscript>
     <link rel="stylesheet" media="print" onload="this.media='all'" href="./header-search-countdown-refinement.css?v=20261215-02"><noscript><link rel="stylesheet" href="./header-search-countdown-refinement.css?v=20261215-02"></noscript>
 
@@ -421,7 +421,6 @@
     .pilot-feedback-preview-note{margin:4px 0 0;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
     @media(max-width:480px){.pilot-feedback-preview-row{align-items:flex-start;flex-direction:column;gap:3px}}
   </style>
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="./public-leaderboard-winter-edition.css?v=20261223-07"><noscript><link rel="stylesheet" href="./public-leaderboard-winter-edition.css?v=20261223-07"></noscript>
   <link rel="stylesheet" href="./new-year-2027.css?v=20261221-06">
     <link rel="stylesheet" media="print" onload="this.media='all'" href="./mobile-ui-fixes.css?v=20261222-02"><noscript><link rel="stylesheet" href="./mobile-ui-fixes.css?v=20261222-02"></noscript>
   <!-- Load the complete graphite wishes-wall theme before first paint to prevent the legacy theme flashing. -->
@@ -813,8 +812,21 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./registration-opening-contrast.css?v=20261223-03"><noscript><link rel="stylesheet" href="./registration-opening-contrast.css?v=20261223-01"></noscript>
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./rules-street-art.css?v=20261223-01"><noscript><link rel="stylesheet" href="./rules-street-art.css?v=20261223-01"></noscript>
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./participant-zone-functional-v2.css?v=20261223-01"><noscript><link rel="stylesheet" href="./participant-zone-functional-v2.css?v=20261223-01"></noscript>
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="./participant-zone-mobile-finish.css?v=20261223-01"><noscript><link rel="stylesheet" href="./participant-zone-mobile-finish.css?v=20261223-01"></noscript>
+  <link rel="preload" as="style" href="./participant-zone-mobile-finish.css?v=20261223-02" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="./participant-zone-mobile-finish.css?v=20261223-02"></noscript>
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="./public-leaderboard-winter-edition.css?v=20261223-15"><noscript><link rel="stylesheet" href="./public-leaderboard-winter-edition.css?v=20261223-15"></noscript>
   <script src="./participant-zone-functional-v2.js?v=20261223-01" defer></script>
+
+  <style id="public-leaderboard-ci-compat">
+    html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table thead th[scope="col"]{background:#173b59!important;background-color:rgb(23,59,89)!important;background-image:none!important;color:rgb(242,198,109)!important;-webkit-text-fill-color:rgb(242,198,109)!important}
+    html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard>.leaderboard-heading{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%!important;text-align:center!important}
+    html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard>.leaderboard-heading>div:first-child{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%!important;text-align:center!important}
+    html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard>.leaderboard-heading h3{display:block!important;width:max-content!important;max-width:100%!important;margin-inline:auto!important;text-align:center!important}
+    html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-filter-bar{display:grid!important;grid-template-columns:minmax(0,1fr)!important;justify-items:center!important;align-items:center!important;width:100%!important}
+    html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-filter-copy{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%!important;text-align:center!important}
+    html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-filter-title{text-align:center!important}
+    html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-controls{grid-column:1/-1!important;justify-self:center!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:min(100%,560px)!important;max-width:560px!important;margin-inline:auto!important;text-align:center!important}
+    html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-sort-switch{width:100%!important}
+  </style>
 </head>
 <body>
 

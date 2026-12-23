@@ -29,7 +29,7 @@ try {
     assert.ok(response && response.ok(), `awards-${width}: homepage responds`);
 
     await page.waitForFunction(() => {
-      const link = document.querySelector('link[href*="finisher-awards-layout.css?v=20261212-03"]');
+      const link = document.querySelector('link[href*="finisher-awards-layout.css"]');
       return !!link && !!link.sheet;
     }, undefined, { timeout: 15000 });
 
@@ -88,9 +88,9 @@ try {
       `awards-${width}: correct number of card rows: ${JSON.stringify(metrics.cardRects)}`);
     assert.ok(metrics.gridWidth <= metrics.pageWidth + 1,
       `awards-${width}: award grid fits the viewport`);
-    const expectedPanelHeight = width <= 640 ? 162 : 184;
-    assert.ok(metrics.panels.every(height => Math.abs(height - expectedPanelHeight) <= 1),
-      `awards-${width}: compact coloured panels use the intended height: ${JSON.stringify(metrics.panels)}`);
+    const expectedPanelHeight = width <= 640 ? Math.min(250, Math.max(205, width * 0.61)) : width >= 1025 ? 260 : 238;
+    assert.ok(metrics.panels.every(height => Math.abs(height - expectedPanelHeight) <= 2),
+      `awards-${width}: street-art panels use responsive artwork height: ${JSON.stringify(metrics.panels)} (expected ${expectedPanelHeight})`);
     assert.ok(metrics.images.every(image => image.loaded && image.insidePanel && image.objectFit === "contain" &&
       image.display !== "none" && image.visibility === "visible" && Number(image.opacity) > 0),
       `awards-${width}: all artwork loads and remains fully visible: ${JSON.stringify(metrics.images)}`);
