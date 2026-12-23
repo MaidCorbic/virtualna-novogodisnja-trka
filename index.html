@@ -421,7 +421,7 @@
     .pilot-feedback-preview-note{margin:4px 0 0;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
     @media(max-width:480px){.pilot-feedback-preview-row{align-items:flex-start;flex-direction:column;gap:3px}}
   </style>
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="./public-leaderboard-winter-edition.css?v=20261221-05"><noscript><link rel="stylesheet" href="./public-leaderboard-winter-edition.css?v=20261221-05"></noscript>
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="./public-leaderboard-winter-edition.css?v=20261223-10"><noscript><link rel="stylesheet" href="./public-leaderboard-winter-edition.css?v=20261221-05"></noscript>
   <link rel="stylesheet" href="./new-year-2027.css?v=20261221-06">
     <link rel="stylesheet" media="print" onload="this.media='all'" href="./mobile-ui-fixes.css?v=20261222-02"><noscript><link rel="stylesheet" href="./mobile-ui-fixes.css?v=20261222-02"></noscript>
   <!-- Load the complete graphite wishes-wall theme before first paint to prevent the legacy theme flashing. -->
@@ -808,10 +808,12 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
 </style>
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./race-street-timeline.css?v=20261223-03"><noscript><link rel="stylesheet" href="./race-street-timeline.css?v=20261223-03"></noscript>
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./requested-homepage-readability.css?v=20261223-02"><noscript><link rel="stylesheet" href="./requested-homepage-readability.css?v=20261223-02"></noscript>
-  <link rel="stylesheet" href="./street-art-hero-buttons.css?v=20261223-01">
-  <link rel="stylesheet" href="./mobile-menu-street-art.css?v=20261223-06">
-  <link rel="stylesheet" href="./registration-opening-contrast.css?v=20261223-01">
-  <link rel="stylesheet" href="./rules-street-art.css?v=20261223-01">
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="./street-art-hero-buttons.css?v=20261223-02"><noscript><link rel="stylesheet" href="./street-art-hero-buttons.css?v=20261223-02"></noscript>
+  <link rel="stylesheet" href="./mobile-menu-street-art.css?v=20261223-07">
+  <link rel="stylesheet" href="./registration-opening-contrast.css?v=20261223-02">
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="./rules-street-art.css?v=20261223-02"><noscript><link rel="stylesheet" href="./rules-street-art.css?v=20261223-02"></noscript>
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="./participant-street-art.css?v=20261223-02"><noscript><link rel="stylesheet" href="./participant-street-art.css?v=20261223-02"></noscript>
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="./mobile-form-accessibility.css?v=20261223-01"><noscript><link rel="stylesheet" href="./mobile-form-accessibility.css?v=20261223-01"></noscript>
 </head>
 <body>
 
@@ -830,10 +832,17 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
     </div>
   </div>
   <script type="module" id="race-temporary-lock-script">
-  import { raceSupabase } from './supabase-client.js';
   (async () => {
     const lock = document.getElementById('race-temporary-lock');
     if (!lock) return;
+    // Local development and automated browser tests must remain usable; this is not the public production host.
+    if (['localhost', '127.0.0.1', '::1'].includes(window.location.hostname)) {
+      lock.remove();
+      document.documentElement.classList.remove('race-temporary-lock-active');
+      return;
+    }
+    // Load Supabase only on the public production host, after the local/CI bypass check.
+    const { raceSupabase } = await import('./supabase-client.js');
     // Only authenticated event administrators with the required MFA assurance may bypass the public lock.
     try {
       const { data: sessionData, error: sessionError } = await raceSupabase.auth.getSession();
@@ -948,6 +957,7 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
           <a href="#poredak">Poredak i rezultati</a>
           <a href="./changelog.html">Changelog · Dnevnik izvještaja</a>
           <a class="nav-gallery-link" href="#activity-gallery">Galerija fotografija</a>
+          <a class="nav-workflow nav-workflow-wishes" href="#new-year-wishes-dialog">Zid želja</a>
           <a class="nav-explore-extra" href="#tuzla-postcards">Tuzla kroz godine</a>
           <a href="#rokovi">Rokovi i kalendar</a>
         </div>
@@ -956,7 +966,6 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
           <a class="nav-workflow nav-workflow-register" href="#registracijski-obrazac">Prijava</a>
           <a class="nav-workflow nav-workflow-activity" href="#dostava-aktivnosti">Pošalji aktivnost</a>
           <a class="nav-workflow nav-workflow-status" href="#provjera-statusa">Moj profil i napredak</a>
-          <a class="nav-workflow nav-workflow-wishes" href="#new-year-wishes-dialog">Zid želja</a>
 
         </div>
         <div class="nav-mobile-group nav-group-support">
@@ -1632,7 +1641,7 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
         </div>
       </div>
       <div class="date-timeline">
-        <article class="date-row date-registration"><div class="date-marker">01</div><div><span class="date-type">PRIJAVE ZA SVE UČESNIKE</span><h3>01.12.2026. do 15.01.2027.</h3><p>Prijava je besplatna i otvorena do 15.01.2027. Tvoj rok za aktivnosti određuje datum prijave. Kilometre možeš sabirati iz više aktivnosti, a dokaz poslati najkasnije do kraja svog roka.</p></div></article>
+        <article class="date-row date-registration"><div class="date-marker">01</div><div><span class="date-type">PRIJAVE ZA SVE UČESNIKE</span><h3 style="color:#fff!important;-webkit-text-fill-color:#fff!important">01.12.2026. do 15.01.2027.</h3><p>Prijava je besplatna i otvorena do 15.01.2027. Tvoj rok za aktivnosti određuje datum prijave. Kilometre možeš sabirati iz više aktivnosti, a dokaz poslati najkasnije do kraja svog roka.</p></div></article>
         <article class="date-row featured date-main-path"><div class="date-marker">02</div><div><span class="date-path-chip">PUT 1 · GLAVNI ROK</span><span class="date-type">GLAVNI PERIOD AKTIVNOSTI</span><h3>15.12.2026. do 03.01.2027.</h3><p><strong>Za prijave do 03.01.2027.</strong> Ostvari najmanje 4 km i pošalji dokaz do 03.01.2027. Kilometre možeš sabirati iz više aktivnosti.</p></div></article>
         <article class="date-row date-late date-extended-path"><div class="date-marker">03</div><div><span class="date-path-chip">PUT 2 · KASNIJE PRIJAVE</span><span class="date-type">ROK ZA UČESNIKE PRIJAVLJENE U JANUARU</span><h3>04.01.2027. do 15.01.2027.</h3><p><strong>Ovaj rok važi za prijave od 04.01. do 15.01.2027.</strong> Ostvari najmanje 4 km i dostavi dokaz najkasnije do 15.01.2027.</p></div></article>
         <article class="date-row date-finish-path"><div class="date-marker">04</div><div><span class="date-type">ZAVRŠNA PROVJERA I PRIZNANJA</span><h3>Nakon završetka perioda aktivnosti</h3><p>Nakon roka provjeravamo dokaze. Učesnici s najmanje 4 odobrena kilometra dobijaju digitalnu medalju i diplomu.</p></div></article>
@@ -2566,7 +2575,7 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
     }
     // The public leaderboard is core page content; initialize it directly, not through an observer on a collapsible section.
     try {
-      await import("./event-extras.js?v=20261223-02");
+      await import("./event-extras.js?v=20261223-03");
     } catch (error) {
       console.warn("Javni poredak trenutno nije dostupan.", error);
     }

@@ -96,7 +96,34 @@ try {
       });
     });
 
+    // Keep the temporary public-site gate out of the isolated CI browser.
+    // It is inserted asynchronously by the page module, so observe DOM/class changes.
+    await page.addInitScript(() => {
+      const unlockTestPage = () => {
+        document.querySelector("#race-temporary-lock")?.remove();
+        document.documentElement?.classList.remove("race-temporary-locked");
+        if (document.body?.style.overflow === "hidden") document.body.style.overflow = "";
+      };
+      const observer = new MutationObserver(unlockTestPage);
+      observer.observe(document, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["class", "style"]
+      });
+      unlockTestPage();
+    });
     await page.goto(base, { waitUntil: "domcontentloaded" });
+    await page.waitForTimeout(100);
+    // The public site may be temporarily gated during event setup; CI validates the
+    // participant UI itself, so remove only the visual gate in this isolated test page.
+    await page.locator("#race-temporary-lock").evaluate(el => el?.remove()).catch(() => {});
+    documentLockCleanup: {
+      await page.evaluate(() => {
+        document.body.style.overflow = "";
+        document.documentElement.classList.remove("race-temporary-locked");
+      });
+    }
     // Pingu is a floating assistant; keep it out of the dashboard interaction viewport.
     await page.locator("#pingu-mascot").evaluate(el => {
       if (el) el.remove();
