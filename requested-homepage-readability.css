@@ -42,3 +42,39 @@ html body #glavni-sadrzaj #pocetak .hero-timeline-list li p{position:static!impo
 #ny27-experience .ny27-photo-credit a{color:#fff!important;text-decoration:underline!important;text-underline-offset:3px!important}
 @media(max-width:760px){#ny27-experience{background-position:54% center!important}#ny27-experience .ny27-photo-credit{margin-left:0!important;width:100%!important}}
 #dostava-aktivnosti .registration-card-heading{margin-bottom:0!important}
+
+
+/* Keep date markers and copy in explicit grid columns on every breakpoint. */
+html body #glavni-sadrzaj #rokovi .date-timeline>article.date-row{
+  display:grid!important;
+  grid-template-columns:44px minmax(0,1fr)!important;
+  align-items:start!important;
+  column-gap:15px!important;
+  position:relative!important;
+}
+html body #glavni-sadrzaj #rokovi .date-timeline>article.date-row>.date-marker{
+  position:static!important;
+  grid-column:1!important;
+  grid-row:1!important;
+  justify-self:start!important;
+  align-self:start!important;
+  margin:0!important;
+  transform:none!important;
+  box-sizing:border-box!important;
+}
+html body #glavni-sadrzaj #rokovi .date-timeline>article.date-row>div:nth-child(2){
+  position:relative!important;
+  grid-column:2!important;
+  grid-row:1!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:640px){
+  html body #glavni-sadrzaj #rokovi .date-timeline>article.date-row{
+    grid-template-columns:34px minmax(0,1fr)!important;
+    column-gap:11px!important;
+  }
+}
