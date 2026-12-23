@@ -877,3 +877,7 @@
   .wishes-dialog .wish-reaction{transition:none}
   .wishes-dialog .wish-reaction:hover:not(:disabled){transform:none}
 }
+
+
+/* Keep the floating dismiss control off compact touch layouts. */
+@media(max-width:900px){.wishes-launcher-dismiss{display:none!important}}
