@@ -41,14 +41,17 @@ assert.match(participantStatus, /" is-" \+ badge\.rarity/,
   "badge UI maps backend rarity to its visual tier");
 assert.match(achievementCss, /\.participant-badge\.is-legendary:after\{content:"LEGENDARY"\}/,
   "legendary medals have a distinct label");
-assert.doesNotMatch(indexHtml, /\\\\n\\s*<link rel="stylesheet"/,
+assert.ok(!indexHtml.includes("\\n  <link rel=\"stylesheet\""),
   "homepage head does not contain a visible literal backslash-n before stylesheet links");
-assert.match(indexHtml, /support-dates\\.css\\?v=20261223-03/,
+assert.ok(indexHtml.includes("support-dates.css?v=20261223-03"),
   "homepage loads the refreshed date-section stylesheet");
-assert.match(datesCss, /#rokovi \\.date-row\\.date-registration[\\s\\S]*?background: linear-gradient\\(135deg, #173f5d 0%, #102f49 100%\\)/,
+assert.ok(datesCss.includes("#rokovi .date-row.date-registration {") &&
+  datesCss.includes("background: linear-gradient(135deg, #173f5d 0%, #102f49 100%) !important;"),
   "registration opening card has a high-contrast navy background");
-assert.match(datesCss, /#rokovi \\.date-registration \\.date-type[\\s\\S]*?color: #ffffff !important;[\\s\\S]*?font-weight: 950 !important;/,
+assert.ok(datesCss.includes("#rokovi .date-registration .date-type {") &&
+  datesCss.includes("color: #ffffff !important;\n  font-weight: 950 !important;"),
   "registration opening label is bold white");
-assert.match(datesCss, /#rokovi \\.date-registration h3[\\s\\S]*?color: #ffffff !important;[\\s\\S]*?font-weight: 900 !important;/,
+assert.ok(datesCss.includes("#rokovi .date-registration h3 {") &&
+  datesCss.includes("color: #ffffff !important;\n  font-weight: 900 !important;"),
   "registration opening date is bold white");
 console.log("PASS leaderboard backend migration contract");
