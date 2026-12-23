@@ -1,0 +1,235 @@
+/* Participant zone — street-art edition. Visual-only layer; forms, IDs and JS hooks stay unchanged. */
+#glavni-sadrzaj #zona-za-ucesnike.participant-zone{
+  --pa-ink:#102235;--pa-paper:#f7f1e6;--pa-orange:#f06a3d;--pa-teal:#36c6b0;--pa-yellow:#f5cb55;--pa-purple:#9a78dc;
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  width:min(1240px,calc(100% - 32px))!important;max-width:1240px!important;
+  margin:clamp(34px,5vw,68px) auto!important;padding:clamp(18px,3vw,34px)!important;
+  border:2px solid var(--pa-ink)!important;border-radius:26px!important;
+  background-color:#f4eee3!important;
+  background-image:radial-gradient(circle at 8% 8%,rgba(240,106,61,.18) 0 2px,transparent 3px),radial-gradient(circle at 92% 22%,rgba(54,198,176,.18) 0 2px,transparent 3px),linear-gradient(135deg,#f9f4e9 0%,#f1eadc 100%)!important;
+  box-shadow:9px 10px 0 rgba(16,34,53,.16)!important;box-sizing:border-box!important;
+}
+#glavni-sadrzaj #zona-za-ucesnike.participant-zone::before{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.42;
+  background:radial-gradient(circle,rgba(16,34,53,.15) 1px,transparent 1.7px);
+  background-size:13px 13px;mask-image:linear-gradient(115deg,#000,transparent 42%,transparent 70%,#000);
+}
+#zona-za-ucesnike .participant-shortcuts{position:relative;z-index:1;margin:0 0 26px!important}
+#zona-za-ucesnike .participant-zone-heading{
+  position:relative!important;display:block!important;width:100%!important;max-width:none!important;
+  margin:0 0 20px!important;padding:clamp(22px,4vw,42px)!important;
+  border:2px solid var(--pa-ink)!important;border-radius:20px 7px 20px 7px!important;
+  background:linear-gradient(112deg,#102235 0 70%,#1b3b4b 70% 100%)!important;
+  box-shadow:6px 6px 0 var(--pa-orange)!important;text-align:left!important;overflow:hidden!important;
+}
+#zona-za-ucesnike .participant-zone-heading::after{
+  content:"RUN THE CITY";position:absolute;right:clamp(12px,3vw,34px);bottom:7px;
+  color:rgba(255,255,255,.09);font:900 clamp(28px,7vw,76px)/1 "Sora",sans-serif;
+  letter-spacing:-.07em;transform:rotate(-8deg);pointer-events:none;
+}
+#zona-za-ucesnike .participant-zone-heading .section-kicker{
+  display:inline-flex!important;margin:0 0 14px!important;padding:7px 12px!important;
+  border:1px solid rgba(245,203,85,.65)!important;border-radius:4px!important;
+  background:var(--pa-yellow)!important;color:var(--pa-ink)!important;
+  font-size:10px!important;font-weight:950!important;letter-spacing:.14em!important;transform:rotate(-1.5deg);
+}
+#zona-za-ucesnike .participant-zone-heading h2{
+  position:relative;z-index:1;margin:0 0 10px!important;color:#fbfdff!important;
+  font:900 clamp(32px,5vw,54px)/1.03 "Sora","Inter",sans-serif!important;
+  letter-spacing:-.06em!important;text-transform:uppercase!important;text-wrap:balance;
+}
+#zona-za-ucesnike .participant-zone-heading h2 em{color:var(--pa-orange)!important;font-style:normal!important}
+#zona-za-ucesnike .participant-zone-heading p{
+  position:relative;z-index:1;max-width:62ch;margin:0!important;color:#d7e3e8!important;
+  font-size:14px!important;line-height:1.7!important;font-weight:550!important;
+}
+#zona-za-ucesnike .participant-quick-nav{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;
+  width:100%!important;margin:0!important;
+}
+#zona-za-ucesnike .participant-action{
+  --pa-accent:var(--pa-orange);position:relative!important;display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;min-width:0!important;min-height:188px!important;padding:19px 18px 16px!important;
+  border:2px solid var(--pa-ink)!important;border-radius:5px 17px 5px 17px!important;
+  background:linear-gradient(145deg,#fffdf7 0%,#f2eadc 100%)!important;color:var(--pa-ink)!important;
+  box-shadow:4px 5px 0 var(--pa-ink)!important;text-decoration:none!important;
+  transition:transform .18s ease,box-shadow .18s ease!important;
+}
+#zona-za-ucesnike .participant-action:nth-child(2){--pa-accent:var(--pa-teal)}
+#zona-za-ucesnike .participant-action:nth-child(3){--pa-accent:var(--pa-purple)}
+#zona-za-ucesnike .participant-action:nth-child(4){--pa-accent:var(--pa-yellow)}
+#zona-za-ucesnike .participant-action:nth-child(5){--pa-accent:#e66b82}
+#zona-za-ucesnike .participant-action:nth-child(6){--pa-accent:#4e9ed0}
+#zona-za-ucesnike .participant-action::before{
+  content:"";position:absolute;top:0;left:0;width:100%;height:7px;background:var(--pa-accent);
+}
+#zona-za-ucesnike .participant-action-number{
+  display:inline-flex!important;margin:5px 0 12px!important;padding:5px 8px!important;
+  border:1px solid var(--pa-ink)!important;border-radius:3px!important;background:var(--pa-accent)!important;
+  color:var(--pa-ink)!important;font-size:9px!important;font-weight:950!important;letter-spacing:.1em!important;
+}
+#zona-za-ucesnike .participant-action strong{
+  margin:0 0 7px!important;color:var(--pa-ink)!important;font:850 17px/1.25 "Sora","Inter",sans-serif!important;
+  letter-spacing:-.025em!important;
+}
+#zona-za-ucesnike .participant-action-description{margin:0 0 15px!important;color:#536477!important;font-size:12px!important;line-height:1.55!important}
+#zona-za-ucesnike .participant-action-cta{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:35px!important;
+  margin-top:auto!important;padding:8px 12px!important;border:1.5px solid var(--pa-ink)!important;border-radius:3px!important;
+  background:var(--pa-accent)!important;color:var(--pa-ink)!important;font-size:10px!important;font-weight:950!important;
+  letter-spacing:.04em!important;text-transform:uppercase!important;
+}
+#zona-za-ucesnike .participant-action:hover{transform:translate(-2px,-2px)!important;box-shadow:7px 8px 0 var(--pa-ink)!important}
+#zona-za-ucesnike .participant-action:focus-visible{outline:3px solid #0d7e78!important;outline-offset:5px!important}
+#zona-za-ucesnike .participant-panel{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  width:100%!important;max-width:none!important;margin:24px 0!important;padding:clamp(18px,3vw,34px)!important;
+  border:2px solid var(--pa-ink)!important;border-radius:18px 5px 18px 5px!important;
+  background-color:#fffdf7!important;
+  background-image:radial-gradient(circle at 100% 0%,rgba(54,198,176,.13),transparent 34%),linear-gradient(135deg,#fffdf7,#f4eee3)!important;
+  color:var(--pa-ink)!important;box-shadow:6px 7px 0 rgba(16,34,53,.85)!important;box-sizing:border-box!important;
+}
+#zona-za-ucesnike .participant-panel::before{
+  content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:9px;
+  background:repeating-linear-gradient(135deg,var(--pa-orange) 0 13px,var(--pa-yellow) 13px 26px,var(--pa-teal) 26px 39px);
+}
+#zona-za-ucesnike .registration-card-heading{
+  display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;
+  width:100%!important;max-width:850px!important;margin:0 auto 24px!important;padding:4px 8px 20px!important;
+  border-bottom:2px dashed rgba(16,34,53,.25)!important;
+}
+#zona-za-ucesnike .registration-card-heading .section-kicker{
+  display:inline-flex!important;padding:7px 11px!important;margin:0 auto 12px!important;
+  border:1px solid var(--pa-ink)!important;border-radius:3px!important;background:var(--pa-yellow)!important;
+  color:var(--pa-ink)!important;font-size:9px!important;font-weight:950!important;letter-spacing:.13em!important;
+  transform:rotate(-1deg);
+}
+#zona-za-ucesnike .registration-card-heading h2{
+  width:100%!important;margin:0 auto 10px!important;color:var(--pa-ink)!important;
+  font:900 clamp(27px,4vw,40px)/1.08 "Sora","Inter",sans-serif!important;
+  letter-spacing:-.05em!important;text-transform:uppercase!important;text-align:center!important;
+}
+#zona-za-ucesnike .registration-card-heading>p{
+  max-width:68ch!important;margin:0 auto!important;color:#5d6b78!important;font-size:13px!important;
+  font-weight:550!important;line-height:1.7!important;text-align:center!important;
+}
+#zona-za-ucesnike #activity-submit-form fieldset{min-width:0!important;margin:0!important;padding:0!important;border:0!important}
+#zona-za-ucesnike #activity-quick-entry,
+#zona-za-ucesnike .activity-submit-fields>.registration-field,
+#zona-za-ucesnike .activity-evidence-upload,
+#zona-za-ucesnike #activity-participant-photo-field,
+#zona-za-ucesnike #activity-submit-form>fieldset>.registration-field{
+  min-width:0!important;margin:0 0 15px!important;padding:15px!important;
+  border:1.5px solid rgba(16,34,53,.22)!important;border-radius:12px 4px 12px 4px!important;
+  background:rgba(255,255,255,.82)!important;box-shadow:2px 3px 0 rgba(16,34,53,.09)!important;
+}
+#zona-za-ucesnike #activity-quick-entry h4{
+  margin:0 0 8px!important;color:#a34b2c!important;font:900 22px/1.2 "Sora",sans-serif!important;
+  letter-spacing:-.04em!important;text-align:center!important;
+}
+#zona-za-ucesnike #activity-quick-entry>p{margin:0 auto 14px!important;color:#596c78!important;font-size:13px!important;line-height:1.6!important;text-align:center!important}
+#zona-za-ucesnike .registration-field>span,
+#zona-za-ucesnike .participant-email-login label>span{
+  display:block!important;margin:0 0 9px!important;color:#29475a!important;
+  font-size:10px!important;font-weight:950!important;letter-spacing:.1em!important;line-height:1.5!important;
+}
+#zona-za-ucesnike .registration-field input:not([type="checkbox"]):not([type="file"]),
+#zona-za-ucesnike .registration-field select,
+#zona-za-ucesnike .registration-field textarea,
+#zona-za-ucesnike .participant-email-login input,
+#zona-za-ucesnike .participant-status-form input:not([type="checkbox"]){
+  width:100%!important;min-width:0!important;min-height:52px!important;padding:12px 14px!important;
+  border:1.5px solid #9eafb7!important;border-radius:8px 3px 8px 3px!important;
+  background:#f8fbfa!important;color:#17364a!important;-webkit-text-fill-color:#17364a!important;
+  font:650 15px/1.4 "Inter",sans-serif!important;box-shadow:inset 0 2px 3px rgba(16,34,53,.05)!important;
+  box-sizing:border-box!important;color-scheme:light!important;
+}
+#zona-za-ucesnike .registration-field textarea{min-height:100px!important;resize:vertical!important}
+#zona-za-ucesnike .registration-field input::placeholder,
+#zona-za-ucesnike .registration-field textarea::placeholder,
+#zona-za-ucesnike .participant-email-login input::placeholder{color:#71808a!important;-webkit-text-fill-color:#71808a!important;opacity:1!important}
+#zona-za-ucesnike .registration-field input:focus,
+#zona-za-ucesnike .registration-field select:focus,
+#zona-za-ucesnike .registration-field textarea:focus,
+#zona-za-ucesnike .participant-email-login input:focus{
+  outline:3px solid rgba(54,198,176,.38)!important;border-color:#167e73!important;
+}
+#zona-za-ucesnike .registration-field small,
+#zona-za-ucesnike .activity-distance-help{display:block!important;margin:8px 2px 0!important;color:#687783!important;font-size:11px!important;line-height:1.55!important}
+#zona-za-ucesnike input[type="file"]{display:block!important;width:100%!important;max-width:100%!important;color:#415769!important;font-size:12px!important}
+#zona-za-ucesnike .registration-check{
+  display:flex!important;align-items:flex-start!important;gap:10px!important;margin:16px 0!important;
+  padding:13px!important;border:1.5px dashed #718b91!important;border-radius:8px!important;
+  background:#f0f7f3!important;color:#28495a!important;font-size:12px!important;line-height:1.55!important;
+}
+#zona-za-ucesnike .registration-check input{flex:0 0 auto!important;width:19px!important;height:19px!important;accent-color:#167e73!important}
+#zona-za-ucesnike .registration-submit,
+#zona-za-ucesnike .participant-email-primary,
+#zona-za-ucesnike .participant-email-secondary{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  min-height:50px!important;padding:12px 19px!important;border:2px solid var(--pa-ink)!important;
+  border-radius:4px!important;background:var(--pa-orange)!important;color:#102235!important;
+  font:950 12px/1.2 "Sora","Inter",sans-serif!important;letter-spacing:.06em!important;
+  box-shadow:4px 4px 0 var(--pa-ink)!important;cursor:pointer!important;text-transform:uppercase!important;
+  transition:transform .16s ease,box-shadow .16s ease!important;
+}
+#zona-za-ucesnike .registration-submit:hover,
+#zona-za-ucesnike .participant-email-primary:hover,
+#zona-za-ucesnike .participant-email-secondary:hover{transform:translate(-2px,-2px)!important;box-shadow:6px 6px 0 var(--pa-ink)!important}
+#zona-za-ucesnike .registration-form-status,
+#zona-za-ucesnike .participant-status-note,
+#zona-za-ucesnike [data-login-message]{
+  margin:14px 0 0!important;padding:12px 14px!important;border:1px dashed rgba(16,34,53,.35)!important;
+  border-radius:7px!important;background:#f1f6f2!important;color:#40596a!important;font-size:12px!important;line-height:1.6!important;
+}
+#zona-za-ucesnike .participant-email-login{
+  width:100%!important;max-width:850px!important;margin:0 auto 16px!important;padding:17px!important;
+  border:1.5px solid rgba(16,34,53,.24)!important;border-radius:12px 4px 12px 4px!important;
+  background:rgba(255,255,255,.85)!important;color:var(--pa-ink)!important;box-sizing:border-box!important;
+}
+#zona-za-ucesnike .participant-email-login .participant-search-hint{display:block!important;margin:8px 0 12px!important;color:#657682!important;font-size:11px!important;line-height:1.55!important}
+#zona-za-ucesnike .participant-legacy-login,
+#zona-za-ucesnike .participant-status-legend{
+  margin:14px 0!important;padding:14px!important;border:1.5px dashed rgba(16,34,53,.35)!important;
+  border-radius:10px!important;background:rgba(255,255,255,.58)!important;color:#234257!important;
+}
+#zona-za-ucesnike .participant-legacy-login>summary,
+#zona-za-ucesnike .participant-status-legend-summary{color:#234257!important;font-size:12px!important;font-weight:850!important;cursor:pointer!important}
+#zona-za-ucesnike .participant-status-card .participant-status-result{color:#f4f8fc!important}
+#zona-za-ucesnike .participant-status-card .participant-status-result :where(*){color:inherit}
+#zona-za-ucesnike .participant-status-card .participant-status-result a{color:#8ee9db!important}
+#zona-za-ucesnike .activity-evidence-review{border:1.5px solid #9eafb7!important;border-radius:10px!important;background:#fffdf7!important;color:#17364a!important}
+#zona-za-ucesnike .activity-evidence-review :where(h3,strong){color:#17364a!important}
+#zona-za-ucesnike .activity-evidence-review :where(p,small,span){overflow-wrap:anywhere}
+#zona-za-ucesnike .activity-evidence-check{color:#28495a!important}
+#zona-za-ucesnike .activity-evidence-review__status{color:#17364a!important}
+@media(max-width:900px){
+  #zona-za-ucesnike .participant-quick-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:600px){
+  #glavni-sadrzaj #zona-za-ucesnike.participant-zone{width:calc(100% - 20px)!important;margin:26px auto!important;padding:12px!important;border-radius:19px!important;box-shadow:5px 6px 0 rgba(16,34,53,.16)!important}
+  #zona-za-ucesnike .participant-zone-heading{padding:22px 17px!important;margin-bottom:16px!important}
+  #zona-za-ucesnike .participant-zone-heading h2{font-size:clamp(29px,9vw,40px)!important}
+  #zona-za-ucesnike .participant-zone-heading p{font-size:12px!important}
+  #zona-za-ucesnike .participant-quick-nav{grid-template-columns:minmax(0,1fr)!important;gap:11px!important}
+  #zona-za-ucesnike .participant-action{min-height:0!important;padding:16px!important}
+  #zona-za-ucesnike .participant-action-description{margin-bottom:12px!important}
+  #zona-za-ucesnike .participant-panel{margin:17px 0!important;padding:17px 13px!important;border-radius:13px 4px 13px 4px!important;box-shadow:4px 5px 0 rgba(16,34,53,.85)!important}
+  #zona-za-ucesnike .registration-card-heading{margin-bottom:18px!important;padding-bottom:16px!important}
+  #zona-za-ucesnike .registration-card-heading h2{font-size:clamp(25px,8vw,33px)!important}
+  #zona-za-ucesnike .registration-card-heading>p{font-size:12px!important}
+  #zona-za-ucesnike #activity-quick-entry,
+  #zona-za-ucesnike .activity-submit-fields>.registration-field,
+  #zona-za-ucesnike .activity-evidence-upload,
+  #zona-za-ucesnike #activity-participant-photo-field,
+  #zona-za-ucesnike #activity-submit-form>fieldset>.registration-field{padding:12px!important;margin-bottom:12px!important}
+  #zona-za-ucesnike .registration-submit,
+  #zona-za-ucesnike .participant-email-primary,
+  #zona-za-ucesnike .participant-email-secondary{width:100%!important;min-height:50px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #zona-za-ucesnike .participant-action,
+  #zona-za-ucesnike .registration-submit,
+  #zona-za-ucesnike .participant-email-primary,
+  #zona-za-ucesnike .participant-email-secondary{transition:none!important}
+}
