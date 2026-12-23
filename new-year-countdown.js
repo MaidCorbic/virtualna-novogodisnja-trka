@@ -131,7 +131,7 @@
   const frameInterval = 1000 / 24;
   let bursts = [];
   let running = false;
-  let visible = true;
+  let visible = false;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const mobile = window.matchMedia("(max-width: 760px)");
 
@@ -330,17 +330,42 @@
     }
     try {
       const now = soundContext.currentTime;
-      const oscillator = soundContext.createOscillator();
-      const gain = soundContext.createGain();
-      oscillator.type = "square";
-      oscillator.frequency.setValueAtTime(second % 2 === 0 ? 1250 : 980, now);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.035, now + 0.003);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
-      oscillator.connect(gain);
-      gain.connect(soundContext.destination);
-      oscillator.start(now);
-      oscillator.stop(now + 0.05);
+      // Short filtered mechanical spring/gear click with a soft resonant body.
+      const sampleRate = soundContext.sampleRate;
+      const length = Math.max(1, Math.floor(sampleRate * 0.018));
+      const buffer = soundContext.createBuffer(1, length, sampleRate);
+      const samples = buffer.getChannelData(0);
+      for (let i = 0; i < length; i++) {
+        const fade = Math.pow(1 - i / length, 3);
+        samples[i] = (Math.random() * 2 - 1) * fade;
+      }
+      const noise = soundContext.createBufferSource();
+      noise.buffer = buffer;
+      const filter = soundContext.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(2850, now);
+      filter.Q.setValueAtTime(0.85, now);
+      const noiseGain = soundContext.createGain();
+      noiseGain.gain.setValueAtTime(0.0001, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.13, now + 0.001);
+      noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.018);
+      noise.connect(filter);
+      filter.connect(noiseGain);
+      noiseGain.connect(soundContext.destination);
+      noise.start(now);
+      noise.stop(now + 0.019);
+
+      const body = soundContext.createOscillator();
+      const bodyGain = soundContext.createGain();
+      body.type = "sine";
+      body.frequency.setValueAtTime(1750, now);
+      bodyGain.gain.setValueAtTime(0.0001, now);
+      bodyGain.gain.exponentialRampToValueAtTime(0.026, now + 0.001);
+      bodyGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.012);
+      body.connect(bodyGain);
+      bodyGain.connect(soundContext.destination);
+      body.start(now);
+      body.stop(now + 0.013);
     } catch (_) {
       // Keep the visual countdown working if audio is unavailable.
     }
@@ -431,9 +456,10 @@
 
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
-      visible = entries.some(entry => entry.isIntersecting);
+      visible = entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= .12);
+      if (visible && activeIndex === 0) prepareClockAudio();
       syncFireworks();
-    }, { threshold: .05 });
+    }, { threshold: [.05, .12] });
     observer.observe(carousel);
   }
 
