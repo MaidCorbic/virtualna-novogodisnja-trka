@@ -849,19 +849,25 @@ function mount({ invoke, sessionToken }) {
         bubble.append(audio);
       }
       const reactionTools = el("div", "race-chat-dm-reaction-tools");
-      for (const reaction of message.reactions || []) {
-        const chip = el("button",
-          "race-chat-dm-reaction" + (reaction.mine ? " is-mine" : ""),
-          reaction.emoji + " " + reaction.count
-        );
-        chip.type = "button";
-        chip.setAttribute("aria-pressed", String(reaction.mine));
-        const reactedByLabel = Array.isArray(reaction.reacted_by) && reaction.reacted_by.length
-          ? "Reagovali: " + reaction.reacted_by.join(", ") : "";
-        chip.setAttribute("aria-label", reaction.emoji + ", " + reaction.count + " reakcija" + (reactedByLabel ? ". " + reactedByLabel : ""));
-        chip.title = reactedByLabel || "Pregled reakcija";
-        chip.addEventListener("click", () => toggleDmReaction(message.id, reaction.emoji, chip));
-        reactionTools.append(chip);
+      const messageReactions = message.reactions || [];
+      if (messageReactions.length) {
+        for (const reaction of messageReactions) {
+          const chip = el("button",
+            "race-chat-dm-reaction" + (reaction.mine ? " is-mine" : ""),
+            reaction.emoji + " " + reaction.count
+          );
+          chip.type = "button";
+          chip.setAttribute("aria-pressed", String(reaction.mine));
+          const names = Array.isArray(reaction.reacted_by) ? reaction.reacted_by : [];
+          const reactedByLabel = names.length ? "Reagovali: " + names.join(", ") : "";
+          chip.setAttribute("aria-label", reaction.emoji + ", " + reaction.count + " reakcija" + (reactedByLabel ? ". " + reactedByLabel : ""));
+          chip.title = reactedByLabel || "Pregled reakcija";
+          chip.addEventListener("click", () => toggleDmReaction(message.id, reaction.emoji, chip));
+          reactionTools.append(chip);
+          if (names.length) reactionTools.append(el("span", "race-chat-dm-reaction-names", names.join(", ")));
+        }
+      } else {
+        reactionTools.append(el("span", "race-chat-dm-no-reactions", "Još nema reakcija"));
       }
 
       const addReaction = el("button", "race-chat-dm-add-reaction", "＋");
