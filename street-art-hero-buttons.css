@@ -1,0 +1,85 @@
+/* Street-art treatment for the three main homepage actions.
+   CSS-only paint splashes; preserves links, labels, and responsive visibility. */
+#pocetak .hero-actions > .button-register-open,
+#pocetak .hero-actions > .button-how-to,
+#pocetak .hero-actions > .button-public-ranking-mobile {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+  border: 2px solid rgba(255,255,255,.72) !important;
+  border-radius: 5px 13px 6px 11px !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font-family: "Sora", "Inter", sans-serif !important;
+  font-weight: 900 !important;
+  letter-spacing: .045em !important;
+  text-transform: uppercase !important;
+  text-shadow: 1px 2px 0 rgba(0,0,0,.38), 0 0 8px rgba(0,0,0,.2) !important;
+  box-shadow: 4px 5px 0 rgba(8,15,22,.5), 0 10px 22px rgba(0,0,0,.2) !important;
+  clip-path: polygon(2% 7%, 96% 0, 100% 13%, 98% 91%, 5% 100%, 0 84%) !important;
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease !important;
+  -webkit-tap-highlight-color: transparent;
+}
+#pocetak .hero-actions > .button-register-open::before,
+#pocetak .hero-actions > .button-how-to::before,
+#pocetak .hero-actions > .button-public-ranking-mobile::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -5px;
+  pointer-events: none;
+  opacity: .92;
+  background:
+    radial-gradient(ellipse at 8% 18%, rgba(255,255,255,.34) 0 2px, transparent 3px),
+    radial-gradient(circle at 91% 78%, rgba(255,255,255,.28) 0 3px, transparent 4px),
+    radial-gradient(circle at 82% 13%, rgba(10,15,20,.24) 0 2px, transparent 4px),
+    linear-gradient(128deg, transparent 0 13%, rgba(255,255,255,.13) 14% 17%, transparent 18% 100%);
+}
+#pocetak .hero-actions > .button-register-open {
+  background: radial-gradient(ellipse at 88% 10%, rgba(255,214,91,.58), transparent 34%), linear-gradient(125deg, #f08a24 0%, #d94d26 52%, #9e2f35 100%) !important;
+  border-color: #ffd28a !important;
+}
+#pocetak .hero-actions > .button-how-to {
+  background: radial-gradient(ellipse at 12% 90%, rgba(117,255,206,.4), transparent 36%), linear-gradient(125deg, #087f78 0%, #096c79 52%, #174b70 100%) !important;
+  border-color: #8df1d4 !important;
+}
+#pocetak .hero-actions > .button-public-ranking-mobile {
+  background: radial-gradient(ellipse at 88% 12%, rgba(255,195,91,.42), transparent 36%), linear-gradient(125deg, #7844a8 0%, #59358f 54%, #30285f 100%) !important;
+  border-color: #d8b2ff !important;
+}
+#pocetak .hero-actions > .button-register-open:hover,
+#pocetak .hero-actions > .button-how-to:hover,
+#pocetak .hero-actions > .button-public-ranking-mobile:hover {
+  transform: translate(-2px,-3px) rotate(-.6deg) !important;
+  filter: saturate(1.18) brightness(1.08) !important;
+  box-shadow: 6px 8px 0 rgba(8,15,22,.48), 0 14px 26px rgba(0,0,0,.25) !important;
+}
+#pocetak .hero-actions > .button-register-open:active,
+#pocetak .hero-actions > .button-how-to:active,
+#pocetak .hero-actions > .button-public-ranking-mobile:active {
+  transform: translate(1px,2px) rotate(0) !important;
+  box-shadow: 1px 2px 0 rgba(8,15,22,.5) !important;
+}
+#pocetak .hero-actions > .button-register-open:focus-visible,
+#pocetak .hero-actions > .button-how-to:focus-visible,
+#pocetak .hero-actions > .button-public-ranking-mobile:focus-visible {
+  outline: 3px solid #fff0ad !important;
+  outline-offset: 4px !important;
+  filter: brightness(1.1) !important;
+}
+@media (max-width: 760px) {
+  #pocetak .hero-actions > .button-register-open,
+  #pocetak .hero-actions > .button-how-to,
+  #pocetak .hero-actions > .button-public-ranking-mobile {
+    min-height: 50px !important;
+    padding-inline: 17px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pocetak .hero-actions > .button-register-open,
+  #pocetak .hero-actions > .button-how-to,
+  #pocetak .hero-actions > .button-public-ranking-mobile { transition: none !important; }
+  #pocetak .hero-actions > .button-register-open:hover,
+  #pocetak .hero-actions > .button-how-to:hover,
+  #pocetak .hero-actions > .button-public-ranking-mobile:hover { transform: none !important; }
+}
