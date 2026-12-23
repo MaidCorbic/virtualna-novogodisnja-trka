@@ -42,3 +42,13 @@ html body a.extended-countdown-cta:focus-visible {
 @media(prefers-reduced-motion:reduce) {
   html body a.extended-countdown-cta { transition:none !important; }
 }
+
+
+/* Countdown pop and explicit sound toggle. */
+#novagodina .new-year-countdown__panel--new-year{animation:new-year-countdown-pop .72s cubic-bezier(.2,.85,.25,1) both}
+@keyframes new-year-countdown-pop{0%{transform:translateY(14px) scale(.975);opacity:.25}100%{transform:translateY(0) scale(1);opacity:1}}
+#novagodina .new-year-countdown__sound-toggle{min-height:38px;padding:8px 13px;border:1px solid rgba(230,244,240,.42);border-radius:999px;background:rgba(8,34,52,.72);color:#fff;font:800 11px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+#novagodina .new-year-countdown__sound-toggle[aria-pressed="true"]{background:#d8bd8c;color:#102a3d;border-color:#f4e3bd}
+#novagodina .new-year-countdown__sound-toggle:focus-visible{outline:3px solid #d8bd8c;outline-offset:3px}
+@media(max-width:760px){#novagodina .new-year-countdown__navigation{flex-wrap:wrap;justify-content:center;gap:10px}#novagodina .new-year-countdown__sound-toggle{flex-basis:100%;max-width:190px}}
+@media(prefers-reduced-motion:reduce){#novagodina .new-year-countdown__panel--new-year{animation:none}}
