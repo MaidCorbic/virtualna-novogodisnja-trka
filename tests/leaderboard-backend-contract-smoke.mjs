@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const migration = await readFile(new URL("../supabase/migrations/20261223100000_leaderboard_periods_and_rare_badges.sql", import.meta.url), "utf8");
+const participantStatus = await readFile(new URL("../participant-status.js", import.meta.url), "utf8");
+const achievementCss = await readFile(new URL("../achievement-medals-premium.css", import.meta.url), "utf8");
+const leaderboardJs = await readFile(new URL("../event-extras.js", import.meta.url), "utf8");
 
 assert.match(migration, /get_public_rankings\([\s\S]*p_period text default 'all'/i,
   "public ranking RPC exposes an optional period without changing existing default behavior");
