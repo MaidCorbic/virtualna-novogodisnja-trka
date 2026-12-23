@@ -42,6 +42,11 @@ jobs:
           done
           cat /tmp/site.log
           exit 1
+      - name: Run street-art race timeline desktop and mobile checks
+        if: always()
+        run: |
+          mkdir -p artifacts
+          BASE_URL=http://127.0.0.1:4173/ node tests/street-art-timeline-smoke.mjs
       - name: Run New Year wishes wall contract checks
         if: always()
         run: node tests/new-year-wishes-smoke.mjs

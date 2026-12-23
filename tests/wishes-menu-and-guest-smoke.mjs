@@ -31,7 +31,16 @@ try {
   await dialog.waitFor({ state: "visible" });
   await page.locator("#wishes-dialog-close").click();
   await dialog.waitFor({ state: "hidden" });
+  await page.waitForFunction(() => {
+    const button = document.querySelector(".menu-toggle");
+    return button && button.getAttribute("aria-expanded") === "false" && window.matchMedia("(max-width: 1279px)").matches;
+  });
   await page.locator(".menu-toggle").click();
+  await page.waitForFunction(() => {
+    const button = document.querySelector(".menu-toggle");
+    const nav = document.querySelector("#glavna-navigacija");
+    return button?.getAttribute("aria-expanded") === "true" && nav?.classList.contains("is-open");
+  });
   assert.equal(await page.locator("#nav-a11y-open-mobile").count(), 0, "duplicate accessibility row is removed from the mobile options menu");
   assert.equal(await page.locator("#nav-a11y-open").getAttribute("aria-controls"), "a11y-panel", "dedicated mobile header accessibility shortcut remains available");
   const menuLink = page.locator('#glavna-navigacija a[href="#new-year-wishes-dialog"]');
