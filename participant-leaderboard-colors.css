@@ -202,3 +202,64 @@ html[data-palette="dark"] .public-leaderboard .leaderboard-table tbody tr.leader
   html body #glavni-sadrzaj #pocetak #hero-timeline-title{font-size:clamp(19px,5vw,23px)!important;line-height:1.2!important}
 }
 @media(max-width:360px){html body #glavni-sadrzaj #pocetak .hero-timeline-list li{grid-template-columns:minmax(104px,auto) minmax(0,1fr)!important;gap:6px!important}}
+
+
+/* Final mobile calendar alignment: keep all three milestone cards equal. */
+@media (max-width: 640px) {
+  html body #glavni-sadrzaj #pocetak .hero-timeline {
+    padding-bottom: 21px !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 11px !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list > li,
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list > li:nth-child(3) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    align-content: start !important;
+    justify-items: start !important;
+    gap: 9px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 116px !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+    padding: 14px 15px 15px !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list > li .hero-timeline-date {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    justify-self: start !important;
+    align-self: start !important;
+    min-height: 40px !important;
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 8px 12px !important;
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list > li p {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    line-height: 1.45 !important;
+    font-size: 14px !important;
+    overflow-wrap: anywhere !important;
+  }
+}
+@media (max-width: 360px) {
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list > li,
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list > li:nth-child(3) {
+    min-height: 112px !important;
+    padding: 12px 12px 14px !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list > li .hero-timeline-date {
+    font-size: 13px !important;
+  }
+}
