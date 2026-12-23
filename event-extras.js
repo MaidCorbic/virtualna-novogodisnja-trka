@@ -556,15 +556,16 @@ function ensureLeaderboardFilters() {
   [[0,kmLabel],[1,"1+ km"],[4,"4+ km"],[10,"10+ km"],[25,"25+ km"]].forEach(([value,label])=>kmMinimum.add(new Option(label,String(value))));
   [[0,activityLabel],[1,"1+"],[3,"3+"],[5,"5+"],[10,"10+"]].forEach(([value,label])=>activityMinimum.add(new Option(label,String(value))));
   reset.textContent = labels.reset;
-  search.addEventListener("input", () => { leaderboardSearchValue = search.value.trim().toLocaleLowerCase(); applyLeaderboardFilters(); });
-  club.addEventListener("change", () => { leaderboardClubFilter = club.value; applyLeaderboardFilters(); });
-  status.addEventListener("change", () => { leaderboardStatusFilter = status.value; applyLeaderboardFilters(); });
-  kmMinimum.addEventListener("change", applyLeaderboardFilters);
-  activityMinimum.addEventListener("change", applyLeaderboardFilters);
+  search.addEventListener("input", () => { leaderboardSearchValue = search.value.trim().toLocaleLowerCase(); scheduleLeaderboardFilterReload(); });
+  club.addEventListener("change", () => { leaderboardClubFilter = club.value; scheduleLeaderboardFilterReload(); });
+  status.addEventListener("change", () => { leaderboardStatusFilter = status.value; scheduleLeaderboardFilterReload(); });
+  kmMinimum.addEventListener("change", scheduleLeaderboardFilterReload);
+  activityMinimum.addEventListener("change", scheduleLeaderboardFilterReload);
   period.addEventListener("change", () => {
     leaderboardPeriod = period.value || "all";
     leaderboardMovementByKey = new Map();
-    loadFinalResults();
+    if (hasActiveLocalLeaderboardFilters()) loadAllLeaderboardRowsForFilters();
+    else loadFinalResults();
   });
   reset.addEventListener("click", () => {
     leaderboardSearchValue = ""; leaderboardClubFilter = ""; leaderboardStatusFilter = "all";
@@ -836,7 +837,10 @@ function renderLeaderboardLanguage() {
   if (sortLabel) sortLabel.textContent = labels.sortBy;
   leaderboardSortButtons.forEach(button => {
     const key = button.dataset.leaderboardSort;
-    button.textContent = key === "activities" ? labels.sortActivities : labels.sortKm;
+    const buttonLabel = key === "activities" ? labels.sortActivities : labels.sortKm;
+    const labelNode = button.querySelector("span:last-child");
+    if (labelNode && !labelNode.classList.contains("leaderboard-sort-icon")) labelNode.textContent = buttonLabel;
+    else button.textContent = buttonLabel;
     const active = key === leaderboardSortBy;
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-pressed", String(active));
