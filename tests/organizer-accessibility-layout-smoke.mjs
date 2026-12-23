@@ -1,0 +1,111 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+
+const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
+const browser = await chromium.launch({ headless: true });
+
+try {
+  for (const viewport of [
+    { name: "desktop", width: 1440, height: 1000, mobile: false },
+    { name: "mobile", width: 390, height: 844, mobile: true }
+  ]) {
+    const page = await browser.newPage({
+      viewport: { width: viewport.width, height: viewport.height },
+      isMobile: viewport.mobile,
+      hasTouch: viewport.mobile,
+      deviceScaleFactor: viewport.mobile ? 2 : 1
+    });
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.stack || error.message));
+    await page.goto(base, { waitUntil: "domcontentloaded" });
+    await page.locator("#organizator .organizer-layout").waitFor({ state: "visible" });
+
+    const heroDisplay = await page.locator("#hero-lead-typewriter").evaluate(el => getComputedStyle(el).display);
+    assert.equal(heroDisplay === "none", viewport.mobile,
+      viewport.name + ": the 'Iz Tuzle kreće' intro is hidden only on phones");
+
+    const organizer = await page.locator("#organizator .organizer-layout").evaluate(el => {
+      const s = getComputedStyle(el);
+      return {
+        display: s.display,
+        columns: s.gridTemplateColumns,
+        background: s.backgroundColor,
+        radius: parseFloat(s.borderTopLeftRadius),
+        photo: el.querySelector(".organizer-photo-wrap")?.getBoundingClientRect().width,
+        copyBackground: getComputedStyle(el.querySelector(".organizer-copy")).backgroundColor,
+        headingColor: getComputedStyle(el.querySelector(".organizer-copy h2")).color
+      };
+    });
+    assert.equal(organizer.display, "grid", viewport.name + ": organizer uses the new card layout");
+    assert.ok(organizer.radius >= 18, viewport.name + ": organizer card has the new rounded frame");
+    assert.ok(organizer.photo > 0, viewport.name + ": organizer portrait is visible");
+    assert.equal(organizer.headingColor, "rgb(19, 47, 67)", viewport.name + ": organizer heading uses the new ink color");
+    assert.equal(organizer.copyBackground, "rgba(0, 0, 0, 0)", viewport.name + ": superseded dark copy panel is removed");
+    if (viewport.mobile) {
+      assert.equal(organizer.columns.trim().split(/\\s+/).length, 1, "mobile: organizer stacks into one column");
+    } else {
+      assert.equal(organizer.columns.trim().split(/\\s+/).length, 2, "desktop: organizer retains the photo-and-copy split");
+    }
+
+    const trigger = viewport.mobile ? "#nav-a11y-open" : "#nav-a11y-open-desktop";
+    await page.locator(trigger).click();
+    await page.waitForFunction(() => {
+      const panel = document.querySelector("#a11y-panel");
+      return panel && !panel.hidden;
+    });
+    const accessibility = await page.locator("#a11y-panel").evaluate(panel => {
+      const content = panel.querySelector(".a11y-panel-content");
+      const buttons = [...panel.querySelectorAll("button[data-a11y]")];
+      return {
+        panelVisible: getComputedStyle(panel).display !== "none",
+        panelBackground: getComputedStyle(content).backgroundImage,
+        panelText: getComputedStyle(content).color,
+        buttons: buttons.map(button => ({
+          color: getComputedStyle(button).color,
+          background: getComputedStyle(button).backgroundImage,
+          radius: getComputedStyle(button).borderTopLeftRadius
+        }))
+      };
+    });
+    assert.ok(accessibility.panelVisible, viewport.name + ": accessibility panel opens");
+    assert.ok(accessibility.panelBackground.includes("gradient"), viewport.name + ": accessibility panel uses the dark gradient treatment");
+    assert.equal(accessibility.panelText, "rgb(255, 255, 255)", viewport.name + ": accessibility panel text is white");
+    assert.ok(accessibility.buttons.length >= 10, viewport.name + ": all accessibility controls remain available");
+    assert.ok(accessibility.buttons.every(button =>
+      button.color === "rgb(255, 255, 255)" &&
+      button.background.includes("gradient") &&
+      parseFloat(button.radius) >= 5
+    ), viewport.name + ": accessibility controls use colorful street-art buttons with white text");
+
+    await page.locator("#a11y-panel-close").click();
+    await page.waitForFunction(() => document.querySelector("#a11y-panel")?.hidden === true);
+
+    if (viewport.mobile) {
+      await page.locator(".site-header .menu-toggle").click();
+      await page.waitForFunction(() => document.querySelector("#glavna-navigacija")?.classList.contains("is-open"));
+      const settings = await page.locator("#glavna-navigacija .nav-group-settings").evaluate(section => {
+        const admin = section.querySelector(".nav-admin");
+        const snow = section.querySelector(".snow-toggle");
+        return {
+          adminText: admin ? getComputedStyle(admin).color : null,
+          adminFill: admin ? getComputedStyle(admin).getPropertyValue("-webkit-text-fill-color") : null,
+          snowRadius: snow ? parseFloat(getComputedStyle(snow).borderTopLeftRadius) : 0,
+          snowText: snow ? getComputedStyle(snow).color : null
+        };
+      });
+      assert.equal(settings.adminText, "rgb(255, 255, 255)", "mobile settings: brown admin control has white text");
+      assert.equal(settings.adminFill, "rgb(255, 255, 255)", "mobile settings: brown admin control has white text fill");
+      assert.ok(settings.snowRadius >= 5, "mobile settings: snow control matches the street-art button shape");
+      assert.equal(settings.snowText, "rgb(255, 255, 255)", "mobile settings: snow control text is white");
+    }
+
+    assert.deepEqual(errors, [], viewport.name + ": no uncaught page errors");
+    console.log("ORGANIZER_ACCESSIBILITY_LAYOUT " + viewport.name + " " + JSON.stringify({
+      heroDisplay, organizer, accessibility
+    }));
+    await page.close();
+  }
+  console.log("Organizer and accessibility desktop/mobile checks passed.");
+} finally {
+  await browser.close();
+}
