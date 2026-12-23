@@ -1185,6 +1185,36 @@ html body .panel-collapse-toggle{
  #organizator .organizer-subsection.panel-is-collapsed .organizer-subsection-heading{max-width:calc(100% - 122px)!important;margin:7px 0 0!important}
 }
 
+
+/* The organizer lives inside a homepage group, so give it its own main panel toggle. */
+#organizator.organizer-section.panel-collapse-enabled{
+  position:relative!important;padding-top:clamp(78px,7vw,96px)!important
+}
+#organizator.organizer-section.panel-collapse-enabled > .panel-collapse-toggle{
+  position:absolute!important;top:20px!important;right:clamp(18px,4vw,54px)!important;left:auto!important;
+  z-index:35!important;min-width:116px!important;min-height:42px!important;margin:0!important;
+  padding:10px 16px!important;border:2px solid #101719!important;border-radius:3px 12px 3px 12px!important;
+  color:#101719!important;-webkit-text-fill-color:#101719!important;
+  box-shadow:5px 5px 0 #080f12,0 8px 18px rgba(0,0,0,.24)!important;
+  font:950 10px/1.1 Inter,system-ui,sans-serif!important;letter-spacing:.14em!important
+}
+#organizator.organizer-section.panel-is-collapsed{
+  min-height:78px!important;max-height:94px!important;padding:12px 18px!important;
+  border:2px solid #48dfd0!important;border-radius:4px!important;
+  background:repeating-linear-gradient(135deg,rgba(72,223,208,.08) 0 2px,transparent 2px 12px),#122532!important;
+  box-shadow:5px 5px 0 rgba(0,0,0,.3)!important
+}
+#organizator.organizer-section.panel-is-collapsed > :not(.panel-collapse-toggle){display:none!important}
+#organizator.organizer-section.panel-is-collapsed > .panel-collapse-toggle{
+  position:relative!important;inset:auto!important;display:flex!important;width:100%!important;
+  min-height:48px!important;margin:0!important;background:linear-gradient(135deg,#79f5e6,#36d6c5)!important;
+  box-shadow:3px 3px 0 #080f12!important;transform:none!important
+}
+@media(max-width:640px){
+ #organizator.organizer-section.panel-collapse-enabled{padding-top:78px!important}
+ #organizator.organizer-section.panel-collapse-enabled > .panel-collapse-toggle{top:14px!important;right:16px!important}
+ #organizator.organizer-section.panel-is-collapsed{min-height:72px!important;max-height:86px!important}
+}
 </style>
 
 </head>
@@ -2959,7 +2989,7 @@ html body .panel-collapse-toggle{
   <script src="./homepage-motion.js?v=20261202-01" defer></script>
   <script src="./mobile-section-restore.js?v=20261216-01" defer></script>
   <script src="./section-transitions.js?v=20261207-03" defer></script>
-  <script src="./section-collapse.js?v=20261223-07" defer></script>
+  <script src="./section-collapse.js?v=20261223-08" defer></script>
   <script src="./section-scrollspy.js?v=20261212-02" defer></script>
   
   <script>
