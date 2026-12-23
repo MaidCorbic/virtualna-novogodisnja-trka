@@ -120,6 +120,8 @@ try {
     // The report journal is a separate page and does not cover the participant dashboard.
     const panel = page.locator("#provjera-statusa");
     await panel.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
+    // This smoke test exercises the private controller directly; explicitly load its lazy module instead of racing the viewport observer.
+    await page.evaluate(async () => { await import("./participant-status.js?v=20261223-03"); });
     await page.waitForFunction(() => document.querySelector("#participant-status-form")?.dataset.controllerReady === "true", null, { timeout: 10000 });
     const legacy = page.locator("details.participant-legacy-login");
     await legacy.locator("summary").click();
