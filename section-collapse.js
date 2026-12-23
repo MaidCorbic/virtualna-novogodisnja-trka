@@ -12,7 +12,7 @@
 
     const button = document.createElement("button");
     button.type = "button";
-    button.className = buttonClass + " street-art-hide-" + ((index % 4) + 1);
+    button.className = buttonClass + " street-art-toggle street-art-hide-" + ((index % 4) + 1);
     button.textContent = "SAKRIJ";
     button.setAttribute("aria-expanded", "true");
     button.setAttribute("aria-label", "Sakrij: " + title);
