@@ -1881,3 +1881,26 @@ html[data-theme="light"] body #glavni-sadrzaj #rezultati #poredak.public-leaderb
   }
 }
 
+/* Desktop: reserve enough room for the participant name while keeping all six columns in-view. */
+@media(min-width:761px){
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table-wrap{
+    overflow-x:hidden!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table{
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    table-layout:fixed!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table thead th:nth-child(1),
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(1){width:6%!important}
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table thead th:nth-child(2),
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(2){width:30%!important;min-width:285px!important}
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table thead th:nth-child(3),
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(3){width:21%!important}
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table thead th:nth-child(4),
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(4){width:16%!important}
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table thead th:nth-child(5),
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(5){width:13%!important}
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table thead th:nth-child(6),
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(6){width:14%!important}
+}
+
