@@ -1303,3 +1303,104 @@ html body #glavni-sadrzaj #poredak .leaderboard-controls {
   justify-self: center !important;
   margin-inline: auto !important;
 }
+
+
+/* Mobile leaderboard regression fix: keep the table scrollable inside its own viewport. */
+@media (max-width: 900px) {
+  html body #poredak .leaderboard-table-wrap {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-x: contain !important;
+  }
+
+  html body #poredak .leaderboard-table {
+    display: table !important;
+    width: 720px !important;
+    min-width: 720px !important;
+    max-width: none !important;
+    table-layout: fixed !important;
+  }
+
+  html body #poredak .leaderboard-table tbody tr {
+    display: table-row !important;
+  }
+}
+
+
+/* Center the public ranking title and its sort controls consistently. */
+#poredak > .leaderboard-heading {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+#poredak .leaderboard-heading > div {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+#poredak .leaderboard-heading h3::after {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+#poredak .leaderboard-state {
+  align-self: center !important;
+}
+#poredak .leaderboard-controls {
+  width: fit-content !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+  text-align: center !important;
+}
+#poredak .leaderboard-sort-switch {
+  justify-content: center !important;
+}
+
+
+/* Center both parts of the public ranking header, including the separate filter bar. */
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard > .leaderboard-heading {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  align-items: center !important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard > .leaderboard-heading > div:first-child {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: none !important;
+  text-align: center !important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard > .leaderboard-heading h3 {
+  width: 100% !important;
+  text-align: center !important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-filter-bar {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  text-align: center !important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-filter-copy {
+  width: 100% !important;
+  text-align: center !important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-controls {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+  box-sizing: border-box !important;
+}

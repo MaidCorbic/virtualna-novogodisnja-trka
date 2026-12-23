@@ -11,6 +11,14 @@ if (host && wishesDialog && wishesLauncher && wishesClose) {
     startAutoRefresh();
   };
   wishesLauncher.addEventListener("click", openWishes);
+  const historyBookSection = document.querySelector("#tuzla-history-book");
+  if (historyBookSection && "IntersectionObserver" in window) {
+    const historyBookObserver = new IntersectionObserver(([entry]) => {
+      wishesLauncher.classList.toggle("is-context-hidden", Boolean(entry?.isIntersecting));
+    }, { threshold: 0.01 });
+    historyBookObserver.observe(historyBookSection);
+  }
+
   document.querySelectorAll('#glavna-navigacija a[href="#new-year-wishes-dialog"]').forEach(link => {
     link.addEventListener("click", event => {
       event.preventDefault();

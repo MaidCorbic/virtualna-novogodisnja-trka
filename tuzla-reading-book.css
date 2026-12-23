@@ -1031,3 +1031,20 @@ html[data-palette="dark"] .tuzla-history-book-note{color:#b8c8d4!important}
   .tuzla-postcard-front{min-height:210px!important;height:210px!important}
   .tuzla-postcard-back{padding:17px 15px 14px!important}
 }
+
+/* Keep the mobile book cover's 3D transform from shrinking its touch hit area. */
+@media (max-width: 760px) {
+  .tuzla-history-book-cover {
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+  .tuzla-history-book-cover-copy,
+  .tuzla-history-book-open-button {
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+  .tuzla-history-book-open-button {
+    position: relative !important;
+    z-index: 20 !important;
+  }
+}
