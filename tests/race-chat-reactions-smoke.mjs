@@ -7,6 +7,13 @@ const browser = await chromium.launch({ headless: true });
 
 async function runViewport(viewport, label) {
   const page = await browser.newPage({ viewport });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: async value => { window.__copiedMessage = value; } }
+    });
+  });
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
 
@@ -18,7 +25,22 @@ async function runViewport(viewport, label) {
     await page.locator(".race-chat-dm-item").waitFor({ state: "visible" });
     assert.ok((await page.evaluate(() => window.__raceChatUnreadEvents)).includes(2), label + ": private unread count is published for the launcher badge");
     await page.locator(".race-chat-dm-open").click();
-    await page.locator(".race-chat-dm-message").waitFor({ state: "visible" });
+    await page.locator(".race-chat-dm-message").first().waitFor({ state: "visible" });
+    assert.equal(await page.locator(".race-chat-dm-day").count(), 1,
+      label + ": private message history has a date separator");
+    assert.ok(await page.locator(".race-chat-dm-message.is-grouped").count() > 0,
+      label + ": consecutive messages are visually grouped");
+    const jumpLatest = page.locator(".race-chat-dm-jump-latest");
+    await jumpLatest.waitFor({ state: "hidden" });
+    await page.locator(".race-chat-dm-feed").evaluate(node => { node.scrollTop = 0; node.dispatchEvent(new Event("scroll")); });
+    await jumpLatest.waitFor({ state: "visible" });
+    await jumpLatest.click();
+    await jumpLatest.waitFor({ state: "hidden" });
+    const lastMessage = page.locator(".race-chat-dm-message").last();
+    await lastMessage.locator(".race-chat-dm-copy").click();
+    assert.equal(await page.evaluate(() => window.__copiedMessage),
+      "Odličan rezultat! Vidimo se na sljedećem treningu.",
+      label + ": message copy control copies only the message text");
 
     const panel = page.locator(".race-messenger-panel");
     const themeToggle = page.locator(".race-messenger-theme-toggle");
@@ -36,7 +58,32 @@ async function runViewport(viewport, label) {
     assert.ok(panelBox && panelBox.width <= viewport.width + 1,
       label + ": chat panel fits the viewport");
 
+    if (viewport.width >= 1100) {
+      const desktop = page.locator(".race-chat-desktop-layout");
+      assert.equal(await desktop.evaluate(node => getComputedStyle(node).display), "grid",
+        label + ": desktop uses the three-column community workspace");
+      assert.ok(await page.locator(".race-chat-desktop-sidebar").isVisible(),
+        label + ": desktop navigation sidebar is visible");
+      assert.ok(await page.locator(".race-chat-desktop-roster").isVisible(),
+        label + ": desktop live participant sidebar is visible");
+      const rosterSearch = page.locator(".race-chat-roster-search");
+      await rosterSearch.fill("0042");
+      assert.equal(await page.locator(".race-chat-roster-person").count(), 1,
+        label + ": roster search matches a start number");
+      await rosterSearch.fill("amar");
+      assert.equal(await page.locator(".race-chat-roster-person").count(), 1,
+        label + ": roster search matches a public display name");
+      await rosterSearch.fill("nepostojeći");
+      assert.equal(await page.locator(".race-chat-roster-person").count(), 0,
+        label + ": roster search shows no unrelated participants");
+      await rosterSearch.fill("");
+      assert.equal(await page.locator(".race-chat-roster-person").count(), 3,
+        label + ": clearing roster search restores all active participants");
+    }
+
     if (viewport.width <= 640) {
+      assert.ok(await page.locator(".race-chat-nav").isVisible(),
+        label + ": mobile retains the conversation navigation after desktop layout is introduced");
       assert.equal(await page.locator(".race-chat-dm-sidebar").isVisible(), false,
         label + ": mobile thread view hides the conversation list");
       assert.equal(await page.locator(".race-chat-dm-main").isVisible(), true,
@@ -47,7 +94,7 @@ async function runViewport(viewport, label) {
       assert.equal(await page.locator(".race-chat-dm-main").isVisible(), false,
         label + ": mobile list view hides the thread");
       await page.locator(".race-chat-dm-open").click();
-      await page.locator(".race-chat-dm-message").waitFor({ state: "visible" });
+      await page.locator(".race-chat-dm-message").first().waitFor({ state: "visible" });
     } else {
       const layout = await page.locator(".race-chat-dm-layout").evaluate(node => ({
         display: getComputedStyle(node).display,
@@ -61,9 +108,9 @@ async function runViewport(viewport, label) {
 
     const thumbsUp = page.locator(".race-chat-dm-reaction").filter({ hasText: "👍 2" });
     await thumbsUp.waitFor({ state: "visible" });
-    await page.locator(".race-chat-dm-add-reaction").click();
-    await page.locator(".race-chat-dm-reaction-picker").waitFor({ state: "visible" });
-    await page.locator(".race-chat-dm-reaction-choice").filter({ hasText: "❤️" }).click();
+    await lastMessage.locator(".race-chat-dm-add-reaction").click();
+    await lastMessage.locator(".race-chat-dm-reaction-picker").waitFor({ state: "visible" });
+    await lastMessage.locator(".race-chat-dm-reaction-choice").filter({ hasText: "❤️" }).click();
 
     const heartReaction = page.locator(".race-chat-dm-reaction").filter({ hasText: "❤️ 1" });
     await heartReaction.waitFor({ state: "visible" });
@@ -89,7 +136,9 @@ async function runViewport(viewport, label) {
 }
 
 try {
-  await runViewport({ width: 1440, height: 900 }, "desktop");
+  await runViewport({ width: 1280, height: 900 }, "desktop-1280");
+  await runViewport({ width: 1440, height: 900 }, "desktop-1440");
+  await runViewport({ width: 1920, height: 1080 }, "desktop-1920");
   await runViewport({ width: 390, height: 844 }, "mobile");
   console.log("PASS: private chat reactions, conversation switching and responsive layout on desktop and mobile.");
 } finally {

@@ -232,7 +232,7 @@ function mount({ invoke, sessionToken }) {
       event.preventDefault(); first.focus();
     }
   });
-  groupToolbar.append(online, galleryButton, searchForm);
+  groupToolbar.append(galleryButton, searchForm);
 
   const storiesSection = el("section", "race-chat-stories");
   storiesSection.setAttribute("aria-label", "Status objave učesnika");
@@ -376,6 +376,10 @@ function mount({ invoke, sessionToken }) {
   dmIdentity.append(dmAvatar, dmIdentityCopy);
   dmHeader.append(dmBack, dmIdentity);
   const dmFeed = el("div", "race-chat-dm-feed");
+  const dmJumpLatest = el("button", "race-chat-dm-jump-latest", "↓ Najnovije poruke");
+  dmJumpLatest.type = "button";
+  dmJumpLatest.hidden = true;
+  dmJumpLatest.setAttribute("aria-label", "Idi na najnovije poruke");
   dmFeed.setAttribute("role", "log");
   dmFeed.setAttribute("aria-live", "polite");
   dmFeed.setAttribute("aria-relevant", "additions text");
@@ -399,18 +403,52 @@ function mount({ invoke, sessionToken }) {
   dmSend.type = "submit";
   dmSend.setAttribute("aria-label", "Pošalji privatnu poruku");
   dmCompose.append(dmInput, voiceButton, dmSend);
-  dmWindow.append(dmHeader, dmFeed, dmStatus, dmRetry, dmCompose, profileDialog);
+  dmWindow.append(dmHeader, dmFeed, dmJumpLatest, dmStatus, dmRetry, dmCompose, profileDialog);
   dmMain.append(dmEmpty, dmWindow);
   const dmLayout = el("div", "race-chat-dm-layout");
   dmLayout.append(dmSidebar, dmMain);
   dmPanel.append(dmLayout);
+
+  // Desktop workspace: persistent navigation, conversation canvas and live roster.
+  const desktopLayout = el("div", "race-chat-desktop-layout");
+  const leftSidebar = el("aside", "race-chat-desktop-sidebar");
+  leftSidebar.setAttribute("aria-label", "Navigacija zajednice");
+  const sidebarBrand = el("div", "race-chat-desktop-brand");
+  sidebarBrand.append(el("span", "race-chat-desktop-brand-mark", "V"),
+    el("span", "", "VNT · Zajednica"));
+  const sidebarSection = el("p", "race-chat-desktop-section-label", "RAZGOVORI");
+  const sidebarNotifications = el("div", "race-chat-desktop-notifications");
+  sidebarNotifications.append(notificationButton, notificationPanel, myProfileButton);
+  leftSidebar.append(sidebarBrand, sidebarSection, nav, sidebarNotifications);
+
+  const conversationCanvas = el("main", "race-chat-desktop-main");
+  conversationCanvas.append(groupView, dmPanel);
+
+  const rightSidebar = el("aside", "race-chat-desktop-roster");
+  rightSidebar.setAttribute("aria-label", "Aktivni učesnici");
+  const rosterHeading = el("div", "race-chat-roster-heading");
+  rosterHeading.append(el("strong", "", "Učesnici trke"), el("small", "", "Prisustvo uživo"));
+  const rosterCount = el("span", "race-chat-roster-count", "—");
+  const rosterSearch = el("input", "race-chat-roster-search");
+  rosterSearch.type = "search";
+  rosterSearch.placeholder = "Pretraži učesnike…";
+  rosterSearch.setAttribute("aria-label", "Pretraži aktivne učesnike po imenu ili startnom broju");
+  rosterSearch.autocomplete = "off";
+  const rosterList = el("div", "race-chat-roster-list");
+  rosterList.setAttribute("aria-live", "polite");
+  rosterList.append(el("p", "race-chat-roster-empty", "Učitavamo aktivne učesnike…"));
+  const organizerInfo = el("section", "race-chat-organizer-info");
+  organizerInfo.append(el("strong", "", "Organizatori"),
+    el("p", "", "Objave organizatora u razgovoru imaju posebnu oznaku. Online status organizatora nije dostupan u ovom prikazu."));
+  rightSidebar.append(rosterHeading, rosterCount, rosterSearch, rosterList, organizerInfo);
+  desktopLayout.append(leftSidebar, conversationCanvas, rightSidebar);
 
   const pinned = originalPinnedNode;
   const groupNodes = [feed, document.querySelector(".race-messenger-new-messages"), mainStatus, document.querySelector(".race-messenger-status-retry"), typing, profileBar, announceLabel, replyBar, groupCompose, groupFooter].filter(Boolean);
   groupView.append(groupToolbar, storiesSection, searchResults, gallery);
   if (pinned) groupView.append(pinned);
   groupNodes.forEach(node => groupView.append(node));
-  chat.replaceChildren(nav, groupView, dmPanel);
+  chat.replaceChildren(desktopLayout);
 
   let currentTab = "group";
   let currentConversation = "";
@@ -585,6 +623,63 @@ function mount({ invoke, sessionToken }) {
     else dmStartButton.focus({ preventScroll: true });
   }
 
+  let onlineRosterEntries = [];
+  function renderOnlineParticipants(participants) {
+    onlineRosterEntries = Array.isArray(participants) ? participants : [];
+    rosterCount.textContent = String(onlineRosterEntries.length);
+    renderFilteredOnlineParticipants();
+  }
+
+  function renderFilteredOnlineParticipants() {
+    rosterList.replaceChildren();
+    const query = rosterSearch.value.trim().toLocaleLowerCase();
+    const entries = onlineRosterEntries.filter(participant =>
+      [participant.label, participant.bib_number].some(value =>
+        String(value || "").toLocaleLowerCase().includes(query)
+      )
+    );
+    if (!onlineRosterEntries.length) {
+      rosterList.append(el("p", "race-chat-roster-empty", "Trenutno nema drugih aktivnih učesnika."));
+      return;
+    }
+    if (!entries.length) {
+      rosterList.append(el("p", "race-chat-roster-empty", "Nema učesnika koji odgovaraju pretrazi."));
+      return;
+    }
+    for (const participant of entries) {
+      const button = el("button", "race-chat-roster-person");
+      button.type = "button";
+      button.title = "Otvori privatni razgovor s " + participant.label;
+      const avatar = el("span", "race-chat-roster-avatar", avatarInitial(participant.label));
+      if (participant.avatar_url) {
+        const image = el("img");
+        image.src = participant.avatar_url;
+        image.alt = "";
+        image.loading = "lazy";
+        avatar.replaceChildren(image);
+      }
+      const copy = el("span", "race-chat-roster-copy");
+      copy.append(el("strong", "", participant.label || "Učesnik"),
+        el("small", "", participant.bib_number ? "Startni broj " + participant.bib_number : "Učesnik"));
+      button.append(avatar, copy, el("span", "race-chat-roster-online-dot", "●"));
+      button.addEventListener("click", async () => {
+        if (!participant.bib_number) return;
+        button.disabled = true;
+        try {
+          const result = await invoke({ action: "dm_start", session_token: sessionToken, participant_code: String(participant.bib_number) });
+          await loadConversations();
+          updateTabs("direct");
+          await openConversation(result.conversation_id, result.participant.label);
+        } catch (error) {
+          setStatus(error.message || "Privatni razgovor nije moguće otvoriti.", true);
+        } finally { if (button.isConnected) button.disabled = false; }
+      });
+      rosterList.append(button);
+    }
+  }
+
+  rosterSearch.addEventListener("input", renderFilteredOnlineParticipants);
+
   async function heartbeat() {
     if (isAborted() || document.hidden || panel.hidden) return;
     try {
@@ -592,10 +687,13 @@ function mount({ invoke, sessionToken }) {
       if (isAborted()) return;
       online.textContent = result.online_count + (result.online_count === 1 ? " učesnik online" : " učesnika online");
       online.dataset.online = "true";
+      renderOnlineParticipants(result.online_participants);
     } catch {
       if (!isAborted()) {
         online.textContent = "Status aktivnosti nije dostupan";
         online.dataset.online = "false";
+        rosterCount.textContent = "—";
+        rosterList.replaceChildren(el("p", "race-chat-roster-empty", "Lista aktivnih učesnika trenutno nije dostupna."));
       }
     }
   }
@@ -805,6 +903,18 @@ function mount({ invoke, sessionToken }) {
     }
   }
 
+  function updateDmJumpLatest() {
+    const distanceFromBottom = dmFeed.scrollHeight - dmFeed.scrollTop - dmFeed.clientHeight;
+    dmJumpLatest.hidden = distanceFromBottom < 96;
+  }
+
+  dmFeed.addEventListener("scroll", updateDmJumpLatest, { passive: true });
+  dmJumpLatest.addEventListener("click", () => {
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    dmFeed.scrollTo({ top: dmFeed.scrollHeight, behavior: reducedMotion ? "auto" : "smooth" });
+    updateDmJumpLatest();
+  });
+
   function renderDmMessages(messages, forceBottom = false) {
     const prepared = messages.map(message => ({
       ...message,
@@ -849,19 +959,25 @@ function mount({ invoke, sessionToken }) {
         bubble.append(audio);
       }
       const reactionTools = el("div", "race-chat-dm-reaction-tools");
-      for (const reaction of message.reactions || []) {
-        const chip = el("button",
-          "race-chat-dm-reaction" + (reaction.mine ? " is-mine" : ""),
-          reaction.emoji + " " + reaction.count
-        );
-        chip.type = "button";
-        chip.setAttribute("aria-pressed", String(reaction.mine));
-        const reactedByLabel = Array.isArray(reaction.reacted_by) && reaction.reacted_by.length
-          ? "Reagovali: " + reaction.reacted_by.join(", ") : "";
-        chip.setAttribute("aria-label", reaction.emoji + ", " + reaction.count + " reakcija" + (reactedByLabel ? ". " + reactedByLabel : ""));
-        chip.title = reactedByLabel || "Pregled reakcija";
-        chip.addEventListener("click", () => toggleDmReaction(message.id, reaction.emoji, chip));
-        reactionTools.append(chip);
+      const messageReactions = message.reactions || [];
+      if (messageReactions.length) {
+        for (const reaction of messageReactions) {
+          const chip = el("button",
+            "race-chat-dm-reaction" + (reaction.mine ? " is-mine" : ""),
+            reaction.emoji + " " + reaction.count
+          );
+          chip.type = "button";
+          chip.setAttribute("aria-pressed", String(reaction.mine));
+          const names = Array.isArray(reaction.reacted_by) ? reaction.reacted_by : [];
+          const reactedByLabel = names.length ? "Reagovali: " + names.join(", ") : "";
+          chip.setAttribute("aria-label", reaction.emoji + ", " + reaction.count + " reakcija" + (reactedByLabel ? ". " + reactedByLabel : ""));
+          chip.title = reactedByLabel || "Pregled reakcija";
+          chip.addEventListener("click", () => toggleDmReaction(message.id, reaction.emoji, chip));
+          reactionTools.append(chip);
+          if (names.length) reactionTools.append(el("span", "race-chat-dm-reaction-names", names.join(", ")));
+        }
+      } else {
+        reactionTools.append(el("span", "race-chat-dm-no-reactions", "Još nema reakcija"));
       }
 
       const addReaction = el("button", "race-chat-dm-add-reaction", "＋");
@@ -890,6 +1006,21 @@ function mount({ invoke, sessionToken }) {
       const meta = el("div", "race-chat-dm-message-meta");
       meta.append(el("time", "", formatTime(message.created_at)));
       if (message.edited_at) meta.append(el("span", "", "Uređeno"));
+      if (message.body) {
+        const copy = el("button", "race-chat-dm-message-action race-chat-dm-copy", "Kopiraj");
+        copy.type = "button";
+        copy.setAttribute("aria-label", "Kopiraj tekst poruke");
+        copy.addEventListener("click", async () => {
+          try {
+            if (!navigator.clipboard?.writeText) throw new Error("Clipboard API nije dostupan.");
+            await navigator.clipboard.writeText(message.body);
+            setStatus("Tekst poruke je kopiran.");
+          } catch {
+            setStatus("Kopiranje nije dostupno u ovom pregledniku.", true);
+          }
+        });
+        meta.append(copy);
+      }
       if (message.is_mine) {
         const readTimestamp = message.read_at ? formatDay(message.read_at) + " u " + formatTime(message.read_at) : "";
         const receiptText = message.read_at ? "✓✓ Pročitano · " + readTimestamp : message.delivered_at ? "✓✓ Isporučeno" : "✓ Poslano";
@@ -951,6 +1082,7 @@ function mount({ invoke, sessionToken }) {
     dmRetry.hidden = true;
     if (forceBottom || wasNearBottom) dmFeed.scrollTop = dmFeed.scrollHeight;
     else dmFeed.scrollTop = oldTop;
+    updateDmJumpLatest();
     dmFirstRender = false;
   }
 

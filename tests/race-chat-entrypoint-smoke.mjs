@@ -48,6 +48,31 @@ assert.ok(edge.includes(".filter((id: string) => /^[0-9a-f-]{36}$/i.test(id))"),
 assert.ok(edge.includes("!item.is_system && !item.is_mine && !item.read_by_me") && edge.includes("!item.is_system && !item.is_mine && !item.read_by_me).length"),
   "Synthetic system events must never be marked read or counted as unread UUID messages");
 
+assert.ok(widget.includes('const pattern = /@(?:\\d{1,8}|everyone)\\b/gi;'),
+  "Shared chat mention rendering must recognize bib numbers and organizer @everyone tokens");
 assert.ok(widget.includes("is-new-message") && widget.includes('playUiSound("activity")'),
   "Incoming messages must show a visual marker and play the optional in-app sound");
+assert.ok(widget.includes("Još nema reakcija") && widget.includes("race-messenger-reaction-names") &&
+  widget.includes("names.join(", ")"),
+  "Shared chat reactions must show an explicit zero state, totals and visible reactor names");
+assert.ok(community.includes("Još nema reakcija") && community.includes("race-chat-dm-reaction-names"),
+  "Private chat reactions must show an explicit zero state and visible reactor names");
+assert.ok(widget.includes('token: "@everyone"') && widget.includes("canAnnounce && /^everyone$/i.test(query)"),
+  "Only organizer sessions may select the @everyone mention suggestion");
+assert.ok(widget.includes("getParticipantCredentials() || getRememberedChatSession()"),
+  "A participant with an existing verified session must be able to enter chat from the launcher without a second registration step");
+assert.ok(community.includes("race-chat-desktop-layout") && community.includes("race-chat-desktop-roster") &&
+  community.includes("renderOnlineParticipants") && community.includes('action: "dm_start"'),
+  "Desktop Messenger must expose a three-column workspace and allow opening a DM from the live participant roster");
+assert.ok(edge.includes("online_participants: onlineParticipants") &&
+  edge.includes("online_count: onlineParticipants.length") &&
+  edge.includes('eq("registration_status", "approved")'),
+  "The live roster count must match the visible approved participants and respect public profile consent");
+assert.ok(community.includes("race-chat-roster-search") &&
+  community.includes("renderFilteredOnlineParticipants") &&
+  community.includes("participant.bib_number"),
+  "The desktop participant roster must support filtering by public name and bib number");
+assert.ok(edge.includes('senderRole === "organizer"') && edge.includes("@everyone") &&
+  edge.includes('sender_label: "Organizator"') && edge.includes('eq("registration_status", "approved")'),
+  "The server must expand organizer @everyone to approved participants and label the notification sender");
 console.log("Race chat entrypoint, UUID-safe history, incoming indicators and no-push checks passed.");

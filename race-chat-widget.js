@@ -8,7 +8,7 @@ const make = (tag, cls = "", value = "") => {
 };
 const appendChatTextWithMentions = (parent, value) => {
   const text = String(value || "");
-  const pattern = /@\\d{1,8}\\b/g;
+  const pattern = /@(?:\d{1,8}|everyone)\b/gi;
   let cursor = 0;
   for (const match of text.matchAll(pattern)) {
     const index = match.index ?? 0;
@@ -392,11 +392,25 @@ function mount() {
   const attachButton = make("button","race-messenger-attach"); attachButton.type="button"; attachButton.setAttribute("aria-label","Dodaj fotografiju ili video"); attachButton.title = "Dodaj fotografiju ili video do 45 sekundi";setButtonIcon(attachButton,"plus");
   const attachmentInput = make("input","race-messenger-attachment-input"); attachmentInput.type="file"; attachmentInput.accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime"; attachmentInput.hidden=true;
   const voiceButton = make("button", "race-messenger-voice-button"); voiceButton.type = "button"; voiceButton.setAttribute("aria-label", "Snimi glasovnu poruku"); voiceButton.title = "Snimi glasovnu poruku (do 45 sekundi)";setButtonIcon(voiceButton,"mic");
+  const emojiButton = make("button", "race-messenger-emoji-button", "☺"); emojiButton.type = "button"; emojiButton.setAttribute("aria-label", "Otvori izbor emotikona"); emojiButton.title = "Dodaj emotikon";
+  const emojiPicker = make("div", "race-messenger-emoji-picker"); emojiPicker.hidden = true; emojiPicker.setAttribute("role", "group"); emojiPicker.setAttribute("aria-label", "Emotikoni");
+  for (const emoji of ["😀","😃","😄","😁","😂","😊","😍","🤩","🙂","😉","🙌","👏","💪","❤️","🔥","🎉","🏃","🏅","🎄","⭐"]) {
+    const option = make("button", "race-messenger-emoji-option", emoji); option.type = "button"; option.setAttribute("aria-label", "Dodaj " + emoji);
+    option.addEventListener("click", () => {
+      const start = input.selectionStart ?? input.value.length;
+      const end = input.selectionEnd ?? start;
+      input.setRangeText(emoji, start, end, "end");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      emojiPicker.hidden = true; input.focus();
+    });
+    emojiPicker.append(option);
+  }
+  emojiButton.addEventListener("click", () => { emojiPicker.hidden = !emojiPicker.hidden; emojiButton.setAttribute("aria-expanded", String(!emojiPicker.hidden)); if (!emojiPicker.hidden) emojiPicker.querySelector("button")?.focus(); });
   const input = make("textarea", "race-messenger-input");
   input.rows = 1; input.maxLength = 600; input.required = false; input.placeholder = "Napiši poruku…";
   input.setAttribute("aria-label", "Napiši poruku u chat");
   const send = make("button", "race-messenger-send"); send.type = "submit"; send.setAttribute("aria-label", "Pošalji poruku");setButtonIcon(send,"send");
-  compose.append(attachButton, input, voiceButton, send, attachmentInput);
+  compose.append(attachButton, emojiButton, input, voiceButton, send, attachmentInput, emojiPicker);
   const footer = make("div", "race-messenger-footer");
   const logout = make("button", "race-messenger-logout", "Odjava"); logout.type = "button"; logout.setAttribute("aria-label", "Odjava iz chata");
   footer.append(logout);
@@ -844,19 +858,23 @@ function mount() {
         fileLink.title = "Otvori ili preuzmi " + item.attachment_name; messageContent.append(fileLink);
       }
       if (messageContent.childNodes.length) bubble.append(messageContent);
+      const reactionRow=make("div","race-messenger-reactions");
       if (item.reactions?.length) {
-        const reactionRow=make("div","race-messenger-reactions");
         for (const reaction of item.reactions) {
           const chip=make("button","race-messenger-reaction"+(reaction.mine?" is-mine":""),reaction.emoji+" "+reaction.count);
           chip.type="button";
-          const reactedByLabel = Array.isArray(reaction.reacted_by) && reaction.reacted_by.length ? "Reagovali: " + reaction.reacted_by.join(", ") : "";
+          const names = Array.isArray(reaction.reacted_by) ? reaction.reacted_by : [];
+          const reactedByLabel = names.length ? "Reagovali: " + names.join(", ") : "";
           chip.title = reactedByLabel || "Pregled reakcija";
           chip.setAttribute("aria-label", reaction.emoji + ", " + reaction.count + " reakcija" + (reactedByLabel ? ". " + reactedByLabel : ""));
           chip.addEventListener("click",async()=>{try{await invoke({action:"react",session_token:sessionToken,message_id:item.id,reaction:reaction.emoji});await load();}catch(e){setStatus(e.message,true);}});
           reactionRow.append(chip);
+          if (names.length) reactionRow.append(make("span","race-messenger-reaction-names",names.join(", ")));
         }
-        bubble.append(reactionRow);
+      } else {
+        reactionRow.append(make("span","race-messenger-no-reactions","Još nema reakcija"));
       }
+      bubble.append(reactionRow);
       if (item.is_mine) {
         if (item.body && !item.attachment_type) {
           const editButton = make("button", "race-messenger-edit-message", "Uredi"); editButton.type = "button";
@@ -1549,6 +1567,7 @@ function mount() {
   };
   const chooseMentionCandidate = candidate => {
     if (!candidate || !mentionTokenRange) return;
+    if (candidate.token === "@everyone" && canAnnounce) announceToggle.checked = true;
     const before = input.value.slice(0, mentionTokenRange.start);
     const after = input.value.slice(input.selectionStart ?? mentionTokenRange.end);
     const inserted = candidate.token + " ";
@@ -1588,6 +1607,10 @@ function mount() {
     if (!active || guestMode || !match) { hideMentionPicker(); return; }
     const query = match[2];
     mentionTokenRange = { start: caret - match[0].length + match[1].length, end: caret };
+    if (canAnnounce && /^everyone$/i.test(query)) {
+      renderMentionPicker([{ label: "Svi odobreni učesnici", token: "@everyone" }]);
+      return;
+    }
     const request = ++mentionRequestSequence;
     mentionSearchTimer = setTimeout(async () => {
       try {
@@ -1761,6 +1784,15 @@ function mount() {
     const opening = panel.hidden;
     setOpen(opening);
     if (opening && active) input.focus();
+    else if (opening && !active) {
+      // An already approved participant can enter with the verified participant
+      // session; the Edge Function re-checks approval before issuing chat access.
+      if (getParticipantCredentials() || getRememberedChatSession()) {
+        welcome.hidden = true;
+        welcomeDismissed = true;
+        void startSession();
+      } else welcome.hidden = false;
+    }
   });
   welcomeEnter.addEventListener("click", () => {
     welcome.hidden = true;
