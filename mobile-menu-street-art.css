@@ -347,3 +347,55 @@
     background: #171717 !important;
   }
 }
+
+
+/* Final mobile settings polish: consistent street-art controls and white labels. */
+@media (max-width: 760px) {
+  .site-header #glavna-navigacija .nav-group-settings .nav-tools > button,
+  .site-header #glavna-navigacija .nav-group-settings .nav-tools .language-picker,
+  .site-header #glavna-navigacija .nav-group-settings > .nav-admin {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    font-family: "Sora", "Inter", sans-serif !important;
+    font-weight: 850 !important;
+    text-shadow: 1px 1px 0 rgba(0,0,0,.25) !important;
+    border-width: 1.5px !important;
+    border-radius: 5px 12px 6px 10px !important;
+  }
+
+  .site-header #glavna-navigacija .nav-group-settings .nav-tools > button svg,
+  .site-header #glavna-navigacija .nav-group-settings .nav-tools .language-picker svg {
+    color: #fff !important;
+    stroke: currentColor !important;
+  }
+
+  /* The warm/brown admin control keeps its background but gains clear white text. */
+  .site-header #glavna-navigacija .nav-group-settings > .nav-admin {
+    background: linear-gradient(125deg, #a87825, #80551f) !important;
+    border-color: #ffe58a !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+
+  /* Snow and accessibility controls use the same compact street-art shape. */
+  .site-header #glavna-navigacija .nav-group-settings .nav-tools > .snow-toggle,
+  .site-header #glavna-navigacija .nav-group-settings .nav-tools > .nav-a11y-desktop {
+    background: linear-gradient(130deg, #315e86, #24476d) !important;
+    border-color: #9de7ff !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+
+  .site-header #glavna-navigacija .nav-group-settings .nav-tools > button:focus-visible,
+  .site-header #glavna-navigacija .nav-group-settings .nav-tools .language-picker:focus-within,
+  .site-header #glavna-navigacija .nav-group-settings > .nav-admin:focus-visible {
+    outline: 3px solid #fff08a !important;
+    outline-offset: 3px !important;
+  }
+
+  /* The hero copy is repeated by the visual identity elsewhere; keep the mobile
+     hero compact while retaining the complete copy for desktop and assistive tech. */
+  .hero #hero-lead-typewriter {
+    display: none !important;
+  }
+}
