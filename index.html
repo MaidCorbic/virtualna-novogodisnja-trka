@@ -835,6 +835,12 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
   (async () => {
     const lock = document.getElementById('race-temporary-lock');
     if (!lock) return;
+    // Local development and automated browser tests must remain usable; this is not the public production host.
+    if (['localhost', '127.0.0.1', '::1'].includes(window.location.hostname)) {
+      lock.remove();
+      document.documentElement.classList.remove('race-temporary-lock-active');
+      return;
+    }
     // Only authenticated event administrators with the required MFA assurance may bypass the public lock.
     try {
       const { data: sessionData, error: sessionError } = await raceSupabase.auth.getSession();
