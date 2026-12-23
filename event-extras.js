@@ -635,7 +635,8 @@ function applyLeaderboardFilters() {
       || (leaderboardStatusFilter === "new" && row.dataset.new === "true");
     const show = matchesSearch && matchesClub && matchesStatus && Number(row.dataset.km || 0) >= leaderboardMinimumKm && Number(row.dataset.activities || 0) >= leaderboardMinimumActivities;
     row.hidden = !show;
-    row.style.display = show ? "" : "none";
+    if (show) row.style.removeProperty("display");
+    else row.style.setProperty("display", "none", "important");
     if (show) visible += 1;
   });
   const labels = { bs: { showing: "Prikazano", of: "od učitanih učesnika", empty: "Nema učesnika za odabrane filtere." }, en: { showing: "Showing", of: "loaded participants", empty: "No participants match these filters." }, de: { showing: "Angezeigt", of: "geladene Teilnehmende", empty: "Keine Teilnehmenden für diese Filter." } }[document.documentElement.lang] || { showing: "Prikazano", of: "od učitanih učesnika", empty: "Nema učesnika za odabrane filtere." };
