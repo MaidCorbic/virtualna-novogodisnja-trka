@@ -2867,7 +2867,7 @@ html[data-palette="dark"] #poredak .leaderboard-table tbody tr:nth-child(even) t
   color: #2376a8 !important;
   -webkit-text-fill-color: #2376a8 !important;
 }
-#organizator > h2, #pravila > h2, #rokovi > h2, #pitanja h2#faq-title {
+#pravila > h2, #rokovi > h2, #pitanja h2#faq-title {
   color: #218477 !important;
   -webkit-text-fill-color: #218477 !important;
 }
@@ -3025,9 +3025,7 @@ html body #glavni-sadrzaj #volonteri .volunteer-form-heading > * {
 
 /* Requested visual refinements — 08 Dec 2026. */
 /* Finisher wall and organizer statement use white headings. */
-html body #glavni-sadrzaj #zid-finishera > h3,
-html body #glavni-sadrzaj #organizator #organizer-title,
-html body #glavni-sadrzaj #organizator #organizer-title em {
+html body #glavni-sadrzaj #zid-finishera > h3 {
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
   background: none !important;

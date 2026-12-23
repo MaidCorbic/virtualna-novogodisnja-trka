@@ -39,17 +39,6 @@
 #volonteri .volunteer-process-list small,#volonteri .volunteer-process>p{color:#687d88!important}
 #volonteri .volunteer-process>p{border-color:#dbe6e7!important}
 @media(max-width:760px){#volonteri.community-volunteer-section{padding:22px 16px!important;border-radius:18px!important}#volonteri .community-volunteer-copy>h2{color:#17354c!important}}
-/* Organizer: restrained editorial frame, refined photo and consistent copy rhythm. */
-#organizator.organizer-section{background:radial-gradient(ellipse at 12% 12%,rgba(190,164,112,.12),transparent 34%),linear-gradient(180deg,#eef2f5,#e8edf1)!important;padding-block:clamp(52px,7vw,88px)!important}
-#organizator>.organizer-layout{overflow:hidden!important;border:1px solid rgba(255,255,255,.62)!important;border-radius:25px!important;box-shadow:0 24px 58px rgba(19,43,62,.16)!important}
-#organizator .organizer-photo-wrap{min-height:480px!important}
-#organizator .organizer-photo-wrap img{transition:transform .6s ease!important}
-#organizator .organizer-layout:hover .organizer-photo-wrap img{transform:scale(1.025)!important}
-#organizator .organizer-copy{background:linear-gradient(145deg,#17354b 0%,#102b40 100%)!important}
-#organizator .organizer-copy>p{max-width:58ch!important;font-size:14.5px!important;line-height:1.85!important}
-#organizator .organizer-points li{padding-block:15px!important}
-#organizator .organizer-contact-link{align-self:flex-start!important;border-radius:9px!important;box-shadow:0 8px 20px rgba(4,18,30,.16)!important}
-@media(max-width:760px){#organizator.organizer-section{padding-block:42px!important}#organizator>.organizer-layout{width:calc(100% - 28px)!important;border-radius:19px!important}#organizator .organizer-photo-wrap,#organizator .organizer-photo-wrap img{min-height:320px!important}#organizator .organizer-copy{padding:25px 21px!important}#organizator .organizer-copy h2{font-size:clamp(27px,7vw,36px)!important}}
 /* FAQ additions inherit the existing topic card styling, with reliable wrapping. */
 #pitanja .faq-topic .faq-item>summary{min-width:0!important;overflow-wrap:anywhere!important}
 #pitanja .faq-topic .faq-item>p{overflow-wrap:anywhere!important}

@@ -1127,14 +1127,11 @@ picture img,
     justify-self: stretch !important;
     align-self: stretch !important;
     box-sizing: border-box !important;
-  }
-
-  /* Centre section-level content groups without changing grid/flex display. */
+  }/* Centre section-level content groups without changing grid/flex display. */
   #glavni-sadrzaj > section:not(.hero) > .wrap,
-  #glavni-sadrzaj > section:not(.hero) > .organizer-layout,
-  #glavni-sadrzaj > section:not(.hero) > .registration-cta-layout,
-  #glavni-sadrzaj > section:not(.hero) > .contact-section,
-  #glavni-sadrzaj > section:not(.hero) > .privacy-inner {
+#glavni-sadrzaj > section:not(.hero) > .registration-cta-layout,
+#glavni-sadrzaj > section:not(.hero) > .contact-section,
+#glavni-sadrzaj > section:not(.hero) > .privacy-inner{
     min-width: 0 !important;
     margin-left: auto !important;
     margin-right: auto !important;
@@ -1156,11 +1153,9 @@ picture img,
   }
 }
 
-@media (max-width: 390px) {
-  #glavni-sadrzaj > section:not(.hero) > .wrap,
-  #glavni-sadrzaj > section:not(.hero) > .organizer-layout,
-  #glavni-sadrzaj > section:not(.hero) > .registration-cta-layout,
-  #glavni-sadrzaj > section:not(.hero) > .privacy-inner {
+@media (max-width: 390px) {#glavni-sadrzaj > section:not(.hero) > .wrap,
+#glavni-sadrzaj > section:not(.hero) > .registration-cta-layout,
+#glavni-sadrzaj > section:not(.hero) > .privacy-inner{
     width: calc(100% - 24px) !important;
   }
 }
@@ -1814,14 +1809,12 @@ html body #glavni-sadrzaj section#rezultati > .wrap > #poredak {
 
 
 /* Section-specific headings that use their own component wrappers. */
-@media (max-width: 760px) {
-  #glavni-sadrzaj section#organizator .organizer-copy h2,
-  #glavni-sadrzaj section#prijava .registration-cta-copy h2,
-  #glavni-sadrzaj section#zona-za-ucesnike .participant-zone-heading h2,
-  #glavni-sadrzaj section#prijavi-problem .issue-report-copy h2,
-  #glavni-sadrzaj section#kontakt .contact-copy h2,
-  #glavni-sadrzaj section#rokovi .section-heading h2,
-  #glavni-sadrzaj section#privatnost .section-heading h2 {
+@media (max-width: 760px) {#glavni-sadrzaj section#prijava .registration-cta-copy h2,
+#glavni-sadrzaj section#zona-za-ucesnike .participant-zone-heading h2,
+#glavni-sadrzaj section#prijavi-problem .issue-report-copy h2,
+#glavni-sadrzaj section#kontakt .contact-copy h2,
+#glavni-sadrzaj section#rokovi .section-heading h2,
+#glavni-sadrzaj section#privatnost .section-heading h2{
     max-width: 22ch !important;
     margin-inline: auto !important;
     font-size: clamp(23px, 6.4vw, 31px) !important;
@@ -1829,34 +1822,26 @@ html body #glavni-sadrzaj section#rezultati > .wrap > #poredak {
     letter-spacing: -.035em !important;
     text-wrap: balance !important;
     overflow-wrap: anywhere !important;
-  }
-
-  #glavni-sadrzaj section#organizator .organizer-copy > p,
-  #glavni-sadrzaj section#prijava .registration-cta-copy > p,
-  #glavni-sadrzaj section#zona-za-ucesnike .participant-zone-heading > p,
-  #glavni-sadrzaj section#prijavi-problem .issue-report-copy > p,
-  #glavni-sadrzaj section#kontakt .contact-copy > p {
+  }#glavni-sadrzaj section#prijava .registration-cta-copy > p,
+#glavni-sadrzaj section#zona-za-ucesnike .participant-zone-heading > p,
+#glavni-sadrzaj section#prijavi-problem .issue-report-copy > p,
+#glavni-sadrzaj section#kontakt .contact-copy > p{
     line-height: 1.68 !important;
     text-wrap: pretty !important;
-  }
-
-  #glavni-sadrzaj section#zona-za-ucesnike .participant-zone-heading,
-  #glavni-sadrzaj section#organizator .organizer-copy,
-  #glavni-sadrzaj section#prijava .registration-cta-copy,
-  #glavni-sadrzaj section#prijavi-problem .issue-report-copy {
+  }#glavni-sadrzaj section#zona-za-ucesnike .participant-zone-heading,
+#glavni-sadrzaj section#prijava .registration-cta-copy,
+#glavni-sadrzaj section#prijavi-problem .issue-report-copy{
     min-width: 0 !important;
     max-width: 100% !important;
   }
 }
 
-@media (max-width: 390px) {
-  #glavni-sadrzaj section#organizator .organizer-copy h2,
-  #glavni-sadrzaj section#prijava .registration-cta-copy h2,
-  #glavni-sadrzaj section#zona-za-ucesnike .participant-zone-heading h2,
-  #glavni-sadrzaj section#prijavi-problem .issue-report-copy h2,
-  #glavni-sadrzaj section#kontakt .contact-copy h2,
-  #glavni-sadrzaj section#rokovi .section-heading h2,
-  #glavni-sadrzaj section#privatnost .section-heading h2 {
+@media (max-width: 390px) {#glavni-sadrzaj section#prijava .registration-cta-copy h2,
+#glavni-sadrzaj section#zona-za-ucesnike .participant-zone-heading h2,
+#glavni-sadrzaj section#prijavi-problem .issue-report-copy h2,
+#glavni-sadrzaj section#kontakt .contact-copy h2,
+#glavni-sadrzaj section#rokovi .section-heading h2,
+#glavni-sadrzaj section#privatnost .section-heading h2{
     font-size: clamp(22px, 6.2vw, 27px) !important;
   }
 }
@@ -2043,10 +2028,7 @@ html body #glavni-sadrzaj #prijava .registration-cta-copy > h2 {
 }
 html body #glavni-sadrzaj #prijava .registration-cta-recognition {
   margin-top: 0 !important;
-}
-/* Accessible high-contrast CTA colors on desktop, tablet and phone. */
-html body #glavni-sadrzaj #organizator .organizer-contact-link,
-html body #glavni-sadrzaj #prijava .registration-cta-link {
+}html body #glavni-sadrzaj #prijava .registration-cta-link{
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -2063,9 +2045,7 @@ html body #glavni-sadrzaj #prijava .registration-cta-link {
   text-decoration: none !important;
   box-shadow: 0 9px 22px rgba(9, 51, 69, .22) !important;
   box-sizing: border-box !important;
-}
-html body #glavni-sadrzaj #organizator .organizer-contact-link:hover,
-html body #glavni-sadrzaj #prijava .registration-cta-link:hover {
+}html body #glavni-sadrzaj #prijava .registration-cta-link:hover{
   background: linear-gradient(135deg, #0e5163 0%, #176d7a 100%) !important;
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
@@ -2073,15 +2053,11 @@ html body #glavni-sadrzaj #prijava .registration-cta-link:hover {
 html body #glavni-sadrzaj #prijava .registration-cta-link > span {
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
-}
-html body #glavni-sadrzaj #organizator .organizer-contact-link:focus-visible,
-html body #glavni-sadrzaj #prijava .registration-cta-link:focus-visible {
+}html body #glavni-sadrzaj #prijava .registration-cta-link:focus-visible{
   outline: 3px solid #f6ca79 !important;
   outline-offset: 3px !important;
 }
-@media (max-width: 760px) {
-  html body #glavni-sadrzaj #organizator .organizer-contact-link,
-  html body #glavni-sadrzaj #prijava .registration-cta-link {
+@media (max-width: 760px) {html body #glavni-sadrzaj #prijava .registration-cta-link{
     width: 100% !important;
     min-height: 56px !important;
   }
@@ -2129,66 +2105,16 @@ html body #glavni-sadrzaj #prijava .registration-cta-link > span {
   color: #123d42 !important;
   -webkit-text-fill-color: #123d42 !important;
 }
-html body #glavni-sadrzaj #organizator .organizer-contact-link {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  min-height: 50px !important;
-  padding: 13px 21px !important;
-  border: 1px solid #addbd0 !important;
-  border-radius: 12px !important;
-  background: #bce9de !important;
-  color: #153f44 !important;
-  -webkit-text-fill-color: #153f44 !important;
-  font-weight: 850 !important;
-  text-align: center !important;
-  text-decoration: none !important;
-  box-shadow: 0 7px 19px rgba(0,0,0,.18) !important;
-  touch-action: manipulation;
-}
-html body #glavni-sadrzaj #organizator .organizer-contact-link:hover {
-  background: #d0f3e9 !important;
-}
 html body #glavni-sadrzaj #kontakt {
   scroll-margin-top: 95px !important;
 }
 html {
   scroll-behavior: smooth;
 }
-@media (max-width: 760px) {
-  html body #glavni-sadrzaj #prijava .registration-cta-link,
-  html body #glavni-sadrzaj #organizator .organizer-contact-link {
+@media (max-width: 760px) {html body #glavni-sadrzaj #prijava .registration-cta-link{
     width: 100% !important;
     box-sizing: border-box !important;
   }
-}
-
-
-/* Center organizer information and its contact action across viewports. */
-html body #glavni-sadrzaj #organizator .organizer-copy {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  text-align: center !important;
-}
-html body #glavni-sadrzaj #organizator .organizer-copy > :is(.section-kicker, h2, p, .organizer-points, .organizer-footer) {
-  width: 100% !important;
-  margin-inline: auto !important;
-  text-align: center !important;
-}
-html body #glavni-sadrzaj #organizator .organizer-points {
-  padding-left: 0 !important;
-  list-style-position: inside !important;
-}
-html body #glavni-sadrzaj #organizator .organizer-footer {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 14px !important;
-}
-html body #glavni-sadrzaj #organizator .organizer-contact-link {
-  margin-inline: auto !important;
 }
 
 /* Public leaderboard: black typography and a distinct warm button palette. */
@@ -2266,59 +2192,6 @@ html body #glavni-sadrzaj #rokovi .date-finish-path .date-marker {
   -webkit-text-fill-color: #285d3b !important;
 }
 
-/* Refine organizer card and keep its heading, content and CTA centered. */
-html body #glavni-sadrzaj #organizator .organizer-layout {
-  align-items: center !important;
-  gap: clamp(24px, 4vw, 48px) !important;
-}
-html body #glavni-sadrzaj #organizator .organizer-copy {
-  padding: clamp(24px, 3.4vw, 40px) !important;
-  border: 1px solid rgba(74, 129, 148, .22) !important;
-  border-radius: 24px !important;
-  background: linear-gradient(145deg, rgba(239, 247, 250, .98), rgba(255, 255, 255, .98)) !important;
-  box-shadow: 0 18px 42px rgba(24, 57, 76, .10), inset 0 1px 0 rgba(255,255,255,.9) !important;
-}
-html body #glavni-sadrzaj #organizator .organizer-topline {
-  display: flex !important;
-  justify-content: center !important;
-  align-items: center !important;
-  width: 100% !important;
-  margin-bottom: 14px !important;
-}
-html body #glavni-sadrzaj #organizator .organizer-topline .section-kicker {
-  text-align: center !important;
-  margin-inline: auto !important;
-}
-html body #glavni-sadrzaj #organizator .organizer-copy > h2,
-html body #glavni-sadrzaj #organizator .organizer-copy > p {
-  text-align: center !important;
-}
-html body #glavni-sadrzaj #organizator .organizer-points {
-  width: fit-content !important;
-  max-width: 100% !important;
-  margin: 18px auto !important;
-  text-align: left !important;
-}
-html body #glavni-sadrzaj #organizator .organizer-footer {
-  padding-top: 18px !important;
-  border-top: 1px solid rgba(50, 93, 112, .15) !important;
-}
-@media (max-width: 760px) {
-  html body #glavni-sadrzaj #organizator .organizer-copy {
-    padding: 22px 18px !important;
-    border-radius: 20px !important;
-    box-shadow: 0 12px 28px rgba(24, 57, 76, .09), inset 0 1px 0 rgba(255,255,255,.9) !important;
-  }
-  html body #glavni-sadrzaj #organizator .organizer-points {
-    width: 100% !important;
-    padding-inline: 0 !important;
-    text-align: left !important;
-  }
-  html body #glavni-sadrzaj #organizator .organizer-footer {
-    gap: 12px !important;
-  }
-}
-
 
 /* Color accents for contact, volunteer form and activity-proof headings. */
 html body #glavni-sadrzaj #kontakt .contact-copy h2 {
@@ -2332,15 +2205,6 @@ html body #glavni-sadrzaj #volonteri .volunteer-form-heading h3 {
 html body #glavni-sadrzaj #dostava-aktivnosti .activity-proof-guide-heading h3 {
   color: #9a6a2f !important;
   -webkit-text-fill-color: #9a6a2f !important;
-}
-/* Restore a visible blue accent for the organizer kicker. */
-html body #glavni-sadrzaj #organizator .organizer-topline .section-kicker {
-  color: #286b88 !important;
-  -webkit-text-fill-color: #286b88 !important;
-  background: rgba(215, 237, 246, .88) !important;
-  border: 1px solid rgba(65, 137, 166, .28) !important;
-  padding: 8px 14px !important;
-  border-radius: 999px !important;
 }
 /* Use a distinct editorial typeface for the personalized diploma title. */
 html body #glavni-sadrzaj #zid-finishera .finisher-award-copy h3 {
@@ -2385,166 +2249,6 @@ html body #race-radio .race-radio__details select option {
   html body #glavni-sadrzaj .hero .hero-typewriter-text {
     display: inline !important;
   }
-}
-
-/* Restore the organizer information card in the light theme. */
-html body[data-theme="light"] #glavni-sadrzaj #organizator .organizer-copy,
-html body.theme-light #glavni-sadrzaj #organizator .organizer-copy,
-html body.light-theme #glavni-sadrzaj #organizator .organizer-copy,
-html[data-theme="light"] body #glavni-sadrzaj #organizator .organizer-copy {
-  background: linear-gradient(145deg, #edf6fa 0%, #ffffff 100%) !important;
-  border: 1px solid rgba(74, 129, 148, .24) !important;
-  box-shadow: 0 18px 42px rgba(24, 57, 76, .11), inset 0 1px 0 rgba(255,255,255,.95) !important;
-}
-
-
-/* Organizer section: restore a solid, high-contrast card and center the identity. */
-html body #glavni-sadrzaj section#organizator .organizer-copy {
-  box-sizing: border-box !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  background: linear-gradient(145deg, #e8f3f8 0%, #f8fcfe 54%, #eaf4f8 100%) !important;
-  border: 1px solid #c5dce6 !important;
-  border-radius: 0 24px 24px 0 !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 14px 34px rgba(24,57,76,.12) !important;
-  color: #19364b !important;
-  opacity: 1 !important;
-  filter: none !important;
-  text-align: center !important;
-}
-html body #glavni-sadrzaj section#organizator .organizer-topline {
-  justify-content: center !important;
-  width: 100% !important;
-}
-html body #glavni-sadrzaj section#organizator .organizer-topline .section-kicker {
-  margin-inline: auto !important;
-  color: #286b88 !important;
-  -webkit-text-fill-color: #286b88 !important;
-  background: #d9edf5 !important;
-  border-color: #b8d8e5 !important;
-}
-html body #glavni-sadrzaj section#organizator .organizer-copy h2 {
-  max-width: 20ch !important;
-  margin-inline: auto !important;
-  color: #17364d !important;
-  -webkit-text-fill-color: #17364d !important;
-  text-shadow: none !important;
-  text-align: center !important;
-}
-html body #glavni-sadrzaj section#organizator .organizer-copy h2 em {
-  color: #28758b !important;
-  -webkit-text-fill-color: #28758b !important;
-}
-html body #glavni-sadrzaj section#organizator .organizer-copy > p {
-  max-width: 58ch !important;
-  margin-inline: auto !important;
-  color: #40596b !important;
-  -webkit-text-fill-color: #40596b !important;
-  opacity: 1 !important;
-  text-align: center !important;
-}
-html body #glavni-sadrzaj section#organizator .organizer-points {
-  width: min(100%, 440px) !important;
-  margin-inline: auto !important;
-  border-color: #cbdde5 !important;
-  text-align: left !important;
-}
-html body #glavni-sadrzaj section#organizator .organizer-points li {
-  color: #29485c !important;
-  -webkit-text-fill-color: #29485c !important;
-  border-bottom-color: #d9e6ec !important;
-}
-html body #glavni-sadrzaj section#organizator .organizer-footer {
-  width: 100% !important;
-  align-items: center !important;
-  flex-direction: column !important;
-  justify-content: center !important;
-  text-align: center !important;
-  gap: 16px !important;
-}
-html body #glavni-sadrzaj section#organizator .organizer-footer-note {
-  max-width: 38ch !important;
-  color: #587183 !important;
-  text-align: center !important;
-}
-html body #glavni-sadrzaj section#organizator .organizer-contact-link {
-  position: relative !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 12px !important;
-  width: min(100%, 360px) !important;
-  min-height: 54px !important;
-  padding: 15px 22px !important;
-  border: 1px solid #1e5872 !important;
-  border-radius: 14px !important;
-  background: linear-gradient(110deg, #17465f 0%, #24768a 100%) !important;
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-  font-size: 12px !important;
-  font-weight: 850 !important;
-  letter-spacing: .015em !important;
-  box-shadow: 0 10px 22px rgba(27,82,105,.22), inset 0 1px 0 rgba(255,255,255,.18) !important;
-  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease !important;
-}
-html body #glavni-sadrzaj section#organizator .organizer-contact-link::after {
-  content: "↗";
-  display: inline-grid;
-  place-items: center;
-  width: 23px;
-  height: 23px;
-  border-radius: 50%;
-  background: rgba(255,255,255,.16);
-  color: #fff;
-  font-size: 15px;
-  line-height: 1;
-}
-html body #glavni-sadrzaj section#organizator .organizer-contact-link:hover {
-  transform: translateY(-2px) !important;
-  filter: brightness(1.08) !important;
-  box-shadow: 0 14px 28px rgba(27,82,105,.28) !important;
-}
-html body #glavni-sadrzaj section#organizator .organizer-photo-caption {
-  justify-items: center !important;
-  text-align: center !important;
-}
-html body #glavni-sadrzaj section#organizator .organizer-photo-caption span,
-html body #glavni-sadrzaj section#organizator .organizer-photo-caption strong,
-html body #glavni-sadrzaj section#organizator .organizer-photo-caption small {
-  width: 100% !important;
-  text-align: center !important;
-}
-@media (max-width: 760px) {
-  html body #glavni-sadrzaj section#organizator .organizer-copy {
-    border-radius: 0 0 22px 22px !important;
-    padding: 26px 20px 25px !important;
-  }
-  html body #glavni-sadrzaj section#organizator .organizer-photo-caption {
-    left: 14px !important;
-    right: 14px !important;
-    padding: 12px 14px !important;
-  }
-  html body #glavni-sadrzaj section#organizator .organizer-contact-link {
-    width: 100% !important;
-  }
-}
-
-
-/* Final organizer correction: make the blue panel unmistakable and remove CTA arrow. */
-html body #glavni-sadrzaj section#organizator .organizer-copy {
-  background: #d9eaf4 !important;
-  background-image: linear-gradient(145deg, #d3e7f2 0%, #e5f1f7 52%, #d5e8f3 100%) !important;
-  border: 1px solid #a9cadb !important;
-  opacity: 1 !important;
-}
-html body #glavni-sadrzaj section#organizator .organizer-contact-link::after {
-  content: none !important;
-  display: none !important;
-}
-html body #glavni-sadrzaj section#organizator .organizer-contact-link {
-  gap: 0 !important;
 }
 
 
@@ -2845,129 +2549,6 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td:nth-ch
     min-width: 86px !important;
     min-height: 36px !important;
   }
-}
-
-
-/* Organizer section: add a clearer blue background and remove decorative row numbers. */
-html body #glavni-sadrzaj section#organizator .organizer-copy {
-  background: linear-gradient(145deg, #d8eaf1 0%, #e6f2f6 58%, #d3e7ef 100%) !important;
-  border-color: #b8d4df !important;
-}
-html body #glavni-sadrzaj section#organizator .organizer-points {
-  list-style: none !important;
-  list-style-type: none !important;
-}
-html body #glavni-sadrzaj section#organizator .organizer-points li {
-  list-style: none !important;
-  list-style-type: none !important;
-}
-html body #glavni-sadrzaj section#organizator .organizer-points li::before,
-html body #glavni-sadrzaj section#organizator .organizer-points li::after {
-  content: none !important;
-  display: none !important;
-}
-html body #glavni-sadrzaj section#organizator .organizer-points li::marker {
-  content: "" !important;
-  font-size: 0 !important;
-}
-
-
-/* Light theme only: give the organizer section its own visible background. */
-html body[data-theme="light"] #glavni-sadrzaj section#organizator .organizer-copy,
-html body.theme-light #glavni-sadrzaj section#organizator .organizer-copy,
-html body.light-theme #glavni-sadrzaj section#organizator .organizer-copy,
-html[data-theme="light"] body #glavni-sadrzaj section#organizator .organizer-copy {
-  background: linear-gradient(145deg, #dceef5 0%, #eaf5f9 52%, #d4e8f0 100%) !important;
-  border-color: #b7d4df !important;
-  color: #19364b !important;
-  box-shadow: 0 16px 36px rgba(24, 57, 76, .13), inset 0 1px 0 rgba(255,255,255,.9) !important;
-}
-
-
-/* Light theme organizer section: requested deep navy background. */
-html body[data-theme="light"] #glavni-sadrzaj section#organizator .organizer-copy,
-html body.theme-light #glavni-sadrzaj section#organizator .organizer-copy,
-html body.light-theme #glavni-sadrzaj section#organizator .organizer-copy,
-html[data-theme="light"] body #glavni-sadrzaj section#organizator .organizer-copy {
-  background: linear-gradient(145deg, #071b33 0%, #0b2948 56%, #123b5b 100%) !important;
-  border-color: #254d6b !important;
-  color: #f2f7fc !important;
-  box-shadow: 0 16px 36px rgba(5, 20, 38, .24), inset 0 1px 0 rgba(255,255,255,.10) !important;
-}
-html body[data-theme="light"] #glavni-sadrzaj section#organizator .organizer-copy *,
-html body.theme-light #glavni-sadrzaj section#organizator .organizer-copy *,
-html body.light-theme #glavni-sadrzaj section#organizator .organizer-copy *,
-html[data-theme="light"] body #glavni-sadrzaj section#organizator .organizer-copy * {
-  color: #f2f7fc !important;
-  -webkit-text-fill-color: #f2f7fc !important;
-}
-
-
-/* Organizer contact button: solid deep navy. */
-html body #glavni-sadrzaj section#organizator .organizer-contact-link,
-html body #glavni-sadrzaj #organizator .organizer-contact-link {
-  background: #071b33 !important;
-  background-image: none !important;
-  border: 1px solid #244968 !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  box-shadow: 0 9px 22px rgba(5, 20, 38, .25), inset 0 1px 0 rgba(255,255,255,.1) !important;
-}
-html body #glavni-sadrzaj section#organizator .organizer-contact-link:hover,
-html body #glavni-sadrzaj #organizator .organizer-contact-link:hover {
-  background: #102c4b !important;
-  background-image: none !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-}
-
-
-/* Organizer section: blue contact button, distinct from the navy panel. */
-html body #glavni-sadrzaj section#organizator .organizer-contact-link,
-html body #glavni-sadrzaj #organizator .organizer-contact-link {
-  background: #176b91 !important;
-  background-image: linear-gradient(135deg, #176b91 0%, #2386ad 100%) !important;
-  border: 1px solid #55a6c7 !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  box-shadow: 0 9px 22px rgba(15, 79, 111, .28), inset 0 1px 0 rgba(255,255,255,.16) !important;
-}
-html body #glavni-sadrzaj section#organizator .organizer-contact-link:hover,
-html body #glavni-sadrzaj #organizator .organizer-contact-link:hover {
-  background: #2386ad !important;
-  background-image: linear-gradient(135deg, #1b789f 0%, #2b96bd 100%) !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-}
-
-
-/* Organizer section: change the light ORGANIZATOR label pill to deep navy. */
-html body #glavni-sadrzaj section#organizator .section-kicker {
-  background: #071b33 !important;
-  background-image: none !important;
-  border: 1px solid #244968 !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  box-shadow: 0 5px 14px rgba(5, 20, 38, .2) !important;
-}
-html body #glavni-sadrzaj section#organizator .section-kicker * {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-}
-
-
-/* Exact target: the ORGANIZATOR pill above the section heading. */
-html body #glavni-sadrzaj section#organizator .organizer-copy .organizer-topline .section-kicker {
-  background: #000000 !important;
-  background-image: none !important;
-  border: 1px solid #252525 !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  box-shadow: 0 5px 14px rgba(0, 0, 0, .24) !important;
-}
-html body #glavni-sadrzaj section#organizator .organizer-copy .organizer-topline .section-kicker * {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
 }
 
 
