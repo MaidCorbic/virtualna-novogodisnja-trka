@@ -1960,3 +1960,22 @@ html body #poredak .leaderboard-table thead th{
   -webkit-text-fill-color:#f2c66d!important;
 }
 
+/* Center the full filter stack, not only its heading, across all breakpoints. */
+html body #poredak.public-leaderboard .leaderboard-filter-bar{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  justify-items:center!important;align-items:center!important;
+}
+html body #poredak.public-leaderboard .leaderboard-filter-copy{
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  width:100%!important;text-align:center!important;
+}
+html body #poredak.public-leaderboard .leaderboard-filter-title{
+  text-align:center!important;
+}
+html body #poredak.public-leaderboard .leaderboard-controls{
+  grid-column:1/-1!important;justify-self:center!important;
+  width:min(100%,560px)!important;max-width:560px!important;
+  margin-inline:auto!important;
+}
+
