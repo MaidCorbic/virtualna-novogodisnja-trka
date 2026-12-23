@@ -43,3 +43,42 @@
 .leaderboard-participant-row[hidden]{display:none!important}
 @media(max-width:760px){.leaderboard-smart-filters{grid-template-columns:1fr 1fr;gap:8px;padding:11px}.leaderboard-filter-search{grid-column:1/-1}.leaderboard-filter-reset{grid-column:1/-1}.leaderboard-filter-count{grid-column:1/-1}.leaderboard-smart-filters input,.leaderboard-smart-filters select{font-size:12px;min-height:43px}}
 @media(prefers-reduced-motion:reduce){.leaderboard-smart-filters *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* A more editorial, collectible-card direction for participant profiles. */
+.leaderboard-smart-filters{grid-template-columns:minmax(220px,1.5fr) minmax(145px,1fr) minmax(155px,1fr) repeat(2,minmax(118px,.72fr)) auto}
+.leaderboard-filter-km,.leaderboard-filter-activities{min-width:0}
+.leaderboard-filter-km select,.leaderboard-filter-activities select{font-size:12px}
+.leaderboard-name-trigger{cursor:pointer;text-decoration:underline;text-decoration-color:rgba(202,165,103,.35);text-decoration-thickness:1px;text-underline-offset:3px;transition:color .18s,text-decoration-color .18s}
+.leaderboard-name-trigger:hover,.leaderboard-name-trigger:focus-visible{color:#b88643;text-decoration-color:currentColor;outline-offset:3px}
+.leaderboard-profile-backdrop{position:fixed;z-index:10050;inset:0;display:grid;place-items:center;padding:18px;background:rgba(5,13,25,.72);backdrop-filter:blur(9px);animation:leaderboardBackdropIn .2s ease-out}
+.leaderboard-profile-card{position:relative;width:min(100%,520px);max-height:min(88dvh,760px);overflow:auto;padding:clamp(23px,5vw,36px);border:1px solid rgba(223,190,129,.4);border-radius:28px;background:radial-gradient(circle at 90% 4%,rgba(210,165,89,.24),transparent 31%),linear-gradient(155deg,#112b46 0%,#0a1b30 70%,#132c47 100%);color:#f8f3e9;box-shadow:0 32px 100px rgba(0,0,0,.4);animation:leaderboardCardIn .28s cubic-bezier(.2,.8,.2,1)}
+.leaderboard-profile-close{position:absolute;top:14px;right:15px;width:38px;height:38px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:25px;line-height:1;cursor:pointer}
+.leaderboard-profile-kicker{display:block;margin:0 42px 12px 0;color:#e0bd7b;font:800 10px/1.3 Inter,system-ui,sans-serif;letter-spacing:.19em}
+.leaderboard-profile-name{margin:0;color:#fff;font:800 clamp(27px,6vw,38px)/1.08 Sora,Inter,sans-serif;letter-spacing:-.04em;overflow-wrap:anywhere}
+.leaderboard-profile-bib{display:inline-block;margin:10px 0 23px;padding:6px 10px;border:1px solid rgba(222,188,123,.3);border-radius:99px;background:rgba(222,188,123,.09);color:#e9d3a9;font:800 9px/1 Inter,system-ui,sans-serif;letter-spacing:.13em}
+.leaderboard-profile-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.leaderboard-profile-metric{display:flex;min-width:0;min-height:86px;flex-direction:column;justify-content:space-between;gap:8px;padding:14px;border:1px solid rgba(255,255,255,.11);border-radius:16px;background:rgba(255,255,255,.055)}
+.leaderboard-profile-metric small{color:#aebfd0;font:800 9px/1.3 Inter,system-ui,sans-serif;letter-spacing:.1em}
+.leaderboard-profile-metric strong{color:#f7f3eb;font:800 clamp(17px,4vw,23px)/1.15 Sora,Inter,sans-serif;overflow-wrap:anywhere}
+.leaderboard-profile-metric.is-accent{border-color:rgba(226,190,123,.48);background:linear-gradient(145deg,rgba(205,160,85,.2),rgba(255,255,255,.045))}
+.leaderboard-profile-metric.is-accent strong{color:#f0cd8c}
+.leaderboard-profile-recognition{margin-top:20px;padding-top:17px;border-top:1px solid rgba(255,255,255,.12)}
+.leaderboard-profile-recognition>strong{color:#e9d3a9;font:800 10px/1.3 Inter,system-ui,sans-serif;letter-spacing:.15em}
+.leaderboard-profile-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.leaderboard-profile-tag{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid;border-radius:99px;font:800 9px/1 Inter,system-ui,sans-serif;letter-spacing:.08em}
+.leaderboard-profile-tag:before{content:"✦";font-size:11px}
+.leaderboard-profile-tag.is-gold{border-color:rgba(231,192,119,.5);background:rgba(231,192,119,.13);color:#f1cf91}
+.leaderboard-profile-tag.is-blue{border-color:rgba(112,183,229,.4);background:rgba(112,183,229,.11);color:#a9d9f4}
+.leaderboard-profile-tag.is-violet{border-color:rgba(183,157,238,.4);background:rgba(183,157,238,.11);color:#d4c2ff}
+.leaderboard-profile-privacy{margin:18px 0 0;color:#aebdca;font-size:11px;line-height:1.65}
+.leaderboard-profile-footer{display:block;margin-top:20px;color:rgba(225,196,145,.55);font:800 8px/1.3 Inter,system-ui,sans-serif;letter-spacing:.2em}
+@keyframes leaderboardBackdropIn{from{opacity:0}to{opacity:1}}
+@keyframes leaderboardCardIn{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes medalEarnedReveal{0%{transform:translateY(10px) scale(.88);filter:brightness(.7)}65%{transform:translateY(-3px) scale(1.035);filter:brightness(1.2)}100%{transform:translateY(0) scale(1);filter:brightness(1)}}
+.participant-badge.is-earned{animation:medalEarnedReveal .65s cubic-bezier(.2,.8,.2,1) both}
+.participant-badge.is-rare{--badge-accent:#e8c8ff!important;--badge-glow:rgba(183,115,238,.34)!important;border-color:rgba(216,169,255,.82)!important;background:radial-gradient(ellipse at 80% 0%,rgba(177,117,238,.28),transparent 55%),linear-gradient(155deg,rgba(70,42,104,.55),rgba(255,255,255,.055))!important;box-shadow:0 0 0 1px rgba(202,153,255,.18),0 12px 35px rgba(130,75,180,.2),inset 0 1px rgba(255,255,255,.12)!important}
+.participant-badge.is-rare:after{content:"RARE";position:absolute;top:12px;right:12px;padding:4px 6px;border:1px solid rgba(221,190,255,.5);border-radius:99px;background:rgba(85,48,120,.55);color:#ead7ff;font:900 8px/1 Inter,system-ui,sans-serif;letter-spacing:.13em}
+@media(max-width:900px){.leaderboard-smart-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.leaderboard-filter-search,.leaderboard-filter-reset,.leaderboard-filter-count{grid-column:1/-1}}
+@media(max-width:600px){.leaderboard-profile-backdrop{align-items:end;padding:9px}.leaderboard-profile-card{width:100%;max-height:90dvh;border-radius:25px 25px 18px 18px;padding:25px 18px 20px}.leaderboard-profile-metric{min-height:78px;padding:12px}.leaderboard-profile-metric strong{font-size:19px}.leaderboard-profile-bib{margin-bottom:17px}}
+@media(prefers-reduced-motion:reduce){.leaderboard-profile-backdrop,.leaderboard-profile-card,.participant-badge.is-earned{animation:none!important}}
