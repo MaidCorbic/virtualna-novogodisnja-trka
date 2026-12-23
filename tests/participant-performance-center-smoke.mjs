@@ -12,14 +12,14 @@ const corsHeaders = {
   "content-type": "application/json; charset=utf-8"
 };
 const sampleActivities = [
-  { activity_type: "running", distance_km: 5, activity_date: "2026-12-15", duration_seconds: 1500 },
-  { activity_type: "walking", distance_km: 2, activity_date: "2026-12-15", duration_seconds: null },
-  { activity_type: "hiking", distance_km: 3, activity_date: "2026-12-16", duration_seconds: null },
-  { activity_type: "cycling", distance_km: 8, activity_date: "2026-12-16", duration_seconds: null },
-  { activity_type: "running", distance_km: 4, activity_date: "2026-12-16", duration_seconds: 1040 },
-  { activity_type: "running", distance_km: 5, activity_date: "2026-12-16", duration_seconds: 1250 },
-  { activity_type: "walking", distance_km: 1.5, activity_date: "2026-12-16", duration_seconds: null },
-  { activity_type: "swimming", distance_km: 2, activity_date: "2026-12-16", duration_seconds: null }
+  { activity_type: "running", distance_km: 5, activity_date: "2026-12-20", duration_seconds: 1500 },
+  { activity_type: "walking", distance_km: 2, activity_date: "2026-12-20", duration_seconds: null },
+  { activity_type: "hiking", distance_km: 3, activity_date: "2026-12-21", duration_seconds: null },
+  { activity_type: "cycling", distance_km: 8, activity_date: "2026-12-21", duration_seconds: null },
+  { activity_type: "running", distance_km: 4, activity_date: "2026-12-21", duration_seconds: 1040 },
+  { activity_type: "running", distance_km: 5, activity_date: "2026-12-21", duration_seconds: 1250 },
+  { activity_type: "walking", distance_km: 1.5, activity_date: "2026-12-21", duration_seconds: null },
+  { activity_type: "swimming", distance_km: 2, activity_date: "2026-12-21", duration_seconds: null }
 ];
 const performancePayload = {
   participant_code: "VNT27-000321",
