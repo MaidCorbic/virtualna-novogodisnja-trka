@@ -251,3 +251,9 @@
   .wishes-dialog .wish-reaction{transition:none}
   .wishes-dialog .wish-reaction:hover:not(:disabled){transform:none}
 }
+
+
+/* Keep the separate graphite dismiss control usable on touch layouts. */
+@media(max-width:900px){
+  .wishes-launcher-dismiss{display:grid!important;left:calc(14px + 160px)!important;right:auto!important;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 48px + 6px)!important}
+}
