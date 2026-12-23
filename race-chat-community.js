@@ -767,6 +767,8 @@ function mount({ invoke, sessionToken }) {
   }, { signal: controller.signal });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && !notificationPanel.hidden) {
+      event.preventDefault();
+      event.stopPropagation();
       closeNotifications(true);
       return;
     }
@@ -776,7 +778,7 @@ function mount({ invoke, sessionToken }) {
     closeNotifications();
     updateTabs("direct");
     dmConversationSearch.focus({ preventScroll: true });
-  }, { signal: controller.signal });
+  }, { capture: true, signal: controller.signal });
 
   function renderConversationList() {
     const directUnreadCount = conversations.reduce((total, item) => total + Math.max(0, Number(item.unread_count) || 0), 0);
