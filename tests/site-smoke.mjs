@@ -503,7 +503,10 @@ async function inspect(label, contextOptions) {
     }, undefined, { timeout:5000 });
     assert.equal(await page.locator("#activity-evidence-review .activity-evidence-check").count(), 3, label + ": evidence review checklist has date, activity type and distance");
     for (const selector of ["#activity-evidence-check-date","#activity-evidence-check-type","#activity-evidence-check-distance"]) {
-      await page.locator(selector).check();
+      const checkbox = page.locator(selector);
+      const id = await checkbox.getAttribute("id");
+      await page.locator('.activity-evidence-check:has(#' + id + ')').click();
+      await assert.equal(await checkbox.isChecked(), true, selector + " is confirmed through its visible checklist label");
     }
     await page.waitForFunction(() => document.querySelector("#activity-evidence-review")?.dataset.checksComplete === "true");
     const evidenceReviewLayout = await page.locator("#activity-evidence-review").evaluate((node) => {
