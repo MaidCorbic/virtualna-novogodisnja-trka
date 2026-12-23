@@ -274,7 +274,8 @@ if (form) {
       }));
       for (const badge of badgeDefinitions) {
         const card = document.createElement("article");
-        card.className = "participant-badge" + (badge.earned ? " is-earned" : " is-locked") + (badge.rarity === "rare" || badge.rarity === "legendary" ? " is-rare" : "");
+        const rarityClass = ["uncommon", "rare", "epic", "legendary"].includes(badge.rarity) ? " is-" + badge.rarity : "";
+        card.className = "participant-badge" + (badge.earned ? " is-earned" : " is-locked") + rarityClass;
         const icon = document.createElement("span"); icon.className = "participant-badge-icon"; icon.textContent = badge.icon;
         const name = document.createElement("strong"); name.textContent = badge.title;
         const detail = document.createElement("small"); detail.textContent = badge.detail;
