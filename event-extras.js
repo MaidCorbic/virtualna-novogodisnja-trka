@@ -465,6 +465,61 @@ let leaderboardSearchValue = "";
 let leaderboardClubFilter = "";
 let leaderboardStatusFilter = "all";
 let leaderboardPeriod = "all";
+let leaderboardFilterReloadTimer = 0;
+
+function hasActiveLocalLeaderboardFilters() {
+  const minKm = Number(leaderboardFilterHost?.querySelector(".leaderboard-filter-km select")?.value || 0);
+  const minActivities = Number(leaderboardFilterHost?.querySelector(".leaderboard-filter-activities select")?.value || 0);
+  return Boolean(leaderboardSearchValue || leaderboardClubFilter || leaderboardStatusFilter !== "all" || minKm > 0 || minActivities > 0);
+}
+
+function scheduleLeaderboardFilterReload() {
+  window.clearTimeout(leaderboardFilterReloadTimer);
+  leaderboardFilterReloadTimer = window.setTimeout(() => {
+    if (hasActiveLocalLeaderboardFilters()) loadAllLeaderboardRowsForFilters();
+    else loadFinalResults();
+  }, 180);
+}
+
+async function loadAllLeaderboardRowsForFilters() {
+  if (!leaderboardBody || leaderboardLoadingMore) return;
+  const requestId = ++leaderboardRequestId;
+  const labels = localeCopy();
+  leaderboardLoadingMore = true;
+  if (leaderboardStatus) leaderboardStatus.textContent = labels.loading;
+  updateLeaderboardVisibility();
+  try {
+    const allRows = [];
+    let total = Infinity;
+    const pageSize = 50;
+    const maxRows = 10000;
+    for (let offset = 0; offset < total && offset < maxRows; offset += pageSize) {
+      const page = await requestLeaderboardRows(offset, pageSize);
+      if (requestId !== leaderboardRequestId) return;
+      if (!Array.isArray(page)) throw new Error("Invalid filtered leaderboard response");
+      if (page.length && Number.isFinite(Number(page[0].total_count))) total = Math.min(maxRows, Number(page[0].total_count));
+      allRows.push(...page);
+      if (page.length < pageSize || page.length === 0) break;
+    }
+    if (requestId !== leaderboardRequestId) return;
+    leaderboardBody.replaceChildren();
+    leaderboardRows = allRows;
+    leaderboardOffset = allRows.length;
+    leaderboardHasMore = false;
+    recordLeaderboardMovement(allRows);
+    renderLeaderboard(allRows);
+    if (leaderboardStatus) leaderboardStatus.textContent = "";
+  } catch (error) {
+    if (requestId !== leaderboardRequestId) return;
+    console.warn("Filtered public leaderboard could not load all participants.", error);
+    if (leaderboardStatus) leaderboardStatus.textContent = labels.error;
+  } finally {
+    if (requestId === leaderboardRequestId) {
+      leaderboardLoadingMore = false;
+      updateLeaderboardVisibility();
+    }
+  }
+}
 
 function ensureLeaderboardFilters() {
   if (!leaderboardBody || leaderboardFilterHost) return;
