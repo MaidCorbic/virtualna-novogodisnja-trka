@@ -38,7 +38,11 @@ as $function$
           then greatest(ecs.event_start_date, current_date - 29)
         else ecs.event_start_date
       end as period_start_date,
-      least(ecs.event_end_date, current_date) as period_end_date
+      case
+        when lower(coalesce(p_period, 'all')) in ('7d', '30d')
+          then least(ecs.event_end_date, current_date)
+        else ecs.event_end_date
+      end as period_end_date
     from public.event_control_settings as ecs
     where ecs.id = true
   ),
@@ -219,7 +223,7 @@ begin
   select
     coalesce(sum(a.distance_km), 0)::numeric(12,2),
     count(*)::integer,
-    count(distinct lower(trim(coalesce(a.activity_type, ''))))::integer,
+    count(distinct nullif(lower(trim(coalesce(a.activity_type, ''))), ''))::integer,
     coalesce(bool_or(a.activity_date = date '2027-01-01'), false)
   into v_km, v_activity_count, v_type_count, v_new_year
   from public.activity_submissions as a
