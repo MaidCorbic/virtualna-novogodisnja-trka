@@ -28,7 +28,7 @@
           <div class="tuzla-person-copy">
             <h3>${esc(person.name)}</h3>
             <p>${esc(person.bio)}</p>
-            <a class="tuzla-person-link" href="${esc(person.source)}" target="_blank" rel="noopener noreferrer">${esc(person.sourceLabel)} <span aria-hidden="true">↗</span></a>
+            <a class="tuzla-person-link" href="${esc(person.source)}" target="_blank" rel="noopener noreferrer">${esc(person.sourceLabel)}</a>
           </div>
         </article>`).join("")}
     </div>
