@@ -39,6 +39,7 @@ try {
       };
     });
 
+    console.log("STREET_ART_DEBUG " + check.name + " " + JSON.stringify(audit));
     assert.equal(audit.stylesheetLoaded, true, check.name + ": street-art stylesheet is loaded");
     assert.equal(audit.columns, check.columns, check.name + ": schedule uses the intended responsive column count");
     assert.equal(audit.cardCount, 4, check.name + ": all four schedule milestones remain present");
