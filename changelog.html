@@ -50,6 +50,44 @@ a:focus-visible{outline:3px solid #b78c42;outline-offset:3px}
 @media(max-width:360px){main{padding-inline:13px}article{margin-left:16px;padding-inline:14px}article::before{left:-25px}nav a{font-size:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav a,.back{transition:none}}
 @media print{@page{margin:16mm}body{padding:0;background:#fff;color:#111}body::before{display:none}main{max-width:none;padding:0;border:0;border-radius:0;box-shadow:none;background:#fff}main::before,main::after{display:none}main>*{position:static}nav,.back{display:none}article{break-inside:avoid;margin:12px 0 12px 24px;box-shadow:none;background:#fff}article::before{border-color:#fff}.summary div{box-shadow:none;background:#fff}a{color:inherit;text-decoration:none}}
+
+/* Changelog: the same Rules street-art poster system, with each entry as its own rule card. */
+:root{color-scheme:dark;--ink:#f3f1e9;--muted:#d0deea;--line:rgba(76,226,208,.32)}
+body{background:radial-gradient(circle at 12% 8%,rgba(49,112,150,.16),transparent 28%),#071827;color:#f3f1e9}
+main{border:0;border-radius:5px;background:#071827;box-shadow:none;color:#f3f1e9}
+main::before{inset:10px;border:1px solid rgba(76,226,208,.22);border-radius:5px}
+main::after{background:linear-gradient(#c7f34a,#48dfd0 55%,transparent);opacity:.7}
+.kicker{color:#48dfd0}
+h1{color:#fff}
+.intro{color:#d0deea}
+.intro strong,.signoff strong,article strong{color:#fff}
+.summary div{border:1px solid rgba(199,243,74,.36);border-radius:3px;background:linear-gradient(145deg,#122c3c,#0a1d2c);box-shadow:5px 5px 0 rgba(0,0,0,.24)}
+.summary strong{color:#c7f34a}.summary span{color:#d0deea}
+nav{border:1px solid rgba(72,223,208,.4);border-radius:5px;background:#0b1e2c}
+nav::before{color:#48dfd0}
+nav a{border:1px solid rgba(72,223,208,.45);border-radius:3px;background:#102b3c;color:#fff}
+nav a:hover{border-color:#c7f34a;background:#183342}
+article{--entry-accent:#c7f34a;position:relative;margin:25px 0 25px 28px;padding:clamp(17px,2.7vw,27px);border:2px solid var(--entry-accent);border-radius:5px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--entry-accent) 9%,transparent) 0 2px,transparent 2px 13px),linear-gradient(145deg,#122c3c,#0a1d2c);box-shadow:7px 7px 0 rgba(0,0,0,.34)}
+article:nth-of-type(3n+2){--entry-accent:#48dfd0}
+article:nth-of-type(3n){--entry-accent:#ff6e9e}
+article::before{left:-39px;top:27px;border:3px solid #071827;background:var(--entry-accent);box-shadow:0 0 0 2px var(--entry-accent)}
+article:first-of-type::before{background:#c7f34a}
+article h2{color:#fff}
+article h3{color:var(--entry-accent)}
+article p,article li{color:#d3e0e9}
+article ul{display:grid;gap:10px;margin:12px 0 14px;padding:0;list-style:none;counter-reset:change-item}
+article li{counter-increment:change-item;position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);align-items:start;gap:12px;min-width:0;margin:0;padding:15px;border:1px solid color-mix(in srgb,var(--entry-accent) 42%,#496174);border-left:5px solid var(--entry-accent);border-radius:3px;background:rgba(3,15,25,.82);box-shadow:4px 4px 0 rgba(0,0,0,.24);font-size:13px;line-height:1.78}
+article li::before{content:counter(change-item,decimal-leading-zero);display:grid;place-items:center;width:31px;height:31px;border:2px solid var(--entry-accent);border-radius:2px;background:var(--entry-accent);color:#172019;font:950 10px/1 Inter,system-ui,sans-serif;box-shadow:3px 3px 0 rgba(0,0,0,.38)}
+.date{border:1px solid var(--entry-accent);border-radius:2px;background:var(--entry-accent);color:#172019}
+.tag{border:1px solid color-mix(in srgb,var(--entry-accent) 55%,transparent);border-radius:2px;background:rgba(3,15,25,.78);color:var(--entry-accent)}
+.note{border:1px solid rgba(72,223,208,.38);border-left:5px solid var(--entry-accent);border-radius:3px;background:rgba(3,15,25,.82);color:#d3e0e9}
+.note strong{color:#fff}
+.signoff{border-color:rgba(72,223,208,.32);color:#d0deea}
+a{color:#48dfd0}
+.back{border:1px solid #c7f34a;border-radius:3px;background:#c7f34a;color:#172019;box-shadow:4px 4px 0 rgba(0,0,0,.3)}
+@media(max-width:700px){main{padding:24px 14px 28px}main::before{inset:6px}article{margin:20px 0 20px 20px;padding:15px 12px;border-radius:4px;box-shadow:4px 4px 0 rgba(0,0,0,.32)}article::before{left:-29px;top:22px}article li{grid-template-columns:30px minmax(0,1fr);gap:9px;padding:12px 10px;font-size:12px}article li::before{width:27px;height:27px;font-size:9px}article h2{font-size:20px}}
+@media(prefers-reduced-motion:reduce){nav a,.back{transition:none}}
+
 </style>
 </head>
 <body>
@@ -65,19 +103,19 @@ a:focus-visible{outline:3px solid #b78c42;outline-offset:3px}
     </div>
 
     <nav aria-label="Brzi pregled po danima">
-      <a href="#dan22">22. decembar</a><a href="#dan21">21. decembar</a><a href="#dan20">20. decembar</a><a href="#dan19">19. decembar</a><a href="#dan18">18. decembar</a><a href="#dan17">17. decembar</a><a href="#dan16">16. decembar</a><a href="#dan15">15. decembar</a><a href="#dan14">14. decembar</a>
-    
+      <a href="#dan23">23. decembar</a><a href="#dan22">22. decembar</a><a href="#dan21">21. decembar</a><a href="#dan20">20. decembar</a><a href="#dan19">19. decembar</a><a href="#dan18">18. decembar</a><a href="#dan17">17. decembar</a><a href="#dan16">16. decembar</a><a href="#dan15">15. decembar</a><a href="#dan14">14. decembar</a>
+    </nav>
 
     <article id="dan23">
       <div class="date">23. DECEMBAR 2026.</div>
-      <h2>Uklanjanje vremenske blokade i street-art redizajn ključnih sekcija</h2>
-      <span class="tag">JAVNI PRISTUP</span><span class="tag">PRAVILA I DATUMI</span><span class="tag">MOBILNI DIZAJN</span>
+      <h2>Uklanjanje vremenske blokade i usklađivanje svih informativnih boxova</h2>
+      <span class="tag">JAVNI PRISTUP</span><span class="tag">PRAVILA I DATUMI</span><span class="tag">MOBILNI DIZAJN</span><span class="tag">MAPA ZAJEDNICE</span><span class="tag">DNEVNIK RAZVOJA</span>
       <h3>Uvedeno i unaprijeđeno</h3>
       <ul>
         <li>Uklonjen je privremeni globalni ekran koji je skrivao stranicu i automatski računao otključavanje u 21:15. Uklonjena je pripadajuća JavaScript provjera i brojač; javni sadržaj više ne zavisi od tog vremenskog uslova.</li>
         <li>Sekcija „Zabilježi datume“ dobija isti tamni poster/street-art vizuelni jezik kao „Pravila trke“, sa numerisanim karticama i različitim akcentnim bojama.</li>
-        <li>Datumska kartica zadržava raspored rokova i tekstualne informacije, uz slaganje u jednu kolonu na uskim ekranima i zaštitu od horizontalnog preljeva.</li>
-        <li>Dodana je provjera i osvježavanje izgleda kontrola „Sakrij“ u street-art paleti, s različitom bojom po poziciji elementa.</li>
+        <li>Rokovi i vremenska linija koriste postojeći street-art sistem iz „Pravila trke“: tamni poster-panel, numerisane oznake, akcentne boje, jasnu hijerarhiju naslova i mobilni raspored.</li>
+        <li>Kontrole „Sakrij“ i „Prikaži“ povezane su s četiri zasebne street-art boje kroz stvarni generator dugmadi, umjesto oslanjanja na nepouzdane selektore.</li><li>„Mapa uspjeha“ dobija isti okvir i poster stil kao boxovi pravila; postojeći prikaz država i zbirnih podataka ostaje sačuvan.</li><li>Changelog je redizajniran: svaki dan je zaseban poster-box, a svaka pojedinačna stavka unutar dana ima vlastiti numerisani box u istom stilu kao pojedinačna pravila.</li>
       </ul>
       <p class="note">Napomena: pristup glavnoj stranici je odvojen od pojedinačnih kontrola prijave, administracije i sigurnosnih provjera koje ostaju na snazi.</p>
     </article>
