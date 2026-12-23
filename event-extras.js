@@ -31,7 +31,8 @@ function recordLeaderboardMovement(rows, { merge = false } = {}) {
     saved = {};
   }
 
-  const previousModeSnapshot = saved[leaderboardSortBy];
+  const movementSnapshotKey = leaderboardSortBy + ":" + leaderboardPeriod;
+  const previousModeSnapshot = saved[movementSnapshotKey];
   const modeSnapshot = previousModeSnapshot && typeof previousModeSnapshot === "object" && !Array.isArray(previousModeSnapshot)
     ? { ...previousModeSnapshot }
     : {};
@@ -58,7 +59,7 @@ function recordLeaderboardMovement(rows, { merge = false } = {}) {
     modeSnapshot[key] = currentRank;
   });
 
-  saved[leaderboardSortBy] = modeSnapshot;
+  saved[movementSnapshotKey] = modeSnapshot;
   try {
     window.localStorage.setItem(LEADERBOARD_MOVEMENT_STORAGE_KEY, JSON.stringify(saved));
   } catch {
@@ -459,7 +460,164 @@ function getLeaderboardPace(entry) {
   return formatLeaderboardPace(value);
 }
 
+let leaderboardFilterHost = null;
+let leaderboardSearchValue = "";
+let leaderboardClubFilter = "";
+let leaderboardStatusFilter = "all";
+let leaderboardPeriod = "all";
+
+function ensureLeaderboardFilters() {
+  if (!leaderboardBody || leaderboardFilterHost) return;
+  const tableWrap = leaderboardBody.closest(".leaderboard-table-wrap");
+  if (!tableWrap) return;
+  const language = document.documentElement.lang || "bs";
+  const labels = {
+    bs: { search: "Pretraži učesnike", club: "Svi klubovi", status: "Svi rezultati", finishers: "Finisheri · 4+ km", active: "S aktivnostima", new: "Novi učesnici", period: "Period", allTime: "Cijeli događaj", last7: "Posljednjih 7 dana", last30: "Posljednjih 30 dana", showing: "Prikazano", of: "od učitanih učesnika", empty: "Nema učesnika za odabrane filtere.", reset: "Poništi filtere" },
+    en: { search: "Search participants", club: "All clubs", status: "All results", finishers: "Finishers · 4+ km", active: "With activities", new: "New participants", period: "Period", allTime: "Entire event", last7: "Last 7 days", last30: "Last 30 days", showing: "Showing", of: "loaded participants", empty: "No participants match these filters.", reset: "Reset filters" },
+    de: { search: "Teilnehmende suchen", club: "Alle Vereine", status: "Alle Ergebnisse", finishers: "Finisher · 4+ km", active: "Mit Aktivitäten", new: "Neue Teilnehmende", period: "Zeitraum", allTime: "Gesamte Veranstaltung", last7: "Letzte 7 Tage", last30: "Letzte 30 Tage", showing: "Angezeigt", of: "geladene Teilnehmende", empty: "Keine Teilnehmenden für diese Filter.", reset: "Filter zurücksetzen" }
+  }[language] || { search: "Pretraži učesnike", club: "Svi klubovi", status: "Svi rezultati", finishers: "Finisheri · 4+ km", active: "S aktivnostima", new: "Novi učesnici", period: "Period", allTime: "Cijeli događaj", last7: "Posljednjih 7 dana", last30: "Posljednjih 30 dana", showing: "Prikazano", of: "od učitanih učesnika", empty: "Nema učesnika za odabrane filtere.", reset: "Poništi filtere" };
+  leaderboardFilterHost = document.createElement("div");
+  leaderboardFilterHost.className = "leaderboard-smart-filters";
+  leaderboardFilterHost.innerHTML = '<label class="leaderboard-filter-search"><span class="sr-only"></span><input type="search" autocomplete="off" /></label><label class="leaderboard-filter-club"><span class="sr-only"></span><select></select></label><label class="leaderboard-filter-status"><span class="sr-only"></span><select></select></label><label class="leaderboard-filter-km"><span class="sr-only">Minimalno kilometara</span><select aria-label="Minimalno kilometara"></select></label><label class="leaderboard-filter-activities"><span class="sr-only">Minimalno aktivnosti</span><select aria-label="Minimalno aktivnosti"></select></label><label class="leaderboard-filter-period"><span class="sr-only">Period rang-liste</span><select aria-label="Period rang-liste"></select></label><button type="button" class="leaderboard-filter-reset"></button><p class="leaderboard-filter-count" aria-live="polite"></p>';
+  const search = leaderboardFilterHost.querySelector('input[type="search"]');
+  const club = leaderboardFilterHost.querySelector(".leaderboard-filter-club select");
+  const status = leaderboardFilterHost.querySelector(".leaderboard-filter-status select");
+  const kmMinimum = leaderboardFilterHost.querySelector(".leaderboard-filter-km select");
+  const activityMinimum = leaderboardFilterHost.querySelector(".leaderboard-filter-activities select");
+  const period = leaderboardFilterHost.querySelector(".leaderboard-filter-period select");
+  const reset = leaderboardFilterHost.querySelector(".leaderboard-filter-reset");
+  search.placeholder = labels.search;
+  search.setAttribute("aria-label", labels.search);
+  club.setAttribute("aria-label", labels.club);
+  status.setAttribute("aria-label", labels.status);
+  period.setAttribute("aria-label", labels.period);
+  [[ "all", labels.allTime ], [ "7d", labels.last7 ], [ "30d", labels.last30 ]].forEach(([value, label]) => period.add(new Option(label, value)));
+  const clubDefault = new Option(labels.club, "");
+  club.add(clubDefault);
+  const statusOptions = [[ "all", labels.status ], [ "finishers", labels.finishers ], [ "active", labels.active ], [ "new", labels.new ]];
+  statusOptions.forEach(([value, label]) => status.add(new Option(label, value)));
+  const kmLabel = language === "en" ? "Min. distance" : language === "de" ? "Min. Distanz" : "Min. kilometara";
+  const activityLabel = language === "en" ? "Min. activities" : language === "de" ? "Min. Aktivitäten" : "Min. aktivnosti";
+  [[0,kmLabel],[1,"1+ km"],[4,"4+ km"],[10,"10+ km"],[25,"25+ km"]].forEach(([value,label])=>kmMinimum.add(new Option(label,String(value))));
+  [[0,activityLabel],[1,"1+"],[3,"3+"],[5,"5+"],[10,"10+"]].forEach(([value,label])=>activityMinimum.add(new Option(label,String(value))));
+  reset.textContent = labels.reset;
+  search.addEventListener("input", () => { leaderboardSearchValue = search.value.trim().toLocaleLowerCase(); applyLeaderboardFilters(); });
+  club.addEventListener("change", () => { leaderboardClubFilter = club.value; applyLeaderboardFilters(); });
+  status.addEventListener("change", () => { leaderboardStatusFilter = status.value; applyLeaderboardFilters(); });
+  kmMinimum.addEventListener("change", applyLeaderboardFilters);
+  activityMinimum.addEventListener("change", applyLeaderboardFilters);
+  period.addEventListener("change", () => {
+    leaderboardPeriod = period.value || "all";
+    leaderboardMovementByKey = new Map();
+    loadFinalResults();
+  });
+  reset.addEventListener("click", () => {
+    leaderboardSearchValue = ""; leaderboardClubFilter = ""; leaderboardStatusFilter = "all";
+    search.value = ""; club.value = ""; status.value = "all"; kmMinimum.value = "0"; activityMinimum.value = "0"; period.value = "all"; leaderboardPeriod = "all"; applyLeaderboardFilters(); loadFinalResults();
+  });
+  tableWrap.parentElement.insertBefore(leaderboardFilterHost, tableWrap);
+}
+
+function refreshLeaderboardClubOptions() {
+  if (!leaderboardFilterHost) return;
+  const select = leaderboardFilterHost.querySelector(".leaderboard-filter-club select");
+  const previous = leaderboardClubFilter;
+  const names = [...new Set(leaderboardRows.map(row => String(row.club_name || "").trim()).filter(Boolean))]
+    .sort((a,b) => a.localeCompare(b, document.documentElement.lang || "bs"));
+  const labels = { en: "All clubs", de: "Alle Vereine", bs: "Svi klubovi" };
+  select.replaceChildren(new Option(labels[document.documentElement.lang] || labels.bs, ""));
+  names.forEach(name => select.add(new Option(name, name)));
+  if (names.includes(previous)) select.value = previous;
+  else { leaderboardClubFilter = ""; select.value = ""; }
+}
+
+function applyLeaderboardFilters() {
+  if (!leaderboardBody) return;
+  ensureLeaderboardFilters();
+  refreshLeaderboardClubOptions();
+  const rows = [...leaderboardBody.querySelectorAll("tr.leaderboard-participant-row")];
+  let visible = 0;
+  rows.forEach(row => {
+    const matchesSearch = !leaderboardSearchValue || row.dataset.searchText.includes(leaderboardSearchValue);
+    const matchesClub = !leaderboardClubFilter || row.dataset.club === leaderboardClubFilter;
+    const matchesStatus = leaderboardStatusFilter === "all"
+      || (leaderboardStatusFilter === "finishers" && row.dataset.finisher === "true")
+      || (leaderboardStatusFilter === "active" && Number(row.dataset.activities) > 0)
+      || (leaderboardStatusFilter === "new" && row.dataset.new === "true");
+    const minKm = Number(leaderboardFilterHost?.querySelector(".leaderboard-filter-km select")?.value || 0);
+    const minActivities = Number(leaderboardFilterHost?.querySelector(".leaderboard-filter-activities select")?.value || 0);
+    const show = matchesSearch && matchesClub && matchesStatus && Number(row.dataset.km || 0) >= minKm && Number(row.dataset.activities || 0) >= minActivities;
+    row.hidden = !show;
+    if (show) visible += 1;
+  });
+  const labels = { bs: { showing: "Prikazano", of: "od učitanih učesnika", empty: "Nema učesnika za odabrane filtere." }, en: { showing: "Showing", of: "loaded participants", empty: "No participants match these filters." }, de: { showing: "Angezeigt", of: "geladene Teilnehmende", empty: "Keine Teilnehmenden für diese Filter." } }[document.documentElement.lang] || { showing: "Prikazano", of: "od učitanih učesnika", empty: "Nema učesnika za odabrane filtere." };
+  const count = leaderboardFilterHost?.querySelector(".leaderboard-filter-count");
+  if (count) count.textContent = labels.showing + " " + visible + " " + labels.of + " (" + leaderboardRows.length + ")";
+  let empty = leaderboardBody.querySelector(".leaderboard-filter-empty");
+  if (!visible && rows.length) {
+    if (!empty) { empty = document.createElement("tr"); empty.className = "leaderboard-filter-empty"; const cell = document.createElement("td"); cell.colSpan = 6; cell.textContent = labels.empty; empty.append(cell); leaderboardBody.append(empty); }
+  } else if (empty) empty.remove();
+}
+
+let leaderboardProfileDialog = null;
+let leaderboardLongPressTimer = null;
+let leaderboardLongPressTriggered = false;
+
+function closeLeaderboardProfile() {
+  if (!leaderboardProfileDialog) return;
+  leaderboardProfileDialog.remove();
+  leaderboardProfileDialog = null;
+  document.removeEventListener("keydown", handleLeaderboardProfileKeydown);
+}
+function handleLeaderboardProfileKeydown(event) {
+  if (event.key === "Escape") closeLeaderboardProfile();
+}
+function openLeaderboardProfile(entry) {
+  closeLeaderboardProfile();
+  const lang = document.documentElement.lang || "bs";
+  const labels = {
+    bs: { kicker: "KARTICA UČESNIKA", position: "POZICIJA", km: "ODOBRENI KILOMETRI", activities: "ODOBRENE AKTIVNOSTI", pace: "PROSJEČNI TEMPO", club: "KLUB", finisher: "FINISHER", active: "AKTIVAN UČESNIK", newcomer: "NOVI UČESNIK", publicOnly: "Prikazani su samo javni rezultati. Privatne medalje i podaci dostupni su isključivo vlasniku profila.", close: "Zatvori", recognition: "JAVNA DOSTIGNUĆA" },
+    en: { kicker: "PARTICIPANT CARD", position: "RANK", km: "APPROVED KM", activities: "APPROVED ACTIVITIES", pace: "AVERAGE PACE", club: "CLUB", finisher: "FINISHER", active: "ACTIVE PARTICIPANT", newcomer: "NEW PARTICIPANT", publicOnly: "Only public results are shown. Private medals and details are visible only to the profile owner.", close: "Close", recognition: "PUBLIC HIGHLIGHTS" },
+    de: { kicker: "TEILNEHMERKARTE", position: "PLATZ", km: "BESTÄTIGTE KM", activities: "BESTÄTIGTE AKTIVITÄTEN", pace: "DURCHSCHNITTSTEMPO", club: "VEREIN", finisher: "FINISHER", active: "AKTIV", newcomer: "NEU", publicOnly: "Es werden nur öffentliche Ergebnisse angezeigt. Private Medaillen sind nur für Profilinhaber sichtbar.", close: "Schließen", recognition: "ÖFFENTLICHE HIGHLIGHTS" }
+  }[lang] || { kicker: "KARTICA UČESNIKA", position: "POZICIJA", km: "ODOBRENI KILOMETRI", activities: "ODOBRENE AKTIVNOSTI", pace: "PROSJEČNI TEMPO", club: "KLUB", finisher: "FINISHER", active: "AKTIVAN UČESNIK", newcomer: "NOVI UČESNIK", publicOnly: "Prikazani su samo javni rezultati. Privatne medalje i podaci dostupni su isključivo vlasniku profila.", close: "Zatvori", recognition: "JAVNA DOSTIGNUĆA" };
+  const dialog = document.createElement("section");
+  dialog.className = "leaderboard-profile-backdrop";
+  dialog.setAttribute("role", "presentation");
+  const card = document.createElement("article");
+  card.className = "leaderboard-profile-card";
+  card.setAttribute("role", "dialog");
+  card.setAttribute("aria-modal", "true");
+  card.setAttribute("aria-label", labels.kicker);
+  const close = document.createElement("button");
+  close.type = "button"; close.className = "leaderboard-profile-close"; close.textContent = "×"; close.setAttribute("aria-label", labels.close);
+  close.addEventListener("click", closeLeaderboardProfile);
+  const kicker = document.createElement("span"); kicker.className = "leaderboard-profile-kicker"; kicker.textContent = labels.kicker;
+  const name = document.createElement("h3"); name.className = "leaderboard-profile-name"; name.textContent = String(entry.display_name || "Učesnik");
+  const bib = document.createElement("span"); bib.className = "leaderboard-profile-bib"; bib.textContent = Number(entry.bib_number) > 0 ? "STARTNI BROJ · " + String(entry.bib_number).padStart(3,"0") : "VIRTUALNA TRKA";
+  const stats = document.createElement("div"); stats.className = "leaderboard-profile-stats";
+  const metric = (label,value,accent) => { const item=document.createElement("div"); item.className="leaderboard-profile-metric"+(accent?" is-accent":""); const l=document.createElement("small");l.textContent=label;const v=document.createElement("strong");v.textContent=value;item.append(l,v);return item; };
+  const number = (v,d=0)=>new Intl.NumberFormat(lang,{maximumFractionDigits:d}).format(Number(v)||0);
+  stats.append(metric(labels.position,"#"+String(entry.rank_no||"—"),true),metric(labels.km,number(entry.total_km,2)+" km"),metric(labels.activities,number(entry.activity_count)),metric(labels.pace,getLeaderboardPace(entry)));
+  const club = String(entry.club_name||"").trim();
+  if(club) stats.append(metric(labels.club,club));
+  const recognition = document.createElement("div"); recognition.className="leaderboard-profile-recognition";
+  const recognitionTitle=document.createElement("strong"); recognitionTitle.textContent=labels.recognition; recognition.append(recognitionTitle);
+  const tags=document.createElement("div"); tags.className="leaderboard-profile-tags";
+  const addTag=(text,kind)=>{const tag=document.createElement("span");tag.className="leaderboard-profile-tag "+kind;tag.textContent=text;tags.append(tag);};
+  if(Number(entry.total_km)>=4)addTag(labels.finisher,"is-gold");
+  if(Number(entry.activity_count)>0)addTag(labels.active,"is-blue");
+  if(entry.is_new===true||entry.is_new==="true")addTag(labels.newcomer,"is-violet");
+  if(!tags.childElementCount){const empty=document.createElement("small");empty.textContent="—";tags.append(empty);}
+  recognition.append(tags);
+  const privacy=document.createElement("p"); privacy.className="leaderboard-profile-privacy"; privacy.textContent=labels.publicOnly;
+  const footer=document.createElement("span");footer.className="leaderboard-profile-footer";footer.textContent="VIRTUALNA NOVOGODIŠNJA TRKA · TUZLA";
+  card.append(close,kicker,name,bib,stats,recognition,privacy,footer);dialog.append(card);
+  dialog.addEventListener("click",event=>{if(event.target===dialog)closeLeaderboardProfile();});
+  document.body.append(dialog);leaderboardProfileDialog=dialog;close.focus();
+  document.addEventListener("keydown",handleLeaderboardProfileKeydown);
+}
 function renderLeaderboard(rows) {
+  ensureLeaderboardFilters();
   renderLeaderboardPodium();
   if (!leaderboardBody) return;
   const pageRows = Array.isArray(rows) ? rows : [];
@@ -502,6 +660,12 @@ function renderLeaderboard(rows) {
       : participantHueFor(participantKey);
     row.classList.add("leaderboard-participant-row");
     row.dataset.participantKey = participantKey;
+    row.dataset.club = String(entry.club_name || "").trim();
+    row.dataset.activities = String(Number(entry.activity_count || 0));
+    row.dataset.km = String(Number(entry.total_km || 0));
+    row.dataset.finisher = String(isFinisher);
+    row.dataset.new = String(isNew);
+    row.dataset.searchText = [entry.display_name, entry.club_name, entry.bib_number, entry.rank_no].filter(Boolean).join(" ").toLocaleLowerCase();
     if (isNew) row.classList.add("leaderboard-participant-new");
     if (isFinisher) row.classList.add("leaderboard-participant-finisher");
     const values = [
@@ -531,6 +695,15 @@ function renderLeaderboard(rows) {
         const participantName = document.createElement("span");
         participantName.className = "leaderboard-participant-name";
         participantName.textContent = value;
+        participantName.setAttribute("role","button");
+        participantName.setAttribute("tabindex","0");
+        participantName.setAttribute("aria-haspopup","dialog");
+        participantName.setAttribute("aria-label","Otvori karticu učesnika: "+value);
+        participantName.classList.add("leaderboard-name-trigger");
+        participantName.addEventListener("click",()=>{if(leaderboardLongPressTriggered){leaderboardLongPressTriggered=false;return;}openLeaderboardProfile(entry);});
+        participantName.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openLeaderboardProfile(entry);}});
+        participantName.addEventListener("pointerdown",()=>{leaderboardLongPressTriggered=false;clearTimeout(leaderboardLongPressTimer);leaderboardLongPressTimer=window.setTimeout(()=>{leaderboardLongPressTriggered=true;openLeaderboardProfile(entry);},550);});
+        ["pointerup","pointerleave","pointercancel"].forEach(type=>participantName.addEventListener(type,()=>clearTimeout(leaderboardLongPressTimer)));
         participantNameWrap.append(participantName);
         if (Number.isInteger(Number(entry.bib_number)) && Number(entry.bib_number) > 0) {
           const bibLabel = document.createElement("span");
@@ -598,6 +771,7 @@ function renderLeaderboard(rows) {
     leaderboardBody.append(row);
   });
   updateLeaderboardVisibility();
+  applyLeaderboardFilters();
 }
 function renderLeaderboardLanguage() {
   if (!leaderboardBody) return;
@@ -617,6 +791,7 @@ function renderLeaderboardLanguage() {
   });
   if (leaderboardDescription) leaderboardDescription.textContent = labels.description;
   renderLeaderboardPodium();
+  if (leaderboardFilterHost) { const input = leaderboardFilterHost.querySelector('input[type="search"]'); if (input) input.placeholder = document.documentElement.lang === "en" ? "Search participants" : document.documentElement.lang === "de" ? "Teilnehmende suchen" : "Pretraži učesnike"; }
   if (leaderboardState) leaderboardState.textContent = labels.provisional;
   if (leaderboardFootnote) leaderboardFootnote.textContent = labels.footnote + " " + labels.paceNote;
   if (clubRankingTitle) clubRankingTitle.textContent = labels.clubsTitle;
@@ -711,7 +886,8 @@ async function requestLeaderboardRows(offset, limit) {
   const { data, error } = await raceSupabase.rpc("get_public_rankings", {
     p_sort_by: leaderboardSortBy,
     p_limit: limit,
-    p_offset: offset
+    p_offset: offset,
+    p_period: leaderboardPeriod
   });
   if (error) throw error;
   if (!Array.isArray(data)) throw new Error("Invalid leaderboard response");

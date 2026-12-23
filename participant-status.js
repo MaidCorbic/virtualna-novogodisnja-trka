@@ -269,11 +269,13 @@ if (form) {
         earned: item.earned === true,
         icon: String(item.icon || "★"),
         progress: Number(item.progress) || 0,
-        target: Number(item.target) || 1
+        target: Number(item.target) || 1,
+        rarity: String(item.rarity || "").toLowerCase()
       }));
       for (const badge of badgeDefinitions) {
         const card = document.createElement("article");
-        card.className = "participant-badge" + (badge.earned ? " is-earned" : " is-locked");
+        const rarityClass = ["uncommon", "rare", "epic", "legendary"].includes(badge.rarity) ? " is-" + badge.rarity : "";
+        card.className = "participant-badge" + (badge.earned ? " is-earned" : " is-locked") + rarityClass;
         const icon = document.createElement("span"); icon.className = "participant-badge-icon"; icon.textContent = badge.icon;
         const name = document.createElement("strong"); name.textContent = badge.title;
         const detail = document.createElement("small"); detail.textContent = badge.detail;

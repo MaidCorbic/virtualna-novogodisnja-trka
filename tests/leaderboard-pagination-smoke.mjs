@@ -64,6 +64,37 @@ try {
       null,
       { timeout: 15000 }
     );
+    const periodSelect = page.locator(".leaderboard-filter-period select");
+    assert.equal(await periodSelect.count(), 1, "leaderboard-" + width + ": server-backed period filter is rendered");
+    const sevenDayResponse = page.waitForResponse(response =>
+      response.url().includes("/rest/v1/rpc/get_public_rankings") &&
+      JSON.parse(response.request().postData() || "{}").p_period === "7d"
+    );
+    await periodSelect.selectOption("7d");
+    await sevenDayResponse;
+    assert.ok(requests.some(request => request.p_period === "7d"),
+      "leaderboard-" + width + ": seven-day period is sent to the database RPC");
+    const thirtyDayResponse = page.waitForResponse(response =>
+      response.url().includes("/rest/v1/rpc/get_public_rankings") &&
+      JSON.parse(response.request().postData() || "{}").p_period === "30d"
+    );
+    await periodSelect.selectOption("30d");
+    await thirtyDayResponse;
+    assert.ok(requests.some(request => request.p_period === "30d"),
+      "leaderboard-" + width + ": thirty-day period is sent to the database RPC");
+    const allTimeResponse = page.waitForResponse(response =>
+      response.url().includes("/rest/v1/rpc/get_public_rankings") &&
+      JSON.parse(response.request().postData() || "{}").p_period === "all"
+    );
+    await periodSelect.selectOption("all");
+    await allTimeResponse;
+    assert.ok(requests.some(request => request.p_period === "all"),
+      "leaderboard-" + width + ": all-event period is sent to the database RPC");
+    await page.waitForFunction(
+      () => document.querySelectorAll("#poredak tbody tr.leaderboard-participant-row").length === 10,
+      null,
+      { timeout: 10000 }
+    );
     const leaderboardVisual = await page.locator("#poredak").evaluate(section => {
       const header = section.querySelector(".leaderboard-table thead th");
       const name = section.querySelector(".leaderboard-table tbody tr.leaderboard-participant-row td:nth-child(2) .leaderboard-participant-name");
