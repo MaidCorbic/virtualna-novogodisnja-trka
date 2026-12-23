@@ -117,6 +117,45 @@ try {
     await allTimeResponse;
     assert.ok(requests.some(request => request.p_period === "all"),
       "leaderboard-" + width + ": all-event period is sent to the database RPC");
+
+    const minKmSelect = page.locator(".leaderboard-filter-km select");
+    const fullFilteredResponse = page.waitForResponse(response => {
+      if (!response.url().includes("/rest/v1/rpc/get_public_rankings")) return false;
+      const payload = JSON.parse(response.request().postData() || "{}");
+      return payload.p_offset === 0 && payload.p_limit === 50;
+    });
+    await minKmSelect.selectOption("25");
+    await fullFilteredResponse;
+    await page.waitForFunction(() => document.querySelectorAll("#poredak tbody tr.leaderboard-participant-row").length === 11, null, { timeout: 10000 });
+    assert.equal(await page.locator("#poredak tbody tr.leaderboard-participant-row:visible").count(), 6,
+      "leaderboard-" + width + ": minimum-kilometre filter includes participants beyond the first ten");
+    assert.ok(requests.some(request => request.p_limit === 50 && request.p_offset === 0),
+      "leaderboard-" + width + ": local filters fetch the complete ranking before filtering");
+
+    const restoredFirstPage = page.waitForResponse(response => {
+      if (!response.url().includes("/rest/v1/rpc/get_public_rankings")) return false;
+      const payload = JSON.parse(response.request().postData() || "{}");
+      return payload.p_offset === 0 && payload.p_limit === 11;
+    });
+    await minKmSelect.selectOption("0");
+    await restoredFirstPage;
+    await page.waitForFunction(() => document.querySelectorAll("#poredak tbody tr.leaderboard-participant-row").length === 10, null, { timeout: 10000 });
+
+    const activitySortResponse = page.waitForResponse(response => {
+      if (!response.url().includes("/rest/v1/rpc/get_public_rankings")) return false;
+      return JSON.parse(response.request().postData() || "{}").p_sort_by === "activities";
+    });
+    await page.locator('[data-leaderboard-sort="activities"]').click();
+    await activitySortResponse;
+    assert.equal(await page.locator('[data-leaderboard-sort="activities"]').getAttribute("aria-pressed"), "true",
+      "leaderboard-" + width + ": activity ranking button becomes the selected mode");
+    const kmSortResponse = page.waitForResponse(response => {
+      if (!response.url().includes("/rest/v1/rpc/get_public_rankings")) return false;
+      return JSON.parse(response.request().postData() || "{}").p_sort_by === "km";
+    });
+    await page.locator('[data-leaderboard-sort="km"]').click();
+    await kmSortResponse;
+
     await page.waitForFunction(
       () => document.querySelectorAll("#poredak tbody tr.leaderboard-participant-row").length === 10,
       null,
