@@ -100,6 +100,11 @@
     border-color: #ffb9a7 !important;
     background: linear-gradient(125deg, #d45c56, #b84657 58%, #88364f) !important;
   }
+  .site-header #glavna-navigacija .nav-group-explore > .nav-workflow-wishes {
+    border-color: #ffb9a7 !important;
+    background: linear-gradient(125deg, #d45c56, #b84657 58%, #88364f) !important;
+    color: #fff !important;
+  }
 
   /* PODRŠKA — magenta and raspberry with a warm highlight. */
   .site-header #glavna-navigacija .nav-group-support > a {
