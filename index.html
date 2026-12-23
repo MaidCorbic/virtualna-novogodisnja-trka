@@ -2276,6 +2276,11 @@
       if (mobile) adminCta.style.removeProperty("display");
       else adminCta.style.setProperty("display", "none", "important");
     }
+    const wishesLink = nav?.querySelector(".nav-workflow-wishes");
+    if (wishesLink) {
+      if (mobile) wishesLink.style.setProperty("display", "flex", "important");
+      else wishesLink.style.removeProperty("display");
+    }
     if (nav) {
       if (menuOpen) {
         nav.style.setProperty("display", "grid", "important");
