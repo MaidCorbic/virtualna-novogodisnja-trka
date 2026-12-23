@@ -127,8 +127,15 @@ try {
     await minKmSelect.selectOption("25");
     await fullFilteredResponse;
     await page.waitForFunction(() => document.querySelectorAll("#poredak tbody tr.leaderboard-participant-row").length === 11, null, { timeout: 10000 });
+    const filteredState = await page.evaluate(() => ({
+      minKm: document.querySelector(".leaderboard-filter-km select")?.value,
+      rows: [...document.querySelectorAll("#poredak tbody tr.leaderboard-participant-row")].map(row => ({
+        km: row.dataset.km, hidden: row.hidden, inlineDisplay: row.style.display,
+        inlinePriority: row.style.getPropertyPriority("display"), computedDisplay: getComputedStyle(row).display
+      }))
+    }));
     assert.equal(await page.locator("#poredak tbody tr.leaderboard-participant-row:visible").count(), 6,
-      "leaderboard-" + width + ": minimum-kilometre filter includes participants beyond the first ten");
+      "leaderboard-" + width + ": minimum-kilometre filter includes participants beyond the first ten; " + JSON.stringify(filteredState));
     assert.ok(requests.some(request => request.p_limit === 50 && request.p_offset === 0),
       "leaderboard-" + width + ": local filters fetch the complete ranking before filtering");
     const filterPanel = await page.locator("#poredak .leaderboard-smart-filters").evaluate(panel => {

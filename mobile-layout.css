@@ -2376,3 +2376,20 @@ input[type="checkbox"] {
     z-index: 1201 !important;
   }
 }
+
+/* Keep the mobile masthead visible while scrolling and preserve readable form text. */
+@media (max-width: 760px) {
+  html body .site-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 5000 !important;
+  }
+  #activity-submit-form input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  #activity-submit-form select,
+  #activity-submit-form textarea,
+  #registracijski-obrazac input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  #registracijski-obrazac select,
+  #registracijski-obrazac textarea {
+    font-size: 16px !important;
+  }
+}
