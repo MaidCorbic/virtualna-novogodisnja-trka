@@ -28,3 +28,10 @@
     font-weight: 850 !important;
   }
 }
+
+/* Keep the registration opening date heading white above all palette overrides. */
+html body #glavni-sadrzaj #rokovi .date-row.date-registration h3 {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font-weight: 900 !important;
+}
