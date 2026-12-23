@@ -104,6 +104,9 @@ try {
         "Christmas timer tiles declare the glass blur enhancement: " + holiday.unitBackdropDeclared);
     }
 
+    assert.equal(await carousel.locator(".new-year-countdown__sound-toggle").count(), 0,
+      "Countdown has no manual sound toggle; clock ticking is automatic where browser audio policy allows");
+
     const navigation = carousel.locator("[data-countdown-position]");
     const previous = carousel.locator("[data-countdown-prev]");
     const next = carousel.locator("[data-countdown-next]");
