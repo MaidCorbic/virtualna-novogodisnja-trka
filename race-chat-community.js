@@ -414,7 +414,7 @@ function mount({ invoke, sessionToken }) {
     el("span", "", "VNT · Zajednica"));
   const sidebarSection = el("p", "race-chat-desktop-section-label", "RAZGOVORI");
   const sidebarNotifications = el("div", "race-chat-desktop-notifications");
-  sidebarNotifications.append(notificationButton, myProfileButton);
+  sidebarNotifications.append(notificationButton, notificationPanel, myProfileButton);
   leftSidebar.append(sidebarBrand, sidebarSection, nav, sidebarNotifications);
 
   const conversationCanvas = el("main", "race-chat-desktop-main");
