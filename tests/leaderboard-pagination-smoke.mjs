@@ -57,12 +57,11 @@ try {
       timeout: 30000
     });
     assert.ok(response && response.ok(), "leaderboard-" + width + ": homepage responds");
-    // The leaderboard stylesheet is intentionally non-render-blocking. Wait for its
-    // onload media switch before asserting computed desktop/mobile presentation.
+    // The leaderboard stylesheet is intentionally non-render-blocking. Wait until
+    // its expected header style is actually applied before measuring the layout.
     await page.waitForFunction(() => {
-      const link = [...document.querySelectorAll('link[rel="stylesheet"]')]
-        .find(item => item.href.includes("public-leaderboard-winter-edition.css"));
-      return Boolean(link && link.media !== "print" && link.sheet && link.sheet.cssRules.length > 0);
+      const header = document.querySelector("#poredak .leaderboard-table thead th");
+      return header && getComputedStyle(header).backgroundColor === "rgb(23, 59, 89)";
     }, null, { timeout: 10000 });
     await page.waitForFunction(() => {
       const date = document.querySelector("#rokovi .date-registration h3");

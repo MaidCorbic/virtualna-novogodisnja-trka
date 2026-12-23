@@ -886,26 +886,12 @@
 .wishes-dialog .new-year-wishes > .wishes-dialog-close{z-index:20;pointer-events:auto}
 
 
-/* Keep the floating wishes shortcut from covering mobile form and content controls. */
+/* Keep the wishes shortcut away from central controls on narrow screens. */
 @media (max-width: 760px) {
   .wishes-launcher {
-    width: 48px !important;
-    height: 48px !important;
-    min-height: 48px !important;
-    padding: 0 !important;
-    border-radius: 50% !important;
-    justify-content: center !important;
-    gap: 0 !important;
-  }
-  .wishes-launcher > span:nth-child(2),
-  .wishes-launcher .wishes-launcher-count {
-    display: none !important;
-  }
-  .wishes-launcher-icon {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    margin: 0 !important;
+    left: auto !important;
+    right: 14px !important;
+    min-width: 180px !important;
   }
 }
 body:has(#activity-evidence-review:not([hidden])) .wishes-launcher {
