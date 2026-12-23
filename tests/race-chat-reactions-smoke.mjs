@@ -42,6 +42,18 @@ async function runViewport(viewport, label) {
       "Odličan rezultat! Vidimo se na sljedećem treningu.",
       label + ": message copy control copies only the message text");
 
+    const notificationButton = page.locator(".race-chat-notification-button");
+    const notificationPanel = page.locator(".race-chat-notification-panel");
+    await notificationButton.click();
+    await notificationPanel.waitFor({ state: "visible" });
+    await page.keyboard.press("Escape");
+    await notificationPanel.waitFor({ state: "hidden" });
+    assert.equal(await notificationButton.evaluate(node => document.activeElement === node), true,
+      label + ": Escape closes notifications and restores focus to its trigger");
+    await page.keyboard.press("Control+k");
+    assert.equal(await page.locator(".race-chat-dm-conversation-search").evaluate(node => document.activeElement === node), true,
+      label + ": Ctrl+K focuses private conversation search");
+
     const panel = page.locator(".race-messenger-panel");
     const themeToggle = page.locator(".race-messenger-theme-toggle");
     await themeToggle.waitFor({ state: "visible" });
