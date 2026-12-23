@@ -46,7 +46,7 @@
 
 
 /* A more editorial, collectible-card direction for participant profiles. */
-.leaderboard-smart-filters{grid-template-columns:minmax(220px,1.5fr) minmax(145px,1fr) minmax(155px,1fr) repeat(2,minmax(118px,.72fr)) auto}
+.leaderboard-smart-filters{grid-template-columns:minmax(205px,1.35fr) minmax(130px,.85fr) minmax(140px,.9fr) repeat(3,minmax(108px,.68fr)) auto}
 .leaderboard-filter-km,.leaderboard-filter-activities{min-width:0}
 .leaderboard-filter-km select,.leaderboard-filter-activities select{font-size:12px}
 .leaderboard-name-trigger{cursor:pointer;text-decoration:underline;text-decoration-color:rgba(202,165,103,.35);text-decoration-thickness:1px;text-underline-offset:3px;transition:color .18s,text-decoration-color .18s}
@@ -77,8 +77,12 @@
 @keyframes leaderboardCardIn{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes medalEarnedReveal{0%{transform:translateY(10px) scale(.88);filter:brightness(.7)}65%{transform:translateY(-3px) scale(1.035);filter:brightness(1.2)}100%{transform:translateY(0) scale(1);filter:brightness(1)}}
 .participant-badge.is-earned{animation:medalEarnedReveal .65s cubic-bezier(.2,.8,.2,1) both}
-.participant-badge.is-rare{--badge-accent:#e8c8ff!important;--badge-glow:rgba(183,115,238,.34)!important;border-color:rgba(216,169,255,.82)!important;background:radial-gradient(ellipse at 80% 0%,rgba(177,117,238,.28),transparent 55%),linear-gradient(155deg,rgba(70,42,104,.55),rgba(255,255,255,.055))!important;box-shadow:0 0 0 1px rgba(202,153,255,.18),0 12px 35px rgba(130,75,180,.2),inset 0 1px rgba(255,255,255,.12)!important}
-.participant-badge.is-rare:after{content:"RARE";position:absolute;top:12px;right:12px;padding:4px 6px;border:1px solid rgba(221,190,255,.5);border-radius:99px;background:rgba(85,48,120,.55);color:#ead7ff;font:900 8px/1 Inter,system-ui,sans-serif;letter-spacing:.13em}
+.participant-badge.is-rare,.participant-badge.is-epic,.participant-badge.is-legendary{--badge-accent:#e8c8ff!important;--badge-glow:rgba(183,115,238,.34)!important;border-color:rgba(216,169,255,.82)!important;background:radial-gradient(ellipse at 80% 0%,rgba(177,117,238,.28),transparent 55%),linear-gradient(155deg,rgba(70,42,104,.55),rgba(255,255,255,.055))!important;box-shadow:0 0 0 1px rgba(202,153,255,.18),0 12px 35px rgba(130,75,180,.2),inset 0 1px rgba(255,255,255,.12)!important}
+.participant-badge.is-rare:after,.participant-badge.is-epic:after,.participant-badge.is-legendary:after{position:absolute;top:12px;right:12px;padding:4px 6px;border:1px solid rgba(221,190,255,.5);border-radius:99px;background:rgba(85,48,120,.55);color:#ead7ff;font:900 8px/1 Inter,system-ui,sans-serif;letter-spacing:.13em}
+.participant-badge.is-rare:after{content:"RARE"}
+.participant-badge.is-epic:after{content:"EPIC"}
+.participant-badge.is-legendary:after{content:"LEGENDARY"}
+.participant-badge.is-uncommon:after{content:"UNCOMMON";position:absolute;top:12px;right:12px;padding:4px 6px;border:1px solid rgba(151,196,228,.42);border-radius:99px;background:rgba(36,91,130,.5);color:#d7edff;font:900 8px/1 Inter,system-ui,sans-serif;letter-spacing:.1em}
 @media(max-width:900px){.leaderboard-smart-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.leaderboard-filter-search,.leaderboard-filter-reset,.leaderboard-filter-count{grid-column:1/-1}}
 @media(max-width:600px){.leaderboard-profile-backdrop{align-items:end;padding:9px}.leaderboard-profile-card{width:100%;max-height:90dvh;border-radius:25px 25px 18px 18px;padding:25px 18px 20px}.leaderboard-profile-metric{min-height:78px;padding:12px}.leaderboard-profile-metric strong{font-size:19px}.leaderboard-profile-bib{margin-bottom:17px}}
 @media(prefers-reduced-motion:reduce){.leaderboard-profile-backdrop,.leaderboard-profile-card,.participant-badge.is-earned{animation:none!important}}
