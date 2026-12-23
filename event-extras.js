@@ -482,7 +482,7 @@ function scheduleLeaderboardFilterReload() {
 }
 
 async function loadAllLeaderboardRowsForFilters() {
-  if (!leaderboardBody || leaderboardLoadingMore) return;
+  if (!leaderboardBody) return;
   const requestId = ++leaderboardRequestId;
   const labels = localeCopy();
   leaderboardLoadingMore = true;
@@ -506,7 +506,7 @@ async function loadAllLeaderboardRowsForFilters() {
     leaderboardRows = allRows;
     leaderboardOffset = allRows.length;
     leaderboardHasMore = false;
-    recordLeaderboardMovement(allRows);
+    recordLeaderboardMovement(allRows.slice(0, LEADERBOARD_PAGE_SIZE));
     renderLeaderboard(allRows);
     if (leaderboardStatus) leaderboardStatus.textContent = "";
   } catch (error) {
@@ -1050,7 +1050,8 @@ leaderboardSortButtons.forEach(button => {
     leaderboardSortBy = next;
     leaderboardMovementByKey = new Map();
     renderLeaderboardLanguage();
-    loadFinalResults();
+    if (hasActiveLocalLeaderboardFilters()) loadAllLeaderboardRowsForFilters();
+    else loadFinalResults();
   });
 });
 window.addEventListener("race-language-change", () => { renderLeaderboardLanguage(); updateLeaderboardVisibility(); loadFinalResults({ preserveLoaded: true }); loadPublicClubRanking(); });
