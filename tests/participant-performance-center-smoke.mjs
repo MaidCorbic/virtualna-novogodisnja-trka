@@ -87,7 +87,25 @@ try {
     page.on("pageerror", error => errors.push(error.message));
     await installRoutes(page);
     await page.addInitScript(() => localStorage.setItem("vnt27-whats-new-seen-v1", "1"));
+    // Keep the temporary public-site gate out of the isolated CI browser.
+    // It is inserted asynchronously by the page module, so observe DOM/class changes.
+    await page.addInitScript(() => {
+      const unlockTestPage = () => {
+        document.querySelector("#race-temporary-lock")?.remove();
+        document.documentElement?.classList.remove("race-temporary-locked");
+        if (document.body?.style.overflow === "hidden") document.body.style.overflow = "";
+      };
+      const observer = new MutationObserver(unlockTestPage);
+      observer.observe(document, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["class", "style"]
+      });
+      unlockTestPage();
+    });
     await page.goto(base, { waitUntil: "domcontentloaded" });
+    await page.waitForTimeout(100);
     // CI exercises participant controls while the public event gate is active.
     // Remove the visual gate only in this isolated test page.
     await page.locator("#race-temporary-lock").evaluate(el => el?.remove()).catch(() => {});
