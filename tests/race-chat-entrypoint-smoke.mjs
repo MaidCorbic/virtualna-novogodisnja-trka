@@ -50,6 +50,11 @@ assert.ok(edge.includes("!item.is_system && !item.is_mine && !item.read_by_me") 
 
 assert.ok(widget.includes("is-new-message") && widget.includes('playUiSound("activity")'),
   "Incoming messages must show a visual marker and play the optional in-app sound");
+assert.ok(widget.includes("Još nema reakcija") && widget.includes("race-messenger-reaction-names") &&
+  widget.includes("names.join(", ")"),
+  "Shared chat reactions must show an explicit zero state, totals and visible reactor names");
+assert.ok(community.includes("Još nema reakcija") && community.includes("race-chat-dm-reaction-names"),
+  "Private chat reactions must show an explicit zero state and visible reactor names");
 assert.ok(widget.includes('token: "@everyone"') && widget.includes("canAnnounce && /^everyone$/i.test(query)"),
   "Only organizer sessions may select the @everyone mention suggestion");
 assert.ok(widget.includes("getParticipantCredentials() || getRememberedChatSession()"),
