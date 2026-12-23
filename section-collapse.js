@@ -47,14 +47,17 @@
     // children of <main>, while retaining their headings when collapsed.
     const innerPanels = [
       ...main.querySelectorAll(".participant-panel"),
-      ...main.querySelectorAll(".tuzla-anthem-card")
+      ...main.querySelectorAll(".tuzla-anthem-card"),
+      ...main.querySelectorAll("#organizator .organizer-subsection")
     ];
 
     innerPanels.forEach((panel, index) => {
       if (panel.closest("[data-no-collapse]")) return;
       const headingSelector = panel.classList.contains("participant-panel")
         ? ".registration-card-heading"
-        : ".tuzla-anthem__heading";
+        : panel.classList.contains("organizer-subsection")
+          ? ".organizer-subsection-heading"
+          : ".tuzla-anthem__heading";
       makeToggle(panel, "panel", headingSelector, index + 1);
     });
   }
