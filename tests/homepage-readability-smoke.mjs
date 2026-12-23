@@ -28,7 +28,7 @@ try {
         copyFont: parseFloat(getComputedStyle(li.querySelector("p")).fontSize)
       }));
       const dateRows = [...document.querySelectorAll("#rokovi .date-row")].map(li => ({
-        row: rect(li), heading: rect(li.querySelector("h3")), copy: rect(li.querySelector("p")),
+        row: rect(li), content: rect(li.children[1]), heading: rect(li.querySelector("h3")), copy: rect(li.querySelector("p")),
         overflow: getComputedStyle(li).overflow, copyFont: parseFloat(getComputedStyle(li.querySelector("p")).fontSize),
         scrollHeight: li.scrollHeight, clientHeight: li.clientHeight
       }));
@@ -39,7 +39,7 @@ try {
         heroRows, dateRows,
         introPresent: !!document.querySelector("#dostava-aktivnosti .activity-submit-intro-line"),
         photoBackground,
-        photoCredit: document.querySelector("#ny27-experience .ny27-photo-credit")?.innerText || "",
+        photoCredit: document.querySelector("#ny27-experience .ny27-photo-credit")?.textContent || "",
         rankingWordBreak: getComputedStyle(kicker).wordBreak,
         rankingOverflowWrap: getComputedStyle(kicker).overflowWrap,
         rankingKickerWhiteSpace: getComputedStyle(kicker).whiteSpace,
@@ -68,6 +68,8 @@ try {
 
     for (const row of audit.dateRows) {
       assert.ok(row.row.left >= -1 && row.row.right <= audit.viewport + 1, viewport.name + ": date card stays in viewport");
+      assert.ok(row.content.width > 100 && row.content.left >= row.row.left + 45, viewport.name + ": date content has a full-width text column");
+      assert.ok(row.content.right <= row.row.right - 8, viewport.name + ": date content stays inside card");
       assert.ok(row.heading.left >= row.row.left + 8 && row.heading.right <= row.row.right - 8, viewport.name + ": date heading stays inside card");
       assert.ok(row.copy.left >= row.row.left + 8 && row.copy.right <= row.row.right - 8, viewport.name + ": date copy stays inside card");
       assert.equal(row.overflow, "visible", viewport.name + ": date card does not clip text");
