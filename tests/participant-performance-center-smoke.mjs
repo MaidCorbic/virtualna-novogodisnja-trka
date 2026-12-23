@@ -120,6 +120,7 @@ try {
     // The report journal is a separate page and does not cover the participant dashboard.
     const panel = page.locator("#provjera-statusa");
     await panel.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }));
+    await page.waitForFunction(() => document.querySelector("#participant-status-form")?.dataset.controllerReady === "true", null, { timeout: 10000 });
     const legacy = page.locator("details.participant-legacy-login");
     await legacy.locator("summary").click();
     await page.locator('#participant-status-form input[name="participant_code"]').fill("VNT27-000321");
