@@ -827,92 +827,38 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
     html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-controls{grid-column:1/-1!important;justify-self:center!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:min(100%,560px)!important;max-width:560px!important;margin-inline:auto!important;text-align:center!important}
     html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-sort-switch{width:100%!important}
   </style>
+
+  <style id="street-art-section-cards">
+    /* Match the dates and route/map boxes to the Rules street-art identity. */
+    #rokovi.dates-section{border:2px solid rgba(72,223,208,.72)!important;border-radius:5px!important;background:radial-gradient(circle at 92% 8%,rgba(255,180,84,.13),transparent 24%),repeating-linear-gradient(135deg,rgba(72,223,208,.035) 0 2px,transparent 2px 14px),linear-gradient(145deg,#102b3c,#081b2a)!important;box-shadow:9px 9px 0 rgba(0,0,0,.32)!important}
+    #rokovi .dates-intro{background:transparent!important;box-shadow:none!important;border:0!important}
+    #rokovi .dates-intro .section-kicker{display:inline-flex!important;padding:6px 10px!important;background:#c7f34a!important;color:#172019!important;font-weight:950!important;transform:rotate(-2deg)}
+    #rokovi .dates-intro h2,#rokovi .dates-intro h2 em{color:#fff!important;-webkit-text-fill-color:#fff!important}
+    #rokovi .dates-intro p,#rokovi .dates-intro p strong{color:#d5e2e9!important}
+    #rokovi .dates-minimum{border:1px solid rgba(72,223,208,.48)!important;border-left:5px solid #48dfd0!important;border-radius:3px!important;background:rgba(3,15,25,.76)!important;box-shadow:4px 4px 0 rgba(0,0,0,.22)!important}
+    #rokovi .dates-minimum:nth-child(2){border-left-color:#ffb454!important;border-color:rgba(255,180,84,.48)!important}
+    #rokovi .dates-minimum:nth-child(3){border-left-color:#c7f34a!important;border-color:rgba(199,243,74,.48)!important}
+    #rokovi .dates-minimum strong{color:#fff!important}#rokovi .dates-minimum strong small{color:#48dfd0!important}#rokovi .dates-minimum>span{color:#d0dee8!important}
+    #rokovi .date-timeline{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+    #rokovi .date-row{--date-accent:#48dfd0;display:grid!important;grid-template-columns:54px minmax(0,1fr)!important;align-items:start!important;gap:15px!important;min-width:0!important;padding:19px!important;border:1px solid color-mix(in srgb,var(--date-accent) 55%,#496174)!important;border-left:6px solid var(--date-accent)!important;border-radius:3px!important;background:linear-gradient(110deg,color-mix(in srgb,var(--date-accent) 8%,transparent),transparent 48%),rgba(3,15,25,.84)!important;box-shadow:5px 5px 0 rgba(0,0,0,.25)!important}
+    #rokovi .date-row:nth-of-type(2){--date-accent:#c7f34a}#rokovi .date-row:nth-of-type(3){--date-accent:#ffb454}#rokovi .date-row:nth-of-type(4){--date-accent:#ff6e9e}#rokovi .date-row:nth-of-type(5){--date-accent:#48dfd0}
+    #rokovi .date-marker{display:grid!important;place-items:center!important;width:43px!important;height:48px!important;border:2px solid #071522!important;outline:2px solid var(--date-accent)!important;outline-offset:2px;background:var(--date-accent)!important;color:#071522!important;font-weight:950!important}
+    #rokovi .date-type{color:var(--date-accent)!important;font-weight:950!important;letter-spacing:.1em!important}
+    #rokovi .date-row h3{color:#fff!important}#rokovi .date-row p{color:#d5e2e9!important}#rokovi .date-row p strong{color:#fff!important}
+    #rokovi .date-explainer{border:1px solid rgba(72,223,208,.4)!important;border-left:5px solid #ffb454!important;background:rgba(3,15,25,.84)!important;color:#e7edf0!important}
+    /* Each Hide action uses a distinct street-art color instead of one repeated button skin. */
+    button[data-hide],button.hide-button,button[class*="hide"],.hide-button{border:2px solid #101519!important;border-radius:3px 10px 3px 10px!important;color:#101519!important;font-weight:950!important;box-shadow:3px 3px 0 rgba(0,0,0,.24)!important}
+    button[data-hide]:nth-of-type(4n+1),button.hide-button:nth-of-type(4n+1),button[class*="hide"]:nth-of-type(4n+1){background:#c7f34a!important}
+    button[data-hide]:nth-of-type(4n+2),button.hide-button:nth-of-type(4n+2),button[class*="hide"]:nth-of-type(4n+2){background:#48dfd0!important}
+    button[data-hide]:nth-of-type(4n+3),button.hide-button:nth-of-type(4n+3),button[class*="hide"]:nth-of-type(4n+3){background:#ff6e9e!important}
+    button[data-hide]:nth-of-type(4n),button.hide-button:nth-of-type(4n),button[class*="hide"]:nth-of-type(4n){background:#ffb454!important}
+    @media(max-width:760px){#rokovi.dates-section{width:calc(100% - 24px)!important;padding:18px 13px!important}#rokovi .date-timeline{grid-template-columns:minmax(0,1fr)!important}#rokovi .date-row{grid-template-columns:36px minmax(0,1fr)!important;gap:0 12px!important;padding:14px 11px!important}#rokovi .date-marker{width:32px!important;height:36px!important}#rokovi .date-row h3{font-size:clamp(16px,4.5vw,19px)!important;overflow-wrap:anywhere!important}#rokovi .date-row p{font-size:12px!important;line-height:1.65!important}}
+    @media(max-width:390px){#rokovi.dates-section{width:calc(100% - 18px)!important;padding:14px 10px!important}#rokovi .date-row{grid-template-columns:31px minmax(0,1fr)!important;gap:0 9px!important;padding:12px 8px!important}}
+    @media(prefers-reduced-motion:reduce){#rokovi .date-row{transition:none!important}}
+  </style>
+
 </head>
 <body>
-
-  <!-- Temporary full-site notice: automatically unlocks at 21:15 Sarajevo time. -->
-  <div id="race-temporary-lock" role="dialog" aria-modal="true" aria-labelledby="race-temporary-lock-title">
-    <div class="race-temporary-lock-card">
-      <div class="race-temporary-lock-mark" aria-hidden="true">!</div>
-      <p class="race-temporary-lock-kicker">VIRTUALNA NOVOGODIŠNJA TRKA</p>
-      <h1 id="race-temporary-lock-title">Stranica je privremeno zatvorena</h1>
-      <p class="race-temporary-lock-copy">U toku su završne pripreme. Pristup stranici bit će automatski omogućen večeras u <strong>21:15</strong>.</p>
-      <div class="race-temporary-lock-time" aria-live="polite">
-        <span id="race-temporary-lock-countdown">Pristup se otključava u 21:15</span>
-      </div>
-      <p class="race-temporary-lock-foot">Hvala na razumijevanju.</p>
-      <a class="race-temporary-lock-admin" href="./admin.html">Prijava administratora</a>
-    </div>
-  </div>
-  <script type="module" id="race-temporary-lock-script">
-  import { raceSupabase } from './supabase-client.js';
-  (async () => {
-    const lock = document.getElementById('race-temporary-lock');
-    if (!lock) return;
-    // Keep local Playwright/static smoke tests isolated from the public event lock.
-    // This condition is limited to loopback hosts on the repository's test-server port;
-    // the published GitHub Pages site always uses the authenticated administrator check.
-    const localSmokeHost = ['localhost', '127.0.0.1', '::1'].includes(window.location.hostname)
-      && window.location.port === '4173';
-    if (localSmokeHost) {
-      lock.remove();
-      document.documentElement.classList.remove('race-temporary-lock-active');
-      return;
-    }
-    // Only authenticated event administrators with the required MFA assurance may bypass the public lock.
-    try {
-      const { data: sessionData, error: sessionError } = await raceSupabase.auth.getSession();
-      if (sessionError) throw sessionError;
-      const user = sessionData?.session?.user;
-      if (user) {
-        const { data: assurance, error: assuranceError } = await raceSupabase.auth.mfa.getAuthenticatorAssuranceLevel();
-        if (assuranceError) throw assuranceError;
-        const mfaSatisfied = assurance?.nextLevel !== 'aal2' || assurance?.currentLevel === 'aal2';
-        if (mfaSatisfied) {
-          const { data: isAdmin, error: adminError } = await raceSupabase.rpc('is_event_admin');
-          if (!adminError && isAdmin === true) {
-            lock.remove();
-            document.documentElement.classList.remove('race-temporary-lock-active');
-            return;
-          }
-        }
-      }
-    } catch (error) {
-      console.warn('Admin access check unavailable; keeping the public access notice active.', error);
-    }
-    const zone = 'Europe/Sarajevo';
-    const parts = new Intl.DateTimeFormat('en-GB', {
-      timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit',
-      hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
-    });
-    const localParts = () => Object.fromEntries(parts.formatToParts(new Date()).map(p => [p.type, Number(p.value)]));
-    const countdown = document.getElementById('race-temporary-lock-countdown');
-    const tick = () => {
-      const now = localParts();
-      const unlock = new Date(Date.UTC(now.year, now.month - 1, now.day, 21, 15, 0));
-      const current = Date.UTC(now.year, now.month - 1, now.day, now.hour, now.minute, now.second);
-      const remaining = Math.max(0, Math.floor((unlock.getTime() - current) / 1000));
-      if (remaining <= 0) {
-        lock.remove();
-        document.documentElement.classList.remove('race-temporary-lock-active');
-        return false;
-      }
-      const hours = Math.floor(remaining / 3600);
-      const minutes = Math.floor((remaining % 3600) / 60);
-      const seconds = remaining % 60;
-      if (countdown) countdown.textContent = hours > 0
-        ? `Automatsko otključavanje za ${hours} h ${minutes} min`
-        : `Automatsko otključavanje za ${minutes} min ${seconds} s`;
-      return true;
-    };
-    document.documentElement.classList.add('race-temporary-lock-active');
-    if (tick()) {
-      const timer = window.setInterval(() => {
-        if (!tick()) window.clearInterval(timer);
-      }, 1000);
-    }
-  })();
-  </script>
 
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <span class="ny-progress__fill" id="ny-progress-fill"></span>
