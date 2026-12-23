@@ -1,0 +1,136 @@
+/* STREET-ART ACTIVITY SHOWCASE — one connected poster panel with varied sticker tiles. */
+#aktivnosti.activities-premium{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  width:min(1240px,calc(100% - 36px))!important;max-width:1240px!important;
+  margin:34px auto 54px!important;padding:clamp(28px,4.5vw,54px)!important;
+  border:3px solid #111a20!important;border-radius:5px 22px 5px 22px!important;
+  background:
+    radial-gradient(circle at 7% 8%,rgba(199,243,74,.15),transparent 25%),
+    radial-gradient(circle at 92% 90%,rgba(255,110,158,.13),transparent 25%),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 12px),
+    linear-gradient(145deg,#102c36,#0a1d27 72%)!important;
+  box-shadow:10px 10px 0 #48dfd0,16px 16px 0 rgba(8,16,20,.28)!important;
+}
+#aktivnosti.activities-premium::before{
+  content:"MOVE / YOUR WAY / TUZLA";position:absolute!important;top:13px!important;right:20px!important;
+  display:block!important;width:auto!important;height:auto!important;inset:13px 20px auto auto!important;
+  border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;
+  color:rgba(199,243,74,.72)!important;font:950 8px/1 Inter,sans-serif!important;
+  letter-spacing:.2em!important;transform:rotate(2deg)!important;pointer-events:none!important
+}
+#aktivnosti .activity-heading-premium{
+  position:relative!important;z-index:1!important;width:min(780px,100%)!important;
+  margin:0 auto 25px!important;padding:12px 0 20px!important;text-align:center!important;
+  border-bottom:2px dashed rgba(72,223,208,.55)!important
+}
+#aktivnosti .activity-heading-premium .section-kicker{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:34px!important;margin:0 0 15px!important;padding:8px 15px!important;
+  border:2px solid #111a20!important;border-radius:3px 12px 3px 12px!important;
+  background:#c7f34a!important;color:#111a20!important;
+  font:950 9px/1 Inter,sans-serif!important;letter-spacing:.14em!important;
+  box-shadow:4px 4px 0 #48dfd0!important;transform:rotate(-1deg)!important
+}
+#aktivnosti .activity-heading-premium .section-kicker::before{display:none!important;content:none!important}
+#aktivnosti .activity-heading-premium h2{
+  max-width:20ch!important;margin:0 auto 12px!important;color:#fff!important;
+  font:950 clamp(29px,4.4vw,48px)/1.08 Sora,Inter,sans-serif!important;
+  letter-spacing:-.055em!important;text-wrap:balance!important
+}
+#aktivnosti .activity-heading-premium p{
+  max-width:66ch!important;margin:0 auto!important;color:#c5d7dc!important;
+  font:550 13px/1.75 Inter,system-ui,sans-serif!important
+}
+#aktivnosti .activity-grid-premium{
+  position:relative!important;z-index:1!important;
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:13px!important;width:100%!important;margin:0!important;padding:0!important
+}
+#aktivnosti .activity-tile-premium{
+  position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  min-width:0!important;min-height:118px!important;margin:0!important;padding:20px 14px!important;
+  overflow:hidden!important;border:2px solid #10191e!important;border-radius:4px 13px 4px 13px!important;
+  background:#c7f34a!important;color:#14232a!important;
+  box-shadow:5px 5px 0 #070f13!important;
+  text-align:center!important;transform:rotate(-.6deg)!important;
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease!important
+}
+#aktivnosti .activity-tile-premium:nth-child(4n+2){background:#55dfd0!important;transform:rotate(.7deg)!important}
+#aktivnosti .activity-tile-premium:nth-child(4n+3){background:#ffb454!important;transform:rotate(-.35deg)!important}
+#aktivnosti .activity-tile-premium:nth-child(4n){background:#ff83ad!important;transform:rotate(.55deg)!important}
+#aktivnosti .activity-tile-premium:nth-child(5n){background:#b7a2ff!important}
+#aktivnosti .activity-tile-premium:nth-child(7n){background:#f4e56e!important}
+#aktivnosti .activity-tile-premium::before{
+  content:"";position:absolute;top:8px;left:9px;width:18px;height:5px;
+  background:rgba(16,25,30,.48);transform:rotate(-18deg);pointer-events:none
+}
+#aktivnosti .activity-tile-premium::after{
+  content:"";position:absolute;right:-24px;bottom:-35px;width:82px;height:82px;
+  border:2px solid rgba(16,25,30,.2);border-radius:50%;
+  box-shadow:0 0 0 8px rgba(16,25,30,.07),0 0 0 17px rgba(16,25,30,.045);
+  pointer-events:none
+}
+#aktivnosti .activity-tile-premium strong{
+  position:relative!important;z-index:1!important;display:block!important;width:100%!important;
+  margin:0!important;color:#14232a!important;-webkit-text-fill-color:#14232a!important;
+  font:950 clamp(12px,1.25vw,15px)/1.3 Sora,Inter,sans-serif!important;
+  letter-spacing:-.025em!important;text-align:center!important;text-wrap:balance!important
+}
+#aktivnosti .activity-tile-premium:hover{
+  z-index:2!important;filter:saturate(1.12)!important;
+  transform:translate(-2px,-3px) rotate(0deg)!important;
+  box-shadow:8px 8px 0 #070f13!important
+}
+#aktivnosti .activity-proof-panel{
+  position:relative!important;z-index:1!important;display:block!important;
+  width:100%!important;margin:23px 0 0!important;padding:19px 20px 4px!important;
+  border:0!important;border-top:3px solid #ff83ad!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important
+}
+#aktivnosti .activity-proof-panel > div{max-width:850px!important;margin:0 auto!important;text-align:center!important}
+#aktivnosti .activity-proof-panel > div > strong{
+  display:block!important;margin:0 0 8px!important;color:#c7f34a!important;
+  font:950 clamp(15px,1.5vw,19px)/1.4 Sora,Inter,sans-serif!important
+}
+#aktivnosti .activity-proof-panel > div > p{
+  margin:0!important;color:#d1dfe3!important;
+  font:550 12px/1.75 Inter,system-ui,sans-serif!important
+}
+@media(max-width:900px){
+  #aktivnosti.activities-premium{width:calc(100% - 28px)!important;padding:30px 24px!important}
+  #aktivnosti .activity-grid-premium{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+  #aktivnosti .activity-tile-premium{min-height:112px!important}
+  #aktivnosti .activity-tile-premium:last-child{grid-column:1/-1!important;min-height:96px!important}
+}
+@media(max-width:620px){
+  #aktivnosti.activities-premium{
+    width:calc(100% - 24px)!important;margin:24px auto 42px!important;
+    padding:34px 15px 22px!important;border-width:2px!important;border-radius:4px 16px 4px 16px!important;
+    box-shadow:6px 6px 0 #48dfd0,10px 10px 0 rgba(8,16,20,.22)!important
+  }
+  #aktivnosti.activities-premium::before{top:11px!important;right:12px!important;font-size:7px!important}
+  #aktivnosti .activity-heading-premium{margin-bottom:18px!important;padding:7px 0 16px!important}
+  #aktivnosti .activity-heading-premium .section-kicker{min-height:31px!important;margin-bottom:12px!important;font-size:8px!important}
+  #aktivnosti .activity-heading-premium h2{font-size:clamp(27px,7.5vw,35px)!important;line-height:1.1!important}
+  #aktivnosti .activity-heading-premium p{font-size:11px!important;line-height:1.7!important}
+  #aktivnosti .activity-grid-premium{gap:9px!important}
+  #aktivnosti .activity-tile-premium{
+    min-height:104px!important;padding:15px 9px!important;border-width:2px!important;
+    border-radius:4px 10px 4px 10px!important;box-shadow:4px 4px 0 #070f13!important
+  }
+  #aktivnosti .activity-tile-premium strong{font-size:12px!important;line-height:1.3!important}
+  #aktivnosti .activity-tile-premium:last-child{min-height:88px!important}
+  #aktivnosti .activity-proof-panel{margin-top:17px!important;padding:15px 5px 0!important}
+  #aktivnosti .activity-proof-panel > div > strong{font-size:14px!important}
+  #aktivnosti .activity-proof-panel > div > p{font-size:11px!important;line-height:1.7!important}
+}
+@media(max-width:360px){
+  #aktivnosti.activities-premium{padding-inline:12px!important}
+  #aktivnosti .activity-grid-premium{gap:8px!important}
+  #aktivnosti .activity-tile-premium{min-height:96px!important;padding-inline:7px!important}
+  #aktivnosti .activity-tile-premium strong{font-size:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #aktivnosti .activity-tile-premium{transition:none!important}
+  #aktivnosti .activity-tile-premium:hover{transform:none!important}
+}
