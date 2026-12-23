@@ -65,8 +65,13 @@ assert.ok(community.includes("race-chat-desktop-layout") && community.includes("
   community.includes("renderOnlineParticipants") && community.includes('action: "dm_start"'),
   "Desktop Messenger must expose a three-column workspace and allow opening a DM from the live participant roster");
 assert.ok(edge.includes("online_participants: onlineParticipants") &&
+  edge.includes("online_count: onlineParticipants.length") &&
   edge.includes('eq("registration_status", "approved")'),
-  "The live roster must contain only approved participants and respect public profile consent");
+  "The live roster count must match the visible approved participants and respect public profile consent");
+assert.ok(community.includes("race-chat-roster-search") &&
+  community.includes("renderFilteredOnlineParticipants") &&
+  community.includes("participant.bib_number"),
+  "The desktop participant roster must support filtering by public name and bib number");
 assert.ok(edge.includes('senderRole === "organizer"') && edge.includes("@everyone") &&
   edge.includes('sender_label: "Organizator"') && edge.includes('eq("registration_status", "approved")'),
   "The server must expand organizer @everyone to approved participants and label the notification sender");
