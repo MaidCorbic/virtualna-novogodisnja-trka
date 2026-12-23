@@ -53,6 +53,10 @@ async function runViewport(viewport, label) {
     await page.keyboard.press("Control+k");
     assert.equal(await page.locator(".race-chat-dm-conversation-search").evaluate(node => document.activeElement === node), true,
       label + ": Ctrl+K focuses private conversation search");
+    if (viewport.width <= 640) {
+      await page.locator(".race-chat-dm-open").first().click();
+      await page.locator(".race-chat-dm-message").first().waitFor({ state: "visible" });
+    }
 
     const panel = page.locator(".race-messenger-panel");
     const themeToggle = page.locator(".race-messenger-theme-toggle");
