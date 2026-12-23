@@ -108,9 +108,9 @@ async function runViewport(viewport, label) {
 
     const thumbsUp = page.locator(".race-chat-dm-reaction").filter({ hasText: "👍 2" });
     await thumbsUp.waitFor({ state: "visible" });
-    await page.locator(".race-chat-dm-add-reaction").click();
-    await page.locator(".race-chat-dm-reaction-picker").waitFor({ state: "visible" });
-    await page.locator(".race-chat-dm-reaction-choice").filter({ hasText: "❤️" }).click();
+    await lastMessage.locator(".race-chat-dm-add-reaction").click();
+    await lastMessage.locator(".race-chat-dm-reaction-picker").waitFor({ state: "visible" });
+    await lastMessage.locator(".race-chat-dm-reaction-choice").filter({ hasText: "❤️" }).click();
 
     const heartReaction = page.locator(".race-chat-dm-reaction").filter({ hasText: "❤️ 1" });
     await heartReaction.waitFor({ state: "visible" });
