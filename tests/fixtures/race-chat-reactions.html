@@ -61,7 +61,15 @@
 
     const invoke = async body => {
       window.__raceChatCalls.push({ ...body });
-      if (body.action === "presence") return { success: true, online_count: 3 };
+      if (body.action === "presence") return {
+        success: true,
+        online_count: 3,
+        online_participants: [
+          { bib_number: "0042", label: "Trkač #0042", avatar_url: null },
+          { bib_number: "0107", label: "Amar", avatar_url: null },
+          { bib_number: "0219", label: "Lejla", avatar_url: null }
+        ]
+      };
       if (body.action === "dm_list") return { success: true, conversations: [conversation] };
       if (body.action === "dm_messages") {
         return {
