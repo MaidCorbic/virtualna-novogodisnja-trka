@@ -2696,3 +2696,6 @@
   }
   #race-chat-messenger .race-messenger-emoji-button { width: 34px !important; height: 36px !important; }
 }
+
+/* Preserve the native hidden state despite the desktop flex/grid overrides. */
+#race-chat-messenger [hidden] { display: none !important; }
