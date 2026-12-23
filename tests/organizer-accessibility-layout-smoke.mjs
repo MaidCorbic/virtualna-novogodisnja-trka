@@ -23,7 +23,8 @@ try {
       return hrefs.some(href => href.includes("organizer-registration-redesign.css")) &&
         hrefs.some(href => href.includes("accessibility.css")) &&
         hrefs.some(href => href.includes("experience-refinement.css")) &&
-        hrefs.some(href => href.includes("mobile-menu-street-art.css"));
+        hrefs.some(href => href.includes("mobile-menu-street-art.css")) &&
+        hrefs.some(href => href.includes("visual-refinement.css"));
     }, null, { timeout: 15000 });
     await page.locator("#organizator .organizer-layout").waitFor({ state: "visible" });
 
@@ -40,14 +41,17 @@ try {
         radius: parseFloat(s.borderTopLeftRadius),
         photo: el.querySelector(".organizer-photo-wrap")?.getBoundingClientRect().width,
         copyBackground: getComputedStyle(el.querySelector(".organizer-copy")).backgroundColor,
-        headingColor: getComputedStyle(el.querySelector(".organizer-copy h2")).color
+        headingColor: getComputedStyle(el.querySelector(".organizer-copy h2")).color,
+        copyBackgroundImage: getComputedStyle(el.querySelector(".organizer-copy")).backgroundImage,
+        copyTextAlign: getComputedStyle(el.querySelector(".organizer-copy")).textAlign
       };
     });
     assert.equal(organizer.display, "grid", viewport.name + ": organizer uses the new card layout");
     assert.ok(organizer.radius >= 18, viewport.name + ": organizer card has the new rounded frame");
     assert.ok(organizer.photo > 0, viewport.name + ": organizer portrait is visible");
     assert.equal(organizer.headingColor, "rgb(19, 47, 67)", viewport.name + ": organizer heading uses the new ink color");
-    assert.equal(organizer.copyBackground, "rgba(0, 0, 0, 0)", viewport.name + ": superseded dark copy panel is removed");
+    assert.equal(organizer.copyBackgroundImage, "none", viewport.name + ": superseded organizer background treatment is removed");
+    assert.equal(organizer.copyTextAlign, "left", viewport.name + ": organizer copy uses the new editorial alignment");
     if (viewport.mobile) {
       assert.equal(organizer.columns.trim().split(/\s+/).length, 1, "mobile: organizer stacks into one column");
     } else {
