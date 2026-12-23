@@ -486,6 +486,9 @@ async function inspect(label, contextOptions) {
     const menuToggle=page.locator(".menu-toggle");
     if(await menuToggle.isVisible()&&await menuToggle.getAttribute("aria-expanded")!=="true")await menuToggle.click();
     await page.locator("#glavna-navigacija .nav-admin").waitFor({state:"visible",timeout:5000});
+    if(await menuToggle.isVisible()&&await menuToggle.getAttribute("aria-expanded")==="true")await menuToggle.click();
+    await page.waitForFunction(() => document.querySelector(".menu-toggle")?.getAttribute("aria-expanded") !== "true");
+    await page.waitForTimeout(250);
   }
 
   // Exercise the local proof preview without sending anything to Supabase.
@@ -504,7 +507,8 @@ async function inspect(label, contextOptions) {
     }, undefined, { timeout:5000 });
     assert.equal(await page.locator("#activity-evidence-review .activity-evidence-check").count(), 3, label + ": evidence review checklist has date, activity type and distance");
     for (const selector of ["#activity-evidence-check-date","#activity-evidence-check-type","#activity-evidence-check-distance"]) {
-      await page.locator(selector).check();
+      // The native inputs are visually hidden; interact with their visible labels.
+      await page.locator(selector).locator("xpath=..").click();
     }
     await page.waitForFunction(() => document.querySelector("#activity-evidence-review")?.dataset.checksComplete === "true");
     const evidenceReviewLayout = await page.locator("#activity-evidence-review").evaluate((node) => {
