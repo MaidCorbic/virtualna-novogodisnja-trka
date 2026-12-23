@@ -133,7 +133,7 @@
   overflow-wrap: anywhere !important;
 }
 
-/* Full schedule: a compact two-column street poster on desktop. */
+/* Full schedule: a single-column street poster keeps the chronological path clear. */
 #rokovi.dates-section {
   position: relative !important;
   isolation: isolate !important;
@@ -244,7 +244,7 @@
 #rokovi .date-timeline {
   position: relative !important;
   display: grid !important;
-  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  grid-template-columns: minmax(0,1fr) !important;
   align-content: start !important;
   gap: 13px !important;
   width: 100% !important;
@@ -382,7 +382,7 @@ html[data-palette="dark"] #rokovi.dates-section { color-scheme: dark !important;
   }
   #rokovi .dates-intro > h2 { max-width: 17ch !important; }
   #rokovi .dates-intro > p { max-width: 70ch !important; }
-  #rokovi .date-timeline { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  #rokovi .date-timeline { grid-template-columns: minmax(0,1fr) !important; }
 }
 @media (max-width: 640px) {
   #pocetak .hero-timeline {
