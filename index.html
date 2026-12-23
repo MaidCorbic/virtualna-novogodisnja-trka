@@ -71,8 +71,8 @@
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./participant-sections.css?v=20261207-09"><noscript><link rel="stylesheet" href="./participant-sections.css?v=20261207-09"></noscript>
   <noscript><link rel="stylesheet" href="./participant-sections.css?v=20261207-09"></noscript><link rel="stylesheet" media="print" onload="this.media='all'" href="./community-layout.css?v=20261219-05"><noscript><link rel="stylesheet" href="./community-layout.css?v=20261219-05"></noscript>
   <noscript><link rel="stylesheet" href="./community-layout.css?v=20261219-05"></noscript>
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="./support-dates.css?v=20261223-05"><noscript><link rel="stylesheet" href="./support-dates.css?v=20261223-05"></noscript>
-  <noscript><link rel="stylesheet" href="./support-dates.css?v=20261223-05"></noscript>
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="./support-dates.css?v=20261223-07"><noscript><link rel="stylesheet" href="./support-dates.css?v=20261223-07"></noscript>
+  <noscript><link rel="stylesheet" href="./support-dates.css?v=20261223-07"></noscript>
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./support-redesign.css?v=20261216-03"><noscript><link rel="stylesheet" href="./support-redesign.css?v=20261216-03"></noscript>
   <noscript><link rel="stylesheet" href="./support-redesign.css?v=20261216-03"></noscript>
   <link rel="stylesheet" href="./interface-finish.css?v=20261216-03">
@@ -814,6 +814,58 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
   <link rel="stylesheet" href="./rules-street-art.css?v=20261223-01">
 </head>
 <body>
+
+  <!-- Temporary full-site notice: automatically unlocks at 21:15 Sarajevo time. -->
+  <div id="race-temporary-lock" role="dialog" aria-modal="true" aria-labelledby="race-temporary-lock-title">
+    <div class="race-temporary-lock-card">
+      <div class="race-temporary-lock-mark" aria-hidden="true">!</div>
+      <p class="race-temporary-lock-kicker">VIRTUALNA NOVOGODIŠNJA TRKA</p>
+      <h1 id="race-temporary-lock-title">Stranica je privremeno zatvorena</h1>
+      <p class="race-temporary-lock-copy">U toku su završne pripreme. Pristup stranici bit će automatski omogućen večeras u <strong>21:15</strong>.</p>
+      <div class="race-temporary-lock-time" aria-live="polite">
+        <span id="race-temporary-lock-countdown">Pristup se otključava u 21:15</span>
+      </div>
+      <p class="race-temporary-lock-foot">Hvala na razumijevanju.</p>
+    </div>
+  </div>
+  <script id="race-temporary-lock-script">
+  (() => {
+    const lock = document.getElementById('race-temporary-lock');
+    if (!lock) return;
+    const zone = 'Europe/Sarajevo';
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+    });
+    const localParts = () => Object.fromEntries(parts.formatToParts(new Date()).map(p => [p.type, Number(p.value)]));
+    const countdown = document.getElementById('race-temporary-lock-countdown');
+    const tick = () => {
+      const now = localParts();
+      const unlock = new Date(Date.UTC(now.year, now.month - 1, now.day, 21, 15, 0));
+      const current = Date.UTC(now.year, now.month - 1, now.day, now.hour, now.minute, now.second);
+      const remaining = Math.max(0, Math.floor((unlock.getTime() - current) / 1000));
+      if (remaining <= 0) {
+        lock.remove();
+        document.documentElement.classList.remove('race-temporary-lock-active');
+        return false;
+      }
+      const hours = Math.floor(remaining / 3600);
+      const minutes = Math.floor((remaining % 3600) / 60);
+      const seconds = remaining % 60;
+      if (countdown) countdown.textContent = hours > 0
+        ? `Automatsko otključavanje za ${hours} h ${minutes} min`
+        : `Automatsko otključavanje za ${minutes} min ${seconds} s`;
+      return true;
+    };
+    document.documentElement.classList.add('race-temporary-lock-active');
+    if (tick()) {
+      const timer = window.setInterval(() => {
+        if (!tick()) window.clearInterval(timer);
+      }, 1000);
+    }
+  })();
+  </script>
+
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <span class="ny-progress__fill" id="ny-progress-fill"></span>
     <span class="ny-progress__value" id="ny-progress-value" aria-hidden="true">0%</span>
