@@ -831,37 +831,69 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
   
 
   <style id="street-art-section-cards">
-/* Use the exact Rules poster language for the date and community-map panels. */
-html body #glavni-sadrzaj #mapa-uspjeha.public-community-card{
-  --map-poster:#48dfd0;position:relative!important;isolation:isolate!important;
-  padding:clamp(18px,2.8vw,28px)!important;border:2px solid var(--map-poster)!important;
-  border-radius:5px!important;
-  background:repeating-linear-gradient(135deg,rgba(72,223,208,.09) 0 2px,transparent 2px 13px),linear-gradient(145deg,#122c3c,#0a1d2c)!important;
-  box-shadow:7px 7px 0 rgba(0,0,0,.34)!important;color:#d3e0e9!important
+/* Street-art poster treatment for every generated HIDE/SHOW control site-wide. */
+html body .street-art-toggle,
+html body .section-collapse-toggle,
+html body .panel-collapse-toggle{
+  position:relative!important;isolation:isolate!important;overflow:visible!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  min-width:96px!important;min-height:38px!important;margin:0 0 13px!important;padding:8px 13px!important;
+  border:2px solid #101719!important;border-radius:3px 11px 3px 11px!important;
+  color:#101719!important;font:950 9px/1.15 Inter,system-ui,sans-serif!important;
+  letter-spacing:.12em!important;text-transform:uppercase!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.22)!important;
+  box-shadow:4px 4px 0 #080f12,0 7px 15px rgba(0,0,0,.2)!important;
+  cursor:pointer!important;transform:rotate(-1deg)!important;
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease!important;
+  -webkit-tap-highlight-color:transparent!important
 }
-#glavni-sadrzaj #mapa-uspjeha.public-community-card::before{content:"";position:absolute;top:-2px;left:18px;width:72px;height:5px;background:#48dfd0}
-#glavni-sadrzaj #mapa-uspjeha .section-kicker{display:inline-flex!important;padding:6px 10px!important;background:#48dfd0!important;color:#103c40!important;font-weight:950!important;transform:rotate(-2deg)}
-#glavni-sadrzaj #mapa-uspjeha h3{color:#fff!important;font-weight:950!important;text-transform:uppercase!important}
-#glavni-sadrzaj #mapa-uspjeha>p{color:#d0deea!important}
-#glavni-sadrzaj #mapa-uspjeha #participant-world-map{border:1px solid rgba(72,223,208,.42)!important;border-left:5px solid #48dfd0!important;border-radius:3px!important;background:rgba(3,15,25,.78)!important;box-shadow:4px 4px 0 rgba(0,0,0,.24)!important;padding:10px!important}
-#glavni-sadrzaj #mapa-uspjeha .country-map-row{padding:8px 10px!important;border:1px solid rgba(72,223,208,.28)!important;border-left:3px solid #48dfd0!important;border-radius:3px!important;background:rgba(3,15,25,.72)!important;color:#d3e0e9!important}
-#glavni-sadrzaj #mapa-uspjeha .country-map-row strong{color:#fff!important}
-#glavni-sadrzaj .section-collapse-toggle,#glavni-sadrzaj .panel-collapse-toggle{
- display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:34px!important;
- padding:7px 12px!important;margin:0 0 12px!important;border:2px solid #101519!important;
- border-radius:3px 10px 3px 10px!important;color:#101519!important;font:950 9px/1.2 Inter,system-ui,sans-serif!important;
- letter-spacing:.1em!important;box-shadow:3px 3px 0 rgba(0,0,0,.24)!important;cursor:pointer!important;
- transition:transform .16s ease,filter .16s ease!important
+html body .street-art-toggle::before,
+html body .section-collapse-toggle::before,
+html body .panel-collapse-toggle::before{
+  content:"";position:absolute;z-index:-1;inset:4px;
+  border:1px dashed rgba(16,23,25,.35);pointer-events:none
 }
-#glavni-sadrzaj .street-art-hide-1{background:#c7f34a!important}
-#glavni-sadrzaj .street-art-hide-2{background:#48dfd0!important}
-#glavni-sadrzaj .street-art-hide-3{background:#ff6e9e!important}
-#glavni-sadrzaj .street-art-hide-4{background:#ffb454!important}
-#glavni-sadrzaj .section-collapse-toggle:hover,#glavni-sadrzaj .panel-collapse-toggle:hover{transform:translate(-1px,-1px)!important;filter:brightness(1.05)!important}
-#glavni-sadrzaj .section-collapse-toggle:focus-visible,#glavni-sadrzaj .panel-collapse-toggle:focus-visible{outline:3px solid #fff!important;outline-offset:3px!important}
-@media(max-width:760px){#glavni-sadrzaj #mapa-uspjeha.public-community-card{padding:14px!important;box-shadow:4px 4px 0 rgba(0,0,0,.32)!important}}
-@media(prefers-reduced-motion:reduce){#glavni-sadrzaj .section-collapse-toggle,#glavni-sadrzaj .panel-collapse-toggle{transition:none!important}}
-  </style>
+html body .street-art-toggle::after,
+html body .section-collapse-toggle::after,
+html body .panel-collapse-toggle::after{
+  content:"";display:inline-block;width:7px;height:7px;flex:0 0 7px;
+  border:2px solid currentColor;transform:rotate(45deg)
+}
+html body .street-art-toggle[aria-expanded="false"]::after,
+html body .section-collapse-toggle[aria-expanded="false"]::after,
+html body .panel-collapse-toggle[aria-expanded="false"]::after{
+  width:8px;height:8px;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)
+}
+html body .street-art-hide-1{background:linear-gradient(135deg,#dcff67 0%,#b8ed36 100%)!important}
+html body .street-art-hide-2{background:linear-gradient(135deg,#79f5e6 0%,#36d6c5 100%)!important}
+html body .street-art-hide-3{background:linear-gradient(135deg,#ff9fbd 0%,#ff6598 100%)!important}
+html body .street-art-hide-4{background:linear-gradient(135deg,#ffd08a 0%,#ffad45 100%)!important}
+html body .street-art-toggle:hover,
+html body .section-collapse-toggle:hover,
+html body .panel-collapse-toggle:hover{
+  transform:translate(-2px,-2px) rotate(1deg)!important;filter:saturate(1.18) contrast(1.04)!important;
+  box-shadow:6px 6px 0 #080f12,0 10px 18px rgba(0,0,0,.25)!important
+}
+html body .street-art-toggle:active,
+html body .section-collapse-toggle:active,
+html body .panel-collapse-toggle:active{
+  transform:translate(2px,2px) rotate(0)!important;
+  box-shadow:1px 1px 0 #080f12!important
+}
+html body .street-art-toggle:focus-visible,
+html body .section-collapse-toggle:focus-visible,
+html body .panel-collapse-toggle:focus-visible{
+  outline:3px solid #fff!important;outline-offset:4px!important
+}
+@media(max-width:640px){
+  html body .street-art-toggle,html body .section-collapse-toggle,html body .panel-collapse-toggle{
+    min-height:40px!important;padding:9px 12px!important;font-size:9px!important
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html body .street-art-toggle,html body .section-collapse-toggle,html body .panel-collapse-toggle{transition:none!important}
+}
+</style>
 
 </head>
 <body>
@@ -2611,7 +2643,7 @@ html body #glavni-sadrzaj #mapa-uspjeha.public-community-card{
   <script src="./homepage-motion.js?v=20261202-01" defer></script>
   <script src="./mobile-section-restore.js?v=20261216-01" defer></script>
   <script src="./section-transitions.js?v=20261207-03" defer></script>
-  <script src="./section-collapse.js?v=20261215-01" defer></script>
+  <script src="./section-collapse.js?v=20261223-04" defer></script>
   <script src="./section-scrollspy.js?v=20261212-02" defer></script>
   
   <script>
