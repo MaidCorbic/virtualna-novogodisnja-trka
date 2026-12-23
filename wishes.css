@@ -904,3 +904,25 @@ body:has(.site-header #glavna-navigacija.is-open) .wishes-launcher {
   visibility: hidden !important;
   pointer-events: none !important;
 }
+
+
+/* Keep the Zid želja shortcut beside, not underneath, the floating penguin/Strava controls. */
+@media(max-width:760px){
+  .wishes-launcher{
+    left:auto!important;
+    right:82px!important;
+    bottom:max(16px,env(safe-area-inset-bottom))!important;
+    min-width:180px!important;
+    max-width:calc(100vw - 112px)!important;
+    z-index:1199!important;
+  }
+}
+@media(max-width:390px){
+  .wishes-launcher{
+    right:78px!important;
+    min-width:0!important;
+    padding:9px 11px!important;
+    gap:7px!important;
+  }
+  .wishes-launcher>span:nth-child(2){font-size:11px!important}
+}
