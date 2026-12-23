@@ -1904,3 +1904,27 @@ html[data-theme="light"] body #glavni-sadrzaj #rezultati #poredak.public-leaderb
   html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(6){width:14%!important}
 }
 
+/* Final desktop table geometry: keep the participant column readable without forcing overflow. */
+@media(min-width:901px){
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table{
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    table-layout:fixed!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table thead th,
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td{
+    min-width:0!important;max-width:none!important;box-sizing:border-box!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table thead th:nth-child(1),
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(1){width:6%!important}
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table thead th:nth-child(2),
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(2){width:33%!important;min-width:285px!important}
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table thead th:nth-child(3),
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(3){width:20%!important}
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table thead th:nth-child(4),
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(4){width:15%!important}
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table thead th:nth-child(5),
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(5){width:12%!important}
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table thead th:nth-child(6),
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(6){width:14%!important}
+}
+
