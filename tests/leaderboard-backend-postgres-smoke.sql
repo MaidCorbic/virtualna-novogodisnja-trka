@@ -61,7 +61,7 @@ select
   ('10000000-0000-0000-0000-' || lpad(greatest(1, day_no)::text, 12, '0'))::uuid,
   '00000000-0000-0000-0000-000000000001'::uuid,
   1, 'approved', 'running', 360, date '2026-12-10' + (day_no - 1)
-from generate_series(1, 14) as day_no;
+from generate_series(1, 14) as series(day_no);
 
 insert into public.activity_submissions values
   ('20000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000001', 1, 'approved', 'running', 360, date '2026-11-20'),
@@ -95,6 +95,16 @@ begin
   from public.get_public_rankings('km', 50, 0, '7d')
   where bib_number = 1;
   if v_km <> 7 then raise exception '7-day total expected 7 km, got %', v_km; end if;
+
+  select total_km into v_km
+  from public.get_public_rankings('km', 50, 0, 'all')
+  where bib_number = 2;
+  if v_km <> 7 then raise exception 'Approved all-event total expected 7 km, got %', v_km; end if;
+
+  select total_km into v_km
+  from public.get_public_rankings('km', 50, 0, '7d')
+  where bib_number = 2;
+  if v_km <> 2 then raise exception 'Approved 7-day total expected 2 km, got %', v_km; end if;
 
   select display_name, club_name into v_name, v_club
   from public.get_public_rankings('km', 50, 0, 'all')
