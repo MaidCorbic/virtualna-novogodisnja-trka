@@ -624,14 +624,7 @@
     overflow-wrap: normal !important;
   }
 }
-html body #glavni-sadrzaj #prijavi-problem .issue-report-card > .contact-form-top {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 100% !important;
-  text-align: center !important;
-  box-sizing: border-box !important;
-}
+
 html body .extended-countdown-shell .countdown-intro {
   min-width: 0 !important;
   width: 100% !important;
@@ -1337,7 +1330,147 @@ html body .panel-collapse-toggle{
 
 
 
-</head>
+<style id="forms-street-art-redesign">\n/* REGISTRATION + SUPPORT FORMS — three independent street-art palettes. */
+#glavni-sadrzaj #registracijski-obrazac.registration-card{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ border:3px solid #101a1d!important;border-radius:4px 20px 4px 20px!important;
+ background:radial-gradient(circle at 8% 12%,rgba(255,255,255,.1) 0 1px,transparent 2px) 0 0/12px 12px,
+ linear-gradient(145deg,#123d43,#0d2936 72%,#152e3b)!important;
+ box-shadow:9px 9px 0 #baff39,14px 14px 0 rgba(0,0,0,.2)!important
+}
+#glavni-sadrzaj #registracijski-obrazac.registration-card:before{
+ content:"";position:absolute!important;inset:0 0 auto!important;height:9px!important;
+ background:repeating-linear-gradient(135deg,#baff39 0 15px,#28d7c5 15px 30px)!important;z-index:1!important
+}
+#registracijski-obrazac .registration-card-heading{border-color:rgba(255,255,255,.22)!important}
+#registracijski-obrazac .registration-card-heading h2{color:#fff!important;font-weight:950!important;text-shadow:3px 3px 0 #138c85!important}
+#registracijski-obrazac .registration-card-heading p,
+#registracijski-obrazac .registration-card-heading .section-kicker{color:#c9e7df!important}
+#registracijski-obrazac #registration-form{position:relative!important;z-index:2!important}
+#registracijski-obrazac .registration-field{color:#e4f5ee!important}
+#registracijski-obrazac .registration-field>span{color:#c9e7df!important;font-weight:900!important}
+#registracijski-obrazac .registration-fields-simple .registration-field :is(input,select,textarea),
+#registracijski-obrazac #registration-form input:not([type=checkbox]):not([type=radio]),
+#registracijski-obrazac #registration-form select,
+#registracijski-obrazac #registration-form textarea{
+ min-height:49px!important;border:2px solid #101a1d!important;border-radius:3px 10px 3px 10px!important;
+ background:#f2ffdc!important;color:#142a2b!important;box-shadow:4px 4px 0 #28d7c5!important
+}
+#registracijski-obrazac #registration-form input::placeholder,
+#registracijski-obrazac #registration-form textarea::placeholder{color:#647c6d!important;opacity:1!important}
+#registracijski-obrazac #registration-form :is(input,select,textarea):focus{
+ outline:3px solid #baff39!important;outline-offset:2px!important
+}
+#registracijski-obrazac .registration-consents{
+ border:1px dashed rgba(186,255,57,.65)!important;border-radius:3px 12px 3px 12px!important;
+ background:rgba(3,18,23,.35)!important;color:#e8f5ed!important;padding:14px!important
+}
+#registracijski-obrazac .registration-consents a{color:#caff56!important;font-weight:850!important}
+#registracijski-obrazac .registration-submit{
+ min-height:54px!important;border:2px solid #101a1d!important;border-radius:3px 12px 3px 12px!important;
+ background:#baff39!important;color:#142326!important;font-weight:950!important;
+ box-shadow:5px 5px 0 #28d7c5!important;letter-spacing:.1em!important
+}
+#registracijski-obrazac .registration-submit:hover{transform:translate(-2px,-2px)!important;box-shadow:7px 7px 0 #28d7c5!important}
+#registracijski-obrazac .registration-form-status{color:#e8f5ed!important}
+html[data-theme="dark"] #registracijski-obrazac .registration-field>span,
+html[data-palette="dark"] #registracijski-obrazac .registration-field>span{color:#c9e7df!important}
+
+/* Report a problem: vivid orange / red warning-poster identity. */
+#prijavi-problem.issue-report-section{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ display:grid!important;grid-template-columns:minmax(250px,.78fr) minmax(0,1.22fr)!important;
+ gap:clamp(24px,4vw,48px)!important;align-items:start!important;
+ width:min(1180px,calc(100% - 36px))!important;max-width:1180px!important;
+ margin:48px auto!important;padding:clamp(24px,4vw,46px)!important;
+ border:3px solid #171313!important;border-radius:4px 21px 4px 21px!important;
+ background:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 2px,transparent 2px 12px),linear-gradient(140deg,#53251e,#341c20 70%,#251a22)!important;
+ box-shadow:9px 9px 0 #ff9b38,14px 14px 0 rgba(0,0,0,.2)!important
+}
+#prijavi-problem:before{content:"FIX IT / REPORT IT";position:absolute!important;top:15px!important;right:18px!important;color:rgba(255,255,255,.34)!important;font:950 8px/1 Inter,sans-serif!important;letter-spacing:.18em!important}
+#prijavi-problem .issue-report-copy .section-kicker{
+ display:inline-flex!important;padding:8px 12px!important;border:2px solid #171313!important;border-radius:3px 9px 3px 9px!important;
+ background:#ff9b38!important;color:#241512!important;font-weight:950!important;box-shadow:4px 4px 0 #ff5c55!important
+}
+#prijavi-problem .issue-report-copy h2{color:#fff!important;font-weight:950!important;text-shadow:3px 3px 0 #ff5c55!important}
+#prijavi-problem .issue-report-copy h2 em{color:#ffbd68!important}
+#prijavi-problem .issue-report-copy>p{color:#f4ded4!important;line-height:1.8!important}
+#prijavi-problem .issue-report-points{gap:9px!important}
+#prijavi-problem .issue-report-points>span{
+ border:1px solid rgba(255,255,255,.2)!important;border-left:5px solid #ff9b38!important;
+ border-radius:2px 10px 2px 10px!important;background:rgba(15,10,12,.3)!important;color:#ffe9dc!important
+}
+#prijavi-problem .issue-report-card{
+ border:3px solid #171313!important;border-radius:4px 16px 4px 16px!important;
+ background:#fff0e5!important;box-shadow:7px 7px 0 #ff5c55!important;padding:clamp(19px,2.5vw,28px)!important
+}
+#prijavi-problem .contact-form-top{color:#54241d!important;border-bottom:2px dashed #e58b55!important;font-weight:950!important}
+#issue-report-form .contact-field>span{color:#65372e!important;font-weight:950!important}
+#issue-report-form .contact-field :is(input,textarea,select){
+ min-height:47px!important;border:2px solid #30201d!important;border-radius:3px 9px 3px 9px!important;
+ background:#fff!important;color:#2c211e!important;box-shadow:3px 3px 0 rgba(255,155,56,.45)!important
+}
+#issue-report-form .contact-field textarea{min-height:126px!important}
+#issue-report-form .contact-consent{color:#684d42!important}
+#issue-report-form .contact-consent a{color:#b43c35!important;font-weight:900!important}
+#issue-report-form .contact-submit{
+ min-height:52px!important;border:2px solid #171313!important;border-radius:3px 10px 3px 10px!important;
+ background:#ff9b38!important;color:#241512!important;font-weight:950!important;box-shadow:5px 5px 0 #ff5c55!important
+}
+#issue-report-form .contact-submit:hover{transform:translate(-2px,-2px)!important;box-shadow:7px 7px 0 #ff5c55!important}
+
+/* General contact: electric blue / cyan identity, clearly distinct from the issue form. */
+#kontakt.contact-section{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ display:grid!important;grid-template-columns:minmax(250px,.82fr) minmax(0,1.18fr)!important;
+ gap:clamp(24px,4vw,48px)!important;align-items:center!important;
+ width:min(1180px,calc(100% - 36px))!important;max-width:1180px!important;
+ margin:52px auto!important;padding:clamp(26px,4vw,48px)!important;
+ border:3px solid #101821!important;border-radius:22px 4px 22px 4px!important;
+ background:radial-gradient(circle at 90% 8%,rgba(255,255,255,.12) 0 1px,transparent 2px) 0 0/13px 13px,linear-gradient(135deg,#153c63,#102c4c 68%,#12243d)!important;
+ box-shadow:9px 9px 0 #42dcff,14px 14px 0 rgba(0,0,0,.2)!important
+}
+#kontakt:before{content:"SAY HELLO / STAY CONNECTED";position:absolute!important;top:17px!important;right:20px!important;color:rgba(255,255,255,.36)!important;font:950 8px/1 Inter,sans-serif!important;letter-spacing:.18em!important}
+#kontakt .contact-copy .section-kicker{
+ display:inline-flex!important;padding:8px 12px!important;border:2px solid #101821!important;border-radius:10px 3px 10px 3px!important;
+ background:#42dcff!important;color:#10263b!important;font-weight:950!important;box-shadow:4px 4px 0 #a7f36b!important
+}
+#kontakt .contact-copy h2{color:#fff!important;font-weight:950!important;text-shadow:3px 3px 0 #087baf!important}
+#kontakt .contact-copy h2 em{color:#a7f36b!important}
+#kontakt .contact-copy>p{max-width:440px!important;color:#d5eafa!important;border-left:4px solid #42dcff!important}
+#kontakt .contact-form-card{
+ border:3px solid #101821!important;border-radius:18px 4px 18px 4px!important;
+ background:#eafaff!important;box-shadow:7px 7px 0 #42dcff!important;padding:clamp(19px,2.5vw,28px)!important
+}
+#kontakt .contact-form-top{color:#123b60!important;border-bottom:2px dashed #6bbdd6!important;font-weight:950!important}
+#kontakt #contact-form .contact-field>span{color:#174c70!important;font-weight:950!important}
+#kontakt #contact-form .contact-field :is(input,textarea,select){
+ min-height:47px!important;border:2px solid #142a3b!important;border-radius:10px 3px 10px 3px!important;
+ background:#fff!important;color:#142a3b!important;box-shadow:3px 3px 0 rgba(66,220,255,.45)!important
+}
+#kontakt #contact-form textarea{min-height:116px!important}
+#kontakt #contact-form .contact-consent{color:#45657a!important}
+#kontakt #contact-form .contact-consent a{color:#087baf!important;font-weight:900!important}
+#kontakt #contact-form .contact-submit{
+ min-height:52px!important;border:2px solid #101821!important;border-radius:10px 3px 10px 3px!important;
+ background:#42dcff!important;color:#10263b!important;font-weight:950!important;box-shadow:5px 5px 0 #a7f36b!important
+}
+#kontakt #contact-form .contact-submit:hover{transform:translate(-2px,-2px)!important;box-shadow:7px 7px 0 #a7f36b!important}
+#kontakt .contact-mobile-social .contact-social-link{border:2px solid #42dcff!important;border-radius:3px 10px 3px 10px!important;background:#102c4c!important;color:#fff!important}
+@media(max-width:760px){
+ #prijavi-problem.issue-report-section,#kontakt.contact-section{grid-template-columns:minmax(0,1fr)!important;width:calc(100% - 24px)!important;margin:30px auto!important;padding:24px 15px!important;gap:20px!important}
+ #prijavi-problem .issue-report-card,#kontakt .contact-form-card{padding:18px 13px!important}
+ #issue-report-form .contact-fields-row,#kontakt #contact-form .contact-fields-row{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ #issue-report-form .contact-field :is(input,textarea,select),#kontakt #contact-form :is(input,textarea,select){font-size:16px!important}
+ #volonteri .community-volunteer-form .volunteer-field :is(input,select,textarea){font-size:16px!important}
+}
+@media(max-width:390px){
+ #prijavi-problem.issue-report-section,#kontakt.contact-section{width:calc(100% - 20px)!important;padding:20px 12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #registracijski-obrazac .registration-submit,#issue-report-form .contact-submit,#kontakt #contact-form .contact-submit{transition:none!important}
+}
+\n</style>\n</head>
 <body>
 
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
