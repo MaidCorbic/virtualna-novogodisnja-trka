@@ -535,3 +535,129 @@ html body #glavni-sadrzaj #pocetak .hero-timeline-list li p {
     font-size: 8px !important;
   }
 }
+
+
+/* Mobile hero calendar: give every milestone its own breathing room. */
+@media (max-width: 640px) {
+  html body #glavni-sadrzaj #pocetak .hero-timeline {
+    padding: 21px 18px !important;
+    border-radius: 5px 19px 5px 19px !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-heading {
+    display: block !important;
+    margin: 0 0 18px !important;
+    padding: 0 0 15px !important;
+    border-bottom: 1px solid rgba(216,255,63,.22) !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-heading h2 {
+    margin-top: 5px !important;
+    font-size: clamp(21px, 6vw, 27px) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -.045em !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 11px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list::before {
+    display: none !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list li {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    grid-template-rows: auto auto !important;
+    align-content: start !important;
+    justify-items: start !important;
+    gap: 9px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 14px 15px 15px !important;
+    border: 1px solid rgba(216,255,63,.2) !important;
+    border-left: 3px solid var(--race-lime) !important;
+    border-radius: 4px 12px 4px 12px !important;
+    background: linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025)) !important;
+    box-shadow: 0 5px 14px rgba(0,0,0,.12) !important;
+    box-sizing: border-box !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list li:nth-child(2) {
+    border-left-color: var(--race-cyan) !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list li:nth-child(3) {
+    border-left-color: var(--race-pink) !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-date {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 6px 10px !important;
+    transform: none !important;
+    border: 0 !important;
+    border-radius: 3px 8px 3px 8px !important;
+    background: var(--race-lime) !important;
+    color: #172019 !important;
+    font: 900 10px/1.2 Inter,sans-serif !important;
+    letter-spacing: .035em !important;
+    white-space: nowrap !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list li:nth-child(2) .hero-timeline-date {
+    background: var(--race-cyan) !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list li:nth-child(3) .hero-timeline-date {
+    background: var(--race-pink) !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list li p {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #f1f5f2 !important;
+    font-size: 13px !important;
+    font-weight: 650 !important;
+    line-height: 1.55 !important;
+    text-align: left !important;
+    overflow-wrap: break-word !important;
+  }
+}
+@media (max-width: 360px) {
+  html body #glavni-sadrzaj #pocetak .hero-timeline {
+    padding: 18px 14px !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list {
+    gap: 9px !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list li {
+    padding: 12px 12px 13px !important;
+  }
+}
+
+/* Explicitly reset the desktop grid placement on mobile: stack date then copy. */
+@media (max-width: 640px) {
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list li {
+    grid-template-columns: minmax(0,1fr) !important;
+    grid-template-rows: auto auto !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-date {
+    position: static !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    justify-self: start !important;
+    align-self: start !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list li p {
+    position: static !important;
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    justify-self: stretch !important;
+    align-self: start !important;
+  }
+}
