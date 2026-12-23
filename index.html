@@ -1849,6 +1849,50 @@ html[data-palette="dark"] #registracijski-obrazac .registration-field>span{color
  #registracijski-obrazac .registration-field>span{font-size:10px!important}
  #registracijski-obrazac .registration-check{font-size:12px!important;line-height:1.6!important}
 }
+
+/* REGISTRATION READABILITY HOTFIX — explicit contrast on nested consent text. */
+#registracijski-obrazac .registration-card-heading h2{
+ color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;
+ background:none!important;-webkit-background-clip:border-box!important;
+ text-shadow:3px 3px 0 #087e78!important
+}
+#registracijski-obrazac .registration-card-topline .section-kicker{
+ background:#173f3c!important;color:#e1ff80!important;
+ -webkit-text-fill-color:#e1ff80!important;border:1px solid #baff39!important;
+ padding:8px 12px!important;border-radius:4px 10px 4px 10px!important
+}
+#registracijski-obrazac #registration-form,
+#registracijski-obrazac #registration-form fieldset{
+ color:#f7fff9!important;background:transparent!important
+}
+#registracijski-obrazac .registration-consents{
+ background:#102d31!important;border:1px solid rgba(186,255,57,.75)!important;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)!important
+}
+#registracijski-obrazac .registration-check,
+#registracijski-obrazac .registration-check>span,
+#registracijski-obrazac .registration-check>span:not(strong){
+ color:#f4fff7!important;-webkit-text-fill-color:#f4fff7!important;
+ opacity:1!important;text-shadow:none!important;font-weight:600!important
+}
+#registracijski-obrazac .registration-check{
+ padding:12px 13px!important;border:1px solid rgba(255,255,255,.13)!important;
+ border-radius:3px 10px 3px 10px!important;background:#1b3b3e!important
+}
+#registracijski-obrazac .registration-check a{
+ color:#d9ff67!important;-webkit-text-fill-color:#d9ff67!important;
+ text-decoration:underline!important;text-decoration-thickness:1px!important;
+ text-underline-offset:3px!important;font-weight:950!important
+}
+#registracijski-obrazac .registration-check strong{
+ color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;font-weight:950!important
+}
+#registracijski-obrazac .registration-public-name-consent{
+ background:#203e3d!important;border-color:rgba(186,255,57,.35)!important
+}
+#registracijski-obrazac .registration-check input{
+ flex:0 0 18px!important;accent-color:#baff39!important;opacity:1!important
+}
 </style>
 </head>
 <body>
