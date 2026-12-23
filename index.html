@@ -4107,5 +4107,55 @@ html[data-palette="dark"] #registracijski-obrazac .registration-field>span{color
  else init();
 })();
 </script>
+
+<style id="activity-street-art-background-cascade-fix">
+/* LAST-IN-CASCADE OVERRIDES: keep the entire activity form on its dark poster background. */
+html body #dostava-aktivnosti.activity-submit-card,
+html body .participant-zone #dostava-aktivnosti.activity-submit-card{
+ background:
+  radial-gradient(circle at 9% 8%,rgba(255,255,255,.10) 0 1px,transparent 2px) 0 0/14px 14px,
+  repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 13px),
+  linear-gradient(140deg,#241b3e 0%,#302047 55%,#182d43 100%)!important;
+ background-color:#241b3e!important;color:#fff!important
+}
+html body #dostava-aktivnosti .activity-submit-fields > label.registration-field,
+html body #dostava-aktivnosti .activity-submit-form > fieldset > label.registration-field,
+html body #dostava-aktivnosti #activity-participant-photo-field,
+html body #dostava-aktivnosti .activity-evidence-upload,
+html body #dostava-aktivnosti .activity-evidence-review{
+ background:
+  linear-gradient(145deg,rgba(180,154,255,.15),rgba(255,104,168,.07)),
+  #1c2038!important;
+ background-color:#1c2038!important;color:#fff!important;
+ border:1px solid rgba(180,154,255,.42)!important;
+ border-left:5px solid #ff68a8!important;
+ box-shadow:5px 5px 0 rgba(0,0,0,.28)!important
+}
+html body #dostava-aktivnosti .activity-submit-fields > label.registration-field:nth-child(even){
+ border-left-color:#48dfd0!important
+}
+html body #dostava-aktivnosti .activity-submit-fields > label.registration-field > span,
+html body #dostava-aktivnosti #activity-participant-photo-field > span,
+html body #dostava-aktivnosti .activity-submit-form .registration-field > span{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;
+ text-shadow:0 1px 2px rgba(0,0,0,.4)!important
+}
+html body #dostava-aktivnosti .activity-submit-fields > label.registration-field small,
+html body #dostava-aktivnosti .activity-submit-form .activity-distance-help{
+ color:#eee8ff!important;-webkit-text-fill-color:#eee8ff!important;opacity:1!important
+}
+html body #dostava-aktivnosti .activity-submit-form :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){
+ background:#f4f0ff!important;background-color:#f4f0ff!important;
+ color:#18253b!important;-webkit-text-fill-color:#18253b!important
+}
+html body #dostava-aktivnosti .activity-submit-form input[type=file]{
+ background:#171d34!important;background-color:#171d34!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important
+}
+html body #dostava-aktivnosti .activity-submit-form .registration-check{
+ background:#171d34!important;background-color:#171d34!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important
+}
+</style>
 </body>
 </html>
