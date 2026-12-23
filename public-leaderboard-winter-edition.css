@@ -1854,3 +1854,30 @@ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ra
   html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard *{transition:none!important;animation:none!important}
 }
 \n
+
+/* Preserve the public leaderboard's tested high-contrast column palette. */
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table thead th{
+  background-color:#173b59!important;
+  background-image:none!important;
+  color:#f2c66d!important;
+  -webkit-text-fill-color:#f2c66d!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td:nth-child(2) .leaderboard-participant-name{
+  color:#f2c66d!important;
+  -webkit-text-fill-color:#f2c66d!important;
+  font-weight:900!important;
+}
+html[data-palette="light"] body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td:nth-child(2) .leaderboard-participant-name,
+html[data-theme="light"] body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody tr.leaderboard-participant-row td:nth-child(2) .leaderboard-participant-name{
+  color:#87570d!important;
+  -webkit-text-fill-color:#87570d!important;
+}
+@media(min-width:761px){
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table tbody td:nth-child(2){
+    min-width:285px!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-table{
+    width:100%!important;min-width:0!important;table-layout:auto!important;
+  }
+}
+
