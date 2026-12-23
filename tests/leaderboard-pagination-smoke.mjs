@@ -131,6 +131,30 @@ try {
       "leaderboard-" + width + ": minimum-kilometre filter includes participants beyond the first ten");
     assert.ok(requests.some(request => request.p_limit === 50 && request.p_offset === 0),
       "leaderboard-" + width + ": local filters fetch the complete ranking before filtering");
+    const filterPanel = await page.locator("#poredak .leaderboard-smart-filters").evaluate(panel => {
+      const rect = panel.getBoundingClientRect();
+      const search = panel.querySelector('input[type="search"]');
+      const km = panel.querySelector(".leaderboard-filter-km");
+      return {
+        width: rect.width,
+        left: rect.left,
+        right: rect.right,
+        pageWidth: document.documentElement.clientWidth,
+        pageScrollWidth: document.documentElement.scrollWidth,
+        searchWidth: search.getBoundingClientRect().width,
+        kmWidth: km.getBoundingClientRect().width,
+        background: getComputedStyle(panel).backgroundImage,
+        hiddenRows: [...document.querySelectorAll("#poredak tbody tr.leaderboard-participant-row")].filter(row => row.hidden || getComputedStyle(row).display === "none").length
+      };
+    });
+    assert.equal(filterPanel.hiddenRows, 5,
+      "leaderboard-" + width + ": filtered row visibility survives the post-load visibility refresh");
+    assert.ok(filterPanel.searchWidth > 0 && filterPanel.kmWidth > 0,
+      "leaderboard-" + width + ": search and numeric filters have visible controls");
+    assert.ok(filterPanel.left >= -1 && filterPanel.right <= filterPanel.pageWidth + 1,
+      "leaderboard-" + width + ": filter panel stays within the viewport");
+    assert.ok(filterPanel.pageScrollWidth <= filterPanel.pageWidth + 1,
+      "leaderboard-" + width + ": filter panel does not create horizontal page overflow");
 
     const restoredFirstPage = page.waitForResponse(response => {
       if (!response.url().includes("/rest/v1/rpc/get_public_rankings")) return false;
