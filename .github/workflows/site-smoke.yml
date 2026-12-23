@@ -135,6 +135,9 @@ jobs:
         run: |
           mkdir -p artifacts
           BASE_URL=http://127.0.0.1:4173/ node tests/site-smoke.mjs
+      - name: Run participant zone navigation and form checks
+        if: always()
+        run: BASE_URL=http://127.0.0.1:4173/ node tests/participant-zone-functional-smoke.mjs
       - name: Run quick activity entry form checks
         if: always()
         run: BASE_URL=http://127.0.0.1:4173/ node tests/activity-quick-entry-smoke.mjs
