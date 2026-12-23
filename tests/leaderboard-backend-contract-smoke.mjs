@@ -15,7 +15,7 @@ assert.match(migration, /p\.registration_status = 'approved'/i, "public ranking 
 assert.match(migration, /when p\.public_name_consent then p\.full_name/i, "public names still require explicit consent");
 assert.match(migration, /public\.participant_has_access\(p\.id, p_access_token\)/i,
   "private badge RPC continues to validate the participant access token");
-assert.match(migration, /a\.activity_date between v_event_start_date and v_event_end_date/i,
+assert.match(migration, /a\\.activity_date between v_event_start_date and least\\(v_event_end_date, current_date\\)/i,
   "private badge progress is scoped to the configured event dates");
 assert.match(migration, /fourteen_day_streak[\s\S]*14::numeric,'legendary'/i,
   "legendary fourteen-day streak has an explicit server-side award criterion");
