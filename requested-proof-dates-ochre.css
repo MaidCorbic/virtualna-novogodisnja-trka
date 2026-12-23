@@ -362,3 +362,12 @@ html body #rokovi .date-explainer strong {
     padding:13px 9px!important;
   }
 }
+
+
+/* Keep the "Tvoj izazov. Jasno isplaniran." heading white on desktop and mobile. */
+html body #glavni-sadrzaj #rokovi .dates-intro > h2,
+html body #glavni-sadrzaj #rokovi .dates-intro > h2 em {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  text-shadow:0 2px 8px rgba(39,25,8,.28)!important;
+}
