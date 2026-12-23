@@ -48,3 +48,7 @@ html body a.extended-countdown-cta:focus-visible {
 #novagodina .new-year-countdown__panel--new-year{animation:new-year-countdown-pop .72s cubic-bezier(.2,.85,.25,1) both}
 @keyframes new-year-countdown-pop{0%{transform:translateY(14px) scale(.975);opacity:.25}100%{transform:translateY(0) scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){#novagodina .new-year-countdown__panel--new-year{animation:none}}
+
+
+/* Land the public-ranking shortcut at the leaderboard heading, clear of sticky UI. */
+html body #poredak { scroll-margin-top: 18px !important; }
