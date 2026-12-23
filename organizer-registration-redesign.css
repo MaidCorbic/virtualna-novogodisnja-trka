@@ -286,6 +286,17 @@
   #organizator .organizer-contact-link:hover { transform: none !important; }
 }
 
+/* Keep the new editorial title colors ahead of legacy ID-based heading rules. */
+#glavni-sadrzaj #organizator .organizer-copy #organizer-title {
+  color: #132f43 !important;
+  -webkit-text-fill-color: #132f43 !important;
+  text-shadow: none !important;
+}
+#glavni-sadrzaj #organizator .organizer-copy #organizer-title em {
+  color: #167b7b !important;
+  -webkit-text-fill-color: #167b7b !important;
+}
+
 /* Registration: a clear conversion panel paired with the actual working form. */
 #prijava.registration-cta-section {
   position: relative !important;
