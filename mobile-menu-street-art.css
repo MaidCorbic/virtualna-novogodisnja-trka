@@ -590,3 +590,12 @@
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }
+
+/* Keep the compact mobile masthead visible while the page scrolls. */
+@media (max-width: 760px) {
+  html body .site-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 5000 !important;
+  }
+}
