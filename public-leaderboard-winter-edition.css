@@ -1285,21 +1285,22 @@ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-ta
 }
 
 /* Keep the public ranking title and its controls centered at desktop and tablet widths. */
-#poredak > .leaderboard-heading {
+#poredak .leaderboard-heading {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
   text-align: center !important;
+  width: 100% !important;
 }
-#poredak > .leaderboard-heading h3,
-#poredak > .leaderboard-heading p {
+#poredak .leaderboard-heading h3,
+#poredak .leaderboard-heading p {
   width: 100%;
   margin-left: auto !important;
   margin-right: auto !important;
   text-align: center !important;
 }
-#poredak > .leaderboard-heading .leaderboard-controls {
+#poredak .leaderboard-heading .leaderboard-controls {
   align-self: center !important;
   margin-left: auto !important;
   margin-right: auto !important;
