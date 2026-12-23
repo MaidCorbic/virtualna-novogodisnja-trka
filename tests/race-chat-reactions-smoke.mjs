@@ -48,6 +48,9 @@ async function runViewport(viewport, label) {
       await rosterSearch.fill("0042");
       assert.equal(await page.locator(".race-chat-roster-person").count(), 1,
         label + ": roster search matches a start number");
+      await rosterSearch.fill("amar");
+      assert.equal(await page.locator(".race-chat-roster-person").count(), 1,
+        label + ": roster search matches a public display name");
       await rosterSearch.fill("nepostojeći");
       assert.equal(await page.locator(".race-chat-roster-person").count(), 0,
         label + ": roster search shows no unrelated participants");
@@ -111,7 +114,9 @@ async function runViewport(viewport, label) {
 }
 
 try {
-  await runViewport({ width: 1440, height: 900 }, "desktop");
+  await runViewport({ width: 1280, height: 900 }, "desktop-1280");
+  await runViewport({ width: 1440, height: 900 }, "desktop-1440");
+  await runViewport({ width: 1920, height: 1080 }, "desktop-1920");
   await runViewport({ width: 390, height: 844 }, "mobile");
   console.log("PASS: private chat reactions, conversation switching and responsive layout on desktop and mobile.");
 } finally {
