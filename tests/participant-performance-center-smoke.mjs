@@ -88,6 +88,13 @@ try {
     await installRoutes(page);
     await page.addInitScript(() => localStorage.setItem("vnt27-whats-new-seen-v1", "1"));
     await page.goto(base, { waitUntil: "domcontentloaded" });
+    // CI exercises participant controls while the public event gate is active.
+    // Remove the visual gate only in this isolated test page.
+    await page.locator("#race-temporary-lock").evaluate(el => el?.remove()).catch(() => {});
+    await page.evaluate(() => {
+      document.body.style.overflow = "";
+      document.documentElement.classList.remove("race-temporary-locked");
+    });
     // Hide the floating assistant so it cannot intercept participant dashboard controls.
     await page.locator("#pingu-mascot").evaluate(el => {
       if (el) { el.hidden = true; el.style.display = "none"; el.setAttribute("aria-hidden", "true"); }
