@@ -182,7 +182,9 @@ html[data-palette="dark"] .public-leaderboard .leaderboard-table tbody tr.leader
 }
 /* Same shared card geometry for medal, diploma and personalized bib. */
 #nagrade .finisher-award-card{display:flex!important;flex-direction:column!important;min-width:0!important;overflow:hidden!important}
-#nagrade .finisher-award-media{width:100%!important;height:clamp(205px,18vw,260px)!important;aspect-ratio:auto!important;overflow:hidden!important}
+#nagrade .finisher-award-media{width:100%!important;height:260px!important;aspect-ratio:auto!important;overflow:hidden!important}
+@media(max-width:1024px){#nagrade .finisher-award-media{height:238px!important}}
+@media(max-width:640px){#nagrade .finisher-award-media{height:min(250px,max(205px,61vw))!important}}
 #nagrade .finisher-award-media img{width:100%!important;height:100%!important;object-fit:contain!important;display:block!important}
 #nagrade .finisher-award-copy{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important;padding:clamp(16px,2vw,24px)!important}
 #nagrade .finisher-award-label{color:#fff!important;-webkit-text-fill-color:#fff!important;background:rgba(11,37,59,.82)!important;border-color:rgba(255,255,255,.25)!important}
