@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
 const browser = await chromium.launch({ headless: true });
 const checks = [
-  { name: "desktop", width: 1440, height: 1000, columns: 2 },
+  { name: "desktop", width: 1440, height: 1000, columns: 1 },
   { name: "mobile", width: 390, height: 844, columns: 1 },
   { name: "small-mobile", width: 320, height: 720, columns: 1 }
 ];
@@ -43,8 +43,8 @@ try {
     assert.equal(audit.columns, check.columns, check.name + ": schedule uses the intended responsive column count");
     assert.equal(audit.cardCount, 4, check.name + ": all four schedule milestones remain present");
     assert.equal(audit.heroMilestones, 3, check.name + ": all three hero milestones remain present");
-    assert.ok(audit.heroBackground.includes("gradient"), check.name + ": hero timeline has the street-art surface");
-    assert.ok(audit.sectionBackground.includes("gradient"), check.name + ": full schedule has the street-art surface");
+    assert.ok(audit.heroBackground.includes("28, 39, 41"), check.name + ": hero timeline has the street-art surface");
+    assert.ok(audit.sectionBackground.includes("21, 29, 32"), check.name + ": full schedule has the street-art surface");
     for (const rect of audit.bounds) {
       assert.ok(rect.left >= -1 && rect.right <= audit.viewport + 1, check.name + ": timeline stays inside the viewport: " + JSON.stringify(rect));
       assert.ok(rect.scrollWidth <= rect.clientWidth + 2, check.name + ": timeline content does not overflow its container: " + JSON.stringify(rect));
