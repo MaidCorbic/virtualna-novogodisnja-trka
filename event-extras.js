@@ -465,6 +465,61 @@ let leaderboardSearchValue = "";
 let leaderboardClubFilter = "";
 let leaderboardStatusFilter = "all";
 let leaderboardPeriod = "all";
+let leaderboardFilterReloadTimer = 0;
+
+function hasActiveLocalLeaderboardFilters() {
+  const minKm = Number(leaderboardFilterHost?.querySelector(".leaderboard-filter-km select")?.value || 0);
+  const minActivities = Number(leaderboardFilterHost?.querySelector(".leaderboard-filter-activities select")?.value || 0);
+  return Boolean(leaderboardSearchValue || leaderboardClubFilter || leaderboardStatusFilter !== "all" || minKm > 0 || minActivities > 0);
+}
+
+function scheduleLeaderboardFilterReload() {
+  window.clearTimeout(leaderboardFilterReloadTimer);
+  leaderboardFilterReloadTimer = window.setTimeout(() => {
+    if (hasActiveLocalLeaderboardFilters()) loadAllLeaderboardRowsForFilters();
+    else loadFinalResults();
+  }, 180);
+}
+
+async function loadAllLeaderboardRowsForFilters() {
+  if (!leaderboardBody) return;
+  const requestId = ++leaderboardRequestId;
+  const labels = localeCopy();
+  leaderboardLoadingMore = true;
+  if (leaderboardStatus) leaderboardStatus.textContent = labels.loading;
+  updateLeaderboardVisibility();
+  try {
+    const allRows = [];
+    let total = Infinity;
+    const pageSize = 50;
+    const maxRows = 10000;
+    for (let offset = 0; offset < total && offset < maxRows; offset += pageSize) {
+      const page = await requestLeaderboardRows(offset, pageSize);
+      if (requestId !== leaderboardRequestId) return;
+      if (!Array.isArray(page)) throw new Error("Invalid filtered leaderboard response");
+      if (page.length && Number.isFinite(Number(page[0].total_count))) total = Math.min(maxRows, Number(page[0].total_count));
+      allRows.push(...page);
+      if (page.length < pageSize || page.length === 0) break;
+    }
+    if (requestId !== leaderboardRequestId) return;
+    leaderboardBody.replaceChildren();
+    leaderboardRows = allRows;
+    leaderboardOffset = allRows.length;
+    leaderboardHasMore = false;
+    recordLeaderboardMovement(allRows.slice(0, LEADERBOARD_PAGE_SIZE));
+    renderLeaderboard(allRows);
+    if (leaderboardStatus) leaderboardStatus.textContent = "";
+  } catch (error) {
+    if (requestId !== leaderboardRequestId) return;
+    console.warn("Filtered public leaderboard could not load all participants.", error);
+    if (leaderboardStatus) leaderboardStatus.textContent = labels.error;
+  } finally {
+    if (requestId === leaderboardRequestId) {
+      leaderboardLoadingMore = false;
+      updateLeaderboardVisibility();
+    }
+  }
+}
 
 function ensureLeaderboardFilters() {
   if (!leaderboardBody || leaderboardFilterHost) return;
@@ -501,15 +556,16 @@ function ensureLeaderboardFilters() {
   [[0,kmLabel],[1,"1+ km"],[4,"4+ km"],[10,"10+ km"],[25,"25+ km"]].forEach(([value,label])=>kmMinimum.add(new Option(label,String(value))));
   [[0,activityLabel],[1,"1+"],[3,"3+"],[5,"5+"],[10,"10+"]].forEach(([value,label])=>activityMinimum.add(new Option(label,String(value))));
   reset.textContent = labels.reset;
-  search.addEventListener("input", () => { leaderboardSearchValue = search.value.trim().toLocaleLowerCase(); applyLeaderboardFilters(); });
-  club.addEventListener("change", () => { leaderboardClubFilter = club.value; applyLeaderboardFilters(); });
-  status.addEventListener("change", () => { leaderboardStatusFilter = status.value; applyLeaderboardFilters(); });
-  kmMinimum.addEventListener("change", applyLeaderboardFilters);
-  activityMinimum.addEventListener("change", applyLeaderboardFilters);
+  search.addEventListener("input", () => { leaderboardSearchValue = search.value.trim().toLocaleLowerCase(); scheduleLeaderboardFilterReload(); });
+  club.addEventListener("change", () => { leaderboardClubFilter = club.value; scheduleLeaderboardFilterReload(); });
+  status.addEventListener("change", () => { leaderboardStatusFilter = status.value; scheduleLeaderboardFilterReload(); });
+  kmMinimum.addEventListener("change", scheduleLeaderboardFilterReload);
+  activityMinimum.addEventListener("change", scheduleLeaderboardFilterReload);
   period.addEventListener("change", () => {
     leaderboardPeriod = period.value || "all";
     leaderboardMovementByKey = new Map();
-    loadFinalResults();
+    if (hasActiveLocalLeaderboardFilters()) loadAllLeaderboardRowsForFilters();
+    else loadFinalResults();
   });
   reset.addEventListener("click", () => {
     leaderboardSearchValue = ""; leaderboardClubFilter = ""; leaderboardStatusFilter = "all";
@@ -781,7 +837,10 @@ function renderLeaderboardLanguage() {
   if (sortLabel) sortLabel.textContent = labels.sortBy;
   leaderboardSortButtons.forEach(button => {
     const key = button.dataset.leaderboardSort;
-    button.textContent = key === "activities" ? labels.sortActivities : labels.sortKm;
+    const buttonLabel = key === "activities" ? labels.sortActivities : labels.sortKm;
+    const labelNode = button.querySelector("span:last-child");
+    if (labelNode && !labelNode.classList.contains("leaderboard-sort-icon")) labelNode.textContent = buttonLabel;
+    else button.textContent = buttonLabel;
     const active = key === leaderboardSortBy;
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-pressed", String(active));
@@ -991,7 +1050,8 @@ leaderboardSortButtons.forEach(button => {
     leaderboardSortBy = next;
     leaderboardMovementByKey = new Map();
     renderLeaderboardLanguage();
-    loadFinalResults();
+    if (hasActiveLocalLeaderboardFilters()) loadAllLeaderboardRowsForFilters();
+    else loadFinalResults();
   });
 });
 window.addEventListener("race-language-change", () => { renderLeaderboardLanguage(); updateLeaderboardVisibility(); loadFinalResults({ preserveLoaded: true }); loadPublicClubRanking(); });
