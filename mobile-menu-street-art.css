@@ -526,3 +526,62 @@
     transform: none !important;
   }
 }
+
+
+/* Explicit panel-ID rules keep accessibility controls styled even when the
+   legacy accessibility presets alter generic button/background properties. */
+#a11y-panel .a11y-panel-content button[data-a11y] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  min-height: 45px !important;
+  margin-top: 8px !important;
+  padding: 10px 13px !important;
+  border: 1.5px solid rgba(255,255,255,.72) !important;
+  border-radius: 5px 12px 6px 10px !important;
+  background: linear-gradient(125deg, #247ac0, #185a9b 58%, #173c79) !important;
+  background-image: linear-gradient(125deg, #247ac0, #185a9b 58%, #173c79) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font-family: "Sora", "Inter", sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 850 !important;
+  line-height: 1.35 !important;
+  text-align: left !important;
+  text-shadow: 1px 2px 0 rgba(0,0,0,.3) !important;
+  box-shadow: 3px 4px 0 rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.16) !important;
+}
+#a11y-panel .a11y-panel-content button[data-a11y="links"],
+#a11y-panel .a11y-panel-content button[data-a11y="headings"],
+#a11y-panel .a11y-panel-content button[data-a11y="reading-guide"] {
+  border-color: #f1b8ff !important;
+  background: linear-gradient(125deg, #9854b7, #7442a1 58%, #52347f) !important;
+  background-image: linear-gradient(125deg, #9854b7, #7442a1 58%, #52347f) !important;
+}
+#a11y-panel .a11y-panel-content button[data-a11y="motion"],
+#a11y-panel .a11y-panel-content button[data-a11y="spacing"],
+#a11y-panel .a11y-panel-content button[data-a11y="font"] {
+  border-color: #d9f77b !important;
+  background: linear-gradient(125deg, #639b27, #3d852e 58%, #176b58) !important;
+  background-image: linear-gradient(125deg, #639b27, #3d852e 58%, #176b58) !important;
+}
+#a11y-panel .a11y-panel-content button[data-a11y="align"],
+#a11y-panel .a11y-panel-content button[data-a11y="extra-text"],
+#a11y-panel .a11y-panel-content button[data-a11y="saturation"],
+#a11y-panel .a11y-panel-content button[data-a11y="cursor"] {
+  border-color: #ffc1df !important;
+  background: linear-gradient(125deg, #bd4e8a, #963d83 58%, #69346f) !important;
+  background-image: linear-gradient(125deg, #bd4e8a, #963d83 58%, #69346f) !important;
+}
+#a11y-panel .a11y-panel-content button[data-a11y="flat"] {
+  border-color: #ffe58a !important;
+  background: linear-gradient(125deg, #b77b24, #a65a37 58%, #843e4c) !important;
+  background-image: linear-gradient(125deg, #b77b24, #a65a37 58%, #843e4c) !important;
+}
+#a11y-panel .a11y-panel-content button[data-a11y="reset"] {
+  border-color: #9de7ff !important;
+  background: linear-gradient(130deg, #315e86, #102744) !important;
+  background-image: linear-gradient(130deg, #315e86, #102744) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
