@@ -2168,3 +2168,38 @@ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ra
  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-search,
  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking{padding:15px!important;border-radius:17px!important}
 }
+
+/* Premium street-art club leaderboard: mural texture, spray accents and bold club cards. */
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ padding:clamp(19px,3vw,27px)!important;margin-top:23px!important;
+ border:1px solid rgba(236,199,124,.58)!important;border-radius:23px!important;
+ background:radial-gradient(ellipse at 8% 8%,rgba(255,190,91,.24),transparent 25%),radial-gradient(ellipse at 94% 88%,rgba(41,214,184,.22),transparent 29%),repeating-linear-gradient(132deg,rgba(255,255,255,.025) 0 1px,transparent 1px 13px),linear-gradient(132deg,#081d32 0%,#12364b 48%,#10514d 100%)!important;
+ box-shadow:0 18px 42px rgba(3,19,32,.26),inset 0 1px 0 rgba(255,255,255,.13)!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking:before{
+ content:"";position:absolute;z-index:-1;top:-34px;right:-24px;width:150px;height:150px;border:2px solid rgba(239,198,116,.22);border-radius:50%;box-shadow:0 0 0 12px rgba(239,198,116,.035),0 0 0 26px rgba(239,198,116,.025);pointer-events:none;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking:after{
+ content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#f0ce83 0%,#29bda9 52%,#f0ce83 100%);box-shadow:0 0 18px rgba(44,205,180,.3);pointer-events:none;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-heading{
+ position:relative!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:8px!important;margin:0 0 17px!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-heading .section-kicker{
+ display:inline-flex!important;align-items:center!important;gap:7px!important;padding:6px 10px!important;border:1px solid rgba(242,208,139,.42)!important;border-radius:999px!important;background:rgba(237,195,111,.12)!important;color:#f2d49a!important;-webkit-text-fill-color:#f2d49a!important;font-size:9px!important;font-weight:950!important;letter-spacing:.2em!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-heading .section-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#4dd7bd;box-shadow:0 0 0 4px rgba(77,215,189,.14),0 0 12px rgba(77,215,189,.6)}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-heading h4{
+ margin:0!important;color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important;font-size:clamp(19px,3vw,25px)!important;font-weight:950!important;line-height:1.12!important;letter-spacing:-.035em!important;text-transform:uppercase!important;text-shadow:2px 2px 0 rgba(14,190,169,.28),-1px -1px 0 rgba(240,199,121,.2)!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-list{display:grid!important;gap:9px!important;margin:0!important;padding:0!important;list-style:none!important}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-list>li{
+ position:relative!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-height:58px!important;padding:13px 15px!important;overflow:hidden!important;border:1px solid rgba(187,226,222,.2)!important;border-left:3px solid rgba(69,211,185,.72)!important;border-radius:14px!important;background:linear-gradient(105deg,rgba(232,244,238,.12),rgba(232,244,238,.055) 65%,rgba(236,195,115,.08))!important;color:#f1f7f4!important;-webkit-text-fill-color:#f1f7f4!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 5px 14px rgba(0,0,0,.12)!important;transition:transform .18s ease,border-color .18s ease,background .18s ease!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-list>li:nth-child(1){border-left-color:#f0ce83!important;background:linear-gradient(105deg,rgba(240,206,131,.2),rgba(232,244,238,.07) 72%)!important}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-list>li strong{color:#f5d99e!important;-webkit-text-fill-color:#f5d99e!important;font-weight:950!important}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-list>li span{color:#eaf4f0!important;-webkit-text-fill-color:#eaf4f0!important}
+@media(hover:hover){html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-list>li:hover{transform:translateX(3px)!important;border-color:rgba(240,206,131,.48)!important;background:linear-gradient(105deg,rgba(240,206,131,.18),rgba(232,244,238,.09))!important}}
+@media(max-width:480px){html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking{padding:17px 14px 16px!important;border-radius:19px!important}html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-list>li{min-height:54px!important;padding:11px 12px!important;font-size:12px!important}}
+@media(prefers-reduced-motion:reduce){html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-list>li{transition:none!important}}
