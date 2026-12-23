@@ -46,7 +46,7 @@ assert.ok(!indexHtml.includes("\\n  <link rel=\"stylesheet\""),
   "homepage head does not contain a visible literal backslash-n before stylesheet links");
 assert.ok(indexHtml.includes("support-dates.css?v=20261223-03"),
   "homepage loads the refreshed date-section stylesheet");
-assert.ok(indexHtml.includes("registration-opening-contrast.css?v=20261223-01"),
+assert.ok(indexHtml.includes("registration-opening-contrast.css?v=20261223-02"),
   "final registration contrast stylesheet is loaded after the other page styles");
 assert.ok(registrationContrastCss.includes("#rokovi .date-row.date-registration {") &&
   registrationContrastCss.includes("background: linear-gradient(135deg, #173f5d 0%, #102f49 100%) !important;"),
