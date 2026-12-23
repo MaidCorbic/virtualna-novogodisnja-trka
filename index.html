@@ -855,7 +855,28 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
     @media(max-width:760px){#rokovi.dates-section{width:calc(100% - 24px)!important;padding:18px 13px!important}#rokovi .date-timeline{grid-template-columns:minmax(0,1fr)!important}#rokovi .date-row{grid-template-columns:36px minmax(0,1fr)!important;gap:0 12px!important;padding:14px 11px!important}#rokovi .date-marker{width:32px!important;height:36px!important}#rokovi .date-row h3{font-size:clamp(16px,4.5vw,19px)!important;overflow-wrap:anywhere!important}#rokovi .date-row p{font-size:12px!important;line-height:1.65!important}}
     @media(max-width:390px){#rokovi.dates-section{width:calc(100% - 18px)!important;padding:14px 10px!important}#rokovi .date-row{grid-template-columns:31px minmax(0,1fr)!important;gap:0 9px!important;padding:12px 8px!important}}
     @media(prefers-reduced-motion:reduce){#rokovi .date-row{transition:none!important}}
-  </style>
+  
+
+      #glavni-sadrzaj .section-collapse-toggle,
+      #glavni-sadrzaj .panel-collapse-toggle{
+        display:inline-flex!important;align-items:center!important;justify-content:center!important;
+        min-height:34px!important;padding:7px 12px!important;margin:0 0 12px!important;
+        border:2px solid #101519!important;border-radius:3px 10px 3px 10px!important;
+        color:#101519!important;font:950 9px/1.2 Inter,system-ui,sans-serif!important;
+        letter-spacing:.1em!important;box-shadow:3px 3px 0 rgba(0,0,0,.24)!important;
+        cursor:pointer!important;transition:transform .16s ease,filter .16s ease!important
+      }
+      #glavni-sadrzaj .street-art-hide-1{background:#c7f34a!important}
+      #glavni-sadrzaj .street-art-hide-2{background:#48dfd0!important}
+      #glavni-sadrzaj .street-art-hide-3{background:#ff6e9e!important}
+      #glavni-sadrzaj .street-art-hide-4{background:#ffb454!important}
+      #glavni-sadrzaj .section-collapse-toggle:hover,
+      #glavni-sadrzaj .panel-collapse-toggle:hover{transform:translate(-1px,-1px)!important;filter:brightness(1.05)!important}
+      #glavni-sadrzaj .section-collapse-toggle:focus-visible,
+      #glavni-sadrzaj .panel-collapse-toggle:focus-visible{outline:3px solid #fff!important;outline-offset:3px!important}
+      @media(prefers-reduced-motion:reduce){#glavni-sadrzaj .section-collapse-toggle,#glavni-sadrzaj .panel-collapse-toggle{transition:none!important}}
+    
+</style>
 
 </head>
 <body>
