@@ -1338,3 +1338,23 @@ html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading > .leaderboar
   justify-self: center !important;
   margin-inline: auto !important;
 }
+
+/* Center the actual filter bar and its sort controls below the ranking title. */
+html body #glavni-sadrzaj #poredak .leaderboard-filter-bar {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  width: 100% !important;
+}
+html body #glavni-sadrzaj #poredak .leaderboard-filter-copy {
+  width: 100% !important;
+  text-align: center !important;
+  align-items: center !important;
+}
+html body #glavni-sadrzaj #poredak .leaderboard-controls {
+  align-self: center !important;
+  justify-self: center !important;
+  margin-inline: auto !important;
+}
