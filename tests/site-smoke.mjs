@@ -483,18 +483,7 @@ async function inspect(label, contextOptions) {
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.waitForTimeout(100);
   await inspectPublicThemeSwitching(page,label);
-  if(windowWidthForLabel(label)>0&&windowWidthForLabel(label)<=760){
-    const menuToggle=page.locator(".menu-toggle");
-    if(await menuToggle.isVisible()&&await menuToggle.getAttribute("aria-expanded")!=="true")await menuToggle.click();
-    await page.locator("#glavna-navigacija .nav-admin").waitFor({state:"visible",timeout:5000});
-    if(await menuToggle.isVisible()&&await menuToggle.getAttribute("aria-expanded")==="true")await menuToggle.click();
-    await page.waitForFunction(() => {
-      const button=document.querySelector(".menu-toggle");
-      const nav=document.querySelector("#glavna-navigacija");
-      return button?.getAttribute("aria-expanded")!=="true"&&!nav?.classList.contains("is-open");
-    });
-    await page.waitForTimeout(350);
-  }
+  // Mobile menu behavior is covered by its dedicated suite; keep it closed here to avoid overlaying unrelated controls.
 
   // Exercise the local proof preview without sending anything to Supabase.
   const activityFieldset = page.locator("#activity-submit-form fieldset");
