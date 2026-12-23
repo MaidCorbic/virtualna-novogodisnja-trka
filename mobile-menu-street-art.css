@@ -395,7 +395,7 @@
 
   /* The hero copy is repeated by the visual identity elsewhere; keep the mobile
      hero compact while retaining the complete copy for desktop and assistive tech. */
-  .hero #hero-lead-typewriter {
+  html body #glavni-sadrzaj section.hero #hero-lead-typewriter {
     display: none !important;
   }
 }
