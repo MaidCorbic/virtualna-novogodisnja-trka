@@ -48,6 +48,7 @@
     const innerPanels = [
       ...main.querySelectorAll(".participant-panel"),
       ...main.querySelectorAll(".tuzla-anthem-card"),
+      ...main.querySelectorAll("#organizator.organizer-section"),
       ...main.querySelectorAll("#organizator .organizer-subsection")
     ];
 
@@ -57,7 +58,9 @@
         ? ".registration-card-heading"
         : panel.classList.contains("organizer-subsection")
           ? ".organizer-subsection-heading"
-          : ".tuzla-anthem__heading";
+          : panel.matches("#organizator.organizer-section")
+            ? ".organizer-copy h2"
+            : ".tuzla-anthem__heading";
       makeToggle(panel, "panel", headingSelector, index + 1);
     });
   }
