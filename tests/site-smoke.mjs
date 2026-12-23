@@ -487,8 +487,12 @@ async function inspect(label, contextOptions) {
     if(await menuToggle.isVisible()&&await menuToggle.getAttribute("aria-expanded")!=="true")await menuToggle.click();
     await page.locator("#glavna-navigacija .nav-admin").waitFor({state:"visible",timeout:5000});
     if(await menuToggle.isVisible()&&await menuToggle.getAttribute("aria-expanded")==="true")await menuToggle.click();
-    await page.waitForFunction(() => document.querySelector(".menu-toggle")?.getAttribute("aria-expanded") !== "true");
-    await page.waitForTimeout(250);
+    await page.waitForFunction(() => {
+      const button = document.querySelector(".menu-toggle");
+      const nav = document.querySelector("#glavna-navigacija");
+      return button?.getAttribute("aria-expanded") !== "true" && !nav?.classList.contains("is-open");
+    });
+    await page.waitForTimeout(350);
   }
 
   // Exercise the local proof preview without sending anything to Supabase.
