@@ -303,6 +303,56 @@
     syncFireworks();
   }
 
+
+  // Optional short countdown tones. Audio starts only after an explicit tap,
+  // respecting mobile autoplay restrictions and the visitor's sound preference.
+  let soundContext = null;
+  let soundEnabled = false;
+  let lastSpokenSecond = null;
+  function playCountdownTone() {
+    if (!soundEnabled || document.hidden || !window.AudioContext) return;
+    try {
+      soundContext ||= new AudioContext();
+      if (soundContext.state === "suspended") soundContext.resume();
+      const now = soundContext.currentTime;
+      const oscillator = soundContext.createOscillator();
+      const gain = soundContext.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(880, now);
+      oscillator.frequency.exponentialRampToValueAtTime(660, now + .12);
+      gain.gain.setValueAtTime(.0001, now);
+      gain.gain.exponentialRampToValueAtTime(.12, now + .012);
+      gain.gain.exponentialRampToValueAtTime(.0001, now + .2);
+      oscillator.connect(gain);
+      gain.connect(soundContext.destination);
+      oscillator.start(now);
+      oscillator.stop(now + .21);
+    } catch (error) {
+      console.warn("Countdown sound is unavailable.", error);
+    }
+  }
+
+  const soundToggle = document.createElement("button");
+  soundToggle.type = "button";
+  soundToggle.className = "new-year-countdown__sound-toggle";
+  soundToggle.textContent = "Uključi zvuk";
+  soundToggle.setAttribute("aria-pressed", "false");
+  soundToggle.setAttribute("aria-label", "Uključi zvuk odbrojavanja");
+  carousel.querySelector(".new-year-countdown__navigation")?.append(soundToggle);
+  soundToggle.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    soundToggle.textContent = soundEnabled ? "Isključi zvuk" : "Uključi zvuk";
+    soundToggle.setAttribute("aria-pressed", String(soundEnabled));
+    soundToggle.setAttribute("aria-label", soundEnabled ? "Isključi zvuk odbrojavanja" : "Uključi zvuk odbrojavanja");
+    if (soundEnabled) {
+      if (window.AudioContext) {
+        soundContext ||= new AudioContext();
+        if (soundContext.state === "suspended") soundContext.resume();
+      }
+      playCountdownTone();
+    }
+  });
+
   function updateTimers() {
     const now = Date.now();
     events.forEach(event => {
