@@ -426,7 +426,7 @@
 .a11y-panel-shell .a11y-panel-content > p {
   color: #d5dbe2 !important;
 }
-.a11y-panel-shell .a11y-panel-content > button[data-a11y] {
+.a11y-panel-shell .a11y-panel-content button[data-a11y] {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -477,12 +477,12 @@
   border-color: #ffe58a !important;
   background: linear-gradient(125deg, #b77b24, #a65a37 58%, #843e4c) !important;
 }
-.a11y-panel-shell .a11y-panel-content > button[data-a11y][aria-pressed="true"] {
+.a11y-panel-shell .a11y-panel-content button[data-a11y][aria-pressed="true"] {
   border-color: #fff !important;
   box-shadow: 0 0 0 2px rgba(255,255,255,.34), 3px 4px 0 rgba(0,0,0,.34) !important;
   filter: brightness(1.16) saturate(1.12) !important;
 }
-.a11y-panel-shell .a11y-panel-content > button[data-a11y]:hover {
+.a11y-panel-shell .a11y-panel-content button[data-a11y]:hover {
   filter: brightness(1.12) saturate(1.08) !important;
   transform: translate(-1px, -2px) !important;
 }
@@ -513,16 +513,16 @@
   .a11y-panel-shell .a11y-panel-content {
     max-height: min(84vh, 720px) !important;
   }
-  .a11y-panel-shell .a11y-panel-content > button[data-a11y] {
+  .a11y-panel-shell .a11y-panel-content button[data-a11y] {
     min-height: 46px !important;
     font-size: 12px !important;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .a11y-panel-shell .a11y-panel-content > button[data-a11y] {
+  .a11y-panel-shell .a11y-panel-content button[data-a11y] {
     transition: none !important;
   }
-  .a11y-panel-shell .a11y-panel-content > button[data-a11y]:hover {
+  .a11y-panel-shell .a11y-panel-content button[data-a11y]:hover {
     transform: none !important;
   }
 }
