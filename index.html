@@ -77,7 +77,7 @@
   <link rel="stylesheet" href="./interface-finish.css?v=20261216-03">
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./organizer-registration-redesign.css?v=20261223-03"><noscript><link rel="stylesheet" href="./organizer-registration-redesign.css?v=20261223-02"></noscript>
   <noscript><link rel="stylesheet" href="./organizer-registration-redesign.css?v=20261223-02"></noscript>
-  <link rel="stylesheet" href="./visual-refinement.css?v=20261223-01">\n  <link rel="stylesheet" href="./achievement-medals-premium.css?v=20261223-01">
+  <link rel="stylesheet" href="./visual-refinement.css?v=20261223-01">\n  <link rel="stylesheet" href="./achievement-medals-premium.css?v=20261223-02">
 
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./tuzla-music.css?v=20261215-01"><noscript><link rel="stylesheet" href="./tuzla-music.css?v=20261215-01"></noscript>
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./participant-leaderboard-colors.css?v=20261216-01"><noscript><link rel="stylesheet" href="./participant-leaderboard-colors.css?v=20261216-01"></noscript>
@@ -2474,7 +2474,7 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
     }
     // The public leaderboard is core page content; initialize it directly, not through an observer on a collapsible section.
     try {
-      await import("./event-extras.js?v=20261221-01");
+      await import("./event-extras.js?v=20261223-02");
     } catch (error) {
       console.warn("Javni poredak trenutno nije dostupan.", error);
     }
@@ -2483,7 +2483,7 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
       { selector: ".community-stats", sources: ["./public-data.js?v=20261205-01"] },
       { selector: "#public-event-notice", idle: true, sources: ["./public-notice.js?v=20261203-03"] },
       { selector: "#registracijski-obrazac", sources: ["./registration.js?v=20261216-01", "./participant-achievements.js?v=20261203-03"] },
-      { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261216-02"] },
+      { selector: "#participant-status-form", sources: ["./participant-status.js?v=20261223-03"] },
       // Activity form is initialized statically below; it must not depend on scroll observer timing.
       { selector: "#activity-feed", sources: ["./activity-feed.js?v=20261205-01"] },
       { selector: "#activity-gallery", sources: ["./activity-gallery.js?v=20261222-04"] },
