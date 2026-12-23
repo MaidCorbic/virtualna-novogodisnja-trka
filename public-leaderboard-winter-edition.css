@@ -1308,3 +1308,35 @@ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-ta
     display: table-row !important;
   }
 }
+
+
+/* Center the public ranking title and its sort controls consistently. */
+#poredak > .leaderboard-heading {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+#poredak .leaderboard-heading > div {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+#poredak .leaderboard-heading h3::after {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+#poredak .leaderboard-state {
+  align-self: center !important;
+}
+#poredak .leaderboard-controls {
+  width: fit-content !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+  text-align: center !important;
+}
+#poredak .leaderboard-sort-switch {
+  justify-content: center !important;
+}
