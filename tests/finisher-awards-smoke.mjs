@@ -29,7 +29,7 @@ try {
     assert.ok(response && response.ok(), `awards-${width}: homepage responds`);
 
     await page.waitForFunction(() => {
-      const link = document.querySelector('link[href*="finisher-awards-layout.css?v=20261223-01"]');
+      const link = document.querySelector('link[href*="finisher-awards-layout.css?v=20261223-02"]');
       return !!link && !!link.sheet;
     }, undefined, { timeout: 15000 });
 
