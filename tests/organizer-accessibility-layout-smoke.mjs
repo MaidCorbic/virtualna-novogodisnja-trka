@@ -18,6 +18,13 @@ try {
     const errors = [];
     page.on("pageerror", error => errors.push(error.stack || error.message));
     await page.goto(base, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => {
+      const hrefs = [...document.styleSheets].map(sheet => sheet.href || "");
+      return hrefs.some(href => href.includes("organizer-registration-redesign.css")) &&
+        hrefs.some(href => href.includes("accessibility.css")) &&
+        hrefs.some(href => href.includes("experience-refinement.css")) &&
+        hrefs.some(href => href.includes("mobile-menu-street-art.css"));
+    }, null, { timeout: 15000 });
     await page.locator("#organizator .organizer-layout").waitFor({ state: "visible" });
 
     const heroDisplay = await page.locator("#hero-lead-typewriter").evaluate(el => getComputedStyle(el).display);
