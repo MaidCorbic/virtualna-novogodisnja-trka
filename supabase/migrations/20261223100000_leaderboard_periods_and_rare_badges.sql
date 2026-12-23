@@ -38,11 +38,7 @@ as $function$
           then greatest(ecs.event_start_date, current_date - 29)
         else ecs.event_start_date
       end as period_start_date,
-      case
-        when lower(coalesce(p_period, 'all')) in ('7d', '30d')
-          then least(ecs.event_end_date, current_date)
-        else ecs.event_end_date
-      end as period_end_date
+      least(ecs.event_end_date, current_date) as period_end_date
     from public.event_control_settings as ecs
     where ecs.id = true
   ),
@@ -229,14 +225,14 @@ begin
   from public.activity_submissions as a
   where a.participant_id = v_participant_id
     and a.review_status = 'approved'
-    and a.activity_date between v_event_start_date and v_event_end_date;
+    and a.activity_date between v_event_start_date and least(v_event_end_date, current_date);
 
   with distinct_days as (
     select distinct a.activity_date
     from public.activity_submissions as a
     where a.participant_id = v_participant_id
       and a.review_status = 'approved'
-      and a.activity_date between v_event_start_date and v_event_end_date
+      and a.activity_date between v_event_start_date and least(v_event_end_date, current_date)
   ),
   grouped_days as (
     select
