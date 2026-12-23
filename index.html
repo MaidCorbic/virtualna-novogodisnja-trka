@@ -435,6 +435,384 @@
   <link rel="stylesheet" href="./wishes-brutalist.css?v=20261223-01">
   <link rel="preload" as="style" href="./race-street-timeline.css?v=20261223-02">
 
+<style id="mobile-admin-link-full-width-fix">
+        @media (max-width:760px) {
+          #glavna-navigacija.is-open {
+            display:grid!important;
+            grid-template-columns:minmax(0,1fr)!important;
+            grid-auto-flow:row!important;
+            align-content:start!important;
+            align-items:stretch!important;
+          }
+          #glavna-navigacija.is-open > .nav-mobile-group {
+            display:grid!important;
+            grid-column:1 / -1!important;
+            grid-template-columns:minmax(0,1fr)!important;
+            justify-self:stretch!important;
+            width:100%!important;
+            min-width:0!important;
+          }
+          #glavna-navigacija.is-open > .nav-group-settings {
+            padding-left:0!important;
+            padding-right:0!important;
+          }
+          #glavna-navigacija.is-open > .nav-group-settings {
+            display:grid!important;
+            grid-template-columns:minmax(0,1fr)!important;
+            width:100%!important;
+            min-width:0!important;
+          }
+          #glavna-navigacija.is-open > .nav-group-settings > .nav-tools {
+            display:grid!important;
+            grid-column:1 / -1!important;
+            grid-template-columns:repeat(2,minmax(0,1fr))!important;
+            width:100%!important;
+            min-width:0!important;
+          }
+          #glavna-navigacija.is-open .nav-group-settings .nav-admin {
+            display:flex!important;
+            position:relative!important;
+            inset:auto!important;
+            width:100%!important;
+            max-width:none!important;
+            min-width:0!important;
+            min-height:44px!important;
+            grid-column:1 / -1!important;
+            justify-self:stretch!important;
+            align-self:stretch!important;
+            margin:8px 0 2px!important;
+            justify-content:center!important;
+            box-sizing:border-box!important;
+          }
+        }
+      </style>
+<style id="activity-proof-guide-responsive-fix">
+  #activity-proof-guide .activity-proof-points {
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    align-items:stretch!important;
+    gap:12px!important;
+    width:100%!important;
+    min-width:0!important;
+    margin:18px 0 20px!important;
+    padding:0!important;
+    list-style:none!important;
+    box-sizing:border-box!important;
+  }
+  #activity-proof-guide .activity-proof-points > li {
+    display:flex!important;
+    align-items:flex-start!important;
+    gap:12px!important;
+    min-width:0!important;
+    width:auto!important;
+    max-width:100%!important;
+    padding:14px!important;
+    border:1px solid rgba(84,126,157,.22)!important;
+    border-radius:13px!important;
+    background:rgba(235,243,249,.72)!important;
+    box-sizing:border-box!important;
+    overflow-wrap:anywhere!important;
+  }
+  #activity-proof-guide .activity-proof-points > li > span {
+    display:grid!important;
+    place-items:center!important;
+    flex:0 0 34px!important;
+    width:34px!important;
+    height:34px!important;
+    border-radius:10px!important;
+    background:#dceaf4!important;
+    color:#244e6d!important;
+    font-size:11px!important;
+    font-weight:900!important;
+  }
+  #activity-proof-guide .activity-proof-points > li > div { min-width:0!important; }
+  #activity-proof-guide .activity-proof-points > li strong {
+    display:block!important;
+    margin:0 0 5px!important;
+    color:#24445d!important;
+    font-size:12px!important;
+    line-height:1.35!important;
+    overflow-wrap:anywhere!important;
+  }
+  #activity-proof-guide .activity-proof-points > li p {
+    margin:0!important;
+    color:#536b7d!important;
+    font-size:11px!important;
+    line-height:1.55!important;
+    overflow-wrap:anywhere!important;
+  }
+  @media (min-width:761px) and (max-width:1023px) {
+    #activity-proof-guide .activity-proof-points { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+    #activity-proof-guide .activity-proof-points > li:last-child { grid-column:1 / -1!important; }
+  }
+  @media (max-width:760px) {
+    #activity-proof-guide .activity-proof-points { grid-template-columns:minmax(0,1fr)!important; gap:9px!important; }
+    #activity-proof-guide .activity-proof-points > li { padding:12px!important; }
+  }
+  html[data-theme="dark"] #activity-proof-guide .activity-proof-points > li,
+  html[data-palette="dark"] #activity-proof-guide .activity-proof-points > li { border-color:rgba(179,204,220,.2)!important; background:#17364b!important; }
+  html[data-theme="dark"] #activity-proof-guide .activity-proof-points > li > span,
+  html[data-palette="dark"] #activity-proof-guide .activity-proof-points > li > span { background:#244b68!important; color:#eff6fb!important; }
+  html[data-theme="dark"] #activity-proof-guide .activity-proof-points > li strong,
+  html[data-palette="dark"] #activity-proof-guide .activity-proof-points > li strong { color:#f0d49b!important; }
+  html[data-theme="dark"] #activity-proof-guide .activity-proof-points > li p,
+  html[data-palette="dark"] #activity-proof-guide .activity-proof-points > li p { color:#c7d5df!important; }
+</style>
+<style id="activity-proof-preparation-steps">
+        #dostava-aktivnosti .activity-proof-points {
+          display:grid!important;
+          grid-template-columns:repeat(3,minmax(0,1fr))!important;
+          gap:12px!important;
+          margin:18px 0 0!important;
+          padding:0!important;
+          list-style:none!important;
+        }
+        #dostava-aktivnosti .activity-proof-points > li {
+          display:flex!important;
+          align-items:flex-start!important;
+          gap:12px!important;
+          min-width:0!important;
+          padding:14px!important;
+          border:1px solid rgba(84,126,157,.22)!important;
+          border-radius:13px!important;
+          background:rgba(235,243,249,.72)!important;
+          box-sizing:border-box!important;
+        }
+        #dostava-aktivnosti .activity-proof-points > li > span {
+          display:grid!important;
+          place-items:center!important;
+          flex:0 0 34px!important;
+          width:34px!important;
+          height:34px!important;
+          border-radius:10px!important;
+          background:#dceaf4!important;
+          color:#244e6d!important;
+          font-size:11px!important;
+          font-weight:900!important;
+        }
+        #dostava-aktivnosti .activity-proof-points > li strong {
+          display:block!important;
+          margin:0 0 5px!important;
+          color:#24445d!important;
+          font-size:12px!important;
+          line-height:1.35!important;
+        }
+        #dostava-aktivnosti .activity-proof-points > li p {
+          margin:0!important;
+          color:#536b7d!important;
+          font-size:11px!important;
+          line-height:1.55!important;
+        }
+        html[data-theme="dark"] #dostava-aktivnosti .activity-proof-points > li,
+        html[data-palette="dark"] #dostava-aktivnosti .activity-proof-points > li {
+          border-color:rgba(179,204,220,.2)!important;
+          background:#17364b!important;
+        }
+        html[data-theme="dark"] #dostava-aktivnosti .activity-proof-points > li > span,
+        html[data-palette="dark"] #dostava-aktivnosti .activity-proof-points > li > span {
+          background:#244b68!important;
+          color:#eff6fb!important;
+        }
+        html[data-theme="dark"] #dostava-aktivnosti .activity-proof-points > li strong,
+        html[data-palette="dark"] #dostava-aktivnosti .activity-proof-points > li strong { color:#f0d49b!important; }
+        html[data-theme="dark"] #dostava-aktivnosti .activity-proof-points > li p,
+        html[data-palette="dark"] #dostava-aktivnosti .activity-proof-points > li p { color:#c7d5df!important; }
+        @media(max-width:760px) {
+          #dostava-aktivnosti .activity-proof-points { grid-template-columns:minmax(0,1fr)!important; }
+          #dostava-aktivnosti .activity-proof-points > li { padding:12px!important; }
+        }
+      </style>
+<style id="final-smoke-layout-corrections">
+@media (min-width: 1024px) {
+  html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading p.activity-submit-intro-line {
+    font-size: 12px !important;
+    white-space: nowrap !important;
+    text-wrap: nowrap !important;
+    overflow-wrap: normal !important;
+  }
+}
+html body #glavni-sadrzaj #prijavi-problem .issue-report-card > .contact-form-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+}
+html body .extended-countdown-shell .countdown-intro {
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.extended-countdown-cta {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 760px) {
+  .extended-countdown-cta { width: 100% !important; }
+}
+
+/* Final override: the activity-delivery guide CTA must never fall back to gold. */
+@keyframes activity-guide-cta-pulse-final {
+  0%, 100% { transform: translateY(0); box-shadow: 0 5px 18px rgba(12, 105, 125, .22), 0 0 0 0 rgba(70, 190, 195, 0); }
+  50% { transform: translateY(-1px); box-shadow: 0 8px 23px rgba(12, 105, 125, .30), 0 0 0 5px rgba(70, 190, 195, .13); }
+}
+html body .extended-countdown-shell a.extended-countdown-cta,
+html body a.extended-countdown-cta,
+html[data-theme="dark"] body a.extended-countdown-cta,
+html[data-palette="dark"] body a.extended-countdown-cta {
+  background: linear-gradient(135deg, #087f91 0%, #16a6a0 52%, #38b8ae 100%) !important;
+  background-color: #087f91 !important;
+  border: 1px solid rgba(157, 239, 235, .88) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  -webkit-backdrop-filter: blur(14px) saturate(155%) !important;
+  backdrop-filter: blur(14px) saturate(155%) !important;
+  box-shadow: 0 5px 18px rgba(12, 105, 125, .22) !important;
+  animation: activity-guide-cta-pulse-final 3.2s ease-in-out infinite !important;
+  transition: filter .2s ease, box-shadow .2s ease !important;
+}
+html body a.extended-countdown-cta:hover,
+html body a.extended-countdown-cta:active {
+  background: linear-gradient(135deg, #087f91 0%, #16a6a0 52%, #38b8ae 100%) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  filter: brightness(1.07) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body a.extended-countdown-cta { animation: none !important; }
+}
+
+
+/* New Year 2027 countdown: unified emerald/teal palette on every device. */
+html body #novagodina .new-year-countdown__panel--new-year {
+  background: linear-gradient(135deg, #075b58 0%, #087f78 48%, #123f59 100%) !important;
+  background-color: #075b58 !important;
+  border: 1px solid rgba(150, 235, 220, .48) !important;
+  box-shadow: 0 18px 48px rgba(3, 63, 65, .24) !important;
+}
+html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__unit {
+  background: linear-gradient(145deg, rgba(225, 255, 248, .20), rgba(8, 49, 66, .48)) !important;
+  border: 1px solid rgba(190, 246, 231, .42) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18) !important;
+}
+html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__unit strong,
+html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__unit span,
+html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__content,
+html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__content h2,
+html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__content p {
+  color: #f5fffc !important;
+  -webkit-text-fill-color: #f5fffc !important;
+}
+html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__eyebrow {
+  color: #b8f1dc !important;
+  -webkit-text-fill-color: #b8f1dc !important;
+}
+
+
+/* Activities / “Neki od načina učešća”: black outer box on every device. */
+html body main #aktivnosti.activities-premium {
+  background: linear-gradient(145deg, #050708 0%, #0b0e10 58%, #111619 100%) !important;
+  background-color: #080b0d !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  box-shadow: 0 18px 48px rgba(0,0,0,.22) !important;
+}
+html body #aktivnosti.activities-premium .activity-heading-premium,
+html body #aktivnosti.activities-premium .activity-heading-premium h2,
+html body #aktivnosti.activities-premium .activity-heading-premium p,
+html body #aktivnosti.activities-premium .activity-heading-premium .section-kicker {
+  color: #f5f7f8 !important;
+  -webkit-text-fill-color: #f5f7f8 !important;
+}
+
+</style>
+<style id="workflow-cards-glass-finish">
+  /* Glass finish only for the six workflow cards; preserve their existing gradients. */
+  html body #ucesce.steps-section .steps-grid-six > article.step-card {
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(255,255,255,.72) !important;
+    border-radius: 20px !important;
+    box-shadow:
+      0 14px 30px rgba(18,42,66,.16),
+      inset 0 1px 0 rgba(255,255,255,.82),
+      inset 0 -1px 0 rgba(255,255,255,.20) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(135%) !important;
+    backdrop-filter: blur(10px) saturate(135%) !important;
+  }
+  html body #ucesce.steps-section .steps-grid-six > article.step-card::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+    border-radius: inherit !important;
+    background:
+      linear-gradient(180deg,
+        rgba(255,255,255,.26) 0%,
+        rgba(255,255,255,.10) 26%,
+        rgba(255,255,255,.025) 58%,
+        rgba(255,255,255,0) 78%) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.55),
+      inset 1px 0 0 rgba(255,255,255,.16),
+      inset -1px 0 0 rgba(255,255,255,.16) !important;
+  }
+  html body #ucesce.steps-section .steps-grid-six > article.step-card > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Refined right-side step number badges; card colors remain untouched. */
+  html body #ucesce.steps-section .steps-grid-six > article.step-card > .step-number {
+    position: absolute !important;
+    top: 15px !important;
+    right: 15px !important;
+    z-index: 2 !important;
+    display: grid !important;
+    place-items: center !important;
+    width: 44px !important;
+    height: 44px !important;
+    box-sizing: border-box !important;
+    border-radius: 15px !important;
+    border: 1px solid rgba(255,255,255,.88) !important;
+    background: linear-gradient(145deg,rgba(255,255,255,.88),rgba(239,247,255,.58)) !important;
+    color: #17344f !important;
+    -webkit-text-fill-color: #17344f !important;
+    font: 900 13px/1 Inter,system-ui,sans-serif !important;
+    letter-spacing: .08em !important;
+    text-shadow: 0 1px 0 rgba(255,255,255,.9) !important;
+    box-shadow:
+      0 5px 14px rgba(24,53,78,.16),
+      inset 0 1px 0 rgba(255,255,255,.98),
+      inset 0 -1px 0 rgba(112,146,174,.12) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(145%) !important;
+    backdrop-filter: blur(12px) saturate(145%) !important;
+  }
+</style>
+<style id="race-welcome-gallery-styles">
+  .race-welcome-overlay{position:fixed;inset:0;z-index:1000000;display:grid;place-items:center;padding:clamp(12px,3vw,32px);background:rgba(3,10,22,.62);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+  .race-welcome-overlay[hidden]{display:none}
+  .race-welcome-dialog{position:relative;width:min(940px,100%);max-height:min(92dvh,900px);overflow:hidden;border:1px solid rgba(255,255,255,.22);border-radius:24px;background:linear-gradient(145deg,#102544,#071426);box-shadow:0 28px 90px rgba(0,0,0,.45);color:#fff}
+  .race-welcome-close{position:absolute;top:10px;right:10px;z-index:4;width:42px;height:42px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(4,13,27,.72);color:#fff;font:400 29px/1 system-ui;cursor:pointer}
+  .race-welcome-track{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x pan-y}
+  .race-welcome-track::-webkit-scrollbar{display:none}
+  .race-welcome-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:grid;place-items:center;padding:58px 24px 24px}
+  .race-welcome-slide img{display:block;max-width:100%;width:auto;height:auto;max-height:calc(92dvh - 150px);object-fit:contain;border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.25)}
+  .race-welcome-controls{display:flex;align-items:center;justify-content:center;gap:14px;padding:0 20px 18px}
+  .race-welcome-controls button{border:1px solid rgba(255,255,255,.38);border-radius:999px;padding:9px 17px;background:rgba(255,255,255,.10);color:#fff;font:700 14px/1.2 system-ui;cursor:pointer}
+  .race-welcome-dots{display:flex;gap:8px;align-items:center}
+  .race-welcome-dots button{width:9px;height:9px;padding:0;border:0;background:rgba(255,255,255,.45);border-radius:50%}
+  .race-welcome-dots button[aria-current="true"]{width:24px;border-radius:10px;background:#f2c36b}
+  @media(max-width:600px){.race-welcome-overlay{padding:8px}.race-welcome-dialog{width:100%;max-height:94dvh;border-radius:18px}.race-welcome-slide{padding:54px 9px 18px}.race-welcome-slide img{max-height:calc(94dvh - 128px);border-radius:8px}.race-welcome-close{top:8px;right:8px;width:40px;height:40px}.race-welcome-controls{gap:10px;padding-bottom:12px}.race-welcome-controls button{padding:9px 13px}}
+  @media(prefers-reduced-motion:reduce){.race-welcome-track{scroll-behavior:auto}}
+</style>
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="./race-street-timeline.css?v=20261223-02"><noscript><link rel="stylesheet" href="./race-street-timeline.css?v=20261223-02"></noscript>
 </head>
 <body>
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -2306,392 +2684,21 @@
 })();
 </script>
 
-<style id="mobile-admin-link-full-width-fix">
-        @media (max-width:760px) {
-          #glavna-navigacija.is-open {
-            display:grid!important;
-            grid-template-columns:minmax(0,1fr)!important;
-            grid-auto-flow:row!important;
-            align-content:start!important;
-            align-items:stretch!important;
-          }
-          #glavna-navigacija.is-open > .nav-mobile-group {
-            display:grid!important;
-            grid-column:1 / -1!important;
-            grid-template-columns:minmax(0,1fr)!important;
-            justify-self:stretch!important;
-            width:100%!important;
-            min-width:0!important;
-          }
-          #glavna-navigacija.is-open > .nav-group-settings {
-            padding-left:0!important;
-            padding-right:0!important;
-          }
-          #glavna-navigacija.is-open > .nav-group-settings {
-            display:grid!important;
-            grid-template-columns:minmax(0,1fr)!important;
-            width:100%!important;
-            min-width:0!important;
-          }
-          #glavna-navigacija.is-open > .nav-group-settings > .nav-tools {
-            display:grid!important;
-            grid-column:1 / -1!important;
-            grid-template-columns:repeat(2,minmax(0,1fr))!important;
-            width:100%!important;
-            min-width:0!important;
-          }
-          #glavna-navigacija.is-open .nav-group-settings .nav-admin {
-            display:flex!important;
-            position:relative!important;
-            inset:auto!important;
-            width:100%!important;
-            max-width:none!important;
-            min-width:0!important;
-            min-height:44px!important;
-            grid-column:1 / -1!important;
-            justify-self:stretch!important;
-            align-self:stretch!important;
-            margin:8px 0 2px!important;
-            justify-content:center!important;
-            box-sizing:border-box!important;
-          }
-        }
-      </style>
-<style id="activity-proof-guide-responsive-fix">
-  #activity-proof-guide .activity-proof-points {
-    display:grid!important;
-    grid-template-columns:repeat(3,minmax(0,1fr))!important;
-    align-items:stretch!important;
-    gap:12px!important;
-    width:100%!important;
-    min-width:0!important;
-    margin:18px 0 20px!important;
-    padding:0!important;
-    list-style:none!important;
-    box-sizing:border-box!important;
-  }
-  #activity-proof-guide .activity-proof-points > li {
-    display:flex!important;
-    align-items:flex-start!important;
-    gap:12px!important;
-    min-width:0!important;
-    width:auto!important;
-    max-width:100%!important;
-    padding:14px!important;
-    border:1px solid rgba(84,126,157,.22)!important;
-    border-radius:13px!important;
-    background:rgba(235,243,249,.72)!important;
-    box-sizing:border-box!important;
-    overflow-wrap:anywhere!important;
-  }
-  #activity-proof-guide .activity-proof-points > li > span {
-    display:grid!important;
-    place-items:center!important;
-    flex:0 0 34px!important;
-    width:34px!important;
-    height:34px!important;
-    border-radius:10px!important;
-    background:#dceaf4!important;
-    color:#244e6d!important;
-    font-size:11px!important;
-    font-weight:900!important;
-  }
-  #activity-proof-guide .activity-proof-points > li > div { min-width:0!important; }
-  #activity-proof-guide .activity-proof-points > li strong {
-    display:block!important;
-    margin:0 0 5px!important;
-    color:#24445d!important;
-    font-size:12px!important;
-    line-height:1.35!important;
-    overflow-wrap:anywhere!important;
-  }
-  #activity-proof-guide .activity-proof-points > li p {
-    margin:0!important;
-    color:#536b7d!important;
-    font-size:11px!important;
-    line-height:1.55!important;
-    overflow-wrap:anywhere!important;
-  }
-  @media (min-width:761px) and (max-width:1023px) {
-    #activity-proof-guide .activity-proof-points { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
-    #activity-proof-guide .activity-proof-points > li:last-child { grid-column:1 / -1!important; }
-  }
-  @media (max-width:760px) {
-    #activity-proof-guide .activity-proof-points { grid-template-columns:minmax(0,1fr)!important; gap:9px!important; }
-    #activity-proof-guide .activity-proof-points > li { padding:12px!important; }
-  }
-  html[data-theme="dark"] #activity-proof-guide .activity-proof-points > li,
-  html[data-palette="dark"] #activity-proof-guide .activity-proof-points > li { border-color:rgba(179,204,220,.2)!important; background:#17364b!important; }
-  html[data-theme="dark"] #activity-proof-guide .activity-proof-points > li > span,
-  html[data-palette="dark"] #activity-proof-guide .activity-proof-points > li > span { background:#244b68!important; color:#eff6fb!important; }
-  html[data-theme="dark"] #activity-proof-guide .activity-proof-points > li strong,
-  html[data-palette="dark"] #activity-proof-guide .activity-proof-points > li strong { color:#f0d49b!important; }
-  html[data-theme="dark"] #activity-proof-guide .activity-proof-points > li p,
-  html[data-palette="dark"] #activity-proof-guide .activity-proof-points > li p { color:#c7d5df!important; }
-</style>
-
-<style id="activity-proof-preparation-steps">
-        #dostava-aktivnosti .activity-proof-points {
-          display:grid!important;
-          grid-template-columns:repeat(3,minmax(0,1fr))!important;
-          gap:12px!important;
-          margin:18px 0 0!important;
-          padding:0!important;
-          list-style:none!important;
-        }
-        #dostava-aktivnosti .activity-proof-points > li {
-          display:flex!important;
-          align-items:flex-start!important;
-          gap:12px!important;
-          min-width:0!important;
-          padding:14px!important;
-          border:1px solid rgba(84,126,157,.22)!important;
-          border-radius:13px!important;
-          background:rgba(235,243,249,.72)!important;
-          box-sizing:border-box!important;
-        }
-        #dostava-aktivnosti .activity-proof-points > li > span {
-          display:grid!important;
-          place-items:center!important;
-          flex:0 0 34px!important;
-          width:34px!important;
-          height:34px!important;
-          border-radius:10px!important;
-          background:#dceaf4!important;
-          color:#244e6d!important;
-          font-size:11px!important;
-          font-weight:900!important;
-        }
-        #dostava-aktivnosti .activity-proof-points > li strong {
-          display:block!important;
-          margin:0 0 5px!important;
-          color:#24445d!important;
-          font-size:12px!important;
-          line-height:1.35!important;
-        }
-        #dostava-aktivnosti .activity-proof-points > li p {
-          margin:0!important;
-          color:#536b7d!important;
-          font-size:11px!important;
-          line-height:1.55!important;
-        }
-        html[data-theme="dark"] #dostava-aktivnosti .activity-proof-points > li,
-        html[data-palette="dark"] #dostava-aktivnosti .activity-proof-points > li {
-          border-color:rgba(179,204,220,.2)!important;
-          background:#17364b!important;
-        }
-        html[data-theme="dark"] #dostava-aktivnosti .activity-proof-points > li > span,
-        html[data-palette="dark"] #dostava-aktivnosti .activity-proof-points > li > span {
-          background:#244b68!important;
-          color:#eff6fb!important;
-        }
-        html[data-theme="dark"] #dostava-aktivnosti .activity-proof-points > li strong,
-        html[data-palette="dark"] #dostava-aktivnosti .activity-proof-points > li strong { color:#f0d49b!important; }
-        html[data-theme="dark"] #dostava-aktivnosti .activity-proof-points > li p,
-        html[data-palette="dark"] #dostava-aktivnosti .activity-proof-points > li p { color:#c7d5df!important; }
-        @media(max-width:760px) {
-          #dostava-aktivnosti .activity-proof-points { grid-template-columns:minmax(0,1fr)!important; }
-          #dostava-aktivnosti .activity-proof-points > li { padding:12px!important; }
-        }
-      </style>
-
-<style id="final-smoke-layout-corrections">
-@media (min-width: 1024px) {
-  html body #glavni-sadrzaj #dostava-aktivnosti .registration-card-heading p.activity-submit-intro-line {
-    font-size: 12px !important;
-    white-space: nowrap !important;
-    text-wrap: nowrap !important;
-    overflow-wrap: normal !important;
-  }
-}
-html body #glavni-sadrzaj #prijavi-problem .issue-report-card > .contact-form-top {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 100% !important;
-  text-align: center !important;
-  box-sizing: border-box !important;
-}
-html body .extended-countdown-shell .countdown-intro {
-  min-width: 0 !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  box-sizing: border-box !important;
-}
-.extended-countdown-cta {
-  min-width: 0 !important;
-  max-width: 100% !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere !important;
-  box-sizing: border-box !important;
-}
-@media (max-width: 760px) {
-  .extended-countdown-cta { width: 100% !important; }
-}
-
-/* Final override: the activity-delivery guide CTA must never fall back to gold. */
-@keyframes activity-guide-cta-pulse-final {
-  0%, 100% { transform: translateY(0); box-shadow: 0 5px 18px rgba(12, 105, 125, .22), 0 0 0 0 rgba(70, 190, 195, 0); }
-  50% { transform: translateY(-1px); box-shadow: 0 8px 23px rgba(12, 105, 125, .30), 0 0 0 5px rgba(70, 190, 195, .13); }
-}
-html body .extended-countdown-shell a.extended-countdown-cta,
-html body a.extended-countdown-cta,
-html[data-theme="dark"] body a.extended-countdown-cta,
-html[data-palette="dark"] body a.extended-countdown-cta {
-  background: linear-gradient(135deg, #087f91 0%, #16a6a0 52%, #38b8ae 100%) !important;
-  background-color: #087f91 !important;
-  border: 1px solid rgba(157, 239, 235, .88) !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  -webkit-backdrop-filter: blur(14px) saturate(155%) !important;
-  backdrop-filter: blur(14px) saturate(155%) !important;
-  box-shadow: 0 5px 18px rgba(12, 105, 125, .22) !important;
-  animation: activity-guide-cta-pulse-final 3.2s ease-in-out infinite !important;
-  transition: filter .2s ease, box-shadow .2s ease !important;
-}
-html body a.extended-countdown-cta:hover,
-html body a.extended-countdown-cta:active {
-  background: linear-gradient(135deg, #087f91 0%, #16a6a0 52%, #38b8ae 100%) !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  filter: brightness(1.07) !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  html body a.extended-countdown-cta { animation: none !important; }
-}
 
 
-/* New Year 2027 countdown: unified emerald/teal palette on every device. */
-html body #novagodina .new-year-countdown__panel--new-year {
-  background: linear-gradient(135deg, #075b58 0%, #087f78 48%, #123f59 100%) !important;
-  background-color: #075b58 !important;
-  border: 1px solid rgba(150, 235, 220, .48) !important;
-  box-shadow: 0 18px 48px rgba(3, 63, 65, .24) !important;
-}
-html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__unit {
-  background: linear-gradient(145deg, rgba(225, 255, 248, .20), rgba(8, 49, 66, .48)) !important;
-  border: 1px solid rgba(190, 246, 231, .42) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.18) !important;
-}
-html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__unit strong,
-html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__unit span,
-html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__content,
-html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__content h2,
-html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__content p {
-  color: #f5fffc !important;
-  -webkit-text-fill-color: #f5fffc !important;
-}
-html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__eyebrow {
-  color: #b8f1dc !important;
-  -webkit-text-fill-color: #b8f1dc !important;
-}
 
 
-/* Activities / “Neki od načina učešća”: black outer box on every device. */
-html body main #aktivnosti.activities-premium {
-  background: linear-gradient(145deg, #050708 0%, #0b0e10 58%, #111619 100%) !important;
-  background-color: #080b0d !important;
-  border: 1px solid rgba(255,255,255,.12) !important;
-  box-shadow: 0 18px 48px rgba(0,0,0,.22) !important;
-}
-html body #aktivnosti.activities-premium .activity-heading-premium,
-html body #aktivnosti.activities-premium .activity-heading-premium h2,
-html body #aktivnosti.activities-premium .activity-heading-premium p,
-html body #aktivnosti.activities-premium .activity-heading-premium .section-kicker {
-  color: #f5f7f8 !important;
-  -webkit-text-fill-color: #f5f7f8 !important;
-}
 
-</style>
+
   <script type="module" src="./pingu-widget.js?v=20261222-03"></script>
 
-<style id="workflow-cards-glass-finish">
-  /* Glass finish only for the six workflow cards; preserve their existing gradients. */
-  html body #ucesce.steps-section .steps-grid-six > article.step-card {
-    position: relative !important;
-    isolation: isolate !important;
-    overflow: hidden !important;
-    border: 1px solid rgba(255,255,255,.72) !important;
-    border-radius: 20px !important;
-    box-shadow:
-      0 14px 30px rgba(18,42,66,.16),
-      inset 0 1px 0 rgba(255,255,255,.82),
-      inset 0 -1px 0 rgba(255,255,255,.20) !important;
-    -webkit-backdrop-filter: blur(10px) saturate(135%) !important;
-    backdrop-filter: blur(10px) saturate(135%) !important;
-  }
-  html body #ucesce.steps-section .steps-grid-six > article.step-card::after {
-    content: "" !important;
-    position: absolute !important;
-    inset: 0 !important;
-    z-index: 0 !important;
-    pointer-events: none !important;
-    border-radius: inherit !important;
-    background:
-      linear-gradient(180deg,
-        rgba(255,255,255,.26) 0%,
-        rgba(255,255,255,.10) 26%,
-        rgba(255,255,255,.025) 58%,
-        rgba(255,255,255,0) 78%) !important;
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,.55),
-      inset 1px 0 0 rgba(255,255,255,.16),
-      inset -1px 0 0 rgba(255,255,255,.16) !important;
-  }
-  html body #ucesce.steps-section .steps-grid-six > article.step-card > * {
-    position: relative;
-    z-index: 1;
-  }
 
-  /* Refined right-side step number badges; card colors remain untouched. */
-  html body #ucesce.steps-section .steps-grid-six > article.step-card > .step-number {
-    position: absolute !important;
-    top: 15px !important;
-    right: 15px !important;
-    z-index: 2 !important;
-    display: grid !important;
-    place-items: center !important;
-    width: 44px !important;
-    height: 44px !important;
-    box-sizing: border-box !important;
-    border-radius: 15px !important;
-    border: 1px solid rgba(255,255,255,.88) !important;
-    background: linear-gradient(145deg,rgba(255,255,255,.88),rgba(239,247,255,.58)) !important;
-    color: #17344f !important;
-    -webkit-text-fill-color: #17344f !important;
-    font: 900 13px/1 Inter,system-ui,sans-serif !important;
-    letter-spacing: .08em !important;
-    text-shadow: 0 1px 0 rgba(255,255,255,.9) !important;
-    box-shadow:
-      0 5px 14px rgba(24,53,78,.16),
-      inset 0 1px 0 rgba(255,255,255,.98),
-      inset 0 -1px 0 rgba(112,146,174,.12) !important;
-    -webkit-backdrop-filter: blur(12px) saturate(145%) !important;
-    backdrop-filter: blur(12px) saturate(145%) !important;
-  }
-</style>
 
 
 
   <script src="./new-year-2027.js?v=20261221-05" defer></script>
 
-<style id="race-welcome-gallery-styles">
-  .race-welcome-overlay{position:fixed;inset:0;z-index:1000000;display:grid;place-items:center;padding:clamp(12px,3vw,32px);background:rgba(3,10,22,.62);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
-  .race-welcome-overlay[hidden]{display:none}
-  .race-welcome-dialog{position:relative;width:min(940px,100%);max-height:min(92dvh,900px);overflow:hidden;border:1px solid rgba(255,255,255,.22);border-radius:24px;background:linear-gradient(145deg,#102544,#071426);box-shadow:0 28px 90px rgba(0,0,0,.45);color:#fff}
-  .race-welcome-close{position:absolute;top:10px;right:10px;z-index:4;width:42px;height:42px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(4,13,27,.72);color:#fff;font:400 29px/1 system-ui;cursor:pointer}
-  .race-welcome-track{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x pan-y}
-  .race-welcome-track::-webkit-scrollbar{display:none}
-  .race-welcome-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:grid;place-items:center;padding:58px 24px 24px}
-  .race-welcome-slide img{display:block;max-width:100%;width:auto;height:auto;max-height:calc(92dvh - 150px);object-fit:contain;border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,.25)}
-  .race-welcome-controls{display:flex;align-items:center;justify-content:center;gap:14px;padding:0 20px 18px}
-  .race-welcome-controls button{border:1px solid rgba(255,255,255,.38);border-radius:999px;padding:9px 17px;background:rgba(255,255,255,.10);color:#fff;font:700 14px/1.2 system-ui;cursor:pointer}
-  .race-welcome-dots{display:flex;gap:8px;align-items:center}
-  .race-welcome-dots button{width:9px;height:9px;padding:0;border:0;background:rgba(255,255,255,.45);border-radius:50%}
-  .race-welcome-dots button[aria-current="true"]{width:24px;border-radius:10px;background:#f2c36b}
-  @media(max-width:600px){.race-welcome-overlay{padding:8px}.race-welcome-dialog{width:100%;max-height:94dvh;border-radius:18px}.race-welcome-slide{padding:54px 9px 18px}.race-welcome-slide img{max-height:calc(94dvh - 128px);border-radius:8px}.race-welcome-close{top:8px;right:8px;width:40px;height:40px}.race-welcome-controls{gap:10px;padding-bottom:12px}.race-welcome-controls button{padding:9px 13px}}
-  @media(prefers-reduced-motion:reduce){.race-welcome-track{scroll-behavior:auto}}
-</style>
+
 <div class="race-welcome-overlay" id="race-welcome-overlay" hidden>
   <section class="race-welcome-dialog" role="dialog" aria-modal="true" aria-label="Dobrodošlica – Virtualna novogodišnja trka">
     <button class="race-welcome-close" type="button" aria-label="Zatvori uvodni prikaz">×</button>
@@ -2752,6 +2759,6 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
 
   <script type="module" src="./wishes.js?v=20261222-08"></script>
 
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="./race-street-timeline.css?v=20261223-02"><noscript><link rel="stylesheet" href="./race-street-timeline.css?v=20261223-02"></noscript>
+
 </body>
 </html>
