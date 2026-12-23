@@ -29,4 +29,14 @@ assert.match(migration, /revoke all on function public\.get_public_rankings\(tex
   "public ranking RPC privileges are explicitly restricted before grants");
 assert.match(migration, /grant execute on function public\.get_public_rankings\(text, integer, integer, text\) to anon, authenticated/i,
   "public ranking RPC is callable by intended public roles");
+assert.match(leaderboardJs, /p_period: leaderboardPeriod/,
+  "frontend sends the selected period to the server");
+assert.match(leaderboardJs, /\[\s*"30d", labels\.last30\s*\]/,
+  "frontend exposes the thirty-day period option");
+assert.match(participantStatus, /rarity: String\(item\.rarity \|\| ""\)\.toLowerCase\(\)/,
+  "private badge UI consumes server-defined rarity");
+assert.match(participantStatus, /" is-" \+ badge\.rarity/,
+  "badge UI maps backend rarity to its visual tier");
+assert.match(achievementCss, /\.participant-badge\.is-legendary:after\{content:"LEGENDARY"\}/,
+  "legendary medals have a distinct label");
 console.log("PASS leaderboard backend migration contract");
