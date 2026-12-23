@@ -1,0 +1,58 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+
+const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
+const browser = await chromium.launch({ headless: true });
+const checks = [
+  { name: "desktop", width: 1440, height: 1000, columns: 2 },
+  { name: "mobile", width: 390, height: 844, columns: 1 },
+  { name: "small-mobile", width: 320, height: 720, columns: 1 }
+];
+
+try {
+  for (const check of checks) {
+    const page = await browser.newPage({ viewport: { width: check.width, height: check.height }, deviceScaleFactor: 1 });
+    await page.goto(base, { waitUntil: "domcontentloaded" });
+    await page.locator("#rokovi .date-row").first().waitFor({ state: "visible", timeout: 15000 });
+    await page.locator("#pocetak .hero-timeline-list li").first().waitFor({ state: "visible" });
+
+    const audit = await page.evaluate(() => {
+      const timeline = document.querySelector("#rokovi .date-timeline");
+      const cards = [...document.querySelectorAll("#rokovi .date-row")];
+      const hero = document.querySelector("#pocetak .hero-timeline");
+      const style = getComputedStyle(timeline);
+      const heroStyle = getComputedStyle(hero);
+      const bounds = [timeline, ...cards, hero].map(node => {
+        const rect = node.getBoundingClientRect();
+        return { left: rect.left, right: rect.right, width: rect.width, scrollWidth: node.scrollWidth, clientWidth: node.clientWidth };
+      });
+      return {
+        columns: style.gridTemplateColumns.split(" ").length,
+        cardCount: cards.length,
+        heroMilestones: document.querySelectorAll("#pocetak .hero-timeline-list li").length,
+        heroBackground: heroStyle.backgroundImage,
+        sectionBackground: getComputedStyle(document.querySelector("#rokovi")).backgroundImage,
+        stylesheetLoaded: [...document.styleSheets].some(sheet => sheet.href?.includes("race-street-timeline.css")),
+        bounds,
+        viewport: document.documentElement.clientWidth
+      };
+    });
+
+    assert.equal(audit.stylesheetLoaded, true, check.name + ": street-art stylesheet is loaded");
+    assert.equal(audit.columns, check.columns, check.name + ": schedule uses the intended responsive column count");
+    assert.equal(audit.cardCount, 4, check.name + ": all four schedule milestones remain present");
+    assert.equal(audit.heroMilestones, 3, check.name + ": all three hero milestones remain present");
+    assert.ok(audit.heroBackground.includes("gradient"), check.name + ": hero timeline has the street-art surface");
+    assert.ok(audit.sectionBackground.includes("gradient"), check.name + ": full schedule has the street-art surface");
+    for (const rect of audit.bounds) {
+      assert.ok(rect.left >= -1 && rect.right <= audit.viewport + 1, check.name + ": timeline stays inside the viewport: " + JSON.stringify(rect));
+      assert.ok(rect.scrollWidth <= rect.clientWidth + 2, check.name + ": timeline content does not overflow its container: " + JSON.stringify(rect));
+    }
+
+    await page.screenshot({ path: "artifacts/street-art-timeline-" + check.name + ".png", fullPage: false });
+    console.log("STREET_ART_TIMELINE " + check.name + " " + JSON.stringify(audit));
+    await page.close();
+  }
+} finally {
+  await browser.close();
+}
