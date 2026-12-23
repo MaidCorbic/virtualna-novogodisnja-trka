@@ -401,9 +401,9 @@ html body #glavni-sadrzaj section#nagrade .finisher-awards-grid>.finisher-award-
   transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease!important;
 }
 html body #glavni-sadrzaj section#nagrade .finisher-awards-grid>.finisher-award-card:before{
-  content:"";position:absolute;z-index:-1;top:-45px;right:-42px;width:150px;height:150px;
+  content:"";position:absolute;z-index:-1;top:0;right:0;width:72px;height:72px;
   border:1px solid rgba(255,255,255,.12);border-radius:50%;
-  box-shadow:0 0 0 13px rgba(255,255,255,.025),0 0 0 27px rgba(255,255,255,.018);
+  box-shadow:none;
   pointer-events:none;
 }
 html body #glavni-sadrzaj section#nagrade .finisher-awards-grid>.finisher-award-card:after{
