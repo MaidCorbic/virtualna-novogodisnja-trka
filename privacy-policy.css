@@ -4913,3 +4913,23 @@ html[data-palette="dark"] .public-club-ranking-list > .public-club-ranking-row:n
  #privatnost .privacy-card-content p{font-size:12.5px!important;line-height:1.78!important}
 }
 @media(prefers-reduced-motion:reduce){#privatnost .privacy-card{transition:none!important}}
+
+
+/* Final privacy contrast pass: every heading and card label stays white. */
+#privatnost .ny-privacy-hero h2,
+#privatnost .ny-privacy-hero h2 *,
+#privatnost .ny-privacy-main-heading h3,
+#privatnost .ny-privacy-highlight-copy strong,
+#privatnost .ny-privacy-aside-heading strong,
+#privatnost .privacy-card summary h3,
+#privatnost .privacy-card-content p,
+#privatnost .privacy-card-content li,
+#privatnost .ny-privacy-visual-caption strong,
+#privatnost .ny-privacy-visual-caption em{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+#privatnost .privacy-card-content p{color:#f1f5f8!important;-webkit-text-fill-color:#f1f5f8!important}
+#privatnost .ny-privacy-hero h2 em{color:#ffb5cb!important;-webkit-text-fill-color:#ffb5cb!important}
+#privatnost .ny-privacy-highlight-copy em{color:#e2eaf0!important;-webkit-text-fill-color:#e2eaf0!important}
+#privatnost .ny-privacy-aside-heading span,
+#privatnost .ny-privacy-aside-note p{color:#f1f5f8!important;-webkit-text-fill-color:#f1f5f8!important}
