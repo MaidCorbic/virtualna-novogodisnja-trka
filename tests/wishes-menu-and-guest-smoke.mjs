@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 const base = process.env.BASE_URL || "http://127.0.0.1:4173/";
 const browser = await chromium.launch({ headless: true });
 const guestCalls = [];
+let guestSubmitted = false;
 try {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, acceptDownloads: true });
   const page = await context.newPage();
@@ -15,8 +16,13 @@ try {
       await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ total: 0, wishes: [] }) });
       return;
     }
+    if (name === "get_guest_new_year_wish_status") {
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(guestSubmitted ? { submitted: true, status: "pending" } : { submitted: false }) });
+      return;
+    }
     if (name === "submit_guest_new_year_wish") {
       guestCalls.push(JSON.parse(route.request().postData() || "{}"));
+      guestSubmitted = true;
       await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ id: "f5a7d4d2-8c3e-4c9a-9b9d-4a2a6c8f2027", status: "pending" }) });
       return;
     }
