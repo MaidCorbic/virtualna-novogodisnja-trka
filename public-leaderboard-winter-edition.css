@@ -1309,3 +1309,32 @@ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-ta
   margin-left: auto !important;
   margin-right: auto !important;
 }
+
+/* Override the legacy grid alignment rules for the actual nested ranking header. */
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  width: 100% !important;
+}
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading > div:first-child {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  text-align: center !important;
+}
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading > div:first-child > h3,
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading > div:first-child > p {
+  width: 100% !important;
+  margin-inline: auto !important;
+  text-align: center !important;
+}
+html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading > .leaderboard-controls {
+  align-self: center !important;
+  justify-self: center !important;
+  margin-inline: auto !important;
+}
