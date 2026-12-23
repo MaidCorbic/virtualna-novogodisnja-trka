@@ -21,5 +21,5 @@ assert.match(p,/refreshLatest/);
 assert.match(p,/autoRefreshInterval = 60000/);
 assert.match(css,/wish-category-tag/);
 assert.match(css,/wish-day-label/);
-assert.ok(h.includes("wishes.css?v=20261222-06"));
+assert.ok(h.includes("wishes.css?v=20261223-01"));
 assert.ok(h.includes("wishes.js?v=20261222-08"));
