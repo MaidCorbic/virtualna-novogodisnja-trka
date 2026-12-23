@@ -1296,3 +1296,100 @@ html[data-palette="dark"] #rokovi .date-explainer strong { color: #f0d49a !impor
   #rokovi .dates-stats-stack .dates-minimum > strong.dates-infinity { font-size: clamp(25px, 7vw, 30px) !important; }
   #rokovi .dates-stats-stack .dates-minimum > span { font-size: 7px !important; line-height: 1.35 !important; letter-spacing: .025em !important; }
 }
+
+
+
+/* Full-screen temporary access notice — every viewport, until 21:15 Europe/Sarajevo. */
+html.race-temporary-lock-active,
+html.race-temporary-lock-active body {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+#race-temporary-lock {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100vw !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  box-sizing: border-box !important;
+  padding: max(22px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)) !important;
+  background:
+    radial-gradient(ellipse at 16% 12%, rgba(58, 210, 195, .2), transparent 36%),
+    radial-gradient(ellipse at 88% 86%, rgba(181, 237, 57, .14), transparent 38%),
+    linear-gradient(145deg, #071526 0%, #102b46 54%, #071b2e 100%) !important;
+  color: #f7fbff !important;
+  font-family: Inter, Sora, system-ui, sans-serif !important;
+  text-align: center !important;
+}
+#race-temporary-lock .race-temporary-lock-card {
+  width: min(100%, 620px) !important;
+  box-sizing: border-box !important;
+  padding: clamp(28px, 6vw, 54px) clamp(22px, 6vw, 58px) !important;
+  border: 1px solid rgba(194, 222, 240, .2) !important;
+  border-radius: 24px !important;
+  background: linear-gradient(145deg, rgba(20, 48, 73, .96), rgba(10, 31, 51, .96)) !important;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .42), inset 0 1px rgba(255,255,255,.08) !important;
+}
+#race-temporary-lock .race-temporary-lock-mark {
+  display: grid !important;
+  place-items: center !important;
+  width: 58px !important;
+  height: 58px !important;
+  margin: 0 auto 22px !important;
+  border: 2px solid #b9ed4a !important;
+  border-radius: 18px !important;
+  background: rgba(185, 237, 74, .12) !important;
+  color: #d7ff73 !important;
+  font-size: 31px !important;
+  font-weight: 900 !important;
+}
+#race-temporary-lock .race-temporary-lock-kicker {
+  margin: 0 0 14px !important;
+  color: #b9ed4a !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  letter-spacing: .2em !important;
+}
+#race-temporary-lock h1 {
+  margin: 0 !important;
+  color: #fff !important;
+  font-size: clamp(27px, 5.8vw, 43px) !important;
+  font-weight: 850 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.035em !important;
+}
+#race-temporary-lock .race-temporary-lock-copy {
+  max-width: 460px !important;
+  margin: 18px auto 0 !important;
+  color: #d6e2ed !important;
+  font-size: clamp(15px, 2.8vw, 18px) !important;
+  line-height: 1.65 !important;
+}
+#race-temporary-lock .race-temporary-lock-copy strong { color: #d7ff73 !important; }
+#race-temporary-lock .race-temporary-lock-time {
+  display: flex !important;
+  justify-content: center !important;
+  margin: 26px 0 0 !important;
+  padding: 15px 18px !important;
+  border: 1px solid rgba(185, 237, 74, .35) !important;
+  border-radius: 13px !important;
+  background: rgba(185, 237, 74, .09) !important;
+  color: #e4ffad !important;
+  font-size: clamp(15px, 3vw, 18px) !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+#race-temporary-lock .race-temporary-lock-foot {
+  margin: 22px 0 0 !important;
+  color: #9eb4c8 !important;
+  font-size: 13px !important;
+}
+@media (max-width: 480px) {
+  #race-temporary-lock .race-temporary-lock-card { border-radius: 19px !important; }
+  #race-temporary-lock .race-temporary-lock-mark { width: 52px !important; height: 52px !important; margin-bottom: 18px !important; }
+  #race-temporary-lock .race-temporary-lock-kicker { font-size: 9px !important; letter-spacing: .16em !important; }
+}
