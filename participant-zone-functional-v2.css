@@ -24,3 +24,6 @@ html body #glavni-sadrzaj :is(#registracijski-obrazac,#dostava-aktivnosti,#provj
 
 /* Hidden leaderboard rows must stay hidden even when legacy table rules set display:table-row. */
 html body #glavni-sadrzaj #poredak table tbody tr[hidden]{display:none!important}
+
+/* Highest-specificity override for filtered leaderboard rows across all responsive table skins. */
+html body #glavni-sadrzaj #rezultati #poredak table tbody tr[hidden],html body #rezultati #poredak table tbody tr[hidden]{display:none!important}
