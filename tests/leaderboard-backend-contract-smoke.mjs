@@ -5,6 +5,8 @@ const migration = await readFile(new URL("../supabase/migrations/20261223100000_
 const participantStatus = await readFile(new URL("../participant-status.js", import.meta.url), "utf8");
 const achievementCss = await readFile(new URL("../achievement-medals-premium.css", import.meta.url), "utf8");
 const leaderboardJs = await readFile(new URL("../event-extras.js", import.meta.url), "utf8");
+const indexHtml = await readFile(new URL("../index.html", import.meta.url), "utf8");
+const datesCss = await readFile(new URL("../support-dates.css", import.meta.url), "utf8");
 
 assert.match(migration, /get_public_rankings\([\s\S]*p_period text default 'all'/i,
   "public ranking RPC exposes an optional period without changing existing default behavior");
@@ -39,4 +41,14 @@ assert.match(participantStatus, /" is-" \+ badge\.rarity/,
   "badge UI maps backend rarity to its visual tier");
 assert.match(achievementCss, /\.participant-badge\.is-legendary:after\{content:"LEGENDARY"\}/,
   "legendary medals have a distinct label");
+assert.doesNotMatch(indexHtml, /\\\\n\\s*<link rel="stylesheet"/,
+  "homepage head does not contain a visible literal backslash-n before stylesheet links");
+assert.match(indexHtml, /support-dates\\.css\\?v=20261223-03/,
+  "homepage loads the refreshed date-section stylesheet");
+assert.match(datesCss, /#rokovi \\.date-row\\.date-registration[\\s\\S]*?background: linear-gradient\\(135deg, #173f5d 0%, #102f49 100%\\)/,
+  "registration opening card has a high-contrast navy background");
+assert.match(datesCss, /#rokovi \\.date-registration \\.date-type[\\s\\S]*?color: #ffffff !important;[\\s\\S]*?font-weight: 950 !important;/,
+  "registration opening label is bold white");
+assert.match(datesCss, /#rokovi \\.date-registration h3[\\s\\S]*?color: #ffffff !important;[\\s\\S]*?font-weight: 900 !important;/,
+  "registration opening date is bold white");
 console.log("PASS leaderboard backend migration contract");
