@@ -66,7 +66,7 @@ try {
     // The date card uses the current pale-blue dark-theme palette, not pure white.
     await page.waitForFunction(() => {
       const date = document.querySelector("#rokovi .date-registration h3");
-      return date && getComputedStyle(date).color === "rgb(237, 245, 250)";
+      return date && getComputedStyle(date).color === "rgb(255, 255, 255)";
     }, null, { timeout: 20000 });
     const openingDateStyle = await page.locator("#rokovi .date-registration").evaluate(card => {
       const label = card.querySelector(".date-type");
@@ -81,11 +81,11 @@ try {
         descriptionColor: getComputedStyle(description).color
       };
     });
-    assert.equal(openingDateStyle.labelColor, "rgb(183, 209, 226)",
+    assert.equal(openingDateStyle.labelColor, "rgb(255, 255, 255)",
       "leaderboard-" + width + ": registration opening label is white");
     assert.ok(openingDateStyle.labelWeight >= 800,
       "leaderboard-" + width + ": registration opening label is bold");
-    assert.equal(openingDateStyle.dateColor, "rgb(237, 245, 250)",
+    assert.equal(openingDateStyle.dateColor, "rgb(255, 255, 255)",
       "leaderboard-" + width + ": registration opening date is white");
     assert.ok(openingDateStyle.dateWeight >= 800,
       "leaderboard-" + width + ": registration opening date is bold");
