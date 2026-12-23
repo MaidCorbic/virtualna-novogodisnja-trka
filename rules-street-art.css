@@ -1,0 +1,149 @@
+
+/* Rules page — street-art poster system, one distinct color identity per section. */
+#pravila.rules-section {
+  --rules-ink: #071522;
+  --rules-paper: #f5f8f4;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(49, 112, 150, .16), transparent 28%),
+    #071827 !important;
+}
+#pravila .rules-groups { gap: clamp(22px, 3vw, 32px) !important; }
+#pravila .rules-group {
+  --poster: #c7f34a;
+  --poster-deep: #263d16;
+  --poster-soft: rgba(199,243,74,.12);
+  position: relative !important;
+  padding: clamp(15px, 2.6vw, 27px) !important;
+  border: 2px solid var(--poster) !important;
+  border-radius: 5px !important;
+  background:
+    repeating-linear-gradient(135deg, var(--poster-soft) 0 2px, transparent 2px 13px),
+    linear-gradient(145deg, #122c3c, #0a1d2c) !important;
+  box-shadow: 7px 7px 0 rgba(0,0,0,.34) !important;
+}
+#pravila .rules-group::before {
+  content: "";
+  position: absolute;
+  top: -2px; left: 18px;
+  width: 72px; height: 5px;
+  background: var(--poster);
+}
+#pravila .rules-group:nth-child(1) {
+  --poster: #c7f34a;
+  --poster-deep: #243a12;
+  --poster-soft: rgba(199,243,74,.09);
+}
+#pravila .rules-group:nth-child(2) {
+  --poster: #48dfd0;
+  --poster-deep: #103c40;
+  --poster-soft: rgba(72,223,208,.09);
+}
+#pravila .rules-group:nth-child(3) {
+  --poster: #ff6e9e;
+  --poster-deep: #4b1932;
+  --poster-soft: rgba(255,110,158,.09);
+}
+#pravila .rules-group-heading {
+  align-items: center !important;
+  gap: 16px !important;
+  margin: 0 0 18px !important;
+  padding: 3px 0 17px !important;
+  border-bottom: 2px solid color-mix(in srgb, var(--poster) 55%, transparent) !important;
+}
+#pravila .rules-group-heading > span {
+  min-width: 78px !important;
+  min-height: 58px !important;
+  padding: 7px !important;
+  border: 2px solid var(--rules-ink) !important;
+  border-radius: 2px !important;
+  outline: 2px solid var(--poster) !important;
+  outline-offset: 2px !important;
+  background: var(--poster) !important;
+  color: var(--poster-deep) !important;
+  box-shadow: 4px 4px 0 rgba(0,0,0,.38) !important;
+  font-size: 13px !important;
+  font-weight: 950 !important;
+  letter-spacing: .08em !important;
+}
+#pravila .rules-group-heading h3 {
+  color: #fff !important;
+  font-size: clamp(19px, 2.1vw, 24px) !important;
+  font-weight: 950 !important;
+  letter-spacing: -.025em !important;
+  text-transform: uppercase !important;
+}
+#pravila .rules-group-heading p {
+  color: #d0deea !important;
+  font-size: 13px !important;
+  line-height: 1.65 !important;
+}
+#pravila .rules-grid { gap: 13px !important; }
+#pravila .rule-card {
+  position: relative !important;
+  grid-template-columns: 42px minmax(0,1fr) !important;
+  gap: 14px !important;
+  min-width: 0 !important;
+  padding: 18px !important;
+  border: 1px solid color-mix(in srgb, var(--poster) 42%, #496174) !important;
+  border-left: 5px solid var(--poster) !important;
+  border-radius: 3px !important;
+  background: rgba(3,15,25,.78) !important;
+  box-shadow: 4px 4px 0 rgba(0,0,0,.24) !important;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease !important;
+}
+#pravila .rule-card > span {
+  width: 38px !important; height: 38px !important;
+  border: 2px solid var(--poster) !important;
+  border-radius: 2px !important;
+  background: var(--poster) !important;
+  color: var(--poster-deep) !important;
+  box-shadow: 3px 3px 0 rgba(0,0,0,.38) !important;
+  font-size: 12px !important;
+  font-weight: 950 !important;
+}
+#pravila .rule-card h3 {
+  color: #fff !important;
+  font-size: 15px !important;
+  font-weight: 900 !important;
+  line-height: 1.4 !important;
+}
+#pravila .rule-card p {
+  color: #d3e0e9 !important;
+  font-size: 13px !important;
+  line-height: 1.78 !important;
+}
+#pravila .rule-card:hover {
+  transform: translate(-2px,-2px) !important;
+  border-color: var(--poster) !important;
+  box-shadow: 6px 6px 0 rgba(0,0,0,.32) !important;
+  background: color-mix(in srgb, var(--poster) 8%, #061827) !important;
+}
+@media (max-width: 760px) {
+  #pravila .rules-groups { gap: 20px !important; }
+  #pravila .rules-group {
+    padding: 14px !important;
+    box-shadow: 4px 4px 0 rgba(0,0,0,.32) !important;
+  }
+  #pravila .rules-group-heading {
+    align-items: flex-start !important;
+    gap: 13px !important;
+    padding-bottom: 14px !important;
+  }
+  #pravila .rules-group-heading > span {
+    min-width: 62px !important;
+    min-height: 48px !important;
+    font-size: 11px !important;
+  }
+  #pravila .rules-grid { grid-template-columns: minmax(0,1fr) !important; gap: 10px !important; }
+  #pravila .rule-card {
+    grid-template-columns: 35px minmax(0,1fr) !important;
+    gap: 11px !important;
+    padding: 14px !important;
+  }
+  #pravila .rule-card > span { width: 32px !important; height: 32px !important; }
+  #pravila .rule-card h3 { font-size: 14px !important; }
+  #pravila .rule-card p { font-size: 12.5px !important; line-height: 1.72 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pravila .rule-card { transition: none !important; }
+}
