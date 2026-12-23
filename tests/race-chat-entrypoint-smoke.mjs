@@ -48,6 +48,8 @@ assert.ok(edge.includes(".filter((id: string) => /^[0-9a-f-]{36}$/i.test(id))"),
 assert.ok(edge.includes("!item.is_system && !item.is_mine && !item.read_by_me") && edge.includes("!item.is_system && !item.is_mine && !item.read_by_me).length"),
   "Synthetic system events must never be marked read or counted as unread UUID messages");
 
+assert.ok(widget.includes('const pattern = /@(?:\\d{1,8}|everyone)\\b/gi;'),
+  "Shared chat mention rendering must recognize bib numbers and organizer @everyone tokens");
 assert.ok(widget.includes("is-new-message") && widget.includes('playUiSound("activity")'),
   "Incoming messages must show a visual marker and play the optional in-app sound");
 assert.ok(widget.includes("Još nema reakcija") && widget.includes("race-messenger-reaction-names") &&
