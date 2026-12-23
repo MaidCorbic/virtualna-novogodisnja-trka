@@ -844,19 +844,23 @@ function mount() {
         fileLink.title = "Otvori ili preuzmi " + item.attachment_name; messageContent.append(fileLink);
       }
       if (messageContent.childNodes.length) bubble.append(messageContent);
+      const reactionRow=make("div","race-messenger-reactions");
       if (item.reactions?.length) {
-        const reactionRow=make("div","race-messenger-reactions");
         for (const reaction of item.reactions) {
           const chip=make("button","race-messenger-reaction"+(reaction.mine?" is-mine":""),reaction.emoji+" "+reaction.count);
           chip.type="button";
-          const reactedByLabel = Array.isArray(reaction.reacted_by) && reaction.reacted_by.length ? "Reagovali: " + reaction.reacted_by.join(", ") : "";
+          const names = Array.isArray(reaction.reacted_by) ? reaction.reacted_by : [];
+          const reactedByLabel = names.length ? "Reagovali: " + names.join(", ") : "";
           chip.title = reactedByLabel || "Pregled reakcija";
           chip.setAttribute("aria-label", reaction.emoji + ", " + reaction.count + " reakcija" + (reactedByLabel ? ". " + reactedByLabel : ""));
           chip.addEventListener("click",async()=>{try{await invoke({action:"react",session_token:sessionToken,message_id:item.id,reaction:reaction.emoji});await load();}catch(e){setStatus(e.message,true);}});
           reactionRow.append(chip);
+          if (names.length) reactionRow.append(make("span","race-messenger-reaction-names",names.join(", ")));
         }
-        bubble.append(reactionRow);
+      } else {
+        reactionRow.append(make("span","race-messenger-no-reactions","Još nema reakcija"));
       }
+      bubble.append(reactionRow);
       if (item.is_mine) {
         if (item.body && !item.attachment_type) {
           const editButton = make("button", "race-messenger-edit-message", "Uredi"); editButton.type = "button";
