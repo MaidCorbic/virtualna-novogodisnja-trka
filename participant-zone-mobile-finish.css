@@ -103,3 +103,61 @@ html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-cta{
   }
 }
 
+
+
+/* High-contrast participant shortcuts: white text on cards 01, 03–06;
+   keep card 02 intentionally light with dark text for clear distinction. */
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action:not(.participant-action-activity) {
+  background:linear-gradient(145deg,#17364d 0%,#10283c 100%)!important;
+  background-image:linear-gradient(145deg,#17364d 0%,#10283c 100%)!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action:not(.participant-action-activity) :is(strong,.participant-action-description,.participant-action-number) {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  text-shadow:none!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action:not(.participant-action-activity) .participant-action-number {
+  background:var(--action,#2875a8)!important;
+  border:1px solid rgba(255,255,255,.28)!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-activity {
+  background:#f2f5f2!important;
+  background-image:none!important;
+  color:#111827!important;
+  -webkit-text-fill-color:#111827!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-activity :is(strong,.participant-action-description,.participant-action-number) {
+  color:#111827!important;
+  -webkit-text-fill-color:#111827!important;
+  text-shadow:none!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-activity .participant-action-number {
+  background:#cce9dc!important;
+  border:1px solid #b4d9ca!important;
+}
+@media(max-width:760px) {
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action,
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action:hover,
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action:active,
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action:focus {
+    transform:none!important;
+    animation:none!important;
+    transition:none!important;
+    position:relative!important;
+    inset:auto!important;
+    scroll-snap-align:none!important;
+  }
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-shortcuts,
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-quick-nav {
+    transform:none!important;
+    animation:none!important;
+    transition:none!important;
+    scroll-snap-type:none!important;
+    overflow-anchor:none!important;
+  }
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action {
+    -webkit-tap-highlight-color:transparent!important;
+  }
+}
