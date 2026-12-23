@@ -1283,3 +1283,28 @@ html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .leaderboard-ta
   color: #f2c66d !important;
   border-bottom-color: rgba(220, 198, 160, .32) !important;
 }
+
+/* Mobile leaderboard regression fix: keep the table scrollable inside its own viewport. */
+@media (max-width: 900px) {
+  html body #poredak .leaderboard-table-wrap {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-x: contain !important;
+  }
+
+  html body #poredak .leaderboard-table {
+    display: table !important;
+    width: 720px !important;
+    min-width: 720px !important;
+    max-width: none !important;
+    table-layout: fixed !important;
+  }
+
+  html body #poredak .leaderboard-table tbody tr {
+    display: table-row !important;
+  }
+}
