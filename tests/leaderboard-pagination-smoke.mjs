@@ -74,6 +74,14 @@ try {
     await sevenDayResponse;
     assert.ok(requests.some(request => request.p_period === "7d"),
       "leaderboard-" + width + ": seven-day period is sent to the database RPC");
+    const thirtyDayResponse = page.waitForResponse(response =>
+      response.url().includes("/rest/v1/rpc/get_public_rankings") &&
+      JSON.parse(response.request().postData() || "{}").p_period === "30d"
+    );
+    await periodSelect.selectOption("30d");
+    await thirtyDayResponse;
+    assert.ok(requests.some(request => request.p_period === "30d"),
+      "leaderboard-" + width + ": thirty-day period is sent to the database RPC");
     const allTimeResponse = page.waitForResponse(response =>
       response.url().includes("/rest/v1/rpc/get_public_rankings") &&
       JSON.parse(response.request().postData() || "{}").p_period === "all"
