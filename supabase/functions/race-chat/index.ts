@@ -393,7 +393,7 @@ Deno.serve(async (req: Request) => {
         .select("participant_id,last_seen_at", { count: "exact" })
         .gt("last_seen_at", cutoff).order("last_seen_at", { ascending: false }).limit(40);
       if (presenceError) throw presenceError;
-      const participantIds = [...new Set((presenceRows || []).map(row => row.participant_id))];
+      const participantIds = [...new Set((presenceRows || []).map(row => row.participant_id))].filter(id => id !== session.participant.id);
       let onlineParticipants: Array<Record<string, unknown>> = [];
       if (participantIds.length) {
         const { data: profiles, error: profilesError } = await db.from("participants")
