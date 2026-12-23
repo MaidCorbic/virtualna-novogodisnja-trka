@@ -304,54 +304,62 @@
   }
 
 
-  // Optional short countdown tones. Audio starts only after an explicit tap,
-  // respecting mobile autoplay restrictions and the visitor's sound preference.
+  // A subtle clock-second tick. Browsers may block audible autoplay;
+  // attempt immediately, then resume automatically after the first page interaction.
   let soundContext = null;
-  let soundEnabled = false;
-  let lastSpokenSecond = null;
-  function playCountdownTone() {
-    if (!soundEnabled || document.hidden || !window.AudioContext) return;
+  let audioReady = false;
+  let lastTickSecond = null;
+
+  function prepareClockAudio() {
+    if (!window.AudioContext) return;
     try {
       soundContext ||= new AudioContext();
-      if (soundContext.state === "suspended") soundContext.resume();
-      const now = soundContext.currentTime;
-      const oscillator = soundContext.createOscillator();
-      const gain = soundContext.createGain();
-      oscillator.type = "sine";
-      oscillator.frequency.setValueAtTime(880, now);
-      oscillator.frequency.exponentialRampToValueAtTime(660, now + .12);
-      gain.gain.setValueAtTime(.0001, now);
-      gain.gain.exponentialRampToValueAtTime(.12, now + .012);
-      gain.gain.exponentialRampToValueAtTime(.0001, now + .2);
-      oscillator.connect(gain);
-      gain.connect(soundContext.destination);
-      oscillator.start(now);
-      oscillator.stop(now + .21);
-    } catch (error) {
-      console.warn("Countdown sound is unavailable.", error);
+      if (soundContext.state === "running") audioReady = true;
+      else soundContext.resume().then(() => { audioReady = soundContext?.state === "running"; }).catch(() => {});
+    } catch (_) {
+      audioReady = false;
     }
   }
 
-  const soundToggle = document.createElement("button");
-  soundToggle.type = "button";
-  soundToggle.className = "new-year-countdown__sound-toggle";
-  soundToggle.textContent = "Uključi zvuk";
-  soundToggle.setAttribute("aria-pressed", "false");
-  soundToggle.setAttribute("aria-label", "Uključi zvuk odbrojavanja");
-  carousel.querySelector(".new-year-countdown__navigation")?.append(soundToggle);
-  soundToggle.addEventListener("click", () => {
-    soundEnabled = !soundEnabled;
-    soundToggle.textContent = soundEnabled ? "Isključi zvuk" : "Uključi zvuk";
-    soundToggle.setAttribute("aria-pressed", String(soundEnabled));
-    soundToggle.setAttribute("aria-label", soundEnabled ? "Isključi zvuk odbrojavanja" : "Uključi zvuk odbrojavanja");
-    if (soundEnabled) {
-      if (window.AudioContext) {
-        soundContext ||= new AudioContext();
-        if (soundContext.state === "suspended") soundContext.resume();
-      }
-      playCountdownTone();
+  function playClockTick(second) {
+    if (lastTickSecond === second || document.hidden || !visible || activeIndex !== 0) return;
+    lastTickSecond = second;
+    if (!soundContext || soundContext.state !== "running") {
+      prepareClockAudio();
+      return;
     }
-  });
+    try {
+      const now = soundContext.currentTime;
+      const oscillator = soundContext.createOscillator();
+      const gain = soundContext.createGain();
+      oscillator.type = "square";
+      oscillator.frequency.setValueAtTime(second % 2 === 0 ? 1250 : 980, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.035, now + 0.003);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+      oscillator.connect(gain);
+      gain.connect(soundContext.destination);
+      oscillator.start(now);
+      oscillator.stop(now + 0.05);
+    } catch (_) {
+      // Keep the visual countdown working if audio is unavailable.
+    }
+  }
+
+  // Try autoplay on load. If the browser suspends audio, the first ordinary
+  // interaction anywhere on the page unlocks it without showing a sound button.
+  prepareClockAudio();
+  const unlockClockAudio = () => {
+    if (!audioReady) prepareClockAudio();
+    if (audioReady) {
+      window.removeEventListener("pointerdown", unlockClockAudio, true);
+      window.removeEventListener("keydown", unlockClockAudio, true);
+      window.removeEventListener("touchstart", unlockClockAudio, true);
+    }
+  };
+  window.addEventListener("pointerdown", unlockClockAudio, true);
+  window.addEventListener("keydown", unlockClockAudio, true);
+  window.addEventListener("touchstart", unlockClockAudio, true);
 
   function updateTimers() {
     const now = Date.now();
@@ -369,6 +377,9 @@
       });
       event.copy.hidden = remaining <= 0;
       event.final.hidden = remaining > 0;
+      if (event.kind === "new-year" && activeIndex === 0 && remaining > 0) {
+        playClockTick(values.seconds);
+      }
     });
     syncFireworks();
   }
