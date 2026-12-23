@@ -234,3 +234,45 @@ html body #glavni-sadrzaj #zona-za-ucesnike .participant-action:hover{
  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action{padding:17px 15px!important;box-shadow:4px 4px 0 rgba(0,0,0,.28)!important}
 }
 @media(prefers-reduced-motion:reduce){html body #glavni-sadrzaj #zona-za-ucesnike .participant-action{transition:none!important}}
+
+
+/* Mobile stability fix: keep the entire participant poster anchored in the page flow. */
+@media(max-width:760px){
+  html body #glavni-sadrzaj #zona-za-ucesnike.participant-zone,
+  html body #glavni-sadrzaj #zona-za-ucesnike.participant-zone:hover,
+  html body #glavni-sadrzaj #zona-za-ucesnike.participant-zone:active,
+  html body #glavni-sadrzaj #zona-za-ucesnike.participant-zone:focus-within{
+    display:block!important;
+    position:relative!important;
+    inset:auto!important;
+    left:auto!important;right:auto!important;
+    width:calc(100% - 28px)!important;
+    max-width:1180px!important;
+    min-width:0!important;
+    margin:18px auto 28px!important;
+    box-sizing:border-box!important;
+    transform:none!important;
+    translate:none!important;
+    rotate:none!important;
+    animation:none!important;
+    transition:none!important;
+    scroll-snap-align:none!important;
+    overflow:visible!important;
+  }
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-zone-heading,
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-shortcuts,
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-quick-nav,
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action{
+    transform:none!important;
+    translate:none!important;
+    animation:none!important;
+    transition:none!important;
+    scroll-snap-align:none!important;
+  }
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action:hover,
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action:active,
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action:focus{
+    transform:none!important;
+    translate:none!important;
+  }
+}
