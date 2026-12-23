@@ -42,9 +42,9 @@ try {
     assert.equal(organizer.headingColor, "rgb(19, 47, 67)", viewport.name + ": organizer heading uses the new ink color");
     assert.equal(organizer.copyBackground, "rgba(0, 0, 0, 0)", viewport.name + ": superseded dark copy panel is removed");
     if (viewport.mobile) {
-      assert.equal(organizer.columns.trim().split(/\\s+/).length, 1, "mobile: organizer stacks into one column");
+      assert.equal(organizer.columns.trim().split(/\s+/).length, 1, "mobile: organizer stacks into one column");
     } else {
-      assert.equal(organizer.columns.trim().split(/\\s+/).length, 2, "desktop: organizer retains the photo-and-copy split");
+      assert.equal(organizer.columns.trim().split(/\s+/).length, 2, "desktop: organizer retains the photo-and-copy split");
     }
 
     const trigger = viewport.mobile ? "#nav-a11y-open" : "#nav-a11y-open-desktop";
