@@ -20,21 +20,11 @@ try {
     assert.ok(response?.ok(), width + "px: homepage loads");
 
     const launcher = page.locator("#wishes-launcher");
-    const dismiss = page.locator("#wishes-launcher-dismiss");
     assert.ok(await launcher.isVisible(), width + "px: wishes launcher is visible on load");
     assert.equal(await page.locator("#snow-globe-overlay").count(), 0, width + "px: removed snow globe is not rendered");
     assert.notEqual(await page.evaluate(() => getComputedStyle(document.documentElement).overflowY), "hidden", width + "px: page scrolling is not locked");
 
-    if (width <= 900) {
-      assert.equal(await dismiss.isVisible(), false, width + "px: floating dismiss control is hidden on phones");
-    } else {
-      assert.ok(await dismiss.isVisible(), width + "px: dismiss control remains available on desktop");
-      await dismiss.click({ force: true });
-      await page.waitForFunction(() => document.querySelector("#wishes-launcher")?.hidden === true);
-      assert.equal(await dismiss.evaluate(node => node.hidden), true, width + "px: dismiss control hides the floating launcher");
-      await page.reload({ waitUntil: "domcontentloaded" });
-      await page.waitForFunction(() => document.querySelector("#wishes-launcher")?.hidden === false);
-    }
+    assert.equal(await page.locator("#wishes-launcher-dismiss").count(), 0, width + "px: inactive dismiss control is not rendered");
 
     assert.ok(await launcher.isVisible(), width + "px: launcher remains available");
     assert.equal(await page.locator(".wishes-tuzla-hero img").getAttribute("alt"), "Panonska jezera i panorama Tuzle");
