@@ -15119,3 +15119,6 @@ html[data-palette="dark"] .steps-grid-six .step-card h3 {
 
 /* Native hidden state must override legacy table-row display declarations. */
 html body table tbody tr[hidden]{display:none!important}
+
+/* Preserve the native hidden state for filtered leaderboard rows. The winter edition skin sets display:table-row on every row, so explicitly override it here in the critical stylesheet. */
+html body #poredak .leaderboard-table tbody tr[hidden]{display:none!important}
