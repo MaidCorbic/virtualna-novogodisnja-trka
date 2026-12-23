@@ -425,13 +425,18 @@ function mount({ invoke, sessionToken }) {
   const rosterHeading = el("div", "race-chat-roster-heading");
   rosterHeading.append(el("strong", "", "Učesnici trke"), el("small", "", "Prisustvo uživo"));
   const rosterCount = el("span", "race-chat-roster-count", "—");
+  const rosterSearch = el("input", "race-chat-roster-search");
+  rosterSearch.type = "search";
+  rosterSearch.placeholder = "Pretraži učesnike…";
+  rosterSearch.setAttribute("aria-label", "Pretraži aktivne učesnike po imenu ili startnom broju");
+  rosterSearch.autocomplete = "off";
   const rosterList = el("div", "race-chat-roster-list");
   rosterList.setAttribute("aria-live", "polite");
   rosterList.append(el("p", "race-chat-roster-empty", "Učitavamo aktivne učesnike…"));
   const organizerInfo = el("section", "race-chat-organizer-info");
   organizerInfo.append(el("strong", "", "Organizatori"),
     el("p", "", "Objave organizatora u razgovoru imaju posebnu oznaku. Online status organizatora nije dostupan u ovom prikazu."));
-  rightSidebar.append(rosterHeading, rosterCount, rosterList, organizerInfo);
+  rightSidebar.append(rosterHeading, rosterCount, rosterSearch, rosterList, organizerInfo);
   desktopLayout.append(leftSidebar, conversationCanvas, rightSidebar);
 
   const pinned = originalPinnedNode;
@@ -614,12 +619,27 @@ function mount({ invoke, sessionToken }) {
     else dmStartButton.focus({ preventScroll: true });
   }
 
+  let onlineRosterEntries = [];
   function renderOnlineParticipants(participants) {
+    onlineRosterEntries = Array.isArray(participants) ? participants : [];
+    rosterCount.textContent = String(onlineRosterEntries.length);
+    renderFilteredOnlineParticipants();
+  }
+
+  function renderFilteredOnlineParticipants() {
     rosterList.replaceChildren();
-    const entries = Array.isArray(participants) ? participants : [];
-    rosterCount.textContent = String(entries.length);
-    if (!entries.length) {
+    const query = rosterSearch.value.trim().toLocaleLowerCase();
+    const entries = onlineRosterEntries.filter(participant =>
+      [participant.label, participant.bib_number].some(value =>
+        String(value || "").toLocaleLowerCase().includes(query)
+      )
+    );
+    if (!onlineRosterEntries.length) {
       rosterList.append(el("p", "race-chat-roster-empty", "Trenutno nema drugih aktivnih učesnika."));
+      return;
+    }
+    if (!entries.length) {
+      rosterList.append(el("p", "race-chat-roster-empty", "Nema učesnika koji odgovaraju pretrazi."));
       return;
     }
     for (const participant of entries) {
@@ -653,6 +673,8 @@ function mount({ invoke, sessionToken }) {
       rosterList.append(button);
     }
   }
+
+  rosterSearch.addEventListener("input", renderFilteredOnlineParticipants);
 
   async function heartbeat() {
     if (isAborted() || document.hidden || panel.hidden) return;
