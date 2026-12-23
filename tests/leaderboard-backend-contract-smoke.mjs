@@ -44,7 +44,7 @@ assert.match(achievementCss, /\.participant-badge\.is-legendary:after\{content:"
   "legendary medals have a distinct label");
 assert.ok(!indexHtml.includes("\\n  <link rel=\"stylesheet\""),
   "homepage head does not contain a visible literal backslash-n before stylesheet links");
-assert.ok(indexHtml.includes("support-dates.css?v=20261223-03"),
+assert.ok(indexHtml.includes("support-dates.css?v=20261223-08"),
   "homepage loads the refreshed date-section stylesheet");
 assert.ok(indexHtml.includes("registration-opening-contrast.css?v=20261223-01"),
   "final registration contrast stylesheet is loaded after the other page styles");
