@@ -2027,3 +2027,100 @@ html body #provjera-statusa.participant-status-card > #participant-status-messag
  #organizator .organizer-subsection.panel-is-collapsed .panel-collapse-toggle{position:absolute!important;top:50%!important;right:10px!important;margin:0!important}
  #organizator .organizer-subsection.panel-is-collapsed .organizer-subsection-heading{max-width:calc(100% - 122px)!important;margin:7px 0 0!important}
 }
+
+/* ORGANIZER RUN STORY — swipeable street-art mini-card carousel. */
+#organizator .organizer-stats-subsection{
+  border-left-color:#48dfd0!important;
+  background:linear-gradient(145deg,rgba(72,223,208,.055),rgba(199,243,74,.025)),rgba(5,17,24,.5)!important
+}
+#organizator .organizer-run-carousel{min-width:0!important;margin:8px 0 2px!important}
+#organizator .organizer-run-carousel-top{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;
+ margin:0 0 13px!important
+}
+#organizator .organizer-run-carousel-top>span{
+ color:#c7f34a!important;font:950 8px/1.3 Inter,sans-serif!important;letter-spacing:.16em!important
+}
+#organizator .organizer-run-carousel-controls{display:flex!important;align-items:center!important;gap:7px!important}
+#organizator .organizer-run-carousel-count{
+ min-width:46px!important;color:#fff!important;font:950 10px/1 Inter,sans-serif!important;text-align:center!important
+}
+#organizator .organizer-run-carousel-count i{color:#81969d!important;font-style:normal!important}
+#organizator .organizer-run-arrow{
+ display:grid!important;place-items:center!important;width:34px!important;height:32px!important;
+ border:2px solid #101719!important;border-radius:3px 9px 3px 9px!important;
+ background:#48dfd0!important;color:#101719!important;font:950 17px/1 Inter,sans-serif!important;
+ box-shadow:3px 3px 0 #080f12!important;cursor:pointer!important;transition:transform .18s ease,box-shadow .18s ease!important
+}
+#organizator .organizer-run-arrow:hover{transform:translate(-2px,-2px)!important;box-shadow:5px 5px 0 #080f12!important}
+#organizator .organizer-run-arrow:disabled{opacity:.35!important;cursor:not-allowed!important;transform:none!important;box-shadow:1px 1px 0 #080f12!important}
+#organizator .organizer-run-track{
+ display:grid!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,calc((100% - 20px)/2.25))!important;
+ gap:11px!important;overflow-x:auto!important;overscroll-behavior-x:contain!important;
+ scroll-snap-type:x mandatory!important;scroll-behavior:smooth!important;
+ scrollbar-width:thin!important;scrollbar-color:#48dfd0 rgba(255,255,255,.08)!important;
+ padding:5px 5px 13px!important;margin:0 -5px!important;outline-offset:4px!important
+}
+#organizator .organizer-run-track::-webkit-scrollbar{height:6px!important}
+#organizator .organizer-run-track::-webkit-scrollbar-track{background:rgba(255,255,255,.08)!important;border-radius:8px!important}
+#organizator .organizer-run-track::-webkit-scrollbar-thumb{background:#48dfd0!important;border-radius:8px!important}
+#organizator .organizer-run-card{
+ position:relative!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ min-width:0!important;min-height:214px!important;padding:14px 13px 16px!important;
+ overflow:hidden!important;scroll-snap-align:start!important;
+ border:1px solid rgba(255,255,255,.2)!important;border-bottom:5px solid var(--run-accent)!important;
+ border-radius:3px 13px 3px 13px!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025))!important;
+ box-shadow:4px 5px 0 rgba(0,0,0,.24)!important
+}
+#organizator .organizer-run-card:before{
+ content:"";position:absolute!important;inset:0 0 auto!important;height:5px!important;
+ background:repeating-linear-gradient(135deg,var(--run-accent) 0 9px,transparent 9px 16px)!important;opacity:.95!important
+}
+#organizator .organizer-run-card.run-card-lime{--run-accent:#c7f34a}
+#organizator .organizer-run-card.run-card-aqua{--run-accent:#48dfd0}
+#organizator .organizer-run-card.run-card-pink{--run-accent:#ff6e9e}
+#organizator .organizer-run-card.run-card-orange{--run-accent:#ffb454}
+#organizator .organizer-run-card.run-card-violet{--run-accent:#b49aff}
+#organizator .organizer-run-card-index{
+ margin:3px 0 16px!important;color:var(--run-accent)!important;
+ font:950 7px/1.3 Inter,sans-serif!important;letter-spacing:.13em!important
+}
+#organizator .organizer-run-card>strong{
+ display:block!important;margin:0 0 10px!important;color:var(--run-accent)!important;
+ font:950 clamp(27px,3vw,39px)/.95 Sora,Inter,sans-serif!important;letter-spacing:-.07em!important;
+ white-space:nowrap!important
+}
+#organizator .organizer-run-card>strong>span{font-size:.62em!important;letter-spacing:-.03em!important}
+#organizator .organizer-run-card>strong.run-card-time{font-size:clamp(23px,2.7vw,34px)!important}
+#organizator .organizer-run-card h4{
+ margin:0 0 7px!important;color:#fff!important;font:900 10px/1.35 Sora,Inter,sans-serif!important
+}
+#organizator .organizer-run-card p{
+ margin:0!important;color:#c4d3d9!important;font:500 9px/1.65 Inter,sans-serif!important
+}
+#organizator .organizer-run-card-mark{
+ margin:auto 0 0 auto!important;padding-top:8px!important;color:var(--run-accent)!important;
+ font:950 17px/1 Inter,sans-serif!important
+}
+#organizator .organizer-run-carousel-hint{
+ display:flex!important;align-items:center!important;gap:8px!important;margin:7px 0 0!important;
+ color:#91a7ad!important;font:850 7px/1.4 Inter,sans-serif!important;letter-spacing:.14em!important
+}
+#organizator .organizer-run-carousel-hint>span{
+ width:23px!important;height:2px!important;background:#c7f34a!important;box-shadow:4px 0 0 #48dfd0!important
+}
+@media(max-width:640px){
+ #organizator .organizer-run-carousel-top{align-items:flex-start!important}
+ #organizator .organizer-run-track{grid-auto-columns:minmax(0,78%)!important;gap:10px!important}
+ #organizator .organizer-run-card{min-height:190px!important;padding:14px 13px!important}
+ #organizator .organizer-run-card-index{margin-bottom:13px!important}
+ #organizator .organizer-run-card>strong{font-size:34px!important}
+ #organizator .organizer-run-card>strong.run-card-time{font-size:28px!important}
+ #organizator .organizer-run-card h4{font-size:11px!important}
+ #organizator .organizer-run-card p{font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #organizator .organizer-run-track{scroll-behavior:auto!important}
+ #organizator .organizer-run-arrow{transition:none!important}
+}
