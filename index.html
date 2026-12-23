@@ -1807,7 +1807,20 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
         <section class="public-leaderboard" id="poredak" aria-labelledby="leaderboard-title">
           <div class="leaderboard-heading">
             <div><span class="section-kicker">JAVNI POREDAK</span><h3 id="leaderboard-title">Poredak učesnika</h3></div>
-            <div class="leaderboard-controls"><span class="leaderboard-sort-label" data-leaderboard-sort-label>Rangiraj prema</span><div class="leaderboard-sort-switch" role="group" aria-label="Način rangiranja"><button type="button" class="leaderboard-sort-option is-active" data-leaderboard-sort="km" aria-pressed="true">Kilometrima</button><button type="button" class="leaderboard-sort-option" data-leaderboard-sort="activities" aria-pressed="false">Broju aktivnosti</button></div><span class="leaderboard-state" data-leaderboard-state>Privremeni poredak</span></div>
+            <span class="leaderboard-state" data-leaderboard-state>Privremeni poredak</span>
+          </div>
+          <div class="leaderboard-filter-bar" aria-label="Filter i način rangiranja učesnika">
+            <div class="leaderboard-filter-copy">
+              <span class="leaderboard-filter-eyebrow">PRILAGODI POREDAK</span>
+              <span class="leaderboard-filter-title">Prikaži rangiranje prema</span>
+            </div>
+            <div class="leaderboard-controls">
+              <span class="leaderboard-sort-label" data-leaderboard-sort-label>Rangiraj prema</span>
+              <div class="leaderboard-sort-switch" role="group" aria-label="Način rangiranja">
+                <button type="button" class="leaderboard-sort-option leaderboard-sort-option--km is-active" data-leaderboard-sort="km" aria-pressed="true"><span class="leaderboard-sort-icon" aria-hidden="true">↗</span><span>Kilometrima</span></button>
+                <button type="button" class="leaderboard-sort-option leaderboard-sort-option--activities" data-leaderboard-sort="activities" aria-pressed="false"><span class="leaderboard-sort-icon" aria-hidden="true">≋</span><span>Broju aktivnosti</span></button>
+              </div>
+            </div>
           </div>
 
 <p class="leaderboard-status" data-leaderboard-status role="status" aria-live="polite">Učitavanje poretka…</p>
