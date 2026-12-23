@@ -2783,11 +2783,54 @@ html[data-palette="dark"] #registracijski-obrazac .registration-field>span{color
 
         <div class="organizer-subsection organizer-stats-subsection">
           <h3 class="organizer-subsection-heading">KILOMETRI KOJI SU OBILJEŽILI PUT</h3>
-        <div class="organizer-run-stats" aria-label="Trkački put Maida Čorbića">
-          <div class="organizer-run-stat"><strong>5K</strong><span>prva cestovna trka</span></div>
-          <div class="organizer-run-stat"><strong>22,5K</strong><span>Gračanica Trail</span></div>
-          <div class="organizer-run-stat"><strong>42,2K</strong><span>prvi maraton · Tuzla</span></div>
-        </div>
+        <div class="organizer-run-carousel" aria-label="Trkački put Maida Čorbića">
+          <div class="organizer-run-carousel-top">
+            <span>LISTAJ KROZ TRKAČKI PUT</span>
+            <div class="organizer-run-carousel-controls">
+              <span class="organizer-run-carousel-count" aria-live="polite">01 <i>/ 05</i></span>
+              <button type="button" class="organizer-run-arrow" data-run-prev aria-label="Prethodna kartica">←</button>
+              <button type="button" class="organizer-run-arrow" data-run-next aria-label="Sljedeća kartica">→</button>
+            </div>
+          </div>
+          <div class="organizer-run-track" id="organizer-run-track" tabindex="0" aria-label="Kartice sa trkačkim dostignućima; možeš ih listati vodoravno">
+            <article class="organizer-run-card run-card-lime">
+              <span class="organizer-run-card-index">01 / CESTA</span>
+              <strong>5<span>K</span></strong>
+              <h4>Prvi cestovni koraci</h4>
+              <p>Prvih pet kilometara na Tuzlanskom maratonu — početak puta koji se nastavio novim izazovima.</p>
+              <span class="organizer-run-card-mark" aria-hidden="true">↗</span>
+            </article>
+            <article class="organizer-run-card run-card-aqua">
+              <span class="organizer-run-card-index">02 / POLUMARATON</span>
+              <strong>21,1<span>K</span></strong>
+              <h4>Jablanica · ispod 2 sata</h4>
+              <p>Polumaratonska distanca završena za manje od dva sata.</p>
+              <span class="organizer-run-card-mark" aria-hidden="true">↗</span>
+            </article>
+            <article class="organizer-run-card run-card-pink">
+              <span class="organizer-run-card-index">03 / TRAIL</span>
+              <strong>22,5<span>K</span></strong>
+              <h4>Gračanica Trail</h4>
+              <p>Trail izazov koji je donio novo iskustvo i drugačiji teren.</p>
+              <span class="organizer-run-card-mark" aria-hidden="true">↗</span>
+            </article>
+            <article class="organizer-run-card run-card-orange">
+              <span class="organizer-run-card-index">04 / MARATON</span>
+              <strong>42,2<span>K</span></strong>
+              <h4>Prvi maraton · Tuzla</h4>
+              <p>Oktobar 2025. — prvi završeni maraton u rodnom gradu.</p>
+              <span class="organizer-run-card-mark" aria-hidden="true">↗</span>
+            </article>
+            <article class="organizer-run-card run-card-violet">
+              <span class="organizer-run-card-index">05 / VRIJEME NA CILJU</span>
+              <strong class="run-card-time">5:02<span>:27</span></strong>
+              <h4>Do cilja, svojim tempom</h4>
+              <p>Maraton je završen za 5 sati, 2 minute i 27 sekundi — dokaz istrajnosti, ne trke s drugima.</p>
+              <span class="organizer-run-card-mark" aria-hidden="true">✳</span>
+            </article>
+          </div>
+          <div class="organizer-run-carousel-hint"><span></span> POVUCI KARTICE LIJEVO ILI DESNO</div>
+        </div></div>
         </div>
 
         <div class="organizer-subsection organizer-links-subsection">
@@ -3379,5 +3422,42 @@ html[data-palette="dark"] #registracijski-obrazac .registration-field>span{color
 
   <script type="module" src="./wishes.js?v=20261223-09"></script>
 
+
+<script id="organizer-run-carousel-script">
+(() => {
+ const init = () => {
+  const track = document.getElementById("organizer-run-track");
+  if (!track || track.dataset.carouselReady) return;
+  track.dataset.carouselReady = "1";
+  const cards = [...track.querySelectorAll(".organizer-run-card")];
+  const root = track.closest(".organizer-stats-subsection");
+  const prev = root?.querySelector("[data-run-prev]");
+  const next = root?.querySelector("[data-run-next]");
+  const count = root?.querySelector(".organizer-run-carousel-count");
+  if (!cards.length || !prev || !next || !count) return;
+  const update = () => {
+   const nearest = cards.reduce((best, card, index) => {
+    const distance = Math.abs(card.offsetLeft - track.scrollLeft - track.offsetLeft);
+    return distance < best.distance ? {index, distance} : best;
+   }, {index:0,distance:Infinity}).index;
+   count.innerHTML = String(nearest + 1).padStart(2,"0") + " <i>/ " + String(cards.length).padStart(2,"0") + "</i>";
+   prev.disabled = track.scrollLeft <= 3;
+   next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 3;
+  };
+  const move = direction => {
+   const card = cards[0];
+   const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+   track.scrollBy({left:direction * (card.getBoundingClientRect().width + gap),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  };
+  prev.addEventListener("click", () => move(-1));
+  next.addEventListener("click", () => move(1));
+  track.addEventListener("scroll", update, {passive:true});
+  window.addEventListener("resize", update, {passive:true});
+  update();
+ };
+ if(document.readyState === "loading") document.addEventListener("DOMContentLoaded",init,{once:true});
+ else init();
+})();
+</script>
 </body>
 </html>
