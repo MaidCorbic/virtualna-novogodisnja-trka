@@ -639,3 +639,25 @@ html body #glavni-sadrzaj #pocetak .hero-timeline-list li p {
     padding: 12px 12px 13px !important;
   }
 }
+
+/* Explicitly reset the desktop grid placement on mobile: stack date then copy. */
+@media (max-width: 640px) {
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list li {
+    grid-template-columns: minmax(0,1fr) !important;
+    grid-template-rows: auto auto !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-date {
+    position: static !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    justify-self: start !important;
+    align-self: start !important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list li p {
+    position: static !important;
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    justify-self: stretch !important;
+    align-self: start !important;
+  }
+}
