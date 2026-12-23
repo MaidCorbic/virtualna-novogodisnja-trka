@@ -94,7 +94,7 @@ async function runViewport(viewport, label) {
       assert.equal(await page.locator(".race-chat-dm-main").isVisible(), false,
         label + ": mobile list view hides the thread");
       await page.locator(".race-chat-dm-open").click();
-      await page.locator(".race-chat-dm-message").waitFor({ state: "visible" });
+      await page.locator(".race-chat-dm-message").first().waitFor({ state: "visible" });
     } else {
       const layout = await page.locator(".race-chat-dm-layout").evaluate(node => ({
         display: getComputedStyle(node).display,
