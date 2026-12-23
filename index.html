@@ -71,8 +71,8 @@
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./participant-sections.css?v=20261207-09"><noscript><link rel="stylesheet" href="./participant-sections.css?v=20261207-09"></noscript>
   <noscript><link rel="stylesheet" href="./participant-sections.css?v=20261207-09"></noscript><link rel="stylesheet" media="print" onload="this.media='all'" href="./community-layout.css?v=20261219-05"><noscript><link rel="stylesheet" href="./community-layout.css?v=20261219-05"></noscript>
   <noscript><link rel="stylesheet" href="./community-layout.css?v=20261219-05"></noscript>
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="./support-dates.css?v=20261223-07"><noscript><link rel="stylesheet" href="./support-dates.css?v=20261223-07"></noscript>
-  <noscript><link rel="stylesheet" href="./support-dates.css?v=20261223-07"></noscript>
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="./support-dates.css?v=20261223-08"><noscript><link rel="stylesheet" href="./support-dates.css?v=20261223-08"></noscript>
+  <noscript><link rel="stylesheet" href="./support-dates.css?v=20261223-08"></noscript>
   <link rel="stylesheet" media="print" onload="this.media='all'" href="./support-redesign.css?v=20261216-03"><noscript><link rel="stylesheet" href="./support-redesign.css?v=20261216-03"></noscript>
   <noscript><link rel="stylesheet" href="./support-redesign.css?v=20261216-03"></noscript>
   <link rel="stylesheet" href="./interface-finish.css?v=20261216-03">
@@ -826,12 +826,35 @@ html body #aktivnosti.activities-premium .activity-heading-premium .section-kick
         <span id="race-temporary-lock-countdown">Pristup se otključava u 21:15</span>
       </div>
       <p class="race-temporary-lock-foot">Hvala na razumijevanju.</p>
+      <a class="race-temporary-lock-admin" href="./admin.html">Prijava administratora</a>
     </div>
   </div>
-  <script id="race-temporary-lock-script">
-  (() => {
+  <script type="module" id="race-temporary-lock-script">
+  import { raceSupabase } from './supabase-client.js';
+  (async () => {
     const lock = document.getElementById('race-temporary-lock');
     if (!lock) return;
+    // Only authenticated event administrators with the required MFA assurance may bypass the public lock.
+    try {
+      const { data: sessionData, error: sessionError } = await raceSupabase.auth.getSession();
+      if (sessionError) throw sessionError;
+      const user = sessionData?.session?.user;
+      if (user) {
+        const { data: assurance, error: assuranceError } = await raceSupabase.auth.mfa.getAuthenticatorAssuranceLevel();
+        if (assuranceError) throw assuranceError;
+        const mfaSatisfied = assurance?.nextLevel !== 'aal2' || assurance?.currentLevel === 'aal2';
+        if (mfaSatisfied) {
+          const { data: isAdmin, error: adminError } = await raceSupabase.rpc('is_event_admin');
+          if (!adminError && isAdmin === true) {
+            lock.remove();
+            document.documentElement.classList.remove('race-temporary-lock-active');
+            return;
+          }
+        }
+      }
+    } catch (error) {
+      console.warn('Admin access check unavailable; keeping the public access notice active.', error);
+    }
     const zone = 'Europe/Sarajevo';
     const parts = new Intl.DateTimeFormat('en-GB', {
       timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit',
