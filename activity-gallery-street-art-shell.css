@@ -130,3 +130,45 @@ html body #activity-gallery .activity-gallery-controls button[data-gallery-shuff
     font-size:19px!important;
   }
 }
+
+/* Final gallery control override: white lettering and right alignment on all screens. */
+html body section#activity-gallery .activity-gallery-controls{
+  display:flex!important;
+  justify-content:flex-end!important;
+  align-items:center!important;
+  width:100%!important;
+  margin-left:auto!important;
+  margin-right:0!important;
+  text-align:right!important;
+}
+html body section#activity-gallery .activity-gallery-controls button[data-gallery-shuffle]{
+  margin-left:auto!important;
+  margin-right:0!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+html body section#activity-gallery .activity-gallery-controls button[data-gallery-shuffle] span:not(.gallery-shuffle-icon){
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  text-shadow:1px 1px 0 #101923,2px 2px 0 rgba(255,110,158,.75)!important;
+}
+html body section#activity-gallery .activity-gallery-load-more{
+  display:block!important;
+  width:max-content!important;
+  max-width:100%!important;
+  margin:8px 0 4px auto!important;
+  margin-left:auto!important;
+  margin-right:0!important;
+  text-align:center!important;
+}
+@media(max-width:760px){
+  html body section#activity-gallery .activity-gallery-controls{
+    justify-content:flex-end!important;
+  }
+  html body section#activity-gallery .activity-gallery-controls button[data-gallery-shuffle],
+  html body section#activity-gallery .activity-gallery-load-more{
+    margin-left:auto!important;
+    margin-right:0!important;
+  }
+}
+
