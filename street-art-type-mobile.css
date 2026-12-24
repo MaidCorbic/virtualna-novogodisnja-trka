@@ -860,3 +860,67 @@ html body main .extended-countdown-section .extended-countdown-copy{
     box-shadow:4px 4px 0 #54203f,6px 6px 0 #48dfd0!important;
   }
 }
+
+
+/* GRAPHIC EDITORIAL REDESIGN — replace the pink dotted intro with a bold mural panel. */
+html body main .extended-countdown-section .countdown-intro{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  border:2px solid #17243b!important;border-radius:6px 20px 6px 20px!important;
+  background:
+    linear-gradient(112deg,transparent 0 69%,rgba(255,91,133,.96) 69% 76%,transparent 76%),
+    linear-gradient(128deg,transparent 0 78%,rgba(199,243,74,.98) 78% 83%,transparent 83%),
+    linear-gradient(145deg,#172b49 0%,#30204f 52%,#54275f 100%)!important;
+  box-shadow:6px 6px 0 #17243b,10px 10px 0 #ff6685!important;
+}
+html body main .extended-countdown-section .countdown-intro::before{
+  content:""!important;position:absolute!important;z-index:-1!important;
+  top:-34px!important;right:-30px!important;width:190px!important;height:190px!important;
+  border:18px solid rgba(72,223,208,.88)!important;border-radius:50%!important;
+  box-shadow:inset 0 0 0 13px rgba(255,255,255,.07),0 0 0 10px rgba(255,102,133,.42)!important;
+  opacity:.82!important;pointer-events:none!important;
+}
+html body main .extended-countdown-section .countdown-intro::after{
+  content:"MOVE  /  MAKE IT COUNT"!important;
+  position:absolute!important;right:15px!important;bottom:14px!important;
+  z-index:0!important;padding:6px 9px!important;
+  border:1px solid rgba(255,255,255,.55)!important;border-radius:2px 7px 2px 7px!important;
+  background:#c7f34a!important;color:#17243b!important;
+  font:950 8px/1 "Sora","Inter",sans-serif!important;letter-spacing:.12em!important;
+  transform:rotate(-2deg)!important;pointer-events:none!important;
+}
+html body main .extended-countdown-section .countdown-intro h2{
+  position:relative!important;z-index:1!important;max-width:13ch!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-weight:950!important;letter-spacing:-.055em!important;
+  text-shadow:3px 3px 0 rgba(0,0,0,.25)!important;
+}
+html body main .extended-countdown-section .countdown-intro h2 em{
+  color:#c7f34a!important;-webkit-text-fill-color:#c7f34a!important;
+  font-style:normal!important;
+}
+html body main .extended-countdown-section .extended-countdown-copy{
+  position:relative!important;z-index:1!important;max-width:38ch!important;
+  color:#e8edf8!important;-webkit-text-fill-color:#e8edf8!important;
+}
+html body main .extended-countdown-section .extended-countdown-cta{
+  position:relative!important;z-index:1!important;
+  border:2px solid #17243b!important;border-radius:3px 11px 3px 11px!important;
+  background:linear-gradient(110deg,#c7f34a 0%,#aeea62 100%)!important;
+  box-shadow:5px 5px 0 #48dfd0!important;
+}
+@media(max-width:760px){
+  html body main .extended-countdown-section .countdown-intro{
+    padding:22px 16px 53px!important;border-radius:5px 15px 5px 15px!important;
+    box-shadow:4px 4px 0 #17243b,7px 7px 0 #ff6685!important;
+  }
+  html body main .extended-countdown-section .countdown-intro::before{
+    top:-44px!important;right:-56px!important;width:155px!important;height:155px!important;
+    border-width:14px!important;opacity:.7!important;
+  }
+  html body main .extended-countdown-section .countdown-intro::after{
+    right:12px!important;bottom:12px!important;font-size:7px!important;
+  }
+  html body main .extended-countdown-section .countdown-intro h2{
+    max-width:12ch!important;font-size:clamp(29px,7.6vw,38px)!important;
+  }
+}
