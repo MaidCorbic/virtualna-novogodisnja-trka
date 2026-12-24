@@ -2392,6 +2392,42 @@ html body #prijavi-problem.issue-report-section{
  #prijavi-problem #issue-report-form .contact-field :is(input:not([type=file]),select,textarea){font-size:13px!important}
 }
 @media(prefers-reduced-motion:reduce){#prijavi-problem #issue-report-form .contact-submit{transition:none!important}}
+
+/* Readability boost for the “Svaki problem ima rješenje” panel. */
+#prijavi-problem .issue-art-side{
+ padding:clamp(24px,3vw,34px)!important
+}
+#prijavi-problem .issue-art-side h3{
+ max-width:12ch!important;
+ font-size:clamp(29px,3.2vw,40px)!important;
+ line-height:1.08!important;letter-spacing:-.035em!important;
+ text-wrap:balance!important
+}
+#prijavi-problem .issue-art-side>p{
+ font-size:clamp(14px,1.2vw,16px)!important;
+ line-height:1.8!important;font-weight:600!important;
+ color:#f0f5f8!important;-webkit-text-fill-color:#f0f5f8!important
+}
+#prijavi-problem .issue-art-side ul{gap:14px!important;margin-top:24px!important}
+#prijavi-problem .issue-art-side li{
+ gap:11px!important;font-size:clamp(12px,1vw,14px)!important;
+ line-height:1.65!important;font-weight:700!important;color:#fff!important;
+ -webkit-text-fill-color:#fff!important
+}
+#prijavi-problem .issue-art-side li span{
+ flex:0 0 auto!important;font-size:12px!important
+}
+@media(max-width:800px){
+ #prijavi-problem .issue-art-side h3{max-width:none!important;font-size:clamp(28px,6vw,36px)!important}
+ #prijavi-problem .issue-art-side>p{font-size:14px!important}
+ #prijavi-problem .issue-art-side li{font-size:12px!important}
+}
+@media(max-width:560px){
+ #prijavi-problem .issue-art-side{padding:22px 17px!important}
+ #prijavi-problem .issue-art-side h3{font-size:29px!important;line-height:1.1!important}
+ #prijavi-problem .issue-art-side>p{font-size:14px!important;line-height:1.75!important}
+ #prijavi-problem .issue-art-side li{font-size:13px!important;line-height:1.65!important}
+}
 </style></head>
 <body>
 
