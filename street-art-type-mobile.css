@@ -810,3 +810,25 @@ html body main .extended-countdown-section .countdown-unit small{
   html body main .extended-countdown-section .countdown-unit{min-height:80px!important}
   html body main .extended-countdown-section .extended-countdown-remaining{font-size:8px!important}
 }
+
+
+/* Restore the small EXTRA TIME badge above the extended-deadline panel. */
+html body main .extended-countdown-section::before{
+  content:"EXTRA TIME  /  2027"!important;
+  position:absolute!important;z-index:5!important;
+  top:9px!important;right:14px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:29px!important;padding:7px 12px!important;
+  border:1.5px solid #173248!important;border-radius:4px 10px 4px 10px!important;
+  background:linear-gradient(120deg,#ffb6df 0%,#ffc9a8 100%)!important;
+  color:#38204a!important;-webkit-text-fill-color:#38204a!important;
+  font:950 9px/1 "Sora","Inter",sans-serif!important;letter-spacing:.13em!important;
+  box-shadow:3px 3px 0 #48dfd0!important;transform:rotate(1deg)!important;
+  pointer-events:none!important;
+}
+@media(max-width:760px){
+  html body main .extended-countdown-section::before{
+    top:8px!important;right:10px!important;min-height:25px!important;
+    padding:6px 9px!important;font-size:8px!important;
+  }
+}
