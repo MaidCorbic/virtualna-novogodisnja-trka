@@ -96,3 +96,37 @@ html body #activity-gallery .activity-gallery-load-more[hidden]{display:none!imp
 @media(forced-colors:active){
   html{scrollbar-color:auto}
 }
+
+
+/* Street-art typography for the shuffle action. */
+html body #activity-gallery .activity-gallery-controls button[data-gallery-shuffle],
+html body #activity-gallery .activity-gallery-controls button[data-gallery-shuffle] span:not(.gallery-shuffle-icon){
+  font-family:"Bangers",Impact,sans-serif!important;
+  font-size:21px!important;
+  font-weight:400!important;
+  letter-spacing:.075em!important;
+  line-height:1!important;
+  text-transform:uppercase!important;
+  color:#101923!important;
+  -webkit-text-fill-color:#101923!important;
+  text-shadow:1px 1px 0 #fff,2px 2px 0 rgba(255,110,158,.75)!important;
+}
+html body #activity-gallery .activity-gallery-controls button[data-gallery-shuffle]{
+  min-height:52px!important;
+  padding:2px 24px!important;
+  transform:rotate(-1deg)!important;
+}
+html body #activity-gallery .activity-gallery-controls button[data-gallery-shuffle]:hover{
+  transform:rotate(1deg) translateY(-2px)!important;
+}
+html body #activity-gallery .activity-gallery-controls button[data-gallery-shuffle] .gallery-shuffle-icon{
+  font-family:Inter,system-ui,sans-serif!important;
+  font-size:22px!important;
+  text-shadow:none!important;
+}
+@media(max-width:760px){
+  html body #activity-gallery .activity-gallery-controls button[data-gallery-shuffle],
+  html body #activity-gallery .activity-gallery-controls button[data-gallery-shuffle] span:not(.gallery-shuffle-icon){
+    font-size:19px!important;
+  }
+}
