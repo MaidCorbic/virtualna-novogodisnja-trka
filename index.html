@@ -2222,7 +2222,177 @@ html body footer.site-footer .footer-bottom #footer-updated-date{
  html body footer.site-footer nav.footer-column a{transition:none!important}
 }
 </style>
-</head>
+
+<style id="issue-report-street-art">
+/* Rebuilt issue-report visual system; form IDs and submission contract remain intact. */
+html body #prijavi-problem.issue-report-section{
+ position:relative!important;isolation:isolate!important;box-sizing:border-box!important;
+ width:100%!important;max-width:none!important;margin:0!important;padding:clamp(35px,6vw,82px) 0!important;
+ overflow:hidden!important;background:
+ radial-gradient(circle at 9% 12%,rgba(72,223,208,.18) 0 2px,transparent 3px) 0 0/19px 19px,
+ radial-gradient(circle at 91% 76%,rgba(255,110,158,.15) 0 2px,transparent 3px) 0 0/23px 23px,
+ repeating-linear-gradient(132deg,rgba(255,255,255,.035) 0 2px,transparent 2px 16px),
+ linear-gradient(145deg,#071925 0%,#102d3b 48%,#211b37 100%)!important
+}
+#prijavi-problem .issue-art-shell{
+ position:relative!important;box-sizing:border-box!important;width:min(1240px,calc(100% - 44px))!important;
+ margin:0 auto!important;padding:clamp(18px,3vw,34px)!important;
+ border:2px solid #48dfd0!important;border-radius:5px 25px 5px 25px!important;
+ background:rgba(7,17,28,.72)!important;box-shadow:10px 10px 0 #c7f34a,16px 16px 0 rgba(255,110,158,.65)!important
+}
+#prijavi-problem .issue-art-heading{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ min-height:210px!important;box-sizing:border-box!important;padding:clamp(24px,4vw,44px)!important;
+ border:2px solid #080f18!important;border-radius:4px 19px 4px 19px!important;
+ background:
+ repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 15px),
+ linear-gradient(115deg,#26304a 0%,#172c40 60%,#38233e 100%)!important;
+ box-shadow:7px 7px 0 #ff6e9e!important
+}
+#prijavi-problem .issue-art-kicker{
+ display:inline-flex!important;padding:8px 12px!important;border:2px solid #080f18!important;
+ border-radius:3px 10px 3px 10px!important;background:#c7f34a!important;color:#111b25!important;
+ font:950 9px/1.3 Inter,sans-serif!important;letter-spacing:.15em!important;box-shadow:4px 4px 0 #48dfd0!important
+}
+#prijavi-problem .issue-art-heading h2{
+ position:relative!important;z-index:1!important;margin:23px 0 12px!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ font:1000 clamp(38px,7vw,76px)/.94 Sora,Inter,sans-serif!important;letter-spacing:-.07em!important;
+ text-shadow:4px 4px 0 #087e80!important
+}
+#prijavi-problem .issue-art-heading h2 em{color:#ff6e9e!important;-webkit-text-fill-color:#ff6e9e!important;font-style:normal!important}
+#prijavi-problem .issue-art-heading>p{
+ max-width:680px!important;margin:0!important;color:#edf4f7!important;-webkit-text-fill-color:#edf4f7!important;
+ font:600 13px/1.8 Inter,sans-serif!important
+}
+#prijavi-problem .issue-art-stamp{
+ position:absolute!important;right:clamp(20px,4vw,48px)!important;top:28px!important;
+ display:grid!important;place-content:center!important;width:82px!important;height:82px!important;
+ border:3px solid #080f18!important;border-radius:50%!important;background:#ffb454!important;
+ color:#101923!important;font:1000 13px/1.05 Sora,sans-serif!important;text-align:center!important;
+ transform:rotate(9deg)!important;box-shadow:5px 5px 0 #080f18!important
+}
+#prijavi-problem .issue-art-tags{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin-top:20px!important}
+#prijavi-problem .issue-art-tags span{
+ padding:6px 9px!important;border:1px solid rgba(72,223,208,.65)!important;
+ background:rgba(72,223,208,.1)!important;color:#8ff5e9!important;
+ font:900 8px/1.3 Inter,sans-serif!important;letter-spacing:.1em!important
+}
+#prijavi-problem .issue-art-content{
+ display:grid!important;grid-template-columns:minmax(210px,.72fr) minmax(0,1.6fr)!important;
+ gap:clamp(16px,2.5vw,30px)!important;align-items:start!important;margin-top:25px!important
+}
+#prijavi-problem .issue-art-side{
+ position:relative!important;overflow:hidden!important;box-sizing:border-box!important;
+ min-width:0!important;padding:25px 21px!important;border:2px solid #ffb454!important;
+ border-radius:4px 17px 4px 17px!important;background:
+ repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 13px),
+ linear-gradient(145deg,#292c40,#142333)!important;box-shadow:6px 6px 0 #ff6e9e!important
+}
+#prijavi-problem .issue-art-side-number{color:#ffb454!important;font:950 9px/1 Inter,sans-serif!important;letter-spacing:.17em!important}
+#prijavi-problem .issue-art-side h3{
+ margin:17px 0 13px!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ font:1000 clamp(22px,2.5vw,32px)/1.05 Sora,Inter,sans-serif!important;letter-spacing:-.045em!important
+}
+#prijavi-problem .issue-art-side>p{
+ margin:0!important;color:#dce8ef!important;-webkit-text-fill-color:#dce8ef!important;
+ font:550 12px/1.8 Inter,sans-serif!important
+}
+#prijavi-problem .issue-art-side ul{display:grid!important;gap:12px!important;margin:22px 0 0!important;padding:17px 0 0!important;border-top:1px dashed rgba(255,255,255,.25)!important;list-style:none!important}
+#prijavi-problem .issue-art-side li{display:flex!important;gap:9px!important;align-items:flex-start!important;color:#f2f6f8!important;font:650 10px/1.55 Inter,sans-serif!important}
+#prijavi-problem .issue-art-side li span{color:#c7f34a!important;font-weight:950!important}
+#prijavi-problem .issue-art-side-mark{display:block!important;margin-top:20px!important;color:#48dfd0!important;font-size:44px!important;line-height:1!important;text-align:right!important}
+#prijavi-problem .issue-art-form-card{
+ min-width:0!important;margin:0!important;padding:clamp(17px,2.7vw,30px)!important;
+ border:2px solid #48dfd0!important;border-radius:4px 18px 4px 18px!important;
+ background:
+ repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 15px),
+ linear-gradient(145deg,#172d3d,#111c2c)!important;box-shadow:7px 7px 0 #c7f34a!important
+}
+#prijavi-problem .issue-art-form-card .contact-form-top{
+ display:flex!important;justify-content:space-between!important;align-items:center!important;gap:12px!important;
+ margin:0 0 21px!important;padding:0 0 14px!important;border-bottom:2px dashed rgba(72,223,208,.5)!important;
+ background:transparent!important;color:#c7f34a!important;-webkit-text-fill-color:#c7f34a!important;
+ font:950 10px/1.5 Inter,sans-serif!important;letter-spacing:.12em!important
+}
+#prijavi-problem .issue-art-form-card .contact-form-top span{
+ display:grid!important;place-items:center!important;flex:0 0 34px!important;width:34px!important;height:34px!important;
+ border:2px solid #080f18!important;background:#ff6e9e!important;color:#111b25!important;
+ font:1000 19px/1 Sora,sans-serif!important;box-shadow:3px 3px 0 #080f18!important
+}
+#prijavi-problem #issue-report-form{display:grid!important;gap:15px!important;min-width:0!important;text-align:left!important}
+#prijavi-problem #issue-report-form .contact-fields-row{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important
+}
+#prijavi-problem #issue-report-form .contact-field{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;
+ min-width:0!important;margin:0!important;color:#fff!important;text-align:left!important
+}
+#prijavi-problem #issue-report-form .contact-field>span{
+ color:#f4f8fb!important;-webkit-text-fill-color:#f4f8fb!important;
+ font:950 9px/1.5 Inter,sans-serif!important;letter-spacing:.12em!important
+}
+#prijavi-problem #issue-report-form .contact-field :is(input:not([type=file]),select,textarea){
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:51px!important;
+ padding:12px 14px!important;border:2px solid #080f18!important;border-radius:3px 11px 3px 11px!important;
+ background:#f4f0ff!important;color:#152437!important;-webkit-text-fill-color:#152437!important;
+ font:650 13px/1.5 Inter,sans-serif!important;box-shadow:4px 4px 0 #48dfd0!important;text-align:left!important
+}
+#prijavi-problem #issue-report-form .contact-field textarea{min-height:130px!important;resize:vertical!important}
+#prijavi-problem #issue-report-form .contact-field :is(input,textarea)::placeholder{color:#6c7b8b!important;-webkit-text-fill-color:#6c7b8b!important;opacity:1!important}
+#prijavi-problem #issue-report-form .contact-field :is(input,select,textarea):focus{
+ outline:3px solid #ffb454!important;outline-offset:3px!important
+}
+#prijavi-problem #issue-report-form .problem-attachment-field input[type=file]{
+ box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;
+ padding:11px!important;border:1px dashed #48dfd0!important;border-radius:3px 10px 3px 10px!important;
+ background:rgba(72,223,208,.08)!important;color:#f2f7fa!important;-webkit-text-fill-color:#f2f7fa!important
+}
+#prijavi-problem #issue-report-form .attachment-help{
+ display:block!important;color:#c4d3dd!important;-webkit-text-fill-color:#c4d3dd!important;
+ font:550 10px/1.65 Inter,sans-serif!important
+}
+#prijavi-problem #issue-report-form .contact-consent{
+ display:flex!important;align-items:flex-start!important;gap:10px!important;margin:2px 0!important;
+ padding:13px!important;border:1px solid rgba(255,180,84,.45)!important;
+ background:rgba(255,180,84,.08)!important;color:#edf3f6!important;text-align:left!important
+}
+#prijavi-problem #issue-report-form .contact-consent input{flex:0 0 18px!important;width:18px!important;height:18px!important;margin:2px 0 0!important;accent-color:#c7f34a!important}
+#prijavi-problem #issue-report-form .contact-consent span{color:#edf3f6!important;-webkit-text-fill-color:#edf3f6!important;font:550 10px/1.7 Inter,sans-serif!important}
+#prijavi-problem #issue-report-form .contact-consent a{color:#c7f34a!important;-webkit-text-fill-color:#c7f34a!important;font-weight:900!important}
+#prijavi-problem #issue-report-form .contact-submit{
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;
+ width:100%!important;min-height:56px!important;margin:2px 0 0!important;padding:13px 16px!important;
+ border:2px solid #080f18!important;border-radius:3px 13px 3px 13px!important;
+ background:linear-gradient(100deg,#c7f34a,#48dfd0)!important;color:#101923!important;-webkit-text-fill-color:#101923!important;
+ font:1000 10px/1.4 Inter,sans-serif!important;letter-spacing:.1em!important;box-shadow:5px 5px 0 #080f18!important
+}
+#prijavi-problem #issue-report-form .contact-submit:hover:not(:disabled){transform:translate(-2px,-2px)!important;box-shadow:7px 7px 0 #080f18!important}
+#prijavi-problem #issue-report-form .contact-form-status{
+ margin:0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:650 12px/1.6 Inter,sans-serif!important
+}
+@media(max-width:800px){
+ #prijavi-problem .issue-art-shell{width:calc(100% - 28px)!important;padding:15px!important;box-shadow:7px 7px 0 #c7f34a,11px 11px 0 rgba(255,110,158,.65)!important}
+ #prijavi-problem .issue-art-content{grid-template-columns:minmax(0,1fr)!important;gap:17px!important}
+ #prijavi-problem .issue-art-side{padding:20px!important}
+ #prijavi-problem .issue-art-side ul{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+ #prijavi-problem .issue-art-side li{font-size:9px!important}
+}
+@media(max-width:560px){
+ #prijavi-problem.issue-report-section{padding:30px 0!important}
+ #prijavi-problem .issue-art-heading{min-height:0!important;padding:22px 17px!important}
+ #prijavi-problem .issue-art-heading h2{font-size:clamp(34px,10vw,48px)!important;margin-top:21px!important}
+ #prijavi-problem .issue-art-heading>p{max-width:90%!important;font-size:12px!important}
+ #prijavi-problem .issue-art-stamp{top:17px!important;right:13px!important;width:58px!important;height:58px!important;font-size:10px!important}
+ #prijavi-problem .issue-art-tags{gap:6px!important}
+ #prijavi-problem .issue-art-tags span{font-size:7px!important;padding:5px 6px!important}
+ #prijavi-problem .issue-art-side ul{grid-template-columns:1fr!important}
+ #prijavi-problem .issue-art-form-card{padding:16px 12px!important}
+ #prijavi-problem #issue-report-form .contact-fields-row{grid-template-columns:1fr!important;gap:14px!important}
+ #prijavi-problem #issue-report-form .contact-field :is(input:not([type=file]),select,textarea){font-size:13px!important}
+}
+@media(prefers-reduced-motion:reduce){#prijavi-problem #issue-report-form .contact-submit{transition:none!important}}
+</style></head>
 <body>
 
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -3669,8 +3839,48 @@ html body footer.site-footer .footer-bottom #footer-updated-date{
 
 
 <section class="issue-report-section section wrap" id="prijavi-problem" aria-labelledby="issue-report-title">
-  <div class="issue-report-copy"><div class="section-kicker">PODRŠKA UČESNICIMA</div><h2 id="issue-report-title">Prijavi <em>problem.</em></h2><p>Ako imaš poteškoću s registracijom, slanjem aktivnosti, dokazom ili provjerom statusa, opiši problem. Prijava će biti evidentirana u administratorskom panelu, a odgovor ćemo poslati na navedenu e-mail adresu.</p><div class="issue-report-points"><span>Svaka prijava dobija evidenciju u sistemu.</span><span>Status možeš pratiti u administratorskom panelu.</span><span>Odgovor stiže na tvoju e-mail adresu.</span></div></div>
-  <div class="contact-form-card issue-report-card"><div class="contact-form-top">PRIJAVA TEHNIČKOG ILI ORGANIZACIONOG PROBLEMA <span>!</span></div><form id="issue-report-form" data-endpoint="/functions/v1/submit-contact-message" method="POST"><input type="text" name="_honey" tabindex="-1" autocomplete="off" class="contact-honey" aria-hidden="true"><input type="hidden" name="category" value="problem"><div class="contact-fields-row"><label class="contact-field"><span>IME I PREZIME</span><input name="name" type="text" autocomplete="name" placeholder="Kako se zoveš?" minlength="2" maxlength="90" required></label><label class="contact-field"><span>E-MAIL ADRESA</span><input name="email" type="email" autocomplete="email" placeholder="ime@email.com" maxlength="160" required></label></div><label class="contact-field problem-type-field"><span>VRSTA PROBLEMA</span><select name="problem_type" required><option value="">Odaberi kategoriju</option><option>Registracija i pristup</option><option>Slanje aktivnosti ili dokaza</option><option>Provjera statusa</option><option>Rezultati i priznanja</option><option>Tehnička greška na stranici</option><option>Drugo</option></select></label><label class="contact-field problem-subject-field"><span>NASLOV PROBLEMA</span><input name="subject" type="text" placeholder="Ukratko opiši poteškoću" minlength="3" maxlength="120" required></label><label class="contact-field problem-description-field"><span>OPIS PROBLEMA</span><textarea name="message" rows="5" minlength="10" maxlength="4000" placeholder="Šta se dogodilo? Napiši korake i eventualnu poruku greške. Ne šalji lozinke ni pristupni token." required></textarea></label><label class="contact-field problem-attachment-field"><span>FOTOGRAFIJA ILI SCREENSHOT (OPCIONALNO)</span><input type="file" name="attachment" accept="image/jpeg,image/png,image/webp"><small id="problem-attachment-info" class="attachment-help">Dodaj sliku ekrana ili fotografiju koja pomaže da razumijemo problem. JPG, PNG ili WEBP · najviše 6 MB.</small></label><label class="contact-consent"><input type="checkbox" name="privacy_consent" value="Da" required><span>Pročitao/la sam <a href="#privatnost">politiku privatnosti</a> i saglasan/na sam da se podaci koriste radi obrade prijave i odgovora. *</span></label><button class="contact-submit" type="submit" aria-label="Pošalji prijavu problema">POŠALJI PRIJAVU PROBLEMA</button><p class="contact-form-status" id="issue-report-status" role="status" aria-live="polite"></p></form></div>
+  <div class="issue-art-shell">
+    <header class="issue-art-heading">
+      <span class="issue-art-kicker">02 / PODRŠKA UČESNICIMA</span>
+      <span class="issue-art-stamp" aria-hidden="true">HELP<br>DESK</span>
+      <h2 id="issue-report-title">PRIJAVI <em>PROBLEM.</em></h2>
+      <p>Ako nešto ne radi kako treba, javi nam. Opiši poteškoću i pošalji prijavu direktno organizatoru.</p>
+      <div class="issue-art-tags" aria-label="Vrste podrške">
+        <span>REGISTRACIJA</span><span>AKTIVNOSTI</span><span>TEHNIČKA PODRŠKA</span>
+      </div>
+    </header>
+    <div class="issue-art-content">
+      <div class="issue-art-side">
+        <span class="issue-art-side-number">01—03</span>
+        <h3>SVAKI PROBLEM<br>IMA RJEŠENJE.</h3>
+        <p>Prijava se evidentira u sistemu. Organizator je pregleda, a odgovor stiže na e-mail adresu koju navedeš.</p>
+        <ul>
+          <li><span>01</span> Prijava dobija evidenciju.</li>
+          <li><span>02</span> Status se prati u sistemu.</li>
+          <li><span>03</span> Odgovor stiže e-mailom.</li>
+        </ul>
+        <span class="issue-art-side-mark" aria-hidden="true">✳</span>
+      </div>
+      <div class="contact-form-card issue-report-card issue-art-form-card">
+        <div class="contact-form-top">PRIJAVA TEHNIČKOG ILI ORGANIZACIONOG PROBLEMA <span>!</span></div>
+        <form id="issue-report-form" data-endpoint="/functions/v1/submit-contact-message" method="POST">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="contact-honey" aria-hidden="true">
+          <input type="hidden" name="category" value="problem">
+          <div class="contact-fields-row">
+            <label class="contact-field"><span>IME I PREZIME</span><input name="name" type="text" autocomplete="name" placeholder="Kako se zoveš?" minlength="2" maxlength="90" required></label>
+            <label class="contact-field"><span>E-MAIL ADRESA</span><input name="email" type="email" autocomplete="email" placeholder="ime@email.com" maxlength="160" required></label>
+          </div>
+          <label class="contact-field problem-type-field"><span>VRSTA PROBLEMA</span><select name="problem_type" required><option value="">Odaberi kategoriju</option><option>Registracija i pristup</option><option>Slanje aktivnosti ili dokaza</option><option>Provjera statusa</option><option>Rezultati i priznanja</option><option>Tehnička greška na stranici</option><option>Drugo</option></select></label>
+          <label class="contact-field problem-subject-field"><span>NASLOV PROBLEMA</span><input name="subject" type="text" placeholder="Ukratko opiši poteškoću" minlength="3" maxlength="120" required></label>
+          <label class="contact-field problem-description-field"><span>OPIS PROBLEMA</span><textarea name="message" rows="5" minlength="10" maxlength="4000" placeholder="Šta se dogodilo? Napiši korake i eventualnu poruku greške. Ne šalji lozinke ni pristupni token." required></textarea></label>
+          <label class="contact-field problem-attachment-field"><span>FOTOGRAFIJA ILI SCREENSHOT (OPCIONALNO)</span><input type="file" name="attachment" accept="image/jpeg,image/png,image/webp"><small id="problem-attachment-info" class="attachment-help">Dodaj sliku ekrana ili fotografiju koja pomaže da razumijemo problem. JPG, PNG ili WEBP · najviše 6 MB.</small></label>
+          <label class="contact-consent"><input type="checkbox" name="privacy_consent" value="Da" required><span>Pročitao/la sam <a href="#privatnost">politiku privatnosti</a> i saglasan/na sam da se podaci koriste radi obrade prijave i odgovora. *</span></label>
+          <button class="contact-submit" type="submit" aria-label="Pošalji prijavu problema">POŠALJI PRIJAVU PROBLEMA <b>↗</b></button>
+          <p class="contact-form-status" id="issue-report-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="contact-section section wrap" id="kontakt"><div class="contact-copy"><div class="section-kicker">OSTANIMO POVEZANI</div><h2>Imamo li nešto <em>za dogovoriti?</em></h2><p><strong>Pošalji pitanje, prijedlog ili poruku organizatoru. Poruka stiže direktno u zaštićeni administratorski sandučić. Odgovor šaljemo na e-mail adresu koju ostaviš u obrascu.</strong></p></div><div class="contact-form-card"><div class="contact-form-top">POŠALJI PORUKU <span>✳</span></div><form id="contact-form" data-endpoint="/functions/v1/submit-contact-message" method="POST"><input type="hidden" name="category" value="general"><input type="text" name="_honey" tabindex="-1" autocomplete="off" class="contact-honey" aria-hidden="true"><div class="contact-fields-row"><label class="contact-field"><span>IME I PREZIME</span><input name="name" type="text" autocomplete="name" placeholder="Kako se zoveš?" minlength="2" maxlength="90" required></label><label class="contact-field"><span>E-MAIL ADRESA</span><input name="email" type="email" autocomplete="email" placeholder="ime@email.com" maxlength="160" required></label></div><label class="contact-field"><span>TEMA PORUKE</span><input name="subject" type="text" placeholder="O čemu želiš razgovarati?" minlength="3" maxlength="120" required></label><label class="contact-field"><span>PORUKA</span><textarea name="message" rows="5" minlength="10" maxlength="4000" placeholder="Napiši svoju poruku..." required></textarea></label><label class="contact-consent"><input type="checkbox" name="privacy_consent" value="Da" required><span>Pročitao/la sam <a href="#privatnost">politiku privatnosti</a> i saglasan/na sam da se podaci koriste radi odgovora na moj upit.</span></label><button class="contact-submit" type="submit" aria-label="Pošalji poruku organizatoru">POŠALJI PORUKU <b>↗</b></button><p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite"></p></form></div></section>
