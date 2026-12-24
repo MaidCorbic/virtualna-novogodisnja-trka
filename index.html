@@ -6451,5 +6451,133 @@ html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-check
 }
 </style>
 
+
+<style id="participant-zone-rules-progress-refresh-20261224">
+/* 01 and 06 shortcut number labels: black lettering on vivid lime. */
+html body #zona-za-ucesnike .participant-action-register .participant-action-number,
+html body #zona-za-ucesnike .participant-action-help .participant-action-number{
+  background:#d8ff3e!important;border:2px solid #101820!important;
+  color:#101820!important;-webkit-text-fill-color:#101820!important;
+  box-shadow:3px 3px 0 #00d5c4!important;
+}
+/* Submission heading: neon green Street Art label instead of dark text. */
+html body #dostava-aktivnosti .registration-card-heading .section-kicker{
+  display:inline-flex!important;align-items:center!important;width:max-content!important;
+  padding:8px 12px!important;border:2px solid #101820!important;
+  border-radius:3px 10px 3px 10px!important;
+  background:#d8ff3e!important;color:#101820!important;
+  -webkit-text-fill-color:#101820!important;font-weight:1000!important;
+  box-shadow:4px 4px 0 #00d5c4!important;
+}
+/* New visual direction for the full progress section; includes copy, fields and controls. */
+html body #zona-za-ucesnike #provjera-statusa.participant-status-card{
+  width:min(1080px,calc(100% - 28px))!important;margin:42px auto 48px!important;
+  padding:clamp(22px,4vw,46px)!important;isolation:isolate!important;
+  border:3px solid #101820!important;border-radius:5px 26px 5px 26px!important;
+  background:
+    radial-gradient(circle at 8% 12%,rgba(216,255,62,.18) 0 2px,transparent 3px) 0 0/20px 20px,
+    radial-gradient(circle at 92% 84%,rgba(255,102,133,.17) 0 2px,transparent 3px) 0 0/24px 24px,
+    linear-gradient(125deg,rgba(0,213,196,.13),transparent 42%),
+    linear-gradient(145deg,#102b35 0%,#14283b 52%,#29203e 100%)!important;
+  box-shadow:10px 10px 0 #00d5c4,16px 16px 0 #ff6685!important;
+}
+html body #zona-za-ucesnike #provjera-statusa.participant-status-card:before{
+  content:"RUN • TRACK • LEVEL UP"!important;top:17px!important;right:18px!important;
+  color:#d8ff3e!important;font-size:9px!important;letter-spacing:.18em!important;
+}
+html body #zona-za-ucesnike #provjera-statusa>.registration-card-heading{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  width:100%!important;max-width:none!important;margin:0 0 25px!important;
+  padding:0 0 24px!important;text-align:center!important;
+  border-bottom:2px solid rgba(0,213,196,.55)!important;
+}
+html body #zona-za-ucesnike #provjera-statusa>.registration-card-heading .section-kicker{
+  padding:9px 13px!important;border:2px solid #101820!important;
+  background:#d8ff3e!important;color:#101820!important;-webkit-text-fill-color:#101820!important;
+  box-shadow:4px 4px 0 #ff6685!important;
+}
+html body #zona-za-ucesnike #provjera-statusa>.registration-card-heading h2{
+  width:100%!important;text-align:center!important;color:#fff!important;
+  -webkit-text-fill-color:#fff!important;text-shadow:4px 4px 0 #087e80!important;
+}
+html body #zona-za-ucesnike #provjera-statusa>.registration-card-heading>p{
+  max-width:76ch!important;text-align:center!important;margin:0 auto!important;
+  padding:15px 18px!important;border:1px solid rgba(216,255,62,.42)!important;
+  border-left:5px solid #d8ff3e!important;border-radius:3px 12px 3px 12px!important;
+  background:rgba(5,17,28,.55)!important;color:#f2f7fa!important;
+  -webkit-text-fill-color:#f2f7fa!important;font-size:14px!important;line-height:1.8!important;
+}
+html body #zona-za-ucesnike #provjera-statusa #participant-email-login-form{
+  max-width:none!important;width:100%!important;
+  border:2px solid #00d5c4!important;
+  background:
+    radial-gradient(circle at 92% 8%,rgba(255,102,133,.12) 0 2px,transparent 3px) 0 0/17px 17px,
+    linear-gradient(145deg,#14283b,#211f38)!important;
+  box-shadow:6px 6px 0 #ff6685!important;
+}
+html body #zona-za-ucesnike #provjera-statusa #participant-email-login-form input{
+  background:#f1f5e8!important;color:#101820!important;-webkit-text-fill-color:#101820!important;
+  border:2px solid #101820!important;box-shadow:4px 4px 0 #d8ff3e!important;
+}
+html body #zona-za-ucesnike #provjera-statusa #participant-email-login-form button{
+  background:#d8ff3e!important;color:#101820!important;-webkit-text-fill-color:#101820!important;
+  box-shadow:4px 4px 0 #00d5c4!important;
+}
+html body #zona-za-ucesnike #provjera-statusa #participant-email-login-form button[data-email-fallback]{
+  background:#ff6685!important;color:#101820!important;-webkit-text-fill-color:#101820!important;
+}
+html body #zona-za-ucesnike #provjera-statusa :is(.participant-legacy-login,.participant-status-legend,.participant-status-result){
+  border-color:#00d5c4!important;background:rgba(5,17,28,.72)!important;
+  box-shadow:4px 4px 0 rgba(255,102,133,.6)!important;
+}
+@media(max-width:760px){
+  html body #zona-za-ucesnike #provjera-statusa.participant-status-card{
+    width:calc(100% - 16px)!important;margin:30px auto 38px!important;
+    padding:22px 14px!important;box-shadow:6px 6px 0 #00d5c4,10px 10px 0 #ff6685!important;
+  }
+  html body #zona-za-ucesnike #provjera-statusa>.registration-card-heading{
+    align-items:center!important;text-align:center!important;
+  }
+  html body #zona-za-ucesnike #provjera-statusa>.registration-card-heading h2,
+  html body #zona-za-ucesnike #provjera-statusa>.registration-card-heading>p{
+    text-align:center!important;
+  }
+  html body #zona-za-ucesnike #provjera-statusa>.registration-card-heading>p{
+    padding:13px 12px!important;font-size:12px!important;
+  }
+}
+/* Rules title is a full-width centered banner above all mini-cards. */
+html body #pravila .section-heading.centered{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;width:100%!important;max-width:none!important;
+  margin:0 auto 30px!important;padding:22px 18px 25px!important;
+  text-align:center!important;
+  border:2px solid #00d5c4!important;border-radius:4px 18px 4px 18px!important;
+  background:
+    radial-gradient(circle at 8% 15%,rgba(216,255,62,.13) 0 2px,transparent 3px) 0 0/18px 18px,
+    linear-gradient(135deg,#14283b,#211f38)!important;
+  box-shadow:6px 6px 0 #ff6685!important;
+}
+html body #pravila .section-heading.centered .section-kicker{
+  order:0!important;display:inline-flex!important;margin:0 auto 10px!important;
+  padding:8px 13px!important;border:2px solid #101820!important;
+  border-radius:3px 9px 3px 9px!important;background:#d8ff3e!important;
+  color:#101820!important;-webkit-text-fill-color:#101820!important;
+  box-shadow:3px 3px 0 #00d5c4!important;
+}
+html body #pravila .section-heading.centered h2{
+  order:1!important;width:100%!important;margin:0 auto 10px!important;
+  text-align:center!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html body #pravila .section-heading.centered>p{
+  order:2!important;width:min(780px,100%)!important;margin:0 auto!important;
+  text-align:center!important;color:#f2f7fa!important;-webkit-text-fill-color:#f2f7fa!important;
+}
+@media(max-width:760px){
+  html body #pravila .section-heading.centered{padding:18px 13px 20px!important;margin-bottom:24px!important;}
+  html body #pravila .section-heading.centered h2{font-size:clamp(25px,7vw,34px)!important;}
+}
+</style>
+
 </body>
 </html>
