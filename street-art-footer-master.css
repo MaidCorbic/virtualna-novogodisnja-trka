@@ -662,3 +662,42 @@ html body #novagodina .new-year-countdown__navigation .new-year-countdown__posit
   border-width:2px!important;box-shadow:3px 3px 0 #14243a!important;
  }
 }
+
+
+/* Countdown refinement: matching black timer tiles on all three holiday panels. */
+html body #novagodina .new-year-countdown__unit{
+ background:#101820!important;background-image:none!important;
+ border:3px solid #101820!important;
+ border-radius:5px 15px 5px 15px!important;
+ box-shadow:5px 5px 0 rgba(255,255,255,.88)!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body #novagodina .new-year-countdown__unit strong{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ text-shadow:2px 2px 0 rgba(255,207,73,.85)!important;
+}
+html body #novagodina .new-year-countdown__unit span{
+ color:#ffdf63!important;-webkit-text-fill-color:#ffdf63!important;
+ font-weight:950!important;letter-spacing:.08em!important;
+}
+/* New Year heading area: bright golden mural label, distinct from the two Christmas panels. */
+html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__eyebrow{
+ background:linear-gradient(100deg,#fff1a6 0%,#ffd84d 55%,#ffb9d3 100%)!important;
+ color:#17243a!important;-webkit-text-fill-color:#17243a!important;
+ border:3px solid #17243a!important;
+ box-shadow:5px 5px 0 #ff5c98!important;
+}
+html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__content h2{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ text-shadow:3px 3px 0 #17345d,5px 5px 0 rgba(255,91,151,.9)!important;
+}
+html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__content h2 em{
+ color:#ffe16a!important;-webkit-text-fill-color:#ffe16a!important;
+ text-shadow:3px 3px 0 #17345d!important;
+}
+@media(max-width:760px){
+ html body #novagodina .new-year-countdown__unit{
+  background:#101820!important;border-width:2px!important;
+  box-shadow:3px 3px 0 rgba(255,255,255,.9)!important;
+ }
+}
