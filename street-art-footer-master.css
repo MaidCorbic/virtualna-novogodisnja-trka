@@ -1,0 +1,118 @@
+/* ULTIMATE STREET ART FOOTER — closing mural poster */
+html body footer.site-footer{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  padding:clamp(34px,5vw,66px) 0 0!important;
+  color:#f5f7fb!important;
+  background:
+    radial-gradient(circle at 8% 15%,rgba(199,243,74,.28) 0 2px,transparent 3px) 0 0/19px 19px,
+    radial-gradient(circle at 91% 24%,rgba(255,110,158,.25) 0 2px,transparent 3px) 0 0/23px 23px,
+    radial-gradient(circle at 53% 92%,rgba(72,223,208,.18) 0 2px,transparent 3px) 0 0/17px 17px,
+    repeating-linear-gradient(132deg,rgba(255,255,255,.035) 0 2px,transparent 2px 15px),
+    linear-gradient(132deg,#101827 0%,#142d43 42%,#241b37 76%,#101b2a 100%)!important;
+  border-top:7px solid #c7f34a!important;
+  box-shadow:0 -12px 0 rgba(72,223,208,.13),0 -18px 0 rgba(255,110,158,.10)!important;
+}
+html body footer.site-footer:before{
+  content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;
+  pointer-events:none!important;opacity:1!important;
+  background:
+    linear-gradient(112deg,transparent 0 16%,rgba(255,110,158,.15) 16.2% 17%,transparent 17.2% 82%,rgba(199,243,74,.13) 82.2% 83%,transparent 83.2%),
+    radial-gradient(ellipse at 4% 0,rgba(255,110,158,.2),transparent 36%),
+    radial-gradient(ellipse at 96% 100%,rgba(72,223,208,.2),transparent 42%)!important;
+}
+html body footer.site-footer .footer-main{
+  position:relative!important;display:grid!important;
+  grid-template-columns:minmax(210px,1.25fr) repeat(4,minmax(0,1fr))!important;
+  gap:clamp(14px,2vw,26px)!important;align-items:stretch!important;
+  padding:0 clamp(16px,2vw,28px) 30px!important;
+}
+html body footer.site-footer .footer-brand-block{
+  display:flex!important;align-items:flex-start!important;justify-content:flex-start!important;
+  padding:18px!important;min-width:0!important;
+  background:linear-gradient(145deg,rgba(199,243,74,.13),rgba(72,223,208,.08) 58%,rgba(255,110,158,.12))!important;
+  border:2px solid #c7f34a!important;border-radius:5px 18px 5px 18px!important;
+  box-shadow:7px 7px 0 #48dfd0,-3px -3px 0 rgba(255,110,158,.8)!important;
+}
+html body footer.site-footer .footer-brand{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  gap:14px!important;text-decoration:none!important;
+}
+html body footer.site-footer .footer-brand .brand-logo{
+  width:clamp(76px,8vw,112px)!important;height:auto!important;max-width:100%!important;
+  filter:drop-shadow(5px 5px 0 rgba(255,110,158,.7)) drop-shadow(-3px -2px 0 rgba(72,223,208,.7))!important;
+}
+html body footer.site-footer .footer-brand .brand-copy{
+  display:flex!important;flex-direction:column!important;gap:2px!important;
+}
+html body footer.site-footer .footer-brand .brand-copy strong{
+  color:#c7f34a!important;-webkit-text-fill-color:#c7f34a!important;
+  font:clamp(34px,4vw,52px)/.95 "Bangers",Impact,sans-serif!important;
+  letter-spacing:.07em!important;text-shadow:3px 3px 0 #ff6e9e,6px 6px 0 #07111d!important;
+}
+html body footer.site-footer .footer-brand .brand-copy small{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font:800 11px/1.3 "Sora",sans-serif!important;letter-spacing:.2em!important;
+}
+html body footer.site-footer .footer-column{
+  min-width:0!important;padding:16px 14px 18px!important;
+  background:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.025))!important;
+  border:1px solid rgba(72,223,208,.55)!important;border-top:4px solid #48dfd0!important;
+  border-radius:3px 12px 3px 12px!important;
+  box-shadow:4px 5px 0 rgba(5,12,23,.7)!important;
+}
+html body footer.site-footer .footer-column:nth-of-type(3){border-top-color:#c7f34a!important}
+html body footer.site-footer .footer-column:nth-of-type(4){border-top-color:#ff6e9e!important}
+html body footer.site-footer .footer-column:nth-of-type(5){border-top-color:#f5bd55!important}
+html body footer.site-footer .footer-column h3{
+  display:inline-block!important;margin:0 0 13px!important;padding:6px 9px 7px!important;
+  background:#c7f34a!important;color:#111827!important;-webkit-text-fill-color:#111827!important;
+  font:400 clamp(17px,1.6vw,21px)/1 "Bangers",Impact,sans-serif!important;
+  letter-spacing:.075em!important;transform:rotate(-1.5deg)!important;
+  box-shadow:3px 3px 0 #ff6e9e!important;
+}
+html body footer.site-footer .footer-column a{
+  display:block!important;width:fit-content!important;max-width:100%!important;
+  margin:0 0 9px!important;padding:2px 0!important;
+  color:#edf5fb!important;-webkit-text-fill-color:#edf5fb!important;
+  font:600 12px/1.55 "Sora",sans-serif!important;text-decoration:none!important;
+  text-underline-offset:4px!important;overflow-wrap:anywhere!important;
+  transition:color .18s ease,transform .18s ease,text-shadow .18s ease!important;
+}
+html body footer.site-footer .footer-column a:hover{
+  color:#c7f34a!important;-webkit-text-fill-color:#c7f34a!important;
+  text-decoration:underline!important;transform:translateX(3px)!important;
+  text-shadow:0 0 12px rgba(199,243,74,.35)!important;
+}
+html body footer.site-footer a:focus-visible{
+  outline:3px solid #f5bd55!important;outline-offset:4px!important;border-radius:3px!important;
+}
+html body footer.site-footer .footer-bottom{
+  position:relative!important;margin:0 auto!important;padding:17px 18px 20px!important;
+  border-top:1px dashed rgba(199,243,74,.55)!important;text-align:center!important;
+}
+html body footer.site-footer .footer-copyright{
+  color:#dce8f1!important;-webkit-text-fill-color:#dce8f1!important;
+  font:700 11px/1.5 "Sora",sans-serif!important;letter-spacing:.055em!important;
+}
+@media(max-width:1050px){
+ html body footer.site-footer .footer-main{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html body footer.site-footer .footer-brand-block{grid-column:1/-1!important}
+ html body footer.site-footer .footer-brand{flex-direction:row!important;align-items:center!important}
+}
+@media(max-width:600px){
+ html body footer.site-footer{padding-top:30px!important}
+ html body footer.site-footer .footer-main{
+  grid-template-columns:minmax(0,1fr)!important;gap:13px!important;
+  padding:0 16px 22px!important;
+ }
+ html body footer.site-footer .footer-brand-block{grid-column:auto!important;padding:16px!important}
+ html body footer.site-footer .footer-brand{flex-direction:row!important;align-items:center!important;gap:16px!important}
+ html body footer.site-footer .footer-brand .brand-logo{width:74px!important}
+ html body footer.site-footer .footer-column{padding:14px 15px!important}
+ html body footer.site-footer .footer-column h3{font-size:19px!important}
+ html body footer.site-footer .footer-column a{font-size:13px!important;min-height:26px!important}
+ html body footer.site-footer .footer-bottom{padding:15px 16px 19px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body footer.site-footer .footer-column a{transition:none!important}
+}
