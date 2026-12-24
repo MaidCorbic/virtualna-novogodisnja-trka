@@ -1,0 +1,180 @@
+/* FINAL STREET ART DETAIL PASS — step numbers, rules, organizer carousel and holiday panels. */
+
+/* Six numbered badges: each number gets its own vivid spray-paint color. */
+html body #glavni-sadrzaj #ucesce .steps-grid-six article.step-card:nth-child(1) > .step-number{background:#d8ff3e!important;color:#101b2b!important;-webkit-text-fill-color:#101b2b!important;border-color:#101b2b!important;outline-color:#fff!important}
+html body #glavni-sadrzaj #ucesce .steps-grid-six article.step-card:nth-child(2) > .step-number{background:#39e5d2!important;color:#101b2b!important;-webkit-text-fill-color:#101b2b!important;border-color:#101b2b!important;outline-color:#fff!important}
+html body #glavni-sadrzaj #ucesce .steps-grid-six article.step-card:nth-child(3) > .step-number{background:#ffb454!important;color:#101b2b!important;-webkit-text-fill-color:#101b2b!important;border-color:#101b2b!important;outline-color:#fff!important}
+html body #glavni-sadrzaj #ucesce .steps-grid-six article.step-card:nth-child(4) > .step-number{background:#ff5f91!important;color:#101b2b!important;-webkit-text-fill-color:#101b2b!important;border-color:#101b2b!important;outline-color:#fff!important}
+html body #glavni-sadrzaj #ucesce .steps-grid-six article.step-card:nth-child(5) > .step-number{background:#69b8ff!important;color:#101b2b!important;-webkit-text-fill-color:#101b2b!important;border-color:#101b2b!important;outline-color:#fff!important}
+html body #glavni-sadrzaj #ucesce .steps-grid-six article.step-card:nth-child(6) > .step-number{background:#c39aff!important;color:#101b2b!important;-webkit-text-fill-color:#101b2b!important;border-color:#101b2b!important;outline-color:#fff!important}
+
+/* Rules section — centered poster composition and a black participation label. */
+html body #glavni-sadrzaj #pravila .section-heading,
+html body #glavni-sadrzaj #pravila .rules-group-heading,
+html body #glavni-sadrzaj #pravila .rule-card,
+html body #glavni-sadrzaj #pravila .fair-play{
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #pravila .section-heading{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  max-width:850px!important;margin-inline:auto!important;
+}
+html body #glavni-sadrzaj #pravila .section-heading .section-kicker{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  padding:8px 13px!important;border:2px solid #101b2b!important;border-radius:2px 9px 2px 9px!important;
+  background:#d8ff3e!important;color:#101b2b!important;-webkit-text-fill-color:#101b2b!important;
+  font:950 10px/1.25 "Sora","Inter",sans-serif!important;letter-spacing:.13em!important;
+  box-shadow:4px 4px 0 #ff5f91!important;
+}
+html body #glavni-sadrzaj #pravila .section-heading h2{
+  width:100%!important;text-align:center!important;
+}
+html body #glavni-sadrzaj #pravila .section-heading p{
+  max-width:66ch!important;margin-inline:auto!important;text-align:center!important;
+}
+html body #glavni-sadrzaj #pravila .rules-group-heading{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+}
+html body #glavni-sadrzaj #pravila .rules-group-heading > div{
+  width:100%!important;text-align:center!important;
+}
+html body #glavni-sadrzaj #pravila .rules-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+html body #glavni-sadrzaj #pravila .rule-card{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  gap:12px!important;
+}
+html body #glavni-sadrzaj #pravila .rule-card > span{
+  display:grid!important;place-items:center!important;margin-inline:auto!important;
+}
+html body #glavni-sadrzaj #pravila .rule-card > div{
+  width:100%!important;text-align:center!important;
+}
+html body #glavni-sadrzaj #pravila .rule-card h3,
+html body #glavni-sadrzaj #pravila .rule-card p{
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #pravila .fair-play p{max-width:70ch!important;margin-inline:auto!important}
+@media(max-width:760px){
+  html body #glavni-sadrzaj #pravila .rules-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+
+/* Organizer carousel — contemporary graffiti/editorial poster treatment. */
+html body #organizator .organizer-run-carousel-top > span{
+  display:inline-flex!important;align-items:center!important;
+  padding:9px 13px!important;border:2px solid #101b2b!important;
+  background:#d8ff3e!important;color:#101b2b!important;-webkit-text-fill-color:#101b2b!important;
+  font:400 17px/1.15 "Bangers",Impact,sans-serif!important;letter-spacing:.1em!important;
+  box-shadow:4px 4px 0 #ff5f91!important;transform:rotate(-1deg)!important;
+}
+html body #organizator .organizer-run-card{
+  border:2px solid #39e5d2!important;border-radius:4px 17px 4px 17px!important;
+  background:
+    radial-gradient(circle at 92% 10%,rgba(255,255,255,.11) 0 2px,transparent 3px) 0 0/16px 16px,
+    repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 13px),
+    linear-gradient(145deg,#172a40,#091725)!important;
+  box-shadow:6px 6px 0 #39e5d2!important;
+}
+html body #organizator .organizer-run-card:nth-child(2n){border-color:#d8ff3e!important;box-shadow:6px 6px 0 #d8ff3e!important}
+html body #organizator .organizer-run-card:nth-child(3n){border-color:#ff5f91!important;box-shadow:6px 6px 0 #ff5f91!important}
+html body #organizator .organizer-run-card-index{
+  display:inline-flex!important;width:max-content!important;margin:0 0 15px!important;padding:6px 9px!important;
+  border:1px solid #d8ff3e!important;background:#d8ff3e!important;color:#101b2b!important;
+  font:900 9px/1.2 "Sora","Inter",sans-serif!important;letter-spacing:.12em!important;
+}
+html body #organizator .organizer-run-card > strong{
+  margin:3px 0 15px!important;color:#d8ff3e!important;-webkit-text-fill-color:#d8ff3e!important;
+  font:400 clamp(48px,5vw,64px)/.95 "Bangers",Impact,sans-serif!important;
+  text-shadow:3px 3px 0 rgba(255,95,145,.38)!important;
+}
+html body #organizator .organizer-run-card h4{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font:400 clamp(22px,2.2vw,28px)/1.08 "Bangers",Impact,sans-serif!important;
+}
+html body #organizator .organizer-run-card p{color:#e3edf3!important;line-height:1.7!important}
+html body #organizator .organizer-run-carousel-hint{
+  display:inline-flex!important;padding:7px 10px!important;border-left:4px solid #ff5f91!important;
+  background:#101b2b!important;color:#d8ff3e!important;
+  font:400 14px/1.3 "Bangers",Impact,sans-serif!important;letter-spacing:.1em!important;
+}
+
+/* Three holiday panels — distinct mural identities, not one repeated template. */
+html body #novagodina .new-year-countdown__panel{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  border:3px solid #f7f3e8!important;border-radius:5px 22px 5px 22px!important;
+  box-shadow:9px 9px 0 #101b2b,14px 14px 0 #39e5d2!important;
+}
+html body #novagodina .new-year-countdown__panel:before{
+  content:"";position:absolute!important;z-index:0!important;inset:12px!important;
+  border:1px solid rgba(255,255,255,.3)!important;pointer-events:none!important;
+}
+html body #novagodina .new-year-countdown__panel:after{
+  content:"";position:absolute!important;z-index:0!important;right:-54px!important;top:-64px!important;
+  width:210px!important;height:210px!important;border:24px solid rgba(255,255,255,.12)!important;
+  border-radius:50%!important;pointer-events:none!important;
+}
+html body #novagodina .new-year-countdown__panel--new-year{
+  background:
+    radial-gradient(circle at 12% 18%,rgba(216,255,62,.24) 0 3px,transparent 4px) 0 0/22px 22px,
+    repeating-linear-gradient(135deg,rgba(57,229,210,.09) 0 3px,transparent 3px 17px),
+    linear-gradient(125deg,#062f42 0%,#087b78 52%,#17284a 100%)!important;
+  box-shadow:9px 9px 0 #d8ff3e,14px 14px 0 #ff5f91!important;
+}
+html body #novagodina .new-year-countdown__panel--christmas{
+  background:
+    radial-gradient(circle at 15% 18%,rgba(255,255,255,.18) 0 2px,transparent 3px) 0 0/19px 19px,
+    repeating-linear-gradient(45deg,rgba(255,214,160,.07) 0 2px,transparent 2px 16px),
+    linear-gradient(130deg,#542333 0%,#9b3d42 48%,#263d32 100%)!important;
+  box-shadow:9px 9px 0 #f4bd70,14px 14px 0 #d8ff3e!important;
+}
+html body #novagodina .new-year-countdown__panel--orthodox{
+  background:
+    radial-gradient(circle at 84% 18%,rgba(255,214,120,.22) 0 2px,transparent 3px) 0 0/21px 21px,
+    repeating-linear-gradient(135deg,rgba(255,255,255,.055) 0 2px,transparent 2px 16px),
+    linear-gradient(130deg,#101e46 0%,#263b70 52%,#6a263f 100%)!important;
+  box-shadow:9px 9px 0 #f1c66d,14px 14px 0 #e75b65!important;
+}
+html body #novagodina .new-year-countdown__content{
+  position:relative!important;z-index:2!important;text-align:center!important;
+}
+html body #novagodina .new-year-countdown__eyebrow{
+  display:inline-flex!important;justify-content:center!important;
+  padding:8px 13px!important;border:2px solid rgba(255,255,255,.88)!important;
+  border-radius:2px 9px 2px 9px!important;background:rgba(8,17,29,.72)!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font:900 10px/1.3 "Sora","Inter",sans-serif!important;letter-spacing:.13em!important;
+  box-shadow:4px 4px 0 rgba(0,0,0,.3)!important;
+}
+html body #novagodina .new-year-countdown__content h2{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  text-shadow:3px 3px 0 rgba(0,0,0,.4)!important;
+}
+html body #novagodina .new-year-countdown__content p{color:#f7f4ed!important;-webkit-text-fill-color:#f7f4ed!important}
+html body #novagodina .new-year-countdown__unit{
+  border:2px solid rgba(255,255,255,.78)!important;border-radius:4px 12px 4px 12px!important;
+  background:rgba(7,17,29,.76)!important;box-shadow:4px 4px 0 rgba(0,0,0,.3)!important;
+}
+html body #novagodina .new-year-countdown__unit strong{color:#d8ff3e!important;-webkit-text-fill-color:#d8ff3e!important}
+html body #novagodina .new-year-countdown__unit span{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #novagodina .new-year-countdown__navigation{
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:15px!important;
+}
+html body #novagodina .new-year-countdown__arrow{
+  border:2px solid #101b2b!important;border-radius:3px!important;
+  background:#d8ff3e!important;color:#101b2b!important;
+  box-shadow:3px 3px 0 #ff5f91!important;
+}
+@media(max-width:760px){
+  html body #novagodina .new-year-countdown__panel{
+    border-radius:4px 16px 4px 16px!important;
+    box-shadow:5px 5px 0 #101b2b,8px 8px 0 #39e5d2!important;
+  }
+  html body #novagodina .new-year-countdown__panel--new-year{box-shadow:5px 5px 0 #d8ff3e,8px 8px 0 #ff5f91!important}
+  html body #novagodina .new-year-countdown__panel--christmas{box-shadow:5px 5px 0 #f4bd70,8px 8px 0 #d8ff3e!important}
+  html body #novagodina .new-year-countdown__panel--orthodox{box-shadow:5px 5px 0 #f1c66d,8px 8px 0 #e75b65!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body #organizator .organizer-run-card,
+  html body #novagodina .new-year-countdown__panel{transition:none!important;animation:none!important}
+}
