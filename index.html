@@ -6059,5 +6059,58 @@ html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-progr
 }
 </style>
 
+
+<style id="activity-evidence-checklist-js-states-20261224">
+/* Visual feedback driven by the live JavaScript checklist state. */
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist[data-state="progress"]{
+  border-color:#ff6685!important;
+  box-shadow:5px 5px 0 #00d5c4!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist[data-state="complete"]{
+  border:2px solid #d8ff3e!important;
+  background:
+    radial-gradient(circle at 92% 12%,rgba(216,255,62,.18) 0 2px,transparent 3px) 0 0/15px 15px,
+    linear-gradient(145deg,#123d37,#162c3a 58%,#30213f)!important;
+  box-shadow:6px 6px 0 #d8ff3e!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-check[data-checked="true"]{
+  border-color:#d8ff3e!important;
+  border-left-color:#d8ff3e!important;
+  background:linear-gradient(105deg,#155044,#263b45 68%,#38213d)!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-check[data-checked="true"] > span:after{
+  content:"POTVRĐENO"!important;display:inline-block!important;
+  margin:7px 0 0!important;padding:3px 7px!important;
+  border:1px solid #101820!important;border-radius:2px 7px 2px 7px!important;
+  background:#d8ff3e!important;color:#101820!important;
+  font:950 9px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:.09em!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist[data-state="complete"] .activity-evidence-checklist__heading strong{
+  color:#d8ff3e!important;-webkit-text-fill-color:#d8ff3e!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist[data-state="complete"] .activity-evidence-checklist__count{
+  background:#d8ff3e!important;color:#101820!important;
+  box-shadow:0 0 0 3px rgba(216,255,62,.18),3px 3px 0 #ff6685!important;
+}
+@media(max-width:760px){
+  html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-check[data-checked="true"]{
+    padding-bottom:14px!important;
+  }
+  html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-check[data-checked="true"] > span:after{
+    font-size:9px!important;padding:4px 8px!important;
+  }
+}
+@media(prefers-reduced-motion:no-preference){
+  html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-check[data-checked="true"]{
+    animation:activity-proof-check-pop .22s ease-out both;
+  }
+  @keyframes activity-proof-check-pop{
+    0%{transform:scale(.985)}
+    70%{transform:scale(1.012)}
+    100%{transform:scale(1)}
+  }
+}
+</style>
+
 </body>
 </html>
