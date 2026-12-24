@@ -172,3 +172,14 @@ html body section#activity-gallery .activity-gallery-load-more{
   }
 }
 
+
+/* Simplified shuffle control: centered label, no decorative symbol. */
+html body #activity-gallery .activity-gallery-controls{justify-content:center!important;text-align:center!important}
+html body #activity-gallery .activity-gallery-controls button[data-gallery-shuffle]{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  margin-inline:auto!important;text-align:center!important;gap:0!important;
+}
+html body #activity-gallery .activity-gallery-controls button[data-gallery-shuffle] .gallery-shuffle-icon{display:none!important}
+html body #activity-gallery .activity-gallery-controls button[data-gallery-shuffle] span{
+  display:block!important;width:100%!important;text-align:center!important;
+}
