@@ -1,0 +1,98 @@
+/* Street Art treatment for the community gallery shell only.
+   Polaroid cards, image framing, rotation, captions and grid are intentionally untouched. */
+html{
+  scrollbar-width:auto;
+  scrollbar-color:#c7f34a #0b1b2a;
+}
+html::-webkit-scrollbar{width:12px}
+html::-webkit-scrollbar-track{
+  background:#0b1b2a;
+  border-left:1px solid rgba(72,223,208,.28);
+}
+html::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,#48dfd0 0%,#c7f34a 52%,#ff6e9e 100%);
+  border:3px solid #0b1b2a;
+  border-radius:2px;
+}
+html::-webkit-scrollbar-thumb:hover{
+  background:linear-gradient(180deg,#c7f34a,#ffb454);
+}
+html body #activity-gallery.activity-gallery-section{
+  position:relative!important;
+  isolation:isolate!important;
+  border:2px solid #48dfd0!important;
+  border-radius:5px!important;
+  background:
+    radial-gradient(circle at 8% 8%,rgba(255,110,158,.18),transparent 27%),
+    radial-gradient(circle at 94% 92%,rgba(72,223,208,.16),transparent 29%),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.026) 0 2px,transparent 2px 14px),
+    linear-gradient(145deg,#091a29 0%,#102b3d 54%,#1b1530 100%)!important;
+  box-shadow:9px 9px 0 rgba(255,110,158,.24),0 22px 54px rgba(0,0,0,.3)!important;
+  color:#f4f8fb!important;
+}
+html body #activity-gallery.activity-gallery-section:before{
+  content:"SPORTSKA ZAJEDNICA / TUZLA";
+  position:absolute;top:0;right:0;
+  padding:8px 12px;
+  border-left:2px solid #071522;border-bottom:2px solid #071522;
+  background:#c7f34a;color:#101923;
+  font:950 9px/1.2 Inter,system-ui,sans-serif;letter-spacing:.14em;
+}
+html body #activity-gallery .activity-gallery-heading{
+  position:relative;z-index:1;
+}
+html body #activity-gallery .activity-gallery-eyebrow{
+  border:1px solid rgba(199,243,74,.75)!important;
+  border-radius:3px!important;
+  background:rgba(199,243,74,.1)!important;
+  color:#c7f34a!important;-webkit-text-fill-color:#c7f34a!important;
+}
+html body #activity-gallery .activity-gallery-heading h2,
+html body #activity-gallery .activity-gallery-heading h2 em{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  text-shadow:3px 3px 0 rgba(72,223,208,.35)!important;
+}
+html body #activity-gallery .activity-gallery-heading p,
+html body #activity-gallery .activity-gallery-status,
+html body #activity-gallery .activity-gallery-foot{
+  color:#d0dfe8!important;-webkit-text-fill-color:#d0dfe8!important;
+}
+html body #activity-gallery .activity-gallery-status:before{
+  background:#c7f34a!important;box-shadow:0 0 0 4px rgba(199,243,74,.15)!important;
+}
+/* Gallery actions: right aligned at every viewport size. */
+html body #activity-gallery .activity-gallery-controls{
+  display:flex!important;justify-content:flex-end!important;
+  width:100%!important;margin:0 0 14px!important;padding:0!important;
+}
+html body #activity-gallery .activity-gallery-controls button[data-gallery-shuffle]{
+  border:2px solid #071522!important;border-radius:3px 12px 3px 12px!important;
+  background:linear-gradient(105deg,#c7f34a 0 72%,#48dfd0 72% 100%)!important;
+  color:#101923!important;-webkit-text-fill-color:#101923!important;
+  box-shadow:4px 4px 0 #ff6e9e!important;
+}
+html body #activity-gallery .gallery-shuffle-icon{
+  border-color:rgba(16,25,35,.4)!important;color:#101923!important;
+}
+html body #activity-gallery .activity-gallery-load-more{
+  display:block!important;margin:8px 0 4px auto!important;
+  border:2px solid #071522!important;border-radius:3px 12px 3px 12px!important;
+  background:linear-gradient(105deg,#48dfd0,#c7f34a)!important;
+  color:#101923!important;box-shadow:4px 4px 0 #ff6e9e!important;
+}
+html body #activity-gallery .activity-gallery-load-more[hidden]{display:none!important}
+@media(max-width:760px){
+  html body #activity-gallery.activity-gallery-section{
+    padding:27px 12px 20px!important;
+    box-shadow:5px 5px 0 rgba(255,110,158,.24)!important;
+  }
+  html body #activity-gallery.activity-gallery-section:before{
+    padding:6px 8px;font-size:7px;letter-spacing:.1em;
+  }
+  html body #activity-gallery .activity-gallery-heading{padding-top:13px!important}
+  html body #activity-gallery .activity-gallery-controls{justify-content:flex-end!important;margin:0 0 10px!important}
+  html body #activity-gallery .activity-gallery-load-more{margin:8px 0 4px auto!important}
+}
+@media(forced-colors:active){
+  html{scrollbar-color:auto}
+}
