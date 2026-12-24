@@ -1,0 +1,101 @@
+/* Tvoj put do cilja — six independent, high-impact Street Art cards. */
+html body #glavni-sadrzaj #ucesce.race-workflow{
+  border:3px solid #f5f0df!important;
+  border-radius:4px 18px 4px 18px!important;
+  background:
+    radial-gradient(circle at 8% 12%,rgba(255,255,255,.09),transparent 22%),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 15px),
+    linear-gradient(145deg,#101b2b 0%,#17263b 55%,#0b1726 100%)!important;
+  box-shadow:9px 9px 0 #ff6685,14px 14px 0 #00d5c4!important;
+}
+html body #glavni-sadrzaj #ucesce.race-workflow:before{
+  content:"6 POTEZA. JEDAN CILJ."!important;
+  top:-13px!important;left:22px!important;padding:7px 13px!important;
+  border:2px solid #111827!important;border-radius:2px 9px 2px 9px!important;
+  background:#d8ff3e!important;color:#111827!important;
+  font:950 10px/1.2 "Sora","Inter",sans-serif!important;
+  letter-spacing:.15em!important;transform:rotate(-2deg)!important;
+  box-shadow:4px 4px 0 #ff6685!important;
+}
+html body #glavni-sadrzaj #ucesce .steps-heading .section-kicker{
+  display:inline-flex!important;padding:8px 12px!important;
+  border:2px solid #00d5c4!important;border-radius:2px!important;
+  background:#101b2b!important;color:#d8ff3e!important;
+  box-shadow:4px 4px 0 #ff6685!important;
+}
+html body #glavni-sadrzaj #ucesce .steps-grid-six .step-card{
+  --step-paint:#d8ff3e;
+  --step-ink:#111827;
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  min-height:205px!important;padding:20px!important;
+  border:3px solid #111827!important;border-top:8px solid #111827!important;
+  border-radius:3px 15px 3px 15px!important;
+  background:
+    radial-gradient(circle at 92% 8%,rgba(255,255,255,.42) 0 2px,transparent 2.8px) 0 0/15px 15px,
+    linear-gradient(145deg,color-mix(in srgb,var(--step-paint) 88%,white),var(--step-paint))!important;
+  color:var(--step-ink)!important;
+  box-shadow:7px 7px 0 var(--step-paint),10px 10px 0 #111827!important;
+  transform:rotate(-.7deg)!important;
+  transition:transform .18s ease,box-shadow .18s ease!important;
+}
+html body #glavni-sadrzaj #ucesce .steps-grid-six .step-card:nth-child(2){--step-paint:#42e8d3;transform:rotate(.7deg)!important}
+html body #glavni-sadrzaj #ucesce .steps-grid-six .step-card:nth-child(3){--step-paint:#ffbd59;transform:rotate(-.5deg)!important}
+html body #glavni-sadrzaj #ucesce .steps-grid-six .step-card:nth-child(4){--step-paint:#ff729c;transform:rotate(.8deg)!important}
+html body #glavni-sadrzaj #ucesce .steps-grid-six .step-card:nth-child(5){--step-paint:#80baff;transform:rotate(-.8deg)!important}
+html body #glavni-sadrzaj #ucesce .steps-grid-six .step-card:nth-child(6){--step-paint:#c5a0ff;transform:rotate(.5deg)!important}
+html body #glavni-sadrzaj #ucesce .steps-grid-six .step-card:after{
+  content:"";position:absolute;z-index:-1;right:-24px;bottom:-42px;
+  width:122px;height:122px;border:15px solid rgba(17,24,39,.12);
+  border-radius:50%;transform:rotate(-18deg)!important;
+}
+html body #glavni-sadrzaj #ucesce .steps-grid-six .step-number{
+  width:48px!important;height:48px!important;
+  border:3px solid #111827!important;outline:0!important;border-radius:2px!important;
+  background:#111827!important;color:var(--step-paint)!important;
+  font:1000 15px/1 "Sora","Inter",sans-serif!important;
+  box-shadow:4px 4px 0 rgba(17,24,39,.28)!important;
+}
+html body #glavni-sadrzaj #ucesce .steps-grid-six .step-copy{position:relative!important;z-index:1!important}
+html body #glavni-sadrzaj #ucesce .steps-grid-six .step-eyebrow{
+  display:inline-flex!important;margin:15px 0 0!important;padding:5px 8px!important;
+  border:2px solid #111827!important;border-radius:2px!important;
+  background:#111827!important;color:var(--step-paint)!important;
+  font:950 9px/1.25 "Sora","Inter",sans-serif!important;letter-spacing:.13em!important;
+}
+html body #glavni-sadrzaj #ucesce .steps-grid-six .step-card h3{
+  margin:9px 0 7px!important;color:#111827!important;
+  -webkit-text-fill-color:#111827!important;
+  font:950 clamp(18px,1.8vw,22px)/1.15 "Bangers","Sora",sans-serif!important;
+  letter-spacing:.025em!important;text-shadow:1px 1px 0 rgba(255,255,255,.5)!important;
+}
+html body #glavni-sadrzaj #ucesce .steps-grid-six .step-card p{
+  margin:0!important;color:#172033!important;-webkit-text-fill-color:#172033!important;
+  font:700 12px/1.55 "Sora","Inter",sans-serif!important;
+}
+html body #glavni-sadrzaj #ucesce .steps-grid-six .step-card:hover{
+  transform:translate(-3px,-4px) rotate(0)!important;
+  box-shadow:10px 10px 0 var(--step-paint),13px 13px 0 #111827!important;
+}
+@media(max-width:760px){
+  html body #glavni-sadrzaj #ucesce.race-workflow{
+    padding:23px 15px!important;box-shadow:5px 5px 0 #ff6685,8px 8px 0 #00d5c4!important;
+  }
+  html body #glavni-sadrzaj #ucesce .steps-grid-six{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important;
+  }
+  html body #glavni-sadrzaj #ucesce .steps-grid-six .step-card,
+  html body #glavni-sadrzaj #ucesce .steps-grid-six .step-card:nth-child(n){
+    min-height:190px!important;padding:14px 12px!important;transform:none!important;
+    box-shadow:4px 4px 0 var(--step-paint),6px 6px 0 #111827!important;
+  }
+  html body #glavni-sadrzaj #ucesce .steps-grid-six .step-number{width:39px!important;height:39px!important;font-size:12px!important}
+  html body #glavni-sadrzaj #ucesce .steps-grid-six .step-card h3{font-size:18px!important;margin-top:8px!important}
+  html body #glavni-sadrzaj #ucesce .steps-grid-six .step-card p{font-size:11px!important;line-height:1.5!important}
+}
+@media(max-width:390px){
+  html body #glavni-sadrzaj #ucesce .steps-grid-six{grid-template-columns:minmax(0,1fr)!important}
+  html body #glavni-sadrzaj #ucesce .steps-grid-six .step-card{min-height:0!important;padding:16px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body #glavni-sadrzaj #ucesce .steps-grid-six .step-card{transition:none!important}
+}
