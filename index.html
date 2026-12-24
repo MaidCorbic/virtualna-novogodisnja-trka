@@ -6579,5 +6579,112 @@ html body #pravila .section-heading.centered>p{
 }
 </style>
 
+
+<style id="section-kickers-centered-street-art-and-issue-width-20261224">
+/* Repair the exact issue-report section shell: constrain the shell and prevent viewport overflow. */
+html body #prijavi-problem.issue-report-section{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+  padding-left:clamp(12px,2.5vw,28px)!important;
+  padding-right:clamp(12px,2.5vw,28px)!important;
+  overflow-x:clip!important;
+}
+html body #prijavi-problem .issue-art-shell{
+  box-sizing:border-box!important;width:min(1120px,100%)!important;
+  max-width:1120px!important;min-width:0!important;margin:0 auto!important;
+  padding:clamp(14px,2vw,24px)!important;
+}
+html body #prijavi-problem .issue-art-heading{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+  min-width:0!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;text-align:center!important;
+  padding:clamp(22px,3vw,36px)!important;
+}
+html body #prijavi-problem .issue-art-heading h2,
+html body #prijavi-problem .issue-art-heading>p{
+  width:min(780px,100%)!important;max-width:100%!important;
+  margin-left:auto!important;margin-right:auto!important;text-align:center!important;
+}
+html body #prijavi-problem .issue-art-heading .issue-art-kicker{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:max-content!important;max-width:calc(100% - 76px)!important;
+  margin:0 auto 12px!important;padding:8px 13px!important;
+  border:2px solid #101820!important;border-radius:3px 10px 3px 10px!important;
+  background:
+    radial-gradient(circle at 10% 20%,rgba(16,24,32,.18) 0 1px,transparent 2px) 0 0/9px 9px,
+    #d8ff3e!important;
+  color:#101820!important;-webkit-text-fill-color:#101820!important;
+  font-weight:1000!important;letter-spacing:.12em!important;
+  box-shadow:4px 4px 0 #00d5c4!important;
+}
+html body #prijavi-problem .issue-art-tags{
+  justify-content:center!important;max-width:100%!important;flex-wrap:wrap!important;
+}
+html body #prijavi-problem .issue-art-content{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+  min-width:0!important;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;
+  gap:clamp(14px,2vw,24px)!important;
+}
+html body #prijavi-problem .issue-art-content>*{
+  box-sizing:border-box!important;min-width:0!important;max-width:100%!important;
+}
+html body #prijavi-problem .issue-art-form-card,
+html body #prijavi-problem #issue-report-form{min-width:0!important;max-width:100%!important;}
+html body #prijavi-problem #issue-report-form :is(input,select,textarea){
+  box-sizing:border-box!important;max-width:100%!important;min-width:0!important;
+}
+@media(max-width:800px){
+  html body #prijavi-problem .issue-art-shell{width:100%!important;padding:12px!important;}
+  html body #prijavi-problem .issue-art-content{grid-template-columns:minmax(0,1fr)!important;}
+}
+@media(max-width:560px){
+  html body #prijavi-problem.issue-report-section{
+    padding-left:8px!important;padding-right:8px!important;
+  }
+  html body #prijavi-problem .issue-art-shell{
+    width:100%!important;padding:9px!important;margin:0 auto!important;
+  }
+  html body #prijavi-problem .issue-art-heading{
+    padding:22px 12px!important;
+  }
+  html body #prijavi-problem .issue-art-heading .issue-art-kicker{
+    max-width:calc(100% - 62px)!important;font-size:9px!important;
+  }
+}
+/* Consistent centered section headers: only actual section-heading blocks, not card/subsection headings. */
+html body main .section-heading{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;text-align:center!important;
+  width:100%!important;max-width:100%!important;margin-left:auto!important;margin-right:auto!important;
+}
+html body main .section-heading>.section-kicker{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:max-content!important;max-width:100%!important;margin:0 auto 12px!important;
+  padding:8px 13px!important;border:2px solid #101820!important;
+  border-radius:3px 10px 3px 10px!important;
+  background:
+    radial-gradient(circle at 10% 20%,rgba(16,24,32,.16) 0 1px,transparent 2px) 0 0/9px 9px,
+    #d8ff3e!important;
+  color:#101820!important;-webkit-text-fill-color:#101820!important;
+  font-weight:1000!important;letter-spacing:.11em!important;
+  box-shadow:4px 4px 0 #00d5c4!important;
+  text-align:center!important;
+}
+html body main .section-heading>h1,
+html body main .section-heading>h2{
+  width:100%!important;margin-left:auto!important;margin-right:auto!important;
+  text-align:center!important;
+}
+html body main .section-heading>p{
+  width:min(780px,100%)!important;margin-left:auto!important;margin-right:auto!important;
+  text-align:center!important;
+}
+@media(max-width:760px){
+  html body main .section-heading{padding-left:10px!important;padding-right:10px!important;}
+  html body main .section-heading>.section-kicker{
+    white-space:normal!important;line-height:1.4!important;
+  }
+}
+</style>
+
 </body>
 </html>
