@@ -832,3 +832,31 @@ html body main .extended-countdown-section::before{
     padding:6px 9px!important;font-size:8px!important;
   }
 }
+
+
+/* Pink Street Art finish for the formerly white intro card in the extended countdown. */
+html body main .extended-countdown-section .countdown-intro{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  border:2px solid #54203f!important;border-radius:5px 17px 5px 17px!important;
+  background:
+    radial-gradient(circle at 12% 18%,rgba(255,255,255,.42) 0 2px,transparent 3px) 0 0/18px 18px,
+    radial-gradient(circle at 88% 82%,rgba(255,255,255,.25) 0 1.5px,transparent 2px) 8px 7px/21px 21px,
+    linear-gradient(132deg,#ffb6dc 0%,#f58ac4 48%,#e9a0df 100%)!important;
+  box-shadow:5px 5px 0 #54203f,8px 8px 0 #48dfd0!important;
+}
+html body main .extended-countdown-section .countdown-intro h2{
+  color:#35152f!important;-webkit-text-fill-color:#35152f!important;
+  text-shadow:2px 2px 0 rgba(255,255,255,.45)!important;
+}
+html body main .extended-countdown-section .countdown-intro h2 em{
+  color:#6a245f!important;-webkit-text-fill-color:#6a245f!important;
+}
+html body main .extended-countdown-section .extended-countdown-copy{
+  color:#48243f!important;-webkit-text-fill-color:#48243f!important;
+}
+@media(max-width:760px){
+  html body main .extended-countdown-section .countdown-intro{
+    border-radius:5px 13px 5px 13px!important;
+    box-shadow:4px 4px 0 #54203f,6px 6px 0 #48dfd0!important;
+  }
+}
