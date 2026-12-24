@@ -107,3 +107,58 @@ html body footer.site-footer .footer-copyright{
  html body footer.site-footer .footer-bottom{padding:15px 16px 19px!important}
 }
 @media(prefers-reduced-motion:reduce){html body footer.site-footer .footer-column a{transition:none!important}}
+
+/* PRIVACY CONTACT — painted mural question panel */
+html body .ny-privacy-contact{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ margin:clamp(22px,4vw,42px) 0 12px!important;padding:clamp(20px,3.5vw,38px)!important;
+ border:4px solid #173047!important;border-radius:24px 7px 24px 7px!important;
+ background:
+  radial-gradient(ellipse at 5% 0%,rgba(255,190,75,.95) 0 12%,transparent 35%),
+  radial-gradient(ellipse at 100% 90%,rgba(255,111,151,.8) 0 13%,transparent 38%),
+  radial-gradient(ellipse at 70% 0%,rgba(83,206,190,.82) 0 12%,transparent 35%),
+  linear-gradient(125deg,#fff4d6 0%,#e6f5ee 52%,#e8efff 100%)!important;
+ box-shadow:9px 9px 0 #54bdb0,-4px -4px 0 #f1b94e!important;
+}
+html body .ny-privacy-contact:before{
+ content:"?"!important;position:absolute!important;z-index:-1!important;
+ right:2%;top:-.32em!important;color:rgba(239,118,95,.18)!important;
+ font:400 clamp(170px,24vw,300px)/1 "Bangers",Impact,sans-serif!important;
+ transform:rotate(10deg)!important;pointer-events:none!important;
+}
+html body .ny-privacy-contact .privacy-contact-line{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ flex-wrap:wrap!important;gap:18px!important;max-width:100%!important;
+}
+html body .ny-privacy-contact p{
+ flex:1 1 300px!important;margin:0!important;max-width:760px!important;
+ color:#173047!important;-webkit-text-fill-color:#173047!important;
+ font:650 clamp(15px,1.7vw,19px)/1.6 "Sora",sans-serif!important;
+}
+html body .ny-privacy-contact p strong{
+ display:inline-block!important;margin:0 0 8px!important;padding:8px 13px!important;
+ background:#f5c653!important;color:#173047!important;-webkit-text-fill-color:#173047!important;
+ border:2px solid #173047!important;border-radius:4px 12px 4px 12px!important;
+ box-shadow:4px 4px 0 #ef765f!important;
+ font:400 clamp(22px,3vw,34px)/1.12 "Bangers",Impact,sans-serif!important;
+ letter-spacing:.025em!important;text-shadow:none!important;
+}
+html body .ny-privacy-contact a{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:52px!important;max-width:100%!important;padding:13px 20px!important;
+ background:#53cabb!important;color:#102d40!important;-webkit-text-fill-color:#102d40!important;
+ border:3px solid #173047!important;border-radius:5px 15px 5px 15px!important;
+ box-shadow:5px 5px 0 #ef7695!important;
+ font:800 14px/1.3 "Sora",sans-serif!important;text-decoration:none!important;
+ overflow-wrap:anywhere!important;transition:transform .16s ease,box-shadow .16s ease!important;
+}
+html body .ny-privacy-contact a:hover{transform:translate(-2px,-2px)!important;box-shadow:7px 7px 0 #ef7695!important;text-decoration:underline!important;text-underline-offset:4px!important}
+html body .ny-privacy-contact a:focus-visible{outline:3px solid #173047!important;outline-offset:5px!important}
+@media(max-width:600px){
+ html body .ny-privacy-contact{padding:18px!important;margin:22px 0 10px!important}
+ html body .ny-privacy-contact .privacy-contact-line{align-items:stretch!important;gap:15px!important}
+ html body .ny-privacy-contact p{flex-basis:100%!important;font-size:14px!important}
+ html body .ny-privacy-contact p strong{font-size:24px!important;max-width:100%!important}
+ html body .ny-privacy-contact a{width:100%!important;font-size:13px!important}
+}
+@media(prefers-reduced-motion:reduce){html body .ny-privacy-contact a{transition:none!important}}
