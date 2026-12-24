@@ -223,14 +223,50 @@ if (form) {
 
   const updateEvidenceChecklist = () => {
     const checkedCount = evidenceChecks.filter((checkbox) => checkbox.checked).length;
-    const allChecked = evidenceChecks.length === 3 && checkedCount === 3 && validEvidence;
+    const totalChecks = evidenceChecks.length || 3;
+    const allChecked = totalChecks === 3 && checkedCount === 3 && validEvidence;
+    const percent = Math.round((checkedCount / totalChecks) * 100);
+    const checklist = evidenceReview?.querySelector(".activity-evidence-checklist");
+    const checklistHeading = checklist?.querySelector(".activity-evidence-checklist__heading strong");
 
-    if (evidenceCount) evidenceCount.textContent = checkedCount + "/3";
-    if (evidenceProgress) evidenceProgress.style.width = ((checkedCount / 3) * 100) + "%";
+    // Mirror the real checkbox state onto each visible card for reliable CSS styling.
+    evidenceChecks.forEach((checkbox, index) => {
+      const card = checkbox.closest(".activity-evidence-check");
+      if (!card) return;
+      card.dataset.checked = String(checkbox.checked);
+      card.dataset.step = String(index + 1);
+      card.setAttribute("aria-label", checkbox.closest("label")?.innerText?.replace(/\\s+/g, " ").trim() || "");
+    });
+
+    if (checklist) {
+      checklist.dataset.state = allChecked ? "complete" : checkedCount ? "progress" : "idle";
+      checklist.setAttribute("role", "group");
+      if (checklistHeading) checklist.setAttribute("aria-label", checklistHeading.textContent.trim());
+    }
+    if (evidenceCount) {
+      evidenceCount.textContent = checkedCount + "/" + totalChecks;
+      evidenceCount.setAttribute("role", "status");
+      evidenceCount.setAttribute("aria-live", "polite");
+      evidenceCount.setAttribute("aria-label", checkedCount + " od " + totalChecks + " stavki potvrđeno");
+    }
+    if (evidenceProgress) {
+      evidenceProgress.style.width = percent + "%";
+      evidenceProgress.setAttribute("role", "progressbar");
+      evidenceProgress.setAttribute("aria-label", "Napredak kontrolne liste");
+      evidenceProgress.setAttribute("aria-valuemin", "0");
+      evidenceProgress.setAttribute("aria-valuemax", String(totalChecks));
+      evidenceProgress.setAttribute("aria-valuenow", String(checkedCount));
+      evidenceProgress.setAttribute("aria-valuetext", checkedCount + " od " + totalChecks + " potvrđeno");
+    }
     if (evidenceProgressText) {
       evidenceProgressText.textContent = allChecked
         ? t("Sve tri stavke su potvrđene. Dokaz je spreman za slanje.")
-        : t("Potvrdi svaku stavku tek nakon što je provjeriš na originalnom dokazu.");
+        : checkedCount
+          ? t("Potvrđeno: ") + checkedCount + "/" + totalChecks + ". " + t("Nastavi provjeru preostalih stavki.")
+          : t("Potvrdi svaku stavku tek nakon što je provjeriš na originalnom dokazu.");
+      evidenceProgressText.setAttribute("role", "status");
+      evidenceProgressText.setAttribute("aria-live", "polite");
+      evidenceProgressText.setAttribute("aria-atomic", "true");
     }
     if (evidenceReview && validEvidence) {
       evidenceReview.dataset.state = allChecked ? "complete" : "review";
