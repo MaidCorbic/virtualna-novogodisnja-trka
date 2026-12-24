@@ -415,3 +415,16 @@
   }
 }
 
+
+/* Final card and contact-button refinements. */
+#organizator .organizer-run-card-mark{display:none!important}
+#organizator .organizer-contact-link{
+  color:#07131d!important;-webkit-text-fill-color:#07131d!important;
+  text-shadow:none!important;text-align:center!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+}
+#organizator .organizer-contact-link:hover,
+#organizator .organizer-contact-link:focus-visible{
+  color:#07131d!important;-webkit-text-fill-color:#07131d!important;
+}
+#organizator .organizer-run-card{flex-shrink:0!important}
