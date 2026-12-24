@@ -1046,3 +1046,151 @@ html body #glavni-sadrzaj #aktivnosti .activity-tile-premium:last-child{
   html body #glavni-sadrzaj #aktivnosti .activity-tile-premium{padding-inline:8px!important}
   html body #glavni-sadrzaj #aktivnosti .activity-tile-premium strong{font-size:12px!important}
 }
+
+
+/* REGISTRATION — warm copper / amber street-art mural, distinct from the blue activities section. */
+html body #glavni-sadrzaj > section#prijava.registration-cta-section{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  padding:clamp(28px,4vw,54px) 0!important;
+  background:
+    linear-gradient(118deg,transparent 0 11%,rgba(255,211,79,.13) 11% 12%,transparent 12% 100%),
+    linear-gradient(148deg,transparent 0 78%,rgba(72,223,208,.14) 78% 81%,transparent 81% 100%),
+    radial-gradient(ellipse at 0% 100%,rgba(255,102,133,.22),transparent 38%),
+    radial-gradient(ellipse at 100% 0%,rgba(255,211,79,.17),transparent 40%),
+    linear-gradient(132deg,#3c2332 0%,#513044 48%,#243b3b 100%)!important;
+}
+html body #glavni-sadrzaj > section#prijava.registration-cta-section::before{
+  content:""!important;position:absolute!important;z-index:0!important;
+  top:-120px!important;right:-90px!important;width:330px!important;height:330px!important;
+  border:25px solid rgba(255,211,79,.14)!important;border-radius:50%!important;
+  box-shadow:0 0 0 18px rgba(255,102,133,.09),0 0 0 43px rgba(72,223,208,.07)!important;
+  pointer-events:none!important;
+}
+html body #glavni-sadrzaj > section#prijava.registration-cta-section > .registration-cta-layout{
+  position:relative!important;z-index:1!important;
+  display:grid!important;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)!important;
+  align-items:stretch!important;gap:clamp(15px,2.2vw,27px)!important;
+  width:min(1120px,calc(100% - 40px))!important;max-width:1120px!important;
+  margin:0 auto!important;padding:0!important;
+}
+html body #glavni-sadrzaj #prijava .registration-cta-copy{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  align-items:flex-start!important;min-width:0!important;padding:clamp(22px,3vw,36px)!important;
+  border:2px solid #211a27!important;border-radius:5px 20px 5px 20px!important;
+  background:
+    linear-gradient(132deg,transparent 0 73%,rgba(255,211,79,.22) 73% 78%,transparent 78%),
+    radial-gradient(ellipse at 8% 100%,rgba(72,223,208,.23),transparent 43%),
+    linear-gradient(140deg,#e98c4b 0%,#d96a55 54%,#b94c67 100%)!important;
+  box-shadow:7px 7px 0 #211a27,11px 11px 0 #ffd34f!important;
+}
+html body #glavni-sadrzaj #prijava .registration-cta-copy .registration-cta-topline,
+html body #glavni-sadrzaj #prijava .registration-cta-copy > h2,
+html body #glavni-sadrzaj #prijava .registration-cta-copy > p,
+html body #glavni-sadrzaj #prijava .registration-cta-copy > a{
+  position:relative!important;z-index:1!important;
+}
+html body #glavni-sadrzaj #prijava .registration-cta-copy .section-kicker{
+  display:inline-flex!important;align-items:center!important;max-width:100%!important;
+  padding:8px 11px!important;border:2px solid #211a27!important;border-radius:3px 10px 3px 10px!important;
+  background:#ffd34f!important;color:#211a27!important;-webkit-text-fill-color:#211a27!important;
+  font:950 9px/1.3 "Sora","Inter",sans-serif!important;letter-spacing:.13em!important;
+  box-shadow:4px 4px 0 #48dfd0!important;transform:rotate(-1deg)!important;
+}
+html body #glavni-sadrzaj #prijava .registration-cta-copy > h2{
+  margin:19px 0 14px!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font:950 clamp(30px,3.4vw,43px)/1.05 "Sora","Inter",sans-serif!important;
+  letter-spacing:-.05em!important;text-shadow:3px 3px 0 #75304b!important;
+}
+html body #glavni-sadrzaj #prijava .registration-cta-copy > h2 em{
+  color:#fff2b2!important;-webkit-text-fill-color:#fff2b2!important;font-style:normal!important;
+}
+html body #glavni-sadrzaj #prijava .registration-cta-copy > p{
+  color:#fff7ed!important;-webkit-text-fill-color:#fff7ed!important;
+  font:550 13px/1.75 "Sora","Inter",sans-serif!important;
+}
+html body #glavni-sadrzaj #prijava .registration-cta-copy .registration-cta-recognition{
+  padding:12px 14px!important;border-left:4px solid #ffd34f!important;
+  background:rgba(45,27,43,.26)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html body #glavni-sadrzaj #prijava .registration-cta-copy .registration-cta-link{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:48px!important;margin-top:17px!important;padding:12px 17px!important;
+  border:2px solid #211a27!important;border-radius:3px 11px 3px 11px!important;
+  background:#ffd34f!important;color:#211a27!important;-webkit-text-fill-color:#211a27!important;
+  font:950 10px/1.2 "Sora","Inter",sans-serif!important;letter-spacing:.07em!important;
+  text-decoration:none!important;box-shadow:5px 5px 0 #48dfd0!important;
+}
+html body #glavni-sadrzaj #prijava .registration-card.participant-panel{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  min-width:0!important;padding:clamp(19px,2.5vw,29px)!important;
+  border:2px solid #26342f!important;border-radius:5px 20px 5px 20px!important;
+  background:
+    linear-gradient(145deg,transparent 0 78%,rgba(198,126,55,.09) 78% 82%,transparent 82%),
+    linear-gradient(145deg,#fff4d8 0%,#f4e7c9 52%,#e7efdc 100%)!important;
+  box-shadow:7px 7px 0 #26342f,11px 11px 0 #48dfd0!important;
+}
+html body #glavni-sadrzaj #prijava .registration-card-heading{
+  margin:0 0 18px!important;padding:0 0 16px!important;
+  border-bottom:2px solid rgba(38,52,47,.2)!important;
+}
+html body #glavni-sadrzaj #prijava .registration-card-heading .section-kicker{
+  display:inline-flex!important;align-items:center!important;padding:7px 10px!important;
+  border:1.5px solid #26342f!important;border-radius:3px 9px 3px 9px!important;
+  background:#48dfd0!important;color:#18332f!important;-webkit-text-fill-color:#18332f!important;
+  font:950 8px/1.25 "Sora","Inter",sans-serif!important;letter-spacing:.13em!important;
+  box-shadow:3px 3px 0 #e98c4b!important;
+}
+html body #glavni-sadrzaj #prijava .registration-card-heading h2{
+  margin:13px 0 8px!important;color:#26342f!important;-webkit-text-fill-color:#26342f!important;
+  font:950 clamp(24px,2.7vw,32px)/1.08 "Sora","Inter",sans-serif!important;
+  letter-spacing:-.04em!important;
+}
+html body #glavni-sadrzaj #prijava .registration-card-heading > p{
+  color:#53665b!important;-webkit-text-fill-color:#53665b!important;
+  font:550 12px/1.65 "Sora","Inter",sans-serif!important;
+}
+html body #glavni-sadrzaj #prijava .registration-field > span{
+  color:#344a3f!important;-webkit-text-fill-color:#344a3f!important;
+  font-weight:900!important;letter-spacing:.07em!important;
+}
+html body #glavni-sadrzaj #prijava .registration-field input:not([type="checkbox"]):not([type="radio"]),
+html body #glavni-sadrzaj #prijava .registration-field select,
+html body #glavni-sadrzaj #prijava .registration-field textarea{
+  border:1.5px solid rgba(38,52,47,.28)!important;border-radius:7px!important;
+  background:rgba(255,255,255,.82)!important;color:#26342f!important;
+  box-shadow:inset 0 1px 2px rgba(38,52,47,.06)!important;
+}
+html body #glavni-sadrzaj #prijava .registration-check{
+  color:#3c5045!important;-webkit-text-fill-color:#3c5045!important;
+}
+html body #glavni-sadrzaj #prijava .registration-submit{
+  border:2px solid #26342f!important;border-radius:3px 11px 3px 11px!important;
+  background:linear-gradient(110deg,#c7f34a,#a8df65)!important;
+  color:#1d3028!important;-webkit-text-fill-color:#1d3028!important;
+  box-shadow:5px 5px 0 #e98c4b!important;
+}
+@media(max-width:760px){
+  html body #glavni-sadrzaj > section#prijava.registration-cta-section{
+    padding:25px 0 32px!important;
+  }
+  html body #glavni-sadrzaj > section#prijava.registration-cta-section > .registration-cta-layout{
+    width:calc(100% - 24px)!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important;
+  }
+  html body #glavni-sadrzaj #prijava .registration-cta-copy{
+    padding:21px 17px!important;border-radius:5px 15px 5px 15px!important;
+    box-shadow:5px 5px 0 #211a27,8px 8px 0 #ffd34f!important;
+  }
+  html body #glavni-sadrzaj #prijava .registration-cta-copy > h2{
+    margin:15px 0 10px!important;font-size:clamp(28px,7.4vw,36px)!important;
+  }
+  html body #glavni-sadrzaj #prijava .registration-cta-copy > p{
+    font-size:12px!important;line-height:1.68!important;
+  }
+  html body #glavni-sadrzaj #prijava .registration-card.participant-panel{
+    padding:17px 13px!important;border-radius:5px 15px 5px 15px!important;
+    box-shadow:5px 5px 0 #26342f,8px 8px 0 #48dfd0!important;
+  }
+  html body #glavni-sadrzaj #prijava .registration-card-heading h2{font-size:25px!important}
+  html body #glavni-sadrzaj #prijava .registration-card-heading > p{font-size:11px!important}
+}
