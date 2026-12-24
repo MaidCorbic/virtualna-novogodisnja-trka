@@ -94,17 +94,60 @@ a{color:#48dfd0}
   <main>
     <div class="kicker">VIRTUALNA NOVOGODIŠNJA TRKA · ARHIVA PROJEKTA</div>
     <h1>Kompletan dnevnik razvoja</h1>
-    <p class="intro"><strong>Hronološki pregled razvoja platforme, uključujući izmjene od 23. decembra 2026.</strong> Dnevnik je usklađen sa spojenim izmjenama na grani <strong>main</strong>. Funkcionalnosti su grupisane po danu prema historiji commitova i PR-ova; kasnija uklanjanja i zamjene navedeni su odvojeno, kako arhiva ne bi prikazivala privremene funkcije kao dio aktuelne stranice.</p>
+    <p class="intro"><strong>Hronološki pregled razvoja platforme, uključujući izmjene od 24. decembra 2026.</strong> Dnevnik je usklađen sa spojenim izmjenama na grani <strong>main</strong>. Funkcionalnosti su grupisane po danu prema historiji commitova i PR-ova; kasnija uklanjanja i zamjene navedeni su odvojeno, kako arhiva ne bi prikazivala privremene funkcije kao dio aktuelne stranice.</p>
 
     <div class="summary">
-      <div><strong>10 dana</strong><span>OBUHVAĆEN PERIOD</span></div>
-      <div><strong>14–23.12.2026.</strong><span>DATUMI RAZVOJA</span></div>
+      <div><strong>7 dana</strong><span>OBUHVAĆEN PERIOD</span></div>
+      <div><strong>18–24.12.2026.</strong><span>DATUMI RAZVOJA</span></div>
       <div><strong>Glavna grana</strong><span>IZVOR: GITHUB HISTORIJA</span></div>
     </div>
 
-    <nav aria-label="Brzi pregled po danima">
+    <nav aria-label="Brzi pregled po danima">\n      <a href="#dan24">24. decembar</a>
       <a href="#dan23">23. decembar</a><a href="#dan22">22. decembar</a><a href="#dan21">21. decembar</a><a href="#dan20">20. decembar</a><a href="#dan19">19. decembar</a><a href="#dan18">18. decembar</a><a href="#dan17">17. decembar</a><a href="#dan16">16. decembar</a><a href="#dan15">15. decembar</a><a href="#dan14">14. decembar</a>
     </nav>
+
+    
+    <article id="dan24">
+      <div class="date">24. DECEMBAR 2026.</div>
+      <h2>Veliki mural refresh: početna, produženi rok, registracija i priznanja</h2>
+      <span class="tag">STREET ART</span><span class="tag">MOBILNI UX</span><span class="tag">REGISTRACIJA</span><span class="tag">PRIZNANJA</span>
+      <h3>Vizuelni sistem i početna stranica</h3>
+      <ul>
+        <li>Ujednačena je tipografija platforme: Bangers za snažne display naslove, Sora za čitljiv sadržaj, polja, oznake i kontrole. Popravljeni su kontrast i veličine teksta na telefonu.</li>
+        <li>Osvježene su društvene ikone, boje kontrola za skrivanje/prikazivanje sekcija, hero CTA dugmad, kalendar, vremenska linija trke, kartice aktivnosti i prikaz najbrojnijih klubova.</li>
+        <li>Pravila trke, rokovi i informativne kartice dobili su jasniju hijerarhiju, zasebne akcentne boje i prilagođene mobilne razmake.</li>
+      </ul>
+      <h3>Produženi rok i kalendar</h3>
+      <ul>
+        <li>Redizajniran je uvodni panel produženog perioda u slojevitom mural stilu; vraćena je oznaka EXTRA TIME / 2027 kao kompaktan element.</li>
+        <li>Odbrojavanje do završetka produženog perioda dobilo je čitljiviji naslovni panel i zasebnu numeričku karticu. Privremeni blijedi/pink tretmani i tačkasti uzorci zamijenjeni su izraženijom teksturom i uravnoteženijim bojama.</li>
+        <li>Oba bloka kalendara dobila su jasno odvojene površine i kartice s boljim kontrastom, uključujući posebno isticanje dana s objavljenim izazovom.</li>
+      </ul>
+      <h3>Registracija i načini učešća</h3>
+      <ul>
+        <li>Sekcija „Pokret nema samo jedan oblik” dobila je mural pozadinu, čitljiv naslovni panel i kartice aktivnosti u različitim nježnim bojama na tamnoj podlozi.</li>
+        <li>Kartica „Podaci za registraciju” redizajnirana je u tamnoj navy/plum paleti s cyan, coral i lime akcentima. Oznake i naslovi su svijetli, polja za unos bijela s tamnim tekstom, a saglasnosti i dugme imaju pojačan kontrast.</li>
+      </ul>
+      <h3>Zona za učesnike i stabilnost prikaza</h3>
+      <ul>
+        <li>Zona za učesnike dobila je mural okvir i novu hijerarhiju sadržaja. Šest prečica koristi šest zasebnih tamnih tonova, a oznake 01–06 jarke podloge s tamnim tekstom.</li>
+        <li>Uklonjeni su pomaci pri hoveru/dodiru, transformacije, scale, animacije i scroll-snap ponašanje na šest kartica kako bi ostale stabilne u toku stranice pri skrolanju.</li>
+        <li>Mobilni raspored podešen je za jednu kolonu, jasne razmake i čitljive opise.</li>
+      </ul>
+      <h3>Podrška i digitalna priznanja</h3>
+      <ul>
+        <li>Iz panela „Svaki problem ima rješenje” uklonjen je suvišni dekorativni znak zvjezdice.</li>
+        <li>Sekcija „Tvoj trud zaslužuje priznanje” pretvorena je u mural galeriju s tri kartice: digitalna medalja, personalizovana diploma i startni broj. Slike su zadržane u svijetlim okvirima, a naslovi i opisi dobili su bolji kontrast.</li>
+      </ul>
+      <h3>Uklonjeno ili zamijenjeno 24. decembra</h3>
+      <ul>
+        <li>Uklonjeni su slabo čitljivi svijetli/blijedi paneli i zamijenjeni tamnim mural površinama s jasnim tekstom.</li>
+        <li>Uklonjen je dekorativni simbol zvijezde iz panela podrške.</li>
+        <li>Uklonjeni su efekti koji su vizuelno pomjerali kartice Zone za učesnike tokom interakcije i skrolanja.</li>
+        <li>Privremeni dizajni produženog roka zamijenjeni su konačnijim mural tretmanom, uz vraćenu kompaktnu EXTRA TIME oznaku.</li>
+      </ul>
+      <p class="note"><strong>Implementacijska napomena:</strong> izmjene su spojene u glavnu granu <code>main</code>. CSS cache oznake su osvježene kako bi mobilni preglednici povukli nove stilove. Muzika koja se pokreće prvim dodirom nije dodana u ovom izdanju.</p>
+    </article>
 
     <article id="dan23">
       <div class="date">23. DECEMBAR 2026.</div>
@@ -292,7 +335,7 @@ a{color:#48dfd0}
       <p class="note"><strong>Napomena:</strong> Ovaj dan je sažet prema dostupnim porukama commitova u historiji repozitorija. Dnevnik opisuje evidentirane izmjene, a ne tvrdi da je svaka funkcionalnost tog dana prvi put nastala.</p>
     </article>
 
-    <p class="signoff"><strong>Dnevnik se nastavlja.</strong> Pregled je usklađen sa stanjem grane <code>main</code> zaključno sa 22. decembrom 2026. Privremeno uvedene pa uklonjene funkcije navedene su u historijskom kontekstu, a ne kao dio aktuelnog proizvoda.</p>
+    <p class="signoff"><strong>Dnevnik se nastavlja.</strong> Pregled je usklađen sa stanjem grane <code>main</code> zaključno sa 24. decembrom 2026. Privremeno uvedene pa uklonjene funkcije navedene su u historijskom kontekstu, a ne kao dio aktuelnog proizvoda.</p>
     <a class="back" href="./index.html">← Povratak na početnu</a>
   </main>
 </body>
