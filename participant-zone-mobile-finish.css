@@ -276,3 +276,84 @@ html body #glavni-sadrzaj #zona-za-ucesnike .participant-action:hover{
     translate:none!important;
   }
 }
+
+
+/* Mural makeover: participant progress panel — visual-only, all existing flows stay intact. */
+html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa.participant-status-card{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  display:block!important;padding:clamp(22px,4vw,38px)!important;
+  color:#14283c!important;background:
+    radial-gradient(ellipse at 92% 5%,rgba(255,210,67,.92) 0 10%,transparent 10.5%),
+    radial-gradient(ellipse at 4% 100%,rgba(44,201,177,.28),transparent 32%),
+    linear-gradient(128deg,#fff0bd 0%,#ffd77a 43%,#ff987e 100%)!important;
+  border:3px solid #14283c!important;border-radius:8px!important;
+  box-shadow:10px 10px 0 #14283c!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa.participant-status-card:before{
+  content:"03 / TRACK YOUR PROGRESS";position:absolute!important;z-index:-1!important;
+  top:12px!important;right:16px!important;max-width:48%!important;
+  color:rgba(20,40,60,.13)!important;font-size:clamp(18px,3.2vw,34px)!important;
+  font-weight:1000!important;letter-spacing:.04em!important;line-height:1!important;
+  transform:rotate(-5deg)!important;pointer-events:none!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa .registration-card-heading{
+  position:relative!important;max-width:900px!important;margin:0 0 22px!important;
+  padding:0 0 20px!important;border-bottom:3px solid #14283c!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa .registration-card-heading .section-kicker{
+  display:inline-flex!important;padding:8px 12px!important;margin:0 0 12px!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;background:#147d78!important;
+  border:2px solid #14283c!important;box-shadow:4px 4px 0 #14283c!important;
+  font-weight:950!important;letter-spacing:.12em!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa .registration-card-heading h2{
+  color:#14283c!important;-webkit-text-fill-color:#14283c!important;
+  font-size:clamp(30px,5vw,52px)!important;line-height:1.02!important;
+  font-weight:1000!important;letter-spacing:-.045em!important;text-transform:uppercase!important;
+  text-shadow:2px 2px 0 rgba(255,255,255,.7)!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa .registration-card-heading p{
+  max-width:820px!important;color:#23384b!important;-webkit-text-fill-color:#23384b!important;
+  font-size:15px!important;line-height:1.7!important;font-weight:650!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa .participant-email-login,
+html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa .participant-legacy-login,
+html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa [data-participant-private],
+html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa .participant-status-result,
+html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa .participant-status-legend{
+  position:relative!important;z-index:1!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa input,
+html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa select{
+  min-height:48px!important;border:2px solid #14283c!important;border-radius:5px!important;
+  background:#fff!important;color:#14283c!important;-webkit-text-fill-color:#14283c!important;
+  box-shadow:3px 3px 0 rgba(20,40,60,.22)!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa button{
+  min-height:44px!important;border:2px solid #14283c!important;border-radius:5px!important;
+  font-weight:900!important;box-shadow:4px 4px 0 #14283c!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa .participant-email-secondary{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;background:#147d78!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa :focus-visible{
+  outline:3px solid #14283c!important;outline-offset:3px!important;
+}
+@media(max-width:760px){
+ html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa.participant-status-card{
+  padding:19px 15px 22px!important;margin-top:16px!important;
+  box-shadow:6px 6px 0 #14283c!important;
+ }
+ html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa.participant-status-card:before{
+  top:9px!important;right:10px!important;font-size:16px!important;max-width:42%!important;
+ }
+ html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa .registration-card-heading{
+  padding-top:22px!important;margin-bottom:18px!important;
+ }
+ html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa .registration-card-heading h2{
+  font-size:clamp(27px,8vw,36px)!important;overflow-wrap:anywhere!important;
+ }
+ html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa .registration-card-heading p{
+  font-size:14px!important;line-height:1.6!important;
+ }
+}
