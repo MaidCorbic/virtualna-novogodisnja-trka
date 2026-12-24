@@ -6969,5 +6969,43 @@ html body .a11y-panel-shell .a11y-panel-content .a11y-panel-close{
   <link rel="stylesheet" href="./street-art-holidays-rules-finish.css?v=20261224-holiday-mural-02">
   <link rel="stylesheet" href="./street-art-footer-master.css?v=20261224-countdown-mural-11">
 
+
+<style id="activity-submit-mobile-mural-final">
+/* Activity submission: green collapse control and one consistent dark mural card on phones. */
+html body #dostava-aktivnosti > .panel-collapse-toggle,
+html body #dostava-aktivnosti > .street-art-toggle{
+  background:linear-gradient(135deg,#c7f34a 0%,#8edb35 100%)!important;
+  background-color:#a8e83b!important;
+  color:#10251d!important;-webkit-text-fill-color:#10251d!important;
+  border:2px solid #10251d!important;
+  box-shadow:4px 4px 0 #071827!important;
+  text-shadow:none!important;
+}
+@media(max-width:760px){
+ html body #glavni-sadrzaj #zona-za-ucesnike #dostava-aktivnosti.activity-submit-card{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  margin:24px 0!important;padding:19px 13px!important;box-sizing:border-box!important;
+  border:2px solid #48dfd0!important;border-radius:5px 18px 5px 18px!important;
+  background:
+   radial-gradient(circle at 9% 8%,rgba(72,223,208,.10) 0 1px,transparent 2px) 0 0/14px 14px,
+   repeating-linear-gradient(135deg,rgba(72,223,208,.035) 0 2px,transparent 2px 13px),
+   linear-gradient(145deg,#142b3c 0%,#101c2c 55%,#29203c 100%)!important;
+  background-color:#142b3c!important;
+  box-shadow:6px 6px 0 #ff6685!important;color:#f4f8fb!important;
+ }
+ html body #glavni-sadrzaj #zona-za-ucesnike #dostava-aktivnosti.activity-submit-card:before{
+  background:linear-gradient(90deg,#d8ff3e 0 34%,#00d5c4 34% 67%,#ff6685 67% 100%)!important;
+ }
+ html body #dostava-aktivnosti > .panel-collapse-toggle{
+  display:inline-flex!important;min-height:42px!important;min-width:112px!important;
+  margin:0 0 14px auto!important;padding:10px 14px!important;
+  justify-content:center!important;border-radius:3px 11px 3px 11px!important;
+  background:linear-gradient(135deg,#c7f34a,#8edb35)!important;
+  color:#10251d!important;-webkit-text-fill-color:#10251d!important;
+  border:2px solid #10251d!important;box-shadow:3px 3px 0 #071827!important;
+ }
+}
+</style>
+
 </body>
 </html>
