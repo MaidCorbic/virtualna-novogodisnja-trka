@@ -80,3 +80,54 @@ html body .activity-gallery-load-more {
   html body .organizer-contact-link,html body .contact-submit,
   html body .community-submit{animation:none!important;transition:none!important}
 }
+
+
+/* HIGH-CONTRAST STREET-ART HEADING LABELS — readable on light section backgrounds. */
+html body #glavni-sadrzaj section .section-heading h2,
+html body #glavni-sadrzaj section > .wrap > h2,
+html body #glavni-sadrzaj section > .wrap > h3,
+html body #glavni-sadrzaj section > h2,
+html body #glavni-sadrzaj section > h3,
+html body #glavni-sadrzaj .organizer-subsection-heading,
+html body #glavni-sadrzaj .activity-gallery-heading h2 {
+  display: inline-block!important;
+  max-width: 100%;
+  padding: .12em .32em .18em!important;
+  background: #202632!important;
+  border-left: .16em solid #c7f34a!important;
+  border-bottom: .07em solid #48dfd0!important;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  text-shadow: 2px 2px 0 rgba(0,0,0,.72), 4px 4px 0 rgba(72,223,208,.32)!important;
+  -webkit-text-stroke: .35px rgba(255,255,255,.45);
+  box-shadow: 5px 5px 0 rgba(20,25,35,.12)!important;
+}
+html body #glavni-sadrzaj section .section-heading h2 em,
+html body #glavni-sadrzaj section > .wrap > h2 em,
+html body #glavni-sadrzaj section > h2 em,
+html body #glavni-sadrzaj .activity-gallery-heading h2 em {
+  color: #c7f34a!important;
+  -webkit-text-fill-color: #c7f34a!important;
+}
+html body #glavni-sadrzaj .section-kicker {
+  display: inline-block!important;
+  padding: .28em .65em!important;
+  color: #202632!important;
+  -webkit-text-fill-color: #202632!important;
+  background: #c7f34a!important;
+  border: 2px solid #202632!important;
+  box-shadow: 3px 3px 0 #48dfd0!important;
+  text-shadow: none!important;
+}
+@media(max-width:640px) {
+  html body #glavni-sadrzaj section .section-heading h2,
+  html body #glavni-sadrzaj section > .wrap > h2,
+  html body #glavni-sadrzaj section > .wrap > h3,
+  html body #glavni-sadrzaj section > h2,
+  html body #glavni-sadrzaj section > h3,
+  html body #glavni-sadrzaj .organizer-subsection-heading,
+  html body #glavni-sadrzaj .activity-gallery-heading h2 {
+    padding: .14em .26em .18em!important;
+    box-shadow: 3px 3px 0 rgba(20,25,35,.12)!important;
+  }
+}
