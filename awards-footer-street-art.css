@@ -166,3 +166,13 @@ html body #glavni-sadrzaj section#nagrade .awards-note{
     transition:none!important;animation:none!important;
   }
 }
+
+/* Final small footer typography increase for easier reading. */
+.site-footer .footer-column h3{font-size:13px!important}
+.site-footer .footer-column a{font-size:15px!important}
+.site-footer .footer-bottom,.site-footer .footer-bottom span,.site-footer .footer-updated-meta{font-size:14px!important}
+@media(max-width:760px){
+ .site-footer .footer-column h3{font-size:12px!important}
+ .site-footer .footer-column a{font-size:14px!important}
+ .site-footer .footer-bottom,.site-footer .footer-bottom span,.site-footer .footer-updated-meta{font-size:13px!important}
+}
