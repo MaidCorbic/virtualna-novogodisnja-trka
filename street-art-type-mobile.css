@@ -546,3 +546,125 @@ html body #glavni-sadrzaj #aktivnosti .activity-heading-premium h2{
     white-space:normal!important;line-height:1.35!important;
   }
 }
+
+
+/* HERO TIMELINE — clean editorial cards with strong mobile contrast.
+   Replace the noisy dark checker texture visible behind the date entries. */
+html body #glavni-sadrzaj #pocetak .hero-timeline{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  padding:clamp(20px,3vw,30px)!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+  border-radius:7px 22px 7px 22px!important;
+  background:
+    radial-gradient(circle at 100% 0%,rgba(72,223,208,.18),transparent 35%),
+    linear-gradient(145deg,rgba(250,247,239,.98),rgba(236,232,247,.98))!important;
+  box-shadow:8px 8px 0 rgba(16,24,32,.72),12px 12px 0 rgba(199,243,74,.82)!important;
+  color:#172334!important;
+}
+html body #glavni-sadrzaj #pocetak .hero-timeline::before{
+  content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;
+  pointer-events:none!important;opacity:.34!important;
+  background:radial-gradient(circle,#8a789e 0 .7px,transparent 1px) 0 0/13px 13px!important;
+}
+html body #glavni-sadrzaj #pocetak .hero-timeline-heading{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  gap:8px!important;margin:0 0 17px!important;padding:0 0 15px!important;
+  border-bottom:1px solid rgba(38,43,65,.18)!important;
+}
+html body #glavni-sadrzaj #pocetak .hero-timeline-kicker{
+  display:inline-flex!important;align-items:center!important;
+  width:max-content!important;max-width:100%!important;
+  padding:7px 11px!important;border:1px solid #172334!important;
+  border-radius:3px 9px 3px 9px!important;
+  background:#c7f34a!important;color:#172334!important;
+  font:900 10px/1.2 "Sora","Inter",sans-serif!important;letter-spacing:.13em!important;
+  box-shadow:3px 3px 0 #48dfd0!important;transform:rotate(-1deg)!important;
+}
+html body #glavni-sadrzaj #pocetak .hero-timeline-heading h2{
+  display:block!important;width:100%!important;margin:0!important;padding:9px 12px!important;
+  border:0!important;border-left:4px solid #c7f34a!important;
+  border-bottom:2px solid #48dfd0!important;border-radius:3px!important;
+  background:#202b3b!important;color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font:400 clamp(24px,3vw,34px)/1.05 "Bangers",Impact,sans-serif!important;
+  letter-spacing:.045em!important;text-align:center!important;
+  text-shadow:2px 2px 0 rgba(0,0,0,.3)!important;box-shadow:none!important;
+}
+html body #glavni-sadrzaj #pocetak .hero-timeline-list{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  gap:11px!important;margin:0!important;padding:0!important;list-style:none!important;
+}
+html body #glavni-sadrzaj #pocetak .hero-timeline-list li{
+  position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  gap:8px!important;min-width:0!important;margin:0!important;padding:14px 15px!important;
+  border:1px solid rgba(39,48,68,.15)!important;
+  border-left:4px solid #a8d934!important;border-radius:5px 13px 5px 13px!important;
+  background:linear-gradient(120deg,#fffefa 0%,#f5f0fa 100%)!important;
+  box-shadow:0 3px 10px rgba(32,35,55,.08)!important;
+}
+html body #glavni-sadrzaj #pocetak .hero-timeline-list li:nth-child(2){
+  border-left-color:#28bfb4!important;
+  background:linear-gradient(120deg,#f2fffc 0%,#e8f5f8 100%)!important;
+}
+html body #glavni-sadrzaj #pocetak .hero-timeline-list li:nth-child(3){
+  border-left-color:#d66b9a!important;
+  background:linear-gradient(120deg,#fff7fb 0%,#f5edf6 100%)!important;
+}
+html body #glavni-sadrzaj #pocetak .hero-timeline-date{
+  display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;
+  width:max-content!important;max-width:100%!important;min-height:39px!important;
+  padding:8px 13px!important;border:1px solid rgba(28,37,55,.16)!important;
+  border-radius:8px!important;background:#e8e0f0!important;
+  color:#302342!important;-webkit-text-fill-color:#302342!important;
+  box-shadow:2px 2px 0 #d66b9a!important;
+}
+html body #glavni-sadrzaj #pocetak .hero-timeline-list li:nth-child(2) .hero-timeline-date{
+  background:#43d6c8!important;box-shadow:2px 2px 0 #168d85!important;
+}
+html body #glavni-sadrzaj #pocetak .hero-timeline-list li:nth-child(3) .hero-timeline-date{
+  background:#f2d7e7!important;box-shadow:2px 2px 0 #d66b9a!important;
+}
+html body #glavni-sadrzaj #pocetak .hero-timeline-day{
+  color:#302342!important;-webkit-text-fill-color:#302342!important;
+  font:950 17px/1.1 "Sora","Inter",sans-serif!important;letter-spacing:.01em!important;
+}
+html body #glavni-sadrzaj #pocetak .hero-timeline-list li p{
+  margin:0!important;padding:0!important;
+  color:#202b3b!important;-webkit-text-fill-color:#202b3b!important;
+  font:750 14px/1.45 "Sora","Inter",sans-serif!important;
+  text-shadow:none!important;
+}
+@media(max-width:760px){
+  html body #glavni-sadrzaj #pocetak .hero-timeline{
+    width:100%!important;max-width:100%!important;
+    margin:24px 0 0!important;padding:17px 13px 18px!important;
+    border-radius:6px 18px 6px 18px!important;
+    box-shadow:5px 5px 0 rgba(16,24,32,.72),8px 8px 0 rgba(199,243,74,.82)!important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-heading{
+    gap:7px!important;margin-bottom:12px!important;padding-bottom:12px!important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-kicker{
+    padding:6px 9px!important;font-size:9px!important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-heading h2{
+    margin:0!important;padding:8px 7px!important;
+    font-size:clamp(23px,6.5vw,29px)!important;line-height:1.08!important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list{gap:9px!important}
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list li{
+    gap:7px!important;padding:12px 12px!important;border-radius:5px 12px 5px 12px!important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-date{
+    min-height:36px!important;padding:7px 11px!important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-timeline-day{font-size:15px!important}
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list li p{
+    font-size:13px!important;line-height:1.4!important;
+  }
+}
+@media(max-width:390px){
+  html body #glavni-sadrzaj #pocetak .hero-timeline{padding:15px 11px!important}
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list li{padding:11px 10px!important}
+  html body #glavni-sadrzaj #pocetak .hero-timeline-list li p{font-size:12px!important}
+}
