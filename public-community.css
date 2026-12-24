@@ -101,85 +101,8 @@
 @media(max-width:900px){#activity-feed .activity-feed-heading{grid-template-columns:minmax(0,1fr)!important;row-gap:14px!important}#activity-feed .activity-feed-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;max-width:100%!important;justify-content:stretch!important;gap:8px!important}#activity-feed .activity-feed-invite,#activity-feed .activity-feed-refresh{width:100%!important;min-width:0!important;max-width:100%!important;min-height:42px!important;padding:0 8px!important;font-size:10px!important;gap:6px!important}#activity-feed .activity-feed-invite svg{width:15px!important;height:15px!important;flex:0 0 15px!important}}
 @media(max-width:360px){#activity-feed .activity-feed-actions{grid-template-columns:minmax(0,1fr)!important}#activity-feed .activity-feed-invite,#activity-feed .activity-feed-refresh{min-height:40px!important}}
 
-/* BRUTALIST STREET-ART CLUB RANKING — desktop and mobile */
-.public-club-ranking{
-  position:relative;isolation:isolate;overflow:hidden;
-  display:grid;grid-template-columns:minmax(190px,.78fr) minmax(0,1.22fr);
-  align-items:start;gap:20px;margin:22px 0 6px;padding:23px;
-  border:3px solid #160d22;border-radius:5px 23px 5px 23px;
-  background:
-    radial-gradient(circle,rgba(255,183,226,.23) 0 1.2px,transparent 1.8px) 0 0/17px 17px,
-    radial-gradient(ellipse at 0% 100%,rgba(0,213,196,.23),transparent 35%),
-    linear-gradient(125deg,#35134f 0%,#24113d 52%,#151329 100%);
-  color:#fff;box-shadow:8px 8px 0 #ff6685,13px 13px 0 #00d5c4;
-}
-.public-club-ranking::before{
-  content:"";position:absolute;z-index:0;pointer-events:none;
-  top:-42px;right:-38px;width:160px;height:160px;
-  border:18px solid rgba(216,185,255,.13);transform:rotate(28deg);
-}
-.public-club-ranking > *{position:relative;z-index:1;min-width:0}
-.public-club-ranking-heading{min-width:0}
-.public-club-ranking-heading .section-kicker{
-  display:block;width:max-content;max-width:100%;margin:0 0 10px;
-  padding:0;border:0;background:none;color:#ffb5d9;
-  font:1000 9px/1.3 Inter,system-ui,sans-serif;letter-spacing:.19em;
-}
-.public-club-ranking-heading h4{
-  margin:0;color:#fff;font:1000 clamp(25px,3vw,38px)/.98 Bangers,Sora,Inter,sans-serif;
-  letter-spacing:.035em;text-transform:uppercase;
-  text-shadow:3px 3px 0 #160d22,5px 5px 0 #ff6685;
-}
-.public-club-ranking-heading p{margin:9px 0 0;color:#e5d8f4;font-size:11px;line-height:1.55}
-.public-club-ranking-list{display:grid;gap:9px;margin:0;padding:0;list-style:none;min-width:0}
-.public-club-ranking-row{
-  display:grid;grid-template-columns:38px minmax(0,1fr);gap:3px 11px;
-  align-items:center;min-width:0;padding:12px 14px;
-  border:2px solid #160d22;border-radius:3px 12px 3px 12px;
-  background:linear-gradient(110deg,rgba(245,226,255,.16),rgba(255,255,255,.055));
-  box-shadow:4px 4px 0 #00d5c4;text-align:left!important;
-}
-.public-club-ranking-row:nth-child(3n+2){background:linear-gradient(110deg,rgba(255,203,102,.2),rgba(255,255,255,.055));box-shadow:4px 4px 0 #ffcb66}
-.public-club-ranking-row:nth-child(3n){background:linear-gradient(110deg,rgba(255,102,133,.2),rgba(255,255,255,.055));box-shadow:4px 4px 0 #ff6685}
-.public-club-ranking-rank{
-  grid-row:span 2;display:grid;place-items:center;width:34px;height:34px;
-  border:2px solid #160d22;border-radius:3px 9px 3px 9px;
-  background:#d8ff3e;color:#160d22;font-size:13px;font-weight:1000;
-  box-shadow:2px 2px 0 #ff6685;
-}
-.public-club-ranking-row:nth-child(3n+2) .public-club-ranking-rank{background:#ffcb66;box-shadow:2px 2px 0 #00d5c4}
-.public-club-ranking-row:nth-child(3n) .public-club-ranking-rank{background:#ffb5d9;box-shadow:2px 2px 0 #d8ff3e}
-.public-club-ranking-name{
-  display:block;min-width:0;color:#fff;font-size:13px;line-height:1.3;
-  font-weight:950;overflow-wrap:anywhere;text-align:left!important;
-}
-.public-club-ranking-stats{
-  display:block;width:100%;color:#d9cce9;font-size:10px;line-height:1.4;
-  font-weight:700;text-align:left!important;
-}
-.public-club-ranking-empty{
-  padding:16px;border:2px dashed rgba(216,185,255,.5);
-  background:rgba(255,255,255,.045);color:#eadcf6;font-size:11px;
-  text-align:center;border-radius:3px 12px 3px 12px;
-}
-@media(max-width:760px){
-  .public-club-ranking{
-    grid-template-columns:minmax(0,1fr);gap:15px;margin:19px 0 5px;
-    padding:18px 14px;border-radius:4px 17px 4px 17px;
-    box-shadow:6px 6px 0 #ff6685,9px 9px 0 #00d5c4;
-  }
-  .public-club-ranking-heading{text-align:center}
-  .public-club-ranking-heading .section-kicker{margin:0 auto 8px}
-  .public-club-ranking-heading h4{font-size:30px;text-align:center}
-  .public-club-ranking-heading p{margin:8px auto 0;text-align:center}
-  .public-club-ranking-list{gap:8px}
-  .public-club-ranking-row{grid-template-columns:36px minmax(0,1fr);gap:3px 10px;padding:11px 10px}
-  .public-club-ranking-rank{width:32px;height:32px}
-  .public-club-ranking-name{font-size:12px}
-  .public-club-ranking-stats{font-size:10px}
-}
-@media(prefers-reduced-motion:reduce){.public-club-ranking-row{transition:none!important}}
- 
+/* Club ranking skin is authored in street-art-homepage-refresh.css to win the final page cascade. */
+
 /* Medal and personalized diploma descriptions: bold explanatory paragraphs. */
 #nagrade .finisher-award-copy > p {
   font-weight: 750 !important;
