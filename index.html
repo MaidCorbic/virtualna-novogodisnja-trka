@@ -2573,81 +2573,189 @@ html body #prijavi-problem.issue-report-section{
   <link rel="stylesheet" href="./street-art-headings-cta.css?v=20261224-05">
 
   <style id="street-art-section-heading-visibility-final">
-    /* Final mobile-first heading layer: kept inline at the end of <head>
-       so later component styles cannot hide titles or override contrast. */
+    /* Site-wide heading contract: high contrast, poster-like hierarchy and
+       robust wrapping. This is deliberately the final style layer in <head>. */
+    #glavni-sadrzaj :is(h1,h2,h3,h4,h5,h6) {
+      visibility: visible !important;
+      opacity: 1 !important;
+      max-width: 100%;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+    }
+
+    /* Primary section titles: dark spray-paint plaque, white lettering. */
+    #glavni-sadrzaj :is(section, .section, [data-section]) :is(
+      .section-heading > h2,
+      .section-heading > h3,
+      .section-heading h2,
+      .activity-gallery-heading > h2,
+      .organizer-subsection-heading,
+      .dates-intro > h2,
+      .participant-zone-heading > h2,
+      .activity-feed-heading h2,
+      .leaderboard-heading h2,
+      .leaderboard-heading h3,
+      .public-club-ranking-heading h3,
+      .faq-heading h2,
+      .faq-topic-header h3,
+      .rules-group-heading h3,
+      .hero-timeline-heading h2,
+      .registration-cta-copy > h2,
+      .countdown-intro h2,
+      .tuzla-history-book-intro h2,
+      .tuzla-video-heading h2,
+      .tuzla-anthem__heading h2,
+      .tuzla-postcards-intro h2,
+      > h2,
+      > h3
+    ) {
+      box-sizing: border-box !important;
+      display: block !important;
+      width: fit-content;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      height: auto !important;
+      max-height: none !important;
+      margin-block: .32em .62em !important;
+      padding: .16em .34em .22em !important;
+      border: 0 !important;
+      border-left: 5px solid #c7f34a !important;
+      border-bottom: 3px solid #48dfd0 !important;
+      border-radius: 3px !important;
+      background: #202632 !important;
+      color: #fff !important;
+      -webkit-text-fill-color: #fff !important;
+      font-family: "Bangers", Impact, sans-serif !important;
+      font-weight: 400 !important;
+      letter-spacing: .045em !important;
+      line-height: 1.12 !important;
+      text-transform: uppercase !important;
+      text-shadow: 2px 2px 0 rgba(0,0,0,.72), 4px 4px 0 rgba(72,223,208,.24) !important;
+      box-shadow: 4px 4px 0 rgba(20,25,35,.14) !important;
+      white-space: normal !important;
+      overflow: visible !important;
+      overflow-wrap: anywhere !important;
+    }
+
+    /* Subsections and card headings use lime/cyan poster labels. */
+    #glavni-sadrzaj :is(
+      .step-card h3,
+      .rule-card h3,
+      .rules-group-heading h3,
+      .faq-topic-header h3,
+      .leaderboard-heading h3,
+      .public-club-ranking-heading h3,
+      .organizer-subsection-heading,
+      .activity-card h3,
+      .activity-proof-example h3,
+      .support-card h3,
+      .contact-line h3,
+      .footer-column h3
+    ) {
+      color: #c7f34a !important;
+      -webkit-text-fill-color: #c7f34a !important;
+      font-family: "Bangers", Impact, sans-serif !important;
+      font-weight: 400 !important;
+      letter-spacing: .035em !important;
+      line-height: 1.18 !important;
+      text-transform: uppercase !important;
+      text-shadow: 2px 2px 0 rgba(255,110,158,.26) !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      overflow-wrap: anywhere !important;
+    }
+
+    /* Eyebrows / section labels are bright sticker tags, never faint text. */
+    #glavni-sadrzaj .section-kicker,
+    #glavni-sadrzaj .section-eyebrow,
+    #glavni-sadrzaj .eyebrow {
+      color: #202632 !important;
+      -webkit-text-fill-color: #202632 !important;
+      background: #c7f34a !important;
+      border: 2px solid #101820 !important;
+      box-shadow: 3px 3px 0 #48dfd0 !important;
+      font-weight: 900 !important;
+      text-shadow: none !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      max-width: 100% !important;
+      white-space: normal !important;
+      overflow-wrap: anywhere !important;
+    }
+
+    #glavni-sadrzaj :is(h1,h2,h3,h4,h5,h6) em,
+    #glavni-sadrzaj :is(h1,h2,h3,h4,h5,h6) strong {
+      color: #c7f34a !important;
+      -webkit-text-fill-color: #c7f34a !important;
+      font-style: normal;
+    }
+
+    /* Keep dark street-art panels consistent; do not force dark plaques
+       over the introductory sections designed for a light paper surface. */
+    #glavni-sadrzaj #pocetak :is(.hero-timeline-heading h2),
+    #glavni-sadrzaj #rokovi .dates-intro > h2,
+    #glavni-sadrzaj #ucesce .steps-heading h2,
+    #glavni-sadrzaj #activity-gallery .activity-gallery-heading h2 {
+      color: #fff !important;
+      -webkit-text-fill-color: #fff !important;
+    }
+
     @media screen and (max-width: 760px) {
-      #glavni-sadrzaj .section-heading > h2,
-      #glavni-sadrzaj .section-heading > h3,
-      #glavni-sadrzaj .activity-gallery-heading > h2,
-      #glavni-sadrzaj .organizer-subsection-heading,
-      #glavni-sadrzaj .dates-intro > h2,
-      #glavni-sadrzaj .participant-zone-heading > h2,
-      #glavni-sadrzaj .activity-feed-heading h2,
-      #glavni-sadrzaj .leaderboard-heading h3,
-      #glavni-sadrzaj .public-club-ranking-heading h3,
-      #glavni-sadrzaj .faq-topic-header h3,
-      #glavni-sadrzaj .rules-group-heading h3,
-      #glavni-sadrzaj .registration-cta-copy > h2,
-      #glavni-sadrzaj .countdown-intro h2,
-      #glavni-sadrzaj .tuzla-history-book-intro h2,
-      #glavni-sadrzaj .tuzla-video-heading h2,
-      #glavni-sadrzaj .tuzla-anthem__heading h2,
-      #glavni-sadrzaj .tuzla-postcards-intro h2 {
+      #glavni-sadrzaj :is(
+        .section-heading > h2,
+        .section-heading > h3,
+        .activity-gallery-heading > h2,
+        .organizer-subsection-heading,
+        .dates-intro > h2,
+        .participant-zone-heading > h2,
+        .activity-feed-heading h2,
+        .leaderboard-heading h2,
+        .leaderboard-heading h3,
+        .public-club-ranking-heading h3,
+        .faq-heading h2,
+        .faq-topic-header h3,
+        .rules-group-heading h3,
+        .hero-timeline-heading h2,
+        .registration-cta-copy > h2,
+        .countdown-intro h2,
+        .tuzla-history-book-intro h2,
+        .tuzla-video-heading h2,
+        .tuzla-anthem__heading h2,
+        .tuzla-postcards-intro h2
+      ) {
         display: block !important;
-        visibility: visible !important;
-        opacity: 1 !important;
         width: 100% !important;
         max-width: 100% !important;
         min-width: 0 !important;
-        height: auto !important;
-        max-height: none !important;
-        overflow: visible !important;
-        box-sizing: border-box !important;
-        margin: 12px 0 16px !important;
-        padding: 12px 14px !important;
-        background: #202632 !important;
-        color: #fff !important;
-        -webkit-text-fill-color: #fff !important;
-        border: 0 !important;
-        border-left: 5px solid #c7f34a !important;
-        border-bottom: 3px solid #48dfd0 !important;
-        border-radius: 3px !important;
-        box-shadow: 3px 3px 0 rgba(20,25,35,.16) !important;
-        font-family: "Bangers", Impact, sans-serif !important;
-        font-size: clamp(23px, 6.2vw, 31px) !important;
-        font-weight: 400 !important;
-        line-height: 1.18 !important;
-        letter-spacing: .035em !important;
+        margin: 10px 0 14px !important;
+        padding: .28em .34em .34em !important;
+        font-size: clamp(22px, 6.1vw, 31px) !important;
+        line-height: 1.14 !important;
         text-align: center !important;
-        text-transform: uppercase !important;
         white-space: normal !important;
-        overflow-wrap: break-word !important;
-        word-break: normal !important;
-        text-shadow: 2px 2px 0 rgba(0,0,0,.55) !important;
+        overflow: visible !important;
+        overflow-wrap: anywhere !important;
       }
-      #glavni-sadrzaj .section-heading > h2 em,
-      #glavni-sadrzaj .section-heading > h3 em,
-      #glavni-sadrzaj .registration-cta-copy > h2 em,
-      #glavni-sadrzaj .dates-intro > h2 em {
-        color: #c7f34a !important;
-        -webkit-text-fill-color: #c7f34a !important;
-      }
-      #glavni-sadrzaj .section-kicker {
+
+      #glavni-sadrzaj .section-kicker,
+      #glavni-sadrzaj .section-eyebrow,
+      #glavni-sadrzaj .eyebrow {
         display: inline-block !important;
-        visibility: visible !important;
-        opacity: 1 !important;
         max-width: 100% !important;
-        height: auto !important;
-        padding: 5px 9px !important;
+        padding: 5px 8px !important;
         margin: 0 0 8px !important;
-        background: #c7f34a !important;
-        color: #202632 !important;
-        -webkit-text-fill-color: #202632 !important;
-        border: 2px solid #202632 !important;
-        font-size: 12px !important;
+        font-size: 11px !important;
         line-height: 1.3 !important;
         white-space: normal !important;
         overflow-wrap: anywhere !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #glavni-sadrzaj :is(h1,h2,h3,h4,h5,h6) {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
       }
     }
   </style>
