@@ -417,3 +417,158 @@ html body footer.site-footer .footer-copyright{
  html body footer.site-footer .footer-column h3{min-height:44px!important;font-size:22px!important}
  html body footer.site-footer .footer-column a{font-size:13px!important}
 }
+
+
+/* THREE HOLIDAY COUNTDOWNS — clean painted mural panels, no dot / graffiti textures */
+html body main .new-year-countdown__panel{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ border:4px solid #14243a!important;border-radius:8px 26px 8px 26px!important;
+ background:
+  linear-gradient(112deg,transparent 0 9%,rgba(255,255,255,.3) 9% 12%,transparent 12% 100%),
+  linear-gradient(168deg,transparent 0 72%,rgba(255,255,255,.24) 72% 76%,transparent 76% 100%),
+  linear-gradient(125deg,#fff2a8 0%,#ffcf49 34%,#ff7f9e 34%,#ff7f9e 67%,#51d4c6 67%,#51d4c6 100%)!important;
+ box-shadow:9px 9px 0 #14243a,14px 14px 0 #f2c63f!important;
+}
+html body main .new-year-countdown__panel:before{
+ content:""!important;position:absolute!important;z-index:-1!important;inset:0!important;
+ opacity:.55!important;pointer-events:none!important;
+ background:
+  linear-gradient(12deg,transparent 0 17%,rgba(255,255,255,.72) 17.4% 19%,transparent 19.4% 100%),
+  linear-gradient(172deg,transparent 0 82%,rgba(20,36,58,.10) 82.4% 84%,transparent 84.4% 100%)!important;
+}
+html body main .new-year-countdown__panel:after{
+ content:""!important;position:absolute!important;z-index:-1!important;
+ width:34%;height:18%;right:-2%;top:5%!important;
+ background:#f7eaff!important;border:3px solid #14243a!important;
+ border-radius:5px 18px 5px 18px!important;transform:rotate(5deg)!important;
+ box-shadow:5px 5px 0 rgba(20,36,58,.2)!important;
+}
+html body main .new-year-countdown__panel--new-year{
+ background:
+  linear-gradient(115deg,transparent 0 9%,rgba(255,255,255,.35) 9% 12%,transparent 12% 100%),
+  linear-gradient(125deg,#ffda48 0%,#ffda48 37%,#ff6999 37%,#ff6999 68%,#50d8d0 68%,#50d8d0 100%)!important;
+}
+html body main .new-year-countdown__panel--christmas{
+ background:
+  linear-gradient(115deg,transparent 0 9%,rgba(255,255,255,.35) 9% 12%,transparent 12% 100%),
+  linear-gradient(125deg,#ffb64c 0%,#ffb64c 37%,#f26d82 37%,#f26d82 68%,#fff0a6 68%,#fff0a6 100%)!important;
+}
+html body main .new-year-countdown__panel--orthodox{
+ background:
+  linear-gradient(115deg,transparent 0 9%,rgba(255,255,255,.35) 9% 12%,transparent 12% 100%),
+  linear-gradient(125deg,#5bd1c0 0%,#5bd1c0 37%,#8e9ef0 37%,#8e9ef0 68%,#ffcf4d 68%,#ffcf4d 100%)!important;
+}
+html body main .new-year-countdown__content{
+ position:relative!important;z-index:2!important;
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ width:min(100%,760px)!important;max-width:760px!important;
+ padding:clamp(22px,4vw,46px)!important;
+ color:#14243a!important;
+}
+html body main .new-year-countdown__eyebrow{
+ display:inline-flex!important;align-items:center!important;
+ max-width:100%!important;margin:0 0 17px!important;padding:10px 15px!important;
+ border:3px solid #14243a!important;border-radius:4px 13px 4px 13px!important;
+ background:#f8f3e5!important;color:#14243a!important;-webkit-text-fill-color:#14243a!important;
+ box-shadow:5px 5px 0 #14243a!important;
+ font:950 clamp(10px,1.3vw,13px)/1.35 "Sora",sans-serif!important;
+ letter-spacing:.12em!important;white-space:normal!important;overflow-wrap:anywhere!important;
+}
+html body main .new-year-countdown__content h2,
+html body main .new-year-countdown__content h2 em{
+ color:#14243a!important;-webkit-text-fill-color:#14243a!important;
+ font-family:"Bangers",Impact,sans-serif!important;
+ font-size:clamp(38px,5.4vw,66px)!important;line-height:.98!important;
+ letter-spacing:.025em!important;text-shadow:2px 2px 0 rgba(255,255,255,.8)!important;
+}
+html body main .new-year-countdown__content h2 em{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ text-shadow:3px 3px 0 #14243a!important;font-style:normal!important;
+}
+html body main .new-year-countdown__content [data-countdown-copy]{
+ max-width:620px!important;margin:13px 0 22px!important;
+ color:#14243a!important;-webkit-text-fill-color:#14243a!important;
+ font:800 clamp(14px,1.5vw,17px)/1.55 "Sora",sans-serif!important;
+ text-shadow:0 1px rgba(255,255,255,.6)!important;
+}
+html body main .new-year-countdown__timer{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:clamp(7px,1.2vw,13px)!important;width:min(100%,660px)!important;
+ margin:0!important;
+}
+html body main .new-year-countdown__unit{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;min-width:0!important;min-height:clamp(86px,10vw,122px)!important;
+ padding:12px 7px!important;border:3px solid #14243a!important;
+ border-radius:5px 16px 5px 16px!important;background:#fffdf4!important;
+ box-shadow:5px 5px 0 #14243a!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body main .new-year-countdown__unit strong{
+ color:#14243a!important;-webkit-text-fill-color:#14243a!important;
+ font:400 clamp(36px,5vw,58px)/.95 "Bangers",Impact,sans-serif!important;
+ font-variant-numeric:tabular-nums!important;text-shadow:2px 2px 0 #ffcf49!important;
+}
+html body main .new-year-countdown__unit span{
+ margin-top:8px!important;color:#173047!important;-webkit-text-fill-color:#173047!important;
+ font:950 clamp(9px,1vw,11px)/1.2 "Sora",sans-serif!important;letter-spacing:.1em!important;
+}
+html body main .new-year-countdown__final{
+ color:#14243a!important;-webkit-text-fill-color:#14243a!important;
+ background:#fffdf4!important;border:3px solid #14243a!important;
+ border-radius:5px 14px 5px 14px!important;padding:12px 16px!important;
+ font:950 17px/1.35 "Sora",sans-serif!important;box-shadow:5px 5px 0 #14243a!important;
+}
+html body main .new-year-countdown__navigation{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ gap:16px!important;margin:18px auto 0!important;
+}
+html body main .new-year-countdown__arrow{
+ width:46px!important;height:46px!important;border:3px solid #14243a!important;
+ border-radius:5px 14px 5px 14px!important;background:#ffcf49!important;
+ color:#14243a!important;font:900 22px/1 "Sora",sans-serif!important;
+ box-shadow:4px 4px 0 #14243a!important;
+}
+html body main .new-year-countdown__position{
+ color:#14243a!important;-webkit-text-fill-color:#14243a!important;
+ font:950 12px/1.3 "Sora",sans-serif!important;letter-spacing:.12em!important;
+}
+html body main .new-year-countdown__panel .new-year-countdown__fireworks{
+ opacity:.12!important;mix-blend-mode:multiply!important;pointer-events:none!important;
+}
+@media(max-width:760px){
+ html body main .new-year-countdown__panel{
+  min-height:0!important;border-width:3px!important;border-radius:6px 18px 6px 18px!important;
+  box-shadow:6px 6px 0 #14243a,9px 9px 0 #f2c63f!important;
+ }
+ html body main .new-year-countdown__content{
+  width:100%!important;padding:21px 15px 19px!important;
+ }
+ html body main .new-year-countdown__eyebrow{
+  margin-bottom:13px!important;padding:8px 10px!important;font-size:9px!important;
+  letter-spacing:.08em!important;box-shadow:3px 3px 0 #14243a!important;
+ }
+ html body main .new-year-countdown__content h2,
+ html body main .new-year-countdown__content h2 em{
+  font-size:clamp(33px,9vw,45px)!important;line-height:1!important;
+ }
+ html body main .new-year-countdown__content [data-countdown-copy]{
+  margin:11px 0 17px!important;font-size:12px!important;line-height:1.5!important;
+ }
+ html body main .new-year-countdown__timer{gap:7px!important;width:100%!important}
+ html body main .new-year-countdown__unit{
+  min-height:77px!important;padding:9px 3px!important;border-width:2px!important;
+  border-radius:4px 11px 4px 11px!important;box-shadow:3px 3px 0 #14243a!important;
+ }
+ html body main .new-year-countdown__unit strong{font-size:clamp(29px,8vw,39px)!important}
+ html body main .new-year-countdown__unit span{margin-top:6px!important;font-size:8px!important;letter-spacing:.05em!important}
+ html body main .new-year-countdown__navigation{margin-top:15px!important}
+ html body main .new-year-countdown__arrow{width:42px!important;height:42px!important}
+}
+@media(max-width:360px){
+ html body main .new-year-countdown__content{padding:18px 12px 16px!important}
+ html body main .new-year-countdown__timer{gap:5px!important}
+ html body main .new-year-countdown__unit{min-height:69px!important;padding:7px 2px!important}
+ html body main .new-year-countdown__unit strong{font-size:27px!important}
+ html body main .new-year-countdown__unit span{font-size:7px!important}
+}
