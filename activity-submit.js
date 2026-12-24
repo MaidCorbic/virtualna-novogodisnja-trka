@@ -227,6 +227,7 @@ if (form) {
     const allChecked = totalChecks === 3 && checkedCount === 3 && validEvidence;
     const percent = Math.round((checkedCount / totalChecks) * 100);
     const checklist = evidenceReview?.querySelector(".activity-evidence-checklist");
+    const progressTrack = evidenceProgress?.parentElement;
     const checklistHeading = checklist?.querySelector(".activity-evidence-checklist__heading strong");
 
     // Mirror the real checkbox state onto each visible card for reliable CSS styling.
@@ -249,14 +250,15 @@ if (form) {
       evidenceCount.setAttribute("aria-live", "polite");
       evidenceCount.setAttribute("aria-label", checkedCount + " od " + totalChecks + " stavki potvrđeno");
     }
-    if (evidenceProgress) {
-      evidenceProgress.style.width = percent + "%";
-      evidenceProgress.setAttribute("role", "progressbar");
-      evidenceProgress.setAttribute("aria-label", "Napredak kontrolne liste");
-      evidenceProgress.setAttribute("aria-valuemin", "0");
-      evidenceProgress.setAttribute("aria-valuemax", String(totalChecks));
-      evidenceProgress.setAttribute("aria-valuenow", String(checkedCount));
-      evidenceProgress.setAttribute("aria-valuetext", checkedCount + " od " + totalChecks + " potvrđeno");
+    if (evidenceProgress) evidenceProgress.style.width = percent + "%";
+    if (progressTrack) {
+      progressTrack.removeAttribute("aria-hidden");
+      progressTrack.setAttribute("role", "progressbar");
+      progressTrack.setAttribute("aria-label", "Napredak kontrolne liste");
+      progressTrack.setAttribute("aria-valuemin", "0");
+      progressTrack.setAttribute("aria-valuemax", String(totalChecks));
+      progressTrack.setAttribute("aria-valuenow", String(checkedCount));
+      progressTrack.setAttribute("aria-valuetext", checkedCount + " od " + totalChecks + " potvrđeno");
     }
     if (evidenceProgressText) {
       evidenceProgressText.textContent = allChecked
