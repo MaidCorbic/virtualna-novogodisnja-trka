@@ -1,0 +1,252 @@
+/* SITEWIDE STREET-ART TYPE + MOBILE COLOUR CALIBRATION
+   Display: Bangers. Reading/UI: Sora. Existing page structure and behaviour stay intact. */
+
+:root{
+  --sans:"Sora","Inter",ui-sans-serif,system-ui,sans-serif;
+  --serif:"Bangers","Sora","Inter",ui-sans-serif,system-ui,sans-serif;
+  --street-ink:#21152f;
+  --street-purple:#35134f;
+  --street-lilac:#d9b9ff;
+  --street-coral:#ff6685;
+  --street-cyan:#00d5c4;
+  --street-acid:#d8ff3e;
+  --street-paper:#fbf7ff;
+  --street-copy:#45394f;
+  --street-copy-muted:#655a70;
+}
+
+/* One readable text family across the complete site. */
+html body{
+  font-family:"Sora","Inter",ui-sans-serif,system-ui,sans-serif!important;
+}
+html body :is(p,li,small,label,input,select,textarea,button,a,summary,figcaption,blockquote,dt,dd,th,td,legend,output,time,address){
+  font-family:"Sora","Inter",ui-sans-serif,system-ui,sans-serif!important;
+}
+
+/* Comic/graffiti display face for headings only; keep paragraphs out of it. */
+html body :is(h1,h2,h3,h4,h5,h6){
+  font-family:"Bangers","Sora",sans-serif!important;
+  font-weight:400!important;
+  letter-spacing:.025em!important;
+  text-wrap:balance;
+}
+html body :is(h1,h2,h3,h4,h5,h6) em{
+  font-family:inherit!important;font-style:normal!important;
+}
+html body :is(.section-heading h2,.section-kicker,.eyebrow,.hero-timeline-kicker,.public-club-ranking-heading .section-kicker){
+  text-wrap:balance;
+}
+html body :is(.section-kicker,.eyebrow,.hero-timeline-kicker){
+  font-family:"Sora","Inter",sans-serif!important;
+  font-weight:900!important;letter-spacing:.14em!important;
+}
+html body :is(.button,.hero-actions a,button[type="submit"],.registration-submit,.activity-submit-button,.participant-action){
+  font-family:"Sora","Inter",sans-serif!important;
+  font-weight:850!important;letter-spacing:.045em;
+}
+
+/* Keep decorative diploma copy from falling back to a separate serif identity. */
+html body #glavni-sadrzaj #zid-finishera .finisher-award-copy h3{
+  font-family:"Bangers","Sora",sans-serif!important;
+  font-style:normal!important;letter-spacing:.025em!important;
+}
+
+/* Consistent focus colour across desktop and mobile. */
+html body :is(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:3px solid #d9b9ff!important;
+  outline-offset:3px!important;
+}
+
+/* Mobile: improve small text, colour hierarchy and line wrapping without
+   forcing a single foreground colour onto both light and dark cards. */
+@media(max-width:760px){
+  html body{
+    font-size:15px!important;
+    line-height:1.68!important;
+    -webkit-text-size-adjust:100%;
+  }
+  html body #glavni-sadrzaj :is(.section-heading,.activity-heading-premium) > p{
+    color:#51455f!important;
+    -webkit-text-fill-color:#51455f!important;
+    font-size:14px!important;line-height:1.7!important;
+  }
+  html body #glavni-sadrzaj #pravila .section-heading > p,
+  html body #glavni-sadrzaj #pravila .rules-group-heading p,
+  html body #glavni-sadrzaj #pravila .rule-card p,
+  html body #glavni-sadrzaj #pravila .fair-play p{
+    color:#eee5f8!important;
+    -webkit-text-fill-color:#eee5f8!important;
+  }
+  html body #glavni-sadrzaj #pravila .section-heading h2,
+  html body #glavni-sadrzaj #pravila .rules-group-heading h3,
+  html body #glavni-sadrzaj #pravila .rule-card h3{
+    color:#fff!important;-webkit-text-fill-color:#fff!important;
+  }
+  html body #glavni-sadrzaj #pravila .section-kicker{
+    color:#f2d7ff!important;-webkit-text-fill-color:#f2d7ff!important;
+  }
+
+  /* Activities: light lettering only on the purple shell; dark ink on painted tiles. */
+  html body #glavni-sadrzaj #aktivnosti .activity-heading-premium h2,
+  html body #glavni-sadrzaj #aktivnosti .activity-heading-premium > p{
+    color:#fff!important;-webkit-text-fill-color:#fff!important;
+  }
+  html body #glavni-sadrzaj #aktivnosti .activity-heading-premium .section-kicker{
+    color:#21152f!important;-webkit-text-fill-color:#21152f!important;
+  }
+  html body #glavni-sadrzaj #aktivnosti .activity-tile-premium strong{
+    color:#21152f!important;-webkit-text-fill-color:#21152f!important;
+    text-shadow:1px 1px 0 rgba(255,255,255,.7)!important;
+  }
+
+  /* Countdown: make every small label legible on its own surface. */
+  html body main .extended-countdown-section .countdown-intro h2,
+  html body main .extended-countdown-section .extended-countdown-copy{
+    color:#fff!important;-webkit-text-fill-color:#fff!important;
+  }
+  html body main .extended-countdown-section .countdown-eyebrow{
+    color:#21102f!important;-webkit-text-fill-color:#21102f!important;
+  }
+  html body main .extended-countdown-section .extended-countdown-remaining{
+    color:#28113f!important;-webkit-text-fill-color:#28113f!important;
+  }
+  html body main .extended-countdown-section .countdown-unit strong{
+    color:#fff!important;-webkit-text-fill-color:#fff!important;
+  }
+  html body main .extended-countdown-section .countdown-unit small{
+    color:#f4eaff!important;-webkit-text-fill-color:#f4eaff!important;
+    font-size:8.5px!important;
+  }
+
+  /* Hero timeline: clear date chips and pale copy on the dark violet panel. */
+  html body #glavni-sadrzaj aside.hero-timeline .hero-timeline-heading h2,
+  html body #glavni-sadrzaj aside.hero-timeline .hero-timeline-list p{
+    color:#fff!important;-webkit-text-fill-color:#fff!important;
+  }
+  html body #glavni-sadrzaj aside.hero-timeline .hero-timeline-kicker{
+    color:#ffc5e2!important;-webkit-text-fill-color:#ffc5e2!important;
+  }
+  html body #glavni-sadrzaj aside.hero-timeline .hero-timeline-date,
+  html body #glavni-sadrzaj aside.hero-timeline .hero-timeline-day{
+    color:#21102f!important;-webkit-text-fill-color:#21102f!important;
+  }
+  html body #glavni-sadrzaj aside.hero-timeline .hero-timeline-list p{
+    font-size:12px!important;line-height:1.45!important;
+  }
+
+  /* Club ranking and community feed stay light-on-dark, including secondary details. */
+  html body .public-club-ranking,
+  html body .public-club-ranking :is(h4,p,.public-club-ranking-name,.public-club-ranking-stats,.public-club-ranking-empty){
+    color:#f8f0ff!important;
+    -webkit-text-fill-color:#f8f0ff!important;
+  }
+  html body .public-club-ranking .section-kicker{color:#ffc5e2!important;-webkit-text-fill-color:#ffc5e2!important}
+  html body .public-club-ranking-rank{
+    color:#21152f!important;-webkit-text-fill-color:#21152f!important;
+  }
+  html body #activity-feed :is(.activity-feed-heading h3,.activity-feed-heading p,.activity-feed-name,.activity-feed-detail,.activity-feed-distance span,.activity-feed-foot){
+    color:#f1eafa!important;-webkit-text-fill-color:#f1eafa!important;
+  }
+  html body #activity-feed .activity-feed-approved{
+    color:#c8ffe9!important;-webkit-text-fill-color:#c8ffe9!important;
+  }
+  html body #activity-feed .activity-feed-distance strong{
+    color:#ffe0a1!important;-webkit-text-fill-color:#ffe0a1!important;
+  }
+  html body #activity-feed .activity-feed-empty{
+    color:#f1eafa!important;-webkit-text-fill-color:#f1eafa!important;
+  }
+
+  /* Public leaderboard: dark text on its light table surface, including mobile rows. */
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading,
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading :is(.section-kicker,h3,p){
+    color:#21152f!important;-webkit-text-fill-color:#21152f!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading .section-kicker{
+    color:#68418a!important;-webkit-text-fill-color:#68418a!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table thead th{
+    background:linear-gradient(135deg,#35134f,#24113d)!important;
+    color:#fff!important;-webkit-text-fill-color:#fff!important;
+  }
+  html[data-theme="light"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td,
+  html[data-palette="light"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td{
+    background:#fff!important;color:#30253c!important;-webkit-text-fill-color:#30253c!important;
+  }
+  html[data-theme="dark"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading,
+  html[data-theme="dark"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading :is(.section-kicker,h3,p),
+  html[data-palette="dark"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading,
+  html[data-palette="dark"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading :is(.section-kicker,h3,p){
+    color:#f4eaff!important;-webkit-text-fill-color:#f4eaff!important;
+  }
+  html[data-theme="dark"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-table thead th,
+  html[data-palette="dark"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-table thead th{
+    background:linear-gradient(135deg,#35134f,#24113d)!important;
+    color:#fff!important;-webkit-text-fill-color:#fff!important;
+  }
+  html[data-theme="dark"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td,
+  html[data-palette="dark"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td{
+    background:#172f43!important;color:#f0e8f8!important;-webkit-text-fill-color:#f0e8f8!important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-copy h1{
+    font-size:clamp(43px,11.5vw,58px)!important;
+    line-height:.98!important;letter-spacing:.015em!important;
+    text-wrap:balance!important;
+  }
+
+  /* Raise tiny labels and details to a comfortable mobile reading size. */
+  html body #glavni-sadrzaj .section-heading > p,
+  html body #glavni-sadrzaj .step-card p,
+  html body #glavni-sadrzaj .rule-card p{
+    font-size:13px!important;line-height:1.68!important;
+  }
+  html body #activity-feed .activity-feed-heading p{font-size:12px!important;line-height:1.6!important}
+  html body #activity-feed .activity-feed-detail,
+  html body #activity-feed .activity-feed-stats,
+  html body .public-club-ranking-stats{
+    font-size:11px!important;line-height:1.5!important;
+  }
+  html body :is(.section-heading h2,.activity-heading-premium h2){
+    font-size:clamp(29px,8vw,39px)!important;
+    line-height:1.02!important;letter-spacing:.02em!important;
+  }
+  html body #glavni-sadrzaj #pravila .section-heading h2{
+    font-size:clamp(31px,8vw,40px)!important;
+  }
+
+  /* Dark palette: switch general section copy back to light ink while preserving
+     the intentional dark-on-light activity tiles and form fields. */
+  html[data-theme="dark"] body #glavni-sadrzaj .section-heading > p,
+  html[data-palette="dark"] body #glavni-sadrzaj .section-heading > p{
+    color:#e9e0f2!important;-webkit-text-fill-color:#e9e0f2!important;
+  }
+  html[data-theme="dark"] body #glavni-sadrzaj #pitanja .faq-heading > p,
+  html[data-palette="dark"] body #glavni-sadrzaj #pitanja .faq-heading > p{
+    color:#e9e0f2!important;-webkit-text-fill-color:#e9e0f2!important;
+  }
+
+  /* Avoid pale text accidentally being applied to light cards and form controls. */
+  html body #glavni-sadrzaj :is(.step-card,.fact-item,.quick-facts,.rule-card input,.registration-field) :is(p,small,label,strong){
+    color:#30253c;
+  }
+  html body :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea){
+    font-family:"Sora","Inter",sans-serif!important;
+    font-size:16px!important;
+  }
+}
+
+/* Small screens: prevent long display headings from touching the card edges. */
+@media(max-width:390px){
+  html body :is(h1,h2,h3,h4,h5,h6){overflow-wrap:normal;word-break:normal}
+  html body #glavni-sadrzaj :is(.section-heading,.activity-heading-premium) > p{
+    font-size:13px!important;line-height:1.65!important;
+  }
+  html body #glavni-sadrzaj aside.hero-timeline .hero-timeline-list p{
+    font-size:11.5px!important;
+  }
+}
+
+/* Respect users who request less motion. */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+}
