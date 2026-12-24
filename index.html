@@ -6424,5 +6424,32 @@ html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-previ
 }
 </style>
 
+
+<style id="activity-checklist-confirmed-label-black-20261224">
+/* Keep the checked-state confirmation badge high contrast on desktop and touch screens. */
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check[data-checked="true"] > span:after,
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:has(input:checked) > span:after{
+  display:inline-block!important;
+  padding:4px 9px!important;
+  border:2px solid #101820!important;
+  border-radius:2px 8px 2px 8px!important;
+  background:#d8ff3e!important;
+  color:#101820!important;
+  -webkit-text-fill-color:#101820!important;
+  font-weight:1000!important;
+  letter-spacing:.09em!important;
+  text-shadow:none!important;
+  box-shadow:3px 3px 0 #00d5c4!important;
+  opacity:1!important;
+}
+@media(max-width:760px),(hover:none){
+  html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check[data-checked="true"] > span:after,
+  html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:has(input:checked) > span:after{
+    color:#101820!important;-webkit-text-fill-color:#101820!important;
+    background:#d8ff3e!important;
+  }
+}
+</style>
+
 </body>
 </html>
