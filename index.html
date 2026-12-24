@@ -424,8 +424,8 @@
   <link rel="stylesheet" href="./new-year-2027.css?v=20261221-06">
     <link rel="stylesheet" media="print" onload="this.media='all'" href="./mobile-ui-fixes.css?v=20261222-02"><noscript><link rel="stylesheet" href="./mobile-ui-fixes.css?v=20261222-02"></noscript>
   <!-- Load the complete graphite wishes-wall theme before first paint to prevent the legacy theme flashing. -->
-  <link rel="stylesheet" href="./wishes.css?v=20261223-04">
-  <link rel="stylesheet" href="./wishes-brutalist.css?v=20261223-01">
+  <link rel="stylesheet" href="./wishes.css?v=20261224-02">
+  <link rel="stylesheet" href="./wishes-brutalist.css?v=20261224-02">
   <link rel="preload" as="style" href="./race-street-timeline.css?v=20261223-03">
 
 <style id="mobile-admin-link-full-width-fix">
@@ -2436,7 +2436,19 @@ html body #prijavi-problem.issue-report-section{
 #prijavi-problem #issue-report-form .contact-field :is(input:not([type=file]),textarea){
  text-align:left!important;direction:ltr!important;
 }
-</style></head>
+</style>
+<style id="wishes-mobile-icon-and-first-paint-fix">
+/* Apply the current graphite wall theme before external CSS can repaint it. */
+.wishes-launcher{display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important}
+.wishes-launcher .wishes-launcher-icon{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 24px!important;margin:0!important;order:0!important}
+.wishes-launcher>span:nth-child(2){order:1!important;text-align:left!important}
+.wishes-launcher .wishes-launcher-count{order:2!important;margin-inline-start:auto!important}
+@media(max-width:760px){
+ .wishes-launcher{justify-content:flex-start!important;text-align:left!important;padding-inline:12px!important}
+ .wishes-launcher .wishes-launcher-icon{margin-inline:0 2px!important}
+}
+</style>
+</head>
 <body>
 
   <div class="ny-progress" id="ny-progress" role="progressbar" aria-label="Napredak kroz stranicu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -4420,7 +4432,7 @@ html body #prijavi-problem.issue-report-section{
 })();
 </script>
 
-  <script type="module" src="./wishes.js?v=20261223-09"></script>
+  <script type="module" src="./wishes.js?v=20261224-02"></script>
 
 
 <script id="organizer-run-carousel-script">
