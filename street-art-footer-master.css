@@ -572,3 +572,93 @@ html body main .new-year-countdown__panel .new-year-countdown__fireworks{
  html body main .new-year-countdown__unit strong{font-size:27px!important}
  html body main .new-year-countdown__unit span{font-size:7px!important}
 }
+
+
+/* FINAL CASCADE FIX: #novagodina has stronger ID-based rules earlier in the page.
+   Match that specificity here so the mural treatment actually replaces the old teal/glass look. */
+html body #novagodina .new-year-countdown__panel{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ border:4px solid #14243a!important;border-radius:8px 26px 8px 26px!important;
+ box-shadow:9px 9px 0 #14243a,14px 14px 0 #f2c63f!important;
+}
+html body #novagodina .new-year-countdown__panel--new-year{
+ background:linear-gradient(125deg,#ffda48 0%,#ffda48 37%,#ff6999 37%,#ff6999 68%,#50d8d0 68%,#50d8d0 100%)!important;
+ background-color:#ffda48!important;
+}
+html body #novagodina .new-year-countdown__panel--christmas{
+ background:linear-gradient(125deg,#ffb64c 0%,#ffb64c 37%,#f26d82 37%,#f26d82 68%,#fff0a6 68%,#fff0a6 100%)!important;
+ background-color:#ffb64c!important;
+}
+html body #novagodina .new-year-countdown__panel--orthodox{
+ background:linear-gradient(125deg,#5bd1c0 0%,#5bd1c0 37%,#8e9ef0 37%,#8e9ef0 68%,#ffcf4d 68%,#ffcf4d 100%)!important;
+ background-color:#5bd1c0!important;
+}
+html body #novagodina .new-year-countdown__panel:before{
+ content:""!important;position:absolute!important;z-index:0!important;inset:0!important;
+ opacity:.7!important;pointer-events:none!important;
+ background:
+  linear-gradient(12deg,transparent 0 17%,rgba(255,255,255,.72) 17.4% 19%,transparent 19.4% 100%),
+  linear-gradient(172deg,transparent 0 82%,rgba(20,36,58,.10) 82.4% 84%,transparent 84.4% 100%)!important;
+}
+html body #novagodina .new-year-countdown__fireworks{
+ opacity:.035!important;mix-blend-mode:normal!important;z-index:0!important;
+}
+html body #novagodina .new-year-countdown__content{
+ position:relative!important;z-index:2!important;
+ background:transparent!important;
+}
+html body #novagodina .new-year-countdown__content h2,
+html body #novagodina .new-year-countdown__content h2 em{
+ color:#14243a!important;-webkit-text-fill-color:#14243a!important;
+ font-family:"Bangers",Impact,sans-serif!important;
+ font-size:clamp(38px,5.4vw,66px)!important;line-height:.98!important;
+ text-shadow:2px 2px 0 rgba(255,255,255,.8)!important;
+}
+html body #novagodina .new-year-countdown__content h2 em{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ text-shadow:3px 3px 0 #14243a!important;font-style:normal!important;
+}
+html body #novagodina .new-year-countdown__content [data-countdown-copy]{
+ color:#14243a!important;-webkit-text-fill-color:#14243a!important;
+ font-weight:800!important;text-shadow:0 1px rgba(255,255,255,.6)!important;
+}
+html body #novagodina .new-year-countdown__eyebrow{
+ color:#14243a!important;-webkit-text-fill-color:#14243a!important;
+ background:#f8f3e5!important;border:3px solid #14243a!important;
+ border-radius:4px 13px 4px 13px!important;box-shadow:5px 5px 0 #14243a!important;
+}
+html body #novagodina .new-year-countdown__unit{
+ background:#fffdf4!important;background-image:none!important;
+ border:3px solid #14243a!important;border-radius:5px 16px 5px 16px!important;
+ box-shadow:5px 5px 0 #14243a!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body #novagodina .new-year-countdown__unit strong{
+ color:#14243a!important;-webkit-text-fill-color:#14243a!important;
+ text-shadow:2px 2px 0 #ffcf49!important;
+ font-family:"Bangers",Impact,sans-serif!important;
+}
+html body #novagodina .new-year-countdown__unit span{
+ color:#173047!important;-webkit-text-fill-color:#173047!important;
+ font-weight:950!important;
+}
+html body #novagodina .new-year-countdown__navigation .new-year-countdown__arrow{
+ background:#ffcf49!important;color:#14243a!important;-webkit-text-fill-color:#14243a!important;
+ border:3px solid #14243a!important;box-shadow:4px 4px 0 #14243a!important;
+}
+html body #novagodina .new-year-countdown__navigation .new-year-countdown__position{
+ color:#14243a!important;-webkit-text-fill-color:#14243a!important;
+}
+@media(max-width:760px){
+ html body #novagodina .new-year-countdown__panel{
+  border-width:3px!important;border-radius:6px 18px 6px 18px!important;
+  box-shadow:6px 6px 0 #14243a,9px 9px 0 #f2c63f!important;
+ }
+ html body #novagodina .new-year-countdown__content h2,
+ html body #novagodina .new-year-countdown__content h2 em{
+  font-size:clamp(33px,9vw,45px)!important;
+ }
+ html body #novagodina .new-year-countdown__unit{
+  border-width:2px!important;box-shadow:3px 3px 0 #14243a!important;
+ }
+}
