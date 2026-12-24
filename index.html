@@ -6266,5 +6266,90 @@ html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-revie
 }
 </style>
 
+
+<style id="activity-evidence-review-final-card-hover-20261224">
+/* Final lock-in: disabled checklist row must stay dark, never inherit a white global disabled/hover style. */
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check,
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:disabled,
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:has(input:disabled),
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:has(input:disabled):hover,
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:has(input:disabled):active{
+  display:flex!important;align-items:center!important;gap:14px!important;
+  min-height:72px!important;padding:13px 15px!important;
+  background:#172d43!important;
+  background-image:linear-gradient(112deg,#172d43 0%,#202e46 58%,#30243f 100%)!important;
+  color:#f7fbff!important;-webkit-text-fill-color:#f7fbff!important;
+  border:2px solid #00d5c4!important;border-left:6px solid #ff6685!important;
+  border-radius:3px 13px 3px 13px!important;
+  box-shadow:4px 4px 0 rgba(255,102,133,.72)!important;
+  opacity:1!important;filter:none!important;transform:none!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:has(input:disabled) :is(span,strong,small){
+  background:transparent!important;opacity:1!important;filter:none!important;
+  color:#f7fbff!important;-webkit-text-fill-color:#f7fbff!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:has(input:disabled) strong{
+  color:#d8ff3e!important;-webkit-text-fill-color:#d8ff3e!important;font-weight:950!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:has(input:disabled) small{
+  color:#eaf2fa!important;-webkit-text-fill-color:#eaf2fa!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check input[type="checkbox"]:disabled{
+  opacity:1!important;filter:none!important;
+  background:#0b1927!important;border:2px solid #d8ff3e!important;
+  box-shadow:3px 3px 0 #ff6685!important;
+}
+@media(hover:hover) and (pointer:fine){
+  html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:not(:has(input:disabled)):hover,
+  html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:not(:has(input:disabled)):focus-within{
+    background:#244d5c!important;
+    background-image:linear-gradient(112deg,#244d5c 0%,#263b52 58%,#412747 100%)!important;
+    border-color:#d8ff3e!important;border-left-color:#d8ff3e!important;
+    box-shadow:5px 5px 0 #ff6685,0 0 0 2px rgba(216,255,62,.15)!important;
+    transform:translate(-1px,-2px)!important;
+    cursor:pointer!important;
+  }
+  html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:not(:has(input:disabled)):hover :is(strong,small){
+    opacity:1!important;filter:none!important;
+  }
+}
+@media(hover:none),(max-width:760px){
+  html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check{
+    min-height:76px!important;padding:14px 13px!important;
+  }
+  html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:active:not(:has(input:disabled)){
+    background:#244d5c!important;border-color:#d8ff3e!important;
+    box-shadow:4px 4px 0 #ff6685!important;transform:scale(.99)!important;
+  }
+}
+/* File summary panel: match the same dark graffiti treatment and clear action states. */
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-file{
+  background:linear-gradient(145deg,#172d43,#263047 65%,#30243f)!important;
+  border:2px solid #00d5c4!important;border-left:6px solid #d8ff3e!important;
+  border-radius:3px 13px 3px 13px!important;
+  box-shadow:4px 4px 0 #ff6685!important;color:#fff!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-file :is(strong,span){
+  color:#f7fbff!important;-webkit-text-fill-color:#f7fbff!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-file .activity-evidence-file__eyebrow{
+  color:#d8ff3e!important;-webkit-text-fill-color:#d8ff3e!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-file__actions :is(a,button){
+  background:#d8ff3e!important;color:#101820!important;-webkit-text-fill-color:#101820!important;
+  border:2px solid #101820!important;box-shadow:3px 3px 0 #00d5c4!important;
+  font-weight:950!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-file__actions :is(a,button):hover,
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-file__actions :is(a,button):focus-visible{
+  background:#00d5c4!important;color:#101820!important;-webkit-text-fill-color:#101820!important;
+  box-shadow:4px 4px 0 #ff6685!important;transform:translate(-1px,-1px)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-check,
+  html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-file__actions :is(a,button){transition:none!important;}
+}
+</style>
+
 </body>
 </html>
