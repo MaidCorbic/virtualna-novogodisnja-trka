@@ -6112,5 +6112,64 @@ html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-check
 }
 </style>
 
+
+<style id="activity-checklist-hover-hard-contrast-20261224">
+/* Hard override for global label/button hover rules that were washing the checklist out. */
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check,
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:hover,
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:active,
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:focus,
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:focus-within{
+  color:#f7fbff!important;-webkit-text-fill-color:#f7fbff!important;
+  background-color:#173247!important;
+  background-image:linear-gradient(112deg,#173247 0%,#20334a 58%,#30243f 100%)!important;
+  border:2px solid #00d5c4!important;border-left:6px solid #ff6685!important;
+  box-shadow:4px 4px 0 rgba(255,102,133,.72)!important;
+  opacity:1!important;filter:none!important;transform:translateY(-1px)!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:hover *,
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:active *,
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:focus-within *{
+  color:#f7fbff!important;-webkit-text-fill-color:#f7fbff!important;
+  opacity:1!important;filter:none!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:hover strong,
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:focus-within strong{
+  color:#d8ff3e!important;-webkit-text-fill-color:#d8ff3e!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:hover small,
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:focus-within small{
+  color:#f7fbff!important;-webkit-text-fill-color:#f7fbff!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:has(input:checked),
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:has(input:checked):hover,
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:has(input:checked):focus-within{
+  background-color:#17483f!important;
+  background-image:linear-gradient(112deg,#17483f 0%,#203f48 58%,#38213d 100%)!important;
+  border-color:#d8ff3e!important;border-left-color:#d8ff3e!important;
+  box-shadow:4px 4px 0 #00d5c4!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:has(input:checked) strong{
+  color:#d8ff3e!important;-webkit-text-fill-color:#d8ff3e!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:has(input:checked) small{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check input[type="checkbox"]{
+  flex:0 0 25px!important;background-color:#0b1927!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check input[type="checkbox"]:checked{
+  background-color:#d8ff3e!important;
+}
+@media(hover:hover) and (pointer:fine){
+  html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist .activity-evidence-check:hover{
+    background-image:linear-gradient(112deg,#244d5c 0%,#263b52 58%,#412747 100%)!important;
+    border-color:#d8ff3e!important;border-left-color:#d8ff3e!important;
+    box-shadow:5px 5px 0 #ff6685,0 0 0 2px rgba(216,255,62,.12)!important;
+    transform:translate(-1px,-2px)!important;
+  }
+}
+</style>
+
 </body>
 </html>
