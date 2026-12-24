@@ -6928,15 +6928,19 @@ html body main #prijavi-problem #issue-report-form .contact-field :is(input,sele
     max-width:23px!important;max-height:23px!important;overflow:visible!important;
     flex:0 0 23px!important;
   }
-  html body header.site-header .mobile-header-facebook svg{fill:#fff!important;stroke:none!important}
-  html body header.site-header .mobile-header-facebook svg path{fill:#fff!important;stroke:none!important}
-  html body header.site-header .mobile-header-instagram svg{fill:none!important;stroke:#fff!important}
+  /* Distinct, non-white brand marks: yellow Facebook, deep-violet Instagram. */
+  html body header.site-header .mobile-header-facebook svg,
+  html body header.site-header .mobile-header-facebook svg path{
+    fill:#ffeb3b!important;stroke:#102b52!important;stroke-width:.45!important;
+    paint-order:stroke fill!important;
+  }
+  html body header.site-header .mobile-header-instagram svg{fill:none!important;stroke:#24143d!important}
   html body header.site-header .mobile-header-instagram svg rect,
   html body header.site-header .mobile-header-instagram svg circle{
-    fill:none!important;stroke:#fff!important;stroke-width:2.1!important;
+    fill:none!important;stroke:#24143d!important;stroke-width:2.25!important;
   }
   html body header.site-header .mobile-header-instagram svg circle:last-child{
-    fill:#fff!important;stroke:none!important;
+    fill:#24143d!important;stroke:none!important;
   }
   html body header.site-header .mobile-header-a11y svg{
     fill:none!important;stroke:#101820!important;stroke-width:1.9!important;
@@ -6996,6 +7000,87 @@ html body .a11y-panel-shell .a11y-panel-content .a11y-panel-close{
 @media(prefers-reduced-motion:reduce){
   html body header.site-header .mobile-header-social :is(.mobile-header-social-link,.mobile-header-a11y){transition:none!important}
 }
+
+/* MOBILE STREET-ART FINISH — visible brand-colour glyphs and right-aligned section controls. */
+@media(max-width:760px){
+  html body header.site-header .mobile-header-social .mobile-header-facebook{
+    background:linear-gradient(145deg,#d8edff 0%,#8fc4ff 100%)!important;
+    border-color:#102b52!important;
+  }
+  html body header.site-header .mobile-header-social .mobile-header-instagram{
+    background:linear-gradient(145deg,#ffe1a6 0%,#ffb1d0 52%,#d5b7ff 100%)!important;
+    border-color:#24143d!important;
+  }
+  html body header.site-header .mobile-header-social .mobile-header-a11y{
+    background:linear-gradient(145deg,#e7ff70 0%,#b7f23b 100%)!important;
+    border-color:#172313!important;
+  }
+  html body header.site-header .mobile-header-social :is(.mobile-header-facebook,.mobile-header-instagram,.mobile-header-a11y){
+    box-shadow:3px 3px 0 #101820,5px 5px 0 #00d5c4!important;
+  }
+  /* Every top-level section starts with its own hide/show control, aligned to the right. */
+  html body #glavni-sadrzaj > section.section-collapse-enabled{
+    position:relative!important;
+  }
+  html body #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle{
+    position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:max-content!important;max-width:calc(100% - 24px)!important;
+    min-width:112px!important;min-height:42px!important;
+    margin:0 14px 15px auto!important;padding:10px 15px!important;
+    border:2px solid #101820!important;border-radius:3px 12px 3px 12px!important;
+    background:linear-gradient(135deg,#d8ff3e 0%,#9fe52b 100%)!important;
+    color:#101820!important;-webkit-text-fill-color:#101820!important;
+    font:950 10px/1.1 Inter,system-ui,sans-serif!important;letter-spacing:.13em!important;
+    text-align:center!important;text-shadow:none!important;
+    box-shadow:4px 4px 0 #00cdbd,6px 6px 0 rgba(255,102,133,.82)!important;
+    transform:rotate(-1deg)!important;
+  }
+  html body #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle:focus-visible{
+    outline:3px solid #172b40!important;outline-offset:4px!important;
+  }
+  /* Collapsed sections keep a compact, right-aligned restore button. */
+  html body #glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed{
+    min-height:64px!important;max-height:88px!important;padding:9px 0!important;
+  }
+  html body #glavni-sadrzaj > section.section-collapse-enabled.section-is-collapsed > .section-collapse-toggle{
+    position:relative!important;inset:auto!important;display:flex!important;
+    width:max-content!important;min-width:112px!important;max-width:calc(100% - 24px)!important;
+    min-height:42px!important;margin:0 14px 0 auto!important;
+    justify-content:center!important;text-align:center!important;
+    background:linear-gradient(135deg,#72f1e2 0%,#31cdbd 100%)!important;
+    color:#101820!important;-webkit-text-fill-color:#101820!important;
+    box-shadow:3px 3px 0 #101820!important;transform:none!important;
+  }
+  /* Inner collapsible cards: button is the first child, so keep it at the top-right. */
+  html body #glavni-sadrzaj :is(.participant-panel,.tuzla-anthem-card,.organizer-subsection) > .panel-collapse-toggle{
+    position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:max-content!important;min-width:108px!important;min-height:40px!important;
+    margin:0 0 13px auto!important;padding:9px 13px!important;
+    border:2px solid #101820!important;border-radius:3px 11px 3px 11px!important;
+    color:#101820!important;-webkit-text-fill-color:#101820!important;
+    box-shadow:3px 3px 0 #00cdbd!important;transform:rotate(-1deg)!important;
+  }
+  html body #glavni-sadrzaj :is(.participant-panel,.tuzla-anthem-card,.organizer-subsection){
+    min-width:0!important;
+  }
+}
+@media(max-width:390px){
+  html body #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle{
+    margin-right:11px!important;min-width:104px!important;min-height:42px!important;
+  }
+  html body #glavni-sadrzaj :is(.participant-panel,.tuzla-anthem-card,.organizer-subsection) > .panel-collapse-toggle{
+    min-width:104px!important;min-height:42px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html body #glavni-sadrzaj > section.section-collapse-enabled > .section-collapse-toggle,
+  html body #glavni-sadrzaj :is(.participant-panel,.tuzla-anthem-card,.organizer-subsection) > .panel-collapse-toggle{
+    transition:none!important;
+  }
+}
+
 </style>
 
 </body>
