@@ -1,0 +1,82 @@
+/* STREET ART HEADING SYSTEM + CLEAN CTA FINISH
+   Consistent display treatment for section/subsection headings without changing body copy. */
+html body #glavni-sadrzaj section .section-heading h2,
+html body #glavni-sadrzaj section > .wrap > h2,
+html body #glavni-sadrzaj section > .wrap > h3,
+html body #glavni-sadrzaj section > h2,
+html body #glavni-sadrzaj section > h3,
+html body #glavni-sadrzaj .organizer-subsection-heading,
+html body #glavni-sadrzaj .activity-gallery-heading h2,
+html body #glavni-sadrzaj .section-kicker {
+  font-family:"Bangers",Impact,sans-serif!important;
+  font-weight:400!important;
+  letter-spacing:.055em!important;
+  text-transform:uppercase!important;
+}
+html body #glavni-sadrzaj section .section-heading h2,
+html body #glavni-sadrzaj section > .wrap > h2,
+html body #glavni-sadrzaj section > h2,
+html body #glavni-sadrzaj .activity-gallery-heading h2 {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  text-shadow:3px 3px 0 rgba(72,223,208,.38),6px 6px 0 rgba(255,110,158,.18)!important;
+}
+html body #glavni-sadrzaj section > .wrap > h3,
+html body #glavni-sadrzaj section > h3,
+html body #glavni-sadrzaj .organizer-subsection-heading {
+  color:#c7f34a!important;
+  -webkit-text-fill-color:#c7f34a!important;
+  text-shadow:2px 2px 0 rgba(255,110,158,.35)!important;
+}
+html body #glavni-sadrzaj .section-kicker {
+  color:#48dfd0!important;
+  -webkit-text-fill-color:#48dfd0!important;
+  text-shadow:1px 1px 0 rgba(0,0,0,.45)!important;
+}
+/* Remove decorative pseudo-elements, shine, and floating ornaments from CTA controls. */
+html body a.button::before,
+html body a.button::after,
+html body button.button::before,
+html body button.button::after,
+html body .button-register-open::before,
+html body .button-register-open::after,
+html body .button-glass::before,
+html body .button-glass::after,
+html body .hero-actions .button::before,
+html body .hero-actions .button::after,
+html body .nav-cta::before,
+html body .nav-cta::after,
+html body .organizer-contact-link::before,
+html body .organizer-contact-link::after,
+html body .contact-submit::before,
+html body .contact-submit::after,
+html body .community-submit::before,
+html body .community-submit::after,
+html body .activity-gallery-controls button::before,
+html body .activity-gallery-controls button::after,
+html body .activity-gallery-load-more::before,
+html body .activity-gallery-load-more::after {
+  content:none!important;
+  display:none!important;
+  animation:none!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+html body a.button,
+html body button.button,
+html body .button-register-open,
+html body .button-glass,
+html body .hero-actions .button,
+html body .nav-cta,
+html body .organizer-contact-link,
+html body .contact-submit,
+html body .community-submit,
+html body .activity-gallery-controls button,
+html body .activity-gallery-load-more {
+  background-image:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+  html body a.button,html body button.button,html body .nav-cta,
+  html body .organizer-contact-link,html body .contact-submit,
+  html body .community-submit{animation:none!important;transition:none!important}
+}
