@@ -15,6 +15,7 @@
     const position = Math.max(0, scrolling.scrollTop || window.scrollY || 0);
     const percent = max === 0 ? 0 : Math.min(100, Math.max(0, (position / max) * 100));
     const rounded = Math.round(percent);
+    bar.classList.toggle("is-visible", position > 0);
     fill.style.width = percent + "%";
     bar.setAttribute("aria-valuenow", String(rounded));
     bar.setAttribute("aria-valuetext", rounded + "%");
