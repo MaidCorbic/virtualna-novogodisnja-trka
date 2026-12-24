@@ -1194,3 +1194,100 @@ html body #glavni-sadrzaj #prijava .registration-submit{
   html body #glavni-sadrzaj #prijava .registration-card-heading h2{font-size:25px!important}
   html body #glavni-sadrzaj #prijava .registration-card-heading > p{font-size:11px!important}
 }
+
+
+/* REGISTRATION FORM CARD — high-contrast mural panel (replace the washed-out cream treatment). */
+html body #glavni-sadrzaj #prijava #registracijski-obrazac.registration-card.participant-panel{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  border:2px solid #101c32!important;border-radius:6px 21px 6px 21px!important;
+  background:
+    linear-gradient(125deg,transparent 0 72%,rgba(255,104,125,.22) 72% 77%,transparent 77%),
+    linear-gradient(145deg,transparent 0 82%,rgba(73,224,211,.2) 82% 86%,transparent 86%),
+    radial-gradient(ellipse at 100% 0%,rgba(137,91,196,.42),transparent 45%),
+    linear-gradient(140deg,#182d50 0%,#28254e 55%,#392344 100%)!important;
+  box-shadow:7px 7px 0 #101c32,11px 11px 0 #ff687d!important;
+}
+html body #glavni-sadrzaj #prijava #registracijski-obrazac.registration-card.participant-panel::before{
+  content:""!important;position:absolute!important;z-index:0!important;
+  top:-100px!important;right:-105px!important;width:260px!important;height:260px!important;
+  border:20px solid rgba(73,224,211,.22)!important;border-radius:50%!important;
+  box-shadow:0 0 0 14px rgba(255,104,125,.13),0 0 0 34px rgba(255,211,79,.09)!important;
+  pointer-events:none!important;
+}
+html body #glavni-sadrzaj #prijava #registracijski-obrazac.registration-card.participant-panel > *{
+  position:relative!important;z-index:1!important;
+}
+html body #glavni-sadrzaj #prijava #registracijski-obrazac .registration-card-heading{
+  margin:0 0 20px!important;padding:0 0 17px!important;
+  border-bottom:1px solid rgba(255,255,255,.25)!important;
+}
+html body #glavni-sadrzaj #prijava #registracijski-obrazac .registration-card-heading .section-kicker{
+  display:inline-flex!important;align-items:center!important;
+  padding:8px 12px!important;border:2px solid #101c32!important;
+  border-radius:3px 10px 3px 10px!important;background:#ffcf4a!important;
+  color:#17213b!important;-webkit-text-fill-color:#17213b!important;
+  font:950 9px/1.25 "Sora","Inter",sans-serif!important;letter-spacing:.13em!important;
+  box-shadow:4px 4px 0 #49e0d3!important;transform:rotate(-1deg)!important;
+}
+html body #glavni-sadrzaj #prijava #registracijski-obrazac .registration-card-heading h2{
+  margin:16px 0 9px!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font:950 clamp(27px,3vw,35px)/1.05 "Sora","Inter",sans-serif!important;
+  letter-spacing:-.045em!important;text-shadow:3px 3px 0 #a44775!important;
+}
+html body #glavni-sadrzaj #prijava #registracijski-obrazac .registration-card-heading > p{
+  color:#e5eaf7!important;-webkit-text-fill-color:#e5eaf7!important;
+  font:550 12px/1.65 "Sora","Inter",sans-serif!important;
+}
+html body #glavni-sadrzaj #prijava #registracijski-obrazac .registration-field > span{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font:900 10px/1.35 "Sora","Inter",sans-serif!important;letter-spacing:.08em!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.35)!important;
+}
+html body #glavni-sadrzaj #prijava #registracijski-obrazac .registration-field input:not([type="checkbox"]):not([type="radio"]),
+html body #glavni-sadrzaj #prijava #registracijski-obrazac .registration-field select,
+html body #glavni-sadrzaj #prijava #registracijski-obrazac .registration-field textarea{
+  min-height:46px!important;border:2px solid rgba(16,28,50,.22)!important;
+  border-radius:7px!important;background:#fff!important;
+  color:#18233b!important;-webkit-text-fill-color:#18233b!important;
+  box-shadow:0 3px 0 rgba(0,0,0,.17)!important;
+}
+html body #glavni-sadrzaj #prijava #registracijski-obrazac .registration-field input::placeholder,
+html body #glavni-sadrzaj #prijava #registracijski-obrazac .registration-field textarea::placeholder{
+  color:#758095!important;-webkit-text-fill-color:#758095!important;opacity:1!important;
+}
+html body #glavni-sadrzaj #prijava #registracijski-obrazac .registration-field small{
+  color:#e2e9f7!important;-webkit-text-fill-color:#e2e9f7!important;
+}
+html body #glavni-sadrzaj #prijava #registracijski-obrazac .registration-check,
+html body #glavni-sadrzaj #prijava #registracijski-obrazac .registration-check span{
+  color:#f5f6ff!important;-webkit-text-fill-color:#f5f6ff!important;
+}
+html body #glavni-sadrzaj #prijava #registracijski-obrazac .registration-check a{
+  color:#ffcf4a!important;-webkit-text-fill-color:#ffcf4a!important;
+  text-decoration:underline!important;text-underline-offset:3px!important;
+}
+html body #glavni-sadrzaj #prijava #registracijski-obrazac .registration-submit{
+  min-height:52px!important;border:2px solid #101c32!important;
+  border-radius:4px 12px 4px 12px!important;
+  background:linear-gradient(110deg,#d8ff4d 0%,#a9ed6a 100%)!important;
+  color:#17213b!important;-webkit-text-fill-color:#17213b!important;
+  font:950 11px/1.2 "Sora","Inter",sans-serif!important;letter-spacing:.09em!important;
+  box-shadow:5px 5px 0 #49e0d3!important;
+}
+html body #glavni-sadrzaj #prijava #registracijski-obrazac .registration-form-status,
+html body #glavni-sadrzaj #prijava #registracijski-obrazac .registration-result{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+@media(max-width:760px){
+  html body #glavni-sadrzaj #prijava #registracijski-obrazac.registration-card.participant-panel{
+    padding:18px 14px!important;border-radius:5px 16px 5px 16px!important;
+    box-shadow:5px 5px 0 #101c32,8px 8px 0 #ff687d!important;
+  }
+  html body #glavni-sadrzaj #prijava #registracijski-obrazac .registration-card-heading h2{
+    font-size:clamp(25px,6.8vw,30px)!important;
+  }
+  html body #glavni-sadrzaj #prijava #registracijski-obrazac .registration-field input:not([type="checkbox"]):not([type="radio"]),
+  html body #glavni-sadrzaj #prijava #registracijski-obrazac .registration-field select{
+    min-height:47px!important;font-size:16px!important;
+  }
+}
