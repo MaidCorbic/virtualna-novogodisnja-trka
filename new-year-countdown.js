@@ -291,13 +291,13 @@
     startFireworks();
   }
 
-  function showSlide(nextIndex) {
-    activeIndex = (nextIndex + events.length) % events.length;
-    events.forEach((event, index) => {
-      const active = index === activeIndex;
-      event.slide.classList.toggle("is-active", active);
-      event.slide.setAttribute("aria-hidden", String(!active));
-      event.slide.inert = !active;
+  function showSlide() {
+    // All three live holiday countdowns stay visible together.
+    activeIndex = 0;
+    events.forEach(event => {
+      event.slide.classList.add("is-active");
+      event.slide.setAttribute("aria-hidden", "false");
+      event.slide.inert = false;
     });
     updatePosition();
     syncFireworks();
@@ -409,39 +409,10 @@
     syncFireworks();
   }
 
-  previousButton.addEventListener("click", () => showSlide(activeIndex - 1));
-  nextButton.addEventListener("click", () => showSlide(activeIndex + 1));
+  previousButton.hidden = true;
+  nextButton.hidden = true;
+  position.hidden = true;
 
-  viewport.addEventListener("keydown", event => {
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      showSlide(activeIndex - 1);
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      showSlide(activeIndex + 1);
-    }
-  });
-
-  // Horizontal touch swipe changes the full-size countdown panel. Vertical page scrolling remains enabled.
-  viewport.addEventListener("pointerdown", event => {
-    if (event.pointerType !== "touch") return;
-    swipeStart = { x: event.clientX, y: event.clientY };
-  }, { passive: true });
-
-  viewport.addEventListener("pointerup", event => {
-    if (!swipeStart || event.pointerType !== "touch") {
-      swipeStart = null;
-      return;
-    }
-    const deltaX = event.clientX - swipeStart.x;
-    const deltaY = event.clientY - swipeStart.y;
-    swipeStart = null;
-    if (Math.abs(deltaX) >= 46 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25) {
-      showSlide(activeIndex + (deltaX < 0 ? 1 : -1));
-    }
-  }, { passive: true });
-
-  viewport.addEventListener("pointercancel", () => { swipeStart = null; }, { passive: true });
   window.addEventListener("resize", () => { if (running) resizeCanvas(); }, { passive: true });
   window.addEventListener("race-language-change", applyLanguage);
   if (typeof mobile.addEventListener === "function") {
@@ -464,7 +435,7 @@
   }
 
   applyLanguage();
-  showSlide(0);
+  showSlide();
   updateTimers();
   window.setInterval(updateTimers, 1000);
   window.addEventListener("pageshow", updateTimers);

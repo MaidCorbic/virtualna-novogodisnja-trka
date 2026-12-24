@@ -915,3 +915,79 @@ html body #novagodina .new-year-countdown__navigation .new-year-countdown__arrow
  html body #novagodina .new-year-countdown__unit span{font-size:6px!important}
 }
 @media(prefers-reduced-motion:reduce){html body #novagodina .new-year-countdown__cta{transition:none!important}}
+
+
+/* Reference-match layout: three stacked landscape murals, not a carousel. */
+html body #novagodina .new-year-countdown__viewport{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:22px!important;
+ overflow:visible!important;touch-action:pan-y!important;
+}
+html body #novagodina .new-year-countdown__panel,
+html body #novagodina .new-year-countdown__panel:not(.is-active){
+ display:block!important;position:relative!important;inset:auto!important;
+ width:100%!important;min-height:290px!important;height:auto!important;
+ opacity:1!important;visibility:visible!important;transform:none!important;
+ pointer-events:auto!important;overflow:hidden!important;
+}
+html body #novagodina .new-year-countdown__content{
+ display:grid!important;
+ grid-template-columns:minmax(190px,.88fr) minmax(0,1.9fr) minmax(125px,.75fr)!important;
+ grid-template-areas:"eyebrow eyebrow eyebrow" "title timer art" "copy timer art" ". cta art" "final final final"!important;
+ align-items:center!important;column-gap:18px!important;row-gap:8px!important;padding:24px 26px!important;
+}
+html body #novagodina .new-year-countdown__eyebrow{grid-area:eyebrow!important}
+html body #novagodina .new-year-countdown__content h2{grid-area:title!important;max-width:100%!important;font-size:clamp(32px,3.7vw,52px)!important}
+html body #novagodina .new-year-countdown__content [data-countdown-copy]{grid-area:copy!important;max-width:100%!important}
+html body #novagodina .new-year-countdown__timer{grid-area:timer!important;align-self:center!important}
+html body #novagodina .new-year-countdown__cta{grid-area:cta!important;justify-self:center!important;margin:8px 0 0!important}
+html body #novagodina .new-year-countdown__art{
+ grid-area:art!important;position:relative!important;right:auto!important;bottom:auto!important;
+ align-self:end!important;justify-self:end!important;width:100%!important;max-width:245px!important;
+ max-height:225px!important;height:auto!important;z-index:2!important;
+}
+html body #novagodina .new-year-countdown__navigation{display:none!important}
+html body #novagodina .new-year-countdown__panel--new-year{background:linear-gradient(112deg,#ed278a 0%,#3035a8 54%,#079ac5 100%)!important}
+html body #novagodina .new-year-countdown__panel--christmas{background:linear-gradient(112deg,#f02d43 0%,#ff8c22 58%,#ffd23f 100%)!important}
+html body #novagodina .new-year-countdown__panel--orthodox{background:linear-gradient(112deg,#00a99b 0%,#087fc2 55%,#2836a0 100%)!important}
+@media(max-width:760px){
+ html body #novagodina .new-year-countdown__viewport{gap:18px!important}
+ html body #novagodina .new-year-countdown__panel,
+ html body #novagodina .new-year-countdown__panel:not(.is-active){min-height:0!important}
+ html body #novagodina .new-year-countdown__content{
+  grid-template-columns:minmax(0,1fr) 96px!important;
+  grid-template-areas:"eyebrow eyebrow" "title art" "copy art" "timer timer" "cta cta" "final final"!important;
+  gap:10px!important;padding:18px 13px!important;
+ }
+ html body #novagodina .new-year-countdown__content h2{font-size:clamp(30px,8vw,42px)!important}
+ html body #novagodina .new-year-countdown__content [data-countdown-copy]{font-size:10px!important}
+ html body #novagodina .new-year-countdown__art{width:96px!important;max-height:116px!important;align-self:center!important}
+ html body #novagodina .new-year-countdown__timer{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+ html body #novagodina .new-year-countdown__unit{min-height:69px!important;padding:7px 2px!important}
+ html body #novagodina .new-year-countdown__unit strong{font-size:clamp(24px,7vw,34px)!important}
+ html body #novagodina .new-year-countdown__unit span{font-size:6px!important}
+ html body #novagodina .new-year-countdown__cta{justify-self:center!important;width:min(100%,280px)!important}
+}
+@media(max-width:360px){
+ html body #novagodina .new-year-countdown__content{grid-template-columns:minmax(0,1fr) 76px!important;padding:15px 10px!important}
+ html body #novagodina .new-year-countdown__art{width:76px!important}
+ html body #novagodina .new-year-countdown__unit{min-height:62px!important}
+ html body #novagodina .new-year-countdown__unit strong{font-size:22px!important}
+ html body #novagodina .new-year-countdown__unit span{font-size:5px!important}
+}
+
+
+/* Artwork is an independent decorative layer on the right side of each mural. */
+html body #novagodina .new-year-countdown__art{
+ position:absolute!important;right:8px!important;bottom:0!important;
+ width:clamp(135px,20%,235px)!important;height:auto!important;
+ max-height:94%!important;z-index:2!important;align-self:auto!important;
+}
+@media(max-width:760px){
+ html body #novagodina .new-year-countdown__art{
+  position:absolute!important;right:0!important;bottom:0!important;
+  width:96px!important;max-height:116px!important;
+ }
+}
+@media(max-width:360px){
+ html body #novagodina .new-year-countdown__art{width:76px!important}
+}
