@@ -5073,5 +5073,81 @@ html body #zona-za-ucesnike #provjera-statusa.participant-status-card:after{
  #zona-za-ucesnike #provjera-statusa #participant-email-login-form button{transition:none!important}
 }
 </style>
+
+
+<style id="participant-zone-card-text-fit">
+/* Ensure every participant shortcut shows its complete text without clipping. */
+#zona-za-ucesnike .participant-quick-nav{
+  align-items:stretch!important;
+  grid-auto-rows:1fr!important;
+}
+#zona-za-ucesnike .participant-action{
+  box-sizing:border-box!important;
+  height:auto!important;
+  min-height:270px!important;
+  padding:22px 19px 20px!important;
+  overflow:visible!important;
+  gap:13px!important;
+}
+#zona-za-ucesnike .participant-action-number{
+  max-width:100%!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  line-height:1.45!important;
+}
+#zona-za-ucesnike .participant-action>strong{
+  min-width:0!important;
+  overflow:visible!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  line-height:1.24!important;
+}
+#zona-za-ucesnike .participant-action-description{
+  flex:0 0 auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  overflow:visible!important;
+  white-space:normal!important;
+  overflow-wrap:break-word!important;
+  word-break:normal!important;
+  font-size:12px!important;
+  line-height:1.65!important;
+}
+#zona-za-ucesnike .participant-action-cta{
+  flex:0 0 auto!important;
+  max-width:100%!important;
+  white-space:normal!important;
+  text-align:center!important;
+  overflow-wrap:anywhere!important;
+}
+@media(max-width:760px){
+  #zona-za-ucesnike .participant-quick-nav{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:14px!important;
+  }
+  #zona-za-ucesnike .participant-action{
+    min-height:0!important;
+    height:auto!important;
+    padding:19px 17px 18px!important;
+    gap:11px!important;
+  }
+  #zona-za-ucesnike .participant-action>strong{
+    font-size:18px!important;
+  }
+  #zona-za-ucesnike .participant-action-description{
+    font-size:13px!important;
+    line-height:1.65!important;
+  }
+  #zona-za-ucesnike .participant-action-number{
+    font-size:9px!important;
+  }
+  #zona-za-ucesnike .participant-action-cta{
+    margin:3px 0 0!important;
+    min-height:38px!important;
+    font-size:10px!important;
+  }
+}
+</style>
+
 </body>
 </html>
