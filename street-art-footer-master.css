@@ -162,3 +162,128 @@ html body .ny-privacy-contact a:focus-visible{outline:3px solid #173047!importan
  html body .ny-privacy-contact a{width:100%!important;font-size:13px!important}
 }
 @media(prefers-reduced-motion:reduce){html body .ny-privacy-contact a{transition:none!important}}
+
+
+/* FOOTER MURAL — high-visibility painted wall and headline panels */
+html body footer.site-footer{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ color:#142d40!important;
+ background:
+  radial-gradient(ellipse at 2% 10%,#ffcf55 0 9%,transparent 25%),
+  radial-gradient(ellipse at 98% 20%,#ff7895 0 10%,transparent 27%),
+  radial-gradient(ellipse at 78% 100%,#56cbbb 0 15%,transparent 34%),
+  radial-gradient(ellipse at 18% 100%,#8ca9f1 0 12%,transparent 30%),
+  repeating-linear-gradient(168deg,rgba(255,255,255,.2) 0 7px,transparent 7px 23px),
+  linear-gradient(125deg,#fff0bd 0%,#ffe1c9 36%,#d9f4e9 70%,#dce8ff 100%)!important;
+ border-top:10px solid #142d40!important;
+ box-shadow:0 -7px 0 #ffbd48!important;
+}
+html body footer.site-footer:after{
+ content:"TUZLA • TRKA • ZAJEDNO"!important;
+ display:block!important;position:absolute!important;z-index:-1!important;
+ left:50%!important;top:8px!important;transform:translateX(-50%) rotate(-3deg)!important;
+ color:rgba(19,54,74,.09)!important;
+ font:400 clamp(42px,9vw,120px)/1 "Bangers",Impact,sans-serif!important;
+ letter-spacing:.08em!important;white-space:nowrap!important;pointer-events:none!important;
+}
+html body footer.site-footer .footer-main.wrap{
+ display:grid!important;visibility:visible!important;opacity:1!important;
+ grid-template-columns:minmax(190px,1.15fr) repeat(4,minmax(0,1fr))!important;
+ gap:18px!important;align-items:stretch!important;
+ width:min(1440px,100%)!important;max-width:1440px!important;
+ margin:0 auto!important;padding:46px clamp(16px,3vw,38px) 30px!important;
+}
+html body footer.site-footer .footer-brand-block,
+html body footer.site-footer .footer-column{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ min-width:0!important;position:relative!important;
+ background:#fffdf4!important;color:#173047!important;
+ border:3px solid #173047!important;border-radius:20px 7px 20px 7px!important;
+ box-shadow:7px 7px 0 #f1b94e!important;
+ padding:20px 17px!important;
+}
+html body footer.site-footer .footer-brand-block{
+ display:flex!important;align-items:center!important;
+ background:linear-gradient(145deg,#fffdf4,#ffe5ad)!important;
+ border-color:#e97861!important;box-shadow:8px 8px 0 #55c6b8!important;
+}
+html body footer.site-footer .footer-brand,
+html body footer.site-footer .footer-brand .brand-copy,
+html body footer.site-footer .footer-brand .brand-copy strong,
+html body footer.site-footer .footer-brand .brand-copy small{
+ visibility:visible!important;opacity:1!important;
+}
+html body footer.site-footer .footer-brand .brand-copy strong{
+ color:#12364b!important;-webkit-text-fill-color:#12364b!important;
+ font:400 clamp(40px,4vw,56px)/.95 "Bangers",Impact,sans-serif!important;
+ text-shadow:3px 3px 0 #ffca4f!important;
+}
+html body footer.site-footer .footer-brand .brand-copy small{
+ color:#173047!important;-webkit-text-fill-color:#173047!important;
+ font:900 12px/1.4 "Sora",sans-serif!important;letter-spacing:.14em!important;
+}
+html body footer.site-footer .footer-column h3{
+ display:inline-block!important;visibility:visible!important;opacity:1!important;
+ width:auto!important;max-width:100%!important;
+ margin:0 0 18px!important;padding:11px 14px 12px!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ background:#173047!important;
+ border:3px solid #173047!important;border-radius:4px 14px 4px 14px!important;
+ box-shadow:5px 5px 0 #ef765f!important;
+ font:400 clamp(21px,2vw,27px)/1.05 "Bangers",Impact,sans-serif!important;
+ letter-spacing:.055em!important;text-shadow:1px 2px 0 rgba(0,0,0,.2)!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;
+}
+html body footer.site-footer .footer-column:nth-of-type(3) h3{
+ background:#087e79!important;box-shadow:5px 5px 0 #f2bf45!important;
+}
+html body footer.site-footer .footer-column:nth-of-type(4) h3{
+ background:#bd4b63!important;box-shadow:5px 5px 0 #f2bf45!important;
+}
+html body footer.site-footer .footer-column:nth-of-type(5) h3{
+ background:#315eae!important;box-shadow:5px 5px 0 #54bdb0!important;
+}
+html body footer.site-footer .footer-column a{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:auto!important;max-width:100%!important;min-height:30px!important;
+ margin:0 0 8px!important;padding:3px 0!important;
+ color:#173047!important;-webkit-text-fill-color:#173047!important;
+ font:750 13px/1.55 "Sora",sans-serif!important;
+ text-decoration:none!important;overflow-wrap:anywhere!important;
+}
+html body footer.site-footer .footer-column a:hover{
+ color:#b13d50!important;-webkit-text-fill-color:#b13d50!important;
+ text-decoration:underline!important;text-underline-offset:4px!important;
+}
+html body footer.site-footer .footer-bottom.wrap{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ max-width:1440px!important;margin:0 auto!important;
+ padding:19px 18px 23px!important;
+ border-top:3px dashed rgba(23,48,71,.45)!important;text-align:center!important;
+}
+html body footer.site-footer .footer-copyright{
+ color:#173047!important;-webkit-text-fill-color:#173047!important;
+ font:850 12px/1.6 "Sora",sans-serif!important;opacity:1!important;visibility:visible!important;
+}
+html body footer.site-footer a:focus-visible{
+ outline:4px solid #173047!important;outline-offset:4px!important;border-radius:4px!important;
+}
+@media(max-width:1100px){
+ html body footer.site-footer .footer-main.wrap{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html body footer.site-footer .footer-brand-block{grid-column:1/-1!important}
+}
+@media(max-width:600px){
+ html body footer.site-footer .footer-main.wrap{
+  grid-template-columns:minmax(0,1fr)!important;gap:14px!important;
+  padding:34px 15px 22px!important;
+ }
+ html body footer.site-footer .footer-brand-block{grid-column:auto!important;padding:16px!important}
+ html body footer.site-footer .footer-column{padding:17px!important}
+ html body footer.site-footer .footer-column h3{font-size:24px!important}
+ html body footer.site-footer .footer-column a{font-size:14px!important;min-height:32px!important}
+ html body footer.site-footer .footer-brand .brand-copy strong{font-size:44px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body footer.site-footer *{scroll-behavior:auto!important;transition:none!important}
+}
