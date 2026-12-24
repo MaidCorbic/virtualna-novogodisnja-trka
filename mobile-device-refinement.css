@@ -355,3 +355,60 @@ button, input, select, textarea {
     min-height: 38px !important;
   }
 }
+
+/* Street-art visual treatment for the mobile header only. Desktop stays unchanged. */
+@media (max-width: 760px) {
+  html body .site-header {
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(255,45,190,.22) 0 2px, transparent 3px 100%),
+      radial-gradient(circle at 88% 72%, rgba(40,235,255,.2) 0 2px, transparent 3px 100%),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 2px, transparent 2px 11px),
+      linear-gradient(115deg, #17102f 0%, #30105b 48%, #101f45 100%) !important;
+    border-bottom: 2px solid #ff38c7 !important;
+    box-shadow: 0 5px 0 rgba(39,224,255,.22), 0 10px 24px rgba(8,5,28,.35) !important;
+  }
+  html body .site-header .header-inner {
+    position: relative;
+    z-index: 1;
+  }
+  html body .site-header .brand-copy strong,
+  html body .site-header .brand-copy small,
+  html body .site-header .brand-edition-mark {
+    color: #fff !important;
+    text-shadow: 0 0 8px rgba(255,48,199,.55), 2px 2px 0 rgba(12,8,35,.9) !important;
+  }
+  html body .site-header .brand-logo {
+    filter: drop-shadow(0 0 7px rgba(43,231,255,.6));
+  }
+  html body .site-header .mobile-header-social-link,
+  html body .site-header .mobile-header-a11y,
+  html body .site-header .menu-toggle {
+    color: #fff !important;
+    background: linear-gradient(145deg, rgba(255,55,199,.2), rgba(34,220,255,.16)) !important;
+    border: 1px solid rgba(46,232,255,.75) !important;
+    box-shadow: 0 0 10px rgba(35,221,255,.2), inset 0 0 9px rgba(255,54,195,.12) !important;
+  }
+  html body #glavna-navigacija {
+    background:
+      radial-gradient(circle at 85% 12%, rgba(255,48,199,.14), transparent 34%),
+      linear-gradient(145deg, #17102f, #241044 58%, #102544) !important;
+    border: 1px solid rgba(46,232,255,.55) !important;
+    box-shadow: 0 12px 28px rgba(5,4,20,.4) !important;
+  }
+  html body #glavna-navigacija .nav-mobile-heading {
+    color: #35eaff !important;
+    text-shadow: 0 0 8px rgba(53,234,255,.45) !important;
+  }
+  html body #glavna-navigacija a {
+    color: #fff !important;
+    border-color: rgba(255,255,255,.13) !important;
+  }
+  html body #glavna-navigacija a:active,
+  html body #glavna-navigacija a:focus-visible {
+    background: rgba(255,49,195,.2) !important;
+    outline-color: #35eaff !important;
+  }
+}
+
