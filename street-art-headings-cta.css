@@ -210,3 +210,76 @@ html body #glavni-sadrzaj .organizer-subsection-heading {
     margin-inline: auto;
   }
 }
+
+
+/* MOBILE VISIBILITY FIX: full-width dark title strips prevent white-on-white
+   and avoid fit-content/table sizing issues on narrow screens. */
+@media screen and (max-width: 760px) {
+  html body #glavni-sadrzaj .section-heading h2,
+  html body #glavni-sadrzaj .section-heading h3,
+  html body #glavni-sadrzaj .activity-gallery-heading h2,
+  html body #glavni-sadrzaj .organizer-subsection-heading,
+  html body #glavni-sadrzaj .dates-intro > h2,
+  html body #glavni-sadrzaj .participant-zone-heading > h2,
+  html body #glavni-sadrzaj .activity-feed-heading h2,
+  html body #glavni-sadrzaj .leaderboard-heading h3,
+  html body #glavni-sadrzaj .public-club-ranking-heading h3,
+  html body #glavni-sadrzaj .faq-topic-header h3,
+  html body #glavni-sadrzaj .rules-group-heading h3,
+  html body #glavni-sadrzaj .hero-timeline-header h2,
+  html body #glavni-sadrzaj .registration-cta-copy > h2,
+  html body #glavni-sadrzaj .countdown-intro h2,
+  html body #glavni-sadrzaj .tuzla-history-book-intro h2,
+  html body #glavni-sadrzaj .tuzla-video-heading h2,
+  html body #glavni-sadrzaj .tuzla-anthem__heading h2,
+  html body #glavni-sadrzaj .tuzla-postcards-intro h2 {
+    display: block!important;
+    position: relative!important;
+    width: 100%!important;
+    max-width: 100%!important;
+    min-width: 0!important;
+    box-sizing: border-box!important;
+    margin: .35em 0 .65em!important;
+    padding: .34em .48em .4em!important;
+    background: #202632!important;
+    color: #fff!important;
+    -webkit-text-fill-color: #fff!important;
+    border: 0!important;
+    border-left: 5px solid #c7f34a!important;
+    border-bottom: 3px solid #48dfd0!important;
+    border-radius: 3px!important;
+    box-shadow: 3px 3px 0 rgba(20,25,35,.18)!important;
+    text-align: center!important;
+    white-space: normal!important;
+    overflow: visible!important;
+    overflow-wrap: anywhere!important;
+    word-break: normal!important;
+    font-size: clamp(1.45rem, 6.6vw, 2.05rem)!important;
+    line-height: 1.14!important;
+    letter-spacing: .035em!important;
+    text-shadow: 2px 2px 0 rgba(0,0,0,.65)!important;
+  }
+  html body #glavni-sadrzaj .section-heading h2 em,
+  html body #glavni-sadrzaj .section-heading h3 em,
+  html body #glavni-sadrzaj .registration-cta-copy > h2 em,
+  html body #glavni-sadrzaj .dates-intro > h2 em {
+    color: #c7f34a!important;
+    -webkit-text-fill-color: #c7f34a!important;
+  }
+  html body #glavni-sadrzaj .section-kicker {
+    display: inline-block!important;
+    max-width: 100%!important;
+    box-sizing: border-box!important;
+    margin: 0 0 .45em!important;
+    padding: .24em .55em!important;
+    background: #c7f34a!important;
+    color: #202632!important;
+    -webkit-text-fill-color: #202632!important;
+    border: 2px solid #202632!important;
+    box-shadow: 2px 2px 0 #48dfd0!important;
+    font-size: .76rem!important;
+    line-height: 1.25!important;
+    white-space: normal!important;
+    overflow-wrap: anywhere!important;
+  }
+}
