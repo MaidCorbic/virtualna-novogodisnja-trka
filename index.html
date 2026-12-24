@@ -5279,5 +5279,33 @@ html body #ucesce.steps-section{
 @media(prefers-reduced-motion:reduce){#ucesce .step-card-street-art{transition:none!important}}
 </style>
 
-</body>
+
+
+<style id="registration-zero-fee-street-art">
+/* Street-art badge for the free-entry message. */
+#prijava .registration-cta-topline .section-kicker{
+  position:relative!important;display:inline-flex!important;align-items:center!important;
+  width:max-content!important;max-width:100%!important;box-sizing:border-box!important;
+  padding:12px 17px!important;margin:0 0 18px!important;
+  border:2px solid #101923!important;border-radius:3px 12px 3px 12px!important;
+  background:linear-gradient(110deg,#c7f34a 0 58%,#48dfd0 58% 100%)!important;
+  color:#101923!important;-webkit-text-fill-color:#101923!important;
+  font:1000 clamp(12px,1.5vw,15px)/1.2 Sora,Inter,sans-serif!important;
+  letter-spacing:.075em!important;text-transform:uppercase!important;
+  box-shadow:5px 5px 0 #ff6e9e,8px 8px 0 rgba(0,0,0,.2)!important;
+  transform:rotate(-1deg)!important;
+}
+#prijava .registration-cta-topline .section-kicker:before{
+  content:"✦"!important;display:inline-block!important;margin-right:9px!important;
+  color:#101923!important;font-size:16px!important;line-height:1!important;
+}
+#prijava .registration-cta-topline .section-kicker:after{
+  content:""!important;position:absolute!important;right:7px!important;top:5px!important;
+  width:6px!important;height:6px!important;border-radius:50%!important;background:#101923!important;
+}
+@media(max-width:560px){
+  #prijava .registration-cta-topline .section-kicker{padding:11px 14px!important;font-size:11px!important;box-shadow:4px 4px 0 #ff6e9e,6px 6px 0 rgba(0,0,0,.2)!important}
+}
+</style>
+\n</body>
 </html>
