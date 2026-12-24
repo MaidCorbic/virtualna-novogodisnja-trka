@@ -1038,7 +1038,7 @@ html body .panel-collapse-toggle{
   margin:20px 0 0!important;padding:14px 0!important;border-top:1px dashed rgba(72,223,208,.45)!important;
   border-bottom:1px dashed rgba(72,223,208,.45)!important
 }
-#organizator .organizer-story-links > span{flex-basis:100%;color:#c7f34a!important;font:950 8px/1.3 Inter,sans-serif!important;letter-spacing:.16em!important}
+#organizator .organizer-story-links > span{flex-basis:100%;color:#c7f34a!important;font:950 9px/1.4 Inter,sans-serif!important;letter-spacing:.14em!important}
 #organizator .organizer-story-links a{
   display:inline-flex!important;align-items:center!important;min-height:32px!important;padding:7px 9px!important;
   border:1px solid rgba(72,223,208,.42)!important;border-radius:2px!important;
@@ -2750,7 +2750,7 @@ html body #prijavi-problem.issue-report-section{
           <a href="./medal.html"><span>04</span><strong>Digitalno priznanje</strong><small>Provjeri i preuzmi diplomu</small></a>
         </nav>
       </div>
-    </section>ion>
+    </section>
 
 
 
@@ -5182,23 +5182,25 @@ html body #ucesce.steps-section{
   gap:18px!important;align-items:stretch!important;width:100%!important
 }
 #ucesce .step-card.step-card-street-art{
-  --step-accent:#c7f34a;position:relative!important;isolation:isolate!important;
-  box-sizing:border-box!important;display:flex!important;align-items:flex-start!important;
-  min-width:0!important;min-height:220px!important;height:auto!important;
-  overflow:hidden!important;padding:23px 21px!important;
-  border:2px solid #080f18!important;border-left:7px solid var(--step-accent)!important;
-  border-radius:4px 18px 4px 18px!important;
+  --step-accent:#c7f34a;
+  position:relative!important;isolation:isolate!important;box-sizing:border-box!important;
+  display:flex!important;align-items:flex-start!important;gap:0!important;
+  min-width:0!important;min-height:226px!important;height:auto!important;
+  overflow:hidden!important;padding:25px 23px!important;
+  border:1px solid rgba(255,255,255,.15)!important;
+  border-left:5px solid var(--step-accent)!important;
+  border-radius:16px 16px 16px 5px!important;
   background:
-    repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 13px),
-    linear-gradient(145deg,color-mix(in srgb,var(--step-accent) 17%,#1a2636),#14202e 78%)!important;
-  box-shadow:7px 7px 0 rgba(0,0,0,.3)!important;
-  color:#fff!important;transition:transform .18s ease,box-shadow .18s ease!important
+    radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--step-accent) 17%,transparent),transparent 58%),
+    linear-gradient(145deg,#1a2b3b 0%,#101d2b 78%)!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.07)!important;
+  color:#fff!important;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important
 }
 #ucesce .step-card-street-art:after{
-  content:"";position:absolute!important;right:10px!important;bottom:-17px!important;z-index:-1!important;
-  color:color-mix(in srgb,var(--step-accent) 13%,transparent)!important;
-  content:attr(data-step)!important;font:1000 100px/.9 Sora,sans-serif!important;
-  pointer-events:none!important
+  content:attr(data-step)!important;position:absolute!important;right:13px!important;bottom:-18px!important;z-index:-1!important;
+  color:color-mix(in srgb,var(--step-accent) 10%,transparent)!important;
+  font:1000 104px/.9 Sora,sans-serif!important;pointer-events:none!important
 }
 #ucesce .step-card-01{--step-accent:#c7f34a!important}
 #ucesce .step-card-02{--step-accent:#48dfd0!important}
@@ -5229,10 +5231,11 @@ html body #ucesce.steps-section{
 }
 #ucesce .step-card-street-art .step-copy p{
   margin:0!important;color:#d7e4eb!important;-webkit-text-fill-color:#d7e4eb!important;
-  font:550 12px/1.65 Inter,sans-serif!important
+  font:550 13px/1.7 Inter,sans-serif!important
 }
 #ucesce .step-card-street-art:hover{
-  transform:translateY(-4px) rotate(-.3deg)!important;box-shadow:10px 10px 0 rgba(0,0,0,.32)!important
+  transform:translateY(-4px)!important;border-color:color-mix(in srgb,var(--step-accent) 55%,white)!important;
+  box-shadow:0 18px 38px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.1)!important
 }
 #ucesce .race-workflow-quicklinks{
   display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
