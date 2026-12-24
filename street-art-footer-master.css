@@ -1141,3 +1141,112 @@ html body footer.site-footer .footer-column a *{
  html body footer.site-footer .footer-column h3{font-size:22px!important}
  html body footer.site-footer .footer-column a{font-size:13px!important}
 }
+
+
+/* MOBILE FOOTER FINAL OVERRIDE — four compact, fully readable navigation panels. */
+html body footer.site-footer{
+  background:linear-gradient(145deg,#fff0b8 0%,#fff7e8 48%,#f9d9e8 100%)!important;
+  color:#14243a!important;
+}
+html body footer.site-footer .footer-main.wrap{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;grid-auto-rows:auto!important;
+  align-items:stretch!important;align-content:start!important;
+  gap:14px!important;row-gap:14px!important;
+  width:100%!important;max-width:1180px!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  margin-inline:auto!important;padding:18px 14px 16px!important;
+}
+html body footer.site-footer .footer-brand-block{
+  grid-column:1/-1!important;display:flex!important;
+  align-items:center!important;justify-content:center!important;
+  width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;
+  margin:0!important;padding:10px!important;
+  background:linear-gradient(105deg,#ffcf37 0 34%,#48cdbd 34% 68%,#f34e9d 68% 100%)!important;
+  border:3px solid #14243a!important;border-radius:18px!important;
+  box-shadow:5px 5px 0 #14243a!important;
+}
+html body footer.site-footer .footer-brand{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:12px!important;width:100%!important;min-width:0!important;
+}
+html body footer.site-footer .footer-brand .brand-logo{
+  width:66px!important;height:66px!important;object-fit:contain!important;
+}
+html body footer.site-footer .footer-brand .brand-copy strong{
+  color:#14243a!important;-webkit-text-fill-color:#14243a!important;
+}
+html body footer.site-footer .footer-brand .brand-copy small{
+  color:#14243a!important;-webkit-text-fill-color:#14243a!important;
+}
+html body footer.site-footer .footer-column{
+  display:flex!important;flex-direction:column!important;align-self:stretch!important;
+  width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;
+  margin:0!important;padding:10px!important;
+  background:#fffdf5!important;border:2px solid #14243a!important;border-radius:12px!important;
+  box-shadow:4px 4px 0 #14243a!important;
+  opacity:1!important;visibility:visible!important;filter:none!important;
+}
+html body footer.site-footer .footer-column h3{
+  display:flex!important;position:static!important;align-items:center!important;
+  justify-content:center!important;flex:0 0 auto!important;
+  width:100%!important;min-width:0!important;min-height:44px!important;height:auto!important;
+  margin:0 0 8px!important;padding:8px 5px!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  background:#14243a!important;border:2px solid #14243a!important;
+  border-radius:6px 12px 6px 12px!important;box-shadow:3px 3px 0 #f34e9d!important;
+  font:400 21px/1.1 "Bangers",Impact,sans-serif!important;
+  letter-spacing:.04em!important;text-align:center!important;text-transform:uppercase!important;
+  white-space:normal!important;overflow:visible!important;opacity:1!important;visibility:visible!important;
+}
+html body footer.site-footer .footer-column:nth-of-type(1) h3{background:#14243a!important;box-shadow:3px 3px 0 #48cdbd!important}
+html body footer.site-footer .footer-column:nth-of-type(2) h3{background:#087e79!important;box-shadow:3px 3px 0 #ffcf37!important}
+html body footer.site-footer .footer-column:nth-of-type(3) h3{background:#bd4b63!important;box-shadow:3px 3px 0 #ffcf37!important}
+html body footer.site-footer .footer-column:nth-of-type(4) h3{background:#315eae!important;box-shadow:3px 3px 0 #48cdbd!important}
+html body footer.site-footer .footer-column a,
+html body footer.site-footer .footer-column a:visited{
+  display:flex!important;align-items:center!important;flex:0 0 auto!important;
+  width:100%!important;min-width:0!important;min-height:34px!important;height:auto!important;
+  margin:0!important;padding:6px 3px!important;
+  color:#14243a!important;-webkit-text-fill-color:#14243a!important;
+  font:750 12px/1.35 "Sora",sans-serif!important;text-align:left!important;
+  text-decoration:none!important;white-space:normal!important;overflow-wrap:anywhere!important;
+  background:transparent!important;border:0!important;
+  border-bottom:1px solid rgba(20,36,58,.18)!important;
+  opacity:1!important;visibility:visible!important;filter:none!important;
+}
+html body footer.site-footer .footer-column a:last-child{border-bottom:0!important}
+html body footer.site-footer .footer-bottom.wrap{
+  width:100%!important;max-width:1180px!important;margin:0 auto!important;
+  padding:13px 14px 20px!important;text-align:center!important;
+  color:#14243a!important;background:#fff5d9!important;
+}
+html body footer.site-footer .footer-bottom *,
+html body footer.site-footer .footer-bottom span{
+  color:#14243a!important;-webkit-text-fill-color:#14243a!important;
+  font-size:12px!important;line-height:1.5!important;
+}
+@media(max-width:560px){
+ html body footer.site-footer .footer-main.wrap{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:11px!important;row-gap:11px!important;padding:16px 12px 12px!important;
+ }
+ html body footer.site-footer .footer-brand-block{min-height:0!important;padding:8px!important}
+ html body footer.site-footer .footer-brand .brand-logo{width:58px!important;height:58px!important}
+ html body footer.site-footer .footer-column{padding:9px!important;border-radius:10px!important}
+ html body footer.site-footer .footer-column h3{
+  min-height:42px!important;margin-bottom:7px!important;padding:7px 4px!important;
+  font-size:clamp(18px,5vw,22px)!important;line-height:1.08!important;
+ }
+ html body footer.site-footer .footer-column a,
+ html body footer.site-footer .footer-column a:visited{
+  min-height:34px!important;padding:6px 2px!important;font-size:12px!important;line-height:1.35!important;
+ }
+}
+@media(max-width:350px){
+ html body footer.site-footer .footer-main.wrap{grid-template-columns:minmax(0,1fr)!important}
+ html body footer.site-footer .footer-brand-block{grid-column:1!important}
+ html body footer.site-footer .footer-column h3{font-size:22px!important}
+ html body footer.site-footer .footer-column a{font-size:13px!important}
+}
