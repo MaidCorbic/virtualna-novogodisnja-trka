@@ -1468,3 +1468,109 @@ html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-cta{display:none
     scroll-behavior:auto!important;
   }
 }
+
+
+/* PARTICIPANT SHORTCUTS — lock all six cards in normal document flow and use six distinct mural colors. */
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-quick-nav{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;gap:14px!important;
+  position:relative!important;inset:auto!important;
+  transform:none!important;translate:none!important;rotate:none!important;
+  animation:none!important;animation-timeline:auto!important;
+  transition:none!important;scroll-snap-type:none!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action,
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action:hover,
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action:active,
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action:focus,
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action:focus-visible{
+  position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  width:100%!important;min-width:0!important;min-height:190px!important;height:auto!important;
+  margin:0!important;box-sizing:border-box!important;
+  transform:none!important;translate:none!important;rotate:none!important;scale:none!important;
+  animation:none!important;animation-timeline:auto!important;transition:none!important;
+  offset-path:none!important;will-change:auto!important;
+  scroll-snap-align:none!important;scroll-margin:0!important;
+  opacity:1!important;visibility:visible!important;
+  border:1px solid rgba(255,255,255,.26)!important;border-left:6px solid var(--action)!important;
+  border-radius:4px 15px 4px 15px!important;
+  box-shadow:5px 5px 0 rgba(0,0,0,.36)!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-register{
+  --action:#c7f34a!important;
+  background:linear-gradient(140deg,#183c43 0%,#102b38 100%)!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-activity{
+  --action:#48dfd0!important;
+  background:linear-gradient(140deg,#174a50 0%,#12343e 100%)!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-status{
+  --action:#83baff!important;
+  background:linear-gradient(140deg,#263d67 0%,#182b4c 100%)!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-award{
+  --action:#ffc06a!important;
+  background:linear-gradient(140deg,#60402e 0%,#3e2d35 100%)!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-rules{
+  --action:#ff83ae!important;
+  background:linear-gradient(140deg,#59334f 0%,#392942 100%)!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-help{
+  --action:#b9a0ff!important;
+  background:linear-gradient(140deg,#3c3766 0%,#282746 100%)!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-number{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:max-content!important;max-width:100%!important;min-height:34px!important;
+  margin:0!important;padding:8px 11px!important;
+  border:1px solid rgba(12,24,39,.75)!important;border-radius:3px 8px 3px 8px!important;
+  background:var(--action)!important;color:#142033!important;
+  -webkit-text-fill-color:#142033!important;
+  font:950 10px/1.25 "Sora","Inter",sans-serif!important;letter-spacing:.09em!important;
+  text-shadow:none!important;box-shadow:3px 3px 0 rgba(0,0,0,.28)!important;
+  opacity:1!important;visibility:visible!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action strong{
+  display:block!important;margin:13px 0 7px!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font:900 clamp(17px,2vw,21px)/1.25 "Sora","Inter",sans-serif!important;
+  text-shadow:1px 2px 0 rgba(0,0,0,.35)!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-description{
+  display:block!important;margin:0!important;
+  color:#edf4fa!important;-webkit-text-fill-color:#edf4fa!important;
+  font:550 13px/1.6 "Sora","Inter",sans-serif!important;
+  text-shadow:none!important;opacity:1!important;visibility:visible!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-cta{display:none!important}
+html body #glavni-sadrzaj #zona-za-ucesnike .participant-action:hover{
+  box-shadow:5px 5px 0 rgba(0,0,0,.36)!important;
+}
+@media(max-width:760px){
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-quick-nav{
+    grid-template-columns:minmax(0,1fr)!important;gap:12px!important;
+  }
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action,
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action:hover,
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action:active,
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action:focus,
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action:focus-visible{
+    min-height:0!important;height:auto!important;padding:17px 15px!important;
+    border-radius:4px 12px 4px 12px!important;
+    transform:none!important;translate:none!important;rotate:none!important;scale:none!important;
+    animation:none!important;animation-timeline:auto!important;transition:none!important;
+    box-shadow:4px 4px 0 rgba(0,0,0,.38)!important;
+  }
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-number{
+    min-height:32px!important;padding:7px 9px!important;font-size:9px!important;
+  }
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action strong{
+    margin:11px 0 6px!important;font-size:17px!important;line-height:1.25!important;
+  }
+  html body #glavni-sadrzaj #zona-za-ucesnike .participant-action-description{
+    font-size:12px!important;line-height:1.55!important;
+  }
+}
