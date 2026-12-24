@@ -974,3 +974,20 @@ html body #novagodina .new-year-countdown__panel--orthodox{background:linear-gra
  html body #novagodina .new-year-countdown__unit strong{font-size:22px!important}
  html body #novagodina .new-year-countdown__unit span{font-size:5px!important}
 }
+
+
+/* Artwork is an independent decorative layer on the right side of each mural. */
+html body #novagodina .new-year-countdown__art{
+ position:absolute!important;right:8px!important;bottom:0!important;
+ width:clamp(135px,20%,235px)!important;height:auto!important;
+ max-height:94%!important;z-index:2!important;align-self:auto!important;
+}
+@media(max-width:760px){
+ html body #novagodina .new-year-countdown__art{
+  position:absolute!important;right:0!important;bottom:0!important;
+  width:96px!important;max-height:116px!important;
+ }
+}
+@media(max-width:360px){
+ html body #novagodina .new-year-countdown__art{width:76px!important}
+}
