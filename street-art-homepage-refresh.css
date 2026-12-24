@@ -1,0 +1,153 @@
+/* STREET ART HOMEPAGE REFRESH — social mark, hero CTA, mobile event timeline and 2027 maker */
+@media (max-width:760px){
+  html body header.site-header .mobile-header-facebook svg,
+  html body header.site-header .mobile-header-facebook svg path{
+    fill:url(#facebook-instagram-gradient)!important;
+    stroke:none!important;
+  }
+  html body header.site-header .mobile-header-a11y svg,
+  html body header.site-header .mobile-header-a11y svg *{
+    stroke:#050505!important;
+    color:#050505!important;
+  }
+}
+/* Make the activity CTA a sibling of the registration CTA, not a different visual language. */
+html body .hero-actions .button-register-open,
+html body .hero-actions .button-how-to{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:52px!important;padding:14px 23px!important;
+  border:2px solid #101820!important;border-radius:4px 13px 4px 13px!important;
+  font:950 12px/1.15 Inter,system-ui,sans-serif!important;letter-spacing:.075em!important;
+  text-decoration:none!important;text-align:center!important;
+  box-shadow:5px 5px 0 #101820,8px 8px 0 #00d5c4!important;
+  transform:rotate(-1deg)!important;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease!important;
+}
+html body .hero-actions .button-register-open{
+  background:linear-gradient(135deg,#d8ff3e 0%,#b4f43b 100%)!important;
+  color:#101820!important;-webkit-text-fill-color:#101820!important;
+}
+html body .hero-actions .button-how-to{
+  background:linear-gradient(135deg,#ffcb66 0%,#ff8eaa 52%,#d9b5ff 100%)!important;
+  color:#101820!important;-webkit-text-fill-color:#101820!important;
+}
+html body .hero-actions .button-register-open:hover,
+html body .hero-actions .button-how-to:hover{
+  transform:translate(2px,2px) rotate(0)!important;
+  box-shadow:3px 3px 0 #101820,5px 5px 0 #00d5c4!important;filter:saturate(1.12)!important;
+}
+html body .hero-timeline{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  border:2px solid #101820!important;border-radius:5px 20px 5px 20px!important;
+  background:
+    radial-gradient(circle at 12% 15%,rgba(216,255,62,.18) 0 2px,transparent 3px) 0 0/18px 18px,
+    linear-gradient(145deg,#101d2b 0%,#17283a 58%,#2b1e3d 100%)!important;
+  box-shadow:8px 8px 0 #ff6685,12px 12px 0 #00d5c4!important;
+}
+html body .hero-timeline-heading .hero-timeline-kicker{
+  display:inline-flex!important;padding:7px 11px!important;border:2px solid #101820!important;
+  background:#d8ff3e!important;color:#101820!important;
+  font-weight:1000!important;letter-spacing:.12em!important;
+  box-shadow:3px 3px 0 #00d5c4!important;
+}
+html body .hero-timeline-heading h2{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body .hero-timeline-list li{
+  position:relative!important;border:1px solid rgba(216,255,62,.42)!important;
+  border-radius:4px 12px 4px 12px!important;
+  background:linear-gradient(110deg,rgba(255,255,255,.09),rgba(255,255,255,.025))!important;
+  box-shadow:3px 3px 0 rgba(0,213,196,.55)!important;
+}
+html body .hero-timeline-list li p{color:#f4f7fa!important}
+html body .hero-timeline-date{
+  color:#d8ff3e!important;-webkit-text-fill-color:#d8ff3e!important;
+  font-weight:1000!important;text-shadow:2px 2px 0 #101820!important;
+}
+@media(max-width:760px){
+  html body .hero-timeline{
+    width:calc(100% - 18px)!important;margin:24px auto 18px!important;
+    padding:16px 13px!important;box-shadow:5px 5px 0 #ff6685,8px 8px 0 #00d5c4!important;
+  }
+  html body .hero-timeline-heading{text-align:left!important;margin-bottom:14px!important}
+  html body .hero-timeline-heading h2{font-size:clamp(22px,6vw,29px)!important;line-height:1.05!important}
+  html body .hero-timeline-list{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:11px!important;
+    margin:0!important;padding:0!important;
+  }
+  html body .hero-timeline-list li{
+    display:grid!important;grid-template-columns:104px minmax(0,1fr)!important;
+    align-items:center!important;gap:10px!important;padding:12px 10px!important;
+  }
+  html body .hero-timeline-date{font-size:clamp(14px,4vw,17px)!important;white-space:nowrap!important}
+  html body .hero-timeline-list li p{margin:0!important;font-size:12px!important;line-height:1.35!important}
+  html body .hero-actions .button-register-open,
+  html body .hero-actions .button-how-to{
+    width:min(100%,330px)!important;min-height:50px!important;
+    margin:5px auto!important;padding:13px 16px!important;
+  }
+}
+@media(max-width:360px){
+  html body .hero-timeline-list li{grid-template-columns:92px minmax(0,1fr)!important;gap:7px!important}
+  html body .hero-timeline-list li p{font-size:11px!important}
+}
+/* "Tvoj potez" — bold white lettering on a layered mural-like backdrop, desktop and phone. */
+html body #ny27-experience{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background:
+    radial-gradient(circle at 7% 13%,rgba(216,255,62,.20) 0 2px,transparent 3px) 0 0/19px 19px,
+    radial-gradient(circle at 92% 82%,rgba(255,102,133,.18) 0 3px,transparent 4px) 0 0/25px 25px,
+    linear-gradient(135deg,#101a2a 0%,#1b2440 48%,#352044 100%)!important;
+  border-top:4px solid #d8ff3e!important;border-bottom:4px solid #00d5c4!important;
+}
+html body #ny27-experience::before,
+html body #ny27-experience::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;opacity:.72;
+  width:210px;height:210px;border:16px solid rgba(0,213,196,.32);
+  transform:rotate(28deg);border-radius:35% 65% 42% 58%;
+}
+html body #ny27-experience::before{top:-105px;right:-60px;box-shadow:0 0 0 12px rgba(255,102,133,.18),0 0 0 26px rgba(216,255,62,.10)}
+html body #ny27-experience::after{bottom:-135px;left:-80px;border-color:rgba(255,102,133,.32)}
+html body #ny27-experience .ny27-maker{
+  position:relative!important;overflow:hidden!important;
+  border:2px solid #00d5c4!important;border-radius:5px 22px 5px 22px!important;
+  background:
+    radial-gradient(circle at 12% 12%,rgba(216,255,62,.12) 0 2px,transparent 3px) 0 0/16px 16px,
+    linear-gradient(145deg,rgba(10,22,36,.97),rgba(38,27,57,.97))!important;
+  box-shadow:8px 8px 0 #ff6685,12px 12px 0 #d8ff3e!important;
+}
+html body #ny27-experience .ny27-maker-heading h3,
+html body #ny27-experience .ny27-maker-heading p,
+html body #ny27-experience .ny27-maker-heading label,
+html body #ny27-experience .ny27-maker-heading .ny27-sticker{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html body #ny27-experience #ny27-maker-title{
+  text-shadow:3px 3px 0 #101820,5px 5px 0 #00d5c4!important;
+}
+html body #ny27-experience .ny27-maker-heading .ny27-sticker{
+  display:inline-flex!important;padding:7px 12px!important;
+  background:#d8ff3e!important;color:#101820!important;-webkit-text-fill-color:#101820!important;
+  border:2px solid #101820!important;box-shadow:4px 4px 0 #ff6685!important;
+  transform:rotate(-2deg)!important;
+}
+html body #ny27-experience .ny27-maker-controls{
+  border:1px solid rgba(216,255,62,.42)!important;border-radius:4px 14px 4px 14px!important;
+  background:rgba(255,255,255,.07)!important;
+}
+html body #ny27-experience .ny27-maker-controls label{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #ny27-experience .ny27-maker-controls :is(textarea,input,select){
+  border:2px solid #00d5c4!important;border-radius:4px 10px 4px 10px!important;
+  background:#f8fbff!important;color:#172236!important;
+  box-shadow:3px 3px 0 rgba(255,102,133,.8)!important;
+}
+@media(max-width:760px){
+  html body #ny27-experience{padding:24px 12px!important}
+  html body #ny27-experience .ny27-maker{
+    margin:18px 4px 12px!important;padding:18px 13px!important;
+    box-shadow:5px 5px 0 #ff6685,8px 8px 0 #d8ff3e!important;
+  }
+  html body #ny27-experience .ny27-maker-heading{text-align:left!important}
+  html body #ny27-experience .ny27-maker-heading h3{font-size:clamp(29px,8vw,38px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body .hero-actions .button-register-open,
+  html body .hero-actions .button-how-to{transition:none!important}
+}
