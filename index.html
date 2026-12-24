@@ -764,6 +764,11 @@ html body #novagodina .new-year-countdown__panel--new-year .new-year-countdown__
     .race-welcome-controls button{min-height:34px;padding:7px 9px;font-size:9px;letter-spacing:.07em}
     .race-welcome-hint{display:none}
   }
+  @media(max-width:600px){
+    /* Mobile gallery uses swipe gestures; hide previous/next controls and pagination dots. */
+    #race-welcome-overlay .race-welcome-controls{display:none!important}
+    #race-welcome-overlay .race-welcome-track{max-height:calc(100dvh - 170px)}
+  }
   /* Keep welcome gallery navigation transparent; prevent global button skins from adding white boxes. */
   #race-welcome-overlay .race-welcome-controls{background:transparent!important;box-shadow:none!important}
   #race-welcome-overlay .race-welcome-controls > button{
