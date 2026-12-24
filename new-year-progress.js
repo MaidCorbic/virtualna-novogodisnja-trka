@@ -9,12 +9,16 @@
   function render() {
     frame = 0;
     const root = document.documentElement;
-    const max = Math.max(0, root.scrollHeight - window.innerHeight);
-    const percent = max === 0 ? 0 : Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+    const scrolling = document.scrollingElement || root;
+    const pageHeight = Math.max(root.scrollHeight, document.body ? document.body.scrollHeight : 0);
+    const max = Math.max(0, pageHeight - window.innerHeight);
+    const position = Math.max(0, scrolling.scrollTop || window.scrollY || 0);
+    const percent = max === 0 ? 0 : Math.min(100, Math.max(0, (position / max) * 100));
+    const rounded = Math.round(percent);
     fill.style.width = percent + "%";
-    bar.setAttribute("aria-valuenow", String(Math.round(percent)));
-    bar.setAttribute("aria-valuetext", Math.round(percent) + "%");
-    if (value) value.textContent = Math.round(percent) + "%";
+    bar.setAttribute("aria-valuenow", String(rounded));
+    bar.setAttribute("aria-valuetext", rounded + "%");
+    if (value) value.textContent = rounded + "%";
   }
   function requestRender() {
     if (!frame) frame = window.requestAnimationFrame(render);
@@ -27,6 +31,7 @@
   if ("ResizeObserver" in window) {
     const contentObserver = new ResizeObserver(requestRender);
     contentObserver.observe(document.documentElement);
+    if (document.body) contentObserver.observe(document.body);
   }
   requestRender();
 })();
