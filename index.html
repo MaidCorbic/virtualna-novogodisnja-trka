@@ -5951,5 +5951,113 @@ html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-revie
 }
 </style>
 
+
+<style id="activity-evidence-checklist-interaction-street-art-20261224">
+/* Checklist: visible hover, focus and checked states on desktop and touch screens. */
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist{
+  padding:14px!important;border:2px solid #00d5c4!important;
+  background:
+    radial-gradient(circle at 95% 8%,rgba(255,102,133,.13) 0 2px,transparent 3px) 0 0/15px 15px,
+    linear-gradient(145deg,#101e30,#241d38)!important;
+  box-shadow:4px 4px 0 rgba(255,102,133,.7)!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist__heading{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:10px!important;padding:8px 10px 12px!important;margin-bottom:10px!important;
+  border-bottom:2px solid #d8ff3e!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist__heading strong{
+  color:#d8ff3e!important;-webkit-text-fill-color:#d8ff3e!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-check{
+  position:relative!important;display:grid!important;
+  grid-template-columns:28px minmax(0,1fr)!important;align-items:center!important;
+  gap:12px!important;min-height:66px!important;padding:12px 14px!important;
+  border:2px solid rgba(0,213,196,.62)!important;
+  border-left:5px solid #ff6685!important;border-radius:3px 12px 3px 12px!important;
+  background:linear-gradient(110deg,#172b40,#202039)!important;
+  box-shadow:3px 3px 0 rgba(0,0,0,.28)!important;
+  cursor:pointer!important;transition:background .16s ease,border-color .16s ease,transform .16s ease,box-shadow .16s ease!important;
+  -webkit-tap-highlight-color:rgba(216,255,62,.22)!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-check:hover,
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-check:focus-within{
+  background:linear-gradient(110deg,#244653,#392443)!important;
+  border-color:#d8ff3e!important;border-left-color:#d8ff3e!important;
+  box-shadow:4px 4px 0 #ff6685!important;transform:translateY(-1px)!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-check:has(input:checked){
+  background:linear-gradient(110deg,#17483f,#203c43 62%,#38213d)!important;
+  border:2px solid #d8ff3e!important;border-left:6px solid #d8ff3e!important;
+  box-shadow:4px 4px 0 #00d5c4!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-check input[type="checkbox"]{
+  appearance:none!important;-webkit-appearance:none!important;
+  display:grid!important;place-content:center!important;
+  width:25px!important;height:25px!important;min-width:25px!important;min-height:25px!important;
+  margin:0!important;padding:0!important;border:2px solid #d8ff3e!important;
+  border-radius:3px 8px 3px 8px!important;background:#0b1927!important;
+  box-shadow:2px 2px 0 #ff6685!important;accent-color:#d8ff3e!important;
+  cursor:pointer!important;opacity:1!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-check input[type="checkbox"]:checked{
+  background:#d8ff3e!important;border-color:#101820!important;
+  box-shadow:2px 2px 0 #00d5c4!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-check input[type="checkbox"]:checked:after{
+  content:""!important;width:7px!important;height:13px!important;
+  border:solid #101820!important;border-width:0 3px 3px 0!important;
+  transform:rotate(45deg) translate(-1px,-1px)!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-check input[type="checkbox"]:disabled{
+  cursor:not-allowed!important;opacity:.72!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-check:has(input:disabled){
+  cursor:not-allowed!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-check:has(input:checked) :is(strong,small){
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-check:has(input:checked) strong{
+  color:#d8ff3e!important;-webkit-text-fill-color:#d8ff3e!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-check input:focus-visible{
+  outline:3px solid #ff6685!important;outline-offset:4px!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-checklist__count{
+  min-width:48px!important;padding:7px 10px!important;text-align:center!important;
+  background:#d8ff3e!important;color:#101820!important;-webkit-text-fill-color:#101820!important;
+  border:2px solid #101820!important;box-shadow:3px 3px 0 #ff6685!important;
+  font-weight:950!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-progress{
+  height:11px!important;overflow:hidden!important;border:1px solid #00d5c4!important;
+  border-radius:2px 8px 2px 8px!important;background:#0b1927!important;
+}
+html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-progress>span{
+  display:block!important;height:100%!important;
+  background:repeating-linear-gradient(135deg,#d8ff3e 0 8px,#00d5c4 8px 16px)!important;
+  box-shadow:0 0 10px rgba(216,255,62,.45)!important;transition:width .2s ease!important;
+}
+@media(hover:none),(max-width:760px){
+  html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-check{
+    min-height:72px!important;padding:13px 12px!important;gap:12px!important;
+    background:linear-gradient(110deg,#1a3446,#29213d)!important;
+    border-color:#00d5c4!important;
+  }
+  html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-check:active{
+    background:linear-gradient(110deg,#17483f,#38213d)!important;
+    border-color:#d8ff3e!important;transform:scale(.99)!important;
+  }
+  html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-check input[type="checkbox"]{
+    width:29px!important;height:29px!important;min-width:29px!important;min-height:29px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-check,
+  html body #dostava-aktivnosti #activity-evidence-review .activity-evidence-progress>span{transition:none!important;}
+}
+</style>
+
 </body>
 </html>
