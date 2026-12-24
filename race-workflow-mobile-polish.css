@@ -85,3 +85,87 @@ html body #glavni-sadrzaj #ucesce .steps-grid-six article.step-card:after{
 @media(prefers-reduced-motion:reduce){
   html body #glavni-sadrzaj #ucesce .steps-grid-six article.step-card{transition:none!important}
 }
+
+
+/* FINAL OVERRIDE: visible step numbers + centered copy on every card. */
+html body #glavni-sadrzaj #ucesce .steps-grid-six article.step-card{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  text-align:center!important;
+  padding:72px 20px 22px!important;
+}
+html body #glavni-sadrzaj #ucesce .steps-grid-six article.step-card > .step-number{
+  display:flex!important;
+  position:absolute!important;
+  inset:15px 15px auto auto!important;
+  z-index:20!important;
+  align-items:center!important;
+  justify-content:center!important;
+  visibility:visible!important;
+  opacity:1!important;
+  overflow:visible!important;
+  clip:auto!important;
+  clip-path:none!important;
+  width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;
+  margin:0!important;padding:0!important;
+  border:3px solid #fff!important;border-radius:50%!important;
+  outline:3px solid #101b2b!important;outline-offset:1px!important;
+  background:#101b2b!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-family:"Sora","Inter",sans-serif!important;
+  font-size:14px!important;font-weight:950!important;line-height:1!important;
+  letter-spacing:.02em!important;text-indent:0!important;
+  text-align:center!important;
+  box-shadow:0 3px 0 rgba(0,0,0,.22)!important;
+}
+html body #glavni-sadrzaj #ucesce .steps-grid-six article.step-card > .step-copy{
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  margin:0!important;padding:0!important;
+  text-align:center!important;
+}
+html body #glavni-sadrzaj #ucesce .steps-grid-six article.step-card .step-eyebrow{
+  align-self:center!important;margin:0 auto 12px!important;
+  justify-content:center!important;text-align:center!important;
+}
+html body #glavni-sadrzaj #ucesce .steps-grid-six article.step-card .step-copy h3{
+  width:100%!important;max-width:100%!important;
+  margin:0 auto 10px!important;
+  text-align:center!important;text-wrap:balance!important;
+}
+html body #glavni-sadrzaj #ucesce .steps-grid-six article.step-card .step-copy p{
+  width:100%!important;max-width:34ch!important;
+  margin:0 auto!important;padding:0!important;
+  text-align:center!important;text-wrap:pretty!important;
+}
+@media(max-width:760px){
+  html body #glavni-sadrzaj #ucesce .steps-grid-six article.step-card{
+    min-height:224px!important;padding:67px 13px 18px!important;
+    align-items:center!important;text-align:center!important;
+  }
+  html body #glavni-sadrzaj #ucesce .steps-grid-six article.step-card > .step-number{
+    inset:13px 13px auto auto!important;
+    width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
+    font-size:12px!important;
+  }
+  html body #glavni-sadrzaj #ucesce .steps-grid-six article.step-card .step-eyebrow{
+    margin-bottom:10px!important;font-size:8px!important;
+  }
+  html body #glavni-sadrzaj #ucesce .steps-grid-six article.step-card .step-copy h3{
+    font-size:17px!important;line-height:1.15!important;
+  }
+  html body #glavni-sadrzaj #ucesce .steps-grid-six article.step-card .step-copy p{
+    font-size:11px!important;line-height:1.55!important;
+  }
+}
+@media(max-width:390px){
+  html body #glavni-sadrzaj #ucesce .steps-grid-six article.step-card{
+    min-height:0!important;padding:68px 17px 20px!important;
+  }
+  html body #glavni-sadrzaj #ucesce .steps-grid-six article.step-card .step-copy p{
+    max-width:38ch!important;font-size:12px!important;
+  }
+}
