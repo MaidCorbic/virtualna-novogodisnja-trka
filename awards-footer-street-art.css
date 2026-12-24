@@ -176,3 +176,5 @@ html body #glavni-sadrzaj section#nagrade .awards-note{
  .site-footer .footer-column a{font-size:14px!important}
  .site-footer .footer-bottom,.site-footer .footer-bottom span,.site-footer .footer-updated-meta{font-size:13px!important}
 }
+
+/* Footer: preserve useful navigation while removing redundant links. */
