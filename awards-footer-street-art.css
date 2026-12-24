@@ -178,3 +178,158 @@ html body #glavni-sadrzaj section#nagrade .awards-note{
 }
 
 /* Footer: preserve useful navigation while removing redundant links. */
+
+
+/* FINISHER AWARDS — cohesive mural gallery with clearer hierarchy and calmer award frames. */
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  padding:clamp(48px,6vw,82px) 0!important;
+  border-top:2px solid rgba(72,223,208,.75)!important;
+  border-bottom:2px solid rgba(255,102,133,.7)!important;
+  background:
+    linear-gradient(118deg,transparent 0 13%,rgba(72,223,208,.12) 13% 14%,transparent 14% 100%),
+    linear-gradient(145deg,transparent 0 79%,rgba(255,102,133,.15) 79% 82%,transparent 82% 100%),
+    radial-gradient(ellipse at 5% 95%,rgba(199,243,74,.12),transparent 36%),
+    radial-gradient(ellipse at 95% 5%,rgba(164,104,202,.24),transparent 38%),
+    linear-gradient(135deg,#102a3d 0%,#17243c 50%,#28203c 100%)!important;
+}
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section::after{
+  content:""!important;position:absolute!important;z-index:0!important;
+  top:80px!important;right:-150px!important;width:360px!important;height:360px!important;
+  border:22px solid rgba(72,223,208,.11)!important;border-radius:50%!important;
+  box-shadow:0 0 0 18px rgba(255,102,133,.08),0 0 0 44px rgba(199,243,74,.05)!important;
+  pointer-events:none!important;
+}
+html body #glavni-sadrzaj section#nagrade.finisher-awards-section > .wrap{
+  position:relative!important;z-index:1!important;
+}
+html body #glavni-sadrzaj section#nagrade .section-heading.centered{
+  max-width:900px!important;margin:0 auto 34px!important;padding:0 16px 22px!important;
+  border-bottom:1px solid rgba(255,255,255,.22)!important;
+}
+html body #glavni-sadrzaj section#nagrade .section-heading.centered .section-kicker{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  padding:8px 13px!important;border:1.5px solid #17243c!important;border-radius:3px 10px 3px 10px!important;
+  background:#c7f34a!important;color:#17243c!important;-webkit-text-fill-color:#17243c!important;
+  font:950 9px/1.3 "Sora","Inter",sans-serif!important;letter-spacing:.14em!important;
+  box-shadow:4px 4px 0 #ff6685!important;transform:rotate(-1deg)!important;
+}
+html body #glavni-sadrzaj section#nagrade .section-heading.centered h2{
+  max-width:none!important;width:100%!important;margin:18px auto 12px!important;padding:0!important;
+  border:0!important;background:transparent!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font:950 clamp(32px,5vw,54px)/1.04 "Sora","Inter",sans-serif!important;
+  letter-spacing:-.055em!important;text-align:center!important;
+  text-shadow:3px 3px 0 #a84f83!important;
+}
+html body #glavni-sadrzaj section#nagrade .section-heading.centered h2 em{
+  color:#c7f34a!important;-webkit-text-fill-color:#c7f34a!important;
+  font-style:normal!important;text-shadow:3px 3px 0 #a84f83!important;
+}
+html body #glavni-sadrzaj section#nagrade .section-heading.centered>p{
+  max-width:62ch!important;margin:0 auto!important;
+  color:#e0eaf2!important;-webkit-text-fill-color:#e0eaf2!important;
+  font:550 14px/1.7 "Sora","Inter",sans-serif!important;
+}
+html body #glavni-sadrzaj section#nagrade .finisher-awards-grid{
+  position:relative!important;z-index:1!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:clamp(14px,2vw,23px)!important;max-width:1200px!important;margin:0 auto!important;
+}
+html body #glavni-sadrzaj section#nagrade .finisher-awards-grid>.finisher-award-card{
+  overflow:hidden!important;border:1px solid rgba(255,255,255,.3)!important;
+  border-radius:5px 18px 5px 18px!important;
+  background:linear-gradient(155deg,#243a55 0%,#192941 56%,#30233e 100%)!important;
+  box-shadow:6px 6px 0 #101b2c,9px 9px 0 rgba(255,102,133,.72)!important;
+}
+html body #glavni-sadrzaj section#nagrade .finisher-awards-grid>.finisher-award-card:nth-child(2){
+  box-shadow:6px 6px 0 #101b2c,9px 9px 0 rgba(199,243,74,.78)!important;
+}
+html body #glavni-sadrzaj section#nagrade .finisher-awards-grid>.finisher-award-card:nth-child(3){
+  box-shadow:6px 6px 0 #101b2c,9px 9px 0 rgba(72,223,208,.78)!important;
+}
+html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-media,
+html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-start-number-media{
+  position:relative!important;flex:0 0 225px!important;height:225px!important;min-height:225px!important;
+  margin:13px 13px 0!important;width:calc(100% - 26px)!important;padding:14px!important;
+  border:1px solid rgba(255,255,255,.55)!important;border-radius:4px 13px 4px 13px!important;
+  background:linear-gradient(145deg,#f1f4ef 0%,#d9e8e7 100%)!important;
+  box-shadow:inset 0 0 0 5px rgba(255,255,255,.24)!important;
+}
+html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-media img,
+html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-start-number-media img{
+  max-width:100%!important;max-height:197px!important;
+  border-radius:8px!important;filter:drop-shadow(0 7px 10px rgba(10,20,34,.25))!important;
+}
+html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-copy{
+  padding:18px 19px 22px!important;border-top:1px solid rgba(255,255,255,.13)!important;
+}
+html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-label{
+  padding:7px 10px!important;border:1px solid rgba(72,223,208,.7)!important;
+  border-radius:3px 8px 3px 8px!important;background:rgba(72,223,208,.13)!important;
+  color:#8ef5e8!important;-webkit-text-fill-color:#8ef5e8!important;
+  font:950 8px/1.3 "Sora","Inter",sans-serif!important;letter-spacing:.13em!important;
+  transform:none!important;
+}
+html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-copy h3{
+  margin:13px 0 8px!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font:900 clamp(19px,1.7vw,23px)/1.2 "Sora","Inter",sans-serif!important;
+}
+html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-copy p{
+  max-width:none!important;color:#e1eaf3!important;-webkit-text-fill-color:#e1eaf3!important;
+  font:500 13px/1.68 "Sora","Inter",sans-serif!important;
+}
+html body #glavni-sadrzaj section#nagrade .awards-note{
+  position:relative!important;z-index:1!important;
+  border-left-color:#c7f34a!important;background:rgba(255,255,255,.08)!important;
+  color:#e7eff5!important;-webkit-text-fill-color:#e7eff5!important;
+}
+@media(max-width:900px){
+  html body #glavni-sadrzaj section#nagrade .finisher-awards-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:760px!important;
+  }
+  html body #glavni-sadrzaj section#nagrade .finisher-awards-grid>.finisher-award-card:last-child{
+    grid-column:1/-1!important;width:min(100%,440px)!important;justify-self:center!important;
+  }
+}
+@media(max-width:640px){
+  html body #glavni-sadrzaj section#nagrade.finisher-awards-section{
+    padding:39px 0 47px!important;
+  }
+  html body #glavni-sadrzaj section#nagrade .section-heading.centered{
+    margin-bottom:23px!important;padding:0 9px 17px!important;
+  }
+  html body #glavni-sadrzaj section#nagrade .section-heading.centered h2{
+    max-width:none!important;width:100%!important;margin:14px auto 10px!important;
+    font-size:clamp(29px,7.5vw,37px)!important;line-height:1.08!important;
+  }
+  html body #glavni-sadrzaj section#nagrade .section-heading.centered>p{
+    max-width:40ch!important;font-size:12px!important;line-height:1.65!important;
+  }
+  html body #glavni-sadrzaj section#nagrade .finisher-awards-grid{
+    grid-template-columns:minmax(0,1fr)!important;max-width:480px!important;gap:15px!important;
+  }
+  html body #glavni-sadrzaj section#nagrade .finisher-awards-grid>.finisher-award-card,
+  html body #glavni-sadrzaj section#nagrade .finisher-awards-grid>.finisher-award-card:last-child{
+    grid-column:1!important;width:100%!important;max-width:none!important;
+  }
+  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-media,
+  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-start-number-media{
+    flex-basis:clamp(190px,54vw,225px)!important;height:clamp(190px,54vw,225px)!important;
+    min-height:clamp(190px,54vw,225px)!important;margin:10px 10px 0!important;
+    width:calc(100% - 20px)!important;padding:11px!important;
+  }
+  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-media img,
+  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-start-number-media img{
+    max-height:clamp(166px,47vw,198px)!important;
+  }
+  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-copy{
+    padding:16px 16px 19px!important;
+  }
+  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-copy h3{
+    font-size:20px!important;
+  }
+  html body #glavni-sadrzaj section#nagrade .finisher-award-card .finisher-award-copy p{
+    font-size:12px!important;line-height:1.65!important;
+  }
+}
