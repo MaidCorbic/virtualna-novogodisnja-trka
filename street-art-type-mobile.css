@@ -924,3 +924,125 @@ html body main .extended-countdown-section .extended-countdown-cta{
     max-width:12ch!important;font-size:clamp(29px,7.6vw,38px)!important;
   }
 }
+
+
+/* ACTIVITIES SECTION — bold urban mural backdrop and a proper street-poster kicker. */
+html body #glavni-sadrzaj #aktivnosti.activities-premium{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  border:2px solid #071725!important;border-radius:7px 27px 7px 27px!important;
+  background:
+    linear-gradient(118deg,transparent 0 14%,rgba(72,223,208,.12) 14% 15%,transparent 15% 100%),
+    linear-gradient(151deg,transparent 0 72%,rgba(255,102,133,.16) 72% 75%,transparent 75% 100%),
+    radial-gradient(ellipse at 0% 100%,rgba(199,243,74,.14),transparent 36%),
+    radial-gradient(ellipse at 100% 0%,rgba(144,94,210,.25),transparent 40%),
+    linear-gradient(132deg,#10283b 0%,#102f45 46%,#17223f 100%)!important;
+  box-shadow:9px 9px 0 #ff6685,14px 14px 0 #48dfd0!important;
+}
+html body #glavni-sadrzaj #aktivnosti.activities-premium::after{
+  content:""!important;position:absolute!important;z-index:0!important;
+  top:100px!important;right:-115px!important;width:300px!important;height:300px!important;
+  border:24px solid rgba(72,223,208,.12)!important;border-radius:50%!important;
+  box-shadow:0 0 0 18px rgba(255,102,133,.08),0 0 0 42px rgba(199,243,74,.055)!important;
+  pointer-events:none!important;
+}
+html body #glavni-sadrzaj #aktivnosti.activities-premium::before{
+  content:"MOVE LOUD  /  TUZLA"!important;
+  position:absolute!important;z-index:2!important;top:18px!important;right:20px!important;
+  width:auto!important;height:auto!important;inset:18px 20px auto auto!important;
+  padding:7px 10px!important;border:1px solid rgba(255,255,255,.65)!important;
+  border-radius:2px 8px 2px 8px!important;background:#c7f34a!important;
+  color:#14283b!important;-webkit-text-fill-color:#14283b!important;
+  font:950 8px/1 "Sora","Inter",sans-serif!important;letter-spacing:.16em!important;
+  box-shadow:4px 4px 0 #ff6685!important;transform:rotate(2deg)!important;
+}
+html body #glavni-sadrzaj #aktivnosti .activity-heading-premium{
+  position:relative!important;z-index:3!important;max-width:760px!important;
+  margin:0 auto 25px!important;padding:28px 0 21px!important;
+  border-bottom:1px solid rgba(220,239,247,.3)!important;text-align:center!important;
+}
+html body #glavni-sadrzaj #aktivnosti .activity-heading-premium .section-kicker{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:max-content!important;max-width:100%!important;min-height:38px!important;
+  margin:0 auto 18px!important;padding:9px 17px!important;
+  border:2px solid #101725!important;border-radius:3px 13px 3px 13px!important;
+  background:linear-gradient(115deg,#d8ff3e 0%,#a9ef66 55%,#48dfd0 100%)!important;
+  color:#142338!important;-webkit-text-fill-color:#142338!important;
+  font:950 10px/1.25 "Sora","Inter",sans-serif!important;letter-spacing:.14em!important;
+  box-shadow:5px 5px 0 #ff6685,8px 8px 0 rgba(0,0,0,.32)!important;
+  text-align:center!important;text-shadow:none!important;transform:rotate(-1deg)!important;
+}
+html body #glavni-sadrzaj #aktivnosti .activity-heading-premium h2{
+  max-width:17ch!important;margin:0 auto!important;padding:13px 16px!important;
+  border-left:4px solid #c7f34a!important;border-bottom:2px solid #48dfd0!important;
+  border-radius:3px 12px 3px 12px!important;background:#1b2638!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font:950 clamp(29px,5vw,48px)/1.04 "Sora","Inter",sans-serif!important;
+  letter-spacing:-.045em!important;text-align:center!important;
+  text-shadow:3px 3px 0 #e94f77!important;box-shadow:5px 5px 0 rgba(0,0,0,.25)!important;
+}
+html body #glavni-sadrzaj #aktivnosti .activity-heading-premium p{
+  max-width:56ch!important;margin:15px auto 0!important;
+  color:#d9e8ef!important;-webkit-text-fill-color:#d9e8ef!important;
+  font:550 13px/1.7 "Sora","Inter",sans-serif!important;text-align:center!important;
+}
+html body #glavni-sadrzaj #aktivnosti .activity-grid-premium{
+  position:relative!important;z-index:3!important;
+}
+html body #glavni-sadrzaj #aktivnosti .activity-tile-premium{
+  min-height:132px!important;padding:18px!important;
+  border:2px solid #142033!important;border-radius:5px 16px 5px 16px!important;
+  box-shadow:5px 5px 0 rgba(0,0,0,.48)!important;
+}
+html body #glavni-sadrzaj #aktivnosti .activity-tile-premium::before{
+  height:7px!important;background:linear-gradient(90deg,#c7f34a,#48dfd0,#ff6685)!important;
+}
+html body #glavni-sadrzaj #aktivnosti .activity-tile-premium strong{
+  font-size:clamp(15px,1.65vw,20px)!important;letter-spacing:-.025em!important;
+}
+html body #glavni-sadrzaj #aktivnosti .activity-tile-premium:last-child{
+  min-height:100px!important;
+}
+@media(max-width:760px){
+  html body #glavni-sadrzaj #aktivnosti.activities-premium{
+    width:calc(100% - 22px)!important;margin:25px auto 38px!important;
+    padding:22px 13px 19px!important;border-radius:6px 19px 6px 19px!important;
+    box-shadow:6px 6px 0 #ff6685,9px 9px 0 #48dfd0!important;
+  }
+  html body #glavni-sadrzaj #aktivnosti.activities-premium::before{
+    top:14px!important;right:13px!important;padding:6px 8px!important;font-size:7px!important;
+  }
+  html body #glavni-sadrzaj #aktivnosti.activities-premium::after{
+    top:145px!important;right:-155px!important;width:250px!important;height:250px!important;
+    border-width:18px!important;
+  }
+  html body #glavni-sadrzaj #aktivnosti .activity-heading-premium{
+    padding:35px 0 17px!important;margin-bottom:20px!important;
+  }
+  html body #glavni-sadrzaj #aktivnosti .activity-heading-premium .section-kicker{
+    min-height:35px!important;margin-bottom:14px!important;padding:8px 12px!important;
+    font-size:9px!important;letter-spacing:.11em!important;
+  }
+  html body #glavni-sadrzaj #aktivnosti .activity-heading-premium h2{
+    max-width:16ch!important;padding:11px 9px!important;
+    font-size:clamp(27px,7.3vw,36px)!important;line-height:1.06!important;
+  }
+  html body #glavni-sadrzaj #aktivnosti .activity-heading-premium p{
+    margin-top:12px!important;font-size:11px!important;line-height:1.65!important;
+  }
+  html body #glavni-sadrzaj #aktivnosti .activity-grid-premium{gap:10px!important}
+  html body #glavni-sadrzaj #aktivnosti .activity-tile-premium{
+    min-height:104px!important;padding:14px 11px!important;border-radius:4px 12px 4px 12px!important;
+    box-shadow:4px 4px 0 rgba(0,0,0,.48)!important;
+  }
+  html body #glavni-sadrzaj #aktivnosti .activity-tile-premium strong{
+    font-size:13px!important;line-height:1.2!important;
+  }
+  html body #glavni-sadrzaj #aktivnosti .activity-tile-premium:last-child{min-height:82px!important}
+}
+@media(max-width:390px){
+  html body #glavni-sadrzaj #aktivnosti.activities-premium{padding-inline:11px!important}
+  html body #glavni-sadrzaj #aktivnosti .activity-heading-premium h2{font-size:27px!important}
+  html body #glavni-sadrzaj #aktivnosti .activity-heading-premium .section-kicker{font-size:8px!important}
+  html body #glavni-sadrzaj #aktivnosti .activity-tile-premium{padding-inline:8px!important}
+  html body #glavni-sadrzaj #aktivnosti .activity-tile-premium strong{font-size:12px!important}
+}
