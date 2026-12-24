@@ -159,15 +159,39 @@ html body :is(a,button,input,select,textarea,[tabindex]):focus-visible{
 
   /* Public leaderboard: dark text on its light table surface, including mobile rows. */
   html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading,
-  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading :is(.section-kicker,h3,p),
-  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table :is(th,td){
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading :is(.section-kicker,h3,p){
     color:#21152f!important;-webkit-text-fill-color:#21152f!important;
   }
   html body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading .section-kicker{
     color:#68418a!important;-webkit-text-fill-color:#68418a!important;
   }
-  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody tr{
-    background:#fff!important;
+  html body #glavni-sadrzaj #rezultati #poredak .leaderboard-table thead th{
+    background:linear-gradient(135deg,#35134f,#24113d)!important;
+    color:#fff!important;-webkit-text-fill-color:#fff!important;
+  }
+  html[data-theme="light"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td,
+  html[data-palette="light"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td{
+    background:#fff!important;color:#30253c!important;-webkit-text-fill-color:#30253c!important;
+  }
+  html[data-theme="dark"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading,
+  html[data-theme="dark"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading :is(.section-kicker,h3,p),
+  html[data-palette="dark"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading,
+  html[data-palette="dark"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-heading :is(.section-kicker,h3,p){
+    color:#f4eaff!important;-webkit-text-fill-color:#f4eaff!important;
+  }
+  html[data-theme="dark"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-table thead th,
+  html[data-palette="dark"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-table thead th{
+    background:linear-gradient(135deg,#35134f,#24113d)!important;
+    color:#fff!important;-webkit-text-fill-color:#fff!important;
+  }
+  html[data-theme="dark"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td,
+  html[data-palette="dark"] body #glavni-sadrzaj #rezultati #poredak .leaderboard-table tbody td{
+    background:#172f43!important;color:#f0e8f8!important;-webkit-text-fill-color:#f0e8f8!important;
+  }
+  html body #glavni-sadrzaj #pocetak .hero-copy h1{
+    font-size:clamp(43px,11.5vw,58px)!important;
+    line-height:.98!important;letter-spacing:.015em!important;
+    text-wrap:balance!important;
   }
 
   /* Raise tiny labels and details to a comfortable mobile reading size. */
@@ -188,6 +212,17 @@ html body :is(a,button,input,select,textarea,[tabindex]):focus-visible{
   }
   html body #glavni-sadrzaj #pravila .section-heading h2{
     font-size:clamp(31px,8vw,40px)!important;
+  }
+
+  /* Dark palette: switch general section copy back to light ink while preserving
+     the intentional dark-on-light activity tiles and form fields. */
+  html[data-theme="dark"] body #glavni-sadrzaj .section-heading > p,
+  html[data-palette="dark"] body #glavni-sadrzaj .section-heading > p{
+    color:#e9e0f2!important;-webkit-text-fill-color:#e9e0f2!important;
+  }
+  html[data-theme="dark"] body #glavni-sadrzaj #pitanja .faq-heading > p,
+  html[data-palette="dark"] body #glavni-sadrzaj #pitanja .faq-heading > p{
+    color:#e9e0f2!important;-webkit-text-fill-color:#e9e0f2!important;
   }
 
   /* Avoid pale text accidentally being applied to light cards and form controls. */
