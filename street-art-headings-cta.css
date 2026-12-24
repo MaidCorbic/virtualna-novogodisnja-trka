@@ -131,3 +131,82 @@ html body #glavni-sadrzaj .section-kicker {
     box-shadow: 3px 3px 0 rgba(20,25,35,.12)!important;
   }
 }
+
+
+/* SITE-WIDE SECTION TITLE COVERAGE
+   Keep the Street Art treatment on real section headers, including nested layouts. */
+html body #glavni-sadrzaj .section-heading h2,
+html body #glavni-sadrzaj .section-heading h3,
+html body #glavni-sadrzaj .activity-gallery-heading h2,
+html body #glavni-sadrzaj .organizer-subsection-heading,
+html body #glavni-sadrzaj .dates-intro > h2,
+html body #glavni-sadrzaj .participant-zone-heading > h2,
+html body #glavni-sadrzaj .activity-feed-heading h2,
+html body #glavni-sadrzaj .leaderboard-heading h3,
+html body #glavni-sadrzaj .public-club-ranking-heading h3,
+html body #glavni-sadrzaj .faq-topic-header h3,
+html body #glavni-sadrzaj .rules-group-heading h3,
+html body #glavni-sadrzaj .hero-timeline-header h2,
+html body #glavni-sadrzaj .registration-cta-copy > h2,
+html body #glavni-sadrzaj .countdown-intro h2,
+html body #glavni-sadrzaj .tuzla-history-book-intro h2,
+html body #glavni-sadrzaj .tuzla-video-heading h2,
+html body #glavni-sadrzaj .tuzla-anthem__heading h2,
+html body #glavni-sadrzaj .tuzla-postcards-intro h2 {
+  display: table!important;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-inline: auto;
+  padding: .14em .38em .2em!important;
+  color: #fff!important;
+  -webkit-text-fill-color: #fff!important;
+  background: #202632!important;
+  border-left: 5px solid #c7f34a!important;
+  border-bottom: 3px solid #48dfd0!important;
+  text-shadow: 2px 2px 0 rgba(0,0,0,.72), 4px 4px 0 rgba(72,223,208,.3)!important;
+  box-shadow: 4px 4px 0 rgba(20,25,35,.14)!important;
+  line-height: 1.12!important;
+  overflow-wrap: anywhere;
+}
+html body #glavni-sadrzaj .section-heading h2 em,
+html body #glavni-sadrzaj .section-heading h3 em,
+html body #glavni-sadrzaj .registration-cta-copy > h2 em,
+html body #glavni-sadrzaj .dates-intro > h2 em {
+  color: #c7f34a!important;
+  -webkit-text-fill-color: #c7f34a!important;
+}
+html body #glavni-sadrzaj .section-heading h3,
+html body #glavni-sadrzaj .rules-group-heading h3,
+html body #glavni-sadrzaj .faq-topic-header h3,
+html body #glavni-sadrzaj .leaderboard-heading h3,
+html body #glavni-sadrzaj .public-club-ranking-heading h3,
+html body #glavni-sadrzaj .organizer-subsection-heading {
+  color: #c7f34a!important;
+  -webkit-text-fill-color: #c7f34a!important;
+}
+@media(max-width:640px) {
+  html body #glavni-sadrzaj .section-heading h2,
+  html body #glavni-sadrzaj .section-heading h3,
+  html body #glavni-sadrzaj .activity-gallery-heading h2,
+  html body #glavni-sadrzaj .organizer-subsection-heading,
+  html body #glavni-sadrzaj .dates-intro > h2,
+  html body #glavni-sadrzaj .participant-zone-heading > h2,
+  html body #glavni-sadrzaj .activity-feed-heading h2,
+  html body #glavni-sadrzaj .leaderboard-heading h3,
+  html body #glavni-sadrzaj .public-club-ranking-heading h3,
+  html body #glavni-sadrzaj .faq-topic-header h3,
+  html body #glavni-sadrzaj .rules-group-heading h3,
+  html body #glavni-sadrzaj .registration-cta-copy > h2,
+  html body #glavni-sadrzaj .countdown-intro h2,
+  html body #glavni-sadrzaj .tuzla-history-book-intro h2,
+  html body #glavni-sadrzaj .tuzla-video-heading h2,
+  html body #glavni-sadrzaj .tuzla-anthem__heading h2,
+  html body #glavni-sadrzaj .tuzla-postcards-intro h2 {
+    padding: .16em .28em .2em!important;
+    border-left-width: 4px!important;
+    border-bottom-width: 2px!important;
+    box-shadow: 3px 3px 0 rgba(20,25,35,.12)!important;
+    margin-inline: auto;
+  }
+}
