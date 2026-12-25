@@ -62,3 +62,19 @@ html body #glavni-sadrzaj #provjera-statusa :is(.participant-legacy-login,.parti
     line-height:1.65!important;
   }
 }
+
+
+/* Override the more-specific legacy Street Art block that left the outer panel yellow. */
+html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa.participant-status-card{
+  background:
+    radial-gradient(circle at 8% 14%,rgba(0,213,196,.12) 0 2px,transparent 3px) 0 0/22px 22px,
+    radial-gradient(circle at 92% 82%,rgba(255,102,133,.10) 0 2px,transparent 3px),
+    linear-gradient(145deg,#101d2b 0%,#14283b 54%,#211e35 100%)!important;
+  background-color:#101d2b!important;
+  border-color:rgba(0,213,196,.72)!important;
+  color:#f4f8fc!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa.participant-status-card:before{
+  background:linear-gradient(90deg,#d8ff3e 0%,#00d5c4 48%,#ff6685 100%)!important;
+  color:#d8ff3e!important;
+}
