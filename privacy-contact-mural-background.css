@@ -1,0 +1,58 @@
+/* Privacy contact panel — replace dotted pattern with a soft mural backdrop. */
+html body #glavni-sadrzaj .ny-privacy-contact,
+html body .ny-privacy-contact{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  box-sizing:border-box!important;
+  border:2px solid rgba(72,223,208,.9)!important;
+  border-radius:6px 20px!important;
+  background-color:#17172f!important;
+  background-image:
+    radial-gradient(ellipse 46% 90% at 0% 100%,rgba(255,102,133,.28),transparent 70%),
+    radial-gradient(ellipse 48% 90% at 100% 0%,rgba(72,223,208,.25),transparent 70%),
+    linear-gradient(128deg,transparent 0 43%,rgba(216,255,62,.10) 43.2% 44.4%,transparent 44.6% 100%),
+    repeating-linear-gradient(145deg,rgba(255,255,255,.035) 0 2px,transparent 2px 19px),
+    linear-gradient(135deg,#17172f 0%,#282044 52%,#10333e 100%)!important;
+  box-shadow:7px 7px 0 #ff6685,11px 11px 0 #48dfd0!important;
+}
+html body #glavni-sadrzaj .ny-privacy-contact:before,
+html body .ny-privacy-contact:before{
+  content:""!important;position:absolute!important;z-index:-1!important;
+  width:190px!important;height:190px!important;right:-72px!important;top:-115px!important;
+  border:18px solid rgba(216,255,62,.12)!important;border-radius:48% 52% 61% 39%!important;
+  transform:rotate(-28deg)!important;pointer-events:none!important;
+}
+html body #glavni-sadrzaj .ny-privacy-contact .privacy-contact-line,
+html body .ny-privacy-contact .privacy-contact-line{
+  position:relative!important;z-index:1!important;
+  padding:16px!important;border:0!important;border-radius:0!important;
+  background:transparent!important;background-image:none!important;
+  box-shadow:none!important;text-align:center!important;
+}
+html body #glavni-sadrzaj .ny-privacy-contact .privacy-contact-line p,
+html body .ny-privacy-contact .privacy-contact-line p{
+  margin:0 0 14px!important;color:#f4f6ff!important;
+  -webkit-text-fill-color:#f4f6ff!important;font-weight:750!important;
+  line-height:1.6!important;text-shadow:0 1px 2px rgba(0,0,0,.45)!important;
+}
+html body #glavni-sadrzaj .ny-privacy-contact .privacy-contact-line p strong,
+html body .ny-privacy-contact .privacy-contact-line p strong{
+  color:#d8ff3e!important;-webkit-text-fill-color:#d8ff3e!important;
+}
+html body #glavni-sadrzaj .ny-privacy-contact .privacy-contact-line a,
+html body .ny-privacy-contact .privacy-contact-line a{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;width:100%!important;min-height:50px!important;
+  padding:12px 14px!important;border:2px solid #101323!important;border-radius:4px 12px!important;
+  background:#48dfd0!important;color:#101323!important;-webkit-text-fill-color:#101323!important;
+  font-weight:900!important;text-decoration:none!important;
+  box-shadow:4px 4px 0 #d8ff3e!important;
+}
+@media(max-width:760px){
+ html body #glavni-sadrzaj .ny-privacy-contact,
+ html body .ny-privacy-contact{
+  border-radius:5px 16px!important;
+  box-shadow:5px 5px 0 #ff6685,8px 8px 0 #48dfd0!important;
+ }
+ html body #glavni-sadrzaj .ny-privacy-contact .privacy-contact-line,
+ html body .ny-privacy-contact .privacy-contact-line{padding:13px 11px!important}
+}
