@@ -180,6 +180,8 @@ if (root) {
       });
       button.append(image);
       button.addEventListener("click", () => {
+        // On phones, keep the image in its gallery card; never load the original in a full-screen viewer.
+        if (window.matchMedia("(max-width: 760px)").matches) return;
         card.classList.remove("is-popping");
         void card.offsetWidth;
         card.classList.add("is-popping");
