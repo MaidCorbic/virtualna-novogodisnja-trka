@@ -116,3 +116,20 @@ html body footer.site-footer .footer-copyright{
 @media(prefers-reduced-motion:reduce){
  html body footer.site-footer .footer-column a{transition:none!important}
 }
+
+
+/* Footer mural backdrop refresh only — preserve every footer content element and layout. */
+html body footer.site-footer{
+  background:
+    radial-gradient(circle at 7% 17%,rgba(199,243,74,.34) 0 2px,transparent 3px) 0 0/18px 18px,
+    radial-gradient(circle at 89% 29%,rgba(255,110,158,.30) 0 2px,transparent 3px) 0 0/22px 22px,
+    radial-gradient(circle at 51% 87%,rgba(72,223,208,.25) 0 2px,transparent 3px) 0 0/16px 16px,
+    repeating-linear-gradient(132deg,rgba(255,255,255,.045) 0 2px,transparent 2px 14px),
+    linear-gradient(132deg,#101827 0%,#142d43 42%,#241b37 76%,#101b2a 100%)!important;
+}
+html body footer.site-footer:before{
+  background:
+    linear-gradient(112deg,transparent 0 16%,rgba(255,110,158,.18) 16.2% 17%,transparent 17.2% 82%,rgba(199,243,74,.16) 82.2% 83%,transparent 83.2%),
+    radial-gradient(ellipse at 4% 0,rgba(255,110,158,.24),transparent 36%),
+    radial-gradient(ellipse at 96% 100%,rgba(72,223,208,.24),transparent 42%)!important;
+}
