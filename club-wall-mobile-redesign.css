@@ -1,0 +1,114 @@
+/* Club Wall v2 — uncluttered mural composition with a fully readable title. */
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard > .public-club-ranking{
+  position:relative!important;isolation:isolate!important;display:block!important;
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+  min-width:0!important;margin:30px 0 16px!important;padding:clamp(22px,3.5vw,38px)!important;
+  overflow:hidden!important;border:3px solid #101323!important;border-radius:7px 26px 7px 26px!important;
+  background:
+    radial-gradient(ellipse at 9% 7%,rgba(255,103,139,.38),transparent 28%),
+    radial-gradient(ellipse at 92% 88%,rgba(58,224,207,.27),transparent 30%),
+    radial-gradient(circle,rgba(216,255,62,.18) 0 1.4px,transparent 2px) 0 0/17px 17px,
+    repeating-linear-gradient(132deg,rgba(255,255,255,.045) 0 2px,transparent 2px 15px),
+    linear-gradient(135deg,#211638 0%,#19243d 52%,#102e3b 100%)!important;
+  box-shadow:9px 9px 0 #ff6685,15px 15px 0 #48dfd0!important;
+}
+/* Remove the oversized floating label that was covering the heading on phones. */
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard > .public-club-ranking:before{
+  content:none!important;display:none!important;width:0!important;height:0!important;
+  padding:0!important;border:0!important;box-shadow:none!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard > .public-club-ranking:after{
+  content:""!important;position:absolute!important;z-index:-1!important;
+  display:block!important;left:auto!important;right:-45px!important;top:-65px!important;bottom:auto!important;
+  width:190px!important;height:190px!important;border:18px solid rgba(216,255,62,.12)!important;
+  border-radius:50%!important;transform:none!important;filter:none!important;pointer-events:none!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-heading{
+  position:relative!important;z-index:1!important;display:flex!important;
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:15px!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  margin:0 auto 24px!important;padding:8px 0 23px!important;
+  border-bottom:2px dashed rgba(216,255,62,.55)!important;text-align:center!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-heading .section-kicker{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;width:auto!important;max-width:100%!important;height:auto!important;
+  margin:0 auto!important;padding:9px 15px!important;border:2px solid #101323!important;
+  border-radius:3px 11px!important;background:#ff6685!important;
+  color:#101323!important;-webkit-text-fill-color:#101323!important;
+  font:950 10px/1.25 Inter,system-ui,sans-serif!important;letter-spacing:.16em!important;
+  box-shadow:4px 4px 0 #d8ff3e!important;transform:rotate(-1deg)!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-heading h4{
+  display:block!important;position:relative!important;box-sizing:border-box!important;
+  width:100%!important;max-width:900px!important;min-width:0!important;height:auto!important;
+  margin:0 auto!important;padding:0 12px!important;border:0!important;border-radius:0!important;
+  background:transparent!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font:1000 clamp(28px,5vw,48px)/1.06 Sora,Inter,sans-serif!important;
+  letter-spacing:-.045em!important;text-align:center!important;text-wrap:balance!important;
+  white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important;
+  text-shadow:3px 3px 0 #101323,6px 6px 0 #ff6685!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-list{
+  position:relative!important;z-index:1!important;display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important;
+  width:100%!important;min-width:0!important;margin:0!important;padding:0!important;
+  list-style:none!important;counter-reset:clubrank!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-list>li{
+  position:relative!important;display:flex!important;align-items:center!important;
+  justify-content:center!important;box-sizing:border-box!important;
+  width:100%!important;min-width:0!important;min-height:76px!important;
+  margin:0!important;padding:16px 16px 16px 62px!important;
+  border:2px solid rgba(255,255,255,.25)!important;border-left:6px solid #48dfd0!important;
+  border-radius:4px 15px!important;
+  background:linear-gradient(115deg,rgba(14,21,43,.98),rgba(31,31,60,.97))!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font:850 16px/1.35 Inter,system-ui,sans-serif!important;text-align:center!important;
+  overflow-wrap:anywhere!important;word-break:normal!important;
+  box-shadow:5px 5px 0 #48dfd0!important;counter-increment:clubrank!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-list>li:nth-child(3n+2){
+  border-left-color:#ff6685!important;box-shadow:5px 5px 0 #ff6685!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-list>li:nth-child(3n){
+  border-left-color:#d8ff3e!important;box-shadow:5px 5px 0 #d8ff3e!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-list>li:before{
+  content:counter(clubrank,decimal-leading-zero)!important;position:absolute!important;
+  left:13px!important;top:50%!important;transform:translateY(-50%) rotate(-4deg)!important;
+  display:grid!important;place-items:center!important;width:34px!important;height:38px!important;
+  box-sizing:border-box!important;border:2px solid #101323!important;border-radius:3px 9px!important;
+  background:#d8ff3e!important;color:#101323!important;-webkit-text-fill-color:#101323!important;
+  font:950 11px/1 Inter,system-ui,sans-serif!important;box-shadow:3px 3px 0 #ff6685!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-list>li :is(strong,b){
+  color:#d8ff3e!important;-webkit-text-fill-color:#d8ff3e!important;font-weight:950!important;
+}
+html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-list>li :is(span,small){
+  color:#e9f1ff!important;-webkit-text-fill-color:#e9f1ff!important;
+}
+@media(max-width:760px){
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard > .public-club-ranking{
+    width:100%!important;margin:24px 0 16px!important;padding:20px 13px 18px!important;
+    border-radius:5px 18px!important;box-shadow:6px 6px 0 #ff6685,10px 10px 0 #48dfd0!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-heading{
+    gap:13px!important;padding:4px 0 18px!important;margin-bottom:19px!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-heading h4{
+    width:100%!important;max-width:100%!important;padding:0 5px!important;
+    font-size:clamp(25px,7.2vw,34px)!important;line-height:1.08!important;
+    letter-spacing:-.035em!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-list{
+    grid-template-columns:minmax(0,1fr)!important;gap:11px!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-list>li{
+    min-height:64px!important;padding:13px 12px 13px 56px!important;
+    font-size:14px!important;line-height:1.3!important;border-radius:4px 12px!important;
+    box-shadow:4px 4px 0 #48dfd0!important;
+  }
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-list>li:nth-child(3n+2){box-shadow:4px 4px 0 #ff6685!important}
+  html body #glavni-sadrzaj #rezultati #poredak.public-leaderboard .public-club-ranking-list>li:nth-child(3n){box-shadow:4px 4px 0 #d8ff3e!important}
+}
