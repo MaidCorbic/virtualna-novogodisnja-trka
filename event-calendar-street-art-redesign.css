@@ -109,3 +109,29 @@ html body #glavni-sadrzaj .hero .hero-timeline-list li p{
  html body #glavni-sadrzaj .hero .hero-timeline-list time{font-size:14px!important}
  html body #glavni-sadrzaj .hero .hero-timeline-list li p{font-size:13px!important}
 }
+
+
+/* Hard override for the live homepage timeline: defeat legacy pale-card rules. */
+html body main#glavni-sadrzaj section#pocetak aside.hero-timeline,
+html body #pocetak.hero aside.hero-timeline,
+html body section.hero aside.hero-timeline{
+  background-color:#17152e!important;
+  background-image:
+    linear-gradient(135deg,transparent 0 18%,rgba(255,102,133,.22) 18.2% 19.5%,transparent 19.7% 100%),
+    linear-gradient(145deg,transparent 0 77%,rgba(216,255,62,.16) 77.2% 78.5%,transparent 78.7% 100%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 20px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 20px),
+    radial-gradient(ellipse at 0% 100%,rgba(255,102,133,.28),transparent 50%),
+    radial-gradient(ellipse at 100% 0%,rgba(72,223,208,.22),transparent 48%),
+    linear-gradient(145deg,#17152e 0%,#282044 52%,#0d303b 100%)!important;
+  border:3px solid #48dfd0!important;
+  box-shadow:7px 7px 0 #ff6685,12px 12px 0 #d8ff3e!important;
+}
+html body main#glavni-sadrzaj section#pocetak aside.hero-timeline .hero-timeline-heading h2,
+html body main#glavni-sadrzaj section#pocetak aside.hero-timeline .hero-timeline-kicker{
+  opacity:1!important;visibility:visible!important;
+}
+html body main#glavni-sadrzaj section#pocetak aside.hero-timeline .hero-timeline-list li{
+  background:linear-gradient(105deg,#fff4fa,#f7f3ff)!important;
+  color:#141629!important;
+}
