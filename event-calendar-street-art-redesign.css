@@ -1,0 +1,111 @@
+/* Event calendar — bold mural panel, inspired by a painted Tuzla wall. */
+html body #glavni-sadrzaj .hero aside.hero-timeline{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  box-sizing:border-box!important;max-width:510px!important;
+  padding:clamp(18px,2.8vw,30px)!important;
+  border:3px solid #48dfd0!important;border-radius:8px 24px 8px 24px!important;
+  background:
+    linear-gradient(135deg,transparent 0 24%,rgba(255,102,133,.2) 24.2% 25.5%,transparent 25.7%),
+    linear-gradient(145deg,transparent 0 72%,rgba(216,255,62,.14) 72.2% 73.6%,transparent 73.8%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 22px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 1px,transparent 1px 22px),
+    radial-gradient(ellipse at 0% 100%,rgba(255,102,133,.24),transparent 48%),
+    radial-gradient(ellipse at 100% 0%,rgba(72,223,208,.2),transparent 45%),
+    linear-gradient(145deg,#17152e 0%,#282044 52%,#0d303b 100%)!important;
+  box-shadow:7px 7px 0 #ff6685,12px 12px 0 #d8ff3e,0 22px 45px rgba(0,0,0,.26)!important;
+}
+html body #glavni-sadrzaj .hero aside.hero-timeline:before{
+  content:""!important;position:absolute!important;z-index:-1!important;
+  top:-56px!important;right:-45px!important;width:210px!important;height:150px!important;
+  background:linear-gradient(130deg,rgba(216,255,62,.22),rgba(72,223,208,.12))!important;
+  border:16px solid rgba(255,102,133,.13)!important;
+  border-radius:39% 61% 44% 56% / 51% 38% 62% 49%!important;
+  transform:rotate(-23deg)!important;pointer-events:none!important;
+}
+html body #glavni-sadrzaj .hero aside.hero-timeline:after{
+  content:"TUZLA · STREET ART"!important;position:absolute!important;z-index:2!important;
+  right:12px!important;bottom:10px!important;padding:5px 8px!important;
+  color:rgba(238,246,255,.55)!important;-webkit-text-fill-color:rgba(238,246,255,.55)!important;
+  font:900 8px/1 Inter,system-ui,sans-serif!important;letter-spacing:.16em!important;
+  transform:rotate(-4deg)!important;pointer-events:none!important;
+}
+html body #glavni-sadrzaj .hero .hero-timeline-heading{
+  position:relative!important;margin:0 0 18px!important;padding:4px 0 17px!important;
+  border-bottom:2px dashed rgba(216,255,62,.48)!important;text-align:left!important;
+}
+html body #glavni-sadrzaj .hero .hero-timeline-kicker{
+  display:inline-flex!important;align-items:center!important;gap:8px!important;
+  margin:0 0 13px!important;padding:9px 13px!important;
+  border:2px solid #101323!important;border-radius:4px 12px!important;
+  background:#d8ff3e!important;color:#101323!important;-webkit-text-fill-color:#101323!important;
+  font-family:"Permanent Marker","Bangers",cursive!important;
+  font-size:clamp(13px,1.3vw,16px)!important;font-weight:400!important;
+  line-height:1.1!important;letter-spacing:.035em!important;
+  box-shadow:4px 4px 0 #ff6685!important;transform:rotate(-1deg)!important;
+}
+html body #glavni-sadrzaj .hero .hero-timeline-heading h2{
+  display:block!important;width:fit-content!important;max-width:100%!important;
+  margin:0!important;padding:8px 13px!important;
+  border-left:5px solid #48dfd0!important;border-radius:0 8px 8px 0!important;
+  background:rgba(8,16,34,.78)!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-family:"Bangers","Impact",sans-serif!important;
+  font-size:clamp(23px,2.6vw,31px)!important;line-height:1.05!important;
+  letter-spacing:.045em!important;text-shadow:2px 2px 0 #101323,4px 4px 0 rgba(255,102,133,.7)!important;
+}
+html body #glavni-sadrzaj .hero .hero-timeline-list{
+  display:grid!important;gap:12px!important;margin:0!important;padding:0!important;
+}
+html body #glavni-sadrzaj .hero .hero-timeline-list li,
+html body #glavni-sadrzaj .hero .hero-timeline-list li:nth-child(2),
+html body #glavni-sadrzaj .hero .hero-timeline-list li:nth-child(3){
+  display:grid!important;grid-template-columns:minmax(112px,.62fr) minmax(0,1fr)!important;
+  align-items:center!important;gap:12px!important;min-width:0!important;
+  margin:0!important;padding:13px!important;
+  border:2px solid rgba(255,255,255,.75)!important;border-left:6px solid #ff6685!important;
+  border-radius:4px 14px!important;
+  background:linear-gradient(105deg,#fff4fa 0%,#f7f3ff 100%)!important;
+  box-shadow:4px 4px 0 #48dfd0!important;transform:rotate(-.35deg)!important;
+}
+html body #glavni-sadrzaj .hero .hero-timeline-list li:nth-child(2){
+  border-left-color:#48dfd0!important;box-shadow:4px 4px 0 #d8ff3e!important;
+  transform:rotate(.3deg)!important;
+}
+html body #glavni-sadrzaj .hero .hero-timeline-list li:nth-child(3){
+  border-left-color:#d8ff3e!important;box-shadow:4px 4px 0 #ff6685!important;
+}
+html body #glavni-sadrzaj .hero .hero-timeline-list li:before{display:none!important}
+html body #glavni-sadrzaj .hero .hero-timeline-list time{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:max-content!important;max-width:100%!important;white-space:nowrap!important;
+  padding:10px 11px!important;border:2px solid #101323!important;border-radius:4px 10px!important;
+  background:#ff6685!important;color:#101323!important;-webkit-text-fill-color:#101323!important;
+  font-family:"Permanent Marker","Bangers",cursive!important;font-size:14px!important;
+  font-weight:400!important;line-height:1.1!important;letter-spacing:.015em!important;
+  box-shadow:3px 3px 0 #101323!important;
+}
+html body #glavni-sadrzaj .hero .hero-timeline-list li:nth-child(2) time{background:#48dfd0!important}
+html body #glavni-sadrzaj .hero .hero-timeline-list li:nth-child(3) time{background:#d8ff3e!important}
+html body #glavni-sadrzaj .hero .hero-timeline-list li p{
+  margin:0!important;color:#141629!important;-webkit-text-fill-color:#141629!important;
+  font-size:13px!important;font-weight:850!important;line-height:1.4!important;
+  overflow-wrap:anywhere!important;
+}
+@media(max-width:760px){
+ html body #glavni-sadrzaj .hero aside.hero-timeline{
+  max-width:none!important;padding:16px 13px 23px!important;
+  border-radius:6px 18px!important;
+  box-shadow:5px 5px 0 #ff6685,8px 8px 0 #d8ff3e!important;
+ }
+ html body #glavni-sadrzaj .hero .hero-timeline-heading{padding:0 0 13px!important;margin-bottom:13px!important}
+ html body #glavni-sadrzaj .hero .hero-timeline-kicker{font-size:13px!important;padding:8px 11px!important}
+ html body #glavni-sadrzaj .hero .hero-timeline-heading h2{font-size:24px!important}
+ html body #glavni-sadrzaj .hero .hero-timeline-list{gap:10px!important}
+ html body #glavni-sadrzaj .hero .hero-timeline-list li,
+ html body #glavni-sadrzaj .hero .hero-timeline-list li:nth-child(2),
+ html body #glavni-sadrzaj .hero .hero-timeline-list li:nth-child(3){
+  grid-template-columns:1fr!important;gap:8px!important;padding:11px!important;
+ }
+ html body #glavni-sadrzaj .hero .hero-timeline-list time{font-size:14px!important}
+ html body #glavni-sadrzaj .hero .hero-timeline-list li p{font-size:13px!important}
+}
