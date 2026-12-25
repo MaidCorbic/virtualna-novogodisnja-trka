@@ -30,6 +30,11 @@ if (root) {
       close.setAttribute("aria-label", "Zatvori fotografiju");
       const image = document.createElement("img");
       image.alt = "";
+      image.draggable = false;
+      image.decoding = "async";
+      image.style.maxWidth = "min(88vw, 1100px)";
+      image.style.maxHeight = "78dvh";
+      image.style.objectFit = "contain";
       overlay.append(close, image);
       root.append(overlay);
       close.addEventListener("click", () => { overlay.hidden = true; });
@@ -43,6 +48,7 @@ if (root) {
     const image = overlay.querySelector("img");
     image.src = src;
     image.alt = alt;
+    image.draggable = false;
     overlay.hidden = false;
   }
 
