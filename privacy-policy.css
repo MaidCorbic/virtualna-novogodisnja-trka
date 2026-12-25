@@ -4933,3 +4933,36 @@ html[data-palette="dark"] .public-club-ranking-list > .public-club-ranking-row:n
 #privatnost .ny-privacy-highlight-copy em{color:#e2eaf0!important;-webkit-text-fill-color:#e2eaf0!important}
 #privatnost .ny-privacy-aside-heading span,
 #privatnost .ny-privacy-aside-note p{color:#f1f5f8!important;-webkit-text-fill-color:#f1f5f8!important}
+
+
+/* Restore the street-art mural treatment on the privacy contact panel only. */
+html body #privatnost .ny-privacy-contact .privacy-contact-line{
+  position:relative!important;
+  overflow:hidden!important;
+  border:2px solid #48dfd0!important;
+  border-radius:5px 16px 5px 16px!important;
+  background:
+    radial-gradient(circle at 8% 18%,rgba(199,243,74,.18) 0 2px,transparent 3px) 0 0/17px 17px,
+    repeating-linear-gradient(132deg,rgba(255,255,255,.035) 0 2px,transparent 2px 15px),
+    linear-gradient(132deg,#101827 0%,#142d43 52%,#241b37 100%)!important;
+  box-shadow:6px 6px 0 #ff6e9e,10px 10px 0 rgba(72,223,208,.75)!important;
+}
+html body #privatnost .ny-privacy-contact .privacy-contact-line p{
+  color:#edf5fb!important;
+}
+html body #privatnost .ny-privacy-contact .privacy-contact-line strong{
+  color:#c7f34a!important;
+}
+html body #privatnost .ny-privacy-contact .privacy-contact-line a{
+  border:2px solid #101827!important;
+  border-radius:4px 12px 4px 12px!important;
+  background:#48dfd0!important;
+  color:#102235!important;
+  box-shadow:3px 3px 0 #c7f34a!important;
+}
+@media(max-width:760px){
+  html body #privatnost .ny-privacy-contact .privacy-contact-line{
+    padding:14px!important;
+    gap:12px!important;
+  }
+}
