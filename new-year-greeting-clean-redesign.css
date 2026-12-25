@@ -1,0 +1,142 @@
+/* New Year 2027 — clean mural composition, correcting the oversized pseudo-element. */
+html body #ny27-experience:before{
+  content:none!important;display:none!important;
+  inset:auto!important;width:0!important;height:0!important;
+  background:none!important;opacity:0!important;border:0!important;box-shadow:none!important;
+}
+html body #ny27-experience{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  width:min(100% - 28px,1240px)!important;
+  margin:28px auto!important;padding:clamp(22px,4.5vw,54px)!important;
+  border:2px solid rgba(72,223,208,.8)!important;border-radius:8px 28px!important;
+  background:
+    radial-gradient(circle at 12% 14%,rgba(255,102,133,.16) 0 2px,transparent 3px) 0 0/22px 22px,
+    radial-gradient(circle at 88% 80%,rgba(216,255,62,.13) 0 2px,transparent 3px) 9px 8px/25px 25px,
+    repeating-linear-gradient(132deg,rgba(255,255,255,.035) 0 1px,transparent 1px 17px),
+    linear-gradient(135deg,#11182e 0%,#211b39 52%,#103341 100%)!important;
+  box-shadow:8px 8px 0 #48dfd0,13px 13px 0 #ff6685,0 24px 55px rgba(0,0,0,.22)!important;
+}
+html body #ny27-experience .ny27-topline{
+  display:grid!important;grid-template-columns:1fr auto!important;align-items:center!important;
+  gap:10px 14px!important;padding:0 0 18px!important;
+  border-bottom:1px solid rgba(216,255,62,.35)!important;
+  font-size:10px!important;letter-spacing:.12em!important;color:#e9f1ff!important;
+}
+html body #ny27-experience .ny27-topline>span:first-child{
+  justify-self:start!important;display:inline-flex!important;align-items:center!important;
+  padding:8px 12px!important;border:2px solid #101323!important;border-radius:3px 9px!important;
+  background:#d8ff3e!important;color:#101323!important;-webkit-text-fill-color:#101323!important;
+  box-shadow:3px 3px 0 #ff6685!important;
+}
+html body #ny27-experience .ny27-topline>span:nth-child(2){
+  justify-self:end!important;color:#f4f7ff!important;-webkit-text-fill-color:#f4f7ff!important;
+}
+html body #ny27-experience .ny27-photo-credit{
+  grid-column:1/-1!important;color:#cbd7e6!important;-webkit-text-fill-color:#cbd7e6!important;
+  font-size:10px!important;letter-spacing:.025em!important;line-height:1.5!important;
+}
+html body #ny27-experience .ny27-photo-credit a{color:#d8ff3e!important;-webkit-text-fill-color:#d8ff3e!important}
+html body #ny27-experience .ny27-layout{
+  display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr)!important;
+  align-items:center!important;gap:clamp(24px,4vw,54px)!important;margin-top:clamp(26px,4vw,44px)!important;
+}
+html body #ny27-experience .ny27-copy{min-width:0!important}
+html body #ny27-experience .ny27-sticker{
+  display:inline-flex!important;max-width:100%!important;padding:9px 13px!important;
+  border:2px solid #101323!important;border-radius:3px 10px!important;
+  background:#48dfd0!important;color:#101323!important;-webkit-text-fill-color:#101323!important;
+  font-size:11px!important;letter-spacing:.1em!important;
+  box-shadow:4px 4px 0 #ff6685!important;transform:rotate(-1deg)!important;
+}
+html body #ny27-experience .ny27-copy h2{
+  margin:24px 0 0!important;font-size:clamp(54px,8vw,108px)!important;
+  line-height:.88!important;letter-spacing:-.075em!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  text-shadow:4px 4px 0 #101323,7px 7px 0 #ff6685!important;
+}
+html body #ny27-experience .ny27-copy h2 span{
+  color:#d8ff3e!important;-webkit-text-fill-color:#d8ff3e!important;
+}
+html body #ny27-experience .ny27-copy p{
+  max-width:540px!important;margin:23px 0!important;
+  color:#e3eaf4!important;-webkit-text-fill-color:#e3eaf4!important;
+  font-size:clamp(15px,1.5vw,18px)!important;line-height:1.65!important;
+}
+html body #ny27-experience .ny27-actions{
+  display:flex!important;flex-wrap:wrap!important;gap:12px!important;margin-top:24px!important;
+}
+html body #ny27-experience .ny27-btn{
+  min-height:50px!important;padding:13px 17px!important;border:2px solid #101323!important;
+  border-radius:4px 12px!important;background:#d8ff3e!important;color:#101323!important;
+  -webkit-text-fill-color:#101323!important;font-weight:950!important;
+  box-shadow:4px 4px 0 #ff6685!important;
+}
+html body #ny27-experience .ny27-btn--ghost{
+  background:#18233a!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  border-color:#48dfd0!important;box-shadow:4px 4px 0 #48dfd0!important;
+}
+html body #ny27-experience .ny27-card-stage{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  min-height:0!important;padding:8px 8px 18px!important;
+  filter:drop-shadow(7px 8px 0 rgba(72,223,208,.45))!important;
+}
+html body #ny27-experience .ny27-card{
+  width:min(100%,370px)!important;margin-inline:auto!important;
+  border:3px solid #101323!important;
+  filter:drop-shadow(6px 6px 0 rgba(255,102,133,.65))!important;
+}
+html body #ny27-experience .ny27-card-face{
+  border:0!important;padding:clamp(22px,3vw,32px)!important;
+}
+html body #ny27-experience .ny27-card-controls{bottom:7px!important}
+html body #ny27-experience .ny27-maker{
+  margin-top:clamp(28px,4vw,44px)!important;padding:clamp(18px,3vw,30px)!important;
+  border:2px solid rgba(72,223,208,.75)!important;border-radius:5px 18px!important;
+  background:linear-gradient(140deg,rgba(9,18,37,.96),rgba(30,23,49,.96))!important;
+  box-shadow:6px 6px 0 #d8ff3e!important;
+}
+html body #ny27-experience .ny27-bottomline{
+  margin-top:36px!important;padding-top:16px!important;gap:12px!important;
+  color:#dbe6f4!important;border-top:1px solid rgba(72,223,208,.4)!important;
+}
+@media(max-width:760px){
+  html body #ny27-experience{
+    width:calc(100% - 22px)!important;margin:18px auto!important;padding:18px 14px 22px!important;
+    border-radius:5px 18px!important;box-shadow:5px 5px 0 #48dfd0,8px 8px 0 #ff6685!important;
+  }
+  html body #ny27-experience .ny27-topline{
+    grid-template-columns:1fr!important;gap:9px!important;padding-bottom:14px!important;
+    font-size:9px!important;
+  }
+  html body #ny27-experience .ny27-topline>span:nth-child(2){justify-self:start!important}
+  html body #ny27-experience .ny27-photo-credit{grid-column:auto!important;font-size:9px!important}
+  html body #ny27-experience .ny27-layout{
+    grid-template-columns:minmax(0,1fr)!important;gap:24px!important;margin-top:23px!important;
+  }
+  html body #ny27-experience .ny27-copy{text-align:center!important}
+  html body #ny27-experience .ny27-sticker{font-size:10px!important;padding:8px 10px!important}
+  html body #ny27-experience .ny27-copy h2{
+    margin:22px 0 0!important;font-size:clamp(48px,13vw,76px)!important;
+    line-height:.9!important;letter-spacing:-.065em!important;
+  }
+  html body #ny27-experience .ny27-copy p{
+    margin:20px auto!important;max-width:560px!important;font-size:15px!important;line-height:1.6!important;
+  }
+  html body #ny27-experience .ny27-actions{
+    display:grid!important;grid-template-columns:1fr!important;gap:10px!important;
+    width:min(100%,360px)!important;margin:20px auto 0!important;
+  }
+  html body #ny27-experience .ny27-actions .ny27-btn{width:100%!important;min-height:48px!important}
+  html body #ny27-experience .ny27-card-stage{
+    width:100%!important;max-width:390px!important;margin:0 auto!important;
+    padding:0 5px 14px!important;
+  }
+  html body #ny27-experience .ny27-card{width:min(100%,350px)!important}
+  html body #ny27-experience .ny27-maker{margin-top:27px!important;padding:16px 12px!important}
+  html body #ny27-experience .ny27-maker-actions{display:grid!important;grid-template-columns:1fr!important}
+  html body #ny27-experience .ny27-maker-actions .ny27-btn{width:100%!important}
+  html body #ny27-experience .ny27-bottomline{flex-direction:column!important;align-items:flex-start!important;margin-top:27px!important;font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body #ny27-experience *{transition:none!important;animation:none!important}
+}
