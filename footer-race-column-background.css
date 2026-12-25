@@ -1,0 +1,23 @@
+/* Give the first footer category, TRKA, its own visible mural panel background. */
+html body footer.site-footer .footer-main nav.footer-column:first-of-type{
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(255,102,133,.16),transparent 58%),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 15px),
+    linear-gradient(145deg,rgba(69,45,105,.94),rgba(26,34,61,.97))!important;
+  border:1px solid rgba(72,223,208,.75)!important;
+  border-top:4px solid #48dfd0!important;
+  box-shadow:5px 6px 0 rgba(72,223,208,.55),8px 9px 0 rgba(255,102,133,.48)!important;
+}
+html body footer.site-footer .footer-main nav.footer-column:first-of-type > h3{
+  background:linear-gradient(110deg,#e4c7ff,#c99aff)!important;
+  color:#101323!important;-webkit-text-fill-color:#101323!important;
+  border-color:#101323!important;
+}
+@media(max-width:760px){
+ html body footer.site-footer .footer-main nav.footer-column:first-of-type{
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(255,102,133,.18),transparent 58%),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 15px),
+    linear-gradient(145deg,rgba(69,45,105,.96),rgba(26,34,61,.98))!important;
+ }
+}
