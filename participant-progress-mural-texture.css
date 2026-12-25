@@ -1,0 +1,60 @@
+/* Participant progress — replace repeated polka dots with a calm, layered street-art mural. */
+html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa.participant-status-card,
+html body #glavni-sadrzaj #provjera-statusa.participant-status-card{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background-color:#11182d!important;
+  background-image:
+    /* broad paint ribbons */
+    linear-gradient(118deg,transparent 0 12%,rgba(255,102,133,.13) 12.2% 13.3%,transparent 13.5% 100%),
+    linear-gradient(118deg,transparent 0 31%,rgba(72,223,208,.12) 31.2% 32.4%,transparent 32.6% 100%),
+    linear-gradient(118deg,transparent 0 76%,rgba(216,255,62,.10) 76.2% 77.1%,transparent 77.3% 100%),
+    /* oversized soft mural shapes, not tiny repeating dots */
+    radial-gradient(ellipse 38% 25% at 7% 13%,rgba(255,102,133,.23),transparent 72%),
+    radial-gradient(ellipse 42% 30% at 94% 87%,rgba(72,223,208,.21),transparent 73%),
+    radial-gradient(ellipse 27% 22% at 82% 8%,rgba(216,255,62,.10),transparent 75%),
+    /* subtle concrete grain */
+    repeating-linear-gradient(145deg,rgba(255,255,255,.018) 0 1px,transparent 1px 18px),
+    linear-gradient(145deg,#10172b 0%,#1c1b38 48%,#102b38 100%)!important;
+  background-size:100% 100%!important;
+  border-color:rgba(72,223,208,.82)!important;
+  box-shadow:0 20px 50px rgba(0,0,0,.3),7px 7px 0 rgba(255,102,133,.82),12px 12px 0 rgba(216,255,62,.72)!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa.participant-status-card:before,
+html body #glavni-sadrzaj #provjera-statusa.participant-status-card:before{
+  background:linear-gradient(90deg,#ff6685 0%,#d8ff3e 34%,#48dfd0 68%,#a978ff 100%)!important;
+  opacity:1!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa.participant-status-card:after,
+html body #glavni-sadrzaj #provjera-statusa.participant-status-card:after{
+  content:""!important;position:absolute!important;z-index:-1!important;
+  top:11%!important;right:-7%!important;left:auto!important;bottom:auto!important;
+  width:clamp(150px,24vw,310px)!important;height:clamp(150px,24vw,310px)!important;
+  border:clamp(12px,2vw,22px) solid rgba(72,223,208,.075)!important;
+  border-left-color:rgba(255,102,133,.11)!important;
+  border-bottom-color:rgba(216,255,62,.08)!important;
+  border-radius:44% 56% 61% 39% / 48% 37% 63% 52%!important;
+  transform:rotate(-24deg)!important;pointer-events:none!important;
+  box-shadow:0 0 0 13px rgba(255,255,255,.018),0 0 0 29px rgba(216,255,62,.025)!important;
+}
+html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa.participant-status-card>*,
+html body #glavni-sadrzaj #provjera-statusa.participant-status-card>*{
+  position:relative!important;z-index:1!important;
+}
+@media(max-width:760px){
+  html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa.participant-status-card,
+  html body #glavni-sadrzaj #provjera-statusa.participant-status-card{
+    background-image:
+      linear-gradient(118deg,transparent 0 17%,rgba(255,102,133,.13) 17.2% 18.5%,transparent 18.7% 100%),
+      linear-gradient(118deg,transparent 0 72%,rgba(72,223,208,.13) 72.2% 73.4%,transparent 73.6% 100%),
+      radial-gradient(ellipse 65% 22% at 0% 12%,rgba(255,102,133,.22),transparent 75%),
+      radial-gradient(ellipse 70% 24% at 100% 88%,rgba(72,223,208,.2),transparent 75%),
+      repeating-linear-gradient(145deg,rgba(255,255,255,.018) 0 1px,transparent 1px 18px),
+      linear-gradient(145deg,#10172b 0%,#1c1b38 48%,#102b38 100%)!important;
+    box-shadow:0 18px 40px rgba(0,0,0,.28),5px 5px 0 rgba(255,102,133,.8),9px 9px 0 rgba(216,255,62,.7)!important;
+  }
+  html body #glavni-sadrzaj #zona-za-ucesnike #provjera-statusa.participant-status-card:after,
+  html body #glavni-sadrzaj #provjera-statusa.participant-status-card:after{
+    top:5%!important;right:-22%!important;width:180px!important;height:180px!important;
+    border-width:13px!important;opacity:.85!important;
+  }
+}
