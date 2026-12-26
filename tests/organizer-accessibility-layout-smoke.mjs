@@ -27,6 +27,7 @@ try {
     await page.waitForFunction(() => {
       const hrefs = [...document.styleSheets].map(sheet => sheet.href || "");
       return hrefs.some(href => href.includes("organizer-registration-redesign.css")) &&
+        hrefs.some(href => href.includes("organizer-street-art-refresh.css")) &&
         hrefs.some(href => href.includes("accessibility.css")) &&
         hrefs.some(href => href.includes("experience-refinement.css")) &&
         hrefs.some(href => href.includes("mobile-menu-street-art.css")) &&
