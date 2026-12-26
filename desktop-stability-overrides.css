@@ -336,3 +336,96 @@
 
 /* The new action group is desktop-only; mobile header and drawer remain unchanged. */
 .desktop-header-actions {display:none!important}
+
+/* Desktop mural masthead — bold street-art identity, without touching mobile. */
+@media screen and (min-width:761px) {
+  html body header.site-header {
+    position:sticky!important;
+    top:0!important;
+    z-index:1400!important;
+    isolation:isolate!important;
+    overflow:visible!important;
+    background:
+      linear-gradient(112deg,rgba(5,18,31,.98) 0%,rgba(10,35,53,.98) 42%,rgba(9,27,46,.98) 100%)!important;
+    border-top:3px solid #c7f34a!important;
+    border-bottom:1px solid rgba(172,220,226,.34)!important;
+    box-shadow:0 12px 34px rgba(2,12,24,.32),0 3px 0 rgba(255,110,158,.72)!important;
+    -webkit-backdrop-filter:blur(18px) saturate(145%)!important;
+    backdrop-filter:blur(18px) saturate(145%)!important;
+  }
+  html body header.site-header::before {
+    content:""!important;
+    position:absolute!important;
+    inset:0!important;
+    z-index:0!important;
+    pointer-events:none!important;
+    background:
+      radial-gradient(circle at 84% 28%,rgba(255,110,158,.32) 0 1.5px,transparent 2.6px) 0 0/13px 13px,
+      radial-gradient(circle at 66% 82%,rgba(77,220,205,.24) 0 1.2px,transparent 2.4px) 0 0/10px 10px,
+      linear-gradient(108deg,transparent 0 11%,rgba(199,243,74,.16) 11.2% 12.1%,transparent 12.4% 100%),
+      linear-gradient(164deg,transparent 0 61%,rgba(255,110,158,.22) 61.2% 63%,transparent 63.3% 100%),
+      linear-gradient(90deg,rgba(199,243,74,.12),transparent 24%,transparent 74%,rgba(57,211,204,.13));
+    opacity:.9!important;
+  }
+  html body header.site-header::after {
+    content:""!important;
+    position:absolute!important;
+    inset:0!important;
+    z-index:0!important;
+    pointer-events:none!important;
+    background:
+      linear-gradient(116deg,transparent 0 47%,rgba(255,255,255,.045) 47.2% 47.8%,transparent 48% 100%),
+      repeating-linear-gradient(169deg,transparent 0 31px,rgba(255,255,255,.035) 32px 33px,transparent 34px 68px);
+    clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+    opacity:.72!important;
+  }
+  html body header.site-header .header-inner {
+    position:relative!important;
+    z-index:1!important;
+  }
+  html body header.site-header .brand-copy strong {
+    color:#f5fbff!important;
+    -webkit-text-fill-color:#f5fbff!important;
+    text-shadow:0 2px 12px rgba(0,0,0,.32)!important;
+  }
+  html body header.site-header .brand-copy small {
+    color:#a9c6d5!important;
+    -webkit-text-fill-color:#a9c6d5!important;
+  }
+  html body header.site-header .brand-edition-mark {
+    border-color:rgba(199,243,74,.48)!important;
+    background:linear-gradient(135deg,rgba(199,243,74,.14),rgba(57,211,204,.08))!important;
+    color:#eaf7f2!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 5px 15px rgba(0,0,0,.14)!important;
+  }
+  html body header.site-header .desktop-header-register {
+    background:linear-gradient(112deg,#ff6e9e 0%,#ff8b70 100%)!important;
+    border-color:#ff9bb7!important;
+    color:#151d2b!important;
+    box-shadow:4px 4px 0 #c7f34a,0 9px 22px rgba(255,91,139,.24)!important;
+  }
+  html body header.site-header .desktop-header-results {
+    border-color:rgba(57,211,204,.68)!important;
+    background:linear-gradient(135deg,rgba(57,211,204,.18),rgba(255,255,255,.055))!important;
+    color:#f2fffd!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12)!important;
+  }
+  html body header.site-header #glavna-navigacija .nav-group-settings>.nav-tools>button {
+    border-color:rgba(183,216,228,.32)!important;
+    background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.035))!important;
+    color:#e9f6fa!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.1)!important;
+  }
+  html body header.site-header #glavna-navigacija .nav-group-settings>.nav-tools>.language-picker select {
+    border-color:rgba(183,216,228,.38)!important;
+    background:#eaf3f5!important;
+    color:#102536!important;
+  }
+  html body header.site-header .desktop-header-action:focus-visible,
+  html body header.site-header #glavna-navigacija button:focus-visible,
+  html body header.site-header #glavna-navigacija select:focus-visible {
+    outline:3px solid #c7f34a!important;
+    outline-offset:4px!important;
+  }
+}
+
