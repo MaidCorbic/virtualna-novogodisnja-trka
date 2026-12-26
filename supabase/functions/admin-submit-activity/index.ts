@@ -1,14 +1,15 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 const allowedOrigin="https://maidcorbic.github.io";
-const corsHeaders={"Access-Control-Allow-Origin":allowedOrigin,"Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin"};
+const allowedOrigins=new Set([allowedOrigin,"https://virtualna-novogodisnja-trka.vercel.app"]);
+const corsHeaders={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin"};
 const json=(status:number,payload:Record<string,unknown>)=>new Response(JSON.stringify(payload),{status,headers:{...corsHeaders,"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}});
 const types=["running","walking","hiking","cycling","swimming","ferata","other"];
 function validDate(value:string){if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const d=new Date(value+"T00:00:00.000Z");return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===value;}
 function sarajevoDate(value:string|Date){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Sarajevo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(value));const get=(k:string)=>p.find(x=>x.type===k)?.value||"";return get("year")+"-"+get("month")+"-"+get("day");}
 Deno.serve(async req=>{
  const origin=req.headers.get("origin");
- if(req.method==="OPTIONS"){if(origin!==allowedOrigin)return new Response("Forbidden",{status:403});return new Response("ok",{headers:corsHeaders});}
- if(origin!==allowedOrigin)return json(403,{error:"Nedozvoljen izvor zahtjeva."});
+ if(req.method==="OPTIONS"){if(!allowedOrigins.has(origin||""))return new Response("Forbidden",{status:403});return new Response("ok",{headers:corsHeaders});}
+ if(!allowedOrigins.has(origin||""))return json(403,{error:"Nedozvoljen izvor zahtjeva."});
  if(req.method!=="POST")return json(405,{error:"Metoda nije dozvoljena."});
  const url=Deno.env.get("SUPABASE_URL"),service=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"),anon=Deno.env.get("SUPABASE_ANON_KEY");
  if(!url||!service||!anon)return json(500,{error:"Serverska konfiguracija nije potpuna."});
