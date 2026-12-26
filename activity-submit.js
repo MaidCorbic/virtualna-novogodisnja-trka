@@ -17,6 +17,7 @@ if (form) {
   const message = document.querySelector("#activity-submit-message");
   const result = document.querySelector("#activity-submit-result");
   const button = form.querySelector('button[type="submit"]');
+  const buttonOriginalLabel = button?.textContent?.trim() || "POŠALJI AKTIVNOST";
   const methodSelect = form.elements.namedItem("submission_method");
   const proofField = document.querySelector("#activity-proof-field");
   const proofInput = form.elements.namedItem("proof");
@@ -777,6 +778,7 @@ if (form) {
     data.delete("activity_declaration");
     button.disabled = true;
     button.setAttribute("aria-busy", "true");
+    button.textContent = t("ŠALJEMO AKTIVNOST…");
     message.classList.remove("activity-submit-error");
     message.textContent = t("Sigurno šaljemo aktivnost organizatoru na provjeru…");
     result.hidden = true;
@@ -927,6 +929,7 @@ if (form) {
       } catch {}
       message.textContent = messageText;
     } finally {
+      button.textContent = buttonOriginalLabel;
       button.disabled = false;
       button.removeAttribute("aria-busy");
     }
