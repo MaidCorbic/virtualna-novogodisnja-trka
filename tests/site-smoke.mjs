@@ -504,6 +504,10 @@ async function inspect(label, contextOptions) {
       await page.locator(selector).evaluate(input => input.click());
     }
     await page.waitForFunction(() => document.querySelector("#activity-evidence-review")?.dataset.checksComplete === "true");
+    await page.waitForFunction(() => {
+      const node = document.querySelector("#activity-evidence-review");
+      return node && getComputedStyle(node).overflow === "hidden";
+    });
     const evidenceReviewLayout = await page.locator("#activity-evidence-review").evaluate((node) => {
       const rect = (element) => { const r=element.getBoundingClientRect(); return {left:r.left,right:r.right,width:r.width}; };
       return {
