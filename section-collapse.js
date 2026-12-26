@@ -42,7 +42,9 @@
     const hidden = [];
     const visit = parent => {
       Array.from(parent.children).forEach(child => {
-        if (keepPath.has(child)) {
+        if (child === row) {
+          return;
+        } else if (keepPath.has(child)) {
           visit(child);
         } else if (!child.hidden) {
           child.hidden = true;
