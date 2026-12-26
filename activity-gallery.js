@@ -12,7 +12,7 @@ if (root) {
   let items = [];
   let offset = 0;
   let total = 0;
-  const pageSize = window.matchMedia("(max-width: 760px)").matches ? 24 : 48;
+  const pageSize = window.matchMedia("(max-width: 760px)").matches ? 12 : 24;
 
   function openLightbox(src, alt) {
     let overlay = root.querySelector(".activity-gallery-lightbox");
@@ -230,7 +230,7 @@ if (root) {
       if (loadMoreButton) loadMoreButton.hidden = payload.has_more !== true;
       root.dataset.state = "ready";
       window.clearTimeout(refreshTimer);
-      refreshTimer = window.setTimeout(() => load(false), 5 * 60 * 1000);
+      refreshTimer = window.setTimeout(() => { if (document.visibilityState === "visible") load(false); }, 15 * 60 * 1000);
     } catch (error) {
       console.warn("Galerija trenutno nije dostupna.", error);
       if (!grid.children.length) {
@@ -243,7 +243,7 @@ if (root) {
       root.dataset.state = "error";
       window.clearTimeout(refreshTimer);
       if (loadMoreButton) loadMoreButton.hidden = true;
-      refreshTimer = window.setTimeout(() => load(false), 60 * 1000);
+      refreshTimer = window.setTimeout(() => { if (document.visibilityState === "visible") load(false); }, 3 * 60 * 1000);
     } finally {
       busy = false;
       if (loadMoreButton) loadMoreButton.disabled = false;
