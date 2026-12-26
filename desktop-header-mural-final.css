@@ -170,8 +170,8 @@
 @media (min-width:761px) {
   html body header.site-header .header-inner {
     display:grid!important;
-    grid-template-columns:minmax(0,1fr) auto!important;
-    grid-template-areas:"brand actions"!important;
+    grid-template-columns:minmax(0,1fr) auto auto!important;
+    grid-template-areas:"brand utilities actions"!important;
     align-items:center!important;
     justify-content:space-between!important;
     gap:24px!important;
@@ -186,7 +186,27 @@
   html body header.site-header .brand-edition-mark,
   html body header.site-header .brand-edition-separator,
   html body header.site-header #glavna-navigacija>.nav-group-settings {
+    grid-area:utilities!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-self:end!important;
+    margin:0!important;
+  }
+  html body header.site-header #glavna-navigacija>.nav-group-settings>.nav-mobile-heading,
+  html body header.site-header #glavna-navigacija>.nav-group-settings>.nav-admin,
+  html body header.site-header #glavna-navigacija>.nav-group-settings>.nav-tools>button:not(#nav-a11y-open-desktop),
+  html body header.site-header #glavna-navigacija>.nav-group-settings>.nav-tools>.language-picker {
     display:none!important;
+  }
+  html body header.site-header #glavna-navigacija>.nav-group-settings>.nav-tools {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  html body header.site-header #glavna-navigacija>.nav-group-settings>.nav-tools>#nav-a11y-open-desktop {
+    display:inline-flex!important;
   }
   html body header.site-header .desktop-header-actions {
     grid-area:actions!important;
