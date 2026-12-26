@@ -7544,41 +7544,67 @@ body:has(#pingu-mascot .pingu-panel:not([hidden])) #section-position-bubble {
   const bubble = document.getElementById("section-position-bubble");
   if (!bubble) return;
   const label = bubble.querySelector("span");
-  const sectionDefs = [
-    ["pocetak","POČETNA"],["ucesce","UČEŠĆE"],["aktivnosti","AKTIVNOSTI"],
-    ["zona-za-ucesnike","ZONA ZA UČESNIKE"],["dostava-aktivnosti","SLANJE AKTIVNOSTI"],
-    ["provjera-statusa","NAPREDAK"],["pravila","PRAVILA"],["poredak","JAVNI POREDAK"],
-    ["nagrade","NAGRADE"],["organizator","ORGANIZATOR"],["volonteri","VOLONTERI"],
-    ["prijavi-problem","PODRŠKA"],["kontakt","KONTAKT"],["privatnost","PRIVATNOST"],["zid-zelja","ZID ŽELJA"]
-  ];
-  const sections = sectionDefs.map(([id,name],index) => {
-    const el=document.getElementById(id);
-    return el ? {id,name,index,el} : null;
-  }).filter(Boolean);
-  if (!sections.length) return;
-  let active = sections[0];
-  const paint = item => {
-    if (!item || item.id===active.id && !bubble.hidden) return;
-    active=item;
-    bubble.href="#"+item.id;
-    bubble.setAttribute("aria-label","Trenutna sekcija: "+item.name+". Dodirni za povratak na početak sekcije.");
-    label.textContent=String(item.index+1).padStart(2,"0")+" · "+item.name;
-    bubble.hidden=false;
+  const main = document.getElementById("glavni-sadrzaj");
+  if (!main || !label) return;
+
+  // Track every major section and every nested heading as a separate reading stop.
+  // This makes the counter progress through subsections, not just top-level panels.
+  const candidates = Array.from(main.querySelectorAll("section, h2, h3, h4, .site-footer h2, .site-footer h3"))
+    .filter(el => {
+      if (!el.getClientRects().length || el.closest("nav, header, [hidden], [aria-hidden='true']")) return false;
+      if (el.matches("section") && el.parentElement?.closest("section")) return false;
+      if (el.matches("h2,h3,h4") && !el.closest("section,.site-footer")) return false;
+      return true;
+    });
+
+  const targets = [];
+  const seen = new Set();
+  candidates.forEach((el, index) => {
+    let id = el.id;
+    if (!id) {
+      id = "reading-stop-" + (index + 1);
+      while (document.getElementById(id) || seen.has(id)) id += "-x";
+      el.id = id;
+    }
+    if (seen.has(id)) return;
+    seen.add(id);
+    const heading = el.matches("h2,h3,h4") ? el : el.querySelector(":scope > h1,:scope > h2,:scope > h3,:scope > h4") || el.querySelector("h1,h2,h3,h4");
+    const rawName = (heading?.textContent || el.getAttribute("aria-label") || el.id || "Dio stranice").replace(/\\s+/g," ").trim();
+    const name = rawName.slice(0,48).toLocaleUpperCase("bs-BA");
+    targets.push({id,el,name});
+  });
+  if (!targets.length) return;
+
+  let activeIndex = -1;
+  const paint = index => {
+    if (index < 0 || index >= targets.length || index === activeIndex) return;
+    activeIndex = index;
+    const item = targets[index];
+    bubble.href = "#" + item.id;
+    bubble.setAttribute("aria-label", "Dio " + (index + 1) + " od " + targets.length + ": " + item.name + ". Dodirni za skok na ovaj dio.");
+    label.textContent = String(index + 1).padStart(2,"0") + "/" + targets.length + " · " + item.name;
+    bubble.hidden = false;
   };
   const update = () => {
-    const marker=window.innerHeight*0.38;
-    let current=sections[0];
-    for (const item of sections) {
-      if (item.el.getBoundingClientRect().top <= marker) current=item;
+    const marker = Math.max(110, window.innerHeight * 0.38);
+    let current = 0;
+    for (let i = 0; i < targets.length; i++) {
+      if (targets[i].el.getBoundingClientRect().top <= marker) current = i;
       else break;
     }
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) current = targets.length - 1;
     paint(current);
   };
-  let ticking=false;
-  const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{update();ticking=false;});};
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { update(); ticking = false; });
+  };
   window.addEventListener("scroll",onScroll,{passive:true});
   window.addEventListener("resize",onScroll,{passive:true});
   window.addEventListener("hashchange",onScroll);
+  window.addEventListener("load",onScroll,{once:true});
   update();
 })();
 </script>
