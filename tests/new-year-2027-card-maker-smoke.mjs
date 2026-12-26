@@ -53,7 +53,7 @@ try {
         getComputedStyle(sticker).color === "rgb(16, 24, 32)";
     });
     assert.equal(await maker.locator("h3").evaluate(node => getComputedStyle(node).color), "rgb(255, 255, 255)", width + "px: maker heading uses high-contrast white text");
-    assert.equal(await maker.locator(".ny27-sticker").evaluate(node => getComputedStyle(node).color), "rgb(255, 255, 255)", width + "px: Tvoj potez sticker uses white text");
+    assert.equal(await maker.locator(".ny27-sticker").evaluate(node => getComputedStyle(node).color), "rgb(16, 24, 32)", width + "px: Tvoj potez sticker uses dark text on its lime background");
     await page.locator("#ny27-custom-message").fill("Neka 2027. bude godina hrabrih odluka i dobrih ljudi.");
     await page.locator("#ny27-custom-name").fill("Tuzla");
     for (const theme of ["blue", "red", "violet", "orange", "ice", "pink", "mono"]) {
