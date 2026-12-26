@@ -170,7 +170,7 @@
 @media (min-width:761px) {
   html body header.site-header .header-inner {
     display:grid!important;
-    grid-template-columns:minmax(0,1fr) minmax(0,auto) auto!important;
+    grid-template-columns:auto minmax(0,1fr) auto!important;
     grid-template-areas:"brand navigation actions"!important;
     align-items:center!important;
     justify-content:space-between!important;
