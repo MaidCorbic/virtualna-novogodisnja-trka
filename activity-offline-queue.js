@@ -1,22 +1,24 @@
 // Device-local outbox. Authentication secrets are never written to IndexedDB.
 const DB_NAME = "vnt-activity-outbox";
 const STORE = "pending";
-const DB_VERSION = 2;
+const REJECTED_STORE = "rejected";
+const DB_VERSION = 3;
 const openDb = () => new Promise((resolve, reject) => {
   const request = indexedDB.open(DB_NAME, DB_VERSION);
   request.onupgradeneeded = () => {
     const db = request.result;
     if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: "id" });
+    if (!db.objectStoreNames.contains(REJECTED_STORE)) db.createObjectStore(REJECTED_STORE, { keyPath: "id" });
   };
   request.onsuccess = () => resolve(request.result);
   request.onerror = () => reject(request.error || new Error("Lokalni red aktivnosti nije dostupan."));
 });
-const transact = async (mode, action) => {
+const transact = async (mode, action, storeName = STORE) => {
   const db = await openDb();
   try {
     return await new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE, mode);
-      const result = action(tx.objectStore(STORE));
+      const tx = db.transaction(storeName, mode);
+      const result = action(tx.objectStore(storeName));
       tx.oncomplete = () => resolve(result?.result);
       tx.onerror = () => reject(tx.error);
       tx.onabort = () => reject(tx.error || new Error("Lokalno čuvanje nije uspjelo."));
@@ -58,6 +60,22 @@ export async function savePendingActivity(formData) {
 export async function getPendingActivityCount() {
   return transact("readonly", store => store.count());
 }
+export async function getRejectedActivityCount() {
+  return transact("readonly", store => store.count(), REJECTED_STORE);
+}
+const archiveRejectedActivity = async (record, detail, status) => {
+  const db = await openDb();
+  try {
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction([STORE, REJECTED_STORE], "readwrite");
+      tx.objectStore(REJECTED_STORE).put({ ...record, rejected_at: new Date().toISOString(), rejection_reason: detail, http_status: status || null });
+      tx.objectStore(STORE).delete(record.id);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error("Nije moguće izdvojiti odbijenu prijavu."));
+    });
+  } finally { db.close(); }
+};
 export async function syncPendingActivities(supabase, credentials = {}) {
   if (!navigator.onLine || !supabase) return {
     sent: 0, remaining: await getPendingActivityCount(), needsAuth: 0,
@@ -72,7 +90,7 @@ export async function syncPendingActivities(supabase, credentials = {}) {
       request.onerror = () => reject(request.error);
     });
   } finally { db.close(); }
-  let sent = 0, needsAuth = 0, failure = "";
+  let sent = 0, needsAuth = 0, rejected = 0, failure = "";
   for (const record of records.sort((a,b) => a.saved_at.localeCompare(b.saved_at))) {
     const method = String(record.entries?.find(entry => entry[0] === "submission_method")?.[1] || "evidence");
     const requiresAuth = record.requires_auth ?? !["quick", "manual"].includes(method);
@@ -91,15 +109,24 @@ export async function syncPendingActivities(supabase, credentials = {}) {
         } catch {}
         const status = Number(error?.context?.status || error?.status || 0);
         failure = status ? detail + " (HTTP " + status + ")." : detail;
+        if (status >= 400 && status < 500 && ![408, 425, 429].includes(status)) {
+          await archiveRejectedActivity(record, failure, status);
+          rejected++;
+          failure = "";
+          continue;
+        }
         break;
       }
       if (!data?.success) {
         failure = data?.error || "Server nije potvrdio prijem prijave.";
-        break;
+        await archiveRejectedActivity(record, failure, 400);
+        rejected++;
+        failure = "";
+        continue;
       }
       await transact("readwrite", store => store.delete(record.id));
       sent++;
     } catch { break; }
   }
-  return { sent, remaining: await getPendingActivityCount(), needsAuth, failure };
+  return { sent, remaining: await getPendingActivityCount(), needsAuth, rejected, rejectedTotal: await getRejectedActivityCount(), failure };
 }
