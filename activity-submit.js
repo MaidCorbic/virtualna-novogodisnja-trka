@@ -17,11 +17,24 @@ const syncOfflineActivityQueue = async ({ withCurrentCredentials = false } = {})
     const result = await syncPendingActivities(raceSupabase, credentials);
     if (result.sent || result.remaining) window.dispatchEvent(new CustomEvent("activity-offline-queue-synced", { detail: result }));
     const status = document.querySelector("#activity-offline-queue-status");
-    if (status) status.textContent = result.remaining
-      ? result.remaining + " sačuvanih prijava čeka slanje" + (result.needsAuth ? "; potvrdi identitet u obrascu pa pokreni slanje." : ".")
-      : "Nema prijava koje čekaju slanje.";
+    if (status) {
+      if (result.remaining) {
+        const authHint = result.needsAuth ? "; za prijavu s dokazom potvrdi identitet u obrascu." : "";
+        const failureHint = result.failure ? " Razlog: " + result.failure : "";
+        status.textContent = result.remaining + " sačuvanih prijava čeka slanje" + authHint + failureHint;
+      } else {
+        status.textContent = result.sent
+          ? "Uspješno poslano: " + result.sent + ". Nema više prijava koje čekaju slanje."
+          : "Nema prijava koje čekaju slanje.";
+      }
+    }
     return result;
-  } catch (error) { console.warn("Offline activity queue could not be checked.", error); }
+  } catch (error) {
+    console.warn("Offline activity queue could not be checked.", error);
+    const status = document.querySelector("#activity-offline-queue-status");
+    if (status) status.textContent = "Ne možemo provjeriti sačuvane prijave: " + (error?.message || "privremena greška.");
+    return { sent: 0, remaining: 0, needsAuth: 0, failure: error?.message || "Privremena greška." };
+  }
 };
 window.addEventListener("online", syncOfflineActivityQueue);
 if (navigator.onLine) void syncOfflineActivityQueue();
