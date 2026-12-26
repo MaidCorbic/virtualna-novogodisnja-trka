@@ -26,7 +26,7 @@ try {
       has_more: Number(url.searchParams.get("offset")) + items.length < 3
     }) });
   });
-  const response = await page.goto(new URL("index.html", base).toString(), { waitUntil: "domcontentloaded", timeout: 30000 });
+  const response = await page.goto(new URL("index.html", base).toString(), { waitUntil: "load", timeout: 30000 });
   assert.ok(response?.ok(), "mobile homepage loads");
   const section = page.locator("#activity-gallery");
   await section.scrollIntoViewIfNeeded();
